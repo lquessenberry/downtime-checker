@@ -55,3 +55,15 @@ pack served locally, because only the zoom 0–3 packs are on Fly so far.
 | First frame, throttled to 1.6 Mbit/s, 150 ms latency | 5,373 ms (imagery 9,512 ms) | same |
 | Frame time, 1280×800 | 100–130 ms (software) | More tab, rolling average, SwiftShader |
 | Tiles for the opening view | 128 tiles, 0.8 MB | More tab |
+
+## CI note
+
+`pr-ci.yml`'s wasm job checks the raw `cargo build --release` output
+(before wasm-bindgen) against a 1,024 KB gzip budget. That file is 1,859 KB
+gzipped (1,498 KB even with LTO and `opt-level = "z"`). What actually ships is
+the wasm-bindgen output: 1,191 KB gzip, 934 KB brotli. Either way it is over
+the budget the design plan set. Getting under it means cutting about 20% of
+the shipped code (candidates: naga's GLSL backend on WebGPU-only builds, egui
+features we don't use, the JPEG decoder replaced by the browser's
+`createImageBitmap`). The other choice is to measure the shipped file in CI,
+which is a workflow change this branch doesn't make.
