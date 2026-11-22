@@ -1,0 +1,65 @@
+# Global Status tiles and web globe on Fly (draft; not deployed).
+# Fly terminates TLS and forwards plain HTTP to :8080.
+#   /            the WASM globe (precompressed .br/.gz sidecars, built by build-site.sh)
+#   /pkg/<hash>/ content-hashed wasm and js, cached forever
+#   /tiles/...   PMTiles packs on the Fly volume, byte ranges, never re-encoded
+#   /healthz     health check
+# Roots can be overridden for local tests: SITE_ROOT, TILES_ROOT, PORT.
+{
+	auto_https off
+	admin off
+	persist_config off
+}
+
+:{$PORT:8080} {
+	# Public, credential-free data: any origin may read it. The tile and
+	# range headers must be exposed or browsers hide them from fetch().
+	header {
+		Access-Control-Allow-Origin "*"
+		Access-Control-Expose-Headers "Content-Range, Content-Length, Accept-Ranges, ETag, Last-Modified, Content-Encoding"
+		Cross-Origin-Resource-Policy "cross-origin"
+		Timing-Allow-Origin "*"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	@preflight method OPTIONS
+	handle @preflight {
+		header Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+		header Access-Control-Allow-Headers "Range, If-Range, If-None-Match, If-Modified-Since"
+		header Access-Control-Max-Age "86400"
+		respond 204
+	}
+
+	handle /healthz {
+		header Cache-Control "no-store"
+		respond "ok" 200
+	}
+
+	# Packs are immutable by rule: a rebuilt pack goes in a new folder
+	# (/tiles/v20261121/...), never over an old file. No `encode` here:
+	# compressing a ranged response would break PMTiles byte offsets, and
+	# the tiles inside are already JPEG/PNG/MVT-gzip.
+	handle_path /tiles/* {
+		root * {$TILES_ROOT:/tiles}
+		@pmtiles path *.pmtiles
+		header @pmtiles Content-Type "application/vnd.pmtiles"
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle {
+		root * {$SITE_ROOT:/srv/www}
+		@hashed path /pkg/*
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		@html path / *.html
+		header @html Cache-Control "no-cache"
+		# Threads are not used, so COOP/COEP stay off (COEP would make every
+		# cross-origin image need CORP). If the engine adopts wasm threads,
+		# add: Cross-Origin-Opener-Policy same-origin and
+		# Cross-Origin-Embedder-Policy require-corp on HTML responses.
+		file_server {
+			precompressed br gzip
+		}
+	}
+}

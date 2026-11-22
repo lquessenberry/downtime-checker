@@ -1,0 +1,35 @@
+[workspace]
+# Resolver 3 (Cargo 1.84+) picks dependency versions that match `rust-version`.
+resolver = "3"
+members = [
+    "crates/downtime-core",
+    "crates/downtime-native",
+    "crates/downtime-cli",
+    "crates/downtime-server",
+    "crates/downtime-wasm",
+    "crates/globe-native",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+publish = false
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["Lee Quessenberry", "Will Casey", "Global Status contributors"]
+repository = "https://github.com/lquessenberry/downtime-checker"
+homepage = "https://globalstatus.app"
+
+[profile.release]
+strip = "symbols"
+
+# Size-first profile for the browser build of the globe:
+# cargo build -p downtime-globe-native --lib --target wasm32-unknown-unknown --profile wasm-release
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+# Keep the target_features section for wasm-bindgen; wasm-opt strips names afterwards.
+strip = false

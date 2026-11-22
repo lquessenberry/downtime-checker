@@ -34,3 +34,9 @@ data/designations/SYMMETRY.md
 data/designations/geo/*.geojson
 .geocode-cache/
 
+
+# Rust/WASM globe build output
+/rust/target/
+/target-*/
+deploy/tiles/site/
+globalstatus/globe/

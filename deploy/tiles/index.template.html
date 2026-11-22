@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Global Status globe</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Global Status: live outages, weather and alerts on a globe.">
+<link rel="modulepreload" href="__BASE__/pkg/__HASH__/glue.js">
+<link rel="preload" href="__BASE__/pkg/__HASH__/globe.wasm" as="fetch" type="application/wasm" crossorigin>
+<style>html,body{margin:0;height:100%;background:#000;color:#e6edf3;overflow:hidden;font:16px system-ui,sans-serif}canvas{width:100%;height:100%;display:block;touch-action:none}noscript p{padding:1rem}</style>
+</head>
+<body>
+<canvas id="globe" data-tiles="__TILES__" data-day="__DAY__" data-night="__NIGHT__" data-api="__API__" aria-label="Interactive globe"></canvas>
+<noscript><p>The globe needs JavaScript and WebAssembly. <a href="https://globalstatus.app/">Open Global Status</a>.</p></noscript>
+<script type="module">
+import init, { start } from "__BASE__/pkg/__HASH__/glue.js";
+await init({ module_or_path: "__BASE__/pkg/__HASH__/globe.wasm" });
+await start("globe");
+</script>
+</body>
+</html>
