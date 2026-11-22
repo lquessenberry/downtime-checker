@@ -8,8 +8,17 @@
 //! `--tiles DIR` (or `GS_TILES_DIR`) points at the PMTiles imagery packs;
 //! `--api DIR` at a folder holding `api/*.json` for the live layers.
 
+//!
+//! The browser build is the library (`web.rs`); on wasm32 this binary is an
+//! empty stub so `cargo build --target wasm32-unknown-unknown` still works.
+
+#[cfg(target_arch = "wasm32")]
+fn main() {}
+
+#[cfg(not(target_arch = "wasm32"))]
 use std::path::PathBuf;
 
+#[cfg(not(target_arch = "wasm32"))]
 fn main() -> eframe::Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--version" || a == "-V") {
@@ -52,6 +61,7 @@ fn main() -> eframe::Result<()> {
     downtime_globe_native::run(data, config, downtime_globe_native::desktop_options())
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn arg_value(args: &[String], name: &str) -> Option<String> {
     args.iter()
         .position(|a| a == name)
