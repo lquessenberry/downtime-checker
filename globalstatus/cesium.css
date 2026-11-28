@@ -928,7 +928,7 @@ button:hover { border-color: #9fd4e2; }
   padding-right: 36px;
 }
 .effects-hud-head h2 { margin: 0; padding-right: 0; flex: 1 1 auto; display: flex; align-items: center; gap: 8px; }
-.nuke-mark { width: 16px; height: 16px; flex: 0 0 auto; display: inline-block; vertical-align: -3px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.nuke-mark, .layer-mark { width: 16px; height: 16px; flex: 0 0 auto; display: inline-block; vertical-align: -3px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .effects-hud-head .nuke-mark { width: 18px; height: 18px; margin-right: 0; }
 #effects-hud-close { position: absolute; top: 0; right: 0; }
 .effects-hud h2,
@@ -2517,6 +2517,107 @@ body.welcome-open #open-grid-tester { display: none !important; }
 .welcome-row.on .switch { background: #12b76a; }
 .welcome-drop button.on .switch::after,
 .welcome-row.on .switch::after { left: 16px; background: #fff; }
+
+/* SIMULATORS child rows in the first-launch / Quick Views picker: icon, title, sub, switch. */
+.welcome-drop button.welcome-sim-layer {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  justify-content: initial;
+  gap: 12px;
+  min-height: 58px;
+  padding: 9px 10px;
+  letter-spacing: 0;
+  font-size: inherit;
+}
+.welcome-drop button.welcome-sim-layer .welcome-icon { width: 34px; height: 34px; }
+.welcome-drop button.welcome-sim-layer .welcome-icon svg { width: 24px; height: 24px; display: block; }
+.welcome-drop button.welcome-sim-layer.on,
+.welcome-drop button.welcome-sim-layer.on:hover,
+.welcome-drop button.welcome-sim-layer.on:focus-visible {
+  border-color: #12b76a;
+  background: rgba(18, 183, 106, 0.12);
+}
+.welcome-drop button.welcome-sim-layer.on .welcome-icon {
+  color: #fff;
+  background: #12b76a;
+  border-color: #0a5c38;
+}
+.welcome-drop button.welcome-sim-layer .welcome-text { display: grid; gap: 3px; min-width: 0; text-align: left; }
+.welcome-drop button.welcome-sim-layer .welcome-text strong {
+  color: var(--text);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.welcome-drop button.welcome-sim-layer .welcome-text em {
+  color: var(--dim);
+  font-size: 11.5px;
+  font-style: normal;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.coming-soon-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid rgba(120, 190, 210, 0.35);
+  border-radius: 3px;
+  color: #9fd4e2;
+  background: rgba(120, 190, 210, 0.08);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.welcome-drop button.welcome-sim-layer[aria-disabled="true"] {
+  cursor: default;
+  opacity: 1;
+}
+.welcome-drop button.welcome-sim-layer[aria-disabled="true"]:hover,
+.welcome-drop button.welcome-sim-layer[aria-disabled="true"]:focus-visible {
+  border-color: var(--line);
+  background: #101820;
+}
+.switch.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.layer.is-coming-soon {
+  opacity: 1;
+  color: var(--dim);
+  cursor: default;
+  align-items: flex-start;
+}
+.layer.is-coming-soon .layer-name { flex-wrap: wrap; row-gap: 4px; }
+.layer.is-coming-soon .switch { opacity: 0.55; }
+.gsa-toast {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  max-width: min(420px, calc(100vw - 24px));
+  padding: 10px 16px;
+  color: var(--text);
+  background: #101820;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+.gsa-toast[hidden] { display: none; }
+@media (min-width: 801px) {
+  .welcome-drop button.welcome-sim-layer { min-height: 52px; padding: 7px 10px; gap: 10px; grid-template-columns: 30px 1fr auto; }
+  .welcome-drop button.welcome-sim-layer .welcome-icon { width: 30px; height: 30px; }
+  .welcome-drop button.welcome-sim-layer .welcome-icon svg { width: 20px; height: 20px; }
+}
+
 .welcome-row[aria-expanded="true"] .welcome-arrow { color: #9fd4e2; }
 @media (min-width: 801px) {
   body {
