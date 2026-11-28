@@ -11,6 +11,7 @@
 //   php poll-runner.php tfr [--force-tfr]
 //   php poll-runner.php delays [--force-delays]
 //   php poll-runner.php airquality [--force-aq]
+//   php poll-runner.php news [--force-news]
 //   php poll-runner.php grid --slice=40     (test: first 40 sites only, never published)
 //
 // World Grid: one full pass is saved to data/scan-cache.json. Visitors'
@@ -33,6 +34,8 @@
 // smoke plumes about every 15 minutes (gsa_aq_refresh); AirNow updates hourly.
 // Power outages: the same */5 cron refreshes the US, United Kingdom, Canada, and
 // Australia outage caches when they are at least 10 minutes old. No new cron.
+// News RSS/Atom: the same */5 cron checks the catalog when a feed cache is
+// at least 15 minutes old (gsa_no_feeds_refresh). No new cron.
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
@@ -65,6 +68,8 @@ $forceTfr = false;
 $forceDelays = false;
 $forceAq = false;
 $skipAq = false;
+$forceNews = false;
+$skipNews = false;
 $skipDelays = false;
 $skipTfr = false;
 $skipRipe = false;
@@ -113,6 +118,10 @@ foreach ($argv as $arg) {
         $forceIoda = true;
     } elseif ($arg === '--skip-ioda') {
         $skipIoda = true;
+    } elseif ($arg === '--force-news') {
+        $forceNews = true;
+    } elseif ($arg === '--skip-news') {
+        $skipNews = true;
     } elseif ($arg === '--skip-aircraft') {
         $skipAircraft = true;
     } elseif (strpos($arg, '--mock=') === 0) {
@@ -251,6 +260,28 @@ function runner_aq($force)
     return $info;
 }
 
+// RSS/Atom catalog. A failure here never changes the aircraft job's exit code.
+function runner_news($force)
+{
+    $t0 = microtime(true);
+    try {
+        $info = gsa_no_feeds_refresh($force);
+    } catch (Throwable $e) {
+        $info = array('ok' => false, 'error' => 'refresh failed');
+    }
+    $info['ms'] = $info['ms'] ?? (int) round((microtime(true) - $t0) * 1000);
+    if (empty($info['busy']) && empty($info['skipped'])) {
+        gsa_poll_status_note('news', $info);
+    }
+    return $info;
+}
+
+if ($job === 'news') {
+    $info = runner_news($forceNews);
+    runner_print(array('news' => $info));
+    exit(!empty($info['ok']) || !empty($info['busy']) || !empty($info['skipped']) ? 0 : 2);
+}
+
 if ($job === 'airquality') {
     $info = runner_aq($forceAq);
     runner_print(array('airquality' => $info));
@@ -338,6 +369,9 @@ if ($job === 'aircraft') {
     if (!$skipAq) {
         $out['airquality'] = runner_aq($forceAq);
     }
+    if (!$skipNews) {
+        $out['news'] = runner_news($forceNews);
+    }
     try {
         $out['outages'] = outages_regions_refresh();
     } catch (Throwable $e) {
@@ -350,7 +384,7 @@ if ($job === 'aircraft') {
 }
 
 if ($job !== 'grid') {
-    fwrite(STDERR, "Unknown job: $job (use grid, aircraft, jamming, space, ioda, ripe, tfr, delays, airquality, or status)\n");
+    fwrite(STDERR, "Unknown job: $job (use grid, aircraft, jamming, space, ioda, ripe, tfr, delays, airquality, news, or status)\n");
     exit(1);
 }
 

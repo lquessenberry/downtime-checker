@@ -27,3 +27,9 @@ primary_region = 'dfw'
   memory = '512mb'
   cpu_kind = 'shared'
   cpus = 1
+
+# Already attached to the stage machine. Leaving it out of this file makes
+# the next deploy ask to drop it. The app itself writes caches under /app/data.
+[[mounts]]
+  source = 'gsa_data'
+  destination = '/app/public/data'
