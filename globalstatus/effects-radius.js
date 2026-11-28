@@ -612,6 +612,9 @@ function formatYield(kt) {
   }
 
   function clearRings() {
+    if (root.GsaNukeDamage && typeof root.GsaNukeDamage.clear === "function") {
+      try { root.GsaNukeDamage.clear(); } catch (err) {}
+    }
     blasts.slice().forEach(function (blast) {
       dropCloud(blast);
       removeEntities(blast.entities);
@@ -698,6 +701,9 @@ function formatYield(kt) {
     }
     updateLede();
     positionOverlays();
+    if (root.GsaNukeDamage && typeof root.GsaNukeDamage.prefetch === "function") {
+      try { root.GsaNukeDamage.prefetch(lon, lat); } catch (err) {}
+    }
   }
 
   // Frame the largest ring for a blast at gz.
@@ -1028,6 +1034,9 @@ function formatYield(kt) {
     if (job.phase === "gif") stopSound("blast");
     removeGif(job);
     dropCloud(job);
+    if (root.GsaNukeDamage && typeof root.GsaNukeDamage.stop === "function") {
+      try { root.GsaNukeDamage.stop(); } catch (err) {}
+    }
     showIndicator(false);
     return true;
   }
@@ -1039,6 +1048,9 @@ function formatYield(kt) {
     clearLaunchTimers(job);
     removeGif(job);
     showIndicator(false);
+    if (root.GsaNukeDamage && typeof root.GsaNukeDamage.stop === "function") {
+      try { root.GsaNukeDamage.stop(); } catch (err) {}
+    }
     var blast = drawRingsOnGlobe(job.effects, true);
     if (job.cloud) {
       if (blast) blast.cloud = job.cloud;
@@ -1056,6 +1068,20 @@ function formatYield(kt) {
     job.phase = "gif";
     positionOverlays();
     if (!isMuted()) playSound("blast").catch(function () {});
+    if (root.GsaNukeDamage && typeof root.GsaNukeDamage.play === "function") {
+      try {
+        var started = root.GsaNukeDamage.play({
+          viewer: viewer,
+          gz: job.gz,
+          effects: job.effects,
+          job: job,
+          mobile: window.matchMedia && window.matchMedia("(max-width: 800px)").matches,
+          startCloud: function () { if (launch === job) startCloud(job); },
+          finish: function () { finishLaunch(job); }
+        });
+        if (started) return;
+      } catch (err) {}
+    }
     if (startCloud(job)) return;
     flyToEffects(job.gz, job.effects);
     if (gifFailed || typeof document === "undefined") {
@@ -1296,6 +1322,9 @@ function formatYield(kt) {
     opts = opts || {};
     viewer = opts.viewer || viewer;
     source = opts.source || source;
+    if (root.GsaNukeDamage && typeof root.GsaNukeDamage.bind === "function") {
+      try { root.GsaNukeDamage.bind({ viewer: viewer }); } catch (err) {}
+    }
     hooks.setCount = opts.setCount || hooks.setCount;
     hooks.statusLive = opts.statusLive || hooks.statusLive;
     if (bound) return;
