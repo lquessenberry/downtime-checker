@@ -1316,6 +1316,9 @@ function formatYield(kt) {
     }
     if (source) source.show = active;
     syncReopen();
+    if (root.GsaNukeDamage && typeof root.GsaNukeDamage.setLayerActive === "function") {
+      try { root.GsaNukeDamage.setLayerActive(active); } catch (err) {}
+    }
   }
 
   function bind(opts) {
