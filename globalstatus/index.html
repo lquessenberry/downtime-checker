@@ -104,7 +104,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128v4layers1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128v4layers2" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261127e" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261127mydev1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261127icon3" />
@@ -234,7 +234,7 @@
         // Portrait screens: the 9:16 picture fills the area above the text. Landscape: the 16:9
         // picture sits exactly where the video is drawn, so the fade has no jump.
         var portrait = box.width < box.height;
-        var src = portrait ? "/media/globalstatus-end-v4-9x16.jpg?v=20261128v4layers1" : "/media/globalstatus-end-v4-16x9.jpg?v=20261128v4layers1";
+        var src = portrait ? "/media/globalstatus-end-v4-9x16.jpg?v=20261128v4layers2" : "/media/globalstatus-end-v4-16x9.jpg?v=20261128v4layers2";
         if (src !== stillSrc) { stillSrc = src; still.src = src; }
         if (portrait) { still.style.left = "0px"; still.style.top = "0px"; still.style.width = box.width + "px"; still.style.height = box.height + "px"; }
         else { still.style.left = Math.round(left) + "px"; still.style.top = Math.round(top) + "px"; still.style.width = Math.round(w) + "px"; still.style.height = Math.round(hgt) + "px"; }
