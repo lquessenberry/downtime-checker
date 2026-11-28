@@ -16,6 +16,7 @@ if (!is_dir($dataDir)) {
 require $root . '/poll-lib.php';
 require $root . '/community-feed.php';
 require $root . '/live-cams.php';
+require $root . '/news-osint.php';
 
 // Web requests only. poll-runner.php (cron) loads this file for its functions.
 if (!defined('GSA_RUNNER')) {
@@ -62,6 +63,10 @@ function gsa_http_routes()
     // LIVE CAMS (live-cams.php): public camera lists, cached, plus the snapshot helper.
     if (strncmp($path, '/api/live-cams/', 15) === 0) {
         gsa_lc_routes($path, $method);
+    }
+    // NEWS & OSINT (news-osint.php): official headlines and GDELT pins, cached.
+    if (strncmp($path, '/api/news-osint/', 16) === 0) {
+        gsa_no_routes($path, $method);
     }
     if ($path === '/api/aircraft' && $method === 'GET') {
         json_out(200, gsa_cf_merge_aircraft(gsa_aircraft_snapshot()));

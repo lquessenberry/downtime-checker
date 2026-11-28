@@ -633,6 +633,10 @@ async function startGlobe() {
   if (window.GsaLiveCams) {
     try { window.GsaLiveCams.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Live Cams init failed", error); }
   }
+  // NEWS & OSINT (news-osint.js): headline panel plus GDELT pins, loaded per layer.
+  if (window.GsaNewsOsint) {
+    try { window.GsaNewsOsint.init({ viewer: () => state.viewer }); } catch (error) { console.warn("News OSINT init failed", error); }
+  }
   for (const key of Object.keys(state.layers)) setLayer(key, state.layers[key]);
   state.mapReady = true;
   viewer.camera.setView({
@@ -698,6 +702,13 @@ async function startGlobe() {
       if (viewer.selectedEntity) viewer.selectedEntity = undefined;
       if (!camHit.cluster) closeMapPopups();
       window.GsaLiveCams.open(camHit, showLive);
+      return;
+    }
+    const newsHit = window.GsaNewsOsint && window.GsaNewsOsint.pick(click.position);
+    if (newsHit) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      if (!newsHit.cluster) closeMapPopups();
+      window.GsaNewsOsint.open(newsHit, showLive);
       return;
     }
     const extraHit = window.GsaExtraLayers && window.GsaExtraLayers.pick(click.position);
@@ -1972,6 +1983,7 @@ function resetMap() {
   for (const key of Object.keys(state.layers)) setLayer(key, false);
   if (window.GsaExtraLayers) window.GsaExtraLayers.clearAll();
   if (window.GsaSdr) window.GsaSdr.clearAll();
+  if (window.GsaNewsOsint) window.GsaNewsOsint.clearAll();
   closeAircraft();
   closeConflict();
   hideOutageCard();
@@ -2056,7 +2068,7 @@ function syncLayerGroups() {
   for (const group of document.querySelectorAll(".rail .layer-group")) {
     const el = group.querySelector(".layer-group-count");
     if (!el) continue;
-    const n = group.querySelectorAll('[data-layer-toggle][aria-pressed="true"], [data-xl-toggle][aria-pressed="true"], [data-sdr-toggle][aria-pressed="true"], [data-cf-toggle][aria-pressed="true"], [data-lc-toggle][aria-pressed="true"]').length;
+    const n = group.querySelectorAll('[data-layer-toggle][aria-pressed="true"], [data-xl-toggle][aria-pressed="true"], [data-sdr-toggle][aria-pressed="true"], [data-cf-toggle][aria-pressed="true"], [data-lc-toggle][aria-pressed="true"], [data-no-toggle][aria-pressed="true"]').length;
     el.textContent = n ? `${n} ON` : "";
   }
 }
@@ -2072,6 +2084,7 @@ function clearLayers() {
   if (window.GsaSdr) window.GsaSdr.clearAll();
   if (window.GsaCommunity) window.GsaCommunity.clearAll();
   if (window.GsaLiveCams) window.GsaLiveCams.clearAll();
+  if (window.GsaNewsOsint) window.GsaNewsOsint.clearAll();
 }
 
 const VIEW_US = [-127, 22, -65, 51];
@@ -4438,6 +4451,7 @@ function showLive(item) {
 // The text of a live pin's info box. opts.list: for the nearby card's pin list (no
 // popup bookkeeping in the layer modules).
 function liveHtml(item, opts = {}) {
+  if (item.newsosint && window.GsaNewsOsint) return window.GsaNewsOsint.cardHtml(item);
   if (item.community) return communityHtml(item);
   let extra = "";
   if (item.layer === "aircraft") {

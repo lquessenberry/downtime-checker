@@ -109,6 +109,7 @@
   <link rel="stylesheet" href="/sdr-popup.css?v=20261127mydev1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261127icon3" />
   <link rel="stylesheet" href="/live-cams.css?v=20261128lc2" />
+  <link rel="stylesheet" href="/news-osint.css?v=20261128no1" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -608,6 +609,10 @@
       <details class="layer-group" id="group-livecams" data-layer-group="livecams">
         <summary class="layer-group-head"><span>LIVE CAMS</span><em class="layer-group-count"></em></summary>
       </details>
+      <!-- NEWS & OSINT (news-osint.js fills this): official headlines and global events. -->
+      <details class="layer-group" id="group-news-osint" data-layer-group="newsosint">
+        <summary class="layer-group-head"><span>NEWS &amp; OSINT</span><em class="layer-group-count"></em></summary>
+      </details>
       <details class="layer-group" id="group-space" data-layer-group="space">
         <summary class="layer-group-head"><span>SPACE</span><em class="layer-group-count"></em></summary>
         <button type="button" class="layer" data-layer-toggle="iss" aria-pressed="false"><span class="layer-name"><span class="swatch sw-iss"></span> ISS POSITION</span><span class="layer-meta"><em data-count="iss">—</em><span class="switch" aria-hidden="true"></span></span></button>
@@ -1099,7 +1104,7 @@
   <script src="/paranormal.js?v=20261126t"></script>
   <script src="/geocoder.js?v=20261127a"></script>
   <script src="/nearby.js?v=20261126l"></script>
-  <script src="/welcome.js?v=20261128lc1"></script>
+  <script src="/welcome.js?v=20261128no1"></script>
   <script src="/extra-layers-registry.js?v=20261127a"></script>
   <script src="/extra-layers.js?v=20261127a"></script>
   <script src="/custom-packs-loader.js?v=20261127a"></script>
@@ -1110,6 +1115,7 @@
   <script src="/sdr-popup.js?v=20261127meshwb1"></script>
   <script src="/community-layers.js?v=20261127icon2"></script>
   <script src="/live-cams.js?v=20261128lc2"></script>
-  <script src="/cesium.js?v=20261128lc1"></script>
+  <script src="/news-osint.js?v=20261128no2"></script>
+  <script src="/cesium.js?v=20261128no1"></script>
 </body>
 </html>

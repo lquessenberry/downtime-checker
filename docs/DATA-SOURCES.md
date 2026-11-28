@@ -95,3 +95,13 @@ Do not cron designation dumps into git. Source addresses stay on the claim. NUCL
 - HealthMap: credit Boston Children's Hospital / healthmap.org. Aggregates news, ProMED, WHO, etc.
 - GIDEON: credit gideononline.com. Public events feed is free to view; bulk licensed API is not. Do not scrape the paid app UI.
 - Do not use ADS-B Exchange as a bulk API. Do not store church FTP logins.
+
+## NEWS & OSINT
+
+Headlines come from official first-party RSS and Atom documents on each publisher's own host. The server keeps a short cache (about 15 minutes) of the title, a short snippet, the outlet name, and the time. The five-minute server job checks each feed when that cache is older than 15 minutes (`gsa_no_feeds_refresh`). A page view still refreshes a layer the job has not updated. Article pages are not fetched. Cards do not link out and do not show addresses.
+
+GDELT Events 2.0 is the pin layer. The 15-minute export is read from the GDELT Project's public file list, filtered to recent protest, conflict, and threat events that have a location, and cached on the server. Each refresh reads only a few new files, then keeps filling the last day on later requests. Any use, including commercial use, credits the GDELT Project. That credit lives in this file, not as a link on a card.
+
+The catalog is the verified keyless set and sits inside the 120–200 target. A feed is added only after a keyless check on the publisher's own host. Same-publisher redirects stay on the allowlist. No API keys, no social networks, no ACLED, and no Google News wrappers.
+
+A story is placed on the globe when the feed itself includes a point, or when the headline or snippet names one city, country, or US state. Cities are GeoNames populated places (CC BY 4.0), the same file used for network outages. Countries and US states use the points already shipped for internet outages. A name that matches several far-apart places stays in the panel, and so does a common word that is also a town unless the country or region is named beside it. The pin is where the story happens, not where the newsroom is. The existing earthquake layer is unchanged.
