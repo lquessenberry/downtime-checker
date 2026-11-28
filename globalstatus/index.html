@@ -154,10 +154,35 @@
         background: #000;
         border-top: 0;
         box-sizing: border-box;
+        text-align: center;
       }
-      html[data-splash="video-v4"] #boot-splash .boot-term { width: min(100%, 760px); margin: 0 auto; }
-      html[data-splash="video-v4"] #boot-splash .boot-title { font-size: clamp(18px, 4.6vw, 28px); letter-spacing: 0.2em; }
-      html[data-splash="video-v4"] #boot-splash .boot-log p { font-size: clamp(11px, 2.8vw, 14px); line-height: 1.6; }
+      html[data-splash="video-v4"] #boot-splash .boot-term { width: min(100%, 760px); margin: 0 auto; text-align: center; }
+      html[data-splash="video-v4"] #boot-splash .boot-title {
+        font-size: clamp(18px, 4.6vw, 28px);
+        letter-spacing: 0.2em;
+        text-align: center;
+        padding-left: 0.2em; /* offset trailing letter-spacing so the title's visual center matches the pane */
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-log,
+      html[data-splash="video-v4"] #boot-splash .boot-log p {
+        font-size: clamp(11px, 2.8vw, 14px);
+        line-height: 1.6;
+        text-align: center;
+        padding-left: 0;
+        text-indent: 0;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-log p.is-final {
+        transform-origin: center center;
+        padding-left: 0.14em;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-visual #boot-still {
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
       html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers {
         position: relative;
         left: auto;
@@ -261,7 +286,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128fw2" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128fw3" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261128fix1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
@@ -478,17 +503,30 @@
       video.parentNode.appendChild(still);
       var stillOn = false, stillSrc = "";
       function layoutStill(box, left, top, w, hgt) {
-        // Portrait screens: the 9:16 picture fills the area above the text. Landscape: the 16:9
-        // picture sits exactly where the video is drawn, so the fade has no jump.
+        // Portrait: the 9:16 picture fills the area above the text.
+        // Desktop split: fill the same right-pane box as the video (cover, flush,
+        // edge to edge). Other landscape: sit exactly where the video is drawn.
         var portrait = box.width < box.height;
+        var desktop = isDesktopSplit();
         var src = portrait
-          ? "/media/globalstatus-end-v4-9x16.jpg?v=20261128fw1"
-          : (isDesktopSplit()
-            ? "/media/globalstatus-end-v4-16x9-1440.jpg?v=20261128fw1"
-            : "/media/globalstatus-end-v4-16x9.jpg?v=20261128fw1");
+          ? "/media/globalstatus-end-v4-9x16.jpg?v=20261128fw3"
+          : (desktop
+            ? "/media/globalstatus-end-v4-16x9-1440.jpg?v=20261128fw3"
+            : "/media/globalstatus-end-v4-16x9.jpg?v=20261128fw3");
         if (src !== stillSrc) { stillSrc = src; still.src = src; }
-        if (portrait) { still.style.left = "0px"; still.style.top = "0px"; still.style.width = box.width + "px"; still.style.height = box.height + "px"; }
-        else { still.style.left = Math.round(left) + "px"; still.style.top = Math.round(top) + "px"; still.style.width = Math.round(w) + "px"; still.style.height = Math.round(hgt) + "px"; }
+        if (portrait || desktop) {
+          still.style.left = "0px";
+          still.style.top = "0px";
+          still.style.width = "100%";
+          still.style.height = "100%";
+          still.style.objectFit = "cover";
+          still.style.objectPosition = "center";
+        } else {
+          still.style.left = Math.round(left) + "px";
+          still.style.top = Math.round(top) + "px";
+          still.style.width = Math.round(w) + "px";
+          still.style.height = Math.round(hgt) + "px";
+        }
       }
       var layersOn = 0;
       var countEl = head.querySelector("em");
