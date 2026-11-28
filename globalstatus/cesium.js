@@ -282,12 +282,14 @@ function dismissBootSplash() {
   }
   splash.dataset.done = "1";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const quick = window.__bootSkipped || splash.classList.contains("is-quick");
+  if (quick) splash.classList.add("is-quick");
   splash.classList.add("is-done");
   const remove = () => { if (splash.parentNode) splash.remove(); };
   if (reduce) remove();
   else {
     splash.addEventListener("transitionend", remove, { once: true });
-    window.setTimeout(remove, 1300);
+    window.setTimeout(remove, quick ? 400 : 1300);
   }
 }
 

@@ -86,6 +86,32 @@
     html[data-splash="video-v4"] #boot-splash .boot-log p.is-final { color: #fff; letter-spacing: 0.14em; font-weight: 700; animation: boot-final-pop 0.55s cubic-bezier(0.2, 1.3, 0.4, 1); transform-origin: left center; }
     @keyframes boot-final-pop { 0% { opacity: 0; transform: scale(0.94); } 100% { opacity: 1; transform: scale(1); } }
     @media (prefers-reduced-motion: reduce) { html[data-splash="video-v4"] #boot-layers, html[data-splash="video-v4"] #boot-layers * { transition: none !important; animation: none !important; } }
+    /* ACCESS COMMAND CENTER: a layer-styled skip control. Starts OFF like the other rows,
+       turns ON as the last toggle just as the site opens. Click or Esc skips now. */
+    html[data-splash] #boot-splash.is-done.is-quick { transition: opacity 0.2s ease; }
+    #boot-launch-wrap { position: absolute; z-index: 4; box-sizing: border-box; width: 256px; max-width: calc(100% - 24px); padding: 8px; font-family: ui-monospace, "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); pointer-events: auto; }
+    @media (max-width: 800px) { #boot-launch-wrap { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; } }
+    #boot-splash .boot-launch { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 3px 6px; box-sizing: border-box; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #7f97a1; opacity: 0.55; font-family: inherit; font-size: 10.5px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; cursor: pointer; pointer-events: auto; -webkit-appearance: none; appearance: none; transition: opacity 0.25s ease, color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; }
+    html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch { grid-column: 1 / -1; min-height: 44px; pointer-events: auto; cursor: pointer; font-family: inherit; text-align: left; text-transform: uppercase; margin: 0; -webkit-appearance: none; appearance: none; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { min-height: 44px; padding: 3px 6px; gap: 8px; font-size: 10.5px; letter-spacing: 0.04em; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 22px; width: 22px; height: 22px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 15px; height: 15px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-switch { flex-basis: 26px; width: 26px; height: 13px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch.on .bl-switch::after { left: 15px; width: 9px; height: 9px; }
+    @media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { min-height: 44px; padding: 3px 6px; font-size: 10.5px; line-height: 1.15; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 22px; width: 22px; height: 22px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 15px; height: 15px; } }
+    #boot-splash .boot-launch:hover, #boot-splash .boot-launch:focus-visible { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.5); background: rgba(120, 190, 210, 0.14); outline: none; }
+    #boot-splash .boot-launch:focus-visible { box-shadow: 0 0 0 1px #d7e6ea; }
+    #boot-splash .boot-launch.on { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.28); background: rgba(120, 190, 210, 0.1); }
+    #boot-splash .boot-launch.just-on { animation: boot-layer-pop 0.8s ease-out; }
+    #boot-launch-wrap .bl-icon { flex: 0 0 22px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: #7f97a1; background: rgba(120, 190, 210, 0.08); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 4px; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+    #boot-launch-wrap .bl-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+    #boot-launch-wrap .bl-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+    #boot-launch-wrap .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #243038; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
+    #boot-launch-wrap .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #7f97a1; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
+    #boot-launch-wrap .boot-launch.on .bl-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
+    #boot-launch-wrap .boot-launch.on .bl-switch { background: rgba(18, 183, 106, 0.28); }
+    #boot-launch-wrap .boot-launch.on .bl-switch::after { left: 15px; background: #12b76a; }
+    @media (prefers-reduced-motion: reduce) { #boot-splash .boot-launch, #boot-splash .boot-launch * { animation: none !important; } }
   </style>
   <!-- Phone numbers in cards stay plain text: no automatic tel: links on phones. -->
   <meta name="format-detection" content="telephone=no, address=no, email=no" />
@@ -104,7 +130,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128y" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128z" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261127f" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128q" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128o" />
@@ -137,6 +163,67 @@
     // Terminal lines are driven by the video clock (video.currentTime), so they stay in
     // step if the video buffers or pauses. If the video is blocked, errors or never starts,
     // a wall-clock timer runs the same schedule so the site never sticks on the splash.
+
+    // ACCESS COMMAND CENTER: looks like a layer row. It stays OFF until the end of the
+    // splash, then toggles on like the others just as the site opens. A click
+    // or Esc any time before that skips straight to the site (quick fade).
+    var LAUNCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><rect x="6.4" y="11" width="11.2" height="9.2" rx="1.7"/><circle cx="12" cy="15.3" r="1.05"/><path d="M12 16.35v1.55"/><path class="lock-closed" d="M8.3 11V8.15a3.7 3.7 0 0 1 7.4 0V11"/><path class="lock-open" d="M8.3 11V8.15a3.7 3.7 0 0 1 7.4 0"/></svg>';
+    function turnLaunchOn() {
+      var btn = document.getElementById("boot-launch");
+      if (btn && !btn.classList.contains("on")) {
+        btn.classList.add("on");
+        btn.classList.add("just-on");
+      }
+    }
+    function skipIntro() {
+      if (window.__bootSkipped || window.__bootLogDone) return;
+      window.__bootSkipped = true;
+      var splash = document.getElementById("boot-splash");
+      if (splash) splash.classList.add("is-quick");
+      turnLaunchOn();
+      try {
+        var v = document.getElementById("boot-video");
+        if (v) { v.pause(); v.removeAttribute("autoplay"); }
+      } catch (e) {}
+      var still = document.getElementById("boot-still");
+      if (still) still.classList.remove("is-on");
+      // Brief ON flash (~200 ms) so the row lights up like the other layers, then skip.
+      window.setTimeout(function () {
+        if (typeof window.__bootSkipFinish === "function") window.__bootSkipFinish();
+        else window.__bootLogDone = true;
+      }, 200);
+    }
+    function mountLaunch(parent, standalone) {
+      if (!parent) return null;
+      if (document.getElementById("boot-launch")) return document.getElementById("boot-launch");
+      var host = parent;
+      if (standalone) {
+        host = document.createElement("div");
+        host.id = "boot-launch-wrap";
+        parent.appendChild(host);
+      }
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "boot-launch";
+      btn.className = standalone ? "boot-launch" : "bl-row boot-launch";
+      btn.setAttribute("aria-label", "Skip intro");
+      btn.innerHTML = '<span class="bl-icon">' + LAUNCH_ICON + '</span><span class="bl-name">ACCESS COMMAND CENTER</span><span class="bl-switch"></span>';
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        skipIntro();
+      });
+      host.appendChild(btn);
+      return btn;
+    }
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      var splash = document.getElementById("boot-splash");
+      if (!splash || splash.dataset.done === "1" || splash.classList.contains("is-done")) return;
+      event.preventDefault();
+      skipIntro();
+    });
+
     function runVideoV4() {
       var LINES = [
         [1.3, "> AUTHENTICATING OPERATOR SESSION..."],
@@ -222,6 +309,7 @@
         list.appendChild(lr);
         lrows.push(lr);
       }
+      mountLaunch(list, false);
       video.parentNode.appendChild(panel);
       var still = document.createElement("img");
       still.id = "boot-still";
@@ -258,7 +346,6 @@
         if (!stillOn && tt >= STILL_AT) {
           stillOn = true;
           still.classList.add("is-on");
-          panel.classList.add("is-out");
           T.still = { at: STILL_AT, t: Math.round(tt * 1000) / 1000, video: Math.round((video.currentTime || 0) * 1000) / 1000, ended: !!video.ended };
         }
       }
@@ -292,6 +379,10 @@
       video.addEventListener("loadedmetadata", placePanel);
       if (window.ResizeObserver) { try { new ResizeObserver(placePanel).observe(video.parentNode); } catch (e) {} }
       // Title stays visible from the start, matching classic.
+      // Toggle ACCESS COMMAND CENTER on 0.4 s before the site fade so the same pop
+      // animation as the other rows is visible just as the splash opens the site.
+      var LAUNCH_AT = FADE_AT - 0.4;
+      var launchOn = false;
       var shown = 0;
       var done = false;
       function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
@@ -312,6 +403,7 @@
         T.fadeVideoT = video ? Math.round(video.currentTime * 1000) / 1000 : -1;
         window.__bootLogDone = true;
       }
+      window.__bootSkipFinish = finish;
       function fallback(reason) {
         if (T.mode === "timer") return;
         T.mode = "timer";
@@ -323,6 +415,7 @@
         T.mode = "static";
         for (var n = 0; n < LINES.length; n += 1) reveal(n, 0);
         layersTick(1e9);
+        turnLaunchOn();
         window.setTimeout(finish, 1200);
         return;
       }
@@ -357,6 +450,7 @@
         lastTick = n2;
         layersTick(t);
         stillTick(t);
+        if (!launchOn && t >= LAUNCH_AT) { launchOn = true; turnLaunchOn(); }
         while (shown < LINES.length && t >= LINES[shown][0]) reveal(shown, t);
         if (t >= FADE_AT || n2 - pageStart > HARD_LIMIT) {
           while (shown < LINES.length) reveal(shown, t);
@@ -419,6 +513,9 @@
         rows.push(row);
       }
       title.style.visibility = "hidden";
+      mountLaunch(video.parentNode, true);
+      var LAUNCH_AT = FADE_AT - 0.4;
+      var launchOn = false;
       var shown = 0;
       var done = false;
       function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
@@ -438,6 +535,7 @@
         T.fadeVideoT = video ? Math.round(video.currentTime * 1000) / 1000 : -1;
         window.__bootLogDone = true;
       }
+      window.__bootSkipFinish = finish;
       function fallback(reason) {
         if (T.mode === "timer") return;
         T.mode = "timer";
@@ -448,6 +546,7 @@
         try { if (video) { video.removeAttribute("autoplay"); video.pause(); } } catch (e) {}
         T.mode = "static";
         for (var n = 0; n < LINES.length; n += 1) reveal(n, 0);
+        turnLaunchOn();
         window.setTimeout(finish, 1200);
         return;
       }
@@ -474,6 +573,7 @@
           if (vt > t + 0.05 && !video.paused) { t = vt; T.mode = "video"; lastVt = vt; lastProgress = n2; started = true; }
         }
         lastTick = n2;
+        if (!launchOn && t >= LAUNCH_AT) { launchOn = true; turnLaunchOn(); }
         while (shown < LINES.length && t >= LINES[shown][0]) reveal(shown, t);
         if (t >= FADE_AT || n2 - pageStart > HARD_LIMIT) {
           while (shown < LINES.length) reveal(shown, t);
@@ -506,6 +606,14 @@
       v.loop = true; v.autoplay = true;
       v.src = "/start-satellite.mp4?v=20261127b";
       var p0 = v.play(); if (p0 && p0.catch) p0.catch(function () {});
+      mountLaunch(v.parentNode, true);
+      var classicDone = false;
+      function classicFinish() {
+        if (classicDone) return;
+        classicDone = true;
+        window.__bootLogDone = true;
+      }
+      window.__bootSkipFinish = classicFinish;
       var log = document.getElementById("boot-log");
       var reduce = false;
       try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
@@ -528,15 +636,21 @@
       }
       if (reduce) {
         for (var n = 0; n < slots.length; n += 1) reveal(n);
-        window.__bootLogDone = true;
+        turnLaunchOn();
+        classicFinish();
         return;
       }
       var i = 0;
       function step() {
+        if (classicDone) return;
         reveal(i);
         i += 1;
         if (i < slots.length) window.setTimeout(step, 700);
-        else window.setTimeout(function () { window.__bootLogDone = true; }, 800);
+        else {
+          // Last line is up; toggle ACCESS COMMAND CENTER on, then open the site.
+          window.setTimeout(function () { if (!classicDone) turnLaunchOn(); }, 400);
+          window.setTimeout(function () { classicFinish(); }, 800);
+        }
       }
       window.setTimeout(step, 400);
     }
@@ -1099,7 +1213,7 @@
   <script src="/paranormal.js?v=20261127b"></script>
   <script src="/geocoder.js?v=20261127c"></script>
   <script src="/nearby.js?v=20261127b"></script>
-  <script src="/welcome.js?v=20261128w"></script>
+  <script src="/welcome.js?v=20261128z"></script>
   <script src="/extra-layers-registry.js?v=20261127b"></script>
   <script src="/extra-layers.js?v=20261127b"></script>
   <script src="/custom-packs-loader.js?v=20261127b"></script>
@@ -1110,6 +1224,6 @@
   <script src="/sdr-popup.js?v=20261128u"></script>
   <script src="/community-layers.js?v=20261128n"></script>
   <script src="/live-cams.js?v=20261128w"></script>
-  <script src="/cesium.js?v=20261128w"></script>
+  <script src="/cesium.js?v=20261128z"></script>
 </body>
 </html>
