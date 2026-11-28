@@ -374,7 +374,7 @@
         syncSwitches();
         return;
       }
-      if (event.target.closest("[data-no-ui]")) return;
+      if (event.target.closest("[data-no-ui], [data-no-item]")) return;
       var xlBtn = event.target.closest("[data-welcome-xl]");
       if (xlBtn) {
         stopSpin();

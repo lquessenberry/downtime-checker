@@ -60,13 +60,14 @@
       `<span class="layer-name"><span class="swatch" style="background:${l.color}"></span> ${esc(l.name)}</span>` +
       `<span class="layer-meta"><em data-no-count="${l.key}">—</em><span class="switch" aria-hidden="true"></span></span></button>` +
       `<p class="sw-note no-note" data-no-note="${l.key}" hidden></p>`).join("") +
-      `<div class="no-panel" id="no-panel" hidden></div>`;
+      `<div class="no-panel" hidden></div>`;
   }
   function pickerHtml() {
     return LAYERS.map((l) =>
       `<button type="button" class="welcome-xl no-layer" data-welcome-no="${l.key}" aria-pressed="false" title="${attr(l.desc)}">` +
       `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-no-count="${l.key}">—</em>` +
       `<span class="switch" aria-hidden="true"></span></button>`).join("") +
+      `<div class="no-panel" hidden></div>` +
       `<p class="gsr-note no-pnote" data-no-ui>Official headlines and global events. Lists load when a layer is switched on. Event pins cluster; tap a cluster to zoom in.</p>`;
   }
   function buildRail() {
@@ -82,7 +83,12 @@
           setActive(b.getAttribute("data-no-toggle"), b.getAttribute("aria-pressed") !== "true");
           return;
         }
-        const row = ev.target.closest("[data-no-item]");
+      });
+    }
+    if (!document.documentElement.dataset.noRows) {
+      document.documentElement.dataset.noRows = "1";
+      document.addEventListener("click", (ev) => {
+        const row = ev.target.closest(".no-row[data-no-item]");
         if (!row) return;
         ev.preventDefault();
         const item = findItem(row.getAttribute("data-no-item"));
@@ -109,12 +115,14 @@
   }
 
   function renderPanel() {
-    const panel = document.getElementById("no-panel");
-    if (!panel) return;
+    const panels = document.querySelectorAll(".no-panel");
+    if (!panels.length) return;
     const on = RSS.filter((k) => S(k).on);
     if (!on.length) {
-      panel.hidden = true;
-      panel.innerHTML = "";
+      for (const panel of panels) {
+        panel.hidden = true;
+        panel.innerHTML = "";
+      }
       return;
     }
     const seen = {};
@@ -137,8 +145,10 @@
     else if (!view.length) html = `<p class="no-empty">No headlines right now.</p>`;
     else html = view.map(rowHtml).join("");
     if (stale) html += `<p class="no-stale">Some sources are stale.</p>`;
-    if (panel.innerHTML !== html) panel.innerHTML = html;
-    panel.hidden = false;
+    for (const panel of panels) {
+      if (panel.innerHTML !== html) panel.innerHTML = html;
+      panel.hidden = false;
+    }
   }
 
   function render() {
