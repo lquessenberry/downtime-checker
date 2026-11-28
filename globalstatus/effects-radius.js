@@ -151,6 +151,22 @@ function formatYield(kt) {
     return text;
   }
 
+  function formatRadiusParts(miles) {
+    if (!(miles > 0) || !isFinite(miles)) return { mi: "—", km: "—", m: "—" };
+    var km = miles * MILES_TO_KM;
+    return { mi: round(miles) + " mi", km: round(km) + " km", m: round(km * 1000) + " m" };
+  }
+
+  function distanceMiles(lon1, lat1, lon2, lat2) {
+    var R = 3958.8;
+    var p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+    var dphi = (lat2 - lat1) * Math.PI / 180;
+    var dl = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dphi / 2) * Math.sin(dphi / 2) +
+      Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
   function row(name, meaning, miles, group, color) {
     var cls = group ? "group" : "";
     var value = (typeof miles === "string") ? miles : formatRadiusMiKm(miles);
@@ -346,7 +362,220 @@ function formatYield(kt) {
       popup.hidden = true;
       popup.classList.remove("mobile-sheet");
     }
+    hideRingCard();
     syncReopen();
+  }
+
+  var shownRing = null;
+  var ringClickPos = null;
+
+  function hideRingCard() {
+    var card = el("effects-ring-card");
+    shownRing = null;
+    if (card) card.hidden = true;
+  }
+
+  function showRingCard(blast, ring, position) {
+    var card = el("effects-ring-card");
+    if (!card || !ring) return;
+    // Don't use hidePopup() here — that would recurse into hideRingCard.
+    var popup = el("effects-results");
+    if (shownBlast) savedBlast = shownBlast;
+    shownBlast = null;
+    if (popup) {
+      popup.hidden = true;
+      popup.classList.remove("mobile-sheet");
+    }
+    shownRing = { blast: blast, ring: ring };
+    ringClickPos = position || null;
+    var swatch = el("effects-ring-swatch");
+    var name = el("effects-ring-name");
+    var meaning = el("effects-ring-meaning");
+    var mi = el("effects-ring-mi");
+    var km = el("effects-ring-km");
+    var meters = el("effects-ring-m");
+    if (swatch) swatch.style.background = ring.color || "#9fd4e2";
+    if (name) name.textContent = ring.name;
+    if (meaning) meaning.textContent = ring.meaning || "";
+    var parts = formatRadiusParts(ring.miles);
+    if (mi) mi.textContent = parts.mi;
+    if (km) km.textContent = parts.km;
+    if (meters) meters.textContent = parts.m;
+    card.hidden = false;
+    if (isMobile()) {
+      var hud = el("effects-hud");
+      if (hud) hud.hidden = true;
+    }
+    positionRingCard();
+    syncReopen();
+  }
+
+  function positionRingCard() {
+    var card = el("effects-ring-card");
+    if (!card || card.hidden || !viewer) return;
+    if (isMobile()) {
+      card.style.left = "";
+      card.style.top = "";
+      card.style.transform = "";
+      return;
+    }
+    var host = document.getElementById("cesium") || document.querySelector(".stage");
+    var rect = host ? host.getBoundingClientRect() : { left: 12, top: 12, right: window.innerWidth - 12, bottom: window.innerHeight - 12 };
+    var w = card.offsetWidth || 320;
+    var h = card.offsetHeight || 200;
+    var pad = 12;
+    var cx, cy;
+    if (ringClickPos && viewer.scene && viewer.scene.canvas) {
+      var crect = viewer.scene.canvas.getBoundingClientRect();
+      cx = crect.left + ringClickPos.x;
+      cy = crect.top + ringClickPos.y;
+    } else {
+      cx = rect.right - w / 2;
+      cy = rect.top + 40;
+    }
+    var label = el("effects-gz-label");
+    var lr = label && !label.hidden ? label.getBoundingClientRect() : null;
+    function overlaps(x, y, box) {
+      if (!box) return false;
+      return !(x + w + 8 < box.left || x - 8 > box.right || y + h + 8 < box.top || y - 8 > box.bottom);
+    }
+    function clamp(x, y) {
+      x = Math.max(rect.left + pad, Math.min(x, rect.right - w - pad));
+      y = Math.max(rect.top + pad, Math.min(y, rect.bottom - h - pad));
+      return [x, y];
+    }
+    var candidates = [
+      [cx + 16, cy - h / 2],
+      [cx - w - 16, cy - h / 2],
+      [cx + 16, cy + 18],
+      [cx - w - 16, cy + 18],
+      [cx - w / 2, cy + 24],
+      [cx + 16, cy - h - 16],
+      [cx - w - 16, cy - h - 16],
+      [rect.right - w - pad, rect.top + pad],
+      [rect.left + pad, rect.top + pad],
+      [rect.right - w - pad, rect.bottom - h - pad],
+      [rect.left + pad, rect.bottom - h - pad]
+    ];
+    var chosen = null;
+    for (var i = 0; i < candidates.length; i++) {
+      var p = clamp(candidates[i][0], candidates[i][1]);
+      if (overlaps(p[0], p[1], lr)) continue;
+      chosen = p;
+      break;
+    }
+    if (!chosen) chosen = clamp(cx + 16, cy - 20);
+    card.style.left = Math.round(chosen[0]) + "px";
+    card.style.top = Math.round(chosen[1]) + "px";
+    card.style.transform = "none";
+  }
+
+  function canvasToStage(pos) {
+    if (!pos || !viewer || !viewer.scene) return null;
+    var canvas = viewer.scene.canvas;
+    var stage = document.querySelector(".stage") || canvas;
+    var crect = canvas.getBoundingClientRect();
+    var srect = stage.getBoundingClientRect();
+    return { x: crect.left - srect.left + pos.x, y: crect.top - srect.top + pos.y, cw: canvas.clientWidth, ch: canvas.clientHeight };
+  }
+
+  function projectLonLat(lon, lat) {
+    if (!viewer) return null;
+    var cartesian = Cesium.Cartesian3.fromDegrees(lon, lat);
+    var pos = Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene, cartesian);
+    if (!pos || !isFinite(pos.x) || !isFinite(pos.y)) return null;
+    return pos;
+  }
+
+  function positionOverlays() {
+    var aim = el("effects-aim");
+    var label = el("effects-gz-label");
+    function samePoint(a, b) {
+      return a && b && Math.abs(a.lon - b.lon) < 1e-7 && Math.abs(a.lat - b.lat) < 1e-7;
+    }
+    var detonatedHere = Boolean(launch && launch.phase && launch.phase !== "alarm" && samePoint(launch.gz, groundZero));
+    blasts.forEach(function (b) {
+      if (samePoint(b.groundZero, groundZero)) detonatedHere = true;
+    });
+    var showAim = Boolean(groundZero && !detonatedHere);
+    if (aim) {
+      if (showAim && groundZero) {
+        var ap = projectLonLat(groundZero.lon, groundZero.lat);
+        var st = ap && canvasToStage(ap);
+        if (st && st.x >= -40 && st.y >= -40 && st.x <= st.cw + 40 && st.y <= st.ch + 40) {
+          aim.hidden = false;
+          aim.style.left = Math.round(st.x) + "px";
+          aim.style.top = Math.round(st.y) + "px";
+        } else {
+          aim.hidden = true;
+        }
+      } else {
+        aim.hidden = true;
+      }
+    }
+    var gzItem = null;
+    if (launch && launch.phase && launch.phase !== "alarm" && launch.gz) {
+      gzItem = { gz: launch.gz, text: "Ground zero · " + formatYield(launch.effects.kt) };
+    } else if (currentBlast) {
+      gzItem = { gz: currentBlast.groundZero, text: "Ground zero · " + formatYield(currentBlast.effects.kt) };
+    } else if (blasts.length) {
+      var last = blasts[blasts.length - 1];
+      gzItem = { gz: last.groundZero, text: "Ground zero · " + formatYield(last.effects.kt) };
+    }
+    if (label) {
+      if (!gzItem) {
+        label.hidden = true;
+      } else {
+        var gp = projectLonLat(gzItem.gz.lon, gzItem.gz.lat);
+        var gs = gp && canvasToStage(gp);
+        if (!gs) {
+          label.hidden = true;
+        } else {
+          label.hidden = false;
+          if (label.dataset.text !== gzItem.text) {
+            label.innerHTML = '<span class="gz-dot"></span>' + gzItem.text;
+            label.dataset.text = gzItem.text;
+          }
+          var lw = label.offsetWidth || 160;
+          var lh = label.offsetHeight || 28;
+          var pad = 8;
+          var x = gs.x - lw / 2;
+          var y = gs.y + 36;
+          if (y + lh > gs.ch - pad) {
+            // Stay out of the cloud (never flip above the point). Slide to the side.
+            y = Math.max(pad, gs.ch - lh - pad);
+            x = gs.x + 28;
+            if (x + lw > gs.cw - pad) x = gs.x - lw - 28;
+          }
+          x = Math.max(pad, Math.min(x, gs.cw - lw - pad));
+          y = Math.max(pad, Math.min(y, gs.ch - lh - pad));
+          label.style.left = Math.round(x) + "px";
+          label.style.top = Math.round(y) + "px";
+        }
+      }
+    }
+    positionRingCard();
+  }
+
+  // Innermost ring whose radius contains the tap, by ground distance from
+  // that blast's ground zero. Overlapping fills therefore resolve correctly.
+  function ringAt(lon, lat) {
+    var best = null;
+    var bestDist = Infinity;
+    blasts.forEach(function (blast) {
+      var d = distanceMiles(lon, lat, blast.groundZero.lon, blast.groundZero.lat);
+      var inner = null;
+      (blast.effects.rings || []).forEach(function (ring) {
+        if (ring.miles > 0 && isFinite(ring.miles) && d <= ring.miles) {
+          if (!inner || ring.miles < inner.miles) inner = ring;
+        }
+      });
+      if (inner && d < bestDist) {
+        best = { blast: blast, ring: inner };
+        bestDist = d;
+      }
+    });
+    return best;
   }
 
   function removeEntities(list) {
@@ -410,6 +639,7 @@ function formatYield(kt) {
     shownBlast = null;
     hidePopup();
     updateLede();
+    positionOverlays();
     if (typeof hooks.statusLive === "function") hooks.statusLive();
   }
 
@@ -460,13 +690,14 @@ function formatYield(kt) {
     if (!active || !source || typeof Cesium === "undefined") return;
     groundZero = { lon: lon, lat: lat };
     currentBlast = null;
-    var position = Cesium.Cartesian3.fromDegrees(lon, lat);
+    // No red "Ground zero" pin or label until the bomb detonates. A neutral
+    // slate/cyan targeting reticle (HTML) marks the aim point instead.
     if (markerEntity) {
-      markerEntity.position = position;
-    } else {
-      markerEntity = source.entities.add(markerOptions(position, "Ground zero", "effects-ground-zero"));
+      try { source.entities.remove(markerEntity); } catch (err) {}
+      markerEntity = null;
     }
     updateLede();
+    positionOverlays();
   }
 
   // Frame the largest ring for a blast at gz.
@@ -542,18 +773,13 @@ function formatYield(kt) {
       edge._effectsBlast = blast;
       blast.entities.push(edge);
     });
-    // The pending ground-zero pin becomes this blast's own marker.
-    var markerText = "Ground zero · " + formatYield(effects.kt);
+    // No entity label at the hypocenter — the mushroom stem would cover it.
+    // The "Ground zero · yield" chip is an HTML overlay sitting below the cloud.
     if (markerEntity) {
-      source.entities.remove(markerEntity);
+      try { source.entities.remove(markerEntity); } catch (err) {}
       markerEntity = null;
     }
-    blast.marker = source.entities.add(markerOptions(
-      Cesium.Cartesian3.fromDegrees(blast.groundZero.lon, blast.groundZero.lat),
-      markerText,
-      "effects-ground-zero-" + blast.id
-    ));
-    blast.marker._effectsBlast = blast;
+    blast.marker = null;
     blasts.push(blast);
     currentBlast = blast;
     rebuildRingList();
@@ -605,6 +831,7 @@ function formatYield(kt) {
     if (popupNote) popupNote.textContent = effects.note;
     if (rows) rows.innerHTML = effects.html;
     if (!popup) return;
+    hideRingCard();
     shownBlast = blast || null;
     if (shownBlast) savedBlast = shownBlast;
     popup.hidden = false;
@@ -827,6 +1054,7 @@ function formatYield(kt) {
     clearLaunchTimers(job);
     stopSound("alarm");
     job.phase = "gif";
+    positionOverlays();
     if (!isMuted()) playSound("blast").catch(function () {});
     if (startCloud(job)) return;
     flyToEffects(job.gz, job.effects);
@@ -1023,19 +1251,27 @@ function formatYield(kt) {
 
   function handleClick(position) {
     if (!active || !viewer) return false;
-    var hit = blastAt(position);
-    if (hit) return openBlast(hit);
     var cartesian = viewer.camera.pickEllipsoid(position, viewer.scene.globe.ellipsoid);
+    if (cartesian) {
+      var carto = Cesium.Cartographic.fromCartesian(cartesian);
+      var lon = Cesium.Math.toDegrees(carto.longitude);
+      var lat = Cesium.Math.toDegrees(carto.latitude);
+      var ringHit = ringAt(lon, lat);
+      if (ringHit) {
+        showRingCard(ringHit.blast, ringHit.ring, position);
+        return true;
+      }
+    }
     if (!cartesian) return false;
-    var carto = Cesium.Cartographic.fromCartesian(cartesian);
+    var carto2 = Cesium.Cartographic.fromCartesian(cartesian);
     // A new spot cancels a launch in progress, closes the last results and
     // brings the settings back.
     cancelLaunch();
     hidePopup();
     showHud();
     setGroundZero(
-      Cesium.Math.toDegrees(carto.longitude),
-      Cesium.Math.toDegrees(carto.latitude)
+      Cesium.Math.toDegrees(carto2.longitude),
+      Cesium.Math.toDegrees(carto2.latitude)
     );
     return true;
   }
@@ -1087,6 +1323,8 @@ function formatYield(kt) {
       });
     }
     if (closeBtn) closeBtn.addEventListener("click", hidePopup);
+    var ringClose = el("effects-ring-close");
+    if (ringClose) ringClose.addEventListener("click", hideRingCard);
     var openHud = el("open-effects-hud");
     var openResults = el("open-effects-results");
     if (openHud) openHud.addEventListener("click", showHud);
@@ -1112,26 +1350,32 @@ function formatYield(kt) {
     getSound("blast");
     preloadGif();
     document.addEventListener("keydown", function (event) {
-      if (launch && (event.key === "Escape" || event.key === "Esc")) {
+      if (event.key !== "Escape" && event.key !== "Esc") return;
+      if (launch) {
         event.preventDefault();
         skipLaunch();
+        return;
+      }
+      var card = el("effects-ring-card");
+      if (card && !card.hidden) {
+        event.preventDefault();
+        hideRingCard();
       }
     });
     setNote("Pick a weapon or type a yield, then press Launch Nuke.");
     updateLede();
-    window.addEventListener("resize", positionPopup);
+    window.addEventListener("resize", function () { positionPopup(); positionOverlays(); });
     if (viewer && viewer.scene) {
       viewer.scene.postRender.addEventListener(positionPopup);
       viewer.scene.postRender.addEventListener(positionGif);
+      viewer.scene.postRender.addEventListener(positionOverlays);
       window.addEventListener("resize", positionGif);
-      // The site's click handler ignores clicks on map entities, so clicks on
-      // an earlier blast's rings or marker are handled here.
+      // The site's click handler ignores clicks on map entities, so taps on
+      // a ring are handled here too (innermost ring containing the point).
       var blastClicks = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
       blastClicks.setInputAction(function (click) {
         if (!active) return;
-        var hit = blastAt(click.position);
-        if (!hit) return;
-        openBlast(hit);
+        handleClick(click.position);
         if (viewer.selectedEntity && viewer.selectedEntity._effectsBlast) viewer.selectedEntity = undefined;
       }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
     }
