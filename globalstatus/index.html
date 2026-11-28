@@ -90,20 +90,25 @@
     html[data-splash="video-v4"] #boot-splash .boot-side { flex: 0 0 auto; width: 100%; min-width: 0; }
     @media (max-width: 800px) { html[data-splash="video-v4"] #boot-splash .boot-side { display: contents; } }
     /* Desktop v4: LAYERS is its own left column and does not overlap the video.
-       The 16:9 clip fills the remaining width, flush with the top and the right edge.
-       GLOBAL STATUS and the boot lines sit under the video (original splash fonts).
-       If video + text would overflow 100vh, the picture shrinks (keeping 16:9) so both
-       fit, still covering the remaining width when possible. Mobile is unchanged (#228). */
+       The clip fills 100% of the remaining width, flush with the top and the right
+       edge — never capped or letterboxed on the sides. GLOBAL STATUS and the boot
+       lines sit under the video in the right pane (original splash fonts). If the
+       16:9 frame plus the text would overflow 100vh, the picture shortens to leave
+       room for the text and is cropped with object-fit: cover. Mobile is unchanged (#228). */
     @media (min-width: 801px) {
       html[data-splash="video-v4"] #boot-splash {
         display: grid;
         grid-template-columns: min(420px, 42vw) minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
         grid-template-areas:
           "side visual"
           "side copy";
         align-items: start;
+        align-content: start;
         justify-items: stretch;
+        overflow: hidden;
+        position: fixed;
+        inset: 0;
       }
       html[data-splash="video-v4"] #boot-splash .boot-side {
         grid-area: side;
@@ -116,16 +121,18 @@
         box-sizing: border-box;
         background: #0c141b;
         border-right: 1px solid rgba(120, 190, 210, 0.18);
+        z-index: 5;
       }
       html[data-splash="video-v4"] #boot-splash .boot-visual {
         grid-area: visual;
         flex: none;
-        justify-self: start;
+        justify-self: stretch;
         align-self: start;
-        width: min(100%, calc((100dvh - var(--boot-copy-h, 180px)) * 16 / 9));
+        width: 100%;
         max-width: 100%;
         height: auto;
         aspect-ratio: 16 / 9;
+        max-height: calc(100dvh - var(--boot-copy-h, 240px));
         min-width: 0;
         min-height: 0;
         background: #000;
@@ -135,8 +142,8 @@
         height: 100%;
         max-width: none;
         max-height: none;
-        object-fit: contain;
-        object-position: center top;
+        object-fit: cover;
+        object-position: center;
       }
       html[data-splash="video-v4"] #boot-splash .boot-copy {
         grid-area: copy;
@@ -254,7 +261,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128zg" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128zh" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261128zc" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128zc" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128zc" />
@@ -275,12 +282,11 @@
     <div class="boot-visual">
       <video id="boot-video" muted playsinline preload="auto"></video>
     </div>
-    <div id="boot-side" class="boot-side">
-      <div class="boot-copy">
-        <div class="boot-term">
-          <p id="boot-title" class="boot-title">Global Status</p>
-          <div id="boot-log" class="boot-log" aria-live="polite"></div>
-        </div>
+    <div id="boot-side" class="boot-side"></div>
+    <div class="boot-copy">
+      <div class="boot-term">
+        <p id="boot-title" class="boot-title">Global Status</p>
+        <div id="boot-log" class="boot-log" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -509,6 +515,15 @@
       function isDesktopSplit() {
         try { return window.innerWidth > 800; } catch (e) { return true; }
       }
+      function layoutCopy(splash, copy, visual) {
+        if (!splash) return;
+        splash.classList.remove("is-copy-over");
+        if (!copy || !isDesktopSplit()) {
+          splash.style.removeProperty("--boot-copy-h");
+          return;
+        }
+        splash.style.setProperty("--boot-copy-h", (copy.offsetHeight || 0) + "px");
+      }
       function dockSplit() {
         var splash = document.getElementById("boot-splash");
         var visual = video.parentNode;
@@ -523,12 +538,19 @@
           panel.style.left = "";
           panel.style.top = "";
           panel.classList.add("is-ready");
-          if (splash && copy) splash.style.setProperty("--boot-copy-h", copy.offsetHeight + "px");
+          layoutCopy(splash, copy, video.parentNode);
+          if (copy && !copy._bootCopyRO) {
+            try {
+              copy._bootCopyRO = new ResizeObserver(function () { layoutCopy(splash, copy, video.parentNode); });
+              copy._bootCopyRO.observe(copy);
+            } catch (e) {}
+          }
           return true;
         }
         if (splash) splash.classList.remove("is-desktop-split");
+        splash.classList.remove("is-copy-over");
         if (panel.parentNode !== visual) visual.appendChild(panel);
-        if (sideEl && copy && copy.parentNode !== sideEl) sideEl.appendChild(copy);
+        if (copy && splash && copy.parentNode !== splash) splash.appendChild(copy);
         return false;
       }
       function placePanel() {
@@ -545,7 +567,7 @@
           panel.classList.add("is-ready");
           var splashNow = document.getElementById("boot-splash");
           var copyNow = splashNow ? splashNow.querySelector(".boot-copy") : null;
-          if (splashNow && copyNow) splashNow.style.setProperty("--boot-copy-h", copyNow.offsetHeight + "px");
+          layoutCopy(splashNow, copyNow, video.parentNode);
           layoutStill(box, left, top, w, hgt);
           return;
         }
