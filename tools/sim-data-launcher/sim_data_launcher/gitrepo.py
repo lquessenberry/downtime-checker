@@ -98,9 +98,22 @@ class GitRepo:
 
     def upstream(self) -> str | None:
         result = self._git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
-        if not result.ok:
+        if result.ok:
+            return result.stdout.strip()
+        # A single-branch clone can track data/simulators before @{u} resolves.
+        if self.branch() != DATA_BRANCH:
             return None
-        return result.stdout.strip()
+        remote = self._git("config", "--get", f"branch.{DATA_BRANCH}.remote")
+        merge = self._git("config", "--get", f"branch.{DATA_BRANCH}.merge")
+        if not remote.ok or not merge.ok:
+            return None
+        merge_ref = merge.stdout.strip()
+        remote_name = remote.stdout.strip()
+        if merge_ref == f"refs/heads/{PROD_BRANCH}":
+            return f"{remote_name}/{PROD_BRANCH}"
+        if merge_ref == f"refs/heads/{DATA_BRANCH}":
+            return f"{remote_name}/{DATA_BRANCH}"
+        return None
 
     def assert_data_branch(self) -> None:
         from .safety import assert_data_branch
@@ -171,13 +184,32 @@ class GitRepo:
             dirty.append(path.strip())
         return dirty
 
+    def _fetch_data_branch(self) -> CommandResult:
+        # Explicit refspec so a single-branch clone still updates origin/data/simulators
+        # and never fetches the production branch.
+        return self._git(
+            "fetch",
+            "origin",
+            f"+refs/heads/{DATA_BRANCH}:refs/remotes/origin/{DATA_BRANCH}",
+        )
+
     def sync(self) -> None:
         with self._lock:
             self._sync_unlocked()
 
+    def _ensure_data_refspec(self) -> None:
+        spec = f"+refs/heads/{DATA_BRANCH}:refs/remotes/origin/{DATA_BRANCH}"
+        current = self._git("config", "--local", "--get-all", "remote.origin.fetch")
+        if spec in current.stdout.splitlines():
+            return
+        added = self._git("config", "--local", "--add", "remote.origin.fetch", spec)
+        if not added.ok:
+            raise SafetyError(added.stderr.strip() or "could not store the data branch fetch refspec")
+
     def _sync_unlocked(self) -> None:
         self.assert_data_branch()
-        fetched = self._git("fetch", "origin", DATA_BRANCH)
+        self._ensure_data_refspec()
+        fetched = self._fetch_data_branch()
         if not fetched.ok and "couldn't find remote ref" not in fetched.stderr:
             raise SafetyError(fetched.stderr.strip() or "git fetch failed")
         remote = self._git("rev-parse", "--verify", f"origin/{DATA_BRANCH}")
@@ -290,7 +322,7 @@ class GitRepo:
 
     def _recover_unlocked(self) -> bool:
         self.assert_data_branch()
-        self._git("fetch", "origin", DATA_BRANCH)
+        self._fetch_data_branch()
         remote = self._git("rev-parse", "--verify", f"origin/{DATA_BRANCH}")
         if not remote.ok:
             raise SafetyError("Push failed and origin/data/simulators does not exist yet.")
