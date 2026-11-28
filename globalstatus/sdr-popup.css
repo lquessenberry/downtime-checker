@@ -58,11 +58,15 @@
 
 /* ---- category: layer rows (same full-width boxes as every other category) ---- */
 .welcome-drop button[data-welcome-sdr] { width: 100%; max-width: 100%; box-sizing: border-box; justify-self: stretch; min-width: 0; }
-.welcome-drop button[data-welcome-sdr].on { border-color: #38bdf8; background: #162130; }
+.welcome-drop button[data-welcome-sdr]:not(.on) .switch,
+.layer[data-sdr-toggle]:not(.on) .switch { background: #e5484d; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
+.welcome-drop button[data-welcome-sdr]:not(.on) .switch::after,
+.layer[data-sdr-toggle]:not(.on) .switch::after { background: #fff; }
+.welcome-drop button[data-welcome-sdr].on { border-color: #12b76a; background: rgba(18, 183, 106, 0.12); }
 .welcome-drop button[data-welcome-sdr].on .switch,
-.layer[data-sdr-toggle].on .switch { background: rgba(56, 189, 248, 0.32); }
+.layer[data-sdr-toggle].on .switch { background: #12b76a; }
 .welcome-drop button[data-welcome-sdr].on .switch::after,
-.layer[data-sdr-toggle].on .switch::after { left: 16px; background: #38bdf8; }
+.layer[data-sdr-toggle].on .switch::after { left: 16px; background: #fff; }
 .welcome-drop button[data-welcome-sdr].is-paused .welcome-xl-count,
 .layer[data-sdr-toggle].is-paused em { color: #fbbf24; }
 .layer[data-sdr-toggle] { width: 100%; box-sizing: border-box; }

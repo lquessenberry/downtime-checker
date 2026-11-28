@@ -474,10 +474,12 @@ button:hover { border-color: #9fd4e2; }
 }
 .layer.on {
   color: var(--text);
-  border-color: var(--line);
-  background: rgba(120, 190, 210, 0.08);
+  border-color: #12b76a;
+  background: rgba(18, 183, 106, 0.12);
 }
-.layer:not(.on) { opacity: 0.55; }
+.layer:not(.on) { opacity: 1; }
+.layer:not(.on) .switch { background: #e5484d; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
+.layer:not(.on) .switch::after { background: #fff; }
 .layer em { font-style: normal; color: var(--dim); }
 .layer-name { display: inline-flex; align-items: center; gap: 8px; }
 .layer-meta { display: inline-flex; align-items: center; gap: 8px; }
@@ -501,8 +503,8 @@ button:hover { border-color: #9fd4e2; }
   background: #7f97a1;
   transition: left 0.12s ease;
 }
-.layer.on .switch { background: #1e4a34; }
-.layer.on .switch::after { left: 16px; background: #3dff9a; }
+.layer.on .switch { background: #12b76a; }
+.layer.on .switch::after { left: 16px; background: #fff; }
 .reset-map {
   margin-top: 8px;
   width: 100%;
@@ -1097,7 +1099,7 @@ button:hover { border-color: #9fd4e2; }
 .legend .layer .switch { width: 22px; height: 12px; flex-basis: 22px; }
 .legend .layer .switch::after { width: 8px; height: 8px; top: 2px; left: 2px; }
 .legend .layer.on .switch::after { left: 12px; }
-.legend .layer.on { border-color: #9fd4e2; opacity: 1; }
+.legend .layer.on { border-color: #12b76a; opacity: 1; }
 .st-worsening { color: #d65b29; }
 .st-developing { color: #979595; }
 .st-unchanging { color: #648fc7; }
@@ -2247,8 +2249,20 @@ html[data-splash="classic"] #boot-splash.is-done { opacity: 0; pointer-events: n
 .welcome-icon { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; color: var(--dim); background: rgba(120, 190, 210, 0.08); border: 1px solid var(--line); border-radius: 8px; }
 .welcome-row:hover .welcome-icon, .welcome-row:focus-visible .welcome-icon { color: var(--text); }
 .welcome-row.is-primary .welcome-icon { color: var(--text); background: rgba(120, 190, 210, 0.12); border-color: #9fd4e2; }
-/* Any layer on in this category: the icon tile turns green (site up-green family).
-   Will asked for green here as an explicit exception to the no-green rule. Off = default slate tile. */
+/* Category and preset tiles: red when no child is on, green when any is on.
+   Will asked for this red/green pair so on and off are unmistakable. */
+.welcome-row.is-category .welcome-icon,
+.welcome-row.is-category:hover .welcome-icon,
+.welcome-row.is-category:focus-visible .welcome-icon,
+.welcome-row.is-category.is-primary .welcome-icon,
+.welcome-row[data-welcome-preset] .welcome-icon,
+.welcome-row[data-welcome-preset]:hover .welcome-icon,
+.welcome-row[data-welcome-preset]:focus-visible .welcome-icon,
+.welcome-row[data-welcome-preset].is-primary .welcome-icon {
+  color: #fff;
+  background: #e5484d;
+  border-color: #9b2c30;
+}
 .welcome-row.is-active .welcome-icon,
 .welcome-row.is-active:hover .welcome-icon,
 .welcome-row.is-active:focus-visible .welcome-icon,
@@ -2329,10 +2343,19 @@ body.welcome-open #open-grid-tester { display: none !important; }
 }
 .welcome-drop button .welcome-layer-name { flex: 1 1 auto; min-width: 0; }
 .welcome-drop button:hover, .welcome-drop button:focus-visible { border-color: #9fd4e2; outline: none; }
+.welcome-drop button:not(.on) .switch,
+.welcome-row:not(.on) .switch { background: #e5484d; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
+.welcome-drop button:not(.on) .switch::after,
+.welcome-row:not(.on) .switch::after { background: #fff; }
+.welcome-drop button.on {
+  border-color: #12b76a;
+  background: rgba(18, 183, 106, 0.12);
+  color: var(--text);
+}
 .welcome-drop button.on .switch,
-.welcome-row.on .switch { background: #1e4a34; }
+.welcome-row.on .switch { background: #12b76a; }
 .welcome-drop button.on .switch::after,
-.welcome-row.on .switch::after { left: 16px; background: #3dff9a; }
+.welcome-row.on .switch::after { left: 16px; background: #fff; }
 .welcome-row[aria-expanded="true"] .welcome-arrow { color: #9fd4e2; }
 @media (min-width: 801px) {
   body {

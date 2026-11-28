@@ -365,7 +365,15 @@ function formatYield(kt) {
     if (typeof hooks.setCount === "function") hooks.setCount("effects", blasts.length);
   }
 
+  function dropCloud(holder) {
+    if (holder && holder.cloud) {
+      try { holder.cloud.fadeOut(); } catch (err) {}
+      holder.cloud = null;
+    }
+  }
+
   function removeBlast(blast) {
+    dropCloud(blast);
     removeEntities(blast.entities);
     if (blast.marker) removeEntities([blast.marker]);
     blasts = blasts.filter(function (b) { return b !== blast; });
@@ -376,6 +384,7 @@ function formatYield(kt) {
 
   function clearRings() {
     blasts.slice().forEach(function (blast) {
+      dropCloud(blast);
       removeEntities(blast.entities);
       if (blast.marker) removeEntities([blast.marker]);
     });
@@ -791,6 +800,7 @@ function formatYield(kt) {
     stopSound("alarm");
     if (job.phase === "gif") stopSound("blast");
     removeGif(job);
+    dropCloud(job);
     showIndicator(false);
     return true;
   }
@@ -803,6 +813,11 @@ function formatYield(kt) {
     removeGif(job);
     showIndicator(false);
     var blast = drawRingsOnGlobe(job.effects, true);
+    if (job.cloud) {
+      if (blast) blast.cloud = job.cloud;
+      else dropCloud(job);
+      job.cloud = null;
+    }
     showResults(job.effects, blast);
   }
 
@@ -813,6 +828,7 @@ function formatYield(kt) {
     stopSound("alarm");
     job.phase = "gif";
     if (!isMuted()) playSound("blast").catch(function () {});
+    if (startCloud(job)) return;
     flyToEffects(job.gz, job.effects);
     if (gifFailed || typeof document === "undefined") {
       finishLaunch(job);
@@ -850,6 +866,52 @@ function formatYield(kt) {
     img.src = job.gifUrl;
   }
 
+  // ---- 3D mushroom cloud (mushroom-cloud.js) ---------------------------------
+  // True-scale cloud on the globe, sized from the yield. The rings and results
+  // appear after CLOUD_RINGS_MS (or on tap); the cloud keeps growing to its
+  // stabilized size and stays with the blast until it drifts apart or the
+  // blast is cleared. Falls back to the GIF when the cloud cannot be drawn.
+  var CLOUD_RINGS_MS = 7000;
+
+  function flyToCloud(gz, effects, dims) {
+    if (!viewer || !gz) return;
+    var largest = 0;
+    (effects.rings || []).forEach(function (ring) { if (ring.miles > largest) largest = ring.miles; });
+    var radius = Math.max(largest * M_PER_MILE * 0.9, dims.topM * 0.7, dims.headRadiusM * 1.05);
+    var center = Cesium.Cartesian3.fromDegrees(gz.lon, gz.lat, dims.topM * 0.45);
+    // Portrait screens are narrow, so stand a little further back.
+    var canvas = viewer.scene.canvas;
+    var portrait = canvas && canvas.clientHeight > canvas.clientWidth ? 1.25 : 1;
+    viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(center, radius), {
+      offset: new Cesium.HeadingPitchRange(viewer.camera.heading, Cesium.Math.toRadians(-16), radius * 3.3 * portrait),
+      duration: 1.35
+    });
+  }
+
+  function startCloud(job) {
+    var M = root.GsaMushroom;
+    if (!M || !viewer || !M.supported(viewer)) return false;
+    var air = job.effects.air;
+    var cloud = null;
+    try {
+      cloud = M.start(viewer, {
+        lon: job.gz.lon,
+        lat: job.gz.lat,
+        kt: job.effects.kt,
+        surface: !air,
+        burstHeightM: air ? job.effects.hob * 0.3048 : 0,
+        fireballM: fireballMiles(job.effects.kt, !air) * M_PER_MILE,
+        mobile: window.matchMedia && window.matchMedia("(max-width: 800px)").matches
+      });
+    } catch (err) { cloud = null; }
+    if (!cloud) return false;
+    job.cloud = cloud;
+    flyToCloud(job.gz, job.effects, cloud.dimensions);
+    showIndicator(true, "Detonation… tap to skip");
+    job.gifTimer = setTimeout(function () { finishLaunch(job); }, CLOUD_RINGS_MS);
+    return true;
+  }
+
   function skipLaunch() {
     if (!launch) return;
     if (launch.phase === "alarm") detonate(launch);
@@ -875,7 +937,8 @@ function formatYield(kt) {
       effects: effects,
       gz: { lon: groundZero.lon, lat: groundZero.lat },
       alarm: null, onEnded: null, loadTimer: 0, endTimer: 0,
-      img: null, gifUrl: "", gifReady: false, gifLoadTimer: 0, gifTimer: 0
+      img: null, gifUrl: "", gifReady: false, gifLoadTimer: 0, gifTimer: 0,
+      cloud: null
     };
     launch = job;
     if (isMuted()) {

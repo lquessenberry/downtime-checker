@@ -486,6 +486,12 @@
       var head = cats[i].querySelector(".welcome-row.is-category");
       if (head) head.classList.toggle("is-active", categoryHasOn(cats[i]));
     }
+    var subs = box.querySelectorAll(".welcome-xsub");
+    for (i = 0; i < subs.length; i += 1) {
+      subs[i].classList.toggle("is-active", Boolean(subs[i].querySelector(
+        "[data-welcome-xl].on, [data-welcome-xl][aria-pressed='true']"
+      )));
+    }
     var rows = box.querySelectorAll(".welcome-row[data-welcome-preset]");
     for (r = 0; r < rows.length; r += 1) {
       var preset = PRESETS.filter(function (p) { return p.id === rows[r].dataset.welcomePreset; })[0];
