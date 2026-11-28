@@ -2115,6 +2115,40 @@ html[data-splash^="video"] #boot-splash.is-done { opacity: 0; pointer-events: no
   html[data-splash^="video"] #boot-splash video { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
   html[data-splash^="video"] #boot-splash .boot-copy { margin-top: auto; padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
 }
+/* Splash layer overlay (video-v4): a LAYERS panel whose rows switch on with the video clock. */
+html[data-splash="video-v4"] #boot-layers { position: absolute; z-index: 3; box-sizing: border-box; left: 0; top: 0; width: 256px; padding: 8px; font-family: inherit; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+html[data-splash="video-v4"] #boot-layers.is-ready { opacity: 1; }
+html[data-splash="video-v4"] #boot-layers .bl-head { display: flex; justify-content: space-between; align-items: center; margin: 0 2px 6px; font-size: 10px; letter-spacing: 0.16em; color: #7f97a1; }
+html[data-splash="video-v4"] #boot-layers .bl-head em { font-style: normal; color: #12b76a; letter-spacing: 0.08em; }
+html[data-splash="video-v4"] #boot-layers .bl-list { display: grid; grid-template-columns: 1fr; gap: 4px; }
+html[data-splash="video-v4"] #boot-layers .bl-row { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 30px; padding: 3px 6px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #7f97a1; opacity: 0.55; font-size: 10.5px; line-height: 1.15; letter-spacing: 0.04em; transition: opacity 0.25s ease, color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; }
+html[data-splash="video-v4"] #boot-layers .bl-row.on { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.28); background: rgba(120, 190, 210, 0.1); }
+html[data-splash="video-v4"] #boot-layers .bl-row.just-on { animation: boot-layer-pop 0.8s ease-out; }
+@keyframes boot-layer-pop { 0% { background: rgba(159, 212, 226, 0.34); border-color: #9fd4e2; } 100% { background: rgba(120, 190, 210, 0.1); border-color: rgba(120, 190, 210, 0.28); } }
+html[data-splash="video-v4"] #boot-layers .bl-icon { flex: 0 0 22px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: #7f97a1; background: rgba(120, 190, 210, 0.08); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 4px; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+html[data-splash="video-v4"] #boot-layers .bl-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
+html[data-splash="video-v4"] #boot-layers .bl-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+html[data-splash="video-v4"] #boot-layers .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #243038; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
+html[data-splash="video-v4"] #boot-layers .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #7f97a1; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
+html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch { background: rgba(18, 183, 106, 0.28); }
+html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch::after { left: 15px; background: #12b76a; }
+/* Room under the video (phones, tablets): the panel sits below it in two columns, clear of the picture and the text. */
+html[data-splash="video-v4"] #boot-layers.is-below { width: min(calc(100% - 24px), 420px); }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-list { grid-template-columns: 1fr 1fr; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-row { min-height: 28px; padding: 2px 5px; gap: 6px; font-size: 9.5px; letter-spacing: 0.02em; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-icon { flex-basis: 20px; width: 20px; height: 20px; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-icon svg { width: 13px; height: 13px; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-switch { flex-basis: 22px; width: 22px; height: 12px; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-switch::after { width: 8px; height: 8px; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-row.on .bl-switch::after { left: 12px; }
+@media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-head { display: none; } html[data-splash="video-v4"] #boot-layers.is-below { padding: 5px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; } html[data-splash="video-v4"] #boot-layers.is-below .bl-icon { flex-basis: 17px; width: 17px; height: 17px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-icon svg { width: 11px; height: 11px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-list { gap: 3px; } }
+html[data-splash="video-v4"] #boot-still { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; background: #02050a; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+html[data-splash="video-v4"] #boot-still.is-on { opacity: 1; }
+html[data-splash="video-v4"] #boot-layers.is-ready.is-out { opacity: 0; transition: opacity 0.35s ease; }
+html[data-splash="video-v4"] #boot-splash .boot-log p.is-final { color: #fff; letter-spacing: 0.14em; font-weight: 700; animation: boot-final-pop 0.55s cubic-bezier(0.2, 1.3, 0.4, 1); transform-origin: left center; }
+@keyframes boot-final-pop { 0% { opacity: 0; transform: scale(0.94); } 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { html[data-splash="video-v4"] #boot-layers, html[data-splash="video-v4"] #boot-layers * { transition: none !important; animation: none !important; } }
 /* Classic splash (the original, kept so it can be switched back). */
 html[data-splash="classic"] #boot-splash { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; margin: 0; padding: 0; background: #000; color: var(--text); font-family: var(--font); text-align: center; }
 html[data-splash="classic"] #boot-splash .boot-visual { position: relative; display: block; flex: 1 1 auto; min-height: 0; width: 100%; background: #000; }
