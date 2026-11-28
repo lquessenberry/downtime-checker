@@ -242,7 +242,7 @@ def claim_section(repo: Path, git: GitRepo, log: Log, prefer: str | None) -> str
             claims_mod.apply_claim(claims, section_id, git.login, stamp, items_done)
 
         log(f"Claiming {chosen} ({reason}).")
-        kept = git.mutate_claims(claims, f"chore(claims): claim {chosen} as {git.login}")
+        kept = git.mutate_claims(mutate, f"chore(claims): claim {chosen} as {git.login}")
         if not kept:
             log("That claim lost a race. Picking again.")
             continue

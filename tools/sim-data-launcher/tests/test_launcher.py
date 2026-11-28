@@ -236,6 +236,42 @@ class ClaimTests(unittest.TestCase):
         chosen, _reason = pick_section(self.claims, self.order, "willlccasey", later)
         self.assertEqual(chosen, "diseases-airborne")
 
+    def test_claim_section_applies_the_mutator(self):
+        from sim_data_launcher.sections import CATALOG_PATH, PROGRESS_PATH, build_catalog, render_progress
+        from sim_data_launcher.worker import Log, claim_section
+
+        class FakeGit:
+            def __init__(self):
+                self.login = "willlccasey"
+                self.claims = build_claims("2026-11-28T12:00:00Z", "willlccasey")
+                self.messages: list[str] = []
+
+            def sync(self) -> None:
+                return None
+
+            def read_claims(self) -> dict:
+                return json.loads(json.dumps(self.claims))
+
+            def mutate_claims(self, mutator, message: str) -> bool:
+                self.messages.append(message)
+                mutator(self.claims)
+                return True
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / CATALOG_PATH).parent.mkdir(parents=True)
+            (repo / CATALOG_PATH).write_text(json.dumps(build_catalog()), encoding="utf-8")
+            (repo / PROGRESS_PATH).write_text(render_progress(), encoding="utf-8")
+            config = repo / "tools" / "sim-data-launcher" / "config.json"
+            config.parent.mkdir(parents=True, exist_ok=True)
+            config.write_text('{"mirror_issues": false}\n', encoding="utf-8")
+            git = FakeGit()
+            chosen = claim_section(repo, git, Log(repo / "log.txt"), None)
+        self.assertEqual(chosen, "diseases-airborne")
+        self.assertEqual(git.claims["sections"]["diseases-airborne"]["status"], "claimed")
+        self.assertEqual(git.claims["sections"]["diseases-airborne"]["claimed_by"], "willlccasey")
+        self.assertIn("claim diseases-airborne as willlccasey", git.messages[0])
+
     def test_finalize_waits(self):
         for section_id, entry in self.claims["sections"].items():
             if section_id != "99-finalize":
