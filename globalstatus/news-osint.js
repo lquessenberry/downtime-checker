@@ -196,8 +196,43 @@
     }, REFRESH_MS);
   }
 
+  function wantsMotion() {
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function releaseCamera() {
+    if (root.GsaWelcome && root.GsaWelcome.releaseCamera) root.GsaWelcome.releaseCamera();
+    else if (root.GsaWelcome && root.GsaWelcome.stopSpin) root.GsaWelcome.stopSpin();
+  }
+  function goTo(destination, duration) {
+    const v = viewer();
+    const Cesium = root.Cesium;
+    if (!v || !Cesium || !destination) return;
+    releaseCamera();
+    v.camera.cancelFlight();
+    if (!wantsMotion()) {
+      v.camera.setView({ destination });
+      return;
+    }
+    v.camera.flyTo({ destination, duration: duration });
+  }
+  // The welcome dive leaves the camera a few hundred meters over one city.
+  // Every headline is then over the horizon, so a tap hits empty ground.
+  function frameGlobe() {
+    const v = viewer();
+    const Cesium = root.Cesium;
+    if (!v || !Cesium) return;
+    if (v.camera.positionCartographic.height > 2500000) return;
+    goTo(Cesium.Rectangle.fromDegrees(-168, -48, 150, 72), 1.15);
+  }
+  function flyToItem(item) {
+    const Cesium = root.Cesium;
+    if (!Cesium || !item || !Number.isFinite(item.lat) || !Number.isFinite(item.lon)) return;
+    goTo(Cesium.Cartesian3.fromDegrees(item.lon, item.lat, 90000), 1.05);
+  }
+
   function setActive(key, on) {
     if (!BYKEY[key]) return;
+    const wasAny = KEYS.some((k) => S(k).on);
     const s = S(key);
     s.on = Boolean(on);
     s.token += 1;
@@ -209,6 +244,7 @@
       render();
       return;
     }
+    if (!wasAny) frameGlobe();
     if (s.items) { clusterDirty = true; draw(); render(); return; }
     if (!viewer() && key === "gdelt") { render(); return; }
     load(key, s.token);
@@ -478,6 +514,7 @@
       box.hidden = false;
       (body || box).innerHTML = cardHtml(card);
     }
+    flyToItem(item);
   }
 
   function open(hit, show) {
@@ -486,7 +523,10 @@
       if (!v) return;
       const h = v.camera.positionCartographic.height;
       const Cesium = root.Cesium;
-      v.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(hit.lon, hit.lat, Math.max(25000, h / 3.2)), duration: 0.8 });
+      // One tap has to read as a zoom. h/3.2 from the world view barely moves.
+      // The last step drops under the clustering cutoff so the next tap is one story.
+      const next = h < 180000 ? 90000 : Math.max(100000, h / 4.5);
+      goTo(Cesium.Cartesian3.fromDegrees(hit.lon, hit.lat, next), 0.9);
       return;
     }
     openItem(hit.item, show);
