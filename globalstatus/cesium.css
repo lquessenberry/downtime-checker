@@ -477,9 +477,7 @@ button:hover { border-color: #9fd4e2; }
   border-color: #12b76a;
   background: rgba(18, 183, 106, 0.12);
 }
-.layer:not(.on) { opacity: 1; }
-.layer:not(.on) .switch { background: #e5484d; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
-.layer:not(.on) .switch::after { background: #fff; }
+.layer:not(.on) { opacity: 0.55; }
 .layer em { font-style: normal; color: var(--dim); }
 .layer-name { display: inline-flex; align-items: center; gap: 8px; }
 .layer-meta { display: inline-flex; align-items: center; gap: 8px; }
@@ -2118,7 +2116,7 @@ html[data-splash^="video"] #boot-splash.is-done { opacity: 0; pointer-events: no
   html[data-splash^="video"] #boot-splash .boot-copy { margin-top: auto; padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
 }
 /* Splash layer overlay (video-v4): a LAYERS panel whose rows switch on with the video clock. */
-html[data-splash="video-v4"] #boot-layers { position: absolute; z-index: 3; box-sizing: border-box; left: 0; top: 0; width: 256px; padding: 8px; font-family: inherit; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+html[data-splash="video-v4"] #boot-layers { position: absolute; z-index: 3; box-sizing: border-box; left: 0; top: 0; width: 256px; padding: 8px; font-family: inherit; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; pointer-events: auto; opacity: 0; transition: opacity 0.4s ease; }
 html[data-splash="video-v4"] #boot-layers.is-ready { opacity: 1; }
 html[data-splash="video-v4"] #boot-layers .bl-head { display: flex; justify-content: space-between; align-items: center; margin: 0 2px 6px; font-size: 10px; letter-spacing: 0.16em; color: #7f97a1; }
 html[data-splash="video-v4"] #boot-layers .bl-head em { font-style: normal; color: #12b76a; letter-spacing: 0.08em; }
@@ -2158,12 +2156,22 @@ html[data-splash] #boot-splash.is-done.is-quick { transition: opacity 0.2s ease;
 @media (max-width: 800px) { #boot-launch-wrap { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; } }
 #boot-splash .boot-launch { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 3px 6px; box-sizing: border-box; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #7f97a1; opacity: 0.55; font-family: inherit; font-size: 10.5px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; cursor: pointer; pointer-events: auto; -webkit-appearance: none; appearance: none; transition: opacity 0.25s ease, color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; }
 html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch { grid-column: 1 / -1; min-height: 44px; pointer-events: auto; cursor: pointer; font-family: inherit; text-align: left; text-transform: uppercase; margin: 0; -webkit-appearance: none; appearance: none; }
-html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { min-height: 44px; padding: 3px 6px; gap: 8px; font-size: 10.5px; letter-spacing: 0.04em; }
-html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 22px; width: 22px; height: 22px; }
-html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 15px; height: 15px; }
-html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-switch { flex-basis: 26px; width: 26px; height: 13px; }
-html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch.on .bl-switch::after { left: 15px; width: 9px; height: 9px; }
-@media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { min-height: 44px; padding: 3px 6px; font-size: 10.5px; line-height: 1.15; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 22px; width: 22px; height: 22px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 15px; height: 15px; } }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { position: relative; min-height: 28px; padding: 2px 5px; gap: 6px; font-size: 9.5px; letter-spacing: 0.02em; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; margin-top: -22px; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 20px; width: 20px; height: 20px; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 13px; height: 13px; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-switch { flex-basis: 22px; width: 22px; height: 12px; }
+html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch.on .bl-switch::after { left: 12px; width: 8px; height: 8px; }
+@media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 17px; width: 17px; height: 17px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 11px; height: 11px; } }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-head { display: none; }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight { padding: 5px; }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-icon { flex-basis: 17px; width: 17px; height: 17px; }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-icon svg { width: 11px; height: 11px; }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-list { gap: 3px; }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch .bl-icon { flex-basis: 17px; width: 17px; height: 17px; }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch .bl-icon svg { width: 11px; height: 11px; }
 #boot-splash .boot-launch:hover, #boot-splash .boot-launch:focus-visible { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.5); background: rgba(120, 190, 210, 0.14); outline: none; }
 #boot-splash .boot-launch:focus-visible { box-shadow: 0 0 0 1px #d7e6ea; }
 #boot-splash .boot-launch.on { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.28); background: rgba(120, 190, 210, 0.1); }
@@ -2249,20 +2257,8 @@ html[data-splash="classic"] #boot-splash.is-done { opacity: 0; pointer-events: n
 .welcome-icon { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; color: var(--dim); background: rgba(120, 190, 210, 0.08); border: 1px solid var(--line); border-radius: 8px; }
 .welcome-row:hover .welcome-icon, .welcome-row:focus-visible .welcome-icon { color: var(--text); }
 .welcome-row.is-primary .welcome-icon { color: var(--text); background: rgba(120, 190, 210, 0.12); border-color: #9fd4e2; }
-/* Category and preset tiles: red when no child is on, green when any is on.
-   Will asked for this red/green pair so on and off are unmistakable. */
-.welcome-row.is-category .welcome-icon,
-.welcome-row.is-category:hover .welcome-icon,
-.welcome-row.is-category:focus-visible .welcome-icon,
-.welcome-row.is-category.is-primary .welcome-icon,
-.welcome-row[data-welcome-preset] .welcome-icon,
-.welcome-row[data-welcome-preset]:hover .welcome-icon,
-.welcome-row[data-welcome-preset]:focus-visible .welcome-icon,
-.welcome-row[data-welcome-preset].is-primary .welcome-icon {
-  color: #fff;
-  background: #e5484d;
-  border-color: #9b2c30;
-}
+/* Any layer on in this category: the icon tile turns green (site up-green family).
+   Will asked for green here as an explicit exception to the no-green rule. Off = default slate tile. */
 .welcome-row.is-active .welcome-icon,
 .welcome-row.is-active:hover .welcome-icon,
 .welcome-row.is-active:focus-visible .welcome-icon,
@@ -2343,10 +2339,6 @@ body.welcome-open #open-grid-tester { display: none !important; }
 }
 .welcome-drop button .welcome-layer-name { flex: 1 1 auto; min-width: 0; }
 .welcome-drop button:hover, .welcome-drop button:focus-visible { border-color: #9fd4e2; outline: none; }
-.welcome-drop button:not(.on) .switch,
-.welcome-row:not(.on) .switch { background: #e5484d; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
-.welcome-drop button:not(.on) .switch::after,
-.welcome-row:not(.on) .switch::after { background: #fff; }
 .welcome-drop button.on {
   border-color: #12b76a;
   background: rgba(18, 183, 106, 0.12);
