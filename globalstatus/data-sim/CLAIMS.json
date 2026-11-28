@@ -13,10 +13,10 @@
       "items_total": 6
     },
     "diseases-airborne": {
-      "status": "available",
-      "claimed_by": null,
-      "claimed_at": null,
-      "heartbeat_at": null,
+      "status": "claimed",
+      "claimed_by": "willlccasey",
+      "claimed_at": "2026-11-28T22:24:28Z",
+      "heartbeat_at": "2026-11-28T22:24:28Z",
       "paused_at": null,
       "done_at": null,
       "items_done": 0,
