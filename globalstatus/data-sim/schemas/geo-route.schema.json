@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geo-route.schema.json",
+  "title": "Historical air routes",
+  "description": "OpenFlights routes are a stale illustrative graph, frozen around 2014.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "note": { "const": "Illustrative historical air graph; OpenFlights routes are frozen around 2014, not a live schedule." },
+    "trim_rule": { "type": "string", "minLength": 1 },
+    "attribution": { "type": "string", "minLength": 1 },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "airline": { "type": ["string", "null"] },
+          "src": { "type": "string", "minLength": 1 },
+          "dst": { "type": "string", "minLength": 1 },
+          "equipment": { "type": ["string", "null"] }
+        },
+        "required": ["airline", "src", "dst", "equipment"]
+      }
+    }
+  },
+  "required": ["schema_version", "note", "trim_rule", "attribution", "routes"]
+}

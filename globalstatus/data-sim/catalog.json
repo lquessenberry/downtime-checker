@@ -1,0 +1,1646 @@
+{
+  "schema_version": 1,
+  "branch": "data/simulators",
+  "sections": [
+    {
+      "id": "00-foundation",
+      "title": "Foundation",
+      "kind": "foundation",
+      "folder": "globalstatus/data-sim",
+      "schema": null,
+      "index": null,
+      "items": [
+        {
+          "id": "schemas",
+          "name": "JSON schemas",
+          "file": null
+        },
+        {
+          "id": "claims-json",
+          "name": "CLAIMS.json",
+          "file": null
+        },
+        {
+          "id": "progress-md",
+          "name": "PROGRESS.md",
+          "file": null
+        },
+        {
+          "id": "plan-doc",
+          "name": "docs/simulator-data-plan.md",
+          "file": null
+        },
+        {
+          "id": "launcher",
+          "name": "Desktop launcher",
+          "file": null
+        },
+        {
+          "id": "stub-indexes",
+          "name": "Stub index.json files",
+          "file": null
+        }
+      ]
+    },
+    {
+      "id": "diseases-airborne",
+      "title": "Diseases — airborne",
+      "kind": "disease",
+      "folder": "globalstatus/data-sim/diseases/airborne",
+      "schema": "globalstatus/data-sim/schemas/disease.schema.json",
+      "index": "globalstatus/data-sim/diseases/airborne/index.json",
+      "items": [
+        {
+          "id": "measles",
+          "name": "Measles",
+          "file": "globalstatus/data-sim/diseases/airborne/measles.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "tuberculosis-drug-susceptible",
+          "name": "Tuberculosis (drug-susceptible)",
+          "file": "globalstatus/data-sim/diseases/airborne/tuberculosis-drug-susceptible.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "tuberculosis-mdr-xdr",
+          "name": "MDR / XDR tuberculosis",
+          "file": "globalstatus/data-sim/diseases/airborne/tuberculosis-mdr-xdr.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "covid-19",
+          "name": "COVID-19 (SARS-CoV-2, original pandemic period)",
+          "file": "globalstatus/data-sim/diseases/airborne/covid-19.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "influenza-1918",
+          "name": "1918 influenza (H1N1)",
+          "file": "globalstatus/data-sim/diseases/airborne/influenza-1918.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "influenza-1957",
+          "name": "1957 Asian influenza (H2N2)",
+          "file": "globalstatus/data-sim/diseases/airborne/influenza-1957.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "influenza-1968",
+          "name": "1968 Hong Kong influenza (H3N2)",
+          "file": "globalstatus/data-sim/diseases/airborne/influenza-1968.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "influenza-2009-h1n1",
+          "name": "2009 H1N1 pandemic influenza",
+          "file": "globalstatus/data-sim/diseases/airborne/influenza-2009-h1n1.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "influenza-seasonal",
+          "name": "Seasonal influenza",
+          "file": "globalstatus/data-sim/diseases/airborne/influenza-seasonal.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "influenza-a-h5n1",
+          "name": "Influenza A(H5N1), documented human cases",
+          "safety_note": "Documented human epidemiology only. Do not describe engineered spread or trait editing.",
+          "file": "globalstatus/data-sim/diseases/airborne/influenza-a-h5n1.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "influenza-a-h7n9",
+          "name": "Influenza A(H7N9), documented human cases",
+          "safety_note": "Documented human epidemiology only. Do not describe engineered spread or trait editing.",
+          "file": "globalstatus/data-sim/diseases/airborne/influenza-a-h7n9.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "chickenpox",
+          "name": "Chickenpox (varicella)",
+          "file": "globalstatus/data-sim/diseases/airborne/chickenpox.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "adenovirus-severe",
+          "name": "Adenovirus (severe types, e.g. 7, 14, 55)",
+          "file": "globalstatus/data-sim/diseases/airborne/adenovirus-severe.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "sars-cov-1",
+          "name": "SARS-CoV-1",
+          "file": "globalstatus/data-sim/diseases/airborne/sars-cov-1.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "mers-cov",
+          "name": "MERS-CoV",
+          "file": "globalstatus/data-sim/diseases/airborne/mers-cov.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "legionnaires-disease",
+          "name": "Legionnaires’ disease",
+          "file": "globalstatus/data-sim/diseases/airborne/legionnaires-disease.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "histoplasmosis",
+          "name": "Histoplasmosis / other environmental fungi",
+          "file": "globalstatus/data-sim/diseases/airborne/histoplasmosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "diseases-droplet",
+      "title": "Diseases — droplet",
+      "kind": "disease",
+      "folder": "globalstatus/data-sim/diseases/droplet",
+      "schema": "globalstatus/data-sim/schemas/disease.schema.json",
+      "index": "globalstatus/data-sim/diseases/droplet/index.json",
+      "items": [
+        {
+          "id": "smallpox",
+          "name": "Smallpox (variola major)",
+          "file": "globalstatus/data-sim/diseases/droplet/smallpox.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "mpox-clade-i",
+          "name": "Mpox, clade I",
+          "file": "globalstatus/data-sim/diseases/droplet/mpox-clade-i.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "plague-pneumonic",
+          "name": "Plague, pneumonic",
+          "file": "globalstatus/data-sim/diseases/droplet/plague-pneumonic.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "diphtheria",
+          "name": "Diphtheria",
+          "file": "globalstatus/data-sim/diseases/droplet/diphtheria.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "meningococcal-disease",
+          "name": "Meningococcal disease (Neisseria meningitidis)",
+          "file": "globalstatus/data-sim/diseases/droplet/meningococcal-disease.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "pertussis",
+          "name": "Pertussis (whooping cough)",
+          "file": "globalstatus/data-sim/diseases/droplet/pertussis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "rsv",
+          "name": "Respiratory syncytial virus (RSV)",
+          "file": "globalstatus/data-sim/diseases/droplet/rsv.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "human-metapneumovirus",
+          "name": "Human metapneumovirus",
+          "file": "globalstatus/data-sim/diseases/droplet/human-metapneumovirus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "parainfluenza",
+          "name": "Parainfluenza viruses",
+          "file": "globalstatus/data-sim/diseases/droplet/parainfluenza.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "haemophilus-influenzae-type-b",
+          "name": "Haemophilus influenzae type b",
+          "file": "globalstatus/data-sim/diseases/droplet/haemophilus-influenzae-type-b.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "invasive-group-a-strep",
+          "name": "Invasive group A strep / scarlet fever",
+          "file": "globalstatus/data-sim/diseases/droplet/invasive-group-a-strep.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "pneumococcal-disease",
+          "name": "Pneumococcal disease (Streptococcus pneumoniae)",
+          "file": "globalstatus/data-sim/diseases/droplet/pneumococcal-disease.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "rubella",
+          "name": "Rubella",
+          "file": "globalstatus/data-sim/diseases/droplet/rubella.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "mumps",
+          "name": "Mumps",
+          "file": "globalstatus/data-sim/diseases/droplet/mumps.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "hansens-disease",
+          "name": "Hansen’s disease (leprosy)",
+          "file": "globalstatus/data-sim/diseases/droplet/hansens-disease.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "enterovirus-a71",
+          "name": "Enterovirus A71 (severe HFMD)",
+          "file": "globalstatus/data-sim/diseases/droplet/enterovirus-a71.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "enterovirus-d68",
+          "name": "Enterovirus D68",
+          "file": "globalstatus/data-sim/diseases/droplet/enterovirus-d68.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "mycoplasma-pneumoniae",
+          "name": "Mycoplasma pneumoniae",
+          "file": "globalstatus/data-sim/diseases/droplet/mycoplasma-pneumoniae.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "diseases-contact",
+      "title": "Diseases — contact",
+      "kind": "disease",
+      "folder": "globalstatus/data-sim/diseases/contact",
+      "schema": "globalstatus/data-sim/schemas/disease.schema.json",
+      "index": "globalstatus/data-sim/diseases/contact/index.json",
+      "items": [
+        {
+          "id": "ebola",
+          "name": "Ebola virus disease",
+          "file": "globalstatus/data-sim/diseases/contact/ebola.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "marburg",
+          "name": "Marburg virus disease",
+          "file": "globalstatus/data-sim/diseases/contact/marburg.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "lassa-fever",
+          "name": "Lassa fever",
+          "file": "globalstatus/data-sim/diseases/contact/lassa-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "crimean-congo-hemorrhagic-fever",
+          "name": "Crimean-Congo hemorrhagic fever",
+          "file": "globalstatus/data-sim/diseases/contact/crimean-congo-hemorrhagic-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "junin",
+          "name": "Junin (Argentine hemorrhagic fever)",
+          "file": "globalstatus/data-sim/diseases/contact/junin.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "machupo",
+          "name": "Machupo (Bolivian hemorrhagic fever)",
+          "file": "globalstatus/data-sim/diseases/contact/machupo.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "hiv-aids",
+          "name": "HIV/AIDS",
+          "file": "globalstatus/data-sim/diseases/contact/hiv-aids.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "hepatitis-b",
+          "name": "Hepatitis B",
+          "file": "globalstatus/data-sim/diseases/contact/hepatitis-b.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "hepatitis-c",
+          "name": "Hepatitis C",
+          "file": "globalstatus/data-sim/diseases/contact/hepatitis-c.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "hepatitis-d",
+          "name": "Hepatitis D",
+          "file": "globalstatus/data-sim/diseases/contact/hepatitis-d.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "nipah",
+          "name": "Nipah virus",
+          "file": "globalstatus/data-sim/diseases/contact/nipah.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "hendra",
+          "name": "Hendra virus",
+          "file": "globalstatus/data-sim/diseases/contact/hendra.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "rabies",
+          "name": "Rabies",
+          "file": "globalstatus/data-sim/diseases/contact/rabies.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "b-virus",
+          "name": "B-virus (herpes B, macaques)",
+          "file": "globalstatus/data-sim/diseases/contact/b-virus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "syphilis",
+          "name": "Syphilis (untreated)",
+          "file": "globalstatus/data-sim/diseases/contact/syphilis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "andes-virus",
+          "name": "Andes virus (hantavirus)",
+          "file": "globalstatus/data-sim/diseases/contact/andes-virus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "clostridioides-difficile",
+          "name": "Clostridioides difficile",
+          "file": "globalstatus/data-sim/diseases/contact/clostridioides-difficile.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "invasive-staphylococcus-aureus",
+          "name": "Invasive Staphylococcus aureus (incl. MRSA)",
+          "file": "globalstatus/data-sim/diseases/contact/invasive-staphylococcus-aureus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "rat-bite-fever",
+          "name": "Rat-bite fever (Streptobacillus moniliformis / Spirillum minus)",
+          "file": "globalstatus/data-sim/diseases/contact/rat-bite-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "kuru",
+          "name": "Kuru",
+          "file": "globalstatus/data-sim/diseases/contact/kuru.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "diseases-vector",
+      "title": "Diseases — vector",
+      "kind": "disease",
+      "folder": "globalstatus/data-sim/diseases/vector",
+      "schema": "globalstatus/data-sim/schemas/disease.schema.json",
+      "index": "globalstatus/data-sim/diseases/vector/index.json",
+      "items": [
+        {
+          "id": "malaria-falciparum",
+          "name": "Malaria (Plasmodium falciparum)",
+          "file": "globalstatus/data-sim/diseases/vector/malaria-falciparum.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "malaria-knowlesi",
+          "name": "Malaria (P. knowlesi)",
+          "file": "globalstatus/data-sim/diseases/vector/malaria-knowlesi.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "malaria-vivax-ovale",
+          "name": "Malaria (P. vivax and P. ovale)",
+          "file": "globalstatus/data-sim/diseases/vector/malaria-vivax-ovale.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "dengue",
+          "name": "Dengue",
+          "file": "globalstatus/data-sim/diseases/vector/dengue.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "yellow-fever",
+          "name": "Yellow fever",
+          "file": "globalstatus/data-sim/diseases/vector/yellow-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "japanese-encephalitis",
+          "name": "Japanese encephalitis",
+          "file": "globalstatus/data-sim/diseases/vector/japanese-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "west-nile-virus",
+          "name": "West Nile virus",
+          "file": "globalstatus/data-sim/diseases/vector/west-nile-virus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "zika-virus",
+          "name": "Zika virus",
+          "file": "globalstatus/data-sim/diseases/vector/zika-virus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "chikungunya",
+          "name": "Chikungunya",
+          "file": "globalstatus/data-sim/diseases/vector/chikungunya.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "plague-bubonic",
+          "name": "Plague, bubonic",
+          "file": "globalstatus/data-sim/diseases/vector/plague-bubonic.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "plague-septicemic",
+          "name": "Plague, septicemic",
+          "file": "globalstatus/data-sim/diseases/vector/plague-septicemic.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "epidemic-typhus",
+          "name": "Epidemic typhus (Rickettsia prowazekii)",
+          "file": "globalstatus/data-sim/diseases/vector/epidemic-typhus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "murine-typhus",
+          "name": "Murine typhus",
+          "file": "globalstatus/data-sim/diseases/vector/murine-typhus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "scrub-typhus",
+          "name": "Scrub typhus (Orientia tsutsugamushi)",
+          "file": "globalstatus/data-sim/diseases/vector/scrub-typhus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "rocky-mountain-spotted-fever",
+          "name": "Rocky Mountain spotted fever",
+          "file": "globalstatus/data-sim/diseases/vector/rocky-mountain-spotted-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "spotted-fevers",
+          "name": "Mediterranean / other spotted fevers (R. conorii and related)",
+          "file": "globalstatus/data-sim/diseases/vector/spotted-fevers.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "sleeping-sickness-gambiense",
+          "name": "Sleeping sickness (T. b. gambiense)",
+          "file": "globalstatus/data-sim/diseases/vector/sleeping-sickness-gambiense.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "sleeping-sickness-rhodesiense",
+          "name": "Sleeping sickness (T. b. rhodesiense)",
+          "file": "globalstatus/data-sim/diseases/vector/sleeping-sickness-rhodesiense.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "chagas-disease",
+          "name": "Chagas disease (Trypanosoma cruzi)",
+          "file": "globalstatus/data-sim/diseases/vector/chagas-disease.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "visceral-leishmaniasis",
+          "name": "Visceral leishmaniasis (kala-azar)",
+          "file": "globalstatus/data-sim/diseases/vector/visceral-leishmaniasis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "babesiosis",
+          "name": "Babesiosis",
+          "file": "globalstatus/data-sim/diseases/vector/babesiosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "tick-borne-encephalitis",
+          "name": "Tick-borne encephalitis",
+          "file": "globalstatus/data-sim/diseases/vector/tick-borne-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "eastern-equine-encephalitis",
+          "name": "Eastern equine encephalitis",
+          "file": "globalstatus/data-sim/diseases/vector/eastern-equine-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "western-equine-encephalitis",
+          "name": "Western equine encephalitis",
+          "file": "globalstatus/data-sim/diseases/vector/western-equine-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "venezuelan-equine-encephalitis",
+          "name": "Venezuelan equine encephalitis",
+          "file": "globalstatus/data-sim/diseases/vector/venezuelan-equine-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "st-louis-encephalitis",
+          "name": "St. Louis encephalitis",
+          "file": "globalstatus/data-sim/diseases/vector/st-louis-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "murray-valley-encephalitis",
+          "name": "Murray Valley encephalitis",
+          "file": "globalstatus/data-sim/diseases/vector/murray-valley-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "la-crosse-encephalitis",
+          "name": "La Crosse encephalitis",
+          "file": "globalstatus/data-sim/diseases/vector/la-crosse-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "powassan-virus",
+          "name": "Powassan virus",
+          "file": "globalstatus/data-sim/diseases/vector/powassan-virus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "rift-valley-fever",
+          "name": "Rift Valley fever",
+          "file": "globalstatus/data-sim/diseases/vector/rift-valley-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "kyasanur-forest-disease",
+          "name": "Kyasanur Forest disease",
+          "file": "globalstatus/data-sim/diseases/vector/kyasanur-forest-disease.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "omsk-hemorrhagic-fever",
+          "name": "Omsk hemorrhagic fever",
+          "file": "globalstatus/data-sim/diseases/vector/omsk-hemorrhagic-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "sfts",
+          "name": "Severe fever with thrombocytopenia syndrome (SFTS)",
+          "file": "globalstatus/data-sim/diseases/vector/sfts.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "oropouche-virus",
+          "name": "Oropouche virus",
+          "file": "globalstatus/data-sim/diseases/vector/oropouche-virus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "louse-borne-relapsing-fever",
+          "name": "Louse-borne relapsing fever (Borrelia recurrentis)",
+          "file": "globalstatus/data-sim/diseases/vector/louse-borne-relapsing-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "tick-borne-relapsing-fever",
+          "name": "Tick-borne relapsing fever",
+          "file": "globalstatus/data-sim/diseases/vector/tick-borne-relapsing-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "carrions-disease",
+          "name": "Carrion’s disease / Oroya fever (Bartonella bacilliformis)",
+          "file": "globalstatus/data-sim/diseases/vector/carrions-disease.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "ehrlichiosis-anaplasmosis",
+          "name": "Ehrlichiosis / anaplasmosis",
+          "file": "globalstatus/data-sim/diseases/vector/ehrlichiosis-anaplasmosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "tularemia-ulceroglandular",
+          "name": "Tularemia (ulceroglandular and related)",
+          "file": "globalstatus/data-sim/diseases/vector/tularemia-ulceroglandular.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "schistosomiasis",
+          "name": "Schistosomiasis (snail-borne)",
+          "file": "globalstatus/data-sim/diseases/vector/schistosomiasis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "diseases-food-water",
+      "title": "Diseases — food and water",
+      "kind": "disease",
+      "folder": "globalstatus/data-sim/diseases/food-water",
+      "schema": "globalstatus/data-sim/schemas/disease.schema.json",
+      "index": "globalstatus/data-sim/diseases/food-water/index.json",
+      "items": [
+        {
+          "id": "cholera",
+          "name": "Cholera",
+          "file": "globalstatus/data-sim/diseases/food-water/cholera.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "typhoid-fever",
+          "name": "Typhoid fever",
+          "file": "globalstatus/data-sim/diseases/food-water/typhoid-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "paratyphoid-fever",
+          "name": "Paratyphoid fever",
+          "file": "globalstatus/data-sim/diseases/food-water/paratyphoid-fever.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "polio",
+          "name": "Polio",
+          "file": "globalstatus/data-sim/diseases/food-water/polio.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "hepatitis-a",
+          "name": "Hepatitis A",
+          "file": "globalstatus/data-sim/diseases/food-water/hepatitis-a.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "hepatitis-e",
+          "name": "Hepatitis E",
+          "file": "globalstatus/data-sim/diseases/food-water/hepatitis-e.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "shigellosis",
+          "name": "Shigellosis (bacillary dysentery)",
+          "file": "globalstatus/data-sim/diseases/food-water/shigellosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "rotavirus",
+          "name": "Rotavirus",
+          "file": "globalstatus/data-sim/diseases/food-water/rotavirus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "amebic-dysentery",
+          "name": "Amebic dysentery (Entamoeba histolytica)",
+          "file": "globalstatus/data-sim/diseases/food-water/amebic-dysentery.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "cryptosporidiosis",
+          "name": "Cryptosporidiosis",
+          "file": "globalstatus/data-sim/diseases/food-water/cryptosporidiosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "nontyphoidal-salmonella",
+          "name": "Nontyphoidal Salmonella",
+          "file": "globalstatus/data-sim/diseases/food-water/nontyphoidal-salmonella.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "shiga-toxin-e-coli",
+          "name": "Shiga-toxin E. coli (incl. O157:H7)",
+          "file": "globalstatus/data-sim/diseases/food-water/shiga-toxin-e-coli.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "listeriosis",
+          "name": "Listeriosis",
+          "file": "globalstatus/data-sim/diseases/food-water/listeriosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "campylobacteriosis",
+          "name": "Campylobacteriosis",
+          "file": "globalstatus/data-sim/diseases/food-water/campylobacteriosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "norovirus",
+          "name": "Norovirus",
+          "file": "globalstatus/data-sim/diseases/food-water/norovirus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "vibrio-vulnificus",
+          "name": "Vibrio vulnificus",
+          "file": "globalstatus/data-sim/diseases/food-water/vibrio-vulnificus.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "foodborne-botulism",
+          "name": "Foodborne botulism",
+          "file": "globalstatus/data-sim/diseases/food-water/foodborne-botulism.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "naegleria-fowleri",
+          "name": "Naegleria fowleri (primary amebic meningoencephalitis)",
+          "file": "globalstatus/data-sim/diseases/food-water/naegleria-fowleri.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "toxoplasmosis",
+          "name": "Toxoplasmosis (severe and congenital)",
+          "file": "globalstatus/data-sim/diseases/food-water/toxoplasmosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "neurocysticercosis",
+          "name": "Neurocysticercosis (Taenia solium)",
+          "file": "globalstatus/data-sim/diseases/food-water/neurocysticercosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "echinococcosis",
+          "name": "Echinococcosis (hydatid disease)",
+          "file": "globalstatus/data-sim/diseases/food-water/echinococcosis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "strongyloidiasis",
+          "name": "Strongyloidiasis (hyperinfection)",
+          "file": "globalstatus/data-sim/diseases/food-water/strongyloidiasis.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "vcjd",
+          "name": "Variant Creutzfeldt–Jakob disease (vCJD)",
+          "file": "globalstatus/data-sim/diseases/food-water/vcjd.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        },
+        {
+          "id": "enteritis-necroticans",
+          "name": "Enteritis necroticans (pigbel, C. perfringens type C)",
+          "file": "globalstatus/data-sim/diseases/food-water/enteritis-necroticans.json",
+          "schema": "globalstatus/data-sim/schemas/disease.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "chem-blister",
+      "title": "Chemical — blister",
+      "kind": "chemical",
+      "folder": "globalstatus/data-sim/chem/blister",
+      "schema": "globalstatus/data-sim/schemas/chemical.schema.json",
+      "index": "globalstatus/data-sim/chem/blister/index.json",
+      "items": [
+        {
+          "id": "sulfur-mustard",
+          "name": "Sulfur mustard (mustard gas, H/HD)",
+          "file": "globalstatus/data-sim/chem/blister/sulfur-mustard.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "lewisite",
+          "name": "Lewisite (L)",
+          "file": "globalstatus/data-sim/chem/blister/lewisite.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "nitrogen-mustard-hn-1",
+          "name": "Nitrogen mustard HN-1",
+          "file": "globalstatus/data-sim/chem/blister/nitrogen-mustard-hn-1.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "nitrogen-mustard-hn-2",
+          "name": "Nitrogen mustard HN-2",
+          "file": "globalstatus/data-sim/chem/blister/nitrogen-mustard-hn-2.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "nitrogen-mustard-hn-3",
+          "name": "Nitrogen mustard HN-3",
+          "file": "globalstatus/data-sim/chem/blister/nitrogen-mustard-hn-3.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "phosgene-oxime",
+          "name": "Phosgene oxime (CX)",
+          "file": "globalstatus/data-sim/chem/blister/phosgene-oxime.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "chem-choking",
+      "title": "Chemical — choking",
+      "kind": "chemical",
+      "folder": "globalstatus/data-sim/chem/choking",
+      "schema": "globalstatus/data-sim/schemas/chemical.schema.json",
+      "index": "globalstatus/data-sim/chem/choking/index.json",
+      "items": [
+        {
+          "id": "chlorine",
+          "name": "Chlorine",
+          "erg_kind": "table3",
+          "un_hint": "1017",
+          "file": "globalstatus/data-sim/chem/choking/chlorine.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "phosgene",
+          "name": "Phosgene (CG)",
+          "file": "globalstatus/data-sim/chem/choking/phosgene.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "diphosgene",
+          "name": "Diphosgene (DP)",
+          "file": "globalstatus/data-sim/chem/choking/diphosgene.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "chloropicrin",
+          "name": "Chloropicrin (PS)",
+          "file": "globalstatus/data-sim/chem/choking/chloropicrin.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "chem-blood",
+      "title": "Chemical — blood",
+      "kind": "chemical",
+      "folder": "globalstatus/data-sim/chem/blood",
+      "schema": "globalstatus/data-sim/schemas/chemical.schema.json",
+      "index": "globalstatus/data-sim/chem/blood/index.json",
+      "items": [
+        {
+          "id": "hydrogen-cyanide",
+          "name": "Hydrogen cyanide (AC)",
+          "file": "globalstatus/data-sim/chem/blood/hydrogen-cyanide.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "cyanogen-chloride",
+          "name": "Cyanogen chloride (CK)",
+          "file": "globalstatus/data-sim/chem/blood/cyanogen-chloride.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "arsine",
+          "name": "Arsine (SA)",
+          "file": "globalstatus/data-sim/chem/blood/arsine.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "chem-nerve",
+      "title": "Chemical — nerve",
+      "kind": "chemical",
+      "folder": "globalstatus/data-sim/chem/nerve",
+      "schema": "globalstatus/data-sim/schemas/chemical.schema.json",
+      "index": "globalstatus/data-sim/chem/nerve/index.json",
+      "items": [
+        {
+          "id": "tabun",
+          "name": "Tabun (GA)",
+          "file": "globalstatus/data-sim/chem/nerve/tabun.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "sarin",
+          "name": "Sarin (GB)",
+          "file": "globalstatus/data-sim/chem/nerve/sarin.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "soman",
+          "name": "Soman (GD)",
+          "file": "globalstatus/data-sim/chem/nerve/soman.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "cyclosarin",
+          "name": "Cyclosarin (GF)",
+          "file": "globalstatus/data-sim/chem/nerve/cyclosarin.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "vx",
+          "name": "VX",
+          "file": "globalstatus/data-sim/chem/nerve/vx.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "novichok",
+          "name": "Novichok (A-series)",
+          "file": "globalstatus/data-sim/chem/nerve/novichok.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "chem-incapacitating",
+      "title": "Chemical — incapacitating",
+      "kind": "chemical",
+      "folder": "globalstatus/data-sim/chem/incapacitating",
+      "schema": "globalstatus/data-sim/schemas/chemical.schema.json",
+      "index": "globalstatus/data-sim/chem/incapacitating/index.json",
+      "items": [
+        {
+          "id": "bz",
+          "name": "BZ (3-quinuclidinyl benzilate)",
+          "file": "globalstatus/data-sim/chem/incapacitating/bz.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "fentanyl-derivative-aerosol",
+          "name": "Fentanyl-derivative aerosol",
+          "file": "globalstatus/data-sim/chem/incapacitating/fentanyl-derivative-aerosol.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "chem-riot-control",
+      "title": "Chemical — riot control",
+      "kind": "chemical",
+      "folder": "globalstatus/data-sim/chem/riot-control",
+      "schema": "globalstatus/data-sim/schemas/chemical.schema.json",
+      "index": "globalstatus/data-sim/chem/riot-control/index.json",
+      "items": [
+        {
+          "id": "cs",
+          "name": "CS (chlorobenzylidene malononitrile)",
+          "file": "globalstatus/data-sim/chem/riot-control/cs.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "cn",
+          "name": "CN (chloroacetophenone)",
+          "file": "globalstatus/data-sim/chem/riot-control/cn.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "oc",
+          "name": "OC (oleoresin capsicum, pepper)",
+          "file": "globalstatus/data-sim/chem/riot-control/oc.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "chem-vomiting",
+      "title": "Chemical — vomiting",
+      "kind": "chemical",
+      "folder": "globalstatus/data-sim/chem/vomiting",
+      "schema": "globalstatus/data-sim/schemas/chemical.schema.json",
+      "index": "globalstatus/data-sim/chem/vomiting/index.json",
+      "items": [
+        {
+          "id": "adamsite",
+          "name": "Adamsite (DM)",
+          "file": "globalstatus/data-sim/chem/vomiting/adamsite.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "diphenylchloroarsine",
+          "name": "Diphenylchloroarsine (DA)",
+          "file": "globalstatus/data-sim/chem/vomiting/diphenylchloroarsine.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "diphenylcyanoarsine",
+          "name": "Diphenylcyanoarsine (DC)",
+          "file": "globalstatus/data-sim/chem/vomiting/diphenylcyanoarsine.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "chem-toxic-industrial",
+      "title": "Chemical — toxic industrial",
+      "kind": "chemical",
+      "folder": "globalstatus/data-sim/chem/toxic-industrial",
+      "schema": "globalstatus/data-sim/schemas/chemical.schema.json",
+      "index": "globalstatus/data-sim/chem/toxic-industrial/index.json",
+      "items": [
+        {
+          "id": "ammonia-anhydrous",
+          "name": "Ammonia, anhydrous",
+          "erg_kind": "table3",
+          "un_hint": "1005",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/ammonia-anhydrous.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "methyl-isocyanate",
+          "name": "Methyl isocyanate",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/methyl-isocyanate.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "hydrogen-sulfide",
+          "name": "Hydrogen sulfide",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/hydrogen-sulfide.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "sulfur-dioxide",
+          "name": "Sulfur dioxide",
+          "erg_kind": "table3",
+          "un_hint": "1079",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/sulfur-dioxide.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "hydrogen-fluoride",
+          "name": "Hydrogen fluoride (and hydrofluoric acid)",
+          "erg_kind": "table3",
+          "un_hint": "1052",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/hydrogen-fluoride.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "ethylene-oxide",
+          "name": "Ethylene oxide",
+          "erg_kind": "table3",
+          "un_hint": "1040",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/ethylene-oxide.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "hydrogen-chloride",
+          "name": "Hydrogen chloride, anhydrous",
+          "erg_kind": "table3",
+          "un_hint": "1050/2186",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/hydrogen-chloride.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "phosphine",
+          "name": "Phosphine",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/phosphine.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "bromine",
+          "name": "Bromine",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/bromine.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "fluorine",
+          "name": "Fluorine",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/fluorine.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "nitrogen-dioxide",
+          "name": "Nitrogen dioxide / dinitrogen tetroxide",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/nitrogen-dioxide.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "formaldehyde",
+          "name": "Formaldehyde",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/formaldehyde.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "acrolein",
+          "name": "Acrolein",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/acrolein.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "carbon-monoxide",
+          "name": "Carbon monoxide",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/carbon-monoxide.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "chlorine-dioxide",
+          "name": "Chlorine dioxide",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/chlorine-dioxide.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "methyl-mercaptan",
+          "name": "Methyl mercaptan",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/methyl-mercaptan.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "bromomethane",
+          "name": "Bromomethane (methyl bromide)",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/bromomethane.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "acrylonitrile",
+          "name": "Acrylonitrile",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/acrylonitrile.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "vinyl-chloride",
+          "name": "Vinyl chloride",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/vinyl-chloride.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "toluene-diisocyanate",
+          "name": "Toluene diisocyanate (TDI)",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/toluene-diisocyanate.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "sulfur-trioxide-oleum",
+          "name": "Sulfur trioxide / oleum",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/sulfur-trioxide-oleum.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "hydrazine",
+          "name": "Hydrazine",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/hydrazine.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "titanium-tetrachloride",
+          "name": "Titanium tetrachloride",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/titanium-tetrachloride.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "phosphorus-trichloride",
+          "name": "Phosphorus trichloride",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/phosphorus-trichloride.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "nickel-carbonyl",
+          "name": "Nickel carbonyl",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/nickel-carbonyl.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        },
+        {
+          "id": "organophosphate-pesticides",
+          "name": "Organophosphate pesticides (e.g. parathion)",
+          "file": "globalstatus/data-sim/chem/toxic-industrial/organophosphate-pesticides.json",
+          "schema": "globalstatus/data-sim/schemas/chemical.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "bio-category-a",
+      "title": "Biological — CDC Category A",
+      "kind": "biological",
+      "folder": "globalstatus/data-sim/bio/category-a",
+      "schema": "globalstatus/data-sim/schemas/biological.schema.json",
+      "index": "globalstatus/data-sim/bio/category-a/index.json",
+      "items": [
+        {
+          "id": "anthrax-inhalational",
+          "name": "Anthrax, inhalational (Bacillus anthracis)",
+          "file": "globalstatus/data-sim/bio/category-a/anthrax-inhalational.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "anthrax-cutaneous",
+          "name": "Anthrax, cutaneous",
+          "file": "globalstatus/data-sim/bio/category-a/anthrax-cutaneous.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "anthrax-gastrointestinal",
+          "name": "Anthrax, gastrointestinal",
+          "file": "globalstatus/data-sim/bio/category-a/anthrax-gastrointestinal.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "botulinum-toxin",
+          "name": "Botulinum toxin (botulism)",
+          "file": "globalstatus/data-sim/bio/category-a/botulinum-toxin.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "plague-pneumonic",
+          "name": "Plague, pneumonic (Yersinia pestis)",
+          "file": "globalstatus/data-sim/bio/category-a/plague-pneumonic.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "plague-bubonic",
+          "name": "Plague, bubonic",
+          "file": "globalstatus/data-sim/bio/category-a/plague-bubonic.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "smallpox",
+          "name": "Smallpox (variola major)",
+          "file": "globalstatus/data-sim/bio/category-a/smallpox.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "tularemia-pneumonic",
+          "name": "Tularemia, pneumonic / typhoidal (Francisella tularensis)",
+          "file": "globalstatus/data-sim/bio/category-a/tularemia-pneumonic.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "tularemia-ulceroglandular",
+          "name": "Tularemia, ulceroglandular",
+          "file": "globalstatus/data-sim/bio/category-a/tularemia-ulceroglandular.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "ebola",
+          "name": "Ebola virus disease",
+          "file": "globalstatus/data-sim/bio/category-a/ebola.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "marburg",
+          "name": "Marburg virus disease",
+          "file": "globalstatus/data-sim/bio/category-a/marburg.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "lassa-fever",
+          "name": "Lassa fever",
+          "file": "globalstatus/data-sim/bio/category-a/lassa-fever.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "machupo",
+          "name": "Machupo (Bolivian hemorrhagic fever)",
+          "file": "globalstatus/data-sim/bio/category-a/machupo.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "junin",
+          "name": "Junin (Argentine hemorrhagic fever)",
+          "file": "globalstatus/data-sim/bio/category-a/junin.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "guanarito",
+          "name": "Guanarito (Venezuelan hemorrhagic fever)",
+          "file": "globalstatus/data-sim/bio/category-a/guanarito.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "sabia",
+          "name": "Sabiá (Brazilian hemorrhagic fever)",
+          "file": "globalstatus/data-sim/bio/category-a/sabia.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "chapare",
+          "name": "Chapare virus",
+          "file": "globalstatus/data-sim/bio/category-a/chapare.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "lujo",
+          "name": "Lujo virus",
+          "file": "globalstatus/data-sim/bio/category-a/lujo.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "bio-category-b",
+      "title": "Biological — CDC Category B",
+      "kind": "biological",
+      "folder": "globalstatus/data-sim/bio/category-b",
+      "schema": "globalstatus/data-sim/schemas/biological.schema.json",
+      "index": "globalstatus/data-sim/bio/category-b/index.json",
+      "items": [
+        {
+          "id": "brucellosis",
+          "name": "Brucellosis (Brucella species)",
+          "file": "globalstatus/data-sim/bio/category-b/brucellosis.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "clostridium-perfringens-epsilon-toxin",
+          "name": "Clostridium perfringens epsilon toxin",
+          "file": "globalstatus/data-sim/bio/category-b/clostridium-perfringens-epsilon-toxin.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "salmonella-typhi",
+          "name": "Salmonella Typhi (typhoid fever)",
+          "file": "globalstatus/data-sim/bio/category-b/salmonella-typhi.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "nontyphoidal-salmonella",
+          "name": "Nontyphoidal Salmonella",
+          "file": "globalstatus/data-sim/bio/category-b/nontyphoidal-salmonella.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "shiga-toxin-e-coli",
+          "name": "Shiga-toxin E. coli (O157:H7 and related)",
+          "file": "globalstatus/data-sim/bio/category-b/shiga-toxin-e-coli.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "shigella",
+          "name": "Shigella (incl. S. dysenteriae type 1)",
+          "file": "globalstatus/data-sim/bio/category-b/shigella.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "glanders",
+          "name": "Glanders (Burkholderia mallei)",
+          "file": "globalstatus/data-sim/bio/category-b/glanders.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "melioidosis",
+          "name": "Melioidosis (Burkholderia pseudomallei)",
+          "file": "globalstatus/data-sim/bio/category-b/melioidosis.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "psittacosis",
+          "name": "Psittacosis (Chlamydia psittaci)",
+          "file": "globalstatus/data-sim/bio/category-b/psittacosis.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "q-fever",
+          "name": "Q fever (Coxiella burnetii)",
+          "file": "globalstatus/data-sim/bio/category-b/q-fever.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "ricin",
+          "name": "Ricin toxin",
+          "file": "globalstatus/data-sim/bio/category-b/ricin.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "staphylococcal-enterotoxin-b",
+          "name": "Staphylococcal enterotoxin B (SEB)",
+          "file": "globalstatus/data-sim/bio/category-b/staphylococcal-enterotoxin-b.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "epidemic-typhus",
+          "name": "Epidemic typhus (Rickettsia prowazekii)",
+          "file": "globalstatus/data-sim/bio/category-b/epidemic-typhus.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "venezuelan-equine-encephalitis",
+          "name": "Venezuelan equine encephalitis (VEE)",
+          "file": "globalstatus/data-sim/bio/category-b/venezuelan-equine-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "eastern-equine-encephalitis",
+          "name": "Eastern equine encephalitis (EEE)",
+          "file": "globalstatus/data-sim/bio/category-b/eastern-equine-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "western-equine-encephalitis",
+          "name": "Western equine encephalitis (WEE)",
+          "file": "globalstatus/data-sim/bio/category-b/western-equine-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "cholera",
+          "name": "Cholera (Vibrio cholerae) — water threat",
+          "file": "globalstatus/data-sim/bio/category-b/cholera.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "cryptosporidium-parvum",
+          "name": "Cryptosporidium parvum — water threat",
+          "file": "globalstatus/data-sim/bio/category-b/cryptosporidium-parvum.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "bio-category-c",
+      "title": "Biological — Category C and commonly cited emerging",
+      "kind": "biological",
+      "folder": "globalstatus/data-sim/bio/category-c",
+      "schema": "globalstatus/data-sim/schemas/biological.schema.json",
+      "index": "globalstatus/data-sim/bio/category-c/index.json",
+      "items": [
+        {
+          "id": "nipah",
+          "name": "Nipah virus",
+          "file": "globalstatus/data-sim/bio/category-c/nipah.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "hendra",
+          "name": "Hendra virus",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/hendra.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "hantavirus-pulmonary-syndrome",
+          "name": "Hantavirus pulmonary syndrome (e.g. Sin Nombre)",
+          "file": "globalstatus/data-sim/bio/category-c/hantavirus-pulmonary-syndrome.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "andes-virus",
+          "name": "Andes virus (hantavirus)",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/andes-virus.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "hemorrhagic-fever-renal-syndrome",
+          "name": "Hemorrhagic fever with renal syndrome (e.g. Hantaan, Dobrava, Puumala)",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/hemorrhagic-fever-renal-syndrome.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "crimean-congo-hemorrhagic-fever",
+          "name": "Crimean-Congo hemorrhagic fever",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/crimean-congo-hemorrhagic-fever.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "tick-borne-encephalitis",
+          "name": "Tick-borne encephalitis",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/tick-borne-encephalitis.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "kyasanur-forest-disease",
+          "name": "Kyasanur Forest disease",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/kyasanur-forest-disease.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "omsk-hemorrhagic-fever",
+          "name": "Omsk hemorrhagic fever",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/omsk-hemorrhagic-fever.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "yellow-fever",
+          "name": "Yellow fever",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/yellow-fever.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "sars-cov-1",
+          "name": "SARS-CoV-1",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/sars-cov-1.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "mers-cov",
+          "name": "MERS-CoV",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/mers-cov.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "pandemic-avian-influenza",
+          "name": "Pandemic / avian influenza (documented human disease only)",
+          "needs_cdc_category_note": true,
+          "safety_note": "Documented human epidemiology only. Do not describe engineered spread or trait editing.",
+          "file": "globalstatus/data-sim/bio/category-c/pandemic-avian-influenza.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        },
+        {
+          "id": "multidrug-resistant-tuberculosis",
+          "name": "Multidrug-resistant tuberculosis",
+          "needs_cdc_category_note": true,
+          "file": "globalstatus/data-sim/bio/category-c/multidrug-resistant-tuberculosis.json",
+          "schema": "globalstatus/data-sim/schemas/biological.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "geo-cities",
+      "title": "Geo — cities",
+      "kind": "geo",
+      "folder": "globalstatus/data-sim/geo/cities",
+      "schema": "globalstatus/data-sim/schemas/geo-city.schema.json",
+      "index": "globalstatus/data-sim/geo/cities/index.json",
+      "items": [
+        {
+          "id": "cities15000",
+          "name": "GeoNames cities15000 and Natural Earth populated places",
+          "file": "globalstatus/data-sim/geo/cities/cities15000.json",
+          "schema": "globalstatus/data-sim/schemas/geo-city.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "geo-air-routes",
+      "title": "Geo — airports and routes",
+      "kind": "geo",
+      "folder": "globalstatus/data-sim/geo",
+      "schema": null,
+      "index": "globalstatus/data-sim/geo/routes/index.json",
+      "indexes": [
+        "globalstatus/data-sim/geo/airports/index.json",
+        "globalstatus/data-sim/geo/routes/index.json"
+      ],
+      "index_notes": {
+        "globalstatus/data-sim/geo/routes/index.json": "Illustrative historical air graph; OpenFlights routes are frozen around 2014, not a live schedule."
+      },
+      "items": [
+        {
+          "id": "airports",
+          "name": "OurAirports and OpenFlights airport locations",
+          "file": "globalstatus/data-sim/geo/airports/airports.json",
+          "schema": "globalstatus/data-sim/schemas/geo-airport.schema.json"
+        },
+        {
+          "id": "openflights-routes",
+          "name": "OpenFlights routes (historical graph, frozen around 2014)",
+          "file": "globalstatus/data-sim/geo/routes/openflights-routes.json",
+          "schema": "globalstatus/data-sim/schemas/geo-route.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "geo-density",
+      "title": "Geo — country density",
+      "kind": "geo",
+      "folder": "globalstatus/data-sim/geo/density",
+      "schema": "globalstatus/data-sim/schemas/geo-density.schema.json",
+      "index": "globalstatus/data-sim/geo/density/index.json",
+      "items": [
+        {
+          "id": "country-population-density",
+          "name": "Country population density",
+          "file": "globalstatus/data-sim/geo/density/country-population-density.json",
+          "schema": "globalstatus/data-sim/schemas/geo-density.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "99-finalize",
+      "title": "Finalize",
+      "kind": "finalize",
+      "folder": "globalstatus/data-sim",
+      "schema": null,
+      "index": null,
+      "items": [
+        {
+          "id": "root-indexes",
+          "name": "Root index.json files",
+          "file": null
+        },
+        {
+          "id": "report",
+          "name": "Completion report",
+          "file": "globalstatus/data-sim/REPORT.md"
+        }
+      ]
+    }
+  ]
+}

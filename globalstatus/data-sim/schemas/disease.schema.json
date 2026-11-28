@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "disease.schema.json",
+  "title": "Disease record",
+  "description": "Public-education disease parameters. Unknown values are null.",
+  "allOf": [
+    { "$ref": "#/$defs/epidemiologyRecord" },
+    { "$ref": "#/$defs/diseaseOnly" }
+  ],
+  "$defs": {
+    "epidemiologyRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "schema_version": { "const": 1 },
+        "kind": { "enum": ["disease", "biological"] },
+        "name": { "type": "string", "minLength": 1 },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+        },
+        "category": {
+          "enum": ["airborne", "droplet", "contact", "vector", "food-water", "category-a", "category-b", "category-c"]
+        },
+        "route": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "primary": {
+              "enum": ["airborne", "droplet", "contact", "vector", "food-water", "category-a", "category-b", "category-c"]
+            },
+            "detail": { "type": "string", "minLength": 1 },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "sourced-value.schema.json#/$defs/source" }
+            }
+          },
+          "required": ["primary", "detail", "sources"]
+        },
+        "contagious": { "type": "boolean" },
+        "r0": { "$ref": "sourced-value.schema.json" },
+        "spread_model": { "enum": ["seir", "vector", "sanitation", "none_p2p", "slow_network"] },
+        "spread_note": { "type": ["string", "null"] },
+        "serial_interval": { "$ref": "sourced-value.schema.json" },
+        "incubation": { "$ref": "sourced-value.schema.json" },
+        "latent_period": { "$ref": "sourced-value.schema.json" },
+        "infectious_period": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "detail": { "type": "string", "minLength": 1 },
+                "days_low": { "type": ["number", "null"] },
+                "days_high": { "type": ["number", "null"] },
+                "unit": { "type": "string", "minLength": 1 },
+                "sources": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "$ref": "sourced-value.schema.json#/$defs/source" }
+                }
+              },
+              "required": ["detail", "days_low", "days_high", "unit", "sources"]
+            }
+          ]
+        },
+        "asymptomatic_fraction": { "$ref": "sourced-value.schema.json" },
+        "time_to_death": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "sourced-value.schema.json#/$defs/sourcedWithDetail" }
+          ]
+        },
+        "symptom_stages": {
+          "type": "array",
+          "items": { "$ref": "sourced-value.schema.json#/$defs/stage" }
+        },
+        "cfr_untreated": { "$ref": "sourced-value.schema.json" },
+        "cfr_treated": { "$ref": "sourced-value.schema.json" },
+        "hospitalization_fraction": { "$ref": "sourced-value.schema.json" },
+        "critical_fraction": { "$ref": "sourced-value.schema.json" },
+        "age_modifiers": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "age_min": { "type": ["number", "null"] },
+                  "age_max": { "type": ["number", "null"] },
+                  "effect": { "type": "string", "minLength": 1 },
+                  "cfr_multiplier": { "$ref": "sourced-value.schema.json" },
+                  "note": { "type": ["string", "null"] },
+                  "sources": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "$ref": "sourced-value.schema.json#/$defs/source" }
+                  }
+                },
+                "required": ["age_min", "age_max", "effect", "sources"]
+              }
+            }
+          ]
+        },
+        "seasonality": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "pattern": { "type": "string", "minLength": 1 },
+                "detail": { "type": "string", "minLength": 1 },
+                "sources": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "$ref": "sourced-value.schema.json#/$defs/source" }
+                }
+              },
+              "required": ["pattern", "detail", "sources"]
+            }
+          ]
+        },
+        "historical_tags": {
+          "type": "array",
+          "items": { "$ref": "sourced-value.schema.json#/$defs/historicalTag" }
+        },
+        "countermeasures_public": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+        },
+        "disclaimer": { "const": "Illustrative simulation, not a prediction." },
+        "last_reviewed": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "cdc_category": { "enum": ["A", "B", "C"] },
+        "initial_exposure": { "enum": ["plume_then_seir", "plume_only"] },
+        "cdc_category_note": { "type": ["string", "null"] }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "kind",
+        "name",
+        "aliases",
+        "category",
+        "route",
+        "contagious",
+        "r0",
+        "spread_model",
+        "spread_note",
+        "serial_interval",
+        "incubation",
+        "latent_period",
+        "infectious_period",
+        "asymptomatic_fraction",
+        "time_to_death",
+        "symptom_stages",
+        "cfr_untreated",
+        "cfr_treated",
+        "hospitalization_fraction",
+        "critical_fraction",
+        "age_modifiers",
+        "seasonality",
+        "historical_tags",
+        "countermeasures_public",
+        "disclaimer",
+        "last_reviewed"
+      ]
+    },
+    "diseaseOnly": {
+      "properties": {
+        "kind": { "const": "disease" },
+        "category": { "enum": ["airborne", "droplet", "contact", "vector", "food-water"] }
+      },
+      "allOf": [
+        { "not": { "required": ["cdc_category"] } },
+        { "not": { "required": ["initial_exposure"] } },
+        { "not": { "required": ["cdc_category_note"] } }
+      ]
+    }
+  }
+}

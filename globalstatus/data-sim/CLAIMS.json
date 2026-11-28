@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "stale_after_minutes": 120,
+  "sections": {
+    "00-foundation": {
+      "status": "done",
+      "claimed_by": "willlccasey",
+      "claimed_at": "2026-11-28T22:01:48Z",
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": "2026-11-28T22:01:48Z",
+      "items_done": 6,
+      "items_total": 6
+    },
+    "diseases-airborne": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 17
+    },
+    "diseases-droplet": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 18
+    },
+    "diseases-contact": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 20
+    },
+    "diseases-vector": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 40
+    },
+    "diseases-food-water": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 24
+    },
+    "chem-blister": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 6
+    },
+    "chem-choking": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 4
+    },
+    "chem-blood": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 3
+    },
+    "chem-nerve": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 6
+    },
+    "chem-incapacitating": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 2
+    },
+    "chem-riot-control": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 3
+    },
+    "chem-vomiting": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 3
+    },
+    "chem-toxic-industrial": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 26
+    },
+    "bio-category-a": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 18
+    },
+    "bio-category-b": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 18
+    },
+    "bio-category-c": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 14
+    },
+    "geo-cities": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 1
+    },
+    "geo-air-routes": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 2
+    },
+    "geo-density": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 1
+    },
+    "99-finalize": {
+      "status": "available",
+      "claimed_by": null,
+      "claimed_at": null,
+      "heartbeat_at": null,
+      "paused_at": null,
+      "done_at": null,
+      "items_done": 0,
+      "items_total": 2
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geo-density.schema.json",
+  "title": "Country population density",
+  "description": "Country-level population density from a public no-key source. Do not interpolate a missing year.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "attribution": { "type": "string", "minLength": 1 },
+    "note": { "type": ["string", "null"] },
+    "countries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "iso3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "year": { "type": ["integer", "null"], "minimum": 1900, "maximum": 2100 },
+          "people_per_km2": { "type": ["number", "null"], "minimum": 0 },
+          "sources": {
+            "type": "array",
+            "items": { "$ref": "sourced-value.schema.json#/$defs/source" }
+          }
+        },
+        "required": ["iso3", "year", "people_per_km2", "sources"],
+        "if": {
+          "properties": { "people_per_km2": { "type": "number" } },
+          "required": ["people_per_km2"]
+        },
+        "then": {
+          "properties": {
+            "sources": { "minItems": 1 },
+            "year": { "type": "integer" }
+          }
+        }
+      }
+    }
+  },
+  "required": ["schema_version", "source", "attribution", "countries"]
+}

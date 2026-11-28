@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "kind": "biological",
+  "sections": [
+    "category-a",
+    "category-b",
+    "category-c"
+  ],
+  "items": []
+}

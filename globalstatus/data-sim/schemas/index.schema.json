@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "index.schema.json",
+  "title": "Section index",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "section": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "minLength": 1 },
+    "note": { "type": "string" },
+    "sections": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "file": { "type": "string", "minLength": 1 },
+          "section": { "type": "string", "minLength": 1 }
+        },
+        "required": ["id", "name", "file"]
+      }
+    }
+  },
+  "required": ["schema_version", "items"]
+}

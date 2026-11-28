@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kind": "disease",
+  "sections": [
+    "airborne",
+    "droplet",
+    "contact",
+    "vector",
+    "food-water"
+  ],
+  "items": []
+}

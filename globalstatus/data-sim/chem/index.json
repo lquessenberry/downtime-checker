@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "chemical",
+  "sections": [
+    "blister",
+    "choking",
+    "blood",
+    "nerve",
+    "incapacitating",
+    "riot-control",
+    "vomiting",
+    "toxic-industrial"
+  ],
+  "items": []
+}

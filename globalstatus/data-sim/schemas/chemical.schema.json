@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chemical.schema.json",
+  "title": "Chemical-agent record",
+  "description": "Public-education chemical parameters: route, onset, persistence, qualitative zone effects, and ERG planning distances. Unknown values are null. Release size is only small or large.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "schema_version": { "const": 1 },
+    "kind": { "const": "chemical" },
+    "name": { "type": "string", "minLength": 1 },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+    },
+    "class": {
+      "enum": ["blister", "choking", "blood", "nerve", "incapacitating", "riot-control", "vomiting", "toxic-industrial"]
+    },
+    "un_number": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9]{4}(/[0-9]{4})?$" }
+      ]
+    },
+    "erg_2024_guide": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "integer", "minimum": 1, "maximum": 999 }
+      ]
+    },
+    "erg_distances": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/ergDistances" }
+      ]
+    },
+    "route": { "$ref": "#/$defs/textRange" },
+    "onset": { "$ref": "#/$defs/textRange" },
+    "persistence": { "$ref": "#/$defs/textRange" },
+    "stage_effects": {
+      "type": "array",
+      "items": { "$ref": "sourced-value.schema.json#/$defs/stage" }
+    },
+    "lethality_description": { "type": ["string", "null"] },
+    "release_size_allowed": { "const": ["small", "large"] },
+    "historical_tags": {
+      "type": "array",
+      "items": { "$ref": "sourced-value.schema.json#/$defs/historicalTag" }
+    },
+    "disclaimer": { "const": "Illustrative simulation, not a prediction." },
+    "last_reviewed": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "kind",
+    "name",
+    "aliases",
+    "class",
+    "un_number",
+    "erg_2024_guide",
+    "erg_distances",
+    "route",
+    "onset",
+    "persistence",
+    "stage_effects",
+    "lethality_description",
+    "release_size_allowed",
+    "historical_tags",
+    "disclaimer",
+    "last_reviewed"
+  ],
+  "$defs": {
+    "pad": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pad_km_day": { "type": ["number", "null"] },
+        "pad_km_night": { "type": ["number", "null"] },
+        "pad_mi_day": { "type": ["number", "null"] },
+        "pad_mi_night": { "type": ["number", "null"] }
+      },
+      "required": ["pad_km_day", "pad_km_night", "pad_mi_day", "pad_mi_night"]
+    },
+    "emptyPad": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pad_km_day": { "type": "null" },
+        "pad_km_night": { "type": "null" },
+        "pad_mi_day": { "type": "null" },
+        "pad_mi_night": { "type": "null" }
+      },
+      "required": ["pad_km_day", "pad_km_night", "pad_mi_day", "pad_mi_night"]
+    },
+    "textRange": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "detail": { "type": "string", "minLength": 1 },
+            "low": { "type": ["number", "null"] },
+            "high": { "type": ["number", "null"] },
+            "typical": { "type": ["number", "null"] },
+            "unit": { "type": ["string", "null"] },
+            "note": { "type": ["string", "null"] },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "sourced-value.schema.json#/$defs/source" }
+            }
+          },
+          "required": ["detail", "sources"]
+        }
+      ]
+    },
+    "ergDistances": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["cwa_class", "table1", "table3"] },
+        "class_name": {
+          "oneOf": [
+            { "type": "null" },
+            { "enum": ["blister", "blood", "choking", "nerve", "incapacitating", "tear", "vomiting"] }
+          ]
+        },
+        "initial_isolation_m": { "type": ["number", "null"] },
+        "small": { "$ref": "#/$defs/pad" },
+        "large": { "$ref": "#/$defs/pad" },
+        "table3_note": { "type": ["string", "null"] },
+        "table3_rows": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "container": { "type": "string", "minLength": 1 },
+                  "wind_or_size": { "type": ["string", "null"] },
+                  "day_night": { "type": ["string", "null"] },
+                  "distance": { "type": ["number", "null"] },
+                  "unit": { "type": "string", "minLength": 1 },
+                  "note": { "type": ["string", "null"] },
+                  "sources": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "$ref": "sourced-value.schema.json#/$defs/source" }
+                  }
+                },
+                "required": ["container", "wind_or_size", "day_night", "distance", "unit", "sources"]
+              }
+            }
+          ]
+        },
+        "note": { "type": ["string", "null"] },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "sourced-value.schema.json#/$defs/source" }
+        }
+      },
+      "required": ["kind", "class_name", "initial_isolation_m", "small", "large", "table3_note", "table3_rows", "note", "sources"],
+      "allOf": [
+        {
+          "if": {
+            "properties": { "kind": { "const": "cwa_class" } },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": { "class_name": { "type": "string" } },
+            "required": ["class_name"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "kind": { "const": "table3" } },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "initial_isolation_m": { "type": "null" },
+              "small": { "$ref": "#/$defs/emptyPad" },
+              "large": { "$ref": "#/$defs/emptyPad" },
+              "table3_note": { "type": "string", "minLength": 1 },
+              "table3_rows": { "type": "array", "minItems": 1 }
+            },
+            "required": ["table3_note", "table3_rows"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "kind": { "enum": ["cwa_class", "table1"] } },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "table3_rows": { "type": "null" },
+              "table3_note": { "type": "null" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

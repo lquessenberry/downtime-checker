@@ -1,0 +1,7 @@
+{
+  "agent_command": "",
+  "poll_seconds": 5,
+  "heartbeat_minutes": 5,
+  "max_agent_attempts": 2,
+  "mirror_issues": true
+}

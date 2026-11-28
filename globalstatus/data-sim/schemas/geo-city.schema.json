@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geo-city.schema.json",
+  "title": "City places",
+  "description": "Population and coordinates from GeoNames cities15000 and/or Natural Earth populated places. Keep attribution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "attribution": { "type": "string", "minLength": 1 },
+    "note": { "type": ["string", "null"] },
+    "places": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "ascii_name": { "type": "string", "minLength": 1 },
+          "country_code": { "type": "string", "minLength": 2, "maxLength": 2 },
+          "admin1": { "type": ["string", "null"] },
+          "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+          "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+          "population": { "type": ["integer", "null"], "minimum": 0 },
+          "timezone": { "type": ["string", "null"] },
+          "source": { "type": "string", "minLength": 1 }
+        },
+        "required": ["source_id", "name", "ascii_name", "country_code", "admin1", "lat", "lon", "population", "timezone", "source"]
+      }
+    }
+  },
+  "required": ["schema_version", "source", "attribution", "places"]
+}

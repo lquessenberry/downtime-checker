@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "biological.schema.json",
+  "title": "Biological-agent record",
+  "description": "Public-education biological agent parameters. Same epidemiology fields as a disease record, plus CDC category and exposure model. Unknown values are null.",
+  "allOf": [
+    { "$ref": "disease.schema.json#/$defs/epidemiologyRecord" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "biological" },
+        "category": { "enum": ["category-a", "category-b", "category-c"] },
+        "cdc_category": { "enum": ["A", "B", "C"] },
+        "initial_exposure": { "enum": ["plume_then_seir", "plume_only"] },
+        "cdc_category_note": { "type": ["string", "null"] }
+      },
+      "required": ["kind", "cdc_category", "initial_exposure", "cdc_category_note"]
+    }
+  ]
+}

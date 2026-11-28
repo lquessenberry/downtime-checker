@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "section": "geo-air-routes",
+  "items": [],
+  "note": "Illustrative historical air graph; OpenFlights routes are frozen around 2014, not a live schedule."
+}

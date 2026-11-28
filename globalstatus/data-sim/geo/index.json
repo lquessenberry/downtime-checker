@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "kind": "geo",
+  "sections": [
+    "cities",
+    "airports",
+    "routes",
+    "density"
+  ],
+  "items": []
+}
