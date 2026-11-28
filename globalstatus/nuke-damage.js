@@ -83,19 +83,34 @@
     return Cesium.Transforms.eastNorthUpToFixedFrame(origin);
   }
 
-  function makePuffTexture(fill) {
+  function makePuffTexture(inner, mid) {
     var c = document.createElement("canvas");
     c.width = 64;
     c.height = 64;
     var g = c.getContext("2d");
     var grd = g.createRadialGradient(32, 32, 1, 32, 32, 30);
-    grd.addColorStop(0, fill || "rgba(255,255,255,0.95)");
-    grd.addColorStop(0.4, fill || "rgba(255,200,120,0.5)");
+    grd.addColorStop(0, inner || "rgba(255,255,255,0.95)");
+    grd.addColorStop(0.35, mid || inner || "rgba(255,200,120,0.7)");
     grd.addColorStop(1, "rgba(0,0,0,0)");
     g.fillStyle = grd;
     g.fillRect(0, 0, 64, 64);
     return c;
   }
+
+  function RingEmitter(radius, thickness) {
+    this.radius = Math.max(8, radius || 8);
+    this.thickness = thickness || 40;
+  }
+  RingEmitter.prototype.emit = function (particle) {
+    var r = Math.max(4, this.radius + (Math.random() - 0.5) * this.thickness);
+    var a = Math.random() * Math.PI * 2;
+    var c = Math.cos(a);
+    var s = Math.sin(a);
+    particle.position = Cesium.Cartesian3.fromElements(c * r, s * r, 8 + Math.random() * 28, particle.position);
+    var up = 0.4 + Math.random() * 0.5;
+    var len = Math.sqrt(c * c + s * s + up * up) || 1;
+    particle.velocity = Cesium.Cartesian3.fromElements(c / len, s / len, up / len, particle.velocity);
+  };
 
   function makeScarCanvas(kind) {
     var c = document.createElement("canvas");
@@ -269,12 +284,17 @@
   function addParticles(gz, R, mobile) {
     if (!viewer || !Cesium.ParticleSystem) return;
     var scene = viewer.scene;
-    var model = enu(gz.lon, gz.lat, 12);
-    var cut = mobile ? 0.4 : 1;
-    var texFlash = makePuffTexture("rgba(255,255,255,1)");
-    var texFire = makePuffTexture("rgba(255,150,40,1)");
-    var texSmoke = makePuffTexture("rgba(80,80,80,1)");
-    var texDebris = makePuffTexture("rgba(50,32,18,1)");
+    var model = enu(gz.lon, gz.lat, 8);
+    // Yield scale: 15 kt ~ 1, 1 Mt caps around 3. Modest meter sizes so
+    // particles stay visible when the camera pulls back, without a giant card.
+    var yScale = Math.max(0.75, Math.min(3, Math.sqrt(Math.max(R.fireball, 80) / 180)));
+    var cut = mobile ? 0.28 : 1;
+    var texFlash = makePuffTexture("rgba(255,255,255,1)", "rgba(255,230,160,0.85)");
+    var texFire = makePuffTexture("rgba(255,250,210,1)", "rgba(255,90,10,0.95)");
+    var texEmber = makePuffTexture("rgba(255,220,80,1)", "rgba(255,60,0,0.9)");
+    var texSmoke = makePuffTexture("rgba(20,18,16,0.95)", "rgba(40,40,40,0.8)");
+    var texDebris = makePuffTexture("rgba(70,40,20,1)", "rgba(30,18,10,0.7)");
+    var front0 = Math.max(24, R.fireball * 0.8);
 
     function sys(opts) {
       var ps = scene.primitives.add(new Cesium.ParticleSystem({
@@ -292,7 +312,7 @@
         emitterModelMatrix: Cesium.Matrix4.IDENTITY,
         modelMatrix: model,
         lifetime: opts.lifetime,
-        sizeInMeters: false,
+        sizeInMeters: opts.sizeInMeters !== false,
         updateCallback: opts.update
       }));
       ps._gsaKind = opts.kind || "core";
@@ -300,67 +320,105 @@
       return ps;
     }
 
-    // Tight, short flash at ground zero — modest pixel scale so it cannot
-    // become a giant ground card.
     sys({
       kind: "core",
       image: texFlash,
       startColor: Cesium.Color.WHITE.withAlpha(0.95),
       endColor: Cesium.Color.fromCssColorString("#ffe9a0").withAlpha(0),
-      startScale: 18, endScale: 36,
+      startScale: 10 * yScale, endScale: 22 * yScale,
       minLife: 0.1, maxLife: 0.28,
-      minSpeed: 4, maxSpeed: 18,
-      rate: 80,
-      emitter: new Cesium.SphereEmitter(18),
+      minSpeed: 8, maxSpeed: 28,
+      rate: mobile ? 40 : 90,
+      emitter: new Cesium.SphereEmitter(Math.max(10, R.fireball * 0.15)),
       lifetime: 0.4,
-      update: puffUp(8)
+      update: puffUp(12)
     });
     sys({
-      kind: "edge",
+      kind: "edge-fire",
       image: texFire,
-      startColor: Cesium.Color.fromCssColorString("#fff2c4").withAlpha(0.95),
-      endColor: Cesium.Color.fromCssColorString("#e04a00").withAlpha(0),
-      startScale: 20, endScale: 44,
-      minLife: 0.6, maxLife: 1.4,
-      minSpeed: 6, maxSpeed: 22,
-      rate: 110,
-      emitter: new Cesium.CircleEmitter(Math.max(20, R.fireball * 0.6)),
-      lifetime: 3.8,
-      update: puffUp(18)
+      startColor: Cesium.Color.fromCssColorString("#fff6c8").withAlpha(1),
+      endColor: Cesium.Color.fromCssColorString("#ff3a00").withAlpha(0),
+      startScale: 8 * yScale, endScale: 20 * yScale,
+      minLife: 0.6, maxLife: 1.5,
+      minSpeed: 8, maxSpeed: 26,
+      rate: 150,
+      emitter: new RingEmitter(front0, Math.max(30, front0 * 0.15)),
+      lifetime: 4.2,
+      update: puffUp(28)
     });
     sys({
-      kind: "edge",
-      image: texSmoke,
-      startColor: Cesium.Color.fromCssColorString("#6a6a6a").withAlpha(0.7),
-      endColor: Cesium.Color.fromCssColorString("#1a1a1a").withAlpha(0),
-      startScale: 26, endScale: 58,
-      minLife: 1.2, maxLife: 2.8,
-      minSpeed: 3, maxSpeed: 12,
-      rate: 80,
-      emitter: new Cesium.CircleEmitter(Math.max(30, R.psi5 * 0.35)),
-      lifetime: 4.5,
-      update: puffUp(22)
+      kind: "scorch-ember",
+      image: texEmber,
+      startColor: Cesium.Color.fromCssColorString("#ffe070").withAlpha(1),
+      endColor: Cesium.Color.fromCssColorString("#c42000").withAlpha(0),
+      startScale: 5 * yScale, endScale: 12 * yScale,
+      minLife: 0.5, maxLife: 1.3,
+      minSpeed: 4, maxSpeed: 16,
+      rate: 130,
+      emitter: new RingEmitter(front0 * 0.8, Math.max(40, front0 * 0.25)),
+      lifetime: 4.2,
+      update: puffUp(16)
     });
     sys({
-      kind: "edge",
-      image: texDebris,
-      startColor: Cesium.Color.fromCssColorString("#5a3a22").withAlpha(0.9),
-      endColor: Cesium.Color.fromCssColorString("#1a120c").withAlpha(0),
-      startScale: 8, endScale: 18,
+      kind: "zone-fire",
+      image: texFire,
+      startColor: Cesium.Color.fromCssColorString("#fff4b0").withAlpha(1),
+      endColor: Cesium.Color.fromCssColorString("#ff2a00").withAlpha(0),
+      startScale: 7 * yScale, endScale: 16 * yScale,
       minLife: 0.5, maxLife: 1.4,
-      minSpeed: 16, maxSpeed: 48,
-      rate: 50,
-      emitter: new Cesium.CircleEmitter(Math.max(16, R.fireball * 0.5)),
-      lifetime: 2.8,
-      update: puffUp(10)
+      minSpeed: 6, maxSpeed: 20,
+      rate: 120,
+      emitter: new Cesium.CircleEmitter(Math.max(40, R.psi5 * 0.5)),
+      lifetime: 4.2,
+      update: puffUp(24)
     });
+    sys({
+      kind: "smoke",
+      image: texSmoke,
+      startColor: Cesium.Color.fromCssColorString("#2a2a2a").withAlpha(0.92),
+      endColor: Cesium.Color.fromCssColorString("#0a0a0a").withAlpha(0),
+      startScale: 16 * yScale, endScale: 42 * yScale,
+      minLife: 1.6, maxLife: 3.6,
+      minSpeed: 4, maxSpeed: 12,
+      rate: 110,
+      emitter: new Cesium.CircleEmitter(Math.max(40, R.psi5 * 0.45)),
+      lifetime: 5,
+      update: puffUp(46)
+    });
+    if (!mobile) {
+      sys({
+        kind: "edge-fire",
+        image: texDebris,
+        startColor: Cesium.Color.fromCssColorString("#6a3a18").withAlpha(0.95),
+        endColor: Cesium.Color.fromCssColorString("#1a1008").withAlpha(0),
+        startScale: 3 * yScale, endScale: 8 * yScale,
+        minLife: 0.5, maxLife: 1.4,
+        minSpeed: 20, maxSpeed: 55,
+        rate: 70,
+        emitter: new RingEmitter(front0, Math.max(20, front0 * 0.1)),
+        lifetime: 3,
+        update: puffUp(14)
+      });
+    }
   }
 
   function updateParticles(frontM, R) {
-    var edge = Math.max(20, Math.min(frontM, Math.max(R.psi5, R.thermal, R.psi1) || frontM));
+    var edge = Math.max(24, Math.min(frontM, Math.max(R.psi5, R.thermal, R.psi1) || frontM));
+    var scorched = Math.max(24, Math.min(frontM * 0.88, Math.max(R.psi5 * 1.05, edge * 0.85)));
+    var burned = Math.max(24, Math.min(frontM * 0.7, Math.max(R.psi5, edge * 0.55)));
     particles.forEach(function (ps) {
-      if (ps._gsaKind !== "edge" || !Cesium.CircleEmitter) return;
-      try { ps.emitter = new Cesium.CircleEmitter(edge); } catch (e) {}
+      if (!ps.emitter) return;
+      try {
+        if (ps._gsaKind === "edge-fire") {
+          ps.emitter.radius = edge;
+          if (ps.emitter.thickness == null) ps.emitter = new RingEmitter(edge, Math.max(30, edge * 0.08));
+        } else if (ps._gsaKind === "scorch-ember") {
+          ps.emitter.radius = scorched;
+          if (ps.emitter.thickness == null) ps.emitter = new RingEmitter(scorched, Math.max(50, scorched * 0.2));
+        } else if (ps._gsaKind === "zone-fire" || ps._gsaKind === "smoke") {
+          if (Cesium.CircleEmitter) ps.emitter = new Cesium.CircleEmitter(burned);
+        }
+      } catch (e) {}
     });
   }
 
@@ -556,7 +614,7 @@
       .then(function (ts) {
         osmTileset = ts;
         try {
-          ts.maximumScreenSpaceError = isMobileFlag() ? 24 : 16;
+          ts.maximumScreenSpaceError = isMobileFlag() ? 32 : 16;
         } catch (e) {}
         viewer.scene.primitives.add(ts);
         ts.show = osmWanted || !!running;
@@ -618,8 +676,10 @@
     if (s < 0.2) tint = 0.15 * (s / 0.2);
     else if (s < 1.6) tint = 0.15 + 0.55 * (1 - (s - 0.2) / 1.4);
     else if (s < dur) tint = 0.15 * (1 - (s - 1.6) / Math.max(0.2, dur - 1.6));
-    if (s > 0.25 && s < 1.1) desat = 0.55 * ((s - 0.25) / 0.85);
-    else if (s >= 1.1 && s < dur) desat = 0.55 * (1 - (s - 1.1) / Math.max(0.2, dur - 1.1));
+    if (!(running && running.stats && running.stats.mobile)) {
+      if (s > 0.25 && s < 1.1) desat = 0.55 * ((s - 0.25) / 0.85);
+      else if (s >= 1.1 && s < dur) desat = 0.55 * (1 - (s - 1.1) / Math.max(0.2, dur - 1.1));
+    }
     if (s < 0.3) glow = s / 0.3;
     else if (s < dur) glow = 1 - (s - 0.3) / Math.max(0.4, dur - 0.3);
     uniforms.flash = clamp(flash, 0, 1);
