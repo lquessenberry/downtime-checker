@@ -2295,20 +2295,25 @@ html[data-splash="video-v4"] #boot-splash .boot-log p.is-final { color: #fff; le
 html[data-splash="video-v4"] #boot-splash .boot-side { flex: 0 0 auto; width: 100%; min-width: 0; }
 @media (max-width: 800px) { html[data-splash="video-v4"] #boot-splash .boot-side { display: contents; } }
 /* Desktop v4: LAYERS is its own left column and does not overlap the video.
-   The 16:9 clip fills the remaining width, flush with the top and the right edge.
-   GLOBAL STATUS and the boot lines sit under the video (original splash fonts).
-   If video + text would overflow 100vh, the picture shrinks (keeping 16:9) so both
-   fit, still covering the remaining width when possible. Mobile is unchanged (#228). */
+   The clip fills 100% of the remaining width, flush with the top and the right
+   edge — never capped or letterboxed on the sides. GLOBAL STATUS and the boot
+   lines sit under the video in the right pane (original splash fonts). If the
+   16:9 frame plus the text would overflow 100vh, the picture shortens to leave
+   room for the text and is cropped with object-fit: cover. Mobile is unchanged (#228). */
 @media (min-width: 801px) {
   html[data-splash="video-v4"] #boot-splash {
     display: grid;
     grid-template-columns: min(420px, 42vw) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
     grid-template-areas:
       "side visual"
       "side copy";
     align-items: start;
+    align-content: start;
     justify-items: stretch;
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
   }
   html[data-splash="video-v4"] #boot-splash .boot-side {
     grid-area: side;
@@ -2321,16 +2326,18 @@ html[data-splash="video-v4"] #boot-splash .boot-side { flex: 0 0 auto; width: 10
     box-sizing: border-box;
     background: #0c141b;
     border-right: 1px solid rgba(120, 190, 210, 0.18);
+    z-index: 5;
   }
   html[data-splash="video-v4"] #boot-splash .boot-visual {
     grid-area: visual;
     flex: none;
-    justify-self: start;
+    justify-self: stretch;
     align-self: start;
-    width: min(100%, calc((100dvh - var(--boot-copy-h, 180px)) * 16 / 9));
+    width: 100%;
     max-width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
+    max-height: calc(100dvh - var(--boot-copy-h, 240px));
     min-width: 0;
     min-height: 0;
     background: #000;
@@ -2340,8 +2347,8 @@ html[data-splash="video-v4"] #boot-splash .boot-side { flex: 0 0 auto; width: 10
     height: 100%;
     max-width: none;
     max-height: none;
-    object-fit: contain;
-    object-position: center top;
+    object-fit: cover;
+    object-position: center;
   }
   html[data-splash="video-v4"] #boot-splash .boot-copy {
     grid-area: copy;
