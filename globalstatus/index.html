@@ -53,7 +53,7 @@
     html[data-splash="classic"] #boot-splash.is-done { opacity: 0; pointer-events: none; transition: opacity 0.7s ease; }
     @media (prefers-reduced-motion: reduce) { html[data-splash="classic"] #boot-splash.is-done { transition: none; } }
     /* Splash layer overlay (video-v4): a LAYERS panel whose rows switch on with the video clock. */
-    html[data-splash="video-v4"] #boot-layers { position: absolute; z-index: 3; box-sizing: border-box; left: 0; top: 0; width: 256px; padding: 8px; font-family: inherit; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+    html[data-splash="video-v4"] #boot-layers { position: absolute; z-index: 3; box-sizing: border-box; left: 0; top: 0; width: 256px; padding: 8px; font-family: inherit; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; pointer-events: auto; opacity: 0; transition: opacity 0.4s ease; }
     html[data-splash="video-v4"] #boot-layers.is-ready { opacity: 1; }
     html[data-splash="video-v4"] #boot-layers .bl-head { display: flex; justify-content: space-between; align-items: center; margin: 0 2px 6px; font-size: 10px; letter-spacing: 0.16em; color: #7f97a1; }
     html[data-splash="video-v4"] #boot-layers .bl-head em { font-style: normal; color: #12b76a; letter-spacing: 0.08em; }
@@ -93,12 +93,22 @@
     @media (max-width: 800px) { #boot-launch-wrap { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; } }
     #boot-splash .boot-launch { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 3px 6px; box-sizing: border-box; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #7f97a1; opacity: 0.55; font-family: inherit; font-size: 10.5px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; cursor: pointer; pointer-events: auto; -webkit-appearance: none; appearance: none; transition: opacity 0.25s ease, color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; }
     html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch { grid-column: 1 / -1; min-height: 44px; pointer-events: auto; cursor: pointer; font-family: inherit; text-align: left; text-transform: uppercase; margin: 0; -webkit-appearance: none; appearance: none; }
-    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { min-height: 44px; padding: 3px 6px; gap: 8px; font-size: 10.5px; letter-spacing: 0.04em; }
-    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 22px; width: 22px; height: 22px; }
-    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 15px; height: 15px; }
-    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-switch { flex-basis: 26px; width: 26px; height: 13px; }
-    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch.on .bl-switch::after { left: 15px; width: 9px; height: 9px; }
-    @media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { min-height: 44px; padding: 3px 6px; font-size: 10.5px; line-height: 1.15; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 22px; width: 22px; height: 22px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 15px; height: 15px; } }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { position: relative; min-height: 28px; padding: 2px 5px; gap: 6px; font-size: 9.5px; letter-spacing: 0.02em; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; margin-top: -22px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 20px; width: 20px; height: 20px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 13px; height: 13px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-switch { flex-basis: 22px; width: 22px; height: 12px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch.on .bl-switch::after { left: 12px; width: 8px; height: 8px; }
+    @media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 17px; width: 17px; height: 17px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 11px; height: 11px; } }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-head { display: none; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight { padding: 5px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-icon { flex-basis: 17px; width: 17px; height: 17px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-icon svg { width: 11px; height: 11px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-list { gap: 3px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch .bl-icon { flex-basis: 17px; width: 17px; height: 17px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch .bl-icon svg { width: 11px; height: 11px; }
     #boot-splash .boot-launch:hover, #boot-splash .boot-launch:focus-visible { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.5); background: rgba(120, 190, 210, 0.14); outline: none; }
     #boot-splash .boot-launch:focus-visible { box-shadow: 0 0 0 1px #d7e6ea; }
     #boot-splash .boot-launch.on { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.28); background: rgba(120, 190, 210, 0.1); }
@@ -130,11 +140,11 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128lg1" />
-  <link rel="stylesheet" href="/extra-layers.css?v=20261128lg1" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261128lg1" />
-  <link rel="stylesheet" href="/community-layers.css?v=20261128lg1" />
-  <link rel="stylesheet" href="/live-cams.css?v=20261128lg1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128fix1" />
+  <link rel="stylesheet" href="/extra-layers.css?v=20261128fix1" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
+  <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
+  <link rel="stylesheet" href="/live-cams.css?v=20261128fix1" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -176,11 +186,19 @@
       }
     }
     function skipIntro() {
-      if (window.__bootSkipped || window.__bootLogDone) return;
-      window.__bootSkipped = true;
       var splash = document.getElementById("boot-splash");
       if (splash) splash.classList.add("is-quick");
       turnLaunchOn();
+      // A second pointer/click/touch on the same tap is a no-op during the
+      // 200 ms ON flash. After the auto-toggle has already set __bootLogDone,
+      // a tap still forces the quick dismiss.
+      if (window.__bootSkipped) return;
+      if (window.__bootLogDone) {
+        if (typeof window.__bootSkipFinish === "function") window.__bootSkipFinish();
+        if (typeof window.__dismissBootSplash === "function") window.__dismissBootSplash();
+        return;
+      }
+      window.__bootSkipped = true;
       try {
         var v = document.getElementById("boot-video");
         if (v) { v.pause(); v.removeAttribute("autoplay"); }
@@ -188,9 +206,11 @@
       var still = document.getElementById("boot-still");
       if (still) still.classList.remove("is-on");
       // Brief ON flash (~200 ms) so the row lights up like the other layers, then skip.
+      // Do not wait for the globe to finish booting: dismiss starts polling on load.
       window.setTimeout(function () {
         if (typeof window.__bootSkipFinish === "function") window.__bootSkipFinish();
         else window.__bootLogDone = true;
+        if (typeof window.__dismissBootSplash === "function") window.__dismissBootSplash();
       }, 200);
     }
     function mountLaunch(parent, standalone) {
@@ -208,11 +228,14 @@
       btn.className = standalone ? "boot-launch" : "bl-row boot-launch";
       btn.setAttribute("aria-label", "Skip intro");
       btn.innerHTML = '<span class="bl-icon">' + LAUNCH_ICON + '</span><span class="bl-name">ACCESS COMMAND CENTER</span><span class="bl-switch"></span>';
-      btn.addEventListener("click", function (event) {
+      function onSkipEvent(event) {
         event.preventDefault();
         event.stopPropagation();
         skipIntro();
-      });
+      }
+      btn.addEventListener("click", onSkipEvent);
+      btn.addEventListener("pointerup", onSkipEvent);
+      btn.addEventListener("touchend", onSkipEvent, { passive: false });
       host.appendChild(btn);
       return btn;
     }
@@ -354,18 +377,30 @@
         var vb = video.getBoundingClientRect();
         var ar = video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 16 / 9;
         var w = vb.width, hgt = vb.height;
+        if (hgt < 1) { hgt = 1; }
         if (w / hgt > ar) { w = hgt * ar; } else { hgt = w / ar; }
         var left = vb.left - box.left + (vb.width - w) / 2;
         var top = vb.top - box.top + (vb.height - hgt) / 2;
+        var narrow = box.width <= 800;
         panel.classList.add("is-below");
+        panel.classList.remove("is-tight");
         var ph = panel.offsetHeight;
         var spaceBelow = box.height - (top + hgt);
-        if (spaceBelow >= ph + 8) {
+        if (spaceBelow < ph + 8) {
+          panel.classList.add("is-tight");
+          ph = panel.offsetHeight;
+        }
+        // Phones/tablets: always sit in the gap under the picture (the pre-#226
+        // placement). Compact rather than falling back to a top-left overlay.
+        if (spaceBelow >= ph + 8 || narrow) {
           var pw = panel.offsetWidth;
+          var y = top + hgt + Math.min(10, Math.max(4, (spaceBelow - ph) / 2));
+          if (y + ph > box.height - 4) y = Math.max(top + hgt + 4, box.height - ph - 4);
           panel.style.left = Math.round(left + (w - pw) / 2) + "px";
-          panel.style.top = Math.round(top + hgt + Math.min(10, (spaceBelow - ph) / 2)) + "px";
+          panel.style.top = Math.round(y) + "px";
         } else {
           panel.classList.remove("is-below");
+          panel.classList.remove("is-tight");
           ph = panel.offsetHeight;
           panel.style.left = Math.round(left + 12) + "px";
           panel.style.top = Math.round(top + hgt - ph - 12) + "px";
@@ -1225,6 +1260,6 @@
   <script src="/sdr-popup.js?v=20261127meshwb1"></script>
   <script src="/community-layers.js?v=20261127icon2"></script>
   <script src="/live-cams.js?v=20261128lc2"></script>
-  <script src="/cesium.js?v=20261128skip1"></script>
+  <script src="/cesium.js?v=20261128fix1"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
 /* COMMUNITY FEED category: sits under SDR & MESH. Uniform full-width boxes.
    Category icon uses the same default slate tile as every other category;
-   red when off and green when on, same as every other category. Layer switches
-   use the same red/green on-off state as the other picker layers. */
+   the same default slate tile as every other category;
+   it turns green with the shared .is-active rule in cesium.css. Layer switches
+   use the same green on-state as the other picker layers. */
 .welcome-cats.welcome-community { grid-template-columns: 1fr; }
 .welcome-drop button[data-welcome-cf] {
   width: 100%;
@@ -10,10 +11,6 @@
   justify-self: stretch;
   min-width: 0;
 }
-.welcome-drop button[data-welcome-cf]:not(.on) .switch,
-.rail [data-cf-toggle]:not(.on) .switch { background: #e5484d; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
-.welcome-drop button[data-welcome-cf]:not(.on) .switch::after,
-.rail [data-cf-toggle]:not(.on) .switch::after { background: #fff; }
 .welcome-drop button[data-welcome-cf].on {
   border-color: #12b76a;
   background: rgba(18, 183, 106, 0.12);

@@ -29,8 +29,6 @@
 .gsx-layer .layer-name { line-height: 1.3; }
 .gsx-swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 8px; box-shadow: 0 0 0 1px rgba(11, 18, 24, 0.9); }
 .gsx-swatch.gsx-img { border-radius: 1px; background: linear-gradient(135deg, #6f8fb0 0 50%, #c9d8e2 50%); }
-.layer.gsx-layer:not(.on) .switch.gsx-switch { background: #e5484d; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
-.layer.gsx-layer:not(.on) .switch.gsx-switch::after { background: #fff; }
 .layer.gsx-layer.on .switch.gsx-switch { background: #12b76a; }
 .layer.gsx-layer.on .switch.gsx-switch::after { left: 16px; background: #fff; }
 .layer-group.gsx-new > summary em { color: #9fd4e2; }
@@ -118,13 +116,10 @@
 .welcome-drop button.welcome-xl { font-size: 11.5px; }
 .welcome-drop button .welcome-layer-name { overflow-wrap: anywhere; line-height: 1.3; }
 .welcome-xl-count { font-style: normal; color: var(--dim); font-size: 10.5px; white-space: nowrap; }
-.welcome-drop button.welcome-xl:not(.on) .switch { background: #e5484d; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
-.welcome-drop button.welcome-xl:not(.on) .switch::after { background: #fff; }
 .welcome-drop button.welcome-xl.on { border-color: #12b76a; background: rgba(18, 183, 106, 0.12); }
 .welcome-drop button.welcome-xl.on .switch { background: #12b76a; }
 .welcome-drop button.welcome-xl.on .switch::after { left: 16px; background: #fff; }
 /* Sub-group header: green accent when any child layer is on. */
-.welcome-xsub > summary::before { color: #e5484d; }
 .welcome-xsub.is-active > summary::before { color: #12b76a; }
 .welcome-xsub.is-active > summary > em { color: #12b76a; }
 .welcome-xsub .gsx-note { margin-top: 0; margin-bottom: 2px; padding: 0 4px; }
