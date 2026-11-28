@@ -86,6 +86,80 @@
     html[data-splash="video-v4"] #boot-splash .boot-log p.is-final { color: #fff; letter-spacing: 0.14em; font-weight: 700; animation: boot-final-pop 0.55s cubic-bezier(0.2, 1.3, 0.4, 1); transform-origin: left center; }
     @keyframes boot-final-pop { 0% { opacity: 0; transform: scale(0.94); } 100% { opacity: 1; transform: scale(1); } }
     @media (prefers-reduced-motion: reduce) { html[data-splash="video-v4"] #boot-layers, html[data-splash="video-v4"] #boot-layers * { transition: none !important; animation: none !important; } }
+
+    html[data-splash="video-v4"] #boot-splash .boot-side { flex: 0 0 auto; width: 100%; min-width: 0; }
+    @media (max-width: 800px) { html[data-splash="video-v4"] #boot-splash .boot-side { display: contents; } }
+    /* Desktop v4 only: split layout like the open app (left rail + globe). Mobile is unchanged (#228).
+       The v4 master is 1280x720 — the file named *-v4-1080.mp4 is that 720p encode (historical name).
+       Do not stretch it past native size; contain it, centered, in the right pane. */
+    @media (min-width: 801px) {
+      html[data-splash="video-v4"] #boot-splash {
+        display: grid;
+        grid-template-columns: min(420px, 42vw) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-areas: "side visual";
+        align-items: stretch;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-side {
+        grid-area: side;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        box-sizing: border-box;
+        background: #0c141b;
+        border-right: 1px solid rgba(120, 190, 210, 0.18);
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-visual {
+        grid-area: visual;
+        flex: none;
+        width: auto;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+      }
+      html[data-splash="video-v4"] #boot-splash video {
+        width: auto;
+        height: auto;
+        max-width: min(100%, 1280px);
+        max-height: min(100%, 720px);
+        object-fit: contain;
+        object-position: center;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-copy {
+        flex: 0 0 auto;
+        width: 100%;
+        margin-top: auto;
+        padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+        background: transparent;
+        border-top: 1px solid rgba(120, 190, 210, 0.14);
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-term { width: 100%; margin: 0; }
+      html[data-splash="video-v4"] #boot-splash .boot-title { font-size: clamp(14px, 1.4vw, 20px); letter-spacing: 0.18em; }
+      html[data-splash="video-v4"] #boot-splash .boot-log p { font-size: 11px; line-height: 1.5; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: auto;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        margin: 0;
+        padding: 14px 12px 8px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        opacity: 1;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers.is-ready { opacity: 1; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers.is-ready.is-out { opacity: 0; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers .bl-head { font-size: 11px; margin: 0 4px 10px; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers .bl-list { gap: 5px; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers .bl-row { min-height: 34px; font-size: 11.5px; }
+    }
+
     /* ACCESS COMMAND CENTER: a layer-styled skip control. Starts OFF like the other rows,
        turns ON as the last toggle just as the site opens. Click or Esc skips now. */
     html[data-splash] #boot-splash.is-done.is-quick { transition: opacity 0.2s ease; }
@@ -167,7 +241,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128ze" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128zf" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261128zc" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128zc" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128zc" />
@@ -188,10 +262,12 @@
     <div class="boot-visual">
       <video id="boot-video" muted playsinline preload="auto"></video>
     </div>
-    <div class="boot-copy">
-      <div class="boot-term">
-        <p id="boot-title" class="boot-title">Global Status</p>
-        <div id="boot-log" class="boot-log" aria-live="polite"></div>
+    <div id="boot-side" class="boot-side">
+      <div class="boot-copy">
+        <div class="boot-term">
+          <p id="boot-title" class="boot-title">Global Status</p>
+          <div id="boot-log" class="boot-log" aria-live="polite"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -307,9 +383,11 @@
       video.setAttribute("aria-label", "A satellite opens its downlink above the Earth, then the globe lights up with live data layers");
       video.poster = "/media/globalstatus-loading-v4-poster.jpg?v=20261128v4b";
       video.autoplay = true;
+      // Both files are 1280x720. The "-1080" name is historical; the desktop file is a
+      // higher-quality 720p encode of the same master (no higher-resolution source exists).
       video.src = narrow
         ? "/media/globalstatus-loading-v4-720.mp4?v=20261128v4b"
-        : "/media/globalstatus-loading-v4-1080.mp4?v=20261128v4b";
+        : "/media/globalstatus-loading-v4-1080.mp4?v=20261128zf";
       var title = document.getElementById("boot-title");
       var log = document.getElementById("boot-log");
       var reduce = false;
@@ -361,7 +439,10 @@
         lrows.push(lr);
       }
       mountLaunch(list, false);
-      video.parentNode.appendChild(panel);
+      var splashEl = document.getElementById("boot-splash");
+      var side = document.getElementById("boot-side") || (splashEl && splashEl.querySelector(".boot-side"));
+      if (side) side.insertBefore(panel, side.firstChild);
+      else video.parentNode.appendChild(panel);
       var still = document.createElement("img");
       still.id = "boot-still";
       still.alt = "";
@@ -391,8 +472,8 @@
           countEl.textContent = layersOn + "/" + LAYER_ROWS.length + " ON";
         }
       }
-      // Place the panel from the video's drawn picture: over its lower-left corner when the
-      // picture is large (desktop), or in the empty space under it when there is room (phones).
+      // Place the panel: phones keep the #228 under-video layout. Desktop docks it in the
+      // left rail (same width as the open-app side panel) and only sizes the end still.
       function stillTick(tt) {
         if (!stillOn && tt >= STILL_AT) {
           stillOn = true;
@@ -400,7 +481,32 @@
           T.still = { at: STILL_AT, t: Math.round(tt * 1000) / 1000, video: Math.round((video.currentTime || 0) * 1000) / 1000, ended: !!video.ended };
         }
       }
+      function isDesktopSplit() {
+        try { return window.innerWidth > 800; } catch (e) { return true; }
+      }
+      function dockSplit() {
+        var splash = document.getElementById("boot-splash");
+        var visual = video.parentNode;
+        var copy = splash ? splash.querySelector(".boot-copy") : null;
+        var sideEl = document.getElementById("boot-side") || (splash && splash.querySelector(".boot-side"));
+        if (isDesktopSplit()) {
+          if (splash) splash.classList.add("is-desktop-split");
+          if (sideEl && panel.parentNode !== sideEl) sideEl.insertBefore(panel, sideEl.firstChild);
+          if (sideEl && copy && copy.parentNode !== sideEl) sideEl.appendChild(copy);
+          panel.classList.remove("is-below");
+          panel.classList.remove("is-tight");
+          panel.style.left = "";
+          panel.style.top = "";
+          panel.classList.add("is-ready");
+          return true;
+        }
+        if (splash) splash.classList.remove("is-desktop-split");
+        if (panel.parentNode !== visual) visual.appendChild(panel);
+        if (sideEl && copy && copy.parentNode !== sideEl) sideEl.appendChild(copy);
+        return false;
+      }
       function placePanel() {
+        var desktop = dockSplit();
         var box = video.parentNode.getBoundingClientRect();
         var vb = video.getBoundingClientRect();
         var ar = video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 16 / 9;
@@ -409,6 +515,11 @@
         if (w / hgt > ar) { w = hgt * ar; } else { hgt = w / ar; }
         var left = vb.left - box.left + (vb.width - w) / 2;
         var top = vb.top - box.top + (vb.height - hgt) / 2;
+        if (desktop) {
+          panel.classList.add("is-ready");
+          layoutStill(box, left, top, w, hgt);
+          return;
+        }
         var narrow = box.width <= 800;
         panel.classList.add("is-below");
         panel.classList.remove("is-tight");
