@@ -688,7 +688,8 @@
         node.addEventListener("transitionend", function (event) {
           if (event.propertyName === "opacity") go();
         });
-        root.setTimeout(go, 800);
+        var wait = (window.__bootSkipped || node.classList.contains("is-quick")) ? 250 : 800;
+        root.setTimeout(go, wait);
         return;
       }
       root.setTimeout(check, 150);
