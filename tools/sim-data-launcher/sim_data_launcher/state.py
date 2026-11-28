@@ -37,7 +37,9 @@ def control_path(repo: Path) -> Path:
 
 
 def write_control(repo: Path, action: str) -> None:
-    control_path(repo).write_text(json.dumps({"action": action}) + "\n", encoding="utf-8")
+    path = control_path(repo)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"action": action}) + "\n", encoding="utf-8")
 
 
 def read_control(repo: Path) -> str | None:

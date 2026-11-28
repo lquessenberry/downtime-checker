@@ -335,5 +335,59 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("2014", routes["note"])
 
 
+class TimerTests(unittest.TestCase):
+    def test_parse_duration(self):
+        from sim_data_launcher.worker import format_duration, parse_duration
+
+        self.assertEqual(parse_duration("2h30m"), 2 * 3600 + 30 * 60)
+        self.assertEqual(parse_duration("2:30"), 2 * 3600 + 30 * 60)
+        self.assertEqual(parse_duration("2 hours and 30 minutes"), 2 * 3600 + 30 * 60)
+        self.assertEqual(parse_duration("45m"), 45 * 60)
+        self.assertEqual(parse_duration("1 hour"), 3600)
+        self.assertEqual(parse_duration("0"), 0)
+        self.assertEqual(parse_duration(""), 0)
+        self.assertEqual(parse_duration(None), 0)
+        self.assertEqual(format_duration(2 * 3600 + 30 * 60), "2 hours 30 minutes")
+        with self.assertRaises(ValueError):
+            parse_duration("later")
+        with self.assertRaises(ValueError):
+            parse_duration("2:99")
+
+    def test_expired_timer_does_not_leave_the_agent_running(self):
+        import time
+
+        from sim_data_launcher.worker import Control, Log, _run_agent
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            control = Control()
+            control.arm(1)
+            log = Log(repo / "launcher.log")
+            section = {"id": "01-test", "title": "Test", "kind": "disease", "schema": "disease.schema.json"}
+            item = {"id": "measles", "name": "Measles", "file": "globalstatus/data-sim/diseases/measles.json"}
+            started = time.monotonic()
+            code = _run_agent(repo, "sleep 30", section, item, control, log)
+            self.assertLess(time.monotonic() - started, 8)
+            self.assertNotEqual(code, 0)
+            self.assertTrue(control.timed_out())
+
+    def test_control_deadline_sets_pause(self):
+        import time
+
+        from sim_data_launcher.worker import Control
+
+        control = Control()
+        control.arm(0)
+        self.assertFalse(control.timed_out())
+        self.assertIsNone(control.remaining())
+        control.arm(2 * 3600 + 30 * 60)
+        self.assertGreater(control.remaining() or 0, 8000)
+        self.assertFalse(control.pause)
+        control.deadline = time.monotonic() - 1
+        self.assertTrue(control.timed_out())
+        self.assertTrue(control.pause)
+        self.assertTrue(control.expired)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -40,6 +40,7 @@ python3 -m sim_data_launcher mark-done
 ```
 
 - **Start** pulls, claims the next free section, and pushes that claim before any item is compiled.
+- **Timer**: set hours and minutes on the window (for example 2 hours and 30 minutes), then press Start. When that time is up the launcher holds the claim and closes. Set both to 0 to run until Pause. `start --for 2h30m` and `gui --for 2:30` use the same duration. Resume starts the timer again from the numbers on the window.
 - **Pause** finishes the current valid item, then holds the claim.
 - **Release claim** finishes the current valid item, then marks the section available.
 - **Resume** continues your held section, or claims a free one if you no longer hold it.
@@ -70,7 +71,7 @@ The agent uses its own login. If the command is empty, the launcher stays in coo
 
 ## Shortcuts
 
-- Linux: `python3 -m sim_data_launcher install` writes `~/Desktop/Simulator Data Launcher.desktop` and an app-menu entry.
+- Linux: `python3 -m sim_data_launcher install` writes `~/Desktop/Simulator Data Launcher.desktop` and an app-menu entry. The icon is `icons/sim-data-launcher.png`.
 - macOS: run `shortcuts/sim-data-launcher.command` from the clone. If Gatekeeper blocks it, right-click the file and choose Open once.
 - Windows: run `shortcuts/sim-data-launcher.bat` from the clone. It tries `py -3`, then `python`. No administrator prompt.
 

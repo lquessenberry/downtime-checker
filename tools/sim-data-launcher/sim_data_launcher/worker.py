@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
+import re
 import shlex
+import signal
 import subprocess
 import threading
 import time
@@ -17,7 +20,7 @@ from .issues import mirror_issue
 from .prompt import build_prompt
 from .safety import SafetyError, scrub
 from .sections import CATALOG_PATH, CLAIMS_PATH, PROGRESS_PATH, utc_now
-from .state import load_config, load_state, read_control, save_state
+from .state import load_config, load_state, read_control, save_state, write_control
 from .validate import validate_claims_file, validate_file, validate_index_file
 
 HOLD_MESSAGE = (
@@ -27,16 +30,99 @@ HOLD_MESSAGE = (
 
 
 class Control:
+    """Pause, release, and an optional run deadline.
+
+    A deadline of None runs until Pause. When the deadline passes, pause is set
+    so the claim is held and the window can close. The computer is not powered off.
+    """
+
     def __init__(self) -> None:
         self.pause = False
         self.release = False
+        self.deadline: float | None = None
+        self.expired = False
+        self._expiry_noted = False
 
-    def poll(self, repo: Path) -> None:
+    def arm(self, seconds: int) -> None:
+        self.expired = False
+        self._expiry_noted = False
+        if seconds <= 0:
+            self.deadline = None
+            return
+        self.deadline = time.monotonic() + seconds
+
+    def remaining(self) -> float | None:
+        if self.deadline is None:
+            return None
+        return self.deadline - time.monotonic()
+
+    def timed_out(self) -> bool:
+        if self.deadline is not None and time.monotonic() >= self.deadline:
+            self.expired = True
+            self.pause = True
+        return self.expired
+
+    def poll(self, repo: Path, log: Log | None = None) -> None:
         action = read_control(repo)
         if action == "pause":
             self.pause = True
         elif action == "release":
             self.release = True
+        if not self.timed_out() or self._expiry_noted:
+            return
+        self._expiry_noted = True
+        write_control(repo, "pause")
+        if log is not None:
+            log("Time is up. Stopping new work and holding the claim.")
+
+
+def parse_duration(text: str | None) -> int:
+    """Return seconds. 0 means no limit.
+
+    Accepts 2h30m, 2h, 45m, 2:30, and '2 hours and 30 minutes'.
+    """
+    if text is None:
+        return 0
+    raw = " ".join(text.strip().lower().split())
+    if raw in {"", "0", "0h", "0m", "0h0m", "0:00", "0:0"}:
+        return 0
+    clock = re.fullmatch(r"(\d+):(\d{1,2})", raw)
+    if clock:
+        hours = int(clock.group(1))
+        minutes = int(clock.group(2))
+        if minutes > 59:
+            raise ValueError("Minutes must be 0–59 in H:MM. Example: 2h30m or 2:30.")
+        return (hours * 60 + minutes) * 60
+    cleaned = raw.replace("and", " ")
+    cleaned = re.sub(r"hours?", "h", cleaned)
+    cleaned = re.sub(r"minutes?", "m", cleaned)
+    cleaned = re.sub(r"mins?", "m", cleaned)
+    cleaned = " ".join(cleaned.split())
+    match = re.fullmatch(r"(?:(\d+)\s*h)?\s*(?:(\d+)\s*m)?", cleaned)
+    if not match or (match.group(1) is None and match.group(2) is None):
+        raise ValueError("Use a duration like 2h30m, 2:30, or 45m. 0 means no limit.")
+    hours = int(match.group(1) or 0)
+    minutes = int(match.group(2) or 0)
+    return hours * 3600 + minutes * 60
+
+
+def format_duration(seconds: int) -> str:
+    seconds = max(0, int(seconds))
+    hours, rem = divmod(seconds, 3600)
+    minutes, _secs = divmod(rem, 60)
+    parts: list[str] = []
+    if hours:
+        parts.append(f"{hours} hour" + ("s" if hours != 1 else ""))
+    if minutes or not hours:
+        parts.append(f"{minutes} minute" + ("s" if minutes != 1 else ""))
+    return " ".join(parts)
+
+
+def format_clock(seconds: float) -> str:
+    total = max(0, int(seconds))
+    hours, rem = divmod(total, 3600)
+    minutes, secs = divmod(rem, 60)
+    return f"{hours}:{minutes:02d}:{secs:02d}"
 
 
 class Log:
@@ -257,7 +343,24 @@ def _write_section_indexes(repo: Path, section: dict) -> None:
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def _run_agent(repo: Path, command: str, section: dict, item: dict) -> int:
+def _stop_process(proc: subprocess.Popen) -> None:
+    if proc.poll() is not None:
+        return
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+    except (ProcessLookupError, PermissionError):
+        proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            proc.kill()
+        proc.wait(timeout=5)
+
+
+def _run_agent(repo: Path, command: str, section: dict, item: dict, control: Control, log: Log) -> int:
     prompt_path = repo / "tools" / "sim-data-launcher" / ".local" / "prompts" / f"{section['id']}-{item['id']}.md"
     prompt_path.parent.mkdir(parents=True, exist_ok=True)
     prompt_path.write_text(build_prompt(section, item), encoding="utf-8")
@@ -277,8 +380,38 @@ def _run_agent(repo: Path, command: str, section: dict, item: dict) -> int:
     args = shlex.split(text)
     if not args:
         raise SafetyError("agent_command is empty.")
-    completed = subprocess.run(args, cwd=repo, check=False)
-    return completed.returncode
+    control.poll(repo, log)
+    if control.expired:
+        log(f"Stopped the agent for {item['id']} because the timer ended.")
+        return 1
+    proc = subprocess.Popen(args, cwd=repo, start_new_session=True)
+    try:
+        while True:
+            try:
+                return proc.wait(timeout=0.4) or 0
+            except subprocess.TimeoutExpired:
+                control.poll(repo, log)
+                if control.expired:
+                    _stop_process(proc)
+                    log(f"Stopped the agent for {item['id']} because the timer ended.")
+                    return proc.returncode if proc.returncode is not None else 1
+    finally:
+        if proc.poll() is None and control.expired:
+            _stop_process(proc)
+
+
+def _sleep_until(control: Control, repo: Path, log: Log, seconds: float) -> None:
+    end = time.monotonic() + max(0.0, seconds)
+    while True:
+        control.poll(repo, log)
+        if control.pause or control.release or control.expired:
+            return
+        left = end - time.monotonic()
+        if control.deadline is not None:
+            left = min(left, control.deadline - time.monotonic())
+        if left <= 0:
+            return
+        time.sleep(min(0.5, left))
 
 
 def _wait_for_item(repo: Path, git: GitRepo, section: dict, item: dict, control: Control, log: Log) -> bool:
@@ -288,11 +421,13 @@ def _wait_for_item(repo: Path, git: GitRepo, section: dict, item: dict, control:
     poll = max(1, int(config.get("poll_seconds") or 5))
     if command:
         for attempt in range(1, attempts + 1):
-            control.poll(repo)
-            if control.pause or control.release:
+            control.poll(repo, log)
+            if control.pause or control.release or control.expired:
                 return _file_ready(repo, section, item)
             log(f"Running agent for {item['id']} (attempt {attempt}/{attempts}).")
-            code = _run_agent(repo, command, section, item)
+            code = _run_agent(repo, command, section, item, control, log)
+            if control.expired:
+                return _file_ready(repo, section, item)
             if code != 0:
                 log(f"Agent exited {code} for {item['id']}.")
             if _file_ready(repo, section, item):
@@ -305,8 +440,8 @@ def _wait_for_item(repo: Path, git: GitRepo, section: dict, item: dict, control:
     log("Coordinator mode. Write that file, or set agent_command in config.json.")
     announced = False
     while True:
-        control.poll(repo)
-        if control.pause or control.release:
+        control.poll(repo, log)
+        if control.pause or control.release or control.expired:
             return _file_ready(repo, section, item)
         if _file_ready(repo, section, item):
             return True
@@ -317,7 +452,7 @@ def _wait_for_item(repo: Path, git: GitRepo, section: dict, item: dict, control:
                 announced = True
         if git.claim_lost(section["id"]):
             raise SafetyError(f"Lost the claim on {section['id']}.")
-        time.sleep(poll)
+        _sleep_until(control, repo, log, poll)
 
 
 def _file_errors(repo: Path, section: dict, item: dict) -> list[str]:
@@ -410,16 +545,31 @@ def run_work(repo: Path, log: Log, control: Control, prefer: str | None = None) 
         save_state(repo, mode="idle", updated_at=utc_now())
         return
     section = section_map(load_catalog(repo))[section_id]
+    control.poll(repo, log)
+    if control.expired or control.pause or control.release:
+        _set_hold(repo, git, section_id, log, release=control.release)
+        return
     heart = Heartbeat(git, repo, section_id, int(config.get("heartbeat_minutes") or 5), log)
     heart.start()
     try:
         if section["kind"] == "finalize":
+            control.poll(repo, log)
+            if control.expired or control.pause or control.release:
+                _set_hold(repo, git, section_id, log, release=control.release)
+                return
             _run_finalize(repo, git, section, log)
             save_state(repo, section=None, item_id=None, mode="idle", updated_at=utc_now())
             return
         progress = (repo / PROGRESS_PATH).read_text(encoding="utf-8")
         for item in section["items"]:
-            control.poll(repo)
+            control.poll(repo, log)
+            if control.expired or control.pause or control.release:
+                checked = progress_mod.is_checked(progress, section_id, item["id"])
+                ready = _file_ready(repo, section, item)
+                tracked = bool(item.get("file")) and _is_tracked(repo, item["file"])
+                if checked and ready and tracked:
+                    continue
+                break
             if heart.lost:
                 raise SafetyError("Heartbeat reported the claim was lost.")
             checked = progress_mod.is_checked(progress, section_id, item["id"])

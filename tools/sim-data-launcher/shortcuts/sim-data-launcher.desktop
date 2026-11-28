@@ -5,6 +5,7 @@ Name=Simulator Data Launcher
 Comment=Start, pause, or resume the simulator data compile
 Exec=python3 -m sim_data_launcher gui
 Path=
+Icon=sim-data-launcher
 Terminal=false
 Categories=Utility;
 StartupNotify=true
