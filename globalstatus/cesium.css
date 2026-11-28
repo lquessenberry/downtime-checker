@@ -2172,6 +2172,33 @@ html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-list { gap: 3px;
 html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; }
 html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch .bl-icon { flex-basis: 17px; width: 17px; height: 17px; }
 html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch .bl-icon svg { width: 11px; height: 11px; }
+/* ACCESS COMMAND CENTER is a control, not an unlit layer: keep the label,
+   lock icon, and row fully readable while OFF. It still goes green when ON. */
+@keyframes boot-launch-pulse {
+  0%, 100% { border-color: rgba(120, 190, 210, 0.4); background: rgba(120, 190, 210, 0.12); }
+  50% { border-color: rgba(120, 190, 210, 0.75); background: rgba(120, 190, 210, 0.22); }
+}
+#boot-splash .boot-launch:not(.on),
+html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch:not(.on) {
+  opacity: 1;
+  color: #fff;
+  font-weight: 600;
+  border-color: rgba(120, 190, 210, 0.5);
+  background: rgba(120, 190, 210, 0.14);
+  animation: boot-launch-pulse 2.4s ease-in-out infinite;
+}
+#boot-splash .boot-launch:not(.on) .bl-name,
+html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch:not(.on) .bl-name { color: #fff; }
+#boot-splash .boot-launch:not(.on) .bl-icon,
+html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch:not(.on) .bl-icon,
+#boot-launch-wrap .boot-launch:not(.on) .bl-icon {
+  color: #fff;
+  background: rgba(120, 190, 210, 0.18);
+  border-color: rgba(120, 190, 210, 0.5);
+}
+html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { font-size: 10.5px; letter-spacing: 0.03em; }
+html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch { font-size: 10px; }
+@media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { font-size: 10px; } }
 #boot-splash .boot-launch:hover, #boot-splash .boot-launch:focus-visible { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.5); background: rgba(120, 190, 210, 0.14); outline: none; }
 #boot-splash .boot-launch:focus-visible { box-shadow: 0 0 0 1px #d7e6ea; }
 #boot-splash .boot-launch.on { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.28); background: rgba(120, 190, 210, 0.1); }
