@@ -1074,7 +1074,149 @@ button:hover { border-color: #9fd4e2; }
   line-height: 1.45;
   letter-spacing: 0.01em;
 }
+
 .effects-disc p { margin: 0 0 8px; }
+
+/* Targeting reticle (before detonation) and the Ground zero chip (after). */
+.effects-aim,
+.effects-gz-label {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.effects-aim {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 2px solid #9fd4e2;
+  border-radius: 50%;
+  background: rgba(8, 14, 20, 0.15);
+  box-shadow: 0 0 0 1px rgba(8, 14, 20, 0.7);
+}
+.effects-aim::before,
+.effects-aim::after {
+  content: "";
+  position: absolute;
+  background: #9fd4e2;
+  box-shadow: 0 0 0 1px rgba(8, 14, 20, 0.7);
+}
+.effects-aim::before { left: 50%; top: 3px; bottom: 3px; width: 2px; margin-left: -1px; }
+.effects-aim::after { top: 50%; left: 3px; right: 3px; height: 2px; margin-top: -1px; }
+.effects-gz-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: min(280px, calc(100% - 16px));
+  padding: 5px 9px;
+  background: rgba(8, 14, 20, 0.92);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 4px;
+  color: #fff;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+.effects-gz-label .gz-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d31212;
+  box-shadow: 0 0 0 1px #7a1010;
+}
+.effects-ring-card {
+  position: fixed;
+  z-index: 18;
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(44vh, 420px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 12px 14px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--font);
+}
+.effects-ring-card-head {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 36px;
+  margin: 0 0 8px;
+}
+.effects-ring-card-head h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.effects-ring-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  flex: 0 0 auto;
+}
+.effects-ring-card #effects-ring-close { position: absolute; top: -4px; right: -6px; }
+.effects-ring-meaning {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.effects-ring-radius {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.effects-ring-radius > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.effects-ring-radius dt {
+  margin: 0;
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.effects-ring-radius dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--text);
+}
+@media (max-width: 800px) {
+  .effects-ring-card {
+    left: 8px !important;
+    right: 8px !important;
+    top: auto !important;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 42vh;
+  }
+  .effects-ring-card #effects-ring-close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .effects-gz-label { font-size: 12px; }
+}
 
 .layer[data-layer-toggle="conflicts"],
 .layer[data-layer-toggle="aircraft"],
