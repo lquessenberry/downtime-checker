@@ -1,8 +1,8 @@
 FROM php:8.3-fpm-bookworm
 
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends nginx libcurl4-openssl-dev iputils-ping \
-  && docker-php-ext-install curl \
+  && apt-get install -y --no-install-recommends nginx libcurl4-openssl-dev libicu-dev iputils-ping \
+  && docker-php-ext-install curl intl \
   && rm -rf /var/lib/apt/lists/* \
   && rm -f /etc/nginx/sites-enabled/default \
   && { echo 'opcache.enable=1'; echo 'opcache.memory_consumption=64'; } \
