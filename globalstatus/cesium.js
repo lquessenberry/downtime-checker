@@ -4987,6 +4987,11 @@ function statusLive(error) {
   setStatus(parts.join(" · "));
 }
 
+// Poll as soon as this file loads so a skip tap can fade the splash
+// without waiting for the globe (startGlobe) to finish — that was stalling
+// ACCESS COMMAND CENTER on phones.
+window.__dismissBootSplash = dismissBootSplash;
+dismissBootSplash();
 boot().catch((error) => setStatus(error.message || String(error)));
 
 window.GsaOrigin = {
