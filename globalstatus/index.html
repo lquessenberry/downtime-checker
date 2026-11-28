@@ -6,7 +6,8 @@
     // SPLASH_MODE picks the loading screen. Revert the default with one line:
     // change DEFAULT_SPLASH to "classic" (looping satellite) or "video" / "video-v3"
     // (the 24s v3 clip and its original text timings). "video-v4" is the 15s clip
-    // with the classic (no-nuke) terminal lines.
+    // with the classic (no-nuke) terminal lines, a LAYERS panel that switches on with the video,
+    // and a ~1s end still before the site opens.
     // Override with /?splash=classic, /?splash=video, /?splash=video-v3, or /?splash=video-v4.
     (function () {
       var DEFAULT_SPLASH = "video-v4";
@@ -51,6 +52,40 @@
     html[data-splash="classic"] #boot-splash .boot-log p.is-latest { color: #d7e6ea; }
     html[data-splash="classic"] #boot-splash.is-done { opacity: 0; pointer-events: none; transition: opacity 0.7s ease; }
     @media (prefers-reduced-motion: reduce) { html[data-splash="classic"] #boot-splash.is-done { transition: none; } }
+    /* Splash layer overlay (video-v4): a LAYERS panel whose rows switch on with the video clock. */
+    html[data-splash="video-v4"] #boot-layers { position: absolute; z-index: 3; box-sizing: border-box; left: 0; top: 0; width: 256px; padding: 8px; font-family: inherit; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+    html[data-splash="video-v4"] #boot-layers.is-ready { opacity: 1; }
+    html[data-splash="video-v4"] #boot-layers .bl-head { display: flex; justify-content: space-between; align-items: center; margin: 0 2px 6px; font-size: 10px; letter-spacing: 0.16em; color: #7f97a1; }
+    html[data-splash="video-v4"] #boot-layers .bl-head em { font-style: normal; color: #12b76a; letter-spacing: 0.08em; }
+    html[data-splash="video-v4"] #boot-layers .bl-list { display: grid; grid-template-columns: 1fr; gap: 4px; }
+    html[data-splash="video-v4"] #boot-layers .bl-row { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 30px; padding: 3px 6px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #7f97a1; opacity: 0.55; font-size: 10.5px; line-height: 1.15; letter-spacing: 0.04em; transition: opacity 0.25s ease, color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; }
+    html[data-splash="video-v4"] #boot-layers .bl-row.on { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.28); background: rgba(120, 190, 210, 0.1); }
+    html[data-splash="video-v4"] #boot-layers .bl-row.just-on { animation: boot-layer-pop 0.8s ease-out; }
+    @keyframes boot-layer-pop { 0% { background: rgba(159, 212, 226, 0.34); border-color: #9fd4e2; } 100% { background: rgba(120, 190, 210, 0.1); border-color: rgba(120, 190, 210, 0.28); } }
+    html[data-splash="video-v4"] #boot-layers .bl-icon { flex: 0 0 22px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: #7f97a1; background: rgba(120, 190, 210, 0.08); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 4px; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+    html[data-splash="video-v4"] #boot-layers .bl-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+    html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
+    html[data-splash="video-v4"] #boot-layers .bl-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+    html[data-splash="video-v4"] #boot-layers .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #243038; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
+    html[data-splash="video-v4"] #boot-layers .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #7f97a1; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
+    html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch { background: rgba(18, 183, 106, 0.28); }
+    html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch::after { left: 15px; background: #12b76a; }
+    /* Room under the video (phones, tablets): the panel sits below it in two columns, clear of the picture and the text. */
+    html[data-splash="video-v4"] #boot-layers.is-below { width: min(calc(100% - 24px), 420px); }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-list { grid-template-columns: 1fr 1fr; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row { min-height: 28px; padding: 2px 5px; gap: 6px; font-size: 9.5px; letter-spacing: 0.02em; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-icon { flex-basis: 20px; width: 20px; height: 20px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-icon svg { width: 13px; height: 13px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-switch { flex-basis: 22px; width: 22px; height: 12px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-switch::after { width: 8px; height: 8px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.on .bl-switch::after { left: 12px; }
+    @media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-head { display: none; } html[data-splash="video-v4"] #boot-layers.is-below { padding: 5px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; } html[data-splash="video-v4"] #boot-layers.is-below .bl-icon { flex-basis: 17px; width: 17px; height: 17px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-icon svg { width: 11px; height: 11px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-list { gap: 3px; } }
+    html[data-splash="video-v4"] #boot-still { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; background: #02050a; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+    html[data-splash="video-v4"] #boot-still.is-on { opacity: 1; }
+    html[data-splash="video-v4"] #boot-layers.is-ready.is-out { opacity: 0; transition: opacity 0.35s ease; }
+    html[data-splash="video-v4"] #boot-splash .boot-log p.is-final { color: #fff; letter-spacing: 0.14em; font-weight: 700; animation: boot-final-pop 0.55s cubic-bezier(0.2, 1.3, 0.4, 1); transform-origin: left center; }
+    @keyframes boot-final-pop { 0% { opacity: 0; transform: scale(0.94); } 100% { opacity: 1; transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { html[data-splash="video-v4"] #boot-layers, html[data-splash="video-v4"] #boot-layers * { transition: none !important; animation: none !important; } }
   </style>
   <!-- Phone numbers in cards stay plain text: no automatic tel: links on phones. -->
   <meta name="format-detection" content="telephone=no, address=no, email=no" />
@@ -69,7 +104,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128v4" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128v4layers2" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261127e" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261127mydev1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261127icon3" />
@@ -109,14 +144,20 @@
         [5.8, "> OPENING SATELLITE DOWNLINK FEEDS..."],
         [8.0, "> LIVE ADS-B AIR TRAFFIC LAYER ONLINE"],
         [10.2, "> MARITIME AIS / POWER GRID / OUTAGE OVERLAYS SYNCING"],
-        [12.5, "> ALL SENSOR LAYERS ACTIVE — GLOBE READY"]
+        [12.5, "> ALL SENSOR LAYERS ACTIVE — GLOBE READY"],
+        [15.04, "> THE WORLD AT YOUR FINGERTIPS"]
       ];
+      // End still: when the 15.04s clip ends the picture fades to a still (no text on the
+      // image), the last text line pops in, the layers panel fades out, the still holds
+      // about a second, then the existing fade opens the site.
+      var VIDEO_END = 15.04;
+      var STILL_AT = 15.04;
       // Classic splash text (no nuclear lines), wording unchanged. Times are
       // the classic 0.4s start / 0.7s step / 0.8s hold schedule scaled by
       // 15.04/4.7 so the last line holds until the 15.04s clip ends, then fade.
       // The title stays visible from the start, as in classic. Do not treat a
       // normal 15s end as ended-early.
-      var FADE_AT = 15.04;
+      var FADE_AT = 16.45;
       var START_WAIT = 6000;      // ms to wait for the video to start before the timer takes over
       var STALL_WAIT = 3000;      // ms of no video progress mid-play before the timer takes over
       var HARD_LIMIT = 28000;     // ms from page start: finish no matter what
@@ -146,6 +187,110 @@
         log.appendChild(row);
         rows.push(row);
       }
+      // ---- LAYERS panel over the video. Each row switches on at a point in the clip.
+      // Times are video seconds (same clock as the text lines), checked from the existing
+      // frame loop, so a stall or slow load keeps the rows in step with the picture.
+      // 0.3 satellite and its signal rings; 5.0 is the cut to the full globe (aircraft and
+      // ship icons, blue network); 11.0 red hazard glow; 11.4 outage flashes; 11.75 towers.
+      var SVG = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">' + d + '</svg>'; };
+      var LAYER_ROWS = [
+        { at: 0.3, name: "SATELLITES", icon: SVG('<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-25 12 12)"/><circle cx="19.3" cy="7.4" r="1" fill="currentColor"/>') },
+        { at: 5.05, name: "LIVE AIR TRAFFIC", icon: SVG('<path d="M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5v2l7.5-2.3v3.6L8.5 20.3v1.2l3.5-.9 3.5.9v-1.2l-2-1.5v-3.6l7.5 2.3z"/>') },
+        { at: 5.45, name: "GLOBAL MARITIME TRAFFIC", icon: SVG('<path d="M3 15.5 12 18l9-2.5-1.8 3.5H4.8z"/><path d="M6.5 15v-5h11v5M12 10V6M10 6h4"/>') },
+        { at: 5.9, name: "GLOBAL MESH NODES", icon: SVG('<circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 7h8M7 9l4 7M17 9l-4 7"/>') },
+        { at: 11.0, name: "GLOBAL DISASTERS", icon: SVG('<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.3v.1"/>') },
+        { at: 11.4, name: "POWER OUTAGES", icon: SVG('<path d="M13 2.5 5.5 13.2h5.2L9.8 21.5l8.7-11.3h-5.4z"/>') },
+        { at: 11.75, name: "POWER GRID", icon: SVG('<path d="M12 3v18M7 21l5-18 5 18M8.5 9h7M7.5 14.5h9"/>') }
+      ];
+      var panel = document.createElement("div");
+      panel.id = "boot-layers";
+      panel.setAttribute("aria-hidden", "true");
+      var head = document.createElement("div");
+      head.className = "bl-head";
+      head.innerHTML = '<span>LAYERS</span><em id="boot-layers-count">0/' + LAYER_ROWS.length + ' ON</em>';
+      var list = document.createElement("div");
+      list.className = "bl-list";
+      panel.appendChild(head);
+      panel.appendChild(list);
+      var lrows = [];
+      for (var q = 0; q < LAYER_ROWS.length; q += 1) {
+        var lr = document.createElement("div");
+        lr.className = "bl-row";
+        lr.setAttribute("data-layer", LAYER_ROWS[q].name);
+        lr.innerHTML = '<span class="bl-icon">' + LAYER_ROWS[q].icon + '</span><span class="bl-name"></span><span class="bl-switch"></span>';
+        lr.querySelector(".bl-name").textContent = LAYER_ROWS[q].name;
+        list.appendChild(lr);
+        lrows.push(lr);
+      }
+      video.parentNode.appendChild(panel);
+      var still = document.createElement("img");
+      still.id = "boot-still";
+      still.alt = "";
+      still.setAttribute("aria-hidden", "true");
+      still.decoding = "async";
+      video.parentNode.appendChild(still);
+      var stillOn = false, stillSrc = "";
+      function layoutStill(box, left, top, w, hgt) {
+        // Portrait screens: the 9:16 picture fills the area above the text. Landscape: the 16:9
+        // picture sits exactly where the video is drawn, so the fade has no jump.
+        var portrait = box.width < box.height;
+        var src = portrait ? "/media/globalstatus-end-v4-9x16.jpg?v=20261128v4layers2" : "/media/globalstatus-end-v4-16x9.jpg?v=20261128v4layers2";
+        if (src !== stillSrc) { stillSrc = src; still.src = src; }
+        if (portrait) { still.style.left = "0px"; still.style.top = "0px"; still.style.width = box.width + "px"; still.style.height = box.height + "px"; }
+        else { still.style.left = Math.round(left) + "px"; still.style.top = Math.round(top) + "px"; still.style.width = Math.round(w) + "px"; still.style.height = Math.round(hgt) + "px"; }
+      }
+      var layersOn = 0;
+      var countEl = head.querySelector("em");
+      T.layers = [];
+      function layersTick(tt) {
+        while (layersOn < LAYER_ROWS.length && tt >= LAYER_ROWS[layersOn].at) {
+          var rowEl = lrows[layersOn];
+          rowEl.classList.add("on");
+          rowEl.classList.add("just-on");
+          T.layers.push({ name: LAYER_ROWS[layersOn].name, at: LAYER_ROWS[layersOn].at, t: Math.round(tt * 1000) / 1000, video: Math.round((video.currentTime || 0) * 1000) / 1000 });
+          layersOn += 1;
+          countEl.textContent = layersOn + "/" + LAYER_ROWS.length + " ON";
+        }
+      }
+      // Place the panel from the video's drawn picture: over its lower-left corner when the
+      // picture is large (desktop), or in the empty space under it when there is room (phones).
+      function stillTick(tt) {
+        if (!stillOn && tt >= STILL_AT) {
+          stillOn = true;
+          still.classList.add("is-on");
+          panel.classList.add("is-out");
+          T.still = { at: STILL_AT, t: Math.round(tt * 1000) / 1000, video: Math.round((video.currentTime || 0) * 1000) / 1000, ended: !!video.ended };
+        }
+      }
+      function placePanel() {
+        var box = video.parentNode.getBoundingClientRect();
+        var vb = video.getBoundingClientRect();
+        var ar = video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 16 / 9;
+        var w = vb.width, hgt = vb.height;
+        if (w / hgt > ar) { w = hgt * ar; } else { hgt = w / ar; }
+        var left = vb.left - box.left + (vb.width - w) / 2;
+        var top = vb.top - box.top + (vb.height - hgt) / 2;
+        panel.classList.add("is-below");
+        var ph = panel.offsetHeight;
+        var spaceBelow = box.height - (top + hgt);
+        if (spaceBelow >= ph + 8) {
+          var pw = panel.offsetWidth;
+          panel.style.left = Math.round(left + (w - pw) / 2) + "px";
+          panel.style.top = Math.round(top + hgt + Math.min(10, (spaceBelow - ph) / 2)) + "px";
+        } else {
+          panel.classList.remove("is-below");
+          ph = panel.offsetHeight;
+          panel.style.left = Math.round(left + 12) + "px";
+          panel.style.top = Math.round(top + hgt - ph - 12) + "px";
+        }
+        panel.classList.add("is-ready");
+        layoutStill(box, left, top, w, hgt);
+      }
+      placePanel();
+      window.addEventListener("resize", placePanel);
+      window.addEventListener("orientationchange", placePanel);
+      video.addEventListener("loadedmetadata", placePanel);
+      if (window.ResizeObserver) { try { new ResizeObserver(placePanel).observe(video.parentNode); } catch (e) {} }
       // Title stays visible from the start, matching classic.
       var shown = 0;
       var done = false;
@@ -156,6 +301,7 @@
         row.style.visibility = "visible";
         row.removeAttribute("aria-hidden");
         row.classList.add("is-latest");
+        if (i === LINES.length - 1) row.classList.add("is-final");
         T.lines.push({ i: i, at: LINES[i][0], t: Math.round(t * 1000) / 1000, mode: T.mode, video: video ? Math.round(video.currentTime * 1000) / 1000 : -1 });
         shown = i + 1;
       }
@@ -176,9 +322,11 @@
         try { if (video) { video.removeAttribute("autoplay"); video.pause(); } } catch (e) {}
         T.mode = "static";
         for (var n = 0; n < LINES.length; n += 1) reveal(n, 0);
+        layersTick(1e9);
         window.setTimeout(finish, 1200);
         return;
       }
+      var endedAt = 0, endedBase = 0;
       var t = 0, lastVt = 0, lastProgress = now(), lastTick = now(), pageStart = now(), started = false;
       video.addEventListener("error", function () { fallback("error"); });
       video.addEventListener("playing", function () { if (!T.videoStart) T.videoStart = Math.round(now()); });
@@ -196,13 +344,19 @@
           } else if (!video.ended && n2 - lastProgress > (started ? STALL_WAIT : START_WAIT)) {
             fallback(started ? "stalled" : "no-start");
           }
-          if (video.ended && t + 0.25 < FADE_AT) fallback("ended-early");
-          else if (video.ended) t = Math.max(t, FADE_AT);
+          if (video.ended && t + 0.25 < VIDEO_END) fallback("ended-early");
+          else if (video.ended) {
+            // Clip over: the clock now runs on wall time through the end still.
+            if (!endedAt) { endedAt = n2; endedBase = Math.max(t, VIDEO_END); }
+            t = endedBase + (n2 - endedAt) / 1000;
+          }
         } else {
           t += (n2 - lastTick) / 1000;
           if (vt > t + 0.05 && !video.paused) { t = vt; T.mode = "video"; lastVt = vt; lastProgress = n2; started = true; }
         }
         lastTick = n2;
+        layersTick(t);
+        stillTick(t);
         while (shown < LINES.length && t >= LINES[shown][0]) reveal(shown, t);
         if (t >= FADE_AT || n2 - pageStart > HARD_LIMIT) {
           while (shown < LINES.length) reveal(shown, t);
