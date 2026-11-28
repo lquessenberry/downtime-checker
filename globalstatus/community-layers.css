@@ -1,7 +1,8 @@
 /* COMMUNITY FEED category: sits under SDR & MESH. Uniform full-width boxes.
    Category icon uses the same default slate tile as every other category;
+   the same default slate tile as every other category;
    it turns green with the shared .is-active rule in cesium.css. Layer switches
-   use the same slate on-state as the other picker layers (no violet). */
+   use the same green on-state as the other picker layers. */
 .welcome-cats.welcome-community { grid-template-columns: 1fr; }
 .welcome-drop button[data-welcome-cf] {
   width: 100%;
@@ -11,14 +12,14 @@
   min-width: 0;
 }
 .welcome-drop button[data-welcome-cf].on {
-  border-color: #9fd4e2;
-  background: #163044;
+  border-color: #12b76a;
+  background: rgba(18, 183, 106, 0.12);
 }
 .welcome-drop button[data-welcome-cf].on .switch,
-.rail [data-cf-toggle].on .switch { background: #3a4a5c; }
+.rail [data-cf-toggle].on .switch { background: #12b76a; }
 .welcome-drop button[data-welcome-cf].on .switch::after,
-.rail [data-cf-toggle].on .switch::after { left: 16px; background: #cfe3ee; }
-.rail [data-cf-toggle].on { border-color: #9fd4e2; }
+.rail [data-cf-toggle].on .switch::after { left: 16px; background: #fff; }
+.rail [data-cf-toggle].on { border-color: #12b76a; background: rgba(18, 183, 106, 0.12); }
 .gsc-note { color: #cbd5e1; }
 @media (max-width: 800px) {
   .welcome-drop button[data-welcome-cf] { min-height: 42px; font-size: 12.5px; }

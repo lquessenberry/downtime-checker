@@ -53,7 +53,7 @@
     html[data-splash="classic"] #boot-splash.is-done { opacity: 0; pointer-events: none; transition: opacity 0.7s ease; }
     @media (prefers-reduced-motion: reduce) { html[data-splash="classic"] #boot-splash.is-done { transition: none; } }
     /* Splash layer overlay (video-v4): a LAYERS panel whose rows switch on with the video clock. */
-    html[data-splash="video-v4"] #boot-layers { position: absolute; z-index: 3; box-sizing: border-box; left: 0; top: 0; width: 256px; padding: 8px; font-family: inherit; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+    html[data-splash="video-v4"] #boot-layers { position: absolute; z-index: 3; box-sizing: border-box; left: 0; top: 0; width: 256px; padding: 8px; font-family: inherit; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; pointer-events: auto; opacity: 0; transition: opacity 0.4s ease; }
     html[data-splash="video-v4"] #boot-layers.is-ready { opacity: 1; }
     html[data-splash="video-v4"] #boot-layers .bl-head { display: flex; justify-content: space-between; align-items: center; margin: 0 2px 6px; font-size: 10px; letter-spacing: 0.16em; color: #7f97a1; }
     html[data-splash="video-v4"] #boot-layers .bl-head em { font-style: normal; color: #12b76a; letter-spacing: 0.08em; }
@@ -86,6 +86,143 @@
     html[data-splash="video-v4"] #boot-splash .boot-log p.is-final { color: #fff; letter-spacing: 0.14em; font-weight: 700; animation: boot-final-pop 0.55s cubic-bezier(0.2, 1.3, 0.4, 1); transform-origin: left center; }
     @keyframes boot-final-pop { 0% { opacity: 0; transform: scale(0.94); } 100% { opacity: 1; transform: scale(1); } }
     @media (prefers-reduced-motion: reduce) { html[data-splash="video-v4"] #boot-layers, html[data-splash="video-v4"] #boot-layers * { transition: none !important; animation: none !important; } }
+
+    html[data-splash="video-v4"] #boot-splash .boot-side { flex: 0 0 auto; width: 100%; min-width: 0; }
+    @media (max-width: 800px) { html[data-splash="video-v4"] #boot-splash .boot-side { display: contents; } }
+    /* Desktop v4 only: split layout like the open app (left rail + globe). Mobile is unchanged (#228).
+       The v4 master is 1280x720 — the file named *-v4-1080.mp4 is that 720p encode (historical name).
+       Do not stretch it past native size; contain it, centered, in the right pane. */
+    @media (min-width: 801px) {
+      html[data-splash="video-v4"] #boot-splash {
+        display: grid;
+        grid-template-columns: min(420px, 42vw) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-areas: "side visual";
+        align-items: stretch;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-side {
+        grid-area: side;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        box-sizing: border-box;
+        background: #0c141b;
+        border-right: 1px solid rgba(120, 190, 210, 0.18);
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-visual {
+        grid-area: visual;
+        flex: none;
+        width: auto;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+      }
+      html[data-splash="video-v4"] #boot-splash video {
+        width: auto;
+        height: auto;
+        max-width: min(100%, 1280px);
+        max-height: min(100%, 720px);
+        object-fit: contain;
+        object-position: center;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-copy {
+        flex: 0 0 auto;
+        width: 100%;
+        margin-top: auto;
+        padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+        background: transparent;
+        border-top: 1px solid rgba(120, 190, 210, 0.14);
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-term { width: 100%; margin: 0; }
+      html[data-splash="video-v4"] #boot-splash .boot-title { font-size: clamp(14px, 1.4vw, 20px); letter-spacing: 0.18em; }
+      html[data-splash="video-v4"] #boot-splash .boot-log p { font-size: 11px; line-height: 1.5; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: auto;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        margin: 0;
+        padding: 14px 12px 8px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        opacity: 1;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers.is-ready { opacity: 1; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers.is-ready.is-out { opacity: 0; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers .bl-head { font-size: 11px; margin: 0 4px 10px; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers .bl-list { gap: 5px; }
+      html[data-splash="video-v4"] #boot-splash .boot-side #boot-layers .bl-row { min-height: 34px; font-size: 11.5px; }
+    }
+
+    /* ACCESS COMMAND CENTER: a layer-styled skip control. Starts OFF like the other rows,
+       turns ON as the last toggle just as the site opens. Click or Esc skips now. */
+    html[data-splash] #boot-splash.is-done.is-quick { transition: opacity 0.2s ease; }
+    #boot-launch-wrap { position: absolute; z-index: 4; box-sizing: border-box; width: 256px; max-width: calc(100% - 24px); padding: 8px; font-family: ui-monospace, "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace; color: #d7e6ea; background: rgba(8, 14, 20, 0.86); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 6px; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); pointer-events: auto; }
+    @media (max-width: 800px) { #boot-launch-wrap { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; } }
+    #boot-splash .boot-launch { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 3px 6px; box-sizing: border-box; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #7f97a1; opacity: 0.55; font-family: inherit; font-size: 10.5px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; cursor: pointer; pointer-events: auto; -webkit-appearance: none; appearance: none; transition: opacity 0.25s ease, color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; }
+    html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch { grid-column: 1 / -1; min-height: 44px; pointer-events: auto; cursor: pointer; font-family: inherit; text-align: left; text-transform: uppercase; margin: 0; -webkit-appearance: none; appearance: none; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { position: relative; min-height: 28px; padding: 2px 5px; gap: 6px; font-size: 9.5px; letter-spacing: 0.02em; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; margin-top: -22px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 20px; width: 20px; height: 20px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 13px; height: 13px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-switch { flex-basis: 22px; width: 22px; height: 12px; }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch.on .bl-switch::after { left: 12px; width: 8px; height: 8px; }
+    @media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon { flex-basis: 17px; width: 17px; height: 17px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch .bl-icon svg { width: 11px; height: 11px; } }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-head { display: none; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight { padding: 5px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-icon { flex-basis: 17px; width: 17px; height: 17px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-icon svg { width: 11px; height: 11px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-list { gap: 3px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch .bl-icon { flex-basis: 17px; width: 17px; height: 17px; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch .bl-icon svg { width: 11px; height: 11px; }
+    /* ACCESS COMMAND CENTER is a control, not an unlit layer: keep the label,
+       lock icon, and row fully readable while OFF. It still goes green when ON. */
+    @keyframes boot-launch-pulse {
+      0%, 100% { border-color: rgba(120, 190, 210, 0.4); background: rgba(120, 190, 210, 0.12); }
+      50% { border-color: rgba(120, 190, 210, 0.75); background: rgba(120, 190, 210, 0.22); }
+    }
+    #boot-splash .boot-launch:not(.on),
+    html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch:not(.on) {
+      opacity: 1;
+      color: #fff;
+      font-weight: 600;
+      border-color: rgba(120, 190, 210, 0.5);
+      background: rgba(120, 190, 210, 0.14);
+      animation: boot-launch-pulse 2.4s ease-in-out infinite;
+    }
+    #boot-splash .boot-launch:not(.on) .bl-name,
+    html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch:not(.on) .bl-name { color: #fff; }
+    #boot-splash .boot-launch:not(.on) .bl-icon,
+    html[data-splash="video-v4"] #boot-layers .bl-row.boot-launch:not(.on) .bl-icon,
+    #boot-launch-wrap .boot-launch:not(.on) .bl-icon {
+      color: #fff;
+      background: rgba(120, 190, 210, 0.18);
+      border-color: rgba(120, 190, 210, 0.5);
+    }
+    html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { font-size: 10.5px; letter-spacing: 0.03em; }
+    html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch { font-size: 10px; }
+    @media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-row.boot-launch { font-size: 10px; } }
+    #boot-splash .boot-launch:hover, #boot-splash .boot-launch:focus-visible { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.5); background: rgba(120, 190, 210, 0.14); outline: none; }
+    #boot-splash .boot-launch:focus-visible { box-shadow: 0 0 0 1px #d7e6ea; }
+    #boot-splash .boot-launch.on { opacity: 1; color: #d7e6ea; border-color: rgba(120, 190, 210, 0.28); background: rgba(120, 190, 210, 0.1); }
+    #boot-splash .boot-launch.just-on { animation: boot-layer-pop 0.8s ease-out; }
+    #boot-launch-wrap .bl-icon { flex: 0 0 22px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: #7f97a1; background: rgba(120, 190, 210, 0.08); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 4px; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+    #boot-launch-wrap .bl-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+    #boot-launch-wrap .bl-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+    #boot-launch-wrap .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #243038; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
+    #boot-launch-wrap .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #7f97a1; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
+    #boot-launch-wrap .boot-launch.on .bl-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
+    #boot-launch-wrap .boot-launch.on .bl-switch { background: rgba(18, 183, 106, 0.28); }
+    #boot-launch-wrap .boot-launch.on .bl-switch::after { left: 15px; background: #12b76a; }
+    @media (prefers-reduced-motion: reduce) { #boot-splash .boot-launch, #boot-splash .boot-launch * { animation: none !important; } }
   </style>
   <!-- Phone numbers in cards stay plain text: no automatic tel: links on phones. -->
   <meta name="format-detection" content="telephone=no, address=no, email=no" />
@@ -104,11 +241,11 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128v4layers2" />
-  <link rel="stylesheet" href="/extra-layers.css?v=20261127e" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261127mydev1" />
-  <link rel="stylesheet" href="/community-layers.css?v=20261127icon3" />
-  <link rel="stylesheet" href="/live-cams.css?v=20261128lc2" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128ds1" />
+  <link rel="stylesheet" href="/extra-layers.css?v=20261128fix1" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
+  <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
+  <link rel="stylesheet" href="/live-cams.css?v=20261128fix1" />
   <link rel="stylesheet" href="/news-osint.css?v=20261128no1" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
@@ -119,16 +256,19 @@
     } catch (e) { /* the picker still closes the terrain panel once it opens */ }
   </script>
   <script src="/vendor/cesium/Cesium.js"></script>
+  <script src="/cesium-ion-config.js?v=20261128nd2"></script>
 </head>
 <body>
   <div id="boot-splash" class="boot-splash">
     <div class="boot-visual">
       <video id="boot-video" muted playsinline preload="auto"></video>
     </div>
-    <div class="boot-copy">
-      <div class="boot-term">
-        <p id="boot-title" class="boot-title">Global Status</p>
-        <div id="boot-log" class="boot-log" aria-live="polite"></div>
+    <div id="boot-side" class="boot-side">
+      <div class="boot-copy">
+        <div class="boot-term">
+          <p id="boot-title" class="boot-title">Global Status</p>
+          <div id="boot-log" class="boot-log" aria-live="polite"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -138,6 +278,80 @@
     // Terminal lines are driven by the video clock (video.currentTime), so they stay in
     // step if the video buffers or pauses. If the video is blocked, errors or never starts,
     // a wall-clock timer runs the same schedule so the site never sticks on the splash.
+
+    // ACCESS COMMAND CENTER: looks like a layer row. It stays OFF until the end of the
+    // splash, then toggles on like the others just as the site opens. A click
+    // or Esc any time before that skips straight to the site (quick fade).
+    var LAUNCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><rect x="6.4" y="11" width="11.2" height="9.2" rx="1.7"/><circle cx="12" cy="15.3" r="1.05"/><path d="M12 16.35v1.55"/><path class="lock-closed" d="M8.3 11V8.15a3.7 3.7 0 0 1 7.4 0V11"/><path class="lock-open" d="M8.3 11V8.15a3.7 3.7 0 0 1 7.4 0"/></svg>';
+    function turnLaunchOn() {
+      var btn = document.getElementById("boot-launch");
+      if (btn && !btn.classList.contains("on")) {
+        btn.classList.add("on");
+        btn.classList.add("just-on");
+      }
+    }
+    function skipIntro() {
+      var splash = document.getElementById("boot-splash");
+      if (splash) splash.classList.add("is-quick");
+      turnLaunchOn();
+      // A second pointer/click/touch on the same tap is a no-op during the
+      // 200 ms ON flash. After the auto-toggle has already set __bootLogDone,
+      // a tap still forces the quick dismiss.
+      if (window.__bootSkipped) return;
+      if (window.__bootLogDone) {
+        if (typeof window.__bootSkipFinish === "function") window.__bootSkipFinish();
+        if (typeof window.__dismissBootSplash === "function") window.__dismissBootSplash();
+        return;
+      }
+      window.__bootSkipped = true;
+      try {
+        var v = document.getElementById("boot-video");
+        if (v) { v.pause(); v.removeAttribute("autoplay"); }
+      } catch (e) {}
+      var still = document.getElementById("boot-still");
+      if (still) still.classList.remove("is-on");
+      // Brief ON flash (~200 ms) so the row lights up like the other layers, then skip.
+      // Do not wait for the globe to finish booting: dismiss starts polling on load.
+      window.setTimeout(function () {
+        if (typeof window.__bootSkipFinish === "function") window.__bootSkipFinish();
+        else window.__bootLogDone = true;
+        if (typeof window.__dismissBootSplash === "function") window.__dismissBootSplash();
+      }, 200);
+    }
+    function mountLaunch(parent, standalone) {
+      if (!parent) return null;
+      if (document.getElementById("boot-launch")) return document.getElementById("boot-launch");
+      var host = parent;
+      if (standalone) {
+        host = document.createElement("div");
+        host.id = "boot-launch-wrap";
+        parent.appendChild(host);
+      }
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "boot-launch";
+      btn.className = standalone ? "boot-launch" : "bl-row boot-launch";
+      btn.setAttribute("aria-label", "Skip intro");
+      btn.innerHTML = '<span class="bl-icon">' + LAUNCH_ICON + '</span><span class="bl-name">ACCESS COMMAND CENTER</span><span class="bl-switch"></span>';
+      function onSkipEvent(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        skipIntro();
+      }
+      btn.addEventListener("click", onSkipEvent);
+      btn.addEventListener("pointerup", onSkipEvent);
+      btn.addEventListener("touchend", onSkipEvent, { passive: false });
+      host.appendChild(btn);
+      return btn;
+    }
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      var splash = document.getElementById("boot-splash");
+      if (!splash || splash.dataset.done === "1" || splash.classList.contains("is-done")) return;
+      event.preventDefault();
+      skipIntro();
+    });
+
     function runVideoV4() {
       var LINES = [
         [1.3, "> AUTHENTICATING OPERATOR SESSION..."],
@@ -168,11 +382,13 @@
       video.setAttribute("width", "1280");
       video.setAttribute("height", "720");
       video.setAttribute("aria-label", "A satellite opens its downlink above the Earth, then the globe lights up with live data layers");
-      video.poster = "/media/globalstatus-loading-v4-poster.jpg?v=20261128v4b";
+      video.poster = "/media/globalstatus-loading-v4-poster.jpg?v=20261128ds1";
       video.autoplay = true;
+      // Both files are 1280x720. The "-1080" name is historical; the desktop file is a
+      // higher-quality 720p encode of the same master (no higher-resolution source exists).
       video.src = narrow
-        ? "/media/globalstatus-loading-v4-720.mp4?v=20261128v4b"
-        : "/media/globalstatus-loading-v4-1080.mp4?v=20261128v4b";
+        ? "/media/globalstatus-loading-v4-720.mp4?v=20261128ds1"
+        : "/media/globalstatus-loading-v4-1080.mp4?v=20261128ds1";
       var title = document.getElementById("boot-title");
       var log = document.getElementById("boot-log");
       var reduce = false;
@@ -223,7 +439,11 @@
         list.appendChild(lr);
         lrows.push(lr);
       }
-      video.parentNode.appendChild(panel);
+      mountLaunch(list, false);
+      var splashEl = document.getElementById("boot-splash");
+      var side = document.getElementById("boot-side") || (splashEl && splashEl.querySelector(".boot-side"));
+      if (side) side.insertBefore(panel, side.firstChild);
+      else video.parentNode.appendChild(panel);
       var still = document.createElement("img");
       still.id = "boot-still";
       still.alt = "";
@@ -235,7 +455,7 @@
         // Portrait screens: the 9:16 picture fills the area above the text. Landscape: the 16:9
         // picture sits exactly where the video is drawn, so the fade has no jump.
         var portrait = box.width < box.height;
-        var src = portrait ? "/media/globalstatus-end-v4-9x16.jpg?v=20261128v4layers2" : "/media/globalstatus-end-v4-16x9.jpg?v=20261128v4layers2";
+        var src = portrait ? "/media/globalstatus-end-v4-9x16.jpg?v=20261128ds1" : "/media/globalstatus-end-v4-16x9.jpg?v=20261128ds1";
         if (src !== stillSrc) { stillSrc = src; still.src = src; }
         if (portrait) { still.style.left = "0px"; still.style.top = "0px"; still.style.width = box.width + "px"; still.style.height = box.height + "px"; }
         else { still.style.left = Math.round(left) + "px"; still.style.top = Math.round(top) + "px"; still.style.width = Math.round(w) + "px"; still.style.height = Math.round(hgt) + "px"; }
@@ -253,33 +473,74 @@
           countEl.textContent = layersOn + "/" + LAYER_ROWS.length + " ON";
         }
       }
-      // Place the panel from the video's drawn picture: over its lower-left corner when the
-      // picture is large (desktop), or in the empty space under it when there is room (phones).
+      // Place the panel: phones keep the #228 under-video layout. Desktop docks it in the
+      // left rail (same width as the open-app side panel) and only sizes the end still.
       function stillTick(tt) {
         if (!stillOn && tt >= STILL_AT) {
           stillOn = true;
           still.classList.add("is-on");
-          panel.classList.add("is-out");
           T.still = { at: STILL_AT, t: Math.round(tt * 1000) / 1000, video: Math.round((video.currentTime || 0) * 1000) / 1000, ended: !!video.ended };
         }
       }
+      function isDesktopSplit() {
+        try { return window.innerWidth > 800; } catch (e) { return true; }
+      }
+      function dockSplit() {
+        var splash = document.getElementById("boot-splash");
+        var visual = video.parentNode;
+        var copy = splash ? splash.querySelector(".boot-copy") : null;
+        var sideEl = document.getElementById("boot-side") || (splash && splash.querySelector(".boot-side"));
+        if (isDesktopSplit()) {
+          if (splash) splash.classList.add("is-desktop-split");
+          if (sideEl && panel.parentNode !== sideEl) sideEl.insertBefore(panel, sideEl.firstChild);
+          if (sideEl && copy && copy.parentNode !== sideEl) sideEl.appendChild(copy);
+          panel.classList.remove("is-below");
+          panel.classList.remove("is-tight");
+          panel.style.left = "";
+          panel.style.top = "";
+          panel.classList.add("is-ready");
+          return true;
+        }
+        if (splash) splash.classList.remove("is-desktop-split");
+        if (panel.parentNode !== visual) visual.appendChild(panel);
+        if (sideEl && copy && copy.parentNode !== sideEl) sideEl.appendChild(copy);
+        return false;
+      }
       function placePanel() {
+        var desktop = dockSplit();
         var box = video.parentNode.getBoundingClientRect();
         var vb = video.getBoundingClientRect();
         var ar = video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 16 / 9;
         var w = vb.width, hgt = vb.height;
+        if (hgt < 1) { hgt = 1; }
         if (w / hgt > ar) { w = hgt * ar; } else { hgt = w / ar; }
         var left = vb.left - box.left + (vb.width - w) / 2;
         var top = vb.top - box.top + (vb.height - hgt) / 2;
+        if (desktop) {
+          panel.classList.add("is-ready");
+          layoutStill(box, left, top, w, hgt);
+          return;
+        }
+        var narrow = box.width <= 800;
         panel.classList.add("is-below");
+        panel.classList.remove("is-tight");
         var ph = panel.offsetHeight;
         var spaceBelow = box.height - (top + hgt);
-        if (spaceBelow >= ph + 8) {
+        if (spaceBelow < ph + 8) {
+          panel.classList.add("is-tight");
+          ph = panel.offsetHeight;
+        }
+        // Phones/tablets: always sit in the gap under the picture (the pre-#226
+        // placement). Compact rather than falling back to a top-left overlay.
+        if (spaceBelow >= ph + 8 || narrow) {
           var pw = panel.offsetWidth;
+          var y = top + hgt + Math.min(10, Math.max(4, (spaceBelow - ph) / 2));
+          if (y + ph > box.height - 4) y = Math.max(top + hgt + 4, box.height - ph - 4);
           panel.style.left = Math.round(left + (w - pw) / 2) + "px";
-          panel.style.top = Math.round(top + hgt + Math.min(10, (spaceBelow - ph) / 2)) + "px";
+          panel.style.top = Math.round(y) + "px";
         } else {
           panel.classList.remove("is-below");
+          panel.classList.remove("is-tight");
           ph = panel.offsetHeight;
           panel.style.left = Math.round(left + 12) + "px";
           panel.style.top = Math.round(top + hgt - ph - 12) + "px";
@@ -293,6 +554,10 @@
       video.addEventListener("loadedmetadata", placePanel);
       if (window.ResizeObserver) { try { new ResizeObserver(placePanel).observe(video.parentNode); } catch (e) {} }
       // Title stays visible from the start, matching classic.
+      // Toggle ACCESS COMMAND CENTER on 0.4 s before the site fade so the same pop
+      // animation as the other rows is visible just as the splash opens the site.
+      var LAUNCH_AT = FADE_AT - 0.4;
+      var launchOn = false;
       var shown = 0;
       var done = false;
       function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
@@ -313,6 +578,7 @@
         T.fadeVideoT = video ? Math.round(video.currentTime * 1000) / 1000 : -1;
         window.__bootLogDone = true;
       }
+      window.__bootSkipFinish = finish;
       function fallback(reason) {
         if (T.mode === "timer") return;
         T.mode = "timer";
@@ -324,6 +590,7 @@
         T.mode = "static";
         for (var n = 0; n < LINES.length; n += 1) reveal(n, 0);
         layersTick(1e9);
+        turnLaunchOn();
         window.setTimeout(finish, 1200);
         return;
       }
@@ -358,6 +625,7 @@
         lastTick = n2;
         layersTick(t);
         stillTick(t);
+        if (!launchOn && t >= LAUNCH_AT) { launchOn = true; turnLaunchOn(); }
         while (shown < LINES.length && t >= LINES[shown][0]) reveal(shown, t);
         if (t >= FADE_AT || n2 - pageStart > HARD_LIMIT) {
           while (shown < LINES.length) reveal(shown, t);
@@ -420,6 +688,9 @@
         rows.push(row);
       }
       title.style.visibility = "hidden";
+      mountLaunch(video.parentNode, true);
+      var LAUNCH_AT = FADE_AT - 0.4;
+      var launchOn = false;
       var shown = 0;
       var done = false;
       function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
@@ -439,6 +710,7 @@
         T.fadeVideoT = video ? Math.round(video.currentTime * 1000) / 1000 : -1;
         window.__bootLogDone = true;
       }
+      window.__bootSkipFinish = finish;
       function fallback(reason) {
         if (T.mode === "timer") return;
         T.mode = "timer";
@@ -449,6 +721,7 @@
         try { if (video) { video.removeAttribute("autoplay"); video.pause(); } } catch (e) {}
         T.mode = "static";
         for (var n = 0; n < LINES.length; n += 1) reveal(n, 0);
+        turnLaunchOn();
         window.setTimeout(finish, 1200);
         return;
       }
@@ -475,6 +748,7 @@
           if (vt > t + 0.05 && !video.paused) { t = vt; T.mode = "video"; lastVt = vt; lastProgress = n2; started = true; }
         }
         lastTick = n2;
+        if (!launchOn && t >= LAUNCH_AT) { launchOn = true; turnLaunchOn(); }
         while (shown < LINES.length && t >= LINES[shown][0]) reveal(shown, t);
         if (t >= FADE_AT || n2 - pageStart > HARD_LIMIT) {
           while (shown < LINES.length) reveal(shown, t);
@@ -507,6 +781,14 @@
       v.loop = true; v.autoplay = true;
       v.src = "/start-satellite.mp4?v=20261126n";
       var p0 = v.play(); if (p0 && p0.catch) p0.catch(function () {});
+      mountLaunch(v.parentNode, true);
+      var classicDone = false;
+      function classicFinish() {
+        if (classicDone) return;
+        classicDone = true;
+        window.__bootLogDone = true;
+      }
+      window.__bootSkipFinish = classicFinish;
       var log = document.getElementById("boot-log");
       var reduce = false;
       try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
@@ -529,15 +811,21 @@
       }
       if (reduce) {
         for (var n = 0; n < slots.length; n += 1) reveal(n);
-        window.__bootLogDone = true;
+        turnLaunchOn();
+        classicFinish();
         return;
       }
       var i = 0;
       function step() {
+        if (classicDone) return;
         reveal(i);
         i += 1;
         if (i < slots.length) window.setTimeout(step, 700);
-        else window.setTimeout(function () { window.__bootLogDone = true; }, 800);
+        else {
+          // Last line is up; toggle ACCESS COMMAND CENTER on, then open the site.
+          window.setTimeout(function () { if (!classicDone) turnLaunchOn(); }, 400);
+          window.setTimeout(function () { classicFinish(); }, 800);
+        }
       }
       window.setTimeout(step, 400);
     }
@@ -584,10 +872,19 @@
     <div class="live-overlays">
       <div class="rail-head"><span>LAYERS</span></div>
       <details class="layer-group" id="group-simulators" data-layer-group="simulators">
-        <summary class="layer-group-head"><span>SIMULATORS &amp; GAMES</span><em class="layer-group-count"></em></summary>
+        <summary class="layer-group-head"><span>SIMULATORS</span><em class="layer-group-count"></em></summary>
         <button type="button" class="layer" data-layer-toggle="effects" aria-pressed="false"><span class="layer-name"><svg class="nuke-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M 5.01 10.74 L 4.75 10.63 L 4.51 10.51 L 4.29 10.37 L 4.11 10.21 L 3.97 10.03 L 3.86 9.74 L 3.88 9.43 L 3.95 9.21 L 4.07 9.00 L 4.23 8.80 L 4.42 8.60 L 4.56 8.42 L 4.57 8.14 L 4.59 7.87 L 4.62 7.60 L 4.67 7.33 L 4.73 7.06 L 4.80 6.79 L 4.88 6.53 L 4.98 6.27 L 4.89 5.94 L 4.80 5.69 L 4.74 5.44 L 4.73 5.09 L 4.82 4.78 L 4.94 4.61 L 5.11 4.47 L 5.32 4.36 L 5.56 4.28 L 5.82 4.23 L 6.11 4.20 L 6.34 4.15 L 6.55 3.94 L 6.76 3.75 L 6.98 3.56 L 7.21 3.38 L 7.45 3.21 L 7.69 3.04 L 7.95 2.89 L 8.21 2.74 L 8.33 2.55 L 8.42 2.28 L 8.53 2.04 L 8.67 1.82 L 8.83 1.64 L 9.02 1.51 L 9.23 1.42 L 9.57 1.39 L 9.81 1.44 L 10.06 1.53 L 10.31 1.66 L 10.56 1.81 L 10.78 1.91 L 11.08 1.87 L 11.39 1.84 L 11.69 1.82 L 12.00 1.82 L 12.31 1.82 L 12.61 1.84 L 12.92 1.87 L 13.22 1.91 L 13.44 1.81 L 13.69 1.66 L 13.94 1.53 L 14.19 1.44 L 14.43 1.39 L 14.77 1.42 L 14.98 1.51 L 15.17 1.64 L 15.33 1.82 L 15.47 2.04 L 15.58 2.28 L 15.67 2.55 L 15.79 2.74 L 16.05 2.89 L 16.31 3.04 L 16.55 3.21 L 16.79 3.38 L 17.02 3.56 L 17.24 3.75 L 17.45 3.94 L 17.66 4.15 L 17.89 4.20 L 18.18 4.23 L 18.44 4.28 L 18.68 4.36 L 18.89 4.47 L 19.06 4.61 L 19.18 4.78 L 19.27 5.09 L 19.26 5.44 L 19.20 5.69 L 19.11 5.94 L 19.00 6.18 L 19.09 6.44 L 19.17 6.71 L 19.25 6.97 L 19.31 7.24 L 19.36 7.51 L 19.40 7.78 L 19.43 8.05 L 19.44 8.33 L 19.58 8.60 L 19.77 8.80 L 19.93 9.00 L 20.05 9.21 L 20.12 9.43 L 20.14 9.74 L 20.03 10.03 L 19.89 10.21 L 19.71 10.37 L 19.49 10.51 L 19.25 10.63 L 18.99 10.74 L 18.70 10.67 L 18.41 10.59 L 18.12 10.52 L 17.83 10.45 L 17.54 10.37 L 17.24 10.30 L 16.95 10.24 L 16.66 10.17 L 16.37 10.11 L 16.08 10.05 L 15.79 9.99 L 15.50 9.93 L 15.20 9.88 L 14.91 9.83 L 14.62 9.79 L 14.33 9.75 L 14.04 9.72 L 13.75 9.69 L 13.46 9.66 L 13.17 9.64 L 12.87 9.62 L 12.58 9.61 L 12.29 9.60 L 12.00 9.60 L 11.71 9.60 L 11.42 9.61 L 11.13 9.62 L 10.83 9.64 L 10.54 9.66 L 10.25 9.69 L 9.96 9.72 L 9.67 9.75 L 9.38 9.79 L 9.09 9.83 L 8.80 9.88 L 8.50 9.93 L 8.21 9.99 L 7.92 10.05 L 7.63 10.11 L 7.34 10.17 L 7.05 10.24 L 6.76 10.30 L 6.46 10.37 L 6.17 10.45 L 5.88 10.52 L 5.59 10.59 L 5.30 10.67 Z"/><path d="M11.08 9.75 V16.57"/><path d="M12.92 9.75 V16.57"/><path d="M 8.53 17.40 L 8.77 17.18 L 9.00 16.98 L 9.23 16.82 L 9.46 16.71 L 9.92 16.71 L 10.15 16.82 L 10.38 16.98 L 10.61 17.18 L 10.84 17.40 L 11.31 17.40 L 11.77 17.40 L 12.23 17.40 L 12.69 17.40 L 13.16 17.40 L 13.39 17.18 L 13.62 16.98 L 13.85 16.82 L 14.08 16.71 L 14.54 16.71 L 14.77 16.82 L 15.00 16.98 L 15.23 17.18 L 15.47 17.40"/><path d="M 4.46 19.90 L 4.67 19.64 L 4.89 19.41 L 5.10 19.23 L 5.32 19.11 L 5.75 19.11 L 5.97 19.23 L 6.18 19.41 L 6.40 19.64 L 6.61 19.90 L 7.04 19.90 L 7.47 19.90 L 7.91 19.90 L 8.34 19.90 L 8.77 19.90 L 8.98 19.64 L 9.20 19.41 L 9.41 19.23 L 9.63 19.11 L 10.06 19.11 L 10.28 19.23 L 10.49 19.41 L 10.71 19.64 L 10.92 19.90 L 11.35 19.90 L 11.78 19.90 L 12.22 19.90 L 12.65 19.90 L 13.08 19.90 L 13.29 19.64 L 13.51 19.41 L 13.72 19.23 L 13.94 19.11 L 14.37 19.11 L 14.59 19.23 L 14.80 19.41 L 15.02 19.64 L 15.23 19.90 L 15.66 19.90 L 16.09 19.90 L 16.53 19.90 L 16.96 19.90 L 17.39 19.90 L 17.60 19.64 L 17.82 19.41 L 18.03 19.23 L 18.25 19.11 L 18.68 19.11 L 18.90 19.23 L 19.11 19.41 L 19.33 19.64 L 19.54 19.90"/></svg> NUKE SIMULATOR</span><span class="layer-meta"><em data-count="effects">—</em><span class="switch" aria-hidden="true"></span></span></button>
-      </details>
-      <!-- SDR: your own USB radio (sdr-popup.js fills this). Directly under SIMULATORS (Nuke Simulator). -->
+      
+        <button type="button" class="layer is-coming-soon" data-coming-soon="disease-sim" aria-disabled="true" title="Coming soon: Interactive outbreak spread from a placed origin">
+          <span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/></svg> DISEASE SIMULATOR <span class="coming-soon-tag">COMING SOON</span></span>
+          <span class="layer-meta"><span class="switch is-disabled" aria-hidden="true"></span></span>
+        </button>
+        <button type="button" class="layer is-coming-soon" data-coming-soon="chem-bio-sim" aria-disabled="true" title="Coming soon: Pick a chemical or biological agent and place it on the map">
+          <span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 9.2c0-3.2 2.95-5.55 6.7-5.55s6.7 2.35 6.7 5.55"/><circle cx="8.05" cy="11.15" r="2.9"/><circle cx="15.95" cy="11.15" r="2.9"/><path d="M5.35 11.4c.3 2.7 2.35 4.55 4.7 5.15"/><path d="M18.65 11.4c-.35 2.05-1.55 3.4-3.15 4.25"/><circle cx="18.05" cy="18.2" r="4.75"/><circle cx="18.05" cy="16.85" r="1.35"/><circle cx="16.88" cy="18.88" r="1.35"/><circle cx="19.22" cy="18.88" r="1.35"/><circle cx="18.05" cy="18.2" r="0.42" fill="currentColor" stroke="none"/></svg> CHEMICAL &amp; BIOLOGICAL WEAPONS SIMULATOR <span class="coming-soon-tag">COMING SOON</span></span>
+          <span class="layer-meta"><span class="switch is-disabled" aria-hidden="true"></span></span>
+        </button>
+</details>
+      <!-- SDR: your own USB radio (sdr-popup.js fills this). Directly under SIMULATORS. -->
       <details class="layer-group" id="group-sdr" data-layer-group="sdr">
         <summary class="layer-group-head"><span>SDR &amp; MESH</span><em class="layer-group-count"></em></summary>
       </details>
@@ -744,6 +1041,8 @@
 
   <main class="stage">
     <div id="cesium"></div>
+    <div id="effects-aim" class="effects-aim" hidden aria-hidden="true"></div>
+    <div id="effects-gz-label" class="effects-gz-label" hidden></div>
     <div id="ccw-banner" class="ccw-banner" hidden></div>
     <div id="welcome" class="welcome" role="dialog" aria-modal="false" aria-labelledby="welcome-title" hidden>
       <div class="welcome-card" data-welcome-home>
@@ -866,6 +1165,20 @@
     <p>Checked against the published 1 megaton optimum airburst: about 2.8 km at 20 psi, 7.0 km at 5 psi, and 21.7 km at 1 psi. The fits are for roughly 1 kiloton to 20 megatons. Outside that, radii follow the cube-root law. Clear air, flat ground, no terrain, no casualties, and no fallout plume.</p>
     <p>15 kilotons is about the yield of the Hiroshima bomb. That line is only a scale marker.</p>
       </footer>
+    </div>
+    <div id="effects-ring-card" class="effects-ring-card" hidden>
+      <div class="effects-ring-card-head">
+        <h2><span class="effects-ring-swatch" id="effects-ring-swatch"></span><span id="effects-ring-name"></span></h2>
+        <button type="button" id="effects-ring-close" class="pin-card-close" aria-label="Close">×</button>
+      </div>
+      <div class="effects-ring-card-body">
+        <p class="effects-ring-meaning" id="effects-ring-meaning"></p>
+        <dl class="effects-ring-radius">
+          <div><dt>mi</dt><dd id="effects-ring-mi"></dd></div>
+          <div><dt>km</dt><dd id="effects-ring-km"></dd></div>
+          <div><dt>m</dt><dd id="effects-ring-m"></dd></div>
+        </dl>
+      </div>
     </div>
     <div class="effects-reopen" id="effects-reopen">
       <button type="button" id="open-effects-hud" hidden aria-label="Open simulator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 5.01 10.74 L 4.75 10.63 L 4.51 10.51 L 4.29 10.37 L 4.11 10.21 L 3.97 10.03 L 3.86 9.74 L 3.88 9.43 L 3.95 9.21 L 4.07 9.00 L 4.23 8.80 L 4.42 8.60 L 4.56 8.42 L 4.57 8.14 L 4.59 7.87 L 4.62 7.60 L 4.67 7.33 L 4.73 7.06 L 4.80 6.79 L 4.88 6.53 L 4.98 6.27 L 4.89 5.94 L 4.80 5.69 L 4.74 5.44 L 4.73 5.09 L 4.82 4.78 L 4.94 4.61 L 5.11 4.47 L 5.32 4.36 L 5.56 4.28 L 5.82 4.23 L 6.11 4.20 L 6.34 4.15 L 6.55 3.94 L 6.76 3.75 L 6.98 3.56 L 7.21 3.38 L 7.45 3.21 L 7.69 3.04 L 7.95 2.89 L 8.21 2.74 L 8.33 2.55 L 8.42 2.28 L 8.53 2.04 L 8.67 1.82 L 8.83 1.64 L 9.02 1.51 L 9.23 1.42 L 9.57 1.39 L 9.81 1.44 L 10.06 1.53 L 10.31 1.66 L 10.56 1.81 L 10.78 1.91 L 11.08 1.87 L 11.39 1.84 L 11.69 1.82 L 12.00 1.82 L 12.31 1.82 L 12.61 1.84 L 12.92 1.87 L 13.22 1.91 L 13.44 1.81 L 13.69 1.66 L 13.94 1.53 L 14.19 1.44 L 14.43 1.39 L 14.77 1.42 L 14.98 1.51 L 15.17 1.64 L 15.33 1.82 L 15.47 2.04 L 15.58 2.28 L 15.67 2.55 L 15.79 2.74 L 16.05 2.89 L 16.31 3.04 L 16.55 3.21 L 16.79 3.38 L 17.02 3.56 L 17.24 3.75 L 17.45 3.94 L 17.66 4.15 L 17.89 4.20 L 18.18 4.23 L 18.44 4.28 L 18.68 4.36 L 18.89 4.47 L 19.06 4.61 L 19.18 4.78 L 19.27 5.09 L 19.26 5.44 L 19.20 5.69 L 19.11 5.94 L 19.00 6.18 L 19.09 6.44 L 19.17 6.71 L 19.25 6.97 L 19.31 7.24 L 19.36 7.51 L 19.40 7.78 L 19.43 8.05 L 19.44 8.33 L 19.58 8.60 L 19.77 8.80 L 19.93 9.00 L 20.05 9.21 L 20.12 9.43 L 20.14 9.74 L 20.03 10.03 L 19.89 10.21 L 19.71 10.37 L 19.49 10.51 L 19.25 10.63 L 18.99 10.74 L 18.70 10.67 L 18.41 10.59 L 18.12 10.52 L 17.83 10.45 L 17.54 10.37 L 17.24 10.30 L 16.95 10.24 L 16.66 10.17 L 16.37 10.11 L 16.08 10.05 L 15.79 9.99 L 15.50 9.93 L 15.20 9.88 L 14.91 9.83 L 14.62 9.79 L 14.33 9.75 L 14.04 9.72 L 13.75 9.69 L 13.46 9.66 L 13.17 9.64 L 12.87 9.62 L 12.58 9.61 L 12.29 9.60 L 12.00 9.60 L 11.71 9.60 L 11.42 9.61 L 11.13 9.62 L 10.83 9.64 L 10.54 9.66 L 10.25 9.69 L 9.96 9.72 L 9.67 9.75 L 9.38 9.79 L 9.09 9.83 L 8.80 9.88 L 8.50 9.93 L 8.21 9.99 L 7.92 10.05 L 7.63 10.11 L 7.34 10.17 L 7.05 10.24 L 6.76 10.30 L 6.46 10.37 L 6.17 10.45 L 5.88 10.52 L 5.59 10.59 L 5.30 10.67 Z"/><path d="M11.08 9.75 V16.57"/><path d="M12.92 9.75 V16.57"/><path d="M 8.53 17.40 L 8.77 17.18 L 9.00 16.98 L 9.23 16.82 L 9.46 16.71 L 9.92 16.71 L 10.15 16.82 L 10.38 16.98 L 10.61 17.18 L 10.84 17.40 L 11.31 17.40 L 11.77 17.40 L 12.23 17.40 L 12.69 17.40 L 13.16 17.40 L 13.39 17.18 L 13.62 16.98 L 13.85 16.82 L 14.08 16.71 L 14.54 16.71 L 14.77 16.82 L 15.00 16.98 L 15.23 17.18 L 15.47 17.40"/><path d="M 4.46 19.90 L 4.67 19.64 L 4.89 19.41 L 5.10 19.23 L 5.32 19.11 L 5.75 19.11 L 5.97 19.23 L 6.18 19.41 L 6.40 19.64 L 6.61 19.90 L 7.04 19.90 L 7.47 19.90 L 7.91 19.90 L 8.34 19.90 L 8.77 19.90 L 8.98 19.64 L 9.20 19.41 L 9.41 19.23 L 9.63 19.11 L 10.06 19.11 L 10.28 19.23 L 10.49 19.41 L 10.71 19.64 L 10.92 19.90 L 11.35 19.90 L 11.78 19.90 L 12.22 19.90 L 12.65 19.90 L 13.08 19.90 L 13.29 19.64 L 13.51 19.41 L 13.72 19.23 L 13.94 19.11 L 14.37 19.11 L 14.59 19.23 L 14.80 19.41 L 15.02 19.64 L 15.23 19.90 L 15.66 19.90 L 16.09 19.90 L 16.53 19.90 L 16.96 19.90 L 17.39 19.90 L 17.60 19.64 L 17.82 19.41 L 18.03 19.23 L 18.25 19.11 L 18.68 19.11 L 18.90 19.23 L 19.11 19.41 L 19.33 19.64 L 19.54 19.90"/></svg></button>
@@ -1088,7 +1401,9 @@
   </div>
 
 
-  <script src="/effects-radius.js?v=20261126i"></script>
+  <script src="/mushroom-cloud.js?v=20261128mc2"></script>
+  <script src="/nuke-damage.js?v=20261128nd3"></script>
+  <script src="/effects-radius.js?v=20261128nd3"></script>
   <script src="/quakes.js"></script>
   <script src="/sats.js"></script>
   <script src="/spaceweather.js?v=20261125e"></script>
@@ -1104,7 +1419,7 @@
   <script src="/paranormal.js?v=20261126t"></script>
   <script src="/geocoder.js?v=20261127a"></script>
   <script src="/nearby.js?v=20261126l"></script>
-  <script src="/welcome.js?v=20261128no1"></script>
+  <script src="/welcome.js?v=20261128no3"></script>
   <script src="/extra-layers-registry.js?v=20261127a"></script>
   <script src="/extra-layers.js?v=20261127a"></script>
   <script src="/custom-packs-loader.js?v=20261127a"></script>
@@ -1116,6 +1431,6 @@
   <script src="/community-layers.js?v=20261127icon2"></script>
   <script src="/live-cams.js?v=20261128lc2"></script>
   <script src="/news-osint.js?v=20261128no2"></script>
-  <script src="/cesium.js?v=20261128no1"></script>
+  <script src="/cesium.js?v=20261128no3"></script>
 </body>
 </html>

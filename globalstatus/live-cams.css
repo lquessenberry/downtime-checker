@@ -1,6 +1,6 @@
 /* LIVE CAMS category (live-cams.js). Uniform full-width layer boxes, the same
    default slate category tile as every other category (it turns green with the
-   shared .is-active rule), slate on-state switches. Card media fits the shared
+   shared .is-active rule), green on-state switches. Card media fits the shared
    #selected pin card on desktop and phones. */
 .welcome-drop button[data-welcome-lc] {
   width: 100%;
@@ -9,12 +9,12 @@
   justify-self: stretch;
   min-width: 0;
 }
-.welcome-drop button[data-welcome-lc].on { border-color: #9fd4e2; background: #163044; }
+.welcome-drop button[data-welcome-lc].on { border-color: #12b76a; background: rgba(18, 183, 106, 0.12); }
 .welcome-drop button[data-welcome-lc].on .switch,
-.rail [data-lc-toggle].on .switch { background: #3a4a5c; }
+.rail [data-lc-toggle].on .switch { background: #12b76a; }
 .welcome-drop button[data-welcome-lc].on .switch::after,
-.rail [data-lc-toggle].on .switch::after { left: 16px; background: #cfe3ee; }
-.rail [data-lc-toggle].on { border-color: #9fd4e2; }
+.rail [data-lc-toggle].on .switch::after { left: 16px; background: #fff; }
+.rail [data-lc-toggle].on { border-color: #12b76a; background: rgba(18, 183, 106, 0.12); }
 .lc-pnote, .lc-note { color: #cbd5e1; }
 
 #selected .lc-road { color: #b8cbd2; display: inline-block; margin: 2px 0 6px; }

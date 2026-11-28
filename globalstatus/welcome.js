@@ -1,7 +1,7 @@
 // First launch "Choose your first view" picker (GS-47).
-// NUKE SIMULATOR comes first, then SDR & MESH (your own radio, sdr-popup.js), then one row for
-// every sidebar layer category except
-// SIMULATORS & GAMES (its only layer is the Nuke Simulator), then EXPLORE MANUALLY.
+// SIMULATORS comes first (Nuke, plus coming-soon Disease and Chemical & Biological
+// Weapons rows), then SDR & MESH (your own radio, sdr-popup.js), then one row for
+// every other sidebar layer category, then EXPLORE MANUALLY.
 // A category row opens that category. Each layer has an on/off switch. Turning a
 // layer on or off leaves the picker open; only the close control dismisses it.
 // "Don't show this again" is kept in localStorage; QUICK VIEWS / VIEWS reopens it.
@@ -53,21 +53,27 @@
     cam: '<rect x="2.6" y="7" width="13.4" height="10" rx="1.8"/><path d="m16 10.6 5.2-3v8.8l-5.2-3z" stroke-linejoin="round"/><circle cx="7.4" cy="12" r="1.6" fill="currentColor"/>',
     news: '<path d="M5 4.5h10.2a2 2 0 0 1 2 2V19.2H7.2A2.2 2.2 0 0 1 5 17z" stroke-linejoin="round"/><path d="M5 17a2.2 2.2 0 0 1 2.2-2.2H17.2" stroke-linejoin="round"/><path d="M8 8.2h6.2M8 11.2h6.2M8 14.2h3.4" stroke-linecap="round"/>',
     web: '<circle cx="12" cy="6.4" r="3.5"/><path d="M12 3.1v6.6M9.1 5.1h5.8M9.4 7.7h5.2M12 9.9v2M4.2 11.9h15.6M4.2 11.9v1.8M12 11.9v1.8M19.8 11.9v1.8M2.2 18.5h4.6M9.7 18.5h4.6M17.2 18.5h4.6"/><rect x="2.2" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="9.7" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="17.2" y="14.3" width="4.6" height="3.4" rx="0.7"/>',
+
+    scope: '<circle cx="12" cy="12" r="8.7"/><circle cx="12" cy="12" r="5.3"/><circle cx="12" cy="12" r="1.5"/><path d="M12 3.3v2.8M12 17.9v2.8M3.3 12h2.8M17.9 12h2.8" stroke-linecap="round"/><path d="M12 12 L16.6 6.3" stroke-linecap="round"/><circle cx="16.2" cy="9.6" r="0.85" fill="currentColor" stroke="none"/><circle cx="8.6" cy="15.6" r="0.7" fill="currentColor" stroke="none"/>',
+    virus: '<circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15" stroke-linecap="round"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/>',
+    chem: '<path d="M5.3 9.2c0-3.2 2.95-5.55 6.7-5.55s6.7 2.35 6.7 5.55" stroke-linecap="round"/><circle cx="8.05" cy="11.15" r="2.9"/><circle cx="15.95" cy="11.15" r="2.9"/><path d="M5.35 11.4c.3 2.7 2.35 4.55 4.7 5.15" stroke-linecap="round"/><path d="M18.65 11.4c-.35 2.05-1.55 3.4-3.15 4.25" stroke-linecap="round"/><circle cx="18.05" cy="18.2" r="4.75"/><circle cx="18.05" cy="16.85" r="1.35"/><circle cx="16.88" cy="18.88" r="1.35"/><circle cx="19.22" cy="18.88" r="1.35"/><circle cx="18.05" cy="18.2" r="0.42" fill="currentColor" stroke="none"/>',
+
   };
   // group: the sidebar <details> id whose layers the row turns on (read from the page,
   // so a layer added to a sidebar group later is picked up here too).
   var PRESETS = [
     {
-      id: "nuke",
-      title: "NUKE SIMULATOR",
-      sub: "Interactive blast radius and fallout simulator",
-      layers: ["effects"],
+      id: "simulators",
+      group: "group-simulators",
+      featured: true,
+      title: "SIMULATORS",
+      sub: "Nuke, disease, and chemical & biological weapons simulators",
       view: [-128, 18, -62, 54],
       // Phones: the simulator panel covers the lower half, so the US sits higher on screen.
       phoneView: [-132, -8, -60, 56],
-      icon: I.nuke,
+      icon: I.scope,
     },
-    // SDR (sdr-popup.js): your own USB radio, listed directly under NUKE SIMULATOR.
+    // SDR (sdr-popup.js): your own USB radio, listed directly under SIMULATORS.
     { id: "sdr", group: "group-sdr", sdr: true, title: "SDR & MESH", sub: "Plug in your SDR or mesh radio to see live signals on the map", icon: I.radio },
     { id: "community", group: "group-community", community: true, title: "COMMUNITY FEED", sub: "Live aircraft, ships, mesh and radio pins shared from users' devices", icon: I.feed },
     { id: "transportation", group: "group-transportation", title: "TRANSPORTATION", sub: "Live aircraft, ships, airports, FAA TFRs and flight delays", view: VIEW_US, icon: I.plane },
@@ -190,6 +196,22 @@
 
   // One search box for every layer in every category (old and new).
   var filterSaved = null;
+  function showSoonToast(name) {
+    var label = String(name || "This simulator").replace(/\s+/g, " ").trim();
+    var t = document.getElementById("gsa-coming-soon-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "gsa-coming-soon-toast";
+      t.className = "gsa-toast";
+      t.setAttribute("role", "status");
+      document.body.appendChild(t);
+    }
+    t.textContent = label + " is coming soon.";
+    t.hidden = false;
+    clearTimeout(showSoonToast.timer);
+    showSoonToast.timer = setTimeout(function () { t.hidden = true; }, 2200);
+  }
+
   function applyFilter(q) {
     if (!box) return;
     var words = String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
@@ -229,7 +251,7 @@
       var catName = strong ? strong.textContent.toLowerCase() : "";
       var drop = cats[i].querySelector(".welcome-drop");
       var hits = 0;
-      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc]");
+      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc]");
       for (j = 0; j < layers.length; j += 1) {
         var sub = layers[j].closest(".welcome-xsub");
         var hay = (layers[j].textContent + " " + catName + " " + (sub ? sub.getAttribute("data-welcome-sub") : "") + " " + (layers[j].getAttribute("title") || "")).toLowerCase();
@@ -269,13 +291,34 @@
         '<span class="welcome-text"><strong>' + p.title.replace(/&/g, "&amp;") + "</strong><em>" + p.sub + "</em></span>" +
         tail + "</button>";
     };
+    var simLayerButton = function (item) {
+      var soon = Boolean(item.soon);
+      var attr = soon
+        ? 'data-welcome-soon="' + escText(item.key) + '" aria-disabled="true"'
+        : 'data-welcome-layer="' + escText(item.key) + '" aria-pressed="false"';
+      return '<button type="button" class="welcome-row welcome-sim-layer" data-welcome-preset="simulators" ' + attr + ">" +
+        '<span class="welcome-icon">' + svg(item.icon) + "</span>" +
+        '<span class="welcome-text"><strong>' + escText(item.name) +
+        (soon ? ' <span class="coming-soon-tag">COMING SOON</span>' : "") +
+        "</strong><em>" + escText(item.sub) + "</em></span>" +
+        '<span class="switch' + (soon ? " is-disabled" : "") + '" aria-hidden="true"></span></button>';
+    };
     var cat = function (p) {
       var choices = layerChoices(p);
-      var items = choices.map(function (item) {
-        return '<button type="button" data-welcome-layer="' + item.key + '" data-welcome-preset="' + p.id + '" aria-pressed="false">' +
-          '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;") + "</span>" +
-          '<span class="switch" aria-hidden="true"></span></button>';
-      }).join("");
+      var items;
+      if (p.id === "simulators") {
+        items = [
+          { key: "effects", name: "NUKE SIMULATOR", sub: "Interactive blast radius and fallout simulator", icon: I.nuke },
+          { key: "disease-sim", name: "DISEASE SIMULATOR", sub: "Interactive outbreak spread from a placed origin", icon: I.virus, soon: true },
+          { key: "chem-bio-sim", name: "CHEMICAL & BIOLOGICAL WEAPONS SIMULATOR", sub: "Pick a chemical or biological agent and place it on the map", icon: I.chem, soon: true }
+        ].map(simLayerButton).join("");
+      } else {
+        items = choices.map(function (item) {
+          return '<button type="button" data-welcome-layer="' + item.key + '" data-welcome-preset="' + p.id + '" aria-pressed="false">' +
+            '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;") + "</span>" +
+            '<span class="switch" aria-hidden="true"></span></button>';
+        }).join("");
+      }
       items += xlChoices(p);
       if (p.sdr) items += root.GsaSdr && root.GsaSdr.pickerHtml ? root.GsaSdr.pickerHtml() : "";
       if (p.community) items += root.GsaCommunity && root.GsaCommunity.pickerHtml ? root.GsaCommunity.pickerHtml() : "";
@@ -288,7 +331,9 @@
         '<span class="welcome-arrow" aria-hidden="true">▾</span></button>' +
         '<div class="welcome-drop" hidden>' + items + "</div></div>";
     };
-    var cats = PRESETS.filter(function (p) { return p.group && !p.sdr && !p.community; });
+    var cats = PRESETS.filter(function (p) { return p.group && !p.sdr && !p.community && !p.featured; });
+    var simPreset = PRESETS.filter(function (p) { return p.id === "simulators"; })[0];
+    var simRow = simPreset ? '<div class="welcome-cats welcome-sims">' + cat(simPreset) + "</div>" : "";
     var sdrPreset = PRESETS.filter(function (p) { return p.sdr; })[0];
     var sdrRow = sdrPreset ? '<div class="welcome-cats welcome-sdr">' + cat(sdrPreset) + "</div>" : "";
     var communityPreset = PRESETS.filter(function (p) { return p.community; })[0];
@@ -299,7 +344,7 @@
       '<span class="welcome-arrow" aria-hidden="true">→</span></button>';
     var filter = '<div class="welcome-filter"><input type="search" data-welcome-filter placeholder="Search all layers" aria-label="Search all layers" autocomplete="off" spellcheck="false">' +
       '<span data-welcome-filter-n aria-live="polite"></span></div>';
-    list.innerHTML = row(PRESETS[0], 0) + sdrRow + communityRow + gridRow + filter +
+    list.innerHTML = simRow + sdrRow + communityRow + gridRow + filter +
       '<p class="welcome-section">ALL CATEGORIES</p><div class="welcome-cats">' +
       cats.map(cat).join("") + "</div>" +
       row(PRESETS[PRESETS.length - 1], 1);
@@ -338,6 +383,12 @@
         return;
       }
       if (event.target.closest(".welcome-xsub > summary, .gsx-note, .welcome-filter")) return;
+      var soonBtn = event.target.closest("[data-welcome-soon]");
+      if (soonBtn) {
+        stopSpin();
+        showSoonToast(soonBtn.querySelector("strong") ? soonBtn.querySelector("strong").childNodes[0].textContent : "This simulator");
+        return;
+      }
       var layerBtn = event.target.closest("[data-welcome-layer]");
       if (layerBtn) {
         chooseLayer(layerBtn.dataset.welcomePreset, layerBtn.dataset.welcomeLayer);
@@ -469,6 +520,7 @@
     var rows = box.querySelectorAll(".welcome-row[data-welcome-preset]");
     for (var r = 0; r < rows.length; r += 1) {
       if (!rows[r].querySelector(".switch")) continue;
+      if (rows[r].hasAttribute("data-welcome-soon")) continue;
       var preset = PRESETS.filter(function (p) { return p.id === rows[r].dataset.welcomePreset; })[0];
       var keys = preset ? presetLayers(preset) : [];
       var allOn = keys.length > 0;
@@ -498,8 +550,15 @@
       var head = cats[i].querySelector(".welcome-row.is-category");
       if (head) head.classList.toggle("is-active", categoryHasOn(cats[i]));
     }
+    var subs = box.querySelectorAll(".welcome-xsub");
+    for (i = 0; i < subs.length; i += 1) {
+      subs[i].classList.toggle("is-active", Boolean(subs[i].querySelector(
+        "[data-welcome-xl].on, [data-welcome-xl][aria-pressed='true']"
+      )));
+    }
     var rows = box.querySelectorAll(".welcome-row[data-welcome-preset]");
     for (r = 0; r < rows.length; r += 1) {
+      if (rows[r].hasAttribute("data-welcome-soon")) continue;
       var preset = PRESETS.filter(function (p) { return p.id === rows[r].dataset.welcomePreset; })[0];
       var keys = preset ? presetLayers(preset) : [];
       var any = false;
@@ -700,7 +759,8 @@
         node.addEventListener("transitionend", function (event) {
           if (event.propertyName === "opacity") go();
         });
-        root.setTimeout(go, 800);
+        var wait = (window.__bootSkipped || node.classList.contains("is-quick")) ? 250 : 800;
+        root.setTimeout(go, wait);
         return;
       }
       root.setTimeout(check, 150);
@@ -745,6 +805,20 @@
     }
     showSpace();
     whenSplashClear(playIntro);
+  }
+
+  if (!root.__gsaSoonBound) {
+    root.__gsaSoonBound = true;
+    document.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-coming-soon]");
+      if (!btn) return;
+      event.preventDefault();
+      event.stopPropagation();
+      var nameEl = btn.querySelector(".layer-name");
+      var raw = nameEl ? nameEl.textContent : btn.getAttribute("data-coming-soon");
+      var name = String(raw || "").replace(/COMING SOON/g, "").replace(/\s+/g, " ").trim();
+      showSoonToast(name || "This simulator");
+    }, true);
   }
 
   root.GsaWelcome = {
