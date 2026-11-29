@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tags
+  - node.type.gs_simulator
+  - taxonomy.vocabulary.gs_topic
+id: node.gs_simulator.field_tags
+field_name: field_tags
+entity_type: node
+bundle: gs_simulator
+label: Topics
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:taxonomy_term
+  handler_settings:
+    target_bundles:
+      gs_topic: gs_topic
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

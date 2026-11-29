@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for gs_core.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ *
+ * JSON:API ships writable-off by default; we pin that, and tell JSON:API
+ * Extras to hide every resource that gs_core does not explicitly enable, so
+ * users, files and core config never leak through the public API.
+ */
+function gs_core_install(): void {
+  \Drupal::configFactory()->getEditable('jsonapi.settings')
+    ->set('read_only', TRUE)
+    ->save();
+  \Drupal::configFactory()->getEditable('jsonapi_extras.settings')
+    ->set('path_prefix', 'jsonapi')
+    ->set('include_count', TRUE)
+    ->set('default_disabled', TRUE)
+    ->save();
+}

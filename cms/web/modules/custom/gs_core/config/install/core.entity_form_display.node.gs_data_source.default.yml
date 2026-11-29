@@ -1,0 +1,173 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_data_source.field_access_mode
+  - field.field.node.gs_data_source.field_auth
+  - field.field.node.gs_data_source.field_cadence_seconds
+  - field.field.node.gs_data_source.field_coverage
+  - field.field.node.gs_data_source.field_docs_url
+  - field.field.node.gs_data_source.field_endpoint
+  - field.field.node.gs_data_source.field_favicon
+  - field.field.node.gs_data_source.field_format
+  - field.field.node.gs_data_source.field_health_last_error
+  - field.field.node.gs_data_source.field_health_last_ok
+  - field.field.node.gs_data_source.field_license
+  - field.field.node.gs_data_source.field_license_note
+  - field.field.node.gs_data_source.field_machine_name
+  - field.field.node.gs_data_source.field_notes
+  - field.field.node.gs_data_source.field_provider
+  - field.field.node.gs_data_source.field_request_budget
+  - field.field.node.gs_data_source.field_secret_ref
+  - field.field.node.gs_data_source.field_status
+  - field.field.node.gs_data_source.field_storage_path
+  - node.type.gs_data_source
+  module:
+  - datetime
+  - link
+  - options
+  - text
+id: node.gs_data_source.default
+targetEntityType: node
+bundle: gs_data_source
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_provider:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_endpoint:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_docs_url:
+    type: link_default
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_license:
+    type: entity_reference_autocomplete
+    weight: 4
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_license_note:
+    type: string_textarea
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_access_mode:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_format:
+    type: options_select
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_auth:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_secret_ref:
+    type: string_textfield
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_cadence_seconds:
+    type: number
+    weight: 10
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_request_budget:
+    type: number
+    weight: 11
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_storage_path:
+    type: string_textfield
+    weight: 12
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 13
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_health_last_ok:
+    type: datetime_default
+    weight: 14
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_health_last_error:
+    type: string_textarea
+    weight: 15
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_coverage:
+    type: entity_reference_autocomplete
+    weight: 16
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_favicon:
+    type: entity_reference_autocomplete
+    weight: 17
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 18
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

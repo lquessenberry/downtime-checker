@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.gs_layer
+  module:
+  - jsonapi_extras
+id: node--gs_layer
+disabled: false
+path: layer
+resourceType: layer
+resourceFields: {}

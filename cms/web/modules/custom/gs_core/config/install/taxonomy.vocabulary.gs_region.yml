@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Region
+vid: gs_region
+description: Continents, countries, states and counties.
+weight: 0
+new_revision: false

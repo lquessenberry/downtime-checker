@@ -1,0 +1,36 @@
+# Built by composer; rebuild with `composer install`.
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+/drush/Commands/contrib/
+# Scaffold files written by drupal/core-composer-scaffold.
+/web/*.php
+/web/.htaccess
+/web/.ht.router.php
+/web/robots.txt
+/web/web.config
+/web/autoload.php
+/web/update.php
+/web/INSTALL.txt
+/web/README.md
+/web/example.gitignore
+/web/.csslintrc
+/web/.eslintignore
+/web/.eslintrc.json
+/web/.editorconfig
+/web/.gitattributes
+/web/.prettierignore
+/web/.prettierrc.json
+# Site settings (hash salt, DB creds) are generated per environment, never committed.
+/web/sites/
+# Local data, keys and databases never get committed.
+/private/
+/keys/
+*.sqlite
+.ddev/.gitignore-local
+.env
+/.editorconfig
+/.gitattributes

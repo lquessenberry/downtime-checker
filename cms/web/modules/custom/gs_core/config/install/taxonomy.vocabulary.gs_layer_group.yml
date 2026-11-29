@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Layer group
+vid: gs_layer_group
+description: Categories in the LAYERS picker (hierarchical).
+weight: 0
+new_revision: false

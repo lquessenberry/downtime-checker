@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Language
+vid: gs_language
+description: Languages for Live World News layers.
+weight: 0
+new_revision: false

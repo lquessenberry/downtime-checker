@@ -1,0 +1,75 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_core
+id: gs_providers
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+- gs_seed
+migration_group: gs_seed
+label: Providers and designators
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - seed/providers.json
+  item_selector: items
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: label
+    label: label
+    selector: label
+  - name: kind
+    label: kind
+    selector: kind
+  - name: url
+    label: url
+    selector: url
+  - name: terms
+    label: terms
+    selector: terms
+  - name: is_designator
+    label: is_designator
+    selector: is_designator
+  - name: legal_status
+    label: legal_status
+    selector: legal_status
+  ids:
+    id:
+      type: string
+process:
+  type:
+    plugin: default_value
+    default_value: gs_provider
+  uid:
+    plugin: default_value
+    default_value: 1
+  status:
+    plugin: default_value
+    default_value: 1
+  title: label
+  field_machine_name: id
+  field_terms: terms
+  field_is_designator: is_designator
+  field_legal_status: legal_status
+  field_provider_kind:
+  - plugin: skip_on_empty
+    method: process
+    source: kind
+  field_url/uri:
+  - plugin: skip_on_empty
+    method: process
+    source: url
+destination:
+  plugin: entity:node
+  default_bundle: gs_provider
+migration_dependencies:
+  required: []
+  optional: []

@@ -1,0 +1,2304 @@
+{
+ "items": [
+  {
+   "id": "prov-us_department_of_state",
+   "label": "US Department of State",
+   "kind": "government",
+   "url": "https://www.state.gov/foreign-terrorist-organizations/",
+   "terms": "public-domain",
+   "is_designator": true,
+   "designator_id": "state_fto",
+   "legal_status": "legal designation with consequences"
+  },
+  {
+   "id": "prov-un_security_council",
+   "label": "UN Security Council",
+   "kind": "government",
+   "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+   "terms": "un-attribution",
+   "is_designator": true,
+   "designator_id": "un_sanctions",
+   "legal_status": "binding on member states"
+  },
+  {
+   "id": "prov-european_union",
+   "label": "European Union",
+   "kind": "government",
+   "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+   "terms": "commission-reuse",
+   "is_designator": true,
+   "designator_id": "eu_sanctions",
+   "legal_status": "legal designation with consequences"
+  },
+  {
+   "id": "prov-uk_home_office",
+   "label": "UK Home Office",
+   "kind": "government",
+   "url": "https://www.gov.uk/government/publications/proscribed-terror-groups-or-organisations--2/proscribed-terrorist-groups-or-organisations-accessible-version",
+   "terms": "ogl-3.0",
+   "is_designator": true,
+   "designator_id": "uk_proscribed",
+   "legal_status": "criminal offence to belong or support"
+  },
+  {
+   "id": "prov-southern_poverty_law_center",
+   "label": "Southern Poverty Law Center",
+   "kind": "ngo",
+   "url": "https://www.splcenter.org/hate-map",
+   "terms": "no-bulk-redistribution",
+   "is_designator": true,
+   "designator_id": "splc",
+   "legal_status": "none"
+  },
+  {
+   "id": "prov-anti_defamation_league",
+   "label": "Anti-Defamation League",
+   "kind": "ngo",
+   "url": "https://www.adl.org/resources/hate-symbols",
+   "terms": "check-terms",
+   "is_designator": true,
+   "designator_id": "adl",
+   "legal_status": "none"
+  },
+  {
+   "id": "prov-capital_research_center_influencewatch",
+   "label": "Capital Research Center (InfluenceWatch)",
+   "kind": "ngo",
+   "url": "https://www.influencewatch.org/",
+   "terms": "check-terms",
+   "is_designator": true,
+   "designator_id": "influencewatch",
+   "legal_status": "none"
+  },
+  {
+   "id": "prov-uppsala_conflict_data_program",
+   "label": "Uppsala Conflict Data Program",
+   "kind": "research",
+   "url": "https://ucdp.uu.se/downloads/ged/ged241-csv.zip",
+   "terms": "ucdp-citation",
+   "is_designator": true,
+   "designator_id": "ucdp",
+   "legal_status": "none"
+  },
+  {
+   "id": "prov-armed_conflict_location_event_data_project",
+   "label": "Armed Conflict Location & Event Data Project",
+   "kind": "research",
+   "url": "https://api.acleddata.com/acled/read",
+   "terms": "acled-terms",
+   "is_designator": true,
+   "designator_id": "acled",
+   "legal_status": "none"
+  },
+  {
+   "id": "prov-council_on_foreign_relations",
+   "label": "Council on Foreign Relations",
+   "kind": "research",
+   "url": "https://www.cfr.org/global-conflict-tracker",
+   "terms": "cfr-attribution",
+   "is_designator": true,
+   "designator_id": "cfr_conflicts",
+   "legal_status": "none"
+  },
+  {
+   "id": "prov-adsb_lol",
+   "label": "adsb.lol",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gpsinterference_com",
+   "label": "gpsinterference.com",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-doe_ornl_odin",
+   "label": "DOE / ORNL ODIN",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-ukpn_npg_nged_enwl_ssen",
+   "label": "UKPN / NPG / NGED / ENWL / SSEN",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-hydro_quebec_bc_hydro",
+   "label": "Hydro-Quebec / BC Hydro",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-essential_energy",
+   "label": "Essential Energy",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-georgia_tech_ioda",
+   "label": "Georgia Tech IODA",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-ripe_ncc",
+   "label": "RIPE NCC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-faa",
+   "label": "FAA",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-epa_airnow_noaa_nesdis",
+   "label": "EPA AirNow / NOAA NESDIS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-meshmap_net",
+   "label": "meshmap.net",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-healthmap",
+   "label": "HealthMap",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gideon",
+   "label": "GIDEON",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_nws",
+   "label": "NOAA NWS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_nhc",
+   "label": "NOAA NHC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nasa_firms",
+   "label": "NASA FIRMS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_ntwc_ptwc",
+   "label": "NOAA NTWC/PTWC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_nwps",
+   "label": "NOAA NWPS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_co_ops",
+   "label": "NOAA CO-OPS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-global_status",
+   "label": "Global Status",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-usgs",
+   "label": "USGS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-celestrak",
+   "label": "CelesTrak",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-wheretheiss_at",
+   "label": "wheretheiss.at",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_swpc",
+   "label": "NOAA SWPC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nasa_eonet",
+   "label": "NASA EONET",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gdacs_ec_jrc_un",
+   "label": "GDACS (EC JRC / UN)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-usgs_vhp",
+   "label": "USGS VHP",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-rainviewer",
+   "label": "RainViewer",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-openwaters_io",
+   "label": "openwaters.io",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-theuapatlas_com",
+   "label": "theuapatlas.com",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-arcgis_bfro_derived",
+   "label": "ArcGIS (BFRO-derived)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-ipwho_is_geojs_io",
+   "label": "ipwho.is / geojs.io",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-mapbox",
+   "label": "Mapbox",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-esri",
+   "label": "Esri",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-osm_foundation",
+   "label": "OSM Foundation",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-eox",
+   "label": "EOX",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nasa_gibs",
+   "label": "NASA GIBS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-cesium",
+   "label": "Cesium",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-fcc",
+   "label": "FCC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-hifld_public_mirror",
+   "label": "HIFLD (public mirror)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-openstreetmap_via_qlever",
+   "label": "OpenStreetMap via QLever",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-ourairports",
+   "label": "OurAirports",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-hifld_via_arcgis",
+   "label": "HIFLD via ArcGIS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-us_census_bureau",
+   "label": "US Census Bureau",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-geonames",
+   "label": "GeoNames",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-smithsonian_gvp",
+   "label": "Smithsonian GVP",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_ndbc",
+   "label": "NOAA NDBC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nasa_aeronet",
+   "label": "NASA AERONET",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-repo_txt",
+   "label": "repo *.txt",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-websdr_org_pa3fwm",
+   "label": "websdr.org (PA3FWM)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gpsjam_org",
+   "label": "gpsjam.org",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-cfr_global_conflict_tracker",
+   "label": "CFR Global Conflict Tracker",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-fao_hunger_map",
+   "label": "FAO Hunger Map",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-world_population_review_pew",
+   "label": "World Population Review / Pew",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-world_population_review_small_arms_survey",
+   "label": "World Population Review / Small Arms Survey",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-state_ags_police_manual",
+   "label": "State AGs / police (manual)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-wikipedia_list_saved_copy",
+   "label": "Wikipedia list (saved copy)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-uniden_bt885",
+   "label": "Uniden BT885",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-openmhz_broadcastify_radio_browser",
+   "label": "OpenMHz / Broadcastify / radio-browser",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-saved_station_list",
+   "label": "saved station list",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-state_fto_un_eu_uk_splc_adl",
+   "label": "State FTO / UN / EU / UK / SPLC / ADL ...",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-ucdp_acled",
+   "label": "UCDP / ACLED",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-designations_py",
+   "label": "designations.py",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-caltrans_cctv_california_dot",
+   "label": "Caltrans CCTV (California DOT)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-iowa_dot_traffic_cameras_iowa_dot_open_data",
+   "label": "Iowa DOT traffic cameras (Iowa DOT open data)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-deldot_transportation_management_center",
+   "label": "DelDOT Transportation Management Center",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-illinois_dot",
+   "label": "Illinois DOT",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-missouri_dot_traveler_information_and_ozarks_traffic",
+   "label": "Missouri DOT Traveler Information and Ozarks Traffic",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nyc_dot_traffic_management_center",
+   "label": "NYC DOT Traffic Management Center",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-city_of_austin_transportation_austin_open_data",
+   "label": "City of Austin Transportation (Austin open data)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-louisiana_dotd_cameras_via_open_data_br",
+   "label": "Louisiana DOTD cameras via Open Data BR",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-drivebc",
+   "label": "DriveBC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-city_of_calgary_open_calgary",
+   "label": "City of Calgary (Open Calgary)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-city_of_toronto_open_data_open_government_licence_toronto",
+   "label": "City of Toronto Open Data (Open Government Licence - Toronto)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-powered_by_tfl_open_data_transport_for_london_jamcams",
+   "label": "Powered by TfL Open Data (Transport for London JamCams)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-dgt_spain",
+   "label": "DGT Spain",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-fintraffic_digitraffic_fi",
+   "label": "Fintraffic / digitraffic.fi",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-vegagerdin",
+   "label": "Vegagerdin",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-transport_department",
+   "label": "Transport Department",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-land_transport_authority_via_data_gov_sg_singapore_open_data_lic",
+   "label": "Land Transport Authority via data.gov.sg (Singapore Open Data Licence)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nz_transport_agency_waka_kotahi_trafficnz_info",
+   "label": "NZ Transport Agency Waka Kotahi (trafficnz.info)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-caltrans_cctv_and_drivebc_border_crossing_cameras",
+   "label": "Caltrans CCTV and DriveBC border crossing cameras",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-usgs_volcano_hazards_program_webcams_public_domain",
+   "label": "USGS Volcano Hazards Program webcams (public domain)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_national_data_buoy_center_buoycams_public_domain",
+   "label": "NOAA National Data Buoy Center BuoyCAMs (public domain)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-emsc_epos",
+   "label": "EMSC / EPOS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-iris_earthscope",
+   "label": "IRIS / EarthScope",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gfz_potsdam_geofon",
+   "label": "GFZ Potsdam GEOFON",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-ingv",
+   "label": "INGV",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gns_science_geonet",
+   "label": "GNS Science GeoNet",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-geoscience_australia",
+   "label": "Geoscience Australia",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gdacs_european_commission",
+   "label": "GDACS / European Commission",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nasa",
+   "label": "NASA",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-smithsonian_global_volcanism_program",
+   "label": "Smithsonian Global Volcanism Program",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_ptwc",
+   "label": "NOAA PTWC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nws",
+   "label": "NWS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-iowa_environmental_mesonet",
+   "label": "Iowa Environmental Mesonet",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-faa_aviationweather_gov",
+   "label": "FAA / AviationWeather.gov",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-eumetnet_meteoalarm",
+   "label": "EUMETNET Meteoalarm",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-eccc_msc_geomet",
+   "label": "ECCC / MSC GeoMet",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-met_norway",
+   "label": "MET Norway",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-open_meteo",
+   "label": "Open-Meteo",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nifc",
+   "label": "NIFC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-cal_fire",
+   "label": "CAL FIRE",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-usgs_water_data",
+   "label": "USGS Water Data",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-noaa_nws_114",
+   "label": "NOAA / NWS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-open_notify",
+   "label": "Open Notify",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nasa_jpl_cneos",
+   "label": "NASA JPL CNEOS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-opensky_network",
+   "label": "OpenSky Network",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-airplanes_live",
+   "label": "airplanes.live",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-adsb_fi",
+   "label": "adsb.fi",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-fintraffic_digitraffic",
+   "label": "Fintraffic / Digitraffic",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-radio_browser",
+   "label": "Radio Browser",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-hearham",
+   "label": "Hearham",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-pskreporter",
+   "label": "PSKReporter",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-libre_space_satnogs",
+   "label": "Libre Space / SatNOGS",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-sondehub",
+   "label": "SondeHub",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-sensor_community",
+   "label": "Sensor.community",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-opensensemap_ifgi",
+   "label": "openSenseMap / IfGI",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-safecast",
+   "label": "Safecast",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-world_air_quality_index",
+   "label": "World Air Quality Index",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-inaturalist",
+   "label": "iNaturalist",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gbif",
+   "label": "GBIF",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-wikimedia",
+   "label": "Wikimedia",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-openstreetmap",
+   "label": "OpenStreetMap",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gdelt_project",
+   "label": "GDELT Project",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-open_charge_map",
+   "label": "Open Charge Map",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-uk_police",
+   "label": "UK Police",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nyc_open_data_socrata",
+   "label": "NYC Open Data (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-chicago_data_portal_socrata",
+   "label": "Chicago Data Portal (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-datasf_socrata",
+   "label": "DataSF (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-los_angeles_open_data_socrata",
+   "label": "Los Angeles Open Data (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-mbta",
+   "label": "MBTA",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-septa",
+   "label": "SEPTA",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gpsinterference_com_john_wiseman",
+   "label": "gpsinterference.com / John Wiseman",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-doe_ornl",
+   "label": "DOE / ORNL",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-uk_power_networks",
+   "label": "UK Power Networks",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-northern_powergrid",
+   "label": "Northern Powergrid",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-national_grid_electricity_distribution",
+   "label": "National Grid Electricity Distribution",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-hydro_qu_bec",
+   "label": "Hydro-Québec",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-boston_children_s_hospital_healthmap",
+   "label": "Boston Children's Hospital / HealthMap",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-openmhz",
+   "label": "OpenMHz",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-websdr_university_of_twente",
+   "label": "WebSDR / University of Twente",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-radioreference_broadcastify",
+   "label": "RadioReference / Broadcastify",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-unhcr",
+   "label": "UNHCR",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-un_ocha_hdx",
+   "label": "UN OCHA HDX",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-un_ocha_reliefweb",
+   "label": "UN OCHA ReliefWeb",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-fema",
+   "label": "FEMA",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-hifld_dhs_geoplatform",
+   "label": "HIFLD / DHS Geoplatform",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-healthsites_io_osm",
+   "label": "healthsites.io / OSM",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-georgia_tech_ioda_inetintel",
+   "label": "Georgia Tech IODA / inetintel",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-openaq",
+   "label": "OpenAQ",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-sipri_via_data_is_plural",
+   "label": "SIPRI via data-is-plural",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-us_department_of_justice",
+   "label": "US Department of Justice",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-arkansas_department_of_public_safety",
+   "label": "Arkansas Department of Public Safety",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-tennessee_bureau_of_investigation",
+   "label": "Tennessee Bureau of Investigation",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-acled",
+   "label": "ACLED",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-world_health_organization",
+   "label": "World Health Organization",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-cloudflare",
+   "label": "Cloudflare",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-bulletin_of_the_atomic_scientists",
+   "label": "Bulletin of the Atomic Scientists",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-usgs_volcano_hazards",
+   "label": "USGS Volcano Hazards",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-lyft_citi_bike",
+   "label": "Lyft / Citi Bike",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-lyft_divvy",
+   "label": "Lyft / Divvy",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-lyft_capital_bikeshare",
+   "label": "Lyft / Capital Bikeshare",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-bluebikes",
+   "label": "Bluebikes",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-transport_for_london",
+   "label": "Transport for London",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-v_lib_m_tropole",
+   "label": "Vélib' Métropole",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-bike_share_toronto",
+   "label": "Bike Share Toronto",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-analyze_boston_socrata",
+   "label": "Analyze Boston (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-open_data_dc_socrata",
+   "label": "Open Data DC (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-open_data_dc",
+   "label": "Open Data DC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-city_of_austin_open_data_socrata",
+   "label": "City of Austin Open Data (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-opendataphilly_socrata",
+   "label": "OpenDataPhilly (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-memphis_open_data",
+   "label": "Memphis Open Data",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-mobilitydata",
+   "label": "MobilityData",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-idmc",
+   "label": "IDMC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-fews_net_usaid",
+   "label": "FEWS NET / USAID",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-iom_displacement_tracking_matrix",
+   "label": "IOM Displacement Tracking Matrix",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-us_epa",
+   "label": "US EPA",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-earthscope",
+   "label": "EarthScope",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-bixi_montr_al",
+   "label": "BIXI Montréal",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-indego",
+   "label": "Indego",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-lyft",
+   "label": "Lyft",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nice_ride_lyft",
+   "label": "Nice Ride / Lyft",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-bicing",
+   "label": "Bicing",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-oslo_bysykkel",
+   "label": "Oslo Bysykkel",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-emt_madrid",
+   "label": "EMT Madrid",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-city_of_seattle_open_data",
+   "label": "City of Seattle Open Data",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-city_of_denver_open_data",
+   "label": "City of Denver Open Data",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-city_of_houston_open_data_socrata",
+   "label": "City of Houston Open Data (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-dallas_open_data_socrata",
+   "label": "Dallas Open Data (Socrata)",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nasa_open_data_meteoritical_society",
+   "label": "NASA Open Data / Meteoritical Society",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-iowa_environmental_mesonet_nws_spc",
+   "label": "Iowa Environmental Mesonet / NWS SPC",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-un_ocha_hdx_unhcr",
+   "label": "UN OCHA HDX / UNHCR",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-kiwisdr",
+   "label": "KiwiSDR",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_pack_1_json",
+   "label": "layers-data/pack-1.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_pack_2_json",
+   "label": "layers-data/pack-2.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_pack_3_json",
+   "label": "layers-data/pack-3.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_pack_4_json",
+   "label": "layers-data/pack-4.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_pack_5_json",
+   "label": "layers-data/pack-5.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_pack_6_json",
+   "label": "layers-data/pack-6.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_pack_7_json",
+   "label": "layers-data/pack-7.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_pack_8_json",
+   "label": "layers-data/pack-8.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_pack_9_json",
+   "label": "layers-data/pack-9.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-gibs_earthdata_nasa_gov",
+   "label": "gibs.earthdata.nasa.gov",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-earthquake_usgs_gov",
+   "label": "earthquake.usgs.gov",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_snapshots_gvp_holocene_json",
+   "label": "/layers-data/snapshots/gvp-holocene.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_snapshots_gvp_pleistocene_json",
+   "label": "/layers-data/snapshots/gvp-pleistocene.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-services3_arcgis_com",
+   "label": "services3.arcgis.com",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-nowcoast_noaa_gov",
+   "label": "nowcoast.noaa.gov",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-view_eumetsat_int",
+   "label": "view.eumetsat.int",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-services5_arcgis_com",
+   "label": "services5.arcgis.com",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-mapservices_weather_noaa_gov",
+   "label": "mapservices.weather.noaa.gov",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_snapshots_ndbc_stations_json",
+   "label": "/layers-data/snapshots/ndbc-stations.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-api_weather_gov",
+   "label": "api.weather.gov",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-layers_data_snapshots_aeronet_sites_json",
+   "label": "/layers-data/snapshots/aeronet-sites.json",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-services_arcgis_com",
+   "label": "services.arcgis.com",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-tigerweb_geo_census_gov",
+   "label": "tigerweb.geo.census.gov",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-services6_arcgis_com",
+   "label": "services6.arcgis.com",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-services7_arcgis_com",
+   "label": "services7.arcgis.com",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  },
+  {
+   "id": "prov-www_seismicportal_eu",
+   "label": "www.seismicportal.eu",
+   "kind": "",
+   "url": "",
+   "terms": "",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_sim_class
+  - node.type.gs_simulator
+id: node.gs_simulator.field_sim_class
+field_name: field_sim_class
+entity_type: node
+bundle: gs_simulator
+label: Class
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

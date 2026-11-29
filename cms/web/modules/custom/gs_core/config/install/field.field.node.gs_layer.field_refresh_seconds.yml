@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_refresh_seconds
+  - node.type.gs_layer
+id: node.gs_layer.field_refresh_seconds
+field_name: field_refresh_seconds
+entity_type: node
+bundle: gs_layer
+label: Client refresh (seconds)
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

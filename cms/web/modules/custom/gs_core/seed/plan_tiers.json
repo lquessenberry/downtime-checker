@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "id": "free",
+   "label": "Free",
+   "weight": 0,
+   "description": "See every layer; free layers can be turned on. Simulators show a preview video."
+  },
+  {
+   "id": "trial",
+   "label": "Try once",
+   "weight": 1,
+   "description": "One full simulator run per simulator, then locked."
+  },
+  {
+   "id": "member",
+   "label": "Member",
+   "weight": 2,
+   "description": "All layers and simulators, no ads."
+  },
+  {
+   "id": "partner",
+   "label": "Data partner",
+   "weight": 3,
+   "description": "API access to normalized feeds (future data-as-a-service)."
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_layer_kind
+  - node.type.gs_layer
+  module:
+  - options
+id: node.gs_layer.field_layer_kind
+field_name: field_layer_kind
+entity_type: node
+bundle: gs_layer
+label: Kind
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

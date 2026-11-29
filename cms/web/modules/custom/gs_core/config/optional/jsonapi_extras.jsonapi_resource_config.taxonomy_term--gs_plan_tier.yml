@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - taxonomy.vocabulary.gs_plan_tier
+  module:
+  - jsonapi_extras
+id: taxonomy_term--gs_plan_tier
+disabled: false
+path: terms/plan-tier
+resourceType: plan-tier
+resourceFields: {}

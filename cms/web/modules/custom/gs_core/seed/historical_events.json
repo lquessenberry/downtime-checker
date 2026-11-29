@@ -1,0 +1,89 @@
+{
+ "items": [
+  {
+   "id": "nuclear-los-alamos",
+   "name": "Los Alamos, New Mexico",
+   "date_label": "1943–1945",
+   "place": "Los Alamos, New Mexico, US",
+   "wkt": "POINT (-106.3 35.88)",
+   "summary": "The Manhattan Project's secret laboratory (Project Y), where the first atomic bombs were designed and built.",
+   "pin_type": "historical_event",
+   "layer": "sim-nuclear-history",
+   "origin": "sims/nuclear.json",
+   "refs_ref": [
+    {
+     "uri": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm"
+    },
+    {
+     "uri": "https://atomicbombmuseum.org/2_firstbombs.shtml"
+    },
+    {
+     "uri": "https://www.armscontrol.org/factsheets/nuclear-weapons-who-has-what-glance"
+    }
+   ]
+  },
+  {
+   "id": "nuclear-trinity",
+   "name": "Trinity test site",
+   "date_label": "July 16, 1945",
+   "place": "Jornada del Muerto desert, New Mexico, US",
+   "wkt": "POINT (-106.4754 33.6773)",
+   "summary": "The first nuclear explosion in history: a test of the plutonium-239 implosion design, at 5:29 a.m. on July 16, 1945.",
+   "pin_type": "historical_event",
+   "layer": "sim-nuclear-history",
+   "origin": "sims/nuclear.json",
+   "refs_ref": [
+    {
+     "uri": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm"
+    }
+   ]
+  },
+  {
+   "id": "nuclear-hiroshima",
+   "name": "Hiroshima",
+   "date_label": "August 6, 1945",
+   "place": "Hiroshima, Japan",
+   "wkt": "POINT (132.4536 34.3955)",
+   "summary": "At about 8:15 a.m., the B-29 bomber Enola Gay dropped Little Boy, a uranium-235 gun-type bomb, on Hiroshima. It was the first use of a nuclear weapon in war.",
+   "pin_type": "historical_event",
+   "layer": "sim-nuclear-history",
+   "origin": "sims/nuclear.json",
+   "refs_ref": [
+    {
+     "uri": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/hiroshima.htm"
+    },
+    {
+     "uri": "https://www.rerf.or.jp/en/faq/"
+    },
+    {
+     "uri": "https://hpmmuseum.jp/?lang=eng"
+    },
+    {
+     "uri": "https://atomicbombmuseum.org/2_firstbombs.shtml"
+    }
+   ]
+  },
+  {
+   "id": "nuclear-nagasaki",
+   "name": "Nagasaki",
+   "date_label": "August 9, 1945",
+   "place": "Nagasaki, Japan",
+   "wkt": "POINT (129.8633 32.7737)",
+   "summary": "At 11:02 a.m., the B-29 bomber Bockscar dropped Fat Man, a plutonium-239 implosion bomb, on Nagasaki. Japan announced its surrender on August 15.",
+   "pin_type": "historical_event",
+   "layer": "sim-nuclear-history",
+   "origin": "sims/nuclear.json",
+   "refs_ref": [
+    {
+     "uri": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/nagasaki.htm"
+    },
+    {
+     "uri": "https://www.rerf.or.jp/en/faq/"
+    },
+    {
+     "uri": "https://atomicbombmuseum.org/2_firstbombs.shtml"
+    }
+   ]
+  }
+ ]
+}

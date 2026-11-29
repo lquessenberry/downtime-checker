@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.gs_provider
+  module:
+  - jsonapi_extras
+id: node--gs_provider
+disabled: false
+path: provider
+resourceType: provider
+resourceFields: {}

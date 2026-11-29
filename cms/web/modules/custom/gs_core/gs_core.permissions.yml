@@ -1,0 +1,4 @@
+administer gs analytics:
+  title: 'Administer Global Status analytics'
+  description: 'View and purge first-party analytics events. Events never hold raw IP addresses.'
+  restrict access: true

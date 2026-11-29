@@ -1,0 +1,814 @@
+{
+ "items": [
+  {
+   "id": "plague-bubonic",
+   "name": "Bubonic plague",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Bacterial · spread by fleas and rodents",
+   "file": "sims/items/plague-bubonic.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "ebola",
+   "name": "Ebola virus disease",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Viral · spread through body fluids",
+   "file": "sims/items/ebola.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "covid-19",
+   "name": "COVID-19",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Viral respiratory disease, highly contagious person to person",
+   "file": "sims/items/covid-19.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "influenza-1918",
+   "name": "1918 influenza pandemic (H1N1)",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Viral respiratory pandemic disease, highly contagious person to person",
+   "file": "sims/items/influenza-1918.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "measles",
+   "name": "Measles",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Highly contagious viral disease",
+   "file": "sims/items/measles.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "cholera",
+   "name": "Cholera",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Waterborne bacterial disease",
+   "file": "sims/items/cholera.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "marburg",
+   "name": "Marburg virus disease",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Viral hemorrhagic fever, spreads person to person by body fluids",
+   "file": "sims/items/marburg.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nipah",
+   "name": "Nipah virus infection",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Zoonotic paramyxovirus causing encephalitis and respiratory disease; limited person-to-person spread",
+   "file": "sims/items/nipah.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "hiv",
+   "name": "HIV",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Blood-borne and sexually transmitted viral infection",
+   "file": "sims/items/hiv.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "rabies",
+   "name": "Rabies",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Viral encephalitis transmitted by animal bites, nearly always fatal once symptoms appear",
+   "file": "sims/items/rabies.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "sars",
+   "name": "Severe acute respiratory syndrome (SARS)",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Viral respiratory disease, spreads person to person by respiratory droplets",
+   "file": "sims/items/sars.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "seasonal-influenza",
+   "name": "Seasonal influenza",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Seasonal respiratory viral disease",
+   "file": "sims/items/seasonal-influenza.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "mpox",
+   "name": "Mpox",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Zoonotic viral disease that spreads person to person by close contact",
+   "file": "sims/items/mpox.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "dengue",
+   "name": "Dengue",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Mosquito-borne viral disease",
+   "file": "sims/items/dengue.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "west-nile",
+   "name": "West Nile virus",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Mosquito-borne flavivirus",
+   "file": "sims/items/west-nile.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "zika",
+   "name": "Zika virus",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Mosquito-borne viral disease with sexual transmission possible",
+   "file": "sims/items/zika.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "chikungunya",
+   "name": "Chikungunya",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Mosquito-borne viral disease causing fever and severe joint pain",
+   "file": "sims/items/chikungunya.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "rift-valley-fever",
+   "name": "Rift Valley fever",
+   "mode": "disease",
+   "group": "disease",
+   "class": "Mosquito-borne and animal-contact viral zoonosis",
+   "file": "sims/items/rift-valley-fever.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "vx",
+   "name": "VX",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Chemical · nerve agent",
+   "file": "sims/items/vx.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "sarin",
+   "name": "Sarin (GB)",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Chemical · nerve agent",
+   "file": "sims/items/sarin.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "sulfur-mustard",
+   "name": "Sulfur mustard",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Blister agent (vesicant), not contagious",
+   "file": "sims/items/sulfur-mustard.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "chlorine",
+   "name": "Chlorine",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Choking (pulmonary) agent, not contagious",
+   "file": "sims/items/chlorine.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "phosgene",
+   "name": "Phosgene",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Choking (pulmonary) agent, not contagious",
+   "file": "sims/items/phosgene.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "hydrogen-cyanide",
+   "name": "Hydrogen cyanide",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Blood agent (systemic asphyxiant), not contagious",
+   "file": "sims/items/hydrogen-cyanide.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "soman",
+   "name": "Soman",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "G-series nerve agent",
+   "file": "sims/items/soman.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "tabun",
+   "name": "Tabun",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Volatile nerve agent, not contagious",
+   "file": "sims/items/tabun.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "novichok",
+   "name": "Novichok class",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Persistent nerve agent class, not contagious",
+   "file": "sims/items/novichok.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "lewisite",
+   "name": "Lewisite",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Vesicant (blister agent), not contagious",
+   "file": "sims/items/lewisite.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nitrogen-mustard",
+   "name": "Nitrogen mustard",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Blister agent",
+   "file": "sims/items/nitrogen-mustard.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "phosgene-oxime",
+   "name": "Phosgene oxime",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Urticant or nettle agent",
+   "file": "sims/items/phosgene-oxime.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "diphosgene",
+   "name": "Diphosgene",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Choking (pulmonary) agent, not contagious",
+   "file": "sims/items/diphosgene.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "cyclosarin",
+   "name": "Cyclosarin (GF)",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "G-series nerve agent, not contagious",
+   "file": "sims/items/cyclosarin.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "chloropicrin",
+   "name": "Chloropicrin",
+   "mode": "chembio",
+   "group": "chemical",
+   "class": "Choking and irritant agent, not contagious",
+   "file": "sims/items/chloropicrin.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "anthrax-inhalational",
+   "name": "Anthrax (inhalational)",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Biological · bacterium, not contagious",
+   "file": "sims/items/anthrax-inhalational.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "smallpox",
+   "name": "Smallpox",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Biological · virus, eradicated in nature",
+   "file": "sims/items/smallpox.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "ricin",
+   "name": "Ricin",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Plant-derived toxin, not contagious",
+   "file": "sims/items/ricin.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "botulinum-toxin",
+   "name": "Botulinum toxin",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Bacterial toxin, not contagious person to person",
+   "file": "sims/items/botulinum-toxin.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "tularemia",
+   "name": "Tularemia",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Category A bioterrorism agent, zoonotic, not contagious person to person",
+   "file": "sims/items/tularemia.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "brucellosis",
+   "name": "Brucellosis",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Zoonotic bacterial disease, Category B bioterrorism agent, not normally person to person",
+   "file": "sims/items/brucellosis.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "q-fever",
+   "name": "Q fever",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Zoonotic bacterial disease",
+   "file": "sims/items/q-fever.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "glanders",
+   "name": "Glanders",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Zoonotic bacterial disease of equids",
+   "file": "sims/items/glanders.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "pneumonic-plague",
+   "name": "Pneumonic plague",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Bacterial pneumonia form of plague, spreads by respiratory droplets",
+   "file": "sims/items/pneumonic-plague.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "eastern-equine-encephalitis",
+   "name": "Eastern equine encephalitis",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Rare mosquito-borne viral encephalitis with high fatality in severe cases",
+   "file": "sims/items/eastern-equine-encephalitis.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "lassa-fever",
+   "name": "Lassa fever",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Viral hemorrhagic fever endemic in West Africa; rodent-borne with limited person-to-person spread",
+   "file": "sims/items/lassa-fever.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "crimean-congo",
+   "name": "Crimean-Congo hemorrhagic fever",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Tick-borne viral hemorrhagic fever that can spread person to person by body fluids",
+   "file": "sims/items/crimean-congo.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "yellow-fever",
+   "name": "Yellow fever",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Mosquito-borne viral hemorrhagic disease",
+   "file": "sims/items/yellow-fever.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "hantavirus-pulmonary-syndrome",
+   "name": "Hantavirus pulmonary syndrome",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Rodent-borne viral disease causing severe pulmonary illness; rare person-to-person spread (Andes virus only)",
+   "file": "sims/items/hantavirus-pulmonary-syndrome.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "mers",
+   "name": "Middle East respiratory syndrome (MERS)",
+   "mode": "chembio",
+   "group": "biological",
+   "class": "Viral respiratory disease with limited person-to-person spread, mainly in healthcare settings",
+   "file": "sims/items/mers.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-davy-crockett",
+   "name": "Davy Crockett",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Recoilless projectile",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-crude-terrorist",
+   "name": "Crude nuclear terrorist weapon",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-b61-mod3",
+   "name": "B61 Mod 3",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Gravity bomb",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-nk-2006",
+   "name": "North Korean weapon tested in 2006",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-nk-2009",
+   "name": "North Korean weapon tested in 2009",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-nk-2013",
+   "name": "North Korean weapon tested in 2013",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-improvised-heu",
+   "name": "Improvised device — nuclear terrorism",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-little-boy",
+   "name": "Little Boy",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Gravity bomb",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-gadget",
+   "name": "Gadget",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Test device",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-fat-man",
+   "name": "Fat Man",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Gravity bomb",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-pakistan",
+   "name": "Largest Pakistani weapon tested",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-india",
+   "name": "Largest Indian weapon tested",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-w76",
+   "name": "W76",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "SLBM warhead",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-nk-2017",
+   "name": "North Korean weapon tested in 2017",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-w80",
+   "name": "W80",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Cruise-missile warhead",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-w87",
+   "name": "W87",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "ICBM warhead",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-tn8081",
+   "name": "TN 80/81",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-b61-mod7",
+   "name": "B61 Mod 7",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Gravity bomb",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-w78",
+   "name": "W-78",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-w88",
+   "name": "W-88",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-ivy-king",
+   "name": "Ivy King",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Gravity bomb",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-topol",
+   "name": "Topol (SS-25)",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-w59",
+   "name": "W59",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "ICBM warhead",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-b83",
+   "name": "B-83",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-r12",
+   "name": "R-12 (SS-4)",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-df4",
+   "name": "Dong Feng-4",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-w39",
+   "name": "W39",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Warhead",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-df5",
+   "name": "Dong Feng-5",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-w53",
+   "name": "W53",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "ICBM warhead",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-ivy-mike",
+   "name": "Ivy Mike",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Thermonuclear test",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-castle-bravo",
+   "name": "Castle Bravo",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Thermonuclear test",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-tsar-tested",
+   "name": "Tsar Bomba",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Thermonuclear test",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  },
+  {
+   "id": "nuke-tsar-designed",
+   "name": "Tsar Bomba (designed)",
+   "mode": "nuclear",
+   "group": "nuclear",
+   "class": "Designed device",
+   "file": "sims/nuke-weapons.json",
+   "min_tier": "free",
+   "trial_runs": 1
+  }
+ ]
+}

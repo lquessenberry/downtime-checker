@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_is_designator
+  - node.type.gs_provider
+id: node.gs_provider.field_is_designator
+field_name: field_is_designator
+entity_type: node
+bundle: gs_provider
+label: Is a designator
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

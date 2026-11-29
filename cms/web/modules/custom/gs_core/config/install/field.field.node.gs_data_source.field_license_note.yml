@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_license_note
+  - node.type.gs_data_source
+id: node.gs_data_source.field_license_note
+field_name: field_license_note
+entity_type: node
+bundle: gs_data_source
+label: License / terms note
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -1,0 +1,50 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_layer_kind
+field_name: field_layer_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: builtin
+    label: Built-in layer module
+  - value: pack
+    label: Curated pin pack
+  - value: wmts
+    label: WMTS imagery
+  - value: wms
+    label: WMS imagery
+  - value: arcgis
+    label: ArcGIS features
+  - value: arcgis-image
+    label: ArcGIS image
+  - value: points
+    label: Live points
+  - value: lines
+    label: Lines
+  - value: shapes
+    label: Shapes
+  - value: community
+    label: Community feed
+  - value: livecams
+    label: Live cams
+  - value: sdr-local
+    label: Local SDR
+  - value: simulator
+    label: Simulator
+  - value: pins
+    label: History pins
+  - value: news
+    label: Live news
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

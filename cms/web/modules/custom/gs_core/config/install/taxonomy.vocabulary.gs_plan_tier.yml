@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Plan tier
+vid: gs_plan_tier
+description: Freemium tiers. Everyone sees every layer; tiers decide what can be turned on.
+weight: 0
+new_revision: false

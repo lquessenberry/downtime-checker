@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - media.type.gs_video
+  module:
+  - jsonapi_extras
+id: media--gs_video
+disabled: false
+path: media/video
+resourceType: video
+resourceFields: {}

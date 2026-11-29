@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_place
+  - node.type.gs_pin
+id: node.gs_pin.field_place
+field_name: field_place
+entity_type: node
+bundle: gs_pin
+label: Place label
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

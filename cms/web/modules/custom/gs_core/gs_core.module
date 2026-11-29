@@ -1,0 +1,70 @@
+<?php
+
+/**
+ * @file
+ * Global Status core hooks.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityTypeInterface;
+
+/**
+ * Bundles whose field_machine_name must be unique (the app's stable key).
+ */
+const GS_CORE_KEYED_BUNDLES = [
+  'node' => ['gs_provider', 'gs_data_source', 'gs_layer', 'gs_simulator', 'gs_pin'],
+  'taxonomy_term' => ['gs_layer_group', 'gs_language', 'gs_region', 'gs_license', 'gs_plan_tier'],
+];
+
+/**
+ * Implements hook_entity_bundle_field_info_alter().
+ *
+ * The app, the poller and JSON:API consumers address everything by machine
+ * name (e.g. layer key "quakes"), never by node id, so the key must be unique.
+ */
+function gs_core_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
+  $bundles = GS_CORE_KEYED_BUNDLES[$entity_type->id()] ?? [];
+  if (in_array($bundle, $bundles, TRUE) && isset($fields['field_machine_name'])) {
+    $fields['field_machine_name']->addConstraint('UniqueField', []);
+  }
+}
+
+/**
+ * Implements hook_migration_plugins_alter().
+ *
+ * Seed migrations name their JSON files relative to the module; make the
+ * paths absolute so `drush migrate:import` works from any directory.
+ */
+function gs_core_migration_plugins_alter(array &$migrations): void {
+  $base = dirname(__FILE__) . '/seed/';
+  foreach ($migrations as &$migration) {
+    if (($migration['migration_group'] ?? '') !== 'gs_seed') {
+      continue;
+    }
+    foreach ($migration['source']['urls'] ?? [] as $i => $url) {
+      if (!str_starts_with($url, '/') && !str_contains($url, '://')) {
+        $migration['source']['urls'][$i] = $base . basename($url);
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_cron().
+ *
+ * Purges analytics events older than the retention window.
+ */
+function gs_core_cron(): void {
+  $days = (int) (\Drupal::config('gs_core.settings')->get('analytics_retention_days') ?: 400);
+  $cutoff = \Drupal::time()->getRequestTime() - ($days * 86400);
+  $storage = \Drupal::entityTypeManager()->getStorage('gs_analytics_event');
+  $ids = $storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('created', $cutoff, '<')
+    ->range(0, 500)
+    ->execute();
+  if ($ids) {
+    $storage->delete($storage->loadMultiple($ids));
+  }
+}

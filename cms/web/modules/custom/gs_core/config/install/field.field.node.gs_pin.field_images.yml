@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_images
+  - node.type.gs_pin
+  - media.type.gs_image
+id: node.gs_pin.field_images
+field_name: field_images
+entity_type: node
+bundle: gs_pin
+label: Images
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:media
+  handler_settings:
+    target_bundles:
+      gs_image: gs_image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

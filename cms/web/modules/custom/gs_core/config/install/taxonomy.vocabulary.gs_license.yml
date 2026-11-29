@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: License
+vid: gs_license
+description: Licenses and terms of use.
+weight: 0
+new_revision: false

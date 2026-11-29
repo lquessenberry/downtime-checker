@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - taxonomy.vocabulary.gs_language
+  module:
+  - jsonapi_extras
+id: taxonomy_term--gs_language
+disabled: false
+path: terms/language
+resourceType: language
+resourceFields: {}

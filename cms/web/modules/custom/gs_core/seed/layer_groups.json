@@ -1,0 +1,130 @@
+{
+ "items": [
+  {
+   "id": "simulators",
+   "label": "SIMULATORS",
+   "weight": 0,
+   "parent": ""
+  },
+  {
+   "id": "sdr",
+   "label": "SDR & MESH",
+   "weight": 1,
+   "parent": ""
+  },
+  {
+   "id": "community",
+   "label": "COMMUNITY FEED",
+   "weight": 2,
+   "parent": ""
+  },
+  {
+   "id": "transportation",
+   "label": "TRANSPORTATION",
+   "weight": 3,
+   "parent": ""
+  },
+  {
+   "id": "livecams",
+   "label": "LIVE CAMS",
+   "weight": 4,
+   "parent": ""
+  },
+  {
+   "id": "space",
+   "label": "SPACE",
+   "weight": 5,
+   "parent": ""
+  },
+  {
+   "id": "weather",
+   "label": "WEATHER",
+   "weight": 6,
+   "parent": ""
+  },
+  {
+   "id": "natural-disasters",
+   "label": "NATURAL DISASTERS",
+   "weight": 7,
+   "parent": ""
+  },
+  {
+   "id": "floods-water",
+   "label": "FLOODS & WATER",
+   "weight": 8,
+   "parent": ""
+  },
+  {
+   "id": "power-comms",
+   "label": "POWER & COMMUNICATIONS",
+   "weight": 9,
+   "parent": ""
+  },
+  {
+   "id": "emergency",
+   "label": "EMERGENCY SERVICES",
+   "weight": 10,
+   "parent": ""
+  },
+  {
+   "id": "conflict-military",
+   "label": "CONFLICT & MILITARY",
+   "weight": 11,
+   "parent": ""
+  },
+  {
+   "id": "health",
+   "label": "HEALTH & HUMANITARIAN",
+   "weight": 12,
+   "parent": ""
+  },
+  {
+   "id": "firearms",
+   "label": "FIREARMS",
+   "weight": 13,
+   "parent": ""
+  },
+  {
+   "id": "militias",
+   "label": "MILITIAS",
+   "weight": 14,
+   "parent": ""
+  },
+  {
+   "id": "paranormal",
+   "label": "PARANORMAL",
+   "weight": 15,
+   "parent": ""
+  },
+  {
+   "id": "history-archaeology",
+   "label": "HISTORY & ARCHAEOLOGY",
+   "weight": 16,
+   "parent": ""
+  },
+  {
+   "id": "environment-energy",
+   "label": "ENVIRONMENT & ENERGY",
+   "weight": 17,
+   "parent": ""
+  },
+  {
+   "id": "earth-oceans",
+   "label": "EARTH & OCEANS",
+   "weight": 18,
+   "parent": ""
+  },
+  {
+   "id": "government-infrastructure",
+   "label": "GOVERNMENT & INFRASTRUCTURE",
+   "weight": 19,
+   "parent": ""
+  },
+  {
+   "id": "live-world-news",
+   "label": "LIVE WORLD NEWS",
+   "weight": 20,
+   "parent": ""
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+## Description: Fresh install of the Global Status CMS with gs_core and the seed migrations.
+## Usage: gs-seed
+## Example: ddev gs-seed
+set -euo pipefail
+drush site:install minimal --site-name="Global Status CMS" -y
+drush en gs_core -y
+drush migrate:import --group=gs_seed --execute-dependencies
+drush role:perm:add anonymous 'access content'
+drush uli

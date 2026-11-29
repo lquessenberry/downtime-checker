@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {}
+name: Data source
+type: gs_data_source
+description: One upstream feed or file. Edit sources individually; the poller reads this config.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

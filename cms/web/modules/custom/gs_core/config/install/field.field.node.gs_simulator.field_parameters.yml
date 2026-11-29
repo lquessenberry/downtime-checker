@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_parameters
+  - node.type.gs_simulator
+id: node.gs_simulator.field_parameters
+field_name: field_parameters
+entity_type: node
+bundle: gs_simulator
+label: Model parameters (JSON)
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

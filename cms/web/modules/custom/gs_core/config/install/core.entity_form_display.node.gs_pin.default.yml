@@ -1,0 +1,160 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_pin.field_date_label
+  - field.field.node.gs_pin.field_geo
+  - field.field.node.gs_pin.field_images
+  - field.field.node.gs_pin.field_layers
+  - field.field.node.gs_pin.field_machine_name
+  - field.field.node.gs_pin.field_origin
+  - field.field.node.gs_pin.field_pin_type
+  - field.field.node.gs_pin.field_place
+  - field.field.node.gs_pin.field_provider
+  - field.field.node.gs_pin.field_references
+  - field.field.node.gs_pin.field_regions
+  - field.field.node.gs_pin.field_simulators
+  - field.field.node.gs_pin.field_summary
+  - field.field.node.gs_pin.field_tags
+  - field.field.node.gs_pin.field_year_end
+  - field.field.node.gs_pin.field_year_start
+  - node.type.gs_pin
+  module:
+  - geofield
+  - link
+  - options
+  - text
+id: node.gs_pin.default
+targetEntityType: node
+bundle: gs_pin
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_pin_type:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_geo:
+    type: geofield_latlon
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_place:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_date_label:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_year_start:
+    type: number
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_year_end:
+    type: number
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_summary:
+    type: text_textarea
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_layers:
+    type: entity_reference_autocomplete
+    weight: 8
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_simulators:
+    type: entity_reference_autocomplete
+    weight: 9
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_regions:
+    type: entity_reference_autocomplete
+    weight: 10
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_provider:
+    type: entity_reference_autocomplete
+    weight: 11
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_references:
+    type: link_default
+    weight: 12
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_images:
+    type: entity_reference_autocomplete
+    weight: 13
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_tags:
+    type: entity_reference_autocomplete
+    weight: 14
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_origin:
+    type: string_textfield
+    weight: 15
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_sources
+  - node.type.gs_simulator
+  - node.type.gs_data_source
+id: node.gs_simulator.field_sources
+field_name: field_sources
+entity_type: node
+bundle: gs_simulator
+label: Sources
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_data_source: gs_data_source
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

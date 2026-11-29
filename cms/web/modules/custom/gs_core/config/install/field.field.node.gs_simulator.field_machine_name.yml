@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_machine_name
+  - node.type.gs_simulator
+id: node.gs_simulator.field_machine_name
+field_name: field_machine_name
+entity_type: node
+bundle: gs_simulator
+label: Machine name
+description: ''
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

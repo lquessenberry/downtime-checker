@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_pin_type
+  - node.type.gs_pin
+  module:
+  - options
+id: node.gs_pin.field_pin_type
+field_name: field_pin_type
+entity_type: node
+bundle: gs_pin
+label: Pin type
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

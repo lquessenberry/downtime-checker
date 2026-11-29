@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.gs_data_source
+  module:
+  - jsonapi_extras
+id: node--gs_data_source
+disabled: false
+path: data-source
+resourceType: data-source
+resourceFields: {}

@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_rtl
+  - taxonomy.vocabulary.gs_language
+id: taxonomy_term.gs_language.field_rtl
+field_name: field_rtl
+entity_type: taxonomy_term
+bundle: gs_language
+label: Right-to-left
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

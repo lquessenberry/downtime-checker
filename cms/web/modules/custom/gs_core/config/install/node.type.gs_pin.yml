@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {}
+name: Pin / historical event
+type: gs_pin
+description: 'A curated point: a historical event, place or organization. Live feed points never become nodes.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

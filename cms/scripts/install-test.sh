@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Throwaway install test: fresh SQLite site, enable gs_core, run the seed migrations,
+# then hit JSON:API. Nothing here touches globalstatus/** or any deployed service.
+# Usage (from cms/):  composer install && scripts/install-test.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+DRUSH=vendor/bin/drush
+chmod -R u+w web/sites/default 2>/dev/null || true
+rm -f web/sites/default/settings.php private/gs-test.sqlite
+rm -rf web/sites/default/files
+mkdir -p private
+$DRUSH site:install minimal --db-url="sqlite://localhost/$PWD/private/gs-test.sqlite" \
+  --site-name="Global Status CMS (test)" --account-pass="$(openssl rand -hex 16)" -y >/dev/null 2>&1
+echo "site:install ok"
+$DRUSH en gs_core -y >/dev/null 2>&1
+echo "gs_core enabled"
+$DRUSH migrate:import --group=gs_seed --execute-dependencies 2>&1 | grep -v -i password | tail -20
+$DRUSH migrate:status --group=gs_seed --fields=id,total,imported,unprocessed
+# Anonymous read access for the public, read-only API.
+$DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
+$DRUSH php:eval '
+  $k = \Drupal::service("http_kernel");
+  foreach (["/jsonapi", "/jsonapi/layer?filter[field_machine_name]=quakes&include=field_sources,field_layer_group", "/jsonapi/user/user"] as $p) {
+    $r = $k->handle(\Symfony\Component\HttpFoundation\Request::create($p, "GET"));
+    $b = json_decode((string) $r->getContent(), TRUE);
+    printf("%s -> %d %s\n", $p, $r->getStatusCode(), isset($b["data"]) ? "data=" . (is_array($b["data"]) ? count($b["data"]) : 1) . " included=" . count($b["included"] ?? []) : "");
+  }'

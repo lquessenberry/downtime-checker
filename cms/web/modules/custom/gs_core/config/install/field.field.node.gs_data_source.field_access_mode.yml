@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_access_mode
+  - node.type.gs_data_source
+  module:
+  - options
+id: node.gs_data_source.field_access_mode
+field_name: field_access_mode
+entity_type: node
+bundle: gs_data_source
+label: Access mode
+description: ''
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

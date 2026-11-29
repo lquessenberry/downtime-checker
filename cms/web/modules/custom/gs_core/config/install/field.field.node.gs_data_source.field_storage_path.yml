@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_storage_path
+  - node.type.gs_data_source
+id: node.gs_data_source.field_storage_path
+field_name: field_storage_path
+entity_type: node
+bundle: gs_data_source
+label: Snapshot path
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

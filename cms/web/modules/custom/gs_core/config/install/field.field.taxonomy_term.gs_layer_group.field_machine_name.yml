@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_machine_name
+  - taxonomy.vocabulary.gs_layer_group
+id: taxonomy_term.gs_layer_group.field_machine_name
+field_name: field_machine_name
+entity_type: taxonomy_term
+bundle: gs_layer_group
+label: Machine name
+description: ''
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_subgroup
+  - node.type.gs_layer
+id: node.gs_layer.field_subgroup
+field_name: field_subgroup
+entity_type: node
+bundle: gs_layer
+label: Sub-group label
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

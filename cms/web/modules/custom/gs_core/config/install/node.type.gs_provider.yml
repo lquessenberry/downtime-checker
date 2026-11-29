@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {}
+name: Provider / designator
+type: gs_provider
+description: Who publishes a feed or names a designation. Every designation pin credits one.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

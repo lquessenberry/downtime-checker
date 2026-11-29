@@ -1,0 +1,70 @@
+# Global Status CMS (decoupled Drupal 11)
+
+The back office for globalstatus.app: one place to edit **data sources, layers, layer groups,
+simulators, pins and providers** individually, and tie them together for search, "top 10 near you",
+freemium gating and, later, data partners.
+
+The app and the poller keep serving live data from snapshots. Drupal holds config and metadata and is
+**never on the hot path** (see `docs/DATA-MODEL.md` §5).
+
+- `docs/DATA-AUDIT.md`: what the app stores, fetches and plots today, and the normalization problems.
+- `docs/DATA-MODEL.md`: the proposed entities, fields, ERD, modules and phased migration.
+- `web/modules/custom/gs_core/`: the model as installable config, the analytics entity and seed migrations.
+- `scripts/build_seed.py`: reads the app's existing catalogs (read-only) and writes `gs_core/seed/*.json`.
+- `scripts/build_config.py`, `scripts/build_migrations.py`: generate the gs_core YAML from one spec.
+- `scripts/install-test.sh`: throwaway SQLite install, seed import and JSON:API smoke test.
+
+This directory sits outside `globalstatus/**` on purpose, so merging it never triggers the GoDaddy FTP deploy.
+
+## Quick start (DDEV)
+
+```bash
+cd cms
+ddev start
+ddev composer install
+ddev gs-seed          # fresh install + gs_core + seed migrations, prints a one-time login link
+```
+
+## Quick start (plain PHP 8.3+, SQLite)
+
+Needs the `pdo_sqlite`, `gd`, `xml`, `mbstring`, `curl` and `zip` extensions, plus Composer.
+
+```bash
+cd cms
+composer install
+scripts/install-test.sh
+```
+
+## Regenerating
+
+```bash
+python3 cms/scripts/build_seed.py        # after the app's catalogs change
+python3 cms/scripts/build_config.py      # after editing the field spec
+python3 cms/scripts/build_migrations.py  # after editing the migration spec
+```
+
+Generated YAML and seed JSON are committed so reviewers can read them. Don't hand-edit them.
+
+## JSON:API
+
+Read-only. Only Global Status bundles are exposed (JSON:API Extras `default_disabled: true`):
+
+| Path | Bundle |
+| --- | --- |
+| `/jsonapi/layer` | gs_layer |
+| `/jsonapi/data-source` | gs_data_source |
+| `/jsonapi/provider` | gs_provider |
+| `/jsonapi/simulator` | gs_simulator |
+| `/jsonapi/pin` | gs_pin |
+| `/jsonapi/terms/layer-group`, `/terms/language`, `/terms/region`, `/terms/license`, `/terms/plan-tier`, `/terms/topic` | taxonomies |
+| `/jsonapi/media/icon`, `/media/video`, `/media/image` | media |
+
+Example: `/jsonapi/layer?filter[field_machine_name]=quakes&include=field_sources,field_layer_group`.
+
+## Rules
+
+- No secrets in this directory. `field_secret_ref` stores the *name* of an env var or key file, never a value.
+- `web/sites/`, `vendor/`, contrib and core are ignored; `composer.lock` is committed.
+- Will's simulator content stays in `globalstatus/sims/`; the CMS stores only the catalog row and a
+  pointer (`field_data_file`).
+- FOSS only: Drupal core and every contrib module here are GPL-2.0-or-later.

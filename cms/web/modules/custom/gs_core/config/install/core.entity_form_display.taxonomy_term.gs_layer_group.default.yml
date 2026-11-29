@@ -1,0 +1,44 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.taxonomy_term.gs_layer_group.field_icon_key
+  - field.field.taxonomy_term.gs_layer_group.field_machine_name
+  - field.field.taxonomy_term.gs_layer_group.field_min_tier
+  - taxonomy.vocabulary.gs_layer_group
+id: taxonomy_term.gs_layer_group.default
+targetEntityType: taxonomy_term
+bundle: gs_layer_group
+mode: default
+content:
+  name:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_icon_key:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_min_tier:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+hidden: {}

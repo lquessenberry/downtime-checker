@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_hazard_mode
+  - node.type.gs_simulator
+  module:
+  - options
+id: node.gs_simulator.field_hazard_mode
+field_name: field_hazard_mode
+entity_type: node
+bundle: gs_simulator
+label: Mode
+description: ''
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

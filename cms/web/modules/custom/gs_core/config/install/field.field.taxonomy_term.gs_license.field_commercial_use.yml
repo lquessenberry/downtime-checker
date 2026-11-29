@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_commercial_use
+  - taxonomy.vocabulary.gs_license
+id: taxonomy_term.gs_license.field_commercial_use
+field_name: field_commercial_use
+entity_type: taxonomy_term
+bundle: gs_license
+label: Commercial use allowed
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

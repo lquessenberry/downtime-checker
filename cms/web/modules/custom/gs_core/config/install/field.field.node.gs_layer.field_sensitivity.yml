@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_sensitivity
+  - node.type.gs_layer
+  module:
+  - options
+id: node.gs_layer.field_sensitivity
+field_name: field_sensitivity
+entity_type: node
+bundle: gs_layer
+label: Sensitivity
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

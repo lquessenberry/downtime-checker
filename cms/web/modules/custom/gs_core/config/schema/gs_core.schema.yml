@@ -1,0 +1,7 @@
+gs_core.settings:
+  type: config_object
+  label: 'Global Status core settings'
+  mapping:
+    analytics_retention_days:
+      type: integer
+      label: 'Days to keep analytics events'

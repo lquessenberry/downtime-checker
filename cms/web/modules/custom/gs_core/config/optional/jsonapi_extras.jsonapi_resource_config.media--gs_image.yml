@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - media.type.gs_image
+  module:
+  - jsonapi_extras
+id: media--gs_image
+disabled: false
+path: media/image
+resourceType: image
+resourceFields: {}

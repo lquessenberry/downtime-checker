@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_health_last_ok
+  - node.type.gs_data_source
+  module:
+  - datetime
+id: node.gs_data_source.field_health_last_ok
+field_name: field_health_last_ok
+entity_type: node
+bundle: gs_data_source
+label: Last good poll
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

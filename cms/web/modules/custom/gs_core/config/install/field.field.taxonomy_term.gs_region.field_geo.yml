@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_geo
+  - taxonomy.vocabulary.gs_region
+  module:
+  - geofield
+id: taxonomy_term.gs_region.field_geo
+field_name: field_geo
+entity_type: taxonomy_term
+bundle: gs_region
+label: Centroid
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  backend: geofield_backend_default
+field_type: geofield

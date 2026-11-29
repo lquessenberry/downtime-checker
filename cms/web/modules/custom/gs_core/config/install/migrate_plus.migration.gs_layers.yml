@@ -1,0 +1,137 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_core
+id: gs_layers
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+- gs_seed
+migration_group: gs_seed
+label: Layers
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - seed/layers.json
+  item_selector: items
+  fields:
+  - name: key
+    label: key
+    selector: key
+  - name: name
+    label: name
+    selector: name
+  - name: group
+    label: group
+    selector: group
+  - name: sub
+    label: sub
+    selector: sub
+  - name: kind
+    label: kind
+    selector: kind
+  - name: color
+    label: color
+    selector: color
+  - name: desc
+    label: desc
+    selector: desc
+  - name: credit
+    label: credit
+    selector: credit
+  - name: url
+    label: url
+    selector: url
+  - name: refresh
+    label: refresh
+    selector: refresh
+  - name: origin
+    label: origin
+    selector: origin
+  - name: language
+    label: language
+    selector: language
+  - name: sources_ref
+    label: sources_ref
+    selector: sources_ref
+  - name: sensitivity
+    label: sensitivity
+    selector: sensitivity
+  - name: opt_in
+    label: opt_in
+    selector: opt_in
+  - name: min_tier
+    label: min_tier
+    selector: min_tier
+  ids:
+    key:
+      type: string
+process:
+  type:
+    plugin: default_value
+    default_value: gs_layer
+  uid:
+    plugin: default_value
+    default_value: 1
+  status:
+    plugin: default_value
+    default_value: 1
+  title: name
+  field_machine_name: key
+  field_subgroup: sub
+  field_layer_kind: kind
+  field_color: color
+  field_credit: credit
+  field_refresh_seconds: refresh
+  field_origin: origin
+  field_sensitivity: sensitivity
+  field_opt_in: opt_in
+  field_layer_group:
+  - plugin: skip_on_empty
+    method: process
+    source: group
+  - plugin: migration_lookup
+    migration: gs_layer_groups
+    no_stub: true
+  field_language:
+  - plugin: skip_on_empty
+    method: process
+    source: language
+  - plugin: migration_lookup
+    migration: gs_languages
+    no_stub: true
+  field_min_tier:
+  - plugin: skip_on_empty
+    method: process
+    source: min_tier
+  - plugin: migration_lookup
+    migration: gs_plan_tiers
+    no_stub: true
+  field_sources:
+    plugin: sub_process
+    source: sources_ref
+    process:
+      target_id:
+        plugin: migration_lookup
+        migration: gs_sources
+        source: id
+        no_stub: true
+  field_status:
+    plugin: default_value
+    default_value: active
+  field_description/value: desc
+destination:
+  plugin: entity:node
+  default_bundle: gs_layer
+migration_dependencies:
+  required:
+  - gs_layer_groups
+  - gs_languages
+  - gs_plan_tiers
+  - gs_sources
+  optional: []

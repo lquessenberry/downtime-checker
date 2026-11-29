@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Topic
+vid: gs_topic
+description: Free topics that tie layers, pins and simulators together for search.
+weight: 0
+new_revision: false

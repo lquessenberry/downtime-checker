@@ -1,0 +1,104 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_core
+id: gs_pins
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+- gs_seed
+migration_group: gs_seed
+label: Pins and historical events
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - seed/pins.json
+  item_selector: items
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: name
+    label: name
+    selector: name
+  - name: place
+    label: place
+    selector: place
+  - name: date_label
+    label: date_label
+    selector: date_label
+  - name: summary
+    label: summary
+    selector: summary
+  - name: wkt
+    label: wkt
+    selector: wkt
+  - name: pin_type
+    label: pin_type
+    selector: pin_type
+  - name: layer
+    label: layer
+    selector: layer
+  - name: origin
+    label: origin
+    selector: origin
+  - name: refs_ref
+    label: refs_ref
+    selector: refs_ref
+  ids:
+    id:
+      type: string
+process:
+  type:
+    plugin: default_value
+    default_value: gs_pin
+  uid:
+    plugin: default_value
+    default_value: 1
+  status:
+    plugin: default_value
+    default_value: 1
+  title:
+  - plugin: substr
+    source: name
+    start: 0
+    length: 255
+  field_machine_name: id
+  field_place:
+  - plugin: substr
+    source: place
+    start: 0
+    length: 255
+  field_date_label:
+  - plugin: substr
+    source: date_label
+    start: 0
+    length: 255
+  field_pin_type: pin_type
+  field_origin: origin
+  field_layers:
+  - plugin: skip_on_empty
+    method: process
+    source: layer
+  - plugin: migration_lookup
+    migration: gs_layers
+    no_stub: true
+  field_references:
+    plugin: sub_process
+    source: refs_ref
+    process:
+      uri: uri
+  field_geo/value: wkt
+  field_summary/value: summary
+destination:
+  plugin: entity:node
+  default_bundle: gs_pin
+migration_dependencies:
+  required:
+  - gs_layers
+  optional: []
