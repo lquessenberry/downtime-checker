@@ -29,6 +29,7 @@
       var wide = !narrow && w >= 1600;
       var v = "20261128tw1";
       var v0 = "20261128tw4";
+      var vEnd = "20261128tw5";
       function preload(href, as) {
         var l = document.createElement("link");
         l.rel = "preload";
@@ -49,10 +50,10 @@
             ? "/media/globalstatus-loading-v4-frame0-1440.jpg?v=" + v0
             : "/media/globalstatus-loading-v4-frame0-1080.jpg?v=" + v0), "image");
         preload((narrow && h > w)
-          ? "/media/globalstatus-end-v4-9x16.jpg?v=" + v
-          : (!narrow
-            ? "/media/globalstatus-end-v4-16x9-1440.jpg?v=" + v
-            : "/media/globalstatus-end-v4-16x9.jpg?v=" + v), "image");
+          ? "/media/globalstatus-end-v4-loop-mobile-720-poster.jpg?v=" + vEnd
+          : (wide
+            ? "/media/globalstatus-end-v4-loop-desktop-1440-poster.jpg?v=" + vEnd
+            : "/media/globalstatus-end-v4-loop-desktop-1080-poster.jpg?v=" + vEnd), "image");
       }
       try {
         if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
@@ -123,6 +124,7 @@
     @media (max-height: 700px) { html[data-splash="video-v4"] #boot-layers.is-below .bl-head { display: none; } html[data-splash="video-v4"] #boot-layers.is-below { padding: 5px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-row { min-height: 20px; padding: 0 4px; font-size: 9px; line-height: 1.05; } html[data-splash="video-v4"] #boot-layers.is-below .bl-icon { flex-basis: 17px; width: 17px; height: 17px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-icon svg { width: 11px; height: 11px; } html[data-splash="video-v4"] #boot-layers.is-below .bl-list { gap: 3px; } }
     html[data-splash="video-v4"] #boot-still { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; background: #02050a; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
     html[data-splash="video-v4"] #boot-still.is-on { opacity: 1; }
+    html[data-splash="video-v4"] #boot-splash video#boot-still { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: center; background: #02050a; }
     html[data-splash="video-v4"] #boot-layers.is-ready.is-out { opacity: 0; transition: opacity 0.35s ease; }
     html[data-splash="video-v4"] #boot-splash .boot-log p.is-final { color: #fff; letter-spacing: 0.14em; font-weight: 700; animation: boot-final-pop 0.55s cubic-bezier(0.2, 1.3, 0.4, 1); transform-origin: left center; }
     html[data-splash="video-v4"] #boot-splash .boot-log p.is-tagline { animation: none; transform-origin: center center; min-height: 1.6em; }
@@ -572,11 +574,16 @@
       var side = document.getElementById("boot-side") || (splashEl && splashEl.querySelector(".boot-side"));
       if (side) side.insertBefore(panel, side.firstChild);
       else video.parentNode.appendChild(panel);
-      var still = document.createElement("img");
+      // Earth-in-hands end screen: a seamless 20s muted loop (satellites, planes and
+      // ships orbit the globe, no trails) that plays for as long as it is on screen.
+      var still = document.createElement("video");
       still.id = "boot-still";
-      still.alt = "";
+      still.muted = true; still.defaultMuted = true; still.loop = true; still.autoplay = true;
+      still.playsInline = true;
+      still.setAttribute("playsinline", ""); still.setAttribute("muted", "");
+      still.preload = "auto";
       still.setAttribute("aria-hidden", "true");
-      still.decoding = "async";
+      still.tabIndex = -1;
       video.parentNode.appendChild(still);
       var stillOn = false, stillSrc = "", stillShownAt = 0;
       function layoutStill(box, left, top, w, hgt) {
@@ -585,12 +592,18 @@
         // edge to edge). Other landscape: sit exactly where the video is drawn.
         var portrait = box.width < box.height;
         var desktop = isDesktopSplit();
-        var src = portrait
-          ? "/media/globalstatus-end-v4-9x16.jpg?v=20261128tw1"
-          : (desktop
-            ? "/media/globalstatus-end-v4-16x9-1440.jpg?v=20261128tw1"
-            : "/media/globalstatus-end-v4-16x9.jpg?v=20261128tw1");
-        if (src !== stillSrc) { stillSrc = src; still.src = src; }
+        var wideStill = false, dprStill = 1;
+        try { wideStill = window.innerWidth >= 1600; dprStill = window.devicePixelRatio || 1; } catch (e) {}
+        var base = portrait
+          ? ((box.width * dprStill > 720) ? "/media/globalstatus-end-v4-loop-mobile-1080" : "/media/globalstatus-end-v4-loop-mobile-720")
+          : (wideStill ? "/media/globalstatus-end-v4-loop-desktop-1440" : "/media/globalstatus-end-v4-loop-desktop-1080");
+        var src = base + ".mp4?v=20261128tw5";
+        if (src !== stillSrc) {
+          stillSrc = src;
+          still.poster = base + "-poster.jpg?v=20261128tw5";
+          still.src = src;
+          try { var pp = still.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
+        }
         if (portrait || desktop) {
           still.style.left = "0px";
           still.style.top = "0px";
