@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "20261128p1",
+  "version": "20261128p2",
   "disclaimer": "Illustrative simulation, not a prediction. Public-education information from CDC, WHO and OPCW. Not a forecast, not a planning tool, and not medical advice. In a real emergency, follow local officials.",
   "modes": {
     "disease": {
