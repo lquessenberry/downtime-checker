@@ -21,7 +21,7 @@
   var GROW_MS = 1500; // ring animation between steps
   // Markers skip the depth test only when the camera is near, so far-side ones stay hidden behind the globe.
   var NEAR_NO_DEPTH = 1.2e6;
-  var CATALOG_URL = "/sims/catalog.json?v=20261128p4";
+  var CATALOG_URL = "/sims/catalog.json?v=20261129b1";
   var URLISH = /(https?:\/\/|www\.)\S*/gi;
   var ICONS = {
     disease: '<circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/>',
@@ -398,11 +398,11 @@
     }).join("");
     var s = st.origin ? steps[st.step] : null;
     $("hz-stage-text").innerHTML = s
-      ? '<p class="hz-when">' + esc(s.label) + "</p><p>" + esc(s.caption) + "</p>" +
+      ? '<p class="hz-when">' + esc(stepWhen(it, s)) + "</p><p>" + esc(s.caption) + "</p>" +
         (s.cohorts && it.model && it.model.cohorts
           ? '<p class="hz-cohort-note">' + esc(it.model.cohorts.note) + "</p><p class=\"hz-treat-note\">" + esc(it.model.cohorts.treatment_note) + "</p>"
           : "")
-      : '<p class="hz-muted">Place a ' + (st.mode === "disease" ? "case" : "incident") + " first. The rings start at " + esc(steps[0] ? steps[0].label : "Day 1") + ", then tap each stage or use the arrows.</p>";
+      : '<p class="hz-muted">Place a ' + (st.mode === "disease" ? "case" : "incident") + " first. The rings start at " + esc(steps[0] ? stepWhen(it, steps[0]) : "Day 1") + ", then tap each stage or use the arrows.</p>";
     var cares = it.model && it.model.care ? Object.keys(it.model.care) : [];
     $("hz-care").hidden = cares.length < 2;
     $("hz-care").innerHTML = cares.map(function (k) {
@@ -416,7 +416,7 @@
       cnt.innerHTML =
         '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + esc(c ? c.deaths : "0") + "</strong></span>" +
         "<span><em>Infections</em><strong>" + esc(c ? c.infections : "1") + "</strong></span></div>" +
-        '<p class="hz-counter-label">' + (st.origin ? esc(stepOf(it).label) + " · " : "") + esc(it.model.label || "Illustrative estimate from a simple spread model, not a prediction") + "</p>" +
+        '<p class="hz-counter-label">' + (st.origin ? esc(stepWhen(it, stepOf(it))) + " · " : "") + esc(it.model.label || "Illustrative estimate from a simple spread model, not a prediction") + "</p>" +
         '<button type="button" class="hz-linkbtn" data-hz-model>How this estimate works</button>';
     } else if (it.model && it.model.type === "none") {
       cnt.hidden = false;
@@ -551,6 +551,29 @@
     ((it && it.zones) || []).forEach(function (x) { z[x.id] = Number(x.r) || 1; });
     return [{ id: "day1", label: "Day 1", zones: z, caption: "" }];
   }
+  function timelineUnit(it) {
+    var u = String((it && it.timeline_unit) || "day").toLowerCase().replace(/s$/, "");
+    return (u === "minute" || u === "hour") ? u : "day";
+  }
+  function stepWhen(it, step) {
+    if (!step) return "";
+    var unit = timelineUnit(it);
+    var n = Number(step.day);
+    if (unit === "minute" && isFinite(n)) {
+      var phrase = n <= 0 ? "At release" : (Math.round(n) === 1 ? "1 minute after release" : Math.round(n) + " minutes after release");
+      return (step.label || "") + " · " + phrase;
+    }
+    if (unit === "hour" && isFinite(n)) {
+      var phrase = n <= 0 ? "At release" : (Math.round(n) === 1 ? "1 hour after release" : Math.round(n) + " hours after release");
+      return (step.label || "") + " · " + phrase;
+    }
+    return step.label || "";
+  }
+  function stepDayIndex(it, step) {
+    var n = Number(step && step.day) || 0;
+    if (timelineUnit(it) !== "day") return 0;
+    return Math.max(0, Math.min(365, Math.floor(n)));
+  }
   function stepOf(it, i) { var t = timeline(it); return t[Math.max(0, Math.min(t.length - 1, i == null ? st.step : i))]; }
   function extentKm(it) { return EXTENT_KM[(it && it.timeline_extent) || (st.mode === "disease" ? "regional" : "local")] || 7; }
   // Spreading items: ring radius comes from the spread model. Radius ~ log(1 + cumulative
@@ -570,7 +593,7 @@
     var est = step && step.estimate && step.estimate[careKey(it)];
     if (est) return Number(est.infections) || 0;
     var run = runModel(it);
-    return run ? run.cum[Math.max(0, Math.min(365, Math.floor(Number(step && step.day) || 0)))] : 0;
+    return run ? run.cum[stepDayIndex(it, step)] : 0;
   }
   // Spread view: each ring is a cohort infected at a different time (center = earliest).
   // stage.cohorts maps zone id -> person step id; the person step holds untreated timing.
@@ -654,7 +677,7 @@
     if (est) return { infections: approx(est.infections), deaths: approx(est.deaths) };
     var r = runModel(it);
     if (!r) return null;
-    var day = Math.max(0, Math.min(365, Math.floor(Number(step.day) || 0)));
+    var day = stepDayIndex(it, step);
     var inf = r.cum[day];
     return { infections: approx(inf), deaths: approx(inf * r.cfr) };
   }
@@ -678,7 +701,7 @@
   // Text under the rings: stage label, count, notes. Phones wrap long lines.
   function stepTagText(it, i) {
     var step = stepOf(it, i);
-    var lines = [plain(step.label).toUpperCase()];
+    var lines = [plain(stepWhen(it, step)).toUpperCase()];
     if (counterLine(it, i)) lines.push(counterLine(it, i));
     if (spreads(it)) lines.push("Illustrative estimate, not a prediction");
     var coh = spreads(it) && it.model.cohorts && step.cohorts ? it.model.cohorts : null;

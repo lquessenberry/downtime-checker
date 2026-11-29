@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "id": "botulinum-toxin",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Botulinum toxin",
+  "class": "Bacterial toxin, not contagious person to person",
+  "agent": "Botulinum neurotoxin (produced by Clostridium botulinum)",
+  "color": "#818cf8",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Neurotoxin produced by Clostridium botulinum bacteria"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone who ingests preformed toxin or inhales airborne toxin"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Ingestion of contaminated food or inhalation of aerosol"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 12 to 36 hours after ingestion; inhalational onset may be similar"
+    },
+    {
+      "k": "Illness length",
+      "v": "Paralysis can last weeks to months; recovery is slow as nerve endings regenerate"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Low with modern intensive care and antitoxin; historically higher before respiratory support"
+    },
+    {
+      "k": "Vaccine or antitoxin",
+      "v": "Botulinum antitoxin is available; no general-public vaccine in routine use"
+    },
+    {
+      "k": "Classification",
+      "v": "Category A bioterrorism agent (CDC); also causes natural foodborne botulism"
+    }
+  ],
+  "overview": "Botulinum toxin is produced by Clostridium botulinum and causes botulism, a paralytic illness. It is not transmitted from person to person. Natural cases usually result from improperly preserved food. The toxin has been studied as a potential biological agent because of its potency.",
+  "affects": "The toxin blocks the release of acetylcholine at nerve endings, preventing muscle contraction. This leads to descending flaccid paralysis that can affect breathing if untreated. Recovery occurs as new nerve terminals form.",
+  "symptoms": [
+    "Double vision and blurred vision",
+    "Drooping eyelids",
+    "Difficulty swallowing and speaking",
+    "Dry mouth",
+    "Descending muscle weakness",
+    "Respiratory difficulty in severe cases",
+    "No fever in typical foodborne cases"
+  ],
+  "transmission": [
+    "Not transmitted from person to person",
+    "Ingestion of food containing preformed toxin",
+    "Inhalation of airborne toxin in an intentional release",
+    "Wound botulism from bacterial growth in contaminated wounds (natural)",
+    "Infant botulism from spore ingestion (natural, different mechanism)"
+  ],
+  "treatment": [
+    "Botulinum antitoxin administered as soon as possible",
+    "Supportive care including mechanical ventilation if needed",
+    "No antibiotics for foodborne botulism (toxin already formed)",
+    "Recovery can take weeks to months",
+    "Public health investigation of food sources or intentional exposures"
+  ],
+  "protective": [
+    "Avoid suspicious aerosols or powders",
+    "Practice safe food preservation to prevent natural cases",
+    "Seek medical care immediately for neurological symptoms after possible exposure",
+    "Follow public health instructions after a confirmed release",
+    "Antitoxin is managed by public health authorities"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "site",
+      "text": "Ingestion of preformed toxin or inhalation of aerosol occurs"
+    },
+    {
+      "id": "onset",
+      "label": "Onset",
+      "when": "12 hours to 36 hours",
+      "zone": "exposure",
+      "text": "Neurological symptoms such as blurred vision and difficulty swallowing begin, typically 12 to 36 hours later"
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "1 day to 3 days",
+      "zone": "watch",
+      "text": "Descending paralysis advances; speech and swallowing worsen"
+    },
+    {
+      "id": "respiratory-involvement",
+      "label": "Respiratory involvement",
+      "when": "2 days to 5 days",
+      "zone": "watch",
+      "text": "Breathing muscles may be affected, requiring ventilatory support"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "3 days to 30 days",
+      "zone": "watch",
+      "text": "Recovery over weeks to months with supportive care and antitoxin, or death if respiratory failure is unsupported"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Early foodborne outbreaks",
+      "years": "1817-1822",
+      "place": "Württemberg, Germany",
+      "lat": 48.775,
+      "lon": 9.183,
+      "summary": "Justinus Kerner described outbreaks of sausage poisoning that were later recognized as botulism."
+    },
+    {
+      "name": "Ellezelles outbreak",
+      "years": "1895",
+      "place": "Ellezelles, Belgium",
+      "lat": 50.733,
+      "lon": 3.683,
+      "summary": "An outbreak linked to home-cured ham led to the identification of Clostridium botulinum by Emile van Ermengem."
+    },
+    {
+      "name": "Iatrogenic botulism outbreak",
+      "years": "2023",
+      "place": "Istanbul, Türkiye",
+      "lat": 41.008,
+      "lon": 28.978,
+      "summary": "Cases of botulism in several European countries were linked to intragastric botulinum toxin injections for weight loss performed in Türkiye."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC Botulism",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/botulism/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "From poison to remedy: history of botulinum toxin",
+      "publisher": "Springer",
+      "url": "https://link.springer.com/article/10.1007/s00702-007-0728-2",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Eurosurveillance iatrogenic botulism 2023",
+      "publisher": "Eurosurveillance",
+      "url": "https://www.eurosurveillance.org/content/10.2807/1560-7917.ES.2023.28.23.2300203",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association CBW status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Botulism fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/botulism",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Aerosol is released or contaminated material is introduced; immediate localized hazard forms",
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "Aerosol dilutes and settles; ingestion risk is limited to contaminated items",
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "People leave the area and avoid contact with suspect materials",
+      "zones": {
+        "site": 0.05,
+        "exposure": 0.1375,
+        "watch": 0.25
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Public health teams identify exposures and arrange antitoxin and supportive care",
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Day 1",
+      "day": 1440,
+      "caption": "Airborne hazard has cleared; remaining risk is limited to any residual contamination that is cleaned",
+      "zones": {
+        "site": 0.01,
+        "exposure": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Botulinum toxin does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Botulinum toxin does not spread person to person. An aerosol release creates a short-lived airborne hazard that shrinks as the toxin settles and dilutes. Ingestion risk is confined to contaminated food or materials. Protective actions focus on avoidance, supportive care, and antitoxin. The hazard area does not expand after the release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1969-11",
+    "origin": [
+      {
+        "name": "Early foodborne outbreaks",
+        "years": "1817-1822",
+        "place": "Württemberg, Germany",
+        "lat": 48.775,
+        "lon": 9.183,
+        "summary": "Justinus Kerner described outbreaks of sausage poisoning that were later recognized as botulism."
+      }
+    ],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Included botulinum toxin in historical biological weapons research; offensive program ended in 1969.",
+        "as_of": "1969-11",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1969"
+      },
+      {
+        "country": "Soviet Union",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "reported",
+        "summary": "Conducted research on botulinum toxin as part of its biological weapons program; program later terminated.",
+        "as_of": "1992",
+        "source": "Arms Control Association",
+        "destroyed": "ended early 1990s"
+      },
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "declared",
+        "summary": "Declared research and production of botulinum toxin as part of its biological weapons program; program ended.",
+        "as_of": "1996",
+        "source": "Arms Control Association",
+        "destroyed": "ended mid-1990s"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

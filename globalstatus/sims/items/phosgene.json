@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "id": "phosgene",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Phosgene",
+  "class": "Choking (pulmonary) agent, not contagious",
+  "agent": "Phosgene (CG), pulmonary irritant",
+  "color": "#94a3b8",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Pulmonary irritant (choking agent) used historically as a chemical weapon and widely in industry"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to the gas; not limited by age or health status"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of gas"
+    },
+    {
+      "k": "Incubation",
+      "v": "Immediate irritation; delayed pulmonary edema may appear hours later"
+    },
+    {
+      "k": "Illness length",
+      "v": "Mild irritation resolves in hours; severe lung injury can last days"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Variable; historical wartime use caused deaths among unprotected troops"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific antidote; treatment is supportive, focused on the lungs"
+    },
+    {
+      "k": "Classification",
+      "v": "Toxic industrial chemical; historical chemical warfare agent; regulated under the Chemical Weapons Convention when intended for warfare"
+    }
+  ],
+  "overview": "Phosgene is a colorless gas with an odor sometimes described as musty hay. It was used as a chemical weapon in World War I, with the first large-scale use against British troops near Ypres in December 1915. It is widely used in industry today. It does not spread from person to person.",
+  "affects": "Phosgene reacts with moisture in the lungs to form acids that damage the air sacs. This can cause fluid to accumulate in the lungs hours after exposure, interfering with oxygen exchange.",
+  "symptoms": [
+    "Burning sensation in the eyes, nose, and throat",
+    "Coughing and chest tightness",
+    "Shortness of breath",
+    "Nausea",
+    "Delayed pulmonary edema in severe exposure",
+    "Foamy sputum in advanced lung injury"
+  ],
+  "transmission": [
+    "Inhalation of gas released into the air",
+    "Gas is heavier than air and collects in low-lying areas",
+    "Not transmitted from person to person",
+    "Secondary exposure possible only while the gas cloud remains",
+    "Wind carries the cloud downwind from the release point"
+  ],
+  "treatment": [
+    "Immediate removal to fresh air",
+    "Supportive care including oxygen and airway support",
+    "No specific antidote",
+    "Hospital observation for delayed lung injury",
+    "Most mild exposures recover with supportive care"
+  ],
+  "protective": [
+    "Move upwind and uphill; phosgene is heavier than air",
+    "Avoid low-lying areas where the gas may collect",
+    "Shelter in place if evacuation is not safe",
+    "Seek medical care for breathing difficulty even if delayed",
+    "Follow local authority instructions"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Inhalation of phosgene gas begins; irritation of eyes and airways starts within seconds"
+    },
+    {
+      "id": "immediate-effects",
+      "label": "Immediate effects",
+      "when": "1 minute to 5 minutes",
+      "zone": "protect",
+      "text": "Coughing, chest tightness, and eye irritation develop within minutes"
+    },
+    {
+      "id": "latent-period",
+      "label": "Latent period",
+      "when": "15 minutes to 2 hours",
+      "zone": "watch",
+      "text": "Symptoms may seem to improve while lung damage continues"
+    },
+    {
+      "id": "pulmonary-edema",
+      "label": "Pulmonary edema",
+      "when": "2 hours to 8 hours",
+      "zone": "watch",
+      "text": "Fluid may accumulate in the lungs hours after exposure in severe cases"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "4 hours to 1 day",
+      "zone": "watch",
+      "text": "Recovery within hours to days for mild cases; severe lung injury may require longer care or be fatal"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First phosgene attack on British troops",
+      "years": "1915",
+      "place": "Wieltje, near Ypres, Belgium",
+      "lat": 50.87,
+      "lon": 2.9,
+      "summary": "German forces released a mixture of chlorine and phosgene against British positions near Ypres on 19 December 1915."
+    },
+    {
+      "name": "Hulluch gas attacks",
+      "years": "1916",
+      "place": "Hulluch, France",
+      "lat": 50.487,
+      "lon": 2.818,
+      "summary": "German forces released mixtures of chlorine and phosgene against British positions near Hulluch in April 1916."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC Phosgene Chemical Fact Sheet",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "German phosgene attack of 19 December 1915",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/German_phosgene_attack_of_19_December_1915",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Gas attacks at Hulluch",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gas_attacks_at_Hulluch",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirmation of stockpile destruction",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association chemical weapons status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC NIOSH Phosgene Emergency Response Card",
+      "publisher": "CDC NIOSH",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750023.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Gas is released and forms a cloud that begins to move downwind",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "The cloud drifts with the wind and settles in low areas; highest concentration near the source",
+      "zones": {
+        "isolate": 0.12,
+        "protect": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "People move upwind or uphill; the cloud continues to dilute",
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Minute 30",
+      "day": 30,
+      "caption": "Emergency responders establish isolation zones and treat the injured",
+      "zones": {
+        "isolate": 0.03,
+        "protect": 0.0825,
+        "watch": 0.15
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 2",
+      "day": 120,
+      "caption": "The gas dissipates within hours under normal wind conditions; the area is cleared",
+      "zones": {
+        "isolate": 0.01,
+        "protect": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Phosgene does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Phosgene is a volatile gas that is heavier than air. The hazard area is largest in the first minutes as the cloud moves downwind and shrinks rapidly as the gas dilutes and disperses. Low-lying areas retain higher concentrations longer. Protective actions emphasize upwind and uphill movement. Published emergency guides describe isolation and protective action distances for phosgene releases. The hazard area does not expand after the release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1918",
+    "origin": [
+      {
+        "name": "First large-scale wartime use",
+        "years": "1915",
+        "place": "Near Ypres, Belgium",
+        "lat": 50.85,
+        "lon": 2.885,
+        "summary": "First large-scale use of phosgene as a chemical weapon occurred near Ypres in December 1915."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Germany",
+        "lat": 51.16,
+        "lon": 10.45,
+        "status": "reported",
+        "summary": "Employed phosgene as a chemical weapon in World War I; postwar programs ended.",
+        "as_of": "1918",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1918"
+      },
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Declared chemical weapons stockpiles that included choking agents; completed destruction of all declared stockpiles in 2023 under OPCW verification.",
+        "as_of": "2023-07",
+        "source": "OPCW",
+        "destroyed": "last declared stockpile destroyed 2023-07"
+      },
+      {
+        "country": "Russia",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "declared",
+        "summary": "Declared stockpiles that included phosgene and other agents; completed destruction of declared stockpiles under OPCW verification.",
+        "as_of": "2017-09",
+        "source": "OPCW",
+        "destroyed": "last declared stockpile destroyed 2017-09"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Chemical Weapons Convention",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Phosgene warfare use",
+        "years": "1915",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "German forces first employed phosgene on a large scale as a weapon in 1915."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

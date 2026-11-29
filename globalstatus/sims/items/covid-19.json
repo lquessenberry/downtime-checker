@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "id": "covid-19",
+  "mode": "disease",
+  "group": "disease",
+  "name": "COVID-19",
+  "class": "Viral respiratory disease, highly contagious person to person",
+  "agent": "SARS-CoV-2",
+  "color": "#0284c7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Coronavirus respiratory illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Humans worldwide"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of respiratory aerosols and droplets"
+    },
+    {
+      "k": "Incubation",
+      "v": "Median about 5 to 7 days (range 2 to 14)"
+    },
+    {
+      "k": "Illness length",
+      "v": "Mild cases resolve in 1 to 2 weeks; severe cases longer"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Approximately 0.9 percent crude among confirmed cases reported to WHO"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Yes (multiple vaccines available); supportive care and antivirals"
+    },
+    {
+      "k": "Classification",
+      "v": "Pandemic pathogen; ongoing surveillance"
+    }
+  ],
+  "overview": "COVID-19 is a highly contagious respiratory illness caused by SARS-CoV-2. It spreads efficiently through the air, including before symptom onset. Severity ranges from asymptomatic to fatal pneumonia. Vaccines and supportive care reduce severe outcomes.",
+  "affects": "The virus infects respiratory epithelial cells and can cause systemic inflammation. Severe cases progress to pneumonia, acute respiratory distress, and multi-organ effects.",
+  "symptoms": [
+    "Fever",
+    "Cough",
+    "Fatigue",
+    "Loss of taste or smell",
+    "Shortness of breath",
+    "Headache and muscle aches",
+    "Severe pneumonia in some cases"
+  ],
+  "transmission": [
+    "Respiratory aerosols and droplets",
+    "Close contact with an infected person",
+    "Contaminated surfaces (less common)",
+    "Contagious before and after symptom onset",
+    "Highly efficient person-to-person transmission"
+  ],
+  "treatment": [
+    "Supportive care",
+    "Antivirals in high-risk patients",
+    "Oxygen and ventilation for severe cases",
+    "Vaccination for prevention"
+  ],
+  "protective": [
+    "Vaccination",
+    "Masks and ventilation in crowded indoor settings",
+    "Isolation of symptomatic persons",
+    "Hand hygiene"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Inhalation of respiratory aerosols or droplets",
+      "untreated_remaining": "~10–21 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2 to 14 days",
+      "zone": "tracing",
+      "text": "Asymptomatic or presymptomatic period",
+      "untreated_remaining": "~10–21 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "5 to 10 days",
+      "zone": "care",
+      "text": "Fever, cough, and fatigue",
+      "untreated_remaining": "~7–14 days"
+    },
+    {
+      "id": "progressive",
+      "label": "Progressive",
+      "when": "8 to 14 days",
+      "zone": "care",
+      "text": "Pneumonia in severe cases",
+      "untreated_remaining": "~5–10 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "10 to 21 days",
+      "zone": "watch",
+      "text": "Recovery in most cases or death in high-risk groups"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "Wuhan 2019-2020",
+      "years": "2019-2020",
+      "place": "Wuhan, China",
+      "lat": 30.6,
+      "lon": 114.3,
+      "summary": "Initial identification of SARS-CoV-2"
+    }
+  ],
+  "sources": [
+    {
+      "title": "High Contagiousness and Rapid Spread of SARS-CoV-2",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/26/7/20-0282_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Epidemiologic Parameters for COVID-19 systematic review",
+      "publisher": "PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832936/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Serial Interval of COVID-19",
+      "publisher": "PMC",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7258488/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Coronavirus disease (COVID-19)",
+      "publisher": "WHO",
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Estimation of time-varying reproduction number of COVID-19",
+      "publisher": "ScienceDirect",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1438463920302133",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Epidemiological parameters of COVID-19",
+      "publisher": "Europe PMC",
+      "url": "https://europepmc.org/articles/PMC7545819",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "COVID-19 data dashboard",
+      "publisher": "WHO",
+      "url": "https://data.who.int/dashboards/covid19/data",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "First cases identified in Wuhan, China late 2019",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Rapid increase in Hubei Province",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 137,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 137,
+          "deaths": 1
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Cases reported on multiple continents",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 2708,
+          "deaths": 24
+        },
+        "untreated": {
+          "infections": 6785,
+          "deaths": 61
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Multiple pandemic waves with varying interventions",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 8002,
+          "deaths": 72
+        },
+        "untreated": {
+          "infections": 100000,
+          "deaths": 900
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Year 1",
+      "day": 365,
+      "caption": "Transition to endemic circulation with vaccines and immunity",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 8002,
+          "deaths": 72
+        },
+        "untreated": {
+          "infections": 100000,
+          "deaths": 900
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.12765180070092416,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.009,
+        "intervention": {
+          "start_day": 14,
+          "daily_reduction": 0.011486,
+          "floor": 0.5
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.009 (Confirmed cases reported to WHO with hospital care; crude ratio of approximately 7.1 million deaths among 779 million confirmed cases; no published untreated figure for the same confirmed-case group). No published untreated figure; the same rate is used for both options."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.009,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.009 (Same group (confirmed cases reported to WHO); no published untreated figure available). No published untreated figure; the same rate is used for both options."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 3 over a serial interval of 4.5 days: C = R0^(1/serial interval) = 1.2765 (R0 setting: Early uncontrolled phase in Wuhan before interventions (range of published estimates)).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "The researched largest named outbreak is Global COVID-19 pandemic (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "High Contagiousness and Rapid Spread of SARS-CoV-2",
+        "publisher": "Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/26/7/20-0282_article",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Coronavirus disease (COVID-19)",
+        "publisher": "WHO",
+        "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Epidemiologic Parameters for COVID-19 systematic review",
+        "publisher": "PMC",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832936/",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Identified late 2019",
+        "years": "2019",
+        "place": "Wuhan, China",
+        "lat": 30.6,
+        "lon": 114.3,
+        "summary": "Likely zoonotic origin"
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "High Contagiousness and Rapid Spread of SARS-CoV-2",
+        "publisher": "Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/26/7/20-0282_article",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Epidemiologic Parameters for COVID-19 systematic review",
+        "publisher": "PMC",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832936/",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

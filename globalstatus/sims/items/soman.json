@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "id": "soman",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Soman",
+  "class": "G-series nerve agent",
+  "agent": "Soman (GD)",
+  "color": "#0ea5e9",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Nerve agent"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to vapor or liquid"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation or skin contact"
+    },
+    {
+      "k": "Onset",
+      "v": "Minutes"
+    },
+    {
+      "k": "Illness length",
+      "v": "Minutes to hours if untreated"
+    },
+    {
+      "k": "Case fatality",
+      "v": "High without treatment"
+    },
+    {
+      "k": "Antidote",
+      "v": "Atropine and oximes"
+    },
+    {
+      "k": "Classification",
+      "v": "Schedule 1 chemical"
+    }
+  ],
+  "overview": "Soman is a G-series nerve agent first made in 1944 in Germany by Richard Kuhn. It inhibits acetylcholinesterase. Never used in World War II.",
+  "affects": "Inhibits acetylcholinesterase, causing continuous nerve stimulation.",
+  "symptoms": [
+    "Pinpoint pupils",
+    "Excessive secretions",
+    "Muscle twitching",
+    "Respiratory failure"
+  ],
+  "transmission": [
+    "Does not spread person to person",
+    "Vapor or liquid release"
+  ],
+  "treatment": [
+    "Atropine and oximes",
+    "Supportive care",
+    "Decontamination"
+  ],
+  "protective": [
+    "Evacuate",
+    "Decontaminate",
+    "Seek medical care"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Inhalation or skin contact"
+    },
+    {
+      "id": "early-effects",
+      "label": "Early effects",
+      "when": "1 minute to 5 minutes",
+      "zone": "protect",
+      "text": "Pinpoint pupils and secretions"
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "5 minutes to 15 minutes",
+      "zone": "watch",
+      "text": "Muscle twitching and breathing difficulty"
+    },
+    {
+      "id": "critical",
+      "label": "Critical",
+      "when": "15 minutes to 1 hour",
+      "zone": "watch",
+      "text": "Respiratory failure if untreated"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "1 hour to 4 hours",
+      "zone": "watch",
+      "text": "Recovery with antidotes or death"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Discovery",
+      "years": "1944",
+      "place": "Heidelberg, Germany",
+      "lat": 49.3988,
+      "lon": 8.6724,
+      "summary": "Richard Kuhn and colleagues first made soman in Germany."
+    },
+    {
+      "name": "Never used in World War II",
+      "years": "1945",
+      "place": "Germany",
+      "lat": 51.1657,
+      "lon": 10.4515,
+      "summary": "Soman was not used on the battlefield during World War II."
+    },
+    {
+      "name": "CWC entry into force",
+      "years": "1997",
+      "place": "The Hague, Netherlands",
+      "lat": 52.0705,
+      "lon": 4.3007,
+      "summary": "Soman is listed as a Schedule 1 chemical under the Chemical Weapons Convention."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC Soman fact sheet",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/soman.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ATSDR Nerve Agents MMG",
+      "publisher": "ATSDR",
+      "url": "https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=523&toxid=93",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW Chemical Weapons Convention",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association CBW status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Vapor or liquid released",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "Plume dilutes",
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "People move away",
+      "zones": {
+        "isolate": 0.04,
+        "protect": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "Decontamination and medical care",
+      "zones": {
+        "isolate": 0.01,
+        "protect": 0.0275,
+        "watch": 0.05
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Hazard clears",
+      "zones": {
+        "isolate": 0.002,
+        "protect": 0.0055,
+        "watch": 0.01
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Soman does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Short-lived vapor. Scale: 1.0 at release, 0.5 at 5 min, 0.2 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1990s",
+    "origin": [
+      {
+        "name": "Germany",
+        "years": "1944",
+        "place": "Heidelberg, Germany",
+        "lat": 49.3988,
+        "lon": 8.6724,
+        "summary": "First made in Germany."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Soviet Union",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "reported",
+        "summary": "Stockpiled during the Cold War",
+        "as_of": "1990s",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1990s"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW Chemical Weapons Convention",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Germany",
+        "years": "1944",
+        "place": "Heidelberg, Germany",
+        "lat": 49.3988,
+        "lon": 8.6724,
+        "summary": "First developed in Germany."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

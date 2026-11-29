@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "id": "eastern-equine-encephalitis",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Eastern equine encephalitis",
+  "class": "Rare mosquito-borne viral encephalitis with high fatality in severe cases",
+  "agent": "Eastern equine encephalitis virus (alphavirus)",
+  "color": "#8b5cf6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mosquito-borne alphavirus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone bitten by an infected bridge-vector mosquito; severe disease more common in the very young and older adults"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected mosquito"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 4 to 10 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Severe disease progresses rapidly; survivors may have lasting neurological damage"
+    },
+    {
+      "k": "Case fatality",
+      "v": "About 30 percent among those who develop severe neurological disease"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No human vaccine or specific antiviral"
+    },
+    {
+      "k": "Classification",
+      "v": "Rare but high-consequence arboviral disease"
+    }
+  ],
+  "overview": "Eastern equine encephalitis is a rare but severe mosquito-borne disease. The virus circulates between mosquitoes and birds in swampy areas. Humans and horses are dead-end hosts. Most infections are asymptomatic, but the minority that develop encephalitis have a high fatality rate and frequent long-term neurological problems.",
+  "affects": "After a mosquito bite the virus can invade the central nervous system and cause inflammation of the brain and meninges.",
+  "symptoms": [
+    "Fever, headache, and vomiting",
+    "Seizures",
+    "Behavioral changes and drowsiness",
+    "Coma in severe cases",
+    "Long-term neurological sequelae in many survivors"
+  ],
+  "transmission": [
+    "Bite of an infected mosquito (bridge vector from bird cycle)",
+    "Rare transmission by organ transplant",
+    "Not spread person to person under normal conditions",
+    "Humans and horses do not infect mosquitoes",
+    "Seasonal in endemic swampy areas"
+  ],
+  "treatment": [
+    "Supportive care only",
+    "Intensive care for severe neurological disease",
+    "No specific antiviral",
+    "Management of seizures and intracranial pressure"
+  ],
+  "protective": [
+    "Prevent mosquito bites in endemic areas",
+    "Use repellent and protective clothing",
+    "Seek medical care for fever with neurological symptoms after mosquito exposure",
+    "Follow public health guidance"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "site",
+      "text": "Bite from an infected mosquito"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "4 to 10 days",
+      "zone": "exposure",
+      "text": "Asymptomatic period"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "4 to 7 days",
+      "zone": "watch",
+      "text": "Fever and systemic symptoms"
+    },
+    {
+      "id": "severe-disease",
+      "label": "Severe disease",
+      "when": "7 to 10 days",
+      "zone": "watch",
+      "text": "Encephalitis or meningitis develops in a small minority"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "10 to 20 days",
+      "zone": "watch",
+      "text": "Recovery with possible sequelae or death in about one-third of severe cases"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Recognition",
+      "years": "early 20th century",
+      "place": "Eastern United States",
+      "lat": 38.907,
+      "lon": -77.037,
+      "summary": "The disease was recognized in horses and later in humans in the eastern United States."
+    },
+    {
+      "name": "Rare organ transplant transmission",
+      "years": "2000s",
+      "place": "United States",
+      "lat": 38.907,
+      "lon": -77.037,
+      "summary": "Documented transmission through solid organ transplantation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC About Eastern Equine Encephalitis",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/eastern-equine-encephalitis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Clinical signs of EEE",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/eastern-equine-encephalitis/hcp/clinical-signs/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC EEE causes and spread",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/eastern-equine-encephalitis/cause-and-spread/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC EEE symptoms diagnosis treatment",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/eastern-equine-encephalitis/symptoms-diagnosis-treatment/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC EEE data and maps",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/eastern-equine-encephalitis/data-maps/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Virus circulates in swamp birds and mosquitoes",
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Rare human infections occur via bridge mosquitoes",
+      "zones": {
+        "site": 0.14,
+        "exposure": 0.385,
+        "watch": 0.7
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Highest activity during mosquito season in endemic areas",
+      "zones": {
+        "site": 0.08,
+        "exposure": 0.22,
+        "watch": 0.4
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Bite prevention reduces risk",
+      "zones": {
+        "site": 0.04,
+        "exposure": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 6",
+      "day": 180,
+      "caption": "Seasonal decline",
+      "zones": {
+        "site": 0.01,
+        "exposure": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Eastern equine encephalitis does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Eastern equine encephalitis does not spread person to person. The hazard is limited to rare mosquito bites in endemic areas. Control focuses on personal protection."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Recognition",
+        "years": "early 20th century",
+        "place": "Eastern United States",
+        "lat": 38.907,
+        "lon": -77.037,
+        "summary": "The disease was recognized in horses and later in humans in the eastern United States."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "CDC About Eastern Equine Encephalitis",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/eastern-equine-encephalitis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "CDC Clinical signs of EEE",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/eastern-equine-encephalitis/hcp/clinical-signs/index.html",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "id": "ricin",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Ricin",
+  "class": "Plant-derived toxin, not contagious",
+  "agent": "Ricin (toxin from Ricinus communis castor beans)",
+  "color": "#fb7185",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Protein toxin derived from castor beans"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed by injection, inhalation, or ingestion"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Injection, inhalation of aerosol, or ingestion"
+    },
+    {
+      "k": "Incubation",
+      "v": "Symptoms may begin within hours after injection or inhalation; ingestion onset can be similar or slightly delayed"
+    },
+    {
+      "k": "Illness length",
+      "v": "Severe poisoning can be fatal within days; survivors may recover over days to weeks"
+    },
+    {
+      "k": "Case fatality",
+      "v": "High with significant parenteral or inhalational exposure if untreated; lower with prompt supportive care"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific antidote widely available; treatment is supportive"
+    },
+    {
+      "k": "Classification",
+      "v": "Toxin of concern for intentional misuse; not a contagious agent"
+    }
+  ],
+  "overview": "Ricin is a toxin extracted from castor beans. It is not contagious. It has been used in targeted assassinations, most notably the 1978 killing of Georgi Markov in London with a pellet delivered by an umbrella. Accidental or intentional exposures have also been reported in other incidents.",
+  "affects": "Ricin inhibits protein making inside cells, leading to cell death. Depending on the route, it can damage the lungs, gastrointestinal tract, or other organs and cause multi-organ failure in severe cases.",
+  "symptoms": [
+    "Fever and weakness",
+    "Nausea and vomiting",
+    "Abdominal pain and diarrhea (especially after ingestion)",
+    "Cough and difficulty breathing (after inhalation)",
+    "Low blood pressure and organ failure in severe cases",
+    "Local tissue damage at injection sites"
+  ],
+  "transmission": [
+    "Not transmitted from person to person",
+    "Exposure by injection, inhalation of powder or aerosol, or ingestion",
+    "Contact with contaminated materials possible after a release",
+    "Environmental persistence of the toxin is limited compared with bacterial spores"
+  ],
+  "treatment": [
+    "Immediate removal from exposure and decontamination",
+    "Supportive care in a hospital",
+    "No specific antidote available for routine use",
+    "Early supportive care improves chances of survival",
+    "Public health investigation of intentional exposures"
+  ],
+  "protective": [
+    "Avoid handling suspicious powders or materials",
+    "Wash skin and remove contaminated clothing if exposure occurs",
+    "Seek emergency medical care immediately",
+    "Follow official guidance on isolation of contaminated areas",
+    "Do not attempt to process castor beans"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "site",
+      "text": "Ricin enters the body by injection, inhalation, or ingestion"
+    },
+    {
+      "id": "onset",
+      "label": "Onset",
+      "when": "1 hour to 6 hours",
+      "zone": "exposure",
+      "text": "Initial symptoms such as fever, nausea, or respiratory irritation begin within hours"
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "4 hours to 12 hours",
+      "zone": "watch",
+      "text": "Organ effects intensify; respiratory distress or gastrointestinal injury worsens"
+    },
+    {
+      "id": "severe-illness",
+      "label": "Severe illness",
+      "when": "12 hours to 1 day",
+      "zone": "watch",
+      "text": "Multi-organ dysfunction may develop in significant exposures"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "1 day to 3 days",
+      "zone": "watch",
+      "text": "Death in severe untreated cases or recovery with intensive supportive care"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Assassination of Georgi Markov",
+      "years": "1978",
+      "place": "Waterloo Bridge, London, United Kingdom",
+      "lat": 51.509,
+      "lon": -0.117,
+      "summary": "Bulgarian dissident Georgi Markov was injected with a ricin-containing pellet from a modified umbrella on Waterloo Bridge and died four days later."
+    },
+    {
+      "name": "London ricin plot investigation",
+      "years": "2003",
+      "place": "London, United Kingdom",
+      "lat": 51.507,
+      "lon": -0.128,
+      "summary": "Police investigated a reported plot involving ricin; one person was later convicted of conspiracy related to poisons."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC NIOSH Ricin Emergency Response Card",
+      "publisher": "CDC NIOSH",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750002.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Georgi Markov",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Georgi_Markov",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "List of incidents involving ricin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_incidents_involving_ricin",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association CBW status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Ricin information",
+      "publisher": "CDC",
+      "url": "https://emergency.cdc.gov/agent/ricin/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Powder or aerosol is dispersed or a targeted exposure occurs; immediate hazard zone forms",
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "Material settles on surfaces; airborne concentration declines",
+      "zones": {
+        "site": 0.12,
+        "exposure": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "People leave the area and remove contaminated clothing",
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Emergency and public health teams assess the scene and treat exposed persons",
+      "zones": {
+        "site": 0.03,
+        "exposure": 0.0825,
+        "watch": 0.15
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Day 1",
+      "day": 1440,
+      "caption": "Residual contamination is cleaned; the hazard area is cleared",
+      "zones": {
+        "site": 0.01,
+        "exposure": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Ricin does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Ricin does not spread person to person. An aerosol or powder release creates a localized hazard that shrinks as the material settles and is cleaned. Persistence on surfaces is limited. Protective actions focus on avoiding contact, decontamination, and supportive medical care. The hazard area does not expand after the release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1969-11",
+    "origin": [
+      {
+        "name": "Assassination of Georgi Markov",
+        "years": "1978",
+        "place": "Waterloo Bridge, London, United Kingdom",
+        "lat": 51.509,
+        "lon": -0.117,
+        "summary": "Bulgarian dissident Georgi Markov was injected with a ricin-containing pellet from a modified umbrella on Waterloo Bridge and died four days later."
+      }
+    ],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Included ricin in historical biological weapons research; offensive program ended in 1969.",
+        "as_of": "1969-11",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1969"
+      },
+      {
+        "country": "United Kingdom",
+        "lat": 54.0,
+        "lon": -2.5,
+        "status": "reported",
+        "summary": "Historical research interest; no current offensive program.",
+        "as_of": "1969",
+        "source": "Arms Control Association",
+        "destroyed": "ended"
+      },
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "declared",
+        "summary": "Declared research on ricin as part of its biological weapons program; program ended.",
+        "as_of": "1996",
+        "source": "Arms Control Association",
+        "destroyed": "ended mid-1990s"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

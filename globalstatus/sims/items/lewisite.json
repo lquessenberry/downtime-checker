@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "id": "lewisite",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Lewisite",
+  "class": "Vesicant (blister agent), not contagious",
+  "agent": "Lewisite (L), arsenic-containing blister agent",
+  "color": "#84cc16",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Arsenic-containing blister agent (vesicant)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to vapor or liquid"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Skin contact, eye contact, or inhalation of vapor"
+    },
+    {
+      "k": "Onset",
+      "v": "Immediate pain and irritation"
+    },
+    {
+      "k": "Illness length",
+      "v": "Blisters develop over hours; systemic arsenic effects can last longer"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Lower than nerve agents with prompt care; high concentrations can be fatal"
+    },
+    {
+      "k": "Antidote",
+      "v": "Dimercaprol (British Anti-Lewisite) for systemic arsenic effects"
+    },
+    {
+      "k": "Classification",
+      "v": "Schedule 1 chemical under the Chemical Weapons Convention"
+    }
+  ],
+  "overview": "Lewisite is a man-made blister agent developed in 1918. It causes immediate pain and blistering of skin, eyes, and airways. It contains arsenic and can cause systemic poisoning. It is not contagious. Large stockpiles were produced but it was not widely used in combat.",
+  "affects": "Lewisite damages skin, eyes, and respiratory tissue on contact and releases arsenic that can poison organs. Immediate pain is a warning feature unlike sulfur mustard.",
+  "symptoms": [
+    "Immediate burning pain on skin or in eyes",
+    "Redness within minutes",
+    "Blisters within hours",
+    "Respiratory irritation and damage",
+    "Systemic arsenic poisoning in large exposures"
+  ],
+  "transmission": [
+    "Does not spread person to person",
+    "Released as liquid or vapor",
+    "Heavier than air; can pool in low areas",
+    "Contaminates surfaces until decontaminated"
+  ],
+  "treatment": [
+    "Immediate decontamination with soap and water or specialized solutions",
+    "Supportive care for burns and respiratory injury",
+    "Dimercaprol for systemic arsenic effects",
+    "Eye irrigation"
+  ],
+  "protective": [
+    "Evacuate the area",
+    "Remove contaminated clothing",
+    "Wash skin thoroughly",
+    "Seek medical care",
+    "Follow public health instructions"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Skin, eye, or inhalation contact with liquid or vapor"
+    },
+    {
+      "id": "immediate-pain",
+      "label": "Immediate pain",
+      "when": "1 minute to 5 minutes",
+      "zone": "protect",
+      "text": "Burning pain and irritation begin"
+    },
+    {
+      "id": "redness-and-early-damage",
+      "label": "Redness and early damage",
+      "when": "15 minutes to 30 minutes",
+      "zone": "watch",
+      "text": "Skin redness and respiratory irritation"
+    },
+    {
+      "id": "blistering",
+      "label": "Blistering",
+      "when": "1 hour to 3 hours",
+      "zone": "watch",
+      "text": "Fluid-filled blisters form"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "6 hours to 1 day",
+      "zone": "watch",
+      "text": "Recovery with supportive care or death from high-dose respiratory or systemic effects"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Development",
+      "years": "1918",
+      "place": "United States",
+      "lat": 38.907,
+      "lon": -77.037,
+      "summary": "Lewisite was developed in the United States in 1918 for possible use in World War I."
+    },
+    {
+      "name": "Stockpile production",
+      "years": "mid-20th century",
+      "place": "United States and other countries",
+      "lat": 38.907,
+      "lon": -77.037,
+      "summary": "Large quantities were produced and later destroyed under the Chemical Weapons Convention."
+    },
+    {
+      "name": "Alleged use",
+      "years": "1930s",
+      "place": "China",
+      "lat": 35.0,
+      "lon": 105.0,
+      "summary": "Unconfirmed reports of use by Japanese forces against Chinese troops."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC Lewisite fact sheet",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/lewisite.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "NIOSH Lewisite emergency response card",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750006.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ATSDR Lewisite ToxFAQs",
+      "publisher": "ATSDR",
+      "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=923&toxid=190",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Liquid or vapor is released; immediate contact hazard forms",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "Vapor moves with wind and settles in low areas",
+      "zones": {
+        "isolate": 0.14,
+        "protect": 0.385,
+        "watch": 0.7
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "People move away or indoors",
+      "zones": {
+        "isolate": 0.08,
+        "protect": 0.22,
+        "watch": 0.4
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "Decontamination and medical treatment begin",
+      "zones": {
+        "isolate": 0.04,
+        "protect": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Airborne hazard clears; residual liquid is decontaminated",
+      "zones": {
+        "isolate": 0.01,
+        "protect": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Lewisite does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Lewisite does not spread person to person. A release creates a local hazard that shrinks as vapor disperses and liquid is decontaminated. Immediate pain helps limit exposure."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "2012",
+    "origin": [
+      {
+        "name": "United States",
+        "years": "1918",
+        "place": "United States",
+        "lat": 38.907,
+        "lon": -77.037,
+        "summary": "Developed in the United States."
+      }
+    ],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Produced and stockpiled lewisite; stockpiles destroyed.",
+        "as_of": "2012",
+        "source": "Arms Control Association",
+        "destroyed": "ended 2012"
+      },
+      {
+        "country": "Soviet Union",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "reported",
+        "summary": "Produced and stockpiled lewisite; program later terminated.",
+        "as_of": "1992",
+        "source": "Arms Control Association",
+        "destroyed": "ended early 1990s"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "United States",
+        "years": "1918",
+        "place": "United States",
+        "lat": 38.907,
+        "lon": -77.037,
+        "summary": "Produced as a chemical warfare agent."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

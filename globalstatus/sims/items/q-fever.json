@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "id": "q-fever",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Q fever",
+  "class": "Zoonotic bacterial disease",
+  "agent": "Coxiella burnetii",
+  "color": "#14b8a6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial zoonosis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People exposed to infected animals or aerosols"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of contaminated dust or aerosols"
+    },
+    {
+      "k": "Incubation",
+      "v": "2 to 3 weeks"
+    },
+    {
+      "k": "Illness length",
+      "v": "Days to weeks; can become chronic"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Low with treatment; higher if untreated or chronic"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccine available in some countries; antibiotics"
+    },
+    {
+      "k": "Classification",
+      "v": "Select agent"
+    }
+  ],
+  "overview": "Q fever is a zoonotic disease caused by Coxiella burnetii. First described in Brisbane, Australia, in 1937 among abattoir workers.",
+  "affects": "Causes flu-like illness; can lead to pneumonia or chronic infection.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Pneumonia",
+    "Chronic endocarditis in rare cases"
+  ],
+  "transmission": [
+    "Aerosols from infected animals",
+    "Not spread person to person"
+  ],
+  "treatment": [
+    "Antibiotics",
+    "Supportive care"
+  ],
+  "protective": [
+    "Avoid animal birthing areas",
+    "Vaccination in high-risk occupations",
+    "Hand hygiene"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "site",
+      "text": "Inhalation of contaminated aerosol"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "14 to 21 days",
+      "zone": "exposure",
+      "text": "Asymptomatic"
+    },
+    {
+      "id": "acute-illness",
+      "label": "Acute illness",
+      "when": "21 to 28 days",
+      "zone": "watch",
+      "text": "Fever and headache"
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery",
+      "when": "28 to 42 days",
+      "zone": "watch",
+      "text": "Most recover"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "42 to 60 days",
+      "zone": "watch",
+      "text": "Full recovery or rare chronic form"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First description",
+      "years": "1937",
+      "place": "Brisbane, Australia",
+      "lat": -27.469,
+      "lon": 153.025,
+      "summary": "Edward Derrick described cases among abattoir workers."
+    },
+    {
+      "name": "Agent identification",
+      "years": "1937",
+      "place": "Melbourne, Australia",
+      "lat": -37.813,
+      "lon": 144.963,
+      "summary": "Burnet and Freeman identified the organism."
+    },
+    {
+      "name": "Netherlands outbreak",
+      "years": "2007",
+      "place": "Netherlands",
+      "lat": 52.132,
+      "lon": 5.291,
+      "summary": "Large dairy goat-associated outbreak."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC Q fever",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/q-fever/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Q fever",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/q-fever/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ECDC Q fever",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/q-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "UK government Q fever",
+      "publisher": "UK government",
+      "url": "https://www.gov.uk/guidance/q-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "PMC Coxiella burnetii",
+      "publisher": "PMC",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3949614",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Infected livestock",
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "First human illness",
+      "zones": {
+        "site": 0.14,
+        "exposure": 0.385,
+        "watch": 0.7
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 28,
+      "caption": "Additional occupational cases",
+      "zones": {
+        "site": 0.08,
+        "exposure": 0.22,
+        "watch": 0.4
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 42,
+      "caption": "Animal management and hygiene",
+      "zones": {
+        "site": 0.04,
+        "exposure": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Outbreak ends",
+      "zones": {
+        "site": 0.01,
+        "exposure": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Q fever does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Zoonotic only. Scale: 1.0 at animal contact, 0.3 after isolation, 0.0 after control."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Australia",
+        "years": "1937",
+        "place": "Brisbane, Australia",
+        "lat": -27.469,
+        "lon": 153.025,
+        "summary": "First description."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "CDC Q fever",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/q-fever/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Q fever",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/q-fever/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

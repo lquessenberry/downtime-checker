@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "id": "brucellosis",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Brucellosis",
+  "class": "Zoonotic bacterial disease, Category B bioterrorism agent, not normally person to person",
+  "agent": "Brucella species (bacterium)",
+  "color": "#d97706",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial zoonosis caused by Brucella species"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to infected animals or contaminated products"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Ingestion of unpasteurized dairy or undercooked meat, inhalation of aerosols, or contact with infected animal tissues"
+    },
+    {
+      "k": "Incubation",
+      "v": "Commonly 1 to 2 months; range 5 days to 5 months"
+    },
+    {
+      "k": "Illness length",
+      "v": "Weeks to months; can become chronic"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Less than 2 percent; death is rare"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No widely available human vaccine; antibiotics (doxycycline plus rifampin) are effective"
+    },
+    {
+      "k": "Classification",
+      "v": "Category B bioterrorism agent (CDC); naturally occurring zoonosis"
+    }
+  ],
+  "overview": "Brucellosis is a zoonotic disease caused by Brucella bacteria that infect livestock and other animals. People usually become infected by consuming unpasteurized dairy products or through contact with infected animals. It is highly infectious by aerosol and has been studied as a potential biological agent. It does not normally spread from person to person.",
+  "affects": "Bacteria enter the body and cause a systemic infection that can affect multiple organs. Symptoms are often flu-like and can become prolonged or chronic.",
+  "symptoms": [
+    "Fever and night sweats",
+    "Fatigue and weakness",
+    "Headache",
+    "Muscle and joint pain",
+    "Loss of appetite and weight loss",
+    "Chronic joint or organ involvement in some cases"
+  ],
+  "transmission": [
+    "Consumption of unpasteurized milk or cheese",
+    "Contact with infected animal tissues or fluids",
+    "Inhalation of aerosols in occupational or laboratory settings",
+    "Not normally transmitted from person to person",
+    "Rare laboratory-acquired infections"
+  ],
+  "treatment": [
+    "Combination antibiotic therapy (doxycycline plus rifampin for several weeks)",
+    "Supportive care",
+    "Most people recover with treatment",
+    "Relapses can occur"
+  ],
+  "protective": [
+    "Avoid unpasteurized dairy products",
+    "Use protective equipment when handling animals or animal products",
+    "Seek medical care for prolonged fever after possible exposure",
+    "Follow laboratory safety protocols",
+    "Follow public health guidance after a suspected intentional release"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "site",
+      "text": "Inhalation of aerosol, ingestion, or contact with infected material"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "5 days to 60 days",
+      "zone": "exposure",
+      "text": "Asymptomatic period lasting weeks to months"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "14 days to 28 days",
+      "zone": "watch",
+      "text": "Fever, sweats, and fatigue begin"
+    },
+    {
+      "id": "progressive",
+      "label": "Progressive",
+      "when": "28 days to 60 days",
+      "zone": "watch",
+      "text": "Symptoms may continue or become chronic"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "42 days to 90 days",
+      "zone": "watch",
+      "text": "Recovery with antibiotics in most cases or prolonged illness in some"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Isolation of the agent",
+      "years": "1887",
+      "place": "Valletta, Malta",
+      "lat": 35.898,
+      "lon": 14.513,
+      "summary": "David Bruce isolated the bacterium that causes brucellosis while investigating Mediterranean fever in Malta."
+    },
+    {
+      "name": "Historical research interest",
+      "years": "1940s-1960s",
+      "place": "United States",
+      "lat": 38.907,
+      "lon": -77.037,
+      "summary": "Brucella species were studied in historical biological weapons research programs; offensive programs were later terminated."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC About Brucellosis",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/brucellosis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Clinical Overview of Brucellosis",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/brucellosis/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Brucellosis case definition",
+      "publisher": "CDC",
+      "url": "https://ndc.services.cdc.gov/case-definitions/brucellosis/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association CBW status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Laboratory exposures to Brucellae",
+      "publisher": "CDC EID",
+      "url": "https://wwwnc.cdc.gov/eid/article/11/8/04-1197_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Select Agents",
+      "publisher": "CDC",
+      "url": "https://www.selectagents.gov/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Aerosol is released or contaminated material is generated; immediate inhalation or contact hazard forms",
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "Aerosol dilutes; environmental contamination can persist",
+      "zones": {
+        "site": 0.12,
+        "exposure": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "People leave the area or use respiratory protection",
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Public health identifies exposures and arranges antibiotics and surveillance",
+      "zones": {
+        "site": 0.03,
+        "exposure": 0.0825,
+        "watch": 0.15
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Day 1",
+      "day": 1440,
+      "caption": "Airborne hazard has largely cleared; residual risk is addressed",
+      "zones": {
+        "site": 0.01,
+        "exposure": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Brucellosis does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Brucellosis does not normally spread person to person. An aerosol release creates a short-lived airborne hazard that shrinks as the bacteria settle and disperse. Environmental contamination can persist longer. Protective actions focus on avoidance of the plume, respiratory protection, and antibiotics. The hazard area does not expand after a release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1969-11",
+    "origin": [
+      {
+        "name": "Isolation of the agent",
+        "years": "1887",
+        "place": "Valletta, Malta",
+        "lat": 35.898,
+        "lon": 14.513,
+        "summary": "David Bruce isolated the bacterium that causes brucellosis while investigating Mediterranean fever in Malta."
+      }
+    ],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Included Brucella in historical biological weapons research; offensive program ended in 1969.",
+        "as_of": "1969-11",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1969"
+      },
+      {
+        "country": "Soviet Union",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "reported",
+        "summary": "Conducted research on Brucella as part of its biological weapons program; program later terminated.",
+        "as_of": "1992",
+        "source": "Arms Control Association",
+        "destroyed": "ended early 1990s"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}
