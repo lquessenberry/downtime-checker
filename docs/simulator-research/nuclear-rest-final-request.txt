@@ -1,0 +1,64 @@
+OUTPUT AS A TEXT FILE: Put your ENTIRE answer into a downloadable plain-text file (.txt) and give me the file. Name it nuclear-rest.txt. If you cannot create a file, put it all in ONE plain-text code block I can copy. Do not stop to ask me anything. If you run out of room, finish the weapon you are on, write CONTINUE_FROM: <id> at the end of the file, and I will type "continue" and you will give me the next file (nuclear-rest-2.txt, and so on). The file starts with the FIX block, then sections K3 to K12 in order, each with its own header line (=== K3 ===). End the last file with the CHECKLIST.
+
+You are a public-information researcher for a map website (public education). I already have yield, test and storage research for nuclear weapons. I now need the INFO-CARD fields and HISTORY for each weapon, plus the full list of nuclear weapon accidents (Broken Arrows), so each one can show a card like "NAME — Country, Year — Out of service YYYY" (or "Still in service") with a short history underneath. Work through the SECTION LIST at the bottom in order. 
+
+PUBLIC SOURCES ONLY: government and official history pages, FAS Nuclear Notebook, SIPRI, NRDC, CTBTO, UN/IAEA, Atomic Heritage Foundation, National Park Service, Nuclear Museum, Congressional Research Service, university and museum archives, peer-reviewed papers.
+
+SAFETY SCOPE (strict). Include only historical and public facts: who developed it, when, why, public yield figures, what happened to it. Do NOT include any weapon design or physics detail (no materials, quantities, masses, dimensions, geometry, boosting, fuzing, arming, safing or security details), no production methods, no vault, guard, security, transport or alert-procedure detail, no targeting or attack-planning content. Base or storage information only if a named public source publishes it.
+
+RULES TO NEVER SKIP ANYTHING
+1. Output EVERY weapon in the section, in order, each complete in the format below. Never merge, shorten, or write "similar to above".
+2. Every field is a real value or the exact word NOT_PUBLISHED followed by a short reason in parentheses, only after trying at least 3 public sources. Never leave a field blank. Never write unknown, various, global or worldwide as a place.
+3. Every HISTORY row has a real city or site with real decimal coordinates (north/east positive, south/west negative). Never 0,0. Never a country center for a site.
+4. Every row has its own working source URL. Open each URL and use only links that work. At least 5 sources per weapon.
+5. Numbers (years, yields) come from a named source. If sources disagree, give the range and name both in NOTE. Never invent or average numbers.
+6. STATUS_LINE must be exactly one of: "Still in service" | "Out of service YYYY" | "Test only" | "Used 1945, out of service YYYY" | "Never fielded" | "Hypothetical scenario". For "Out of service YYYY" give the year a named source says it was retired or its last production or deployment ended; if the sources only give a range, use the latest year and explain in NOTE. For "Still in service" give the as-of year in STATUS_AS_OF.
+7. If you run out of space, finish the weapon you are on, write CONTINUE_FROM: <id>, and stop.
+8. End every reply with a CHECKLIST: one line per weapon, every field FILLED or NOT_PUBLISHED(reason), plus the count requested vs delivered.
+9. Mark anything you are not sure about with CONFIDENCE: low and say why.
+
+FORMAT (one block per weapon, items separated by a line of =====):
+ID:
+NAME:
+ORIGIN_COUNTRY: (the country that developed or first built it)
+ORIGIN_YEAR: (year; say in the next field what the year marks, e.g. first test, first deployment, design year)
+ORIGIN_YEAR_MEANS:
+STATUS_LINE: (one of the exact phrases in rule 6)
+STATUS_AS_OF: (YYYY, or NONE if out of service)
+CARD_SUBTITLE: (short, like "Nuclear · gravity bomb · 15 kt")
+DETAILS: (4-6 plain sentences like a museum label: who developed it, where and when, why, how it was used or tested, and what became of it. History only, no design detail.)
+HISTORY: (3-6 rows: name | years | place (city, region, country) | latitude | longitude | summary (under 200 characters) | source URL)
+ACCIDENTS: (every publicly documented nuclear weapon accident or loss involving THIS weapon type, any country: date | place | lat | lon | what happened in plain words | outcome | source URL; or NONE_DOCUMENTED after checking at least 3 sources. Plain words only, no technical detail.)
+NOTE: (source disagreements, caveats)
+SOURCES: (5-8 lines: title | publisher | https URL | accessed YYYY-MM-DD)
+
+SECTION LIST (one per reply, wait for "next"):
+K1 (ALREADY DONE, SKIP): little-boy, fat-man, gadget, davy-crockett
+K2 (ALREADY DONE, SKIP): ivy-king, ivy-mike, castle-bravo, tsar-tested
+K3: tsar-designed, w39, w53, w59
+K4: b61-mod3, b61-mod7, w76, w80
+K5: w87, w78, w88, b83
+K6: topol (SS-25), r12 (SS-4), df4, df5
+K7: tn8081, nk-2006, nk-2009, nk-2013
+K8: nk-2017, india (largest tested), pakistan (largest tested)
+K9: crude-terrorist weapon and improvised-heu device. These are hypothetical scenarios, not real weapons: fill NAME, STATUS_LINE "Hypothetical scenario", CARD_SUBTITLE, and a DETAILS paragraph that only explains, at public-policy level, why these scenarios are used in public-safety planning (cite DHS, FEMA, Ready.gov, or IAEA pages). ORIGIN_COUNTRY and ORIGIN_YEAR: NOT_APPLICABLE (hypothetical). HISTORY: NOT_APPLICABLE. No design, materials, sourcing, or construction detail of any kind.
+K10: MASTER LIST of ALL US nuclear weapon accidents ("Broken Arrows"). The Department of Defense count is 32; some sources count fewer or more, so report the number each source gives and name it. Also list every weapon reported as lost and unrecovered (commonly cited as six; verify, name each, give each source's count). One row per incident: date | place (city or site, region, country) | latitude | longitude | weapon type involved | what happened (plain words, no technical detail) | outcome (recovered / partly recovered / unrecovered) | unrecovered? (yes/no) | search-area uncertainty radius km (only if lost; use the location the named source gives and name who says so, never pick a point yourself; if sources disagree list each as its own row) | source URL. Finish with the total number of incidents found and which source gave it.
+K11: NON-US nuclear weapon accidents and incidents that are publicly documented (Soviet/Russian, UK, France, China, others), same row format as K10. If none are documented for a country, write NONE_DOCUMENTED (checked at least 3 sources).
+K12: dirty-bomb real events only (history, no how-to): the 1987 Goiania accident in Brazil (label it an accident), the 1995 Izmailovsky Park cesium container in Moscow (placed, never exploded), the 2002 Jose Padilla arrest in the US (a plot not carried out), and the 2010 Mayapuri accident in India. Per event: name | date | place | latitude | longitude | deaths | people contaminated | what happened in plain words | source URL. No sources of supply, no locations of material, no amounts, no doses.
+
+Begin now: first the FIX block below, then K3 through K12, all in the file.
+
+FIX BLOCK (do this first):
+FIX-1: ACCIDENTS field for these 7 weapons (the field was not in my first request, or you left it out): little-boy, fat-man, gadget, davy-crockett, ivy-mike, castle-bravo, tsar-tested. For each: every publicly documented nuclear weapon accident or loss involving this weapon type, any country, as rows: date | place | lat | lon | what happened in plain words | outcome | source URL. If none, write NONE_DOCUMENTED (checked at least 3 sources). Plain words only, no technical detail.
+
+FIX-2: Replace these approximate or doubtful history rows with exact, sourced ones, or tell me NOT_PUBLISHED:
+(a) ivy-king: where the B-36 took off from for the drop. I believe some sources say Eniwetok (Enewetak) and not Kwajalein. Give the airfield, real coordinates, and the source. If sources disagree, list each as its own row and explain in NOTE.
+(b) ivy-mike: the "Command ship" row (11.50, 162.33) is a guess. Replace it with a real documented place (for example the Enewetak Atoll test camp or the named ship's documented position with a source), or drop the row.
+(c) castle-bravo: the Daigo Fukuryu Maru row uses an "approximate" point. Give the position the named source (for example Japanese government, museum or Atomic Heritage page) states for the boat when the fallout reached it, or its home port (Yaizu, Japan) with real coordinates and what happened there.
+(d) tsar-tested: the "Observation aircraft" row (73.80, 54.90) is the same as the test site. Replace it with a real documented place (for example where the Tu-95V landed or where the Tu-16 flew from) or drop the row.
+
+FIX-3: Official sources. For ivy-mike, castle-bravo, tsar-tested, little-boy, fat-man, gadget and ivy-king, add at least 2 official or archival sources each (DOE, DTRA, NNSA, Los Alamos, National Park Service, Nuclear Museum, UN or CTBTO, or the Russian government or Rosatom for tsar-tested), with working URLs. Do not use Wikipedia as the only source for any row.
+
+FIX-4: One line each on yield: ivy-king 500 kt, ivy-mike 10.4 Mt, castle-bravo 15 Mt, tsar-tested 50 Mt, little-boy 15 kt, fat-man 21 kt, gadget 21 kt, davy-crockett 0.01-0.02 kt. Give the figure the official source (DOE or DTRA or Rosatom) states and its URL. If an official figure differs, report both. Do not average.
+
+End with a CHECKLIST: each fix FILLED or NOT_PUBLISHED(reason).
