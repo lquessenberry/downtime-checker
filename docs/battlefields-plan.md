@@ -2,7 +2,7 @@
 
 **Status:** plan only. Nothing is built. Will is still compiling battlefields and theaters. When the list is ready, ship the compiled batch together in **one implementation PR**.
 
-This document is the growing checklist for battlefield pins and layers on [globalstatus.app](https://globalstatus.app). It lives under repo-root `docs/` so it does not sit in the live `globalstatus/` tree. Merging this file does not deploy the site.
+This document is the growing checklist for battlefield pins and layers on [globalstatus.app](https://globalstatus.app). It and the Warsmap gap list live under repo-root `docs/` so they do not sit in the live `globalstatus/` tree. Merging these files does not deploy the site.
 
 ## Goal
 
@@ -95,9 +95,17 @@ About 15–20 minutes each, once the Pacific layer exists:
 
 **Time for the Pacific batch:** about 4–6 hours in the later implementation PR (pins, own-written cards, public-domain photos, tests). Each extra battle after that is about 15–20 minutes.
 
+## Backlog source
+
+A Warsmap-inspired checklist of **48** curated battlefield layers (**119.5 hours** total) is in [`docs/battlefields-warsmap-gap-list.md`](battlefields-warsmap-gap-list.md). Warsmap is used **only as a checklist**. Do not copy their maps, images, text, compiled dataset, design, or code; pull facts from the public sources named in that file and write our own card text.
+
+**Item 29** in that list is this plan's first batch: WWII Battles: The Pacific Theater (1941-1945), already described in section 1 above.
+
+The gap list includes layer names, `cp-...` keys, picker location (all in HISTORY & ARCHAEOLOGY / Battles, Wars & Conquerors), data sources, hour estimates, a per-PR timeline, and a recommended first five. Nothing in it is approved work. Build only when Will names the item numbers to start.
+
 ## 2. Backlog
 
-Will is still collecting. Add more battlefields and theaters here as he names them. Rows below the header are **ideas only, not a commitment to build**, until Will adds them as compiled items.
+Will is still collecting. Add more battlefields and theaters here as he names them. Rows below the header are **ideas only, not a commitment to build**, until Will adds them as compiled items. The full Warsmap-inspired candidate list is in the [Backlog source](#backlog-source) file above; this table is for items Will explicitly adds to the compiled batch.
 
 When a theater is ready to include in the compiled batch, move it into its own numbered section above this table (same per-pin fields and source rules as the Pacific section) and delete it from the idea list.
 
@@ -105,7 +113,7 @@ When a theater is ready to include in the compiled batch, move it into its own n
 | --- | --- | --- | --- |
 |  |  |  |  |
 
-Example prompts only (do not treat these as in-scope until Will says so): Eastern Front, North Africa, Korean War, Vietnam War, American Civil War additions beyond the two layers already live, and other wars or campaigns Will names.
+Example prompts only (do not treat these as in-scope until Will says so): Eastern Front, North Africa, Korean War, Vietnam War, American Civil War additions beyond the two layers already live, and other wars or campaigns Will names. Many of those already have numbered entries in the gap list (for example items 30, 31, 37, and 39).
 
 ## Test and ship (when building later)
 
@@ -119,4 +127,4 @@ Example prompts only (do not treat these as in-scope until Will says so): Easter
 
 ## This PR
 
-Docs only. No code, no new layers, no photos, no data files. Implement later when Will finishes compiling and says go.
+Docs only (`docs/battlefields-plan.md` and `docs/battlefields-warsmap-gap-list.md`). No code, no new layers, no photos, no data files. Implement later when Will finishes compiling and says go.
