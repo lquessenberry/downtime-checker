@@ -18,6 +18,47 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script>
+    // After the viewport meta so mobile innerWidth is the layout width.
+    // Preload the poster, first frame, and end still for this viewport, and
+    // register the splash-asset service worker so repeat visits are cached.
+    (function () {
+      var w = 0, h = 0, mode = window.SPLASH_MODE || "video-v4";
+      try { w = window.innerWidth || 0; h = window.innerHeight || 0; } catch (e) {}
+      var narrow = w <= 800;
+      var wide = !narrow && w >= 1600;
+      var v = "20261128tw1";
+      var v0 = "20261128tw4";
+      function preload(href, as) {
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = as;
+        l.href = href;
+        if (as === "image") try { l.fetchPriority = "high"; } catch (e) {}
+        document.head.appendChild(l);
+      }
+      if (mode === "video-v4") {
+        preload(narrow
+          ? "/media/globalstatus-loading-v4-poster.jpg?v=" + v
+          : (wide
+            ? "/media/globalstatus-loading-v4-poster-1440.jpg?v=" + v
+            : "/media/globalstatus-loading-v4-poster-1080.jpg?v=" + v), "image");
+        preload(narrow
+          ? "/media/globalstatus-loading-v4-frame0.jpg?v=" + v0
+          : (wide
+            ? "/media/globalstatus-loading-v4-frame0-1440.jpg?v=" + v0
+            : "/media/globalstatus-loading-v4-frame0-1080.jpg?v=" + v0), "image");
+        preload((narrow && h > w)
+          ? "/media/globalstatus-end-v4-9x16.jpg?v=" + v
+          : (!narrow
+            ? "/media/globalstatus-end-v4-16x9-1440.jpg?v=" + v
+            : "/media/globalstatus-end-v4-16x9.jpg?v=" + v), "image");
+      }
+      try {
+        if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+      } catch (e) {}
+    })();
+  </script>
   <style>
     /* Splash: html[data-splash] is 'classic', 'video'/'video-v3', or 'video-v4'. See SPLASH_MODE. */
     /* ---- video splash ---- */
@@ -462,7 +503,8 @@
         : (wide
           ? "/media/globalstatus-loading-v4-poster-1440.jpg?v=20261128tw1"
           : "/media/globalstatus-loading-v4-poster-1080.jpg?v=20261128tw1");
-      video.autoplay = true;
+      video.autoplay = false;
+      video.preload = "auto";
       video.src = narrow
         ? "/media/globalstatus-loading-v4-720.mp4?v=20261128tw1"
         : (wide
@@ -724,9 +766,23 @@
       var t = 0, lastVt = 0, lastProgress = now(), lastTick = now(), pageStart = now(), started = false;
       video.addEventListener("error", function () { fallback("error"); });
       video.addEventListener("playing", function () { if (!T.videoStart) T.videoStart = Math.round(now()); });
-      var p;
-      try { p = video.play(); } catch (e) { p = null; }
-      if (p && p.catch) p.catch(function () { fallback("autoplay-blocked"); });
+      video.preload = "auto";
+      video.autoplay = false;
+      var playStarted = false;
+      function startWhenBuffered() {
+        if (playStarted || window.__bootSkipped) return;
+        playStarted = true;
+        var p;
+        try { p = video.play(); } catch (e) { p = null; }
+        if (p && p.catch) p.catch(function () { fallback("autoplay-blocked"); });
+      }
+      // Poster stays up until enough of the clip is buffered, so a slow link
+      // does not stutter. Boot text still follows video.currentTime.
+      if (video.readyState >= 4) startWhenBuffered();
+      else {
+        video.addEventListener("canplaythrough", startWhenBuffered);
+        window.setTimeout(startWhenBuffered, 2500);
+      }
       function clearBootLines() {
         var i;
         var log = tagRow && tagRow.parentNode;
