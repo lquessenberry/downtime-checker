@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "id": "ebola",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Ebola virus disease",
+  "class": "Viral · spread through body fluids",
+  "agent": "Orthoebolaviruses (Ebola virus and related viruses)",
+  "color": "#f43f5e",
+  "facts": [
+    {
+      "k": "How it spreads",
+      "v": "Direct contact with the blood or body fluids of a person who is sick with or has died from Ebola, or with contaminated objects"
+    },
+    {
+      "k": "Person to person",
+      "v": "Yes, through body fluids once a person has symptoms. Not through the air like flu"
+    },
+    {
+      "k": "Incubation",
+      "v": "2 to 21 days, usually 8 to 10 (CDC, WHO)"
+    },
+    {
+      "k": "Fatality",
+      "v": "About 50% on average, ranging from 25% to 90% in past outbreaks (WHO)"
+    },
+    {
+      "k": "Treatment",
+      "v": "Early supportive care improves survival; two antibody treatments are approved for Zaire ebolavirus"
+    },
+    {
+      "k": "Vaccine",
+      "v": "A licensed vaccine protects against Zaire ebolavirus"
+    }
+  ],
+  "overview": "Ebola disease is a rare but severe illness caused by orthoebolaviruses. It was first identified in 1976 in what is now the Democratic Republic of the Congo and in South Sudan. Fruit bats are thought to be the natural host. People catch it from infected animals or from the body fluids of sick people, and outbreaks grow where caregivers, health workers and funeral attendees touch the sick or the dead without protection.",
+  "affects": "The virus attacks the immune system and many organs. Fluid loss from vomiting and diarrhea, and damage to blood vessels, the liver and kidneys, can lead to shock and organ failure. Early fluids and medical care make a large difference.",
+  "symptoms": [
+    "Fever, fatigue, muscle pain, headache and sore throat at first",
+    "Then vomiting, diarrhea and stomach pain",
+    "Rash",
+    "Signs of kidney and liver problems",
+    "In some people, unexplained bleeding or bruising"
+  ],
+  "transmission": [
+    "Direct contact (through broken skin or the eyes, nose or mouth) with the blood or body fluids of a sick person",
+    "Touching the body of someone who died of Ebola",
+    "Objects such as bedding or needles contaminated with body fluids",
+    "Contact with infected fruit bats or other wild animals",
+    "People are not contagious before symptoms start"
+  ],
+  "treatment": [
+    "Early supportive care: fluids, keeping blood pressure and oxygen up, and treating other infections",
+    "Two monoclonal antibody treatments are approved for Ebola caused by Zaire ebolavirus",
+    "Patients are cared for in isolation by staff in protective equipment"
+  ],
+  "protective": [
+    "Avoid contact with the blood and body fluids of people who are sick",
+    "Do not touch the bodies of people who died of Ebola; safe and dignified burials are done by trained teams",
+    "Wash hands often with soap and water",
+    "Avoid contact with bats and wild animals, and with raw bushmeat, in affected areas",
+    "Health workers use full protective equipment",
+    "Vaccination is offered to contacts and health workers during Zaire ebolavirus outbreaks"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around cases. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are cared for in isolation. Their household and close contacts are listed and checked daily for 21 days.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing & vaccination",
+      "meaning": "Teams trace contacts, offer vaccination where available, and help families with safe and dignified burials.",
+      "color": "#f97316",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted and screen for fever. Residents are told how Ebola spreads and to seek care early.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "untreated_remaining": "~2–3 weeks",
+      "text": "Contact with the body fluids of a sick person, the body of someone who died, or an infected animal. No symptoms yet, and not contagious."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2 to 21 days (WHO)",
+      "zone": "tracing",
+      "untreated_remaining": "~2 weeks",
+      "text": "The virus multiplies. The person feels well and cannot spread it yet, which is why contacts are watched for 21 days."
+    },
+    {
+      "id": "early",
+      "label": "Symptoms",
+      "when": "Sudden onset",
+      "zone": "care",
+      "untreated_remaining": "~1 week",
+      "text": "Fever, fatigue, muscle pain, headache and sore throat. From now on, body fluids can spread the virus."
+    },
+    {
+      "id": "severe",
+      "label": "Severe illness",
+      "when": "Days later, if untreated",
+      "zone": "care",
+      "untreated_remaining": "~2–4 days",
+      "text": "Vomiting, diarrhea, rash and signs of kidney and liver problems; some people bleed. Without fluids and care, shock and organ failure can follow."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "With or without care",
+      "zone": "watch",
+      "text": "Many people survive, especially with early supportive care and approved treatments. Survivors are followed up because the virus can stay in some body fluids for months."
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "First identified: Nzara",
+      "years": "1976",
+      "place": "Nzara, South Sudan",
+      "lat": 4.64,
+      "lon": 28.26,
+      "summary": "The other first recognized outbreak in 1976, caused by a related virus now called Sudan virus."
+    },
+    {
+      "name": "Kikwit outbreak",
+      "years": "1995",
+      "place": "Kikwit, Democratic Republic of the Congo",
+      "lat": -5.04,
+      "lon": 18.82,
+      "summary": "A large hospital-centered outbreak that showed how infection control in health facilities stops spread."
+    },
+    {
+      "name": "West Africa epidemic",
+      "years": "2014–2016",
+      "place": "Guéckédou, Guinea (first cases)",
+      "lat": 8.56,
+      "lon": -10.13,
+      "summary": "The largest Ebola epidemic on record began in rural Guinea and spread to Liberia and Sierra Leone, with cases carried to other countries. It led to the first licensed Ebola vaccine."
+    },
+    {
+      "name": "North Kivu and Ituri outbreak",
+      "years": "2018–2020",
+      "place": "North Kivu, Democratic Republic of the Congo",
+      "lat": 0.49,
+      "lon": 29.47,
+      "summary": "The second-largest outbreak, in a conflict zone. Vaccination and the new antibody treatments were used widely."
+    },
+    {
+      "name": "Sudan virus outbreak",
+      "years": "2022",
+      "place": "Mubende, Uganda",
+      "lat": 0.56,
+      "lon": 31.39,
+      "summary": "An outbreak caused by Sudan virus, for which no licensed vaccine or treatment existed. It was contained by early isolation and contact tracing."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ebola disease fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/ebola-disease",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Ebola Disease Basics",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/ebola/about/index.html",
+      "accessed": "2026-11-28"
+    }
+  ],
+  "last_reviewed": "2026-11-28",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings grow with the spread model's illustrative cumulative infections. Counts come from a simple spread model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 1,
+      "caption": "One illustrative case. People are not contagious until symptoms start, so early detection and isolation matter most.",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 2,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 2,
+          "deaths": 1
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 3",
+      "day": 21,
+      "caption": "A first cluster among caregivers and family. Contacts are traced and watched for 21 days, the longest incubation period (WHO).",
+      "cohorts": {
+        "care": "early",
+        "tracing": "incubation",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 34,
+          "deaths": 12
+        },
+        "untreated": {
+          "infections": 34,
+          "deaths": 17
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Without isolation, contact tracing and safe burials, cases spread through households, clinics and funerals. With them, outbreaks are usually contained.",
+      "cohorts": {
+        "care": "severe",
+        "tracing": "early",
+        "watch": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 57,
+          "deaths": 20
+        },
+        "untreated": {
+          "infections": 248,
+          "deaths": 124
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 6",
+      "day": 180,
+      "caption": "Large epidemics, like West Africa in 2014–2016, grew over months where health systems were stretched. Vaccination now helps stop Zaire ebolavirus outbreaks.",
+      "cohorts": {
+        "care": "severe",
+        "tracing": "early",
+        "watch": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 57,
+          "deaths": 20
+        },
+        "untreated": {
+          "infections": 26164,
+          "deaths": 13082
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Year 1",
+      "day": 365,
+      "caption": "An outbreak is declared over 42 days (two incubation periods) after the last patient tests negative or is buried (WHO).",
+      "cohorts": {
+        "care": "severe",
+        "tracing": "early",
+        "watch": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 57,
+          "deaths": 20
+        },
+        "untreated": {
+          "infections": 100000,
+          "deaths": 50000
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day × p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S ÷ N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 8,
+    "p": 0.13,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "Isolation + care",
+        "cfr": 0.35,
+        "intervention": {
+          "start_day": 21,
+          "daily_reduction": 0.02,
+          "floor": 0.5
+        },
+        "note": "Isolation, contact tracing and safe burials from Week 3, with early supportive care and approved antibody treatment. Fatality was about a third with the newer antibody treatments in the PALM trial."
+      },
+      "untreated": {
+        "label": "No response",
+        "cfr": 0.5,
+        "intervention": null,
+        "note": "No isolation, tracing or medical care. WHO: average fatality about 50%, ranging from 25% to 90% in past outbreaks."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C stands in for all routes of contact with body fluids, including caregiving and funerals.",
+      "Deaths = cumulative infections × case-fatality rate. Real outbreaks depend on health systems, trust, vaccination and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place."
+    ],
+    "sources": [
+      {
+        "title": "Ebola disease fact sheet: average case fatality about 50% (25% to 90%)",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/ebola-disease",
+        "accessed": "2026-11-28"
+      },
+      {
+        "title": "A Randomized, Controlled Trial of Ebola Virus Disease Therapeutics (PALM)",
+        "publisher": "New England Journal of Medicine",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1910993",
+        "accessed": "2026-11-28"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between scenarios."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from WHO and CDC illness-course timing (incubation 2 to 21 days). Illustrative education only.",
+      "treatment_note": "Treatment greatly improves survival: early supportive care and approved antibody treatments save many lives (WHO, CDC).",
+      "treatment_short": "Early care greatly improves survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2024",
+    "origin": [
+      {
+        "name": "First identified",
+        "years": "1976",
+        "place": "Yambuku, Democratic Republic of the Congo (then Zaire)",
+        "lat": 2.82,
+        "lon": 22.23,
+        "summary": "Ebola was first identified in 1976 near the Ebola River, at the same time as a related outbreak in South Sudan. Fruit bats are thought to be the natural host."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Russia (Soviet Union)",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "reported",
+        "summary": "The Soviet Union's covert biological weapons program included Marburg, a virus closely related to Ebola. No country has declared or been confirmed to have an Ebola weapon.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chemical and Biological Weapons Status at a Glance (last reviewed November 2024)",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-28"
+      }
+    ]
+  }
+}

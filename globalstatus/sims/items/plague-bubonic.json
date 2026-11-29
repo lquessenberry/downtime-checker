@@ -394,5 +394,64 @@
       "treatment_note": "Treatment greatly improves survival: with early antibiotics, most people with plague recover (CDC).",
       "treatment_short": "Early antibiotics greatly improve survival."
     }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2024",
+    "origin": [
+      {
+        "name": "Where plague emerged",
+        "years": "Thousands of years ago",
+        "place": "Central Asia (Tian Shan, Kyrgyzstan)",
+        "lat": 42.6,
+        "lon": 76.2,
+        "summary": "Genetic studies trace plague to Central Asia. A 2022 study traced the start of the Black Death to the Tian Shan mountains, in what is now Kyrgyzstan, around 1338."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Japan",
+        "lat": 36.2,
+        "lon": 138.3,
+        "status": "reported",
+        "summary": "Japan's wartime Unit 731 used plague-infected fleas against Chinese cities in the 1940s.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association",
+        "destroyed": "Ended: in 1945."
+      },
+      {
+        "country": "Russia (Soviet Union)",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "reported",
+        "summary": "The Soviet Union's covert biological weapons program included plague.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association"
+      },
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Researched plague in its offensive biological weapons program.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association",
+        "destroyed": "Ended: in 1969; stocks destroyed by 1973."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chemical and Biological Weapons Status at a Glance (last reviewed November 2024)",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-28"
+      },
+      {
+        "title": "A source of the Black Death in present-day Kyrgyzstan",
+        "publisher": "Nature",
+        "url": "https://www.nature.com/articles/s41586-022-04800-3",
+        "accessed": "2026-11-28"
+      }
+    ]
   }
 }

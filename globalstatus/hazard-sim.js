@@ -21,7 +21,7 @@
   var GROW_MS = 1500; // ring animation between steps
   // Markers skip the depth test only when the camera is near, so far-side ones stay hidden behind the globe.
   var NEAR_NO_DEPTH = 1.2e6;
-  var CATALOG_URL = "/sims/catalog.json?v=20261128p3";
+  var CATALOG_URL = "/sims/catalog.json?v=20261128p4";
   var URLISH = /(https?:\/\/|www\.)\S*/gi;
   var ICONS = {
     disease: '<circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/>',
@@ -30,6 +30,9 @@
 
   var ctx = null;
   var st = {
+    pinOn: { origin: true, developed: true, declared: true, reported: true, suspected: true },
+    pinEnts: [],
+    nuke: { on: false, data: null, loading: null, ents: [], source: null, on_: {}, legendClosed: false },
     seq: "spread", // "person" (one patient's course, no effect on rings) or "spread" (drives the rings)
     pstep: 0,
     mode: null,
@@ -162,6 +165,7 @@
       '  <div class="hz-legend" id="hz-legend"></div>' +
       '  <div class="hz-hist-row"><label class="hz-check"><input type="checkbox" id="hz-hist" checked> <span id="hz-hist-label">Show historical locations</span></label>' +
       '  <button type="button" class="hz-play" id="hz-hist-view">View all</button></div>' +
+      '  <div class="hz-pins" id="hz-pins"></div>' +
       "</div>" +
       '<p class="hz-disc" id="hz-disc"></p>';
     if (anchor && anchor.nextSibling) host.insertBefore(hud, anchor.nextSibling);
@@ -200,6 +204,12 @@
       if (b) setSeq(b.getAttribute("data-hz-seq"));
     });
     $("hz-hist").addEventListener("change", function (e) { st.showHistory = Boolean(e.target.checked); drawHistory(); });
+    $("hz-pins").addEventListener("change", function (e) {
+      var k = e.target && e.target.getAttribute("data-hz-pincat");
+      if (!k) return;
+      st.pinOn[k] = Boolean(e.target.checked);
+      drawPins();
+    });
     $("hz-hist-view").addEventListener("click", function () {
       if (!st.showHistory) { st.showHistory = true; drawHistory(); renderHud(); }
       flyToHistory();
@@ -339,6 +349,7 @@
       : (isPhone() ? "Tap" : "Click") + " the globe to place an illustrative " + (st.mode === "disease" ? "case" : "incident") + ".";
     $("hz-hist-label").textContent = "Show " + plain(it.history_title || "historical locations").toLowerCase() + " (" + (it.history || []).length + ")";
     $("hz-hist").checked = st.showHistory;
+    $("hz-pins").innerHTML = pinsLegendHtml(it);
     $("hz-legend").innerHTML = '<p class="hz-legend-title">' + esc(it.zones_title || "Illustrative zones") + "</p>" +
       (it.zones || []).map(function (z, i) {
         var gone = st.origin && !(kmOf(it, z) > 0);
@@ -419,12 +430,12 @@
   }
 
   // ------------------------------------------------------------------ cards (scroll, ×, no links)
-  function showCard(title, color, html) {
+  function showCard(title, color, html, discText) {
     var card = $("hz-card");
     if (!card) return;
     $("hz-card-title").textContent = plain(title);
     $("hz-card-swatch").style.background = color || "#94a3b8";
-    $("hz-card-body").innerHTML = html + '<p class="hz-disc">' + esc(disclaimer()) + "</p>";
+    $("hz-card-body").innerHTML = html + '<p class="hz-disc">' + esc(discText == null ? disclaimer() : discText) + "</p>";
     $("hz-card-body").scrollTop = 0;
     card.hidden = false;
   }
@@ -851,7 +862,252 @@
     }
   }
 
+  // ------------------------------------------------------------------ pins (origin, first developed, programs)
+  // Item JSON "pins": origin[], developed[] (weapons), possession[] (country level only, with
+  // status declared / reported / suspected, as_of, source, optional destroyed). Toggled per category.
+  var PIN_CATS = {
+    origin: { label: "Origin / first identified", color: "#22c55e", shape: "diamond" },
+    developed: { label: "First developed", color: "#facc15", shape: "triangle" },
+    declared: { label: "Declared program or stockpile", color: "#ef4444", shape: "square" },
+    reported: { label: "Reported program", color: "#f97316", shape: "square" },
+    suspected: { label: "Suspected program", color: "#94a3b8", shape: "square" }
+  };
+  var STATUS_TEXT = { declared: "Declared", reported: "Reported", suspected: "Suspected", undeclared: "Undeclared (widely believed)" };
+  function pinIcon(shape, color, hollow) {
+    var fill = hollow ? "#0b1218" : color;
+    var body = shape === "diamond" ? '<path d="M12 2 22 12 12 22 2 12Z"/>'
+      : shape === "triangle" ? '<path d="M12 3 22 21H2Z"/>'
+      : shape === "star" ? '<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6Z"/>'
+      : '<rect x="4" y="4" width="16" height="16" rx="2"/>';
+    var svgText = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="' + fill + '" stroke="' + (hollow ? color : "#0b1218") + '" stroke-width="2.4">' + body + "</g></svg>";
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+  }
+  function pinList(it) {
+    var p = it && it.pins;
+    if (!p) return [];
+    var out = [];
+    (p.origin || []).forEach(function (x) { out.push({ cat: "origin", pin: x, name: x.name, lat: x.lat, lon: x.lon }); });
+    (p.developed || []).forEach(function (x) { out.push({ cat: "developed", pin: x, name: x.name, lat: x.lat, lon: x.lon }); });
+    (p.possession || []).forEach(function (x) {
+      if (PIN_CATS[x.status]) out.push({ cat: x.status, pin: x, name: x.country + " · " + STATUS_TEXT[x.status] + (x.destroyed ? " (ended)" : ""), lat: x.lat, lon: x.lon, hollow: Boolean(x.destroyed) });
+    });
+    return out;
+  }
+  function pinsLegendHtml(it) {
+    var list = pinList(it);
+    if (!list.length) return "";
+    var cats = Object.keys(PIN_CATS).filter(function (k) { return list.some(function (x) { return x.cat === k; }); });
+    return '<p class="hz-legend-title">Map pins</p>' + cats.map(function (k) {
+      var c = PIN_CATS[k];
+      return '<label class="hz-check hz-pin-row"><input type="checkbox" data-hz-pincat="' + attr(k) + '"' + (st.pinOn[k] !== false ? " checked" : "") + '> <img class="hz-pin-ico" alt="" src="' + attr(pinIcon(c.shape, c.color)) + '"> ' + esc(c.label) + "</label>";
+    }).join("") +
+      (list.some(function (x) { return x.hollow; }) ? '<p class="hz-legend-note"><img class="hz-pin-ico" alt="" src="' + attr(pinIcon("square", "#94a3b8", true)) + '"> Hollow: program ended or stockpile destroyed.</p>' : "") +
+      '<p class="hz-legend-note">' + esc((it.pins && it.pins.note) || "") + (it.pins && it.pins.as_of ? " As of " + esc(it.pins.as_of) + "." : "") + "</p>";
+  }
+  function drawPins() {
+    var src = ensureSource();
+    removeEnts(st.pinEnts);
+    var it = current();
+    if (!src || !it) { requestRender(); return; }
+    var C = root.Cesium;
+    pinList(it).forEach(function (x) {
+      if (st.pinOn[x.cat] === false || !isFinite(x.lat) || !isFinite(x.lon)) return;
+      var c = PIN_CATS[x.cat];
+      var e = src.entities.add({
+        name: x.name,
+        position: C.Cartesian3.fromDegrees(x.lon, x.lat),
+        billboard: {
+          image: pinIcon(c.shape, c.color, x.hollow),
+          width: 18, height: 18,
+          heightReference: C.HeightReference.CLAMP_TO_GROUND,
+          disableDepthTestDistance: NEAR_NO_DEPTH
+        },
+        label: {
+          text: plain(x.name),
+          font: "11px 'IBM Plex Mono', monospace",
+          fillColor: C.Color.fromCssColorString("#d7e6ea"),
+          outlineColor: C.Color.fromCssColorString("#0b1218"),
+          outlineWidth: 3,
+          style: C.LabelStyle.FILL_AND_OUTLINE,
+          pixelOffset: new C.Cartesian2(12, 0),
+          horizontalOrigin: C.HorizontalOrigin.LEFT,
+          distanceDisplayCondition: new C.DistanceDisplayCondition(0, 9.0e6),
+          heightReference: C.HeightReference.CLAMP_TO_GROUND,
+          disableDepthTestDistance: NEAR_NO_DEPTH
+        }
+      });
+      e._hz = { type: "pin", cat: x.cat, pin: x.pin };
+      st.pinEnts.push(e);
+    });
+    requestRender();
+  }
+  function openPin(it, cat, p) {
+    var c = PIN_CATS[cat] || { label: "", color: it.color };
+    var html;
+    if (p.country) {
+      html = '<p class="hz-card-kicker">' + esc(it.name) + " · " + esc(c.label) + "</p>" +
+        '<p class="hz-place-line">Country level only. The pin marks the country, not a site.</p>' +
+        "<p>" + esc(p.summary) + "</p>" +
+        (p.destroyed ? '<p class="hz-ended">' + esc(p.destroyed) + "</p>" : "") +
+        '<dl class="hz-facts hz-pin-facts"><div><dt>Status</dt><dd>' + esc(STATUS_TEXT[p.status] || p.status) + "</dd></div>" +
+        "<div><dt>As of</dt><dd>" + esc(p.as_of || (it.pins && it.pins.as_of) || "") + "</dd></div>" +
+        "<div><dt>Source</dt><dd>" + esc(p.source || "") + "</dd></div></dl>";
+    } else {
+      html = '<p class="hz-card-kicker">' + esc(it.name) + " · " + esc(c.label) + (p.years ? " · " + esc(p.years) : "") + "</p>" +
+        '<p class="hz-place-line">' + esc(p.place) + "</p><p>" + esc(p.summary) + "</p>";
+    }
+    html += sourcesHtml({ sources: (it.pins && it.pins.sources) || it.sources || [] });
+    showCard(p.country || p.name, c.color, html);
+  }
+
+  // ------------------------------------------------------------------ Nuke layer pins (sims/nuclear.json)
+  var NUKE_URL = "/sims/nuclear.json?v=20261128p4";
+  var NUKE_SHAPES = { site: "star", attack: "diamond", state: "square", nato: "triangle" };
+  function nukeSource() {
+    var v = viewer();
+    if (!v || !root.Cesium) return null;
+    if (!st.nuke.source) {
+      st.nuke.source = new root.Cesium.CustomDataSource("nuke-history");
+      v.dataSources.add(st.nuke.source);
+    }
+    return st.nuke.source;
+  }
+  function loadNuke() {
+    if (st.nuke.data) return Promise.resolve(st.nuke.data);
+    if (!st.nuke.loading) {
+      st.nuke.loading = fetch(NUKE_URL, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("nuclear.json " + r.status);
+        return r.json();
+      }).then(function (d) { st.nuke.data = d; return d; }).catch(function (e) { st.nuke.loading = null; throw e; });
+    }
+    return st.nuke.loading;
+  }
+  function nukeItems(d) {
+    var out = [];
+    (d.sites || []).forEach(function (x) { out.push({ cat: x.cat || "site", x: x, name: x.name + (x.date ? " · " + x.date : "") }); });
+    (d.states || []).forEach(function (x) { out.push({ cat: "state", x: x, name: x.country + (x.status === "undeclared" ? " (undeclared)" : "") }); });
+    (d.nato || []).forEach(function (x) { out.push({ cat: "nato", x: x, name: x.country + " · NATO sharing" }); });
+    return out;
+  }
+  function drawNuke() {
+    var src = nukeSource();
+    if (!src) return;
+    src.entities.removeAll();
+    var d = st.nuke.data;
+    renderNukeLegend();
+    if (!st.nuke.on || !d) { requestRender(); return; }
+    var C = root.Cesium;
+    nukeItems(d).forEach(function (n) {
+      if (st.nuke.on_[n.cat] === false) return;
+      var cat = (d.categories && d.categories[n.cat]) || { color: "#facc15" };
+      var e = src.entities.add({
+        name: n.name,
+        position: C.Cartesian3.fromDegrees(n.x.lon, n.x.lat),
+        billboard: {
+          image: pinIcon(NUKE_SHAPES[n.cat] || "square", cat.color, n.cat === "state" && n.x.status === "undeclared"),
+          width: n.cat === "site" || n.cat === "attack" ? 22 : 18, height: n.cat === "site" || n.cat === "attack" ? 22 : 18,
+          heightReference: C.HeightReference.CLAMP_TO_GROUND,
+          disableDepthTestDistance: NEAR_NO_DEPTH
+        },
+        label: {
+          text: plain(n.name),
+          font: "11px 'IBM Plex Mono', monospace",
+          fillColor: C.Color.fromCssColorString("#f1e7c9"),
+          outlineColor: C.Color.fromCssColorString("#0b1218"),
+          outlineWidth: 3,
+          style: C.LabelStyle.FILL_AND_OUTLINE,
+          pixelOffset: new C.Cartesian2(13, 0),
+          horizontalOrigin: C.HorizontalOrigin.LEFT,
+          distanceDisplayCondition: new C.DistanceDisplayCondition(0, 1.2e7),
+          heightReference: C.HeightReference.CLAMP_TO_GROUND,
+          disableDepthTestDistance: NEAR_NO_DEPTH
+        }
+      });
+      e._nk = n;
+      st.nuke.ents.push(e);
+    });
+    requestRender();
+  }
+  function setNukePins(on) {
+    st.nuke.on = Boolean(on);
+    if (st.nuke.on) st.nuke.legendClosed = false;
+    if (!st.nuke.on) { drawNuke(); return Promise.resolve(); }
+    return loadNuke().then(drawNuke).catch(function (e) { if (root.console) console.warn("Nuclear pins failed", e); });
+  }
+  function renderNukeLegend() {
+    var box = $("nk-legend");
+    var d = st.nuke.data;
+    if (!box) {
+      var host = $("cesium") || document.body;
+      box = document.createElement("div");
+      box.id = "nk-legend";
+      box.className = "nk-legend";
+      box.hidden = true;
+      host.appendChild(box);
+      box.addEventListener("change", function (e) {
+        var k = e.target && e.target.getAttribute("data-nk-cat");
+        if (!k) return;
+        st.nuke.on_[k] = Boolean(e.target.checked);
+        drawNuke();
+      });
+      box.addEventListener("click", function (e) {
+        if (e.target.closest("[data-nk-close]")) { st.nuke.legendClosed = true; box.hidden = true; }
+      });
+    }
+    box.hidden = !st.nuke.on || !d || st.nuke.legendClosed;
+    if (box.hidden) return;
+    box.innerHTML = '<div class="nk-head"><strong>Nuclear history pins</strong><button type="button" class="pin-card-close" data-nk-close aria-label="Close">×</button></div>' +
+      Object.keys(d.categories || {}).map(function (k) {
+        var c = d.categories[k];
+        return '<label class="hz-check hz-pin-row"><input type="checkbox" data-nk-cat="' + attr(k) + '"' + (st.nuke.on_[k] !== false ? " checked" : "") + '> <img class="hz-pin-ico" alt="" src="' + attr(pinIcon(NUKE_SHAPES[k] || "square", c.color)) + '"> ' + esc(c.label) + "</label>";
+      }).join("") +
+      '<p class="hz-legend-note">Hollow square: undeclared. Country pins sit at the country\'s center; no weapon locations. Sources: Arms Control Association, FAS, US DOE, RERF.</p>';
+  }
+  function nukePicked(position) {
+    var v = viewer();
+    if (!st.nuke.on || !v || !position || !st.nuke.source) return null;
+    var picked = null;
+    try { picked = v.scene.pick(position); } catch (e) { return null; }
+    var ent = picked && (picked.id || (picked.primitive && picked.primitive.id));
+    return ent && ent._nk && st.nuke.source.entities.contains(ent) ? ent._nk : null;
+  }
+  function ownsNukePick(position) { return Boolean(nukePicked(position)); }
+  function handleNukeClick(position) {
+    var n = nukePicked(position);
+    if (!n) return false;
+    openNuke(n);
+    return true;
+  }
+  function openNuke(n) {
+    var d = st.nuke.data || {};
+    var cat = (d.categories && d.categories[n.cat]) || { label: "", color: "#facc15" };
+    var x = n.x;
+    var html = '<p class="hz-card-kicker">' + esc(cat.label) + (x.date ? " · " + esc(x.date) : "") + "</p>";
+    if (x.country) {
+      html += '<p class="hz-place-line">Country level only. The pin marks the country, not a site.</p><p>' + esc(x.summary) + "</p>" +
+        '<dl class="hz-facts hz-pin-facts"><div><dt>Status</dt><dd>' + esc(STATUS_TEXT[x.status] || x.status) + "</dd></div>" +
+        (x.first_test ? "<div><dt>First test</dt><dd>" + esc(x.first_test) + "</dd></div>" : "") +
+        "<div><dt>As of</dt><dd>" + esc(x.as_of || "") + "</dd></div><div><dt>Source</dt><dd>" + esc(x.source || "") + "</dd></div></dl>";
+      html += sourcesHtml({ sources: d.sources || [] });
+    } else {
+      html += '<p class="hz-place-line">' + esc(x.place) + "</p><p>" + esc(x.summary) + "</p>";
+      (x.images || []).forEach(function (im) {
+        if (!/^\/media\/[\w\/.-]+$/.test(String(im.src || ""))) return; // local files only
+        html += '<figure class="hz-fig"><img src="' + attr(im.src) + '" alt="' + attr(plain(im.alt)) + '" loading="lazy" decoding="async"><figcaption>' + esc(im.credit) + "</figcaption></figure>";
+      });
+      if (x.deaths && x.deaths.length) {
+        html += "<h3>Deaths</h3><dl class=\"hz-facts hz-pin-facts\">" + x.deaths.map(function (r) {
+          return "<div><dt>" + esc(r.k) + "</dt><dd>" + esc(r.v) + "</dd></div>";
+        }).join("") + "</dl>";
+      }
+      (x.sections || []).forEach(function (sec) { html += "<h3>" + esc(sec.h) + "</h3><p>" + esc(sec.p) + "</p>"; });
+      html += sourcesHtml({ sources: x.sources || [] });
+    }
+    showCard(x.country || x.name, cat.color, html, "Public-education history from public sources. Not a planning tool.");
+  }
+
   function drawHistory() {
+    drawPins();
     var src = ensureSource();
     removeEnts(st.histEnts);
     var it = current();
@@ -1030,6 +1286,7 @@
   function deactivate() {
     clearOrigin();
     removeEnts(st.histEnts);
+    removeEnts(st.pinEnts);
     hideCard();
     st.mode = null;
     requestRender();
@@ -1057,6 +1314,7 @@
     var ent = picked && (picked.id || (picked.primitive && picked.primitive.id));
     if (ent && ent._hz) {
       if (ent._hz.type === "history") { openHistory(it, ent._hz.history); return true; }
+      if (ent._hz.type === "pin") { openPin(it, ent._hz.cat, ent._hz.pin); return true; }
       if (ent._hz.type === "about" || ent._hz.type === "step") { openAbout(it); return true; }
     }
     var cart = v.camera.pickEllipsoid(position, v.scene.globe.ellipsoid);
@@ -1097,11 +1355,35 @@
     selectItem: selectItem,
     placeAt: placeAt,
     setStep: setStep,
+    setNukePins: setNukePins,
+    // Camera and pin helpers (used by the QA script).
+    flyTo: function (lon, lat, km) {
+      var v = viewer();
+      if (v) v.camera.flyTo({ destination: root.Cesium.Cartesian3.fromDegrees(lon, lat, (km || 2000) * 1000), duration: 0.8 });
+    },
+    pinXY: function (name) {
+      var v = viewer();
+      if (!v) return null;
+      var all = (st.source ? st.source.entities.values : []).concat(st.nuke.source ? st.nuke.source.entities.values : []);
+      var e = all.filter(function (x) { return x.name === name && (x._nk || (x._hz && x._hz.type === "pin")); })[0];
+      if (!e) return null;
+      var w = root.Cesium.SceneTransforms.worldToWindowCoordinates(v.scene, e.position.getValue(v.clock.currentTime));
+      return w ? { x: w.x, y: w.y } : null;
+    },
+    pinLonLat: function (name) {
+      var all = (st.source ? st.source.entities.values : []).concat(st.nuke.source ? st.nuke.source.entities.values : []);
+      var e = all.filter(function (x) { return x.name === name && (x._nk || (x._hz && x._hz.type === "pin")); })[0];
+      if (!e || !root.Cesium) return null;
+      var c = root.Cesium.Cartographic.fromCartesian(e.position.getValue(root.Cesium.JulianDate.now()));
+      return { lon: root.Cesium.Math.toDegrees(c.longitude), lat: root.Cesium.Math.toDegrees(c.latitude) };
+    },
+    ownsNukePick: ownsNukePick,
+    handleNukeClick: handleNukeClick,
     setSeq: setSeq,
     setPersonStep: setPersonStep,
     state: function () {
       var cur = current();
-      return { counter: cur && st.origin ? counterLine(cur) : null, care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, zones: st.zoneEnts.length };
+      return { counter: cur && st.origin ? counterLine(cur) : null, care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, pins: st.pinEnts.length, nukePins: st.nuke.source ? st.nuke.source.entities.values.length : 0, nukeOn: st.nuke.on, zones: st.zoneEnts.length };
     }
   };
 })(window);

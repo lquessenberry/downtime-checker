@@ -132,14 +132,6 @@
   "history_title": "Historical incidents",
   "history": [
     {
-      "name": "VX developed",
-      "years": "Early 1950s",
-      "place": "Porton Down, England",
-      "lat": 51.13,
-      "lon": -1.7,
-      "summary": "VX belongs to the 'V-series' of nerve agents, discovered by British chemists in the early 1950s and developed at the UK's Porton Down research site. The UK later gave up its chemical weapons."
-    },
-    {
       "name": "Skull Valley sheep deaths",
       "years": "1968",
       "place": "Skull Valley, Utah",
@@ -284,5 +276,74 @@
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
     "note": "VX is a chemical, not an infection, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate chemical casualties. Exposure depends on the incident, and the rings show only how the response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2024",
+    "developed": [
+      {
+        "name": "VX first developed",
+        "years": "Early 1950s",
+        "place": "Porton Down, England",
+        "lat": 51.13,
+        "lon": -1.7,
+        "summary": "British chemists discovered the V-series nerve agents in the early 1950s, and VX was developed at the UK's Porton Down research site. The UK gave up its offensive chemical weapons in the 1950s and later shared the work with the United States."
+      }
+    ],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Declared a chemical weapons stockpile, including VX and sarin, when it joined the Chemical Weapons Convention in 1997.",
+        "as_of": "Jul 2023",
+        "source": "OPCW; Arms Control Association",
+        "destroyed": "Destroyed: the last declared US chemical weapons were destroyed in July 2023, verified by the OPCW."
+      },
+      {
+        "country": "Russia",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "declared",
+        "summary": "Declared the world's largest chemical weapons stockpile, inherited from the Soviet Union, including VX-type agent and sarin.",
+        "as_of": "Sep 2017",
+        "source": "OPCW; Arms Control Association",
+        "destroyed": "Destroyed: the OPCW verified destruction of Russia's declared stockpile in September 2017. Russia was later found responsible for Novichok nerve agent poisonings."
+      },
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "declared",
+        "summary": "Produced and used chemical weapons, including sarin, during the 1980–1988 Iran-Iraq war. UN inspectors also found VX production.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association; OPCW",
+        "destroyed": "Destroyed: stockpiles were destroyed under UN supervision in the 1990s; Iraq joined the CWC in 2009 and the OPCW confirmed destruction of remnants in 2018."
+      },
+      {
+        "country": "North Korea",
+        "lat": 40.3,
+        "lon": 127.4,
+        "status": "suspected",
+        "summary": "Not a member of the Chemical Weapons Convention. Widely assessed to have a chemical weapons program; Malaysia said VX was used in the 2017 killing of Kim Jong-nam.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chemical and Biological Weapons Status at a Glance (last reviewed November 2024)",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-28"
+      },
+      {
+        "title": "What is a Chemical Weapon?",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+        "accessed": "2026-11-28"
+      }
+    ]
   }
 }

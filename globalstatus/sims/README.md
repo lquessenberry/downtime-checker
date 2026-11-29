@@ -68,11 +68,31 @@
      **No** `estimate`, `cfr`, `population` or other casualty fields. Chemical zones may hold or
      shrink over the stages, never grow.
 5. Write the stage estimates: `python3 scripts/sims/sim_model.py --write globalstatus/sims/items/<id>.json`.
-6. Add one entry to `catalog.json` `items` (`id`, `mode`, `group`, `name`, `class`, `file`).
+6. **Map pins (`pins`, every item):** shown when the item is active, each category toggleable in the HUD.
+   - `note` (must say pins are country level), `as_of` (e.g. `Nov 2024`), `sources` (https URLs; shown as
+     text only, never as links).
+   - `origin`: where it was first identified or emerged, if known (`name`, `years`, `place`, `lat`, `lon`, `summary`).
+   - `developed` (required for chemical weapons): where it was first developed or made, same fields.
+   - `possession`: countries publicly declared, reported or suspected to have (or have had) a program or
+     stockpile. **Country level only**, at the country's center: `country`, `lat`, `lon`, `status`
+     (`declared` / `reported` / `suspected`), `summary`, `as_of`, `source` (OPCW declarations, Arms Control
+     Association, NTI or CRS) and, if it ended, `destroyed` (e.g. "the last declared US chemical weapons were
+     destroyed in July 2023"); ended programs draw as hollow pins. No `place`, `site`, `facility` or `base` fields.
+7. Add one entry to `catalog.json` `items` (`id`, `mode`, `group`, `name`, `class`, `file`).
    For a biological agent, use `"mode": "chembio", "group": "biological"`; the BIOLOGICAL tab
    fills in on its own.
-7. Bump `version` in `catalog.json` (and `CATALOG_URL` in `hazard-sim.js`) so browsers refetch.
-8. Run `python3 -m unittest scripts/sims/test_sim_catalog.py`.
+8. Bump `version` in `catalog.json` (and `CATALOG_URL` in `hazard-sim.js`) so browsers refetch.
+9. Run `python3 -m unittest scripts/sims/test_sim_catalog.py`.
+
+## Nuke layer pins (`nuclear.json`)
+
+When the Nuke layer is on, `hazard-sim.js` draws pins from `nuclear.json`: historic sites (`sites`: Los Alamos,
+Trinity, and the Hiroshima and Nagasaki bombings with a `deaths` breakdown, `sections`, `images` and
+`sources`), the nine nuclear-armed states (`states`, Israel `undeclared`) and NATO nuclear-sharing hosts
+(`nato`), each with `as_of` and `source`, at country level only. Images must be public domain, saved
+under `globalstatus/media/nuclear/` (resized, about 800 px) with a credit line; cards never link out. No weapon
+design details beyond "uranium-235 gun-type" and "plutonium-239 implosion", no yields and no locations of weapons
+within countries. The test checks all of this.
 
 ## Safety scope (strict)
 
