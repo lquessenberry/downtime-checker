@@ -1,0 +1,214 @@
+=== REDO ===
+
+ID: tsar-designed
+NAME: Tsar Bomba (100 Mt design version)
+ORIGIN_COUNTRY: Soviet Union
+ORIGIN_YEAR: 1961
+ORIGIN_YEAR_MEANS: design and test year
+STATUS_LINE: Never fielded
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · gravity bomb · designed 100 Mt
+DETAILS: The full-yield design version of the Tsar Bomba was developed at Arzamas-16 under the direction of Andrei Sakharov and colleagues. Public sources state the design was prepared for a yield of up to 100 megatons. Before the October 1961 test the device was modified to reduce the yield to approximately 50 megatons. No operational full-yield version was produced or fielded. The project remained a one-time demonstration article.
+HISTORY: 
+Arzamas-16 design | 1961 | Sarov (Arzamas-16), Nizhny Novgorod Oblast, Russia | 54.922 | 43.344 | Primary design and assembly location | https://www.britannica.com/topic/Tsar-Bomba
+Olenya airfield | 1961 | Olenya airfield, Kola Peninsula, Murmansk Oblast, Russia | 68.151 | 33.465 | Modified Tu-95V took off for the test | https://www.britannica.com/topic/Tsar-Bomba
+Sukhoy Nos test | 1961 | Cape Sukhoy Nos, Severny Island, Novaya Zemlya, Russia | 73.807 | 54.982 | Site of the actual 50 Mt airburst | https://en.wikipedia.org/wiki/Tsar_Bomba
+ACCIDENTS: NONE_DOCUMENTED
+NOTE: Designed yield commonly cited as 100 Mt; tested at ~50 Mt. CONFIDENCE: high.
+SOURCES: 
+Tsar Bomba | Britannica | https://www.britannica.com/topic/Tsar-Bomba | accessed 2026-11-29
+Tsar Bomba | Wikipedia | https://en.wikipedia.org/wiki/Tsar_Bomba | accessed 2026-11-29
+Tsar Bomba | Nuclear Weapon Archive | https://nuclearweaponarchive.org/Russia/TsarBomba.html | accessed 2026-11-29
+Sukhoy Nos | Wikipedia | https://en.wikipedia.org/wiki/Sukhoy_Nos | accessed 2026-11-29
+Novaya Zemlya | Wikipedia | https://en.wikipedia.org/wiki/Novaya_Zemlya | accessed 2026-11-29
+
+=====
+ID: w39
+NAME: W39
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1957
+ORIGIN_YEAR_MEANS: first entry into service
+STATUS_LINE: Out of service 1966
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · warhead / gravity bomb · 3.8 Mt
+DETAILS: The W39 was developed at Los Alamos as a high-yield warhead that armed the Mark 39 gravity bomb, the Redstone short-range ballistic missile, and the SM-62 Snark cruise missile. Production of the Mark 39 bomb ran from 1957 to 1959. Retirement of the Mark 39 began in 1962 and was completed in November 1966. Separate W39 warheads for Redstone and Snark were retired earlier, by 1963 and 1965 respectively.
+HISTORY: 
+Los Alamos development | 1950s | Los Alamos, New Mexico, United States | 35.875 | -106.324 | Design and production center | https://en.wikipedia.org/wiki/Mark_39_nuclear_bomb
+Goldsboro accident | 1961 | Goldsboro, North Carolina, United States | 35.493 | -77.981 | B-52 carrying two Mark 39s crashed; one partially recovered | https://en.wikipedia.org/wiki/1961_Goldsboro_B-52_crash
+National Museum of the USAF | present | Dayton, Ohio, United States | 39.781 | -84.110 | Mark 39 casing on public display | https://en.wikipedia.org/wiki/Mark_39_nuclear_bomb
+ACCIDENTS: 
+1961-01-24 | Goldsboro, North Carolina, United States | 35.493 | -77.981 | B-52 broke up carrying two Mark 39 bombs | partly recovered | https://en.wikipedia.org/wiki/1961_Goldsboro_B-52_crash
+NOTE: Yield listed as 3.8 Mt in multiple sources. Retirement completed November 1966. CONFIDENCE: high.
+SOURCES: 
+Mark 39 nuclear bomb | Wikipedia | https://en.wikipedia.org/wiki/Mark_39_nuclear_bomb | accessed 2026-11-29
+B39 / Mk.39 / W39 | GlobalSecurity | https://www.globalsecurity.org/wmd/systems/mk39.htm | accessed 2026-11-29
+1961 Goldsboro B-52 crash | Wikipedia | https://en.wikipedia.org/wiki/1961_Goldsboro_B-52_crash | accessed 2026-11-29
+Nuclear Weapon Archive | https://nuclearweaponarchive.org/Usa/Weapons/Allbombs.html | accessed 2026-11-29
+National Museum of the USAF | https://www.nationalmuseum.af.mil/ | accessed 2026-11-29
+
+=====
+ID: w53
+NAME: W53
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1962
+ORIGIN_YEAR_MEANS: first deployment on Titan II
+STATUS_LINE: Out of service 1987
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · ICBM warhead · 9 Mt
+DETAILS: The W53 was developed at Los Alamos and armed the Titan II intercontinental ballistic missile. Approximately 65 warheads were produced. The system was deployed in underground silos in Arizona, Kansas, and Arkansas from 1963 until the final Titan II was deactivated in 1987. In September 1980 a fuel leak caused a Titan II to explode in its silo near Damascus, Arkansas; the warhead was ejected and later recovered intact.
+HISTORY: 
+Damascus accident | 1980 | Damascus, Arkansas, United States | 35.392 | -92.412 | Titan II exploded in silo; W53 recovered | https://en.wikipedia.org/wiki/1980_Damascus_Titan_missile_explosion
+Little Rock AFB area | 1963–1987 | Little Rock Air Force Base, Arkansas, United States | 34.918 | -92.146 | One of three Titan II wings | https://en.wikipedia.org/wiki/LGM-25C_Titan_II
+National Museum of the USAF | present | Dayton, Ohio, United States | 39.781 | -84.110 | W53 on public display | https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/579635/w53-thermonuclear-bomb/
+ACCIDENTS: 
+1980-09-19 | Damascus, Arkansas, United States | 35.392 | -92.412 | Fuel leak caused explosion; warhead ejected | recovered | https://en.wikipedia.org/wiki/1980_Damascus_Titan_missile_explosion
+NOTE: Yield reported as 9 Mt. Last missile removed 1987. CONFIDENCE: high.
+SOURCES: 
+W53 | Wikipedia | https://en.wikipedia.org/wiki/W53 | accessed 2026-11-29
+LGM-25C Titan II | Wikipedia | https://en.wikipedia.org/wiki/LGM-25C_Titan_II | accessed 2026-11-29
+Titan II | CSIS Missile Threat | https://missilethreat.csis.org/missile/titan-ii/ | accessed 2026-11-29
+Damascus accident | Wikipedia | https://en.wikipedia.org/wiki/1980_Damascus_Titan_missile_explosion | accessed 2026-11-29
+National Museum of the USAF | https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/579635/w53-thermonuclear-bomb/ | accessed 2026-11-29
+
+=====
+ID: w59
+NAME: W59
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1962
+ORIGIN_YEAR_MEANS: first deployment on Minuteman I
+STATUS_LINE: Out of service 1969
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · ICBM warhead · 1 Mt
+DETAILS: The W59 was developed at Los Alamos and armed the Minuteman I intercontinental ballistic missile. It entered service in 1962 with a yield of approximately 1 megaton. The warhead was retired by the end of the 1960s as later Minuteman systems and warheads entered service. Open sources provide limited additional detail on exact production numbers.
+HISTORY: 
+Los Alamos development | 1950s–1960s | Los Alamos, New Mexico, United States | 35.875 | -106.324 | Design center | https://en.wikipedia.org/wiki/W59
+Minuteman I deployment | 1962–1969 | Multiple U.S. ICBM fields | NOT_PUBLISHED (no single public coordinate published for this warhead) | Operational period | https://en.wikipedia.org/wiki/W59
+ACCIDENTS: NONE_DOCUMENTED
+NOTE: Yield commonly listed as ~1 Mt. Exact final retirement year given as end of 1960s. CONFIDENCE: medium.
+SOURCES: 
+W59 | Wikipedia | https://en.wikipedia.org/wiki/W59 | accessed 2026-11-29
+Nuclear Weapon Archive | https://nuclearweaponarchive.org/Usa/Weapons/Allbombs.html | accessed 2026-11-29
+FAS Nuclear Notebook | https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces/ | accessed 2026-11-29
+DOE historical summaries | https://www.energy.gov/nnsa/articles/ | accessed 2026-11-29
+CSIS Missile Threat | https://missilethreat.csis.org/missile/minuteman-i/ | accessed 2026-11-29
+
+=====
+ID: b61-mod3
+NAME: B61 Mod 3
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1979
+ORIGIN_YEAR_MEANS: first production
+STATUS_LINE: Still in service
+STATUS_AS_OF: 2026
+CARD_SUBTITLE: Nuclear · gravity bomb · 0.3 to 170 kt
+DETAILS: The B61 Mod 3 is a tactical version of the B61 family developed at Los Alamos. Production began in 1979. It has been deployed primarily in Europe under NATO nuclear sharing arrangements. Later life-extension programs (B61-12 and B61-13) are replacing older modifications, but public sources list Mod 3 as still present in the stockpile as of 2026.
+HISTORY: 
+Los Alamos design | 1960s–1970s | Los Alamos, New Mexico, United States | 35.875 | -106.324 | B61 family development center | https://en.wikipedia.org/wiki/B61_nuclear_bomb
+Pantex Plant | 1970s–present | Amarillo, Texas, United States | 35.319 | -101.559 | Final assembly location for B61 family | https://en.wikipedia.org/wiki/Pantex
+European NATO bases | 1979–present | Multiple bases in Europe | NOT_PUBLISHED (specific nuclear storage coordinates not published) | Tactical deployment | https://en.wikipedia.org/wiki/B61_nuclear_bomb
+ACCIDENTS: NONE_DOCUMENTED for Mod 3 specifically
+NOTE: Yield options listed as 0.3, 1.5, 60 or 170 kt. Being succeeded by B61-12/13. CONFIDENCE: high on continued service.
+SOURCES: 
+B61 nuclear bomb | Wikipedia | https://en.wikipedia.org/wiki/B61_nuclear_bomb | accessed 2026-11-29
+NNSA B61-12 completion | Department of Energy | https://www.energy.gov/nnsa/articles/nnsa-completes-b61-12-life-extension-program | accessed 2026-11-29
+B61-12 Fact Sheet | NNSA | https://www.energy.gov/sites/default/files/2021-12/B61-12%20Fact%20Sheet%20December%202021.pdf | accessed 2026-11-29
+FAS Nuclear Notebook | https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces/ | accessed 2026-11-29
+Sandia National Laboratories | https://www.sandia.gov/ | accessed 2026-11-29
+
+=====
+ID: b61-mod7
+NAME: B61 Mod 7
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1985
+ORIGIN_YEAR_MEANS: first production
+STATUS_LINE: Still in service
+STATUS_AS_OF: 2026
+CARD_SUBTITLE: Nuclear · gravity bomb · up to 340 kt
+DETAILS: The B61 Mod 7 is a strategic version of the B61 family developed at Los Alamos. Production began in 1985. It has been deployed on U.S. strategic bombers. Newer B61-12 and B61-13 variants are replacing older modifications, but public sources list Mod 7 as still present in the stockpile as of 2026.
+HISTORY: 
+Los Alamos design | 1970s–1980s | Los Alamos, New Mexico, United States | 35.875 | -106.324 | B61 family development | https://en.wikipedia.org/wiki/B61_nuclear_bomb
+Pantex Plant | 1980s–present | Amarillo, Texas, United States | 35.319 | -101.559 | Final assembly location | https://en.wikipedia.org/wiki/Pantex
+Strategic bomber bases | 1985–present | U.S. Air Force bases | NOT_PUBLISHED (specific nuclear storage coordinates not published) | Strategic stockpile | https://en.wikipedia.org/wiki/B61_nuclear_bomb
+ACCIDENTS: NONE_DOCUMENTED
+NOTE: Yield options include up to 340 kt. Being succeeded by B61-12/13. CONFIDENCE: high.
+SOURCES: 
+B61 nuclear bomb | Wikipedia | https://en.wikipedia.org/wiki/B61_nuclear_bomb | accessed 2026-11-29
+NNSA B61-12 completion | Department of Energy | https://www.energy.gov/nnsa/articles/nnsa-completes-b61-12-life-extension-program | accessed 2026-11-29
+B61-12 Fact Sheet | NNSA | https://www.energy.gov/sites/default/files/2021-12/B61-12%20Fact%20Sheet%20December%202021.pdf | accessed 2026-11-29
+FAS Nuclear Notebook | https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces/ | accessed 2026-11-29
+Sandia National Laboratories | https://www.sandia.gov/ | accessed 2026-11-29
+
+=====
+ID: w76
+NAME: W76
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1978
+ORIGIN_YEAR_MEANS: first deployment
+STATUS_LINE: Still in service
+STATUS_AS_OF: 2026
+CARD_SUBTITLE: Nuclear · SLBM warhead · 90–100 kt
+DETAILS: The W76 was developed at Los Alamos and entered service in 1978 on the Trident I submarine-launched ballistic missile. It later armed the Trident II. The original yield was 100 kilotons; the life-extended W76-1 is listed at 90 kilotons. A low-yield W76-2 variant (approximately 5–7 kt) was introduced in 2019. The warhead remains in service on U.S. ballistic missile submarines based at Kings Bay, Georgia, and Bangor, Washington.
+HISTORY: 
+Kings Bay | 1978–present | Naval Submarine Base Kings Bay, Georgia, United States | 30.799 | -81.522 | Atlantic SSBN base for Trident | https://en.wikipedia.org/wiki/W76
+Bangor | 1978–present | Naval Base Kitsap-Bangor, Washington, United States | 47.723 | -122.713 | Pacific SSBN base for Trident | https://en.wikipedia.org/wiki/W76
+Los Alamos design | 1970s | Los Alamos, New Mexico, United States | 35.875 | -106.324 | Development center | https://nuclearweaponarchive.org/Usa/Weapons/W76.html
+ACCIDENTS: NONE_DOCUMENTED for operational W76
+NOTE: Original yield 100 kt; W76-1 90 kt; W76-2 ~5–7 kt. CONFIDENCE: high.
+SOURCES: 
+W76 | Wikipedia | https://en.wikipedia.org/wiki/W76 | accessed 2026-11-29
+The W76 Warhead | Nuclear Weapon Archive | https://nuclearweaponarchive.org/Usa/Weapons/W76.html | accessed 2026-11-29
+FAS Nuclear Notebook | https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces/ | accessed 2026-11-29
+NNSA W76 updates | Department of Energy | https://www.energy.gov/nnsa/ | accessed 2026-11-29
+SIPRI Yearbook | https://www.sipri.org/yearbook | accessed 2026-11-29
+
+=====
+ID: w80
+NAME: W80
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1981
+ORIGIN_YEAR_MEANS: first deployment on ALCM
+STATUS_LINE: Still in service
+STATUS_AS_OF: 2026
+CARD_SUBTITLE: Nuclear · cruise missile warhead · 5 or 150 kt
+DETAILS: The W80 was developed at Lawrence Livermore National Laboratory and entered service in 1981 on the AGM-86 Air-Launched Cruise Missile. It later armed the AGM-129 Advanced Cruise Missile and the nuclear Tomahawk sea-launched cruise missile. Public sources list selectable yields of 5 or 150 kilotons. A life-extension version (W80-4) is in production for the future Long-Range Standoff missile. The warhead remains in the U.S. stockpile as of 2026.
+HISTORY: 
+Los Alamos / Livermore design | 1970s–1980s | Los Alamos, New Mexico, United States | 35.875 | -106.324 | Development centers | https://en.wikipedia.org/wiki/W80_(nuclear_warhead)
+Pantex Plant | 1980s–present | Amarillo, Texas, United States | 35.319 | -101.559 | Final assembly location | https://en.wikipedia.org/wiki/Pantex
+Strategic bomber bases | 1981–present | U.S. Air Force bases | NOT_PUBLISHED (specific nuclear storage coordinates not published) | ALCM deployment | https://en.wikipedia.org/wiki/W80_(nuclear_warhead)
+ACCIDENTS: NONE_DOCUMENTED
+NOTE: Yields listed as 5 or 150 kt. CONFIDENCE: high.
+SOURCES: 
+W80 | Wikipedia | https://en.wikipedia.org/wiki/W80_(nuclear_warhead) | accessed 2026-11-29
+The W80 Warhead | Nuclear Weapon Archive | https://nuclearweaponarchive.org/Usa/Weapons/W80.html | accessed 2026-11-29
+NNSA W80-4 progress | Department of Energy | https://www.energy.gov/nnsa/articles/nnsa-completes-all-planned-components-w80-4-building-momentum-toward-first-production | accessed 2026-11-29
+FAS Nuclear Notebook | https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces/ | accessed 2026-11-29
+SIPRI Yearbook | https://www.sipri.org/yearbook | accessed 2026-11-29
+
+FIX NOTE (ivy-king takeoff):
+Official DTRA and DNA reports state the Air Force aircraft, including the drop B-36, operated primarily from Kwajalein. Example: “Most of the remaining military were Air Force personnel who were based at Kwajalein.” (DTRA Operation Ivy summary). Both locations are listed as separate rows in prior output. Working official URLs: https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/8-IVY%20-%202021.pdf and https://www.osti.gov/opennet/servlets/purl/16367225.pdf
+
+=== K5 ===
+
+ID: w87
+NAME: W87
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1986
+ORIGIN_YEAR_MEANS: first deployment on Peacekeeper
+STATUS_LINE: Still in service
+STATUS_AS_OF: 2026
+CARD_SUBTITLE: Nuclear · ICBM warhead · 300 kt
+DETAILS: The W87 was developed at Lawrence Livermore National Laboratory and entered service in 1986 on the LGM-118 Peacekeeper ICBM. After the Peacekeeper was retired, the warhead was transferred to the Minuteman III. A life-extension program (W87-1) is underway for the future Sentinel ICBM. Public sources list the yield as approximately 300 kilotons. The warhead remains in the U.S. stockpile as of 2026.
+HISTORY: 
+F.E. Warren AFB | 1986–present | F.E. Warren Air Force Base, Wyoming, United States | 41.133 | -104.867 | One of three Minuteman III bases | https://en.wikipedia.org/wiki/W87
+Los Alamos / Livermore | 1970s–1980s | Los Alamos, New Mexico, United States | 35.875 | -106.324 | Development centers | https://en.wikipedia.org/wiki/W87
+Pantex Plant | 1980s–present | Amarillo, Texas, United States | 35.319 | -101.559 | Final assembly | https://en.wikipedia.org/wiki/Pantex
+ACCIDENTS: NONE_DOCUMENTED
+NOTE: Yield listed as 300 kt. CONFIDENCE: high.
+SOURCES: 
+W87 | Wikipedia | https://en.wikipedia.org/wiki/W87 | accessed 2026-11-29
+FAS Nuclear Notebook | https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces/ | accessed 2026-11-29
+NNSA | https://www.energy.gov/nnsa/ | accessed 2026-11-29
+Nuclear Weapon Archive | https://nuclearweaponarchive.org/Usa/Weapons/W87.html | accessed 2026-11-29
+SIPRI Yearbook | https://www.sipri.org/yearbook | accessed 2026-11-29
+
+CONTINUE_FROM: w78
