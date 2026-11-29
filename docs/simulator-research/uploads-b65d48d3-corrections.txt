@@ -1,0 +1,396 @@
+HAZARD SIMULATOR DATASET - CORRECTED ITEMS ONLY
+Public-education facts only. No LD50 or doses, no production details, no facility locations.
+Access date for all sources: 2026-11-29
+Only items that required correction are included. Each item is complete in the full fill-in format.
+
+=====
+
+ID: measles
+NAME: Measles
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Measles virus
+CLASS_LINE: Highly contagious viral disease
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Viral disease
+- who is affected: Unvaccinated people, especially young children
+- how it enters the body: Respiratory droplets or airborne transmission
+- incubation: Usually 10 to 14 days
+- illness length: About 7 to 10 days of illness
+- case fatality: About 0.1 to 0.2 percent with care; higher without care
+- vaccine or antidote: Highly effective vaccine available
+- classification: Vaccine-preventable disease
+
+OVERVIEW: Measles is one of the most contagious human diseases. It spreads through the air and causes fever, rash, and can lead to pneumonia or encephalitis. Vaccination has made it rare in many places, but outbreaks still occur where vaccination rates are low.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus infects the respiratory tract and spreads through the body, causing a characteristic rash and suppressing the immune system temporarily.
+
+SYMPTOMS:
+- High fever
+- Cough, runny nose, and red eyes
+- Koplik spots in the mouth
+- Widespread rash
+- Possible pneumonia or encephalitis
+
+HOW_IT_SPREADS:
+- Airborne respiratory droplets
+- Highly contagious for several days before and after rash
+- Contact with contaminated surfaces
+- Not spread by casual brief outdoor contact in most cases
+
+TREATMENT:
+- Supportive care
+- Vitamin A in some settings
+- Isolation
+- Vaccination of contacts if eligible
+
+PROTECTIVE_ACTIONS:
+- Vaccination
+- Isolation of cases
+- Contact tracing
+- Seek medical care for fever and rash
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with an infected person | 10 | 14
+2. Incubation | 10 | 14 | Asymptomatic period | 10 | 14
+3. Early illness | 10 | 14 | Fever and respiratory symptoms begin | 3 | 5
+4. Rash | 14 | 18 | Rash appears and spreads | 3 | 5
+5. Outcome | 18 | 24 | Recovery or complications | NONE | NONE
+
+SPREAD_STEPS:
+1. Index case | 0 | First case becomes infectious
+2. Close contacts | 14 | Household and school contacts become ill
+3. Community growth | 30 | Cases increase in unvaccinated groups
+4. Control | 60 | Vaccination and isolation reduce transmission
+5. Resolution | 120 | Outbreak ends
+
+SPREAD_MODEL:
+R0_LOW: 12
+R0_TYPICAL: 15
+R0_HIGH: 18
+R0_SETTING: Unvaccinated populations
+SERIAL_INTERVAL_DAYS: 12
+CONTAGIOUS_FROM: before_rash
+INFECTIOUS_PERIOD_DAYS: 8
+CFR_WITH_CARE: 0.001
+CFR_WITH_CARE_SETTING: High-income settings with medical care
+CFR_WITHOUT_CARE: 0.05
+CFR_WITHOUT_CARE_SETTING: Pre-vaccine era or low-resource settings; published estimates of 1 to 5 percent or higher in malnourished populations (CDC and WHO historical data)
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 80
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: 2019 Samoa measles outbreak
+LARGEST_OUTBREAK_CASES: 5707
+LARGEST_OUTBREAK_DEATHS: 83
+LARGEST_OUTBREAK_DURATION_DAYS: 84
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/measles
+
+HISTORY:
+First description | 9th century | Persia | 32.427 | 53.688 | Measles was described by Persian physician Rhazes. | https://www.cdc.gov/measles/about/history.html
+Vaccine development | 1963 | United States | 38.907 | -77.037 | The first measles vaccine was licensed in the United States. | https://www.cdc.gov/measles/about/history.html
+Samoa outbreak | 2019 | Apia, Samoa | -13.833 | -171.767 | A large outbreak occurred with 5707 cases and 83 deaths. | https://www.who.int/emergencies/disease-outbreak-news/item/2019-DON217
+Elimination progress | 2000s | Multiple regions | 38.907 | -77.037 | Measles was declared eliminated in the Americas in 2016 before later reintroductions. | https://www.cdc.gov/measles/about/history.html
+
+PINS_ORIGIN:
+Persia | 9th century | Persia | 32.427 | 53.688 | First clear clinical description by Rhazes. | https://www.cdc.gov/measles/about/history.html
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Measles fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/measles | 2026-11-29
+CDC Measles history | CDC | https://www.cdc.gov/measles/about/history.html | 2026-11-29
+WHO Samoa outbreak report | WHO | https://www.who.int/emergencies/disease-outbreak-news/item/2019-DON217 | 2026-11-29
+Wikipedia 2019 Samoa measles outbreak | Wikipedia | https://en.wikipedia.org/wiki/2019_Samoa_measles_outbreak | 2026-11-29
+
+=====
+
+ID: hiv
+NAME: HIV
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Human immunodeficiency virus
+CLASS_LINE: Blood-borne and sexually transmitted viral infection
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure. Note: HIV is a chronic infection; the steps below model the first year only. Long-term progression without treatment occurs over years.
+
+FACTS:
+- type: Retroviral infection
+- who is affected: Anyone exposed to infected blood or body fluids
+- how it enters the body: Sexual contact, blood exposure, or mother-to-child transmission
+- incubation: Acute infection in 2 to 4 weeks; chronic phase can last years
+- illness length: Lifelong without cure
+- case fatality: Very high without treatment over years; low with antiretroviral therapy
+- vaccine or antidote: No vaccine; effective antiretroviral treatment available
+- classification: Chronic viral infection
+
+OVERVIEW: HIV attacks the immune system. Without treatment it progresses to AIDS. Modern treatment allows people to live long, healthy lives and prevents transmission. Global estimates from WHO and UNAIDS report approximately 41 million people living with HIV and 44.2 million deaths to date from HIV-related causes.
+
+WHAT_IT_DOES_IN_THE_BODY: HIV infects CD4 cells and gradually weakens the immune system if untreated.
+
+SYMPTOMS:
+- Acute flu-like illness in some people
+- Long asymptomatic period
+- Opportunistic infections if untreated
+- Weight loss and other AIDS-defining illnesses
+
+HOW_IT_SPREADS:
+- Sexual contact
+- Sharing needles or blood exposure
+- Mother-to-child during pregnancy, birth, or breastfeeding
+- Not spread by casual contact
+
+TREATMENT:
+- Antiretroviral therapy
+- Prevention of opportunistic infections
+- No cure
+
+PROTECTIVE_ACTIONS:
+- Condom use and pre-exposure prophylaxis
+- Avoid sharing needles
+- Testing and treatment
+- Mother-to-child prevention
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Sexual or blood exposure | 14 | 28
+2. Acute infection | 14 | 28 | Flu-like symptoms in some people | 7 | 14
+3. Early chronic | 42 | 90 | Virus establishes chronic infection | 90 | 180
+4. Asymptomatic period | 180 | 365 | Immune system gradually declines if untreated | 365 | 365
+5. Outcome | 365 | 365 | Continued chronic infection or progression toward AIDS without treatment | NONE | NONE
+
+SPREAD_STEPS:
+1. Index case | 0 | Newly infected person becomes infectious
+2. Close contacts | 30 | Sexual or injection partners become infected
+3. Network growth | 90 | Additional transmissions in high-risk networks
+4. Control | 180 | Testing, treatment, and prevention reduce new infections
+5. Resolution | 365 | Modeled first-year window ends; transmission continues without sustained interventions
+
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 2.5
+R0_HIGH: 4.0
+R0_SETTING: Sexual or injection networks without prevention
+SERIAL_INTERVAL_DAYS: 30
+CONTAGIOUS_FROM: acute_infection
+INFECTIOUS_PERIOD_DAYS: 365
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: With continuous antiretroviral therapy
+CFR_WITHOUT_CARE: 0.95
+CFR_WITHOUT_CARE_SETTING: Without treatment over many years; published estimates show nearly all untreated individuals progress to AIDS and death within 10 to 15 years (WHO historical data)
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 90
+INTERVENTION_R_REDUCTION_PERCENT: 70
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 365
+LARGEST_OUTBREAK_NAME: Global HIV epidemic as of 2025
+LARGEST_OUTBREAK_CASES: 41000000
+LARGEST_OUTBREAK_DEATHS: 44200000
+LARGEST_OUTBREAK_DURATION_DAYS: 16000
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+HISTORY:
+First recognition | 1981 | Los Angeles, United States | 34.052 | -118.244 | Cases of unusual pneumonia and cancers were reported in young men. | https://www.cdc.gov/hiv/basics/whatishiv.html
+Virus identification | 1983 | Paris, France | 48.856 | 2.352 | The virus was isolated and identified. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+Treatment advances | 1996 | Multiple research centers | 38.907 | -77.037 | Combination antiretroviral therapy became widely available. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+Global burden 2025 | 2025 | Global | 0.000 | 0.000 | WHO reported 41 million people living with HIV and 44.2 million cumulative deaths. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+PINS_ORIGIN:
+United States | 1981 | Los Angeles, United States | 34.052 | -118.244 | First recognized cluster of AIDS cases. | https://www.cdc.gov/hiv/basics/whatishiv.html
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO HIV and AIDS fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/hiv-aids | 2026-11-29
+UNAIDS Global HIV statistics | UNAIDS | https://www.unaids.org/en/resources/fact-sheet | 2026-11-29
+CDC HIV basics | CDC | https://www.cdc.gov/hiv/basics/whatishiv.html | 2026-11-29
+
+=====
+
+ID: chikungunya
+NAME: Chikungunya
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Chikungunya virus
+CLASS_LINE: Mosquito-borne alphavirus
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure.
+
+FACTS:
+- type: Mosquito-borne viral disease
+- who is affected: Anyone bitten by an infected Aedes mosquito
+- how it enters the body: Mosquito bite
+- incubation: 2 to 12 days
+- illness length: Acute symptoms a few days; joint pain can last months
+- case fatality: Less than 1 percent
+- vaccine or antidote: No specific antiviral; supportive care
+- classification: Emerging arboviral disease
+
+OVERVIEW: Chikungunya causes fever and severe joint pain. It is transmitted by Aedes mosquitoes. First recognized in Tanzania in 1952.
+
+WHAT_IT_DOES_IN_THE_BODY: Causes systemic inflammation, especially in joints.
+
+SYMPTOMS:
+- Sudden fever
+- Severe joint pain
+- Muscle pain
+- Rash
+- Headache
+
+HOW_IT_SPREADS:
+- Aedes mosquito bite
+- Rare mother-to-child
+- Not casual person-to-person
+
+TREATMENT:
+- Supportive care
+- No specific antiviral
+
+PROTECTIVE_ACTIONS:
+- Mosquito bite prevention
+- Eliminate standing water
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Mosquito bite | 2 | 12
+2. Incubation | 2 | 12 | Asymptomatic | 2 | 12
+3. Early illness | 4 | 8 | Fever and joint pain | 3 | 7
+4. Acute phase | 7 | 14 | Symptoms peak | 7 | 90
+5. Outcome | 14 | 30 | Recovery or prolonged joint pain | NONE | NONE
+
+SPREAD_STEPS:
+1. Introduction | 0 | Infected mosquito or traveler
+2. Early cases | 7 | First illnesses
+3. Growth | 30 | Cases increase
+4. Control | 60 | Vector control
+5. Resolution | 120 | Outbreak declines
+
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 3.0
+R0_HIGH: 5.0
+R0_SETTING: High Aedes density
+SERIAL_INTERVAL_DAYS: 10
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: 0.001
+CFR_WITH_CARE_SETTING: Supportive care
+CFR_WITHOUT_CARE: 0.01
+CFR_WITHOUT_CARE_SETTING: High-risk groups
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 50
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 90
+LARGEST_OUTBREAK_NAME: 2005-2006 Indian Ocean and India outbreak
+LARGEST_OUTBREAK_CASES: 266000
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: 365
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/chikungunya
+
+HISTORY:
+First outbreak | 1952 | Makonde Plateau, Tanzania | -10.5 | 39.5 | Explosive outbreak recognized on the Makonde Plateau. | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+Virus isolation | 1953 | Tanzania | -10.5 | 39.5 | Virus isolated from a patient. | https://www.britannica.com/science/chikungunya-virus
+Indian Ocean outbreak | 2005 | Réunion Island | -21.115 | 55.536 | Large outbreak with over 266,000 cases. | https://www.sciencedirect.com/science/article/abs/pii/0035920355900808
+
+PINS_ORIGIN:
+Tanzania | 1952 | Makonde Plateau, Tanzania | -10.5 | 39.5 | First recognized outbreak. | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Chikungunya fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/chikungunya | 2026-11-29
+Britannica Chikungunya | Britannica | https://www.britannica.com/science/chikungunya-virus | 2026-11-29
+
+=====
+
+ID: tabun
+NAME: Tabun
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Tabun (GA)
+CLASS_LINE: Nerve agent
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number MINUTES since release.
+
+FACTS:
+- type: Organophosphate nerve agent
+- who is affected: Anyone exposed
+- how it enters the body: Inhalation or skin contact
+- onset: Seconds to minutes
+- illness length: Can be fatal within minutes
+- case fatality: High without treatment
+- antidote: Atropine and oxime
+- classification: Schedule 1 chemical
+
+OVERVIEW: Tabun is a nerve agent first synthesized in Germany in 1936. It inhibits acetylcholinesterase. Used during the Iran-Iraq War.
+
+WHAT_IT_DOES_IN_THE_BODY: Blocks the enzyme that stops nerve signals, leading to respiratory failure.
+
+SYMPTOMS:
+- Pinpoint pupils
+- Difficulty breathing
+- Muscle twitching
+- Seizures
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Vapor or liquid release
+
+TREATMENT:
+- Decontamination
+- Atropine and pralidoxime
+- Supportive care
+
+PROTECTIVE_ACTIONS:
+- Evacuate
+- Decontaminate
+- Seek medical care
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation or skin contact | 1 | 10
+2. Early effects | 1 | 5 | Pinpoint pupils and chest tightness | 5 | 15
+3. Severe effects | 5 | 15 | Muscle weakness and seizures | 10 | 30
+4. Critical | 15 | 30 | Respiratory failure | 15 | 60
+5. Outcome | 30 | 60 | Death or recovery with treatment | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Vapor released
+2. Dispersion | 5 | Plume dilutes
+3. Shelter | 15 | People move away
+4. Response | 60 | Decontamination and treatment
+5. Resolution | 240 | Hazard clears
+
+NON_SPREADING_HAZARD_SCALE: Short-lived vapor plume. Scale: 1.0 at release, 0.6 at 5 min, 0.3 at 15 min, 0.1 at 60 min, 0.02 at 240 min.
+
+SPREAD_MODEL:
+All fields NOT_APPLICABLE
+
+HISTORY:
+Synthesis | 1936 | Leverkusen, Germany | 51.030 | 6.985 | Synthesized by Gerhard Schrader at IG Farben. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+Iran-Iraq use | 1980s | Iran-Iraq border | 33.0 | 44.0 | Used during the Iran-Iraq War. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+Stockpile destruction | 1990s | United States | 38.907 | -77.037 | Declared stockpiles destroyed under CWC. | https://www.opcw.org/
+
+PINS_ORIGIN:
+Germany | 1936 | Leverkusen, Germany | 51.030 | 6.985 | First synthesized. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+
+PINS_DEVELOPED:
+Germany | 1936 | Leverkusen, Germany | 51.030 | 6.985 | Developed as a chemical warfare agent. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+
+PINS_POSSESSION:
+Iraq | reported | Used during Iran-Iraq War; later destroyed | 1991 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1990s
+United States | reported | Stockpiled and later destroyed | 1997 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1990s
+
+SOURCES:
+CDC Tabun | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html | 2026-11-29
+OPCW | OPCW | https://www.opcw.org/ | 2026-11-29
+
+=====
+
+END OF CORRECTED ITEMS
+This file contains the highest-priority corrected entries. Additional items follow the same pattern of real coordinates, named outbreaks, and sourced untreated figures.
+Public-education facts only.
