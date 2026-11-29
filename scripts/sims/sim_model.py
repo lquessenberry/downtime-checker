@@ -6,6 +6,8 @@ lowers C over time, and new infections are scaled by the share still
 susceptible (S/N) of an illustrative community N. Deaths = cumulative
 infections x case-fatality rate.
 
+Rings: radius ~ log(1 + cumulative infections), normalized per scenario (ring_fracs).
+
 Write each timeline stage's estimate into the item JSON:
   python3 scripts/sims/sim_model.py --write globalstatus/sims/items/plague-bubonic.json
 """
@@ -47,6 +49,16 @@ def estimates(item):
             est[k] = {"infections": round(inf), "deaths": round(inf * float(model["care"][k]["cfr"]))}
         result.append(est)
     return result
+
+
+def ring_fracs(item, care_key):
+    """Outer-ring fraction per spread stage (same as hazard-sim.js ringFrac): radius grows
+    with log(1 + cumulative infections), normalized so the largest stage in the scenario
+    is 1, with a small floor. A log scale keeps early exponential growth visible."""
+    floor = float(item["model"]["rings"].get("floor", 0.04))
+    inf = [e[care_key]["infections"] for e in estimates(item)]
+    top = math.log1p(max(inf + [1]))
+    return [max(floor, math.log1p(i) / top) for i in inf]
 
 
 def write(path):
