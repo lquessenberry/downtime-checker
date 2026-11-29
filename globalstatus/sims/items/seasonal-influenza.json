@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "id": "seasonal-influenza",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Seasonal influenza",
+  "class": "Seasonal respiratory viral disease",
+  "agent": "Influenza A and B viruses",
+  "color": "#0369a1",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Seasonal respiratory viral illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone; higher risk of severe disease in young children, older adults, pregnant persons, and people with chronic conditions"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of respiratory droplets or contact with contaminated surfaces"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 1 to 4 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Most people recover in a few days to less than two weeks"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Low overall; higher in high-risk groups; thousands of deaths in the United States each season"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Annual vaccines available; antivirals can shorten illness if started early"
+    },
+    {
+      "k": "Classification",
+      "v": "Seasonal epidemic disease"
+    }
+  ],
+  "overview": "Seasonal influenza is a contagious respiratory illness caused by influenza viruses. It causes mild to severe illness and can lead to death, especially in high-risk groups. Annual vaccination is the primary prevention. Outbreaks occur every year, typically in cooler months in temperate regions.",
+  "affects": "The virus infects the respiratory tract and causes inflammation. In some people it leads to pneumonia or other complications.",
+  "symptoms": [
+    "Sudden fever or feeling feverish",
+    "Cough and sore throat",
+    "Muscle aches and headache",
+    "Fatigue",
+    "Runny or stuffy nose",
+    "Vomiting and diarrhea more common in children"
+  ],
+  "transmission": [
+    "Respiratory droplets from coughing, sneezing, or talking",
+    "Contact with contaminated surfaces",
+    "Contagious from about 1 day before symptoms to 5 to 7 days after",
+    "Not transmitted by insects or animals under normal conditions"
+  ],
+  "treatment": [
+    "Supportive care including rest and fluids",
+    "Antiviral medications if started early",
+    "Treatment of complications",
+    "Most people recover without specific treatment"
+  ],
+  "protective": [
+    "Annual vaccination for everyone 6 months and older",
+    "Stay home when sick",
+    "Cover coughs and sneezes",
+    "Wash hands frequently",
+    "Avoid close contact with sick persons"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Inhalation of respiratory droplets or contact with contaminated surfaces",
+      "untreated_remaining": "~1–4 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1 to 4 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period; may become contagious near the end",
+      "untreated_remaining": "~1–4 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "1 to 3 days",
+      "zone": "care",
+      "text": "Sudden fever, cough, and aches begin",
+      "untreated_remaining": "~3–7 days"
+    },
+    {
+      "id": "peak",
+      "label": "Peak",
+      "when": "3 to 5 days",
+      "zone": "care",
+      "text": "Symptoms are most severe",
+      "untreated_remaining": "~2–5 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "5 to 14 days",
+      "zone": "watch",
+      "text": "Recovery in most cases or complications in a minority"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "First virus isolation",
+      "years": "1933",
+      "place": "London, United Kingdom",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "summary": "Smith, Andrewes and Laidlaw isolate influenza virus in ferrets at the National Institute for Medical Research."
+    },
+    {
+      "name": "WHO global surveillance begins",
+      "years": "1952",
+      "place": "Geneva, Switzerland",
+      "lat": 46.2044,
+      "lon": 6.1432,
+      "summary": "The Global Influenza Surveillance and Response System (GISRS) is established."
+    },
+    {
+      "name": "2017-2018 severe season",
+      "years": "2017-2018",
+      "place": "United States",
+      "lat": 39.8283,
+      "lon": -98.5795,
+      "summary": "CDC described 2017-2018 as a high-severity influenza season with a very large number of illnesses and hospitalizations."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC About Influenza",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Key Facts About Influenza",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/about/keyfacts.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Signs and Symptoms of Flu",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/signs-symptoms/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Influenza Yellow Book",
+      "publisher": "CDC",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK620922/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC FluView",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/fluview/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Influenza",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Global Influenza Surveillance and Response System",
+      "publisher": "WHO",
+      "url": "https://www.who.int/initiatives/global-influenza-surveillance-and-response-system",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC influenza burden 2017-2018",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/flu/about/burden/2017-2018.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "First cases appear as the seasonal epidemic begins",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "Cases increase in schools and communities",
+      "cohorts": {
+        "care": "peak",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 11,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 11,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Highest number of cases and hospitalizations",
+      "cohorts": {
+        "care": "peak",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 117,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 154,
+          "deaths": 2
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Cases decrease as immunity and seasonal factors reduce transmission",
+      "cohorts": {
+        "care": "peak",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 211,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 2234,
+          "deaths": 22
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 4",
+      "day": 120,
+      "caption": "Seasonal epidemic ends",
+      "cohorts": {
+        "care": "peak",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 213,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 99183,
+          "deaths": 992
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.1091392883061106,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.001,
+        "intervention": {
+          "start_day": 14,
+          "daily_reduction": 0.00566,
+          "floor": 0.6
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.001 (Overall population with medical care available)."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.01,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.01 (High-risk groups without medical care)."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 1.3 over a serial interval of 3 days: C = R0^(1/serial interval) = 1.0914 (R0 setting: Seasonal community transmission).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "The researched largest named outbreak is Typical seasonal epidemic (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "CDC About Influenza",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/flu/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "First virus isolation",
+        "years": "1933",
+        "place": "London, United Kingdom",
+        "lat": 51.5074,
+        "lon": -0.1278,
+        "summary": "First isolation of human influenza virus."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "CDC About Influenza",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/flu/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "CDC Key Facts About Influenza",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/flu/about/keyfacts.htm",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

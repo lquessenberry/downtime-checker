@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "rift-valley-fever",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Rift Valley fever",
+  "class": "Mosquito-borne and animal-contact viral zoonosis",
+  "agent": "Rift Valley fever virus",
+  "color": "#166534",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral zoonosis primarily affecting livestock"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in contact with infected animals or bitten by infected mosquitoes"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Contact with blood or organs of infected animals, or mosquito bite"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 2 to 6 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Most mild cases last a few days; severe forms progress rapidly"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Overall less than 1 percent; about 50 percent in the hemorrhagic form"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Animal vaccines available; no widely available human vaccine"
+    },
+    {
+      "k": "Classification",
+      "v": "Category A bioterrorism agent (CDC); naturally occurring zoonosis"
+    }
+  ],
+  "overview": "Rift Valley fever primarily affects livestock but can infect humans through contact with infected animals or mosquito bites. Most human infections are mild. A small proportion develop severe disease including hemorrhagic fever or encephalitis. No person-to-person transmission has been documented.",
+  "affects": "The virus causes a systemic infection. In severe cases it damages the liver and blood vessels or causes brain inflammation.",
+  "symptoms": [
+    "Fever, headache, and muscle pain in mild cases",
+    "Neck stiffness or light sensitivity in some",
+    "Hemorrhagic form: bleeding, jaundice, and organ failure",
+    "Ocular or neurological complications in a minority"
+  ],
+  "transmission": [
+    "Contact with blood or tissues of infected livestock",
+    "Bite of an infected mosquito",
+    "Inhalation while handling infected animals or their tissues",
+    "No documented person-to-person transmission",
+    "Outbreaks linked to heavy rainfall that increases mosquito populations"
+  ],
+  "treatment": [
+    "Supportive care",
+    "No specific antiviral widely available",
+    "Most mild cases resolve without treatment",
+    "Intensive care for severe hemorrhagic or neurological forms"
+  ],
+  "protective": [
+    "Avoid contact with sick or dead animals",
+    "Use protective equipment when handling livestock",
+    "Prevent mosquito bites",
+    "Cook meat thoroughly and avoid unpasteurized milk",
+    "Follow public health guidance during animal outbreaks"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Contact with infected animal tissue or mosquito bite"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2 to 6 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "2 to 4 days",
+      "zone": "watch",
+      "text": "Fever and flu-like symptoms"
+    },
+    {
+      "id": "severe-form",
+      "label": "Severe form",
+      "when": "4 to 8 days",
+      "zone": "watch",
+      "text": "Hemorrhagic or neurological disease in a small minority"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "6 to 14 days",
+      "zone": "watch",
+      "text": "Recovery in most cases or death in the hemorrhagic form"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First characterization",
+      "years": "1931",
+      "place": "Rift Valley, Kenya",
+      "lat": -0.0236,
+      "lon": 36.0,
+      "summary": "The disease was first described in sheep in Kenya’s Rift Valley."
+    },
+    {
+      "name": "Kenya livestock outbreak",
+      "years": "1950-1951",
+      "place": "Kenya",
+      "lat": -0.0236,
+      "lon": 36.0,
+      "summary": "A large livestock outbreak was accompanied by human febrile cases."
+    },
+    {
+      "name": "Egypt outbreak",
+      "years": "1977",
+      "place": "Egypt",
+      "lat": 26.8206,
+      "lon": 30.8025,
+      "summary": "First major outbreak reported outside sub-Saharan Africa."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rift Valley fever",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/rift-valley-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Rift Valley Fever",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rift-valley-fever/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rift Valley fever",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/rift-valley-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The Historical and Recent Impact of Rift Valley Fever in Africa",
+      "publisher": "PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2913498/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "List of Rift Valley fever outbreaks",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Rift_Valley_fever_outbreaks",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Rift Valley fever vaccine standardization",
+      "publisher": "WHO",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/norms-and-standards/vaccine-standardization/rift-valley-fever",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Heavy rainfall increases mosquitoes and animal infections",
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "People handling animals or bitten by mosquitoes become ill",
+      "zones": {
+        "care": 0.132,
+        "tracing": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Highest number of human cases during the animal outbreak",
+      "zones": {
+        "care": 0.066,
+        "tracing": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Animal vaccination and human protective measures reduce cases",
+      "zones": {
+        "care": 0.022,
+        "tracing": 0.055,
+        "watch": 0.1
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Outbreak ends as animal infections decline",
+      "zones": {
+        "care": 0.011,
+        "tracing": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Rift Valley fever does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Rift Valley fever does not spread person to person. The hazard is limited to contact with infected animals or mosquitoes. Control focuses on animal vaccination and personal protection."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "First characterization",
+        "years": "1931",
+        "place": "Rift Valley, Kenya",
+        "lat": -0.0236,
+        "lon": 36.0,
+        "summary": "Disease first characterized in livestock in Kenya’s Rift Valley."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Rift Valley fever",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/rift-valley-fever",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Rift Valley Fever",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rift-valley-fever/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

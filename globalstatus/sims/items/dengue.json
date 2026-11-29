@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "id": "dengue",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Dengue",
+  "class": "Mosquito-borne viral disease",
+  "agent": "Dengue virus (four serotypes)",
+  "color": "#e11d48",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mosquito-borne viral infection with four serotypes"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone bitten by an infected Aedes mosquito"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected Aedes aegypti or Aedes albopictus mosquito"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 4 to 7 days; range 3 to 14 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Most illness lasts 2 to 7 days; severe dengue can progress rapidly"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Below 1 percent with proper medical care for severe dengue; higher without care"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Limited vaccines available in some endemic areas; no specific antiviral"
+    },
+    {
+      "k": "Classification",
+      "v": "Neglected tropical disease; expanding geographic range"
+    }
+  ],
+  "overview": "Dengue is a mosquito-borne viral disease found in tropical and subtropical climates. Many infections are mild or asymptomatic, but some progress to severe dengue with plasma leakage and shock. Early detection and medical care lower the fatality rate of severe dengue below 1 percent. About half the world's population is at risk.",
+  "affects": "The virus infects cells and can cause capillary leakage and bleeding in severe cases. Second infections with a different serotype carry higher risk of severe disease.",
+  "symptoms": [
+    "High fever",
+    "Severe headache and pain behind the eyes",
+    "Muscle and joint pain",
+    "Nausea and rash",
+    "Warning signs of severe dengue: abdominal pain, persistent vomiting, bleeding, lethargy",
+    "Shock in severe cases"
+  ],
+  "transmission": [
+    "Bite of an infected Aedes mosquito",
+    "Not transmitted directly from person to person",
+    "Mosquitoes become infected by biting a person with virus in their blood",
+    "Urban and peri-urban breeding sites sustain transmission"
+  ],
+  "treatment": [
+    "Supportive care and fluid management",
+    "Monitoring for warning signs",
+    "No specific antiviral",
+    "Hospital care for severe dengue",
+    "Early recognition lowers fatality"
+  ],
+  "protective": [
+    "Avoid mosquito bites with repellent, clothing, and screens",
+    "Eliminate standing water where mosquitoes breed",
+    "Seek medical care for fever in endemic areas",
+    "Follow public health guidance during outbreaks",
+    "Vaccination where recommended and available"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Bite of an infected mosquito"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "4 to 7 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "4 to 6 days",
+      "zone": "watch",
+      "text": "Fever, headache, and body aches begin"
+    },
+    {
+      "id": "critical-phase",
+      "label": "Critical phase",
+      "when": "6 to 10 days",
+      "zone": "watch",
+      "text": "Warning signs or severe dengue may appear as fever falls"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "8 to 14 days",
+      "zone": "watch",
+      "text": "Recovery in most cases or death from shock in severe untreated cases"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Break-bone fever epidemic",
+      "years": "1780",
+      "place": "Philadelphia, Pennsylvania, USA",
+      "lat": 39.9526,
+      "lon": -75.1652,
+      "summary": "Benjamin Rush describes widespread “bilious remitting fever,” later identified as dengue."
+    },
+    {
+      "name": "Virus isolation",
+      "years": "1943",
+      "place": "Honolulu, Hawaii, USA",
+      "lat": 21.3069,
+      "lon": -157.8583,
+      "summary": "Dengue virus was isolated during wartime outbreaks in Honolulu."
+    },
+    {
+      "name": "Large Americas outbreak",
+      "years": "2019",
+      "place": "Rio de Janeiro, Brazil",
+      "lat": -22.9068,
+      "lon": -43.1729,
+      "summary": "A major regional outbreak contributed to record dengue case counts in the Americas."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dengue and severe dengue",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Dengue",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/dengue/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Dengue",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/dengue/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "“Break-Bone” Fever in Philadelphia, 1780",
+      "publisher": "Bulletin of the History of Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4948936/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Dengue",
+      "publisher": "PAHO/WHO",
+      "url": "https://www.paho.org/en/topics/dengue",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Dengue Q&A",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/dengue-and-severe-dengue",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Infected mosquito bites people in an area with susceptible hosts",
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "First febrile cases appear",
+      "zones": {
+        "care": 0.154,
+        "tracing": 0.385,
+        "watch": 0.7
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Cases increase as more mosquitoes become infected",
+      "zones": {
+        "care": 0.088,
+        "tracing": 0.22,
+        "watch": 0.4
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Vector control and case management reduce transmission and deaths",
+      "zones": {
+        "care": 0.044,
+        "tracing": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 4",
+      "day": 120,
+      "caption": "Outbreak declines as mosquito populations fall or immunity rises",
+      "zones": {
+        "care": 0.011,
+        "tracing": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Dengue does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Dengue does not spread directly person to person. The hazard is limited to areas with infected Aedes mosquitoes. Control focuses on reducing mosquito breeding sites and bite prevention. The risk area shrinks with effective vector control."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Break-bone fever epidemic",
+        "years": "1780",
+        "place": "Philadelphia, Pennsylvania, USA",
+        "lat": 39.9526,
+        "lon": -75.1652,
+        "summary": "Early detailed clinical description of break-bone fever."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Dengue and severe dengue",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Dengue",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/dengue/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "id": "chloropicrin",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Chloropicrin",
+  "class": "Choking and irritant agent, not contagious",
+  "agent": "Chloropicrin (PS), also called trichloronitromethane",
+  "color": "#92400e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Pulmonary and eye irritant (choking / tear-gas type agent)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to the vapor"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation, and contact with eyes or skin"
+    },
+    {
+      "k": "Onset",
+      "v": "Seconds to minutes"
+    },
+    {
+      "k": "Illness length",
+      "v": "Hours to days, longer if the lungs are injured"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Usually low compared with classic choking agents; severe lung injury is possible"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific antidote; treatment is supportive"
+    },
+    {
+      "k": "Classification",
+      "v": "Schedule 3 chemical under the Chemical Weapons Convention; also a restricted-use agricultural fumigant in the United States"
+    }
+  ],
+  "overview": "Chloropicrin, also called PS, is an irritant and lung-damaging chemical first made in 1848 by the Scottish chemist John Stenhouse. It was used as a chemical warfare irritant in World War I. Today it is a restricted-use soil fumigant in the United States and is listed as a Schedule 3 chemical under the Chemical Weapons Convention. It does not spread from person to person.",
+  "affects": "Chloropicrin strongly irritates the eyes, airways, and lungs. It can cause tearing, coughing, nausea, and, at high exposures, fluid in the lungs.",
+  "symptoms": [
+    "Intense tearing and eye pain",
+    "Burning of the nose and throat",
+    "Coughing and chest tightness",
+    "Nausea and vomiting",
+    "Shortness of breath",
+    "Pulmonary injury in severe exposure"
+  ],
+  "transmission": [
+    "Inhalation of vapor released into the air",
+    "Contact with eyes or skin",
+    "Not transmitted from person to person",
+    "Vapor may collect in low-lying areas"
+  ],
+  "treatment": [
+    "Immediate removal to fresh air",
+    "Flush eyes and skin with water",
+    "Supportive care including oxygen if needed",
+    "No specific antidote",
+    "Seek care for breathing difficulty or lasting eye pain"
+  ],
+  "protective": [
+    "Leave the area and move upwind",
+    "Avoid low-lying areas",
+    "Remove contaminated clothing",
+    "Flush exposed skin and eyes with water",
+    "Follow local authority instructions"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Inhalation or eye contact begins"
+    },
+    {
+      "id": "immediate-irritation",
+      "label": "Immediate irritation",
+      "when": "1 minute to 5 minutes",
+      "zone": "protect",
+      "text": "Intense tearing, coughing, and throat burning"
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "5 minutes to 30 minutes",
+      "zone": "watch",
+      "text": "Nausea, chest tightness, and worsening breathing difficulty"
+    },
+    {
+      "id": "lung-effects",
+      "label": "Lung effects",
+      "when": "30 minutes to 4 hours",
+      "zone": "watch",
+      "text": "Severe exposure may injure the lungs over the following hours"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "4 hours to 1 day",
+      "zone": "watch",
+      "text": "Recovery for milder exposures; severe lung injury may need longer care"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First made",
+      "years": "1848",
+      "place": "Glasgow, Scotland, United Kingdom",
+      "lat": 55.8642,
+      "lon": -4.2518,
+      "summary": "First made by the Scottish chemist John Stenhouse."
+    },
+    {
+      "name": "World War I use",
+      "years": "1917",
+      "place": "France",
+      "lat": 46.23,
+      "lon": 2.21,
+      "summary": "Used by German forces as an irritant agent on the Western Front during World War I."
+    },
+    {
+      "name": "U.S. pesticide registration",
+      "years": "1975",
+      "place": "Washington, District of Columbia, United States",
+      "lat": 38.907,
+      "lon": -77.037,
+      "summary": "Chloropicrin was first registered as a pesticide in the United States in 1975 and remains a restricted-use fumigant."
+    },
+    {
+      "name": "CWC entry into force",
+      "years": "1997",
+      "place": "The Hague, Netherlands",
+      "lat": 52.0705,
+      "lon": 4.3007,
+      "summary": "Chloropicrin (trichloronitromethane) is listed as a Schedule 3 chemical under the Chemical Weapons Convention."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Chloropicrin (PS): Lung Damaging Agent",
+      "publisher": "NIOSH/CDC",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750034.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "NIOSH Pocket Guide to Chemical Hazards: Chloropicrin",
+      "publisher": "NIOSH/CDC",
+      "url": "https://www.cdc.gov/niosh/npg/npgd0132.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW Schedule 3",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-3",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "RED Fact Sheet: Chloropicrin",
+      "publisher": "U.S. EPA",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1010HX8.txt",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chloropicrin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chloropicrin",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "John Stenhouse",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_Stenhouse",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Vapor is released and begins to move downwind",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "The cloud dilutes; irritation is strongest near the source",
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "People move upwind or indoors away from the vapor",
+      "zones": {
+        "isolate": 0.04,
+        "protect": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "Responders isolate the area and treat the injured",
+      "zones": {
+        "isolate": 0.016,
+        "protect": 0.044,
+        "watch": 0.08
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "The vapor clears under normal conditions",
+      "zones": {
+        "isolate": 0.004,
+        "protect": 0.011,
+        "watch": 0.02
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Chloropicrin does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Irritant vapor. The hazard area is largest in the first minutes and shrinks as the vapor dilutes. Scale: 1.0 at release, 0.5 at 5 min, 0.2 at 15 min, 0.08 at 60 min, 0.02 at 240 min."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1918",
+    "origin": [
+      {
+        "name": "First made",
+        "years": "1848",
+        "place": "Glasgow, Scotland, United Kingdom",
+        "lat": 55.8642,
+        "lon": -4.2518,
+        "summary": "First made by John Stenhouse in 1848."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Germany",
+        "lat": 51.16,
+        "lon": 10.45,
+        "status": "reported",
+        "summary": "Used as an irritant agent in World War I; wartime use ended with the conflict.",
+        "as_of": "1918",
+        "source": "Wikipedia",
+        "destroyed": "ended 1918"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Chloropicrin",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW Schedule 3",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-3",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Germany",
+        "years": "1917",
+        "place": "Germany",
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "summary": "Used as an irritant chemical warfare agent in World War I."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

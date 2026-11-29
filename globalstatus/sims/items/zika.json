@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "id": "zika",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Zika virus",
+  "class": "Mosquito-borne viral disease with sexual transmission possible",
+  "agent": "Zika virus",
+  "color": "#be185d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mosquito-borne flavivirus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone bitten by an infected Aedes mosquito; pregnant persons face risk of congenital infection"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected Aedes mosquito; sexual transmission also occurs"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 3 to 14 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Symptoms last 2 to 7 days when they occur"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Very low for the acute illness; main concern is congenital Zika syndrome"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine available"
+    },
+    {
+      "k": "Classification",
+      "v": "Emerging arboviral disease"
+    }
+  ],
+  "overview": "Zika virus is primarily spread by Aedes mosquitoes. Most infections are mild or asymptomatic. Infection during pregnancy can cause microcephaly and other congenital malformations. Large outbreaks occurred in the Americas starting in 2015-2016.",
+  "affects": "The virus multiplies and can cross the placenta. In adults it can trigger Guillain-Barré syndrome in a small proportion of cases.",
+  "symptoms": [
+    "Mild fever",
+    "Rash",
+    "Conjunctivitis",
+    "Muscle and joint pain",
+    "Headache",
+    "Most infections produce no symptoms"
+  ],
+  "transmission": [
+    "Bite of an infected Aedes mosquito",
+    "Sexual transmission from an infected person",
+    "Mother-to-child transmission during pregnancy",
+    "Not spread by casual contact",
+    "Blood transfusion transmission possible but rare"
+  ],
+  "treatment": [
+    "Supportive care for fever and pain",
+    "No specific antiviral",
+    "Pregnant persons should avoid travel to areas with active transmission",
+    "Monitoring for neurological complications"
+  ],
+  "protective": [
+    "Prevent mosquito bites with repellent and clothing",
+    "Eliminate standing water",
+    "Use condoms or abstain from sex if one partner has been exposed",
+    "Pregnant persons avoid travel to endemic areas",
+    "Follow public health guidance"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Mosquito bite or sexual contact"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "3 to 14 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "3 to 7 days",
+      "zone": "watch",
+      "text": "Mild fever, rash, or conjunctivitis in some people"
+    },
+    {
+      "id": "recovery-or-complications",
+      "label": "Recovery or complications",
+      "when": "7 to 14 days",
+      "zone": "watch",
+      "text": "Most recover; rare Guillain-Barré or congenital effects"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "10 to 21 days",
+      "zone": "watch",
+      "text": "Recovery from acute illness or congenital syndrome in infants of infected mothers"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First isolation",
+      "years": "1947",
+      "place": "Zika Forest, Entebbe, Uganda",
+      "lat": 0.064,
+      "lon": 32.465,
+      "summary": "Virus isolated from a sentinel rhesus monkey in the Zika Forest near Entebbe."
+    },
+    {
+      "name": "First large outbreak",
+      "years": "2007",
+      "place": "Yap, Federated States of Micronesia",
+      "lat": 9.515,
+      "lon": 138.122,
+      "summary": "First documented epidemic in humans."
+    },
+    {
+      "name": "WHO public health emergency",
+      "years": "2016",
+      "place": "Geneva, Switzerland",
+      "lat": 46.2044,
+      "lon": 6.1432,
+      "summary": "WHO declared a Public Health Emergency of International Concern related to microcephaly and neurological disorders."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zika virus",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/zika-virus",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The history of zika virus",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Zika virus disease",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/zika-virus-disease",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Zika",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/zika/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Zika",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/zika/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Zika",
+      "publisher": "PAHO",
+      "url": "https://www.paho.org/en/topics/zika",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History and Emergence of Zika Virus",
+      "publisher": "PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5853376/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Infected mosquito or traveler introduces the virus",
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "First mild illnesses appear",
+      "zones": {
+        "care": 0.154,
+        "tracing": 0.385,
+        "watch": 0.7
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Cases increase in areas with high Aedes density",
+      "zones": {
+        "care": 0.088,
+        "tracing": 0.22,
+        "watch": 0.4
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Vector control and travel advice reduce transmission",
+      "zones": {
+        "care": 0.044,
+        "tracing": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 6",
+      "day": 180,
+      "caption": "Outbreak declines as seasonal factors or immunity change",
+      "zones": {
+        "care": 0.011,
+        "tracing": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Zika virus does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Zika does not spread efficiently person to person except through sexual contact or mother-to-child. The main hazard is mosquito-borne. Control focuses on bite prevention and vector reduction."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Zika Forest isolation",
+        "years": "1947",
+        "place": "Entebbe, Uganda",
+        "lat": 0.064,
+        "lon": 32.465,
+        "summary": "First isolation of the virus."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Zika virus",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/zika-virus",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "The history of zika virus",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

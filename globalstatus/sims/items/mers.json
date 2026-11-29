@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "id": "mers",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Middle East respiratory syndrome (MERS)",
+  "class": "Viral respiratory disease with limited person-to-person spread, mainly in healthcare settings",
+  "agent": "MERS-CoV",
+  "color": "#db2777",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Coronavirus respiratory illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Humans; primary reservoir camels in the Arabian Peninsula"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Contact with infected camels or respiratory droplets in close contact"
+    },
+    {
+      "k": "Incubation",
+      "v": "Median about 5 days (range 2 to 14)"
+    },
+    {
+      "k": "Illness length",
+      "v": "Variable; death often within 1 to 2 weeks of severe illness"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Approximately 36 to 37 percent among reported confirmed cases (WHO)"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No licensed vaccine; supportive care only"
+    },
+    {
+      "k": "Classification",
+      "v": "Priority pathogen (WHO)"
+    }
+  ],
+  "overview": "MERS is a viral respiratory illness first identified in 2012. Most human cases are linked to dromedary camels. Sustained person-to-person transmission is limited and occurs mainly in healthcare settings. Case fatality is high among confirmed cases.",
+  "affects": "The virus causes severe pneumonia and can lead to respiratory failure and multi-organ involvement. Severity ranges from mild to fatal.",
+  "symptoms": [
+    "Fever",
+    "Cough",
+    "Shortness of breath",
+    "Pneumonia",
+    "Gastrointestinal symptoms in some cases",
+    "Severe respiratory distress in advanced illness"
+  ],
+  "transmission": [
+    "Contact with infected dromedary camels or their products",
+    "Close contact with respiratory secretions of an infected person",
+    "Mainly in healthcare facilities during outbreaks",
+    "Limited sustained community transmission",
+    "Not highly contagious in general community settings"
+  ],
+  "treatment": [
+    "Supportive care including oxygen and ventilation",
+    "Isolation of patients",
+    "No specific antiviral proven effective",
+    "Infection prevention in healthcare settings"
+  ],
+  "protective": [
+    "Avoid close contact with camels in endemic areas",
+    "Use respiratory and contact precautions when caring for patients",
+    "Isolate confirmed cases",
+    "Hand hygiene"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Contact with camel or infected person",
+      "untreated_remaining": "~14–28 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2 to 14 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period",
+      "untreated_remaining": "~14–28 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "5 to 12 days",
+      "zone": "care",
+      "text": "Fever and cough",
+      "untreated_remaining": "~10–20 days"
+    },
+    {
+      "id": "progressive",
+      "label": "Progressive",
+      "when": "10 to 18 days",
+      "zone": "care",
+      "text": "Pneumonia and possible respiratory failure",
+      "untreated_remaining": "~7–14 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "14 to 28 days",
+      "zone": "watch",
+      "text": "Death in about 36 percent of reported confirmed cases or recovery"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "First identified 2012",
+      "years": "2012",
+      "place": "Saudi Arabia",
+      "lat": 24.7,
+      "lon": 46.7,
+      "summary": "Initial recognition of MERS-CoV"
+    },
+    {
+      "name": "South Korea 2015",
+      "years": "2015",
+      "place": "South Korea",
+      "lat": 37.5,
+      "lon": 127.0,
+      "summary": "Largest outbreak outside the Middle East, centered on health-care settings."
+    },
+    {
+      "name": "Jeddah 2014",
+      "years": "2014",
+      "place": "Jeddah, Saudi Arabia",
+      "lat": 21.5,
+      "lon": 39.2,
+      "summary": "Large hospital-associated outbreak"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hospital Outbreak of Middle East Respiratory Syndrome Coronavirus",
+      "publisher": "NEJM",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1306742",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Middle East Respiratory Syndrome",
+      "publisher": "NEJM",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMsr1408795",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "MERS transmission and risk factors systematic review",
+      "publisher": "BMC Public Health",
+      "url": "https://link.springer.com/article/10.1186/s12889-018-5484-8",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Middle East respiratory syndrome coronavirus quantification of epidemic",
+      "publisher": "The Lancet Infectious Diseases",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1473309913703049",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Middle East respiratory syndrome coronavirus (MERS-CoV) fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/middle-east-respiratory-syndrome-coronavirus-(mers-cov)",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "MERS-CoV risk factors and transmission",
+      "publisher": "The Lancet Infectious Diseases",
+      "url": "https://www.thelancet.com/journals/laninf/article/PIIS1473-3099%2818%2930127-0/fulltext",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Epidemiological Characteristics of MERS-CoV Human Cases 2012-2025",
+      "publisher": "Journal of Epidemiology and Global Health",
+      "url": "https://link.springer.com/article/10.1007/s44197-025-00446-2",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Individual camel-to-human or travel-related introductions",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Amplification in hospitals with inadequate infection control",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 12,
+          "deaths": 4
+        },
+        "untreated": {
+          "infections": 14,
+          "deaths": 5
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Largest secondary chains during nosocomial outbreaks",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 13,
+          "deaths": 5
+        },
+        "untreated": {
+          "infections": 25,
+          "deaths": 9
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 45,
+      "caption": "Improved infection prevention stops further transmission",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 13,
+          "deaths": 5
+        },
+        "untreated": {
+          "infections": 34,
+          "deaths": 12
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Return to baseline sporadic incidence",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 13,
+          "deaths": 5
+        },
+        "untreated": {
+          "infections": 52,
+          "deaths": 19
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.09862324262443584,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.36,
+        "intervention": {
+          "start_day": 7,
+          "daily_reduction": 0.030081,
+          "floor": 0.4
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.36 (Laboratory-confirmed cases reported to WHO with hospital care; WHO fact sheet states approximately 36 to 37 percent of reported cases have died; no published untreated figure). No published untreated figure; the same rate is used for both options."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.36,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.36 (Same group (reported confirmed cases); no published untreated figure available). No published untreated figure; the same rate is used for both options."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 0.9 over a serial interval of 7.6 days: C = R0^(1/serial interval) = 0.9862 (R0 setting: Typical community or controlled healthcare settings in the Middle East; higher values observed only in early uncontrolled hospital outbreaks (e.g., South Korea 2015)).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "R0 is below 1, so C is below 1 and new infections shrink each day. This is a fading spillover cluster, not sustained growth.",
+      "The researched largest named outbreak is South Korea 2015 (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "Hospital Outbreak of Middle East Respiratory Syndrome Coronavirus",
+        "publisher": "NEJM",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1306742",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Middle East respiratory syndrome coronavirus (MERS-CoV) fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/middle-east-respiratory-syndrome-coronavirus-(mers-cov)",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "MERS transmission and risk factors systematic review",
+        "publisher": "BMC Public Health",
+        "url": "https://link.springer.com/article/10.1186/s12889-018-5484-8",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "First identified 2012",
+        "years": "2012",
+        "place": "Saudi Arabia",
+        "lat": 24.7,
+        "lon": 46.7,
+        "summary": "Dromedary camels are the primary animal reservoir"
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Middle East respiratory syndrome coronavirus quantification of epidemic",
+        "publisher": "The Lancet Infectious Diseases",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1473309913703049",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

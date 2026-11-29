@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "id": "lassa-fever",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Lassa fever",
+  "class": "Viral hemorrhagic fever endemic in West Africa; rodent-borne with limited person-to-person spread",
+  "agent": "Lassa virus",
+  "color": "#ca8a04",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Arenavirus, zoonotic hemorrhagic fever"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Humans in West Africa"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Contact with rodent urine or feces; human body fluids in healthcare settings"
+    },
+    {
+      "k": "Incubation",
+      "v": "2 to 21 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Variable; death usually within 14 days in fatal cases"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Overall about 1 percent; 15 percent or higher among hospitalized severe cases"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No licensed vaccine widely available; ribavirin used in some settings"
+    },
+    {
+      "k": "Classification",
+      "v": "Priority pathogen; endemic in several West African countries"
+    }
+  ],
+  "overview": "Lassa fever is an acute viral illness transmitted primarily by the multimammate rat. Most infections are mild or asymptomatic. Severe cases can cause multi-organ failure. Person-to-person transmission occurs mainly in healthcare settings with inadequate infection control.",
+  "affects": "The virus can affect multiple organs including the liver, spleen, and kidneys. In severe disease it produces hemorrhagic manifestations and shock.",
+  "symptoms": [
+    "Fever",
+    "General weakness and headache",
+    "Sore throat",
+    "Muscle and chest pain",
+    "Nausea, vomiting, and diarrhea",
+    "Cough",
+    "Bleeding from gums, nose, or other sites in severe cases"
+  ],
+  "transmission": [
+    "Contact with urine or feces of infected Mastomys rats",
+    "Contaminated food or household items",
+    "Direct contact with body fluids of an infected person (especially in hospitals)",
+    "Not airborne between humans under normal conditions",
+    "Virus can persist in urine or semen of survivors for weeks"
+  ],
+  "treatment": [
+    "Supportive care and rehydration",
+    "Ribavirin in some severe cases (early administration)",
+    "Isolation and infection prevention in healthcare",
+    "No widely available specific vaccine"
+  ],
+  "protective": [
+    "Rodent control and food storage in sealed containers",
+    "Avoid contact with rat excreta",
+    "Use gloves and protective equipment in patient care",
+    "Safe injection practices"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "cases",
+      "label": "Case investigation & care",
+      "meaning": "Health workers care for the patient and look for how the exposure happened.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "rodent",
+      "label": "Rodent control & household checks",
+      "meaning": "Teams help households reduce rodent contact and watch close contacts for illness.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told how to reduce exposure and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "cases",
+      "text": "Contact with rodent excreta or human body fluids",
+      "untreated_remaining": "~16–35 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2 to 21 days",
+      "zone": "rodent",
+      "text": "Asymptomatic period",
+      "untreated_remaining": "~16–35 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "7 to 14 days",
+      "zone": "cases",
+      "text": "Gradual onset of fever, weakness, and headache",
+      "untreated_remaining": "~10–21 days"
+    },
+    {
+      "id": "severe-phase",
+      "label": "Severe phase",
+      "when": "14 to 21 days",
+      "zone": "cases",
+      "text": "Multi-organ involvement and possible hemorrhage in 20 percent of symptomatic cases",
+      "untreated_remaining": "~7–14 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "16 to 28 days",
+      "zone": "watch",
+      "text": "Death within 14 days of symptom onset in fatal cases or recovery; overall CFR about 1 percent"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "First recognized 1969",
+      "years": "1969",
+      "place": "Lassa, Nigeria",
+      "lat": 8.9,
+      "lon": 9.0,
+      "summary": "Initial outbreak that led to identification of the virus"
+    },
+    {
+      "name": "Nigeria 2018",
+      "years": "2018",
+      "place": "Nigeria",
+      "lat": 9.1,
+      "lon": 8.7,
+      "summary": "A large laboratory-confirmed outbreak in Nigeria in the first half of 2018."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lassa fever fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/lassa-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Lassa fever health topic",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/lassa-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Lassa fever outbreaks mathematical models systematic review",
+      "publisher": "The Lancet Global Health",
+      "url": "https://www.thelancet.com/journals/langlo/article/PIIS2214-109X%2824%2900379-6/fulltext",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Epidemiologic and Clinical Features of Lassa Fever Outbreak in Nigeria 2018",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/25/6/18-1035_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Lassa fever origins reservoirs transmission",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/lassa-fever-origins-reservoirs-transmission-and-guidelines",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Lassa fever UpToDate",
+      "publisher": "UpToDate",
+      "url": "https://www.uptodate.com/contents/lassa-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "2018 Lassa Fever Outbreak in Nigeria NCDC Situation Report",
+      "publisher": "ReliefWeb",
+      "url": "https://reliefweb.int/report/nigeria/2018-lassa-fever-outbreak-nigeria-ncdc-situation-report-51-23-december-2018",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Ongoing endemic transmission from Mastomys rats",
+      "cohorts": {
+        "cases": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Individual infections from contaminated food or household items",
+      "cohorts": {
+        "cases": "severe-phase",
+        "rodent": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 16,
+          "deaths": 2
+        },
+        "untreated": {
+          "infections": 17,
+          "deaths": 4
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Week 3",
+      "day": 21,
+      "caption": "Person-to-person transmission in facilities with poor infection control",
+      "cohorts": {
+        "cases": "severe-phase",
+        "rodent": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 20,
+          "deaths": 3
+        },
+        "untreated": {
+          "infections": 27,
+          "deaths": 7
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Improved infection prevention and rodent control reduce secondary cases",
+      "cohorts": {
+        "cases": "severe-phase",
+        "rodent": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 21,
+          "deaths": 3
+        },
+        "untreated": {
+          "infections": 42,
+          "deaths": 11
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Returns to background seasonal incidence",
+      "cohorts": {
+        "cases": "severe-phase",
+        "rodent": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 21,
+          "deaths": 3
+        },
+        "untreated": {
+          "infections": 247,
+          "deaths": 62
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.1019593264086827,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.15,
+        "intervention": {
+          "start_day": 8,
+          "daily_reduction": 0.016883,
+          "floor": 0.6
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.15 (Hospitalized severe cases receiving early supportive care and ribavirin (WHO))."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.25,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.25 (Hospitalized confirmed cases in the 2018 Nigeria outbreak (overall 25.1 percent CFR; lack of ribavirin associated with higher fatality))."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 1.25 over a serial interval of 11.5 days: C = R0^(1/serial interval) = 1.0196 (R0 setting: Estimates from systematic review of available modeling studies; human-to-human contribution is limited relative to rodent spillover).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "The researched largest named outbreak is Nigeria 2018 (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "Lassa fever outbreaks mathematical models systematic review",
+        "publisher": "The Lancet Global Health",
+        "url": "https://www.thelancet.com/journals/langlo/article/PIIS2214-109X%2824%2900379-6/fulltext",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Lassa fever fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/lassa-fever",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Epidemiologic and Clinical Features of Lassa Fever Outbreak in Nigeria 2018",
+        "publisher": "Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/25/6/18-1035_article",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Identified 1969",
+        "years": "1969",
+        "place": "Lassa, Nigeria",
+        "lat": 8.9,
+        "lon": 9.0,
+        "summary": "Reservoir is the multimammate rat (Mastomys natalensis) endemic in West Africa"
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Lassa fever fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/lassa-fever",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Lassa fever health topic",
+        "publisher": "WHO",
+        "url": "https://www.who.int/health-topics/lassa-fever",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}
