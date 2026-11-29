@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "id": "sulfur-mustard",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Sulfur mustard",
+  "class": "Blister agent (vesicant), not contagious",
+  "agent": "Sulfur mustard (HD), vesicant blister agent",
+  "color": "#a3a032",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Vesicant (blistering) chemical warfare agent"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to vapor or liquid; not limited by age or health status"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Skin contact, eye contact, or inhalation of vapor"
+    },
+    {
+      "k": "Incubation",
+      "v": "Symptoms often delayed; eye and skin effects may appear hours after exposure"
+    },
+    {
+      "k": "Illness length",
+      "v": "Blisters and eye injuries can take weeks to heal; severe respiratory injury can be prolonged"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Low compared with nerve agents; historical wartime fatality among those who received care was under 5 percent"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific antidote; treatment is supportive and focused on wound and respiratory care"
+    },
+    {
+      "k": "Classification",
+      "v": "Schedule 1 chemical under the Chemical Weapons Convention; banned for warfare"
+    }
+  ],
+  "overview": "Sulfur mustard is an oily liquid that can form a vapor. It was first used as a chemical weapon by German forces near Ypres in July 1917 and was later used in other conflicts including the Iran-Iraq War. It causes delayed blistering of skin and mucous membranes and does not spread from person to person.",
+  "affects": "Sulfur mustard damages DNA and cells on contact, particularly in the skin, eyes, and respiratory tract. The damage becomes visible hours after exposure as redness, blisters, and eye irritation. Inhalation can injure the airways and lungs.",
+  "symptoms": [
+    "Eye irritation, tearing, and pain (often the earliest sign)",
+    "Redness and itching of the skin",
+    "Blisters forming hours after exposure",
+    "Sore throat, cough, and hoarseness",
+    "Difficulty breathing in more severe inhalation exposure",
+    "Nausea in some cases",
+    "Delayed appearance of skin and lung injury"
+  ],
+  "transmission": [
+    "Skin or eye contact with liquid or vapor",
+    "Inhalation of vapor",
+    "Contact with contaminated clothing or surfaces",
+    "Not transmitted from person to person",
+    "Vapor can travel downwind; liquid persists on surfaces"
+  ],
+  "treatment": [
+    "Immediate removal from exposure and decontamination of skin and clothing",
+    "Supportive care for eyes, skin blisters, and respiratory injury",
+    "No specific antidote available",
+    "Hospital care for severe eye or lung injury",
+    "Healing of blisters can take weeks"
+  ],
+  "protective": [
+    "Move upwind and away from the release",
+    "Remove contaminated clothing carefully and bag it",
+    "Wash skin with soap and water as soon as possible",
+    "Avoid touching eyes or face until decontaminated",
+    "Seek medical care even if symptoms are not yet present"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Contact with sulfur mustard liquid or vapor occurs; no immediate symptoms in most cases"
+    },
+    {
+      "id": "latent-period",
+      "label": "Latent period",
+      "when": "30 minutes to 2 hours",
+      "zone": "protect",
+      "text": "Hours pass with little or no visible injury; damage is occurring at the cellular level"
+    },
+    {
+      "id": "early-signs",
+      "label": "Early signs",
+      "when": "2 hours to 6 hours",
+      "zone": "watch",
+      "text": "Eye irritation and skin redness appear, typically several hours after exposure"
+    },
+    {
+      "id": "blistering",
+      "label": "Blistering",
+      "when": "6 hours to 12 hours",
+      "zone": "watch",
+      "text": "Blisters form on exposed skin; respiratory symptoms may worsen if vapor was inhaled"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "12 hours to 7 days",
+      "zone": "watch",
+      "text": "Most cases recover over days to weeks with supportive care; severe lung injury can be prolonged"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First use near Ypres",
+      "years": "1917",
+      "place": "Ypres, Belgium",
+      "lat": 50.85,
+      "lon": 2.885,
+      "summary": "German forces first used sulfur mustard against Allied troops near Ypres on the night of 12-13 July 1917, causing large numbers of casualties from blistering and eye injury."
+    },
+    {
+      "name": "Halabja chemical attack",
+      "years": "1988",
+      "place": "Halabja, Iraq",
+      "lat": 35.178,
+      "lon": 45.986,
+      "summary": "Iraqi forces used chemical weapons including sulfur mustard against Kurdish civilians in Halabja, causing thousands of deaths."
+    },
+    {
+      "name": "Bari mustard release",
+      "years": "1943",
+      "place": "Bari, Italy",
+      "lat": 41.117,
+      "lon": 16.871,
+      "summary": "A German air raid on Allied ships in Bari harbor caused the release of mustard agent from a U.S. ship, resulting in casualties among sailors and civilians."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC Facts About Sulfur Mustard",
+      "publisher": "CDC",
+      "url": "https://emergency.cdc.gov/agent/sulfurmustard/basics/facts.asp",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Halabja chemical attack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Halabja_chemical_attack",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Air raid on Bari",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Air_raid_on_Bari",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirmation of stockpile destruction",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association chemical weapons status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Ypres",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ypres",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Liquid or vapor is released; immediate contact and inhalation hazard forms downwind",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "Vapor drifts with the wind; liquid remains on surfaces and vegetation",
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "People move away and remove contaminated clothing; delayed symptoms begin to appear",
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Medical facilities treat eye and skin injuries; decontamination of the area continues",
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Day 1",
+      "day": 1440,
+      "caption": "Vapor has dissipated; residual liquid is cleaned or weathered; the hazard area shrinks",
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Sulfur mustard does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Sulfur mustard is more persistent than volatile nerve agents. The vapor hazard is greatest in the first hours and shrinks as the vapor dilutes. Liquid on surfaces can remain a contact hazard for longer, especially in cool conditions, and shrinks only with decontamination or weathering. Protective actions include upwind movement and prompt removal of contaminated clothing. Published emergency guides describe isolation distances for vesicants. The hazard area does not expand after the release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1945",
+    "origin": [
+      {
+        "name": "First wartime use",
+        "years": "1917",
+        "place": "Ypres, Belgium",
+        "lat": 50.85,
+        "lon": 2.885,
+        "summary": "First large-scale use as a chemical weapon occurred near Ypres in July 1917."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Germany",
+        "lat": 51.16,
+        "lon": 10.45,
+        "status": "reported",
+        "summary": "Developed and used sulfur mustard extensively in World War I and held stocks in World War II; postwar stocks were disposed of.",
+        "as_of": "1945",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1945"
+      },
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Declared stockpiles that included sulfur mustard; completed destruction of all declared chemical weapons in 2023 under OPCW verification.",
+        "as_of": "2023-07",
+        "source": "OPCW",
+        "destroyed": "last declared stockpile destroyed 2023-07"
+      },
+      {
+        "country": "Russia",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "declared",
+        "summary": "Declared stockpiles that included mustard and mustard mixtures; completed destruction of declared stockpiles under OPCW verification.",
+        "as_of": "2017-09",
+        "source": "OPCW",
+        "destroyed": "last declared stockpile destroyed 2017-09"
+      },
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "declared",
+        "summary": "Produced and used sulfur mustard during the Iran-Iraq War and against Kurdish civilians; remnants destroyed.",
+        "as_of": "1991",
+        "source": "Arms Control Association",
+        "destroyed": "program ended after 1991"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Chemical Weapons Convention",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Sulfur mustard development",
+        "years": "1916-1917",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "Developed for military use by German chemists and first deployed in 1917."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

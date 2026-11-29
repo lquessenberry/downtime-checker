@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "id": "tularemia",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Tularemia",
+  "class": "Category A bioterrorism agent, zoonotic, not contagious person to person",
+  "agent": "Francisella tularensis (bacterium)",
+  "color": "#34d399",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial zoonosis caused by Francisella tularensis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to the bacterium through ticks, animals, water, or aerosol"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Tick or insect bite, contact with infected animals, ingestion of contaminated water, or inhalation of aerosol"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 3 to 5 days; range 1 to 14 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Untreated illness can last weeks; antibiotics shorten the course"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Low (typically under 2 percent) with modern antibiotics; higher for untreated pneumonic form historically"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No widely available vaccine for the general public; antibiotics are effective"
+    },
+    {
+      "k": "Classification",
+      "v": "Category A bioterrorism agent (CDC); naturally occurring in many countries"
+    }
+  ],
+  "overview": "Tularemia is a zoonotic bacterial disease caused by Francisella tularensis. It is not transmitted from person to person under normal conditions. Natural cases occur from tick bites, animal contact, or contaminated water. It has been studied as a potential biological agent because of its infectivity by aerosol.",
+  "affects": "The bacterium multiplies inside cells of the immune system and can spread to lymph nodes, lungs, and other organs. Different forms (ulceroglandular, pneumonic, oropharyngeal) depend on the route of entry. Antibiotics are effective when given promptly.",
+  "symptoms": [
+    "Sudden fever and chills",
+    "Headache and muscle aches",
+    "Ulcer at the site of a tick bite or animal contact with swollen lymph nodes",
+    "Sore throat and mouth ulcers (oropharyngeal form)",
+    "Cough and chest pain (pneumonic form)",
+    "Weakness and malaise"
+  ],
+  "transmission": [
+    "Not transmitted from person to person",
+    "Tick or deer-fly bites",
+    "Handling infected animals such as rabbits",
+    "Drinking contaminated water",
+    "Inhalation of airborne bacteria (intentional or rare laboratory exposure)",
+    "Environmental persistence in water or soil is possible under certain conditions"
+  ],
+  "treatment": [
+    "Antibiotics such as streptomycin, gentamicin, ciprofloxacin, or doxycycline",
+    "Supportive care",
+    "Early treatment prevents complications",
+    "No routine vaccine for the general public",
+    "Public health investigation of clusters"
+  ],
+  "protective": [
+    "Use insect repellent and protective clothing in tick areas",
+    "Avoid handling sick or dead wild animals without protection",
+    "Do not drink untreated surface water in endemic areas",
+    "Seek medical care for fever after possible exposure",
+    "Follow public health guidance after a suspected intentional release"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "site",
+      "text": "Contact with Francisella tularensis by bite, animal contact, water, or aerosol"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1 day to 14 days",
+      "zone": "exposure",
+      "text": "Asymptomatic period lasting typically 3 to 5 days (range 1 to 14 days)"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "3 days to 7 days",
+      "zone": "watch",
+      "text": "Sudden fever, headache, and malaise begin"
+    },
+    {
+      "id": "progressive",
+      "label": "Progressive",
+      "when": "5 days to 10 days",
+      "zone": "watch",
+      "text": "Ulceroglandular, pneumonic, or other forms become evident; untreated illness continues"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "7 days to 30 days",
+      "zone": "watch",
+      "text": "Recovery with antibiotics over days to weeks, or prolonged illness and rare death if untreated"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Martha's Vineyard pneumonic outbreak",
+      "years": "2000",
+      "place": "Martha's Vineyard, Massachusetts, United States",
+      "lat": 41.39,
+      "lon": -70.645,
+      "summary": "An outbreak of pneumonic tularemia occurred among landscapers, linked to airborne bacteria from mowing."
+    },
+    {
+      "name": "Turkey oropharyngeal outbreaks",
+      "years": "2013",
+      "place": "Northeastern Turkey",
+      "lat": 40.0,
+      "lon": 40.0,
+      "summary": "Multiple waterborne oropharyngeal tularemia outbreaks have been reported in Turkey, including a 2013 village outbreak linked to contaminated tap water."
+    },
+    {
+      "name": "United States endemic cases",
+      "years": "2011-2022",
+      "place": "Central United States (Arkansas, Kansas, Missouri, Oklahoma)",
+      "lat": 35.0,
+      "lon": -95.0,
+      "summary": "CDC reported 2,462 tularemia cases across 47 states from 2011 to 2022, with highest incidence in central states."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC Tularemia",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tularemia/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC MMWR Tularemia 2011-2022",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm735152a1.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Emerging Infectious Diseases Turkey outbreak",
+      "publisher": "CDC EID",
+      "url": "https://wwwnc.cdc.gov/eid/article/21/12/14-2032_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Martha's Vineyard outbreak",
+      "publisher": "CDC MMWR",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5017a1.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association CBW status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tularaemia fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tularaemia",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Aerosol is released or natural exposure occurs; localized inhalation hazard forms if airborne",
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "Airborne bacteria dilute and settle; natural tick or water exposures remain site-specific",
+      "zones": {
+        "site": 0.12,
+        "exposure": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "People leave any release area; protective measures are taken in endemic zones",
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Public health identifies cases and arranges antibiotics and surveillance",
+      "zones": {
+        "site": 0.03,
+        "exposure": 0.0825,
+        "watch": 0.15
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Day 1",
+      "day": 1440,
+      "caption": "Airborne hazard has cleared; ongoing risk is limited to natural environmental sources",
+      "zones": {
+        "site": 0.01,
+        "exposure": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Tularemia does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Tularemia does not spread person to person. An aerosol release creates a short-lived airborne hazard that shrinks as the bacteria settle and disperse. Natural transmission remains limited to ticks, animals, and contaminated water in endemic areas. Protective actions focus on avoidance of the plume, insect protection, and antibiotics. The hazard area does not expand after a release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1969-11",
+    "origin": [
+      {
+        "name": "Martha's Vineyard pneumonic outbreak",
+        "years": "2000",
+        "place": "Martha's Vineyard, Massachusetts, United States",
+        "lat": 41.39,
+        "lon": -70.645,
+        "summary": "An outbreak of pneumonic tularemia occurred among landscapers, linked to airborne bacteria from mowing."
+      }
+    ],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Included tularemia in historical biological weapons research; offensive program ended in 1969.",
+        "as_of": "1969-11",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1969"
+      },
+      {
+        "country": "Soviet Union",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "reported",
+        "summary": "Conducted research on Francisella tularensis as part of its biological weapons program; program later terminated.",
+        "as_of": "1992",
+        "source": "Arms Control Association",
+        "destroyed": "ended early 1990s"
+      },
+      {
+        "country": "Japan",
+        "lat": 36.2,
+        "lon": 138.3,
+        "status": "reported",
+        "summary": "Conducted historical biological weapons research that included tularemia during World War II.",
+        "as_of": "1945",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1945"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

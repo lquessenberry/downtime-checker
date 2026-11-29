@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "id": "rabies",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Rabies",
+  "class": "Viral encephalitis transmitted by animal bites, nearly always fatal once symptoms appear",
+  "agent": "Rabies virus (Lyssavirus)",
+  "color": "#78716c",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral disease of the central nervous system"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone bitten or scratched by an infected animal"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Virus in saliva enters through a bite, scratch, or mucous membrane"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 1 to 3 months; range from days to years"
+    },
+    {
+      "k": "Illness length",
+      "v": "Days to weeks once symptoms appear"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Nearly 100 percent once clinical symptoms develop"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Effective vaccine and immune globulin prevent disease if given promptly after exposure"
+    },
+    {
+      "k": "Classification",
+      "v": "Vaccine-preventable zoonosis"
+    }
+  ],
+  "overview": "Rabies is a viral disease that causes fatal encephalitis. It is transmitted by the bite or scratch of an infected animal, most often dogs in many parts of the world. Once symptoms appear the disease is almost always fatal. Prompt post-exposure prophylaxis after a bite prevents the disease.",
+  "affects": "The virus travels from the wound along nerves to the brain, where it causes inflammation and death. There is no effective treatment once symptoms begin.",
+  "symptoms": [
+    "Fever and headache in the early phase",
+    "Pain or tingling at the bite site",
+    "Anxiety and agitation",
+    "Difficulty swallowing and hydrophobia",
+    "Paralysis and coma in the final stage"
+  ],
+  "transmission": [
+    "Bite or scratch from an infected mammal",
+    "Contact of saliva with mucous membranes or open wounds",
+    "Not normally transmitted person to person",
+    "Rare transmission by organ transplantation",
+    "Dogs are the main source in many countries; bats are important in others"
+  ],
+  "treatment": [
+    "Thorough wound washing immediately after exposure",
+    "Post-exposure prophylaxis with vaccine and immune globulin",
+    "No effective treatment once symptoms appear",
+    "Intensive supportive care is used but survival is rare"
+  ],
+  "protective": [
+    "Avoid contact with unfamiliar animals",
+    "Vaccinate dogs and other domestic animals",
+    "Wash any bite thoroughly with soap and water",
+    "Seek medical care immediately after a potential exposure",
+    "Complete the post-exposure vaccine series"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Bite or scratch from an infected animal"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "30 to 90 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period; virus travels along nerves"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "30 to 60 days",
+      "zone": "watch",
+      "text": "Fever, headache, and pain at the wound site"
+    },
+    {
+      "id": "neurologic-phase",
+      "label": "Neurologic phase",
+      "when": "35 to 70 days",
+      "zone": "watch",
+      "text": "Agitation, hydrophobia, or paralysis"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "40 to 80 days",
+      "zone": "watch",
+      "text": "Death in nearly all untreated symptomatic cases"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First successful human vaccination",
+      "years": "1885",
+      "place": "Paris, France",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "summary": "Louis Pasteur and colleagues treat Joseph Meister after rabid dog bites"
+    },
+    {
+      "name": "Pasteur Institute founded",
+      "years": "1888",
+      "place": "Paris, France",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "summary": "Institute established following success of rabies vaccine"
+    },
+    {
+      "name": "Human diploid cell vaccine development",
+      "years": "1970s",
+      "place": "Philadelphia, Pennsylvania, United States",
+      "lat": 39.9526,
+      "lon": -75.1925,
+      "summary": "HDCV rabies vaccine developed at the Wistar Institute"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The history of the first rabies vaccination in 1885",
+      "publisher": "Institut Pasteur",
+      "url": "https://www.pasteur.fr/en/whats-new/latest-news/news/history-first-rabies-vaccination-1885",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rabies",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rabies - Bulletin - Europe",
+      "publisher": "WHO Collaborating Centre",
+      "url": "https://who-rabies-bulletin.org/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Inner Workings: 1885, the first rabies vaccination in humans",
+      "publisher": "PNAS",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4151773/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "A milestone in medical history was reached 140 years ago",
+      "publisher": "Rabies Bulletin Europe",
+      "url": "https://www.who-rabies-bulletin.org/news/milestone-medical-history-was-reached-140-years-ago",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rabies",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rabies/about/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Infected animals bite humans or other animals",
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Day 2",
+      "day": 1,
+      "caption": "People are bitten and seek or do not seek care",
+      "zones": {
+        "care": 0.176,
+        "tracing": 0.44,
+        "watch": 0.8
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Symptomatic human cases appear if post-exposure prophylaxis was not given",
+      "zones": {
+        "care": 0.088,
+        "tracing": 0.22,
+        "watch": 0.4
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Animal vaccination and post-exposure prophylaxis prevent further human cases",
+      "zones": {
+        "care": 0.044,
+        "tracing": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "No new human cases after control measures",
+      "zones": {
+        "care": 0.011,
+        "tracing": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Rabies does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Rabies does not normally spread person to person. The hazard is limited to contact with infected animals. Control focuses on animal vaccination and prompt post-exposure prophylaxis. The risk area shrinks as animal vaccination campaigns succeed."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "First successful human vaccination",
+        "years": "1885",
+        "place": "Paris, France",
+        "lat": 48.8566,
+        "lon": 2.3522,
+        "summary": "Louis Pasteur and colleagues treat Joseph Meister after rabid dog bites"
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "The history of the first rabies vaccination in 1885",
+        "publisher": "Institut Pasteur",
+        "url": "https://www.pasteur.fr/en/whats-new/latest-news/news/history-first-rabies-vaccination-1885",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Rabies",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "id": "hiv",
+  "mode": "disease",
+  "group": "disease",
+  "name": "HIV",
+  "class": "Blood-borne and sexually transmitted viral infection",
+  "agent": "Human immunodeficiency virus",
+  "color": "#9333ea",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Retroviral infection"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to infected blood or body fluids"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Sexual contact, blood exposure, or mother-to-child transmission"
+    },
+    {
+      "k": "Incubation",
+      "v": "Acute infection in 2 to 4 weeks; chronic phase can last years"
+    },
+    {
+      "k": "Illness length",
+      "v": "Lifelong without cure"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Very high without treatment over years; low with antiretroviral therapy"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine; effective antiretroviral treatment available"
+    },
+    {
+      "k": "Classification",
+      "v": "Chronic viral infection"
+    }
+  ],
+  "overview": "HIV attacks the immune system. Without treatment it progresses to AIDS over years. Modern treatment allows people to live long, healthy lives and prevents transmission. The earliest known sample is from Kinshasa, Democratic Republic of the Congo, in 1959.",
+  "affects": "HIV infects CD4 cells and gradually weakens the immune system if untreated.",
+  "symptoms": [
+    "Acute flu-like illness in some people",
+    "Long asymptomatic period",
+    "Opportunistic infections if untreated",
+    "Weight loss and other AIDS-defining illnesses"
+  ],
+  "transmission": [
+    "Sexual contact",
+    "Sharing needles or blood exposure",
+    "Mother-to-child during pregnancy, birth, or breastfeeding",
+    "Not spread by casual contact"
+  ],
+  "treatment": [
+    "Antiretroviral therapy",
+    "Prevention of opportunistic infections",
+    "No cure"
+  ],
+  "protective": [
+    "Condom use and pre-exposure prophylaxis",
+    "Avoid sharing needles",
+    "Testing and treatment",
+    "Mother-to-child prevention"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Sexual or blood exposure",
+      "untreated_remaining": "~14–28 days"
+    },
+    {
+      "id": "acute-infection",
+      "label": "Acute infection",
+      "when": "14 to 28 days",
+      "zone": "tracing",
+      "text": "Flu-like symptoms in some people",
+      "untreated_remaining": "~7–14 days"
+    },
+    {
+      "id": "early-chronic",
+      "label": "Early chronic",
+      "when": "42 to 90 days",
+      "zone": "care",
+      "text": "Virus establishes chronic infection",
+      "untreated_remaining": "~90–180 days"
+    },
+    {
+      "id": "asymptomatic-period",
+      "label": "Asymptomatic period",
+      "when": "180 to 365 days",
+      "zone": "care",
+      "text": "Immune system gradually declines if untreated",
+      "untreated_remaining": "~365 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Day 365",
+      "zone": "watch",
+      "text": "Continued chronic infection; long-term progression described in text"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "First published cluster",
+      "years": "1981",
+      "place": "Los Angeles, California, USA",
+      "lat": 34.0522,
+      "lon": -118.2437,
+      "summary": "CDC MMWR report of Pneumocystis pneumonia in five young men"
+    },
+    {
+      "name": "Virus isolation",
+      "years": "1983",
+      "place": "Paris, France",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "summary": "Pasteur Institute team isolates LAV (later HIV)"
+    },
+    {
+      "name": "First licensed antibody test",
+      "years": "1985",
+      "place": "Rockville, Maryland, USA",
+      "lat": 39.084,
+      "lon": -77.1528,
+      "summary": "FDA licenses first HIV antibody screening test"
+    },
+    {
+      "name": "HAART era begins",
+      "years": "1996",
+      "place": "Vancouver, Canada",
+      "lat": 49.2827,
+      "lon": -123.1207,
+      "summary": "Protease inhibitors enable highly active antiretroviral therapy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WHO HIV and AIDS fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "UNAIDS Global HIV statistics",
+      "publisher": "UNAIDS",
+      "url": "https://www.unaids.org/en/resources/fact-sheet",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC HIV basics",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hiv/basics/whatishiv.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO HIV data",
+      "publisher": "WHO",
+      "url": "https://www.who.int/data/gho/data/themes/hiv-aids/hiv-aids",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Carolina Population Center untreated survival making",
+      "publisher": "CPC",
+      "url": "https://www.cpc.unc.edu/resources/publications/bib/14544/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Newly infected person becomes infectious",
+      "cohorts": {
+        "care": "acute-infection"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Sexual or injection partners become infected",
+      "cohorts": {
+        "care": "acute-infection",
+        "tracing": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 51,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 51,
+          "deaths": 5
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Additional transmissions in high-risk networks",
+      "cohorts": {
+        "care": "early-chronic",
+        "tracing": "acute-infection",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 486,
+          "deaths": 5
+        },
+        "untreated": {
+          "infections": 486,
+          "deaths": 44
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 6",
+      "day": 180,
+      "caption": "Testing, treatment, and prevention reduce new infections",
+      "cohorts": {
+        "care": "asymptomatic-period",
+        "tracing": "early-chronic",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1010,
+          "deaths": 10
+        },
+        "untreated": {
+          "infections": 7770,
+          "deaths": 699
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Year 1",
+      "day": 365,
+      "caption": "Modeled first-year window ends",
+      "cohorts": {
+        "care": "asymptomatic-period",
+        "tracing": "early-chronic",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1010,
+          "deaths": 10
+        },
+        "untreated": {
+          "infections": 100000,
+          "deaths": 9000
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.10310142478596207,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.01,
+        "intervention": {
+          "start_day": 90,
+          "daily_reduction": 0.003293,
+          "floor": 0.3
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.01 (With continuous antiretroviral therapy)."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.09,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.09 (Derived from published median untreated survival of approximately 11 years from infection to death (Todd et al. / Carolina Population Center evidence making). One-year risk is approximately 1/11 or 0.09 as a simple approximation for simulator use. Source:"
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 2.5 over a serial interval of 30 days: C = R0^(1/serial interval) = 1.0310 (R0 setting: Sexual or injection networks without prevention).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "The researched largest named outbreak is South Africa HIV epidemic estimates 2000-2010 (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "UNAIDS Global HIV statistics",
+        "publisher": "UNAIDS",
+        "url": "https://www.unaids.org/en/resources/fact-sheet",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Democratic Republic of the Congo",
+        "years": "1959",
+        "place": "Kinshasa, Democratic Republic of the Congo",
+        "lat": -4.322,
+        "lon": 15.313,
+        "summary": "Earliest known HIV sample."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "WHO HIV and AIDS fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "UNAIDS Global HIV statistics",
+        "publisher": "UNAIDS",
+        "url": "https://www.unaids.org/en/resources/fact-sheet",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

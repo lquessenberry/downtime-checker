@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "id": "nipah",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Nipah virus infection",
+  "class": "Zoonotic paramyxovirus causing encephalitis and respiratory disease; limited person-to-person spread",
+  "agent": "Nipah virus",
+  "color": "#7c3aed",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Paramyxovirus (Henipavirus), zoonotic"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Humans in South and Southeast Asia"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Contact with infected bats, pigs, or human body fluids; contaminated food"
+    },
+    {
+      "k": "Incubation",
+      "v": "4 to 14 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Typically 3 to 14 days of acute illness"
+    },
+    {
+      "k": "Case fatality",
+      "v": "40 to 75 percent"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No licensed vaccine or specific antiviral widely available"
+    },
+    {
+      "k": "Classification",
+      "v": "Priority pathogen (WHO)"
+    }
+  ],
+  "overview": "Nipah virus causes severe respiratory illness and encephalitis. It is transmitted from fruit bats and can spread person-to-person in close-contact settings. Outbreaks are usually small but have high fatality.",
+  "affects": "The virus infects respiratory epithelium and can spread to the central nervous system, producing encephalitis.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Cough and sore throat",
+    "Difficulty breathing",
+    "Vomiting",
+    "Disorientation, seizures, or coma",
+    "Muscle pain"
+  ],
+  "transmission": [
+    "Contact with infected fruit bats or their secretions",
+    "Contact with infected pigs",
+    "Consumption of food contaminated by bat saliva or urine",
+    "Close contact with body fluids of an infected person",
+    "Limited person-to-person transmission in households or hospitals"
+  ],
+  "treatment": [
+    "Supportive care",
+    "Intensive care for respiratory or neurological complications",
+    "Isolation of patients",
+    "No specific antiviral proven highly effective"
+  ],
+  "protective": [
+    "Avoid raw date palm sap and fruit possibly contaminated by bats",
+    "Avoid contact with sick pigs or bats",
+    "Use protective equipment when caring for patients",
+    "Isolate confirmed cases"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Contact with bat, pig, contaminated food, or human fluids",
+      "untreated_remaining": "~18–28 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "4 to 14 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period",
+      "untreated_remaining": "~18–28 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "9 to 15 days",
+      "zone": "care",
+      "text": "Fever, headache, and respiratory symptoms",
+      "untreated_remaining": "~10–18 days"
+    },
+    {
+      "id": "progressive",
+      "label": "Progressive",
+      "when": "14 to 20 days",
+      "zone": "care",
+      "text": "Encephalitis may develop; coma possible within 24 to 48 hours of neurological onset",
+      "untreated_remaining": "~6–12 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "18 to 28 days",
+      "zone": "watch",
+      "text": "Death in 40 to 75 percent of cases or recovery with possible neurological sequelae"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "Malaysia 1998-1999",
+      "years": "1998-1999",
+      "place": "Malaysia",
+      "lat": 4.2,
+      "lon": 101.9,
+      "summary": "First recognized outbreak; pigs acted as amplifying host; approximately 265 cases and fatalities"
+    },
+    {
+      "name": "Bangladesh outbreaks",
+      "years": "2001-present",
+      "place": "Bangladesh",
+      "lat": 23.7,
+      "lon": 90.4,
+      "summary": "Recurrent seasonal outbreaks linked to date palm sap"
+    },
+    {
+      "name": "Kerala India",
+      "years": "2018-present",
+      "place": "Kerala, India",
+      "lat": 10.8,
+      "lon": 76.3,
+      "summary": "Multiple outbreaks with documented person-to-person transmission"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nipah virus facts for clinicians",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/nipah-virus/hcp/clinical-overview/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Transmission dynamics of Nipah virus in Bangladesh and India",
+      "publisher": "PLOS Neglected Tropical Diseases",
+      "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014876",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "A systematic review of Nipah virus disease epidemiological parameters",
+      "publisher": "The Lancet Infectious Diseases",
+      "url": "https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(26)00239-2/abstract",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Nipah virus infection review",
+      "publisher": "Journal of Clinical Microbiology",
+      "url": "https://journals.asm.org/doi/10.1128/jcm.01875-17",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Nipah virus outbreak Malaysia data",
+      "publisher": "R package outbreaks",
+      "url": "https://rdrr.io/cran/outbreaks/man/nipah_malaysia.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Nipah virus fact sheet",
+      "publisher": "CFSPH Iowa State",
+      "url": "https://www.cfsph.iastate.edu/Factsheets/pdfs/nipah.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Nipah virus review for public health",
+      "publisher": "Journal of Infection and Public Health",
+      "url": "https://www.sciencedirect.com/science/article/pii/S187603411930084X",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Index cases linked to bats or pigs",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 1
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "Small number of secondary cases in household or hospital contacts",
+      "cohorts": {
+        "care": "incubation",
+        "tracing": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 6,
+          "deaths": 3
+        },
+        "untreated": {
+          "infections": 6,
+          "deaths": 5
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Largest clusters usually remain under 100 cases",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 10,
+          "deaths": 4
+        },
+        "untreated": {
+          "infections": 10,
+          "deaths": 7
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Week 3",
+      "day": 21,
+      "caption": "Isolation and contact tracing stop further chains",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 11,
+          "deaths": 4
+        },
+        "untreated": {
+          "infections": 12,
+          "deaths": 9
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "No new cases after monitoring",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 11,
+          "deaths": 4
+        },
+        "untreated": {
+          "infections": 14,
+          "deaths": 10
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.0938515041171748,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.4,
+        "intervention": {
+          "start_day": 10,
+          "daily_reduction": 0.032468,
+          "floor": 0.5
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.4 (Supportive care in hospital)."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.75,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.75 (Outbreaks with limited medical resources)."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 0.43 over a serial interval of 13.3 days: C = R0^(1/serial interval) = 0.9385 (R0 setting: Pooled outbreaks in Bangladesh and India 2001-2026; subcritical on average).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "R0 is below 1, so C is below 1 and new infections shrink each day. This is a fading spillover cluster, not sustained growth.",
+      "The researched largest named outbreak is Malaysia 1998-1999 (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "Transmission dynamics of Nipah virus in Bangladesh and India",
+        "publisher": "PLOS Neglected Tropical Diseases",
+        "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014876",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Nipah virus facts for clinicians",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/nipah-virus/hcp/clinical-overview/",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "First recognized 1998",
+        "years": "1998",
+        "place": "Malaysia",
+        "lat": 4.2,
+        "lon": 101.9,
+        "summary": "Fruit bats (Pteropus) are the natural reservoir across South and Southeast Asia"
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Nipah virus facts for clinicians",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/nipah-virus/hcp/clinical-overview/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Transmission dynamics of Nipah virus in Bangladesh and India",
+        "publisher": "PLOS Neglected Tropical Diseases",
+        "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014876",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

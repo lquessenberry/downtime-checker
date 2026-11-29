@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "id": "pneumonic-plague",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Pneumonic plague",
+  "class": "Bacterial pneumonia form of plague, spreads by respiratory droplets",
+  "agent": "Yersinia pestis (bacterium)",
+  "color": "#ea580c",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Severe lung infection with Yersinia pestis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone who inhales infectious respiratory particles or develops secondary pneumonia from another form of plague"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of respiratory droplets from an infected person or animal, or spread to the lungs from untreated bubonic or septicemic plague"
+    },
+    {
+      "k": "Incubation",
+      "v": "Can be as short as 24 hours; typically 1 to 3 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Rapid progression; death within days if untreated"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Nearly always fatal if untreated; high recovery rates if treated within 24 hours of symptom onset"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No widely available vaccine for the general public; antibiotics are effective"
+    },
+    {
+      "k": "Classification",
+      "v": "Most virulent form of plague; person-to-person transmissible"
+    }
+  ],
+  "overview": "Pneumonic plague is the most virulent form of plague. It infects the lungs and can spread from person to person through respiratory droplets. Untreated pneumonic plague is almost always fatal, but prompt antibiotics lead to high recovery rates.",
+  "affects": "Bacteria infect the lungs and cause severe pneumonia. The infection can rapidly progress to respiratory failure and death if untreated.",
+  "symptoms": [
+    "Sudden fever and chills",
+    "Headache and weakness",
+    "Cough, often with bloody sputum",
+    "Chest pain",
+    "Shortness of breath",
+    "Rapid progression to severe pneumonia"
+  ],
+  "transmission": [
+    "Respiratory droplets from a person with pneumonic plague",
+    "Inhalation of aerosols from infected animals",
+    "Secondary progression from untreated bubonic or septicemic plague",
+    "Not transmitted by fleas once it is the pneumonic form"
+  ],
+  "treatment": [
+    "Immediate antibiotics",
+    "Isolation with droplet precautions",
+    "Supportive care including oxygen",
+    "Prophylactic antibiotics for close contacts",
+    "Early treatment within 24 hours of symptom onset is critical"
+  ],
+  "protective": [
+    "Isolate suspected cases with droplet precautions",
+    "Provide antibiotics to close contacts",
+    "Avoid close contact with coughing patients in endemic areas",
+    "Seek immediate medical care for fever and cough after possible exposure",
+    "Follow public health guidance during outbreaks"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Inhalation of infectious respiratory particles",
+      "untreated_remaining": "~1–3 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1 to 3 days",
+      "zone": "tracing",
+      "text": "Short asymptomatic period; not contagious before symptoms",
+      "untreated_remaining": "~1–3 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "1 to 2 days",
+      "zone": "care",
+      "text": "Sudden fever, cough, and weakness",
+      "untreated_remaining": "~1–2 days"
+    },
+    {
+      "id": "progressive-pneumonia",
+      "label": "Progressive pneumonia",
+      "when": "2 to 3 days",
+      "zone": "care",
+      "text": "Bloody sputum, chest pain, and severe breathing difficulty",
+      "untreated_remaining": "~1–2 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "3 to 5 days",
+      "zone": "watch",
+      "text": "Death if untreated or recovery with prompt antibiotics"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "Madagascar 2017",
+      "years": "2017",
+      "place": "Antananarivo and other districts, Madagascar",
+      "lat": -18.879,
+      "lon": 47.507,
+      "summary": "A large urban outbreak with 2,417 cases, of which about 77 percent were clinically classified as pneumonic."
+    },
+    {
+      "name": "Manchurian pneumonic plague",
+      "years": "1910-1911",
+      "place": "Manchuria, China",
+      "lat": 45.75,
+      "lon": 126.65,
+      "summary": "A major pneumonic plague epidemic in Manchuria caused tens of thousands of deaths."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WHO Plague fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/plague",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Plague Q&A",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/plague",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Plague",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/plague/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Madagascar plague outbreak",
+      "publisher": "WHO",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/plague---madagascar",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History of plague",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/History_of_plague",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Microbiology Reviews Yersinia pestis",
+      "publisher": "ASM",
+      "url": "https://journals.asm.org/doi/10.1128/cmr.00044-19",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "First pneumonic case appears, often secondary to bubonic or from animal exposure",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 1
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Day 2",
+      "day": 2,
+      "caption": "Close contacts develop illness within 1 to 3 days",
+      "cohorts": {
+        "care": "progressive-pneumonia",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 3,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 3,
+          "deaths": 3
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "Additional cases appear if isolation is delayed",
+      "cohorts": {
+        "care": "progressive-pneumonia",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 8,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 11,
+          "deaths": 11
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Isolation, antibiotics for cases and contacts, and surveillance reduce new cases",
+      "cohorts": {
+        "care": "progressive-pneumonia",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 9,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 30,
+          "deaths": 30
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "No new cases after monitoring period",
+      "cohorts": {
+        "care": "progressive-pneumonia",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 9,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 154,
+          "deaths": 154
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.1091392883061106,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.1,
+        "intervention": {
+          "start_day": 3,
+          "daily_reduction": 0.108598,
+          "floor": 0.2
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.1 (Antibiotics started within 24 hours of symptom onset)."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 1.0,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 1 (Untreated pneumonic plague)."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 1.3 over a serial interval of 3 days: C = R0^(1/serial interval) = 1.0914 (R0 setting: Close-contact household and healthcare transmission).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "The researched largest named outbreak is Madagascar 2017 (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "WHO Plague fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/plague",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Madagascar 2017",
+        "years": "2017",
+        "place": "Antananarivo and other districts, Madagascar",
+        "lat": -18.879,
+        "lon": 47.507,
+        "summary": "A large urban outbreak with 2,417 cases, of which about 77 percent were clinically classified as pneumonic."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "WHO Plague fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/plague",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "WHO Plague Q&A",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/plague",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

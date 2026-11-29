@@ -23,6 +23,8 @@ REQUIRED = [
     "timeline_title", "timeline_extent", "timeline_note", "timeline", "model",
 ]
 STAGE_LABEL = re.compile(r"^(Hour|Day|Week|Month|Year) \d+$")
+STAGE_LABEL_MINUTE = re.compile(r"^(Minute|Hour|Day) \d+$")
+STAGE_LABEL_HOUR = re.compile(r"^(Minute|Hour|Day) \d+$")
 CASUALTY_KEYS = {"estimate", "cfr", "population", "contacts_per_day", "p", "care", "deaths", "infections"}
 GROUPS = {"disease": {"disease"}, "chembio": {"chemical", "biological"}}
 FORBIDDEN = re.compile(
@@ -103,7 +105,17 @@ class SimCatalogTest(unittest.TestCase):
                 self.assertEqual(len({s["id"] for s in steps}), len(steps))
                 days = [float(s["day"]) for s in steps]
                 self.assertEqual(days, sorted(days), "stages run in time order")
-                self.assertTrue(all(0 <= d <= 365 for d in days))
+                unit = str(item.get("timeline_unit") or "day").lower().rstrip("s")
+                self.assertIn(unit, ("day", "hour", "minute"))
+                if unit == "day":
+                    self.assertTrue(all(0 <= d <= 365 for d in days))
+                    label_re = STAGE_LABEL
+                elif unit == "hour":
+                    self.assertTrue(all(0 <= d <= 24 * 365 for d in days))
+                    label_re = STAGE_LABEL_HOUR
+                else:
+                    self.assertTrue(all(0 <= d <= 60 * 24 * 14 for d in days), "minute stages stay within two weeks")
+                    label_re = STAGE_LABEL_MINUTE
                 zone_ids = {z["id"] for z in item["zones"]}
                 spreading = item["model"]["type"] == "contact-branching"
                 if spreading:
@@ -111,7 +123,7 @@ class SimCatalogTest(unittest.TestCase):
                     for z in item["zones"]:
                         self.assertTrue(0 < float(z["share"]) <= 1, f"{z['id']} share is a 0-1 fraction")
                 for s in steps:
-                    self.assertRegex(s["label"], STAGE_LABEL)
+                    self.assertRegex(s["label"], label_re)
                     if spreading:
                         self.assertNotIn("zones", s, f"{s['id']}: spreading rings come from the model")
                     else:

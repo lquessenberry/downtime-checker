@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "20261128p4",
+  "version": "20261129b1",
   "disclaimer": "Illustrative simulation, not a prediction. Public-education information from CDC, WHO and OPCW. Not a forecast, not a planning tool, and not medical advice. In a real emergency, follow local officials.",
   "modes": {
     "disease": {
@@ -48,6 +48,70 @@
       "file": "items/ebola.json"
     },
     {
+      "id": "covid-19",
+      "mode": "disease",
+      "group": "disease",
+      "name": "COVID-19",
+      "class": "Viral respiratory disease, highly contagious person to person",
+      "file": "items/covid-19.json"
+    },
+    {
+      "id": "influenza-1918",
+      "mode": "disease",
+      "group": "disease",
+      "name": "1918 influenza pandemic (H1N1)",
+      "class": "Viral respiratory pandemic disease, highly contagious person to person",
+      "file": "items/influenza-1918.json"
+    },
+    {
+      "id": "measles",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Measles",
+      "class": "Highly contagious viral disease",
+      "file": "items/measles.json"
+    },
+    {
+      "id": "cholera",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Cholera",
+      "class": "Waterborne bacterial disease",
+      "file": "items/cholera.json"
+    },
+    {
+      "id": "marburg",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Marburg virus disease",
+      "class": "Viral hemorrhagic fever, spreads person to person by body fluids",
+      "file": "items/marburg.json"
+    },
+    {
+      "id": "nipah",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Nipah virus infection",
+      "class": "Zoonotic paramyxovirus causing encephalitis and respiratory disease; limited person-to-person spread",
+      "file": "items/nipah.json"
+    },
+    {
+      "id": "hiv",
+      "mode": "disease",
+      "group": "disease",
+      "name": "HIV",
+      "class": "Blood-borne and sexually transmitted viral infection",
+      "file": "items/hiv.json"
+    },
+    {
+      "id": "rabies",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Rabies",
+      "class": "Viral encephalitis transmitted by animal bites, nearly always fatal once symptoms appear",
+      "file": "items/rabies.json"
+    },
+    {
       "id": "vx",
       "mode": "chembio",
       "group": "chemical",
@@ -64,6 +128,70 @@
       "file": "items/sarin.json"
     },
     {
+      "id": "sulfur-mustard",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Sulfur mustard",
+      "class": "Blister agent (vesicant), not contagious",
+      "file": "items/sulfur-mustard.json"
+    },
+    {
+      "id": "chlorine",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Chlorine",
+      "class": "Choking (pulmonary) agent, not contagious",
+      "file": "items/chlorine.json"
+    },
+    {
+      "id": "phosgene",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Phosgene",
+      "class": "Choking (pulmonary) agent, not contagious",
+      "file": "items/phosgene.json"
+    },
+    {
+      "id": "hydrogen-cyanide",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Hydrogen cyanide",
+      "class": "Blood agent (systemic asphyxiant), not contagious",
+      "file": "items/hydrogen-cyanide.json"
+    },
+    {
+      "id": "soman",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Soman",
+      "class": "G-series nerve agent",
+      "file": "items/soman.json"
+    },
+    {
+      "id": "tabun",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Tabun",
+      "class": "Volatile nerve agent, not contagious",
+      "file": "items/tabun.json"
+    },
+    {
+      "id": "novichok",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Novichok class",
+      "class": "Persistent nerve agent class, not contagious",
+      "file": "items/novichok.json"
+    },
+    {
+      "id": "lewisite",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Lewisite",
+      "class": "Vesicant (blister agent), not contagious",
+      "file": "items/lewisite.json"
+    },
+    {
       "id": "anthrax-inhalational",
       "mode": "chembio",
       "group": "biological",
@@ -78,6 +206,70 @@
       "name": "Smallpox",
       "class": "Biological · virus, eradicated in nature",
       "file": "items/smallpox.json"
+    },
+    {
+      "id": "ricin",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Ricin",
+      "class": "Plant-derived toxin, not contagious",
+      "file": "items/ricin.json"
+    },
+    {
+      "id": "botulinum-toxin",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Botulinum toxin",
+      "class": "Bacterial toxin, not contagious person to person",
+      "file": "items/botulinum-toxin.json"
+    },
+    {
+      "id": "tularemia",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Tularemia",
+      "class": "Category A bioterrorism agent, zoonotic, not contagious person to person",
+      "file": "items/tularemia.json"
+    },
+    {
+      "id": "brucellosis",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Brucellosis",
+      "class": "Zoonotic bacterial disease, Category B bioterrorism agent, not normally person to person",
+      "file": "items/brucellosis.json"
+    },
+    {
+      "id": "q-fever",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Q fever",
+      "class": "Zoonotic bacterial disease",
+      "file": "items/q-fever.json"
+    },
+    {
+      "id": "glanders",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Glanders",
+      "class": "Zoonotic bacterial disease of equids",
+      "file": "items/glanders.json"
+    },
+    {
+      "id": "pneumonic-plague",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Pneumonic plague",
+      "class": "Bacterial pneumonia form of plague, spreads by respiratory droplets",
+      "file": "items/pneumonic-plague.json"
+    },
+    {
+      "id": "eastern-equine-encephalitis",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Eastern equine encephalitis",
+      "class": "Rare mosquito-borne viral encephalitis with high fatality in severe cases",
+      "file": "items/eastern-equine-encephalitis.json"
     }
   ]
 }

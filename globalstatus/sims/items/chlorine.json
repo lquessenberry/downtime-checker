@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "id": "chlorine",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Chlorine",
+  "class": "Choking (pulmonary) agent, not contagious",
+  "agent": "Chlorine gas, pulmonary irritant",
+  "color": "#22c55e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Pulmonary irritant (choking agent) used historically as a chemical weapon and widely in industry"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to the gas; not limited by age or health status"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of gas"
+    },
+    {
+      "k": "Incubation",
+      "v": "Irritation begins within seconds to minutes of inhalation"
+    },
+    {
+      "k": "Illness length",
+      "v": "Mild irritation resolves in hours; severe lung injury can last days"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Low with modern care for industrial exposures; historical wartime use caused deaths among unprotected troops"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific antidote; treatment is supportive, focused on the airway and lungs"
+    },
+    {
+      "k": "Classification",
+      "v": "Toxic industrial chemical; historical chemical warfare agent; regulated under the Chemical Weapons Convention when intended for warfare"
+    }
+  ],
+  "overview": "Chlorine is a greenish-yellow gas that is heavier than air and has a sharp odor. It was the first chemical agent used on a large scale in World War I, released by German forces near Ypres on 22 April 1915. It is widely used in industry today, and accidental releases have caused injuries. It does not spread from person to person.",
+  "affects": "Chlorine reacts with moisture in the eyes, nose, throat, and lungs to form acids that irritate and damage tissues. This causes coughing, chest tightness, and in severe cases fluid in the lungs that interferes with oxygen exchange.",
+  "symptoms": [
+    "Burning sensation in the eyes, nose, and throat",
+    "Coughing and chest tightness",
+    "Shortness of breath and wheezing",
+    "Watery eyes",
+    "Nausea in some cases",
+    "In severe exposure: pulmonary edema and respiratory distress"
+  ],
+  "transmission": [
+    "Inhalation of gas released into the air",
+    "Gas is heavier than air and collects in low-lying areas",
+    "Not transmitted from person to person",
+    "Secondary exposure possible only while the gas cloud remains",
+    "Wind carries the cloud downwind from the release point"
+  ],
+  "treatment": [
+    "Immediate removal to fresh air",
+    "Supportive care including oxygen and airway support",
+    "No specific antidote",
+    "Hospital observation for delayed lung injury",
+    "Most mild exposures recover with supportive care"
+  ],
+  "protective": [
+    "Move upwind and uphill; chlorine is heavier than air",
+    "Avoid low-lying areas where the gas may collect",
+    "Shelter in place if evacuation is not safe",
+    "Remove clothing if contaminated and wash skin",
+    "Seek medical care for breathing difficulty"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Inhalation of chlorine gas begins; irritation of eyes and airways starts within seconds"
+    },
+    {
+      "id": "immediate-effects",
+      "label": "Immediate effects",
+      "when": "1 minute to 5 minutes",
+      "zone": "protect",
+      "text": "Coughing, chest tightness, and eye burning develop within minutes"
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "5 minutes to 15 minutes",
+      "zone": "watch",
+      "text": "Breathing difficulty may worsen if exposure continues or concentration is high"
+    },
+    {
+      "id": "lung-injury",
+      "label": "Lung injury",
+      "when": "15 minutes to 1 hour",
+      "zone": "watch",
+      "text": "In severe cases, fluid may accumulate in the lungs over hours"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "1 hour to 4 hours",
+      "zone": "watch",
+      "text": "Recovery within hours to days for mild cases; severe lung injury may require longer care"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Second Battle of Ypres chlorine attack",
+      "years": "1915",
+      "place": "Ypres, Belgium",
+      "lat": 50.85,
+      "lon": 2.885,
+      "summary": "German forces released chlorine gas from cylinders against Allied positions on 22 April 1915, the first large-scale use of a chemical weapon in the war, causing many casualties among unprotected troops."
+    },
+    {
+      "name": "Graniteville train crash",
+      "years": "2005",
+      "place": "Graniteville, South Carolina, United States",
+      "lat": 33.564,
+      "lon": -81.808,
+      "summary": "A train collision ruptured a chlorine tank car, releasing gas that killed 9 people and injured hundreds; thousands were evacuated."
+    },
+    {
+      "name": "Hulluch gas attacks",
+      "years": "1916",
+      "place": "Hulluch, France",
+      "lat": 50.487,
+      "lon": 2.818,
+      "summary": "German forces released mixtures of chlorine and phosgene against British positions near Hulluch in April 1916."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Second Battle of Ypres",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Second_Battle_of_Ypres",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Graniteville train crash",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Graniteville_train_crash",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Gas attacks at Hulluch",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gas_attacks_at_Hulluch",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirmation of stockpile destruction",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association chemical weapons status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Chlorine emergency information",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Ypres",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ypres",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Gas is released and forms a visible cloud that begins to move downwind",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "The cloud drifts with the wind and settles in low areas; highest concentration near the source",
+      "zones": {
+        "isolate": 0.12,
+        "protect": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "People move upwind or uphill; the cloud continues to dilute",
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Minute 30",
+      "day": 30,
+      "caption": "Emergency responders establish isolation zones and treat the injured",
+      "zones": {
+        "isolate": 0.03,
+        "protect": 0.0825,
+        "watch": 0.15
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 2",
+      "day": 120,
+      "caption": "The gas dissipates within hours under normal wind conditions; the area is cleared",
+      "zones": {
+        "isolate": 0.01,
+        "protect": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Chlorine does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Chlorine is a volatile gas that is heavier than air. The hazard area is largest in the first minutes as the cloud moves downwind and shrinks rapidly as the gas dilutes and disperses. Low-lying areas retain higher concentrations longer. Protective actions emphasize upwind and uphill movement. Published emergency guides such as the Emergency Response Guidebook describe initial isolation and protective action distances for chlorine releases that vary by quantity and conditions. The hazard area does not expand after the release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1918",
+    "origin": [
+      {
+        "name": "First large-scale wartime use",
+        "years": "1915",
+        "place": "Ypres, Belgium",
+        "lat": 50.85,
+        "lon": 2.885,
+        "summary": "First large-scale use of chlorine as a chemical weapon occurred near Ypres on 22 April 1915."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Germany",
+        "lat": 51.16,
+        "lon": 10.45,
+        "status": "reported",
+        "summary": "First employed chlorine on a large scale as a chemical weapon in 1915 and continued use of gas in World War I; postwar programs ended.",
+        "as_of": "1918",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1918"
+      },
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Declared chemical weapons stockpiles that included choking agents; completed destruction of all declared stockpiles in 2023 under OPCW verification.",
+        "as_of": "2023-07",
+        "source": "OPCW",
+        "destroyed": "last declared stockpile destroyed 2023-07"
+      },
+      {
+        "country": "Russia",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "declared",
+        "summary": "Declared stockpiles that included phosgene and other agents; completed destruction of declared stockpiles under OPCW verification.",
+        "as_of": "2017-09",
+        "source": "OPCW",
+        "destroyed": "last declared stockpile destroyed 2017-09"
+      },
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "declared",
+        "summary": "Produced and used chemical weapons including chlorine during the Iran-Iraq War; program ended and remnants destroyed.",
+        "as_of": "1991",
+        "source": "Arms Control Association",
+        "destroyed": "program ended after 1991"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Chemical Weapons Convention",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Chlorine warfare use",
+        "years": "1915",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "German forces under the direction of chemists including Fritz Haber first employed chlorine on a large scale as a weapon in 1915."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

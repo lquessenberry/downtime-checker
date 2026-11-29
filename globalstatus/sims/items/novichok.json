@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "id": "novichok",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Novichok class",
+  "class": "Persistent nerve agent class, not contagious",
+  "agent": "Novichok-class organophosphate nerve agents",
+  "color": "#c026d3",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Organophosphate nerve agent class developed in the Soviet Union"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to liquid or aerosol"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Skin absorption or inhalation"
+    },
+    {
+      "k": "Incubation",
+      "v": "Symptoms begin within minutes of significant exposure"
+    },
+    {
+      "k": "Illness length",
+      "v": "Severe exposure can be fatal within minutes to hours; survivors may recover over days to weeks"
+    },
+    {
+      "k": "Case fatality",
+      "v": "High with significant exposure if untreated"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Atropine and pralidoxime are used as antidotes with supportive care"
+    },
+    {
+      "k": "Classification",
+      "v": "Schedule 1 chemicals under the Chemical Weapons Convention; banned for warfare"
+    }
+  ],
+  "overview": "Novichok refers to a class of nerve agents developed in the Soviet Union. They inhibit acetylcholinesterase and produce a cholinergic crisis. They were used in the 2018 poisoning of Sergei and Yulia Skripal in Salisbury, United Kingdom, and in a related incident in Amesbury. They do not spread from person to person.",
+  "affects": "Novichok agents inhibit acetylcholinesterase, causing accumulation of acetylcholine and a cholinergic crisis. Effects include excessive secretions, muscle twitching, seizures, and respiratory failure.",
+  "symptoms": [
+    "Pinpoint pupils and eye pain",
+    "Excessive secretions and sweating",
+    "Muscle twitching and weakness",
+    "Difficulty breathing",
+    "Confusion and drowsiness",
+    "Convulsions and respiratory arrest in severe cases"
+  ],
+  "transmission": [
+    "Skin contact with liquid",
+    "Inhalation of aerosol",
+    "Contact with contaminated surfaces or objects",
+    "Not transmitted from person to person",
+    "Secondary contamination risk remains until decontamination"
+  ],
+  "treatment": [
+    "Immediate removal from exposure and decontamination",
+    "Administration of atropine and pralidoxime under medical supervision",
+    "Supportive care including airway management",
+    "Prompt medical care improves survival",
+    "No general-public vaccine available"
+  ],
+  "protective": [
+    "Avoid contact with any liquid or contaminated surfaces",
+    "Remove clothing carefully and bag it",
+    "Wash exposed skin thoroughly",
+    "Move away from the contaminated area",
+    "Seek emergency medical care immediately"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Skin or eye contact with Novichok liquid or inhalation of aerosol"
+    },
+    {
+      "id": "onset",
+      "label": "Onset",
+      "when": "5 minutes to 15 minutes",
+      "zone": "protect",
+      "text": "Symptoms such as eye pain, sweating, and muscle twitching begin within minutes"
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "15 minutes to 30 minutes",
+      "zone": "watch",
+      "text": "Excessive secretions and breathing difficulty develop"
+    },
+    {
+      "id": "crisis",
+      "label": "Crisis",
+      "when": "30 minutes to 2 hours",
+      "zone": "watch",
+      "text": "Severe exposure can lead to convulsions and respiratory failure"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "1 hour to 4 hours",
+      "zone": "watch",
+      "text": "Death from respiratory failure if untreated in severe cases, or recovery with prompt antidote and supportive care"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Salisbury poisoning",
+      "years": "2018",
+      "place": "Salisbury, United Kingdom",
+      "lat": 51.069,
+      "lon": -1.795,
+      "summary": "Sergei and Yulia Skripal were poisoned with a Novichok nerve agent on 4 March 2018; OPCW confirmed the identity of the agent."
+    },
+    {
+      "name": "Amesbury incident",
+      "years": "2018",
+      "place": "Amesbury, United Kingdom",
+      "lat": 51.17,
+      "lon": -1.77,
+      "summary": "Dawn Sturgess died after exposure to Novichok from a discarded perfume bottle linked to the Salisbury attack."
+    },
+    {
+      "name": "OPCW confirmation",
+      "years": "2018",
+      "place": "The Hague, Netherlands",
+      "lat": 52.071,
+      "lon": 4.3,
+      "summary": "OPCW designated laboratories confirmed the UK findings that a Novichok nerve agent of high purity was used in Salisbury."
+    }
+  ],
+  "sources": [
+    {
+      "title": "UK Government Salisbury response",
+      "publisher": "UK Government",
+      "url": "https://www.gov.uk/government/news/novichok-nerve-agent-use-in-salisbury-uk-government-response",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW Salisbury confirmation",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "UK PM statement on Salisbury investigation",
+      "publisher": "UK Government",
+      "url": "https://www.gov.uk/government/speeches/pm-statement-on-the-salisbury-investigation-5-september-2018",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW addition of Novichoks to CWC",
+      "publisher": "US State Department",
+      "url": "https://2017-2021-translations.state.gov/2019/12/06/under-the-chemical-weapons-convention-nations-act-to-prevent-further-use-of-deadly-novichok-nerve-agents/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirmation of stockpile destruction",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association chemical weapons status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Liquid is deposited on a surface or object; immediate contact hazard forms",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "Liquid remains on the surface; residual contamination persists",
+      "zones": {
+        "isolate": 0.18,
+        "protect": 0.495,
+        "watch": 0.9
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 30",
+      "day": 30,
+      "caption": "People avoid the area; contaminated items are secured",
+      "zones": {
+        "isolate": 0.12,
+        "protect": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "Responders establish decontamination and isolation zones; medical treatment is provided",
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Day 1",
+      "day": 1440,
+      "caption": "Surfaces are decontaminated and the hazard area is cleared after verification",
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Novichok class does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Novichok agents are persistent. The initial hazard area is defined by the liquid deposition. The contact hazard on surfaces can remain for hours to days depending on conditions and shrinks only with decontamination. Protective actions focus on avoiding contact and thorough decontamination. The hazard area does not expand after the release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "2018",
+    "origin": [
+      {
+        "name": "Soviet development",
+        "years": "1970s-1980s",
+        "place": "Soviet Union",
+        "lat": 55.756,
+        "lon": 37.617,
+        "summary": "Novichok agents were developed in the Soviet Union under a program codenamed FOLIANT."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Russia",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "reported",
+        "summary": "Russia is assessed by the United Kingdom to have produced and retained Novichok agents after signing the Chemical Weapons Convention.",
+        "as_of": "2018",
+        "source": "UK Government"
+      },
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Declared chemical weapons stockpiles destroyed under OPCW verification; no declared Novichok possession.",
+        "as_of": "2023-07",
+        "source": "OPCW",
+        "destroyed": "last declared stockpile destroyed 2023-07"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UK Government",
+        "publisher": "UK Government",
+        "url": "https://www.gov.uk/government/speeches/pm-statement-on-the-salisbury-investigation-5-september-2018",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW Salisbury confirmation",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW addition of Novichoks to CWC",
+        "publisher": "US State Department",
+        "url": "https://2017-2021-translations.state.gov/2019/12/06/under-the-chemical-weapons-convention-nations-act-to-prevent-further-use-of-deadly-novichok-nerve-agents/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Arms Control Association chemical weapons status",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Soviet program",
+        "years": "1970s-1980s",
+        "place": "Soviet Union",
+        "lat": 55.756,
+        "lon": 37.617,
+        "summary": "Developed by Soviet scientists in the 1970s and 1980s."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}
