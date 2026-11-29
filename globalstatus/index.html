@@ -474,17 +474,17 @@
       // held for 3s after the last character, on desktop and mobile. The 15.04s
       // clip still fades to the Earth-in-hands still at the same moment.
       var TAGLINE = "THE WORLD AT YOUR FINGERTIPS";
-      var CLEAR_AT = 13.2;
       var TYPE_MS = 50;
       var HOLD_AFTER = 3.0;
       var VIDEO_END = 15.04;
       var STILL_AT = 15.04;
+      var STILL_FADE = 0.4; // matches #boot-still { transition: opacity 0.4s }
       // Classic splash text (no nuclear lines), wording unchanged. Times are
       // the classic 0.4s start / 0.7s step / 0.8s hold schedule scaled by
-      // 15.04/4.7 so the last line holds until the 15.04s clip ends, then fade.
-      // The title stays visible from the start, as in classic. Do not treat a
-      // normal 15s end as ended-early.
-      var FADE_AT = CLEAR_AT + (TAGLINE.length * TYPE_MS) / 1000 + HOLD_AFTER;
+      // 15.04/4.7 so the last line holds until the clip ends. The Earth-in-
+      // hands still then fades in, the boot lines clear, the tagline types,
+      // and we hold HOLD_AFTER seconds before fade. Do not treat a normal
+      // 15s end as ended-early. The title stays visible from the start.
       var START_WAIT = 6000;      // ms to wait for the video to start before the timer takes over
       var STALL_WAIT = 3000;      // ms of no video progress mid-play before the timer takes over
       var HARD_LIMIT = 36000;     // ms from page start: finish no matter what
@@ -531,7 +531,7 @@
       tagRow.style.visibility = "hidden";
       tagRow.style.display = "none";
       log.appendChild(tagRow);
-      var typeStarted = false, typeDoneAt = 0, typed = -1;
+      var typeStarted = false, typeDoneAt = 0, typed = -1, typeStartAt = 0;
       // ---- LAYERS panel over the video. Each row switches on at a point in the clip.
       // Times are video seconds (same clock as the text lines), checked from the existing
       // frame loop, so a stall or slow load keeps the rows in step with the picture.
@@ -578,7 +578,7 @@
       still.setAttribute("aria-hidden", "true");
       still.decoding = "async";
       video.parentNode.appendChild(still);
-      var stillOn = false, stillSrc = "";
+      var stillOn = false, stillSrc = "", stillShownAt = 0;
       function layoutStill(box, left, top, w, hgt) {
         // Portrait: the 9:16 picture fills the area above the text.
         // Desktop split: fill the same right-pane box as the video (cover, flush,
@@ -621,8 +621,11 @@
       // Place the panel: phones keep the #228 under-video layout. Desktop docks it in the
       // left rail (same width as the open-app side panel) and only sizes the end still.
       function stillTick(tt) {
-        if (!stillOn && tt >= STILL_AT) {
+        // Show the end still when the clip reaches its end, or as soon as the
+        // video has actually ended at the expected length (not an early cut).
+        if (!stillOn && (tt >= STILL_AT || (video && video.ended && tt + 0.25 >= VIDEO_END))) {
           stillOn = true;
+          stillShownAt = tt;
           still.classList.add("is-on");
           T.still = { at: STILL_AT, t: Math.round(tt * 1000) / 1000, video: Math.round((video.currentTime || 0) * 1000) / 1000, ended: !!video.ended };
         }
@@ -721,7 +724,6 @@
       // Title stays visible from the start, matching classic.
       // Toggle ACCESS COMMAND CENTER on 0.4 s before the site fade so the same pop
       // animation as the other rows is visible just as the splash opens the site.
-      var LAUNCH_AT = FADE_AT - 0.4;
       var launchOn = false;
       var shown = 0;
       var done = false;
@@ -808,10 +810,12 @@
       function typeTick(tt) {
         if (typeDoneAt) return;
         if (!typeStarted) {
-          if (tt < CLEAR_AT) return;
+          // Wait until the Earth-in-hands still is actually showing (faded in).
+          if (!stillOn || tt < stillShownAt + STILL_FADE) return;
           clearBootLines();
+          typeStartAt = tt;
         }
-        var n = Math.min(TAGLINE.length, Math.floor((tt - CLEAR_AT) * 1000 / TYPE_MS));
+        var n = Math.min(TAGLINE.length, Math.floor((tt - typeStartAt) * 1000 / TYPE_MS));
         if (n !== typed) {
           typed = n;
           tagRow.textContent = TAGLINE.slice(0, typed);
@@ -843,9 +847,10 @@
         layersTick(t);
         stillTick(t);
         typeTick(t);
-        if (!launchOn && t >= LAUNCH_AT) { launchOn = true; turnLaunchOn(); }
+        var fadeAt = typeDoneAt ? (typeDoneAt + HOLD_AFTER) : 1e9;
+        if (!launchOn && t >= fadeAt - 0.4) { launchOn = true; turnLaunchOn(); }
         while (shown < LINES.length && t >= LINES[shown][0]) reveal(shown, t);
-        if (t >= FADE_AT || n2 - pageStart > HARD_LIMIT) {
+        if (t >= fadeAt || n2 - pageStart > HARD_LIMIT) {
           while (shown < LINES.length) reveal(shown, t);
           finish();
           return;
