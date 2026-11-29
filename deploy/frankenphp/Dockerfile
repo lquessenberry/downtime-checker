@@ -18,7 +18,7 @@ COPY globalstatus/ /app/public/
 # index.js / index.cjs are npm entry points the page never loads.
 # Stay root so start.sh can chown a mounted volume, then drop privileges.
 RUN rm -f /app/public/vendor/cesium/index.js /app/public/vendor/cesium/index.cjs \
-          /app/public/dev-router.php /app/public/.htaccess /app/public/data/.htaccess \
+          /app/public/dev-router.php /app/public/.htaccess /app/public/data/.htaccess /app/public/media/.htaccess \
  && find /app/public -type f \( -name '*.js' -o -name '*.json' -o -name '*.css' -o -name '*.html' -o -name '*.svg' -o -name '*.geojson' -o -name '*.webmanifest' \) \
       -not -path '/app/public/data/*' -size +1k \
       -exec sh -c 'for f; do gzip -9 -k -f "$f"; brotli -q 11 -f -k "$f"; zstd -q -19 -f -k "$f"; done' _ {} + \
