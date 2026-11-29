@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "id": "sars",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Severe acute respiratory syndrome (SARS)",
+  "class": "Viral respiratory disease, spreads person to person by respiratory droplets",
+  "agent": "SARS-CoV",
+  "color": "#2563eb",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Coronavirus respiratory illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Humans; 2002-2003 global outbreak"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of respiratory droplets or contact with contaminated surfaces"
+    },
+    {
+      "k": "Incubation",
+      "v": "2 to 10 days (mean about 5 days)"
+    },
+    {
+      "k": "Illness length",
+      "v": "Mean time from onset to death about 24 days; to discharge about 27 days"
+    },
+    {
+      "k": "Case fatality",
+      "v": "9.6 percent overall among probable cases (WHO)"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No licensed vaccine; supportive care only"
+    },
+    {
+      "k": "Classification",
+      "v": "Priority pathogen historically; contained in 2003"
+    }
+  ],
+  "overview": "SARS is a viral respiratory illness caused by a coronavirus that emerged in 2002-2003. It spread person-to-person mainly in healthcare and household settings. The outbreak was contained through isolation, contact tracing, and infection control.",
+  "affects": "The virus infects the respiratory tract and can cause severe pneumonia and acute respiratory distress. It triggers systemic inflammation in severe cases.",
+  "symptoms": [
+    "High fever",
+    "Cough",
+    "Shortness of breath",
+    "Pneumonia",
+    "Headache",
+    "Muscle aches",
+    "Diarrhea in some cases"
+  ],
+  "transmission": [
+    "Respiratory droplets during close contact",
+    "Contact with contaminated surfaces or objects",
+    "Mainly in healthcare settings and households",
+    "Not contagious before symptom onset in most documented cases",
+    "Superspreading events contributed to many infections"
+  ],
+  "treatment": [
+    "Supportive care including oxygen and ventilation",
+    "Isolation of patients",
+    "No specific antiviral proven effective",
+    "Infection control measures for contacts"
+  ],
+  "protective": [
+    "Isolation of confirmed cases",
+    "Contact tracing and quarantine of contacts",
+    "Use of respiratory and contact precautions in care settings",
+    "Hand hygiene and surface cleaning"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Close contact with infectious person or contaminated surface",
+      "untreated_remaining": "~20–40 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2 to 10 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period",
+      "untreated_remaining": "~20–40 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "5 to 12 days",
+      "zone": "care",
+      "text": "Fever and mild respiratory symptoms",
+      "untreated_remaining": "~15–30 days"
+    },
+    {
+      "id": "progressive",
+      "label": "Progressive",
+      "when": "10 to 20 days",
+      "zone": "care",
+      "text": "Pneumonia and respiratory distress in severe cases",
+      "untreated_remaining": "~10–20 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "15 to 30 days",
+      "zone": "watch",
+      "text": "Death in about 10 percent of probable cases or recovery"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "Guangdong 2002-2003",
+      "years": "2002-2003",
+      "place": "Guangdong, China",
+      "lat": 23.1,
+      "lon": 113.3,
+      "summary": "Initial emergence of SARS"
+    },
+    {
+      "name": "Hong Kong 2003",
+      "years": "2003",
+      "place": "Hong Kong",
+      "lat": 22.3,
+      "lon": 114.2,
+      "summary": "Major 2003 outbreak, later summarized in WHO’s official case tally."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Transmission Dynamics and Control of Severe Acute Respiratory Syndrome",
+      "publisher": "Science / PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12766207/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Severe acute respiratory syndrome (SARS) mathematical models systematic review",
+      "publisher": "The Lancet Microbe",
+      "url": "https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(25)00072-2/fulltext",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Severe Acute Respiratory Syndrome",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/severe-acute-respiratory-syndrome",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Summary of probable SARS cases",
+      "publisher": "WHO",
+      "url": "https://www.who.int/publications/m/item/summary-of-probable-sars-cases-with-onset-of-illness-from-1-november-2002-to-31-july-2003",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The Epidemiology of Severe Acute Respiratory Syndrome in Hong Kong",
+      "publisher": "Annals of Internal Medicine",
+      "url": "https://www.ovid.com/journals/aime/fulltext/00000605-200411020-00006~the-epidemiology-of-severe-acute-respiratory-syndrome-in-the",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Consensus document on the epidemiology of SARS",
+      "publisher": "WHO",
+      "url": "https://apps.who.int/iris/handle/10665/70863",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Severe acute respiratory syndrome temporal stability of death rates",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12967499/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "First recognized cases in Guangdong, China late 2002",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Spread within China and to Hong Kong",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 405,
+          "deaths": 39
+        },
+        "untreated": {
+          "infections": 405,
+          "deaths": 39
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "WHO global alert; cases in multiple countries",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1403,
+          "deaths": 135
+        },
+        "untreated": {
+          "infections": 18948,
+          "deaths": 1819
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Isolation and infection control reduce transmission",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1404,
+          "deaths": 135
+        },
+        "untreated": {
+          "infections": 100000,
+          "deaths": 9600
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 6",
+      "day": 180,
+      "caption": "Last known transmission chains interrupted; outbreak over",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1404,
+          "deaths": 135
+        },
+        "untreated": {
+          "infections": 100000,
+          "deaths": 9600
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.1139725196017144,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.096,
+        "intervention": {
+          "start_day": 30,
+          "daily_reduction": 0.019866,
+          "floor": 0.3
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.096 (Probable cases reported to WHO with hospital care; WHO summary of 8,096 probable cases (CFR 9.6 percent); no published untreated figure). No published untreated figure; the same rate is used for both options."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.096,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.096 (Same group (probable cases); no published untreated figure available). No published untreated figure; the same rate is used for both options."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 3 over a serial interval of 8.4 days: C = R0^(1/serial interval) = 1.1397 (R0 setting: Uncontrolled early phase before specific interventions (Lipsitch et al. estimate for Hong Kong)).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "The researched largest named outbreak is 2003 global SARS outbreak (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "Transmission Dynamics and Control of Severe Acute Respiratory Syndrome",
+        "publisher": "Science / PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12766207/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Summary of probable SARS cases",
+        "publisher": "WHO",
+        "url": "https://www.who.int/publications/m/item/summary-of-probable-sars-cases-with-onset-of-illness-from-1-november-2002-to-31-july-2003",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Severe acute respiratory syndrome (SARS) mathematical models systematic review",
+        "publisher": "The Lancet Microbe",
+        "url": "https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(25)00072-2/fulltext",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Emerged 2002",
+        "years": "2002",
+        "place": "Guangdong, China",
+        "lat": 23.1,
+        "lon": 113.3,
+        "summary": "Likely zoonotic origin involving bats and intermediate hosts"
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Transmission Dynamics and Control of Severe Acute Respiratory Syndrome",
+        "publisher": "Science / PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12766207/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Severe acute respiratory syndrome (SARS) mathematical models systematic review",
+        "publisher": "The Lancet Microbe",
+        "url": "https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(25)00072-2/fulltext",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

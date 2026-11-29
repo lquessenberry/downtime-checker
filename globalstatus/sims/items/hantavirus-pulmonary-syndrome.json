@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "id": "hantavirus-pulmonary-syndrome",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Hantavirus pulmonary syndrome",
+  "class": "Rodent-borne viral disease causing severe pulmonary illness; rare person-to-person spread (Andes virus only)",
+  "agent": "Sin Nombre virus and related hantaviruses (Andes virus for rare person-to-person)",
+  "color": "#0d9488",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral (hantavirus), zoonotic"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Humans exposed to rodent excreta, mainly in the Americas"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of airborne rodent urine, droppings, or saliva"
+    },
+    {
+      "k": "Incubation",
+      "v": "1 to 8 weeks"
+    },
+    {
+      "k": "Illness length",
+      "v": "Prodrome 3 to 5 days then rapid cardiopulmonary phase"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Approximately 35 to 38 percent among those who develop respiratory symptoms (CDC)"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific vaccine or antiviral widely available"
+    },
+    {
+      "k": "Classification",
+      "v": "Notifiable disease in the United States"
+    }
+  ],
+  "overview": "Hantavirus pulmonary syndrome is a severe respiratory illness acquired from rodents. Person-to-person transmission is rare except for certain South American strains (Andes virus). Early intensive supportive care improves survival.",
+  "affects": "The virus causes increased vascular permeability in the lungs, leading to non-cardiogenic pulmonary edema and shock.",
+  "symptoms": [
+    "Fatigue",
+    "Fever",
+    "Muscle aches (especially thighs, hips, back)",
+    "Headache and dizziness",
+    "Nausea, vomiting, or abdominal pain",
+    "Cough and shortness of breath (later)",
+    "Chest tightness"
+  ],
+  "transmission": [
+    "Inhalation of airborne rodent excreta",
+    "Rare person-to-person transmission (mainly Andes virus in South America)",
+    "Not spread by insects or pets under normal conditions"
+  ],
+  "treatment": [
+    "Intensive supportive care including oxygen and ventilation",
+    "Early hospitalization improves survival",
+    "No specific antiviral proven effective",
+    "Fluid management carefully monitored"
+  ],
+  "protective": [
+    "Seal homes against rodents",
+    "Avoid stirring dust in rodent-infested areas",
+    "Use respiratory protection when cleaning rodent droppings",
+    "Wet cleaning methods preferred over dry sweeping"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "cases",
+      "label": "Case investigation & care",
+      "meaning": "Health workers care for the patient and look for how the exposure happened.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "rodent",
+      "label": "Rodent control & household checks",
+      "meaning": "Teams help households reduce rodent contact and watch close contacts for illness.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told how to reduce exposure and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "cases",
+      "text": "Inhalation of airborne rodent material",
+      "untreated_remaining": "~21–42 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "7 to 56 days",
+      "zone": "rodent",
+      "text": "Asymptomatic period of 1 to 8 weeks",
+      "untreated_remaining": "~21–42 days"
+    },
+    {
+      "id": "prodrome",
+      "label": "Prodrome",
+      "when": "14 to 21 days",
+      "zone": "cases",
+      "text": "Fever, fatigue, and severe muscle aches",
+      "untreated_remaining": "~10–20 days"
+    },
+    {
+      "id": "cardiopulmonary",
+      "label": "Cardiopulmonary",
+      "when": "18 to 28 days",
+      "zone": "cases",
+      "text": "Rapid onset of cough, shortness of breath, and pulmonary edema",
+      "untreated_remaining": "~4–10 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "21 to 35 days",
+      "zone": "watch",
+      "text": "Death in approximately 35 to 38 percent of severe cases or recovery with supportive care"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "Four Corners 1993",
+      "years": "1993",
+      "place": "Southwestern United States",
+      "lat": 36.9,
+      "lon": -109.0,
+      "summary": "First recognized outbreak of hantavirus pulmonary syndrome in the United States"
+    },
+    {
+      "name": "Epuyén 2018-2019",
+      "years": "2018-2019",
+      "place": "Chubut Province, Argentina",
+      "lat": -42.2,
+      "lon": -71.4,
+      "summary": "Andes virus outbreak with documented person-to-person spread in Chubut Province, Argentina."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About Hantavirus",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hantavirus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hantavirus Pulmonary Syndrome case definition",
+      "publisher": "CDC",
+      "url": "https://ndc.services.cdc.gov/case-definitions/hantavirus-pulmonary-syndrome-2015/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hantavirus Pulmonary Syndrome United States 1993-2009",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/17/7/10-1306_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Person-to-Person Transmission of Andes Virus systematic review",
+      "publisher": "Viruses MDPI",
+      "url": "https://www.mdpi.com/1999-4915/18/7/699",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Super-Spreaders and Person-to-Person Transmission of Andes Virus",
+      "publisher": "NEJM",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2009040",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Characteristics and Superspreading Potential of Andes Virus",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/32/10/26-0908_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Andes hantavirus epidemiology",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/andes-hantavirus-epidemiology-outbreaks-and-guidance",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Individual exposures to rodent habitats",
+      "cohorts": {
+        "cases": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Occasional household clusters; rare person-to-person (Andes)",
+      "cohorts": {
+        "cases": "prodrome",
+        "rodent": "incubation",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 14,
+          "deaths": 5
+        },
+        "untreated": {
+          "infections": 14,
+          "deaths": 7
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Public health investigation of unusual respiratory deaths",
+      "cohorts": {
+        "cases": "cardiopulmonary",
+        "rodent": "prodrome",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 19,
+          "deaths": 7
+        },
+        "untreated": {
+          "infections": 25,
+          "deaths": 13
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 45,
+      "caption": "Rodent control and education reduce new exposures",
+      "cohorts": {
+        "cases": "cardiopulmonary",
+        "rodent": "prodrome",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 19,
+          "deaths": 7
+        },
+        "untreated": {
+          "infections": 34,
+          "deaths": 17
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Cases return to baseline sporadic levels",
+      "cohorts": {
+        "cases": "cardiopulmonary",
+        "rodent": "prodrome",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 19,
+          "deaths": 7
+        },
+        "untreated": {
+          "infections": 52,
+          "deaths": 26
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.09862827900068964,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.35,
+        "intervention": {
+          "start_day": 14,
+          "daily_reduction": 0.026266,
+          "floor": 0.45
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.35 (Intensive supportive care in hospital)."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.5,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.5 (Severe respiratory cases without advanced care)."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 0.74 over a serial interval of 21.8 days: C = R0^(1/serial interval) = 0.9863 (R0 setting: Andes virus person-to-person clusters; R0_HIGH is the pre-intervention median reproductive number from the 2018-2019 Epuyén outbreak (NEJM)).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "R0 is below 1, so C is below 1 and new infections shrink each day. This is a fading spillover cluster, not sustained growth.",
+      "The researched largest named outbreak is Southwestern United States 1993 (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "Super-Spreaders and Person-to-Person Transmission of Andes Virus",
+        "publisher": "NEJM",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2009040",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Characteristics and Superspreading Potential of Andes Virus",
+        "publisher": "Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/32/10/26-0908_article",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Hantavirus",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hantavirus/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Recognized 1993",
+        "years": "1993",
+        "place": "Southwestern United States",
+        "lat": 36.9,
+        "lon": -109.0,
+        "summary": "Rodent-borne; deer mice are the primary reservoir for Sin Nombre virus in the US"
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Characteristics and Superspreading Potential of Andes Virus",
+        "publisher": "Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/32/10/26-0908_article",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

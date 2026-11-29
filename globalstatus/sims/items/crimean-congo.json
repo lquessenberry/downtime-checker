@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "id": "crimean-congo",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Crimean-Congo hemorrhagic fever",
+  "class": "Tick-borne viral hemorrhagic fever that can spread person to person by body fluids",
+  "agent": "Crimean-Congo hemorrhagic fever virus (Nairovirus)",
+  "color": "#9f1239",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral hemorrhagic fever transmitted by ticks and livestock"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone bitten by an infected tick or in contact with infected animal or human blood"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Tick bite or contact with infected blood or tissues"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 1 to 13 days depending on route"
+    },
+    {
+      "k": "Illness length",
+      "v": "About 1 to 2 weeks in survivors; death often in the second week"
+    },
+    {
+      "k": "Case fatality",
+      "v": "10 to 40 percent"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No widely available vaccine; supportive care is main treatment"
+    },
+    {
+      "k": "Classification",
+      "v": "High-consequence infectious disease"
+    }
+  ],
+  "overview": "Crimean-Congo hemorrhagic fever is a severe tick-borne viral disease. It causes outbreaks with high case fatality. Human-to-human transmission occurs through contact with blood or body fluids, especially in health-care settings. It is endemic in Africa, the Balkans, the Middle East, and Asia.",
+  "affects": "The virus causes a systemic infection that damages blood vessels and organs, leading to bleeding and multi-organ failure in severe cases.",
+  "symptoms": [
+    "Sudden fever and headache",
+    "Muscle and back pain",
+    "Nausea and vomiting",
+    "Mood changes",
+    "Bleeding from nose, gums, or injection sites",
+    "Jaundice and organ failure in severe cases"
+  ],
+  "transmission": [
+    "Bite of an infected Hyalomma tick",
+    "Contact with blood or tissues of infected livestock",
+    "Person-to-person transmission through contact with blood or body fluids",
+    "Nosocomial outbreaks in hospitals without proper precautions",
+    "Not airborne under normal conditions"
+  ],
+  "treatment": [
+    "Intensive supportive care including fluid management",
+    "No specific antiviral widely approved",
+    "Isolation and strict infection control",
+    "Ribavirin has been used in some settings"
+  ],
+  "protective": [
+    "Avoid tick bites in endemic areas",
+    "Use protective equipment when handling livestock or animal products",
+    "Strict barrier precautions in hospitals",
+    "Seek medical care immediately after a tick bite or contact with animal blood if fever develops",
+    "Follow public health isolation guidance"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Tick bite or contact with infected blood",
+      "untreated_remaining": "~1–13 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1 to 13 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period",
+      "untreated_remaining": "~1–13 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "3 to 7 days",
+      "zone": "care",
+      "text": "Sudden fever, headache, and muscle pain",
+      "untreated_remaining": "~3–7 days"
+    },
+    {
+      "id": "hemorrhagic-phase",
+      "label": "Hemorrhagic phase",
+      "when": "5 to 10 days",
+      "zone": "care",
+      "text": "Bleeding and organ involvement in severe cases",
+      "untreated_remaining": "~3–7 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "10 to 14 days",
+      "zone": "watch",
+      "text": "Recovery beginning around day 9-10 or death in the second week"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "First recognition",
+      "years": "1944",
+      "place": "Crimea",
+      "lat": 45.3453,
+      "lon": 34.4997,
+      "summary": "Large outbreak of severe hemorrhagic illness among soldiers and agricultural workers in Crimea."
+    },
+    {
+      "name": "Virus isolation",
+      "years": "1956",
+      "place": "Stanleyville (Kisangani), Belgian Congo",
+      "lat": 0.5153,
+      "lon": 25.191,
+      "summary": "Virus isolated from a febrile patient; initially named Congo virus."
+    },
+    {
+      "name": "Iraq outbreak",
+      "years": "2022",
+      "place": "Baghdad, Iraq",
+      "lat": 33.3152,
+      "lon": 44.3661,
+      "summary": "A large outbreak in Iraq was reported to WHO in 2022."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WHO CCHF fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/crimean-congo-haemorrhagic-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC About CCHF",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/crimean-congo-hemorrhagic/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO CCHF health topic",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/crimean-congo-haemorrhagic-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ECDC CCHF factsheet",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/crimean-congo-haemorrhagic-fever/facts",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "UKHSA CCHF guidance",
+      "publisher": "UKHSA",
+      "url": "https://www.gov.uk/guidance/crimean-congo-haemorrhagic-fever-origins-reservoirs-transmission-and-guidelines",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC CCHF for clinicians",
+      "publisher": "CDC",
+      "url": "https://stacks.cdc.gov/view/cdc/154877",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Crimean-Congo Hemorrhagic Fever - Iraq",
+      "publisher": "WHO Disease Outbreak News",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON386",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Initial infections from ticks or livestock",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "First severe cases appear",
+      "cohorts": {
+        "care": "hemorrhagic-phase",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 6,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 6,
+          "deaths": 2
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Hospital transmission if precautions are inadequate",
+      "cohorts": {
+        "care": "hemorrhagic-phase",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 7,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 8,
+          "deaths": 3
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Isolation and infection control stop further spread",
+      "cohorts": {
+        "care": "hemorrhagic-phase",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 8,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 10,
+          "deaths": 4
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Outbreak ends after no new cases",
+      "cohorts": {
+        "care": "hemorrhagic-phase",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 8,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 11,
+          "deaths": 4
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.09057236642639067,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.15,
+        "intervention": {
+          "start_day": 7,
+          "daily_reduction": 0.039338,
+          "floor": 0.3
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.15 (Intensive supportive care)."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.4,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.4 (Limited medical care)."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 0.5 over a serial interval of 7 days: C = R0^(1/serial interval) = 0.9057 (R0 setting: Hospital or household contact with inadequate precautions).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "R0 is below 1, so C is below 1 and new infections shrink each day. This is a fading spillover cluster, not sustained growth.",
+      "The researched largest named outbreak is Iraq 2022 (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "WHO CCHF fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/crimean-congo-haemorrhagic-fever",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "First recognition",
+        "years": "1944",
+        "place": "Crimea",
+        "lat": 45.3453,
+        "lon": 34.4997,
+        "summary": "First recognized as a distinct outbreak in Crimea."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "WHO CCHF fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/crimean-congo-haemorrhagic-fever",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "CDC About CCHF",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/crimean-congo-hemorrhagic/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

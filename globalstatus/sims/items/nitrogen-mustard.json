@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "id": "nitrogen-mustard",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Nitrogen mustard",
+  "class": "Blister agent",
+  "agent": "Nitrogen mustard (HN series)",
+  "color": "#65a30d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Alkylating blister agent"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to vapor or liquid"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Skin, eyes, or inhalation"
+    },
+    {
+      "k": "Onset",
+      "v": "Minutes to hours"
+    },
+    {
+      "k": "Illness length",
+      "v": "Days to weeks"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Low to moderate depending on exposure"
+    },
+    {
+      "k": "Antidote",
+      "v": "No specific antidote; supportive care"
+    },
+    {
+      "k": "Classification",
+      "v": "Schedule 1 chemical"
+    }
+  ],
+  "overview": "Nitrogen mustards are blister agents related to sulfur mustard. Developed in the 1930s. Never used in combat as a weapon but studied as chemotherapeutic agents. First clinical use was at Yale in New Haven in 1942.",
+  "affects": "Alkylates DNA and proteins, causing cell death and blistering.",
+  "symptoms": [
+    "Skin redness and blisters",
+    "Eye irritation",
+    "Respiratory irritation",
+    "Bone marrow suppression in high exposure"
+  ],
+  "transmission": [
+    "Does not spread person to person",
+    "Vapor or liquid release"
+  ],
+  "treatment": [
+    "Decontamination",
+    "Supportive care",
+    "No specific antidote"
+  ],
+  "protective": [
+    "Evacuate",
+    "Decontaminate",
+    "Seek medical care"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Skin or inhalation contact"
+    },
+    {
+      "id": "early-effects",
+      "label": "Early effects",
+      "when": "5 minutes to 30 minutes",
+      "zone": "protect",
+      "text": "Redness and irritation"
+    },
+    {
+      "id": "blistering",
+      "label": "Blistering",
+      "when": "1 hour to 4 hours",
+      "zone": "watch",
+      "text": "Blisters form"
+    },
+    {
+      "id": "systemic",
+      "label": "Systemic",
+      "when": "4 hours to 12 hours",
+      "zone": "watch",
+      "text": "Possible bone marrow effects"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "1 day to 2 days",
+      "zone": "watch",
+      "text": "Healing or complications"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First made",
+      "years": "1930s",
+      "place": "Germany",
+      "lat": 52.52,
+      "lon": 13.405,
+      "summary": "Nitrogen mustards were first made in Germany during research on blister agents."
+    },
+    {
+      "name": "First clinical use",
+      "years": "1942",
+      "place": "New Haven, United States",
+      "lat": 41.308,
+      "lon": -72.928,
+      "summary": "First intravenous chemotherapy trial at Yale New Haven Hospital."
+    },
+    {
+      "name": "CWC entry into force",
+      "years": "1997",
+      "place": "The Hague, Netherlands",
+      "lat": 52.0705,
+      "lon": 4.3007,
+      "summary": "Nitrogen mustards are listed as Schedule 1 chemicals under the Chemical Weapons Convention."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC Nitrogen Mustard",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nitrogen-mustard.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Yale Medicine chemotherapy history",
+      "publisher": "Yale",
+      "url": "https://medicine.yale.edu/news-article/the-birth-of-chemotherapy-at-yale-from-wartime-secrecy-to-modern-cancer-care/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Chemical Emergencies",
+      "publisher": "CDC",
+      "url": "https://emergency.cdc.gov/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW Schedule 1",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Vapor or liquid released",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "Plume dilutes",
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "People move away",
+      "zones": {
+        "isolate": 0.04,
+        "protect": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Decontamination",
+      "zones": {
+        "isolate": 0.01,
+        "protect": 0.0275,
+        "watch": 0.05
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Day 1",
+      "day": 1440,
+      "caption": "Hazard clears",
+      "zones": {
+        "isolate": 0.002,
+        "protect": 0.0055,
+        "watch": 0.01
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Nitrogen mustard does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Short-lived vapor. Scale: 1.0 at release, 0.5 at 15 min, 0.2 at 60 min, 0.05 at 240 min, 0.01 at 1440 min."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Germany",
+        "years": "1930s",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "First made in Germany."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "OPCW",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW Schedule 1",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Germany",
+        "years": "1930s",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "Developed as a blister agent in Germany."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}
