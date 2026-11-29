@@ -202,6 +202,9 @@ COLORS = {
     "diphosgene": "#57534e",
     "cyclosarin": "#1d4ed8",
     "chloropicrin": "#92400e",
+    "zika": "#be185d",
+    "chikungunya": "#9a3412",
+    "rift-valley-fever": "#166534",
 }
 
 

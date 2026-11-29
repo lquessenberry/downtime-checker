@@ -152,6 +152,30 @@
       "file": "items/west-nile.json"
     },
     {
+      "id": "zika",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Zika virus",
+      "class": "Mosquito-borne viral disease with sexual transmission possible",
+      "file": "items/zika.json"
+    },
+    {
+      "id": "chikungunya",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Chikungunya",
+      "class": "Mosquito-borne viral disease causing fever and severe joint pain",
+      "file": "items/chikungunya.json"
+    },
+    {
+      "id": "rift-valley-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Rift Valley fever",
+      "class": "Mosquito-borne and animal-contact viral zoonosis",
+      "file": "items/rift-valley-fever.json"
+    },
+    {
       "id": "vx",
       "mode": "chembio",
       "group": "chemical",
