@@ -4,7 +4,7 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "20261129n1";
+  var VERSION = "20261129n2";
   var DATA_URL = "/sims/nuke-weapons.json?v=" + VERSION;
   var items = [];
   var tab = "all";
@@ -205,7 +205,11 @@
       detail.id = "nuke-detail";
       detail.hidden = true;
       detail.innerHTML = '<dl class="hz-facts" id="nuke-facts"></dl><div id="nuke-history"></div>';
-      root.insertBefore(detail, select);
+      var hud = $("effects-hud");
+      if (hud) hud.appendChild(detail);
+      else root.appendChild(detail);
+    } else if ($("effects-hud") && $("nuke-detail").parentNode !== $("effects-hud")) {
+      $("effects-hud").appendChild($("nuke-detail"));
     }
     if (!$("nuke-picker-error")) {
       var err = document.createElement("p");

@@ -20,7 +20,7 @@
 #nuke-list.hz-list {
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  overscroll-behavior: auto;
   max-height: min(28vh, 280px);
   margin-bottom: 8px;
   padding-right: 2px;
@@ -30,12 +30,15 @@
   line-height: 1.35;
   text-wrap: pretty;
 }
-#nuke-detail {
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  max-height: min(18vh, 180px);
-  margin: 0 0 10px;
+/* Facts and history sit at the bottom of the HUD, after Launch Nuke.
+   They scroll with the outer panel instead of trapping touch in a nested scroller. */
+#effects-hud > #nuke-detail {
+  overflow: visible;
+  max-height: none;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  overscroll-behavior: auto;
 }
 #nuke-detail .hz-facts { margin-bottom: 8px; }
 #nuke-history { margin: 0 0 8px; display: grid; gap: 8px; }
@@ -77,8 +80,9 @@
   line-height: 1.4;
 }
 @media (max-width: 800px) {
-  #nuke-list.hz-list { max-height: min(18vh, 160px); }
-  #nuke-detail { max-height: min(14vh, 130px); }
+  /* Keep the card list short enough that Yield / Burst / Launch stay reachable. */
+  #nuke-list.hz-list { max-height: min(16vh, 140px); }
   #nuke-list .hz-item { padding: 6px 8px; min-height: 40px; }
   #nuke-list .hz-item strong { font-size: 11px; }
+  #effects-hud > #nuke-detail { max-height: none; overflow: visible; }
 }
