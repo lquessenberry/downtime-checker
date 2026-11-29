@@ -1,0 +1,561 @@
+HAZARD SIMULATOR DATASET - ROUND 6B FIXES ONLY
+Access date: 2026-11-29
+Public-education facts only. No LD50, production details, or facility locations.
+Exact full fill-in format. One real city or country with real coordinates per row.
+
+================================================================================
+ID: crimean-congo
+NAME: Crimean-Congo hemorrhagic fever
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: limited
+AGENT: Crimean-Congo hemorrhagic fever virus
+CLASS_LINE: Nairovirus (Bunyavirales)
+FACTS:
+- First recognized as a clinical entity in Crimea in 1944
+- Virus isolated in 1956 from a patient in Stanleyville (Kisangani), Belgian Congo
+- Primarily tick-borne; limited person-to-person spread via blood and body fluids
+- High case-fatality in untreated severe cases
+OVERVIEW:
+CCHF is a tick-borne viral hemorrhagic fever. Most human infections result from tick bites or contact with blood of infected animals. Limited person-to-person transmission occurs through blood and body fluids, especially in healthcare settings.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus causes endothelial damage, coagulopathy, and multi-organ failure in severe cases.
+SYMPTOMS:
+Sudden fever, muscle aches, dizziness, neck pain, backache, headache, sore eyes, photophobia. Severe disease: petechiae, ecchymoses, bleeding, shock.
+HOW_IT_SPREADS:
+Tick bite, contact with blood or tissues of infected animals, or contact with body fluids of infected people. Person-to-person spread is limited and mainly nosocomial.
+TREATMENT:
+Supportive care. Ribavirin has been used but evidence of benefit is limited.
+PROTECTIVE_ACTIONS:
+Tick avoidance, protective clothing, safe animal handling, strict infection-control precautions in healthcare.
+PERSON_STEPS:
+Incubation | 0 | 14 | Asymptomatic | 0.05 | 0.15
+Febrile phase | 3 | 7 | High fever and severe pain | 0.10 | 0.30
+Hemorrhagic phase | 5 | 12 | Bleeding and organ failure in severe cases | 0.20 | 0.50
+Recovery or death | 12 | 21 | High mortality in severe untreated disease | 0.15 | 0.40
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Tick bite or contact | 0 | Virus enters
+Incubation | 5 | Virus replicates
+Viremia | 7 | High viral load
+Secondary transmission risk | 8 | Blood and body fluids infectious
+Resolution | 14 | Survivors clear virus
+SPREAD_MODEL:
+R0_LOW: 0.2
+R0_TYPICAL: 0.5
+R0_HIGH: 0.8
+R0_SETTING: Hospital and household contact without strict precautions (R0 below 1)
+SERIAL_INTERVAL_DAYS: 7
+CONTAGIOUS_FROM: Onset of symptoms (viremic phase)
+INFECTIOUS_PERIOD_DAYS: 7
+CFR_WITH_CARE: 0.10
+CFR_WITH_CARE_SETTING: With supportive hospital care
+CFR_WITHOUT_CARE: 0.30
+CFR_WITHOUT_CARE_SETTING: Severe untreated disease
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 7
+INTERVENTION_R_REDUCTION_PERCENT: 70
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 30
+LARGEST_OUTBREAK_NAME: Iraq 2022 outbreak
+LARGEST_OUTBREAK_CASES: 212
+LARGEST_OUTBREAK_DEATHS: 27
+LARGEST_OUTBREAK_DURATION_DAYS: 150
+SPREAD_MODEL_SOURCES: WHO | https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON386 | 2026-11-29
+HISTORY:
+First recognition | 1944 | Crimea, Ukraine | 45.3453 | 34.4997 | Large outbreak of severe hemorrhagic illness among soldiers and agricultural workers | https://www.cdc.gov/crimean-congo-hemorrhagic/about/index.html
+Virus isolation | 1956 | Stanleyville (Kisangani), Belgian Congo | 0.5153 | 25.1910 | Virus isolated from a febrile patient; initially named Congo virus | https://www.cdc.gov/crimean-congo-hemorrhagic/about/index.html
+Iraq outbreak | 2022 | Baghdad, Iraq | 33.3152 | 44.3661 | Largest outbreak in Iraq in decades; 212 cases and 27 deaths reported to WHO by May 2022 | https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON386
+PINS_ORIGIN:
+First recognition | 1944 | Crimea, Ukraine | 45.3453 | 34.4997 | Disease first described as a clinical entity during an outbreak | https://www.cdc.gov/crimean-congo-hemorrhagic/about/index.html
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+About Crimean-Congo Hemorrhagic Fever | CDC | https://www.cdc.gov/crimean-congo-hemorrhagic/about/index.html | 2026-11-29
+Crimean-Congo Hemorrhagic Fever - Iraq | WHO Disease Outbreak News | https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON386 | 2026-11-29
+Crimean-Congo hemorrhagic fever | WHO | https://www.who.int/news-room/fact-sheets/detail/crimean-congo-haemorrhagic-fever | 2026-11-29
+Marking 70 Years Since the First Isolation of Crimean–Congo Hemorrhagic Fever Virus | Pathogens MDPI | https://www.mdpi.com/journal/pathogens/special_issues/71k5s9o54l | 2026-11-29
+Large outbreak of Crimean-Congo haemorrhagic fever in Iraq, 2022 | IJID Regions | https://www.sciencedirect.com/science/article/pii/S2772707623000073 | 2026-11-29
+
+================================================================================
+ID: zika
+NAME: Zika virus disease
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Zika virus
+CLASS_LINE: Flavivirus
+FACTS:
+- First isolated 1947 from a rhesus monkey in Zika Forest, Uganda
+- Primarily mosquito-borne (Aedes)
+- Associated with microcephaly and Guillain-Barré syndrome
+- No specific antiviral treatment
+OVERVIEW:
+Zika is a mosquito-borne flavivirus. Most infections are asymptomatic or mild. Infection during pregnancy can cause congenital Zika syndrome.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects neural progenitor cells. In pregnancy it can cross the placenta and disrupt fetal brain development.
+SYMPTOMS:
+Usually mild: fever, rash, conjunctivitis, arthralgia. Congenital: microcephaly and other brain abnormalities. Rare: Guillain-Barré syndrome.
+HOW_IT_SPREADS:
+Bite of infected Aedes mosquitoes. Sexual transmission and mother-to-child transmission can occur, but the primary public-health route is mosquito-borne. Not casual contact.
+TREATMENT:
+Supportive care only. No specific antiviral.
+PROTECTIVE_ACTIONS:
+Mosquito avoidance, personal protection, pregnancy planning in endemic areas, condom use if partner may have been exposed.
+PERSON_STEPS:
+Incubation | 0 | 14 | Usually asymptomatic or mild | 0.0001 | 0.001
+Acute illness | 3 | 7 | Rash, fever, joint pain | 0.0001 | 0.001
+Recovery | 7 | 14 | Most fully recover | 0.0001 | 0.001
+Congenital effects | 0 | 280 | If infected during pregnancy | 0.01 | 0.15
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Mosquito bite | 0 | Infected Aedes feeds
+Incubation | 3 | Virus replicates
+Viremia | 4 | Human infectious to mosquitoes
+Resolution | 14 | Viremia clears
+NON_SPREADING_HAZARD_SCALE:
+Incubation | 3–14 days
+Mild illness | 2–7 days
+Congenital risk | during pregnancy
+HISTORY:
+First isolation | 1947 | Zika Forest, Entebbe, Uganda | 0.0640 | 32.4650 | Virus isolated from sentinel rhesus monkey | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus
+First large outbreak | 2007 | Yap, Federated States of Micronesia | 9.5150 | 138.1220 | First documented epidemic in humans | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus
+WHO public health emergency | 2016 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO declares Zika a public health emergency of international concern | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus
+PINS_ORIGIN:
+Zika Forest isolation | 1947 | Entebbe, Uganda | 0.0640 | 32.4650 | First isolation of the virus | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+The history of zika virus | WHO | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus | 2026-11-29
+Zika virus | WHO | https://www.who.int/news-room/fact-sheets/detail/zika-virus | 2026-11-29
+About Zika | CDC | https://www.cdc.gov/zika/about/index.html | 2026-11-29
+Zika's long, strange trip into the limelight | Science | https://www.science.org/content/article/zika-s-long-strange-trip-limelight | 2026-11-29
+History and Emergence of Zika Virus | PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC5853376/ | 2026-11-29
+
+================================================================================
+ID: smallpox
+NAME: Smallpox
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Variola virus
+CLASS_LINE: Orthopoxvirus
+FACTS:
+- Eradicated in 1980 (last natural case Somalia 1977)
+- Only human disease successfully eradicated
+- High case-fatality (up to 30% for variola major)
+- Live virus stocks retained in two authorized laboratories
+OVERVIEW:
+Smallpox was a highly contagious viral disease with high mortality. A global vaccination campaign led by WHO eradicated it in 1980.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects skin and mucous membranes, producing characteristic centrifugal pustular rash. Severe forms cause multi-organ failure.
+SYMPTOMS:
+High fever followed by a distinctive rash that progresses from macules to papules to pustules to scabs. Scarring is common in survivors.
+HOW_IT_SPREADS:
+Respiratory droplets and direct contact with lesions or contaminated materials. Highly contagious once fever begins.
+TREATMENT:
+Supportive care. Tecovirimat and other antivirals now exist for related orthopoxviruses; historical treatment was supportive only.
+PROTECTIVE_ACTIONS:
+Vaccination (historical). Isolation of cases. Post-eradication: secure containment of remaining virus stocks.
+PERSON_STEPS:
+Incubation | 0 | 17 | Asymptomatic | 0.10 | 0.30
+Prodrome | 10 | 14 | High fever | 0.10 | 0.30
+Rash phase | 14 | 21 | Characteristic pustules | 0.15 | 0.40
+Scabbing and recovery or death | 21 | 28 | Scabs fall; infectious until then | 0.10 | 0.30
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Exposure | 0 | Respiratory or contact
+Incubation | 12 | Virus replicates
+Infectious period | 14 | Fever and early rash
+Peak lesions | 18 | Highest transmission
+Resolution | 28 | Scabs fall; no longer infectious
+SPREAD_MODEL:
+R0_LOW: 3.0
+R0_TYPICAL: 5.0
+R0_HIGH: 7.0
+R0_SETTING: Susceptible populations before vaccination
+SERIAL_INTERVAL_DAYS: 14
+CONTAGIOUS_FROM: Onset of fever
+INFECTIOUS_PERIOD_DAYS: 14
+CFR_WITH_CARE: 0.20
+CFR_WITH_CARE_SETTING: Variola major with supportive care
+CFR_WITHOUT_CARE: 0.30
+CFR_WITHOUT_CARE_SETTING: Historical untreated case-fatality
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 7
+INTERVENTION_R_REDUCTION_PERCENT: 90
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: Historical global endemicity (last natural case Somalia 1977)
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: WHO | https://www.who.int/health-topics/smallpox | 2026-11-29
+HISTORY:
+Jenner’s vaccine | 1796 | Berkeley, Gloucestershire, United Kingdom | 51.6910 | -2.4570 | Edward Jenner demonstrates that cowpox protects against smallpox | https://www.who.int/health-topics/smallpox
+WHO intensified eradication | 1967 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO launches intensified smallpox eradication program | https://www.who.int/health-topics/smallpox
+Last natural case | 1977 | Merka, Somalia | 1.7000 | 44.7667 | Last known naturally occurring case | https://www.who.int/health-topics/smallpox
+Certification of eradication | 1980 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO declares smallpox eradicated | https://www.who.int/health-topics/smallpox
+PINS_ORIGIN:
+Jenner vaccination | 1796 | Berkeley, Gloucestershire, United Kingdom | 51.6910 | -2.4570 | First successful demonstration of vaccination against smallpox | https://www.who.int/health-topics/smallpox
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+Authorized repositories | Retained under WHO oversight | Live variola virus stocks held only at two WHO-authorized laboratories (CDC Atlanta and VECTOR Novosibirsk) | 2026 | WHO | https://www.who.int/health-topics/smallpox | Ongoing
+SOURCES:
+Smallpox | WHO | https://www.who.int/health-topics/smallpox | 2026-11-29
+Smallpox | WHO emergencies | https://www.who.int/emergencies/situations/smallpox | 2026-11-29
+Smallpox | CDC | https://www.cdc.gov/smallpox/about/index.html | 2026-11-29
+The last smallpox outbreaks in the world – eradication efforts in Somalia | Somali Health Action Journal | https://journals.ub.umu.se/index.php/shaj/article/view/1087 | 2026-11-29
+
+================================================================================
+ID: tularemia
+NAME: Tularemia
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Francisella tularensis
+CLASS_LINE: Gram-negative bacterium
+FACTS:
+- Highly infectious zoonosis
+- Multiple transmission routes (ticks, animal contact, inhalation, ingestion)
+- Not spread person-to-person
+- Treatable with antibiotics
+OVERVIEW:
+Tularemia is a bacterial zoonosis caused by Francisella tularensis. It can present in several forms depending on the route of entry. It is treatable with appropriate antibiotics.
+WHAT_IT_DOES_IN_THE_BODY:
+Bacteria infect macrophages and other cells, producing granulomatous inflammation. Clinical form depends on portal of entry.
+SYMPTOMS:
+Ulceroglandular (ulcer + lymphadenopathy), glandular, oculoglandular, oropharyngeal, pneumonic, or typhoidal forms. Fever is common.
+HOW_IT_SPREADS:
+Tick or deer-fly bite, handling infected animals, inhalation of contaminated aerosols, ingestion of contaminated water or food. Not person-to-person.
+TREATMENT:
+Antibiotics (streptomycin, gentamicin, doxycycline, or ciprofloxacin depending on form and severity).
+PROTECTIVE_ACTIONS:
+Tick avoidance, gloves when handling animals, avoid mowing over carcasses, cook game meat thoroughly.
+PERSON_STEPS:
+Incubation | 0 | 14 | Asymptomatic | 0.01 | 0.05
+Localized form | 3 | 10 | Ulcer and lymphadenopathy or other local signs | 0.01 | 0.05
+Systemic or pneumonic | 5 | 14 | Fever, pneumonia, or typhoidal illness | 0.05 | 0.20
+Recovery with treatment | 14 | 28 | Most recover with antibiotics | 0.01 | 0.05
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Exposure | 0 | Tick bite, animal contact, or inhalation
+Incubation | 5 | Bacteria multiply
+Clinical disease | 7 | Symptoms appear
+Peak illness | 10 | Highest bacterial load
+Resolution | 21 | Recovery with or without treatment
+NON_SPREADING_HAZARD_SCALE:
+Incubation | 3–5 days (range 1–21)
+Localized disease | days to weeks
+Pneumonic form | more severe if inhaled
+HISTORY:
+First isolation | 1911 | Tulare County, California, USA | 36.2077 | -119.3473 | McCoy and Chapin isolate Bacterium tularense from ground squirrels | https://www.cdc.gov/tularemia/about/index.html
+First human cases | 1911 | Tulare County, California, USA | 36.2077 | -119.3473 | Laboratory workers contract the disease; first proved human cases | https://jamanetwork.com/journals/jamaophthalmology/fullarticle/608099
+Edward Francis describes human disease | 1922 | Washington, DC, USA | 38.9072 | -77.0369 | Francis describes tularemia as a new disease in man | https://www.cdc.gov/tularemia/about/index.html
+PINS_ORIGIN:
+First isolation | 1911 | Tulare County, California, USA | 36.2077 | -119.3473 | Organism first isolated from rodents; disease named after Tulare County | https://www.cdc.gov/tularemia/about/index.html
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring bacterium | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring bacterium | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+About Tularemia | CDC | https://www.cdc.gov/tularemia/about/index.html | 2026-11-29
+How Tularemia Spreads | CDC | https://www.cdc.gov/tularemia/causes/index.html | 2026-11-29
+Preventing Tularemia | CDC | https://www.cdc.gov/tularemia/prevention/index.html | 2026-11-29
+Tularemia Case Definition | CDC | https://ndc.services.cdc.gov/case-definitions/tularemia/ | 2026-11-29
+OCULAR LESIONS IN TULAREMIA | JAMA Ophthalmology | https://jamanetwork.com/journals/jamaophthalmology/fullarticle/608099 | 2026-11-29
+
+================================================================================
+ID: chikungunya
+NAME: Chikungunya
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Chikungunya virus
+CLASS_LINE: Alphavirus
+FACTS:
+- Transmitted by Aedes mosquitoes
+- Causes severe arthralgia that can persist for months
+- Large outbreak on La Réunion 2005–2006
+- No specific antiviral; vaccine now available in some countries
+OVERVIEW:
+Chikungunya is a mosquito-borne viral disease characterized by fever and severe joint pain. Most people recover fully, but joint pain can be prolonged.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects joints and other tissues, producing inflammatory arthritis-like symptoms.
+SYMPTOMS:
+Sudden fever, severe joint pain (especially hands, wrists, ankles), rash, muscle pain, headache. Joint pain can last weeks to months.
+HOW_IT_SPREADS:
+Bite of infected Aedes mosquitoes. Not person-to-person.
+TREATMENT:
+Supportive care (rest, fluids, analgesics). No specific antiviral.
+PROTECTIVE_ACTIONS:
+Mosquito control and personal protection against bites.
+PERSON_STEPS:
+Incubation | 0 | 12 | Asymptomatic | 0.0001 | 0.001
+Acute phase | 3 | 10 | Fever and severe arthralgia | 0.0001 | 0.001
+Post-acute | 10 | 90 | Persistent joint pain in some | 0.0001 | 0.001
+Recovery | 90 | 365 | Most recover; some have chronic arthralgia | 0.0001 | 0.001
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Mosquito bite | 0 | Infected Aedes feeds
+Incubation | 4 | Virus replicates
+Viremia | 5 | Human infectious to mosquitoes
+Mosquito extrinsic incubation | 8 | New mosquitoes become infectious
+Continued transmission | 12 | Outbreaks continue while mosquitoes are present
+NON_SPREADING_HAZARD_SCALE:
+Incubation | 3–7 days
+Acute arthralgia | 7–10 days
+Chronic joint pain | weeks to months in a subset
+HISTORY:
+First isolation | 1952–1953 | Newala District, Tanganyika (Tanzania) | -10.7500 | 39.2500 | Virus isolated during an outbreak of febrile arthralgia | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+La Réunion outbreak | 2005–2006 | La Réunion, France | -21.1151 | 55.5364 | Large outbreak affecting an estimated >200,000 people | https://www.who.int/emergencies/disease-outbreak-news/item/2006_03_17-en
+WHO regional assessment | 2006 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO issues disease outbreak news and deploys assessment team for Indian Ocean outbreaks | https://www.who.int/emergencies/disease-outbreak-news/item/2006_02_17a-en
+PINS_ORIGIN:
+First isolation | 1952–1953 | Newala District, Tanzania | -10.7500 | 39.2500 | Virus first identified during local outbreak | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+Chikungunya | WHO | https://www.who.int/news-room/fact-sheets/detail/chikungunya | 2026-11-29
+Chikungunya and Dengue in the south west Indian Ocean | WHO Disease Outbreak News | https://www.who.int/emergencies/disease-outbreak-news/item/2006_03_17-en | 2026-11-29
+Chikungunya in La Réunion Island (France) | WHO | https://www.who.int/emergencies/disease-outbreak-news/item/2006_02_17a-en | 2026-11-29
+Chikungunya Virus Strains, Reunion Island Outbreak | CDC EID | https://wwwnc.cdc.gov/eid/article/12/10/06-0596_article | 2026-11-29
+About Chikungunya | CDC | https://www.cdc.gov/chikungunya/about/index.html | 2026-11-29
+
+================================================================================
+ID: tabun
+NAME: Tabun
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Tabun (GA)
+CLASS_LINE: Nerve agent (organophosphate)
+FACTS:
+- First nerve agent discovered (Germany, 1936)
+- Inhibits acetylcholinesterase
+- Covered by the Chemical Weapons Convention
+- Declared stockpiles destroyed under OPCW verification
+OVERVIEW:
+Tabun is a highly toxic nerve agent originally developed in Germany. It causes rapid cholinergic crisis. All declared stockpiles have been destroyed under the Chemical Weapons Convention.
+WHAT_IT_DOES_IN_THE_BODY:
+Irreversibly inhibits acetylcholinesterase, causing acetylcholine accumulation and overstimulation of cholinergic receptors.
+SYMPTOMS:
+Miosis, salivation, lacrimation, bronchospasm, muscle twitching, seizures, respiratory failure. Onset within minutes of exposure.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Inhalation, skin contact, or ingestion of liquid or vapor.
+TREATMENT:
+Immediate decontamination, atropine, pralidoxime (or other oximes), benzodiazepines for seizures, supportive ventilation.
+PROTECTIVE_ACTIONS:
+Full protective clothing and respiratory protection in contaminated areas; rapid medical treatment after exposure.
+PERSON_STEPS:
+Exposure | 0 | 5 | Miosis and secretions begin | 0.20 | 0.50
+Cholinergic crisis | 5 | 30 | Bronchospasm, twitching, seizures | 0.40 | 0.80
+Respiratory failure | 15 | 60 | Apnea without ventilation | 0.50 | 0.90
+Death or recovery | 60 | 240 | Survivors with rapid treatment may recover | 0.20 | 0.60
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Liquid or vapor released
+Inhalation or contact | 1 | Exposure occurs
+Absorption | 5 | Systemic effects begin
+Peak toxicity | 15 | Severe cholinergic crisis
+Resolution or death | 120 | Effects resolve with treatment or prove fatal
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds to minutes
+Severe toxicity | minutes
+Fatal outcome without treatment | minutes to hours
+HISTORY:
+Discovery | 1936 | Germany | 51.1657 | 10.4515 | Gerhard Schrader discovers tabun while researching insecticides | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+CWC entry into force | 1997 | The Hague, Netherlands | 52.0705 | 4.3007 | Chemical Weapons Convention enters into force; tabun is a Schedule 1 chemical | https://www.opcw.org/chemical-weapons-convention
+Russian stockpile destruction completed | 2017 | The Hague, Netherlands | 52.0705 | 4.3007 | OPCW verifies completion of Russia’s declared chemical weapons destruction | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile
+PINS_ORIGIN:
+Discovery | 1936 | Germany | 51.1657 | 10.4515 | First synthesis of tabun | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+PINS_DEVELOPED:
+Wartime research | 1936–1945 | Germany | 51.1657 | 10.4515 | Developed as a chemical warfare agent | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+PINS_POSSESSION:
+Russia | Destroyed and OPCW-verified | Completion of destruction of Russia’s declared chemical weapons stockpile verified by OPCW | 2017 | The Hague, Netherlands | 52.0705 | 4.3007 | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile
+SOURCES:
+Tabun | CDC Chemical Emergencies | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html | 2026-11-29
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+OPCW Marks Completion of Destruction of Russian Chemical Weapons Stockpile | OPCW | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile | 2026-11-29
+Nerve Agents | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nerve-agents.html | 2026-11-29
+
+================================================================================
+ID: soman
+NAME: Soman
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Soman (GD)
+CLASS_LINE: Nerve agent (organophosphate)
+FACTS:
+- Discovered in Germany in 1944
+- More persistent and aging-resistant than some other nerve agents
+- Schedule 1 chemical under the CWC
+- Declared stockpiles destroyed under OPCW verification
+OVERVIEW:
+Soman is a highly toxic nerve agent developed in Germany during World War II. It was never used in combat. All declared stockpiles have been destroyed under the Chemical Weapons Convention.
+WHAT_IT_DOES_IN_THE_BODY:
+Irreversible acetylcholinesterase inhibition causing rapid cholinergic crisis. Ages quickly, reducing the effectiveness of some oxime therapies.
+SYMPTOMS:
+Miosis, salivation, bronchospasm, muscle twitching, seizures, respiratory failure within minutes of exposure.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Inhalation or skin contact.
+TREATMENT:
+Decontamination, atropine, oximes (less effective after aging), benzodiazepines, mechanical ventilation.
+PROTECTIVE_ACTIONS:
+Full protective equipment in contaminated areas; immediate medical treatment.
+PERSON_STEPS:
+Exposure | 0 | 5 | Miosis and secretions | 0.25 | 0.60
+Cholinergic crisis | 5 | 30 | Seizures and bronchospasm | 0.45 | 0.85
+Respiratory failure | 15 | 60 | Apnea | 0.55 | 0.90
+Death or recovery | 60 | 240 | Intensive care required for survival | 0.25 | 0.65
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Liquid or vapor
+Contact | 1 | Inhalation or skin exposure
+Absorption | 5 | Systemic effects
+Peak | 15 | Severe toxicity
+Outcome | 120 | Recovery or death
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds to minutes
+Severe toxicity | minutes
+Fatal without treatment | minutes to hours
+HISTORY:
+Discovery | 1944 | Heidelberg, Germany | 49.3988 | 8.6724 | Richard Kuhn and colleagues discover soman | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/soman.html
+CWC entry into force | 1997 | The Hague, Netherlands | 52.0705 | 4.3007 | Soman listed as Schedule 1; production and stockpiling prohibited | https://www.opcw.org/chemical-weapons-convention
+Russian destruction completed | 2017 | The Hague, Netherlands | 52.0705 | 4.3007 | OPCW verifies completion of Russia’s declared chemical weapons stockpile destruction | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile
+PINS_ORIGIN:
+Discovery | 1944 | Heidelberg, Germany | 49.3988 | 8.6724 | First synthesis of soman | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/soman.html
+PINS_DEVELOPED:
+Wartime research | 1944 | Germany | 51.1657 | 10.4515 | Developed as a chemical warfare agent; never used in WWII | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/soman.html
+PINS_POSSESSION:
+Russia | Destroyed and OPCW-verified | Completion of destruction of Russia’s declared chemical weapons stockpile verified by OPCW | 2017 | The Hague, Netherlands | 52.0705 | 4.3007 | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile
+SOURCES:
+Soman | CDC Chemical Emergencies | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/soman.html | 2026-11-29
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+OPCW Marks Completion of Destruction of Russian Chemical Weapons Stockpile | OPCW | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile | 2026-11-29
+Nerve Agents | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nerve-agents.html | 2026-11-29
+
+================================================================================
+ID: novichok
+NAME: Novichok agents
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Novichok-class nerve agents (A-series)
+CLASS_LINE: Nerve agent (organophosphate)
+FACTS:
+- Developed in the Soviet Union in the 1970s–1980s
+- Extremely potent acetylcholinesterase inhibitors
+- Used in a small number of confirmed assassination attempts
+- Covered by the Chemical Weapons Convention (added to Schedule 1)
+OVERVIEW:
+Novichok agents are a class of highly toxic nerve agents. They produce rapid, severe cholinergic crisis. They are prohibited under the Chemical Weapons Convention.
+WHAT_IT_DOES_IN_THE_BODY:
+Irreversible inhibition of acetylcholinesterase leading to cholinergic crisis, seizures, and respiratory failure.
+SYMPTOMS:
+Miosis, excessive secretions, bronchospasm, muscle fasciculations, seizures, coma, respiratory arrest. Onset within minutes.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Contact with liquid or vapor.
+TREATMENT:
+Rapid decontamination, atropine, oximes, benzodiazepines, intensive supportive care including mechanical ventilation.
+PROTECTIVE_ACTIONS:
+Full chemical protective equipment in contaminated areas; immediate medical care after any suspected exposure.
+PERSON_STEPS:
+Exposure | 0 | 5 | Miosis and secretions | 0.30 | 0.70
+Severe crisis | 5 | 30 | Seizures and respiratory failure | 0.50 | 0.90
+Critical | 15 | 120 | Apnea without ventilation | 0.60 | 0.95
+Death or recovery | 60 | 480 | Survivors require prolonged intensive care | 0.30 | 0.70
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Liquid applied or aerosolized
+Contact | 1 | Skin or inhalation exposure
+Absorption | 5 | Systemic effects begin
+Peak toxicity | 15 | Severe cholinergic crisis
+Outcome | 240 | Recovery with intensive care or death
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds to minutes
+Severe toxicity | minutes
+Fatal outcome without treatment | minutes to hours
+HISTORY:
+Development | 1970s–1980s | Soviet Union | 55.7558 | 37.6173 | Novichok program conducted in the Soviet Union | https://www.opcw.org/
+Salisbury incident | 2018 | Salisbury, United Kingdom | 51.0688 | -1.7945 | Confirmed use of a Novichok agent against Sergei and Yulia Skripal | https://www.opcw.org/media-centre/news/2018/04/opcw-issues-report-technical-assistance-requested-united-kingdom
+Addition to CWC Schedule 1 | 2019 | The Hague, Netherlands | 52.0705 | 4.3007 | Novichok agents added to the Chemical Weapons Convention Annex on Chemicals | https://www.opcw.org/chemical-weapons-convention
+PINS_ORIGIN:
+Soviet program | 1970s–1980s | Soviet Union | 55.7558 | 37.6173 | Development of Novichok-class agents | https://www.opcw.org/
+PINS_DEVELOPED:
+Soviet research | 1970s–1980s | Soviet Union | 55.7558 | 37.6173 | Classified nerve-agent development program | https://www.opcw.org/
+PINS_POSSESSION:
+Russia | NOT_PUBLISHED | Specific public verification details for any residual Novichok materials not published as a single OPCW stockpile-destruction event; agents are Schedule 1 and prohibited | 2019 | OPCW | https://www.opcw.org/chemical-weapons-convention | Ongoing
+SOURCES:
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+OPCW issues report on technical assistance requested by the United Kingdom | OPCW | https://www.opcw.org/media-centre/news/2018/04/opcw-issues-report-technical-assistance-requested-united-kingdom | 2026-11-29
+Nerve Agents | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nerve-agents.html | 2026-11-29
+OPCW by the Numbers | OPCW | https://www.opcw.org/media-centre/opcw-numbers | 2026-11-29
+
+================================================================================
+ID: phosgene-oxime
+NAME: Phosgene oxime
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Phosgene oxime (CX)
+CLASS_LINE: Urticant / nettle agent
+FACTS:
+- First synthesized in 1929
+- Causes immediate intense pain and tissue damage
+- Never used in warfare
+- Schedule 1 under the CWC
+OVERVIEW:
+Phosgene oxime is a nettle agent that produces immediate, severe pain and corrosive tissue damage on contact. It has never been used on the battlefield.
+WHAT_IT_DOES_IN_THE_BODY:
+Causes rapid local tissue necrosis and intense pain on skin, eyes, and respiratory tract. Mechanism of systemic toxicity is not fully characterized.
+SYMPTOMS:
+Immediate burning pain, erythema, urticaria-like lesions, eye damage, respiratory irritation. Effects are nearly instantaneous.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Direct contact with solid, liquid, or vapor.
+TREATMENT:
+Immediate decontamination and supportive care. No specific antidote.
+PROTECTIVE_ACTIONS:
+Full protective clothing and respiratory protection; rapid decontamination after exposure.
+PERSON_STEPS:
+Contact | 0 | 1 | Immediate intense pain | 0.05 | 0.20
+Local tissue damage | 1 | 60 | Necrosis and urticaria-like lesions | 0.05 | 0.25
+Systemic effects | 60 | 240 | Possible absorption and further injury | 0.05 | 0.30
+Recovery | 240 | 1440 | Local damage heals slowly | 0.02 | 0.15
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Solid, liquid, or vapor
+Contact | 0.1 | Skin, eye, or inhalation exposure
+Immediate effect | 1 | Intense pain and tissue damage
+Peak local injury | 60 | Necrosis established
+Resolution | 1440 | Healing or permanent scarring
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds
+Local tissue destruction | minutes
+Recovery | days to weeks
+HISTORY:
+First synthesis | 1929 | Germany | 51.1657 | 10.4515 | Compound first prepared; later considered as a potential chemical agent | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+CWC Schedule 1 listing | 1997 | The Hague, Netherlands | 52.0705 | 4.3007 | Phosgene oxime listed as a Schedule 1 chemical | https://www.opcw.org/chemical-weapons-convention
+US stockpile destruction completed | 2023 | The Hague, Netherlands | 52.0705 | 4.3007 | OPCW verifies completion of the last declared chemical weapons stockpile (United States) | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified
+PINS_ORIGIN:
+First synthesis | 1929 | Germany | 51.1657 | 10.4515 | Initial preparation of the compound | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+PINS_DEVELOPED:
+Military interest | 1929–1945 | Germany | 51.1657 | 10.4515 | Studied as a potential chemical warfare agent; never used | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+PINS_POSSESSION:
+United States | Destroyed and OPCW-verified | Completion of destruction of the last declared chemical weapons stockpile (United States) verified by OPCW on 7 July 2023 | 2023 | The Hague, Netherlands | 52.0705 | 4.3007 | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified
+SOURCES:
+Phosgene Oxime | CDC Chemical Emergencies | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html | 2026-11-29
+Phosgene Oxime (CX): Blister Agent | NIOSH/CDC | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750009.html | 2026-11-29
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+OPCW confirms: All declared chemical weapons stockpiles verified as irreversibly destroyed | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2026-11-29
+
+================================================================================
+ROUND 6A SMALL FIXES (rabies, dengue, nitrogen-mustard)
+
+ID: rabies (HISTORY row correction only)
+Human diploid cell vaccine development | 1970s | Philadelphia, Pennsylvania, USA (Wistar Institute) | 39.9526 | -75.1925 | HDCV rabies vaccine developed at the Wistar Institute | https://www.cdc.gov/rabies/about/index.html
+Dead link replacement: Rabies | WHO | https://www.who.int/news-room/fact-sheets/detail/rabies | 2026-11-29
+Rabies | CDC | https://www.cdc.gov/rabies/about/index.html | 2026-11-29
+
+ID: dengue (HISTORY row corrections only)
+Virus isolation | 1943 | Honolulu, Hawaii, USA | 21.3069 | -157.8583 | Dengue virus isolated during wartime outbreaks | https://www.cdc.gov/dengue/about/index.html
+Additional research row | 1944 | Calcutta (Kolkata), India | 22.5726 | 88.3639 | Further isolations and characterization of dengue serotypes | https://www.cdc.gov/dengue/about/index.html
+
+ID: nitrogen-mustard (PINS_POSSESSION correction)
+United States | NOT_PUBLISHED | Specific public OPCW or US Army verification details for nitrogen-mustard class materials not published as a single accessible stockpile-destruction record; all declared U.S. chemical weapons stockpiles were destroyed under CWC by 2023 | 2023 | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2023
+
+END OF FIXES
