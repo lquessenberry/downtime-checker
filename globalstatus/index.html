@@ -100,12 +100,13 @@
       html[data-splash="video-v4"] #boot-splash {
         display: grid;
         grid-template-columns: min(420px, 42vw) minmax(0, 1fr);
-        grid-template-rows: auto auto;
+        grid-template-rows: auto auto minmax(0, 1fr);
         grid-template-areas:
           "side visual"
-          "side copy";
+          "side copy"
+          "side .";
         align-items: start;
-        align-content: start;
+        align-content: stretch;
         justify-items: stretch;
         overflow: hidden;
         position: fixed;
@@ -287,7 +288,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128tw1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128tw2" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261128fix1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />

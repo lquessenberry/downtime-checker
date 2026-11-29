@@ -2305,12 +2305,13 @@ html[data-splash="video-v4"] #boot-splash .boot-side { flex: 0 0 auto; width: 10
   html[data-splash="video-v4"] #boot-splash {
     display: grid;
     grid-template-columns: min(420px, 42vw) minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-areas:
       "side visual"
-      "side copy";
+      "side copy"
+      "side .";
     align-items: start;
-    align-content: start;
+    align-content: stretch;
     justify-items: stretch;
     overflow: hidden;
     position: fixed;
