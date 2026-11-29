@@ -729,6 +729,13 @@
       if (p && p.catch) p.catch(function () { fallback("autoplay-blocked"); });
       function clearBootLines() {
         var i;
+        var log = tagRow && tagRow.parentNode;
+        // Reserve the boot-lines height so GLOBAL STATUS stays put when the
+        // lines are cleared and the tagline is typed underneath.
+        if (log && !log.dataset.reservedH) {
+          log.dataset.reservedH = "1";
+          log.style.minHeight = log.offsetHeight + "px";
+        }
         for (i = 0; i < rows.length; i += 1) {
           rows[i].classList.remove("is-latest");
           rows[i].style.display = "none";
