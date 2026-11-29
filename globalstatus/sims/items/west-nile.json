@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "id": "west-nile",
+  "mode": "disease",
+  "group": "disease",
+  "name": "West Nile virus",
+  "class": "Mosquito-borne flavivirus",
+  "agent": "West Nile virus",
+  "color": "#4d7c0f",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mosquito-borne flavivirus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone bitten by an infected mosquito; older people at higher risk of severe disease"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Mosquito bite"
+    },
+    {
+      "k": "Incubation",
+      "v": "3 to 14 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Mild symptoms days to weeks; severe disease can have lasting effects"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Less than 1 percent overall; about 10 percent in neuroinvasive disease"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No human vaccine"
+    },
+    {
+      "k": "Classification",
+      "v": "Endemic mosquito-borne disease"
+    }
+  ],
+  "overview": "West Nile virus is the leading cause of mosquito-borne disease in the contiguous United States. First isolated in Uganda in 1937. Most infections are asymptomatic.",
+  "affects": "Multiplies after mosquito bite. In a small percentage invades the central nervous system.",
+  "symptoms": [
+    "Fever and body aches in mild cases",
+    "Headache and neck stiffness in severe cases",
+    "Seizures or paralysis in some",
+    "Most infections produce no symptoms"
+  ],
+  "transmission": [
+    "Bite of an infected mosquito",
+    "Rare blood transfusion or organ transplant",
+    "Not person to person under normal conditions"
+  ],
+  "treatment": [
+    "Supportive care",
+    "No specific antiviral"
+  ],
+  "protective": [
+    "Prevent mosquito bites",
+    "Eliminate standing water"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Mosquito bite"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "3 to 14 days",
+      "zone": "tracing",
+      "text": "Asymptomatic"
+    },
+    {
+      "id": "mild-illness",
+      "label": "Mild illness",
+      "when": "3 to 7 days",
+      "zone": "watch",
+      "text": "Fever in about 20 percent"
+    },
+    {
+      "id": "severe-disease",
+      "label": "Severe disease",
+      "when": "7 to 14 days",
+      "zone": "watch",
+      "text": "Neurological symptoms in fewer than 1 percent"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "14 to 30 days",
+      "zone": "watch",
+      "text": "Recovery or death in severe cases"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First isolation",
+      "years": "1937",
+      "place": "Omogo, West Nile district, Uganda",
+      "lat": 2.5,
+      "lon": 31.5,
+      "summary": "Virus isolated from a febrile woman."
+    },
+    {
+      "name": "Israel outbreak",
+      "years": "1957",
+      "place": "Israel",
+      "lat": 31.768,
+      "lon": 35.214,
+      "summary": "Recognized as cause of severe neurological disease."
+    },
+    {
+      "name": "New York introduction",
+      "years": "1999",
+      "place": "New York City, United States",
+      "lat": 40.713,
+      "lon": -74.006,
+      "summary": "First detection in the Western Hemisphere."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WHO West Nile virus fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/west-nile-virus",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC About West Nile",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/west-nile-virus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Clinical signs",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/west-nile-virus/hcp/clinical-signs/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "NEJM West Nile spread",
+      "publisher": "NEJM",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMp048261",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC historical perspective",
+      "publisher": "CDC",
+      "url": "https://stacks.cdc.gov/view/cdc/28079",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Virus amplifies in birds",
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "First human illnesses",
+      "zones": {
+        "care": 0.154,
+        "tracing": 0.385,
+        "watch": 0.7
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Highest cases during mosquito season",
+      "zones": {
+        "care": 0.088,
+        "tracing": 0.22,
+        "watch": 0.4
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Bite prevention",
+      "zones": {
+        "care": 0.044,
+        "tracing": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 6",
+      "day": 180,
+      "caption": "Seasonal decline",
+      "zones": {
+        "care": 0.011,
+        "tracing": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "West Nile virus does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Does not spread person to person. Hazard limited to mosquito bites. Scale: 1.0 during peak season, 0.5 during control, 0.1 after seasonal resolution."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Uganda",
+        "years": "1937",
+        "place": "Omogo, West Nile district, Uganda",
+        "lat": 2.5,
+        "lon": 31.5,
+        "summary": "First isolation."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "WHO West Nile virus fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/west-nile-virus",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "CDC About West Nile",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/west-nile-virus/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

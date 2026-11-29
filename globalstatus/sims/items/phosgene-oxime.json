@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "id": "phosgene-oxime",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Phosgene oxime",
+  "class": "Urticant or nettle agent",
+  "agent": "Phosgene oxime (CX)",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Urticant blister-type agent"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to vapor or liquid"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Skin, eyes, or inhalation"
+    },
+    {
+      "k": "Onset",
+      "v": "Immediate"
+    },
+    {
+      "k": "Illness length",
+      "v": "Hours to days"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Low to moderate depending on exposure"
+    },
+    {
+      "k": "Antidote",
+      "v": "No specific antidote; supportive care"
+    },
+    {
+      "k": "Classification",
+      "v": "Schedule 1 chemical"
+    }
+  ],
+  "overview": "Phosgene oxime is a nettle agent that causes immediate intense pain and tissue damage. It was first made in 1929 in Germany. Never used on the battlefield.",
+  "affects": "Causes immediate corrosive damage to skin, eyes, and lungs.",
+  "symptoms": [
+    "Immediate intense pain and itching",
+    "Skin necrosis",
+    "Eye damage",
+    "Pulmonary edema if inhaled"
+  ],
+  "transmission": [
+    "Does not spread person to person",
+    "Vapor or liquid release"
+  ],
+  "treatment": [
+    "Decontamination",
+    "Supportive care",
+    "No specific antidote"
+  ],
+  "protective": [
+    "Evacuate",
+    "Decontaminate",
+    "Seek medical care"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Skin or inhalation contact"
+    },
+    {
+      "id": "immediate-pain",
+      "label": "Immediate pain",
+      "when": "1 minute to 5 minutes",
+      "zone": "protect",
+      "text": "Intense itching and pain"
+    },
+    {
+      "id": "tissue-damage",
+      "label": "Tissue damage",
+      "when": "15 minutes to 1 hour",
+      "zone": "watch",
+      "text": "Skin necrosis begins"
+    },
+    {
+      "id": "systemic",
+      "label": "Systemic",
+      "when": "1 hour to 4 hours",
+      "zone": "watch",
+      "text": "Possible lung effects"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "8 hours to 1 day",
+      "zone": "watch",
+      "text": "Healing or complications"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First made",
+      "years": "1929",
+      "place": "Munich, Germany",
+      "lat": 48.135,
+      "lon": 11.582,
+      "summary": "First made by Wilhelm Prandtl and Kurt Sennewald in Munich."
+    },
+    {
+      "name": "Never used in battle",
+      "years": "1945",
+      "place": "Germany",
+      "lat": 51.1657,
+      "lon": 10.4515,
+      "summary": "Studied as a potential chemical warfare agent; never used on the battlefield."
+    },
+    {
+      "name": "CWC entry into force",
+      "years": "1997",
+      "place": "The Hague, Netherlands",
+      "lat": 52.0705,
+      "lon": 4.3007,
+      "summary": "Phosgene oxime is listed as a Schedule 1 chemical under the Chemical Weapons Convention."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phosgene Oxime",
+      "publisher": "CDC Chemical Emergencies",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Phosgene Oxime (CX): Blister Agent",
+      "publisher": "NIOSH/CDC",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750009.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chemical Weapons Convention",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Phosgene Oxime review",
+      "publisher": "PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8087642/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Phosgene oxime",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phosgene_oxime",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Vapor or liquid released",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "Plume dilutes rapidly",
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "People move away",
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "Decontamination",
+      "zones": {
+        "isolate": 0.01,
+        "protect": 0.0275,
+        "watch": 0.05
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Hazard clears",
+      "zones": {
+        "isolate": 0.002,
+        "protect": 0.0055,
+        "watch": 0.01
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Phosgene oxime does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Very short-lived. Scale: 1.0 at release, 0.3 at 5 min, 0.1 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Germany",
+        "years": "1929",
+        "place": "Munich, Germany",
+        "lat": 48.135,
+        "lon": 11.582,
+        "summary": "First made in Munich."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Chemical Weapons Convention",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Germany",
+        "years": "1929",
+        "place": "Munich, Germany",
+        "lat": 48.135,
+        "lon": 11.582,
+        "summary": "Studied as a potential chemical warfare agent; never used."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

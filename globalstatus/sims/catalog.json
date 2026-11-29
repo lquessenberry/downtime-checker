@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "20261129b1",
+  "version": "20261129b2",
   "disclaimer": "Illustrative simulation, not a prediction. Public-education information from CDC, WHO and OPCW. Not a forecast, not a planning tool, and not medical advice. In a real emergency, follow local officials.",
   "modes": {
     "disease": {
@@ -112,6 +112,70 @@
       "file": "items/rabies.json"
     },
     {
+      "id": "sars",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Severe acute respiratory syndrome (SARS)",
+      "class": "Viral respiratory disease, spreads person to person by respiratory droplets",
+      "file": "items/sars.json"
+    },
+    {
+      "id": "seasonal-influenza",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Seasonal influenza",
+      "class": "Seasonal respiratory viral disease",
+      "file": "items/seasonal-influenza.json"
+    },
+    {
+      "id": "mpox",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Mpox",
+      "class": "Zoonotic viral disease that spreads person to person by close contact",
+      "file": "items/mpox.json"
+    },
+    {
+      "id": "dengue",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Dengue",
+      "class": "Mosquito-borne viral disease",
+      "file": "items/dengue.json"
+    },
+    {
+      "id": "west-nile",
+      "mode": "disease",
+      "group": "disease",
+      "name": "West Nile virus",
+      "class": "Mosquito-borne flavivirus",
+      "file": "items/west-nile.json"
+    },
+    {
+      "id": "zika",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Zika virus",
+      "class": "Mosquito-borne viral disease with sexual transmission possible",
+      "file": "items/zika.json"
+    },
+    {
+      "id": "chikungunya",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Chikungunya",
+      "class": "Mosquito-borne viral disease causing fever and severe joint pain",
+      "file": "items/chikungunya.json"
+    },
+    {
+      "id": "rift-valley-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Rift Valley fever",
+      "class": "Mosquito-borne and animal-contact viral zoonosis",
+      "file": "items/rift-valley-fever.json"
+    },
+    {
       "id": "vx",
       "mode": "chembio",
       "group": "chemical",
@@ -192,6 +256,46 @@
       "file": "items/lewisite.json"
     },
     {
+      "id": "nitrogen-mustard",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Nitrogen mustard",
+      "class": "Blister agent",
+      "file": "items/nitrogen-mustard.json"
+    },
+    {
+      "id": "phosgene-oxime",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Phosgene oxime",
+      "class": "Urticant or nettle agent",
+      "file": "items/phosgene-oxime.json"
+    },
+    {
+      "id": "diphosgene",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Diphosgene",
+      "class": "Choking (pulmonary) agent, not contagious",
+      "file": "items/diphosgene.json"
+    },
+    {
+      "id": "cyclosarin",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Cyclosarin (GF)",
+      "class": "G-series nerve agent, not contagious",
+      "file": "items/cyclosarin.json"
+    },
+    {
+      "id": "chloropicrin",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Chloropicrin",
+      "class": "Choking and irritant agent, not contagious",
+      "file": "items/chloropicrin.json"
+    },
+    {
       "id": "anthrax-inhalational",
       "mode": "chembio",
       "group": "biological",
@@ -270,6 +374,46 @@
       "name": "Eastern equine encephalitis",
       "class": "Rare mosquito-borne viral encephalitis with high fatality in severe cases",
       "file": "items/eastern-equine-encephalitis.json"
+    },
+    {
+      "id": "lassa-fever",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Lassa fever",
+      "class": "Viral hemorrhagic fever endemic in West Africa; rodent-borne with limited person-to-person spread",
+      "file": "items/lassa-fever.json"
+    },
+    {
+      "id": "crimean-congo",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Crimean-Congo hemorrhagic fever",
+      "class": "Tick-borne viral hemorrhagic fever that can spread person to person by body fluids",
+      "file": "items/crimean-congo.json"
+    },
+    {
+      "id": "yellow-fever",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Yellow fever",
+      "class": "Mosquito-borne viral hemorrhagic disease",
+      "file": "items/yellow-fever.json"
+    },
+    {
+      "id": "hantavirus-pulmonary-syndrome",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Hantavirus pulmonary syndrome",
+      "class": "Rodent-borne viral disease causing severe pulmonary illness; rare person-to-person spread (Andes virus only)",
+      "file": "items/hantavirus-pulmonary-syndrome.json"
+    },
+    {
+      "id": "mers",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Middle East respiratory syndrome (MERS)",
+      "class": "Viral respiratory disease with limited person-to-person spread, mainly in healthcare settings",
+      "file": "items/mers.json"
     }
   ]
 }

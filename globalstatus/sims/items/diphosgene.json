@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "id": "diphosgene",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Diphosgene",
+  "class": "Choking (pulmonary) agent, not contagious",
+  "agent": "Diphosgene (DP), also called trichloromethyl chloroformate",
+  "color": "#57534e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Pulmonary irritant (choking agent) used historically as a chemical weapon"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to the vapor"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of vapor"
+    },
+    {
+      "k": "Onset",
+      "v": "Immediate irritation; delayed lung injury may appear hours later"
+    },
+    {
+      "k": "Illness length",
+      "v": "Hours to days"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Variable; historical wartime use caused deaths among unprotected troops"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific antidote; treatment is supportive, focused on the lungs"
+    },
+    {
+      "k": "Classification",
+      "v": "Historical chemical warfare agent related to phosgene; does not spread person to person"
+    }
+  ],
+  "overview": "Diphosgene is a colorless liquid whose toxic effects are comparable to those of phosgene. German forces used it as a choking agent in World War I. The first recorded battlefield use was in May 1916 near Verdun, France. It does not spread from person to person.",
+  "affects": "Like phosgene, diphosgene damages the air sacs in the lungs. Fluid can accumulate hours after exposure, interfering with oxygen exchange.",
+  "symptoms": [
+    "Irritation of the eyes, nose, and throat",
+    "Coughing and chest tightness",
+    "Shortness of breath",
+    "Nausea",
+    "Delayed pulmonary edema in severe exposure",
+    "Breathing failure in the most severe cases"
+  ],
+  "transmission": [
+    "Inhalation of vapor released into the air",
+    "Vapor may collect in low-lying areas",
+    "Not transmitted from person to person",
+    "Secondary exposure possible only while the vapor remains",
+    "Wind carries the cloud downwind from the release point"
+  ],
+  "treatment": [
+    "Immediate removal to fresh air",
+    "Supportive care including oxygen and airway support",
+    "No specific antidote",
+    "Hospital observation for delayed lung injury",
+    "Most mild exposures recover with supportive care"
+  ],
+  "protective": [
+    "Move upwind and uphill",
+    "Avoid low-lying areas where vapor may collect",
+    "Shelter in place if leaving is not safe",
+    "Seek medical care for breathing difficulty even if delayed",
+    "Follow local authority instructions"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Inhalation of diphosgene vapor begins; irritation of eyes and airways may start within seconds"
+    },
+    {
+      "id": "immediate-effects",
+      "label": "Immediate effects",
+      "when": "1 minute to 5 minutes",
+      "zone": "protect",
+      "text": "Coughing, chest tightness, and eye irritation develop within minutes"
+    },
+    {
+      "id": "latent-period",
+      "label": "Latent period",
+      "when": "15 minutes to 2 hours",
+      "zone": "watch",
+      "text": "Symptoms may seem to improve while lung damage continues"
+    },
+    {
+      "id": "pulmonary-edema",
+      "label": "Pulmonary edema",
+      "when": "2 hours to 8 hours",
+      "zone": "watch",
+      "text": "Fluid may accumulate in the lungs hours after exposure in severe cases"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "4 hours to 1 day",
+      "zone": "watch",
+      "text": "Recovery within hours to days for mild cases; severe lung injury may require longer care or be fatal"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First battlefield use",
+      "years": "1916",
+      "place": "Chattancourt, near Verdun, France",
+      "lat": 49.221,
+      "lon": 5.201,
+      "summary": "German forces used diphosgene against French positions near Verdun in May 1916, a few months after phosgene appeared on the Western Front."
+    },
+    {
+      "name": "Documented in official U.S. medical history",
+      "years": "1916",
+      "place": "Western Front, France",
+      "lat": 49.162,
+      "lon": 5.388,
+      "summary": "A U.S. Army medical history records that German forces began using trichloromethyl chloroformate (diphosgene) in May 1916."
+    },
+    {
+      "name": "Chemical warfare after World War I",
+      "years": "1925",
+      "place": "Geneva, Switzerland",
+      "lat": 46.2044,
+      "lon": 6.1432,
+      "summary": "The 1925 Geneva Protocol prohibited the use of asphyxiating and poisonous gases in war."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Diphosgene",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Diphosgene",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Phosgene",
+      "publisher": "CDC Chemical Emergencies",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Phosgene (CG): Lung Damaging Agent",
+      "publisher": "NIOSH/CDC",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750023.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History of Chemical and Biological Warfare: An American Perspective",
+      "publisher": "U.S. Army Medical Department / Borden Institute",
+      "url": "https://medcoe.army.mil/pfw-images/borden/chembio/Ch2.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chemical Weapons Convention",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Diphosgene",
+      "publisher": "PubChem",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Diphosgene",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Vapor is released and forms a cloud that begins to move downwind",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "The cloud drifts with the wind and may settle in low areas; highest concentration near the source",
+      "zones": {
+        "isolate": 0.12,
+        "protect": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "People move upwind or uphill; the cloud continues to dilute",
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Minute 30",
+      "day": 30,
+      "caption": "Emergency responders establish isolation zones and treat the injured",
+      "zones": {
+        "isolate": 0.03,
+        "protect": 0.0825,
+        "watch": 0.15
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 2",
+      "day": 120,
+      "caption": "The vapor dissipates under normal wind conditions; the area is cleared",
+      "zones": {
+        "isolate": 0.01,
+        "protect": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Diphosgene does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Volatile choking agent. The hazard area is largest in the first minutes as the cloud moves downwind and shrinks as the vapor dilutes. Low-lying areas retain higher concentrations longer. Protective actions emphasize upwind and uphill movement. The hazard area does not expand after the release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1918",
+    "origin": [
+      {
+        "name": "First battlefield use",
+        "years": "1916",
+        "place": "Chattancourt, near Verdun, France",
+        "lat": 49.221,
+        "lon": 5.201,
+        "summary": "First recorded battlefield use of diphosgene, in May 1916."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Germany",
+        "lat": 51.16,
+        "lon": 10.45,
+        "status": "reported",
+        "summary": "Used diphosgene as a chemical weapon in World War I; postwar programs ended.",
+        "as_of": "1918",
+        "source": "Wikipedia",
+        "destroyed": "ended 1918"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Diphosgene",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Chemical Weapons Convention",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Germany",
+        "years": "1916",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "Developed and first used by German forces in World War I."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "id": "yellow-fever",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Yellow fever",
+  "class": "Mosquito-borne viral hemorrhagic disease",
+  "agent": "Yellow fever virus",
+  "color": "#eab308",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mosquito-borne viral hemorrhagic fever"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone bitten by an infected mosquito in endemic areas"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected Aedes, Haemagogus, or Sabethes mosquito"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 3 to 6 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Acute phase lasts 3 to 4 days; toxic phase can follow"
+    },
+    {
+      "k": "Case fatality",
+      "v": "20 to 50 percent in the toxic phase; overall lower because many infections are mild"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Highly effective vaccine provides lifelong protection with one dose; no specific antiviral"
+    },
+    {
+      "k": "Classification",
+      "v": "Vaccine-preventable disease subject to International Health Regulations"
+    }
+  ],
+  "overview": "Yellow fever is a mosquito-borne viral disease found in parts of Africa and South America. Many infections are mild, but a small proportion progress to a severe toxic phase with liver and kidney failure. A single dose of vaccine provides lifelong protection. Outbreaks can occur when vaccination coverage is low.",
+  "affects": "The virus multiplies and can cause liver damage (jaundice), bleeding, and kidney failure in severe cases. Early supportive care improves survival.",
+  "symptoms": [
+    "Sudden fever and headache",
+    "Muscle pain and backache",
+    "Nausea and vomiting",
+    "Jaundice in severe cases",
+    "Bleeding and kidney failure in the toxic phase"
+  ],
+  "transmission": [
+    "Bite of an infected mosquito",
+    "Not transmitted directly from person to person",
+    "Urban, sylvatic, and intermediate cycles exist",
+    "Infected travelers can introduce the virus to new areas with competent mosquitoes"
+  ],
+  "treatment": [
+    "Supportive care including fluid management",
+    "No specific antiviral",
+    "Hospital care for severe cases",
+    "Avoid aspirin and other drugs that increase bleeding risk",
+    "Patients should stay under mosquito nets to prevent further transmission"
+  ],
+  "protective": [
+    "Vaccination with a single dose for residents and travelers to endemic areas",
+    "Avoid mosquito bites",
+    "Eliminate mosquito breeding sites",
+    "Carry proof of vaccination when required under International Health Regulations",
+    "Follow public health guidance during outbreaks"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "site",
+      "text": "Bite of an infected mosquito"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "3 to 6 days",
+      "zone": "exposure",
+      "text": "Asymptomatic period"
+    },
+    {
+      "id": "acute-phase",
+      "label": "Acute phase",
+      "when": "3 to 5 days",
+      "zone": "watch",
+      "text": "Fever, headache, and muscle pain"
+    },
+    {
+      "id": "toxic-phase",
+      "label": "Toxic phase",
+      "when": "5 to 8 days",
+      "zone": "watch",
+      "text": "Jaundice, bleeding, and organ failure in a minority of cases"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "7 to 14 days",
+      "zone": "watch",
+      "text": "Recovery or death from organ failure in the toxic phase"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Philadelphia epidemic",
+      "years": "1793",
+      "place": "Philadelphia, Pennsylvania, USA",
+      "lat": 39.9526,
+      "lon": -75.1652,
+      "summary": "A major yellow fever epidemic struck Philadelphia; the federal government left the city."
+    },
+    {
+      "name": "Vaccine development",
+      "years": "1937",
+      "place": "New York, United States",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "summary": "Max Theiler develops the 17D attenuated yellow fever vaccine at the Rockefeller Institute."
+    },
+    {
+      "name": "EYE Strategy launch",
+      "years": "2017",
+      "place": "Geneva, Switzerland",
+      "lat": 46.2044,
+      "lon": 6.1432,
+      "summary": "WHO-led Eliminate Yellow Fever Epidemics (EYE) strategy is launched."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WHO Yellow fever fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/yellow-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Yellow fever Q&A",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/yellow-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Yellow fever health topic",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/yellow-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "PAHO Yellow fever",
+      "publisher": "PAHO",
+      "url": "https://www.paho.org/en/topics/yellow-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Yellow fever",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/yellow-fever/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Yellow fever vaccine position",
+      "publisher": "WHO",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/norms-and-standards/vaccines-quality/yellow-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Yellow Fever",
+      "publisher": "Encyclopedia of Greater Philadelphia",
+      "url": "https://philadelphiaencyclopedia.org/essays/yellow-fever/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Reports on the yellow fever epidemic, 1793",
+      "publisher": "Gilder Lehrman Institute",
+      "url": "https://www.gilderlehrman.org/history-resources/spotlight-primary-source/reports-yellow-fever-epidemic-1793",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Infected mosquito bites people or virus is introduced by a traveler",
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "First febrile cases appear",
+      "zones": {
+        "site": 0.12,
+        "exposure": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Cases increase in areas with low vaccination coverage",
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Vaccination campaigns and vector control reduce transmission",
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 4",
+      "day": 120,
+      "caption": "Outbreak ends as immunity rises and mosquito control succeeds",
+      "zones": {
+        "site": 0.004,
+        "exposure": 0.011,
+        "watch": 0.02
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Yellow fever does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Yellow fever does not spread directly person to person. The hazard is limited to areas with infected mosquitoes and susceptible people. Control focuses on vaccination and mosquito reduction. The risk area shrinks rapidly with high vaccination coverage."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Philadelphia epidemic",
+        "years": "1793",
+        "place": "Philadelphia, Pennsylvania, USA",
+        "lat": 39.9526,
+        "lon": -75.1652,
+        "summary": "Historic documented urban yellow fever epidemic in North America."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "WHO Yellow fever fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/yellow-fever",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "WHO Yellow fever Q&A",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/yellow-fever",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

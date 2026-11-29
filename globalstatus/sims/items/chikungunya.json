@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "id": "chikungunya",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Chikungunya",
+  "class": "Mosquito-borne viral disease causing fever and severe joint pain",
+  "agent": "Chikungunya virus (alphavirus)",
+  "color": "#9a3412",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mosquito-borne alphavirus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone bitten by an infected Aedes mosquito"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected Aedes aegypti or Aedes albopictus mosquito"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 4 to 8 days (range 2 to 12 days)"
+    },
+    {
+      "k": "Illness length",
+      "v": "Acute symptoms last a few days to a week; joint pain can persist for months"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Less than 1 percent overall; higher in infants, elderly, and people with other health problems"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific antiviral; supportive care; vaccines available in some settings for travelers"
+    },
+    {
+      "k": "Classification",
+      "v": "Emerging arboviral disease"
+    }
+  ],
+  "overview": "Chikungunya is a mosquito-borne viral disease that causes sudden fever and severe joint pain. It is transmitted by Aedes mosquitoes that also spread dengue and Zika. Most people recover, but joint pain can last a long time. Large outbreaks have occurred in Africa, Asia, and the Americas.",
+  "affects": "The virus multiplies after a mosquito bite and causes systemic inflammation, especially in joints.",
+  "symptoms": [
+    "Sudden high fever",
+    "Severe joint pain that can last weeks to months",
+    "Muscle pain",
+    "Headache",
+    "Rash",
+    "Fatigue"
+  ],
+  "transmission": [
+    "Bite of an infected Aedes mosquito",
+    "Rare mother-to-child transmission around the time of birth",
+    "Possible blood transfusion transmission",
+    "Not spread by casual person-to-person contact",
+    "Outbreaks linked to mosquito populations and travel"
+  ],
+  "treatment": [
+    "Supportive care for fever and pain",
+    "No specific antiviral",
+    "Rest and fluids",
+    "Monitoring for complications in high-risk groups"
+  ],
+  "protective": [
+    "Prevent mosquito bites with repellent and clothing",
+    "Eliminate standing water around homes",
+    "Seek medical care for fever and severe joint pain",
+    "Follow public health guidance during outbreaks"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Bite from an infected Aedes mosquito"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2 to 12 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "4 to 8 days",
+      "zone": "watch",
+      "text": "Sudden fever and severe joint pain begin"
+    },
+    {
+      "id": "acute-phase",
+      "label": "Acute phase",
+      "when": "7 to 14 days",
+      "zone": "watch",
+      "text": "Symptoms peak; some joint pain continues"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "14 to 30 days",
+      "zone": "watch",
+      "text": "Recovery from acute illness or prolonged joint pain"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First isolation",
+      "years": "1952-1953",
+      "place": "Newala District, Tanganyika (Tanzania)",
+      "lat": -10.75,
+      "lon": 39.25,
+      "summary": "Virus isolated during an outbreak of febrile joint illness."
+    },
+    {
+      "name": "La Réunion outbreak",
+      "years": "2005-2006",
+      "place": "La Réunion, France",
+      "lat": -21.1151,
+      "lon": 55.5364,
+      "summary": "A large outbreak on La Réunion was reported by WHO."
+    },
+    {
+      "name": "WHO regional assessment",
+      "years": "2006",
+      "place": "Geneva, Switzerland",
+      "lat": 46.2044,
+      "lon": 6.1432,
+      "summary": "WHO issued disease outbreak news and deployed an assessment team for Indian Ocean outbreaks."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Chikungunya",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/chikungunya",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Chikungunya Q&A",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/chikungunya",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Chikungunya",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chikungunya/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Chikungunya transmission",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chikungunya/php/transmission/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chikungunya",
+      "publisher": "PAHO",
+      "url": "https://www.paho.org/en/topics/chikungunya",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chikungunya and Dengue in the south west Indian Ocean",
+      "publisher": "WHO Disease Outbreak News",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2006_03_17-en",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chikungunya Virus Strains, Reunion Island Outbreak",
+      "publisher": "CDC EID",
+      "url": "https://wwwnc.cdc.gov/eid/article/12/10/06-0596_article",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Infected traveler or mosquito introduces the virus",
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "First fever and joint pain cases appear",
+      "zones": {
+        "care": 0.154,
+        "tracing": 0.385,
+        "watch": 0.7
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Cases increase in areas with high Aedes density",
+      "zones": {
+        "care": 0.088,
+        "tracing": 0.22,
+        "watch": 0.4
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Vector control and bite prevention reduce transmission",
+      "zones": {
+        "care": 0.044,
+        "tracing": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 4",
+      "day": 120,
+      "caption": "Outbreak declines as conditions change",
+      "zones": {
+        "care": 0.011,
+        "tracing": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Chikungunya does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Chikungunya does not spread efficiently person to person. The main hazard is mosquito-borne. Control focuses on bite prevention and reducing mosquito breeding."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "First isolation",
+        "years": "1952-1953",
+        "place": "Newala District, Tanzania",
+        "lat": -10.75,
+        "lon": 39.25,
+        "summary": "Virus first identified during a local outbreak."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Chikungunya",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/chikungunya",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "WHO Chikungunya Q&A",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/chikungunya",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

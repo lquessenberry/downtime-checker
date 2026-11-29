@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "id": "mpox",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Mpox",
+  "class": "Zoonotic viral disease that spreads person to person by close contact",
+  "agent": "Monkeypox virus (Orthopoxvirus)",
+  "color": "#c2410c",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral disease caused by monkeypox virus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone in close contact with an infected person or animal"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Close skin-to-skin contact, contact with lesions or body fluids, or contaminated materials"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 5 to 21 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "2 to 4 weeks until lesions heal"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Around 1 to 6 percent depending on clade and health status; higher in immunocompromised persons"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccines used for smallpox provide cross-protection; supportive care is main treatment"
+    },
+    {
+      "k": "Classification",
+      "v": "Emerging infectious disease with ongoing outbreaks"
+    }
+  ],
+  "overview": "Mpox is a viral disease that causes a painful rash and flu-like symptoms. It spreads mainly through close contact. Most people recover fully, but severe cases and deaths occur, especially in people with weakened immune systems. Outbreaks have occurred in endemic African countries and, since 2022, in many other countries.",
+  "affects": "The virus infects skin and mucous membranes and can cause a systemic illness with rash and swollen lymph nodes. Secondary bacterial infections of lesions can occur.",
+  "symptoms": [
+    "Fever and headache",
+    "Swollen lymph nodes",
+    "Muscle aches and fatigue",
+    "Painful rash that progresses from spots to fluid-filled lesions to scabs",
+    "Lesions on face, hands, feet, mouth, or genitals"
+  ],
+  "transmission": [
+    "Close skin-to-skin contact including sexual contact",
+    "Contact with lesions, body fluids, or respiratory secretions during prolonged face-to-face contact",
+    "Contaminated materials such as clothing or bedding",
+    "Animal-to-human transmission from infected rodents or monkeys in endemic areas",
+    "Not easily spread by casual brief contact"
+  ],
+  "treatment": [
+    "Supportive care for pain and secondary infections",
+    "Isolation until lesions have fully healed",
+    "Antivirals used in some severe cases",
+    "Vaccination of close contacts in some settings"
+  ],
+  "protective": [
+    "Avoid close contact with people who have a rash consistent with mpox",
+    "Wash hands and clean contaminated surfaces",
+    "Use condoms and reduce number of sexual partners during outbreaks",
+    "Seek medical care for unexplained rash",
+    "Follow public health isolation guidance"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Close contact with infected person or animal",
+      "untreated_remaining": "~5–21 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "5 to 21 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period",
+      "untreated_remaining": "~5–21 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "5 to 10 days",
+      "zone": "care",
+      "text": "Fever, headache, and swollen lymph nodes begin",
+      "untreated_remaining": "~7–14 days"
+    },
+    {
+      "id": "rash",
+      "label": "Rash",
+      "when": "7 to 21 days",
+      "zone": "care",
+      "text": "Painful lesions appear and progress",
+      "untreated_remaining": "~14–28 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "21 to 35 days",
+      "zone": "watch",
+      "text": "Recovery after lesions heal or death in a minority of severe cases"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "Discovery in laboratory animals",
+      "years": "1958",
+      "place": "Copenhagen, Denmark",
+      "lat": 55.676,
+      "lon": 12.568,
+      "summary": "The virus was first identified in laboratory monkeys in Copenhagen."
+    },
+    {
+      "name": "First documented human case",
+      "years": "1970",
+      "place": "Basankusu, Democratic Republic of the Congo",
+      "lat": 1.222,
+      "lon": 19.803,
+      "summary": "First documented human case of mpox."
+    },
+    {
+      "name": "2022 multi-country outbreak",
+      "years": "2022",
+      "place": "London, United Kingdom",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "summary": "A multi-country outbreak was first reported in 2022, beginning with cases identified in the United Kingdom and then many other countries."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WHO Mpox fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/mpox",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Mpox Q&A",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/mpox",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC About Monkeypox",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/monkeypox/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Europe Mpox Q&A",
+      "publisher": "WHO",
+      "url": "https://www.who.int/europe/news-room/questions-and-answers/item/mpox-q-a--what-you-need-to-know-about-mpox",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "PAHO Mpox",
+      "publisher": "PAHO",
+      "url": "https://www.paho.org/en/mpox/mpox-monkeypox-qa",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Mpox",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/monkeypox/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "First case develops symptoms and becomes infectious",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Household or sexual contacts become ill",
+      "cohorts": {
+        "care": "rash",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 17,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 17,
+          "deaths": 1
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Additional chains of transmission appear in close-contact networks",
+      "cohorts": {
+        "care": "rash",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 31,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 39,
+          "deaths": 2
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Isolation, contact tracing, and vaccination reduce new cases",
+      "cohorts": {
+        "care": "rash",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 33,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 100,
+          "deaths": 5
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 4",
+      "day": 120,
+      "caption": "Outbreak ends after no new cases in the monitoring period",
+      "cohorts": {
+        "care": "rash",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 33,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 345,
+          "deaths": 17
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.10153094704997312,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.01,
+        "intervention": {
+          "start_day": 14,
+          "daily_reduction": 0.010129,
+          "floor": 0.4
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.01 (Supportive care in non-endemic settings)."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.05,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.05 (Clade I in areas with limited medical care)."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 1.2 over a serial interval of 12 days: C = R0^(1/serial interval) = 1.0153 (R0 setting: Close-contact networks during 2022-2023 global outbreak).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "The researched largest named outbreak is 2022-2023 global outbreak (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "Spread-model source",
+        "publisher": "",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/monkeypox",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Discovery in laboratory animals",
+        "years": "1958",
+        "place": "Copenhagen, Denmark",
+        "lat": 55.676,
+        "lon": 12.568,
+        "summary": "Virus first identified in Copenhagen in 1958."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "WHO Mpox fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/mpox",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "WHO Mpox Q&A",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/mpox",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "id": "cyclosarin",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Cyclosarin (GF)",
+  "class": "G-series nerve agent, not contagious",
+  "agent": "Cyclosarin (GF), a G-series nerve agent",
+  "color": "#1d4ed8",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Nerve agent"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to vapor or liquid"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation or skin contact"
+    },
+    {
+      "k": "Onset",
+      "v": "Minutes"
+    },
+    {
+      "k": "Illness length",
+      "v": "Minutes to hours if untreated"
+    },
+    {
+      "k": "Case fatality",
+      "v": "High without treatment"
+    },
+    {
+      "k": "Antidote",
+      "v": "Atropine and oximes"
+    },
+    {
+      "k": "Classification",
+      "v": "Schedule 1 chemical under the Chemical Weapons Convention"
+    }
+  ],
+  "overview": "Cyclosarin, also called GF, is a G-series nerve agent first made in Germany during World War II as part of organophosphate research associated with Gerhard Schrader’s team. It was later studied in the United States and the United Kingdom in the early 1950s. Iraq is the only country publicly documented to have made cyclosarin in significant quantity and to have used it in battle, together with sarin, during the Iran–Iraq War (1980–1988). It does not spread from person to person.",
+  "affects": "Inhibits acetylcholinesterase, causing continuous nerve stimulation that can lead to secretions, muscle weakness, and breathing failure.",
+  "symptoms": [
+    "Pinpoint pupils",
+    "Excessive secretions",
+    "Muscle twitching",
+    "Tightness in the chest",
+    "Breathing difficulty",
+    "Respiratory failure if untreated"
+  ],
+  "transmission": [
+    "Does not spread person to person",
+    "Vapor or liquid release",
+    "Secondary exposure possible only while the agent remains"
+  ],
+  "treatment": [
+    "Atropine and oximes",
+    "Immediate decontamination",
+    "Supportive care including airway support",
+    "Rapid medical treatment improves the chance of recovery"
+  ],
+  "protective": [
+    "Leave the area and move upwind",
+    "Remove contaminated clothing and decontaminate skin",
+    "Seek emergency medical care",
+    "Follow local authority instructions"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Inhalation or skin contact"
+    },
+    {
+      "id": "early-effects",
+      "label": "Early effects",
+      "when": "1 minute to 5 minutes",
+      "zone": "protect",
+      "text": "Pinpoint pupils and secretions"
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "5 minutes to 15 minutes",
+      "zone": "watch",
+      "text": "Muscle twitching and breathing difficulty"
+    },
+    {
+      "id": "critical",
+      "label": "Critical",
+      "when": "15 minutes to 1 hour",
+      "zone": "watch",
+      "text": "Respiratory failure if untreated"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "1 hour to 4 hours",
+      "zone": "watch",
+      "text": "Recovery with antidotes or death"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "First made",
+      "years": "1940s",
+      "place": "Germany",
+      "lat": 51.1657,
+      "lon": 10.4515,
+      "summary": "First made in Germany during World War II during organophosphate research associated with Gerhard Schrader’s team."
+    },
+    {
+      "name": "Allied study",
+      "years": "1950s",
+      "place": "United Kingdom",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "summary": "Studied in the United States and the United Kingdom in the early 1950s as a potential nerve agent; it was not adopted as a standard agent."
+    },
+    {
+      "name": "Iran–Iraq War use",
+      "years": "1980-1988",
+      "place": "Iraq",
+      "lat": 33.2,
+      "lon": 43.7,
+      "summary": "Iraq is the only country publicly documented to have used cyclosarin in battle, together with sarin, during the Iran–Iraq War."
+    },
+    {
+      "name": "CWC entry into force",
+      "years": "1997",
+      "place": "The Hague, Netherlands",
+      "lat": 52.0705,
+      "lon": 4.3007,
+      "summary": "Cyclosarin is covered as a Schedule 1 G-series nerve agent under the Chemical Weapons Convention."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cyclosarin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cyclosarin",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Sarin",
+      "publisher": "CDC Chemical Emergencies",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/sarin.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW Schedule 1",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chemical Weapons Convention",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Cyclosarin",
+      "publisher": "PubChem",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Cyclosarin",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association CBW status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Vapor or liquid released",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "Plume dilutes",
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "People move away",
+      "zones": {
+        "isolate": 0.04,
+        "protect": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "Decontamination and medical care",
+      "zones": {
+        "isolate": 0.01,
+        "protect": 0.0275,
+        "watch": 0.05
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Hazard clears",
+      "zones": {
+        "isolate": 0.002,
+        "protect": 0.0055,
+        "watch": 0.01
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Cyclosarin (GF) does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Short-lived nerve-agent vapor. Scale: 1.0 at release, 0.5 at 5 min, 0.2 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1990s",
+    "origin": [
+      {
+        "name": "Germany",
+        "years": "1940s",
+        "place": "Germany",
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "summary": "First made in Germany during World War II."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "reported",
+        "summary": "Publicly documented wartime use during the 1980s; later dismantled under international inspections.",
+        "as_of": "1990s",
+        "source": "Wikipedia",
+        "destroyed": "ended 1990s"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cyclosarin",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW Schedule 1",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Chemical Weapons Convention",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Arms Control Association CBW status",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Germany",
+        "years": "1940s",
+        "place": "Germany",
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "summary": "First developed in Germany as a G-series nerve agent."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

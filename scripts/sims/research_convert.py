@@ -191,6 +191,20 @@ COLORS = {
     "glanders": "#a16207",
     "pneumonic-plague": "#ea580c",
     "eastern-equine-encephalitis": "#8b5cf6",
+    "seasonal-influenza": "#0369a1",
+    "mpox": "#c2410c",
+    "dengue": "#e11d48",
+    "west-nile": "#4d7c0f",
+    "crimean-congo": "#9f1239",
+    "yellow-fever": "#eab308",
+    "nitrogen-mustard": "#65a30d",
+    "phosgene-oxime": "#f97316",
+    "diphosgene": "#57534e",
+    "cyclosarin": "#1d4ed8",
+    "chloropicrin": "#92400e",
+    "zika": "#be185d",
+    "chikungunya": "#9a3412",
+    "rift-valley-fever": "#166534",
 }
 
 
