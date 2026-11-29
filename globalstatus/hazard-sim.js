@@ -4,7 +4,7 @@
  * illustrative case or incident, and the map draws generic, unitless response
  * zones (not to scale, not tied to any release size, weather or dose) plus the
  * item's historical outbreaks or incidents. A timeline of about 5 stages
- * (labels fit each item, e.g. Day 1 ... Month 6) animates the rings; Play / Pause / tap a stage.
+ * (labels fit each item, e.g. Day 1 ... Month 6) animates the rings; tap a stage or use the arrows.
  * Everything is general public education. No doses, no casualty
  * modeling, no production or dissemination details.
  *
@@ -18,7 +18,6 @@
   var MODES = ["disease", "chembio"];
   // Outer illustrative extent for an item's "timeline_extent". Never shown as a number.
   var EXTENT_KM = { local: 7, regional: 140 };
-  var STEP_MS = 3400; // Play: time on each timeline stage
   var GROW_MS = 1500; // ring animation between steps
   // Markers skip the depth test only when the camera is near, so far-side ones stay hidden behind the globe.
   var NEAR_NO_DEPTH = 1.2e6;
@@ -42,8 +41,6 @@
     group: { disease: "disease", chembio: "chemical" },
     origin: null,
     step: 0,
-    playing: false,
-    timer: 0,
     anim: null,
     showHistory: true,
     hudClosed: false,
@@ -148,7 +145,9 @@
       '  <p class="hz-place" id="hz-place"></p>' +
       '  <div class="hz-stages" id="hz-stages" hidden>' +
       '    <div class="hz-stage-head"><span id="hz-stages-title"></span>' +
-      '      <button type="button" class="hz-play" id="hz-play" aria-pressed="false">▶ Play</button></div>' +
+      '      <span class="hz-nav"><button type="button" class="hz-play hz-arrow" id="hz-prev" aria-label="Previous stage">‹</button>' +
+      '      <span class="hz-step-count" id="hz-step-count"></span>' +
+      '      <button type="button" class="hz-play hz-arrow" id="hz-next" aria-label="Next stage">›</button></span></div>' +
       '    <div class="hz-chips hz-steps" id="hz-chips" role="tablist"></div>' +
       '    <div class="hz-care" id="hz-care" role="group" aria-label="Care" hidden></div>' +
       '    <div class="hz-counter" id="hz-counter" aria-live="polite" hidden></div>' +
@@ -189,7 +188,8 @@
     $("hz-card-close").addEventListener("click", hideCard);
     $("hz-about").addEventListener("click", function () { var it = current(); if (it) openAbout(it); });
     $("hz-clear").addEventListener("click", function () { clearOrigin(); renderHud(); });
-    $("hz-play").addEventListener("click", function () { setPlaying(!st.playing); });
+    $("hz-prev").addEventListener("click", function () { if (st.origin && st.step > 0) setStep(st.step - 1); });
+    $("hz-next").addEventListener("click", function () { if (st.origin && st.step < timeline(current()).length - 1) setStep(st.step + 1); });
     $("hz-hist").addEventListener("change", function (e) { st.showHistory = Boolean(e.target.checked); drawHistory(); });
     $("hz-hist-view").addEventListener("click", function () {
       if (!st.showHistory) { st.showHistory = true; drawHistory(); renderHud(); }
@@ -220,7 +220,6 @@
     $("hz-chips").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-step]");
       if (!b || b.disabled) return;
-      setPlaying(false);
       setStep(Number(b.getAttribute("data-hz-step")));
     });
     $("hz-legend").addEventListener("click", function (e) {
@@ -341,9 +340,9 @@
     var steps = timeline(it);
     $("hz-stages").hidden = !steps.length;
     $("hz-stages-title").textContent = plain(it.timeline_title || "Over time");
-    $("hz-play").textContent = st.playing ? "❚❚ Pause" : (st.origin && st.step >= steps.length - 1 ? "↺ Replay" : "▶ Play");
-    $("hz-play").setAttribute("aria-pressed", st.playing ? "true" : "false");
-    $("hz-play").disabled = !st.origin;
+    $("hz-prev").disabled = !st.origin || st.step <= 0;
+    $("hz-next").disabled = !st.origin || st.step >= steps.length - 1;
+    $("hz-step-count").textContent = st.origin && steps.length ? (st.step + 1) + " / " + steps.length : "";
     $("hz-chips").innerHTML = steps.map(function (s, i) {
       var on = st.origin && i === st.step;
       var done = st.origin && i < st.step;
@@ -353,7 +352,7 @@
     var s = st.origin ? steps[st.step] : null;
     $("hz-stage-text").innerHTML = s
       ? '<p class="hz-when">' + esc(s.label) + "</p><p>" + esc(s.caption) + "</p>"
-      : '<p class="hz-muted">Place a ' + (st.mode === "disease" ? "case" : "incident") + " first. The rings start at " + esc(steps[0] ? steps[0].label : "Day 1") + ", then press Play.</p>";
+      : '<p class="hz-muted">Place a ' + (st.mode === "disease" ? "case" : "incident") + " first. The rings start at " + esc(steps[0] ? steps[0].label : "Day 1") + ", then tap each stage or use the arrows.</p>";
     var cares = it.model && it.model.care ? Object.keys(it.model.care) : [];
     $("hz-care").hidden = cares.length < 2;
     $("hz-care").innerHTML = cares.map(function (k) {
@@ -459,7 +458,6 @@
   }
   function setCare(it, key) {
     if (!it.model || !it.model.care || !it.model.care[key]) return;
-    setPlaying(false);
     st.care[it.id] = key;
     var n = timeline(it).length;
     if (st.step > n - 1) st.step = n - 1;
@@ -800,7 +798,6 @@
   }
 
   function clearOrigin() {
-    setPlaying(false);
     st.origin = null;
     st.step = 0;
     st.anim = null;
@@ -809,11 +806,10 @@
     requestRender();
   }
 
-  // A new case or incident starts at the first step (Day 1); Play runs the rest.
+  // A new case or incident starts at the first step (Day 1); the user clicks through the rest.
   function placeAt(lon, lat) {
     var it = current();
     if (!it) return false;
-    setPlaying(false);
     st.origin = { lon: lon, lat: lat };
     st.step = 0;
     st.anim = null;
@@ -837,25 +833,6 @@
     }
     renderHud();
   }
-  function setPlaying(on) {
-    var it = current();
-    var n = timeline(it).length;
-    st.playing = Boolean(on) && Boolean(st.origin) && n > 1;
-    clearInterval(st.timer);
-    st.timer = 0;
-    if (st.playing) {
-      if (st.step >= n - 1) setStep(0, { instant: true });
-      st.timer = setInterval(function () {
-        var cur = current();
-        var len = timeline(cur).length;
-        if (!st.origin || st.step >= len - 1) { setPlaying(false); return; }
-        setStep(st.step + 1);
-        if (st.step >= len - 1) setPlaying(false);
-      }, STEP_MS);
-    }
-    renderHud();
-  }
-
   // ------------------------------------------------------------------ selection + activation
   function selectItem(id) {
     var mode = modeOf(id);
@@ -867,7 +844,6 @@
     renderHud();
     return loadItem(id).then(function () {
       if (st.mode !== mode || st.sel[mode] !== id) return;
-      setPlaying(false);
       st.step = 0;
       if (st.origin) { drawZones(null); flyToStep(); }
       drawHistory();
@@ -976,10 +952,9 @@
     selectItem: selectItem,
     placeAt: placeAt,
     setStep: setStep,
-    setPlaying: setPlaying,
     state: function () {
       var cur = current();
-      return { counter: cur && st.origin ? counterLine(cur) : null, care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, playing: st.playing, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, zones: st.zoneEnts.length };
+      return { counter: cur && st.origin ? counterLine(cur) : null, care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, zones: st.zoneEnts.length };
     }
   };
 })(window);

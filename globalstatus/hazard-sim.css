@@ -135,3 +135,6 @@
   .hz-hud.has-origin .hz-detail > .hz-actions { order: 1; }
   .hz-counter-row strong { font-size: 16px; }
 }
+.hz-nav { display: inline-flex; align-items: center; gap: 6px; }
+.hz-arrow { min-width: 36px; font-size: 16px; line-height: 1; }
+.hz-step-count { min-width: 34px; text-align: center; color: var(--muted, #98a2b3); font-size: 11px; }

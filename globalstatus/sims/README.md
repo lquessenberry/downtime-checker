@@ -19,8 +19,8 @@
    - `history`: historical outbreaks or incidents with `lat`/`lon`, `years`, `place`, `summary`.
    - `sources`: CDC, WHO, OPCW, etc., each with an `https://` URL and an `accessed` date.
 3. **Timeline (the standard for every item):** `timeline` holds **about 5 stages (4–6)** from the
-   beginning to the end of that item's real course. Play steps through all of them; tapping a
-   stage jumps to it. Each stage:
+   beginning to the end of that item's real course. There is no autoplay: the user clicks the
+   stage chips (or the ‹ › arrows) and the rings, time label and count update on each click. Each stage:
    - `id` (unique, e.g. `s1`…`s5`), `label` that fits the item (`Hour 1`, `Day 3`, `Week 2`,
      `Month 6`, `Year 1`, …) and `day` (number of days from the start, used by the model; 0 = same day).
    - `zones`: `{ "<zone id>": 0–1 }` for **every** zone. That's a fraction of the item's illustrative
