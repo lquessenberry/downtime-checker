@@ -635,6 +635,10 @@ async function startGlobe() {
   if (window.GsaLiveCams) {
     try { window.GsaLiveCams.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Live Cams init failed", error); }
   }
+  // DISEASE and CHEMICAL & BIOLOGICAL WEAPONS simulators (hazard-sim.js).
+  if (window.GsaHazardSim) {
+    try { window.GsaHazardSim.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Simulators init failed", error); }
+  }
   for (const key of Object.keys(state.layers)) setLayer(key, state.layers[key]);
   state.mapReady = true;
   viewer.camera.setView({
@@ -709,13 +713,25 @@ async function startGlobe() {
       showLive(extraHit);
       return;
     }
+    // Simulator zones and historical markers (hazard-sim.js) open their own cards.
+    if (window.GsaHazardSim && window.GsaHazardSim.isOn() && window.GsaHazardSim.ownsPick(click.position)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      closeMapPopups();
+      window.GsaHazardSim.handleClick(click.position);
+      return;
+    }
     if (pickedMapPin(click.position)) return;
+    if (window.GsaHazardSim && window.GsaHazardSim.isOn() && window.GsaHazardSim.handleClick(click.position)) return;
     if (state.layers.effects && window.GsaEffectsRadius && window.GsaEffectsRadius.handleClick(click.position)) return;
     closeMapPopups();
     if (viewer.selectedEntity) viewer.selectedEntity = undefined;
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   bindEffectsHud();
   viewer.selectedEntityChanged.addEventListener((entity) => {
+    if (entity && entity._hz) {
+      if (viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
+      return;
+    }
     if (!entity || !isMapPin(entity)) {
       closeMapPopups();
       if (entity && viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
@@ -2058,7 +2074,7 @@ function syncLayerGroups() {
   for (const group of document.querySelectorAll(".rail .layer-group")) {
     const el = group.querySelector(".layer-group-count");
     if (!el) continue;
-    const n = group.querySelectorAll('[data-layer-toggle][aria-pressed="true"], [data-xl-toggle][aria-pressed="true"], [data-sdr-toggle][aria-pressed="true"], [data-cf-toggle][aria-pressed="true"], [data-lc-toggle][aria-pressed="true"]').length;
+    const n = group.querySelectorAll('[data-layer-toggle][aria-pressed="true"], [data-xl-toggle][aria-pressed="true"], [data-sdr-toggle][aria-pressed="true"], [data-cf-toggle][aria-pressed="true"], [data-lc-toggle][aria-pressed="true"], [data-sim-toggle][aria-pressed="true"]').length;
     el.textContent = n ? `${n} ON` : "";
   }
 }
@@ -2074,6 +2090,7 @@ function clearLayers() {
   if (window.GsaSdr) window.GsaSdr.clearAll();
   if (window.GsaCommunity) window.GsaCommunity.clearAll();
   if (window.GsaLiveCams) window.GsaLiveCams.clearAll();
+  if (window.GsaHazardSim) window.GsaHazardSim.clearAll();
 }
 
 const VIEW_US = [-127, 22, -65, 51];
@@ -2184,6 +2201,8 @@ function setLayer(layer, on, options) {
     }
   }
   if (layer === "effects") {
+    // One simulator at a time: the Nuke Simulator and hazard-sim.js both use globe taps.
+    if (state.layers.effects && window.GsaHazardSim) window.GsaHazardSim.clearAll();
     if (window.GsaEffectsRadius) window.GsaEffectsRadius.setActive(state.layers.effects);
   }
   if (layer === "quakes" && state.layers.quakes) scheduleQuakes();

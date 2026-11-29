@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "id": "plague-bubonic",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Bubonic plague",
+  "class": "Bacterial · spread by fleas and rodents",
+  "agent": "Yersinia pestis (a bacterium)",
+  "color": "#f59e0b",
+  "facts": [
+    {
+      "k": "How it spreads",
+      "v": "Bites from infected fleas, or handling an infected animal"
+    },
+    {
+      "k": "Person to person",
+      "v": "Bubonic: not usually. The pneumonic form can spread through coughed droplets"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 2 to 8 days (CDC)"
+    },
+    {
+      "k": "Treatment",
+      "v": "Common antibiotics work if started early"
+    },
+    {
+      "k": "Where it occurs",
+      "v": "Rural areas with wild rodents in Africa, Asia and the Americas, including the western US"
+    }
+  ],
+  "overview": "Plague is a bacterial disease that lives mostly in wild rodents and their fleas. People usually catch it from a flea bite or from handling a sick animal. Bubonic plague is the most common form. It caused history's most famous pandemics, including the Black Death, but today it is rare and treatable with common antibiotics when found early.",
+  "affects": "The bacteria enter through the skin, usually at a flea bite, and travel to the nearest lymph node, where they multiply. The node swells into a painful lump called a bubo. Without treatment, the bacteria can spread into the blood (septicemic plague) or the lungs (pneumonic plague), which are more serious.",
+  "symptoms": [
+    "Sudden fever and chills",
+    "Headache",
+    "Weakness and feeling very unwell",
+    "One or more swollen, painful lymph nodes (buboes), often in the groin, armpit or neck",
+    "If untreated: spread to the blood or lungs, with shock, bleeding under the skin, or pneumonia"
+  ],
+  "transmission": [
+    "Bites from infected fleas, most often rodent fleas",
+    "Touching blood or tissue of an infected animal, such as a rodent, rabbit or sick pet cat",
+    "Bubonic plague does not usually pass between people",
+    "Pneumonic plague (lung infection) can pass between people through coughed droplets during close contact"
+  ],
+  "treatment": [
+    "Plague is treatable with common antibiotics given by a doctor",
+    "Starting treatment quickly is critical to prevent complications or death",
+    "Close contacts of a pneumonic plague patient may be offered preventive antibiotics by public health officials",
+    "A plague vaccine is not available in the United States"
+  ],
+  "protective": [
+    "Clear brush, rock piles, junk and stray food that attract rodents around homes and campsites",
+    "Use insect repellent (such as DEET) outdoors in areas where plague occurs",
+    "Keep fleas off pets with flea control, and keep roaming pets off your bed",
+    "Wear gloves when handling sick or dead animals, and report die-offs to health officials",
+    "Seek medical care right away for sudden fever and swollen lymph nodes after possible exposure"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "contacts",
+      "label": "Case household & close contacts",
+      "meaning": "Health workers check on the patient's household and close contacts. If plague may have reached the lungs, contacts may be offered preventive antibiotics.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "flea-control",
+      "label": "Flea control & rodent checks",
+      "meaning": "Teams look for sick or dead rodents, control fleas around homes, and tell residents how to protect themselves and their pets.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Doctors and clinics are alerted. Residents are told to watch for fever and swollen lymph nodes and to get care fast.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "How one person's illness unfolds",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "flea-control",
+      "text": "A bite from an infected flea, or handling an infected animal. There are no symptoms yet."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Usually 2 to 8 days",
+      "zone": "flea-control",
+      "text": "The bacteria multiply in the nearest lymph node. The person still feels well."
+    },
+    {
+      "id": "early",
+      "label": "Early illness",
+      "when": "Sudden onset",
+      "zone": "contacts",
+      "text": "Sudden fever, chills, headache and weakness."
+    },
+    {
+      "id": "buboes",
+      "label": "Buboes",
+      "when": "Within the first days of illness",
+      "zone": "contacts",
+      "text": "One or more swollen, painful lymph nodes near where the bacteria entered, often in the groin, armpit or neck."
+    },
+    {
+      "id": "care",
+      "label": "Treatment",
+      "when": "As soon as possible",
+      "zone": "watch",
+      "text": "With prompt antibiotics, most people recover. Without treatment, plague can spread to the blood or lungs and become life-threatening. Health officials check contacts and control fleas nearby."
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "Plague of Justinian",
+      "years": "541–549",
+      "place": "Constantinople (Istanbul)",
+      "lat": 41.01,
+      "lon": 28.98,
+      "summary": "The first recorded plague pandemic. It struck the Byzantine capital and spread around the Mediterranean, returning in waves for two centuries."
+    },
+    {
+      "name": "Black Death reaches Europe",
+      "years": "1347–1351",
+      "place": "Messina, Sicily",
+      "lat": 38.19,
+      "lon": 15.55,
+      "summary": "Plague arrived in Sicily on trading ships from the Black Sea and swept across Europe, the Middle East and North Africa, killing a large share of the population."
+    },
+    {
+      "name": "Great Plague of London",
+      "years": "1665–1666",
+      "place": "London, England",
+      "lat": 51.51,
+      "lon": -0.13,
+      "summary": "The last major plague epidemic in England. The city kept weekly 'bills of mortality' and many residents fled to the countryside."
+    },
+    {
+      "name": "Third pandemic: Hong Kong",
+      "years": "1894",
+      "place": "Hong Kong",
+      "lat": 22.28,
+      "lon": 114.16,
+      "summary": "The third pandemic began in Yunnan, China, and reached Hong Kong in 1894. There, Alexandre Yersin identified the plague bacterium. Shipping then carried plague to ports worldwide."
+    },
+    {
+      "name": "San Francisco plague",
+      "years": "1900–1904",
+      "place": "San Francisco, California",
+      "lat": 37.77,
+      "lon": -122.42,
+      "summary": "Plague first reached the United States in 1900 on rat-infested steamships, and epidemics followed in port cities. It later spread from city rats to wild rodents across the western US."
+    },
+    {
+      "name": "Surat outbreak",
+      "years": "1994",
+      "place": "Surat, India",
+      "lat": 21.17,
+      "lon": 72.83,
+      "summary": "A plague outbreak, including pneumonic cases, caused many residents to flee the city and led to international travel and trade disruptions."
+    },
+    {
+      "name": "Madagascar urban outbreak",
+      "years": "2017",
+      "place": "Antananarivo, Madagascar",
+      "lat": -18.88,
+      "lon": 47.51,
+      "summary": "An unusually large outbreak in cities, mostly pneumonic plague. Madagascar reports plague cases most years."
+    },
+    {
+      "name": "Ituri endemic area",
+      "years": "Ongoing",
+      "place": "Ituri, Democratic Republic of the Congo",
+      "lat": 1.56,
+      "lon": 30.25,
+      "summary": "WHO lists the Democratic Republic of the Congo, with Madagascar, among the countries most affected by plague today. Ituri province in the northeast is the main focus there."
+    },
+    {
+      "name": "US Southwest",
+      "years": "Ongoing",
+      "place": "Northern New Mexico, northern Arizona, southern Colorado",
+      "lat": 35.69,
+      "lon": -106.6,
+      "summary": "Most US plague cases are caught in two regions: northern New Mexico, northern Arizona and southern Colorado, and California, southern Oregon and far western Nevada, according to CDC. Cases are rare, and most are bubonic."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Signs and Symptoms of Plague",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/plague/signs-symptoms/index.html",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Preventing Plague",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/plague/prevention/index.html",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Plague: Maps and Statistics",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/plague/maps-statistics/index.html",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Plague fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/plague",
+      "accessed": "2026-11-28"
+    }
+  ],
+  "last_reviewed": "2026-11-28"
+}
