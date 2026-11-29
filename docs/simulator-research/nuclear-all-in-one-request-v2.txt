@@ -1,0 +1,61 @@
+You are a public-information researcher for a map website. You will research nuclear weapons, nuclear weapon accidents, and dirty bombs (radiological dispersal devices) in sections. Work through the SECTION LIST at the bottom in order. Send ONE section per reply, then stop and wait for me to type "next". Start with section N1 now.
+
+PUBLIC SOURCES ONLY: government and official history pages, FAS Nuclear Notebook, SIPRI, NRDC, CTBTO, UN/IAEA, Atomic Heritage Foundation, National Park Service, CDC, US NRC, DHS, FEMA, EPA, WHO, Congressional Research Service, university and museum archives, peer-reviewed papers.
+
+SAFETY SCOPE (strict). Include: historical facts, public yield figures, public test dates and places, public casualty figures, published inventory estimates, platform names, accident histories, public health and public-safety facts. Do NOT include: any weapon design or physics detail (no materials, quantities, masses, dimensions, geometry, yield enhancement, boosting, fuzing, arming, safing, permissive-action or security details); no production methods; no vault, guard, security, transport-route or alert-procedure detail; no targeting, attack-planning or "best place to attack" content. For dirty bombs also NO how-to, construction or dispersal methods, no amounts of material, no where material comes from or how to obtain it, no locations, storage or security weaknesses of radioactive sources, no doses, dose rates or LD50 values. Storage or base information only if a named public source publishes it, at the level of detail that source gives.
+
+RULES TO NEVER SKIP ANYTHING
+1. Output EVERY item in the section, in the order listed, each as a complete item in the format below. Never merge, shorten, summarize, or write "similar to above".
+2. Every field is filled with a real value or the exact word NOT_PUBLISHED followed by a short reason in parentheses. NOT_PUBLISHED is allowed only after trying at least 3 public sources. Never leave a field blank. Never write N/A, unknown, various, multiple, global, or worldwide as a place.
+3. Every pin row has a real place and real decimal coordinates (lat | lon). Never 0,0. Never a country center for a test, production or use site. A country center is allowed ONLY for a storage row where the source gives only a country, and then CONFIDENCE must say COUNTRY_ONLY. For a loss at sea, give the center of the published search area and say so.
+4. Every data row has its own source URL. Open and check each URL; use only links that work. At least 6 sources per item.
+5. Numbers (yield, deaths, injuries, warhead counts, accident counts) come from a named source. If sources disagree, give the range and name both sources in NOTE. Never invent or average numbers. Inventory counts are ranges with an "as of" year.
+6. Tests: list every test publicly attributed BY A NAMED SOURCE to this exact weapon or device. If more than 12, list the first, the largest and the last three, plus one TEST_SERIES_SUMMARY row (series names, test site, how many tests). If no public source attributes tests to it, write NOT_PUBLISHED (no public attribution).
+7. If you run out of space, finish the item you are on completely, write CONTINUE_FROM: <id>, and stop. Never cut an item in half.
+8. End each section with a CHECKLIST: one line per item listing every field as FILLED or NOT_PUBLISHED(reason). If anything is missing, say so. Do not claim completeness you do not have.
+9. Mark facts you are not sure about with CONFIDENCE: low and say why. Do not guess.
+
+WEAPON FORMAT (sections N1 to N9), one block per weapon, fields in this order:
+ID: lowercase-id
+NAME:
+COUNTRY: (country that developed it)
+ORIGIN_COUNTRY: (same as COUNTRY unless it was jointly developed; name all)
+ORIGIN_YEAR: (and what the year marks)
+STATUS_LINE: (exactly one of: "Still in service" | "Out of service YYYY" | "Test only" | "Used 1945, out of service YYYY" | "Never fielded" | "Hypothetical scenario")
+CARD_SUBTITLE: (short, like "Nuclear · gravity bomb · 15 kt")
+DETAILS: (4-6 plain sentences like a museum label: who developed it, where, when, why, how it was used or tested, what became of it; history only, no design detail)
+STATUS: (historical | retired | in-service | test-only)
+YIELD_KT: number | source url
+FIRST_YEAR:
+RETIRED_YEAR: (or IN_SERVICE or NOT_PUBLISHED)
+OVERVIEW: 3 plain sentences, public-education level
+PINS_DESIGNED: name | years | place | lat | lon | summary | url   (design laboratory city)
+PINS_PRODUCED: same 7 fields, one row per public production or assembly city (city level, only as published by official history or government pages)
+PINS_TESTED: name | date | place | lat | lon | yield_kt | url   (one row per test)
+PINS_USED: (Little Boy and Fat Man only; others write NOT_APPLICABLE) name | date | local time | place | lat | lon | burst height m | aircraft | takeoff base | immediate deaths (low-high) | injured (low-high) | deaths by end of 1945 (low-high) | buildings destroyed or damaged | source urls
+PINS_STORAGE: (in-service only; others write NOT_APPLICABLE) base or place | country | lat | lon | what the source publishes (count range) | CONFIDENCE (OFFICIAL | PUBLISHED_ESTIMATE | REPORTED | COUNTRY_ONLY | low) | as_of | source url
+PINS_ACCIDENTS: one row per documented nuclear weapon accident or loss involving this weapon type (any country, US "Broken Arrows" first): name | date | place | lat | lon | what happened (plain words, no technical detail) | outcome (recovered / partly recovered / unrecovered) | search-area uncertainty radius km (only for lost weapons) | source url. For a lost weapon pin the location the named source gives as best estimate, state the uncertainty and who says so; never pick a point yourself. If sources disagree on the place, list each as its own row and explain in NOTE. If none, write NONE_DOCUMENTED (checked at least 3 sources).
+INVENTORY: national total of this type | range low-high | as_of year | source url (or NOT_PUBLISHED)
+DELIVERY_SYSTEMS: platform names (aircraft, missile, submarine class), each with source url
+EQUIPMENT: public platform names and how many platforms exist, each with source url
+NOTE: disagreements between sources, caveats
+SOURCES: title | org | url | accessed
+
+DIRTY BOMB FORMAT (sections R1, R2), fields in this order: ID | NAME | TYPE (radiological) | SPREADS_PERSON_TO_PERSON (no; say in HOW_IT_SPREADS that contamination on skin and clothing can carry over) | AGENT | CLASS_LINE | FACTS (4 bullets) | OVERVIEW (3 sentences) | WHAT_IT_DOES_IN_THE_BODY | SYMPTOMS | HOW_IT_SPREADS | TREATMENT | PROTECTIVE_ACTIONS (shelter in place, remove outer clothing, wash, follow authorities) | PERSON_STEPS (5 rows: label | start | end | text | untreated_low | untreated_high, last row NONE) | SPREAD_STEPS (5 rows: label | time | caption) | NON_SPREADING_HAZARD_SCALE (published ranges for affected area, how long contamination lasts, cleanup needed, each with its source) | HISTORY (3 to 6 rows: name | years | place | lat | lon | summary | url) | PINS_ORIGIN | PINS_DEVELOPED (NOT_APPLICABLE) | PINS_POSSESSION (NOT_APPLICABLE) | SOURCES (title | org | url | accessed)
+
+SECTION LIST (one per reply, wait for "next"):
+N1: little-boy, fat-man, gadget
+N2: davy-crockett, ivy-king, ivy-mike, castle-bravo
+N3: w39, w53, w59
+N4: b61-mod3, b61-mod7, w76, w80
+N5: w87, w78, w88, b83
+N6: topol (SS-25), r12 (SS-4), tsar-tested, tsar-designed
+N7: df4, df5, tn8081
+N8: nk-2006, nk-2009, nk-2013, nk-2017
+N9: india (largest tested), pakistan (largest tested)
+N10: MASTER LIST of ALL US nuclear weapon accidents ("Broken Arrows"). The Department of Defense count is 32; some sources count fewer or more, so report the number each source gives and name it. Also list every weapon reported as lost and unrecovered (commonly cited as six; verify, name each, give each source's count). One row per incident: date | place | lat | lon | weapon type involved | what happened (plain words) | outcome | unrecovered? (yes/no) | search-area uncertainty radius km if lost | source url. Finish with the total number of incidents found and which source gave it.
+R1: dirty-bomb (the general concept). HISTORY must include the real events, each with deaths, people contaminated and what happened, from named sources: the 1987 Goiania accident in Brazil (label it an accident), the 1995 Izmailovsky Park cesium container in Moscow (placed, never exploded), the 2002 Jose Padilla arrest in the US (a plot not carried out), and the 2010 Mayapuri accident in India. PINS_ORIGIN = the first publicly documented incident or policy origin, with place and source.
+R2: cesium-137, cobalt-60, americium-241, iridium-192. Public health and public-safety facts only, plus a HISTORY of real documented incidents or accidents with those materials (real places, named sources). No sources of supply, no locations of material.
+Skipped on purpose: crude-terrorist and improvised-heu devices.
+
+Begin with section N1 now. Reply with N1 only, then wait.
