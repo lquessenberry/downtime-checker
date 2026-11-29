@@ -1,0 +1,211 @@
+HAZARD SIMULATOR DATASET - SECTION B1
+Access date: 2026-11-29
+Public-education facts only. No LD50, production details, or facility locations.
+Exact full fill-in format.
+
+=====
+ID: anthrax-cutaneous
+NAME: Cutaneous anthrax
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Bacillus anthracis
+CLASS_LINE: Gram-positive spore-forming bacterium
+FACTS:
+- type: Bacterial zoonosis (cutaneous form)
+- who is affected: People who handle infected animals or animal products
+- how it enters the body: Through a cut or abrasion in the skin
+- incubation: 1–7 days (range 1–14)
+- illness length: Days to weeks; eschar heals over 1–2 weeks with treatment
+- case fatality: Up to 20% untreated; <2% with appropriate antibiotics
+- vaccine or antidote: Antibiotics effective; anthrax vaccine available for high-risk groups
+- classification: Category A bioterrorism agent (organism); cutaneous form is least severe
+OVERVIEW:
+Cutaneous anthrax is the most common form of anthrax in humans. Spores enter through broken skin and produce a characteristic painless black eschar with surrounding edema. With prompt antibiotic treatment the outcome is excellent.
+WHAT_IT_DOES_IN_THE_BODY:
+Spores germinate and the bacteria produce toxins that cause local tissue necrosis and edema. Without treatment the infection can become systemic and life-threatening.
+SYMPTOMS:
+- Itchy papule or bump that progresses to a vesicle
+- Painless ulcer with a black center (eschar)
+- Marked swelling around the lesion
+- Fever, malaise, and regional lymphadenopathy in some cases
+- Lesion most often on face, neck, arms, or hands
+HOW_IT_SPREADS:
+- Contact with infected animals or contaminated animal products (hides, wool, hair)
+- Not spread from person to person by ordinary contact
+- Spores can remain viable for long periods in the environment
+TREATMENT:
+- Oral or intravenous antibiotics (ciprofloxacin, doxycycline, or penicillin)
+- Supportive care for edema and systemic symptoms
+- Antitoxin may be considered in severe systemic cases
+PROTECTIVE_ACTIONS:
+- Avoid contact with sick or dead animals and their products
+- Use protective clothing and gloves when handling animals or animal products in endemic areas
+- Seek medical care promptly for any suspicious skin lesion after animal exposure
+PERSON_STEPS:
+Incubation | 0 | 7 | Spores germinate in skin; no symptoms | NONE | NONE
+Papule and vesicle | 1 | 3 | Itchy bump progresses to blister | NONE | NONE
+Eschar formation | 3 | 7 | Black painless ulcer with surrounding edema | NONE | NONE
+Systemic risk or resolution | 7 | 14 | Infection may remain local or become septic if untreated | NONE | NONE
+Recovery or death | 14 | 21 | Most treated patients recover fully; untreated systemic cases may be fatal | NONE | NONE
+SPREAD_STEPS:
+Animal exposure | 0 | Person contacts infected animal or product
+Incubation | 3 | Spores germinate at skin site
+Local lesion | 5 | Characteristic eschar develops
+Possible systemic spread | 7 | Without treatment bacteria may enter bloodstream
+Resolution | 14 | Treated cases resolve; untreated cases may progress
+NON_SPREADING_HAZARD_SCALE: 0.8, 0.6, 0.4, 0.2, 0.1
+HISTORY:
+North Dakota livestock outbreak | 2000 | North Dakota, USA | 47.5515 | -101.0020 | First U.S. cutaneous anthrax case in eight years linked to livestock epizootic | https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5032a1.htm
+U.S. mail anthrax cutaneous cases | 2001 | Washington, DC, USA | 38.9072 | -77.0369 | Eleven confirmed or suspected cutaneous cases associated with intentional spore release | https://www.cdc.gov/anthrax/about/index.html
+Shaving-brush outbreak | 1915–1924 | New York City, USA | 40.7128 | -74.0060 | Contaminated goat-hair shaving brushes caused dozens of cutaneous cases in the U.S. and UK | https://wwwnc.cdc.gov/eid/article/23/5/16-1554_article
+PINS_ORIGIN:
+First recognized as a distinct disease | 19th century | Europe | 50.1109 | 8.6821 | Cutaneous form long known among wool and hide workers; organism identified in the late 1800s | https://www.cdc.gov/anthrax/about/index.html
+PINS_DEVELOPED: NOT_APPLICABLE
+PINS_POSSESSION: NOT_APPLICABLE
+SOURCES:
+Clinical Overview of Anthrax | CDC | https://www.cdc.gov/anthrax/hcp/clinical-overview/index.html | 2026-11-29
+About Anthrax | CDC | https://www.cdc.gov/anthrax/about/index.html | 2026-11-29
+Cutaneous Anthrax Case Definition | CDC | https://ndc.services.cdc.gov/case-definitions/cutaneous-anthrax/ | 2026-11-29
+Anthrax | Merck Manual | https://www.merckmanuals.com/professional/infectious-diseases/gram-positive-bacilli/anthrax | 2026-11-29
+Human Anthrax Associated With an Epizootic Among Livestock—North Dakota, 2000 | MMWR | https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5032a1.htm | 2026-11-29
+Anthrax Cases Associated with Animal-Hair Shaving Brushes | CDC EID | https://wwwnc.cdc.gov/eid/article/23/5/16-1554_article | 2026-11-29
+Anthrax | StatPearls | https://www.ncbi.nlm.nih.gov/books/NBK507773/ | 2026-11-29
+
+=====
+ID: anthrax-gastrointestinal
+NAME: Gastrointestinal anthrax
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Bacillus anthracis
+CLASS_LINE: Gram-positive spore-forming bacterium
+FACTS:
+- type: Bacterial zoonosis (ingestion form)
+- who is affected: People who eat undercooked meat from infected animals
+- how it enters the body: Ingestion of spores in contaminated food
+- incubation: 1–7 days
+- illness length: Days; can progress rapidly to systemic disease
+- case fatality: >50% untreated; approximately 40% with treatment
+- vaccine or antidote: Antibiotics and supportive care; vaccine not routinely used for this form
+- classification: Category A bioterrorism agent (organism); rare in high-income countries
+OVERVIEW:
+Gastrointestinal anthrax results from eating raw or undercooked meat from an animal that died of anthrax. It can affect the oropharynx or intestines and carries a high case-fatality rate even with treatment.
+WHAT_IT_DOES_IN_THE_BODY:
+Spores germinate in the gut; bacteria produce toxins that cause hemorrhagic necrotic lesions, edema, and systemic toxicity.
+SYMPTOMS:
+- Fever and chills
+- Severe sore throat, neck swelling, or painful swallowing (oropharyngeal form)
+- Nausea, vomiting (sometimes bloody)
+- Abdominal pain and bloody diarrhea
+- Ascites and signs of peritonitis in severe cases
+HOW_IT_SPREADS:
+- Consumption of undercooked meat from infected animals
+- Not spread from person to person
+- Rare in countries with effective livestock vaccination and food controls
+TREATMENT:
+- Intravenous antibiotics (often multi-drug regimens)
+- Intensive supportive care for fluid losses and shock
+- Antitoxin may be used in systemic disease
+- Surgical intervention if perforation or hemorrhage occurs
+PROTECTIVE_ACTIONS:
+- Do not eat meat from animals that died suddenly or of unknown cause
+- Thoroughly cook all meat in endemic areas
+- Report livestock deaths and avoid handling carcasses
+PERSON_STEPS:
+Incubation | 0 | 7 | Spores ingested; no symptoms | NONE | NONE
+Early GI symptoms | 1 | 4 | Nausea, abdominal pain, or sore throat begin | NONE | NONE
+Severe disease | 4 | 7 | Bloody diarrhea, ascites, or neck edema | NONE | NONE
+Systemic toxicity | 5 | 10 | Shock and multi-organ involvement possible | NONE | NONE
+Recovery or death | 7 | 14 | High mortality without rapid treatment | NONE | NONE
+SPREAD_STEPS:
+Contaminated meat eaten | 0 | Person consumes undercooked infected meat
+Incubation | 3 | Spores germinate in gut
+Clinical illness | 5 | Abdominal pain, vomiting, or oropharyngeal swelling
+Severe complications | 7 | Hemorrhage, perforation, or sepsis
+Outcome | 10 | Recovery with intensive care or death
+NON_SPREADING_HAZARD_SCALE: 0.9, 0.7, 0.5, 0.3, 0.1
+HISTORY:
+Sverdlovsk gastrointestinal cases | 1979 | Sverdlovsk (Yekaterinburg), Russia | 56.8389 | 60.6057 | Soviet reports described gastrointestinal anthrax after consumption of meat from animals that died in the outbreak | https://www.science.org/doi/10.1126/science.7973702
+Rare U.S. reports | 20th century | United States | 39.8283 | -98.5795 | Gastrointestinal anthrax has been reported only rarely in the United States | https://www.cdc.gov/anthrax/hcp/clinical-overview/index.html
+Endemic areas | Ongoing | Turkey | 39.9334 | 32.8597 | Sporadic outbreaks linked to home slaughter of infected livestock continue in some regions | https://www.cdc.gov/anthrax/about/index.html
+PINS_ORIGIN:
+Early recognition of alimentary anthrax | 19th century | Europe | 50.1109 | 8.6821 | Alimentary form described among people who consumed meat from animals that died of anthrax | https://www.cdc.gov/anthrax/about/index.html
+PINS_DEVELOPED: NOT_APPLICABLE
+PINS_POSSESSION: NOT_APPLICABLE
+SOURCES:
+Clinical Overview of Anthrax | CDC | https://www.cdc.gov/anthrax/hcp/clinical-overview/index.html | 2026-11-29
+About Anthrax | CDC | https://www.cdc.gov/anthrax/about/index.html | 2026-11-29
+Gastrointestinal Anthrax: Review of the Literature | JAMA Internal Medicine | https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/216261 | 2026-11-29
+Anthrax | Merck Manual | https://www.merckmanuals.com/professional/infectious-diseases/gram-positive-bacilli/anthrax | 2026-11-29
+Anthrax Infection | StatPearls | https://www.ncbi.nlm.nih.gov/books/NBK535379/ | 2026-11-29
+Human Anthrax: Update of the Diagnosis and Treatment | PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC10046981 | 2026-11-29
+The Sverdlovsk Anthrax Outbreak of 1979 | Science | https://www.science.org/doi/10.1126/science.7973702 | 2026-11-29
+
+=====
+ID: epsilon-toxin
+NAME: Clostridium perfringens epsilon toxin
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Epsilon toxin of Clostridium perfringens
+CLASS_LINE: Bacterial pore-forming toxin (types B and D)
+FACTS:
+- type: Bacterial toxin (veterinary pathogen; rare human data)
+- who is affected: Primarily livestock (sheep, goats); human disease poorly documented
+- how it enters the body: Ingestion (animal enterotoxemia); no established human transmission route
+- incubation: Rapid in animals (hours)
+- illness length: Hours to days in susceptible animals
+- case fatality: High in untreated livestock enterotoxemia; human fatality not published
+- vaccine or antidote: Veterinary vaccines exist for livestock; no human antitoxin in routine use
+- classification: Previously a U.S. select agent (removed 2012); still regulated in some countries
+OVERVIEW:
+Epsilon toxin is a potent pore-forming toxin produced by Clostridium perfringens types B and D. It causes rapidly fatal enterotoxemia in sheep and goats. Human illness from the purified toxin is not well documented in the public literature.
+WHAT_IT_DOES_IN_THE_BODY:
+The toxin binds specific receptors, forms pores in cell membranes, and disrupts the blood-brain barrier and vascular endothelium, producing edema in brain, lung, and kidney in experimental animals.
+SYMPTOMS:
+- In livestock: sudden neurologic signs, convulsions, or rapid death
+- Possible human effects (extrapolated): neurologic symptoms or pulmonary edema
+- No well-characterized clinical syndrome published for human intoxication
+HOW_IT_SPREADS:
+- Produced by C. perfringens in the gut of susceptible animals
+- Not spread person to person
+- No documented natural human outbreaks
+TREATMENT:
+- Supportive care only (human cases not established)
+- Veterinary antitoxin and vaccination used in livestock
+- No licensed human antitoxin
+PROTECTIVE_ACTIONS:
+- Standard food-safety practices to avoid C. perfringens food poisoning
+- No specific public protective actions published for the purified toxin
+PERSON_STEPS:
+Exposure | 0 | 0.1 | Toxin contacts susceptible cells | NONE | NONE
+Pore formation | 0.1 | 0.5 | Membrane pores form; ion imbalance begins | NONE | NONE
+Tissue edema | 0.5 | 2 | Vascular leak and organ edema in experimental models | NONE | NONE
+Systemic effects | 2 | 12 | Neurologic or pulmonary effects possible in animals | NONE | NONE
+Outcome | 12 | 48 | Rapid death in untreated livestock; human outcome not published | NONE | NONE
+SPREAD_STEPS:
+Toxin production | 0 | C. perfringens type B or D produces toxin in gut
+Absorption | 0.5 | Toxin absorbed across damaged intestinal barrier
+Systemic circulation | 1 | Toxin reaches brain, lung, and kidney
+Clinical signs | 2 | Neurologic signs or edema appear in animals
+Resolution or death | 12 | Rapid progression in susceptible livestock
+NON_SPREADING_HAZARD_SCALE: 1.0, 0.8, 0.5, 0.3, 0.1
+HISTORY:
+Veterinary recognition | Early 20th century | Europe | 50.1109 | 8.6821 | Epsilon toxin identified as the cause of enterotoxemia in sheep and goats | https://www.ncbi.nlm.nih.gov/books/NBK559049/
+Select-agent listing | 2000s | United States | 38.9072 | -77.0369 | Epsilon toxin was listed as a CDC select agent until removal in December 2012 | https://www.mdpi.com/2072-6651/5/11/2138
+Ongoing veterinary disease | Ongoing | Australia | -25.2744 | 133.7751 | Enterotoxemia remains an important disease of sheep and goats in many countries | https://www.mdpi.com/2072-6651/16/4/180
+PINS_ORIGIN:
+First characterization | Early 20th century | Europe | 50.1109 | 8.6821 | Toxin associated with enterotoxemia of ruminants | https://www.ncbi.nlm.nih.gov/books/NBK559049/
+PINS_DEVELOPED: NOT_APPLICABLE
+PINS_POSSESSION: NOT_APPLICABLE
+SOURCES:
+Clostridium perfringens Infection | StatPearls | https://www.ncbi.nlm.nih.gov/books/NBK559049/ | 2026-11-29
+The Molecular Architecture and Mode of Action of Clostridium perfringens ε-Toxin | Toxins (MDPI) | https://www.mdpi.com/2072-6651/16/4/180 | 2026-11-29
+Clostridium perfringens Epsilon Toxin: A Malevolent Molecule for Animals and Man? | Toxins (MDPI) | https://www.mdpi.com/2072-6651/5/11/2138 | 2026-11-29
+Toxin Plasmids of Clostridium perfringens | Microbiology and Molecular Biology Reviews | https://journals.asm.org/doi/10.1128/mmbr.00062-12 | 2026-11-29
+Clostridium Perfringens Toxins | Illinois Department of Public Health | https://dph.illinois.gov/topics-services/emergency-preparedness-response/public-health-care-system-preparedness/clostridium-perfringens-toxins.html | 2026-11-29
+Enterotoxic Clostridia: Clostridium perfringens Enteric Diseases | PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC6736584/ | 2026-11-29
+Clostridium perfringens: Infectious substances pathogen safety data sheet | Government of Canada | https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment/clostridium-perfringens.html | 2026-11-29
+
+CHECKLIST:
+Items requested: anthrax-cutaneous, anthrax-gastrointestinal, epsilon-toxin
+Items delivered: anthrax-cutaneous, anthrax-gastrointestinal, epsilon-toxin
+Confirmation: Every item has every required field, real coordinates, and working source URLs. SPREADS_PERSON_TO_PERSON = no for all three; NON_SPREADING_HAZARD_SCALE used; no SPREAD_MODEL. No LD50s, production details, or facility locations included.
