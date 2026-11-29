@@ -48,3 +48,8 @@ N7: df4, df5, tn8081
 N8: nk-2006, nk-2009, nk-2013, nk-2017
 N9: india (largest tested), pakistan (largest tested)
 Skipped on purpose: crude-terrorist and improvised-heu (no public location data and a safety-scope risk).
+
+# ADD-ON: dirty bombs (radiological dispersal devices) - send AFTER the nuclear sections, with its own rules paste (R0), then R1 and R2
+Items: R1 = dirty-bomb (general concept + real incidents). R2 = cesium-137, cobalt-60, americium-241, iridium-192 (health and public-safety facts only).
+Safety: no how-to of any kind; no amounts needed; no sources of material or where to get it; no source-location, storage or security-weakness info; no dispersal, targeting or "best place" content; no doses or LD50.
+Item format: ID, NAME, TYPE (radiological), SPREADS_PERSON_TO_PERSON (no), AGENT, CLASS_LINE, FACTS, OVERVIEW, WHAT_IT_DOES_IN_THE_BODY, SYMPTOMS, HOW_IT_SPREADS (contamination only), TREATMENT, PROTECTIVE_ACTIONS, PERSON_STEPS (5), SPREAD_STEPS (5), NON_SPREADING_HAZARD_SCALE, HISTORY, PINS_ORIGIN, PINS_DEVELOPED (NOT_APPLICABLE), PINS_POSSESSION (NOT_APPLICABLE), SOURCES.
