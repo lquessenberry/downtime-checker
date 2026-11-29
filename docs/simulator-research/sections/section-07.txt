@@ -1,0 +1,426 @@
+HAZARD SIMULATOR DATA — SECTION 4 (WEAPONS)
+Numbered sections. Full fill-in format. Public sources only.
+Access date for sources: 2026-11-29
+Items in this file: anthrax (inhalational), ricin, botulinum toxin, tularemia
+
+===== SECTION 1 =====
+
+ID: anthrax-inhalational
+NAME: Anthrax (inhalational)
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Bacillus anthracis (spores)
+CLASS_LINE: Category A bioterrorism agent
+
+FACTS:
+- type: Bacterial spore-forming infection
+- who is affected: Anyone who inhales anthrax spores
+- how it enters the body: Inhalation of spores
+- incubation: Usually within a week; can be up to 2 months
+- illness length: Days to weeks if untreated
+- case fatality: Without treatment almost always fatal; with aggressive treatment about 55 percent of patients survive (CDC)
+- vaccine or antidote: Vaccine available for certain high-risk groups; antibiotics for treatment and post-exposure prophylaxis
+- classification: Category A bioterrorism agent (CDC)
+
+OVERVIEW: Inhalational anthrax is the most serious form of anthrax. It begins in the lymph nodes in the chest after a person inhales spores. It does not spread from person to person. Public guidance focuses on antibiotics, supportive care, and post-exposure prophylaxis.
+
+WHAT_IT_DOES_IN_THE_BODY: Spores germinate and the bacteria produce toxins that cause severe inflammation, fluid in the chest, and systemic illness that can lead to shock.
+
+SYMPTOMS:
+- Fever and chills
+- Chest discomfort
+- Shortness of breath
+- Cough
+- Nausea, vomiting, or stomach pain
+- Headache and body aches
+- Extreme tiredness
+- Confusion or dizziness in advanced illness
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Spores can remain in the environment and be disturbed into the air
+- Exposure is by inhalation of contaminated air or dust
+- Not contagious
+
+TREATMENT:
+- Antibiotics started as early as possible
+- Supportive care including oxygen and intensive care if needed
+- Antitoxin products may be used in severe cases under medical direction
+- Post-exposure antibiotics and vaccine for people known to have been exposed
+
+PROTECTIVE_ACTIONS:
+- Leave the area of a known release and move to fresh air
+- Cover nose and mouth with cloth if dust is present
+- Remove clothing and wash skin if contamination is suspected
+- Seek medical care promptly if symptoms appear after a known exposure
+- Follow local public health instructions for antibiotics or vaccination
+
+PERSON_STEPS:
+Note: Times are typical start and end times since exposure (days). Each step start is not earlier than the previous step start.
+1. Exposure | 0 d | 0 d | Inhalation of spores | 7 d | 60 d
+2. Incubation | 1 d | 7 d | Spores germinate; no symptoms or mild flu-like symptoms | 7 d | 60 d
+3. Early illness | 2 d | 7 d | Fever, chest discomfort, cough | 5 d | 14 d
+4. Progressive | 5 d | 14 d | Severe breathing difficulty and systemic illness | 3 d | 10 d
+5. Outcome | 7 d | 21 d | Recovery with aggressive treatment or death if untreated | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Spores become airborne in a localized area
+2. Plume or dust | 1 h | Contaminated air or dust moves with wind; spores settle
+3. Shelter | 2 h | People move upwind and indoors; avoid disturbing dust
+4. Response | 1 d | Public health issues guidance on antibiotics and monitoring
+5. Resolution | 60 d | Environmental cleaning; residual spore risk decreases with decontamination
+
+NON_SPREADING_HAZARD_SCALE: Anthrax spores do not evaporate; they settle and can remain infectious in dust for long periods if disturbed. The hazard is primarily airborne during and shortly after a release, then becomes a surface-contamination concern. Protective actions are to move upwind and avoid resuspending dust. Published emergency guidance emphasizes rapid medical evaluation and antibiotics rather than fixed isolation distances for biological aerosols; local authorities set cordons based on the specific incident.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Sverdlovsk 1979 | 1979 | Sverdlovsk (Yekaterinburg), Soviet Union | 56.85 | 60.60 | Accidental release of anthrax spores from a facility; dozens of inhalational anthrax cases documented | https://www.cdc.gov/anthrax/about/
+United States 2001 | 2001 | Multiple U.S. locations | 38.9 | -77.0 | Letters containing anthrax spores sent through the mail; 22 cases (11 inhalational) identified | https://www.cdc.gov/anthrax/about/
+
+PINS_ORIGIN:
+Natural disease recognized historically | historical | Worldwide | 0.0 | 0.0 | Anthrax is a naturally occurring disease of animals that can affect humans | https://www.cdc.gov/anthrax/about/
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION:
+Not a declared chemical weapon | biological agent regulated under public health and select-agent rules | 2023 | Bacillus anthracis is a Tier 1 select agent under U.S. regulations; not a Chemical Weapons Convention Schedule 1 chemical | https://www.cdc.gov/anthrax/about/
+
+SOURCES:
+About Anthrax | CDC | https://www.cdc.gov/anthrax/about/ | 2026-11-29
+Clinical Overview of Anthrax | CDC | https://www.cdc.gov/anthrax/hcp/clinical-overview/index.html | 2026-11-29
+CDC Guidelines for the Prevention and Treatment of Anthrax, 2023 | CDC MMWR | https://www.cdc.gov/mmwr/volumes/72/rr/rr7206a1.htm | 2026-11-29
+Investigation of Bioterrorism-Related Anthrax, United States, 2001 | Emerging Infectious Diseases | https://wwwnc.cdc.gov/eid/article/8/10/02-0353_article | 2026-11-29
+The Sverdlovsk Anthrax Outbreak of 1979 | Science | https://www.science.org/doi/10.1126/science.7973702 | 2026-11-29
+
+===== SECTION 2 =====
+
+ID: ricin
+NAME: Ricin
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Ricin (toxin from castor beans)
+CLASS_LINE: Category B bioterrorism agent / toxin
+
+FACTS:
+- type: Protein toxin from the castor bean plant
+- who is affected: Anyone who inhales, swallows, or is injected with ricin
+- how it enters the body: Inhalation, ingestion, or injection
+- incubation: Symptoms can begin within hours (inhalation 4 to 24 hours; ingestion less than 10 hours)
+- illness length: Hours to a few days
+- case fatality: Can be fatal within 36 to 72 hours depending on route and amount; no single published overall rate
+- vaccine or antidote: No specific antidote; supportive care only
+- classification: Category B bioterrorism agent; Schedule 1 chemical warfare agent under the Chemical Weapons Convention
+
+OVERVIEW: Ricin is a toxin found naturally in castor beans. It does not spread from person to person. Public guidance focuses on removing the person from the source and providing supportive medical care because there is no antidote.
+
+WHAT_IT_DOES_IN_THE_BODY: Ricin stops cells from making proteins, leading to cell death and organ failure.
+
+SYMPTOMS:
+- Inhalation: difficulty breathing, fever, cough, chest tightness, nausea
+- Ingestion: vomiting, diarrhea, severe dehydration, low blood pressure
+- Severe cases: fluid in the lungs, multi-organ failure
+- Skin contact usually causes only local irritation
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Can be inhaled as a powder or mist
+- Can contaminate food or water
+- Not contagious
+
+TREATMENT:
+- Remove from the source of exposure
+- Supportive care (oxygen, fluids, blood pressure support)
+- No specific antidote
+- Decontamination of skin if powder is present
+
+PROTECTIVE_ACTIONS:
+- Leave the area of a known release
+- Remove clothing and wash skin if powder is present
+- Do not eat or drink anything that may be contaminated
+- Seek medical care if symptoms appear after a known exposure
+
+PERSON_STEPS:
+Note: Times are typical start and end times since exposure (hours). Each step start is not earlier than the previous step start.
+1. Exposure | 0 h | 0 h | Inhalation, ingestion, or injection | 8 h | 24 h
+2. Early symptoms | 4 h | 12 h | Breathing difficulty or vomiting begins | 8 h | 24 h
+3. Progressive | 8 h | 24 h | Worsening respiratory or gastrointestinal effects | 6 h | 18 h
+4. Severe | 12 h | 36 h | Fluid in lungs or multi-organ effects possible | 4 h | 12 h
+5. Outcome | 24 h | 72 h | Recovery with supportive care or death in severe cases | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Powder or liquid is released or placed in food/water
+2. Plume or contamination | 10 min | Airborne particles settle or food/water is contaminated
+3. Shelter | 30 min | People leave the area and avoid contaminated materials
+4. Response | 2 h | Authorities assess the area and advise on decontamination
+5. Resolution | 1 d | Contaminated materials are cleaned or removed
+
+NON_SPREADING_HAZARD_SCALE: Ricin is not volatile. Airborne powder settles relatively quickly and then becomes a surface-contamination hazard. Protective actions are to leave the area and avoid contact with powder or contaminated food/water. No fixed published isolation distances exist specifically for ricin in public emergency guides; local responders set cordons based on the incident.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+London 1978 | 1978 | London, United Kingdom | 51.51 | -0.12 | Bulgarian writer Georgi Markov died after an attack involving a ricin-containing pellet | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/ricin.html
+United States postal incidents | 2000s-2010s | United States | 38.9 | -77.0 | Multiple incidents involving letters or packages containing ricin reported to authorities | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/ricin.html
+
+PINS_ORIGIN:
+Natural plant toxin | historical | Worldwide | 0.0 | 0.0 | Ricin occurs naturally in castor beans | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/ricin.html
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION:
+Schedule 1 under Chemical Weapons Convention | regulated as a toxin | 2023 | Ricin is listed as a Schedule 1 chemical warfare agent under the Chemical Weapons Convention | https://www.opcw.org/
+
+SOURCES:
+Ricin chemical fact sheet | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/ricin.html | 2026-11-29
+Facts About Ricin | CDC | https://emergency.cdc.gov/agent/ricin/facts.asp | 2026-11-29
+Ricin Treatment Overview for Clinicians | CDC | https://emergency.cdc.gov/agent/ricin/clinicians/treatment.asp | 2026-11-29
+OPCW | OPCW | https://www.opcw.org/ | 2026-11-29
+
+===== SECTION 3 =====
+
+ID: botulinum-toxin
+NAME: Botulinum toxin
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Botulinum neurotoxin
+CLASS_LINE: Category A bioterrorism agent / toxin
+
+FACTS:
+- type: Bacterial toxin that causes botulism
+- who is affected: Anyone who inhales, swallows, or is injected with the toxin
+- how it enters the body: Inhalation, ingestion, or injection
+- incubation: Hours to a few days
+- illness length: Days to weeks; recovery can be prolonged
+- case fatality: Can be fatal if breathing muscles are affected and supportive care is not available; no single published overall rate for intentional exposure
+- vaccine or antidote: Antitoxin available for treatment; no public vaccine
+- classification: Category A bioterrorism agent
+
+OVERVIEW: Botulinum toxin is the cause of botulism. It does not spread from person to person. Public guidance focuses on supportive care (especially breathing support) and antitoxin.
+
+WHAT_IT_DOES_IN_THE_BODY: The toxin blocks nerve signals to muscles, causing progressive paralysis that can affect breathing.
+
+SYMPTOMS:
+- Double or blurred vision
+- Drooping eyelids
+- Slurred speech
+- Difficulty swallowing
+- Dry mouth
+- Muscle weakness
+- Difficulty breathing in severe cases
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Can be inhaled, swallowed, or injected
+- Not contagious
+
+TREATMENT:
+- Supportive care, including mechanical ventilation if needed
+- Botulinum antitoxin administered by medical personnel
+- No antibiotics for the toxin itself (antibiotics used only for wound botulism in natural cases)
+
+PROTECTIVE_ACTIONS:
+- Leave the area of a known release
+- Do not eat or drink anything that may be contaminated
+- Seek medical care promptly if neurological symptoms appear after a known exposure
+
+PERSON_STEPS:
+Note: Times are typical start and end times since exposure (hours to days). Each step start is not earlier than the previous step start.
+1. Exposure | 0 h | 0 h | Inhalation, ingestion, or injection of toxin | 12 h | 3 d
+2. Early symptoms | 6 h | 24 h | Vision changes, dry mouth, difficulty swallowing | 12 h | 3 d
+3. Progressive weakness | 12 h | 48 h | Spreading muscle weakness | 8 h | 2 d
+4. Severe | 1 d | 3 d | Breathing difficulty possible | 6 h | 2 d
+5. Outcome | 2 d | 7 d | Recovery with supportive care and antitoxin or death if breathing is not supported | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Toxin is released as aerosol or placed in food/water
+2. Contamination | 30 min | Airborne particles settle or food/water is contaminated
+3. Shelter | 1 h | People leave the area and avoid potentially contaminated food or water
+4. Response | 4 h | Medical system prepares for possible antitoxin and respiratory support
+5. Resolution | 1 d | Contaminated materials are removed or cleaned
+
+NON_SPREADING_HAZARD_SCALE: Botulinum toxin is not volatile. Airborne release settles and then becomes a surface or food/water contamination hazard. Protective actions are to leave the area and avoid ingestion. No fixed published isolation distances exist specifically for botulinum toxin in public emergency guides; local responders set cordons based on the incident.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Natural foodborne outbreaks | ongoing | Worldwide | 0.0 | 0.0 | Botulism occurs naturally from improperly preserved food | https://www.cdc.gov/botulism/
+United States counterfeit injection incidents | 2024-2025 | United States | 38.9 | -77.0 | Multiple people became ill after receiving counterfeit or mishandled botulinum toxin injections | https://www.cdc.gov/botulism/
+
+PINS_ORIGIN:
+Natural toxin | historical | Worldwide | 0.0 | 0.0 | Produced by the bacterium Clostridium botulinum | https://www.cdc.gov/botulism/
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION:
+Regulated toxin | select agent and toxin regulations apply in the United States | 2023 | Botulinum neurotoxin is a select toxin under U.S. regulations | https://www.cdc.gov/botulism/
+
+SOURCES:
+About Botulism | CDC | https://www.cdc.gov/botulism/ | 2026-11-29
+Harmful Reactions Linked to Counterfeit or Mishandled Botulinum Toxin Injections | CDC | https://www.cdc.gov/botulism/outbreaks/harmful-reactions-botox-injections/index.html | 2026-11-29
+Guidance for Illness Related to DIY Injection of Botulinum Toxin | CDC | https://www.cdc.gov/botulism/hcp/diy-botox/index.html | 2026-11-29
+
+===== SECTION 4 =====
+
+ID: tularemia
+NAME: Tularemia
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Francisella tularensis
+CLASS_LINE: Category A bioterrorism agent
+
+FACTS:
+- type: Bacterial zoonotic infection
+- who is affected: Anyone who inhales, is bitten by an infected insect, or contacts infected animals
+- how it enters the body: Inhalation, tick or deer-fly bite, skin contact with infected animals, or ingestion of contaminated food or water
+- incubation: Usually 3 to 5 days (range 1 to 14 days)
+- illness length: Days to weeks if untreated
+- case fatality: Can be life-threatening if untreated, especially the pneumonic form; most treated cases recover
+- vaccine or antidote: No licensed vaccine for general use; antibiotics for treatment and post-exposure prophylaxis
+- classification: Category A bioterrorism agent (CDC)
+
+OVERVIEW: Tularemia is a naturally occurring disease of animals that can infect people. It does not spread from person to person. The pneumonic form from inhalation is the most serious. Public guidance focuses on antibiotics.
+
+WHAT_IT_DOES_IN_THE_BODY: The bacteria multiply inside cells and can cause pneumonia or systemic illness depending on the route of entry.
+
+SYMPTOMS:
+- Fever (can be high)
+- Chills and headache
+- Muscle aches
+- Cough and chest pain (pneumonic form)
+- Skin ulcer with swollen lymph nodes (ulceroglandular form)
+- Sore throat (oropharyngeal form)
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Natural transmission by ticks, deer flies, or contact with infected animals
+- Inhalation of contaminated dust or aerosols
+- Not contagious between people
+
+TREATMENT:
+- Antibiotics started promptly
+- Supportive care
+- Post-exposure antibiotics for people known to have been exposed in a laboratory or intentional-release setting
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with sick or dead animals
+- Use insect repellent in endemic areas
+- Leave the area of a known aerosol release
+- Seek medical care if fever and respiratory symptoms appear after a known exposure
+
+PERSON_STEPS:
+Note: Times are typical start and end times since exposure (days). Each step start is not earlier than the previous step start.
+1. Exposure | 0 d | 0 d | Inhalation, bite, or contact | 3 d | 14 d
+2. Incubation | 1 d | 5 d | Bacteria multiply; no or mild symptoms | 3 d | 14 d
+3. Early illness | 3 d | 7 d | Fever, headache, muscle aches | 2 d | 10 d
+4. Progressive | 5 d | 10 d | Pneumonia or localized ulcer and swollen nodes | 2 d | 7 d
+5. Outcome | 7 d | 14 d | Recovery with antibiotics or severe illness if untreated | NONE | NONE
+
+SPREAD_STEPS:
+1. Release or natural exposure | 0 | Aerosol release or contact with infected animal or insect
+2. Contamination | 1 h | Dust or aerosol settles or insect bites occur
+3. Shelter | 2 h | People leave the area of an intentional release
+4. Response | 1 d | Public health issues guidance on antibiotics
+5. Resolution | 14 d | Environmental risk decreases; treated patients recover
+
+NON_SPREADING_HAZARD_SCALE: Francisella tularensis does not spread person to person. An aerosol release creates a short-term airborne hazard that settles into dust. Protective actions are to move upwind and avoid resuspending dust. No fixed published isolation distances exist specifically for tularemia in public emergency guides; local responders set cordons based on the incident.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Natural zoonotic cases | ongoing | United States and other countries | 39.8 | -98.6 | Occurs naturally from tick bites and animal contact across most U.S. states | https://www.cdc.gov/tularemia/
+Laboratory exposures | various | Various | 0.0 | 0.0 | Documented laboratory-acquired infections have occurred | https://www.cdc.gov/tularemia/
+
+PINS_ORIGIN:
+Natural zoonotic pathogen | historical | Worldwide | 0.0 | 0.0 | Found in wild animals and arthropod vectors | https://www.cdc.gov/tularemia/
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION:
+Select agent | regulated under select-agent rules in the United States | 2023 | Francisella tularensis is a Tier 1 select agent | https://www.cdc.gov/tularemia/
+
+SOURCES:
+About Tularemia | CDC | https://www.cdc.gov/tularemia/ | 2026-11-29
+How Tularemia Spreads | CDC | https://www.cdc.gov/tularemia/causes/index.html | 2026-11-29
+Signs and Symptoms of Tularemia | CDC | https://www.cdc.gov/tularemia/signs-symptoms/index.html | 2026-11-29
+Responding to a Tularemia Bioterrorism Event | CDC | https://www.cdc.gov/tularemia/php/public-health-strategy/index.html | 2026-11-29
+
+===== END OF SECTION 4 =====
+Items completed in this file: 4
+Next section: Section 5 (2 diseases + 2 weapons, alternating)

@@ -1,0 +1,321 @@
+HAZARD SIMULATOR DATASET - ROUND 6A CORRECTIONS
+Access date: 2026-11-29
+Public-education facts only. No LD50, production details, or facility locations.
+
+================================================================================
+ID: hiv
+NAME: Human Immunodeficiency Virus (HIV)
+TYPE: Biological (Virus)
+FACTS:
+- Causative agent: Human immunodeficiency virus (HIV-1 most common)
+- Classification: Retrovirus, Lentivirus
+- Incubation / latent period: Acute infection 2-4 weeks; clinical latency years to decades without treatment
+- R0: Variable; estimated 2-5 in susceptible populations without interventions (highly dependent on behavior and treatment)
+- Case-fatality rate (CFR) with care: ~0.01-0.05 annually on effective ART (highly suppressed)
+- CFR without care: Derived ~0.09 one-year untreated based on historical median survival ~11 years pre-ART (UNAIDS/WHO historical data)
+- Serial interval: Not typically modeled as acute; transmission window ongoing once infectious
+OVERVIEW:
+HIV is a retrovirus that attacks the immune system, specifically CD4 T-cells, leading to progressive immunodeficiency if untreated. It is a major global public health issue. With antiretroviral therapy (ART), it is a manageable chronic condition.
+WHAT_IT_DOES_IN_THE_BODY:
+HIV infects and destroys CD4 T-lymphocytes, impairing cellular immunity. Viral replication occurs in lymphoid tissues. Untreated, progressive depletion leads to AIDS (acquired immunodeficiency syndrome), increasing susceptibility to opportunistic infections and certain cancers.
+SYMPTOMS:
+Acute: flu-like illness (fever, sore throat, rash, lymphadenopathy) in ~50-70%. Chronic: often asymptomatic for years. Advanced: opportunistic infections (Pneumocystis pneumonia, tuberculosis, candidiasis), weight loss, neurological issues, cancers (Kaposi sarcoma).
+HOW_IT_SPREADS:
+Primarily sexual contact, blood exposure (sharing needles, transfusions historically), mother-to-child (perinatal, breastfeeding). Not casual contact. Infectiousness highest during acute phase and advanced untreated disease.
+TREATMENT:
+Antiretroviral therapy (ART) combination regimens suppress viral load to undetectable levels in most adherent patients, preventing progression and transmission (U=U). No cure; lifelong treatment. Prophylaxis for opportunistic infections when indicated.
+PROTECTIVE_ACTIONS:
+Condoms, PrEP for high-risk, PEP after exposure, needle exchange, ART adherence for people living with HIV, testing and treatment, safe blood supply.
+PERSON_STEPS:
+1. Get tested regularly if at risk.
+2. Start ART immediately if positive (rapid start).
+3. Achieve and maintain undetectable viral load.
+4. Use prevention tools (PrEP/condoms) as appropriate.
+5. Disclose status to partners where relevant; support U=U messaging.
+SPREAD_MODEL:
+Person-to-person via specific bodily fluids. R0 highly variable by population and interventions. With widespread ART and prevention, effective reproduction number can be driven below 1. No environmental reservoir of significance for transmission.
+LARGEST_OUTBREAK_NAME: NOT_PUBLISHED
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION: NOT_PUBLISHED
+Note: Specific cumulative figures for South Africa 2000-2010 (previously listed as ~5M cases / 2M deaths) lack a single precise, directly citable UNAIDS/WHO source for those exact bounds in public summaries; prevalence peaked with ~5.7 million people living with HIV in 2007 (UNAIDS 2008).
+HISTORY:
+- 1981 | Los Angeles / New York, USA | First published reports of unusual opportunistic infections in young men | 34.0522, -118.2437 | https://www.cdc.gov/mmwr/preview/mmwrhtml/june_5.htm
+- 1983 | Paris, France | Isolation of the virus (LAV) by Montagnier team | 48.8566, 2.3522 | https://www.pasteur.fr/en/institut-pasteur/history
+- 1985 | Multiple countries | First licensed antibody tests | 40.7128, -74.0060 | https://www.fda.gov/
+- 1996 | Vancouver, Canada | HAART era begins with protease inhibitors | 49.2827, -123.1207 | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+- 2015 | Global | UNAIDS 90-90-90 targets launched | 46.2044, 6.1432 | https://www.unaids.org/
+PINS_ORIGIN: Kinshasa area, Democratic Republic of the Congo (estimated cross-species transmission mid-20th century) | -4.4419, 15.2663 | https://www.unaids.org/en/resources/fact-sheet
+PINS_DEVELOPED: NOT_APPLICABLE (naturally occurring)
+PINS_POSSESSION: NOT_APPLICABLE
+SOURCES:
+1. https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+2. https://www.unaids.org/en/resources/fact-sheet
+3. https://www.cdc.gov/hiv/basics/index.html
+4. https://www.cdc.gov/mmwr/preview/mmwrhtml/june_5.htm
+5. https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/hiv-aids-historical-timeline
+6. https://www.unaids.org/sites/default/files/media_asset/2008_global_report_en_1.pdf (2008 Global Report referencing South Africa prevalence)
+7. https://www.who.int/health-topics/hiv-aids
+
+================================================================================
+ID: nitrogen-mustard
+NAME: Nitrogen Mustard (HN agents, e.g., HN-1, HN-2, HN-3)
+TYPE: Chemical (Blister agent / Vesicant)
+FACTS:
+- Chemical class: Nitrogen mustards (chloroethylamines)
+- Physical state: Liquid (oily)
+- Persistence: Variable; more persistent than some G-agents, less than sulfur mustard in some conditions
+- Onset of effects: Hours (delayed vesicant)
+- Primary targets: Skin, eyes, respiratory tract, bone marrow (systemic)
+OVERVIEW:
+Nitrogen mustards are vesicant chemical agents developed in the early 20th century. They cause delayed blistering and tissue damage. Research into their biological effects contributed to the development of early chemotherapy agents.
+WHAT_IT_DOES_IN_THE_BODY:
+Alkylating agents that cross-link DNA, inhibiting cell division. Locally causes erythema, blistering, and necrosis of skin and mucous membranes. Systemically suppresses bone marrow, leading to leukopenia and increased infection risk. Eyes and respiratory tract highly sensitive.
+SYMPTOMS:
+Delayed (hours): eye pain, tearing, photophobia, skin erythema progressing to blisters, respiratory irritation, nausea. Severe: pulmonary edema, bone marrow suppression, secondary infections.
+HOW_IT_SPREADS:
+Not contagious. Released as liquid or vapor; exposure via inhalation, skin contact, or eye contact. No person-to-person transmission.
+TREATMENT:
+Supportive. Decontamination (soap and water or specialized solutions). No specific antidote. Manage blisters, eye irrigation, respiratory support, monitor for hematologic toxicity. Historically studied for antitumor effects at controlled doses.
+PROTECTIVE_ACTIONS:
+Full chemical protective ensemble (suit, gloves, boots, respirator with appropriate filter) for responders. Shelter-in-place or evacuation for civilians. Avoid contact with contaminated surfaces or liquids.
+PERSON_STEPS:
+1. Immediately leave the area upwind.
+2. Remove contaminated clothing carefully.
+3. Wash exposed skin with soap and water.
+4. Irrigate eyes if exposed.
+5. Seek medical care; inform providers of possible chemical exposure.
+NON_SPREADING_HAZARD_SCALE:
+- Immediate hazard radius: Tens to hundreds of meters depending on release size and weather (vapor)
+- Persistence: Hours to days on surfaces
+- Decontamination required: Yes
+- Secondary contamination risk: Clothing and surfaces
+HISTORY:
+- 1942 | New Haven, Connecticut, USA | Early clinical observations of nitrogen mustard effects on lymphoid tissues | 41.3083, -72.9279 | https://www.cancer.gov/about-cancer/treatment/history
+- 1943-12-02 | Bari, Italy | SS John Harvey mustard release during German air raid; medical observations of alkylating effects advanced understanding of nitrogen mustard potential in oncology research | 41.1255, 16.8666 | https://www.history.com/articles/wwii-disaster-bari-mustard-gas
+- 1946 | New York, USA | Publication of first clinical trials of nitrogen mustard for lymphoma | 40.7128, -74.0060 | https://www.cancer.gov/
+- 1997 | Multiple countries | Chemical Weapons Convention enters into force, prohibiting stockpiling and use | 52.3702, 4.8952 | https://www.opcw.org/
+PINS_ORIGIN: Germany / early 20th century research (WWI-era vesicant development) | 52.5200, 13.4050 | https://www.opcw.org/our-work/what-chemical-weapon
+PINS_DEVELOPED: NOT_PUBLISHED (historical military research programs; no current production details)
+PINS_POSSESSION: NOT_PUBLISHED (prohibited under CWC; historical possession only)
+SOURCES:
+1. https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nitrogen-mustard.html
+2. https://www.opcw.org/our-work/what-chemical-weapon
+3. https://www.history.com/articles/wwii-disaster-bari-mustard-gas
+4. https://www.cancer.gov/about-cancer/treatment/history
+5. https://www.who.int/health-topics/chemical-incidents
+6. https://emergency.cdc.gov/agent/mustardgas/index.asp
+7. https://www.opcw.org/chemical-weapons-convention
+
+================================================================================
+ID: seasonal-influenza
+NAME: Seasonal Influenza
+TYPE: Biological (Virus)
+FACTS:
+- Causative agent: Influenza A and B viruses (seasonal strains)
+- Classification: Orthomyxovirus
+- Incubation period: 1-4 days (typically 2)
+- R0: Approximately 1.3 (range ~1.2-1.5 in typical seasons)
+- CFR with care: Very low overall (~0.1% or less); higher in elderly and high-risk
+- CFR without care: Similar; supportive care improves outcomes in severe cases; secondary bacterial infections increase risk
+- Serial interval: ~2-3 days
+OVERVIEW:
+Seasonal influenza is a common respiratory viral illness that causes annual epidemics, primarily in winter in temperate climates. Vaccines are updated yearly to match circulating strains.
+WHAT_IT_DOES_IN_THE_BODY:
+Infects respiratory epithelial cells, causing inflammation and damage. Can lead to secondary bacterial pneumonia. Systemic cytokine response causes fever and malaise. Most cases self-limited.
+SYMPTOMS:
+Sudden onset fever, cough, sore throat, myalgia, headache, fatigue. Children may have gastrointestinal symptoms. Complications: pneumonia, exacerbation of chronic conditions, myocarditis, encephalitis (rare).
+HOW_IT_SPREADS:
+Primarily respiratory droplets from coughs/sneezes/talking. Also contact with contaminated surfaces then touching face. Most contagious from 1 day before to 5-7 days after symptom onset.
+TREATMENT:
+Supportive (rest, fluids, antipyretics). Antivirals (oseltamivir, etc.) if started early, especially for high-risk. Antibiotics only for secondary bacterial infection.
+PROTECTIVE_ACTIONS:
+Annual vaccination (most effective prevention), hand hygiene, staying home when sick, covering coughs, masks in high-risk settings during peak season.
+PERSON_STEPS:
+1. Get annual flu vaccine.
+2. Practice good hand hygiene.
+3. Stay home if symptomatic.
+4. Seek care promptly if high-risk or severe symptoms.
+5. Use antivirals if prescribed early.
+SPREAD_MODEL:
+Airborne/droplet respiratory transmission. R0 ~1.3. Seasonal epidemics driven by antigenic drift and waning immunity. Vaccination and non-pharmaceutical interventions reduce effective R.
+LARGEST_OUTBREAK_NAME: 1918 Influenza Pandemic (H1N1) - United States
+LARGEST_OUTBREAK_CASES: Estimated hundreds of millions infected globally; US share substantial (exact US case numbers not precisely tallied historically)
+LARGEST_OUTBREAK_DEATHS: Approximately 675,000 in the United States
+LARGEST_OUTBREAK_DURATION: 1918-1919 (main waves ~9-12 months)
+HISTORY:
+- 1918-03 | Camp Funston, Fort Riley, Kansas, USA | Early recognized outbreak among soldiers | 39.0961, -96.7264 | https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm
+- 1918-09 | Camp Devens, Massachusetts, USA | Severe second wave; high mortality | 42.5450, -71.6050 | https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-pandemic-h1n1.html
+- 1918-10 | Philadelphia, Pennsylvania, USA | Major urban wave; high daily deaths | 39.9526, -75.1652 | https://www.cdc.gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm
+- 1957 | Singapore / global | Asian flu pandemic (H2N2) | 1.3521, 103.8198 | https://www.cdc.gov/flu/pandemic-resources/1957-1958-pandemic.html
+- 1968 | Hong Kong / global | Hong Kong flu pandemic (H3N2) | 22.3193, 114.1694 | https://www.cdc.gov/flu/pandemic-resources/1968-pandemic.html
+PINS_ORIGIN: Likely avian-origin reassortant; first widely recognized in US military camps spring 1918 | 39.0961, -96.7264 | https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-pandemic-h1n1.html
+PINS_DEVELOPED: NOT_APPLICABLE
+PINS_POSSESSION: NOT_APPLICABLE
+SOURCES:
+1. https://www.cdc.gov/flu/about/index.html
+2. https://www.cdc.gov/flu/spread/index.html
+3. https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-pandemic-h1n1.html
+4. https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+5. https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm
+6. https://www.cdc.gov/flu/pandemic-resources/1957-1958-pandemic.html
+7. https://www.cdc.gov/flu/pandemic-resources/1968-pandemic.html
+
+================================================================================
+ID: rabies
+NAME: Rabies
+TYPE: Biological (Virus)
+FACTS:
+- Causative agent: Rabies lyssavirus
+- Classification: Rhabdovirus
+- Incubation period: Typically 1-3 months (range days to years)
+- R0: Low in humans (almost exclusively zoonotic); animal-dependent
+- CFR with care: Near 0% if post-exposure prophylaxis (PEP) given before symptom onset
+- CFR without care: Nearly 100% once clinical symptoms appear
+- Serial interval: Not applicable for human-to-human (extremely rare)
+OVERVIEW:
+Rabies is a nearly universally fatal zoonotic viral encephalitis once symptoms begin. Preventable with timely post-exposure prophylaxis. Transmitted primarily by bites from infected mammals.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus travels via peripheral nerves to the central nervous system. Causes progressive encephalomyelitis. Once in the brain, spreads to salivary glands, enabling further transmission in animals.
+SYMPTOMS:
+Prodrome: fever, pain/paresthesia at bite site. Acute neurological: hydrophobia, aerophobia, agitation, paralysis, coma. Death usually within days to weeks of symptom onset.
+HOW_IT_SPREADS:
+Primarily saliva of infected animals via bites or scratches that break skin. Rarely organ transplantation. Human-to-human extremely rare.
+TREATMENT:
+No effective treatment once symptoms appear (Milwaukee protocol experimental and not reliably effective). Prevention is key: wound washing + rabies vaccine + immunoglobulin (PEP).
+PROTECTIVE_ACTIONS:
+Avoid contact with wild or stray animals. Vaccinate pets. Immediate wound care and medical evaluation after potential exposure. Pre-exposure vaccination for high-risk occupations.
+PERSON_STEPS:
+1. Immediately wash any bite/scratch thoroughly with soap and water.
+2. Seek medical care for PEP evaluation as soon as possible.
+3. Complete the full vaccine series if indicated.
+4. Report the animal if possible for testing/observation.
+5. Vaccinate domestic animals.
+SPREAD_MODEL:
+Primarily zoonotic (animal-to-human). Human-to-human transmission is not sustained. Control focuses on animal vaccination and PEP.
+LARGEST_OUTBREAK_NAME: Ongoing endemic in parts of Asia and Africa (no single named large human outbreak comparable to historical epidemics)
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED (tens of thousands of human deaths annually globally, mostly dog-mediated)
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION: Ongoing
+HISTORY:
+- 1885-07-06 | Paris, France | Louis Pasteur administers first successful human rabies vaccination to Joseph Meister | 48.8566, 2.3522 | https://www.pasteur.fr/en/about-us/final-years-1877-1887
+- 1886 | Paris, France | Hundreds treated successfully in the first year | 48.8566, 2.3522 | https://www.nature.com/articles/d42859-020-00008-5
+- 1950s-present | Global | Development and widespread use of modern cell-culture vaccines | 46.2044, 6.1432 | https://www.who.int/news-room/fact-sheets/detail/rabies
+- 2015 | Global | WHO/OIE/FAO goal of zero human deaths from dog-mediated rabies by 2030 | 46.2044, 6.1432 | https://www.who.int/news-room/fact-sheets/detail/rabies
+PINS_ORIGIN: Ancient disease; modern vaccine origin Paris, France 1885 | 48.8566, 2.3522 | https://www.pasteur.fr/en/about-us/final-years-1877-1887
+PINS_DEVELOPED: NOT_APPLICABLE
+PINS_POSSESSION: NOT_APPLICABLE
+SOURCES:
+1. https://www.cdc.gov/rabies/index.html
+2. https://www.who.int/news-room/fact-sheets/detail/rabies
+3. https://www.pasteur.fr/en/about-us/final-years-1877-1887
+4. https://www.nature.com/articles/d42859-020-00008-5
+5. https://www.who-rabies-bulletin.org/news/milestone-medical-history-was-reached-140-years-ago
+6. https://www.cdc.gov/rabies/transmission/index.html
+7. https://www.who.int/teams/control-of-neglected-tropical-diseases/rabies
+
+================================================================================
+ID: dengue
+NAME: Dengue
+TYPE: Biological (Virus)
+FACTS:
+- Causative agent: Dengue virus (DENV 1-4)
+- Classification: Flavivirus
+- Incubation period: 4-10 days
+- R0: Variable; typically 1-5 depending on vector density and immunity
+- CFR with care: <1% with good supportive care
+- CFR without care: Up to 20% in severe dengue (DHF/DSS) without proper fluid management
+- Serial interval: ~15-17 days (mosquito-mediated)
+OVERVIEW:
+Dengue is a mosquito-borne viral disease common in tropical and subtropical regions. Most infections are mild or asymptomatic; a subset progress to severe dengue with plasma leakage and hemorrhagic manifestations.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus replicates in monocytes/macrophages. Severe disease involves increased vascular permeability, thrombocytopenia, and coagulopathy leading to shock and bleeding.
+SYMPTOMS:
+High fever, severe headache, retro-orbital pain, myalgia/arthralgia ("breakbone"), rash. Severe: abdominal pain, persistent vomiting, bleeding, lethargy, fluid accumulation, shock.
+HOW_IT_SPREADS:
+Bite of infected Aedes aegypti (primary) or Aedes albopictus mosquitoes. No direct person-to-person. Rarely blood transfusion or organ transplant.
+TREATMENT:
+Supportive. Careful fluid management is critical in severe cases. No specific antiviral. Acetaminophen for fever (avoid NSAIDs). Hospitalization for severe dengue.
+PROTECTIVE_ACTIONS:
+Mosquito control (eliminate breeding sites), personal protection (repellents, long clothing, screens), community vector control. Dengue vaccine available in some endemic settings for previously infected individuals.
+PERSON_STEPS:
+1. Use mosquito repellent and protective clothing.
+2. Eliminate standing water around home.
+3. Seek medical care for high fever in endemic areas.
+4. Follow fluid intake guidance if diagnosed.
+5. Avoid NSAIDs if dengue suspected.
+SPREAD_MODEL:
+Vector-borne (Aedes mosquitoes). Human-mosquito-human cycle. No sustained person-to-person spread. Outbreaks tied to mosquito abundance and susceptible populations.
+LARGEST_OUTBREAK_NAME: Philadelphia "break-bone" fever outbreak, 1780 (historical; retrospective identification as likely dengue)
+LARGEST_OUTBREAK_CASES: Thousands affected in the city (Rush reported treating ~1,000)
+LARGEST_OUTBREAK_DEATHS: Low relative to yellow fever outbreaks of the era (exact numbers limited)
+LARGEST_OUTBREAK_DURATION: Mid-August to early October 1780 (~2 months)
+HISTORY:
+- 1780-08 | Philadelphia, Pennsylvania, USA | Major outbreak of "bilious remitting" / break-bone fever described by Benjamin Rush; later regarded as dengue | 39.9526, -75.1652 | https://pmc.ncbi.nlm.nih.gov/articles/PMC4948936/
+- 1950s | Southeast Asia | Recognition of dengue hemorrhagic fever | 13.7563, 100.5018 | https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+- 2010s-present | Americas and Asia | Large modern epidemics with millions of cases annually | -15.7801, -47.9292 | https://www.cdc.gov/dengue/index.html
+- 2015 | Global | WHO dengue vaccine recommendations issued | 46.2044, 6.1432 | https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+PINS_ORIGIN: Likely tropical origins; first detailed Western description Philadelphia 1780 | 39.9526, -75.1652 | https://pmc.ncbi.nlm.nih.gov/articles/PMC4948936/
+PINS_DEVELOPED: NOT_APPLICABLE
+PINS_POSSESSION: NOT_APPLICABLE
+SOURCES:
+1. https://www.cdc.gov/dengue/index.html
+2. https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+3. https://pmc.ncbi.nlm.nih.gov/articles/PMC4948936/
+4. https://www.cdc.gov/dengue/about/index.html
+5. https://www.who.int/health-topics/dengue-and-severe-dengue
+6. https://philadelphiaencyclopedia.org/essays/infectious-diseases-and-epidemics/
+7. https://www.paho.org/en/topics/dengue
+
+================================================================================
+ID: yellow-fever
+NAME: Yellow Fever
+TYPE: Biological (Virus)
+FACTS:
+- Causative agent: Yellow fever virus
+- Classification: Flavivirus
+- Incubation period: 3-6 days
+- R0: Variable; urban outbreaks can be explosive with high vector density
+- CFR with care: ~20-50% among those who develop severe toxic phase (supportive care improves survival)
+- CFR without care: Higher; historical untreated severe cases often 50% or more
+- Serial interval: Mosquito-mediated (~10-20+ days)
+OVERVIEW:
+Yellow fever is a mosquito-borne viral hemorrhagic disease endemic in parts of Africa and South America. A highly effective vaccine provides lifelong protection. Severe disease causes liver and kidney failure with jaundice and bleeding.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus replicates in liver and other organs. Severe form involves hepatic necrosis, coagulopathy, renal failure, and shock. Jaundice gives the disease its name.
+SYMPTOMS:
+Acute phase: fever, chills, headache, back pain, nausea, vomiting, fatigue. Toxic phase (~15% of symptomatic): high fever returns, jaundice, bleeding (black vomit), organ failure, shock. Many infections asymptomatic or mild.
+HOW_IT_SPREADS:
+Bite of infected Aedes or Haemagogus mosquitoes. Urban cycle (Aedes aegypti human-mosquito-human) and sylvatic cycle (monkeys-mosquitoes). No direct person-to-person.
+TREATMENT:
+Supportive care only. No specific antiviral. Fluid management, treatment of secondary infections, intensive care for severe cases. Vaccine is preventive, not therapeutic.
+PROTECTIVE_ACTIONS:
+Vaccination (single dose, lifelong for most). Mosquito bite prevention in endemic areas. Vector control. International Health Regulations require proof of vaccination for entry to some countries.
+PERSON_STEPS:
+1. Get vaccinated before travel to endemic areas (at least 10 days prior).
+2. Use insect repellent and protective clothing.
+3. Seek care immediately for fever after possible exposure.
+4. Avoid NSAIDs if yellow fever suspected.
+5. Inform clinicians of travel history.
+SPREAD_MODEL:
+Vector-borne. Urban epidemics possible when Aedes aegypti is present and population is non-immune. Vaccine coverage is the primary control measure.
+LARGEST_OUTBREAK_NAME: 1793 Philadelphia yellow fever epidemic
+LARGEST_OUTBREAK_CASES: Approximately 11,000 infected (estimates)
+LARGEST_OUTBREAK_DEATHS: Approximately 5,000
+LARGEST_OUTBREAK_DURATION: August to November 1793 (~3-4 months)
+HISTORY:
+- 1793-08 to 1793-11 | Philadelphia, Pennsylvania, USA | Major urban epidemic; ~5,000 deaths in a city of ~50,000 | 39.9526, -75.1652 | https://philadelphiaencyclopedia.org/essays/yellow-fever/
+- 1900 | Havana, Cuba | Walter Reed Commission confirms mosquito transmission | 23.1136, -82.3666 | https://www.cdc.gov/yellow-fever/index.html
+- 1937 | Multiple countries | 17D vaccine strain developed | 46.2044, 6.1432 | https://www.who.int/news-room/fact-sheets/detail/yellow-fever
+- 2016 | Angola / Democratic Republic of the Congo | Large modern outbreak | -8.8390, 13.2894 | https://www.who.int/news-room/fact-sheets/detail/yellow-fever
+PINS_ORIGIN: Likely African origin; major historical urban introduction to the Americas via shipping | 39.9526, -75.1652 | https://philadelphiaencyclopedia.org/essays/yellow-fever/
+PINS_DEVELOPED: NOT_APPLICABLE
+PINS_POSSESSION: NOT_APPLICABLE
+SOURCES:
+1. https://www.cdc.gov/yellow-fever/index.html
+2. https://www.who.int/news-room/fact-sheets/detail/yellow-fever
+3. https://philadelphiaencyclopedia.org/essays/yellow-fever/
+4. https://www.history.com/articles/yellow-fever-outbreak-philadelphia
+5. https://www.who.int/health-topics/yellow-fever
+6. https://www.paho.org/en/topics/yellow-fever
+7. https://www.cdc.gov/yellow-fever/about/index.html

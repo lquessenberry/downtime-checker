@@ -1,0 +1,116 @@
+INSTRUCTIONS FOR THE AI (paste this whole file to it, with the list of items to research)
+
+I am building a public-education hazard map simulator. I already have a model. I only need data
+dropped into fixed slots, so please answer in EXACTLY the fill-in format below: same field names, same
+order, numbers as plain numbers (no words, no ranges inside a number field), one entry after another,
+separated by a line of "=====". Do not add commentary between entries.
+
+Your earlier answer was good on facts and text. What it was missing, and what this version asks for, is:
+exact numbers (not ranges in prose), day numbers for every step, latitude/longitude for every history
+and origin pin, one row per country for possession, and a source URL on every source.
+
+RULES
+- Use only public sources (CDC, WHO, ECDC, NIH/PubMed reviews, OPCW, Arms Control Association, NTI, CRS,
+  peer-reviewed reviews). Put the source URL and accessed date on everything numeric.
+- If a number is not published, write NOT_PUBLISHED. Never guess. If you must estimate, write the number and add (estimate).
+- Where a field says "number", give ONE number (the best central value from the source). Put the range in the
+  matching _LOW and _HIGH fields.
+- Latitude and longitude are decimal degrees: north and east positive, south and west negative (e.g. -1.5, 29.9).
+- Dates are YYYY-MM-DD.
+
+STRICT SAFETY SCOPE (leave all of this out, even if it seems relevant):
+- No LD50s, lethal or infectious doses, or exposure thresholds.
+- No synthesis, production, culturing, enhancement, weaponization, or dissemination details.
+- No casualty estimates by area, release amount, or dose for chemicals or toxins.
+- No locations of stockpiles, labs, or facilities inside a country. Country level only.
+
+ITEMS TO DO NOW: [paste the names here]
+(Already built, so skip them: bubonic plague, VX, Ebola, smallpox, anthrax, sarin.)
+
+=====================================================================
+FILL-IN FORMAT (repeat for every item)
+=====================================================================
+
+ID: (short lowercase name with hyphens, e.g. marburg)
+NAME:
+TYPE: disease | chemical | biological
+SPREADS_PERSON_TO_PERSON: yes | no | limited
+AGENT:
+CLASS_LINE: (one short line, e.g. "Viral hemorrhagic fever, spreads person to person")
+
+FACTS: (6-8 lines, each "label: value", keep each value under 120 characters)
+- type: ...
+- who is affected: ...
+- how it enters the body: ...
+- incubation: ...
+- illness length: ...
+- case fatality: ...
+- vaccine or antidote: ...
+- classification: ...
+
+OVERVIEW: (2-3 sentences)
+WHAT_IT_DOES_IN_THE_BODY: (2-3 sentences)
+SYMPTOMS: (4-8 lines starting with "- ")
+HOW_IT_SPREADS: (3-5 lines starting with "- ", general terms only)
+TREATMENT: (3-5 lines starting with "- ", general terms only)
+PROTECTIVE_ACTIONS: (3-5 lines starting with "- ")
+
+PERSON_STEPS: (exactly 5 lines for ONE patient, exposure to outcome. Format:
+label | starts_on_day (number) | ends_on_day (number) | text (under 200 characters) | untreated_days_to_outcome_low (number) | untreated_days_to_outcome_high (number)
+Use the same number in low and high if there is only one figure. Leave the last two fields as NONE on the final outcome step, and on
+every step if the item does not spread person to person.)
+1. ...
+2. ...
+3. ...
+4. ...
+5. ...
+
+SPREAD_STEPS: (exactly 5 lines covering the whole real outbreak or incident, with time labels that fit THIS item. Format:
+label (e.g. Hour 1, Day 3, Week 2, Month 6, Year 1) | day_number_from_start (whole number, 0 for the first) | caption (under 320 characters, plain public-education language))
+1. ...
+2. ...
+3. ...
+4. ...
+5. ...
+
+NON_SPREADING_HAZARD_SCALE: (ONLY for chemicals, toxins, and items that do not spread person to person.
+One number from 0 to 1 for each of the 5 spread steps: 1 = the full hazard and response area at the start, smaller = the area
+shrinks as the agent clears or is cleaned up. The numbers may stay the same or fall, never rise. Example: 1.0, 0.8, 0.5, 0.3, 0.1)
+
+SPREAD_MODEL: (ONLY for diseases that spread person to person, including "limited". Skip for chemicals, toxins and anthrax.)
+R0_LOW: (number)
+R0_TYPICAL: (number)
+R0_HIGH: (number)
+R0_SETTING: (e.g. "uncontrolled community spread, no interventions")
+SERIAL_INTERVAL_DAYS: (number, average days from one case's symptoms to the next case's symptoms)
+CONTAGIOUS_FROM: before_symptoms | symptom_onset | late_illness
+INFECTIOUS_PERIOD_DAYS: (number)
+CFR_WITH_CARE: (decimal 0 to 1, e.g. 0.35 means 35%)
+CFR_WITH_CARE_SETTING: (e.g. "hospital with supportive care and modern treatment")
+CFR_WITHOUT_CARE: (decimal 0 to 1)
+CFR_WITHOUT_CARE_SETTING:
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: (number, typical days before isolation, vaccination or contact tracing starts)
+INTERVENTION_R_REDUCTION_PERCENT: (number 0-100: how much interventions cut the reproduction number in real outbreaks. Example: R fell from 1.8 to 0.9 = 50)
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: (number, typical days until the outbreak is brought under control)
+LARGEST_OUTBREAK_NAME:
+LARGEST_OUTBREAK_CASES: (number)
+LARGEST_OUTBREAK_DEATHS: (number)
+LARGEST_OUTBREAK_DURATION_DAYS: (number)
+SPREAD_MODEL_SOURCES: (URLs for the numbers above)
+
+HISTORY: (3-6 lines. Format:
+name | years | place (city, region, country) | latitude | longitude | summary (under 200 characters) | source URL)
+
+PINS_ORIGIN: (1 line, or NOT_APPLICABLE for a synthetic chemical. Format:
+name | years | place | latitude | longitude | summary (under 200 characters) | source URL)
+
+PINS_DEVELOPED: (chemical weapons only, 1 line, otherwise NOT_APPLICABLE. Same format as above.)
+
+PINS_POSSESSION: (one line PER COUNTRY, country level only. Include every country publicly declared, reported,
+or suspected to have or have had a program or stockpile. Format:
+country | status (declared | reported | suspected) | summary (under 200 characters) | as_of (YYYY-MM) | source name (OPCW, Arms Control Association, NTI, CRS) | source URL | ended (how and when it ended, e.g. "last declared stockpile destroyed 2023-07", or NONE)
+Write NOT_APPLICABLE for a plain disease with no documented state program. If there is a documented holding, such as the two WHO-approved smallpox repositories, list the country and say so.)
+
+SOURCES: (5-8 lines. Format: title | publisher | https URL | accessed date YYYY-MM-DD. Every line must have a working URL.)
+
+=====

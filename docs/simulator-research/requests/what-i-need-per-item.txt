@@ -1,0 +1,27 @@
+WHAT I NEED PER ITEM TO ADD IT QUICKLY (Global Status simulator)
+
+The reference file you gave me already covers: name, symptoms, spreadable yes/no, incubation,
+death rate, survival rate, origin (disease), a one-line effects note and origin/use (weapons).
+That is enough to name the item and write the basics. To finish a build I also need, per item:
+
+ALL ITEMS
+1. 6-8 fact rows (type, affected, route, incubation, illness length, case fatality, vaccine/antidote, classification)
+2. Overview, what it does in the body, symptoms, spread/exposure (general), treatment (general), protective actions
+3. Person course: about 5 steps (exposure to outcome) with "when" for each
+4. Spread course: about 5 stages with time labels that fit its real timeline, a day number, and a caption each
+5. History: 3-6 outbreaks or incidents with place and lat/lon
+6. Map pins: origin (and "developed" for chemical weapons), and country-level possession list with status, as-of date, and source
+7. Sources with https URL and accessed date
+
+SPREADING DISEASES ONLY (these drive the rings)
+8. Contacts per day and transmission probability per contact (or R0 and serial interval)
+9. Case fatality with care and without care, with source and setting
+10. When interventions typically start and how much they reduce spread
+11. Time to outcome if untreated at each person step (for ring countdown labels)
+
+NOT NEEDED (and I will not use them if sent)
+Doses, LD50s, synthesis or production methods, culturing, enhancement, weaponization or dissemination details, casualty-by-area estimates for chemicals, anything inside a country (stockpile, lab or facility locations).
+
+FOR CHEMICALS AND NON-SPREADING AGENTS: no spread model and no death counts. Only the hazard/response area description over time.
+
+SUGGESTED BATCH SIZE: about 2 diseases + 2 chemical/biological per research pass, so each phase is quick.

@@ -1,0 +1,249 @@
+HAZARD SIMULATOR DATASET - ROUND 6B FINAL SMALL FIXES ONLY
+Access date: 2026-11-29
+Public-education facts only. No LD50, production details, or facility locations.
+Exact full fill-in format. One real country or city with real coordinates per row. Specific source URLs only.
+
+================================================================================
+ID: smallpox
+NAME: Smallpox
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Variola virus
+CLASS_LINE: Orthopoxvirus
+FACTS:
+- Eradicated in 1980 (last natural case Somalia 1977)
+- Only human disease successfully eradicated
+- High case-fatality (up to 30% for variola major)
+- Live virus stocks retained in two authorized repositories under WHO oversight
+OVERVIEW:
+Smallpox was a highly contagious viral disease with high mortality. A global vaccination campaign led by WHO eradicated it in 1980.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects skin and mucous membranes, producing characteristic centrifugal pustular rash. Severe forms cause multi-organ failure.
+SYMPTOMS:
+High fever followed by a distinctive rash that progresses from macules to papules to pustules to scabs. Scarring is common in survivors.
+HOW_IT_SPREADS:
+Respiratory droplets and direct contact with lesions or contaminated materials. Highly contagious once fever begins.
+TREATMENT:
+Supportive care. Tecovirimat and other antivirals now exist for related orthopoxviruses; historical treatment was supportive only.
+PROTECTIVE_ACTIONS:
+Vaccination (historical). Isolation of cases. Post-eradication: secure containment of remaining virus stocks.
+PERSON_STEPS:
+Incubation | 0 | 17 | Asymptomatic | 0.10 | 0.30
+Prodrome | 10 | 14 | High fever | 0.10 | 0.30
+Rash phase | 14 | 21 | Characteristic pustules | 0.15 | 0.40
+Scabbing and recovery or death | 21 | 28 | Scabs fall; infectious until then | 0.10 | 0.30
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Exposure | 0 | Respiratory or contact
+Incubation | 12 | Virus replicates
+Infectious period | 14 | Fever and early rash
+Peak lesions | 18 | Highest transmission
+Resolution | 28 | Scabs fall; no longer infectious
+SPREAD_MODEL:
+R0_LOW: 3.0
+R0_TYPICAL: 5.0
+R0_HIGH: 7.0
+R0_SETTING: Susceptible populations before vaccination
+SERIAL_INTERVAL_DAYS: 14
+CONTAGIOUS_FROM: Onset of fever
+INFECTIOUS_PERIOD_DAYS: 14
+CFR_WITH_CARE: 0.20
+CFR_WITH_CARE_SETTING: Variola major with supportive care
+CFR_WITHOUT_CARE: 0.30
+CFR_WITHOUT_CARE_SETTING: Historical untreated case-fatality
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 7
+INTERVENTION_R_REDUCTION_PERCENT: 90
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: Historical global endemicity (last natural case Somalia 1977)
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: WHO | https://www.who.int/health-topics/smallpox | 2026-11-29
+HISTORY:
+Jenner’s vaccine | 1796 | Berkeley, Gloucestershire, United Kingdom | 51.6910 | -2.4570 | Edward Jenner demonstrates that cowpox protects against smallpox | https://www.who.int/health-topics/smallpox
+WHO intensified eradication | 1967 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO launches intensified smallpox eradication program | https://www.who.int/health-topics/smallpox
+Last natural case | 1977 | Merka, Somalia | 1.7000 | 44.7667 | Last known naturally occurring case | https://www.who.int/health-topics/smallpox
+Certification of eradication | 1980 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO declares smallpox eradicated | https://www.who.int/health-topics/smallpox
+PINS_ORIGIN:
+Jenner vaccination | 1796 | Berkeley, Gloucestershire, United Kingdom | 51.6910 | -2.4570 | First successful demonstration of vaccination against smallpox | https://www.who.int/health-topics/smallpox
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+United States | Retained under WHO oversight | Authorized repository of live variola virus stocks retained under WHO oversight | 2026 | WHO | https://www.who.int/health-topics/smallpox | Ongoing
+Russia | Retained under WHO oversight | Authorized repository of live variola virus stocks retained under WHO oversight | 2026 | WHO | https://www.who.int/health-topics/smallpox | Ongoing
+SOURCES:
+Smallpox | WHO | https://www.who.int/health-topics/smallpox | 2026-11-29
+Smallpox | WHO emergencies | https://www.who.int/emergencies/situations/smallpox | 2026-11-29
+Smallpox | CDC | https://www.cdc.gov/smallpox/about/index.html | 2026-11-29
+The last smallpox outbreaks in the world – eradication efforts in Somalia | Somali Health Action Journal | https://journals.ub.umu.se/index.php/shaj/article/view/1087 | 2026-11-29
+
+================================================================================
+ID: tabun
+NAME: Tabun
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Tabun (GA)
+CLASS_LINE: Nerve agent (organophosphate)
+FACTS:
+- First nerve agent discovered (Germany, 1936)
+- Inhibits acetylcholinesterase
+- Covered by the Chemical Weapons Convention
+- Declared stockpiles destroyed under OPCW verification
+OVERVIEW:
+Tabun is a highly toxic nerve agent originally developed in Germany. It causes rapid cholinergic crisis. All declared stockpiles have been destroyed under the Chemical Weapons Convention.
+WHAT_IT_DOES_IN_THE_BODY:
+Irreversibly inhibits acetylcholinesterase, causing acetylcholine accumulation and overstimulation of cholinergic receptors.
+SYMPTOMS:
+Miosis, salivation, lacrimation, bronchospasm, muscle twitching, seizures, respiratory failure. Onset within minutes of exposure.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Inhalation, skin contact, or ingestion of liquid or vapor.
+TREATMENT:
+Immediate decontamination, atropine, pralidoxime (or other oximes), benzodiazepines for seizures, supportive ventilation.
+PROTECTIVE_ACTIONS:
+Full protective clothing and respiratory protection in contaminated areas; rapid medical treatment after exposure.
+PERSON_STEPS:
+Exposure | 0 | 5 | Miosis and secretions begin | 0.20 | 0.50
+Cholinergic crisis | 5 | 30 | Bronchospasm, twitching, seizures | 0.40 | 0.80
+Respiratory failure | 15 | 60 | Apnea without ventilation | 0.50 | 0.90
+Death or recovery | 60 | 240 | Survivors with rapid treatment may recover | 0.20 | 0.60
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Liquid or vapor released
+Inhalation or contact | 1 | Exposure occurs
+Absorption | 5 | Systemic effects begin
+Peak toxicity | 15 | Severe cholinergic crisis
+Resolution or death | 120 | Effects resolve with treatment or prove fatal
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds to minutes
+Severe toxicity | minutes
+Fatal outcome without treatment | minutes to hours
+HISTORY:
+Discovery | 1936 | Germany | 51.1657 | 10.4515 | Gerhard Schrader discovers tabun while researching insecticides | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+CWC entry into force | 1997 | The Hague, Netherlands | 52.0705 | 4.3007 | Chemical Weapons Convention enters into force; tabun is a Schedule 1 chemical | https://www.opcw.org/chemical-weapons-convention
+Russian stockpile destruction completed | 2017 | The Hague, Netherlands | 52.0705 | 4.3007 | OPCW verifies completion of Russia’s declared chemical weapons destruction | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile
+PINS_ORIGIN:
+Discovery | 1936 | Germany | 51.1657 | 10.4515 | First synthesis of tabun | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+PINS_DEVELOPED:
+Wartime research | 1936–1945 | Germany | 51.1657 | 10.4515 | Developed as a chemical warfare agent | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+PINS_POSSESSION:
+NOT_PUBLISHED | NOT_PUBLISHED | No specific public OPCW or arms-control source explicitly names tabun as part of any country’s verified stockpile destruction | NOT_PUBLISHED | OPCW | https://www.opcw.org/chemical-weapons-convention | NOT_PUBLISHED
+SOURCES:
+Tabun | CDC Chemical Emergencies | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html | 2026-11-29
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+OPCW Marks Completion of Destruction of Russian Chemical Weapons Stockpile | OPCW | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile | 2026-11-29
+Nerve Agents | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nerve-agents.html | 2026-11-29
+
+================================================================================
+ID: phosgene-oxime
+NAME: Phosgene oxime
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Phosgene oxime (CX)
+CLASS_LINE: Urticant / nettle agent
+FACTS:
+- First synthesized in 1929
+- Causes immediate intense pain and tissue damage
+- Never used in warfare
+- Schedule 1 under the CWC
+OVERVIEW:
+Phosgene oxime is a nettle agent that produces immediate, severe pain and corrosive tissue damage on contact. It has never been used on the battlefield.
+WHAT_IT_DOES_IN_THE_BODY:
+Causes rapid local tissue necrosis and intense pain on skin, eyes, and respiratory tract. Mechanism of systemic toxicity is not fully characterized.
+SYMPTOMS:
+Immediate burning pain, erythema, urticaria-like lesions, eye damage, respiratory irritation. Effects are nearly instantaneous.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Direct contact with solid, liquid, or vapor.
+TREATMENT:
+Immediate decontamination and supportive care. No specific antidote.
+PROTECTIVE_ACTIONS:
+Full protective clothing and respiratory protection; rapid decontamination after exposure.
+PERSON_STEPS:
+Contact | 0 | 1 | Immediate intense pain | 0.05 | 0.20
+Local tissue damage | 1 | 60 | Necrosis and urticaria-like lesions | 0.05 | 0.25
+Systemic effects | 60 | 240 | Possible absorption and further injury | 0.05 | 0.30
+Recovery | 240 | 1440 | Local damage heals slowly | 0.02 | 0.15
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Solid, liquid, or vapor
+Contact | 0.1 | Skin, eye, or inhalation exposure
+Immediate effect | 1 | Intense pain and tissue damage
+Peak local injury | 60 | Necrosis established
+Resolution | 1440 | Healing or permanent scarring
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds
+Local tissue destruction | minutes
+Recovery | days to weeks
+HISTORY:
+First synthesis | 1929 | Germany | 51.1657 | 10.4515 | Compound first prepared; later considered as a potential chemical agent | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+CWC Schedule 1 listing | 1997 | The Hague, Netherlands | 52.0705 | 4.3007 | Phosgene oxime listed as a Schedule 1 chemical | https://www.opcw.org/chemical-weapons-convention
+US stockpile destruction completed | 2023 | The Hague, Netherlands | 52.0705 | 4.3007 | OPCW verifies completion of the last declared chemical weapons stockpile (United States) | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified
+PINS_ORIGIN:
+First synthesis | 1929 | Germany | 51.1657 | 10.4515 | Initial preparation of the compound | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+PINS_DEVELOPED:
+Military interest | 1929–1945 | Germany | 51.1657 | 10.4515 | Studied as a potential chemical warfare agent; never used | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+PINS_POSSESSION:
+NOT_PUBLISHED | NOT_PUBLISHED | No specific public OPCW or arms-control source explicitly names phosgene oxime as part of any country’s verified stockpile destruction | NOT_PUBLISHED | OPCW | https://www.opcw.org/chemical-weapons-convention | NOT_PUBLISHED
+SOURCES:
+Phosgene Oxime | CDC Chemical Emergencies | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html | 2026-11-29
+Phosgene Oxime (CX): Blister Agent | NIOSH/CDC | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750009.html | 2026-11-29
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+OPCW confirms: All declared chemical weapons stockpiles verified as irreversibly destroyed | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2026-11-29
+
+================================================================================
+ID: dengue
+NAME: Dengue
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Dengue virus
+CLASS_LINE: Flavivirus
+FACTS:
+- Four serotypes (DENV-1 to DENV-4)
+- Transmitted by Aedes mosquitoes
+- Can cause dengue hemorrhagic fever / severe dengue
+- Vaccine available with important limitations
+OVERVIEW:
+Dengue is a mosquito-borne viral disease. Most infections are mild, but some progress to severe dengue with plasma leakage, hemorrhage, or organ impairment.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects immune cells and endothelium. Severe disease involves capillary leak and coagulopathy.
+SYMPTOMS:
+Fever, severe headache, pain behind the eyes, muscle and joint pain, rash. Severe: abdominal pain, persistent vomiting, bleeding, shock.
+HOW_IT_SPREADS:
+Bite of infected Aedes mosquitoes. Not person-to-person.
+TREATMENT:
+Supportive care. No specific antiviral.
+PROTECTIVE_ACTIONS:
+Mosquito control and personal protection against bites. Vaccine use is limited to specific populations per WHO guidance.
+PERSON_STEPS:
+Incubation | 0 | 14 | Asymptomatic | 0.001 | 0.01
+Febrile phase | 4 | 7 | High fever and severe pain | 0.001 | 0.01
+Critical phase | 5 | 8 | Plasma leakage or bleeding in severe cases | 0.01 | 0.05
+Recovery | 8 | 14 | Most recover fully | 0.001 | 0.01
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Mosquito bite | 0 | Infected Aedes feeds
+Incubation | 5 | Virus replicates
+Viremia | 6 | Human infectious to mosquitoes
+Mosquito extrinsic incubation | 10 | New mosquitoes become infectious
+Continued transmission | 14 | Outbreaks continue while mosquitoes are present
+NON_SPREADING_HAZARD_SCALE:
+Incubation | 4–10 days
+Febrile phase | 2–7 days
+Critical phase | 24–48 hours in severe cases
+HISTORY:
+Virus isolation | 1943 | Honolulu, Hawaii, USA | 21.3069 | -157.8583 | Dengue virus isolated during wartime outbreaks | https://www.cdc.gov/dengue/about/index.html
+WHO dengue vaccine position | 2016 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO publishes first position paper on dengue vaccine (July 2016) | https://www.who.int/publications/i/item/who-wer9130-349-364
+Large Americas outbreak | 2019 | Rio de Janeiro, Brazil | -22.9068 | -43.1729 | Major regional outbreak contributing to record Americas case counts | https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+PINS_ORIGIN:
+Virus isolation | 1943 | Honolulu, Hawaii, USA | 21.3069 | -157.8583 | Early isolation of dengue virus | https://www.cdc.gov/dengue/about/index.html
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+About Dengue | CDC | https://www.cdc.gov/dengue/about/index.html | 2026-11-29
+Dengue and severe dengue | WHO | https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue | 2026-11-29
+Dengue vaccine: WHO position paper – July 2016 | WHO Weekly Epidemiological Record | https://www.who.int/publications/i/item/who-wer9130-349-364 | 2026-11-29
+Dengue | CDC | https://www.cdc.gov/dengue/index.html | 2026-11-29
+Dengue vaccine: WHO position paper, July 2016 – recommendations | Vaccine | https://www.sciencedirect.com/science/article/abs/pii/S0264410X16310192 | 2026-11-29
+
+END OF FINAL SMALL FIXES

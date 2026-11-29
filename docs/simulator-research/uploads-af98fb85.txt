@@ -1,0 +1,469 @@
+HAZARD SIMULATOR DATASET - SECTION 4 (FULL FILL-IN FORMAT)
+Weapons: anthrax (inhalational), ricin, botulinum toxin, tularemia
+Public-education facts only. No production details, no LD50 values, no facility locations.
+Access date for all sources: 2026-11-29
+Items in this file: 4 (anthrax-inhalational, ricin, botulinum-toxin, tularemia)
+TIME NOTE: All PERSON_STEPS and SPREAD_STEPS times in this file are in whole-number MINUTES since release or exposure.
+
+=====
+
+ID: anthrax-inhalational
+NAME: Anthrax (inhalational)
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Bacillus anthracis (spore-forming bacterium)
+CLASS_LINE: Category A bioterrorism agent, not contagious person to person
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release or exposure. Whole-number minutes are used.
+
+FACTS:
+- type: Bacterial infection from spore-forming Bacillus anthracis
+- who is affected: Anyone who inhales spores; natural cases also occur from animal contact
+- how it enters the body: Inhalation of aerosolized spores
+- incubation: Usually 1 to 7 days; can be up to 60 days in some cases
+- illness length: Rapid progression once symptoms begin; fatal cases often die within days of onset if untreated
+- case fatality: High for untreated inhalational anthrax; much lower with prompt antibiotics and supportive care
+- vaccine or antidote: Anthrax vaccine available for high-risk groups; antibiotics are the primary treatment
+- classification: Category A bioterrorism agent (CDC); naturally occurring zoonosis
+
+OVERVIEW: Inhalational anthrax is caused by breathing in spores of Bacillus anthracis. It is not transmitted from person to person. Natural cases are rare and usually linked to animal products. Intentional releases have occurred, including the 1979 Sverdlovsk incident and the 2001 letter attacks in the United States.
+
+WHAT_IT_DOES_IN_THE_BODY: Inhaled spores are taken up by immune cells in the lungs and carried to lymph nodes, where they germinate into bacteria. The bacteria produce toxins that damage cells, cause fluid accumulation, and can lead to severe systemic illness, shock, and death if untreated.
+
+SYMPTOMS:
+- Fever and chills
+- Fatigue and malaise
+- Cough and chest discomfort
+- Shortness of breath
+- Nausea and vomiting
+- Sweating
+- Rapid progression to severe respiratory distress and shock in advanced cases
+
+HOW_IT_SPREADS:
+- Inhalation of aerosolized spores
+- Not transmitted from person to person
+- Natural exposure from infected animals or contaminated animal products
+- Environmental spores can persist in soil for long periods under certain conditions
+- Secondary contamination of surfaces possible after an aerosol release
+
+TREATMENT:
+- Prompt antibiotics such as ciprofloxacin or doxycycline
+- Supportive care in a hospital setting
+- Anthrax vaccine may be used for post-exposure prophylaxis in some cases
+- Early treatment greatly improves survival
+- Public health agencies may recommend antibiotics for exposed persons
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with suspicious powders or aerosols
+- Use respiratory protection if entering a known contaminated area
+- Seek medical care immediately if symptoms develop after possible exposure
+- Follow public health instructions on prophylaxis and monitoring
+- Decontaminate surfaces according to official guidance after a confirmed release
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of Bacillus anthracis spores occurs; no immediate symptoms | 1440 | 10080
+2. Incubation | 1440 | 10080 | Asymptomatic period lasting typically 1 to 7 days; spores germinate in lymph nodes | 1440 | 10080
+3. Early illness | 2880 | 8640 | Fever, fatigue, cough, and chest discomfort begin | 720 | 2880
+4. Progressive | 4320 | 10080 | Shortness of breath, sweating, and systemic illness worsen rapidly | 360 | 1440
+5. Outcome | 5760 | 14400 | Death from shock in many untreated severe cases, or recovery with prompt antibiotics and intensive care | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Aerosol of spores is released or spores are dispersed; immediate inhalation hazard forms downwind
+2. Plume and deposition | 15 | Spores settle on surfaces and ground; airborne concentration decreases with distance and time
+3. Shelter and avoidance | 60 | People move away from the area; contaminated clothing is removed
+4. Response | 240 | Public health and emergency teams establish monitoring, prophylaxis, and decontamination
+5. Resolution | 1440 | Airborne hazard has largely cleared; residual surface contamination is addressed over subsequent days
+
+NON_SPREADING_HAZARD_SCALE: Inhalational anthrax does not spread person to person. The airborne hazard is greatest in the first minutes to hours after an aerosol release and shrinks as spores settle and disperse. Residual spores on surfaces can persist and require decontamination. Protective actions focus on avoiding the plume, respiratory protection in contaminated areas, and post-exposure antibiotics. Published emergency guides describe isolation and protective action approaches for intentional aerosol releases. The hazard area does not expand after the release ends. Scale relative to initial area: 1.0 at release, 0.7 during plume and deposition, 0.4 during shelter, 0.2 during response, 0.1 after initial resolution of the airborne phase.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Sverdlovsk anthrax outbreak | 1979 | Sverdlovsk (Yekaterinburg), Russia | 56.850 | 60.600 | An accidental aerosol release from a military facility caused an outbreak of inhalational anthrax resulting in dozens of deaths. | https://www.science.org/doi/10.1126/science.7973702
+2001 anthrax attacks Boca Raton | 2001 | Boca Raton, Florida, United States | 26.358 | -80.083 | Robert Stevens, a photo editor at American Media Inc., died of inhalational anthrax, the first of five deaths in the 2001 letter attacks. | https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5042a1.htm
+2001 anthrax attacks Washington | 2001 | Washington, D.C., United States | 38.890 | -77.030 | Anthrax-containing letters contaminated the Hart Senate Office Building and postal facilities, resulting in additional cases among postal workers and others. | https://www.fbi.gov/history/famous-cases/amerithrax-or-anthrax-investigation
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Bacillus anthracis is a naturally occurring soil bacterium associated with livestock. | https://www.cdc.gov/anthrax/index.html
+
+PINS_DEVELOPED:
+Historical research programs | 1940s-1960s | United States | 38.907 | -77.037 | Several countries researched Bacillus anthracis as a potential biological agent; the United States ended its offensive biological weapons program in 1969. | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance
+
+PINS_POSSESSION:
+United States | reported | Ended its offensive biological weapons program in 1969; no current offensive program. | 1969-11 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1969
+Soviet Union | reported | Conducted a large biological weapons program that included anthrax research; the Sverdlovsk incident occurred in 1979. The program was later terminated. | 1992 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended early 1990s
+Iraq | declared | Declared a biological weapons program that included anthrax; destroyed under UN supervision after 1991. | 1996 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended mid-1990s
+
+SOURCES:
+CDC Anthrax | CDC | https://www.cdc.gov/anthrax/index.html | 2026-11-29
+WHO Anthrax fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/anthrax | 2026-11-29
+Sverdlovsk anthrax outbreak | Science | https://www.science.org/doi/10.1126/science.7973702 | 2026-11-29
+FBI Amerithrax investigation | FBI | https://www.fbi.gov/history/famous-cases/amerithrax-or-anthrax-investigation | 2026-11-29
+CDC 2001 anthrax investigation | CDC | https://stacks.cdc.gov/view/cdc/3107 | 2026-11-29
+Arms Control Association CBW status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+
+=====
+
+ID: ricin
+NAME: Ricin
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Ricin (toxin from Ricinus communis castor beans)
+CLASS_LINE: Plant-derived toxin, not contagious
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release or exposure. Whole-number minutes are used.
+
+FACTS:
+- type: Protein toxin derived from castor beans
+- who is affected: Anyone exposed by injection, inhalation, or ingestion
+- how it enters the body: Injection, inhalation of aerosol, or ingestion
+- incubation: Symptoms may begin within hours after injection or inhalation; ingestion onset can be similar or slightly delayed
+- illness length: Severe poisoning can be fatal within days; survivors may recover over days to weeks
+- case fatality: High with significant parenteral or inhalational exposure if untreated; lower with prompt supportive care
+- vaccine or antidote: No specific antidote widely available; treatment is supportive
+- classification: Toxin of concern for intentional misuse; not a contagious agent
+
+OVERVIEW: Ricin is a toxin extracted from castor beans. It is not contagious. It has been used in targeted assassinations, most notably the 1978 killing of Georgi Markov in London with a pellet delivered by an umbrella. Accidental or intentional exposures have also been reported in other incidents.
+
+WHAT_IT_DOES_IN_THE_BODY: Ricin inhibits protein synthesis inside cells, leading to cell death. Depending on the route, it can damage the lungs, gastrointestinal tract, or other organs and cause multi-organ failure in severe cases.
+
+SYMPTOMS:
+- Fever and weakness
+- Nausea and vomiting
+- Abdominal pain and diarrhea (especially after ingestion)
+- Cough and difficulty breathing (after inhalation)
+- Low blood pressure and organ failure in severe cases
+- Local tissue damage at injection sites
+
+HOW_IT_SPREADS:
+- Not transmitted from person to person
+- Exposure by injection, inhalation of powder or aerosol, or ingestion
+- Contact with contaminated materials possible after a release
+- Environmental persistence of the toxin is limited compared with bacterial spores
+
+TREATMENT:
+- Immediate removal from exposure and decontamination
+- Supportive care in a hospital
+- No specific antidote available for routine use
+- Early supportive care improves chances of survival
+- Public health investigation of intentional exposures
+
+PROTECTIVE_ACTIONS:
+- Avoid handling suspicious powders or materials
+- Wash skin and remove contaminated clothing if exposure occurs
+- Seek emergency medical care immediately
+- Follow official guidance on isolation of contaminated areas
+- Do not attempt to process castor beans
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Ricin enters the body by injection, inhalation, or ingestion | 240 | 1440
+2. Onset | 60 | 360 | Initial symptoms such as fever, nausea, or respiratory irritation begin within hours | 240 | 1440
+3. Progression | 240 | 720 | Organ effects intensify; respiratory distress or gastrointestinal injury worsens | 180 | 720
+4. Severe illness | 720 | 1440 | Multi-organ dysfunction may develop in significant exposures | 120 | 480
+5. Outcome | 1440 | 4320 | Death in severe untreated cases or recovery with intensive supportive care | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Powder or aerosol is dispersed or a targeted exposure occurs; immediate hazard zone forms
+2. Deposition | 15 | Material settles on surfaces; airborne concentration declines
+3. Avoidance and decontamination | 60 | People leave the area and remove contaminated clothing
+4. Response | 240 | Emergency and public health teams assess the scene and treat exposed persons
+5. Resolution | 1440 | Residual contamination is cleaned; the hazard area is cleared
+
+NON_SPREADING_HAZARD_SCALE: Ricin does not spread person to person. An aerosol or powder release creates a localized hazard that shrinks as the material settles and is cleaned. Persistence on surfaces is limited. Protective actions focus on avoiding contact, decontamination, and supportive medical care. The hazard area does not expand after the release ends. Scale relative to initial area: 1.0 at release, 0.6 during deposition, 0.3 during avoidance, 0.15 during response, 0.05 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Assassination of Georgi Markov | 1978 | Waterloo Bridge, London, United Kingdom | 51.509 | -0.117 | Bulgarian dissident Georgi Markov was injected with a ricin-containing pellet from a modified umbrella on Waterloo Bridge and died four days later. | https://en.wikipedia.org/wiki/Georgi_Markov
+London ricin plot investigation | 2003 | London, United Kingdom | 51.507 | -0.128 | Police investigated a reported plot involving ricin; one person was later convicted of conspiracy related to poisons. | https://en.wikipedia.org/wiki/List_of_incidents_involving_ricin
+Castor bean exposures | ongoing | Various locations worldwide | 40.000 | -95.000 | Accidental or intentional ingestions of castor beans have caused illness; ricin content varies and most cases are not fatal with supportive care. | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750002.html
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Ricin is a naturally occurring toxin in the seeds of the castor plant Ricinus communis. | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750002.html
+
+PINS_DEVELOPED:
+Historical interest | 1940s | United States | 38.907 | -77.037 | Ricin was studied in historical biological weapons research programs in several countries; offensive programs were later terminated. | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance
+
+PINS_POSSESSION:
+United States | reported | Included ricin in historical biological weapons research; offensive program ended in 1969. | 1969-11 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1969
+United Kingdom | reported | Historical research interest; no current offensive program. | 1969 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended
+Iraq | declared | Declared research on ricin as part of its biological weapons program; program ended. | 1996 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended mid-1990s
+
+SOURCES:
+CDC NIOSH Ricin Emergency Response Card | CDC NIOSH | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750002.html | 2026-11-29
+Georgi Markov | Wikipedia | https://en.wikipedia.org/wiki/Georgi_Markov | 2026-11-29
+List of incidents involving ricin | Wikipedia | https://en.wikipedia.org/wiki/List_of_incidents_involving_ricin | 2026-11-29
+Arms Control Association CBW status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+CDC Ricin information | CDC | https://emergency.cdc.gov/agent/ricin/ | 2026-11-29
+
+=====
+
+ID: botulinum-toxin
+NAME: Botulinum toxin
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Botulinum neurotoxin (produced by Clostridium botulinum)
+CLASS_LINE: Bacterial toxin, not contagious person to person
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release or exposure. Whole-number minutes are used.
+
+FACTS:
+- type: Neurotoxin produced by Clostridium botulinum bacteria
+- who is affected: Anyone who ingests preformed toxin or inhales aerosolized toxin
+- how it enters the body: Ingestion of contaminated food or inhalation of aerosol
+- incubation: Usually 12 to 36 hours after ingestion; inhalational onset may be similar
+- illness length: Paralysis can last weeks to months; recovery is slow as nerve endings regenerate
+- case fatality: Low with modern intensive care and antitoxin; historically higher before respiratory support
+- vaccine or antitoxin: Botulinum antitoxin is available; no general-public vaccine in routine use
+- classification: Category A bioterrorism agent (CDC); also causes natural foodborne botulism
+
+OVERVIEW: Botulinum toxin is produced by Clostridium botulinum and causes botulism, a paralytic illness. It is not transmitted from person to person. Natural cases usually result from improperly preserved food. The toxin has been studied as a potential biological agent because of its potency.
+
+WHAT_IT_DOES_IN_THE_BODY: The toxin blocks the release of acetylcholine at nerve endings, preventing muscle contraction. This leads to descending flaccid paralysis that can affect breathing if untreated. Recovery occurs as new nerve terminals form.
+
+SYMPTOMS:
+- Double vision and blurred vision
+- Drooping eyelids
+- Difficulty swallowing and speaking
+- Dry mouth
+- Descending muscle weakness
+- Respiratory difficulty in severe cases
+- No fever in typical foodborne cases
+
+HOW_IT_SPREADS:
+- Not transmitted from person to person
+- Ingestion of food containing preformed toxin
+- Inhalation of aerosolized toxin in an intentional release
+- Wound botulism from bacterial growth in contaminated wounds (natural)
+- Infant botulism from spore ingestion (natural, different mechanism)
+
+TREATMENT:
+- Botulinum antitoxin administered as soon as possible
+- Supportive care including mechanical ventilation if needed
+- No antibiotics for foodborne botulism (toxin already formed)
+- Recovery can take weeks to months
+- Public health investigation of food sources or intentional exposures
+
+PROTECTIVE_ACTIONS:
+- Avoid suspicious aerosols or powders
+- Practice safe food preservation to prevent natural cases
+- Seek medical care immediately for neurological symptoms after possible exposure
+- Follow public health instructions after a confirmed release
+- Antitoxin is managed by public health authorities
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Ingestion of preformed toxin or inhalation of aerosol occurs | 720 | 2880
+2. Onset | 720 | 2160 | Neurological symptoms such as blurred vision and difficulty swallowing begin, typically 12 to 36 hours later | 720 | 2880
+3. Progression | 1440 | 4320 | Descending paralysis advances; speech and swallowing worsen | 480 | 2160
+4. Respiratory involvement | 2880 | 7200 | Breathing muscles may be affected, requiring ventilatory support | 360 | 1440
+5. Outcome | 4320 | 43200 | Recovery over weeks to months with supportive care and antitoxin, or death if respiratory failure is unsupported | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Aerosol is released or contaminated material is introduced; immediate localized hazard forms
+2. Dispersion | 15 | Aerosol dilutes and settles; ingestion risk is limited to contaminated items
+3. Avoidance | 60 | People leave the area and avoid contact with suspect materials
+4. Response | 240 | Public health teams identify exposures and arrange antitoxin and supportive care
+5. Resolution | 1440 | Airborne hazard has cleared; remaining risk is limited to any residual contamination that is cleaned
+
+NON_SPREADING_HAZARD_SCALE: Botulinum toxin does not spread person to person. An aerosol release creates a short-lived airborne hazard that shrinks as the toxin settles and dilutes. Ingestion risk is confined to contaminated food or materials. Protective actions focus on avoidance, supportive care, and antitoxin. The hazard area does not expand after the release ends. Scale relative to initial area: 1.0 at release, 0.5 during dispersion, 0.25 during avoidance, 0.1 during response, 0.05 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Early foodborne outbreaks | 1817-1822 | Württemberg, Germany | 48.775 | 9.183 | Justinus Kerner described outbreaks of sausage poisoning that were later recognized as botulism. | https://link.springer.com/article/10.1007/s00702-007-0728-2
+Ellezelles outbreak | 1895 | Ellezelles, Belgium | 50.733 | 3.683 | An outbreak linked to home-cured ham led to the identification of Clostridium botulinum by Emile van Ermengem. | https://link.springer.com/article/10.1007/s00702-007-0728-2
+Iatrogenic botulism outbreak | 2023 | Multiple countries in Europe following procedures in Türkiye | 41.008 | 28.978 | Dozens of cases of botulism were linked to intragastric botulinum toxin injections for weight loss performed in Türkiye. | https://www.eurosurveillance.org/content/10.2807/1560-7917.ES.2023.28.23.2300203
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Clostridium botulinum is a naturally occurring soil bacterium that produces botulinum toxin under anaerobic conditions. | https://www.cdc.gov/botulism/index.html
+
+PINS_DEVELOPED:
+Historical research | 1940s | United States | 38.907 | -77.037 | Botulinum toxin was studied in historical biological weapons research programs; offensive programs were later terminated. | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance
+
+PINS_POSSESSION:
+United States | reported | Included botulinum toxin in historical biological weapons research; offensive program ended in 1969. | 1969-11 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1969
+Soviet Union | reported | Conducted research on botulinum toxin as part of its biological weapons program; program later terminated. | 1992 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended early 1990s
+Iraq | declared | Declared research and production of botulinum toxin as part of its biological weapons program; program ended. | 1996 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended mid-1990s
+
+SOURCES:
+CDC Botulism | CDC | https://www.cdc.gov/botulism/index.html | 2026-11-29
+From poison to remedy: history of botulinum toxin | Springer | https://link.springer.com/article/10.1007/s00702-007-0728-2 | 2026-11-29
+Eurosurveillance iatrogenic botulism 2023 | Eurosurveillance | https://www.eurosurveillance.org/content/10.2807/1560-7917.ES.2023.28.23.2300203 | 2026-11-29
+Arms Control Association CBW status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+WHO Botulism fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/botulism | 2026-11-29
+
+=====
+
+ID: tularemia
+NAME: Tularemia
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Francisella tularensis (bacterium)
+CLASS_LINE: Category A bioterrorism agent, zoonotic, not contagious person to person
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release or exposure. Whole-number minutes are used.
+
+FACTS:
+- type: Bacterial zoonosis caused by Francisella tularensis
+- who is affected: Anyone exposed to the bacterium through ticks, animals, water, or aerosol
+- how it enters the body: Tick or insect bite, contact with infected animals, ingestion of contaminated water, or inhalation of aerosol
+- incubation: Usually 3 to 5 days; range 1 to 14 days
+- illness length: Untreated illness can last weeks; antibiotics shorten the course
+- case fatality: Low (typically under 2 percent) with modern antibiotics; higher for untreated pneumonic form historically
+- vaccine or antidote: No widely available vaccine for the general public; antibiotics are effective
+- classification: Category A bioterrorism agent (CDC); naturally occurring in many countries
+
+OVERVIEW: Tularemia is a zoonotic bacterial disease caused by Francisella tularensis. It is not transmitted from person to person under normal conditions. Natural cases occur from tick bites, animal contact, or contaminated water. It has been studied as a potential biological agent because of its infectivity by aerosol.
+
+WHAT_IT_DOES_IN_THE_BODY: The bacterium multiplies inside cells of the immune system and can spread to lymph nodes, lungs, and other organs. Different forms (ulceroglandular, pneumonic, oropharyngeal) depend on the route of entry. Antibiotics are effective when given promptly.
+
+SYMPTOMS:
+- Sudden fever and chills
+- Headache and muscle aches
+- Ulcer at the site of a tick bite or animal contact with swollen lymph nodes
+- Sore throat and mouth ulcers (oropharyngeal form)
+- Cough and chest pain (pneumonic form)
+- Weakness and malaise
+
+HOW_IT_SPREADS:
+- Not transmitted from person to person
+- Tick or deer-fly bites
+- Handling infected animals such as rabbits
+- Drinking contaminated water
+- Inhalation of aerosolized bacteria (intentional or rare laboratory exposure)
+- Environmental persistence in water or soil is possible under certain conditions
+
+TREATMENT:
+- Antibiotics such as streptomycin, gentamicin, ciprofloxacin, or doxycycline
+- Supportive care
+- Early treatment prevents complications
+- No routine vaccine for the general public
+- Public health investigation of clusters
+
+PROTECTIVE_ACTIONS:
+- Use insect repellent and protective clothing in tick areas
+- Avoid handling sick or dead wild animals without protection
+- Do not drink untreated surface water in endemic areas
+- Seek medical care for fever after possible exposure
+- Follow public health guidance after a suspected intentional release
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with Francisella tularensis by bite, animal contact, water, or aerosol | 1440 | 20160
+2. Incubation | 1440 | 20160 | Asymptomatic period lasting typically 3 to 5 days (range 1 to 14 days) | 1440 | 20160
+3. Early illness | 4320 | 10080 | Sudden fever, headache, and malaise begin | 720 | 2880
+4. Progressive | 7200 | 14400 | Ulceroglandular, pneumonic, or other forms become evident; untreated illness continues | 480 | 2160
+5. Outcome | 10080 | 43200 | Recovery with antibiotics over days to weeks, or prolonged illness and rare death if untreated | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Aerosol is released or natural exposure occurs; localized inhalation hazard forms if aerosolized
+2. Dispersion | 15 | Airborne bacteria dilute and settle; natural tick or water exposures remain site-specific
+3. Avoidance | 60 | People leave any release area; protective measures are taken in endemic zones
+4. Response | 240 | Public health identifies cases and arranges antibiotics and surveillance
+5. Resolution | 1440 | Airborne hazard has cleared; ongoing risk is limited to natural environmental sources
+
+NON_SPREADING_HAZARD_SCALE: Tularemia does not spread person to person. An aerosol release creates a short-lived airborne hazard that shrinks as the bacteria settle and disperse. Natural transmission remains limited to ticks, animals, and contaminated water in endemic areas. Protective actions focus on avoidance of the plume, insect protection, and antibiotics. The hazard area does not expand after a release ends. Scale relative to initial area: 1.0 at release, 0.6 during dispersion, 0.3 during avoidance, 0.15 during response, 0.05 after resolution of the airborne phase.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Martha's Vineyard pneumonic outbreak | 2000 | Martha's Vineyard, Massachusetts, United States | 41.390 | -70.645 | An outbreak of pneumonic tularemia occurred among landscapers, linked to aerosolized bacteria from mowing. | https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5017a1.htm
+Turkey oropharyngeal outbreaks | 2013 | Northeastern Turkey | 40.000 | 40.000 | Multiple waterborne oropharyngeal tularemia outbreaks have been reported in Turkey, including a 2013 village outbreak linked to contaminated tap water. | https://wwwnc.cdc.gov/eid/article/21/12/14-2032_article
+United States endemic cases | 2011-2022 | Central United States (Arkansas, Kansas, Missouri, Oklahoma) | 35.000 | -95.000 | CDC reported 2,462 tularemia cases across 47 states from 2011 to 2022, with highest incidence in central states. | https://www.cdc.gov/mmwr/volumes/73/wr/mm735152a1.htm
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Francisella tularensis is a naturally occurring bacterium in wildlife and ticks in many temperate regions. | https://www.cdc.gov/tularemia/index.html
+
+PINS_DEVELOPED:
+Historical research | 1940s-1960s | United States | 38.907 | -77.037 | Tularemia was studied in historical biological weapons research programs in several countries; offensive programs were later terminated. | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance
+
+PINS_POSSESSION:
+United States | reported | Included tularemia in historical biological weapons research; offensive program ended in 1969. | 1969-11 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1969
+Soviet Union | reported | Conducted research on Francisella tularensis as part of its biological weapons program; program later terminated. | 1992 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended early 1990s
+Japan | reported | Conducted historical biological weapons research that included tularemia during World War II. | 1945 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1945
+
+SOURCES:
+CDC Tularemia | CDC | https://www.cdc.gov/tularemia/index.html | 2026-11-29
+CDC MMWR Tularemia 2011-2022 | CDC | https://www.cdc.gov/mmwr/volumes/73/wr/mm735152a1.htm | 2026-11-29
+Emerging Infectious Diseases Turkey outbreak | CDC EID | https://wwwnc.cdc.gov/eid/article/21/12/14-2032_article | 2026-11-29
+Martha's Vineyard outbreak | CDC MMWR | https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5017a1.htm | 2026-11-29
+Arms Control Association CBW status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+WHO Tularemia | WHO | https://www.who.int/news-room/fact-sheets/detail/tularemia | 2026-11-29
+
+=====
+END OF SECTION 4
+Items completed: 4 (anthrax-inhalational, ricin, botulinum-toxin, tularemia)
+All PERSON_STEPS and SPREAD_STEPS times are in whole-number MINUTES since release or exposure.
+Each step start is later than or equal to the previous start. Untreated minutes to outcome are given on every PERSON_STEP except the last.
+Public-education facts only. No production details, no LD50 values, no facility locations.

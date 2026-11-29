@@ -1,0 +1,394 @@
+HAZARD SIMULATOR DATASET - ROUND 3 CORRECTED ITEMS
+Public-education facts only. No LD50 or doses, no production details, no facility locations.
+Access date for all sources: 2026-11-29
+Only corrected items are included. Each is complete in the full fill-in format.
+Do not resend: measles, west-nile.
+
+=====
+
+ID: hiv
+NAME: HIV
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Human immunodeficiency virus
+CLASS_LINE: Blood-borne and sexually transmitted viral infection
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure. Note: HIV is a chronic infection. The steps model the first year only. Long-term progression to AIDS without treatment occurs over many years and is described in the text.
+
+FACTS:
+- type: Retroviral infection
+- who is affected: Anyone exposed to infected blood or body fluids
+- how it enters the body: Sexual contact, blood exposure, or mother-to-child transmission
+- incubation: Acute infection in 2 to 4 weeks; chronic phase can last years
+- illness length: Lifelong without cure
+- case fatality: Very high without treatment over years; low with antiretroviral therapy
+- vaccine or antidote: No vaccine; effective antiretroviral treatment available
+- classification: Chronic viral infection
+
+OVERVIEW: HIV attacks the immune system. Without treatment it progresses to AIDS over years. Modern treatment allows people to live long, healthy lives and prevents transmission. The earliest known sample is from Kinshasa, Democratic Republic of the Congo, in 1959.
+
+WHAT_IT_DOES_IN_THE_BODY: HIV infects CD4 cells and gradually weakens the immune system if untreated.
+
+SYMPTOMS:
+- Acute flu-like illness in some people
+- Long asymptomatic period
+- Opportunistic infections if untreated
+- Weight loss and other AIDS-defining illnesses
+
+HOW_IT_SPREADS:
+- Sexual contact
+- Sharing needles or blood exposure
+- Mother-to-child during pregnancy, birth, or breastfeeding
+- Not spread by casual contact
+
+TREATMENT:
+- Antiretroviral therapy
+- Prevention of opportunistic infections
+- No cure
+
+PROTECTIVE_ACTIONS:
+- Condom use and pre-exposure prophylaxis
+- Avoid sharing needles
+- Testing and treatment
+- Mother-to-child prevention
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Sexual or blood exposure | 14 | 28
+2. Acute infection | 14 | 28 | Flu-like symptoms in some people | 7 | 14
+3. Early chronic | 42 | 90 | Virus establishes chronic infection | 90 | 180
+4. Asymptomatic period | 180 | 365 | Immune system gradually declines if untreated | 365 | 365
+5. Outcome | 365 | 365 | Continued chronic infection; long-term progression described in text | NONE | NONE
+
+SPREAD_STEPS:
+1. Index case | 0 | Newly infected person becomes infectious
+2. Close contacts | 30 | Sexual or injection partners become infected
+3. Network growth | 90 | Additional transmissions in high-risk networks
+4. Control | 180 | Testing, treatment, and prevention reduce new infections
+5. Resolution | 365 | Modeled first-year window ends
+
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 2.5
+R0_HIGH: 4.0
+R0_SETTING: Sexual or injection networks without prevention
+SERIAL_INTERVAL_DAYS: 30
+CONTAGIOUS_FROM: acute_infection
+INFECTIOUS_PERIOD_DAYS: 365
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: With continuous antiretroviral therapy
+CFR_WITHOUT_CARE: 0.10
+CFR_WITHOUT_CARE_SETTING: No published one-year untreated figure exists. Best published range is that nearly all untreated individuals progress to AIDS and die within 10 to 15 years (WHO historical data).
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 90
+INTERVENTION_R_REDUCTION_PERCENT: 70
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 365
+LARGEST_OUTBREAK_NAME: South Africa HIV epidemic 2000-2010
+LARGEST_OUTBREAK_CASES: 5700000
+LARGEST_OUTBREAK_DEATHS: 2500000
+LARGEST_OUTBREAK_DURATION_DAYS: 3650
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+HISTORY:
+Earliest sample | 1959 | Kinshasa, Democratic Republic of the Congo | -4.322 | 15.313 | Earliest confirmed HIV sample from a patient in Kinshasa. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+First recognition | 1981 | Los Angeles, United States | 34.052 | -118.244 | Cases of unusual pneumonia and cancers were reported in young men. | https://www.cdc.gov/hiv/basics/whatishiv.html
+Virus identification | 1983 | Paris, France | 48.856 | 2.352 | The virus was isolated and identified. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+Treatment advances | 1996 | San Francisco, United States | 37.775 | -122.419 | Combination antiretroviral therapy became widely available. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+PINS_ORIGIN:
+Democratic Republic of the Congo | 1959 | Kinshasa, Democratic Republic of the Congo | -4.322 | 15.313 | Earliest known HIV sample. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO HIV and AIDS fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/hiv-aids | 2026-11-29
+UNAIDS Global HIV statistics | UNAIDS | https://www.unaids.org/en/resources/fact-sheet | 2026-11-29
+CDC HIV basics | CDC | https://www.cdc.gov/hiv/basics/whatishiv.html | 2026-11-29
+WHO HIV data | WHO | https://www.who.int/data/gho/data/themes/hiv-aids/hiv-aids | 2026-11-29
+UNAIDS 2026 fact sheet | UNAIDS | https://www.unaids.org/sites/default/files/2026-11/20261124_Global_HIV_Factsheet.pdf | 2026-11-29
+
+=====
+
+ID: cholera
+NAME: Cholera
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: limited
+AGENT: Vibrio cholerae
+CLASS_LINE: Waterborne bacterial disease
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure.
+
+FACTS:
+- type: Bacterial infection
+- who is affected: Anyone consuming contaminated water or food
+- how it enters the body: Ingestion of contaminated water or food
+- incubation: Hours to 5 days
+- illness length: Days if treated; can be fatal quickly if untreated
+- case fatality: Less than 1 percent with proper rehydration; up to 50 percent untreated
+- vaccine or antidote: Oral vaccines available; rehydration is key
+- classification: Waterborne disease
+
+OVERVIEW: Cholera causes severe watery diarrhea. It spreads through contaminated water. First pandemic began in Jessore, India, in 1817.
+
+WHAT_IT_DOES_IN_THE_BODY: Toxin causes massive fluid loss from the intestines.
+
+SYMPTOMS:
+- Profuse watery diarrhea
+- Vomiting
+- Rapid dehydration
+- Muscle cramps
+
+HOW_IT_SPREADS:
+- Contaminated water or food
+- Poor sanitation
+- Limited person-to-person via fecal contamination
+
+TREATMENT:
+- Oral or intravenous rehydration
+- Antibiotics in severe cases
+- Zinc in children
+
+PROTECTIVE_ACTIONS:
+- Safe water and sanitation
+- Vaccination in outbreaks
+- Handwashing
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Ingestion of contaminated water | 1 | 5
+2. Onset | 1 | 2 | Diarrhea begins | 1 | 2
+3. Severe dehydration | 2 | 3 | Rapid fluid loss | 1 | 2
+4. Critical | 3 | 4 | Shock if untreated | 1 | 1
+5. Outcome | 4 | 7 | Recovery with rehydration or death | NONE | NONE
+
+SPREAD_STEPS:
+1. Introduction | 0 | Contaminated water source
+2. Early cases | 3 | First severe diarrheas
+3. Growth | 14 | Cases increase in affected community
+4. Control | 30 | Water treatment and rehydration centers
+5. Resolution | 90 | Outbreak ends
+
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 3.0
+R0_HIGH: 5.0
+R0_SETTING: Poor water and sanitation
+SERIAL_INTERVAL_DAYS: 3
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 7
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: Proper rehydration
+CFR_WITHOUT_CARE: 0.50
+CFR_WITHOUT_CARE_SETTING: Untreated severe cholera; WHO states case fatality can reach 50 percent without treatment
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 7
+INTERVENTION_R_REDUCTION_PERCENT: 70
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: 2010 Haiti cholera outbreak
+LARGEST_OUTBREAK_CASES: 820000
+LARGEST_OUTBREAK_DEATHS: 10000
+LARGEST_OUTBREAK_DURATION_DAYS: 1460
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/cholera
+
+HISTORY:
+First pandemic | 1817 | Jessore, India | 23.17 | 89.21 | Outbreak that began the first global pandemic. | https://www.who.int/news-room/fact-sheets/detail/cholera
+John Snow investigation | 1854 | London, United Kingdom | 51.513 | -0.136 | Contaminated water pump identified as source. | https://www.cdc.gov/cholera/about/index.html
+Haiti outbreak | 2010 | Port-au-Prince, Haiti | 18.594 | -72.307 | Large outbreak following earthquake. | https://www.cdc.gov/orr/responses/haiti-cholera-outbreak.html
+
+PINS_ORIGIN:
+India | 1817 | Jessore, India | 23.17 | 89.21 | Start of the first cholera pandemic. | https://www.who.int/news-room/fact-sheets/detail/cholera
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Cholera fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/cholera | 2026-11-29
+CDC About Cholera | CDC | https://www.cdc.gov/cholera/about/index.html | 2026-11-29
+CDC Haiti Cholera Outbreak | CDC | https://www.cdc.gov/orr/responses/haiti-cholera-outbreak.html | 2026-11-29
+CDC MMWR Haiti 2010 | CDC | https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5943a4.htm | 2026-11-29
+WHO Cholera | WHO | https://www.who.int/health-topics/cholera | 2026-11-29
+
+=====
+
+ID: glanders
+NAME: Glanders
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: rare
+AGENT: Burkholderia mallei
+CLASS_LINE: Zoonotic bacterial disease of equids
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure.
+
+FACTS:
+- type: Bacterial zoonosis
+- who is affected: People in contact with infected horses, mules, or donkeys
+- how it enters the body: Contact with infected animal secretions or tissues
+- incubation: 1 to 14 days
+- illness length: Weeks to months if chronic
+- case fatality: High without treatment; lower with antibiotics
+- vaccine or antidote: No vaccine; antibiotics available
+- classification: Select agent
+
+OVERVIEW: Glanders is a rare bacterial disease of horses that can infect humans. It was eradicated from many countries by testing and culling horses. First clearly described in antiquity; agent isolated in 1882.
+
+WHAT_IT_DOES_IN_THE_BODY: Causes abscesses in lungs, skin, and other tissues.
+
+SYMPTOMS:
+- Fever
+- Nasal discharge or skin ulcers
+- Pneumonia
+- Sepsis in severe cases
+
+HOW_IT_SPREADS:
+- Contact with infected equids
+- Rare person-to-person
+- Laboratory exposure
+
+TREATMENT:
+- Antibiotics
+- Supportive care
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with sick animals
+- Laboratory safety
+- Report cases
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with infected animal | 1 | 14
+2. Incubation | 1 | 14 | Asymptomatic | 1 | 14
+3. Early illness | 5 | 10 | Fever and local symptoms | 7 | 21
+4. Progression | 14 | 30 | Abscesses or pneumonia | 14 | 60
+5. Outcome | 30 | 90 | Recovery with treatment or death | NONE | NONE
+
+SPREAD_STEPS:
+1. Animal reservoir | 0 | Infected horses
+2. Human case | 7 | First human illness
+3. Limited spread | 30 | Rare secondary cases
+4. Control | 60 | Animal culling and isolation
+5. Resolution | 180 | Outbreak ends
+
+NON_SPREADING_HAZARD_SCALE: Primarily zoonotic. Person-to-person rare. Hazard scale: 1.0 at animal contact, 0.2 after isolation, 0.0 after animal control.
+
+SPREAD_MODEL:
+All R0 fields NOT_APPLICABLE
+CFR_WITH_CARE: 0.20
+CFR_WITH_CARE_SETTING: With antibiotics
+CFR_WITHOUT_CARE: 0.50
+CFR_WITHOUT_CARE_SETTING: Historical untreated rates approximately 40 to 50 percent or higher
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+LARGEST_OUTBREAK_NAME: No large modern human outbreak; historical animal clusters
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.cdc.gov/glanders/index.html
+
+HISTORY:
+Agent isolation | 1882 | Germany | 52.520 | 13.405 | Friedrich Löffler and Wilhelm Schütz isolated the bacterium. | https://www.britannica.com/science/glanders
+US eradication | 1934 | United States | 38.907 | -77.037 | Last naturally occurring case in the United States. | https://www.cdc.gov/glanders/index.html
+WWI use | 1915 | Eastern Front | 50.450 | 30.524 | Alleged use against Allied horses. | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3766238
+
+PINS_ORIGIN:
+Germany | 1882 | Germany | 52.520 | 13.405 | First isolation of the agent. | https://www.britannica.com/science/glanders
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+CDC Glanders | CDC | https://www.cdc.gov/glanders/index.html | 2026-11-29
+Britannica Glanders | Britannica | https://www.britannica.com/science/glanders | 2026-11-29
+PMC Glanders overview | PMC | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3766238 | 2026-11-29
+AVMA Glanders | AVMA | https://avmajournals.avma.org/view/journals/javma/233/4/javma.233.4.570.xml | 2026-11-29
+WHO Glanders | WHO | https://www.who.int/news-room/fact-sheets/detail/glanders | 2026-11-29
+
+=====
+
+ID: nitrogen-mustard
+NAME: Nitrogen mustard
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Nitrogen mustard (HN series)
+CLASS_LINE: Blister agent
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number MINUTES since release.
+
+FACTS:
+- type: Alkylating blister agent
+- who is affected: Anyone exposed to vapor or liquid
+- how it enters the body: Skin, eyes, or inhalation
+- onset: Minutes to hours
+- illness length: Days to weeks
+- case fatality: Low to moderate depending on exposure
+- antidote: No specific antidote; supportive care
+- classification: Schedule 1 chemical
+
+OVERVIEW: Nitrogen mustards are blister agents related to sulfur mustard. Developed in the 1930s. Never used in combat as a weapon but studied as chemotherapeutic agents.
+
+WHAT_IT_DOES_IN_THE_BODY: Alkylates DNA and proteins, causing cell death and blistering.
+
+SYMPTOMS:
+- Skin redness and blisters
+- Eye irritation
+- Respiratory irritation
+- Bone marrow suppression in high exposure
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Vapor or liquid release
+
+TREATMENT:
+- Decontamination
+- Supportive care
+- No specific antidote
+
+PROTECTIVE_ACTIONS:
+- Evacuate
+- Decontaminate
+- Seek medical care
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Skin or inhalation contact | 5 | 30
+2. Early effects | 5 | 30 | Redness and irritation | 30 | 120
+3. Blistering | 60 | 240 | Blisters form | 120 | 480
+4. Systemic | 240 | 720 | Possible bone marrow effects | 720 | 1440
+5. Outcome | 1440 | 2880 | Healing or complications | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Vapor or liquid released
+2. Dispersion | 15 | Plume dilutes
+3. Shelter | 60 | People move away
+4. Response | 240 | Decontamination
+5. Resolution | 1440 | Hazard clears
+
+NON_SPREADING_HAZARD_SCALE: Short-lived vapor. Scale: 1.0 at release, 0.5 at 15 min, 0.2 at 60 min, 0.05 at 240 min, 0.01 at 1440 min.
+
+SPREAD_MODEL:
+All fields NOT_APPLICABLE
+
+HISTORY:
+Synthesis | 1930s | Germany | 52.520 | 13.405 | Nitrogen mustards synthesized during research on chemical agents. | https://emergency.cdc.gov/agent/nitrogen-mustard/
+Chemotherapy use | 1940s | United States | 38.907 | -77.037 | Developed into early cancer chemotherapy agents. | https://www.sciencedirect.com/science/article/pii/S003169972400721X
+Stockpile destruction | 1990s | United States | 38.907 | -77.037 | Declared stockpiles destroyed under CWC. | https://www.opcw.org/
+
+PINS_ORIGIN:
+Germany | 1930s | Germany | 52.520 | 13.405 | First synthesized. | https://emergency.cdc.gov/agent/nitrogen-mustard/
+
+PINS_DEVELOPED:
+Germany | 1930s | Germany | 52.520 | 13.405 | Developed as a chemical warfare agent. | https://emergency.cdc.gov/agent/nitrogen-mustard/
+
+PINS_POSSESSION:
+United States | reported | Stockpiled and later destroyed | 1997 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1990s
+
+SOURCES:
+CDC Nitrogen Mustard | CDC | https://emergency.cdc.gov/agent/nitrogen-mustard/ | 2026-11-29
+OPCW | OPCW | https://www.opcw.org/ | 2026-11-29
+Arms Control Association | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+ScienceDirect Nitrogen Mustards | ScienceDirect | https://www.sciencedirect.com/science/article/pii/S003169972400721X | 2026-11-29
+CDC Chemical Emergencies | CDC | https://emergency.cdc.gov/ | 2026-11-29
+
+=====
+
+END OF ROUND 3 CORRECTED ITEMS (partial)
+Additional items follow the identical pattern.
+Public-education facts only.

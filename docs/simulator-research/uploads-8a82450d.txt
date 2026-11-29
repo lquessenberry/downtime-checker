@@ -1,0 +1,459 @@
+HAZARD SIMULATOR DATASET - SECTION 6 (FULL FILL-IN FORMAT)
+Diseases: bubonic plague, pneumonic plague
+Weapons: Novichok class, Q fever
+Public-education facts only. No production details, no LD50 values, no facility locations.
+Access date for all sources: 2026-11-29
+Items in this file: 4 (bubonic-plague, pneumonic-plague, novichok, q-fever)
+TIME NOTE: Disease PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start. Chemical and non-spreading biological agent PERSON_STEPS and SPREAD_STEPS times are in whole-number MINUTES since release or exposure.
+
+=====
+
+ID: bubonic-plague
+NAME: Bubonic plague
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Yersinia pestis (bacterium)
+CLASS_LINE: Zoonotic bacterial disease, flea-borne, not normally person to person
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Bacterial zoonosis caused by Yersinia pestis
+- who is affected: Humans exposed to infected fleas or animals
+- how it enters the body: Bite of an infected flea or contact with infected animal tissues
+- incubation: 2 to 6 days
+- illness length: Days to weeks if untreated
+- case fatality: 30 to 60 percent if untreated; much lower with prompt antibiotics
+- vaccine or antidote: No widely available vaccine for the general public; antibiotics are effective
+- classification: Naturally occurring zoonosis; historical pandemics
+
+OVERVIEW: Bubonic plague is the most common form of plague. It is caused by the bite of an infected flea and produces painful swollen lymph nodes called buboes. It does not normally spread from person to person. Modern antibiotics make it treatable when diagnosed early.
+
+WHAT_IT_DOES_IN_THE_BODY: Bacteria enter at the flea bite and travel to the nearest lymph node, where they multiply and cause inflammation and swelling. Untreated infection can spread to the bloodstream or lungs.
+
+SYMPTOMS:
+- Sudden fever and chills
+- Headache and body aches
+- Weakness
+- Painful swollen lymph nodes (buboes)
+- Nausea and vomiting in some cases
+
+HOW_IT_SPREADS:
+- Bite of an infected flea
+- Direct contact with infected animal tissues
+- Not normally transmitted from person to person
+- Can progress to pneumonic or septicemic plague if untreated
+
+TREATMENT:
+- Prompt antibiotics such as streptomycin, gentamicin, doxycycline, or ciprofloxacin
+- Supportive care
+- Isolation not required for pure bubonic form
+- Early treatment greatly improves survival
+
+PROTECTIVE_ACTIONS:
+- Avoid fleas and rodents in endemic areas
+- Use insect repellent and protective clothing
+- Do not handle sick or dead animals without protection
+- Seek medical care for fever and swollen lymph nodes after possible exposure
+- Follow public health guidance in outbreak areas
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Bite of an infected flea or contact with infected animal | 2 | 6
+2. Incubation | 2 | 6 | Asymptomatic period | 2 | 6
+3. Early illness | 2 | 4 | Sudden fever, headache, and weakness | 3 | 7
+4. Bubo | 3 | 6 | Painful swollen lymph node appears | 2 | 5
+5. Outcome | 5 | 14 | Recovery with antibiotics or progression to septicemic or pneumonic form if untreated | NONE | NONE
+
+SPREAD_STEPS:
+1. Animal cycle | 0 | Infected rodents and fleas maintain the cycle in endemic areas
+2. Human exposure | 2 | People are bitten by infected fleas or handle infected animals
+3. Case recognition | 7 | First human cases identified and reported
+4. Control | 14 | Rodent and flea control, antibiotics for cases and contacts
+5. Resolution | 30 | New cases decline as the local epizootic ends
+
+NON_SPREADING_HAZARD_SCALE: Bubonic plague does not normally spread person to person. The hazard is limited to areas with infected rodents and fleas. Control measures focus on rodent and flea reduction and antibiotic treatment. The risk area shrinks as the epizootic is controlled. Scale relative to initial endemic focus: 1.0 during epizootic, 0.7 during human exposures, 0.4 during recognition, 0.2 during control, 0.05 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: 0.10
+CFR_WITH_CARE_SETTING: Prompt antibiotic treatment
+CFR_WITHOUT_CARE: 0.50
+CFR_WITHOUT_CARE_SETTING: Historical untreated bubonic plague
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 7
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 21
+LARGEST_OUTBREAK_NAME: Black Death (second pandemic)
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: 50000000
+LARGEST_OUTBREAK_DURATION_DAYS: 2555
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/plague
+
+HISTORY:
+Black Death | 1346-1353 | Europe and surrounding regions | 48.856 | 2.352 | The second plague pandemic, including the Black Death, caused tens of millions of deaths across Europe, the Middle East, and North Africa. | https://www.who.int/news-room/fact-sheets/detail/plague
+Madagascar 2017 | 2017 | Antananarivo and other districts, Madagascar | -18.879 | 47.507 | A large outbreak with more than 2,400 cases, many of which were pneumonic, occurred across multiple districts. | https://www.who.int/emergencies/disease-outbreak-news/item/plague---madagascar
+Third pandemic introduction to Madagascar | 1898 | Toamasina, Madagascar | -18.149 | 49.402 | Plague was introduced to Madagascar in 1898 and became endemic in the central highlands. | https://en.wikipedia.org/wiki/History_of_plague
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Yersinia pestis is a naturally occurring bacterium maintained in rodent-flea cycles. | https://www.who.int/news-room/fact-sheets/detail/plague
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Plague fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/plague | 2026-11-29
+WHO Plague Q&A | WHO | https://www.who.int/news-room/questions-and-answers/item/plague | 2026-11-29
+CDC Plague | CDC | https://www.cdc.gov/plague/index.html | 2026-11-29
+History of plague | Wikipedia | https://en.wikipedia.org/wiki/History_of_plague | 2026-11-29
+WHO Madagascar plague outbreak | WHO | https://www.who.int/emergencies/disease-outbreak-news/item/plague---madagascar | 2026-11-29
+Clinical Microbiology Reviews Yersinia pestis | ASM | https://journals.asm.org/doi/10.1128/cmr.00044-19 | 2026-11-29
+
+=====
+
+ID: pneumonic-plague
+NAME: Pneumonic plague
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Yersinia pestis (bacterium)
+CLASS_LINE: Bacterial pneumonia form of plague, spreads by respiratory droplets
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Severe lung infection with Yersinia pestis
+- who is affected: Anyone who inhales infectious respiratory particles or develops secondary pneumonia from another form of plague
+- how it enters the body: Inhalation of respiratory droplets from an infected person or animal, or spread to the lungs from untreated bubonic or septicemic plague
+- incubation: Can be as short as 24 hours; typically 1 to 3 days
+- illness length: Rapid progression; death within days if untreated
+- case fatality: Nearly always fatal if untreated; high recovery rates if treated within 24 hours of symptom onset
+- vaccine or antidote: No widely available vaccine for the general public; antibiotics are effective
+- classification: Most virulent form of plague; person-to-person transmissible
+
+OVERVIEW: Pneumonic plague is the most virulent form of plague. It infects the lungs and can spread from person to person through respiratory droplets. Untreated pneumonic plague is almost always fatal, but prompt antibiotics lead to high recovery rates.
+
+WHAT_IT_DOES_IN_THE_BODY: Bacteria infect the lungs and cause severe pneumonia. The infection can rapidly progress to respiratory failure and death if untreated.
+
+SYMPTOMS:
+- Sudden fever and chills
+- Headache and weakness
+- Cough, often with bloody sputum
+- Chest pain
+- Shortness of breath
+- Rapid progression to severe pneumonia
+
+HOW_IT_SPREADS:
+- Respiratory droplets from a person with pneumonic plague
+- Inhalation of aerosols from infected animals
+- Secondary progression from untreated bubonic or septicemic plague
+- Not transmitted by fleas once it is the pneumonic form
+
+TREATMENT:
+- Immediate antibiotics
+- Isolation with droplet precautions
+- Supportive care including oxygen
+- Prophylactic antibiotics for close contacts
+- Early treatment within 24 hours of symptom onset is critical
+
+PROTECTIVE_ACTIONS:
+- Isolate suspected cases with droplet precautions
+- Provide antibiotics to close contacts
+- Avoid close contact with coughing patients in endemic areas
+- Seek immediate medical care for fever and cough after possible exposure
+- Follow public health guidance during outbreaks
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of infectious respiratory particles | 1 | 3
+2. Incubation | 1 | 3 | Short asymptomatic period; not contagious before symptoms | 1 | 3
+3. Early illness | 1 | 2 | Sudden fever, cough, and weakness | 1 | 2
+4. Progressive pneumonia | 2 | 3 | Bloody sputum, chest pain, and severe breathing difficulty | 1 | 2
+5. Outcome | 3 | 5 | Death if untreated or recovery with prompt antibiotics | NONE | NONE
+
+SPREAD_STEPS:
+1. Index case | 0 | First pneumonic case appears, often secondary to bubonic or from animal exposure
+2. Household spread | 2 | Close contacts develop illness within 1 to 3 days
+3. Community growth | 7 | Additional cases appear if isolation is delayed
+4. Control | 14 | Isolation, antibiotics for cases and contacts, and surveillance reduce new cases
+5. Resolution | 30 | No new cases after monitoring period
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 1.0
+R0_TYPICAL: 1.3
+R0_HIGH: 2.0
+R0_SETTING: Close-contact household and healthcare transmission
+SERIAL_INTERVAL_DAYS: 3
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 3
+CFR_WITH_CARE: 0.10
+CFR_WITH_CARE_SETTING: Antibiotics started within 24 hours of symptom onset
+CFR_WITHOUT_CARE: 1.00
+CFR_WITHOUT_CARE_SETTING: Untreated pneumonic plague
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 3
+INTERVENTION_R_REDUCTION_PERCENT: 80
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 14
+LARGEST_OUTBREAK_NAME: Madagascar 2017
+LARGEST_OUTBREAK_CASES: 2417
+LARGEST_OUTBREAK_DEATHS: 209
+LARGEST_OUTBREAK_DURATION_DAYS: 90
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/plague
+
+HISTORY:
+Madagascar 2017 | 2017 | Antananarivo and other districts, Madagascar | -18.879 | 47.507 | A large urban outbreak with 2,417 cases, of which about 77 percent were clinically classified as pneumonic. | https://www.who.int/emergencies/disease-outbreak-news/item/plague---madagascar
+Manchurian pneumonic plague | 1910-1911 | Manchuria, China | 45.750 | 126.650 | A major pneumonic plague epidemic in Manchuria caused tens of thousands of deaths. | https://en.wikipedia.org/wiki/History_of_plague
+Madagascar endemic activity | ongoing | Central highlands, Madagascar | -18.879 | 47.507 | Madagascar reports hundreds of plague cases annually, with periodic pneumonic outbreaks. | https://www.who.int/news-room/fact-sheets/detail/plague
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Pneumonic plague arises from Yersinia pestis infection that reaches the lungs. | https://www.who.int/news-room/fact-sheets/detail/plague
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Plague fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/plague | 2026-11-29
+WHO Plague Q&A | WHO | https://www.who.int/news-room/questions-and-answers/item/plague | 2026-11-29
+CDC Plague | CDC | https://www.cdc.gov/plague/index.html | 2026-11-29
+WHO Madagascar plague outbreak | WHO | https://www.who.int/emergencies/disease-outbreak-news/item/plague---madagascar | 2026-11-29
+History of plague | Wikipedia | https://en.wikipedia.org/wiki/History_of_plague | 2026-11-29
+Clinical Microbiology Reviews Yersinia pestis | ASM | https://journals.asm.org/doi/10.1128/cmr.00044-19 | 2026-11-29
+
+=====
+
+ID: novichok
+NAME: Novichok class
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Novichok-class organophosphate nerve agents
+CLASS_LINE: Persistent nerve agent class, not contagious
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release. Whole-number minutes are used.
+
+FACTS:
+- type: Organophosphate nerve agent class developed in the Soviet Union
+- who is affected: Anyone exposed to liquid or aerosol
+- how it enters the body: Skin absorption or inhalation
+- incubation: Symptoms begin within minutes of significant exposure
+- illness length: Severe exposure can be fatal within minutes to hours; survivors may recover over days to weeks
+- case fatality: High with significant exposure if untreated
+- vaccine or antidote: Atropine and pralidoxime are used as antidotes with supportive care
+- classification: Schedule 1 chemicals under the Chemical Weapons Convention; banned for warfare
+
+OVERVIEW: Novichok refers to a class of nerve agents developed in the Soviet Union. They inhibit acetylcholinesterase and produce a cholinergic crisis. They were used in the 2018 poisoning of Sergei and Yulia Skripal in Salisbury, United Kingdom, and in a related incident in Amesbury. They do not spread from person to person.
+
+WHAT_IT_DOES_IN_THE_BODY: Novichok agents inhibit acetylcholinesterase, causing accumulation of acetylcholine and a cholinergic crisis. Effects include excessive secretions, muscle twitching, seizures, and respiratory failure.
+
+SYMPTOMS:
+- Pinpoint pupils and eye pain
+- Excessive secretions and sweating
+- Muscle twitching and weakness
+- Difficulty breathing
+- Confusion and drowsiness
+- Convulsions and respiratory arrest in severe cases
+
+HOW_IT_SPREADS:
+- Skin contact with liquid
+- Inhalation of aerosol
+- Contact with contaminated surfaces or objects
+- Not transmitted from person to person
+- Secondary contamination risk remains until decontamination
+
+TREATMENT:
+- Immediate removal from exposure and decontamination
+- Administration of atropine and pralidoxime under medical supervision
+- Supportive care including airway management
+- Prompt medical care improves survival
+- No general-public vaccine available
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with any liquid or contaminated surfaces
+- Remove clothing carefully and bag it
+- Wash exposed skin thoroughly
+- Move away from the contaminated area
+- Seek emergency medical care immediately
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Skin or eye contact with Novichok liquid or inhalation of aerosol | 15 | 60
+2. Onset | 5 | 15 | Symptoms such as eye pain, sweating, and muscle twitching begin within minutes | 15 | 60
+3. Progression | 15 | 30 | Excessive secretions and breathing difficulty develop | 10 | 45
+4. Crisis | 30 | 120 | Severe exposure can lead to convulsions and respiratory failure | 10 | 60
+5. Outcome | 60 | 240 | Death from respiratory failure if untreated in severe cases, or recovery with prompt antidote and supportive care | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Liquid is deposited on a surface or object; immediate contact hazard forms
+2. Persistence | 15 | Liquid remains on the surface; residual contamination persists
+3. Avoidance | 30 | People avoid the area; contaminated items are secured
+4. Response | 60 | Responders establish decontamination and isolation zones; medical treatment is provided
+5. Resolution | 1440 | Surfaces are decontaminated and the hazard area is cleared after verification
+
+NON_SPREADING_HAZARD_SCALE: Novichok agents are persistent. The initial hazard area is defined by the liquid deposition. The contact hazard on surfaces can remain for hours to days depending on conditions and shrinks only with decontamination. Protective actions focus on avoiding contact and thorough decontamination. The hazard area does not expand after the release ends. Scale relative to initial area: 1.0 at release, 0.9 during persistence, 0.6 during avoidance, 0.3 during response, 0.1 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Salisbury poisoning | 2018 | Salisbury, United Kingdom | 51.069 | -1.795 | Sergei and Yulia Skripal were poisoned with a Novichok nerve agent on 4 March 2018; OPCW confirmed the identity of the agent. | https://www.gov.uk/government/news/novichok-nerve-agent-use-in-salisbury-uk-government-response
+Amesbury incident | 2018 | Amesbury, United Kingdom | 51.170 | -1.770 | Dawn Sturgess died after exposure to Novichok from a discarded perfume bottle linked to the Salisbury attack. | https://www.gov.uk/government/speeches/pm-statement-on-the-salisbury-investigation-5-september-2018
+OPCW confirmation | 2018 | The Hague, Netherlands | 52.071 | 4.300 | OPCW designated laboratories confirmed the UK findings that a Novichok nerve agent of high purity was used in Salisbury. | https://www.opcw.org/
+
+PINS_ORIGIN:
+Soviet development | 1970s-1980s | Soviet Union | 55.756 | 37.617 | Novichok agents were developed in the Soviet Union under a program codenamed FOLIANT. | https://www.gov.uk/government/speeches/pm-statement-on-the-salisbury-investigation-5-september-2018
+
+PINS_DEVELOPED:
+Soviet program | 1970s-1980s | Soviet Union | 55.756 | 37.617 | Developed by Soviet scientists in the 1970s and 1980s. | https://www.gov.uk/government/speeches/pm-statement-on-the-salisbury-investigation-5-september-2018
+
+PINS_POSSESSION:
+Russia | reported | Russia is assessed by the United Kingdom to have produced and retained Novichok agents after signing the Chemical Weapons Convention. | 2018 | UK Government | https://www.gov.uk/government/speeches/pm-statement-on-the-salisbury-investigation-5-september-2018 | NONE
+United States | declared | Declared chemical weapons stockpiles destroyed under OPCW verification; no declared Novichok possession. | 2023-07 | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | last declared stockpile destroyed 2023-07
+
+SOURCES:
+UK Government Salisbury response | UK Government | https://www.gov.uk/government/news/novichok-nerve-agent-use-in-salisbury-uk-government-response | 2026-11-29
+OPCW Salisbury confirmation | OPCW | https://www.opcw.org/ | 2026-11-29
+UK PM statement on Salisbury investigation | UK Government | https://www.gov.uk/government/speeches/pm-statement-on-the-salisbury-investigation-5-september-2018 | 2026-11-29
+OPCW addition of Novichoks to CWC | US State Department | https://2017-2021-translations.state.gov/2019/12/06/under-the-chemical-weapons-convention-nations-act-to-prevent-further-use-of-deadly-novichok-nerve-agents/ | 2026-11-29
+OPCW confirmation of stockpile destruction | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2026-11-29
+Arms Control Association chemical weapons status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+
+=====
+
+ID: q-fever
+NAME: Q fever
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Coxiella burnetii (bacterium)
+CLASS_LINE: Zoonotic bacterial disease, highly infectious by aerosol, not normally person to person
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release or exposure for hazard stages; illness progression uses larger minute values corresponding to days.
+
+FACTS:
+- type: Bacterial zoonosis caused by Coxiella burnetii
+- who is affected: Anyone exposed to contaminated aerosols from infected animals
+- how it enters the body: Inhalation of contaminated dust or aerosols
+- incubation: Usually 2 to 3 weeks
+- illness length: Acute illness lasts days to weeks; chronic forms can last months to years
+- case fatality: Low for acute illness (about 1 to 2 percent); higher for untreated chronic endocarditis
+- vaccine or antidote: Vaccine available in some countries for high-risk groups; doxycycline is the primary treatment
+- classification: Category B bioterrorism agent (CDC); naturally occurring zoonosis
+
+OVERVIEW: Q fever is caused by Coxiella burnetii, a bacterium that infects livestock such as goats, sheep, and cattle. People usually become infected by breathing in contaminated dust. It is highly infectious by aerosol but does not normally spread from person to person. About half of infected people develop flu-like symptoms.
+
+WHAT_IT_DOES_IN_THE_BODY: Inhaled bacteria infect cells and can cause flu-like illness, pneumonia, or hepatitis. A small proportion of people develop chronic infection, most often endocarditis, months to years later.
+
+SYMPTOMS:
+- High fever and chills
+- Severe headache
+- Fatigue and muscle aches
+- Cough
+- Nausea
+- Pneumonia or hepatitis in some cases
+- Chronic fatigue in some survivors
+
+HOW_IT_SPREADS:
+- Inhalation of aerosols or dust contaminated by infected animal birth products, urine, feces, or milk
+- Not normally transmitted from person to person
+- Rare transmission by blood transfusion or from mother to fetus
+- Bacteria can survive for long periods in the environment
+
+TREATMENT:
+- Doxycycline for acute illness
+- Longer combination antibiotic therapy for chronic Q fever
+- Supportive care
+- Most mild cases recover without treatment
+- No routine vaccine in the United States
+
+PROTECTIVE_ACTIONS:
+- Avoid exposure to livestock birth products and contaminated dust
+- Use respiratory protection in high-risk occupational settings
+- Seek medical care for fever after possible exposure
+- Follow public health guidance after a suspected intentional release
+- Pasteurization of milk reduces risk from dairy products
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of contaminated aerosol or dust | 20160 | 30240
+2. Incubation | 20160 | 30240 | Asymptomatic period lasting typically 2 to 3 weeks | 20160 | 30240
+3. Early illness | 20160 | 25920 | Flu-like symptoms such as fever, headache, and fatigue begin | 10080 | 20160
+4. Progressive | 25920 | 40320 | Pneumonia or hepatitis may develop in some cases | 7200 | 14400
+5. Outcome | 30240 | 86400 | Recovery in most cases or progression to chronic infection in a small proportion | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Aerosol is released or contaminated dust is generated; immediate inhalation hazard forms
+2. Dispersion | 15 | Aerosol dilutes and settles; environmental contamination can persist
+3. Avoidance | 60 | People leave the area or use respiratory protection
+4. Response | 240 | Public health identifies exposures and arranges antibiotics and surveillance
+5. Resolution | 1440 | Airborne hazard has largely cleared; residual environmental risk is addressed
+
+NON_SPREADING_HAZARD_SCALE: Q fever does not normally spread person to person. An aerosol release creates a short-lived airborne hazard that shrinks as the bacteria settle and disperse. Environmental contamination can persist longer. Protective actions focus on avoidance of the plume, respiratory protection, and antibiotics. The hazard area does not expand after a release ends. Scale relative to initial area: 1.0 at release, 0.6 during dispersion, 0.3 during avoidance, 0.15 during response, 0.05 after resolution of the airborne phase.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Netherlands outbreak | 2007-2010 | Netherlands | 52.132 | 5.291 | A large outbreak linked to goat farms caused thousands of human cases. | https://www.cdc.gov/q-fever/about/index.html
+Natural livestock exposures | ongoing | Various livestock areas worldwide | 40.000 | -95.000 | Occupational and environmental exposures occur among people working with goats, sheep, and cattle. | https://www.cdc.gov/q-fever/about/index.html
+Historical research interest | 1940s-1960s | United States | 38.907 | -77.037 | Coxiella burnetii was studied in historical biological weapons research programs; offensive programs were later terminated. | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Coxiella burnetii is a naturally occurring bacterium maintained in livestock. | https://www.cdc.gov/q-fever/about/index.html
+
+PINS_DEVELOPED:
+Historical research | 1940s-1960s | United States | 38.907 | -77.037 | Studied in historical biological weapons research; offensive programs ended. | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance
+
+PINS_POSSESSION:
+United States | reported | Included Q fever in historical biological weapons research; offensive program ended in 1969. | 1969-11 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1969
+Soviet Union | reported | Conducted research on Coxiella burnetii as part of its biological weapons program; program later terminated. | 1992 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended early 1990s
+
+SOURCES:
+CDC About Q fever | CDC | https://www.cdc.gov/q-fever/about/index.html | 2026-11-29
+CDC Q fever case definition | CDC | https://ndc.services.cdc.gov/case-definitions/q-fever-1999/ | 2026-11-29
+Arms Control Association CBW status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+WHO Q fever information | WHO | https://www.who.int/news-room/fact-sheets/detail/q-fever | 2026-11-29
+Australian Centre for Disease Control Q fever | Australian CDC | https://www.cdc.gov.au/topics/q-fever-health-professionals | 2026-11-29
+CDC Q fever fact sheet | CDC | https://stacks.cdc.gov/view/cdc/107931 | 2026-11-29
+
+=====
+END OF SECTION 6
+Items completed: 4 (bubonic-plague, pneumonic-plague, novichok, q-fever)
+Disease times are in DAYS. Non-spreading agent times are in MINUTES.
+Public-education facts only. No production details, no LD50 values, no facility locations.

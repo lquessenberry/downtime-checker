@@ -1,0 +1,39 @@
+{
+  "accepted_files": [
+    "section-03.txt",
+    "section-06.txt",
+    "section-09.txt"
+  ],
+  "accepted_ids": [
+    "marburg",
+    "nipah",
+    "hantavirus-pulmonary-syndrome",
+    "lassa-fever",
+    "sars",
+    "mers",
+    "covid-19",
+    "influenza-1918",
+    "sarin",
+    "vx",
+    "sulfur-mustard",
+    "chlorine"
+  ],
+  "not_accepted": {
+    "section-01.txt": "Earlier draft of batch 1 (Marburg, Nipah, Hantavirus, Lassa). Replaced by section-03.txt.",
+    "section-02.txt": "First correction of batch 1. Replaced by section-03.txt.",
+    "section-04.txt": "Exact duplicate of section-03.txt. Not a new batch.",
+    "section-05.txt": "Earlier draft of batch 2 (SARS, MERS, COVID-19, 1918 influenza). Replaced by section-06.txt.",
+    "section-07.txt": "Section 4 weapons (anthrax, ricin, botulinum toxin, tularemia) is not accepted yet: history too short or filler, 0.0,0.0 coordinates, possession rows are not countries, and sources are thin. Waiting on a corrected file.",
+    "section-08.txt": "Earlier draft of section 3 weapons (sarin, VX, sulfur mustard, chlorine) with day=0 times. Replaced by section-09.txt (times in minutes)."
+  },
+  "notes": {
+    "time_units": {
+      "section-03.txt": "Person and spread step times are days since exposure.",
+      "section-06.txt": "Person and spread step times are days since exposure.",
+      "section-09.txt": "TIME NOTE: whole-number minutes since release.",
+      "section-07.txt": "Uses suffixes such as '30 min', '1 h', '1 d' (file not accepted yet)."
+    },
+    "r0_below_one": "Nipah, Hantavirus pulmonary syndrome, and MERS have R0 below 1. Convert as contact-branching with C<1 so outbreaks fade out.",
+    "influenza_1918_cfr": "Keep the sourced CDC 10 percent figure (upper-end) and flag it in the report."
+  }
+}

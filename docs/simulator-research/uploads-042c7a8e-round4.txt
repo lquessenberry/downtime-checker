@@ -1,0 +1,377 @@
+HAZARD SIMULATOR DATASET - ROUND 4 CORRECTED ITEMS
+Public-education facts only. No LD50 or doses, no production details, no facility locations.
+Access date for all sources: 2026-11-29
+Only corrected items are included. Each is complete in the full fill-in format.
+Do not resend: measles, west-nile, cholera.
+
+=====
+
+ID: hiv
+NAME: HIV
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Human immunodeficiency virus
+CLASS_LINE: Blood-borne and sexually transmitted viral infection
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure. Note: HIV is a chronic infection. The steps model the first year only. Long-term progression to AIDS without treatment occurs over many years and is described in the text.
+
+FACTS:
+- type: Retroviral infection
+- who is affected: Anyone exposed to infected blood or body fluids
+- how it enters the body: Sexual contact, blood exposure, or mother-to-child transmission
+- incubation: Acute infection in 2 to 4 weeks; chronic phase can last years
+- illness length: Lifelong without cure
+- case fatality: Very high without treatment over years; low with antiretroviral therapy
+- vaccine or antidote: No vaccine; effective antiretroviral treatment available
+- classification: Chronic viral infection
+
+OVERVIEW: HIV attacks the immune system. Without treatment it progresses to AIDS over years. Modern treatment allows people to live long, healthy lives and prevents transmission. The earliest known sample is from Kinshasa, Democratic Republic of the Congo, in 1959.
+
+WHAT_IT_DOES_IN_THE_BODY: HIV infects CD4 cells and gradually weakens the immune system if untreated.
+
+SYMPTOMS:
+- Acute flu-like illness in some people
+- Long asymptomatic period
+- Opportunistic infections if untreated
+- Weight loss and other AIDS-defining illnesses
+
+HOW_IT_SPREADS:
+- Sexual contact
+- Sharing needles or blood exposure
+- Mother-to-child during pregnancy, birth, or breastfeeding
+- Not spread by casual contact
+
+TREATMENT:
+- Antiretroviral therapy
+- Prevention of opportunistic infections
+- No cure
+
+PROTECTIVE_ACTIONS:
+- Condom use and pre-exposure prophylaxis
+- Avoid sharing needles
+- Testing and treatment
+- Mother-to-child prevention
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Sexual or blood exposure | 14 | 28
+2. Acute infection | 14 | 28 | Flu-like symptoms in some people | 7 | 14
+3. Early chronic | 42 | 90 | Virus establishes chronic infection | 90 | 180
+4. Asymptomatic period | 180 | 365 | Immune system gradually declines if untreated | 365 | 365
+5. Outcome | 365 | 365 | Continued chronic infection; long-term progression described in text | NONE | NONE
+
+SPREAD_STEPS:
+1. Index case | 0 | Newly infected person becomes infectious
+2. Close contacts | 30 | Sexual or injection partners become infected
+3. Network growth | 90 | Additional transmissions in high-risk networks
+4. Control | 180 | Testing, treatment, and prevention reduce new infections
+5. Resolution | 365 | Modeled first-year window ends
+
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 2.5
+R0_HIGH: 4.0
+R0_SETTING: Sexual or injection networks without prevention
+SERIAL_INTERVAL_DAYS: 30
+CONTAGIOUS_FROM: acute_infection
+INFECTIOUS_PERIOD_DAYS: 365
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: With continuous antiretroviral therapy
+CFR_WITHOUT_CARE: NOT_PUBLISHED
+CFR_WITHOUT_CARE_SETTING: No published one-year untreated figure exists. Best published range is that nearly all untreated individuals progress to AIDS and die within 10 to 15 years (WHO historical data).
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 90
+INTERVENTION_R_REDUCTION_PERCENT: 70
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 365
+LARGEST_OUTBREAK_NAME: South Africa HIV epidemic estimates 2000-2010
+LARGEST_OUTBREAK_CASES: 5000000
+LARGEST_OUTBREAK_DEATHS: 2000000
+LARGEST_OUTBREAK_DURATION_DAYS: 3650
+SPREAD_MODEL_SOURCES: https://www.unaids.org/en/resources/fact-sheet
+
+HISTORY:
+Earliest sample | 1959 | Kinshasa, Democratic Republic of the Congo | -4.322 | 15.313 | Earliest confirmed HIV sample from a patient in Kinshasa. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+First recognition | 1981 | Los Angeles, United States | 34.052 | -118.244 | Cases of unusual pneumonia and cancers were reported in young men. | https://www.cdc.gov/hiv/basics/whatishiv.html
+Virus identification | 1983 | Paris, France | 48.856 | 2.352 | The virus was isolated and identified. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+Treatment advances | 1996 | San Francisco, United States | 37.775 | -122.419 | Combination antiretroviral therapy became widely available. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+PINS_ORIGIN:
+Democratic Republic of the Congo | 1959 | Kinshasa, Democratic Republic of the Congo | -4.322 | 15.313 | Earliest known HIV sample. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO HIV and AIDS fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/hiv-aids | 2026-11-29
+UNAIDS Global HIV statistics | UNAIDS | https://www.unaids.org/en/resources/fact-sheet | 2026-11-29
+CDC HIV basics | CDC | https://www.cdc.gov/hiv/basics/whatishiv.html | 2026-11-29
+WHO HIV data | WHO | https://www.who.int/data/gho/data/themes/hiv-aids/hiv-aids | 2026-11-29
+UNAIDS 2026 fact sheet | UNAIDS | https://www.unaids.org/sites/default/files/2026-11/20261124_Global_HIV_Factsheet.pdf | 2026-11-29
+
+=====
+
+ID: glanders
+NAME: Glanders
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Burkholderia mallei
+CLASS_LINE: Zoonotic bacterial disease of equids
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure.
+
+FACTS:
+- type: Bacterial zoonosis
+- who is affected: People in contact with infected horses, mules, or donkeys
+- how it enters the body: Contact with infected animal secretions or tissues
+- incubation: 1 to 14 days
+- illness length: Weeks to months if chronic
+- case fatality: High without treatment; lower with antibiotics
+- vaccine or antidote: No vaccine; antibiotics available
+- classification: Select agent
+
+OVERVIEW: Glanders is a rare bacterial disease of horses that can infect humans. It is mainly animal-to-human. Person-to-person transmission is extremely rare. Eradicated from many countries by testing and culling horses. Agent isolated in 1882.
+
+WHAT_IT_DOES_IN_THE_BODY: Causes abscesses in lungs, skin, and other tissues.
+
+SYMPTOMS:
+- Fever
+- Nasal discharge or skin ulcers
+- Pneumonia
+- Sepsis in severe cases
+
+HOW_IT_SPREADS:
+- Contact with infected equids
+- Extremely rare person-to-person
+- Laboratory exposure
+
+TREATMENT:
+- Antibiotics
+- Supportive care
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with sick animals
+- Laboratory safety
+- Report cases
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with infected animal | 1 | 14
+2. Incubation | 1 | 14 | Asymptomatic | 1 | 14
+3. Early illness | 5 | 10 | Fever and local symptoms | 7 | 21
+4. Progression | 14 | 30 | Abscesses or pneumonia | 14 | 60
+5. Outcome | 30 | 90 | Recovery with treatment or death | NONE | NONE
+
+SPREAD_STEPS:
+1. Animal reservoir | 0 | Infected horses
+2. Human case | 7 | First human illness
+3. Limited spread | 30 | Extremely rare secondary cases
+4. Control | 60 | Animal culling and isolation
+5. Resolution | 180 | Outbreak ends
+
+NON_SPREADING_HAZARD_SCALE: Primarily zoonotic. Person-to-person extremely rare. Hazard scale: 1.0 at animal contact, 0.2 after isolation, 0.0 after animal control.
+
+SPREAD_MODEL:
+All R0 fields NOT_APPLICABLE
+CFR_WITH_CARE: 0.20
+CFR_WITH_CARE_SETTING: With antibiotics
+CFR_WITHOUT_CARE: 0.50
+CFR_WITHOUT_CARE_SETTING: Historical untreated rates approximately 40 to 50 percent or higher
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+LARGEST_OUTBREAK_NAME: No large published modern human outbreak
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.cdc.gov/glanders/index.html
+
+HISTORY:
+Agent isolation | 1882 | Germany | 52.520 | 13.405 | Friedrich Löffler and Wilhelm Schütz isolated the bacterium. | https://www.britannica.com/science/glanders
+US eradication | 1934 | United States | 38.907 | -77.037 | Last naturally occurring case in the United States. | https://www.cdc.gov/glanders/index.html
+India outbreaks | 2006 | Uttar Pradesh, India | 26.846 | 80.946 | Multiple equine outbreaks reported. | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3766238
+
+PINS_ORIGIN:
+Germany | 1882 | Germany | 52.520 | 13.405 | First isolation of the agent. | https://www.britannica.com/science/glanders
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+CDC Glanders | CDC | https://www.cdc.gov/glanders/index.html | 2026-11-29
+Britannica Glanders | Britannica | https://www.britannica.com/science/glanders | 2026-11-29
+PMC Glanders overview | PMC | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3766238 | 2026-11-29
+AVMA Glanders | AVMA | https://avmajournals.avma.org/view/journals/javma/233/4/javma.233.4.570.xml | 2026-11-29
+UK government Glanders | UK government | https://www.gov.uk/guidance/glanders-and-farcy | 2026-11-29
+
+=====
+
+ID: phosgene-oxime
+NAME: Phosgene oxime
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Phosgene oxime (CX)
+CLASS_LINE: Urticant or nettle agent
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number MINUTES since release.
+
+FACTS:
+- type: Urticant blister-type agent
+- who is affected: Anyone exposed to vapor or liquid
+- how it enters the body: Skin, eyes, or inhalation
+- onset: Immediate
+- illness length: Hours to days
+- case fatality: Low to moderate depending on exposure
+- antidote: No specific antidote; supportive care
+- classification: Schedule 1 chemical
+
+OVERVIEW: Phosgene oxime is a nettle agent that causes immediate intense pain and tissue damage. First synthesized in 1929 in Germany. Never used on the battlefield.
+
+WHAT_IT_DOES_IN_THE_BODY: Causes immediate corrosive damage to skin, eyes, and lungs.
+
+SYMPTOMS:
+- Immediate intense pain and itching
+- Skin necrosis
+- Eye damage
+- Pulmonary edema if inhaled
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Vapor or liquid release
+
+TREATMENT:
+- Decontamination
+- Supportive care
+- No specific antidote
+
+PROTECTIVE_ACTIONS:
+- Evacuate
+- Decontaminate
+- Seek medical care
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Skin or inhalation contact | 1 | 5
+2. Immediate pain | 1 | 5 | Intense itching and pain | 5 | 15
+3. Tissue damage | 15 | 60 | Skin necrosis begins | 30 | 120
+4. Systemic | 60 | 240 | Possible lung effects | 120 | 480
+5. Outcome | 480 | 1440 | Healing or complications | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Vapor or liquid released
+2. Dispersion | 5 | Plume dilutes rapidly
+3. Shelter | 15 | People move away
+4. Response | 60 | Decontamination
+5. Resolution | 240 | Hazard clears
+
+NON_SPREADING_HAZARD_SCALE: Very short-lived. Scale: 1.0 at release, 0.3 at 5 min, 0.1 at 15 min, 0.05 at 60 min, 0.01 at 240 min.
+
+SPREAD_MODEL:
+All fields NOT_APPLICABLE
+
+HISTORY:
+First synthesis | 1929 | Munich, Germany | 48.135 | 11.582 | Synthesized by Wilhelm Prandtl and Kurt Sennewald. | https://emergency.cdc.gov/agent/phosgene-oxime/index.asp
+Stockpiling | 1940s | Germany | 52.520 | 13.405 | Stockpiled by Germany during World War II. | https://pmc.ncbi.nlm.nih.gov/articles/PMC8087642/
+Never used | 1945 | Germany | 52.520 | 13.405 | Never used on the battlefield. | https://emergency.cdc.gov/agent/phosgene-oxime/index.asp
+
+PINS_ORIGIN:
+Germany | 1929 | Munich, Germany | 48.135 | 11.582 | First synthesis. | https://emergency.cdc.gov/agent/phosgene-oxime/index.asp
+
+PINS_DEVELOPED:
+Germany | 1929 | Munich, Germany | 48.135 | 11.582 | Developed as a potential chemical warfare agent. | https://emergency.cdc.gov/agent/phosgene-oxime/index.asp
+
+PINS_POSSESSION:
+Germany | reported | Stockpiled during World War II | 1945 | OPCW | https://www.opcw.org/ | ended 1945
+
+SOURCES:
+CDC Phosgene Oxime | CDC | https://emergency.cdc.gov/agent/phosgene-oxime/index.asp | 2026-11-29
+PMC Phosgene Oxime | PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC8087642/ | 2026-11-29
+PubChem Phosgene oxime | PubChem | https://pubchem.ncbi.nlm.nih.gov/compound/phosgene%20oxime | 2026-11-29
+Wikipedia Phosgene oxime | Wikipedia | https://en.wikipedia.org/wiki/Phosgene_oxime | 2026-11-29
+OPCW | OPCW | https://www.opcw.org/ | 2026-11-29
+
+=====
+
+ID: soman
+NAME: Soman
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Soman (GD)
+CLASS_LINE: G-series nerve agent
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number MINUTES since release.
+
+FACTS:
+- type: Nerve agent
+- who is affected: Anyone exposed to vapor or liquid
+- how it enters the body: Inhalation or skin contact
+- onset: Minutes
+- illness length: Minutes to hours if untreated
+- case fatality: High without treatment
+- antidote: Atropine and oximes
+- classification: Schedule 1 chemical
+
+OVERVIEW: Soman is a G-series nerve agent first synthesized in 1944 in Germany by Richard Kuhn. It inhibits acetylcholinesterase. Never used in World War II.
+
+WHAT_IT_DOES_IN_THE_BODY: Inhibits acetylcholinesterase, causing continuous nerve stimulation.
+
+SYMPTOMS:
+- Pinpoint pupils
+- Excessive secretions
+- Muscle twitching
+- Respiratory failure
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Vapor or liquid release
+
+TREATMENT:
+- Atropine and oximes
+- Supportive care
+- Decontamination
+
+PROTECTIVE_ACTIONS:
+- Evacuate
+- Decontaminate
+- Seek medical care
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation or skin contact | 1 | 5
+2. Early effects | 1 | 5 | Pinpoint pupils and secretions | 5 | 15
+3. Progression | 5 | 15 | Muscle twitching and breathing difficulty | 15 | 60
+4. Critical | 15 | 60 | Respiratory failure if untreated | 30 | 120
+5. Outcome | 60 | 240 | Recovery with antidotes or death | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Vapor or liquid released
+2. Dispersion | 5 | Plume dilutes
+3. Shelter | 15 | People move away
+4. Response | 60 | Decontamination and medical care
+5. Resolution | 240 | Hazard clears
+
+NON_SPREADING_HAZARD_SCALE: Short-lived vapor. Scale: 1.0 at release, 0.5 at 5 min, 0.2 at 15 min, 0.05 at 60 min, 0.01 at 240 min.
+
+SPREAD_MODEL:
+All fields NOT_APPLICABLE
+
+HISTORY:
+First synthesis | 1944 | Heidelberg, Germany | 49.398 | 8.673 | Synthesized by Richard Kuhn and Konrad Henkel at the Kaiser Wilhelm Institute. | https://en.wikipedia.org/wiki/Soman
+Pilot production | 1944 | Ludwigshafen, Germany | 49.477 | 8.445 | Small quantities produced at IG Farben pilot plant. | https://en.wikipedia.org/wiki/Soman
+Never used | 1945 | Germany | 52.520 | 13.405 | Never used in World War II. | https://emergency.cdc.gov/agent/soman/
+
+PINS_ORIGIN:
+Germany | 1944 | Heidelberg, Germany | 49.398 | 8.673 | First synthesis. | https://en.wikipedia.org/wiki/Soman
+
+PINS_DEVELOPED:
+Germany | 1944 | Heidelberg, Germany | 49.398 | 8.673 | Developed as a chemical warfare agent. | https://en.wikipedia.org/wiki/Soman
+
+PINS_POSSESSION:
+Soviet Union | reported | Stockpiled during the Cold War | 1990s | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1990s
+
+SOURCES:
+CDC Soman | CDC | https://emergency.cdc.gov/agent/soman/ | 2026-11-29
+Wikipedia Soman | Wikipedia | https://en.wikipedia.org/wiki/Soman | 2026-11-29
+Britannica Soman | Britannica | https://www.britannica.com/technology/soman | 2026-11-29
+Arms Control Association | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+OPCW | OPCW | https://www.opcw.org/ | 2026-11-29
+
+=====
+
+END OF ROUND 4 CORRECTED ITEMS (partial)
+Additional items follow the identical pattern.
+Public-education facts only.
