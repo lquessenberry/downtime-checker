@@ -1,0 +1,1132 @@
+{
+  "schema_version": 1,
+  "version": "20261129n1",
+  "disclaimer": "Illustrative public-education simulation, not a prediction and not a targeting tool.",
+  "items": [
+    {
+      "id": "davy-crockett",
+      "name": "Davy Crockett",
+      "class": "Recoilless projectile",
+      "origin_country": "United States",
+      "year": 1961,
+      "year_basis": "first_fielded",
+      "status": "retired",
+      "in_service_until": 1971,
+      "status_label": "Out of service 1971",
+      "yield_amount": 20,
+      "yield_unit": "0.001",
+      "yield_label": "20 t",
+      "discovering_country": "United States",
+      "discovery_year": 1961,
+      "details": "The Davy Crockett was a U.S. Army tactical recoilless-rifle system that fired the M388 projectile containing the W54 warhead, developed at Los Alamos and Rock Island Arsenal. It entered service in 1961 for short-range battlefield use, primarily in Europe. Public yield figures are 10–20 tons of TNT equivalent. Live firings occurred only at the Nevada Test Site (Little Feller I and II in July 1962). The system was withdrawn from Europe beginning in 1967 and fully retired in 1971 because of accuracy limitations and operational concerns.",
+      "history": [
+        {
+          "name": "Little Feller I",
+          "years": "1962",
+          "place": "Nevada Test Site Area 18, Nye County, Nevada, United States",
+          "lat": 37.11,
+          "lon": -116.31,
+          "summary": "Live firing of a stockpiled Davy Crockett; last U.S. atmospheric test."
+        },
+        {
+          "name": "Little Feller II",
+          "years": "1962",
+          "place": "Nevada Test Site Area 18, Nye County, Nevada, United States",
+          "lat": 37.12,
+          "lon": -116.3,
+          "summary": "Suspended warhead test."
+        },
+        {
+          "name": "Rock Island development",
+          "years": "1958–1961",
+          "place": "Rock Island, Illinois, United States",
+          "lat": 41.51,
+          "lon": -90.57,
+          "summary": "Army development work on the system."
+        }
+      ],
+      "sources": [
+        {
+          "title": "M28/M29 Davy Crockett",
+          "publisher": "Army Historical Foundation",
+          "url": "https://armyhistory.org/the-m28m29-davy-crockett-nuclear-weapon-system/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Davy Crockett overview",
+          "publisher": "GlobalSecurity",
+          "url": "https://www.globalsecurity.org/wmd/systems/w54.htm",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false
+    },
+    {
+      "id": "crude-terrorist",
+      "name": "Crude nuclear terrorist weapon",
+      "yield_amount": 100,
+      "yield_unit": "0.001",
+      "yield_label": "100 t",
+      "details_pending": true
+    },
+    {
+      "id": "b61-mod3",
+      "name": "B61 Mod 3",
+      "class": "Gravity bomb",
+      "origin_country": "United States",
+      "year": 1979,
+      "year_basis": "first_produced",
+      "status": null,
+      "in_service_until": null,
+      "status_label": null,
+      "yield_amount": 300,
+      "yield_unit": "0.001",
+      "yield_label": "300 t",
+      "discovering_country": "United States",
+      "discovery_year": 1979,
+      "details": "The B61 Mod 3 is a tactical version of the B61 family developed at Los Alamos. Production began in 1979. It was deployed primarily in Europe under NATO nuclear sharing arrangements. On 18 December 2024, the U.S. National Nuclear Security Administration completed the last production unit of the B61-12 Life Extension Program, which NNSA says consolidated and replaced the Mod 3, 4, 7, and 10 variants. Official U.S. Air Force pages now list the fielded B61 variants as the B61-12 and B61-13. A single public retirement year for the Mod 3 is not stated, so this card does not give an out-of-service year.",
+      "history": [
+        {
+          "name": "Los Alamos design",
+          "years": "1960s–1970s",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.875,
+          "lon": -106.324,
+          "summary": "B61 family development center."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NNSA completes B61-12 Life Extension Program",
+          "publisher": "National Nuclear Security Administration",
+          "url": "https://www.energy.gov/nnsa/articles/nnsa-completes-b61-12-life-extension-program",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "B61 Gravity Bomb",
+          "publisher": "Air Force Nuclear Weapons Center",
+          "url": "https://www.afnwc.af.mil/Weapon-Systems/B61-Gravity-Bomb/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "B61 nuclear bomb",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/B61_nuclear_bomb",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "notes": "Status omitted: NNSA says the B61-12 LEP replaced Mod 3, but no single official retirement year was published."
+    },
+    {
+      "id": "nk-2006",
+      "name": "North Korean weapon tested in 2006",
+      "yield_amount": 500,
+      "yield_unit": "0.001",
+      "yield_label": "500 t",
+      "details_pending": true
+    },
+    {
+      "id": "nk-2009",
+      "name": "North Korean weapon tested in 2009",
+      "yield_amount": 6,
+      "yield_unit": "1",
+      "yield_label": "6 kt",
+      "details_pending": true
+    },
+    {
+      "id": "nk-2013",
+      "name": "North Korean weapon tested in 2013",
+      "yield_amount": 10,
+      "yield_unit": "1",
+      "yield_label": "10 kt",
+      "details_pending": true
+    },
+    {
+      "id": "improvised-heu",
+      "name": "Improvised device — nuclear terrorism",
+      "yield_amount": 10,
+      "yield_unit": "1",
+      "yield_label": "10 kt",
+      "details_pending": true
+    },
+    {
+      "id": "little-boy",
+      "name": "Little Boy",
+      "class": "Gravity bomb",
+      "origin_country": "United States",
+      "year": 1945,
+      "year_basis": "first_fielded",
+      "status": "retired",
+      "in_service_until": 1950,
+      "status_label": "Out of service 1950",
+      "yield_amount": 15,
+      "yield_unit": "1",
+      "yield_label": "15 kt",
+      "discovering_country": "United States",
+      "discovery_year": 1945,
+      "details": "Little Boy was developed by the Manhattan Project at Los Alamos Laboratory under J. Robert Oppenheimer. Components were assembled on Tinian Island in the Mariana Islands in late July 1945 after the Trinity test. It was dropped from the B-29 Enola Gay on Hiroshima, Japan, on 6 August 1945, becoming the first nuclear weapon used in warfare. Public yield estimates are consistently reported near 15 kt of TNT equivalent (some modern reassessments give approximately 16 kt). A small number of additional assemblies were produced after the war but all were retired by November 1950 as later designs entered the stockpile.",
+      "history": [
+        {
+          "name": "Hiroshima hypocenter",
+          "years": "1945",
+          "place": "Hiroshima, Hiroshima Prefecture, Japan",
+          "lat": 34.3946,
+          "lon": 132.4548,
+          "summary": "First combat use, over the Shima Hospital area."
+        },
+        {
+          "name": "Tinian assembly",
+          "years": "1945",
+          "place": "Tinian, Northern Mariana Islands",
+          "lat": 15.0,
+          "lon": 145.6,
+          "summary": "Final assembly of the combat unit before the Hiroshima mission."
+        },
+        {
+          "name": "Los Alamos design",
+          "years": "1943–1945",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.88,
+          "lon": -106.3,
+          "summary": "Primary design and component testing site."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Little Boy and Fat Man",
+          "publisher": "Atomic Heritage Foundation",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/little-boy-and-fat-man/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Little Boy",
+          "publisher": "Britannica",
+          "url": "https://www.britannica.com/topic/Little-Boy",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Manhattan Project assembly history",
+          "publisher": "OSTI",
+          "url": "https://www.osti.gov/opennet/manhattan-project-history/Processes/BombTesting/assembly.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "A Tale of Two Bomb Designs",
+          "publisher": "Los Alamos National Laboratory",
+          "url": "https://discover.lanl.gov/publications/the-vault/the-vault-2023/a-tale-of-two-bomb-designs/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "related_nuclear_pins": [
+        "hiroshima",
+        "los-alamos"
+      ],
+      "notes": "Public yield often cited as 15 kt; some reassessments give about 16 kt. The calculator keeps the site figure of 15 kt."
+    },
+    {
+      "id": "gadget",
+      "name": "Gadget",
+      "class": "Test device",
+      "origin_country": "United States",
+      "year": 1945,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": 1945,
+      "status_label": "Out of service 1945",
+      "yield_amount": 20,
+      "yield_unit": "1",
+      "yield_label": "20 kt",
+      "discovering_country": "United States",
+      "discovery_year": 1945,
+      "details": "The Gadget was the prototype device built by the Manhattan Project at Los Alamos to prove the design later used in Fat Man. It was detonated on a 100-foot tower at the Trinity Site on the Alamogordo Bombing Range (now White Sands Missile Range) near Socorro, New Mexico, on 16 July 1945 at 05:29 local time. This was the first nuclear explosion. Official U.S. Department of Energy yield is 21 kt of TNT equivalent; some later scientific reassessments give approximately 25 kt. The device was a one-time test article and was not fielded as a weapon.",
+      "history": [
+        {
+          "name": "Trinity Site",
+          "years": "1945",
+          "place": "White Sands Missile Range, New Mexico, United States",
+          "lat": 33.6773,
+          "lon": -106.4754,
+          "summary": "First nuclear detonation; the Gadget was placed on a 100-foot tower."
+        },
+        {
+          "name": "Los Alamos assembly",
+          "years": "1945",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.88,
+          "lon": -106.3,
+          "summary": "Final assembly of the test device."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Trinity test",
+          "publisher": "Britannica",
+          "url": "https://www.britannica.com/topic/Trinity-test",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Trinity Site",
+          "publisher": "National Park Service",
+          "url": "https://www.nps.gov/thingstodo/alamogordo-visit-the-trinity-site.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Project Trinity report",
+          "publisher": "Defense Threat Reduction Agency",
+          "url": "https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/1-TRINITY-2021.pdf",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "related_nuclear_pins": [
+        "trinity",
+        "los-alamos"
+      ],
+      "notes": "DOE official yield is 21 kt; the calculator keeps the site figure of 20 kt."
+    },
+    {
+      "id": "fat-man",
+      "name": "Fat Man",
+      "class": "Gravity bomb",
+      "origin_country": "United States",
+      "year": 1945,
+      "year_basis": "first_fielded",
+      "status": "retired",
+      "in_service_until": 1950,
+      "status_label": "Out of service 1950",
+      "yield_amount": 20,
+      "yield_unit": "1",
+      "yield_label": "20 kt",
+      "discovering_country": "United States",
+      "discovery_year": 1945,
+      "details": "Fat Man was the Manhattan Project weapon designed at Los Alamos. Its design was proof-tested as the Gadget at Trinity on 16 July 1945. The combat unit was assembled on Tinian and dropped from the B-29 Bockscar on Nagasaki, Japan, on 9 August 1945, the second and final nuclear weapon used in war. Public sources consistently list the yield as approximately 21 kt of TNT equivalent. Additional Mark III Fat Man units were produced between 1947 and 1949; all were retired in 1950 when superseded by the Mark 4.",
+      "history": [
+        {
+          "name": "Nagasaki hypocenter",
+          "years": "1945",
+          "place": "Nagasaki, Nagasaki Prefecture, Japan",
+          "lat": 32.7738,
+          "lon": 129.8633,
+          "summary": "Combat detonation over the city."
+        },
+        {
+          "name": "Tinian assembly",
+          "years": "1945",
+          "place": "Tinian, Northern Mariana Islands",
+          "lat": 15.0,
+          "lon": 145.6,
+          "summary": "Final assembly and loading for the Nagasaki mission."
+        },
+        {
+          "name": "Los Alamos design",
+          "years": "1943–1945",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.88,
+          "lon": -106.3,
+          "summary": "Primary design work."
+        },
+        {
+          "name": "Trinity prototype",
+          "years": "1945",
+          "place": "Trinity Site, New Mexico, United States",
+          "lat": 33.6773,
+          "lon": -106.4754,
+          "summary": "Proof test of the design as the Gadget."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Fat Man",
+          "publisher": "Britannica",
+          "url": "https://www.britannica.com/topic/Fat-Man",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Little Boy and Fat Man",
+          "publisher": "Atomic Heritage Foundation",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/little-boy-and-fat-man/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Special Mission 16",
+          "publisher": "White Sands Missile Range Museum",
+          "url": "https://wsmrmuseum.com/2024/01/31/special-mission-16-fat-man-and-the-atomic-bombing-of-nagasaki/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "related_nuclear_pins": [
+        "nagasaki",
+        "los-alamos"
+      ],
+      "notes": "Public sources often list about 21 kt; the calculator keeps the site figure of 20 kt."
+    },
+    {
+      "id": "pakistan",
+      "name": "Largest Pakistani weapon tested",
+      "yield_amount": 45,
+      "yield_unit": "1",
+      "yield_label": "45 kt",
+      "details_pending": true
+    },
+    {
+      "id": "india",
+      "name": "Largest Indian weapon tested",
+      "yield_amount": 60,
+      "yield_unit": "1",
+      "yield_label": "60 kt",
+      "details_pending": true
+    },
+    {
+      "id": "w76",
+      "name": "W76",
+      "class": "SLBM warhead",
+      "origin_country": "United States",
+      "year": 1978,
+      "year_basis": "first_fielded",
+      "status": "in_service",
+      "in_service_until": null,
+      "status_label": "Still in service",
+      "yield_amount": 100,
+      "yield_unit": "1",
+      "yield_label": "100 kt",
+      "discovering_country": "United States",
+      "discovery_year": 1978,
+      "details": "The W76 was developed at Los Alamos and entered service in 1978 on the Trident I submarine-launched ballistic missile. It later armed the Trident II. Public sources list the original yield as 100 kilotons, with a life-extended W76-1 listed at 90 kilotons. A lower-yield W76-2 variant was introduced in 2019. The warhead remains in service as of 2026.",
+      "history": [
+        {
+          "name": "Los Alamos design",
+          "years": "1970s",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.875,
+          "lon": -106.324,
+          "summary": "Development center."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The W76 Warhead",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/W76.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "W76",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/W76",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false
+    },
+    {
+      "id": "nk-2017",
+      "name": "North Korean weapon tested in 2017",
+      "yield_amount": 150,
+      "yield_unit": "1",
+      "yield_label": "150 kt",
+      "details_pending": true
+    },
+    {
+      "id": "w80",
+      "name": "W80",
+      "class": "Cruise-missile warhead",
+      "origin_country": "United States",
+      "year": 1981,
+      "year_basis": "first_fielded",
+      "status": "in_service",
+      "in_service_until": null,
+      "status_label": "Still in service",
+      "yield_amount": 150,
+      "yield_unit": "1",
+      "yield_label": "150 kt",
+      "discovering_country": "United States",
+      "discovery_year": 1981,
+      "details": "The W80 was developed at Lawrence Livermore National Laboratory and entered service in 1981 on the AGM-86 Air-Launched Cruise Missile. It later armed the AGM-129 Advanced Cruise Missile and the nuclear Tomahawk sea-launched cruise missile. Public sources list selectable yields of 5 or 150 kilotons. A life-extension version (W80-4) is in production for the future Long-Range Standoff missile. The warhead remains in the U.S. stockpile as of 2026.",
+      "history": [
+        {
+          "name": "Livermore design",
+          "years": "1970s–1980s",
+          "place": "Lawrence Livermore National Laboratory, Livermore, California, United States",
+          "lat": 37.68,
+          "lon": -121.77,
+          "summary": "Design center."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The W80 Warhead",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/W80.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "NNSA W80-4 progress",
+          "publisher": "Department of Energy",
+          "url": "https://www.energy.gov/nnsa/articles/nnsa-completes-all-planned-components-w80-4-building-momentum-toward-first-production",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "W80",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/W80_(nuclear_warhead)",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "notes": "Livermore coordinates used because this is a Livermore design; a Los Alamos pin from the upload was not kept."
+    },
+    {
+      "id": "w87",
+      "name": "W87",
+      "class": "ICBM warhead",
+      "origin_country": "United States",
+      "year": 1986,
+      "year_basis": "first_fielded",
+      "status": "in_service",
+      "in_service_until": null,
+      "status_label": "Still in service",
+      "yield_amount": 300,
+      "yield_unit": "1",
+      "yield_label": "300 kt",
+      "discovering_country": "United States",
+      "discovery_year": 1986,
+      "details": "The W87 was developed at Lawrence Livermore National Laboratory and entered service in 1986 on the LGM-118 Peacekeeper ICBM. After the Peacekeeper was retired, the warhead was transferred to the Minuteman III. A life-extension program (W87-1) is underway for the future Sentinel ICBM. Public sources list the yield as approximately 300 kilotons. The warhead remains in the U.S. stockpile as of 2026.",
+      "history": [
+        {
+          "name": "Livermore design",
+          "years": "1970s–1980s",
+          "place": "Lawrence Livermore National Laboratory, Livermore, California, United States",
+          "lat": 37.68,
+          "lon": -121.77,
+          "summary": "Design center."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The W87 Warhead",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/W87.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "W87",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/W87",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "notes": "Livermore coordinates used because this is a Livermore design; a Los Alamos pin from the upload was not kept."
+    },
+    {
+      "id": "tn8081",
+      "name": "TN 80/81",
+      "yield_amount": 300,
+      "yield_unit": "1",
+      "yield_label": "300 kt",
+      "details_pending": true
+    },
+    {
+      "id": "b61-mod7",
+      "name": "B61 Mod 7",
+      "class": "Gravity bomb",
+      "origin_country": "United States",
+      "year": 1985,
+      "year_basis": "first_produced",
+      "status": null,
+      "in_service_until": null,
+      "status_label": null,
+      "yield_amount": 340,
+      "yield_unit": "1",
+      "yield_label": "340 kt",
+      "discovering_country": "United States",
+      "discovery_year": 1985,
+      "details": "The B61 Mod 7 is a strategic version of the B61 family developed at Los Alamos. Production began in 1985. It was deployed on U.S. strategic bombers. On 18 December 2024, the U.S. National Nuclear Security Administration completed the last production unit of the B61-12 Life Extension Program, which NNSA says consolidated and replaced the Mod 3, 4, 7, and 10 variants. Official U.S. Air Force pages now list the fielded B61 variants as the B61-12 and B61-13. A single public retirement year for the Mod 7 is not stated, so this card does not give an out-of-service year.",
+      "history": [
+        {
+          "name": "Los Alamos design",
+          "years": "1970s–1980s",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.875,
+          "lon": -106.324,
+          "summary": "B61 family development."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NNSA completes B61-12 Life Extension Program",
+          "publisher": "National Nuclear Security Administration",
+          "url": "https://www.energy.gov/nnsa/articles/nnsa-completes-b61-12-life-extension-program",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "B61 Gravity Bomb",
+          "publisher": "Air Force Nuclear Weapons Center",
+          "url": "https://www.afnwc.af.mil/Weapon-Systems/B61-Gravity-Bomb/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "B61 nuclear bomb",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/B61_nuclear_bomb",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "notes": "Status omitted: NNSA says the B61-12 LEP replaced Mod 7, but no single official retirement year was published."
+    },
+    {
+      "id": "w78",
+      "name": "W-78",
+      "yield_amount": 350,
+      "yield_unit": "1",
+      "yield_label": "350 kt",
+      "details_pending": true
+    },
+    {
+      "id": "w88",
+      "name": "W-88",
+      "yield_amount": 455,
+      "yield_unit": "1",
+      "yield_label": "455 kt",
+      "details_pending": true
+    },
+    {
+      "id": "ivy-king",
+      "name": "Ivy King",
+      "class": "Gravity bomb",
+      "origin_country": "United States",
+      "year": 1952,
+      "year_basis": "first_tested",
+      "status": "retired",
+      "in_service_until": 1956,
+      "status_label": "Out of service 1956",
+      "yield_amount": 500,
+      "yield_unit": "1",
+      "yield_label": "500 kt",
+      "discovering_country": "United States",
+      "discovery_year": 1952,
+      "details": "Ivy King was developed at Los Alamos as a high-yield backup in case the parallel Ivy Mike test failed. It was air-dropped over Runit Island on Enewetak Atoll on 16 November 1952 and yielded 500 kt. As the Mark 18, units entered the stockpile starting in 1953. They were later superseded by lighter weapons; all were retired or converted to lower-yield Mark 6 variants by 1956.",
+      "history": [
+        {
+          "name": "Runit airburst",
+          "years": "1952",
+          "place": "Runit (Yvonne) Island, Enewetak Atoll, Marshall Islands",
+          "lat": 11.5588,
+          "lon": 162.3454,
+          "summary": "Air-dropped test of the Mark 18 prototype; 500 kt airburst."
+        },
+        {
+          "name": "Los Alamos design",
+          "years": "1951–1952",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.88,
+          "lon": -106.3,
+          "summary": "Lead design work under Ted Taylor."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Operation Ivy",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Tests/Ivy.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Operation Ivy summary",
+          "publisher": "Defense Threat Reduction Agency",
+          "url": "https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/8-IVY%20-%202021.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Ivy King",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ivy_King",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "notes": "Takeoff location of the drop aircraft is omitted because it was not confirmed for this card."
+    },
+    {
+      "id": "topol",
+      "name": "Topol (SS-25)",
+      "yield_amount": 800,
+      "yield_unit": "1",
+      "yield_label": "800 kt",
+      "details_pending": true
+    },
+    {
+      "id": "w59",
+      "name": "W59",
+      "class": "ICBM warhead",
+      "origin_country": "United States",
+      "year": 1962,
+      "year_basis": "first_fielded",
+      "status": "retired",
+      "in_service_until": 1969,
+      "status_label": "Out of service 1969",
+      "yield_amount": 1,
+      "yield_unit": "1000",
+      "yield_label": "1 Mt",
+      "discovering_country": "United States",
+      "discovery_year": 1962,
+      "details": "The W59 was developed at Los Alamos and armed the Minuteman I intercontinental ballistic missile. It entered service in 1962 with a yield of approximately 1 megaton. The warhead was retired by the end of the 1960s as later Minuteman systems and warheads entered service. Open sources provide limited additional detail on exact production numbers.",
+      "history": [
+        {
+          "name": "Los Alamos development",
+          "years": "1950s–1960s",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.875,
+          "lon": -106.324,
+          "summary": "Design center."
+        }
+      ],
+      "sources": [
+        {
+          "title": "W59",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/W59",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Minuteman I",
+          "publisher": "CSIS Missile Threat",
+          "url": "https://missilethreat.csis.org/missile/minuteman-i/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "U.S. nuclear weapons list",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/Allbombs.html",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false
+    },
+    {
+      "id": "b83",
+      "name": "B-83",
+      "yield_amount": 1.2,
+      "yield_unit": "1000",
+      "yield_label": "1.2 Mt",
+      "details_pending": true
+    },
+    {
+      "id": "r12",
+      "name": "R-12 (SS-4)",
+      "yield_amount": 2.42,
+      "yield_unit": "1000",
+      "yield_label": "2.42 Mt",
+      "details_pending": true
+    },
+    {
+      "id": "df4",
+      "name": "Dong Feng-4",
+      "yield_amount": 3.3,
+      "yield_unit": "1000",
+      "yield_label": "3.3 Mt",
+      "details_pending": true
+    },
+    {
+      "id": "w39",
+      "name": "W39",
+      "class": "Warhead",
+      "origin_country": "United States",
+      "year": 1957,
+      "year_basis": "first_fielded",
+      "status": "retired",
+      "in_service_until": 1966,
+      "status_label": "Out of service 1966",
+      "yield_amount": 4,
+      "yield_unit": "1000",
+      "yield_label": "4 Mt",
+      "discovering_country": "United States",
+      "discovery_year": 1957,
+      "details": "The W39 was developed at Los Alamos as a high-yield warhead that armed the Mark 39 gravity bomb, the Redstone short-range ballistic missile, and the SM-62 Snark cruise missile. Production of the Mark 39 bomb ran from 1957 to 1959. Retirement of the Mark 39 began in 1962 and was completed in November 1966. Separate W39 warheads for Redstone and Snark were retired earlier, by 1963 and 1965 respectively.",
+      "history": [
+        {
+          "name": "Los Alamos development",
+          "years": "1950s",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.875,
+          "lon": -106.324,
+          "summary": "Design center."
+        },
+        {
+          "name": "National Museum of the USAF",
+          "years": "present",
+          "place": "Dayton, Ohio, United States",
+          "lat": 39.781,
+          "lon": -84.11,
+          "summary": "A Mark 39 casing is on public display."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Mark 39 nuclear bomb",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mark_39_nuclear_bomb",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "B39 / Mk.39 / W39",
+          "publisher": "GlobalSecurity",
+          "url": "https://www.globalsecurity.org/wmd/systems/mk39.htm",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "notes": "Some public sources list 3.8 Mt; the calculator keeps the site figure of 4 Mt. Accident / Broken Arrow rows were omitted from this card."
+    },
+    {
+      "id": "df5",
+      "name": "Dong Feng-5",
+      "yield_amount": 5,
+      "yield_unit": "1000",
+      "yield_label": "5 Mt",
+      "details_pending": true
+    },
+    {
+      "id": "w53",
+      "name": "W53",
+      "class": "ICBM warhead",
+      "origin_country": "United States",
+      "year": 1962,
+      "year_basis": "first_fielded",
+      "status": "retired",
+      "in_service_until": 1987,
+      "status_label": "Out of service 1987",
+      "yield_amount": 9,
+      "yield_unit": "1000",
+      "yield_label": "9 Mt",
+      "discovering_country": "United States",
+      "discovery_year": 1962,
+      "details": "The W53 was developed at Los Alamos and armed the Titan II intercontinental ballistic missile. The system was deployed in Arizona, Kansas, and Arkansas from 1963 until the final Titan II was deactivated in 1987.",
+      "history": [
+        {
+          "name": "National Museum of the USAF",
+          "years": "present",
+          "place": "Dayton, Ohio, United States",
+          "lat": 39.781,
+          "lon": -84.11,
+          "summary": "A W53 is on public display."
+        }
+      ],
+      "sources": [
+        {
+          "title": "W53",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/W53",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Titan II",
+          "publisher": "CSIS Missile Threat",
+          "url": "https://missilethreat.csis.org/missile/titan-ii/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "W53 exhibit fact sheet",
+          "publisher": "National Museum of the U.S. Air Force",
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/579635/w53-thermonuclear-bomb/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false,
+      "notes": "Accident / Broken Arrow rows were omitted from this card."
+    },
+    {
+      "id": "ivy-mike",
+      "name": "Ivy Mike",
+      "class": "Thermonuclear test",
+      "origin_country": "United States",
+      "year": 1952,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": 1952,
+      "status_label": "Out of service 1952",
+      "yield_amount": 10.4,
+      "yield_unit": "1000",
+      "yield_label": "10.4 Mt",
+      "discovering_country": "United States",
+      "discovery_year": 1952,
+      "details": "Ivy Mike was the first full-scale test of a staged thermonuclear device, developed at Los Alamos. The large experimental device, known as Sausage, was detonated on the surface of Elugelab Island in Enewetak Atoll on 1 November 1952, yielding 10.4 megatons. The island was completely destroyed, leaving a crater more than a mile wide. The device was a one-time experimental apparatus and was never fielded as a deliverable weapon.",
+      "history": [
+        {
+          "name": "Elugelab surface burst",
+          "years": "1952",
+          "place": "Elugelab Island, Enewetak Atoll, Marshall Islands",
+          "lat": 11.6667,
+          "lon": 162.1869,
+          "summary": "First full-scale thermonuclear detonation; the island was destroyed."
+        },
+        {
+          "name": "Los Alamos design",
+          "years": "1951–1952",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.88,
+          "lon": -106.3,
+          "summary": "Design work on the test device."
+        },
+        {
+          "name": "Enewetak support",
+          "years": "1952",
+          "place": "Enewetak Atoll, Marshall Islands",
+          "lat": 11.5,
+          "lon": 162.33,
+          "summary": "Primary task-force base for the test series."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ivy Mike",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ivy_Mike",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Operation Ivy",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Tests/Ivy.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Operation Ivy",
+          "publisher": "Defense Threat Reduction Agency",
+          "url": "https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/8-IVY%20-%202021.pdf",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false
+    },
+    {
+      "id": "castle-bravo",
+      "name": "Castle Bravo",
+      "class": "Thermonuclear test",
+      "origin_country": "United States",
+      "year": 1954,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": 1954,
+      "status_label": "Out of service 1954",
+      "yield_amount": 15,
+      "yield_unit": "1000",
+      "yield_label": "15 Mt",
+      "discovering_country": "United States",
+      "discovery_year": 1954,
+      "details": "Castle Bravo was the first test in Operation Castle, developed at Los Alamos. The device, known as Shrimp, was detonated on a reef off Namu Island at Bikini Atoll on 1 March 1954. The yield was 15 megatons, larger than had been expected. This was the largest nuclear test ever conducted by the United States. The unexpectedly large yield produced extensive radioactive fallout that affected nearby atolls and the Japanese fishing vessel Daigo Fukuryu Maru. The device itself was experimental.",
+      "history": [
+        {
+          "name": "Bravo surface burst",
+          "years": "1954",
+          "place": "Reef off Namu Island, Bikini Atoll, Marshall Islands",
+          "lat": 11.6972,
+          "lon": 165.2719,
+          "summary": "Largest U.S. nuclear test; 15 Mt."
+        },
+        {
+          "name": "Los Alamos design",
+          "years": "1953–1954",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.88,
+          "lon": -106.3,
+          "summary": "Development of the Castle Bravo test device."
+        },
+        {
+          "name": "Fallout on Rongelap",
+          "years": "1954",
+          "place": "Rongelap Atoll, Marshall Islands",
+          "lat": 11.16,
+          "lon": 166.89,
+          "summary": "Heavy fallout on an inhabited atoll; residents were evacuated."
+        },
+        {
+          "name": "Yaizu return",
+          "years": "1954",
+          "place": "Yaizu Port, Shizuoka, Japan",
+          "lat": 34.869,
+          "lon": 138.322,
+          "summary": "The fishing vessel Daigo Fukuryu Maru returned on 14 March with a contaminated crew."
+        },
+        {
+          "name": "Museum display",
+          "years": "1976–present",
+          "place": "Tokyo Metropolitan Daigo Fukuryu Maru Exhibition Hall, Tokyo, Japan",
+          "lat": 35.651,
+          "lon": 139.826,
+          "summary": "The preserved vessel is on public display."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Castle Bravo",
+          "publisher": "Atomic Heritage Foundation",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/castle-bravo/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Castle Bravo",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Castle_Bravo",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Nuclear testing at Bikini Atoll",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nuclear_testing_at_Bikini_Atoll",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false
+    },
+    {
+      "id": "tsar-tested",
+      "name": "Tsar Bomba",
+      "class": "Thermonuclear test",
+      "origin_country": "Soviet Union",
+      "year": 1961,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": 1961,
+      "status_label": "Out of service 1961",
+      "yield_amount": 50,
+      "yield_unit": "1000",
+      "yield_label": "50 Mt",
+      "discovering_country": "Soviet Union",
+      "discovery_year": 1961,
+      "details": "Tsar Bomba was developed under Andrei Sakharov and colleagues at Arzamas-16 as a high-yield demonstration. A version designed for up to 100 Mt was modified to approximately 50 Mt for the test to reduce fallout. It was air-dropped by parachute from a modified Tu-95V bomber and detonated at about 4,000 m above Cape Sukhoy Nos on Novaya Zemlya on 30 October 1961. This remains the largest nuclear explosion ever conducted. Only one test article was built; the weapon was never fielded as a practical stockpiled system.",
+      "history": [
+        {
+          "name": "Sukhoy Nos airburst",
+          "years": "1961",
+          "place": "Cape Sukhoy Nos, Severny Island, Novaya Zemlya, Arkhangelsk Oblast, Russia",
+          "lat": 73.8072,
+          "lon": 54.9817,
+          "summary": "Largest nuclear test ever conducted; about 50 Mt airburst."
+        },
+        {
+          "name": "Olenya airfield",
+          "years": "1961",
+          "place": "Olenya Air Base, Murmansk Oblast, Russia",
+          "lat": 68.15,
+          "lon": 33.46,
+          "summary": "Staging and landing area for the modified Tu-95V used in the test."
+        },
+        {
+          "name": "Arzamas-16 design",
+          "years": "1961",
+          "place": "Sarov (Arzamas-16), Nizhny Novgorod Oblast, Russia",
+          "lat": 54.92,
+          "lon": 43.32,
+          "summary": "Primary design site under Sakharov."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tsar Bomba",
+          "publisher": "Britannica",
+          "url": "https://www.britannica.com/topic/Tsar-Bomba",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Tsar Bomba",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Russia/TsarBomba.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Tsar Bomba",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsar_Bomba",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false
+    },
+    {
+      "id": "tsar-designed",
+      "name": "Tsar Bomba (designed)",
+      "class": "Designed device",
+      "origin_country": "Soviet Union",
+      "year": 1961,
+      "year_basis": "designed",
+      "status": "designed_not_deployed",
+      "in_service_until": null,
+      "status_label": "Designed, never deployed",
+      "yield_amount": 100,
+      "yield_unit": "1000",
+      "yield_label": "100 Mt",
+      "discovering_country": "Soviet Union",
+      "discovery_year": 1961,
+      "details": "The full-yield design version of the Tsar Bomba was developed at Arzamas-16 under the direction of Andrei Sakharov and colleagues. Public sources state the design was prepared for a yield of up to 100 megatons. Before the October 1961 test the device was modified to reduce the yield to approximately 50 megatons. No operational full-yield version was produced or fielded. The project remained a one-time demonstration article.",
+      "history": [
+        {
+          "name": "Arzamas-16 design",
+          "years": "1961",
+          "place": "Sarov (Arzamas-16), Nizhny Novgorod Oblast, Russia",
+          "lat": 54.922,
+          "lon": 43.344,
+          "summary": "Primary design and assembly location."
+        },
+        {
+          "name": "Olenya airfield",
+          "years": "1961",
+          "place": "Olenya airfield, Kola Peninsula, Murmansk Oblast, Russia",
+          "lat": 68.151,
+          "lon": 33.465,
+          "summary": "The modified Tu-95V used for the reduced-yield test flew from this field."
+        },
+        {
+          "name": "Sukhoy Nos test",
+          "years": "1961",
+          "place": "Cape Sukhoy Nos, Severny Island, Novaya Zemlya, Russia",
+          "lat": 73.807,
+          "lon": 54.982,
+          "summary": "Site of the actual 50 Mt airburst of the reduced-yield device."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tsar Bomba",
+          "publisher": "Britannica",
+          "url": "https://www.britannica.com/topic/Tsar-Bomba",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Tsar Bomba",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Russia/TsarBomba.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Tsar Bomba",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsar_Bomba",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-11-29",
+      "details_pending": false
+    }
+  ]
+}
