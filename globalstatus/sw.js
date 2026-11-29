@@ -1,6 +1,6 @@
 /* Splash-asset service worker. Cache-first for /media/globalstatus-*-v4* only.
    Never intercepts API, PHP, data, HTML, or other site requests. */
-var CACHE = "gs-splash-20261128zi";
+var CACHE = "gs-splash-20261128zj";
 var PRECACHE = [
   "/media/globalstatus-loading-v4-poster.jpg?v=20261128zi",
   "/media/globalstatus-loading-v4-poster-1080.jpg?v=20261128zi",
@@ -10,7 +10,15 @@ var PRECACHE = [
   "/media/globalstatus-loading-v4-frame0-1440.jpg?v=20261128zi",
   "/media/globalstatus-end-v4-9x16.jpg?v=20261128zi",
   "/media/globalstatus-end-v4-16x9.jpg?v=20261128zi",
-  "/media/globalstatus-end-v4-16x9-1440.jpg?v=20261128zi"
+  "/media/globalstatus-end-v4-16x9-1440.jpg?v=20261128zi",
+  "/media/globalstatus-end-v4-loop-mobile-720-poster.jpg?v=20261128zj",
+  "/media/globalstatus-end-v4-loop-mobile-1080-poster.jpg?v=20261128zj",
+  "/media/globalstatus-end-v4-loop-desktop-1080-poster.jpg?v=20261128zj",
+  "/media/globalstatus-end-v4-loop-desktop-1440-poster.jpg?v=20261128zj",
+  "/media/globalstatus-end-v4-loop-mobile-720.mp4?v=20261128zj",
+  "/media/globalstatus-end-v4-loop-mobile-1080.mp4?v=20261128zj",
+  "/media/globalstatus-end-v4-loop-desktop-1080.mp4?v=20261128zj"
+
 ];
 var SPLASH_PATH = /\/media\/globalstatus-(?:loading|end)-v4/;
 
