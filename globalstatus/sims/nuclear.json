@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "title": "Nuclear history and nuclear-armed states",
+  "note": "Public-education pins: well-known historical sites, and countries at country level only (placed at the country's center). No weapon locations within countries are shown.",
+  "categories": {
+    "site": {
+      "label": "Historic nuclear sites",
+      "color": "#facc15"
+    },
+    "attack": {
+      "label": "Atomic bombings (1945)",
+      "color": "#ef4444"
+    },
+    "state": {
+      "label": "Nuclear-armed states",
+      "color": "#fb923c"
+    },
+    "nato": {
+      "label": "NATO nuclear-sharing hosts",
+      "color": "#60a5fa"
+    }
+  },
+  "sites": [
+    {
+      "id": "los-alamos",
+      "cat": "site",
+      "name": "Los Alamos, New Mexico",
+      "date": "1943–1945",
+      "place": "Los Alamos, New Mexico, US",
+      "lat": 35.88,
+      "lon": -106.3,
+      "summary": "The Manhattan Project's secret laboratory (Project Y), where the first atomic bombs were designed and built.",
+      "sections": [
+        {
+          "h": "Who made the bombs",
+          "p": "J. Robert Oppenheimer directed the Los Alamos laboratory. General Leslie R. Groves of the US Army Corps of Engineers led the whole Manhattan Project. Key scientists included Hans Bethe (head of the theoretical division), Enrico Fermi, Edward Teller, Richard Feynman, George Kistiakowsky, Robert Serber and Kenneth Bainbridge, who directed the Trinity test. Thousands of scientists, engineers, soldiers and support staff worked on the project."
+        },
+        {
+          "h": "The wider Manhattan Project",
+          "p": "Los Alamos depended on huge industrial sites: Oak Ridge, Tennessee, produced enriched uranium-235, and Hanford, Washington, produced plutonium-239. The project employed about 130,000 people at its peak."
+        },
+        {
+          "h": "Two bomb types",
+          "p": "Two designs came out of Los Alamos: a uranium-235 gun-type bomb (Little Boy, used on Hiroshima) and a plutonium-239 implosion bomb (Fat Man, used on Nagasaki). The implosion design was first tested at Trinity."
+        }
+      ],
+      "images": [
+        {
+          "src": "/media/nuclear/groves-oppenheimer.jpg",
+          "alt": "General Leslie Groves and J. Robert Oppenheimer",
+          "credit": "Gen. Leslie Groves (left) and J. Robert Oppenheimer. Photo: US Army, public domain (via Wikimedia Commons)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Trinity Test, July 16, 1945",
+          "publisher": "US Department of Energy (OSTI)",
+          "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm",
+          "accessed": "2026-11-28"
+        },
+        {
+          "title": "The First Atomic Bombs: Little Boy and Fat Man",
+          "publisher": "AtomicBombMuseum.org",
+          "url": "https://atomicbombmuseum.org/2_firstbombs.shtml",
+          "accessed": "2026-11-28"
+        },
+        {
+          "title": "Nuclear Weapons: Who Has What at a Glance (last reviewed June 2026)",
+          "publisher": "Arms Control Association",
+          "url": "https://www.armscontrol.org/factsheets/nuclear-weapons-who-has-what-glance",
+          "accessed": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "trinity",
+      "cat": "site",
+      "name": "Trinity test site",
+      "date": "July 16, 1945",
+      "place": "Jornada del Muerto desert, New Mexico, US",
+      "lat": 33.6773,
+      "lon": -106.4754,
+      "summary": "The first nuclear explosion in history: a test of the plutonium-239 implosion design, at 5:29 a.m. on July 16, 1945.",
+      "sections": [
+        {
+          "h": "What happened",
+          "p": "The test, code-named Trinity, proved the implosion design worked. Oppenheimer later recalled a line from the Bhagavad Gita: 'Now I am become Death, the destroyer of worlds.' Three weeks later, atomic bombs were used on Hiroshima and Nagasaki."
+        },
+        {
+          "h": "Today",
+          "p": "The site is a National Historic Landmark on the White Sands Missile Range and is open to the public on limited days."
+        }
+      ],
+      "images": [],
+      "sources": [
+        {
+          "title": "The Trinity Test, July 16, 1945",
+          "publisher": "US Department of Energy (OSTI)",
+          "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm",
+          "accessed": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "hiroshima",
+      "cat": "attack",
+      "name": "Hiroshima",
+      "date": "August 6, 1945",
+      "place": "Hiroshima, Japan",
+      "lat": 34.3955,
+      "lon": 132.4536,
+      "summary": "At about 8:15 a.m., the B-29 bomber Enola Gay dropped Little Boy, a uranium-235 gun-type bomb, on Hiroshima. It was the first use of a nuclear weapon in war.",
+      "deaths": [
+        {
+          "k": "Immediate deaths",
+          "v": "About 70,000 from the initial blast, heat and radiation (US DOE)"
+        },
+        {
+          "k": "By the end of 1945",
+          "v": "Commonly estimated at about 70,000 to 140,000. US DOE: probably over 100,000. Hiroshima city and its Peace Memorial Museum estimate about 140,000 (±10,000)."
+        },
+        {
+          "k": "Within 2 to 4 months (RERF)",
+          "v": "90,000 to 166,000, of a city population of about 340,000 to 350,000"
+        },
+        {
+          "k": "Why the numbers vary",
+          "v": "Records were destroyed, whole families died, and the numbers of soldiers and forced laborers in the city are uncertain (RERF)."
+        }
+      ],
+      "sections": [
+        {
+          "h": "Afterward",
+          "p": "Nearly every building within about one mile of the center was destroyed, and a firestorm followed. Radiation sickness caused more deaths over the following weeks. The Genbaku (A-Bomb) Dome is preserved as a UNESCO World Heritage Site and memorial."
+        }
+      ],
+      "images": [
+        {
+          "src": "/media/nuclear/hiroshima-ruins.jpg",
+          "alt": "Ruins of Hiroshima in 1945",
+          "credit": "Hiroshima after the atomic bombing, 1945, seen from the Red Cross Hospital. Photo: US government, public domain (via Wikimedia Commons)."
+        },
+        {
+          "src": "/media/nuclear/little-boy.jpg",
+          "alt": "A Little Boy-type bomb",
+          "credit": "A Little Boy-type bomb, the same type used on Hiroshima. Photo: US Atomic Energy Commission, public domain (via Wikimedia Commons)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Atomic Bombing of Hiroshima, August 6, 1945",
+          "publisher": "US Department of Energy (OSTI)",
+          "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/hiroshima.htm",
+          "accessed": "2026-11-28"
+        },
+        {
+          "title": "Frequently Asked Questions: How many people died as a result of the atomic bombings?",
+          "publisher": "Radiation Effects Research Foundation (RERF)",
+          "url": "https://www.rerf.or.jp/en/faq/",
+          "accessed": "2026-11-28"
+        },
+        {
+          "title": "Hiroshima Peace Memorial Museum",
+          "publisher": "Hiroshima Peace Memorial Museum",
+          "url": "https://hpmmuseum.jp/?lang=eng",
+          "accessed": "2026-11-28"
+        },
+        {
+          "title": "The First Atomic Bombs: Little Boy and Fat Man",
+          "publisher": "AtomicBombMuseum.org",
+          "url": "https://atomicbombmuseum.org/2_firstbombs.shtml",
+          "accessed": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "nagasaki",
+      "cat": "attack",
+      "name": "Nagasaki",
+      "date": "August 9, 1945",
+      "place": "Nagasaki, Japan",
+      "lat": 32.7737,
+      "lon": 129.8633,
+      "summary": "At 11:02 a.m., the B-29 bomber Bockscar dropped Fat Man, a plutonium-239 implosion bomb, on Nagasaki. Japan announced its surrender on August 15.",
+      "deaths": [
+        {
+          "k": "Immediate deaths",
+          "v": "About 40,000 (US DOE best estimate)"
+        },
+        {
+          "k": "By the end of 1945",
+          "v": "Commonly estimated at about 39,000 to 80,000. US DOE: about 70,000 by January 1946."
+        },
+        {
+          "k": "Within 2 to 4 months (RERF)",
+          "v": "60,000 to 80,000, of a city population of about 250,000 to 270,000"
+        },
+        {
+          "k": "Why the numbers vary",
+          "v": "Records were destroyed and many deaths were never reported (RERF)."
+        }
+      ],
+      "sections": [
+        {
+          "h": "Afterward",
+          "p": "Hills around the Urakami valley limited the damage to parts of the city, but the valley itself was devastated. Nagasaki is the last city to have been attacked with a nuclear weapon."
+        }
+      ],
+      "images": [
+        {
+          "src": "/media/nuclear/nagasaki-ruins.jpg",
+          "alt": "Ruins of Nagasaki in September 1945",
+          "credit": "Nagasaki, September 24, 1945. Photo: Cpl. Lynn P. Walker Jr., US Marine Corps, public domain (via Wikimedia Commons)."
+        },
+        {
+          "src": "/media/nuclear/fat-man.jpg",
+          "alt": "A Fat Man replica",
+          "credit": "A replica of the Fat Man bomb. Photo: US Department of Defense, public domain (via Wikimedia Commons)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Atomic Bombing of Nagasaki, August 9, 1945",
+          "publisher": "US Department of Energy (OSTI)",
+          "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/nagasaki.htm",
+          "accessed": "2026-11-28"
+        },
+        {
+          "title": "Frequently Asked Questions: How many people died as a result of the atomic bombings?",
+          "publisher": "Radiation Effects Research Foundation (RERF)",
+          "url": "https://www.rerf.or.jp/en/faq/",
+          "accessed": "2026-11-28"
+        },
+        {
+          "title": "The First Atomic Bombs: Little Boy and Fat Man",
+          "publisher": "AtomicBombMuseum.org",
+          "url": "https://atomicbombmuseum.org/2_firstbombs.shtml",
+          "accessed": "2026-11-28"
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "country": "United States",
+      "lat": 39.8,
+      "lon": -98.6,
+      "status": "declared",
+      "first_test": "1945",
+      "summary": "Recognized nuclear-weapon state under the NPT; the first to build and use nuclear weapons.",
+      "as_of": "Jun 2026",
+      "source": "Arms Control Association; Federation of American Scientists"
+    },
+    {
+      "country": "Russia",
+      "lat": 61.5,
+      "lon": 96.0,
+      "status": "declared",
+      "first_test": "1949",
+      "summary": "Recognized nuclear-weapon state under the NPT (first tested as the Soviet Union). Holds the largest stockpile.",
+      "as_of": "Jun 2026",
+      "source": "Arms Control Association; Federation of American Scientists"
+    },
+    {
+      "country": "United Kingdom",
+      "lat": 54.0,
+      "lon": -2.5,
+      "status": "declared",
+      "first_test": "1952",
+      "summary": "Recognized nuclear-weapon state under the NPT.",
+      "as_of": "Jun 2026",
+      "source": "Arms Control Association; Federation of American Scientists"
+    },
+    {
+      "country": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "status": "declared",
+      "first_test": "1960",
+      "summary": "Recognized nuclear-weapon state under the NPT.",
+      "as_of": "Jun 2026",
+      "source": "Arms Control Association; Federation of American Scientists"
+    },
+    {
+      "country": "China",
+      "lat": 35.0,
+      "lon": 103.8,
+      "status": "declared",
+      "first_test": "1964",
+      "summary": "Recognized nuclear-weapon state under the NPT. Its arsenal is growing.",
+      "as_of": "Jun 2026",
+      "source": "Arms Control Association; Federation of American Scientists"
+    },
+    {
+      "country": "India",
+      "lat": 22.0,
+      "lon": 79.0,
+      "status": "declared",
+      "first_test": "1974",
+      "summary": "Never joined the NPT. Tested in 1974 and declared itself a nuclear state after 1998 tests.",
+      "as_of": "Jun 2026",
+      "source": "Arms Control Association; Federation of American Scientists"
+    },
+    {
+      "country": "Pakistan",
+      "lat": 30.0,
+      "lon": 69.5,
+      "status": "declared",
+      "first_test": "1998",
+      "summary": "Never joined the NPT. Conducted nuclear tests in 1998.",
+      "as_of": "Jun 2026",
+      "source": "Arms Control Association; Federation of American Scientists"
+    },
+    {
+      "country": "North Korea",
+      "lat": 40.3,
+      "lon": 127.4,
+      "status": "declared",
+      "first_test": "2006",
+      "summary": "Announced its withdrawal from the NPT in 2003 and conducted six nuclear tests from 2006 to 2017.",
+      "as_of": "Jun 2026",
+      "source": "Arms Control Association; Federation of American Scientists"
+    },
+    {
+      "country": "Israel",
+      "lat": 31.0,
+      "lon": 34.9,
+      "status": "undeclared",
+      "first_test": null,
+      "summary": "Never joined the NPT. Widely believed to have nuclear weapons, but neither confirms nor denies it (a policy of opacity).",
+      "as_of": "Jun 2026",
+      "source": "Arms Control Association; Federation of American Scientists"
+    }
+  ],
+  "nato": [
+    {
+      "country": "Belgium",
+      "lat": 50.6,
+      "lon": 4.6,
+      "status": "reported",
+      "summary": "Reported to host US nuclear bombs under NATO nuclear-sharing arrangements. The US and NATO do not officially confirm locations; country level only.",
+      "as_of": "2026",
+      "source": "Federation of American Scientists; Arms Control Association"
+    },
+    {
+      "country": "Germany",
+      "lat": 51.2,
+      "lon": 10.4,
+      "status": "reported",
+      "summary": "Reported to host US nuclear bombs under NATO nuclear-sharing arrangements. The US and NATO do not officially confirm locations; country level only.",
+      "as_of": "2026",
+      "source": "Federation of American Scientists; Arms Control Association"
+    },
+    {
+      "country": "Italy",
+      "lat": 42.8,
+      "lon": 12.6,
+      "status": "reported",
+      "summary": "Reported to host US nuclear bombs under NATO nuclear-sharing arrangements. The US and NATO do not officially confirm locations; country level only.",
+      "as_of": "2026",
+      "source": "Federation of American Scientists; Arms Control Association"
+    },
+    {
+      "country": "Netherlands",
+      "lat": 52.2,
+      "lon": 5.5,
+      "status": "reported",
+      "summary": "Reported to host US nuclear bombs under NATO nuclear-sharing arrangements. The US and NATO do not officially confirm locations; country level only.",
+      "as_of": "2026",
+      "source": "Federation of American Scientists; Arms Control Association"
+    },
+    {
+      "country": "Turkey",
+      "lat": 39.0,
+      "lon": 35.2,
+      "status": "reported",
+      "summary": "Reported to host US nuclear bombs under NATO nuclear-sharing arrangements. The US and NATO do not officially confirm locations; country level only.",
+      "as_of": "2026",
+      "source": "Federation of American Scientists; Arms Control Association"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nuclear Weapons: Who Has What at a Glance (last reviewed June 2026)",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/nuclear-weapons-who-has-what-glance",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Status of World Nuclear Forces 2026",
+      "publisher": "Federation of American Scientists",
+      "url": "https://fas.org/initiative/status-world-nuclear-forces/",
+      "accessed": "2026-11-28"
+    }
+  ]
+}

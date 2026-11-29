@@ -122,8 +122,8 @@ class SimCatalogTest(unittest.TestCase):
                     self.assertTrue(s["caption"].strip())
                     self.assertLessEqual(len(s["caption"]), 320, "keep captions short")
                     self.assertTrue(set(s.get("labels", {})) <= zone_ids)
-                if entry["group"] == "chemical":
-                    # Chemical agents are not contagious: zones may hold or shrink, never grow.
+                if entry["group"] == "chemical" or item["model"]["type"] == "none":
+                    # Chemicals and other C = 0 agents are not contagious: zones may hold or shrink, never grow.
                     for a, b in zip(steps, steps[1:]):
                         for zid in zone_ids:
                             self.assertLessEqual(float(b["zones"][zid]), float(a["zones"][zid]),
@@ -134,8 +134,8 @@ class SimCatalogTest(unittest.TestCase):
             item = json.loads((ROOT / entry["file"]).read_text())
             model = item["model"]
             with self.subTest(item=entry["id"]):
-                if entry["group"] == "chemical":
-                    # C = 0 and no casualty numbers of any kind for chemicals.
+                if entry["group"] == "chemical" or model["type"] == "none":
+                    # C = 0 and no casualty numbers of any kind for chemicals or other non-contagious agents.
                     self.assertEqual(model["type"], "none")
                     self.assertEqual(model["C"], 0)
                     self.assertIn("C = 0", model["label"])
@@ -196,6 +196,63 @@ class SimCatalogTest(unittest.TestCase):
                         self.assertTrue(item["stages"][pidx[pid]].get("untreated_remaining"), f"{pid} needs untreated_remaining")
                     seq = [pidx[cs[z]] for z in order if z in cs]
                     self.assertEqual(seq, sorted(seq, reverse=True), f"{s['id']}: center ring must be furthest along")
+
+    def test_pins(self):
+        """Map pins: origin, first developed (weapons) and country-level programs."""
+        for entry in self.catalog["items"]:
+            item = json.loads((ROOT / entry["file"]).read_text())
+            with self.subTest(item=entry["id"]):
+                pins = item["pins"]
+                self.assertIn("country", pins["note"].lower())
+                self.assertTrue(pins["as_of"].strip())
+                self.assertTrue(pins["sources"])
+                for s in pins["sources"]:
+                    self.assertTrue(s["url"].startswith("https://"))
+                if entry["mode"] == "chembio" and entry["group"] == "chemical":
+                    self.assertTrue(pins.get("developed"), "weapons need a first-developed pin")
+                self.assertTrue(pins.get("origin") or pins.get("developed"), "need an origin or first-developed pin")
+                for p in pins.get("origin", []) + pins.get("developed", []):
+                    for k in ("name", "years", "place", "summary"):
+                        self.assertTrue(str(p.get(k, "")).strip(), f"pin needs {k}")
+                    self.assertTrue(-90 <= p["lat"] <= 90 and -180 <= p["lon"] <= 180)
+                for p in pins.get("possession", []):
+                    self.assertIn(p["status"], ("declared", "reported", "suspected"))
+                    for k in ("country", "summary", "as_of", "source"):
+                        self.assertTrue(str(p.get(k, "")).strip(), f"{p.get('country')} needs {k}")
+                    self.assertTrue(-90 <= p["lat"] <= 90 and -180 <= p["lon"] <= 180)
+                    # Country level only: no site, facility or place fields.
+                    self.assertFalse({"place", "site", "facility", "base"} & set(p), "possession pins are country level only")
+
+    def test_nuclear_pins(self):
+        data = json.loads((ROOT / "nuclear.json").read_text())
+        ids = {s["id"] for s in data["sites"]}
+        self.assertTrue({"los-alamos", "trinity", "hiroshima", "nagasaki"} <= ids)
+        states = {s["country"]: s for s in data["states"]}
+        self.assertEqual(set(states), {"United States", "Russia", "United Kingdom", "France", "China",
+                                       "India", "Pakistan", "North Korea", "Israel"})
+        self.assertEqual(states["Israel"]["status"], "undeclared")
+        for s in data["states"] + data["nato"]:
+            self.assertTrue(s["as_of"] and s["source"])
+            self.assertFalse({"place", "site", "facility", "base"} & set(s), "country level only")
+        for k in ("site", "attack", "state", "nato"):
+            self.assertIn(k, data["categories"])
+        media = ROOT.parent
+        for site in data["sites"]:
+            for s in site["sources"]:
+                self.assertTrue(s["url"].startswith("https://"))
+            for im in site.get("images", []):
+                self.assertRegex(im["src"], r"^/media/[\w/.-]+$", "images are hosted locally")
+                self.assertTrue((media / im["src"].lstrip("/")).is_file(), f"missing {im['src']}")
+                self.assertIn("public domain", im["credit"].lower())
+        for sid in ("hiroshima", "nagasaki"):
+            site = next(s for s in data["sites"] if s["id"] == sid)
+            keys = " ".join(d["k"].lower() for d in site["deaths"])
+            self.assertIn("immediate", keys)
+            self.assertIn("end of 1945", keys)
+        banned = re.compile(r"kiloton|\byield|critical mass|explosive lens|tamper|initiator|\bpit\b|https?://|www\.", re.I)
+        for site in data["sites"]:
+            for text in display_text({k: v for k, v in site.items() if k != "sources"}, skip=("url", "src")):
+                self.assertIsNone(banned.search(text), f"out of scope: {text[:80]}")
 
     def test_public_education_only(self):
         for entry in self.catalog["items"]:

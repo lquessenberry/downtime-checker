@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "20261128p3",
+  "version": "20261128p4",
   "disclaimer": "Illustrative simulation, not a prediction. Public-education information from CDC, WHO and OPCW. Not a forecast, not a planning tool, and not medical advice. In a real emergency, follow local officials.",
   "modes": {
     "disease": {
@@ -8,7 +8,10 @@
       "rail": "DISEASE SIMULATOR",
       "lede": "Pick a disease, then tap the globe to place an illustrative case. The map shows generic public health response zones and historical outbreaks.",
       "groups": [
-        { "id": "disease", "label": "Diseases" }
+        {
+          "id": "disease",
+          "label": "Diseases"
+        }
       ]
     },
     "chembio": {
@@ -16,8 +19,14 @@
       "rail": "CHEMICAL & BIOLOGICAL WEAPONS SIMULATOR",
       "lede": "Pick an agent, then tap the globe to place an illustrative incident. The map shows generic protective-action zones and historical incidents.",
       "groups": [
-        { "id": "chemical", "label": "Chemical" },
-        { "id": "biological", "label": "Biological" }
+        {
+          "id": "chemical",
+          "label": "Chemical"
+        },
+        {
+          "id": "biological",
+          "label": "Biological"
+        }
       ]
     }
   },
@@ -31,12 +40,44 @@
       "file": "items/plague-bubonic.json"
     },
     {
+      "id": "ebola",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Ebola virus disease",
+      "class": "Viral · spread through body fluids",
+      "file": "items/ebola.json"
+    },
+    {
       "id": "vx",
       "mode": "chembio",
       "group": "chemical",
       "name": "VX",
       "class": "Chemical · nerve agent",
       "file": "items/vx.json"
+    },
+    {
+      "id": "sarin",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Sarin (GB)",
+      "class": "Chemical · nerve agent",
+      "file": "items/sarin.json"
+    },
+    {
+      "id": "anthrax-inhalational",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Anthrax (inhalational)",
+      "class": "Biological · bacterium, not contagious",
+      "file": "items/anthrax-inhalational.json"
+    },
+    {
+      "id": "smallpox",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Smallpox",
+      "class": "Biological · virus, eradicated in nature",
+      "file": "items/smallpox.json"
     }
   ]
 }

@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "id": "anthrax-inhalational",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Anthrax (inhalational)",
+  "class": "Biological · bacterium, not contagious",
+  "agent": "Bacillus anthracis (a bacterium that forms spores)",
+  "color": "#a3e635",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial infection; inhalation anthrax is the most serious form"
+    },
+    {
+      "k": "Contagious",
+      "v": "No. It does not spread from person to person"
+    },
+    {
+      "k": "How people get it",
+      "v": "Breathing in spores, usually from infected animals or contaminated animal products"
+    },
+    {
+      "k": "Incubation",
+      "v": "From 1 day to more than 2 months after exposure (CDC)"
+    },
+    {
+      "k": "Treatment",
+      "v": "Antibiotics, antitoxins and intensive care; starting early greatly improves survival"
+    },
+    {
+      "k": "Where it occurs",
+      "v": "In soil and livestock in parts of Africa, Asia, Central and South America and Europe"
+    }
+  ],
+  "overview": "Anthrax is a serious infection caused by a bacterium that lives in soil as hardy spores. It most often affects grazing animals; people usually catch it from infected animals or animal products such as wool and hides. Inhalation anthrax happens when someone breathes spores in. It is rare, but it is the deadliest form. Anthrax is not contagious.",
+  "affects": "Inhaled spores are carried to lymph nodes in the chest, where they become active bacteria and release toxins. The toxins damage tissue and can cause fluid around the lungs, breathing trouble and shock.",
+  "symptoms": [
+    "Fever and chills",
+    "Cough, chest discomfort and shortness of breath",
+    "Tiredness, body aches and headache",
+    "Nausea, vomiting or stomach pain",
+    "Sweating",
+    "Later: severe breathing problems and shock"
+  ],
+  "transmission": [
+    "Breathing in spores, for example from contaminated wool, hides or hair",
+    "It does not spread from person to person",
+    "Other forms come from skin contact with infected animal products or eating undercooked meat from infected animals"
+  ],
+  "treatment": [
+    "Antibiotics, started as early as possible",
+    "Antitoxin treatments and hospital care, such as draining fluid from around the lungs",
+    "People who may have been exposed get preventive antibiotics, often with vaccination"
+  ],
+  "protective": [
+    "Follow public health instructions; people who may have been exposed are offered preventive antibiotics",
+    "Seek care quickly for fever, cough and chest discomfort after a possible exposure",
+    "There is no need to avoid people who are sick: anthrax is not contagious",
+    "In areas where animals get anthrax, avoid handling dead animals and their hides or wool"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response to a possible anthrax exposure is organized. Not to scale, not based on any release or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Investigation & cleanup site",
+      "meaning": "The affected building or site is closed. Specialist teams sample and decontaminate it.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "Possible exposure area",
+      "meaning": "People who were in the area are identified and offered preventive antibiotics and vaccination.",
+      "color": "#84cc16",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "Follow public health updates. Clinics are alerted to watch for symptoms. Anthrax does not spread from person to person.",
+      "color": "#60a5fa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "site",
+      "text": "Breathing in spores. There are no symptoms, and the person cannot spread it to others."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1 day to more than 2 months (CDC)",
+      "zone": "exposure",
+      "text": "Spores can stay inactive in the chest for weeks. Preventive antibiotics during this time can stop the illness."
+    },
+    {
+      "id": "early",
+      "label": "Early symptoms",
+      "when": "First days of illness",
+      "zone": "exposure",
+      "text": "Flu-like illness: fever, chills, cough, chest discomfort, tiredness and body aches."
+    },
+    {
+      "id": "severe",
+      "label": "Severe illness",
+      "when": "Within days, if untreated",
+      "zone": "site",
+      "text": "Severe breathing problems and shock. Inhalation anthrax needs urgent hospital care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "With or without treatment",
+      "zone": "watch",
+      "text": "Without treatment, inhalation anthrax is usually fatal. With early antibiotics, antitoxins and intensive care, many people survive (CDC)."
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Gruinard Island trials",
+      "years": "1942",
+      "place": "Gruinard Island, Scotland",
+      "lat": 57.89,
+      "lon": -5.47,
+      "summary": "Wartime British tests left the island contaminated for decades. It was decontaminated and declared safe in 1990."
+    },
+    {
+      "name": "Sverdlovsk outbreak",
+      "years": "1979",
+      "place": "Sverdlovsk (now Yekaterinburg), Russia",
+      "lat": 56.84,
+      "lon": 60.6,
+      "summary": "An accidental release from a Soviet military facility caused an inhalation anthrax outbreak in the city. Its cause was officially acknowledged only in 1992."
+    },
+    {
+      "name": "Anthrax letters",
+      "years": "2001",
+      "place": "Washington, DC, New York and Florida, US",
+      "lat": 38.9,
+      "lon": -77.04,
+      "summary": "Letters containing anthrax spores were mailed to news media offices and two US senators. Twenty-two people got anthrax, and five died. The response shaped modern US preparedness."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Anthrax: About Anthrax",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/anthrax/about/index.html",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Anthrax",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/anthrax",
+      "accessed": "2026-11-28"
+    }
+  ],
+  "last_reviewed": "2026-11-28",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. Anthrax is not contagious and does not spread like an outbreak. The rings show how the response area is managed over time. Not based on any release or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Hour 1",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1
+      },
+      "caption": "A possible exposure is reported. The site is closed and people who were there are identified."
+    },
+    {
+      "id": "s2",
+      "label": "Day 1",
+      "day": 1,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1
+      },
+      "caption": "People who may have been exposed start preventive antibiotics. Tests confirm whether anthrax is present."
+    },
+    {
+      "id": "s3",
+      "label": "Week 1",
+      "day": 7,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.45,
+        "watch": 0.8
+      },
+      "caption": "Clinics watch for symptoms. Because incubation can be long, preventive antibiotics continue for weeks (CDC).",
+      "labels": {
+        "exposure": "Preventive treatment area"
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "zones": {
+        "site": 0.15,
+        "exposure": 0.2,
+        "watch": 0.4
+      },
+      "caption": "Preventive antibiotics usually run about 60 days. Specialist teams keep decontaminating the site.",
+      "labels": {
+        "exposure": "Preventive treatment area"
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 6",
+      "day": 180,
+      "zones": {
+        "site": 0.08,
+        "exposure": 0,
+        "watch": 0.15
+      },
+      "caption": "Cleanup and testing continue until the site is cleared. Spores are hardy, so this can take months.",
+      "labels": {
+        "site": "Remaining cleanup site",
+        "watch": "Monitoring area"
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Anthrax does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how the response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2024",
+    "origin": [
+      {
+        "name": "Anthrax bacterium identified",
+        "years": "1876",
+        "place": "Wollstein, Prussia (now Wolsztyn, Poland)",
+        "lat": 52.12,
+        "lon": 16.12,
+        "summary": "Robert Koch showed that a specific bacterium causes anthrax, a founding discovery of modern germ theory. The disease itself is ancient and found in soil and livestock worldwide."
+      }
+    ],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Ran an offensive biological weapons program that included anthrax.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association",
+        "destroyed": "Ended: President Nixon ended the offensive program in 1969, and stocks were destroyed by 1973."
+      },
+      {
+        "country": "United Kingdom",
+        "lat": 54.0,
+        "lon": -2.5,
+        "status": "declared",
+        "summary": "Ran wartime biological weapons research, including the anthrax trials on Gruinard Island in 1942.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association",
+        "destroyed": "Ended: the UK ended its offensive program in the 1950s; Gruinard Island was declared safe in 1990."
+      },
+      {
+        "country": "Russia (Soviet Union)",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "reported",
+        "summary": "The Soviet Union's covert program included anthrax, and an accidental release caused the 1979 Sverdlovsk outbreak. The US has repeatedly raised concerns about Russia's inherited program.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association"
+      },
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "declared",
+        "summary": "Admitted to the UN in 1995 that it had produced anthrax as a weapon.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association",
+        "destroyed": "Destroyed: stockpiles were destroyed under UN supervision; the program was abandoned by 1996 (Iraq Survey Group)."
+      },
+      {
+        "country": "Japan",
+        "lat": 36.2,
+        "lon": 138.3,
+        "status": "reported",
+        "summary": "Japan's wartime Unit 731 researched and used biological weapons, including anthrax, in China.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association",
+        "destroyed": "Ended: in 1945."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chemical and Biological Weapons Status at a Glance (last reviewed November 2024)",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-28"
+      }
+    ]
+  }
+}
