@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "id": "hydrogen-cyanide",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Hydrogen cyanide",
+  "class": "Blood agent (systemic asphyxiant), not contagious",
+  "agent": "Hydrogen cyanide (AC), systemic asphyxiant",
+  "color": "#facc15",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Systemic chemical asphyxiant (blood agent)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to the gas or liquid; not limited by age or health status"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of gas; liquid can be absorbed through skin"
+    },
+    {
+      "k": "Incubation",
+      "v": "Symptoms begin within seconds to minutes of significant inhalation"
+    },
+    {
+      "k": "Illness length",
+      "v": "Severe exposure can be fatal within minutes; survivors may recover over hours to days"
+    },
+    {
+      "k": "Case fatality",
+      "v": "High with significant exposure if untreated; lower with prompt antidote and supportive care"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Yes, cyanide antidote kits (hydroxocobalamin or nitrite/thiosulfate) are used with supportive care"
+    },
+    {
+      "k": "Classification",
+      "v": "Toxic industrial chemical; historical chemical warfare agent; regulated under the Chemical Weapons Convention when intended for warfare"
+    }
+  ],
+  "overview": "Hydrogen cyanide is a volatile, colorless liquid or gas that interferes with the body's use of oxygen. It has been used historically as a chemical agent and is widely used in industry. It does not spread from person to person. It is lighter than air and disperses quickly outdoors.",
+  "affects": "Hydrogen cyanide inhibits cellular respiration by binding to cytochrome oxidase, preventing cells from using oxygen. This rapidly affects the brain, heart, and other organs that have high oxygen demand.",
+  "symptoms": [
+    "Rapid breathing and shortness of breath",
+    "Headache and dizziness",
+    "Nausea and vomiting",
+    "Confusion and weakness",
+    "Loss of consciousness",
+    "Convulsions",
+    "Respiratory arrest in severe cases"
+  ],
+  "transmission": [
+    "Inhalation of gas",
+    "Skin contact with liquid",
+    "Not transmitted from person to person",
+    "Gas is lighter than air and rises",
+    "Secondary exposure possible only while the gas remains"
+  ],
+  "treatment": [
+    "Immediate removal to fresh air",
+    "Administration of cyanide antidote under medical supervision",
+    "Supportive care including oxygen and airway support",
+    "Prompt treatment improves survival",
+    "No general-public vaccine available"
+  ],
+  "protective": [
+    "Move upwind and away from the release",
+    "Avoid enclosed spaces where gas may concentrate",
+    "Remove contaminated clothing and wash skin if liquid exposure occurs",
+    "Seek emergency medical care immediately",
+    "Follow local authority instructions"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Inhalation of hydrogen cyanide gas or contact with liquid occurs"
+    },
+    {
+      "id": "onset",
+      "label": "Onset",
+      "when": "1 minute to 3 minutes",
+      "zone": "protect",
+      "text": "Rapid breathing, headache, and dizziness begin within seconds to minutes"
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "3 minutes to 10 minutes",
+      "zone": "watch",
+      "text": "Confusion, weakness, and nausea intensify"
+    },
+    {
+      "id": "crisis",
+      "label": "Crisis",
+      "when": "10 minutes to 20 minutes",
+      "zone": "watch",
+      "text": "Loss of consciousness and convulsions may develop in severe exposure"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "15 minutes to 1 hour",
+      "zone": "watch",
+      "text": "Death from respiratory arrest in severe untreated cases, or recovery with prompt antidote and supportive care"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Zyklon B use",
+      "years": "1941-1945",
+      "place": "Auschwitz and other sites, occupied Poland",
+      "lat": 50.035,
+      "lon": 19.178,
+      "summary": "Hydrogen cyanide in the form of Zyklon B was used by Nazi Germany in gas chambers during the Holocaust."
+    },
+    {
+      "name": "Halabja chemical attack",
+      "years": "1988",
+      "place": "Halabja, Iraq",
+      "lat": 35.178,
+      "lon": 45.986,
+      "summary": "Iraqi forces used multiple chemical agents against Kurdish civilians; hydrogen cyanide has been reported among the agents in some accounts."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC NIOSH Hydrogen Cyanide Emergency Response Card",
+      "publisher": "CDC NIOSH",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750038.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Facts About Cyanide",
+      "publisher": "CDC",
+      "url": "https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=923&toxid=190",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirmation of stockpile destruction",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association chemical weapons status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Halabja chemical attack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Halabja_chemical_attack",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Hydrogen cyanide information",
+      "publisher": "WHO",
+      "url": "https://www.emro.who.int/ceha/information-resources/hydrogen-cyanide-fact-sheet.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Gas is released and begins to disperse; highest concentration near the source",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 2",
+      "day": 2,
+      "caption": "The gas rises and dilutes rapidly outdoors; higher concentrations persist in enclosed spaces",
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "People move upwind or leave enclosed areas",
+      "zones": {
+        "isolate": 0.04,
+        "protect": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "Emergency responders establish isolation zones and administer antidotes",
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "The gas has dissipated under normal outdoor conditions; the area is cleared",
+      "zones": {
+        "isolate": 0.004,
+        "protect": 0.011,
+        "watch": 0.02
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Hydrogen cyanide does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Hydrogen cyanide is highly volatile and lighter than air. The hazard area is largest in the first minutes and shrinks rapidly as the gas rises and dilutes, especially outdoors. Enclosed spaces retain higher concentrations longer. Protective actions emphasize moving to fresh air and prompt medical care. Published emergency guides describe isolation distances for cyanide releases. The hazard area does not expand after the release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1945",
+    "origin": [
+      {
+        "name": "Industrial and wartime development",
+        "years": "1910s-1940s",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "Hydrogen cyanide was developed for various industrial and military uses in the early 20th century."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Germany",
+        "lat": 51.16,
+        "lon": 10.45,
+        "status": "reported",
+        "summary": "Used hydrogen cyanide (Zyklon B) during World War II; postwar chemical weapons programs ended.",
+        "as_of": "1945",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1945"
+      },
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Declared chemical weapons stockpiles; completed destruction of all declared stockpiles in 2023 under OPCW verification.",
+        "as_of": "2023-07",
+        "source": "OPCW",
+        "destroyed": "last declared stockpile destroyed 2023-07"
+      },
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "declared",
+        "summary": "Produced and used chemical weapons during the Iran-Iraq War; remnants destroyed.",
+        "as_of": "1991",
+        "source": "Arms Control Association",
+        "destroyed": "program ended after 1991"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Hydrogen cyanide warfare use",
+        "years": "1910s",
+        "place": "France and Germany",
+        "lat": 48.856,
+        "lon": 2.352,
+        "summary": "Several countries researched hydrogen cyanide as a chemical agent during and after World War I."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

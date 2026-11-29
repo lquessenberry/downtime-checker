@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "id": "tabun",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Tabun",
+  "class": "Volatile nerve agent, not contagious",
+  "agent": "Tabun (GA), organophosphate nerve agent",
+  "color": "#6366f1",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Organophosphate nerve agent (chemical warfare agent)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed to vapor or liquid"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Inhalation of vapor, skin contact with liquid, or eye contact"
+    },
+    {
+      "k": "Onset",
+      "v": "Seconds to minutes for vapor; minutes for liquid skin contact"
+    },
+    {
+      "k": "Illness length",
+      "v": "Effects can be fatal within minutes without treatment; survivors may have prolonged neurological effects"
+    },
+    {
+      "k": "Case fatality",
+      "v": "High without immediate treatment; lower with prompt antidotes and supportive care"
+    },
+    {
+      "k": "Antidote",
+      "v": "Atropine, pralidoxime, and anticonvulsants"
+    },
+    {
+      "k": "Classification",
+      "v": "Schedule 1 chemical under the Chemical Weapons Convention"
+    }
+  ],
+  "overview": "Tabun is a man-made nerve agent developed in Germany in 1936. It inhibits the enzyme that turns off nerve signals, causing muscles and glands to work continuously until they fail. It is not contagious. Large-scale use occurred during the Iran-Iraq War.",
+  "affects": "Tabun blocks acetylcholinesterase. This causes continuous stimulation of muscles and glands, leading to paralysis of breathing muscles and death if untreated.",
+  "symptoms": [
+    "Pinpoint pupils and blurred vision",
+    "Runny nose and excessive salivation",
+    "Chest tightness and difficulty breathing",
+    "Muscle twitching and weakness",
+    "Seizures and loss of consciousness in severe cases"
+  ],
+  "transmission": [
+    "Does not spread person to person",
+    "Released as vapor or liquid aerosol",
+    "Persists for a short time as vapor; liquid can contaminate surfaces",
+    "Decomposes slowly in water"
+  ],
+  "treatment": [
+    "Immediate removal from exposure and decontamination",
+    "Atropine and pralidoxime (oxime) antidotes",
+    "Supportive care including ventilation if needed",
+    "Anticonvulsants for seizures"
+  ],
+  "protective": [
+    "Evacuate the area immediately",
+    "Remove contaminated clothing",
+    "Wash skin with soap and water",
+    "Seek emergency medical care",
+    "Follow public health shelter-in-place or evacuation instructions"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Inhalation of vapor or skin contact with liquid"
+    },
+    {
+      "id": "early-effects",
+      "label": "Early effects",
+      "when": "1 minute to 5 minutes",
+      "zone": "protect",
+      "text": "Pinpoint pupils, runny nose, and chest tightness"
+    },
+    {
+      "id": "severe-effects",
+      "label": "Severe effects",
+      "when": "5 minutes to 15 minutes",
+      "zone": "watch",
+      "text": "Muscle weakness, seizures, and respiratory failure"
+    },
+    {
+      "id": "critical",
+      "label": "Critical",
+      "when": "15 minutes to 30 minutes",
+      "zone": "watch",
+      "text": "Breathing stops without treatment"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "30 minutes to 1 hour",
+      "zone": "watch",
+      "text": "Death without antidotes or recovery with prompt treatment"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Development",
+      "years": "1936",
+      "place": "Germany",
+      "lat": 52.52,
+      "lon": 13.405,
+      "summary": "Tabun was first made by Gerhard Schrader in Germany while researching insecticides."
+    },
+    {
+      "name": "Iran-Iraq War use",
+      "years": "1980s",
+      "place": "Iran-Iraq border region",
+      "lat": 33.0,
+      "lon": 44.0,
+      "summary": "Tabun and other nerve agents were used during the Iran-Iraq War."
+    },
+    {
+      "name": "CWC entry into force",
+      "years": "1997",
+      "place": "The Hague, Netherlands",
+      "lat": 52.0705,
+      "lon": 4.3007,
+      "summary": "Tabun is listed as a Schedule 1 chemical under the Chemical Weapons Convention."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC Tabun fact sheet",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "NIOSH Tabun emergency response card",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750004.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ATSDR Nerve Agents MMG",
+      "publisher": "ATSDR",
+      "url": "https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=523&toxid=93",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW Chemical Weapons Convention",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Arms Control Association CBW status",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Minute 0",
+      "day": 0,
+      "caption": "Vapor or aerosol is released; immediate inhalation hazard forms",
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Minute 5",
+      "day": 5,
+      "caption": "Plume moves with wind and dilutes",
+      "zones": {
+        "isolate": 0.12,
+        "protect": 0.33,
+        "watch": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Minute 15",
+      "day": 15,
+      "caption": "People move indoors or upwind; hazard area begins to shrink",
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Hour 1",
+      "day": 60,
+      "caption": "Emergency services decontaminate and treat exposed persons",
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Hour 4",
+      "day": 240,
+      "caption": "Airborne hazard has largely cleared; residual liquid is addressed",
+      "zones": {
+        "isolate": 0.004,
+        "protect": 0.011,
+        "watch": 0.02
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Tabun does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Tabun does not spread person to person. A vapor release creates a short-lived plume that shrinks as the agent disperses and decomposes. Liquid contamination can persist longer on surfaces. Protective actions focus on evacuation, decontamination, and antidotes. The hazard area does not expand after a release ends."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "1991",
+    "origin": [
+      {
+        "name": "Germany",
+        "years": "1936",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "first made in Germany."
+      }
+    ],
+    "possession": [
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "reported",
+        "summary": "Used tabun and other agents during the Iran-Iraq War; later declared and destroyed under CWC.",
+        "as_of": "1991",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1990s"
+      },
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Produced and stockpiled tabun as part of its chemical weapons program; stockpiles later destroyed.",
+        "as_of": "1997",
+        "source": "Arms Control Association",
+        "destroyed": "ended 1990s"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arms Control Association",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "OPCW Chemical Weapons Convention",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "developed": [
+      {
+        "name": "Germany",
+        "years": "1936",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "Developed as a chemical warfare agent."
+      }
+    ]
+  },
+  "timeline_unit": "minute"
+}

@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "id": "glanders",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Glanders",
+  "class": "Zoonotic bacterial disease of equids",
+  "agent": "Burkholderia mallei",
+  "color": "#a16207",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial zoonosis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in contact with infected horses, mules, or donkeys"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Contact with infected animal secretions or tissues"
+    },
+    {
+      "k": "Incubation",
+      "v": "1 to 14 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Weeks to months if chronic"
+    },
+    {
+      "k": "Case fatality",
+      "v": "High without treatment; lower with antibiotics"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine; antibiotics available"
+    },
+    {
+      "k": "Classification",
+      "v": "Select agent"
+    }
+  ],
+  "overview": "Glanders is a rare bacterial disease of horses that can infect humans. It is mainly animal-to-human. Person-to-person transmission is extremely rare. Eradicated from many countries by testing and culling horses. Agent isolated in 1882.",
+  "affects": "Causes abscesses in lungs, skin, and other tissues.",
+  "symptoms": [
+    "Fever",
+    "Nasal discharge or skin ulcers",
+    "Pneumonia",
+    "Sepsis in severe cases"
+  ],
+  "transmission": [
+    "Contact with infected equids",
+    "Extremely rare person-to-person",
+    "Laboratory exposure"
+  ],
+  "treatment": [
+    "Antibiotics",
+    "Supportive care"
+  ],
+  "protective": [
+    "Avoid contact with sick animals",
+    "Laboratory safety",
+    "Report cases"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "site",
+      "text": "Contact with infected animal"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1 to 14 days",
+      "zone": "exposure",
+      "text": "Asymptomatic"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "5 to 10 days",
+      "zone": "watch",
+      "text": "Fever and local symptoms"
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "14 to 30 days",
+      "zone": "watch",
+      "text": "Abscesses or pneumonia"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "30 to 90 days",
+      "zone": "watch",
+      "text": "Recovery with treatment or death"
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Agent isolation",
+      "years": "1882",
+      "place": "Germany",
+      "lat": 52.52,
+      "lon": 13.405,
+      "summary": "Friedrich Löffler and Wilhelm Schütz isolated the bacterium."
+    },
+    {
+      "name": "US eradication",
+      "years": "1934",
+      "place": "United States",
+      "lat": 38.907,
+      "lon": -77.037,
+      "summary": "Last naturally occurring case in the United States."
+    },
+    {
+      "name": "India outbreaks",
+      "years": "2006",
+      "place": "Uttar Pradesh, India",
+      "lat": 26.846,
+      "lon": 80.946,
+      "summary": "Multiple equine outbreaks reported."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Glanders",
+      "publisher": "WOAH",
+      "url": "https://www.woah.org/en/disease/glanders/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Britannica Glanders",
+      "publisher": "Britannica",
+      "url": "https://www.britannica.com/science/glanders",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "PMC Glanders overview",
+      "publisher": "PMC",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3766238",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "AVMA Glanders",
+      "publisher": "AVMA",
+      "url": "https://avmajournals.avma.org/view/journals/javma/233/4/javma.233.4.570.xml",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "UK government Glanders",
+      "publisher": "UK government",
+      "url": "https://www.gov.uk/guidance/glanders-and-farcy",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. This agent does not spread person to person. The rings show how the hazard and response area change over time. Not based on any release size or weather.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Infected horses",
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "First human illness",
+      "zones": {
+        "site": 0.14,
+        "exposure": 0.385,
+        "watch": 0.7
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Extremely rare secondary cases",
+      "zones": {
+        "site": 0.08,
+        "exposure": 0.22,
+        "watch": 0.4
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 60,
+      "caption": "Animal culling and isolation",
+      "zones": {
+        "site": 0.04,
+        "exposure": 0.11,
+        "watch": 0.2
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 6",
+      "day": 180,
+      "caption": "Outbreak ends",
+      "zones": {
+        "site": 0.01,
+        "exposure": 0.0275,
+        "watch": 0.05
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Glanders does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Primarily zoonotic. Person-to-person extremely rare. Hazard scale: 1.0 at animal contact, 0.2 after isolation, 0.0 after animal control."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "Germany",
+        "years": "1882",
+        "place": "Germany",
+        "lat": 52.52,
+        "lon": 13.405,
+        "summary": "First isolation of the agent."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Glanders",
+        "publisher": "WOAH",
+        "url": "https://www.woah.org/en/disease/glanders/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Britannica Glanders",
+        "publisher": "Britannica",
+        "url": "https://www.britannica.com/science/glanders",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

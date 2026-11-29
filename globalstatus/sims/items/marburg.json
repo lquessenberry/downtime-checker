@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "id": "marburg",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Marburg virus disease",
+  "class": "Viral hemorrhagic fever, spreads person to person by body fluids",
+  "agent": "Marburg virus (Orthomarburgvirus marburgense)",
+  "color": "#be123c",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral hemorrhagic fever (filovirus)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Humans; rare outbreaks mainly in Africa"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Direct contact of broken skin or mucous membranes with infected body fluids or infected animals"
+    },
+    {
+      "k": "Incubation",
+      "v": "2 to 21 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Death most often 8 to 9 days after symptom onset in fatal cases"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Average around 50 percent; historical range 24 to 88 percent"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No licensed vaccine or specific antiviral widely available"
+    },
+    {
+      "k": "Classification",
+      "v": "Priority pathogen (WHO)"
+    }
+  ],
+  "overview": "Marburg virus disease is a severe, often fatal hemorrhagic fever caused by a filovirus. It spreads through direct contact with the body fluids of symptomatic patients or infected animals. Case fatality varies widely depending on outbreak and quality of supportive care.",
+  "affects": "The virus causes systemic infection that damages blood vessels and triggers coagulopathy. In severe cases this progresses to multi-organ failure and shock.",
+  "symptoms": [
+    "Sudden high fever",
+    "Severe headache",
+    "Severe malaise and muscle pain",
+    "Watery diarrhea and abdominal pain",
+    "Nausea and vomiting",
+    "Bleeding from multiple sites in late stages",
+    "Confusion"
+  ],
+  "transmission": [
+    "Direct contact with blood or body fluids of a symptomatic person",
+    "Contact with contaminated surfaces or objects",
+    "Contact with infected fruit bats or their fluids",
+    "Not contagious before symptoms appear",
+    "Not airborne under normal conditions"
+  ],
+  "treatment": [
+    "Intensive supportive care and rehydration",
+    "Symptomatic treatment",
+    "Isolation of patients",
+    "No specific antiviral proven effective in routine use"
+  ],
+  "protective": [
+    "Avoid contact with body fluids of sick persons",
+    "Use protective equipment in care settings",
+    "Practice safe burial",
+    "Perform contact tracing and isolation"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Contact with infected body fluid or animal",
+      "untreated_remaining": "~17–30 days"
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2 to 21 days",
+      "zone": "tracing",
+      "text": "Asymptomatic period; not contagious",
+      "untreated_remaining": "~17–30 days"
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "10 to 14 days",
+      "zone": "care",
+      "text": "Abrupt fever, headache, and malaise after symptoms begin",
+      "untreated_remaining": "~8–16 days"
+    },
+    {
+      "id": "progressive",
+      "label": "Progressive",
+      "when": "13 to 18 days",
+      "zone": "care",
+      "text": "Diarrhea, vomiting, and possible hemorrhage",
+      "untreated_remaining": "~6–12 days"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "18 to 30 days",
+      "zone": "watch",
+      "text": "Death from shock in many fatal cases or prolonged recovery"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "Marburg 1967",
+      "years": "1967",
+      "place": "Marburg and Frankfurt, Germany",
+      "lat": 50.8,
+      "lon": 8.8,
+      "summary": "Laboratory-associated outbreak among workers handling African green monkeys from Uganda"
+    },
+    {
+      "name": "Angola 2005",
+      "years": "2005",
+      "place": "Angola",
+      "lat": -11.2,
+      "lon": 17.9,
+      "summary": "Largest recorded outbreak with 374 cases and 88 percent case fatality"
+    },
+    {
+      "name": "Equatorial Guinea 2023",
+      "years": "2023",
+      "place": "Equatorial Guinea",
+      "lat": 1.6,
+      "lon": 10.3,
+      "summary": "Outbreak with high reported fatality"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Marburg virus disease fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/marburg-virus-disease",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Marburg virus disease health topic",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/marburg-virus-disease",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Transmission Potential and Design of Adequate Control Measures for Marburg Hemorrhagic Fever",
+      "publisher": "PLOS One",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0050948",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "A mathematical model of Marburg virus disease outbreaks",
+      "publisher": "BMC Medicine",
+      "url": "https://link.springer.com/article/10.1186/s12916-023-03108-x",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Marburg virus disease outbreaks systematic review",
+      "publisher": "The Lancet Infectious Diseases",
+      "url": "https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(23)00515-7/abstract",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Marburg virus disease Q&A",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/marburg-virus-disease",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Marburg Haemorrhagic Fever",
+      "publisher": "WHO Regional Office for Africa",
+      "url": "https://www.afro.who.int/health-topics/marburg-haemorrhagic-fever",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "First cases identified, often linked to animal exposure or healthcare",
+      "cohorts": {
+        "care": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 1
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "caption": "Limited person-to-person chains in households or clinics",
+      "cohorts": {
+        "care": "incubation",
+        "tracing": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 10,
+          "deaths": 2
+        },
+        "untreated": {
+          "infections": 10,
+          "deaths": 8
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Week 3",
+      "day": 21,
+      "caption": "Highest case numbers in larger outbreaks; healthcare amplification common",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 35,
+          "deaths": 9
+        },
+        "untreated": {
+          "infections": 39,
+          "deaths": 35
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 2",
+      "day": 45,
+      "caption": "Isolation, safe burial, and contact tracing reduce new cases",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 43,
+          "deaths": 11
+        },
+        "untreated": {
+          "infections": 177,
+          "deaths": 156
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Outbreak declared over after monitoring period with no new cases",
+      "cohorts": {
+        "care": "progressive",
+        "tracing": "early-illness",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 43,
+          "deaths": 11
+        },
+        "untreated": {
+          "infections": 1863,
+          "deaths": 1639
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.10516978637741267,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.25,
+        "intervention": {
+          "start_day": 14,
+          "daily_reduction": 0.020156,
+          "floor": 0.4
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.25 (Early intensive supportive care)."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.88,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.88 (Historical high-fatality outbreaks with limited care)."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 1.59 over a serial interval of 9.2 days: C = R0^(1/serial interval) = 1.0517 (R0 setting: Uncontrolled early phase of the 2005 Angola outbreak).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "The researched largest named outbreak is Angola 2005 (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "Transmission Potential and Design of Adequate Control Measures for Marburg Hemorrhagic Fever",
+        "publisher": "PLOS One",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0050948",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "A mathematical model of Marburg virus disease outbreaks",
+        "publisher": "BMC Medicine",
+        "url": "https://link.springer.com/article/10.1186/s12916-023-03108-x",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Marburg virus disease fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/marburg-virus-disease",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "First identified 1967",
+        "years": "1967",
+        "place": "Germany (laboratory)",
+        "lat": 50.8,
+        "lon": 8.8,
+        "summary": "Simultaneous laboratory outbreaks linked to monkeys imported from Uganda; natural reservoir is African fruit bats"
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "Transmission Potential and Design of Adequate Control Measures for Marburg Hemorrhagic Fever",
+        "publisher": "PLOS One",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0050948",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}

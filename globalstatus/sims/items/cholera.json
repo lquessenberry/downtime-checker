@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "id": "cholera",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Cholera",
+  "class": "Waterborne bacterial disease",
+  "agent": "Vibrio cholerae",
+  "color": "#06b6d4",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial infection"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone consuming contaminated water or food"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Ingestion of contaminated water or food"
+    },
+    {
+      "k": "Incubation",
+      "v": "Hours to 5 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Days if treated; can be fatal quickly if untreated"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Less than 1 percent with proper rehydration; up to 50 percent untreated"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Oral vaccines available; rehydration is key"
+    },
+    {
+      "k": "Classification",
+      "v": "Waterborne disease"
+    }
+  ],
+  "overview": "Cholera causes severe watery diarrhea. It spreads through contaminated water. First pandemic began in Jessore, India, in 1817.",
+  "affects": "Toxin causes massive fluid loss from the intestines.",
+  "symptoms": [
+    "Profuse watery diarrhea",
+    "Vomiting",
+    "Rapid dehydration",
+    "Muscle cramps"
+  ],
+  "transmission": [
+    "Contaminated water or food",
+    "Poor sanitation",
+    "Limited person-to-person via fecal contamination"
+  ],
+  "treatment": [
+    "Oral or intravenous rehydration",
+    "Antibiotics in severe cases",
+    "Zinc in children"
+  ],
+  "protective": [
+    "Safe water and sanitation",
+    "Vaccination in outbreaks",
+    "Handwashing"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "care",
+      "text": "Ingestion of contaminated water",
+      "untreated_remaining": "~1–5 days"
+    },
+    {
+      "id": "onset",
+      "label": "Onset",
+      "when": "1 to 2 days",
+      "zone": "tracing",
+      "text": "Diarrhea begins",
+      "untreated_remaining": "~1–2 days"
+    },
+    {
+      "id": "severe-dehydration",
+      "label": "Severe dehydration",
+      "when": "2 to 3 days",
+      "zone": "care",
+      "text": "Rapid fluid loss",
+      "untreated_remaining": "~1–2 days"
+    },
+    {
+      "id": "critical",
+      "label": "Critical",
+      "when": "3 to 4 days",
+      "zone": "care",
+      "text": "Shock if untreated",
+      "untreated_remaining": "~1 day"
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "4 to 7 days",
+      "zone": "watch",
+      "text": "Recovery with rehydration or death"
+    }
+  ],
+  "history_title": "Historical outbreaks",
+  "history": [
+    {
+      "name": "First pandemic",
+      "years": "1817",
+      "place": "Jessore, India",
+      "lat": 23.17,
+      "lon": 89.21,
+      "summary": "Outbreak that began the first global pandemic."
+    },
+    {
+      "name": "John Snow investigation",
+      "years": "1854",
+      "place": "London, United Kingdom",
+      "lat": 51.513,
+      "lon": -0.136,
+      "summary": "Contaminated water pump identified as source."
+    },
+    {
+      "name": "Haiti outbreak",
+      "years": "2010",
+      "place": "Port-au-Prince, Haiti",
+      "lat": 18.594,
+      "lon": -72.307,
+      "summary": "Large outbreak following earthquake."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WHO Cholera fact sheet",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/cholera",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC About Cholera",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/cholera/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC Haiti Cholera Outbreak",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/orr/responses/haiti-cholera-outbreak.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC MMWR Haiti 2010",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5943a4.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "WHO Cholera",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/cholera",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-11-29",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on a simple spread model. Counts come from that model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 0,
+      "caption": "Contaminated water source",
+      "cohorts": {
+        "care": "onset"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 1,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 1,
+          "deaths": 0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Day 3",
+      "day": 3,
+      "caption": "First severe diarrheas",
+      "cohorts": {
+        "care": "critical",
+        "tracing": "severe-dehydration",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 8,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 8,
+          "deaths": 4
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "Cases increase in affected community",
+      "cohorts": {
+        "care": "critical",
+        "tracing": "severe-dehydration",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 396,
+          "deaths": 4
+        },
+        "untreated": {
+          "infections": 546,
+          "deaths": 273
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Water treatment and rehydration centers",
+      "cohorts": {
+        "care": "critical",
+        "tracing": "severe-dehydration",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 4210,
+          "deaths": 42
+        },
+        "untreated": {
+          "infections": 91257,
+          "deaths": 45628
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "Outbreak ends",
+      "cohorts": {
+        "care": "critical",
+        "tracing": "severe-dehydration",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 5282,
+          "deaths": 53
+        },
+        "untreated": {
+          "infections": 100000,
+          "deaths": 50000
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day x p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S / N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10.0,
+    "p": 0.14422495703074084,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "With care and control measures",
+        "cfr": 0.01,
+        "intervention": {
+          "start_day": 7,
+          "daily_reduction": 0.019866,
+          "floor": 0.3
+        },
+        "note": "Public-health measures lower C over time. Case fatality with care is 0.01 (Proper rehydration)."
+      },
+      "untreated": {
+        "label": "Without care or control measures",
+        "cfr": 0.5,
+        "intervention": null,
+        "note": "No control measures. Case fatality without care is 0.5 (Untreated severe cholera; WHO states case fatality can reach 50 percent without treatment)."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C is set from published R0 3 over a serial interval of 3 days: C = R0^(1/serial interval) = 1.4422 (R0 setting: Poor water and sanitation).",
+      "Deaths = cumulative infections times the case-fatality rate. Real outbreaks depend on health systems, behaviour and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place.",
+      "The researched largest named outbreak is 2010 Haiti cholera outbreak (used to set context, not the illustrative counts)."
+    ],
+    "sources": [
+      {
+        "title": "WHO Cholera fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/cholera",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between care options."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from published illness-course timing. Illustrative education only.",
+      "treatment_note": "Treatment and control measures greatly improve the course of the outbreak and, where a lower fatality rate is published, survival.",
+      "treatment_short": "Care and control measures improve survival."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
+    "as_of": "Nov 2026",
+    "origin": [
+      {
+        "name": "India",
+        "years": "1817",
+        "place": "Jessore, India",
+        "lat": 23.17,
+        "lon": 89.21,
+        "summary": "Start of the first cholera pandemic."
+      }
+    ],
+    "possession": [],
+    "sources": [
+      {
+        "title": "WHO Cholera fact sheet",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/cholera",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "CDC About Cholera",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/cholera/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}
