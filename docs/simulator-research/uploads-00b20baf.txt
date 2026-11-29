@@ -1,0 +1,664 @@
+HAZARD SIMULATOR DATASET - REMAINING AGENTS (FULL FILL-IN FORMAT)
+Diseases: chikungunya, West Nile virus, Eastern equine encephalitis, glanders
+Chemicals: nitrogen mustard, phosgene oxime
+Public-education facts only. No production details, no LD50 values, no facility locations.
+Access date for all sources: 2026-11-29
+Items in this file: 6
+TIME NOTE: Diseases use whole-number DAYS since exposure. Chemicals use whole-number MINUTES since release.
+
+=====
+
+ID: chikungunya
+NAME: Chikungunya
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Chikungunya virus (alphavirus)
+CLASS_LINE: Mosquito-borne viral disease causing fever and severe joint pain
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Mosquito-borne alphavirus
+- who is affected: Anyone bitten by an infected Aedes mosquito
+- how it enters the body: Bite of an infected Aedes aegypti or Aedes albopictus mosquito
+- incubation: Usually 4 to 8 days (range 2 to 12 days)
+- illness length: Acute symptoms last a few days to a week; joint pain can persist for months
+- case fatality: Less than 1 percent overall; higher in infants, elderly, and people with other health problems
+- vaccine or antidote: No specific antiviral; supportive care; vaccines available in some settings for travelers
+- classification: Emerging arboviral disease
+
+OVERVIEW: Chikungunya is a mosquito-borne viral disease that causes sudden fever and severe joint pain. It is transmitted by Aedes mosquitoes that also spread dengue and Zika. Most people recover, but joint pain can last a long time. Large outbreaks have occurred in Africa, Asia, and the Americas.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus multiplies after a mosquito bite and causes systemic inflammation, especially in joints.
+
+SYMPTOMS:
+- Sudden high fever
+- Severe joint pain that can last weeks to months
+- Muscle pain
+- Headache
+- Rash
+- Fatigue
+
+HOW_IT_SPREADS:
+- Bite of an infected Aedes mosquito
+- Rare mother-to-child transmission around the time of birth
+- Possible blood transfusion transmission
+- Not spread by casual person-to-person contact
+- Outbreaks linked to mosquito populations and travel
+
+TREATMENT:
+- Supportive care for fever and pain
+- No specific antiviral
+- Rest and fluids
+- Monitoring for complications in high-risk groups
+
+PROTECTIVE_ACTIONS:
+- Prevent mosquito bites with repellent and clothing
+- Eliminate standing water around homes
+- Seek medical care for fever and severe joint pain
+- Follow public health guidance during outbreaks
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Bite from an infected Aedes mosquito | 2 | 12
+2. Incubation | 2 | 12 | Asymptomatic period | 2 | 12
+3. Early illness | 4 | 8 | Sudden fever and severe joint pain begin | 3 | 7
+4. Acute phase | 7 | 14 | Symptoms peak; some joint pain continues | 7 | 90
+5. Outcome | 14 | 30 | Recovery from acute illness or prolonged joint pain | NONE | NONE
+
+SPREAD_STEPS:
+1. Introduction | 0 | Infected traveler or mosquito introduces the virus
+2. Early cases | 7 | First fever and joint pain cases appear
+3. Growth | 30 | Cases increase in areas with high Aedes density
+4. Control | 60 | Vector control and bite prevention reduce transmission
+5. Resolution | 120 | Outbreak declines as conditions change
+
+NON_SPREADING_HAZARD_SCALE: Chikungunya does not spread efficiently person to person. The main hazard is mosquito-borne. Control focuses on bite prevention and reducing mosquito breeding. Scale relative to initial outbreak area: 1.0 during peak mosquito season, 0.5 during control, 0.1 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 3.0
+R0_HIGH: 5.0
+R0_SETTING: Urban areas with high Aedes density
+SERIAL_INTERVAL_DAYS: 10
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: 0.001
+CFR_WITH_CARE_SETTING: Supportive care
+CFR_WITHOUT_CARE: 0.01
+CFR_WITHOUT_CARE_SETTING: High-risk groups with limited care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 50
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 90
+LARGEST_OUTBREAK_NAME: Various Americas and Asia outbreaks
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/chikungunya
+
+HISTORY:
+First description | 1952 | Tanzania | -6.369 | 34.889 | The disease was first recognized during an outbreak in southern Tanzania. | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+Global spread | 2000s-2010s | Multiple countries | 0.000 | 0.000 | Large outbreaks occurred in the Indian Ocean, Asia, and the Americas. | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+Ongoing transmission | ongoing | Tropical and subtropical regions | 0.000 | 0.000 | Local transmission continues in areas with Aedes mosquitoes. | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Chikungunya virus is a naturally occurring alphavirus maintained in mosquito-human cycles. | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Chikungunya fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/chikungunya | 2026-11-29
+CDC Chikungunya transmission | CDC | https://www.cdc.gov/chikungunya/php/transmission/index.html | 2026-11-29
+WHO Chikungunya Q&A | WHO | https://www.who.int/news-room/questions-and-answers/item/chikungunya | 2026-11-29
+PAHO Chikungunya | PAHO | https://www.paho.org/en/topics/chikungunya | 2026-11-29
+CDC Chikungunya causes | CDC | https://www.cdc.gov/chikungunya/causes-and-spread/index.html | 2026-11-29
+
+=====
+
+ID: west-nile
+NAME: West Nile virus
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: West Nile virus (flavivirus)
+CLASS_LINE: Mosquito-borne flavivirus that can cause neurological disease
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Mosquito-borne flavivirus
+- who is affected: Anyone bitten by an infected mosquito; older and immunocompromised people at higher risk of severe disease
+- how it enters the body: Bite of an infected mosquito; rare other routes such as blood transfusion or organ transplant
+- incubation: Usually 3 to 14 days
+- illness length: Mild symptoms last days to weeks; severe neurological disease can have lasting effects
+- case fatality: Less than 1 percent overall; about 10 percent among those with neuroinvasive disease
+- vaccine or antidote: No human vaccine or specific antiviral
+- classification: Endemic mosquito-borne disease in many regions
+
+OVERVIEW: West Nile virus is the leading cause of mosquito-borne disease in the contiguous United States. Most infections are asymptomatic. About 20 percent cause mild fever, and fewer than 1 percent cause severe neurological disease. Birds are the natural hosts; mosquitoes transmit the virus to people and other animals.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus multiplies after a mosquito bite. In a small percentage of people it invades the central nervous system and causes meningitis, encephalitis, or paralysis.
+
+SYMPTOMS:
+- Fever, headache, and body aches in mild cases
+- Nausea, vomiting, or rash
+- Neck stiffness, confusion, or seizures in severe cases
+- Muscle weakness or paralysis in some
+- Most infections produce no symptoms
+
+HOW_IT_SPREADS:
+- Bite of an infected mosquito
+- Rare transmission by blood transfusion or organ transplant
+- Not spread by casual person-to-person contact
+- Seasonal in temperate climates
+- Maintained in a bird-mosquito cycle
+
+TREATMENT:
+- Supportive care
+- No specific antiviral
+- Hospitalization for severe neurological disease
+- Prevention of secondary complications
+
+PROTECTIVE_ACTIONS:
+- Prevent mosquito bites
+- Eliminate standing water
+- Seek medical care for fever with neurological symptoms
+- Follow public health guidance
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Bite from an infected mosquito | 3 | 14
+2. Incubation | 3 | 14 | Asymptomatic period | 3 | 14
+3. Mild illness | 3 | 7 | Fever and body aches in about 20 percent of infected people | 3 | 14
+4. Severe disease | 7 | 14 | Neurological symptoms in fewer than 1 percent | 7 | 30
+5. Outcome | 14 | 30 | Recovery or death or long-term neurological effects in severe cases | NONE | NONE
+
+SPREAD_STEPS:
+1. Bird-mosquito cycle | 0 | Virus amplifies in birds and mosquitoes
+2. Human cases | 14 | First human illnesses appear after mosquito bites
+3. Peak | 60 | Highest number of cases during mosquito season
+4. Control | 90 | Bite prevention and vector control reduce cases
+5. Resolution | 180 | Seasonal decline as mosquito activity drops
+
+NON_SPREADING_HAZARD_SCALE: West Nile virus does not spread person to person under normal conditions. The hazard is limited to mosquito bites. Control focuses on bite prevention. Scale relative to initial seasonal activity: 1.0 during peak mosquito season, 0.5 during control, 0.1 after seasonal resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: 0.001
+CFR_WITH_CARE_SETTING: Overall infected population with supportive care
+CFR_WITHOUT_CARE: 0.10
+CFR_WITHOUT_CARE_SETTING: Neuroinvasive disease without intensive care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 30
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 90
+LARGEST_OUTBREAK_NAME: Ongoing seasonal transmission in the United States and elsewhere
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/west-nile-virus
+
+HISTORY:
+First isolation | 1937 | Uganda | 0.347 | 32.582 | The virus was first isolated from a patient in the West Nile district of Uganda. | https://www.who.int/news-room/fact-sheets/detail/west-nile-virus
+Introduction to the United States | 1999 | New York City area | 40.713 | -74.006 | The virus was first detected in the United States in 1999 and has since become endemic. | https://www.cdc.gov/west-nile-virus/about/index.html
+Ongoing endemic transmission | ongoing | Multiple continents | 0.000 | 0.000 | Seasonal transmission continues in many temperate and subtropical regions. | https://www.who.int/news-room/fact-sheets/detail/west-nile-virus
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | West Nile virus is a naturally occurring flavivirus maintained in bird-mosquito cycles. | https://www.who.int/news-room/fact-sheets/detail/west-nile-virus
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO West Nile virus fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/west-nile-virus | 2026-11-29
+CDC About West Nile | CDC | https://www.cdc.gov/west-nile-virus/about/index.html | 2026-11-29
+CDC Clinical signs of West Nile | CDC | https://www.cdc.gov/west-nile-virus/hcp/clinical-signs/index.html | 2026-11-29
+WHO Europe West Nile Q&A | WHO | https://www.who.int/europe/news-room/questions-and-answers/item/west-nile-virus | 2026-11-29
+CDC West Nile key messages | CDC | https://www.cdc.gov/west-nile-virus/php/outbreak-communication/key-messages.html | 2026-11-29
+
+=====
+
+ID: eastern-equine-encephalitis
+NAME: Eastern equine encephalitis
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Eastern equine encephalitis virus (alphavirus)
+CLASS_LINE: Rare mosquito-borne viral encephalitis with high fatality in severe cases
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Mosquito-borne alphavirus
+- who is affected: Anyone bitten by an infected bridge-vector mosquito; severe disease more common in the very young and older adults
+- how it enters the body: Bite of an infected mosquito
+- incubation: Usually 4 to 10 days
+- illness length: Severe disease progresses rapidly; survivors may have lasting neurological damage
+- case fatality: About 30 percent among those who develop severe neurological disease
+- vaccine or antidote: No human vaccine or specific antiviral
+- classification: Rare but high-consequence arboviral disease
+
+OVERVIEW: Eastern equine encephalitis is a rare but severe mosquito-borne disease. The virus circulates between mosquitoes and birds in swampy areas. Humans and horses are dead-end hosts. Most infections are asymptomatic, but the minority that develop encephalitis have a high fatality rate and frequent long-term neurological problems.
+
+WHAT_IT_DOES_IN_THE_BODY: After a mosquito bite the virus can invade the central nervous system and cause inflammation of the brain and meninges.
+
+SYMPTOMS:
+- Fever, headache, and vomiting
+- Seizures
+- Behavioral changes and drowsiness
+- Coma in severe cases
+- Long-term neurological sequelae in many survivors
+
+HOW_IT_SPREADS:
+- Bite of an infected mosquito (bridge vector from bird cycle)
+- Rare transmission by organ transplant
+- Not spread person to person under normal conditions
+- Humans and horses do not infect mosquitoes
+- Seasonal in endemic swampy areas
+
+TREATMENT:
+- Supportive care only
+- Intensive care for severe neurological disease
+- No specific antiviral
+- Management of seizures and intracranial pressure
+
+PROTECTIVE_ACTIONS:
+- Prevent mosquito bites in endemic areas
+- Use repellent and protective clothing
+- Seek medical care for fever with neurological symptoms after mosquito exposure
+- Follow public health guidance
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Bite from an infected mosquito | 4 | 10
+2. Incubation | 4 | 10 | Asymptomatic period | 4 | 10
+3. Early illness | 4 | 7 | Fever and systemic symptoms | 2 | 7
+4. Severe disease | 7 | 10 | Encephalitis or meningitis develops in a small minority | 2 | 10
+5. Outcome | 10 | 20 | Recovery with possible sequelae or death in about one-third of severe cases | NONE | NONE
+
+SPREAD_STEPS:
+1. Bird-mosquito cycle | 0 | Virus circulates in swamp birds and mosquitoes
+2. Human cases | 14 | Rare human infections occur via bridge mosquitoes
+3. Peak | 60 | Highest activity during mosquito season in endemic areas
+4. Control | 90 | Bite prevention reduces risk
+5. Resolution | 180 | Seasonal decline
+
+NON_SPREADING_HAZARD_SCALE: Eastern equine encephalitis does not spread person to person. The hazard is limited to rare mosquito bites in endemic areas. Control focuses on personal protection. Scale relative to initial seasonal activity: 1.0 during peak, 0.5 during control, 0.1 after seasonal resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: 0.30
+CFR_WITH_CARE_SETTING: Severe neurological disease with intensive care
+CFR_WITHOUT_CARE: 0.50
+CFR_WITHOUT_CARE_SETTING: Severe disease without intensive care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: Ongoing rare seasonal cases in the eastern United States
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.cdc.gov/eastern-equine-encephalitis/about/index.html
+
+HISTORY:
+Recognition | early 20th century | Eastern United States | 38.907 | -77.037 | The disease was recognized in horses and later in humans in the eastern United States. | https://www.cdc.gov/eastern-equine-encephalitis/about/index.html
+Ongoing endemic transmission | ongoing | Eastern and Gulf Coast United States | 38.907 | -77.037 | A small number of human cases continue to be reported each year. | https://www.cdc.gov/eastern-equine-encephalitis/data-maps/index.html
+Rare organ transplant transmission | 2000s | United States | 38.907 | -77.037 | Documented transmission through solid organ transplantation. | https://www.cdc.gov/eastern-equine-encephalitis/cause-and-spread/index.html
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Eastern equine encephalitis virus is a naturally occurring alphavirus maintained in bird-mosquito cycles. | https://www.cdc.gov/eastern-equine-encephalitis/about/index.html
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+CDC About Eastern Equine Encephalitis | CDC | https://www.cdc.gov/eastern-equine-encephalitis/about/index.html | 2026-11-29
+CDC Clinical signs of EEE | CDC | https://www.cdc.gov/eastern-equine-encephalitis/hcp/clinical-signs/index.html | 2026-11-29
+CDC EEE causes and spread | CDC | https://www.cdc.gov/eastern-equine-encephalitis/cause-and-spread/index.html | 2026-11-29
+CDC EEE symptoms diagnosis treatment | CDC | https://www.cdc.gov/eastern-equine-encephalitis/symptoms-diagnosis-treatment/index.html | 2026-11-29
+CDC EEE data and maps | CDC | https://www.cdc.gov/eastern-equine-encephalitis/data-maps/index.html | 2026-11-29
+
+=====
+
+ID: glanders
+NAME: Glanders
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: limited
+AGENT: Burkholderia mallei
+CLASS_LINE: Rare zoonotic bacterial disease primarily of horses; Category B biothreat agent
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Bacterial zoonosis caused by Burkholderia mallei
+- who is affected: People in close contact with infected horses, mules, or donkeys; laboratory workers
+- how it enters the body: Through broken skin, eyes, nose, or inhalation of aerosols
+- incubation: Usually 1 to 21 days; can be longer
+- illness length: Acute septicemic form can be fatal in 7 to 10 days; chronic forms last longer
+- case fatality: High without treatment (around 95 percent for untreated septicemic disease); lower with antibiotics
+- vaccine or antidote: No vaccine; treatable with antibiotics
+- classification: Category B bioterrorism agent (CDC); naturally occurring equine disease
+
+OVERVIEW: Glanders is a rare bacterial disease primarily of horses, mules, and donkeys. Humans can become infected through direct contact with infected animals or laboratory exposure. It is not easily spread person to person. The bacterium has been considered a potential biothreat agent.
+
+WHAT_IT_DOES_IN_THE_BODY: Burkholderia mallei causes localized ulcers, pneumonia, or bloodstream infection with abscesses in organs.
+
+SYMPTOMS:
+- Fever and muscle aches
+- Skin ulcers or nodules
+- Pneumonia or chest pain
+- Abscesses in organs
+- Rapid progression to death in untreated septicemic cases
+
+HOW_IT_SPREADS:
+- Direct contact with infected equids
+- Inhalation of aerosols from infected animals
+- Rare person-to-person transmission through body fluids
+- Laboratory exposure
+- Not easily transmitted under normal conditions
+
+TREATMENT:
+- Antibiotics
+- Supportive care
+- Isolation of cases
+- No vaccine available
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with sick horses or other equids in endemic areas
+- Use protective equipment when handling potentially infected animals
+- Seek medical care after exposure if fever develops
+- Follow public health guidance
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with infected animal or aerosol | 1 | 21
+2. Incubation | 1 | 21 | Asymptomatic period | 1 | 21
+3. Early illness | 3 | 7 | Fever and localized or respiratory symptoms | 3 | 10
+4. Severe form | 7 | 14 | Septicemia or pneumonia progresses | 3 | 7
+5. Outcome | 10 | 21 | Recovery with antibiotics or death in untreated septicemic disease | NONE | NONE
+
+SPREAD_STEPS:
+1. Animal exposure | 0 | Infection acquired from equids
+2. Early cases | 7 | First human illnesses appear
+3. Limited spread | 14 | Rare secondary cases if body-fluid contact occurs
+4. Control | 30 | Isolation and antibiotics stop further transmission
+5. Resolution | 60 | Outbreak ends
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 0.1
+R0_TYPICAL: 0.3
+R0_HIGH: 0.8
+R0_SETTING: Close contact with infected animals or inadequate infection control
+SERIAL_INTERVAL_DAYS: 10
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 14
+CFR_WITH_CARE: 0.20
+CFR_WITH_CARE_SETTING: Appropriate antibiotics
+CFR_WITHOUT_CARE: 0.95
+CFR_WITHOUT_CARE_SETTING: Untreated septicemic disease
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 7
+INTERVENTION_R_REDUCTION_PERCENT: 80
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 30
+LARGEST_OUTBREAK_NAME: Historical equine and rare human cases
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.cdc.gov/glanders/index.html
+
+HISTORY:
+Long recognition | ancient times | Multiple regions | 0.000 | 0.000 | Glanders has been recognized for centuries as a disease of horses. | https://www.merckvetmanual.com/generalized-conditions/glanders/glanders-in-horses-and-other-equids
+Last U.S. human case | 1945 | United States | 38.907 | -77.037 | No human cases have been reported in the United States since 1945. | https://www.cdc.gov/glanders/index.html
+Ongoing animal disease | ongoing | Parts of Asia, Africa, and the Middle East | 0.000 | 0.000 | The disease remains endemic in equids in some countries. | https://www.merckvetmanual.com/generalized-conditions/glanders/glanders-in-horses-and-other-equids
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Burkholderia mallei is a naturally occurring pathogen of equids. | https://www.cdc.gov/glanders/index.html
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+CDC Glanders | CDC | https://www.cdc.gov/glanders/index.html | 2026-11-29
+New York State Glanders fact sheet | New York State | https://health.ny.gov/diseases/communicable/glanders/fact_sheet.htm | 2026-11-29
+NCBI Glanders and Melioidosis | NCBI | https://www.ncbi.nlm.nih.gov/books/NBK448110/ | 2026-11-29
+Merck Veterinary Manual Glanders | Merck | https://www.merckvetmanual.com/generalized-conditions/glanders/glanders-in-horses-and-other-equids | 2026-11-29
+Canada Pathogen Safety Data Sheet | Public Health Agency of Canada | https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment/burkholderia-mallei.html | 2026-11-29
+
+=====
+
+ID: nitrogen-mustard
+NAME: Nitrogen mustard
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Nitrogen mustards (HN-1, HN-2, HN-3)
+CLASS_LINE: Vesicant (blister agent), not contagious
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release. Whole-number minutes are used.
+
+FACTS:
+- type: Alkylating vesicant chemical warfare agent
+- who is affected: Anyone exposed to vapor or liquid
+- how it enters the body: Skin contact, eye contact, or inhalation of vapor
+- onset: Cellular damage begins within minutes; clinical symptoms are delayed for hours
+- illness length: Blisters and respiratory injury develop over hours to days; bone marrow effects later
+- case fatality: Depends on dose and route; high respiratory or systemic doses can be fatal
+- antidote: No specific antidote; supportive care and decontamination
+- classification: Schedule 1 chemical under the Chemical Weapons Convention
+
+OVERVIEW: Nitrogen mustards are man-made blister agents developed in the 1920s and 1930s. They damage skin, eyes, and the respiratory tract and suppress the bone marrow. Symptoms are delayed. They have never been used in warfare. They are not contagious.
+
+WHAT_IT_DOES_IN_THE_BODY: Nitrogen mustards alkylate DNA and other molecules, causing delayed tissue damage and immune suppression.
+
+SYMPTOMS:
+- Delayed redness and blistering of skin
+- Eye irritation and possible temporary blindness
+- Respiratory irritation and delayed lung injury
+- Bone marrow suppression with infection risk
+- Delayed onset of pain compared with lewisite
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Released as liquid or vapor
+- Persists on surfaces until decontaminated
+- Heavier than air as vapor
+
+TREATMENT:
+- Immediate decontamination
+- Supportive care for burns and respiratory injury
+- Management of bone marrow suppression
+- No specific antidote
+
+PROTECTIVE_ACTIONS:
+- Evacuate the area
+- Remove contaminated clothing
+- Wash skin thoroughly
+- Seek medical care
+- Follow public health instructions
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Skin, eye, or inhalation contact | 60 | 240
+2. Early cellular damage | 60 | 240 | Damage begins but symptoms are delayed | 120 | 480
+3. Symptom onset | 240 | 480 | Redness, irritation, and early respiratory effects | 240 | 720
+4. Blistering and progression | 480 | 1440 | Blisters form and systemic effects appear | 480 | 1440
+5. Outcome | 1440 | 2880 | Recovery with supportive care or death from high-dose respiratory or systemic effects | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Liquid or vapor is released
+2. Dispersion | 15 | Vapor moves and settles in low areas
+3. Shelter | 60 | People move away or indoors
+4. Response | 240 | Decontamination and medical treatment begin
+5. Resolution | 1440 | Airborne hazard clears; residual liquid is decontaminated
+
+NON_SPREADING_HAZARD_SCALE: Nitrogen mustard does not spread person to person. A release creates a local hazard that shrinks as vapor disperses and liquid is decontaminated. Delayed symptoms mean people may not realize they were exposed immediately. Scale relative to initial area: 1.0 at release, 0.7 during dispersion, 0.4 during shelter, 0.2 during response, 0.05 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Development | 1920s-1930s | Multiple countries | 0.000 | 0.000 | Nitrogen mustards were produced as potential chemical warfare agents. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nitrogen-mustard.html
+Medical use of HN-2 | mid-20th century | Various | 0.000 | 0.000 | HN-2 was later used in cancer treatment before being replaced by other agents. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nitrogen-mustard.html
+CWC control | 1990s-present | Various countries | 0.000 | 0.000 | Production and stockpiling are controlled under the Chemical Weapons Convention. | https://www.opcw.org/
+
+PINS_ORIGIN:
+Multiple countries | 1920s | Various | 0.000 | 0.000 | Developed as potential chemical warfare agents. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nitrogen-mustard.html
+
+PINS_DEVELOPED:
+Multiple countries | 1920s-1930s | Various | 0.000 | 0.000 | Produced for military research. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nitrogen-mustard.html
+
+PINS_POSSESSION:
+United States | reported | Produced nitrogen mustards; stockpiles later destroyed. | 1997 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1990s
+Soviet Union | reported | Produced nitrogen mustards; program later terminated. | 1992 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended early 1990s
+
+SOURCES:
+CDC Nitrogen Mustard fact sheet | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nitrogen-mustard.html | 2026-11-29
+ATSDR Nitrogen Mustard MMG | ATSDR | https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=920&toxid=189 | 2026-11-29
+NIOSH Nitrogen Mustard HN-2 | CDC | https://www.cdc.gov/niosh/ershdb/EmergencyResponseCard_29750011.html | 2026-11-29
+OPCW | OPCW | https://www.opcw.org/ | 2026-11-29
+Arms Control Association | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+
+=====
+
+ID: phosgene-oxime
+NAME: Phosgene oxime
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Phosgene oxime (CX)
+CLASS_LINE: Urticant (nettle agent), not contagious
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release. Whole-number minutes are used.
+
+FACTS:
+- type: Urticant or nettle chemical warfare agent
+- who is affected: Anyone exposed to vapor, liquid, or solid
+- how it enters the body: Skin contact, eye contact, or inhalation of vapor
+- onset: Immediate severe pain
+- illness length: Tissue damage progresses over hours to days
+- case fatality: High concentrations of vapor can cause fatal lung injury
+- antidote: No specific antidote; supportive care and decontamination
+- classification: Schedule 1 chemical under the Chemical Weapons Convention
+
+OVERVIEW: Phosgene oxime is a man-made chemical warfare agent first produced in 1929. It causes immediate intense pain and a hive-like rash on skin and severe respiratory irritation. It has never been used on the battlefield. It is not contagious and can penetrate clothing and rubber faster than many other agents.
+
+WHAT_IT_DOES_IN_THE_BODY: Phosgene oxime causes rapid local tissue destruction and severe irritation of skin, eyes, and the respiratory tract. The exact mechanism is not fully known.
+
+SYMPTOMS:
+- Immediate intense pain on skin or eyes
+- Whitening of skin surrounded by red rings within 30 seconds
+- Hive-like lesions within minutes
+- Respiratory irritation and possible pulmonary edema
+- Tissue death and scab formation over hours
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Released as solid, liquid, or vapor
+- Can penetrate clothing and rubber
+- Breaks down in water within days
+
+TREATMENT:
+- Immediate decontamination
+- Supportive care for pain and tissue damage
+- Management of respiratory injury
+- No specific antidote
+
+PROTECTIVE_ACTIONS:
+- Evacuate the area immediately
+- Remove contaminated clothing
+- Wash skin thoroughly
+- Seek medical care
+- Follow public health instructions
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Skin, eye, or inhalation contact | 1 | 5
+2. Immediate pain | 1 | 5 | Intense pain and early skin changes | 15 | 30
+3. Hive formation | 15 | 30 | Hives and respiratory irritation develop | 60 | 240
+4. Tissue damage | 60 | 240 | Necrosis and scab formation begin | 240 | 1440
+5. Outcome | 1440 | 2880 | Recovery with supportive care or death from high-dose respiratory injury | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Solid, liquid, or vapor is released
+2. Dispersion | 5 | Vapor moves and creates immediate contact hazard
+3. Shelter | 15 | People move away or indoors
+4. Response | 60 | Decontamination and medical treatment begin
+5. Resolution | 240 | Airborne hazard clears; residual material is decontaminated
+
+NON_SPREADING_HAZARD_SCALE: Phosgene oxime does not spread person to person. A release creates a local hazard with immediate pain that helps limit exposure. The hazard shrinks as vapor disperses and material is decontaminated. Scale relative to initial area: 1.0 at release, 0.6 during dispersion, 0.3 during shelter, 0.1 during response, 0.02 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+First production | 1929 | Germany | 52.520 | 13.405 | Phosgene oxime was first produced in 1929 as a potential chemical warfare agent. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+No battlefield use | never | NOT_APPLICABLE | 0.000 | 0.000 | It has never been used on the battlefield. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+CWC control | 1990s-present | Various countries | 0.000 | 0.000 | Production and stockpiling are controlled under the Chemical Weapons Convention. | https://www.opcw.org/
+
+PINS_ORIGIN:
+Germany | 1929 | Germany | 52.520 | 13.405 | First produced in Germany. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+
+PINS_DEVELOPED:
+Germany | 1929 | Germany | 52.520 | 13.405 | Developed as a potential chemical warfare agent. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+
+PINS_POSSESSION:
+United States | reported | Produced and stored phosgene oxime; stockpiles later destroyed. | 1997 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1990s
+Soviet Union | reported | Produced and stored phosgene oxime; program later terminated. | 1992 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended early 1990s
+
+SOURCES:
+CDC Phosgene Oxime fact sheet | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html | 2026-11-29
+ATSDR Phosgene Oxime ToxFAQs | ATSDR | https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=1011&toxid=213 | 2026-11-29
+NIOSH Phosgene Oxime emergency response card | CDC | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750009.html | 2026-11-29
+OPCW | OPCW | https://www.opcw.org/ | 2026-11-29
+Arms Control Association | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+
+=====
+END OF REMAINING AGENTS FILE
+Items completed: 6 (chikungunya, west-nile, eastern-equine-encephalitis, glanders, nitrogen-mustard, phosgene-oxime)
+Diseases use DAYS. Chemicals use MINUTES.
+Public-education facts only. No production details, no LD50 values, no facility locations.

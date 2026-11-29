@@ -1,0 +1,455 @@
+HAZARD SIMULATOR DATASET - SECTION 7 (FULL FILL-IN FORMAT)
+Diseases: measles, cholera, seasonal influenza
+Weapons: brucellosis
+Public-education facts only. No production details, no LD50 values, no facility locations.
+Access date for all sources: 2026-11-29
+Items in this file: 4 (measles, cholera, brucellosis, seasonal-influenza)
+TIME NOTE: Disease PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start. Non-spreading biological agent PERSON_STEPS and SPREAD_STEPS times are in whole-number MINUTES since release or exposure for hazard stages; illness progression uses larger minute values corresponding to days.
+
+=====
+
+ID: measles
+NAME: Measles
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Measles virus (Morbillivirus)
+CLASS_LINE: Highly contagious airborne viral disease
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Viral disease caused by measles virus
+- who is affected: Anyone not immune; highest risk in unvaccinated young children
+- how it enters the body: Inhalation of airborne droplets or contact with contaminated surfaces
+- incubation: Usually 10 to 14 days
+- illness length: About 7 to 10 days from rash onset in uncomplicated cases
+- case fatality: Low in well-nourished populations with care; higher in malnourished children or areas with weak health systems
+- vaccine or antidote: Safe and effective vaccine available; no specific antiviral widely used
+- classification: Vaccine-preventable disease
+
+OVERVIEW: Measles is a highly contagious viral disease that spreads through the air. Before widespread vaccination it caused major epidemics and millions of deaths. Even with a vaccine available, outbreaks continue where coverage is low. Most deaths result from complications such as pneumonia.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus infects the respiratory tract and spreads through the blood. It causes fever and a characteristic rash and can weaken the immune system for months afterward.
+
+SYMPTOMS:
+- High fever
+- Cough, runny nose, and red eyes
+- Koplik spots in the mouth
+- Characteristic red rash starting on the face
+- Complications including pneumonia and encephalitis
+
+HOW_IT_SPREADS:
+- Airborne droplets from coughing or sneezing
+- Virus can remain infectious in the air or on surfaces for up to 2 hours
+- Contagious from about 4 days before the rash to 4 days after
+- Not transmitted by insects or animals
+
+TREATMENT:
+- Supportive care including hydration and nutrition
+- Vitamin A supplementation in children
+- Treatment of complications
+- Isolation of cases
+- No specific antiviral routinely used
+
+PROTECTIVE_ACTIONS:
+- Vaccination with two doses of measles-containing vaccine
+- Isolation of suspected cases
+- Avoid contact with sick persons if not immune
+- Contact tracing and vaccination of contacts
+- Follow public health guidance during outbreaks
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of airborne virus from an infectious person | 10 | 14
+2. Incubation | 10 | 14 | Asymptomatic period; not contagious | 10 | 14
+3. Prodrome | 14 | 16 | Fever, cough, and red eyes begin; patient becomes contagious | 4 | 7
+4. Rash | 16 | 20 | Characteristic rash appears and spreads | 3 | 6
+5. Outcome | 20 | 28 | Recovery in most cases or death from complications in a minority | NONE | NONE
+
+SPREAD_STEPS:
+1. Index case | 0 | First case develops symptoms and becomes contagious
+2. Household and close contacts | 14 | High proportion of non-immune close contacts become ill
+3. Community growth | 28 | Additional generations appear in schools or communities with low immunity
+4. Control | 60 | Vaccination campaigns and isolation reduce new cases
+5. Resolution | 90 | Outbreak ends after no new cases in the monitoring period
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 12
+R0_TYPICAL: 15
+R0_HIGH: 18
+R0_SETTING: Fully susceptible population
+SERIAL_INTERVAL_DAYS: 12
+CONTAGIOUS_FROM: late_illness
+INFECTIOUS_PERIOD_DAYS: 8
+CFR_WITH_CARE: 0.001
+CFR_WITH_CARE_SETTING: Well-nourished populations with supportive care
+CFR_WITHOUT_CARE: 0.05
+CFR_WITHOUT_CARE_SETTING: Malnourished children or weak health systems
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 90
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: Pre-vaccine era global epidemics
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: 2600000
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/measles
+
+HISTORY:
+Pre-vaccine epidemics | Before 1963 | Global | 0.000 | 0.000 | Before the measles vaccine, major epidemics occurred every 2 to 3 years and caused an estimated 2.6 million deaths each year. | https://www.who.int/news-room/fact-sheets/detail/measles
+Vaccine introduction | 1963 | United States and other countries | 38.907 | -77.037 | The first measles vaccine was licensed in 1963 and led to dramatic reductions in cases and deaths. | https://www.who.int/news-room/fact-sheets/detail/measles
+Recent global burden | 2025 | Global | 0.000 | 0.000 | An estimated 72,000 measles deaths occurred in 2025, mostly among unvaccinated children. | https://www.who.int/news-room/fact-sheets/detail/measles
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Measles virus is a naturally occurring human pathogen with no animal reservoir. | https://www.who.int/news-room/fact-sheets/detail/measles
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Measles fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/measles | 2026-11-29
+WHO Measles Q&A | WHO | https://www.who.int/news-room/questions-and-answers/item/what-you-need-to-know-about-measles | 2026-11-29
+CDC Measles | CDC | https://www.cdc.gov/measles/index.html | 2026-11-29
+WHO Weekly Epidemiological Record measles | WHO | https://www.who.int/publications/journals/weekly-epidemiological-record/wer101-47 | 2026-11-29
+PAHO Measles in the Americas | PAHO | https://www.paho.org/en/news/17-11-2026-measles-americas-questions-and-answers-technical-reference-journalists-and-public | 2026-11-29
+CDC Progress Toward Measles Elimination | CDC | https://www.cdc.gov/mmwr/volumes/72/wr/mm7246a3.htm | 2026-11-29
+
+=====
+
+ID: cholera
+NAME: Cholera
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Vibrio cholerae (bacterium)
+CLASS_LINE: Acute diarrheal disease spread by contaminated water or food
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Acute bacterial diarrheal disease
+- who is affected: Anyone who ingests contaminated water or food
+- how it enters the body: Ingestion of water or food contaminated with Vibrio cholerae
+- incubation: Usually 12 hours to 5 days
+- illness length: Severe cases can lead to death within hours if untreated; recovery in days with rehydration
+- case fatality: Below 1 percent with prompt rehydration; can exceed 50 percent without treatment
+- vaccine or antidote: Oral cholera vaccines available for prevention in high-risk areas; treatment is rehydration
+- classification: Waterborne disease linked to inadequate sanitation
+
+OVERVIEW: Cholera is an acute diarrheal disease caused by Vibrio cholerae. It can kill within hours if untreated through severe dehydration. Access to safe water, sanitation, and rapid rehydration saves lives. Large outbreaks have occurred in Haiti and other settings with disrupted water systems.
+
+WHAT_IT_DOES_IN_THE_BODY: The bacteria produce a toxin that causes the intestines to secrete large amounts of fluid. This leads to profuse watery diarrhea and rapid dehydration.
+
+SYMPTOMS:
+- Profuse watery diarrhea (rice-water stools)
+- Vomiting
+- Rapid dehydration
+- Muscle cramps
+- Shock in severe cases
+
+HOW_IT_SPREADS:
+- Ingestion of water or food contaminated with feces from an infected person
+- Fecal-oral transmission
+- Not airborne
+- Outbreaks linked to unsafe water and poor sanitation
+
+TREATMENT:
+- Immediate oral rehydration solution
+- Intravenous fluids for severe dehydration
+- Antibiotics in severe cases
+- Zinc supplementation in children
+- Case fatality below 1 percent in well-run treatment centers
+
+PROTECTIVE_ACTIONS:
+- Drink only safe water and eat cooked food
+- Wash hands with soap
+- Use oral rehydration solution at the first sign of diarrhea
+- Improve water and sanitation systems
+- Vaccination in high-risk areas
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Ingestion of contaminated water or food | 1 | 5
+2. Incubation | 1 | 5 | Asymptomatic period | 1 | 5
+3. Early illness | 1 | 2 | Watery diarrhea and vomiting begin | 1 | 2
+4. Severe dehydration | 2 | 3 | Rapid fluid loss can lead to shock within hours | 1 | 2
+5. Outcome | 2 | 5 | Death from dehydration if untreated or recovery with prompt rehydration | NONE | NONE
+
+SPREAD_STEPS:
+1. Introduction | 0 | Contaminated water or food introduces the bacteria
+2. Early cases | 3 | First severe diarrhea cases appear in the community
+3. Growth | 14 | Cases increase where water and sanitation are inadequate
+4. Control | 30 | Rehydration centers, water treatment, and hygiene measures reduce deaths and new cases
+5. Resolution | 90 | Outbreak declines as water and sanitation improve and immunity rises
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 2.5
+R0_HIGH: 4.0
+R0_SETTING: Settings with inadequate water and sanitation
+SERIAL_INTERVAL_DAYS: 5
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 5
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: Prompt rehydration in treatment centers
+CFR_WITHOUT_CARE: 0.50
+CFR_WITHOUT_CARE_SETTING: No rehydration available
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 7
+INTERVENTION_R_REDUCTION_PERCENT: 70
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: Haiti 2010-2019
+LARGEST_OUTBREAK_CASES: 820000
+LARGEST_OUTBREAK_DEATHS: 9792
+LARGEST_OUTBREAK_DURATION_DAYS: 3000
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/cholera
+
+HISTORY:
+Haiti 2010-2019 | 2010-2019 | Haiti | 18.594 | -72.307 | The first major cholera outbreak in Haiti began in October 2010 and caused more than 820,000 cases and nearly 10,000 deaths. | https://www.cdc.gov/orr/responses/haiti-cholera-outbreak.html
+Haiti 2022 resurgence | 2022 | Port-au-Prince, Haiti | 18.594 | -72.307 | Cholera re-emerged in Haiti in October 2022 after more than three years with no reported cases. | https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON415
+Global burden | ongoing | Multiple countries | 0.000 | 0.000 | Researchers estimate 1.3 to 4.0 million cases and 21,000 to 143,000 deaths from cholera worldwide each year. | https://www.who.int/news-room/fact-sheets/detail/cholera
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Vibrio cholerae is a naturally occurring waterborne bacterium. | https://www.who.int/news-room/fact-sheets/detail/cholera
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Cholera fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/cholera | 2026-11-29
+WHO Cholera Haiti 2022 | WHO | https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON415 | 2026-11-29
+CDC Haiti Cholera Outbreak | CDC | https://www.cdc.gov/orr/responses/haiti-cholera-outbreak.html | 2026-11-29
+WHO Cholera annual reports | WHO | https://www.who.int/publications/journals/weekly-epidemiological-record | 2026-11-29
+PAHO Haiti cholera | PAHO | https://iris.paho.org/ | 2026-11-29
+CDC Cholera | CDC | https://www.cdc.gov/cholera/index.html | 2026-11-29
+
+=====
+
+ID: brucellosis
+NAME: Brucellosis
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Brucella species (bacterium)
+CLASS_LINE: Zoonotic bacterial disease, Category B bioterrorism agent, not normally person to person
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release or exposure for hazard stages; illness progression uses larger minute values corresponding to days.
+
+FACTS:
+- type: Bacterial zoonosis caused by Brucella species
+- who is affected: Anyone exposed to infected animals or contaminated products
+- how it enters the body: Ingestion of unpasteurized dairy or undercooked meat, inhalation of aerosols, or contact with infected animal tissues
+- incubation: Commonly 1 to 2 months; range 5 days to 5 months
+- illness length: Weeks to months; can become chronic
+- case fatality: Less than 2 percent; death is rare
+- vaccine or antidote: No widely available human vaccine; antibiotics (doxycycline plus rifampin) are effective
+- classification: Category B bioterrorism agent (CDC); naturally occurring zoonosis
+
+OVERVIEW: Brucellosis is a zoonotic disease caused by Brucella bacteria that infect livestock and other animals. People usually become infected by consuming unpasteurized dairy products or through contact with infected animals. It is highly infectious by aerosol and has been studied as a potential biological agent. It does not normally spread from person to person.
+
+WHAT_IT_DOES_IN_THE_BODY: Bacteria enter the body and cause a systemic infection that can affect multiple organs. Symptoms are often flu-like and can become prolonged or chronic.
+
+SYMPTOMS:
+- Fever and night sweats
+- Fatigue and weakness
+- Headache
+- Muscle and joint pain
+- Loss of appetite and weight loss
+- Chronic joint or organ involvement in some cases
+
+HOW_IT_SPREADS:
+- Consumption of unpasteurized milk or cheese
+- Contact with infected animal tissues or fluids
+- Inhalation of aerosols in occupational or laboratory settings
+- Not normally transmitted from person to person
+- Rare laboratory-acquired infections
+
+TREATMENT:
+- Combination antibiotic therapy (doxycycline plus rifampin for several weeks)
+- Supportive care
+- Most people recover with treatment
+- Relapses can occur
+
+PROTECTIVE_ACTIONS:
+- Avoid unpasteurized dairy products
+- Use protective equipment when handling animals or animal products
+- Seek medical care for prolonged fever after possible exposure
+- Follow laboratory safety protocols
+- Follow public health guidance after a suspected intentional release
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of aerosol, ingestion, or contact with infected material | 7200 | 86400
+2. Incubation | 7200 | 86400 | Asymptomatic period lasting weeks to months | 7200 | 86400
+3. Early illness | 20160 | 40320 | Fever, sweats, and fatigue begin | 10080 | 30240
+4. Progressive | 40320 | 86400 | Symptoms may continue or become chronic | 7200 | 20160
+5. Outcome | 60480 | 129600 | Recovery with antibiotics in most cases or prolonged illness in some | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Aerosol is released or contaminated material is generated; immediate inhalation or contact hazard forms
+2. Dispersion | 15 | Aerosol dilutes; environmental contamination can persist
+3. Avoidance | 60 | People leave the area or use respiratory protection
+4. Response | 240 | Public health identifies exposures and arranges antibiotics and surveillance
+5. Resolution | 1440 | Airborne hazard has largely cleared; residual risk is addressed
+
+NON_SPREADING_HAZARD_SCALE: Brucellosis does not normally spread person to person. An aerosol release creates a short-lived airborne hazard that shrinks as the bacteria settle and disperse. Environmental contamination can persist longer. Protective actions focus on avoidance of the plume, respiratory protection, and antibiotics. The hazard area does not expand after a release ends. Scale relative to initial area: 1.0 at release, 0.6 during dispersion, 0.3 during avoidance, 0.15 during response, 0.05 after resolution of the airborne phase.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Natural livestock exposures | ongoing | Various livestock areas worldwide | 40.000 | -95.000 | Occupational and foodborne exposures occur among people working with or consuming products from infected livestock. | https://www.cdc.gov/brucellosis/about/index.html
+Laboratory exposures | various | Various laboratory settings | 38.907 | -77.037 | Accidental laboratory exposures have caused human infections. | https://wwwnc.cdc.gov/eid/article/11/8/04-1197_article
+Historical research interest | 1940s-1960s | United States | 38.907 | -77.037 | Brucella species were studied in historical biological weapons research programs; offensive programs were later terminated. | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Brucella species are naturally occurring bacteria maintained in livestock and other animals. | https://www.cdc.gov/brucellosis/about/index.html
+
+PINS_DEVELOPED:
+Historical research | 1940s-1960s | United States | 38.907 | -77.037 | Studied in historical biological weapons research; offensive programs ended. | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance
+
+PINS_POSSESSION:
+United States | reported | Included Brucella in historical biological weapons research; offensive program ended in 1969. | 1969-11 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1969
+Soviet Union | reported | Conducted research on Brucella as part of its biological weapons program; program later terminated. | 1992 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended early 1990s
+
+SOURCES:
+CDC About Brucellosis | CDC | https://www.cdc.gov/brucellosis/about/index.html | 2026-11-29
+CDC Clinical Overview of Brucellosis | CDC | https://www.cdc.gov/brucellosis/hcp/clinical-overview/index.html | 2026-11-29
+CDC Brucellosis case definition | CDC | https://ndc.services.cdc.gov/case-definitions/brucellosis/ | 2026-11-29
+Arms Control Association CBW status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+Laboratory exposures to Brucellae | CDC EID | https://wwwnc.cdc.gov/eid/article/11/8/04-1197_article | 2026-11-29
+CDC Select Agents | CDC | https://www.selectagents.gov/ | 2026-11-29
+
+=====
+
+ID: seasonal-influenza
+NAME: Seasonal influenza
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Influenza A and B viruses
+CLASS_LINE: Seasonal respiratory viral disease
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Seasonal respiratory viral illness
+- who is affected: Anyone; higher risk of severe disease in young children, older adults, pregnant persons, and people with chronic conditions
+- how it enters the body: Inhalation of respiratory droplets or contact with contaminated surfaces
+- incubation: Usually 1 to 4 days
+- illness length: Most people recover in a few days to less than two weeks
+- case fatality: Low overall; higher in high-risk groups; thousands of deaths in the United States each season
+- vaccine or antidote: Annual vaccines available; antivirals can shorten illness if started early
+- classification: Seasonal epidemic disease
+
+OVERVIEW: Seasonal influenza is a contagious respiratory illness caused by influenza viruses. It causes mild to severe illness and can lead to death, especially in high-risk groups. Annual vaccination is the primary prevention. Outbreaks occur every year, typically in cooler months in temperate regions.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus infects the respiratory tract and causes inflammation. In some people it leads to pneumonia or other complications.
+
+SYMPTOMS:
+- Sudden fever or feeling feverish
+- Cough and sore throat
+- Muscle aches and headache
+- Fatigue
+- Runny or stuffy nose
+- Vomiting and diarrhea more common in children
+
+HOW_IT_SPREADS:
+- Respiratory droplets from coughing, sneezing, or talking
+- Contact with contaminated surfaces
+- Contagious from about 1 day before symptoms to 5 to 7 days after
+- Not transmitted by insects or animals under normal conditions
+
+TREATMENT:
+- Supportive care including rest and fluids
+- Antiviral medications if started early
+- Treatment of complications
+- Most people recover without specific treatment
+
+PROTECTIVE_ACTIONS:
+- Annual vaccination for everyone 6 months and older
+- Stay home when sick
+- Cover coughs and sneezes
+- Wash hands frequently
+- Avoid close contact with sick persons
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of respiratory droplets or contact with contaminated surfaces | 1 | 4
+2. Incubation | 1 | 4 | Asymptomatic period; may become contagious near the end | 1 | 4
+3. Early illness | 1 | 3 | Sudden fever, cough, and aches begin | 3 | 7
+4. Peak | 3 | 5 | Symptoms are most severe | 2 | 5
+5. Outcome | 5 | 14 | Recovery in most cases or complications in a minority | NONE | NONE
+
+SPREAD_STEPS:
+1. Introduction | 0 | First cases appear as the seasonal epidemic begins
+2. Early growth | 7 | Cases increase in schools and communities
+3. Peak | 30 | Highest number of cases and hospitalizations
+4. Decline | 60 | Cases decrease as immunity and seasonal factors reduce transmission
+5. Resolution | 120 | Seasonal epidemic ends
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 1.0
+R0_TYPICAL: 1.3
+R0_HIGH: 1.8
+R0_SETTING: Seasonal community transmission
+SERIAL_INTERVAL_DAYS: 3
+CONTAGIOUS_FROM: late_illness
+INFECTIOUS_PERIOD_DAYS: 5
+CFR_WITH_CARE: 0.001
+CFR_WITH_CARE_SETTING: Overall population with medical care available
+CFR_WITHOUT_CARE: 0.01
+CFR_WITHOUT_CARE_SETTING: High-risk groups without medical care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 40
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 90
+LARGEST_OUTBREAK_NAME: Typical seasonal epidemic
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: 120
+SPREAD_MODEL_SOURCES: https://www.cdc.gov/flu/about/index.html
+
+HISTORY:
+Annual seasonal epidemics | ongoing | Temperate regions worldwide | 40.000 | -95.000 | Seasonal influenza epidemics occur every year, typically in cooler months, causing millions of illnesses and thousands of deaths. | https://www.cdc.gov/flu/about/index.html
+1918 pandemic | 1918-1919 | Global | 0.000 | 0.000 | The 1918 influenza pandemic caused an estimated 50 million deaths worldwide and is distinct from seasonal influenza. | https://www.cdc.gov/flu/about/index.html
+Vaccine development | 1940s | United States | 38.907 | -77.037 | Influenza vaccines have been used since the 1940s and are updated annually. | https://www.cdc.gov/flu/about/index.html
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Influenza viruses circulate naturally in human populations with seasonal variation. | https://www.cdc.gov/flu/about/index.html
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+CDC About Influenza | CDC | https://www.cdc.gov/flu/about/index.html | 2026-11-29
+CDC Key Facts About Influenza | CDC | https://www.cdc.gov/flu/about/keyfacts.htm | 2026-11-29
+CDC Signs and Symptoms of Flu | CDC | https://www.cdc.gov/flu/signs-symptoms/ | 2026-11-29
+CDC Influenza Yellow Book | CDC | https://www.ncbi.nlm.nih.gov/books/NBK620922/ | 2026-11-29
+CDC FluView | CDC | https://www.cdc.gov/fluview/ | 2026-11-29
+WHO Influenza | WHO | https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal) | 2026-11-29
+
+=====
+END OF SECTION 7
+Items completed: 4 (measles, cholera, brucellosis, seasonal-influenza)
+Disease times are in DAYS. Non-spreading agent times are in MINUTES.
+Public-education facts only. No production details, no LD50 values, no facility locations.

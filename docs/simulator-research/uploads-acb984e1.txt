@@ -1,0 +1,468 @@
+HAZARD SIMULATOR DATASET - SECTION 5 (FULL FILL-IN FORMAT)
+Diseases: Ebola, smallpox
+Weapons: phosgene, hydrogen cyanide
+Public-education facts only. No production details, no LD50 values, no facility locations.
+Access date for all sources: 2026-11-29
+Items in this file: 4 (ebola, smallpox, phosgene, hydrogen-cyanide)
+TIME NOTE: Disease PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start. Chemical PERSON_STEPS and SPREAD_STEPS times are in whole-number MINUTES since release.
+
+=====
+
+ID: ebola
+NAME: Ebola virus disease
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Ebola virus (Orthoebolavirus zairense) and related orthoebolaviruses
+CLASS_LINE: Viral hemorrhagic fever, spreads person to person by body fluids
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Viral hemorrhagic fever (filovirus)
+- who is affected: Humans; outbreaks mainly in parts of Africa
+- how it enters the body: Direct contact of broken skin or mucous membranes with infected body fluids or infected animals
+- incubation: 2 to 21 days
+- illness length: Death most often 6 to 16 days after symptom onset in fatal cases
+- case fatality: Average around 50 percent; historical range 25 to 90 percent
+- vaccine or antidote: Vaccines and monoclonal antibody treatments available for Ebola virus; limited for other species
+- classification: Priority pathogen (WHO)
+
+OVERVIEW: Ebola virus disease is a severe, often fatal hemorrhagic fever caused by filoviruses. It spreads through direct contact with the body fluids of symptomatic patients or infected animals. Case fatality varies widely depending on the outbreak and the quality of supportive care.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus causes systemic infection that damages blood vessels and triggers coagulopathy. In severe cases this progresses to multi-organ failure and shock.
+
+SYMPTOMS:
+- Sudden high fever
+- Severe headache
+- Severe malaise and muscle pain
+- Watery diarrhea and abdominal pain
+- Nausea and vomiting
+- Bleeding from multiple sites in late stages
+- Confusion
+
+HOW_IT_SPREADS:
+- Direct contact with blood or body fluids of a symptomatic person
+- Contact with contaminated surfaces or objects
+- Contact with infected fruit bats or other animals
+- Not contagious before symptoms appear
+- Not airborne under normal conditions
+
+TREATMENT:
+- Intensive supportive care and rehydration
+- Monoclonal antibody treatments for Ebola virus (ansuvimab or Inmazeb)
+- Isolation of patients
+- Symptomatic treatment
+- Vaccination of contacts in some outbreaks
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with body fluids of sick persons
+- Use protective equipment in care settings
+- Practice safe burial
+- Perform contact tracing and isolation
+- Follow vaccination guidance when available
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with infected body fluid or animal | 8 | 21
+2. Incubation | 2 | 21 | Asymptomatic period; not contagious | 8 | 21
+3. Early illness | 8 | 12 | Abrupt fever, headache, and malaise after symptoms begin | 6 | 16
+4. Progressive | 12 | 16 | Diarrhea, vomiting, and possible hemorrhage | 4 | 10
+5. Outcome | 14 | 21 | Death from shock in many fatal cases or prolonged recovery | NONE | NONE
+
+SPREAD_STEPS:
+1. Initial recognition | 0 | First cases identified, often linked to animal exposure or healthcare
+2. Early growth | 14 | Limited person-to-person chains in households or clinics
+3. Peak | 60 | Highest case numbers in larger outbreaks; healthcare amplification common
+4. Control phase | 120 | Isolation, safe burial, contact tracing, and vaccination reduce new cases
+5. Resolution | 180 | Outbreak declared over after monitoring period with no new cases
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 1.0
+R0_TYPICAL: 1.5
+R0_HIGH: 2.5
+R0_SETTING: Early uncontrolled phase of community and healthcare transmission
+SERIAL_INTERVAL_DAYS: 15
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 8
+CFR_WITH_CARE: 0.40
+CFR_WITH_CARE_SETTING: Intensive supportive care and treatment in later outbreaks
+CFR_WITHOUT_CARE: 0.70
+CFR_WITHOUT_CARE_SETTING: Historical outbreaks with limited supportive care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 21
+INTERVENTION_R_REDUCTION_PERCENT: 60
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 90
+LARGEST_OUTBREAK_NAME: West Africa 2014-2016
+LARGEST_OUTBREAK_CASES: 28600
+LARGEST_OUTBREAK_DEATHS: 11325
+LARGEST_OUTBREAK_DURATION_DAYS: 900
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/ebola-disease | https://www.who.int/emergencies/situations/ebola-outbreak-2014-2016-West-Africa
+
+HISTORY:
+Yambuku 1976 | 1976 | Yambuku, Democratic Republic of the Congo | 2.823 | 22.224 | First recognized Ebola outbreak, centered on a mission hospital, with 318 cases and 280 deaths. | https://www.who.int/news-room/fact-sheets/detail/ebola-disease
+West Africa 2014-2016 | 2014-2016 | Guinea, Liberia, Sierra Leone | 9.946 | -9.696 | Largest recorded outbreak with more than 28,600 cases and more than 11,300 deaths across multiple countries. | https://www.who.int/emergencies/situations/ebola-outbreak-2014-2016-West-Africa
+DRC 2018-2020 | 2018-2020 | North Kivu and Ituri, Democratic Republic of the Congo | 0.500 | 29.500 | Large outbreak in conflict-affected eastern DRC with thousands of cases. | https://www.who.int/news-room/fact-sheets/detail/ebola-disease
+
+PINS_ORIGIN:
+First recognized outbreaks | 1976 | Yambuku, Democratic Republic of the Congo | 2.823 | 22.224 | Simultaneous outbreaks first identified in 1976 in what are now South Sudan and the Democratic Republic of the Congo. | https://www.who.int/news-room/fact-sheets/detail/ebola-disease
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Ebola disease fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/ebola-disease | 2026-11-29
+WHO West Africa 2014-2016 outbreak | WHO | https://www.who.int/emergencies/situations/ebola-outbreak-2014-2016-West-Africa | 2026-11-29
+CDC Ebola information | CDC | https://www.cdc.gov/ebola/index.html | 2026-11-29
+Yambuku | Wikipedia | https://en.wikipedia.org/wiki/Yambuku | 2026-11-29
+Ebola haemorrhagic fever in Zaire 1976 | WHO Bulletin | https://pmc.ncbi.nlm.nih.gov/articles/PMC2395567/ | 2026-11-29
+WHO Ebola Q&A | WHO | https://www.who.int/news-room/questions-and-answers/item/ebola-disease | 2026-11-29
+
+=====
+
+ID: smallpox
+NAME: Smallpox
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Variola virus
+CLASS_LINE: Viral disease, spreads person to person, eradicated in nature
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Viral disease caused by variola virus
+- who is affected: Humans only; no animal reservoir
+- how it enters the body: Inhalation of respiratory droplets or contact with lesions or contaminated materials
+- incubation: Usually 7 to 19 days
+- illness length: About 3 to 4 weeks from onset to recovery or death
+- case fatality: About 30 percent for variola major historically; lower for variola minor
+- vaccine or antidote: Effective vaccine exists; no specific antiviral widely used in historical outbreaks
+- classification: Eradicated disease; Category A bioterrorism agent of concern
+
+OVERVIEW: Smallpox was a severe contagious disease that caused a characteristic rash and killed about 3 in 10 people who contracted variola major. It was eradicated through a global vaccination campaign. The last naturally occurring case was in Somalia in 1977, and the World Health Assembly declared the world free of smallpox in 1980.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus multiplies in the respiratory tract and spreads through the blood to the skin and other organs. It produces the characteristic progressive rash of macules, papules, vesicles, and pustules that all appear at the same stage.
+
+SYMPTOMS:
+- High fever and malaise
+- Severe headache and backache
+- Rash beginning in the mouth and throat
+- Progressive skin rash with lesions in the same stage
+- Scarring in survivors
+- Blindness in some cases
+
+HOW_IT_SPREADS:
+- Face-to-face contact with a person who has the rash
+- Contact with scabs or fluid from sores
+- Contact with contaminated bedding or clothing
+- Rarely airborne in enclosed settings
+- Contagious from the onset of the early rash until the last scab falls off
+
+TREATMENT:
+- Supportive care
+- Isolation of patients
+- Vaccination of contacts within days of exposure can prevent or modify disease
+- No specific antiviral was widely available during the eradication era
+- Modern research focuses on preparedness
+
+PROTECTIVE_ACTIONS:
+- Isolation of cases
+- Ring vaccination of contacts
+- Avoid contact with rash material or contaminated items
+- Use protective equipment in care settings
+- Surveillance and reporting
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with an infectious person or contaminated material | 14 | 21
+2. Incubation | 7 | 19 | Asymptomatic period; not contagious | 14 | 21
+3. Prodrome | 12 | 16 | High fever, headache, and backache before the rash | 10 | 18
+4. Rash | 14 | 21 | Characteristic progressive rash appears and the patient becomes contagious | 7 | 14
+5. Outcome | 21 | 35 | Death in about 30 percent of variola major cases or recovery with scarring | NONE | NONE
+
+SPREAD_STEPS:
+1. Introduction | 0 | Index case develops symptoms and becomes contagious
+2. Household spread | 14 | Close contacts in the same household or care setting become ill
+3. Community growth | 30 | Additional generations of cases appear in the community
+4. Containment | 60 | Isolation and ring vaccination reduce new cases
+5. Resolution | 90 | No new cases after monitoring period; outbreak ends
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 3
+R0_TYPICAL: 5
+R0_HIGH: 7
+R0_SETTING: Historical community transmission before vaccination
+SERIAL_INTERVAL_DAYS: 14
+CONTAGIOUS_FROM: late_illness
+INFECTIOUS_PERIOD_DAYS: 14
+CFR_WITH_CARE: 0.20
+CFR_WITH_CARE_SETTING: Supportive care in the later eradication era
+CFR_WITHOUT_CARE: 0.30
+CFR_WITHOUT_CARE_SETTING: Historical variola major without modern care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 80
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: Global endemic before eradication
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.cdc.gov/smallpox/about/index.html | https://www.cdc.gov/smallpox/about/history.html
+
+HISTORY:
+Last natural case | 1977 | Merca, Somalia | 1.717 | 44.767 | Ali Maow Maalin, a hospital cook in Merca, was the last person known to have naturally acquired smallpox; he recovered and no further natural cases occurred. | https://en.wikipedia.org/wiki/Ali_Maow_Maalin
+Birmingham laboratory incident | 1978 | Birmingham, United Kingdom | 52.486 | -1.890 | Janet Parker, a medical photographer, contracted smallpox from a laboratory accident and died; she was the last person to die of smallpox. | https://www.cdc.gov/smallpox/about/history.html
+Eradication declaration | 1980 | Geneva, Switzerland | 46.204 | 6.143 | The World Health Assembly declared the world free of smallpox on 8 May 1980 after a global vaccination campaign. | https://www.cdc.gov/smallpox/about/spread-and-eradication.html
+
+PINS_ORIGIN:
+Ancient disease | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Smallpox has been documented in human populations for more than a thousand years; the exact origin is not known. | https://www.cdc.gov/smallpox/about/history.html
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+United States | reported | Maintains one of two WHO-authorized repositories of variola virus for research. | 2023 | WHO | https://www.who.int/news-room/fact-sheets/detail/smallpox | NONE
+Russia | reported | Maintains one of two WHO-authorized repositories of variola virus for research. | 2023 | WHO | https://www.who.int/news-room/fact-sheets/detail/smallpox | NONE
+
+SOURCES:
+CDC About Smallpox | CDC | https://www.cdc.gov/smallpox/about/index.html | 2026-11-29
+CDC History of Smallpox | CDC | https://www.cdc.gov/smallpox/about/history.html | 2026-11-29
+CDC Spread and Eradication of Smallpox | CDC | https://www.cdc.gov/smallpox/about/spread-and-eradication.html | 2026-11-29
+Ali Maow Maalin | Wikipedia | https://en.wikipedia.org/wiki/Ali_Maow_Maalin | 2026-11-29
+WHO Smallpox fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/smallpox | 2026-11-29
+CDC Smallpox transmission | CDC | https://www.cdc.gov/smallpox/transmission/index.html | 2026-11-29
+
+=====
+
+ID: phosgene
+NAME: Phosgene
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Phosgene (CG), pulmonary irritant
+CLASS_LINE: Choking (pulmonary) agent, not contagious
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release. Whole-number minutes are used.
+
+FACTS:
+- type: Pulmonary irritant (choking agent) used historically as a chemical weapon and widely in industry
+- who is affected: Anyone exposed to the gas; not limited by age or health status
+- how it enters the body: Inhalation of gas
+- incubation: Immediate irritation; delayed pulmonary edema may appear hours later
+- illness length: Mild irritation resolves in hours; severe lung injury can last days
+- case fatality: Variable; historical wartime use caused deaths among unprotected troops
+- vaccine or antidote: No specific antidote; treatment is supportive, focused on the lungs
+- classification: Toxic industrial chemical; historical chemical warfare agent; regulated under the Chemical Weapons Convention when intended for warfare
+
+OVERVIEW: Phosgene is a colorless gas with an odor sometimes described as musty hay. It was used as a chemical weapon in World War I, with the first large-scale use against British troops near Ypres in December 1915. It is widely used in industry today. It does not spread from person to person.
+
+WHAT_IT_DOES_IN_THE_BODY: Phosgene reacts with moisture in the lungs to form acids that damage the air sacs. This can cause fluid to accumulate in the lungs hours after exposure, interfering with oxygen exchange.
+
+SYMPTOMS:
+- Burning sensation in the eyes, nose, and throat
+- Coughing and chest tightness
+- Shortness of breath
+- Nausea
+- Delayed pulmonary edema in severe exposure
+- Foamy sputum in advanced lung injury
+
+HOW_IT_SPREADS:
+- Inhalation of gas released into the air
+- Gas is heavier than air and collects in low-lying areas
+- Not transmitted from person to person
+- Secondary exposure possible only while the gas cloud remains
+- Wind carries the cloud downwind from the release point
+
+TREATMENT:
+- Immediate removal to fresh air
+- Supportive care including oxygen and airway support
+- No specific antidote
+- Hospital observation for delayed lung injury
+- Most mild exposures recover with supportive care
+
+PROTECTIVE_ACTIONS:
+- Move upwind and uphill; phosgene is heavier than air
+- Avoid low-lying areas where the gas may collect
+- Shelter in place if evacuation is not safe
+- Seek medical care for breathing difficulty even if delayed
+- Follow local authority instructions
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of phosgene gas begins; irritation of eyes and airways starts within seconds | 30 | 240
+2. Immediate effects | 1 | 5 | Coughing, chest tightness, and eye irritation develop within minutes | 30 | 240
+3. Latent period | 15 | 120 | Symptoms may seem to improve while lung damage continues | 60 | 360
+4. Pulmonary edema | 120 | 480 | Fluid may accumulate in the lungs hours after exposure in severe cases | 60 | 240
+5. Outcome | 240 | 1440 | Recovery within hours to days for mild cases; severe lung injury may require longer care or be fatal | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Gas is released and forms a cloud that begins to move downwind
+2. Plume | 5 | The cloud drifts with the wind and settles in low areas; highest concentration near the source
+3. Shelter and evacuation | 15 | People move upwind or uphill; the cloud continues to dilute
+4. Response | 30 | Emergency responders establish isolation zones and treat the injured
+5. Resolution | 120 | The gas dissipates within hours under normal wind conditions; the area is cleared
+
+NON_SPREADING_HAZARD_SCALE: Phosgene is a volatile gas that is heavier than air. The hazard area is largest in the first minutes as the cloud moves downwind and shrinks rapidly as the gas dilutes and disperses. Low-lying areas retain higher concentrations longer. Protective actions emphasize upwind and uphill movement. Published emergency guides describe isolation and protective action distances for phosgene releases. The hazard area does not expand after the release ends. Scale relative to initial area: 1.0 at release, 0.6 during plume, 0.3 during shelter, 0.15 during response, 0.05 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+First phosgene attack on British troops | 1915 | Wieltje, near Ypres, Belgium | 50.870 | 2.900 | German forces released a mixture of chlorine and phosgene against British positions near Ypres on 19 December 1915. | https://en.wikipedia.org/wiki/German_phosgene_attack_of_19_December_1915
+Hulluch gas attacks | 1916 | Hulluch, France | 50.487 | 2.818 | German forces released mixtures of chlorine and phosgene against British positions near Hulluch in April 1916. | https://en.wikipedia.org/wiki/Gas_attacks_at_Hulluch
+Industrial uses | ongoing | Various industrial locations worldwide | 40.000 | -95.000 | Phosgene is used in the manufacture of plastics and other chemicals; accidental releases have occurred in industrial settings. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene.html
+
+PINS_ORIGIN:
+First large-scale wartime use | 1915 | Near Ypres, Belgium | 50.850 | 2.885 | First large-scale use of phosgene as a chemical weapon occurred near Ypres in December 1915. | https://en.wikipedia.org/wiki/German_phosgene_attack_of_19_December_1915
+
+PINS_DEVELOPED:
+Phosgene warfare use | 1915 | Germany | 52.520 | 13.405 | German forces first employed phosgene on a large scale as a weapon in 1915. | https://en.wikipedia.org/wiki/German_phosgene_attack_of_19_December_1915
+
+PINS_POSSESSION:
+Germany | reported | Employed phosgene as a chemical weapon in World War I; postwar programs ended. | 1918 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1918
+United States | declared | Declared chemical weapons stockpiles that included choking agents; completed destruction of all declared stockpiles in 2023 under OPCW verification. | 2023-07 | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | last declared stockpile destroyed 2023-07
+Russia | declared | Declared stockpiles that included phosgene and other agents; completed destruction of declared stockpiles under OPCW verification. | 2017-09 | OPCW | https://www.opcw.org/media-centre/news/2017/09/opcw-director-general-congratulates-russia-completion-chemical-weapons | last declared stockpile destroyed 2017-09
+
+SOURCES:
+CDC Phosgene Chemical Fact Sheet | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene.html | 2026-11-29
+German phosgene attack of 19 December 1915 | Wikipedia | https://en.wikipedia.org/wiki/German_phosgene_attack_of_19_December_1915 | 2026-11-29
+Gas attacks at Hulluch | Wikipedia | https://en.wikipedia.org/wiki/Gas_attacks_at_Hulluch | 2026-11-29
+OPCW confirmation of stockpile destruction | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2026-11-29
+Arms Control Association chemical weapons status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+CDC NIOSH Phosgene Emergency Response Card | CDC NIOSH | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750023.html | 2026-11-29
+
+=====
+
+ID: hydrogen-cyanide
+NAME: Hydrogen cyanide
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Hydrogen cyanide (AC), systemic asphyxiant
+CLASS_LINE: Blood agent (systemic asphyxiant), not contagious
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in MINUTES since release. Whole-number minutes are used.
+
+FACTS:
+- type: Systemic chemical asphyxiant (blood agent)
+- who is affected: Anyone exposed to the gas or liquid; not limited by age or health status
+- how it enters the body: Inhalation of gas; liquid can be absorbed through skin
+- incubation: Symptoms begin within seconds to minutes of significant inhalation
+- illness length: Severe exposure can be fatal within minutes; survivors may recover over hours to days
+- case fatality: High with significant exposure if untreated; lower with prompt antidote and supportive care
+- vaccine or antidote: Yes, cyanide antidote kits (hydroxocobalamin or nitrite/thiosulfate) are used with supportive care
+- classification: Toxic industrial chemical; historical chemical warfare agent; regulated under the Chemical Weapons Convention when intended for warfare
+
+OVERVIEW: Hydrogen cyanide is a volatile, colorless liquid or gas that interferes with the body's use of oxygen. It has been used historically as a chemical agent and is widely used in industry. It does not spread from person to person. It is lighter than air and disperses quickly outdoors.
+
+WHAT_IT_DOES_IN_THE_BODY: Hydrogen cyanide inhibits cellular respiration by binding to cytochrome oxidase, preventing cells from using oxygen. This rapidly affects the brain, heart, and other organs that have high oxygen demand.
+
+SYMPTOMS:
+- Rapid breathing and shortness of breath
+- Headache and dizziness
+- Nausea and vomiting
+- Confusion and weakness
+- Loss of consciousness
+- Convulsions
+- Respiratory arrest in severe cases
+
+HOW_IT_SPREADS:
+- Inhalation of gas
+- Skin contact with liquid
+- Not transmitted from person to person
+- Gas is lighter than air and rises
+- Secondary exposure possible only while the gas remains
+
+TREATMENT:
+- Immediate removal to fresh air
+- Administration of cyanide antidote under medical supervision
+- Supportive care including oxygen and airway support
+- Prompt treatment improves survival
+- No general-public vaccine available
+
+PROTECTIVE_ACTIONS:
+- Move upwind and away from the release
+- Avoid enclosed spaces where gas may concentrate
+- Remove contaminated clothing and wash skin if liquid exposure occurs
+- Seek emergency medical care immediately
+- Follow local authority instructions
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of hydrogen cyanide gas or contact with liquid occurs | 5 | 15
+2. Onset | 1 | 3 | Rapid breathing, headache, and dizziness begin within seconds to minutes | 5 | 15
+3. Progression | 3 | 10 | Confusion, weakness, and nausea intensify | 5 | 15
+4. Crisis | 10 | 20 | Loss of consciousness and convulsions may develop in severe exposure | 5 | 15
+5. Outcome | 15 | 60 | Death from respiratory arrest in severe untreated cases, or recovery with prompt antidote and supportive care | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Gas is released and begins to disperse; highest concentration near the source
+2. Plume | 2 | The gas rises and dilutes rapidly outdoors; higher concentrations persist in enclosed spaces
+3. Shelter and evacuation | 5 | People move upwind or leave enclosed areas
+4. Response | 15 | Emergency responders establish isolation zones and administer antidotes
+5. Resolution | 60 | The gas has dissipated under normal outdoor conditions; the area is cleared
+
+NON_SPREADING_HAZARD_SCALE: Hydrogen cyanide is highly volatile and lighter than air. The hazard area is largest in the first minutes and shrinks rapidly as the gas rises and dilutes, especially outdoors. Enclosed spaces retain higher concentrations longer. Protective actions emphasize moving to fresh air and prompt medical care. Published emergency guides describe isolation distances for cyanide releases. The hazard area does not expand after the release ends. Scale relative to initial area: 1.0 at release, 0.5 during plume, 0.2 during shelter, 0.1 during response, 0.02 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Zyklon B use | 1941-1945 | Auschwitz and other sites, occupied Poland | 50.035 | 19.178 | Hydrogen cyanide in the form of Zyklon B was used by Nazi Germany in gas chambers during the Holocaust. | https://emergency.cdc.gov/agent/cyanide/basics/facts.asp
+Halabja chemical attack | 1988 | Halabja, Iraq | 35.178 | 45.986 | Iraqi forces used multiple chemical agents against Kurdish civilians; hydrogen cyanide has been reported among the agents in some accounts. | https://en.wikipedia.org/wiki/Halabja_chemical_attack
+Industrial and fumigation uses | ongoing | Various locations worldwide | 40.000 | -95.000 | Hydrogen cyanide is used in industry for fumigation, electroplating, and chemical synthesis; accidental exposures occur. | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750038.html
+
+PINS_ORIGIN:
+Industrial and wartime development | 1910s-1940s | Germany | 52.520 | 13.405 | Hydrogen cyanide was developed for various industrial and military uses in the early 20th century. | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750038.html
+
+PINS_DEVELOPED:
+Hydrogen cyanide warfare use | 1910s | France and Germany | 48.856 | 2.352 | Several countries researched hydrogen cyanide as a chemical agent during and after World War I. | https://emergency.cdc.gov/agent/cyanide/basics/facts.asp
+
+PINS_POSSESSION:
+Germany | reported | Used hydrogen cyanide (Zyklon B) during World War II; postwar chemical weapons programs ended. | 1945 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1945
+United States | declared | Declared chemical weapons stockpiles; completed destruction of all declared stockpiles in 2023 under OPCW verification. | 2023-07 | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | last declared stockpile destroyed 2023-07
+Iraq | declared | Produced and used chemical weapons during the Iran-Iraq War; remnants destroyed. | 1991 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | program ended after 1991
+
+SOURCES:
+CDC NIOSH Hydrogen Cyanide Emergency Response Card | CDC NIOSH | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750038.html | 2026-11-29
+CDC Facts About Cyanide | CDC | https://emergency.cdc.gov/agent/cyanide/basics/facts.asp | 2026-11-29
+OPCW confirmation of stockpile destruction | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2026-11-29
+Arms Control Association chemical weapons status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+Halabja chemical attack | Wikipedia | https://en.wikipedia.org/wiki/Halabja_chemical_attack | 2026-11-29
+WHO Hydrogen cyanide information | WHO | https://www.emro.who.int/ceha/information-resources/hydrogen-cyanide-fact-sheet.html | 2026-11-29
+
+=====
+END OF SECTION 5
+Items completed: 4 (ebola, smallpox, phosgene, hydrogen-cyanide)
+Disease times are in DAYS. Chemical times are in MINUTES.
+Public-education facts only. No production details, no LD50 values, no facility locations.

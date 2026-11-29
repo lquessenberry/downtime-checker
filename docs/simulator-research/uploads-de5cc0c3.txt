@@ -1,0 +1,452 @@
+HAZARD SIMULATOR DATASET - SECTION 8 (FULL FILL-IN FORMAT)
+Diseases: HIV, rabies, dengue, yellow fever
+Public-education facts only. No production details, no LD50 values, no facility locations.
+Access date for all sources: 2026-11-29
+Items in this file: 4 (hiv, rabies, dengue, yellow-fever)
+TIME NOTE: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+=====
+
+ID: hiv
+NAME: HIV and AIDS
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Human immunodeficiency virus (HIV)
+CLASS_LINE: Blood-borne viral infection, spreads by body fluids
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Chronic viral infection that weakens the immune system
+- who is affected: Anyone exposed to infected body fluids
+- how it enters the body: Contact of mucous membranes or broken skin with blood, semen, vaginal fluids, rectal fluids, or breast milk
+- incubation: Acute illness may appear 2 to 4 weeks after infection; progression to AIDS without treatment takes years
+- illness length: Lifelong without a cure; treatable as a chronic condition with antiretroviral therapy
+- case fatality: High without treatment; low with continuous antiretroviral therapy
+- vaccine or antidote: No vaccine; antiretroviral therapy controls the virus
+- classification: Global public health issue
+
+OVERVIEW: HIV is a virus that attacks the immune system. Without treatment it progresses to AIDS and can be fatal. With antiretroviral therapy it is a manageable chronic condition. People with an undetectable viral load do not transmit the virus sexually. It has claimed an estimated 44 million lives to date.
+
+WHAT_IT_DOES_IN_THE_BODY: HIV infects and destroys CD4 immune cells. Over time this weakens the immune system and allows opportunistic infections and certain cancers to develop.
+
+SYMPTOMS:
+- Acute phase: fever, rash, sore throat, swollen lymph nodes (many people have no symptoms)
+- Chronic phase: often asymptomatic for years
+- Advanced disease: weight loss, recurrent infections, cancers such as Kaposi sarcoma
+
+HOW_IT_SPREADS:
+- Unprotected vaginal or anal sex
+- Sharing needles or syringes
+- Mother to child during pregnancy, birth, or breastfeeding
+- Contaminated blood products (rare where screening is done)
+- Not spread by casual contact, saliva, or insects
+
+TREATMENT:
+- Antiretroviral therapy (ART) taken daily
+- Treatment of opportunistic infections
+- Pre-exposure prophylaxis (PrEP) for prevention
+- Post-exposure prophylaxis (PEP) after possible exposure
+- No cure; lifelong treatment
+
+PROTECTIVE_ACTIONS:
+- Use condoms consistently
+- Take PrEP if at high risk
+- Do not share needles
+- Test regularly and start ART if positive
+- Pregnant persons with HIV take ART to prevent transmission to the infant
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with infected body fluid | 14 | 30
+2. Acute infection | 14 | 30 | Flu-like symptoms may appear; virus is highly infectious | 365 | 3650
+3. Clinical latency | 30 | 3650 | Virus multiplies slowly; often no symptoms without treatment | 365 | 3650
+4. Advanced disease | 1825 | 3650 | Immune system is severely weakened without treatment; opportunistic infections appear | 180 | 730
+5. Outcome | 3650 | 7300 | Death from AIDS-related illnesses without treatment or long-term survival with continuous ART | NONE | NONE
+
+SPREAD_STEPS:
+1. Introduction | 0 | First infections occur through sexual contact, needle sharing, or mother-to-child transmission
+2. Early spread | 30 | Additional infections occur among partners or through shared equipment
+3. Growth | 365 | Cases accumulate in high-risk networks without prevention
+4. Control | 1825 | Testing, ART, PrEP, and prevention programs reduce new infections
+5. Resolution | 3650 | New infections decline toward elimination targets with sustained programs
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 1.0
+R0_TYPICAL: 2.0
+R0_HIGH: 5.0
+R0_SETTING: Early untreated epidemic in high-risk networks
+SERIAL_INTERVAL_DAYS: 365
+CONTAGIOUS_FROM: late_illness
+INFECTIOUS_PERIOD_DAYS: 3650
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: Continuous antiretroviral therapy
+CFR_WITHOUT_CARE: 0.95
+CFR_WITHOUT_CARE_SETTING: No antiretroviral therapy
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 365
+INTERVENTION_R_REDUCTION_PERCENT: 80
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 3650
+LARGEST_OUTBREAK_NAME: Global pandemic
+LARGEST_OUTBREAK_CASES: 41000000
+LARGEST_OUTBREAK_DEATHS: 44200000
+LARGEST_OUTBREAK_DURATION_DAYS: 16000
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+HISTORY:
+First recognized cases | 1981 | United States | 40.712 | -74.006 | The first recognized cases of what became known as AIDS were reported in the United States in 1981. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+Global burden | ongoing | Global, highest in African Region | 0.000 | 0.000 | An estimated 41 million people were living with HIV at the end of 2025, with 570,000 deaths from HIV-related causes that year. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+ART scale-up | 1990s-present | Global | 0.000 | 0.000 | Antiretroviral therapy has transformed HIV from a fatal disease into a manageable chronic condition for those with access. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | HIV is a naturally occurring virus that jumped from non-human primates to humans. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO HIV and AIDS fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/hiv-aids | 2026-11-29
+CDC How HIV Spreads | CDC | https://www.cdc.gov/hiv/causes/index.html | 2026-11-29
+WHO HIV Q&A | WHO | https://www.who.int/news-room/questions-and-answers/item/hiv-aids | 2026-11-29
+NIH HIV transmission | NIH | https://hivinfo.nih.gov/understanding-hiv/fact-sheets/understanding-hiv-transmission | 2026-11-29
+WHO HIV health topic | WHO | https://www.who.int/health-topics/hiv-aids/ | 2026-11-29
+CDC HIV | CDC | https://www.cdc.gov/hiv/index.html | 2026-11-29
+
+=====
+
+ID: rabies
+NAME: Rabies
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Rabies virus (Lyssavirus)
+CLASS_LINE: Viral encephalitis transmitted by animal bites, nearly always fatal once symptoms appear
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Viral disease of the central nervous system
+- who is affected: Anyone bitten or scratched by an infected animal
+- how it enters the body: Virus in saliva enters through a bite, scratch, or mucous membrane
+- incubation: Usually 1 to 3 months; range from days to years
+- illness length: Days to weeks once symptoms appear
+- case fatality: Nearly 100 percent once clinical symptoms develop
+- vaccine or antidote: Effective vaccine and immune globulin prevent disease if given promptly after exposure
+- classification: Vaccine-preventable zoonosis
+
+OVERVIEW: Rabies is a viral disease that causes fatal encephalitis. It is transmitted by the bite or scratch of an infected animal, most often dogs in many parts of the world. Once symptoms appear the disease is almost always fatal. Prompt post-exposure prophylaxis after a bite prevents the disease.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus travels from the wound along nerves to the brain, where it causes inflammation and death. There is no effective treatment once symptoms begin.
+
+SYMPTOMS:
+- Fever and headache in the early phase
+- Pain or tingling at the bite site
+- Anxiety and agitation
+- Difficulty swallowing and hydrophobia
+- Paralysis and coma in the final stage
+
+HOW_IT_SPREADS:
+- Bite or scratch from an infected mammal
+- Contact of saliva with mucous membranes or open wounds
+- Not normally transmitted person to person
+- Rare transmission by organ transplantation
+- Dogs are the main source in many countries; bats are important in others
+
+TREATMENT:
+- Thorough wound washing immediately after exposure
+- Post-exposure prophylaxis with vaccine and immune globulin
+- No effective treatment once symptoms appear
+- Intensive supportive care is used but survival is rare
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with unfamiliar animals
+- Vaccinate dogs and other domestic animals
+- Wash any bite thoroughly with soap and water
+- Seek medical care immediately after a potential exposure
+- Complete the post-exposure vaccine series
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Bite or scratch from an infected animal | 30 | 90
+2. Incubation | 30 | 90 | Asymptomatic period; virus travels along nerves | 30 | 90
+3. Early illness | 30 | 60 | Fever, headache, and pain at the wound site | 5 | 14
+4. Neurologic phase | 35 | 70 | Agitation, hydrophobia, or paralysis | 3 | 7
+5. Outcome | 40 | 80 | Death in nearly all untreated symptomatic cases | NONE | NONE
+
+SPREAD_STEPS:
+1. Animal infection | 0 | Infected animals bite humans or other animals
+2. Human exposure | 1 | People are bitten and seek or do not seek care
+3. Case recognition | 30 | Symptomatic human cases appear if post-exposure prophylaxis was not given
+4. Control | 60 | Animal vaccination and post-exposure prophylaxis prevent further human cases
+5. Resolution | 90 | No new human cases after control measures
+
+NON_SPREADING_HAZARD_SCALE: Rabies does not normally spread person to person. The hazard is limited to contact with infected animals. Control focuses on animal vaccination and prompt post-exposure prophylaxis. The risk area shrinks as animal vaccination campaigns succeed. Scale relative to initial endemic area: 1.0 during animal cycle, 0.8 during human exposures, 0.4 during recognition, 0.2 during control, 0.05 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: 0.00
+CFR_WITH_CARE_SETTING: Prompt post-exposure prophylaxis after exposure
+CFR_WITHOUT_CARE: 1.00
+CFR_WITHOUT_CARE_SETTING: Symptomatic rabies without prior prophylaxis
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 1
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 30
+LARGEST_OUTBREAK_NAME: Global dog-mediated rabies
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: 59000
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.cdc.gov/rabies/index.html
+
+HISTORY:
+Global burden | ongoing | Global, highest in Asia and Africa | 0.000 | 0.000 | Dog-mediated rabies causes an estimated 59,000 human deaths each year, mostly in Asia and Africa. | https://www.who.int/news-room/fact-sheets/detail/rabies
+Milwaukee survivor | 2004 | Milwaukee, United States | 43.038 | -87.906 | A 15-year-old girl survived symptomatic rabies after experimental treatment later called the Milwaukee Protocol; subsequent uses have not shown consistent benefit. | https://www.cdc.gov/rabies/index.html
+Post-exposure prophylaxis | ongoing | Global | 0.000 | 0.000 | Prompt wound care, immune globulin, and vaccine prevent rabies after exposure. | https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Rabies virus is a naturally occurring pathogen maintained in mammals. | https://www.cdc.gov/rabies/index.html
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+CDC Rabies | CDC | https://www.cdc.gov/rabies/index.html | 2026-11-29
+CDC Rabies post-exposure prophylaxis | CDC | https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html | 2026-11-29
+WHO Rabies fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/rabies | 2026-11-29
+CDC Yellow Book Rabies | CDC | https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/rabies.html | 2026-11-29
+Demise of the Milwaukee Protocol | Clinical Infectious Diseases | https://academic.oup.com/cid/article/81/4/e229/8096457 | 2026-11-29
+CDC Rabies PEP algorithm | CDC | https://www.cdc.gov/rabies/media/pdfs/2026/09/CDC-RABIES-PEP-ALGORITHM.pdf | 2026-11-29
+
+=====
+
+ID: dengue
+NAME: Dengue
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Dengue virus (four serotypes)
+CLASS_LINE: Mosquito-borne viral disease
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Mosquito-borne viral infection with four serotypes
+- who is affected: Anyone bitten by an infected Aedes mosquito
+- how it enters the body: Bite of an infected Aedes aegypti or Aedes albopictus mosquito
+- incubation: Usually 4 to 7 days; range 3 to 14 days
+- illness length: Most illness lasts 2 to 7 days; severe dengue can progress rapidly
+- case fatality: Below 1 percent with proper medical care for severe dengue; higher without care
+- vaccine or antidote: Limited vaccines available in some endemic areas; no specific antiviral
+- classification: Neglected tropical disease; expanding geographic range
+
+OVERVIEW: Dengue is a mosquito-borne viral disease found in tropical and subtropical climates. Many infections are mild or asymptomatic, but some progress to severe dengue with plasma leakage and shock. Early detection and medical care lower the fatality rate of severe dengue below 1 percent. About half the world's population is at risk.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus infects cells and can cause capillary leakage and bleeding in severe cases. Second infections with a different serotype carry higher risk of severe disease.
+
+SYMPTOMS:
+- High fever
+- Severe headache and pain behind the eyes
+- Muscle and joint pain
+- Nausea and rash
+- Warning signs of severe dengue: abdominal pain, persistent vomiting, bleeding, lethargy
+- Shock in severe cases
+
+HOW_IT_SPREADS:
+- Bite of an infected Aedes mosquito
+- Not transmitted directly from person to person
+- Mosquitoes become infected by biting a person with virus in their blood
+- Urban and peri-urban breeding sites sustain transmission
+
+TREATMENT:
+- Supportive care and fluid management
+- Monitoring for warning signs
+- No specific antiviral
+- Hospital care for severe dengue
+- Early recognition lowers fatality
+
+PROTECTIVE_ACTIONS:
+- Avoid mosquito bites with repellent, clothing, and screens
+- Eliminate standing water where mosquitoes breed
+- Seek medical care for fever in endemic areas
+- Follow public health guidance during outbreaks
+- Vaccination where recommended and available
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Bite of an infected mosquito | 4 | 7
+2. Incubation | 4 | 7 | Asymptomatic period | 4 | 7
+3. Early illness | 4 | 6 | Fever, headache, and body aches begin | 2 | 7
+4. Critical phase | 6 | 10 | Warning signs or severe dengue may appear as fever falls | 1 | 3
+5. Outcome | 8 | 14 | Recovery in most cases or death from shock in severe untreated cases | NONE | NONE
+
+SPREAD_STEPS:
+1. Introduction | 0 | Infected mosquito bites people in an area with susceptible hosts
+2. Early cases | 7 | First febrile cases appear
+3. Growth | 30 | Cases increase as more mosquitoes become infected
+4. Control | 60 | Vector control and case management reduce transmission and deaths
+5. Resolution | 120 | Outbreak declines as mosquito populations fall or immunity rises
+
+NON_SPREADING_HAZARD_SCALE: Dengue does not spread directly person to person. The hazard is limited to areas with infected Aedes mosquitoes. Control focuses on reducing mosquito breeding sites and bite prevention. The risk area shrinks with effective vector control. Scale relative to initial outbreak area: 1.0 during peak transmission, 0.7 during early growth, 0.4 during control, 0.2 during decline, 0.05 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: 2
+R0_TYPICAL: 3
+R0_HIGH: 5
+R0_SETTING: Urban areas with high Aedes density and susceptible population
+SERIAL_INTERVAL_DAYS: 15
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: Proper fluid management for severe dengue
+CFR_WITHOUT_CARE: 0.20
+CFR_WITHOUT_CARE_SETTING: Severe dengue without medical care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 50
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 90
+LARGEST_OUTBREAK_NAME: Global 2024
+LARGEST_OUTBREAK_CASES: 14600000
+LARGEST_OUTBREAK_DEATHS: 12000
+LARGEST_OUTBREAK_DURATION_DAYS: 365
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+
+HISTORY:
+Global expansion | ongoing | Tropical and subtropical regions | 0.000 | 0.000 | Dengue has expanded dramatically; about half the world's population is now at risk. | https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+Historic high 2024 | 2024 | Global, highest in the Americas | 0.000 | 0.000 | More than 14.6 million cases and more than 12,000 deaths were reported in 2024. | https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+Severe dengue recognition | mid-20th century | Southeast Asia | 13.756 | 100.501 | Severe dengue (dengue hemorrhagic fever) was first recognized as a major problem in Southeast Asia. | https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Dengue viruses are naturally occurring pathogens maintained in a human-mosquito cycle. | https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Dengue fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue | 2026-11-29
+WHO Dengue Q&A | WHO | https://www.who.int/news-room/questions-and-answers/item/dengue-and-severe-dengue | 2026-11-29
+WHO Dengue health topic | WHO | https://www.who.int/health-topics/dengue | 2026-11-29
+CDC Dengue | CDC | https://www.cdc.gov/dengue/index.html | 2026-11-29
+CDC Yellow Book Dengue | CDC | https://www.ncbi.nlm.nih.gov/books/NBK620887/ | 2026-11-29
+WHO Regional Office for Africa Dengue | WHO | https://www.afro.who.int/health-topics/dengue | 2026-11-29
+
+=====
+
+ID: yellow-fever
+NAME: Yellow fever
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Yellow fever virus
+CLASS_LINE: Mosquito-borne viral hemorrhagic disease
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure or outbreak start.
+
+FACTS:
+- type: Mosquito-borne viral hemorrhagic fever
+- who is affected: Anyone bitten by an infected mosquito in endemic areas
+- how it enters the body: Bite of an infected Aedes, Haemagogus, or Sabethes mosquito
+- incubation: Usually 3 to 6 days
+- illness length: Acute phase lasts 3 to 4 days; toxic phase can follow
+- case fatality: 20 to 50 percent in the toxic phase; overall lower because many infections are mild
+- vaccine or antidote: Highly effective vaccine provides lifelong protection with one dose; no specific antiviral
+- classification: Vaccine-preventable disease subject to International Health Regulations
+
+OVERVIEW: Yellow fever is a mosquito-borne viral disease found in parts of Africa and South America. Many infections are mild, but a small proportion progress to a severe toxic phase with liver and kidney failure. A single dose of vaccine provides lifelong protection. Outbreaks can occur when vaccination coverage is low.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus multiplies and can cause liver damage (jaundice), bleeding, and kidney failure in severe cases. Early supportive care improves survival.
+
+SYMPTOMS:
+- Sudden fever and headache
+- Muscle pain and backache
+- Nausea and vomiting
+- Jaundice in severe cases
+- Bleeding and kidney failure in the toxic phase
+
+HOW_IT_SPREADS:
+- Bite of an infected mosquito
+- Not transmitted directly from person to person
+- Urban, sylvatic, and intermediate cycles exist
+- Infected travelers can introduce the virus to new areas with competent mosquitoes
+
+TREATMENT:
+- Supportive care including fluid management
+- No specific antiviral
+- Hospital care for severe cases
+- Avoid aspirin and other drugs that increase bleeding risk
+- Patients should stay under mosquito nets to prevent further transmission
+
+PROTECTIVE_ACTIONS:
+- Vaccination with a single dose for residents and travelers to endemic areas
+- Avoid mosquito bites
+- Eliminate mosquito breeding sites
+- Carry proof of vaccination when required under International Health Regulations
+- Follow public health guidance during outbreaks
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Bite of an infected mosquito | 3 | 6
+2. Incubation | 3 | 6 | Asymptomatic period | 3 | 6
+3. Acute phase | 3 | 5 | Fever, headache, and muscle pain | 1 | 2
+4. Toxic phase | 5 | 8 | Jaundice, bleeding, and organ failure in a minority of cases | 1 | 3
+5. Outcome | 7 | 14 | Recovery or death from organ failure in the toxic phase | NONE | NONE
+
+SPREAD_STEPS:
+1. Introduction | 0 | Infected mosquito bites people or virus is introduced by a traveler
+2. Early cases | 7 | First febrile cases appear
+3. Growth | 30 | Cases increase in areas with low vaccination coverage
+4. Control | 60 | Vaccination campaigns and vector control reduce transmission
+5. Resolution | 120 | Outbreak ends as immunity rises and mosquito control succeeds
+
+NON_SPREADING_HAZARD_SCALE: Yellow fever does not spread directly person to person. The hazard is limited to areas with infected mosquitoes and susceptible people. Control focuses on vaccination and mosquito reduction. The risk area shrinks rapidly with high vaccination coverage. Scale relative to initial outbreak area: 1.0 during peak, 0.6 during growth, 0.3 during control, 0.1 during decline, 0.02 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 3
+R0_HIGH: 5
+R0_SETTING: Urban areas with high Aedes density and low vaccination coverage
+SERIAL_INTERVAL_DAYS: 15
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: 0.15
+CFR_WITH_CARE_SETTING: Supportive care for the toxic phase
+CFR_WITHOUT_CARE: 0.50
+CFR_WITHOUT_CARE_SETTING: Toxic phase without medical care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 80
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: Historical African and American outbreaks
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: https://www.who.int/news-room/fact-sheets/detail/yellow-fever
+
+HISTORY:
+Vaccine development | 1930s | United States and France | 38.907 | -77.037 | The yellow fever vaccine was developed in the 1930s and provides lifelong protection with a single dose. | https://www.who.int/news-room/fact-sheets/detail/yellow-fever
+Ongoing endemic transmission | ongoing | Parts of Africa and South America | 0.000 | 0.000 | An estimated 67,000 to 173,000 severe infections and 31,000 to 82,000 deaths occur each year, mostly in Africa. | https://www.who.int/news-room/fact-sheets/detail/yellow-fever
+International Health Regulations | ongoing | Global | 0.000 | 0.000 | Countries may require proof of yellow fever vaccination for travelers under the International Health Regulations. | https://www.who.int/news-room/fact-sheets/detail/yellow-fever
+
+PINS_ORIGIN:
+Naturally occurring | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Yellow fever virus is a naturally occurring pathogen maintained in mosquito-primate cycles. | https://www.who.int/news-room/fact-sheets/detail/yellow-fever
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO Yellow fever fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/yellow-fever | 2026-11-29
+WHO Yellow fever Q&A | WHO | https://www.who.int/news-room/questions-and-answers/item/yellow-fever | 2026-11-29
+WHO Yellow fever health topic | WHO | https://www.who.int/health-topics/yellow-fever | 2026-11-29
+PAHO Yellow fever | PAHO | https://www.paho.org/en/topics/yellow-fever | 2026-11-29
+CDC Yellow fever | CDC | https://www.cdc.gov/yellow-fever/index.html | 2026-11-29
+WHO Yellow fever vaccine position | WHO | https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/norms-and-standards/vaccines-quality/yellow-fever | 2026-11-29
+
+=====
+END OF SECTION 8
+Items completed: 4 (hiv, rabies, dengue, yellow-fever)
+All times are in DAYS.
+Public-education facts only. No production details, no LD50 values, no facility locations.
