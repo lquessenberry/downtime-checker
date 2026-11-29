@@ -1,0 +1,66 @@
+PASTE THIS TO THE RESEARCH AI (along with the item list you want researched)
+
+You are helping build a public-education hazard simulator for a website. For EACH item
+below, return a filled-out entry using the exact template that follows. Use only
+public health and arms-control sources (CDC, WHO, ECDC, NIH/PubMed reviews, OPCW,
+Arms Control Association, NTI, CRS, peer-reviewed reviews). Every number must come
+from a source you can name with an https:// URL and the date you accessed it. If a
+value is not published, write "NOT PUBLISHED" instead of guessing.
+
+STRICT SAFETY SCOPE (do not include any of this, even if asked elsewhere):
+- No LD50s, lethal or infectious doses, or exposure thresholds.
+- No synthesis, production, culturing, enhancement, weaponization, or dissemination details.
+- No casualty estimates by area, release amount, or dose for chemicals or toxins.
+- No locations of stockpiles, labs, or facilities inside a country. Country level only.
+- General description, history, symptoms, treatment, protection, and sources only.
+
+ITEMS: [paste the names you want, e.g. Marburg, Nipah, Soman, Tabun, Sulfur mustard]
+
+TEMPLATE (repeat for every item):
+
+ITEM NAME:
+TYPE: disease / chemical weapon / biological agent or toxin
+SPREADS PERSON TO PERSON: yes / no / limited (say how, in one line)
+AGENT: (e.g. virus family, bacterium, chemical class)
+
+1. FACTS (6-8 short rows, label: value): type, who is affected, how it enters the body,
+   incubation, typical illness length, case fatality (with range and the setting it applies to),
+   vaccine or antidote available (yes/no), classification (e.g. CWC schedule).
+2. OVERVIEW: 2-3 plain sentences.
+3. WHAT IT DOES IN THE BODY: 2-3 sentences.
+4. SYMPTOMS: 4-8 bullets.
+5. HOW IT SPREADS / EXPOSURE ROUTES: 3-5 bullets, general terms only.
+6. TREATMENT: 3-5 bullets, general terms only (e.g. supportive care, antidote class).
+7. PROTECTIVE ACTIONS: 3-5 bullets (what the public or responders do).
+8. PERSON COURSE: about 5 steps for ONE patient, from exposure to outcome. For each step:
+   label, "when" (e.g. Day 0, Days 2-7), 1-2 sentence description, and, for spreading
+   diseases only, "time to outcome if untreated" at that step (e.g. ~3-6 days; leave blank on the last step).
+9. SPREAD OVER TIME: about 5 stages spanning the whole real outbreak or incident, with time
+   labels that fit THIS item's real timeline (e.g. Hour 1 / Day 3 / Week 2 / Month 6 / Year 1,
+   or a very short list if it is over in days or weeks). For each stage give: label, day number
+   from the start, and a one or two sentence plain caption (max 320 characters).
+   For chemical and non-spreading items: describe how the hazard and response area stays the
+   same or shrinks (never grows), no counts.
+10. SPREAD MODEL INPUTS (spreading diseases ONLY; skip for chemicals, toxins, anthrax):
+    - Contacts per person per day (typical range) and probability of transmission per
+      contact (p), or the published basic reproduction number R0 and serial interval, with sources.
+    - Case fatality rate with care and without care (give each number, range, source, and the
+      setting such as high-income hospital vs. outbreak setting).
+    - When public health interventions typically begin (day) and how much they cut spread
+      (e.g. isolation, vaccination, contact tracing), with source.
+    - Typical outbreak size and duration of the biggest known outbreak.
+11. HISTORY: 3-6 historical outbreaks or incidents: name, years, place (city or region),
+    latitude and longitude, 1-2 sentence summary, and source.
+12. MAP PINS (country level only):
+    a. ORIGIN: where it was first identified or emerged: name, years, place, latitude/longitude, 1-sentence summary.
+    b. DEVELOPED (chemical weapons only): where it was first developed or made: name, years, place, lat/lon, summary.
+    c. POSSESSION: every country publicly declared, reported, or suspected to have had or
+       have a program or stockpile. For each: country, status (declared / reported / suspected),
+       1-sentence summary, "as of" date, source name (OPCW declarations, Arms Control Association,
+       NTI, CRS), and if the program ended: how and when (e.g. "last declared stockpile destroyed July 2023").
+       Do NOT give any location within a country. If it is a disease (not a weapon), write
+       "not applicable" unless a state program is publicly documented (e.g. smallpox stocks held at the two WHO-approved repositories).
+13. SOURCES: 5-8 entries: title, publisher, https URL, date accessed.
+
+FORMAT: plain text, numbered sections exactly as above, one item after another, separated by
+a line of "=====". No tables. Mark anything uncertain with "(uncertain)".

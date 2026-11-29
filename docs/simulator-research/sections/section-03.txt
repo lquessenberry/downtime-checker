@@ -1,0 +1,444 @@
+HAZARD SIMULATOR DATA — BATCH 1 (CORRECTED v2)
+Numbered sections. Full fill-in format. Public sources only.
+Access date for sources: 2026-11-29
+Items in this file: Marburg, Nipah, Hantavirus pulmonary syndrome, Lassa fever
+
+===== SECTION 1 =====
+
+ID: marburg
+NAME: Marburg virus disease
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Marburg virus (Orthomarburgvirus marburgense)
+CLASS_LINE: Viral hemorrhagic fever, spreads person to person by body fluids
+
+FACTS:
+- type: Viral hemorrhagic fever (filovirus)
+- who is affected: Humans; rare outbreaks mainly in Africa
+- how it enters the body: Direct contact of broken skin or mucous membranes with infected body fluids or infected animals
+- incubation: 2 to 21 days
+- illness length: Death most often 8 to 9 days after symptom onset in fatal cases
+- case fatality: Average around 50 percent; historical range 24 to 88 percent
+- vaccine or antidote: No licensed vaccine or specific antiviral widely available
+- classification: Priority pathogen (WHO)
+
+OVERVIEW: Marburg virus disease is a severe, often fatal hemorrhagic fever caused by a filovirus. It spreads through direct contact with the body fluids of symptomatic patients or infected animals. Case fatality varies widely depending on outbreak and quality of supportive care.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus causes systemic infection that damages blood vessels and triggers coagulopathy. In severe cases this progresses to multi-organ failure and shock.
+
+SYMPTOMS:
+- Sudden high fever
+- Severe headache
+- Severe malaise and muscle pain
+- Watery diarrhea and abdominal pain
+- Nausea and vomiting
+- Bleeding from multiple sites in late stages
+- Confusion
+
+HOW_IT_SPREADS:
+- Direct contact with blood or body fluids of a symptomatic person
+- Contact with contaminated surfaces or objects
+- Contact with infected fruit bats or their fluids
+- Not contagious before symptoms appear
+- Not airborne under normal conditions
+
+TREATMENT:
+- Intensive supportive care and rehydration
+- Symptomatic treatment
+- Isolation of patients
+- No specific antiviral proven effective in routine use
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with body fluids of sick persons
+- Use protective equipment in care settings
+- Practice safe burial
+- Perform contact tracing and isolation
+
+PERSON_STEPS:
+Note: Days are typical start and end days since exposure. Each step start is not earlier than the previous step start.
+1. Exposure | 0 | 0 | Contact with infected body fluid or animal | 17 | 30
+2. Incubation | 2 | 21 | Asymptomatic period; not contagious | 17 | 30
+3. Early illness | 10 | 14 | Abrupt fever, headache, and malaise after symptoms begin | 8 | 16
+4. Progressive | 13 | 18 | Diarrhea, vomiting, and possible hemorrhage | 6 | 12
+5. Outcome | 18 | 30 | Death from shock in many fatal cases or prolonged recovery | NONE | NONE
+
+SPREAD_STEPS:
+1. Initial recognition | 0 | First cases identified, often linked to animal exposure or healthcare
+2. Early growth | 7 | Limited person-to-person chains in households or clinics
+3. Peak | 21 | Highest case numbers in larger outbreaks; healthcare amplification common
+4. Control phase | 45 | Isolation, safe burial, and contact tracing reduce new cases
+5. Resolution | 90 | Outbreak declared over after monitoring period with no new cases
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 0.5
+R0_TYPICAL: 1.59
+R0_HIGH: 1.66
+R0_SETTING: Uncontrolled early phase of the 2005 Angola outbreak
+SERIAL_INTERVAL_DAYS: 9.2
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 9
+CFR_WITH_CARE: 0.25
+CFR_WITH_CARE_SETTING: Early intensive supportive care
+CFR_WITHOUT_CARE: 0.88
+CFR_WITHOUT_CARE_SETTING: Historical high-fatality outbreaks with limited care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 60
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 45
+LARGEST_OUTBREAK_NAME: Angola 2005
+LARGEST_OUTBREAK_CASES: 374
+LARGEST_OUTBREAK_DEATHS: 329
+LARGEST_OUTBREAK_DURATION_DAYS: 120
+SPREAD_MODEL_SOURCES: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0050948 | https://link.springer.com/article/10.1186/s12916-023-03108-x | https://www.who.int/news-room/fact-sheets/detail/marburg-virus-disease
+
+HISTORY:
+Marburg 1967 | 1967 | Marburg and Frankfurt, Germany | 50.8 | 8.8 | Laboratory-associated outbreak among workers handling African green monkeys from Uganda | https://www.who.int/news-room/fact-sheets/detail/marburg-virus-disease
+Angola 2005 | 2005 | Angola | -11.2 | 17.9 | Largest recorded outbreak with 374 cases and 88 percent case fatality | https://www.who.int/news-room/fact-sheets/detail/marburg-virus-disease
+Equatorial Guinea 2023 | 2023 | Equatorial Guinea | 1.6 | 10.3 | Outbreak with high reported fatality | https://www.who.int/news-room/fact-sheets/detail/marburg-virus-disease
+
+PINS_ORIGIN:
+First identified 1967 | 1967 | Germany (laboratory) | 50.8 | 8.8 | Simultaneous laboratory outbreaks linked to monkeys imported from Uganda; natural reservoir is African fruit bats | https://www.who.int/news-room/fact-sheets/detail/marburg-virus-disease
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION: NOT_APPLICABLE
+
+SOURCES:
+Marburg virus disease fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/marburg-virus-disease | 2026-11-29
+Marburg virus disease health topic | WHO | https://www.who.int/health-topics/marburg-virus-disease | 2026-11-29
+Transmission Potential and Design of Adequate Control Measures for Marburg Hemorrhagic Fever | PLOS One | https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0050948 | 2026-11-29
+A mathematical model of Marburg virus disease outbreaks | BMC Medicine | https://link.springer.com/article/10.1186/s12916-023-03108-x | 2026-11-29
+Marburg virus disease outbreaks systematic review | The Lancet Infectious Diseases | https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(23)00515-7/abstract | 2026-11-29
+Marburg virus disease Q&A | WHO | https://www.who.int/news-room/questions-and-answers/item/marburg-virus-disease | 2026-11-29
+Marburg Haemorrhagic Fever | WHO Regional Office for Africa | https://www.afro.who.int/health-topics/marburg-haemorrhagic-fever | 2026-11-29
+
+===== SECTION 2 =====
+
+ID: nipah
+NAME: Nipah virus infection
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: limited
+AGENT: Nipah virus
+CLASS_LINE: Zoonotic paramyxovirus causing encephalitis and respiratory disease; limited person-to-person spread
+
+FACTS:
+- type: Paramyxovirus (Henipavirus), zoonotic
+- who is affected: Humans in South and Southeast Asia
+- how it enters the body: Contact with infected bats, pigs, or human body fluids; contaminated food
+- incubation: 4 to 14 days
+- illness length: Typically 3 to 14 days of acute illness
+- case fatality: 40 to 75 percent
+- vaccine or antidote: No licensed vaccine or specific antiviral widely available
+- classification: Priority pathogen (WHO)
+
+OVERVIEW: Nipah virus causes severe respiratory illness and encephalitis. It is transmitted from fruit bats and can spread person-to-person in close-contact settings. Outbreaks are usually small but have high fatality.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus infects respiratory epithelium and can disseminate to the central nervous system, producing encephalitis.
+
+SYMPTOMS:
+- Fever
+- Headache
+- Cough and sore throat
+- Difficulty breathing
+- Vomiting
+- Disorientation, seizures, or coma
+- Muscle pain
+
+HOW_IT_SPREADS:
+- Contact with infected fruit bats or their secretions
+- Contact with infected pigs
+- Consumption of food contaminated by bat saliva or urine
+- Close contact with body fluids of an infected person
+- Limited person-to-person transmission in households or hospitals
+
+TREATMENT:
+- Supportive care
+- Intensive care for respiratory or neurological complications
+- Isolation of patients
+- No specific antiviral proven highly effective
+
+PROTECTIVE_ACTIONS:
+- Avoid raw date palm sap and fruit possibly contaminated by bats
+- Avoid contact with sick pigs or bats
+- Use protective equipment when caring for patients
+- Isolate confirmed cases
+
+PERSON_STEPS:
+Note: Days are typical start and end days since exposure. Each step start is not earlier than the previous step start.
+1. Exposure | 0 | 0 | Contact with bat, pig, contaminated food, or human fluids | 18 | 28
+2. Incubation | 4 | 14 | Asymptomatic period | 18 | 28
+3. Early illness | 9 | 15 | Fever, headache, and respiratory symptoms | 10 | 18
+4. Progressive | 14 | 20 | Encephalitis may develop; coma possible within 24 to 48 hours of neurological onset | 6 | 12
+5. Outcome | 18 | 28 | Death in 40 to 75 percent of cases or recovery with possible neurological sequelae | NONE | NONE
+
+SPREAD_STEPS:
+1. Animal exposure | 0 | Index cases linked to bats or pigs
+2. Early human cases | 7 | Small number of secondary cases in household or hospital contacts
+3. Cluster peak | 14 | Largest clusters usually remain under 100 cases
+4. Containment | 21 | Isolation and contact tracing stop further chains
+5. Resolution | 30 | No new cases after monitoring
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 0.26
+R0_TYPICAL: 0.43
+R0_HIGH: 0.75
+R0_SETTING: Pooled outbreaks in Bangladesh and India 2001-2026; subcritical on average
+SERIAL_INTERVAL_DAYS: 13.3
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 7
+CFR_WITH_CARE: 0.40
+CFR_WITH_CARE_SETTING: Supportive care in hospital
+CFR_WITHOUT_CARE: 0.75
+CFR_WITHOUT_CARE_SETTING: Outbreaks with limited medical resources
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 10
+INTERVENTION_R_REDUCTION_PERCENT: 50
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 21
+LARGEST_OUTBREAK_NAME: Malaysia 1998-1999
+LARGEST_OUTBREAK_CASES: 265
+LARGEST_OUTBREAK_DEATHS: 105
+LARGEST_OUTBREAK_DURATION_DAYS: 240
+SPREAD_MODEL_SOURCES: https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014876 | https://www.cdc.gov/nipah-virus/hcp/clinical-overview/
+
+HISTORY:
+Malaysia 1998-1999 | 1998-1999 | Malaysia | 4.2 | 101.9 | First recognized outbreak; pigs acted as amplifying host; approximately 265 cases and 105 deaths | https://www.cdc.gov/nipah-virus/hcp/clinical-overview/
+Bangladesh outbreaks | 2001-present | Bangladesh | 23.7 | 90.4 | Recurrent seasonal outbreaks linked to date palm sap | https://www.cdc.gov/nipah-virus/hcp/clinical-overview/
+Kerala India | 2018-present | Kerala, India | 10.8 | 76.3 | Multiple outbreaks with documented person-to-person transmission | https://www.cdc.gov/nipah-virus/hcp/clinical-overview/
+
+PINS_ORIGIN:
+First recognized 1998 | 1998 | Malaysia | 4.2 | 101.9 | Fruit bats (Pteropus) are the natural reservoir across South and Southeast Asia | https://www.cdc.gov/nipah-virus/hcp/clinical-overview/
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION: NOT_APPLICABLE
+
+SOURCES:
+Nipah virus facts for clinicians | CDC | https://www.cdc.gov/nipah-virus/hcp/clinical-overview/ | 2026-11-29
+Transmission dynamics of Nipah virus in Bangladesh and India | PLOS Neglected Tropical Diseases | https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014876 | 2026-11-29
+A systematic review of Nipah virus disease epidemiological parameters | The Lancet Infectious Diseases | https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(26)00239-2/abstract | 2026-11-29
+Nipah virus infection review | Journal of Clinical Microbiology | https://journals.asm.org/doi/10.1128/jcm.01875-17 | 2026-11-29
+Nipah virus outbreak Malaysia data | R package outbreaks | https://rdrr.io/cran/outbreaks/man/nipah_malaysia.html | 2026-11-29
+Nipah virus fact sheet | CFSPH Iowa State | https://www.cfsph.iastate.edu/Factsheets/pdfs/nipah.pdf | 2026-11-29
+Nipah virus review for public health | Journal of Infection and Public Health | https://www.sciencedirect.com/science/article/pii/S187603411930084X | 2026-11-29
+
+===== SECTION 3 =====
+
+ID: hantavirus-pulmonary-syndrome
+NAME: Hantavirus pulmonary syndrome
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: limited
+AGENT: Sin Nombre virus and related hantaviruses (Andes virus for rare person-to-person)
+CLASS_LINE: Rodent-borne viral disease causing severe pulmonary illness; rare person-to-person spread (Andes virus only)
+
+FACTS:
+- type: Viral (hantavirus), zoonotic
+- who is affected: Humans exposed to rodent excreta, mainly in the Americas
+- how it enters the body: Inhalation of aerosolized rodent urine, droppings, or saliva
+- incubation: 1 to 8 weeks
+- illness length: Prodrome 3 to 5 days then rapid cardiopulmonary phase
+- case fatality: Approximately 35 to 38 percent among those who develop respiratory symptoms (CDC)
+- vaccine or antidote: No specific vaccine or antiviral widely available
+- classification: Notifiable disease in the United States
+
+OVERVIEW: Hantavirus pulmonary syndrome is a severe respiratory illness acquired from rodents. Person-to-person transmission is rare except for certain South American strains (Andes virus). Early intensive supportive care improves survival.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus causes increased vascular permeability in the lungs, leading to non-cardiogenic pulmonary edema and shock.
+
+SYMPTOMS:
+- Fatigue
+- Fever
+- Muscle aches (especially thighs, hips, back)
+- Headache and dizziness
+- Nausea, vomiting, or abdominal pain
+- Cough and shortness of breath (later)
+- Chest tightness
+
+HOW_IT_SPREADS:
+- Inhalation of aerosolized rodent excreta
+- Rare person-to-person transmission (mainly Andes virus in South America)
+- Not spread by insects or pets under normal conditions
+
+TREATMENT:
+- Intensive supportive care including oxygen and ventilation
+- Early hospitalization improves survival
+- No specific antiviral proven effective
+- Fluid management carefully monitored
+
+PROTECTIVE_ACTIONS:
+- Seal homes against rodents
+- Avoid stirring dust in rodent-infested areas
+- Use respiratory protection when cleaning rodent droppings
+- Wet cleaning methods preferred over dry sweeping
+
+PERSON_STEPS:
+Note: Days are typical start and end days since exposure. Each step start is not earlier than the previous step start.
+1. Exposure | 0 | 0 | Inhalation of aerosolized rodent material | 21 | 42
+2. Incubation | 7 | 56 | Asymptomatic period of 1 to 8 weeks | 21 | 42
+3. Prodrome | 14 | 21 | Fever, fatigue, and severe muscle aches | 10 | 20
+4. Cardiopulmonary | 18 | 28 | Rapid onset of cough, shortness of breath, and pulmonary edema | 4 | 10
+5. Outcome | 21 | 35 | Death in approximately 35 to 38 percent of severe cases or recovery with supportive care | NONE | NONE
+
+SPREAD_STEPS:
+1. Sporadic cases | 0 | Individual exposures to rodent habitats
+2. Small clusters | 14 | Occasional household clusters; rare person-to-person (Andes)
+3. Outbreak recognition | 30 | Public health investigation of unusual respiratory deaths
+4. Control measures | 45 | Rodent control and education reduce new exposures
+5. Resolution | 90 | Cases return to baseline sporadic levels
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 0.24
+R0_TYPICAL: 0.74
+R0_HIGH: 2.12
+R0_SETTING: Andes virus person-to-person clusters; R0_HIGH is the pre-intervention median reproductive number from the 2018-2019 Epuyén outbreak (NEJM)
+SERIAL_INTERVAL_DAYS: 21.8
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 7
+CFR_WITH_CARE: 0.35
+CFR_WITH_CARE_SETTING: Intensive supportive care in hospital
+CFR_WITHOUT_CARE: 0.50
+CFR_WITHOUT_CARE_SETTING: Severe respiratory cases without advanced care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 55
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 30
+LARGEST_OUTBREAK_NAME: Southwestern United States 1993
+LARGEST_OUTBREAK_CASES: 48
+LARGEST_OUTBREAK_DEATHS: 17
+LARGEST_OUTBREAK_DURATION_DAYS: 90
+SPREAD_MODEL_SOURCES: https://www.nejm.org/doi/full/10.1056/NEJMoa2009040 | https://wwwnc.cdc.gov/eid/article/32/10/26-0908_article | https://www.cdc.gov/hantavirus/about/index.html
+
+HISTORY:
+Four Corners 1993 | 1993 | Southwestern United States | 36.9 | -109.0 | First recognized outbreak of hantavirus pulmonary syndrome in the United States | https://www.cdc.gov/hantavirus/about/index.html
+Epuyén 2018-2019 | 2018-2019 | Chubut Province, Argentina | -42.2 | -71.4 | Andes virus person-to-person outbreak; 34 confirmed cases, 11 deaths; pre-control R 2.12 | https://www.nejm.org/doi/full/10.1056/NEJMoa2009040
+
+PINS_ORIGIN:
+Recognized 1993 | 1993 | Southwestern United States | 36.9 | -109.0 | Rodent-borne; deer mice are the primary reservoir for Sin Nombre virus in the US | https://www.cdc.gov/hantavirus/about/index.html
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION: NOT_APPLICABLE
+
+SOURCES:
+About Hantavirus | CDC | https://www.cdc.gov/hantavirus/about/index.html | 2026-11-29
+Hantavirus Pulmonary Syndrome case definition | CDC | https://ndc.services.cdc.gov/case-definitions/hantavirus-pulmonary-syndrome-2015/ | 2026-11-29
+Hantavirus Pulmonary Syndrome United States 1993-2009 | Emerging Infectious Diseases | https://wwwnc.cdc.gov/eid/article/17/7/10-1306_article | 2026-11-29
+Person-to-Person Transmission of Andes Virus systematic review | Viruses MDPI | https://www.mdpi.com/1999-4915/18/7/699 | 2026-11-29
+Super-Spreaders and Person-to-Person Transmission of Andes Virus | NEJM | https://www.nejm.org/doi/full/10.1056/NEJMoa2009040 | 2026-11-29
+Characteristics and Superspreading Potential of Andes Virus | Emerging Infectious Diseases | https://wwwnc.cdc.gov/eid/article/32/10/26-0908_article | 2026-11-29
+Andes hantavirus epidemiology | GOV.UK | https://www.gov.uk/guidance/andes-hantavirus-epidemiology-outbreaks-and-guidance | 2026-11-29
+
+===== SECTION 4 =====
+
+ID: lassa-fever
+NAME: Lassa fever
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: limited
+AGENT: Lassa virus
+CLASS_LINE: Viral hemorrhagic fever endemic in West Africa; rodent-borne with limited person-to-person spread
+
+FACTS:
+- type: Arenavirus, zoonotic hemorrhagic fever
+- who is affected: Humans in West Africa
+- how it enters the body: Contact with rodent urine or feces; human body fluids in healthcare settings
+- incubation: 2 to 21 days
+- illness length: Variable; death usually within 14 days in fatal cases
+- case fatality: Overall about 1 percent; 15 percent or higher among hospitalized severe cases
+- vaccine or antidote: No licensed vaccine widely available; ribavirin used in some settings
+- classification: Priority pathogen; endemic in several West African countries
+
+OVERVIEW: Lassa fever is an acute viral illness transmitted primarily by the multimammate rat. Most infections are mild or asymptomatic. Severe cases can cause multi-organ failure. Person-to-person transmission occurs mainly in healthcare settings with inadequate infection control.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus can affect multiple organs including the liver, spleen, and kidneys. In severe disease it produces hemorrhagic manifestations and shock.
+
+SYMPTOMS:
+- Fever
+- General weakness and headache
+- Sore throat
+- Muscle and chest pain
+- Nausea, vomiting, and diarrhea
+- Cough
+- Bleeding from gums, nose, or other sites in severe cases
+
+HOW_IT_SPREADS:
+- Contact with urine or feces of infected Mastomys rats
+- Contaminated food or household items
+- Direct contact with body fluids of an infected person (especially in hospitals)
+- Not airborne between humans under normal conditions
+- Virus can persist in urine or semen of survivors for weeks
+
+TREATMENT:
+- Supportive care and rehydration
+- Ribavirin in some severe cases (early administration)
+- Isolation and infection prevention in healthcare
+- No widely available specific vaccine
+
+PROTECTIVE_ACTIONS:
+- Rodent control and food storage in sealed containers
+- Avoid contact with rat excreta
+- Use gloves and protective equipment in patient care
+- Safe injection practices
+
+PERSON_STEPS:
+Note: Days are typical start and end days since exposure. Each step start is not earlier than the previous step start.
+1. Exposure | 0 | 0 | Contact with rodent excreta or human body fluids | 16 | 35
+2. Incubation | 2 | 21 | Asymptomatic period | 16 | 35
+3. Early illness | 7 | 14 | Gradual onset of fever, weakness, and headache | 10 | 21
+4. Severe phase | 14 | 21 | Multi-organ involvement and possible hemorrhage in 20 percent of symptomatic cases | 7 | 14
+5. Outcome | 16 | 28 | Death within 14 days of symptom onset in fatal cases or recovery; overall CFR about 1 percent | NONE | NONE
+
+SPREAD_STEPS:
+1. Rodent exposure | 0 | Ongoing endemic transmission from Mastomys rats
+2. Sporadic human cases | 14 | Individual infections from contaminated food or household items
+3. Healthcare clusters | 21 | Person-to-person transmission in facilities with poor infection control
+4. Response | 30 | Improved infection prevention and rodent control reduce secondary cases
+5. Endemic baseline | 90 | Returns to background seasonal incidence
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 1.13
+R0_TYPICAL: 1.25
+R0_HIGH: 1.40
+R0_SETTING: Estimates from systematic review of available modeling studies; human-to-human contribution is limited relative to rodent spillover
+SERIAL_INTERVAL_DAYS: 11.5
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 14
+CFR_WITH_CARE: 0.15
+CFR_WITH_CARE_SETTING: Hospitalized severe cases receiving early supportive care and ribavirin (WHO)
+CFR_WITHOUT_CARE: 0.25
+CFR_WITHOUT_CARE_SETTING: Hospitalized confirmed cases in the 2018 Nigeria outbreak (overall 25.1 percent CFR; lack of ribavirin associated with higher fatality)
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 8
+INTERVENTION_R_REDUCTION_PERCENT: 40
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 30
+LARGEST_OUTBREAK_NAME: Nigeria 2018
+LARGEST_OUTBREAK_CASES: 423
+LARGEST_OUTBREAK_DEATHS: 106
+LARGEST_OUTBREAK_DURATION_DAYS: 126
+SPREAD_MODEL_SOURCES: https://www.thelancet.com/journals/langlo/article/PIIS2214-109X%2824%2900379-6/fulltext | https://www.who.int/news-room/fact-sheets/detail/lassa-fever | https://wwwnc.cdc.gov/eid/article/25/6/18-1035_article
+
+HISTORY:
+First recognized 1969 | 1969 | Lassa, Nigeria | 8.9 | 9.0 | Initial outbreak that led to identification of the virus | https://www.who.int/news-room/fact-sheets/detail/lassa-fever
+Nigeria 2018 | 2018 | Nigeria | 9.1 | 8.7 | 423 laboratory-confirmed cases and 106 deaths from 1 January to 6 May 2018 (CFR 25.1 percent) | https://wwwnc.cdc.gov/eid/article/25/6/18-1035_article
+
+PINS_ORIGIN:
+Identified 1969 | 1969 | Lassa, Nigeria | 8.9 | 9.0 | Reservoir is the multimammate rat (Mastomys natalensis) endemic in West Africa | https://www.who.int/news-room/fact-sheets/detail/lassa-fever
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION: NOT_APPLICABLE
+
+SOURCES:
+Lassa fever fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/lassa-fever | 2026-11-29
+Lassa fever health topic | WHO | https://www.who.int/health-topics/lassa-fever | 2026-11-29
+Lassa fever outbreaks mathematical models systematic review | The Lancet Global Health | https://www.thelancet.com/journals/langlo/article/PIIS2214-109X%2824%2900379-6/fulltext | 2026-11-29
+Epidemiologic and Clinical Features of Lassa Fever Outbreak in Nigeria 2018 | Emerging Infectious Diseases | https://wwwnc.cdc.gov/eid/article/25/6/18-1035_article | 2026-11-29
+Lassa fever origins reservoirs transmission | GOV.UK | https://www.gov.uk/guidance/lassa-fever-origins-reservoirs-transmission-and-guidelines | 2026-11-29
+Lassa fever UpToDate | UpToDate | https://www.uptodate.com/contents/lassa-fever | 2026-11-29
+2018 Lassa Fever Outbreak in Nigeria NCDC Situation Report | ReliefWeb | https://reliefweb.int/report/nigeria/2018-lassa-fever-outbreak-nigeria-ncdc-situation-report-51-23-december-2018 | 2026-11-29
+
+===== END OF BATCH 1 (CORRECTED v2) =====
+Items completed in this file: 4
+Next item in original order: SARS (Severe Acute Respiratory Syndrome)

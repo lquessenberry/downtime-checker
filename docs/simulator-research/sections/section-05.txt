@@ -1,0 +1,444 @@
+HAZARD SIMULATOR DATA — BATCH 2
+Numbered sections. Full fill-in format. Public sources only.
+Access date for sources: 2026-11-29
+Items in this file: SARS, MERS, COVID-19, 1918 influenza
+
+===== SECTION 1 =====
+
+ID: sars
+NAME: Severe acute respiratory syndrome (SARS)
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: SARS-CoV
+CLASS_LINE: Viral respiratory disease, spreads person to person by respiratory droplets
+
+FACTS:
+- type: Coronavirus respiratory illness
+- who is affected: Humans; 2002-2003 global outbreak
+- how it enters the body: Inhalation of respiratory droplets or contact with contaminated surfaces
+- incubation: 2 to 10 days (mean about 5 days)
+- illness length: Mean time from onset to death about 24 days; to discharge about 27 days
+- case fatality: Approximately 10 to 15 percent overall
+- vaccine or antidote: No licensed vaccine; supportive care only
+- classification: Priority pathogen historically; contained in 2003
+
+OVERVIEW: SARS is a viral respiratory illness caused by a coronavirus that emerged in 2002-2003. It spread person-to-person mainly in healthcare and household settings. The outbreak was contained through isolation, contact tracing, and infection control.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus infects the respiratory tract and can cause severe pneumonia and acute respiratory distress. It triggers systemic inflammation in severe cases.
+
+SYMPTOMS:
+- High fever
+- Cough
+- Shortness of breath
+- Pneumonia
+- Headache
+- Muscle aches
+- Diarrhea in some cases
+
+HOW_IT_SPREADS:
+- Respiratory droplets during close contact
+- Contact with contaminated surfaces or objects
+- Mainly in healthcare settings and households
+- Not contagious before symptom onset in most documented cases
+- Superspreading events contributed to many infections
+
+TREATMENT:
+- Supportive care including oxygen and ventilation
+- Isolation of patients
+- No specific antiviral proven effective
+- Infection control measures for contacts
+
+PROTECTIVE_ACTIONS:
+- Isolation of confirmed cases
+- Contact tracing and quarantine of contacts
+- Use of respiratory and contact precautions in care settings
+- Hand hygiene and surface cleaning
+
+PERSON_STEPS:
+Note: Days are typical start and end days since exposure. Each step start is not earlier than the previous step start.
+1. Exposure | 0 | 0 | Close contact with infectious person or contaminated surface | 20 | 40
+2. Incubation | 2 | 10 | Asymptomatic period | 20 | 40
+3. Early illness | 5 | 12 | Fever and mild respiratory symptoms | 15 | 30
+4. Progressive | 10 | 20 | Pneumonia and respiratory distress in severe cases | 10 | 20
+5. Outcome | 15 | 30 | Death in about 10 to 15 percent of cases or recovery | NONE | NONE
+
+SPREAD_STEPS:
+1. Initial cases | 0 | First recognized cases in Guangdong, China late 2002
+2. Regional spread | 30 | Spread within China and to Hong Kong
+3. Global recognition | 60 | WHO global alert; cases in multiple countries
+4. Peak and control | 90 | Isolation and infection control reduce transmission
+5. Containment | 180 | Last known transmission chains interrupted; outbreak over
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 2.2
+R0_TYPICAL: 3.0
+R0_HIGH: 3.6
+R0_SETTING: Uncontrolled early phase before specific interventions (Lipsitch et al. estimate for Hong Kong)
+SERIAL_INTERVAL_DAYS: 8.4
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 10
+CFR_WITH_CARE: 0.10
+CFR_WITH_CARE_SETTING: Overall confirmed cases with hospital care during 2003 outbreak
+CFR_WITHOUT_CARE: 0.15
+CFR_WITHOUT_CARE_SETTING: Same confirmed-case group in settings with delayed or limited care (higher end of observed range)
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 30
+INTERVENTION_R_REDUCTION_PERCENT: 70
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: 2003 global SARS outbreak
+LARGEST_OUTBREAK_CASES: 8096
+LARGEST_OUTBREAK_DEATHS: 774
+LARGEST_OUTBREAK_DURATION_DAYS: 180
+SPREAD_MODEL_SOURCES: https://pubmed.ncbi.nlm.nih.gov/12766207/ | https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(25)00072-2/fulltext | https://www.who.int/health-topics/severe-acute-respiratory-syndrome
+
+HISTORY:
+Guangdong 2002-2003 | 2002-2003 | Guangdong, China | 23.1 | 113.3 | Initial emergence of SARS | https://www.who.int/health-topics/severe-acute-respiratory-syndrome
+Hong Kong 2003 | 2003 | Hong Kong | 22.3 | 114.2 | Major outbreak with 1755 cases and 302 deaths | https://www.ovid.com/journals/aime/fulltext/00000605-200411020-00006~the-epidemiology-of-severe-acute-respiratory-syndrome-in-the
+Global 2003 | 2003 | Multiple countries | 0.0 | 0.0 | Worldwide spread to over 30 countries before containment | https://www.who.int/health-topics/severe-acute-respiratory-syndrome
+
+PINS_ORIGIN:
+Emerged 2002 | 2002 | Guangdong, China | 23.1 | 113.3 | Likely zoonotic origin involving bats and intermediate hosts | https://www.who.int/health-topics/severe-acute-respiratory-syndrome
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION: NOT_APPLICABLE
+
+SOURCES:
+Transmission Dynamics and Control of Severe Acute Respiratory Syndrome | Science / PubMed | https://pubmed.ncbi.nlm.nih.gov/12766207/ | 2026-11-29
+Severe acute respiratory syndrome (SARS) mathematical models systematic review | The Lancet Microbe | https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(25)00072-2/fulltext | 2026-11-29
+Severe Acute Respiratory Syndrome | WHO | https://www.who.int/health-topics/severe-acute-respiratory-syndrome | 2026-11-29
+The Epidemiology of Severe Acute Respiratory Syndrome in Hong Kong | Annals of Internal Medicine | https://www.ovid.com/journals/aime/fulltext/00000605-200411020-00006~the-epidemiology-of-severe-acute-respiratory-syndrome-in-the | 2026-11-29
+Consensus document on the epidemiology of SARS | WHO | https://apps.who.int/iris/handle/10665/70863 | 2026-11-29
+Severe acute respiratory syndrome temporal stability of death rates | Emerging Infectious Diseases | https://pubmed.ncbi.nlm.nih.gov/12967499/ | 2026-11-29
+Epidemiological and genetic analysis of SARS | The Lancet Infectious Diseases | https://www.thelancet.com/journals/laninf/article/PIIS1473309904011739/fulltext | 2026-11-29
+
+===== SECTION 2 =====
+
+ID: mers
+NAME: Middle East respiratory syndrome (MERS)
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: limited
+AGENT: MERS-CoV
+CLASS_LINE: Viral respiratory disease with limited person-to-person spread, mainly in healthcare settings
+
+FACTS:
+- type: Coronavirus respiratory illness
+- who is affected: Humans; primary reservoir camels in the Arabian Peninsula
+- how it enters the body: Contact with infected camels or respiratory droplets in close contact
+- incubation: Median about 5 days (range 2 to 14)
+- illness length: Variable; death often within 1 to 2 weeks of severe illness
+- case fatality: Approximately 35 percent overall among confirmed cases
+- vaccine or antidote: No licensed vaccine; supportive care only
+- classification: Priority pathogen (WHO)
+
+OVERVIEW: MERS is a viral respiratory illness first identified in 2012. Most human cases are linked to dromedary camels. Sustained person-to-person transmission is limited and occurs mainly in healthcare settings. Case fatality is high among confirmed cases.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus causes severe pneumonia and can lead to respiratory failure and multi-organ involvement. Severity ranges from mild to fatal.
+
+SYMPTOMS:
+- Fever
+- Cough
+- Shortness of breath
+- Pneumonia
+- Gastrointestinal symptoms in some cases
+- Severe respiratory distress in advanced illness
+
+HOW_IT_SPREADS:
+- Contact with infected dromedary camels or their products
+- Close contact with respiratory secretions of an infected person
+- Mainly in healthcare facilities during outbreaks
+- Limited sustained community transmission
+- Not highly contagious in general community settings
+
+TREATMENT:
+- Supportive care including oxygen and ventilation
+- Isolation of patients
+- No specific antiviral proven effective
+- Infection prevention in healthcare settings
+
+PROTECTIVE_ACTIONS:
+- Avoid close contact with camels in endemic areas
+- Use respiratory and contact precautions when caring for patients
+- Isolate confirmed cases
+- Hand hygiene
+
+PERSON_STEPS:
+Note: Days are typical start and end days since exposure. Each step start is not earlier than the previous step start.
+1. Exposure | 0 | 0 | Contact with camel or infected person | 14 | 28
+2. Incubation | 2 | 14 | Asymptomatic period | 14 | 28
+3. Early illness | 5 | 12 | Fever and cough | 10 | 20
+4. Progressive | 10 | 18 | Pneumonia and possible respiratory failure | 7 | 14
+5. Outcome | 14 | 28 | Death in about 35 percent of confirmed cases or recovery | NONE | NONE
+
+SPREAD_STEPS:
+1. Sporadic cases | 0 | Individual camel-to-human or travel-related introductions
+2. Healthcare clusters | 14 | Amplification in hospitals with inadequate infection control
+3. Peak cluster | 30 | Largest secondary chains during nosocomial outbreaks
+4. Control | 45 | Enhanced infection prevention stops further transmission
+5. Resolution | 90 | Return to baseline sporadic incidence
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 0.45
+R0_TYPICAL: 0.9
+R0_HIGH: 1.3
+R0_SETTING: Typical community or controlled healthcare settings in the Middle East; higher values observed only in early uncontrolled hospital outbreaks (e.g., South Korea 2015)
+SERIAL_INTERVAL_DAYS: 7.6
+CONTAGIOUS_FROM: symptom_onset
+INFECTIOUS_PERIOD_DAYS: 10
+CFR_WITH_CARE: 0.20
+CFR_WITH_CARE_SETTING: Secondary cases detected through contact tracing with hospital care
+CFR_WITHOUT_CARE: 0.35
+CFR_WITHOUT_CARE_SETTING: Overall confirmed cases reported to WHO (higher detection bias toward severe cases)
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 7
+INTERVENTION_R_REDUCTION_PERCENT: 60
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 30
+LARGEST_OUTBREAK_NAME: South Korea 2015
+LARGEST_OUTBREAK_CASES: 186
+LARGEST_OUTBREAK_DEATHS: 36
+LARGEST_OUTBREAK_DURATION_DAYS: 60
+SPREAD_MODEL_SOURCES: https://www.nejm.org/doi/full/10.1056/NEJMoa1306742 | https://link.springer.com/article/10.1186/s12889-018-5484-8 | https://www.who.int/health-topics/middle-east-respiratory-syndrome-coronavirus-mers
+
+HISTORY:
+First identified 2012 | 2012 | Saudi Arabia | 24.7 | 46.7 | Initial recognition of MERS-CoV | https://www.who.int/health-topics/middle-east-respiratory-syndrome-coronavirus-mers
+South Korea 2015 | 2015 | South Korea | 37.5 | 127.0 | Largest outbreak outside the Middle East; 186 cases and 36 deaths | https://www.nejm.org/doi/full/10.1056/NEJMsr1408795
+Jeddah 2014 | 2014 | Jeddah, Saudi Arabia | 21.5 | 39.2 | Large hospital-associated outbreak | https://www.who.int/health-topics/middle-east-respiratory-syndrome-coronavirus-mers
+
+PINS_ORIGIN:
+First identified 2012 | 2012 | Saudi Arabia | 24.7 | 46.7 | Dromedary camels are the primary animal reservoir | https://www.who.int/health-topics/middle-east-respiratory-syndrome-coronavirus-mers
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION: NOT_APPLICABLE
+
+SOURCES:
+Hospital Outbreak of Middle East Respiratory Syndrome Coronavirus | NEJM | https://www.nejm.org/doi/full/10.1056/NEJMoa1306742 | 2026-11-29
+Middle East Respiratory Syndrome | NEJM | https://www.nejm.org/doi/full/10.1056/NEJMsr1408795 | 2026-11-29
+MERS transmission and risk factors systematic review | BMC Public Health | https://link.springer.com/article/10.1186/s12889-018-5484-8 | 2026-11-29
+Middle East respiratory syndrome coronavirus quantification of epidemic | The Lancet Infectious Diseases | https://www.sciencedirect.com/science/article/pii/S1473309913703049 | 2026-11-29
+Middle East respiratory syndrome | WHO | https://www.who.int/health-topics/middle-east-respiratory-syndrome-coronavirus-mers | 2026-11-29
+MERS-CoV risk factors and transmission | The Lancet Infectious Diseases | https://www.thelancet.com/journals/laninf/article/PIIS1473-3099%2818%2930127-0/fulltext | 2026-11-29
+Comparative analysis of MERS-CoV and SARS-CoV-2 | Europe PMC | https://europepmc.org/articles/PMC9343745 | 2026-11-29
+
+===== SECTION 3 =====
+
+ID: covid-19
+NAME: COVID-19
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: SARS-CoV-2
+CLASS_LINE: Viral respiratory disease, highly contagious person to person
+
+FACTS:
+- type: Coronavirus respiratory illness
+- who is affected: Humans worldwide
+- how it enters the body: Inhalation of respiratory aerosols and droplets
+- incubation: Median about 5 to 7 days (range 2 to 14)
+- illness length: Mild cases resolve in 1 to 2 weeks; severe cases longer
+- case fatality: Approximately 0.5 to 2 percent overall (higher in older adults)
+- vaccine or antidote: Yes (multiple vaccines available); supportive care and antivirals
+- classification: Pandemic pathogen; ongoing surveillance
+
+OVERVIEW: COVID-19 is a highly contagious respiratory illness caused by SARS-CoV-2. It spreads efficiently through the air, including before symptom onset. Severity ranges from asymptomatic to fatal pneumonia. Vaccines and supportive care reduce severe outcomes.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus infects respiratory epithelial cells and can cause systemic inflammation. Severe cases progress to pneumonia, acute respiratory distress, and multi-organ effects.
+
+SYMPTOMS:
+- Fever
+- Cough
+- Fatigue
+- Loss of taste or smell
+- Shortness of breath
+- Headache and muscle aches
+- Severe pneumonia in some cases
+
+HOW_IT_SPREADS:
+- Respiratory aerosols and droplets
+- Close contact with an infected person
+- Contaminated surfaces (less common)
+- Contagious before and after symptom onset
+- Highly efficient person-to-person transmission
+
+TREATMENT:
+- Supportive care
+- Antivirals in high-risk patients
+- Oxygen and ventilation for severe cases
+- Vaccination for prevention
+
+PROTECTIVE_ACTIONS:
+- Vaccination
+- Masks and ventilation in crowded indoor settings
+- Isolation of symptomatic persons
+- Hand hygiene
+
+PERSON_STEPS:
+Note: Days are typical start and end days since exposure. Each step start is not earlier than the previous step start.
+1. Exposure | 0 | 0 | Inhalation of respiratory aerosols or droplets | 10 | 21
+2. Incubation | 2 | 14 | Asymptomatic or presymptomatic period | 10 | 21
+3. Early illness | 5 | 10 | Fever, cough, and fatigue | 7 | 14
+4. Progressive | 8 | 14 | Pneumonia in severe cases | 5 | 10
+5. Outcome | 10 | 21 | Recovery in most cases or death in high-risk groups | NONE | NONE
+
+SPREAD_STEPS:
+1. Initial recognition | 0 | First cases identified in Wuhan, China late 2019
+2. Early exponential growth | 14 | Rapid increase in Hubei Province
+3. Global spread | 30 | Cases reported on multiple continents
+4. Peak waves | 90 | Multiple pandemic waves with varying interventions
+5. Ongoing | 365 | Transition to endemic circulation with vaccines and immunity
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 2.2
+R0_TYPICAL: 3.0
+R0_HIGH: 5.7
+R0_SETTING: Early uncontrolled phase in Wuhan before interventions (range of published estimates)
+SERIAL_INTERVAL_DAYS: 4.5
+CONTAGIOUS_FROM: before_symptoms
+INFECTIOUS_PERIOD_DAYS: 10
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: Overall confirmed cases with modern hospital care and vaccination era
+CFR_WITHOUT_CARE: 0.02
+CFR_WITHOUT_CARE_SETTING: Same overall confirmed-case group in early pandemic settings with limited care and no vaccination
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 50
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: Global COVID-19 pandemic 2020
+LARGEST_OUTBREAK_CASES: 700000000
+LARGEST_OUTBREAK_DEATHS: 7000000
+LARGEST_OUTBREAK_DURATION_DAYS: 1000
+SPREAD_MODEL_SOURCES: https://wwwnc.cdc.gov/eid/article/26/7/20-0282_article | https://pmc.ncbi.nlm.nih.gov/articles/PMC9832936/ | https://www.who.int/health-topics/coronavirus
+
+HISTORY:
+Wuhan 2019-2020 | 2019-2020 | Wuhan, China | 30.6 | 114.3 | Initial identification of SARS-CoV-2 | https://www.who.int/health-topics/coronavirus
+Global pandemic 2020 | 2020 | Worldwide | 0.0 | 0.0 | Rapid global spread leading to pandemic declaration | https://www.who.int/health-topics/coronavirus
+
+PINS_ORIGIN:
+Identified late 2019 | 2019 | Wuhan, China | 30.6 | 114.3 | Likely zoonotic origin | https://www.who.int/health-topics/coronavirus
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION: NOT_APPLICABLE
+
+SOURCES:
+High Contagiousness and Rapid Spread of SARS-CoV-2 | Emerging Infectious Diseases | https://wwwnc.cdc.gov/eid/article/26/7/20-0282_article | 2026-11-29
+Epidemiologic Parameters for COVID-19 systematic review | PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC9832936/ | 2026-11-29
+Serial Interval of COVID-19 | PMC | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7258488/ | 2026-11-29
+Coronavirus disease (COVID-19) | WHO | https://www.who.int/health-topics/coronavirus | 2026-11-29
+Estimation of time-varying reproduction number of COVID-19 | ScienceDirect | https://www.sciencedirect.com/science/article/pii/S1438463920302133 | 2026-11-29
+Epidemiological parameters of COVID-19 | Europe PMC | https://europepmc.org/articles/PMC7545819 | 2026-11-29
+Epidemiological Parameters of COVID-19 Case Series | PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC7553786/ | 2026-11-29
+
+===== SECTION 4 =====
+
+ID: influenza-1918
+NAME: 1918 influenza pandemic (H1N1)
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Influenza A H1N1 (1918 strain)
+CLASS_LINE: Viral respiratory pandemic disease, highly contagious person to person
+
+FACTS:
+- type: Influenza A virus
+- who is affected: Humans worldwide in 1918-1919
+- how it enters the body: Inhalation of respiratory droplets
+- incubation: 1 to 4 days
+- illness length: Most recover in 1 to 2 weeks; pneumonia complications longer
+- case fatality: Approximately 2 to 2.5 percent overall (much higher than seasonal influenza)
+- vaccine or antidote: No vaccine available at the time; supportive care
+- classification: Historical pandemic strain
+
+OVERVIEW: The 1918 influenza pandemic was caused by an H1N1 influenza A virus. It spread rapidly worldwide and caused unusually high mortality, especially among young adults. Secondary bacterial pneumonia contributed to many deaths.
+
+WHAT_IT_DOES_IN_THE_BODY: The virus infects the respiratory epithelium and can damage the lungs. Secondary bacterial infections frequently caused fatal pneumonia.
+
+SYMPTOMS:
+- Sudden fever
+- Cough
+- Body aches
+- Headache
+- Sore throat
+- Pneumonia in severe cases
+- Rapid progression to respiratory failure in some
+
+HOW_IT_SPREADS:
+- Respiratory droplets
+- Close contact with infected persons
+- Highly efficient person-to-person transmission
+- Contagious from shortly before to several days after symptom onset
+
+TREATMENT:
+- Supportive care (historical)
+- Antibiotics for secondary bacterial pneumonia (modern context)
+- Isolation of cases
+- No specific antiviral available in 1918
+
+PROTECTIVE_ACTIONS:
+- Isolation of symptomatic persons
+- Avoidance of crowded indoor gatherings
+- Hand hygiene and respiratory etiquette
+- Vaccination with contemporary seasonal or pandemic vaccines (modern)
+
+PERSON_STEPS:
+Note: Days are typical start and end days since exposure. Each step start is not earlier than the previous step start.
+1. Exposure | 0 | 0 | Inhalation of respiratory droplets | 7 | 14
+2. Incubation | 1 | 4 | Asymptomatic period | 7 | 14
+3. Early illness | 2 | 6 | Sudden fever, cough, and body aches | 5 | 10
+4. Progressive | 5 | 10 | Pneumonia in complicated cases | 3 | 7
+5. Outcome | 7 | 14 | Recovery in most cases or death from pneumonia | NONE | NONE
+
+SPREAD_STEPS:
+1. First wave | 0 | Spring 1918 milder wave in some locations
+2. Second wave onset | 60 | Fall 1918 major wave begins
+3. Peak mortality | 90 | Highest death rates in many cities
+4. Decline | 120 | Case numbers fall after peak
+5. Resolution | 180 | Pandemic waves largely over by spring 1919
+
+NON_SPREADING_HAZARD_SCALE: NOT_APPLICABLE
+
+SPREAD_MODEL:
+R0_LOW: 1.7
+R0_TYPICAL: 2.0
+R0_HIGH: 2.3
+R0_SETTING: Community settings in US cities during 1918 fall wave (median of fitted estimates)
+SERIAL_INTERVAL_DAYS: 3
+CONTAGIOUS_FROM: before_symptoms
+INFECTIOUS_PERIOD_DAYS: 4
+CFR_WITH_CARE: 0.02
+CFR_WITH_CARE_SETTING: Overall symptomatic cases with available nursing and supportive care in 1918
+CFR_WITHOUT_CARE: 0.025
+CFR_WITHOUT_CARE_SETTING: Same symptomatic group in settings with higher secondary bacterial complications and limited care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 30
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: 1918-1919 influenza pandemic
+LARGEST_OUTBREAK_CASES: 500000000
+LARGEST_OUTBREAK_DEATHS: 50000000
+LARGEST_OUTBREAK_DURATION_DAYS: 365
+SPREAD_MODEL_SOURCES: https://www.nature.com/articles/nature03063 | https://archive.is/2020.01.25-060914/https://bmcinfectdis.biomedcentral.com/articles/10.1186/1471-2334-14-480 | https://pmc.ncbi.nlm.nih.gov/articles/PMC3291398/
+
+HISTORY:
+Global 1918-1919 | 1918-1919 | Worldwide | 0.0 | 0.0 | Pandemic affecting approximately one-third of the world population | https://pmc.ncbi.nlm.nih.gov/articles/PMC3291398/
+United States 1918 | 1918 | United States | 39.8 | -98.6 | Major waves with high mortality among young adults | https://www.nature.com/articles/nature03063
+
+PINS_ORIGIN:
+Emerged 1918 | 1918 | Unknown (likely avian or swine origin) | 0.0 | 0.0 | Influenza A H1N1 virus of likely zoonotic origin | https://pmc.ncbi.nlm.nih.gov/articles/PMC3291398/
+
+PINS_DEVELOPED: NOT_APPLICABLE
+
+PINS_POSSESSION: NOT_APPLICABLE
+
+SOURCES:
+Transmissibility of 1918 pandemic influenza | Nature | https://www.nature.com/articles/nature03063 | 2026-11-29
+Estimates of the reproduction number for seasonal pandemic and zoonotic influenza | BMC Infectious Diseases | https://archive.is/2020.01.25-060914/https://bmcinfectdis.biomedcentral.com/articles/10.1186/1471-2334-14-480 | 2026-11-29
+1918 Influenza the Mother of All Pandemics | Emerging Infectious Diseases / PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC3291398/ | 2026-11-29
+The 1918 Influenza Pandemic and Its Legacy | PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC7528857/ | 2026-11-29
+Historical and clinical aspects of the 1918 H1N1 pandemic | ScienceDirect | https://www.sciencedirect.com/science/article/pii/S0042682218303313 | 2026-11-29
+The 1918 influenza pandemic 100 years of questions | Science Translational Medicine | https://www.science.org/doi/10.1126/scitranslmed.aau5485 | 2026-11-29
+Key transmission parameters of an institutional outbreak during the 1918 influenza pandemic | CDC Stacks | https://stacks.cdc.gov/view/cdc/31257 | 2026-11-29
+
+===== END OF BATCH 2 =====
+Items completed in this file: 4
+Next item in original order: Measles

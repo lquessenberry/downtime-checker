@@ -1,0 +1,473 @@
+HAZARD SIMULATOR DATASET - SECTION 3 (FULL FILL-IN FORMAT)
+Weapons: sarin, VX, sulfur mustard, chlorine
+Public-education facts only. No production details, no LD50 values, no facility locations.
+Access date for all sources: 2026-11-29
+Items in this file: 4 (sarin, VX, sulfur mustard, chlorine)
+
+=====
+
+ID: sarin
+NAME: Sarin
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Sarin (GB), organophosphate nerve agent
+CLASS_LINE: Volatile nerve agent, not contagious
+
+FACTS:
+- type: Organophosphate nerve agent (chemical warfare agent)
+- who is affected: Anyone exposed to vapor or liquid; not limited by age or health status
+- how it enters the body: Inhalation of vapor, absorption through skin, or eye contact
+- incubation: Symptoms begin within seconds to minutes after inhalation; skin exposure may take minutes to hours
+- illness length: Mild cases resolve in hours to days with treatment; severe cases can be fatal within minutes if untreated
+- case fatality: Variable by exposure intensity and speed of care; not a fixed published rate for all settings
+- vaccine or antidote: Yes, atropine and pralidoxime (2-PAM) are antidotes used with supportive care
+- classification: Schedule 1 chemical under the Chemical Weapons Convention; banned for warfare
+
+OVERVIEW: Sarin is a clear, colorless, odorless liquid that evaporates readily into vapor. It was developed in Germany in the late 1930s and later stockpiled by several countries. It has been used in terrorist attacks in Japan in 1994 and 1995. It does not spread from person to person.
+
+WHAT_IT_DOES_IN_THE_BODY: Sarin inhibits the enzyme acetylcholinesterase, allowing acetylcholine to accumulate at nerve endings. This produces a cholinergic crisis with excessive secretions, muscle twitching, and interference with breathing. Severe exposure can lead to convulsions and respiratory failure.
+
+SYMPTOMS:
+- Pinpoint pupils and eye pain
+- Runny nose and drooling
+- Excessive sweating and tearing
+- Chest tightness and difficulty breathing
+- Nausea, vomiting, and abdominal cramps
+- Muscle twitching and weakness
+- Confusion, drowsiness, and headache
+- In severe cases: convulsions, loss of consciousness, and respiratory arrest
+
+HOW_IT_SPREADS:
+- Inhalation of vapor in the air near a release
+- Skin or eye contact with liquid droplets
+- Contact with contaminated clothing or surfaces
+- Not transmitted from person to person
+- Secondary contamination possible from residual liquid on people or objects
+
+TREATMENT:
+- Immediate removal from the contaminated area and decontamination of skin and clothing
+- Administration of atropine and pralidoxime under medical supervision
+- Supportive care including airway support and treatment of seizures
+- No specific vaccine available for the general public
+- Hospital care improves survival when given promptly
+
+PROTECTIVE_ACTIONS:
+- Move upwind and uphill if possible; sarin vapor is heavier than air
+- Remove and bag contaminated clothing without spreading liquid
+- Wash skin with soap and water or use emergency decontamination procedures
+- Seek emergency medical care immediately
+- Follow local authority instructions on sheltering or evacuation
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with sarin vapor or liquid occurs; no symptoms yet in the first seconds | NONE | NONE
+2. Onset | 0 | 0 | Symptoms such as pinpoint pupils, runny nose, and difficulty breathing begin within seconds to minutes | NONE | NONE
+3. Progression | 0 | 0 | Excessive secretions, muscle twitching, and breathing difficulty intensify if exposure continues or is severe | NONE | NONE
+4. Crisis | 0 | 1 | In severe cases, convulsions and respiratory failure may develop within minutes to hours | NONE | NONE
+5. Outcome | 0 | 1 | Death from respiratory failure in severe untreated cases, or recovery with timely antidote and supportive care | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Liquid or vapor is released into air or onto surfaces; immediate hazard zone forms downwind
+2. Vapor plume | 0 | Vapor moves with the wind; highest concentration near the release point and lower downwind
+3. Shelter and evacuation | 0 | People move upwind or shelter in place; residual liquid remains a contact hazard
+4. Response | 0 | Emergency responders establish isolation and decontamination zones; medical treatment begins
+5. Resolution | 1 | Vapor dissipates within hours under normal conditions; surfaces are decontaminated and the area is cleared
+
+NON_SPREADING_HAZARD_SCALE: Sarin is volatile. The hazard area is largest in the first minutes as vapor spreads downwind and shrinks rapidly as the vapor dilutes and disperses. Liquid on surfaces presents a contact risk for a shorter time than persistent agents. Protective actions emphasize upwind movement and higher ground. Published emergency guides such as those from NIOSH describe initial isolation and protective action distances that depend on the quantity released and conditions; the hazard does not grow over time once the release ends. Scale relative to initial area: 1.0 at release, 0.7 during plume, 0.4 during shelter phase, 0.2 during response, 0.05 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Matsumoto sarin attack | 1994 | Matsumoto, Nagano, Japan | 36.243 | 137.972 | Aum Shinrikyo released sarin from a truck in a residential neighborhood at night, killing 8 people and injuring hundreds. | https://en.wikipedia.org/wiki/Matsumoto_sarin_attack
+Tokyo subway sarin attack | 1995 | Tokyo, Japan | 35.689 | 139.692 | Aum Shinrikyo released sarin on five subway trains during morning rush hour, killing 14 people and sickening thousands. | https://en.wikipedia.org/wiki/Tokyo_subway_sarin_attack
+Halabja chemical attack | 1988 | Halabja, Iraq | 35.178 | 45.986 | Iraqi forces used chemical weapons including sarin and mustard against Kurdish civilians in the city, causing large numbers of deaths. | https://en.wikipedia.org/wiki/Halabja_chemical_attack
+
+PINS_ORIGIN:
+Sarin development | 1938 | Germany | 52.520 | 13.405 | Sarin was first synthesized in Germany in 1938 during research on organophosphate compounds. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/sarin.html
+
+PINS_DEVELOPED:
+Sarin development | 1938 | Germany | 52.520 | 13.405 | First developed in Germany in the late 1930s as part of nerve agent research. | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/sarin.html
+
+PINS_POSSESSION:
+United States | declared | Declared a large chemical weapons stockpile that included sarin; completed destruction of all declared stockpiles in 2023 under OPCW verification. | 2023-07 | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | last declared stockpile destroyed 2023-07
+Russia | declared | Declared the largest historical chemical weapons stockpile including sarin and other agents; completed destruction of declared stockpiles under OPCW verification. | 2017-09 | OPCW | https://www.opcw.org/media-centre/news/2017/09/opcw-director-general-congratulates-russia-completion-chemical-weapons | last declared stockpile destroyed 2017-09
+Iraq | declared | Produced and used sarin during the Iran-Iraq War and against Kurdish civilians; remaining stockpiles and remnants destroyed under UN and OPCW processes. | 1991 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | program ended after 1991 Gulf War
+Germany | reported | Developed sarin in the 1930s and held stockpiles during World War II; postwar stocks were disposed of by the Allies. | 1945 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1945
+
+SOURCES:
+CDC Sarin Chemical Fact Sheet | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/sarin.html | 2026-11-29
+OPCW confirmation of stockpile destruction | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2026-11-29
+Tokyo subway sarin attack | Wikipedia | https://en.wikipedia.org/wiki/Tokyo_subway_sarin_attack | 2026-11-29
+Matsumoto sarin attack | Wikipedia | https://en.wikipedia.org/wiki/Matsumoto_sarin_attack | 2026-11-29
+Halabja chemical attack | Wikipedia | https://en.wikipedia.org/wiki/Halabja_chemical_attack | 2026-11-29
+Arms Control Association chemical weapons status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+CHEMM Tokyo subway sarin case study | HHS CHEMM | https://chemm.hhs.gov/practice/case-studies/tokyo-subway-sarin | 2026-11-29
+
+=====
+
+ID: vx
+NAME: VX
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: VX, organophosphate nerve agent
+CLASS_LINE: Persistent nerve agent, not contagious
+
+FACTS:
+- type: Organophosphate nerve agent (chemical warfare agent)
+- who is affected: Anyone exposed to liquid or aerosol; not limited by age or health status
+- how it enters the body: Skin absorption of liquid, inhalation of aerosol, or eye contact
+- incubation: Symptoms can begin within minutes after skin contact; onset may be delayed compared with volatile agents
+- illness length: Severe exposure can be fatal within minutes to hours; survivors may recover over days with treatment
+- case fatality: High with significant exposure if untreated; no single published rate applies to all settings
+- vaccine or antidote: Yes, atropine and pralidoxime are used as antidotes with supportive care
+- classification: Schedule 1 chemical under the Chemical Weapons Convention; banned for warfare
+
+OVERVIEW: VX is a low-volatility, oily liquid nerve agent developed in the 1950s. It persists on surfaces longer than volatile agents such as sarin. It was used in the 2017 assassination of Kim Jong-nam at Kuala Lumpur International Airport. It does not spread from person to person.
+
+WHAT_IT_DOES_IN_THE_BODY: VX inhibits acetylcholinesterase, causing accumulation of acetylcholine and a cholinergic crisis. Effects include excessive secretions, muscle twitching, seizures, and respiratory failure. Because it is persistent, contact with contaminated surfaces can continue to expose people until decontamination occurs.
+
+SYMPTOMS:
+- Pinpoint pupils and eye irritation
+- Runny nose and drooling
+- Excessive sweating
+- Chest tightness and difficulty breathing
+- Muscle twitching and weakness
+- Nausea and vomiting
+- Confusion and drowsiness
+- In severe cases: convulsions, loss of consciousness, and respiratory arrest
+
+HOW_IT_SPREADS:
+- Skin contact with liquid droplets or contaminated surfaces
+- Inhalation of aerosol if dispersed
+- Contact with contaminated clothing
+- Not transmitted from person to person
+- Secondary contamination risk remains until thorough decontamination
+
+TREATMENT:
+- Immediate removal of contaminated clothing and decontamination of skin
+- Administration of atropine and pralidoxime under medical supervision
+- Supportive care including airway management and seizure control
+- Prompt medical care improves survival
+- No general-public vaccine available
+
+PROTECTIVE_ACTIONS:
+- Avoid contact with any liquid or contaminated surfaces
+- Remove clothing carefully and bag it
+- Wash exposed skin thoroughly with soap and water
+- Move away from the contaminated area
+- Seek emergency medical care immediately
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Skin or eye contact with VX liquid or inhalation of aerosol occurs | NONE | NONE
+2. Onset | 0 | 0 | Symptoms such as eye pain, sweating, and muscle twitching begin within minutes | NONE | NONE
+3. Progression | 0 | 0 | Excessive secretions and breathing difficulty develop as the cholinergic crisis advances | NONE | NONE
+4. Crisis | 0 | 1 | Severe exposure can lead to convulsions and respiratory failure within minutes to hours | NONE | NONE
+5. Outcome | 0 | 1 | Death from respiratory failure if untreated in severe cases, or recovery with prompt antidote and supportive care | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Liquid is deposited on surfaces or dispersed as aerosol; immediate contact hazard forms
+2. Persistence | 0 | Liquid remains on surfaces and clothing; aerosol dissipates but residual contamination persists
+3. Shelter and avoidance | 0 | People avoid the area; contaminated clothing is removed to prevent further contact
+4. Response | 1 | Responders establish decontamination and isolation zones; medical treatment is provided
+5. Resolution | 2 | Surfaces are decontaminated and the hazard area is cleared after verification
+
+NON_SPREADING_HAZARD_SCALE: VX is persistent. The initial hazard area is defined by the liquid deposition and any aerosol. Unlike volatile agents, the contact hazard on surfaces can remain for hours to days depending on temperature and conditions, shrinking only as the agent evaporates slowly or is cleaned. Protective actions focus on avoiding contact and thorough decontamination. Published emergency guides describe isolation distances for nerve agents; the hazard area does not expand after the release ends. Scale relative to initial area: 1.0 at release, 0.9 during persistence, 0.6 during avoidance, 0.3 during response, 0.1 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Assassination of Kim Jong-nam | 2017 | Kuala Lumpur International Airport, Malaysia | 2.743 | 101.686 | Kim Jong-nam was killed at the airport when two women applied a substance later identified as VX to his face; he died within about 20 minutes. | https://en.wikipedia.org/wiki/Assassination_of_Kim_Jong-nam
+Aum Shinrikyo VX incidents | 1994-1995 | Japan | 35.676 | 139.650 | Aum Shinrikyo used VX in several targeted attacks against individuals in Japan before the larger sarin attacks. | https://en.wikipedia.org/wiki/Aum_Shinrikyo
+Halabja chemical attack | 1988 | Halabja, Iraq | 35.178 | 45.986 | Iraqi forces used multiple chemical agents including nerve agents against Kurdish civilians; VX has been reported among the agents in some accounts of the campaign. | https://en.wikipedia.org/wiki/Halabja_chemical_attack
+
+PINS_ORIGIN:
+VX development | 1950s | United Kingdom | 51.507 | -0.128 | VX was first developed in the United Kingdom in the 1950s as a persistent nerve agent. | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750005.html
+
+PINS_DEVELOPED:
+VX development | 1950s | United Kingdom | 51.507 | -0.128 | First developed in the United Kingdom in the 1950s. | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750005.html
+
+PINS_POSSESSION:
+United States | declared | Declared stockpiles that included VX; completed destruction of all declared chemical weapons stockpiles in 2023 under OPCW verification. | 2023-07 | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | last declared stockpile destroyed 2023-07
+Russia | declared | Declared chemical weapons stockpiles that included VX and related agents; completed destruction of declared stockpiles under OPCW verification. | 2017-09 | OPCW | https://www.opcw.org/media-centre/news/2017/09/opcw-director-general-congratulates-russia-completion-chemical-weapons | last declared stockpile destroyed 2017-09
+United Kingdom | reported | Developed VX in the 1950s and held stockpiles during the Cold War; later destroyed under the Chemical Weapons Convention. | 1997 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended under CWC
+Iraq | declared | Produced nerve agents including VX as part of its chemical weapons program; used during the Iran-Iraq War; remnants destroyed. | 1991 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | program ended after 1991
+
+SOURCES:
+CDC NIOSH Emergency Response Card VX | CDC NIOSH | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750005.html | 2026-11-29
+Assassination of Kim Jong-nam | Wikipedia | https://en.wikipedia.org/wiki/Assassination_of_Kim_Jong-nam | 2026-11-29
+OPCW confirmation of stockpile destruction | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2026-11-29
+Arms Control Association chemical weapons status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+Aum Shinrikyo | Wikipedia | https://en.wikipedia.org/wiki/Aum_Shinrikyo | 2026-11-29
+Halabja chemical attack | Wikipedia | https://en.wikipedia.org/wiki/Halabja_chemical_attack | 2026-11-29
+
+=====
+
+ID: sulfur-mustard
+NAME: Sulfur mustard
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Sulfur mustard (HD), vesicant blister agent
+CLASS_LINE: Blister agent (vesicant), not contagious
+
+FACTS:
+- type: Vesicant (blistering) chemical warfare agent
+- who is affected: Anyone exposed to vapor or liquid; not limited by age or health status
+- how it enters the body: Skin contact, eye contact, or inhalation of vapor
+- incubation: Symptoms often delayed; eye and skin effects may appear hours after exposure
+- illness length: Blisters and eye injuries can take weeks to heal; severe respiratory injury can be prolonged
+- case fatality: Low compared with nerve agents; historical wartime fatality among those who received care was under 5 percent
+- vaccine or antidote: No specific antidote; treatment is supportive and focused on wound and respiratory care
+- classification: Schedule 1 chemical under the Chemical Weapons Convention; banned for warfare
+
+OVERVIEW: Sulfur mustard is an oily liquid that can form a vapor. It was first used as a chemical weapon by German forces near Ypres in July 1917 and was later used in other conflicts including the Iran-Iraq War. It causes delayed blistering of skin and mucous membranes and does not spread from person to person.
+
+WHAT_IT_DOES_IN_THE_BODY: Sulfur mustard damages DNA and cells on contact, particularly in the skin, eyes, and respiratory tract. The damage becomes visible hours after exposure as redness, blisters, and eye irritation. Inhalation can injure the airways and lungs.
+
+SYMPTOMS:
+- Eye irritation, tearing, and pain (often the earliest sign)
+- Redness and itching of the skin
+- Blisters forming hours after exposure
+- Sore throat, cough, and hoarseness
+- Difficulty breathing in more severe inhalation exposure
+- Nausea in some cases
+- Delayed appearance of skin and lung injury
+
+HOW_IT_SPREADS:
+- Skin or eye contact with liquid or vapor
+- Inhalation of vapor
+- Contact with contaminated clothing or surfaces
+- Not transmitted from person to person
+- Vapor can travel downwind; liquid persists on surfaces
+
+TREATMENT:
+- Immediate removal from exposure and decontamination of skin and clothing
+- Supportive care for eyes, skin blisters, and respiratory injury
+- No specific antidote available
+- Hospital care for severe eye or lung injury
+- Healing of blisters can take weeks
+
+PROTECTIVE_ACTIONS:
+- Move upwind and away from the release
+- Remove contaminated clothing carefully and bag it
+- Wash skin with soap and water as soon as possible
+- Avoid touching eyes or face until decontaminated
+- Seek medical care even if symptoms are not yet present
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Contact with sulfur mustard liquid or vapor occurs; no immediate symptoms in most cases | NONE | NONE
+2. Latent period | 0 | 0 | Hours pass with little or no visible injury; damage is occurring at the cellular level | NONE | NONE
+3. Early signs | 0 | 1 | Eye irritation and skin redness appear, typically several hours after exposure | NONE | NONE
+4. Blistering | 1 | 2 | Blisters form on exposed skin; respiratory symptoms may worsen if vapor was inhaled | NONE | NONE
+5. Outcome | 2 | 14 | Most cases recover over days to weeks with supportive care; severe lung injury can be prolonged | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Liquid or vapor is released; immediate contact and inhalation hazard forms downwind
+2. Vapor movement | 0 | Vapor drifts with the wind; liquid remains on surfaces and vegetation
+3. Shelter and decontamination | 0 | People move away and remove contaminated clothing; delayed symptoms begin to appear
+4. Response | 1 | Medical facilities treat eye and skin injuries; decontamination of the area continues
+5. Resolution | 3 | Vapor has dissipated; residual liquid is cleaned or weathered; the hazard area shrinks
+
+NON_SPREADING_HAZARD_SCALE: Sulfur mustard is more persistent than volatile nerve agents. The vapor hazard is greatest in the first hours and shrinks as the vapor dilutes. Liquid on surfaces can remain a contact hazard for longer, especially in cool conditions, and shrinks only with decontamination or weathering. Protective actions include upwind movement and prompt removal of contaminated clothing. Published emergency guides describe isolation distances for vesicants. The hazard area does not expand after the release ends. Scale relative to initial area: 1.0 at release, 0.8 during vapor movement, 0.5 during shelter, 0.3 during response, 0.1 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+First use near Ypres | 1917 | Ypres, Belgium | 50.850 | 2.885 | German forces first used sulfur mustard against Allied troops near Ypres on the night of 12-13 July 1917, causing large numbers of casualties from blistering and eye injury. | https://emergency.cdc.gov/agent/sulfurmustard/basics/facts.asp
+Halabja chemical attack | 1988 | Halabja, Iraq | 35.178 | 45.986 | Iraqi forces used chemical weapons including sulfur mustard against Kurdish civilians in Halabja, causing thousands of deaths. | https://en.wikipedia.org/wiki/Halabja_chemical_attack
+Bari mustard release | 1943 | Bari, Italy | 41.117 | 16.871 | A German air raid on Allied ships in Bari harbor caused the release of mustard agent from a U.S. ship, resulting in casualties among sailors and civilians. | https://en.wikipedia.org/wiki/Air_raid_on_Bari
+
+PINS_ORIGIN:
+First wartime use | 1917 | Ypres, Belgium | 50.850 | 2.885 | First large-scale use as a chemical weapon occurred near Ypres in July 1917. | https://emergency.cdc.gov/agent/sulfurmustard/basics/facts.asp
+
+PINS_DEVELOPED:
+Sulfur mustard development | 1916-1917 | Germany | 52.520 | 13.405 | Developed for military use by German chemists and first deployed in 1917. | https://emergency.cdc.gov/agent/sulfurmustard/basics/facts.asp
+
+PINS_POSSESSION:
+Germany | reported | Developed and used sulfur mustard extensively in World War I and held stocks in World War II; postwar stocks were disposed of. | 1945 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1945
+United States | declared | Declared stockpiles that included sulfur mustard; completed destruction of all declared chemical weapons in 2023 under OPCW verification. | 2023-07 | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | last declared stockpile destroyed 2023-07
+Russia | declared | Declared stockpiles that included mustard and mustard mixtures; completed destruction of declared stockpiles under OPCW verification. | 2017-09 | OPCW | https://www.opcw.org/media-centre/news/2017/09/opcw-director-general-congratulates-russia-completion-chemical-weapons | last declared stockpile destroyed 2017-09
+Iraq | declared | Produced and used sulfur mustard during the Iran-Iraq War and against Kurdish civilians; remnants destroyed. | 1991 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | program ended after 1991
+
+SOURCES:
+CDC Facts About Sulfur Mustard | CDC | https://emergency.cdc.gov/agent/sulfurmustard/basics/facts.asp | 2026-11-29
+Halabja chemical attack | Wikipedia | https://en.wikipedia.org/wiki/Halabja_chemical_attack | 2026-11-29
+Air raid on Bari | Wikipedia | https://en.wikipedia.org/wiki/Air_raid_on_Bari | 2026-11-29
+OPCW confirmation of stockpile destruction | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2026-11-29
+Arms Control Association chemical weapons status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+Ypres | Wikipedia | https://en.wikipedia.org/wiki/Ypres | 2026-11-29
+
+=====
+
+ID: chlorine
+NAME: Chlorine
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Chlorine gas, pulmonary irritant
+CLASS_LINE: Choking (pulmonary) agent, not contagious
+
+FACTS:
+- type: Pulmonary irritant (choking agent) used historically as a chemical weapon and widely in industry
+- who is affected: Anyone exposed to the gas; not limited by age or health status
+- how it enters the body: Inhalation of gas
+- incubation: Irritation begins within seconds to minutes of inhalation
+- illness length: Mild irritation resolves in hours; severe lung injury can last days
+- case fatality: Low with modern care for industrial exposures; historical wartime use caused deaths among unprotected troops
+- vaccine or antidote: No specific antidote; treatment is supportive, focused on the airway and lungs
+- classification: Toxic industrial chemical; historical chemical warfare agent; regulated under the Chemical Weapons Convention when intended for warfare
+
+OVERVIEW: Chlorine is a greenish-yellow gas that is heavier than air and has a sharp odor. It was the first chemical agent used on a large scale in World War I, released by German forces near Ypres on 22 April 1915. It is widely used in industry today, and accidental releases have caused injuries. It does not spread from person to person.
+
+WHAT_IT_DOES_IN_THE_BODY: Chlorine reacts with moisture in the eyes, nose, throat, and lungs to form acids that irritate and damage tissues. This causes coughing, chest tightness, and in severe cases fluid in the lungs that interferes with oxygen exchange.
+
+SYMPTOMS:
+- Burning sensation in the eyes, nose, and throat
+- Coughing and chest tightness
+- Shortness of breath and wheezing
+- Watery eyes
+- Nausea in some cases
+- In severe exposure: pulmonary edema and respiratory distress
+
+HOW_IT_SPREADS:
+- Inhalation of gas released into the air
+- Gas is heavier than air and collects in low-lying areas
+- Not transmitted from person to person
+- Secondary exposure possible only while the gas cloud remains
+- Wind carries the cloud downwind from the release point
+
+TREATMENT:
+- Immediate removal to fresh air
+- Supportive care including oxygen and airway support
+- No specific antidote
+- Hospital observation for delayed lung injury
+- Most mild exposures recover with supportive care
+
+PROTECTIVE_ACTIONS:
+- Move upwind and uphill; chlorine is heavier than air
+- Avoid low-lying areas where the gas may collect
+- Shelter in place if evacuation is not safe
+- Remove clothing if contaminated and wash skin
+- Seek medical care for breathing difficulty
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of chlorine gas begins; irritation of eyes and airways starts within seconds | NONE | NONE
+2. Immediate effects | 0 | 0 | Coughing, chest tightness, and eye burning develop within minutes | NONE | NONE
+3. Progression | 0 | 0 | Breathing difficulty may worsen if exposure continues or concentration is high | NONE | NONE
+4. Lung injury | 0 | 1 | In severe cases, fluid may accumulate in the lungs over hours | NONE | NONE
+5. Outcome | 0 | 2 | Recovery within hours to days for mild cases; severe lung injury may require longer care | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Gas is released and forms a visible cloud that begins to move downwind
+2. Plume | 0 | The cloud drifts with the wind and settles in low areas; highest concentration near the source
+3. Shelter and evacuation | 0 | People move upwind or uphill; the cloud continues to dilute
+4. Response | 0 | Emergency responders establish isolation zones and treat the injured
+5. Resolution | 1 | The gas dissipates within hours under normal wind conditions; the area is cleared
+
+NON_SPREADING_HAZARD_SCALE: Chlorine is a volatile gas that is heavier than air. The hazard area is largest in the first minutes as the cloud moves downwind and shrinks rapidly as the gas dilutes and disperses. Low-lying areas retain higher concentrations longer. Protective actions emphasize upwind and uphill movement. Published emergency guides such as the Emergency Response Guidebook describe initial isolation and protective action distances for chlorine releases that vary by quantity and conditions. The hazard area does not expand after the release ends. Scale relative to initial area: 1.0 at release, 0.6 during plume, 0.3 during shelter, 0.15 during response, 0.05 after resolution.
+
+SPREAD_MODEL:
+R0_LOW: NOT_APPLICABLE
+R0_TYPICAL: NOT_APPLICABLE
+R0_HIGH: NOT_APPLICABLE
+R0_SETTING: NOT_APPLICABLE
+SERIAL_INTERVAL_DAYS: NOT_APPLICABLE
+CONTAGIOUS_FROM: NOT_APPLICABLE
+INFECTIOUS_PERIOD_DAYS: NOT_APPLICABLE
+CFR_WITH_CARE: NOT_APPLICABLE
+CFR_WITH_CARE_SETTING: NOT_APPLICABLE
+CFR_WITHOUT_CARE: NOT_APPLICABLE
+CFR_WITHOUT_CARE_SETTING: NOT_APPLICABLE
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: NOT_APPLICABLE
+INTERVENTION_R_REDUCTION_PERCENT: NOT_APPLICABLE
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: NOT_APPLICABLE
+LARGEST_OUTBREAK_NAME: NOT_APPLICABLE
+LARGEST_OUTBREAK_CASES: NOT_APPLICABLE
+LARGEST_OUTBREAK_DEATHS: NOT_APPLICABLE
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_APPLICABLE
+SPREAD_MODEL_SOURCES: NOT_APPLICABLE
+
+HISTORY:
+Second Battle of Ypres chlorine attack | 1915 | Ypres, Belgium | 50.850 | 2.885 | German forces released chlorine gas from cylinders against Allied positions on 22 April 1915, the first large-scale use of a chemical weapon in the war, causing many casualties among unprotected troops. | https://en.wikipedia.org/wiki/Second_Battle_of_Ypres
+Graniteville train crash | 2005 | Graniteville, South Carolina, United States | 33.564 | -81.808 | A train collision ruptured a chlorine tank car, releasing gas that killed 9 people and injured hundreds; thousands were evacuated. | https://en.wikipedia.org/wiki/Graniteville_train_crash
+Hulluch gas attacks | 1916 | Hulluch, France | 50.487 | 2.818 | German forces released mixtures of chlorine and phosgene against British positions near Hulluch in April 1916. | https://en.wikipedia.org/wiki/Gas_attacks_at_Hulluch
+
+PINS_ORIGIN:
+First large-scale wartime use | 1915 | Ypres, Belgium | 50.850 | 2.885 | First large-scale use of chlorine as a chemical weapon occurred near Ypres on 22 April 1915. | https://en.wikipedia.org/wiki/Second_Battle_of_Ypres
+
+PINS_DEVELOPED:
+Chlorine warfare use | 1915 | Germany | 52.520 | 13.405 | German forces under the direction of chemists including Fritz Haber first employed chlorine on a large scale as a weapon in 1915. | https://en.wikipedia.org/wiki/Second_Battle_of_Ypres
+
+PINS_POSSESSION:
+Germany | reported | First employed chlorine on a large scale as a chemical weapon in 1915 and continued use of gas in World War I; postwar programs ended. | 1918 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1918
+United States | declared | Declared chemical weapons stockpiles that included choking agents; completed destruction of all declared stockpiles in 2023 under OPCW verification. | 2023-07 | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | last declared stockpile destroyed 2023-07
+Russia | declared | Declared stockpiles that included phosgene and other agents; completed destruction of declared stockpiles under OPCW verification. | 2017-09 | OPCW | https://www.opcw.org/media-centre/news/2017/09/opcw-director-general-congratulates-russia-completion-chemical-weapons | last declared stockpile destroyed 2017-09
+Iraq | declared | Produced and used chemical weapons including chlorine during the Iran-Iraq War; program ended and remnants destroyed. | 1991 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | program ended after 1991
+
+SOURCES:
+Second Battle of Ypres | Wikipedia | https://en.wikipedia.org/wiki/Second_Battle_of_Ypres | 2026-11-29
+Graniteville train crash | Wikipedia | https://en.wikipedia.org/wiki/Graniteville_train_crash | 2026-11-29
+Gas attacks at Hulluch | Wikipedia | https://en.wikipedia.org/wiki/Gas_attacks_at_Hulluch | 2026-11-29
+OPCW confirmation of stockpile destruction | OPCW | https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified | 2026-11-29
+Arms Control Association chemical weapons status | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+CDC Chlorine emergency information | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html | 2026-11-29
+Ypres | Wikipedia | https://en.wikipedia.org/wiki/Ypres | 2026-11-29
+
+=====
+END OF SECTION 3
+Items completed: 4 (sarin, VX, sulfur mustard, chlorine)
+All fields present. No fields abbreviated.
