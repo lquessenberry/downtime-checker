@@ -138,3 +138,12 @@
 .hz-nav { display: inline-flex; align-items: center; gap: 6px; }
 .hz-arrow { min-width: 36px; font-size: 16px; line-height: 1; }
 .hz-step-count { min-width: 34px; text-align: center; color: var(--muted, #98a2b3); font-size: 11px; }
+.hz-seq { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 0 8px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.hz-seg { min-height: 34px; border: 0; background: #101820; color: var(--text); font: inherit; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
+.hz-seg + .hz-seg { border-left: 1px solid var(--line); }
+.hz-seg.on { background: rgba(18, 183, 106, 0.16); color: #fff; box-shadow: inset 0 -2px 0 #12b76a; }
+.hz-seg:disabled { opacity: 0.45; cursor: default; }
+.hz-cohort { display: block; margin: 2px 0 0 18px; color: #c9d6dc; font-size: 11px; }
+.hz-cohort-note { color: #c9d6dc; font-size: 11px; }
+.hz-treat-note { color: #12b76a; font-size: 12px; font-weight: 600; }
+.hz-care[hidden], .hz-counter[hidden], .hz-stages[hidden] { display: none !important; }

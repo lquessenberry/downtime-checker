@@ -21,7 +21,7 @@
   var GROW_MS = 1500; // ring animation between steps
   // Markers skip the depth test only when the camera is near, so far-side ones stay hidden behind the globe.
   var NEAR_NO_DEPTH = 1.2e6;
-  var CATALOG_URL = "/sims/catalog.json?v=20261128p2";
+  var CATALOG_URL = "/sims/catalog.json?v=20261128p3";
   var URLISH = /(https?:\/\/|www\.)\S*/gi;
   var ICONS = {
     disease: '<circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/>',
@@ -30,6 +30,8 @@
 
   var ctx = null;
   var st = {
+    seq: "spread", // "person" (one patient's course, no effect on rings) or "spread" (drives the rings)
+    pstep: 0,
     mode: null,
     catalog: null,
     catalogPromise: null,
@@ -144,6 +146,9 @@
       "  </div>" +
       '  <p class="hz-place" id="hz-place"></p>' +
       '  <div class="hz-stages" id="hz-stages" hidden>' +
+      '    <div class="hz-seq" id="hz-seq" role="tablist" aria-label="Sequence">' +
+      '      <button type="button" role="tab" class="hz-seg" data-hz-seq="person">Person</button>' +
+      '      <button type="button" role="tab" class="hz-seg" data-hz-seq="spread">Spread</button></div>' +
       '    <div class="hz-stage-head"><span id="hz-stages-title"></span>' +
       '      <span class="hz-nav"><button type="button" class="hz-play hz-arrow" id="hz-prev" aria-label="Previous stage">‹</button>' +
       '      <span class="hz-step-count" id="hz-step-count"></span>' +
@@ -188,8 +193,12 @@
     $("hz-card-close").addEventListener("click", hideCard);
     $("hz-about").addEventListener("click", function () { var it = current(); if (it) openAbout(it); });
     $("hz-clear").addEventListener("click", function () { clearOrigin(); renderHud(); });
-    $("hz-prev").addEventListener("click", function () { if (st.origin && st.step > 0) setStep(st.step - 1); });
-    $("hz-next").addEventListener("click", function () { if (st.origin && st.step < timeline(current()).length - 1) setStep(st.step + 1); });
+    $("hz-prev").addEventListener("click", function () { stepBy(-1); });
+    $("hz-next").addEventListener("click", function () { stepBy(1); });
+    $("hz-seq").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-hz-seq]");
+      if (b) setSeq(b.getAttribute("data-hz-seq"));
+    });
     $("hz-hist").addEventListener("change", function (e) { st.showHistory = Boolean(e.target.checked); drawHistory(); });
     $("hz-hist-view").addEventListener("click", function () {
       if (!st.showHistory) { st.showHistory = true; drawHistory(); renderHud(); }
@@ -219,8 +228,9 @@
     });
     $("hz-chips").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-step]");
-      if (!b || b.disabled) return;
-      setStep(Number(b.getAttribute("data-hz-step")));
+      if (b && !b.disabled) { setStep(Number(b.getAttribute("data-hz-step"))); return; }
+      var pb = e.target.closest("[data-hz-pstep]");
+      if (pb) setPersonStep(Number(pb.getAttribute("data-hz-pstep")));
     });
     $("hz-legend").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-zone]");
@@ -334,11 +344,37 @@
         var gone = st.origin && !(kmOf(it, z) > 0);
         return '<button type="button" class="hz-zone' + (gone ? " is-gone" : "") + '" data-hz-zone="' + attr(z.id) + '">' +
           '<span class="hz-swatch" style="background:' + attr(z.color) + '"></span>' + esc(zoneLabel(it, z)) +
-          (gone ? ' <em>(cleared)</em>' : "") + "</button>";
+          (gone ? ' <em>(cleared)</em>' : "") +
+          (st.origin && cohortOf(it, z) ? '<span class="hz-cohort">' + esc(cohortText(cohortOf(it, z))) + "</span>" : "") + "</button>";
       }).join("") +
       '<p class="hz-legend-note">' + esc(it.zones_note || "Not to scale.") + "</p>";
     var steps = timeline(it);
-    $("hz-stages").hidden = !steps.length;
+    var pSteps = personSteps(it);
+    var person = st.seq === "person" && pSteps.length > 0;
+    $("hz-stages").hidden = !steps.length && !pSteps.length;
+    $("hz-stages").classList.toggle("is-person", person);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-hz-seq]"), function (btn) {
+      var on = btn.getAttribute("data-hz-seq") === (person ? "person" : "spread");
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      if (btn.getAttribute("data-hz-seq") === "person") btn.disabled = !pSteps.length;
+    });
+    if (person) {
+      var pi = Math.max(0, Math.min(pSteps.length - 1, st.pstep));
+      $("hz-stages-title").textContent = plain(it.stages_title || "One person's course");
+      $("hz-prev").disabled = pi <= 0;
+      $("hz-next").disabled = pi >= pSteps.length - 1;
+      $("hz-step-count").textContent = (pi + 1) + " / " + pSteps.length;
+      $("hz-chips").innerHTML = pSteps.map(function (p, i) {
+        return '<button type="button" role="tab" class="hz-chip hz-step' + (i === pi ? " on" : "") + (i < pi ? " done" : "") + '" data-hz-pstep="' + i + '" aria-selected="' + (i === pi) + '">' + esc(p.label) + "</button>";
+      }).join("");
+      var ps = pSteps[pi];
+      $("hz-stage-text").innerHTML = '<p class="hz-when">' + esc(ps.label) + (ps.when ? " · " + esc(ps.when) : "") + "</p><p>" + esc(ps.text) + "</p>";
+      $("hz-care").hidden = true;
+      $("hz-counter").hidden = true;
+      $("hz-timeline-note").textContent = "One patient's course, for general public-health education only. It does not change the rings; switch to Spread for the map.";
+      return;
+    }
     $("hz-stages-title").textContent = plain(it.timeline_title || "Over time");
     $("hz-prev").disabled = !st.origin || st.step <= 0;
     $("hz-next").disabled = !st.origin || st.step >= steps.length - 1;
@@ -351,7 +387,10 @@
     }).join("");
     var s = st.origin ? steps[st.step] : null;
     $("hz-stage-text").innerHTML = s
-      ? '<p class="hz-when">' + esc(s.label) + "</p><p>" + esc(s.caption) + "</p>"
+      ? '<p class="hz-when">' + esc(s.label) + "</p><p>" + esc(s.caption) + "</p>" +
+        (s.cohorts && it.model && it.model.cohorts
+          ? '<p class="hz-cohort-note">' + esc(it.model.cohorts.note) + "</p><p class=\"hz-treat-note\">" + esc(it.model.cohorts.treatment_note) + "</p>"
+          : "")
       : '<p class="hz-muted">Place a ' + (st.mode === "disease" ? "case" : "incident") + " first. The rings start at " + esc(steps[0] ? steps[0].label : "Day 1") + ", then tap each stage or use the arrows.</p>";
     var cares = it.model && it.model.care ? Object.keys(it.model.care) : [];
     $("hz-care").hidden = cares.length < 2;
@@ -448,6 +487,8 @@
         "<li>contacts_per_day = " + esc(m.contacts_per_day) + ", p = " + esc(m.p) + ", so C = " + esc((m.contacts_per_day * m.p).toFixed(3)) + "</li>" +
         "<li>Illustrative community N = " + esc(Number(m.population).toLocaleString("en-US")) + ", starting with " + esc(m.seed_cases || 1) + " case</li>" +
         "<li>Deaths = cumulative infections × case-fatality rate</li></ul>" +
+        (m.rings && m.rings.note ? "<h3>Ring size</h3><p>" + esc(m.rings.note) + "</p>" : "") +
+        (m.cohorts ? "<h3>Ring labels</h3><p>" + esc(m.cohorts.note) + "</p><p>" + esc(m.cohorts.treatment_note) + "</p>" : "") +
         listHtml("Care options", rows) +
         listHtml("Assumptions", m.assumptions) +
         sourcesHtml({ sources: m.sources || [] });
@@ -501,7 +542,41 @@
   }
   function stepOf(it, i) { var t = timeline(it); return t[Math.max(0, Math.min(t.length - 1, i == null ? st.step : i))]; }
   function extentKm(it) { return EXTENT_KM[(it && it.timeline_extent) || (st.mode === "disease" ? "regional" : "local")] || 7; }
+  // Spreading items: ring radius comes from the spread model. Radius ~ log(1 + cumulative
+  // infections), normalized across this scenario's stages (largest stage = 1), times the
+  // zone's share. Non-spreading items (C = 0) use the stored per-stage fractions.
+  function ringFrac(it, i) {
+    var r = it.model && it.model.rings;
+    if (!r || !spreads(it)) return null;
+    var t = timeline(it);
+    var inf = t.map(function (s, k) { return infectionsAt(it, k); });
+    var top = Math.log(1 + Math.max.apply(null, inf.concat([1])));
+    var k = Math.max(0, Math.min(t.length - 1, i == null ? st.step : i));
+    return Math.max(Number(r.floor) || 0.04, Math.log(1 + inf[k]) / top);
+  }
+  function infectionsAt(it, i) {
+    var step = stepOf(it, i);
+    var est = step && step.estimate && step.estimate[careKey(it)];
+    if (est) return Number(est.infections) || 0;
+    var run = runModel(it);
+    return run ? run.cum[Math.max(0, Math.min(365, Math.floor(Number(step && step.day) || 0)))] : 0;
+  }
+  // Spread view: each ring is a cohort infected at a different time (center = earliest).
+  // stage.cohorts maps zone id -> person step id; the person step holds untreated timing.
+  function cohortOf(it, z, i) {
+    if (!spreads(it) || !it.model.cohorts) return null;
+    var step = stepOf(it, i);
+    var pid = step && step.cohorts && step.cohorts[z.id];
+    if (!pid) return null;
+    var ps = personSteps(it).filter(function (x) { return x.id === pid; })[0];
+    return ps ? { label: ps.label, remaining: ps.untreated_remaining || "" } : null;
+  }
+  function cohortText(c) {
+    return c ? plain(c.label) + (c.remaining ? " · " + plain(c.remaining) + " to outcome if untreated" : "") : "";
+  }
   function fracOf(it, z, i) {
+    var rf = ringFrac(it, i);
+    if (rf != null) return Math.max(0, Math.min(1, rf * (Number(z.share) || 1)));
     var step = stepOf(it, i);
     var f = step && step.zones && step.zones[z.id] != null ? Number(step.zones[z.id]) : Number(z.r) || 0;
     return Math.max(0, Math.min(1, f || 0));
@@ -510,6 +585,11 @@
   function zoneLabel(it, z, i) {
     var step = stepOf(it, i);
     return (step && step.labels && step.labels[z.id]) || z.label;
+  }
+  function maxOuterKm(it) {
+    var big = 0;
+    timeline(it).forEach(function (s, k) { big = Math.max(big, outerKm(it, k)); });
+    return big || outerKm(it, st.step);
   }
   function outerKm(it, i) {
     var m = 0;
@@ -570,12 +650,32 @@
   function counterLine(it, i) {
     if (spreads(it)) {
       var c = counterAt(it, i);
-      return c ? c.deaths + " deaths · " + c.infections + " infections" : "";
+      return c ? c.deaths + (c.deaths === "1" ? " death · " : " deaths · ") + c.infections + (c.infections === "1" ? " infection" : " infections") : "";
     }
     if (it && it.model && it.model.type === "none") return plain(it.model.label || "Does not spread person to person (C = 0)");
     return "";
   }
 
+  function wrapText(t, n) {
+    var out = [], line = "";
+    plain(t).split(" ").forEach(function (w) {
+      if (line && (line + " " + w).length > n) { out.push(line); line = w; } else line = line ? line + " " + w : w;
+    });
+    if (line) out.push(line);
+    return out.join("\n");
+  }
+  // Text under the rings: stage label, count, notes. Phones wrap long lines.
+  function stepTagText(it, i) {
+    var step = stepOf(it, i);
+    var lines = [plain(step.label).toUpperCase()];
+    if (counterLine(it, i)) lines.push(counterLine(it, i));
+    if (spreads(it)) lines.push("Illustrative estimate, not a prediction");
+    var coh = spreads(it) && it.model.cohorts && step.cohorts ? it.model.cohorts : null;
+    if (coh && coh.treatment_note) lines.push(plain(isPhone() && coh.treatment_short ? coh.treatment_short : coh.treatment_note));
+    lines.push("Illustrative, not to scale" + (coh && isPhone() ? " · *untreated" : ""));
+    var n = isPhone() ? 44 : 90;
+    return lines.map(function (l) { return wrapText(l, n); }).join("\n");
+  }
   function offsetSouth(lon, lat, km) {
     return root.Cesium.Cartesian3.fromDegrees(lon, lat - (km / 111.2), 0);
   }
@@ -621,6 +721,8 @@
       var p = Math.min(1, (performance.now() - anim.t0) / GROW_MS);
       return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     };
+    var tagText = stepTagText(it, to);
+    var tagLines = tagText.split("\n").length;
     var zones = (it.zones || []).slice().sort(function (a, b) { return kmOf(it, b, to) - kmOf(it, a, to); });
     zones.forEach(function (z, idx) {
       var kmTo = kmOf(it, z, to);
@@ -656,10 +758,38 @@
       });
       edge._hz = { type: "zone", zone: z };
       st.zoneEnts.push(edge);
+      // Cohort label at the ring's east edge; labels stack (center ring on top) so they stay readable.
+      var co = cohortOf(it, z, to);
+      if (!co) return;
+      var rank = zones.length - 1 - idx; // 0 = center ring
+      var lonE = o.lon + kmTo / (111.2 * Math.max(0.2, Math.cos(o.lat * Math.PI / 180)));
+      var phone = isPhone();
+      var cl = src.entities.add({
+        name: cohortText(co),
+        position: phone ? offsetSouth(o.lon, o.lat, maxOuterKm(it) * 1.06) : C.Cartesian3.fromDegrees(lonE, o.lat),
+        label: {
+          text: (rank === 0 ? "Center ● " : "● ") + (phone ? plain(co.label) + (co.remaining ? " · " + plain(co.remaining) + " left*" : "") : cohortText(co)),
+          font: "600 " + (phone ? 10 : 11) + "px 'IBM Plex Mono', monospace",
+          fillColor: hexColor(z.color, 1).brighten(0.25, new C.Color()),
+          outlineColor: C.Color.fromCssColorString("#0b1218"),
+          outlineWidth: 3,
+          style: C.LabelStyle.FILL_AND_OUTLINE,
+          showBackground: true,
+          backgroundColor: C.Color.fromCssColorString("#0b1218").withAlpha(0.85),
+          backgroundPadding: new C.Cartesian2(6, 3),
+          horizontalOrigin: phone ? C.HorizontalOrigin.CENTER : C.HorizontalOrigin.LEFT,
+          verticalOrigin: phone ? C.VerticalOrigin.TOP : C.VerticalOrigin.CENTER,
+          pixelOffset: phone ? new C.Cartesian2(0, 6 + tagLines * 15 + 14 + rank * 18) : new C.Cartesian2(8, (rank - 1) * 24 - 34),
+          disableDepthTestDistance: NEAR_NO_DEPTH
+        }
+      });
+      cl._hz = { type: "zone", zone: z };
+      st.zoneEnts.push(cl);
     });
     // "Day 1" (etc.) under the rings, plus the illustrative note.
-    var outTo = outerKm(it, to);
-    var outFrom = animate ? outerKm(it, from) : outTo;
+    // Under the largest ring of the sequence, so it never covers the rings as they grow.
+    var outTo = maxOuterKm(it);
+    var outFrom = outTo;
     var step = stepOf(it, to);
     var labelPos = animate
       ? new C.CallbackProperty(function () { return offsetSouth(o.lon, o.lat, 1.06 * (outFrom + (outTo - outFrom) * ease())); }, false)
@@ -668,10 +798,7 @@
       name: step.label,
       position: labelPos,
       label: {
-        text: plain(step.label).toUpperCase() +
-          (counterLine(it, to) ? "\n" + counterLine(it, to) : "") +
-          (spreads(it) ? "\nIllustrative estimate, not a prediction" : "") +
-          "\nIllustrative, not to scale",
+        text: tagText,
         font: "600 13px 'IBM Plex Mono', monospace",
         fillColor: C.Color.fromCssColorString("#e6f0f2"),
         outlineColor: C.Color.fromCssColorString("#0b1218"),
@@ -761,20 +888,20 @@
     requestRender();
   }
 
-  // Frame the current step's outer ring (the camera pulls back as the rings grow).
+  // Frame the largest ring of the whole sequence, so the camera holds still and the rings visibly grow.
   function flyToStep() {
     var v = viewer();
     var it = current();
     if (!v || !st.origin || !it || !root.Cesium) return;
-    var km = outerKm(it, st.step) * 1.35;
+    var km = maxOuterKm(it) * 1.35;
     var dLat = km / 111.2;
     var dLon = km / (111.2 * Math.max(0.2, Math.cos(st.origin.lat * Math.PI / 180)));
     var phone = isPhone();
     v.camera.flyTo({
       destination: root.Cesium.Rectangle.fromDegrees(
         // Phones: the panel covers the lower half, so the rings and their time label sit higher.
-        st.origin.lon - dLon * (phone ? 1 : 1.2), st.origin.lat - dLat * (phone ? 4.2 : 1.3),
-        st.origin.lon + dLon * (phone ? 1 : 2.4), st.origin.lat + dLat * (phone ? 1.05 : 1)),
+        st.origin.lon - dLon * (phone ? 1 : 1.2), st.origin.lat - dLat * (phone ? 6.2 : 1.3),
+        st.origin.lon + dLon * (phone ? 1 : 2.4), st.origin.lat + dLat * (phone ? 1.7 : 1)),
       duration: 1.2
     });
   }
@@ -812,6 +939,7 @@
     if (!it) return false;
     st.origin = { lon: lon, lat: lat };
     st.step = 0;
+    st.seq = "spread";
     st.anim = null;
     drawZones(null);
     flyToStep();
@@ -833,6 +961,22 @@
     }
     renderHud();
   }
+  function personSteps(it) { return it && Array.isArray(it.stages) ? it.stages : []; }
+  function setPersonStep(i) {
+    var n = personSteps(current()).length;
+    if (!n) return;
+    st.seq = "person";
+    st.pstep = Math.max(0, Math.min(n - 1, i));
+    renderHud();
+  }
+  function setSeq(seq) {
+    st.seq = seq === "person" && personSteps(current()).length ? "person" : "spread";
+    renderHud();
+  }
+  function stepBy(d) {
+    if (st.seq === "person") { setPersonStep(st.pstep + d); return; }
+    if (st.origin) setStep(st.step + d);
+  }
   // ------------------------------------------------------------------ selection + activation
   function selectItem(id) {
     var mode = modeOf(id);
@@ -845,6 +989,7 @@
     return loadItem(id).then(function () {
       if (st.mode !== mode || st.sel[mode] !== id) return;
       st.step = 0;
+      st.pstep = 0;
       if (st.origin) { drawZones(null); flyToStep(); }
       drawHistory();
       renderHud();
@@ -952,9 +1097,11 @@
     selectItem: selectItem,
     placeAt: placeAt,
     setStep: setStep,
+    setSeq: setSeq,
+    setPersonStep: setPersonStep,
     state: function () {
       var cur = current();
-      return { counter: cur && st.origin ? counterLine(cur) : null, care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, zones: st.zoneEnts.length };
+      return { counter: cur && st.origin ? counterLine(cur) : null, care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, zones: st.zoneEnts.length };
     }
   };
 })(window);

@@ -13,18 +13,40 @@
    to `items/<new-id>.json`. Use a kebab-case id.
 2. Fill in every field. Keep the same keys:
    - `facts` (short key/value rows for the HUD), `overview`, `affects`, `symptoms`, `transmission`,
-     `treatment`, `protective`, `stages` (qualitative "how it unfolds" list for the About card).
-   - `zones`: 3 generic response zones, inner to outer, each with `id`, `label`, `meaning`, `color`.
+     `treatment`, `protective`.
+   - **Person sequence** (`stages_title`, `stages`): **about 5 steps (4–6)** of one patient's
+     course, e.g. exposure, incubation, symptoms, severe illness, outcome or recovery. Each step
+     has `id`, `label`, `when`, `text`, a `zone` (whose card lists it) and, for spreading
+     diseases, `untreated_remaining` (e.g. `~3–6 days`; not on the final outcome step). Public-education text
+     only; it does **not** change the rings. Shown under the **Person** tab.
+   - `zones`: 3 generic response zones, inner to outer, each with `id`, `label`, `meaning`, `color`,
+     `r` and, for spreading diseases, `share` (0–1: this ring's size relative to the outer ring).
      `zones_note` must say "not to scale".
    - `history`: historical outbreaks or incidents with `lat`/`lon`, `years`, `place`, `summary`.
    - `sources`: CDC, WHO, OPCW, etc., each with an `https://` URL and an `accessed` date.
-3. **Timeline (the standard for every item):** `timeline` holds **about 5 stages (4–6)** from the
-   beginning to the end of that item's real course. There is no autoplay: the user clicks the
+3. **Spread sequence (the standard for every item):** `timeline` holds **about 5 stages (4–6)**
+   from the beginning to the end of the outbreak or incident. Shown under the **Spread** tab; this
+   is what drives the rings. There is no autoplay: the user clicks the
    stage chips (or the ‹ › arrows) and the rings, time label and count update on each click. Each stage:
    - `id` (unique, e.g. `s1`…`s5`), `label` that fits the item (`Hour 1`, `Day 3`, `Week 2`,
      `Month 6`, `Year 1`, …) and `day` (number of days from the start, used by the model; 0 = same day).
-   - `zones`: `{ "<zone id>": 0–1 }` for **every** zone. That's a fraction of the item's illustrative
-     extent, not a distance. Use `0` to hide a zone. Optional `labels` renames a zone for that stage.
+   - Spreading diseases: **no** `zones` on stages. Ring sizes are computed from the spread model:
+     outer radius = max(`model.rings.floor`, ln(1 + cumulative infections) ÷ ln(1 + the scenario's
+     largest stage)), and each zone is that times its `share`. So the rings grow with how fast it
+     spreads (a log scale keeps the first days visible), and they stop growing when it is contained.
+   - Not spreading (C = 0, e.g. chemicals): `zones`: `{ "<zone id>": 0–1 }` for **every** zone, a
+     fraction of the illustrative extent (hazard and response area), not a distance. Use `0` to hide
+     a zone. These may hold or shrink, never grow.
+   - Optional `labels` renames a zone for that stage.
+   - `cohorts` (spreading diseases only): `{ "<zone id>": "<person step id>" }`. Each ring is a
+     group infected at a different time: the center ring (first zone) was infected earliest and is
+     furthest along the Person course; outer rings were infected more recently. The map labels each
+     ring with that Person step's `label` and `untreated_remaining` (rough time to outcome if
+     untreated, from CDC/WHO illness-course timing). The center ring always has a cohort, and the
+     test checks it is furthest along. Set `model.cohorts.note` and `model.cohorts.treatment_note`
+     (must mention treatment, e.g. early antibiotics greatly improve survival). Optional
+     `model.cohorts.treatment_short` is a shorter version for phones. No cohorts or
+     countdowns for C = 0 items.
    - `caption`: one or two public-education sentences (≤ 320 characters).
    - `estimate` (spreading diseases only): written by the script in step 5. Don't edit it by hand.
    Also set `timeline_title`, `timeline_note` (must say "not to scale") and `timeline_extent`
@@ -38,7 +60,9 @@
    - Spreading disease: `"type": "contact-branching"`, `label` (must say "not a prediction"),
      `formula`, `contacts_per_day`, `p`, `population`, `seed_cases`, `care` (e.g. `treated` and
      `untreated`, each with `label`, `cfr`, `intervention` or `null`, `note`), `default_care`,
-     `assumptions`, `sources`.
+     `assumptions`, `sources`, and `rings` (`"basis": "log-cumulative-infections"`, `floor`
+     0–0.5, `note`). The test checks the rings never shrink, end at 1 and grow at least 2× across
+     the stages for every care option.
    - Anything that doesn't spread person to person (all chemicals; also toxins and anthrax):
      `"type": "none", "C": 0, "label": "Does not spread person to person (C = 0)", "note": "…"`.
      **No** `estimate`, `cfr`, `population` or other casualty fields. Chemical zones may hold or

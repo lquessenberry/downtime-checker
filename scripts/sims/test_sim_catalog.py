@@ -75,8 +75,15 @@ class SimCatalogTest(unittest.TestCase):
                 for z in item["zones"]:
                     self.assertTrue(0 < float(z["r"]) <= 1, "zone r is a 0-1 fraction")
                     self.assertRegex(z["color"], r"^#[0-9a-fA-F]{6}$")
-                for s in item["stages"]:
+                # Person: one patient's course, about 5 steps. Text only; it never drives the rings.
+                person = item["stages"]
+                self.assertTrue(4 <= len(person) <= 6, "person course has about 5 steps (4-6)")
+                self.assertEqual(len({s["id"] for s in person}), len(person))
+                for s in person:
                     self.assertIn(s["zone"], zone_ids)
+                    for k in ("label", "when", "text"):
+                        self.assertTrue(str(s.get(k, "")).strip(), f"person step {s['id']} needs {k}")
+                    self.assertFalse(CASUALTY_KEYS & set(s), f"person step {s['id']} has model fields")
                 for h in item["history"]:
                     self.assertTrue(-90 <= h["lat"] <= 90 and -180 <= h["lon"] <= 180)
                 self.assertTrue(item["sources"])
@@ -98,12 +105,20 @@ class SimCatalogTest(unittest.TestCase):
                 self.assertEqual(days, sorted(days), "stages run in time order")
                 self.assertTrue(all(0 <= d <= 365 for d in days))
                 zone_ids = {z["id"] for z in item["zones"]}
+                spreading = item["model"]["type"] == "contact-branching"
+                if spreading:
+                    # Rings come from the spread model, so zones carry a share and stages no sizes.
+                    for z in item["zones"]:
+                        self.assertTrue(0 < float(z["share"]) <= 1, f"{z['id']} share is a 0-1 fraction")
                 for s in steps:
                     self.assertRegex(s["label"], STAGE_LABEL)
-                    self.assertEqual(set(s["zones"]), zone_ids, f"{s['id']} must size every zone")
-                    for zid, frac in s["zones"].items():
-                        self.assertTrue(0 <= float(frac) <= 1, f"{s['id']}.{zid} is a 0-1 fraction")
-                    self.assertTrue(any(float(f) > 0 for f in s["zones"].values()))
+                    if spreading:
+                        self.assertNotIn("zones", s, f"{s['id']}: spreading rings come from the model")
+                    else:
+                        self.assertEqual(set(s["zones"]), zone_ids, f"{s['id']} must size every zone")
+                        for zid, frac in s["zones"].items():
+                            self.assertTrue(0 <= float(frac) <= 1, f"{s['id']}.{zid} is a 0-1 fraction")
+                        self.assertTrue(any(float(f) > 0 for f in s["zones"].values()))
                     self.assertTrue(s["caption"].strip())
                     self.assertLessEqual(len(s["caption"]), 320, "keep captions short")
                     self.assertTrue(set(s.get("labels", {})) <= zone_ids)
@@ -127,6 +142,10 @@ class SimCatalogTest(unittest.TestCase):
                     self.assertFalse(CASUALTY_KEYS & set(model), "chemical model has casualty fields")
                     for s in item["timeline"]:
                         self.assertFalse(CASUALTY_KEYS & set(s), f"{s['id']} has casualty fields")
+                        self.assertNotIn("cohorts", s, "no ring cohorts or countdowns for chemicals")
+                    self.assertNotIn("cohorts", model)
+                    for p in item["stages"]:
+                        self.assertNotIn("untreated_remaining", p)
                     continue
                 if model["type"] == "none":
                     self.assertEqual(model["C"], 0)
@@ -151,6 +170,32 @@ class SimCatalogTest(unittest.TestCase):
                 # Stored stage estimates must match the model (run sim_model.py --write after edits).
                 for s, est in zip(item["timeline"], sim_model.estimates(item)):
                     self.assertEqual(s.get("estimate"), est, f"{s['id']} estimate is stale")
+                # Rings scale with cumulative infections and must visibly grow across the stages.
+                rings = model["rings"]
+                self.assertEqual(rings["basis"], "log-cumulative-infections")
+                self.assertTrue(0 < float(rings["floor"]) < 0.5)
+                for key in model["care"]:
+                    fr = sim_model.ring_fracs(item, key)
+                    self.assertEqual(fr, sorted(fr), f"{key}: rings never shrink while infections add up")
+                    self.assertAlmostEqual(fr[-1], 1.0)
+                    self.assertGreaterEqual(fr[-1] / fr[0], 2, f"{key}: rings must visibly grow")
+                # Ring cohorts: each ring is a group infected at a different time. The center ring
+                # is furthest along the Person course (shortest time left); labels come from Person steps.
+                coh = model["cohorts"]
+                self.assertIn("illustrative", coh["note"].lower())
+                self.assertIn("treatment", coh["treatment_note"].lower())
+                order = [z["id"] for z in item["zones"]]  # inner to outer
+                pidx = {p["id"]: n for n, p in enumerate(item["stages"])}
+                for s in item["timeline"]:
+                    cs = s["cohorts"]
+                    self.assertTrue(cs, f"{s['id']} needs ring cohorts")
+                    self.assertTrue(set(cs) <= set(order))
+                    self.assertIn(order[0], cs, f"{s['id']}: the center ring always has a cohort")
+                    for pid in cs.values():
+                        self.assertIn(pid, pidx)
+                        self.assertTrue(item["stages"][pidx[pid]].get("untreated_remaining"), f"{pid} needs untreated_remaining")
+                    seq = [pidx[cs[z]] for z in order if z in cs]
+                    self.assertEqual(seq, sorted(seq, reverse=True), f"{s['id']}: center ring must be furthest along")
 
     def test_public_education_only(self):
         for entry in self.catalog["items"]:

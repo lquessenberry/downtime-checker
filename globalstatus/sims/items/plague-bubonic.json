@@ -65,59 +65,66 @@
       "label": "Case household & close contacts",
       "meaning": "Health workers check on the patient's household and close contacts. If plague may have reached the lungs, contacts may be offered preventive antibiotics.",
       "color": "#ef4444",
-      "r": 0.22
+      "r": 0.22,
+      "share": 0.22
     },
     {
       "id": "flea-control",
       "label": "Flea control & rodent checks",
       "meaning": "Teams look for sick or dead rodents, control fleas around homes, and tell residents how to protect themselves and their pets.",
       "color": "#f59e0b",
-      "r": 0.55
+      "r": 0.55,
+      "share": 0.55
     },
     {
       "id": "watch",
       "label": "Public health watch area",
       "meaning": "Doctors and clinics are alerted. Residents are told to watch for fever and swollen lymph nodes and to get care fast.",
       "color": "#a78bfa",
-      "r": 1
+      "r": 1,
+      "share": 1
     }
   ],
-  "stages_title": "How one person's illness unfolds",
+  "stages_title": "One person's course",
   "stages": [
     {
       "id": "exposure",
       "label": "Exposure",
       "when": "Day 0",
       "zone": "flea-control",
+      "untreated_remaining": "~1–2 weeks",
       "text": "A bite from an infected flea, or handling an infected animal. There are no symptoms yet."
     },
     {
       "id": "incubation",
       "label": "Incubation",
-      "when": "Usually 2 to 8 days",
+      "when": "Usually 2 to 8 days (CDC)",
       "zone": "flea-control",
+      "untreated_remaining": "~1 week",
       "text": "The bacteria multiply in the nearest lymph node. The person still feels well."
     },
     {
       "id": "early",
-      "label": "Early illness",
+      "label": "Symptoms",
       "when": "Sudden onset",
       "zone": "contacts",
-      "text": "Sudden fever, chills, headache and weakness."
+      "untreated_remaining": "~3–6 days",
+      "text": "Sudden fever, chills, headache and weakness, then one or more swollen, painful lymph nodes (buboes), often in the groin, armpit or neck."
     },
     {
-      "id": "buboes",
-      "label": "Buboes",
-      "when": "Within the first days of illness",
+      "id": "severe",
+      "label": "Severe illness",
+      "when": "Within days, if untreated",
       "zone": "contacts",
-      "text": "One or more swollen, painful lymph nodes near where the bacteria entered, often in the groin, armpit or neck."
+      "untreated_remaining": "~1–2 days",
+      "text": "Without antibiotics, the bacteria can spread to the blood (septicemic plague) or lungs (pneumonic plague), which is life-threatening (CDC)."
     },
     {
-      "id": "care",
-      "label": "Treatment",
-      "when": "As soon as possible",
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "With or without treatment",
       "zone": "watch",
-      "text": "With prompt antibiotics, most people recover. Without treatment, plague can spread to the blood or lungs and become life-threatening. Health officials check contacts and control fleas nearby."
+      "text": "With prompt antibiotics, most people recover. Untreated, plague is often fatal. Health officials check contacts and control fleas nearby."
     }
   ],
   "history_title": "Historical outbreaks",
@@ -230,11 +237,6 @@
       "id": "s1",
       "label": "Day 1",
       "day": 1,
-      "zones": {
-        "contacts": 0.02,
-        "flea-control": 0.045,
-        "watch": 0.09
-      },
       "caption": "One illustrative case. Plague usually starts where infected rodents and their fleas live. Health workers investigate the case and check the household (CDC).",
       "estimate": {
         "treated": {
@@ -245,17 +247,15 @@
           "infections": 2,
           "deaths": 1
         }
+      },
+      "cohorts": {
+        "contacts": "incubation"
       }
     },
     {
       "id": "s2",
       "label": "Week 1",
       "day": 7,
-      "zones": {
-        "contacts": 0.05,
-        "flea-control": 0.12,
-        "watch": 0.24
-      },
       "caption": "A local cluster is possible. Bubonic plague spreads mainly through flea bites, not between people, so early cases tend to stay near the first one. Contacts are checked and flea control begins.",
       "estimate": {
         "treated": {
@@ -266,17 +266,17 @@
           "infections": 10,
           "deaths": 6
         }
+      },
+      "cohorts": {
+        "contacts": "early",
+        "flea-control": "incubation",
+        "watch": "exposure"
       }
     },
     {
       "id": "s3",
       "label": "Month 1",
       "day": 30,
-      "zones": {
-        "contacts": 0.08,
-        "flea-control": 0.28,
-        "watch": 0.5
-      },
       "caption": "Without control, infected rodents and fleas can carry plague further over weeks. Antibiotics, flea control and rodent control usually contain modern outbreaks, as in Madagascar in 2017 (WHO).",
       "estimate": {
         "treated": {
@@ -287,17 +287,17 @@
           "infections": 71,
           "deaths": 47
         }
+      },
+      "cohorts": {
+        "contacts": "severe",
+        "flea-control": "early",
+        "watch": "incubation"
       }
     },
     {
       "id": "s4",
       "label": "Month 3",
       "day": 90,
-      "zones": {
-        "contacts": 0.08,
-        "flea-control": 0.32,
-        "watch": 0.75
-      },
       "caption": "Without treatment or control, flea-borne spread can keep moving through rodent populations for months. With antibiotics and flea control, an outbreak like this has usually ended by now (WHO, CDC).",
       "estimate": {
         "treated": {
@@ -308,17 +308,17 @@
           "infections": 1662,
           "deaths": 1097
         }
+      },
+      "cohorts": {
+        "contacts": "severe",
+        "flea-control": "early",
+        "watch": "incubation"
       }
     },
     {
       "id": "s5",
       "label": "Month 6",
       "day": 180,
-      "zones": {
-        "contacts": 0.06,
-        "flea-control": 0.35,
-        "watch": 1
-      },
       "caption": "In history, plague moved along trade routes over months to years, as in the Black Death. Today, prompt treatment and flea control keep cases scattered, while surveillance covers wide areas where wild rodents carry it (CDC).",
       "estimate": {
         "treated": {
@@ -329,6 +329,11 @@
           "infections": 75142,
           "deaths": 49594
         }
+      },
+      "cohorts": {
+        "contacts": "severe",
+        "flea-control": "early",
+        "watch": "incubation"
       }
     }
   ],
@@ -378,6 +383,16 @@
         "url": "https://www.who.int/news-room/fact-sheets/detail/plague",
         "accessed": "2026-11-28"
       }
-    ]
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between Treated and Untreated."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from CDC illness-course timing (incubation usually 2 to 8 days; untreated plague can progress rapidly). Illustrative education only.",
+      "treatment_note": "Treatment greatly improves survival: with early antibiotics, most people with plague recover (CDC).",
+      "treatment_short": "Early antibiotics greatly improve survival."
+    }
   }
 }
