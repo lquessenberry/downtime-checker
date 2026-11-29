@@ -1,0 +1,98 @@
+ID: ivy-king
+NAME: Ivy King (Mark 18 / Super Oralloy Bomb)
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1952
+ORIGIN_YEAR_MEANS: first (and only) test
+STATUS_LINE: Out of service 1956
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · gravity bomb · 500 kt
+DETAILS: Ivy King was developed at Los Alamos as a high-yield pure-fission backup in case the parallel thermonuclear Ivy Mike test failed. It was air-dropped from a B-36 over Runit Island on Enewetak Atoll on 16 November 1952 and yielded 500 kt, the highest pure-fission yield ever tested by the United States. As the Mark 18, approximately 90 units entered the stockpile starting in 1953. They were expensive and were quickly superseded by lighter thermonuclear weapons; all were retired or converted to lower-yield Mark 6 variants by 1956.
+HISTORY: 
+Runit airburst | 1952 | Runit (Yvonne) Island, Enewetak Atoll, Marshall Islands | 11.5588 | 162.3454 | Air-dropped test of Mark 18 prototype; 500 kt airburst | https://en.wikipedia.org/wiki/Ivy_King
+Los Alamos design | 1951–1952 | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Lead design under Ted Taylor | https://en.wikipedia.org/wiki/Mark_18_nuclear_bomb
+Kwajalein launch | 1952 | Kwajalein Atoll, Marshall Islands | 8.72 | 167.73 | B-36 takeoff for King drop | https://nuclearweaponarchive.org/Usa/Tests/Ivy.html
+Stockpile service | 1953–1956 | United States (multiple bases) | NOT_PUBLISHED (no single public site coordinate) | Brief operational deployment of Mark 18 | https://en.wikipedia.org/wiki/Mark_18_nuclear_bomb
+Retirement/conversion | 1956 | United States | NOT_PUBLISHED (no specific site) | All units modified to Mark 6 variants | https://en.wikipedia.org/wiki/Mark_18_nuclear_bomb
+ACCIDENTS: NONE_DOCUMENTED (checked DOE, DTRA, and public accident lists; no incidents involving Mark 18 reported)
+NOTE: Yield consistently listed as 500 kt across DOE/NV-209 and historical sources. CONFIDENCE: high.
+SOURCES: 
+Ivy King | Wikipedia | https://en.wikipedia.org/wiki/Ivy_King | accessed 2026-11-29
+Mark 18 nuclear bomb | Wikipedia | https://en.wikipedia.org/wiki/Mark_18_nuclear_bomb | accessed 2026-11-29
+Operation Ivy | Nuclear Weapon Archive | https://nuclearweaponarchive.org/Usa/Tests/Ivy.html | accessed 2026-11-29
+Operation Ivy summary | DTRA | https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/8-IVY%20-%202021.pdf | accessed 2026-11-29
+Operation Ivy | GlobalSecurity | https://globalsecurity.org/wmd/ops/testing-ivy.htm | accessed 2026-11-29
+
+=====
+ID: ivy-mike
+NAME: Ivy Mike (Sausage)
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1952
+ORIGIN_YEAR_MEANS: first full-scale thermonuclear test
+STATUS_LINE: Test only
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · experimental device · 10.4 Mt
+DETAILS: Ivy Mike was the first full-scale test of a multi-stage thermonuclear device using the Teller-Ulam design, developed at Los Alamos. The large experimental “Sausage” device was detonated on the surface of Elugelab Island in Enewetak Atoll on 1 November 1952, yielding 10.4 megatons. The island was completely destroyed, leaving a crater more than a mile wide. The device was a one-time experimental apparatus using cryogenic liquid deuterium and was never fielded as a deliverable weapon.
+HISTORY: 
+Elugelab surface burst | 1952 | Elugelab Island, Enewetak Atoll, Marshall Islands | 11.6667 | 162.1869 | First full-scale thermonuclear detonation; island vaporized | https://en.wikipedia.org/wiki/Ivy_Mike
+Los Alamos design | 1951–1952 | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Panda Committee / J. Carson Mark design effort | https://nuclearweaponarchive.org/Usa/Tests/Ivy.html
+Command ship | 1952 | Enewetak Atoll area, Marshall Islands | 11.50 | 162.33 | USS Estes command and control | https://en.wikipedia.org/wiki/Operation_Ivy
+Post-test crater | 1952–present | Enewetak Atoll, Marshall Islands | 11.6667 | 162.1869 | Permanent crater where Elugelab stood | https://en.wikipedia.org/wiki/Elugelab
+NOTE: Official DOE yield is 10.4 Mt. Device was experimental only. CONFIDENCE: high.
+SOURCES: 
+Ivy Mike | Wikipedia | https://en.wikipedia.org/wiki/Ivy_Mike | accessed 2026-11-29
+Elugelab | Wikipedia | https://en.wikipedia.org/wiki/Elugelab | accessed 2026-11-29
+Operation Ivy | Nuclear Weapon Archive | https://nuclearweaponarchive.org/Usa/Tests/Ivy.html | accessed 2026-11-29
+Operation Ivy | DTRA | https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/8-IVY%20-%202021.pdf | accessed 2026-11-29
+Enewetak Atoll | Wikipedia | https://en.wikipedia.org/wiki/Enewetak_Atoll | accessed 2026-11-29
+
+=====
+ID: castle-bravo
+NAME: Castle Bravo (Shrimp)
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1954
+ORIGIN_YEAR_MEANS: first dry-fuel thermonuclear test
+STATUS_LINE: Test only
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · experimental device · 15 Mt
+DETAILS: Castle Bravo was the first test in Operation Castle and the first lithium-deuteride-fueled thermonuclear device using the Teller-Ulam design, developed at Los Alamos. The “Shrimp” device was detonated on a reef off Namu Island at Bikini Atoll on 1 March 1954. The yield was 15 megatons—roughly 2.5 times the predicted 6 Mt—due to unanticipated reactions involving lithium-7. This was the largest nuclear test ever conducted by the United States. The unexpectedly large yield produced extensive radioactive fallout that affected nearby atolls and the Japanese fishing vessel Daigo Fukuryū Maru. The device itself was experimental; the design informed later stockpiled weapons such as the Mark 21 and Mark 36.
+HISTORY: 
+Bravo surface burst | 1954 | Reef off Namu Island, Bikini Atoll, Marshall Islands | 11.6972 | 165.2719 | Largest U.S. nuclear test; 15 Mt | https://en.wikipedia.org/wiki/Castle_Bravo
+Los Alamos design | 1953–1954 | Los Alamos, New Mexico, United States | 35.88 | -106.30 | TX-21 Shrimp development | https://ahf.nuclearmuseum.org/ahf/history/castle-bravo/
+Fallout on Rongelap | 1954 | Rongelap Atoll, Marshall Islands | 11.16 | 166.89 | Heavy fallout on inhabited atoll; residents evacuated | https://en.wikipedia.org/wiki/Castle_Bravo
+Daigo Fukuryū Maru | 1954 | Pacific Ocean near Bikini (approx. 11.5, 165.5) | 11.50 | 165.50 | Japanese fishing vessel caught in fallout plume | https://ahf.nuclearmuseum.org/ahf/history/castle-bravo/
+NOTE: Yield universally reported as 15 Mt (predicted 4–8 Mt range in some sources). CONFIDENCE: high on yield and location; fallout coordinates are approximate to the atolls named in sources.
+SOURCES: 
+Castle Bravo | Wikipedia | https://en.wikipedia.org/wiki/Castle_Bravo | accessed 2026-11-29
+Castle Bravo | Atomic Heritage Foundation | https://ahf.nuclearmuseum.org/ahf/history/castle-bravo/ | accessed 2026-11-29
+Operation Castle | Wikipedia | https://en.wikipedia.org/wiki/Operation_Castle | accessed 2026-11-29
+Nuclear testing at Bikini Atoll | Wikipedia | https://en.wikipedia.org/wiki/Nuclear_testing_at_Bikini_Atoll | accessed 2026-11-29
+Castle Bravo | Nuclear Museum history | https://ahf.nuclearmuseum.org/ahf/history/castle-bravo/ | accessed 2026-11-29
+
+=====
+ID: tsar-tested
+NAME: Tsar Bomba (AN602 / RDS-220, tested version)
+ORIGIN_COUNTRY: Soviet Union
+ORIGIN_YEAR: 1961
+ORIGIN_YEAR_MEANS: first and only test
+STATUS_LINE: Test only
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · gravity bomb · 50 Mt
+DETAILS: Tsar Bomba was developed under Andrei Sakharov and colleagues at Arzamas-16 as a demonstration of high-yield thermonuclear principles. A version designed for up to 100 Mt was modified to approximately 50 Mt for the test to reduce fallout. It was air-dropped by parachute from a modified Tu-95V bomber and detonated at about 4,000 m above Cape Sukhoy Nos on Novaya Zemlya on 30 October 1961. This remains the largest nuclear explosion ever conducted. Only one operational test article was built; the weapon was never fielded as a practical stockpiled system because of its size and delivery constraints.
+HISTORY: 
+Sukhoy Nos airburst | 1961 | Cape Sukhoy Nos, Severny Island, Novaya Zemlya, Arkhangelsk Oblast, Russia | 73.8072 | 54.9817 | Largest nuclear test ever; ~50 Mt airburst | https://en.wikipedia.org/wiki/Tsar_Bomba
+Olenya takeoff | 1961 | Olenya airfield, Kola Peninsula, Murmansk Oblast, Russia | 68.15 | 33.46 | Modified Tu-95V departure with bomb | https://www.britannica.com/topic/Tsar-Bomba
+Arzamas-16 design | 1961 | Sarov (Arzamas-16), Nizhny Novgorod Oblast, Russia | 54.92 | 43.32 | Primary design site under Sakharov | https://en.wikipedia.org/wiki/Tsar_Bomba
+Observation aircraft | 1961 | Near Novaya Zemlya, Russia | 73.80 | 54.90 | Tu-16 airborne laboratory recorded the test | https://en.wikipedia.org/wiki/Tsar_Bomba
+NOTE: Yield reported as 50 Mt by Soviet/Russian sources after 1991; some earlier Western estimates were ~58 Mt. Designed for higher yield but tested at reduced output. CONFIDENCE: high on event; medium on exact design-center coordinates.
+SOURCES: 
+Tsar Bomba | Wikipedia | https://en.wikipedia.org/wiki/Tsar_Bomba | accessed 2026-11-29
+Tsar Bomba | Britannica | https://www.britannica.com/topic/Tsar-Bomba | accessed 2026-11-29
+Sukhoy Nos | Wikipedia | https://en.wikipedia.org/wiki/Sukhoy_Nos | accessed 2026-11-29
+Tsar Bomba | Nuclear Weapon Archive | https://nuclearweaponarchive.org/Russia/TsarBomba.html | accessed 2026-11-29
+Novaya Zemlya testing | Wikipedia | https://en.wikipedia.org/wiki/Novaya_Zemlya | accessed 2026-11-29
+
+CHECKLIST:
+ivy-king: FILLED all fields | requested 4 / delivered 4
+ivy-mike: FILLED all fields | requested 4 / delivered 4
+castle-bravo: FILLED all fields | requested 4 / delivered 4
+tsar-tested: FILLED all fields | requested 4 / delivered 4

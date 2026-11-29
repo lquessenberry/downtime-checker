@@ -1,0 +1,15 @@
+Thank you, K1 and K2 are good. I need a short follow-up for a few gaps. Same rules as before: public sources only, real working URLs, no design or physics detail, never 0,0, never a guessed point. Reply with FIX only, then wait for me to type "next" to continue with K3.
+
+FIX-1: ACCIDENTS field for these 7 weapons (the field was not in my first request, or you left it out): little-boy, fat-man, gadget, davy-crockett, ivy-mike, castle-bravo, tsar-tested. For each: every publicly documented nuclear weapon accident or loss involving this weapon type, any country, as rows: date | place | lat | lon | what happened in plain words | outcome | source URL. If none, write NONE_DOCUMENTED (checked at least 3 sources). Plain words only, no technical detail.
+
+FIX-2: Replace these approximate or doubtful history rows with exact, sourced ones, or tell me NOT_PUBLISHED:
+(a) ivy-king: where the B-36 took off from for the drop. I believe some sources say Eniwetok (Enewetak) and not Kwajalein. Give the airfield, real coordinates, and the source. If sources disagree, list each as its own row and explain in NOTE.
+(b) ivy-mike: the "Command ship" row (11.50, 162.33) is a guess. Replace it with a real documented place (for example the Enewetak Atoll test camp or the named ship's documented position with a source), or drop the row.
+(c) castle-bravo: the Daigo Fukuryu Maru row uses an "approximate" point. Give the position the named source (for example Japanese government, museum or Atomic Heritage page) states for the boat when the fallout reached it, or its home port (Yaizu, Japan) with real coordinates and what happened there.
+(d) tsar-tested: the "Observation aircraft" row (73.80, 54.90) is the same as the test site. Replace it with a real documented place (for example where the Tu-95V landed or where the Tu-16 flew from) or drop the row.
+
+FIX-3: Official sources. For ivy-mike, castle-bravo, tsar-tested, little-boy, fat-man, gadget and ivy-king, add at least 2 official or archival sources each (DOE, DTRA, NNSA, Los Alamos, National Park Service, Nuclear Museum, UN or CTBTO, or the Russian government or Rosatom for tsar-tested), with working URLs. Do not use Wikipedia as the only source for any row.
+
+FIX-4: One line each on yield: ivy-king 500 kt, ivy-mike 10.4 Mt, castle-bravo 15 Mt, tsar-tested 50 Mt, little-boy 15 kt, fat-man 21 kt, gadget 21 kt, davy-crockett 0.01-0.02 kt. Give the figure the official source (DOE or DTRA or Rosatom) states and its URL. If an official figure differs, report both. Do not average.
+
+End with a CHECKLIST: each fix FILLED or NOT_PUBLISHED(reason).
