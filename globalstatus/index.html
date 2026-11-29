@@ -359,6 +359,7 @@
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
   <link rel="stylesheet" href="/live-cams.css?v=20261128fix1" />
   <link rel="stylesheet" href="/hazard-sim.css?v=20261129b2" />
+  <link rel="stylesheet" href="/nuke-picker.css?v=20261129n1" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -1296,9 +1297,9 @@
       </div>
       <p class="effects-lede" id="effects-lede">Tap the globe to choose ground zero, then pick a weapon or type a yield and press Launch Nuke.</p>
       <form id="effects-calc" autocomplete="off">
-        <div class="effects-span">
-          <label for="effects-weapon">Weapon</label>
-          <select id="effects-weapon">
+        <div class="effects-span" id="nuke-picker-root">
+          <label>Weapon</label>
+          <select id="effects-weapon" class="nuke-select-hidden" aria-hidden="true" tabindex="-1">
         <option value="">Choose a weapon…</option>
         <option value="davy-crockett" data-amount="20" data-unit="0.001">&quot;Davy Crockett&quot; - smallest US bomb produced (20 t)</option>
         <option value="crude-terrorist" data-amount="100" data-unit="0.001">Crude nuclear terrorist weapon (100 t)</option>
@@ -1631,6 +1632,7 @@
   <script src="/mushroom-cloud.js?v=20261128mc2"></script>
   <script src="/nuke-damage.js?v=20261128nd3"></script>
   <script src="/effects-radius.js?v=20261128nd3"></script>
+  <script src="/nuke-picker.js?v=20261129n1"></script>
   <script src="/hazard-sim.js?v=20261129b2"></script>
   <script src="/quakes.js"></script>
   <script src="/sats.js"></script>
