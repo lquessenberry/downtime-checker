@@ -2289,6 +2289,7 @@ html[data-splash="video-v4"] #boot-still { position: absolute; z-index: 2; left:
 html[data-splash="video-v4"] #boot-still.is-on { opacity: 1; }
 html[data-splash="video-v4"] #boot-layers.is-ready.is-out { opacity: 0; transition: opacity 0.35s ease; }
 html[data-splash="video-v4"] #boot-splash .boot-log p.is-final { color: #fff; letter-spacing: 0.14em; font-weight: 700; animation: boot-final-pop 0.55s cubic-bezier(0.2, 1.3, 0.4, 1); transform-origin: left center; }
+html[data-splash="video-v4"] #boot-splash .boot-log p.is-tagline { animation: none; transform-origin: center center; min-height: 1.6em; }
 @keyframes boot-final-pop { 0% { opacity: 0; transform: scale(0.94); } 100% { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { html[data-splash="video-v4"] #boot-layers, html[data-splash="video-v4"] #boot-layers * { transition: none !important; animation: none !important; } }
 
@@ -2348,7 +2349,7 @@ html[data-splash="video-v4"] #boot-splash .boot-side { flex: 0 0 auto; width: 10
     max-width: none;
     max-height: none;
     object-fit: cover;
-    object-position: center;
+    object-position: center top; /* keep the satellite in frame when the pane is shorter than 16:9 */
   }
   html[data-splash="video-v4"] #boot-splash .boot-copy {
     grid-area: copy;
