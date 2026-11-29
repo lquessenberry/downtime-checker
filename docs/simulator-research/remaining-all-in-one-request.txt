@@ -1,0 +1,87 @@
+You are a public-information researcher for a hazard map website (public education). You will research the diseases, chemical agents and biological agents in the SECTION LIST at the bottom, in sections. Send ONE section per reply, then stop and wait for me to type "next". Start with section B1 now.
+
+PUBLIC SOURCES ONLY: CDC, WHO, ECDC, NIH/PubMed reviews, ATSDR, NIOSH, EPA, OPCW, UN, peer-reviewed reviews, government and museum archives. Every number needs a source URL and accessed date.
+
+SAFETY SCOPE (strict, leave all of this out): no LD50s, lethal or infectious doses, or exposure thresholds; no synthesis, production, culturing, enhancement, weaponization or dissemination details; no casualty estimates by area, release amount or dose; no locations of stockpiles, labs or facilities inside a country (country level only for possession). Historic incident totals may be given ONLY as a named source reports them.
+
+RULES TO NEVER SKIP ANYTHING
+1. Output EVERY item in the section, in order, each complete in the format below. Never merge, shorten, summarize, or write "same as above".
+2. Every field is either a real value or NOT_PUBLISHED(reason) / NOT_APPLICABLE. Never leave a field out, never invent a number. Search at least 3 sources before writing NOT_PUBLISHED.
+3. Every HISTORY and PINS row needs ONE real city or country with real decimal latitude and longitude (north/east positive, south/west negative). Never use 0,0, "global", "worldwide", "various", "ongoing" or a placeholder place. If an event has no single place, pick the place of the first documented case or drop the row.
+4. PINS_ORIGIN: a natural disease uses the first documented outbreak or discovery place (never NOT_APPLICABLE). A synthetic chemical uses NOT_APPLICABLE only if truly no origin place is published.
+5. PINS_POSSESSION: only when a source that names THIS agent says a country had a program or stockpile; otherwise NOT_PUBLISHED. Industrial chemicals and plain diseases: NOT_APPLICABLE. Country level only, no facilities.
+6. SPREADS_PERSON_TO_PERSON must be exactly yes, limited, or no. "limited" needs a full SPREAD_MODEL with R0 below 1. "no" needs NON_SPREADING_HAZARD_SCALE and no SPREAD_MODEL.
+7. Every URL must be a real page you opened. Give 5-8 SOURCES per item. Do not cite a page that does not name the item.
+8. Fast chemicals: use fractional day numbers (for example 0.01 = about 15 minutes) in step day numbers where the real time scale is minutes or hours.
+9. Do not switch to a shorter format at any point, even for long sections. If you run low on space, stop after the last COMPLETE item, write CONTINUE_FROM: <next item>, and wait for me to type "next".
+10. End every reply with a CHECKLIST: the items requested, the items delivered, and confirmation that every item has every field, real coordinates and working URLs.
+
+FORMAT (repeat per item, items separated by a line of =====):
+
+ID: (short lowercase, hyphens)
+NAME:
+TYPE: disease | chemical | biological
+SPREADS_PERSON_TO_PERSON: yes | no | limited
+AGENT:
+CLASS_LINE: (one short line)
+FACTS: (6-8 lines "label: value", each value under 120 characters)
+- type: / - who is affected: / - how it enters the body: / - incubation: / - illness length: / - case fatality: / - vaccine or antidote: / - classification:
+OVERVIEW: (2-3 sentences)
+WHAT_IT_DOES_IN_THE_BODY: (2-3 sentences)
+SYMPTOMS: (4-8 lines starting "- ")
+HOW_IT_SPREADS: (3-5 lines "- ", general terms)
+TREATMENT: (3-5 lines "- ", general terms)
+PROTECTIVE_ACTIONS: (3-5 lines "- ")
+PERSON_STEPS: (exactly 5 lines for ONE patient, exposure to outcome:
+label | starts_on_day | ends_on_day | text (under 200 characters) | untreated_days_to_outcome_low | untreated_days_to_outcome_high
+Last two fields NONE on the final step, and on every step if the item does not spread person to person.)
+SPREAD_STEPS: (exactly 5 lines covering the real outbreak or incident:
+label (Hour 1, Day 3, Week 2...) | day_number_from_start | caption (under 320 characters, plain language))
+NON_SPREADING_HAZARD_SCALE: (ONLY for chemicals, toxins and non-spreading items: 5 numbers 0 to 1, never rising, e.g. 1.0, 0.8, 0.5, 0.3, 0.1)
+SPREAD_MODEL: (ONLY for yes or limited. Fields: R0_LOW, R0_TYPICAL, R0_HIGH, R0_SETTING, SERIAL_INTERVAL_DAYS, CONTAGIOUS_FROM (before_symptoms|symptom_onset|late_illness), INFECTIOUS_PERIOD_DAYS, CFR_WITH_CARE (0 to 1), CFR_WITH_CARE_SETTING, CFR_WITHOUT_CARE (0 to 1), CFR_WITHOUT_CARE_SETTING, DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS, INTERVENTION_R_REDUCTION_PERCENT, DAYS_TO_CONTROL_AFTER_INTERVENTIONS, LARGEST_OUTBREAK_NAME, LARGEST_OUTBREAK_CASES, LARGEST_OUTBREAK_DEATHS, LARGEST_OUTBREAK_DURATION_DAYS, SPREAD_MODEL_SOURCES. Any not published: NOT_PUBLISHED(reason).)
+HISTORY: (3-6 lines: name | years | place (city, region, country) | latitude | longitude | summary (under 200 characters) | source URL)
+PINS_ORIGIN: (1 line, same format)
+PINS_DEVELOPED: (chemical weapons only, else NOT_APPLICABLE)
+PINS_POSSESSION: (one line per country: country | status (declared|reported|suspected) | summary | as_of (YYYY-MM) | source name | source URL | ended, or NOT_APPLICABLE / NOT_PUBLISHED)
+SOURCES: (5-8 lines: title | publisher | https URL | accessed YYYY-MM-DD)
+
+SECTION LIST (one per reply, wait for "next"):
+B1: anthrax-cutaneous, anthrax-gastrointestinal, epsilon-toxin (Clostridium perfringens epsilon toxin)
+B2: melioidosis, psittacosis, staphylococcal-enterotoxin-b
+B3: guanarito, sabia, chapare, lujo
+B4: hemorrhagic-fever-renal-syndrome (Hantaan, Dobrava, Puumala), machupo, junin
+B5: andes-virus, hendra-virus, kyasanur-forest-disease, omsk-hemorrhagic-fever
+C1: cyanogen-chloride, arsine, bz, cs-gas
+C2: cn-gas, oc-pepper-spray, adamsite, diphenylchloroarsine
+C3: diphenylcyanoarsine, fentanyl-derivative-aerosol (public history only, no composition or delivery detail), ammonia-anhydrous, methyl-isocyanate
+C4: hydrogen-sulfide, sulfur-dioxide, hydrogen-fluoride, ethylene-oxide
+C5: hydrogen-chloride, phosphine, bromine, fluorine
+C6: nitrogen-dioxide, formaldehyde, acrolein, carbon-monoxide
+C7: chlorine-dioxide, methyl-mercaptan, methyl-bromide, acrylonitrile
+C8: vinyl-chloride, toluene-diisocyanate, sulfur-trioxide-oleum, hydrazine
+C9: titanium-tetrachloride, phosphorus-trichloride, nickel-carbonyl, organophosphate-pesticides
+D1: tuberculosis, mdr-xdr-tuberculosis, influenza-1957-h2n2, influenza-1968-h3n2
+D2: influenza-2009-h1n1, influenza-h5n1, influenza-h7n9, chickenpox
+D3: adenovirus-severe, legionnaires-disease, histoplasmosis, diphtheria
+D4: meningococcal-disease, pertussis, rsv, human-metapneumovirus
+D5: parainfluenza, hib, invasive-group-a-strep, pneumococcal-disease
+D6: rubella, mumps, leprosy, enterovirus-a71
+D7: enterovirus-d68, mycoplasma-pneumoniae, hepatitis-b, hepatitis-c
+D8: hepatitis-d, b-virus, syphilis, c-difficile
+D9: mrsa-invasive-staph-aureus, rat-bite-fever, kuru, malaria-falciparum
+D10: malaria-knowlesi, malaria-vivax-ovale, japanese-encephalitis, plague-septicemic
+D11: epidemic-typhus, murine-typhus, scrub-typhus, rocky-mountain-spotted-fever
+D12: mediterranean-spotted-fever, sleeping-sickness-gambiense, sleeping-sickness-rhodesiense, chagas-disease
+D13: visceral-leishmaniasis, babesiosis, tick-borne-encephalitis, western-equine-encephalitis
+D14: venezuelan-equine-encephalitis, st-louis-encephalitis, murray-valley-encephalitis, la-crosse-encephalitis
+D15: powassan-virus, sfts, oropouche-virus, louse-borne-relapsing-fever
+D16: tick-borne-relapsing-fever, oroya-fever (carrion's disease), ehrlichiosis-anaplasmosis, schistosomiasis
+D17: typhoid-fever, paratyphoid-fever, polio, hepatitis-a
+D18: hepatitis-e, shigellosis, rotavirus, amebic-dysentery
+D19: cryptosporidiosis, nontyphoidal-salmonella, shiga-toxin-e-coli, listeriosis
+D20: campylobacteriosis, norovirus, vibrio-vulnificus, naegleria-fowleri
+D21: toxoplasmosis, neurocysticercosis, echinococcosis, strongyloidiasis
+D22: variant-cjd, enteritis-necroticans (pigbel)
+Already done, do NOT redo: ebola, marburg, lassa, nipah, smallpox, anthrax-inhalational, bubonic and pneumonic plague, covid-19, 1918 flu, seasonal flu, measles, cholera, hiv, rabies, mpox, dengue, yellow fever, west nile, zika, chikungunya, rift valley fever, crimean-congo, sars, mers, hantavirus pulmonary syndrome, tularemia, brucellosis, glanders, q fever, ricin, botulinum, eastern equine encephalitis, and the chemicals VX, sarin, tabun, soman, novichok, sulfur mustard, nitrogen mustard, lewisite, chlorine, phosgene, diphosgene, phosgene oxime, cyclosarin, chloropicrin, hydrogen cyanide, chloropicrin.
+
+Begin with section B1 now. Reply with B1 only, then wait.
