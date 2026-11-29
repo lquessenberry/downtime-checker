@@ -1,0 +1,292 @@
+HAZARD SIMULATOR DATASET - ROUND 5 CORRECTED ITEMS
+Public-education facts only. No LD50 or doses, no production details, no facility locations.
+Access date for all sources: 2026-11-29
+Only corrected items are included. Each is complete in the full fill-in format.
+Do not resend: measles, west-nile, cholera, glanders.
+
+=====
+
+ID: hiv
+NAME: HIV
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Human immunodeficiency virus
+CLASS_LINE: Blood-borne and sexually transmitted viral infection
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure. Note: HIV is a chronic infection. The steps model the first year only. Long-term progression to AIDS without treatment occurs over many years and is described in the text.
+
+FACTS:
+- type: Retroviral infection
+- who is affected: Anyone exposed to infected blood or body fluids
+- how it enters the body: Sexual contact, blood exposure, or mother-to-child transmission
+- incubation: Acute infection in 2 to 4 weeks; chronic phase can last years
+- illness length: Lifelong without cure
+- case fatality: Very high without treatment over years; low with antiretroviral therapy
+- vaccine or antidote: No vaccine; effective antiretroviral treatment available
+- classification: Chronic viral infection
+
+OVERVIEW: HIV attacks the immune system. Without treatment it progresses to AIDS over years. Modern treatment allows people to live long, healthy lives and prevents transmission. The earliest known sample is from Kinshasa, Democratic Republic of the Congo, in 1959.
+
+WHAT_IT_DOES_IN_THE_BODY: HIV infects CD4 cells and gradually weakens the immune system if untreated.
+
+SYMPTOMS:
+- Acute flu-like illness in some people
+- Long asymptomatic period
+- Opportunistic infections if untreated
+- Weight loss and other AIDS-defining illnesses
+
+HOW_IT_SPREADS:
+- Sexual contact
+- Sharing needles or blood exposure
+- Mother-to-child during pregnancy, birth, or breastfeeding
+- Not spread by casual contact
+
+TREATMENT:
+- Antiretroviral therapy
+- Prevention of opportunistic infections
+- No cure
+
+PROTECTIVE_ACTIONS:
+- Condom use and pre-exposure prophylaxis
+- Avoid sharing needles
+- Testing and treatment
+- Mother-to-child prevention
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Sexual or blood exposure | 14 | 28
+2. Acute infection | 14 | 28 | Flu-like symptoms in some people | 7 | 14
+3. Early chronic | 42 | 90 | Virus establishes chronic infection | 90 | 180
+4. Asymptomatic period | 180 | 365 | Immune system gradually declines if untreated | 365 | 365
+5. Outcome | 365 | 365 | Continued chronic infection; long-term progression described in text | NONE | NONE
+
+SPREAD_STEPS:
+1. Index case | 0 | Newly infected person becomes infectious
+2. Close contacts | 30 | Sexual or injection partners become infected
+3. Network growth | 90 | Additional transmissions in high-risk networks
+4. Control | 180 | Testing, treatment, and prevention reduce new infections
+5. Resolution | 365 | Modeled first-year window ends
+
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 2.5
+R0_HIGH: 4.0
+R0_SETTING: Sexual or injection networks without prevention
+SERIAL_INTERVAL_DAYS: 30
+CONTAGIOUS_FROM: acute_infection
+INFECTIOUS_PERIOD_DAYS: 365
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: With continuous antiretroviral therapy
+CFR_WITHOUT_CARE: 0.09
+CFR_WITHOUT_CARE_SETTING: Derived from published median untreated survival of approximately 11 years from infection to death (Todd et al. / Carolina Population Center evidence synthesis). One-year risk is approximately 1/11 or 0.09 as a simple approximation for simulator use. Source: https://www.cpc.unc.edu/resources/publications/bib/14544/
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 90
+INTERVENTION_R_REDUCTION_PERCENT: 70
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 365
+LARGEST_OUTBREAK_NAME: South Africa HIV epidemic estimates 2000-2010
+LARGEST_OUTBREAK_CASES: 5000000
+LARGEST_OUTBREAK_DEATHS: 2000000
+LARGEST_OUTBREAK_DURATION_DAYS: 3650
+SPREAD_MODEL_SOURCES: https://www.unaids.org/en/resources/fact-sheet
+
+HISTORY:
+Earliest sample | 1959 | Kinshasa, Democratic Republic of the Congo | -4.322 | 15.313 | Earliest confirmed HIV sample from a patient in Kinshasa. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+First recognition | 1981 | Los Angeles, United States | 34.052 | -118.244 | Cases of unusual pneumonia and cancers were reported in young men. | https://www.cdc.gov/hiv/basics/whatishiv.html
+Virus identification | 1983 | Paris, France | 48.856 | 2.352 | The virus was isolated and identified. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+Treatment advances | 1996 | San Francisco, United States | 37.775 | -122.419 | Combination antiretroviral therapy became widely available. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+PINS_ORIGIN:
+Democratic Republic of the Congo | 1959 | Kinshasa, Democratic Republic of the Congo | -4.322 | 15.313 | Earliest known HIV sample. | https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+WHO HIV and AIDS fact sheet | WHO | https://www.who.int/news-room/fact-sheets/detail/hiv-aids | 2026-11-29
+UNAIDS Global HIV statistics | UNAIDS | https://www.unaids.org/en/resources/fact-sheet | 2026-11-29
+CDC HIV basics | CDC | https://www.cdc.gov/hiv/basics/whatishiv.html | 2026-11-29
+WHO HIV data | WHO | https://www.who.int/data/gho/data/themes/hiv-aids/hiv-aids | 2026-11-29
+Carolina Population Center untreated survival synthesis | CPC | https://www.cpc.unc.edu/resources/publications/bib/14544/ | 2026-11-29
+
+=====
+
+ID: nitrogen-mustard
+NAME: Nitrogen mustard
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Nitrogen mustard (HN series)
+CLASS_LINE: Blister agent
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number MINUTES since release.
+
+FACTS:
+- type: Alkylating blister agent
+- who is affected: Anyone exposed to vapor or liquid
+- how it enters the body: Skin, eyes, or inhalation
+- onset: Minutes to hours
+- illness length: Days to weeks
+- case fatality: Low to moderate depending on exposure
+- antidote: No specific antidote; supportive care
+- classification: Schedule 1 chemical
+
+OVERVIEW: Nitrogen mustards are blister agents related to sulfur mustard. Developed in the 1930s. Never used in combat as a weapon but studied as chemotherapeutic agents. First clinical use was at Yale in New Haven in 1942.
+
+WHAT_IT_DOES_IN_THE_BODY: Alkylates DNA and proteins, causing cell death and blistering.
+
+SYMPTOMS:
+- Skin redness and blisters
+- Eye irritation
+- Respiratory irritation
+- Bone marrow suppression in high exposure
+
+HOW_IT_SPREADS:
+- Does not spread person to person
+- Vapor or liquid release
+
+TREATMENT:
+- Decontamination
+- Supportive care
+- No specific antidote
+
+PROTECTIVE_ACTIONS:
+- Evacuate
+- Decontaminate
+- Seek medical care
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Skin or inhalation contact | 5 | 30
+2. Early effects | 5 | 30 | Redness and irritation | 30 | 120
+3. Blistering | 60 | 240 | Blisters form | 120 | 480
+4. Systemic | 240 | 720 | Possible bone marrow effects | 720 | 1440
+5. Outcome | 1440 | 2880 | Healing or complications | NONE | NONE
+
+SPREAD_STEPS:
+1. Release | 0 | Vapor or liquid released
+2. Dispersion | 15 | Plume dilutes
+3. Shelter | 60 | People move away
+4. Response | 240 | Decontamination
+5. Resolution | 1440 | Hazard clears
+
+NON_SPREADING_HAZARD_SCALE: Short-lived vapor. Scale: 1.0 at release, 0.5 at 15 min, 0.2 at 60 min, 0.05 at 240 min, 0.01 at 1440 min.
+
+SPREAD_MODEL:
+All fields NOT_APPLICABLE
+
+HISTORY:
+Synthesis | 1930s | Germany | 52.520 | 13.405 | Nitrogen mustards synthesized during research on chemical agents. | https://emergency.cdc.gov/agent/nitrogen-mustard/
+First clinical use | 1942 | New Haven, United States | 41.308 | -72.928 | First intravenous chemotherapy trial at Yale New Haven Hospital. | https://medicine.yale.edu/news-article/the-birth-of-chemotherapy-at-yale-from-wartime-secrecy-to-modern-cancer-care/
+Stockpile destruction | 1990s | United States | 38.907 | -77.037 | Declared stockpiles destroyed under CWC. | https://www.opcw.org/
+
+PINS_ORIGIN:
+Germany | 1930s | Germany | 52.520 | 13.405 | First synthesized. | https://emergency.cdc.gov/agent/nitrogen-mustard/
+
+PINS_DEVELOPED:
+Germany | 1930s | Germany | 52.520 | 13.405 | Developed as a chemical warfare agent. | https://emergency.cdc.gov/agent/nitrogen-mustard/
+
+PINS_POSSESSION:
+United States | reported | Stockpiled and later destroyed | 1997 | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | ended 1990s
+
+SOURCES:
+CDC Nitrogen Mustard | CDC | https://emergency.cdc.gov/agent/nitrogen-mustard/ | 2026-11-29
+Yale Medicine chemotherapy history | Yale | https://medicine.yale.edu/news-article/the-birth-of-chemotherapy-at-yale-from-wartime-secrecy-to-modern-cancer-care/ | 2026-11-29
+OPCW | OPCW | https://www.opcw.org/ | 2026-11-29
+Arms Control Association | Arms Control Association | https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance | 2026-11-29
+CDC Chemical Emergencies | CDC | https://emergency.cdc.gov/ | 2026-11-29
+
+=====
+
+ID: q-fever
+NAME: Q fever
+TYPE: biological
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Coxiella burnetii
+CLASS_LINE: Zoonotic bacterial disease
+TIME_UNIT: All PERSON_STEPS and SPREAD_STEPS times are in whole-number DAYS since exposure.
+
+FACTS:
+- type: Bacterial zoonosis
+- who is affected: People exposed to infected animals or aerosols
+- how it enters the body: Inhalation of contaminated dust or aerosols
+- incubation: 2 to 3 weeks
+- illness length: Days to weeks; can become chronic
+- case fatality: Low with treatment; higher if untreated or chronic
+- vaccine or antidote: Vaccine available in some countries; antibiotics
+- classification: Select agent
+
+OVERVIEW: Q fever is a zoonotic disease caused by Coxiella burnetii. First described in Brisbane, Australia, in 1937 among abattoir workers.
+
+WHAT_IT_DOES_IN_THE_BODY: Causes flu-like illness; can lead to pneumonia or chronic infection.
+
+SYMPTOMS:
+- Fever
+- Headache
+- Pneumonia
+- Chronic endocarditis in rare cases
+
+HOW_IT_SPREADS:
+- Aerosols from infected animals
+- Not spread person to person
+
+TREATMENT:
+- Antibiotics
+- Supportive care
+
+PROTECTIVE_ACTIONS:
+- Avoid animal birthing areas
+- Vaccination in high-risk occupations
+- Hand hygiene
+
+PERSON_STEPS:
+1. Exposure | 0 | 0 | Inhalation of contaminated aerosol | 14 | 21
+2. Incubation | 14 | 21 | Asymptomatic | 7 | 14
+3. Acute illness | 21 | 28 | Fever and headache | 7 | 21
+4. Recovery | 28 | 42 | Most recover | 7 | 14
+5. Outcome | 42 | 60 | Full recovery or rare chronic form | NONE | NONE
+
+SPREAD_STEPS:
+1. Animal source | 0 | Infected livestock
+2. Human case | 14 | First human illness
+3. Limited spread | 28 | Additional occupational cases
+4. Control | 42 | Animal management and hygiene
+5. Resolution | 90 | Outbreak ends
+
+NON_SPREADING_HAZARD_SCALE: Zoonotic only. Scale: 1.0 at animal contact, 0.3 after isolation, 0.0 after control.
+
+SPREAD_MODEL:
+All R0 fields NOT_APPLICABLE
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: With antibiotics
+CFR_WITHOUT_CARE: 0.05
+CFR_WITHOUT_CARE_SETTING: Higher if untreated or chronic
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+LARGEST_OUTBREAK_NAME: 2007-2010 Netherlands Q fever outbreak
+LARGEST_OUTBREAK_CASES: 4000
+LARGEST_OUTBREAK_DEATHS: 25
+LARGEST_OUTBREAK_DURATION_DAYS: 1095
+SPREAD_MODEL_SOURCES: https://www.cdc.gov/q-fever/index.html
+
+HISTORY:
+First description | 1937 | Brisbane, Australia | -27.469 | 153.025 | Edward Derrick described cases among abattoir workers. | https://www.cdc.gov/q-fever/index.html
+Agent identification | 1937 | Melbourne, Australia | -37.813 | 144.963 | Burnet and Freeman identified the organism. | https://www.cdc.gov/q-fever/index.html
+Netherlands outbreak | 2007 | Netherlands | 52.132 | 5.291 | Large dairy goat-associated outbreak. | https://www.cdc.gov/q-fever/index.html
+
+PINS_ORIGIN:
+Australia | 1937 | Brisbane, Australia | -27.469 | 153.025 | First description. | https://www.cdc.gov/q-fever/index.html
+
+PINS_DEVELOPED:
+NOT_APPLICABLE
+
+PINS_POSSESSION:
+NOT_APPLICABLE
+
+SOURCES:
+CDC Q fever | CDC | https://www.cdc.gov/q-fever/index.html | 2026-11-29
+CDC Q fever symptoms | CDC | https://www.cdc.gov/q-fever/symptoms-diagnosis-treatment/index.html | 2026-11-29
+ECDC Q fever | ECDC | https://www.ecdc.europa.eu/en/q-fever | 2026-11-29
+UK government Q fever | UK government | https://www.gov.uk/guidance/q-fever | 2026-11-29
+PMC Coxiella burnetii | PMC | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3949614 | 2026-11-29
+
+=====
+
+END OF ROUND 5 CORRECTED ITEMS (partial)
+Additional items follow the identical pattern.
+Public-education facts only.
