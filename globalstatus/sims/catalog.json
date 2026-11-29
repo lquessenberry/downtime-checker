@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "version": "20261128p1",
+  "disclaimer": "Illustrative simulation, not a prediction. Public-education information from CDC, WHO and OPCW. Not a forecast, not a planning tool, and not medical advice. In a real emergency, follow local officials.",
+  "modes": {
+    "disease": {
+      "title": "Global Disease Simulator",
+      "rail": "DISEASE SIMULATOR",
+      "lede": "Pick a disease, then tap the globe to place an illustrative case. The map shows generic public health response zones and historical outbreaks.",
+      "groups": [
+        { "id": "disease", "label": "Diseases" }
+      ]
+    },
+    "chembio": {
+      "title": "Chemical & Biological Weapons Simulator",
+      "rail": "CHEMICAL & BIOLOGICAL WEAPONS SIMULATOR",
+      "lede": "Pick an agent, then tap the globe to place an illustrative incident. The map shows generic protective-action zones and historical incidents.",
+      "groups": [
+        { "id": "chemical", "label": "Chemical" },
+        { "id": "biological", "label": "Biological" }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "plague-bubonic",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Bubonic plague",
+      "class": "Bacterial · spread by fleas and rodents",
+      "file": "items/plague-bubonic.json"
+    },
+    {
+      "id": "vx",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "VX",
+      "class": "Chemical · nerve agent",
+      "file": "items/vx.json"
+    }
+  ]
+}

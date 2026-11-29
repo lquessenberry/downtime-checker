@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "vx",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "VX",
+  "class": "Chemical · nerve agent",
+  "agent": "VX nerve agent (human-made, banned under the Chemical Weapons Convention)",
+  "color": "#e879f9",
+  "facts": [
+    { "k": "Type", "v": "Nerve agent, one of the most toxic chemical warfare agents" },
+    { "k": "Looks like", "v": "Oily, amber liquid with no smell or taste" },
+    { "k": "Exposure", "v": "Skin or eye contact, breathing vapor, or contaminated food or water" },
+    { "k": "Onset", "v": "Seconds to hours, depending on how a person was exposed" },
+    { "k": "Persistence", "v": "Evaporates slowly; can stay on surfaces for days to months" },
+    { "k": "Contagious", "v": "No. It is a chemical, not an infection" }
+  ],
+  "overview": "VX is a human-made chemical warfare agent and one of the most toxic nerve agents. It is an oily, amber liquid with no smell or taste that evaporates about as slowly as motor oil, so it can stay on surfaces for a long time. Producing or stockpiling it is banned under the Chemical Weapons Convention, and it is listed in the treaty's strictest category (Schedule 1).",
+  "affects": "Like all nerve agents, VX stops an enzyme the nervous system needs to switch muscles and glands off. Muscles keep firing and glands keep producing fluid, so people sweat, drool and twitch, and can eventually become too tired to keep breathing. Effects depend on how a person was exposed, for how long, and how much.",
+  "symptoms": [
+    "Runny nose, watery eyes, eye pain and blurred vision",
+    "Small, pinpoint pupils",
+    "Drooling and heavy sweating",
+    "Cough, chest tightness, wheezing and fast breathing",
+    "Nausea, vomiting, diarrhea and stomach pain",
+    "Muscle twitching where VX touched the skin",
+    "Headache, confusion, drowsiness and weakness",
+    "Large exposures: loss of consciousness, convulsions, paralysis and breathing failure"
+  ],
+  "transmission": [
+    "Touching liquid VX, or touching surfaces, clothing or objects with VX on them",
+    "Breathing VX vapor; the vapor is heavier than air and settles in low areas",
+    "Eating food or drinking water that has VX in it",
+    "VX is not contagious, but people with VX on their clothes or skin can expose others until they are cleaned"
+  ],
+  "treatment": [
+    "Remove VX from the body as soon as possible: take off clothing and wash the skin",
+    "Antidotes are available in hospitals and from trained emergency teams and work best when given quickly",
+    "Hospitals give supportive care, such as help with breathing",
+    "People exposed to small amounts usually recover; some people with larger exposures have long-lasting weakness or nerve pain"
+  ],
+  "protective": [
+    "Get away from the area and get to fresh air",
+    "If the release is outdoors and you can get inside, shelter in place: close windows and turn off fans and ventilation",
+    "If you cannot get inside or leave, go to the highest ground you can, because VX vapor sinks",
+    "If the release is indoors, get out of the building",
+    "Take off clothing without pulling it over your head, bag it, blot any liquid off your skin, and wash with soap and water",
+    "Rinse burning eyes with lukewarm water for 10 to 15 minutes",
+    "Call 911 or poison control (1-800-222-1222 in the US) and follow instructions from local officials"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "Responders keep everyone out. Only trained teams in protective gear go in, to rescue people and start cleanup.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "Officials tell people to shelter in place (indoors, windows closed, ventilation off) or to evacuate. People who may have been exposed are cleaned (decontaminated) and checked.",
+      "color": "#e879f9",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "Follow emergency alerts and local officials. Avoid low-lying areas and do not enter the zones closer in.",
+      "color": "#60a5fa",
+      "r": 1
+    }
+  ],
+  "stages_title": "How an incident unfolds",
+  "stages": [
+    {
+      "id": "release",
+      "label": "Incident",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "VX has no smell, so people may not know they were exposed until symptoms begin."
+    },
+    {
+      "id": "vapor",
+      "label": "Early signs",
+      "when": "Seconds to minutes (vapor)",
+      "zone": "isolate",
+      "text": "Breathing vapor causes signs quickly: runny nose, watery eyes, pinpoint pupils, blurred vision, drooling, sweating, cough and chest tightness."
+    },
+    {
+      "id": "skin",
+      "label": "Skin contact",
+      "when": "Minutes to hours (liquid)",
+      "zone": "protect",
+      "text": "Liquid on the skin can take longer to cause effects: sweating and twitching where it touched, then nausea, vomiting, weakness and confusion."
+    },
+    {
+      "id": "response",
+      "label": "Get away, get clean, get help",
+      "when": "As fast as possible",
+      "zone": "protect",
+      "text": "Leave the area or shelter in place, remove clothing, wash with soap and water, and get medical help. Antidotes and supportive care are given by trained teams."
+    },
+    {
+      "id": "after",
+      "label": "Cleanup",
+      "when": "Days to months",
+      "zone": "watch",
+      "text": "VX evaporates slowly and can stay on surfaces. Specialist teams decontaminate the area. Follow officials about when it is safe to return."
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    { "name": "VX developed", "years": "Early 1950s", "place": "Porton Down, England", "lat": 51.13, "lon": -1.7, "summary": "VX belongs to the 'V-series' of nerve agents, discovered by British chemists in the early 1950s and developed at the UK's Porton Down research site. The UK later gave up its chemical weapons." },
+    { "name": "Skull Valley sheep deaths", "years": "1968", "place": "Skull Valley, Utah", "lat": 40.35, "lon": -112.75, "summary": "Thousands of sheep died in Skull Valley after an open-air VX test at nearby Dugway Proving Ground went wrong. The incident fueled public opposition to US chemical weapons testing." },
+    { "name": "Aum Shinrikyo VX attacks", "years": "1994–1995", "place": "Osaka, Japan", "lat": 34.69, "lon": 135.5, "summary": "Members of the Aum Shinrikyo cult attacked several individuals with VX, killing one person. The same group carried out the 1995 Tokyo subway sarin attack." },
+    { "name": "Kim Jong-nam assassination", "years": "2017", "place": "Kuala Lumpur International Airport, Malaysia", "lat": 2.745, "lon": 101.71, "summary": "Kim Jong-nam, the half-brother of North Korea's leader, was killed with VX in an airport terminal. Malaysian authorities identified VX as the agent." },
+    { "name": "Chemical Weapons Convention", "years": "1997", "place": "OPCW, The Hague, Netherlands", "lat": 52.09, "lon": 4.28, "summary": "The treaty banning chemical weapons entered into force in 1997. The Organisation for the Prohibition of Chemical Weapons (OPCW) checks that member states destroy their stockpiles. VX is in the treaty's strictest category." },
+    { "name": "Last US stockpile destroyed", "years": "2023", "place": "Blue Grass Army Depot, Kentucky", "lat": 37.69, "lon": -84.22, "summary": "The United States finished destroying its declared chemical weapons stockpile, including its last VX, in July 2023. The OPCW confirmed the destruction of all declared chemical weapons stockpiles that year." }
+  ],
+  "sources": [
+    { "title": "VX: Chemical Emergencies", "publisher": "CDC", "url": "https://emergency.cdc.gov/agent/vx/basics/facts.asp", "accessed": "2026-11-28" },
+    { "title": "What is a Chemical Weapon?", "publisher": "OPCW", "url": "https://www.opcw.org/our-work/what-chemical-weapon", "accessed": "2026-11-28" },
+    { "title": "Chemical Weapons Convention, Annex on Chemicals (Schedule 1)", "publisher": "OPCW", "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1", "accessed": "2026-11-28" },
+    { "title": "Emergency Response Guidebook (ERG)", "publisher": "US DOT PHMSA", "url": "https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg", "accessed": "2026-11-28" }
+  ],
+  "last_reviewed": "2026-11-28"
+}
