@@ -91,14 +91,14 @@
       "r": 1
     }
   ],
-  "stages_title": "How an incident unfolds",
+  "stages_title": "One exposed person's course",
   "stages": [
     {
       "id": "release",
-      "label": "Incident",
+      "label": "Exposure",
       "when": "Start",
       "zone": "isolate",
-      "text": "VX has no smell, so people may not know they were exposed until symptoms begin."
+      "text": "VX has no smell, so a person may not know they were exposed until symptoms begin."
     },
     {
       "id": "vapor",
@@ -122,11 +122,11 @@
       "text": "Leave the area or shelter in place, remove clothing, wash with soap and water, and get medical help. Antidotes and supportive care are given by trained teams."
     },
     {
-      "id": "after",
-      "label": "Cleanup",
-      "when": "Days to months",
+      "id": "recovery",
+      "label": "Recovery",
+      "when": "Days to weeks",
       "zone": "watch",
-      "text": "VX evaporates slowly and can stay on surfaces. Specialist teams decontaminate the area. Follow officials about when it is safe to return."
+      "text": "With fast decontamination and medical care, many people recover. Severe exposure can be life-threatening, and some people need follow-up care (CDC)."
     }
   ],
   "history_title": "Historical incidents",
