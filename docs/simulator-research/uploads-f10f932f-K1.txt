@@ -1,0 +1,98 @@
+ID: little-boy
+NAME: Little Boy
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1945
+ORIGIN_YEAR_MEANS: first (and only combat) use
+STATUS_LINE: Used 1945, out of service 1950
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · gravity bomb · 15 kt
+DETAILS: Little Boy was developed by the Manhattan Project at Los Alamos Laboratory under J. Robert Oppenheimer as a uranium gun-type fission weapon. Components were assembled on Tinian Island in the Mariana Islands in late July 1945 after the Trinity test confirmed the parallel plutonium design. It was dropped from the B-29 Enola Gay on Hiroshima, Japan, on 6 August 1945, becoming the first nuclear weapon used in warfare. Public yield estimates are consistently reported near 15 kt of TNT equivalent (some modern reassessments give approximately 16 kt). A small number of additional assemblies were produced after the war but all were retired by November 1950 as more efficient designs entered the stockpile.
+HISTORY: 
+Hiroshima hypocenter | 1945 | Hiroshima, Hiroshima Prefecture, Japan | 34.3946 | 132.4548 | First combat use; detonated ~580–600 m above Shima Hospital area | https://ahf.nuclearmuseum.org/ahf/history/little-boy-and-fat-man/
+Tinian assembly | 1945 | Tinian, Northern Mariana Islands | 15.0 | 145.6 | Final assembly of combat unit prior to Hiroshima mission | https://www.osti.gov/opennet/manhattan-project-history/Processes/BombTesting/assembly.html
+Los Alamos design | 1943–1945 | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Primary design and component testing site | https://discover.lanl.gov/publications/the-vault/the-vault-2023/a-tale-of-two-bomb-designs/
+Post-war production | 1946–1950 | United States (multiple sites) | NOT_PUBLISHED (no single public site coordinate published) | Additional assemblies produced then retired | https://en.wikipedia.org/wiki/Little_Boy
+Retirement | 1950 | United States | NOT_PUBLISHED (no specific site) | Last units retired November 1950 | https://www.britannica.com/topic/Little-Boy
+NOTE: Yield commonly cited as 15 kt; DS02 reassessment supports ~16 kt ±2 kt. CONFIDENCE: high on combat use and 1950 retirement; medium on exact post-war production numbers.
+SOURCES: 
+Little Boy and Fat Man | Atomic Heritage Foundation | https://ahf.nuclearmuseum.org/ahf/history/little-boy-and-fat-man/ | accessed 2026-11-29
+Little Boy | Britannica | https://www.britannica.com/topic/Little-Boy | accessed 2026-11-29
+Manhattan Project assembly history | OSTI | https://www.osti.gov/opennet/manhattan-project-history/Processes/BombTesting/assembly.html | accessed 2026-11-29
+A Tale of Two Bomb Designs | LANL | https://discover.lanl.gov/publications/the-vault/the-vault-2023/a-tale-of-two-bomb-designs/ | accessed 2026-11-29
+Little Boy | Wikipedia | https://en.wikipedia.org/wiki/Little_Boy | accessed 2026-11-29
+
+=====
+ID: fat-man
+NAME: Fat Man
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1945
+ORIGIN_YEAR_MEANS: first combat use (prototype tested as Gadget)
+STATUS_LINE: Used 1945, out of service 1950
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · gravity bomb · 21 kt
+DETAILS: Fat Man was the Manhattan Project’s plutonium implosion-type weapon designed at Los Alamos. Its design was proof-tested as the Gadget at Trinity on 16 July 1945. The combat unit was assembled on Tinian and dropped from the B-29 Bockscar on Nagasaki, Japan, on 9 August 1945, the second and final nuclear weapon used in war. Public sources consistently list the yield as approximately 21 kt of TNT equivalent. Roughly 120 additional Mark III Fat Man units were produced between 1947 and 1949; all were retired in 1950 when superseded by the Mark 4.
+HISTORY: 
+Nagasaki hypocenter | 1945 | Nagasaki, Nagasaki Prefecture, Japan | 32.7738 | 129.8633 | Combat detonation ~500 m above the city | https://www.britannica.com/topic/Fat-Man
+Tinian assembly | 1945 | Tinian, Northern Mariana Islands | 15.0 | 145.6 | Final assembly and loading for Nagasaki mission | https://ahf.nuclearmuseum.org/ahf/history/little-boy-and-fat-man/
+Los Alamos design | 1943–1945 | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Implosion design development | https://discover.lanl.gov/publications/the-vault/the-vault-2023/a-tale-of-two-bomb-designs/
+Trinity prototype | 1945 | Trinity Site, New Mexico, United States | 33.6773 | -106.4754 | Proof test of the design (Gadget) | https://www.britannica.com/topic/Trinity-test
+Retirement | 1950 | United States | NOT_PUBLISHED (no specific site) | Mark III units retired 1950 | https://en.wikipedia.org/wiki/Fat_Man
+NOTE: Yield range in early reports 18–25 kt; modern consensus and official figures center on 21 kt. CONFIDENCE: high.
+SOURCES: 
+Fat Man | Britannica | https://www.britannica.com/topic/Fat-Man | accessed 2026-11-29
+Little Boy and Fat Man | Atomic Heritage Foundation | https://ahf.nuclearmuseum.org/ahf/history/little-boy-and-fat-man/ | accessed 2026-11-29
+Fat Man | Wikipedia | https://en.wikipedia.org/wiki/Fat_Man | accessed 2026-11-29
+Special Mission 16 | White Sands Missile Range Museum | https://wsmrmuseum.com/2024/01/31/special-mission-16-fat-man-and-the-atomic-bombing-of-nagasaki/ | accessed 2026-11-29
+Nagasaki bombing account | Bulletin of the Atomic Scientists | https://thebulletin.org/2022/08/harrowing-story-of-the-nagasaki-bombing-mission/ | accessed 2026-11-29
+
+=====
+ID: gadget
+NAME: Gadget
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1945
+ORIGIN_YEAR_MEANS: first nuclear test (Trinity)
+STATUS_LINE: Test only
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · test device · 21 kt
+DETAILS: The Gadget was the prototype implosion device built by the Manhattan Project at Los Alamos to prove the plutonium design later used in Fat Man. It was detonated on a 100-foot tower at the Trinity Site on the Alamogordo Bombing Range (now White Sands Missile Range) near Socorro, New Mexico, on 16 July 1945 at 05:29 local time. This was the world’s first nuclear explosion. Official U.S. Department of Energy yield is 21 kt of TNT equivalent; some later scientific reassessments give approximately 25 kt. The device was a one-time test article and was not fielded as a weapon.
+HISTORY: 
+Trinity Site | 1945 | White Sands Missile Range, New Mexico, United States | 33.6773 | -106.4754 | First nuclear detonation; Gadget on 100-ft tower | https://www.nps.gov/thingstodo/alamogordo-visit-the-trinity-site.htm
+Los Alamos assembly | 1945 | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Final assembly of the test device | https://www.britannica.com/topic/Trinity-test
+Base Camp | 1945 | Trinity Site area, New Mexico, United States | 33.65 | -106.50 | Support camp for Project Trinity | https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/1-TRINITY-2021.pdf
+NOTE: DOE official yield 21 kt; 2021 LANL reassessment of trinitite samples reported 24.8 ± 2 kt. CONFIDENCE: high on event and location; medium on exact yield number.
+SOURCES: 
+Trinity test | Britannica | https://www.britannica.com/topic/Trinity-test | accessed 2026-11-29
+Trinity Site | National Park Service | https://www.nps.gov/thingstodo/alamogordo-visit-the-trinity-site.htm | accessed 2026-11-29
+Project Trinity report | DTRA | https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/1-TRINITY-2021.pdf | accessed 2026-11-29
+Trinity | Wikipedia | https://en.wikipedia.org/wiki/Trinity_(nuclear_test) | accessed 2026-11-29
+U.S. nuclear tests compilation | GlobalSecurity | https://globalsecurity.org/wmd/ops/testing-trinity.htm | accessed 2026-11-29
+
+=====
+ID: davy-crockett
+NAME: Davy Crockett (M388 / W54)
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1961
+ORIGIN_YEAR_MEANS: first deployment
+STATUS_LINE: Out of service 1971
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · recoilless projectile · 0.01–0.02 kt
+DETAILS: The Davy Crockett was a U.S. Army tactical nuclear recoilless-rifle system that fired the M388 projectile containing the W54 warhead, developed at Los Alamos and Rock Island Arsenal. It entered service in 1961 for short-range battlefield use against armored formations, primarily in Europe. Public yield figures are 10–20 tons of TNT equivalent. Live firings occurred only at the Nevada Test Site (Little Feller I and II in July 1962). Units were deployed in West Germany, South Korea, Guam, Okinawa, and Hawaii. The system was withdrawn from Europe beginning in 1967 and fully retired in 1971 because of accuracy limitations and operational concerns.
+HISTORY: 
+Little Feller I | 1962 | Nevada Test Site Area 18, Nye County, Nevada, United States | 37.11 | -116.31 | Live firing of stockpiled Davy Crockett; last U.S. atmospheric test | https://armyhistory.org/the-m28m29-davy-crockett-nuclear-weapon-system/
+Little Feller II | 1962 | Nevada Test Site Area 18, Nye County, Nevada, United States | 37.12 | -116.30 | Suspended warhead test | https://en.wikipedia.org/wiki/Little_Feller_(nuclear_tests)
+Deployment | 1961–1971 | West Germany (multiple sites) | NOT_PUBLISHED (no single public coordinate for specific unit) | Primary theater deployment | https://armyhistory.org/the-m28m29-davy-crockett-nuclear-weapon-system/
+Rock Island development | 1958–1961 | Rock Island, Illinois, United States | 41.51 | -90.57 | Army Weapon Command development | https://en.wikipedia.org/wiki/Davy_Crockett_(nuclear_device)
+Retirement | 1971 | United States | NOT_PUBLISHED (no specific site) | Final withdrawal of nuclear rounds | https://armyhistory.org/the-m28m29-davy-crockett-nuclear-weapon-system/
+NOTE: Yield sources give 10–20 t (0.01–0.02 kt); some test reports list specific shots at 18 t and 22 t. CONFIDENCE: high on service dates and Nevada tests; medium on exact production numbers (sources range ~400 warheads to ~2,100 systems).
+SOURCES: 
+M28/M29 Davy Crockett | Army Historical Foundation | https://armyhistory.org/the-m28m29-davy-crockett-nuclear-weapon-system/ | accessed 2026-11-29
+Davy Crockett | Wikipedia | https://en.wikipedia.org/wiki/Davy_Crockett_(nuclear_device) | accessed 2026-11-29
+W54 | Wikipedia | https://en.wikipedia.org/wiki/W54 | accessed 2026-11-29
+Little Feller tests | Wikipedia | https://en.wikipedia.org/wiki/Little_Feller_(nuclear_tests) | accessed 2026-11-29
+Davy Crockett overview | GlobalSecurity | https://www.globalsecurity.org/wmd/systems/w54.htm | accessed 2026-11-29
+
+CHECKLIST:
+little-boy: FILLED all fields | requested 4 / delivered 4
+fat-man: FILLED all fields | requested 4 / delivered 4
+gadget: FILLED all fields | requested 4 / delivered 4
+davy-crockett: FILLED all fields | requested 4 / delivered 4
