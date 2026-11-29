@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "id": "sarin",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Sarin (GB)",
+  "class": "Chemical · nerve agent",
+  "agent": "Sarin (GB) nerve agent (human-made, banned under the Chemical Weapons Convention)",
+  "color": "#38bdf8",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Nerve agent, the most volatile of the nerve agents"
+    },
+    {
+      "k": "Looks like",
+      "v": "Clear, colorless liquid with no smell or taste in its pure form"
+    },
+    {
+      "k": "Exposure",
+      "v": "Breathing vapor, skin or eye contact, or contaminated food or water"
+    },
+    {
+      "k": "Onset",
+      "v": "Seconds to minutes after breathing vapor; longer after skin contact"
+    },
+    {
+      "k": "Persistence",
+      "v": "Evaporates quickly, so it does not stay on surfaces long"
+    },
+    {
+      "k": "Contagious",
+      "v": "No. It is a chemical, not an infection"
+    }
+  ],
+  "overview": "Sarin is a human-made nerve agent first made in Germany in 1938. It is a clear, colorless liquid that turns into vapor quickly. Producing or stockpiling it is banned under the Chemical Weapons Convention, and it is listed in the treaty's strictest category (Schedule 1). It was used in attacks in Iraq, Japan and Syria.",
+  "affects": "Like all nerve agents, sarin stops an enzyme the nervous system needs to switch muscles and glands off. Muscles keep firing and glands keep producing fluid. Effects depend on how a person was exposed, for how long, and how much.",
+  "symptoms": [
+    "Runny nose, watery eyes, eye pain and blurred vision",
+    "Small, pinpoint pupils",
+    "Drooling and heavy sweating",
+    "Cough, chest tightness and fast breathing",
+    "Nausea, vomiting, diarrhea and stomach pain",
+    "Headache, confusion, drowsiness and weakness",
+    "Large exposures: loss of consciousness, convulsions, paralysis and breathing failure"
+  ],
+  "transmission": [
+    "Breathing sarin vapor; the vapor is heavier than air and settles in low areas",
+    "Skin or eye contact with liquid sarin",
+    "Eating food or drinking water that has sarin in it",
+    "Sarin is not contagious, but people can breathe in sarin from clothing that was exposed to it until they are cleaned (CDC)"
+  ],
+  "treatment": [
+    "Get away from the vapor and remove sarin from the body: take off clothing and wash",
+    "Antidotes are available in hospitals and from trained emergency teams and work best when given quickly",
+    "Hospitals give supportive care, such as help with breathing",
+    "People exposed to small amounts usually recover fully"
+  ],
+  "protective": [
+    "Get away from the area and get to fresh air",
+    "If the release is outdoors and you can get inside, shelter in place: close windows and turn off fans and ventilation",
+    "If the release is indoors, get out of the building",
+    "Go to the highest ground you can, because sarin vapor sinks",
+    "Take off clothing without pulling it over your head, bag it, and wash with soap and water",
+    "Rinse burning eyes with plain water for 10 to 15 minutes",
+    "Call 911 or poison control (1-800-222-1222 in the US) and follow instructions from local officials"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "Responders keep everyone out. Only trained teams in protective gear go in, to rescue people and start cleanup.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "Officials tell people to shelter in place or evacuate. People who may have been exposed are decontaminated and checked.",
+      "color": "#38bdf8",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "Follow emergency alerts and local officials. Avoid low-lying areas and do not enter the zones closer in.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One exposed person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Start",
+      "zone": "isolate",
+      "text": "Pure sarin has no smell, so a person may not know they were exposed until symptoms begin."
+    },
+    {
+      "id": "early",
+      "label": "Early signs",
+      "when": "Seconds to minutes (vapor)",
+      "zone": "isolate",
+      "text": "Runny nose, watery eyes, pinpoint pupils, blurred vision, drooling, sweating, cough and chest tightness."
+    },
+    {
+      "id": "severe",
+      "label": "More severe signs",
+      "when": "Minutes to hours",
+      "zone": "protect",
+      "text": "Nausea, vomiting, twitching, weakness and confusion. Large exposures can cause convulsions and breathing failure."
+    },
+    {
+      "id": "response",
+      "label": "Get away, get clean, get help",
+      "when": "As fast as possible",
+      "zone": "protect",
+      "text": "Get to fresh air, remove clothing, wash with soap and water, and get medical help. Antidotes and supportive care are given by trained teams."
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery",
+      "when": "Days to weeks",
+      "zone": "watch",
+      "text": "People with mild or moderate exposure usually recover fully with prompt care. Severe exposure can be fatal (CDC)."
+    }
+  ],
+  "history_title": "Historical incidents",
+  "history": [
+    {
+      "name": "Halabja attack",
+      "years": "1988",
+      "place": "Halabja, Iraq",
+      "lat": 35.18,
+      "lon": 45.99,
+      "summary": "Iraqi forces attacked the Kurdish town of Halabja with chemical weapons, reported to include sarin and mustard. It is one of the deadliest chemical attacks on civilians."
+    },
+    {
+      "name": "Matsumoto attack",
+      "years": "1994",
+      "place": "Matsumoto, Japan",
+      "lat": 36.24,
+      "lon": 137.97,
+      "summary": "The Aum Shinrikyo cult released sarin in a residential area of Matsumoto, a year before its Tokyo attack."
+    },
+    {
+      "name": "Tokyo subway attack",
+      "years": "1995",
+      "place": "Tokyo, Japan",
+      "lat": 35.68,
+      "lon": 139.77,
+      "summary": "Aum Shinrikyo released sarin on several Tokyo subway lines during rush hour. Thousands sought hospital care. The attack changed emergency planning worldwide."
+    },
+    {
+      "name": "Ghouta attack",
+      "years": "2013",
+      "place": "Ghouta, near Damascus, Syria",
+      "lat": 33.52,
+      "lon": 36.36,
+      "summary": "A UN investigation confirmed sarin was used against civilians. Syria then joined the Chemical Weapons Convention, and its declared stockpile was removed and destroyed."
+    },
+    {
+      "name": "Khan Shaykhun attack",
+      "years": "2017",
+      "place": "Khan Shaykhun, Syria",
+      "lat": 35.44,
+      "lon": 36.65,
+      "summary": "The OPCW confirmed sarin was used, and a joint OPCW-UN investigation attributed the attack to the Syrian government."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sarin: Chemical Emergencies",
+      "publisher": "CDC",
+      "url": "https://emergency.cdc.gov/agent/sarin/basics/facts.asp",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Chemical Weapons Convention, Annex on Chemicals (Schedule 1)",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Emergency Response Guidebook (ERG)",
+      "publisher": "US DOT PHMSA",
+      "url": "https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg",
+      "accessed": "2026-11-28"
+    }
+  ],
+  "last_reviewed": "2026-11-28",
+  "timeline_title": "Response over time",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. Sarin is not contagious and does not spread like a disease. It evaporates quickly, so the response area shrinks sooner than for VX. Not based on any release size, weather or dose.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Hour 1",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1
+      },
+      "caption": "Immediate response. Responders isolate the area, and people nearby shelter in place or evacuate as officials direct."
+    },
+    {
+      "id": "s2",
+      "label": "Day 1",
+      "day": 1,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.4,
+        "watch": 0.7
+      },
+      "caption": "People who were exposed are decontaminated and treated; antidotes work best when given quickly (CDC). Sarin evaporates fast, so the vapor hazard drops within hours."
+    },
+    {
+      "id": "s3",
+      "label": "Day 3",
+      "day": 3,
+      "zones": {
+        "isolate": 0.15,
+        "protect": 0.2,
+        "watch": 0.4
+      },
+      "caption": "Specialist teams check and decontaminate the site. Most of the surrounding area can reopen once officials confirm it is safe.",
+      "labels": {
+        "isolate": "Contamination & cleanup zone",
+        "protect": "Restricted access area"
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Week 1",
+      "day": 7,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0,
+        "watch": 0.25
+      },
+      "caption": "Cleanup and testing finish at the site itself. Follow officials about when it is safe to return.",
+      "labels": {
+        "isolate": "Remaining cleanup site",
+        "watch": "Monitoring area"
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 1",
+      "day": 30,
+      "zones": {
+        "isolate": 0.05,
+        "protect": 0,
+        "watch": 0.12
+      },
+      "caption": "Recovery and follow-up care for people who were affected. Investigators may keep part of the site closed.",
+      "labels": {
+        "isolate": "Remaining cleanup site",
+        "watch": "Monitoring area"
+      }
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "Sarin is a chemical, not an infection, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate chemical casualties. The rings show only how the response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2024",
+    "developed": [
+      {
+        "name": "Sarin first made",
+        "years": "1938",
+        "place": "Germany (Wuppertal-Elberfeld)",
+        "lat": 51.26,
+        "lon": 7.15,
+        "summary": "German chemists researching pesticides discovered sarin in 1938. It was named after the four scientists involved. Germany did not use it in World War II."
+      }
+    ],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Declared a chemical weapons stockpile, including VX and sarin, when it joined the Chemical Weapons Convention in 1997.",
+        "as_of": "Jul 2023",
+        "source": "OPCW; Arms Control Association",
+        "destroyed": "Destroyed: the last declared US chemical weapons were destroyed in July 2023, verified by the OPCW."
+      },
+      {
+        "country": "Russia",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "declared",
+        "summary": "Declared the world's largest chemical weapons stockpile, inherited from the Soviet Union, including VX-type agent and sarin.",
+        "as_of": "Sep 2017",
+        "source": "OPCW; Arms Control Association",
+        "destroyed": "Destroyed: the OPCW verified destruction of Russia's declared stockpile in September 2017. Russia was later found responsible for Novichok nerve agent poisonings."
+      },
+      {
+        "country": "Iraq",
+        "lat": 33.2,
+        "lon": 43.7,
+        "status": "declared",
+        "summary": "Produced and used chemical weapons, including sarin, during the 1980–1988 Iran-Iraq war. UN inspectors also found VX production.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association; OPCW",
+        "destroyed": "Destroyed: stockpiles were destroyed under UN supervision in the 1990s; Iraq joined the CWC in 2009 and the OPCW confirmed destruction of remnants in 2018."
+      },
+      {
+        "country": "Syria",
+        "lat": 35.0,
+        "lon": 38.5,
+        "status": "declared",
+        "summary": "Declared a chemical weapons program, including sarin, when it joined the CWC in 2013 after the Ghouta attack.",
+        "as_of": "Nov 2024",
+        "source": "OPCW; Arms Control Association",
+        "destroyed": "Destroyed: the declared stockpile was removed and destroyed by 2014, but the OPCW says Syria's declaration is incomplete and confirmed later sarin use."
+      },
+      {
+        "country": "North Korea",
+        "lat": 40.3,
+        "lon": 127.4,
+        "status": "suspected",
+        "summary": "Not a member of the Chemical Weapons Convention. Widely assessed to have a chemical weapons program; Malaysia said VX was used in the 2017 killing of Kim Jong-nam.",
+        "as_of": "Nov 2024",
+        "source": "Arms Control Association"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chemical and Biological Weapons Status at a Glance (last reviewed November 2024)",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-28"
+      },
+      {
+        "title": "Syria and the OPCW",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/media-centre/featured-topics/syria-and-opcw",
+        "accessed": "2026-11-28"
+      },
+      {
+        "title": "What is a Chemical Weapon?",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+        "accessed": "2026-11-28"
+      }
+    ]
+  }
+}

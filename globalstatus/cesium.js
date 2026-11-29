@@ -720,6 +720,12 @@ async function startGlobe() {
       window.GsaHazardSim.handleClick(click.position);
       return;
     }
+    if (window.GsaHazardSim && window.GsaHazardSim.ownsNukePick && window.GsaHazardSim.ownsNukePick(click.position)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      closeMapPopups();
+      window.GsaHazardSim.handleNukeClick(click.position);
+      return;
+    }
     if (pickedMapPin(click.position)) return;
     if (window.GsaHazardSim && window.GsaHazardSim.isOn() && window.GsaHazardSim.handleClick(click.position)) return;
     if (state.layers.effects && window.GsaEffectsRadius && window.GsaEffectsRadius.handleClick(click.position)) return;
@@ -728,7 +734,7 @@ async function startGlobe() {
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   bindEffectsHud();
   viewer.selectedEntityChanged.addEventListener((entity) => {
-    if (entity && entity._hz) {
+    if (entity && (entity._hz || entity._nk)) {
       if (viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
       return;
     }
@@ -2204,6 +2210,8 @@ function setLayer(layer, on, options) {
     // One simulator at a time: the Nuke Simulator and hazard-sim.js both use globe taps.
     if (state.layers.effects && window.GsaHazardSim) window.GsaHazardSim.clearAll();
     if (window.GsaEffectsRadius) window.GsaEffectsRadius.setActive(state.layers.effects);
+    // Nuclear history pins (Los Alamos, Trinity, Hiroshima, Nagasaki, nuclear-armed states).
+    if (window.GsaHazardSim && window.GsaHazardSim.setNukePins) window.GsaHazardSim.setNukePins(state.layers.effects);
   }
   if (layer === "quakes" && state.layers.quakes) scheduleQuakes();
   if (layer === "daynight") applyDayNight(state.layers.daynight);

@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "id": "smallpox",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Smallpox",
+  "class": "Biological · virus, eradicated in nature",
+  "agent": "Variola virus (eradicated in nature since 1980)",
+  "color": "#fb923c",
+  "facts": [
+    {
+      "k": "Status",
+      "v": "Eradicated: the last natural case was in 1977, and WHO declared it eradicated in 1980"
+    },
+    {
+      "k": "Person to person",
+      "v": "Yes, mainly through prolonged face-to-face contact, and through body fluids or contaminated bedding"
+    },
+    {
+      "k": "Incubation",
+      "v": "7 to 19 days (CDC)"
+    },
+    {
+      "k": "Fatality",
+      "v": "About 30% for the most common form, variola major (CDC)"
+    },
+    {
+      "k": "Vaccine",
+      "v": "Vaccination works even within a few days after exposure"
+    },
+    {
+      "k": "Why it's here",
+      "v": "It is a concern because remaining stocks could be misused; owning it outside the two WHO-approved stores is banned"
+    }
+  ],
+  "overview": "Smallpox was one of the deadliest diseases in history and the only human disease ever eradicated. A worldwide vaccination campaign, led by WHO and using a strategy of finding cases and vaccinating their contacts, ended natural spread in 1977. Because almost nobody is vaccinated today, public health agencies keep plans and vaccine stockpiles in case it ever returns.",
+  "affects": "The virus spreads through the body and causes a high fever, then a rash of firm bumps that fill with fluid and pus, crust and fall off, often leaving scars. Severe forms can overwhelm the body.",
+  "symptoms": [
+    "High fever, head and body aches, and sometimes vomiting at first",
+    "A rash that starts in the mouth and on the face and spreads to the arms and legs",
+    "Bumps that fill with fluid, then pus, then scab over",
+    "Scabs fall off about 3 weeks after the rash starts, often leaving scars"
+  ],
+  "transmission": [
+    "Prolonged face-to-face contact with a sick person, mostly once the rash appears",
+    "Direct contact with body fluids or contaminated bedding and clothing",
+    "Rarely, through the air in enclosed places",
+    "People are not contagious during incubation"
+  ],
+  "treatment": [
+    "Vaccination within 3 days of exposure can prevent illness or make it milder",
+    "Supportive care: fluids, medicine for fever and pain, and treating skin infections",
+    "Antiviral drugs approved for smallpox exist in stockpiles, but have not been tested in people with smallpox"
+  ],
+  "protective": [
+    "Follow public health instructions about vaccination",
+    "People with symptoms are isolated, and their contacts are vaccinated and watched (ring vaccination)",
+    "Avoid contact with sick people and their bedding or clothing",
+    "Health workers use protective equipment"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a ring vaccination response is organized around cases. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation & vaccination of contacts",
+      "meaning": "Patients are isolated. Their close contacts are vaccinated and checked for fever every day.",
+      "color": "#ef4444",
+      "r": 0.22,
+      "share": 0.22
+    },
+    {
+      "id": "ring",
+      "label": "Contacts of contacts",
+      "meaning": "The vaccination ring widens to the contacts of contacts, which is how smallpox was eradicated.",
+      "color": "#f59e0b",
+      "r": 0.55,
+      "share": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics look for fever and rash. Residents are told about symptoms and vaccination plans.",
+      "color": "#a78bfa",
+      "r": 1,
+      "share": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Day 0",
+      "zone": "isolate",
+      "untreated_remaining": "~3–4 weeks",
+      "text": "Close contact with a sick person. Vaccination in the next few days can still prevent illness or make it milder (CDC)."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "7 to 19 days (CDC)",
+      "zone": "ring",
+      "untreated_remaining": "~2–3 weeks",
+      "text": "No symptoms, and not contagious. Contacts are watched for fever."
+    },
+    {
+      "id": "early",
+      "label": "Symptoms",
+      "when": "2 to 4 days",
+      "zone": "isolate",
+      "untreated_remaining": "~1–2 weeks",
+      "text": "High fever, head and body aches, and sometimes vomiting. The person may be contagious from now on."
+    },
+    {
+      "id": "rash",
+      "label": "Rash",
+      "when": "About 2 weeks",
+      "zone": "isolate",
+      "untreated_remaining": "~1 week",
+      "text": "A rash starts in the mouth and spreads over the body. Bumps fill with fluid and pus, then scab. This is the most contagious period."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "About 3 to 4 weeks after the rash",
+      "zone": "watch",
+      "text": "Most people with variola major survived; about 30% died (CDC). Survivors often had scars. The person stops being contagious when all scabs have fallen off."
+    }
+  ],
+  "history_title": "Historical outbreaks and eradication",
+  "history": [
+    {
+      "name": "Smallpox in the Americas",
+      "years": "1520",
+      "place": "Tenochtitlan (Mexico City)",
+      "lat": 19.43,
+      "lon": -99.13,
+      "summary": "Smallpox arrived with Spanish expeditions and devastated Indigenous peoples across the Americas, who had no prior immunity."
+    },
+    {
+      "name": "First vaccine",
+      "years": "1796",
+      "place": "Berkeley, England",
+      "lat": 51.69,
+      "lon": -2.46,
+      "summary": "Edward Jenner showed that material from cowpox protected against smallpox, the first vaccine."
+    },
+    {
+      "name": "Intensified eradication campaign",
+      "years": "1967–1980",
+      "place": "Geneva, Switzerland (WHO)",
+      "lat": 46.23,
+      "lon": 6.13,
+      "summary": "WHO's campaign used case finding and ring vaccination. In 1980 the World Health Assembly declared smallpox eradicated."
+    },
+    {
+      "name": "Last natural case",
+      "years": "1977",
+      "place": "Merca, Somalia",
+      "lat": 1.71,
+      "lon": 44.77,
+      "summary": "Ali Maow Maalin, a hospital cook, had the last naturally occurring case of smallpox. He recovered and later worked on polio eradication."
+    },
+    {
+      "name": "Last case ever",
+      "years": "1978",
+      "place": "Birmingham, England",
+      "lat": 52.45,
+      "lon": -1.93,
+      "summary": "A laboratory-related infection in Birmingham was the last recorded smallpox case. It led to tighter rules on where the virus may be kept."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Smallpox: About Smallpox",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/smallpox/about/index.html",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Smallpox: Signs and Symptoms",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/smallpox/signs-symptoms/index.html",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Smallpox",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/smallpox",
+      "accessed": "2026-11-28"
+    }
+  ],
+  "last_reviewed": "2026-11-28",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings grow with the spread model's illustrative cumulative infections in an unvaccinated community. Counts come from a simple spread model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 1,
+      "caption": "One illustrative case. Any smallpox case anywhere would be a global public health emergency.",
+      "cohorts": {
+        "isolate": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 2,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 2,
+          "deaths": 1
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 2",
+      "day": 14,
+      "caption": "The first case's contacts are in incubation. Isolating the patient and vaccinating contacts and their contacts (ring vaccination) is the proven response.",
+      "cohorts": {
+        "isolate": "rash",
+        "ring": "incubation",
+        "watch": "exposure"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 32,
+          "deaths": 10
+        },
+        "untreated": {
+          "infections": 32,
+          "deaths": 10
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "caption": "Each generation of cases takes about two weeks. Without vaccination and isolation, the outbreak keeps doubling.",
+      "cohorts": {
+        "isolate": "rash",
+        "ring": "early",
+        "watch": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 70,
+          "deaths": 21
+        },
+        "untreated": {
+          "infections": 182,
+          "deaths": 55
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 3",
+      "day": 90,
+      "caption": "In an unvaccinated community, spread can become very large over months. Ring vaccination stopped outbreaks like this during the eradication campaign.",
+      "cohorts": {
+        "isolate": "rash",
+        "ring": "early",
+        "watch": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 71,
+          "deaths": 21
+        },
+        "untreated": {
+          "infections": 44715,
+          "deaths": 13415
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 6",
+      "day": 180,
+      "caption": "With vaccination and isolation, the outbreak ends; without them, it can reach much of a community. Smallpox has no animal host, which is why eradication worked.",
+      "cohorts": {
+        "isolate": "rash",
+        "ring": "early",
+        "watch": "incubation"
+      },
+      "estimate": {
+        "treated": {
+          "infections": 71,
+          "deaths": 21
+        },
+        "untreated": {
+          "infections": 100000,
+          "deaths": 30000
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day × p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S ÷ N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10,
+    "p": 0.11,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "Ring vaccination + isolation",
+        "cfr": 0.3,
+        "intervention": {
+          "start_day": 14,
+          "daily_reduction": 0.03,
+          "floor": 0.4
+        },
+        "note": "Isolation and ring vaccination from Week 2 lower C. Fatality among people who do get sick stays near 30% (CDC); the response mainly prevents infections."
+      },
+      "untreated": {
+        "label": "No vaccination or isolation",
+        "cfr": 0.3,
+        "intervention": null,
+        "note": "No vaccination and no isolation. CDC: about 30% of people with variola major died."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative unvaccinated community of 100,000 people.",
+      "C stands in for all close-contact spread.",
+      "Deaths = cumulative infections × case-fatality rate. Real outbreaks depend on vaccination, isolation and how fast cases are found.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place."
+    ],
+    "sources": [
+      {
+        "title": "Smallpox: About Smallpox (variola major fatality about 30%)",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/smallpox/about/index.html",
+        "accessed": "2026-11-28"
+      },
+      {
+        "title": "Smallpox",
+        "publisher": "WHO",
+        "url": "https://www.who.int/health-topics/smallpox",
+        "accessed": "2026-11-28"
+      }
+    ],
+    "rings": {
+      "basis": "log-cumulative-infections",
+      "floor": 0.06,
+      "note": "Ring size comes from the spread model: the radius grows with the logarithm of illustrative cumulative infections, scaled so the largest stage in the selected scenario fills the rings. A log scale keeps the early days visible next to later, much larger numbers. Compare the counts, not ring sizes, between scenarios."
+    },
+    "cohorts": {
+      "note": "Each ring is a group of people infected at a different time: the center ring was infected first and is furthest along, the outer ring most recently. Each label shows that group's illness stage and a rough time to outcome if untreated, from CDC illness-course timing (incubation 7 to 19 days). Illustrative education only.",
+      "treatment_note": "Fast action greatly improves survival: vaccination within 3 days of exposure can prevent illness or make it milder, and supportive treatment helps (CDC).",
+      "treatment_short": "Fast vaccination prevents or eases illness."
+    }
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2024",
+    "origin": [
+      {
+        "name": "Earliest evidence",
+        "years": "About 1157 BCE",
+        "place": "Egypt (Valley of the Kings)",
+        "lat": 25.74,
+        "lon": 32.6,
+        "summary": "Where smallpox first emerged is unknown. Scars on the mummy of Pharaoh Ramses V, who died in 1157 BCE, are among the earliest likely evidence."
+      }
+    ],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "declared",
+        "summary": "Holds one of the world's two WHO-authorized stocks of variola virus, kept for research under WHO oversight.",
+        "as_of": "Nov 2024",
+        "source": "WHO; Arms Control Association"
+      },
+      {
+        "country": "Russia (Soviet Union)",
+        "lat": 61.5,
+        "lon": 96.0,
+        "status": "declared",
+        "summary": "Holds the other WHO-authorized research stock. The Soviet Union's covert biological weapons program also included smallpox (reported).",
+        "as_of": "Nov 2024",
+        "source": "WHO; Arms Control Association"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chemical and Biological Weapons Status at a Glance (last reviewed November 2024)",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+        "accessed": "2026-11-28"
+      },
+      {
+        "title": "Smallpox",
+        "publisher": "WHO",
+        "url": "https://www.who.int/health-topics/smallpox",
+        "accessed": "2026-11-28"
+      }
+    ]
+  }
+}
