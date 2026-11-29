@@ -1,6 +1,6 @@
 // First launch "Choose your first view" picker (GS-47).
-// SIMULATORS comes first (Nuke, plus coming-soon Disease and Chemical & Biological
-// Weapons rows), then SDR & MESH (your own radio, sdr-popup.js), then one row for
+// SIMULATORS comes first (Nuke, Disease, and Chemical & Biological Weapons
+// rows; the last two are hazard-sim.js), then SDR & MESH (your own radio, sdr-popup.js), then one row for
 // every other sidebar layer category, then EXPLORE MANUALLY.
 // A category row opens that category. Each layer has an on/off switch. Turning a
 // layer on or off leaves the picker open; only the close control dismisses it.
@@ -249,7 +249,7 @@
       var catName = strong ? strong.textContent.toLowerCase() : "";
       var drop = cats[i].querySelector(".welcome-drop");
       var hits = 0;
-      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc]");
+      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc]");
       for (j = 0; j < layers.length; j += 1) {
         var sub = layers[j].closest(".welcome-xsub");
         var hay = (layers[j].textContent + " " + catName + " " + (sub ? sub.getAttribute("data-welcome-sub") : "") + " " + (layers[j].getAttribute("title") || "")).toLowerCase();
@@ -293,7 +293,9 @@
       var soon = Boolean(item.soon);
       var attr = soon
         ? 'data-welcome-soon="' + escText(item.key) + '" aria-disabled="true"'
-        : 'data-welcome-layer="' + escText(item.key) + '" aria-pressed="false"';
+        : item.hz
+          ? 'data-welcome-hz="' + escText(item.hz) + '" aria-pressed="false"'
+          : 'data-welcome-layer="' + escText(item.key) + '" aria-pressed="false"';
       return '<button type="button" class="welcome-row welcome-sim-layer" data-welcome-preset="simulators" ' + attr + ">" +
         '<span class="welcome-icon">' + svg(item.icon) + "</span>" +
         '<span class="welcome-text"><strong>' + escText(item.name) +
@@ -307,8 +309,8 @@
       if (p.id === "simulators") {
         items = [
           { key: "effects", name: "NUKE SIMULATOR", sub: "Interactive blast radius and fallout simulator", icon: I.nuke },
-          { key: "disease-sim", name: "DISEASE SIMULATOR", sub: "Interactive outbreak spread from a placed origin", icon: I.virus, soon: true },
-          { key: "chem-bio-sim", name: "CHEMICAL & BIOLOGICAL WEAPONS SIMULATOR", sub: "Pick a chemical or biological agent and place it on the map", icon: I.chem, soon: true }
+          { key: "disease-sim", hz: "disease", name: "DISEASE SIMULATOR", sub: "Pick a disease and place it on the map", icon: I.virus },
+          { key: "chem-bio-sim", hz: "chembio", name: "CHEMICAL & BIOLOGICAL WEAPONS SIMULATOR", sub: "Pick a chemical or biological agent and place it on the map", icon: I.chem }
         ].map(simLayerButton).join("");
       } else {
         items = choices.map(function (item) {
@@ -354,6 +356,13 @@
       var gridBtn = event.target.closest("[data-welcome-grid]");
       if (gridBtn) {
         if (typeof hooks.openGridTester === "function") hooks.openGridTester();
+        return;
+      }
+      var hzBtn = event.target.closest("[data-welcome-hz]");
+      if (hzBtn) {
+        stopSpin();
+        if (root.GsaHazardSim) root.GsaHazardSim.setActive(hzBtn.dataset.welcomeHz, !root.GsaHazardSim.isOn(hzBtn.dataset.welcomeHz));
+        syncSwitches();
         return;
       }
       var lcBtn = event.target.closest("[data-welcome-lc]");
@@ -505,10 +514,16 @@
     if (root.GsaSdr && root.GsaSdr.render) root.GsaSdr.render();
     if (root.GsaCommunity && root.GsaCommunity.render) root.GsaCommunity.render();
     if (root.GsaLiveCams && root.GsaLiveCams.render) root.GsaLiveCams.render();
+    var hz = box.querySelectorAll("[data-welcome-hz]");
+    for (var h = 0; h < hz.length; h += 1) {
+      var hon = Boolean(root.GsaHazardSim && root.GsaHazardSim.isOn(hz[h].dataset.welcomeHz));
+      hz[h].classList.toggle("on", hon);
+      hz[h].setAttribute("aria-pressed", hon ? "true" : "false");
+    }
     var rows = box.querySelectorAll(".welcome-row[data-welcome-preset]");
     for (var r = 0; r < rows.length; r += 1) {
       if (!rows[r].querySelector(".switch")) continue;
-      if (rows[r].hasAttribute("data-welcome-soon")) continue;
+      if (rows[r].hasAttribute("data-welcome-soon") || rows[r].hasAttribute("data-welcome-hz")) continue;
       var preset = PRESETS.filter(function (p) { return p.id === rows[r].dataset.welcomePreset; })[0];
       var keys = preset ? presetLayers(preset) : [];
       var allOn = keys.length > 0;
@@ -526,8 +541,8 @@
     return Boolean(cat.querySelector(
       "[data-welcome-layer][aria-pressed='true'], [data-welcome-xl][aria-pressed='true'], " +
       "[data-welcome-sdr][aria-pressed='true'], [data-welcome-cf][aria-pressed='true'], " +
-      "[data-welcome-lc][aria-pressed='true'], " +
-      "[data-welcome-layer].on, [data-welcome-xl].on, [data-welcome-sdr].on, [data-welcome-cf].on, [data-welcome-lc].on"
+      "[data-welcome-lc][aria-pressed='true'], [data-welcome-hz][aria-pressed='true'], " +
+      "[data-welcome-layer].on, [data-welcome-xl].on, [data-welcome-sdr].on, [data-welcome-cf].on, [data-welcome-lc].on, [data-welcome-hz].on"
     ));
   }
   function syncCategoryIcons() {
@@ -546,7 +561,7 @@
     }
     var rows = box.querySelectorAll(".welcome-row[data-welcome-preset]");
     for (r = 0; r < rows.length; r += 1) {
-      if (rows[r].hasAttribute("data-welcome-soon")) continue;
+      if (rows[r].hasAttribute("data-welcome-soon") || rows[r].hasAttribute("data-welcome-hz")) continue;
       var preset = PRESETS.filter(function (p) { return p.id === rows[r].dataset.welcomePreset; })[0];
       var keys = preset ? presetLayers(preset) : [];
       var any = false;
