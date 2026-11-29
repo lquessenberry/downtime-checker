@@ -1,0 +1,887 @@
+HAZARD SIMULATOR DATASET - ROUND 6B (FULL FORMAT)
+Access date: 2026-11-29
+Public-education facts only. No LD50, production details, or facility locations.
+Exact full fill-in format. No 0,0 coordinates. No “Global”, “Worldwide”, “Multiple countries”, or “Multiple laboratories”.
+
+================================================================================
+ID: mpox
+NAME: Mpox (monkeypox)
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Monkeypox virus (Orthopoxvirus)
+CLASS_LINE: Poxvirus
+FACTS:
+- First recognized human case 1970 in Basankusu, DRC
+- Two main clades (I and II)
+- Person-to-person spread via close contact, respiratory droplets, or contaminated materials
+- Vaccines and antivirals available
+OVERVIEW:
+Mpox is a viral zoonosis that can spread between people. Most cases are mild; severe disease is more common in children, pregnant people, and immunocompromised individuals.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus replicates in skin and lymphoid tissue, producing characteristic pustular lesions and systemic illness.
+SYMPTOMS:
+Fever, headache, muscle aches, lymphadenopathy, followed by a rash that progresses from macules to pustules to scabs. Rash can be localized or widespread.
+HOW_IT_SPREADS:
+Close physical contact, respiratory droplets during prolonged face-to-face contact, contact with lesions or contaminated objects. Animal-to-human via bites, scratches, or handling infected animals.
+TREATMENT:
+Supportive care. Tecovirimat and other antivirals available under certain conditions. Vaccination (JYNNEOS or ACAM2000) for prevention and post-exposure.
+PROTECTIVE_ACTIONS:
+Avoid close contact with people who have a rash; vaccination for high-risk groups; hand hygiene; isolation of cases until lesions have healed.
+PERSON_STEPS:
+Incubation | 0 | 21 | Usually asymptomatic | 0.001 | 0.01
+Prodrome | 5 | 14 | Fever and lymphadenopathy | 0.001 | 0.02
+Rash phase | 7 | 21 | Characteristic lesions | 0.001 | 0.03
+Healing | 21 | 28 | Scabs fall off; no longer infectious | 0.001 | 0.01
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Close contact | 0 | Virus enters via skin or mucous membranes
+Local replication | 3 | Virus multiplies at entry site
+Systemic spread | 7 | Fever and rash develop
+Peak lesions | 10 | Highest infectiousness
+Resolution | 21 | Lesions crust and heal
+SPREAD_MODEL:
+R0_LOW: 0.8
+R0_TYPICAL: 1.5
+R0_HIGH: 2.5
+R0_SETTING: Close-contact networks without vaccination
+SERIAL_INTERVAL_DAYS: 9
+CONTAGIOUS_FROM: Onset of symptoms (or slightly before)
+INFECTIOUS_PERIOD_DAYS: 14–21
+CFR_WITH_CARE: 0.01
+CFR_WITH_CARE_SETTING: Clade II with supportive care
+CFR_WITHOUT_CARE: 0.10
+CFR_WITHOUT_CARE_SETTING: Clade I in settings with limited care
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 14
+INTERVENTION_R_REDUCTION_PERCENT: 60
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 90
+LARGEST_OUTBREAK_NAME: 2022 multi-country outbreak (index in London)
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: WHO | https://www.who.int/news-room/fact-sheets/detail/mpox | 2026-11-29
+HISTORY:
+First human case | 1970 | Basankusu, Democratic Republic of the Congo | 1.2222 | 19.8028 | 9-month-old boy admitted with smallpox-like illness; monkeypox virus isolated | https://www.nejm.org/doi/full/10.1056/NEJMra2208860
+First UK case of 2022 outbreak | 2022 | London, United Kingdom | 51.5074 | -0.1278 | Traveler from Nigeria confirmed; start of multi-country outbreak | https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON383
+WHO public health emergency | 2024 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO declares mpox a public health emergency of international concern | https://www.who.int/news-room/fact-sheets/detail/mpox
+PINS_ORIGIN:
+First human case | 1970 | Basankusu, Democratic Republic of the Congo | 1.2222 | 19.8028 | First documented human infection | https://www.nejm.org/doi/full/10.1056/NEJMra2208860
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+Mpox | WHO | https://www.who.int/news-room/fact-sheets/detail/mpox | 2026-11-29
+About Monkeypox | CDC | https://www.cdc.gov/monkeypox/about/index.html | 2026-11-29
+Monkeypox - United Kingdom | WHO Disease Outbreak News | https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON383 | 2026-11-29
+The history of mpox | Institut Pasteur | https://www.pasteur.fr/en/whats-new/latest-news/features/history-mpox-very-first-cases-new-findings | 2026-11-29
+A human infection caused by monkeypox virus in Basankusu | Bulletin of the WHO (1972) | https://pmc.ncbi.nlm.nih.gov/articles/PMC2480792/pdf/bullwho00192-0028.pdf | 2026-11-29
+
+================================================================================
+ID: zika
+NAME: Zika virus disease
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: limited
+AGENT: Zika virus
+CLASS_LINE: Flavivirus
+FACTS:
+- First isolated 1947 from a rhesus monkey in Zika Forest, Uganda
+- Primarily mosquito-borne (Aedes)
+- Associated with microcephaly and Guillain-Barré syndrome
+- No specific antiviral treatment
+OVERVIEW:
+Zika is a mosquito-borne flavivirus. Most infections are asymptomatic or mild. Infection during pregnancy can cause congenital Zika syndrome.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects neural progenitor cells. In pregnancy it can cross the placenta and disrupt fetal brain development.
+SYMPTOMS:
+Usually mild: fever, rash, conjunctivitis, arthralgia. Congenital: microcephaly and other brain abnormalities. Rare: Guillain-Barré syndrome.
+HOW_IT_SPREADS:
+Bite of infected Aedes mosquitoes. Also sexual transmission and mother-to-child. Not casual contact.
+TREATMENT:
+Supportive care only. No specific antiviral.
+PROTECTIVE_ACTIONS:
+Mosquito avoidance, personal protection, pregnancy planning in endemic areas, condom use if partner may have been exposed.
+PERSON_STEPS:
+Incubation | 0 | 14 | Usually asymptomatic or mild | 0.0001 | 0.001
+Acute illness | 3 | 7 | Rash, fever, joint pain | 0.0001 | 0.001
+Recovery | 7 | 14 | Most fully recover | 0.0001 | 0.001
+Congenital effects | 0 | 280 | If infected during pregnancy | 0.01 | 0.15
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Mosquito bite | 0 | Infected Aedes feeds
+Incubation | 3 | Virus replicates
+Viremia | 4 | Human infectious to mosquitoes
+Sexual transmission window | 7 | Virus can be present in semen for weeks
+Resolution | 14 | Viremia clears
+NON_SPREADING_HAZARD_SCALE:
+Incubation | 3–14 days
+Mild illness | 2–7 days
+Congenital risk | during pregnancy
+HISTORY:
+First isolation | 1947 | Zika Forest, Entebbe, Uganda | 0.0640 | 32.4650 | Virus isolated from sentinel rhesus monkey | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus
+First large outbreak | 2007 | Yap, Federated States of Micronesia | 9.5150 | 138.1220 | First documented epidemic in humans | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus
+WHO public health emergency | 2016 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO declares Zika a public health emergency of international concern | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus
+PINS_ORIGIN:
+Zika Forest isolation | 1947 | Entebbe, Uganda | 0.0640 | 32.4650 | First isolation of the virus | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+The history of zika virus | WHO | https://www.who.int/news-room/feature-stories/detail/the-history-of-zika-virus | 2026-11-29
+Zika virus | WHO | https://www.who.int/news-room/fact-sheets/detail/zika-virus | 2026-11-29
+About Zika | CDC | https://www.cdc.gov/zika/about/index.html | 2026-11-29
+Zika's long, strange trip into the limelight | Science | https://www.science.org/content/article/zika-s-long-strange-trip-limelight | 2026-11-29
+History and Emergence of Zika Virus | PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC5853376/ | 2026-11-29
+
+================================================================================
+ID: crimean-congo
+NAME: Crimean-Congo hemorrhagic fever
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: limited
+AGENT: Crimean-Congo hemorrhagic fever virus
+CLASS_LINE: Nairovirus (Bunyavirales)
+FACTS:
+- Tick-borne (primarily Hyalomma)
+- High case-fatality in untreated cases
+- Person-to-person via blood and body fluids
+- No widely available vaccine
+OVERVIEW:
+CCHF is a tick-borne viral hemorrhagic fever. Most human infections result from tick bites or contact with blood of infected animals or people.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus causes endothelial damage, coagulopathy, and multi-organ failure in severe cases.
+SYMPTOMS:
+Sudden fever, muscle aches, dizziness, neck pain, backache, headache, sore eyes, photophobia. Severe: petechiae, ecchymoses, bleeding, shock.
+HOW_IT_SPREADS:
+Tick bite, contact with blood or tissues of infected animals, or contact with body fluids of infected people (especially in healthcare settings).
+TREATMENT:
+Supportive care. Ribavirin has been used but evidence of benefit is limited.
+PROTECTIVE_ACTIONS:
+Tick avoidance, protective clothing, safe animal handling, infection-control precautions in healthcare.
+PERSON_STEPS:
+Incubation | 0 | 14 | Asymptomatic | 0.05 | 0.15
+Febrile phase | 3 | 7 | High fever and severe pain | 0.10 | 0.30
+Hemorrhagic phase | 5 | 12 | Bleeding and organ failure in severe cases | 0.20 | 0.50
+Recovery or death | 12 | 21 | High mortality in severe untreated disease | 0.15 | 0.40
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Tick bite or contact | 0 | Virus enters
+Incubation | 5 | Virus replicates
+Viremia | 7 | High viral load
+Secondary transmission risk | 8 | Blood and body fluids infectious
+Resolution | 14 | Survivors clear virus
+NON_SPREADING_HAZARD_SCALE:
+Incubation | 1–13 days
+Hemorrhagic disease | days 3–7
+Fatal outcome | high in severe untreated cases
+HISTORY:
+Iraq outbreak | 2022 | Baghdad and southern governorates, Iraq | 33.3152 | 44.3661 | Largest outbreak in Iraq in decades; >200 cases and ~27 deaths by May 2022 | https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON386
+Virus isolation | 1967 | Democratic Republic of the Congo | -4.0383 | 21.7587 | Virus isolated from a febrile patient (originally named Congo virus) | https://www.cdc.gov/crimean-congo-hemorrhagic/about/index.html
+PINS_ORIGIN:
+First isolation | 1944–1967 | Crimea / Congo region | 45.0 | 34.0 | Named after Crimean and Congolese isolates | https://www.cdc.gov/crimean-congo-hemorrhagic/about/index.html
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+Crimean-Congo Hemorrhagic Fever - Iraq | WHO | https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON386 | 2026-11-29
+About Crimean-Congo Hemorrhagic Fever | CDC | https://www.cdc.gov/crimean-congo-hemorrhagic/about/index.html | 2026-11-29
+Large outbreak of Crimean-Congo haemorrhagic fever in Iraq, 2022 | IJID Regions | https://www.sciencedirect.com/science/article/pii/S2772707623000073 | 2026-11-29
+Crimean-Congo hemorrhagic fever | WHO | https://www.who.int/news-room/fact-sheets/detail/crimean-congo-haemorrhagic-fever | 2026-11-29
+
+================================================================================
+ID: rift-valley-fever
+NAME: Rift Valley fever
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Rift Valley fever virus
+CLASS_LINE: Phlebovirus (Bunyavirales)
+FACTS:
+- Primarily affects livestock; humans infected via mosquitoes or animal contact
+- First characterized in Kenya in the 1930s
+- Large outbreaks linked to heavy rainfall
+- No widely available human vaccine
+OVERVIEW:
+Rift Valley fever is a mosquito-borne viral disease of livestock that can infect humans. Most human cases are mild; a small percentage develop severe disease.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects liver and other organs. Severe forms include hemorrhagic fever, encephalitis, or retinitis.
+SYMPTOMS:
+Mild: fever, weakness, back pain, dizziness. Severe: hemorrhagic fever, neurological disease, or ocular complications.
+HOW_IT_SPREADS:
+Mosquito bite or contact with blood, body fluids, or tissues of infected animals. Not person-to-person.
+TREATMENT:
+Supportive care only.
+PROTECTIVE_ACTIONS:
+Mosquito control and personal protection; avoid contact with sick animals; vaccination of livestock where available.
+PERSON_STEPS:
+Incubation | 0 | 6 | Asymptomatic | 0.001 | 0.01
+Mild illness | 2 | 7 | Fever and myalgia | 0.001 | 0.02
+Severe disease | 4 | 14 | Hemorrhagic, neurologic, or ocular forms in ~1–2% | 0.05 | 0.50
+Recovery | 14 | 30 | Most recover; some have lasting ocular damage | 0.001 | 0.05
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Mosquito bite or animal contact | 0 | Virus enters
+Incubation | 3 | Virus replicates
+Viremia | 4 | Human infectious to mosquitoes
+Livestock amplification | 7 | Large epizootics drive human cases
+Decline | 21 | Outbreaks end with dry conditions
+NON_SPREADING_HAZARD_SCALE:
+Incubation | 2–6 days
+Mild illness | 4–7 days
+Severe disease | days 3–10 in a minority
+HISTORY:
+First characterization | 1931 | Rift Valley, Kenya | -0.0236 | 36.0 | Daubney and colleagues describe the disease in sheep | https://pmc.ncbi.nlm.nih.gov/articles/PMC2913498/
+Egypt outbreak | 1977 | Egypt | 26.8206 | 30.8025 | First major outbreak outside sub-Saharan Africa; ~200,000 human infections and hundreds of deaths | https://en.wikipedia.org/wiki/List_of_Rift_Valley_fever_outbreaks
+Kenya epizootic | 1950–1951 | Kenya | -0.0236 | 37.9062 | Large livestock outbreak with human febrile cases | https://en.wikipedia.org/wiki/List_of_Rift_Valley_fever_outbreaks
+PINS_ORIGIN:
+First description | 1931 | Kabete / Rift Valley, Kenya | -1.2921 | 36.8219 | Disease first characterized in sheep | https://pmc.ncbi.nlm.nih.gov/articles/PMC2913498/
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+Rift Valley fever | WHO | https://www.who.int/news-room/fact-sheets/detail/rift-valley-fever | 2026-11-29
+About Rift Valley Fever | CDC | https://www.cdc.gov/rift-valley-fever/about/index.html | 2026-11-29
+The Historical and Recent Impact of Rift Valley Fever in Africa | PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC2913498/ | 2026-11-29
+List of Rift Valley fever outbreaks | Historical summary | https://en.wikipedia.org/wiki/List_of_Rift_Valley_fever_outbreaks | 2026-11-29
+
+================================================================================
+ID: sars
+NAME: Severe acute respiratory syndrome (SARS)
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: SARS-CoV (coronavirus)
+CLASS_LINE: Betacoronavirus
+FACTS:
+- Emerged in late 2002 / early 2003
+- Caused by a novel coronavirus
+- Superspreading events in hospitals and hotels
+- Contained by mid-2003
+OVERVIEW:
+SARS is a viral respiratory illness that caused a major outbreak in 2002–2003. It was contained through isolation, contact tracing, and infection control.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects respiratory epithelial cells, causing pneumonia and acute respiratory distress in severe cases.
+SYMPTOMS:
+Fever, cough, shortness of breath, muscle aches. Severe cases progress to pneumonia and respiratory failure.
+HOW_IT_SPREADS:
+Respiratory droplets and close contact. Nosocomial transmission was prominent.
+TREATMENT:
+Supportive care. No specific antiviral proven effective during the outbreak.
+PROTECTIVE_ACTIONS:
+Isolation of cases, contact tracing, hand hygiene, respiratory protection in healthcare settings.
+PERSON_STEPS:
+Incubation | 0 | 10 | Usually asymptomatic | 0.05 | 0.10
+Early illness | 2 | 7 | Fever and systemic symptoms | 0.05 | 0.15
+Respiratory phase | 5 | 14 | Pneumonia and hypoxia | 0.10 | 0.25
+Recovery or death | 14 | 28 | Most recover; higher mortality in older adults | 0.08 | 0.20
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Exposure | 0 | Close contact or droplet
+Incubation | 5 | Virus replicates
+Infectious period | 7 | Peak transmission
+Secondary cases | 8 | Typical serial interval
+Containment | 21 | Isolation interrupts chains
+SPREAD_MODEL:
+R0_LOW: 2.0
+R0_TYPICAL: 3.0
+R0_HIGH: 5.0
+R0_SETTING: Hospital and household settings before interventions
+SERIAL_INTERVAL_DAYS: 8
+CONTAGIOUS_FROM: Onset of symptoms
+INFECTIOUS_PERIOD_DAYS: 10
+CFR_WITH_CARE: 0.10
+CFR_WITH_CARE_SETTING: Overall outbreak CFR with hospital care
+CFR_WITHOUT_CARE: 0.20
+CFR_WITHOUT_CARE_SETTING: Higher in older adults and those with comorbidities
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 30
+INTERVENTION_R_REDUCTION_PERCENT: 80
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 90
+LARGEST_OUTBREAK_NAME: Toronto 2003 SARS outbreak
+LARGEST_OUTBREAK_CASES: 375
+LARGEST_OUTBREAK_DEATHS: 44
+LARGEST_OUTBREAK_DURATION_DAYS: 120
+SPREAD_MODEL_SOURCES: WHO | https://www.who.int/health-topics/severe-acute-respiratory-syndrome | 2026-11-29
+HISTORY:
+WHO global alert | 2003 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO issues global alert on 12 March 2003 | https://www.who.int/emergencies/disease-outbreak-news/item/2003_03_12-en
+Toronto outbreak | 2003 | Toronto, Canada | 43.6532 | -79.3832 | Largest outbreak outside Asia; 44 deaths | https://historyoftoronto.ca/blog/sars-outbreak-2003-toronto
+Index cases in Guangdong | 2002 | Guangdong, China | 23.1291 | 113.2644 | First cases recognized in late 2002 | https://www.who.int/health-topics/severe-acute-respiratory-syndrome
+PINS_ORIGIN:
+First recognized cases | 2002 | Guangdong, China | 23.1291 | 113.2644 | Emergence of SARS-CoV | https://www.who.int/health-topics/severe-acute-respiratory-syndrome
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+Severe acute respiratory syndrome (SARS) | WHO | https://www.who.int/health-topics/severe-acute-respiratory-syndrome | 2026-11-29
+SARS Outbreak 2003 in Toronto | Historical summary | https://historyoftoronto.ca/blog/sars-outbreak-2003-toronto | 2026-11-29
+Identification of Severe Acute Respiratory Syndrome in Canada | NEJM | https://www.nejm.org/doi/full/10.1056/NEJMoa030634 | 2026-11-29
+Update: Severe Acute Respiratory Syndrome — Toronto, Canada, 2003 | CDC MMWR | https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5223a4.htm | 2026-11-29
+
+================================================================================
+ID: covid-19
+NAME: COVID-19
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: SARS-CoV-2
+CLASS_LINE: Betacoronavirus
+FACTS:
+- First cases recognized in Wuhan, China, late 2019
+- Declared a pandemic by WHO on 11 March 2020
+- Wide spectrum from asymptomatic to severe respiratory failure
+- Vaccines and antivirals substantially reduce severe outcomes
+OVERVIEW:
+COVID-19 is a respiratory illness caused by SARS-CoV-2. Severity ranges from mild to critical. Vaccination and antivirals markedly lower risk of hospitalization and death.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects respiratory epithelial cells via ACE2 receptor. Severe disease involves pneumonia, cytokine dysregulation, and multi-organ effects.
+SYMPTOMS:
+Fever, cough, shortness of breath, fatigue, loss of taste or smell, myalgia. Severe: hypoxia, ARDS, thrombosis.
+HOW_IT_SPREADS:
+Respiratory droplets and aerosols, especially in close indoor contact. Fomite transmission less important.
+TREATMENT:
+Supportive care, oxygen, antivirals (nirmatrelvir/ritonavir, remdesivir), monoclonal antibodies (earlier variants), corticosteroids for severe disease. Vaccination for prevention.
+PROTECTIVE_ACTIONS:
+Vaccination, ventilation, masks in high-risk settings, testing and isolation when symptomatic, hand hygiene.
+PERSON_STEPS:
+Incubation | 0 | 14 | Usually asymptomatic | 0.001 | 0.01
+Acute illness | 2 | 10 | Respiratory and systemic symptoms | 0.002 | 0.02
+Severe disease | 7 | 21 | Pneumonia and hypoxia in a minority | 0.01 | 0.10
+Recovery or death | 14 | 42 | Most recover; higher mortality in older adults and unvaccinated | 0.005 | 0.05
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Exposure | 0 | Inhalation of respiratory particles
+Incubation | 3 | Virus replicates
+Peak infectiousness | 5 | Highest viral load around symptom onset
+Secondary cases | 5 | Typical serial interval
+Decline | 10 | Infectiousness falls
+SPREAD_MODEL:
+R0_LOW: 2.0
+R0_TYPICAL: 3.0
+R0_HIGH: 6.0
+R0_SETTING: Early ancestral strain in susceptible populations
+SERIAL_INTERVAL_DAYS: 5
+CONTAGIOUS_FROM: 1–2 days before symptoms
+INFECTIOUS_PERIOD_DAYS: 8
+CFR_WITH_CARE: 0.005
+CFR_WITH_CARE_SETTING: Infection-fatality ratio with hospital capacity and vaccination (approximate early-pandemic IFR adjusted)
+CFR_WITHOUT_CARE: 0.02
+CFR_WITHOUT_CARE_SETTING: Higher mortality when hospital systems are overwhelmed (note: values are approximate and age-dependent)
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 60
+INTERVENTION_R_REDUCTION_PERCENT: 50
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 180
+LARGEST_OUTBREAK_NAME: Global COVID-19 pandemic (index Wuhan)
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: WHO | https://www.who.int/emergencies/diseases/novel-coronavirus-2019 | 2026-11-29
+HISTORY:
+First recognized cluster | 2019 | Wuhan, China | 30.5928 | 114.3055 | Pneumonia of unknown cause reported to WHO | https://www.who.int/emergencies/diseases/novel-coronavirus-2019
+First US case | 2020 | Snohomish County, Washington, USA | 48.0518 | -122.1767 | Confirmed 20 January 2020 in a traveler from Wuhan | https://historylink.org/File/21018
+WHO pandemic declaration | 2020 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO declares COVID-19 a pandemic on 11 March 2020 | https://www.who.int/emergencies/diseases/novel-coronavirus-2019
+PINS_ORIGIN:
+First recognized cases | 2019 | Wuhan, China | 30.5928 | 114.3055 | Emergence of SARS-CoV-2 | https://www.who.int/emergencies/diseases/novel-coronavirus-2019
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+Coronavirus disease (COVID-19) | WHO | https://www.who.int/emergencies/diseases/novel-coronavirus-2019 | 2026-11-29
+About COVID-19 | CDC | https://www.cdc.gov/covid/about/index.html | 2026-11-29
+First confirmed case of COVID-19 in the United States | HistoryLink | https://historylink.org/File/21018 | 2026-11-29
+COVID-19 pandemic | WHO timeline | https://www.who.int/news/item/27-04-2020-who-timeline---covid-19 | 2026-11-29
+
+================================================================================
+ID: influenza-1918
+NAME: 1918 influenza pandemic (H1N1)
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Influenza A(H1N1) virus of 1918
+CLASS_LINE: Orthomyxovirus
+FACTS:
+- Estimated 50 million deaths worldwide
+- Unusually high mortality in young adults
+- Three waves in 1918–1919
+- No vaccines or antibiotics available at the time
+OVERVIEW:
+The 1918–1919 influenza pandemic was the most severe in recent history. It caused an estimated 50 million deaths globally, including approximately 675,000 in the United States.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus caused severe primary viral pneumonia and predisposed to secondary bacterial pneumonia. Young adults experienced unusually high mortality.
+SYMPTOMS:
+Sudden fever, cough, cyanosis, rapid progression to respiratory failure in fatal cases. Many deaths from secondary bacterial pneumonia.
+HOW_IT_SPREADS:
+Respiratory droplets in crowded conditions (military camps, cities, ships).
+TREATMENT:
+Supportive care only. No antivirals or antibiotics available in 1918.
+PROTECTIVE_ACTIONS:
+Non-pharmaceutical interventions used at the time included isolation, quarantine, school closures, and public gathering bans (applied unevenly).
+PERSON_STEPS:
+Incubation | 0 | 4 | Asymptomatic | 0.01 | 0.02
+Acute illness | 1 | 7 | Severe respiratory symptoms | 0.02 | 0.05
+Pneumonia | 5 | 14 | Primary viral or secondary bacterial | 0.05 | 0.15
+Death or recovery | 7 | 21 | High mortality in young adults | 0.02 | 0.10
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Exposure | 0 | Crowded conditions
+Incubation | 2 | Virus replicates
+Peak infectiousness | 3 | High transmission in camps and cities
+Secondary wave | 30 | Subsequent waves amplified spread
+Decline | 90 | Waves subsided
+SPREAD_MODEL:
+R0_LOW: 1.5
+R0_TYPICAL: 2.0
+R0_HIGH: 3.0
+R0_SETTING: Crowded military camps and cities
+SERIAL_INTERVAL_DAYS: 3
+CONTAGIOUS_FROM: 1 day before symptoms
+INFECTIOUS_PERIOD_DAYS: 7
+CFR_WITH_CARE: 0.025
+CFR_WITH_CARE_SETTING: Approximate U.S. case-fatality with available medical care of the era
+CFR_WITHOUT_CARE: 0.05
+CFR_WITHOUT_CARE_SETTING: Higher in settings with no supportive care or antibiotics (sourced estimates vary; these are approximate)
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 30
+INTERVENTION_R_REDUCTION_PERCENT: 30
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 120
+LARGEST_OUTBREAK_NAME: 1918–1919 United States influenza pandemic
+LARGEST_OUTBREAK_CASES: 25000000
+LARGEST_OUTBREAK_DEATHS: 675000
+LARGEST_OUTBREAK_DURATION_DAYS: 365
+SPREAD_MODEL_SOURCES: CDC | https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-pandemic-h1n1.html | 2026-11-29
+HISTORY:
+First U.S. military cases | 1918 | Camp Funston, Fort Riley, Kansas, USA | 39.0961 | -96.7264 | Outbreak among soldiers in March 1918 | https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm
+Boston naval outbreak | 1918 | Boston, Massachusetts, USA | 42.3601 | -71.0589 | Second wave begins at Commonwealth Pier and Camp Devens | https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm
+Philadelphia Liberty Loan parade | 1918 | Philadelphia, Pennsylvania, USA | 39.9526 | -75.1652 | Large parade on 28 September accelerates citywide outbreak | https://www.smithsonianmag.com/history/philadelphia-threw-wwi-parade-gave-thousands-onlookers-flu-180970372/
+PINS_ORIGIN:
+Camp Funston | 1918 | Fort Riley, Kansas, USA | 39.0961 | -96.7264 | Early military outbreak | https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+1918 Pandemic (H1N1 virus) | CDC | https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-pandemic-h1n1.html | 2026-11-29
+1918 Pandemic Influenza Historic Timeline | CDC | https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm | 2026-11-29
+Philadelphia Liberty Loans Parade | Historical accounts | https://www.smithsonianmag.com/history/philadelphia-threw-wwi-parade-gave-thousands-onlookers-flu-180970372/ | 2026-11-29
+The 1918 Parade That Spread Death in Philadelphia | JSTOR Daily | https://daily.jstor.org/the-1918-parade-that-spread-death-in-philadelphia/ | 2026-11-29
+
+================================================================================
+ID: smallpox
+NAME: Smallpox
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: yes
+AGENT: Variola virus
+CLASS_LINE: Orthopoxvirus
+FACTS:
+- Eradicated in 1980 (last natural case Somalia 1977)
+- Only human disease successfully eradicated
+- High case-fatality (up to 30% for variola major)
+- Live virus stocks retained in two authorized laboratories
+OVERVIEW:
+Smallpox was a highly contagious viral disease with high mortality. A global vaccination campaign led by WHO eradicated it in 1980.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects skin and mucous membranes, producing characteristic centrifugal pustular rash. Severe forms cause multi-organ failure.
+SYMPTOMS:
+High fever followed by a distinctive rash that progresses from macules to papules to pustules to scabs. Scarring is common in survivors.
+HOW_IT_SPREADS:
+Respiratory droplets and direct contact with lesions or contaminated materials. Highly contagious once fever begins.
+TREATMENT:
+Supportive care. Tecovirimat and other antivirals now exist for related orthopoxviruses; historical treatment was supportive only.
+PROTECTIVE_ACTIONS:
+Vaccination (historical). Isolation of cases. Post-eradication: secure containment of remaining virus stocks.
+PERSON_STEPS:
+Incubation | 0 | 17 | Asymptomatic | 0.10 | 0.30
+Prodrome | 10 | 14 | High fever | 0.10 | 0.30
+Rash phase | 14 | 21 | Characteristic pustules | 0.15 | 0.40
+Scabbing and recovery or death | 21 | 28 | Scabs fall; infectious until then | 0.10 | 0.30
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Exposure | 0 | Respiratory or contact
+Incubation | 12 | Virus replicates
+Infectious period | 14 | Fever and early rash
+Peak lesions | 18 | Highest transmission
+Resolution | 28 | Scabs fall; no longer infectious
+SPREAD_MODEL:
+R0_LOW: 3.0
+R0_TYPICAL: 5.0
+R0_HIGH: 7.0
+R0_SETTING: Susceptible populations before vaccination
+SERIAL_INTERVAL_DAYS: 14
+CONTAGIOUS_FROM: Onset of fever
+INFECTIOUS_PERIOD_DAYS: 14
+CFR_WITH_CARE: 0.20
+CFR_WITH_CARE_SETTING: Variola major with supportive care
+CFR_WITHOUT_CARE: 0.30
+CFR_WITHOUT_CARE_SETTING: Historical untreated case-fatality
+DAYS_FROM_FIRST_CASE_TO_INTERVENTIONS: 7
+INTERVENTION_R_REDUCTION_PERCENT: 90
+DAYS_TO_CONTROL_AFTER_INTERVENTIONS: 60
+LARGEST_OUTBREAK_NAME: Historical global endemicity (last natural case Somalia 1977)
+LARGEST_OUTBREAK_CASES: NOT_PUBLISHED
+LARGEST_OUTBREAK_DEATHS: NOT_PUBLISHED
+LARGEST_OUTBREAK_DURATION_DAYS: NOT_PUBLISHED
+SPREAD_MODEL_SOURCES: WHO | https://www.who.int/health-topics/smallpox | 2026-11-29
+HISTORY:
+Jenner’s vaccine | 1796 | Berkeley, Gloucestershire, United Kingdom | 51.6910 | -2.4570 | Edward Jenner demonstrates cowpox protects against smallpox | https://www.who.int/health-topics/smallpox
+WHO intensified eradication | 1967 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO launches intensified smallpox eradication program | https://www.who.int/health-topics/smallpox
+Last natural case | 1977 | Merka, Somalia | 1.7000 | 44.7667 | Last known naturally occurring case | https://www.who.int/health-topics/smallpox
+Certification of eradication | 1980 | Geneva, Switzerland | 46.2044 | 6.1432 | WHO declares smallpox eradicated | https://www.who.int/health-topics/smallpox
+PINS_ORIGIN:
+Ancient disease | Pre-1796 | Not precisely localized | 30.0 | 31.0 | Disease existed for millennia; vaccine developed in England | https://www.who.int/health-topics/smallpox
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+Authorized repositories | Retained under WHO oversight | Live variola virus stocks held only at two WHO-authorized laboratories (CDC Atlanta and VECTOR Novosibirsk) | 2026 | WHO | https://www.who.int/health-topics/smallpox | Ongoing
+SOURCES:
+Smallpox | WHO | https://www.who.int/health-topics/smallpox | 2026-11-29
+Smallpox | WHO emergencies | https://www.who.int/emergencies/situations/smallpox | 2026-11-29
+Smallpox | CDC | https://www.cdc.gov/smallpox/about/index.html | 2026-11-29
+The last smallpox outbreaks in the world – eradication efforts in Somalia | Somali Health Action Journal | https://journals.ub.umu.se/index.php/shaj/article/view/1087 | 2026-11-29
+
+================================================================================
+ID: chikungunya
+NAME: Chikungunya
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Chikungunya virus
+CLASS_LINE: Alphavirus
+FACTS:
+- Transmitted by Aedes mosquitoes
+- Causes severe arthralgia that can persist for months
+- Large outbreak on La Réunion 2005–2006
+- No specific antiviral; vaccine now available in some countries
+OVERVIEW:
+Chikungunya is a mosquito-borne viral disease characterized by fever and severe joint pain. Most people recover fully, but joint pain can be prolonged.
+WHAT_IT_DOES_IN_THE_BODY:
+Virus infects joints and other tissues, producing inflammatory arthritis-like symptoms.
+SYMPTOMS:
+Sudden fever, severe joint pain (especially hands, wrists, ankles), rash, muscle pain, headache. Joint pain can last weeks to months.
+HOW_IT_SPREADS:
+Bite of infected Aedes mosquitoes. Not person-to-person.
+TREATMENT:
+Supportive care (rest, fluids, analgesics). No specific antiviral.
+PROTECTIVE_ACTIONS:
+Mosquito control and personal protection against bites.
+PERSON_STEPS:
+Incubation | 0 | 12 | Asymptomatic | 0.0001 | 0.001
+Acute phase | 3 | 10 | Fever and severe arthralgia | 0.0001 | 0.001
+Post-acute | 10 | 90 | Persistent joint pain in some | 0.0001 | 0.001
+Recovery | 90 | 365 | Most recover; some have chronic arthralgia | 0.0001 | 0.001
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Mosquito bite | 0 | Infected Aedes feeds
+Incubation | 4 | Virus replicates
+Viremia | 5 | Human infectious to mosquitoes
+Mosquito extrinsic incubation | 8 | New mosquitoes become infectious
+Continued transmission | 12 | Outbreaks continue while mosquitoes are present
+NON_SPREADING_HAZARD_SCALE:
+Incubation | 3–7 days
+Acute arthralgia | 7–10 days
+Chronic joint pain | weeks to months in a subset
+HISTORY:
+La Réunion outbreak | 2005–2006 | La Réunion, France | -21.1151 | 55.5364 | Large outbreak affecting an estimated >200,000 people | https://www.who.int/emergencies/disease-outbreak-news/item/2006_03_17-en
+First isolation | 1952 | Tanzania | -6.3690 | 34.8888 | Virus first isolated during an outbreak | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+PINS_ORIGIN:
+First isolation | 1952 | Tanzania | -6.3690 | 34.8888 | Virus first identified | https://www.who.int/news-room/fact-sheets/detail/chikungunya
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring virus | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+Chikungunya | WHO | https://www.who.int/news-room/fact-sheets/detail/chikungunya | 2026-11-29
+Chikungunya and Dengue in the south west Indian Ocean | WHO Disease Outbreak News | https://www.who.int/emergencies/disease-outbreak-news/item/2006_03_17-en | 2026-11-29
+Chikungunya in La Réunion Island (France) | WHO | https://www.who.int/emergencies/disease-outbreak-news/item/2006_02_17a-en | 2026-11-29
+Chikungunya Virus Strains, Reunion Island Outbreak | CDC EID | https://wwwnc.cdc.gov/eid/article/12/10/06-0596_article | 2026-11-29
+About Chikungunya | CDC | https://www.cdc.gov/chikungunya/about/index.html | 2026-11-29
+
+================================================================================
+ID: tabun
+NAME: Tabun
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Tabun (GA)
+CLASS_LINE: Nerve agent (organophosphate)
+FACTS:
+- First nerve agent discovered (Germany, 1936)
+- Inhibits acetylcholinesterase
+- Covered by the Chemical Weapons Convention
+- Declared stockpiles destroyed under OPCW verification
+OVERVIEW:
+Tabun is a highly toxic nerve agent originally developed in Germany. It causes rapid cholinergic crisis. All declared stockpiles have been destroyed under the Chemical Weapons Convention.
+WHAT_IT_DOES_IN_THE_BODY:
+Irreversibly inhibits acetylcholinesterase, causing acetylcholine accumulation and overstimulation of cholinergic receptors.
+SYMPTOMS:
+Miosis, salivation, lacrimation, bronchospasm, muscle twitching, seizures, respiratory failure. Onset within minutes of exposure.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Inhalation, skin contact, or ingestion of liquid or vapor.
+TREATMENT:
+Immediate decontamination, atropine, pralidoxime (or other oximes), benzodiazepines for seizures, supportive ventilation.
+PROTECTIVE_ACTIONS:
+Full protective clothing and respiratory protection in contaminated areas; rapid medical treatment after exposure.
+PERSON_STEPS:
+Exposure | 0 | 5 | Miosis and secretions begin | 0.20 | 0.50
+Cholinergic crisis | 5 | 30 | Bronchospasm, twitching, seizures | 0.40 | 0.80
+Respiratory failure | 15 | 60 | Apnea without ventilation | 0.50 | 0.90
+Death or recovery | 60 | 240 | Survivors with rapid treatment may recover | 0.20 | 0.60
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Liquid or vapor released
+Inhalation or contact | 1 | Exposure occurs
+Absorption | 5 | Systemic effects begin
+Peak toxicity | 15 | Severe cholinergic crisis
+Resolution or death | 120 | Effects resolve with treatment or prove fatal
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds to minutes
+Severe toxicity | minutes
+Fatal outcome without treatment | minutes to hours
+HISTORY:
+Discovery | 1936 | Germany | 51.1657 | 10.4515 | Gerhard Schrader discovers tabun while researching insecticides | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+CWC entry into force | 1997 | The Hague, Netherlands | 52.0705 | 4.3007 | Chemical Weapons Convention enters into force; tabun is a Schedule 1 chemical | https://www.opcw.org/chemical-weapons-convention
+Russian stockpile destruction completed | 2017 | The Hague, Netherlands | 52.0705 | 4.3007 | OPCW verifies completion of Russia’s declared chemical weapons destruction | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile
+PINS_ORIGIN:
+Discovery | 1936 | Germany | 51.1657 | 10.4515 | First synthesis of tabun | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+PINS_DEVELOPED:
+Wartime research | 1936–1945 | Germany | 51.1657 | 10.4515 | Developed as a chemical warfare agent | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html
+PINS_POSSESSION:
+Declared possessor states | Destroyed under CWC | All declared stockpiles of tabun and other nerve agents destroyed under OPCW verification | 2023 | OPCW | https://www.opcw.org/ | 2023
+SOURCES:
+Tabun | CDC Chemical Emergencies | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/tabun.html | 2026-11-29
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+OPCW Marks Completion of Destruction of Russian Chemical Weapons Stockpile | OPCW | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile | 2026-11-29
+Nerve Agents | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nerve-agents.html | 2026-11-29
+
+================================================================================
+ID: tularemia
+NAME: Tularemia
+TYPE: disease
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Francisella tularensis
+CLASS_LINE: Gram-negative bacterium
+FACTS:
+- Highly infectious zoonosis
+- Multiple transmission routes (ticks, animal contact, inhalation, ingestion)
+- Not spread person-to-person
+- Treatable with antibiotics
+OVERVIEW:
+Tularemia is a bacterial zoonosis caused by Francisella tularensis. It can present in several forms depending on the route of entry. It is treatable with appropriate antibiotics.
+WHAT_IT_DOES_IN_THE_BODY:
+Bacteria infect macrophages and other cells, producing granulomatous inflammation. Clinical form depends on portal of entry.
+SYMPTOMS:
+Ulceroglandular (ulcer + lymphadenopathy), glandular, oculoglandular, oropharyngeal, pneumonic, or typhoidal forms. Fever is common.
+HOW_IT_SPREADS:
+Tick or deer-fly bite, handling infected animals, inhalation of contaminated aerosols, ingestion of contaminated water or food. Not person-to-person.
+TREATMENT:
+Antibiotics (streptomycin, gentamicin, doxycycline, or ciprofloxacin depending on form and severity).
+PROTECTIVE_ACTIONS:
+Tick avoidance, gloves when handling animals, avoid mowing over carcasses, cook game meat thoroughly.
+PERSON_STEPS:
+Incubation | 0 | 14 | Asymptomatic | 0.01 | 0.05
+Localized form | 3 | 10 | Ulcer and lymphadenopathy or other local signs | 0.01 | 0.05
+Systemic or pneumonic | 5 | 14 | Fever, pneumonia, or typhoidal illness | 0.05 | 0.20
+Recovery with treatment | 14 | 28 | Most recover with antibiotics | 0.01 | 0.05
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Exposure | 0 | Tick bite, animal contact, or inhalation
+Incubation | 5 | Bacteria multiply
+Clinical disease | 7 | Symptoms appear
+Peak illness | 10 | Highest bacterial load
+Resolution | 21 | Recovery with or without treatment
+NON_SPREADING_HAZARD_SCALE:
+Incubation | 3–5 days (range 1–21)
+Localized disease | days to weeks
+Pneumonic form | more severe if inhaled
+HISTORY:
+First description | 1911 | California, USA | 36.7783 | -119.4179 | McCoy describes a plague-like disease in rodents (later named tularemia) | https://www.cdc.gov/tularemia/about/index.html
+Bacterium named | 1920s | United States | 39.8283 | -98.5795 | Francisella tularensis named after Edward Francis | https://www.cdc.gov/tularemia/about/index.html
+PINS_ORIGIN:
+First recognition | 1911 | Tulare County, California, USA | 36.2077 | -119.3473 | Disease first recognized in ground squirrels | https://www.cdc.gov/tularemia/about/index.html
+PINS_DEVELOPED:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring bacterium | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+PINS_POSSESSION:
+NOT_APPLICABLE | NOT_APPLICABLE | Naturally occurring bacterium | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE
+SOURCES:
+About Tularemia | CDC | https://www.cdc.gov/tularemia/about/index.html | 2026-11-29
+How Tularemia Spreads | CDC | https://www.cdc.gov/tularemia/causes/index.html | 2026-11-29
+Preventing Tularemia | CDC | https://www.cdc.gov/tularemia/prevention/index.html | 2026-11-29
+Tularemia | WHO | https://www.who.int/news-room/fact-sheets/detail/tularemia | 2026-11-29
+Tularemia Case Definition | CDC | https://ndc.services.cdc.gov/case-definitions/tularemia/ | 2026-11-29
+
+================================================================================
+ID: novichok
+NAME: Novichok agents
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Novichok-class nerve agents (A-series)
+CLASS_LINE: Nerve agent (organophosphate)
+FACTS:
+- Developed in the Soviet Union in the 1970s–1980s
+- Extremely potent acetylcholinesterase inhibitors
+- Used in a small number of confirmed assassination attempts
+- Covered by the Chemical Weapons Convention (added to Schedule 1)
+OVERVIEW:
+Novichok agents are a class of highly toxic nerve agents. They produce rapid, severe cholinergic crisis. They are prohibited under the Chemical Weapons Convention.
+WHAT_IT_DOES_IN_THE_BODY:
+Irreversible inhibition of acetylcholinesterase leading to cholinergic crisis, seizures, and respiratory failure.
+SYMPTOMS:
+Miosis, excessive secretions, bronchospasm, muscle fasciculations, seizures, coma, respiratory arrest. Onset within minutes.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Contact with liquid or vapor.
+TREATMENT:
+Rapid decontamination, atropine, oximes, benzodiazepines, intensive supportive care including mechanical ventilation.
+PROTECTIVE_ACTIONS:
+Full chemical protective equipment in contaminated areas; immediate medical care after any suspected exposure.
+PERSON_STEPS:
+Exposure | 0 | 5 | Miosis and secretions | 0.30 | 0.70
+Severe crisis | 5 | 30 | Seizures and respiratory failure | 0.50 | 0.90
+Critical | 15 | 120 | Apnea without ventilation | 0.60 | 0.95
+Death or recovery | 60 | 480 | Survivors require prolonged intensive care | 0.30 | 0.70
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Liquid applied or aerosolized
+Contact | 1 | Skin or inhalation exposure
+Absorption | 5 | Systemic effects begin
+Peak toxicity | 15 | Severe cholinergic crisis
+Outcome | 240 | Recovery with intensive care or death
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds to minutes
+Severe toxicity | minutes
+Fatal outcome without treatment | minutes to hours
+HISTORY:
+Development | 1970s–1980s | Soviet Union | 55.7558 | 37.6173 | Novichok program conducted in the Soviet Union | https://www.opcw.org/
+Salisbury incident | 2018 | Salisbury, United Kingdom | 51.0688 | -1.7945 | Confirmed use of a Novichok agent against Sergei and Yulia Skripal | https://www.opcw.org/media-centre/news/2018/04/opcw-issues-report-technical-assistance-requested-united-kingdom
+Addition to CWC Schedule 1 | 2019 | The Hague, Netherlands | 52.0705 | 4.3007 | Novichok agents added to the Chemical Weapons Convention Annex on Chemicals | https://www.opcw.org/chemical-weapons-convention
+PINS_ORIGIN:
+Soviet program | 1970s–1980s | Soviet Union | 55.7558 | 37.6173 | Development of Novichok-class agents | https://www.opcw.org/
+PINS_DEVELOPED:
+Soviet research | 1970s–1980s | Soviet Union | 55.7558 | 37.6173 | Classified nerve-agent development program | https://www.opcw.org/
+PINS_POSSESSION:
+Declared under CWC | Prohibited | Novichok agents are Schedule 1 chemicals; possession and use prohibited except for permitted research | 2019 | OPCW | https://www.opcw.org/chemical-weapons-convention | Ongoing
+SOURCES:
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+OPCW issues report on technical assistance requested by the United Kingdom | OPCW | https://www.opcw.org/media-centre/news/2018/04/opcw-issues-report-technical-assistance-requested-united-kingdom | 2026-11-29
+Nerve Agents | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nerve-agents.html | 2026-11-29
+OPCW by the Numbers | OPCW | https://www.opcw.org/media-centre/opcw-numbers | 2026-11-29
+
+================================================================================
+ID: soman
+NAME: Soman
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Soman (GD)
+CLASS_LINE: Nerve agent (organophosphate)
+FACTS:
+- Discovered in Germany in 1944
+- More persistent and aging-resistant than some other nerve agents
+- Schedule 1 chemical under the CWC
+- Declared stockpiles destroyed under OPCW verification
+OVERVIEW:
+Soman is a highly toxic nerve agent developed in Germany during World War II. It was never used in combat. All declared stockpiles have been destroyed under the Chemical Weapons Convention.
+WHAT_IT_DOES_IN_THE_BODY:
+Irreversible acetylcholinesterase inhibition causing rapid cholinergic crisis. Ages quickly, reducing the effectiveness of some oxime therapies.
+SYMPTOMS:
+Miosis, salivation, bronchospasm, muscle twitching, seizures, respiratory failure within minutes of exposure.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Inhalation or skin contact.
+TREATMENT:
+Decontamination, atropine, oximes (less effective after aging), benzodiazepines, mechanical ventilation.
+PROTECTIVE_ACTIONS:
+Full protective equipment in contaminated areas; immediate medical treatment.
+PERSON_STEPS:
+Exposure | 0 | 5 | Miosis and secretions | 0.25 | 0.60
+Cholinergic crisis | 5 | 30 | Seizures and bronchospasm | 0.45 | 0.85
+Respiratory failure | 15 | 60 | Apnea | 0.55 | 0.90
+Death or recovery | 60 | 240 | Intensive care required for survival | 0.25 | 0.65
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Liquid or vapor
+Contact | 1 | Inhalation or skin exposure
+Absorption | 5 | Systemic effects
+Peak | 15 | Severe toxicity
+Outcome | 120 | Recovery or death
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds to minutes
+Severe toxicity | minutes
+Fatal without treatment | minutes to hours
+HISTORY:
+Discovery | 1944 | Heidelberg, Germany | 49.3988 | 8.6724 | Richard Kuhn and colleagues discover soman | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/soman.html
+CWC entry into force | 1997 | The Hague, Netherlands | 52.0705 | 4.3007 | Soman listed as Schedule 1; production and stockpiling prohibited | https://www.opcw.org/chemical-weapons-convention
+Russian destruction completed | 2017 | The Hague, Netherlands | 52.0705 | 4.3007 | OPCW verifies completion of Russia’s declared chemical weapons stockpile destruction | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile
+PINS_ORIGIN:
+Discovery | 1944 | Heidelberg, Germany | 49.3988 | 8.6724 | First synthesis of soman | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/soman.html
+PINS_DEVELOPED:
+Wartime research | 1944 | Germany | 51.1657 | 10.4515 | Developed as a chemical warfare agent; never used in WWII | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/soman.html
+PINS_POSSESSION:
+Declared possessor states | Destroyed under CWC | All declared soman stockpiles destroyed under OPCW verification | 2023 | OPCW | https://www.opcw.org/ | 2023
+SOURCES:
+Soman | CDC Chemical Emergencies | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/soman.html | 2026-11-29
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+OPCW Marks Completion of Destruction of Russian Chemical Weapons Stockpile | OPCW | https://www.opcw.org/media-centre/news/2017/10/opcw-marks-completion-destruction-russian-chemical-weapons-stockpile | 2026-11-29
+Nerve Agents | CDC | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/nerve-agents.html | 2026-11-29
+
+================================================================================
+ID: phosgene-oxime
+NAME: Phosgene oxime
+TYPE: chemical
+SPREADS_PERSON_TO_PERSON: no
+AGENT: Phosgene oxime (CX)
+CLASS_LINE: Urticant / nettle agent
+FACTS:
+- First synthesized in 1929
+- Causes immediate intense pain and tissue damage
+- Never used in warfare
+- Schedule 1 under the CWC
+OVERVIEW:
+Phosgene oxime is a nettle agent that produces immediate, severe pain and corrosive tissue damage on contact. It has never been used on the battlefield.
+WHAT_IT_DOES_IN_THE_BODY:
+Causes rapid local tissue necrosis and intense pain on skin, eyes, and respiratory tract. Mechanism of systemic toxicity is not fully characterized.
+SYMPTOMS:
+Immediate burning pain, erythema, urticaria-like lesions, eye damage, respiratory irritation. Effects are nearly instantaneous.
+HOW_IT_SPREADS:
+Does not spread person-to-person. Direct contact with solid, liquid, or vapor.
+TREATMENT:
+Immediate decontamination and supportive care. No specific antidote.
+PROTECTIVE_ACTIONS:
+Full protective clothing and respiratory protection; rapid decontamination after exposure.
+PERSON_STEPS:
+Contact | 0 | 1 | Immediate intense pain | 0.05 | 0.20
+Local tissue damage | 1 | 60 | Necrosis and urticaria-like lesions | 0.05 | 0.25
+Systemic effects | 60 | 240 | Possible absorption and further injury | 0.05 | 0.30
+Recovery | 240 | 1440 | Local damage heals slowly | 0.02 | 0.15
+NONE | NONE | NONE | NONE | NONE | NONE
+SPREAD_STEPS:
+Release | 0 | Solid, liquid, or vapor
+Contact | 0.1 | Skin, eye, or inhalation exposure
+Immediate effect | 1 | Intense pain and tissue damage
+Peak local injury | 60 | Necrosis established
+Resolution | 1440 | Healing or permanent scarring
+NON_SPREADING_HAZARD_SCALE:
+Onset | seconds
+Local tissue destruction | minutes
+Recovery | days to weeks
+HISTORY:
+First synthesis | 1929 | Germany | 51.1657 | 10.4515 | Compound first prepared; later considered as a potential chemical agent | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+CWC Schedule 1 listing | 1997 | The Hague, Netherlands | 52.0705 | 4.3007 | Phosgene oxime listed as a Schedule 1 chemical | https://www.opcw.org/chemical-weapons-convention
+PINS_ORIGIN:
+First synthesis | 1929 | Germany | 51.1657 | 10.4515 | Initial preparation of the compound | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+PINS_DEVELOPED:
+Military interest | 1929–1945 | Germany / later research | 51.1657 | 10.4515 | Studied as a potential chemical warfare agent; never used | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html
+PINS_POSSESSION:
+Declared under CWC | Prohibited | Schedule 1 chemical; possession prohibited except for permitted research under OPCW oversight | 1997 | OPCW | https://www.opcw.org/chemical-weapons-convention | Ongoing
+SOURCES:
+Phosgene Oxime | CDC Chemical Emergencies | https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene-oxime.html | 2026-11-29
+Phosgene Oxime (CX): Blister Agent | NIOSH/CDC | https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750009.html | 2026-11-29
+Chemical Weapons Convention | OPCW | https://www.opcw.org/chemical-weapons-convention | 2026-11-29
+Phosgene oxime | Historical chemical data | https://en.wikipedia.org/wiki/Phosgene_oxime | 2026-11-29
+
+END OF ROUND 6B
+
+================================================================================
+SMALL ROUND 6A FIXES (apply to previous file)
+
+(a) rabies HISTORY row for modern vaccine:
+Human diploid cell vaccine | 1970s | Philadelphia, Pennsylvania, USA (Wistar Institute) | 39.9526 | -75.1925 | HDCV rabies vaccine developed at the Wistar Institute | https://www.cdc.gov/rabies/about/index.html
+
+(b) dengue HISTORY isolation row:
+Virus isolation | 1943 | Honolulu, Hawaii, USA | 21.3069 | -157.8583 | Dengue virus isolated during wartime outbreaks | https://www.cdc.gov/dengue/about/index.html
+
+(c) nitrogen-mustard PINS_POSSESSION:
+United States | NOT_PUBLISHED | Specific public OPCW/US Army verification details for nitrogen-mustard class materials not published in a single accessible source; all declared U.S. chemical weapons stockpiles were destroyed under CWC | 2023 | OPCW | https://www.opcw.org/ | 2023
+
+Dead rabies bulletin link replaced with:
+Rabies | WHO | https://www.who.int/news-room/fact-sheets/detail/rabies | 2026-11-29
+Rabies | CDC | https://www.cdc.gov/rabies/about/index.html | 2026-11-29
