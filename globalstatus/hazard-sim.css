@@ -103,3 +103,38 @@
     max-height: max(180px, calc(100vh - 44vh - 52px - 112px - env(safe-area-inset-bottom, 0px)));
   }
 }
+
+/* Timeline: Day 1 → Week 1 → Month 1 → Year 1 (tap a step to jump). */
+.hz-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 4px; position: relative; }
+.hz-step { justify-content: center; padding: 2px 4px; min-height: 36px; border-radius: 4px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+.hz-step.done { border-color: rgba(18, 183, 106, 0.45); color: #b7e9cf; }
+.hz-step.on { background: rgba(18, 183, 106, 0.16); }
+.hz-step:disabled { opacity: 0.45; cursor: default; }
+.hz-play:disabled { opacity: 0.45; cursor: default; }
+.hz-muted { color: var(--dim) !important; }
+.hz-zone.is-gone { opacity: 0.5; }
+.hz-zone em { font-style: normal; color: var(--dim); }
+
+/* Illustrative spread estimate (deaths by time) and care toggle. */
+.hz-care { display: flex; gap: 6px; margin: 0 0 6px; }
+.hz-care .hz-tab { font-size: 10px; text-transform: none; letter-spacing: 0.02em; min-height: 34px; }
+.hz-counter { margin: 0 0 8px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: #0d151c; }
+.hz-counter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hz-counter-row span { display: flex; flex-direction: column; gap: 1px; }
+.hz-counter-row em { font-style: normal; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.hz-counter-row strong { font-size: 18px; letter-spacing: 0.02em; color: #fff; font-variant-numeric: tabular-nums; }
+.hz-counter-label { margin: 4px 0 2px; font-size: 10px; line-height: 1.35; color: var(--dim); }
+.hz-counter-c0 { margin: 0 0 2px; font-size: 11.5px; color: #e6f0f2; }
+.hz-linkbtn { padding: 4px 0; border: 0; background: none; color: #9fd4e2; font: inherit; font-size: 10.5px; text-decoration: underline; cursor: pointer; }
+@media (max-width: 800px) {
+  /* Once a case or incident is placed, phones show the timeline and counter first. */
+  .hz-hud.has-origin .hz-list,
+  .hz-hud.has-origin .hz-tabs,
+  .hz-hud.has-origin .hz-place { display: none; }
+  .hz-hud.has-origin .hz-detail > .hz-stages { order: 0; }
+  .hz-hud.has-origin .hz-detail > .hz-actions { order: 1; }
+  .hz-counter-row strong { font-size: 16px; }
+}
+.hz-nav { display: inline-flex; align-items: center; gap: 6px; }
+.hz-arrow { min-width: 36px; font-size: 16px; line-height: 1; }
+.hz-step-count { min-width: 34px; text-align: center; color: var(--muted, #98a2b3); font-size: 11px; }

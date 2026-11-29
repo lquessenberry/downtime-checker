@@ -221,5 +221,163 @@
       "accessed": "2026-11-28"
     }
   ],
-  "last_reviewed": "2026-11-28"
+  "last_reviewed": "2026-11-28",
+  "timeline_title": "Spread over time",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. Rings show how a response area broadly widens over time, based on how plague outbreaks have historically behaved. Counts come from a simple spread model and are not a prediction.",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Day 1",
+      "day": 1,
+      "zones": {
+        "contacts": 0.02,
+        "flea-control": 0.045,
+        "watch": 0.09
+      },
+      "caption": "One illustrative case. Plague usually starts where infected rodents and their fleas live. Health workers investigate the case and check the household (CDC).",
+      "estimate": {
+        "treated": {
+          "infections": 2,
+          "deaths": 0
+        },
+        "untreated": {
+          "infections": 2,
+          "deaths": 1
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "label": "Week 1",
+      "day": 7,
+      "zones": {
+        "contacts": 0.05,
+        "flea-control": 0.12,
+        "watch": 0.24
+      },
+      "caption": "A local cluster is possible. Bubonic plague spreads mainly through flea bites, not between people, so early cases tend to stay near the first one. Contacts are checked and flea control begins.",
+      "estimate": {
+        "treated": {
+          "infections": 10,
+          "deaths": 1
+        },
+        "untreated": {
+          "infections": 10,
+          "deaths": 6
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "label": "Month 1",
+      "day": 30,
+      "zones": {
+        "contacts": 0.08,
+        "flea-control": 0.28,
+        "watch": 0.5
+      },
+      "caption": "Without control, infected rodents and fleas can carry plague further over weeks. Antibiotics, flea control and rodent control usually contain modern outbreaks, as in Madagascar in 2017 (WHO).",
+      "estimate": {
+        "treated": {
+          "infections": 24,
+          "deaths": 3
+        },
+        "untreated": {
+          "infections": 71,
+          "deaths": 47
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "label": "Month 3",
+      "day": 90,
+      "zones": {
+        "contacts": 0.08,
+        "flea-control": 0.32,
+        "watch": 0.75
+      },
+      "caption": "Without treatment or control, flea-borne spread can keep moving through rodent populations for months. With antibiotics and flea control, an outbreak like this has usually ended by now (WHO, CDC).",
+      "estimate": {
+        "treated": {
+          "infections": 24,
+          "deaths": 3
+        },
+        "untreated": {
+          "infections": 1662,
+          "deaths": 1097
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "label": "Month 6",
+      "day": 180,
+      "zones": {
+        "contacts": 0.06,
+        "flea-control": 0.35,
+        "watch": 1
+      },
+      "caption": "In history, plague moved along trade routes over months to years, as in the Black Death. Today, prompt treatment and flea control keep cases scattered, while surveillance covers wide areas where wild rodents carry it (CDC).",
+      "estimate": {
+        "treated": {
+          "infections": 24,
+          "deaths": 3
+        },
+        "untreated": {
+          "infections": 75142,
+          "deaths": 49594
+        }
+      }
+    }
+  ],
+  "model": {
+    "type": "contact-branching",
+    "label": "Illustrative estimate from a simple spread model, not a prediction",
+    "formula": "New infections on day d = C^d, with C = contacts_per_day × p (the contact spread formula). Control measures lower C over time, and each day's new infections are scaled by S ÷ N, the share of the illustrative community not yet infected, so the total can never pass N.",
+    "contacts_per_day": 10,
+    "p": 0.105,
+    "population": 100000,
+    "seed_cases": 1,
+    "care": {
+      "treated": {
+        "label": "Treated + flea control",
+        "cfr": 0.13,
+        "intervention": {
+          "start_day": 7,
+          "daily_reduction": 0.02,
+          "floor": 0.5
+        },
+        "note": "Antibiotics plus flea and rodent control from Week 1. CDC: about 13% of treated bubonic plague cases are fatal."
+      },
+      "untreated": {
+        "label": "Untreated, no control",
+        "cfr": 0.66,
+        "intervention": null,
+        "note": "No antibiotics and no flea or rodent control, as before antibiotics existed. CDC: about 66% of untreated bubonic plague cases were fatal (WHO gives 30% to 60%)."
+      }
+    },
+    "default_care": "treated",
+    "assumptions": [
+      "One illustrative case on Day 1 in an illustrative community of 100,000 people.",
+      "C stands in for all routes (mostly flea bites from infected rodents), not only person-to-person contact.",
+      "Deaths = cumulative infections × case-fatality rate. Real outbreaks depend on rodents, fleas, climate, housing and how fast people get care.",
+      "The numbers show how the formula behaves. They are not a forecast for any real place."
+    ],
+    "sources": [
+      {
+        "title": "Antimicrobial Treatment and Prophylaxis of Plague (MMWR, 2021): bubonic plague fatality 66% untreated, 13% treated",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mmwr/volumes/70/rr/rr7003a1.htm",
+        "accessed": "2026-11-28"
+      },
+      {
+        "title": "Plague fact sheet: bubonic case-fatality ratio 30% to 60% untreated",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/plague",
+        "accessed": "2026-11-28"
+      }
+    ]
+  }
 }
