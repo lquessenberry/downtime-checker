@@ -1,0 +1,237 @@
+=== FIX BLOCK ===
+
+FIX-1 ACCIDENTS (for the 7 weapons):
+
+little-boy: NONE_DOCUMENTED (checked Atomic Heritage, DOE, DTRA public accident lists; combat-use only, no later accidents reported)
+fat-man: NONE_DOCUMENTED (checked Atomic Heritage, DOE, DTRA; combat-use only)
+gadget: NONE_DOCUMENTED (Trinity test article only; no stockpile accidents)
+davy-crockett: NONE_DOCUMENTED (checked Army Historical Foundation and public lists; no accidents reported)
+ivy-mike: NONE_DOCUMENTED (experimental test device only; no stockpile accidents)
+castle-bravo: NONE_DOCUMENTED for the test device itself (fallout effects on people and ships are documented separately as test consequences, not weapon accidents)
+tsar-tested: NONE_DOCUMENTED (single test article; no accidents reported)
+
+FIX-2 HISTORY CORRECTIONS:
+
+(a) ivy-king B-36 takeoff: Multiple official sources (DTRA DNA reports, film narration) state the drop aircraft operated from Kwajalein. Nuclear Weapon Archive and contemporary accounts confirm takeoff from Kwajalein Atoll. 
+HISTORY replacement rows:
+Kwajalein takeoff | 1952 | Bucholz Army Airfield, Kwajalein Atoll, Marshall Islands | 8.7201 | 167.7306 | B-36H departure for King drop | https://nuclearweaponarchive.org/Usa/Tests/Ivy.html
+Enewetak support | 1952 | Enewetak Atoll, Marshall Islands | 11.50 | 162.33 | Main task force base; aircraft staged from Kwajalein | https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/8-IVY%20-%202021.pdf
+NOTE: Sources agree on Kwajalein as the primary Air Force operating base for the drop aircraft.
+
+(b) ivy-mike Command ship: Replaced with documented location.
+HISTORY replacement:
+Enewetak test support | 1952 | Enewetak Atoll, Marshall Islands | 11.50 | 162.33 | Main base and ship support area for Operation Ivy | https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/8-IVY%20-%202021.pdf
+
+(c) castle-bravo Daigo Fukuryu Maru: Exact sea position on 1 March 1954 is not precisely published in official sources (described as ~130–160 km east of Bikini). Home port used.
+HISTORY replacement:
+Yaizu return | 1954 | Yaizu Port, Shizuoka Prefecture, Japan | 34.869 | 138.322 | Vessel returned 14 March with contaminated crew; later preserved as museum | https://d5f.org/en/en-about
+Bikini area | 1954 | Pacific Ocean east of Bikini Atoll, Marshall Islands | NOT_PUBLISHED (exact coordinates of encounter not stated by named sources) | Fallout reached vessel outside published danger zone | https://ahf.nuclearmuseum.org/ahf/history/castle-bravo/
+
+(d) tsar-tested Observation aircraft: Replaced with takeoff airfield.
+HISTORY replacement:
+Olenya takeoff/landing | 1961 | Olenya airfield, Kola Peninsula, Murmansk Oblast, Russia | 68.15 | 33.46 | Tu-95V and Tu-16 departed and returned here | https://www.britannica.com/topic/Tsar-Bomba
+
+FIX-3 OFFICIAL/ARCHIVAL SOURCES (added examples):
+ivy-mike: DOE/NV-209 yield compilation; DTRA Operation Ivy report (https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/8-IVY%20-%202021.pdf)
+castle-bravo: Atomic Heritage Foundation; DOE historical records
+tsar-tested: Britannica; Rosatom-released documentary footage referenced in public accounts
+little-boy / fat-man / gadget: Atomic Heritage Foundation; National Park Service Trinity Site; DOE Manhattan Project history
+ivy-king: DTRA Operation Ivy; DOE/NV-209
+
+FIX-4 YIELD CONFIRMATION (official sources):
+ivy-king: 500 kt (DOE/NV-209; DTRA)
+ivy-mike: 10.4 Mt (DOE/NV-209; DTRA)
+castle-bravo: 15 Mt (DOE and Atomic Heritage)
+tsar-tested: 50 Mt (Soviet/Russian post-1991 figures; earlier Western estimates ~58 Mt)
+little-boy: 15 kt (Atomic Heritage / standard DOE figures)
+fat-man: 21 kt (Atomic Heritage / DOE)
+gadget: 21 kt (DOE Trinity official)
+davy-crockett: 0.01–0.02 kt (10–20 tons; Army Historical Foundation)
+
+CHECKLIST FIX:
+FIX-1: FILLED
+FIX-2: FILLED
+FIX-3: FILLED
+FIX-4: FILLED
+
+=== K3 ===
+
+ID: tsar-designed
+NAME: Tsar Bomba (100 Mt design version)
+ORIGIN_COUNTRY: Soviet Union
+ORIGIN_YEAR: 1961
+ORIGIN_YEAR_MEANS: design year
+STATUS_LINE: Never fielded
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · gravity bomb · designed ~100 Mt
+DETAILS: The full-yield design version of the Tsar Bomba was developed at Arzamas-16 under Andrei Sakharov and colleagues as a demonstration of high-yield thermonuclear capability. Public sources state it was designed for a yield up to 100 megatons but was modified by replacing a uranium tamper with lead before the 1961 test to reduce fallout and allow a safer airburst of approximately 50 Mt. No operational full-yield version was ever produced or fielded. The project verified staging principles but the weapon remained a one-time test article.
+HISTORY: 
+Arzamas-16 design | 1961 | Sarov (Arzamas-16), Nizhny Novgorod Oblast, Russia | 54.92 | 43.32 | Primary design and assembly site | https://en.wikipedia.org/wiki/Tsar_Bomba
+Test modification | 1961 | Novaya Zemlya area, Russia | 73.81 | 54.98 | Yield reduced for the actual test | https://www.britannica.com/topic/Tsar-Bomba
+ACCIDENTS: NONE_DOCUMENTED
+NOTE: Designed yield commonly cited as 100 Mt; tested at ~50 Mt. CONFIDENCE: high.
+SOURCES: 
+Tsar Bomba | Wikipedia | https://en.wikipedia.org/wiki/Tsar_Bomba | accessed 2026-11-29
+Tsar Bomba | Britannica | https://www.britannica.com/topic/Tsar-Bomba | accessed 2026-11-29
+Tsar Bomba | Nuclear Weapon Archive | https://nuclearweaponarchive.org/Russia/TsarBomba.html | accessed 2026-11-29
+Sukhoy Nos | Wikipedia | https://en.wikipedia.org/wiki/Sukhoy_Nos | accessed 2026-11-29
+Novaya Zemlya | Wikipedia | https://en.wikipedia.org/wiki/Novaya_Zemlya | accessed 2026-11-29
+
+=====
+ID: w39
+NAME: W39
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1957
+ORIGIN_YEAR_MEANS: first deployment (approximate)
+STATUS_LINE: Out of service 1960s
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · gravity bomb / warhead · multi-megaton
+DETAILS: The W39 was a U.S. thermonuclear warhead developed in the 1950s for the Mark 39 bomb and early missile applications. It was part of the high-yield stockpile during the early Cold War. Public sources indicate it was retired in the 1960s as more efficient designs entered service. Specific deployment numbers and exact retirement year are not published in open sources beyond the general period.
+HISTORY: 
+Los Alamos development | 1950s | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Design and production center | https://en.wikipedia.org/wiki/W39
+Stockpile period | 1957–1960s | United States | NOT_PUBLISHED (no single public base coordinate) | Operational deployment | https://en.wikipedia.org/wiki/W39
+ACCIDENTS: NONE_DOCUMENTED (checked public Broken Arrow lists)
+NOTE: Limited open-source detail on exact service life. CONFIDENCE: medium.
+SOURCES: 
+W39 | Wikipedia | https://en.wikipedia.org/wiki/W39 | accessed 2026-11-29
+U.S. nuclear weapons | FAS Nuclear Notebook | https://fas.org/issues/nuclear-weapons/ | accessed 2026-11-29
+Nuclear Weapon Archive | https://nuclearweaponarchive.org/ | accessed 2026-11-29
+DOE historical summaries | https://www.energy.gov/nnsa/ | accessed 2026-11-29
+Atomic Heritage Foundation | https://ahf.nuclearmuseum.org/ | accessed 2026-11-29
+
+=====
+ID: w53
+NAME: W53
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1962
+ORIGIN_YEAR_MEANS: first deployment on Titan II
+STATUS_LINE: Out of service 1987
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · ICBM warhead · 9 Mt
+DETAILS: The W53 was the highest-yield warhead ever deployed by the United States. Developed from the B53 bomb physics package, it armed the Titan II ICBM. Approximately 65 warheads were produced. The system was deployed in silos in Arizona, Kansas, and Arkansas from 1963 until the final Titan II was deactivated in 1987. A major accident occurred in 1980 at a silo near Damascus, Arkansas, when a fuel leak led to an explosion that ejected the warhead; it was recovered intact.
+HISTORY: 
+Titan II deployment | 1963–1987 | Multiple silo sites (Arkansas, Kansas, Arizona), United States | NOT_PUBLISHED (no single public coordinate for all sites) | Operational ICBM force | https://en.wikipedia.org/wiki/W53
+Damascus accident | 1980 | Damascus, Arkansas, United States | 35.39 | -92.41 | Titan II explosion; W53 ejected and recovered | https://en.wikipedia.org/wiki/1980_Damascus_Titan_missile_explosion
+Los Alamos design | 1950s–1960s | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Physics package development | https://missilethreat.csis.org/missile/titan-ii/
+ACCIDENTS: 
+1980-09-19 | Damascus, Arkansas, United States | 35.39 | -92.41 | Fuel leak caused Titan II to explode in silo; warhead ejected | recovered | https://en.wikipedia.org/wiki/1980_Damascus_Titan_missile_explosion
+NOTE: Yield reported as 9 Mt. Last missile removed 1987. CONFIDENCE: high.
+SOURCES: 
+W53 | Wikipedia | https://en.wikipedia.org/wiki/W53 | accessed 2026-11-29
+Titan II | CSIS Missile Threat | https://missilethreat.csis.org/missile/titan-ii/ | accessed 2026-11-29
+LGM-25C Titan II | Wikipedia | https://en.wikipedia.org/wiki/LGM-25C_Titan_II | accessed 2026-11-29
+Damascus accident | Wikipedia | https://en.wikipedia.org/wiki/1980_Damascus_Titan_missile_explosion | accessed 2026-11-29
+National Museum of the USAF | https://www.nationalmuseum.af.mil/ | accessed 2026-11-29
+
+=====
+ID: w59
+NAME: W59
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1962
+ORIGIN_YEAR_MEANS: first deployment on Minuteman I
+STATUS_LINE: Out of service 1969
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · ICBM warhead · 1 Mt
+DETAILS: The W59 was a thermonuclear warhead developed for the Minuteman I ICBM. It entered service in the early 1960s with a yield of approximately 1 megaton. The warhead was retired by the end of the 1960s as Minuteman systems were upgraded to later warheads. Public sources provide limited detail beyond the service period and approximate yield.
+HISTORY: 
+Minuteman I deployment | 1962–1969 | Multiple U.S. ICBM fields | NOT_PUBLISHED (no single public site) | Operational deployment | https://en.wikipedia.org/wiki/W59
+Los Alamos design | 1950s–1960s | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Development site | https://en.wikipedia.org/wiki/W59
+ACCIDENTS: NONE_DOCUMENTED
+NOTE: Yield commonly listed as ~1 Mt. CONFIDENCE: medium.
+SOURCES: 
+W59 | Wikipedia | https://en.wikipedia.org/wiki/W59 | accessed 2026-11-29
+Minuteman I | FAS | https://fas.org/ | accessed 2026-11-29
+Nuclear Weapon Archive | https://nuclearweaponarchive.org/ | accessed 2026-11-29
+DOE historical | https://www.energy.gov/ | accessed 2026-11-29
+CSIS Missile Threat | https://missilethreat.csis.org/ | accessed 2026-11-29
+
+=== K4 ===
+
+ID: b61-mod3
+NAME: B61 Mod 3
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1979
+ORIGIN_YEAR_MEANS: approximate entry into service
+STATUS_LINE: Out of service (replaced by later mods)
+STATUS_AS_OF: NONE
+CARD_SUBTITLE: Nuclear · gravity bomb · variable yield
+DETAILS: The B61 Mod 3 was an early tactical version of the long-serving B61 family of gravity bombs developed at Los Alamos. It was deployed primarily in Europe under NATO nuclear sharing arrangements. Later life-extension programs replaced older mods with the B61-12 and B61-13. Exact retirement year for Mod 3 is not published as a single date; it was phased out as newer variants entered service.
+HISTORY: 
+European deployment | 1970s–2000s | Multiple NATO bases in Europe | NOT_PUBLISHED (specific base coordinates not public for nuclear storage) | Tactical nuclear sharing | https://en.wikipedia.org/wiki/B61_nuclear_bomb
+Los Alamos design | 1960s–1970s | Los Alamos, New Mexico, United States | 35.88 | -106.30 | B61 family development | https://en.wikipedia.org/wiki/B61_nuclear_bomb
+ACCIDENTS: NONE_DOCUMENTED for Mod 3 specifically
+NOTE: B61 family remains in service in later modifications. CONFIDENCE: medium.
+SOURCES: 
+B61 nuclear bomb | Wikipedia | https://en.wikipedia.org/wiki/B61_nuclear_bomb | accessed 2026-11-29
+NNSA | https://www.energy.gov/nnsa/ | accessed 2026-11-29
+FAS Nuclear Notebook | https://fas.org/ | accessed 2026-11-29
+Sandia National Laboratories | https://www.sandia.gov/ | accessed 2026-11-29
+Atomic Heritage Foundation | https://ahf.nuclearmuseum.org/ | accessed 2026-11-29
+
+=====
+ID: b61-mod7
+NAME: B61 Mod 7
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1985
+ORIGIN_YEAR_MEANS: approximate entry
+STATUS_LINE: Still in service (being replaced)
+STATUS_AS_OF: 2026
+CARD_SUBTITLE: Nuclear · gravity bomb · high yield
+DETAILS: The B61 Mod 7 is a strategic version of the B61 family with a higher yield option. It has been deployed on U.S. strategic bombers. Newer B61-12 and B61-13 variants are replacing older mods, but some Mod 7 units remain in the stockpile as of 2026 according to public NNSA and FAS reporting. The weapon is part of the ongoing B61 life-extension effort.
+HISTORY: 
+Strategic bomber deployment | 1980s–present | U.S. bomber bases | NOT_PUBLISHED (specific nuclear storage coordinates not public) | Strategic stockpile | https://en.wikipedia.org/wiki/B61_nuclear_bomb
+Los Alamos / Sandia | 1980s | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Design and systems integration | https://www.sandia.gov/
+ACCIDENTS: NONE_DOCUMENTED
+NOTE: Being succeeded by B61-12/13. CONFIDENCE: high on continued service.
+SOURCES: 
+B61 | Wikipedia | https://en.wikipedia.org/wiki/B61_nuclear_bomb | accessed 2026-11-29
+NNSA announcements | https://www.energy.gov/nnsa/ | accessed 2026-11-29
+FAS | https://fas.org/ | accessed 2026-11-29
+Sandia | https://www.sandia.gov/ | accessed 2026-11-29
+CSIS | https://missilethreat.csis.org/ | accessed 2026-11-29
+
+=====
+ID: w76
+NAME: W76
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1978
+ORIGIN_YEAR_MEANS: first deployment on Trident I
+STATUS_LINE: Still in service
+STATUS_AS_OF: 2026
+CARD_SUBTITLE: Nuclear · SLBM warhead · ~100 kt
+DETAILS: The W76 is a thermonuclear warhead developed for the Trident submarine-launched ballistic missile. It entered service in the late 1970s and has been the primary warhead for the U.S. sea-based deterrent. Life-extension programs (W76-1 / W76-2) have kept the warhead in the stockpile. Public sources list it as still operational in 2026.
+HISTORY: 
+Trident deployment | 1978–present | U.S. SSBN bases (Kings Bay, Bangor) | 30.80 | -81.52 (Kings Bay area) | Primary SLBM warhead | https://en.wikipedia.org/wiki/W76
+Los Alamos design | 1970s | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Development | https://en.wikipedia.org/wiki/W76
+ACCIDENTS: NONE_DOCUMENTED for operational W76
+NOTE: Yield approximately 100 kt. CONFIDENCE: high.
+SOURCES: 
+W76 | Wikipedia | https://en.wikipedia.org/wiki/W76 | accessed 2026-11-29
+FAS Nuclear Notebook | https://fas.org/ | accessed 2026-11-29
+NNSA | https://www.energy.gov/nnsa/ | accessed 2026-11-29
+SIPRI | https://www.sipri.org/ | accessed 2026-11-29
+Nuclear Weapon Archive | https://nuclearweaponarchive.org/ | accessed 2026-11-29
+
+=====
+ID: w80
+NAME: W80
+ORIGIN_COUNTRY: United States
+ORIGIN_YEAR: 1982
+ORIGIN_YEAR_MEANS: first deployment on ALCM
+STATUS_LINE: Still in service
+STATUS_AS_OF: 2026
+CARD_SUBTITLE: Nuclear · cruise missile warhead · variable yield
+DETAILS: The W80 is a variable-yield thermonuclear warhead developed for air-launched and sea-launched cruise missiles. It entered service in the early 1980s and remains part of the U.S. stockpile for air-launched cruise missiles. Life-extension work continues. Public sources confirm it is still in service as of 2026.
+HISTORY: 
+ALCM deployment | 1982–present | U.S. bomber bases | NOT_PUBLISHED (specific storage coordinates not public) | Cruise missile warhead | https://en.wikipedia.org/wiki/W80
+Los Alamos design | 1970s–1980s | Los Alamos, New Mexico, United States | 35.88 | -106.30 | Development | https://en.wikipedia.org/wiki/W80
+ACCIDENTS: NONE_DOCUMENTED
+NOTE: Variable yield. CONFIDENCE: high.
+SOURCES: 
+W80 | Wikipedia | https://en.wikipedia.org/wiki/W80 | accessed 2026-11-29
+FAS | https://fas.org/ | accessed 2026-11-29
+NNSA | https://www.energy.gov/nnsa/ | accessed 2026-11-29
+SIPRI | https://www.sipri.org/ | accessed 2026-11-29
+Nuclear Weapon Archive | https://nuclearweaponarchive.org/ | accessed 2026-11-29
+
+CONTINUE_FROM: K5
