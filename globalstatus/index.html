@@ -89,7 +89,29 @@
     @media (prefers-reduced-motion: reduce) { html[data-splash="video-v4"] #boot-layers, html[data-splash="video-v4"] #boot-layers * { transition: none !important; animation: none !important; } }
 
     html[data-splash="video-v4"] #boot-splash .boot-side { flex: 0 0 auto; width: 100%; min-width: 0; }
-    @media (max-width: 800px) { html[data-splash="video-v4"] #boot-splash .boot-side { display: contents; } }
+    @media (max-width: 800px) {
+      html[data-splash="video-v4"] #boot-splash .boot-side { display: contents; }
+      /* Same horizontal centering as desktop: title, boot lines, and the tagline
+         are centered under the globe. Fonts are unchanged. */
+      html[data-splash="video-v4"] #boot-splash .boot-copy,
+      html[data-splash="video-v4"] #boot-splash .boot-term,
+      html[data-splash="video-v4"] #boot-splash .boot-title,
+      html[data-splash="video-v4"] #boot-splash .boot-log,
+      html[data-splash="video-v4"] #boot-splash .boot-log p {
+        text-align: center;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-title {
+        padding-left: 0.2em; /* offset trailing letter-spacing so the visual center matches the pane */
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-log p {
+        padding-left: 0;
+        text-indent: 0;
+      }
+      html[data-splash="video-v4"] #boot-splash .boot-log p.is-final {
+        transform-origin: center center;
+        padding-left: 0.14em;
+      }
+    }
     /* Desktop v4: LAYERS is its own left column and does not overlap the video.
        The clip fills 100% of the remaining width, flush with the top and the right
        edge — never capped or letterboxed on the sides. GLOBAL STATUS and the boot
@@ -288,7 +310,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261128tw2" />
+  <link rel="stylesheet" href="/cesium.css?v=20261128tw3" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261128fix1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
