@@ -1,0 +1,9 @@
+# Long-lived cache for splash videos, posters, end stills, and first-frame images.
+# Filenames are cache-busted with ?v= in index.html, so updates still roll out.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 year"
+</IfModule>
