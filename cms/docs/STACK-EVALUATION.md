@@ -14,7 +14,7 @@ File references are to `stage/globalstatus` @ 4f02a51 (app) and `stage/cms` @ 31
   3. **No payment processor or mail provider.** Both are by design until Lee decides.
   4. **CMS tests aren't in CI.**
 - **Biggest wins available now:**
-  - Mirror the CMS export onto the app volume (built tonight in the stage PR after #265). It removes the 6.2 s cold-wake gap.
+  - Done tonight: the CMS export is mirrored onto the app volume (#267, live on stage as app v78). That removes the 6.2 s cold-wake gap.
   - Retire the 209 KB bundled `extra-layers-registry.js` from the critical path once the mirror has run for a week.
   - Split `router.php`/`poll-lib.php` per upstream, driven by the CMS endpoint and job lists.
 
