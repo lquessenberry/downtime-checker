@@ -28,6 +28,7 @@
 // levels (15 min). Each feed is time-gated in poll-lib.php (gsa_space_refresh).
 // Outages, mesh, disease (5 min) and animal (10 min) piggyback on the
 // aircraft job the same way. HTTP visitors only read the caches.
+// HealthMap is fetched only here (disease_refresh), never on a visitor request.
 // Internet outages: the loop refreshes the IODA (Georgia Tech) cache
 // when it is at least 10 minutes old (gsa_ioda_refresh), and the RIPE Atlas
 // probe cache on the same 10-minute gate (gsa_ripe_refresh), and the FAA TFR
@@ -299,7 +300,7 @@ function runner_layers($force = false)
     $out = array();
     $jobs = array(
         'mesh' => array(300, function () { return mesh_snapshot(); }),
-        'disease' => array(300, function () { return disease_snapshot(); }),
+        'disease' => array(300, function () { return disease_refresh(); }),
         'animal' => array(600, function () { return animal_snapshot(); }),
     );
     foreach ($jobs as $name => $spec) {
@@ -516,7 +517,7 @@ if ($job === 'mesh' || $job === 'disease' || $job === 'animal') {
             return mesh_snapshot();
         }
         if ($job === 'disease') {
-            return disease_snapshot();
+            return disease_refresh();
         }
         return animal_snapshot();
     });
