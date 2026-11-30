@@ -44,6 +44,18 @@ source:
   - name: trial_runs
     label: trial_runs
     selector: trial_runs
+  - name: weight
+    label: weight
+    selector: weight
+  - name: color
+    label: color
+    selector: color
+  - name: last_reviewed
+    label: last_reviewed
+    selector: last_reviewed
+  - name: parameters
+    label: parameters
+    selector: parameters
   ids:
     id:
       type: string
@@ -71,6 +83,13 @@ process:
   - plugin: migration_lookup
     migration: gs_plan_tiers
     no_stub: true
+  field_weight: weight
+  field_color: color
+  field_parameters: parameters
+  field_last_reviewed:
+  - plugin: skip_on_empty
+    method: process
+    source: last_reviewed
 destination:
   plugin: entity:node
   default_bundle: gs_simulator

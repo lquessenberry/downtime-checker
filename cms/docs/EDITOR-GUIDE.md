@@ -139,19 +139,25 @@ A layer is one toggle in the app's LAYERS picker, such as LIVE AIR TRAFFIC or Gl
 |---|---|---|
 | **Title** `title` | The layer name shown in the LAYERS picker. Live feeds use UPPERCASE; curated packs use title case. | `LIVE AIR TRAFFIC` |
 | **Snapshot API path** `field_api_path` | The snapshot route the app calls for this layer's live data. Only for layers fed by our poller. | `/api/aircraft` _(illustrative)_ |
+| **App module that draws it** `field_app_module` | Which part of the app draws this layer. Set by an admin; it tells the app which loader to call. Built-in layers name their script module (for example GsaSpaceWeather or GsaInfra); registry layers use extra-layers plus their kind. Changing it without a matching app change makes the toggle do nothing. | `GsaSpaceWeather` |
 | **Caveat text** `field_caveat` | A warning visitors must read before the layer turns on. Required for crime, designation and violence layers. Explain the data's limits (for example "county level only", "allegations, not convictions") and who designated it. Shown in a confirm dialog the first time the layer is turned on. |  |
 | **Color (#hex)** `field_color` | The layer's color on the globe and in the picker swatch, as a hex code. Use #RRGGBB. Keep it readable on the dark globe; the layer-group palette is a good start. | `#d8b27a` |
 | **Credit line** `field_credit` | Who to credit, exactly as shown on the globe. Pre-filled from the sources' providers. | `Wikidata (CC0) / UNESCO / public historical records` |
+| **Credit link** `field_credit_url` | The web page the credit line points to, if it has one. Curated layers show credits as plain text, so this is only used where the app shows links. | `https://www.adsb.lol/docs/open-data/api` |
 | **Description** `field_description` | One or two sentences telling visitors what they are looking at. Shown in the layer's info panel. | `Major ancient pyramid sites across Egypt, Nubia, Mesoamerica, South America and Asia.` |
 | **Icon key (asset set)** `field_icon_key` | The marker icon from the app's icon set, by key. Pre-filled from the layer group. | `aircraft` _(illustrative)_ |
 | **Language** `field_language` | The language of a Live World News layer. Only shown for news layers; filled in from the layer key (news-es is Spanish). | `Spanish` |
 | **Layer group** `field_layer_group` | The category this layer appears under in the LAYERS picker. Picking a group also suggests its icon set and minimum plan. | `TRANSPORTATION` |
 | **Kind** `field_layer_kind` | How the app draws this layer. Pick the closest match; it decides which render settings apply. "Built-in" layers have their own code in the app. "WMTS/WMS/ArcGIS" are imagery or feature services. "Curated pin pack" and "History pins" draw pins stored in Drupal. "Live news" layers need a language. | `Built-in layer module` |
+| **In-app key (legacy)** `field_legacy_key` | The key the app uses inside its own module, when it differs from the layer key above. Leave empty when they match. Community and local-radio layers reuse short keys like mesh or adsb inside their modules. The CMS keeps keys unique (community-mesh, sdr-mesh), and this field records the short key the module still expects. | `mesh` |
+| **Legend (JSON)** `field_legend` | The legend shown for this layer, as a JSON list of value, label and color. Leave empty if the layer has one color. Example: [{"value": "L", "label": "LARGE AIRPORT", "color": "#ffffff"}]. The value is what the data says; the label is what visitors read. Invalid JSON is rejected on save. | `[{"value": "0", "label": "D0 abnormally dry", "color": "#ffff00"}]` |
 | **App layer key** `field_machine_name` | The app's layer key. The app, saved links and analytics all use it. Lowercase with dashes. News layers are news-<language code>. Prefix module layers to keep them unique (community-mesh, sdr-mesh). | `aircraft` |
 | **Marker icon** `field_marker_icon` | A custom marker image, when the icon set has nothing suitable. Overrides the icon key. |  |
 | **Minimum plan to turn on** `field_min_tier` | The lowest plan that can turn this layer on. Everyone still sees it in the picker; lower plans see a lock and the preview video. Free means anyone can use it (with ads). Member and Partner layers are locked for free visitors. Planned for the freemium launch (phase 4): the app reads this from the export. Free layers must only use sources whose license allows commercial use. | `Free` |
+| **Include in What's nearby** `field_nearby` | Tick if the layer has fixed pins on the ground that "What's nearby" should search. Leave unticked for imagery, the day/night line or moving satellites. |  |
 | **Opt-in only** `field_opt_in` | Tick if visitors must confirm before turning this layer on. Use it for crime, designation, violence and militia layers. |  |
 | **Defined in (legacy file)** `field_origin` | Which legacy app file first defined this layer. Kept for the migration; don't edit. | `extra-layers-registry.js` |
+| **Fly-to view (west,south,east,north)** `field_overview_bbox` | Where the globe flies when someone first turns the layer on, as west, south, east, north in degrees. Leave empty for the whole world. The app uses a US view for US-only layers and a world view for the rest. Four numbers separated by commas: -127,22,-65,51 is the continental US. | `-127,22,-65,51` |
 | **Preview video** `field_preview_video` | A short "how it works" clip shown to visitors whose plan can't turn the layer on. |  |
 | **Client refresh (seconds)** `field_refresh_seconds` | How often an open app refreshes this layer, in seconds. 0 means only on load. | `300` |
 | **Regions** `field_regions` | Regions this layer focuses on. Leave empty for global layers. Used for region filters (for example "Spanish news from the Americas") and "top 10 near you". |  |
@@ -161,7 +167,9 @@ A layer is one toggle in the app's LAYERS picker, such as LIVE AIR TRAFFIC or Gl
 | **Sources** `field_sources` | The data sources this layer reads. Start typing a source name; adding one pre-fills the credit line. Retired sources are not offered. If a source's license forbids commercial use and the layer is on the free (ad-supported) plan, you'll get a warning on save. | `ADS-B aircraft (civil hubs)` |
 | **Status** `field_status` | Whether the layer is live in the app. Only Active layers are exported. |  |
 | **Sub-group label** `field_subgroup` | An optional heading inside the group that clusters related layers. | `Ancient Ruins, Castles & Ghost Towns` |
+| **Swatch (CSS background)** `field_swatch` | The little color chip next to the layer name, as a CSS background. Leave empty to use the color above. Use it for chips that show more than one color, like a gradient for alert levels. Plain colors belong in the Color field. | `linear-gradient(90deg,` |
 | **Topics** `field_tags` | Topics that link this layer to related pins and simulators in search. Type to pick one, or type a new topic to create it. |  |
+| **Picker order** `field_weight` | Where the layer sits in its group's list. Lower numbers come first; leave empty to sort by name. Built-in layers keep the order they had in the app's sidebar (0, 1, 2 ...). Curated and imagery layers have no number and are listed A to Z inside their sub-group, which is what the app does today. | `3` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -207,6 +215,7 @@ A simulator lets visitors model a nuclear detonation, a chemical or biological r
 | **Sources** `field_sources` | The data sources the model is based on, credited in the simulator panel. |  |
 | **Topics** `field_tags` | Topics that link the simulator to related layers and pins in search. Type a new topic to create it. |  |
 | **Free trial runs** `field_trial_runs` | How many full runs a visitor below the minimum plan gets before it locks. Only shown when the minimum plan is above Free. | `1` |
+| **Picker order** `field_weight` | Where this item sits in the simulator's picker list. Lower numbers come first; the import keeps the app's order. | `0` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -236,7 +245,9 @@ A pin is one curated point on the globe, such as a historical event (Trinity tes
 | Field | What it is and how to fill it in | Example |
 |---|---|---|
 | **Title** `title` | The event or place name shown on the pin. | `Trinity test site` |
+| **Legend category** `field_category` | Which legend entry this pin belongs to on its layer, so it gets that color. Leave empty for the layer's own color. The value must match one of the layer's legend values, for example site, attack, state or nato on NUCLEAR HISTORY. | `attack` |
 | **Date label (as shown)** `field_date_label` | The date exactly as shown on the pin. Free text, so ranges and "c." are fine. | `July 16, 1945` |
+| **Details line** `field_details` | A second, shorter line shown under the summary on the pin's card, such as a notable fact or status. Optional. Curated packs keep two text lines per pin, a summary and a details line, and the app shows them separately. | `Treasury and over 800 tombs. UNESCO site.` |
 | **Location** `field_geo` | The point on the globe, as latitude and longitude in decimal degrees. North and east are positive. Six decimal places is about 10 cm; four is plenty for a site. If Regions is left empty, the country (and US state) whose center is nearest this point is filled in when you save. Check it for points near borders. | `33.6773, -106.4754` |
 | **Images** `field_images` | Photos or maps shown in the pin's panel. Pick from the media library or upload; add alt text. |  |
 | **Layers** `field_layers` | The layers that show this pin. Pre-filled when you add a pin from a layer. | `NUCLEAR HISTORY` |
@@ -247,9 +258,11 @@ A pin is one curated point on the globe, such as a historical event (Trinity tes
 | **Designator / provider** `field_provider` | For designation pins, the body that designated it. Its name and legal status are shown on the pin. |  |
 | **References** `field_references` | Links to the sources for the summary. Add at least one for historical events. | `https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm` |
 | **Regions** `field_regions` | Where the pin is. Leave empty to fill it in from the location when you save. | `United States` |
+| **History sections (JSON)** `field_sections` | Extra headed paragraphs for the pin's history card, as a JSON list of heading and text. Optional. Example: [{"h": "Who made the bombs", "p": "J. Robert Oppenheimer directed ..."}]. Used by history pins on simulators. Invalid JSON is rejected on save. |  |
 | **Simulators** `field_simulators` | Simulators that show this pin as a history box. |  |
 | **Summary** `field_summary` | Two or three factual sentences, shown when a visitor taps the pin. Cite sources below. | `The first nuclear explosion in history: a test of the plutonium-239 implosion design, at 5:29 a.m. on July 16, 1945.` |
 | **Topics** `field_tags` | Topics that link this pin to related layers and simulators. Type a new topic to create it. |  |
+| **Order in its layer** `field_weight` | The pin's position in its layer's list. Lower numbers come first; the import keeps the app's original order. | `0` |
 | **End year** `field_year_end` | The year it ended, if it spans years. Leave empty for single events. | `1945` |
 | **Start year (negative = BCE)** `field_year_start` | The year it started, as a number for timelines and sorting. Use negative numbers for BCE. | `1945` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
@@ -275,7 +288,10 @@ A layer group is a category heading in the LAYERS picker, such as TRANSPORTATION
 | **Icon key** `field_icon_key` | The default icon set key for layers in this group. New layers in the group start with it. | `transportation` |
 | **Machine name** `field_machine_name` | Stable key for the group, used by the app and in layer exports. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. | `transportation` |
 | **Minimum plan** `field_min_tier` | If set, every layer in the group needs at least this plan. New layers in the group start with it. |  |
-| **Description** `description` | One line telling editors which layers belong here. |  |
+| **Picker row id (legacy)** `field_picker_id` | The short id the app's first-launch picker uses for this group, when it differs from the machine name. Leave empty when they match. | `disasters` |
+| **Overview (west,south,east,north)** `field_view_bbox` | Where the globe flies when someone opens this category, as west, south, east, north in degrees. Leave empty for no fly-to. | `-127,22,-65,51` |
+| **Phone overview (west,south,east,north)** `field_view_bbox_phone` | A different fly-to view for phones, where the panel covers part of the screen. Leave empty to use the one above. | `-132,-8,-60,56` |
+| **Description** `description` | The one-line subtitle shown under the category in the app's first-launch picker. Say which layers it holds. | `Live aircraft, ships, airports, FAA TFRs and flight delays` |
 | **Published** `status` | Unpublished terms stay in Drupal but are not offered to the app. |  |
 | **Revision log message** `revision_log_message` | One line on what you changed and why. |  |
 | **Language** `langcode` | Language of this term. Only English is set up, so leave it as is. |  |

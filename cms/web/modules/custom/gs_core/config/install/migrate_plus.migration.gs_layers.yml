@@ -68,6 +68,36 @@ source:
   - name: min_tier
     label: min_tier
     selector: min_tier
+  - name: weight
+    label: weight
+    selector: weight
+  - name: app_module
+    label: app_module
+    selector: app_module
+  - name: legacy_key
+    label: legacy_key
+    selector: legacy_key
+  - name: swatch
+    label: swatch
+    selector: swatch
+  - name: legend
+    label: legend
+    selector: legend
+  - name: overview_bbox
+    label: overview_bbox
+    selector: overview_bbox
+  - name: nearby
+    label: nearby
+    selector: nearby
+  - name: credit_url
+    label: credit_url
+    selector: credit_url
+  - name: api_path
+    label: api_path
+    selector: api_path
+  - name: render_config
+    label: render_config
+    selector: render_config
   ids:
     key:
       type: string
@@ -91,6 +121,15 @@ process:
   field_origin: origin
   field_sensitivity: sensitivity
   field_opt_in: opt_in
+  field_weight: weight
+  field_app_module: app_module
+  field_legacy_key: legacy_key
+  field_swatch: swatch
+  field_legend: legend
+  field_overview_bbox: overview_bbox
+  field_nearby: nearby
+  field_api_path: api_path
+  field_render_config: render_config
   field_layer_group:
   - plugin: skip_on_empty
     method: process
@@ -125,6 +164,10 @@ process:
     plugin: default_value
     default_value: active
   field_description/value: desc
+  field_credit_url/uri:
+  - plugin: skip_on_empty
+    method: process
+    source: credit_url
 destination:
   plugin: entity:node
   default_bundle: gs_layer

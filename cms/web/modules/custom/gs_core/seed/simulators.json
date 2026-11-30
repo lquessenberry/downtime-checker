@@ -8,7 +8,11 @@
    "class": "Bacterial · spread by fleas and rodents",
    "file": "sims/items/plague-bubonic.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 0,
+   "color": "#f59e0b",
+   "last_reviewed": "2026-11-28T12:00:00",
+   "parameters": ""
   },
   {
    "id": "ebola",
@@ -18,7 +22,11 @@
    "class": "Viral · spread through body fluids",
    "file": "sims/items/ebola.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 1,
+   "color": "#f43f5e",
+   "last_reviewed": "2026-11-28T12:00:00",
+   "parameters": ""
   },
   {
    "id": "covid-19",
@@ -28,7 +36,11 @@
    "class": "Viral respiratory disease, highly contagious person to person",
    "file": "sims/items/covid-19.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 2,
+   "color": "#0284c7",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "influenza-1918",
@@ -38,7 +50,11 @@
    "class": "Viral respiratory pandemic disease, highly contagious person to person",
    "file": "sims/items/influenza-1918.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 3,
+   "color": "#4b5563",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "measles",
@@ -48,7 +64,11 @@
    "class": "Highly contagious viral disease",
    "file": "sims/items/measles.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 4,
+   "color": "#dc2626",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "cholera",
@@ -58,7 +78,11 @@
    "class": "Waterborne bacterial disease",
    "file": "sims/items/cholera.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 5,
+   "color": "#06b6d4",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "marburg",
@@ -68,7 +92,11 @@
    "class": "Viral hemorrhagic fever, spreads person to person by body fluids",
    "file": "sims/items/marburg.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 6,
+   "color": "#be123c",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "nipah",
@@ -78,7 +106,11 @@
    "class": "Zoonotic paramyxovirus causing encephalitis and respiratory disease; limited person-to-person spread",
    "file": "sims/items/nipah.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 7,
+   "color": "#7c3aed",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "hiv",
@@ -88,7 +120,11 @@
    "class": "Blood-borne and sexually transmitted viral infection",
    "file": "sims/items/hiv.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 8,
+   "color": "#9333ea",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "rabies",
@@ -98,7 +134,11 @@
    "class": "Viral encephalitis transmitted by animal bites, nearly always fatal once symptoms appear",
    "file": "sims/items/rabies.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 9,
+   "color": "#78716c",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "sars",
@@ -108,7 +148,11 @@
    "class": "Viral respiratory disease, spreads person to person by respiratory droplets",
    "file": "sims/items/sars.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 10,
+   "color": "#2563eb",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "seasonal-influenza",
@@ -118,7 +162,11 @@
    "class": "Seasonal respiratory viral disease",
    "file": "sims/items/seasonal-influenza.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 11,
+   "color": "#0369a1",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "mpox",
@@ -128,7 +176,11 @@
    "class": "Zoonotic viral disease that spreads person to person by close contact",
    "file": "sims/items/mpox.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 12,
+   "color": "#c2410c",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "dengue",
@@ -138,7 +190,11 @@
    "class": "Mosquito-borne viral disease",
    "file": "sims/items/dengue.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 13,
+   "color": "#e11d48",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "west-nile",
@@ -148,7 +204,11 @@
    "class": "Mosquito-borne flavivirus",
    "file": "sims/items/west-nile.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 14,
+   "color": "#4d7c0f",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "zika",
@@ -158,7 +218,11 @@
    "class": "Mosquito-borne viral disease with sexual transmission possible",
    "file": "sims/items/zika.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 15,
+   "color": "#be185d",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "chikungunya",
@@ -168,7 +232,11 @@
    "class": "Mosquito-borne viral disease causing fever and severe joint pain",
    "file": "sims/items/chikungunya.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 16,
+   "color": "#9a3412",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "rift-valley-fever",
@@ -178,7 +246,11 @@
    "class": "Mosquito-borne and animal-contact viral zoonosis",
    "file": "sims/items/rift-valley-fever.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 17,
+   "color": "#166534",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "vx",
@@ -188,7 +260,11 @@
    "class": "Chemical · nerve agent",
    "file": "sims/items/vx.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 18,
+   "color": "#e879f9",
+   "last_reviewed": "2026-11-28T12:00:00",
+   "parameters": ""
   },
   {
    "id": "sarin",
@@ -198,7 +274,11 @@
    "class": "Chemical · nerve agent",
    "file": "sims/items/sarin.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 19,
+   "color": "#38bdf8",
+   "last_reviewed": "2026-11-28T12:00:00",
+   "parameters": ""
   },
   {
    "id": "sulfur-mustard",
@@ -208,7 +288,11 @@
    "class": "Blister agent (vesicant), not contagious",
    "file": "sims/items/sulfur-mustard.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 20,
+   "color": "#a3a032",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "chlorine",
@@ -218,7 +302,11 @@
    "class": "Choking (pulmonary) agent, not contagious",
    "file": "sims/items/chlorine.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 21,
+   "color": "#22c55e",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "phosgene",
@@ -228,7 +316,11 @@
    "class": "Choking (pulmonary) agent, not contagious",
    "file": "sims/items/phosgene.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 22,
+   "color": "#94a3b8",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "hydrogen-cyanide",
@@ -238,7 +330,11 @@
    "class": "Blood agent (systemic asphyxiant), not contagious",
    "file": "sims/items/hydrogen-cyanide.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 23,
+   "color": "#facc15",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "soman",
@@ -248,7 +344,11 @@
    "class": "G-series nerve agent",
    "file": "sims/items/soman.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 24,
+   "color": "#0ea5e9",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "tabun",
@@ -258,7 +358,11 @@
    "class": "Volatile nerve agent, not contagious",
    "file": "sims/items/tabun.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 25,
+   "color": "#6366f1",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "novichok",
@@ -268,7 +372,11 @@
    "class": "Persistent nerve agent class, not contagious",
    "file": "sims/items/novichok.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 26,
+   "color": "#c026d3",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "lewisite",
@@ -278,7 +386,11 @@
    "class": "Vesicant (blister agent), not contagious",
    "file": "sims/items/lewisite.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 27,
+   "color": "#84cc16",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "nitrogen-mustard",
@@ -288,7 +400,11 @@
    "class": "Blister agent",
    "file": "sims/items/nitrogen-mustard.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 28,
+   "color": "#65a30d",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "phosgene-oxime",
@@ -298,7 +414,11 @@
    "class": "Urticant or nettle agent",
    "file": "sims/items/phosgene-oxime.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 29,
+   "color": "#f97316",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "diphosgene",
@@ -308,7 +428,11 @@
    "class": "Choking (pulmonary) agent, not contagious",
    "file": "sims/items/diphosgene.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 30,
+   "color": "#57534e",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "cyclosarin",
@@ -318,7 +442,11 @@
    "class": "G-series nerve agent, not contagious",
    "file": "sims/items/cyclosarin.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 31,
+   "color": "#1d4ed8",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "chloropicrin",
@@ -328,7 +456,11 @@
    "class": "Choking and irritant agent, not contagious",
    "file": "sims/items/chloropicrin.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 32,
+   "color": "#92400e",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "anthrax-inhalational",
@@ -338,7 +470,11 @@
    "class": "Biological · bacterium, not contagious",
    "file": "sims/items/anthrax-inhalational.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 33,
+   "color": "#a3e635",
+   "last_reviewed": "2026-11-28T12:00:00",
+   "parameters": ""
   },
   {
    "id": "smallpox",
@@ -348,7 +484,11 @@
    "class": "Biological · virus, eradicated in nature",
    "file": "sims/items/smallpox.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 34,
+   "color": "#fb923c",
+   "last_reviewed": "2026-11-28T12:00:00",
+   "parameters": ""
   },
   {
    "id": "ricin",
@@ -358,7 +498,11 @@
    "class": "Plant-derived toxin, not contagious",
    "file": "sims/items/ricin.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 35,
+   "color": "#fb7185",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "botulinum-toxin",
@@ -368,7 +512,11 @@
    "class": "Bacterial toxin, not contagious person to person",
    "file": "sims/items/botulinum-toxin.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 36,
+   "color": "#818cf8",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "tularemia",
@@ -378,7 +526,11 @@
    "class": "Category A bioterrorism agent, zoonotic, not contagious person to person",
    "file": "sims/items/tularemia.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 37,
+   "color": "#34d399",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "brucellosis",
@@ -388,7 +540,11 @@
    "class": "Zoonotic bacterial disease, Category B bioterrorism agent, not normally person to person",
    "file": "sims/items/brucellosis.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 38,
+   "color": "#d97706",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "q-fever",
@@ -398,7 +554,11 @@
    "class": "Zoonotic bacterial disease",
    "file": "sims/items/q-fever.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 39,
+   "color": "#14b8a6",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "glanders",
@@ -408,7 +568,11 @@
    "class": "Zoonotic bacterial disease of equids",
    "file": "sims/items/glanders.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 40,
+   "color": "#a16207",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "pneumonic-plague",
@@ -418,7 +582,11 @@
    "class": "Bacterial pneumonia form of plague, spreads by respiratory droplets",
    "file": "sims/items/pneumonic-plague.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 41,
+   "color": "#ea580c",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "eastern-equine-encephalitis",
@@ -428,7 +596,11 @@
    "class": "Rare mosquito-borne viral encephalitis with high fatality in severe cases",
    "file": "sims/items/eastern-equine-encephalitis.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 42,
+   "color": "#8b5cf6",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "lassa-fever",
@@ -438,7 +610,11 @@
    "class": "Viral hemorrhagic fever endemic in West Africa; rodent-borne with limited person-to-person spread",
    "file": "sims/items/lassa-fever.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 43,
+   "color": "#ca8a04",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "crimean-congo",
@@ -448,7 +624,11 @@
    "class": "Tick-borne viral hemorrhagic fever that can spread person to person by body fluids",
    "file": "sims/items/crimean-congo.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 44,
+   "color": "#9f1239",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "yellow-fever",
@@ -458,7 +638,11 @@
    "class": "Mosquito-borne viral hemorrhagic disease",
    "file": "sims/items/yellow-fever.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 45,
+   "color": "#eab308",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "hantavirus-pulmonary-syndrome",
@@ -468,7 +652,11 @@
    "class": "Rodent-borne viral disease causing severe pulmonary illness; rare person-to-person spread (Andes virus only)",
    "file": "sims/items/hantavirus-pulmonary-syndrome.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 46,
+   "color": "#0d9488",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "mers",
@@ -478,7 +666,11 @@
    "class": "Viral respiratory disease with limited person-to-person spread, mainly in healthcare settings",
    "file": "sims/items/mers.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 47,
+   "color": "#db2777",
+   "last_reviewed": "2026-11-29T12:00:00",
+   "parameters": ""
   },
   {
    "id": "nuke-davy-crockett",
@@ -488,7 +680,11 @@
    "class": "Recoilless projectile",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 0,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1961, \"history\": [{\"lat\": 37.11, \"lon\": -116.31, \"name\": \"Little Feller I\", \"place\": \"Nevada Test Site Area 18, Nye County, Nevada, United States\", \"summary\": \"Live firing of a stockpiled Davy Crockett; last U.S. atmospheric test.\", \"years\": \"1962\"}, {\"lat\": 37.12, \"lon\": -116.3, \"name\": \"Little Feller II\", \"place\": \"Nevada Test Site Area 18, Nye County, Nevada, United States\", \"summary\": \"Suspended warhead test.\", \"years\": \"1962\"}, {\"lat\": 41.51, \"lon\": -90.57, \"name\": \"Rock Island development\", \"place\": \"Rock Island, Illinois, United States\", \"summary\": \"Army development work on the system.\", \"years\": \"1958–1961\"}], \"in_service_until\": 1971, \"last_reviewed\": \"2026-11-29\", \"origin_country\": \"United States\", \"status\": \"retired\", \"status_label\": \"Out of service 1971\", \"year\": 1961, \"year_basis\": \"first_fielded\", \"yield_amount\": 20, \"yield_label\": \"20 t\", \"yield_unit\": \"0.001\"}"
   },
   {
    "id": "nuke-crude-terrorist",
@@ -498,7 +694,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 1,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 100, \"yield_label\": \"100 t\", \"yield_unit\": \"0.001\"}"
   },
   {
    "id": "nuke-b61-mod3",
@@ -508,7 +708,11 @@
    "class": "Gravity bomb",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 2,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1979, \"history\": [{\"lat\": 35.875, \"lon\": -106.324, \"name\": \"Los Alamos design\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"B61 family development center.\", \"years\": \"1960s–1970s\"}], \"in_service_until\": null, \"last_reviewed\": \"2026-11-29\", \"notes\": \"Status omitted: NNSA says the B61-12 LEP replaced Mod 3, but no single official retirement year was published.\", \"origin_country\": \"United States\", \"status\": null, \"status_label\": null, \"year\": 1979, \"year_basis\": \"first_produced\", \"yield_amount\": 300, \"yield_label\": \"300 t\", \"yield_unit\": \"0.001\"}"
   },
   {
    "id": "nuke-nk-2006",
@@ -518,7 +722,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 3,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 500, \"yield_label\": \"500 t\", \"yield_unit\": \"0.001\"}"
   },
   {
    "id": "nuke-nk-2009",
@@ -528,7 +736,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 4,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 6, \"yield_label\": \"6 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-nk-2013",
@@ -538,7 +750,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 5,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 10, \"yield_label\": \"10 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-improvised-heu",
@@ -548,7 +764,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 6,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 10, \"yield_label\": \"10 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-little-boy",
@@ -558,7 +778,11 @@
    "class": "Gravity bomb",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 7,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1945, \"history\": [{\"lat\": 34.3946, \"lon\": 132.4548, \"name\": \"Hiroshima hypocenter\", \"place\": \"Hiroshima, Hiroshima Prefecture, Japan\", \"summary\": \"First combat use, over the Shima Hospital area.\", \"years\": \"1945\"}, {\"lat\": 15.0, \"lon\": 145.6, \"name\": \"Tinian assembly\", \"place\": \"Tinian, Northern Mariana Islands\", \"summary\": \"Final assembly of the combat unit before the Hiroshima mission.\", \"years\": \"1945\"}, {\"lat\": 35.88, \"lon\": -106.3, \"name\": \"Los Alamos design\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"Primary design and component testing site.\", \"years\": \"1943–1945\"}], \"in_service_until\": 1950, \"last_reviewed\": \"2026-11-29\", \"notes\": \"Public yield often cited as 15 kt; some reassessments give about 16 kt. The calculator keeps the site figure of 15 kt.\", \"origin_country\": \"United States\", \"related_nuclear_pins\": [\"hiroshima\", \"los-alamos\"], \"status\": \"retired\", \"status_label\": \"Out of service 1950\", \"year\": 1945, \"year_basis\": \"first_fielded\", \"yield_amount\": 15, \"yield_label\": \"15 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-gadget",
@@ -568,7 +792,11 @@
    "class": "Test device",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 8,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1945, \"history\": [{\"lat\": 33.6773, \"lon\": -106.4754, \"name\": \"Trinity Site\", \"place\": \"White Sands Missile Range, New Mexico, United States\", \"summary\": \"First nuclear detonation; the Gadget was placed on a 100-foot tower.\", \"years\": \"1945\"}, {\"lat\": 35.88, \"lon\": -106.3, \"name\": \"Los Alamos assembly\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"Final assembly of the test device.\", \"years\": \"1945\"}], \"in_service_until\": 1945, \"last_reviewed\": \"2026-11-29\", \"notes\": \"DOE official yield is 21 kt; the calculator keeps the site figure of 20 kt.\", \"origin_country\": \"United States\", \"related_nuclear_pins\": [\"trinity\", \"los-alamos\"], \"status\": \"test_only\", \"status_label\": \"Out of service 1945\", \"year\": 1945, \"year_basis\": \"first_tested\", \"yield_amount\": 20, \"yield_label\": \"20 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-fat-man",
@@ -578,7 +806,11 @@
    "class": "Gravity bomb",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 9,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1945, \"history\": [{\"lat\": 32.7738, \"lon\": 129.8633, \"name\": \"Nagasaki hypocenter\", \"place\": \"Nagasaki, Nagasaki Prefecture, Japan\", \"summary\": \"Combat detonation over the city.\", \"years\": \"1945\"}, {\"lat\": 15.0, \"lon\": 145.6, \"name\": \"Tinian assembly\", \"place\": \"Tinian, Northern Mariana Islands\", \"summary\": \"Final assembly and loading for the Nagasaki mission.\", \"years\": \"1945\"}, {\"lat\": 35.88, \"lon\": -106.3, \"name\": \"Los Alamos design\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"Primary design work.\", \"years\": \"1943–1945\"}, {\"lat\": 33.6773, \"lon\": -106.4754, \"name\": \"Trinity prototype\", \"place\": \"Trinity Site, New Mexico, United States\", \"summary\": \"Proof test of the design as the Gadget.\", \"years\": \"1945\"}], \"in_service_until\": 1950, \"last_reviewed\": \"2026-11-29\", \"notes\": \"Public sources often list about 21 kt; the calculator keeps the site figure of 20 kt.\", \"origin_country\": \"United States\", \"related_nuclear_pins\": [\"nagasaki\", \"los-alamos\"], \"status\": \"retired\", \"status_label\": \"Out of service 1950\", \"year\": 1945, \"year_basis\": \"first_fielded\", \"yield_amount\": 20, \"yield_label\": \"20 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-pakistan",
@@ -588,7 +820,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 10,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 45, \"yield_label\": \"45 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-india",
@@ -598,7 +834,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 11,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 60, \"yield_label\": \"60 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-w76",
@@ -608,7 +848,11 @@
    "class": "SLBM warhead",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 12,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1978, \"history\": [{\"lat\": 35.875, \"lon\": -106.324, \"name\": \"Los Alamos design\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"Development center.\", \"years\": \"1970s\"}], \"in_service_until\": null, \"last_reviewed\": \"2026-11-29\", \"origin_country\": \"United States\", \"status\": \"in_service\", \"status_label\": \"Still in service\", \"year\": 1978, \"year_basis\": \"first_fielded\", \"yield_amount\": 100, \"yield_label\": \"100 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-nk-2017",
@@ -618,7 +862,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 13,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 150, \"yield_label\": \"150 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-w80",
@@ -628,7 +876,11 @@
    "class": "Cruise-missile warhead",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 14,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1981, \"history\": [{\"lat\": 37.68, \"lon\": -121.77, \"name\": \"Livermore design\", \"place\": \"Lawrence Livermore National Laboratory, Livermore, California, United States\", \"summary\": \"Design center.\", \"years\": \"1970s–1980s\"}], \"in_service_until\": null, \"last_reviewed\": \"2026-11-29\", \"notes\": \"Livermore coordinates used because this is a Livermore design; a Los Alamos pin from the upload was not kept.\", \"origin_country\": \"United States\", \"status\": \"in_service\", \"status_label\": \"Still in service\", \"year\": 1981, \"year_basis\": \"first_fielded\", \"yield_amount\": 150, \"yield_label\": \"150 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-w87",
@@ -638,7 +890,11 @@
    "class": "ICBM warhead",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 15,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1986, \"history\": [{\"lat\": 37.68, \"lon\": -121.77, \"name\": \"Livermore design\", \"place\": \"Lawrence Livermore National Laboratory, Livermore, California, United States\", \"summary\": \"Design center.\", \"years\": \"1970s–1980s\"}], \"in_service_until\": null, \"last_reviewed\": \"2026-11-29\", \"notes\": \"Livermore coordinates used because this is a Livermore design; a Los Alamos pin from the upload was not kept.\", \"origin_country\": \"United States\", \"status\": \"in_service\", \"status_label\": \"Still in service\", \"year\": 1986, \"year_basis\": \"first_fielded\", \"yield_amount\": 300, \"yield_label\": \"300 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-tn8081",
@@ -648,7 +904,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 16,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 300, \"yield_label\": \"300 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-b61-mod7",
@@ -658,7 +918,11 @@
    "class": "Gravity bomb",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 17,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1985, \"history\": [{\"lat\": 35.875, \"lon\": -106.324, \"name\": \"Los Alamos design\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"B61 family development.\", \"years\": \"1970s–1980s\"}], \"in_service_until\": null, \"last_reviewed\": \"2026-11-29\", \"notes\": \"Status omitted: NNSA says the B61-12 LEP replaced Mod 7, but no single official retirement year was published.\", \"origin_country\": \"United States\", \"status\": null, \"status_label\": null, \"year\": 1985, \"year_basis\": \"first_produced\", \"yield_amount\": 340, \"yield_label\": \"340 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-w78",
@@ -668,7 +932,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 18,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 350, \"yield_label\": \"350 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-w88",
@@ -678,7 +946,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 19,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 455, \"yield_label\": \"455 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-ivy-king",
@@ -688,7 +960,11 @@
    "class": "Gravity bomb",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 20,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1952, \"history\": [{\"lat\": 11.5588, \"lon\": 162.3454, \"name\": \"Runit airburst\", \"place\": \"Runit (Yvonne) Island, Enewetak Atoll, Marshall Islands\", \"summary\": \"Air-dropped test of the Mark 18 prototype; 500 kt airburst.\", \"years\": \"1952\"}, {\"lat\": 35.88, \"lon\": -106.3, \"name\": \"Los Alamos design\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"Lead design work under Ted Taylor.\", \"years\": \"1951–1952\"}], \"in_service_until\": 1956, \"last_reviewed\": \"2026-11-29\", \"notes\": \"Takeoff location of the drop aircraft is omitted because it was not confirmed for this card.\", \"origin_country\": \"United States\", \"status\": \"retired\", \"status_label\": \"Out of service 1956\", \"year\": 1952, \"year_basis\": \"first_tested\", \"yield_amount\": 500, \"yield_label\": \"500 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-topol",
@@ -698,7 +974,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 21,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 800, \"yield_label\": \"800 kt\", \"yield_unit\": \"1\"}"
   },
   {
    "id": "nuke-w59",
@@ -708,7 +988,11 @@
    "class": "ICBM warhead",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 22,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1962, \"history\": [{\"lat\": 35.875, \"lon\": -106.324, \"name\": \"Los Alamos development\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"Design center.\", \"years\": \"1950s–1960s\"}], \"in_service_until\": 1969, \"last_reviewed\": \"2026-11-29\", \"origin_country\": \"United States\", \"status\": \"retired\", \"status_label\": \"Out of service 1969\", \"year\": 1962, \"year_basis\": \"first_fielded\", \"yield_amount\": 1, \"yield_label\": \"1 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-b83",
@@ -718,7 +1002,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 23,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 1.2, \"yield_label\": \"1.2 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-r12",
@@ -728,7 +1016,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 24,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 2.42, \"yield_label\": \"2.42 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-df4",
@@ -738,7 +1030,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 25,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 3.3, \"yield_label\": \"3.3 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-w39",
@@ -748,7 +1044,11 @@
    "class": "Warhead",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 26,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1957, \"history\": [{\"lat\": 35.875, \"lon\": -106.324, \"name\": \"Los Alamos development\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"Design center.\", \"years\": \"1950s\"}, {\"lat\": 39.781, \"lon\": -84.11, \"name\": \"National Museum of the USAF\", \"place\": \"Dayton, Ohio, United States\", \"summary\": \"A Mark 39 casing is on public display.\", \"years\": \"present\"}], \"in_service_until\": 1966, \"last_reviewed\": \"2026-11-29\", \"notes\": \"Some public sources list 3.8 Mt; the calculator keeps the site figure of 4 Mt. Accident / Broken Arrow rows were omitted from this card.\", \"origin_country\": \"United States\", \"status\": \"retired\", \"status_label\": \"Out of service 1966\", \"year\": 1957, \"year_basis\": \"first_fielded\", \"yield_amount\": 4, \"yield_label\": \"4 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-df5",
@@ -758,7 +1058,11 @@
    "class": "",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 27,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": true, \"yield_amount\": 5, \"yield_label\": \"5 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-w53",
@@ -768,7 +1072,11 @@
    "class": "ICBM warhead",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 28,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1962, \"history\": [{\"lat\": 39.781, \"lon\": -84.11, \"name\": \"National Museum of the USAF\", \"place\": \"Dayton, Ohio, United States\", \"summary\": \"A W53 is on public display.\", \"years\": \"present\"}], \"in_service_until\": 1987, \"last_reviewed\": \"2026-11-29\", \"notes\": \"Accident / Broken Arrow rows were omitted from this card.\", \"origin_country\": \"United States\", \"status\": \"retired\", \"status_label\": \"Out of service 1987\", \"year\": 1962, \"year_basis\": \"first_fielded\", \"yield_amount\": 9, \"yield_label\": \"9 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-ivy-mike",
@@ -778,7 +1086,11 @@
    "class": "Thermonuclear test",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 29,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1952, \"history\": [{\"lat\": 11.6667, \"lon\": 162.1869, \"name\": \"Elugelab surface burst\", \"place\": \"Elugelab Island, Enewetak Atoll, Marshall Islands\", \"summary\": \"First full-scale thermonuclear detonation; the island was destroyed.\", \"years\": \"1952\"}, {\"lat\": 35.88, \"lon\": -106.3, \"name\": \"Los Alamos design\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"Design work on the test device.\", \"years\": \"1951–1952\"}, {\"lat\": 11.5, \"lon\": 162.33, \"name\": \"Enewetak support\", \"place\": \"Enewetak Atoll, Marshall Islands\", \"summary\": \"Primary task-force base for the test series.\", \"years\": \"1952\"}], \"in_service_until\": 1952, \"last_reviewed\": \"2026-11-29\", \"origin_country\": \"United States\", \"status\": \"test_only\", \"status_label\": \"Out of service 1952\", \"year\": 1952, \"year_basis\": \"first_tested\", \"yield_amount\": 10.4, \"yield_label\": \"10.4 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-castle-bravo",
@@ -788,7 +1100,11 @@
    "class": "Thermonuclear test",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 30,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"United States\", \"discovery_year\": 1954, \"history\": [{\"lat\": 11.6972, \"lon\": 165.2719, \"name\": \"Bravo surface burst\", \"place\": \"Reef off Namu Island, Bikini Atoll, Marshall Islands\", \"summary\": \"Largest U.S. nuclear test; 15 Mt.\", \"years\": \"1954\"}, {\"lat\": 35.88, \"lon\": -106.3, \"name\": \"Los Alamos design\", \"place\": \"Los Alamos, New Mexico, United States\", \"summary\": \"Development of the Castle Bravo test device.\", \"years\": \"1953–1954\"}, {\"lat\": 11.16, \"lon\": 166.89, \"name\": \"Fallout on Rongelap\", \"place\": \"Rongelap Atoll, Marshall Islands\", \"summary\": \"Heavy fallout on an inhabited atoll; residents were evacuated.\", \"years\": \"1954\"}, {\"lat\": 34.869, \"lon\": 138.322, \"name\": \"Yaizu return\", \"place\": \"Yaizu Port, Shizuoka, Japan\", \"summary\": \"The fishing vessel Daigo Fukuryu Maru returned on 14 March with a contaminated crew.\", \"years\": \"1954\"}, {\"lat\": 35.651, \"lon\": 139.826, \"name\": \"Museum display\", \"place\": \"Tokyo Metropolitan Daigo Fukuryu Maru Exhibition Hall, Tokyo, Japan\", \"summary\": \"The preserved vessel is on public display.\", \"years\": \"1976–present\"}], \"in_service_until\": 1954, \"last_reviewed\": \"2026-11-29\", \"origin_country\": \"United States\", \"status\": \"test_only\", \"status_label\": \"Out of service 1954\", \"year\": 1954, \"year_basis\": \"first_tested\", \"yield_amount\": 15, \"yield_label\": \"15 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-tsar-tested",
@@ -798,7 +1114,11 @@
    "class": "Thermonuclear test",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 31,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"Soviet Union\", \"discovery_year\": 1961, \"history\": [{\"lat\": 73.8072, \"lon\": 54.9817, \"name\": \"Sukhoy Nos airburst\", \"place\": \"Cape Sukhoy Nos, Severny Island, Novaya Zemlya, Arkhangelsk Oblast, Russia\", \"summary\": \"Largest nuclear test ever conducted; about 50 Mt airburst.\", \"years\": \"1961\"}, {\"lat\": 68.15, \"lon\": 33.46, \"name\": \"Olenya airfield\", \"place\": \"Olenya Air Base, Murmansk Oblast, Russia\", \"summary\": \"Staging and landing area for the modified Tu-95V used in the test.\", \"years\": \"1961\"}, {\"lat\": 54.92, \"lon\": 43.32, \"name\": \"Arzamas-16 design\", \"place\": \"Sarov (Arzamas-16), Nizhny Novgorod Oblast, Russia\", \"summary\": \"Primary design site under Sakharov.\", \"years\": \"1961\"}], \"in_service_until\": 1961, \"last_reviewed\": \"2026-11-29\", \"origin_country\": \"Soviet Union\", \"status\": \"test_only\", \"status_label\": \"Out of service 1961\", \"year\": 1961, \"year_basis\": \"first_tested\", \"yield_amount\": 50, \"yield_label\": \"50 Mt\", \"yield_unit\": \"1000\"}"
   },
   {
    "id": "nuke-tsar-designed",
@@ -808,7 +1128,11 @@
    "class": "Designed device",
    "file": "sims/nuke-weapons.json",
    "min_tier": "free",
-   "trial_runs": 1
+   "trial_runs": 1,
+   "weight": 32,
+   "color": "",
+   "last_reviewed": "",
+   "parameters": "{\"details_pending\": false, \"discovering_country\": \"Soviet Union\", \"discovery_year\": 1961, \"history\": [{\"lat\": 54.922, \"lon\": 43.344, \"name\": \"Arzamas-16 design\", \"place\": \"Sarov (Arzamas-16), Nizhny Novgorod Oblast, Russia\", \"summary\": \"Primary design and assembly location.\", \"years\": \"1961\"}, {\"lat\": 68.151, \"lon\": 33.465, \"name\": \"Olenya airfield\", \"place\": \"Olenya airfield, Kola Peninsula, Murmansk Oblast, Russia\", \"summary\": \"The modified Tu-95V used for the reduced-yield test flew from this field.\", \"years\": \"1961\"}, {\"lat\": 73.807, \"lon\": 54.982, \"name\": \"Sukhoy Nos test\", \"place\": \"Cape Sukhoy Nos, Severny Island, Novaya Zemlya, Russia\", \"summary\": \"Site of the actual 50 Mt airburst of the reduced-yield device.\", \"years\": \"1961\"}], \"in_service_until\": null, \"last_reviewed\": \"2026-11-29\", \"origin_country\": \"Soviet Union\", \"status\": \"designed_not_deployed\", \"status_label\": \"Designed, never deployed\", \"year\": 1961, \"year_basis\": \"designed\", \"yield_amount\": 100, \"yield_label\": \"100 Mt\", \"yield_unit\": \"1000\"}"
   }
  ]
 }

@@ -10,6 +10,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import app_contract  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 GS = ROOT / "globalstatus"
 OUT = ROOT / "cms" / "web" / "modules" / "custom" / "gs_core" / "seed"
@@ -247,7 +250,21 @@ def main():
                      "place": st.get("place", ""), "wkt": "POINT (%s %s)" % (st["lon"], st["lat"]),
                      "summary": st.get("summary", ""), "pin_type": "historical_event",
                      "layer": "sim-nuclear-history", "origin": "sims/nuclear.json",
+                     "details": "", "category": st.get("cat", ""), "weight": len(pins),
+                     "sections": json.dumps(st.get("sections", []), ensure_ascii=False) if st.get("sections") else "",
                      "refs": [x.get("url", "") for x in st.get("sources", []) if isinstance(x, dict)]})
+    # Nuclear-armed states and NATO hosts: country-level pins on the same layer (hazard-sim.js:986-1110).
+    for cat, rows in (("state", nuc.get("states", [])), ("nato", nuc.get("nato", []))):
+        for st in rows:
+            facts = [x for x in (st.get("status", "").capitalize(),
+                                 ("first test " + st["first_test"]) if st.get("first_test") else "",
+                                 ("as of " + st["as_of"]) if st.get("as_of") else "") if x]
+            pins.append({"id": "nuclear-%s-%s" % (cat, slug(st["country"]).replace("_", "-")), "name": st["country"],
+                         "date_label": st.get("as_of", ""), "place": st["country"],
+                         "wkt": "POINT (%s %s)" % (st["lon"], st["lat"]), "summary": st.get("summary", ""),
+                         "details": " · ".join(facts), "category": cat, "weight": len(pins), "sections": "",
+                         "pin_type": "curated_place", "layer": "sim-nuclear-history", "origin": "sims/nuclear.json",
+                         "refs": [x.get("url", "") for x in nuc.get("sources", []) if isinstance(x, dict)][:3]})
     # Curated pack pins: rows are positional arrays [lat, lon, name, place, date, desc, extra].
     for n in range(1, 10):
         pk = load("globalstatus/layers-data/pack-%d.json" % n)
@@ -258,7 +275,9 @@ def main():
                     continue
                 pins.append({"id": "%s-%03d" % (key, i), "name": str(r[2])[:255],
                              "place": r[3] if len(r) > 3 else "", "date_label": r[4] if len(r) > 4 else "",
-                             "summary": " ".join(str(x) for x in r[5:7] if x),
+                             "summary": str(r[5]) if len(r) > 5 and r[5] else "",
+                             "details": str(r[6]) if len(r) > 6 and r[6] else "",
+                             "category": "", "sections": "", "weight": i,
                              "wkt": "POINT (%s %s)" % (r[1], r[0]), "pin_type": "curated_place",
                              "layer": key, "origin": "layers-data/pack-%d.json" % n, "refs": []})
     events = [p_ for p_ in pins if p_["pin_type"] == "historical_event"]
@@ -341,6 +360,13 @@ def main():
     for sm in sims:
         sm["min_tier"] = "free"
         sm["trial_runs"] = 1
+    # Display fields the app reads (picker order, swatches, legends, loaders, views): app_contract.py.
+    app_contract.apply(groups, uniq, sims, pins)
+    for sm in sims:
+        if sm.get("last_reviewed"):
+            sm["last_reviewed"] = str(sm["last_reviewed"])[:10] + "T12:00:00"
+    for l in uniq:
+        l.setdefault("sources_ref", [])
 
     outputs = {"layer_groups": groups, "layers": uniq, "sources": sources, "designators": designators,
                "simulators": sims, "historical_events": events, "pins": pins, "regions": regions,

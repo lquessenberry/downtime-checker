@@ -28,6 +28,30 @@
 	respond @sites 404
 	respond /sites/default/files/*.php 404
 	header /sites/default/files/* Cache-Control "public, max-age=604800"
+
+	# Static app export (gs_core AppExporter, `drush gs:export`). Served by Caddy
+	# without PHP: hashed files are immutable, the entry files revalidate in 60 s.
+	@gsCors {
+		path /api/v1/*
+		header_regexp gsorigin Origin ^(https://(www\.)?globalstatus\.app|https://globalstatus-stage\.fly\.dev|http://(localhost|127\.0\.0\.1):8080)$
+	}
+	header @gsCors Access-Control-Allow-Origin {re.gsorigin.1}
+	header @gsCors Access-Control-Expose-Headers "ETag, Content-Length"
+	header /api/v1/* Vary "Origin, Accept-Encoding"
+	handle_path /api/v1/* {
+		root * /app/web/sites/default/files/gs-export/api/v1
+		@gsHashed path_regexp \.[0-9a-f]{16}\.(json|geojson)$
+		header @gsHashed Cache-Control "public, max-age=31536000, immutable"
+		@gsEntry path /app-config.json /manifest.json
+		header @gsEntry Cache-Control "public, max-age=60, stale-while-revalidate=300"
+		@gsGeo path *.geojson
+		header @gsGeo Content-Type "application/geo+json"
+		@gsDot path /.*
+		respond @gsDot 404
+		file_server {
+			precompressed gzip
+		}
+	}
 	header /jsonapi/* Cache-Control "public, max-age=300, stale-while-revalidate=600"
 
 	php_server

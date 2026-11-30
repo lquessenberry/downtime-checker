@@ -5,6 +5,9 @@ dependencies:
   - field.field.taxonomy_term.gs_layer_group.field_icon_key
   - field.field.taxonomy_term.gs_layer_group.field_machine_name
   - field.field.taxonomy_term.gs_layer_group.field_min_tier
+  - field.field.taxonomy_term.gs_layer_group.field_picker_id
+  - field.field.taxonomy_term.gs_layer_group.field_view_bbox
+  - field.field.taxonomy_term.gs_layer_group.field_view_bbox_phone
   - taxonomy.vocabulary.gs_layer_group
 id: taxonomy_term.gs_layer_group.default
 targetEntityType: taxonomy_term
@@ -31,9 +34,27 @@ content:
     region: content
     settings: {}
     third_party_settings: {}
+  field_picker_id:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_view_bbox:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_view_bbox_phone:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
   field_min_tier:
     type: options_select
-    weight: 2
+    weight: 5
     region: content
     settings: {}
     third_party_settings: {}

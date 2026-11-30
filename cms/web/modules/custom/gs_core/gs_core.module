@@ -81,3 +81,42 @@ function gs_core_modules_installed(array $modules, bool $is_syncing): void {
     gs_core_apply_editor_config();
   }
 }
+
+/**
+ * Bundles whose changes reach the app export.
+ */
+const GS_CORE_EXPORT_BUNDLES = [
+  'node' => ['gs_provider', 'gs_data_source', 'gs_layer', 'gs_simulator', 'gs_pin'],
+  'taxonomy_term' => ['gs_layer_group', 'gs_language', 'gs_region', 'gs_license', 'gs_plan_tier', 'gs_topic'],
+  'media' => ['gs_icon', 'gs_video', 'gs_image'],
+];
+
+/**
+ * Marks the app export dirty (queued and debounced; see ExportScheduler).
+ */
+function gs_core_export_touch(\Drupal\Core\Entity\EntityInterface $entity): void {
+  if (in_array($entity->bundle(), GS_CORE_EXPORT_BUNDLES[$entity->getEntityTypeId()] ?? [], TRUE)) {
+    \Drupal::service('gs_core.export_scheduler')->markDirty();
+  }
+}
+
+/**
+ * Implements hook_entity_insert().
+ */
+function gs_core_entity_insert(\Drupal\Core\Entity\EntityInterface $entity): void {
+  gs_core_export_touch($entity);
+}
+
+/**
+ * Implements hook_entity_update().
+ */
+function gs_core_entity_update(\Drupal\Core\Entity\EntityInterface $entity): void {
+  gs_core_export_touch($entity);
+}
+
+/**
+ * Implements hook_entity_delete().
+ */
+function gs_core_entity_delete(\Drupal\Core\Entity\EntityInterface $entity): void {
+  gs_core_export_touch($entity);
+}

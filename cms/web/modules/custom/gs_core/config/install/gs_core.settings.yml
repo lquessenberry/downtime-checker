@@ -1,1 +1,39 @@
 analytics_retention_days: 400
+export:
+  debounce_seconds: 30
+  keep_generations: 3
+  directory: public://gs-export
+  api_version: v1
+  manifest_max_age: 60
+cors:
+  allowed_origins:
+  - https://globalstatus.app
+  - https://www.globalstatus.app
+  - https://globalstatus-stage.fly.dev
+  - http://localhost:8080
+  - http://127.0.0.1:8080
+simulator_disclaimer: Illustrative simulation, not a prediction. Public-education information from CDC, WHO and OPCW. Not a forecast, not a planning tool, and not medical advice. In a real emergency, follow local officials.
+simulator_modes:
+  disease:
+    title: Global Disease Simulator
+    rail: DISEASE SIMULATOR
+    lede: Pick a disease, then tap the globe to place an illustrative case. The map shows generic public health response zones and historical outbreaks.
+    groups:
+    - id: disease
+      label: Diseases
+  chembio:
+    title: Chemical & Biological Weapons Simulator
+    rail: CHEMICAL & BIOLOGICAL WEAPONS SIMULATOR
+    lede: Pick an agent, then tap the globe to place an illustrative incident. The map shows generic protective-action zones and historical incidents.
+    groups:
+    - id: chemical
+      label: Chemical
+    - id: biological
+      label: Biological
+  nuclear:
+    title: Nuke Simulator
+    rail: NUKE SIMULATOR
+    lede: ''
+    groups:
+    - id: nuclear
+      label: Nuclear weapons

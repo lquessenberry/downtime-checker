@@ -271,6 +271,35 @@ bundles:
         field_origin:
           help: Which legacy app file first defined this layer. Kept for the migration; don't edit.
           example: extra-layers-registry.js
+        field_weight:
+          help: Where the layer sits in its group's list. Lower numbers come first; leave empty to sort by name.
+          more: Built-in layers keep the order they had in the app's sidebar (0, 1, 2 ...). Curated and imagery layers have no number and are listed A to Z inside their sub-group, which is what the app does today.
+          example: "3"
+        field_app_module:
+          help: Which part of the app draws this layer. Set by an admin; it tells the app which loader to call.
+          more: 'Built-in layers name their script module (for example GsaSpaceWeather or GsaInfra); registry layers use extra-layers plus their kind. Changing it without a matching app change makes the toggle do nothing.'
+          example: GsaSpaceWeather
+        field_legacy_key:
+          help: The key the app uses inside its own module, when it differs from the layer key above. Leave empty when they match.
+          more: Community and local-radio layers reuse short keys like mesh or adsb inside their modules. The CMS keeps keys unique (community-mesh, sdr-mesh), and this field records the short key the module still expects.
+          example: mesh
+        field_swatch:
+          help: The little color chip next to the layer name, as a CSS background. Leave empty to use the color above.
+          more: Use it for chips that show more than one color, like a gradient for alert levels. Plain colors belong in the Color field.
+          example: linear-gradient(90deg, #f6e27a 33%, #f08a24 33% 66%, #e0262a 66%)
+        field_legend:
+          help: The legend shown for this layer, as a JSON list of value, label and color. Leave empty if the layer has one color.
+          more: 'Example: [{"value": "L", "label": "LARGE AIRPORT", "color": "#ffffff"}]. The value is what the data says; the label is what visitors read. Invalid JSON is rejected on save.'
+          example: '[{"value": "0", "label": "D0 abnormally dry", "color": "#ffff00"}]'
+        field_overview_bbox:
+          help: Where the globe flies when someone first turns the layer on, as west, south, east, north in degrees. Leave empty for the whole world.
+          more: 'The app uses a US view for US-only layers and a world view for the rest. Four numbers separated by commas: -127,22,-65,51 is the continental US.'
+          example: -127,22,-65,51
+        field_nearby:
+          help: Tick if the layer has fixed pins on the ground that "What's nearby" should search. Leave unticked for imagery, the day/night line or moving satellites.
+        field_credit_url:
+          help: The web page the credit line points to, if it has one. Curated layers show credits as plain text, so this is only used where the app shows links.
+          example: https://www.adsb.lol/docs/open-data/api
 
     gs_simulator:
       label: Simulator
@@ -309,6 +338,9 @@ bundles:
         field_data_file:
           help: The app file that holds this simulator's model. Don't change it unless the app file moved.
           example: sims/items/plague-bubonic.json
+        field_weight:
+          help: Where this item sits in the simulator's picker list. Lower numbers come first; the import keeps the app's order.
+          example: "0"
         field_parameters:
           help: Model parameters as JSON, used to override the app file. Usually left empty.
           more: 'One JSON object, for example {"r0": 2.5}. Invalid JSON is rejected on save.'
@@ -395,6 +427,20 @@ bundles:
         field_origin:
           help: Which legacy app file first defined this pin. Kept for the migration; don't edit.
           example: layers-data/pack-1.json
+        field_details:
+          help: A second, shorter line shown under the summary on the pin's card, such as a notable fact or status. Optional.
+          more: Curated packs keep two text lines per pin, a summary and a details line, and the app shows them separately.
+          example: Treasury and over 800 tombs. UNESCO site.
+        field_category:
+          help: Which legend entry this pin belongs to on its layer, so it gets that color. Leave empty for the layer's own color.
+          more: The value must match one of the layer's legend values, for example site, attack, state or nato on NUCLEAR HISTORY.
+          example: attack
+        field_sections:
+          help: Extra headed paragraphs for the pin's history card, as a JSON list of heading and text. Optional.
+          more: 'Example: [{"h": "Who made the bombs", "p": "J. Robert Oppenheimer directed ..."}]. Used by history pins on simulators. Invalid JSON is rejected on save.'
+        field_weight:
+          help: The pin's position in its layer's list. Lower numbers come first; the import keeps the app's original order.
+          example: "0"
 
   taxonomy_term:
     gs_layer_group:
@@ -409,13 +455,23 @@ bundles:
           help: The heading as shown in the LAYERS picker, in UPPERCASE.
           example: TRANSPORTATION
         description:
-          help: One line telling editors which layers belong here.
+          help: The one-line subtitle shown under the category in the app's first-launch picker. Say which layers it holds.
+          example: Live aircraft, ships, airports, FAA TFRs and flight delays
         field_machine_name:
           help: Stable key for the group, used by the app and in layer exports.
           example: transportation
         field_icon_key:
           help: The default icon set key for layers in this group. New layers in the group start with it.
           example: transportation
+        field_picker_id:
+          help: The short id the app's first-launch picker uses for this group, when it differs from the machine name. Leave empty when they match.
+          example: disasters
+        field_view_bbox:
+          help: Where the globe flies when someone opens this category, as west, south, east, north in degrees. Leave empty for no fly-to.
+          example: -127,22,-65,51
+        field_view_bbox_phone:
+          help: A different fly-to view for phones, where the panel covers part of the screen. Leave empty to use the one above.
+          example: -132,-8,-60,56
         field_min_tier:
           help: If set, every layer in the group needs at least this plan. New layers in the group start with it.
     gs_language:

@@ -29,6 +29,21 @@ source:
   - name: weight
     label: weight
     selector: weight
+  - name: description
+    label: description
+    selector: description
+  - name: picker_id
+    label: picker_id
+    selector: picker_id
+  - name: view_bbox
+    label: view_bbox
+    selector: view_bbox
+  - name: view_bbox_phone
+    label: view_bbox_phone
+    selector: view_bbox_phone
+  - name: icon_key
+    label: icon_key
+    selector: icon_key
   ids:
     id:
       type: string
@@ -39,6 +54,11 @@ process:
   name: label
   weight: weight
   field_machine_name: id
+  field_picker_id: picker_id
+  field_view_bbox: view_bbox
+  field_view_bbox_phone: view_bbox_phone
+  field_icon_key: icon_key
+  description/value: description
 destination:
   plugin: entity:taxonomy_term
 migration_dependencies:

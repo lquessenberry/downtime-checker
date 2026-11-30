@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_weight
+  - node.type.gs_simulator
+id: node.gs_simulator.field_weight
+field_name: field_weight
+entity_type: node
+bundle: gs_simulator
+label: Picker order
+description: 'Where this item sits in the simulator&#039;s picker list. Lower numbers come first; the import keeps the app&#039;s order. <span class="gs-more">Example: <code>0</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

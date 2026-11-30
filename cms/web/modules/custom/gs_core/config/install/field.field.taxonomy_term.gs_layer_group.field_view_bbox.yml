@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_view_bbox
+  - taxonomy.vocabulary.gs_layer_group
+id: taxonomy_term.gs_layer_group.field_view_bbox
+field_name: field_view_bbox
+entity_type: taxonomy_term
+bundle: gs_layer_group
+label: Overview (west,south,east,north)
+description: 'Where the globe flies when someone opens this category, as west, south, east, north in degrees. Leave empty for no fly-to. <span class="gs-more">Example: <code>-127,22,-65,51</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

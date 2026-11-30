@@ -50,6 +50,18 @@ source:
   - name: refs_ref
     label: refs_ref
     selector: refs_ref
+  - name: details
+    label: details
+    selector: details
+  - name: category
+    label: category
+    selector: category
+  - name: sections
+    label: sections
+    selector: sections
+  - name: weight
+    label: weight
+    selector: weight
   ids:
     id:
       type: string
@@ -81,6 +93,10 @@ process:
     length: 255
   field_pin_type: pin_type
   field_origin: origin
+  field_details: details
+  field_category: category
+  field_sections: sections
+  field_weight: weight
   field_layers:
   - plugin: skip_on_empty
     method: process

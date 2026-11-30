@@ -143,3 +143,84 @@ function gs_core_update_11001(): string {
     '@t' => $c['terms'],
   ]);
 }
+
+/**
+ * App display fields, settings for the static app export, export queue.
+ *
+ * Adds the fields the globe reads (picker order, swatch, legend, loader
+ * module, legacy key, fly-to view, nearby flag, credit link; pin details,
+ * category, sections and order; group subtitle views and picker id), puts
+ * them on the form displays, and adds export, CORS and simulator-mode
+ * settings. Fill the values with:
+ *   drush migrate:import --group=gs_seed --update
+ * then write the export with `drush gs:export`.
+ */
+function gs_core_update_11002(): string {
+  $dir = dirname(__FILE__) . '/config/install';
+  $storage = new FileStorage($dir);
+  $created = 0;
+  foreach ($storage->listAll('field.storage.') as $name) {
+    $src = $storage->read($name);
+    if (!\Drupal\field\Entity\FieldStorageConfig::load($src['id'])) {
+      \Drupal\field\Entity\FieldStorageConfig::create($src)->save();
+      $created++;
+    }
+  }
+  foreach ($storage->listAll('field.field.') as $name) {
+    $src = $storage->read($name);
+    if (!FieldConfig::load($src['id'])) {
+      FieldConfig::create($src)->save();
+      $created++;
+    }
+  }
+  // New widgets go on the forms where the module's display has them.
+  $widgets = 0;
+  foreach ($storage->listAll('core.entity_form_display.') as $name) {
+    $src = $storage->read($name);
+    $display = EntityFormDisplay::load($src['id']);
+    if (!$display) {
+      continue;
+    }
+    $changed = FALSE;
+    foreach ($src['content'] as $component => $options) {
+      if (!$display->getComponent($component) && !in_array($component, $src['hidden'] ?? [], TRUE)) {
+        $display->setComponent($component, $options);
+        $changed = TRUE;
+        $widgets++;
+      }
+    }
+    if ($changed) {
+      $display->save();
+    }
+  }
+  // Settings: add new keys, never overwrite what an admin set.
+  $defaults = $storage->read('gs_core.settings');
+  $config = \Drupal::configFactory()->getEditable('gs_core.settings');
+  foreach ($defaults as $key => $value) {
+    if ($config->get($key) === NULL) {
+      $config->set($key, $value);
+    }
+  }
+  $config->save();
+  // Migrations: the seed configs gained the new field mappings.
+  foreach ($storage->listAll('migrate_plus.migration.gs_') as $name) {
+    $src = $storage->read($name);
+    $existing = \Drupal::configFactory()->getEditable($name);
+    if (!$existing->isNew()) {
+      $existing->setData(['uuid' => $existing->get('uuid')] + $src)->save();
+    }
+  }
+  // Anonymous JSON:API: hide operator-only source/provider fields.
+  if (\Drupal::moduleHandler()->moduleExists('jsonapi_extras')) {
+    $optional = new FileStorage(dirname(__FILE__) . '/config/optional');
+    foreach ($optional->listAll('jsonapi_extras.jsonapi_resource_config.') as $name) {
+      $src = $optional->read($name);
+      $existing = \Drupal::configFactory()->getEditable($name);
+      if (!$existing->isNew() && !empty($src['resourceFields'])) {
+        $existing->set('resourceFields', $src['resourceFields'] + (array) $existing->get('resourceFields'))->save();
+      }
+    }
+  }
+  gs_core_apply_editor_config();
+  return (string) t('App display fields: @c field configs created, @w widgets placed, export settings added. Next: drush migrate:import --group=gs_seed --update && drush gs:export', ['@c' => $created, '@w' => $widgets]);
+}

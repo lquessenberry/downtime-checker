@@ -1,0 +1,194 @@
+diff --git a/globalstatus/custom-packs-loader.js b/globalstatus/custom-packs-loader.js
+index 10d9b24..c94f43f 100644
+--- a/globalstatus/custom-packs-loader.js
++++ b/globalstatus/custom-packs-loader.js
+@@ -11,10 +11,14 @@
+ 
+   function getPack(file) {
+     if (!packs.has(file)) {
+-      const p = fetch("/layers-data/" + file, { cache: "force-cache" }).then((r) => {
++      const load = (url) => fetch(url, { cache: "force-cache" }).then((r) => {
+         if (!r.ok) throw new Error("HTTP " + r.status);
+         return r.json();
+       });
++      const bundled = "/layers-data/" + file;
++      // CMS pack (content-hashed, immutable) when known; the bundled file if it fails.
++      const url = window.GsCms ? window.GsCms.packUrl(file) : bundled;
++      const p = url === bundled ? load(bundled) : load(url).catch(() => load(bundled));
+       p.catch(() => packs.delete(file));
+       packs.set(file, p);
+     }
+diff --git a/globalstatus/extra-layers.js b/globalstatus/extra-layers.js
+index 06e8af2..4af7b8d 100644
+--- a/globalstatus/extra-layers.js
++++ b/globalstatus/extra-layers.js
+@@ -15,7 +15,8 @@
+  * scrollable body) and are plain text only: no links of any kind.
+  */
+ (function (root) {
+-  const REG = root.GSX_REGISTRY || { layers: [], newGroups: [] };
++  // CMS export (cached by gs-cms-loader.js on an earlier visit) wins; bundled registry is the fallback.
++  const REG = root.GSX_CMS_REGISTRY || root.GSX_REGISTRY || { layers: [], newGroups: [] };
+   const byKey = new Map(REG.layers.map((l) => [l.key, l]));
+   const loaders = {};
+   const st = {}; // key -> { on, loading, ready, error, token, count, handle }
+diff --git a/globalstatus/gs-cms-loader.js b/globalstatus/gs-cms-loader.js
+new file mode 100644
+index 0000000..aace32a
+--- /dev/null
++++ b/globalstatus/gs-cms-loader.js
+@@ -0,0 +1,140 @@
++/*
++ * gs-cms-loader.js — PROPOSED, not wired into globalstatus/ (see README.md here).
++ *
++ * Lets the globe read its catalogs from the CMS static export (api/v1) without
++ * ever waiting on it:
++ *   - At load, synchronously adopts the last CMS export cached in localStorage
++ *     (if any, and only if it passes a shape check), so extra-layers.js sees
++ *     window.GSX_CMS_REGISTRY before it builds the sidebar.
++ *   - After the page is up, fetches app-config.json (60 s TTL, 4 s timeout).
++ *     If the revision changed, it fetches the content-hashed files it needs
++ *     (immutable, so the browser cache does the rest) and caches them for the
++ *     next visit. It never re-renders the live page.
++ *   - Any failure leaves the bundled catalogs (extra-layers-registry.js,
++ *     layers-data/pack-N.json) in charge. Drupal is never on the hot path:
++ *     the export is static files.
++ *
++ * Config: <meta name="gs-cms-base" content="https://cms.example/api/v1/">
++ *         or window.GS_CMS_BASE before this script. No base -> does nothing.
++ * Opt-out for testing: ?cms=0 in the URL.
++ */
++(function (root) {
++  "use strict";
++  var STORE = "gs-cms-v1";
++  var TIMEOUT_MS = 4000;
++  var doc = root.document;
++
++  function base() {
++    var b = root.GS_CMS_BASE;
++    if (!b && doc && doc.querySelector) {
++      var m = doc.querySelector('meta[name="gs-cms-base"]');
++      b = m && m.getAttribute("content");
++    }
++    if (!b) return "";
++    return b.charAt(b.length - 1) === "/" ? b : b + "/";
++  }
++
++  function disabled() {
++    try { return /[?&]cms=0\b/.test(root.location.search); } catch (e) { return false; }
++  }
++
++  function readStore() {
++    try {
++      var s = JSON.parse(root.localStorage.getItem(STORE) || "null");
++      return s && s.v === 1 && s.base === base() ? s : null;
++    } catch (e) { return null; }
++  }
++
++  function writeStore(s) {
++    try { root.localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) { /* quota: keep bundled */ }
++  }
++
++  // Same shape check the contract tests enforce (registry.schema.json), kept tiny.
++  function validRegistry(r) {
++    if (!r || !Array.isArray(r.layers) || !Array.isArray(r.newGroups) || r.layers.length < 1) return false;
++    for (var i = 0; i < r.layers.length; i++) {
++      var l = r.layers[i];
++      if (!l || typeof l.key !== "string" || typeof l.group !== "string" || typeof l.kind !== "string") return false;
++    }
++    return true;
++  }
++
++  function getJSON(url) {
++    var ctl = typeof AbortController === "function" ? new AbortController() : null;
++    var t = ctl ? setTimeout(function () { ctl.abort(); }, TIMEOUT_MS) : 0;
++    return root.fetch(url, { mode: "cors", credentials: "omit", signal: ctl ? ctl.signal : undefined })
++      .then(function (r) {
++        if (!r.ok) throw new Error(url + " " + r.status);
++        return r.json();
++      })
++      .finally(function () { if (t) clearTimeout(t); });
++  }
++
++  var cached = disabled() || !base() ? null : readStore();
++  var api = {
++    base: base(),
++    revision: cached ? cached.revision : null,
++    source: "bundled",
++    /** Hashed path for a pack file ("pack-3.json"), or the bundled path. */
++    packUrl: function (file) {
++      var m = /^pack-(\d+)\.json$/.exec(file);
++      var p = cached && m && cached.files && cached.files["pins/pack-" + m[1]];
++      return p ? api.base + p : "/layers-data/" + file;
++    },
++    /** CMS layer row (layers.json subset) by CMS key, or null. */
++    layer: function (key) {
++      return (cached && cached.layers && cached.layers[key]) || null;
++    },
++    /**
++     * Row for a module's own key: adsb, ais, mesh... exist in community, sdr and
++     * the built-ins, so the group is required (CMS key is "<group>-<key>").
++     */
++    legacy: function (group, key) {
++      return (cached && cached.legacy && cached.legacy[group + ":" + key]) || null;
++    },
++    refresh: refresh,
++  };
++
++  if (cached && validRegistry(cached.registry)) {
++    root.GSX_CMS_REGISTRY = cached.registry;
++    api.source = "cms-cache";
++  }
++
++  function refresh() {
++    if (!api.base || disabled() || typeof root.fetch !== "function") return Promise.resolve(null);
++    return getJSON(api.base + "app-config.json").then(function (cfg) {
++      if (!cfg || cfg.api !== "v1" || !cfg.files || !cfg.files.registry) throw new Error("bad app-config");
++      var prev = readStore();
++      if (prev && prev.revision === cfg.revision) return prev;
++      return Promise.all([
++        getJSON(api.base + cfg.files.registry.path),
++        getJSON(api.base + cfg.files.layers.path),
++      ]).then(function (res) {
++        if (!validRegistry(res[0])) throw new Error("bad registry");
++        var layers = {}, legacy = {};
++        (res[1].items || []).forEach(function (l) {
++          layers[l.key] = { key: l.key, name: l.name, group: l.group, color: l.color, swatch: l.swatch,
++            credit: l.credit, credit_url: l.credit_url, refresh: l.refresh, locked: l.locked,
++            min_tier: l.min_tier, in_picker: l.in_picker };
++          if (l.legacy_key) legacy[l.group + ":" + l.legacy_key] = layers[l.key];
++        });
++        var files = {};
++        Object.keys(cfg.files).forEach(function (k) { files[k] = cfg.files[k].path; });
++        var s = { v: 1, base: api.base, revision: cfg.revision, files: files, registry: res[0], layers: layers, legacy: legacy };
++        writeStore(s);
++        return s;
++      });
++    }).catch(function (e) {
++      if (root.console && root.console.debug) root.console.debug("gs-cms: keeping bundled catalogs", e && e.message);
++      return null;
++    });
++  }
++
++  root.GsCms = api;
++  // Revalidate after the globe is up; never compete with first paint.
++  if (api.base && !disabled()) {
++    var go = function () { (root.requestIdleCallback || function (f) { setTimeout(f, 2000); })(refresh); };
++    if (doc && doc.readyState === "complete") go();
++    else if (root.addEventListener) root.addEventListener("load", go);
++  }
++})(typeof window !== "undefined" ? window : globalThis);
+diff --git a/globalstatus/index.html b/globalstatus/index.html
+index 091f5b7..183bb09 100644
+--- a/globalstatus/index.html
++++ b/globalstatus/index.html
+@@ -1650,6 +1650,9 @@
+   <script src="/geocoder.js?v=20261127a"></script>
+   <script src="/nearby.js?v=20261126l"></script>
+   <script src="/welcome.js?v=20261128p1"></script>
++  <!-- CMS catalogs (static export). Empty content = bundled catalogs only. -->
++  <meta name="gs-cms-base" content="" />
++  <script src="/gs-cms-loader.js?v=20261129cms1"></script>
+   <script src="/extra-layers-registry.js?v=20261127a"></script>
+   <script src="/extra-layers.js?v=20261127a"></script>
+   <script src="/custom-packs-loader.js?v=20261127a"></script>

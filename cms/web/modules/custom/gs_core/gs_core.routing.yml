@@ -10,3 +10,26 @@ gs_core.reference_summary:
   options:
     _admin_route: TRUE
     no_cache: TRUE
+gs_core.app_export:
+  path: '/api/v1/{file}'
+  defaults:
+    _controller: '\Drupal\gs_core\Controller\AppExportController::serve'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+    file: '[A-Za-z0-9][A-Za-z0-9._-]*\.(json|geojson)'
+  options:
+    no_cache: TRUE
+
+# Drupal matches routes by path depth, so the two sub-directories get their own route.
+gs_core.app_export_sub:
+  path: '/api/v1/{dir}/{file}'
+  defaults:
+    _controller: '\Drupal\gs_core\Controller\AppExportController::serve'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+    dir: 'pins|schema'
+    file: '[A-Za-z0-9][A-Za-z0-9._-]*\.(json|geojson)'
+  options:
+    no_cache: TRUE

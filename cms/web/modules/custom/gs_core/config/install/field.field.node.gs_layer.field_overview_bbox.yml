@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_overview_bbox
+  - node.type.gs_layer
+id: node.gs_layer.field_overview_bbox
+field_name: field_overview_bbox
+entity_type: node
+bundle: gs_layer
+label: Fly-to view (west,south,east,north)
+description: 'Where the globe flies when someone first turns the layer on, as west, south, east, north in degrees. Leave empty for the whole world. <span class="gs-more">The app uses a US view for US-only layers and a world view for the rest. Four numbers separated by commas: -127,22,-65,51 is the continental US. Example: <code>-127,22,-65,51</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string
