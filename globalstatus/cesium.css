@@ -909,6 +909,9 @@ button:hover { border-color: #9fd4e2; }
   box-shadow: none;
   letter-spacing: 0;
 }
+.effects-hud[hidden],
+.effects-results[hidden],
+.effects-ring-card[hidden] { display: none; }
 .effects-hud {
   right: 12px;
   top: 12px;

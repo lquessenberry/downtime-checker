@@ -239,10 +239,13 @@
   function pick(position) {
     const v = viewer();
     if (!v || !Object.values(sets).some((s) => s.on && s.items.size)) return null;
-    const hit = v.scene.pick(position, 9, 9);
-    const item = hit && hit.id;
-    if (!item || !item.sdr || !sets[item.sdrKind] || !sets[item.sdrKind].on) return null;
-    return item;
+    // drillPick: pins draw on top of the globe but the globe is often the first hit.
+    const hits = v.scene.drillPick(position, 8, 9, 9) || [];
+    for (const hit of hits) {
+      const item = hit && hit.id;
+      if (item && item.sdr && sets[item.sdrKind] && sets[item.sdrKind].on) return item;
+    }
+    return null;
   }
 
   function request() { const v = viewer(); if (v && v.scene && v.scene.requestRender) v.scene.requestRender(); }

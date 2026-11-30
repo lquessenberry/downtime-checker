@@ -290,7 +290,7 @@
   function pick(position) {
     const v = viewer();
     if (!v || !KEYS.some((k) => S(k).on)) return null;
-    const hits = v.scene.drillPick(position, 3, 10, 10) || [];
+    const hits = v.scene.drillPick(position, 8, 10, 10) || [];
     for (const h of hits) {
       const id = h && h.id;
       if (id && id.lc && (id.cluster ? S(id.layerKey).on : S(id.cam.layerKey).on)) return id;

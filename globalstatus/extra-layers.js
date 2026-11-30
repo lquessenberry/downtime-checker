@@ -265,12 +265,14 @@
     const v = viewer();
     if (!v) return null;
     if (!Object.keys(st).some((k) => st[k].on)) return null;
-    const picked = v.scene.pick(position, 9, 9);
-    if (!picked) return null;
-    let item = picked.id;
-    if (item && item._xl) item = item._xl; // GeoJSON entity
-    if (!item || !item.xl || !S(item.xlKey).on) return null;
-    return item;
+    // drillPick: pins draw on top of the globe but the globe is often the first hit.
+    const hits = v.scene.drillPick(position, 8, 9, 9) || [];
+    for (const picked of hits) {
+      let item = picked && picked.id;
+      if (item && item._xl) item = item._xl; // GeoJSON entity
+      if (item && item.xl && S(item.xlKey).on) return item;
+    }
+    return null;
   }
 
   function fmtVal(v, how) {
