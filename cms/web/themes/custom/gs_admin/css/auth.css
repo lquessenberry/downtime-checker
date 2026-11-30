@@ -1,0 +1,83 @@
+/* gs_admin sign-in pages (page--gs-auth), mobile first.
+   Phones: full-height column, the form fills the width. From 30rem: a
+   centred card. Brand wordmark uses Lee's display face and glow. */
+.gs-auth {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: calc(var(--gs-4) + env(safe-area-inset-top)) var(--gs-4) calc(var(--gs-4) + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--gs-accent-soft), transparent 70%),
+    var(--gs-bg);
+}
+
+.gs-auth__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-3);
+  margin: 0 auto var(--gs-5);
+  width: 100%;
+  max-width: 26rem;
+}
+
+.gs-auth__mark {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.gs-auth__name {
+  flex: 1;
+  min-width: 0;
+  color: var(--gs-text-strong);
+  font-family: var(--gs-font-display);
+  font-size: var(--gs-fs-lg);
+  font-weight: 700;
+  letter-spacing: var(--gs-track-brand);
+  text-shadow: var(--gs-glow);
+  text-transform: uppercase;
+}
+
+.gs-auth__card {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.gs-auth__card .gs-content {
+  margin: 0;
+}
+
+.gs-auth__card .gs-form-actions {
+  position: static;
+  margin: var(--gs-4) 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.gs-auth__card .gs-form-actions input[type="submit"],
+.gs-auth__card .gs-form-actions .button {
+  flex: 1 0 100%;
+}
+
+.gs-auth__card .tabs,
+.gs-auth__card .gs-tabs {
+  margin-bottom: var(--gs-4);
+}
+
+@media (min-width: 30rem) {
+  .gs-auth {
+    justify-content: center;
+  }
+
+  .gs-auth__card {
+    padding: var(--gs-5);
+    border: 1px solid var(--gs-line-strong);
+    border-radius: var(--gs-radius-lg);
+    background: var(--gs-surface);
+    box-shadow: var(--gs-shadow-pop);
+  }
+}

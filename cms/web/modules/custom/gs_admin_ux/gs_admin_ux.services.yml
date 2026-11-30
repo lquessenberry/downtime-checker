@@ -1,0 +1,10 @@
+services:
+  gs_admin_ux.route_subscriber:
+    class: Drupal\gs_admin_ux\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }
+  gs_admin_ux.theme_negotiator:
+    class: Drupal\gs_admin_ux\Theme\AuthThemeNegotiator
+    arguments: ['@config.factory']
+    tags:
+      - { name: theme_negotiator, priority: 10 }

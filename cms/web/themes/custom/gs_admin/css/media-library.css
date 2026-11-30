@@ -5,7 +5,7 @@
 .js-media-library-view form:has(> .js-media-library-item) {
   display: grid;
   gap: var(--gs-3);
-  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
   align-items: start;
 }
 
@@ -107,7 +107,7 @@
   overflow: hidden;
   align-items: center;
   max-width: 100%;
-  min-height: 1.75rem;
+  min-height: 2.5rem;
   padding: 0 var(--gs-2);
   border: 1px solid var(--gs-line);
   border-radius: var(--gs-radius);
@@ -161,22 +161,31 @@
 }
 
 /* Dialog: type menu + content, add form, grid/table switch. */
+/* Mobile first: media type menu is a horizontal scroller above the grid. */
 .media-library-wrapper {
   display: flex;
-  gap: var(--gs-4);
+  flex-direction: column;
+  gap: var(--gs-3);
 }
 
 .js-media-library-menu,
 .media-library-menu {
-  flex: 0 0 11rem;
+  display: flex;
+  overflow-x: auto;
+  flex: none;
+  gap: var(--gs-1);
   margin: 0;
   padding: 0;
   list-style: none;
+  scrollbar-width: none;
 }
 
 .js-media-library-menu a,
 .media-library-menu a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: var(--gs-touch);
+  white-space: nowrap;
   padding: var(--gs-2) var(--gs-3);
   border-radius: var(--gs-radius);
   color: var(--gs-text);
@@ -212,7 +221,7 @@
 .views-display-link {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
+  min-height: var(--gs-touch);
   margin-right: var(--gs-1);
   padding: 0 var(--gs-3);
   border: 1px solid var(--gs-line);
@@ -278,25 +287,43 @@
   z-index: 3;
   top: var(--gs-1);
   right: var(--gs-1);
-  min-height: 1.75rem;
-  padding: 0 var(--gs-2);
+  min-height: 2.5rem;
+  padding: 0 var(--gs-3);
   font-size: var(--gs-fs-xs);
 }
 
-@media (max-width: 47.99rem) {
+@media (min-width: 48rem) {
   .media-library-wrapper {
-    flex-direction: column;
+    flex-direction: row;
+    gap: var(--gs-4);
   }
 
   .js-media-library-menu,
   .media-library-menu {
-    display: flex;
-    overflow-x: auto;
-    flex: none;
-    gap: var(--gs-1);
+    display: block;
+    flex: 0 0 11rem;
+  }
+
+  .js-media-library-menu a,
+  .media-library-menu a {
+    white-space: normal;
   }
 
   .js-media-library-view form:has(> .js-media-library-item) {
-    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  }
+}
+
+@media (min-width: 64rem) and (pointer: fine) {
+  .js-media-library-menu a,
+  .media-library-menu a,
+  .views-display-link {
+    min-height: 2.25rem;
+  }
+
+  .js-media-library-item > span > a,
+  .js-media-library-selection .media-library-item__remove,
+  .js-media-library-selection [data-drupal-selector*="remove-button"] {
+    min-height: 1.75rem;
   }
 }

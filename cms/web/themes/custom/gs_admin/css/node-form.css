@@ -1,11 +1,14 @@
-/* gs_admin entity form layout: main column + sticky meta sidebar. */
+/* gs_admin entity form layout, mobile first: one column with the meta
+   (status, revision, authoring) below the content and the sticky action bar
+   last. From 64rem: main column + sticky meta sidebar. */
 .gs-entity-form {
   display: grid;
   gap: 0 var(--gs-5);
-  grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "main meta"
-    "actions actions";
+    "main"
+    "meta"
+    "actions";
 }
 
 .gs-entity-form__main {
@@ -14,13 +17,8 @@
 }
 
 .gs-entity-form__meta {
-  position: sticky;
-  top: calc(var(--gs-topbar-h) + var(--gs-4));
-  align-self: start;
-  overflow-y: auto;
-  max-height: calc(100vh - var(--gs-topbar-h) - 6rem);
+  min-width: 0;
   grid-area: meta;
-  scrollbar-width: thin;
 }
 
 .gs-entity-form__actions {
@@ -102,18 +100,20 @@
   margin: 0 var(--gs-3) 0 0;
 }
 
-@media (max-width: 63.99rem) {
+@media (min-width: 64rem) {
   .gs-entity-form {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
     grid-template-areas:
-      "main"
-      "meta"
-      "actions";
+      "main meta"
+      "actions actions";
   }
 
   .gs-entity-form__meta {
-    position: static;
-    overflow: visible;
-    max-height: none;
+    position: sticky;
+    top: calc(var(--gs-topbar-h) + var(--gs-4));
+    align-self: start;
+    overflow-y: auto;
+    max-height: calc(100vh - var(--gs-topbar-h) - 6rem);
+    scrollbar-width: thin;
   }
 }

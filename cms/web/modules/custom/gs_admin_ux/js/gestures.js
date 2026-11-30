@@ -7,9 +7,11 @@
  * - Horizontal swipe on the page moves to the previous / next primary tab.
  * - Horizontal swipe on a list card reveals its row actions.
  * - Pulling down at the top of a list page refreshes it.
+ * - Long-pressing a list card toggles its bulk-select checkbox.
  *
  * Every gesture has a non-gesture twin (WCAG 2.5.1): the menu button, the
- * visible tabs, the per-row "Actions" button, and the Refresh button.
+ * visible tabs, the per-row "Actions" button, the Refresh button, and the
+ * card's own checkbox.
  * Mouse input is ignored. Form fields, editors, tabledrag, dialogs, the media
  * library, contextual links and horizontally scrollable areas are left alone.
  */
@@ -18,7 +20,10 @@
     return;
   }
 
-  const cardQuery = window.matchMedia('(max-width: 47.99rem)');
+  // Cards are a container-query layout (gs_admin tables.css), so ask the row
+  // how it is laid out instead of the viewport.
+  const isCard = (row) => !!row && getComputedStyle(row).display === 'block';
+  const LONG_PRESS_MS = 500;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isRtl = () => document.documentElement.dir === 'rtl';
 
@@ -176,7 +181,10 @@
     const modal = d && d.isModal();
     const drawerOpen = d && d.isOpen();
     const root = t.closest('[data-gs-gesture-root]');
-    let row = cardQuery.matches ? t.closest('tr.gs-swipe-row') : null;
+    let row = t.closest('tr.gs-swipe-row');
+    if (row && !isCard(row)) {
+      row = null;
+    }
     if (row && (row.classList.contains('draggable') || row.closest('table')?.querySelector('.tabledrag-handle'))) {
       row = null;
     }
@@ -202,6 +210,39 @@
       target: t,
       soft: !!t.closest(SOFT_IGNORE),
     };
+    // Long-press selects a card (not on its checkbox, buttons or open tray).
+    if (row && !t.closest('input, select, button, label, .gs-row-actions')) {
+      const s = state;
+      s.pressTimer = window.setTimeout(() => longPress(s), LONG_PRESS_MS);
+    }
+  }
+
+  function clearPress(s) {
+    if (s && s.pressTimer) {
+      window.clearTimeout(s.pressTimer);
+      s.pressTimer = null;
+    }
+  }
+
+  /** Toggles the card's bulk-select checkbox after a still, long press. */
+  function longPress(s) {
+    s.pressTimer = null;
+    if (state !== s || s.axis || s.mode) {
+      return;
+    }
+    const box = s.row.querySelector(':scope > td input[type="checkbox"]');
+    if (!box || box.disabled) {
+      return;
+    }
+    s.mode = 'press';
+    box.click();
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate(12);
+      } catch (e) {
+        // Vibration is optional.
+      }
+    }
   }
 
   function engage(dx, dy) {
@@ -265,6 +306,9 @@
       s.lastX = event.clientX;
       s.lastT = event.timeStamp;
     }
+    if (s.mode === 'press') {
+      return;
+    }
     if (!s.axis) {
       const axis = gs.lockAxis(dx, dy);
       if (!axis) {
@@ -275,6 +319,7 @@
         return;
       }
       s.axis = axis;
+      clearPress(s);
       engage(dx, dy);
       if (!state) {
         return;
@@ -328,6 +373,7 @@
       return;
     }
     state = null;
+    clearPress(s);
     if (!s.mode) {
       return;
     }
@@ -337,6 +383,9 @@
     const dy = event.clientY - s.y0;
     const dt = event.timeStamp - s.t0;
 
+    if (s.mode === 'press') {
+      return;
+    }
     if (s.mode === 'drawer') {
       const d = drawer();
       d.el.classList.remove('is-dragging');
@@ -397,6 +446,13 @@
         document.addEventListener('pointermove', onMove, { passive: true });
         document.addEventListener('pointerup', (e) => finish(e, false), { passive: true });
         document.addEventListener('pointercancel', (e) => finish(e, true), { passive: true });
+        // A long press on a card selects it; keep the link callout menu away.
+        document.addEventListener('contextmenu', (e) => {
+          const row = e.target instanceof Element && e.target.closest('tr.gs-swipe-row');
+          if (row && isCard(row) && !e.target.closest('input, textarea, select')) {
+            e.preventDefault();
+          }
+        });
         document.addEventListener(
           'click',
           (e) => {

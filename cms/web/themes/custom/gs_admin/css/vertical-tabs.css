@@ -1,24 +1,63 @@
-/* gs_admin vertical tabs: core/drupal.vertical-tabs markup. */
+/* gs_admin vertical tabs (core/drupal.vertical-tabs markup), mobile first.
+   Base: every pane is an accordion section (its <summary> is the header) and
+   the tab menu is hidden. When the container is 40rem+ it becomes real
+   vertical tabs. Container query, so tabs inside a narrow sidebar or dialog
+   stay an accordion. */
+/* The query container is the tabs' parent: a container cannot style itself. */
+:has(> .vertical-tabs) {
+  container: gs-vtabs / inline-size;
+}
+
 .vertical-tabs {
-  display: grid;
-  grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
   margin: 0 0 var(--gs-4);
-  overflow: hidden;
+}
+
+.vertical-tabs__menu {
+  display: none;
+  margin: 0;
+  padding: var(--gs-2);
+  list-style: none;
+}
+
+.vertical-tabs__panes > .vertical-tabs__pane:not(.vertical-tab--hidden) {
+  /* Core hides inactive panes with inline display:none; as an accordion
+     every pane is visible and opens/closes on its own summary. */
+  display: block !important;
+}
+
+.vertical-tabs__panes > .vertical-tabs__pane {
+  margin: 0 0 var(--gs-2);
   border: 1px solid var(--gs-line);
   border-radius: var(--gs-radius-lg);
   background: var(--gs-surface);
 }
 
-.vertical-tabs__menu {
-  margin: 0;
-  padding: var(--gs-2);
-  border-right: 1px solid var(--gs-line);
-  background: var(--gs-raised);
-  list-style: none;
+.vertical-tabs__panes > .vertical-tabs__pane > summary {
+  display: flex;
+}
+
+.vertical-tabs__pane > .details-wrapper,
+.vertical-tabs__pane > :not(summary) {
+  margin-right: var(--gs-3);
+  margin-left: var(--gs-3);
+}
+
+.vertical-tabs__pane[open] {
+  padding-bottom: var(--gs-2);
+}
+
+.vertical-tabs__menu-item,
+.vertical-tabs__menu-item.is-selected {
+  margin: 0 0 2px;
+  border: 0;
+  background: none;
 }
 
 .vertical-tabs__menu-item a {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--gs-touch);
   padding: var(--gs-2) var(--gs-3);
   border-radius: var(--gs-radius);
   color: var(--gs-text);
@@ -46,39 +85,54 @@
   font-size: var(--gs-fs-xs);
 }
 
-.vertical-tabs__panes {
-  min-width: 0;
-  padding: var(--gs-3) var(--gs-4);
-}
-
-.vertical-tabs__pane {
-  margin: 0;
-  border: 0;
-  background: none;
-}
-
-.vertical-tabs__pane > summary {
-  display: none;
-}
-
-@media (max-width: 47.99rem) {
-  .vertical-tabs {
-    grid-template-columns: minmax(0, 1fr);
+@container gs-vtabs (min-width: 40rem) {
+  .vertical-tabs:has(> .vertical-tabs__menu) {
+    display: grid;
+    grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--gs-line);
+    border-radius: var(--gs-radius-lg);
+    background: var(--gs-surface);
   }
 
   .vertical-tabs__menu {
-    display: flex;
-    overflow-x: auto;
-    gap: var(--gs-1);
-    border-right: 0;
-    border-bottom: 1px solid var(--gs-line);
+    display: block;
+    border-right: 1px solid var(--gs-line);
+    background: var(--gs-raised);
   }
 
-  .vertical-tabs__menu-item {
-    flex: none;
+  .vertical-tabs__panes {
+    min-width: 0;
+    padding: var(--gs-3) var(--gs-4);
   }
 
-  .vertical-tabs__menu-item-summary {
+  .vertical-tabs__panes > .vertical-tabs__pane:not(.vertical-tab--hidden) {
+    display: revert !important;
+  }
+
+  .vertical-tabs__panes > .vertical-tabs__pane[style*="display: none"] {
+    display: none !important;
+  }
+
+  .vertical-tabs__panes > .vertical-tabs__pane {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .vertical-tabs__panes > .vertical-tabs__pane > summary {
     display: none;
+  }
+
+  .vertical-tabs__pane > .details-wrapper,
+  .vertical-tabs__pane > :not(summary) {
+    margin: 0;
+  }
+}
+
+@media (pointer: fine) {
+  .vertical-tabs__menu-item a {
+    min-height: var(--gs-target);
   }
 }

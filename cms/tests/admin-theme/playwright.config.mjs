@@ -23,6 +23,20 @@ export default defineConfig({
   },
   projects: [
     {
+      // Smallest supported phone: runs the mobile-first spec only (the older
+      // gesture specs use 390px coordinates).
+      name: 'mobile-360',
+      testMatch: /mobile-first\.spec\.mjs/,
+      use: {
+        viewport: { width: 360, height: 780 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+        colorScheme: 'dark',
+        userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+      },
+    },
+    {
       name: 'desktop',
       use: { viewport: { width: 1440, height: 900 }, colorScheme: 'dark' },
     },

@@ -95,41 +95,43 @@
   display: none;
 }
 
-/* Rail mode (desktop, collapsed): icons only, tooltips via title-free labels. */
-.gs-nav-is-rail .gs-nav .gs-menu__label,
-.gs-nav-is-rail .gs-nav .gs-menu__toggle,
-.gs-nav-is-rail .gs-nav .gs-menu--l1 {
-  display: none;
+/* Phones and tablets: drawer links are full 48px touch targets. */
+.gs-menu__link,
+.gs-menu--l1 .gs-menu__link,
+.gs-menu--l2 .gs-menu__link {
+  min-height: var(--gs-touch);
 }
 
-.gs-nav-is-rail .gs-nav .gs-menu__link {
-  justify-content: center;
-  padding: 0;
+.gs-menu__toggle {
+  width: var(--gs-touch);
+  height: var(--gs-touch);
 }
 
-@media (max-width: 63.99rem) {
-  .gs-nav-is-rail .gs-nav .gs-menu__label,
-  .gs-nav-is-rail .gs-nav .gs-menu__toggle {
-    display: revert;
+/* 64rem+: denser column; rail mode (collapsed) shows icons only. */
+@media (min-width: 64rem) {
+  .gs-menu__link {
+    min-height: 2.5rem;
   }
 
-  .gs-nav-is-rail .gs-nav .gs-menu--l1:not([hidden]) {
-    display: block;
+  .gs-menu--l1 .gs-menu__link,
+  .gs-menu--l2 .gs-menu__link {
+    min-height: 2.25rem;
+  }
+
+  .gs-menu__toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .gs-nav-is-rail .gs-nav .gs-menu__label,
+  .gs-nav-is-rail .gs-nav .gs-menu__toggle,
+  .gs-nav-is-rail .gs-nav .gs-menu--l1 {
+    display: none;
   }
 
   .gs-nav-is-rail .gs-nav .gs-menu__link {
-    justify-content: flex-start;
-    padding: 0 var(--gs-3);
-  }
-
-  .gs-menu__link,
-  .gs-menu__toggle {
-    min-height: var(--gs-target);
-  }
-
-  .gs-menu__toggle {
-    width: var(--gs-target);
-    height: var(--gs-target);
+    justify-content: center;
+    padding: 0;
   }
 }
 
@@ -170,7 +172,9 @@
   color: var(--gs-text);
 }
 
-/* Tabs (local tasks): a scrollable segmented strip, swipeable on touch. */
+/* Tabs (local tasks): a scrollable strip, swipeable on touch. shell.js sets
+   data-overflow="start|end|both" so fade edges show there is more, and
+   scrolls the active tab into view. */
 .gs-tabs {
   position: relative;
   min-width: 0;
@@ -184,12 +188,54 @@
   padding: 0;
   border-bottom: 1px solid var(--gs-line);
   list-style: none;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
+  scroll-padding-inline: 2.5rem;
 }
 
 .gs-tabs__list::-webkit-scrollbar {
   display: none;
+}
+
+.gs-tabs[data-overflow="end"] .gs-tabs__list {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+.gs-tabs[data-overflow="start"] .gs-tabs__list {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+}
+
+.gs-tabs[data-overflow="both"] .gs-tabs__list {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+
+/* A chevron hint on the overflowing side (decorative; the list itself scrolls). */
+.gs-tabs[data-overflow]::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 1px;
+  display: grid;
+  width: 1.5rem;
+  place-items: center;
+  content: "\203A";
+  pointer-events: none;
+  color: var(--gs-text-muted);
+  font-size: 1.25rem;
+}
+
+.gs-tabs[data-overflow="start"]::after {
+  right: auto;
+  left: 0;
+  content: "\2039";
+}
+
+.gs-tabs[data-overflow="both"]::after {
+  content: none;
 }
 
 .gs-tabs__item {
@@ -200,13 +246,19 @@
 .gs-tabs__link {
   display: flex;
   align-items: center;
-  min-height: var(--gs-target);
+  min-height: var(--gs-touch);
   padding: 0 var(--gs-4);
   border-bottom: 2px solid transparent;
   color: var(--gs-text-muted);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  .gs-tabs__link {
+    min-height: var(--gs-target);
+  }
 }
 
 .gs-tabs__link:hover {

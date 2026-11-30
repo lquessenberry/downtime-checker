@@ -132,7 +132,10 @@
   display: none !important;
 }
 
-/* Phones: dialogs become bottom sheets (thumb reach), as tall as needed. */
+/* Phones: dialogs become bottom sheets (thumb reach), as tall as needed.
+   This is the theme's one max-width query, kept on purpose: jQuery UI writes
+   inline position/size styles, and only !important overrides scoped to small
+   screens can beat them without breaking its desktop positioning. */
 @media (max-width: 47.99rem) {
   .ui-dialog {
     position: fixed !important;

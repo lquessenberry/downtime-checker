@@ -1,4 +1,8 @@
-/* gs_admin forms: stable9 markup (.form-item, .description, .form-required). */
+/* gs_admin forms, mobile first (base = ~360px phone, touch).
+   stable9 markup: .form-item, .description, .form-required.
+   Base: one column, labels above full-width fields, 48px controls, 16px+
+   text in inputs (iOS does not zoom), sticky bottom action bar that clears
+   the safe-area inset. 64rem + fine pointer: denser desktop sizes. */
 .form-item,
 .form-wrapper,
 .form-actions {
@@ -7,6 +11,22 @@
 
 .form-item .form-item {
   margin-bottom: var(--gs-2);
+}
+
+/* Fields and sections never push the page sideways. */
+.form-item,
+fieldset,
+details {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Scrolling to a field (errors, jump links) clears the sticky bars. */
+.form-item,
+fieldset,
+details[data-gs-section] {
+  scroll-margin-top: calc(var(--gs-topbar-h) + 4.5rem);
+  scroll-margin-bottom: 6rem;
 }
 
 label,
@@ -21,7 +41,7 @@ legend,
 
 label.option {
   display: inline;
-  margin: 0 0 0 var(--gs-2);
+  margin: 0;
   color: var(--gs-text);
   font-weight: 400;
 }
@@ -40,6 +60,60 @@ label.option {
   font-size: var(--gs-fs-sm);
 }
 
+/* Long help texts collapse behind a "?" toggle on small screens (forms.js). */
+.gs-has-help {
+  position: relative;
+}
+
+.gs-has-help > label,
+.gs-has-help > legend {
+  padding-right: calc(var(--gs-touch) + var(--gs-1));
+}
+
+.gs-fieldhelp-toggle {
+  position: absolute;
+  top: calc((1.5em - var(--gs-touch)) / 2);
+  right: 0;
+  display: inline-grid;
+  width: var(--gs-touch);
+  height: var(--gs-touch);
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: var(--gs-text-muted);
+  font: inherit;
+  font-weight: 700;
+}
+
+.gs-fieldhelp-toggle > span[aria-hidden] {
+  display: inline-grid;
+  width: 1.375rem;
+  height: 1.375rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: var(--gs-fs-xs);
+}
+
+.gs-fieldhelp-toggle[aria-expanded="true"] {
+  color: var(--gs-accent);
+}
+
+.gs-fieldhelp:not(.is-open) {
+  display: none;
+}
+
+.gs-fieldhelp.is-open {
+  padding: var(--gs-2) var(--gs-3);
+  border-left: 3px solid var(--gs-accent);
+  background: var(--gs-accent-soft);
+  color: var(--gs-text);
+}
+
+/* Text-like controls */
 input[type="text"],
 input[type="email"],
 input[type="url"],
@@ -53,36 +127,24 @@ input[type="datetime-local"],
 input[type="file"],
 select,
 textarea {
+  box-sizing: border-box;
   width: 100%;
-  max-width: 48rem;
-  min-height: 2.5rem;
+  max-width: 100%;
+  min-height: var(--gs-touch);
   padding: var(--gs-2) var(--gs-3);
   border: 1px solid var(--gs-control-line);
   border-radius: var(--gs-radius);
   background: var(--gs-sunken);
   color: var(--gs-text-strong);
   font: inherit;
-  /* 16px+ on touch keeps iOS from zooming on focus. */
-  font-size: max(16px, var(--gs-fs-md));
+  /* 16px+ keeps iOS Safari from zooming in on focus. */
+  font-size: max(16px, 1rem);
   transition: border-color var(--gs-dur) var(--gs-ease), box-shadow var(--gs-dur) var(--gs-ease);
 }
 
-@media (pointer: fine) {
-  input[type="text"],
-  input[type="email"],
-  input[type="url"],
-  input[type="password"],
-  input[type="search"],
-  input[type="tel"],
-  input[type="number"],
-  select,
-  textarea {
-    font-size: var(--gs-fs-md);
-  }
-}
-
-input[size]:not([size="60"]):not([size="128"]) {
-  width: auto;
+/* Drupal prints size="60" etc.; on phones every field is full width. */
+input[size] {
+  width: 100%;
 }
 
 input,
@@ -92,23 +154,29 @@ textarea {
 }
 
 textarea {
-  min-height: 6rem;
+  min-height: 7rem;
   resize: vertical;
   line-height: 1.5;
 }
 
 select {
-  padding-right: var(--gs-6);
+  padding-right: calc(var(--gs-6) + var(--gs-2));
   appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-repeat: no-repeat;
-  background-position: calc(100% - 1.05rem) 50%, calc(100% - 0.75rem) 50%;
-  background-size: 0.3rem 0.3rem;
+  background-position: calc(100% - 1.3rem) 50%, calc(100% - 0.95rem) 50%;
+  background-size: 0.35rem 0.35rem;
+  text-overflow: ellipsis;
 }
 
 select[multiple] {
   padding-right: var(--gs-3);
   background-image: none;
+}
+
+select[multiple] option {
+  min-height: 2rem;
+  padding: var(--gs-1) var(--gs-2);
 }
 
 input:hover,
@@ -126,6 +194,7 @@ textarea:focus {
   border-color: var(--gs-focus);
   outline: 2px solid var(--gs-focus);
   outline-offset: 0;
+  box-shadow: var(--gs-glow-soft);
 }
 
 input:disabled,
@@ -135,12 +204,34 @@ textarea:disabled {
   opacity: 0.6;
 }
 
+/* File inputs: a full-size, thumb-friendly picker button. */
+input[type="file"] {
+  padding: var(--gs-1);
+  font-size: var(--gs-fs-md);
+}
+
+input[type="file"]::file-selector-button {
+  min-height: calc(var(--gs-touch) - var(--gs-2) - 2px);
+  margin-right: var(--gs-3);
+  padding: 0 var(--gs-4);
+  cursor: pointer;
+  border: 1px solid var(--gs-line-strong);
+  border-radius: var(--gs-radius);
+  background: var(--gs-raised);
+  color: var(--gs-text-strong);
+  font: inherit;
+  font-weight: 600;
+}
+
+/* Checkboxes and radios: a 22px box, and the whole row (label included) is a
+   48px tap target. */
 input[type="checkbox"],
 input[type="radio"] {
-  width: 1.125rem;
-  height: 1.125rem;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
   margin: 0;
-  vertical-align: -0.2em;
+  vertical-align: -0.3em;
   accent-color: var(--gs-accent);
 }
 
@@ -150,19 +241,40 @@ input[type="radio"] {
 .js-form-type-radio {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  margin-bottom: var(--gs-2);
+  align-items: center;
+  column-gap: var(--gs-3);
+  min-height: var(--gs-touch);
+  margin-bottom: var(--gs-1);
+}
+
+.form-type-checkbox > label.option,
+.form-type-radio > label.option {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  align-self: stretch;
+  min-height: var(--gs-touch);
+  cursor: pointer;
 }
 
 .form-type-checkbox .description,
 .form-type-radio .description {
   flex-basis: 100%;
-  padding-left: calc(1.125rem + var(--gs-2));
+  margin-top: 0;
+  padding-left: calc(1.375rem + var(--gs-3));
+}
+
+.form-checkboxes,
+.form-radios {
+  display: grid;
 }
 
 .form-item--error input,
 .form-item--error select,
 .form-item--error textarea,
+.gs-invalid input,
+.gs-invalid select,
+.gs-invalid textarea,
 input.error,
 select.error,
 textarea.error {
@@ -178,7 +290,7 @@ textarea.error {
 }
 
 .form-item--error-message::before {
-  content: "⚠ ";
+  content: "\26A0  ";
 }
 
 .field-prefix,
@@ -187,9 +299,8 @@ textarea.error {
 }
 
 fieldset {
-  min-width: 0;
   margin: 0 0 var(--gs-4);
-  padding: var(--gs-3) var(--gs-4) var(--gs-1);
+  padding: var(--gs-3) var(--gs-3) var(--gs-1);
   border: 1px solid var(--gs-line);
   border-radius: var(--gs-radius-lg);
 }
@@ -198,6 +309,7 @@ fieldset legend {
   padding: 0 var(--gs-2);
 }
 
+/* Inline containers wrap into a single column on phones. */
 .container-inline {
   display: flex;
   flex-wrap: wrap;
@@ -206,10 +318,11 @@ fieldset legend {
 }
 
 .container-inline > .form-item {
+  flex: 1 1 100%;
   margin: 0;
 }
 
-/* Details (disclosure panels) */
+/* Details: an accordion of 48px summaries. */
 details.gs-details,
 details.form-wrapper {
   margin: 0 0 var(--gs-3);
@@ -218,12 +331,12 @@ details.form-wrapper {
   background: var(--gs-surface);
 }
 
-details > summary {
+details > summary:not(.gs-icon-btn) {
   display: flex;
   align-items: center;
   gap: var(--gs-2);
-  min-height: var(--gs-target);
-  padding: 0 var(--gs-4);
+  min-height: var(--gs-touch);
+  padding: 0 var(--gs-3);
   cursor: pointer;
   color: var(--gs-text-strong);
   font-weight: 600;
@@ -235,7 +348,9 @@ details > summary::-webkit-details-marker {
 }
 
 details.gs-details > summary::before,
-details.form-wrapper > summary::before {
+details.form-wrapper > summary::before,
+details.vertical-tabs__pane > summary::before {
+  flex: none;
   width: 0.45rem;
   height: 0.45rem;
   content: "";
@@ -246,17 +361,31 @@ details.form-wrapper > summary::before {
 }
 
 details[open].gs-details > summary::before,
-details[open].form-wrapper > summary::before {
+details[open].form-wrapper > summary::before,
+details[open].vertical-tabs__pane > summary::before {
   transform: rotate(45deg);
 }
 
-details > summary:hover {
+details > summary:not(.gs-icon-btn):hover {
   background: var(--gs-hover);
 }
 
-details > .details-wrapper,
-details > .claro-details__wrapper {
-  padding: var(--gs-1) var(--gs-4) var(--gs-3);
+/* stable9 prints details children straight after <summary> (no wrapper). */
+details.gs-details:not(.vertical-tabs__pane) > :not(summary) {
+  margin-right: var(--gs-3);
+  margin-left: var(--gs-3);
+}
+
+details.gs-details[open]:not(.vertical-tabs__pane) {
+  padding-bottom: var(--gs-1);
+}
+
+details > .details-wrapper {
+  padding: var(--gs-1) var(--gs-3) var(--gs-3);
+}
+
+details:has(.form-item--error) > summary {
+  color: var(--gs-alarm);
 }
 
 .summary {
@@ -266,7 +395,104 @@ details > .claro-details__wrapper {
   font-weight: 400;
 }
 
-/* Sticky action bar for every form (gs-form-actions comes from gs_admin_form_alter). */
+/* Form sections (Layer: Basics / Source / Display / Access ...) */
+details[data-gs-section] {
+  border-color: var(--gs-line-strong);
+}
+
+details[data-gs-section] > summary {
+  font-family: var(--gs-font-cond);
+  font-size: var(--gs-fs-lg);
+  letter-spacing: var(--gs-track);
+  text-transform: uppercase;
+}
+
+/* Jump nav for sectioned forms: a sticky, scrollable step strip. */
+.gs-steps {
+  position: sticky;
+  z-index: 120;
+  top: var(--gs-topbar-h);
+  margin: 0 calc(var(--gs-3) * -1) var(--gs-3);
+  padding: var(--gs-1) var(--gs-3);
+  border-bottom: 1px solid var(--gs-line);
+  background: color-mix(in srgb, var(--gs-bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.gs-steps__list {
+  display: flex;
+  overflow-x: auto;
+  gap: var(--gs-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.gs-steps__list::-webkit-scrollbar {
+  display: none;
+}
+
+.gs-steps[data-overflow="end"] .gs-steps__list {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+.gs-steps[data-overflow="start"] .gs-steps__list {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+}
+
+.gs-steps[data-overflow="both"] .gs-steps__list {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+
+.gs-steps__link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gs-2);
+  min-height: var(--gs-touch);
+  padding: 0 var(--gs-3);
+  border-radius: var(--gs-radius-lg);
+  color: var(--gs-text-muted);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gs-steps__n {
+  display: inline-grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--gs-font-mono);
+  font-size: var(--gs-fs-xs);
+}
+
+.gs-steps__link[aria-current="true"] {
+  background: var(--gs-accent-soft);
+  color: var(--gs-text-strong);
+}
+
+.gs-steps__link[aria-current="true"] .gs-steps__n {
+  border-color: var(--gs-accent);
+  background: var(--gs-accent);
+  color: var(--gs-text-on-accent);
+  box-shadow: var(--gs-glow-soft);
+}
+
+.gs-steps__link.has-error,
+.gs-steps__link.has-error .gs-steps__n {
+  color: var(--gs-alarm);
+}
+
+/* Sticky bottom action bar (gs-form-actions comes from gs_admin_form_alter).
+   Full-bleed on phones, clears the home indicator (safe-area inset). */
 .gs-form-actions,
 .gs-sticky-actions {
   position: sticky;
@@ -276,18 +502,60 @@ details > .claro-details__wrapper {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--gs-2);
-  margin: var(--gs-4) calc(var(--gs-5) * -1) 0;
-  padding: var(--gs-3) var(--gs-5);
-  padding-bottom: max(var(--gs-3), env(safe-area-inset-bottom));
+  margin: var(--gs-4) calc(var(--gs-3) * -1) 0;
+  padding: var(--gs-2) var(--gs-3);
+  padding-bottom: calc(var(--gs-2) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--gs-line);
-  background: color-mix(in srgb, var(--gs-surface) 92%, transparent);
+  background: color-mix(in srgb, var(--gs-surface) 94%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
+  container: gs-actions / inline-size;
+}
+
+.gs-form-actions .button,
+.gs-form-actions input[type="submit"],
+.gs-form-actions a.button {
+  min-height: var(--gs-touch);
+}
+
+/* Save first and widest; Delete apart at the end, in the alarm colour. */
+.gs-form-actions .button--primary,
+.gs-form-actions [data-drupal-selector="edit-submit"] {
+  flex: 1 1 auto;
+  order: 1;
+}
+
+.gs-form-actions [data-drupal-selector="edit-preview"] {
+  order: 2;
+}
+
+.gs-form-actions .gs-btn-delete,
+.gs-form-actions a[href*="/delete"] {
+  order: 3;
+  margin-left: auto;
+}
+
+.gs-form-actions .form-type-checkbox {
+  flex: 1 0 100%;
+  order: 0;
+  min-height: 2.5rem;
+  margin: 0;
+}
+
+/* Very narrow bars: every button on its own full-width row. */
+@container gs-actions (width < 20rem) {
+  .gs-form-actions > .button,
+  .gs-form-actions > input[type="submit"],
+  .gs-form-actions > a {
+    flex: 1 0 100%;
+    margin-left: 0;
+  }
 }
 
 /* Nested sticky bars (node form wraps form.actions) collapse into one. */
 .gs-sticky-actions .gs-form-actions {
   position: static;
+  flex: 1 1 100%;
   margin: 0;
   padding: 0;
   border: 0;
@@ -307,21 +575,6 @@ details > .claro-details__wrapper {
   background: none;
 }
 
-@media (max-width: 63.99rem) {
-  .gs-form-actions,
-  .gs-sticky-actions {
-    margin-right: calc(var(--gs-3) * -1);
-    margin-left: calc(var(--gs-3) * -1);
-    padding-right: var(--gs-3);
-    padding-left: var(--gs-3);
-  }
-
-  .gs-form-actions .button,
-  .gs-form-actions input[type="submit"] {
-    min-height: var(--gs-target);
-  }
-}
-
 /* Text format selector (filter module) */
 .filter-wrapper {
   display: flex;
@@ -336,19 +589,99 @@ details > .claro-details__wrapper {
   margin: 0;
 }
 
-/* Multi-value field tables */
+/* Multi-value field tables, mobile first: each value is a small card with
+   the drag handle + Move up/down on top, Remove on the right and the widget
+   full width underneath. From 48rem it is a normal table again. */
 .field-multiple-table {
   margin-bottom: var(--gs-2);
 }
 
-.field-add-more-submit {
-  margin-top: var(--gs-1);
+table.field-multiple-table,
+.field-multiple-table > tbody,
+.field-multiple-table > thead,
+.field-multiple-table > thead > tr {
+  display: block;
+  border: 0;
+  background: none;
 }
 
-/* Autocomplete (core jQuery UI menu) */
+.field-multiple-table > thead > tr > th {
+  display: none;
+}
+
+.field-multiple-table > thead > tr > th.field-label {
+  position: static;
+  display: block;
+  padding: 0 0 var(--gs-1);
+  border: 0;
+  background: none;
+  color: var(--gs-text-strong);
+  font-size: var(--gs-fs-md);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.field-multiple-table > thead > tr > th.field-label .label {
+  margin: 0;
+  font-size: inherit;
+}
+
+.field-multiple-table > tbody > tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "drag remove"
+    "widget widget"
+    "weight weight";
+  align-items: center;
+  gap: var(--gs-2);
+  margin: 0 0 var(--gs-2);
+  padding: var(--gs-2);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+}
+
+.field-multiple-table > tbody > tr > td {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.field-multiple-table > tbody > tr > td.field-multiple-drag {
+  grid-area: drag;
+}
+
+.field-multiple-table > tbody > tr > td:nth-child(2) {
+  grid-area: widget;
+}
+
+.field-multiple-table > tbody > tr > td:nth-child(3):not(.delta-order) {
+  grid-area: remove;
+}
+
+.field-multiple-table > tbody > tr > td.delta-order {
+  grid-area: weight;
+}
+
+.field-multiple-table > tbody > tr > td .form-item {
+  margin: 0;
+}
+
+/* A single, non-draggable value has no handle: widget takes the row. */
+.field-multiple-table > tbody > tr:not(.draggable) {
+  grid-template-areas:
+    "widget remove"
+    "weight weight";
+}
+
+/* Autocomplete (core jQuery UI menu): 48px options, never wider than the screen. */
 .ui-autocomplete {
   z-index: 1300;
-  max-height: 18rem;
+  max-width: calc(100vw - 1rem);
+  max-height: min(18rem, 50vh);
   overflow-y: auto;
   margin: 0;
   padding: var(--gs-1);
@@ -357,12 +690,15 @@ details > .claro-details__wrapper {
   background: var(--gs-raised);
   box-shadow: var(--gs-shadow-pop);
   list-style: none;
+  overscroll-behavior: contain;
 }
 
 .ui-autocomplete .ui-menu-item-wrapper {
-  display: block;
-  padding: var(--gs-2) var(--gs-3);
-  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  min-height: var(--gs-touch);
+  padding: var(--gs-1) var(--gs-3);
+  border-radius: var(--gs-radius);
   color: var(--gs-text);
   cursor: pointer;
 }
@@ -376,21 +712,15 @@ details > .claro-details__wrapper {
   background-image: none;
 }
 
-/* Exposed filters (views) as a compact toolbar */
+/* Exposed filters. Base (phone): one search field + a Filters button; the
+   other filters live in a bottom sheet (forms.js). Without JS they stack. */
 .views-exposed-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--gs-2) var(--gs-3);
-  margin: 0 0 var(--gs-4);
-  padding: var(--gs-3);
-  border: 1px solid var(--gs-line);
-  border-radius: var(--gs-radius-lg);
-  background: var(--gs-surface);
+  display: grid;
+  gap: var(--gs-2);
+  margin: 0 0 var(--gs-3);
 }
 
 .views-exposed-form .form-item {
-  flex: 1 1 10rem;
   margin: 0;
 }
 
@@ -403,11 +733,273 @@ details > .claro-details__wrapper {
 .views-exposed-form label {
   color: var(--gs-text-muted);
   font-size: var(--gs-fs-xs);
-  letter-spacing: 0.04em;
+  letter-spacing: var(--gs-track);
   text-transform: uppercase;
 }
 
-/* Bulk operations form */
+.gs-filters__bar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gs-2);
+}
+
+.gs-filters__search {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The search field's label is visually hidden in the compact bar. */
+.gs-filters__bar .gs-filters__search > label,
+.gs-filters--search-only > .form-item > label {
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+
+.gs-filters__toggle {
+  position: relative;
+  flex: none;
+}
+
+.gs-filters__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.gs-badge {
+  display: inline-grid;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--gs-accent);
+  color: var(--gs-text-on-accent);
+  font-family: var(--gs-font-mono);
+  font-size: var(--gs-fs-xs);
+}
+
+.gs-filters--search-only {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+/* Active filter chips */
+.gs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chips are 36px tall; the ::after extends the hit area to 48px. */
+.gs-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gs-2);
+  max-width: 100%;
+  min-height: 2.25rem;
+  padding: 0 var(--gs-1) 0 var(--gs-3);
+  cursor: pointer;
+  border: 1px solid var(--gs-accent);
+  border-radius: 999px;
+  background: var(--gs-accent-soft);
+  color: var(--gs-text-strong);
+  font: inherit;
+  font-size: var(--gs-fs-sm);
+}
+
+.gs-chip::after {
+  position: absolute;
+  inset: -6px 0;
+  content: "";
+}
+
+.gs-chip__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-chip__x {
+  display: inline-grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+
+.gs-chip:hover .gs-chip__x {
+  background: var(--gs-hover);
+}
+
+/* Bottom sheets (<dialog>, forms.js) */
+.gs-sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: min(85dvh, 100%);
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--gs-line-strong);
+  border-radius: var(--gs-radius-lg) var(--gs-radius-lg) 0 0;
+  background: var(--gs-surface);
+  color: var(--gs-text);
+  box-shadow: var(--gs-shadow-pop);
+  overscroll-behavior: contain;
+}
+
+.gs-sheet::backdrop {
+  background: var(--gs-overlay);
+}
+
+.gs-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: gs-sheet-in var(--gs-dur) var(--gs-ease);
+}
+
+@keyframes gs-sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.gs-sheet__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.gs-sheet__head {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-2);
+  padding: var(--gs-2) var(--gs-2) var(--gs-2) var(--gs-4);
+  border-bottom: 1px solid var(--gs-line);
+}
+
+.gs-sheet__head::before {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 2.5rem;
+  height: 4px;
+  margin-left: -1.25rem;
+  content: "";
+  border-radius: 2px;
+  background: var(--gs-line-strong);
+}
+
+.gs-sheet__title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--gs-fs-lg);
+  letter-spacing: var(--gs-track);
+  text-transform: uppercase;
+}
+
+.gs-sheet__close > span[aria-hidden] {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.gs-sheet__body {
+  overflow-y: auto;
+  padding: var(--gs-3) var(--gs-4);
+  overscroll-behavior: contain;
+}
+
+.gs-sheet__body .form-item {
+  margin: 0 0 var(--gs-3);
+}
+
+.gs-sheet__foot {
+  display: flex;
+  gap: var(--gs-2);
+  padding: var(--gs-2) var(--gs-4) calc(var(--gs-2) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--gs-line);
+}
+
+.gs-sheet__foot:empty {
+  display: none;
+}
+
+.gs-sheet__foot .form-actions {
+  display: flex;
+  flex: 1;
+  gap: var(--gs-2);
+  margin: 0;
+}
+
+.gs-sheet__foot input[type="submit"] {
+  flex: 1;
+}
+
+.gs-sheet__foot input[type="submit"]:first-child {
+  border-color: var(--gs-accent);
+  background: var(--gs-accent);
+  color: var(--gs-text-on-accent);
+}
+
+/* Action picker: big radio rows. */
+.gs-picklist {
+  display: grid;
+  gap: var(--gs-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gs-picklist__item {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-3);
+  min-height: var(--gs-touch);
+  padding: 0 var(--gs-3);
+  border-radius: var(--gs-radius);
+}
+
+.gs-picklist__item:hover,
+.gs-picklist__item:has(input:checked) {
+  background: var(--gs-selected);
+}
+
+.gs-picklist__item label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  margin: 0;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.gs-picklist__item.is-danger {
+  margin-top: var(--gs-2);
+  border-top: 1px dashed var(--gs-line-strong);
+}
+
+.gs-picklist__item.is-danger ~ .gs-picklist__item.is-danger {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.gs-picklist__item.is-danger label {
+  color: var(--gs-alarm);
+}
+
+/* Bulk operations. Without JS the header shows as a plain row. With JS it
+   is hidden until a row is selected, then a fixed bottom bar with the count,
+   an action picker (sheet) and Apply. */
 .views-form .form--inline,
 [data-drupal-selector="edit-header"] > .form-wrapper {
   display: flex;
@@ -419,6 +1011,92 @@ details > .claro-details__wrapper {
 
 .views-form .form--inline .form-item {
   margin: 0;
+}
+
+[data-drupal-selector="edit-header"] > .form-wrapper .form-item,
+[data-drupal-selector="edit-header"] > .form-wrapper .form-actions {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.gs-bulkbar[hidden] {
+  display: none;
+}
+
+.gs-bulkbar {
+  position: fixed;
+  z-index: 260;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-2);
+  margin: 0;
+  padding: var(--gs-2) var(--gs-3);
+  padding-bottom: calc(var(--gs-2) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--gs-accent);
+  background: var(--gs-raised);
+  box-shadow: var(--gs-shadow-pop);
+}
+
+.gs-bulkbar > .form-wrapper {
+  display: contents;
+}
+
+.gs-bulkbar__count {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--gs-text-strong);
+  font-family: var(--gs-font-mono);
+  font-weight: 600;
+  letter-spacing: var(--gs-track);
+  text-transform: uppercase;
+}
+
+.gs-bulkbar__select {
+  display: none;
+}
+
+.gs-bulkbar__pick {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: space-between;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-bulkbar__pick::after {
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: var(--gs-2);
+  content: "";
+  transform: rotate(45deg) translateY(-2px);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+
+.gs-bulkbar__pick.is-danger {
+  border-color: var(--gs-alarm);
+  color: var(--gs-alarm);
+}
+
+.gs-bulkbar .form-actions {
+  display: flex;
+}
+
+/* The page keeps room for the fixed bar, and the duplicate bottom actions go. */
+html.gs-has-bulkbar .gs-main {
+  padding-bottom: 9rem;
+}
+
+.gs-bulk-form > .gs-form-actions {
+  display: none;
 }
 
 /* Password strength, file widgets */
@@ -445,8 +1123,8 @@ details > .claro-details__wrapper {
 }
 
 .form-managed-file > input[type="file"] {
-  flex: 1 1 12rem;
-  width: auto;
+  flex: 1 1 100%;
+  width: 100%;
   min-width: 0;
 }
 
@@ -490,16 +1168,242 @@ details > .claro-details__wrapper {
   }
 }
 
-[data-drupal-selector="edit-header"] > .form-wrapper .form-item,
-[data-drupal-selector="edit-header"] > .form-wrapper .form-actions {
-  position: static;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
+/* ---------------------------------------------------------------- 48rem+ */
+@media (min-width: 48rem) {
+  /* Filters sit inline as a toolbar; the sheet becomes plain layout. */
+  .views-exposed-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--gs-2) var(--gs-3);
+    padding: var(--gs-3);
+    border: 1px solid var(--gs-line);
+    border-radius: var(--gs-radius-lg);
+    background: var(--gs-surface);
+  }
+
+  .views-exposed-form .form-item,
+  .gs-filters__bar {
+    flex: 1 1 12rem;
+  }
+
+  .gs-filters__toggle,
+  .gs-chips,
+  .gs-sheet--filters .gs-sheet__head {
+    display: none;
+  }
+
+  .gs-sheet--filters:not([open]),
+  .gs-sheet--filters:not([open]) .gs-sheet__panel,
+  .gs-sheet--filters:not([open]) .gs-sheet__body,
+  .gs-sheet--filters:not([open]) .gs-sheet__foot {
+    display: contents;
+  }
+
+  .gs-sheet--filters:not([open]) .gs-sheet__body > .form-item {
+    flex: 1 1 12rem;
+    margin: 0;
+  }
+
+  .gs-filters__bar .gs-filters__search > label {
+    position: static;
+    overflow: visible;
+    clip: auto;
+    width: auto;
+    height: auto;
+  }
+
+  .gs-sheet {
+    max-width: 32rem;
+    margin: auto;
+    border: 1px solid var(--gs-line-strong);
+    border-radius: var(--gs-radius-lg);
+  }
+
+  .container-inline > .form-item {
+    flex: 0 1 auto;
+  }
+
+  /* Bulk bar: sticky above the list, native select visible. */
+  .gs-bulkbar {
+    position: sticky;
+    top: var(--gs-topbar-h);
+    bottom: auto;
+    margin-bottom: var(--gs-3);
+    border: 1px solid var(--gs-accent);
+    border-radius: var(--gs-radius-lg);
+    box-shadow: var(--gs-shadow);
+  }
+
+  .gs-bulkbar__count {
+    flex: 0 0 auto;
+    margin-right: var(--gs-2);
+  }
+
+  .gs-bulkbar__select {
+    display: block;
+    flex: 0 1 18rem;
+  }
+
+  .gs-bulkbar__select label {
+    position: absolute;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    width: 1px;
+    height: 1px;
+  }
+
+  .gs-bulkbar__pick {
+    display: none;
+  }
+
+  html.gs-has-bulkbar .gs-main {
+    padding-bottom: calc(var(--gs-6) * 2);
+  }
+
+  /* Multi-value widgets are tables again. */
+  table.field-multiple-table {
+    display: table;
+    border: 1px solid var(--gs-line);
+    background: var(--gs-surface);
+  }
+
+  .field-multiple-table > thead {
+    display: table-header-group;
+  }
+
+  .field-multiple-table > tbody {
+    display: table-row-group;
+  }
+
+  .field-multiple-table > thead > tr,
+  .field-multiple-table > tbody > tr {
+    display: table-row;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .field-multiple-table > thead > tr > th:not([style*="display: none"]),
+  .field-multiple-table > thead > tr > th.field-label {
+    display: table-cell;
+    padding: var(--gs-2) var(--gs-3);
+    border-bottom: 1px solid var(--gs-line);
+    background: var(--gs-raised);
+  }
+
+  .field-multiple-table > tbody > tr > td:not([style*="display: none"]) {
+    display: table-cell;
+    padding: var(--gs-2) var(--gs-3);
+    border-bottom: 1px solid var(--gs-line);
+  }
 }
 
-/* The bulk form's bottom bar only appears once something is selected. */
-.views-form form:not(:has(tbody input[type="checkbox"]:checked)) > .gs-form-actions {
-  display: none;
+/* -------------------------------------------- 64rem + mouse: desktop density */
+@media (min-width: 64rem) and (pointer: fine) {
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  select,
+  textarea {
+    min-height: 2.5rem;
+    font-size: var(--gs-fs-md);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  select,
+  textarea {
+    max-width: 48rem;
+  }
+
+  input[size]:not([size="60"]):not([size="128"]) {
+    width: auto;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .form-type-checkbox,
+  .form-type-radio,
+  .js-form-type-checkbox,
+  .js-form-type-radio,
+  .form-type-checkbox > label.option,
+  .form-type-radio > label.option {
+    min-height: 2rem;
+  }
+
+  details > summary:not(.gs-icon-btn) {
+    min-height: var(--gs-target);
+    padding: 0 var(--gs-4);
+  }
+
+  .gs-steps__link {
+    min-height: 2.25rem;
+  }
+
+  .ui-autocomplete .ui-menu-item-wrapper {
+    min-height: 2.25rem;
+  }
+
+  /* Desktop shows help texts inline; no toggles. */
+  .gs-fieldhelp:not(.is-open) {
+    display: block;
+  }
+
+  .gs-fieldhelp.is-open {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--gs-text-muted);
+  }
+
+  .gs-fieldhelp-toggle {
+    display: none;
+  }
+
+  .gs-has-help > label,
+  .gs-has-help > legend {
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .gs-form-actions,
+  .gs-sticky-actions {
+    margin-right: calc(var(--gs-5) * -1);
+    margin-left: calc(var(--gs-5) * -1);
+    padding-right: var(--gs-5);
+    padding-left: var(--gs-5);
+  }
+
+  .gs-form-actions .button--primary,
+  .gs-form-actions [data-drupal-selector="edit-submit"] {
+    flex: 0 0 auto;
+  }
+
+  .gs-form-actions .form-type-checkbox {
+    flex: 0 0 auto;
+  }
+
+  .gs-steps {
+    margin-right: 0;
+    margin-left: 0;
+    border-radius: var(--gs-radius-lg);
+  }
 }

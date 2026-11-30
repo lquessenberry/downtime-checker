@@ -75,7 +75,7 @@ test.describe('swipe between tabs', () => {
 
   test('swipes starting in a text field are ignored', async ({ page }) => {
     await page.goto('/admin/content/layers');
-    const [x, y] = await center(page.locator('.views-exposed-form input[type=text]').first());
+    const [x, y] = await center(page.locator('.views-exposed-form :is(input[type=search], input[type=text])').first());
     await swipe(page, [x + 100, y], [x - 120, y]);
     await page.waitForTimeout(500);
     expect(new URL(page.url()).pathname).toBe('/admin/content/layers');

@@ -1,10 +1,12 @@
 /**
  * Global Status admin design tokens.
  *
- * Values come from the Global Status brand kit (globalstatus/assets/tokens,
- * WOR-5): night #070b10, signal #7ec8ff, pulse #3dff9a, alarm #ff4d4d,
- * amber #ffb020. Every pair below was checked against WCAG 2.2 AA
- * (4.5:1 text, 3:1 UI); see README.md "Contrast".
+ * Source of truth: Lee's brand / UI tokens in the visualizer
+ * (origin/wip/brand-tokens a73e289, visualizer/public/styles.css :root and
+ * the live-overlay legend). Dark values are taken from there 1:1 except
+ * --gs-text-muted (see below); light values are derived from the same hues
+ * and darkened until they pass. Every pair was checked against WCAG 2.2 AA
+ * (4.5:1 text, 3:1 UI components and focus); see README.md "Contrast".
  *
  * light-dark() follows prefers-color-scheme by default. The toggle in the top
  * bar pins the scheme by setting data-gs-scheme on <html>.
@@ -12,71 +14,104 @@
 :root {
   color-scheme: light dark;
 
-  /* Surfaces */
-  --gs-bg: light-dark(#f4f7f9, #070b10);
-  --gs-surface: light-dark(#ffffff, #0b121a);
-  --gs-raised: light-dark(#ffffff, #10202c);
-  --gs-raised-2: light-dark(#eef5f8, #143044);
-  --gs-sunken: light-dark(#e8eff3, #060a0e);
-  --gs-overlay: light-dark(rgba(11, 22, 32, 0.48), rgba(3, 6, 9, 0.72));
-  --gs-hover: light-dark(rgba(11, 95, 165, 0.07), rgba(126, 200, 255, 0.08));
-  --gs-selected: light-dark(rgba(11, 95, 165, 0.12), rgba(126, 200, 255, 0.14));
+  /* Surfaces (brand: --bg #04070d, --panel #060e18, track #0a1520 / #12202c) */
+  --gs-bg: light-dark(#f3f8fa, #04070d);
+  --gs-surface: light-dark(#ffffff, #060e18);
+  --gs-raised: light-dark(#ffffff, #0a1520);
+  --gs-raised-2: light-dark(#e9f3f6, #12202c);
+  --gs-sunken: light-dark(#eaf2f5, #030509);
+  --gs-overlay: light-dark(rgba(6, 18, 27, 0.48), rgba(0, 0, 0, 0.72));
+  /* brand row hover rgba(60,240,255,.06) / active layer .07 */
+  --gs-hover: light-dark(rgba(0, 107, 120, 0.07), rgba(60, 240, 255, 0.06));
+  --gs-selected: light-dark(rgba(0, 107, 120, 0.12), rgba(60, 240, 255, 0.14));
 
-  /* Text */
-  --gs-text: light-dark(#0b1620, #d7e6ea);
-  --gs-text-strong: light-dark(#000000, #eef5f8);
-  --gs-text-muted: light-dark(#4a5f6b, #8ea4ae);
-  --gs-text-on-accent: light-dark(#ffffff, #070b10);
+  /* Text (brand: --ink #d7f6ff, --muted #6f8b99) */
+  --gs-text: light-dark(#06121b, #d7f6ff);
+  --gs-text-strong: light-dark(#000000, #eefbff);
+  /* Changed for contrast: brand #6f8b99 is 3.97:1 on a selected row; #7d98a6
+     keeps the hue and reaches 4.71:1 there (6.38:1 on the panel). */
+  --gs-text-muted: light-dark(#4a5f6b, #7d98a6);
+  --gs-text-on-accent: light-dark(#ffffff, #04070d);
 
-  /* Lines */
-  --gs-line: light-dark(rgba(11, 22, 32, 0.12), rgba(120, 190, 210, 0.16));
-  --gs-line-strong: light-dark(rgba(11, 22, 32, 0.42), rgba(120, 190, 210, 0.42));
-  /* Form control borders must reach 3:1 against the surface. */
-  --gs-control-line: light-dark(#6b7f8a, #4f7488);
+  /* Lines (brand: --line rgba(60,240,255,.18)) */
+  --gs-line: light-dark(rgba(6, 18, 27, 0.12), rgba(60, 240, 255, 0.18));
+  --gs-line-strong: light-dark(rgba(6, 18, 27, 0.42), rgba(60, 240, 255, 0.42));
+  /* Form control borders must reach 3:1 against the surface
+     (brand --cyan-dim #1a8fa0 lifted to #2a9fb0: 6.17:1 on the panel). */
+  --gs-control-line: light-dark(#5d7a86, #2a9fb0);
 
-  /* Brand + status */
-  --gs-accent: light-dark(#0b5fa5, #7ec8ff);
-  --gs-accent-strong: light-dark(#084b83, #a9dbff);
-  --gs-accent-soft: light-dark(rgba(11, 95, 165, 0.1), rgba(126, 200, 255, 0.12));
+  /* Brand + status (brand: --cyan #3cf0ff, --up #3dff9a, --down #ff3b6b,
+     --gold #f0c14a). Light values: same hues, darkened to >= 5:1. */
+  --gs-accent: light-dark(#006b78, #3cf0ff);
+  --gs-accent-strong: light-dark(#00525c, #8ff6ff);
+  --gs-accent-soft: light-dark(rgba(0, 107, 120, 0.1), rgba(60, 240, 255, 0.08));
+  --gs-accent-dim: light-dark(#00525c, #1a8fa0);
   --gs-pulse: light-dark(#0a7a47, #3dff9a);
-  --gs-alarm: light-dark(#c42b2b, #ff6b6b);
-  --gs-amber: light-dark(#8a5a00, #ffb020);
-  --gs-ok-bg: light-dark(#e6f6ee, #0a2a1c);
-  --gs-warn-bg: light-dark(#fff4dc, #2a1f05);
-  --gs-error-bg: light-dark(#fdeaea, #2c0d0f);
-  --gs-focus: light-dark(#0b5fa5, #7ec8ff);
+  --gs-alarm: light-dark(#c4224f, #ff3b6b);
+  --gs-amber: light-dark(#8a5a00, #f0c14a);
+  --gs-ok-bg: light-dark(#e6f6ee, #062317);
+  --gs-warn-bg: light-dark(#fff4dc, #241c06);
+  --gs-error-bg: light-dark(#fdeaef, #2c0d14);
+  --gs-focus: light-dark(#006b78, #3cf0ff);
 
-  /* Type: system stacks only, nothing downloaded. IBM Plex is used when the
-     editor has it installed (it is the brand face, SIL OFL). */
+  /* Live-overlay layer colours (brand legend). */
+  --gs-layer-jam: light-dark(#b34a10, #ff7a3a);
+  --gs-layer-air: light-dark(#0b5fa5, #7ec8ff);
+  --gs-layer-ais: light-dark(#00745f, #3dffd0);
+  --gs-layer-war: light-dark(#c4224f, #ff3b6b);
+  --gs-layer-radio: light-dark(#7d5d00, #f5c542);
+
+  /* Type: brand faces are IBM Plex Mono (data) and Orbitron (display), both
+     SIL OFL. Nothing is downloaded: they are used when installed, otherwise
+     the system stacks below. */
   --gs-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --gs-font-cond: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
   --gs-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --gs-font-display: "Orbitron", "IBM Plex Sans Condensed", system-ui, sans-serif;
   --gs-fs-xs: 0.75rem;
   --gs-fs-sm: 0.8125rem;
   --gs-fs-md: 0.875rem;
   --gs-fs-lg: 1rem;
   --gs-fs-xl: 1.25rem;
   --gs-fs-2xl: 1.5rem;
+  /* Letter-spacing (brand: legend .08em, layer buttons .12em, headings .18em,
+     wordmark .22em) */
+  --gs-track: 0.08em;
+  --gs-track-ui: 0.12em;
+  --gs-track-head: 0.18em;
+  --gs-track-brand: 0.22em;
 
-  /* Space (4px grid) and shape */
+  /* Space (4px grid) and shape. The brand HUD is square-cornered; corners are
+     kept at 2-4px so buttons still read as touchable. */
   --gs-1: 0.25rem;
   --gs-2: 0.5rem;
   --gs-3: 0.75rem;
   --gs-4: 1rem;
   --gs-5: 1.5rem;
   --gs-6: 2rem;
-  --gs-radius: 6px;
-  --gs-radius-lg: 10px;
-  --gs-shadow: light-dark(0 1px 2px rgba(11, 22, 32, 0.08), 0 1px 0 rgba(0, 0, 0, 0.4));
-  --gs-shadow-pop: light-dark(0 10px 30px rgba(11, 22, 32, 0.18), 0 12px 40px rgba(0, 0, 0, 0.6));
+  --gs-radius: 2px;
+  --gs-radius-lg: 4px;
+  /* Shadows (brand: panel glow 0 0 24px rgba(60,240,255,.15), wordmark glow
+     0 0 18px rgba(60,240,255,.55)) */
+  /* light-dark() only takes colours, so each shadow layer picks its colour
+     and the unused layer is transparent. */
+  --gs-shadow: 0 1px 2px light-dark(rgba(6, 18, 27, 0.08), transparent), 0 0 0 1px light-dark(transparent, rgba(60, 240, 255, 0.06));
+  --gs-shadow-pop: 0 0 24px light-dark(transparent, rgba(60, 240, 255, 0.15)), 0 12px 36px light-dark(rgba(6, 18, 27, 0.18), rgba(0, 0, 0, 0.6));
+  --gs-glow: 0 0 18px light-dark(transparent, rgba(60, 240, 255, 0.55));
+  --gs-glow-soft: 0 0 12px light-dark(transparent, rgba(60, 240, 255, 0.35));
 
   /* Chrome sizes */
   --gs-topbar-h: 3rem;
   --gs-nav-w: 15.5rem;
   --gs-nav-rail-w: 3.5rem;
-  --gs-target: 2.75rem; /* 44px touch target */
+  --gs-target: 2.75rem; /* 44px: dense desktop controls */
+  --gs-touch: 3rem; /* 48px: phone / tablet touch target (mobile-first base) */
+
+  /* Motion (brand: 120ms linear progress, 1.6s ease-in-out status pulse) */
   --gs-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --gs-dur: 180ms;
+  --gs-dur-fast: 120ms;
+  --gs-pulse-dur: 1.6s;
 }
 
 :root[data-gs-scheme="dark"] {
@@ -90,6 +125,7 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --gs-dur: 0ms;
+    --gs-dur-fast: 0ms;
   }
 }
 

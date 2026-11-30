@@ -7,6 +7,14 @@ base theme: stable9
 logo: logo.svg
 libraries:
   - gs_admin/global
+libraries-override:
+  # gs_admin styles vertical tabs itself (mobile-first accordion, tabs from a
+  # 40rem container); core's fixed 15em float layout fights that. stable9
+  # swaps in its own copy, so that path is the one removed.
+  core/drupal.vertical-tabs:
+    css:
+      component:
+        /core/themes/stable9/css/core/vertical-tabs.css: false
 libraries-extend:
   core/drupal.dialog:
     - gs_admin/dialog

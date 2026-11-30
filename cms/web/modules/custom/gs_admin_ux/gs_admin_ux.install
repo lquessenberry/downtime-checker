@@ -80,3 +80,14 @@ function gs_admin_ux_use_media_library_widgets(): void {
     }
   }
 }
+
+/**
+ * Enable Inline Form Errors (errors next to their fields on mobile forms).
+ */
+function gs_admin_ux_update_11001(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('inline_form_errors')) {
+    \Drupal::service('module_installer')->install(['inline_form_errors']);
+    return (string) t('Installed inline_form_errors.');
+  }
+  return (string) t('inline_form_errors already installed.');
+}

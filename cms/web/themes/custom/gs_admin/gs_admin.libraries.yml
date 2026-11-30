@@ -12,8 +12,10 @@ global:
       css/tables.css: {}
       css/components.css: {}
       css/node-form.css: {}
+      css/auth.css: {}
   js:
     js/shell.js: {}
+    js/forms.js: {}
   dependencies:
     - core/drupal
     - core/once

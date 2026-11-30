@@ -152,7 +152,7 @@ button.link {
   align-items: center;
   justify-content: center;
   gap: var(--gs-2);
-  min-height: 2.25rem;
+  min-height: var(--gs-touch);
   margin: 0;
   padding: 0 var(--gs-4);
   cursor: pointer;
@@ -202,7 +202,7 @@ a.button--danger {
 }
 
 .button--small {
-  min-height: 1.875rem;
+  min-height: var(--gs-target);
   padding: 0 var(--gs-3);
   font-size: var(--gs-fs-sm);
 }
@@ -227,8 +227,8 @@ button.link {
 .gs-icon-btn {
   display: inline-grid;
   place-items: center;
-  width: var(--gs-target);
-  height: var(--gs-target);
+  width: var(--gs-touch);
+  height: var(--gs-touch);
   margin: 0;
   padding: 0;
   cursor: pointer;
@@ -237,6 +237,32 @@ button.link {
   background: transparent;
   color: var(--gs-text);
   list-style: none;
+}
+
+/* Mobile first: 48px targets are the base; a wide screen with a mouse gets
+   the denser desktop sizes. */
+@media (min-width: 64rem) and (pointer: fine) {
+  .button,
+  .gs-btn,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"] {
+    min-height: 2.25rem;
+  }
+
+  .button--small {
+    min-height: 1.875rem;
+  }
+
+  .gs-icon-btn {
+    width: var(--gs-target);
+    height: var(--gs-target);
+  }
+}
+
+.gs-btn--ghost {
+  border-color: transparent;
+  background: transparent;
 }
 
 .gs-icon-btn::-webkit-details-marker {

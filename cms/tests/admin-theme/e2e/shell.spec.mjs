@@ -58,10 +58,10 @@ test.describe('shell', () => {
     const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     await btn.click();
     await expect(html).toHaveAttribute('data-gs-scheme', 'dark');
-    expect(await bg()).toBe('rgb(7, 11, 16)');
+    expect(await bg()).toBe('rgb(4, 7, 13)');
     await btn.click();
     await expect(html).toHaveAttribute('data-gs-scheme', 'light');
-    expect(await bg()).toBe('rgb(244, 247, 249)');
+    expect(await bg()).toBe('rgb(243, 248, 250)');
     await page.reload();
     await expect(html).toHaveAttribute('data-gs-scheme', 'light');
     await expect(page.locator('[data-gs-scheme-label]')).toHaveText('Light');
@@ -72,9 +72,9 @@ test.describe('shell', () => {
   test('follows prefers-color-scheme when not pinned', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/admin/content');
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(244, 247, 249)');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(243, 248, 250)');
     await page.emulateMedia({ colorScheme: 'dark' });
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(7, 11, 16)');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(4, 7, 13)');
   });
 
   for (const scheme of ['dark', 'light']) {

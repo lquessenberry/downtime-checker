@@ -50,5 +50,38 @@ foreach (['system.admin_content', 'system.admin_structure', 'system.admin_config
   check("icon for $id", isset(GS_ADMIN_MENU_ICONS[$id]), TRUE);
 }
 
+// gs_admin_input_hints(): mobile keyboard / autofill attributes.
+$tech = ['autocapitalize' => 'none', 'autocorrect' => 'off', 'spellcheck' => 'false'];
+check('email keyboard + autofill', gs_admin_input_hints(['#type' => 'email', '#name' => 'mail']), ['inputmode' => 'email', 'autocomplete' => 'email'] + $tech);
+check('tel keyboard', gs_admin_input_hints(['#type' => 'tel'])['inputmode'], 'tel');
+check('url keyboard, no autocorrect', gs_admin_input_hints(['#type' => 'url']), ['inputmode' => 'url'] + $tech);
+check('search: search key, no autofill', gs_admin_input_hints(['#type' => 'search']), ['enterkeyhint' => 'search', 'autocomplete' => 'off']);
+check('non-negative integer: numeric pad', gs_admin_input_hints(['#type' => 'number', '#min' => 0]), ['inputmode' => 'numeric']);
+check('non-negative decimal: decimal pad', gs_admin_input_hints(['#type' => 'number', '#min' => 0, '#step' => '0.01']), ['inputmode' => 'decimal']);
+check('negative allowed: keep the default keyboard (needs minus)', gs_admin_input_hints(['#type' => 'number', '#min' => -90]), []);
+check('number without min: default keyboard', gs_admin_input_hints(['#type' => 'number']), []);
+check('login password', gs_admin_input_hints(['#type' => 'password', '#name' => 'pass'])['autocomplete'], 'current-password');
+check('new password', gs_admin_input_hints(['#type' => 'password', '#name' => 'pass[pass1]'])['autocomplete'], 'new-password');
+check('confirm password', gs_admin_input_hints(['#type' => 'password', '#name' => 'pass[pass2]'])['autocomplete'], 'new-password');
+check('entity autocomplete', gs_admin_input_hints(['#type' => 'entity_autocomplete']), ['autocomplete' => 'off', 'enterkeyhint' => 'done']);
+check('machine name: technical', gs_admin_input_hints(['#type' => 'machine_name', '#name' => 'type']), $tech);
+check('key-like textfield: technical', gs_admin_input_hints(['#type' => 'textfield', '#name' => 'field_api_path[0][value]']), $tech);
+check('secret ref textfield: technical', gs_admin_input_hints(['#type' => 'textfield', '#name' => 'field_secret_ref[0][value]']), $tech);
+check('plain textfield: nothing', gs_admin_input_hints(['#type' => 'textfield', '#name' => 'title[0][value]']), []);
+check('checkbox: nothing', gs_admin_input_hints(['#type' => 'checkbox']), []);
+
+// gs_admin_form_sections(): only present fields, empty sections dropped, ordered weights.
+$sec = gs_admin_form_sections('gs_layer', ['title', 'field_api_path', 'field_status', 'body']);
+check('layer sections present', array_keys($sec), ['basics', 'source', 'access']);
+check('basics holds title', $sec['basics'][2], ['title']);
+check('source holds api path', $sec['source'][2], ['field_api_path']);
+check('weights ascend from -100', [$sec['basics'][1], $sec['source'][1], $sec['access'][1]], [-100, -99, -98]);
+check('labels', [$sec['basics'][0], $sec['access'][0]], ['Basics', 'Access']);
+check('unknown bundle: no sections', gs_admin_form_sections('page', ['title']), []);
+foreach (['gs_layer', 'gs_data_source', 'gs_pin', 'gs_simulator'] as $bundle) {
+  $all = array_merge(...array_values(array_map(static fn ($s) => $s[1], GS_ADMIN_FORM_SECTIONS[$bundle])));
+  check("$bundle: no field in two sections", count($all), count(array_unique($all)));
+}
+
 echo "1..$count\n";
 exit($fails ? 1 : 0);

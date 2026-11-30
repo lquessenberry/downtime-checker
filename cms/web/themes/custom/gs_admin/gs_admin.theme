@@ -29,6 +29,44 @@ const GS_ADMIN_MENU_ICONS = [
 ];
 
 /**
+ * Form sections per node bundle: key => [label, field names].
+ *
+ * Long entity forms are split into disclosure sections (Layer: Basics,
+ * Source, Display, Access). On phones they are an accordion with a sticky
+ * jump nav (forms.js); fields not listed stay where core puts them.
+ */
+const GS_ADMIN_FORM_SECTIONS = [
+  'gs_layer' => [
+    'basics' => ['Basics', ['title', 'field_machine_name', 'field_layer_group', 'field_subgroup', 'field_layer_kind', 'field_description', 'field_language', 'field_tags', 'field_regions']],
+    'source' => ['Source', ['field_sources', 'field_api_path', 'field_origin', 'field_refresh_seconds', 'field_credit', 'field_caveat', 'field_related_layers']],
+    'display' => ['Display', ['field_color', 'field_icon_key', 'field_marker_icon', 'field_render_config', 'field_preview_video']],
+    'access' => ['Access', ['field_status', 'field_min_tier', 'field_opt_in', 'field_sensitivity']],
+  ],
+  'gs_data_source' => [
+    'basics' => ['Basics', ['title', 'field_machine_name', 'field_provider', 'field_status', 'field_coverage', 'field_notes', 'field_favicon']],
+    'connection' => ['Connection', ['field_endpoint', 'field_format', 'field_access_mode', 'field_auth', 'field_secret_ref', 'field_cadence_seconds', 'field_request_budget', 'field_storage_path', 'field_docs_url']],
+    'license' => ['License', ['field_license', 'field_license_note']],
+    'health' => ['Health', ['field_health_last_ok', 'field_health_last_error']],
+  ],
+  'gs_pin' => [
+    'basics' => ['Basics', ['title', 'field_machine_name', 'field_pin_type', 'field_summary', 'field_date_label', 'field_year_start', 'field_year_end', 'field_images']],
+    'place' => ['Place', ['field_place', 'field_geo', 'field_regions']],
+    'links' => ['Links', ['field_layers', 'field_simulators', 'field_provider', 'field_references', 'field_origin', 'field_tags']],
+  ],
+  'gs_simulator' => [
+    'basics' => ['Basics', ['title', 'field_machine_name', 'field_sim_class', 'field_sim_group', 'field_hazard_mode', 'field_tags', 'field_color', 'field_preview_video']],
+    'model' => ['Model', ['field_parameters', 'field_data_file', 'field_sources', 'field_history']],
+    'access' => ['Access', ['field_min_tier', 'field_disclaimer']],
+    'review' => ['Review', ['field_last_reviewed', 'field_trial_runs']],
+  ],
+];
+
+/**
+ * Text field names that hold codes, paths or keys (no autocorrect/capitals).
+ */
+const GS_ADMIN_TECHNICAL_FIELD = '/(machine_name|_key|api_path|storage_path|secret_ref|data_file|_color|icon_key)/';
+
+/**
  * Implements hook_preprocess().
  */
 function gs_admin_preprocess(array &$variables): void {
@@ -198,10 +236,131 @@ function gs_admin_preprocess_views_view_table(array &$variables): void {
 }
 
 /**
+ * Sections for a bundle, limited to the fields present in the form.
+ *
+ * @param string $bundle
+ *   Node bundle.
+ * @param string[] $present
+ *   Element keys present in the form.
+ *
+ * @return array<string, array{0: string, 1: int, 2: string[]}>
+ *   key => [label, weight, fields]; sections without fields are dropped.
+ */
+function gs_admin_form_sections(string $bundle, array $present): array {
+  $out = [];
+  $n = 0;
+  foreach (GS_ADMIN_FORM_SECTIONS[$bundle] ?? [] as $key => [$label, $fields]) {
+    $fields = array_values(array_intersect($fields, $present));
+    if ($fields) {
+      $out[$key] = [$label, -100 + $n, $fields];
+      $n++;
+    }
+  }
+  return $out;
+}
+
+/**
+ * Mobile keyboard and autofill hints for a form element.
+ *
+ * Returns attributes (inputmode, autocomplete, enterkeyhint, autocapitalize,
+ * autocorrect, spellcheck) suited to the element type and name.
+ *
+ * @param array $element
+ *   A form element (#type, #name, #min ...).
+ *
+ * @return array<string, string>
+ *   Attributes to add.
+ */
+function gs_admin_input_hints(array $element): array {
+  $technical = ['autocapitalize' => 'none', 'autocorrect' => 'off', 'spellcheck' => 'false'];
+  $type = $element['#type'] ?? '';
+  $name = (string) ($element['#name'] ?? '');
+  switch ($type) {
+    case 'email':
+      return ['inputmode' => 'email', 'autocomplete' => 'email'] + $technical;
+
+    case 'tel':
+      return ['inputmode' => 'tel', 'autocomplete' => 'tel'];
+
+    case 'url':
+      return ['inputmode' => 'url'] + $technical;
+
+    case 'search':
+      return ['enterkeyhint' => 'search', 'autocomplete' => 'off'];
+
+    case 'number':
+      // Phone number pads have no minus key: only for non-negative fields.
+      if (isset($element['#min']) && is_numeric($element['#min']) && $element['#min'] >= 0) {
+        $step = $element['#step'] ?? 1;
+        return ['inputmode' => (is_numeric($step) && floor((float) $step) == $step) ? 'numeric' : 'decimal'];
+      }
+      return [];
+
+    case 'password':
+      return ['autocomplete' => preg_match('/\[pass[12]\]$/', $name) ? 'new-password' : 'current-password'] + $technical;
+
+    case 'entity_autocomplete':
+      return ['autocomplete' => 'off', 'enterkeyhint' => 'done'];
+
+    case 'machine_name':
+      return $technical;
+
+    case 'textfield':
+      return preg_match(GS_ADMIN_TECHNICAL_FIELD, $name) ? $technical : [];
+  }
+  return [];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for input elements.
+ */
+function gs_admin_preprocess_input(array &$variables): void {
+  $element = $variables['element'] ?? [];
+  foreach (gs_admin_input_hints($element) as $attr => $value) {
+    if (!isset($variables['attributes'][$attr])) {
+      $variables['attributes'][$attr] = $value;
+    }
+  }
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ *
+ * viewport-fit=cover lets the sticky bars use env(safe-area-inset-*).
+ */
+function gs_admin_page_attachments_alter(array &$attachments): void {
+  foreach ($attachments['#attached']['html_head'] ?? [] as $i => $item) {
+    if (($item[1] ?? '') === 'viewport') {
+      $attachments['#attached']['html_head'][$i][0]['#attributes']['content'] = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+      return;
+    }
+  }
+  $attachments['#attached']['html_head'][] = [[
+    '#tag' => 'meta',
+    '#attributes' => ['name' => 'viewport', 'content' => 'width=device-width, initial-scale=1.0, viewport-fit=cover'],
+  ], 'viewport',
+  ];
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for page templates.
+ *
+ * Login, password reset and register (gs_admin_ux routes them to this theme)
+ * use the minimal page--gs-auth layout for anonymous visitors.
+ */
+function gs_admin_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  $route = \Drupal::routeMatch()->getRouteObject();
+  if ($route && $route->getOption('_gs_admin_theme') === 'auth' && \Drupal::currentUser()->isAnonymous()) {
+    $suggestions[] = 'page__gs_auth';
+  }
+}
+
+/**
  * Implements hook_form_BASE_FORM_ID_alter() for node forms.
  *
- * Two-column layout: publishing meta moves out of vertical tabs into a sidebar
- * of disclosure panels; actions go to a sticky bar.
+ * Mobile first: one column, publishing meta below the content (a sidebar from
+ * 64rem), long bundles split into sections, actions in a sticky bar with
+ * Delete set apart.
  */
 function gs_admin_form_node_form_alter(array &$form, FormStateInterface $form_state): void {
   $form['#theme'] = ['node_edit_form'];
@@ -215,17 +374,96 @@ function gs_admin_form_node_form_alter(array &$form, FormStateInterface $form_st
     $form['revision_information']['#group'] = 'meta';
     $form['revision_information']['#attributes']['class'][] = 'gs-meta__revision';
   }
+
+  $node = $form_state->getFormObject()->getEntity();
+  $present = array_filter(array_keys($form), static fn ($k) => is_string($k) && !str_starts_with($k, '#'));
+  foreach (gs_admin_form_sections($node->bundle(), $present) as $key => [$label, $weight, $fields]) {
+    $group = 'gs_section_' . $key;
+    $form[$group] = [
+      '#type' => 'details',
+      '#title' => t($label),
+      '#open' => TRUE,
+      '#weight' => $weight,
+      '#attributes' => [
+        'data-gs-section' => $key,
+        'class' => ['gs-section'],
+      ],
+    ];
+    foreach ($fields as $field) {
+      $form[$field]['#group'] = $group;
+    }
+  }
+
+  if (isset($form['actions']['delete'])) {
+    $form['actions']['delete']['#attributes']['class'] = array_merge($form['actions']['delete']['#attributes']['class'] ?? [], ['button', 'button--danger', 'gs-btn-delete']);
+  }
 }
 
 /**
  * Implements hook_form_alter().
  *
  * Every form's action bar gets the sticky class, so long config and entity
- * forms keep Save in reach.
+ * forms keep Save in reach; Delete links are styled apart; the first text
+ * filter of an exposed views form becomes a search field.
  */
 function gs_admin_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  $form['#attributes']['class'][] = 'gs-form';
   if (isset($form['actions']) && is_array($form['actions']) && ($form['actions']['#type'] ?? '') === 'actions') {
     $form['actions']['#attributes']['class'][] = 'gs-form-actions';
+    foreach ($form['actions'] as $key => &$action) {
+      if (is_string($key) && !str_starts_with($key, '#') && is_array($action) && ($action['#type'] ?? '') === 'link' && $key === 'delete') {
+        $action['#attributes']['class'] = array_merge($action['#attributes']['class'] ?? [], ['button', 'button--danger', 'gs-btn-delete']);
+      }
+    }
+    unset($action);
+  }
+
+  if ($form_id === 'views_exposed_form') {
+    foreach ($form as $key => &$element) {
+      if (is_string($key) && !str_starts_with($key, '#') && is_array($element) && ($element['#type'] ?? '') === 'textfield') {
+        $element['#type'] = 'search';
+        $label = $form['#info']['filter-' . $key]['label'] ?? '';
+        $element['#attributes']['placeholder'] = $label !== '' ? t('Search @label', ['@label' => mb_strtolower((string) $label)]) : t('Search');
+        break;
+      }
+    }
+    unset($element);
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_login_form.
+ */
+function gs_admin_form_user_login_form_alter(array &$form, FormStateInterface $form_state): void {
+  $form['name']['#attributes'] = ($form['name']['#attributes'] ?? []) + [
+    'autocomplete' => 'username',
+    'autocapitalize' => 'none',
+    'autocorrect' => 'off',
+    'spellcheck' => 'false',
+    'enterkeyhint' => 'next',
+  ];
+  $form['pass']['#attributes'] = ($form['pass']['#attributes'] ?? []) + [
+    'autocomplete' => 'current-password',
+    'enterkeyhint' => 'go',
+  ];
+  $form['actions']['submit']['#attributes']['class'][] = 'button--primary';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_pass (password reset).
+ */
+function gs_admin_form_user_pass_alter(array &$form, FormStateInterface $form_state): void {
+  if (isset($form['name'])) {
+    $form['name']['#attributes'] = ($form['name']['#attributes'] ?? []) + [
+      'autocomplete' => 'username',
+      'autocapitalize' => 'none',
+      'autocorrect' => 'off',
+      'spellcheck' => 'false',
+      'enterkeyhint' => 'send',
+    ];
+  }
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#attributes']['class'][] = 'button--primary';
   }
 }
 
