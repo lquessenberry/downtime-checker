@@ -233,6 +233,14 @@
             "pattern": "^[A-Za-z0-9_.-]{1,120}:[A-Za-z0-9_.-]{1,120}$"
           },
           "description": "Layers an editor switched off (paused, broken, retired) as '<group>:<legacy_key>', so the app also drops hand-written toggles."
+        },
+        "cams": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{1,40}$"
+          },
+          "description": "Live-cam network keys (data source 'livecams-<key>') an editor switched off; the app drops them from its camera layers."
         }
       }
     },

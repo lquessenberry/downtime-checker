@@ -197,6 +197,22 @@ final class RuntimeExport {
     sort($hidden['layers']);
     $hidden['layers'] = array_values(array_unique($hidden['layers']));
 
+    // Live-cam networks switched off: a gs_data_source "livecams-<key>" set to
+    // paused, broken or retired. The app leaves that network out of its camera
+    // layers and refuses its image route.
+    $hidden['cams'] = [];
+    foreach ($this->read->base('node', 'gs_data_source') as $nid => $n) {
+      if (!in_array($str($status, $nid), ['paused', 'broken', 'retired'], TRUE)) {
+        continue;
+      }
+      $key = $str($mn, $nid);
+      if (str_starts_with($key, 'livecams-') && preg_match('/^[a-z0-9]{1,40}$/', substr($key, 9))) {
+        $hidden['cams'][] = substr($key, 9);
+      }
+    }
+    sort($hidden['cams']);
+    $hidden['cams'] = array_values(array_unique($hidden['cams']));
+
     // Renames: only where an editor changed the title from the seeded one, so
     // the live lists (OpenMHz, the bundled grid list) keep their own names
     // for everything else.
