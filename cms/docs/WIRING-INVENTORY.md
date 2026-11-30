@@ -19,7 +19,7 @@ Both read the app without writing to it.
 | Item | Where it lives in the app | Drupal entity | Rows | Status | Notes |
 |---|---|---|---|---|---|
 | Layer groups (picker, sidebar) | `index.html` `<details data-layer-group>`, `welcome.js` presets, `extra-layers-registry.js` `newGroups` | taxonomy `gs_layer_group` | 21 | LIVE (registry, groups); sidebar headings LIVE on stage (#273/#274, next visit) | Picker ids, view boxes and subtitles come from #254 |
-| Layers (toggles) | `index.html`, `extra-layers-registry.js`, `community-layers.js`, `live-cams.js`, `sdr-popup.js`, sims | node `gs_layer` | 617 | LIVE for the extra-layers registry; hand-written `index.html` toggle names (54) LIVE on stage (#273/#274, next visit, plain text). Their order, colours and on/off stay in `index.html` (EDIT) | The 48 hidden per-simulator layers stay (Lee, t129u). Update 11008 decoded the one `&amp;` title |
+| Layers (toggles) | `index.html`, `extra-layers-registry.js`, `community-layers.js`, `live-cams.js`, `sdr-popup.js`, sims | node `gs_layer` | 617 | LIVE for the extra-layers registry; hand-written `index.html` toggle names (54) LIVE on stage (#273/#274, next visit, plain text). On/off (#276) and order (#277) LIVE too; colours stay in `index.html` (EDIT) | The 48 hidden per-simulator layers stay (Lee, t129u). Update 11008 decoded the one `&amp;` title |
 | Data sources / feeds (wired + candidates) | `poll-lib.php`, browser fetches, static builds, `scripts/geo-feeds/catalog.json` | node `gs_data_source` | 313 | EDIT (credits LIVE through `credits.json`) | 149 now linked to License terms (link-licenses.php). About 60 free-text notes still need a person |
 | Providers and designators | Free-text `source`/`credit` strings | node `gs_provider` | 230 | EDIT | |
 | Simulators (catalog rows) | `sims/catalog.json`, `sims/nuke-weapons.json` | node `gs_simulator` | 81 | LIVE (`simulators.json`) | Content files and Will's calculator stay in the app (POLICY: private code) |
@@ -43,9 +43,9 @@ Both read the app without writing to it.
 | CMS tasks | cron purge, gs:export, gs-backup | node `gs_job` | 3 | EDIT | |
 | Scanner systems (OpenMHz) | `api/streams.json` | node `gs_stream` | 491 | LIVE for on/off (#270) and renames (#271/#272) on stage: status Paused, Broken or Retired drops the system from the globe's list (`runtime.json` `hidden.streams`); a changed title replaces the live name (`labels.streams`, only titles that differ from the seed). Location and other fields are EDIT; the live OpenMHz list stays the source | |
 | WebSDR receivers | `api/websdr.json` | node `gs_stream` | 120 | EDIT | |
-| AM/FM station playlists | `api/amfm.json` (2,586 places, 24,840 stations) | node `gs_playlist` | 2,586 | LIVE for on/off on stage (#270): a non-active status drops the place (`hidden.amfm`). Station edits are EDIT | One node per place; stations as "Name \| band" lines |
+| AM/FM station playlists | `api/amfm.json` (2,586 places, 24,840 stations) | node `gs_playlist` | 2,586 | LIVE on stage: on/off (#270, `hidden.amfm`), place renames (`labels.amfm`) and station lists (`stations.amfm`, #278/#279; only places that differ from the seed) | One node per place; stations as "Name \| band" lines |
 | Uniden HPDB radio | `api/radio.json` (empty: HPDB not found) | none | 0 | TODO | Needs the HPDB file. RadioReference stays link-only (POLICY) |
-| Live-cam networks | `live-cams.php` (21 networks) | node `gs_data_source` | 21 | EDIT | Per-camera rows are fetched live (not stored, by design) |
+| Live-cam networks | `live-cams.php` (21 networks) | node `gs_data_source` | 21 | LIVE for on/off on stage (#280 + CMS `hidden.cams`): status Paused, Broken or Retired on `livecams-<key>` drops the network from its camera layer and its image route. Other fields EDIT | Per-camera rows are fetched live (not stored, by design) |
 | Basemaps and imagery | `cesium.js` `BASEMAPS` (8) + terrain | node `gs_basemap` | 9 | LIVE on stage (#265): credit, https tile URL and zoom cap per existing key, next visit | License-linked. Sentinel-2/EOX is flagged non-commercial |
 | Satellite imagery overlays | `satellite-imagery-loader.js` (GIBS, nowCOAST, EUMETSAT) | `gs_layer` (kind wmts/wms/arcgis) | in layers | EDIT | |
 | Feature flags | `GSA_PROBE_MODE`, `gs_sdr_dev`, plus new switches (gating, ads, trial, news, top-10, analytics, payments) | node `gs_feature_flag` | 12 | EXPORT + app API (`GsCms.flag()`, #265); no app feature reads a flag yet, because the gated features (ads, trial, news, top-10, analytics) are not built | `payments-live` and `ads` default off |
@@ -75,21 +75,21 @@ Both read the app without writing to it.
 | Live feed points (aircraft, ships, quakes) | Hot path stays in the poller snapshots. Drupal holds config, not live data |
 | Private addresses, people | Never stored (no doxxing). Crime layers stay opt-in at county level |
 
-## 5. Status sweep (Mon Nov 30, 2026, about 1 AM CT)
+## 5. Status sweep (Mon Nov 30, 2026, updated about 3:30 AM CT)
 
 **Delivery path on stage after PR #267:** Drupal → `gs:export` (static, hashed) → the stage poller mirrors it hourly onto the app volume (hash-checked) → the globe reads `/cms/v1/` same-origin from the next visit. The bundled catalogs stay as the fallback at every step.
 
 | Status | Items |
 |---|---|
-| **LIVE** (edit in Drupal → app on stage) | Scanner systems and AM/FM places on/off (#269/#270); scanner renames and grid-scanner targets on/off + renames (#271/#272); hand-written sidebar toggle names and group headings (#273/#274); hand-written sidebar and rail toggles on/off (`hidden.layers`, #275/#276: status Paused, Broken or Retired drops the toggle and keeps the layer off); layer registry and groups; pins (9 packs + nuclear history); simulators catalog; credits; plan tiers (gating off); poller job cadences; welcome picker text (21 tiles, 3 simulator rows, grid row); page title; basemap credit, tile URL and zoom cap |
+| **LIVE** (edit in Drupal → app on stage) | Scanner systems and AM/FM places on/off (#269/#270); scanner renames and grid-scanner targets on/off + renames (#271/#272); hand-written sidebar toggle names and group headings (#273/#274); hand-written sidebar and rail toggles on/off (`hidden.layers`, #275/#276: status Paused, Broken or Retired drops the toggle and keeps the layer off); hand-written sidebar order (#277); AM/FM place renames and station lists (#278/#279); live-cam networks on/off (#280 + `hidden.cams`); layer registry and groups; pins (9 packs + nuclear history); simulators catalog; credits; plan tiers (gating off); poller job cadences; welcome picker text (21 tiles, 3 simulator rows, grid row); page title; basemap credit, tile URL and zoom cap |
 | **EXPORT + app API, no consumer yet** | Feature flags (`GsCms.flag()`): the features they gate (ads, trial, news, top-10, analytics) are not built |
-| **EDIT** (managed in Drupal, app still reads its bundled copy) | Hand-written `index.html` layers: order and colours (names LIVE since #274, on/off LIVE since #276); data sources and providers (credits LIVE); regions; languages; licenses; topics; endpoints (allow-list still in `router.php`); WebSDR (120, the globe doesn't list them); scanner fields other than on/off and name, AM/FM fields other than on/off; live-cam networks (21); new grid targets (need coordinates); textweb resources (119); credit UI strings other than basemaps |
+| **EDIT** (managed in Drupal, app still reads its bundled copy) | Hand-written `index.html` layer colours (names, on/off and order LIVE since #274/#276/#277); data sources and providers (credits LIVE); regions; languages; licenses; topics; endpoints (allow-list still in `router.php`); WebSDR (120, the globe doesn't list them); scanner fields other than on/off and name; live-cam fields other than on/off; new grid targets (need coordinates); textweb resources (119); credit UI strings other than basemaps |
 | **MODEL** | Icons, favicons, preview videos (after PR #198); first-party analytics events; news feeds (7 unverified candidates; spec wants 120–200 verified) |
 | **TODO** | Uniden HPDB radio (needs the HPDB file); county regions (only if crime layers need them); `institutions.txt` prose parsing |
 | **POLICY** | Section 4 |
 
 **Next app-side wiring, in order of value:**
-1. Stream moves and AM/FM renames (on/off and scanner renames are LIVE). The live OpenMHz data stays the source of truth.
+1. Stream moves (on/off, scanner renames, AM/FM renames and station lists, live-cam on/off are LIVE). The live OpenMHz data stays the source of truth.
 2. Endpoint allow-list generated from `gs_endpoint`.
 3. New grid targets from `gs_grid_target` (needs coordinates; on/off and renames are LIVE).
 4. Icons through `icons.json`, once PR #198 lands.

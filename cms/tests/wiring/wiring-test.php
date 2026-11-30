@@ -122,7 +122,7 @@ $ok('editing a job marks the export dirty', $state->get('gs_core.export_dirty_at
 $job->set('field_cadence_seconds', $was)->save();
 
 // 7. Hidden streams and AM/FM places: status off -> listed in runtime.hidden.
-$ok('nothing hidden in a fresh seed', ($rt['hidden'] ?? NULL) === ['streams' => [], 'amfm' => [], 'grid' => [], 'layers' => []], json_encode($rt['hidden'] ?? NULL));
+$ok('nothing hidden in a fresh seed', ($rt['hidden'] ?? NULL) === ['streams' => [], 'amfm' => [], 'grid' => [], 'layers' => [], 'cams' => []], json_encode($rt['hidden'] ?? NULL));
 $sid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_stream')->condition('field_stream_kind', 'scanner_system')->range(0, 1)->execute();
 $pid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_playlist')->range(0, 1)->execute();
 $wid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_stream')->condition('field_stream_kind', 'websdr')->range(0, 1)->execute();
@@ -147,7 +147,7 @@ $place->set('field_status', 'active')->save();
 if ($web) {
   $web->set('field_status', 'active')->save();
 }
-$ok('switching back on un-hides', $exporter->build()['files']['runtime']['hidden'] === ['streams' => [], 'amfm' => [], 'grid' => [], 'layers' => []]);
+$ok('switching back on un-hides', $exporter->build()['files']['runtime']['hidden'] === ['streams' => [], 'amfm' => [], 'grid' => [], 'layers' => [], 'cams' => []]);
 
 // 8. Grid targets on/off, and editor renames (streams, grid) in runtime.labels.
 $enc = static fn ($v) => json_encode($v);
@@ -238,6 +238,21 @@ if ($lay) {
 }
 else {
   $ok('hospitals layer seeded', FALSE);
+}
+
+// 8c. Live-cam networks switched off: hidden.cams lists the network key from "livecams-<key>".
+$cq = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_data_source')->condition('field_machine_name', 'livecams-iowadot')->execute();
+$cam = $cq ? $nodes->load(reset($cq)) : NULL;
+$ok('fresh seed hides no camera networks', ($exporter->build()['files']['runtime']['hidden']['cams'] ?? NULL) === []);
+if ($cam) {
+  $was = (string) $cam->get('field_status')->value;
+  $cam->set('field_status', 'broken')->save();
+  $ok('a broken camera network is listed in hidden.cams', $exporter->build()['files']['runtime']['hidden']['cams'] === ['iowadot'], $enc($exporter->build()['files']['runtime']['hidden']['cams']));
+  $cam->set('field_status', $was)->save();
+  $ok('camera network back on un-hides', $exporter->build()['files']['runtime']['hidden']['cams'] === []);
+}
+else {
+  $ok('livecams-iowadot data source seeded', FALSE);
 }
 
 // 9. Layer titles are plain text: update 11008 decodes left-over HTML entities.
