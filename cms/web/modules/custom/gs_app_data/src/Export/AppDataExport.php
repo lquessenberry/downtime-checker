@@ -18,10 +18,10 @@ use Drupal\gs_core\Export\FieldReader;
 final class AppDataExport {
 
   /** Node bundles whose edits re-run the export. */
-  public const BUNDLES = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item'];
+  public const BUNDLES = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category'];
 
   /** Bundles whose machine name must be unique. */
-  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item'];
+  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category'];
 
   /** Per-simulator historic places, built once per export. */
   private ?array $placeCache = NULL;
@@ -37,6 +37,58 @@ final class AppDataExport {
     $files['layer-status'] = $this->layerStatus();
     $files['ticker'] = $this->ticker();
     $files['historical-borders'] = $this->historicalBorders();
+    $files['alerts'] = $this->alerts();
+  }
+
+  /**
+   * Alert categories visitors can follow; per-visitor choices live in the app.
+   *
+   * @return array<string, mixed>
+   */
+  public function alerts(): array {
+    $mn = $this->read->single('node', 'field_machine_name');
+    $desc = $this->read->single('node', 'field_alert_description');
+    $layers = $this->read->values('node', 'field_alert_layers', 'target_id');
+    $on = $this->read->single('node', 'field_default_on');
+    $radius = $this->read->single('node', 'field_default_radius_mi');
+    $sev = $this->read->single('node', 'field_min_severity');
+    $icon = $this->read->single('node', 'field_icon_key');
+    $weight = $this->read->single('node', 'field_weight');
+    $status = $this->read->single('node', 'field_status');
+    $live = $this->read->base('node', 'gs_layer');
+    $items = [];
+    foreach ($this->read->base('node', 'gs_alert_category') as $nid => $n) {
+      if (!in_array((string) ($status[$nid] ?? 'active'), ['active', ''], TRUE)) {
+        continue;
+      }
+      $keys = [];
+      foreach ($layers[$nid] ?? [] as $lid) {
+        if (isset($live[(int) $lid]) && ($k = (string) ($mn[(int) $lid] ?? '')) !== '') {
+          $keys[] = $k;
+        }
+      }
+      $items[] = [
+        '_w' => (int) ($weight[$nid] ?? 0),
+        'key' => (string) ($mn[$nid] ?? ''),
+        'label' => AppExporter::plain($n['label'] ?? ''),
+        'description' => AppExporter::plain($desc[$nid] ?? ''),
+        'layers' => $keys,
+        'default_on' => (bool) ($on[$nid] ?? FALSE),
+        'radius_mi' => isset($radius[$nid]) && (int) $radius[$nid] > 0 ? (int) $radius[$nid] : 50,
+        'min_severity' => (string) ($sev[$nid] ?? '') ?: 'moderate',
+        'icon' => ($i = trim((string) ($icon[$nid] ?? ''))) !== '' ? $i : NULL,
+      ];
+    }
+    usort($items, static fn ($a, $b) => [$a['_w'], $a['key']] <=> [$b['_w'], $b['key']]);
+    return [
+      '$schema' => 'schema/alerts.schema.json',
+      'schema_version' => 1,
+      'severities' => ['minor', 'moderate', 'severe', 'extreme'],
+      'categories' => array_map(static function ($x) {
+        unset($x['_w']);
+        return $x;
+      }, $items),
+    ];
   }
 
   /**

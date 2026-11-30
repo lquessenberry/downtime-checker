@@ -169,6 +169,34 @@ bundles:
       - One sentence, under 160 characters
       - No intelligence-agency jargon
       - Set an end date for anything time-limited
+    gs_alert_category:
+      label: Alert category
+      intro: 'A kind of alert visitors can follow, such as severe weather or earthquakes: which layers feed it, whether it is on for new visitors, how close an event must be and how serious before it is shown. Visitors can change these for themselves.'
+      fields:
+        field_alert_description:
+          help: One plain sentence shown under the name in the alert settings.
+          example: Tornado, flood and winter storm warnings from the National Weather Service.
+        field_alert_layers:
+          help: The layers whose new items raise an alert in this category.
+          example: US WEATHER ALERTS
+        field_default_on:
+          help: Tick to switch this category on for people who have not chosen yet.
+        field_default_radius_mi:
+          help: Alert only for events within this distance of the visitor, unless they change it.
+          example: 50
+        field_min_severity:
+          help: Events below this level are not alerted. Sources without a severity count as moderate.
+          example: severe
+        field_icon_key:
+          help: Key of the icon shown with the alert (Icons on Content). Leave empty for the layer's icon.
+          example: alert-weather
+        field_weight: *id001
+        field_status: *id002
+        field_notes: *id005
+      checklist:
+      - Name it the way visitors would
+      - Pick the layers that feed it
+      - Start new categories off unless they matter to almost everyone
     gs_nuke_preset:
       label: Nuke Simulator preset
       intro: A hypothetical yield the Nuke Simulator offers beside the historic weapons, like 1 megaton airburst. Historic weapons live on the Simulators list; presets are round numbers for what-if questions.

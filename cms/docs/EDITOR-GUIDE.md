@@ -27,6 +27,7 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Simulator timeline step](#simulator-timeline-step)
 - [Simulator historic place](#simulator-historic-place)
 - [Ticker message](#ticker-message)
+- [Alert category](#alert-category)
 - [Nuke Simulator preset](#nuke-simulator-preset)
 - [Plan](#plan)
 - [Subscription](#subscription)
@@ -496,6 +497,37 @@ A message in the ticker along the bottom of the map. Keep it to one short senten
 | **Kind** `field_ticker_kind` | Sets the colour and the small label in front of the message. | `feature` |
 | **Link** `field_ticker_link` | Optional page to open when the message is tapped. | `https://globalstatus.app/#layers` |
 | **Message** `field_ticker_text` | The words that scroll past. Plain text, one sentence, at most 160 characters. | `Live air traffic now updates every 3 minutes.` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Alert category
+
+_Content, `gs_alert_category`_
+
+A kind of alert visitors can follow, such as severe weather or earthquakes: which layers feed it, whether it is on for new visitors, how close an event must be and how serious before it is shown. Visitors can change these for themselves.
+
+**Checklist**
+
+- [ ] Name it the way visitors would
+- [ ] Pick the layers that feed it
+- [ ] Start new categories off unless they matter to almost everyone
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Description** `field_alert_description` | One plain sentence shown under the name in the alert settings. | `Tornado, flood and winter storm warnings from the National Weather Service.` |
+| **Layers that feed it** `field_alert_layers` | The layers whose new items raise an alert in this category. | `US WEATHER ALERTS` |
+| **On for new visitors** `field_default_on` | Tick to switch this category on for people who have not chosen yet. |  |
+| **Alert distance (miles)** `field_default_radius_mi` | Alert only for events within this distance of the visitor, unless they change it. | `50` |
+| **Icon key** `field_icon_key` | Key of the icon shown with the alert (Icons on Content). Leave empty for the layer's icon. | `alert-weather` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Lowest severity** `field_min_severity` | Events below this level are not alerted. Sources without a severity count as moderate. | `severe` |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
 | **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |

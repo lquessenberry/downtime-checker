@@ -39,6 +39,11 @@ function gs_app_data_sync(): array {
     'field_ticker_text' => $r['text'], 'field_ticker_kind' => $r['kind'], 'field_weight' => $r['weight'],
   ]));
   $out = array_merge($out, gs_app_data_seed_historical_source());
+  $out = array_merge($out, gs_app_data_seed_keyed('gs_alert_category', 'alert_categories.json', static fn (array $r): array => [
+    'field_alert_description' => $r['description'], 'field_default_on' => $r['default_on'], 'field_default_radius_mi' => $r['radius'],
+    'field_min_severity' => $r['severity'], 'field_icon_key' => $r['icon'] ?: NULL, 'field_weight' => $r['weight'],
+    'field_alert_layers' => gs_app_data_layer_ids($r['layers']),
+  ]));
   \Drupal::service('gs_core.export_scheduler')->markDirty();
   return $out;
 }
@@ -595,4 +600,33 @@ function gs_app_data_update_11006(): string {
   }
   \Drupal::service('gs_core.export_scheduler')->markDirty();
   return $out ? implode('; ', $out) . '.' : 'Nothing to do.';
+}
+
+/**
+ * Node ids of gs_layer nodes with the given machine names (unknown keys skipped).
+ *
+ * @return list<array{target_id: int}>
+ */
+function gs_app_data_layer_ids(array $keys): array {
+  if (!$keys) {
+    return [];
+  }
+  $rows = \Drupal::database()->select('node__field_machine_name', 'm')->fields('m', ['entity_id', 'field_machine_name_value'])
+    ->condition('m.bundle', 'gs_layer')->condition('m.field_machine_name_value', $keys, 'IN')->execute()->fetchAllKeyed(1, 0);
+  $out = [];
+  foreach ($keys as $k) {
+    if (isset($rows[$k])) {
+      $out[] = ['target_id' => (int) $rows[$k]];
+    }
+  }
+  return $out;
+}
+
+/**
+ * Alert categories: new App data type, ten seeded categories, alerts.json.
+ */
+function gs_app_data_update_11007(): string {
+  $out = gs_app_data_sync();
+  $out[] = gs_app_data_refresh_optional('views.view.gs_admin_app_data');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
 }

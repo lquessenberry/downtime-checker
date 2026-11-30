@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Alert category
+type: gs_alert_category
+description: 'A kind of alert visitors can follow, such as severe weather or earthquakes: which layers feed it, whether it is on for new visitors, how close an event must be and how serious before it is shown.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

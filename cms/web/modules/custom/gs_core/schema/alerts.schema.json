@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/alerts.schema.json",
+  "title": "Alert categories",
+  "description": "Kinds of alert visitors can follow: the layers that feed each, whether it starts on, the default distance and the lowest severity alerted. Visitors' own choices stay in the app. Shipped by gs_app_data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "severities", "categories"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "severities": { "type": "array", "items": { "enum": ["minor", "moderate", "severe", "extreme"] } },
+    "categories": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+      "required": ["key", "label", "description", "layers", "default_on", "radius_mi", "min_severity", "icon"],
+      "properties": { "key": { "type": "string" }, "label": { "type": "string" }, "description": { "type": "string" },
+        "layers": { "type": "array", "items": { "type": "string" } }, "default_on": { "type": "boolean" },
+        "radius_mi": { "type": "integer", "minimum": 1, "maximum": 5000 }, "min_severity": { "enum": ["minor", "moderate", "severe", "extreme"] },
+        "icon": { "type": ["string", "null"] } } } }
+  }
+}
