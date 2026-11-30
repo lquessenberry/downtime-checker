@@ -11,10 +11,14 @@
 
   function getPack(file) {
     if (!packs.has(file)) {
-      const p = fetch("/layers-data/" + file, { cache: "force-cache" }).then((r) => {
+      const load = (url) => fetch(url, { cache: "force-cache" }).then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       });
+      const bundled = "/layers-data/" + file;
+      // CMS pack (content-hashed, immutable) when known; the bundled file if it fails.
+      const url = window.GsCms ? window.GsCms.packUrl(file) : bundled;
+      const p = url === bundled ? load(bundled) : load(url).catch(() => load(bundled));
       p.catch(() => packs.delete(file));
       packs.set(file, p);
     }
