@@ -62,7 +62,7 @@ Both read the app without writing to it.
 | Support tickets and KB | none | gs_support (`gs_kb_article` 8 seeded at /help; `gs_ticket` via /support/new, private) | DONE |
 | CRM: contacts, organizations, leads/opportunities, campaigns, touchpoints, ABM lists, inbound forms | none | gs_crm: 7 private bundles, `/go/{slug}` inbound forms with UTM capture, lead and ABM scoring on cron, first/last/linear attribution at /admin/reports/gs-attribution, signed unsubscribe links, retention purge | DONE |
 | Plans, products, subscriptions, payments | none | gs_billing (not Drupal Commerce: commerce_recurring is beta-only and Commerce needs ext-bcmath): plans, subscriptions, invoices, payments, coupons; /pricing, /subscribe/{plan}, signed cancel links, renewals and grace-period expiry on cron, plan tier follows the subscription, revenue report; test and manual payment methods only | DONE |
-| Landing pages, content calendar, SEO meta, analytics dashboards | none | gs_marketing | see PROGRESS.md |
+| Landing pages, content calendar, SEO meta, analytics dashboards | none | gs_marketing: landing pages at /l/{slug} (search and link-preview tags, canonical, noindex option), private content calendar, /sitemap.xml (help, public wiki, pricing, landing pages), funnel and channel dashboard from CRM touchpoints at /admin/reports/gs-marketing | DONE |
 
 ## 4. Policy: stays out of Drupal
 

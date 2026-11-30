@@ -241,7 +241,7 @@ def field_settings(ftype, extra):
     if ftype == "integer":
         return {"min": extra.get("min"), "max": None, "prefix": "", "suffix": ""}
     if ftype == "link":
-        return {"title": 1, "link_type": 16}
+        return {"title": 1, "link_type": extra.get("link_type", 16)}  # 16 external only, 17 internal or external
     if ftype == "geofield":
         return {"backend": "geofield_backend_default"}
     if ftype == "text_long":

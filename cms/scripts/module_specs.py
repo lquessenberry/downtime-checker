@@ -695,7 +695,7 @@ MARKETING = {
                 ("field_headline", "string", "Headline", {"required": True}, H("The big line at the top. Say what they get.", "See every outage near you, live")),
                 ("field_body_md", "string_long", "Pitch", {}, H("Two to five short paragraphs or a list (Markdown).", "Power, weather and traffic on one map.")),
                 ("field_cta_label", "string", "Button text", {}, H("What the button says. Starts with a verb.", "Start free trial")),
-                ("field_url", "link", "Button link", {}, H("Where the button goes: /subscribe/<plan>, /go/<form> or the app, ideally with utm tags.", "/go/storm-briefing?utm_source=landing&utm_campaign=winter-storm")),
+                ("field_url", "link", "Button link", {"link_type": 17}, H("Where the button goes: /subscribe/<plan>, /go/<form> or the app, ideally with utm tags.", "/go/storm-briefing?utm_source=landing&utm_campaign=winter-storm")),
                 ("field_campaign", "entity_reference", "Campaign", ref(["gs_campaign"]), H("The campaign this page belongs to, for reports.")),
                 ("field_seo_title", "string", "Search title", {}, H("Title shown in search results and link previews. Empty uses the headline.", "Live outage map for emergency managers")),
                 ("field_seo_description", "string", "Search description", {}, H("One or two sentences for search results and link previews, under 160 characters.", "Power, weather and traffic outages on one live map. Free for 14 days.")),
