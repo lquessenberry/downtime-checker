@@ -28,6 +28,7 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Simulator historic place](#simulator-historic-place)
 - [Ticker message](#ticker-message)
 - [Alert category](#alert-category)
+- [Idea](#idea)
 - [Nuke Simulator preset](#nuke-simulator-preset)
 - [Plan](#plan)
 - [Subscription](#subscription)
@@ -526,6 +527,35 @@ A kind of alert visitors can follow, such as severe weather or earthquakes: whic
 | **Icon key** `field_icon_key` | Key of the icon shown with the alert (Icons on Content). Leave empty for the layer's icon. | `alert-weather` |
 | **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
 | **Lowest severity** `field_min_severity` | Events below this level are not alerted. Sources without a severity count as moderate. | `severe` |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Idea
+
+_Content, `gs_idea`_
+
+An idea for a future layer, simulator or feature, kept so it is not lost. Ideas are for the team only and never reach the app. Note where the data could come from; public, properly licensed sources only, no scraping.
+
+**Checklist**
+
+- [ ] Say what visitors would get
+- [ ] Name a public, licensed data source
+- [ ] No scraping
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Kind** `field_idea_kind` | What sort of work it would be. | `simulator` |
+| **Priority** `field_idea_priority` | Now, next, later or parked. | `next` |
+| **Possible data sources** `field_idea_sources` | One per line: name and link. Public and properly licensed only; note the licence if you know it. | `WHO Disease Outbreak News \| https://www.who.int/emergencies/disease-outbreak-news` |
+| **Summary** `field_idea_summary` | Two or three plain sentences: what it shows and why people would use it. | `Spread of plague from a chosen city, with historic outbreaks as pins.` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
 | **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
 | **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |

@@ -286,6 +286,14 @@ $ok('a paused category leaves alerts.json', !in_array('alert-quakes', array_colu
 $cat->set('field_status', 'active')->save();
 $ok('no OSINT wording in alert categories', !preg_match('/osint/i', json_encode($al())));
 
+// 13. Ideas backlog (B11): team only, never exported.
+$idea = $one('gs_idea', 'idea-asteroid-sim');
+$ok('six ideas are seeded with kind, summary and sources', $idea && $idea->get('field_idea_kind')->value === 'simulator' && str_contains((string) $idea->get('field_idea_sources')->value, 'cneos') && count($nodes->loadByProperties(['type' => 'gs_idea'])) >= 6);
+$ok('ideas never reach the export', !str_contains(json_encode($exporter->build()['files']), 'idea-asteroid-sim'));
+$r = $k->handle(Request::create('/node/' . $idea->id(), 'GET'));
+$ok('visitors cannot open an idea', in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
+$ok('ideas name public, licensed sources (no scraping wording)', !preg_match('/scrap/i', (string) $idea->get('field_idea_sources')->value));
+
 echo "1..$count\n";
 echo "$count tests, $fails failed\n";
 // exit() inside drush php:script always reports "terminated abnormally"

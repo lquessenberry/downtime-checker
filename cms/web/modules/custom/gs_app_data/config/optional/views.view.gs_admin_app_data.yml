@@ -7,6 +7,7 @@ dependencies:
   - field.storage.node.field_status
   - node.type.gs_alert_category
   - node.type.gs_blast_zone
+  - node.type.gs_idea
   - node.type.gs_nuke_preset
   - node.type.gs_sim_place
   - node.type.gs_sim_ring
@@ -527,6 +528,7 @@ display:
             gs_sim_place: gs_sim_place
             gs_ticker_item: gs_ticker_item
             gs_alert_category: gs_alert_category
+            gs_idea: gs_idea
           group: 1
           exposed: true
           expose:
@@ -636,6 +638,7 @@ display:
             gs_sim_place: gs_sim_place
             gs_ticker_item: gs_ticker_item
             gs_alert_category: gs_alert_category
+            gs_idea: gs_idea
           group: 1
           exposed: false
           expose:

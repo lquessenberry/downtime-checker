@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Idea
+type: gs_idea
+description: An idea for a future layer, simulator or feature, kept so it is not lost.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false
