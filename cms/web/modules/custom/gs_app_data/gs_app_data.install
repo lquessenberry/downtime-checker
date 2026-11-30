@@ -506,3 +506,12 @@ function gs_app_data_update_11003(): string {
   $out[] = gs_app_data_refresh_optional('tour.tour.gs_ticker');
   return implode('; ', array_filter($out)) ?: 'Nothing to do.';
 }
+
+/**
+ * Nuke Simulator control panel (Next.js, WOR-34): panel tour; classic tour renamed.
+ */
+function gs_app_data_update_11004(): string {
+  $out[] = gs_app_data_refresh_optional('tour.tour.gs_nuke_panel');
+  $out[] = gs_app_data_refresh_optional('tour.tour.gs_nuke_settings');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
+}

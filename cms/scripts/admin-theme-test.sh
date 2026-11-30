@@ -32,6 +32,10 @@ php tests/tours/tours-config.test.php | tail -2
 # gs_preview (tokens, preview API, CORS, no-store, drafts, save counter).
 vendor/bin/drush php:script tests/preview/preview-test.php | tail -2
 vendor/bin/drush cr >/dev/null 2>&1
+# Next.js admin panels (WOR-34): unit tests, then build into web/admin-ui/ if missing.
+if [ ! -f web/admin-ui/nuke/index.html ] || [ "${GS_ADMIN_UI_REBUILD:-0}" = 1 ]; then
+  ( cd admin-ui && { [ -d node_modules/next ] || npm ci --no-audit --no-fund; } && npx vitest run && NEXT_TELEMETRY_DISABLED=1 npx next build >/dev/null && node scripts/install-into-drupal.mjs )
+fi
 
 ( cd web && PHP_CLI_SERVER_WORKERS=4 exec php -d memory_limit=512M -S "127.0.0.1:${PORT}" .ht.router.php ) >/tmp/gs-admin-theme-server.log 2>&1 &
 SERVER=$!

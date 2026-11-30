@@ -52,6 +52,19 @@
 			precompressed gzip
 		}
 	}
+	# Next.js admin panels (static export). Hashed bundles are immutable; the
+	# HTML shells revalidate. They hold no data: the panels read it from the
+	# admin-only JSON routes with the editor's session.
+	@adminUiStatic path /admin-ui/_next/static/*
+	header @adminUiStatic Cache-Control "public, max-age=31536000, immutable"
+	@adminUiHtml {
+		path /admin-ui/*
+		not path /admin-ui/_next/static/*
+	}
+	header @adminUiHtml Cache-Control "no-cache"
+	header /admin-ui/* X-Frame-Options "SAMEORIGIN"
+	header /admin-ui/* X-Robots-Tag "noindex"
+
 	header /jsonapi/* Cache-Control "public, max-age=300, stale-while-revalidate=600"
 
 	php_server

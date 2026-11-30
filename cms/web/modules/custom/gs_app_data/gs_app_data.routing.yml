@@ -20,6 +20,19 @@ gs_app_data.nuke_panel_data:
     _admin_route: TRUE
     no_cache: TRUE
 
+gs_app_data.nuke_panel_save:
+  path: '/admin/gs/api/nuke-panel'
+  defaults:
+    _controller: '\Drupal\gs_app_data\Controller\NukePanelController::save'
+  methods: [POST]
+  requirements:
+    _permission: 'administer gs app data'
+    _csrf_request_header_token: 'TRUE'
+    _content_type_format: 'json'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
 gs_app_data.nuke_settings:
   path: '/admin/config/content/nuke-simulator/classic'
   defaults:

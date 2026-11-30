@@ -105,10 +105,13 @@ foreach (['/jsonapi/node/gs_blast_zone', '/jsonapi/node/gs_nuke_preset', '/jsona
   $r = $k->handle(Request::create($path, 'GET'));
   $ok("$path is not exposed", $r->getStatusCode() === 404, (string) $r->getStatusCode());
 }
-foreach (['/admin/config/content/nuke-simulator', '/admin/content/app-data'] as $path) {
+foreach (['/admin/config/content/nuke-simulator', '/admin/config/content/nuke-simulator/classic', '/admin/content/app-data', '/admin/gs/api/nuke-panel?_format=json'] as $path) {
   $r = $k->handle(Request::create($path, 'GET'));
   $ok("$path is closed to visitors", in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
 }
+$r = $k->handle(Request::create('/admin/gs/api/nuke-panel', 'POST', [], [], [], ['CONTENT_TYPE' => 'application/json'], '{"settings":{"max_concurrent":9}}'));
+$ok('anonymous POST to the panel save endpoint is refused', in_array($r->getStatusCode(), [403, 405], TRUE), (string) $r->getStatusCode());
+$ok('refused anonymous POST changed nothing', (int) \Drupal::config('gs_app_data.nuke')->get('max_concurrent') !== 9);
 
 // 7. Chemical, biological and disease simulators (rings, stages, timeline, places).
 $sims = static fn (): array => json_decode(json_encode($exporter->build()['files']['sims']), TRUE);
@@ -195,5 +198,52 @@ $cfg->set('enabled', TRUE)->save();
 $r = $k->handle(Request::create('/admin/config/content/ticker', 'GET'));
 $ok('/admin/config/content/ticker is closed to visitors', in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
 
+// 8. Nuke Simulator control panel (WOR-34): JSON read + save (controller level;
+// the route's CSRF header requirement is covered by the Playwright spec).
+$switcher = \Drupal::service('account_switcher');
+$switcher->switchTo(\Drupal\user\Entity\User::load(1));
+$ctl = \Drupal::classResolver()->getInstanceFromDefinition(\Drupal\gs_app_data\Controller\NukePanelController::class);
+$d = json_decode((string) $ctl->data()->getContent(), TRUE);
+$ok('panel data has settings, 14 labels, weapons and zones', isset($d['settings']['max_concurrent']) && count($d['labels']) === 14 && count($d['weapons']) > 0 && count($d['zones']) > 0, json_encode(['l' => count($d['labels'] ?? []), 'w' => count($d['weapons'] ?? [])]));
+$ok('panel data is no-store', str_contains((string) $ctl->data()->headers->get('Cache-Control'), 'no-store'));
+$post = static fn (array $b) => $ctl->save(Request::create('/admin/gs/api/nuke-panel', 'POST', [], [], [], ['CONTENT_TYPE' => 'application/json'], json_encode($b)));
+$wid = NULL;
+foreach ($d['weapons'] as $w) { if ($w['kind'] === 'weapon') { $wid = $w['id']; $wkt = $w['yield_kt']; break; } }
+$cfgBefore = \Drupal::config('gs_app_data.nuke')->getRawData();
+$r = $post(['settings' => ['max_concurrent' => 11, 'pin_icon_key' => 'Bad Key'], 'labels' => ['detonate' => 'OSINT go'], 'weapons' => [['id' => $wid, 'yield_kt' => -1]]]);
+$e = json_decode((string) $r->getContent(), TRUE)['errors'] ?? [];
+$ok('bad save is refused with 422 and every problem', $r->getStatusCode() === 422 && count($e) === 4, $r->getStatusCode() . ' ' . json_encode(array_column($e, 'field')));
+$ok('a refused save writes nothing', \Drupal::config('gs_app_data.nuke')->get('max_concurrent') === $cfgBefore['max_concurrent']);
+$r = $post(['weapons' => [['id' => 999999, 'yield_kt' => 5]]]);
+$ok('unknown weapon id is refused', $r->getStatusCode() === 422);
+$blast = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_blast_zone')->range(0, 1)->execute();
+$r = $post(['weapons' => [['id' => (int) reset($blast), 'yield_kt' => 5]]]);
+$ok('a damage zone cannot be edited as a weapon', $r->getStatusCode() === 422);
+$r = $post(['settings' => ['shell_cmd' => 'x']]);
+$ok('unknown settings are refused', $r->getStatusCode() === 422);
+$revBefore = (int) $nodes->load($wid)->getRevisionId();
+$r = $post(['settings' => ['max_concurrent' => 4], 'labels' => ['detonate' => 'Launch'], 'weapons' => [['id' => $wid, 'yield_kt' => 17.5, 'burst' => 'surface']], 'note' => 'panel test note']);
+$b = json_decode((string) $r->getContent(), TRUE);
+$nodes->resetCache([$wid]);
+$n = $nodes->load($wid);
+$ok('good save returns 200 with fresh data', $r->getStatusCode() === 200 && ($b['settings']['max_concurrent'] ?? 0) === 4, (string) $r->getStatusCode());
+$ok('settings and labels saved to config', \Drupal::config('gs_app_data.nuke')->get('max_concurrent') === 4 && \Drupal::config('gs_app_data.nuke')->get('labels')['detonate'] === 'Launch');
+$ok('other labels kept', \Drupal::config('gs_app_data.nuke')->get('labels')['clear'] === ($cfgBefore['labels']['clear'] ?? NULL));
+$ok('weapon saved as a new revision with the note', (int) $n->getRevisionId() > $revBefore && $n->getRevisionLogMessage() === 'panel test note' && (float) $n->get('field_yield_kt')->value === 17.5 && $n->get('field_burst_type')->value === 'surface');
+$ok('save marks the export dirty', \Drupal::service('gs_core.export_scheduler')->dueIn() !== NULL);
+$ok('nuke.json carries the saved values', (function () use ($exporter, $n) {
+  $nk = json_decode(json_encode($exporter->build()['files']['nuke']), TRUE);
+  $w = array_column($nk['weapons'], NULL, 'key')[$n->get('field_machine_name')->value] ?? [];
+  return $nk['settings']['max_concurrent'] === 4 && $nk['settings']['labels']['detonate'] === 'Launch' && (float) $w['yield_kt'] === 17.5;
+})());
+// Put things back.
+$post(['settings' => ['max_concurrent' => $cfgBefore['max_concurrent']], 'labels' => ['detonate' => $cfgBefore['labels']['detonate'] ?? 'Detonate'], 'weapons' => [['id' => $wid, 'yield_kt' => $wkt, 'burst' => $d['weapons'][array_search($wid, array_column($d['weapons'], 'id'))]['burst']]], 'note' => 'panel test: restore']);
+$switcher->switchBack();
+
 echo "1..$count\n";
-exit($fails ? 1 : 0);
+echo "$count tests, $fails failed\n";
+// exit() inside drush php:script always reports "terminated abnormally"
+// (exit code 1), which stopped admin-theme-test.sh here; only exit on failure.
+if ($fails) {
+  exit(1);
+}

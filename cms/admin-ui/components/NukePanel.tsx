@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { loadPanel, postToHost } from '@/lib/api';
+import { diffPayload, loadPanel, postToHost, savePanel, SaveError } from '@/lib/api';
 import type { Filter, SortKey } from '@/lib/catalog';
 import type { Burst, LabelRow, PanelData, Settings, Weapon } from '@/lib/types';
 import { STATUS_LABELS } from '@/lib/types';
@@ -22,6 +22,9 @@ export default function NukePanel() {
   const [filter, setFilter] = useState<Filter>({ q: '', kind: 'all', status: '', country: '' });
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: 'yield_kt', dir: 1 });
   const [note, setNote] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [flash, setFlash] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [serverProblems, setServerProblems] = useState<Array<{ field: string; message: string }>>([]);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -32,6 +35,14 @@ export default function NukePanel() {
       const def = d.weapons.find((w) => w.key === d.settings.default_weapon) ?? d.weapons[0];
       setSelected(def?.id ?? null);
     }).catch((e: Error) => setError(e.message));
+  }, []);
+
+  // Ctrl/Cmd+S saves.
+  const saveRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveRef.current(); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   // Keep the Drupal host frame as tall as the panel.
@@ -60,13 +71,44 @@ export default function NukePanel() {
   // Live values for the WOR-33 app preview (relayed by the host page).
   useEffect(() => {
     if (!settings) return;
-    const t = setTimeout(() => postToHost({ type: 'gs-admin-ui:values', panel: 'nuke', values: { settings, labels: Object.fromEntries(labels.map((l) => [l.key, l.value])), weapon: sel } }), 300);
+    const t = setTimeout(() => postToHost({
+      type: 'gs-admin-ui:values', panel: 'nuke',
+      values: { ...settings, labels: Object.fromEntries(labels.map((l) => [l.key, l.value])), weapon: sel ? { key: sel.key, yield_kt: sel.yield_kt, burst: sel.burst, burst_height_m: sel.burst_height_m } : null },
+    }), 300);
     return () => clearTimeout(t);
   }, [settings, labels, sel]);
 
   if (error) return <div className="wrap"><div className="alert alert--err" role="alert">{error}</div></div>;
   if (!data || !settings) return <div className="wrap"><p className="loading" aria-live="polite">Loading the Nuke Simulator catalog…</p></div>;
 
+  const save = async () => {
+    const base = data;
+    const body = diffPayload(base, settings, labels, weapons, note.trim());
+    // Optimistic: the drafts become the baseline at once; put it back on failure.
+    setData({ ...base, settings, labels, weapons });
+    setEdits({});
+    setSaving(true); setFlash(null); setServerProblems([]);
+    try {
+      const r = await savePanel(body);
+      setData(r); setSettings(r.settings); setLabels(r.labels); setNote('');
+      const n = r.saved.weapons.length;
+      const t = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      setFlash({ kind: 'ok', text: `Saved at ${t}${n ? ` · ${n} weapon revision${n > 1 ? 's' : ''}` : ''} · public export rebuilds in about ${r.export?.due_in ?? 30} s` });
+      postToHost({ type: 'gs-admin-ui:saved', panel: 'nuke' });
+    }
+    catch (e) {
+      setData(base);
+      // Keep the editor's values: re-apply weapon edits over the old baseline.
+      const back: Record<number, WeaponEdit> = {};
+      for (const w of body.weapons ?? []) { const { id, ...rest } = w; back[id] = rest as WeaponEdit; }
+      setEdits(back);
+      setFlash({ kind: 'err', text: (e as Error).message });
+      if (e instanceof SaveError) setServerProblems(e.problems);
+    }
+    finally { setSaving(false); }
+  };
+
+  saveRef.current = () => { if (dirty && !problems.length && !saving) void save(); };
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setSettings({ ...settings, [k]: v });
   const L = Object.fromEntries(labels.map((l) => [l.key, l.value]));
 
@@ -79,7 +121,7 @@ export default function NukePanel() {
         </div>
         <div className="top__right">
           <span className="defcon" aria-label="DEFCON badge preview">{L.defcon || 'DEFCON'} <b>3</b></span>
-          <span className={`status ${dirty ? 'status--dirty' : 'status--ok'}`} role="status" data-testid="panel-status">{dirty ? 'Unsaved changes' : 'All changes saved'}</span>
+          <span className={`status ${dirty ? 'status--dirty' : 'status--ok'}`} role="status" data-testid="panel-status">{saving ? 'Saving…' : dirty ? 'Unsaved changes' : 'All changes saved'}</span>
         </div>
       </header>
 
@@ -198,10 +240,11 @@ export default function NukePanel() {
       </section>
 
       <footer className="savebar" aria-label="Save">
-        {problems.length > 0 && <ul className="problems" role="alert">{problems.map((p) => <li key={p.field + p.message}>{p.message}</li>)}</ul>}
+        {[...problems, ...serverProblems].length > 0 && <ul className="problems" role="alert">{[...problems, ...serverProblems].map((p) => <li key={p.field + p.message}>{p.message}</li>)}</ul>}
+        {flash && <p className={`flash flash--${flash.kind}`} role={flash.kind === 'err' ? 'alert' : 'status'} data-testid="save-flash">{flash.text}</p>}
         <input className="input savebar__note" placeholder="Revision note (what changed and why)" aria-label="Revision note" value={note} onChange={(e) => setNote(e.target.value)} />
-        <button type="button" className="btn btn--ghost" disabled={!dirty} onClick={() => { setSettings(data.settings); setLabels(data.labels); setEdits({}); }}>Discard</button>
-        <button type="button" className="btn btn--go" disabled={!dirty || problems.length > 0} data-testid="save" title="Saving is wired in the next build step">Save changes</button>
+        <button type="button" className="btn btn--ghost" disabled={!dirty || saving} onClick={() => { setSettings(data.settings); setLabels(data.labels); setEdits({}); setServerProblems([]); }}>Discard</button>
+        <button type="button" className="btn btn--go" disabled={!dirty || problems.length > 0 || saving} data-testid="save" onClick={save}>{saving ? 'Saving…' : 'Save changes'}</button>
         <a className="link" href={data.links.classic} target="_top">Classic form</a>
       </footer>
     </div>

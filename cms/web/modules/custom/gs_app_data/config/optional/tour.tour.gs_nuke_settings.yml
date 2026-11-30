@@ -6,7 +6,7 @@ dependencies:
       - gs_app_data
       - tour
 id: gs_nuke_settings
-label: Nuke Simulator settings
+label: Nuke Simulator settings (classic form)
 module: gs_app_data
 routes:
   - route_name: gs_app_data.nuke_settings

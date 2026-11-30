@@ -62,6 +62,7 @@ export interface PanelData {
   weapons: Weapon[];
   zones: Zone[];
   links: { classic: string; simulators: string; app_data: string };
+  export?: { pending: boolean; due_in: number | null };
 }
 
 export const STATUS_LABELS: Record<WeaponStatus, string> = {
