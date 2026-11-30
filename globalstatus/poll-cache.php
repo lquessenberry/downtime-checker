@@ -209,6 +209,73 @@ function gsa_cms_job_cadences()
     return $mem;
 }
 
+// runtime.json from the local CMS export mirror (see gsa_cms_mirror below).
+// Reads only files on this volume, never the network, so web requests can
+// use it. Missing, partial or invalid mirror = null (callers keep built-ins).
+function gsa_cms_mirror_runtime()
+{
+    global $dataDir;
+    static $memo = array();
+    $dir = $dataDir . '/cms/v1';
+    $cfgFile = $dir . '/app-config.json';
+    $mtime = @filemtime($cfgFile);
+    if ($mtime === false) {
+        return null;
+    }
+    if (isset($memo[$cfgFile]) && $memo[$cfgFile][0] === $mtime) {
+        return $memo[$cfgFile][1];
+    }
+    $cfg = json_decode((string) @file_get_contents($cfgFile), true);
+    $path = is_array($cfg) ? ($cfg['files']['runtime']['path'] ?? '') : '';
+    $rt = null;
+    if (is_string($path) && preg_match('/^runtime\.[a-f0-9]{16}\.json$/', $path)) {
+        $raw = @file_get_contents($dir . '/' . $path);
+        $dec = is_string($raw) ? json_decode($raw, true) : null;
+        $rt = is_array($dec) ? $dec : null;
+    }
+    $memo[$cfgFile] = array($mtime, $rt);
+    return $rt;
+}
+
+// Grid-scanner targets after Drupal edits (runtime.hidden.grid drops a domain,
+// runtime.labels.grid renames it). Rows without a matching domain pass through.
+function gsa_cms_apply_grid($rows, $rt)
+{
+    if (!is_array($rt) || !is_array($rows)) {
+        return $rows;
+    }
+    $isDomain = function ($d) {
+        return is_string($d) && strlen($d) <= 253 && preg_match('/^([a-z0-9-]{1,63}\.)+[a-z]{2,63}$/', $d);
+    };
+    $hidden = array();
+    foreach ((array) ($rt['hidden']['grid'] ?? array()) as $d) {
+        if ($isDomain($d)) {
+            $hidden[$d] = true;
+        }
+    }
+    $labels = array();
+    foreach ((array) ($rt['labels']['grid'] ?? array()) as $d => $label) {
+        if ($isDomain($d) && is_string($label) && $label !== '' && strlen($label) <= 480) {
+            $labels[$d] = $label;
+        }
+    }
+    if (!$hidden && !$labels) {
+        return $rows;
+    }
+    $out = array();
+    foreach ($rows as $row) {
+        $d = is_array($row) ? strtolower(trim((string) ($row['address'] ?? ''))) : '';
+        if ($d !== '' && isset($hidden[$d])) {
+            continue;
+        }
+        if ($d !== '' && isset($labels[$d])) {
+            $row['name'] = $labels[$d];
+        }
+        $out[] = $row;
+    }
+    return $out;
+}
+
 // Mirror of the CMS static export on this app's volume (stage only), so the
 // globe reads its CMS catalogs same-origin from /cms/v1/ (Caddyfile) and never
 // waits on the CMS machine waking up. Only the CLI poller fetches, at most

@@ -14,7 +14,11 @@ i18n.strings.ui["welcome.sim.effects.title"] = "NUKE SIM (CMS)";
 i18n.strings.ui["site.title"] = "Global Status (CMS title)";
 const rt = await real(cfg.files.runtime.path);
 rt.basemaps.find((b) => b.key === "streets").credit = "Esri (via CMS)";
-rt.hidden = { streams: ["tippco"], amfm: [] };
+rt.hidden = { streams: ["tippco"], amfm: [], grid: [] };
+// Rename one live scanner system (runtime.labels.streams), not the hidden one.
+const live = (await (await fetch(APP + "api/streams")).json()).points || [];
+const renamed = (live.find((p) => p.id && p.id !== "tippco" && /^[a-z0-9-]+$/.test(p.id)) || {}).id;
+rt.labels = { streams: renamed ? { [renamed]: "Renamed <b>by CMS</b>" } : {}, grid: {} };
 const browser = await chromium.launch({ executablePath: process.env.GS_CHROME || "/usr/bin/google-chrome" });
 const ctx = await browser.newContext();
 const errors = [];
@@ -48,6 +52,10 @@ out.streams = await page.evaluate(async () => {
   const all = (await (await fetch("/api/streams")).json()).points.length;
   return { all, shown: state.streamPoints.length, tippco: state.streamPoints.some((p) => p.id === "tippco") };
 });
+out.renamed = await page.evaluate((id) => {
+  const p = state.streamPoints.find((x) => x.id === id);
+  return { id, name: p && p.name, html: p ? esc(p.name) : "" };
+}, renamed);
 out.sameOrigin = seen.length > 0 && seen.every((u) => u.startsWith(APP + "cms/v1/"));
 console.log(JSON.stringify(out, null, 1));
 // ?cms=0: bundled
@@ -56,6 +64,7 @@ await page.waitForTimeout(1500);
 console.log("cms=0", await page.title(), (await page.locator("[data-welcome-list]").innerHTML().catch(() => "")).includes("NUKE SIMULATOR"));
 await browser.close();
 const ok = t1 === "Global Status App" && t2 === "Global Status (CMS title)" && out.escaped && out.sim && out.grid && credit === "Esri (via CMS)" && errors.length === 0
-  && out.streams.shown === out.streams.all - 1 && !out.streams.tippco;
+  && out.streams.shown === out.streams.all - 1 && !out.streams.tippco
+  && Boolean(renamed) && out.renamed.name === "Renamed <b>by CMS</b>" && out.renamed.html.includes("&lt;b&gt;");
 console.log(ok ? "E2E PASS" : "E2E FAIL");
 process.exit(ok ? 0 : 1);

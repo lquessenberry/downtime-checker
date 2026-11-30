@@ -27,7 +27,8 @@ const files = (extra = {}) => ({
       { key: "streets", kind: "xyz", url: "https://tiles.example/{z}/{y}/{x}", credit: "Esri (CMS)", max_level: 18 },
       { key: "osm", kind: "xyz", url: "javascript:alert(1)", credit: "OSM (CMS)", max_level: 19 },
     ],
-    hidden: { streams: ["dane-com", "Bad Id", 7], amfm: ["s-o-paulo-brazil", "tirana-albania"] } },
+    hidden: { streams: ["dane-com", "Bad Id", 7], amfm: ["s-o-paulo-brazil", "tirana-albania"] },
+    labels: { streams: { tippco: "Tippecanoe <b>P25</b>", "Bad Id": "x", wcso: "", long: "y".repeat(121), num: 5 }, grid: { "google.com": "G" } } },
   "i18n.en.a.json": extra.i18n || { strings: { ui: { "site.title": "Global Status (CMS)",
     "welcome.tile.space.title": "SPACE <b>NOW</b>", "x.long": "y".repeat(401), "x.num": 5 } } },
 });
@@ -116,6 +117,24 @@ await t("no runtime.hidden (older CMS): nothing hidden", async () => {
   delete data["runtime.a.json"].hidden;
   await makeWindow({ store: s4, data }).win.GsCms.refresh();
   assert.equal(makeWindow({ store: s4 }).win.GsCms.hidden("streams", "dane_com"), false);
+});
+
+await t("stream renames from Drupal; bad entries ignored; fallback is the live name", async () => {
+  const { win } = makeWindow({ store });
+  assert.equal(win.GsCms.label("streams", "tippco", "Live"), "Tippecanoe <b>P25</b>", "plain text, escaped by the caller");
+  assert.equal(win.GsCms.label("streams", "Bad Id", "Live"), "Live");
+  assert.equal(win.GsCms.label("streams", "wcso", "Live"), "Live", "empty rename ignored");
+  assert.equal(win.GsCms.label("streams", "long", "Live"), "Live", "over 120 chars ignored");
+  assert.equal(win.GsCms.label("streams", "num", "Live"), "Live");
+  assert.equal(win.GsCms.label("grid", "google.com", "Live"), "Live", "grid renames are applied server-side only");
+});
+
+await t("no runtime.labels (older CMS): live names kept", async () => {
+  const s5 = new Map();
+  const data = files();
+  delete data["runtime.a.json"].labels;
+  await makeWindow({ store: s5, data }).win.GsCms.refresh();
+  assert.equal(makeWindow({ store: s5 }).win.GsCms.label("streams", "tippco", "Live"), "Live");
 });
 
 console.log(`\n${pass} passed, 0 failed`);
