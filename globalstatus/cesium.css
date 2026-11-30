@@ -2634,6 +2634,17 @@ html[data-splash="classic"] #boot-splash.is-done { opacity: 0; pointer-events: n
 .welcome.is-entering { opacity: 0; transition: none; }
 .welcome.is-entering .welcome-card { transform: scale(0.96); transition: none; }
 .welcome[hidden] { display: none; }
+.licence-ack { z-index: 40; pointer-events: auto; background: rgba(8, 12, 16, 0.62); }
+.licence-ack .welcome-card { width: min(720px, 100%); }
+.licence-ack-list { max-height: min(42vh, 360px); overflow: auto; margin: 10px 0; font-size: 12px; line-height: 1.45; color: var(--text); }
+.licence-ack-list table { width: 100%; border-collapse: collapse; }
+.licence-ack-list th, .licence-ack-list td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); }
+.licence-ack-list th { color: var(--dim); font-weight: 600; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.licence-ack-list a { color: #9fd4e2; }
+.licence-ack-actions { margin: 12px 0 0; }
+.licence-ack-btn { padding: 8px 14px; font-size: 13px; color: var(--text); background: #101820; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.licence-ack-btn:hover, .licence-ack-btn:focus-visible { border-color: #9fd4e2; outline: none; }
+.licence-ack-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .welcome-card {
   pointer-events: auto;
   position: relative;
