@@ -33,8 +33,6 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Touchpoint](#touchpoint)
 - [ABM list](#abm-list)
 - [Inbound form](#inbound-form)
-- [Landing page](#landing-page)
-- [Content calendar item](#content-calendar-item)
 - [Wiki page](#wiki-page)
 - [Help article](#help-article)
 - [Support ticket](#support-ticket)
@@ -655,67 +653,6 @@ A public sign-up or contact form at /go/<machine name>. Each submission creates 
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
 | **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
 | **Thank-you message** `field_thanks_md` | Shown after sending (Markdown). | `Thanks! Check your inbox.` |
-| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
-| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
-| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
-| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
-| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
-
-## Landing page
-
-_Content, `gs_landing_page`_
-
-A public campaign page at /l/<machine name>: a headline, a short pitch and one clear button (a sign-up form, pricing or the app). Search engines see its title and description; it is listed in /sitemap.xml.
-
-**Checklist**
-
-- [ ] One goal, one button
-- [ ] Search description under 160 characters
-- [ ] Link the campaign and add utm tags to the button
-
-| Field | What it is and how to fill it in | Example |
-|---|---|---|
-| **Title** `title` | The name editors and visitors see. |  |
-| **Pitch** `field_body_md` | Two to five short paragraphs or a list (Markdown). | `Power, weather and traffic on one map.` |
-| **Campaign** `field_campaign` | The campaign this page belongs to, for reports. |  |
-| **Button text** `field_cta_label` | What the button says. Starts with a verb. | `Start free trial` |
-| **Headline** `field_headline` | The big line at the top. Say what they get. | `See every outage near you, live` |
-| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
-| **Hide from search engines** `field_noindex` | Tick for pages only reached from ads or email (adds noindex and leaves it out of the sitemap). |  |
-| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
-| **Search description** `field_seo_description` | One or two sentences for search results and link previews, under 160 characters. | `Power, weather and traffic outages on one live map. Free for 14 days.` |
-| **Search title** `field_seo_title` | Title shown in search results and link previews. Empty uses the headline. | `Live outage map for emergency managers` |
-| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
-| **Button link** `field_url` | Where the button goes: /subscribe/<plan>, /go/<form> or the app, ideally with utm tags. | `/go/storm-briefing?utm_source=landing&utm_campaign=winter-storm` |
-| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
-| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
-| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
-| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
-| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
-
-## Content calendar item
-
-_Content, `gs_content_item`_
-
-One planned piece of marketing: a post, a newsletter, a video. The calendar list shows what is due next and who owns it. Private to marketing staff.
-
-**Checklist**
-
-- [ ] Set a publish date and an owner
-- [ ] Link the campaign
-- [ ] Paste the live link once published
-
-| Field | What it is and how to fill it in | Example |
-|---|---|---|
-| **Title** `title` | The name editors and visitors see. |  |
-| **Owner** `field_assignee` | The staff member responsible for this record. Notifications are logged only (nothing is emailed). |  |
-| **Brief or draft** `field_body_md` | What it says, or a link to the draft (Markdown). | `Three tips for storm season, link to /l/winter-storm` |
-| **Campaign** `field_campaign` | The campaign it supports. |  |
-| **Channel** `field_content_channel` | Where it will be published. | `newsletter` |
-| **Stage** `field_content_stage` | How far along it is. | `drafting` |
-| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
-| **Publish on** `field_publish_on` | The planned publish date and time (UTC). Overdue items show first. |  |
-| **Live link** `field_url` | Where it was published, once it is out. | `https://x.com/globalstatus/status/1` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
