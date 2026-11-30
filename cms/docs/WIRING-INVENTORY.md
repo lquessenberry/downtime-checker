@@ -75,7 +75,7 @@ Both read the app without writing to it.
 | Live feed points (aircraft, ships, quakes) | Hot path stays in the poller snapshots. Drupal holds config, not live data |
 | Private addresses, people | Never stored (no doxxing). Crime layers stay opt-in at county level |
 
-## 5. Status sweep (Mon Nov 30, 2026, about 2 AM CT, end of the overnight run)
+## 5. Status sweep (Mon Nov 30, 2026, about 1 AM CT)
 
 **Delivery path on stage after PR #267:** Drupal → `gs:export` (static, hashed) → the stage poller mirrors it hourly onto the app volume (hash-checked) → the globe reads `/cms/v1/` same-origin from the next visit. The bundled catalogs stay as the fallback at every step.
 
