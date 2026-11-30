@@ -121,6 +121,34 @@ $ok('editing a job cadence changes runtime.json', ($after['poll-aircraft'] ?? 0)
 $ok('editing a job marks the export dirty', $state->get('gs_core.export_dirty_at') !== NULL);
 $job->set('field_cadence_seconds', $was)->save();
 
+// 7. Hidden streams and AM/FM places: status off -> listed in runtime.hidden.
+$ok('nothing hidden in a fresh seed', ($rt['hidden']['streams'] ?? NULL) === [] && ($rt['hidden']['amfm'] ?? NULL) === []);
+$sid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_stream')->condition('field_stream_kind', 'scanner_system')->range(0, 1)->execute();
+$pid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_playlist')->range(0, 1)->execute();
+$wid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_stream')->condition('field_stream_kind', 'websdr')->range(0, 1)->execute();
+$stream = $nodes->load(reset($sid));
+$place = $nodes->load(reset($pid));
+$web = $wid ? $nodes->load(reset($wid)) : NULL;
+$state->delete('gs_core.export_dirty_at');
+$stream->set('field_status', 'retired')->save();
+$place->set('field_status', 'paused')->save();
+if ($web) {
+  $web->set('field_status', 'broken')->save();
+}
+$h = $exporter->build()['files']['runtime']['hidden'];
+$sk = substr((string) $stream->get('field_machine_name')->value, strlen('openmhz-'));
+$pk = substr((string) $place->get('field_machine_name')->value, strlen('amfm-'));
+$ok('a retired scanner system is hidden', $h['streams'] === [$sk], json_encode($h['streams']));
+$ok('a paused AM/FM place is hidden', $h['amfm'] === [$pk], json_encode($h['amfm']));
+$ok('websdr rows never land in the scanner list', !$web || !in_array(substr((string) $web->get('field_machine_name')->value, 7), $h['streams'], TRUE));
+$ok('hiding a stream marks the export dirty', $state->get('gs_core.export_dirty_at') !== NULL);
+$stream->set('field_status', 'active')->save();
+$place->set('field_status', 'active')->save();
+if ($web) {
+  $web->set('field_status', 'active')->save();
+}
+$ok('switching back on un-hides', $exporter->build()['files']['runtime']['hidden'] === ['streams' => [], 'amfm' => []]);
+
 echo "\n$count tests, $fails failed\n";
 if ($fails) {
   throw new \RuntimeException("$fails wiring test(s) failed");

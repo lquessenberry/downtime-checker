@@ -16,7 +16,7 @@ use Drupal\gs_core\Export\FieldReader;
 final class RuntimeExport {
 
   /** Node bundles whose edits re-run the export. */
-  public const BUNDLES = ['gs_job', 'gs_endpoint', 'gs_basemap', 'gs_feature_flag', 'gs_ui_string'];
+  public const BUNDLES = ['gs_job', 'gs_endpoint', 'gs_basemap', 'gs_feature_flag', 'gs_ui_string', 'gs_stream', 'gs_playlist'];
 
   public function __construct(private readonly FieldReader $read) {}
 
@@ -136,6 +136,27 @@ final class RuntimeExport {
     }
     ksort($flags);
 
+    // Streams and AM/FM places editors switched off. The live lists stay the
+    // source of truth; the app only drops these ids from them.
+    $hidden = ['streams' => [], 'amfm' => []];
+    $skind = $this->read->single('node', 'field_stream_kind');
+    foreach (['gs_stream' => ['streams', 'openmhz-'], 'gs_playlist' => ['amfm', 'amfm-']] as $bundle => [$list, $prefix]) {
+      foreach ($this->read->base('node', $bundle) as $nid => $n) {
+        if (!in_array($str($status, $nid), ['paused', 'broken', 'retired'], TRUE)) {
+          continue;
+        }
+        if ($bundle === 'gs_stream' && $str($skind, $nid) !== 'scanner_system') {
+          continue;
+        }
+        $key = $str($mn, $nid);
+        if (str_starts_with($key, $prefix) && preg_match('/^[a-z0-9-]{1,120}$/', substr($key, strlen($prefix)))) {
+          $hidden[$list][] = substr($key, strlen($prefix));
+        }
+      }
+      sort($hidden[$list]);
+      $hidden[$list] = array_values(array_unique($hidden[$list]));
+    }
+
     return [
       '$schema' => 'schema/runtime.schema.json',
       'schema_version' => 1,
@@ -143,6 +164,7 @@ final class RuntimeExport {
       'endpoints' => $endpoints,
       'basemaps' => $basemaps,
       'flags' => (object) $flags,
+      'hidden' => $hidden,
     ];
   }
 

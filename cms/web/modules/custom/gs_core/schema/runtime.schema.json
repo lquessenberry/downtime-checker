@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://globalstatus.app/api/v1/schema/runtime.schema.json",
   "title": "Runtime settings edited in the CMS (gs_wiring)",
-  "description": "Job cadences, public endpoints, basemaps and feature flags. Readers clamp cadences to their own floors and fall back to built-in defaults for anything missing.",
+  "description": "Job cadences, public endpoints, basemaps and feature flags. Readers clamp cadences to their own floors and fall back to built-in defaults for anything missing. 'hidden' lists scanner systems and AM/FM places editors switched off (status Paused, Broken or Retired); readers drop them from the live lists.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -189,6 +189,32 @@
               "null"
             ]
           }
+        }
+      }
+    },
+    "hidden": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "streams",
+        "amfm"
+      ],
+      "properties": {
+        "streams": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,120}$"
+          },
+          "description": "OpenMHz system ids, slugged (lowercase, non-alphanumerics to '-')."
+        },
+        "amfm": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,120}$"
+          },
+          "description": "AM/FM places as slug('<city>-<country>')."
         }
       }
     }
