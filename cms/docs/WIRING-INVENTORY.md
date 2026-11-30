@@ -58,7 +58,7 @@ Both read the app without writing to it.
 
 | Item | Source | Drupal | Status |
 |---|---|---|---|
-| Wiki pages (PyrateRadio `wiki/`, QuietEarth, app docs) | `lquessenberry/PyrateRadio` branch `docs/initial-wiki` (5 pages), repo `wiki/`, `docs/` | gs_support (`gs_wiki_page`, 17 seeded; public at /wiki, staff pages hidden) | DONE |
+| Wiki pages (PyrateRadio `wiki/`, QuietEarth, app docs) | `lquessenberry/PyrateRadio` branch `docs/initial-wiki` (5 pages), repo `wiki/`, `docs/` | gs_support (`gs_wiki_page`, 17 seeded; public at /wiki, staff pages hidden) | DONE (CMS v8) |
 | Support tickets and KB | none | gs_support (`gs_kb_article` 8 seeded at /help; `gs_ticket` via /support/new, private) | DONE |
 | CRM: contacts, organizations, leads/opportunities, campaigns, touchpoints, ABM lists, inbound forms | none | gs_crm: 7 private bundles, `/go/{slug}` inbound forms with UTM capture, lead and ABM scoring on cron, first/last/linear attribution at /admin/reports/gs-attribution, signed unsubscribe links, retention purge | DONE |
 | Plans, products, subscriptions, payments | none | gs_billing (not Drupal Commerce: commerce_recurring is beta-only and Commerce needs ext-bcmath): plans, subscriptions, invoices, payments, coupons; /pricing, /subscribe/{plan}, signed cancel links, renewals and grace-period expiry on cron, plan tier follows the subscription, revenue report; test and manual payment methods only | DONE |
@@ -74,3 +74,22 @@ Both read the app without writing to it.
 | Sex-offender records, RadioReference data, SPLC/ADL exports | NSOPW link only; RadioReference link only; SPLC/ADL manual exports only |
 | Live feed points (aircraft, ships, quakes) | Hot path stays in the poller snapshots. Drupal holds config, not live data |
 | Private addresses, people | Never stored (no doxxing). Crime layers stay opt-in at county level |
+
+## 5. Status sweep (Mon Nov 30, 2026, about 2 AM CT, end of the overnight run)
+
+**Delivery path on stage after PR #267:** Drupal → `gs:export` (static, hashed) → the stage poller mirrors it hourly onto the app volume (hash-checked) → the globe reads `/cms/v1/` same-origin from the next visit. The bundled catalogs stay as the fallback at every step.
+
+| Status | Items |
+|---|---|
+| **LIVE** (edit in Drupal → app on stage) | Layer registry and groups; pins (9 packs + nuclear history); simulators catalog; credits; plan tiers (gating off); poller job cadences; welcome picker text (21 tiles, 3 simulator rows, grid row); page title; basemap credit, tile URL and zoom cap |
+| **EXPORT + app API, no consumer yet** | Feature flags (`GsCms.flag()`): the features they gate (ads, trial, news, top-10, analytics) are not built |
+| **EDIT** (managed in Drupal, app still reads its bundled copy) | Hand-written `index.html` layers (labels/colours LIVE through the registry only for extra layers); data sources and providers (credits LIVE); regions; languages; licenses; topics; endpoints (allow-list still in `router.php`); scanner streams (491) and WebSDR (120); AM/FM playlists (2,586); live-cam networks (21); grid targets (1,215); textweb resources (119); credit UI strings other than basemaps |
+| **MODEL** | Icons, favicons, preview videos (after PR #198); first-party analytics events; news feeds (7 unverified candidates; spec wants 120–200 verified) |
+| **TODO** | Uniden HPDB radio (needs the HPDB file); county regions (only if crime layers need them); `institutions.txt` prose parsing |
+| **POLICY** | Section 4 |
+
+**Next app-side wiring, in order of value:**
+1. Stream and playlist overrides (hide, rename, move) applied when the app serves `/api/streams`, `/api/websdr` and `/api/amfm`. The live OpenMHz and websdr.org data stays the source of truth.
+2. Endpoint allow-list generated from `gs_endpoint`.
+3. Grid targets from `gs_grid_target`, replacing the `*.txt` lists.
+4. Icons through `icons.json`, once PR #198 lands.
