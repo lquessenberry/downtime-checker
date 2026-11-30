@@ -1,0 +1,11 @@
+stage	raw	gzip9	brotli11
+release cargo (1795316554-1795316553s)	7710043	2518857	1963588
+warning: the `target_features` custom section is missing, likely due to `strip = true`, so wasm-bindgen cannot detect which Wasm features are enabled. Avoid `strip = true` and run `wasm-opt` on the wasm-bindgen output instead.
+release wasm-bindgen	6025057	2283100	1762467
+release js glue	140002	21228	17843
+release wasm-opt -Oz	5389708	2286111	1796482
+wasm-release cargo (1795316632-1795316598s)	6068618	2179717	1757678
+warning: the `target_features` custom section is missing, likely due to `strip = true`, so wasm-bindgen cannot detect which Wasm features are enabled. Avoid `strip = true` and run `wasm-opt` on the wasm-bindgen output instead.
+wasm-release wasm-bindgen	4546414	1883525	1556690
+wasm-release js glue	140005	21227	17835
+wasm-release wasm-opt -Oz	4178322	1925464	1586926
