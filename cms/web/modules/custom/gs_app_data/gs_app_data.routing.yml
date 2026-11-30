@@ -1,8 +1,30 @@
-gs_app_data.nuke_settings:
+gs_app_data.nuke_panel:
   path: '/admin/config/content/nuke-simulator'
   defaults:
-    _form: '\Drupal\gs_app_data\Form\NukeSettingsForm'
+    _controller: '\Drupal\gs_app_data\Controller\NukePanelController::page'
     _title: 'Nuke Simulator settings'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE
+
+gs_app_data.nuke_panel_data:
+  path: '/admin/gs/api/nuke-panel'
+  defaults:
+    _controller: '\Drupal\gs_app_data\Controller\NukePanelController::data'
+  methods: [GET]
+  requirements:
+    _permission: 'administer gs app data'
+    _format: 'json'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+gs_app_data.nuke_settings:
+  path: '/admin/config/content/nuke-simulator/classic'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\NukeSettingsForm'
+    _title: 'Nuke Simulator settings (classic form)'
   requirements:
     _permission: 'administer gs app data'
   options:

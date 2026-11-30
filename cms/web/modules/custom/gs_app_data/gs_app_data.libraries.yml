@@ -1,0 +1,7 @@
+nuke_panel_host:
+  version: 1.0
+  css:
+    component:
+      css/nuke-panel-host.css: {}
+  js:
+    js/nuke-panel-host.js: {}
