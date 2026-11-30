@@ -24,6 +24,7 @@ vendor/bin/drush php:script tests/billing/billing-test.php | tail -2
 vendor/bin/drush php:script tests/marketing/marketing-test.php | tail -2
 # Resend mail transport (disabled without a key; stubbed sends).
 vendor/bin/drush php:script tests/mail/mail-test.php | tail -2
+vendor/bin/drush php:script tests/mail/welcome-test.php | tail -2
 vendor/bin/drush php:script tests/licence/licence-test.php | tail -2
 # gs_app_data (Nuke Simulator catalog, rings, presets, settings, export).
 vendor/bin/drush php:script tests/app-data/app-data-test.php | tail -2
