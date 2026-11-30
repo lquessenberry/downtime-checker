@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_card_fields
+  - taxonomy.vocabulary.gs_layer_group
+  module:
+  - options
+id: taxonomy_term.gs_layer_group.field_card_fields
+field_name: field_card_fields
+entity_type: taxonomy_term
+bundle: gs_layer_group
+label: Pin card fields
+description: 'Which details a pin card shows for pins in this group&#039;s layers, in this order. Leave empty for the default card. <span class="gs-more">Used by the pin-radius panel: tapping a pin within the chosen radius opens a card with these fields. Example: <code>distance</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

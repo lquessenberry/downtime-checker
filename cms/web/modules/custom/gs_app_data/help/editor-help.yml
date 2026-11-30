@@ -163,6 +163,31 @@ bundles:
       checklist:
       - Name says it is hypothetical
       - Yield in kilotons (1 Mt = 1000)
+    gs_layer:
+      fields:
+        field_data_mode:
+          help: Live layers update on a schedule and count as online or offline. Static layers show saved data.
+          example: live
+        field_update_cadence:
+          help: How often the feed behind this layer is refreshed, in seconds, as shown to visitors ("updated every 3 min"). 0 or empty for static layers.
+          more: This is the published schedule. Server polling is set on the job (Wiring) and can never be faster than every 5 minutes.
+          example: 180
+        field_count_when_off:
+          help: Tick to keep this layer's count visible in the panel even when the layer is switched off.
+        field_count_source:
+          help: 'Where the panel''s number comes from: the layer''s own pins, a count endpoint, a fixed number, or no count.'
+          example: features
+        field_count_endpoint:
+          help: 'Path or URL that returns {"count": n} when Count comes from is a count endpoint. Leave empty otherwise.'
+          example: /api/v1/counts/aircraft.json
+        field_static_count:
+          help: The number to show when Count comes from is a fixed number, for example the size of a saved dataset.
+          example: 139645
+        field_count_label:
+          help: Short word after the number, plural. Leave empty for the default ("items").
+          example: towers
+        field_show_tally:
+          help: Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers.
     gs_simulator:
       fields:
         field_yield_kt:
@@ -193,3 +218,12 @@ bundles:
         field_untreated_cfr:
           help: Share of cases who die without care, as a percent. Shown as the untreated outcome.
           example: 0.9
+  taxonomy_term:
+    gs_layer_group:
+      fields:
+        field_group_expanded:
+          help: Tick to show this group opened in the layer panel the first time someone visits. Leave unticked to show it folded.
+        field_card_fields:
+          help: Which details a pin card shows for pins in this group's layers, in this order. Leave empty for the default card.
+          more: 'Used by the pin-radius panel: tapping a pin within the chosen radius opens a card with these fields.'
+          example: distance

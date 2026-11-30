@@ -34,6 +34,80 @@ final class AppDataExport {
   public function alter(array &$files): void {
     $files['nuke'] = $this->nuke();
     $files['sims'] = $this->sims();
+    $files['layer-status'] = $this->layerStatus();
+  }
+
+  /**
+   * Layer panel: per-layer live/static, cadence, count rules; group defaults; schedule.
+   *
+   * @return array<string, mixed>
+   */
+  public function layerStatus(): array {
+    $c = $this->configFactory->get('gs_app_data.layer_panel');
+    $mn = $this->read->single('node', 'field_machine_name');
+    $mode = $this->read->single('node', 'field_data_mode');
+    $cad = $this->read->single('node', 'field_update_cadence');
+    $off = $this->read->single('node', 'field_count_when_off');
+    $src = $this->read->single('node', 'field_count_source');
+    $ep = $this->read->single('node', 'field_count_endpoint');
+    $fixed = $this->read->single('node', 'field_static_count');
+    $label = $this->read->single('node', 'field_count_label');
+    $tally = $this->read->single('node', 'field_show_tally');
+    $group = $this->read->single('node', 'field_layer_group', 'target_id');
+    $tmn = $this->read->single('taxonomy_term', 'field_machine_name');
+    $offDefault = (bool) ($c->get('count_when_off_default') ?? TRUE);
+    $layers = [];
+    foreach ($this->read->base('node', 'gs_layer') as $nid => $n) {
+      $key = (string) ($mn[$nid] ?? '');
+      if ($key === '') {
+        continue;
+      }
+      $source = (string) ($src[$nid] ?? '') ?: 'features';
+      $endpoint = trim((string) ($ep[$nid] ?? ''));
+      $layers[$key] = [
+        'group' => isset($group[$nid]) ? (string) ($tmn[(int) $group[$nid]] ?? '') : '',
+        'mode' => (string) ($mode[$nid] ?? '') ?: 'static',
+        'updates_every_s' => isset($cad[$nid]) && (int) $cad[$nid] > 0 ? (int) $cad[$nid] : NULL,
+        'count' => [
+          'source' => $source,
+          'when_off' => isset($off[$nid]) ? (bool) $off[$nid] : $offDefault,
+          'endpoint' => $source === 'endpoint' && $endpoint !== '' ? $endpoint : NULL,
+          'fixed' => $source === 'fixed' && isset($fixed[$nid]) ? (int) $fixed[$nid] : NULL,
+          'label' => AppExporter::plain($label[$nid] ?? ''),
+          'tally' => (bool) ($tally[$nid] ?? FALSE),
+        ],
+      ];
+    }
+    ksort($layers);
+    $groups = [];
+    $exp = $this->read->single('taxonomy_term', 'field_group_expanded');
+    $cards = $this->read->values('taxonomy_term', 'field_card_fields');
+    foreach ($this->read->base('taxonomy_term', 'gs_layer_group') as $tid => $t) {
+      $k = (string) ($tmn[$tid] ?? '');
+      if ($k !== '') {
+        $groups[$k] = ['expanded' => (bool) ($exp[$tid] ?? FALSE), 'card_fields' => array_values(array_map('strval', $cards[$tid] ?? []))];
+      }
+    }
+    ksort($groups);
+    $schedule = [];
+    foreach ((array) ($c->get('schedule') ?? []) as $r) {
+      $schedule[] = ['key' => (string) $r['key'], 'label' => (string) $r['label'], 'every_s' => (int) $r['seconds'],
+        'layers' => array_values(array_map('strval', (array) ($r['layers'] ?? []))), 'note' => (string) ($r['note'] ?? '')];
+    }
+    return [
+      '$schema' => 'schema/layer-status.schema.json',
+      'schema_version' => 1,
+      'settings' => [
+        'show_counts' => (bool) ($c->get('show_counts') ?? TRUE),
+        'count_when_off_default' => $offDefault,
+        'default_count_label' => (string) ($c->get('default_count_label') ?? 'items'),
+        'online_label' => (string) ($c->get('tally_online_label') ?? 'online'),
+        'offline_label' => (string) ($c->get('tally_offline_label') ?? 'offline'),
+      ],
+      'schedule' => $schedule,
+      'groups' => (object) $groups,
+      'layers' => (object) $layers,
+    ];
   }
 
   /**

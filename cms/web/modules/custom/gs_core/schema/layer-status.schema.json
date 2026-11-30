@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/layer-status.schema.json",
+  "title": "Layer panel status",
+  "description": "Per-layer live/static flag, published update cadence and count rules (shown even when a layer is off, online/offline tally), per-group panel defaults and the published update schedule. Shipped by gs_app_data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "settings", "schedule", "groups", "layers"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "settings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["show_counts", "count_when_off_default", "default_count_label", "online_label", "offline_label"],
+      "properties": {
+        "show_counts": { "type": "boolean" }, "count_when_off_default": { "type": "boolean" },
+        "default_count_label": { "type": "string" }, "online_label": { "type": "string" }, "offline_label": { "type": "string" }
+      }
+    },
+    "schedule": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["key", "label", "every_s", "layers", "note"],
+        "properties": { "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" }, "label": { "type": "string" },
+          "every_s": { "type": "integer", "minimum": 1 }, "layers": { "type": "array", "items": { "type": "string" } }, "note": { "type": "string" } } }
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["expanded", "card_fields"],
+        "properties": { "expanded": { "type": "boolean" },
+          "card_fields": { "type": "array", "items": { "enum": ["title", "distance", "place", "updated", "status", "source", "link", "summary", "caveat"] } } } }
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["group", "mode", "updates_every_s", "count"],
+        "properties": {
+          "group": { "type": "string" },
+          "mode": { "enum": ["live", "static"] },
+          "updates_every_s": { "type": ["integer", "null"], "minimum": 1 },
+          "count": { "type": "object", "additionalProperties": false, "required": ["source", "when_off", "endpoint", "fixed", "label", "tally"],
+            "properties": { "source": { "enum": ["features", "endpoint", "fixed", "none"] }, "when_off": { "type": "boolean" },
+              "endpoint": { "type": ["string", "null"] }, "fixed": { "type": ["integer", "null"], "minimum": 0 },
+              "label": { "type": "string" }, "tally": { "type": "boolean" } } }
+        }
+      }
+    }
+  }
+}

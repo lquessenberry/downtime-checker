@@ -1,0 +1,30 @@
+show_counts: true
+count_when_off_default: true
+default_count_label: items
+tally_online_label: online
+tally_offline_label: offline
+schedule:
+- key: aircraft
+  label: Aircraft positions
+  seconds: 180
+  layers:
+  - aircraft
+  note: Two sources in one job. At most 500 requests a day to the aircraft API.
+- key: aircraft-military
+  label: Military aircraft
+  seconds: 900
+  layers:
+  - aircraft
+  note: Rides on the aircraft job, on its own 15-minute timer.
+- key: down-detector
+  label: Down detector
+  seconds: 600
+  layers:
+  - inetusa
+  - inetglobal
+  note: ''
+- key: downage-test
+  label: Downage test (grid status scan)
+  seconds: 900
+  layers: []
+  note: Results are shared with everyone online, so only one scan runs at a time.

@@ -146,5 +146,35 @@ foreach (['/jsonapi/node/gs_sim_ring', '/jsonapi/node/gs_sim_place'] as $path) {
   $ok("$path is not exposed", $r->getStatusCode() === 404, (string) $r->getStatusCode());
 }
 
+// 8. Layer panel: live/static, cadence, counts; groups; bulk edit.
+$ls = static fn (): array => json_decode(json_encode($exporter->build()['files']['layer-status']), TRUE);
+$st = $ls();
+$total = (int) $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_layer')->condition('status', 1)->count()->execute();
+$ok('every published layer is in layer-status.json', count($st['layers']) === $total, count($st['layers']) . " / $total");
+$ok('every layer has a group', !array_filter($st['layers'], static fn ($l) => $l['group'] === ''));
+$ok('aircraft: live, published every 180 s', ($st['layers']['aircraft']['mode'] ?? '') === 'live' && ($st['layers']['aircraft']['updates_every_s'] ?? 0) === 180);
+$ok('community feeds show an online/offline tally', ($st['layers']['community-adsb']['count']['tally'] ?? FALSE) === TRUE);
+$static = array_filter($st['layers'], static fn ($l) => $l['mode'] === 'static');
+$ok('static layers carry no cadence', !array_filter($static, static fn ($l) => $l['updates_every_s'] !== NULL));
+$ok('schedule: aircraft 3 min, down detector 10 min, downage test and military 15 min',
+  array_column($st['schedule'], 'every_s', 'key') === ['aircraft' => 180, 'aircraft-military' => 900, 'down-detector' => 600, 'downage-test' => 900]);
+$again = gs_app_data_seed_layer_status();
+$ok('layer panel seeding is idempotent', $again === [], json_encode($again));
+$groupsOut = json_decode(json_encode($exporter->build()['files']['groups']), TRUE);
+$gl = array_column($groupsOut['items'] ?? $groupsOut, 'label', 'key');
+$ok('first group is SIMULATORS & GAMES', reset($gl) === 'SIMULATORS & GAMES', (string) reset($gl));
+$ok('the new Population group stays hidden until published', !isset($gl['population']) && isset($st['groups']) && !isset($st['groups']['population']));
+$ok('at least 9 visible groups', count($gl) >= 9, (string) count($gl));
+$air = $one('gs_layer', 'aircraft');
+$air->set('field_count_source', 'fixed')->set('field_static_count', 4242)->save();
+$a = $ls()['layers']['aircraft']['count'];
+$ok('a fixed count reaches the export', $a['source'] === 'fixed' && $a['fixed'] === 4242);
+$air->set('field_count_source', 'features')->set('field_static_count', NULL)->save();
+$ok('the bulk edit action is installed', (bool) \Drupal::entityTypeManager()->getStorage('action')->load('gs_app_data_bulk_edit_layers'));
+foreach (['/admin/config/content/layer-panel', '/admin/content/layers/bulk-edit'] as $path) {
+  $r = $k->handle(Request::create($path, 'GET'));
+  $ok("$path is closed to visitors", in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
+}
+
 echo "1..$count\n";
 exit($fails ? 1 : 0);

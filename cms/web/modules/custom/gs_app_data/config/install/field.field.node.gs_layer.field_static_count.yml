@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_static_count
+  - node.type.gs_layer
+id: node.gs_layer.field_static_count
+field_name: field_static_count
+entity_type: node
+bundle: gs_layer
+label: Fixed count
+description: 'The number to show when Count comes from is a fixed number, for example the size of a saved dataset. <span class="gs-more">Example: <code>139645</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
