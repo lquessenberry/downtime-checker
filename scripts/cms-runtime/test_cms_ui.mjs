@@ -152,7 +152,9 @@ function fakeSidebar(rows) {
     return { span, buttons, getAttribute: () => gk, querySelector: (q) => (q === "summary > span" ? span : null),
       querySelectorAll: (q) => (q === "button[data-layer-toggle]" ? buttons : []) };
   });
-  return { groups, querySelectorAll: (q) => (q === "details[data-layer-group]" ? groups : []) };
+  const rail = (rows.rail || []).map((key) => ({ getAttribute: () => key, closest: () => null }));
+  return { groups, rail, querySelectorAll: (q) => (q === "details[data-layer-group]" ? groups
+    : q === "button[data-layer-toggle]" ? groups.flatMap((g) => g.buttons.map((b) => Object.assign(b, { closest: () => g }))).concat(rail) : []) };
 }
 
 await t("sidebar names from Drupal as plain text; entities, wrong group and long labels skipped", async () => {
@@ -178,6 +180,41 @@ await t("no groups file (older CMS): headings kept, layer names still applied", 
   const d = fakeSidebar([["transportation", "TRANSPORTATION", [["aircraft", "LIVE AIR TRAFFIC"]]]]);
   assert.equal(win.GsCms.applyNames(d), 1);
   assert.equal(d.groups[0].span.textContent, "TRANSPORTATION");
+});
+
+await t("layers switched off in Drupal: sidebar toggles removed, empty group hidden, layerOff guards setLayer", async () => {
+  const s8 = new Map();
+  const data = files({ runtime: { flags: {}, basemaps: [],
+    hidden: { streams: [], amfm: [], layers: ["transportation:ships", "emergency:hospitals", "bad id", "x:<b>", 7] } } });
+  await makeWindow({ store: s8, data }).win.GsCms.refresh();
+  const { win, doc } = makeWindow({ store: s8 });
+  const d = fakeSidebar([["transportation", "TRANSPORTATION", [["aircraft", "AIR"], ["ships", "SHIPS"]]],
+    ["emergency", "EMERGENCY", [["hospitals", "HOSPITALS"]]], ["other", "OTHER", [["ships", "SHIPS TOO"]]]]);
+  d.rail = ["hospitals", "ships", "aircraft"].map((key) => ({ getAttribute: () => key, closest: () => null }));
+  const removed = [];
+  d.groups.forEach((g) => g.buttons.forEach((b) => { b.parentNode = { removeChild: (x) => removed.push(x.getAttribute()) }; }));
+  d.rail.forEach((b) => { b.parentNode = { removeChild: (x) => removed.push("rail:" + x.getAttribute()) }; });
+  const qa = d.querySelectorAll;
+  d.querySelectorAll = (q) => (q === "button[data-layer-toggle]" ? qa(q).filter((b) => b.closest() !== null).concat(d.rail) : qa(q));
+  assert.equal(win.GsCms.applyHidden(d), 2);
+  assert.deepEqual(removed, ["ships", "hospitals", "rail:hospitals"], "group:key matches removed; rail shortcut goes only when off in every group (ships stays: on in 'other')");
+  assert.ok(!d.groups[0].hidden, "group with a toggle left stays visible");
+  assert.equal(d.groups[1].hidden, true, "group left empty is hidden");
+  assert.ok(!d.groups[2].hidden);
+  doc.querySelector = () => null;
+  assert.equal(win.GsCms.layerOff("hospitals"), true, "no toggle left: never turned on");
+  assert.equal(win.GsCms.layerOff("aircraft"), false, "not switched off");
+  doc.querySelector = () => ({});
+  assert.equal(win.GsCms.layerOff("ships"), false, "a toggle is still on the page elsewhere");
+});
+
+await t("older export without hidden.layers: nothing removed", async () => {
+  const s9 = new Map();
+  await makeWindow({ store: s9 }).win.GsCms.refresh();
+  const { win } = makeWindow({ store: s9 });
+  const d = fakeSidebar([["transportation", "TRANSPORTATION", [["ships", "SHIPS"]]]]);
+  assert.equal(win.GsCms.applyHidden(d), 0);
+  assert.equal(win.GsCms.layerOff("ships"), false);
 });
 
 console.log(`\n${pass} passed, 0 failed`);
