@@ -3253,7 +3253,9 @@ async function loadStreams() {
   const response = await fetch("/api/streams");
   const body = await response.json();
   if (!response.ok) throw new Error(body.error || "Stream overlay failed");
-  state.streamPoints = Array.isArray(body.points) ? body.points : [];
+  // Systems switched off in Drupal (gs_stream status) are dropped; the live list stays the source.
+  const cmsHidden = (id) => Boolean(window.GsCms && window.GsCms.hidden && window.GsCms.hidden("streams", id));
+  state.streamPoints = (Array.isArray(body.points) ? body.points : []).filter((site) => !cmsHidden(site.id));
   setCount("stream", state.streamPoints.length);
   placeStreamPins(state.streamPoints);
   renderStreamList();
@@ -4241,6 +4243,8 @@ async function loadAmfm() {
     const places = Array.isArray(body.places) ? body.places : [];
     state.live.amfm.points = places
       .filter((place) => place.lat != null && place.lon != null)
+      // Places switched off in Drupal (gs_playlist status) are dropped.
+      .filter((place) => !(window.GsCms && window.GsCms.hidden && window.GsCms.hidden("amfm", `${place.city}-${place.country}`)))
       .map((place) => ({
         name: place.city || place.name || "",
         country: place.country || "",

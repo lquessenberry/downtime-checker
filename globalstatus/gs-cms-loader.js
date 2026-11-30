@@ -94,7 +94,18 @@
         credit: typeof b.credit === "string" ? b.credit : "", max_level: typeof b.max_level === "number" ? b.max_level : null,
         "default": b["default"] === true };
     });
-    return { flags: flags, basemaps: basemaps };
+    // Scanner systems and AM/FM places switched off in Drupal (runtime.hidden).
+    var hidden = { streams: {}, amfm: {} };
+    ["streams", "amfm"].forEach(function (k) {
+      var list = rt && rt.hidden && Array.isArray(rt.hidden[k]) ? rt.hidden[k] : [];
+      list.forEach(function (id) { if (typeof id === "string" && /^[a-z0-9-]{1,120}$/.test(id)) hidden[k][id] = 1; });
+    });
+    return { flags: flags, basemaps: basemaps, hidden: hidden };
+  }
+
+  // Same slug as the CMS seed (build_wiring_seed.py slug()).
+  function slug(v) {
+    return String(v).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 120) || "x";
   }
 
   function getJSON(url) {
@@ -144,6 +155,15 @@
     basemap: function (key) {
       return (cached && cached.basemaps && cached.basemaps[key]) || null;
     },
+    /**
+     * True when editors switched this item off in Drupal (status Paused,
+     * Broken or Retired). list: "streams" (OpenMHz system id) or "amfm"
+     * ("<city>-<country>"). Unknown lists and ids are never hidden.
+     */
+    hidden: function (list, id) {
+      var h = cached && cached.hidden && cached.hidden[list];
+      return Boolean(h && id != null && h[slug(id)]);
+    },
     refresh: refresh,
   };
 
@@ -181,6 +201,7 @@
         s.ui = pickUi(res[3]);
         s.flags = rt.flags;
         s.basemaps = rt.basemaps;
+        s.hidden = rt.hidden;
         writeStore(s);
         return s;
       });
