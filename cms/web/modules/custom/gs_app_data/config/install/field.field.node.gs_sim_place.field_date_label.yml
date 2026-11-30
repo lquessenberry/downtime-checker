@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_date_label
+  - node.type.gs_sim_place
+id: node.gs_sim_place.field_date_label
+field_name: field_date_label
+entity_type: node
+bundle: gs_sim_place
+label: Years
+description: 'When, as shown on the pin. <span class="gs-more">Example: <code>1945</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

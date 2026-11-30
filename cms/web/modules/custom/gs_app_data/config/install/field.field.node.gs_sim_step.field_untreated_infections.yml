@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_untreated_infections
+  - node.type.gs_sim_step
+id: node.gs_sim_step.field_untreated_infections
+field_name: field_untreated_infections
+entity_type: node
+bundle: gs_sim_step
+label: Infections without care
+description: 'Illustrative people infected by this day without care. <span class="gs-more">Example: <code>137</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

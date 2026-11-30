@@ -36,12 +36,113 @@ bundles:
         field_status: &id002
           help: Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it.
           example: active
-        field_notes: &id003
+        field_notes: &id005
           help: 'Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors.'
       checklist:
       - Percentages are for people inside this ring, not totals
       - Cite a public source for the threshold and percentages
       - Colours run from the most damaged (red) outward to the least (yellow)
+    gs_sim_ring:
+      label: Simulator ring
+      intro: One ring drawn around the starting point of a chemical, biological or disease simulation, like Isolation & care or Contact tracing. Sizes are relative (0 to 1) and the app scales them. Rings grow over time with the simulator's timeline steps.
+      fields:
+        field_simulator: &id003
+          help: The simulator (weapon, chemical, biological agent or disease) this belongs to.
+          example: COVID-19
+        field_ring_radius:
+          help: The ring's size from 0 to 1, relative to the largest ring at the first step.
+          example: 0.22
+        field_ring_share:
+          help: The share of cases expected inside this ring, from 0 to 1. Leave empty when it does not apply.
+          example: 0.22
+        field_color:
+          help: The ring colour, as a hex code.
+          example: '#ef4444'
+        field_zone_text: &id004
+          help: Plain sentences shown to visitors. No HTML.
+          example: Patients are isolated and given supportive care.
+        field_weight: *id001
+        field_status: *id002
+      checklist:
+      - Rings show how a response is organized, not a measured distance
+      - Order inner to outer
+    gs_sim_stage:
+      label: Simulator stage
+      intro: 'One stage of illness or exposure in a simulator, like Incubation or Severe signs: when it happens, which ring it belongs to and what people experience.'
+      fields:
+        field_simulator: *id003
+        field_stage_when:
+          help: When this stage happens, in plain words.
+          example: 2 to 14 days
+        field_stage_ring:
+          help: The machine name of the ring this stage belongs to (the part after the colon).
+          example: care
+        field_zone_text: *id004
+        field_untreated_remaining:
+          help: How long an untreated person has from this stage, in plain words. Leave empty when it does not apply.
+          example: ~10 to 21 days
+        field_weight: *id001
+        field_status: *id002
+      checklist:
+      - Plain words a visitor understands
+      - When is a time span, e.g. 2 to 14 days
+    gs_sim_step:
+      label: Simulator timeline step
+      intro: One step on a simulator's timeline (Day 1, Week 2, Month 1 ...). The rings grow from step to step, and each step gives illustrative infections and deaths with and without care for the slider.
+      fields:
+        field_simulator: *id003
+        field_day:
+          help: Days since the first case or release. The timeline slider orders steps by this.
+          example: 14
+        field_zone_text: *id004
+        field_treated_infections:
+          help: Illustrative people infected by this day with care and control measures.
+          example: 137
+        field_treated_deaths:
+          help: Illustrative deaths by this day with care and control measures.
+          example: 137
+        field_untreated_infections:
+          help: Illustrative people infected by this day without care.
+          example: 137
+        field_untreated_deaths:
+          help: Illustrative deaths by this day without care.
+          example: 137
+        field_cohorts:
+          help: 'Which stage each ring is at on this day, as JSON: ring machine name to stage machine name.'
+          example: '{"care": "progressive"}'
+        field_ring_sizes:
+          help: 'How far each ring has grown by this day, as JSON: ring machine name to a share of its full size (0 to 1).'
+          example: '{"site": 0.2, "exposure": 0.55}'
+        field_weight: *id001
+        field_status: *id002
+      checklist:
+      - Figures are illustrative, not predictions
+      - Days count from the first case (day 0)
+    gs_sim_place:
+      label: Simulator historic place
+      intro: 'A historic place pinned while a simulator is open: a test site, where a weapon was used or designed, where a disease was first found, or a country with a programme. Pins are hidden again when the simulator closes.'
+      fields:
+        field_simulator: *id003
+        field_place_kind:
+          help: What happened here. Programmes and stockpiles are pinned at the country's centre.
+          example: test_site
+        field_geo:
+          help: 'Where the pin goes: latitude and longitude.'
+          example: 34.3946, 132.4548
+        field_place:
+          help: The place name as visitors would say it.
+          example: Hiroshima, Japan
+        field_date_label:
+          help: When, as shown on the pin.
+          example: '1945'
+        field_summary:
+          help: One or two plain sentences.
+          example: First combat use.
+        field_weight: *id001
+        field_status: *id002
+      checklist:
+      - Country-level pins for programmes and stockpiles, never a private site
+      - Cite the source in the summary
     gs_nuke_preset:
       label: Nuke Simulator preset
       intro: A hypothetical yield the Nuke Simulator offers beside the historic weapons, like 1 megaton airburst. Historic weapons live on the Simulators list; presets are round numbers for what-if questions.
@@ -58,7 +159,7 @@ bundles:
           example: 580
         field_weight: *id001
         field_status: *id002
-        field_notes: *id003
+        field_notes: *id005
       checklist:
       - Name says it is hypothetical
       - Yield in kilotons (1 Mt = 1000)
@@ -86,3 +187,9 @@ bundles:
         field_reference_url:
           help: 'Where the number comes from: a public report, archive or reference page. Shown as the citation in the app.'
           example: https://ota.fas.org/reports/7906.pdf
+        field_treated_cfr:
+          help: Share of cases who die with medical care and control measures, as a percent. Shown as the treated outcome.
+          example: 0.9
+        field_untreated_cfr:
+          help: Share of cases who die without care, as a percent. Shown as the untreated outcome.
+          example: 0.9

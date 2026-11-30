@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 import { axe, fieldsWithoutHelp, noHorizontalOverflow, trackErrors, SHOTS } from './helpers.mjs';
 
 test.describe('app data (Nuke Simulator)', () => {
-  for (const bundle of ['gs_blast_zone', 'gs_nuke_preset']) {
+  for (const bundle of ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place']) {
     test(`add ${bundle}: intro, help on every field, fits the screen`, async ({ page }, info) => {
       const errors = trackErrors(page);
       await page.goto(`/node/add/${bundle}`);
@@ -27,6 +27,16 @@ test.describe('app data (Nuke Simulator)', () => {
     await noHorizontalOverflow(page);
     expect(await axe(page)).toEqual([]);
     await page.screenshot({ path: `${SHOTS}/app-data-${info.project.name}-list.png`, fullPage: true });
+    expect(errors).toEqual([]);
+  });
+
+  test('App data list filters to one simulator\'s stages', async ({ page }, info) => {
+    const errors = trackErrors(page);
+    await page.goto('/admin/content/app-data?type=gs_sim_stage&title=Incubation');
+    await expect(page.locator('td').getByText('Anthrax (inhalational)', { exact: true }).first()).toBeVisible();
+    await noHorizontalOverflow(page);
+    expect(await axe(page)).toEqual([]);
+    await page.screenshot({ path: `${SHOTS}/app-data-${info.project.name}-stages.png`, fullPage: true });
     expect(errors).toEqual([]);
   });
 

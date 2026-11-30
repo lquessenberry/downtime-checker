@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_place_kind
+  - node.type.gs_sim_place
+  module:
+  - options
+id: node.gs_sim_place.field_place_kind
+field_name: field_place_kind
+entity_type: node
+bundle: gs_sim_place
+label: Kind
+description: 'What happened here. Programmes and stockpiles are pinned at the country&#039;s centre. <span class="gs-more">Example: <code>test_site</code></span>'
+required: false
+translatable: false
+default_value:
+- value: history
+default_value_callback: ''
+settings: {}
+field_type: list_string

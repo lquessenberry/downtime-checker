@@ -22,6 +22,10 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Simulator](#simulator)
 - [Pin / historical event](#pin--historical-event)
 - [Nuke Simulator zone](#nuke-simulator-zone)
+- [Simulator ring](#simulator-ring)
+- [Simulator stage](#simulator-stage)
+- [Simulator timeline step](#simulator-timeline-step)
+- [Simulator historic place](#simulator-historic-place)
 - [Nuke Simulator preset](#nuke-simulator-preset)
 - [Plan](#plan)
 - [Subscription](#subscription)
@@ -232,6 +236,8 @@ A simulator lets visitors model a nuclear detonation, a chemical or biological r
 | **Default burst height (metres)** `field_burst_altitude_m` | Height above the ground for an airburst. Leave empty and the simulator uses the height that spreads 5 psi furthest for this yield. Ignored for ground bursts. | `580` |
 | **Burst type** `field_burst_type` | The default for this weapon; visitors can switch. Airburst: above the ground, wider blast, little fallout. Ground burst: at the surface, smaller rings, heavy fallout. The simulator sets each ring's radius from the yield, this burst type and the burst height. | `air` |
 | **Source** `field_reference_url` | Where the number comes from: a public report, archive or reference page. Shown as the citation in the app. | `https://ota.fas.org/reports/7906.pdf` |
+| **Deaths with care (%)** `field_treated_cfr` | Share of cases who die with medical care and control measures, as a percent. Shown as the treated outcome. | `0.9` |
+| **Deaths without care (%)** `field_untreated_cfr` | Share of cases who die without care, as a percent. Shown as the untreated outcome. | `0.9` |
 | **Country** `field_weapon_country` | The country that built or tested it, as visitors would say it. | `United States` |
 | **Weapon status** `field_weapon_status` | Whether it is in service, retired, a test device or an estimate. Sorts the weapon list and labels each entry. | `retired` |
 | **Year** `field_weapon_year` | The year the weapon was first used, tested or fielded. Shown next to the name in the weapon list. | `1945` |
@@ -334,6 +340,123 @@ One damage ring the Nuke Simulator draws around ground zero: its colour, the eff
 | **Threshold unit** `field_threshold_unit` | The unit of the threshold. | `psi` |
 | **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
 | **Popup text** `field_zone_text` | One or two plain sentences shown when a visitor taps the ring. | `Most buildings collapse. About half the people here are killed.` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Simulator ring
+
+_Content, `gs_sim_ring`_
+
+One ring drawn around the starting point of a chemical, biological or disease simulation, like Isolation & care or Contact tracing. Sizes are relative (0 to 1) and the app scales them. Rings grow over time with the simulator's timeline steps.
+
+**Checklist**
+
+- [ ] Rings show how a response is organized, not a measured distance
+- [ ] Order inner to outer
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Colour (#hex)** `field_color` | The ring colour, as a hex code. | `#ef4444` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Relative size** `field_ring_radius` | The ring's size from 0 to 1, relative to the largest ring at the first step. | `0.22` |
+| **Share of cases** `field_ring_share` | The share of cases expected inside this ring, from 0 to 1. Leave empty when it does not apply. | `0.22` |
+| **Simulator** `field_simulator` | The simulator (weapon, chemical, biological agent or disease) this belongs to. | `COVID-19` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Text** `field_zone_text` | Plain sentences shown to visitors. No HTML. | `Patients are isolated and given supportive care.` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Simulator stage
+
+_Content, `gs_sim_stage`_
+
+One stage of illness or exposure in a simulator, like Incubation or Severe signs: when it happens, which ring it belongs to and what people experience.
+
+**Checklist**
+
+- [ ] Plain words a visitor understands
+- [ ] When is a time span, e.g. 2 to 14 days
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Simulator** `field_simulator` | The simulator (weapon, chemical, biological agent or disease) this belongs to. | `COVID-19` |
+| **Ring** `field_stage_ring` | The machine name of the ring this stage belongs to (the part after the colon). | `care` |
+| **When** `field_stage_when` | When this stage happens, in plain words. | `2 to 14 days` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Time left untreated** `field_untreated_remaining` | How long an untreated person has from this stage, in plain words. Leave empty when it does not apply. | `~10 to 21 days` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Text** `field_zone_text` | Plain sentences shown to visitors. No HTML. | `Patients are isolated and given supportive care.` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Simulator timeline step
+
+_Content, `gs_sim_step`_
+
+One step on a simulator's timeline (Day 1, Week 2, Month 1 ...). The rings grow from step to step, and each step gives illustrative infections and deaths with and without care for the slider.
+
+**Checklist**
+
+- [ ] Figures are illustrative, not predictions
+- [ ] Days count from the first case (day 0)
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Ring stages (JSON)** `field_cohorts` | Which stage each ring is at on this day, as JSON: ring machine name to stage machine name. | `{"care": "progressive"}` |
+| **Day** `field_day` | Days since the first case or release. The timeline slider orders steps by this. | `14` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Ring sizes (JSON)** `field_ring_sizes` | How far each ring has grown by this day, as JSON: ring machine name to a share of its full size (0 to 1). | `{"site": 0.2, "exposure": 0.55}` |
+| **Simulator** `field_simulator` | The simulator (weapon, chemical, biological agent or disease) this belongs to. | `COVID-19` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Deaths with care** `field_treated_deaths` | Illustrative deaths by this day with care and control measures. | `137` |
+| **Infections with care** `field_treated_infections` | Illustrative people infected by this day with care and control measures. | `137` |
+| **Deaths without care** `field_untreated_deaths` | Illustrative deaths by this day without care. | `137` |
+| **Infections without care** `field_untreated_infections` | Illustrative people infected by this day without care. | `137` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Text** `field_zone_text` | Plain sentences shown to visitors. No HTML. | `Patients are isolated and given supportive care.` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Simulator historic place
+
+_Content, `gs_sim_place`_
+
+A historic place pinned while a simulator is open: a test site, where a weapon was used or designed, where a disease was first found, or a country with a programme. Pins are hidden again when the simulator closes.
+
+**Checklist**
+
+- [ ] Country-level pins for programmes and stockpiles, never a private site
+- [ ] Cite the source in the summary
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Years** `field_date_label` | When, as shown on the pin. | `1945` |
+| **Location** `field_geo` | Where the pin goes: latitude and longitude. | `34.3946, 132.4548` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Place** `field_place` | The place name as visitors would say it. | `Hiroshima, Japan` |
+| **Kind** `field_place_kind` | What happened here. Programmes and stockpiles are pinned at the country's centre. | `test_site` |
+| **Simulator** `field_simulator` | The simulator (weapon, chemical, biological agent or disease) this belongs to. | `COVID-19` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Summary** `field_summary` | One or two plain sentences. | `First combat use.` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |

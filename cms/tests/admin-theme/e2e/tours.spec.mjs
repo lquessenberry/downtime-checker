@@ -166,6 +166,7 @@ const TOURS = [
     titles: [
       "Data the globe's panels read",
       'Filter by type',
+      'Agents and diseases grow over days',
       'Percentages by distance, never totals',
     ],
   },

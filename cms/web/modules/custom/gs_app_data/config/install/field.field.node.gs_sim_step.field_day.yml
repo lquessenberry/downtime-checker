@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_day
+  - node.type.gs_sim_step
+id: node.gs_sim_step.field_day
+field_name: field_day
+entity_type: node
+bundle: gs_sim_step
+label: Day
+description: 'Days since the first case or release. The timeline slider orders steps by this. <span class="gs-more">Example: <code>14</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
