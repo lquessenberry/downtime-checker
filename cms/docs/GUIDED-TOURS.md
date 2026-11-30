@@ -33,6 +33,7 @@ button lives in the top bar rather than in a toolbar tab.
 | Licences | `/attributions`, `/legal/licences`, and the License vocabulary |
 | People and roles | `/admin/people`, roles, and permissions |
 | Reports | `/admin/reports` and the log / Global Status dashboards |
+| App preview | `/admin/gs/preview` (shipped by `gs_preview`, not `gs_tours`; see [walkthrough/app-preview.md](walkthrough/app-preview.md)) |
 
 Staff roles that can view the administration theme also get the **Access tour**
 permission (Support agent, CRM manager, Marketer, Billing manager). User 1
