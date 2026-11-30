@@ -79,8 +79,11 @@
     {% if page.highlighted %}
       <div class="gs-messages-region">{{ page.highlighted }}</div>
     {% endif %}
-    {% if page.help %}
-      <div class="gs-help">{{ page.help }}</div>
+    {# Render first: the help region is often non-empty but prints nothing,
+       which left an empty teal bar on every admin page. #}
+    {% set gs_help = page.help|render %}
+    {% if gs_help|striptags('<img><button><a><svg>')|trim is not empty %}
+      <div class="gs-help">{{ gs_help }}</div>
     {% endif %}
     <div class="gs-content">
       {{ page.content }}
