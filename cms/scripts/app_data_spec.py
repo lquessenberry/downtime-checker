@@ -54,7 +54,7 @@ APP_DATA = {
              H("Live layers update on a schedule and count as online or offline. Static layers show saved data.", "live")),
             ("field_update_cadence", "integer", "Updates every (seconds)", {"min": 0},
              H("How often the feed behind this layer is refreshed, in seconds, as shown to visitors (\"updated every 3 min\"). 0 or empty for static layers.", 180,
-               "This is the published schedule. Server polling is set on the job (Wiring) and can never be faster than every 5 minutes.")),
+               "This is the published schedule. Server polling is set on the job (Wiring): never faster than every 5 minutes, or 3 for aircraft.")),
             ("field_count_when_off", "boolean", "Show count when off", {},
              H("Tick to keep this layer's count visible in the panel even when the layer is switched off.")),
             ("field_count_source", "list_string", "Count comes from", {"list": "count_source"},
@@ -215,7 +215,7 @@ APP_DATA = {
 }
 
 # Layer panel defaults and the bulk-edit action (config/install, kept by the builder).
-APP_DATA["extra_config"]["gs_app_data.layer_panel"] = {'show_counts': True, 'count_when_off_default': True, 'default_count_label': 'items', 'tally_online_label': 'online', 'tally_offline_label': 'offline', 'schedule': [{'key': 'aircraft', 'label': 'Aircraft positions', 'seconds': 180, 'layers': ['aircraft'], 'note': 'Two sources in one job. At most 500 requests a day to the aircraft API.'}, {'key': 'aircraft-military', 'label': 'Military aircraft', 'seconds': 900, 'layers': ['aircraft'], 'note': 'Rides on the aircraft job, on its own 15-minute timer.'}, {'key': 'down-detector', 'label': 'Down detector', 'seconds': 600, 'layers': ['inetusa', 'inetglobal'], 'note': ''}, {'key': 'downage-test', 'label': 'Downage test (grid status scan)', 'seconds': 900, 'layers': [], 'note': 'Results are shared with everyone online, so only one scan runs at a time.'}]}
+APP_DATA["extra_config"]["gs_app_data.layer_panel"] = {'show_counts': True, 'count_when_off_default': True, 'default_count_label': 'items', 'tally_online_label': 'online', 'tally_offline_label': 'offline', 'schedule': [{'key': 'aircraft', 'label': 'Aircraft positions', 'seconds': 180, 'layers': ['aircraft'], 'note': 'Two sources in one job. At most 500 requests a day to the aircraft API.'}, {'key': 'aircraft-military', 'label': 'Military aircraft', 'seconds': 900, 'layers': ['aircraft'], 'note': 'Rides on the aircraft job, on its own 15-minute timer.'}, {'key': 'down-detector', 'label': 'Down detector', 'seconds': 600, 'layers': ['inetusa', 'inetglobal'], 'note': ''}, {'key': 'downage-test', 'label': 'Downage test (grid status scan)', 'seconds': 900, 'layers': [], 'note': 'Results are shared with everyone online, so only one scan runs at a time.'}], 'pin_radius': {'radii_mi': [10, 25, 50, 100, 250], 'default_mi': 50, 'max_results': 10}}
 APP_DATA["extra_config"]["system.action.gs_app_data_bulk_edit_layers"] = {'langcode': 'en', 'status': True, 'dependencies': {'module': ['gs_app_data', 'node']}, 'id': 'gs_app_data_bulk_edit_layers', 'label': 'Layers: move to a group or change live/static, counts, order', 'type': 'node', 'plugin': 'gs_app_data_bulk_edit_layers', 'configuration': {}}
 
 APP_DATA["extra_config"]["gs_app_data.ticker"] = {

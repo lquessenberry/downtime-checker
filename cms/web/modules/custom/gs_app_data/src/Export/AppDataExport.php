@@ -212,6 +212,11 @@ final class AppDataExport {
         'default_count_label' => (string) ($c->get('default_count_label') ?? 'items'),
         'online_label' => (string) ($c->get('tally_online_label') ?? 'online'),
         'offline_label' => (string) ($c->get('tally_offline_label') ?? 'offline'),
+        'pin_radius' => (static function (array $p): array {
+          $radii = array_values(array_unique(array_map('intval', (array) $p['radii_mi'])));
+          sort($radii);
+          return ['radii_mi' => $radii, 'default_mi' => in_array((int) $p['default_mi'], $radii, TRUE) ? (int) $p['default_mi'] : ($radii[0] ?? 50), 'max_results' => (int) $p['max_results'], 'units' => 'mi'];
+        })((array) ($c->get('pin_radius') ?? []) + \Drupal\gs_app_data\Form\LayerPanelSettingsForm::PIN_RADIUS_DEFAULTS),
       ],
       'schedule' => $schedule,
       'groups' => (object) $groups,

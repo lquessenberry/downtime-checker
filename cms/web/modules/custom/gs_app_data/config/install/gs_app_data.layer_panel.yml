@@ -28,3 +28,12 @@ schedule:
   seconds: 900
   layers: []
   note: Results are shared with everyone online, so only one scan runs at a time.
+pin_radius:
+  radii_mi:
+  - 10
+  - 25
+  - 50
+  - 100
+  - 250
+  default_mi: 50
+  max_results: 10

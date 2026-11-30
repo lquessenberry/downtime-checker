@@ -196,7 +196,7 @@ bundles:
           example: live
         field_update_cadence:
           help: How often the feed behind this layer is refreshed, in seconds, as shown to visitors ("updated every 3 min"). 0 or empty for static layers.
-          more: This is the published schedule. Server polling is set on the job (Wiring) and can never be faster than every 5 minutes.
+          more: 'This is the published schedule. Server polling is set on the job (Wiring): never faster than every 5 minutes, or 3 for aircraft.'
           example: 180
         field_count_when_off:
           help: Tick to keep this layer's count visible in the panel even when the layer is switched off.

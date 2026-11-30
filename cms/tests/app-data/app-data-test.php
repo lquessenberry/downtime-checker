@@ -261,6 +261,19 @@ $ok('snapshot lines are parsed, sorted, and bad years or paths refused', array_c
 $r = $k->handle(Request::create('/admin/config/content/historical-borders', 'GET'));
 $ok('/admin/config/content/historical-borders is closed to visitors', in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
 
+// 11. Pins near me (B5): distances, first distance, list length.
+$ls = static fn (): array => json_decode(json_encode($exporter->build()['files']['layer-status']), TRUE);
+$pr = $ls()['settings']['pin_radius'] ?? [];
+$ok('pin radius defaults: 10/25/50/100/250 miles, 50 first, 10 listed', ($pr['radii_mi'] ?? []) === [10, 25, 50, 100, 250] && $pr['default_mi'] === 50 && $pr['max_results'] === 10 && $pr['units'] === 'mi', json_encode($pr));
+$lp = \Drupal::configFactory()->getEditable('gs_app_data.layer_panel');
+$keep = $lp->get('pin_radius');
+$lp->set('pin_radius', ['radii_mi' => [100, 5, 25], 'default_mi' => 7, 'max_results' => 5])->save();
+$pr = $ls()['settings']['pin_radius'];
+$ok('radii are exported ascending; an unknown first distance falls back to the smallest', $pr['radii_mi'] === [5, 25, 100] && $pr['default_mi'] === 5 && $pr['max_results'] === 5, json_encode($pr));
+$lp->set('pin_radius', $keep)->save();
+$P = '\Drupal\gs_app_data\Form\LayerPanelSettingsForm';
+$ok('distance lists are parsed and bad ones refused', $P::parseRadii('250, 10,50,10') === [10, 50, 250] && $P::parseRadii('10, ten') === NULL && $P::parseRadii('') === NULL && $P::parseRadii('0') === NULL);
+
 echo "1..$count\n";
 echo "$count tests, $fails failed\n";
 // exit() inside drush php:script always reports "terminated abnormally"

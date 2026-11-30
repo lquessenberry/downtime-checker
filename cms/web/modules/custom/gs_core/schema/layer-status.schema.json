@@ -11,10 +11,14 @@
     "schema_version": { "const": 1 },
     "settings": {
       "type": "object", "additionalProperties": false,
-      "required": ["show_counts", "count_when_off_default", "default_count_label", "online_label", "offline_label"],
+      "required": ["show_counts", "count_when_off_default", "default_count_label", "online_label", "offline_label", "pin_radius"],
       "properties": {
         "show_counts": { "type": "boolean" }, "count_when_off_default": { "type": "boolean" },
-        "default_count_label": { "type": "string" }, "online_label": { "type": "string" }, "offline_label": { "type": "string" }
+        "default_count_label": { "type": "string" }, "online_label": { "type": "string" }, "offline_label": { "type": "string" },
+        "pin_radius": { "type": "object", "additionalProperties": false, "required": ["radii_mi", "default_mi", "max_results", "units"],
+          "description": "Pins near me: distances offered (miles, ascending), the one selected first, and how many pins to list (nearest first).",
+          "properties": { "radii_mi": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "integer", "minimum": 1 } },
+            "default_mi": { "type": "integer", "minimum": 1 }, "max_results": { "type": "integer", "minimum": 1, "maximum": 100 }, "units": { "const": "mi" } } }
       }
     },
     "schedule": {

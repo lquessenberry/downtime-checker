@@ -30,6 +30,16 @@ final class LayerPanelSettingsForm extends ConfigFormBase {
     $form['intro'] = ['#markup' => '<p class="gs-form-intro">' . $this->t('How the layer panel shows counts and how often live feeds say they update. Each layer has its own Live or static, count and schedule fields; change many at once from the <a href=":layers">Layers</a> list (tick layers, then "Layers: move to a group…"). Changes ship in layer-status.json with the next export.', [
       ':layers' => Url::fromUserInput('/admin/content/layers')->toString(),
     ]) . '</p>'];
+    $pr = (array) ($c->get('pin_radius') ?? []) + self::PIN_RADIUS_DEFAULTS;
+    $form['pin_radius'] = ['#type' => 'details', '#title' => $this->t('Pins near me'), '#open' => TRUE,
+      '#description' => $this->t('The "near me" panel lists pins within a distance of the visitor and opens a card for each; the card fields are set per layer group (Pin card fields).')];
+    $form['pin_radius']['pin_radii'] = ['#type' => 'textfield', '#title' => $this->t('Distances offered (miles)'), '#maxlength' => 64,
+      '#default_value' => implode(', ', (array) $pr['radii_mi']),
+      '#description' => $this->t('Whole miles, comma separated, smallest first. For example 10, 25, 50, 100, 250.')];
+    $form['pin_radius']['pin_default'] = ['#type' => 'number', '#title' => $this->t('Distance selected first (miles)'), '#min' => 1, '#max' => 5000,
+      '#default_value' => (int) $pr['default_mi'], '#description' => $this->t('Must be one of the distances offered.')];
+    $form['pin_radius']['pin_max'] = ['#type' => 'number', '#title' => $this->t('Most pins listed'), '#min' => 1, '#max' => 100,
+      '#default_value' => (int) $pr['max_results'], '#description' => $this->t('Nearest first. Keep it short on phones; 10 is a good start.')];
     $form['counts'] = ['#type' => 'details', '#title' => $this->t('Counts'), '#open' => TRUE];
     $form['counts']['show_counts'] = ['#type' => 'checkbox', '#title' => $this->t('Show a count next to each layer'), '#default_value' => (bool) ($c->get('show_counts') ?? TRUE),
       '#description' => $this->t('Turns every count in the panel on or off.')];
@@ -80,7 +90,34 @@ final class LayerPanelSettingsForm extends ConfigFormBase {
       ->condition('m.bundle', 'gs_layer')->execute()->fetchCol());
   }
 
+  /** Pin-radius defaults (Lee: 10/25/50/100/250 miles, 50 first). */
+  public const PIN_RADIUS_DEFAULTS = ['radii_mi' => [10, 25, 50, 100, 250], 'default_mi' => 50, 'max_results' => 10];
+
+  /**
+   * Parses "10, 25, 50" into sorted unique whole miles; NULL when invalid.
+   *
+   * @return list<int>|null
+   */
+  public static function parseRadii(string $text): ?array {
+    $out = [];
+    foreach (array_filter(array_map('trim', explode(',', $text)), 'strlen') as $p) {
+      if (!preg_match('/^\d{1,4}$/', $p) || (int) $p < 1) {
+        return NULL;
+      }
+      $out[(int) $p] = (int) $p;
+    }
+    ksort($out);
+    return $out && count($out) <= 8 ? array_values($out) : NULL;
+  }
+
   public function validateForm(array &$form, FormStateInterface $form_state): void {
+    $radii = self::parseRadii((string) $form_state->getValue('pin_radii'));
+    if ($radii === NULL) {
+      $form_state->setErrorByName('pin_radii', $this->t('List one to eight whole numbers of miles, separated by commas.'));
+    }
+    elseif (!in_array((int) $form_state->getValue('pin_default'), $radii, TRUE)) {
+      $form_state->setErrorByName('pin_default', $this->t('Pick one of the distances offered: @r.', ['@r' => implode(', ', $radii)]));
+    }
     $known = array_flip(self::layerKeys());
     $seen = [];
     foreach ((array) $form_state->getValue('rows') as $i => $r) {
@@ -129,6 +166,11 @@ final class LayerPanelSettingsForm extends ConfigFormBase {
       ->set('tally_online_label', $clean($form_state->getValue('tally_online_label')) ?: 'online')
       ->set('tally_offline_label', $clean($form_state->getValue('tally_offline_label')) ?: 'offline')
       ->set('schedule', $schedule)
+      ->set('pin_radius', [
+        'radii_mi' => self::parseRadii((string) $form_state->getValue('pin_radii')) ?? self::PIN_RADIUS_DEFAULTS['radii_mi'],
+        'default_mi' => (int) $form_state->getValue('pin_default'),
+        'max_results' => max(1, min(100, (int) $form_state->getValue('pin_max'))),
+      ])
       ->save();
     \Drupal::service('gs_core.export_scheduler')->markDirty();
     parent::submitForm($form, $form_state);
