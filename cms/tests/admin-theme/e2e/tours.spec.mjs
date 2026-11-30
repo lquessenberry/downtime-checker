@@ -161,6 +161,24 @@ const TOURS = [
     ],
   },
   {
+    name: 'App data',
+    path: '/admin/content/app-data',
+    titles: [
+      "Data the globe's panels read",
+      'Filter by type',
+      'Percentages by distance, never totals',
+    ],
+  },
+  {
+    name: 'Nuke Simulator settings',
+    path: '/admin/config/content/nuke-simulator',
+    titles: [
+      'The simulator panel, without a code change',
+      'Panel labels',
+      'Save to publish',
+    ],
+  },
+  {
     name: 'Reports',
     path: '/admin/reports',
     titles: [

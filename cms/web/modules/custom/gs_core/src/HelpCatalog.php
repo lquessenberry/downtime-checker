@@ -59,7 +59,19 @@ final class HelpCatalog {
   public static function merge(array $base, array $more): array {
     foreach (['bundles', 'terms', 'readonly'] as $key) {
       foreach ($more[$key] ?? [] as $k => $v) {
-        if ($key === 'bundles' || $key === 'terms') {
+        if ($key === 'bundles') {
+          // Per entity type: bundle => definition. A module may add fields to
+          // another module's bundle (gs_app_data on gs_simulator), so fields merge too.
+          foreach ($v as $bundle => $def) {
+            $prev = $base[$key][$k][$bundle] ?? [];
+            $fields = ($prev['fields'] ?? []) + ($def['fields'] ?? []);
+            $base[$key][$k][$bundle] = $prev + $def;
+            if ($fields) {
+              $base[$key][$k][$bundle]['fields'] = $fields;
+            }
+          }
+        }
+        elseif ($key === 'terms') {
           $base[$key][$k] = ($base[$key][$k] ?? []) + $v;
         }
         else {

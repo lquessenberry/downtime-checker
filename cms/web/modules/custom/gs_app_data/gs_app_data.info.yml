@@ -1,0 +1,9 @@
+name: 'Global Status app data'
+type: module
+description: 'Front-end data the globe needs that has no other home: the Nuke Simulator weapon catalog, damage rings and presets, and its labels. Built by cms/scripts/build_app_data.py; exported as nuke.json in /api/v1.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - gs_core:gs_core
+  - drupal:options
+  - drupal:link

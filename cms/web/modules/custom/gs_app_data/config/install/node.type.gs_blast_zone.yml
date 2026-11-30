@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Nuke Simulator zone
+type: gs_blast_zone
+description: 'One damage ring the Nuke Simulator draws around ground zero: its colour, the effect threshold that sets its edge, and the share of people killed or injured inside it.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

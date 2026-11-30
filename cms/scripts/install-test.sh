@@ -45,6 +45,9 @@ echo "gs_billing enabled"
 $DRUSH en gs_marketing -y >/dev/null 2>&1
 $DRUSH php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }' >/dev/null 2>&1
 echo "gs_marketing enabled"
+# App data: Nuke Simulator weapon fields, damage rings, presets and labels (seeded on install).
+$DRUSH en gs_app_data -y >/dev/null 2>&1
+echo "gs_app_data enabled"
 # Anonymous read access for the public, read-only API.
 $DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
 $DRUSH php:eval '

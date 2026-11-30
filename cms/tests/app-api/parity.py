@@ -103,7 +103,10 @@ check("sidebar", "toggle labels (%d)" % len(builtins), not name_bad,
 import html as _html
 def exact(s):
     return re.sub(r"\s+", " ", _html.unescape(s or "")).strip()
+# Renames editors made on purpose (the app adopts the Drupal name): key -> CMS name.
+INTENTIONAL_RENAMES = {"effects": "Nuke Simulator"}  # Will, Signal Nov 2026: named exactly "Nuke Simulator"
 strict_bad = [k for k, v in builtins.items() if k in by_key and exact(by_key[k]["name"]) != exact(v["name"])
+              and INTENTIONAL_RENAMES.get(k) != by_key[k]["name"]
               or (k in by_key and by_key[k]["name"] != exact(by_key[k]["name"]))]
 check("sidebar", "toggle labels exact, plain text (%d)" % len(builtins), not strict_bad,
       "; ".join("%s: app %r cms %r" % (k, builtins[k]["name"], by_key[k]["name"]) for k in strict_bad[:6]))

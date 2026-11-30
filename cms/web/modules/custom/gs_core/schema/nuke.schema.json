@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/nuke.schema.json",
+  "title": "Nuke Simulator catalog",
+  "description": "Weapons, hypothetical presets, damage rings (share killed/injured inside each ring) and panel settings. Radii are computed in the app. Shipped by gs_app_data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "note", "settings", "weapons", "presets", "zones"],
+  "definitions": {
+    "burst": { "enum": ["air", "surface"] },
+    "num": { "type": ["number", "null"] },
+    "str": { "type": ["string", "null"] }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "note": { "type": "string" },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layer_label", "theme", "default_weapon", "default_burst", "show_mushroom_pin", "pin_icon_key", "show_radius_rings", "max_concurrent", "start_at_user_location", "pin_historic_places", "casualty_display", "labels", "disclaimer"],
+      "properties": {
+        "layer_label": { "type": "string", "minLength": 1 },
+        "theme": { "enum": ["wopr", "plain"] },
+        "default_weapon": { "type": "string" },
+        "default_burst": { "$ref": "#/definitions/burst" },
+        "show_mushroom_pin": { "type": "boolean" },
+        "pin_icon_key": { "type": "string" },
+        "show_radius_rings": { "type": "boolean" },
+        "max_concurrent": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "start_at_user_location": { "type": "boolean" },
+        "pin_historic_places": { "type": "boolean" },
+        "casualty_display": { "const": "percent_by_distance" },
+        "labels": { "type": "object", "additionalProperties": { "type": "string" } },
+        "disclaimer": { "type": "string" }
+      }
+    },
+    "weapons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "name", "yield_kt", "yield_label", "burst", "burst_height_m", "year", "country", "status", "class", "source_url", "weight", "places"],
+        "properties": {
+          "key": { "type": "string" }, "name": { "type": "string" },
+          "yield_kt": { "$ref": "#/definitions/num" }, "yield_label": { "$ref": "#/definitions/str" },
+          "burst": { "$ref": "#/definitions/burst" }, "burst_height_m": { "$ref": "#/definitions/num" },
+          "year": { "$ref": "#/definitions/num" }, "country": { "$ref": "#/definitions/str" },
+          "status": { "$ref": "#/definitions/str" }, "class": { "$ref": "#/definitions/str" },
+          "source_url": { "$ref": "#/definitions/str" }, "weight": { "$ref": "#/definitions/num" },
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["name", "place", "lat", "lon", "years", "summary"],
+              "properties": {
+                "name": { "type": "string" }, "place": { "type": "string" },
+                "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+                "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+                "years": { "type": "string" }, "summary": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["key", "name", "yield_kt", "yield_label", "burst", "burst_height_m", "weight"],
+        "properties": {
+          "key": { "type": "string" }, "name": { "type": "string" },
+          "yield_kt": { "$ref": "#/definitions/num" }, "yield_label": { "$ref": "#/definitions/str" },
+          "burst": { "$ref": "#/definitions/burst" }, "burst_height_m": { "$ref": "#/definitions/num" },
+          "weight": { "$ref": "#/definitions/num" }
+        }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["key", "name", "effect", "threshold", "unit", "color", "killed_pct", "injured_pct", "text", "source_url", "weight"],
+        "properties": {
+          "key": { "type": "string" }, "name": { "type": "string" },
+          "effect": { "enum": ["fireball", "overpressure", "thermal", "radiation"] },
+          "threshold": { "$ref": "#/definitions/num" },
+          "unit": { "enum": ["none", "psi", "cal_cm2", "rem"] },
+          "color": { "type": ["string", "null"], "pattern": "^#[0-9a-fA-F]{3,8}$" },
+          "killed_pct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+          "injured_pct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+          "text": { "type": "string" }, "source_url": { "$ref": "#/definitions/str" },
+          "weight": { "$ref": "#/definitions/num" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_burst_altitude_m
+  - node.type.gs_simulator
+id: node.gs_simulator.field_burst_altitude_m
+field_name: field_burst_altitude_m
+entity_type: node
+bundle: gs_simulator
+label: Default burst height (metres)
+description: 'Height above the ground for an airburst. Leave empty and the simulator uses the height that spreads 5 psi furthest for this yield. Ignored for ground bursts. <span class="gs-more">Example: <code>580</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

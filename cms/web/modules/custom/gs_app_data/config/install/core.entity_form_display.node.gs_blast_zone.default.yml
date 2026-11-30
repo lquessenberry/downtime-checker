@@ -1,0 +1,107 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_blast_zone.field_color
+  - field.field.node.gs_blast_zone.field_effect
+  - field.field.node.gs_blast_zone.field_fatality_percent
+  - field.field.node.gs_blast_zone.field_injury_percent
+  - field.field.node.gs_blast_zone.field_machine_name
+  - field.field.node.gs_blast_zone.field_notes
+  - field.field.node.gs_blast_zone.field_reference_url
+  - field.field.node.gs_blast_zone.field_status
+  - field.field.node.gs_blast_zone.field_threshold
+  - field.field.node.gs_blast_zone.field_threshold_unit
+  - field.field.node.gs_blast_zone.field_weight
+  - field.field.node.gs_blast_zone.field_zone_text
+  - node.type.gs_blast_zone
+  module:
+  - link
+  - options
+  - text
+id: node.gs_blast_zone.default
+targetEntityType: node
+bundle: gs_blast_zone
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_effect:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_threshold:
+    type: number
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_threshold_unit:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_color:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_fatality_percent:
+    type: number
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_injury_percent:
+    type: number
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_zone_text:
+    type: string_textarea
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_weight:
+    type: number
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_reference_url:
+    type: link_default
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 10
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

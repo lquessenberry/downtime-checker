@@ -416,3 +416,15 @@ function gs_core_update_11010(): void {
     $schema->createTable('gs_licence_acceptance', $spec);
   }
 }
+
+/**
+ * Install gs_app_data (Nuke Simulator weapon catalog, rings, presets, labels).
+ */
+function gs_core_update_11011(): string {
+  $installer = \Drupal::service('module_installer');
+  if (!\Drupal::moduleHandler()->moduleExists('gs_app_data')) {
+    $installer->install(['gs_app_data']);
+    return (string) t('Installed gs_app_data.');
+  }
+  return (string) t('gs_app_data was already installed.');
+}

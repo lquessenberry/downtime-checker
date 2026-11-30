@@ -151,6 +151,17 @@ $module_lists = [
       ],
     ],
   ],
+  'gs_app_data' => [
+    'gs_admin_app_data' => [
+      'bundles' => ['gs_blast_zone', 'gs_nuke_preset'],
+      'path' => 'app-data', 'title' => 'App data', 'weight' => 8,
+      'fields' => [
+        'field_machine_name' => ['Key', 'string'],
+        'type' => ['Type', 'entity_reference_label'],
+        'field_status' => ['In export', 'list_default'],
+      ],
+    ],
+  ],
   'gs_marketing' => [
     'gs_admin_calendar' => [
       'bundle' => 'gs_content_item', 'path' => 'calendar', 'title' => 'Content calendar', 'weight' => 6,

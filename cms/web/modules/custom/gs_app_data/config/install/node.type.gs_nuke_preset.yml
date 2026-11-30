@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Nuke Simulator preset
+type: gs_nuke_preset
+description: A hypothetical yield the Nuke Simulator offers beside the historic weapons, like 1 megaton airburst.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

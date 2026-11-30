@@ -1,0 +1,59 @@
+<?php
+
+/**
+ * @file
+ * Global Status app data: export files, unique keys and export triggers.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\gs_app_data\Export\AppDataExport;
+use Drupal\gs_core\Export\FieldReader;
+
+/**
+ * Implements hook_entity_bundle_field_info_alter().
+ */
+function gs_app_data_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
+  if ($entity_type->id() === 'node' && in_array($bundle, AppDataExport::KEYED, TRUE) && isset($fields['field_machine_name'])) {
+    $fields['field_machine_name']->addConstraint('UniqueField', []);
+  }
+}
+
+/**
+ * Implements hook_gs_export_files_alter().
+ */
+function gs_app_data_gs_export_files_alter(array &$files, FieldReader $read): void {
+  (new AppDataExport($read, \Drupal::configFactory()))->alter($files);
+}
+
+/**
+ * Marks the export dirty when a bundle it reads changes.
+ */
+function gs_app_data_export_touch(EntityInterface $entity): void {
+  if ($entity->getEntityTypeId() === 'node' && in_array($entity->bundle(), AppDataExport::BUNDLES, TRUE)) {
+    \Drupal::service('gs_core.export_scheduler')->markDirty();
+  }
+}
+
+/**
+ * Implements hook_entity_insert().
+ */
+function gs_app_data_entity_insert(EntityInterface $entity): void {
+  gs_app_data_export_touch($entity);
+}
+
+/**
+ * Implements hook_entity_update().
+ */
+function gs_app_data_entity_update(EntityInterface $entity): void {
+  gs_app_data_export_touch($entity);
+}
+
+/**
+ * Implements hook_entity_delete().
+ */
+function gs_app_data_entity_delete(EntityInterface $entity): void {
+  gs_app_data_export_touch($entity);
+}

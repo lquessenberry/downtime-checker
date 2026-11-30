@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_fatality_percent
+  - node.type.gs_blast_zone
+id: node.gs_blast_zone.field_fatality_percent
+field_name: field_fatality_percent
+entity_type: node
+bundle: gs_blast_zone
+label: Killed (%)
+description: 'The share of people inside this ring who die, from 0 to 100. The simulator shows deaths as a percentage by distance, never as a total. <span class="gs-more">Example: <code>50</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: 100
+  prefix: ''
+  suffix: ''
+field_type: integer

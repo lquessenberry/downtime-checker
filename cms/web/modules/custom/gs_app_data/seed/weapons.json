@@ -1,0 +1,229 @@
+{
+ "note": "Default burst type and height per historic weapon. Applied only to empty fields, so editor changes are kept. Yield, year, country and status come from each weapon's existing parameters when present.",
+ "items": [
+  {
+   "id": "nuke-davy-crockett",
+   "burst": "surface",
+   "note": "Little Feller I burst about 6 m above the ground.",
+   "url": "https://en.wikipedia.org/wiki/Davy_Crockett_(nuclear_device)"
+  },
+  {
+   "id": "nuke-crude-terrorist",
+   "burst": "surface",
+   "status": "improvised",
+   "note": "A ground-level device, e.g. in a vehicle.",
+   "url": "https://en.wikipedia.org/wiki/Nuclear_terrorism"
+  },
+  {
+   "id": "nuke-b61-mod3",
+   "burst": "air",
+   "status": "in_service",
+   "url": "https://en.wikipedia.org/wiki/B61_nuclear_bomb"
+  },
+  {
+   "id": "nuke-nk-2006",
+   "burst": "surface",
+   "status": "test_only",
+   "year": 2006,
+   "country": "North Korea",
+   "note": "Tested underground; the simulator treats it as a ground burst.",
+   "url": "https://en.wikipedia.org/wiki/2006_North_Korean_nuclear_test"
+  },
+  {
+   "id": "nuke-nk-2009",
+   "burst": "surface",
+   "status": "test_only",
+   "year": 2009,
+   "country": "North Korea",
+   "note": "Tested underground; the simulator treats it as a ground burst.",
+   "url": "https://en.wikipedia.org/wiki/2009_North_Korean_nuclear_test"
+  },
+  {
+   "id": "nuke-nk-2013",
+   "burst": "surface",
+   "status": "test_only",
+   "year": 2013,
+   "country": "North Korea",
+   "note": "Tested underground; the simulator treats it as a ground burst.",
+   "url": "https://en.wikipedia.org/wiki/2013_North_Korean_nuclear_test"
+  },
+  {
+   "id": "nuke-improvised-heu",
+   "burst": "surface",
+   "status": "improvised",
+   "note": "A ground-level device.",
+   "url": "https://en.wikipedia.org/wiki/Nuclear_terrorism"
+  },
+  {
+   "id": "nuke-little-boy",
+   "burst": "air",
+   "alt": 580,
+   "url": "https://en.wikipedia.org/wiki/Little_Boy"
+  },
+  {
+   "id": "nuke-gadget",
+   "burst": "surface",
+   "note": "Fired on a 30 m tower at Trinity.",
+   "url": "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)"
+  },
+  {
+   "id": "nuke-fat-man",
+   "burst": "air",
+   "alt": 503,
+   "url": "https://en.wikipedia.org/wiki/Fat_Man"
+  },
+  {
+   "id": "nuke-pakistan",
+   "burst": "surface",
+   "status": "test_only",
+   "year": 1998,
+   "country": "Pakistan",
+   "note": "Tested underground; the simulator treats it as a ground burst.",
+   "url": "https://en.wikipedia.org/wiki/Chagai-I"
+  },
+  {
+   "id": "nuke-india",
+   "burst": "surface",
+   "status": "test_only",
+   "year": 1998,
+   "country": "India",
+   "note": "Tested underground; the simulator treats it as a ground burst.",
+   "url": "https://en.wikipedia.org/wiki/Pokhran-II"
+  },
+  {
+   "id": "nuke-w76",
+   "burst": "air",
+   "url": "https://en.wikipedia.org/wiki/W76"
+  },
+  {
+   "id": "nuke-nk-2017",
+   "burst": "surface",
+   "status": "test_only",
+   "year": 2017,
+   "country": "North Korea",
+   "note": "Tested underground; the simulator treats it as a ground burst.",
+   "url": "https://en.wikipedia.org/wiki/2017_North_Korean_nuclear_test"
+  },
+  {
+   "id": "nuke-w80",
+   "burst": "air",
+   "url": "https://en.wikipedia.org/wiki/W80_(nuclear_warhead)"
+  },
+  {
+   "id": "nuke-w87",
+   "burst": "air",
+   "url": "https://en.wikipedia.org/wiki/W87"
+  },
+  {
+   "id": "nuke-tn8081",
+   "burst": "air",
+   "year": 1984,
+   "country": "France",
+   "url": "https://en.wikipedia.org/wiki/TN_80"
+  },
+  {
+   "id": "nuke-b61-mod7",
+   "burst": "air",
+   "status": "in_service",
+   "url": "https://en.wikipedia.org/wiki/B61_nuclear_bomb"
+  },
+  {
+   "id": "nuke-w78",
+   "burst": "air",
+   "status": "in_service",
+   "year": 1979,
+   "country": "United States",
+   "url": "https://en.wikipedia.org/wiki/W78"
+  },
+  {
+   "id": "nuke-w88",
+   "burst": "air",
+   "status": "in_service",
+   "year": 1989,
+   "country": "United States",
+   "url": "https://en.wikipedia.org/wiki/W88"
+  },
+  {
+   "id": "nuke-ivy-king",
+   "burst": "air",
+   "alt": 450,
+   "url": "https://en.wikipedia.org/wiki/Ivy_King"
+  },
+  {
+   "id": "nuke-topol",
+   "burst": "air",
+   "year": 1985,
+   "country": "Soviet Union",
+   "url": "https://en.wikipedia.org/wiki/RT-2PM_Topol"
+  },
+  {
+   "id": "nuke-w59",
+   "burst": "air",
+   "url": "https://en.wikipedia.org/wiki/W59"
+  },
+  {
+   "id": "nuke-b83",
+   "burst": "air",
+   "status": "in_service",
+   "year": 1983,
+   "country": "United States",
+   "url": "https://en.wikipedia.org/wiki/B83_nuclear_bomb"
+  },
+  {
+   "id": "nuke-r12",
+   "burst": "air",
+   "status": "retired",
+   "year": 1959,
+   "country": "Soviet Union",
+   "url": "https://en.wikipedia.org/wiki/R-12_Dvina"
+  },
+  {
+   "id": "nuke-df4",
+   "burst": "air",
+   "year": 1980,
+   "country": "China",
+   "url": "https://en.wikipedia.org/wiki/DF-4"
+  },
+  {
+   "id": "nuke-w39",
+   "burst": "air",
+   "url": "https://en.wikipedia.org/wiki/W39"
+  },
+  {
+   "id": "nuke-df5",
+   "burst": "air",
+   "status": "in_service",
+   "year": 1981,
+   "country": "China",
+   "url": "https://en.wikipedia.org/wiki/DF-5"
+  },
+  {
+   "id": "nuke-w53",
+   "burst": "air",
+   "url": "https://en.wikipedia.org/wiki/W53"
+  },
+  {
+   "id": "nuke-ivy-mike",
+   "burst": "surface",
+   "url": "https://en.wikipedia.org/wiki/Ivy_Mike"
+  },
+  {
+   "id": "nuke-castle-bravo",
+   "burst": "surface",
+   "url": "https://en.wikipedia.org/wiki/Castle_Bravo"
+  },
+  {
+   "id": "nuke-tsar-tested",
+   "burst": "air",
+   "alt": 4000,
+   "url": "https://en.wikipedia.org/wiki/Tsar_Bomba"
+  },
+  {
+   "id": "nuke-tsar-designed",
+   "burst": "air",
+   "alt": 4000,
+   "note": "Designed for 100 Mt; tested at about half that.",
+   "url": "https://en.wikipedia.org/wiki/Tsar_Bomba"
+  }
+ ]
+}
