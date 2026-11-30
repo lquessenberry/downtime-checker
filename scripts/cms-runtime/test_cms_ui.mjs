@@ -217,4 +217,19 @@ await t("older export without hidden.layers: nothing removed", async () => {
   assert.equal(win.GsCms.layerOff("ships"), false);
 });
 
+await t("order: weights cached from layers and groups; nothing to sort leaves the page alone", async () => {
+  const s10 = new Map();
+  const data = files();
+  data["layers.a.json"].items[1].weight = 3;
+  data["groups.a.json"].items[0].weight = 2;
+  data["groups.a.json"].items.push({ key: "bad", label: "B", weight: "1" });
+  await makeWindow({ store: s10, data }).win.GsCms.refresh();
+  const s = JSON.parse(s10.get("gs-cms-v1"));
+  assert.equal(s.legacy["transportation:aircraft"].weight, 3);
+  assert.equal(s.legacy["emergency:hospitals"].weight, null);
+  assert.deepEqual(s.groupWeights, { transportation: 2 });
+  const { win } = makeWindow({ store: s10 });
+  assert.equal(win.GsCms.applyOrder({ querySelectorAll: () => [] }), 0);
+});
+
 console.log(`\n${pass} passed, 0 failed`);

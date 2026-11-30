@@ -124,6 +124,69 @@
     return out;
   }
 
+  // Group order from Drupal (groups.json weight): key -> number.
+  function pickGroupWeights(g) {
+    var out = {};
+    (g && Array.isArray(g.items) ? g.items : []).forEach(function (x) {
+      if (x && typeof x.key === "string" && typeof x.weight === "number" && isFinite(x.weight)) out[x.key] = x.weight;
+    });
+    return out;
+  }
+
+  // Order from Drupal on the hand-written sidebar: groups by group weight, and
+  // toggles inside a group by layer weight. A toggle moves with the notes that
+  // follow it. A set is only reordered when every member has a weight and the
+  // order really differs, so the seeded order (which matches index.html) is a
+  // no-op. Stable: equal weights keep their page order.
+  function sortedOrder(items) {
+    var idx = items.map(function (it, i) { return i; });
+    idx.sort(function (a, b) { return items[a].w - items[b].w || a - b; });
+    for (var i = 0; i < idx.length; i += 1) if (idx[i] !== i) return idx;
+    return null;
+  }
+  function applyOrder(d) {
+    if (!cached || !d || typeof d.querySelectorAll !== "function") return 0;
+    var n = 0, gw = cached.groupWeights || {};
+    var groups = Array.prototype.slice.call(d.querySelectorAll("details[data-layer-group]"));
+    groups.forEach(function (g) {
+      var gk = g.getAttribute("data-layer-group"), units = [], cur = null, ok = true, tail = null;
+      for (var c = g.firstElementChild; c; c = c.nextElementSibling) {
+        if (c.tagName === "BUTTON" && c.hasAttribute("data-layer-toggle")) {
+          var l = cached.legacy && cached.legacy[gk + ":" + c.getAttribute("data-layer-toggle")];
+          if (tail || !l || typeof l.weight !== "number") { ok = false; break; }
+          cur = { w: l.weight, nodes: [c] };
+          units.push(cur);
+        } else if (cur && !tail && c.tagName === "P") {
+          cur.nodes.push(c); // a toggle's note travels with it
+        } else if (cur && !tail) {
+          tail = c; // anything else after the toggles (sub-panels) stays put at the end
+        }
+      }
+      if (!ok || units.length < 2 || g.querySelectorAll("button[data-layer-toggle]").length !== units.length) return;
+      var order = sortedOrder(units);
+      if (!order) return;
+      order.forEach(function (i) { units[i].nodes.forEach(function (node) { g.insertBefore(node, tail); }); });
+      n += 1;
+    });
+    // Groups: only when they are all siblings in one unbroken run.
+    if (groups.length > 1) {
+      var parent = groups[0].parentNode, run = true;
+      for (var i = 0; i < groups.length; i += 1) {
+        if (groups[i].parentNode !== parent || typeof gw[groups[i].getAttribute("data-layer-group")] !== "number") { run = false; break; }
+        if (i > 0 && groups[i - 1].nextElementSibling !== groups[i]) { run = false; break; }
+      }
+      if (run) {
+        var order = sortedOrder(groups.map(function (g) { return { w: gw[g.getAttribute("data-layer-group")] }; }));
+        if (order) {
+          var after = groups[groups.length - 1].nextSibling;
+          order.forEach(function (i) { parent.insertBefore(groups[i], after); });
+          n += 1;
+        }
+      }
+    }
+    return n;
+  }
+
   // Names from Drupal on the hand-written sidebar (index.html): group headings
   // and layer toggles that exist when this runs. Text nodes only (plain text,
   // never HTML); the swatch or icon before the label is kept. Layers rendered
@@ -274,6 +337,7 @@
     applyNames: applyNames,
     applyHidden: applyHidden,
     layerOff: layerOff,
+    applyOrder: applyOrder,
     refresh: refresh,
   };
 
@@ -285,6 +349,7 @@
   if (cached && !disabled()) {
     try { api.namesApplied = applyNames(doc); } catch (e) { api.namesApplied = 0; }
     try { api.layersHidden = applyHidden(doc); } catch (e) { api.layersHidden = 0; }
+    try { api.orderApplied = applyOrder(doc); } catch (e) { api.orderApplied = 0; }
   }
   // Page title from Drupal (gs_ui_string "site.title"), next visit on.
   if (cached && doc && api.str("site.title", "")) doc.title = api.str("site.title", "");
@@ -307,7 +372,7 @@
         (res[1].items || []).forEach(function (l) {
           layers[l.key] = { key: l.key, name: l.name, group: l.group, color: l.color, swatch: l.swatch,
             credit: l.credit, credit_url: l.credit_url, refresh: l.refresh, locked: l.locked,
-            min_tier: l.min_tier, in_picker: l.in_picker };
+            min_tier: l.min_tier, in_picker: l.in_picker, weight: typeof l.weight === "number" ? l.weight : null };
           if (l.legacy_key) legacy[l.group + ":" + l.legacy_key] = layers[l.key];
         });
         var files = {};
@@ -320,6 +385,7 @@
         s.hidden = rt.hidden;
         s.labels = rt.labels;
         s.groups = pickGroups(res[4]);
+        s.groupWeights = pickGroupWeights(res[4]);
         writeStore(s);
         return s;
       });
