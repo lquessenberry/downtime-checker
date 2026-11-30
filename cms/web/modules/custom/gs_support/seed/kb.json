@@ -1,0 +1,76 @@
+{
+ "items": [
+  {
+   "id": "what-is-global-status",
+   "label": "What is Global Status?",
+   "body": "Global Status is a live globe of what is happening in the world right now: aircraft, power and internet outages, weather, disasters, space weather and more, each from a public data source.\n\n- Open the layer picker and switch layers on or off.\n- Tap a point for its details and source.\n- Every layer credits its source; see **Credits** in the menu.\n",
+   "category": "getting-started",
+   "audience": "public",
+   "weight": 0,
+   "tags_ref": []
+  },
+  {
+   "id": "turn-layers-on",
+   "label": "How do I turn layers on and off?",
+   "body": "Open the **Layers** panel, pick a group (for example *Power and internet*), then tick the layers you want. Your choices stay on this device. Some layers only show when you zoom in, so the globe stays fast.\n",
+   "category": "getting-started",
+   "audience": "public",
+   "weight": 1,
+   "tags_ref": []
+  },
+  {
+   "id": "how-fresh-is-the-data",
+   "label": "How fresh is the data?",
+   "body": "Live layers refresh every 5 to 15 minutes, and some (like wildfire perimeters) every few hours. We never poll a source faster than its owner allows. Each point shows when it was last updated.\n",
+   "category": "layers-and-data",
+   "audience": "public",
+   "weight": 0,
+   "tags_ref": []
+  },
+  {
+   "id": "report-a-data-problem",
+   "label": "A layer looks wrong. How do I report it?",
+   "body": "Use **Contact support** and name the layer, the place and what looked wrong. Most problems come from the upstream source; we will check it and tell you what we find.\n",
+   "category": "layers-and-data",
+   "audience": "public",
+   "weight": 1,
+   "tags_ref": []
+  },
+  {
+   "id": "are-simulators-real",
+   "label": "Are the simulators real predictions?",
+   "body": "No. Simulators are rough, educational models built from public formulas. They are not forecasts or safety advice. For real emergencies, follow your local authorities.\n",
+   "category": "simulators",
+   "audience": "public",
+   "weight": 0,
+   "tags_ref": []
+  },
+  {
+   "id": "plans-and-billing",
+   "label": "Plans and billing",
+   "body": "Global Status is free to use. Paid plans for extra layers and tools are being prepared; until they launch, nobody is charged. Locked layers show a short preview.\n",
+   "category": "account-and-billing",
+   "audience": "public",
+   "weight": 0,
+   "tags_ref": []
+  },
+  {
+   "id": "privacy-basics",
+   "label": "What do you collect about me?",
+   "body": "The globe does not need an account. We do not store your IP address with support requests or forms. If you contact support we keep your name and email only to answer you, and wipe them a year after the request closes.\n",
+   "category": "privacy",
+   "audience": "public",
+   "weight": 0,
+   "tags_ref": []
+  },
+  {
+   "id": "globe-is-slow-or-blank",
+   "label": "The globe is slow or blank",
+   "body": "- Reload the page.\n- Turn off a few heavy layers (pins and aircraft).\n- Try another browser with WebGL on.\nIf it still fails, contact support with your browser and device.\n",
+   "category": "troubleshooting",
+   "audience": "public",
+   "weight": 0,
+   "tags_ref": []
+  }
+ ]
+}

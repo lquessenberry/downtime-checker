@@ -22,7 +22,8 @@
         "drupal/migrate_tools": "^6.0",
         "drupal/search_api": "^1.38",
         "drupal/simple_oauth": "^6.0",
-        "drush/drush": "^13.3"
+        "drush/drush": "^13.3",
+        "league/commonmark": "^2.6"
     },
     "conflict": {
         "drupal/drupal": "*"

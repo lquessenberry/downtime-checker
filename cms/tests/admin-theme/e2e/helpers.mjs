@@ -65,3 +65,22 @@ export async function noHorizontalOverflow(page) {
   const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
   expect(sw, 'page must not scroll sideways').toBeLessThanOrEqual(iw + 1);
 }
+
+// Visible fields on a node form that have no help text under them.
+export async function fieldsWithoutHelp(page) {
+  return page.evaluate(() => {
+    document.querySelectorAll('.gs-content form details').forEach((d) => { d.open = true; });
+    const missing = [];
+    document.querySelectorAll('.gs-content form [class*="field--name-"]').forEach((w) => {
+      if (w.parentElement.closest('[class*="field--name-"]') || !w.checkVisibility()
+        || !w.querySelector('input:not([type="hidden"]), select, textarea')) {
+        return;
+      }
+      const desc = w.querySelector('.description');
+      if (!desc || desc.textContent.trim().length < 10) {
+        missing.push([...w.classList].find((c) => c.startsWith('field--name-')));
+      }
+    });
+    return missing;
+  });
+}

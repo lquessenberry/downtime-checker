@@ -1,0 +1,3 @@
+services:
+  gs_support.markdown:
+    class: Drupal\gs_support\Markdown

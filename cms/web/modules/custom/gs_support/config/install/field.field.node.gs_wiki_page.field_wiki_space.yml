@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_wiki_space
+  - node.type.gs_wiki_page
+  module:
+  - options
+id: node.gs_wiki_page.field_wiki_space
+field_name: field_wiki_space
+entity_type: node
+bundle: gs_wiki_page
+label: Space
+description: 'Which wiki the page belongs to. Each space has its own index page. <span class="gs-more">Example: <code>pyrateradio</code></span>'
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

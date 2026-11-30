@@ -1,0 +1,39 @@
+gs_support.help:
+  path: '/help'
+  defaults:
+    _controller: '\Drupal\gs_support\Controller\PortalController::helpIndex'
+    _title: 'Help'
+  requirements:
+    _permission: 'access content'
+gs_support.help_article:
+  path: '/help/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_support\Controller\PortalController::helpArticle'
+    _title_callback: '\Drupal\gs_support\Controller\PortalController::title'
+    kind: help
+  requirements:
+    _permission: 'access content'
+    slug: '[a-z0-9][a-z0-9\-]{0,120}'
+gs_support.wiki:
+  path: '/wiki'
+  defaults:
+    _controller: '\Drupal\gs_support\Controller\PortalController::wikiIndex'
+    _title: 'Wiki'
+  requirements:
+    _permission: 'access content'
+gs_support.wiki_page:
+  path: '/wiki/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_support\Controller\PortalController::wikiPage'
+    _title_callback: '\Drupal\gs_support\Controller\PortalController::title'
+    kind: wiki
+  requirements:
+    _permission: 'access content'
+    slug: '[a-z0-9][a-z0-9\-]{0,120}'
+gs_support.request:
+  path: '/support/new'
+  defaults:
+    _form: '\Drupal\gs_support\Form\SupportRequestForm'
+    _title: 'Contact support'
+  requirements:
+    _permission: 'access content'

@@ -1,0 +1,13 @@
+name: 'Global Status wiki and support'
+type: module
+description: 'Wiki pages, help articles and private support tickets, with a public help site at /help, /wiki and /support/new.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:datetime
+  - drupal:link
+  - drupal:options
+  - gs_core:gs_core
+  - gs_wiring:gs_wiring
+  - gs_privacy:gs_privacy

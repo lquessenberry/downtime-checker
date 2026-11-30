@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_url
+  - node.type.gs_wiki_page
+  module:
+  - link
+id: node.gs_wiki_page.field_url
+field_name: field_url
+entity_type: node
+bundle: gs_wiki_page
+label: Original source
+description: 'Where the page came from, for credit and to compare later (a repo file or web page). <span class="gs-more">Example: <code>https://github.com/lquessenberry/PyrateRadio/blob/main/wiki/Home.md</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 16
+field_type: link

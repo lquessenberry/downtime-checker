@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_weight
+  - node.type.gs_kb_article
+id: node.gs_kb_article.field_weight
+field_name: field_weight
+entity_type: node
+bundle: gs_kb_article
+label: Order
+description: 'Lower numbers list first within a section. Leave empty for alphabetical. <span class="gs-more">Example: <code>0</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

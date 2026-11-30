@@ -230,7 +230,7 @@ function gs_core_update_11002(): string {
     }
   }
   gs_core_apply_editor_config();
-  return (string) t('App display fields: @c field configs created, @w widgets placed, export settings added. Next: drush migrate:import --group=gs_seed --update && drush gs:export', ['@c' => $created, '@w' => $widgets]);
+  return (string) t('App display fields: @c field configs created, @w widgets placed, export settings added. Next: drush migrate:import --group=gs_seed (never --update), drush php:script scripts/drush/backfill-empty.php, drush gs:export', ['@c' => $created, '@w' => $widgets]);
 }
 
 /**
@@ -245,4 +245,33 @@ function gs_core_update_11003(): string {
     return (string) t('gs_wiring installed. Next: drush migrate:import --group=gs_wiring && drush php:script scripts/drush/link-licenses.php');
   }
   return (string) t('gs_wiring already installed.');
+}
+
+/**
+ * Installs gs_privacy and gs_support (wiki, help articles, private tickets).
+ *
+ * Rebuilds node access grants (private tickets, staff-only pages). Content
+ * comes from `drush migrate:import --group=gs_support` (new rows only).
+ */
+function gs_core_update_11004(): string {
+  $installer = \Drupal::service('module_installer');
+  $done = [];
+  foreach (['gs_privacy', 'gs_support'] as $m) {
+    if (!\Drupal::moduleHandler()->moduleExists($m)) {
+      $installer->install([$m]);
+      $done[] = $m;
+    }
+  }
+  if (node_access_needs_rebuild()) {
+    node_access_rebuild();
+  }
+  // The Wiring list showed every node when its type select was on "- Any -";
+  // refresh it from gs_wiring (adds a fixed, hidden bundle filter).
+  $file = \Drupal::service('extension.list.module')->getPath('gs_wiring') . '/config/optional/views.view.gs_admin_wiring.yml';
+  $view = \Drupal::configFactory()->getEditable('views.view.gs_admin_wiring');
+  if (!$view->isNew() && is_file($file)) {
+    $data = \Symfony\Component\Yaml\Yaml::parseFile($file);
+    $view->setData(['uuid' => $view->get('uuid')] + $data)->save();
+  }
+  return $done ? (string) t('Installed @m and rebuilt node access. Next: drush migrate:import --group=gs_support', ['@m' => implode(', ', $done)]) : (string) t('gs_support already installed.');
 }

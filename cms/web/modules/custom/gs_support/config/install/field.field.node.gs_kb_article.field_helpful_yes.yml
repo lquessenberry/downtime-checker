@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_helpful_yes
+  - node.type.gs_kb_article
+id: node.gs_kb_article.field_helpful_yes
+field_name: field_helpful_yes
+entity_type: node
+bundle: gs_kb_article
+label: Helpful votes
+description: 'Counted from the &#039;Was this helpful?&#039; buttons. Leave it alone; the site updates it. <span class="gs-more">Example: <code>0</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

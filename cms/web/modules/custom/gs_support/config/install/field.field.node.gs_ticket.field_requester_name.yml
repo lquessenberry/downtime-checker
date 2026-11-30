@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_requester_name
+  - node.type.gs_ticket
+id: node.gs_ticket.field_requester_name
+field_name: field_requester_name
+entity_type: node
+bundle: gs_ticket
+label: Requester name
+description: 'Who asked. Personal data: wiped a year after closing. <span class="gs-more">Example: <code>Sam Rivera</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string
