@@ -61,7 +61,7 @@ Both read the app without writing to it.
 | Wiki pages (PyrateRadio `wiki/`, QuietEarth, app docs) | `lquessenberry/PyrateRadio` branch `docs/initial-wiki` (5 pages), repo `wiki/`, `docs/` | gs_support (`gs_wiki_page`, 17 seeded; public at /wiki, staff pages hidden) | DONE |
 | Support tickets and KB | none | gs_support (`gs_kb_article` 8 seeded at /help; `gs_ticket` via /support/new, private) | DONE |
 | CRM: contacts, organizations, leads/opportunities, campaigns, touchpoints, ABM lists, inbound forms | none | gs_crm: 7 private bundles, `/go/{slug}` inbound forms with UTM capture, lead and ABM scoring on cron, first/last/linear attribution at /admin/reports/gs-attribution, signed unsubscribe links, retention purge | DONE |
-| Plans, products, subscriptions, payments | none | gs_commerce (manual/test gateway only) | see PROGRESS.md |
+| Plans, products, subscriptions, payments | none | gs_billing (not Drupal Commerce: commerce_recurring is beta-only and Commerce needs ext-bcmath): plans, subscriptions, invoices, payments, coupons; /pricing, /subscribe/{plan}, signed cancel links, renewals and grace-period expiry on cron, plan tier follows the subscription, revenue report; test and manual payment methods only | DONE |
 | Landing pages, content calendar, SEO meta, analytics dashboards | none | gs_marketing | see PROGRESS.md |
 
 ## 4. Policy: stays out of Drupal

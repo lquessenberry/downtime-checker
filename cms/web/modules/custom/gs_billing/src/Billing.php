@@ -233,7 +233,7 @@ final class Billing {
       }
       $this->markPaid($sub, $invoice, (int) $payment->get('field_amount_cents')->value, $at);
     }
-    elseif ($payment->get('field_payment_status')->value === 'failed' && in_array($sub->get('field_sub_status')->value, ['active', 'trial'], TRUE)) {
+    elseif ($payment->get('field_payment_status')->value === 'failed' && $invoice->get('field_invoice_status')->value === 'open' && in_array($sub->get('field_sub_status')->value, ['active', 'trial'], TRUE)) {
       $sub->set('field_sub_status', 'past_due')->save();
     }
   }
