@@ -3,6 +3,6 @@ status: true
 dependencies: {}
 name: Language
 vid: gs_language
-description: Languages for Live World News layers.
+description: Languages for the Live World News layers (one layer per language).
 weight: 0
 new_revision: false

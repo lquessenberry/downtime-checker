@@ -9,7 +9,7 @@ field_name: field_color
 entity_type: node
 bundle: gs_simulator
 label: Color (#hex)
-description: ''
+description: 'The color used for its spread or blast rings, as a hex code. <span class="gs-more">Example (illustrative): <code>#ff3b6b</code></span>'
 required: false
 translatable: true
 default_value: []

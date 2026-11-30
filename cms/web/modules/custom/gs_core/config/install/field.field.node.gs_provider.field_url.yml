@@ -11,7 +11,7 @@ field_name: field_url
 entity_type: node
 bundle: gs_provider
 label: Website
-description: ''
+description: 'The organization&#039;s main site or the page that publishes the data. <span class="gs-more">Example: <code>https://scsanctions.un.org/resources/xml/en/consolidated.xml</code></span>'
 required: false
 translatable: false
 default_value: []

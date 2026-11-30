@@ -9,7 +9,7 @@ field_name: field_license_note
 entity_type: node
 bundle: gs_data_source
 label: License / terms note
-description: ''
+description: 'The terms in your own words when there is no clear license, or anything unusual about them. <span class="gs-more">Example: <code>ODbL 1.0</code></span>'
 required: false
 translatable: true
 default_value: []

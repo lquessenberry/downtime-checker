@@ -388,13 +388,46 @@
 
   // -------------------------------------------------------------- forms
 
-  const HELP_MIN = 80;
+  // Field help. Catalog help (gs_core editor-help.yml) is "short text" plus a
+  // <span class="gs-more"> with details and an example: the short text always
+  // shows and the rest sits behind a "More" button. Long core descriptions
+  // with no such split keep the "?" toggle on phones.
+  const HELP_MIN = 160;
+
+  Drupal.behaviors.gsAdminFieldMore = {
+    attach(context) {
+      once('gs-more', '.gs-content form .gs-more', context).forEach((more) => {
+        if (more.closest('.ui-dialog')) {
+          return;
+        }
+        const item = more.closest('.form-item, fieldset, .field--widget-entity-reference-autocomplete, .js-form-wrapper');
+        const label = item && item.querySelector('label, legend, h4.label');
+        more.id = more.id || nextId('gs-more');
+        more.hidden = true;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gs-more-toggle';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', more.id);
+        btn.innerHTML = '<span class="gs-more-toggle__text"></span><span class="visually-hidden"></span>';
+        btn.firstChild.textContent = Drupal.t('More');
+        btn.lastChild.textContent = label ? ' ' + Drupal.t('about @field', { '@field': label.textContent.replace(/\*/g, '').trim() }) : '';
+        btn.addEventListener('click', () => {
+          const open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', String(open));
+          btn.firstChild.textContent = open ? Drupal.t('Less') : Drupal.t('More');
+          more.hidden = !open;
+        });
+        more.insertAdjacentElement('beforebegin', btn);
+      });
+    },
+  };
 
   Drupal.behaviors.gsAdminFormHelp = {
     attach(context) {
       once('gs-fieldhelp', '.gs-content form :is(.form-item, fieldset) > .description', context).forEach((desc) => {
         const item = desc.parentElement;
-        if (item.closest('.views-exposed-form, .gs-bulkbar, .gs-table, .ui-dialog') || desc.textContent.trim().length < HELP_MIN) {
+        if (item.closest('.views-exposed-form, .gs-bulkbar, .gs-table, .ui-dialog') || desc.textContent.trim().length < HELP_MIN || desc.querySelector('.gs-more')) {
           return;
         }
         const label = item.querySelector(':scope > label, :scope > legend');

@@ -9,7 +9,7 @@ field_name: field_endpoint
 entity_type: node
 bundle: gs_data_source
 label: Endpoint (URL or path)
-description: ''
+description: 'The address the poller or browser calls, or the repo path of a built file. <span class="gs-more">A full https:// URL for live feeds, or a path such as scripts/geo-feeds/catalog.json for offline builds. Some endpoints are paths, which is why this is plain text and not a link field. Example: <code>https://api.adsb.lol/v2</code></span>'
 required: false
 translatable: true
 default_value: []

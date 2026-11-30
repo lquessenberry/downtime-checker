@@ -10,13 +10,13 @@ field_name: field_related_layers
 entity_type: node
 bundle: gs_layer
 label: Related layers
-description: ''
+description: Other layers to suggest next to this one (&quot;You might also like&quot;).
 required: false
 translatable: false
 default_value: []
 default_value_callback: ''
 settings:
-  handler: default:node
+  handler: gs_contextual
   handler_settings:
     target_bundles:
       gs_layer: gs_layer

@@ -9,7 +9,7 @@ field_name: field_commercial_use
 entity_type: taxonomy_term
 bundle: gs_license
 label: Commercial use allowed
-description: ''
+description: Tick only if the license allows commercial use. Layers on the free (ad-supported) plan and the partner API need it. <span class="gs-more">Non-commercial licenses (for example CC BY-NC-SA, used by EOX Sentinel-2 2021) must stay behind a paid plan with no ads.</span>
 required: false
 translatable: false
 default_value: []

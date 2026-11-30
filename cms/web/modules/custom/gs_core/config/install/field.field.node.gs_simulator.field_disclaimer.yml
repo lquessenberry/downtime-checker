@@ -11,7 +11,7 @@ field_name: field_disclaimer
 entity_type: node
 bundle: gs_simulator
 label: Disclaimer
-description: ''
+description: What visitors are told before running it, for example that it is an estimate and not a forecast.
 required: false
 translatable: true
 default_value: []

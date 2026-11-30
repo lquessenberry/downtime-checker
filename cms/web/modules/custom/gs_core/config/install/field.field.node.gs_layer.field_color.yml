@@ -9,7 +9,7 @@ field_name: field_color
 entity_type: node
 bundle: gs_layer
 label: Color (#hex)
-description: ''
+description: 'The layer&#039;s color on the globe and in the picker swatch, as a hex code. <span class="gs-more">Use #RRGGBB. Keep it readable on the dark globe; the layer-group palette is a good start. Example: <code>#d8b27a</code></span>'
 required: false
 translatable: true
 default_value: []

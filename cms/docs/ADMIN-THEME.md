@@ -12,6 +12,42 @@ markup, next-level touch and swipe, and the Global Status brand.
 - Brand tokens (t123u): from Lee's `wip/brand-tokens` (`a73e289`), values only; adopted and changed
   tokens are in the theme README's contrast table.
 
+## Field help and contextual prefills
+
+Every field on the Global Status edit screens explains itself. Short help is always visible, and a
+**More** button opens the details and a real example. The text comes from `gs_core/help/editor-help.yml`
+(see `docs/EDITOR-GUIDE.md`). Each form starts with an "About this ..." card (what it is, plus a checklist,
+open on new items), and each form section has a one-line purpose.
+
+- **Context links** on edit screens: *Add pin to this layer*, *Add layer from this source*, *Add data
+  source from this provider*, *Add designation pin*, *Add history pin for this simulator*, and *Add layer to
+  this group* on layer-group terms. They open the add form with `?layer=`, `?source=`, `?provider=`,
+  `?simulator=` or `?group=` (an id or machine name). gs_core `EditorContext` fills the reference and what
+  follows from it, and lists what it filled in a "Filled in for you" note.
+- **Derived values** (empty fields only, on prefill and on save): a provider's license and terms on a data
+  source; credit from a layer's sources; icon set and minimum plan from the layer group; a news layer's
+  language from its key (`news-es`); a pin's country and US state from the nearest region centroid.
+- **Last used**: with no context, a new item starts with the editor's last group, kind, plan, access mode,
+  pin type or layer for that type (stored in user data, never status).
+- **Summary cards** under reference fields show what was picked (icon, license and commercial use,
+  provider, cadence, plan). Picking a provider or group fills empty dependent fields in the browser, with a
+  "Filled in from ..." note (`gs_core/js/editor.js`; JSON from `/admin/gs/ref/{type}/{id}`).
+- **Contextual suggestions** (`gs_contextual` selection handler): retired sources and layers aren't
+  suggested, and a layer isn't suggested as related to itself. History boxes suggest only historical
+  events, and designators are listed first. Existing references always stay valid.
+- **Only the fields that apply**, via core `#states`: poll cadence, budget and snapshot path appear only for
+  server-polled sources, and the secret reference only when auth isn't None. Trial runs appear only for
+  simulators above Free, the language only for news layers, the caveat only for opt-in or sensitive layers,
+  legal status only for designators, and the end year only once a start year is set. A field that already
+  has a value always shows.
+- **Checks**: poll cadence under 300 s (5 minutes) is refused; one legacy 60 s feed only gets a warning
+  until it is changed. Render settings and parameters must be one JSON object, and colors hex. Saving a
+  free-plan layer whose source license forbids commercial use gives a warning.
+- Layer group and minimum plan are dropdowns; Topics fields can create new topics. An account's plan
+  (`field_plan_tier`) is on the user form for user admins only.
+
+No contrib modules were added; all of this uses core APIs in gs_core and gs_admin.
+
 ## Install
 
 `scripts/install-test.sh`, `docker/first-install.sh` and `ddev gs-seed` now run `drush en gs_admin_ux`

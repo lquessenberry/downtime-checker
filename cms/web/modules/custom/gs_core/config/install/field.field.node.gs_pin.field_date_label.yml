@@ -9,7 +9,7 @@ field_name: field_date_label
 entity_type: node
 bundle: gs_pin
 label: Date label (as shown)
-description: ''
+description: 'The date exactly as shown on the pin. Free text, so ranges and &quot;c.&quot; are fine. <span class="gs-more">Example: <code>July 16, 1945</code></span>'
 required: false
 translatable: true
 default_value: []

@@ -11,7 +11,7 @@ field_name: field_url
 entity_type: taxonomy_term
 bundle: gs_license
 label: License URL
-description: ''
+description: 'Link to the full license text. <span class="gs-more">Example: <code>https://opendatacommons.org/licenses/odbl/1-0/</code></span>'
 required: false
 translatable: false
 default_value: []

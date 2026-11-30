@@ -66,6 +66,9 @@ JSON:API, search_api. Why a custom entity for analytics: high volume, no revisio
 
 ## 2. Fields
 
+What each field means for editors, how to fill it in and a real example: `docs/EDITOR-GUIDE.md` (generated
+from `gs_core/help/editor-help.yml`, which also writes the descriptions shown on the edit screens).
+
 Every keyed bundle has `field_machine_name` (string, **unique**, enforced in `gs_core.module`). That is
 the app's stable key (`quakes`, `poll-aircraft`, `vx`) and what JSON:API consumers filter on, never node ids.
 

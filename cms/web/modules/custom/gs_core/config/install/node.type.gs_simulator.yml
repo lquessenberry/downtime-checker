@@ -3,7 +3,7 @@ status: true
 dependencies: {}
 name: Simulator
 type: gs_simulator
-description: A nuke, chemical, biological or disease simulator. Content files stay in the app; Drupal holds the catalog.
+description: A simulator lets visitors model a nuclear detonation, a chemical or biological release, or a disease outbreak on the globe.
 help: ''
 new_revision: true
 preview_mode: 0

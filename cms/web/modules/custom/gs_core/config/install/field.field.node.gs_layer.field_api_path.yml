@@ -9,7 +9,7 @@ field_name: field_api_path
 entity_type: node
 bundle: gs_layer
 label: Snapshot API path
-description: ''
+description: 'The snapshot route the app calls for this layer&#039;s live data. Only for layers fed by our poller. <span class="gs-more">Example (illustrative): <code>/api/aircraft</code></span>'
 required: false
 translatable: true
 default_value: []

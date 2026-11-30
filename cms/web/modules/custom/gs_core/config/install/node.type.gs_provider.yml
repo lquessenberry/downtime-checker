@@ -3,7 +3,7 @@ status: true
 dependencies: {}
 name: Provider / designator
 type: gs_provider
-description: Who publishes a feed or names a designation. Every designation pin credits one.
+description: A provider is an organization that publishes data we use (NASA, adsb.lol) or names designations shown on the globe (UN Security Council).
 help: ''
 new_revision: true
 preview_mode: 0

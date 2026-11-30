@@ -9,7 +9,7 @@ field_name: field_machine_name
 entity_type: taxonomy_term
 bundle: gs_region
 label: Machine name
-description: ''
+description: 'Stable key, the region type plus its code. <span class="gs-more">Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. Example: <code>country-af</code></span>'
 required: true
 translatable: true
 default_value: []

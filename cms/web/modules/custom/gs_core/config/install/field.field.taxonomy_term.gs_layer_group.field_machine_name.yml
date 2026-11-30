@@ -9,7 +9,7 @@ field_name: field_machine_name
 entity_type: taxonomy_term
 bundle: gs_layer_group
 label: Machine name
-description: ''
+description: 'Stable key for the group, used by the app and in layer exports. <span class="gs-more">Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. Example: <code>transportation</code></span>'
 required: true
 translatable: true
 default_value: []

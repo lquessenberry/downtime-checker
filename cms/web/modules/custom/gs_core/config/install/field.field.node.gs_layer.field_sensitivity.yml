@@ -11,7 +11,7 @@ field_name: field_sensitivity
 entity_type: node
 bundle: gs_layer
 label: Sensitivity
-description: ''
+description: 'The kind of sensitive content, if any. Drives the caveat dialog and keeps the layer out of default views. <span class="gs-more">Example: <code>Health</code></span>'
 required: false
 translatable: false
 default_value: []

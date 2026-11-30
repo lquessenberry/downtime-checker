@@ -9,7 +9,7 @@ field_name: field_health_last_error
 entity_type: node
 bundle: gs_data_source
 label: Last error
-description: ''
+description: 'The poller&#039;s last error message, if any. Filled in automatically. Clear it after fixing the cause. <span class="gs-more">Example (illustrative): <code>HTTP 429 Too Many Requests</code></span>'
 required: false
 translatable: true
 default_value: []

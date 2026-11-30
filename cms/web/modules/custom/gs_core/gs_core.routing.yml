@@ -1,0 +1,12 @@
+gs_core.reference_summary:
+  path: '/admin/gs/ref/{type}/{id}'
+  defaults:
+    _controller: '\Drupal\gs_core\Controller\ReferenceSummaryController::summary'
+  methods: [GET]
+  requirements:
+    _custom_access: '\Drupal\gs_core\Controller\ReferenceSummaryController::access'
+    type: 'node|taxonomy_term'
+    id: '\d+'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE

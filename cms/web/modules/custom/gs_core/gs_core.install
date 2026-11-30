@@ -7,6 +7,10 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Config\FileStorage;
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\field\Entity\FieldConfig;
+
 /**
  * Implements hook_install().
  *
@@ -23,4 +27,119 @@ function gs_core_install(): void {
     ->set('include_count', TRUE)
     ->set('default_disabled', TRUE)
     ->save();
+  // Editor help and widgets: see gs_core_modules_installed(), which runs once
+  // optional config (the account plan field) is in place.
+}
+
+/**
+ * Form widgets gs_core owns: plan and group pickers are dropdowns (short
+ * lists, and #states can read a select).
+ */
+const GS_CORE_MANAGED_WIDGETS = ['field_layer_group', 'field_min_tier'];
+
+/**
+ * Applies editor help and form UX from the module's config to active config.
+ *
+ * Copies only field descriptions, reference handlers and auto-create, default
+ * values, changed widgets, bundle descriptions and default term descriptions.
+ * Never deletes or rewrites content. Safe to run repeatedly.
+ *
+ * @return array<string, int>
+ *   Counts of what changed.
+ */
+function gs_core_apply_editor_config(): array {
+  $counts = ['fields' => 0, 'widgets' => 0, 'bundles' => 0, 'terms' => 0];
+  \Drupal::service('plugin.manager.entity_reference_selection')->clearCachedDefinitions();
+  $dir = dirname(__FILE__) . '/config/';
+  foreach ([new FileStorage($dir . 'install'), new FileStorage($dir . 'optional')] as $storage) {
+    foreach ($storage->listAll('field.field.') as $name) {
+      $src = $storage->read($name);
+      $field = FieldConfig::load($src['id']);
+      if (!$field) {
+        continue;
+      }
+      $before = $field->toArray();
+      $field->setDescription($src['description'] ?? '');
+      if ($src['field_type'] === 'entity_reference') {
+        $field->setSetting('handler', $src['settings']['handler']);
+        $hs = $field->getSetting('handler_settings') ?: [];
+        $hs['auto_create'] = $src['settings']['handler_settings']['auto_create'] ?? FALSE;
+        $hs['auto_create_bundle'] = $src['settings']['handler_settings']['auto_create_bundle'] ?? '';
+        $field->setSetting('handler_settings', $hs);
+      }
+      if ($src['field_type'] === 'integer' && array_key_exists('min', $src['settings'])) {
+        $field->setSetting('min', $src['settings']['min']);
+      }
+      if (!empty($src['default_value']) && !$field->getDefaultValueLiteral()) {
+        $field->setDefaultValue($src['default_value']);
+      }
+      if ($field->toArray() != $before) {
+        $field->save();
+        $counts['fields']++;
+      }
+    }
+    foreach ($storage->listAll('core.entity_form_display.') as $name) {
+      $src = $storage->read($name);
+      $display = EntityFormDisplay::load($src['id']);
+      if (!$display) {
+        continue;
+      }
+      $changed = FALSE;
+      foreach (array_intersect_key($src['content'], array_flip(GS_CORE_MANAGED_WIDGETS)) as $component => $options) {
+        $active = $display->getComponent($component);
+        // Only the widgets listed above; other modules' choices (gs_admin_ux's
+        // media library) and editor tweaks stay.
+        if ($active && ($active['type'] ?? NULL) === 'entity_reference_autocomplete' && $options['type'] !== $active['type']) {
+          $display->setComponent($component, $options);
+          $changed = TRUE;
+          $counts['widgets']++;
+        }
+      }
+      if ($changed) {
+        $display->save();
+      }
+    }
+    foreach (['node.type.' => 'node_type', 'taxonomy.vocabulary.' => 'taxonomy_vocabulary', 'media.type.' => 'media_type'] as $prefix => $entity_type) {
+      foreach ($storage->listAll($prefix) as $name) {
+        $src = $storage->read($name);
+        $bundle = \Drupal::entityTypeManager()->getStorage($entity_type)->load(substr($name, strlen($prefix)));
+        if ($bundle && $bundle->get('description') !== $src['description']) {
+          $bundle->set('description', $src['description'])->save();
+          $counts['bundles']++;
+        }
+      }
+    }
+  }
+  // Plan tier on the account form, for user admins only (see field access).
+  $user_form = \Drupal::service('entity_display.repository')->getFormDisplay('user', 'user');
+  if (FieldConfig::load('user.user.field_plan_tier') && !$user_form->getComponent('field_plan_tier')) {
+    $user_form->setComponent('field_plan_tier', ['type' => 'options_select', 'weight' => 20, 'region' => 'content', 'settings' => [], 'third_party_settings' => []])->save();
+    $counts['widgets']++;
+  }
+  // Default term descriptions (filled by the presave hook when empty).
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  foreach (\Drupal::service('gs_core.help_catalog')->terms() as $vid => $by_machine) {
+    $ids = $terms->getQuery()->accessCheck(FALSE)->condition('vid', $vid)
+      ->condition('field_machine_name', array_keys($by_machine), 'IN')->execute();
+    foreach ($terms->loadMultiple($ids) as $term) {
+      if ($term->get('description')->isEmpty()) {
+        $term->save();
+        $counts['terms']++;
+      }
+    }
+  }
+  return $counts;
+}
+
+/**
+ * Plain-language help on every field; contextual references and widgets.
+ */
+function gs_core_update_11001(): string {
+  $c = gs_core_apply_editor_config();
+  return (string) t('Editor help applied: @f fields, @w widgets, @b bundle descriptions, @t term descriptions.', [
+    '@f' => $c['fields'],
+    '@w' => $c['widgets'],
+    '@b' => $c['bundles'],
+    '@t' => $c['terms'],
+  ]);
 }

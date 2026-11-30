@@ -9,7 +9,7 @@ field_name: field_year_end
 entity_type: node
 bundle: gs_pin
 label: End year
-description: ''
+description: 'The year it ended, if it spans years. Leave empty for single events. <span class="gs-more">Example: <code>1945</code></span>'
 required: false
 translatable: false
 default_value: []

@@ -3,7 +3,7 @@ status: true
 dependencies: {}
 name: Layer
 type: gs_layer
-description: One toggle on the globe. Belongs to a layer group, reads one or more sources.
+description: A layer is one toggle in the app's LAYERS picker, such as LIVE AIR TRAFFIC or Global Ancient Pyramids.
 help: ''
 new_revision: true
 preview_mode: 0

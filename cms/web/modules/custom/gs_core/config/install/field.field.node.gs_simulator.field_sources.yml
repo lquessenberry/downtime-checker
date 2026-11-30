@@ -10,13 +10,13 @@ field_name: field_sources
 entity_type: node
 bundle: gs_simulator
 label: Sources
-description: ''
+description: The data sources the model is based on, credited in the simulator panel.
 required: false
 translatable: false
 default_value: []
 default_value_callback: ''
 settings:
-  handler: default:node
+  handler: gs_contextual
   handler_settings:
     target_bundles:
       gs_data_source: gs_data_source

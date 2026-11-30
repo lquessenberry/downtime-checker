@@ -3,6 +3,6 @@ status: true
 dependencies: {}
 name: Layer group
 vid: gs_layer_group
-description: Categories in the LAYERS picker (hierarchical).
+description: Categories in the app's LAYERS picker, in picker order (drag to reorder). A child term is a sub-group.
 weight: 0
 new_revision: false

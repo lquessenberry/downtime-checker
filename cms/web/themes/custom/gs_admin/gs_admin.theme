@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Template\Attribute;
 use Drupal\Core\Url;
 
 /**
@@ -56,8 +57,8 @@ const GS_ADMIN_FORM_SECTIONS = [
   'gs_simulator' => [
     'basics' => ['Basics', ['title', 'field_machine_name', 'field_sim_class', 'field_sim_group', 'field_hazard_mode', 'field_tags', 'field_color', 'field_preview_video']],
     'model' => ['Model', ['field_parameters', 'field_data_file', 'field_sources', 'field_history']],
-    'access' => ['Access', ['field_min_tier', 'field_disclaimer']],
-    'review' => ['Review', ['field_last_reviewed', 'field_trial_runs']],
+    'access' => ['Access', ['field_min_tier', 'field_trial_runs', 'field_disclaimer']],
+    'review' => ['Review', ['field_last_reviewed']],
   ],
 ];
 
@@ -384,6 +385,8 @@ function gs_admin_form_node_form_alter(array &$form, FormStateInterface $form_st
       '#title' => t($label),
       '#open' => TRUE,
       '#weight' => $weight,
+      // Plain-language help for the section, from gs_core's help catalog.
+      '#description' => isset($form['#gs_section_help'][$key]) ? ['#markup' => '<p class="gs-section-help">' . Html::escape((string) $form['#gs_section_help'][$key]) . '</p>'] : NULL,
       '#attributes' => [
         'data-gs-section' => $key,
         'class' => ['gs-section'],
@@ -472,4 +475,35 @@ function gs_admin_form_user_pass_alter(array &$form, FormStateInterface $form_st
  */
 function gs_admin_preprocess_details(array &$variables): void {
   $variables['attributes']['class'][] = 'gs-details';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for datetime wrappers.
+ *
+ * Core prints datetime and text-format help without the "description" class;
+ * add it so all field help looks and behaves the same (More toggle, styles).
+ */
+function gs_admin_preprocess_datetime_wrapper(array &$variables): void {
+  if (!empty($variables['description'])) {
+    if ($variables['description_attributes'] instanceof Attribute) {
+      $variables['description_attributes']->addClass('description');
+    }
+    else {
+      $variables['description_attributes']['class'][] = 'description';
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for text format wrappers.
+ */
+function gs_admin_preprocess_text_format_wrapper(array &$variables): void {
+  if (!empty($variables['description'])) {
+    if ($variables['attributes'] instanceof Attribute) {
+      $variables['attributes']->addClass('description');
+    }
+    else {
+      $variables['attributes']['class'][] = 'description';
+    }
+  }
 }

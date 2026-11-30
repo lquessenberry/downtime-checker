@@ -9,7 +9,7 @@ field_name: field_machine_name
 entity_type: node
 bundle: gs_pin
 label: Machine name
-description: ''
+description: 'Stable key for this pin. Lowercase with dashes, usually the layer prefix plus the place. <span class="gs-more">Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. Example: <code>nuclear-trinity</code></span>'
 required: true
 translatable: true
 default_value: []

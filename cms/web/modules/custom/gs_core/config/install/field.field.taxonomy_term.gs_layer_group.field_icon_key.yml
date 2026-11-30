@@ -9,7 +9,7 @@ field_name: field_icon_key
 entity_type: taxonomy_term
 bundle: gs_layer_group
 label: Icon key
-description: ''
+description: 'The default icon set key for layers in this group. New layers in the group start with it. <span class="gs-more">Example: <code>transportation</code></span>'
 required: false
 translatable: true
 default_value: []

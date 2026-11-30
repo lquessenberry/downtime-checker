@@ -11,7 +11,7 @@ field_name: field_notes
 entity_type: node
 bundle: gs_provider
 label: Notes
-description: ''
+description: Contacts, licensing correspondence or anything else editors should know.
 required: false
 translatable: true
 default_value: []

@@ -9,7 +9,7 @@ field_name: field_legal_status
 entity_type: node
 bundle: gs_provider
 label: Legal status of its designations
-description: ''
+description: 'What a designation by this body means legally, in plain words. Shown next to the mark. <span class="gs-more">Only shown when &quot;Is a designator&quot; is ticked. Be precise; this text appears in the app beside each designation. Example: <code>binding on member states</code></span>'
 required: false
 translatable: true
 default_value: []

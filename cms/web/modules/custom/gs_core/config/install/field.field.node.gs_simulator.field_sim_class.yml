@@ -9,7 +9,7 @@ field_name: field_sim_class
 entity_type: node
 bundle: gs_simulator
 label: Class
-description: ''
+description: 'A one-line plain description of the hazard, shown under the name. <span class="gs-more">Example: <code>Bacterial · spread by fleas and rodents</code></span>'
 required: false
 translatable: true
 default_value: []

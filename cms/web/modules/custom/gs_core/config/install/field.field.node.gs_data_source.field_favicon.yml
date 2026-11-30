@@ -10,7 +10,7 @@ field_name: field_favicon
 entity_type: node
 bundle: gs_data_source
 label: Favicon (cached marker)
-description: ''
+description: The provider&#039;s small icon, used as the map marker for items from this source. Optional.
 required: false
 translatable: false
 default_value: []

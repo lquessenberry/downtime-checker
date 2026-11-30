@@ -10,7 +10,7 @@ field_name: field_regions
 entity_type: node
 bundle: gs_layer
 label: Regions
-description: ''
+description: Regions this layer focuses on. Leave empty for global layers. <span class="gs-more">Used for region filters (for example &quot;Spanish news from the Americas&quot;) and &quot;top 10 near you&quot;.</span>
 required: false
 translatable: false
 default_value: []

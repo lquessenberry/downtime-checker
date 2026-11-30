@@ -1169,6 +1169,170 @@ html.gs-has-bulkbar .gs-main {
 }
 
 /* ---------------------------------------------------------------- 48rem+ */
+/* ---------------------------------------------------------------------------
+ * Field help from the editor catalog (gs_core help/editor-help.yml).
+ * Short help is always visible; details sit behind an inline "More" button.
+ * ------------------------------------------------------------------------- */
+.gs-content form .description {
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+  line-height: 1.45;
+}
+
+.gs-more-toggle {
+  display: inline-flex;
+  min-height: var(--gs-target);
+  align-items: center;
+  /* Full-size touch target without stretching the line it sits on. */
+  margin: calc((1.45em - var(--gs-target)) / 2) 0 calc((1.45em - var(--gs-target)) / 2) var(--gs-1);
+  vertical-align: baseline;
+  padding: 0 var(--gs-1);
+  border: 0;
+  background: none;
+  color: var(--gs-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.gs-more-toggle:focus-visible {
+  outline: 2px solid var(--gs-focus);
+  outline-offset: 2px;
+}
+
+.gs-more:not([hidden]) {
+  display: block;
+  margin-top: var(--gs-1);
+  padding: var(--gs-2) var(--gs-3);
+  border-left: 3px solid var(--gs-accent);
+  border-radius: 0 var(--gs-radius) var(--gs-radius) 0;
+  background: var(--gs-accent-soft);
+  color: var(--gs-text);
+}
+
+.gs-more code {
+  font-family: var(--gs-font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* Form intro: what this is and a checklist. Open on new items. */
+.gs-form-intro {
+  margin-bottom: var(--gs-3);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-raised);
+}
+
+.gs-form-intro p {
+  margin: 0 0 var(--gs-2);
+  color: var(--gs-text);
+}
+
+.gs-form-checklist h3 {
+  margin: var(--gs-2) 0 var(--gs-1);
+  font-size: var(--gs-fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gs-text-muted);
+}
+
+.gs-form-checklist ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.gs-form-checklist li {
+  margin: 0 0 var(--gs-1);
+}
+
+/* Section help, inside each form section. */
+.gs-section-help {
+  margin: 0 0 var(--gs-3);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+}
+
+/* "Filled in for you" note and the quick "Add ... from this" links. */
+.gs-prefill-note ul {
+  margin: var(--gs-1) 0 0;
+  padding-left: 1.25rem;
+}
+
+.gs-context-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-2);
+  margin-bottom: var(--gs-3);
+}
+
+.gs-context-links .button {
+  min-height: var(--gs-target);
+}
+
+/* Summary card under a reference field. */
+.gs-refcard {
+  display: flex;
+  gap: var(--gs-2);
+  align-items: flex-start;
+  margin: calc(var(--gs-1) * -1) 0 var(--gs-3);
+  padding: var(--gs-2) var(--gs-3);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius);
+  background: var(--gs-sunken);
+  font-size: var(--gs-fs-sm);
+}
+
+.gs-refcard[hidden] {
+  display: none;
+}
+
+.gs-refcard.is-retired {
+  border-color: var(--gs-alarm);
+}
+
+.gs-refcard__icon {
+  flex: none;
+  border-radius: 4px;
+}
+
+.gs-refcard__title {
+  color: var(--gs-text-strong);
+  font-weight: 600;
+}
+
+.gs-refcard__status {
+  display: inline-block;
+  padding: 0 var(--gs-1);
+  border: 1px solid var(--gs-line-strong);
+  border-radius: 999px;
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-xs);
+}
+
+.gs-refcard__lines {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--gs-2);
+  margin: var(--gs-1) 0 0;
+}
+
+.gs-refcard__lines dt {
+  color: var(--gs-text-muted);
+}
+
+.gs-refcard__lines dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.gs-filled-note {
+  margin: var(--gs-1) 0 0;
+  color: var(--gs-accent);
+  font-size: var(--gs-fs-sm);
+}
+
 @media (min-width: 48rem) {
   /* Filters sit inline as a toolbar; the sheet becomes plain layout. */
   .views-exposed-form {

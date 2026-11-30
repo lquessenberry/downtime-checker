@@ -11,7 +11,7 @@ field_name: field_description
 entity_type: node
 bundle: gs_layer
 label: Description
-description: ''
+description: 'One or two sentences telling visitors what they are looking at. Shown in the layer&#039;s info panel. <span class="gs-more">Example: <code>Major ancient pyramid sites across Egypt, Nubia, Mesoamerica, South America and Asia.</code></span>'
 required: false
 translatable: true
 default_value: []

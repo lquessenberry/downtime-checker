@@ -10,7 +10,7 @@ field_name: field_layer_group
 entity_type: node
 bundle: gs_layer
 label: Layer group
-description: ''
+description: 'The category this layer appears under in the LAYERS picker. Picking a group also suggests its icon set and minimum plan. <span class="gs-more">Example: <code>TRANSPORTATION</code></span>'
 required: true
 translatable: false
 default_value: []

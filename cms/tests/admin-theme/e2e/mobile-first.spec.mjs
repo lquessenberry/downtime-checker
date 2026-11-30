@@ -206,8 +206,8 @@ test.describe('forms', () => {
     // Keyboard and autofill hints.
     await expect(page.locator('[name="field_machine_name[0][value]"]')).toHaveAttribute('autocapitalize', 'none');
     await expect(page.locator('[name="field_machine_name[0][value]"]')).toHaveAttribute('spellcheck', 'false');
-    await expect(page.locator('[name="field_layer_group[0][target_id]"]')).toHaveAttribute('autocomplete', 'off');
-    await expect(page.locator('[name="field_layer_group[0][target_id]"]')).toHaveAttribute('enterkeyhint', 'done');
+    await expect(page.locator('[name="field_sources[0][target_id]"]')).toHaveAttribute('autocomplete', 'off');
+    await expect(page.locator('[name="field_sources[0][target_id]"]')).toHaveAttribute('enterkeyhint', 'done');
     // Sticky action bar at the bottom of the viewport, Save first.
     const bar = page.locator('.gs-sticky-actions');
     const b = await rect(bar);
@@ -240,7 +240,9 @@ test.describe('forms', () => {
   });
 
   test('long help text collapses behind a toggle on phones', async ({ page, isMobile }) => {
-    await page.goto('/admin/structure/types/manage/gs_layer');
+    // Long core help (160+ characters, no catalog "More" part). Catalog help on
+    // GS edit forms is covered in field-help.spec.mjs.
+    await page.goto('/admin/config/system/site-information');
     const toggle = page.locator('.gs-fieldhelp-toggle').first();
     const help = page.locator('.gs-fieldhelp').first();
     if (!isMobile) {

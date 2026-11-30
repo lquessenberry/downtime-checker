@@ -3,7 +3,7 @@ status: true
 dependencies: {}
 id: gs_video
 label: Preview video
-description: ''
+description: Short "how it works" clips shown to visitors whose plan can't use a layer or simulator.
 source: video_file
 queue_thumbnail_downloads: false
 new_revision: true

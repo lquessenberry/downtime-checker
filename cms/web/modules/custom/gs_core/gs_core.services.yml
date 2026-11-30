@@ -1,0 +1,9 @@
+services:
+  gs_core.help_catalog:
+    class: Drupal\gs_core\HelpCatalog
+    arguments: ['@cache.default']
+  Drupal\gs_core\HelpCatalog: '@gs_core.help_catalog'
+  gs_core.editor_context:
+    class: Drupal\gs_core\EditorContext
+    arguments: ['@entity_type.manager', '@user.data', '@current_user', '@request_stack', '@database', '@cache.default']
+  Drupal\gs_core\EditorContext: '@gs_core.editor_context'

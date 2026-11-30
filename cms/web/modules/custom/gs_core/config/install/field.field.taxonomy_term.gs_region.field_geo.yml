@@ -11,7 +11,7 @@ field_name: field_geo
 entity_type: taxonomy_term
 bundle: gs_region
 label: Centroid
-description: ''
+description: 'The region&#039;s center point, as latitude and longitude. Used to match pins to the nearest region. <span class="gs-more">Example: <code>33.939, 67.71</code></span>'
 required: false
 translatable: false
 default_value: []

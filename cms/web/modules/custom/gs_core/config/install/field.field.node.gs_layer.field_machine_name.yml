@@ -9,7 +9,7 @@ field_name: field_machine_name
 entity_type: node
 bundle: gs_layer
 label: App layer key
-description: ''
+description: 'The app&#039;s layer key. The app, saved links and analytics all use it. <span class="gs-more">Lowercase with dashes. News layers are news-&lt;language code&gt;. Prefix module layers to keep them unique (community-mesh, sdr-mesh). Example: <code>aircraft</code></span>'
 required: true
 translatable: true
 default_value: []

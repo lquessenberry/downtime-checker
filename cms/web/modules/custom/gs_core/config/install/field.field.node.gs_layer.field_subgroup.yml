@@ -9,7 +9,7 @@ field_name: field_subgroup
 entity_type: node
 bundle: gs_layer
 label: Sub-group label
-description: ''
+description: 'An optional heading inside the group that clusters related layers. <span class="gs-more">Example: <code>Ancient Ruins, Castles &amp; Ghost Towns</code></span>'
 required: false
 translatable: true
 default_value: []

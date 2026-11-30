@@ -3,6 +3,6 @@ status: true
 dependencies: {}
 name: License
 vid: gs_license
-description: Licenses and terms of use.
+description: Licenses and terms of use for data sources. The commercial-use flag decides what can run with ads or go to partners.
 weight: 0
 new_revision: false

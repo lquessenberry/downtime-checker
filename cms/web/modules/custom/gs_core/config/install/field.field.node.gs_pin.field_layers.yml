@@ -10,7 +10,7 @@ field_name: field_layers
 entity_type: node
 bundle: gs_pin
 label: Layers
-description: ''
+description: 'The layers that show this pin. Pre-filled when you add a pin from a layer. <span class="gs-more">Example: <code>NUCLEAR HISTORY</code></span>'
 required: false
 translatable: false
 default_value: []

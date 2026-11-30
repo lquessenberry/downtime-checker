@@ -10,7 +10,7 @@ field_name: field_regions
 entity_type: node
 bundle: gs_pin
 label: Regions
-description: ''
+description: 'Where the pin is. Leave empty to fill it in from the location when you save. <span class="gs-more">Example: <code>United States</code></span>'
 required: false
 translatable: false
 default_value: []

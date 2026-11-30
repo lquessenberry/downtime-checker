@@ -9,13 +9,14 @@ field_name: field_trial_runs
 entity_type: node
 bundle: gs_simulator
 label: Free trial runs
-description: ''
+description: 'How many full runs a visitor below the minimum plan gets before it locks. Only shown when the minimum plan is above Free. <span class="gs-more">Example: <code>1</code></span>'
 required: false
 translatable: false
-default_value: []
+default_value:
+- value: 1
 default_value_callback: ''
 settings:
-  min: null
+  min: 0
   max: null
   prefix: ''
   suffix: ''

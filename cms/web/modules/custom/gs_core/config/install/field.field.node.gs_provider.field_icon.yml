@@ -10,7 +10,7 @@ field_name: field_icon
 entity_type: node
 bundle: gs_provider
 label: Icon / favicon
-description: ''
+description: The organization&#039;s logo or favicon, used in credits. Optional.
 required: false
 translatable: false
 default_value: []

@@ -10,7 +10,7 @@ field_name: field_coverage
 entity_type: node
 bundle: gs_data_source
 label: Coverage
-description: ''
+description: 'The regions this feed covers. Leave empty for global feeds. <span class="gs-more">Used to suggest this source when a layer is limited to a region, and for &quot;top 10 near you&quot;. Example (illustrative): <code>United States</code></span>'
 required: false
 translatable: false
 default_value: []

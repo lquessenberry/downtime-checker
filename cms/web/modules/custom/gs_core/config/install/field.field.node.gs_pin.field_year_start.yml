@@ -9,7 +9,7 @@ field_name: field_year_start
 entity_type: node
 bundle: gs_pin
 label: Start year (negative = BCE)
-description: ''
+description: 'The year it started, as a number for timelines and sorting. Use negative numbers for BCE. <span class="gs-more">Example: <code>1945</code></span>'
 required: false
 translatable: false
 default_value: []

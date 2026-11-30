@@ -11,7 +11,7 @@ field_name: field_media_video_file
 entity_type: media
 bundle: gs_video
 label: Preview video
-description: ''
+description: Upload a short MP4 or WebM clip (under 30 seconds, no sound needed).
 required: true
 translatable: true
 default_value: []

@@ -10,7 +10,7 @@ field_name: field_marker_icon
 entity_type: node
 bundle: gs_layer
 label: Marker icon
-description: ''
+description: A custom marker image, when the icon set has nothing suitable. Overrides the icon key.
 required: false
 translatable: false
 default_value: []

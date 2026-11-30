@@ -9,7 +9,7 @@ field_name: field_machine_name
 entity_type: node
 bundle: gs_data_source
 label: Machine name
-description: ''
+description: 'Stable key for this source, used by the poller and in exports. Lowercase with dashes; prefix with how it is fetched. <span class="gs-more">Convention is poll-* for server-polled feeds, client-* for browser-direct feeds, static-* for offline builds and livecams-* for camera networks. Example: <code>poll-aircraft</code></span>'
 required: true
 translatable: true
 default_value: []

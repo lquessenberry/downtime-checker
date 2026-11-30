@@ -11,7 +11,7 @@ field_name: field_geo
 entity_type: node
 bundle: gs_pin
 label: Location
-description: ''
+description: 'The point on the globe, as latitude and longitude in decimal degrees. North and east are positive. <span class="gs-more">Six decimal places is about 10 cm; four is plenty for a site. If Regions is left empty, the country (and US state) whose center is nearest this point is filled in when you save. Check it for points near borders. Example: <code>33.6773, -106.4754</code></span>'
 required: false
 translatable: false
 default_value: []

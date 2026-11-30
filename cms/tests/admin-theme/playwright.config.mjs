@@ -26,7 +26,7 @@ export default defineConfig({
       // Smallest supported phone: runs the mobile-first spec only (the older
       // gesture specs use 390px coordinates).
       name: 'mobile-360',
-      testMatch: /mobile-first\.spec\.mjs/,
+      testMatch: /(mobile-first|field-help)\.spec\.mjs/,
       use: {
         viewport: { width: 360, height: 780 },
         deviceScaleFactor: 2,

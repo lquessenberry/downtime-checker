@@ -10,7 +10,7 @@ field_name: field_min_tier
 entity_type: taxonomy_term
 bundle: gs_layer_group
 label: Minimum plan
-description: ''
+description: If set, every layer in the group needs at least this plan. New layers in the group start with it.
 required: false
 translatable: false
 default_value: []

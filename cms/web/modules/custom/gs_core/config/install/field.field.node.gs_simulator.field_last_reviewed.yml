@@ -11,7 +11,7 @@ field_name: field_last_reviewed
 entity_type: node
 bundle: gs_simulator
 label: Last reviewed
-description: ''
+description: When the model&#039;s science was last checked against its sources.
 required: false
 translatable: false
 default_value: []

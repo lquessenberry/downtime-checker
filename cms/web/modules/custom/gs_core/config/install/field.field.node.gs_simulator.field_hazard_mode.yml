@@ -11,7 +11,7 @@ field_name: field_hazard_mode
 entity_type: node
 bundle: gs_simulator
 label: Mode
-description: ''
+description: 'Which simulator engine runs it. <span class="gs-more">Example: <code>Disease</code></span>'
 required: true
 translatable: false
 default_value: []

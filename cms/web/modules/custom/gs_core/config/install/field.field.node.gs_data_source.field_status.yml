@@ -11,7 +11,7 @@ field_name: field_status
 entity_type: node
 bundle: gs_data_source
 label: Status
-description: ''
+description: Whether the poller should call this feed. Only Active sources are fetched. <span class="gs-more">Paused stops polling but keeps the last snapshot. Broken flags it for a fix (the poller sets this after repeated errors). Candidate means not wired in yet. Retired removes it from exports.</span>
 required: false
 translatable: false
 default_value: []

@@ -3,6 +3,6 @@ status: true
 dependencies: {}
 name: Region
 vid: gs_region
-description: Continents, countries, states and counties.
+description: Continents, countries, US states and counties, each with a centroid. Used for coverage, region filters and to place pins.
 weight: 0
 new_revision: false

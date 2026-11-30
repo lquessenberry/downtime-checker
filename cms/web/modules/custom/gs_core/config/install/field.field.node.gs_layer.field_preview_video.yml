@@ -10,7 +10,7 @@ field_name: field_preview_video
 entity_type: node
 bundle: gs_layer
 label: Preview video
-description: ''
+description: A short &quot;how it works&quot; clip shown to visitors whose plan can&#039;t turn the layer on.
 required: false
 translatable: false
 default_value: []

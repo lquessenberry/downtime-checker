@@ -1,0 +1,8 @@
+editor:
+  version: VERSION
+  js:
+    js/editor.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings

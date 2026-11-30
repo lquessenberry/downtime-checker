@@ -9,7 +9,7 @@ field_name: field_rank
 entity_type: taxonomy_term
 bundle: gs_plan_tier
 label: Rank (0 = free)
-description: ''
+description: 'The plan&#039;s order, where 0 is Free. A layer opens for any plan with a rank at or above its minimum. <span class="gs-more">Example: <code>2</code></span>'
 required: false
 translatable: false
 default_value: []

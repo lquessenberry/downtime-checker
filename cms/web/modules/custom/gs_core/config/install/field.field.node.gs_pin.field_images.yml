@@ -10,7 +10,7 @@ field_name: field_images
 entity_type: node
 bundle: gs_pin
 label: Images
-description: ''
+description: Photos or maps shown in the pin&#039;s panel. Pick from the media library or upload; add alt text.
 required: false
 translatable: false
 default_value: []

@@ -11,7 +11,7 @@ field_name: field_docs_url
 entity_type: node
 bundle: gs_data_source
 label: Documentation
-description: ''
+description: 'The provider&#039;s documentation or terms page, so the next editor can check limits and licensing. <span class="gs-more">Example: <code>https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php</code></span>'
 required: false
 translatable: false
 default_value: []

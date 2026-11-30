@@ -11,7 +11,7 @@ field_name: field_format
 entity_type: node
 bundle: gs_data_source
 label: Format
-description: ''
+description: 'The data format the endpoint returns. Tells the poller and layer which parser to use. <span class="gs-more">Example (illustrative): <code>GeoJSON</code></span>'
 required: false
 translatable: false
 default_value: []

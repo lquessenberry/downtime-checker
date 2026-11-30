@@ -82,16 +82,16 @@ NODE_TYPES = {
     ]),
     "gs_layer": ("Layer", "One toggle on the globe. Belongs to a layer group, reads one or more sources.", [
         ("field_machine_name", "string", "App layer key", {"required": True}),
-        ("field_layer_group", "entity_reference", "Layer group", {"target": ("taxonomy_term", ["gs_layer_group"]), "required": True}),
+        ("field_layer_group", "entity_reference", "Layer group", {"target": ("taxonomy_term", ["gs_layer_group"]), "required": True, "widget": "options_select"}),
         ("field_subgroup", "string", "Sub-group label", {}),
         ("field_layer_kind", "list_string", "Kind", {"list": "layer_kind"}),
-        ("field_sources", "entity_reference", "Sources", {"target": ("node", ["gs_data_source"]), "cardinality": -1}),
+        ("field_sources", "entity_reference", "Sources", {"target": ("node", ["gs_data_source"]), "cardinality": -1, "handler": "gs_contextual"}),
         ("field_description", "text_long", "Description", {}),
         ("field_credit", "string_long", "Credit line", {}),
         ("field_caveat", "text_long", "Caveat text", {}),
         ("field_opt_in", "boolean", "Opt-in only", {}),
         ("field_sensitivity", "list_string", "Sensitivity", {"list": "sensitivity"}),
-        ("field_min_tier", "entity_reference", "Minimum plan to turn on", {"target": ("taxonomy_term", ["gs_plan_tier"])}),
+        ("field_min_tier", "entity_reference", "Minimum plan to turn on", {"target": ("taxonomy_term", ["gs_plan_tier"]), "widget": "options_select"}),
         ("field_color", "string", "Color (#hex)", {}),
         ("field_icon_key", "string", "Icon key (asset set)", {}),
         ("field_marker_icon", "entity_reference", "Marker icon", {"target": ("media", ["gs_icon"])}),
@@ -102,8 +102,8 @@ NODE_TYPES = {
         ("field_refresh_seconds", "integer", "Client refresh (seconds)", {}),
         ("field_render_config", "string_long", "Render config (JSON)", {}),
         ("field_status", "list_string", "Status", {"list": "status"}),
-        ("field_tags", "entity_reference", "Topics", {"target": ("taxonomy_term", ["gs_topic"]), "cardinality": -1}),
-        ("field_related_layers", "entity_reference", "Related layers", {"target": ("node", ["gs_layer"]), "cardinality": -1}),
+        ("field_tags", "entity_reference", "Topics", {"target": ("taxonomy_term", ["gs_topic"]), "cardinality": -1, "auto_create": True}),
+        ("field_related_layers", "entity_reference", "Related layers", {"target": ("node", ["gs_layer"]), "cardinality": -1, "handler": "gs_contextual"}),
         ("field_origin", "string", "Defined in (legacy file)", {}),
     ]),
     "gs_simulator": ("Simulator", "A nuke, chemical, biological or disease simulator. Content files stay in the app; Drupal holds the catalog.", [
@@ -114,14 +114,14 @@ NODE_TYPES = {
         ("field_color", "string", "Color (#hex)", {}),
         ("field_data_file", "string", "App data file", {}),
         ("field_parameters", "string_long", "Model parameters (JSON)", {}),
-        ("field_min_tier", "entity_reference", "Minimum plan", {"target": ("taxonomy_term", ["gs_plan_tier"])}),
-        ("field_trial_runs", "integer", "Free trial runs", {}),
+        ("field_min_tier", "entity_reference", "Minimum plan", {"target": ("taxonomy_term", ["gs_plan_tier"]), "widget": "options_select"}),
+        ("field_trial_runs", "integer", "Free trial runs", {"default": 1, "min": 0}),
         ("field_preview_video", "entity_reference", "Preview video", {"target": ("media", ["gs_video"])}),
-        ("field_history", "entity_reference", "History boxes", {"target": ("node", ["gs_pin"]), "cardinality": -1}),
-        ("field_sources", "entity_reference", "Sources", {"target": ("node", ["gs_data_source"]), "cardinality": -1}),
+        ("field_history", "entity_reference", "History boxes", {"target": ("node", ["gs_pin"]), "cardinality": -1, "handler": "gs_contextual"}),
+        ("field_sources", "entity_reference", "Sources", {"target": ("node", ["gs_data_source"]), "cardinality": -1, "handler": "gs_contextual"}),
         ("field_disclaimer", "text_long", "Disclaimer", {}),
         ("field_last_reviewed", "datetime", "Last reviewed", {}),
-        ("field_tags", "entity_reference", "Topics", {"target": ("taxonomy_term", ["gs_topic"]), "cardinality": -1}),
+        ("field_tags", "entity_reference", "Topics", {"target": ("taxonomy_term", ["gs_topic"]), "cardinality": -1, "auto_create": True}),
     ]),
     "gs_pin": ("Pin / historical event", "A curated point: a historical event, place or organization. Live feed points never become nodes.", [
         ("field_machine_name", "string", "Machine name", {"required": True}),
@@ -135,10 +135,10 @@ NODE_TYPES = {
         ("field_layers", "entity_reference", "Layers", {"target": ("node", ["gs_layer"]), "cardinality": -1}),
         ("field_simulators", "entity_reference", "Simulators", {"target": ("node", ["gs_simulator"]), "cardinality": -1}),
         ("field_regions", "entity_reference", "Regions", {"target": ("taxonomy_term", ["gs_region"]), "cardinality": -1}),
-        ("field_provider", "entity_reference", "Designator / provider", {"target": ("node", ["gs_provider"])}),
+        ("field_provider", "entity_reference", "Designator / provider", {"target": ("node", ["gs_provider"]), "handler": "gs_contextual"}),
         ("field_references", "link", "References", {"cardinality": -1}),
         ("field_images", "entity_reference", "Images", {"target": ("media", ["gs_image"]), "cardinality": -1}),
-        ("field_tags", "entity_reference", "Topics", {"target": ("taxonomy_term", ["gs_topic"]), "cardinality": -1}),
+        ("field_tags", "entity_reference", "Topics", {"target": ("taxonomy_term", ["gs_topic"]), "cardinality": -1, "auto_create": True}),
         ("field_origin", "string", "Defined in (legacy file)", {}),
     ]),
 }
@@ -147,7 +147,7 @@ VOCABS = {
     "gs_layer_group": ("Layer group", "Categories in the LAYERS picker (hierarchical).", [
         ("field_machine_name", "string", "Machine name", {"required": True}),
         ("field_icon_key", "string", "Icon key", {}),
-        ("field_min_tier", "entity_reference", "Minimum plan", {"target": ("taxonomy_term", ["gs_plan_tier"])}),
+        ("field_min_tier", "entity_reference", "Minimum plan", {"target": ("taxonomy_term", ["gs_plan_tier"]), "widget": "options_select"}),
     ]),
     "gs_language": ("Language", "Languages for Live World News layers.", [
         ("field_machine_name", "string", "Language code (BCP 47)", {"required": True}),
@@ -208,13 +208,15 @@ def storage_settings(ftype, extra):
 def field_settings(ftype, extra):
     if ftype == "entity_reference":
         tt, bundles = extra["target"]
-        return {"handler": "default:" + tt, "handler_settings": {
+        # gs_contextual (gs_core) narrows autocomplete suggestions by context, e.g. no retired sources.
+        auto = bool(extra.get("auto_create"))
+        return {"handler": extra.get("handler", "default:" + tt), "handler_settings": {
             "target_bundles": {b: b for b in bundles}, "sort": {"field": "_none", "direction": "ASC"},
-            "auto_create": False, "auto_create_bundle": ""}}
+            "auto_create": auto, "auto_create_bundle": bundles[0] if auto else ""}}
     if ftype == "boolean":
         return {"on_label": "Yes", "off_label": "No"}
     if ftype == "integer":
-        return {"min": None, "max": None, "prefix": "", "suffix": ""}
+        return {"min": extra.get("min"), "max": None, "prefix": "", "suffix": ""}
     if ftype == "link":
         return {"title": 1, "link_type": 16}
     if ftype == "geofield":
@@ -268,12 +270,13 @@ def emit_fields(entity, bundle, fields, storages, out):
                 "dependencies": {"config": cdeps, "module": fmods},
                 "id": "%s.%s.%s" % (entity, bundle, name), "field_name": name, "entity_type": entity,
                 "bundle": bundle, "label": label, "description": "", "required": bool(extra.get("required")),
-                "translatable": ftype in ("string", "string_long", "text_long"), "default_value": [],
+                "translatable": ftype in ("string", "string_long", "text_long"),
+                "default_value": [{"value": extra["default"]}] if "default" in extra else [],
                 "default_value_callback": "", "settings": field_settings(ftype, extra), "field_type": ftype}
         if not fcfg["dependencies"]["module"]:
             del fcfg["dependencies"]["module"]
         dump(out / ("field.field.%s.%s.%s.yml" % (entity, bundle, name)), fcfg)
-        widget = WIDGET[ftype]
+        widget = extra.get("widget", WIDGET[ftype])
         wsettings = {}
         if widget == "entity_reference_autocomplete":
             wsettings = {"match_operator": "CONTAINS", "match_limit": 10, "size": 60, "placeholder": ""}
@@ -295,7 +298,9 @@ def main():
     for d in (INSTALL, OPTIONAL):
         d.mkdir(parents=True, exist_ok=True)
         for f in d.glob("*.yml"):
-            f.unlink()
+            # Hand-kept settings and build_migrations.py output are not ours to delete.
+            if f.name != "gs_core.settings.yml" and not f.name.startswith("migrate_plus."):
+                f.unlink()
     storages = {}
     for vid, (label, desc, fields) in VOCABS.items():
         dump(INSTALL / ("taxonomy.vocabulary.%s.yml" % vid),
@@ -344,7 +349,7 @@ def main():
               "default_value_callback": "", "settings": fset, "field_type": ftype})
     # User plan tier (freemium gating). Enforced at the edge from a signed token, not by Drupal per request.
     emit_fields("user", "user", [("field_plan_tier", "entity_reference", "Plan tier",
-                                  {"target": ("taxonomy_term", ["gs_plan_tier"])})], storages, OPTIONAL)
+                                  {"target": ("taxonomy_term", ["gs_plan_tier"]), "widget": "options_select"})], storages, OPTIONAL)
     for f in OPTIONAL.glob("core.entity_form_display.user.user.default.yml"):
         f.unlink()  # core owns the user form display; add the widget in the UI or a later update hook.
     for skey, cfg in storages.items():
@@ -362,6 +367,9 @@ def main():
               "dependencies": {"config": [bundle_config_name(entity, bundle)], "module": ["jsonapi_extras"]},
               "id": rid, "disabled": False, "path": path, "resourceType": short, "resourceFields": {}})
     print("wrote", len(list(INSTALL.glob("*.yml"))), "install +", len(list(OPTIONAL.glob("*.yml"))), "optional")
+    # Field descriptions, bundle descriptions and docs/EDITOR-GUIDE.md from the help catalog.
+    import build_help
+    build_help.apply()
 
 
 if __name__ == "__main__":

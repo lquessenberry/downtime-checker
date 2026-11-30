@@ -9,7 +9,7 @@ field_name: field_place
 entity_type: node
 bundle: gs_pin
 label: Place label
-description: ''
+description: 'The place as visitors should read it, from local to country. <span class="gs-more">Example: <code>Jornada del Muerto desert, New Mexico, US</code></span>'
 required: false
 translatable: true
 default_value: []

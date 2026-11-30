@@ -11,7 +11,7 @@ field_name: field_pin_type
 entity_type: node
 bundle: gs_pin
 label: Pin type
-description: ''
+description: 'What kind of point this is. Historical events show dates; places and organizations don&#039;t. <span class="gs-more">Example: <code>Historical event</code></span>'
 required: false
 translatable: false
 default_value: []

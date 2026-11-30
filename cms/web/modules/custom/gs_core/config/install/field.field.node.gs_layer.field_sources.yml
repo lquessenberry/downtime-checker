@@ -10,13 +10,13 @@ field_name: field_sources
 entity_type: node
 bundle: gs_layer
 label: Sources
-description: ''
+description: 'The data sources this layer reads. Start typing a source name; adding one pre-fills the credit line. <span class="gs-more">Retired sources are not offered. If a source&#039;s license forbids commercial use and the layer is on the free (ad-supported) plan, you&#039;ll get a warning on save. Example: <code>ADS-B aircraft (civil hubs)</code></span>'
 required: false
 translatable: false
 default_value: []
 default_value_callback: ''
 settings:
-  handler: default:node
+  handler: gs_contextual
   handler_settings:
     target_bundles:
       gs_data_source: gs_data_source

@@ -9,7 +9,7 @@ field_name: field_rtl
 entity_type: taxonomy_term
 bundle: gs_language
 label: Right-to-left
-description: ''
+description: Tick for right-to-left scripts such as Arabic and Hebrew, so news text is laid out correctly.
 required: false
 translatable: false
 default_value: []

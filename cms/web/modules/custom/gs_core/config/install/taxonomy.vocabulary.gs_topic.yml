@@ -3,6 +3,6 @@ status: true
 dependencies: {}
 name: Topic
 vid: gs_topic
-description: Free topics that tie layers, pins and simulators together for search.
+description: Free topics that tie layers, pins and simulators together in search.
 weight: 0
 new_revision: false

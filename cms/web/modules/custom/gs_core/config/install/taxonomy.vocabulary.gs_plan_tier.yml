@@ -3,6 +3,6 @@ status: true
 dependencies: {}
 name: Plan tier
 vid: gs_plan_tier
-description: Freemium tiers. Everyone sees every layer; tiers decide what can be turned on.
+description: Freemium plans. Everyone sees every layer; the plan decides what can be turned on or run.
 weight: 0
 new_revision: false

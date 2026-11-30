@@ -9,7 +9,7 @@ field_name: field_cadence_seconds
 entity_type: node
 bundle: gs_data_source
 label: Poll cadence (seconds)
-description: ''
+description: 'How often the poller fetches this feed, in seconds. The minimum is 300 (5 minutes). <span class="gs-more">Faster than every 5 minutes is not allowed. The poller runs on a 5-minute cycle and most providers rate-limit us. Use 300 for live traffic, 600-900 for alerts and outages, 3600+ for slow datasets. Only used when access mode is Server poll. Example: <code>300</code></span>'
 required: false
 translatable: false
 default_value: []

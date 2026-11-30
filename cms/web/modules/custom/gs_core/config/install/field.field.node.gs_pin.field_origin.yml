@@ -9,7 +9,7 @@ field_name: field_origin
 entity_type: node
 bundle: gs_pin
 label: Defined in (legacy file)
-description: ''
+description: 'Which legacy app file first defined this pin. Kept for the migration; don&#039;t edit. <span class="gs-more">Example: <code>layers-data/pack-1.json</code></span>'
 required: false
 translatable: true
 default_value: []

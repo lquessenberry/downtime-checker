@@ -9,7 +9,7 @@ field_name: field_render_config
 entity_type: node
 bundle: gs_layer
 label: Render config (JSON)
-description: ''
+description: 'Kind-specific drawing settings as JSON, such as the WMTS layer id or ArcGIS fields. Usually filled by an admin. <span class="gs-more">One JSON object, for example {&quot;layer&quot;: &quot;MODIS_Terra_CorrectedReflectance_TrueColor&quot;} for WMTS or {&quot;where&quot;: &quot;1=1&quot;, &quot;outFields&quot;: &quot;*&quot;} for ArcGIS. Invalid JSON is rejected on save.</span>'
 required: false
 translatable: true
 default_value: []

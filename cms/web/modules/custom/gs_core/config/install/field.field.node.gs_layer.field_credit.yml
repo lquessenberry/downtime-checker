@@ -9,7 +9,7 @@ field_name: field_credit
 entity_type: node
 bundle: gs_layer
 label: Credit line
-description: ''
+description: 'Who to credit, exactly as shown on the globe. Pre-filled from the sources&#039; providers. <span class="gs-more">Example: <code>Wikidata (CC0) / UNESCO / public historical records</code></span>'
 required: false
 translatable: true
 default_value: []

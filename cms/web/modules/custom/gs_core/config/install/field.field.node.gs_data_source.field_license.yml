@@ -10,7 +10,7 @@ field_name: field_license
 entity_type: node
 bundle: gs_data_source
 label: License
-description: ''
+description: The license the data is published under. Pre-filled from the provider; change it if this feed differs. <span class="gs-more">The license&#039;s &quot;commercial use&quot; flag decides whether layers built on this source may run on the free, ad-supported tier and in the partner data API. Non-commercial (NC) licenses keep those layers behind a paid plan.</span>
 required: false
 translatable: false
 default_value: []

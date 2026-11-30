@@ -10,7 +10,7 @@ field_name: field_provider
 entity_type: node
 bundle: gs_data_source
 label: Provider
-description: ''
+description: 'The organization that publishes this feed. Start typing to pick one; choosing it pre-fills the license and terms below. <span class="gs-more">Example: <code>adsb.lol</code></span>'
 required: false
 translatable: false
 default_value: []

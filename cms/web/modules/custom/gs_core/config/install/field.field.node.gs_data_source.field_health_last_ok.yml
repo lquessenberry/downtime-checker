@@ -11,7 +11,7 @@ field_name: field_health_last_ok
 entity_type: node
 bundle: gs_data_source
 label: Last good poll
-description: ''
+description: When the poller last fetched this feed successfully. Filled in by the poller every 15 minutes; you don&#039;t need to edit it.
 required: false
 translatable: false
 default_value: []

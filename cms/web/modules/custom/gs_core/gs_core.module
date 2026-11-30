@@ -68,3 +68,16 @@ function gs_core_cron(): void {
     $storage->delete($storage->loadMultiple($ids));
   }
 }
+
+/**
+ * Implements hook_modules_installed().
+ *
+ * Applies editor help, widgets and the account plan widget once gs_core and
+ * its optional config are installed (not during config sync).
+ */
+function gs_core_modules_installed(array $modules, bool $is_syncing): void {
+  if (!$is_syncing && in_array('gs_core', $modules, TRUE)) {
+    \Drupal::moduleHandler()->loadInclude('gs_core', 'install');
+    gs_core_apply_editor_config();
+  }
+}

@@ -11,7 +11,7 @@ field_name: field_region_type
 entity_type: taxonomy_term
 bundle: gs_region
 label: Region type
-description: ''
+description: 'How big this region is. Countries sit under continents, states under countries. <span class="gs-more">Example: <code>Country</code></span>'
 required: false
 translatable: false
 default_value: []

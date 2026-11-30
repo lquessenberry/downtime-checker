@@ -10,7 +10,7 @@ field_name: field_license
 entity_type: node
 bundle: gs_provider
 label: License
-description: ''
+description: The license most of this provider&#039;s data uses. New data sources from this provider start with it.
 required: false
 translatable: false
 default_value: []

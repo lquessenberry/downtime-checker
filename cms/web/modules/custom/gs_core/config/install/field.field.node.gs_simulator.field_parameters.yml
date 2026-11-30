@@ -9,7 +9,7 @@ field_name: field_parameters
 entity_type: node
 bundle: gs_simulator
 label: Model parameters (JSON)
-description: ''
+description: 'Model parameters as JSON, used to override the app file. Usually left empty. <span class="gs-more">One JSON object, for example {&quot;r0&quot;: 2.5}. Invalid JSON is rejected on save.</span>'
 required: false
 translatable: true
 default_value: []

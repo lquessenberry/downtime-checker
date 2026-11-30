@@ -9,7 +9,7 @@ field_name: field_machine_name
 entity_type: taxonomy_term
 bundle: gs_language
 label: Language code (BCP 47)
-description: ''
+description: 'The BCP 47 language code. It is the suffix of the matching news layer key. <span class="gs-more">Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. Example: <code>es</code></span>'
 required: true
 translatable: true
 default_value: []

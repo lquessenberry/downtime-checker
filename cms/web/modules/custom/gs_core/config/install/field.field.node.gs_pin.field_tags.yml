@@ -10,7 +10,7 @@ field_name: field_tags
 entity_type: node
 bundle: gs_pin
 label: Topics
-description: ''
+description: Topics that link this pin to related layers and simulators. Type a new topic to create it.
 required: false
 translatable: false
 default_value: []
@@ -23,6 +23,6 @@ settings:
     sort:
       field: _none
       direction: ASC
-    auto_create: false
-    auto_create_bundle: ''
+    auto_create: true
+    auto_create_bundle: gs_topic
 field_type: entity_reference

@@ -11,7 +11,7 @@ field_name: field_media_gs_image
 entity_type: media
 bundle: gs_image
 label: Image
-description: ''
+description: Upload a JPG, PNG or WebP image. Add alt text describing what it shows, and credit the source in the name or on the pin.
 required: true
 translatable: true
 default_value: []

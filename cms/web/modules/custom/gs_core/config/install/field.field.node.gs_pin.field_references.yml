@@ -11,7 +11,7 @@ field_name: field_references
 entity_type: node
 bundle: gs_pin
 label: References
-description: ''
+description: 'Links to the sources for the summary. Add at least one for historical events. <span class="gs-more">Example: <code>https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm</code></span>'
 required: false
 translatable: false
 default_value: []

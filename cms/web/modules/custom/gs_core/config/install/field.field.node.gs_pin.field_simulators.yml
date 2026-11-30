@@ -10,7 +10,7 @@ field_name: field_simulators
 entity_type: node
 bundle: gs_pin
 label: Simulators
-description: ''
+description: Simulators that show this pin as a history box.
 required: false
 translatable: false
 default_value: []

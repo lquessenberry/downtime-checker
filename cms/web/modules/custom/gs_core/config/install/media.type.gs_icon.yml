@@ -3,7 +3,7 @@ status: true
 dependencies: {}
 id: gs_icon
 label: Icon / marker / favicon
-description: ''
+description: Small square images used as map markers, layer icons and provider favicons.
 source: image
 queue_thumbnail_downloads: false
 new_revision: true

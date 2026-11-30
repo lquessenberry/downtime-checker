@@ -9,7 +9,7 @@ field_name: field_data_file
 entity_type: node
 bundle: gs_simulator
 label: App data file
-description: ''
+description: 'The app file that holds this simulator&#039;s model. Don&#039;t change it unless the app file moved. <span class="gs-more">Example: <code>sims/items/plague-bubonic.json</code></span>'
 required: false
 translatable: true
 default_value: []

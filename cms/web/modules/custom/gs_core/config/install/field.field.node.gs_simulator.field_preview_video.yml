@@ -10,7 +10,7 @@ field_name: field_preview_video
 entity_type: node
 bundle: gs_simulator
 label: Preview video
-description: ''
+description: A short clip of the simulator, shown to visitors who can&#039;t run it.
 required: false
 translatable: false
 default_value: []

@@ -9,7 +9,7 @@ field_name: field_iso_code
 entity_type: taxonomy_term
 bundle: gs_region
 label: ISO / FIPS code
-description: ''
+description: 'The ISO 3166 code for countries (two letters) or the FIPS code for US states and counties. <span class="gs-more">Example: <code>AF</code></span>'
 required: false
 translatable: true
 default_value: []

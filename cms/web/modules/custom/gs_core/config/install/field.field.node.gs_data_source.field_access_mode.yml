@@ -11,7 +11,7 @@ field_name: field_access_mode
 entity_type: node
 bundle: gs_data_source
 label: Access mode
-description: ''
+description: 'How the app gets this data. This decides which other fields matter. <span class="gs-more">&quot;Server poll&quot; means our poller fetches it on a schedule and writes a snapshot, which is the safe default for rate-limited feeds. &quot;Browser fetches upstream directly&quot; means every visitor calls the provider. &quot;Built offline&quot; means a script builds a static file. &quot;Link only&quot; sources are never fetched. &quot;Candidate&quot; means catalogued but not wired into the app yet. Example: <code>Server poll (poller writes a snapshot)</code></span>'
 required: true
 translatable: false
 default_value: []

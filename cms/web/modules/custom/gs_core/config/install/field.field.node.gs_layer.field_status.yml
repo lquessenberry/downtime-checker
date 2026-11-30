@@ -11,7 +11,7 @@ field_name: field_status
 entity_type: node
 bundle: gs_layer
 label: Status
-description: ''
+description: Whether the layer is live in the app. Only Active layers are exported.
 required: false
 translatable: false
 default_value: []

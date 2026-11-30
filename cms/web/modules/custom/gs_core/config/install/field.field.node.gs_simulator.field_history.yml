@@ -10,13 +10,13 @@ field_name: field_history
 entity_type: node
 bundle: gs_simulator
 label: History boxes
-description: ''
+description: 'History pins shown as &quot;history boxes&quot; next to the simulator (real past events). Start typing a pin name. <span class="gs-more">Example (illustrative): <code>Hiroshima</code></span>'
 required: false
 translatable: false
 default_value: []
 default_value_callback: ''
 settings:
-  handler: default:node
+  handler: gs_contextual
   handler_settings:
     target_bundles:
       gs_pin: gs_pin

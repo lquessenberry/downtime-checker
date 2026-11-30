@@ -9,7 +9,7 @@ field_name: field_storage_path
 entity_type: node
 bundle: gs_data_source
 label: Snapshot path
-description: ''
+description: 'Where the poller writes the snapshot file the app reads. Only for server-polled feeds. <span class="gs-more">Example: <code>data/aircraft-cache.json</code></span>'
 required: false
 translatable: true
 default_value: []

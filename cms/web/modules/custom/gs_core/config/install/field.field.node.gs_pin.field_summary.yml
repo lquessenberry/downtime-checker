@@ -11,7 +11,7 @@ field_name: field_summary
 entity_type: node
 bundle: gs_pin
 label: Summary
-description: ''
+description: 'Two or three factual sentences, shown when a visitor taps the pin. Cite sources below. <span class="gs-more">Example: <code>The first nuclear explosion in history: a test of the plutonium-239 implosion design, at 5:29 a.m. on July 16, 1945.</code></span>'
 required: false
 translatable: true
 default_value: []

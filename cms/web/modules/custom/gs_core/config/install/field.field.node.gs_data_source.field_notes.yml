@@ -11,7 +11,7 @@ field_name: field_notes
 entity_type: node
 bundle: gs_data_source
 label: Notes
-description: ''
+description: 'Anything the next editor should know, such as quirks, contacts or why it is paused. <span class="gs-more">Example: <code>Real-time earthquake feed; cadence near real-time (minutes)</code></span>'
 required: false
 translatable: true
 default_value: []

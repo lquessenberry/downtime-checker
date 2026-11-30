@@ -11,7 +11,7 @@ field_name: field_media_image
 entity_type: media
 bundle: gs_icon
 label: Icon / marker / favicon
-description: ''
+description: Upload a small square PNG or SVG (64 by 64 pixels works well) and describe it in the alt text.
 required: true
 translatable: true
 default_value: []

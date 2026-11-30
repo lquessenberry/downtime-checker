@@ -9,7 +9,7 @@ field_name: field_icon_key
 entity_type: node
 bundle: gs_layer
 label: Icon key (asset set)
-description: ''
+description: 'The marker icon from the app&#039;s icon set, by key. Pre-filled from the layer group. <span class="gs-more">Example (illustrative): <code>aircraft</code></span>'
 required: false
 translatable: true
 default_value: []

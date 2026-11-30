@@ -9,7 +9,7 @@ field_name: field_opt_in
 entity_type: node
 bundle: gs_layer
 label: Opt-in only
-description: ''
+description: Tick if visitors must confirm before turning this layer on. Use it for crime, designation, violence and militia layers.
 required: false
 translatable: false
 default_value: []

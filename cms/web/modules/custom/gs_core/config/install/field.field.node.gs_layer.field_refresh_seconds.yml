@@ -9,7 +9,7 @@ field_name: field_refresh_seconds
 entity_type: node
 bundle: gs_layer
 label: Client refresh (seconds)
-description: ''
+description: 'How often an open app refreshes this layer, in seconds. 0 means only on load. <span class="gs-more">Example: <code>300</code></span>'
 required: false
 translatable: false
 default_value: []

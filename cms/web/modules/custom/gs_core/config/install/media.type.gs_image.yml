@@ -3,7 +3,7 @@ status: true
 dependencies: {}
 id: gs_image
 label: Image
-description: ''
+description: Photos and maps shown in pin panels and history boxes.
 source: image
 queue_thumbnail_downloads: false
 new_revision: true

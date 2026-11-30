@@ -9,7 +9,7 @@ field_name: field_sim_group
 entity_type: node
 bundle: gs_simulator
 label: Group
-description: ''
+description: 'The heading it is grouped under in the picker. <span class="gs-more">Example: <code>disease</code></span>'
 required: false
 translatable: true
 default_value: []

@@ -4,7 +4,7 @@
   "license": "GPL-2.0-or-later",
   "description": "Playwright + node:test checks for the gs_admin theme and gs_admin_ux module.",
   "scripts": {
-    "test:unit": "node --test unit/*.test.mjs && php unit/php-helpers.test.php",
+    "test:unit": "node --test unit/*.test.mjs && php unit/php-helpers.test.php && php unit/field-help.test.php",
     "test:e2e": "playwright test"
   },
   "devDependencies": {

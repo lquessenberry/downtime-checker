@@ -9,7 +9,7 @@ field_name: field_is_designator
 entity_type: node
 bundle: gs_provider
 label: Is a designator
-description: ''
+description: 'Tick if this body officially designates or lists groups (sanctions, terrorist lists). Its name is then shown on every designation mark. <span class="gs-more">Example: <code>UN Security Council</code></span>'
 required: false
 translatable: false
 default_value: []

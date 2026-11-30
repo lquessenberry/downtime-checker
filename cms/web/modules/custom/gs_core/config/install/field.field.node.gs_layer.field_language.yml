@@ -10,7 +10,7 @@ field_name: field_language
 entity_type: node
 bundle: gs_layer
 label: Language
-description: ''
+description: 'The language of a Live World News layer. Only shown for news layers; filled in from the layer key (news-es is Spanish). <span class="gs-more">Example: <code>Spanish</code></span>'
 required: false
 translatable: false
 default_value: []

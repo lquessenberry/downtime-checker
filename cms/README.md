@@ -12,6 +12,8 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
 - `web/modules/custom/gs_core/`: the model as installable config, the analytics entity and seed migrations.
 - `scripts/build_seed.py`: reads the app's existing catalogs (read-only) and writes `gs_core/seed/*.json`.
 - `scripts/build_config.py`, `scripts/build_migrations.py`: generate the gs_core YAML from one spec.
+- `docs/EDITOR-GUIDE.md`: what every field on every edit screen means and how to fill it in. Generated with the
+  field descriptions from `gs_core/help/editor-help.yml` by `scripts/build_help.py`.
 - `scripts/install-test.sh`: throwaway SQLite install, seed import and JSON:API smoke test.
 - `web/themes/custom/gs_admin/` + `web/modules/custom/gs_admin_ux/`: the custom admin theme (no Gin) and its
   touch-gesture companion; `docs/ADMIN-THEME.md`, `scripts/admin-theme-test.sh` (unit + Playwright).
@@ -46,11 +48,17 @@ scripts/install-test.sh
 
 ```bash
 python3 cms/scripts/build_seed.py        # after the app's catalogs change
-python3 cms/scripts/build_config.py      # after editing the field spec
+python3 cms/scripts/build_config.py      # after editing the field spec (also runs build_help.py)
+python3 cms/scripts/build_help.py        # after editing gs_core/help/editor-help.yml
 python3 cms/scripts/build_migrations.py  # after editing the migration spec
 ```
 
 Generated YAML and seed JSON are committed so reviewers can read them. Don't hand-edit them.
+
+Field help lives in one catalog, `web/modules/custom/gs_core/help/editor-help.yml`. `build_help.py`
+writes it into the field config descriptions and `docs/EDITOR-GUIDE.md`, and fails if any field lacks
+help. On an existing site, `drush updb` (gs_core_update_11001) applies it, and `gs_core_apply_editor_config()`
+can be run again at any time; it only changes descriptions, widgets and handlers, never content.
 
 ## JSON:API
 
