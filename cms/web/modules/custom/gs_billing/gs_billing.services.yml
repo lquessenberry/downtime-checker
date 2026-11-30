@@ -1,0 +1,7 @@
+services:
+  gs_billing.billing:
+    class: Drupal\gs_billing\Billing
+    arguments: ['@entity_type.manager', '@datetime.time', '@config.factory', '@logger.channel.gs_billing', '@gs_crm.crm']
+  logger.channel.gs_billing:
+    parent: logger.channel_base
+    arguments: ['gs_billing']
