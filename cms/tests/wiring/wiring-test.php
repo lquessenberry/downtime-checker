@@ -68,6 +68,7 @@ $ok('/api/aircraft is filled by the aircraft poller job', $ep && $ep->get('field
 $eox = $nodes->loadByProperties(['type' => 'gs_basemap', 'field_machine_name' => 'basemap-sentinel']);
 $eox = reset($eox);
 $ok('Sentinel-2 (EOX) basemap is marked non-commercial', $eox && $eox->get('field_license')->entity && !$eox->get('field_license')->entity->get('field_commercial_use')->value);
+$ok('Sentinel-2 (EOX) basemap is retired (disabled everywhere)', $eox && ($eox->get('field_status')->value ?: 'active') !== 'active');
 $linked = (int) $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_data_source')->exists('field_license')->count()->execute();
 $ok('at least 100 data sources linked to a license term', $linked >= 100, (string) $linked);
 
@@ -101,6 +102,7 @@ $ok('poll-mil keeps its 900 s floor in the export', ($jobs['poll-mil']['min_cade
 $kinds = array_unique(array_column($rt['endpoints'] ?? [], 'kind'));
 $ok('no write or control endpoint is exported', !array_intersect($kinds, ['write', 'control']), implode(',', $kinds));
 $ok('basemaps exported (active only)', count($rt['basemaps'] ?? []) >= 3, (string) count($rt['basemaps'] ?? []));
+$ok('EOX Sentinel-2 is not in the exported basemap list', !in_array('sentinel', array_column($rt['basemaps'] ?? [], 'key'), TRUE));
 $flags = (array) ($rt['flags'] ?? []);
 $ok('CMS-only flags stay out of the export', !array_filter($flags, static fn ($f) => ($f['scope'] ?? '') === 'cms'));
 $ui = (array) ($files['i18n.en']['strings']['ui'] ?? []);

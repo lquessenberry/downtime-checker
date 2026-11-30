@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for gs_wiring.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Disable the EOX Sentinel-2 basemap (CC BY-NC-SA, non-commercial).
+ */
+function gs_wiring_update_11001(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $nodes = $storage->loadByProperties(['type' => 'gs_basemap', 'field_machine_name' => 'basemap-sentinel']);
+  $n = reset($nodes);
+  if (!$n) {
+    return (string) t('EOX Sentinel-2 basemap was not found.');
+  }
+  if (($n->get('field_status')->value ?: 'active') !== 'active') {
+    return (string) t('EOX Sentinel-2 basemap was already @s.', ['@s' => $n->get('field_status')->value]);
+  }
+  $n->set('field_status', 'retired');
+  $n->set('field_notes', 'DISABLED (t130u): EOX Sentinel-2 cloudless is CC BY-NC-SA (non-commercial). Turned off everywhere; not in runtime.basemaps. Do not re-enable without a commercial licence.');
+  $n->setNewRevision(TRUE);
+  $n->setRevisionLogMessage('gs_wiring 11001: retire EOX Sentinel-2 basemap (non-commercial).');
+  $n->save();
+  return (string) t('EOX Sentinel-2 basemap set to retired (no longer exported).');
+}
