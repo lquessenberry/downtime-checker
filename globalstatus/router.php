@@ -2207,22 +2207,99 @@ function disease_points($raw)
     return $points;
 }
 
-function disease_snapshot()
+function disease_source()
+{
+    return array(
+        'source' => 'healthmap.org',
+        'sourceUrl' => 'https://www.healthmap.org/en/',
+        'attribution' => "Boston Children's Hospital / healthmap.org. Alerts are cached on the server and served to clients; visitor requests never reach HealthMap.",
+    );
+}
+
+function disease_decorate($payload)
+{
+    $meta = disease_source();
+    if (!is_array($payload)) {
+        $payload = array();
+    }
+    $payload['source'] = $meta['source'];
+    $payload['sourceUrl'] = $meta['sourceUrl'];
+    $payload['attribution'] = $meta['attribution'];
+    return $payload;
+}
+
+function disease_cache_file()
 {
     global $dataDir;
-    return outbreak_lock('disease', function () use ($dataDir) {
-        return outbreak_cached(
-            $dataDir . '/disease-cache.json',
-            300,
+    return $dataDir . '/disease-cache.json';
+}
+
+function disease_ttl()
+{
+    return function_exists('gsa_source_base_ttl') ? gsa_source_base_ttl('disease') : 300;
+}
+
+/**
+ * HTTP visitors only ever read the poller cache. This never fetches HealthMap,
+ * even if GSA_RUNNER is somehow set on a web request.
+ */
+function disease_snapshot()
+{
+    $meta = disease_source();
+    $file = disease_cache_file();
+    $ttl = disease_ttl();
+    // Force a cache read even in runner mode: snapshot is never a pass-through.
+    $served = null;
+    if (is_file($file)) {
+        $cached = json_decode((string) file_get_contents($file), true);
+        if (is_array($cached)) {
+            $fetched = (int) ($cached['fetchedAt'] ?? 0);
+            unset($cached['fetchedAt']);
+            $cached['stale'] = $fetched <= 0 || (time() - $fetched) >= $ttl;
+            $cached['ageSec'] = $fetched > 0 ? max(0, time() - $fetched) : null;
+            $served = disease_decorate($cached);
+        }
+    }
+    if ($served !== null) {
+        return $served;
+    }
+    return disease_decorate(array(
+        'updated' => null,
+        'stale' => true,
+        'error' => 'Awaiting poller',
+        'count' => 0,
+        'points' => array(),
+    ));
+}
+
+/**
+ * Poller-only HealthMap fetch, at the existing cadence floor (300 s).
+ */
+function disease_refresh()
+{
+    if (!function_exists('gsa_runner_mode') || !gsa_runner_mode()) {
+        return disease_snapshot();
+    }
+    $meta = disease_source();
+    return outbreak_lock('disease', function () use ($meta) {
+        $file = disease_cache_file();
+        $ttl = disease_ttl();
+        return disease_decorate(outbreak_cached(
+            $file,
+            $ttl,
             function () {
-                $query = 'category%5B%5D=1&category%5B%5D=2&category%5B%5D=29&time_interval=1%20week&heatscore=1';
-                $raw = outbreak_fetch('https://www.healthmap.org/getAlerts.php?' . $query, 25);
+                if (isset($GLOBALS['gsa_disease_fetch_hook']) && is_callable($GLOBALS['gsa_disease_fetch_hook'])) {
+                    $raw = $GLOBALS['gsa_disease_fetch_hook']();
+                } else {
+                    $query = 'category%5B%5D=1&category%5B%5D=2&category%5B%5D=29&time_interval=1%20week&heatscore=1';
+                    $raw = outbreak_fetch('https://www.healthmap.org/getAlerts.php?' . $query, 25);
+                }
                 return disease_points($raw);
             },
             'HealthMap did not answer',
-            'healthmap.org',
-            'https://www.healthmap.org/en/'
-        );
+            $meta['source'],
+            $meta['sourceUrl']
+        ));
     });
 }
 

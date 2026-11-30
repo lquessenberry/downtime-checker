@@ -92,6 +92,6 @@ Do not cron designation dumps into git. Source addresses stay on the claim. NUCL
 - Esri World Imagery, Street Map, and Terrain3D are not required defaults (cycles 11 and 14). Terrarium + OSM replace them.
 - No Cesium ion key. No Mapbox GL JS v2+. See `docs/NO-PAID-LICENSES.md`.
 - Uniden HPDB is the public BT885 Update Manager dump.
-- HealthMap: credit Boston Children's Hospital / healthmap.org. Aggregates news, ProMED, WHO, etc.
+- HealthMap: credit Boston Children's Hospital / healthmap.org. Aggregates news, ProMED, WHO, etc. The poller fetches at most every 5 minutes (300 s floor) and writes `data/disease-cache.json`; `/api/disease` only serves that cache. Visitor requests never reach HealthMap (t130u).
 - GIDEON: credit gideononline.com. Public events feed is free to view; bulk licensed API is not. Do not scrape the paid app UI.
 - Do not use ADS-B Exchange as a bulk API. Do not store church FTP logins.
