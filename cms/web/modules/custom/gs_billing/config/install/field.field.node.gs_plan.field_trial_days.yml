@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_trial_days
+  - node.type.gs_plan
+id: node.gs_plan.field_trial_days
+field_name: field_trial_days
+entity_type: node
+bundle: gs_plan
+label: Free trial (days)
+description: 'Days free before the first charge. 0 or empty charges at sign-up. <span class="gs-more">Example: <code>14</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

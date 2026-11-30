@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_invoice
+  - node.type.gs_payment
+  - node.type.gs_invoice
+id: node.gs_payment.field_invoice
+field_name: field_invoice
+entity_type: node
+bundle: gs_payment
+label: Invoice
+description: The invoice this pays.
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_invoice: gs_invoice
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

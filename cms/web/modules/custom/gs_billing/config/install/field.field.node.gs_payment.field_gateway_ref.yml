@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_gateway_ref
+  - node.type.gs_payment
+id: node.gs_payment.field_gateway_ref
+field_name: field_gateway_ref
+entity_type: node
+bundle: gs_payment
+label: Payment reference
+description: 'Bank, cheque or test reference. Never a card number. <span class="gs-more">Example: <code>TEST-1734</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

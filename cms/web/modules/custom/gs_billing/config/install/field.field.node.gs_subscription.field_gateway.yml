@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_gateway
+  - node.type.gs_subscription
+  module:
+  - options
+id: node.gs_subscription.field_gateway
+field_name: field_gateway
+entity_type: node
+bundle: gs_subscription
+label: Payment method
+description: 'How money is taken. Test charges nothing (an email containing &#039;decline&#039; fails, for practice); Manual means staff record the payment by hand. Card processing is not connected yet. <span class="gs-more">Example: <code>test</code></span>'
+required: true
+translatable: false
+default_value:
+- value: test
+default_value_callback: ''
+settings: {}
+field_type: list_string

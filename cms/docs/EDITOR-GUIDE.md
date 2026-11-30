@@ -21,6 +21,11 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Layer](#layer)
 - [Simulator](#simulator)
 - [Pin / historical event](#pin--historical-event)
+- [Plan](#plan)
+- [Subscription](#subscription)
+- [Invoice](#invoice)
+- [Payment](#payment)
+- [Coupon](#coupon)
 - [Contact](#contact)
 - [Organization](#organization)
 - [Opportunity](#opportunity)
@@ -285,6 +290,156 @@ A pin is one curated point on the globe, such as a historical event (Trinity tes
 | **Order in its layer** `field_weight` | The pin's position in its layer's list. Lower numbers come first; the import keeps the app's original order. | `0` |
 | **End year** `field_year_end` | The year it ended, if it spans years. Leave empty for single events. | `1945` |
 | **Start year (negative = BCE)** `field_year_start` | The year it started, as a number for timelines and sorting. Use negative numbers for BCE. | `1945` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Plan
+
+_Content, `gs_plan`_
+
+Something people can subscribe to: a price, how often it bills, an optional free trial, and the app access it unlocks (a plan tier). Active plans show on /pricing.
+
+**Checklist**
+
+- [ ] Price is in US cents (900 = $9.00)
+- [ ] Pick the plan tier it unlocks in the app
+- [ ] Pause a plan instead of deleting it: existing subscribers keep it
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Bills every** `field_billing_interval` | How often the subscription renews. | `month` |
+| **Description** `field_body_md` | One or two sentences under the plan name on /pricing (Markdown). | `Every layer, every simulator, and alerts for your county.` |
+| **What's included** `field_features` | One feature per line. Shown as a list on /pricing. | `All 617 layers Unlimited simulator runs` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Unlocks plan tier** `field_min_tier` | The app access a paying subscriber's account gets. It goes back to Free when the subscription ends. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Price (cents)** `field_price_cents` | Price per billing period in US cents. 900 means $9.00. 0 makes a free plan. | `900` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Free trial (days)** `field_trial_days` | Days free before the first charge. 0 or empty charges at sign-up. | `14` |
+| **Order** `field_weight` | Lower numbers list first within a section. Leave empty for alphabetical. | `0` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Subscription
+
+_Content, `gs_subscription`_
+
+One customer on one plan. Renewals, invoices and the account's plan tier are handled on cron. Private billing data: only billing staff can see it.
+
+**Checklist**
+
+- [ ] To cancel, tick 'Cancel at period end' (they keep access until then)
+- [ ] Link the user account so the app unlocks
+- [ ] Never paste card details anywhere
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **User account** `field_account` | The CMS user account whose plan tier this subscription sets. Optional while the app has no sign-in. |  |
+| **Cancel at period end** `field_cancel_at_period_end` | Ticked when they cancel: access continues until 'Paid through', then it ends without another charge. |  |
+| **Contact** `field_contact` | The customer in the CRM. Sign-ups link it automatically. |  |
+| **Coupon** `field_coupon` | The discount applied to every invoice, if any. |  |
+| **Ended** `field_ended_on` | When it was canceled or expired. Used for churn in the revenue report. |  |
+| **Payment method** `field_gateway` | How money is taken. Test charges nothing (an email containing 'decline' fails, for practice); Manual means staff record the payment by hand. Card processing is not connected yet. | `test` |
+| **Payment reference** `field_gateway_ref` | The processor's customer or subscription ID, when a card processor is connected. Empty in test mode. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Paid through** `field_period_end` | The end of the current paid (or trial) period. Renewal runs after this. |  |
+| **Plan** `field_plan` | What they subscribed to. |  |
+| **Started** `field_starts_on` | When the subscription began. |  |
+| **Status** `field_sub_status` | Set by renewals and payments. Change it by hand only to fix a mistake. | `active` |
+| **Trial ends** `field_trial_ends_on` | When the free trial ends and the first charge is due. |  |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Invoice
+
+_Content, `gs_invoice`_
+
+A bill for one period of a subscription. Created on sign-up and on each renewal; marked Paid when a payment is recorded against it.
+
+**Checklist**
+
+- [ ] Never edit the amount of a paid invoice: void it and issue a new one
+- [ ] Record bank transfers as a Payment, not by changing the status
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Amount (cents)** `field_amount_cents` | Amount due in US cents, after any coupon. | `900` |
+| **Contact** `field_contact` | Who is billed. |  |
+| **Due** `field_due_on` | When payment is due. Subscriptions expire if it stays unpaid past the grace period. |  |
+| **Status** `field_invoice_status` | Open until paid. Void cancels it. | `open` |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Paid on** `field_paid_on` | Set automatically when a completed payment is recorded. |  |
+| **Paid through** `field_period_end` | End of the period this invoice pays for. |  |
+| **Period from** `field_period_start` | Start of the period this invoice pays for. |  |
+| **Subscription** `field_subscription` | Which subscription this bills. |  |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Payment
+
+_Content, `gs_payment`_
+
+Money received (or a failed attempt) against an invoice. Test payments are written automatically; record manual payments here by hand. Saving a completed payment marks the invoice paid and renews the subscription.
+
+**Checklist**
+
+- [ ] Amount matches the invoice
+- [ ] Reference is the bank or cheque reference, never a card number
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Amount (cents)** `field_amount_cents` | Amount received in US cents. | `900` |
+| **Payment method** `field_gateway` | How money is taken. Test charges nothing (an email containing 'decline' fails, for practice); Manual means staff record the payment by hand. Card processing is not connected yet. | `test` |
+| **Payment reference** `field_gateway_ref` | Bank, cheque or test reference. Never a card number. | `TEST-1734` |
+| **Invoice** `field_invoice` | The invoice this pays. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **When** `field_occurred_on` | When the money arrived (UTC). |  |
+| **Result** `field_payment_status` | Completed marks the invoice paid. Failed is kept for the record. | `completed` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Coupon
+
+_Content, `gs_coupon`_
+
+A discount code for /subscribe. Percent off or a fixed amount off every invoice, optionally limited to some plans, a number of uses or an end date.
+
+**Checklist**
+
+- [ ] Machine name is the code people type (lowercase)
+- [ ] Set an end date or a use limit
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Amount off (cents)** `field_amount_off_cents` | Fixed discount in US cents per invoice. | `500` |
+| **Ends** `field_ends_on` | Last day the code can be used for new sign-ups. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Use limit** `field_max_uses` | How many sign-ups can use it. Empty or 0 means no limit. | `100` |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Percent off** `field_percent_off` | Whole-number discount, 0–100. Applied before any amount off. | `20` |
+| **Plans** `field_plans` | Plans the code works on. Empty means every plan. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Times used** `field_uses` | Counted automatically at sign-up. | `0` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |

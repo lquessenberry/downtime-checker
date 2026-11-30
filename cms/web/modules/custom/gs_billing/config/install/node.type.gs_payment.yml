@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_billing
+name: Payment
+type: gs_payment
+description: Money received (or a failed attempt) against an invoice.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

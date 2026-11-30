@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_cancel_at_period_end
+  - node.type.gs_subscription
+id: node.gs_subscription.field_cancel_at_period_end
+field_name: field_cancel_at_period_end
+entity_type: node
+bundle: gs_subscription
+label: Cancel at period end
+description: 'Ticked when they cancel: access continues until &#039;Paid through&#039;, then it ends without another charge.'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

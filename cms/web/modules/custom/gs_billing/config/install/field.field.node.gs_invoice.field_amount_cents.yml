@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_amount_cents
+  - node.type.gs_invoice
+id: node.gs_invoice.field_amount_cents
+field_name: field_amount_cents
+entity_type: node
+bundle: gs_invoice
+label: Amount (cents)
+description: 'Amount due in US cents, after any coupon. <span class="gs-more">Example: <code>900</code></span>'
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

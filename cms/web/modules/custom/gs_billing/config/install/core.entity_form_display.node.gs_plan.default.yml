@@ -1,0 +1,92 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_plan.field_billing_interval
+  - field.field.node.gs_plan.field_body_md
+  - field.field.node.gs_plan.field_features
+  - field.field.node.gs_plan.field_machine_name
+  - field.field.node.gs_plan.field_min_tier
+  - field.field.node.gs_plan.field_notes
+  - field.field.node.gs_plan.field_price_cents
+  - field.field.node.gs_plan.field_status
+  - field.field.node.gs_plan.field_trial_days
+  - field.field.node.gs_plan.field_weight
+  - node.type.gs_plan
+  module:
+  - options
+  - text
+id: node.gs_plan.default
+targetEntityType: node
+bundle: gs_plan
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_body_md:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_features:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_price_cents:
+    type: number
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_billing_interval:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_trial_days:
+    type: number
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_min_tier:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_weight:
+    type: number
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_billing
+name: Coupon
+type: gs_coupon
+description: A discount code for /subscribe.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false
