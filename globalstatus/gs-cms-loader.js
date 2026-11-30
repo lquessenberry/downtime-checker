@@ -133,7 +133,11 @@
   root.GsCms = api;
   // Revalidate after the globe is up; never compete with first paint.
   if (api.base && !disabled()) {
-    var go = function () { (root.requestIdleCallback || function (f) { setTimeout(f, 2000); })(refresh); };
+    var go = function () {
+      // Cesium keeps the main thread busy, so idle may never come: cap the wait.
+      if (root.requestIdleCallback) root.requestIdleCallback(refresh, { timeout: 5000 });
+      else setTimeout(refresh, 2000);
+    };
     if (doc && doc.readyState === "complete") go();
     else if (root.addEventListener) root.addEventListener("load", go);
   }
