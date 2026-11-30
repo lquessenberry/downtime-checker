@@ -281,6 +281,33 @@ defined('GSA_AIRCRAFT_PRUNE_MS') || define('GSA_AIRCRAFT_PRUNE_MS', 15 * 60 * 10
 defined('GSA_AIRCRAFT_CAP') || define('GSA_AIRCRAFT_CAP', 2500);
 defined('GSA_AIRCRAFT_MIL_SEC') || define('GSA_AIRCRAFT_MIL_SEC', 15 * 60);
 defined('GSA_AIRCRAFT_STALE_SEC') || define('GSA_AIRCRAFT_STALE_SEC', 20 * 60);
+// adsb.lol requests per UTC day, civilian + military together (Lee: stay under
+// 500, about 480 at most). Civilian pulls are paced so the budget lasts the day.
+defined('GSA_ADSB_DAILY_BUDGET') || define('GSA_ADSB_DAILY_BUDGET', 480);
+defined('GSA_ADSB_MIN_GAP_SEC') || define('GSA_ADSB_MIN_GAP_SEC', 180);
+
+// Daily request guard: NULL when a request may go out now, else the reason.
+// Military pulls (15 min) only need the budget; civilian pulls also keep an
+// even pace: at least 3 minutes apart, and never faster than the seconds left
+// in the UTC day divided by the requests left.
+function gsa_adsb_guard($state, $tag, $now)
+{
+    $used = (int) ($state['requests'] ?? 0);
+    $left = GSA_ADSB_DAILY_BUDGET - $used;
+    if ($left <= 0) {
+        return 'daily budget reached (' . GSA_ADSB_DAILY_BUDGET . ' requests)';
+    }
+    if ($tag === 'mil') {
+        return null;
+    }
+    $last = (int) ($state['civLastAt'] ?? 0);
+    if ($last <= 0) {
+        return null;
+    }
+    $endOfDay = (int) gmmktime(0, 0, 0, (int) gmdate('n', $now), (int) gmdate('j', $now) + 1, (int) gmdate('Y', $now));
+    $gap = max(GSA_ADSB_MIN_GAP_SEC, (int) floor(($endOfDay - $now) / $left));
+    return ($now - $last) < $gap ? 'paced (next pull in ' . ($gap - ($now - $last)) . ' s)' : null;
+}
 
 function gsa_aircraft_cache_file()
 {
@@ -519,6 +546,20 @@ function gsa_adsb_fetch($url, $tag)
             'url' => $url,
         );
     }
+    $why = gsa_adsb_guard($state, $tag, $now);
+    if ($why !== null) {
+        return array(
+            'ok' => false,
+            'skipped' => true,
+            'code' => 0,
+            'error' => 'adsb.lol ' . $why,
+            'budget' => GSA_ADSB_DAILY_BUDGET,
+            'requests' => (int) $state['requests'],
+            'raw' => null,
+            'tag' => $tag,
+            'url' => $url,
+        );
+    }
     $mock = (string) ($GLOBALS['GSA_ADSB_MOCK'] ?? '');
     if ($mock === '429') {
         $state['retryAfter'] = $now + 120;
@@ -564,6 +605,9 @@ function gsa_adsb_fetch($url, $tag)
     $err = curl_error($ch);
     curl_close($ch);
     $state['requests'] = (int) $state['requests'] + 1;
+    if ($tag !== 'mil') {
+        $state['civLastAt'] = $now;
+    }
     $state['last'][] = array('at' => gmdate('Y-m-d\TH:i:s\Z'), 'tag' => $tag, 'url' => $url, 'code' => $code);
     if (count($state['last']) > 12) {
         $state['last'] = array_slice($state['last'], -12);
@@ -639,7 +683,8 @@ function gsa_aircraft_refresh_locked($opts)
     $mil = null;
     $milStatus = 'skipped';
     if ($milDue) {
-        if (!empty($civil['skipped']) || (!empty($civil['code']) && (int) $civil['code'] === 429)) {
+        // Back off mil only for Retry-After / 429; a paced civilian pull is not a refusal.
+        if ((!empty($civil['skipped']) && !isset($civil['budget'])) || (!empty($civil['code']) && (int) $civil['code'] === 429)) {
             $milStatus = 'backed-off';
         } else {
             $mil = gsa_adsb_fetch('https://api.adsb.lol/v2/mil', 'mil');
@@ -671,7 +716,8 @@ function gsa_aircraft_refresh_locked($opts)
     }
 
     $errors = array();
-    if (!empty($civil['error'])) {
+    $paced = !empty($civil['skipped']) && isset($civil['budget']) && strpos((string) $civil['error'], 'adsb.lol paced') === 0;
+    if (!empty($civil['error']) && !$paced) {
         $errors[] = $job['tag'] . ': ' . $civil['error'];
     }
     if ($mil && !empty($mil['error'])) {
@@ -711,7 +757,7 @@ function gsa_aircraft_refresh_locked($opts)
         'source' => implode(' · ', $sourceBits),
         'sourceUrl' => $job['url'],
         'error' => $got ? null : $error,
-        'stale' => !$got,
+        'stale' => !$got && !$paced,
     );
     list($layer, $put) = gsa_aircraft_publish($map, $meta);
     $state = gsa_adsb_state_read();
@@ -727,7 +773,9 @@ function gsa_aircraft_refresh_locked($opts)
         'retryAfter' => (int) ($state['retryAfter'] ?? 0),
         'remaining' => $civil['remaining'] ?? ($mil['remaining'] ?? null),
         'error' => $error,
-        'stale' => !$got,
+        'stale' => !$got && !$paced,
+        'paced' => $paced,
+        'budget' => GSA_ADSB_DAILY_BUDGET,
         'bytes' => $put['bytes'] ?? 0,
         'attribution' => 'adsb.lol (ODbL 1.0)',
     );

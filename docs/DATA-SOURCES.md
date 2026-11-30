@@ -41,7 +41,7 @@ the repository **default branch**. The fork default is `feat/globalstatus-prod`.
 
 | Layer | Upstream | Poll | Why not git |
 | --- | --- | --- | --- |
-| AIR | [adsb.lol](https://api.adsb.lol) v2 (`/v2/mil`, hubs, LADD, PIA, 7700). Fallback [OpenSky](https://opensky-network.org/api/states/all). Optional `ADS_B_FEEDER_URL`. | 3 min unkeyed / 45 s with `ADSB_LOL_API_KEY` | 500 req/day unkeyed. Positions go stale in minutes. |
+| AIR | [adsb.lol](https://api.adsb.lol) v2 (`/v2/mil`, hubs, LADD, PIA, 7700). Fallback [OpenSky](https://opensky-network.org/api/states/all). Optional `ADS_B_FEEDER_URL`. | 3 min civilian (rotating), 15 min `/v2/mil`; at most 480 requests per UTC day (`GSA_ADSB_DAILY_BUDGET`, paced evenly). 45 s with `ADSB_LOL_API_KEY` | 500 req/day unkeyed. Positions go stale in minutes. |
 | AIS | Finnish Digitraffic `https://meri.digitraffic.fi/api/ais/v1/locations`. Optional `wss://stream.aisstream.io` with `AISSTREAM_API_KEY`. | 20 s REST | Live ship tracks. |
 | JAM | `https://api.gpsinterference.com/v1/interference/latest` | 20 min | Live dots. gpsjam.org hexes are the static pack above. |
 | Outages | DOE/ORNL ODIN `https://odin.ornl.gov/odi?format=JSON&view=county`; UKPN / NPG / NGED open data; Hydro-Québec markers | PHP cache in `globalstatus/data/outages-cache.json` | Runtime on GoDaddy. |

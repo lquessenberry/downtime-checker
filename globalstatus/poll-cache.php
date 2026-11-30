@@ -118,7 +118,7 @@ function gsa_source_from_file($file)
 function gsa_source_base_ttl($name)
 {
     static $ttls = array(
-        'aircraft' => 300,
+        'aircraft' => 180,
         'jamming' => 900,
         'mil' => 900,
         'outages' => 600,
@@ -143,13 +143,26 @@ function gsa_source_base_ttl($name)
     );
     $base = $ttls[$name] ?? 300;
     // Editors set cadences in the CMS (gs_wiring job "poll-<name>"). Slower is
-    // always allowed; never faster than 300 s, or 900 s for mil and jamming.
+    // always allowed; never faster than the floor (gsa_source_floor).
     $cms = gsa_cms_job_cadences();
     if (isset($cms['poll-' . $name])) {
-        $floor = ($name === 'mil' || $name === 'jamming') ? 900 : 300;
-        return min(86400, max($floor, (int) $cms['poll-' . $name]));
+        return min(86400, max(gsa_source_floor($name), (int) $cms['poll-' . $name]));
     }
-    return $base;
+    return max(gsa_source_floor($name), $base);
+}
+
+// Fastest any source may poll (Lee, 30 Nov 2026): aircraft every 3 minutes
+// (adsb.lol stays under its daily budget, see GSA_ADSB_DAILY_BUDGET), military
+// aircraft and GPS jamming every 15 minutes, everything else every 5 minutes.
+function gsa_source_floor($name)
+{
+    if ($name === 'aircraft') {
+        return 180;
+    }
+    if ($name === 'mil' || $name === 'jamming') {
+        return 900;
+    }
+    return 300;
 }
 
 // Job cadences from the CMS static export (runtime.json), stage only: set
@@ -499,7 +512,7 @@ function gsa_cadence_note($name, $hash, $changed, $extra = array())
 
 function gsa_adaptive_ttl($name)
 {
-    $base = max(300, gsa_source_base_ttl($name));
+    $base = max(gsa_source_floor($name), gsa_source_base_ttl($name));
     if ($name === 'grid') {
         return $base;
     }
