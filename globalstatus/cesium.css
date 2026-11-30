@@ -1357,14 +1357,65 @@ button:hover { border-color: #9fd4e2; }
     line-height: 22px;
   }
   .aircraft-card { width: min(340px, calc(100vw - 16px)); max-height: calc(100dvh - 170px); }
-  .selected {
-    left: 8px;
-    right: 56px;
-    width: auto;
+  .selected,
+  .outage-card,
+  .conflict-card,
+  .aircraft-card,
+  .hz-card {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
     max-width: none;
-    bottom: 8px;
-    max-height: calc(100% - 64px);
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
+  .selected,
+  .outage-card,
+  .aircraft-card {
+    background: #0b1218;
+  }
+  .hz-card { background: #0b1218; }
+  body:has(#hz-card:not([hidden]), #selected:not([hidden]), #outage-card:not([hidden]), #hunger-card:not([hidden]), #conflict-card:not([hidden]), #aircraft-card:not([hidden])) .hud-top,
+  body:has(#hz-card:not([hidden]), #selected:not([hidden]), #outage-card:not([hidden]), #hunger-card:not([hidden]), #conflict-card:not([hidden]), #aircraft-card:not([hidden])) .hud-bot {
+    display: none;
+  }
+  .selected-body {
+    flex: 1 1 auto;
+    padding: calc(56px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .outage-card,
+  .conflict-card,
+  .aircraft-card {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)) 16px;
+  }
+  #selected-close {
+    top: calc(2px + env(safe-area-inset-top, 0px));
+    right: 4px;
+    z-index: 7;
+  }
+  .outage-card #outage-close,
+  .outage-card #hunger-close {
+    top: calc(2px + env(safe-area-inset-top, 0px));
+    right: 4px;
+    z-index: 7;
+  }
+  .conflict-card #cc-close {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    z-index: 7;
+  }
+  .cc-photo-wrap img { height: auto; max-height: 40vh; object-position: top center; }
   /* Hide the HUD and VIEW panel while a pin card is open so they cannot sit on top of the card or the button row. */
   .stage:has(#selected:not([hidden])) .stage-meta,
   .stage:has(#outage-card:not([hidden])) .stage-meta,
@@ -1459,9 +1510,10 @@ button:hover { border-color: #9fd4e2; }
     left: 8px;
     right: 8px;
     top: auto;
-    bottom: calc(8px + env(safe-area-inset-bottom));
+    bottom: calc(44px + env(safe-area-inset-bottom, 0px));
     width: auto;
-    max-height: min(46vh, calc(100% - 16px));
+    height: auto;
+    max-height: 50vh;
   }
   .effects-results.mobile-sheet {
     left: 8px !important;
@@ -1724,10 +1776,14 @@ button:hover { border-color: #9fd4e2; }
      header, immediately left of the × (moved there by cesium.js). */
   .effects-reopen.is-docked-to-card {
     left: auto;
-    top: 2px;
+    top: calc(2px + env(safe-area-inset-top, 0px));
     right: 46px;
     z-index: 6;
     gap: 4px;
+  }
+  .hz-card-head .effects-reopen.is-docked-to-card,
+  .ac-top .effects-reopen.is-docked-to-card {
+    top: 2px;
   }
   .effects-reopen.is-docked-to-card button {
     width: 40px;
@@ -2209,7 +2265,16 @@ button:hover { border-color: #9fd4e2; }
 /* Nuke panel open: the locate buttons shrink to icons (desktop) or step aside (phones). */
 .stage:has(#effects-hud:not([hidden])) .gsa-locate b { display: none; }
 @media (max-width: 800px) {
-  .stage:has(#effects-hud:not([hidden])) .gsa-locate { display: none; }
+  .stage:has(#effects-hud:not([hidden])) .gsa-locate,
+  .stage:has(#effects-hud:not([hidden])) .earth-zoom,
+  .stage:has(#effects-hud:not([hidden])) .earth-spin,
+  .stage:has(#effects-hud:not([hidden])) .zoom-slider,
+  .stage:has(#effects-hud:not([hidden])) .view-reopen,
+  .stage:has(#hz-hud:not([hidden])) .gsa-locate,
+  .stage:has(#hz-hud:not([hidden])) .earth-zoom,
+  .stage:has(#hz-hud:not([hidden])) .earth-spin,
+  .stage:has(#hz-hud:not([hidden])) .zoom-slider,
+  .stage:has(#hz-hud:not([hidden])) .view-reopen { display: none; }
 }
 /* Stop above the VIEW panel when it is open. */
 @media (min-width: 801px) {

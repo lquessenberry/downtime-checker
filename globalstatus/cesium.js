@@ -1846,10 +1846,23 @@ function focusResult(result) {
   state.viewer.flyTo(entity, { duration: 0.8 });
 }
 
+
+// Close the nuke / disease / chemical-bio control panels without turning the
+// simulator off, so a pin card can open full screen and not sit on top of them.
+function hideSimulatorPanels() {
+  if (window.GsaEffectsRadius && window.GsaEffectsRadius.hideHud) {
+    try { window.GsaEffectsRadius.hideHud(); } catch (error) {}
+  }
+  if (window.GsaHazardSim && window.GsaHazardSim.hideHud) {
+    try { window.GsaHazardSim.hideHud(); } catch (error) {}
+  }
+}
+
 function fillSelected(html) {
   const box = document.getElementById("selected");
   const body = document.getElementById("selected-body");
   if (!box) return;
+  hideSimulatorPanels();
   box.hidden = false;
   if (body) body.innerHTML = html;
   else box.innerHTML = html;
@@ -2705,6 +2718,7 @@ function outageText(point) {
 
 function openOutage(point, options = {}) {
   if (!point) return;
+  hideSimulatorPanels();
   if (state.openKind === "conflict") closeConflict();
   closeAircraft();
   closePin();
@@ -2846,6 +2860,7 @@ function hungerText(point) {
 
 function openHunger(point, options = {}) {
   if (!point) return;
+  hideSimulatorPanels();
   if (state.openKind === "conflict") closeConflict();
   closeAircraft();
   closePin();
@@ -3023,6 +3038,7 @@ function renderConflictCard(conflict) {
 
 function openConflict(conflict, options = {}) {
   if (!conflict) return;
+  hideSimulatorPanels();
   // Selecting the pin fires this again. Returning keeps that from looping.
   if (state.openKind === "conflict" && state.openId === conflict.id) return;
   hideOutageCard();
@@ -4669,6 +4685,7 @@ async function openAircraft(item) {
   hideOutageCard();
   hideHungerCard();
   const request = ++aircraftRequest;
+  hideSimulatorPanels();
   document.getElementById("aircraft-card").hidden = false;
   document.getElementById("selected").hidden = true;
   renderAircraft(item, null);
