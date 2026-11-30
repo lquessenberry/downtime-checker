@@ -18,7 +18,8 @@ Everything lives in `public://gs-export/api/v1/` (`sites/default/files/gs-export
 | `credits.<h>.json` | immutable | providers, licenses, per-layer `{text, url, providers}` |
 | `simulators.<h>.json` | immutable | disclaimer, modes (title, rail, lede, groups), 81 items (48 disease/chem-bio, 33 weapons) |
 | `icons.<h>.json` | immutable | group → icon key, layer → color/swatch/marker, media list |
-| `i18n.en.<h>.json` | immutable | labels keyed by group/layer key, languages |
+| `i18n.en.<h>.json` | immutable | labels keyed by group/layer key, languages; `strings.ui` = UI text from gs_wiring |
+| `runtime.<h>.json` | immutable | gs_wiring: job cadences, public GET endpoints, active basemaps, feature flags (no notes, budgets, storage paths or CMS-only flags). Added by `hook_gs_export_files_alter()` |
 | `registry.<h>.json` | immutable | `window.GSX_REGISTRY` drop-in (deep-equal to `extra-layers-registry.js`) |
 | `pins.<h>.geojson` | immutable | all 2,804 pins, GeoJSON `[lon, lat]` |
 | `pins/pack-N.<h>.json` | immutable | the nine pin packs, byte-compatible with `layers-data/pack-N.json` |

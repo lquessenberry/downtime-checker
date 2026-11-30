@@ -12,7 +12,7 @@ services:
     arguments: ['@database', '@entity_type.manager']
   gs_core.app_exporter:
     class: Drupal\gs_core\Export\AppExporter
-    arguments: ['@gs_core.field_reader', '@config.factory', '@file_system', '@state', '@logger.channel.gs_core']
+    arguments: ['@gs_core.field_reader', '@config.factory', '@file_system', '@state', '@logger.channel.gs_core', '@module_handler']
   Drupal\gs_core\Export\AppExporter: '@gs_core.app_exporter'
   gs_core.export_scheduler:
     class: Drupal\gs_core\Export\ExportScheduler

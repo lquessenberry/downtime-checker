@@ -7,7 +7,10 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\gs_core\Export\FieldReader;
+use Drupal\gs_wiring\Export\RuntimeExport;
 
 /**
  * Implements hook_migration_plugins_alter().
@@ -38,4 +41,44 @@ function gs_wiring_entity_bundle_field_info_alter(array &$fields, EntityTypeInte
   if ($entity_type->id() === 'node' && in_array($bundle, ['gs_job', 'gs_feed'], TRUE) && isset($fields['field_cadence_seconds'])) {
     $fields['field_cadence_seconds']->addConstraint('GsCadenceLimit', []);
   }
+}
+
+/**
+ * Implements hook_gs_export_files_alter().
+ *
+ * Adds runtime.json (jobs, public endpoints, basemaps, flags) and the
+ * i18n "ui" strings to the static /api/v1 export.
+ */
+function gs_wiring_gs_export_files_alter(array &$files, FieldReader $read): void {
+  (new RuntimeExport($read))->alter($files);
+}
+
+/**
+ * Marks the export dirty when a bundle it reads changes.
+ */
+function gs_wiring_export_touch(EntityInterface $entity): void {
+  if ($entity->getEntityTypeId() === 'node' && in_array($entity->bundle(), RuntimeExport::BUNDLES, TRUE)) {
+    \Drupal::service('gs_core.export_scheduler')->markDirty();
+  }
+}
+
+/**
+ * Implements hook_entity_insert().
+ */
+function gs_wiring_entity_insert(EntityInterface $entity): void {
+  gs_wiring_export_touch($entity);
+}
+
+/**
+ * Implements hook_entity_update().
+ */
+function gs_wiring_entity_update(EntityInterface $entity): void {
+  gs_wiring_export_touch($entity);
+}
+
+/**
+ * Implements hook_entity_delete().
+ */
+function gs_wiring_entity_delete(EntityInterface $entity): void {
+  gs_wiring_export_touch($entity);
 }

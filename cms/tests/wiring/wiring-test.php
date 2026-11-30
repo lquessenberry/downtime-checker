@@ -90,6 +90,37 @@ foreach (['gs_endpoint', 'gs_job', 'gs_stream', 'gs_playlist', 'gs_basemap', 'gs
 }
 $ok('every wiring form has an intro from the merged help catalog', !$missing, implode(', ', $missing));
 
+// 6. Export: runtime.json and i18n ui strings reach /api/v1 (public fields only).
+$exporter = \Drupal::service('gs_core.app_exporter');
+$files = $exporter->build()['files'];
+$rt = $files['runtime'] ?? NULL;
+$ok('export has runtime.json', is_array($rt) && ($rt['$schema'] ?? '') === 'schema/runtime.schema.json');
+$jobs = array_column($rt['jobs'] ?? [], NULL, 'key');
+$ok('runtime lists every published job', count($jobs) === $n('gs_job'), count($jobs) . ' vs ' . $n('gs_job'));
+$ok('poll-mil keeps its 900 s floor in the export', ($jobs['poll-mil']['min_cadence_seconds'] ?? 0) >= 900 && ($jobs['poll-mil']['cadence_seconds'] ?? 0) >= 900);
+$kinds = array_unique(array_column($rt['endpoints'] ?? [], 'kind'));
+$ok('no write or control endpoint is exported', !array_intersect($kinds, ['write', 'control']), implode(',', $kinds));
+$ok('basemaps exported (active only)', count($rt['basemaps'] ?? []) >= 3, (string) count($rt['basemaps'] ?? []));
+$flags = (array) ($rt['flags'] ?? []);
+$ok('CMS-only flags stay out of the export', !array_filter($flags, static fn ($f) => ($f['scope'] ?? '') === 'cms'));
+$ui = (array) ($files['i18n.en']['strings']['ui'] ?? []);
+$ok('i18n.en carries the UI strings', count($ui) === $n('gs_ui_string'), count($ui) . ' vs ' . $n('gs_ui_string'));
+$blob = json_encode($rt);
+foreach (['request_budget', 'storage_path', 'notes', '"nid"'] as $needle) {
+  $ok("runtime.json has no $needle", !str_contains($blob, $needle));
+}
+// An editor change reaches the export and marks it dirty.
+$state = \Drupal::state();
+$state->delete('gs_core.export_dirty_at');
+$jid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_job')->condition('field_machine_name', 'poll-aircraft')->execute();
+$job = $nodes->load(reset($jid));
+$was = (int) $job->get('field_cadence_seconds')->value;
+$job->set('field_cadence_seconds', 1200)->save();
+$after = array_column($exporter->build()['files']['runtime']['jobs'], 'cadence_seconds', 'key');
+$ok('editing a job cadence changes runtime.json', ($after['poll-aircraft'] ?? 0) === 1200);
+$ok('editing a job marks the export dirty', $state->get('gs_core.export_dirty_at') !== NULL);
+$job->set('field_cadence_seconds', $was)->save();
+
 echo "\n$count tests, $fails failed\n";
 if ($fails) {
   throw new \RuntimeException("$fails wiring test(s) failed");
