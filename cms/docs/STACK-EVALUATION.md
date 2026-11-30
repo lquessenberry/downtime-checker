@@ -109,7 +109,7 @@ No secrets are in either branch. Keys live in Fly secrets and `/home/box/.geo-ke
 
 - **CMS cold wake: 6.2 s** (it was about 18 s before #257). Warm requests take 0.07 s.
   - The loader's fetch timeout is 4 s (`gs-cms-loader.js:28`). So the first visitor after the CMS has gone idle got bundled catalogs, and every visitor's idle-time fetch could wake the CMS machine.
-- **Fixed in the PR after #265 (CMS export mirror):**
+- **Fixed by #267 (CMS export mirror, live on stage as app v78):**
   - The poller mirrors the export onto the app volume at most hourly. Each file is checked against its xxh128 hash, and `app-config.json` is written last.
   - Caddy serves the mirror same-origin at `/cms/v1/`: hashed files are immutable, and the entry file is cached for 60 s.
   - Visitors never wait on, or wake, the CMS.
@@ -167,7 +167,7 @@ Each step writes a CRM touchpoint with UTM tags and the referrer host. The funne
 ## 7. Prioritized roadmap
 
 1. **Before any paid plan:** fix the licensing (EOX, HealthMap, and the free-text licence notes on about 60 sources). Decide the payment processor and the mail provider.
-2. **Deploy the export mirror** on stage, and watch it for a week (`/api/poll-status`, plus the `cms-mirror` lines in the poller log).
+2. **Watch the export mirror** on stage (live since v78) for a week (`/api/poll-status`, plus the `cms-mirror` lines in the poller log).
 3. **App sign-in:** Drupal as the OAuth2/OIDC provider (for example simple_oauth, GPL), so plan tiers can gate simulators and layers. `gating-enforced` stays off until then.
 4. **Payments:** add a `StripeGateway` (or a Paddle one) behind the existing `GatewayInterface`, using hosted checkout and webhooks, with keys in Fly secrets. Start in test mode.
 5. **CMS tests in CI**, and a stage-to-prod promotion checklist (PR #125 and the stage branches).
