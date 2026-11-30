@@ -275,3 +275,20 @@ function gs_core_update_11004(): string {
   }
   return $done ? (string) t('Installed @m and rebuilt node access. Next: drush migrate:import --group=gs_support', ['@m' => implode(', ', $done)]) : (string) t('gs_support already installed.');
 }
+
+/**
+ * Installs gs_crm (contacts, organizations, opportunities, campaigns,
+ * touchpoints, inbound forms, ABM lists) and rebuilds node access.
+ *
+ * No content is imported: personal data is never seeded.
+ */
+function gs_core_update_11005(): string {
+  if (\Drupal::moduleHandler()->moduleExists('gs_crm')) {
+    return (string) t('gs_crm already installed.');
+  }
+  \Drupal::service('module_installer')->install(['gs_crm']);
+  if (node_access_needs_rebuild()) {
+    node_access_rebuild();
+  }
+  return (string) t('gs_crm installed; node access rebuilt.');
+}

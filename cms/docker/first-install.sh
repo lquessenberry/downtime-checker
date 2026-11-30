@@ -18,6 +18,8 @@ drush php:script /app/scripts/drush/link-licenses.php
 drush en gs_support -y
 drush php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }'
 drush migrate:import --group=gs_support
+drush en gs_crm -y
+drush php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }'
 drush role:perm:add anonymous 'access content'
 gs-backup first-install
 drush user:login --uri="$URI"

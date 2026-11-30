@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_campaign_channel
+  - node.type.gs_campaign
+  module:
+  - options
+id: node.gs_campaign.field_campaign_channel
+field_name: field_campaign_channel
+entity_type: node
+bundle: gs_campaign
+label: Channel
+description: 'The main channel the campaign runs on. <span class="gs-more">Example: <code>email</code></span>'
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

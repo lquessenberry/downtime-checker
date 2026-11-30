@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_crm
+name: Touchpoint
+type: gs_touchpoint
+description: 'One recorded interaction: a form, a sign-up, a trial, a demo.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

@@ -1,0 +1,32 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_org_tier
+field_name: field_org_tier
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: prospect
+    label: Prospect
+  - value: target
+    label: Target account (ABM)
+  - value: engaged
+    label: Engaged
+  - value: customer
+    label: Customer
+  - value: churned
+    label: Churned
+  - value: excluded
+    label: Excluded (never market to)
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

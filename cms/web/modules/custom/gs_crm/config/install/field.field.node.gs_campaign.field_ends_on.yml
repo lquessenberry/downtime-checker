@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_ends_on
+  - node.type.gs_campaign
+  module:
+  - datetime
+id: node.gs_campaign.field_ends_on
+field_name: field_ends_on
+entity_type: node
+bundle: gs_campaign
+label: Ends
+description: Last day the campaign runs.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

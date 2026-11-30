@@ -21,6 +21,13 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Layer](#layer)
 - [Simulator](#simulator)
 - [Pin / historical event](#pin--historical-event)
+- [Contact](#contact)
+- [Organization](#organization)
+- [Opportunity](#opportunity)
+- [Campaign](#campaign)
+- [Touchpoint](#touchpoint)
+- [ABM list](#abm-list)
+- [Inbound form](#inbound-form)
 - [Wiki page](#wiki-page)
 - [Help article](#help-article)
 - [Support ticket](#support-ticket)
@@ -278,6 +285,219 @@ A pin is one curated point on the globe, such as a historical event (Trinity tes
 | **Order in its layer** `field_weight` | The pin's position in its layer's list. Lower numbers come first; the import keeps the app's original order. | `0` |
 | **End year** `field_year_end` | The year it ended, if it spans years. Leave empty for single events. | `1945` |
 | **Start year (negative = BCE)** `field_year_start` | The year it started, as a number for timelines and sorting. Use negative numbers for BCE. | `1945` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Contact
+
+_Content, `gs_contact`_
+
+One person we talk to: a subscriber, lead or customer. Private CRM data: only CRM staff can see it, it never reaches the app, the export or JSON:API, and people without marketing consent are deleted after two quiet years.
+
+**Checklist**
+
+- [ ] Only record what the person gave us
+- [ ] Tick marketing consent only when they opted in, and say where
+- [ ] Never paste contact details into notes on public content
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Owner** `field_assignee` | The staff member responsible for this record. Notifications are logged only (nothing is emailed). |  |
+| **Marketing consent** `field_consent_marketing` | Ticked only when the person opted in to marketing email. Without it, we only answer what they asked. |  |
+| **Consent given on** `field_consent_on` | When they opted in. Set automatically by forms. |  |
+| **Consent source** `field_consent_source` | Where they opted in: the form or page, so we can prove it. | `form:storm-briefing` |
+| **Email** `field_email` | The person's email, lowercase. One contact per email: forms update the existing contact. | `sam@example.com` |
+| **Job title** `field_job_title` | Their role, if they told us. Helps scoring for target accounts. | `Emergency manager` |
+| **Last activity** `field_last_activity_on` | The latest touchpoint. Retention counts two quiet years from here. |  |
+| **Lead score** `field_lead_score` | Points from recent activity (visits, forms, trials) in the last 90 days. Recalculated on cron; editing it by hand is overwritten. | `12` |
+| **Lifecycle stage** `field_lifecycle` | Where the person is in the funnel. Scoring moves Leads to Marketing-qualified automatically; the rest is set by people. | `lead` |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Organization** `field_organization` | The company or agency they work for. Forms link it from the email domain (not for free mail like gmail.com). |  |
+| **Name** `field_person_name` | How the person wrote their name. | `Sam Rivera` |
+| **Unsubscribed** `field_unsubscribed` | Ticked when they asked to stop. Clears marketing consent and keeps them off every list. |  |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Organization
+
+_Content, `gs_organization`_
+
+A company, agency or group. Account-based marketing (ABM) happens here: tier, score and target lists. Private CRM data.
+
+**Checklist**
+
+- [ ] Domain is the bare website (example.org), never a free-mail domain
+- [ ] Set the tier to Excluded for anyone who must never be marketed to
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **ABM lists** `field_abm_lists` | Target lists this account is on. |  |
+| **ABM score** `field_abm_score` | Engagement of everyone at the organization in the last 90 days, plus a tier bonus. Recalculated on cron. | `40` |
+| **Owner** `field_assignee` | The staff member responsible for this record. Notifications are logged only (nothing is emailed). |  |
+| **Country** `field_country` | Two-letter country code of the head office. | `US` |
+| **Domain** `field_domain` | The organization's website without https:// or www. Forms match contacts to it by email domain. | `example.org` |
+| **Size** `field_employee_band` | Rough headcount. | `51-200` |
+| **Industry** `field_industry` | The sector, for target lists and reports. | `utilities` |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Account tier** `field_org_tier` | Where the account stands. Target accounts get ABM scoring and lists; Excluded is never marketed to. | `target` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Opportunity
+
+_Content, `gs_opportunity`_
+
+A possible sale: a team plan, a data licence, a sponsorship. Won opportunities credit the campaigns that brought the contact in (first touch, last touch and shared).
+
+**Checklist**
+
+- [ ] Link the contact so attribution works
+- [ ] Amount is in US cents (19900 = $199.00)
+- [ ] Close it as Won or Lost, never delete
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Amount (cents)** `field_amount_cents` | Expected value in US cents per year. 19900 means $199.00. | `19900` |
+| **Owner** `field_assignee` | The staff member responsible for this record. Notifications are logged only (nothing is emailed). |  |
+| **Expected close** `field_close_on` | When we expect a decision. Overdue open deals show first in the list. |  |
+| **Contact** `field_contact` | The main person on the deal. Attribution follows their touchpoints. |  |
+| **First-touch campaign** `field_first_campaign` | Filled automatically from the contact's first tracked touch. Edits are overwritten. |  |
+| **Last-touch campaign** `field_last_campaign` | Filled automatically from the last tracked touch before the deal. Edits are overwritten. |  |
+| **Plan** `field_min_tier` | The plan the deal is for. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Stage** `field_opp_stage` | How far the deal has got. | `qualified` |
+| **Organization** `field_organization` | The buying organization. |  |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Campaign
+
+_Content, `gs_campaign`_
+
+A marketing push with its own UTM tags: a newsletter, a storm-season ad, a conference. Touchpoints with the same utm_campaign roll up here for attribution.
+
+**Checklist**
+
+- [ ] Machine name is the utm_campaign value
+- [ ] Budget is in US cents
+- [ ] End date set, so reports stop counting it
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Budget (cents)** `field_budget_cents` | Planned spend in US cents. 0 for organic campaigns. Reports show cost per lead from this. | `0` |
+| **Channel** `field_campaign_channel` | The main channel the campaign runs on. | `email` |
+| **Ends** `field_ends_on` | Last day the campaign runs. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Starts** `field_starts_on` | First day the campaign runs. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Landing page** `field_url` | Where the campaign sends people. Use a landing page or inbound form address. | `https://globalstatus.app/go/storm-briefing` |
+| **UTM medium** `field_utm_medium` | The kind of channel, as in ?utm_medium=. | `email` |
+| **UTM source** `field_utm_source` | Where the visit came from, as in ?utm_source=. Lowercase, no spaces. | `newsletter` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Touchpoint
+
+_Content, `gs_touchpoint`_
+
+One recorded interaction: a form, a sign-up, a trial, a demo. Written by forms and the app, rarely by hand. Holds UTM tags and the referring site's host, never an IP address or full referrer URL.
+
+**Checklist**
+
+- [ ] Add by hand only for offline touches (events, calls)
+- [ ] Pick the campaign, or set utm_campaign to its machine name
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Campaign** `field_campaign` | The campaign that brought them, matched from utm_campaign. |  |
+| **Contact** `field_contact` | Who it was. Empty for anonymous visits. |  |
+| **Landing path** `field_landing_path` | The page path they arrived on, without the query string. | `/go/storm-briefing` |
+| **When** `field_occurred_on` | When it happened (UTC). |  |
+| **Organization** `field_organization` | Their organization, if known. |  |
+| **Referring site** `field_referrer_host` | The host of the referring page only (no path), for privacy. | `news.ycombinator.com` |
+| **Type** `field_touch_type` | What happened. Types score differently (a demo counts more than a visit). | `form` |
+| **UTM campaign** `field_utm_campaign` | The campaign key, as in ?utm_campaign=. Matches a Campaign's machine name. | `winter-storm-2026` |
+| **UTM content** `field_utm_content` | Which link or ad variant was clicked, as in ?utm_content=. | `hero-button` |
+| **UTM medium** `field_utm_medium` | The kind of channel, as in ?utm_medium=. | `email` |
+| **UTM source** `field_utm_source` | Where the visit came from, as in ?utm_source=. Lowercase, no spaces. | `newsletter` |
+| **UTM term** `field_utm_term` | Paid-search keyword, as in ?utm_term=. Usually empty. | `power outage map` |
+| **Value (cents)** `field_value_cents` | Money attached to the touch (a purchase) in US cents; 0 otherwise. | `0` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## ABM list
+
+_Content, `gs_abm_list`_
+
+A named list of target accounts for account-based marketing: who to focus on and why. Organizations join it from their own form.
+
+**Checklist**
+
+- [ ] Write the rule a person could follow to add accounts
+- [ ] Set a minimum score for the weekly focus report
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Owner** `field_assignee` | The staff member responsible for this record. Notifications are logged only (nothing is emailed). |  |
+| **Who belongs** `field_body_md` | The rule for adding accounts, in plain words (Markdown). | `US electric utilities with 200+ staff` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Focus score** `field_min_score` | Accounts at or above this ABM score appear in the focus report. | `30` |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Inbound form
+
+_Content, `gs_inbound_form`_
+
+A public sign-up or contact form at /go/<machine name>. Each submission creates or updates a contact, links their organization from the email domain, and records a touchpoint with the UTM tags from the address.
+
+**Checklist**
+
+- [ ] Consent wording says exactly what they will get
+- [ ] Link the campaign so attribution works
+- [ ] Test it once with ?utm_source=test
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Ask for organization** `field_ask_company` | Adds an optional organization field to the form. |  |
+| **Intro** `field_body_md` | Text above the form (Markdown). | `Get the storm-season briefing in your inbox.` |
+| **Campaign** `field_campaign` | Default campaign when the address has no utm_campaign. |  |
+| **Consent wording** `field_consent_text` | The checkbox text visitors agree to. Saved with each contact as proof. | `Email me the briefing and occasional product news. Unsubscribe any time.` |
+| **Lifecycle stage** `field_lifecycle` | Where the person is in the funnel. Scoring moves Leads to Marketing-qualified automatically; the rest is set by people. | `lead` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Thank-you message** `field_thanks_md` | Shown after sending (Markdown). | `Thanks! Check your inbox.` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |

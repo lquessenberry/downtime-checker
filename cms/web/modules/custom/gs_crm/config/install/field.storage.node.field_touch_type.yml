@@ -1,0 +1,38 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_touch_type
+field_name: field_touch_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: visit
+    label: Visit
+  - value: form
+    label: Form sent
+  - value: signup
+    label: Sign-up
+  - value: trial
+    label: Trial started
+  - value: purchase
+    label: Purchase
+  - value: email_click
+    label: Email click
+  - value: event
+    label: Event attended
+  - value: demo
+    label: Demo
+  - value: support
+    label: Support request
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

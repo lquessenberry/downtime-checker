@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_crm
+name: Opportunity
+type: gs_opportunity
+description: 'A possible sale: a team plan, a data licence, a sponsorship.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

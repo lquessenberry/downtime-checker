@@ -394,5 +394,176 @@ SUPPORT = {
     },
 }
 
-MODULES = {"gs_wiring": WIRING, "gs_support": SUPPORT}
+
+# --------------------------------------------------------------------------- gs_crm
+def ref(bundles, entity="node", card=1, widget=None):
+    x = {"target": (entity, bundles)}
+    if card != 1:
+        x["cardinality"] = card
+    if widget:
+        x["widget"] = widget
+    return x
+
+
+OWNER = ("field_assignee", "entity_reference", "Owner", {"target": ("user", None), "widget": "options_select"},
+         H("The staff member responsible for this record. Notifications are logged only (nothing is emailed)."))
+UTM = [
+    ("field_utm_source", "string", "UTM source", {}, H("Where the visit came from, as in ?utm_source=. Lowercase, no spaces.", "newsletter")),
+    ("field_utm_medium", "string", "UTM medium", {}, H("The kind of channel, as in ?utm_medium=.", "email")),
+    ("field_utm_campaign", "string", "UTM campaign", {}, H("The campaign key, as in ?utm_campaign=. Matches a Campaign's machine name.", "winter-storm-2026")),
+    ("field_utm_term", "string", "UTM term", {}, H("Paid-search keyword, as in ?utm_term=. Usually empty.", "power outage map")),
+    ("field_utm_content", "string", "UTM content", {}, H("Which link or ad variant was clicked, as in ?utm_content=.", "hero-button")),
+]
+LIFECYCLE = ("field_lifecycle", "list_string", "Lifecycle stage", {"list": "lifecycle", "default": "subscriber"},
+             H("Where the person is in the funnel. Scoring moves Leads to Marketing-qualified automatically; the rest is set by people.", "lead"))
+
+CRM = {
+    "group": "gs_crm", "group_label": "Global Status CRM",
+    "group_description": "Contacts, organizations, opportunities, campaigns, touchpoints, inbound forms and ABM lists. No seed data: personal data is never committed.",
+    "lists": {
+        "lifecycle": [("subscriber", "Subscriber"), ("lead", "Lead"), ("mql", "Marketing-qualified lead"), ("sql", "Sales-qualified lead"),
+                      ("opportunity", "Opportunity"), ("customer", "Customer"), ("evangelist", "Evangelist"), ("other", "Other")],
+        "org_tier": [("prospect", "Prospect"), ("target", "Target account (ABM)"), ("engaged", "Engaged"), ("customer", "Customer"),
+                     ("churned", "Churned"), ("excluded", "Excluded (never market to)")],
+        "employee_band": [("1-10", "1–10"), ("11-50", "11–50"), ("51-200", "51–200"), ("201-1000", "201–1,000"), ("1000+", "Over 1,000")],
+        "industry": [("emergency", "Emergency management"), ("utilities", "Utilities and energy"), ("government", "Government"),
+                     ("media", "News and media"), ("insurance", "Insurance"), ("logistics", "Logistics and transport"),
+                     ("telecom", "Telecom and internet"), ("education", "Education and research"), ("ngo", "Nonprofit / NGO"),
+                     ("consumer", "Consumer"), ("other", "Other")],
+        "opp_stage": [("new", "New"), ("qualified", "Qualified"), ("demo", "Demo / trial"), ("proposal", "Proposal"),
+                      ("won", "Won"), ("lost", "Lost")],
+        "channel": [("email", "Email"), ("social", "Social (organic)"), ("paid_social", "Paid social"), ("search", "Search (organic)"),
+                    ("paid_search", "Paid search"), ("referral", "Referral / partner"), ("event", "Event"), ("content", "Content / SEO"),
+                    ("direct", "Direct"), ("product", "In-app")],
+        "touch_type": [("visit", "Visit"), ("form", "Form sent"), ("signup", "Sign-up"), ("trial", "Trial started"),
+                       ("purchase", "Purchase"), ("email_click", "Email click"), ("event", "Event attended"), ("demo", "Demo"),
+                       ("support", "Support request")],
+    },
+    "node_types": {
+        "gs_contact": {
+            "label": "Contact",
+            "intro": "One person we talk to: a subscriber, lead or customer. Private CRM data: only CRM staff can see it, it never reaches the app, the export or JSON:API, and people without marketing consent are deleted after two quiet years.",
+            "checklist": ["Only record what the person gave us", "Tick marketing consent only when they opted in, and say where", "Never paste contact details into notes on public content"],
+            "fields": [
+                ("field_email", "string", "Email", {"required": True}, H("The person's email, lowercase. One contact per email: forms update the existing contact.", "sam@example.com")),
+                ("field_person_name", "string", "Name", {}, H("How the person wrote their name.", "Sam Rivera")),
+                ("field_job_title", "string", "Job title", {}, H("Their role, if they told us. Helps scoring for target accounts.", "Emergency manager")),
+                ("field_organization", "entity_reference", "Organization", ref(["gs_organization"]),
+                 H("The company or agency they work for. Forms link it from the email domain (not for free mail like gmail.com).")),
+                LIFECYCLE,
+                ("field_lead_score", "integer", "Lead score", {"min": 0}, H("Points from recent activity (visits, forms, trials) in the last 90 days. Recalculated on cron; editing it by hand is overwritten.", 12)),
+                ("field_consent_marketing", "boolean", "Marketing consent", {}, H("Ticked only when the person opted in to marketing email. Without it, we only answer what they asked.")),
+                ("field_consent_on", "datetime", "Consent given on", {}, H("When they opted in. Set automatically by forms.")),
+                ("field_consent_source", "string", "Consent source", {}, H("Where they opted in: the form or page, so we can prove it.", "form:storm-briefing")),
+                ("field_unsubscribed", "boolean", "Unsubscribed", {}, H("Ticked when they asked to stop. Clears marketing consent and keeps them off every list.")),
+                ("field_last_activity_on", "datetime", "Last activity", {}, H("The latest touchpoint. Retention counts two quiet years from here.")),
+                OWNER, NOTES,
+            ]},
+        "gs_organization": {
+            "label": "Organization",
+            "intro": "A company, agency or group. Account-based marketing (ABM) happens here: tier, score and target lists. Private CRM data.",
+            "checklist": ["Domain is the bare website (example.org), never a free-mail domain", "Set the tier to Excluded for anyone who must never be marketed to"],
+            "fields": [
+                ("field_domain", "string", "Domain", {}, H("The organization's website without https:// or www. Forms match contacts to it by email domain.", "example.org")),
+                ("field_industry", "list_string", "Industry", {"list": "industry"}, H("The sector, for target lists and reports.", "utilities")),
+                ("field_employee_band", "list_string", "Size", {"list": "employee_band"}, H("Rough headcount.", "51-200")),
+                ("field_country", "string", "Country", {}, H("Two-letter country code of the head office.", "US")),
+                ("field_org_tier", "list_string", "Account tier", {"list": "org_tier", "default": "prospect"},
+                 H("Where the account stands. Target accounts get ABM scoring and lists; Excluded is never marketed to.", "target")),
+                ("field_abm_score", "integer", "ABM score", {"min": 0}, H("Engagement of everyone at the organization in the last 90 days, plus a tier bonus. Recalculated on cron.", 40)),
+                ("field_abm_lists", "entity_reference", "ABM lists", ref(["gs_abm_list"], card=-1), H("Target lists this account is on.")),
+                OWNER, NOTES,
+            ]},
+        "gs_opportunity": {
+            "label": "Opportunity",
+            "intro": "A possible sale: a team plan, a data licence, a sponsorship. Won opportunities credit the campaigns that brought the contact in (first touch, last touch and shared).",
+            "checklist": ["Link the contact so attribution works", "Amount is in US cents (19900 = $199.00)", "Close it as Won or Lost, never delete"],
+            "fields": [
+                ("field_contact", "entity_reference", "Contact", ref(["gs_contact"]), H("The main person on the deal. Attribution follows their touchpoints.")),
+                ("field_organization", "entity_reference", "Organization", ref(["gs_organization"]), H("The buying organization.")),
+                ("field_opp_stage", "list_string", "Stage", {"list": "opp_stage", "required": True, "default": "new"}, H("How far the deal has got.", "qualified")),
+                ("field_amount_cents", "integer", "Amount (cents)", {"min": 0}, H("Expected value in US cents per year. 19900 means $199.00.", 19900)),
+                ("field_min_tier", "entity_reference", "Plan", {"target": ("taxonomy_term", ["gs_plan_tier"]), "widget": "options_select"}, H("The plan the deal is for.")),
+                ("field_close_on", "datetime", "Expected close", {}, H("When we expect a decision. Overdue open deals show first in the list.")),
+                ("field_first_campaign", "entity_reference", "First-touch campaign", ref(["gs_campaign"]), H("Filled automatically from the contact's first tracked touch. Edits are overwritten.")),
+                ("field_last_campaign", "entity_reference", "Last-touch campaign", ref(["gs_campaign"]), H("Filled automatically from the last tracked touch before the deal. Edits are overwritten.")),
+                OWNER, NOTES,
+            ]},
+        "gs_campaign": {
+            "label": "Campaign",
+            "intro": "A marketing push with its own UTM tags: a newsletter, a storm-season ad, a conference. Touchpoints with the same utm_campaign roll up here for attribution.",
+            "checklist": ["Machine name is the utm_campaign value", "Budget is in US cents", "End date set, so reports stop counting it"],
+            "fields": [
+                MN,
+                ("field_campaign_channel", "list_string", "Channel", {"list": "channel", "required": True}, H("The main channel the campaign runs on.", "email")),
+                UTM[0], UTM[1],
+                ("field_url", "link", "Landing page", {}, H("Where the campaign sends people. Use a landing page or inbound form address.", "https://globalstatus.app/go/storm-briefing")),
+                ("field_starts_on", "datetime", "Starts", {}, H("First day the campaign runs.")),
+                ("field_ends_on", "datetime", "Ends", {}, H("Last day the campaign runs.")),
+                ("field_budget_cents", "integer", "Budget (cents)", {"min": 0}, H("Planned spend in US cents. 0 for organic campaigns. Reports show cost per lead from this.", 0)),
+                STATUS, NOTES,
+            ]},
+        "gs_touchpoint": {
+            "label": "Touchpoint",
+            "intro": "One recorded interaction: a form, a sign-up, a trial, a demo. Written by forms and the app, rarely by hand. Holds UTM tags and the referring site's host, never an IP address or full referrer URL.",
+            "checklist": ["Add by hand only for offline touches (events, calls)", "Pick the campaign, or set utm_campaign to its machine name"],
+            "fields": [
+                ("field_contact", "entity_reference", "Contact", ref(["gs_contact"]), H("Who it was. Empty for anonymous visits.")),
+                ("field_organization", "entity_reference", "Organization", ref(["gs_organization"]), H("Their organization, if known.")),
+                ("field_campaign", "entity_reference", "Campaign", ref(["gs_campaign"]), H("The campaign that brought them, matched from utm_campaign.")),
+                ("field_touch_type", "list_string", "Type", {"list": "touch_type", "required": True}, H("What happened. Types score differently (a demo counts more than a visit).", "form")),
+            ] + UTM + [
+                ("field_landing_path", "string", "Landing path", {}, H("The page path they arrived on, without the query string.", "/go/storm-briefing")),
+                ("field_referrer_host", "string", "Referring site", {}, H("The host of the referring page only (no path), for privacy.", "news.ycombinator.com")),
+                ("field_occurred_on", "datetime", "When", {"required": True}, H("When it happened (UTC).")),
+                ("field_value_cents", "integer", "Value (cents)", {"min": 0}, H("Money attached to the touch (a purchase) in US cents; 0 otherwise.", 0)),
+            ]},
+        "gs_abm_list": {
+            "label": "ABM list",
+            "intro": "A named list of target accounts for account-based marketing: who to focus on and why. Organizations join it from their own form.",
+            "checklist": ["Write the rule a person could follow to add accounts", "Set a minimum score for the weekly focus report"],
+            "fields": [
+                MN,
+                ("field_body_md", "string_long", "Who belongs", {}, H("The rule for adding accounts, in plain words (Markdown).", "US electric utilities with 200+ staff")),
+                ("field_min_score", "integer", "Focus score", {"min": 0}, H("Accounts at or above this ABM score appear in the focus report.", 30)),
+                OWNER, NOTES,
+            ]},
+        "gs_inbound_form": {
+            "label": "Inbound form",
+            "intro": "A public sign-up or contact form at /go/<machine name>. Each submission creates or updates a contact, links their organization from the email domain, and records a touchpoint with the UTM tags from the address.",
+            "checklist": ["Consent wording says exactly what they will get", "Link the campaign so attribution works", "Test it once with ?utm_source=test"],
+            "fields": [
+                MN,
+                ("field_body_md", "string_long", "Intro", {}, H("Text above the form (Markdown).", "Get the storm-season briefing in your inbox.")),
+                ("field_campaign", "entity_reference", "Campaign", ref(["gs_campaign"]), H("Default campaign when the address has no utm_campaign.")),
+                LIFECYCLE,
+                ("field_consent_text", "string_long", "Consent wording", {"required": True}, H("The checkbox text visitors agree to. Saved with each contact as proof.", "Email me the briefing and occasional product news. Unsubscribe any time.")),
+                ("field_ask_company", "boolean", "Ask for organization", {}, H("Adds an optional organization field to the form.")),
+                ("field_thanks_md", "string_long", "Thank-you message", {}, H("Shown after sending (Markdown).", "Thanks! Check your inbox.")),
+                STATUS, NOTES,
+            ]},
+    },
+    "extra_config": {
+        "user.role.gs_crm_manager": {
+            "langcode": "en", "status": True,
+            "dependencies": {"config": ["node.type.gs_abm_list", "node.type.gs_campaign", "node.type.gs_contact", "node.type.gs_inbound_form",
+                                        "node.type.gs_opportunity", "node.type.gs_organization", "node.type.gs_touchpoint"],
+                             "module": ["gs_crm", "gs_privacy", "node", "system"]},
+            "id": "gs_crm_manager", "label": "CRM manager", "weight": 6, "is_admin": False,
+            "permissions": ["access content overview", "view the administration theme", "view gs private crm", "edit gs private crm",
+                            "view gs private marketing", "edit gs private marketing"]
+                           + ["create %s content" % b for b in ("gs_contact", "gs_organization", "gs_opportunity", "gs_campaign", "gs_touchpoint", "gs_abm_list", "gs_inbound_form")]
+                           + ["edit any %s content" % b for b in ("gs_contact", "gs_organization", "gs_opportunity", "gs_campaign", "gs_touchpoint", "gs_abm_list", "gs_inbound_form")]},
+        "user.role.gs_marketer": {
+            "langcode": "en", "status": True,
+            "dependencies": {"config": ["node.type.gs_abm_list", "node.type.gs_campaign", "node.type.gs_inbound_form"],
+                             "module": ["gs_crm", "gs_privacy", "node", "system"]},
+            "id": "gs_marketer", "label": "Marketer", "weight": 7, "is_admin": False,
+            "permissions": ["access content overview", "view the administration theme", "view gs private marketing", "edit gs private marketing",
+                            "create gs_campaign content", "edit any gs_campaign content", "create gs_inbound_form content",
+                            "edit any gs_inbound_form content", "create gs_abm_list content", "edit any gs_abm_list content"]},
+    },
+}
+
+MODULES = {"gs_wiring": WIRING, "gs_support": SUPPORT, "gs_crm": CRM}
 ALL_MIGRATIONS = {m for spec in MODULES.values() for m in spec.get("migrations", {})}

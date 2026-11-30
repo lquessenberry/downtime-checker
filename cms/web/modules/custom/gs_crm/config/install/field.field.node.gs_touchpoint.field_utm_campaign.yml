@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_utm_campaign
+  - node.type.gs_touchpoint
+id: node.gs_touchpoint.field_utm_campaign
+field_name: field_utm_campaign
+entity_type: node
+bundle: gs_touchpoint
+label: UTM campaign
+description: 'The campaign key, as in ?utm_campaign=. Matches a Campaign&#039;s machine name. <span class="gs-more">Example: <code>winter-storm-2026</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

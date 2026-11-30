@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_crm
+name: ABM list
+type: gs_abm_list
+description: 'A named list of target accounts for account-based marketing: who to focus on and why.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

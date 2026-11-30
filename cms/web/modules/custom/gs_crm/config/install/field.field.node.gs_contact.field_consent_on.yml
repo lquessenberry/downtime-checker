@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_consent_on
+  - node.type.gs_contact
+  module:
+  - datetime
+id: node.gs_contact.field_consent_on
+field_name: field_consent_on
+entity_type: node
+bundle: gs_contact
+label: Consent given on
+description: When they opted in. Set automatically by forms.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

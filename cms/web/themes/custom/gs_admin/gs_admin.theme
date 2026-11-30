@@ -229,7 +229,7 @@ function gs_admin_preprocess_views_view_table(array &$variables): void {
       if (!empty($labels[$key]) && isset($column['attributes'])) {
         $column['attributes']->setAttribute('data-label', $labels[$key]);
       }
-      if (str_contains($key, 'operations') && isset($column['attributes'])) {
+      if (str_contains((string) $key, 'operations') && isset($column['attributes'])) {
         $column['attributes']->addClass('gs-row-actions');
       }
     }

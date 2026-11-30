@@ -1,0 +1,40 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_campaign_channel
+field_name: field_campaign_channel
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: email
+    label: Email
+  - value: social
+    label: Social (organic)
+  - value: paid_social
+    label: Paid social
+  - value: search
+    label: Search (organic)
+  - value: paid_search
+    label: Paid search
+  - value: referral
+    label: Referral / partner
+  - value: event
+    label: Event
+  - value: content
+    label: Content / SEO
+  - value: direct
+    label: Direct
+  - value: product
+    label: In-app
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

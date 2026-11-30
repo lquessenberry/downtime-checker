@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_email
+  - node.type.gs_contact
+id: node.gs_contact.field_email
+field_name: field_email
+entity_type: node
+bundle: gs_contact
+label: Email
+description: 'The person&#039;s email, lowercase. One contact per email: forms update the existing contact. <span class="gs-more">Example: <code>sam@example.com</code></span>'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string
