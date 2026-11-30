@@ -4251,13 +4251,19 @@ async function loadAmfm() {
       .filter((place) => place.lat != null && place.lon != null)
       // Places switched off in Drupal (gs_playlist status) are dropped.
       .filter((place) => !(window.GsCms && window.GsCms.hidden && window.GsCms.hidden("amfm", `${place.city}-${place.country}`)))
-      .map((place) => ({
-        name: place.city || place.name || "",
-        country: place.country || "",
-        lat: Number(place.lat),
-        lon: Number(place.lon),
-        stations: Array.isArray(place.stations) ? place.stations : [],
-      }));
+      .map((place) => {
+        // Renames and station lists edited in Drupal (gs_playlist), plain text.
+        const id = `${place.city}-${place.country}`;
+        const cms = window.GsCms;
+        const stations = Array.isArray(place.stations) ? place.stations : [];
+        return {
+          name: cms && cms.label ? cms.label("amfm", id, place.city || place.name || "") : place.city || place.name || "",
+          country: place.country || "",
+          lat: Number(place.lat),
+          lon: Number(place.lon),
+          stations: cms && cms.stations ? cms.stations("amfm", id, stations) : stations,
+        };
+      });
     const hd = await communityHd();
     if (hd.length) state.live.amfm.points = mergeAmfmCommunity(state.live.amfm.points, hd);
     state.amfmReady = true;

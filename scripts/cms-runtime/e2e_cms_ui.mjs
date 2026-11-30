@@ -18,7 +18,9 @@ rt.hidden = { streams: ["tippco"], amfm: [], grid: [], layers: ["conflict-milita
 // Rename one live scanner system (runtime.labels.streams), not the hidden one.
 const live = (await (await fetch(APP + "api/streams")).json()).points || [];
 const renamed = (live.find((p) => p.id && p.id !== "tippco" && /^[a-z0-9-]+$/.test(p.id)) || {}).id;
-rt.labels = { streams: renamed ? { [renamed]: "Renamed <b>by CMS</b>" } : {}, grid: {} };
+rt.labels = { streams: renamed ? { [renamed]: "Renamed <b>by CMS</b>" } : {}, grid: {}, amfm: { "tirana-albania": "Tirana <b>CMS</b>" } };
+// AM/FM station list edited in Drupal (runtime.stations.amfm).
+rt.stations = { amfm: { "tirana-albania": [{ name: "CMS <i>Radio</i> 1", band: "fm" }, { name: "CMS AM", band: "am" }] } };
 // Hand-written sidebar names: rename one toggle and one group heading.
 const layersX = await real(cfg.files.layers.path);
 const airRow = layersX.items.find((l) => l.group === "transportation" && l.legacy_key === "aircraft");
@@ -90,6 +92,11 @@ out.order = await page.evaluate(() => {
   const groups = Array.from(document.querySelectorAll("details[data-layer-group]")).map((d) => d.getAttribute("data-layer-group"));
   return { applied: window.GsCms.orderApplied, kids: kids.join(","), lastGroup: groups[groups.length - 1], groups: groups.length };
 });
+out.amfm = await page.evaluate(async () => {
+  await loadAmfm();
+  const p = state.live.amfm.points.find((x) => x.country === "Albania" && /Tirana/.test(x.name));
+  return p ? { name: p.name, stations: p.stations.map((x) => x.name + "|" + x.band).join(","), html: liveHtml({ ...p, kind: "AM FM", layer: "amfm" }) } : null;
+});
 out.sameOrigin = seen.length > 0 && seen.every((u) => u.startsWith(APP + "cms/v1/"));
 console.log(JSON.stringify(out, null, 1));
 // ?cms=0: bundled
@@ -103,6 +110,8 @@ const ok = t1 === "Global Status App" && t2 === "Global Status (CMS title)" && o
   && out.sidebar.air === "AIR <b>(CMS)</b>" && out.sidebar.swatch && !out.sidebar.bold
   && (LOCAL ? out.order.applied === 2 && out.order.kids === "SUMMARY,delays,P,ships,airports,note:airports,aircraft,tfr,P,DETAILS,DETAILS,DETAILS" && out.order.lastGroup === "transportation"
     : out.order.applied === 0)
+  && out.amfm && out.amfm.name === "Tirana <b>CMS</b>" && out.amfm.stations === "CMS <i>Radio</i> 1|fm,CMS AM|am"
+  && out.amfm.html.includes("Tirana &lt;b&gt;CMS&lt;/b&gt;") && out.amfm.html.includes("CMS &lt;i&gt;Radio&lt;/i&gt; 1") && !out.amfm.html.includes("<i>")
   && out.offLayer.buttons === 0 && out.offLayer.hiddenCount === 1 && !out.offLayer.on && out.offLayer.otherOn
   && out.sidebar.head === (trRow ? "TRANSPORT (CMS)" : "TRANSPORTATION") && out.sidebar.hosp === "USA HOSPITALS & TRAUMA CENTERS";
 console.log(ok ? "E2E PASS" : "E2E FAIL");

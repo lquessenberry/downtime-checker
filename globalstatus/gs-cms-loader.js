@@ -106,13 +106,29 @@
       if (typeof id === "string" && /^[A-Za-z0-9_.-]{1,120}:[A-Za-z0-9_.-]{1,120}$/.test(id)) hidden.layers[id] = 1;
     });
     // Editor renames of scanner systems (runtime.labels.streams): plain strings, at most 120 chars.
-    var labels = { streams: {} };
-    var ls = rt && rt.labels && rt.labels.streams && typeof rt.labels.streams === "object" && !Array.isArray(rt.labels.streams) ? rt.labels.streams : {};
-    Object.keys(ls).forEach(function (id) {
-      var v = ls[id];
-      if (/^[a-z0-9-]{1,120}$/.test(id) && typeof v === "string" && v.length > 0 && v.length <= 120) labels.streams[id] = v;
+    // and AM/FM places (runtime.labels.amfm).
+    var labels = { streams: {}, amfm: {} };
+    ["streams", "amfm"].forEach(function (k) {
+      var ls = rt && rt.labels && rt.labels[k] && typeof rt.labels[k] === "object" && !Array.isArray(rt.labels[k]) ? rt.labels[k] : {};
+      Object.keys(ls).forEach(function (id) {
+        var v = ls[id];
+        if (/^[a-z0-9-]{1,120}$/.test(id) && typeof v === "string" && v.length > 0 && v.length <= 120) labels[k][id] = v;
+      });
     });
-    return { flags: flags, basemaps: basemaps, hidden: hidden, labels: labels };
+    // AM/FM station lists an editor changed (runtime.stations.amfm): [{name, band}].
+    var stations = { amfm: {} };
+    var sa = rt && rt.stations && rt.stations.amfm && typeof rt.stations.amfm === "object" && !Array.isArray(rt.stations.amfm) ? rt.stations.amfm : {};
+    Object.keys(sa).forEach(function (id) {
+      if (!/^[a-z0-9-]{1,120}$/.test(id) || !Array.isArray(sa[id])) return;
+      var list = [];
+      sa[id].slice(0, 300).forEach(function (st) {
+        if (st && typeof st.name === "string" && st.name.length > 0 && st.name.length <= 120) {
+          list.push({ name: st.name, band: st.band === "am" || st.band === "fm" ? st.band : "" });
+        }
+      });
+      stations.amfm[id] = list;
+    });
+    return { flags: flags, basemaps: basemaps, hidden: hidden, labels: labels, stations: stations };
   }
 
   // Group headings from Drupal (groups.json): key -> plain label, 1-80 chars.
@@ -329,6 +345,12 @@
       var v = l && id != null ? l[slug(id)] : null;
       return typeof v === "string" && v ? v : fallback;
     },
+    /** AM/FM stations an editor changed for a place ("<city>-<country>"), or the fallback list. */
+    stations: function (list, id, fallback) {
+      var l = cached && cached.stations && cached.stations[list];
+      var v = l && id != null ? l[slug(id)] : null;
+      return Array.isArray(v) ? v.slice() : fallback;
+    },
     /** Group heading from Drupal, or the fallback. Plain text. */
     groupLabel: function (key, fallback) {
       var v = cached && cached.groups && cached.groups[key];
@@ -384,6 +406,7 @@
         s.basemaps = rt.basemaps;
         s.hidden = rt.hidden;
         s.labels = rt.labels;
+        s.stations = rt.stations;
         s.groups = pickGroups(res[4]);
         s.groupWeights = pickGroupWeights(res[4]);
         writeStore(s);
