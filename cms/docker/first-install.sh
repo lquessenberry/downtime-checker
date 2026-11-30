@@ -1,5 +1,5 @@
 #!/bin/sh
-# One-time: install Drupal into the volume DB, enable gs_core, import the seed, open the read-only API.
+# One-time: install Drupal into the volume DB, enable gs_core + gs_admin_ux, import the seed, open the read-only API.
 # Run as user app:  flyctl ssh console -a globalstatus-cms-stage -u app -C gs-cms-first-install
 # The admin password is random and never printed; log in with the one-time link at the end.
 set -eu
@@ -10,6 +10,7 @@ fi
 drush site:install minimal --site-name="Global Status CMS" \
   --account-pass="$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')" -y 2>&1 | grep -vi password
 drush en gs_core -y
+drush en gs_admin_ux -y   # gs_admin admin theme + gestures + media library widgets
 drush migrate:import --group=gs_seed --execute-dependencies
 drush role:perm:add anonymous 'access content'
 gs-backup first-install

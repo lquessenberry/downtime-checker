@@ -1,0 +1,395 @@
+/* gs_admin components: messages, cards, admin index panels, pager, misc. */
+
+/* Messages */
+.gs-messages {
+  display: grid;
+  gap: var(--gs-2);
+  margin-bottom: var(--gs-4);
+}
+
+.gs-messages:empty {
+  display: none;
+}
+
+.gs-msg {
+  position: relative;
+  display: grid;
+  align-items: start;
+  gap: var(--gs-3);
+  grid-template-columns: auto 1fr auto;
+  padding: var(--gs-3) var(--gs-3) var(--gs-3) var(--gs-4);
+  border: 1px solid var(--gs-line);
+  border-left: 4px solid var(--gs-msg-c, var(--gs-accent));
+  border-radius: var(--gs-radius);
+  background: var(--gs-msg-bg, var(--gs-surface));
+  color: var(--gs-text-strong);
+}
+
+.gs-msg--status {
+  --gs-msg-c: var(--gs-pulse);
+  --gs-msg-bg: var(--gs-ok-bg);
+}
+
+.gs-msg--warning {
+  --gs-msg-c: var(--gs-amber);
+  --gs-msg-bg: var(--gs-warn-bg);
+}
+
+.gs-msg--error {
+  --gs-msg-c: var(--gs-alarm);
+  --gs-msg-bg: var(--gs-error-bg);
+}
+
+.gs-msg__icon {
+  color: var(--gs-msg-c);
+}
+
+.gs-msg__body {
+  min-width: 0;
+  padding-top: 0.1rem;
+}
+
+.gs-msg__list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.gs-msg__dismiss {
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem -0.25rem 0 0;
+}
+
+/* Cards (add-content lists, dashboard) */
+.gs-cards {
+  display: grid;
+  gap: var(--gs-3);
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  margin: 0 0 var(--gs-5);
+  padding: 0;
+  list-style: none;
+}
+
+.gs-card {
+  position: relative;
+  padding: var(--gs-4);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+  transition: border-color var(--gs-dur) var(--gs-ease), transform var(--gs-dur) var(--gs-ease);
+}
+
+.gs-card:hover,
+.gs-card:focus-within {
+  border-color: var(--gs-accent);
+}
+
+.gs-card__title {
+  margin: 0 0 var(--gs-1);
+  font-size: var(--gs-fs-lg);
+}
+
+.gs-card__title a {
+  color: var(--gs-text-strong);
+  text-decoration: none;
+}
+
+/* Whole card is the link target (the link stays the accessible name). */
+.gs-card__title a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.gs-card__desc {
+  margin: 0;
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+}
+
+/* Admin index / config panels (stable9 .panel + .list-group) */
+.layout-column {
+  min-width: 0;
+}
+
+.clearfix:has(> .layout-column) {
+  display: grid;
+  gap: var(--gs-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.clearfix:has(> .layout-column) > .layout-column {
+  float: none;
+  width: auto;
+  padding: 0;
+}
+
+.clearfix:has(> .layout-column) > :not(.layout-column) {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  margin: 0 0 var(--gs-4);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+}
+
+.panel__title {
+  margin: 0;
+  padding: var(--gs-3) var(--gs-4);
+  border-bottom: 1px solid var(--gs-line);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.panel__content,
+.panel__description {
+  padding: var(--gs-2) var(--gs-4) var(--gs-3);
+}
+
+.list-group {
+  margin: 0;
+}
+
+.list-group__link {
+  margin-top: var(--gs-2);
+  font-weight: 600;
+}
+
+.list-group__link a {
+  text-decoration: none;
+}
+
+.list-group__description {
+  margin: 0 0 var(--gs-2);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+}
+
+.admin-list,
+ul.admin-list {
+  padding: 0;
+  list-style: none;
+}
+
+.compact-link {
+  margin-bottom: var(--gs-3);
+  font-size: var(--gs-fs-sm);
+}
+
+/* Pager */
+.pager__items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gs-1);
+  margin: var(--gs-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pager__item a,
+.pager__item.is-active {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--gs-target);
+  height: var(--gs-target);
+  padding: 0 var(--gs-2);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius);
+  color: var(--gs-text);
+  text-decoration: none;
+}
+
+.pager__item a:hover {
+  border-color: var(--gs-accent);
+  background: var(--gs-hover);
+}
+
+.pager__item.is-active {
+  border-color: var(--gs-accent);
+  background: var(--gs-accent);
+  color: var(--gs-text-on-accent);
+  font-weight: 700;
+}
+
+.pager__item.is-active a {
+  border: 0;
+  color: inherit;
+}
+
+/* Status report, item lists, misc core bits */
+.item-list ul {
+  padding-left: 1.2rem;
+}
+
+.system-status-report__entry,
+.system-status-general-info__item {
+  padding: var(--gs-3);
+  border-bottom: 1px solid var(--gs-line);
+}
+
+.color-success,
+.system-status-report__status-icon--ok {
+  color: var(--gs-pulse);
+}
+
+.color-warning,
+.system-status-report__status-icon--warning {
+  color: var(--gs-amber);
+}
+
+.color-error,
+.system-status-report__status-icon--error {
+  color: var(--gs-alarm);
+}
+
+.marker,
+.form-required-marker {
+  color: var(--gs-amber);
+  font-weight: 600;
+}
+
+/* Fences-style fields (gs_admin field.html.twig) */
+.gs-field {
+  display: grid;
+  gap: var(--gs-1) var(--gs-3);
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  margin: 0 0 var(--gs-2);
+}
+
+.gs-field__label {
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+  font-weight: 600;
+}
+
+.gs-field__value {
+  margin: 0;
+  grid-column: 2;
+}
+
+.gs-field__label + .gs-field__value {
+  grid-column: 2;
+}
+
+.gs-field--list {
+  margin: 0 0 var(--gs-2);
+  padding-left: 1.1rem;
+}
+
+/* Views */
+.gs-view__empty {
+  padding: var(--gs-6);
+  border: 1px dashed var(--gs-line-strong);
+  border-radius: var(--gs-radius-lg);
+  color: var(--gs-text-muted);
+  text-align: center;
+}
+
+.gs-view__header,
+.gs-view__footer {
+  margin: 0 0 var(--gs-3);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+}
+
+/* Help region */
+.gs-help {
+  margin-bottom: var(--gs-4);
+  padding: var(--gs-3) var(--gs-4);
+  border-left: 3px solid var(--gs-accent);
+  border-radius: var(--gs-radius);
+  background: var(--gs-accent-soft);
+}
+
+/* Throbbers for pull-to-refresh and AJAX share one look (see forms.css). */
+.gs-block {
+  margin-bottom: var(--gs-4);
+}
+
+/* Contextual links (if the contextual module is enabled later). */
+.contextual .trigger {
+  border: 1px solid var(--gs-line-strong);
+  border-radius: var(--gs-radius);
+  background: var(--gs-raised);
+}
+
+.contextual-links {
+  border: 1px solid var(--gs-line-strong);
+  border-radius: var(--gs-radius);
+  background: var(--gs-raised);
+}
+
+/* Admin overview link lists (gs_admin admin-block-content.html.twig) */
+.gs-linklist {
+  display: grid;
+  gap: var(--gs-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs-linklist__link {
+  display: block;
+  font-weight: 600;
+}
+
+.gs-linklist__link a {
+  text-decoration: none;
+}
+
+.gs-linklist__desc {
+  display: block;
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+}
+
+.panel .gs-linklist__item {
+  padding: var(--gs-2) 0;
+  border-bottom: 1px solid var(--gs-line);
+}
+
+.panel .gs-linklist__item:last-child {
+  border-bottom: 0;
+}
+
+/* Page-level overview (Dashboard, Structure, Reports): card grid. */
+.gs-content > .gs-linklist,
+.gs-content .gs-linklist:not(.panel .gs-linklist) {
+  gap: var(--gs-3);
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.gs-content .gs-linklist:not(.panel .gs-linklist) > .gs-linklist__item {
+  position: relative;
+  padding: var(--gs-4);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+  transition: border-color var(--gs-dur) var(--gs-ease);
+}
+
+.gs-content .gs-linklist:not(.panel .gs-linklist) > .gs-linklist__item:hover,
+.gs-content .gs-linklist:not(.panel .gs-linklist) > .gs-linklist__item:focus-within {
+  border-color: var(--gs-accent);
+}
+
+.gs-content .gs-linklist:not(.panel .gs-linklist) .gs-linklist__link {
+  margin-bottom: var(--gs-1);
+  font-family: var(--gs-font-cond);
+  font-size: var(--gs-fs-lg);
+}
+
+.gs-content .gs-linklist:not(.panel .gs-linklist) .gs-linklist__link a {
+  color: var(--gs-text-strong);
+}
+
+.gs-content .gs-linklist:not(.panel .gs-linklist) .gs-linklist__link a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}

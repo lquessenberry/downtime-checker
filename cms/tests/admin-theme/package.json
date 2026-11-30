@@ -1,0 +1,14 @@
+{
+  "name": "gs-admin-theme-tests",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "description": "Playwright + node:test checks for the gs_admin theme and gs_admin_ux module.",
+  "scripts": {
+    "test:unit": "node --test unit/*.test.mjs && php unit/php-helpers.test.php",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "axe-core": "^4.14.1"
+  }
+}

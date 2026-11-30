@@ -1,0 +1,82 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall for gs_admin_ux.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Media reference fields that should open the media library dialog.
+ */
+const GS_ADMIN_UX_MEDIA_FIELDS = [
+  'field_icon',
+  'field_favicon',
+  'field_marker_icon',
+  'field_images',
+  'field_preview_video',
+];
+
+/**
+ * Implements hook_install().
+ *
+ * Makes gs_admin the admin theme (installing it if needed), uses it for node
+ * editing, and switches media reference widgets to the media library.
+ */
+function gs_admin_ux_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  /** @var \Drupal\Core\Extension\ThemeHandlerInterface $themes */
+  $themes = \Drupal::service('theme_handler');
+  if (!$themes->themeExists('gs_admin')) {
+    \Drupal::service('theme_installer')->install(['gs_admin']);
+  }
+  \Drupal::configFactory()->getEditable('system.theme')->set('admin', 'gs_admin')->save();
+  \Drupal::configFactory()->getEditable('node.settings')->set('use_admin_theme', TRUE)->save();
+  gs_admin_ux_use_media_library_widgets();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function gs_admin_ux_uninstall(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  $config = \Drupal::configFactory()->getEditable('system.theme');
+  if ($config->get('admin') === 'gs_admin') {
+    // Fall back to the default theme; gs_admin itself stays installed.
+    $config->set('admin', '')->save();
+  }
+}
+
+/**
+ * Points media reference fields on gs node forms at the media library widget.
+ */
+function gs_admin_ux_use_media_library_widgets(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('entity_form_display');
+  $field_storage = \Drupal::entityTypeManager()->getStorage('field_storage_config');
+  foreach ($storage->loadByProperties(['targetEntityType' => 'node']) as $display) {
+    $changed = FALSE;
+    foreach (GS_ADMIN_UX_MEDIA_FIELDS as $name) {
+      $component = $display->getComponent($name);
+      $fs = $field_storage->load('node.' . $name);
+      if (!$component || !$fs || $fs->getSetting('target_type') !== 'media') {
+        continue;
+      }
+      $display->setComponent($name, [
+        'type' => 'media_library_widget',
+        'weight' => $component['weight'] ?? 0,
+        'region' => 'content',
+        'settings' => ['media_types' => []],
+        'third_party_settings' => [],
+      ]);
+      $changed = TRUE;
+    }
+    if ($changed) {
+      $display->save();
+    }
+  }
+}

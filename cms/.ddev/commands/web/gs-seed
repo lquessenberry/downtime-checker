@@ -5,6 +5,7 @@
 set -euo pipefail
 drush site:install minimal --site-name="Global Status CMS" -y
 drush en gs_core -y
+drush en gs_admin_ux -y   # gs_admin admin theme, gestures, media library widgets
 drush migrate:import --group=gs_seed --execute-dependencies
 drush role:perm:add anonymous 'access content'
 drush uli

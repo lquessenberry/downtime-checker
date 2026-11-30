@@ -1,0 +1,12 @@
+{% if bundles is not empty %}
+  <ul class="gs-cards" role="list">
+    {% for bundle in bundles %}
+      <li class="gs-card">
+        <h2 class="gs-card__title">{{ bundle.add_link }}</h2>
+        {% if bundle.description %}<p class="gs-card__desc">{{ bundle.description }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% elseif add_bundle_message is not empty %}
+  <p>{{ add_bundle_message }}</p>
+{% endif %}

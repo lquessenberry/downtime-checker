@@ -1,0 +1,302 @@
+/* gs_admin media library: grid page, selection dialog, and field widget.
+   Core's media_library ships no CSS; this is the full visual layer. */
+
+/* Rows are direct children of the views form: make that form the grid. */
+.js-media-library-view form:has(> .js-media-library-item) {
+  display: grid;
+  gap: var(--gs-3);
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  align-items: start;
+}
+
+.js-media-library-view form:has(> .js-media-library-item) > :not(.js-media-library-item) {
+  grid-column: 1 / -1;
+}
+
+.js-media-library-item {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  padding: var(--gs-2);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+  transition: border-color var(--gs-dur) var(--gs-ease), box-shadow var(--gs-dur) var(--gs-ease);
+}
+
+.js-media-library-item:hover,
+.js-media-library-item:focus-within {
+  border-color: var(--gs-line-strong);
+}
+
+.js-media-library-item.checked,
+.js-media-library-item:has(.js-click-to-select-checkbox input:checked) {
+  border-color: var(--gs-accent);
+  box-shadow: 0 0 0 2px var(--gs-accent);
+}
+
+.js-media-library-item.media-library-item--disabled,
+.js-media-library-item.disabled {
+  opacity: 0.45;
+}
+
+.js-media-library-item .js-click-to-select-checkbox,
+.js-media-library-item .views-field-media-bulk-form,
+.js-media-library-item .views-field-media-library-select-form {
+  position: absolute;
+  z-index: 2;
+  top: var(--gs-2);
+  left: var(--gs-2);
+}
+
+.js-media-library-item .js-click-to-select-checkbox .form-item {
+  margin: 0;
+}
+
+.js-media-library-item .js-click-to-select-checkbox input {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.js-media-library-item .js-click-to-select-trigger {
+  order: -1;
+  cursor: pointer;
+}
+
+.js-media-library-item article {
+  margin: 0;
+}
+
+.js-media-library-item-preview {
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-bottom: var(--gs-2);
+  border-radius: var(--gs-radius);
+  background:
+    linear-gradient(45deg, var(--gs-sunken) 25%, transparent 25%, transparent 75%, var(--gs-sunken) 75%) 0 0 / 16px 16px,
+    linear-gradient(45deg, var(--gs-sunken) 25%, transparent 25%, transparent 75%, var(--gs-sunken) 75%) 8px 8px / 16px 16px,
+    var(--gs-raised-2);
+}
+
+.js-media-library-item-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.js-media-library-item article > div:last-child {
+  overflow: hidden;
+  color: var(--gs-text-strong);
+  font-size: var(--gs-fs-sm);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Grid page operation links (Edit / Delete) as compact chips. */
+.js-media-library-item > span {
+  display: inline-block;
+  margin-top: var(--gs-1);
+}
+
+.js-media-library-item > span > a {
+  display: inline-flex;
+  overflow: hidden;
+  align-items: center;
+  max-width: 100%;
+  min-height: 1.75rem;
+  padding: 0 var(--gs-2);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-xs);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.js-media-library-item > span > a[href*="/edit"],
+.js-media-library-item > span > a[href*="/delete"] {
+  font-size: 0;
+}
+
+/* Short visible label; the full "Edit <name>" text stays the accessible
+   name (generated text is excluded with the alt-text slash syntax). */
+.js-media-library-item > span > a[href*="/edit"]::before {
+  content: "Edit" / "";
+  font-size: var(--gs-fs-xs);
+}
+
+.js-media-library-item > span > a[href*="/delete"]::before {
+  content: "Delete" / "";
+  font-size: var(--gs-fs-xs);
+}
+
+.js-media-library-item:has(> span > a) {
+  flex-flow: row wrap;
+  gap: 0 var(--gs-1);
+}
+
+.js-media-library-item:has(> span > a) > .js-click-to-select-trigger {
+  flex-basis: 100%;
+}
+
+.js-media-library-item > span > a:hover {
+  border-color: var(--gs-accent);
+  color: var(--gs-accent);
+}
+
+.js-media-library-item > span > a[href*="/delete"]:hover {
+  border-color: var(--gs-alarm);
+  color: var(--gs-alarm);
+}
+
+.media-library-select-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gs-2);
+  font-weight: 600;
+}
+
+/* Dialog: type menu + content, add form, grid/table switch. */
+.media-library-wrapper {
+  display: flex;
+  gap: var(--gs-4);
+}
+
+.js-media-library-menu,
+.media-library-menu {
+  flex: 0 0 11rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.js-media-library-menu a,
+.media-library-menu a {
+  display: block;
+  padding: var(--gs-2) var(--gs-3);
+  border-radius: var(--gs-radius);
+  color: var(--gs-text);
+  text-decoration: none;
+}
+
+.js-media-library-menu a.active,
+.media-library-menu a.active {
+  background: var(--gs-selected);
+  color: var(--gs-text-strong);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--gs-accent);
+}
+
+.media-library-content,
+#media-library-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.js-media-library-add-form {
+  margin-bottom: var(--gs-4);
+  padding: var(--gs-3) var(--gs-4);
+  border: 1px dashed var(--gs-line-strong);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-sunken);
+}
+
+.js-media-library-add-form .form-item {
+  margin: 0;
+}
+
+.views-display-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  margin-right: var(--gs-1);
+  padding: 0 var(--gs-3);
+  border: 1px solid var(--gs-line);
+  border-radius: 999px;
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+  text-decoration: none;
+}
+
+.views-display-link.is-active {
+  border-color: var(--gs-accent);
+  background: var(--gs-accent-soft);
+  color: var(--gs-text-strong);
+}
+
+.ui-dialog .ui-dialog-buttonpane:has(.js-media-library-selected-count) {
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gs-3);
+}
+
+.js-media-library-selected-count {
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+}
+
+/* Field widget: selected items as a sortable thumbnail row. */
+.js-media-library-widget .fieldset-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-2) var(--gs-3);
+}
+
+.js-media-library-widget .field-prefix {
+  flex-basis: 100%;
+}
+
+.js-media-library-widget .description {
+  flex-basis: 100%;
+}
+
+.js-media-library-selection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-2);
+  margin: 0;
+}
+
+.js-media-library-selection:empty {
+  display: none;
+}
+
+.js-media-library-selection .js-media-library-item {
+  width: 8.5rem;
+  cursor: grab;
+}
+
+.js-media-library-selection .media-library-item__remove,
+.js-media-library-selection [data-drupal-selector*="remove-button"] {
+  position: absolute;
+  z-index: 3;
+  top: var(--gs-1);
+  right: var(--gs-1);
+  min-height: 1.75rem;
+  padding: 0 var(--gs-2);
+  font-size: var(--gs-fs-xs);
+}
+
+@media (max-width: 47.99rem) {
+  .media-library-wrapper {
+    flex-direction: column;
+  }
+
+  .js-media-library-menu,
+  .media-library-menu {
+    display: flex;
+    overflow-x: auto;
+    flex: none;
+    gap: var(--gs-1);
+  }
+
+  .js-media-library-view form:has(> .js-media-library-item) {
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  }
+}

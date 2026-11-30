@@ -1,0 +1,17 @@
+{% if types is not empty %}
+  <ul class="gs-cards" role="list">
+    {% for type in types %}
+      <li class="gs-card">
+        <h2 class="gs-card__title">{{ type.add_link }}</h2>
+        {% if type.description %}<p class="gs-card__desc">{{ type.description }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>
+    {% set create_content = path('node.type_add') %}
+    {% trans %}
+      You have not created any content types yet. Go to the <a href="{{ create_content }}">content type creation page</a> to add a new content type.
+    {% endtrans %}
+  </p>
+{% endif %}

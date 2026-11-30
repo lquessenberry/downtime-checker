@@ -1,0 +1,365 @@
+/* gs_admin tables: dense data grid on desktop, labelled cards on phones. */
+.gs-table-scroll {
+  max-width: 100%;
+  margin: 0 0 var(--gs-4);
+}
+
+.gs-table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-table caption {
+  padding: var(--gs-2) 0;
+  color: var(--gs-text-muted);
+  text-align: left;
+}
+
+.gs-table th,
+.gs-table td {
+  padding: var(--gs-2) var(--gs-3);
+  border-bottom: 1px solid var(--gs-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.gs-table thead th {
+  position: sticky;
+  z-index: 2;
+  top: var(--gs-topbar-h);
+  background: var(--gs-raised);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gs-table thead th:first-child {
+  border-top-left-radius: var(--gs-radius-lg);
+}
+
+.gs-table thead th:last-child {
+  border-top-right-radius: var(--gs-radius-lg);
+}
+
+.gs-table thead th a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gs-table thead th a:hover {
+  color: var(--gs-text-strong);
+}
+
+.gs-table th.is-active,
+.gs-table th[aria-sort] {
+  color: var(--gs-accent);
+}
+
+.gs-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.gs-table tbody tr:hover > td {
+  background: var(--gs-hover);
+}
+
+.gs-table tbody tr.selected > td,
+.gs-table tbody tr:has(> td input[type="checkbox"]:checked) > td {
+  background: var(--gs-selected);
+}
+
+.gs-table td.views-field-title {
+  min-width: 11rem;
+}
+
+.gs-table td.views-field-title a,
+.gs-table td.priority-low {
+  font-weight: 500;
+}
+
+.gs-table td.views-field-changed {
+  color: var(--gs-text-muted);
+  font-family: var(--gs-font-mono);
+  font-size: var(--gs-fs-xs);
+}
+
+.gs-table td.views-field-field-machine-name,
+.gs-table td.gs-mono {
+  max-width: 14rem;
+  color: var(--gs-text-muted);
+  font-family: var(--gs-font-mono);
+  font-size: var(--gs-fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.gs-table td.views-field-status,
+.gs-table td.views-field-field-status {
+  white-space: nowrap;
+}
+
+.gs-table .gs-table__empty td {
+  padding: var(--gs-6);
+  color: var(--gs-text-muted);
+  text-align: center;
+}
+
+.gs-table .tablesort {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: var(--gs-1);
+  background: none;
+}
+
+.gs-table .tablesort--asc::after {
+  content: "▲";
+  font-size: 0.6rem;
+}
+
+.gs-table .tablesort--desc::after {
+  content: "▼";
+  font-size: 0.6rem;
+}
+
+/* Status pills: Views "Published / Unpublished" text and gs status values. */
+.gs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--gs-fs-xs);
+  font-weight: 600;
+}
+
+.gs-pill::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  content: "";
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gs-pill--up {
+  color: var(--gs-pulse);
+}
+
+.gs-pill--down {
+  color: var(--gs-alarm);
+}
+
+.gs-pill--pending {
+  color: var(--gs-amber);
+}
+
+.gs-pill--muted {
+  color: var(--gs-text-muted);
+}
+
+/* Desktop tables wider than their column scroll sideways (shell.js adds the
+   class plus a focusable, labelled region so keyboards can scroll it too). */
+.gs-table-scroll--x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.gs-table-scroll--x .gs-table thead th {
+  position: static;
+}
+
+/* Tables that must stay tables on phones (tabledrag) scroll sideways. */
+@media (max-width: 47.99rem) {
+  .gs-table-scroll:has(.draggable, .tabledrag-handle, .field-multiple-table) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table {
+    display: block;
+    border: 0;
+    background: none;
+  }
+
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table thead {
+    position: absolute;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    width: 1px;
+    height: 1px;
+  }
+
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table tbody {
+    display: grid;
+    gap: var(--gs-2);
+  }
+
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table tbody tr {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: var(--gs-2) 0;
+    border: 1px solid var(--gs-line);
+    border-radius: var(--gs-radius-lg);
+    background: var(--gs-surface);
+  }
+
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table tbody td {
+    display: flex;
+    gap: var(--gs-3);
+    padding: var(--gs-1) var(--gs-3);
+    border: 0;
+    background: var(--gs-surface);
+    white-space: normal;
+  }
+
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table tbody td[data-label]::before {
+    flex: 0 0 6.5rem;
+    content: attr(data-label);
+    color: var(--gs-text-muted);
+    font-family: var(--gs-font);
+    font-size: var(--gs-fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* The title cell is the card heading. */
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table tbody td.views-field-title {
+    padding-right: calc(var(--gs-target) + var(--gs-2));
+    font-size: var(--gs-fs-lg);
+  }
+
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table tbody td.views-field-title::before {
+    display: none;
+  }
+
+  .gs-table tbody tr:hover > td {
+    background: var(--gs-surface);
+  }
+
+  /* Bulk-select checkbox sits in the card corner next to the title. */
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table tbody td:first-child:has(> input[type="checkbox"], > .form-item input[type="checkbox"]) {
+    position: absolute;
+    z-index: 2;
+    top: var(--gs-2);
+    left: 0;
+    padding: var(--gs-2) var(--gs-3);
+    background: transparent;
+  }
+
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table tbody td:first-child:has(input[type="checkbox"])::before {
+    display: none;
+  }
+
+  .gs-table-scroll:not(:has(.draggable, .tabledrag-handle, .field-multiple-table)) .gs-table tbody tr:has(> td:first-child input[type="checkbox"]) > td.views-field-title {
+    padding-left: 2.6rem;
+  }
+}
+
+/* Swipe-to-reveal row actions (cards only). gs_admin_ux sets --gs-swipe-x
+   while a finger drags; .is-revealed / :focus-within pin the tray open so
+   keyboard and switch users get the same actions without a gesture. */
+.gs-row-actions__toggle {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  tr.gs-swipe-row {
+    --gs-tray-w: 10rem;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  tr.gs-swipe-row > td:not(.gs-row-actions) {
+    transform: translateX(var(--gs-swipe-x, 0));
+  }
+
+  /* Animate only after the first paint, so setting rows up never slides. */
+  html.gs-swipe-ready tr.gs-swipe-row > td {
+    transition: transform var(--gs-dur) var(--gs-ease);
+  }
+
+  tr.gs-swipe-row.is-dragging > td {
+    transition: none !important;
+  }
+
+  tr.gs-swipe-row.is-revealed,
+  tr.gs-swipe-row:has(.gs-row-actions:focus-within) {
+    --gs-swipe-x: calc(var(--gs-tray-w) * -1);
+  }
+
+  tr.gs-swipe-row > td.gs-row-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--gs-tray-w);
+    padding: var(--gs-2);
+    transform: translateX(calc(100% + var(--gs-swipe-x, 0px)));
+    border-left: 1px solid var(--gs-line-strong);
+    background: var(--gs-raised-2);
+  }
+
+  tr.gs-swipe-row > td.gs-row-actions::before {
+    display: none;
+  }
+
+  /* All dropbutton items inline inside the tray. */
+  .js tr.gs-swipe-row .gs-row-actions .dropbutton-wrapper,
+  .js tr.gs-swipe-row .gs-row-actions .dropbutton-widget {
+    position: static;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    border: 0;
+    background: none;
+  }
+
+  tr.gs-swipe-row .gs-row-actions .dropbutton {
+    display: grid;
+    gap: var(--gs-1);
+    margin: 0;
+    padding: 0;
+  }
+
+  tr.gs-swipe-row .gs-row-actions .dropbutton .secondary-action {
+    display: block !important;
+  }
+
+  tr.gs-swipe-row .gs-row-actions .dropbutton-toggle {
+    display: none !important;
+  }
+
+  tr.gs-swipe-row .gs-row-actions .dropbutton a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.25rem;
+    border: 1px solid var(--gs-line-strong);
+    border-radius: var(--gs-radius);
+    background: var(--gs-surface);
+  }
+
+  .gs-row-actions__toggle {
+    position: absolute;
+    z-index: 3;
+    top: var(--gs-1);
+    right: var(--gs-1);
+    display: inline-grid;
+  }
+
+  tr.gs-swipe-row.is-revealed .gs-row-actions__toggle {
+    color: var(--gs-accent);
+  }
+}

@@ -1,0 +1,139 @@
+/* gs_admin_ux: gesture affordances. Colors come from gs_admin tokens. */
+
+/* Horizontal moves on these surfaces reach Pointer Events; vertical scroll
+   and pinch zoom stay native. */
+.gs-nav,
+.gs-backdrop {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* At the very top of a list page, a downward pull is ours (pan-up blocked),
+   while scrolling the page down still works natively. */
+html.gs-at-top .gs-pull-zone {
+  touch-action: pan-down pinch-zoom;
+}
+
+/* Pull-to-refresh indicator */
+.gs-pull {
+  --gs-pull: 0px;
+  position: fixed;
+  z-index: 280;
+  top: calc(var(--gs-topbar-h, 3rem) - 2.5rem);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.5rem;
+  transform: translate(-50%, var(--gs-pull));
+  pointer-events: none;
+  border: 1px solid var(--gs-line-strong, #4f7488);
+  border-radius: 999px;
+  background: var(--gs-raised, #10202c);
+  color: var(--gs-text, #d7e6ea);
+  box-shadow: var(--gs-shadow-pop, 0 8px 24px rgba(0, 0, 0, 0.5));
+  font-size: var(--gs-fs-sm, 0.8125rem);
+  opacity: 0;
+  transition: transform var(--gs-dur, 180ms) var(--gs-ease, ease), opacity var(--gs-dur, 180ms);
+}
+
+.gs-pull.is-pulling,
+.gs-pull.is-refreshing {
+  opacity: 1;
+}
+
+.gs-pull.is-pulling:not(.is-refreshing) {
+  transition: none;
+}
+
+.gs-pull__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--gs-line-strong, #4f7488);
+  border-top-color: var(--gs-accent, #7ec8ff);
+  border-radius: 50%;
+  transform: rotate(calc(var(--gs-pull) * 3));
+}
+
+.gs-pull.is-ready .gs-pull__icon {
+  border-color: var(--gs-pulse, #3dff9a);
+}
+
+.gs-pull.is-refreshing {
+  transform: translate(-50%, 72px);
+}
+
+.gs-pull.is-refreshing .gs-pull__icon {
+  animation: gs-pull-spin 0.8s linear infinite;
+}
+
+@keyframes gs-pull-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Visible Refresh twin of pull-to-refresh */
+.gs-refresh {
+  order: 2;
+  font-size: 1.25rem;
+}
+
+/* Tab swipe hint chip */
+.gs-swipe-hint {
+  position: fixed;
+  z-index: 280;
+  top: 50%;
+  max-width: 60vw;
+  padding: 0.5rem 0.9rem;
+  overflow: hidden;
+  transform: translateY(-50%);
+  pointer-events: none;
+  border: 1px solid var(--gs-accent, #7ec8ff);
+  border-radius: 999px;
+  background: var(--gs-raised, #10202c);
+  color: var(--gs-text-strong, #eef5f8);
+  box-shadow: var(--gs-shadow-pop, 0 8px 24px rgba(0, 0, 0, 0.5));
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity var(--gs-dur, 180ms);
+}
+
+.gs-swipe-hint[data-side="end"] {
+  right: 0.75rem;
+}
+
+.gs-swipe-hint[data-side="end"]::after {
+  content: " \2192";
+}
+
+.gs-swipe-hint[data-side="start"] {
+  left: 0.75rem;
+}
+
+.gs-swipe-hint[data-side="start"]::before {
+  content: "\2190 ";
+}
+
+.gs-swipe-hint.is-visible {
+  opacity: 1;
+}
+
+.gs-content {
+  transition: transform var(--gs-dur, 180ms) var(--gs-ease, ease);
+}
+
+html.gs-navigating .gs-content {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-pull,
+  .gs-pull__icon,
+  .gs-content,
+  .gs-swipe-hint {
+    transition: none;
+    animation: none;
+  }
+}

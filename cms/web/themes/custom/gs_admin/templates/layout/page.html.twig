@@ -1,0 +1,83 @@
+{#
+/**
+ * @file
+ * gs_admin: app shell (top bar, navigation drawer, main column).
+ *
+ * Data attributes are the contract with gs_admin_ux gestures:
+ * - [data-gs-drawer] / [data-gs-drawer-toggle]: edge-swipe nav drawer.
+ * - [data-gs-gesture-root]: where tab swipes and pull-to-refresh start.
+ */
+#}
+<div class="gs-app">
+  <header class="gs-topbar" role="banner">
+    <button type="button" class="gs-icon-btn gs-topbar__menu" data-gs-drawer-toggle aria-controls="gs-nav" aria-expanded="false">
+      <svg class="gs-i" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-menu"/></svg>
+      <span class="visually-hidden">{{ 'Open navigation'|t }}</span>
+    </button>
+    <a class="gs-brand" href="{{ path('system.admin') }}">
+      <img class="gs-brand__mark" src="{{ gs_logo }}" alt="" width="28" height="28">
+      <span class="gs-brand__name">{{ site_name|default('Global Status') }}</span>
+    </a>
+    <div class="gs-topbar__crumbs">{{ page.breadcrumb }}</div>
+    <div class="gs-topbar__tools">
+      {{ page.header }}
+      <button type="button" class="gs-icon-btn" data-gs-scheme-toggle aria-describedby="gs-scheme-state">
+        <svg class="gs-i gs-i--auto" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-auto"/></svg>
+        <svg class="gs-i gs-i--dark" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-moon"/></svg>
+        <svg class="gs-i gs-i--light" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-sun"/></svg>
+        <span class="visually-hidden">{{ 'Change color scheme'|t }}</span>
+        <span class="visually-hidden" id="gs-scheme-state" data-gs-scheme-label>{{ 'Following system setting'|t }}</span>
+      </button>
+      {% if gs_user %}
+        <details class="gs-user">
+          <summary class="gs-icon-btn gs-user__toggle">
+            <span class="gs-user__avatar" aria-hidden="true">{{ gs_user.initial }}</span>
+            <span class="visually-hidden">{{ 'Account menu for @name'|t({'@name': gs_user.name}) }}</span>
+          </summary>
+          <ul class="gs-user__menu gs-pop">
+            <li class="gs-user__name">{{ gs_user.name }}</li>
+            <li><a href="{{ gs_user.account_url }}">{{ 'My account'|t }}</a></li>
+            <li>{{ gs_user.logout }}</li>
+          </ul>
+        </details>
+      {% endif %}
+    </div>
+  </header>
+
+  <div id="gs-nav" class="gs-nav" data-gs-drawer>
+    <div class="gs-nav__head">
+      <span class="gs-brand gs-brand--drawer">
+        <img class="gs-brand__mark" src="{{ gs_logo }}" alt="" width="28" height="28">
+        <span>{{ site_name|default('Global Status') }}</span>
+      </span>
+      <button type="button" class="gs-icon-btn" data-gs-drawer-close>
+        <svg class="gs-i" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-close"/></svg>
+        <span class="visually-hidden">{{ 'Close navigation'|t }}</span>
+      </button>
+    </div>
+    <div class="gs-nav__inner">
+      {{ page.nav }}
+    </div>
+    <button type="button" class="gs-nav__rail-toggle" data-gs-nav-rail aria-pressed="false">
+      <svg class="gs-i" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-rail"/></svg>
+      <span class="gs-nav__rail-label">{{ 'Collapse navigation'|t }}</span>
+    </button>
+  </div>
+  <div class="gs-backdrop" data-gs-drawer-backdrop hidden></div>
+
+  <main class="gs-main" data-gs-gesture-root>
+    <a id="main-content" tabindex="-1"></a>
+    <div class="gs-pagehead">
+      {{ page.page_head }}
+    </div>
+    {% if page.highlighted %}
+      <div class="gs-messages-region">{{ page.highlighted }}</div>
+    {% endif %}
+    {% if page.help %}
+      <div class="gs-help">{{ page.help }}</div>
+    {% endif %}
+    <div class="gs-content">
+      {{ page.content }}
+    </div>
+  </main>
+</div>

@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * gs_admin: status messages. Errors are role=alert; everything else is a
+ * polite status. shell.js adds the dismiss button and mirrors this markup in
+ * Drupal.theme.message for messages created from JavaScript.
+ */
+#}
+<div class="gs-messages" data-drupal-messages>
+  {% for type, messages in message_list %}
+    {% set icon = type == 'error' ? 'alert' : (type == 'warning' ? 'warning' : 'check') %}
+    <div class="gs-msg gs-msg--{{ type|clean_class }}" role="{{ type == 'error' ? 'alert' : 'status' }}" aria-labelledby="gs-msg-{{ type|clean_class }}" data-drupal-message-type="{{ type }}">
+      <svg class="gs-i gs-msg__icon" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-{{ icon }}"/></svg>
+      <h2 class="visually-hidden" id="gs-msg-{{ type|clean_class }}">{{ status_headings[type]|default(type|capitalize) }}</h2>
+      <div class="gs-msg__body">
+        {% if messages|length > 1 %}
+          <ul class="gs-msg__list">
+            {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          {{ messages|first }}
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>

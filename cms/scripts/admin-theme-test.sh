@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# gs_admin theme test run: fresh throwaway SQLite install (install-test.sh),
+# media fixtures, PHP built-in server on 127.0.0.1, then unit + Playwright.
+# No Docker, no network services touched. Screenshots go to $GS_SHOTS
+# (default /workspace/gs-admin-theme-shots).
+# Usage (from cms/):  scripts/admin-theme-test.sh [extra playwright args]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PORT="${GS_PORT:-8899}"
+export GS_BASE_URL="http://127.0.0.1:${PORT}"
+T=tests/admin-theme
+
+scripts/install-test.sh
+vendor/bin/drush php:script "$T/fixtures.php"
+vendor/bin/drush cr >/dev/null 2>&1
+
+( cd web && PHP_CLI_SERVER_WORKERS=4 exec php -d memory_limit=512M -S "127.0.0.1:${PORT}" .ht.router.php ) >/tmp/gs-admin-theme-server.log 2>&1 &
+SERVER=$!
+cleanup() {
+  kill "$SERVER" 2>/dev/null || true
+  rm -rf "$T/.auth" "$T/test-results"
+}
+trap cleanup EXIT
+for _ in $(seq 1 40); do
+  curl -fs -o /dev/null "$GS_BASE_URL/user/login" && break
+  sleep 0.25
+done
+
+[ -d "$T/node_modules/@playwright/test" ] || (cd "$T" && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund)
+(cd "$T" && npm run -s test:unit)
+(cd "$T" && npx playwright test "$@")

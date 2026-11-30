@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * gs_admin: two-column entity form. Main fields left, publishing meta in a
+ * sidebar (stacks under the fields on narrow screens), and a sticky action
+ * bar that stays in reach while scrolling long forms.
+ */
+#}
+<div class="gs-entity-form">
+  <div class="gs-entity-form__main">
+    {{ form|without('advanced', 'actions') }}
+  </div>
+  <aside class="gs-entity-form__meta" aria-label="{{ 'Publishing details'|t }}">
+    {{ form.advanced }}
+  </aside>
+  <div class="gs-entity-form__actions gs-sticky-actions">
+    {{ form.actions }}
+  </div>
+</div>

@@ -14,6 +14,9 @@ $DRUSH site:install minimal --db-url="sqlite://localhost/$PWD/private/gs-test.sq
 echo "site:install ok"
 $DRUSH en gs_core -y >/dev/null 2>&1
 echo "gs_core enabled"
+# Admin UX: gs_admin theme as admin theme, gestures, media library widgets.
+$DRUSH en gs_admin_ux -y >/dev/null 2>&1
+echo "gs_admin_ux enabled, admin theme: $($DRUSH config:get system.theme admin --format=string 2>/dev/null)"
 $DRUSH migrate:import --group=gs_seed --execute-dependencies 2>&1 | grep -v -i password | tail -20
 $DRUSH migrate:status --group=gs_seed --fields=id,total,imported,unprocessed
 # Anonymous read access for the public, read-only API.

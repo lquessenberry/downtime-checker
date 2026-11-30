@@ -1,0 +1,505 @@
+/* gs_admin forms: stable9 markup (.form-item, .description, .form-required). */
+.form-item,
+.form-wrapper,
+.form-actions {
+  margin: 0 0 var(--gs-4);
+}
+
+.form-item .form-item {
+  margin-bottom: var(--gs-2);
+}
+
+label,
+.form-item__label,
+legend,
+.fieldset__label {
+  display: block;
+  margin-bottom: var(--gs-1);
+  color: var(--gs-text-strong);
+  font-weight: 600;
+}
+
+label.option {
+  display: inline;
+  margin: 0 0 0 var(--gs-2);
+  color: var(--gs-text);
+  font-weight: 400;
+}
+
+.form-required::after {
+  margin-left: 0.2em;
+  content: "*";
+  color: var(--gs-alarm);
+}
+
+.description,
+.form-item__description,
+.fieldset__description {
+  margin-top: var(--gs-1);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  max-width: 48rem;
+  min-height: 2.5rem;
+  padding: var(--gs-2) var(--gs-3);
+  border: 1px solid var(--gs-control-line);
+  border-radius: var(--gs-radius);
+  background: var(--gs-sunken);
+  color: var(--gs-text-strong);
+  font: inherit;
+  /* 16px+ on touch keeps iOS from zooming on focus. */
+  font-size: max(16px, var(--gs-fs-md));
+  transition: border-color var(--gs-dur) var(--gs-ease), box-shadow var(--gs-dur) var(--gs-ease);
+}
+
+@media (pointer: fine) {
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: var(--gs-fs-md);
+  }
+}
+
+input[size]:not([size="60"]):not([size="128"]) {
+  width: auto;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select {
+  padding-right: var(--gs-6);
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-repeat: no-repeat;
+  background-position: calc(100% - 1.05rem) 50%, calc(100% - 0.75rem) 50%;
+  background-size: 0.3rem 0.3rem;
+}
+
+select[multiple] {
+  padding-right: var(--gs-3);
+  background-image: none;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--gs-line-strong);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gs-focus);
+  outline: 2px solid var(--gs-focus);
+  outline-offset: 0;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  vertical-align: -0.2em;
+  accent-color: var(--gs-accent);
+}
+
+.form-type-checkbox,
+.form-type-radio,
+.js-form-type-checkbox,
+.js-form-type-radio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-bottom: var(--gs-2);
+}
+
+.form-type-checkbox .description,
+.form-type-radio .description {
+  flex-basis: 100%;
+  padding-left: calc(1.125rem + var(--gs-2));
+}
+
+.form-item--error input,
+.form-item--error select,
+.form-item--error textarea,
+input.error,
+select.error,
+textarea.error {
+  border-color: var(--gs-alarm);
+  border-width: 2px;
+}
+
+.form-item--error-message {
+  margin-top: var(--gs-1);
+  color: var(--gs-alarm);
+  font-size: var(--gs-fs-sm);
+  font-weight: 600;
+}
+
+.form-item--error-message::before {
+  content: "⚠ ";
+}
+
+.field-prefix,
+.field-suffix {
+  color: var(--gs-text-muted);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 var(--gs-4);
+  padding: var(--gs-3) var(--gs-4) var(--gs-1);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+}
+
+fieldset legend {
+  padding: 0 var(--gs-2);
+}
+
+.container-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--gs-2);
+}
+
+.container-inline > .form-item {
+  margin: 0;
+}
+
+/* Details (disclosure panels) */
+details.gs-details,
+details.form-wrapper {
+  margin: 0 0 var(--gs-3);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+}
+
+details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-2);
+  min-height: var(--gs-target);
+  padding: 0 var(--gs-4);
+  cursor: pointer;
+  color: var(--gs-text-strong);
+  font-weight: 600;
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.gs-details > summary::before,
+details.form-wrapper > summary::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  content: "";
+  transform: rotate(-45deg);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transition: transform var(--gs-dur) var(--gs-ease);
+}
+
+details[open].gs-details > summary::before,
+details[open].form-wrapper > summary::before {
+  transform: rotate(45deg);
+}
+
+details > summary:hover {
+  background: var(--gs-hover);
+}
+
+details > .details-wrapper,
+details > .claro-details__wrapper {
+  padding: var(--gs-1) var(--gs-4) var(--gs-3);
+}
+
+.summary {
+  margin-left: auto;
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+  font-weight: 400;
+}
+
+/* Sticky action bar for every form (gs-form-actions comes from gs_admin_form_alter). */
+.gs-form-actions,
+.gs-sticky-actions {
+  position: sticky;
+  z-index: 150;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-2);
+  margin: var(--gs-4) calc(var(--gs-5) * -1) 0;
+  padding: var(--gs-3) var(--gs-5);
+  padding-bottom: max(var(--gs-3), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--gs-line);
+  background: color-mix(in srgb, var(--gs-surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Nested sticky bars (node form wraps form.actions) collapse into one. */
+.gs-sticky-actions .gs-form-actions {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Dialog and exposed-filter forms do not need sticky bars. */
+.ui-dialog .gs-form-actions,
+.views-exposed-form .gs-form-actions,
+.gs-view__filters .form-actions {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+@media (max-width: 63.99rem) {
+  .gs-form-actions,
+  .gs-sticky-actions {
+    margin-right: calc(var(--gs-3) * -1);
+    margin-left: calc(var(--gs-3) * -1);
+    padding-right: var(--gs-3);
+    padding-left: var(--gs-3);
+  }
+
+  .gs-form-actions .button,
+  .gs-form-actions input[type="submit"] {
+    min-height: var(--gs-target);
+  }
+}
+
+/* Text format selector (filter module) */
+.filter-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--gs-2);
+  padding: var(--gs-2) 0;
+  font-size: var(--gs-fs-sm);
+}
+
+.filter-wrapper .form-item {
+  margin: 0;
+}
+
+/* Multi-value field tables */
+.field-multiple-table {
+  margin-bottom: var(--gs-2);
+}
+
+.field-add-more-submit {
+  margin-top: var(--gs-1);
+}
+
+/* Autocomplete (core jQuery UI menu) */
+.ui-autocomplete {
+  z-index: 1300;
+  max-height: 18rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--gs-1);
+  border: 1px solid var(--gs-line-strong);
+  border-radius: var(--gs-radius);
+  background: var(--gs-raised);
+  box-shadow: var(--gs-shadow-pop);
+  list-style: none;
+}
+
+.ui-autocomplete .ui-menu-item-wrapper {
+  display: block;
+  padding: var(--gs-2) var(--gs-3);
+  border-radius: 4px;
+  color: var(--gs-text);
+  cursor: pointer;
+}
+
+.ui-autocomplete .ui-state-active {
+  background: var(--gs-selected);
+  color: var(--gs-text-strong);
+}
+
+.form-autocomplete.ui-autocomplete-loading {
+  background-image: none;
+}
+
+/* Exposed filters (views) as a compact toolbar */
+.views-exposed-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--gs-2) var(--gs-3);
+  margin: 0 0 var(--gs-4);
+  padding: var(--gs-3);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+}
+
+.views-exposed-form .form-item {
+  flex: 1 1 10rem;
+  margin: 0;
+}
+
+.views-exposed-form .form-actions {
+  display: flex;
+  gap: var(--gs-2);
+  margin: 0;
+}
+
+.views-exposed-form label {
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Bulk operations form */
+.views-form .form--inline,
+[data-drupal-selector="edit-header"] > .form-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--gs-2);
+  margin-bottom: var(--gs-3);
+}
+
+.views-form .form--inline .form-item {
+  margin: 0;
+}
+
+/* Password strength, file widgets */
+.password-strength__meter {
+  height: 4px;
+  margin-top: var(--gs-1);
+  border-radius: 2px;
+  background: var(--gs-raised-2);
+}
+
+.password-strength__indicator {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--gs-pulse);
+}
+
+.file-widget,
+.form-managed-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-2);
+  min-width: 0;
+}
+
+.form-managed-file > input[type="file"] {
+  flex: 1 1 12rem;
+  width: auto;
+  min-width: 0;
+}
+
+.ajax-progress-throbber,
+.ajax-progress--throbber {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gs-1);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+}
+
+.ajax-progress-throbber .throbber,
+.ajax-progress__throbber {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--gs-line-strong);
+  border-top-color: var(--gs-accent);
+  border-radius: 50%;
+  animation: gs-spin 0.8s linear infinite;
+}
+
+.ajax-progress-fullscreen,
+.ajax-progress--fullscreen {
+  position: fixed;
+  z-index: 1500;
+  top: 50%;
+  left: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+  border: 3px solid var(--gs-line-strong);
+  border-top-color: var(--gs-accent);
+  border-radius: 50%;
+  animation: gs-spin 0.8s linear infinite;
+}
+
+@keyframes gs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+[data-drupal-selector="edit-header"] > .form-wrapper .form-item,
+[data-drupal-selector="edit-header"] > .form-wrapper .form-actions {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* The bulk form's bottom bar only appears once something is selected. */
+.views-form form:not(:has(tbody input[type="checkbox"]:checked)) > .gs-form-actions {
+  display: none;
+}

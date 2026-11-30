@@ -1,0 +1,37 @@
+name: 'Global Status Admin'
+type: theme
+description: 'Custom, Gin-free admin theme for the Global Status CMS: dark-first, data-dense, semantic markup, touch gestures (with gs_admin_ux), WCAG 2.2 AA.'
+package: 'Global Status'
+core_version_requirement: ^11
+base theme: stable9
+logo: logo.svg
+libraries:
+  - gs_admin/global
+libraries-extend:
+  core/drupal.dialog:
+    - gs_admin/dialog
+  core/drupal.dropbutton:
+    - gs_admin/dropbutton
+  core/drupal.vertical-tabs:
+    - gs_admin/vertical-tabs
+  core/drupal.tabledrag:
+    - gs_admin/tabledrag
+  media_library/view:
+    - gs_admin/media-library
+  media_library/widget:
+    - gs_admin/media-library
+  media_library/ui:
+    - gs_admin/media-library
+regions:
+  header: 'Top bar'
+  nav: 'Navigation drawer'
+  breadcrumb: Breadcrumb
+  page_head: 'Page head (title, tabs, actions)'
+  highlighted: 'Messages'
+  help: Help
+  content: Content
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'
+regions_hidden:
+  - page_top
+  - page_bottom

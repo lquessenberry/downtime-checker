@@ -1,0 +1,68 @@
+/* gs_admin tabledrag: bigger handles, clear drag state. Never swiped. */
+.tabledrag-toggle-weight-wrapper {
+  margin-bottom: var(--gs-2);
+  text-align: right;
+}
+
+.tabledrag-toggle-weight {
+  min-height: 2rem;
+  padding: 0 var(--gs-2);
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: var(--gs-accent);
+  font: inherit;
+  font-size: var(--gs-fs-sm);
+  text-decoration: underline;
+}
+
+.tabledrag-handle {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+a.tabledrag-handle .handle {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle, var(--gs-text-muted) 1.3px, transparent 1.7px) 0 0 / 0.3rem 0.3rem;
+}
+
+a.tabledrag-handle:hover .handle,
+a.tabledrag-handle:focus .handle {
+  background-image: radial-gradient(circle, var(--gs-accent) 1.3px, transparent 1.7px);
+}
+
+a.tabledrag-handle {
+  float: none;
+  margin: 0 var(--gs-1) 0 0;
+  padding: 0;
+  vertical-align: middle;
+}
+
+tr.drag > td,
+tr.drag-previous > td {
+  background: var(--gs-selected) !important;
+}
+
+.tabledrag-changed-warning,
+.tabledrag-changed {
+  color: var(--gs-amber);
+}
+
+.indentation {
+  display: inline-block;
+  width: 1.25rem;
+}
+
+@media (pointer: coarse) {
+  .tabledrag-handle {
+    width: var(--gs-target);
+    height: var(--gs-target);
+  }
+}

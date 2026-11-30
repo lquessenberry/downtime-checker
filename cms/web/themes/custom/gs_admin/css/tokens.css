@@ -1,0 +1,101 @@
+/**
+ * Global Status admin design tokens.
+ *
+ * Values come from the Global Status brand kit (globalstatus/assets/tokens,
+ * WOR-5): night #070b10, signal #7ec8ff, pulse #3dff9a, alarm #ff4d4d,
+ * amber #ffb020. Every pair below was checked against WCAG 2.2 AA
+ * (4.5:1 text, 3:1 UI); see README.md "Contrast".
+ *
+ * light-dark() follows prefers-color-scheme by default. The toggle in the top
+ * bar pins the scheme by setting data-gs-scheme on <html>.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --gs-bg: light-dark(#f4f7f9, #070b10);
+  --gs-surface: light-dark(#ffffff, #0b121a);
+  --gs-raised: light-dark(#ffffff, #10202c);
+  --gs-raised-2: light-dark(#eef5f8, #143044);
+  --gs-sunken: light-dark(#e8eff3, #060a0e);
+  --gs-overlay: light-dark(rgba(11, 22, 32, 0.48), rgba(3, 6, 9, 0.72));
+  --gs-hover: light-dark(rgba(11, 95, 165, 0.07), rgba(126, 200, 255, 0.08));
+  --gs-selected: light-dark(rgba(11, 95, 165, 0.12), rgba(126, 200, 255, 0.14));
+
+  /* Text */
+  --gs-text: light-dark(#0b1620, #d7e6ea);
+  --gs-text-strong: light-dark(#000000, #eef5f8);
+  --gs-text-muted: light-dark(#4a5f6b, #8ea4ae);
+  --gs-text-on-accent: light-dark(#ffffff, #070b10);
+
+  /* Lines */
+  --gs-line: light-dark(rgba(11, 22, 32, 0.12), rgba(120, 190, 210, 0.16));
+  --gs-line-strong: light-dark(rgba(11, 22, 32, 0.42), rgba(120, 190, 210, 0.42));
+  /* Form control borders must reach 3:1 against the surface. */
+  --gs-control-line: light-dark(#6b7f8a, #4f7488);
+
+  /* Brand + status */
+  --gs-accent: light-dark(#0b5fa5, #7ec8ff);
+  --gs-accent-strong: light-dark(#084b83, #a9dbff);
+  --gs-accent-soft: light-dark(rgba(11, 95, 165, 0.1), rgba(126, 200, 255, 0.12));
+  --gs-pulse: light-dark(#0a7a47, #3dff9a);
+  --gs-alarm: light-dark(#c42b2b, #ff6b6b);
+  --gs-amber: light-dark(#8a5a00, #ffb020);
+  --gs-ok-bg: light-dark(#e6f6ee, #0a2a1c);
+  --gs-warn-bg: light-dark(#fff4dc, #2a1f05);
+  --gs-error-bg: light-dark(#fdeaea, #2c0d0f);
+  --gs-focus: light-dark(#0b5fa5, #7ec8ff);
+
+  /* Type: system stacks only, nothing downloaded. IBM Plex is used when the
+     editor has it installed (it is the brand face, SIL OFL). */
+  --gs-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gs-font-cond: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --gs-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --gs-fs-xs: 0.75rem;
+  --gs-fs-sm: 0.8125rem;
+  --gs-fs-md: 0.875rem;
+  --gs-fs-lg: 1rem;
+  --gs-fs-xl: 1.25rem;
+  --gs-fs-2xl: 1.5rem;
+
+  /* Space (4px grid) and shape */
+  --gs-1: 0.25rem;
+  --gs-2: 0.5rem;
+  --gs-3: 0.75rem;
+  --gs-4: 1rem;
+  --gs-5: 1.5rem;
+  --gs-6: 2rem;
+  --gs-radius: 6px;
+  --gs-radius-lg: 10px;
+  --gs-shadow: light-dark(0 1px 2px rgba(11, 22, 32, 0.08), 0 1px 0 rgba(0, 0, 0, 0.4));
+  --gs-shadow-pop: light-dark(0 10px 30px rgba(11, 22, 32, 0.18), 0 12px 40px rgba(0, 0, 0, 0.6));
+
+  /* Chrome sizes */
+  --gs-topbar-h: 3rem;
+  --gs-nav-w: 15.5rem;
+  --gs-nav-rail-w: 3.5rem;
+  --gs-target: 2.75rem; /* 44px touch target */
+  --gs-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gs-dur: 180ms;
+}
+
+:root[data-gs-scheme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-gs-scheme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gs-dur: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --gs-focus: Highlight;
+    --gs-accent: LinkText;
+  }
+}

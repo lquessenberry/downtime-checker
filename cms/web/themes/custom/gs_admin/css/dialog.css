@@ -1,0 +1,167 @@
+/* gs_admin dialogs: restyles core's jQuery UI dialog (core/drupal.dialog). */
+.ui-widget-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--gs-overlay);
+  opacity: 1;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.ui-dialog {
+  z-index: 1260;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--gs-line-strong);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+  color: var(--gs-text);
+  box-shadow: var(--gs-shadow-pop);
+  font-family: var(--gs-font);
+}
+
+.ui-dialog .ui-dialog-titlebar {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-2);
+  padding: var(--gs-3) var(--gs-3) var(--gs-3) var(--gs-4);
+  border: 0;
+  border-bottom: 1px solid var(--gs-line);
+  border-radius: 0;
+  background: var(--gs-raised);
+  color: var(--gs-text-strong);
+}
+
+.ui-dialog .ui-dialog-title {
+  float: none;
+  flex: 1;
+  width: auto;
+  margin: 0;
+  font-family: var(--gs-font-cond);
+  font-size: var(--gs-fs-lg);
+  font-weight: 600;
+  white-space: normal;
+}
+
+.ui-dialog .ui-dialog-titlebar-close {
+  position: static;
+  display: inline-grid;
+  place-items: center;
+  width: var(--gs-target);
+  height: var(--gs-target);
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--gs-radius);
+  background: transparent;
+  color: var(--gs-text);
+  font-size: 0;
+  text-indent: 0 !important;
+  overflow: hidden;
+}
+
+.ui-dialog .ui-dialog-titlebar-close::before {
+  content: "\00d7";
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.ui-dialog .ui-dialog-titlebar-close:hover {
+  background: var(--gs-hover);
+}
+
+.ui-dialog .ui-dialog-titlebar-close .ui-icon,
+.ui-dialog .ui-dialog-titlebar-close .ui-button-icon-space {
+  display: none;
+}
+
+.ui-dialog .ui-dialog-content {
+  overflow: auto;
+  flex: 1 1 auto;
+  padding: var(--gs-4);
+  background: var(--gs-surface);
+  color: var(--gs-text);
+  overscroll-behavior: contain;
+}
+
+.ui-dialog .ui-dialog-buttonpane {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+  padding: var(--gs-3) var(--gs-4);
+  border-top: 1px solid var(--gs-line);
+  background: var(--gs-raised);
+}
+
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-2);
+  float: none;
+}
+
+.ui-dialog .ui-dialog-buttonpane button {
+  margin: 0;
+}
+
+.ui-dialog .ui-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 var(--gs-4);
+  border: 1px solid var(--gs-line-strong);
+  border-radius: var(--gs-radius);
+  background: var(--gs-raised);
+  color: var(--gs-text-strong);
+  font: inherit;
+  font-weight: 600;
+}
+
+.ui-dialog .ui-button.button--primary {
+  border-color: var(--gs-accent);
+  background: var(--gs-accent);
+  color: var(--gs-text-on-accent);
+}
+
+.ui-dialog .ui-resizable-handle {
+  display: none !important;
+}
+
+/* Phones: dialogs become bottom sheets (thumb reach), as tall as needed. */
+@media (max-width: 47.99rem) {
+  .ui-dialog {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0.5rem;
+    left: 0.5rem !important;
+    width: calc(100vw - 1rem) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 1rem);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .ui-dialog .ui-dialog-content {
+    max-height: calc(100dvh - 10rem) !important;
+  }
+}
+
+/* Off-canvas dialog (core/drupal.dialog.off_canvas) */
+#drupal-off-canvas-wrapper {
+  border-left: 1px solid var(--gs-line-strong);
+  background: var(--gs-surface);
+  color: var(--gs-text);
+}
+
+/* After .ui-button so the close button keeps its icon-only sizing. */
+.ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0;
+}

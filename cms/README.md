@@ -13,6 +13,8 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
 - `scripts/build_seed.py`: reads the app's existing catalogs (read-only) and writes `gs_core/seed/*.json`.
 - `scripts/build_config.py`, `scripts/build_migrations.py`: generate the gs_core YAML from one spec.
 - `scripts/install-test.sh`: throwaway SQLite install, seed import and JSON:API smoke test.
+- `web/themes/custom/gs_admin/` + `web/modules/custom/gs_admin_ux/`: the custom admin theme (no Gin) and its
+  touch-gesture companion; `docs/ADMIN-THEME.md`, `scripts/admin-theme-test.sh` (unit + Playwright).
 
 This directory sits outside `globalstatus/**` on purpose, so merging it never triggers the GoDaddy FTP deploy.
 

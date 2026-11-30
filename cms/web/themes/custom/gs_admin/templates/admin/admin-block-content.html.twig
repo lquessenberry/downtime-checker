@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * gs_admin: admin index / overview links as a semantic list. At page level
+ * (Dashboard, Structure) it renders as a card grid; inside config panels it
+ * is a plain list (see components.css).
+ */
+#}
+{% if content %}
+  <ul{{ attributes.addClass('gs-linklist', compact ? 'gs-linklist--compact') }} role="list">
+    {% for item in content %}
+      <li class="gs-linklist__item">
+        <span class="gs-linklist__link">{{ item.link }}</span>
+        {% if item.description and not compact %}
+          <span class="gs-linklist__desc">{{ item.description }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

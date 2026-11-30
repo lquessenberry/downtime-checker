@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * gs_admin: Fences-style semantic field markup.
+ *
+ * - Hidden label + single value: the value only, no wrapper.
+ * - Hidden label + many values: one <ul>.
+ * - Visible label: a <dl> pair (label = term, values = descriptions).
+ * The field attributes (classes, data-quickedit-*) stay on the outer element
+ * whenever one exists.
+ */
+#}
+{% if label_hidden %}
+  {% if multiple %}
+    <ul{{ attributes.addClass('gs-field', 'gs-field--list') }}>
+      {% for item in items %}<li{{ item.attributes }}>{{ item.content }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    {% for item in items %}{{ item.content }}{% endfor %}
+  {% endif %}
+{% else %}
+  <dl{{ attributes.addClass('gs-field') }}>
+    <dt{{ title_attributes.addClass('gs-field__label', label_display == 'visually_hidden' ? 'visually-hidden') }}>{{ label }}</dt>
+    {% for item in items %}<dd{{ item.attributes.addClass('gs-field__value') }}>{{ item.content }}</dd>{% endfor %}
+  </dl>
+{% endif %}

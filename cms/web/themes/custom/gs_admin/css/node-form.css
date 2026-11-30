@@ -1,0 +1,119 @@
+/* gs_admin entity form layout: main column + sticky meta sidebar. */
+.gs-entity-form {
+  display: grid;
+  gap: 0 var(--gs-5);
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+  grid-template-areas:
+    "main meta"
+    "actions actions";
+}
+
+.gs-entity-form__main {
+  min-width: 0;
+  grid-area: main;
+}
+
+.gs-entity-form__meta {
+  position: sticky;
+  top: calc(var(--gs-topbar-h) + var(--gs-4));
+  align-self: start;
+  overflow-y: auto;
+  max-height: calc(100vh - var(--gs-topbar-h) - 6rem);
+  grid-area: meta;
+  scrollbar-width: thin;
+}
+
+.gs-entity-form__actions {
+  grid-area: actions;
+}
+
+.gs-entity-form__main > .form-item > input[type="text"],
+.gs-entity-form__main > .form-wrapper .form-text {
+  max-width: none;
+}
+
+/* Title field is the headline input. */
+.gs-entity-form__main .field--name-title input,
+.gs-entity-form__main [data-drupal-selector="edit-title-0-value"] {
+  min-height: 3rem;
+  font-family: var(--gs-font-cond);
+  font-size: var(--gs-fs-xl);
+  font-weight: 600;
+}
+
+.gs-meta {
+  display: grid;
+  gap: var(--gs-3);
+}
+
+.gs-meta details {
+  margin: 0;
+}
+
+/* Summary card at the top of the sidebar (status, last saved, author). */
+.gs-meta__summary {
+  padding: var(--gs-3) var(--gs-4);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-raised);
+}
+
+.entity-meta__header .form-item {
+  margin: 0;
+}
+
+.entity-meta__title {
+  margin-bottom: var(--gs-2);
+  color: var(--gs-pulse);
+  font-family: var(--gs-font-cond);
+  font-size: var(--gs-fs-lg);
+  font-weight: 600;
+}
+
+.entity-meta__last-saved,
+.entity-meta__author {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gs-2);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-sm);
+}
+
+.entity-meta__last-saved label,
+.entity-meta__author label {
+  display: inline;
+  margin: 0;
+  color: var(--gs-text-muted);
+  font-weight: 400;
+}
+
+.gs-meta__revision {
+  margin-top: var(--gs-3);
+  padding-top: var(--gs-3);
+  border-top: 1px solid var(--gs-line);
+}
+
+.gs-meta__revision textarea {
+  min-height: 4rem;
+}
+
+/* The status checkbox sits in the action bar's form-actions in D11. */
+.gs-entity-form__actions .form-type-checkbox {
+  margin: 0 var(--gs-3) 0 0;
+}
+
+@media (max-width: 63.99rem) {
+  .gs-entity-form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "main"
+      "meta"
+      "actions";
+  }
+
+  .gs-entity-form__meta {
+    position: static;
+    overflow: visible;
+    max-height: none;
+  }
+}

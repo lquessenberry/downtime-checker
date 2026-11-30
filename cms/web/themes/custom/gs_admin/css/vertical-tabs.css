@@ -1,0 +1,84 @@
+/* gs_admin vertical tabs: core/drupal.vertical-tabs markup. */
+.vertical-tabs {
+  display: grid;
+  grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+  margin: 0 0 var(--gs-4);
+  overflow: hidden;
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface);
+}
+
+.vertical-tabs__menu {
+  margin: 0;
+  padding: var(--gs-2);
+  border-right: 1px solid var(--gs-line);
+  background: var(--gs-raised);
+  list-style: none;
+}
+
+.vertical-tabs__menu-item a {
+  display: block;
+  padding: var(--gs-2) var(--gs-3);
+  border-radius: var(--gs-radius);
+  color: var(--gs-text);
+  text-decoration: none;
+}
+
+.vertical-tabs__menu-item a:hover {
+  background: var(--gs-hover);
+}
+
+.vertical-tabs__menu-item.is-selected a {
+  background: var(--gs-selected);
+  color: var(--gs-text-strong);
+  box-shadow: inset 3px 0 0 var(--gs-accent);
+}
+
+.vertical-tabs__menu-item-title {
+  display: block;
+  font-weight: 600;
+}
+
+.vertical-tabs__menu-item-summary {
+  display: block;
+  color: var(--gs-text-muted);
+  font-size: var(--gs-fs-xs);
+}
+
+.vertical-tabs__panes {
+  min-width: 0;
+  padding: var(--gs-3) var(--gs-4);
+}
+
+.vertical-tabs__pane {
+  margin: 0;
+  border: 0;
+  background: none;
+}
+
+.vertical-tabs__pane > summary {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .vertical-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vertical-tabs__menu {
+    display: flex;
+    overflow-x: auto;
+    gap: var(--gs-1);
+    border-right: 0;
+    border-bottom: 1px solid var(--gs-line);
+  }
+
+  .vertical-tabs__menu-item {
+    flex: none;
+  }
+
+  .vertical-tabs__menu-item-summary {
+    display: none;
+  }
+}

@@ -1,0 +1,11 @@
+{% if breadcrumb %}
+  <nav class="gs-crumbs" aria-label="{{ 'Breadcrumb'|t }}">
+    <ol class="gs-crumbs__list">
+      {% for item in breadcrumb %}
+        <li class="gs-crumbs__item">
+          {% if item.url %}<a href="{{ item.url }}">{{ item.text }}</a>{% else %}<span aria-current="page">{{ item.text }}</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}
