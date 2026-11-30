@@ -58,7 +58,7 @@ final class WelcomeMail {
     return <<<TXT
 Hi {$name},
 
-Lee here. I've set up a Drupal administrator account for you on the Global Status CMS staging site.
+A Drupal administrator account is ready for you on the Global Status CMS staging site.
 
 The CMS is where we manage the data behind the globe: layers and categories, the Nuke Simulator catalog (weapons, damage rings and historic presets), third-party licences, and the support, wiki, CRM and marketing tools.
 
@@ -72,16 +72,16 @@ How to start a tour on any admin page:
 - Or press Alt+T
 - Or add ?tour=1 to the URL
 
-I'd take the tours in this order:
+A good order for the tours is:
 
 {$tours}
 There's a full illustrated walkthrough, including a screenshot of every tour tip, here:
 
 {$walk}
 
-If the sign-in link expires, ask me for a fresh one. Welcome aboard.
+If the sign-in link expires, ask for a fresh one. Welcome aboard.
 
-Lee
+Global Status
 TXT;
   }
 
@@ -109,7 +109,7 @@ TXT;
 <body style="margin:0;padding:0;background:#f4f4f5;font-family:Georgia,'Times New Roman',serif;color:#111;">
   <div style="max-width:640px;margin:24px auto;padding:32px 28px;background:#fff;border:1px solid #e4e4e7;">
     <p>Hi {$safe_name},</p>
-    <p>Lee here. I've set up a Drupal administrator account for you on the Global Status CMS staging site.</p>
+    <p>A Drupal administrator account is ready for you on the Global Status CMS staging site.</p>
     <p>The CMS is where we manage the data behind the globe: layers and categories, the Nuke Simulator catalog (weapons, damage rings and historic presets), third-party licences, and the support, wiki, CRM and marketing tools.</p>
     {$login_block}
     <p>How to start a tour on any admin page:</p>
@@ -118,14 +118,14 @@ TXT;
       <li>Or press Alt+T</li>
       <li>Or add <code>?tour=1</code> to the URL</li>
     </ul>
-    <p>I'd take the tours in this order:</p>
+    <p>A good order for the tours is:</p>
     <ol>
       {$items}
     </ol>
     <p>There's a full illustrated walkthrough, including a screenshot of every tour tip, here:<br>
     <a href="{$walk}">{$walk}</a></p>
-    <p>If the sign-in link expires, ask me for a fresh one. Welcome aboard.</p>
-    <p>Lee</p>
+    <p>If the sign-in link expires, ask for a fresh one. Welcome aboard.</p>
+    <p>Global Status</p>
   </div>
 </body>
 </html>

@@ -14,6 +14,7 @@ The in-app guided tours that now ship with the CMS are documented here and in [.
 - [Guided tours](guided-tours.md) — all 14 tours, started and stepped through on staging, with a screenshot of every tip
 - [URL appendix](appendix.md) — every captured path, status, and screenshot
 - [REVISIONS.md](REVISIONS.md) — revision table
+- [Email and accounts testing](../EMAIL-AND-ACCOUNTS-TESTING.md) — mail settings, welcome, password reset, throwaway tour login (Playwright screenshots)
 - [README.md](README.md) — how to regenerate screenshots
 
 ## What changed in revision 2

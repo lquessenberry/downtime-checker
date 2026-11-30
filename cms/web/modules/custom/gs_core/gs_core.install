@@ -29,6 +29,7 @@ function gs_core_install(): void {
     ->save();
   gs_core_ensure_administrator_role();
   gs_core_apply_mail_defaults(FALSE);
+  gs_core_apply_mail_hygiene();
   // Editor help and widgets: see gs_core_modules_installed(), which runs once
   // optional config (the account plan field) is in place.
 }
@@ -458,6 +459,13 @@ function gs_core_update_11014(): string {
 }
 
 /**
+ * Remove example.com from update notifications and uid 1; brand core user mails.
+ */
+function gs_core_update_11015(): string {
+  return gs_core_apply_mail_hygiene();
+}
+
+/**
  * Routes Drupal's own mail through Resend and sets the site address.
  *
  * - system.site mail: noreply@globalstatus.app (was admin@example.com on staging).
@@ -506,3 +514,75 @@ function gs_core_ensure_administrator_role(): string {
   $role->save();
   return (string) t('Created the Administrator role.');
 }
+
+/**
+ * Scrub leftover example.com addresses and apply branded core user-mail templates.
+ *
+ * Safe to run repeatedly. Does not change a real uid 1 address, only example.com.
+ */
+function gs_core_apply_mail_hygiene(): string {
+  $cf = \Drupal::configFactory();
+  $out = [];
+
+  $upd = $cf->getEditable('update.settings');
+  $emails = $upd->get('notification.emails');
+  $emails = is_array($emails) ? $emails : [];
+  $clean = [];
+  $removed = FALSE;
+  foreach ($emails as $email) {
+    if (is_string($email) && $email !== '' && preg_match('/@example\.(com|org|net)$/i', $email)) {
+      $removed = TRUE;
+      continue;
+    }
+    if (is_string($email) && $email !== '') {
+      $clean[] = $email;
+    }
+  }
+  if ($removed || $clean !== $emails) {
+    $upd->set('notification.emails', array_values($clean))->save();
+    $out[] = 'removed example.com from update notification emails';
+  }
+
+  $admin = \Drupal::entityTypeManager()->getStorage('user')->load(1);
+  if ($admin && preg_match('/@example\.(com|org|net)$/i', (string) $admin->getEmail())) {
+    $admin->setEmail('noreply@globalstatus.app');
+    $admin->save();
+    $out[] = 'uid 1 email moved off example.com';
+  }
+
+  $tpl = gs_core_apply_user_mail_templates();
+  if ($tpl !== '') {
+    $out[] = $tpl;
+  }
+  return $out ? implode('; ', $out) . '.' : 'Mail hygiene already set.';
+}
+
+/**
+ * Overwrite core user.mail templates with the Global Status branded copies.
+ */
+function gs_core_apply_user_mail_templates(): string {
+  $path = dirname(__FILE__) . '/config/mail/user.mail.yml';
+  $raw = @file_get_contents($path);
+  if ($raw === FALSE) {
+    throw new \RuntimeException('gs_core user.mail.yml is missing.');
+  }
+  $data = \Drupal\Core\Serialization\Yaml::decode($raw);
+  if (!is_array($data)) {
+    throw new \RuntimeException('gs_core user.mail.yml could not be parsed.');
+  }
+  unset($data['langcode']);
+  $cfg = \Drupal::configFactory()->getEditable('user.mail');
+  $changed = FALSE;
+  foreach ($data as $key => $value) {
+    if ($cfg->get($key) !== $value) {
+      $cfg->set($key, $value);
+      $changed = TRUE;
+    }
+  }
+  if ($changed) {
+    $cfg->save();
+    return 'branded Global Status user mail templates';
+  }
+  return '';
+}
+

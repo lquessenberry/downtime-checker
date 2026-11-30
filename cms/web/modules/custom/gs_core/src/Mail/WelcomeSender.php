@@ -34,11 +34,23 @@ final class WelcomeSender {
     if ($override !== '') {
       return $override;
     }
+    $display = trim((string) $user->getDisplayName());
+    $account = trim((string) $user->getAccountName());
+    // A display name that is not just the username is a real given name.
+    if ($display !== '' && $account !== '' && strcasecmp($display, $account) !== 0) {
+      return $display;
+    }
     $mail = (string) $user->getEmail();
     $local = explode('@', $mail, 2)[0] ?? '';
-    $first = explode('.', $local, 2)[0] ?? '';
-    $first = preg_replace('/[^A-Za-z-]/', '', $first) ?? '';
-    return $first !== '' ? ucfirst(strtolower($first)) : (string) $user->getDisplayName();
+    // first.last@… → "First". A single-token local part is usually a username.
+    if (str_contains($local, '.')) {
+      $first = explode('.', $local, 2)[0] ?? '';
+      $first = preg_replace('/[^A-Za-z-]/', '', $first) ?? '';
+      if ($first !== '') {
+        return ucfirst(strtolower($first));
+      }
+    }
+    return $display !== '' ? $display : 'there';
   }
 
   /**

@@ -1,0 +1,112 @@
+langcode: en
+cancel_confirm:
+  subject: 'Cancel your [site:name] account?'
+  body: |-
+    Hi [user:display-name],
+
+    A request was made to cancel your account on Global Status CMS ([site:name]).
+
+    You can confirm the cancellation by opening this link (it expires in one day, and nothing happens if you do not use it):
+
+    [user:cancel-url]
+
+    Cancellation is not reversible. If you did not ask to close the account, you can ignore this message.
+
+    — Global Status
+password_reset:
+  subject: 'Reset your [site:name] password'
+  body: |-
+    Hi [user:display-name],
+
+    A request was made to reset the password for your Global Status CMS account ([site:name]).
+
+    You can sign in once with this link, then choose a new password. It expires in one day, and nothing happens if you do not use it:
+
+    [user:one-time-login-url]
+
+    If you did not ask for a reset, you can ignore this message.
+
+    — Global Status
+register_admin_created:
+  subject: 'Your [site:name] account'
+  body: |-
+    Hi [user:display-name],
+
+    An administrator created a Global Status CMS account for you at [site:name].
+
+    Sign in once with this link, then choose a password:
+
+    [user:one-time-login-url]
+
+    After that you can sign in at [site:login-url] with:
+
+    username: [user:name]
+    password: the password you chose
+
+    — Global Status
+register_no_approval_required:
+  subject: 'Your [site:name] account'
+  body: |-
+    Hi [user:display-name],
+
+    Your Global Status CMS account at [site:name] is ready.
+
+    Sign in once with this link, then choose a password:
+
+    [user:one-time-login-url]
+
+    After that you can sign in at [site:login-url] with:
+
+    username: [user:name]
+    password: the password you chose
+
+    — Global Status
+register_pending_approval:
+  subject: 'Your [site:name] account is pending approval'
+  body: |-
+    Hi [user:display-name],
+
+    Thanks for registering at Global Status CMS ([site:name]). Your account is waiting for an administrator to approve it. We will send another message when it is ready.
+
+    — Global Status
+register_pending_approval_admin:
+  subject: 'A new [site:name] account is waiting for approval'
+  body: |-
+    [user:display-name] requested a Global Status CMS account.
+
+    Review the account: [user:edit-url]
+
+    — Global Status
+status_activated:
+  subject: 'Your [site:name] account is approved'
+  body: |-
+    Hi [user:display-name],
+
+    Your Global Status CMS account at [site:name] has been approved.
+
+    Sign in once with this link, then choose a password:
+
+    [user:one-time-login-url]
+
+    After that you can sign in at [site:login-url] with:
+
+    username: [user:account-name]
+    password: the password you chose
+
+    — Global Status
+status_blocked:
+  subject: 'Your [site:name] account is blocked'
+  body: |-
+    Hi [user:display-name],
+
+    Your Global Status CMS account at [site:name] has been blocked. If you think this is a mistake, contact the team that manages the site.
+
+    — Global Status
+status_canceled:
+  subject: 'Your [site:name] account is canceled'
+  body: |-
+    Hi [user:display-name],
+
+    Your Global Status CMS account at [site:name] has been canceled.
+
+    — Global Status
