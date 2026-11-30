@@ -1,5 +1,7 @@
 # Guided tours
 
+A full illustrated walkthrough of the admin UI, including a screenshot of every tour tip, is in [walkthrough/index.md](walkthrough/index.md) (revision 2 covers the tours after the selector fixes).
+
 The staging CMS ships a set of [Tour](https://www.drupal.org/project/tour)
 walk-throughs for editors. They are config entities in the `gs_tours` module,
 so a redeploy keeps the wording and the selectors.

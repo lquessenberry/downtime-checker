@@ -1,0 +1,178 @@
+[
+  {
+    "name": "Admin dashboard and toolbar",
+    "slug": "gs_admin",
+    "path": "/admin",
+    "titles": [
+      "Welcome to the Global Status CMS",
+      "Back to this overview",
+      "Administration navigation",
+      "Color scheme",
+      "Your account",
+      "The same tools, listed out",
+      "Guided tours"
+    ]
+  },
+  {
+    "name": "Content listing",
+    "slug": "gs_content",
+    "path": "/admin/content",
+    "titles": [
+      "All content, every type",
+      "Type-specific lists",
+      "Filter the list",
+      "The results table",
+      "Add content"
+    ]
+  },
+  {
+    "name": "Layers and wiring",
+    "slug": "gs_layers",
+    "path": "/admin/content/layers",
+    "titles": [
+      "Layers are what the globe draws",
+      "Related lists",
+      "Find a layer",
+      "Edit from the table"
+    ]
+  },
+  {
+    "name": "Data sources",
+    "slug": "gs_sources",
+    "path": "/admin/content/sources",
+    "titles": [
+      "Sources feed the layers",
+      "Layers sit next door",
+      "Find a source",
+      "Open a source to edit it"
+    ]
+  },
+  {
+    "name": "Pins",
+    "slug": "gs_pins",
+    "path": "/admin/content/pins",
+    "titles": [
+      "Pins mark events on the globe",
+      "Layers, sources and more",
+      "Find a pin",
+      "Edit a pin"
+    ]
+  },
+  {
+    "name": "Runtime, flags and labels",
+    "slug": "gs_runtime",
+    "path": "/admin/content/wiring",
+    "titles": [
+      "Wiring is the runtime plumbing",
+      "Beside the layer lists",
+      "Filter by type",
+      "Flags, labels and endpoints"
+    ]
+  },
+  {
+    "name": "CRM and funnel",
+    "slug": "gs_crm",
+    "path": "/admin/content/contacts",
+    "titles": [
+      "Contacts and the inbound funnel",
+      "The rest of the CRM lists",
+      "Filter contacts or campaigns",
+      "Open a record",
+      "Campaign attribution and ABM"
+    ]
+  },
+  {
+    "name": "Billing and pricing",
+    "slug": "gs_billing",
+    "path": "/admin/content/plans",
+    "titles": [
+      "Plans, coupons and what /pricing shows",
+      "Subscriptions and invoices",
+      "Filter plans and coupons",
+      "Edit a plan or coupon",
+      "Subscriptions and revenue"
+    ]
+  },
+  {
+    "name": "Billing settings",
+    "slug": "gs_billing_settings",
+    "path": "/admin/config/services/gs-billing",
+    "titles": [
+      "Billing settings",
+      "Grace period"
+    ]
+  },
+  {
+    "name": "Marketing",
+    "slug": "gs_marketing",
+    "path": "/admin/content/marketing",
+    "titles": [
+      "Campaigns, forms and landing pages",
+      "Related marketing lists",
+      "Filter campaigns and forms",
+      "Edit a campaign or form",
+      "Funnel and calendar"
+    ]
+  },
+  {
+    "name": "Mail settings",
+    "slug": "gs_mail",
+    "path": "/admin/config/services/gs-mail",
+    "titles": [
+      "Mail goes out through Resend",
+      "From name",
+      "From email",
+      "Save, but do not send a test to a real person"
+    ]
+  },
+  {
+    "name": "Support and wiki",
+    "slug": "gs_support",
+    "path": "/admin/content/pages",
+    "titles": [
+      "Wiki, help and tickets",
+      "Switch between pages and tickets",
+      "Filter pages or tickets",
+      "Edit a page or a ticket"
+    ]
+  },
+  {
+    "name": "Licences (attributions)",
+    "slug": "gs_licences_attr",
+    "path": "/attributions",
+    "titles": [
+      "Third-party licences, in one place",
+      "The attributions table"
+    ]
+  },
+  {
+    "name": "Licences (vocabulary)",
+    "slug": "gs_licences_vocab",
+    "path": "/admin/structure/taxonomy/manage/gs_license/overview",
+    "titles": [
+      "Third-party licences, in one place",
+      "Edit the licence terms"
+    ]
+  },
+  {
+    "name": "People and roles",
+    "slug": "gs_people",
+    "path": "/admin/people",
+    "titles": [
+      "Accounts on this CMS",
+      "People, roles and permissions",
+      "The account list",
+      "Add a person",
+      "Roles and permissions"
+    ]
+  },
+  {
+    "name": "Reports",
+    "slug": "gs_reports",
+    "path": "/admin/reports",
+    "titles": [
+      "Status, logs and Global Status reports",
+      "Pick a report"
+    ]
+  }
+]
