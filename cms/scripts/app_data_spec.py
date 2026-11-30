@@ -41,6 +41,7 @@ APP_DATA = {
         "card_field": [("title", "Name"), ("distance", "Distance from you"), ("place", "Place and region"), ("updated", "Last updated"),
                        ("status", "Online or offline"), ("source", "Source credit"), ("link", "Website or stream link"),
                        ("summary", "Summary"), ("caveat", "Caveat")],
+        "ticker_kind": [("info", "Information"), ("alert", "Alert"), ("feature", "New feature"), ("status", "Service status")],
         "data_mode": [("live", "Live (updates on a schedule)"), ("static", "Static (saved data, changes by hand)")],
         "count_source": [("features", "Count the layer's pins or features"), ("endpoint", "Ask a count endpoint"),
                          ("fixed", "Show the fixed number below"), ("none", "No count")],
@@ -161,6 +162,22 @@ APP_DATA = {
                        ("field_date_label", "string", "Years", {}, H("When, as shown on the pin.", "1945")),
                        ("field_summary", "text_long", "Summary", {}, H("One or two plain sentences.", "First combat use.")),
                        WEIGHT, STATUS]},
+        "gs_ticker_item": {
+            "label": "Ticker message",
+            "intro": "A message in the ticker along the bottom of the map. Keep it to one short sentence. Messages can start and stop on their own dates; live counts and offline feeds are added by the app.",
+            "checklist": ["One sentence, under 160 characters", "No intelligence-agency jargon", "Set an end date for anything time-limited"],
+            "fields": [MN,
+                       ("field_ticker_text", "string", "Message", {"required": True},
+                        H("The words that scroll past. Plain text, one sentence, at most 160 characters.", "Live air traffic now updates every 3 minutes.")),
+                       ("field_ticker_kind", "list_string", "Kind", {"list": "ticker_kind", "default": "info"},
+                        H("Sets the colour and the small label in front of the message.", "feature")),
+                       ("field_ticker_link", "link", "Link", {},
+                        H("Optional page to open when the message is tapped.", "https://globalstatus.app/#layers")),
+                       ("field_show_from", "datetime", "Show from", {},
+                        H("First moment the message appears. Leave empty to show it straight away.", "2026-12-01 09:00")),
+                       ("field_show_until", "datetime", "Show until", {},
+                        H("Last moment the message appears. Leave empty to keep it until it is paused.", "2026-12-08 23:59")),
+                       WEIGHT, STATUS, NOTES]},
         "gs_nuke_preset": {
             "label": "Nuke Simulator preset",
             "intro": "A hypothetical yield the Nuke Simulator offers beside the historic weapons, like 1 megaton airburst. Historic weapons live on the Simulators list; presets are round numbers for what-if questions.",
@@ -195,3 +212,8 @@ APP_DATA = {
 # Layer panel defaults and the bulk-edit action (config/install, kept by the builder).
 APP_DATA["extra_config"]["gs_app_data.layer_panel"] = {'show_counts': True, 'count_when_off_default': True, 'default_count_label': 'items', 'tally_online_label': 'online', 'tally_offline_label': 'offline', 'schedule': [{'key': 'aircraft', 'label': 'Aircraft positions', 'seconds': 180, 'layers': ['aircraft'], 'note': 'Two sources in one job. At most 500 requests a day to the aircraft API.'}, {'key': 'aircraft-military', 'label': 'Military aircraft', 'seconds': 900, 'layers': ['aircraft'], 'note': 'Rides on the aircraft job, on its own 15-minute timer.'}, {'key': 'down-detector', 'label': 'Down detector', 'seconds': 600, 'layers': ['inetusa', 'inetglobal'], 'note': ''}, {'key': 'downage-test', 'label': 'Downage test (grid status scan)', 'seconds': 900, 'layers': [], 'note': 'Results are shared with everyone online, so only one scan runs at a time.'}]}
 APP_DATA["extra_config"]["system.action.gs_app_data_bulk_edit_layers"] = {'langcode': 'en', 'status': True, 'dependencies': {'module': ['gs_app_data', 'node']}, 'id': 'gs_app_data_bulk_edit_layers', 'label': 'Layers: move to a group or change live/static, counts, order', 'type': 'node', 'plugin': 'gs_app_data_bulk_edit_layers', 'configuration': {}}
+
+APP_DATA["extra_config"]["gs_app_data.ticker"] = {
+    "enabled": True, "label": "LIVE", "speed": 60, "max_items": 12, "separator": " \u2022 ",
+    "auto_offline_feeds": True, "auto_counts": True, "auto_alerts": True,
+}

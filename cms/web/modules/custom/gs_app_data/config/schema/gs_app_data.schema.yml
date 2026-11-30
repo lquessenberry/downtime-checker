@@ -86,3 +86,32 @@ gs_app_data.layer_panel:
           note:
             type: label
             label: 'Note'
+
+gs_app_data.ticker:
+  type: config_object
+  label: 'Ticker settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Show the ticker'
+    label:
+      type: label
+      label: 'Label'
+    speed:
+      type: integer
+      label: 'Speed (pixels per second)'
+    max_items:
+      type: integer
+      label: 'Most messages at once'
+    separator:
+      type: string
+      label: 'Separator'
+    auto_offline_feeds:
+      type: boolean
+      label: 'Add offline feeds'
+    auto_counts:
+      type: boolean
+      label: 'Add online/offline tallies'
+    auto_alerts:
+      type: boolean
+      label: 'Add new alerts'

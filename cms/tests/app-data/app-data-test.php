@@ -176,5 +176,24 @@ foreach (['/admin/config/content/layer-panel', '/admin/content/layers/bulk-edit'
   $ok("$path is closed to visitors", in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
 }
 
+// 9. Ticker.
+$tk = static fn (): array => json_decode(json_encode($exporter->build()['files']['ticker']), TRUE);
+$t = $tk();
+$ok('ticker.json has settings and the seeded messages', ($t['settings']['enabled'] ?? FALSE) === TRUE && count($t['items']) >= 2, json_encode(array_column($t['items'], 'key')));
+$msg = $one('gs_ticker_item', 'ticker-air-cadence');
+$msg->set('field_show_until', '2026-12-08T23:59:00')->set('field_ticker_link', ['uri' => 'javascript:alert(1)'])->save();
+$row = array_column($tk()['items'], NULL, 'key')['ticker-air-cadence'] ?? [];
+$ok('end date exported as UTC ISO', ($row['until'] ?? '') === '2026-12-08T23:59:00Z', json_encode($row));
+$ok('only http(s) links are exported', array_key_exists('link', $row) && $row['link'] === NULL);
+$msg->set('field_status', 'paused')->save();
+$ok('a paused message leaves the ticker', !in_array('ticker-air-cadence', array_column($tk()['items'], 'key'), TRUE));
+$msg->set('field_status', 'active')->set('field_show_until', NULL)->set('field_ticker_link', NULL)->save();
+$cfg = \Drupal::configFactory()->getEditable('gs_app_data.ticker');
+$cfg->set('enabled', FALSE)->save();
+$ok('turning the ticker off reaches ticker.json', $tk()['settings']['enabled'] === FALSE);
+$cfg->set('enabled', TRUE)->save();
+$r = $k->handle(Request::create('/admin/config/content/ticker', 'GET'));
+$ok('/admin/config/content/ticker is closed to visitors', in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
+
 echo "1..$count\n";
 exit($fails ? 1 : 0);

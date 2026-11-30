@@ -143,6 +143,32 @@ bundles:
       checklist:
       - Country-level pins for programmes and stockpiles, never a private site
       - Cite the source in the summary
+    gs_ticker_item:
+      label: Ticker message
+      intro: A message in the ticker along the bottom of the map. Keep it to one short sentence. Messages can start and stop on their own dates; live counts and offline feeds are added by the app.
+      fields:
+        field_ticker_text:
+          help: The words that scroll past. Plain text, one sentence, at most 160 characters.
+          example: Live air traffic now updates every 3 minutes.
+        field_ticker_kind:
+          help: Sets the colour and the small label in front of the message.
+          example: feature
+        field_ticker_link:
+          help: Optional page to open when the message is tapped.
+          example: https://globalstatus.app/#layers
+        field_show_from:
+          help: First moment the message appears. Leave empty to show it straight away.
+          example: 2026-12-01 09:00
+        field_show_until:
+          help: Last moment the message appears. Leave empty to keep it until it is paused.
+          example: 2026-12-08 23:59
+        field_weight: *id001
+        field_status: *id002
+        field_notes: *id005
+      checklist:
+      - One sentence, under 160 characters
+      - No intelligence-agency jargon
+      - Set an end date for anything time-limited
     gs_nuke_preset:
       label: Nuke Simulator preset
       intro: A hypothetical yield the Nuke Simulator offers beside the historic weapons, like 1 megaton airburst. Historic weapons live on the Simulators list; presets are round numbers for what-if questions.
