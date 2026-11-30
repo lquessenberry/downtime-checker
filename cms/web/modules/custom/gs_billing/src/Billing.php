@@ -8,6 +8,7 @@ use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Site\Settings;
+use Drupal\Core\Url;
 use Drupal\gs_billing\Gateway\GatewayInterface;
 use Drupal\gs_billing\Gateway\ManualGateway;
 use Drupal\gs_billing\Gateway\StripeGateway;
@@ -634,6 +635,46 @@ final class Billing {
       }
     }
     return $out;
+  }
+
+
+  /**
+   * Emails the customer about a status change through Resend (no-op without a key).
+   */
+  public function notifyStatus(NodeInterface $sub): array {
+    $email = (string) ($sub->get('field_contact')->entity?->get('field_email')->value ?? '');
+    $status = (string) $sub->get('field_sub_status')->value;
+    $plan = (string) ($sub->get('field_plan')->entity?->label() ?? 'your plan');
+    if ($email === '') {
+      return ['status' => 'failed', 'id' => '', 'error' => 'no_email'];
+    }
+    $end = $sub->get('field_period_end')->isEmpty() ? '' : gmdate('j M Y', self::ts($sub->get('field_period_end')->value));
+    $subject = match ($status) {
+      'trial' => 'Your Global Status trial has started (test)',
+      'active' => 'Your Global Status subscription is active (test)',
+      'past_due' => 'Payment due for your Global Status subscription (test)',
+      'canceled' => 'Your Global Status subscription is canceled (test)',
+      'expired' => 'Your Global Status subscription has ended (test)',
+      default => 'Your Global Status subscription (test)',
+    };
+    $lines = [
+      'This is a test-mode message from Global Status. No live charge is taken unless a Stripe test key is configured.',
+      'Plan: ' . $plan,
+      'Status: ' . $status,
+    ];
+    if ($end !== '') {
+      $lines[] = 'Access through: ' . $end;
+    }
+    if (in_array($status, ['trial', 'active', 'past_due'], TRUE)) {
+      $token = self::cancelToken((int) $sub->id(), $email);
+      $lines[] = 'Cancel or manage: ' . Url::fromRoute('gs_billing.cancel', ['nid' => $sub->id(), 'token' => $token], ['absolute' => TRUE])->toString();
+      if ((string) $sub->get('field_gateway')->value === 'stripe') {
+        $lines[] = 'Billing portal: ' . Url::fromRoute('gs_billing.stripe_portal', ['nid' => $sub->id(), 'token' => $token], ['absolute' => TRUE])->toString();
+      }
+    }
+    $result = \Drupal::service('gs_core.mail')->send($email, $subject, implode("\n", $lines));
+    $this->logger->notice('Subscription @id is now @s (mail: @r).', ['@id' => $sub->id(), '@s' => $status, '@r' => $result['status']]);
+    return $result;
   }
 
 }

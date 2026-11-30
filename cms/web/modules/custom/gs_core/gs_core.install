@@ -342,3 +342,19 @@ function gs_core_update_11008(): string {
   }
   return (string) t('Layer titles decoded: @n (@list).', ['@n' => count($fixed), '@list' => implode(', ', $fixed) ?: 'none']);
 }
+
+/**
+ * Install Resend mail settings (from-address only; no API key is stored).
+ */
+function gs_core_update_11009(): string {
+  if (\Drupal::config('gs_core.mail')->get('from_email')) {
+    return (string) t('gs_core.mail already present.');
+  }
+  $path = dirname(__FILE__) . '/config/install';
+  $data = (new FileStorage($path))->read('gs_core.mail');
+  if (!$data) {
+    return (string) t('gs_core.mail.yml was not found.');
+  }
+  \Drupal::configFactory()->getEditable('gs_core.mail')->setData($data)->save();
+  return (string) t('Resend mail settings installed (no API key stored).');
+}

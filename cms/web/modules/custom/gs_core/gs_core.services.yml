@@ -26,3 +26,7 @@ services:
   logger.channel.gs_core:
     parent: logger.channel_base
     arguments: ['gs_core']
+  gs_core.mail:
+    class: Drupal\gs_core\Mail\ResendMailer
+    arguments: ['@config.factory', '@logger.channel.gs_core', '@http_client']
+  Drupal\gs_core\Mail\ResendMailer: '@gs_core.mail'

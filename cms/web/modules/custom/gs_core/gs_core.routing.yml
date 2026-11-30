@@ -33,3 +33,11 @@ gs_core.app_export_sub:
     file: '[A-Za-z0-9][A-Za-z0-9._-]*\.(json|geojson)'
   options:
     no_cache: TRUE
+
+gs_core.mail_settings:
+  path: '/admin/config/services/gs-mail'
+  defaults:
+    _form: '\Drupal\gs_core\Form\MailSettingsForm'
+    _title: 'Mail (Resend)'
+  requirements:
+    _permission: 'administer site configuration'
