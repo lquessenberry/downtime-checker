@@ -38,7 +38,7 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-p
  && rm -rf .ddev private docker/*.example \
  && adduser -D -H -u 10001 app \
  && mkdir -p /data /config/caddy \
- && chown -R app:app /data /config/caddy \
+ && chown -R app:app /data /config/caddy config \
  && chmod 0444 web/sites/default/settings.php
 
 ENV PORT=8080 \

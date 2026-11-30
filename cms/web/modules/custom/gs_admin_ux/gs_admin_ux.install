@@ -91,3 +91,47 @@ function gs_admin_ux_update_11001(): string {
   }
   return (string) t('inline_form_errors already installed.');
 }
+
+/**
+ * Enable the admin UIs editors need (fields, views, menus, help, config sync,
+ * and Search API). Core Search stays off; simple_oauth and consumers stay off.
+ */
+function gs_admin_ux_update_11002(): string {
+  $installer = \Drupal::service('module_installer');
+  $handler = \Drupal::moduleHandler();
+  $wanted = [
+    'field_ui',
+    'views_ui',
+    'menu_ui',
+    'help',
+    'config',
+    'search_api',
+    'search_api_db',
+  ];
+  $installed = [];
+  $already = [];
+  $skipped = [];
+  foreach ($wanted as $name) {
+    if ($handler->moduleExists($name)) {
+      $already[] = $name;
+      continue;
+    }
+    if ($installer->install([$name], TRUE)) {
+      $installed[] = $name;
+    }
+    else {
+      $skipped[] = $name;
+    }
+  }
+  $parts = [];
+  if ($installed) {
+    $parts[] = (string) t('Installed @list.', ['@list' => implode(', ', $installed)]);
+  }
+  if ($already) {
+    $parts[] = (string) t('Already enabled: @list.', ['@list' => implode(', ', $already)]);
+  }
+  if ($skipped) {
+    $parts[] = (string) t('Could not install: @list.', ['@list' => implode(', ', $skipped)]);
+  }
+  return implode(' ', $parts) ?: (string) t('No admin UI modules to install.');
+}

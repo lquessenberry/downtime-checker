@@ -68,6 +68,8 @@ $ok('Form has no OSINT wording', !preg_match('/osint/i', $html));
 $ok('Attributions page is public', $c2 === 200 && (str_contains($attr, 'HealthMap') || str_contains($attr, 'OpenStreetMap')), (string) $c2);
 $ok('Attributions links to the acknowledgement form', str_contains($attr, '/legal/licences'));
 $ok('Attributions page has no OSINT wording', !preg_match('/osint/i', $attr));
+$ok('Attributions do not double-escape entities', !str_contains($attr, '&amp;#039;') && !str_contains($attr, '&amp;amp;'));
+$ok('Licence form does not double-escape entities', !str_contains($html, '&amp;#039;') && !str_contains($html, '&amp;amp;'));
 $switcher->switchBack();
 
 // Record an acceptance through the form API (same process as a visitor submit).

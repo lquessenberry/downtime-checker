@@ -171,18 +171,28 @@ function gs_admin_preprocess_menu_local_action(array &$variables): void {
  * Turns a header cell's content into a plain-text label.
  */
 function gs_admin_cell_label(mixed $content): string {
-  if (is_array($content)) {
-    if (isset($content['#title'])) {
-      $content = $content['#title'];
+  // Sortable Drupal headers pass a Link object, which is not stringable.
+  if (is_object($content)) {
+    if (method_exists($content, 'getText')) {
+      return gs_admin_cell_label($content->getText());
     }
-    elseif (isset($content['#markup'])) {
-      $content = $content['#markup'];
+    if ($content instanceof \Stringable || method_exists($content, '__toString')) {
+      $content = (string) $content;
     }
     else {
       return '';
     }
   }
   if (is_array($content)) {
+    if (isset($content['#title'])) {
+      return gs_admin_cell_label($content['#title']);
+    }
+    if (isset($content['#markup'])) {
+      return gs_admin_cell_label($content['#markup']);
+    }
+    return '';
+  }
+  if (!is_scalar($content) && $content !== NULL) {
     return '';
   }
   return trim(Html::decodeEntities(strip_tags((string) $content)));

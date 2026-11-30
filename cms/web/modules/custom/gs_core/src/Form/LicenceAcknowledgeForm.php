@@ -45,16 +45,17 @@ final class LicenceAcknowledgeForm extends FormBase {
     $rows = [];
     foreach ($set['items'] as $item) {
       $link = $item['terms_url'] ?: $item['url'];
-      $name = Html::escape($item['source']);
       $lic = Html::escape($item['licence_label']);
       if ($link) {
         $lic = '<a href="' . Html::escape($link) . '" rel="noreferrer" target="_blank">' . $lic . '</a>';
       }
+      // Plain cells are escaped by the table theme; only the linked licence
+      // label is pre-escaped and passed as #markup.
       $rows[] = [
-        $name,
+        $item['source'],
         ['data' => ['#markup' => $lic]],
         $item['commercial_use'] ? $this->t('Yes') : $this->t('No / unconfirmed'),
-        Html::escape($item['attribution']),
+        $item['attribution'],
       ];
     }
     $form['list'] = [
