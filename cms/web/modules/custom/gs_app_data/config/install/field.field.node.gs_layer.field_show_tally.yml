@@ -9,7 +9,7 @@ field_name: field_show_tally
 entity_type: node
 bundle: gs_layer
 label: Show online / offline tally
-description: 'Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers. <span class="gs-more">Example: <code>True</code></span>'
+description: Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers.
 required: false
 translatable: false
 default_value: []

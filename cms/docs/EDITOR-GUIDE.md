@@ -174,9 +174,9 @@ A layer is one toggle in the app's LAYERS picker, such as LIVE AIR TRAFFIC or Gl
 | **Count endpoint** `field_count_endpoint` | Path or URL that returns {"count": n} when Count comes from is a count endpoint. Leave empty otherwise. | `/api/v1/counts/aircraft.json` |
 | **Count label** `field_count_label` | Short word after the number, plural. Leave empty for the default ("items"). | `towers` |
 | **Count comes from** `field_count_source` | Where the panel's number comes from: the layer's own pins, a count endpoint, a fixed number, or no count. | `features` |
-| **Show count when off** `field_count_when_off` | Tick to keep this layer's count visible in the panel even when the layer is switched off. | `True` |
+| **Show count when off** `field_count_when_off` | Tick to keep this layer's count visible in the panel even when the layer is switched off. |  |
 | **Live or static** `field_data_mode` | Live layers update on a schedule and count as online or offline. Static layers show saved data. | `live` |
-| **Show online / offline tally** `field_show_tally` | Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers. | `True` |
+| **Show online / offline tally** `field_show_tally` | Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers. |  |
 | **Fixed count** `field_static_count` | The number to show when Count comes from is a fixed number, for example the size of a saved dataset. | `139645` |
 | **Updates every (seconds)** `field_update_cadence` | How often the feed behind this layer is refreshed, in seconds, as shown to visitors ("updated every 3 min"). 0 or empty for static layers. This is the published schedule. Server polling is set on the job (Wiring) and can never be faster than every 5 minutes. | `180` |
 | **Snapshot API path** `field_api_path` | The snapshot route the app calls for this layer's live data. Only for layers fed by our poller. | `/api/aircraft` _(illustrative)_ |
@@ -1315,7 +1315,7 @@ A layer group is a category heading in the LAYERS picker, such as TRANSPORTATION
 |---|---|---|
 | **Name** `name` | The heading as shown in the LAYERS picker, in UPPERCASE. | `TRANSPORTATION` |
 | **Pin card fields** `field_card_fields` | Which details a pin card shows for pins in this group's layers, in this order. Leave empty for the default card. Used by the pin-radius panel: tapping a pin within the chosen radius opens a card with these fields. | `distance` |
-| **Open by default** `field_group_expanded` | Tick to show this group opened in the layer panel the first time someone visits. Leave unticked to show it folded. | `True` |
+| **Open by default** `field_group_expanded` | Tick to show this group opened in the layer panel the first time someone visits. Leave unticked to show it folded. |  |
 | **Icon key** `field_icon_key` | The default icon set key for layers in this group. New layers in the group start with it. | `transportation` |
 | **Machine name** `field_machine_name` | Stable key for the group, used by the app and in layer exports. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. | `transportation` |
 | **Minimum plan** `field_min_tier` | If set, every layer in the group needs at least this plan. New layers in the group start with it. |  |

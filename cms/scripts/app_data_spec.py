@@ -55,7 +55,7 @@ APP_DATA = {
              H("How often the feed behind this layer is refreshed, in seconds, as shown to visitors (\"updated every 3 min\"). 0 or empty for static layers.", 180,
                "This is the published schedule. Server polling is set on the job (Wiring) and can never be faster than every 5 minutes.")),
             ("field_count_when_off", "boolean", "Show count when off", {},
-             H("Tick to keep this layer's count visible in the panel even when the layer is switched off.", True)),
+             H("Tick to keep this layer's count visible in the panel even when the layer is switched off.")),
             ("field_count_source", "list_string", "Count comes from", {"list": "count_source"},
              H("Where the panel's number comes from: the layer's own pins, a count endpoint, a fixed number, or no count.", "features")),
             ("field_count_endpoint", "string", "Count endpoint", {"max": 255},
@@ -65,7 +65,7 @@ APP_DATA = {
             ("field_count_label", "string", "Count label", {"max": 64},
              H("Short word after the number, plural. Leave empty for the default (\"items\").", "towers")),
             ("field_show_tally", "boolean", "Show online / offline tally", {},
-             H("Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers.", True)),
+             H("Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers.")),
         ],
         "gs_simulator": [
             YIELD, BURST, ALT,
@@ -83,7 +83,7 @@ APP_DATA = {
     "extend_terms": {
         "gs_layer_group": [
             ("field_group_expanded", "boolean", "Open by default", {},
-             H("Tick to show this group opened in the layer panel the first time someone visits. Leave unticked to show it folded.", True)),
+             H("Tick to show this group opened in the layer panel the first time someone visits. Leave unticked to show it folded.")),
             ("field_card_fields", "list_string", "Pin card fields", {"list": "card_field", "cardinality": -1},
              H("Which details a pin card shows for pins in this group's layers, in this order. Leave empty for the default card.", "distance",
                "Used by the pin-radius panel: tapping a pin within the chosen radius opens a card with these fields.")),
@@ -191,3 +191,7 @@ APP_DATA = {
         },
     },
 }
+
+# Layer panel defaults and the bulk-edit action (config/install, kept by the builder).
+APP_DATA["extra_config"]["gs_app_data.layer_panel"] = {'show_counts': True, 'count_when_off_default': True, 'default_count_label': 'items', 'tally_online_label': 'online', 'tally_offline_label': 'offline', 'schedule': [{'key': 'aircraft', 'label': 'Aircraft positions', 'seconds': 180, 'layers': ['aircraft'], 'note': 'Two sources in one job. At most 500 requests a day to the aircraft API.'}, {'key': 'aircraft-military', 'label': 'Military aircraft', 'seconds': 900, 'layers': ['aircraft'], 'note': 'Rides on the aircraft job, on its own 15-minute timer.'}, {'key': 'down-detector', 'label': 'Down detector', 'seconds': 600, 'layers': ['inetusa', 'inetglobal'], 'note': ''}, {'key': 'downage-test', 'label': 'Downage test (grid status scan)', 'seconds': 900, 'layers': [], 'note': 'Results are shared with everyone online, so only one scan runs at a time.'}]}
+APP_DATA["extra_config"]["system.action.gs_app_data_bulk_edit_layers"] = {'langcode': 'en', 'status': True, 'dependencies': {'module': ['gs_app_data', 'node']}, 'id': 'gs_app_data_bulk_edit_layers', 'label': 'Layers: move to a group or change live/static, counts, order', 'type': 'node', 'plugin': 'gs_app_data_bulk_edit_layers', 'configuration': {}}

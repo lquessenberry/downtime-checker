@@ -9,7 +9,7 @@ field_name: field_group_expanded
 entity_type: taxonomy_term
 bundle: gs_layer_group
 label: Open by default
-description: 'Tick to show this group opened in the layer panel the first time someone visits. Leave unticked to show it folded. <span class="gs-more">Example: <code>True</code></span>'
+description: Tick to show this group opened in the layer panel the first time someone visits. Leave unticked to show it folded.
 required: false
 translatable: false
 default_value: []

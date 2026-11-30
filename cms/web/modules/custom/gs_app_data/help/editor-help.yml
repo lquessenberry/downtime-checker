@@ -174,7 +174,6 @@ bundles:
           example: 180
         field_count_when_off:
           help: Tick to keep this layer's count visible in the panel even when the layer is switched off.
-          example: true
         field_count_source:
           help: 'Where the panel''s number comes from: the layer''s own pins, a count endpoint, a fixed number, or no count.'
           example: features
@@ -189,7 +188,6 @@ bundles:
           example: towers
         field_show_tally:
           help: Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers.
-          example: true
     gs_simulator:
       fields:
         field_yield_kt:
@@ -225,7 +223,6 @@ bundles:
       fields:
         field_group_expanded:
           help: Tick to show this group opened in the layer panel the first time someone visits. Leave unticked to show it folded.
-          example: true
         field_card_fields:
           help: Which details a pin card shows for pins in this group's layers, in this order. Leave empty for the default card.
           more: 'Used by the pin-radius panel: tapping a pin within the chosen radius opens a card with these fields.'
