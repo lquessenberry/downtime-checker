@@ -1,7 +1,22 @@
 # Fly environment for the Global Status CMS
 
-Status: **prepared, not created.** No Fly app, machine, volume, database, bucket, secret or IP exists
-for the CMS yet. Every command in §4 needs Lee's explicit yes before anyone runs it.
+Status: **created Sun Nov 29, 2026, ~6:35–6:45 PM CT, with Lee's approval (t118s719)** for exactly the
+§4 plan. Live at https://globalstatus-cms-stage.fly.dev.
+
+| Resource | ID | Notes |
+| --- | --- | --- |
+| App | `globalstatus-cms-stage` (org `personal`) | |
+| Volume | `vol_r7yk8x2289ppdygr` (`gs_cms_data`, 1 GB, dfw, encrypted, 14-day scheduled snapshots) | |
+| Machine | `8279e6c7919548` (shared-cpu-1x, 512 MB, dfw, auto-stop, min 0) | |
+| Secret | `DRUPAL_HASH_SALT` | generated inline, never printed |
+| IPs | shared IPv4 + dedicated IPv6 (both free; flyctl adds them on first deploy) | no dedicated IPv4 |
+
+The one-time admin login link from the first install is stored on the box at
+`/home/box/.geo-keys/cms-stage-login.txt` (chmod 600). It expires after first use. Get a new one with
+`flyctl ssh console -a globalstatus-cms-stage -u app -C "drush user:login --uri=https://globalstatus-cms-stage.fly.dev"`.
+
+Anything beyond these resources (dedicated IPv4, Postgres, buckets, more machines or volumes) still needs
+Lee's explicit yes.
 
 Prepared Sun Nov 29, 2026 (America/Chicago). Checked read-only with `flyctl status -a globalstatus-stage`:
 staging runs one `shared-cpu-1x` machine in **dfw** (Dallas) under the `personal` org, so the CMS uses
@@ -108,8 +123,9 @@ flyctl volumes create gs_cms_data --app globalstatus-cms-stage --region dfw --si
 flyctl secrets set --app globalstatus-cms-stage --stage \
   DRUPAL_HASH_SALT="$(openssl rand -hex 48)"
 
-# 4. Build remotely and deploy one machine (no HA pair: SQLite = one machine).
-flyctl deploy -c fly.toml --ha=false
+# 4. Build and deploy one machine (no HA pair: SQLite = one machine).
+#    The Depot remote builder timed out on Nov 29, so the image was built with local docker instead:
+flyctl deploy -c fly.toml --ha=false --local-only
 
 # 5. First install + seed + one-time admin login link (link printed once; don't paste it in chat).
 flyctl ssh console -a globalstatus-cms-stage -u app -C gs-cms-first-install
@@ -119,7 +135,7 @@ curl -fsS https://globalstatus-cms-stage.fly.dev/healthz.php
 curl -fsS -o /dev/null -w '%{http_code}\n' 'https://globalstatus-cms-stage.fly.dev/jsonapi/layer?page[limit]=1'
 ```
 
-Later deploys: `flyctl deploy -c fly.toml --ha=false`. Boot runs a backup, then `updatedb` and `cr`.
+Later deploys: `flyctl deploy -c fly.toml --ha=false` (add `--local-only` if the remote builder times out). Boot runs a backup, then `updatedb` and `cr`.
 
 ### Rollback
 
