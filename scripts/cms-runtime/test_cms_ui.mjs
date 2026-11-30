@@ -17,9 +17,13 @@ const registry = { layers: [{ key: "quakes", group: "g", kind: "geojson" }], new
 const files = (extra = {}) => ({
   "app-config.json": { api: "v1", revision: extra.rev || "r1", files: {
     registry: { path: "registry.a.json" }, layers: { path: "layers.a.json" },
-    runtime: { path: "runtime.a.json" }, "i18n.en": { path: "i18n.en.a.json" } } },
+    runtime: { path: "runtime.a.json" }, "i18n.en": { path: "i18n.en.a.json" }, groups: { path: "groups.a.json" } } },
+  "groups.a.json": { items: [{ key: "transportation", label: "MOVING <i>THINGS</i>" }, { key: "emergency", label: "z".repeat(81) }] },
   "registry.a.json": registry,
-  "layers.a.json": { items: [{ key: "quakes", group: "g", refresh: 60 }] },
+  "layers.a.json": { items: [{ key: "quakes", group: "g", refresh: 60 },
+    { key: "aircraft", legacy_key: "aircraft", group: "transportation", name: "AIR <b>TRAFFIC</b>" },
+    { key: "hospitals", legacy_key: "hospitals", group: "emergency", name: "A &amp; B" },
+    { key: "ships", legacy_key: "ships", group: "other-group", name: "WRONG GROUP" }] },
   "runtime.a.json": extra.runtime || {
     flags: { ads: { enabled: false, scope: "app" }, "probe-mode": { enabled: true, scope: "poller" },
       "live-world-news": { enabled: true, scope: "stage_only" }, bad: { enabled: "yes", scope: "app" } },
@@ -135,6 +139,45 @@ await t("no runtime.labels (older CMS): live names kept", async () => {
   delete data["runtime.a.json"].labels;
   await makeWindow({ store: s5, data }).win.GsCms.refresh();
   assert.equal(makeWindow({ store: s5 }).win.GsCms.label("streams", "tippco", "Live"), "Live");
+});
+
+function fakeSidebar(rows) {
+  const groups = rows.map(([gk, head, btns]) => {
+    const span = { textContent: head };
+    const buttons = btns.map(([key, label]) => {
+      const tn = { nodeType: 3, nodeValue: " " + label, previousSibling: { nodeType: 1, previousSibling: null } };
+      const nameEl = { lastChild: tn, get text() { return tn.nodeValue; } };
+      return { nameEl, getAttribute: () => key, querySelector: (q) => (q === ".layer-name" ? nameEl : null) };
+    });
+    return { span, buttons, getAttribute: () => gk, querySelector: (q) => (q === "summary > span" ? span : null),
+      querySelectorAll: (q) => (q === "button[data-layer-toggle]" ? buttons : []) };
+  });
+  return { groups, querySelectorAll: (q) => (q === "details[data-layer-group]" ? groups : []) };
+}
+
+await t("sidebar names from Drupal as plain text; entities, wrong group and long labels skipped", async () => {
+  const s6 = new Map();
+  await makeWindow({ store: s6 }).win.GsCms.refresh();
+  const { win } = makeWindow({ store: s6 });
+  const d = fakeSidebar([["transportation", "TRANSPORTATION", [["aircraft", "LIVE AIR TRAFFIC"], ["ships", "GLOBAL MARITIME TRAFFIC"]]],
+    ["emergency", "EMERGENCY", [["hospitals", "USA HOSPITALS"]]]]);
+  assert.equal(win.GsCms.applyNames(d), 2);
+  assert.equal(d.groups[0].span.textContent, "MOVING <i>THINGS</i>", "textContent: shown as text, never parsed");
+  assert.equal(d.groups[0].buttons[0].nameEl.text, " AIR <b>TRAFFIC</b>");
+  assert.equal(d.groups[0].buttons[1].nameEl.text, " GLOBAL MARITIME TRAFFIC", "layer from another group is not applied");
+  assert.equal(d.groups[1].span.textContent, "EMERGENCY", "label over 80 chars skipped");
+  assert.equal(d.groups[1].buttons[0].nameEl.text, " USA HOSPITALS", "names with HTML entities (older export) skipped");
+  assert.equal(win.GsCms.groupLabel("transportation", "x"), "MOVING <i>THINGS</i>");
+  assert.equal(win.GsCms.groupLabel("nope", "x"), "x");
+});
+
+await t("no groups file (older CMS): headings kept, layer names still applied", async () => {
+  const s7 = new Map();
+  await makeWindow({ store: s7, drop: ["groups.a.json"] }).win.GsCms.refresh();
+  const { win } = makeWindow({ store: s7 });
+  const d = fakeSidebar([["transportation", "TRANSPORTATION", [["aircraft", "LIVE AIR TRAFFIC"]]]]);
+  assert.equal(win.GsCms.applyNames(d), 1);
+  assert.equal(d.groups[0].span.textContent, "TRANSPORTATION");
 });
 
 console.log(`\n${pass} passed, 0 failed`);

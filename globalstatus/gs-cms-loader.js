@@ -110,6 +110,47 @@
     return { flags: flags, basemaps: basemaps, hidden: hidden, labels: labels };
   }
 
+  // Group headings from Drupal (groups.json): key -> plain label, 1-80 chars.
+  function pickGroups(g) {
+    var out = {};
+    (g && Array.isArray(g.items) ? g.items : []).forEach(function (x) {
+      if (x && typeof x.key === "string" && typeof x.label === "string" && x.label.length > 0 && x.label.length <= 80) out[x.key] = x.label;
+    });
+    return out;
+  }
+
+  // Names from Drupal on the hand-written sidebar (index.html): group headings
+  // and layer toggles that exist when this runs. Text nodes only (plain text,
+  // never HTML); the swatch or icon before the label is kept. Layers rendered
+  // later by JS (extra layers, cams, community) already read the CMS registry.
+  function applyNames(d) {
+    if (!cached || !d || typeof d.querySelectorAll !== "function") return 0;
+    var n = 0, groups = d.querySelectorAll("details[data-layer-group]");
+    for (var i = 0; i < groups.length; i += 1) {
+      var g = groups[i], gk = g.getAttribute("data-layer-group");
+      var gl = cached.groups && cached.groups[gk];
+      var head = g.querySelector("summary > span");
+      if (head && typeof gl === "string" && gl && head.textContent !== gl) { head.textContent = gl; n += 1; }
+      var btns = g.querySelectorAll("button[data-layer-toggle]");
+      for (var j = 0; j < btns.length; j += 1) {
+        var key = btns[j].getAttribute("data-layer-toggle");
+        var l = (cached.legacy && cached.legacy[gk + ":" + key]) || (cached.layers && cached.layers[key]);
+        var name = l && l.group === gk && typeof l.name === "string" ? l.name.replace(/\s+/g, " ").trim() : "";
+        // Names that still carry HTML entities (an older export) are skipped.
+        var el = name && name.length <= 120 && !/&(#\d+|#x[0-9a-f]+|[a-z]+);/i.test(name) ? btns[j].querySelector(".layer-name") : null;
+        if (!el) continue;
+        var t = null;
+        for (var c = el.lastChild; c; c = c.previousSibling) {
+          if (c.nodeType === 3 && /\S/.test(c.nodeValue)) { t = c; break; }
+        }
+        if (!t || t.nodeValue.replace(/\s+/g, " ").trim() === name) continue;
+        t.nodeValue = " " + name;
+        n += 1;
+      }
+    }
+    return n;
+  }
+
   // Same slug as the CMS seed (build_wiring_seed.py slug()).
   function slug(v) {
     return String(v).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 120) || "x";
@@ -180,12 +221,22 @@
       var v = l && id != null ? l[slug(id)] : null;
       return typeof v === "string" && v ? v : fallback;
     },
+    /** Group heading from Drupal, or the fallback. Plain text. */
+    groupLabel: function (key, fallback) {
+      var v = cached && cached.groups && cached.groups[key];
+      return typeof v === "string" && v ? v : fallback;
+    },
+    applyNames: applyNames,
     refresh: refresh,
   };
 
   if (cached && validRegistry(cached.registry)) {
     root.GSX_CMS_REGISTRY = cached.registry;
     api.source = "cms-cache";
+  }
+  // Sidebar names from Drupal, next visit on (the sidebar above this script is parsed).
+  if (cached && !disabled()) {
+    try { api.namesApplied = applyNames(doc); } catch (e) { api.namesApplied = 0; }
   }
   // Page title from Drupal (gs_ui_string "site.title"), next visit on.
   if (cached && doc && api.str("site.title", "")) doc.title = api.str("site.title", "");
@@ -201,6 +252,7 @@
         getJSON(api.base + cfg.files.layers.path),
         optional(cfg, "runtime"),
         optional(cfg, "i18n.en"),
+        optional(cfg, "groups"),
       ]).then(function (res) {
         if (!validRegistry(res[0])) throw new Error("bad registry");
         var layers = {}, legacy = {};
@@ -219,6 +271,7 @@
         s.basemaps = rt.basemaps;
         s.hidden = rt.hidden;
         s.labels = rt.labels;
+        s.groups = pickGroups(res[4]);
         writeStore(s);
         return s;
       });
