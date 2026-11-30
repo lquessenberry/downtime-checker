@@ -240,6 +240,27 @@ $ok('nuke.json carries the saved values', (function () use ($exporter, $n) {
 $post(['settings' => ['max_concurrent' => $cfgBefore['max_concurrent']], 'labels' => ['detonate' => $cfgBefore['labels']['detonate'] ?? 'Detonate'], 'weapons' => [['id' => $wid, 'yield_kt' => $wkt, 'burst' => $d['weapons'][array_search($wid, array_column($d['weapons'], 'id'))]['burst']]], 'note' => 'panel test: restore']);
 $switcher->switchBack();
 
+// 10. Historical borders (B10): GPL-3 data source, free tier only, year slider.
+$hb = static fn (): array => json_decode(json_encode($exporter->build()['files']['historical-borders']), TRUE);
+$h = $hb();
+$src = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'gs_data_source', 'field_machine_name' => 'historical-borders']);
+$src = reset($src);
+$ok('historical-borders data source is seeded with GPL 3.0, free tier only', $src && $src->get('field_license')->entity && $src->get('field_license')->entity->get('field_machine_name')->value === 'gpl-3-0' && (bool) $src->get('field_free_tier_only')->value);
+$ok('historical-borders.json is free tier only and credits the dataset', $h['enabled'] === TRUE && $h['plans'] === ['free'] && $h['source']['licence'] === 'gpl-3-0' && str_contains($h['source']['credit'], 'historical-basemaps'), json_encode($h['plans'] + $h['source']));
+$years = array_column($h['snapshots'], 'year');
+$ok('slider runs from World War I with sorted snapshots', ($years[0] ?? 0) === 1914 && $years === array_values(array_unique($years)) && $years == (function ($y) { sort($y); return $y; })($years) && $h['default_year'] === 1914 && $h['include_present'] === TRUE, implode(',', $years));
+$ack = \Drupal::service('gs_core.licence_registry')->build();
+$row = array_column($ack['items'], NULL, 'id')['source-historical-borders'] ?? [];
+$ok('the acknowledgement form lists historical borders as GPL 3.0, free tier only', ($row['licence'] ?? '') === 'gpl-3-0' && ($row['free_tier_only'] ?? NULL) === TRUE, json_encode($row));
+$ok('every acknowledgement row says whether it is free tier only', !array_filter($ack['items'], static fn ($r) => !is_bool($r['free_tier_only'] ?? NULL)));
+$src->set('field_free_tier_only', FALSE)->save();
+$ok('unticking Free tier only reaches the export', $hb()['plans'] === ['all']);
+$src->set('field_free_tier_only', TRUE)->save();
+[$rows, $errs] = \Drupal\gs_app_data\Form\HistoricalBordersSettingsForm::parseLines("1945 | End of WW2 | world_1945.geojson\n1914 | WW1 | world_1914.geojson\nnope | x | y.geojson\n1920 | bad | ../etc/passwd");
+$ok('snapshot lines are parsed, sorted, and bad years or paths refused', array_column($rows, 'year') === [1914, 1945] && count($errs) === 2, json_encode([$rows, $errs]));
+$r = $k->handle(Request::create('/admin/config/content/historical-borders', 'GET'));
+$ok('/admin/config/content/historical-borders is closed to visitors', in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
+
 echo "1..$count\n";
 echo "$count tests, $fails failed\n";
 // exit() inside drush php:script always reports "terminated abnormally"

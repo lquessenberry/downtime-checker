@@ -1,0 +1,35 @@
+enabled: true
+layer_key: historical-borders
+label: Historical borders
+source_key: historical-borders
+base_path: /data/historical-borders/
+default_year: 1914
+include_present: true
+snapshots:
+- year: 1914
+  label: Eve of World War I
+  file: world_1914.geojson
+- year: 1920
+  label: After World War I
+  file: world_1920.geojson
+- year: 1930
+  label: Interwar years
+  file: world_1930.geojson
+- year: 1938
+  label: Eve of World War II
+  file: world_1938.geojson
+- year: 1945
+  label: End of World War II
+  file: world_1945.geojson
+- year: 1960
+  label: Decolonisation
+  file: world_1960.geojson
+- year: 1994
+  label: After the Cold War
+  file: world_1994.geojson
+- year: 2000
+  label: '2000'
+  file: world_2000.geojson
+- year: 2010
+  label: '2010'
+  file: world_2010.geojson

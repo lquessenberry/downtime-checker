@@ -6,3 +6,9 @@ editor:
     - core/drupal
     - core/once
     - core/drupalSettings
+
+licence:
+  version: VERSION
+  css:
+    component:
+      css/licence.css: {}

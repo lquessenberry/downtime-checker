@@ -68,6 +68,11 @@ APP_DATA = {
             ("field_show_tally", "boolean", "Show online / offline tally", {},
              H("Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers.")),
         ],
+        "gs_data_source": [
+            ("field_free_tier_only", "boolean", "Free tier only", {},
+             H("Tick when this source's licence keeps it out of paid plans. The app then offers it on the free tier only.", None,
+               "For example GPL-3 historical borders, or GADM. The licence acknowledgement lists the restriction.")),
+        ],
         "gs_simulator": [
             YIELD, BURST, ALT,
             ("field_weapon_year", "integer", "Year", {},
@@ -216,4 +221,27 @@ APP_DATA["extra_config"]["system.action.gs_app_data_bulk_edit_layers"] = {'langc
 APP_DATA["extra_config"]["gs_app_data.ticker"] = {
     "enabled": True, "label": "LIVE", "speed": 60, "max_items": 12, "separator": " \u2022 ",
     "auto_offline_feeds": True, "auto_counts": True, "auto_alerts": True,
+}
+
+# Historical borders year slider (B10). Lee, 30 Nov 2026: aourednik/historical-basemaps,
+# GPL-3.0, credited in the licence registry, free tier only (like GADM).
+APP_DATA["extra_config"]["gs_app_data.historical_borders"] = {
+    "enabled": True,
+    "layer_key": "historical-borders",
+    "label": "Historical borders",
+    "source_key": "historical-borders",
+    "base_path": "/data/historical-borders/",
+    "default_year": 1914,
+    "include_present": True,
+    "snapshots": [
+        {"year": 1914, "label": "Eve of World War I", "file": "world_1914.geojson"},
+        {"year": 1920, "label": "After World War I", "file": "world_1920.geojson"},
+        {"year": 1930, "label": "Interwar years", "file": "world_1930.geojson"},
+        {"year": 1938, "label": "Eve of World War II", "file": "world_1938.geojson"},
+        {"year": 1945, "label": "End of World War II", "file": "world_1945.geojson"},
+        {"year": 1960, "label": "Decolonisation", "file": "world_1960.geojson"},
+        {"year": 1994, "label": "After the Cold War", "file": "world_1994.geojson"},
+        {"year": 2000, "label": "2000", "file": "world_2000.geojson"},
+        {"year": 2010, "label": "2010", "file": "world_2010.geojson"},
+    ],
 }

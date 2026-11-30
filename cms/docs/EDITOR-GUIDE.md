@@ -91,6 +91,7 @@ A data source is one upstream feed or file the app reads, such as the adsb.lol a
 | Field | What it is and how to fill it in | Example |
 |---|---|---|
 | **Title** `title` | A plain name for the feed, as an editor would search for it. | `ADS-B aircraft (civil hubs)` |
+| **Free tier only** `field_free_tier_only` | Tick when this source's licence keeps it out of paid plans. The app then offers it on the free tier only. For example GPL-3 historical borders, or GADM. The licence acknowledgement lists the restriction. |  |
 | **Access mode** `field_access_mode` | How the app gets this data. This decides which other fields matter. "Server poll" means our poller fetches it on a schedule and writes a snapshot, which is the safe default for rate-limited feeds. "Browser fetches upstream directly" means every visitor calls the provider. "Built offline" means a script builds a static file. "Link only" sources are never fetched. "Candidate" means catalogued but not wired into the app yet. | `Server poll (poller writes a snapshot)` |
 | **Auth** `field_auth` | Whether the endpoint needs a key or login. Choosing anything but None shows the secret reference field. |  |
 | **Poll cadence (seconds)** `field_cadence_seconds` | How often the poller fetches this feed, in seconds. The minimum is 300 (5 minutes). Faster than every 5 minutes is not allowed. The poller runs on a 5-minute cycle and most providers rate-limit us. Use 300 for live traffic, 600-900 for alerts and outages, 3600+ for slow datasets. Only used when access mode is Server poll. | `300` |

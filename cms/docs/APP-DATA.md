@@ -105,3 +105,18 @@ Update `gs_app_data_update_11002` adds the fields, seeds empty ones only, rename
 - **Ticker settings** (`/admin/config/content/ticker`): show the ticker, label (default LIVE), speed (px/s), most messages at once, separator, and what the app adds itself (offline feeds, online/offline tallies, new alerts). Jargon such as "OSINT" is refused in the label. Tour included.
 - **Export** `ticker.json` (schema `gs_core/schema/ticker.schema.json`): `settings{enabled,label,speed,max_items,separator,auto{offline_feeds,counts,alerts}}`, `items[{key,text,kind,link,from,until}]`.
 - Update `gs_app_data_update_11003`.
+
+## Historical borders (year slider)
+
+`/admin/config/content/historical-borders` (config `gs_app_data.historical_borders`) sets the year
+slider for past country borders: on/off, label, the year shown first, whether the slider ends at
+today's borders, and the snapshot stops (`year | label | file`, World War I to 2010 by default).
+Exported as `historical-borders.json` (schema `historical-borders.schema.json`).
+
+Data: [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps), GNU GPL 3.0
+(Lee, 30 Nov 2026). The `historical-borders` data source carries the licence and credit, so it is
+listed on the single licence acknowledgement (`/legal/licences`) and `/attributions`. It is
+**free tier only**: the new data source field *Free tier only* (`field_free_tier_only`) sets
+`plans: ["free"]` in the export and `free_tier_only: true` in `acknowledgement.json`; the app must
+never offer it in paid plans (the same rule as GADM). The app serves the GeoJSON files from
+`base_path` and must keep the credit and a link to the source repository.

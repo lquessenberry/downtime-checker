@@ -32,6 +32,9 @@ final class LicenceAcknowledgeForm extends FormBase {
     $set = $this->registry->build();
     $form_state->set('set_version', $set['set_version']);
     $form['#cache']['max-age'] = 0;
+    // The page depends on the visitor's cookie; the anonymous page cache
+    // ignores max-age, so keep this page out of it.
+    \Drupal::service('page_cache_kill_switch')->trigger();
     $form['#attributes']['class'][] = 'gs-portal-form';
     $current = $this->cookieVersion();
     if ($current === $set['set_version']) {
@@ -55,14 +58,16 @@ final class LicenceAcknowledgeForm extends FormBase {
         $item['source'],
         ['data' => ['#markup' => $lic]],
         $item['commercial_use'] ? $this->t('Yes') : $this->t('No / unconfirmed'),
+        !empty($item['free_tier_only']) ? $this->t('Free tier only') : $this->t('All plans'),
         $item['attribution'],
       ];
     }
     $form['list'] = [
       '#type' => 'table',
-      '#header' => [$this->t('Source'), $this->t('Licence'), $this->t('Commercial use'), $this->t('Attribution')],
+      '#header' => [$this->t('Source'), $this->t('Licence'), $this->t('Commercial use'), $this->t('Plans'), $this->t('Attribution')],
       '#rows' => $rows,
       '#attributes' => ['class' => ['gs-licence-table']],
+      '#attached' => ['library' => ['gs_core/licence']],
     ];
     $form['accept'] = [
       '#type' => 'checkbox',

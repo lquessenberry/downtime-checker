@@ -115,3 +115,44 @@ gs_app_data.ticker:
     auto_alerts:
       type: boolean
       label: 'Add new alerts'
+
+gs_app_data.historical_borders:
+  type: config_object
+  label: 'Historical borders year slider'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Offer the year slider'
+    layer_key:
+      type: string
+      label: 'App layer key'
+    label:
+      type: label
+      label: 'Label'
+    source_key:
+      type: string
+      label: 'Data source machine name'
+    base_path:
+      type: string
+      label: 'Where the GeoJSON snapshots are served from'
+    default_year:
+      type: integer
+      label: 'Year shown first'
+    include_present:
+      type: boolean
+      label: 'End the slider at today''s borders'
+    snapshots:
+      type: sequence
+      label: 'Snapshots'
+      sequence:
+        type: mapping
+        mapping:
+          year:
+            type: integer
+            label: 'Year'
+          label:
+            type: label
+            label: 'Label'
+          file:
+            type: string
+            label: 'File'

@@ -36,6 +36,58 @@ final class AppDataExport {
     $files['sims'] = $this->sims();
     $files['layer-status'] = $this->layerStatus();
     $files['ticker'] = $this->ticker();
+    $files['historical-borders'] = $this->historicalBorders();
+  }
+
+  /**
+   * Historical borders year slider (aourednik/historical-basemaps, GPL-3.0).
+   *
+   * Free tier only: "plans" is ["free"] while the data source is marked
+   * Free tier only. Credit comes from the data source and its licence term.
+   *
+   * @return array<string, mixed>
+   */
+  public function historicalBorders(): array {
+    $c = $this->configFactory->get('gs_app_data.historical_borders');
+    $key = (string) ($c->get('source_key') ?? 'historical-borders');
+    $mn = $this->read->single('node', 'field_machine_name');
+    $src = NULL;
+    foreach ($this->read->base('node', 'gs_data_source') as $nid => $n) {
+      if ((string) ($mn[$nid] ?? '') === $key) {
+        $src = $nid;
+        break;
+      }
+    }
+    $free = $src !== NULL && !empty($this->read->single('node', 'field_free_tier_only')[$src]);
+    $licId = $src !== NULL ? ($this->read->single('node', 'field_license', 'target_id')[$src] ?? NULL) : NULL;
+    $licKey = $licId ? (string) ($this->read->single('taxonomy_term', 'field_machine_name')[$licId] ?? '') : '';
+    $note = $src !== NULL ? trim(AppExporter::plain((string) ($this->read->single('node', 'field_license_note')[$src] ?? ''))) : '';
+    $docs = $src !== NULL ? AppExporter::publicUrl($this->read->single('node', 'field_docs_url', 'uri')[$src] ?? NULL) : NULL;
+    $snaps = [];
+    foreach ((array) ($c->get('snapshots') ?? []) as $s) {
+      if (isset($s['year'], $s['file']) && preg_match('/^[a-z0-9_.-]+\.geojson$/i', (string) $s['file'])) {
+        $snaps[] = ['year' => (int) $s['year'], 'label' => AppExporter::plain((string) ($s['label'] ?? $s['year'])), 'file' => (string) $s['file']];
+      }
+    }
+    usort($snaps, static fn ($a, $b) => $a['year'] <=> $b['year']);
+    return [
+      '$schema' => 'schema/historical-borders.schema.json',
+      'schema_version' => 1,
+      'enabled' => (bool) ($c->get('enabled') ?? TRUE) && $src !== NULL && $snaps !== [],
+      'layer_key' => (string) ($c->get('layer_key') ?? 'historical-borders'),
+      'label' => AppExporter::plain((string) ($c->get('label') ?? 'Historical borders')),
+      'plans' => $free ? ['free'] : ['all'],
+      'source' => [
+        'key' => $key,
+        'licence' => $licKey ?: 'check-terms',
+        'credit' => $note,
+        'url' => $docs,
+      ],
+      'base_path' => (string) ($c->get('base_path') ?? '/data/historical-borders/'),
+      'default_year' => (int) ($c->get('default_year') ?? 1914),
+      'include_present' => (bool) ($c->get('include_present') ?? TRUE),
+      'snapshots' => $snaps,
+    ];
   }
 
   /**

@@ -214,6 +214,11 @@ bundles:
           example: towers
         field_show_tally:
           help: Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers.
+    gs_data_source:
+      fields:
+        field_free_tier_only:
+          help: Tick when this source's licence keeps it out of paid plans. The app then offers it on the free tier only.
+          more: For example GPL-3 historical borders, or GADM. The licence acknowledgement lists the restriction.
     gs_simulator:
       fields:
         field_yield_kt:
