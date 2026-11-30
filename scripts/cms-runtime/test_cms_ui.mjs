@@ -232,4 +232,23 @@ await t("order: weights cached from layers and groups; nothing to sort leaves th
   assert.equal(win.GsCms.applyOrder({ querySelectorAll: () => [] }), 0);
 });
 
+await t("AM/FM renames and station lists from Drupal; bad rows dropped; older export falls back", async () => {
+  const s11 = new Map();
+  const data = files({ runtime: { flags: {}, basemaps: [], hidden: { streams: [], amfm: [] },
+    labels: { streams: {}, amfm: { "tirana-albania": "Tirana <b>Centre</b>", "Bad Id": "x" } },
+    stations: { amfm: { "tirana-albania": [{ name: "Radio <i>One</i>", band: "fm" }, { name: "", band: "fm" }, { name: "AM 1", band: "am" }, { name: "Weird", band: "xx" }, 5],
+      "s-o-paulo-brazil": [], "Bad Id": [{ name: "n" }], "x-y": "nope" } } } });
+  await makeWindow({ store: s11, data }).win.GsCms.refresh();
+  const { win } = makeWindow({ store: s11 });
+  assert.equal(win.GsCms.label("amfm", "Tirana-Albania", "Tirana"), "Tirana <b>Centre</b>", "slugged id, raw text (the app escapes)");
+  assert.equal(win.GsCms.label("amfm", "Paris-France", "Paris"), "Paris");
+  assert.deepEqual(JSON.parse(JSON.stringify(win.GsCms.stations("amfm", "Tirana-Albania", []))),
+    [{ name: "Radio <i>One</i>", band: "fm" }, { name: "AM 1", band: "am" }, { name: "Weird", band: "" }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(win.GsCms.stations("amfm", "São Paulo-Brazil", ["fallback"]))), [], "an emptied list is honoured");
+  assert.deepEqual(win.GsCms.stations("amfm", "x-y", ["fb"]), ["fb"], "malformed list falls back");
+  const s12 = new Map();
+  await makeWindow({ store: s12 }).win.GsCms.refresh();
+  assert.deepEqual(makeWindow({ store: s12 }).win.GsCms.stations("amfm", "Tirana-Albania", ["fb"]), ["fb"]);
+});
+
 console.log(`\n${pass} passed, 0 failed`);
