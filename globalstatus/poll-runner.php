@@ -14,7 +14,7 @@
 //   php poll-runner.php delays [--force-delays]
 //   php poll-runner.php airquality [--force-aq]
 //   php poll-runner.php grid --slice=40     (test: first 40 sites only, never published)
-//   php poll-runner.php loop                (Fly: grid every 10 min, aircraft every 5 min)
+//   php poll-runner.php loop                (Fly: grid every 10 min, aircraft every 3 min within 480 adsb.lol requests a day)
 //
 // World Grid: one full pass is saved to data/scan-cache.json. Visitors'
 // LOCK & SCAN replays that file; it never starts a scan.
