@@ -19,6 +19,13 @@ rt.hidden = { streams: ["tippco"], amfm: [], grid: [] };
 const live = (await (await fetch(APP + "api/streams")).json()).points || [];
 const renamed = (live.find((p) => p.id && p.id !== "tippco" && /^[a-z0-9-]+$/.test(p.id)) || {}).id;
 rt.labels = { streams: renamed ? { [renamed]: "Renamed <b>by CMS</b>" } : {}, grid: {} };
+// Hand-written sidebar names: rename one toggle and one group heading.
+const layersX = await real(cfg.files.layers.path);
+const airRow = layersX.items.find((l) => l.group === "transportation" && l.legacy_key === "aircraft");
+airRow.name = "AIR <b>(CMS)</b>";
+const groupsX = cfg.files.groups ? await real(cfg.files.groups.path) : { items: [] };
+const trRow = groupsX.items.find((g) => g.key === "transportation");
+if (trRow) trRow.label = "TRANSPORT (CMS)";
 const browser = await chromium.launch({ executablePath: process.env.GS_CHROME || "/usr/bin/google-chrome" });
 const ctx = await browser.newContext();
 const errors = [];
@@ -27,7 +34,8 @@ const seen = [];
 const handler = async (route) => {
   const p = route.request().url().split("/v1/").slice(1).join("/v1/");
   seen.push(route.request().url());
-  const body = p === cfg.files["i18n.en"].path ? i18n : p === cfg.files.runtime.path ? rt : await real(p);
+  const body = p === cfg.files["i18n.en"].path ? i18n : p === cfg.files.runtime.path ? rt
+    : p === cfg.files.layers.path ? layersX : (cfg.files.groups && p === cfg.files.groups.path) ? groupsX : await real(p);
   route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(body) });
 };
 await ctx.route(CMS + "**", handler);
@@ -56,6 +64,13 @@ out.renamed = await page.evaluate((id) => {
   const p = state.streamPoints.find((x) => x.id === id);
   return { id, name: p && p.name, html: p ? esc(p.name) : "" };
 }, renamed);
+out.sidebar = await page.evaluate(() => {
+  const b = document.querySelector('#group-transportation [data-layer-toggle="aircraft"] .layer-name');
+  const h = document.querySelector('#group-transportation summary > span');
+  const hosp = document.querySelector('[data-layer-toggle="hospitals"] .layer-name');
+  return { air: b && b.textContent.trim(), swatch: Boolean(b && b.querySelector(".swatch")), bold: Boolean(b && b.querySelector("b")),
+    head: h && h.textContent, hosp: hosp && hosp.textContent.trim(), applied: window.GsCms.namesApplied };
+});
 out.sameOrigin = seen.length > 0 && seen.every((u) => u.startsWith(APP + "cms/v1/"));
 console.log(JSON.stringify(out, null, 1));
 // ?cms=0: bundled
@@ -65,6 +80,8 @@ console.log("cms=0", await page.title(), (await page.locator("[data-welcome-list
 await browser.close();
 const ok = t1 === "Global Status App" && t2 === "Global Status (CMS title)" && out.escaped && out.sim && out.grid && credit === "Esri (via CMS)" && errors.length === 0
   && out.streams.shown === out.streams.all - 1 && !out.streams.tippco
-  && Boolean(renamed) && out.renamed.name === "Renamed <b>by CMS</b>" && out.renamed.html.includes("&lt;b&gt;");
+  && Boolean(renamed) && out.renamed.name === "Renamed <b>by CMS</b>" && out.renamed.html.includes("&lt;b&gt;")
+  && out.sidebar.air === "AIR <b>(CMS)</b>" && out.sidebar.swatch && !out.sidebar.bold
+  && out.sidebar.head === (trRow ? "TRANSPORT (CMS)" : "TRANSPORTATION") && out.sidebar.hosp === "USA HOSPITALS & TRAUMA CENTERS";
 console.log(ok ? "E2E PASS" : "E2E FAIL");
 process.exit(ok ? 0 : 1);
