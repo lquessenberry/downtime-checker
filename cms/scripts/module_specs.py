@@ -661,6 +661,8 @@ BILLING = {
             ]},
     },
     "extra_config": {
+        # Default payment method for new sign-ups and the unpaid grace period (Billing settings form).
+        "gs_billing.settings": {"gateway": "test", "grace_days": 14},
         "user.role.gs_billing_manager": {
             "langcode": "en", "status": True,
             "dependencies": {"config": ["node.type.%s" % b for b in sorted(BILLING_BUNDLES)],
