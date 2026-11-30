@@ -195,6 +195,19 @@ $single[1]->setTitle($gWas)->save();
 $stream->setTitle($sWas)->save();
 $ok('restoring the seeded title drops the rename', $enc($exporter->build()['files']['runtime']['labels']) === '{"streams":{},"grid":{}}');
 
+// 9. Layer titles are plain text: update 11008 decodes left-over HTML entities.
+$hq = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_layer')->condition('field_machine_name', 'hospitals')->execute();
+$hosp = $hq ? $nodes->load(reset($hq)) : NULL;
+$ok('seeded hospitals layer title is plain text', $hosp && $hosp->label() === 'USA HOSPITALS & TRAUMA CENTERS', $hosp ? $hosp->label() : 'missing');
+if ($hosp) {
+  $hosp->setTitle('USA HOSPITALS &amp; TRAUMA CENTERS')->save();
+  \Drupal::moduleHandler()->loadInclude('gs_core', 'install');
+  $msg = gs_core_update_11008();
+  $hosp = $nodes->load($hosp->id());
+  $ok('update 11008 decodes &amp; in a layer title', $hosp->label() === 'USA HOSPITALS & TRAUMA CENTERS', $hosp->label() . ' / ' . $msg);
+  $ok('update 11008 leaves plain titles alone (second run fixes 0)', str_contains(gs_core_update_11008(), ': 0 '));
+}
+
 echo "\n$count tests, $fails failed\n";
 if ($fails) {
   throw new \RuntimeException("$fails wiring test(s) failed");

@@ -97,6 +97,20 @@ for gid in app_groups:
 name_bad = [k for k, v in builtins.items() if k in by_key and norm(by_key[k]["name"]) != norm(v["name"])]
 check("sidebar", "toggle labels (%d)" % len(builtins), not name_bad,
       "; ".join("%s: app %r cms %r" % (k, builtins[k]["name"], by_key[k]["name"]) for k in name_bad[:6]))
+# The stage app shows Drupal names on the hand-written toggles and group
+# headings as plain text (gs-cms-loader applyNames), so a fresh seed must match
+# the bundled text exactly (case and entities included), or labels would change.
+import html as _html
+def exact(s):
+    return re.sub(r"\s+", " ", _html.unescape(s or "")).strip()
+strict_bad = [k for k, v in builtins.items() if k in by_key and exact(by_key[k]["name"]) != exact(v["name"])
+              or (k in by_key and by_key[k]["name"] != exact(by_key[k]["name"]))]
+check("sidebar", "toggle labels exact, plain text (%d)" % len(builtins), not strict_bad,
+      "; ".join("%s: app %r cms %r" % (k, builtins[k]["name"], by_key[k]["name"]) for k in strict_bad[:6]))
+app_glabels = dict(re.findall(r'data-layer-group="([^"]+)"[^>]*>\s*<summary[^>]*><span>([^<]+)</span>', html))
+glabel_bad = [g["key"] for g in groups if g["key"] in app_glabels and g["label"] != exact(app_glabels[g["key"]])]
+check("sidebar", "group headings exact, plain text (%d)" % len(app_glabels), not glabel_bad,
+      ", ".join("%s: app %r cms %r" % (g, app_glabels[g], next(x["label"] for x in groups if x["key"] == g)) for g in glabel_bad[:6]))
 missing = [k for k in builtins if k not in by_key]
 check("sidebar", "every index.html toggle is a CMS layer", not missing, ", ".join(missing))
 sw_bad = [k for k, v in builtins.items() if v["swatch_class"] and k in by_key

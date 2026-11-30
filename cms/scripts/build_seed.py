@@ -5,6 +5,7 @@ Reads globalstatus/** and scripts/** in this repo, never writes there.
 Writes cms/web/modules/custom/gs_core/seed/*.json, which the gs_core migrate_plus migrations import.
 Run from the repo root:  python3 cms/scripts/build_seed.py
 """
+import html
 import json
 import re
 import sys
@@ -38,7 +39,7 @@ def html_groups():
         for t, name in re.findall(
                 r'data-layer-toggle="([^"]+)"[^>]*>.*?<span class="layer-name">(?:<span[^>]*></span>)?\s*([^<]+)',
                 body, re.S):
-            layers.append({"key": t, "name": name.strip(), "group": gid, "kind": "builtin",
+            layers.append({"key": t, "name": html.unescape(name.strip()), "group": gid, "kind": "builtin",
                            "origin": "index.html"})
     return groups, layers
 

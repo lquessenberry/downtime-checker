@@ -56,7 +56,7 @@ await t("first visit: bundled now, export cached for next visit", async () => {
   const s = await win.GsCms.refresh();
   assert.equal(s.revision, cfg.revision);
   assert.deepEqual(calls, [BASE + "app-config.json", BASE + cfg.files.registry.path, BASE + cfg.files.layers.path,
-    BASE + cfg.files.runtime.path, BASE + cfg.files["i18n.en"].path]);
+    BASE + cfg.files.runtime.path, BASE + cfg.files["i18n.en"].path, BASE + cfg.files.groups.path]);
   assert.ok(store.get("gs-cms-v1").length < 1_500_000, "cache stays well under the localStorage quota");
 });
 
@@ -93,6 +93,45 @@ await t("runtime.hidden from the export: nothing hidden in a fresh seed", async 
   const { win } = makeWindow({ store });
   assert.equal(win.GsCms.hidden("streams", "tippco"), false);
   assert.equal(win.GsCms.label("streams", "tippco", "Live name"), "Live name");
+});
+
+// Minimal DOM for the hand-written sidebar: <details data-layer-group><summary><span>,
+// <button data-layer-toggle><span class="layer-name"><span class="swatch"></span> TEXT</span>.
+function fakeSidebar(rows) {
+  const text = (v) => ({ nodeType: 3, nodeValue: v, previousSibling: null });
+  const groups = rows.map(([gk, head, btns]) => {
+    const span = { textContent: head };
+    const buttons = btns.map(([key, label]) => {
+      const sw = { nodeType: 1, previousSibling: null };
+      const tn = text(" " + label);
+      tn.previousSibling = sw;
+      const nameEl = { lastChild: tn, get text() { return tn.nodeValue; } };
+      return { key, nameEl, getAttribute: () => key, querySelector: (q) => (q === ".layer-name" ? nameEl : null) };
+    });
+    return { gk, span, buttons, getAttribute: () => gk, querySelector: (q) => (q === "summary > span" ? span : null),
+      querySelectorAll: (q) => (q === "button[data-layer-toggle]" ? buttons : []) };
+  });
+  return { groups, querySelectorAll: (q) => (q === "details[data-layer-group]" ? groups : []) };
+}
+
+await t("next visit: hand-written sidebar names from Drupal, plain text, no change when equal", async () => {
+  const groupsFile = JSON.parse(readFileSync(path.join(dir, cfg.files.groups.path), "utf8"));
+  const layersFile = JSON.parse(readFileSync(path.join(dir, cfg.files.layers.path), "utf8"));
+  const tr = groupsFile.items.find((g) => g.key === "transportation");
+  const air = layersFile.items.find((l) => l.group === "transportation" && l.legacy_key === "aircraft");
+  const { win } = makeWindow({ store });
+  assert.equal(win.GsCms.groupLabel("transportation", "x"), tr.label);
+  const same = fakeSidebar([["transportation", tr.label, [["aircraft", air.name]]]]);
+  assert.equal(win.GsCms.applyNames(same), 0, "seeded names equal the bundled text: nothing changes");
+  const d = fakeSidebar([["transportation", "OLD GROUP", [["aircraft", "OLD NAME"], ["no-such-layer", "KEEP"]]], ["nope", "KEEP GROUP", []]]);
+  assert.equal(win.GsCms.applyNames(d), 2);
+  assert.equal(d.groups[0].span.textContent, tr.label);
+  assert.equal(d.groups[0].buttons[0].nameEl.text, " " + air.name);
+  assert.equal(d.groups[0].buttons[1].nameEl.text, " KEEP", "unknown layers keep their bundled text");
+  assert.equal(d.groups[1].span.textContent, "KEEP GROUP");
+  assert.equal(win.GsCms.applyNames({}), 0, "no DOM: no-op");
+  const hosp = layersFile.items.find((l) => l.legacy_key === "hospitals");
+  assert.ok(hosp && !/&[a-z]+;/.test(hosp.name), "layer names are plain text (no HTML entities)");
 });
 
 await t("unchanged revision: only app-config.json is fetched", async () => {

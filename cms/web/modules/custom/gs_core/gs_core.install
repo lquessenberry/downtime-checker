@@ -320,3 +320,25 @@ function gs_core_update_11007(): string {
   }
   return (string) t('gs_marketing installed; node access rebuilt.');
 }
+
+/**
+ * Decode HTML entities left in seeded layer titles ("&amp;" in one index.html
+ * label), now that the app shows Drupal layer names as plain text.
+ */
+function gs_core_update_11008(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $fixed = [];
+  $ids = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'gs_layer')->condition('title', '&', 'CONTAINS')->execute();
+  foreach ($storage->loadMultiple($ids) as $node) {
+    $title = (string) $node->label();
+    $plain = html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    if ($plain !== $title && preg_match('/&(amp|lt|gt|quot|#0?39|apos);/', $title)) {
+      $node->setTitle($plain);
+      $node->setNewRevision(TRUE);
+      $node->setRevisionLogMessage('gs_core 11008: decoded HTML entities in the title');
+      $node->save();
+      $fixed[] = $plain;
+    }
+  }
+  return (string) t('Layer titles decoded: @n (@list).', ['@n' => count($fixed), '@list' => implode(', ', $fixed) ?: 'none']);
+}
