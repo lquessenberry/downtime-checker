@@ -286,7 +286,8 @@ function load_targets()
         }
         $rows = json_decode((string) file_get_contents($file), true);
         if (is_array($rows) && $rows) {
-            return $rows;
+            // Targets switched off or renamed in Drupal (stage CMS mirror).
+            return gsa_cms_apply_grid($rows, gsa_cms_mirror_runtime());
         }
     }
     return array();

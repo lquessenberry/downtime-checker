@@ -3255,7 +3255,11 @@ async function loadStreams() {
   if (!response.ok) throw new Error(body.error || "Stream overlay failed");
   // Systems switched off in Drupal (gs_stream status) are dropped; the live list stays the source.
   const cmsHidden = (id) => Boolean(window.GsCms && window.GsCms.hidden && window.GsCms.hidden("streams", id));
-  state.streamPoints = (Array.isArray(body.points) ? body.points : []).filter((site) => !cmsHidden(site.id));
+  // Editor renames from Drupal (runtime.labels.streams); the name is escaped wherever it is rendered.
+  const cmsName = (site) => (window.GsCms && window.GsCms.label ? window.GsCms.label("streams", site.id, site.name) : site.name);
+  state.streamPoints = (Array.isArray(body.points) ? body.points : [])
+    .filter((site) => !cmsHidden(site.id))
+    .map((site) => ({ ...site, name: cmsName(site) }));
   setCount("stream", state.streamPoints.length);
   placeStreamPins(state.streamPoints);
   renderStreamList();
