@@ -46,7 +46,7 @@ tips:
     body: Submitting records the acknowledgement and sets a cookie for this browser. Editors reviewing the page should not need to accept it unless they are testing the form.
     weight: 4
     position: top
-    selector: '#edit-submit'
+    selector: '#gs-core-licence-acknowledge #edit-submit, #gs-core-licence-acknowledge-form #edit-submit'
   vocab:
     id: vocab
     plugin: text

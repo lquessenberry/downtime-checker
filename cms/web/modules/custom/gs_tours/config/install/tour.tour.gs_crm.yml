@@ -10,7 +10,6 @@ label: CRM and funnel
 module: gs_tours
 routes:
   - route_name: view.gs_admin_contacts.page_1
-  - route_name: view.gs_admin_marketing.page_1
   - route_name: gs_crm.attribution
 tips:
   intro:

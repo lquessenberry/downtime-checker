@@ -196,7 +196,7 @@ test.describe('guided tours', () => {
       await page.goto(tour.path);
       await startTour(page);
 
-      const tip = page.locator('.shepherd-element');
+      const tip = page.locator('.shepherd-element.shepherd-enabled:not([hidden])');
       for (let i = 0; i < tour.titles.length; i += 1) {
         await expect(tip).toBeVisible();
         await expect(tip.locator('.shepherd-title, header, h3, .shepherd-header').first()).toContainText(tour.titles[i]);

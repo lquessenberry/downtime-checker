@@ -41,3 +41,8 @@ already has every permission.
 - `php tests/tours/tours-config.test.php` — structure of the shipped YAML
 - Playwright `tests/admin-theme/e2e/tours.spec.mjs` — starts each tour and
   steps through every tip (run via `scripts/admin-theme-test.sh`)
+
+## Selectors and overlapping pages
+
+Tips attach to `gs_admin` classes (`.gs-linklist`, `.gs-tabs`, `.gs-view__filters`, `.gs-table-scroll`) so they follow the custom admin theme, not core's `.admin-list`. When a tour covers more than one screen, each tip uses a selector that exists only on the screens it is meant for (for example the plans intro is `.view-id-gs_admin_plans`, and the licence submit button is scoped to the acknowledgement form). Each admin path is owned by a single tour; the reports tour stays on `/admin/reports` and the log pages, and the CRM tour stays on contacts and the attribution report so it does not collide with Marketing.
+
