@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 import { axe, fieldsWithoutHelp, noHorizontalOverflow, trackErrors, SHOTS } from './helpers.mjs';
 
 test.describe('app data (Nuke Simulator)', () => {
-  for (const bundle of ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place']) {
+  for (const bundle of ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item']) {
     test(`add ${bundle}: intro, help on every field, fits the screen`, async ({ page }, info) => {
       const errors = trackErrors(page);
       await page.goto(`/node/add/${bundle}`);
@@ -37,6 +37,22 @@ test.describe('app data (Nuke Simulator)', () => {
     await noHorizontalOverflow(page);
     expect(await axe(page)).toEqual([]);
     await page.screenshot({ path: `${SHOTS}/app-data-${info.project.name}-stages.png`, fullPage: true });
+    expect(errors).toEqual([]);
+  });
+
+  test('ticker settings: page, help and save', async ({ page }, info) => {
+    const errors = trackErrors(page);
+    await page.goto('/admin/config/content/ticker');
+    await expect(page.locator('h1')).toContainText('Ticker settings');
+    await expect(page.locator('.gs-form-intro')).toBeVisible();
+    await expect(page.getByLabel('Label', { exact: true })).toHaveValue('LIVE');
+    await noHorizontalOverflow(page);
+    await page.addStyleTag({ content: '.gs-form-actions, .gs-sticky-actions { position: static !important; }' });
+    expect(await axe(page)).toEqual([]);
+    await page.screenshot({ path: `${SHOTS}/app-data-${info.project.name}-ticker.png`, fullPage: true });
+    await page.getByLabel('Label', { exact: true }).fill('OSINT');
+    await page.locator('#edit-submit').click();
+    await expect(page.getByText('Use plain words, not intelligence-agency jargon.')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
@@ -75,6 +91,7 @@ test.describe('app data (Nuke Simulator)', () => {
     await expect(page.locator('.gs-form-intro')).toBeVisible();
     await expect(page.getByLabel('Layer name')).toHaveValue('Nuke Simulator');
     await noHorizontalOverflow(page);
+    await page.addStyleTag({ content: '.gs-form-actions, .gs-sticky-actions { position: static !important; }' });
     expect(await axe(page)).toEqual([]);
     await page.screenshot({ path: `${SHOTS}/app-data-${info.project.name}-settings.png`, fullPage: true });
     await page.locator('#edit-labels > summary').click();

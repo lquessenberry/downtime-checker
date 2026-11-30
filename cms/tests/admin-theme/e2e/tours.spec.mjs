@@ -190,6 +190,15 @@ const TOURS = [
     ],
   },
   {
+    name: 'Ticker settings',
+    path: '/admin/config/content/ticker',
+    titles: [
+      'The ticker along the bottom',
+      'Added by the app',
+      'Save to publish',
+    ],
+  },
+  {
     name: 'Reports',
     path: '/admin/reports',
     titles: [

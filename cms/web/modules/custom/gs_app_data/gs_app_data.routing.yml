@@ -27,3 +27,13 @@ gs_app_data.layer_panel:
     _permission: 'administer gs app data'
   options:
     _admin_route: TRUE
+
+gs_app_data.ticker:
+  path: '/admin/config/content/ticker'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\TickerSettingsForm'
+    _title: 'Ticker settings'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE

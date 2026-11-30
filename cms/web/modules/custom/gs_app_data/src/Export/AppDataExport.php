@@ -18,10 +18,10 @@ use Drupal\gs_core\Export\FieldReader;
 final class AppDataExport {
 
   /** Node bundles whose edits re-run the export. */
-  public const BUNDLES = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place'];
+  public const BUNDLES = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item'];
 
   /** Bundles whose machine name must be unique. */
-  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place'];
+  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item'];
 
   /** Per-simulator historic places, built once per export. */
   private ?array $placeCache = NULL;
@@ -35,6 +35,63 @@ final class AppDataExport {
     $files['nuke'] = $this->nuke();
     $files['sims'] = $this->sims();
     $files['layer-status'] = $this->layerStatus();
+    $files['ticker'] = $this->ticker();
+  }
+
+  /**
+   * Bottom ticker: settings and written messages (the app filters by date).
+   *
+   * @return array<string, mixed>
+   */
+  public function ticker(): array {
+    $c = $this->configFactory->get('gs_app_data.ticker');
+    $mn = $this->read->single('node', 'field_machine_name');
+    $text = $this->read->single('node', 'field_ticker_text');
+    $kind = $this->read->single('node', 'field_ticker_kind');
+    $link = $this->read->single('node', 'field_ticker_link', 'uri');
+    $from = $this->read->single('node', 'field_show_from');
+    $until = $this->read->single('node', 'field_show_until');
+    $weight = $this->read->single('node', 'field_weight');
+    $status = $this->read->single('node', 'field_status');
+    $iso = static fn ($v): ?string => is_string($v) && $v !== '' ? substr($v, 0, 19) . 'Z' : NULL;
+    $items = [];
+    foreach ($this->read->base('node', 'gs_ticker_item') as $nid => $n) {
+      if (!in_array((string) ($status[$nid] ?? 'active'), ['active', ''], TRUE) || trim((string) ($text[$nid] ?? '')) === '') {
+        continue;
+      }
+      $uri = (string) ($link[$nid] ?? '');
+      $items[] = [
+        '_w' => (int) ($weight[$nid] ?? 0),
+        'key' => (string) ($mn[$nid] ?? ''),
+        'text' => mb_substr(AppExporter::plain($text[$nid]), 0, 160),
+        'kind' => (string) ($kind[$nid] ?? '') ?: 'info',
+        'link' => preg_match('#^https?://#', $uri) ? $uri : NULL,
+        'from' => $iso($from[$nid] ?? NULL),
+        'until' => $iso($until[$nid] ?? NULL),
+      ];
+    }
+    usort($items, static fn ($a, $b) => [$a['_w'], $a['key']] <=> [$b['_w'], $b['key']]);
+    $items = array_map(static function ($x) {
+      unset($x['_w']);
+      return $x;
+    }, $items);
+    return [
+      '$schema' => 'schema/ticker.schema.json',
+      'schema_version' => 1,
+      'settings' => [
+        'enabled' => (bool) ($c->get('enabled') ?? TRUE),
+        'label' => (string) ($c->get('label') ?? 'LIVE'),
+        'speed' => (int) ($c->get('speed') ?? 60),
+        'max_items' => (int) ($c->get('max_items') ?? 12),
+        'separator' => (string) ($c->get('separator') ?? ' • '),
+        'auto' => [
+          'offline_feeds' => (bool) ($c->get('auto_offline_feeds') ?? TRUE),
+          'counts' => (bool) ($c->get('auto_counts') ?? TRUE),
+          'alerts' => (bool) ($c->get('auto_alerts') ?? TRUE),
+        ],
+      ],
+      'items' => $items,
+    ];
   }
 
   /**

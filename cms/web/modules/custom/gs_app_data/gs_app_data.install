@@ -35,6 +35,9 @@ function gs_app_data_sync(): array {
   $out = array_merge($out, gs_app_data_seed());
   $out = array_merge($out, gs_app_data_seed_sims());
   $out = array_merge($out, gs_app_data_seed_layer_status());
+  $out = array_merge($out, gs_app_data_seed_keyed('gs_ticker_item', 'ticker.json', static fn (array $r): array => [
+    'field_ticker_text' => $r['text'], 'field_ticker_kind' => $r['kind'], 'field_weight' => $r['weight'],
+  ]));
   \Drupal::service('gs_core.export_scheduler')->markDirty();
   return $out;
 }
@@ -464,5 +467,42 @@ function gs_app_data_seed_layer_status(): array {
 function gs_app_data_update_11002(): string {
   $out = gs_app_data_sync();
   $out[] = gs_app_data_refresh_optional('tour.tour.gs_layer_panel');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
+}
+
+/**
+ * Creates keyed nodes from seed/<file> items {key, title, ...} when missing.
+ *
+ * @param callable(array): array $values
+ *   Maps a seed row to field values.
+ */
+function gs_app_data_seed_keyed(string $bundle, string $file, callable $values): array {
+  $path = \Drupal::service('extension.list.module')->getPath('gs_app_data') . '/seed/' . $file;
+  $rows = is_file($path) ? (json_decode((string) file_get_contents($path), TRUE)['items'] ?? []) : [];
+  if (!$rows || !\Drupal::entityTypeManager()->getStorage('node_type')->load($bundle)) {
+    return [];
+  }
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  $have = array_flip(array_map('strval', \Drupal::database()->select('node__field_machine_name', 'm')->fields('m', ['field_machine_name_value'])
+    ->condition('m.bundle', $bundle)->execute()->fetchCol()));
+  $n = 0;
+  foreach ($rows as $r) {
+    if (isset($have[$r['key']])) {
+      continue;
+    }
+    $nodes->create(['type' => $bundle, 'title' => mb_substr((string) ($r['title'] ?? $r['key']), 0, 255), 'uid' => 1, 'status' => 1,
+      'field_machine_name' => $r['key'], 'field_status' => 'active'] + $values($r))->save();
+    $n++;
+  }
+  return $n ? ["seeded $n $bundle"] : [];
+}
+
+/**
+ * Bottom ticker: Ticker message type, ticker settings, App data list.
+ */
+function gs_app_data_update_11003(): string {
+  $out = gs_app_data_sync();
+  $out[] = gs_app_data_refresh_optional('views.view.gs_admin_app_data');
+  $out[] = gs_app_data_refresh_optional('tour.tour.gs_ticker');
   return implode('; ', array_filter($out)) ?: 'Nothing to do.';
 }
