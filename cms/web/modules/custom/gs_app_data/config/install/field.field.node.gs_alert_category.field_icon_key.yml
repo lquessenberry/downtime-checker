@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_icon_key
+  - node.type.gs_alert_category
+id: node.gs_alert_category.field_icon_key
+field_name: field_icon_key
+entity_type: node
+bundle: gs_alert_category
+label: Icon key
+description: 'Key of the icon shown with the alert (Icons on Content). Leave empty for the layer&#039;s icon. <span class="gs-more">Example: <code>alert-weather</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

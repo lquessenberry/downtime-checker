@@ -274,6 +274,18 @@ $lp->set('pin_radius', $keep)->save();
 $P = '\Drupal\gs_app_data\Form\LayerPanelSettingsForm';
 $ok('distance lists are parsed and bad ones refused', $P::parseRadii('250, 10,50,10') === [10, 50, 250] && $P::parseRadii('10, ten') === NULL && $P::parseRadii('') === NULL && $P::parseRadii('0') === NULL);
 
+// 12. Alert categories (B9).
+$al = static fn (): array => json_decode(json_encode($exporter->build()['files']['alerts']), TRUE);
+$a = array_column($al()['categories'], NULL, 'key');
+$ok('ten alert categories seeded and exported in order', count($a) >= 10 && array_key_first($a) === 'alert-weather', implode(',', array_keys($a)));
+$ok('severe weather is on by default, fed by nwsalerts, 50 mi, severe', ($a['alert-weather']['layers'] ?? []) === ['nwsalerts'] && $a['alert-weather']['default_on'] === TRUE && $a['alert-weather']['radius_mi'] === 50 && $a['alert-weather']['min_severity'] === 'severe', json_encode($a['alert-weather'] ?? NULL));
+$ok('wildfires start off for new visitors', ($a['alert-wildfires']['default_on'] ?? TRUE) === FALSE);
+$cat = $one('gs_alert_category', 'alert-quakes');
+$cat->set('field_status', 'paused')->save();
+$ok('a paused category leaves alerts.json', !in_array('alert-quakes', array_column($al()['categories'], 'key'), TRUE));
+$cat->set('field_status', 'active')->save();
+$ok('no OSINT wording in alert categories', !preg_match('/osint/i', json_encode($al())));
+
 echo "1..$count\n";
 echo "$count tests, $fails failed\n";
 // exit() inside drush php:script always reports "terminated abnormally"

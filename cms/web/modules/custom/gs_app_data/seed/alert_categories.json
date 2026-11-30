@@ -1,0 +1,12 @@
+{"items": [
+  {"key": "alert-weather", "title": "Severe weather", "description": "Tornado, flood, winter storm and other warnings from the US National Weather Service.", "layers": ["nwsalerts"], "default_on": true, "radius": 50, "severity": "severe", "icon": "", "weight": 10},
+  {"key": "alert-quakes", "title": "Earthquakes", "description": "Earthquakes felt near you, from USGS and EMSC.", "layers": ["quakes", "emsc-quakes"], "default_on": true, "radius": 100, "severity": "moderate", "icon": "", "weight": 20},
+  {"key": "alert-tsunami", "title": "Tsunami", "description": "Tsunami warnings and advisories.", "layers": ["tsunami"], "default_on": true, "radius": 250, "severity": "moderate", "icon": "", "weight": 30},
+  {"key": "alert-wildfires", "title": "Wildfires", "description": "New and growing wildfires near you.", "layers": ["wildfires", "fire"], "default_on": false, "radius": 50, "severity": "moderate", "icon": "", "weight": 40},
+  {"key": "alert-volcanoes", "title": "Volcanoes", "description": "Volcanoes showing new activity.", "layers": ["volcanoes"], "default_on": false, "radius": 250, "severity": "moderate", "icon": "", "weight": 50},
+  {"key": "alert-rivers", "title": "River flooding", "description": "River gauges at or above flood stage.", "layers": ["rivers"], "default_on": false, "radius": 25, "severity": "moderate", "icon": "", "weight": 60},
+  {"key": "alert-outages", "title": "Power outages", "description": "Large power outages near you.", "layers": ["outages"], "default_on": false, "radius": 25, "severity": "moderate", "icon": "", "weight": 70},
+  {"key": "alert-air-quality", "title": "Unhealthy air", "description": "Air quality at unhealthy levels or worse.", "layers": ["airquality"], "default_on": false, "radius": 25, "severity": "severe", "icon": "", "weight": 80},
+  {"key": "alert-disease", "title": "Disease outbreaks", "description": "New outbreak reports from public health agencies.", "layers": ["disease"], "default_on": false, "radius": 250, "severity": "moderate", "icon": "", "weight": 90},
+  {"key": "alert-aircraft-emergency", "title": "Aircraft emergencies", "description": "Aircraft squawking 7700 (general emergency) near you.", "layers": ["aircraft"], "default_on": false, "radius": 100, "severity": "moderate", "icon": "", "weight": 100}
+]}

@@ -128,3 +128,12 @@ On `/admin/config/content/layer-panel`, **Pins near me** sets the distances the 
 first (10). Exported in `layer-status.json` as `settings.pin_radius` (`radii_mi`, `default_mi`,
 `max_results`, `units: "mi"`). Which details each pin card shows is set per layer group
 (*Pin card fields*, `groups.<key>.card_fields`).
+
+## Alert categories
+
+App data type **Alert category** (`gs_alert_category`): a kind of alert visitors can follow (severe
+weather, earthquakes, wildfires …) with the layers that feed it, whether it is on for new visitors,
+the default alert distance (miles), the lowest severity alerted (minor / moderate / severe / extreme)
+and an optional icon key. Ten categories are seeded (weather, earthquakes and tsunami on by default).
+Exported as `alerts.json` (schema `alerts.schema.json`); paused categories are left out, and each
+visitor's own choices stay in the app.
