@@ -32,7 +32,7 @@
   var st = {
     pinOn: { origin: true, developed: true, declared: true, reported: true, suspected: true },
     pinEnts: [],
-    nuke: { on: false, data: null, loading: null, ents: [], source: null, on_: {}, legendClosed: false },
+    nuke: { on: false, data: null, loading: null, ents: [], source: null, on_: {}, legendClosed: true },
     seq: "spread", // "person" (one patient's course, no effect on rings) or "spread" (drives the rings)
     pstep: 0,
     mode: null,
@@ -1063,7 +1063,11 @@
   }
   function setNukePins(on) {
     st.nuke.on = Boolean(on);
-    if (st.nuke.on) st.nuke.legendClosed = false;
+    // Pins stay up while the Nuke Simulator is on, but the category legend
+    // does not pop open automatically (it cluttered the panel). Closing the
+    // simulator turns the pins off. The legend stays in the page so a later
+    // control can show it; checkboxes keep working if it is opened.
+    st.nuke.legendClosed = true;
     if (!st.nuke.on) { drawNuke(); return Promise.resolve(); }
     return loadNuke().then(drawNuke).catch(function (e) { if (root.console) console.warn("Nuclear pins failed", e); });
   }
