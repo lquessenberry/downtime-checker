@@ -102,6 +102,13 @@
               }
             }
           }
+        },
+        "ui": {
+          "type": "object",
+          "description": "Interface text keyed by UI string key (gs_wiring). Optional: the app keeps its built-in text for missing keys.",
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       }
     }

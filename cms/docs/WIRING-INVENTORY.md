@@ -36,8 +36,8 @@ Both read the app without writing to it.
 
 | Item | Where it lives in the app | Drupal entity | Rows | Status | Notes |
 |---|---|---|---|---|---|
-| API endpoints | `router.php` routes (39) + CMS export/JSON:API (3) | node `gs_endpoint` | 42 | EDIT | Kind, method, cache seconds, filling job, public flag |
-| Poller jobs and cadences | `gsa_source_base_ttl()` in `poll-cache.php` (22 jobs) | node `gs_job` | 22 | EDIT, poller-read NEXT (item C2) | Entity constraint: ≥300 s, ≥900 s for `poll-mil` and `poll-jamming`, requests per day ≤ budget (adsb.lol 500) |
+| API endpoints | `router.php` routes (39) + CMS export/JSON:API (3) | node `gs_endpoint` | 42 | EDIT + EXPORT (public GET routes in `runtime.json`) | Kind, method, cache seconds, filling job, public flag |
+| Poller jobs and cadences | `gsa_source_base_ttl()` in `poll-cache.php` (22 jobs) | node `gs_job` | 22 | EDIT + EXPORT (`runtime.json`); stage poller reads it (GS_CMS_RUNTIME, 6 h refresh, floors re-applied) | Entity constraint: ≥300 s, ≥900 s for `poll-mil` and `poll-jamming`, requests per day ≤ budget (adsb.lol 500) |
 | Cron tick / runner | `poll-runner.php` (*/5) | node `gs_job` | 1 | EDIT | |
 | GitHub Actions schedules | `.github/workflows/*.yml` (4 crons) | node `gs_job` (read-only record) | 4 | EDIT (record only) | POLICY: schedules change in the workflow file. The bot token has no workflow scope |
 | CMS tasks | cron purge, gs:export, gs-backup | node `gs_job` | 3 | EDIT | |
@@ -46,10 +46,10 @@ Both read the app without writing to it.
 | AM/FM station playlists | `api/amfm.json` (2,586 places, 24,840 stations) | node `gs_playlist` | 2,586 | EDIT | One node per place; stations as "Name \| band" lines |
 | Uniden HPDB radio | `api/radio.json` (empty: HPDB not found) | none | 0 | TODO | Needs the HPDB file. RadioReference stays link-only (POLICY) |
 | Live-cam networks | `live-cams.php` (21 networks) | node `gs_data_source` | 21 | EDIT | Per-camera rows are fetched live (not stored, by design) |
-| Basemaps and imagery | `cesium.js` `BASEMAPS` (8) + terrain | node `gs_basemap` | 9 | EDIT | License-linked. Sentinel-2/EOX is flagged non-commercial |
+| Basemaps and imagery | `cesium.js` `BASEMAPS` (8) + terrain | node `gs_basemap` | 9 | EDIT + EXPORT (`runtime.json` `basemaps`, active only); app read TODO | License-linked. Sentinel-2/EOX is flagged non-commercial |
 | Satellite imagery overlays | `satellite-imagery-loader.js` (GIBS, nowCOAST, EUMETSAT) | `gs_layer` (kind wmts/wms/arcgis) | in layers | EDIT | |
-| Feature flags | `GSA_PROBE_MODE`, `gs_sdr_dev`, plus new switches (gating, ads, trial, news, top-10, analytics, payments) | node `gs_feature_flag` | 12 | EDIT, export NEXT | `payments-live` and `ads` default off |
-| UI text | `welcome.js` tile titles and subtitles (40), credits, page title | node `gs_ui_string` | 47 | EDIT, export NEXT | The `i18n.en` export file (#254) covers layer and group labels. UI strings merge into it next |
+| Feature flags | `GSA_PROBE_MODE`, `gs_sdr_dev`, plus new switches (gating, ads, trial, news, top-10, analytics, payments) | node `gs_feature_flag` | 12 | EDIT + EXPORT (`runtime.json` `flags`, CMS-only flags withheld); app read TODO | `payments-live` and `ads` default off |
+| UI text | `welcome.js` tile titles and subtitles (40), credits, page title | node `gs_ui_string` | 47 | EDIT + EXPORT (`i18n.en` `strings.ui`); app read TODO | The `i18n.en` export file (#254) covers layer and group labels. UI strings merge into it next |
 | Grid scanner targets | `*.txt` lists (14 files) | node `gs_grid_target` | 1,215 | EDIT | `institutions.txt` is prose and not parsed yet (TODO). Domains only, no sample IPs |
 | Lee's textweb library | `lquessenberry/textweb` `data/catalog-250.json`, `sites.json` | node `gs_resource` | 119 | EDIT | Mirror tier 1–4 |
 | News / RSS feeds | textweb RSS entries; Will's LIVE WORLD NEWS spec (`feat/news-osint`) | node `gs_feed` | 7 | MODEL | Seeded as candidates (unverified). Spec target: 120–200 verified official feeds. URLs are never invented; each must be verified first |

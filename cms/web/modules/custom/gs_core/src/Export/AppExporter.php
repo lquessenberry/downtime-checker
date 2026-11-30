@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\gs_core\Export;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\State\StateInterface;
 use Psr\Log\LoggerInterface;
@@ -40,6 +41,7 @@ final class AppExporter {
     private readonly FileSystemInterface $fs,
     private readonly StateInterface $state,
     private readonly LoggerInterface $logger,
+    private readonly ?ModuleHandlerInterface $moduleHandler = NULL,
   ) {}
 
   // ------------------------------------------------------------------ build
@@ -485,6 +487,9 @@ final class AppExporter {
       'registry' => $registry,
       'pins' => ['type' => 'FeatureCollection', 'features' => $allFeatures],
     ];
+    // Add-on modules (gs_wiring) add their own files or i18n strings. Every
+    // added file needs a schema of the same name in gs_core/schema/.
+    $this->moduleHandler?->alter('gs_export_files', $files, $this->read);
     return [
       'files' => $files,
       'pin_files' => $pinFiles,

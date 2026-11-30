@@ -1,0 +1,196 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/runtime.schema.json",
+  "title": "Runtime settings edited in the CMS (gs_wiring)",
+  "description": "Job cadences, public endpoints, basemaps and feature flags. Readers clamp cadences to their own floors and fall back to built-in defaults for anything missing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "jobs",
+    "endpoints",
+    "basemaps",
+    "flags"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "label",
+          "kind",
+          "runs_on",
+          "cadence_seconds",
+          "min_cadence_seconds",
+          "schedule",
+          "enabled"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "runs_on": {
+            "type": "string"
+          },
+          "cadence_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "min_cadence_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "schedule": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "path",
+          "kind",
+          "job",
+          "cache_seconds"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "job": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cache_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "basemaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "label",
+          "kind",
+          "url",
+          "credit",
+          "license",
+          "max_level",
+          "default",
+          "weight"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_level": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "default": {
+            "type": "boolean"
+          },
+          "weight": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "enabled",
+          "scope",
+          "rollout_percent",
+          "min_tier"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rollout_percent": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "min_tier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
