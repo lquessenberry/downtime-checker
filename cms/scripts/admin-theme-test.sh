@@ -29,6 +29,8 @@ vendor/bin/drush php:script tests/licence/licence-test.php | tail -2
 # gs_app_data (Nuke Simulator catalog, rings, presets, settings, export).
 vendor/bin/drush php:script tests/app-data/app-data-test.php | tail -2
 php tests/tours/tours-config.test.php | tail -2
+# gs_preview (tokens, preview API, CORS, no-store, drafts, save counter).
+vendor/bin/drush php:script tests/preview/preview-test.php | tail -2
 vendor/bin/drush cr >/dev/null 2>&1
 
 ( cd web && PHP_CLI_SERVER_WORKERS=4 exec php -d memory_limit=512M -S "127.0.0.1:${PORT}" .ht.router.php ) >/tmp/gs-admin-theme-server.log 2>&1 &

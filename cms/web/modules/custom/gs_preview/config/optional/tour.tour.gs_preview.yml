@@ -1,0 +1,67 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_preview
+      - tour
+id: gs_preview
+label: App preview
+module: gs_preview
+routes:
+  - route_name: gs_preview.page
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: See the app with your edits
+    body: This is the real Global Status app, loaded with the CMS's latest data, including unpublished drafts. Nothing you see here is public until you publish and save. The same preview opens next to every layer, group, simulator, pin and runtime form with the App preview button.
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  devices:
+    id: devices
+    plugin: text
+    label: Desktop, tablet or phone
+    body: Switch the frame between a desktop screen, a tablet and a phone. Smaller sizes are drawn at their real size and scaled down to fit, so the layout matches what visitors get.
+    weight: 2
+    position: bottom
+    selector: '[data-gs-preview-devices]'
+  live:
+    id: live
+    plugin: text
+    label: Live and Drafts
+    body: 'Live sends what you type on an edit form to the app as you type: layer names, swatch colors, group headings, order and the page title change in place. Drafts includes unpublished items. Turn Drafts off to see only what visitors see once the export runs.'
+    weight: 3
+    position: bottom
+    selector: '[data-gs-preview-live]'
+  actions:
+    id: actions
+    plugin: text
+    label: Reload or open in a tab
+    body: Reload starts the app again with the newest data. Open in new tab shows the same preview full size; it keeps receiving your live edits while this page stays open.
+    weight: 4
+    position: bottom
+    selector: '[data-gs-preview-open]'
+  status:
+    id: status
+    plugin: text
+    label: What changed, and when
+    body: This line says what the app applied live, what shows after you save or reload, and when it last updated. Saved changes appear within a few seconds. The preview link renews itself every 15 minutes while this page is open; if you leave it closed longer, reload the page.
+    weight: 5
+    position: bottom
+    selector: '[data-gs-preview-status]'
+  frame:
+    id: frame
+    plugin: text
+    label: The app frame
+    body: Use the app here as you normally would. A yellow PREVIEW badge at the top of the app shows it is reading draft data. Only this CMS can show the app in a frame, and only with a preview link issued to you.
+    weight: 6
+    position: top
+    selector: '[data-gs-preview-stage]'
+  forms:
+    id: forms
+    plugin: text
+    label: Preview next to a form
+    body: On an edit form, press App preview in the action bar (or Alt+P) to open the pane beside the form. Drag its left edge to resize it. On a phone the preview fills the screen; Close returns to the form. The pane stays open on the next form until you close it.
+    weight: 7

@@ -1,0 +1,6 @@
+gs_preview.page:
+  title: 'App preview'
+  description: 'See the Global Status app with your latest edits, at desktop, tablet and phone sizes.'
+  route_name: gs_preview.page
+  parent: system.admin
+  weight: -8

@@ -537,6 +537,14 @@ final class AppExporter {
     return ['version' => $version, 'newGroups' => $new, 'layers' => $layers];
   }
 
+  /**
+   * In-memory build for the live preview (gs_preview): never written, never
+   * hashed into the public export. $drafts also reads unpublished items.
+   */
+  public function buildPreview(bool $drafts = TRUE): array {
+    return $drafts ? $this->read->withUnpublished(fn () => $this->build()) : $this->build();
+  }
+
   // ------------------------------------------------------------------ write
 
   /**
