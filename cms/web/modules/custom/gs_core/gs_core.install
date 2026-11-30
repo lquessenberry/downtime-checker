@@ -28,6 +28,7 @@ function gs_core_install(): void {
     ->set('default_disabled', TRUE)
     ->save();
   gs_core_ensure_administrator_role();
+  gs_core_apply_mail_defaults(FALSE);
   // Editor help and widgets: see gs_core_modules_installed(), which runs once
   // optional config (the account plan field) is in place.
 }
@@ -436,6 +437,45 @@ function gs_core_update_11011(): string {
  */
 function gs_core_update_11012(): string {
   return gs_core_ensure_administrator_role();
+}
+
+/**
+ * Site mail noreply@globalstatus.app, all mail through Resend, no core "activated" mail.
+ */
+function gs_core_update_11013(): string {
+  return gs_core_apply_mail_defaults(TRUE);
+}
+
+/**
+ * Routes Drupal's own mail through Resend and sets the site address.
+ *
+ * - system.site mail: noreply@globalstatus.app (was admin@example.com on staging).
+ *   On install only replaced when empty or an example.com address.
+ * - system.mail interface.default: gs_resend (local sendmail does not exist on Fly).
+ * - user.settings notify.status_activated: off; gs:welcome sends our own welcome.
+ */
+function gs_core_apply_mail_defaults(bool $force): string {
+  $cf = \Drupal::configFactory();
+  $out = [];
+  $site = $cf->getEditable('system.site');
+  $mail = (string) $site->get('mail');
+  if ($force || $mail === '' || preg_match('/@example\.(com|org|net)$/i', $mail)) {
+    if ($mail !== 'noreply@globalstatus.app') {
+      $site->set('mail', 'noreply@globalstatus.app')->save();
+      $out[] = 'site mail set to noreply@globalstatus.app';
+    }
+  }
+  $sys = $cf->getEditable('system.mail');
+  if ($sys->get('interface.default') !== 'gs_resend') {
+    $sys->set('interface.default', 'gs_resend')->save();
+    $out[] = 'all mail goes through Resend';
+  }
+  $user = $cf->getEditable('user.settings');
+  if ($user->get('notify.status_activated') !== FALSE) {
+    $user->set('notify.status_activated', FALSE)->save();
+    $out[] = 'core account-activated mail off (gs:welcome sends ours)';
+  }
+  return $out ? implode('; ', $out) . '.' : 'Mail already set.';
 }
 
 /**
