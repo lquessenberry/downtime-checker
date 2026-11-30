@@ -7,6 +7,15 @@
 #   /data/files          public files   (web/sites/default/files symlinks here)
 #   /data/private        private files
 #   /data/backups        consistent SQLite copies (gs-backup), 7 kept
+# Next.js admin panels (cms/admin-ui, WOR-34): static export only, no Node at
+# runtime. Copied into web/admin-ui/ below and served by Caddy like any file.
+FROM node:22-alpine AS adminui
+WORKDIR /src
+COPY admin-ui/package.json admin-ui/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY admin-ui/ ./
+RUN NEXT_TELEMETRY_DISABLED=1 npx vitest run && NEXT_TELEMETRY_DISABLED=1 npx next build
+
 FROM dunglas/frankenphp:1-php8.4-alpine
 
 RUN apk add --no-cache su-exec git unzip sqlite \
@@ -23,6 +32,7 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-p
  && rm -rf /root/.composer/cache
 
 COPY . .
+COPY --from=adminui /src/out web/admin-ui
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-progress \
       --prefer-dist --optimize-autoloader \
  && rm -rf /root/.composer/cache web/sites/default/files web/sites/default/settings.php \
@@ -35,7 +45,7 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-p
  && install -m 0755 docker/start.sh /usr/local/bin/gs-cms-start \
  && install -m 0755 docker/backup.sh /usr/local/bin/gs-backup \
  && install -m 0755 docker/first-install.sh /usr/local/bin/gs-cms-first-install \
- && rm -rf .ddev private docker/*.example \
+ && rm -rf .ddev private docker/*.example admin-ui \
  && adduser -D -H -u 10001 app \
  && mkdir -p /data /config/caddy \
  && chown -R app:app /data /config/caddy config \

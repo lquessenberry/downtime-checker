@@ -14,3 +14,7 @@ private
 .env
 **/.git
 tests
+admin-ui/node_modules
+admin-ui/.next
+admin-ui/out
+web/admin-ui

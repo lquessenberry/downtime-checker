@@ -171,8 +171,19 @@ const TOURS = [
     ],
   },
   {
-    name: 'Nuke Simulator settings',
+    name: 'Nuke Simulator control panel',
     path: '/admin/config/content/nuke-simulator',
+    titles: [
+      'The whole simulator on one screen',
+      'The star sets the default weapon',
+      'See it in the app',
+      'Save with a note',
+      'Plain fields are still here',
+    ],
+  },
+  {
+    name: 'Nuke Simulator settings (classic form)',
+    path: '/admin/config/content/nuke-simulator/classic',
     titles: [
       'The simulator panel, without a code change',
       'Panel labels',
