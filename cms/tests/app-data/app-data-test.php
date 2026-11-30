@@ -294,6 +294,33 @@ $r = $k->handle(Request::create('/node/' . $idea->id(), 'GET'));
 $ok('visitors cannot open an idea', in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
 $ok('ideas name public, licensed sources (no scraping wording)', !preg_match('/scrap/i', (string) $idea->get('field_idea_sources')->value));
 
+// 14. Station links (B7): amfm-links.json and /radio/amfm.m3u.
+$sl = static fn (): array => json_decode(json_encode($exporter->build()['files']['amfm-links']), TRUE);
+$mk = static fn (array $v): object => tap_save($nodes->create(['type' => 'gs_station_link', 'uid' => 1, 'status' => 1, 'field_status' => 'active'] + $v));
+function tap_save(object $n): object {
+  $n->save();
+  return $n;
+}
+$s1 = $mk(['title' => 'Club FM Shqiperi', 'field_machine_name' => 'test-club-fm', 'field_station_city' => 'Tirana', 'field_station_country' => 'Albania',
+  'field_station_band' => 'fm', 'field_station_frequency' => '100.4 FM', 'field_station_website' => ['uri' => 'https://club.example/'],
+  'field_station_stream' => ['uri' => 'https://club.example/live.mp3']]);
+$s2 = $mk(['title' => 'Bad, "Links"', 'field_machine_name' => 'test-bad-links', 'field_station_city' => 'Oslo', 'field_station_country' => 'Norway',
+  'field_station_website' => ['uri' => 'ftp://bad.example/'], 'field_station_stream' => ['uri' => 'https://ok.example/s.aac']]);
+$s3 = $mk(['title' => 'No Links', 'field_machine_name' => 'test-no-links', 'field_station_city' => 'Oslo', 'field_station_country' => 'Norway']);
+$st = array_column($sl()['stations'], NULL, 'key');
+$ok('station links are exported with band, frequency and both links', ($st['test-club-fm']['stream'] ?? '') === 'https://club.example/live.mp3' && $st['test-club-fm']['website'] === 'https://club.example/' && $st['test-club-fm']['frequency'] === '100.4 FM' && $sl()['playlist'] === '/radio/amfm.m3u', json_encode($st['test-club-fm'] ?? NULL));
+$ok('links that are not http(s) are dropped; stations with no links are left out', isset($st['test-bad-links']) && $st['test-bad-links']['website'] === NULL && !isset($st['test-no-links']));
+$m3u = \Drupal\gs_app_data\Export\AppDataExport::m3u($sl()['stations']);
+$ok('playlist lists each stream under country and city, without quotes or commas in names', str_starts_with($m3u, "#EXTM3U\n") && str_contains($m3u, "#EXTINF:-1 group-title=\"Albania - Tirana\",Club FM Shqiperi 100.4 FM\nhttps://club.example/live.mp3") && str_contains($m3u, 'group-title="Norway - Oslo",Bad Links'), $m3u);
+$ok('playlist can be limited to one country', !str_contains(\Drupal\gs_app_data\Export\AppDataExport::m3u($sl()['stations'], 'albania'), 'ok.example'));
+$r = $k->handle(Request::create('/radio/amfm.m3u', 'GET'));
+$ok('/radio/amfm.m3u is public and served as a playlist', $r->getStatusCode() === 200 && str_starts_with((string) $r->headers->get('Content-Type'), 'audio/x-mpegurl') && str_contains((string) $r->getContent(), 'club.example/live.mp3'), $r->getStatusCode() . ' ' . $r->headers->get('Content-Type'));
+$s1->set('field_status', 'paused')->save();
+$ok('a paused station leaves the export', !in_array('test-club-fm', array_column($sl()['stations'], 'key'), TRUE));
+foreach ([$s1, $s2, $s3] as $n) {
+  $n->delete();
+}
+
 echo "1..$count\n";
 echo "$count tests, $fails failed\n";
 // exit() inside drush php:script always reports "terminated abnormally"

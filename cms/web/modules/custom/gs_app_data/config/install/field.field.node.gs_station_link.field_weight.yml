@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_weight
+  - node.type.gs_station_link
+id: node.gs_station_link.field_weight
+field_name: field_weight
+entity_type: node
+bundle: gs_station_link
+label: Order
+description: 'Lower numbers list first. Leave empty for alphabetical. <span class="gs-more">Example: <code>10</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

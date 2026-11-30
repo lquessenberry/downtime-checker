@@ -36,7 +36,7 @@ Looped through the CMS admin on staging (v17 → v20) and a local copy, cross-ch
 - Ticker messages and settings (bottom ticker), in `layer-status.json` or `status.json`.
 - Pin-radius panel settings (radii 10/25/50/100/250 mi, default 50).
 - CMS content types + CSV import for militia, firearms and disease lists; SPLC as manual-export import only, county level, opt-in, with caveat.
-- AM/FM station website/stream overrides and `/radio/amfm.m3u`.
+- ~~AM/FM station website/stream overrides and `/radio/amfm.m3u`.~~ Done (B7): Station link type, amfm-links.json, /radio/amfm.m3u.
 - Issue #83 live-feed audit (25 live + ~11 not live) against layer entities.
 - Location alert categories and defaults.
 - Historical borders year-slider dataset metadata (licences: aourednik historical-basemaps GPL-3; CShapes non-commercial, so not usable as-is).

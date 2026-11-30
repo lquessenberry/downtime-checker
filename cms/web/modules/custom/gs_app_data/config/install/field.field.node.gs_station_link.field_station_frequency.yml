@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_station_frequency
+  - node.type.gs_station_link
+id: node.gs_station_link.field_station_frequency
+field_name: field_station_frequency
+entity_type: node
+bundle: gs_station_link
+label: Frequency
+description: 'Dial position with its unit. Leave empty for online-only stations. <span class="gs-more">Example: <code>100.4 FM</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -643,3 +643,12 @@ function gs_app_data_update_11008(): string {
   $out[] = gs_app_data_refresh_optional('views.view.gs_admin_app_data');
   return implode('; ', array_filter($out)) ?: 'Nothing to do.';
 }
+
+/**
+ * Station links: website and stream links for AM FM stations, amfm-links.json, /radio/amfm.m3u.
+ */
+function gs_app_data_update_11009(): string {
+  $out = gs_app_data_sync();
+  $out[] = gs_app_data_refresh_optional('views.view.gs_admin_app_data');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
+}
