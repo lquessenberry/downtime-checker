@@ -666,8 +666,11 @@ async function startGlobe() {
       if (info) setVisitorOrigin(info);
     });
   }
-  // A second handler, so Cesium can still select a pin. Empty ground is not a pin.
-  // Cesium then inserts a temporary imagery entity; that is not a layer pin either.
+  // Take over LEFT_CLICK. Cesium's default picker uses scene.pick (first hit only),
+  // and pins are drawn with disableDepthTestDistance so they stay visible while the
+  // globe is still the first pick. This handler drill-picks and prefers layer pins.
+  // Empty ground is not a pin; a temporary imagery entity is not a layer pin either.
+  viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_CLICK);
   const popupClicks = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
   popupClicks.setInputAction((click) => {
     const sdrHit = window.GsaSdr && window.GsaSdr.pick(click.position);
@@ -726,46 +729,33 @@ async function startGlobe() {
       window.GsaHazardSim.handleNukeClick(click.position);
       return;
     }
-    if (pickedMapPin(click.position)) return;
+    const pinEntity = pickedMapPin(click.position);
+    if (pinEntity) {
+      if (viewer.selectedEntity === pinEntity) openPickedEntity(pinEntity);
+      else viewer.selectedEntity = pinEntity;
+      return;
+    }
     if (window.GsaHazardSim && window.GsaHazardSim.isOn() && window.GsaHazardSim.handleClick(click.position)) return;
     if (state.layers.effects && window.GsaEffectsRadius && window.GsaEffectsRadius.handleClick(click.position)) return;
+    // No layer pin in the drill-pick list: this is empty ground.
     closeMapPopups();
     if (viewer.selectedEntity) viewer.selectedEntity = undefined;
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   bindEffectsHud();
+  viewer.scene.preRender.addEventListener(cullHorizonPins);
   viewer.selectedEntityChanged.addEventListener((entity) => {
     if (entity && (entity._hz || entity._nk)) {
       if (viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
       return;
     }
     if (!entity || !isMapPin(entity)) {
+      // placeConflictMarkers() rebuilds entities and clears the selection; ignore that.
+      if (pinOpenLock) return;
       closeMapPopups();
       if (entity && viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
       return;
     }
-    if (entity._outage) {
-      openOutage(entity._outage, { fly: false });
-      return;
-    }
-    if (entity._hunger) {
-      openHunger(entity._hunger, { fly: false });
-      return;
-    }
-    if (entity._pin) {
-      openPin(entity._pin);
-      return;
-    }
-    if (entity._stream) {
-      openStream(entity._stream, { fly: false });
-      return;
-    }
-    if (entity._live) {
-      showLive(entity._live);
-      return;
-    }
-    if (entity._resultIndex == null) return;
-    const result = state.results[entity._resultIndex];
-    if (result) showSelected(result);
+    openPickedEntity(entity);
   });
 }
 
@@ -2960,6 +2950,8 @@ function placeConflictMarkers() {
     });
     entity._pin = item;
   }
+  horizonCull.dirty = true;
+  cullConflictMarkers();
   const host = document.getElementById("cesium");
   if (host) {
     host.dataset.marker = selected ? CONFLICT_SELECTED : "";
@@ -4296,13 +4288,66 @@ function closeAircraft() {
   if (card) card.hidden = true;
 }
 
+function drillHits(position, limit = 8, width = 11, height = 11) {
+  const viewer = state.viewer;
+  if (!viewer || !position) return [];
+  try {
+    return viewer.scene.drillPick(position, limit, width, height) || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function pickHitId(hit) {
+  return hit && (hit.id ?? (hit.primitive && hit.primitive.id));
+}
+
+// Prefer a layer pin over the globe when several objects sit under the tap.
 function pickedMapPin(position) {
   const viewer = state.viewer;
-  if (!viewer) return false;
-  const picked = viewer.scene.pick(position);
-  if (!Cesium.defined(picked)) return false;
-  const id = picked.id ?? (picked.primitive && picked.primitive.id);
-  return id instanceof Cesium.Entity;
+  if (!viewer) return null;
+  for (const hit of drillHits(position)) {
+    const id = pickHitId(hit);
+    if (id instanceof Cesium.Entity && isMapPin(id)) return id;
+  }
+  return null;
+}
+
+let pinOpenLock = 0;
+
+function openPickedEntity(entity) {
+  pinOpenLock += 1;
+  try {
+    openPickedEntityBody(entity);
+  } finally {
+    pinOpenLock -= 1;
+  }
+}
+
+function openPickedEntityBody(entity) {
+  if (entity._outage) {
+    openOutage(entity._outage, { fly: false });
+    return;
+  }
+  if (entity._hunger) {
+    openHunger(entity._hunger, { fly: false });
+    return;
+  }
+  if (entity._pin) {
+    openPin(entity._pin);
+    return;
+  }
+  if (entity._stream) {
+    openStream(entity._stream, { fly: false });
+    return;
+  }
+  if (entity._live) {
+    showLive(entity._live);
+    return;
+  }
+  if (entity._resultIndex == null) return;
+  const result = state.results[entity._resultIndex];
+  if (result) showSelected(result);
 }
 
 function isMapPin(entity) {
@@ -4779,6 +4824,63 @@ function applyDayNight(on) {
   if (scene.requestRender) scene.requestRender();
 }
 
+// Hide far-side satellite and conflict pins. They are drawn with
+// disableDepthTestDistance so they stay visible through the Earth, but a click
+// still hits the globe. Live Cams / infra already do this per-frame.
+const horizonCull = { occ: null, x: NaN, y: NaN, z: NaN, dirty: true };
+
+function horizonOccluder() {
+  const viewer = state.viewer;
+  if (!viewer) return null;
+  const Cesium = window.Cesium;
+  const occ = horizonCull.occ || (horizonCull.occ = new Cesium.EllipsoidalOccluder(Cesium.Ellipsoid.WGS84));
+  occ.cameraPosition = viewer.camera.positionWC;
+  return occ;
+}
+
+function pointOnFront(position) {
+  const viewer = state.viewer;
+  if (!viewer || !position) return false;
+  if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return true;
+  const occ = horizonOccluder();
+  return Boolean(occ && occ.isPointVisible(position));
+}
+
+function cullSatEntities() {
+  const layer = state.live.sats;
+  if (!layer || !layer.records) return;
+  const now = Cesium.JulianDate.now();
+  for (const rec of layer.records) {
+    if (!rec.entity) continue;
+    if (!Number.isFinite(rec.lat)) { rec.entity.show = false; continue; }
+    const pos = rec.entity.position && rec.entity.position.getValue(now);
+    rec.entity.show = pointOnFront(pos);
+  }
+}
+
+function cullConflictMarkers() {
+  const source = state.conflictSource;
+  if (!source || !source.show) return;
+  const now = Cesium.JulianDate.now();
+  for (const entity of source.entities.values) {
+    const pos = entity.position && entity.position.getValue(now);
+    entity.show = pointOnFront(pos);
+  }
+}
+
+function cullHorizonPins() {
+  const viewer = state.viewer;
+  if (!viewer) return;
+  const satsOn = Boolean(state.layers.sats && state.live.sats && state.live.sats.records);
+  const conflictsOn = Boolean(state.layers.conflicts && state.conflictSource && state.conflictSource.show);
+  if (!satsOn && !conflictsOn) return;
+  const c = viewer.camera.positionWC;
+  if (!horizonCull.dirty && c.x === horizonCull.x && c.y === horizonCull.y && c.z === horizonCull.z) return;
+  horizonCull.x = c.x; horizonCull.y = c.y; horizonCull.z = c.z; horizonCull.dirty = false;
+  if (satsOn) cullSatEntities();
+  if (conflictsOn) cullConflictMarkers();
+}
+
 // SATELLITES · CelesTrak orbits, positions worked out in the browser with satellite.js (sats.js).
 const SAT_TICK_MS = 1500;
 let satTimer = 0;
@@ -4880,6 +4982,8 @@ function tickSats() {
     rec.entity.position.setValue(Cesium.Cartesian3.fromDegrees(rec.lon, rec.lat, rec.altKm * 1000));
     shown.push(rec);
   }
+  horizonCull.dirty = true;
+  cullSatEntities();
   const countChanged = layer.points.length !== shown.length;
   layer.points = shown;
   setCount("sats", shown.length);

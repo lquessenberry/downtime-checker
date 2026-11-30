@@ -1100,13 +1100,23 @@
       }).join("") +
       '<p class="hz-legend-note">Hollow square: undeclared. Country pins sit at the country\'s center; no weapon locations. Sources: Arms Control Association, FAS, US DOE, RERF.</p>';
   }
+  function drillHits(position) {
+    var v = viewer();
+    if (!v || !position) return [];
+    try { return v.scene.drillPick(position, 8, 11, 11) || []; } catch (e) { return []; }
+  }
+  function hitEntity(hit) {
+    return hit && (hit.id || (hit.primitive && hit.primitive.id));
+  }
   function nukePicked(position) {
     var v = viewer();
     if (!st.nuke.on || !v || !position || !st.nuke.source) return null;
-    var picked = null;
-    try { picked = v.scene.pick(position); } catch (e) { return null; }
-    var ent = picked && (picked.id || (picked.primitive && picked.primitive.id));
-    return ent && ent._nk && st.nuke.source.entities.contains(ent) ? ent._nk : null;
+    var hits = drillHits(position);
+    for (var i = 0; i < hits.length; i += 1) {
+      var ent = hitEntity(hits[i]);
+      if (ent && ent._nk && st.nuke.source.entities.contains(ent)) return ent._nk;
+    }
+    return null;
   }
   function ownsNukePick(position) { return Boolean(nukePicked(position)); }
   function handleNukeClick(position) {
@@ -1334,10 +1344,12 @@
   function ownsPick(position) {
     var v = viewer();
     if (!st.mode || !v || !position) return false;
-    var picked = null;
-    try { picked = v.scene.pick(position); } catch (e) { return false; }
-    var ent = picked && (picked.id || (picked.primitive && picked.primitive.id));
-    return Boolean(ent && ent._hz && st.source && st.source.entities.contains(ent));
+    var hits = drillHits(position);
+    for (var i = 0; i < hits.length; i += 1) {
+      var ent = hitEntity(hits[i]);
+      if (ent && ent._hz && st.source && st.source.entities.contains(ent)) return true;
+    }
+    return false;
   }
 
   // Called by cesium.js on a globe tap after other pins had their chance.
@@ -1346,9 +1358,12 @@
     if (!st.mode || !v || !position) return false;
     var it = current();
     if (!it) return false;
-    var picked = null;
-    try { picked = v.scene.pick(position); } catch (e) { picked = null; }
-    var ent = picked && (picked.id || (picked.primitive && picked.primitive.id));
+    var hits = drillHits(position);
+    var ent = null;
+    for (var hi = 0; hi < hits.length; hi += 1) {
+      var cand = hitEntity(hits[hi]);
+      if (cand && cand._hz) { ent = cand; break; }
+    }
     if (ent && ent._hz) {
       if (ent._hz.type === "history") { openHistory(it, ent._hz.history); return true; }
       if (ent._hz.type === "pin") { openPin(it, ent._hz.cat, ent._hz.pin); return true; }

@@ -1,3 +1,4 @@
+.hz-hud[hidden] { display: none; }
 /* Global Status · Disease and Chemical & Biological Weapons simulators (hazard-sim.js).
    Dark slate HUD like the Nuke Simulator; selected rows and ON states use #12b76a. */
 .hz-hud { z-index: 9; }
