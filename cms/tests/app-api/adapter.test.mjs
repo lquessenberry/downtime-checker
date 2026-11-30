@@ -89,7 +89,8 @@ await t("next visit: UI text, app flags and basemaps from the export", async () 
 await t("runtime.hidden from the export: nothing hidden in a fresh seed", async () => {
   const rt = JSON.parse(readFileSync(path.join(dir, cfg.files.runtime.path), "utf8"));
   assert.deepEqual(rt.hidden, { streams: [], amfm: [], grid: [], layers: [] });
-  assert.deepEqual(rt.labels, { streams: {}, grid: {} });
+  assert.deepEqual(rt.labels, { streams: {}, grid: {}, amfm: {} });
+  assert.deepEqual(rt.stations, { amfm: {} });
   const { win } = makeWindow({ store });
   assert.equal(win.GsCms.hidden("streams", "tippco"), false);
   assert.equal(win.GsCms.label("streams", "tippco", "Live name"), "Live name");

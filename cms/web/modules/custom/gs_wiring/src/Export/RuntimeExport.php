@@ -224,6 +224,40 @@ final class RuntimeExport {
     ksort($labels['streams']);
     ksort($labels['grid']);
 
+    // AM/FM places: a changed title becomes the place name (the trailing
+    // ", <country>" of the seeded "City, Country" title is dropped), and a
+    // changed station list replaces the live one. Seed-diff only, so the
+    // bundled list keeps everything an editor didn't touch.
+    $labels['amfm'] = [];
+    $stations = ['amfm' => []];
+    $seedP = self::seedPlaylists();
+    $pStations = $this->read->values('node', 'field_stations');
+    $pCountry = $this->read->single('node', 'field_country');
+    foreach ($this->read->base('node', 'gs_playlist') as $nid => $n) {
+      $key = $str($mn, $nid);
+      if (!str_starts_with($key, 'amfm-') || !isset($seedP[$key])) {
+        continue;
+      }
+      $id = substr($key, 5);
+      if (!preg_match('/^[a-z0-9-]{1,120}$/', $id)) {
+        continue;
+      }
+      $label = self::cleanLabel($n['label']);
+      if ($label !== '' && $label !== $seedP[$key]['label']) {
+        $country = trim($str($pCountry, $nid)) ?: $seedP[$key]['country'];
+        $name = $country !== '' && str_ends_with($label, ', ' . $country) ? substr($label, 0, -strlen(', ' . $country)) : $label;
+        if ($name !== '') {
+          $labels['amfm'][$id] = $name;
+        }
+      }
+      $lines = array_values(array_filter(array_map(static fn ($v) => trim((string) $v), $pStations[$nid] ?? []), static fn ($v) => $v !== ''));
+      if ($lines !== $seedP[$key]['stations']) {
+        $stations['amfm'][$id] = array_slice(array_values(array_filter(array_map([self::class, 'stationRow'], $lines))), 0, 300);
+      }
+    }
+    ksort($labels['amfm']);
+    ksort($stations['amfm']);
+
     return [
       '$schema' => 'schema/runtime.schema.json',
       'schema_version' => 1,
@@ -232,7 +266,8 @@ final class RuntimeExport {
       'basemaps' => $basemaps,
       'flags' => (object) $flags,
       'hidden' => $hidden,
-      'labels' => ['streams' => (object) $labels['streams'], 'grid' => (object) $labels['grid']],
+      'labels' => ['streams' => (object) $labels['streams'], 'grid' => (object) $labels['grid'], 'amfm' => (object) $labels['amfm']],
+      'stations' => ['amfm' => (object) $stations['amfm']],
     ];
   }
 
@@ -241,6 +276,34 @@ final class RuntimeExport {
   }
 
   /** Plain, single-line, at most 120 characters. */
+  /** "Name | band" (band fm, am or ?) -> {name, band}; NULL for an empty name. */
+  public static function stationRow(string $line): ?array {
+    $parts = array_map('trim', explode('|', $line));
+    $band = strtolower(count($parts) > 1 ? (string) array_pop($parts) : '');
+    $name = self::cleanLabel(implode(' | ', $parts));
+    return $name === '' ? NULL : ['name' => $name, 'band' => in_array($band, ['am', 'fm'], TRUE) ? $band : ''];
+  }
+
+  /** Seeded AM/FM places: machine name -> {label, country, stations[]}. */
+  public static function seedPlaylists(): array {
+    static $map = NULL;
+    if ($map !== NULL) {
+      return $map;
+    }
+    $map = [];
+    $raw = @file_get_contents(dirname(__DIR__, 2) . '/seed/playlists.json');
+    foreach ((is_string($raw) ? (json_decode($raw, TRUE)['items'] ?? []) : []) as $r) {
+      if (isset($r['id'], $r['label'])) {
+        $map[(string) $r['id']] = [
+          'label' => self::cleanLabel((string) $r['label']),
+          'country' => trim((string) ($r['country'] ?? '')),
+          'stations' => array_values(array_filter(array_map(static fn ($v) => trim((string) $v), $r['stations'] ?? []), static fn ($v) => $v !== '')),
+        ];
+      }
+    }
+    return $map;
+  }
+
   private static function cleanLabel(string $v): string {
     $v = trim(preg_replace('/\s+/u', ' ', strip_tags($v)) ?? '');
     return mb_substr($v, 0, 120);

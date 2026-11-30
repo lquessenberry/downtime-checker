@@ -269,6 +269,57 @@
             "maxLength": 120
           },
           "description": "Grid target domain -> display name."
+        },
+        "amfm": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]{1,120}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": "AM/FM place slug('<city>-<country>') -> place name an editor changed."
+        }
+      }
+    },
+    "stations": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Station lists an editor changed (seed-diff). Readers keep the live list for anything not listed.",
+      "properties": {
+        "amfm": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]{1,120}$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "maxItems": 300,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "band"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "band": {
+                  "enum": [
+                    "am",
+                    "fm",
+                    ""
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }
