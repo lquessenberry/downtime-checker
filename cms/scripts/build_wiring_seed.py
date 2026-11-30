@@ -62,15 +62,18 @@ cache_php = read("globalstatus/poll-cache.php")
 ttl_block = re.search(r"function gsa_source_base_ttl.*?array\((.*?)\);", cache_php, re.S)
 ttls = re.findall(r"'([a-z0-9-]+)'\s*=>\s*(\d+)", ttl_block.group(1)) if ttl_block else []
 MIN_15 = {"mil", "jamming"}
-BUDGET = {"aircraft": 500, "mil": 500}
+# Lee, 30 Nov 2026: aircraft every 3 min, adsb.lol at most 480 requests a UTC day.
+MIN_3 = {"aircraft"}
+CADENCE = {"aircraft": 180}
+BUDGET = {"aircraft": 480, "mil": 500}
 jobs = []
 for name, ttl in ttls:
     src = "poll-" + name if "poll-" + name in core_sources else ""
     jobs.append({"id": "poll-" + name, "label": "Poller: " + name, "kind": "poller", "runs_on": "stage_poller",
-                 "cadence": int(ttl), "min_cadence": 900 if name in MIN_15 else 300,
+                 "cadence": CADENCE.get(name, int(ttl)), "min_cadence": 900 if name in MIN_15 else (180 if name in MIN_3 else 300),
                  "budget": BUDGET.get(name), "schedule": "", "snapshot": "data/%s.json" % name,
                  "source": src, "enabled": True,
-                 "notes": "Base TTL from gsa_source_base_ttl() in globalstatus/poll-cache.php (poller branch)."})
+                 "notes": ("Every 3 min (Lee, 30 Nov 2026); the poller caps adsb.lol at 480 requests per UTC day (GSA_ADSB_DAILY_BUDGET). " if name in MIN_3 else "") + "Base TTL from gsa_source_base_ttl() in globalstatus/poll-cache.php" + ("." if name in MIN_3 else " (poller branch).")})
 jobs.append({"id": "poll-runner", "label": "Poll runner (cron tick)", "kind": "runner", "runs_on": "prod_cron",
              "cadence": 300, "min_cadence": 300, "budget": None, "schedule": "*/5 * * * *", "snapshot": "",
              "source": "", "enabled": True,

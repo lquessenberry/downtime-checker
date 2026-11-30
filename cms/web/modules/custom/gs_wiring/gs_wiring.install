@@ -27,3 +27,52 @@ function gs_wiring_update_11001(): string {
   $n->save();
   return (string) t('EOX Sentinel-2 basemap set to retired (no longer exported).');
 }
+
+/**
+ * Aircraft may poll every 3 minutes (Lee, 30 Nov 2026), within 480/day.
+ *
+ * Only moves values still at the old defaults (300 s, 500/day), so a slower
+ * cadence an editor chose is kept.
+ */
+function gs_wiring_update_11002(): string {
+  // Field settings first: the minimum-cadence field allowed 300 s at least.
+  $dir = \Drupal::service('extension.list.module')->getPath('gs_wiring') . '/config/install';
+  $source = new \Drupal\Core\Config\FileStorage($dir);
+  $done = [];
+  foreach (['field_cadence_seconds', 'field_min_cadence_seconds', 'field_request_budget'] as $f) {
+    $name = "field.field.node.gs_job.$f";
+    $data = $source->read($name);
+    $config = \Drupal::configFactory()->getEditable($name);
+    if ($data && !$config->isNew()) {
+      $config->set('settings', $data['settings'])->set('description', $data['description'])->save();
+      $done[] = $f;
+    }
+  }
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  foreach ($storage->loadByProperties(['type' => 'gs_job', 'field_machine_name' => 'poll-aircraft']) as $job) {
+    $changed = FALSE;
+    foreach (['field_cadence_seconds' => [300, 180], 'field_min_cadence_seconds' => [300, 180], 'field_request_budget' => [500, 480]] as $field => [$old, $new]) {
+      if ($job->hasField($field) && (int) $job->get($field)->value === $old) {
+        $job->set($field, $new);
+        $changed = TRUE;
+      }
+    }
+    if ($changed) {
+      $job->setNewRevision(TRUE);
+      $job->setRevisionLogMessage('gs_wiring 11002: aircraft every 3 min, adsb.lol budget 480/day.');
+      $job->save();
+      $done[] = 'job';
+    }
+  }
+  foreach ($storage->loadByProperties(['type' => 'gs_data_source', 'field_machine_name' => 'poll-aircraft']) as $src) {
+    if ($src->hasField('field_cadence_seconds') && (int) $src->get('field_cadence_seconds')->value === 300) {
+      $src->set('field_cadence_seconds', 180);
+      $src->setNewRevision(TRUE);
+      $src->setRevisionLogMessage('gs_wiring 11002: aircraft every 3 min.');
+      $src->save();
+      $done[] = 'source';
+    }
+  }
+  return (string) t('Aircraft cadence 180 s / budget 480 applied to: @d.', ['@d' => $done ? implode(', ', $done) : 'nothing (already changed)']);
+}

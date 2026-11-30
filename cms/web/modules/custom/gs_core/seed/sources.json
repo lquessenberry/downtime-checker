@@ -6,7 +6,7 @@
    "provider": "adsb.lol",
    "endpoint": "https://api.adsb.lol/v2",
    "access_mode": "server_poll",
-   "cadence_seconds": 300,
+   "cadence_seconds": 180,
    "license": "ODbL 1.0",
    "storage": "data/aircraft-cache.json",
    "auth": "none",

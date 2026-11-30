@@ -5,14 +5,14 @@
    "label": "Poller: aircraft",
    "kind": "poller",
    "runs_on": "stage_poller",
-   "cadence": 300,
-   "min_cadence": 300,
-   "budget": 500,
+   "cadence": 180,
+   "min_cadence": 180,
+   "budget": 480,
    "schedule": "",
    "snapshot": "data/aircraft.json",
    "source": "poll-aircraft",
    "enabled": true,
-   "notes": "Base TTL from gsa_source_base_ttl() in globalstatus/poll-cache.php (poller branch)."
+   "notes": "Every 3 min (Lee, 30 Nov 2026); the poller caps adsb.lol at 480 requests per UTC day (GSA_ADSB_DAILY_BUDGET). Base TTL from gsa_source_base_ttl() in globalstatus/poll-cache.php."
   },
   {
    "id": "poll-jamming",

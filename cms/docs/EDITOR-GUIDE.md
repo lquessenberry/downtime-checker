@@ -1092,13 +1092,13 @@ One scheduled task: a poller job, the cron tick, a GitHub Actions schedule or a 
 | Field | What it is and how to fill it in | Example |
 |---|---|---|
 | **Title** `title` | The name editors and visitors see. |  |
-| **Cadence (seconds)** `field_cadence_seconds` | How often the job runs, in seconds. Leave empty for cron-expression schedules. The CMS refuses anything below the job's minimum: 300 s for every poller, 900 s for military aircraft and GPS jamming. | `300` |
+| **Cadence (seconds)** `field_cadence_seconds` | How often the job runs, in seconds. Leave empty for cron-expression schedules. The CMS refuses anything below the job's minimum: 300 s for every poller, 180 s for civilian aircraft, 900 s for military aircraft and GPS jamming. | `300` |
 | **Enabled** `field_enabled` | Untick to pause the job without deleting it. The poller skips disabled jobs. |  |
 | **Kind** `field_job_kind` | What sort of task this is. Poller jobs write a snapshot file the app serves. | `poller` |
 | **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
 | **Minimum cadence (seconds)** `field_min_cadence_seconds` | The fastest this job may ever run. Set by policy; only raise it. | `900` |
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
-| **Request budget per day** `field_request_budget` | The most upstream requests a day this job may make. adsb.lol allows about 500. | `500` |
+| **Request budget per day** `field_request_budget` | The most upstream requests a day this job may make. adsb.lol allows about 500; the aircraft job keeps to 480. | `480` |
 | **Runs on** `field_runs_on` | Where the task runs, so you know which deploy picks up a change. | `stage_poller` |
 | **Schedule (cron or note)** `field_schedule` | A cron expression or a plain note for tasks that are not interval-based. | `*/5 * * * *` |
 | **Sources it polls** `field_sources` | The upstream data sources this job requests. |  |

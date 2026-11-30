@@ -10,8 +10,9 @@ use Symfony\Component\Validator\ConstraintValidator;
 /**
  * Validates GsCadenceLimit.
  *
- * Minimums: 300 s for every job, 900 s for military aircraft and GPS jamming
- * (by machine name) and for news feeds, or the job's own higher minimum.
+ * Minimums: 300 s for every job, 180 s for civilian aircraft (adsb.lol, kept
+ * within its daily budget), 900 s for military aircraft and GPS jamming (by
+ * machine name) and for news feeds, or the job's own higher minimum.
  * Budget: cadence must keep requests/day within field_request_budget.
  */
 final class GsCadenceLimitValidator extends ConstraintValidator {
@@ -19,6 +20,8 @@ final class GsCadenceLimitValidator extends ConstraintValidator {
   public const MIN = 300;
   public const MIN_SLOW = 900;
   public const SLOW_KEYS = ['poll-mil', 'poll-jamming', 'mil', 'jamming'];
+  public const MIN_AIRCRAFT = 180;
+  public const AIRCRAFT_KEYS = ['poll-aircraft', 'aircraft'];
 
   /**
    * Smallest allowed cadence for a job or feed entity.
@@ -28,6 +31,9 @@ final class GsCadenceLimitValidator extends ConstraintValidator {
     $key = (string) ($entity->hasField('field_machine_name') ? $entity->get('field_machine_name')->value : '');
     if (in_array($key, self::SLOW_KEYS, TRUE) || $entity->bundle() === 'gs_feed') {
       $min = self::MIN_SLOW;
+    }
+    elseif (in_array($key, self::AIRCRAFT_KEYS, TRUE) && $entity->bundle() === 'gs_job') {
+      $min = self::MIN_AIRCRAFT;
     }
     if ($entity->hasField('field_min_cadence_seconds') && (int) $entity->get('field_min_cadence_seconds')->value > $min) {
       $min = (int) $entity->get('field_min_cadence_seconds')->value;
