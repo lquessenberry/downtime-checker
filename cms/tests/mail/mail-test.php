@@ -66,6 +66,33 @@ else {
   $ok('Site admins open Mail (Resend) settings (no uid 1)', FALSE);
 }
 
+// Core and module mail go through Resend (system.mail), site mail, no core "activated" mail.
+\Drupal::moduleHandler()->loadInclude('gs_core', 'install');
+$ok('site mail is noreply@globalstatus.app', \Drupal::config('system.site')->get('mail') === 'noreply@globalstatus.app', (string) \Drupal::config('system.site')->get('mail'));
+$ok('system.mail default is gs_resend', \Drupal::config('system.mail')->get('interface.default') === 'gs_resend');
+$ok('core account-activated mail is off', \Drupal::config('user.settings')->get('notify.status_activated') === FALSE);
+$ok('mail defaults are idempotent', gs_core_apply_mail_defaults(TRUE) === 'Mail already set.');
+$pm = \Drupal::service('plugin.manager.mail');
+$ok('user password reset mail uses the Resend plugin', $pm->getInstance(['module' => 'user', 'key' => 'password_reset']) instanceof \Drupal\gs_core\Plugin\Mail\ResendMail);
+$sent = [];
+$stubMailer = new ResendMailer($config, $logger, NULL, 're_test_key_1234567890', static function (array $p) use (&$sent): array {
+  $sent[] = $p;
+  return ['id' => 're_core_1'];
+});
+$plugin = new \Drupal\gs_core\Plugin\Mail\ResendMail($stubMailer);
+$msg = $plugin->format(['to' => 'Lee <lquessenberry@gmail.com>', 'subject' => 'Reset', 'body' => ['<p>Hello <b>there</b></p>', 'Line two'], 'headers' => ['Reply-to' => 'help@globalstatus.app'], 'reply-to' => 'help@globalstatus.app']);
+$ok('format turns HTML body parts into plain text', !str_contains($msg['body'], '<p>') && str_contains($msg['body'], 'Line two'));
+$ok('plugin sends through Resend and reports success', $plugin->mail($msg) === TRUE && count($sent) === 1);
+$ok('recipient is unwrapped from "Name <addr>"', ($sent[0]['to'] ?? []) === ['lquessenberry@gmail.com'], json_encode($sent[0]['to'] ?? NULL));
+$ok('reply-to is passed on', ($sent[0]['reply_to'] ?? '') === 'help@globalstatus.app');
+$ok('from line is the Global Status sender', str_contains((string) ($sent[0]['from'] ?? ''), 'noreply@globalstatus.app'));
+$off = new \Drupal\gs_core\Plugin\Mail\ResendMail(new ResendMailer($config, $logger, NULL, ''));
+$ok('without a key the plugin reports failure instead of using sendmail', $off->mail(['to' => 'x@example-x.org', 'subject' => 'S', 'body' => 'B']) === FALSE);
+$acct = User::create(['name' => 'mailtest-' . bin2hex(random_bytes(3)), 'mail' => 'mailtest@example-x.org', 'status' => 0]);
+$acct->save();
+$ok('activating an account sends no core mail', _user_mail_notify('status_activated', $acct) === NULL);
+$acct->delete();
+
 echo "$count tests, $fails failed\n";
 if ($fails) {
   throw new \RuntimeException("$fails mail test(s) failed");
