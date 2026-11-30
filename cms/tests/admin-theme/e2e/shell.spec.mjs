@@ -63,6 +63,17 @@ test.describe('shell', () => {
     });
   }
 
+  test('no empty help bar above the content', async ({ page }) => {
+    for (const url of ['/admin/content', '/admin/content/layers', '/admin/content/app-data', '/admin/config/content/layer-panel', '/admin/structure/taxonomy']) {
+      await page.goto(url);
+      const bars = page.locator('.gs-help');
+      const n = await bars.count();
+      for (let i = 0; i < n; i++) {
+        expect((await bars.nth(i).innerText()).trim(), `${url}: .gs-help is empty`).not.toBe('');
+      }
+    }
+  });
+
   test('skip link moves focus to main content', async ({ page, isMobile }) => {
     test.skip(isMobile, 'keyboard-only check runs on desktop');
     await page.goto('/admin/content');
