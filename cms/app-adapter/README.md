@@ -15,7 +15,7 @@ Behaviour:
 - `GsCms.layer(key)` and `GsCms.legacy(group, moduleKey)` give the CMS row (refresh, credit,
   swatch, lock flags) for later steps; `legacy` needs the group because `adsb`, `ais`, `mesh`… exist
   in several modules.
-- It also caches `runtime.json` (feature flags with app/stage_only scope, basemap rows with https
+- It also caches `runtime.json` (feature flags with app/stage_only scope, `hidden` scanner and AM/FM ids, basemap rows with https
   tile templates only) and `i18n.en` `strings.ui`. `GsCms.str(key, fallback)`, `GsCms.flag(key,
   fallback)` and `GsCms.basemap(key)` return the Drupal value or the bundled fallback; the welcome
   picker, page title and basemap credits/URLs use them on stage (PR into stage/globalstatus).

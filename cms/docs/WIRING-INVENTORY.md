@@ -41,9 +41,9 @@ Both read the app without writing to it.
 | Cron tick / runner | `poll-runner.php` (*/5) | node `gs_job` | 1 | EDIT | |
 | GitHub Actions schedules | `.github/workflows/*.yml` (4 crons) | node `gs_job` (read-only record) | 4 | EDIT (record only) | POLICY: schedules change in the workflow file. The bot token has no workflow scope |
 | CMS tasks | cron purge, gs:export, gs-backup | node `gs_job` | 3 | EDIT | |
-| Scanner systems (OpenMHz) | `api/streams.json` | node `gs_stream` | 491 | EDIT | |
+| Scanner systems (OpenMHz) | `api/streams.json` | node `gs_stream` | 491 | LIVE for on/off on stage (#270): status Paused, Broken or Retired drops the system from the globe's list (`runtime.json` `hidden.streams`). Other fields are EDIT; the live OpenMHz list stays the source | |
 | WebSDR receivers | `api/websdr.json` | node `gs_stream` | 120 | EDIT | |
-| AM/FM station playlists | `api/amfm.json` (2,586 places, 24,840 stations) | node `gs_playlist` | 2,586 | EDIT | One node per place; stations as "Name \| band" lines |
+| AM/FM station playlists | `api/amfm.json` (2,586 places, 24,840 stations) | node `gs_playlist` | 2,586 | LIVE for on/off on stage (#270): a non-active status drops the place (`hidden.amfm`). Station edits are EDIT | One node per place; stations as "Name \| band" lines |
 | Uniden HPDB radio | `api/radio.json` (empty: HPDB not found) | none | 0 | TODO | Needs the HPDB file. RadioReference stays link-only (POLICY) |
 | Live-cam networks | `live-cams.php` (21 networks) | node `gs_data_source` | 21 | EDIT | Per-camera rows are fetched live (not stored, by design) |
 | Basemaps and imagery | `cesium.js` `BASEMAPS` (8) + terrain | node `gs_basemap` | 9 | LIVE on stage (#265): credit, https tile URL and zoom cap per existing key, next visit | License-linked. Sentinel-2/EOX is flagged non-commercial |
@@ -81,15 +81,15 @@ Both read the app without writing to it.
 
 | Status | Items |
 |---|---|
-| **LIVE** (edit in Drupal → app on stage) | Layer registry and groups; pins (9 packs + nuclear history); simulators catalog; credits; plan tiers (gating off); poller job cadences; welcome picker text (21 tiles, 3 simulator rows, grid row); page title; basemap credit, tile URL and zoom cap |
+| **LIVE** (edit in Drupal → app on stage) | Scanner systems and AM/FM places on/off (#269/#270); layer registry and groups; pins (9 packs + nuclear history); simulators catalog; credits; plan tiers (gating off); poller job cadences; welcome picker text (21 tiles, 3 simulator rows, grid row); page title; basemap credit, tile URL and zoom cap |
 | **EXPORT + app API, no consumer yet** | Feature flags (`GsCms.flag()`): the features they gate (ads, trial, news, top-10, analytics) are not built |
-| **EDIT** (managed in Drupal, app still reads its bundled copy) | Hand-written `index.html` layers (labels/colours LIVE through the registry only for extra layers); data sources and providers (credits LIVE); regions; languages; licenses; topics; endpoints (allow-list still in `router.php`); scanner streams (491) and WebSDR (120); AM/FM playlists (2,586); live-cam networks (21); grid targets (1,215); textweb resources (119); credit UI strings other than basemaps |
+| **EDIT** (managed in Drupal, app still reads its bundled copy) | Hand-written `index.html` layers (labels/colours LIVE through the registry only for extra layers); data sources and providers (credits LIVE); regions; languages; licenses; topics; endpoints (allow-list still in `router.php`); WebSDR (120, the globe doesn't list them); scanner and AM/FM fields other than on/off; live-cam networks (21); grid targets (1,215); textweb resources (119); credit UI strings other than basemaps |
 | **MODEL** | Icons, favicons, preview videos (after PR #198); first-party analytics events; news feeds (7 unverified candidates; spec wants 120–200 verified) |
 | **TODO** | Uniden HPDB radio (needs the HPDB file); county regions (only if crime layers need them); `institutions.txt` prose parsing |
 | **POLICY** | Section 4 |
 
 **Next app-side wiring, in order of value:**
-1. Stream and playlist overrides (hide, rename, move) applied when the app serves `/api/streams`, `/api/websdr` and `/api/amfm`. The live OpenMHz and websdr.org data stays the source of truth.
+1. Stream and playlist renames and moves (on/off is LIVE). The live OpenMHz data stays the source of truth.
 2. Endpoint allow-list generated from `gs_endpoint`.
 3. Grid targets from `gs_grid_target`, replacing the `*.txt` lists.
 4. Icons through `icons.json`, once PR #198 lands.
