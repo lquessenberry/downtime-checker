@@ -26,6 +26,7 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Simulator stage](#simulator-stage)
 - [Simulator timeline step](#simulator-timeline-step)
 - [Simulator historic place](#simulator-historic-place)
+- [Ticker message](#ticker-message)
 - [Nuke Simulator preset](#nuke-simulator-preset)
 - [Plan](#plan)
 - [Subscription](#subscription)
@@ -464,6 +465,36 @@ A historic place pinned while a simulator is open: a test site, where a weapon w
 | **Simulator** `field_simulator` | The simulator (weapon, chemical, biological agent or disease) this belongs to. | `COVID-19` |
 | **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
 | **Summary** `field_summary` | One or two plain sentences. | `First combat use.` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Ticker message
+
+_Content, `gs_ticker_item`_
+
+A message in the ticker along the bottom of the map. Keep it to one short sentence. Messages can start and stop on their own dates; live counts and offline feeds are added by the app.
+
+**Checklist**
+
+- [ ] One sentence, under 160 characters
+- [ ] No intelligence-agency jargon
+- [ ] Set an end date for anything time-limited
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Show from** `field_show_from` | First moment the message appears. Leave empty to show it straight away. | `2026-12-01 09:00` |
+| **Show until** `field_show_until` | Last moment the message appears. Leave empty to keep it until it is paused. | `2026-12-08 23:59` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Kind** `field_ticker_kind` | Sets the colour and the small label in front of the message. | `feature` |
+| **Link** `field_ticker_link` | Optional page to open when the message is tapped. | `https://globalstatus.app/#layers` |
+| **Message** `field_ticker_text` | The words that scroll past. Plain text, one sentence, at most 160 characters. | `Live air traffic now updates every 3 minutes.` |
 | **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |

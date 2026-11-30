@@ -1,0 +1,4 @@
+{"items": [
+  {"key": "ticker-nuke-sim", "title": "Nuke Simulator how-to", "text": "Nuke Simulator: tap the map, pick a weapon, press Detonate.", "kind": "feature", "weight": 10},
+  {"key": "ticker-air-cadence", "title": "Air traffic cadence", "text": "Live air traffic updates every 3 minutes.", "kind": "info", "weight": 20}
+]}

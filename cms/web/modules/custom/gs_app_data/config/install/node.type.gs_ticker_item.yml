@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Ticker message
+type: gs_ticker_item
+description: A message in the ticker along the bottom of the map.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

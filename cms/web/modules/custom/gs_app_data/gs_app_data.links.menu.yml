@@ -8,3 +8,8 @@ gs_app_data.layer_panel:
   description: 'Layer counts (shown even when a layer is off), online/offline tallies and the published update schedule for live feeds.'
   route_name: gs_app_data.layer_panel
   parent: system.admin_config_content
+gs_app_data.ticker:
+  title: 'Ticker settings'
+  description: 'The ticker along the bottom of the map: on/off, label, speed, and offline feeds, tallies and alerts added by the app.'
+  route_name: gs_app_data.ticker
+  parent: system.admin_config_content

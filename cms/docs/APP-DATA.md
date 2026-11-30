@@ -98,3 +98,10 @@ Will's panel shows a count next to every layer, even when the layer is off, with
 **Export**: `layer-status.json` (schema `gs_core/schema/layer-status.schema.json`): `settings`, `schedule`, `groups{key: {expanded, card_fields}}`, `layers{key: {group, mode, updates_every_s, count{source, when_off, endpoint, fixed, label, tally}}}`.
 
 Update `gs_app_data_update_11002` adds the fields, seeds empty ones only, renames the first group (only if still "SIMULATORS"), adds the hidden Population group, installs the bulk action and the Layer panel tour.
+
+## Bottom ticker (ticker.json)
+
+- **Ticker message** (App data, type Ticker message): message (≤160 characters), kind (information, alert, new feature, service status), optional link (http/https only), *Show from* / *Show until* (the app hides messages outside the window; times exported as UTC), order, status. Two messages are seeded (Nuke Simulator how-to, air traffic cadence).
+- **Ticker settings** (`/admin/config/content/ticker`): show the ticker, label (default LIVE), speed (px/s), most messages at once, separator, and what the app adds itself (offline feeds, online/offline tallies, new alerts). Jargon such as "OSINT" is refused in the label. Tour included.
+- **Export** `ticker.json` (schema `gs_core/schema/ticker.schema.json`): `settings{enabled,label,speed,max_items,separator,auto{offline_feeds,counts,alerts}}`, `items[{key,text,kind,link,from,until}]`.
+- Update `gs_app_data_update_11003`.
