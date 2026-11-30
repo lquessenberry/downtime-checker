@@ -137,3 +137,24 @@ the default alert distance (miles), the lowest severity alerted (minor / moderat
 and an optional icon key. Ten categories are seeded (weather, earthquakes and tsunami on by default).
 Exported as `alerts.json` (schema `alerts.schema.json`); paused categories are left out, and each
 visitor's own choices stay in the app.
+
+## Ideas backlog
+
+App data type **Idea** (`gs_idea`): a future layer, simulator, dataset or feature, with its kind,
+a short summary, possible data sources (public and properly licensed only, no scraping), priority
+(now / next / later / parked), order and status. Team only: never exported, and visitors cannot
+open an idea page even when it is published. Six ideas are seeded (plague, chemical release and
+asteroid simulators; US foreign aid and military spending by country; failed megaprojects).
+
+## Station links (AM FM towers)
+
+App data type **Station link** (`gs_station_link`): a station's website and listen-live stream for the
+GLOBAL AM FM TOWERS layer. Name, city and country match a station in the saved `amfm.json` list (the
+app adds the links to it) or describe a new station. Editors copy links from each station's own site;
+nothing is scraped and nothing is seeded. Links that are not http(s) are dropped on export, and a
+station with neither link is left out.
+
+- `/api/v1/amfm-links.json` (`schema/amfm-links.schema.json`): `stations[]` with key, name, city,
+  country, band, frequency, website, stream; `playlist` points at the M3U.
+- `/radio/amfm.m3u`: public playlist of every active station with a stream, grouped
+  "Country - City". `?country=Albania` limits it to one country. Cached until a station link changes.

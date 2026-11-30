@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_idea_sources
+  - node.type.gs_idea
+id: node.gs_idea.field_idea_sources
+field_name: field_idea_sources
+entity_type: node
+bundle: gs_idea
+label: Possible data sources
+description: 'One per line: name and link. Public and properly licensed only; note the licence if you know it. <span class="gs-more">Example: <code>WHO Disease Outbreak News | https://www.who.int/emergencies/disease-outbreak-news</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

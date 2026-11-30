@@ -82,3 +82,11 @@ gs_app_data.historical_borders:
     _permission: 'administer gs app data'
   options:
     _admin_route: TRUE
+
+gs_app_data.radio_m3u:
+  path: '/radio/amfm.m3u'
+  defaults:
+    _controller: '\Drupal\gs_app_data\Controller\RadioPlaylistController::m3u'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'

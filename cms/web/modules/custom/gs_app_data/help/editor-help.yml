@@ -30,7 +30,7 @@ bundles:
         field_weight: &id001
           help: Lower numbers list first. Leave empty for alphabetical.
           example: 10
-        field_reference_url:
+        field_reference_url: &id006
           help: 'Where the number comes from: a public report, archive or reference page. Shown as the citation in the app.'
           example: https://ota.fas.org/reports/7906.pdf
         field_status: &id002
@@ -197,6 +197,59 @@ bundles:
       - Name it the way visitors would
       - Pick the layers that feed it
       - Start new categories off unless they matter to almost everyone
+    gs_idea:
+      label: Idea
+      intro: An idea for a future layer, simulator or feature, kept so it is not lost. Ideas are for the team only and never reach the app. Note where the data could come from; public, properly licensed sources only, no scraping.
+      fields:
+        field_idea_kind:
+          help: What sort of work it would be.
+          example: simulator
+        field_idea_summary:
+          help: 'Two or three plain sentences: what it shows and why people would use it.'
+          example: Spread of plague from a chosen city, with historic outbreaks as pins.
+        field_idea_sources:
+          help: 'One per line: name and link. Public and properly licensed only; note the licence if you know it.'
+          example: WHO Disease Outbreak News | https://www.who.int/emergencies/disease-outbreak-news
+        field_idea_priority:
+          help: Now, next, later or parked.
+          example: next
+        field_weight: *id001
+        field_status: *id002
+        field_notes: *id005
+      checklist:
+      - Say what visitors would get
+      - Name a public, licensed data source
+      - No scraping
+    gs_station_link:
+      label: Station link
+      intro: A website or listen-live link for a station on the AM FM towers layer. Match the station name, city and country on the map to add links to it, or enter a new station. Only links the station publishes itself; no scraping.
+      fields:
+        field_station_city:
+          help: City the station is listed under on the map.
+          example: Tirana
+        field_station_country:
+          help: Country name as it appears on the map.
+          example: Albania
+        field_station_band:
+          help: How the station broadcasts.
+          example: fm
+        field_station_frequency:
+          help: Dial position with its unit. Leave empty for online-only stations.
+          example: 100.4 FM
+        field_station_website:
+          help: The station's own home page.
+          example: https://www.clubfm.al/
+        field_station_stream:
+          help: Direct audio stream the station publishes (MP3, AAC or HLS). Added to the playlist at /radio/amfm.m3u.
+          example: https://example-radio.al/live.mp3
+        field_reference_url: *id006
+        field_weight: *id001
+        field_status: *id002
+        field_notes: *id005
+      checklist:
+      - Name, city and country match the map
+      - Links come from the station's own site
+      - Stream link plays in a browser or media player
     gs_nuke_preset:
       label: Nuke Simulator preset
       intro: A hypothetical yield the Nuke Simulator offers beside the historic weapons, like 1 megaton airburst. Historic weapons live on the Simulators list; presets are round numbers for what-if questions.

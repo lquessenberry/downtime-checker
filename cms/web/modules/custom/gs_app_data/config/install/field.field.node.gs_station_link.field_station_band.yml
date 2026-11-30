@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_station_band
+  - node.type.gs_station_link
+  module:
+  - options
+id: node.gs_station_link.field_station_band
+field_name: field_station_band
+entity_type: node
+bundle: gs_station_link
+label: Band
+description: 'How the station broadcasts. <span class="gs-more">Example: <code>fm</code></span>'
+required: false
+translatable: false
+default_value:
+- value: fm
+default_value_callback: ''
+settings: {}
+field_type: list_string

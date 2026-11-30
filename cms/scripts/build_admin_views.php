@@ -153,7 +153,7 @@ $module_lists = [
   ],
   'gs_app_data' => [
     'gs_admin_app_data' => [
-      'bundles' => ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category'],
+      'bundles' => ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category', 'gs_idea', 'gs_station_link'],
       'path' => 'app-data', 'title' => 'App data', 'weight' => 8,
       'fields' => [
         'field_machine_name' => ['Key', 'string'],

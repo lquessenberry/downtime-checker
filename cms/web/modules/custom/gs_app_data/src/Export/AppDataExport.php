@@ -18,10 +18,10 @@ use Drupal\gs_core\Export\FieldReader;
 final class AppDataExport {
 
   /** Node bundles whose edits re-run the export. */
-  public const BUNDLES = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category'];
+  public const BUNDLES = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category', 'gs_station_link'];
 
   /** Bundles whose machine name must be unique. */
-  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category'];
+  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category', 'gs_idea', 'gs_station_link'];
 
   /** Per-simulator historic places, built once per export. */
   private ?array $placeCache = NULL;
@@ -38,6 +38,73 @@ final class AppDataExport {
     $files['ticker'] = $this->ticker();
     $files['historical-borders'] = $this->historicalBorders();
     $files['alerts'] = $this->alerts();
+    $files['amfm-links'] = ['$schema' => 'schema/amfm-links.schema.json', 'schema_version' => 1,
+      'playlist' => '/radio/amfm.m3u', 'stations' => $this->stationLinks()];
+  }
+
+  /**
+   * Station links for the AM FM towers layer, entered by editors (no scraping).
+   *
+   * Each row matches a station in amfm.json by country, city and name, or adds
+   * a new one. Links that are not http(s) are dropped.
+   *
+   * @return list<array<string, mixed>>
+   */
+  public function stationLinks(): array {
+    $mn = $this->read->single('node', 'field_machine_name');
+    $city = $this->read->single('node', 'field_station_city');
+    $country = $this->read->single('node', 'field_station_country');
+    $band = $this->read->single('node', 'field_station_band');
+    $freq = $this->read->single('node', 'field_station_frequency');
+    $web = $this->read->single('node', 'field_station_website', 'uri');
+    $stream = $this->read->single('node', 'field_station_stream', 'uri');
+    $weight = $this->read->single('node', 'field_weight');
+    $status = $this->read->single('node', 'field_status');
+    $url = static fn ($v): ?string => is_string($v) && preg_match('#^https?://[^\s]+$#i', $v) ? $v : NULL;
+    $items = [];
+    foreach ($this->read->base('node', 'gs_station_link') as $nid => $n) {
+      if (!in_array((string) ($status[$nid] ?? 'active'), ['active', ''], TRUE)) {
+        continue;
+      }
+      $row = [
+        '_w' => (int) ($weight[$nid] ?? 0),
+        'key' => (string) ($mn[$nid] ?? ''),
+        'name' => AppExporter::plain($n['label'] ?? ''),
+        'city' => AppExporter::plain($city[$nid] ?? ''),
+        'country' => AppExporter::plain($country[$nid] ?? ''),
+        'band' => (string) ($band[$nid] ?? '') ?: 'fm',
+        'frequency' => ($f = trim(AppExporter::plain($freq[$nid] ?? ''))) !== '' ? $f : NULL,
+        'website' => $url($web[$nid] ?? NULL),
+        'stream' => $url($stream[$nid] ?? NULL),
+      ];
+      if ($row['name'] === '' || ($row['website'] === NULL && $row['stream'] === NULL)) {
+        continue;
+      }
+      $items[] = $row;
+    }
+    usort($items, static fn ($a, $b) => [$a['country'], $a['city'], $a['_w'], $a['name']] <=> [$b['country'], $b['city'], $b['_w'], $b['name']]);
+    return array_map(static function ($x) {
+      unset($x['_w']);
+      return $x;
+    }, $items);
+  }
+
+  /**
+   * The stations with a stream as an M3U playlist, optionally for one country.
+   */
+  public static function m3u(array $stations, string $country = ''): string {
+    $clean = static fn (string $s): string => trim(preg_replace('/[\x00-\x1F\x7F",\s]+/u', ' ', $s) ?? '');
+    $lines = ['#EXTM3U'];
+    foreach ($stations as $s) {
+      if (empty($s['stream']) || ($country !== '' && mb_strtolower($s['country']) !== mb_strtolower($country))) {
+        continue;
+      }
+      $group = $clean($s['country'] . ' - ' . $s['city']);
+      $title = $clean($s['name'] . ($s['frequency'] ? ' ' . $s['frequency'] : ''));
+      $lines[] = sprintf('#EXTINF:-1 group-title="%s",%s', $group, $title);
+      $lines[] = $s['stream'];
+    }
+    return implode("\n", $lines) . "\n";
   }
 
   /**

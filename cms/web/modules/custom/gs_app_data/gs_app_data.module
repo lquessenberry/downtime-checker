@@ -7,7 +7,11 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\node\NodeInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\gs_app_data\Export\AppDataExport;
 use Drupal\gs_core\Export\FieldReader;
@@ -19,6 +23,18 @@ function gs_app_data_entity_bundle_field_info_alter(array &$fields, EntityTypeIn
   if ($entity_type->id() === 'node' && in_array($bundle, AppDataExport::KEYED, TRUE) && isset($fields['field_machine_name'])) {
     $fields['field_machine_name']->addConstraint('UniqueField', []);
   }
+}
+
+/**
+ * Implements hook_node_access().
+ *
+ * Ideas are for the team only: never shown to visitors, published or not.
+ */
+function gs_app_data_node_access(NodeInterface $node, string $operation, AccountInterface $account): AccessResultInterface {
+  if ($node->bundle() === 'gs_idea' && $operation === 'view') {
+    return AccessResult::forbiddenIf(!$account->hasPermission('administer gs app data'))->cachePerPermissions();
+  }
+  return AccessResult::neutral();
 }
 
 /**

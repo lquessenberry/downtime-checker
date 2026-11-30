@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 import { axe, fieldsWithoutHelp, noHorizontalOverflow, trackErrors, SHOTS } from './helpers.mjs';
 
 test.describe('app data (Nuke Simulator)', () => {
-  for (const bundle of ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category']) {
+  for (const bundle of ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category', 'gs_idea', 'gs_station_link']) {
     test(`add ${bundle}: intro, help on every field, fits the screen`, async ({ page }, info) => {
       const errors = trackErrors(page);
       await page.goto(`/node/add/${bundle}`);

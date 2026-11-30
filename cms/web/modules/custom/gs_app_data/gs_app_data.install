@@ -44,6 +44,10 @@ function gs_app_data_sync(): array {
     'field_min_severity' => $r['severity'], 'field_icon_key' => $r['icon'] ?: NULL, 'field_weight' => $r['weight'],
     'field_alert_layers' => gs_app_data_layer_ids($r['layers']),
   ]));
+  $out = array_merge($out, gs_app_data_seed_keyed('gs_idea', 'ideas.json', static fn (array $r): array => [
+    'field_idea_kind' => $r['kind'], 'field_idea_summary' => $r['summary'], 'field_idea_sources' => $r['sources'],
+    'field_idea_priority' => $r['priority'], 'field_weight' => $r['weight'],
+  ]));
   \Drupal::service('gs_core.export_scheduler')->markDirty();
   return $out;
 }
@@ -626,6 +630,24 @@ function gs_app_data_layer_ids(array $keys): array {
  * Alert categories: new App data type, ten seeded categories, alerts.json.
  */
 function gs_app_data_update_11007(): string {
+  $out = gs_app_data_sync();
+  $out[] = gs_app_data_refresh_optional('views.view.gs_admin_app_data');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
+}
+
+/**
+ * Ideas backlog: team-only App data type (never exported) with six ideas.
+ */
+function gs_app_data_update_11008(): string {
+  $out = gs_app_data_sync();
+  $out[] = gs_app_data_refresh_optional('views.view.gs_admin_app_data');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
+}
+
+/**
+ * Station links: website and stream links for AM FM stations, amfm-links.json, /radio/amfm.m3u.
+ */
+function gs_app_data_update_11009(): string {
   $out = gs_app_data_sync();
   $out[] = gs_app_data_refresh_optional('views.view.gs_admin_app_data');
   return implode('; ', array_filter($out)) ?: 'Nothing to do.';

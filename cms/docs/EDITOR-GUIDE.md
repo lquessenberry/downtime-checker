@@ -28,6 +28,8 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Simulator historic place](#simulator-historic-place)
 - [Ticker message](#ticker-message)
 - [Alert category](#alert-category)
+- [Idea](#idea)
+- [Station link](#station-link)
 - [Nuke Simulator preset](#nuke-simulator-preset)
 - [Plan](#plan)
 - [Subscription](#subscription)
@@ -527,6 +529,67 @@ A kind of alert visitors can follow, such as severe weather or earthquakes: whic
 | **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
 | **Lowest severity** `field_min_severity` | Events below this level are not alerted. Sources without a severity count as moderate. | `severe` |
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Idea
+
+_Content, `gs_idea`_
+
+An idea for a future layer, simulator or feature, kept so it is not lost. Ideas are for the team only and never reach the app. Note where the data could come from; public, properly licensed sources only, no scraping.
+
+**Checklist**
+
+- [ ] Say what visitors would get
+- [ ] Name a public, licensed data source
+- [ ] No scraping
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Kind** `field_idea_kind` | What sort of work it would be. | `simulator` |
+| **Priority** `field_idea_priority` | Now, next, later or parked. | `next` |
+| **Possible data sources** `field_idea_sources` | One per line: name and link. Public and properly licensed only; note the licence if you know it. | `WHO Disease Outbreak News \| https://www.who.int/emergencies/disease-outbreak-news` |
+| **Summary** `field_idea_summary` | Two or three plain sentences: what it shows and why people would use it. | `Spread of plague from a chosen city, with historic outbreaks as pins.` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Station link
+
+_Content, `gs_station_link`_
+
+A website or listen-live link for a station on the AM FM towers layer. Match the station name, city and country on the map to add links to it, or enter a new station. Only links the station publishes itself; no scraping.
+
+**Checklist**
+
+- [ ] Name, city and country match the map
+- [ ] Links come from the station's own site
+- [ ] Stream link plays in a browser or media player
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Source** `field_reference_url` | Where the number comes from: a public report, archive or reference page. Shown as the citation in the app. | `https://ota.fas.org/reports/7906.pdf` |
+| **Band** `field_station_band` | How the station broadcasts. | `fm` |
+| **City** `field_station_city` | City the station is listed under on the map. | `Tirana` |
+| **Country** `field_station_country` | Country name as it appears on the map. | `Albania` |
+| **Frequency** `field_station_frequency` | Dial position with its unit. Leave empty for online-only stations. | `100.4 FM` |
+| **Listen-live stream** `field_station_stream` | Direct audio stream the station publishes (MP3, AAC or HLS). Added to the playlist at /radio/amfm.m3u. | `https://example-radio.al/live.mp3` |
+| **Website** `field_station_website` | The station's own home page. | `https://www.clubfm.al/` |
 | **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
 | **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |

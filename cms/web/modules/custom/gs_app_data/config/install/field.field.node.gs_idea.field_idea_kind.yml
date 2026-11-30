@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_idea_kind
+  - node.type.gs_idea
+  module:
+  - options
+id: node.gs_idea.field_idea_kind
+field_name: field_idea_kind
+entity_type: node
+bundle: gs_idea
+label: Kind
+description: 'What sort of work it would be. <span class="gs-more">Example: <code>simulator</code></span>'
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string
