@@ -665,7 +665,7 @@ button:hover { border-color: #9fd4e2; }
 .conflict-card[hidden] { display: none; }
 .cc-photo-wrap { position: relative; min-height: 44px; background: #111; }
 .cc-photo-wrap:has(img:not([hidden])) { min-height: 0; }
-.cc-photo-wrap img { display: block; width: 100%; height: 84px; object-fit: cover; background: #1a1a1a; }
+.cc-photo-wrap img { display: block; width: 100%; height: 84px; object-fit: cover; object-position: top center; background: #1a1a1a; }
 .cc-photo-wrap img[hidden] { display: none; }
 #cc-close {
   position: absolute;
@@ -1396,7 +1396,19 @@ button:hover { border-color: #9fd4e2; }
   .stage:has(#outage-card:not([hidden])) .zoom-slider,
   .stage:has(#hunger-card:not([hidden])) .zoom-slider,
   .stage:has(#conflict-card:not([hidden])) .zoom-slider,
-  .stage:has(#aircraft-card:not([hidden])) .zoom-slider { display: none; }
+  .stage:has(#aircraft-card:not([hidden])) .zoom-slider,
+  .stage:has(#hz-card:not([hidden])) .stage-meta,
+  .stage:has(#hz-card:not([hidden])) .view-settings,
+  .stage:has(#hz-card:not([hidden])) .view-reopen,
+  .stage:has(#hz-card:not([hidden])) .earth-spin,
+  .stage:has(#hz-card:not([hidden])) .earth-zoom,
+  .stage:has(#hz-card:not([hidden])) .zoom-slider,
+  .stage:has(#selected:not([hidden])) .cesium-viewer-toolbar,
+  .stage:has(#outage-card:not([hidden])) .cesium-viewer-toolbar,
+  .stage:has(#hunger-card:not([hidden])) .cesium-viewer-toolbar,
+  .stage:has(#conflict-card:not([hidden])) .cesium-viewer-toolbar,
+  .stage:has(#aircraft-card:not([hidden])) .cesium-viewer-toolbar,
+  .stage:has(#hz-card:not([hidden])) .cesium-viewer-toolbar { display: none; }
   #outage-close, #hunger-close, #selected-close, #effects-hud-close, .pin-card-close {
     width: 44px;
     height: 44px;
@@ -1708,6 +1720,37 @@ button:hover { border-color: #9fd4e2; }
 .effects-reopen svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 800px) {
   .effects-reopen { left: 8px; top: 176px; }
+  /* While a pin card is open, the simulator reopen icons sit in the card
+     header, immediately left of the × (moved there by cesium.js). */
+  .effects-reopen.is-docked-to-card {
+    left: auto;
+    top: 2px;
+    right: 46px;
+    z-index: 6;
+    gap: 4px;
+  }
+  .effects-reopen.is-docked-to-card button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .hz-card:has(.effects-reopen.is-docked-to-card) .hz-card-head,
+  .outage-card:has(.effects-reopen.is-docked-to-card),
+  .conflict-card:has(.effects-reopen.is-docked-to-card) #cc-title,
+  .selected:has(.effects-reopen.is-docked-to-card) .selected-body,
+  .aircraft-card:has(.effects-reopen.is-docked-to-card) .ac-top strong {
+    padding-right: 148px;
+  }
+  .aircraft-card .effects-reopen.is-docked-to-card {
+    position: static;
+    top: auto;
+    right: auto;
+  }
+  .conflict-card .effects-reopen.is-docked-to-card {
+    top: 8px;
+    right: 46px;
+  }
 }
 .effects-launching:hover, .effects-launching:focus-visible { border-color: #ffb04a; outline: none; }
 .effects-launching-dot {

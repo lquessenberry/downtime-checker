@@ -4964,3 +4964,65 @@ window.GsaMap = {
     syncGridTesterButton();
   },
 };
+
+// On phones, move the simulator reopen icons (nuke mushroom, blast rings,
+// disease / chemical-bio reopen) into an open pin-card header, just left of ×.
+(function dockReopenIconsToCard() {
+  const BAR_ID = "effects-reopen";
+  const CARD_IDS = ["hz-card", "selected", "outage-card", "hunger-card", "conflict-card", "aircraft-card"];
+  let homeParent = null;
+  let homeNext = null;
+
+  function bar() { return document.getElementById(BAR_ID); }
+
+  function rememberHome() {
+    const el = bar();
+    if (!el || homeParent) return;
+    homeParent = el.parentNode;
+    homeNext = el.nextSibling;
+  }
+
+  function openCard() {
+    for (const id of CARD_IDS) {
+      const card = document.getElementById(id);
+      if (card && !card.hidden) return card;
+    }
+    return null;
+  }
+
+  function syncDock() {
+    const el = bar();
+    if (!el) return;
+    rememberHome();
+    const mobile = window.matchMedia("(max-width: 800px)").matches;
+    const card = openCard();
+    if (card && mobile) {
+      const close = card.querySelector(".pin-card-close, #cc-close, #selected-close, #outage-close, #hunger-close");
+      const host = (close && close.parentNode) || card;
+      if (el.parentNode !== host || (close && el.nextSibling !== close)) {
+        if (close) host.insertBefore(el, close);
+        else host.appendChild(el);
+      }
+      el.classList.add("is-docked-to-card");
+    } else {
+      if (homeParent && el.parentNode !== homeParent) {
+        if (homeNext && homeNext.parentNode === homeParent) homeParent.insertBefore(el, homeNext);
+        else homeParent.appendChild(el);
+      }
+      el.classList.remove("is-docked-to-card");
+    }
+  }
+
+  function start() {
+    const stage = document.querySelector(".stage") || document.body;
+    const obs = new MutationObserver(syncDock);
+    obs.observe(stage, { attributes: true, attributeFilter: ["hidden"], subtree: true, childList: true });
+    const mq = window.matchMedia("(max-width: 800px)");
+    if (mq.addEventListener) mq.addEventListener("change", syncDock);
+    else if (mq.addListener) mq.addListener(syncDock);
+    syncDock();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
