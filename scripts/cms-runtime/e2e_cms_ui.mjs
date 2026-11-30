@@ -1,4 +1,4 @@
-// Local e2e for feat/app-cms-runtime-ui: app served by php -S, CMS export intercepted
+// Local e2e for the CMS runtime wiring (UI text, hidden lists, names, layers switched off): app served by php -S, CMS export intercepted
 // (stage files with an edited UI string + basemap credit). Visit 1 caches, visit 2 adopts.
 // Usage: php -S 127.0.0.1:8890 globalstatus/dev-router.php (from globalstatus/), then
 //   PW=/path/to/node_modules/playwright/index.mjs node scripts/cms-runtime/e2e_cms_ui.mjs
@@ -14,7 +14,7 @@ i18n.strings.ui["welcome.sim.effects.title"] = "NUKE SIM (CMS)";
 i18n.strings.ui["site.title"] = "Global Status (CMS title)";
 const rt = await real(cfg.files.runtime.path);
 rt.basemaps.find((b) => b.key === "streets").credit = "Esri (via CMS)";
-rt.hidden = { streams: ["tippco"], amfm: [], grid: [] };
+rt.hidden = { streams: ["tippco"], amfm: [], grid: [], layers: ["conflict-military:conflicts"] };
 // Rename one live scanner system (runtime.labels.streams), not the hidden one.
 const live = (await (await fetch(APP + "api/streams")).json()).points || [];
 const renamed = (live.find((p) => p.id && p.id !== "tippco" && /^[a-z0-9-]+$/.test(p.id)) || {}).id;
@@ -71,6 +71,13 @@ out.sidebar = await page.evaluate(() => {
   return { air: b && b.textContent.trim(), swatch: Boolean(b && b.querySelector(".swatch")), bold: Boolean(b && b.querySelector("b")),
     head: h && h.textContent, hosp: hosp && hosp.textContent.trim(), applied: window.GsCms.namesApplied };
 });
+// Layer switched off in Drupal (runtime.hidden.layers): sidebar + rail toggles gone, never turned on.
+out.offLayer = await page.evaluate(() => {
+  const before = document.querySelectorAll('[data-layer-toggle="conflicts"]').length;
+  window.GsaMap.setLayer("conflicts", true);
+  return { buttons: before, hiddenCount: window.GsCms.layersHidden, on: Boolean(state.layers.conflicts),
+    group: Boolean(document.querySelector("#group-conflict-military")), otherOn: (window.GsaMap.setLayer("hospitals", true), Boolean(state.layers.hospitals)) };
+});
 out.sameOrigin = seen.length > 0 && seen.every((u) => u.startsWith(APP + "cms/v1/"));
 console.log(JSON.stringify(out, null, 1));
 // ?cms=0: bundled
@@ -82,6 +89,7 @@ const ok = t1 === "Global Status App" && t2 === "Global Status (CMS title)" && o
   && out.streams.shown === out.streams.all - 1 && !out.streams.tippco
   && Boolean(renamed) && out.renamed.name === "Renamed <b>by CMS</b>" && out.renamed.html.includes("&lt;b&gt;")
   && out.sidebar.air === "AIR <b>(CMS)</b>" && out.sidebar.swatch && !out.sidebar.bold
+  && out.offLayer.buttons === 0 && out.offLayer.hiddenCount === 1 && !out.offLayer.on && out.offLayer.otherOn
   && out.sidebar.head === (trRow ? "TRANSPORT (CMS)" : "TRANSPORTATION") && out.sidebar.hosp === "USA HOSPITALS & TRAUMA CENTERS";
 console.log(ok ? "E2E PASS" : "E2E FAIL");
 process.exit(ok ? 0 : 1);

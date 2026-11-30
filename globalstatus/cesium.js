@@ -2230,6 +2230,8 @@ function noteScanView(id, country) {
 
 function setLayer(layer, on, options) {
   if (!Object.prototype.hasOwnProperty.call(state.layers, layer)) return;
+  // Switched off in Drupal (GsCms.layerOff): never turned on from a link, preset or saved view.
+  if (on && window.GsCms && typeof window.GsCms.layerOff === "function" && window.GsCms.layerOff(layer)) on = false;
   const wasOn = Boolean(state.layers[layer]);
   const fly = !options || options.fly !== false;
   state.layers[layer] = Boolean(on);
