@@ -55,6 +55,11 @@
 	# Next.js admin panels (static export). Hashed bundles are immutable; the
 	# HTML shells revalidate. They hold no data: the panels read it from the
 	# admin-only JSON routes with the editor's session.
+	# php_server only tries index.php for folders, so send panel folders to
+	# their exported index.html (otherwise Drupal answers 404).
+	redir /admin-ui /admin-ui/ 308
+	@adminUiDir path_regexp ^/admin-ui/(.*/)?$
+	rewrite @adminUiDir {path}index.html
 	@adminUiStatic path /admin-ui/_next/static/*
 	header @adminUiStatic Cache-Control "public, max-age=31536000, immutable"
 	@adminUiHtml {
