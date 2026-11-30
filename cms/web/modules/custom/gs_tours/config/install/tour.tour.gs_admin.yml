@@ -1,0 +1,69 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_admin
+label: Admin dashboard and toolbar
+module: gs_tours
+routes:
+  - route_name: system.admin
+tips:
+  welcome:
+    id: welcome
+    plugin: text
+    label: Welcome to the Global Status CMS
+    body: 'This is the staging editorial desk for the globe: layers, sources, pins, wiring, CRM, billing, marketing, support and reports. Nothing here is on the public hot path -- editors work here, the app reads a static export.'
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  brand:
+    id: brand
+    plugin: text
+    label: Back to this overview
+    body: The mark and site name always take you back to this dashboard. Use it when you get lost in a deep form.
+    weight: 2
+    position: bottom
+    selector: .gs-brand
+  nav:
+    id: nav
+    plugin: text
+    label: Administration navigation
+    body: Content, Structure, Configuration, People and Reports live in this drawer. On a wide screen it stays in view; the rail button at the bottom collapses it to icons. On a narrow screen, open it with the menu button in the top bar.
+    weight: 3
+    position: right
+    selector: '#gs-nav'
+  scheme:
+    id: scheme
+    plugin: text
+    label: Color scheme
+    body: Cycle between following the system setting, dark, and light. Your choice is remembered in this browser only and does not change the public site.
+    weight: 4
+    position: bottom
+    selector: '[data-gs-scheme-toggle]'
+  account:
+    id: account
+    plugin: text
+    label: Your account
+    body: Open this for your account page and to sign out. You are working on staging -- never use a production password or a live payment key here.
+    weight: 5
+    position: bottom
+    selector: details.gs-user
+  overview:
+    id: overview
+    plugin: text
+    label: The same tools, listed out
+    body: Each group on this page is the same set of tools as the navigation, with a short description. Prefer the type-specific lists under Content (Layers, Sources, Pins, Wiring) when you are working in one area.
+    weight: 6
+    position: top
+    selector: .admin-list
+  tours:
+    id: tours
+    plugin: text
+    label: Guided tours
+    body: When a page has a tour, this button in the top bar starts it. You can also press Alt+T, or add ?tour=1 to the URL. Click Next to walk every tip; End tour closes it.
+    weight: 7
+    position: bottom
+    selector: .js-tour-start-toolbar

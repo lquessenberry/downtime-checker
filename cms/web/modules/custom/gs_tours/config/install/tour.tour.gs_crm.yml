@@ -1,0 +1,55 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_crm
+label: CRM and funnel
+module: gs_tours
+routes:
+  - route_name: view.gs_admin_contacts.page_1
+  - route_name: view.gs_admin_marketing.page_1
+  - route_name: gs_crm.attribution
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Contacts and the inbound funnel
+    body: 'CRM lives under Content: contacts, organizations, opportunities, campaigns, touchpoints, ABM lists and inbound forms. This contacts list is the usual starting point. Personal data is not seeded -- anything you see here was entered or submitted on this site.'
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: The rest of the CRM lists
+    body: Sibling tabs and the Content navigation open organizations, opportunities, campaigns and forms. Marketers can work campaigns and inbound forms without seeing every private contact field.
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  filters:
+    id: filters
+    plugin: text
+    label: Filter contacts or campaigns
+    body: Search by title or published state. On the campaigns-and-forms list, the type filter separates campaigns, inbound forms and ABM lists.
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: Open a record
+    body: Edit a contact, organization or opportunity from the table. Inbound forms collect public submissions; treat this data as private staff content, not something to export to the public app API.
+    weight: 4
+    position: top
+    selector: .gs-table-scroll
+  attribution:
+    id: attribution
+    plugin: text
+    label: Campaign attribution and ABM
+    body: The report at Reports, Campaign attribution and ABM focus shows which campaigns bring contacts and won deals (first touch, last touch, shared) and which target accounts are warm. Use it when you are reviewing the funnel rather than editing a single record.
+    weight: 5
+    position: top
+    selector: .gs-content

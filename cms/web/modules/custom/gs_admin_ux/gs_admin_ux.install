@@ -135,3 +135,16 @@ function gs_admin_ux_update_11002(): string {
   }
   return implode(' ', $parts) ?: (string) t('No admin UI modules to install.');
 }
+
+/**
+ * Enable guided tours (contrib Tour + gs_tours config).
+ */
+function gs_admin_ux_update_11003(): string {
+  if (\Drupal::moduleHandler()->moduleExists('gs_tours')) {
+    return (string) t('gs_tours already installed.');
+  }
+  if (\Drupal::service('module_installer')->install(['gs_tours'], TRUE)) {
+    return (string) t('Installed gs_tours (and Tour).');
+  }
+  return (string) t('Could not install gs_tours.');
+}

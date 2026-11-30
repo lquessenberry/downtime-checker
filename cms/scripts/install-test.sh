@@ -20,6 +20,8 @@ echo "gs_admin_ux enabled, admin theme: $($DRUSH config:get system.theme admin -
 # Search API fills /admin/config/search (core Search stays off; simple_oauth stays off).
 $DRUSH en search_api search_api_db -y >/dev/null 2>&1
 echo "search_api + search_api_db enabled"
+$DRUSH en gs_tours -y >/dev/null 2>&1
+echo "gs_tours enabled"
 $DRUSH migrate:import --group=gs_seed --execute-dependencies 2>&1 | grep -v -i password | tail -20
 $DRUSH migrate:status --group=gs_seed --fields=id,total,imported,unprocessed
 # Wiring: endpoints, jobs, streams, playlists, basemaps, flags, UI text, grid targets, resources, feeds.

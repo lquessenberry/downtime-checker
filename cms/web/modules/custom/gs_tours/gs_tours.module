@@ -1,0 +1,72 @@
+<?php
+
+/**
+ * @file
+ * Guided tours for the Global Status CMS admin.
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\RoleInterface;
+
+/**
+ * Grants "access tour" to every role that can use the admin theme.
+ *
+ * User 1 already has every permission. Anonymous stays excluded.
+ */
+function gs_tours_grant_access(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage("user_role");
+  foreach ($storage->loadMultiple() as $role) {
+    if (!$role instanceof RoleInterface) {
+      continue;
+    }
+    if ($role->id() === RoleInterface::ANONYMOUS_ID) {
+      continue;
+    }
+    if ($role->isAdmin() || $role->hasPermission("view the administration theme") || $role->hasPermission("access content overview")) {
+      if (!$role->hasPermission("access tour")) {
+        $role->grantPermission("access tour");
+        $role->save();
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_modules_installed().
+ *
+ * Re-applies the grant after staff roles (support, CRM, billing) are created.
+ */
+function gs_tours_modules_installed(array $modules, bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  gs_tours_grant_access();
+}
+
+/**
+ * Implements hook_preprocess_page().
+ *
+ * gs_admin does not use the core toolbar, so Tour's toolbar tab never
+ * appears. Put a start button in the top bar instead. The Tour module
+ * still renders tip data in page_bottom and listens for this class.
+ */
+function gs_tours_preprocess_page(array &$variables): void {
+  $variables["gs_tour"] = NULL;
+  $user = \Drupal::currentUser();
+  if (!$user->hasPermission("access tour") || !\Drupal::moduleHandler()->moduleExists("tour")) {
+    return;
+  }
+  if (!\Drupal::hasService("tour.helper")) {
+    return;
+  }
+  /** @var \Drupal\tour\TourHelper $helper */
+  $helper = \Drupal::service("tour.helper");
+  $no_tips = empty($helper->loadTourEntities());
+  $labels = $helper->getTourLabels();
+  $variables["gs_tour"] = [
+    "available" => !$no_tips,
+    "label" => $no_tips ? $labels["tour_no_avail_text"] : $labels["tour_avail_text"],
+  ];
+  $variables["#attached"]["library"][] = "gs_tours/tour";
+}

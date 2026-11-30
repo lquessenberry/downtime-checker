@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for gs_tours.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function gs_tours_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  gs_tours_grant_access();
+}
+
+/**
+ * Grant Access tour to editorial and staff roles.
+ */
+function gs_tours_update_11001(): string {
+  gs_tours_grant_access();
+  return (string) t("Granted the Access tour permission to editorial and staff roles.");
+}

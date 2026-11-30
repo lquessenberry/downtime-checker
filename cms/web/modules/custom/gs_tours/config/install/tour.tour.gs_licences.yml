@@ -1,0 +1,57 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_licences
+label: Licences
+module: gs_tours
+routes:
+  - route_name: gs_core.attributions
+  - route_name: gs_core.licence_acknowledge
+  - route_name: entity.taxonomy_vocabulary.overview_form
+    route_params:
+      taxonomy_vocabulary: gs_license
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Third-party licences, in one place
+    body: Every third-party source, basemap and listed app library has a licence the project acknowledges. Visitors read the list at /attributions and accept the set at /legal/licences. Editors maintain the terms in the License vocabulary under Structure, Taxonomy.
+    weight: 1
+    position: bottom
+    selector: h1
+  table:
+    id: table
+    plugin: text
+    label: The attributions table
+    body: Each row is a source or library, its licence, whether commercial use is confirmed, and the attribution line. Apostrophes and ampersands should read normally -- if you ever see encoded entities in the visible text, that is a bug, not the real wording.
+    weight: 2
+    position: top
+    selector: .gs-licence-table
+  accept:
+    id: accept
+    plugin: text
+    label: One acknowledgement for the set
+    body: A single checkbox covers the current set. When the set changes (its version is a hash of the list), visitors are asked again. Acknowledgements store the set version and a time, not a raw IP address.
+    weight: 3
+    position: top
+    selector: '#edit-accept'
+  submit:
+    id: submit
+    plugin: text
+    label: Acknowledge licences
+    body: Submitting records the acknowledgement and sets a cookie for this browser. Editors reviewing the page should not need to accept it unless they are testing the form.
+    weight: 4
+    position: top
+    selector: '#edit-submit'
+  vocab:
+    id: vocab
+    plugin: text
+    label: Edit the licence terms
+    body: On the License vocabulary overview, add or edit terms the data sources and basemaps point at. Keep the label, URL and notes accurate -- the public list is built from these terms plus the source and basemap records.
+    weight: 5
+    position: top
+    selector: .gs-table

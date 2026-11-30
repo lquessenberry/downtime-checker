@@ -88,3 +88,10 @@ scripts/admin-theme-test.sh          # fresh SQLite install + fixtures + PHP ser
 
 The suite refuses to run against anything but `127.0.0.1` or `localhost`. The one-time login link from
 drush is never printed.
+
+## Guided tours
+
+Editors can walk the admin with the contrib Tour module. Start a tour from the
+help button in the `gs_admin` top bar (or Alt+T). See [`GUIDED-TOURS.md`](GUIDED-TOURS.md)
+and the `gs_tours` module.
+
