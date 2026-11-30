@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_employee_band
+  - node.type.gs_organization
+  module:
+  - options
+id: node.gs_organization.field_employee_band
+field_name: field_employee_band
+entity_type: node
+bundle: gs_organization
+label: Size
+description: 'Rough headcount. <span class="gs-more">Example: <code>51-200</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

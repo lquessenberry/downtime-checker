@@ -1,0 +1,24 @@
+gs_crm.inbound:
+  path: '/go/{slug}'
+  defaults:
+    _form: '\Drupal\gs_crm\Form\InboundForm'
+    _title_callback: '\Drupal\gs_crm\Form\InboundForm::title'
+  requirements:
+    _permission: 'access content'
+    slug: '[a-z0-9][a-z0-9\-]{0,120}'
+gs_crm.unsubscribe:
+  path: '/unsubscribe/{nid}/{token}'
+  defaults:
+    _controller: '\Drupal\gs_crm\Controller\CrmController::unsubscribe'
+    _title: 'Unsubscribe'
+  requirements:
+    _permission: 'access content'
+    nid: '\d+'
+    token: '[a-f0-9]{32}'
+gs_crm.attribution:
+  path: '/admin/reports/gs-attribution'
+  defaults:
+    _controller: '\Drupal\gs_crm\Controller\CrmController::attribution'
+    _title: 'Campaign attribution and ABM focus'
+  requirements:
+    _permission: 'view gs private crm'

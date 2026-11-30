@@ -27,6 +27,10 @@ $DRUSH php:script scripts/drush/link-licenses.php
 $DRUSH en gs_support -y >/dev/null 2>&1
 $DRUSH php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }' >/dev/null 2>&1
 $DRUSH migrate:import --group=gs_support 2>&1 | grep -E "Processed" | sed "s/.*Processed/Processed/"
+# CRM, inbound funnel, ABM (no seed: personal data is never committed).
+$DRUSH en gs_crm -y >/dev/null 2>&1
+$DRUSH php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }' >/dev/null 2>&1
+echo "gs_crm enabled"
 # Anonymous read access for the public, read-only API.
 $DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
 $DRUSH php:eval '

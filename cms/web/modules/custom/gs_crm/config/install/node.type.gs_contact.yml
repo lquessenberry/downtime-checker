@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_crm
+name: Contact
+type: gs_contact
+description: 'One person we talk to: a subscriber, lead or customer.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

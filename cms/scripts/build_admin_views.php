@@ -82,6 +82,48 @@ $module_lists = [
       ],
     ],
   ],
+  'gs_crm' => [
+    'gs_admin_contacts' => [
+      'bundle' => 'gs_contact', 'path' => 'contacts', 'title' => 'Contacts', 'weight' => -2,
+      'fields' => [
+        'field_lifecycle' => ['Stage', 'list_default'],
+        'field_lead_score' => ['Score', 'number_integer'],
+        'field_organization' => ['Organization', 'entity_reference_label'],
+      ],
+    ],
+    'gs_admin_organizations' => [
+      'bundle' => 'gs_organization', 'path' => 'organizations', 'title' => 'Organizations', 'weight' => -1,
+      'fields' => [
+        'field_domain' => ['Domain', 'string'],
+        'field_org_tier' => ['Tier', 'list_default'],
+        'field_abm_score' => ['ABM score', 'number_integer'],
+      ],
+    ],
+    'gs_admin_opportunities' => [
+      'bundle' => 'gs_opportunity', 'path' => 'opportunities', 'title' => 'Opportunities', 'weight' => 0,
+      'fields' => [
+        'field_opp_stage' => ['Stage', 'list_default'],
+        'field_amount_cents' => ['Amount (cents)', 'number_integer'],
+        'field_first_campaign' => ['First touch', 'entity_reference_label'],
+      ],
+    ],
+    'gs_admin_touchpoints' => [
+      'bundle' => 'gs_touchpoint', 'path' => 'touchpoints', 'title' => 'Touchpoints', 'weight' => 1,
+      'fields' => [
+        'field_touch_type' => ['Type', 'list_default'],
+        'field_campaign' => ['Campaign', 'entity_reference_label'],
+        'field_utm_source' => ['Source', 'string'],
+      ],
+    ],
+    'gs_admin_marketing' => [
+      'bundles' => ['gs_campaign', 'gs_inbound_form', 'gs_abm_list'],
+      'path' => 'marketing', 'title' => 'Campaigns and forms', 'weight' => 2,
+      'fields' => [
+        'field_machine_name' => ['Key', 'string'],
+        'type' => ['Type', 'entity_reference_label'],
+      ],
+    ],
+  ],
 ];
 foreach ($module_lists as $module => $defs) {
   if (\Drupal::moduleHandler()->moduleExists($module)) {

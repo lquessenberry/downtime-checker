@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_unsubscribed
+  - node.type.gs_contact
+id: node.gs_contact.field_unsubscribed
+field_name: field_unsubscribed
+entity_type: node
+bundle: gs_contact
+label: Unsubscribed
+description: Ticked when they asked to stop. Clears marketing consent and keeps them off every list.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

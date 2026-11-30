@@ -1,0 +1,41 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.gs_abm_list
+  - node.type.gs_campaign
+  - node.type.gs_contact
+  - node.type.gs_inbound_form
+  - node.type.gs_opportunity
+  - node.type.gs_organization
+  - node.type.gs_touchpoint
+  module:
+  - gs_crm
+  - gs_privacy
+  - node
+  - system
+id: gs_crm_manager
+label: CRM manager
+weight: 6
+is_admin: false
+permissions:
+- access content overview
+- view the administration theme
+- view gs private crm
+- edit gs private crm
+- view gs private marketing
+- edit gs private marketing
+- create gs_contact content
+- create gs_organization content
+- create gs_opportunity content
+- create gs_campaign content
+- create gs_touchpoint content
+- create gs_abm_list content
+- create gs_inbound_form content
+- edit any gs_contact content
+- edit any gs_organization content
+- edit any gs_opportunity content
+- edit any gs_campaign content
+- edit any gs_touchpoint content
+- edit any gs_abm_list content
+- edit any gs_inbound_form content

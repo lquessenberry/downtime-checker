@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_first_campaign
+  - node.type.gs_opportunity
+  - node.type.gs_campaign
+id: node.gs_opportunity.field_first_campaign
+field_name: field_first_campaign
+entity_type: node
+bundle: gs_opportunity
+label: First-touch campaign
+description: Filled automatically from the contact&#039;s first tracked touch. Edits are overwritten.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_campaign: gs_campaign
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_landing_path
+  - node.type.gs_touchpoint
+id: node.gs_touchpoint.field_landing_path
+field_name: field_landing_path
+entity_type: node
+bundle: gs_touchpoint
+label: Landing path
+description: 'The page path they arrived on, without the query string. <span class="gs-more">Example: <code>/go/storm-briefing</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

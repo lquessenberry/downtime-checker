@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_budget_cents
+  - node.type.gs_campaign
+id: node.gs_campaign.field_budget_cents
+field_name: field_budget_cents
+entity_type: node
+bundle: gs_campaign
+label: Budget (cents)
+description: 'Planned spend in US cents. 0 for organic campaigns. Reports show cost per lead from this. <span class="gs-more">Example: <code>0</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

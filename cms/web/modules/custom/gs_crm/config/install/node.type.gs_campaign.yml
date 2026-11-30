@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_crm
+name: Campaign
+type: gs_campaign
+description: 'A marketing push with its own UTM tags: a newsletter, a storm-season ad, a conference.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

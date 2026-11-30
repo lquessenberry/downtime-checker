@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_domain
+  - node.type.gs_organization
+id: node.gs_organization.field_domain
+field_name: field_domain
+entity_type: node
+bundle: gs_organization
+label: Domain
+description: 'The organization&#039;s website without https:// or www. Forms match contacts to it by email domain. <span class="gs-more">Example: <code>example.org</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

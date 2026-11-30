@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_crm
+name: Inbound form
+type: gs_inbound_form
+description: A public sign-up or contact form at /go/<machine name>.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

@@ -1,0 +1,125 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_touchpoint.field_campaign
+  - field.field.node.gs_touchpoint.field_contact
+  - field.field.node.gs_touchpoint.field_landing_path
+  - field.field.node.gs_touchpoint.field_occurred_on
+  - field.field.node.gs_touchpoint.field_organization
+  - field.field.node.gs_touchpoint.field_referrer_host
+  - field.field.node.gs_touchpoint.field_touch_type
+  - field.field.node.gs_touchpoint.field_utm_campaign
+  - field.field.node.gs_touchpoint.field_utm_content
+  - field.field.node.gs_touchpoint.field_utm_medium
+  - field.field.node.gs_touchpoint.field_utm_source
+  - field.field.node.gs_touchpoint.field_utm_term
+  - field.field.node.gs_touchpoint.field_value_cents
+  - node.type.gs_touchpoint
+  module:
+  - datetime
+  - options
+id: node.gs_touchpoint.default
+targetEntityType: node
+bundle: gs_touchpoint
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_contact:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_organization:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_campaign:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_touch_type:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_utm_source:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_utm_medium:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_utm_campaign:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_utm_term:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_utm_content:
+    type: string_textfield
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_landing_path:
+    type: string_textfield
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_referrer_host:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_occurred_on:
+    type: datetime_default
+    weight: 11
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_value_cents:
+    type: number
+    weight: 12
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

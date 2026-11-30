@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_lead_score
+  - node.type.gs_contact
+id: node.gs_contact.field_lead_score
+field_name: field_lead_score
+entity_type: node
+bundle: gs_contact
+label: Lead score
+description: 'Points from recent activity (visits, forms, trials) in the last 90 days. Recalculated on cron; editing it by hand is overwritten. <span class="gs-more">Example: <code>12</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

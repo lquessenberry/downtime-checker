@@ -1,0 +1,7 @@
+services:
+  gs_crm.crm:
+    class: Drupal\gs_crm\Crm
+    arguments: ['@entity_type.manager', '@database', '@datetime.time', '@logger.channel.gs_crm']
+  logger.channel.gs_crm:
+    parent: logger.channel_base
+    arguments: ['gs_crm']

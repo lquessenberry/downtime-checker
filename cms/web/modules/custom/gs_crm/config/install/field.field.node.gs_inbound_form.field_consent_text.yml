@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_consent_text
+  - node.type.gs_inbound_form
+id: node.gs_inbound_form.field_consent_text
+field_name: field_consent_text
+entity_type: node
+bundle: gs_inbound_form
+label: Consent wording
+description: 'The checkbox text visitors agree to. Saved with each contact as proof. <span class="gs-more">Example: <code>Email me the briefing and occasional product news. Unsubscribe any time.</code></span>'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long
