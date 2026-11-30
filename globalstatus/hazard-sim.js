@@ -175,6 +175,7 @@
     card.id = "hz-card";
     card.className = "hz-card";
     card.hidden = true;
+    card.setAttribute("data-map-popup", "");
     card.setAttribute("role", "dialog");
     card.setAttribute("aria-labelledby", "hz-card-title");
     card.innerHTML =
@@ -430,9 +431,18 @@
   }
 
   // ------------------------------------------------------------------ cards (scroll, ×, no links)
+  function hideHud() {
+    if (!st.mode) return;
+    st.hudClosed = true;
+    renderHud();
+  }
   function showCard(title, color, html, discText) {
     var card = $("hz-card");
     if (!card) return;
+    hideHud();
+    if (root.GsaEffectsRadius && root.GsaEffectsRadius.hideHud) {
+      try { root.GsaEffectsRadius.hideHud(); } catch (e) {}
+    }
     $("hz-card-title").textContent = plain(title);
     $("hz-card-swatch").style.background = color || "#94a3b8";
     $("hz-card-body").innerHTML = html + '<p class="hz-disc">' + esc(discText == null ? disclaimer() : discText) + "</p>";
@@ -1373,6 +1383,7 @@
     isOn: isOn,
     clearAll: clearAll,
     handleClick: handleClick,
+    hideHud: hideHud,
     ownsPick: ownsPick,
     render: render,
     selectItem: selectItem,
