@@ -13,9 +13,6 @@ routes:
   - route_name: dblog.overview
   - route_name: dblog.page_not_found
   - route_name: dblog.access_denied
-  - route_name: gs_billing.revenue
-  - route_name: gs_crm.attribution
-  - route_name: gs_marketing.dashboard
 tips:
   intro:
     id: intro
@@ -32,7 +29,7 @@ tips:
     body: The status report is the first place to look if a module or cron run failed. Recent log messages (the database log) lists errors and notices. The two top-errors reports summarise missing pages and denied requests -- those pages should load, not fail.
     weight: 2
     position: top
-    selector: .admin-list
+    selector: .gs-linklist, .admin-list
   table:
     id: table
     plugin: text

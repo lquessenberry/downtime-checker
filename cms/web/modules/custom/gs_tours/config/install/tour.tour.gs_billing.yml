@@ -21,7 +21,7 @@ tips:
     body: Plans and coupons in this list are what visitors see on the public /pricing page. Subscriptions, invoices and payments have their own lists next to this one. Staging uses test or manual payments only -- never a live Stripe key, and never a real charge.
     weight: 1
     position: bottom
-    selector: h1.gs-title
+    selector: .view-id-gs_admin_plans
   tabs:
     id: tabs
     plugin: text
@@ -69,4 +69,4 @@ tips:
     body: Reports, Subscriptions and revenue summarises monthly recurring revenue, subscribers by plan, open invoices, sign-ups and churn. Use it to check staging figures; it is not a live finance system.
     weight: 7
     position: top
-    selector: .gs-content
+    selector: .gs-table, table

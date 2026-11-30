@@ -58,7 +58,7 @@ tips:
     body: Each group on this page is the same set of tools as the navigation, with a short description. Prefer the type-specific lists under Content (Layers, Sources, Pins, Wiring) when you are working in one area.
     weight: 6
     position: top
-    selector: .admin-list
+    selector: .gs-linklist, .admin-list
   tours:
     id: tours
     plugin: text

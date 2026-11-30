@@ -24,3 +24,35 @@ function gs_tours_update_11001(): string {
   gs_tours_grant_access();
   return (string) t("Granted the Access tour permission to editorial and staff roles.");
 }
+
+/**
+ * Reimport shipped tours so selector and route fixes apply on existing sites.
+ */
+function gs_tours_update_11002(): string {
+  $dir = dirname(__FILE__) . '/config/install';
+  $storage = \Drupal::entityTypeManager()->getStorage('tour');
+  $updated = [];
+  foreach (glob($dir . '/tour.tour.*.yml') ?: [] as $file) {
+    $data = \Drupal\Core\Serialization\Yaml::decode((string) file_get_contents($file));
+    $id = $data['id'] ?? '';
+    if ($id === '') {
+      continue;
+    }
+    $tour = $storage->load($id);
+    if (!$tour) {
+      continue;
+    }
+    foreach (['label', 'module', 'status', 'routes', 'tips'] as $key) {
+      if (array_key_exists($key, $data)) {
+        $tour->set($key, $data[$key]);
+      }
+    }
+    $tour->save();
+    $updated[] = $id;
+  }
+  sort($updated);
+  return (string) t('Updated @count shipped tours (@ids).', [
+    '@count' => count($updated),
+    '@ids' => implode(', ', $updated),
+  ]);
+}
