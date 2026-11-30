@@ -93,6 +93,21 @@ $acct->save();
 $ok('activating an account sends no core mail', _user_mail_notify('status_activated', $acct) === NULL);
 $acct->delete();
 
+// update.settings / uid 1 example.com leftovers, branded core templates.
+gs_core_apply_mail_hygiene();
+$notify = \Drupal::config('update.settings')->get('notification.emails') ?? [];
+$bad_notify = array_filter(is_array($notify) ? $notify : [], static fn ($e) => is_string($e) && preg_match('/@example\.(com|org|net)$/i', $e));
+$ok('update notification emails have no example.com address', $bad_notify === [], json_encode($notify));
+$uid1 = User::load(1);
+$ok('uid 1 is not on an example.com address', $uid1 && !preg_match('/@example\.(com|org|net)$/i', (string) $uid1->getEmail()), $uid1 ? (string) $uid1->getEmail() : 'missing');
+$reset = (string) \Drupal::config('user.mail')->get('password_reset.body');
+$ok('password reset template is branded Global Status and keeps the login token', str_contains($reset, 'Global Status') && str_contains($reset, '[user:one-time-login-url]') && str_contains($reset, 'Hi [user:display-name]'));
+$blocked = (string) \Drupal::config('user.mail')->get('status_blocked.body');
+$canceled = (string) \Drupal::config('user.mail')->get('cancel_confirm.body');
+$created = (string) \Drupal::config('user.mail')->get('register_admin_created.body');
+$ok('blocked, cancel and admin-created templates are branded Global Status', str_contains($blocked, 'Global Status') && str_contains($canceled, 'Global Status') && str_contains($created, 'Global Status') && str_contains($created, '[user:one-time-login-url]'));
+$ok('mail hygiene is idempotent', gs_core_apply_mail_hygiene() === 'Mail hygiene already set.');
+
 echo "$count tests, $fails failed\n";
 if ($fails) {
   throw new \RuntimeException("$fails mail test(s) failed");

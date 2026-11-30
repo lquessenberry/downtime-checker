@@ -33,7 +33,7 @@ $ok('Subject is the welcome subject', $preview['subject'] === WelcomeMail::SUBJE
 $ok('Dry-run text has the placeholder', str_contains($preview['text'], WelcomeMail::PLACEHOLDER));
 $ok('Dry-run HTML has the placeholder', str_contains($preview['html'], WelcomeMail::PLACEHOLDER));
 $ok('Dry-run text does not contain a reset path', !str_contains($preview['text'], 'user/reset') && !str_contains($preview['html'], 'user/reset'));
-$ok('Body is from Lee and names the CMS areas', str_contains($preview['text'], 'Lee here') && str_contains($preview['text'], 'layers and categories') && str_contains($preview['text'], 'Nuke Simulator catalog') && str_contains($preview['text'], 'licences') && str_contains($preview['text'], 'CRM'));
+$ok('Body is in a Global Status voice and names the CMS areas', str_contains($preview['text'], 'A Drupal administrator account is ready for you') && !str_contains($preview['text'], 'Lee here') && str_ends_with(rtrim($preview['text']), 'Global Status') && str_contains($preview['html'], 'Global Status') && !str_contains($preview['html'], 'Lee here') && str_contains($preview['text'], 'layers and categories') && str_contains($preview['text'], 'Nuke Simulator catalog') && str_contains($preview['text'], 'licences') && str_contains($preview['text'], 'CRM'));
 $ok('Body explains how to start tours', str_contains($preview['text'], 'Start tour') && str_contains($preview['text'], 'Alt+T') && str_contains($preview['text'], '?tour=1'));
 $ok('Body lists the first and last recommended tours', str_contains($preview['text'], 'Admin dashboard and toolbar') && str_contains($preview['text'], 'Reports'));
 $ok('Body links the walkthrough docs', str_contains($preview['text'], WelcomeMail::WALKTHROUGH) && str_contains($preview['html'], WelcomeMail::WALKTHROUGH));
@@ -57,6 +57,23 @@ $fake_user = User::create([
 $fake_user->save();
 $ok('Greeting defaults to Will from will.c.casey… email', $sender->greetingName($fake_user) === 'Will');
 $ok('Greeting override wins', $sender->greetingName($fake_user, 'William') === 'William');
+
+$lee_user = User::create([
+  'name' => 'lquessenberry_test_' . uniqid(),
+  'mail' => 'someone.local-part@example-x.org',
+  'status' => 0,
+]);
+$lee_user->save();
+$ok('Greeting override can be a first name such as Lee', $sender->greetingName($lee_user, 'Lee') === 'Lee');
+$single = User::create([
+  'name' => 'singlelocal_test_' . uniqid(),
+  'mail' => 'singlelocalpart@example-x.org',
+  'status' => 0,
+]);
+$single->save();
+$ok('A single-token email local part is not treated as a given name', $sender->greetingName($single) !== 'Singlelocalpart');
+$lee_preview = $mail->render('Lee', WelcomeMail::PLACEHOLDER);
+$ok('Hi Lee greeting works with the generic signature', str_starts_with($lee_preview['text'], "Hi Lee,") && str_contains($lee_preview['html'], 'Hi Lee,') && str_contains($lee_preview['text'], 'Global Status') && !str_contains($lee_preview['text'], 'Lee here'));
 
 $dir = sys_get_temp_dir() . '/gs-welcome-' . uniqid();
 $sender->writePreview($dir . '/preview', $sender->render($fake_user, WelcomeMail::PLACEHOLDER));
@@ -84,6 +101,8 @@ $role = Role::load('administrator');
 $ok('Administrator role is installed from gs_core config and is_admin', $role && $role->isAdmin() && $role->label() === 'Administrator');
 
 $fake_user->delete();
+$lee_user->delete();
+$single->delete();
 
 // Anonymous visitors still cannot open mail settings (unchanged).
 $k = \Drupal::service('http_kernel');

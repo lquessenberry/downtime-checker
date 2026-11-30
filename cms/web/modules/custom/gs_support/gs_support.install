@@ -1,0 +1,55 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for gs_support.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Add the Email and accounts testing wiki page from seed.
+ */
+function gs_support_update_11001(): string {
+  return gs_support_upsert_wiki_from_seed('ops-email-and-accounts');
+}
+
+/**
+ * Create or update one staff wiki page from seed/wiki.json.
+ */
+function gs_support_upsert_wiki_from_seed(string $id): string {
+  $path = dirname(__FILE__) . '/seed/wiki.json';
+  $raw = @file_get_contents($path);
+  if ($raw === FALSE) {
+    throw new \RuntimeException('gs_support seed/wiki.json is missing.');
+  }
+  $data = json_decode($raw, TRUE);
+  $item = NULL;
+  foreach ($data['items'] ?? [] as $row) {
+    if (($row['id'] ?? '') === $id) {
+      $item = $row;
+      break;
+    }
+  }
+  if (!$item) {
+    throw new \RuntimeException("Wiki seed item {$id} was not found.");
+  }
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $existing = $storage->loadByProperties([
+    'type' => 'gs_wiki_page',
+    'field_machine_name' => $id,
+  ]);
+  $node = $existing ? reset($existing) : $storage->create(['type' => 'gs_wiki_page']);
+  $node->setTitle((string) $item['label']);
+  $node->set('field_machine_name', $id);
+  $node->set('field_body_md', (string) $item['body']);
+  $node->set('field_wiki_space', (string) ($item['space'] ?? 'operations'));
+  $node->set('field_audience', (string) ($item['audience'] ?? 'staff'));
+  $node->set('field_weight', (int) ($item['weight'] ?? 0));
+  $node->setPublished();
+  $node->setOwnerId(1);
+  $node->save();
+  return $existing
+    ? "Updated wiki page {$id}."
+    : "Created wiki page {$id}.";
+}
