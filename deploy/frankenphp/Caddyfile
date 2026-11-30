@@ -236,6 +236,21 @@
 		header @assets Cache-Control "public, max-age=86400"
 		@shell path / /index.html /cesium.js /cesium.css /extra-layers.css /blast.js /quakes.js /sats.js /spaceweather.js /mushroom-cloud.js /effects-radius.js /infra.js /firearms.js /ccw.js /militias.js /internet.js /tfr.js /delays.js /airquality.js /powerlines.js /paranormal.js /geocoder.js /nearby.js /welcome.js /extra-layers-registry.js /extra-layers.js /custom-packs-loader.js /satellite-imagery-loader.js /live-feeds-loader.js /sdr-driver.js /sdr-dsp.worker.js /sdr-dsp2.js /sdr-layers.js /sdr-popup.js /sdr-popup.css /mesh-device.js /mesh-sim.js /community-layers.js /community-layers.css /live-cams.js /live-cams.css /hazard-sim.js /hazard-sim.css /nuke-picker.js /nuke-picker.css /sdr-sats.js /sw.js /manifest.webmanifest
 		header @shell Cache-Control "no-cache"
+		# Framing (WOR-33): the page may only be framed by itself, except in CMS
+		# live preview (?preview=1), where the CMS admin origin may frame it
+		# too. The preview token travels in the URL fragment, never the query.
+		@pagePreview {
+			path / /index.html
+			query preview=1
+		}
+		@pageNormal {
+			path / /index.html
+			not query preview=1
+		}
+		header @pagePreview Content-Security-Policy "frame-ancestors 'self' {$GS_CMS_PREVIEW_ORIGIN:https://globalstatus-cms-stage.fly.dev}"
+		header @pagePreview Cache-Control "no-store"
+		header @pageNormal Content-Security-Policy "frame-ancestors 'self'"
+		header @pageNormal X-Frame-Options "SAMEORIGIN"
 		file_server {
 			precompressed zstd br gzip
 		}

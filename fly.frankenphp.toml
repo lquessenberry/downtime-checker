@@ -12,6 +12,8 @@ primary_region = 'dfw'
   # Stage only: poller job cadences come from the CMS export (runtime.json);
   # unset or unreachable means the built-in table in poll-cache.php.
   GS_CMS_RUNTIME = 'https://globalstatus-cms-stage.fly.dev/api/v1/'
+  # CMS live preview: the only origin allowed to frame the app (?preview=1).
+  GS_CMS_PREVIEW_ORIGIN = 'https://globalstatus-cms-stage.fly.dev'
 
 [http_service]
   internal_port = 8080

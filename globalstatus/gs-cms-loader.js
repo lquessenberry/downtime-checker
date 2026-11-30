@@ -42,7 +42,16 @@
     try { return /[?&]cms=0\b/.test(root.location.search); } catch (e) { return false; }
   }
 
+  // Live preview from the CMS admin (gs-cms-preview.js, loaded first): draft
+  // data lives in this tab's sessionStorage only and never touches the
+  // public cache below.
+  function preview() {
+    var P = root.GsCmsPreview;
+    return P && P.active === true ? P : null;
+  }
+
   function readStore() {
+    if (preview()) return preview().store();
     try {
       var s = JSON.parse(root.localStorage.getItem(STORE) || "null");
       return s && s.v === 1 && s.base === base() ? s : null;
@@ -50,6 +59,7 @@
   }
 
   function writeStore(s) {
+    if (preview()) { preview().saveBase(s); return; }
     try { root.localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) { /* quota: keep bundled */ }
   }
 
@@ -314,7 +324,7 @@
       .finally(function () { if (t) clearTimeout(t); });
   }
 
-  var cached = disabled() || !base() ? null : readStore();
+  var cached = disabled() || (!base() && !preview()) ? null : readStore();
   var api = {
     base: base(),
     revision: cached ? cached.revision : null,
@@ -384,6 +394,8 @@
     layerOff: layerOff,
     applyOrder: applyOrder,
     refresh: refresh,
+    /** Preview only (gs-cms-preview.js): apply a draft store to the page now. */
+    applyPreview: function (s) { return preview() ? applyPreview(s) : null; },
     /** Versioned third-party licence set from the CMS export, or null. */
     acknowledgement: function () {
       var s = readStore();
@@ -393,7 +405,7 @@
 
   if (cached && validRegistry(cached.registry)) {
     root.GSX_CMS_REGISTRY = cached.registry;
-    api.source = "cms-cache";
+    api.source = preview() ? "cms-preview" : "cms-cache";
   }
   // Sidebar names from Drupal, next visit on (the sidebar above this script is parsed).
   if (cached && !disabled()) {
@@ -411,7 +423,70 @@
     return s;
   }
 
+  // Store shape shared by the public export and the preview snapshot.
+  // res: [registry, layers, runtime, i18n.en, groups, acknowledgement].
+  function toStore(baseUrl, revision, cfgFiles, res) {
+    if (!validRegistry(res[0])) throw new Error("bad registry");
+    var layers = {}, legacy = {};
+    (res[1].items || []).forEach(function (l) {
+      layers[l.key] = { key: l.key, name: l.name, group: l.group, color: l.color, swatch: l.swatch,
+        credit: l.credit, credit_url: l.credit_url, refresh: l.refresh, locked: l.locked,
+        min_tier: l.min_tier, in_picker: l.in_picker, weight: typeof l.weight === "number" ? l.weight : null };
+      if (l.legacy_key) legacy[l.group + ":" + l.legacy_key] = layers[l.key];
+    });
+    var files = {};
+    Object.keys(cfgFiles || {}).forEach(function (k) { files[k] = cfgFiles[k].path; });
+    var s = { v: 1, base: baseUrl, revision: revision, files: files, registry: res[0], layers: layers, legacy: legacy };
+    var rt = pickRuntime(res[2]);
+    s.ui = pickUi(res[3]);
+    s.flags = rt.flags;
+    s.basemaps = rt.basemaps;
+    s.hidden = rt.hidden;
+    s.labels = rt.labels;
+    s.stations = rt.stations;
+    s.groups = pickGroups(res[4]);
+    s.groupWeights = pickGroupWeights(res[4]);
+    s.acknowledgement = pickAck(res[5]);
+    return s;
+  }
+
+  // Preview: the draft catalog from the CMS preview API (no cache, no ETag).
+  // Pins stay bundled (files is empty, so packUrl falls back).
+  function previewRefresh() {
+    var P = preview();
+    return P.snapshot().then(function (snap) {
+      var f = snap && snap.files;
+      if (!f) throw new Error("bad preview snapshot");
+      var s = toStore("", snap.revision, null, [f.registry, f.layers, f.runtime, f["i18n.en"], f.groups, f.acknowledgement]);
+      s.preview = { rev: snap.rev, drafts: snap.drafts === true };
+      writeStore(s);
+      return applyPreview(readStore());
+    }).catch(function (e) {
+      if (root.console && root.console.debug) root.console.debug("gs-cms preview: keeping what is shown", e && e.message);
+      return null;
+    });
+  }
+
+  // Applies a store to the running page without a reload: sidebar names,
+  // hidden toggles, order and the page title. Other values are read when the
+  // app next asks for them (str, flag, basemap...) or on reload.
+  function applyPreview(s) {
+    if (!s || !validRegistry(s.registry)) return null;
+    cached = s;
+    root.GSX_CMS_REGISTRY = s.registry;
+    api.revision = s.revision;
+    api.source = "cms-preview";
+    var n = { names: 0, hidden: 0, order: 0 };
+    try { n.names = applyNames(doc); } catch (e) { /* keep page */ }
+    try { n.hidden = applyHidden(doc); } catch (e) { /* keep page */ }
+    try { n.order = applyOrder(doc); } catch (e) { /* keep page */ }
+    if (doc && api.str("site.title", "")) doc.title = api.str("site.title", "");
+    api.lastApplied = n;
+    return emitCms(s);
+  }
+
   function refresh() {
+    if (preview()) return previewRefresh();
     if (!api.base || disabled() || typeof root.fetch !== "function") return Promise.resolve(null);
     return getJSON(api.base + "app-config.json").then(function (cfg) {
       if (!cfg || cfg.api !== "v1" || !cfg.files || !cfg.files.registry) throw new Error("bad app-config");
@@ -425,27 +500,7 @@
         optional(cfg, "groups"),
         optional(cfg, "acknowledgement"),
       ]).then(function (res) {
-        if (!validRegistry(res[0])) throw new Error("bad registry");
-        var layers = {}, legacy = {};
-        (res[1].items || []).forEach(function (l) {
-          layers[l.key] = { key: l.key, name: l.name, group: l.group, color: l.color, swatch: l.swatch,
-            credit: l.credit, credit_url: l.credit_url, refresh: l.refresh, locked: l.locked,
-            min_tier: l.min_tier, in_picker: l.in_picker, weight: typeof l.weight === "number" ? l.weight : null };
-          if (l.legacy_key) legacy[l.group + ":" + l.legacy_key] = layers[l.key];
-        });
-        var files = {};
-        Object.keys(cfg.files).forEach(function (k) { files[k] = cfg.files[k].path; });
-        var s = { v: 1, base: api.base, revision: cfg.revision, files: files, registry: res[0], layers: layers, legacy: legacy };
-        var rt = pickRuntime(res[2]);
-        s.ui = pickUi(res[3]);
-        s.flags = rt.flags;
-        s.basemaps = rt.basemaps;
-        s.hidden = rt.hidden;
-        s.labels = rt.labels;
-        s.stations = rt.stations;
-        s.groups = pickGroups(res[4]);
-        s.groupWeights = pickGroupWeights(res[4]);
-        s.acknowledgement = pickAck(res[5]);
+        var s = toStore(api.base, cfg.revision, cfg.files, res);
         writeStore(s);
         return emitCms(s);
       });
@@ -457,7 +512,8 @@
 
   root.GsCms = api;
   // Revalidate after the globe is up; never compete with first paint.
-  if (api.base && !disabled()) {
+  // In preview, gs-cms-preview.js asks for the draft catalog itself.
+  if (api.base && !disabled() && !preview()) {
     var go = function () {
       // Cesium keeps the main thread busy, so idle may never come: cap the wait.
       if (root.requestIdleCallback) root.requestIdleCallback(refresh, { timeout: 5000 });

@@ -1664,7 +1664,11 @@
        globe never waits on the CMS waking. Missing mirror or empty content =
        bundled catalogs only; ?cms=0 turns it off. -->
   <meta name="gs-cms-base" content="/cms/v1/" />
-  <script src="/gs-cms-loader.js?v=20261130cms9"></script>
+  <!-- Live preview from the CMS admin (only with ?preview=1 and a token from
+       the CMS; the server then allows framing by this origin only). -->
+  <meta name="gs-cms-preview-origin" content="https://globalstatus-cms-stage.fly.dev" />
+  <script src="/gs-cms-preview.js?v=20261130pv1"></script>
+  <script src="/gs-cms-loader.js?v=20261130cms10"></script>
   <script src="/gs-licence-ack.js?v=20261130a"></script>
   <script src="/extra-layers-registry.js?v=20261127b"></script>
   <script src="/extra-layers.js?v=20261127b"></script>
