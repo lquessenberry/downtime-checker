@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_request_budget
+  - node.type.gs_job
+id: node.gs_job.field_request_budget
+field_name: field_request_budget
+entity_type: node
+bundle: gs_job
+label: Request budget per day
+description: 'The most upstream requests a day this job may make. adsb.lol allows about 500. <span class="gs-more">Example: <code>500</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

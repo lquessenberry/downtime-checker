@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: Stream / receiver
+type: gs_stream
+description: 'One listenable or watchable source on the map: a trunked scanner system (OpenMHz), a WebSDR receiver, a broadcast stream.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

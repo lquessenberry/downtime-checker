@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_rollout_percent
+  - node.type.gs_feature_flag
+id: node.gs_feature_flag.field_rollout_percent
+field_name: field_rollout_percent
+entity_type: node
+bundle: gs_feature_flag
+label: Rollout (%)
+description: 'Share of visitors who get the feature when it is on, 0 to 100. Leave empty for everyone. <span class="gs-more">Example: <code>100</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

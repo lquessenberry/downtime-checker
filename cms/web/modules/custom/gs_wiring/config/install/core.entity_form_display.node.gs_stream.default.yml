@@ -1,0 +1,102 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_stream.field_bands
+  - field.field.node.gs_stream.field_geo
+  - field.field.node.gs_stream.field_layers
+  - field.field.node.gs_stream.field_machine_name
+  - field.field.node.gs_stream.field_notes
+  - field.field.node.gs_stream.field_place
+  - field.field.node.gs_stream.field_provider
+  - field.field.node.gs_stream.field_status
+  - field.field.node.gs_stream.field_stream_kind
+  - field.field.node.gs_stream.field_url
+  - node.type.gs_stream
+  module:
+  - geofield
+  - link
+  - options
+  - text
+id: node.gs_stream.default
+targetEntityType: node
+bundle: gs_stream
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_stream_kind:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_url:
+    type: link_default
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_geo:
+    type: geofield_latlon
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_place:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_bands:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_provider:
+    type: entity_reference_autocomplete
+    weight: 6
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_layers:
+    type: entity_reference_autocomplete
+    weight: 7
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

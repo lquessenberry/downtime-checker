@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_job
+  - node.type.gs_endpoint
+  - node.type.gs_job
+id: node.gs_endpoint.field_job
+field_name: field_job
+entity_type: node
+bundle: gs_endpoint
+label: Filled by job
+description: 'The poller job that writes this endpoint&#039;s data. Leave empty for static files and proxies. <span class="gs-more">Example: <code>Poller: aircraft</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_job: gs_job
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_machine_name
+  - node.type.gs_stream
+id: node.gs_stream.field_machine_name
+field_name: field_machine_name
+entity_type: node
+bundle: gs_stream
+label: Machine name
+description: The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. <span class="gs-more">Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type.</span>
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

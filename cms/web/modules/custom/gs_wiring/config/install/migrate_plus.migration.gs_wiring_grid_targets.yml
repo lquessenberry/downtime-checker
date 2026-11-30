@@ -1,0 +1,72 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+id: gs_wiring_grid_targets
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+- gs_wiring
+migration_group: gs_wiring
+label: Grid scanner targets
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - seed/grid_targets.json
+  item_selector: items
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: label
+    label: label
+    selector: label
+  - name: domain
+    label: domain
+    selector: domain
+  - name: country
+    label: country
+    selector: country
+  - name: category
+    label: category
+    selector: category
+  - name: kind
+    label: kind
+    selector: kind
+  ids:
+    id:
+      type: string
+process:
+  type:
+    plugin: default_value
+    default_value: gs_grid_target
+  uid:
+    plugin: default_value
+    default_value: 1
+  status:
+    plugin: default_value
+    default_value: 1
+  title:
+  - plugin: substr
+    source: label
+    start: 0
+    length: 255
+  field_machine_name: id
+  field_domain: domain
+  field_country: country
+  field_grid_category: category
+  field_target_kind: kind
+  field_status:
+    plugin: default_value
+    default_value: active
+destination:
+  plugin: entity:node
+  default_bundle: gs_grid_target
+migration_dependencies:
+  required: []
+  optional: []

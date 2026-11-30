@@ -1,0 +1,220 @@
+{
+ "items": [
+  {
+   "id": "aggregator",
+   "label": "Aggregator"
+  },
+  {
+   "id": "archive",
+   "label": "Archive"
+  },
+  {
+   "id": "aviation",
+   "label": "Aviation"
+  },
+  {
+   "id": "bbs",
+   "label": "Bbs"
+  },
+  {
+   "id": "books",
+   "label": "Books"
+  },
+  {
+   "id": "cameras",
+   "label": "Cameras"
+  },
+  {
+   "id": "classic",
+   "label": "Classic"
+  },
+  {
+   "id": "community",
+   "label": "Community"
+  },
+  {
+   "id": "conflict",
+   "label": "Conflict"
+  },
+  {
+   "id": "directory",
+   "label": "Directory"
+  },
+  {
+   "id": "disasters",
+   "label": "Disasters"
+  },
+  {
+   "id": "emergency",
+   "label": "Emergency"
+  },
+  {
+   "id": "energy",
+   "label": "Energy"
+  },
+  {
+   "id": "environment",
+   "label": "Environment"
+  },
+  {
+   "id": "firearms",
+   "label": "Firearms"
+  },
+  {
+   "id": "gemini",
+   "label": "Gemini"
+  },
+  {
+   "id": "gopher",
+   "label": "Gopher"
+  },
+  {
+   "id": "government",
+   "label": "Government"
+  },
+  {
+   "id": "health",
+   "label": "Health"
+  },
+  {
+   "id": "history",
+   "label": "History"
+  },
+  {
+   "id": "hosting",
+   "label": "Hosting"
+  },
+  {
+   "id": "http",
+   "label": "Http"
+  },
+  {
+   "id": "infrastructure",
+   "label": "Infrastructure"
+  },
+  {
+   "id": "internet",
+   "label": "Internet"
+  },
+  {
+   "id": "lynx",
+   "label": "Lynx"
+  },
+  {
+   "id": "maritime",
+   "label": "Maritime"
+  },
+  {
+   "id": "mesh",
+   "label": "Mesh"
+  },
+  {
+   "id": "minimal",
+   "label": "Minimal"
+  },
+  {
+   "id": "news",
+   "label": "News"
+  },
+  {
+   "id": "nuclear",
+   "label": "Nuclear"
+  },
+  {
+   "id": "offline",
+   "label": "Offline"
+  },
+  {
+   "id": "performance",
+   "label": "Performance"
+  },
+  {
+   "id": "power-grid",
+   "label": "Power grid"
+  },
+  {
+   "id": "proxy",
+   "label": "Proxy"
+  },
+  {
+   "id": "public-domain",
+   "label": "Public domain"
+  },
+  {
+   "id": "radio",
+   "label": "Radio"
+  },
+  {
+   "id": "reference",
+   "label": "Reference"
+  },
+  {
+   "id": "retro",
+   "label": "Retro"
+  },
+  {
+   "id": "rfc",
+   "label": "Rfc"
+  },
+  {
+   "id": "rss",
+   "label": "Rss"
+  },
+  {
+   "id": "sdr",
+   "label": "Sdr"
+  },
+  {
+   "id": "search",
+   "label": "Search"
+  },
+  {
+   "id": "space",
+   "label": "Space"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "standards",
+   "label": "Standards"
+  },
+  {
+   "id": "tech",
+   "label": "Tech"
+  },
+  {
+   "id": "terminal",
+   "label": "Terminal"
+  },
+  {
+   "id": "text",
+   "label": "Text"
+  },
+  {
+   "id": "text-only",
+   "label": "Text only"
+  },
+  {
+   "id": "tilde",
+   "label": "Tilde"
+  },
+  {
+   "id": "transportation",
+   "label": "Transportation"
+  },
+  {
+   "id": "unix",
+   "label": "Unix"
+  },
+  {
+   "id": "weather",
+   "label": "Weather"
+  },
+  {
+   "id": "wiki",
+   "label": "Wiki"
+  }
+ ]
+}

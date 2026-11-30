@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_verified
+  - node.type.gs_feed
+id: node.gs_feed.field_verified
+field_name: field_verified
+entity_type: node
+bundle: gs_feed
+label: Verified
+description: Ticked once someone confirmed it is official, keyless and returns RSS/Atom. Unverified feeds are never exported.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

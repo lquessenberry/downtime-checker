@@ -12,6 +12,9 @@ drush site:install minimal --site-name="Global Status CMS" \
 drush en gs_core -y
 drush en gs_admin_ux -y   # gs_admin admin theme + gestures + media library widgets
 drush migrate:import --group=gs_seed --execute-dependencies
+drush en gs_wiring -y
+drush migrate:import --group=gs_wiring --execute-dependencies
+drush php:script /app/scripts/drush/link-licenses.php
 drush role:perm:add anonymous 'access content'
 gs-backup first-install
 drush user:login --uri="$URI"

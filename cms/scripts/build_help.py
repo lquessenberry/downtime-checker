@@ -24,7 +24,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 MOD = ROOT / "cms" / "web" / "modules" / "custom" / "gs_core"
 CATALOG = MOD / "help" / "editor-help.yml"
-DIRS = [MOD / "config" / "install", MOD / "config" / "optional"]
+CUSTOM = ROOT / "cms" / "web" / "modules" / "custom"
+# Every gs_* module's config gets help from the merged catalog (gs_core first,
+# then each module's own help/editor-help.yml).
+DIRS = [d for m in sorted(CUSTOM.glob("gs_*")) for d in (m / "config" / "install", m / "config" / "optional") if d.is_dir()]
 GUIDE = ROOT / "cms" / "docs" / "EDITOR-GUIDE.md"
 
 # Base fields shown on each entity form (core widgets), with their form labels.
@@ -40,8 +43,27 @@ BASE = {
 ENTITY_LABEL = {"node": "Content", "taxonomy_term": "Vocabularies", "media": "Media", "user": "People"}
 
 
+def merge(base, more):
+    for key in ("bundles", "terms"):
+        for k, v in (more.get(key) or {}).items():
+            base.setdefault(key, {}).setdefault(k, {})
+            for kk, vv in v.items():
+                base[key][k].setdefault(kk, vv)
+    for k, v in (more.get("readonly") or {}).items():
+        base.setdefault("readonly", {})[k] = v
+    for ent, fields in (more.get("common") or {}).items():
+        base.setdefault("common", {}).setdefault(ent, {})
+        for kk, vv in fields.items():
+            base["common"][ent].setdefault(kk, vv)
+    return base
+
+
 def load():
-    return yaml.safe_load(CATALOG.read_text())
+    cat = yaml.safe_load(CATALOG.read_text())
+    for extra in sorted(CUSTOM.glob("*/help/editor-help.yml")):
+        if extra.resolve() != CATALOG.resolve():
+            cat = merge(cat, yaml.safe_load(extra.read_text()) or {})
+    return cat
 
 
 def entry(cat, entity, bundle, field):

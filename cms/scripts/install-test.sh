@@ -19,6 +19,10 @@ $DRUSH en gs_admin_ux -y >/dev/null 2>&1
 echo "gs_admin_ux enabled, admin theme: $($DRUSH config:get system.theme admin --format=string 2>/dev/null)"
 $DRUSH migrate:import --group=gs_seed --execute-dependencies 2>&1 | grep -v -i password | tail -20
 $DRUSH migrate:status --group=gs_seed --fields=id,total,imported,unprocessed
+# Wiring: endpoints, jobs, streams, playlists, basemaps, flags, UI text, grid targets, resources, feeds.
+$DRUSH en gs_wiring -y >/dev/null 2>&1
+$DRUSH migrate:import --group=gs_wiring --execute-dependencies 2>&1 | grep -E "Processed" | sed "s/.*Processed/Processed/"
+$DRUSH php:script scripts/drush/link-licenses.php
 # Anonymous read access for the public, read-only API.
 $DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
 $DRUSH php:eval '

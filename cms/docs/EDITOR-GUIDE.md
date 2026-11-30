@@ -21,6 +21,16 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Layer](#layer)
 - [Simulator](#simulator)
 - [Pin / historical event](#pin--historical-event)
+- [API endpoint](#api-endpoint)
+- [Job / cron / runner](#job--cron--runner)
+- [Stream / receiver](#stream--receiver)
+- [Station playlist](#station-playlist)
+- [Basemap / imagery](#basemap--imagery)
+- [Feature flag](#feature-flag)
+- [UI text](#ui-text)
+- [Grid scanner target](#grid-scanner-target)
+- [Resource (library)](#resource-library)
+- [News / RSS feed](#news--rss-feed)
 - [Layer group](#layer-group)
 - [Language](#language)
 - [Region](#region)
@@ -265,6 +275,291 @@ A pin is one curated point on the globe, such as a historical event (Trinity tes
 | **Order in its layer** `field_weight` | The pin's position in its layer's list. Lower numbers come first; the import keeps the app's original order. | `0` |
 | **End year** `field_year_end` | The year it ended, if it spans years. Leave empty for single events. | `1945` |
 | **Start year (negative = BCE)** `field_year_start` | The year it started, as a number for timelines and sorting. Use negative numbers for BCE. | `1945` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## API endpoint
+
+_Content, `gs_endpoint`_
+
+One URL the app or the poller serves, like /api/aircraft. Records what it returns, which job fills it and how long browsers may cache it, so routes stop living only in router.php.
+
+**Checklist**
+
+- [ ] Path starts with /api/ (or /jsonapi on the CMS)
+- [ ] Snapshot endpoints name the job that fills them
+- [ ] Write endpoints are never public
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Browser cache (seconds)** `field_cache_seconds` | How long browsers and the CDN may keep a copy. Snapshots use 60; static files can use an hour (3600). | `60` |
+| **Kind** `field_endpoint_kind` | What the endpoint does. Snapshot means a poller job writes the file and the endpoint serves it. | `snapshot` |
+| **Method** `field_http_method` | GET for anything the globe reads; POST only for uploads like the community feed. | `GET` |
+| **Public** `field_is_public` | Ticked when visitors' browsers may call it. Write and control endpoints should stay unticked. |  |
+| **Filled by job** `field_job` | The poller job that writes this endpoint's data. Leave empty for static files and proxies. | `Poller: aircraft` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Path** `field_path` | The URL path the app requests, starting with a slash. | `/api/aircraft` |
+| **Upstream sources** `field_sources` | The data sources behind this endpoint, for credits and license checks. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Job / cron / runner
+
+_Content, `gs_job`_
+
+One scheduled task: a poller job, the cron tick, a GitHub Actions schedule or a CMS task. The poller reads cadences from the CMS export, and the CMS refuses cadences faster than the limits.
+
+**Checklist**
+
+- [ ] Cadence is 300 s or more (900 s for military aircraft and GPS jamming)
+- [ ] adsb.lol jobs stay within about 500 requests a day
+- [ ] GitHub schedules are changed in the workflow file, not here
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Cadence (seconds)** `field_cadence_seconds` | How often the job runs, in seconds. Leave empty for cron-expression schedules. The CMS refuses anything below the job's minimum: 300 s for every poller, 900 s for military aircraft and GPS jamming. | `300` |
+| **Enabled** `field_enabled` | Untick to pause the job without deleting it. The poller skips disabled jobs. |  |
+| **Kind** `field_job_kind` | What sort of task this is. Poller jobs write a snapshot file the app serves. | `poller` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Minimum cadence (seconds)** `field_min_cadence_seconds` | The fastest this job may ever run. Set by policy; only raise it. | `900` |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Request budget per day** `field_request_budget` | The most upstream requests a day this job may make. adsb.lol allows about 500. | `500` |
+| **Runs on** `field_runs_on` | Where the task runs, so you know which deploy picks up a change. | `stage_poller` |
+| **Schedule (cron or note)** `field_schedule` | A cron expression or a plain note for tasks that are not interval-based. | `*/5 * * * *` |
+| **Sources it polls** `field_sources` | The upstream data sources this job requests. |  |
+| **Snapshot path** `field_storage_path` | Where the job writes its output, relative to globalstatus/. | `data/aircraft.json` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Stream / receiver
+
+_Content, `gs_stream`_
+
+One listenable or watchable source on the map: a trunked scanner system (OpenMHz), a WebSDR receiver, a broadcast stream. Shown in the radio layers.
+
+**Checklist**
+
+- [ ] URL opens the public player, not a private feed
+- [ ] Location is the receiver or system area, never a person's address
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Bands / frequencies** `field_bands` | One band or frequency range per line, as the receiver lists it. | `0.000–29.160 MHz · Mini-Whip` |
+| **Location** `field_geo` | Where the receiver or system is. Use the city or county center, never a private address. | `POINT (-86.89 40.39)` |
+| **Layers** `field_layers` | The globe layers that show this stream. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Place label** `field_place` | The place name shown with the marker. | `Tippecanoe County, IN` |
+| **Provider** `field_provider` | Who publishes the stream directory, for the credit line. | `OpenMHz` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Kind** `field_stream_kind` | What sort of stream this is; it decides the layer and the icon. | `scanner_system` |
+| **Player URL** `field_url` | The public page or stream URL visitors open. Never a URL that needs a login or a private key. | `https://openmhz.com/system/tippco` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Station playlist
+
+_Content, `gs_playlist`_
+
+The AM/FM stations saved for one place on the map (the radio dial popup). The site never contacts the stations; this is a saved list.
+
+**Checklist**
+
+- [ ] One station per line as 'Name | band'
+- [ ] Location is the city center
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Country** `field_country` | Country name as shown in the popup. | `Albania` |
+| **Location** `field_geo` | The city the list belongs to. | `POINT (19.82 41.33)` |
+| **Layers** `field_layers` | The layers that show this playlist. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Stations** `field_stations` | One station per line as 'Name \| band' (fm, am or ? when unknown). | `Club FM Shqiperi 100.4 \| fm` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Basemap / imagery
+
+_Content, `gs_basemap`_
+
+One choice in the globe's map style menu (street map, satellite, Sentinel-2 ...), with its tile URL, credit and license. The license decides whether it may be used in paid tiers or with ads.
+
+**Checklist**
+
+- [ ] Credit text matches the provider's attribution rules
+- [ ] License set; non-commercial imagery is never the default in paid tiers
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Kind** `field_basemap_kind` | How the globe loads it. Most are XYZ tile templates. | `xyz` |
+| **Credit** `field_credit` | The attribution shown on the globe while this basemap is on. | `© OpenStreetMap` |
+| **Startup default** `field_is_default` | Tick for the map the globe opens with. Only one basemap should be ticked. |  |
+| **License** `field_license` | The tiles' license. Pick 'Terms not yet checked' if unsure; it blocks commercial use. | `Open Database License 1.0 (ODbL)` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Max zoom level** `field_max_level` | The deepest zoom the provider serves; the globe stops requesting tiles beyond it. | `19` |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Tile URL template** `field_url_template` | The tile URL with {z}, {x} and {y} placeholders. No API keys here; keys stay in the server's secret store. | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` |
+| **Menu order** `field_weight` | Position in the map style menu; lower comes first. | `0` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Feature flag
+
+_Content, `gs_feature_flag`_
+
+An on/off switch for an app, poller or CMS feature (gating, ads, news, trial runs). Flags are exported to the app so features can be turned on without a deploy.
+
+**Checklist**
+
+- [ ] Scope is right (staging-only flags never reach production)
+- [ ] Ads and live payments stay off until Lee approves
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **On** `field_enabled` | Tick to turn the feature on for everyone in the scope. |  |
+| **Scope** `field_flag_scope` | Which part of the system reads the flag. 'Staging app only' never reaches production. | `app` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Minimum plan** `field_min_tier` | Limit the feature to a plan and above. Empty means every plan. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Rollout (%)** `field_rollout_percent` | Share of visitors who get the feature when it is on, 0 to 100. Leave empty for everyone. | `100` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## UI text
+
+_Content, `gs_ui_string`_
+
+One piece of interface text: a welcome tile title, a credit line, the page title. Editing it here changes the app's text through the export, with no code change.
+
+**Checklist**
+
+- [ ] Keep within the max length so it fits on phones
+- [ ] Use plain words, not intelligence-agency jargon, in visitor-facing text
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Language** `field_language` | The language of this text. Empty means English. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Max length** `field_max_length` | The longest the text should be before it wraps or gets cut off on a phone. | `120` |
+| **Where it appears** `field_ui_context` | The screen or file that shows this text, so editors can find it. | `welcome.js` |
+| **Text** `field_ui_text` | The words visitors see. Plain text, no HTML. | `Live aircraft, ships, airports, FAA TFRs and flight delays` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Grid scanner target
+
+_Content, `gs_grid_target`_
+
+One public website the World Grid scanner checks for downtime (governments, exchanges, utilities, transport). The scanner checks the domain; a cached favicon becomes its marker.
+
+**Checklist**
+
+- [ ] Domain only, no paths or private hosts
+- [ ] Public institutions and companies only, never a person
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Country** `field_country` | Country or section heading from the source list. | `United States` |
+| **Domain** `field_domain` | The website the scanner checks, without https://. | `nato.int` |
+| **Category** `field_grid_category` | The list it came from; it decides the scanner group. | `military` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Type** `field_target_kind` | Optional sub-type from the source list, like Airline or Airport. | `Airline` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Resource (library)
+
+_Content, `gs_resource`_
+
+A reference site from Lee's textweb knowledge commons: news, government, science and survival resources, with a mirroring tier. Feeds the Wiki and the future data services.
+
+**Checklist**
+
+- [ ] Tier matches the site's license (tier 1 only for public domain or open content)
+- [ ] At least one topic
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Section** `field_section` | The textweb catalog section it belongs to. | `News, current events, and RSS` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Topics** `field_tags` | Topics for search and the wiki. Type to pick or create one. | `news` |
+| **Mirror tier (1-4)** `field_tier` | 1 mirror fully (public domain/open), 2 metadata and excerpts, 3 links and snapshots, 4 discover only. | `1` |
+| **URL** `field_url` | The resource's public address. | `https://text.npr.org` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## News / RSS feed
+
+_Content, `gs_feed`_
+
+One first-party, keyless RSS or Atom feed for the LIVE WORLD NEWS headlines panel. Only verified official feeds are exported; the server fetches them, never the visitor's browser.
+
+**Checklist**
+
+- [ ] Official first-party feed, no key, no news.google.com wrapper
+- [ ] Tick Verified only after a 200 RSS/Atom response from the official host
+- [ ] Cadence 900 s or more
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Fetch cadence (seconds)** `field_cadence_seconds` | How often the server re-fetches the feed. 900 (15 minutes) or more. | `900` |
+| **Format** `field_feed_format` | RSS or Atom for headline feeds; GDELT for the event export. | `rss` |
+| **Language** `field_language` | The feed's language; it decides which LIVE WORLD NEWS layer shows it. | `English` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Publisher** `field_provider` | Who publishes the feed, for the credit line. |  |
+| **Regions** `field_regions` | Countries or continents the feed covers, for region filters. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Topics** `field_tags` | Topics for search and filtering. |  |
+| **Feed URL** `field_url` | The feed's address on the publisher's own site. | `https://feeds.npr.org/1001/rss.xml` |
+| **Verified** `field_verified` | Ticked once someone confirmed it is official, keyless and returns RSS/Atom. Unverified feeds are never exported. |  |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |

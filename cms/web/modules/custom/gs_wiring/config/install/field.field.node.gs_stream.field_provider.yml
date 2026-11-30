@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_provider
+  - node.type.gs_stream
+  - node.type.gs_provider
+id: node.gs_stream.field_provider
+field_name: field_provider
+entity_type: node
+bundle: gs_stream
+label: Provider
+description: 'Who publishes the stream directory, for the credit line. <span class="gs-more">Example: <code>OpenMHz</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_provider: gs_provider
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

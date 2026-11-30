@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: Grid scanner target
+type: gs_grid_target
+description: One public website the World Grid scanner checks for downtime (governments, exchanges, utilities, transport).
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

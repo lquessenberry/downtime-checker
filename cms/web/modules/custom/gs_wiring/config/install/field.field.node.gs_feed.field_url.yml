@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_url
+  - node.type.gs_feed
+  module:
+  - link
+id: node.gs_feed.field_url
+field_name: field_url
+entity_type: node
+bundle: gs_feed
+label: Feed URL
+description: 'The feed&#039;s address on the publisher&#039;s own site. <span class="gs-more">Example: <code>https://feeds.npr.org/1001/rss.xml</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 16
+field_type: link

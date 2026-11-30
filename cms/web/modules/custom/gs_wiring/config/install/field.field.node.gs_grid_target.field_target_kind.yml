@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_target_kind
+  - node.type.gs_grid_target
+id: node.gs_grid_target.field_target_kind
+field_name: field_target_kind
+entity_type: node
+bundle: gs_grid_target
+label: Type
+description: 'Optional sub-type from the source list, like Airline or Airport. <span class="gs-more">Example: <code>Airline</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_job_kind
+  - node.type.gs_job
+  module:
+  - options
+id: node.gs_job.field_job_kind
+field_name: field_job_kind
+entity_type: node
+bundle: gs_job
+label: Kind
+description: 'What sort of task this is. Poller jobs write a snapshot file the app serves. <span class="gs-more">Example: <code>poller</code></span>'
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

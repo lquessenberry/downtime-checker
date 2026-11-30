@@ -182,6 +182,7 @@
 /* Desktop tables wider than their column scroll sideways (shell.js adds the
    class plus a focusable, labelled region so keyboards can scroll it too). */
 .gs-table-scroll--x {
+  position: relative; /* contain visually-hidden sort labels, so they never widen the page */
   overflow-x: auto;
   scrollbar-width: thin;
 }
@@ -555,6 +556,13 @@ tr.gs-swipe-row.is-dragging > td {
 
     & .gs-table tbody td[data-label]::before {
       content: none;
+    }
+
+    /* Long machine keys wrap instead of widening the grid. */
+    & .gs-table tbody td.views-field-field-machine-name,
+    & .gs-table tbody td.gs-mono {
+      min-width: 8rem;
+      overflow-wrap: anywhere;
     }
 
     & .gs-row-actions__toggle {

@@ -1,0 +1,126 @@
+{
+ "items": [
+  {
+   "id": "textweb-npr-text-only",
+   "label": "NPR Text-Only",
+   "url": "https://text.npr.org",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [
+    "news",
+    "text-only",
+    "rss"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "news"
+    },
+    {
+     "id": "text-only"
+    },
+    {
+     "id": "rss"
+    }
+   ],
+   "format": "rss",
+   "language": "en",
+   "verified": false,
+   "cadence": 900
+  },
+  {
+   "id": "textweb-npr-rss",
+   "label": "NPR RSS",
+   "url": "https://feeds.npr.org/1001/rss.xml",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [
+    "rss",
+    "news"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "rss"
+    },
+    {
+     "id": "news"
+    }
+   ],
+   "format": "rss",
+   "language": "en",
+   "verified": false,
+   "cadence": 900
+  },
+  {
+   "id": "textweb-bbc-rss",
+   "label": "BBC RSS",
+   "url": "https://feeds.bbci.co.uk/news/rss.xml",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [],
+   "format": "rss",
+   "language": "en",
+   "verified": false,
+   "cadence": 900
+  },
+  {
+   "id": "textweb-guardian-world-rss",
+   "label": "Guardian world RSS",
+   "url": "https://www.theguardian.com/world/rss",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [],
+   "format": "rss",
+   "language": "en",
+   "verified": false,
+   "cadence": 900
+  },
+  {
+   "id": "textweb-rss-bridge",
+   "label": "RSS Bridge",
+   "url": "https://rss-bridge.github.io",
+   "tier": 1,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [],
+   "format": "rss",
+   "language": "en",
+   "verified": false,
+   "cadence": 900
+  },
+  {
+   "id": "textweb-freshrss",
+   "label": "FreshRSS",
+   "url": "https://freshrss.org",
+   "tier": 1,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [],
+   "format": "rss",
+   "language": "en",
+   "verified": false,
+   "cadence": 900
+  },
+  {
+   "id": "textweb-rsshub",
+   "label": "RSSHub",
+   "url": "https://rsshub.app",
+   "tier": 1,
+   "section": "Low-bandwidth tools, directories, and searchable services",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [],
+   "format": "rss",
+   "language": "en",
+   "verified": false,
+   "cadence": 900
+  }
+ ]
+}

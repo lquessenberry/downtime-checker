@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_stream_kind
+  - node.type.gs_stream
+  module:
+  - options
+id: node.gs_stream.field_stream_kind
+field_name: field_stream_kind
+entity_type: node
+bundle: gs_stream
+label: Kind
+description: 'What sort of stream this is; it decides the layer and the icon. <span class="gs-more">Example: <code>scanner_system</code></span>'
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string
