@@ -3,19 +3,25 @@ status: true
 dependencies:
   config:
   - field.field.node.gs_layer.field_api_path
+  - field.field.node.gs_layer.field_app_module
   - field.field.node.gs_layer.field_caveat
   - field.field.node.gs_layer.field_color
   - field.field.node.gs_layer.field_credit
+  - field.field.node.gs_layer.field_credit_url
   - field.field.node.gs_layer.field_description
   - field.field.node.gs_layer.field_icon_key
   - field.field.node.gs_layer.field_language
   - field.field.node.gs_layer.field_layer_group
   - field.field.node.gs_layer.field_layer_kind
+  - field.field.node.gs_layer.field_legacy_key
+  - field.field.node.gs_layer.field_legend
   - field.field.node.gs_layer.field_machine_name
   - field.field.node.gs_layer.field_marker_icon
   - field.field.node.gs_layer.field_min_tier
+  - field.field.node.gs_layer.field_nearby
   - field.field.node.gs_layer.field_opt_in
   - field.field.node.gs_layer.field_origin
+  - field.field.node.gs_layer.field_overview_bbox
   - field.field.node.gs_layer.field_preview_video
   - field.field.node.gs_layer.field_refresh_seconds
   - field.field.node.gs_layer.field_regions
@@ -25,9 +31,12 @@ dependencies:
   - field.field.node.gs_layer.field_sources
   - field.field.node.gs_layer.field_status
   - field.field.node.gs_layer.field_subgroup
+  - field.field.node.gs_layer.field_swatch
   - field.field.node.gs_layer.field_tags
+  - field.field.node.gs_layer.field_weight
   - node.type.gs_layer
   module:
+  - link
   - options
   - text
 id: node.gs_layer.default
@@ -183,15 +192,63 @@ content:
     region: content
     settings: {}
     third_party_settings: {}
+  field_weight:
+    type: number
+    weight: 20
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_app_module:
+    type: string_textfield
+    weight: 21
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_legacy_key:
+    type: string_textfield
+    weight: 22
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_swatch:
+    type: string_textarea
+    weight: 23
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_legend:
+    type: string_textarea
+    weight: 24
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_overview_bbox:
+    type: string_textfield
+    weight: 25
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_nearby:
+    type: boolean_checkbox
+    weight: 26
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_credit_url:
+    type: link_default
+    weight: 27
+    region: content
+    settings: {}
+    third_party_settings: {}
   field_status:
     type: options_select
-    weight: 20
+    weight: 28
     region: content
     settings: {}
     third_party_settings: {}
   field_tags:
     type: entity_reference_autocomplete
-    weight: 21
+    weight: 29
     region: content
     settings:
       match_operator: CONTAINS
@@ -201,7 +258,7 @@ content:
     third_party_settings: {}
   field_related_layers:
     type: entity_reference_autocomplete
-    weight: 22
+    weight: 30
     region: content
     settings:
       match_operator: CONTAINS
@@ -211,7 +268,7 @@ content:
     third_party_settings: {}
   field_origin:
     type: string_textfield
-    weight: 23
+    weight: 31
     region: content
     settings: {}
     third_party_settings: {}

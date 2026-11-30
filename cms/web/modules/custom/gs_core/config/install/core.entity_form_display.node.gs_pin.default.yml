@@ -2,7 +2,9 @@ langcode: en
 status: true
 dependencies:
   config:
+  - field.field.node.gs_pin.field_category
   - field.field.node.gs_pin.field_date_label
+  - field.field.node.gs_pin.field_details
   - field.field.node.gs_pin.field_geo
   - field.field.node.gs_pin.field_images
   - field.field.node.gs_pin.field_layers
@@ -13,9 +15,11 @@ dependencies:
   - field.field.node.gs_pin.field_provider
   - field.field.node.gs_pin.field_references
   - field.field.node.gs_pin.field_regions
+  - field.field.node.gs_pin.field_sections
   - field.field.node.gs_pin.field_simulators
   - field.field.node.gs_pin.field_summary
   - field.field.node.gs_pin.field_tags
+  - field.field.node.gs_pin.field_weight
   - field.field.node.gs_pin.field_year_end
   - field.field.node.gs_pin.field_year_start
   - node.type.gs_pin
@@ -85,9 +89,33 @@ content:
     region: content
     settings: {}
     third_party_settings: {}
+  field_details:
+    type: string_textarea
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_category:
+    type: string_textfield
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_sections:
+    type: string_textarea
+    weight: 10
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_weight:
+    type: number
+    weight: 11
+    region: content
+    settings: {}
+    third_party_settings: {}
   field_layers:
     type: entity_reference_autocomplete
-    weight: 8
+    weight: 12
     region: content
     settings:
       match_operator: CONTAINS
@@ -97,7 +125,7 @@ content:
     third_party_settings: {}
   field_simulators:
     type: entity_reference_autocomplete
-    weight: 9
+    weight: 13
     region: content
     settings:
       match_operator: CONTAINS
@@ -107,7 +135,7 @@ content:
     third_party_settings: {}
   field_regions:
     type: entity_reference_autocomplete
-    weight: 10
+    weight: 14
     region: content
     settings:
       match_operator: CONTAINS
@@ -117,7 +145,7 @@ content:
     third_party_settings: {}
   field_provider:
     type: entity_reference_autocomplete
-    weight: 11
+    weight: 15
     region: content
     settings:
       match_operator: CONTAINS
@@ -127,13 +155,13 @@ content:
     third_party_settings: {}
   field_references:
     type: link_default
-    weight: 12
+    weight: 16
     region: content
     settings: {}
     third_party_settings: {}
   field_images:
     type: entity_reference_autocomplete
-    weight: 13
+    weight: 17
     region: content
     settings:
       match_operator: CONTAINS
@@ -143,7 +171,7 @@ content:
     third_party_settings: {}
   field_tags:
     type: entity_reference_autocomplete
-    weight: 14
+    weight: 18
     region: content
     settings:
       match_operator: CONTAINS
@@ -153,7 +181,7 @@ content:
     third_party_settings: {}
   field_origin:
     type: string_textfield
-    weight: 15
+    weight: 19
     region: content
     settings: {}
     third_party_settings: {}

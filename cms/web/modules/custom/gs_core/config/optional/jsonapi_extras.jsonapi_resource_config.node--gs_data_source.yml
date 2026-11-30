@@ -9,4 +9,28 @@ id: node--gs_data_source
 disabled: false
 path: data-source
 resourceType: data-source
-resourceFields: {}
+resourceFields:
+  field_secret_ref:
+    fieldName: field_secret_ref
+    publicName: field_secret_ref
+    enhancer:
+      id: ''
+    disabled: true
+  field_notes:
+    fieldName: field_notes
+    publicName: field_notes
+    enhancer:
+      id: ''
+    disabled: true
+  field_health_last_error:
+    fieldName: field_health_last_error
+    publicName: field_health_last_error
+    enhancer:
+      id: ''
+    disabled: true
+  field_request_budget:
+    fieldName: field_request_budget
+    publicName: field_request_budget
+    enhancer:
+      id: ''
+    disabled: true

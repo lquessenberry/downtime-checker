@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_app_module
+  - node.type.gs_layer
+id: node.gs_layer.field_app_module
+field_name: field_app_module
+entity_type: node
+bundle: gs_layer
+label: App module that draws it
+description: 'Which part of the app draws this layer. Set by an admin; it tells the app which loader to call. <span class="gs-more">Built-in layers name their script module (for example GsaSpaceWeather or GsaInfra); registry layers use extra-layers plus their kind. Changing it without a matching app change makes the toggle do nothing. Example: <code>GsaSpaceWeather</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

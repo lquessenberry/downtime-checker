@@ -38,9 +38,9 @@ const GS_ADMIN_MENU_ICONS = [
  */
 const GS_ADMIN_FORM_SECTIONS = [
   'gs_layer' => [
-    'basics' => ['Basics', ['title', 'field_machine_name', 'field_layer_group', 'field_subgroup', 'field_layer_kind', 'field_description', 'field_language', 'field_tags', 'field_regions']],
-    'source' => ['Source', ['field_sources', 'field_api_path', 'field_origin', 'field_refresh_seconds', 'field_credit', 'field_caveat', 'field_related_layers']],
-    'display' => ['Display', ['field_color', 'field_icon_key', 'field_marker_icon', 'field_render_config', 'field_preview_video']],
+    'basics' => ['Basics', ['title', 'field_machine_name', 'field_layer_group', 'field_subgroup', 'field_layer_kind', 'field_weight', 'field_description', 'field_language', 'field_tags', 'field_regions']],
+    'source' => ['Source', ['field_sources', 'field_api_path', 'field_origin', 'field_refresh_seconds', 'field_credit', 'field_credit_url', 'field_caveat', 'field_related_layers']],
+    'display' => ['Display', ['field_color', 'field_swatch', 'field_legend', 'field_icon_key', 'field_marker_icon', 'field_overview_bbox', 'field_nearby', 'field_app_module', 'field_legacy_key', 'field_render_config', 'field_preview_video']],
     'access' => ['Access', ['field_status', 'field_min_tier', 'field_opt_in', 'field_sensitivity']],
   ],
   'gs_data_source' => [
@@ -50,12 +50,12 @@ const GS_ADMIN_FORM_SECTIONS = [
     'health' => ['Health', ['field_health_last_ok', 'field_health_last_error']],
   ],
   'gs_pin' => [
-    'basics' => ['Basics', ['title', 'field_machine_name', 'field_pin_type', 'field_summary', 'field_date_label', 'field_year_start', 'field_year_end', 'field_images']],
+    'basics' => ['Basics', ['title', 'field_machine_name', 'field_pin_type', 'field_summary', 'field_details', 'field_sections', 'field_category', 'field_date_label', 'field_year_start', 'field_year_end', 'field_images']],
     'place' => ['Place', ['field_place', 'field_geo', 'field_regions']],
-    'links' => ['Links', ['field_layers', 'field_simulators', 'field_provider', 'field_references', 'field_origin', 'field_tags']],
+    'links' => ['Links', ['field_layers', 'field_simulators', 'field_provider', 'field_references', 'field_weight', 'field_origin', 'field_tags']],
   ],
   'gs_simulator' => [
-    'basics' => ['Basics', ['title', 'field_machine_name', 'field_sim_class', 'field_sim_group', 'field_hazard_mode', 'field_tags', 'field_color', 'field_preview_video']],
+    'basics' => ['Basics', ['title', 'field_machine_name', 'field_sim_class', 'field_sim_group', 'field_hazard_mode', 'field_weight', 'field_tags', 'field_color', 'field_preview_video']],
     'model' => ['Model', ['field_parameters', 'field_data_file', 'field_sources', 'field_history']],
     'access' => ['Access', ['field_min_tier', 'field_trial_runs', 'field_disclaimer']],
     'review' => ['Review', ['field_last_reviewed']],
@@ -65,7 +65,7 @@ const GS_ADMIN_FORM_SECTIONS = [
 /**
  * Text field names that hold codes, paths or keys (no autocorrect/capitals).
  */
-const GS_ADMIN_TECHNICAL_FIELD = '/(machine_name|_key|api_path|storage_path|secret_ref|data_file|_color|icon_key)/';
+const GS_ADMIN_TECHNICAL_FIELD = '/(machine_name|_key|api_path|storage_path|secret_ref|data_file|_color|icon_key|app_module|legacy_key|bbox|picker_id)/';
 
 /**
  * Implements hook_preprocess().

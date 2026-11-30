@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_picker_id
+  - taxonomy.vocabulary.gs_layer_group
+id: taxonomy_term.gs_layer_group.field_picker_id
+field_name: field_picker_id
+entity_type: taxonomy_term
+bundle: gs_layer_group
+label: Picker row id (legacy)
+description: 'The short id the app&#039;s first-launch picker uses for this group, when it differs from the machine name. Leave empty when they match. <span class="gs-more">Example: <code>disasters</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

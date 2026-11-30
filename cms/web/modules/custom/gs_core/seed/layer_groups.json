@@ -4,127 +4,232 @@
    "id": "simulators",
    "label": "SIMULATORS",
    "weight": 0,
-   "parent": ""
+   "parent": "",
+   "description": "Nuke, disease, and chemical & biological weapons simulators",
+   "picker_id": "",
+   "view_bbox": "-128,18,-62,54",
+   "view_bbox_phone": "-132,-8,-60,56",
+   "icon_key": "scope"
   },
   {
    "id": "sdr",
    "label": "SDR & MESH",
    "weight": 1,
-   "parent": ""
+   "parent": "",
+   "description": "Plug in your SDR or mesh radio to see live signals on the map",
+   "picker_id": "",
+   "view_bbox": "",
+   "view_bbox_phone": "",
+   "icon_key": "radio"
   },
   {
    "id": "community",
    "label": "COMMUNITY FEED",
    "weight": 2,
-   "parent": ""
+   "parent": "",
+   "description": "Live aircraft, ships, mesh and radio pins shared from users' devices",
+   "picker_id": "",
+   "view_bbox": "",
+   "view_bbox_phone": "",
+   "icon_key": "feed"
   },
   {
    "id": "transportation",
    "label": "TRANSPORTATION",
    "weight": 3,
-   "parent": ""
+   "parent": "",
+   "description": "Live aircraft, ships, airports, FAA TFRs and flight delays",
+   "picker_id": "",
+   "view_bbox": "-127,22,-65,51",
+   "view_bbox_phone": "",
+   "icon_key": "plane"
   },
   {
    "id": "livecams",
    "label": "LIVE CAMS",
    "weight": 4,
-   "parent": ""
+   "parent": "",
+   "description": "Public road, city, border crossing and volcano cameras",
+   "picker_id": "",
+   "view_bbox": "-168,-48,150,72",
+   "view_bbox_phone": "",
+   "icon_key": "cam"
   },
   {
    "id": "space",
    "label": "SPACE",
    "weight": 5,
-   "parent": ""
+   "parent": "",
+   "description": "ISS, satellites, aurora and the day / night line",
+   "picker_id": "",
+   "view_bbox": "-168,-48,150,72",
+   "view_bbox_phone": "",
+   "icon_key": "space"
   },
   {
    "id": "weather",
    "label": "WEATHER",
    "weight": 6,
-   "parent": ""
+   "parent": "",
+   "description": "Global radar, US weather alerts and hurricanes",
+   "picker_id": "",
+   "view_bbox": "-168,5,-48,74",
+   "view_bbox_phone": "",
+   "icon_key": "cloud"
   },
   {
    "id": "natural-disasters",
    "label": "NATURAL DISASTERS",
    "weight": 7,
-   "parent": ""
+   "parent": "",
+   "description": "Earthquakes, volcanoes, tsunamis, wildfires and disasters",
+   "picker_id": "disasters",
+   "view_bbox": "-168,-48,150,72",
+   "view_bbox_phone": "",
+   "icon_key": "quake"
   },
   {
    "id": "floods-water",
    "label": "FLOODS & WATER",
    "weight": 8,
-   "parent": ""
+   "parent": "",
+   "description": "US river gauges in flood and coastal water levels",
+   "picker_id": "floods",
+   "view_bbox": "-127,22,-65,51",
+   "view_bbox_phone": "",
+   "icon_key": "water"
   },
   {
    "id": "power-comms",
    "label": "POWER & COMMUNICATIONS",
    "weight": 9,
-   "parent": ""
+   "parent": "",
+   "description": "Outages, internet, scanners, towers, power grid and GPS jamming",
+   "picker_id": "power",
+   "view_bbox": "-130,8,5,62",
+   "view_bbox_phone": "",
+   "icon_key": "bolt"
   },
   {
    "id": "emergency",
    "label": "EMERGENCY SERVICES",
    "weight": 10,
-   "parent": ""
+   "parent": "",
+   "description": "USA police, sheriff, fire departments and hospitals",
+   "picker_id": "",
+   "view_bbox": "-127,22,-65,51",
+   "view_bbox_phone": "",
+   "icon_key": "shield"
   },
   {
    "id": "conflict-military",
    "label": "CONFLICT & MILITARY",
    "weight": 11,
-   "parent": ""
+   "parent": "",
+   "description": "Global conflict tracker and military bases",
+   "picker_id": "conflict",
+   "view_bbox": "-168,-48,150,72",
+   "view_bbox_phone": "",
+   "icon_key": "flag"
   },
   {
    "id": "health",
    "label": "HEALTH & HUMANITARIAN",
    "weight": 12,
-   "parent": ""
+   "parent": "",
+   "description": "Disease and animal outbreaks, hunger and US air quality",
+   "picker_id": "",
+   "view_bbox": "-168,-48,150,72",
+   "view_bbox_phone": "",
+   "icon_key": "health"
   },
   {
    "id": "firearms",
    "label": "FIREARMS",
    "weight": 13,
-   "parent": ""
-  },
-  {
-   "id": "militias",
-   "label": "MILITIAS",
-   "weight": 14,
-   "parent": ""
-  },
-  {
-   "id": "paranormal",
-   "label": "PARANORMAL",
-   "weight": 15,
-   "parent": ""
+   "parent": "",
+   "description": "USA and global gun ownership and carry reciprocity",
+   "picker_id": "",
+   "view_bbox": "-127,22,-65,51",
+   "view_bbox_phone": "",
+   "icon_key": "target"
   },
   {
    "id": "history-archaeology",
    "label": "HISTORY & ARCHAEOLOGY",
-   "weight": 16,
-   "parent": ""
+   "weight": 14,
+   "parent": "",
+   "description": "Ancient ruins, shipwrecks, battles, explorers and fossil sites",
+   "picker_id": "history",
+   "view_bbox": "-168,-48,150,72",
+   "view_bbox_phone": "",
+   "icon_key": "column"
   },
   {
    "id": "environment-energy",
    "label": "ENVIRONMENT & ENERGY",
-   "weight": 17,
-   "parent": ""
+   "weight": 15,
+   "parent": "",
+   "description": "Pollution, nuclear disasters, fracking, Superfund and geoengineering",
+   "picker_id": "environment",
+   "view_bbox": "-168,-48,150,72",
+   "view_bbox_phone": "",
+   "icon_key": "factory"
   },
   {
    "id": "earth-oceans",
    "label": "EARTH & OCEANS",
-   "weight": 18,
-   "parent": ""
+   "weight": 16,
+   "parent": "",
+   "description": "Oceans, polar research, climate, biomes and geology",
+   "picker_id": "earth",
+   "view_bbox": "-168,-48,150,72",
+   "view_bbox_phone": "",
+   "icon_key": "wave"
   },
   {
    "id": "government-infrastructure",
    "label": "GOVERNMENT & INFRASTRUCTURE",
+   "weight": 17,
+   "parent": "",
+   "description": "Borders, government sites, native lands and drone no-fly zones",
+   "picker_id": "government",
+   "view_bbox": "-127,22,-65,51",
+   "view_bbox_phone": "",
+   "icon_key": "capitol"
+  },
+  {
+   "id": "militias",
+   "label": "MILITIAS",
+   "weight": 18,
+   "parent": "",
+   "description": "National, statewide, local and inactive groups",
+   "picker_id": "",
+   "view_bbox": "-127,22,-65,51",
+   "view_bbox_phone": "",
+   "icon_key": "group"
+  },
+  {
+   "id": "paranormal",
+   "label": "PARANORMAL",
    "weight": 19,
-   "parent": ""
+   "parent": "",
+   "description": "UFO reports and Bigfoot sightings",
+   "picker_id": "",
+   "view_bbox": "-168,-48,150,72",
+   "view_bbox_phone": "",
+   "icon_key": "spark"
   },
   {
    "id": "live-world-news",
    "label": "LIVE WORLD NEWS",
    "weight": 20,
-   "parent": ""
+   "parent": "",
+   "description": "",
+   "picker_id": "",
+   "view_bbox": "",
+   "view_bbox_phone": "",
+   "icon_key": ""
   }
  ]
 }

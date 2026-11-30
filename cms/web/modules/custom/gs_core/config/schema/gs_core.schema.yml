@@ -1,7 +1,68 @@
 gs_core.settings:
   type: config_object
-  label: 'Global Status core settings'
+  label: Global Status core settings
   mapping:
     analytics_retention_days:
       type: integer
-      label: 'Days to keep analytics events'
+      label: Days to keep analytics events
+    export:
+      type: mapping
+      label: App export
+      mapping:
+        debounce_seconds:
+          type: integer
+          label: Wait this long after the last save before regenerating
+        keep_generations:
+          type: integer
+          label: How many older hashed generations to keep for open tabs
+        directory:
+          type: string
+          label: Export directory (stream wrapper URI)
+        api_version:
+          type: string
+          label: API version path segment
+        manifest_max_age:
+          type: integer
+          label: Cache-Control max-age for app-config.json and manifest.json
+    cors:
+      type: mapping
+      label: CORS
+      mapping:
+        allowed_origins:
+          type: sequence
+          label: Origins allowed to read the export and JSON:API
+          sequence:
+            type: string
+            label: Origin
+    simulator_disclaimer:
+      type: text
+      label: Simulator disclaimer
+    simulator_modes:
+      type: sequence
+      label: Simulator modes
+      sequence:
+        type: mapping
+        label: Mode
+        mapping:
+          title:
+            type: label
+            label: Title
+          rail:
+            type: label
+            label: Rail label
+          lede:
+            type: text
+            label: Lede
+          groups:
+            type: sequence
+            label: Groups
+            sequence:
+              type: mapping
+              label: Group
+              mapping:
+                id:
+                  type: string
+                  label: Id
+                label:
+                  type: label
+                  label: Label

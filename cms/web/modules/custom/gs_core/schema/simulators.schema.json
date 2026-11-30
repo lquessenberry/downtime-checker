@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/simulators.schema.json",
+  "title": "Simulators (disease, chem/bio, nuclear weapons)",
+  "description": "Mirrors sims/catalog.json (modes, groups, items) and nuke-weapons.json (mode nuclear).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "disclaimer",
+    "modes",
+    "items"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "disclaimer": {
+      "type": "string"
+    },
+    "modes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "rail",
+          "lede",
+          "groups"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "rail": {
+            "type": "string"
+          },
+          "lede": {
+            "type": "string"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "disease",
+        "chembio",
+        "nuclear"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "name",
+          "mode",
+          "group",
+          "class",
+          "color",
+          "file",
+          "weight",
+          "min_tier",
+          "locked",
+          "trial_runs",
+          "preview_video",
+          "parameters",
+          "history",
+          "sources",
+          "disclaimer",
+          "last_reviewed"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "disease",
+              "chembio",
+              "nuclear"
+            ]
+          },
+          "group": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "integer"
+          },
+          "min_tier": {
+            "type": "string",
+            "enum": [
+              "free",
+              "trial",
+              "member",
+              "partner"
+            ]
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "trial_runs": {
+            "type": "integer"
+          },
+          "preview_video": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "parameters": {
+            "type": "object"
+          },
+          "history": {
+            "type": "array"
+          },
+          "sources": {
+            "type": "array"
+          },
+          "disclaimer": {
+            "type": "string"
+          },
+          "last_reviewed": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

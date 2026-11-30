@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_legend
+  - node.type.gs_layer
+id: node.gs_layer.field_legend
+field_name: field_legend
+entity_type: node
+bundle: gs_layer
+label: Legend (JSON)
+description: 'The legend shown for this layer, as a JSON list of value, label and color. Leave empty if the layer has one color. <span class="gs-more">Example: [{&quot;value&quot;: &quot;L&quot;, &quot;label&quot;: &quot;LARGE AIRPORT&quot;, &quot;color&quot;: &quot;#ffffff&quot;}]. The value is what the data says; the label is what visitors read. Invalid JSON is rejected on save. Example: <code>[{&quot;value&quot;: &quot;0&quot;, &quot;label&quot;: &quot;D0 abnormally dry&quot;, &quot;color&quot;: &quot;#ffff00&quot;}]</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

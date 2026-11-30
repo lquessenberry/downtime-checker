@@ -114,6 +114,9 @@ the app's stable key (`quakes`, `poll-aircraft`, `vx`) and what JSON:API consume
 | field_api_path / field_refresh_seconds | string / integer | snapshot route the app calls; client refresh |
 | field_render_config | string_long (JSON) | kind-specific config (WMTS layer id, ArcGIS where/outFields, styleBy …). One JSON blob instead of 30 sparse columns. |
 | field_status / field_origin | list_string / string | `field_origin` records which legacy file defined it, for the migration |
+| field_weight / field_app_module / field_legacy_key | integer / string / string | sidebar order; `window.Gsa*` loader; the module's own key where keys collide (`adsb` in community and sdr) |
+| field_swatch / field_legend | string_long / string_long (JSON list) | sidebar dot CSS background; `[{value,label,color}]` |
+| field_overview_bbox / field_nearby / field_credit_url | string `w,s,e,n` / boolean / link | fly-to view; "near you" eligible; credit link |
 
 ### Simulator (`gs_simulator`)
 `field_machine_name`, `field_hazard_mode` (nuclear, chembio, disease), `field_sim_group`, `field_sim_class`,
@@ -125,7 +128,8 @@ the app's stable key (`quakes`, `poll-aircraft`, `vx`) and what JSON:API consume
 `field_machine_name`, `field_pin_type` (historical_event, curated_place, organization, station, other),
 `field_geo` (**geofield**, WKT `POINT (lon lat)`), `field_place`, `field_date_label` (as shown, e.g.
 "c. 400 BCE–106 CE"), `field_year_start` / `field_year_end` (integer, negative = BCE, for timelines and
-sorting), `field_summary`, `field_layers`, `field_simulators`, `field_regions`, `field_provider`
+sorting), `field_summary`, `field_details` (card's second line), `field_category`, `field_sections` (JSON, nuclear
+site boxes), `field_weight` (row order in a pack), `field_layers`, `field_simulators`, `field_regions`, `field_provider`
 (designator), `field_references` (link, multi), `field_images`, `field_tags`, `field_origin`.
 
 ### Provider (`gs_provider`)
@@ -133,7 +137,7 @@ sorting), `field_summary`, `field_layers`, `field_simulators`, `field_regions`, 
 `field_url`, `field_terms`, `field_license`, `field_is_designator`, `field_legal_status`, `field_icon`, `field_notes`.
 
 ### Taxonomies
-- `gs_layer_group`: `field_machine_name`, `field_icon_key`, `field_min_tier`; term weight = picker order; parent = sub-group.
+- `gs_layer_group`: `field_machine_name`, `field_icon_key`, `field_min_tier`, `field_picker_id`, `field_view_bbox`, `field_view_bbox_phone`; description = welcome-picker subtitle; term weight = sidebar order (index.html); parent = sub-group.
 - `gs_language`: `field_machine_name` (BCP 47), `field_rtl`.
 - `gs_region`: `field_machine_name`, `field_iso_code`, `field_region_type`, `field_geo` (centroid).
 - `gs_license`: `field_machine_name` (SPDX or key), `field_commercial_use`, `field_url`.
@@ -171,6 +175,10 @@ in the same group.
 All of these are GPL-2.0-or-later.
 
 ## 5. Keeping Drupal off the hot path
+
+Built in phase 2 as `/api/v1` (`docs/APP-API.md`): `app-config.json` + `manifest.json` (60 s) naming
+xxh128-hashed immutable files (groups, layers, sources, credits, simulators, icons, i18n, registry,
+pins), regenerated 30 s after the last save. The diagram below is the target with the poller.
 
 ```
  editors ──► Drupal (JSON:API, read-only to the public)
@@ -218,7 +226,7 @@ All of these are GPL-2.0-or-later.
 | --- | --- | --- |
 | 0 (this branch) | Audit, model, `gs_core` config, seed migrations, install test | No |
 | 1 | Curate: dedupe providers, fill `gs_license` (flag NC sources: EOX 2021, HealthMap, OpenSky), set `opt_in`/`sensitivity`/`caveat` for crime, designation, violence, militia layers, upload icons from PR #198 into `gs_icon` | No |
-| 2 | Export job: Drupal → `config/*.json` (static, hashed). Add a read-only loader in the app that **prefers** the export and falls back to today's hard-coded arrays. Tests compare the export against `extra-layers-registry.js` and `index.html` | Yes, behind a flag; separate feature branch and PR |
+| 2 | **CMS side done on `feat/cms-app-api`** (`/api/v1`, `cms/app-adapter/` patch proposed). Export job: Drupal → `config/*.json` (static, hashed). Add a read-only loader in the app that **prefers** the export and falls back to today's hard-coded arrays. Tests compare the export against `extra-layers-registry.js` and `index.html` | Yes, behind a flag; separate feature branch and PR |
 | 3 | Poller reads cadence/budget/status from `sources.json` and replaces the 3–5 duplicate cadence tables. Health write-back. search_api + `/api/nearby` | Yes; poller branch PR |
 | 4 | Freemium: plan tiers, signed token at the edge, locked-layer preview videos, simulator try-once counter. First-party analytics import | Yes |
 | 5 | Retire `index.html` hand-written toggles, `welcome.js` tiles, module `LAYERS` arrays, `visualizer/data` duplicates, and committed runtime caches. Data partner API | Yes |

@@ -17,6 +17,10 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
 - `scripts/install-test.sh`: throwaway SQLite install, seed import and JSON:API smoke test.
 - `web/themes/custom/gs_admin/` + `web/modules/custom/gs_admin_ux/`: the custom admin theme (no Gin) and its
   touch-gesture companion; `docs/ADMIN-THEME.md`, `scripts/admin-theme-test.sh` (unit + Playwright).
+- `docs/APP-DISPLAY-CONTRACT.md`: how the globe displays everything today (file:line) and the gap analysis.
+- `docs/APP-API.md`: the static app export at `/api/v1` (files, headers, regeneration, JSON:API recipes);
+  `drush gs:export`; `scripts/app-api-test.sh` (schemas, behaviour, parity → `docs/PARITY-REPORT.md`).
+- `app-adapter/`: proposed app-side loader and patch for `globalstatus/` (not applied here).
 
 This directory sits outside `globalstatus/**` on purpose, so merging it never triggers the GoDaddy FTP deploy.
 
@@ -75,6 +79,9 @@ Read-only. Only Global Status bundles are exposed (JSON:API Extras `default_disa
 | `/jsonapi/media/icon`, `/media/video`, `/media/image` | media |
 
 Example: `/jsonapi/layer?filter[field_machine_name]=quakes&include=field_sources,field_layer_group`.
+
+The app does not call JSON:API. It reads the static export at `/api/v1/app-config.json`
+(`docs/APP-API.md`), which also has include and sparse-fieldset recipes for scripts.
 
 ## Rules
 

@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/manifest.schema.json",
+  "title": "Export manifest",
+  "description": "Same shape as the poller's data/manifest.json: one entry per export file. Short TTL; everything it names is immutable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "updated",
+    "hashAlgo",
+    "revision",
+    "files"
+  ],
+  "properties": {
+    "updated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "hashAlgo": {
+      "enum": [
+        "xxh128",
+        "sha256"
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "hash",
+          "bytes",
+          "gz_bytes",
+          "count"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(pins/)?[A-Za-z0-9._-]+\\.[0-9a-f]{16}\\.(json|geojson)$"
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32,64}$"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "gz_bytes": {
+            "type": "integer"
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "required": [
+        "groups",
+        "layers",
+        "sources",
+        "credits",
+        "simulators",
+        "icons",
+        "i18n.en",
+        "registry",
+        "pins"
+      ],
+      "propertyNames": {
+        "pattern": "^(pins/)?[A-Za-z0-9._-]+$"
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/icons.schema.json",
+  "title": "Icons and asset manifest",
+  "description": "icon_key names an inline SVG in welcome.js I.*; swatch is the CSS background the sidebar dot uses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "groups",
+    "layers",
+    "media"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "icon_key": {
+            "type": "string"
+          },
+          "marker": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "color": {
+            "type": "string"
+          },
+          "swatch": {
+            "type": "string"
+          },
+          "swatch_class": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ]
+      }
+    }
+  }
+}

@@ -287,6 +287,22 @@ final class EditorFormHooks {
         }
       }
     }
+    // List-shaped JSON fields: legend entries and history sections.
+    foreach (['field_legend' => 'Legend', 'field_sections' => 'History sections'] as $field => $label) {
+      $json = $entity->hasField($field) ? $value($field) : NULL;
+      if (is_string($json) && trim($json) !== '') {
+        $decoded = json_decode($json, TRUE);
+        if (!is_array($decoded) || !array_is_list($decoded)) {
+          $form_state->setErrorByName($field . '][0][value', t('@label must be a JSON list, like [{"value": "L", "label": "LARGE AIRPORT", "color": "#ffffff"}].', ['@label' => $label]));
+        }
+      }
+    }
+    foreach (['field_overview_bbox', 'field_view_bbox', 'field_view_bbox_phone'] as $field) {
+      $bbox = $entity->hasField($field) ? $value($field) : NULL;
+      if (is_string($bbox) && trim($bbox) !== '' && !self::validBbox($bbox)) {
+        $form_state->setErrorByName($field . '][0][value', t('Use four numbers: west,south,east,north in degrees, like -127,22,-65,51.'));
+      }
+    }
     if ($entity->hasField('field_color')) {
       $color = $value('field_color');
       $original = $entity->isNew() ? NULL : $entity->get('field_color')->value;
@@ -348,6 +364,18 @@ final class EditorFormHooks {
       return AccessResult::forbiddenIf(!$account->hasPermission('administer users'))->cachePerPermissions();
     }
     return AccessResult::neutral();
+  }
+
+  /**
+   * TRUE for "west,south,east,north" degrees with south < north.
+   */
+  public static function validBbox(string $bbox): bool {
+    $p = array_map('trim', explode(',', $bbox));
+    if (count($p) !== 4 || array_filter($p, static fn ($v) => !is_numeric($v))) {
+      return FALSE;
+    }
+    [$w, $s, $e, $n] = array_map('floatval', $p);
+    return $w >= -180 && $w <= 180 && $e >= -180 && $e <= 180 && $s >= -90 && $n <= 90 && $s < $n;
   }
 
   /**

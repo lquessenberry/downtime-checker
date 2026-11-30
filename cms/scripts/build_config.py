@@ -47,6 +47,13 @@ LIST = {
 }
 
 # (field_name, type, label, extra) ; extra may hold list key, target, cardinality, required.
+# Editor/operator-only fields never served by the anonymous JSON:API (the app
+# export strips them too; see AppExporter).
+API_INTERNAL_FIELDS = {
+    "gs_provider": ["field_notes"],
+    "gs_data_source": ["field_secret_ref", "field_notes", "field_health_last_error", "field_request_budget"],
+}
+
 NODE_TYPES = {
     "gs_provider": ("Provider / designator", "Who publishes a feed or names a designation. Every designation pin credits one.", [
         ("field_machine_name", "string", "Machine name", {"required": True}),
@@ -101,6 +108,14 @@ NODE_TYPES = {
         ("field_api_path", "string", "Snapshot API path", {}),
         ("field_refresh_seconds", "integer", "Client refresh (seconds)", {}),
         ("field_render_config", "string_long", "Render config (JSON)", {}),
+        ("field_weight", "integer", "Picker order", {}),
+        ("field_app_module", "string", "App module that draws it", {}),
+        ("field_legacy_key", "string", "In-app key (legacy)", {}),
+        ("field_swatch", "string_long", "Swatch (CSS background)", {}),
+        ("field_legend", "string_long", "Legend (JSON)", {}),
+        ("field_overview_bbox", "string", "Fly-to view (west,south,east,north)", {}),
+        ("field_nearby", "boolean", "Include in What's nearby", {}),
+        ("field_credit_url", "link", "Credit link", {}),
         ("field_status", "list_string", "Status", {"list": "status"}),
         ("field_tags", "entity_reference", "Topics", {"target": ("taxonomy_term", ["gs_topic"]), "cardinality": -1, "auto_create": True}),
         ("field_related_layers", "entity_reference", "Related layers", {"target": ("node", ["gs_layer"]), "cardinality": -1, "handler": "gs_contextual"}),
@@ -114,6 +129,7 @@ NODE_TYPES = {
         ("field_color", "string", "Color (#hex)", {}),
         ("field_data_file", "string", "App data file", {}),
         ("field_parameters", "string_long", "Model parameters (JSON)", {}),
+        ("field_weight", "integer", "Picker order", {}),
         ("field_min_tier", "entity_reference", "Minimum plan", {"target": ("taxonomy_term", ["gs_plan_tier"]), "widget": "options_select"}),
         ("field_trial_runs", "integer", "Free trial runs", {"default": 1, "min": 0}),
         ("field_preview_video", "entity_reference", "Preview video", {"target": ("media", ["gs_video"])}),
@@ -132,6 +148,10 @@ NODE_TYPES = {
         ("field_year_start", "integer", "Start year (negative = BCE)", {}),
         ("field_year_end", "integer", "End year", {}),
         ("field_summary", "text_long", "Summary", {}),
+        ("field_details", "string_long", "Details line", {}),
+        ("field_category", "string", "Legend category", {}),
+        ("field_sections", "string_long", "History sections (JSON)", {}),
+        ("field_weight", "integer", "Order in its layer", {}),
         ("field_layers", "entity_reference", "Layers", {"target": ("node", ["gs_layer"]), "cardinality": -1}),
         ("field_simulators", "entity_reference", "Simulators", {"target": ("node", ["gs_simulator"]), "cardinality": -1}),
         ("field_regions", "entity_reference", "Regions", {"target": ("taxonomy_term", ["gs_region"]), "cardinality": -1}),
@@ -147,6 +167,9 @@ VOCABS = {
     "gs_layer_group": ("Layer group", "Categories in the LAYERS picker (hierarchical).", [
         ("field_machine_name", "string", "Machine name", {"required": True}),
         ("field_icon_key", "string", "Icon key", {}),
+        ("field_picker_id", "string", "Picker row id (legacy)", {}),
+        ("field_view_bbox", "string", "Overview (west,south,east,north)", {}),
+        ("field_view_bbox_phone", "string", "Phone overview (west,south,east,north)", {}),
         ("field_min_tier", "entity_reference", "Minimum plan", {"target": ("taxonomy_term", ["gs_plan_tier"]), "widget": "options_select"}),
     ]),
     "gs_language": ("Language", "Languages for Live World News layers.", [
@@ -365,7 +388,9 @@ def main():
         dump(OPTIONAL / ("jsonapi_extras.jsonapi_resource_config.%s.yml" % rid),
              {"langcode": "en", "status": True,
               "dependencies": {"config": [bundle_config_name(entity, bundle)], "module": ["jsonapi_extras"]},
-              "id": rid, "disabled": False, "path": path, "resourceType": short, "resourceFields": {}})
+              "id": rid, "disabled": False, "path": path, "resourceType": short,
+              "resourceFields": {f: {"fieldName": f, "publicName": f, "enhancer": {"id": ""}, "disabled": True}
+                                 for f in API_INTERNAL_FIELDS.get(bundle, [])}})
     print("wrote", len(list(INSTALL.glob("*.yml"))), "install +", len(list(OPTIONAL.glob("*.yml"))), "optional")
     # Field descriptions, bundle descriptions and docs/EDITOR-GUIDE.md from the help catalog.
     import build_help

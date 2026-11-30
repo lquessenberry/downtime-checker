@@ -7,3 +7,22 @@ services:
     class: Drupal\gs_core\EditorContext
     arguments: ['@entity_type.manager', '@user.data', '@current_user', '@request_stack', '@database', '@cache.default']
   Drupal\gs_core\EditorContext: '@gs_core.editor_context'
+  gs_core.field_reader:
+    class: Drupal\gs_core\Export\FieldReader
+    arguments: ['@database', '@entity_type.manager']
+  gs_core.app_exporter:
+    class: Drupal\gs_core\Export\AppExporter
+    arguments: ['@gs_core.field_reader', '@config.factory', '@file_system', '@state', '@logger.channel.gs_core']
+  Drupal\gs_core\Export\AppExporter: '@gs_core.app_exporter'
+  gs_core.export_scheduler:
+    class: Drupal\gs_core\Export\ExportScheduler
+    arguments: ['@state', '@queue', '@config.factory', '@datetime.time', '@lock', '@gs_core.app_exporter']
+  Drupal\gs_core\Export\ExportScheduler: '@gs_core.export_scheduler'
+  gs_core.app_export_subscriber:
+    class: Drupal\gs_core\EventSubscriber\AppExportSubscriber
+    arguments: ['@config.factory', '@gs_core.export_scheduler']
+    tags:
+      - { name: event_subscriber }
+  logger.channel.gs_core:
+    parent: logger.channel_base
+    arguments: ['gs_core']

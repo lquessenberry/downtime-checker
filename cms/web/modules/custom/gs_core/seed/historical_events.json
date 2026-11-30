@@ -10,6 +10,10 @@
    "pin_type": "historical_event",
    "layer": "sim-nuclear-history",
    "origin": "sims/nuclear.json",
+   "details": "",
+   "category": "site",
+   "weight": 0,
+   "sections": "[{\"h\": \"Who made the bombs\", \"p\": \"J. Robert Oppenheimer directed the Los Alamos laboratory. General Leslie R. Groves of the US Army Corps of Engineers led the whole Manhattan Project. Key scientists included Hans Bethe (head of the theoretical division), Enrico Fermi, Edward Teller, Richard Feynman, George Kistiakowsky, Robert Serber and Kenneth Bainbridge, who directed the Trinity test. Thousands of scientists, engineers, soldiers and support staff worked on the project.\"}, {\"h\": \"The wider Manhattan Project\", \"p\": \"Los Alamos depended on huge industrial sites: Oak Ridge, Tennessee, produced enriched uranium-235, and Hanford, Washington, produced plutonium-239. The project employed about 130,000 people at its peak.\"}, {\"h\": \"Two bomb types\", \"p\": \"Two designs came out of Los Alamos: a uranium-235 gun-type bomb (Little Boy, used on Hiroshima) and a plutonium-239 implosion bomb (Fat Man, used on Nagasaki). The implosion design was first tested at Trinity.\"}]",
    "refs_ref": [
     {
      "uri": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm"
@@ -32,6 +36,10 @@
    "pin_type": "historical_event",
    "layer": "sim-nuclear-history",
    "origin": "sims/nuclear.json",
+   "details": "",
+   "category": "site",
+   "weight": 1,
+   "sections": "[{\"h\": \"What happened\", \"p\": \"The test, code-named Trinity, proved the implosion design worked. Oppenheimer later recalled a line from the Bhagavad Gita: 'Now I am become Death, the destroyer of worlds.' Three weeks later, atomic bombs were used on Hiroshima and Nagasaki.\"}, {\"h\": \"Today\", \"p\": \"The site is a National Historic Landmark on the White Sands Missile Range and is open to the public on limited days.\"}]",
    "refs_ref": [
     {
      "uri": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm"
@@ -48,6 +56,10 @@
    "pin_type": "historical_event",
    "layer": "sim-nuclear-history",
    "origin": "sims/nuclear.json",
+   "details": "",
+   "category": "attack",
+   "weight": 2,
+   "sections": "[{\"h\": \"Afterward\", \"p\": \"Nearly every building within about one mile of the center was destroyed, and a firestorm followed. Radiation sickness caused more deaths over the following weeks. The Genbaku (A-Bomb) Dome is preserved as a UNESCO World Heritage Site and memorial.\"}]",
    "refs_ref": [
     {
      "uri": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/hiroshima.htm"
@@ -73,6 +85,10 @@
    "pin_type": "historical_event",
    "layer": "sim-nuclear-history",
    "origin": "sims/nuclear.json",
+   "details": "",
+   "category": "attack",
+   "weight": 3,
+   "sections": "[{\"h\": \"Afterward\", \"p\": \"Hills around the Urakami valley limited the damage to parts of the city, but the valley itself was devastated. Nagasaki is the last city to have been attacked with a nuclear weapon.\"}]",
    "refs_ref": [
     {
      "uri": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/nagasaki.htm"

@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/i18n.schema.json",
+  "title": "UI strings for one locale",
+  "description": "Keyed by group/layer key so a later locale file can swap labels without touching the catalog.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "locale",
+    "dir",
+    "languages",
+    "strings"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "locale": {
+      "type": "string"
+    },
+    "dir": {
+      "enum": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "label",
+          "rtl"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "rtl": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "strings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "groups",
+        "group_subtitles",
+        "layers",
+        "simulator_modes"
+      ],
+      "properties": {
+        "groups": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "group_subtitles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "layers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "simulator_modes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "rail",
+              "lede"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "rail": {
+                "type": "string"
+              },
+              "lede": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
