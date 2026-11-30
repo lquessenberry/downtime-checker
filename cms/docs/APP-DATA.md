@@ -120,3 +120,11 @@ listed on the single licence acknowledgement (`/legal/licences`) and `/attributi
 `plans: ["free"]` in the export and `free_tier_only: true` in `acknowledgement.json`; the app must
 never offer it in paid plans (the same rule as GADM). The app serves the GeoJSON files from
 `base_path` and must keep the credit and a link to the source repository.
+
+## Pins near me (pin radius)
+
+On `/admin/config/content/layer-panel`, **Pins near me** sets the distances the "near me" panel offers
+(default 10, 25, 50, 100, 250 miles), the one selected first (50) and how many pins it lists, nearest
+first (10). Exported in `layer-status.json` as `settings.pin_radius` (`radii_mi`, `default_mi`,
+`max_results`, `units: "mi"`). Which details each pin card shows is set per layer group
+(*Pin card fields*, `groups.<key>.card_fields`).

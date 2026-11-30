@@ -9,7 +9,7 @@ field_name: field_update_cadence
 entity_type: node
 bundle: gs_layer
 label: Updates every (seconds)
-description: 'How often the feed behind this layer is refreshed, in seconds, as shown to visitors (&quot;updated every 3 min&quot;). 0 or empty for static layers. <span class="gs-more">This is the published schedule. Server polling is set on the job (Wiring) and can never be faster than every 5 minutes. Example: <code>180</code></span>'
+description: 'How often the feed behind this layer is refreshed, in seconds, as shown to visitors (&quot;updated every 3 min&quot;). 0 or empty for static layers. <span class="gs-more">This is the published schedule. Server polling is set on the job (Wiring): never faster than every 5 minutes, or 3 for aircraft. Example: <code>180</code></span>'
 required: false
 translatable: false
 default_value: []

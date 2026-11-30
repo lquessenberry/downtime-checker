@@ -575,3 +575,24 @@ function gs_app_data_update_11005(): string {
   $out = gs_app_data_sync();
   return implode('; ', array_filter($out)) ?: 'Nothing to do.';
 }
+
+/**
+ * Pins near me: distances (10/25/50/100/250 mi, 50 first) and list length.
+ */
+function gs_app_data_update_11006(): string {
+  $out = [];
+  $cfg = \Drupal::configFactory()->getEditable('gs_app_data.layer_panel');
+  if (!$cfg->isNew() && $cfg->get('pin_radius') === NULL) {
+    $cfg->set('pin_radius', \Drupal\gs_app_data\Form\LayerPanelSettingsForm::PIN_RADIUS_DEFAULTS)->save();
+    $out[] = 'pin radius defaults set';
+  }
+  $dir = \Drupal::service('extension.list.module')->getPath('gs_app_data') . '/config/install';
+  $data = (new \Drupal\Core\Config\FileStorage($dir))->read('field.field.node.gs_layer.field_update_cadence');
+  $field = \Drupal::configFactory()->getEditable('field.field.node.gs_layer.field_update_cadence');
+  if ($data && !$field->isNew() && $field->get('description') !== $data['description']) {
+    $field->set('description', $data['description'])->save();
+    $out[] = 'cadence help mentions the 3-minute aircraft floor';
+  }
+  \Drupal::service('gs_core.export_scheduler')->markDirty();
+  return $out ? implode('; ', $out) . '.' : 'Nothing to do.';
+}

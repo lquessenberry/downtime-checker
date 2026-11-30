@@ -86,6 +86,21 @@ gs_app_data.layer_panel:
           note:
             type: label
             label: 'Note'
+    pin_radius:
+      type: mapping
+      label: 'Pins near me'
+      mapping:
+        radii_mi:
+          type: sequence
+          label: 'Distances offered (miles)'
+          sequence:
+            type: integer
+        default_mi:
+          type: integer
+          label: 'Distance selected first (miles)'
+        max_results:
+          type: integer
+          label: 'Most pins listed'
 
 gs_app_data.ticker:
   type: config_object

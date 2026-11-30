@@ -23,6 +23,22 @@ test.describe('layer panel', () => {
     expect(errors).toEqual([]);
   });
 
+  test('settings: pins near me distances, first distance must be offered', async ({ page }, info) => {
+    const errors = trackErrors(page);
+    await page.goto('/admin/config/content/layer-panel');
+    await expect(page.getByLabel('Distances offered (miles)')).toHaveValue('10, 25, 50, 100, 250');
+    await expect(page.getByLabel('Distance selected first (miles)')).toHaveValue('50');
+    await expect(page.getByLabel('Most pins listed')).toHaveValue('10');
+    await page.locator('details').filter({ hasText: 'Pins near me' }).first().screenshot({ path: `${SHOTS}/layer-panel-${info.project.name}-pin-radius.png` });
+    await page.getByLabel('Distance selected first (miles)').fill('40');
+    await page.locator('#edit-submit').click();
+    await expect(page.getByText('Pick one of the distances offered: 10, 25, 50, 100, 250.')).toBeVisible();
+    await page.getByLabel('Distances offered (miles)').fill('10, far');
+    await page.locator('#edit-submit').click();
+    await expect(page.getByText('List one to eight whole numbers of miles, separated by commas.')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test('settings: an unknown layer key in the schedule is refused', async ({ page }) => {
     await page.goto('/admin/config/content/layer-panel');
     await page.locator('input[name="rows[2][layers]"]').fill('inetusa, no-such-layer');
