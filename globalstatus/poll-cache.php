@@ -209,6 +209,101 @@ function gsa_cms_job_cadences()
     return $mem;
 }
 
+// Mirror of the CMS static export on this app's volume (stage only), so the
+// globe reads its CMS catalogs same-origin from /cms/v1/ (Caddyfile) and never
+// waits on the CMS machine waking up. Only the CLI poller fetches, at most
+// every GS_CMS_MIRROR_TTL seconds (default 1 h; min 5 min). Every file is
+// checked against its xxh128 hash from app-config.json before it is kept, and
+// app-config.json is written last, so a half-finished mirror is never served.
+// A failed run keeps the last good mirror and retries after 30 minutes.
+// Unset GS_CMS_RUNTIME = no mirror; the loader then keeps its bundled data.
+function gsa_cms_mirror($force = false)
+{
+    global $dataDir;
+    $base = trim((string) getenv('GS_CMS_RUNTIME'));
+    if ($base === '' || !preg_match('#^(https://|http://127\.0\.0\.1[:/])#', $base)) {
+        return array('ok' => false, 'skipped' => 'GS_CMS_RUNTIME unset');
+    }
+    $base = rtrim($base, '/') . '/';
+    $dir = $dataDir . '/cms/v1';
+    $stateFile = $dataDir . '/cms/state.json';
+    $now = time();
+    $state = is_file($stateFile) ? json_decode((string) @file_get_contents($stateFile), true) : null;
+    $state = is_array($state) ? $state : array();
+    $ttl = max(300, (int) (getenv('GS_CMS_MIRROR_TTL') ?: 3600));
+    if (!$force) {
+        if ((int) ($state['retry'] ?? 0) > $now) {
+            return array('ok' => false, 'skipped' => 'retry later');
+        }
+        if ($now - (int) ($state['at'] ?? 0) < $ttl) {
+            return array('ok' => true, 'skipped' => 'fresh', 'revision' => $state['revision'] ?? null);
+        }
+    }
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
+        return array('ok' => false, 'error' => 'Could not create mirror dir');
+    }
+    $fail = function ($why) use ($state, $stateFile, $now) {
+        $state['retry'] = $now + 1800;
+        $state['error'] = $why;
+        @file_put_contents($stateFile . '.tmp', json_encode($state));
+        @rename($stateFile . '.tmp', $stateFile);
+        return array('ok' => false, 'error' => $why);
+    };
+    $get = function ($url) {
+        $ctx = stream_context_create(array('http' => array('timeout' => 25, 'ignore_errors' => false)));
+        $raw = @file_get_contents($url, false, $ctx);
+        return $raw === false ? null : $raw;
+    };
+    $rawCfg = $get($base . 'app-config.json');
+    $cfg = $rawCfg === null ? null : json_decode($rawCfg, true);
+    if (!is_array($cfg) || ($cfg['api'] ?? '') !== 'v1' || !isset($cfg['files']) || !is_array($cfg['files']) || !isset($cfg['files']['registry'])) {
+        return $fail('Bad or missing app-config.json');
+    }
+    $keep = array('app-config.json' => true);
+    $fetched = 0;
+    foreach ($cfg['files'] as $f) {
+        $path = (string) ($f['path'] ?? '');
+        $hash = strtolower((string) ($f['hash'] ?? ''));
+        if (!preg_match('#^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)?\.[0-9a-f]{16}\.(json|geojson)$#', $path)
+            || strpos($path, '..') !== false || !preg_match('/^[0-9a-f]{32}$/', $hash)
+            || strpos($path, substr($hash, 0, 16)) === false) {
+            return $fail('Unexpected file entry in app-config.json');
+        }
+        $keep[$path] = true;
+        $dest = $dir . '/' . $path;
+        if (is_file($dest)) {
+            continue;
+        }
+        $body = $get($base . $path);
+        if ($body === null || hash('xxh128', $body) !== $hash) {
+            return $fail('Download or hash check failed: ' . $path);
+        }
+        if (!is_dir(dirname($dest))) {
+            @mkdir(dirname($dest), 0755, true);
+        }
+        if (@file_put_contents($dest . '.tmp', $body) === false || !@rename($dest . '.tmp', $dest)) {
+            return $fail('Could not write ' . $path);
+        }
+        $fetched++;
+    }
+    if (@file_put_contents($dir . '/app-config.json.tmp', $rawCfg) === false || !@rename($dir . '/app-config.json.tmp', $dir . '/app-config.json')) {
+        return $fail('Could not write app-config.json');
+    }
+    // Drop files no longer listed once they are two days old (a page that
+    // loaded the previous revision can still fetch what it needs).
+    $pruned = 0;
+    foreach (array_merge(glob($dir . '/*.*') ?: array(), glob($dir . '/*/*.*') ?: array()) as $file) {
+        $rel = substr($file, strlen($dir) + 1);
+        if (!isset($keep[$rel]) && $now - (int) @filemtime($file) > 172800 && @unlink($file)) {
+            $pruned++;
+        }
+    }
+    $state = array('at' => $now, 'revision' => (string) ($cfg['revision'] ?? ''), 'files' => count($keep), 'fetched' => $fetched);
+    @file_put_contents($stateFile . '.tmp', json_encode($state));
+    @rename($stateFile . '.tmp', $stateFile);
+    return array('ok' => true, 'revision' => $state['revision'], 'fetched' => $fetched, 'pruned' => $pruned, 'files' => count($keep));
+}
+
 function gsa_cms_fetch_cadences($base)
 {
     $get = function ($url) {

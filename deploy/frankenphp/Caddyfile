@@ -56,6 +56,25 @@
 			}
 		}
 
+		# CMS export mirror (stage): written by the poller (gsa_cms_mirror) to
+		# data/cms/v1 after a hash check. Hashed files never change; the entry
+		# file is short-lived. Missing files 404 and the globe keeps its bundled
+		# catalogs.
+		@cmsHashed path_regexp cmsh ^/cms/v1/([a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*)?\.[0-9a-f]{16}\.(?:json|geojson))$
+		handle @cmsHashed {
+			rewrite * /data/cms/v1/{re.cmsh.1}
+			header Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
+		handle /cms/v1/app-config.json {
+			rewrite * /data/cms/v1/app-config.json
+			header Cache-Control "public, max-age=60, stale-while-revalidate=300"
+			file_server
+		}
+		handle /cms/* {
+			respond `{"error":"Not found"}` 404
+		}
+
 		# Tiny manifest: layer -> hash, ts. Clients use this to skip unchanged layers.
 		handle /api/manifest {
 			route {
