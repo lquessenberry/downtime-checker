@@ -2,6 +2,8 @@
 
 This is the illustrated record of how we test Global Status CMS mail and administrator accounts. Every screenshot was taken with Playwright. Login links, tokens, API keys and personal email addresses are redacted. The From address `noreply@globalstatus.app` is the site sender and is shown on purpose.
 
+Live recapture on staging: **v22** / `cms-fcaad07`, 30 November 2026, 3:12 PM America/Chicago (shots 01–03, 05, 08–09, 11–12). Shots 04, 06, 07 and 10 remain the redacted dry-run and form previews from the throwaway site (generic `admin-demo@cms.test` / `[[ONE_TIME_LOGIN]]`, never a real inbox or live login link).
+
 The same steps are on the staff wiki page [Email and accounts testing](https://globalstatus-cms-stage.fly.dev/wiki/ops-email-and-accounts) (path `/wiki/ops-email-and-accounts`).
 
 Do not print, log or commit one-time login URLs, passwords or `RESEND_API_KEY`. Never open a welcome link that was sent to a real person just to take a screenshot; use a throwaway user.
