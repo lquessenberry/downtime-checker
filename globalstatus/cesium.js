@@ -2009,6 +2009,17 @@ function resetMap() {
   for (const key of Object.keys(state.layers)) setLayer(key, false);
   if (window.GsaExtraLayers) window.GsaExtraLayers.clearAll();
   if (window.GsaSdr) window.GsaSdr.clearAll();
+  // Reset also turns off every simulator (nuke, chemical, biological, disease)
+  // and their pins, rings, and control panels. setLayer(effects, false) above
+  // already deactivates the Nuke Simulator when that layer was on; these calls
+  // still run if a chem/bio/disease sim is on (that path turns effects off).
+  if (window.GsaHazardSim) {
+    window.GsaHazardSim.clearAll();
+    if (window.GsaHazardSim.setNukePins) window.GsaHazardSim.setNukePins(false);
+  }
+  if (window.GsaEffectsRadius && window.GsaEffectsRadius.setActive) {
+    window.GsaEffectsRadius.setActive(false);
+  }
   closeAircraft();
   closeConflict();
   hideOutageCard();
