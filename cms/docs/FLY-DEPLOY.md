@@ -135,7 +135,7 @@ curl -fsS https://globalstatus-cms-stage.fly.dev/healthz.php
 curl -fsS -o /dev/null -w '%{http_code}\n' 'https://globalstatus-cms-stage.fly.dev/jsonapi/layer?page[limit]=1'
 ```
 
-Later deploys: `flyctl deploy -c fly.toml --ha=false` (add `--local-only` if the remote builder times out). The first boot of a new image runs a backup, then `updatedb` and `cr`; later wakes skip them. Seed changes: `drush migrate:import --group=gs_seed` (never `--update`, it overwrites edits), then `drush php:script scripts/drush/backfill-empty.php`, then `drush gs:export`.
+Later deploys: `flyctl deploy -c fly.toml --ha=false` (add `--local-only` if the remote builder times out). The first boot of a new image runs a backup, then `updatedb` and `cr`; later wakes skip them. Seed changes: `drush migrate:import --group=gs_seed` (never `--update`, it overwrites edits), then any new groups the release adds (`gs_wiring`, `gs_billing`, …) the same way, then `drush php:script scripts/drush/backfill-empty.php`, then `drush gs:export`.
 
 ### Rollback
 

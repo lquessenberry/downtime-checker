@@ -93,3 +93,22 @@ function gs_billing_cron(): void {
 function gs_billing_gs_privacy_purge(int $now): array {
   return \Drupal::service('gs_billing.billing')->purge($now);
 }
+
+/**
+ * Implements hook_migration_plugins_alter().
+ *
+ * Pricing-plan seeds name their JSON relative to this module.
+ */
+function gs_billing_migration_plugins_alter(array &$migrations): void {
+  $base = dirname(__FILE__) . '/seed/';
+  foreach ($migrations as &$migration) {
+    if (($migration['migration_group'] ?? '') !== 'gs_billing') {
+      continue;
+    }
+    foreach ($migration['source']['urls'] ?? [] as $i => $url) {
+      if (!str_starts_with($url, '/') && !str_contains($url, '://')) {
+        $migration['source']['urls'][$i] = $base . basename($url);
+      }
+    }
+  }
+}
