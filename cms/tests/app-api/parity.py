@@ -111,7 +111,9 @@ strict_bad = [k for k, v in builtins.items() if k in by_key and exact(by_key[k][
 check("sidebar", "toggle labels exact, plain text (%d)" % len(builtins), not strict_bad,
       "; ".join("%s: app %r cms %r" % (k, builtins[k]["name"], by_key[k]["name"]) for k in strict_bad[:6]))
 app_glabels = dict(re.findall(r'data-layer-group="([^"]+)"[^>]*>\s*<summary[^>]*><span>([^<]+)</span>', html))
-glabel_bad = [g["key"] for g in groups if g["key"] in app_glabels and g["label"] != exact(app_glabels[g["key"]])]
+INTENTIONAL_GROUP_RENAMES = {"simulators": "SIMULATORS & GAMES"}  # Lee, Signal notes Nov 22-30: Simulators & Games first
+glabel_bad = [g["key"] for g in groups if g["key"] in app_glabels and g["label"] != exact(app_glabels[g["key"]])
+              and INTENTIONAL_GROUP_RENAMES.get(g["key"]) != g["label"]]
 check("sidebar", "group headings exact, plain text (%d)" % len(app_glabels), not glabel_bad,
       ", ".join("%s: app %r cms %r" % (g, app_glabels[g], next(x["label"] for x in groups if x["key"] == g)) for g in glabel_bad[:6]))
 missing = [k for k in builtins if k not in by_key]

@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_data_mode
+  - node.type.gs_layer
+  module:
+  - options
+id: node.gs_layer.field_data_mode
+field_name: field_data_mode
+entity_type: node
+bundle: gs_layer
+label: Live or static
+description: 'Live layers update on a schedule and count as online or offline. Static layers show saved data. <span class="gs-more">Example: <code>live</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

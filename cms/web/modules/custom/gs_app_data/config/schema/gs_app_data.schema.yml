@@ -43,3 +43,46 @@ gs_app_data.nuke:
     disclaimer:
       type: text
       label: 'Disclaimer'
+
+gs_app_data.layer_panel:
+  type: config_object
+  label: 'Layer panel settings'
+  mapping:
+    show_counts:
+      type: boolean
+      label: 'Show layer counts'
+    count_when_off_default:
+      type: boolean
+      label: 'Show counts when a layer is off (default for layers without their own setting)'
+    default_count_label:
+      type: label
+      label: 'Default count label'
+    tally_online_label:
+      type: label
+      label: 'Online label'
+    tally_offline_label:
+      type: label
+      label: 'Offline label'
+    schedule:
+      type: sequence
+      label: 'Published update schedule'
+      sequence:
+        type: mapping
+        mapping:
+          key:
+            type: string
+            label: 'Key'
+          label:
+            type: label
+            label: 'Name'
+          seconds:
+            type: integer
+            label: 'Every (seconds)'
+          layers:
+            type: sequence
+            label: 'Layers'
+            sequence:
+              type: string
+          note:
+            type: label
+            label: 'Note'

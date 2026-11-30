@@ -34,6 +34,7 @@ function gs_app_data_sync(): array {
   $out = array_merge($out, gs_app_data_form_components());
   $out = array_merge($out, gs_app_data_seed());
   $out = array_merge($out, gs_app_data_seed_sims());
+  $out = array_merge($out, gs_app_data_seed_layer_status());
   \Drupal::service('gs_core.export_scheduler')->markDirty();
   return $out;
 }
@@ -94,15 +95,19 @@ function gs_app_data_form_components(): array {
     'entity_reference' => 'entity_reference_autocomplete'];
   $repo = \Drupal::service('entity_display.repository');
   $byBundle = [];
-  foreach ($source->listAll('field.field.node.') as $name) {
-    $d = $source->read($name);
-    if (!in_array($d['bundle'], $own, TRUE)) {
-      $byBundle[$d['bundle']][] = $d;
+  foreach (['node', 'taxonomy_term'] as $etype) {
+    foreach ($source->listAll("field.field.$etype.") as $name) {
+      $d = $source->read($name);
+      if ($etype === 'taxonomy_term' || !in_array($d['bundle'], $own, TRUE)) {
+        $byBundle["$etype|{$d['bundle']}"][] = $d;
+      }
     }
   }
+  $widget['boolean'] = 'boolean_checkbox';
   $out = [];
-  foreach ($byBundle as $bundle => $fields) {
-    $display = $repo->getFormDisplay('node', $bundle, 'default');
+  foreach ($byBundle as $eb => $fields) {
+    [$etype, $bundle] = explode('|', $eb);
+    $display = $repo->getFormDisplay($etype, $bundle, 'default');
     $max = 0;
     foreach ($display->getComponents() as $c) {
       $max = max($max, (int) ($c['weight'] ?? 0));
@@ -112,7 +117,11 @@ function gs_app_data_form_components(): array {
       if ($display->getComponent($d['field_name'])) {
         continue;
       }
-      $display->setComponent($d['field_name'], ['type' => $widget[$d['field_type']] ?? 'string_textfield', 'weight' => $max + 1 + $i, 'region' => 'content']);
+      $type = $widget[$d['field_type']] ?? 'string_textfield';
+      if ($d['field_type'] === 'list_string' && $d['field_name'] === 'field_card_fields') {
+        $type = 'options_buttons';
+      }
+      $display->setComponent($d['field_name'], ['type' => $type, 'weight' => $max + 1 + $i, 'region' => 'content']);
       $changed = TRUE;
       $out[] = "form: $bundle.{$d['field_name']}";
     }
@@ -360,10 +369,100 @@ function gs_app_data_refresh_optional(string $name): string {
   }
   $config = \Drupal::configFactory()->getEditable($name);
   if ($config->isNew()) {
-    return '';
+    $type = \Drupal::service('config.manager')->getEntityTypeIdByName($name);
+    if (!$type) {
+      return '';
+    }
+    \Drupal::entityTypeManager()->getStorage($type)->createFromStorageRecord($data)->save();
+    return "installed $name";
   }
   $data['uuid'] = $config->get('uuid');
   $config->setData($data)->save(TRUE);
   \Drupal::service('router.builder')->setRebuildNeeded();
   return "refreshed $name";
+}
+
+/**
+ * Layer panel data: live/static, published cadence, counts, tallies; group order.
+ *
+ * Fills empty fields only. Live = the layer refreshes on a timer or is a live
+ * feed kind (community, local radio, cameras, news). Aircraft are published at
+ * 3 minutes (Will, Nov 23). Adds a hidden Population group and names the first
+ * group "SIMULATORS & GAMES" (Signal notes, Nov 30) unless an editor renamed it.
+ */
+function gs_app_data_seed_layer_status(): array {
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $out = [];
+  $byKey = [];
+  foreach ($terms->loadByProperties(['vid' => 'gs_layer_group']) as $t) {
+    $byKey[(string) $t->get('field_machine_name')->value] = $t;
+  }
+  if (isset($byKey['simulators']) && $byKey['simulators']->label() === 'SIMULATORS') {
+    $byKey['simulators']->setName('SIMULATORS & GAMES')->save();
+    $out[] = 'renamed group SIMULATORS to SIMULATORS & GAMES';
+  }
+  if ($byKey && !isset($byKey['population'])) {
+    $max = max(array_map(static fn ($t) => (int) $t->getWeight(), $byKey));
+    $terms->create(['vid' => 'gs_layer_group', 'name' => 'POPULATION', 'weight' => $max + 1, 'status' => 0,
+      'field_machine_name' => 'population', 'description' => ['value' => 'Population density and counts, used by the simulators to estimate who is inside each ring.', 'format' => 'plain_text']])->save();
+    $out[] = 'added hidden group POPULATION (publish it when its first layer is live)';
+  }
+  $liveKinds = ['community', 'sdr-local', 'livecams', 'news'];
+  $tallyKinds = ['community', 'sdr-local', 'livecams'];
+  $imagery = ['wms', 'wmts', 'arcgis-image', 'simulator'];
+  $published = ['aircraft' => 180];
+  $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_layer')->execute();
+  $n = 0;
+  foreach (array_chunk($ids, 100) as $chunk) {
+    foreach ($nodes->loadMultiple($chunk) as $layer) {
+      if (!$layer->hasField('field_data_mode')) {
+        return $out;
+      }
+      $key = (string) $layer->get('field_machine_name')->value;
+      $kind = (string) $layer->get('field_layer_kind')->value;
+      $refresh = (int) $layer->get('field_refresh_seconds')->value;
+      $live = $refresh > 0 || in_array($kind, $liveKinds, TRUE);
+      $set = [];
+      if ($layer->get('field_data_mode')->isEmpty()) {
+        $set['field_data_mode'] = $live ? 'live' : 'static';
+      }
+      if ($layer->get('field_update_cadence')->isEmpty() && $live) {
+        $set['field_update_cadence'] = $published[$key] ?? max($refresh, 0);
+      }
+      if ($layer->get('field_count_when_off')->isEmpty()) {
+        $set['field_count_when_off'] = !in_array($kind, $imagery, TRUE);
+      }
+      if ($layer->get('field_count_source')->isEmpty()) {
+        $set['field_count_source'] = in_array($kind, $imagery, TRUE) ? 'none' : 'features';
+      }
+      if ($layer->get('field_show_tally')->isEmpty()) {
+        $set['field_show_tally'] = in_array($kind, $tallyKinds, TRUE);
+      }
+      if (!$set) {
+        continue;
+      }
+      foreach ($set as $f => $v) {
+        $layer->set($f, $v);
+      }
+      $layer->setNewRevision(TRUE);
+      $layer->setRevisionLogMessage('gs_app_data: layer panel defaults (live/static, counts), empty fields only.');
+      $layer->save();
+      $n++;
+    }
+    $nodes->resetCache($chunk);
+  }
+  if ($n) {
+    $out[] = "layer panel defaults on $n layers";
+  }
+  return $out;
+}
+
+/**
+ * Layer panel: live/static, update cadence, counts and tallies; group card fields; bulk edit.
+ */
+function gs_app_data_update_11002(): string {
+  $out = gs_app_data_sync();
+  $out[] = gs_app_data_refresh_optional('tour.tour.gs_layer_panel');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
 }

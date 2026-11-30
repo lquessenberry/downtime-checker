@@ -60,16 +60,18 @@ def main():
     head, _, body = help_path.read_text().partition("\nbundles:")
     cat = yaml.safe_load("bundles:" + body) if body else {"bundles": {}}
     cat.setdefault("bundles", {}).setdefault("node", {})
-    for bundle, fields in spec.get("extend", {}).items():
+    targets = [("node", b, f) for b, f in spec.get("extend", {}).items()]
+    targets += [("taxonomy_term", b, f) for b, f in spec.get("extend_terms", {}).items()]
+    for etype, bundle, fields in targets:
         tmp = out / ".tmp"
         tmp.mkdir(exist_ok=True)
-        bc.emit_fields("node", bundle, [(n, t, l, e) for n, t, l, e, _h in fields], storages, tmp)
+        bc.emit_fields(etype, bundle, [(n, t, l, e) for n, t, l, e, _h in fields], storages, tmp)
         for f in tmp.glob("field.field.*.yml"):
             f.rename(out / f.name)
         for f in tmp.glob("*.yml"):
             f.unlink()
         tmp.rmdir()
-        hb = cat["bundles"]["node"].setdefault(bundle, {})
+        hb = cat["bundles"].setdefault(etype, {}).setdefault(bundle, {})
         hb.setdefault("fields", {})
         for n, _t, _l, _e, h in fields:
             if not h or not h.get("help"):

@@ -171,6 +171,14 @@ A layer is one toggle in the app's LAYERS picker, such as LIVE AIR TRAFFIC or Gl
 | Field | What it is and how to fill it in | Example |
 |---|---|---|
 | **Title** `title` | The layer name shown in the LAYERS picker. Live feeds use UPPERCASE; curated packs use title case. | `LIVE AIR TRAFFIC` |
+| **Count endpoint** `field_count_endpoint` | Path or URL that returns {"count": n} when Count comes from is a count endpoint. Leave empty otherwise. | `/api/v1/counts/aircraft.json` |
+| **Count label** `field_count_label` | Short word after the number, plural. Leave empty for the default ("items"). | `towers` |
+| **Count comes from** `field_count_source` | Where the panel's number comes from: the layer's own pins, a count endpoint, a fixed number, or no count. | `features` |
+| **Show count when off** `field_count_when_off` | Tick to keep this layer's count visible in the panel even when the layer is switched off. | `True` |
+| **Live or static** `field_data_mode` | Live layers update on a schedule and count as online or offline. Static layers show saved data. | `live` |
+| **Show online / offline tally** `field_show_tally` | Tick for live feeds where each item can be online or offline (stations, nodes, cameras). The panel shows both numbers. | `True` |
+| **Fixed count** `field_static_count` | The number to show when Count comes from is a fixed number, for example the size of a saved dataset. | `139645` |
+| **Updates every (seconds)** `field_update_cadence` | How often the feed behind this layer is refreshed, in seconds, as shown to visitors ("updated every 3 min"). 0 or empty for static layers. This is the published schedule. Server polling is set on the job (Wiring) and can never be faster than every 5 minutes. | `180` |
 | **Snapshot API path** `field_api_path` | The snapshot route the app calls for this layer's live data. Only for layers fed by our poller. | `/api/aircraft` _(illustrative)_ |
 | **App module that draws it** `field_app_module` | Which part of the app draws this layer. Set by an admin; it tells the app which loader to call. Built-in layers name their script module (for example GsaSpaceWeather or GsaInfra); registry layers use extra-layers plus their kind. Changing it without a matching app change makes the toggle do nothing. | `GsaSpaceWeather` |
 | **Caveat text** `field_caveat` | A warning visitors must read before the layer turns on. Required for crime, designation and violence layers. Explain the data's limits (for example "county level only", "allegations, not convictions") and who designated it. Shown in a confirm dialog the first time the layer is turned on. |  |
@@ -1306,6 +1314,8 @@ A layer group is a category heading in the LAYERS picker, such as TRANSPORTATION
 | Field | What it is and how to fill it in | Example |
 |---|---|---|
 | **Name** `name` | The heading as shown in the LAYERS picker, in UPPERCASE. | `TRANSPORTATION` |
+| **Pin card fields** `field_card_fields` | Which details a pin card shows for pins in this group's layers, in this order. Leave empty for the default card. Used by the pin-radius panel: tapping a pin within the chosen radius opens a card with these fields. | `distance` |
+| **Open by default** `field_group_expanded` | Tick to show this group opened in the layer panel the first time someone visits. Leave unticked to show it folded. | `True` |
 | **Icon key** `field_icon_key` | The default icon set key for layers in this group. New layers in the group start with it. | `transportation` |
 | **Machine name** `field_machine_name` | Stable key for the group, used by the app and in layer exports. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. | `transportation` |
 | **Minimum plan** `field_min_tier` | If set, every layer in the group needs at least this plan. New layers in the group start with it. |  |

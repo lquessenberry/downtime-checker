@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - gs_app_data
+    - node
+id: gs_app_data_bulk_edit_layers
+label: 'Layers: move to a group or change live/static, counts, order'
+type: node
+plugin: gs_app_data_bulk_edit_layers
+configuration: {  }

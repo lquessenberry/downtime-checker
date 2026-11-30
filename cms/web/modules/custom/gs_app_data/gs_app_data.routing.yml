@@ -7,3 +7,23 @@ gs_app_data.nuke_settings:
     _permission: 'administer gs app data'
   options:
     _admin_route: TRUE
+
+gs_app_data.layers_bulk:
+  path: '/admin/content/layers/bulk-edit'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\LayersBulkForm'
+    _title: 'Change several layers'
+  requirements:
+    _permission: 'edit any gs_layer content'
+  options:
+    _admin_route: TRUE
+
+gs_app_data.layer_panel:
+  path: '/admin/config/content/layer-panel'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\LayerPanelSettingsForm'
+    _title: 'Layer panel settings'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE

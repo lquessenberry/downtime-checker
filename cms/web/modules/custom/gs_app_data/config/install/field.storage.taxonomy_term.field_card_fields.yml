@@ -1,0 +1,38 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - options
+  - taxonomy
+id: taxonomy_term.field_card_fields
+field_name: field_card_fields
+entity_type: taxonomy_term
+type: list_string
+settings:
+  allowed_values:
+  - value: title
+    label: Name
+  - value: distance
+    label: Distance from you
+  - value: place
+    label: Place and region
+  - value: updated
+    label: Last updated
+  - value: status
+    label: Online or offline
+  - value: source
+    label: Source credit
+  - value: link
+    label: Website or stream link
+  - value: summary
+    label: Summary
+  - value: caveat
+    label: Caveat
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_count_source
+field_name: field_count_source
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: features
+    label: Count the layer's pins or features
+  - value: endpoint
+    label: Ask a count endpoint
+  - value: fixed
+    label: Show the fixed number below
+  - value: none
+    label: No count
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

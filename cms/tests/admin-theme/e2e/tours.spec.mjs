@@ -180,6 +180,16 @@ const TOURS = [
     ],
   },
   {
+    name: 'Layer panel settings',
+    path: '/admin/config/content/layer-panel',
+    titles: [
+      'Counts and live feeds in the layer panel',
+      'Counts stay on',
+      'What visitors are told',
+      'Save to publish',
+    ],
+  },
+  {
     name: 'Reports',
     path: '/admin/reports',
     titles: [
