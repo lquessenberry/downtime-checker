@@ -447,6 +447,17 @@ function gs_core_update_11013(): string {
 }
 
 /**
+ * Install gs_preview (App preview pane, preview API and its guided tour).
+ */
+function gs_core_update_11014(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('gs_preview')) {
+    \Drupal::service('module_installer')->install(['gs_preview']);
+    return (string) t('Installed gs_preview.');
+  }
+  return (string) t('gs_preview was already installed.');
+}
+
+/**
  * Routes Drupal's own mail through Resend and sets the site address.
  *
  * - system.site mail: noreply@globalstatus.app (was admin@example.com on staging).
