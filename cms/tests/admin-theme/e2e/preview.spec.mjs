@@ -78,6 +78,12 @@ test.describe('app preview', () => {
       await page.locator('[data-gs-preview-close]').click();
       await expect(pane).toBeHidden();
       await expect(page.locator('input[name="title[0][value]"]')).toBeVisible();
+      // Left open on a phone, the sheet does not cover the next form on load.
+      await toggle.click();
+      await expect(pane).toBeVisible();
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await expect(page.locator('[data-gs-preview-toggle]')).toBeVisible();
+      await expect(page.locator('#gs-preview-pane')).toBeHidden();
     }
     else {
       // Desktop: side by side, the form column makes room.
