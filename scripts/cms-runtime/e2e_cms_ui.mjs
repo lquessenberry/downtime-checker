@@ -17,11 +17,16 @@ rt.basemaps.find((b) => b.key === "streets").credit = "Esri (via CMS)";
 const browser = await chromium.launch({ executablePath: process.env.GS_CHROME || "/usr/bin/google-chrome" });
 const ctx = await browser.newContext();
 const errors = [];
-await ctx.route(CMS + "**", async (route) => {
-  const p = route.request().url().slice(CMS.length);
+// The stage page reads the same-origin mirror (/cms/v1/); older builds read the CMS directly.
+const seen = [];
+const handler = async (route) => {
+  const p = route.request().url().split("/v1/").slice(1).join("/v1/");
+  seen.push(route.request().url());
   const body = p === cfg.files["i18n.en"].path ? i18n : p === cfg.files.runtime.path ? rt : await real(p);
   route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(body) });
-});
+};
+await ctx.route(CMS + "**", handler);
+await ctx.route(APP + "cms/v1/**", handler);
 const page = await ctx.newPage();
 page.on("pageerror", (e) => errors.push(String(e)));
 await page.goto(APP, { waitUntil: "load" });
@@ -35,6 +40,8 @@ const html = await page.locator("[data-welcome-list]").innerHTML().catch(() => "
 const credit = await page.evaluate(() => BASEMAPS.streets.credit);
 const out = { t1, t2, firstHasBundled: first.includes("SPACE"), escaped: html.includes("SPACE &lt;i&gt;CMS&lt;/i&gt;"),
   sim: html.includes("NUKE SIM (CMS)"), grid: html.includes("GRID TESTER"), credit, source: await page.evaluate(() => window.GsCms.source), errors };
+out.cmsBase = await page.evaluate(() => window.GsCms.base);
+out.sameOrigin = seen.length > 0 && seen.every((u) => u.startsWith(APP + "cms/v1/"));
 console.log(JSON.stringify(out, null, 1));
 // ?cms=0: bundled
 await page.goto(APP + "?cms=0", { waitUntil: "load" });
