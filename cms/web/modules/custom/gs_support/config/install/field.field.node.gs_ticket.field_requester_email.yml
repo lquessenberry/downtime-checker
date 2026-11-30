@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_requester_email
+  - node.type.gs_ticket
+id: node.gs_ticket.field_requester_email
+field_name: field_requester_email
+entity_type: node
+bundle: gs_ticket
+label: Requester email
+description: 'Where to reply. Personal data: wiped a year after closing. Never paste it into public pages. <span class="gs-more">Example: <code>sam@example.com</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for gs_privacy.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function gs_privacy_install(): void {
+  node_access_needs_rebuild(TRUE);
+}

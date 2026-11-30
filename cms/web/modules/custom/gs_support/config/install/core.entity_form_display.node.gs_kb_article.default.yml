@@ -1,0 +1,97 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_kb_article.field_audience
+  - field.field.node.gs_kb_article.field_body_md
+  - field.field.node.gs_kb_article.field_helpful_no
+  - field.field.node.gs_kb_article.field_helpful_yes
+  - field.field.node.gs_kb_article.field_kb_category
+  - field.field.node.gs_kb_article.field_machine_name
+  - field.field.node.gs_kb_article.field_notes
+  - field.field.node.gs_kb_article.field_reviewed_on
+  - field.field.node.gs_kb_article.field_tags
+  - field.field.node.gs_kb_article.field_weight
+  - node.type.gs_kb_article
+  module:
+  - datetime
+  - options
+  - text
+id: node.gs_kb_article.default
+targetEntityType: node
+bundle: gs_kb_article
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_body_md:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_kb_category:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_audience:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_tags:
+    type: entity_reference_autocomplete
+    weight: 4
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_weight:
+    type: number
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_helpful_yes:
+    type: number
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_helpful_no:
+    type: number
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_reviewed_on:
+    type: datetime_default
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

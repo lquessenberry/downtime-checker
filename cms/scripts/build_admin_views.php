@@ -63,6 +63,25 @@ $module_lists = [
       ],
     ],
   ],
+  'gs_support' => [
+    'gs_admin_pages' => [
+      'bundles' => ['gs_wiki_page', 'gs_kb_article'],
+      'path' => 'pages', 'title' => 'Wiki and help', 'weight' => -4,
+      'fields' => [
+        'field_machine_name' => ['Key', 'string'],
+        'type' => ['Type', 'entity_reference_label'],
+        'field_audience' => ['Audience', 'list_default'],
+      ],
+    ],
+    'gs_admin_tickets' => [
+      'bundle' => 'gs_ticket', 'path' => 'tickets', 'title' => 'Support tickets', 'weight' => -3,
+      'fields' => [
+        'field_ticket_status' => ['Ticket status', 'list_default'],
+        'field_ticket_priority' => ['Priority', 'list_default'],
+        'field_ticket_channel' => ['Came in by', 'list_default'],
+      ],
+    ],
+  ],
 ];
 foreach ($module_lists as $module => $defs) {
   if (\Drupal::moduleHandler()->moduleExists($module)) {
@@ -89,6 +108,14 @@ foreach ($lists as $id => $def) {
     // Several bundles: keep the exposed "Content type" select, reduced to them.
     $opts['filters']['type']['value'] = array_combine($def['bundles'], $def['bundles']);
     $opts['filters']['type']['expose']['reduce'] = TRUE;
+    // "- Any -" in the exposed select adds no condition, so a fixed, hidden
+    // filter keeps the list to these bundles.
+    $fixed = $opts['filters']['type'];
+    $fixed['id'] = 'type_1';
+    $fixed['exposed'] = FALSE;
+    $fixed['operator'] = 'in';
+    $fixed['expose'] = ['operator_id' => '', 'label' => '', 'description' => '', 'use_operator' => FALSE, 'operator' => '', 'operator_limit_selection' => FALSE, 'operator_list' => [], 'identifier' => '', 'required' => FALSE, 'remember' => FALSE, 'multiple' => FALSE, 'remember_roles' => ['authenticated' => 'authenticated'], 'reduce' => FALSE];
+    $opts['filters']['type_1'] = $fixed;
   }
   else {
     // Fixed bundle filter instead of the exposed "Content type" select.

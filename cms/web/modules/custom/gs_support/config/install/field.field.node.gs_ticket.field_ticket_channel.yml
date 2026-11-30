@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_ticket_channel
+  - node.type.gs_ticket
+  module:
+  - options
+id: node.gs_ticket.field_ticket_channel
+field_name: field_ticket_channel
+entity_type: node
+bundle: gs_ticket
+label: Came in by
+description: 'How the request reached us. <span class="gs-more">Example: <code>web</code></span>'
+required: false
+translatable: false
+default_value:
+- value: web
+default_value_callback: ''
+settings: {}
+field_type: list_string

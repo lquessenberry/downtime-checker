@@ -14,6 +14,8 @@ scripts/install-test.sh
 vendor/bin/drush php:script "$T/fixtures.php"
 # gs_wiring behaviour (seed counts, cadence limits, licenses, privacy).
 vendor/bin/drush php:script tests/wiring/wiring-test.php | tail -2
+# gs_support + gs_privacy (portal, private tickets, retention).
+vendor/bin/drush php:script tests/support/support-test.php | tail -2
 vendor/bin/drush cr >/dev/null 2>&1
 
 ( cd web && PHP_CLI_SERVER_WORKERS=4 exec php -d memory_limit=512M -S "127.0.0.1:${PORT}" .ht.router.php ) >/tmp/gs-admin-theme-server.log 2>&1 &

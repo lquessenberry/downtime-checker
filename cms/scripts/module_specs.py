@@ -287,5 +287,112 @@ WIRING = {
     },
 }
 
-MODULES = {"gs_wiring": WIRING}
+
+# --------------------------------------------------------------------------- gs_support
+BODY_MD = ("field_body_md", "string_long", "Body (Markdown)", {"required": True},
+           H("The page text in Markdown: # headings, - lists, **bold**, [links](https://...). HTML is shown as text, never run.",
+             "## Before you start\n- Check the layer is on"))
+AUDIENCE = ("field_audience", "list_string", "Audience", {"list": "audience", "default": "public"},
+            H("Public pages show on the help site and wiki. Staff pages are only for signed-in staff; visitors get 'access denied'.", "public"))
+TOPICS = ("field_tags", "entity_reference", "Topics", {"target": ("taxonomy_term", ["gs_topic"]), "cardinality": -1},
+          H("Topics this page covers, so related pages and layers can link to it."))
+WEIGHT = ("field_weight", "integer", "Order", {}, H("Lower numbers list first within a section. Leave empty for alphabetical.", 0))
+REVIEWED = ("field_reviewed_on", "datetime", "Last reviewed", {},
+            H("When someone last checked the page is still right. Pages older than a year show up in the review list."))
+
+SUPPORT = {
+    "group": "gs_support", "group_label": "Global Status wiki and help",
+    "group_description": "Wiki pages (PyrateRadio wiki/, app docs/) and starter help articles (cms/scripts/build_support_seed.py).",
+    "lists": {
+        "audience": [("public", "Public"), ("staff", "Staff only")],
+        "wiki_space": [("pyrateradio", "PyrateRadio (analog radio reference)"), ("globalstatus", "Global Status (product)"),
+                       ("operations", "Operations (how we run it)")],
+        "kb_category": [("getting-started", "Getting started"), ("layers-and-data", "Layers and data"),
+                        ("simulators", "Simulators"), ("account-and-billing", "Account and billing"),
+                        ("privacy", "Privacy"), ("troubleshooting", "Troubleshooting")],
+        "ticket_status": [("new", "New"), ("open", "Open"), ("waiting", "Waiting on the requester"),
+                          ("solved", "Solved"), ("closed", "Closed")],
+        "ticket_priority": [("low", "Low"), ("normal", "Normal"), ("high", "High"), ("urgent", "Urgent")],
+        "ticket_channel": [("web", "Help site form"), ("email", "Email"), ("chat", "Chat"), ("phone", "Phone"),
+                           ("internal", "Raised by staff")],
+    },
+    "node_types": {
+        "gs_wiki_page": {
+            "label": "Wiki page",
+            "intro": "A reference page in the wiki: the PyrateRadio analog-radio guides, how Global Status works, or how we run it. Public pages show at /wiki/<machine name>; staff pages need a staff sign-in.",
+            "checklist": ["Machine name is the URL: lowercase words with dashes", "Credit the original author and source", "Set Audience to Staff for anything about our systems"],
+            "fields": [
+                MN, BODY_MD,
+                ("field_wiki_space", "list_string", "Space", {"list": "wiki_space", "required": True},
+                 H("Which wiki the page belongs to. Each space has its own index page.", "pyrateradio")),
+                AUDIENCE, TOPICS, WEIGHT,
+                ("field_url", "link", "Original source", {}, H("Where the page came from, for credit and to compare later (a repo file or web page).", "https://github.com/lquessenberry/PyrateRadio/blob/main/wiki/Home.md")),
+                REVIEWED, NOTES,
+            ]},
+        "gs_kb_article": {
+            "label": "Help article",
+            "intro": "A short answer for visitors and customers: how to do one thing or fix one problem. Shows on the help site at /help/<machine name>, grouped by category.",
+            "checklist": ["Title is the question or task in the visitor's words", "Answer first, details after", "Link the layer or setting it talks about"],
+            "fields": [
+                MN, BODY_MD,
+                ("field_kb_category", "list_string", "Category", {"list": "kb_category", "required": True},
+                 H("The help-site section the article is listed under.", "getting-started")),
+                AUDIENCE, TOPICS, WEIGHT,
+                ("field_helpful_yes", "integer", "Helpful votes", {"min": 0}, H("Counted from the 'Was this helpful?' buttons. Leave it alone; the site updates it.", 0)),
+                ("field_helpful_no", "integer", "Not helpful votes", {"min": 0}, H("Counted from the 'Was this helpful?' buttons. A high count means the article needs work.", 0)),
+                REVIEWED, NOTES,
+            ]},
+        "gs_ticket": {
+            "label": "Support ticket",
+            "intro": "One request for help. Private: only support staff can see tickets, they never reach the app, the export or JSON:API, and requester details are wiped a year after the ticket closes.",
+            "checklist": ["Reply within one working day", "Link the help article that answers it, or write one", "Close it when the requester confirms or after 14 days waiting"],
+            "fields": [
+                ("field_ticket_status", "list_string", "Status", {"list": "ticket_status", "required": True, "default": "new"},
+                 H("Where the request stands. Solved and Closed tickets start the one-year clock for wiping requester details.", "open")),
+                ("field_ticket_priority", "list_string", "Priority", {"list": "ticket_priority", "default": "normal"},
+                 H("Urgent is for outages and billing errors; most requests are Normal.", "normal")),
+                ("field_ticket_channel", "list_string", "Came in by", {"list": "ticket_channel", "default": "web"},
+                 H("How the request reached us.", "web")),
+                ("field_requester_name", "string", "Requester name", {}, H("Who asked. Personal data: wiped a year after closing.", "Sam Rivera")),
+                ("field_requester_email", "string", "Requester email", {}, H("Where to reply. Personal data: wiped a year after closing. Never paste it into public pages.", "sam@example.com")),
+                ("field_consent_contact", "boolean", "May email about this request", {}, H("Ticked when the requester agreed to be emailed about this request. Without it, reply only in the help-site thread.")),
+                ("field_body_md", "string_long", "Request", {"required": True}, H("What the requester wrote, as they wrote it. Markdown; HTML is shown as text.")),
+                ("field_kb_article", "entity_reference", "Answered by article", {"target": ("node", ["gs_kb_article"])},
+                 H("The help article that answers this, so repeat questions get a link instead of a new reply.")),
+                ("field_assignee", "entity_reference", "Assigned to", {"target": ("user", None), "widget": "options_select"},
+                 H("The staff member handling it. Notifications are logged only for now (no email is sent).")),
+                ("field_resolved_on", "datetime", "Solved on", {}, H("Set when the ticket is solved or closed. Starts the one-year retention clock.")),
+                NOTES,
+            ]},
+    },
+    "extra_config": {
+        "user.role.gs_support_agent": {
+            "langcode": "en", "status": True,
+            "dependencies": {"config": ["node.type.gs_kb_article", "node.type.gs_ticket", "node.type.gs_wiki_page"],
+                             "module": ["gs_privacy", "gs_support", "node", "system"]},
+            "id": "gs_support_agent", "label": "Support agent", "weight": 5, "is_admin": False,
+            "permissions": ["access content overview", "view the administration theme", "view gs staff pages",
+                            "view gs private support", "edit gs private support",
+                            "create gs_ticket content", "edit any gs_ticket content",
+                            "create gs_kb_article content", "edit any gs_kb_article content",
+                            "create gs_wiki_page content", "edit any gs_wiki_page content"]},
+    },
+    "migrations": {
+        "gs_support_wiki": {"label": "Wiki pages", "file": "wiki.json", "dest": "node", "bundle": "gs_wiki_page",
+                            "fields": ["id", "label", "body", "space", "audience", "source", "weight", "tags_ref"],
+                            "process": dict(node("gs_wiki_page"), field_machine_name="id", field_body_md="body",
+                                            field_wiki_space="space", field_audience="audience", field_weight="weight",
+                                            field_tags=multi("gs_wiring_topics", "tags_ref"),
+                                            **{"field_url/uri": opt("source")}),
+                            "deps": ["gs_wiring_topics"]},
+        "gs_support_kb": {"label": "Help articles", "file": "kb.json", "dest": "node", "bundle": "gs_kb_article",
+                          "fields": ["id", "label", "body", "category", "audience", "weight", "tags_ref"],
+                          "process": dict(node("gs_kb_article"), field_machine_name="id", field_body_md="body",
+                                          field_kb_category="category", field_audience="audience", field_weight="weight",
+                                          field_tags=multi("gs_wiring_topics", "tags_ref")),
+                          "deps": ["gs_wiring_topics"]},
+    },
+}
+
+MODULES = {"gs_wiring": WIRING, "gs_support": SUPPORT}
 ALL_MIGRATIONS = {m for spec in MODULES.values() for m in spec.get("migrations", {})}

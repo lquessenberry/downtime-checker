@@ -234,8 +234,8 @@ def field_settings(ftype, extra):
         # gs_contextual (gs_core) narrows autocomplete suggestions by context, e.g. no retired sources.
         auto = bool(extra.get("auto_create"))
         return {"handler": extra.get("handler", "default:" + tt), "handler_settings": {
-            "target_bundles": {b: b for b in bundles}, "sort": {"field": "_none", "direction": "ASC"},
-            "auto_create": auto, "auto_create_bundle": bundles[0] if auto else ""}}
+            "target_bundles": {b: b for b in bundles} if bundles is not None else None, "sort": {"field": "_none", "direction": "ASC"},
+            "auto_create": auto, "auto_create_bundle": bundles[0] if auto and bundles else ""}}
     if ftype == "boolean":
         return {"on_label": "Yes", "off_label": "No"}
     if ftype == "integer":
@@ -256,7 +256,7 @@ def bundle_config_name(entity, bundle):
 
 def target_dep(extra):
     tt, bundles = extra["target"]
-    return [bundle_config_name(tt, b) for b in bundles]
+    return [bundle_config_name(tt, b) for b in bundles or []]
 
 
 def emit_fields(entity, bundle, fields, storages, out):

@@ -1,28 +1,10 @@
 // gs_wiring: every add form explains every field, the Wiring list works on
 // phones, and the cadence limit is enforced in the form. 360px, 390px, desktop.
 import { test, expect } from '@playwright/test';
-import { axe, noHorizontalOverflow, trackErrors, SHOTS } from './helpers.mjs';
+import { axe, fieldsWithoutHelp, noHorizontalOverflow, trackErrors, SHOTS } from './helpers.mjs';
 
 const BUNDLES = ['gs_endpoint', 'gs_job', 'gs_stream', 'gs_playlist', 'gs_basemap', 'gs_feature_flag',
   'gs_ui_string', 'gs_grid_target', 'gs_resource', 'gs_feed'];
-
-async function fieldsWithoutHelp(page) {
-  return page.evaluate(() => {
-    document.querySelectorAll('.gs-content form details').forEach((d) => { d.open = true; });
-    const missing = [];
-    document.querySelectorAll('.gs-content form [class*="field--name-"]').forEach((w) => {
-      if (w.parentElement.closest('[class*="field--name-"]') || !w.checkVisibility()
-        || !w.querySelector('input:not([type="hidden"]), select, textarea')) {
-        return;
-      }
-      const desc = w.querySelector('.description');
-      if (!desc || desc.textContent.trim().length < 10) {
-        missing.push([...w.classList].find((c) => c.startsWith('field--name-')));
-      }
-    });
-    return missing;
-  });
-}
 
 test.describe('wiring', () => {
   for (const bundle of BUNDLES) {

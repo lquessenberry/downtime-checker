@@ -21,6 +21,9 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Layer](#layer)
 - [Simulator](#simulator)
 - [Pin / historical event](#pin--historical-event)
+- [Wiki page](#wiki-page)
+- [Help article](#help-article)
+- [Support ticket](#support-ticket)
 - [API endpoint](#api-endpoint)
 - [Job / cron / runner](#job--cron--runner)
 - [Stream / receiver](#stream--receiver)
@@ -275,6 +278,99 @@ A pin is one curated point on the globe, such as a historical event (Trinity tes
 | **Order in its layer** `field_weight` | The pin's position in its layer's list. Lower numbers come first; the import keeps the app's original order. | `0` |
 | **End year** `field_year_end` | The year it ended, if it spans years. Leave empty for single events. | `1945` |
 | **Start year (negative = BCE)** `field_year_start` | The year it started, as a number for timelines and sorting. Use negative numbers for BCE. | `1945` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Wiki page
+
+_Content, `gs_wiki_page`_
+
+A reference page in the wiki: the PyrateRadio analog-radio guides, how Global Status works, or how we run it. Public pages show at /wiki/<machine name>; staff pages need a staff sign-in.
+
+**Checklist**
+
+- [ ] Machine name is the URL: lowercase words with dashes
+- [ ] Credit the original author and source
+- [ ] Set Audience to Staff for anything about our systems
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Audience** `field_audience` | Public pages show on the help site and wiki. Staff pages are only for signed-in staff; visitors get 'access denied'. | `public` |
+| **Body (Markdown)** `field_body_md` | The page text in Markdown: # headings, - lists, **bold**, [links](https://...). HTML is shown as text, never run. | `## Before you start - Check the layer is on` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Last reviewed** `field_reviewed_on` | When someone last checked the page is still right. Pages older than a year show up in the review list. |  |
+| **Topics** `field_tags` | Topics this page covers, so related pages and layers can link to it. |  |
+| **Original source** `field_url` | Where the page came from, for credit and to compare later (a repo file or web page). | `https://github.com/lquessenberry/PyrateRadio/blob/main/wiki/Home.md` |
+| **Order** `field_weight` | Lower numbers list first within a section. Leave empty for alphabetical. | `0` |
+| **Space** `field_wiki_space` | Which wiki the page belongs to. Each space has its own index page. | `pyrateradio` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Help article
+
+_Content, `gs_kb_article`_
+
+A short answer for visitors and customers: how to do one thing or fix one problem. Shows on the help site at /help/<machine name>, grouped by category.
+
+**Checklist**
+
+- [ ] Title is the question or task in the visitor's words
+- [ ] Answer first, details after
+- [ ] Link the layer or setting it talks about
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Audience** `field_audience` | Public pages show on the help site and wiki. Staff pages are only for signed-in staff; visitors get 'access denied'. | `public` |
+| **Body (Markdown)** `field_body_md` | The page text in Markdown: # headings, - lists, **bold**, [links](https://...). HTML is shown as text, never run. | `## Before you start - Check the layer is on` |
+| **Not helpful votes** `field_helpful_no` | Counted from the 'Was this helpful?' buttons. A high count means the article needs work. | `0` |
+| **Helpful votes** `field_helpful_yes` | Counted from the 'Was this helpful?' buttons. Leave it alone; the site updates it. | `0` |
+| **Category** `field_kb_category` | The help-site section the article is listed under. | `getting-started` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Last reviewed** `field_reviewed_on` | When someone last checked the page is still right. Pages older than a year show up in the review list. |  |
+| **Topics** `field_tags` | Topics this page covers, so related pages and layers can link to it. |  |
+| **Order** `field_weight` | Lower numbers list first within a section. Leave empty for alphabetical. | `0` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Support ticket
+
+_Content, `gs_ticket`_
+
+One request for help. Private: only support staff can see tickets, they never reach the app, the export or JSON:API, and requester details are wiped a year after the ticket closes.
+
+**Checklist**
+
+- [ ] Reply within one working day
+- [ ] Link the help article that answers it, or write one
+- [ ] Close it when the requester confirms or after 14 days waiting
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Assigned to** `field_assignee` | The staff member handling it. Notifications are logged only for now (no email is sent). |  |
+| **Request** `field_body_md` | What the requester wrote, as they wrote it. Markdown; HTML is shown as text. |  |
+| **May email about this request** `field_consent_contact` | Ticked when the requester agreed to be emailed about this request. Without it, reply only in the help-site thread. |  |
+| **Answered by article** `field_kb_article` | The help article that answers this, so repeat questions get a link instead of a new reply. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Requester email** `field_requester_email` | Where to reply. Personal data: wiped a year after closing. Never paste it into public pages. | `sam@example.com` |
+| **Requester name** `field_requester_name` | Who asked. Personal data: wiped a year after closing. | `Sam Rivera` |
+| **Solved on** `field_resolved_on` | Set when the ticket is solved or closed. Starts the one-year retention clock. |  |
+| **Came in by** `field_ticket_channel` | How the request reached us. | `web` |
+| **Priority** `field_ticket_priority` | Urgent is for outages and billing errors; most requests are Normal. | `normal` |
+| **Status** `field_ticket_status` | Where the request stands. Solved and Closed tickets start the one-year clock for wiping requester details. | `open` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |

@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.gs_kb_article
+  - node.type.gs_ticket
+  - node.type.gs_wiki_page
+  module:
+  - gs_privacy
+  - gs_support
+  - node
+  - system
+id: gs_support_agent
+label: Support agent
+weight: 5
+is_admin: false
+permissions:
+- access content overview
+- view the administration theme
+- view gs staff pages
+- view gs private support
+- edit gs private support
+- create gs_ticket content
+- edit any gs_ticket content
+- create gs_kb_article content
+- edit any gs_kb_article content
+- create gs_wiki_page content
+- edit any gs_wiki_page content

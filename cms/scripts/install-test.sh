@@ -23,6 +23,10 @@ $DRUSH migrate:status --group=gs_seed --fields=id,total,imported,unprocessed
 $DRUSH en gs_wiring -y >/dev/null 2>&1
 $DRUSH migrate:import --group=gs_wiring --execute-dependencies 2>&1 | grep -E "Processed" | sed "s/.*Processed/Processed/"
 $DRUSH php:script scripts/drush/link-licenses.php
+# Wiki, help articles, private tickets (gs_privacy node grants).
+$DRUSH en gs_support -y >/dev/null 2>&1
+$DRUSH php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }' >/dev/null 2>&1
+$DRUSH migrate:import --group=gs_support 2>&1 | grep -E "Processed" | sed "s/.*Processed/Processed/"
 # Anonymous read access for the public, read-only API.
 $DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
 $DRUSH php:eval '

@@ -1,0 +1,8 @@
+name: 'Global Status privacy'
+type: module
+description: 'Private records (CRM, support tickets, billing) and staff-only pages: access, node grants and retention.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - gs_core:gs_core
