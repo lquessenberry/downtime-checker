@@ -243,12 +243,6 @@ const BASEMAPS = {
     credit: ESRI_CREDIT,
     maximumLevel: 19,
   },
-  sentinel: {
-    kind: "xyz",
-    url: "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2021_3857/default/g/{z}/{y}/{x}.jpg",
-    credit: "Sentinel-2 cloudless by EOX",
-    maximumLevel: 14,
-  },
   marble: {
     kind: "xyz",
     url: "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg",
@@ -368,7 +362,7 @@ function phoneLayout() {
 function tuneQuality(basemapId) {
   const viewer = state.viewer;
   if (!viewer) return;
-  const sharp = basemapId === "satellite" || basemapId === "sentinel" || basemapId === "streets" || basemapId === "osm";
+  const sharp = basemapId === "satellite" || basemapId === "streets" || basemapId === "osm";
   viewer.scene.globe.maximumScreenSpaceError = sharp ? 2 : 4;
   const dpr = window.devicePixelRatio || 1;
   const cap = sharp ? (phoneLayout() ? 1 : 2) : (phoneLayout() ? 0.85 : 1.5);
@@ -397,7 +391,15 @@ async function imageryProvider(id) {
 let basemapToken = 0;
 let terrainToken = 0;
 
+function resolvedBasemap(id) {
+  // EOX Sentinel-2 (CC BY-NC-SA) is disabled (t130u). Saved views that still
+  // name it fall back to the aerial photo so the globe never hits tiles.maps.eox.at.
+  if (id === "sentinel" || !BASEMAPS[id]) return "satellite";
+  return id;
+}
+
 async function applyBasemap(id) {
+  id = resolvedBasemap(id);
   const viewer = state.viewer;
   if (!viewer || !BASEMAPS[id]) return;
   const token = ++basemapToken;
