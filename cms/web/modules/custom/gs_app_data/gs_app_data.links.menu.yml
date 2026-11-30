@@ -1,0 +1,5 @@
+gs_app_data.nuke_settings:
+  title: 'Nuke Simulator settings'
+  description: 'Layer name, look (WOPR), default weapon and burst, mushroom-cloud pin and every label in the simulator panel.'
+  route_name: gs_app_data.nuke_settings
+  parent: system.admin_config_content

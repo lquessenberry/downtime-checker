@@ -21,6 +21,8 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Layer](#layer)
 - [Simulator](#simulator)
 - [Pin / historical event](#pin--historical-event)
+- [Nuke Simulator zone](#nuke-simulator-zone)
+- [Nuke Simulator preset](#nuke-simulator-preset)
 - [Plan](#plan)
 - [Subscription](#subscription)
 - [Invoice](#invoice)
@@ -227,6 +229,13 @@ A simulator lets visitors model a nuclear detonation, a chemical or biological r
 | Field | What it is and how to fill it in | Example |
 |---|---|---|
 | **Title** `title` | The simulator name as shown in the SIMULATORS group. | `Bubonic plague` |
+| **Default burst height (metres)** `field_burst_altitude_m` | Height above the ground for an airburst. Leave empty and the simulator uses the height that spreads 5 psi furthest for this yield. Ignored for ground bursts. | `580` |
+| **Burst type** `field_burst_type` | The default for this weapon; visitors can switch. Airburst: above the ground, wider blast, little fallout. Ground burst: at the surface, smaller rings, heavy fallout. The simulator sets each ring's radius from the yield, this burst type and the burst height. | `air` |
+| **Source** `field_reference_url` | Where the number comes from: a public report, archive or reference page. Shown as the citation in the app. | `https://ota.fas.org/reports/7906.pdf` |
+| **Country** `field_weapon_country` | The country that built or tested it, as visitors would say it. | `United States` |
+| **Weapon status** `field_weapon_status` | Whether it is in service, retired, a test device or an estimate. Sorts the weapon list and labels each entry. | `retired` |
+| **Year** `field_weapon_year` | The year the weapon was first used, tested or fielded. Shown next to the name in the weapon list. | `1945` |
+| **Yield (kilotons)** `field_yield_kt` | Explosive yield in kilotons of TNT. 1 megaton = 1000. Small devices can use decimals (0.02 = 20 tons). | `15` |
 | **Color (#hex)** `field_color` | The color used for its spread or blast rings, as a hex code. | `#ff3b6b` _(illustrative)_ |
 | **App data file** `field_data_file` | The app file that holds this simulator's model. Don't change it unless the app file moved. | `sims/items/plague-bubonic.json` |
 | **Disclaimer** `field_disclaimer` | What visitors are told before running it, for example that it is an estimate and not a forecast. |  |
@@ -292,6 +301,66 @@ A pin is one curated point on the globe, such as a historical event (Trinity tes
 | **Order in its layer** `field_weight` | The pin's position in its layer's list. Lower numbers come first; the import keeps the app's original order. | `0` |
 | **End year** `field_year_end` | The year it ended, if it spans years. Leave empty for single events. | `1945` |
 | **Start year (negative = BCE)** `field_year_start` | The year it started, as a number for timelines and sorting. Use negative numbers for BCE. | `1945` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Nuke Simulator zone
+
+_Content, `gs_blast_zone`_
+
+One damage ring the Nuke Simulator draws around ground zero: its colour, the effect threshold that sets its edge, and the share of people killed or injured inside it. The app works out the radius for each yield; this record holds the labels, colours and percentages.
+
+**Checklist**
+
+- [ ] Percentages are for people inside this ring, not totals
+- [ ] Cite a public source for the threshold and percentages
+- [ ] Colours run from the most damaged (red) outward to the least (yellow)
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Colour (#hex)** `field_color` | The fill colour of the ring on the globe, as a hex code. | `#e65100` |
+| **Effect** `field_effect` | Which physical effect sets the edge of this ring. | `overpressure` |
+| **Killed (%)** `field_fatality_percent` | The share of people inside this ring who die, from 0 to 100. The simulator shows deaths as a percentage by distance, never as a total. | `50` |
+| **Injured (%)** `field_injury_percent` | The share of people inside this ring who are injured but survive, from 0 to 100. | `40` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Source** `field_reference_url` | Where the number comes from: a public report, archive or reference page. Shown as the citation in the app. | `https://ota.fas.org/reports/7906.pdf` |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Threshold** `field_threshold` | The value at the ring's outer edge, in the unit below. For overpressure, 5 means the ring ends where the blast falls to 5 psi. Leave empty for the fireball. | `5` |
+| **Threshold unit** `field_threshold_unit` | The unit of the threshold. | `psi` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Popup text** `field_zone_text` | One or two plain sentences shown when a visitor taps the ring. | `Most buildings collapse. About half the people here are killed.` |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Nuke Simulator preset
+
+_Content, `gs_nuke_preset`_
+
+A hypothetical yield the Nuke Simulator offers beside the historic weapons, like 1 megaton airburst. Historic weapons live on the Simulators list; presets are round numbers for what-if questions.
+
+**Checklist**
+
+- [ ] Name says it is hypothetical
+- [ ] Yield in kilotons (1 Mt = 1000)
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Default burst height (metres)** `field_burst_altitude_m` | Height above the ground for an airburst. Leave empty and the simulator uses the height that spreads 5 psi furthest for this yield. Ignored for ground bursts. | `580` |
+| **Burst type** `field_burst_type` | The default for this weapon; visitors can switch. Airburst: above the ground, wider blast, little fallout. Ground burst: at the surface, smaller rings, heavy fallout. The simulator sets each ring's radius from the yield, this burst type and the burst height. | `air` |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
+| **Order** `field_weight` | Lower numbers list first. Leave empty for alphabetical. | `10` |
+| **Yield (kilotons)** `field_yield_kt` | Explosive yield in kilotons of TNT. 1 megaton = 1000. Small devices can use decimals (0.02 = 20 tons). | `15` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |

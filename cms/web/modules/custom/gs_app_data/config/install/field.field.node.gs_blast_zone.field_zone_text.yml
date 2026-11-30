@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_zone_text
+  - node.type.gs_blast_zone
+id: node.gs_blast_zone.field_zone_text
+field_name: field_zone_text
+entity_type: node
+bundle: gs_blast_zone
+label: Popup text
+description: 'One or two plain sentences shown when a visitor taps the ring. <span class="gs-more">Example: <code>Most buildings collapse. About half the people here are killed.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

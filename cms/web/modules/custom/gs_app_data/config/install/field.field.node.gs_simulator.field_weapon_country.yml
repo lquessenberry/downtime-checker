@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_weapon_country
+  - node.type.gs_simulator
+id: node.gs_simulator.field_weapon_country
+field_name: field_weapon_country
+entity_type: node
+bundle: gs_simulator
+label: Country
+description: 'The country that built or tested it, as visitors would say it. <span class="gs-more">Example: <code>United States</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

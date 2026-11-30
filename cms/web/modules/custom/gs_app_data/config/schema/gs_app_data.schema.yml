@@ -1,0 +1,45 @@
+gs_app_data.nuke:
+  type: config_object
+  label: 'Nuke Simulator settings'
+  mapping:
+    layer_label:
+      type: label
+      label: 'Layer name'
+    theme:
+      type: string
+      label: 'Look'
+    default_weapon:
+      type: string
+      label: 'Default weapon (machine name)'
+    default_burst:
+      type: string
+      label: 'Default burst type'
+    show_mushroom_pin:
+      type: boolean
+      label: 'Show a mushroom-cloud pin at ground zero'
+    pin_icon_key:
+      type: string
+      label: 'Pin icon key'
+    show_radius_rings:
+      type: boolean
+      label: 'Pin the radius of each ring'
+    max_concurrent:
+      type: integer
+      label: 'Detonations on the map at once'
+    start_at_user_location:
+      type: boolean
+      label: 'Start at the visitor''s location'
+    pin_historic_places:
+      type: boolean
+      label: 'Pin historic places while the simulator is open'
+    casualty_display:
+      type: string
+      label: 'How casualties are shown'
+    labels:
+      type: sequence
+      label: 'Panel labels'
+      sequence:
+        type: label
+    disclaimer:
+      type: text
+      label: 'Disclaimer'

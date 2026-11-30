@@ -1,0 +1,227 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for gs_app_data.
+ *
+ * Every update ends in gs_app_data_sync(): it creates whatever config the
+ * module ships that the site does not have yet, adds new fields to the edit
+ * forms, and seeds rows that are missing. It never overwrites an edit.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Config\FileStorage;
+use Drupal\Core\Config\InstallStorage;
+
+/**
+ * Implements hook_install().
+ */
+function gs_app_data_install(bool $is_syncing): void {
+  if (!$is_syncing) {
+    gs_app_data_sync();
+  }
+}
+
+/**
+ * Creates missing config, form components and seed rows. Safe to re-run.
+ *
+ * @return string[]
+ *   One line per thing that changed.
+ */
+function gs_app_data_sync(): array {
+  $out = gs_app_data_import_missing_config();
+  $out = array_merge($out, gs_app_data_form_components());
+  $out = array_merge($out, gs_app_data_seed());
+  \Drupal::service('gs_core.export_scheduler')->markDirty();
+  return $out;
+}
+
+/**
+ * Creates config from config/install that the site lacks, then optional config.
+ */
+function gs_app_data_import_missing_config(): array {
+  $dir = \Drupal::service('extension.list.module')->getPath('gs_app_data');
+  $source = new FileStorage($dir . '/' . InstallStorage::CONFIG_INSTALL_DIRECTORY);
+  $order = ['field.storage.' => 0, 'node.type.' => 1, 'field.field.' => 2, 'core.entity_form_display.' => 3];
+  $names = $source->listAll();
+  usort($names, static function (string $a, string $b) use ($order): int {
+    $rank = static function (string $n) use ($order): int {
+      foreach ($order as $p => $r) {
+        if (str_starts_with($n, $p)) {
+          return $r;
+        }
+      }
+      return 9;
+    };
+    return [$rank($a), $a] <=> [$rank($b), $b];
+  });
+  $cm = \Drupal::service('config.manager');
+  $etm = \Drupal::entityTypeManager();
+  $cf = \Drupal::configFactory();
+  $out = [];
+  foreach ($names as $name) {
+    if (!$cf->get($name)->isNew()) {
+      continue;
+    }
+    $data = $source->read($name);
+    $type = $cm->getEntityTypeIdByName($name);
+    if ($type) {
+      $etm->getStorage($type)->createFromStorageRecord($data)->save();
+    }
+    else {
+      $cf->getEditable($name)->setData($data)->save();
+    }
+    $out[] = "created $name";
+  }
+  \Drupal::service('config.installer')->installOptionalConfig(new FileStorage($dir . '/' . InstallStorage::CONFIG_OPTIONAL_DIRECTORY));
+  return $out;
+}
+
+/**
+ * Adds fields that gs_app_data attaches to gs_core bundles to their edit form.
+ */
+function gs_app_data_form_components(): array {
+  $dir = \Drupal::service('extension.list.module')->getPath('gs_app_data');
+  $source = new FileStorage($dir . '/' . InstallStorage::CONFIG_INSTALL_DIRECTORY);
+  $own = [];
+  foreach ($source->listAll('node.type.') as $n) {
+    $own[] = substr($n, strlen('node.type.'));
+  }
+  $widget = ['float' => 'number', 'integer' => 'number', 'list_string' => 'options_select', 'string' => 'string_textfield',
+    'string_long' => 'string_textarea', 'link' => 'link_default', 'boolean' => 'boolean_checkbox', 'text_long' => 'text_textarea',
+    'entity_reference' => 'entity_reference_autocomplete'];
+  $repo = \Drupal::service('entity_display.repository');
+  $byBundle = [];
+  foreach ($source->listAll('field.field.node.') as $name) {
+    $d = $source->read($name);
+    if (!in_array($d['bundle'], $own, TRUE)) {
+      $byBundle[$d['bundle']][] = $d;
+    }
+  }
+  $out = [];
+  foreach ($byBundle as $bundle => $fields) {
+    $display = $repo->getFormDisplay('node', $bundle, 'default');
+    $max = 0;
+    foreach ($display->getComponents() as $c) {
+      $max = max($max, (int) ($c['weight'] ?? 0));
+    }
+    $changed = FALSE;
+    foreach ($fields as $i => $d) {
+      if ($display->getComponent($d['field_name'])) {
+        continue;
+      }
+      $display->setComponent($d['field_name'], ['type' => $widget[$d['field_type']] ?? 'string_textfield', 'weight' => $max + 1 + $i, 'region' => 'content']);
+      $changed = TRUE;
+      $out[] = "form: $bundle.{$d['field_name']}";
+    }
+    if ($changed) {
+      $display->save();
+    }
+  }
+  return $out;
+}
+
+/**
+ * Seeds rows from seed/*.json that are missing, and fills empty weapon fields.
+ */
+function gs_app_data_seed(): array {
+  $seed = \Drupal::service('extension.list.module')->getPath('gs_app_data') . '/seed/';
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  $out = [];
+  $has = static function (string $bundle, string $key) use ($nodes): bool {
+    return (bool) $nodes->getQuery()->accessCheck(FALSE)->condition('type', $bundle)->condition('field_machine_name', $key)->range(0, 1)->execute();
+  };
+  $read = static fn (string $f): array => is_file($seed . $f) ? (json_decode((string) file_get_contents($seed . $f), TRUE)['items'] ?? []) : [];
+
+  $n = 0;
+  foreach ($read('blast_zones.json') as $z) {
+    if ($has('gs_blast_zone', $z['id'])) {
+      continue;
+    }
+    $nodes->create([
+      'type' => 'gs_blast_zone', 'title' => $z['label'], 'uid' => 1, 'status' => 1,
+      'field_machine_name' => $z['id'], 'field_effect' => $z['effect'], 'field_threshold' => $z['threshold'] ?? NULL,
+      'field_threshold_unit' => $z['unit'], 'field_color' => $z['color'], 'field_fatality_percent' => $z['killed'],
+      'field_injury_percent' => $z['injured'], 'field_zone_text' => $z['text'], 'field_weight' => $z['w'],
+      'field_reference_url' => ['uri' => $z['url']], 'field_status' => 'active', 'field_notes' => $z['note'] ?? '',
+    ])->save();
+    $n++;
+  }
+  if ($n) {
+    $out[] = "seeded $n Nuke Simulator zones";
+  }
+
+  $n = 0;
+  foreach ($read('nuke_presets.json') as $p) {
+    if ($has('gs_nuke_preset', $p['id'])) {
+      continue;
+    }
+    $nodes->create([
+      'type' => 'gs_nuke_preset', 'title' => $p['label'], 'uid' => 1, 'status' => 1,
+      'field_machine_name' => $p['id'], 'field_yield_kt' => $p['kt'], 'field_burst_type' => 'air',
+      'field_weight' => $p['w'], 'field_status' => 'active',
+    ])->save();
+    $n++;
+  }
+  if ($n) {
+    $out[] = "seeded $n Nuke Simulator presets";
+  }
+
+  // Historic weapons: fill only empty fields from the parameters JSON and the seed.
+  $statusMap = ['retired' => 'retired', 'test_only' => 'test_only', 'designed_not_deployed' => 'designed', 'in_service' => 'in_service'];
+  $defaults = [];
+  foreach ($read('weapons.json') as $w) {
+    $defaults[$w['id']] = $w;
+  }
+  $n = 0;
+  foreach ($nodes->loadByProperties(['type' => 'gs_simulator', 'field_hazard_mode' => 'nuclear']) as $sim) {
+    $key = (string) $sim->get('field_machine_name')->value;
+    $p = json_decode((string) $sim->get('field_parameters')->value, TRUE) ?: [];
+    $d = $defaults[$key] ?? [];
+    $fill = [
+      'field_yield_kt' => isset($p['yield_amount'], $p['yield_unit']) ? round((float) $p['yield_amount'] * (float) $p['yield_unit'], 6) : NULL,
+      'field_weapon_year' => $p['year'] ?? ($d['year'] ?? NULL),
+      'field_weapon_country' => ($p['origin_country'] ?? '') ?: ($d['country'] ?? NULL),
+      'field_weapon_status' => $statusMap[$p['status'] ?? ''] ?? ($d['status'] ?? NULL),
+      'field_burst_type' => $d['burst'] ?? 'air',
+      'field_burst_altitude_m' => $d['alt'] ?? NULL,
+      'field_reference_url' => isset($d['url']) ? ['uri' => $d['url']] : NULL,
+    ];
+    $changed = FALSE;
+    foreach ($fill as $field => $value) {
+      if ($value === NULL || $value === '' || !$sim->hasField($field) || !$sim->get($field)->isEmpty()) {
+        continue;
+      }
+      $sim->set($field, $value);
+      $changed = TRUE;
+    }
+    if (!empty($d['note']) && $sim->hasField('field_notes') && $sim->get('field_notes')->isEmpty()) {
+      $sim->set('field_notes', $d['note']);
+      $changed = TRUE;
+    }
+    if ($changed) {
+      $sim->setNewRevision(TRUE);
+      $sim->setRevisionLogMessage('gs_app_data: weapon catalog fields filled from parameters and seed/weapons.json (empty fields only).');
+      $sim->save();
+      $n++;
+    }
+  }
+  if ($n) {
+    $out[] = "filled weapon fields on $n nuclear simulators";
+  }
+
+  // Will's spec: the layer is named exactly "Nuke Simulator". Only renames the seeded all-caps name.
+  foreach ([['gs_layer', 'effects', 'title'], ['gs_ui_string', 'welcome.sim.effects.title', 'field_ui_text']] as [$bundle, $key, $field]) {
+    $hit = $nodes->loadByProperties(['type' => $bundle, 'field_machine_name' => $key]);
+    $node = reset($hit);
+    if ($node && trim((string) $node->get($field)->value) === 'NUKE SIMULATOR') {
+      $node->set($field, 'Nuke Simulator');
+      $node->setNewRevision(TRUE);
+      $node->setRevisionLogMessage('gs_app_data: name the layer exactly "Nuke Simulator" (Will, Signal Nov 2026).');
+      $node->save();
+      $out[] = "renamed $bundle $key to Nuke Simulator";
+    }
+  }
+  return $out;
+}

@@ -48,7 +48,17 @@ def merge(base, more):
         for k, v in (more.get(key) or {}).items():
             base.setdefault(key, {}).setdefault(k, {})
             for kk, vv in v.items():
-                base[key][k].setdefault(kk, vv)
+                # A module may add fields to another module's bundle (gs_app_data on gs_simulator).
+                prev = base[key][k].get(kk)
+                if key == "bundles" and isinstance(prev, dict) and isinstance(vv, dict):
+                    for bk, bv in vv.items():
+                        if bk == "fields" and isinstance(bv, dict) and isinstance(prev.get("fields"), dict):
+                            for fk, fv in bv.items():
+                                prev["fields"].setdefault(fk, fv)
+                        else:
+                            prev.setdefault(bk, bv)
+                else:
+                    base[key][k].setdefault(kk, vv)
     for k, v in (more.get("readonly") or {}).items():
         base.setdefault("readonly", {})[k] = v
     for ent, fields in (more.get("common") or {}).items():

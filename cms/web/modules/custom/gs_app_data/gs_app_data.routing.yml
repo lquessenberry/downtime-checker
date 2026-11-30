@@ -1,0 +1,9 @@
+gs_app_data.nuke_settings:
+  path: '/admin/config/content/nuke-simulator'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\NukeSettingsForm'
+    _title: 'Nuke Simulator settings'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE

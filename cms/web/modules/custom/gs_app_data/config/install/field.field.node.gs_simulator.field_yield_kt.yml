@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_yield_kt
+  - node.type.gs_simulator
+id: node.gs_simulator.field_yield_kt
+field_name: field_yield_kt
+entity_type: node
+bundle: gs_simulator
+label: Yield (kilotons)
+description: 'Explosive yield in kilotons of TNT. 1 megaton = 1000. Small devices can use decimals (0.02 = 20 tons). <span class="gs-more">Example: <code>15</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: float

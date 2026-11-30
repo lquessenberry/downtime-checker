@@ -1,0 +1,37 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_app_data
+      - tour
+id: gs_nuke_settings
+label: Nuke Simulator settings
+module: gs_app_data
+routes:
+  - route_name: gs_app_data.nuke_settings
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: The simulator panel, without a code change
+    body: Name, look, default weapon and burst, the mushroom-cloud pin and every label in the panel. The blast maths stays in the app.
+    weight: 1
+    position: bottom
+    selector: .gs-form-intro
+  labels:
+    id: labels
+    plugin: text
+    label: Panel labels
+    body: Open this to reword any button or heading, for example the Detonate button. Keep labels short so they fit on a phone.
+    weight: 2
+    position: top
+    selector: '#edit-labels'
+  save:
+    id: save
+    plugin: text
+    label: Save to publish
+    body: Saving marks the export as changed; the app picks up the new nuke.json on its next copy of the CMS export.
+    weight: 3
+    position: top
+    selector: '#edit-submit'

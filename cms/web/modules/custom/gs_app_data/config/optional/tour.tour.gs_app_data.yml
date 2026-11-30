@@ -1,0 +1,37 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_app_data
+      - tour
+id: gs_app_data
+label: App data for the globe
+module: gs_app_data
+routes:
+  - route_name: view.gs_admin_app_data.page_1
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Data the globe's panels read
+    body: 'App data holds what Will''s front end needs that is not a layer or a source: the Nuke Simulator''s damage rings and hypothetical yields. Every edit ships in the next export (nuke.json under /api/v1).'
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  filters:
+    id: filters
+    plugin: text
+    label: Filter by type
+    body: Choose Nuke Simulator zone to edit ring colours and the share killed or injured inside each ring, or Nuke Simulator preset for the round-number what-if yields.
+    weight: 2
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: Percentages by distance, never totals
+    body: 'Each ring states the share of people inside it who are killed or injured, with a public source. The app works out each ring''s radius from the yield, burst type and height. Historic weapons are on the Simulators list (mode Nuclear), with yield, burst type and default height fields.'
+    weight: 3
+    position: top
+    selector: .gs-table-scroll
