@@ -41,7 +41,7 @@ Both read the app without writing to it.
 | Cron tick / runner | `poll-runner.php` (*/5) | node `gs_job` | 1 | EDIT | |
 | GitHub Actions schedules | `.github/workflows/*.yml` (4 crons) | node `gs_job` (read-only record) | 4 | EDIT (record only) | POLICY: schedules change in the workflow file. The bot token has no workflow scope |
 | CMS tasks | cron purge, gs:export, gs-backup | node `gs_job` | 3 | EDIT | |
-| Scanner systems (OpenMHz) | `api/streams.json` | node `gs_stream` | 491 | LIVE for on/off on stage (#270): status Paused, Broken or Retired drops the system from the globe's list (`runtime.json` `hidden.streams`). Other fields are EDIT; the live OpenMHz list stays the source | |
+| Scanner systems (OpenMHz) | `api/streams.json` | node `gs_stream` | 491 | LIVE for on/off (#270) and renames (#271/#272) on stage: status Paused, Broken or Retired drops the system from the globe's list (`runtime.json` `hidden.streams`); a changed title replaces the live name (`labels.streams`, only titles that differ from the seed). Location and other fields are EDIT; the live OpenMHz list stays the source | |
 | WebSDR receivers | `api/websdr.json` | node `gs_stream` | 120 | EDIT | |
 | AM/FM station playlists | `api/amfm.json` (2,586 places, 24,840 stations) | node `gs_playlist` | 2,586 | LIVE for on/off on stage (#270): a non-active status drops the place (`hidden.amfm`). Station edits are EDIT | One node per place; stations as "Name \| band" lines |
 | Uniden HPDB radio | `api/radio.json` (empty: HPDB not found) | none | 0 | TODO | Needs the HPDB file. RadioReference stays link-only (POLICY) |
@@ -50,7 +50,7 @@ Both read the app without writing to it.
 | Satellite imagery overlays | `satellite-imagery-loader.js` (GIBS, nowCOAST, EUMETSAT) | `gs_layer` (kind wmts/wms/arcgis) | in layers | EDIT | |
 | Feature flags | `GSA_PROBE_MODE`, `gs_sdr_dev`, plus new switches (gating, ads, trial, news, top-10, analytics, payments) | node `gs_feature_flag` | 12 | EXPORT + app API (`GsCms.flag()`, #265); no app feature reads a flag yet, because the gated features (ads, trial, news, top-10, analytics) are not built | `payments-live` and `ads` default off |
 | UI text | `welcome.js` tiles (all 21 incl. SIMULATORS and EXPLORE MANUALLY), simulator rows (3), GRID TESTER row, credits, page title | node `gs_ui_string` | 59 | LIVE on stage (#265): welcome picker text and page title, next visit, HTML-escaped. Credit strings are EDIT (basemap credits are LIVE through `gs_basemap`) | `i18n.en` `strings.ui`. Layer and group labels: LIVE through the registry |
-| Grid scanner targets | `*.txt` lists (14 files) | node `gs_grid_target` | 1,215 | EDIT | `institutions.txt` is prose and not parsed yet (TODO). Domains only, no sample IPs |
+| Grid scanner targets | `*.txt` lists (14 files) → `deploy/frankenphp/targets.json` (1,344 rows) | node `gs_grid_target` | 1,215 | LIVE for on/off and renames on stage (#271/#272): the router drops a domain when every CMS row for it is off (`hidden.grid`) and uses a changed title as its name (`labels.grid`), read from the local CMS mirror. Adding new targets is EDIT (needs coordinates) | All 1,206 CMS domains are in targets.json. `institutions.txt` is prose and not parsed yet (TODO). Domains only, no sample IPs |
 | Lee's textweb library | `lquessenberry/textweb` `data/catalog-250.json`, `sites.json` | node `gs_resource` | 119 | EDIT | Mirror tier 1–4 |
 | News / RSS feeds | textweb RSS entries; Will's LIVE WORLD NEWS spec (`feat/news-osint`) | node `gs_feed` | 7 | MODEL | Seeded as candidates (unverified). Spec target: 120–200 verified official feeds. URLs are never invented; each must be verified first |
 
@@ -81,15 +81,15 @@ Both read the app without writing to it.
 
 | Status | Items |
 |---|---|
-| **LIVE** (edit in Drupal → app on stage) | Scanner systems and AM/FM places on/off (#269/#270); layer registry and groups; pins (9 packs + nuclear history); simulators catalog; credits; plan tiers (gating off); poller job cadences; welcome picker text (21 tiles, 3 simulator rows, grid row); page title; basemap credit, tile URL and zoom cap |
+| **LIVE** (edit in Drupal → app on stage) | Scanner systems and AM/FM places on/off (#269/#270); scanner renames and grid-scanner targets on/off + renames (#271/#272); layer registry and groups; pins (9 packs + nuclear history); simulators catalog; credits; plan tiers (gating off); poller job cadences; welcome picker text (21 tiles, 3 simulator rows, grid row); page title; basemap credit, tile URL and zoom cap |
 | **EXPORT + app API, no consumer yet** | Feature flags (`GsCms.flag()`): the features they gate (ads, trial, news, top-10, analytics) are not built |
-| **EDIT** (managed in Drupal, app still reads its bundled copy) | Hand-written `index.html` layers (labels/colours LIVE through the registry only for extra layers); data sources and providers (credits LIVE); regions; languages; licenses; topics; endpoints (allow-list still in `router.php`); WebSDR (120, the globe doesn't list them); scanner and AM/FM fields other than on/off; live-cam networks (21); grid targets (1,215); textweb resources (119); credit UI strings other than basemaps |
+| **EDIT** (managed in Drupal, app still reads its bundled copy) | Hand-written `index.html` layers (labels/colours LIVE through the registry only for extra layers); data sources and providers (credits LIVE); regions; languages; licenses; topics; endpoints (allow-list still in `router.php`); WebSDR (120, the globe doesn't list them); scanner fields other than on/off and name, AM/FM fields other than on/off; live-cam networks (21); new grid targets (need coordinates); textweb resources (119); credit UI strings other than basemaps |
 | **MODEL** | Icons, favicons, preview videos (after PR #198); first-party analytics events; news feeds (7 unverified candidates; spec wants 120–200 verified) |
 | **TODO** | Uniden HPDB radio (needs the HPDB file); county regions (only if crime layers need them); `institutions.txt` prose parsing |
 | **POLICY** | Section 4 |
 
 **Next app-side wiring, in order of value:**
-1. Stream and playlist renames and moves (on/off is LIVE). The live OpenMHz data stays the source of truth.
+1. Stream moves and AM/FM renames (on/off and scanner renames are LIVE). The live OpenMHz data stays the source of truth.
 2. Endpoint allow-list generated from `gs_endpoint`.
-3. Grid targets from `gs_grid_target`, replacing the `*.txt` lists.
+3. New grid targets from `gs_grid_target` (needs coordinates; on/off and renames are LIVE).
 4. Icons through `icons.json`, once PR #198 lands.

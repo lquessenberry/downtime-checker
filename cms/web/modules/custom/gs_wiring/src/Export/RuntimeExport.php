@@ -16,7 +16,7 @@ use Drupal\gs_core\Export\FieldReader;
 final class RuntimeExport {
 
   /** Node bundles whose edits re-run the export. */
-  public const BUNDLES = ['gs_job', 'gs_endpoint', 'gs_basemap', 'gs_feature_flag', 'gs_ui_string', 'gs_stream', 'gs_playlist'];
+  public const BUNDLES = ['gs_job', 'gs_endpoint', 'gs_basemap', 'gs_feature_flag', 'gs_ui_string', 'gs_stream', 'gs_playlist', 'gs_grid_target'];
 
   public function __construct(private readonly FieldReader $read) {}
 
@@ -157,6 +157,54 @@ final class RuntimeExport {
       $hidden[$list] = array_values(array_unique($hidden[$list]));
     }
 
+    // Grid-scanner targets switched off: a domain is dropped only when every
+    // CMS row for it is off (a few domains sit in two lists).
+    $gridOn = [];
+    $gridOff = [];
+    $gdom = $this->read->single('node', 'field_domain');
+    $gridNodes = $this->read->base('node', 'gs_grid_target');
+    foreach ($gridNodes as $nid => $n) {
+      $d = strtolower(trim($str($gdom, $nid)));
+      if (!self::isDomain($d)) {
+        continue;
+      }
+      if (in_array($str($status, $nid), ['paused', 'broken', 'retired'], TRUE)) {
+        $gridOff[$d] = TRUE;
+      }
+      else {
+        $gridOn[$d] = TRUE;
+      }
+    }
+    $hidden['grid'] = array_keys(array_diff_key($gridOff, $gridOn));
+    sort($hidden['grid']);
+
+    // Renames: only where an editor changed the title from the seeded one, so
+    // the live lists (OpenMHz, the bundled grid list) keep their own names
+    // for everything else.
+    $labels = ['streams' => [], 'grid' => []];
+    $seed = self::seedLabels();
+    foreach ($this->read->base('node', 'gs_stream') as $nid => $n) {
+      $key = $str($mn, $nid);
+      if ($str($skind, $nid) !== 'scanner_system' || !str_starts_with($key, 'openmhz-')) {
+        continue;
+      }
+      $id = substr($key, 8);
+      $label = self::cleanLabel($n['label']);
+      if ($label !== '' && preg_match('/^[a-z0-9-]{1,120}$/', $id) && isset($seed[$key]) && $seed[$key] !== $label) {
+        $labels['streams'][$id] = $label;
+      }
+    }
+    foreach ($gridNodes as $nid => $n) {
+      $key = $str($mn, $nid);
+      $d = strtolower(trim($str($gdom, $nid)));
+      $label = self::cleanLabel($n['label']);
+      if ($label !== '' && self::isDomain($d) && isset($seed[$key]) && $seed[$key] !== $label) {
+        $labels['grid'][$d] = $label;
+      }
+    }
+    ksort($labels['streams']);
+    ksort($labels['grid']);
+
     return [
       '$schema' => 'schema/runtime.schema.json',
       'schema_version' => 1,
@@ -165,7 +213,42 @@ final class RuntimeExport {
       'basemaps' => $basemaps,
       'flags' => (object) $flags,
       'hidden' => $hidden,
+      'labels' => ['streams' => (object) $labels['streams'], 'grid' => (object) $labels['grid']],
     ];
+  }
+
+  private static function isDomain(string $d): bool {
+    return strlen($d) <= 253 && (bool) preg_match('/^([a-z0-9-]{1,63}\.)+[a-z]{2,63}$/', $d);
+  }
+
+  /** Plain, single-line, at most 120 characters. */
+  private static function cleanLabel(string $v): string {
+    $v = trim(preg_replace('/\s+/u', ' ', strip_tags($v)) ?? '');
+    return mb_substr($v, 0, 120);
+  }
+
+  /**
+   * Seeded titles by machine name (streams and grid targets), from the
+   * module's seed files, so only real edits count as renames.
+   *
+   * @return array<string, string>
+   */
+  public static function seedLabels(): array {
+    static $map = NULL;
+    if ($map !== NULL) {
+      return $map;
+    }
+    $map = [];
+    foreach (['streams.json', 'grid_targets.json'] as $f) {
+      $raw = @file_get_contents(dirname(__DIR__, 2) . '/seed/' . $f);
+      $rows = is_string($raw) ? (json_decode($raw, TRUE)['items'] ?? []) : [];
+      foreach ($rows as $r) {
+        if (isset($r['id'], $r['label'])) {
+          $map[(string) $r['id']] = self::cleanLabel((string) $r['label']);
+        }
+      }
+    }
+    return $map;
   }
 
   /**

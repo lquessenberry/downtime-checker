@@ -100,7 +100,14 @@
       var list = rt && rt.hidden && Array.isArray(rt.hidden[k]) ? rt.hidden[k] : [];
       list.forEach(function (id) { if (typeof id === "string" && /^[a-z0-9-]{1,120}$/.test(id)) hidden[k][id] = 1; });
     });
-    return { flags: flags, basemaps: basemaps, hidden: hidden };
+    // Editor renames of scanner systems (runtime.labels.streams): plain strings, at most 120 chars.
+    var labels = { streams: {} };
+    var ls = rt && rt.labels && rt.labels.streams && typeof rt.labels.streams === "object" && !Array.isArray(rt.labels.streams) ? rt.labels.streams : {};
+    Object.keys(ls).forEach(function (id) {
+      var v = ls[id];
+      if (/^[a-z0-9-]{1,120}$/.test(id) && typeof v === "string" && v.length > 0 && v.length <= 120) labels.streams[id] = v;
+    });
+    return { flags: flags, basemaps: basemaps, hidden: hidden, labels: labels };
   }
 
   // Same slug as the CMS seed (build_wiring_seed.py slug()).
@@ -164,6 +171,15 @@
       var h = cached && cached.hidden && cached.hidden[list];
       return Boolean(h && id != null && h[slug(id)]);
     },
+    /**
+     * Editor rename from Drupal for a live-list item, or the fallback.
+     * list: "streams" (OpenMHz system id). Plain text: escape before use in HTML.
+     */
+    label: function (list, id, fallback) {
+      var l = cached && cached.labels && cached.labels[list];
+      var v = l && id != null ? l[slug(id)] : null;
+      return typeof v === "string" && v ? v : fallback;
+    },
     refresh: refresh,
   };
 
@@ -202,6 +218,7 @@
         s.flags = rt.flags;
         s.basemaps = rt.basemaps;
         s.hidden = rt.hidden;
+        s.labels = rt.labels;
         writeStore(s);
         return s;
       });
