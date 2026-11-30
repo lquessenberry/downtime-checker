@@ -137,3 +137,11 @@ the default alert distance (miles), the lowest severity alerted (minor / moderat
 and an optional icon key. Ten categories are seeded (weather, earthquakes and tsunami on by default).
 Exported as `alerts.json` (schema `alerts.schema.json`); paused categories are left out, and each
 visitor's own choices stay in the app.
+
+## Ideas backlog
+
+App data type **Idea** (`gs_idea`): a future layer, simulator, dataset or feature, with its kind,
+a short summary, possible data sources (public and properly licensed only, no scraping), priority
+(now / next / later / parked), order and status. Team only: never exported, and visitors cannot
+open an idea page even when it is published. Six ideas are seeded (plague, chemical release and
+asteroid simulators; US foreign aid and military spending by country; failed megaprojects).

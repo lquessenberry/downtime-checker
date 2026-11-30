@@ -21,7 +21,7 @@ final class AppDataExport {
   public const BUNDLES = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category'];
 
   /** Bundles whose machine name must be unique. */
-  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category'];
+  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place', 'gs_ticker_item', 'gs_alert_category', 'gs_idea'];
 
   /** Per-simulator historic places, built once per export. */
   private ?array $placeCache = NULL;
