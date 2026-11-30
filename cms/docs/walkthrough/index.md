@@ -11,11 +11,16 @@ The in-app guided tours that now ship with the CMS are documented here and in [.
 - [Content and wiring](content-and-wiring.md) — layers, sources, pins, simulators, runtime, content types and taxonomies
 - [Business tools](business-tools.md) — CRM, marketing, billing, support, public pricing and licences
 - [Site setup](site-setup.md) — dashboard, structure, appearance, modules, configuration, people, reports, and the admin UIs enabled in revision 2
-- [Guided tours](guided-tours.md) — all 14 tours, started and stepped through on staging, with a screenshot of every tip
+- [App preview](app-preview.md) — see the app with your edits, next to any app form or on its own page (revision 5)
+- [Guided tours](guided-tours.md) — all 15 tours, started and stepped through on staging, with a screenshot of every tip
 - [URL appendix](appendix.md) — every captured path, status, and screenshot
 - [REVISIONS.md](REVISIONS.md) — revision table
 - [Email and accounts testing](../EMAIL-AND-ACCOUNTS-TESTING.md) — mail settings, welcome, password reset, throwaway tour login (Playwright screenshots)
 - [README.md](README.md) — how to regenerate screenshots
+
+## What changed in revision 5
+
+The CMS now has a live **App preview** (WOR-33). Every app content form has an **App preview** button that opens the real app beside the form, and names, colors and order show up there as you type. There is also an *App preview* page in the left navigation with desktop, tablet and phone sizes, plus a 15th guided tour. Saved changes reach any open preview within about 2 seconds. See [App preview](app-preview.md). Revisions 3 (WOR-32) and 4 (mail hygiene) are listed in [REVISIONS.md](REVISIONS.md); their new screens are not recaptured on this page.
 
 ## What changed in revision 2
 

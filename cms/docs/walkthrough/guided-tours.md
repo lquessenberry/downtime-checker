@@ -1,6 +1,6 @@
 # Guided tours
 
-The staging CMS ships fourteen [Tour](https://www.drupal.org/project/tour) walk-throughs, configured in the `gs_tours` module so a redeploy keeps the wording and the selectors. See [../GUIDED-TOURS.md](../GUIDED-TOURS.md) for the editor-facing instructions and the test list.
+The staging CMS ships fourteen [Tour](https://www.drupal.org/project/tour) walk-throughs in the `gs_tours` module, plus the App preview tour (the 15th, added in revision 5) in `gs_preview`. Both are config, so a redeploy keeps the wording and the selectors. See [../GUIDED-TOURS.md](../GUIDED-TOURS.md) for the editor-facing instructions and the test list.
 
 ## How to start a tour
 
@@ -329,3 +329,35 @@ Starts on `/admin/reports`.
 ### Tip 2. Pick a report
 
 ![Pick a report](shots/tours/gs_reports-tip02.png)
+
+## App preview
+
+Starts on `/admin/gs/preview`. Added in revision 5 (WOR-33), with screenshots from staging CMS v21 (`cms-2afdb6b`). The tour ships with the `gs_preview` module (`config/optional/tour.tour.gs_preview.yml`). See [App preview](app-preview.md).
+
+### Tip 1. See the app with your edits
+
+![See the app with your edits](shots/app-preview/tour-tip01.png)
+
+### Tip 2. Desktop, tablet or phone
+
+![Desktop, tablet or phone](shots/app-preview/tour-tip02.png)
+
+### Tip 3. Live and Drafts
+
+![Live and Drafts](shots/app-preview/tour-tip03.png)
+
+### Tip 4. Reload or open in a tab
+
+![Reload or open in a tab](shots/app-preview/tour-tip04.png)
+
+### Tip 5. What changed, and when
+
+![What changed, and when](shots/app-preview/tour-tip05.png)
+
+### Tip 6. The app frame
+
+![The app frame](shots/app-preview/tour-tip06.png)
+
+### Tip 7. Preview next to a form
+
+![Preview next to a form](shots/app-preview/tour-tip07.png)

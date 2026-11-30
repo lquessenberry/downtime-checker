@@ -10,7 +10,8 @@ Authors see the Global Status app next to what they edit, with their changes app
   layer groups and other catalog vocabularies, wiring items such as feature flags, UI text, basemaps,
   streams, and the Nuke Simulator catalog and settings) has an **App preview** button in the action bar
   (**Alt+P**). From 64rem it opens beside the form (drag the left edge to resize); on phones it fills the
-  screen and **Close** goes back to the form. It stays open on the next form until closed.
+  screen and **Close** goes back to the form. On wide screens it stays open on the next form until
+  closed; on phones it waits for the button so it never covers a form on load.
   CRM, support, billing and marketing forms do not get it.
 
 ## What updates when
