@@ -50,6 +50,9 @@ source:
   - name: notes
     label: notes
     selector: notes
+  - name: status
+    label: status
+    selector: status
   ids:
     id:
       type: string
@@ -83,7 +86,8 @@ process:
     migration: gs_wiring_licenses
     no_stub: true
   field_status:
-    plugin: default_value
+  - plugin: default_value
+    source: status
     default_value: active
   field_notes/value: notes
 destination:

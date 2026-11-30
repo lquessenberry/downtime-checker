@@ -32,7 +32,7 @@
    "label": "Osm",
    "kind": "xyz",
    "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-   "credit": "© OpenStreetMap",
+   "credit": "\u00a9 OpenStreetMap",
    "max_level": 19,
    "license": "odbl-1-0",
    "default": false,
@@ -76,7 +76,8 @@
    "license": "cc-by-nc-sa-4-0",
    "default": false,
    "weight": 5,
-   "notes": "EOX Sentinel-2 cloudless is CC BY-NC-SA: not for paid tiers or ads."
+   "notes": "DISABLED (t130u): EOX Sentinel-2 cloudless is CC BY-NC-SA (non-commercial). Turned off everywhere; not in runtime.basemaps. Do not re-enable without a commercial licence.",
+   "status": "retired"
   },
   {
    "id": "basemap-marble",
