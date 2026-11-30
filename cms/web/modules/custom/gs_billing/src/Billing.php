@@ -10,6 +10,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Site\Settings;
 use Drupal\gs_billing\Gateway\GatewayInterface;
 use Drupal\gs_billing\Gateway\ManualGateway;
+use Drupal\gs_billing\Gateway\StripeGateway;
 use Drupal\gs_billing\Gateway\TestGateway;
 use Drupal\gs_crm\Crm;
 use Drupal\node\NodeInterface;
@@ -27,6 +28,8 @@ final class Billing {
 
   /** Years billing records are kept (tax). */
   public const KEEP_YEARS = 7;
+
+  private ?StripeGateway $stripe = NULL;
 
   public function __construct(
     private readonly EntityTypeManagerInterface $etm,
@@ -64,10 +67,19 @@ final class Billing {
     return $this->config->get('gs_billing.settings')->get($key);
   }
 
+  public function setStripeGateway(StripeGateway $gateway): void {
+    $this->stripe = $gateway;
+  }
+
+  public function stripeGateway(): StripeGateway {
+    return $this->stripe ??= StripeGateway::fromEnvironment(\Drupal::httpClient());
+  }
+
   public function gateway(string $id): GatewayInterface {
     return match ($id) {
       'manual' => new ManualGateway(),
       'test' => new TestGateway(),
+      'stripe' => $this->stripeGateway(),
       default => throw new \InvalidArgumentException("Payment method '$id' is not connected."),
     };
   }
@@ -374,6 +386,238 @@ final class Billing {
       'open_cents' => $sum('gs_invoice', [['field_invoice_status', 'open', '=']]),
       'paid_30_cents' => $sum('gs_payment', [['field_payment_status', 'completed', '='], ['field_occurred_on', $since, '>=']]),
     ];
+  }
+
+
+  /**
+   * Starts Stripe Checkout for a subscription (test/sandbox only).
+   *
+   * @return array{url?: string, id?: string, error?: string}
+   */
+  public function startStripeCheckout(\Drupal\node\NodeInterface $sub, string $success_url, string $cancel_url): array {
+    $plan = $sub->get('field_plan')->entity;
+    $email = (string) ($sub->get('field_contact')->entity?->get('field_email')->value ?? '');
+    $amount = self::priceFor($plan, $sub->get('field_coupon')->entity);
+    $session = $this->stripeGateway()->createCheckoutSession([
+      'amount_cents' => $amount,
+      'interval' => (string) ($plan->get('field_billing_interval')->value ?: 'month'),
+      'email' => $email,
+      'plan_name' => $plan->label() . ' (test)',
+      'success_url' => $success_url,
+      'cancel_url' => $cancel_url,
+      'reference' => 'sub-' . $sub->id(),
+      'trial_days' => (int) $plan->get('field_trial_days')->value,
+      'metadata' => [
+        'subscription_nid' => (string) $sub->id(),
+        'plan' => (string) $plan->get('field_machine_name')->value,
+      ],
+    ]);
+    if (!empty($session['id'])) {
+      $existing = (string) $sub->get('field_gateway_ref')->value;
+      $parsed = StripeGateway::parseRef($existing);
+      $sub->set('field_gateway', 'stripe')
+        ->set('field_gateway_ref', StripeGateway::packRef($parsed['customer'], $parsed['subscription'], $session['id']))
+        ->save();
+    }
+    return $session;
+  }
+
+  /**
+   * Applies a verified Stripe webhook event. Idempotent on payment refs.
+   *
+   * @param array<string, mixed> $event
+   */
+  public function handleStripeEvent(array $event, ?int $now = NULL): string {
+    $now ??= $this->time->getRequestTime();
+    $type = (string) ($event['type'] ?? '');
+    $obj = is_array($event['data']['object'] ?? NULL) ? $event['data']['object'] : [];
+    return match ($type) {
+      'checkout.session.completed' => $this->stripeCheckoutCompleted($obj, $now),
+      'invoice.paid', 'invoice.payment_succeeded' => $this->stripeInvoicePaid($obj, $now),
+      'invoice.payment_failed' => $this->stripeInvoiceFailed($obj, $now),
+      'customer.subscription.deleted' => $this->stripeSubscriptionCanceled($obj, $now),
+      'customer.subscription.updated' => $this->stripeSubscriptionUpdated($obj, $now),
+      default => 'ignored',
+    };
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   */
+  private function stripeCheckoutCompleted(array $obj, int $now): string {
+    $sub = $this->subscriptionFromStripe($obj);
+    if (!$sub) {
+      $this->logger->warning('Stripe Checkout completed for an unknown subscription (metadata only).');
+      return 'unknown';
+    }
+    $customer = (string) ($obj['customer'] ?? '');
+    $stripe_sub = (string) ($obj['subscription'] ?? '');
+    $session = (string) ($obj['id'] ?? '');
+    $sub->set('field_gateway', 'stripe')
+      ->set('field_gateway_ref', StripeGateway::packRef($customer, $stripe_sub, $session))
+      ->save();
+    $invoice = $this->openInvoice($sub);
+    if ($invoice && $invoice->get('field_invoice_status')->value !== 'paid') {
+      if (!$this->paymentWithRef($session ?: $stripe_sub)) {
+        $this->nodes()->create([
+          'type' => 'gs_payment', 'uid' => 0, 'status' => 1,
+          'title' => mb_substr('Stripe test payment · ' . $invoice->label(), 0, 255),
+          'field_invoice' => $invoice,
+          'field_amount_cents' => (int) $invoice->get('field_amount_cents')->value,
+          'field_gateway' => 'stripe',
+          'field_payment_status' => 'completed',
+          'field_gateway_ref' => $session ?: $stripe_sub,
+          'field_occurred_on' => self::iso($now),
+        ])->save();
+      }
+    }
+    elseif ((int) $sub->get('field_plan')->entity?->get('field_trial_days')->value > 0
+      && $sub->get('field_sub_status')->value === 'trial') {
+      // Card collected for a trial; leave status as trial.
+      return 'trial';
+    }
+    return 'completed';
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   */
+  private function stripeInvoicePaid(array $obj, int $now): string {
+    $sub = $this->subscriptionFromStripe($obj);
+    if (!$sub) {
+      return 'unknown';
+    }
+    $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
+    if ($ref !== '' && $this->paymentWithRef($ref)) {
+      return 'duplicate';
+    }
+    $invoice = $this->openInvoice($sub);
+    if (!$invoice) {
+      $plan = $sub->get('field_plan')->entity;
+      $from = self::ts($sub->get('field_period_end')->value) ?: $now;
+      $invoice = $this->invoice($sub, $from, self::addInterval($from, (string) ($plan->get('field_billing_interval')->value ?: 'month')));
+    }
+    if ($invoice->get('field_invoice_status')->value === 'paid') {
+      return 'already_paid';
+    }
+    $amount = (int) ($obj['amount_paid'] ?? $invoice->get('field_amount_cents')->value);
+    $this->nodes()->create([
+      'type' => 'gs_payment', 'uid' => 0, 'status' => 1,
+      'title' => mb_substr('Stripe test payment · ' . $invoice->label(), 0, 255),
+      'field_invoice' => $invoice,
+      'field_amount_cents' => $amount,
+      'field_gateway' => 'stripe',
+      'field_payment_status' => 'completed',
+      'field_gateway_ref' => $ref ?: ('in_' . $invoice->id()),
+      'field_occurred_on' => self::iso($now),
+    ])->save();
+    return 'paid';
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   */
+  private function stripeInvoiceFailed(array $obj, int $now): string {
+    $sub = $this->subscriptionFromStripe($obj);
+    if (!$sub) {
+      return 'unknown';
+    }
+    if (in_array($sub->get('field_sub_status')->value, ['active', 'trial'], TRUE)) {
+      $sub->set('field_sub_status', 'past_due')->save();
+    }
+    return 'past_due';
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   */
+  private function stripeSubscriptionCanceled(array $obj, int $now): string {
+    $sub = $this->subscriptionFromStripe($obj);
+    if (!$sub) {
+      return 'unknown';
+    }
+    if (!in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE)) {
+      $sub->set('field_sub_status', 'canceled')->set('field_ended_on', self::iso($now))->save();
+    }
+    return 'canceled';
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   */
+  private function stripeSubscriptionUpdated(array $obj, int $now): string {
+    $sub = $this->subscriptionFromStripe($obj);
+    if (!$sub) {
+      return 'unknown';
+    }
+    if (!empty($obj['cancel_at_period_end']) && !$sub->get('field_cancel_at_period_end')->value) {
+      $sub->set('field_cancel_at_period_end', TRUE)->save();
+      return 'cancel_at_period_end';
+    }
+    $status = (string) ($obj['status'] ?? '');
+    if ($status === 'past_due' && $sub->get('field_sub_status')->value !== 'past_due') {
+      $sub->set('field_sub_status', 'past_due')->save();
+      return 'past_due';
+    }
+    return 'updated';
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   */
+  private function subscriptionFromStripe(array $obj): ?\Drupal\node\NodeInterface {
+    $meta = is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [];
+    $nid = (int) ($meta['subscription_nid'] ?? 0);
+    if (!$nid && is_string($obj['client_reference_id'] ?? NULL) && preg_match('/^sub-(\d+)$/', $obj['client_reference_id'], $m)) {
+      $nid = (int) $m[1];
+    }
+    if ($nid) {
+      $node = $this->nodes()->load($nid);
+      if ($node && $node->bundle() === 'gs_subscription') {
+        return $node;
+      }
+    }
+    $ids = [];
+    foreach (['customer' => 'cus_', 'subscription' => 'sub_', 'id' => 'cs_'] as $key => $prefix) {
+      $val = (string) ($obj[$key] ?? '');
+      if (str_starts_with($val, $prefix)) {
+        $ids[] = $val;
+      }
+    }
+    // Invoice objects nest the subscription / customer.
+    if (empty($ids) && is_string($obj['subscription'] ?? NULL)) {
+      $ids[] = (string) $obj['subscription'];
+    }
+    foreach ($ids as $ref) {
+      $found = $this->nodes()->getQuery()->accessCheck(FALSE)
+        ->condition('type', 'gs_subscription')
+        ->condition('field_gateway_ref', $ref, 'CONTAINS')
+        ->range(0, 1)->execute();
+      if ($found) {
+        return $this->nodes()->load(reset($found));
+      }
+    }
+    return NULL;
+  }
+
+  private function openInvoice(\Drupal\node\NodeInterface $sub): ?\Drupal\node\NodeInterface {
+    $ids = $this->nodes()->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'gs_invoice')
+      ->condition('field_subscription', $sub->id())
+      ->condition('field_invoice_status', 'open')
+      ->sort('nid', 'DESC')->range(0, 1)->execute();
+    return $ids ? $this->nodes()->load(reset($ids)) : NULL;
+  }
+
+  private function paymentWithRef(string $ref): bool {
+    if ($ref === '') {
+      return FALSE;
+    }
+    $ids = $this->nodes()->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'gs_payment')
+      ->condition('field_gateway_ref', $ref)
+      ->range(0, 1)->execute();
+    return (bool) $ids;
   }
 
   /**

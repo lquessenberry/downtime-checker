@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Drupal\gs_billing\Form;
 
 use Drupal\Core\Form\FormBase;
+use Drupal\Core\Url;
+use Drupal\gs_billing\Gateway\StripeGateway;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\gs_billing\Billing;
 use Drupal\node\NodeInterface;
@@ -41,6 +43,12 @@ final class CancelForm extends FormBase {
       return $form;
     }
     $form['what'] = ['#markup' => '<p>' . $this->t('Plan: %plan. You keep access until @d, and you will not be charged again.', ['%plan' => $s->get('field_plan')->entity?->label() ?? '', '@d' => $end]) . '</p>'];
+    $customer = StripeGateway::parseRef((string) $s->get('field_gateway_ref')->value)['customer'];
+    if ($s->get('field_gateway')->value === 'stripe' && $customer !== '') {
+      $form['portal'] = ['#markup' => '<p>' . $this->t('<a href=":url">Manage your payment method</a> in the Stripe customer portal (test mode).', [
+        ':url' => Url::fromRoute('gs_billing.stripe_portal', ['nid' => $s->id(), 'token' => $token])->toString(),
+      ]) . '</p>'];
+    }
     $form['actions'] = ['#type' => 'actions', 'submit' => ['#type' => 'submit', '#value' => $this->t('Cancel my subscription')]];
     return $form;
   }

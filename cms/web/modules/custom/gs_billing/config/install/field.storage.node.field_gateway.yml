@@ -14,6 +14,8 @@ settings:
     label: Test (no money moves)
   - value: manual
     label: Manual (bank transfer, cheque, invoice)
+  - value: stripe
+    label: Stripe (test/sandbox)
   allowed_values_function: ''
 module: options
 locked: false

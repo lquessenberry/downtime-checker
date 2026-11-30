@@ -2,7 +2,7 @@
 
 /**
  * @file
- * gs_billing: sign-up, coupons, test/manual payments, renewals, cancel, expiry,
+ * gs_billing: sign-up, coupons, test/manual/Stripe (test-mode) payments, renewals, cancel, expiry,
  * plan tiers, revenue, privacy, retention.
  *
  * Run from cms/ on a test install: vendor/bin/drush php:script tests/billing/billing-test.php
@@ -13,6 +13,8 @@ declare(strict_types=1);
 use Drupal\Core\Form\FormState;
 use Drupal\Core\Session\AnonymousUserSession;
 use Drupal\gs_billing\Billing;
+use Drupal\gs_billing\Controller\StripeController;
+use Drupal\gs_billing\Gateway\StripeGateway;
 use Drupal\gs_billing\Form\SubscribeForm;
 use Drupal\user\Entity\User;
 use Symfony\Component\HttpFoundation\Request;
@@ -236,6 +238,126 @@ $old = $mk(['type' => 'gs_payment', 'title' => 'Old', 'field_invoice' => $inv, '
 $res = $billing->purge($t0);
 $ok('billing records older than 7 years are deleted; recent ones kept', $nodes->load($old->id()) === NULL && $nodes->load($pay->id()) !== NULL, json_encode($res));
 $ok('a failed payment on a paid invoice does not touch the subscription', $reload($sub)->get('field_sub_status')->value === 'active');
+
+
+// Stripe test/sandbox gateway (stubbed HTTP; no real keys, no real charges).
+$disabled = new StripeGateway('', '');
+$ok('Stripe without a key is disabled', !$disabled->isConfigured() && $disabled->modeLabel() === 'disabled');
+$ok('Stripe charge() never takes a card; it leaves the invoice pending', $disabled->charge(900, 'a@b.c', 'inv-1') === ['status' => 'pending', 'ref' => 'stripe-pending-inv-1']);
+$ok('Checkout without a key returns not_configured', ($disabled->createCheckoutSession([
+  'amount_cents' => 900, 'interval' => 'month', 'email' => 'a@b.c', 'plan_name' => 'X',
+  'success_url' => 'https://example.test/ok', 'cancel_url' => 'https://example.test/no', 'reference' => 'sub-1',
+])['error'] ?? '') === 'not_configured');
+$live = new StripeGateway('sk_live_this_must_never_be_used_here', 'whsec_abcdefghijklmnopqrstuv');
+$ok('Live Stripe keys are blocked', $live->blockedLiveKey() && !$live->isConfigured() && ($live->createCheckoutSession([
+  'amount_cents' => 900, 'interval' => 'month', 'email' => 'a@b.c', 'plan_name' => 'X',
+  'success_url' => 'https://example.test/ok', 'cancel_url' => 'https://example.test/no', 'reference' => 'sub-1',
+])['error'] ?? '') === 'live_key_blocked');
+
+$calls = [];
+$transport = static function (string $method, string $path, array $fields) use (&$calls): array {
+  $calls[] = [$method, $path, $fields];
+  if ($path === '/checkout/sessions') {
+    return ['id' => 'cs_test_abc', 'url' => 'https://checkout.stripe.com/c/pay/cs_test_abc'];
+  }
+  if ($path === '/billing_portal/sessions') {
+    return ['id' => 'bps_test_abc', 'url' => 'https://billing.stripe.com/p/session/test_abc'];
+  }
+  return ['_error' => 'unexpected ' . $path];
+};
+$gw = new StripeGateway('sk_test_12345678901234567890', 'whsec_testsecret_123456', NULL, $transport);
+$ok('A test secret key configures the gateway', $gw->isConfigured() && $gw->modeLabel() === 'test' && $gw->hasWebhookSecret());
+$session = $gw->createCheckoutSession([
+  'amount_cents' => 700, 'interval' => 'month', 'email' => 'stripe@example-x.org', 'plan_name' => 'Supporter (test)',
+  'success_url' => 'https://example.test/ok?session_id={CHECKOUT_SESSION_ID}', 'cancel_url' => 'https://example.test/no',
+  'reference' => 'sub-42', 'trial_days' => 0, 'metadata' => ['subscription_nid' => '42'],
+]);
+$ok('Stubbed Checkout returns a test session URL', ($session['url'] ?? '') === 'https://checkout.stripe.com/c/pay/cs_test_abc' && ($session['id'] ?? '') === 'cs_test_abc');
+$ok('Checkout session is a subscription with test metadata', ($calls[0][2]['mode'] ?? '') === 'subscription' && ($calls[0][2]['metadata']['gs_test'] ?? '') === '1');
+$portal = $gw->createPortalSession('cus_test_1', 'https://example.test/pricing');
+$ok('Stubbed customer portal returns a test URL', ($portal['url'] ?? '') === 'https://billing.stripe.com/p/session/test_abc');
+
+$payload = json_encode([
+  'id' => 'evt_test_1',
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => ['id' => 'cs_test_abc', 'customer' => 'cus_1', 'subscription' => 'sub_1', 'client_reference_id' => 'sub-99']],
+], JSON_THROW_ON_ERROR);
+$ts = $t0;
+$ok('A valid Stripe-Signature is accepted', $gw->constructEvent($payload, $gw->sign($payload, $ts), $ts)['type'] === 'checkout.session.completed');
+try {
+  $gw->constructEvent($payload, 't=' . $ts . ',v1=' . str_repeat('0', 64), $ts);
+  $sigFail = FALSE;
+} catch (\RuntimeException $e) {
+  $sigFail = $e->getMessage() === 'signature';
+}
+$ok('A bad Stripe-Signature is refused', $sigFail);
+try {
+  $gw->constructEvent($payload, $gw->sign($payload, $ts - 400), $ts);
+  $tsFail = FALSE;
+} catch (\RuntimeException $e) {
+  $tsFail = $e->getMessage() === 'timestamp';
+}
+$ok('An expired Stripe-Signature is refused', $tsFail);
+
+$config->set('gateway', 'stripe')->save();
+$billing->setStripeGateway($gw);
+$r = $billing->subscribe($member, 'stripe@example-x.org');
+$ok('Stripe sign-up leaves the first invoice pending (Checkout, not a card charge)', $r['result'] === 'pending' && $r['invoice']->get('field_invoice_status')->value === 'open');
+$success = 'https://example.test/billing/stripe/success?session_id={CHECKOUT_SESSION_ID}';
+$co = $billing->startStripeCheckout($r['subscription'], $success, 'https://example.test/canceled');
+$ok('startStripeCheckout stores the test session on the subscription', ($co['id'] ?? '') === 'cs_test_abc' && str_contains((string) $reload($r['subscription'])->get('field_gateway_ref')->value, 'cs_test_abc'));
+
+$event = [
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_test_abc',
+    'customer' => 'cus_test_1',
+    'subscription' => 'sub_test_1',
+    'client_reference_id' => 'sub-' . $r['subscription']->id(),
+    'metadata' => ['subscription_nid' => (string) $r['subscription']->id()],
+  ]],
+];
+$ok('checkout.session.completed marks the test payment paid', $billing->handleStripeEvent($event, $t0) === 'completed');
+$ssub = $reload($r['subscription']);
+$ok('Webhook activates the subscription and stores cus_/sub_ refs', $ssub->get('field_sub_status')->value === 'active'
+  && str_contains((string) $ssub->get('field_gateway_ref')->value, 'cus_test_1')
+  && str_contains((string) $ssub->get('field_gateway_ref')->value, 'sub_test_1'));
+$ok('Webhook is idempotent on the same Checkout session', $billing->handleStripeEvent($event, $t0) === 'completed' && (int) $q('gs_payment')->condition('field_gateway_ref', 'cs_test_abc')->count()->execute() === 1);
+
+$failed = [
+  'type' => 'invoice.payment_failed',
+  'data' => ['object' => ['id' => 'in_fail_1', 'subscription' => 'sub_test_1', 'customer' => 'cus_test_1']],
+];
+$ok('invoice.payment_failed sets payment due', $billing->handleStripeEvent($failed, $t0) === 'past_due' && $reload($ssub)->get('field_sub_status')->value === 'past_due');
+$updated = [
+  'type' => 'customer.subscription.updated',
+  'data' => ['object' => ['id' => 'sub_test_1', 'customer' => 'cus_test_1', 'cancel_at_period_end' => TRUE, 'status' => 'active']],
+];
+$ok('customer.subscription.updated honors cancel at period end', $billing->handleStripeEvent($updated, $t0) === 'cancel_at_period_end' && (int) $reload($ssub)->get('field_cancel_at_period_end')->value === 1);
+$deleted = [
+  'type' => 'customer.subscription.deleted',
+  'data' => ['object' => ['id' => 'sub_test_1', 'customer' => 'cus_test_1']],
+];
+$ok('customer.subscription.deleted cancels the subscription', $billing->handleStripeEvent($deleted, $t0) === 'canceled' && $reload($ssub)->get('field_sub_status')->value === 'canceled');
+
+$route = \Drupal::service('router.route_provider')->getRouteByName('gs_billing.stripe_webhook');
+$ok('Webhook route is POST-only at /billing/stripe/webhook', $route->getPath() === '/billing/stripe/webhook' && $route->getMethods() === ['POST']);
+$ctl = StripeController::create(\Drupal::getContainer());
+$badReq = Request::create('/billing/stripe/webhook', 'POST', [], [], [], [], $payload);
+$badReq->headers->set('Stripe-Signature', 't=' . $ts . ',v1=deadbeef');
+$res = $ctl->webhook($badReq);
+$ok('Webhook HTTP with a bad signature is 400', $res->getStatusCode() === 400, (string) $res->getStatusCode());
+$goodReq = Request::create('/billing/stripe/webhook', 'POST', [], [], [], [], $payload);
+$goodReq->headers->set('Stripe-Signature', $gw->sign($payload, $ts));
+$res = $ctl->webhook($goodReq);
+$ok('Webhook HTTP with a valid signature is 200 (unknown sub is acknowledged)', $res->getStatusCode() === 200 && str_contains((string) $res->getContent(), 'received'), (string) $res->getStatusCode() . ' ' . $res->getContent());
+
+$switcher->switchTo($mgr);
+[$c, $html] = $get('/admin/config/services/gs-billing');
+$ok('Billing settings mention Stripe test keys and the webhook path', $c === 200 && str_contains($html, 'Stripe (test/sandbox') && str_contains($html, '/billing/stripe/webhook') && str_contains($html, 'STRIPE_SECRET_KEY'), (string) $c);
+$switcher->switchBack();
+
+$config->set('gateway', 'test')->save();
 
 // Clean up.
 $all = [];

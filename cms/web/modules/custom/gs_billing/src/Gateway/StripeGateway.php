@@ -1,0 +1,280 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_billing\Gateway;
+
+use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Exception\GuzzleException;
+
+/**
+ * Stripe Checkout and Billing in test/sandbox mode only.
+ *
+ * Live keys (sk_live_) are refused. With no STRIPE_SECRET_KEY the gateway is
+ * disabled: charge() leaves invoices pending and checkout returns an error
+ * rather than calling Stripe. The CMS never sees card data (hosted Checkout).
+ */
+final class StripeGateway implements GatewayInterface {
+
+  public const API = 'https://api.stripe.com/v1';
+
+  /**
+   * @param callable|null $transport
+   *   Test stub: fn(string $method, string $path, array $fields): array.
+   *   When NULL, Drupal's HTTP client or $http is used.
+   */
+  public function __construct(
+    private readonly string $secret,
+    private readonly string $webhookSecret,
+    private readonly ?ClientInterface $http = NULL,
+    private mixed $transport = NULL,
+  ) {}
+
+  public static function fromEnvironment(?ClientInterface $http = NULL): self {
+    return new self(
+      (string) (getenv('STRIPE_SECRET_KEY') ?: ''),
+      (string) (getenv('STRIPE_WEBHOOK_SECRET') ?: ''),
+      $http,
+    );
+  }
+
+  public function isConfigured(): bool {
+    return str_starts_with($this->secret, 'sk_test_') && strlen($this->secret) >= 20;
+  }
+
+  public function blockedLiveKey(): bool {
+    return str_starts_with($this->secret, 'sk_live_');
+  }
+
+  public function hasWebhookSecret(): bool {
+    return str_starts_with($this->webhookSecret, 'whsec_') && strlen($this->webhookSecret) >= 16;
+  }
+
+  public function modeLabel(): string {
+    if ($this->blockedLiveKey()) {
+      return 'blocked';
+    }
+    return $this->isConfigured() ? 'test' : 'disabled';
+  }
+
+  /**
+   * Hosted Checkout collects the card. This method never charges a card;
+   * invoices stay pending until a webhook or Checkout completion arrives.
+   */
+  public function charge(int $amount_cents, string $email, string $reference): array {
+    return ['status' => 'pending', 'ref' => 'stripe-pending-' . $reference];
+  }
+
+  /**
+   * @param array{
+   *   amount_cents: int,
+   *   interval: string,
+   *   email: string,
+   *   name?: string,
+   *   plan_name: string,
+   *   success_url: string,
+   *   cancel_url: string,
+   *   reference: string,
+   *   trial_days?: int,
+   *   metadata?: array<string, string>
+   * } $params
+   *
+   * @return array{url?: string, id?: string, error?: string}
+   */
+  public function createCheckoutSession(array $params): array {
+    if ($this->blockedLiveKey()) {
+      return ['error' => 'live_key_blocked'];
+    }
+    if (!$this->isConfigured()) {
+      return ['error' => 'not_configured'];
+    }
+    $interval = ($params['interval'] ?? 'month') === 'year' ? 'year' : 'month';
+    $fields = [
+      'mode' => 'subscription',
+      'success_url' => $params['success_url'],
+      'cancel_url' => $params['cancel_url'],
+      'client_reference_id' => $params['reference'],
+      'customer_email' => $params['email'],
+      'line_items' => [[
+        'quantity' => 1,
+        'price_data' => [
+          'currency' => 'usd',
+          'unit_amount' => max(0, (int) $params['amount_cents']),
+          'recurring' => ['interval' => $interval],
+          'product_data' => [
+            'name' => $params['plan_name'],
+            'metadata' => ['gs_test' => '1'],
+          ],
+        ],
+      ]],
+      'metadata' => array_merge(['gs_test' => '1'], $params['metadata'] ?? []),
+    ];
+    $trial = (int) ($params['trial_days'] ?? 0);
+    if ($trial > 0) {
+      $fields['subscription_data'] = ['trial_period_days' => $trial];
+    }
+    try {
+      $res = $this->request('POST', '/checkout/sessions', $fields);
+    }
+    catch (\RuntimeException $e) {
+      return ['error' => $e->getMessage()];
+    }
+    $url = (string) ($res['url'] ?? '');
+    $id = (string) ($res['id'] ?? '');
+    if ($url === '' || $id === '') {
+      return ['error' => 'no_session'];
+    }
+    return ['url' => $url, 'id' => $id];
+  }
+
+  /**
+   * @return array{url?: string, id?: string, error?: string}
+   */
+  public function createPortalSession(string $customer_id, string $return_url): array {
+    if ($this->blockedLiveKey()) {
+      return ['error' => 'live_key_blocked'];
+    }
+    if (!$this->isConfigured()) {
+      return ['error' => 'not_configured'];
+    }
+    if (!str_starts_with($customer_id, 'cus_')) {
+      return ['error' => 'no_customer'];
+    }
+    try {
+      $res = $this->request('POST', '/billing_portal/sessions', [
+        'customer' => $customer_id,
+        'return_url' => $return_url,
+      ]);
+    }
+    catch (\RuntimeException $e) {
+      return ['error' => $e->getMessage()];
+    }
+    $url = (string) ($res['url'] ?? '');
+    $id = (string) ($res['id'] ?? '');
+    if ($url === '' || $id === '') {
+      return ['error' => 'no_session'];
+    }
+    return ['url' => $url, 'id' => $id];
+  }
+
+  /**
+   * Verifies a Stripe-Signature header and returns the event payload.
+   *
+   * @return array<string, mixed>
+   *
+   * @throws \RuntimeException
+   */
+  public function constructEvent(string $payload, string $sig_header, int $now = 0, int $tolerance = 300): array {
+    if (!$this->hasWebhookSecret()) {
+      throw new \RuntimeException('not_configured');
+    }
+    $now = $now ?: time();
+    $ts = 0;
+    $sigs = [];
+    foreach (explode(',', $sig_header) as $part) {
+      [$k, $v] = array_map('trim', explode('=', $part, 2) + [1 => '']);
+      if ($k === 't') {
+        $ts = (int) $v;
+      }
+      elseif ($k === 'v1' && $v !== '') {
+        $sigs[] = $v;
+      }
+    }
+    if ($ts <= 0 || abs($now - $ts) > $tolerance) {
+      throw new \RuntimeException('timestamp');
+    }
+    $expected = hash_hmac('sha256', $ts . '.' . $payload, $this->webhookSecret);
+    $ok = FALSE;
+    foreach ($sigs as $sig) {
+      if (hash_equals($expected, $sig)) {
+        $ok = TRUE;
+      }
+    }
+    if (!$ok) {
+      throw new \RuntimeException('signature');
+    }
+    $event = json_decode($payload, TRUE);
+    if (!is_array($event) || empty($event['type']) || !is_string($event['type'])) {
+      throw new \RuntimeException('payload');
+    }
+    return $event;
+  }
+
+  /**
+   * Builds a test Stripe-Signature header for the given payload (unit tests).
+   */
+  public function sign(string $payload, int $ts): string {
+    return 't=' . $ts . ',v1=' . hash_hmac('sha256', $ts . '.' . $payload, $this->webhookSecret);
+  }
+
+  /**
+   * @return array{customer: string, subscription: string, session: string}
+   */
+  public static function parseRef(?string $ref): array {
+    $out = ['customer' => '', 'subscription' => '', 'session' => ''];
+    if (!$ref) {
+      return $out;
+    }
+    foreach (explode('|', $ref) as $part) {
+      $part = trim($part);
+      if (str_starts_with($part, 'cus_')) {
+        $out['customer'] = $part;
+      }
+      elseif (str_starts_with($part, 'sub_')) {
+        $out['subscription'] = $part;
+      }
+      elseif (str_starts_with($part, 'cs_')) {
+        $out['session'] = $part;
+      }
+    }
+    return $out;
+  }
+
+  public static function packRef(string $customer = '', string $subscription = '', string $session = ''): string {
+    return implode('|', array_filter([$customer, $subscription, $session], static fn ($v) => $v !== ''));
+  }
+
+  /**
+   * @param array<string, mixed> $fields
+   *
+   * @return array<string, mixed>
+   */
+  private function request(string $method, string $path, array $fields): array {
+    if (is_callable($this->transport)) {
+      $res = ($this->transport)($method, $path, $fields);
+      if (!is_array($res)) {
+        throw new \RuntimeException('bad_stub');
+      }
+      if (!empty($res['_error'])) {
+        throw new \RuntimeException((string) $res['_error']);
+      }
+      return $res;
+    }
+    if (!$this->http) {
+      throw new \RuntimeException('no_http');
+    }
+    try {
+      $response = $this->http->request($method, self::API . $path, [
+        'auth' => [$this->secret, ''],
+        'form_params' => $fields,
+        'headers' => [
+          'Stripe-Version' => '2024-11-20.acacia',
+          'User-Agent' => 'globalstatus-cms-stripe/test',
+        ],
+        'http_errors' => FALSE,
+        'timeout' => 20,
+      ]);
+    }
+    catch (GuzzleException $e) {
+      throw new \RuntimeException('http');
+    }
+    $code = $response->getStatusCode();
+    $body = json_decode((string) $response->getBody(), TRUE);
+    if ($code >= 400 || !is_array($body)) {
+      $msg = is_array($body) ? (string) ($body['error']['message'] ?? 'stripe_http') : 'stripe_http';
+      throw new \RuntimeException($msg);
+    }
+    return $body;
+  }
+
+}
