@@ -267,6 +267,90 @@
    "max": 120
   },
   {
+   "id": "welcome.tile.simulators.title",
+   "label": "Welcome tile title: simulators",
+   "text": "SIMULATORS",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.simulators.sub",
+   "label": "Welcome tile subtitle: simulators",
+   "text": "Nuke, disease, and chemical & biological weapons simulators",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.manual.title",
+   "label": "Welcome tile title: manual",
+   "text": "EXPLORE MANUALLY",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.manual.sub",
+   "label": "Welcome tile subtitle: manual",
+   "text": "Begin with a clean globe",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.sim.effects.title",
+   "label": "Welcome simulator row: effects",
+   "text": "NUKE SIMULATOR",
+   "context": "welcome.js",
+   "max": 60
+  },
+  {
+   "id": "welcome.sim.effects.sub",
+   "label": "Welcome simulator row subtitle: effects",
+   "text": "Interactive blast radius and fallout simulator",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.sim.disease-sim.title",
+   "label": "Welcome simulator row: disease-sim",
+   "text": "DISEASE SIMULATOR",
+   "context": "welcome.js",
+   "max": 60
+  },
+  {
+   "id": "welcome.sim.disease-sim.sub",
+   "label": "Welcome simulator row subtitle: disease-sim",
+   "text": "Pick a disease and place it on the map",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.sim.chem-bio-sim.title",
+   "label": "Welcome simulator row: chem-bio-sim",
+   "text": "CHEMICAL & BIOLOGICAL WEAPONS SIMULATOR",
+   "context": "welcome.js",
+   "max": 60
+  },
+  {
+   "id": "welcome.sim.chem-bio-sim.sub",
+   "label": "Welcome simulator row subtitle: chem-bio-sim",
+   "text": "Pick a chemical or biological agent and place it on the map",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.grid.title",
+   "label": "Welcome row title: grid tester",
+   "text": "GRID TESTER",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.grid.sub",
+   "label": "Welcome row subtitle: grid tester",
+   "text": "Scan banks, government, military & infrastructure to see which networks are down",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
    "id": "credit.esri-credit",
    "label": "Credit: ESRI_CREDIT",
    "text": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",

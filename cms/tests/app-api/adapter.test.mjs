@@ -55,7 +55,8 @@ await t("first visit: bundled now, export cached for next visit", async () => {
   assert.equal(win.GSX_CMS_REGISTRY, undefined);
   const s = await win.GsCms.refresh();
   assert.equal(s.revision, cfg.revision);
-  assert.deepEqual(calls, [BASE + "app-config.json", BASE + cfg.files.registry.path, BASE + cfg.files.layers.path]);
+  assert.deepEqual(calls, [BASE + "app-config.json", BASE + cfg.files.registry.path, BASE + cfg.files.layers.path,
+    BASE + cfg.files.runtime.path, BASE + cfg.files["i18n.en"].path]);
   assert.ok(store.get("gs-cms-v1").length < 1_500_000, "cache stays well under the localStorage quota");
 });
 
@@ -69,6 +70,20 @@ await t("next visit: CMS registry adopted synchronously, before extra-layers.js 
   assert.equal(win.GsCms.legacy("community", "adsb").key, "community-adsb");
   assert.equal(win.GsCms.legacy("sdr", "adsb").key, "sdr-adsb");
   assert.equal(win.GsCms.legacy("community", "adsb").refresh, 20);
+});
+
+await t("next visit: UI text, app flags and basemaps from the export", async () => {
+  const i18n = JSON.parse(readFileSync(path.join(dir, cfg.files["i18n.en"].path), "utf8"));
+  const rt = JSON.parse(readFileSync(path.join(dir, cfg.files.runtime.path), "utf8"));
+  const { win } = makeWindow({ store });
+  assert.equal(win.GsCms.str("welcome.tile.space.title", "x"), i18n.strings.ui["welcome.tile.space.title"]);
+  assert.equal(win.GsCms.str("welcome.sim.effects.title", "x"), i18n.strings.ui["welcome.sim.effects.title"] ?? "x");
+  assert.equal(win.GsCms.str("no.such.key", "fb"), "fb");
+  const streets = rt.basemaps.find((b) => b.key === "streets");
+  assert.equal(win.GsCms.basemap("streets").url, streets.url);
+  for (const [k, f] of Object.entries(rt.flags)) {
+    assert.equal(win.GsCms.flag(k, "fb"), f.scope === "poller" || f.scope === "cms" ? "fb" : f.enabled, k);
+  }
 });
 
 await t("unchanged revision: only app-config.json is fetched", async () => {
