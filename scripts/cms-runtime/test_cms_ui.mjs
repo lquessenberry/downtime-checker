@@ -26,7 +26,8 @@ const files = (extra = {}) => ({
     basemaps: [
       { key: "streets", kind: "xyz", url: "https://tiles.example/{z}/{y}/{x}", credit: "Esri (CMS)", max_level: 18 },
       { key: "osm", kind: "xyz", url: "javascript:alert(1)", credit: "OSM (CMS)", max_level: 19 },
-    ] },
+    ],
+    hidden: { streams: ["dane-com", "Bad Id", 7], amfm: ["s-o-paulo-brazil", "tirana-albania"] } },
   "i18n.en.a.json": extra.i18n || { strings: { ui: { "site.title": "Global Status (CMS)",
     "welcome.tile.space.title": "SPACE <b>NOW</b>", "x.long": "y".repeat(401), "x.num": 5 } } },
 });
@@ -96,6 +97,25 @@ await t("malformed runtime/i18n shapes never throw", async () => {
   const next = makeWindow({ store: s3 }).win;
   assert.equal(next.GsCms.basemap("streets"), null);
   assert.equal(next.GsCms.str("0", "fb"), "fb");
+});
+
+await t("hidden streams and AM/FM places match the CMS slug; bad entries ignored", async () => {
+  const { win } = makeWindow({ store });
+  assert.equal(win.GsCms.hidden("streams", "dane_com"), true, "OpenMHz id slugged like the seed");
+  assert.equal(win.GsCms.hidden("streams", "tippco"), false);
+  assert.equal(win.GsCms.hidden("streams", "Bad Id"), false, "non-slug entries from the CMS are dropped");
+  assert.equal(win.GsCms.hidden("amfm", "Tirana-Albania"), true);
+  assert.equal(win.GsCms.hidden("amfm", "São Paulo-Brazil"), true, "non-ASCII folds like Python's slug");
+  assert.equal(win.GsCms.hidden("amfm", null), false);
+  assert.equal(win.GsCms.hidden("nope", "x"), false);
+});
+
+await t("no runtime.hidden (older CMS): nothing hidden", async () => {
+  const s4 = new Map();
+  const data = files();
+  delete data["runtime.a.json"].hidden;
+  await makeWindow({ store: s4, data }).win.GsCms.refresh();
+  assert.equal(makeWindow({ store: s4 }).win.GsCms.hidden("streams", "dane_com"), false);
 });
 
 console.log(`\n${pass} passed, 0 failed`);

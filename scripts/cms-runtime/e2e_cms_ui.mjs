@@ -14,6 +14,7 @@ i18n.strings.ui["welcome.sim.effects.title"] = "NUKE SIM (CMS)";
 i18n.strings.ui["site.title"] = "Global Status (CMS title)";
 const rt = await real(cfg.files.runtime.path);
 rt.basemaps.find((b) => b.key === "streets").credit = "Esri (via CMS)";
+rt.hidden = { streams: ["tippco"], amfm: [] };
 const browser = await chromium.launch({ executablePath: process.env.GS_CHROME || "/usr/bin/google-chrome" });
 const ctx = await browser.newContext();
 const errors = [];
@@ -41,6 +42,12 @@ const credit = await page.evaluate(() => BASEMAPS.streets.credit);
 const out = { t1, t2, firstHasBundled: first.includes("SPACE"), escaped: html.includes("SPACE &lt;i&gt;CMS&lt;/i&gt;"),
   sim: html.includes("NUKE SIM (CMS)"), grid: html.includes("GRID TESTER"), credit, source: await page.evaluate(() => window.GsCms.source), errors };
 out.cmsBase = await page.evaluate(() => window.GsCms.base);
+// Hidden scanner system (runtime.hidden.streams) is dropped from the live list.
+out.streams = await page.evaluate(async () => {
+  await loadStreams();
+  const all = (await (await fetch("/api/streams")).json()).points.length;
+  return { all, shown: state.streamPoints.length, tippco: state.streamPoints.some((p) => p.id === "tippco") };
+});
 out.sameOrigin = seen.length > 0 && seen.every((u) => u.startsWith(APP + "cms/v1/"));
 console.log(JSON.stringify(out, null, 1));
 // ?cms=0: bundled
@@ -48,6 +55,7 @@ await page.goto(APP + "?cms=0", { waitUntil: "load" });
 await page.waitForTimeout(1500);
 console.log("cms=0", await page.title(), (await page.locator("[data-welcome-list]").innerHTML().catch(() => "")).includes("NUKE SIMULATOR"));
 await browser.close();
-const ok = t1 === "Global Status App" && t2 === "Global Status (CMS title)" && out.escaped && out.sim && out.grid && credit === "Esri (via CMS)" && errors.length === 0;
+const ok = t1 === "Global Status App" && t2 === "Global Status (CMS title)" && out.escaped && out.sim && out.grid && credit === "Esri (via CMS)" && errors.length === 0
+  && out.streams.shown === out.streams.all - 1 && !out.streams.tippco;
 console.log(ok ? "E2E PASS" : "E2E FAIL");
 process.exit(ok ? 0 : 1);
