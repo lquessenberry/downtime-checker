@@ -1,0 +1,90 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_coupon.field_amount_off_cents
+  - field.field.node.gs_coupon.field_ends_on
+  - field.field.node.gs_coupon.field_machine_name
+  - field.field.node.gs_coupon.field_max_uses
+  - field.field.node.gs_coupon.field_notes
+  - field.field.node.gs_coupon.field_percent_off
+  - field.field.node.gs_coupon.field_plans
+  - field.field.node.gs_coupon.field_status
+  - field.field.node.gs_coupon.field_uses
+  - node.type.gs_coupon
+  module:
+  - datetime
+  - options
+  - text
+id: node.gs_coupon.default
+targetEntityType: node
+bundle: gs_coupon
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_percent_off:
+    type: number
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_amount_off_cents:
+    type: number
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_plans:
+    type: entity_reference_autocomplete
+    weight: 3
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_ends_on:
+    type: datetime_default
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_max_uses:
+    type: number
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_uses:
+    type: number
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

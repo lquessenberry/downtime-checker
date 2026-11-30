@@ -1,0 +1,38 @@
+gs_billing.pricing:
+  path: '/pricing'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\BillingController::pricing'
+    _title: 'Plans and pricing'
+  requirements:
+    _permission: 'access content'
+gs_billing.subscribe:
+  path: '/subscribe/{slug}'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\SubscribeForm'
+    _title_callback: '\Drupal\gs_billing\Form\SubscribeForm::title'
+  requirements:
+    _permission: 'access content'
+    slug: '[a-z0-9][a-z0-9\-]{0,120}'
+gs_billing.cancel:
+  path: '/billing/cancel/{nid}/{token}'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\CancelForm'
+    _title: 'Cancel your subscription'
+  requirements:
+    _permission: 'access content'
+    nid: '\d+'
+    token: '[a-f0-9]{32}'
+gs_billing.revenue:
+  path: '/admin/reports/gs-revenue'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\BillingController::revenue'
+    _title: 'Subscriptions and revenue'
+  requirements:
+    _permission: 'view gs private billing'
+gs_billing.settings:
+  path: '/admin/config/services/gs-billing'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\SettingsForm'
+    _title: 'Billing settings'
+  requirements:
+    _permission: 'edit gs private billing'

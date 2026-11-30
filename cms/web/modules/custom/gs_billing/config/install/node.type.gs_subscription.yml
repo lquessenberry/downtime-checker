@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_billing
+name: Subscription
+type: gs_subscription
+description: One customer on one plan.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

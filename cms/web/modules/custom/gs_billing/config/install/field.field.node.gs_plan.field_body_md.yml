@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_body_md
+  - node.type.gs_plan
+id: node.gs_plan.field_body_md
+field_name: field_body_md
+entity_type: node
+bundle: gs_plan
+label: Description
+description: 'One or two sentences under the plan name on /pricing (Markdown). <span class="gs-more">Example: <code>Every layer, every simulator, and alerts for your county.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -1,0 +1,395 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_billing;
+
+use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Site\Settings;
+use Drupal\gs_billing\Gateway\GatewayInterface;
+use Drupal\gs_billing\Gateway\ManualGateway;
+use Drupal\gs_billing\Gateway\TestGateway;
+use Drupal\gs_crm\Crm;
+use Drupal\node\NodeInterface;
+use Psr\Log\LoggerInterface;
+
+/**
+ * Subscriptions: sign-up, invoices, payments, renewals, plan tiers, revenue.
+ *
+ * Amounts are US cents. Dates are stored as UTC 'Y-m-d\TH:i:s' strings.
+ */
+final class Billing {
+
+  /** Statuses that keep app access. */
+  public const LIVE = ['trial', 'active', 'past_due'];
+
+  /** Years billing records are kept (tax). */
+  public const KEEP_YEARS = 7;
+
+  public function __construct(
+    private readonly EntityTypeManagerInterface $etm,
+    private readonly TimeInterface $time,
+    private readonly ConfigFactoryInterface $config,
+    private readonly LoggerInterface $logger,
+    private readonly Crm $crm,
+  ) {}
+
+  private function nodes() {
+    return $this->etm->getStorage('node');
+  }
+
+  public static function iso(int $ts): string {
+    return gmdate('Y-m-d\TH:i:s', $ts);
+  }
+
+  public static function ts(?string $iso): int {
+    return $iso ? (int) strtotime($iso . ' UTC') : 0;
+  }
+
+  public static function addInterval(int $ts, string $interval): int {
+    return (int) strtotime(gmdate('Y-m-d\TH:i:s', $ts) . ' UTC ' . ($interval === 'year' ? '+1 year' : '+1 month'));
+  }
+
+  public static function money(int|float $cents): string {
+    return '$' . number_format($cents / 100, 2);
+  }
+
+  public static function cancelToken(int $nid, string $email): string {
+    return substr(hash_hmac('sha256', $nid . '|' . Crm::normalizeEmail($email), Settings::getHashSalt() . 'gs_billing.cancel'), 0, 32);
+  }
+
+  public function setting(string $key): mixed {
+    return $this->config->get('gs_billing.settings')->get($key);
+  }
+
+  public function gateway(string $id): GatewayInterface {
+    return match ($id) {
+      'manual' => new ManualGateway(),
+      'test' => new TestGateway(),
+      default => throw new \InvalidArgumentException("Payment method '$id' is not connected."),
+    };
+  }
+
+  public function plan(string $slug): ?NodeInterface {
+    $p = $this->crm->findOne('gs_plan', 'field_machine_name', $slug);
+    return $p && $p->isPublished() && ($p->get('field_status')->value ?: 'active') === 'active' ? $p : NULL;
+  }
+
+  /**
+   * @return \Drupal\node\NodeInterface[]
+   */
+  public function activePlans(): array {
+    $ids = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', 'gs_plan')->condition('status', 1)
+      ->condition($this->nodes()->getQuery()->orConditionGroup()->notExists('field_status')->condition('field_status', 'active'))
+      ->sort('field_weight')->sort('field_price_cents')->execute();
+    return $this->nodes()->loadMultiple($ids);
+  }
+
+  /**
+   * A usable coupon for a plan, or NULL with the reason in $why.
+   */
+  public function coupon(string $code, NodeInterface $plan, ?string &$why = NULL, ?int $now = NULL): ?NodeInterface {
+    $now ??= $this->time->getRequestTime();
+    $c = $this->crm->findOne('gs_coupon', 'field_machine_name', mb_strtolower(trim($code)));
+    $why = 'unknown';
+    if (!$c || ($c->get('field_status')->value ?: 'active') !== 'active') {
+      return NULL;
+    }
+    if (($end = self::ts($c->get('field_ends_on')->value)) && $end < $now) {
+      $why = 'ended';
+      return NULL;
+    }
+    $max = (int) $c->get('field_max_uses')->value;
+    if ($max > 0 && (int) $c->get('field_uses')->value >= $max) {
+      $why = 'used up';
+      return NULL;
+    }
+    $plans = array_column($c->get('field_plans')->getValue(), 'target_id');
+    if ($plans && !in_array((string) $plan->id(), array_map('strval', $plans), TRUE)) {
+      $why = 'other plans';
+      return NULL;
+    }
+    $why = '';
+    return $c;
+  }
+
+  public static function priceFor(NodeInterface $plan, ?NodeInterface $coupon): int {
+    $p = (int) $plan->get('field_price_cents')->value;
+    if ($coupon) {
+      $p = (int) round($p * (100 - min(100, max(0, (int) $coupon->get('field_percent_off')->value))) / 100);
+      $p -= (int) $coupon->get('field_amount_off_cents')->value;
+    }
+    return max(0, $p);
+  }
+
+  /**
+   * Signs someone up for a plan.
+   *
+   * @return array{subscription: NodeInterface, invoice: ?NodeInterface, result: string}
+   *   result: trial, active, declined or pending.
+   */
+  public function subscribe(NodeInterface $plan, string $email, array $data = [], ?int $now = NULL): array {
+    $now ??= $this->time->getRequestTime();
+    $email = Crm::normalizeEmail($email);
+    $contact = $this->crm->upsertContact($email, [
+      'name' => $data['name'] ?? '',
+      'organization' => $this->crm->organizationFor($email),
+      'lifecycle' => 'lead',
+      'consent' => !empty($data['consent']),
+      'consent_source' => 'subscribe:' . $plan->get('field_machine_name')->value,
+    ]);
+    $coupon = $data['coupon'] ?? NULL;
+    if ($coupon) {
+      $coupon->set('field_uses', (int) $coupon->get('field_uses')->value + 1)->save();
+    }
+    $trial = (int) $plan->get('field_trial_days')->value;
+    $sub = $this->nodes()->create([
+      'type' => 'gs_subscription', 'uid' => 0, 'status' => 1,
+      'title' => mb_substr($email . ' · ' . $plan->label(), 0, 255),
+      'field_contact' => $contact, 'field_plan' => $plan, 'field_coupon' => $coupon,
+      'field_account' => $data['account'] ?? NULL,
+      'field_gateway' => $data['gateway'] ?? ($this->setting('gateway') ?: 'test'),
+      'field_starts_on' => self::iso($now),
+      'field_sub_status' => $trial > 0 ? 'trial' : 'incomplete',
+      'field_trial_ends_on' => $trial > 0 ? self::iso($now + $trial * 86400) : NULL,
+      'field_period_end' => self::iso($trial > 0 ? $now + $trial * 86400 : $now),
+    ]);
+    $sub->save();
+    $utm = $data['utm'] ?? [];
+    $this->crm->touch($trial > 0 ? 'trial' : 'signup', $contact, $utm, ['path' => '/subscribe/' . $plan->get('field_machine_name')->value, 'referer' => $data['referer'] ?? NULL, 'at' => $now]);
+    if ($trial > 0) {
+      return ['subscription' => $sub, 'invoice' => NULL, 'result' => 'trial'];
+    }
+    $invoice = $this->invoice($sub, $now, self::addInterval($now, (string) $plan->get('field_billing_interval')->value));
+    $result = $this->collect($invoice, $now);
+    return ['subscription' => $this->nodes()->load($sub->id()), 'invoice' => $this->nodes()->load($invoice->id()), 'result' => $result];
+  }
+
+  /**
+   * Issues an invoice for one period. Free (0) invoices are paid at once.
+   */
+  public function invoice(NodeInterface $sub, int $from, int $to): NodeInterface {
+    $plan = $sub->get('field_plan')->entity;
+    $amount = self::priceFor($plan, $sub->get('field_coupon')->entity);
+    $inv = $this->nodes()->create([
+      'type' => 'gs_invoice', 'uid' => 0, 'status' => 1,
+      'title' => mb_substr('Invoice · ' . $plan->label() . ' · ' . gmdate('Y-m-d', $from), 0, 255),
+      'field_subscription' => $sub, 'field_contact' => $sub->get('field_contact')->target_id,
+      'field_amount_cents' => $amount, 'field_invoice_status' => $amount === 0 ? 'paid' : 'open',
+      'field_period_start' => self::iso($from), 'field_period_end' => self::iso($to), 'field_due_on' => self::iso($from),
+      'field_paid_on' => $amount === 0 ? self::iso($from) : NULL,
+    ]);
+    $inv->save();
+    if ($amount === 0) {
+      $this->markPaid($sub, $inv, 0, $from);
+    }
+    return $inv;
+  }
+
+  /**
+   * Charges an open invoice through the subscription's payment method.
+   *
+   * @return string
+   *   active, declined or pending.
+   */
+  public function collect(NodeInterface $invoice, ?int $now = NULL): string {
+    $now ??= $this->time->getRequestTime();
+    if ($invoice->get('field_invoice_status')->value === 'paid') {
+      return 'active';
+    }
+    $sub = $invoice->get('field_subscription')->entity;
+    $email = (string) ($sub->get('field_contact')->entity?->get('field_email')->value ?? '');
+    $gw = (string) $sub->get('field_gateway')->value ?: 'test';
+    $r = $this->gateway($gw)->charge((int) $invoice->get('field_amount_cents')->value, $email, 'inv-' . $invoice->id());
+    if ($r['status'] === 'pending') {
+      $this->logger->notice('Invoice @id is open: record a payment when it arrives (staff would be notified; log-only).', ['@id' => $invoice->id()]);
+      return 'pending';
+    }
+    $this->nodes()->create([
+      'type' => 'gs_payment', 'uid' => 0, 'status' => 1,
+      'title' => mb_substr(($r['status'] === 'completed' ? 'Payment' : 'Failed payment') . ' · ' . $invoice->label(), 0, 255),
+      'field_invoice' => $invoice, 'field_amount_cents' => (int) $invoice->get('field_amount_cents')->value,
+      'field_gateway' => $gw, 'field_payment_status' => $r['status'], 'field_gateway_ref' => $r['ref'],
+      'field_occurred_on' => self::iso($now),
+    ])->save();
+    return $r['status'] === 'completed' ? 'active' : 'declined';
+  }
+
+  /**
+   * Applies a saved payment: paid invoices renew the subscription.
+   */
+  public function applyPayment(NodeInterface $payment): void {
+    $invoice = $payment->get('field_invoice')->entity;
+    $sub = $invoice?->get('field_subscription')->entity;
+    if (!$invoice || !$sub) {
+      return;
+    }
+    $at = self::ts($payment->get('field_occurred_on')->value) ?: $this->time->getRequestTime();
+    if ($payment->get('field_payment_status')->value === 'completed') {
+      if ($invoice->get('field_invoice_status')->value !== 'paid') {
+        $invoice->set('field_invoice_status', 'paid')->set('field_paid_on', self::iso($at))->save();
+      }
+      $this->markPaid($sub, $invoice, (int) $payment->get('field_amount_cents')->value, $at);
+    }
+    elseif ($payment->get('field_payment_status')->value === 'failed' && $invoice->get('field_invoice_status')->value === 'open' && in_array($sub->get('field_sub_status')->value, ['active', 'trial'], TRUE)) {
+      $sub->set('field_sub_status', 'past_due')->save();
+    }
+  }
+
+  private function markPaid(NodeInterface $sub, NodeInterface $invoice, int $amount, int $at): void {
+    $end = self::ts($invoice->get('field_period_end')->value);
+    if ($end > self::ts($sub->get('field_period_end')->value)) {
+      $sub->set('field_period_end', self::iso($end));
+    }
+    if (!in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE)) {
+      $sub->set('field_sub_status', 'active');
+    }
+    $sub->save();
+    if (($contact = $sub->get('field_contact')->entity) && $amount > 0) {
+      $this->crm->upsertContact((string) $contact->get('field_email')->value, ['lifecycle' => 'customer']);
+      $this->crm->touch('purchase', $this->nodes()->load($contact->id()), [], ['value_cents' => $amount, 'at' => $at, 'path' => '/subscribe']);
+    }
+  }
+
+  /**
+   * Renewals, cancellations at period end and expiry after the grace period.
+   */
+  public function renew(?int $now = NULL, int $limit = 200): array {
+    $now ??= $this->time->getRequestTime();
+    $out = ['renewed' => 0, 'declined' => 0, 'pending' => 0, 'canceled' => 0, 'expired' => 0];
+    $q = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')
+      ->condition('field_sub_status', ['trial', 'active'], 'IN')->condition('field_period_end', self::iso($now), '<=')->range(0, $limit);
+    foreach ($this->nodes()->loadMultiple($q->execute()) as $sub) {
+      $end = self::ts($sub->get('field_period_end')->value);
+      if ($sub->get('field_cancel_at_period_end')->value) {
+        $sub->set('field_sub_status', 'canceled')->set('field_ended_on', self::iso($end))->save();
+        $out['canceled']++;
+        continue;
+      }
+      $interval = (string) $sub->get('field_plan')->entity?->get('field_billing_interval')->value;
+      $r = $this->collect($this->invoice($sub, $end, self::addInterval($end, $interval)), $now);
+      if ($r === 'active') {
+        $out['renewed']++;
+        continue;
+      }
+      $sub = $this->nodes()->load($sub->id());
+      if ($sub->get('field_sub_status')->value !== 'past_due') {
+        $sub->set('field_sub_status', 'past_due')->save();
+      }
+      $out[$r]++;
+    }
+    $grace = (int) ($this->setting('grace_days') ?? 14);
+    $q = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')
+      ->condition('field_sub_status', ['past_due', 'incomplete'], 'IN')->condition('field_period_end', self::iso($now - $grace * 86400), '<=')->range(0, $limit);
+    foreach ($this->nodes()->loadMultiple($q->execute()) as $sub) {
+      $sub->set('field_sub_status', 'expired')->set('field_ended_on', self::iso($now))->save();
+      $open = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', 'gs_invoice')
+        ->condition('field_subscription', $sub->id())->condition('field_invoice_status', 'open')->execute();
+      foreach ($this->nodes()->loadMultiple($open) as $inv) {
+        $inv->set('field_invoice_status', 'void')->save();
+      }
+      $out['expired']++;
+    }
+    return $out;
+  }
+
+  /**
+   * Sets the linked account's plan tier from its live subscriptions.
+   */
+  public function syncTier(NodeInterface $sub): void {
+    $account = $sub->get('field_account')->entity;
+    if (!$account || !$account->hasField('field_plan_tier')) {
+      return;
+    }
+    $tier = NULL;
+    $ids = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')
+      ->condition('field_account', $account->id())->condition('field_sub_status', self::LIVE, 'IN')->sort('changed', 'DESC')->execute();
+    foreach ($this->nodes()->loadMultiple($ids) as $live) {
+      if ($t = $live->get('field_plan')->entity?->get('field_min_tier')->target_id) {
+        $tier = (int) $t;
+        break;
+      }
+    }
+    if ($tier === NULL) {
+      $free = $this->etm->getStorage('taxonomy_term')->getQuery()->accessCheck(FALSE)->condition('vid', 'gs_plan_tier')
+        ->condition('field_machine_name', 'free')->range(0, 1)->execute();
+      $tier = $free ? (int) reset($free) : NULL;
+    }
+    if ((int) $account->get('field_plan_tier')->target_id !== (int) $tier) {
+      $account->set('field_plan_tier', $tier)->save();
+    }
+  }
+
+  /**
+   * Monthly recurring revenue and the last 30 days.
+   */
+  public function report(?int $now = NULL): array {
+    $now ??= $this->time->getRequestTime();
+    $since = self::iso($now - 30 * 86400);
+    $plans = [];
+    $mrr = 0;
+    $counts = array_fill_keys(['trial', 'active', 'past_due', 'incomplete', 'canceled', 'expired'], 0);
+    $ids = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')->execute();
+    $new = $churn = 0;
+    foreach (array_chunk($ids, 200) as $chunk) {
+      foreach ($this->nodes()->loadMultiple($chunk) as $s) {
+        $st = (string) $s->get('field_sub_status')->value;
+        $counts[$st] = ($counts[$st] ?? 0) + 1;
+        $plan = $s->get('field_plan')->entity;
+        if (!$plan) {
+          continue;
+        }
+        $pid = $plan->id();
+        $plans[$pid] ??= ['plan' => $plan, 'live' => 0, 'trial' => 0, 'mrr' => 0];
+        if (in_array($st, ['active', 'past_due'], TRUE)) {
+          $m = self::priceFor($plan, $s->get('field_coupon')->entity);
+          $m = $plan->get('field_billing_interval')->value === 'year' ? $m / 12 : $m;
+          $plans[$pid]['live']++;
+          $plans[$pid]['mrr'] += $m;
+          $mrr += $m;
+        }
+        if ($st === 'trial') {
+          $plans[$pid]['trial']++;
+        }
+        if ((string) $s->get('field_starts_on')->value >= $since) {
+          $new++;
+        }
+        if (in_array($st, ['canceled', 'expired'], TRUE) && (string) $s->get('field_ended_on')->value >= $since) {
+          $churn++;
+        }
+      }
+    }
+    $sum = function (string $bundle, array $conds): int {
+      $q = $this->nodes()->getAggregateQuery()->accessCheck(FALSE)->condition('type', $bundle)->aggregate('field_amount_cents', 'SUM');
+      foreach ($conds as [$f, $v, $op]) {
+        $q->condition($f, $v, $op);
+      }
+      $r = $q->execute();
+      return (int) ($r[0]['field_amount_cents_sum'] ?? 0);
+    };
+    return [
+      'mrr' => (int) round($mrr), 'counts' => $counts, 'plans' => array_values($plans), 'new_30' => $new, 'churn_30' => $churn,
+      'open_cents' => $sum('gs_invoice', [['field_invoice_status', 'open', '=']]),
+      'paid_30_cents' => $sum('gs_payment', [['field_payment_status', 'completed', '='], ['field_occurred_on', $since, '>=']]),
+    ];
+  }
+
+  /**
+   * Deletes billing records older than the tax-retention period.
+   */
+  public function purge(int $now): array {
+    $cut = self::iso($now - self::KEEP_YEARS * 366 * 86400);
+    $out = ['payments deleted' => 0, 'invoices deleted' => 0, 'subscriptions deleted' => 0];
+    foreach ([['gs_payment', 'field_occurred_on', 'payments deleted'], ['gs_invoice', 'field_period_end', 'invoices deleted'], ['gs_subscription', 'field_ended_on', 'subscriptions deleted']] as [$b, $f, $k]) {
+      $ids = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', $b)->condition($f, $cut, '<')->range(0, 500)->execute();
+      if ($ids) {
+        $this->nodes()->delete($this->nodes()->loadMultiple($ids));
+        $out[$k] = count($ids);
+      }
+    }
+    return $out;
+  }
+
+}

@@ -1,0 +1,94 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_invoice.field_amount_cents
+  - field.field.node.gs_invoice.field_contact
+  - field.field.node.gs_invoice.field_due_on
+  - field.field.node.gs_invoice.field_invoice_status
+  - field.field.node.gs_invoice.field_notes
+  - field.field.node.gs_invoice.field_paid_on
+  - field.field.node.gs_invoice.field_period_end
+  - field.field.node.gs_invoice.field_period_start
+  - field.field.node.gs_invoice.field_subscription
+  - node.type.gs_invoice
+  module:
+  - datetime
+  - options
+  - text
+id: node.gs_invoice.default
+targetEntityType: node
+bundle: gs_invoice
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_subscription:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_contact:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_amount_cents:
+    type: number
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_invoice_status:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_period_start:
+    type: datetime_default
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_period_end:
+    type: datetime_default
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_due_on:
+    type: datetime_default
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_paid_on:
+    type: datetime_default
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

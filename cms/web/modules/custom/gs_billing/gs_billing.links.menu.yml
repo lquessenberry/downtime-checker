@@ -1,0 +1,10 @@
+gs_billing.revenue:
+  title: 'Subscriptions and revenue'
+  description: 'Monthly recurring revenue, subscribers by plan, open invoices, sign-ups and churn in the last 30 days.'
+  route_name: gs_billing.revenue
+  parent: system.admin_reports
+gs_billing.settings:
+  title: 'Billing settings'
+  description: 'Payment method for new sign-ups (test or manual) and the grace period for unpaid invoices.'
+  route_name: gs_billing.settings
+  parent: system.admin_config_services

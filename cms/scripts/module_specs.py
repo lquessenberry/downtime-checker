@@ -565,5 +565,114 @@ CRM = {
     },
 }
 
-MODULES = {"gs_wiring": WIRING, "gs_support": SUPPORT, "gs_crm": CRM}
+
+# --------------------------------------------------------------------------- gs_billing
+BILLING_BUNDLES = ("gs_plan", "gs_subscription", "gs_invoice", "gs_payment", "gs_coupon")
+GATEWAY = ("field_gateway", "list_string", "Payment method", {"list": "gateway", "required": True, "default": "test"},
+           H("How money is taken. Test charges nothing (an email containing 'decline' fails, for practice); Manual means staff record the payment by hand. Card processing is not connected yet.", "test"))
+BILLING = {
+    "group": "gs_billing", "group_label": "Global Status billing",
+    "group_description": "Plans, subscriptions, invoices, payments and coupons. Test and manual payment methods only. No seed data: staff create plans.",
+    "lists": {
+        "billing_interval": [("month", "Monthly"), ("year", "Yearly")],
+        "sub_status": [("trial", "Free trial"), ("active", "Active"), ("past_due", "Payment due"), ("canceled", "Canceled"),
+                       ("expired", "Expired (unpaid)"), ("incomplete", "Waiting for first payment")],
+        "invoice_status": [("open", "Open (unpaid)"), ("paid", "Paid"), ("void", "Void")],
+        "payment_status": [("completed", "Completed"), ("failed", "Failed"), ("refunded", "Refunded")],
+        "gateway": [("test", "Test (no money moves)"), ("manual", "Manual (bank transfer, cheque, invoice)")],
+    },
+    "node_types": {
+        "gs_plan": {
+            "label": "Plan",
+            "intro": "Something people can subscribe to: a price, how often it bills, an optional free trial, and the app access it unlocks (a plan tier). Active plans show on /pricing.",
+            "checklist": ["Price is in US cents (900 = $9.00)", "Pick the plan tier it unlocks in the app", "Pause a plan instead of deleting it: existing subscribers keep it"],
+            "fields": [
+                MN,
+                ("field_body_md", "string_long", "Description", {}, H("One or two sentences under the plan name on /pricing (Markdown).", "Every layer, every simulator, and alerts for your county.")),
+                ("field_features", "string_long", "What's included", {}, H("One feature per line. Shown as a list on /pricing.", "All 617 layers\nUnlimited simulator runs")),
+                ("field_price_cents", "integer", "Price (cents)", {"required": True, "min": 0}, H("Price per billing period in US cents. 900 means $9.00. 0 makes a free plan.", 900)),
+                ("field_billing_interval", "list_string", "Bills every", {"list": "billing_interval", "required": True, "default": "month"}, H("How often the subscription renews.", "month")),
+                ("field_trial_days", "integer", "Free trial (days)", {"min": 0}, H("Days free before the first charge. 0 or empty charges at sign-up.", 14)),
+                ("field_min_tier", "entity_reference", "Unlocks plan tier", {"target": ("taxonomy_term", ["gs_plan_tier"]), "widget": "options_select", "required": True},
+                 H("The app access a paying subscriber's account gets. It goes back to Free when the subscription ends.")),
+                WEIGHT, STATUS, NOTES,
+            ]},
+        "gs_subscription": {
+            "label": "Subscription",
+            "intro": "One customer on one plan. Renewals, invoices and the account's plan tier are handled on cron. Private billing data: only billing staff can see it.",
+            "checklist": ["To cancel, tick 'Cancel at period end' (they keep access until then)", "Link the user account so the app unlocks", "Never paste card details anywhere"],
+            "fields": [
+                ("field_contact", "entity_reference", "Contact", ref(["gs_contact"]), H("The customer in the CRM. Sign-ups link it automatically.")),
+                ("field_account", "entity_reference", "User account", {"target": ("user", None), "widget": "entity_reference_autocomplete"},
+                 H("The CMS user account whose plan tier this subscription sets. Optional while the app has no sign-in.")),
+                ("field_plan", "entity_reference", "Plan", dict(ref(["gs_plan"]), required=True), H("What they subscribed to.")),
+                ("field_sub_status", "list_string", "Status", {"list": "sub_status", "required": True, "default": "incomplete"}, H("Set by renewals and payments. Change it by hand only to fix a mistake.", "active")),
+                ("field_starts_on", "datetime", "Started", {}, H("When the subscription began.")),
+                ("field_trial_ends_on", "datetime", "Trial ends", {}, H("When the free trial ends and the first charge is due.")),
+                ("field_period_end", "datetime", "Paid through", {}, H("The end of the current paid (or trial) period. Renewal runs after this.")),
+                ("field_cancel_at_period_end", "boolean", "Cancel at period end", {}, H("Ticked when they cancel: access continues until 'Paid through', then it ends without another charge.")),
+                ("field_ended_on", "datetime", "Ended", {}, H("When it was canceled or expired. Used for churn in the revenue report.")),
+                GATEWAY,
+                ("field_coupon", "entity_reference", "Coupon", ref(["gs_coupon"]), H("The discount applied to every invoice, if any.")),
+                ("field_gateway_ref", "string", "Payment reference", {}, H("The processor's customer or subscription ID, when a card processor is connected. Empty in test mode.")),
+                NOTES,
+            ]},
+        "gs_invoice": {
+            "label": "Invoice",
+            "intro": "A bill for one period of a subscription. Created on sign-up and on each renewal; marked Paid when a payment is recorded against it.",
+            "checklist": ["Never edit the amount of a paid invoice: void it and issue a new one", "Record bank transfers as a Payment, not by changing the status"],
+            "fields": [
+                ("field_subscription", "entity_reference", "Subscription", dict(ref(["gs_subscription"]), required=True), H("Which subscription this bills.")),
+                ("field_contact", "entity_reference", "Contact", ref(["gs_contact"]), H("Who is billed.")),
+                ("field_amount_cents", "integer", "Amount (cents)", {"required": True, "min": 0}, H("Amount due in US cents, after any coupon.", 900)),
+                ("field_invoice_status", "list_string", "Status", {"list": "invoice_status", "required": True, "default": "open"}, H("Open until paid. Void cancels it.", "open")),
+                ("field_period_start", "datetime", "Period from", {}, H("Start of the period this invoice pays for.")),
+                ("field_period_end", "datetime", "Paid through", {}, H("End of the period this invoice pays for.")),
+                ("field_due_on", "datetime", "Due", {}, H("When payment is due. Subscriptions expire if it stays unpaid past the grace period.")),
+                ("field_paid_on", "datetime", "Paid on", {}, H("Set automatically when a completed payment is recorded.")),
+                NOTES,
+            ]},
+        "gs_payment": {
+            "label": "Payment",
+            "intro": "Money received (or a failed attempt) against an invoice. Test payments are written automatically; record manual payments here by hand. Saving a completed payment marks the invoice paid and renews the subscription.",
+            "checklist": ["Amount matches the invoice", "Reference is the bank or cheque reference, never a card number"],
+            "fields": [
+                ("field_invoice", "entity_reference", "Invoice", dict(ref(["gs_invoice"]), required=True), H("The invoice this pays.")),
+                ("field_amount_cents", "integer", "Amount (cents)", {"required": True, "min": 0}, H("Amount received in US cents.", 900)),
+                GATEWAY,
+                ("field_payment_status", "list_string", "Result", {"list": "payment_status", "required": True, "default": "completed"}, H("Completed marks the invoice paid. Failed is kept for the record.", "completed")),
+                ("field_gateway_ref", "string", "Payment reference", {}, H("Bank, cheque or test reference. Never a card number.", "TEST-1734")),
+                ("field_occurred_on", "datetime", "When", {"required": True}, H("When the money arrived (UTC).")),
+                NOTES,
+            ]},
+        "gs_coupon": {
+            "label": "Coupon",
+            "intro": "A discount code for /subscribe. Percent off or a fixed amount off every invoice, optionally limited to some plans, a number of uses or an end date.",
+            "checklist": ["Machine name is the code people type (lowercase)", "Set an end date or a use limit"],
+            "fields": [
+                MN,
+                ("field_percent_off", "integer", "Percent off", {"min": 0}, H("Whole-number discount, 0–100. Applied before any amount off.", 20)),
+                ("field_amount_off_cents", "integer", "Amount off (cents)", {"min": 0}, H("Fixed discount in US cents per invoice.", 500)),
+                ("field_plans", "entity_reference", "Plans", ref(["gs_plan"], card=-1), H("Plans the code works on. Empty means every plan.")),
+                ("field_ends_on", "datetime", "Ends", {}, H("Last day the code can be used for new sign-ups.")),
+                ("field_max_uses", "integer", "Use limit", {"min": 0}, H("How many sign-ups can use it. Empty or 0 means no limit.", 100)),
+                ("field_uses", "integer", "Times used", {"min": 0}, H("Counted automatically at sign-up.", 0)),
+                STATUS, NOTES,
+            ]},
+    },
+    "extra_config": {
+        # Default payment method for new sign-ups and the unpaid grace period (Billing settings form).
+        "gs_billing.settings": {"gateway": "test", "grace_days": 14},
+        "user.role.gs_billing_manager": {
+            "langcode": "en", "status": True,
+            "dependencies": {"config": ["node.type.%s" % b for b in sorted(BILLING_BUNDLES)],
+                             "module": ["gs_billing", "gs_privacy", "node", "system"]},
+            "id": "gs_billing_manager", "label": "Billing manager", "weight": 8, "is_admin": False,
+            "permissions": ["access content overview", "view the administration theme", "view gs private billing", "edit gs private billing",
+                            "view gs private crm"]
+                           + ["create %s content" % b for b in BILLING_BUNDLES] + ["edit any %s content" % b for b in BILLING_BUNDLES]},
+    },
+}
+
+MODULES = {"gs_wiring": WIRING, "gs_support": SUPPORT, "gs_crm": CRM, "gs_billing": BILLING}
 ALL_MIGRATIONS = {m for spec in MODULES.values() for m in spec.get("migrations", {})}

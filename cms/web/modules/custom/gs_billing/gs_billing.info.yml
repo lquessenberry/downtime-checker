@@ -1,0 +1,15 @@
+name: 'Global Status billing'
+type: module
+description: 'Plans, subscriptions, invoices, payments and coupons with a public /pricing page and /subscribe forms. Test and manual payment methods only; no card processor is connected. Private: never in JSON:API or the export.'
+package: 'Global Status'
+core_version_requirement: ^11
+configure: gs_billing.settings
+dependencies:
+  - drupal:node
+  - drupal:datetime
+  - drupal:options
+  - drupal:user
+  - gs_core:gs_core
+  - gs_privacy:gs_privacy
+  - gs_support:gs_support
+  - gs_crm:gs_crm

@@ -292,3 +292,17 @@ function gs_core_update_11005(): string {
   }
   return (string) t('gs_crm installed; node access rebuilt.');
 }
+
+/**
+ * Install gs_billing (plans, subscriptions, invoices, payments, coupons; test/manual only).
+ */
+function gs_core_update_11006(): string {
+  if (\Drupal::moduleHandler()->moduleExists('gs_billing')) {
+    return (string) t('gs_billing already installed.');
+  }
+  \Drupal::service('module_installer')->install(['gs_billing']);
+  if (node_access_needs_rebuild()) {
+    node_access_rebuild();
+  }
+  return (string) t('gs_billing installed (payment method: test); node access rebuilt.');
+}
