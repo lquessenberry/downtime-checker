@@ -1,6 +1,6 @@
 name: 'Global Status billing'
 type: module
-description: 'Plans, subscriptions, invoices, payments and coupons with a public /pricing page and /subscribe forms. Test and manual payment methods only; no card processor is connected. Private: never in JSON:API or the export.'
+description: 'Plans, subscriptions, invoices, payments and coupons with a public /pricing page and /subscribe forms. Test, manual, and Stripe Checkout in test/sandbox mode (no live keys). Private: never in JSON:API or the export.'
 package: 'Global Status'
 core_version_requirement: ^11
 configure: gs_billing.settings

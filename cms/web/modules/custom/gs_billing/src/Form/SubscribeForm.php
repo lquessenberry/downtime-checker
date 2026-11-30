@@ -7,6 +7,7 @@ namespace Drupal\gs_billing\Form;
 use Drupal\Core\Flood\FloodInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
 use Drupal\gs_billing\Billing;
 use Drupal\gs_crm\Crm;
 use Drupal\gs_support\Form\SupportRequestForm;
@@ -68,8 +69,15 @@ final class SubscribeForm extends FormBase {
     $form['#attributes']['class'][] = 'gs-portal-form';
     $form['#attached']['library'][] = 'gs_billing/pricing';
     $form['#cache']['max-age'] = 0;
-    if ($this->billing->setting('gateway') === 'test') {
+    $gw = (string) ($this->billing->setting('gateway') ?: 'test');
+    if ($gw === 'test') {
       $form['mode'] = ['#markup' => '<p class="gs-portal__notice" role="note"><strong>' . $this->t('Test mode:') . '</strong> ' . $this->t('no card is taken and no money moves.') . '</p>'];
+    }
+    elseif ($gw === 'stripe') {
+      $form['mode'] = ['#markup' => '<p class="gs-portal__notice" role="note"><strong>' . $this->t('Test mode:') . '</strong> ' . $this->t('Stripe Checkout is running in test/sandbox mode. No live charges are taken.') . '</p>'];
+    }
+    if ((string) $this->getRequest()->query->get('canceled') === '1') {
+      $form['canceled'] = ['#markup' => '<p class="gs-portal__notice" role="status">' . $this->t('Checkout was canceled. You have not been charged.') . '</p>'];
     }
     $form['price'] = ['#markup' => '<p class="gs-portal__price">' . self::priceLine($plan) . '</p>'];
     if (!$plan->get('field_body_md')->isEmpty()) {
@@ -137,6 +145,32 @@ final class SubscribeForm extends FormBase {
     ]);
     $form_state->set('result', $r['result']);
     $form_state->set('subscription', $r['subscription']->id());
+    $gw = (string) ($r['subscription']->get('field_gateway')->value ?: 'test');
+    $price = Billing::priceFor($plan, $r['subscription']->get('field_coupon')->entity);
+    if ($gw === 'stripe' && $price > 0) {
+      // Stripe replaces {CHECKOUT_SESSION_ID}; Drupal would encode the braces.
+      $success = Url::fromRoute('gs_billing.stripe_success', [], ['absolute' => TRUE])->toString() . '?session_id={CHECKOUT_SESSION_ID}';
+      $cancel = Url::fromRoute('gs_billing.subscribe', ['slug' => $plan->get('field_machine_name')->value], ['absolute' => TRUE, 'query' => ['canceled' => '1']])->toString();
+      $session = $this->billing->startStripeCheckout($r['subscription'], $success, $cancel);
+      if (!empty($session['url'])) {
+        $form_state->set('result', 'checkout');
+        $form_state->setRedirectUrl(Url::fromUri($session['url']));
+        return;
+      }
+      if (($session['error'] ?? '') === 'not_configured') {
+        $this->messenger()->addError($this->t('Stripe is not configured (no test key). You have not been charged. A staff member can switch the payment method back to Test until a key is added.'));
+        $form_state->setRedirect('gs_billing.pricing');
+        return;
+      }
+      if (($session['error'] ?? '') === 'live_key_blocked') {
+        $this->messenger()->addError($this->t('Stripe live keys are blocked on this site. You have not been charged.'));
+        $form_state->setRedirect('gs_billing.pricing');
+        return;
+      }
+      $this->messenger()->addError($this->t('Stripe Checkout could not be started. You have not been charged. Please try again.'));
+      $form_state->setRedirect('gs_billing.pricing');
+      return;
+    }
     match ($r['result']) {
       'trial' => $this->messenger()->addStatus($this->t('Your free trial has started.')),
       'active' => $this->messenger()->addStatus($this->t('You are subscribed. Thank you!')),

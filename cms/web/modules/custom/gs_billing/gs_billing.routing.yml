@@ -36,3 +36,31 @@ gs_billing.settings:
     _title: 'Billing settings'
   requirements:
     _permission: 'edit gs private billing'
+
+gs_billing.stripe_webhook:
+  path: '/billing/stripe/webhook'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\StripeController::webhook'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_billing.stripe_success:
+  path: '/billing/stripe/success'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\StripeController::success'
+    _title: 'Checkout complete'
+  requirements:
+    _permission: 'access content'
+gs_billing.stripe_portal:
+  path: '/billing/portal/{nid}/{token}'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\StripeController::portal'
+    _title: 'Manage billing'
+  requirements:
+    _permission: 'access content'
+    nid: '\d+'
+    token: '[a-f0-9]{32}'
+  options:
+    no_cache: TRUE

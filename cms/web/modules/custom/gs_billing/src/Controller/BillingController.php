@@ -28,8 +28,12 @@ final class BillingController extends ControllerBase {
     $build = ['#type' => 'container', '#attributes' => ['class' => ['gs-portal', 'gs-portal--pricing']],
       '#attached' => ['library' => ['gs_billing/pricing']],
       '#cache' => ['tags' => ['node_list:gs_plan', 'config:gs_billing.settings'], 'contexts' => ['url.query_args:coupon']]];
-    if ($this->billing->setting('gateway') === 'test') {
+    $gw = (string) ($this->billing->setting('gateway') ?: 'test');
+    if ($gw === 'test') {
       $build['mode'] = ['#markup' => '<p class="gs-portal__notice" role="note"><strong>' . $this->t('Test mode:') . '</strong> ' . $this->t('sign-ups work, but no card is taken and no money moves.') . '</p>'];
+    }
+    elseif ($gw === 'stripe') {
+      $build['mode'] = ['#markup' => '<p class="gs-portal__notice" role="note"><strong>' . $this->t('Test mode:') . '</strong> ' . $this->t('Stripe Checkout is running in test/sandbox mode. No live charges are taken. Prices below are test drafts.') . '</p>'];
     }
     $query = ($c = (string) $this->getRequestCoupon()) !== '' ? ['coupon' => $c] : [];
     $plans = $this->billing->activePlans();

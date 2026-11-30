@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for gs_billing.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Add Stripe (test/sandbox) as a payment method on subscriptions and payments.
+ */
+function gs_billing_update_11001(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('field_storage_config')->load('node.field_gateway');
+  if (!$storage) {
+    return (string) t('field_gateway was not found.');
+  }
+  $values = $storage->getSetting('allowed_values') ?: [];
+  if (isset($values['stripe'])) {
+    return (string) t('Stripe was already a payment method.');
+  }
+  $values['stripe'] = 'Stripe (test/sandbox)';
+  $storage->setSetting('allowed_values', $values)->save();
+  return (string) t('Stripe (test/sandbox) added as a payment method.');
+}
