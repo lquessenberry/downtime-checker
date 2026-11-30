@@ -220,7 +220,8 @@ function gs_admin_preprocess_table(array &$variables): void {
       if (!empty($labels[$i]) && isset($cell['attributes'])) {
         $cell['attributes']->setAttribute('data-label', $labels[$i]);
       }
-      $colspan = isset($cell['attributes']) ? (int) ($cell['attributes']['colspan'] ?? 1) : 1;
+      // Attribute values are AttributeString objects; cast to string first.
+      $colspan = isset($cell['attributes']) && isset($cell['attributes']['colspan']) ? (int) (string) $cell['attributes']['colspan'] : 1;
       $i += max(1, $colspan);
     }
   }

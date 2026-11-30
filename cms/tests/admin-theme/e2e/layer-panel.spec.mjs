@@ -39,6 +39,17 @@ test.describe('layer panel', () => {
     expect(errors).toEqual([]);
   });
 
+  test('group order: Move buttons name "SIMULATORS & GAMES" without escaping', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto('/admin/structure/taxonomy/manage/gs_layer_group/overview');
+    const up = page.locator('.gs-move__btn--up .visually-hidden');
+    await expect(up.first()).toBeAttached();
+    const names = await up.allTextContents();
+    expect(names.some((t) => t === 'Move SIMULATORS & GAMES up')).toBe(true);
+    expect(names.filter((t) => /&amp;|&#0?39;|&quot;/.test(t))).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
   test('settings: an unknown layer key in the schedule is refused', async ({ page }) => {
     await page.goto('/admin/config/content/layer-panel');
     await page.locator('input[name="rows[2][layers]"]').fill('inetusa, no-such-layer');
