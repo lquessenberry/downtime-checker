@@ -10,6 +10,10 @@
  *     If the revision changed, it fetches the content-hashed files it needs
  *     (immutable, so the browser cache does the rest) and caches them for the
  *     next visit. It never re-renders the live page.
+ *   - Also caches the editable UI text (i18n strings.ui), feature flags and
+ *     basemap settings (runtime.json) so the welcome picker, page title and
+ *     basemap credits follow Drupal on the next visit. Each value falls back
+ *     to the bundled one when missing or malformed.
  *   - Any failure leaves the bundled catalogs (extra-layers-registry.js,
  *     layers-data/pack-N.json) in charge. Drupal is never on the hot path:
  *     the export is static files.
@@ -59,6 +63,40 @@
     return true;
   }
 
+  // Optional files: a failure here never blocks the catalogs.
+  function optional(cfg, name) {
+    var f = cfg.files[name];
+    return f && f.path ? getJSON(api.base + f.path).catch(function () { return null; }) : Promise.resolve(null);
+  }
+
+  function pickUi(i18n) {
+    var ui = i18n && i18n.strings && i18n.strings.ui, out = {};
+    if (!ui || typeof ui !== "object") return out;
+    Object.keys(ui).forEach(function (k) {
+      if (typeof ui[k] === "string" && ui[k].length <= 400) out[k] = ui[k];
+    });
+    return out;
+  }
+
+  function pickRuntime(rt) {
+    var flags = {}, basemaps = {};
+    if (rt && rt.flags && typeof rt.flags === "object") {
+      Object.keys(rt.flags).forEach(function (k) {
+        var f = rt.flags[k];
+        if (f && typeof f.enabled === "boolean" && (f.scope === "app" || f.scope === "stage_only")) flags[k] = f.enabled;
+      });
+    }
+    (rt && Array.isArray(rt.basemaps) ? rt.basemaps : []).forEach(function (b) {
+      if (!b || typeof b.key !== "string") return;
+      // Only https tile templates are accepted from the CMS.
+      var url = typeof b.url === "string" && /^https:\/\/[^\s"'<>]+$/.test(b.url) ? b.url : "";
+      basemaps[b.key] = { label: typeof b.label === "string" ? b.label : "", kind: b.kind, url: url,
+        credit: typeof b.credit === "string" ? b.credit : "", max_level: typeof b.max_level === "number" ? b.max_level : null,
+        "default": b["default"] === true };
+    });
+    return { flags: flags, basemaps: basemaps };
+  }
+
   function getJSON(url) {
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
     var t = ctl ? setTimeout(function () { ctl.abort(); }, TIMEOUT_MS) : 0;
@@ -92,6 +130,20 @@
     legacy: function (group, key) {
       return (cached && cached.legacy && cached.legacy[group + ":" + key]) || null;
     },
+    /** Editable UI text from Drupal (gs_ui_string), or the bundled fallback. */
+    str: function (key, fallback) {
+      var v = cached && cached.ui && cached.ui[key];
+      return typeof v === "string" && v.trim() ? v : fallback;
+    },
+    /** Feature flag from Drupal (gs_feature_flag), or the bundled default. */
+    flag: function (key, fallback) {
+      var v = cached && cached.flags && cached.flags[key];
+      return typeof v === "boolean" ? v : fallback;
+    },
+    /** Basemap row from Drupal (gs_basemap, active only), or null. */
+    basemap: function (key) {
+      return (cached && cached.basemaps && cached.basemaps[key]) || null;
+    },
     refresh: refresh,
   };
 
@@ -99,6 +151,8 @@
     root.GSX_CMS_REGISTRY = cached.registry;
     api.source = "cms-cache";
   }
+  // Page title from Drupal (gs_ui_string "site.title"), next visit on.
+  if (cached && doc && api.str("site.title", "")) doc.title = api.str("site.title", "");
 
   function refresh() {
     if (!api.base || disabled() || typeof root.fetch !== "function") return Promise.resolve(null);
@@ -109,6 +163,8 @@
       return Promise.all([
         getJSON(api.base + cfg.files.registry.path),
         getJSON(api.base + cfg.files.layers.path),
+        optional(cfg, "runtime"),
+        optional(cfg, "i18n.en"),
       ]).then(function (res) {
         if (!validRegistry(res[0])) throw new Error("bad registry");
         var layers = {}, legacy = {};
@@ -121,6 +177,10 @@
         var files = {};
         Object.keys(cfg.files).forEach(function (k) { files[k] = cfg.files[k].path; });
         var s = { v: 1, base: api.base, revision: cfg.revision, files: files, registry: res[0], layers: layers, legacy: legacy };
+        var rt = pickRuntime(res[2]);
+        s.ui = pickUi(res[3]);
+        s.flags = rt.flags;
+        s.basemaps = rt.basemaps;
         writeStore(s);
         return s;
       });

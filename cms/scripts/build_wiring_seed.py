@@ -204,6 +204,22 @@ for m in re.finditer(r'\{ id: "([a-z0-9-]+)", group: "[^"]+",[^}]*?title: "([^"]
     tid, title, sub = m.groups()
     ui.append({"id": "welcome.tile.%s.title" % tid, "label": "Welcome tile title: " + tid, "text": title, "context": "welcome.js", "max": 40})
     ui.append({"id": "welcome.tile.%s.sub" % tid, "label": "Welcome tile subtitle: " + tid, "text": sub, "context": "welcome.js", "max": 120})
+# Multi-line presets (simulators, explore manually): id ... title ... sub.
+for m in re.finditer(r'id: "([a-z0-9-]+)",\s*(?:group: "[^"]+",\s*)?(?:featured: true,\s*)?title: "([^"]+)",\s*sub: "([^"]+)"', welcome):
+    tid, title, sub = m.groups()
+    ui.append({"id": "welcome.tile.%s.title" % tid, "label": "Welcome tile title: " + tid, "text": title, "context": "welcome.js", "max": 40})
+    ui.append({"id": "welcome.tile.%s.sub" % tid, "label": "Welcome tile subtitle: " + tid, "text": sub, "context": "welcome.js", "max": 120})
+# Simulator rows inside the SIMULATORS tile.
+for m in re.finditer(r'\{ key: "([a-z0-9-]+)",(?: hz: "[^"]+",)? name: "([^"]+)", sub: "([^"]+)"', welcome):
+    key, name, sub = m.groups()
+    ui.append({"id": "welcome.sim.%s.title" % key, "label": "Welcome simulator row: " + key, "text": name, "context": "welcome.js", "max": 60})
+    ui.append({"id": "welcome.sim.%s.sub" % key, "label": "Welcome simulator row subtitle: " + key, "text": sub, "context": "welcome.js", "max": 120})
+# GRID TESTER row (bundled text, or the fallback inside cmsText(...)).
+g = re.search(r'cmsText\("welcome\.grid\.title", "([^"]+)"\)[\s\S]*?cmsText\("welcome\.grid\.sub", "([^"]+)"\)', welcome) or \
+    re.search(r'<strong>(GRID TESTER)</strong><em>([^<]+)</em>', welcome)
+if g:
+    ui.append({"id": "welcome.grid.title", "label": "Welcome row title: grid tester", "text": g.group(1), "context": "welcome.js", "max": 40})
+    ui.append({"id": "welcome.grid.sub", "label": "Welcome row subtitle: grid tester", "text": g.group(2).replace("&amp;", "&"), "context": "welcome.js", "max": 120})
 for c, v in consts.items():
     if "CREDIT" in c:
         ui.append({"id": "credit." + slug(c), "label": "Credit: " + c, "text": v, "context": "cesium.js", "max": 200})
