@@ -349,10 +349,13 @@
     else window.addEventListener('resize', function () { self.fit(); });
 
     this.schedule();
-    // The page view is always open; forms reopen if the editor left it open.
+    // The page view is always open; forms reopen if the editor left it open,
+    // but only as a side pane: on narrow screens the pane is a full-screen
+    // sheet, so it waits for the button instead of covering the form.
     var q = new URLSearchParams(window.location.search);
+    var wide = !window.matchMedia || window.matchMedia('(min-width: 64rem)').matches;
     if (this.mode === 'page') this.load();
-    else if (p.open || q.get('preview') === '1') this.open(false);
+    else if ((p.open && wide) || q.get('preview') === '1') this.open(false);
   };
 
   Drupal.behaviors.gsPreviewPane = {
