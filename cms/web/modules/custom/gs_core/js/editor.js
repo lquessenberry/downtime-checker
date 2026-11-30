@@ -108,7 +108,10 @@
         note.setAttribute('role', 'status');
         item.append(note);
       }
-      note.textContent = Drupal.t('Filled in from @from. Change it if this item differs.', { '@from': from });
+      // Drupal.t() escapes @from; decode once because this goes into textContent.
+      const dec = document.createElement('textarea');
+      dec.innerHTML = Drupal.t('Filled in from @from. Change it if this item differs.', { '@from': from });
+      note.textContent = dec.value;
     });
   }
 

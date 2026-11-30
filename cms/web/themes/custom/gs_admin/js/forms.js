@@ -15,6 +15,15 @@
  *   sectioned forms get a jump nav; tabledrag rows get Move up/down buttons.
  */
 ((Drupal, once) => {
+  // Drupal.t() HTML-escapes @ placeholders. For text that goes into
+  // textContent, decode once so "SIMULATORS & GAMES" does not read
+  // "SIMULATORS &amp; GAMES" (a textarea decodes entities without running markup).
+  const plainT = (str, args) => {
+    const t = document.createElement('textarea');
+    t.innerHTML = Drupal.t(str, args);
+    return t.value;
+  };
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const behavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
   let uid = 0;
@@ -411,7 +420,7 @@
         btn.setAttribute('aria-controls', more.id);
         btn.innerHTML = '<span class="gs-more-toggle__text"></span><span class="visually-hidden"></span>';
         btn.firstChild.textContent = Drupal.t('More');
-        btn.lastChild.textContent = label ? ' ' + Drupal.t('about @field', { '@field': label.textContent.replace(/\*/g, '').trim() }) : '';
+        btn.lastChild.textContent = label ? ' ' + plainT('about @field', { '@field': label.textContent.replace(/\*/g, '').trim() }) : '';
         btn.addEventListener('click', () => {
           const open = btn.getAttribute('aria-expanded') !== 'true';
           btn.setAttribute('aria-expanded', String(open));
@@ -442,7 +451,7 @@
         btn.setAttribute('aria-expanded', 'false');
         btn.setAttribute('aria-controls', desc.id);
         btn.innerHTML = '<span aria-hidden="true">?</span><span class="visually-hidden"></span>';
-        btn.querySelector('.visually-hidden').textContent = Drupal.t('Help for @field', { '@field': label.textContent.replace(/\*/g, '').trim() });
+        btn.querySelector('.visually-hidden').textContent = plainT('Help for @field', { '@field': label.textContent.replace(/\*/g, '').trim() });
         btn.addEventListener('click', () => {
           const open = btn.getAttribute('aria-expanded') !== 'true';
           btn.setAttribute('aria-expanded', String(open));
@@ -589,8 +598,8 @@
           const wrap = document.createElement('span');
           wrap.className = 'gs-move';
           [
-            ['up', 38, '\u2191', Drupal.t('Move @item up', { '@item': label })],
-            ['down', 40, '\u2193', Drupal.t('Move @item down', { '@item': label })],
+            ['up', 38, '\u2191', plainT('Move @item up', { '@item': label })],
+            ['down', 40, '\u2193', plainT('Move @item down', { '@item': label })],
           ].forEach(([dir, code, glyph, text]) => {
             const b = document.createElement('button');
             b.type = 'button';
