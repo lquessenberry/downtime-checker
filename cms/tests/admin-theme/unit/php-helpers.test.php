@@ -36,6 +36,13 @@ check('sort link render array uses #title', gs_admin_cell_label(['#type' => 'lin
 check('#markup arrays', gs_admin_cell_label(['#markup' => '<span>Kind</span>']), 'Kind');
 check('nested arrays without a title give no label', gs_admin_cell_label(['data' => ['#theme' => 'x']]), '');
 check('stringable objects', gs_admin_cell_label(new class { public function __toString(): string { return ' Key '; } }), 'Key');
+check('Link-like objects use getText (sortable dblog headers)', gs_admin_cell_label(new class {
+  public function getText(): string { return 'Message'; }
+}), 'Message');
+check('getText may return a stringable (TranslatableMarkup-like)', gs_admin_cell_label(new class {
+  public function getText(): object { return new class { public function __toString(): string { return 'Type'; } }; }
+}), 'Type');
+check('non-stringable objects do not fatal', gs_admin_cell_label(new class {}), '');
 
 // gs_admin_ux_pill_tone(): status text to pill tone.
 check('active is up', gs_admin_ux_pill_tone('Active'), 'up');

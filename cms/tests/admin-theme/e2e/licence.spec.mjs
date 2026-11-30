@@ -13,6 +13,8 @@ test.describe('licence acknowledgement', () => {
     await expect(v.getByRole('heading', { name: 'Attributions' })).toBeVisible();
     await expect(v.getByText('HealthMap').first()).toBeVisible();
     await expect(v.getByText(/OSINT/i)).toHaveCount(0);
+    await expect(v.locator('body')).not.toContainText('&#039;');
+    await expect(v.locator('body')).not.toContainText('&amp;');
     await noHorizontalOverflow(v);
     expect(await axe(v)).toEqual([]);
     await v.screenshot({ path: `${SHOTS}/licence-${info.project.name}-attributions.png`, fullPage: true });
@@ -23,6 +25,8 @@ test.describe('licence acknowledgement', () => {
     await expect(v.getByRole('heading', { name: 'Third-party licences' })).toBeVisible();
     await expect(v.getByText('HealthMap').first()).toBeVisible();
     await expect(v.getByText(/OSINT/i)).toHaveCount(0);
+    await expect(v.locator('body')).not.toContainText('&#039;');
+    await expect(v.locator('body')).not.toContainText('&amp;');
     await noHorizontalOverflow(v);
     expect(await axe(v)).toEqual([]);
     await v.getByLabel(/I have read and acknowledge/).check();

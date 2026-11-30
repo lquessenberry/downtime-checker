@@ -31,11 +31,13 @@ final class AttributionsController extends ControllerBase {
       if ($link) {
         $lic = '<a href="' . Html::escape($link) . '" rel="noreferrer" target="_blank">' . $lic . '</a>';
       }
+      // Plain cells are escaped by the table theme; pre-escaping them
+      // double-encodes apostrophes and ampersands in the page.
       $rows[] = [
-        Html::escape($item['source']),
+        $item['source'],
         ['data' => ['#markup' => $lic]],
         $item['commercial_use'] ? $this->t('Yes') : $this->t('No / unconfirmed'),
-        Html::escape($item['attribution']),
+        $item['attribution'],
       ];
     }
     return [

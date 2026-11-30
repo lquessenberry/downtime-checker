@@ -7,4 +7,9 @@ dependencies:
   - drupal:inline_form_errors
   - drupal:media_library
   - drupal:views
+  - drupal:field_ui
+  - drupal:views_ui
+  - drupal:menu_ui
+  - drupal:help
+  - drupal:config
   - gs_core:gs_core

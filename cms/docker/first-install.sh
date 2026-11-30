@@ -10,7 +10,8 @@ fi
 drush site:install minimal --site-name="Global Status CMS" \
   --account-pass="$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')" -y 2>&1 | grep -vi password
 drush en gs_core -y
-drush en gs_admin_ux -y   # gs_admin admin theme + gestures + media library widgets
+drush en gs_admin_ux -y   # gs_admin admin theme + gestures + media library widgets + field/views/menu/help/config UIs
+drush en search_api search_api_db -y   # Search and metadata admin (core search stays off)
 drush migrate:import --group=gs_seed --execute-dependencies
 drush en gs_wiring -y
 drush migrate:import --group=gs_wiring --execute-dependencies

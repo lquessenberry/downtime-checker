@@ -39,6 +39,30 @@ test.describe('shell', () => {
     });
   }
 
+  // These used to 500 (sortable Link headers in gs_admin) or 403 (empty Search
+  // menu block). field_ui / views_ui / menu_ui / help / config / search_api
+  // are enabled with gs_admin_ux so a redeploy keeps the UIs.
+  const ADMIN_UIS = [
+    '/admin/reports/page-not-found',
+    '/admin/reports/access-denied',
+    '/admin/config/search',
+    '/admin/structure/views',
+    '/admin/structure/types',
+    '/admin/structure/menu',
+    '/admin/help',
+    '/admin/config/development/configuration',
+  ];
+  for (const url of ADMIN_UIS) {
+    test(`admin UI ${url} returns 200`, async ({ page }) => {
+      const errors = trackErrors(page);
+      const res = await page.goto(url);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator('h1.gs-title')).toBeVisible();
+      await noHorizontalOverflow(page);
+      expect(errors).toEqual([]);
+    });
+  }
+
   test('skip link moves focus to main content', async ({ page, isMobile }) => {
     test.skip(isMobile, 'keyboard-only check runs on desktop');
     await page.goto('/admin/content');

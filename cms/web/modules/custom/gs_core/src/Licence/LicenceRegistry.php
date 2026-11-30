@@ -216,15 +216,16 @@ final class LicenceRegistry {
    * @return array{id: string, source: string, licence: string, licence_label: string, url: ?string, terms_url: ?string, commercial_use: bool, attribution: string, kind: string}
    */
   private function row(string $id, string $source, string $licence, string $licence_label, ?string $url, ?string $terms_url, bool $commercial, string $attribution, string $kind): array {
+    $plain = static fn (string $s): string => html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     return [
       'id' => $id,
-      'source' => $source,
+      'source' => $plain($source),
       'licence' => $licence,
-      'licence_label' => $licence_label,
+      'licence_label' => $plain($licence_label),
       'url' => $url ?: NULL,
       'terms_url' => $terms_url ?: NULL,
       'commercial_use' => $commercial,
-      'attribution' => $attribution,
+      'attribution' => $plain($attribution),
       'kind' => $kind,
     ];
   }
