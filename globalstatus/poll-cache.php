@@ -141,10 +141,99 @@ function gsa_source_base_ttl($name)
         'space-coastal' => 900,
         'grid' => 600,
     );
-    if ($name === 'mil') {
-        return $ttls['mil'];
+    $base = $ttls[$name] ?? 300;
+    // Editors set cadences in the CMS (gs_wiring job "poll-<name>"). Slower is
+    // always allowed; never faster than 300 s, or 900 s for mil and jamming.
+    $cms = gsa_cms_job_cadences();
+    if (isset($cms['poll-' . $name])) {
+        $floor = ($name === 'mil' || $name === 'jamming') ? 900 : 300;
+        return min(86400, max($floor, (int) $cms['poll-' . $name]));
     }
-    return $ttls[$name] ?? 300;
+    return $base;
+}
+
+// Job cadences from the CMS static export (runtime.json), stage only: set
+// GS_CMS_RUNTIME to the export base (for example
+// https://globalstatus-cms-stage.fly.dev/api/v1/). Only the poller (CLI)
+// fetches, every GS_CMS_RUNTIME_TTL seconds (default 6 h, so the CMS can stay
+// asleep); web requests only read the poller's cache file in the temp dir
+// (never the public data dir). Unset, unreachable or invalid means the
+// built-in table above; a failed fetch keeps the last good copy and retries
+// after 30 minutes.
+function gsa_cms_job_cadences()
+{
+    static $mem = null;
+    static $memAt = 0;
+    $now = time();
+    if ($mem !== null && $now - $memAt < 300) {
+        return $mem;
+    }
+    $ttl = max(600, (int) (getenv('GS_CMS_RUNTIME_TTL') ?: 21600));
+    $cache = rtrim(sys_get_temp_dir(), '/') . '/gs-cms-cadences.json';
+    $cached = is_file($cache) ? json_decode((string) @file_get_contents($cache), true) : null;
+    $have = is_array($cached) && isset($cached['at'], $cached['jobs']) && is_array($cached['jobs']);
+    $base = trim((string) getenv('GS_CMS_RUNTIME'));
+    $mem = array();
+    $memAt = $now;
+    if (PHP_SAPI !== 'cli') {
+        if ($have && $now - (int) $cached['at'] < 2 * $ttl) {
+            $mem = $cached['jobs'];
+        }
+        return $mem;
+    }
+    if ($base === '' || !preg_match('#^(https://|http://127\.0\.0\.1[:/])#', $base)) {
+        return $mem;
+    }
+    $retryAt = $have ? (int) ($cached['retry'] ?? 0) : 0;
+    if ($have && $now - (int) $cached['at'] < $ttl) {
+        $mem = $cached['jobs'];
+        return $mem;
+    }
+    $fresh = $have && $now - (int) $cached['at'] < 2 * $ttl;
+    if ($retryAt > $now) {
+        $mem = $fresh ? $cached['jobs'] : array();
+        return $mem;
+    }
+    $jobs = gsa_cms_fetch_cadences(rtrim($base, '/') . '/');
+    if ($jobs === null) {
+        $keep = $have ? $cached : array('at' => 0, 'jobs' => array());
+        $keep['retry'] = $now + 1800;
+        @file_put_contents($cache . '.tmp', json_encode($keep));
+        @rename($cache . '.tmp', $cache);
+        $mem = $fresh ? $keep['jobs'] : array();
+        return $mem;
+    }
+    @file_put_contents($cache . '.tmp', json_encode(array('at' => $now, 'jobs' => $jobs)));
+    @rename($cache . '.tmp', $cache);
+    $mem = $jobs;
+    return $mem;
+}
+
+function gsa_cms_fetch_cadences($base)
+{
+    $get = function ($url) {
+        $ctx = stream_context_create(array('http' => array('timeout' => 25, 'ignore_errors' => false, 'header' => "Accept: application/json\r\n")));
+        $raw = @file_get_contents($url, false, $ctx);
+        return $raw === false ? null : json_decode($raw, true);
+    };
+    $cfg = $get($base . 'app-config.json');
+    $path = is_array($cfg) ? (string) ($cfg['files']['runtime']['path'] ?? '') : '';
+    if ($path === '' || !preg_match('#^runtime\.[0-9a-f]+\.json$#', $path)) {
+        return null;
+    }
+    $rt = $get($base . $path);
+    if (!is_array($rt) || !isset($rt['jobs']) || !is_array($rt['jobs'])) {
+        return null;
+    }
+    $out = array();
+    foreach ($rt['jobs'] as $job) {
+        $key = (string) ($job['key'] ?? '');
+        $sec = $job['cadence_seconds'] ?? null;
+        if (strpos($key, 'poll-') === 0 && is_int($sec) && $sec > 0 && ($job['enabled'] ?? true) !== false) {
+            $out[$key] = $sec;
+        }
+    }
+    return $out;
 }
 
 // Visitors should not sit on data more than about 10 minutes for 5-minute
