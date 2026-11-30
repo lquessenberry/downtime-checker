@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/acknowledgement.schema.json",
+  "title": "Third-party licence acknowledgement set",
+  "description": "The versioned list of third-party sources and licences the user acknowledges in one form. When set_version changes, the app re-prompts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "set_version", "updated", "title", "intro", "items"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "set_version": { "type": "string", "minLength": 8, "maxLength": 64 },
+    "updated": { "type": "string" },
+    "title": { "type": "string" },
+    "intro": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source", "licence", "licence_label", "url", "terms_url", "commercial_use", "attribution", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" },
+          "licence": { "type": "string" },
+          "licence_label": { "type": "string" },
+          "url": { "type": ["string", "null"] },
+          "terms_url": { "type": ["string", "null"] },
+          "commercial_use": { "type": "boolean" },
+          "attribution": { "type": "string" },
+          "kind": { "type": "string", "enum": ["source", "basemap", "licence", "library"] }
+        }
+      }
+    }
+  }
+}

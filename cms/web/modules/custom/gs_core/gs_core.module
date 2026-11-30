@@ -120,3 +120,11 @@ function gs_core_entity_update(\Drupal\Core\Entity\EntityInterface $entity): voi
 function gs_core_entity_delete(\Drupal\Core\Entity\EntityInterface $entity): void {
   gs_core_export_touch($entity);
 }
+
+
+/**
+ * Implements hook_gs_export_files_alter().
+ */
+function gs_core_gs_export_files_alter(array &$files, $read = NULL): void {
+  $files['acknowledgement'] = \Drupal::service('gs_core.licence_registry')->build();
+}

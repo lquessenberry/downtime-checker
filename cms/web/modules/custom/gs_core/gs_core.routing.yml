@@ -41,3 +41,19 @@ gs_core.mail_settings:
     _title: 'Mail (Resend)'
   requirements:
     _permission: 'administer site configuration'
+
+gs_core.licence_acknowledge:
+  path: /legal/licences
+  defaults:
+    _form: '\Drupal\gs_core\Form\LicenceAcknowledgeForm'
+    _title: 'Third-party licences'
+  requirements:
+    _access: 'TRUE'
+
+gs_core.attributions:
+  path: /attributions
+  defaults:
+    _controller: '\Drupal\gs_core\Controller\AttributionsController::page'
+    _title: 'Attributions'
+  requirements:
+    _access: 'TRUE'

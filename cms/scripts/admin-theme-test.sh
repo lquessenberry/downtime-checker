@@ -24,6 +24,7 @@ vendor/bin/drush php:script tests/billing/billing-test.php | tail -2
 vendor/bin/drush php:script tests/marketing/marketing-test.php | tail -2
 # Resend mail transport (disabled without a key; stubbed sends).
 vendor/bin/drush php:script tests/mail/mail-test.php | tail -2
+vendor/bin/drush php:script tests/licence/licence-test.php | tail -2
 vendor/bin/drush cr >/dev/null 2>&1
 
 ( cd web && PHP_CLI_SERVER_WORKERS=4 exec php -d memory_limit=512M -S "127.0.0.1:${PORT}" .ht.router.php ) >/tmp/gs-admin-theme-server.log 2>&1 &

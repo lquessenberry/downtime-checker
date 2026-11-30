@@ -358,3 +358,61 @@ function gs_core_update_11009(): string {
   \Drupal::configFactory()->getEditable('gs_core.mail')->setData($data)->save();
   return (string) t('Resend mail settings installed (no API key stored).');
 }
+
+/**
+ * Implements hook_schema().
+ */
+function gs_core_schema(): array {
+  return [
+    'gs_licence_acceptance' => [
+      'description' => 'Records that a visitor or account acknowledged a version of the third-party licence set. No raw IP is stored.',
+      'fields' => [
+        'id' => [
+          'type' => 'serial',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+        ],
+        'uid' => [
+          'type' => 'int',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+          'default' => 0,
+          'description' => 'Account id, or 0 for anonymous.',
+        ],
+        'session_hash' => [
+          'type' => 'varchar',
+          'length' => 64,
+          'not null' => TRUE,
+          'default' => '',
+          'description' => 'SHA-256 of session id plus the site hash salt. Not reversible to the session.',
+        ],
+        'set_version' => [
+          'type' => 'varchar',
+          'length' => 64,
+          'not null' => TRUE,
+        ],
+        'accepted_at' => [
+          'type' => 'int',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+        ],
+      ],
+      'primary key' => ['id'],
+      'indexes' => [
+        'uid' => ['uid'],
+        'set_version' => ['set_version'],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Create the licence acknowledgement table.
+ */
+function gs_core_update_11010(): void {
+  $schema = \Drupal::database()->schema();
+  $spec = gs_core_schema()['gs_licence_acceptance'];
+  if (!$schema->tableExists('gs_licence_acceptance')) {
+    $schema->createTable('gs_licence_acceptance', $spec);
+  }
+}
