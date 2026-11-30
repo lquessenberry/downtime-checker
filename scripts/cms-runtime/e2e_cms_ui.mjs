@@ -23,9 +23,15 @@ rt.labels = { streams: renamed ? { [renamed]: "Renamed <b>by CMS</b>" } : {}, gr
 const layersX = await real(cfg.files.layers.path);
 const airRow = layersX.items.find((l) => l.group === "transportation" && l.legacy_key === "aircraft");
 airRow.name = "AIR <b>(CMS)</b>";
+// Order from Drupal: aircraft after airports (note stays with airports), transportation group last.
+const LOCAL = !process.env.APP;
+if (LOCAL) airRow.weight = 2.5;
+const delaysRow = layersX.items.find((l) => l.group === "transportation" && l.legacy_key === "delays");
+if (LOCAL && delaysRow) delaysRow.weight = -1; // last toggle moves first; the sub-panels after it stay at the end
 const groupsX = cfg.files.groups ? await real(cfg.files.groups.path) : { items: [] };
 const trRow = groupsX.items.find((g) => g.key === "transportation");
 if (trRow) trRow.label = "TRANSPORT (CMS)";
+if (trRow && LOCAL) trRow.weight = 1000;
 const browser = await chromium.launch({ executablePath: process.env.GS_CHROME || "/usr/bin/google-chrome" });
 const ctx = await browser.newContext();
 const errors = [];
@@ -78,6 +84,12 @@ out.offLayer = await page.evaluate(() => {
   return { buttons: before, hiddenCount: window.GsCms.layersHidden, on: Boolean(state.layers.conflicts),
     group: Boolean(document.querySelector("#group-conflict-military")), otherOn: (window.GsaMap.setLayer("hospitals", true), Boolean(state.layers.hospitals)) };
 });
+out.order = await page.evaluate(() => {
+  const g = document.querySelector("#group-transportation");
+  const kids = Array.from(g.children).map((c) => c.getAttribute("data-layer-toggle") || (c.matches("[data-infra-note]") ? "note:" + c.getAttribute("data-infra-note") : c.tagName));
+  const groups = Array.from(document.querySelectorAll("details[data-layer-group]")).map((d) => d.getAttribute("data-layer-group"));
+  return { applied: window.GsCms.orderApplied, kids: kids.join(","), lastGroup: groups[groups.length - 1], groups: groups.length };
+});
 out.sameOrigin = seen.length > 0 && seen.every((u) => u.startsWith(APP + "cms/v1/"));
 console.log(JSON.stringify(out, null, 1));
 // ?cms=0: bundled
@@ -89,6 +101,8 @@ const ok = t1 === "Global Status App" && t2 === "Global Status (CMS title)" && o
   && out.streams.shown === out.streams.all - 1 && !out.streams.tippco
   && Boolean(renamed) && out.renamed.name === "Renamed <b>by CMS</b>" && out.renamed.html.includes("&lt;b&gt;")
   && out.sidebar.air === "AIR <b>(CMS)</b>" && out.sidebar.swatch && !out.sidebar.bold
+  && (LOCAL ? out.order.applied === 2 && out.order.kids === "SUMMARY,delays,P,ships,airports,note:airports,aircraft,tfr,P,DETAILS,DETAILS,DETAILS" && out.order.lastGroup === "transportation"
+    : out.order.applied === 0)
   && out.offLayer.buttons === 0 && out.offLayer.hiddenCount === 1 && !out.offLayer.on && out.offLayer.otherOn
   && out.sidebar.head === (trRow ? "TRANSPORT (CMS)" : "TRANSPORTATION") && out.sidebar.hosp === "USA HOSPITALS & TRAUMA CENTERS";
 console.log(ok ? "E2E PASS" : "E2E FAIL");
