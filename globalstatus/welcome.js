@@ -278,6 +278,14 @@
     box = document.getElementById("welcome");
     if (!box) return null;
     var list = box.querySelector("[data-welcome-list]");
+    // Editable text from Drupal (gs_ui_string via gs-cms-loader.js), escaped;
+    // the bundled text (already HTML-safe) stays when the CMS has none.
+    var cmsText = function (key, bundledHtml) {
+      var v = root.GsCms && root.GsCms.str ? root.GsCms.str(key, null) : null;
+      return v ? escText(v) : bundledHtml;
+    };
+    var tTitle = function (p) { return cmsText("welcome.tile." + p.id + ".title", p.title.replace(/&/g, "&amp;")); };
+    var tSub = function (p) { return cmsText("welcome.tile." + p.id + ".sub", p.sub); };
     var row = function (p, i) {
       var switched = p.layers && p.layers.length;
       var tail = switched
@@ -286,7 +294,7 @@
       return '<button type="button" class="welcome-row' + (i === 0 ? " is-primary" : "") + '" data-welcome-preset="' + p.id + '"' +
         (switched ? ' aria-pressed="false"' : '') + '>' +
         '<span class="welcome-icon">' + svg(p.icon) + "</span>" +
-        '<span class="welcome-text"><strong>' + p.title.replace(/&/g, "&amp;") + "</strong><em>" + p.sub + "</em></span>" +
+        '<span class="welcome-text"><strong>' + tTitle(p) + "</strong><em>" + tSub(p) + "</em></span>" +
         tail + "</button>";
     };
     var simLayerButton = function (item) {
@@ -298,9 +306,9 @@
           : 'data-welcome-layer="' + escText(item.key) + '" aria-pressed="false"';
       return '<button type="button" class="welcome-row welcome-sim-layer" data-welcome-preset="simulators" ' + attr + ">" +
         '<span class="welcome-icon">' + svg(item.icon) + "</span>" +
-        '<span class="welcome-text"><strong>' + escText(item.name) +
+        '<span class="welcome-text"><strong>' + cmsText("welcome.sim." + item.key + ".title", escText(item.name)) +
         (soon ? ' <span class="coming-soon-tag">COMING SOON</span>' : "") +
-        "</strong><em>" + escText(item.sub) + "</em></span>" +
+        "</strong><em>" + cmsText("welcome.sim." + item.key + ".sub", escText(item.sub)) + "</em></span>" +
         '<span class="switch' + (soon ? " is-disabled" : "") + '" aria-hidden="true"></span></button>';
     };
     var cat = function (p) {
@@ -326,7 +334,7 @@
       return '<div class="welcome-cat' + (p.sdr ? " welcome-sdr-cat" : "") + (p.community ? " welcome-community-cat" : "") + (p.livecams ? " welcome-livecams-cat" : "") + '">' +
         '<button type="button" class="welcome-row is-category" data-welcome-toggle="' + p.id + '" aria-expanded="false">' +
         '<span class="welcome-icon">' + svg(p.icon) + "</span>" +
-        '<span class="welcome-text"><strong>' + p.title.replace(/&/g, "&amp;") + "</strong><em>" + p.sub + "</em></span>" +
+        '<span class="welcome-text"><strong>' + tTitle(p) + "</strong><em>" + tSub(p) + "</em></span>" +
         '<span class="welcome-arrow" aria-hidden="true">▾</span></button>' +
         '<div class="welcome-drop" hidden>' + items + "</div></div>";
     };
@@ -339,7 +347,8 @@
     var communityRow = communityPreset ? '<div class="welcome-cats welcome-sdr welcome-community">' + cat(communityPreset) + "</div>" : "";
     var gridRow = '<button type="button" class="welcome-row" data-welcome-grid="1">' +
       '<span class="welcome-icon">' + svg(I.web) + "</span>" +
-      '<span class="welcome-text"><strong>GRID TESTER</strong><em>Scan banks, government, military &amp; infrastructure to see which networks are down</em></span>' +
+      '<span class="welcome-text"><strong>' + cmsText("welcome.grid.title", "GRID TESTER") + "</strong><em>" +
+        cmsText("welcome.grid.sub", "Scan banks, government, military &amp; infrastructure to see which networks are down") + "</em></span>" +
       '<span class="welcome-arrow" aria-hidden="true">→</span></button>';
     var filter = '<div class="welcome-filter"><input type="search" data-welcome-filter placeholder="Search all layers" aria-label="Search all layers" autocomplete="off" spellcheck="false">' +
       '<span data-welcome-filter-n aria-live="polite"></span></div>';

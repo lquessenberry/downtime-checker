@@ -262,6 +262,19 @@ const BASEMAPS = {
     maximumLevel: 8,
   },
 };
+// Basemap credits, tile URLs and zoom caps edited in Drupal (gs_basemap, through
+// gs-cms-loader.js) win over the bundled ones from the next visit. Bundled stays
+// when the CMS has no row; the loader only passes https tile templates.
+(function applyCmsBasemaps() {
+  if (!window.GsCms || typeof window.GsCms.basemap !== "function") return;
+  for (const [id, spec] of Object.entries(BASEMAPS)) {
+    const row = window.GsCms.basemap(id);
+    if (!row) continue;
+    if (row.credit) spec.credit = row.credit;
+    if (spec.kind === "xyz" && row.kind === "xyz" && row.url) spec.url = row.url;
+    if (spec.kind === "xyz" && row.max_level > 0 && row.max_level <= 22) spec.maximumLevel = row.max_level;
+  }
+})();
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({

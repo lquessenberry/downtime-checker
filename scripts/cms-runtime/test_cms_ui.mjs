@@ -1,0 +1,101 @@
+// Node test for gs-cms-loader.js UI text, flags and basemaps (no network):
+// runs the loader in a fake window against an in-memory CMS export.
+// Usage: node scripts/cms-runtime/test_cms_ui.mjs
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const src = readFileSync(path.join(here, "../../globalstatus/gs-cms-loader.js"), "utf8");
+const BASE = "https://cms.test/api/v1/";
+let pass = 0;
+const t = async (name, fn) => { await fn(); pass++; console.log("ok   " + name); };
+
+const registry = { layers: [{ key: "quakes", group: "g", kind: "geojson" }], newGroups: [] };
+const files = (extra = {}) => ({
+  "app-config.json": { api: "v1", revision: extra.rev || "r1", files: {
+    registry: { path: "registry.a.json" }, layers: { path: "layers.a.json" },
+    runtime: { path: "runtime.a.json" }, "i18n.en": { path: "i18n.en.a.json" } } },
+  "registry.a.json": registry,
+  "layers.a.json": { items: [{ key: "quakes", group: "g", refresh: 60 }] },
+  "runtime.a.json": extra.runtime || {
+    flags: { ads: { enabled: false, scope: "app" }, "probe-mode": { enabled: true, scope: "poller" },
+      "live-world-news": { enabled: true, scope: "stage_only" }, bad: { enabled: "yes", scope: "app" } },
+    basemaps: [
+      { key: "streets", kind: "xyz", url: "https://tiles.example/{z}/{y}/{x}", credit: "Esri (CMS)", max_level: 18 },
+      { key: "osm", kind: "xyz", url: "javascript:alert(1)", credit: "OSM (CMS)", max_level: 19 },
+    ] },
+  "i18n.en.a.json": extra.i18n || { strings: { ui: { "site.title": "Global Status (CMS)",
+    "welcome.tile.space.title": "SPACE <b>NOW</b>", "x.long": "y".repeat(401), "x.num": 5 } } },
+});
+
+function makeWindow({ store = new Map(), data = files(), drop = [] } = {}) {
+  const calls = [];
+  const doc = { title: "Global Status App", readyState: "loading", querySelector: () => ({ getAttribute: () => BASE }) };
+  const win = {
+    console: { debug() {} }, location: { search: "" },
+    localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+    document: doc, addEventListener() {}, setTimeout, clearTimeout, AbortController,
+    fetch: async (url) => {
+      calls.push(url);
+      const rel = url.slice(BASE.length);
+      if (drop.includes(rel) || !(rel in data)) return { ok: false, status: 404, json: async () => ({}) };
+      return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(data[rel])) };
+    },
+  };
+  win.window = win;
+  vm.runInNewContext(src, win);
+  return { win, store, calls, doc };
+}
+
+const store = new Map();
+await t("first visit: bundled text, flags and basemaps; export cached", async () => {
+  const { win, doc } = makeWindow({ store });
+  assert.equal(win.GsCms.str("site.title", "B"), "B");
+  assert.equal(win.GsCms.flag("ads", true), true);
+  assert.equal(win.GsCms.basemap("streets"), null);
+  assert.equal(doc.title, "Global Status App");
+  await win.GsCms.refresh();
+  assert.ok(store.get("gs-cms-v1"));
+});
+
+await t("next visit: CMS text, app flags and https basemaps adopted; title set", async () => {
+  const { win, doc } = makeWindow({ store });
+  assert.equal(doc.title, "Global Status (CMS)");
+  assert.equal(win.GsCms.str("welcome.tile.space.title", "SPACE"), "SPACE <b>NOW</b>", "raw text; welcome.js escapes it");
+  assert.equal(win.GsCms.str("missing", "fb"), "fb");
+  assert.equal(win.GsCms.str("x.long", "fb"), "fb", "over-long strings dropped");
+  assert.equal(win.GsCms.str("x.num", "fb"), "fb", "non-strings dropped");
+  assert.equal(win.GsCms.flag("ads", true), false);
+  assert.equal(win.GsCms.flag("live-world-news", false), true);
+  assert.equal(win.GsCms.flag("probe-mode", false), false, "poller-scope flags are not app flags");
+  assert.equal(win.GsCms.flag("bad", false), false, "non-boolean flag ignored");
+  assert.equal(win.GsCms.basemap("streets").url, "https://tiles.example/{z}/{y}/{x}");
+  assert.equal(win.GsCms.basemap("streets").max_level, 18);
+  assert.equal(win.GsCms.basemap("osm").url, "", "non-https tile template rejected");
+  assert.equal(win.GsCms.basemap("osm").credit, "OSM (CMS)");
+});
+
+await t("runtime/i18n missing: catalogs still cached, text and flags stay bundled", async () => {
+  const s2 = new Map();
+  const { win } = makeWindow({ store: s2, drop: ["runtime.a.json", "i18n.en.a.json"] });
+  const s = await win.GsCms.refresh();
+  assert.ok(s && s.registry);
+  const next = makeWindow({ store: s2 }).win;
+  assert.equal(next.GsCms.source, "cms-cache");
+  assert.equal(next.GsCms.str("site.title", "B"), "B");
+  assert.equal(next.GsCms.flag("ads", true), true);
+});
+
+await t("malformed runtime/i18n shapes never throw", async () => {
+  const s3 = new Map();
+  const { win } = makeWindow({ store: s3, data: files({ runtime: { flags: null, basemaps: "x" }, i18n: { strings: { ui: [1, 2] } } }) });
+  assert.ok(await win.GsCms.refresh());
+  const next = makeWindow({ store: s3 }).win;
+  assert.equal(next.GsCms.basemap("streets"), null);
+  assert.equal(next.GsCms.str("0", "fb"), "fb");
+});
+
+console.log(`\n${pass} passed, 0 failed`);
