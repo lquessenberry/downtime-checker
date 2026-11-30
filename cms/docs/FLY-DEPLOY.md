@@ -30,7 +30,7 @@ staging runs one `shared-cpu-1x` machine in **dfw** (Dallas) under the `personal
 | Web server | `cms/docker/Caddyfile` | FrankenPHP `php_server`, zstd/br/gzip, blocks dotfiles, YAML, Twig, vendor, `install.php`, `update.php`, PHP in files |
 | Settings | `cms/docker/settings.php` → `web/sites/default/settings.php` (read-only in the image) | All values come from env/secrets. JSON:API is forced read-only in code |
 | Health | `/healthz` (Caddy, no PHP) and `/healthz.php` (PHP + DB `SELECT 1`) | Fly checks `/healthz.php`. It returns 200 before the first install and 503 only if a configured DB can't be reached |
-| Boot | `cms/docker/start.sh` | Creates `/data/*` on a fresh volume. If the site is installed: backup, `drush updatedb`, `drush cr`. Then drops to user `app` |
+| Boot | `cms/docker/start.sh` | Creates `/data/*` on a fresh volume. If the site is installed **and the image changed since the last boot** (`FLY_IMAGE_REF` vs `/data/.gs-booted-image`): backup, `drush updatedb`, `drush cr`. A plain wake from auto-stop skips them (about 1 s instead of ~18 s); set `DRUPAL_FORCE_UPDATES=1` to force. Then drops to user `app` |
 | First install | `gs-cms-first-install` (`cms/docker/first-install.sh`) | site:install, enable gs_core, seed migrations, anonymous read access, backup, one-time login link. It won't run twice |
 | Backups | `gs-backup` (`cms/docker/backup.sh`) | `sqlite3 .backup` (safe while running) → `/data/backups/*.sqlite.gz`, keeps 7 |
 | Fly config | `cms/fly.toml` | app `globalstatus-cms-stage`, `dfw`, auto stop/start, `min_machines_running = 0`, `shared-cpu-1x` 512 MB, volume `gs_cms_data` at `/data` (1 GB, 14-day snapshots) |
@@ -135,7 +135,7 @@ curl -fsS https://globalstatus-cms-stage.fly.dev/healthz.php
 curl -fsS -o /dev/null -w '%{http_code}\n' 'https://globalstatus-cms-stage.fly.dev/jsonapi/layer?page[limit]=1'
 ```
 
-Later deploys: `flyctl deploy -c fly.toml --ha=false` (add `--local-only` if the remote builder times out). Boot runs a backup, then `updatedb` and `cr`.
+Later deploys: `flyctl deploy -c fly.toml --ha=false` (add `--local-only` if the remote builder times out). The first boot of a new image runs a backup, then `updatedb` and `cr`; later wakes skip them. Seed changes: `drush migrate:import --group=gs_seed` (never `--update`, it overwrites edits), then `drush php:script scripts/drush/backfill-empty.php`, then `drush gs:export`.
 
 ### Rollback
 
