@@ -247,4 +247,6 @@ $user->delete();
 $mgr->delete();
 $crmOnly->delete();
 echo "$count tests, $fails failed\n";
-exit($fails ? 1 : 0);
+if ($fails) {
+  throw new \RuntimeException("$fails billing test(s) failed");
+}
