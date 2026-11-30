@@ -31,9 +31,10 @@ $DRUSH migrate:import --group=gs_support 2>&1 | grep -E "Processed" | sed "s/.*P
 $DRUSH en gs_crm -y >/dev/null 2>&1
 $DRUSH php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }' >/dev/null 2>&1
 echo "gs_crm enabled"
-# Billing: plans, subscriptions, invoices (test/manual payment methods only, no seed).
+# Billing: test/manual/Stripe (test-mode) payment methods; seed test pricing plans (no --update).
 $DRUSH en gs_billing -y >/dev/null 2>&1
 $DRUSH php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }' >/dev/null 2>&1
+$DRUSH migrate:import --group=gs_billing --execute-dependencies 2>&1 | grep -E "Processed" | sed "s/.*Processed/Processed/" || true
 echo "gs_billing enabled"
 # Marketing: landing pages, content calendar, sitemap, funnel dashboard (no seed).
 $DRUSH en gs_marketing -y >/dev/null 2>&1

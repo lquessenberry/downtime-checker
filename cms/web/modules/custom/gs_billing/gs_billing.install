@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Config\FileStorage;
+
 /**
  * Add Stripe (test/sandbox) as a payment method on subscriptions and payments.
  */
@@ -22,4 +24,22 @@ function gs_billing_update_11001(): string {
   $values['stripe'] = 'Stripe (test/sandbox)';
   $storage->setSetting('allowed_values', $values)->save();
   return (string) t('Stripe (test/sandbox) added as a payment method.');
+}
+
+/**
+ * Install the test pricing-plan migration (does not import rows).
+ */
+function gs_billing_update_11002(): string {
+  $path = dirname(__FILE__) . '/config/install';
+  $storage = new FileStorage($path);
+  $added = [];
+  foreach (['migrate_plus.migration_group.gs_billing', 'migrate_plus.migration.gs_billing_plans'] as $name) {
+    $data = $storage->read($name);
+    if (!$data) {
+      continue;
+    }
+    \Drupal::configFactory()->getEditable($name)->setData($data)->save();
+    $added[] = $name;
+  }
+  return (string) t('Added @list. Import with: drush migrate:import --group=gs_billing (never --update).', ['@list' => implode(', ', $added) ?: 'nothing']);
 }

@@ -57,7 +57,10 @@ if (\Drupal::database()->schema()->tableExists('flood')) {
   \Drupal::database()->delete('flood')->condition('event', SubscribeForm::FLOOD)->execute();
 }
 
-$ok('no billing records are seeded', (int) $q('gs_subscription')->count()->execute() === 0 && (int) $q('gs_plan')->count()->execute() === 0);
+$ok('no subscriptions are seeded', (int) $q('gs_subscription')->count()->execute() === 0);
+$seedSlugs = ['free', 'supporter-monthly', 'supporter-yearly', 'pro-monthly', 'pro-yearly', 'org-monthly', 'org-yearly'];
+$seedIds = $q('gs_plan')->condition('field_machine_name', $seedSlugs, 'IN')->execute();
+$ok('test pricing plans are seeded (Free / Supporter / Pro / Org)', count($seedIds) === 7, (string) count($seedIds));
 $ok('default payment method is test', $config->get('gateway') === 'test');
 
 // Plans and a coupon.
@@ -66,7 +69,7 @@ $member = $mk(['type' => 'gs_plan', 'title' => 'Member', 'field_machine_name' =>
 $ok('plan machine names are lowercased', $member->get('field_machine_name')->value === 'member-monthly');
 $trialPlan = $mk(['type' => 'gs_plan', 'title' => 'Partner yearly', 'field_machine_name' => 'partner-yearly', 'field_price_cents' => 24000,
   'field_billing_interval' => 'year', 'field_trial_days' => 14, 'field_min_tier' => $tier('partner'), 'field_status' => 'active']);
-$freePlan = $mk(['type' => 'gs_plan', 'title' => 'Free', 'field_machine_name' => 'free', 'field_price_cents' => 0,
+$freePlan = $mk(['type' => 'gs_plan', 'title' => 'Free ad hoc', 'field_machine_name' => 'free-adhoc', 'field_price_cents' => 0,
   'field_billing_interval' => 'month', 'field_min_tier' => $tier('free'), 'field_status' => 'active']);
 $paused = $mk(['type' => 'gs_plan', 'title' => 'Old plan', 'field_machine_name' => 'old', 'field_price_cents' => 500,
   'field_billing_interval' => 'month', 'field_min_tier' => $tier('member'), 'field_status' => 'paused']);
@@ -83,6 +86,7 @@ $switcher->switchTo(new AnonymousUserSession());
 [$c, $html] = $get('/pricing');
 $ok('/pricing lists active plans only, in test mode', $c === 200 && str_contains($html, 'Member') && str_contains($html, 'Partner yearly') && !str_contains($html, 'Old plan') && str_contains($html, 'Test mode'), (string) $c);
 $ok('/pricing shows price and features', str_contains($html, '$9.00') && str_contains($html, 'Unlimited simulator runs') && str_contains($html, '14-day free trial'));
+$ok('/pricing lists seeded test tiers and marks them as test', str_contains($html, 'Free (test)') && str_contains($html, 'Supporter (test)') && str_contains($html, 'Pro (test)') && str_contains($html, 'Org (test)') && str_contains($html, '$7.00') && str_contains($html, '$60.00'));
 [$c] = $get('/subscribe/member-monthly');
 $ok('/subscribe form opens for an active plan', $c === 200, (string) $c);
 [$c] = $get('/subscribe/old');
@@ -359,10 +363,16 @@ $switcher->switchBack();
 
 $config->set('gateway', 'test')->save();
 
-// Clean up.
+// Clean up. Keep the seeded test pricing plans so /pricing stays populated.
 $all = [];
-foreach (['gs_payment', 'gs_invoice', 'gs_subscription', 'gs_coupon', 'gs_plan', 'gs_touchpoint', 'gs_contact', 'gs_organization'] as $b) {
+foreach (['gs_payment', 'gs_invoice', 'gs_subscription', 'gs_coupon', 'gs_touchpoint', 'gs_contact', 'gs_organization'] as $b) {
   $all = array_merge($all, array_values($q($b)->execute()));
+}
+$plan_ids = $q('gs_plan')->execute();
+foreach ($plan_ids as $pid) {
+  if (!in_array((string) $pid, array_map('strval', $seedIds), TRUE)) {
+    $all[] = $pid;
+  }
 }
 $nodes->delete($nodes->loadMultiple($all));
 $user->delete();

@@ -1,0 +1,95 @@
+{
+ "items": [
+  {
+   "id": "free",
+   "label": "Free (test)",
+   "price_cents": 0,
+   "interval": "month",
+   "trial_days": 0,
+   "min_tier": "free",
+   "weight": 0,
+   "status": "active",
+   "features": "Every layer visible\nFree layers can be turned on\nSimulator preview videos",
+   "body": "TEST DRAFT. Suggested free tier from the stack evaluation: see every layer; free layers can be turned on; simulators show a preview video. Prices and features may change. No payment is taken on this plan.",
+   "notes": "Test-mode seed (t130u). Suggested $0 free tier."
+  },
+  {
+   "id": "supporter-monthly",
+   "label": "Supporter (test) \u2014 monthly",
+   "price_cents": 700,
+   "interval": "month",
+   "trial_days": 14,
+   "min_tier": "member",
+   "weight": 10,
+   "status": "active",
+   "features": "All layers and simulators\nNo ads\nAlerts near you\n14-day free trial",
+   "body": "TEST DRAFT. Mid-range of the suggested Member price ($5\u20138/month). Sign-up runs in test mode; no live charges.",
+   "notes": "Test-mode seed (t130u). Suggested $5\u20138/month; seeded at $7/month."
+  },
+  {
+   "id": "supporter-yearly",
+   "label": "Supporter (test) \u2014 yearly",
+   "price_cents": 6000,
+   "interval": "year",
+   "trial_days": 14,
+   "min_tier": "member",
+   "weight": 11,
+   "status": "active",
+   "features": "All layers and simulators\nNo ads\nAlerts near you\n14-day free trial\nTwo months free versus monthly",
+   "body": "TEST DRAFT. Mid-range of the suggested Member yearly price ($48\u201372/year). Sign-up runs in test mode; no live charges.",
+   "notes": "Test-mode seed (t130u). Suggested $48\u201372/year; seeded at $60/year."
+  },
+  {
+   "id": "pro-monthly",
+   "label": "Pro (test) \u2014 monthly",
+   "price_cents": 1500,
+   "interval": "month",
+   "trial_days": 14,
+   "min_tier": "member",
+   "weight": 20,
+   "status": "active",
+   "features": "Everything in Supporter\nPriority support\n14-day free trial",
+   "body": "TEST DRAFT. A higher individual tier above Supporter for testing Checkout and the pricing page. Price is a draft only; sign-up runs in test mode.",
+   "notes": "Test-mode seed (t130u). Draft $15/month; not a final price."
+  },
+  {
+   "id": "pro-yearly",
+   "label": "Pro (test) \u2014 yearly",
+   "price_cents": 14400,
+   "interval": "year",
+   "trial_days": 14,
+   "min_tier": "member",
+   "weight": 21,
+   "status": "active",
+   "features": "Everything in Supporter\nPriority support\n14-day free trial\nTwo months free versus monthly",
+   "body": "TEST DRAFT. Yearly Pro draft ($144/year, two months free versus $15/month). Sign-up runs in test mode; no live charges.",
+   "notes": "Test-mode seed (t130u). Draft $144/year; not a final price."
+  },
+  {
+   "id": "org-monthly",
+   "label": "Org (test) \u2014 monthly",
+   "price_cents": 9900,
+   "interval": "month",
+   "trial_days": 0,
+   "min_tier": "partner",
+   "weight": 30,
+   "status": "active",
+   "features": "Everything in Pro\nAPI access to normalized feeds (future data-as-a-service)\nSales-led onboarding",
+   "body": "TEST DRAFT. Maps to the suggested Data partner tier (custom, sales-led). $99/month is a placeholder so Checkout and /pricing can be tested; real org pricing may be quoted.",
+   "notes": "Test-mode seed (t130u). Placeholder $99/month for the Org / Data partner tier."
+  },
+  {
+   "id": "org-yearly",
+   "label": "Org (test) \u2014 yearly",
+   "price_cents": 94800,
+   "interval": "year",
+   "trial_days": 0,
+   "min_tier": "partner",
+   "weight": 31,
+   "status": "active",
+   "features": "Everything in Pro\nAPI access to normalized feeds (future data-as-a-service)\nSales-led onboarding\nTwo months free versus monthly",
+   "body": "TEST DRAFT. Yearly placeholder for the Org / Data partner tier ($948/year). Sign-up runs in test mode; real org pricing may be quoted.",
+   "notes": "Test-mode seed (t130u). Placeholder $948/year for the Org / Data partner tier."
+  }
+ ]
+}
