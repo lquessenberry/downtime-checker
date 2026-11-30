@@ -16,6 +16,11 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
 
 This directory sits outside `globalstatus/**` on purpose, so merging it never triggers the GoDaddy FTP deploy.
 
+## Fly (proposed, not created)
+
+`Dockerfile`, `fly.toml` and `docs/FLY-DEPLOY.md` describe a `globalstatus-cms-stage` app (FrankenPHP,
+SQLite on a 1 GB volume, auto-stop). Nothing exists on Fly until Lee approves the commands in that doc.
+
 ## Quick start (DDEV)
 
 ```bash

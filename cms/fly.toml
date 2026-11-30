@@ -1,0 +1,55 @@
+# Global Status CMS (Drupal 11 on FrankenPHP), staging.
+# PROPOSED ONLY: the app, volume and secrets do not exist yet. Nothing here runs
+# until Lee approves the commands in docs/FLY-DEPLOY.md. Always pass -c cms/fly.toml.
+#   cd cms && flyctl deploy -c fly.toml --ha=false
+app = 'globalstatus-cms-stage'
+primary_region = 'dfw'   # same region as globalstatus-stage (checked with flyctl status)
+kill_signal = 'SIGTERM'
+kill_timeout = '20s'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  PORT = '8080'
+  DRUPAL_ENV = 'stage'
+  DB_DRIVER = 'sqlite'
+  DRUPAL_SQLITE_PATH = '/data/db/gs.sqlite'
+  DRUPAL_PRIVATE_PATH = '/data/private'
+  DRUPAL_TRUSTED_HOSTS = '^globalstatus-cms-stage\.fly\.dev$'
+  DRUPAL_RUN_UPDATES = '1'
+  # Secrets set with `flyctl secrets set` (names only): DRUPAL_HASH_SALT, and DATABASE_URL if DB_DRIVER=pgsql.
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Editors only: sleep when idle, wake on the next request (a few seconds cold start).
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+  [http_service.concurrency]
+    type = 'requests'
+    soft_limit = 25
+    hard_limit = 50
+
+  [[http_service.checks]]
+    grace_period = '30s'
+    interval = '30s'
+    timeout = '5s'
+    method = 'GET'
+    path = '/healthz.php'
+
+# One volume = one machine. SQLite and public/private files live here.
+# Daily Fly snapshots, kept 14 days (first 10 GB of snapshots are free).
+[mounts]
+  source = 'gs_cms_data'
+  destination = '/data'
+  initial_size = '1gb'
+  snapshot_retention = 14
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1

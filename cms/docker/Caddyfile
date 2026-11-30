@@ -1,0 +1,34 @@
+{
+	frankenphp
+	admin off
+	auto_https off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:{$PORT:8080} {
+	root * /app/web
+	encode zstd br gzip
+
+	# Liveness without PHP; /healthz.php checks the database too.
+	respond /healthz 200
+
+	# Never serve code, config, dotfiles, installer/update scripts, or PHP from files.
+	@forbidden {
+		path /.* /*/.* *.yml *.twig *.module *.install *.inc *.theme *.profile *.engine *.po *.sql *.sh *.lock /composer.json
+		path /vendor/* /core/*.txt /core/install.php /core/rebuild.php /update.php /autoload*.php
+	}
+	respond @forbidden 404
+	# sites/ only exposes public files (image styles fall through to Drupal).
+	@sites {
+		path /sites/*
+		not path /sites/default/files/*
+	}
+	respond @sites 404
+	respond /sites/default/files/*.php 404
+	header /sites/default/files/* Cache-Control "public, max-age=604800"
+	header /jsonapi/* Cache-Control "public, max-age=300, stale-while-revalidate=600"
+
+	php_server
+}

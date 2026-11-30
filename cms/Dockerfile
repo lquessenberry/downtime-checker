@@ -1,0 +1,55 @@
+# Global Status CMS: Drupal 11 on FrankenPHP (Caddy + PHP 8.4), same base as globalstatus-stage.
+# Build from cms/:   docker build -t globalstatus-cms .
+# Fly (only after Lee's yes):  flyctl deploy -c fly.toml   (see docs/FLY-DEPLOY.md)
+#
+# Persistent state lives on one volume at /data:
+#   /data/db/gs.sqlite   SQLite database (when DB_DRIVER=sqlite, the default)
+#   /data/files          public files   (web/sites/default/files symlinks here)
+#   /data/private        private files
+#   /data/backups        consistent SQLite copies (gs-backup), 7 kept
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+RUN apk add --no-cache su-exec git unzip sqlite \
+ && install-php-extensions gd intl opcache pdo_sqlite pdo_pgsql zip apcu \
+ && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+# Dependencies first so code edits don't bust the vendor layer.
+COPY composer.json composer.lock ./
+RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-progress \
+      --prefer-dist --optimize-autoloader --no-scripts \
+ && rm -rf /root/.composer/cache
+
+COPY . .
+RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-progress \
+      --prefer-dist --optimize-autoloader \
+ && rm -rf /root/.composer/cache web/sites/default/files web/sites/default/settings.php \
+ && mkdir -p web/sites/default config/sync \
+ && cp docker/settings.php web/sites/default/settings.php \
+ && cp docker/healthz.php web/healthz.php \
+ && ln -s /data/files web/sites/default/files \
+ && cp docker/php.ini "$PHP_INI_DIR/conf.d/zz-gs-cms.ini" \
+ && cp docker/Caddyfile /etc/frankenphp/Caddyfile \
+ && install -m 0755 docker/start.sh /usr/local/bin/gs-cms-start \
+ && install -m 0755 docker/backup.sh /usr/local/bin/gs-backup \
+ && install -m 0755 docker/first-install.sh /usr/local/bin/gs-cms-first-install \
+ && rm -rf .ddev private docker/*.example \
+ && adduser -D -H -u 10001 app \
+ && mkdir -p /data /config/caddy \
+ && chown -R app:app /data /config/caddy \
+ && chmod 0444 web/sites/default/settings.php
+
+ENV PORT=8080 \
+    XDG_DATA_HOME=/data/caddy-data \
+    XDG_CONFIG_HOME=/config \
+    PATH="/app/vendor/bin:${PATH}" \
+    DB_DRIVER=sqlite \
+    DRUPAL_SQLITE_PATH=/data/db/gs.sqlite \
+    DRUPAL_PRIVATE_PATH=/data/private \
+    DRUPAL_TRUSTED_HOSTS='^localhost$,^127\.0\.0\.1$'
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1:8080/healthz.php || exit 1
+# Starts as root only to create/chown /data on a fresh volume, then drops to user app.
+CMD ["gs-cms-start"]
