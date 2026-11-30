@@ -1,0 +1,55 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_people
+label: People and roles
+module: gs_tours
+routes:
+  - route_name: entity.user.collection
+  - route_name: entity.user_role.collection
+  - route_name: user.admin_permissions
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Accounts on this CMS
+    body: People lists every account that can sign in to this staging CMS. There is no public user directory. Grant access sparingly, and never reuse a production password here.
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: People, roles and permissions
+    body: These tabs open the account list, the roles list, and the permissions matrix. The staff roles are Support agent, CRM manager, Marketer and Billing manager -- each is limited to its own private content.
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  table:
+    id: table
+    plugin: text
+    label: The account list
+    body: Open an account to change its roles or to block it. You are usually signed in as user 1 on staging, who can do everything; day-to-day staff should use a role instead of a full administrator account.
+    weight: 3
+    position: top
+    selector: .gs-table-scroll, .gs-table
+  add:
+    id: add
+    plugin: text
+    label: Add a person
+    body: Create an account and assign one of the staff roles. People who only need to acknowledge licences or use the public site do not need an account here.
+    weight: 4
+    position: bottom
+    selector: .gs-actions
+  roles:
+    id: roles
+    plugin: text
+    label: Roles and permissions
+    body: Roles live at People, Roles; the matrix is at People, Permissions. Staff who can view the administration theme also get the Access tour permission, so they can run these guided tours. Change permissions carefully and prefer the existing staff roles over ad-hoc grants.
+    weight: 5
+    position: top
+    selector: .gs-content

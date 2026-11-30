@@ -21,6 +21,12 @@
     <div class="gs-topbar__crumbs">{{ page.breadcrumb }}</div>
     <div class="gs-topbar__tools">
       {{ page.header }}
+      {% if gs_tour %}
+        <button type="button" class="gs-icon-btn gs-tour-btn js-tour-start-toolbar" aria-haspopup="dialog" aria-disabled="{{ gs_tour.available ? 'false' : 'true' }}" title="{{ gs_tour.label }}">
+          <svg class="gs-i" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-help"/></svg>
+          <span class="visually-hidden">{{ gs_tour.label }}</span>
+        </button>
+      {% endif %}
       <button type="button" class="gs-icon-btn" data-gs-scheme-toggle aria-describedby="gs-scheme-state">
         <svg class="gs-i gs-i--auto" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-auto"/></svg>
         <svg class="gs-i gs-i--dark" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-moon"/></svg>

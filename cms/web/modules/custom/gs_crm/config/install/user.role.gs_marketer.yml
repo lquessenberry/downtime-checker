@@ -10,6 +10,7 @@ dependencies:
   - gs_privacy
   - node
   - system
+  - tour
 id: gs_marketer
 label: Marketer
 weight: 7
@@ -17,6 +18,7 @@ is_admin: false
 permissions:
 - access content overview
 - view the administration theme
+- access tour
 - view gs private marketing
 - edit gs private marketing
 - create gs_campaign content

@@ -1,0 +1,45 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_layers
+label: Layers and wiring
+module: gs_tours
+routes:
+  - route_name: view.gs_admin_layers.page_1
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Layers are what the globe draws
+    body: Each row is a layer the app can show on the globe -- quakes, weather, traffic, live cameras, and the rest. Edit a layer to change its source, group, status or display options. Retire a layer here rather than deleting it when you need to take it off the globe safely.
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: Related lists
+    body: 'Sources, Pins, Simulators and Wiring sit next to this list. Wiring is the plumbing underneath layers: endpoints, jobs, streams, basemaps, feature flags and UI labels.'
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  filters:
+    id: filters
+    plugin: text
+    label: Find a layer
+    body: Filter by title or published state when the list is long. Staging should list hundreds of layers once the wiring import has run.
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: Edit from the table
+    body: Open a layer to change how it is wired and how it appears. Machine names, API paths and licences have their own help text on the form. Saving updates the public export; you do not need to deploy the app for a layer copy or status change to flow through.
+    weight: 4
+    position: top
+    selector: .gs-table-scroll

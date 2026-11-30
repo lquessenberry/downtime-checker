@@ -12,6 +12,7 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
 - `web/modules/custom/gs_core/`: the model as installable config, the analytics entity and seed migrations.
 - `scripts/build_seed.py`: reads the app's existing catalogs (read-only) and writes `gs_core/seed/*.json`.
 - `scripts/build_config.py`, `scripts/build_migrations.py`: generate the gs_core YAML from one spec.
+- `docs/GUIDED-TOURS.md`: in-admin Tour walk-throughs (`gs_tours` + contrib `drupal/tour`); start from the top-bar help button or Alt+T.
 - `docs/EDITOR-GUIDE.md`: what every field on every edit screen means and how to fill it in. Generated with the
   field descriptions from `gs_core/help/editor-help.yml` by `scripts/build_help.py`.
 - `scripts/install-test.sh`: throwaway SQLite install, seed import and JSON:API smoke test.

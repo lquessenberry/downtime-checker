@@ -1,0 +1,4 @@
+tour:
+  css:
+    theme:
+      css/tour.css: {}

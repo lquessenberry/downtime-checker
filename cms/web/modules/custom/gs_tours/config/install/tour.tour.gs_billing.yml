@@ -1,0 +1,72 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_billing
+label: Billing and pricing
+module: gs_tours
+routes:
+  - route_name: view.gs_admin_plans.page_1
+  - route_name: gs_billing.settings
+  - route_name: gs_billing.revenue
+  - route_name: gs_billing.pricing
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Plans, coupons and what /pricing shows
+    body: Plans and coupons in this list are what visitors see on the public /pricing page. Subscriptions, invoices and payments have their own lists next to this one. Staging uses test or manual payments only -- never a live Stripe key, and never a real charge.
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: Subscriptions and invoices
+    body: Switch to the sibling lists for subscriptions, invoices and payments, or stay here to edit a plan or a coupon. Test plans can be labelled so it is obvious they are not billed for real.
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  filters:
+    id: filters
+    plugin: text
+    label: Filter plans and coupons
+    body: The type filter separates plans from coupons. Title and published state work the same as on other lists.
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: Edit a plan or coupon
+    body: Open a plan to change its price, interval and copy. The public /pricing page reads this content after the export (and shows a TEST DRAFT notice on staging).
+    weight: 4
+    position: top
+    selector: .gs-table-scroll
+  settings:
+    id: settings
+    plugin: text
+    label: Billing settings
+    body: 'Choose how new sign-ups are taken: Test (no money moves), Manual (staff record a payment), or Stripe Checkout in test/sandbox mode. Existing subscriptions keep the method they signed up with. Live Stripe keys are blocked.'
+    weight: 5
+    position: right
+    selector: '#edit-gateway'
+  grace:
+    id: grace
+    plugin: text
+    label: Grace period
+    body: How long an unpaid subscription keeps access before it expires and its open invoices are voided.
+    weight: 6
+    position: left
+    selector: '#edit-grace-days'
+  revenue:
+    id: revenue
+    plugin: text
+    label: Subscriptions and revenue
+    body: Reports, Subscriptions and revenue summarises monthly recurring revenue, subscribers by plan, open invoices, sign-ups and churn. Use it to check staging figures; it is not a live finance system.
+    weight: 7
+    position: top
+    selector: .gs-content

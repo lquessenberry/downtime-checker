@@ -12,6 +12,7 @@ dependencies:
   - gs_privacy
   - node
   - system
+  - tour
 id: gs_billing_manager
 label: Billing manager
 weight: 8
@@ -19,6 +20,7 @@ is_admin: false
 permissions:
 - access content overview
 - view the administration theme
+- access tour
 - view gs private billing
 - edit gs private billing
 - view gs private crm

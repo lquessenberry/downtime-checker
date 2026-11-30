@@ -1,0 +1,45 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_runtime
+label: Runtime, flags and labels
+module: gs_tours
+routes:
+  - route_name: view.gs_admin_wiring.page_1
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Wiring is the runtime plumbing
+    body: 'This list holds the runtime behind the globe: API endpoints, jobs and cron runners, streams, station playlists, basemaps, feature flags, and UI text (the labels the app shows). Change these with the same care you would give a layer -- a flag or a label ships in the next export.'
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: Beside the layer lists
+    body: Wiring sits with Layers, Sources and Pins in the Content section. Use it when you need to turn a feature off, rename a label, or inspect an endpoint, not for the layer catalogue itself.
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  filters:
+    id: filters
+    plugin: text
+    label: Filter by type
+    body: The type filter is the important one here. Choose Feature flag to work on runtime flags, or UI text to work on labels. You can also list endpoints, jobs, streams, basemaps, playlists, feeds and the rest.
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: Flags, labels and endpoints
+    body: Open a feature flag to turn app behaviour on or off, or a UI text item to change a label the globe displays. After you save, the export updates the hashed files the app reads at /api/v1. Do not re-run seed imports with --update, or those editorial edits will be overwritten.
+    weight: 4
+    position: top
+    selector: .gs-table-scroll

@@ -1,0 +1,54 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_marketing
+label: Marketing
+module: gs_tours
+routes:
+  - route_name: view.gs_admin_marketing.page_1
+  - route_name: gs_marketing.dashboard
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Campaigns, forms and landing pages
+    body: 'Marketing lists campaigns and inbound forms here. Landing pages and the content calendar have their own lists under Content. Together they are the public-facing funnel: a campaign, a form or landing page, then the CRM record that comes in.'
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: Related marketing lists
+    body: Use the type filter or the neighbouring lists for landing pages and calendar items. Calendar items are what the marketing dashboard treats as due work.
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  filters:
+    id: filters
+    plugin: text
+    label: Filter campaigns and forms
+    body: Filter by title, type and published state. Unpublished campaigns stay out of public forms and reports; submissions themselves stay private.
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: Edit a campaign or form
+    body: Open a campaign to change its name, dates and tracking, or an inbound form to change its fields and destination. Keep personal test submissions out of screenshots and exports.
+    weight: 4
+    position: top
+    selector: .gs-table-scroll
+  funnel:
+    id: funnel
+    plugin: text
+    label: Funnel and calendar
+    body: Reports, Marketing funnel and calendar shows touches by step and channel for the last 30 and 90 days, conversion between steps, and what is due on the content calendar.
+    weight: 5
+    position: top
+    selector: .gs-content

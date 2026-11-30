@@ -12,6 +12,7 @@ drush site:install minimal --site-name="Global Status CMS" \
 drush en gs_core -y
 drush en gs_admin_ux -y   # gs_admin admin theme + gestures + media library widgets + field/views/menu/help/config UIs
 drush en search_api search_api_db -y   # Search and metadata admin (core search stays off)
+drush en gs_tours -y   # Guided tours (contrib Tour + shipped gs_tours config)
 drush migrate:import --group=gs_seed --execute-dependencies
 drush en gs_wiring -y
 drush migrate:import --group=gs_wiring --execute-dependencies

@@ -1,0 +1,43 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_reports
+label: Reports
+module: gs_tours
+routes:
+  - route_name: system.admin_reports
+  - route_name: dblog.overview
+  - route_name: dblog.page_not_found
+  - route_name: dblog.access_denied
+  - route_name: gs_billing.revenue
+  - route_name: gs_crm.attribution
+  - route_name: gs_marketing.dashboard
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Status, logs and Global Status reports
+    body: 'Reports collects the status report, recent log messages, page-not-found and access-denied summaries, and the Global Status dashboards: subscriptions and revenue, campaign attribution, and the marketing funnel.'
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  list:
+    id: list
+    plugin: text
+    label: Pick a report
+    body: The status report is the first place to look if a module or cron run failed. Recent log messages (the database log) lists errors and notices. The two top-errors reports summarise missing pages and denied requests -- those pages should load, not fail.
+    weight: 2
+    position: top
+    selector: .admin-list
+  table:
+    id: table
+    plugin: text
+    label: Log and summary tables
+    body: On a log or top-errors page, the table is sortable. Open a message for the full entry. On a Global Status dashboard, the figures are for this staging site -- useful for reviewing test data, not for filing accounts.
+    weight: 3
+    position: top
+    selector: .gs-table-scroll, .gs-table, table
