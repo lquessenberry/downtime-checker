@@ -15,7 +15,8 @@
  * scrollable body) and are plain text only: no links of any kind.
  */
 (function (root) {
-  const REG = root.GSX_REGISTRY || { layers: [], newGroups: [] };
+  // CMS export (cached by gs-cms-loader.js on an earlier visit) wins; bundled registry is the fallback.
+  const REG = root.GSX_CMS_REGISTRY || root.GSX_REGISTRY || { layers: [], newGroups: [] };
   const byKey = new Map(REG.layers.map((l) => [l.key, l]));
   const loaders = {};
   const st = {}; // key -> { on, loading, ready, error, token, count, handle }
