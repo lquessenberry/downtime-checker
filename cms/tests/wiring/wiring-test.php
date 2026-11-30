@@ -151,7 +151,7 @@ $ok('switching back on un-hides', $exporter->build()['files']['runtime']['hidden
 
 // 8. Grid targets on/off, and editor renames (streams, grid) in runtime.labels.
 $enc = static fn ($v) => json_encode($v);
-$ok('no renames in a fresh seed', $enc($rt['labels'] ?? NULL) === '{"streams":{},"grid":{}}', $enc($rt['labels'] ?? NULL));
+$ok('no renames in a fresh seed', $enc($rt['labels'] ?? NULL) === '{"streams":{},"grid":{},"amfm":{}}', $enc($rt['labels'] ?? NULL));
 $gq = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_grid_target')->sort('nid')->range(0, 400)->execute();
 $byDomain = [];
 foreach ($nodes->loadMultiple($gq) as $g) {
@@ -193,7 +193,32 @@ $ok('a renamed scanner system is exported by OpenMHz id', ($l['streams'][$sk] ??
 $ok('only renamed rows are exported', count($l['grid']) === 1 && count($l['streams']) === 1);
 $single[1]->setTitle($gWas)->save();
 $stream->setTitle($sWas)->save();
-$ok('restoring the seeded title drops the rename', $enc($exporter->build()['files']['runtime']['labels']) === '{"streams":{},"grid":{}}');
+$ok('restoring the seeded title drops the rename', $enc($exporter->build()['files']['runtime']['labels']) === '{"streams":{},"grid":{},"amfm":{}}');
+
+// 8c. AM/FM places: renames (", Country" dropped) and station lists, seed-diff only.
+$st = static fn () => json_decode(json_encode($exporter->build()['files']['runtime']), TRUE);
+$ok('fresh seed: no AM/FM renames or station edits', $enc($exporter->build()['files']['runtime']['stations'] ?? NULL) === '{"amfm":{}}');
+$pq = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_playlist')->condition('field_machine_name', 'amfm-tirana-albania')->execute();
+$pl = $pq ? $nodes->load(reset($pq)) : NULL;
+if ($pl) {
+  $pWas = $pl->label();
+  $sWasP = array_column($pl->get('field_stations')->getValue(), 'value');
+  $pl->setTitle('Tirana <b>Centre</b>, Albania')->save();
+  $r = $st();
+  $ok('a renamed AM/FM place is exported without the country suffix or tags', ($r['labels']['amfm']['tirana-albania'] ?? NULL) === 'Tirana Centre', $enc($r['labels']['amfm']));
+  $ok('a rename alone leaves the station list alone', $r['stations']['amfm'] === []);
+  $pl->set('field_stations', array_merge($sWasP, ['New <i>Radio</i> 101.1 | FM', ' | fm', 'Talk 7 | ?', 'A | B | am']))->save();
+  $r = $st();
+  $list = $r['stations']['amfm']['tirana-albania'] ?? [];
+  $ok('an edited station list is exported in full', count($list) === count($sWasP) + 3, (string) count($list));
+  $ok('station rows parsed: band fm/am/blank, tags stripped, pipes in names kept', array_slice($list, -3) === [['name' => 'New Radio 101.1', 'band' => 'fm'], ['name' => 'Talk 7', 'band' => ''], ['name' => 'A | B', 'band' => 'am']], $enc(array_slice($list, -3)));
+  $pl->setTitle($pWas)->set('field_stations', $sWasP)->save();
+  $r = $st();
+  $ok('restoring title and stations drops both overrides', $r['labels']['amfm'] === [] && $r['stations']['amfm'] === []);
+}
+else {
+  $ok('Tirana playlist seeded', FALSE);
+}
 
 // 8b. Layers switched off: hidden.layers lists "group:legacy_key" so the app drops hand-written toggles too.
 $lq = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_layer')->condition('field_machine_name', 'hospitals')->execute();

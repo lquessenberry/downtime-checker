@@ -106,13 +106,29 @@
       if (typeof id === "string" && /^[A-Za-z0-9_.-]{1,120}:[A-Za-z0-9_.-]{1,120}$/.test(id)) hidden.layers[id] = 1;
     });
     // Editor renames of scanner systems (runtime.labels.streams): plain strings, at most 120 chars.
-    var labels = { streams: {} };
-    var ls = rt && rt.labels && rt.labels.streams && typeof rt.labels.streams === "object" && !Array.isArray(rt.labels.streams) ? rt.labels.streams : {};
-    Object.keys(ls).forEach(function (id) {
-      var v = ls[id];
-      if (/^[a-z0-9-]{1,120}$/.test(id) && typeof v === "string" && v.length > 0 && v.length <= 120) labels.streams[id] = v;
+    // and AM/FM places (runtime.labels.amfm).
+    var labels = { streams: {}, amfm: {} };
+    ["streams", "amfm"].forEach(function (k) {
+      var ls = rt && rt.labels && rt.labels[k] && typeof rt.labels[k] === "object" && !Array.isArray(rt.labels[k]) ? rt.labels[k] : {};
+      Object.keys(ls).forEach(function (id) {
+        var v = ls[id];
+        if (/^[a-z0-9-]{1,120}$/.test(id) && typeof v === "string" && v.length > 0 && v.length <= 120) labels[k][id] = v;
+      });
     });
-    return { flags: flags, basemaps: basemaps, hidden: hidden, labels: labels };
+    // AM/FM station lists an editor changed (runtime.stations.amfm): [{name, band}].
+    var stations = { amfm: {} };
+    var sa = rt && rt.stations && rt.stations.amfm && typeof rt.stations.amfm === "object" && !Array.isArray(rt.stations.amfm) ? rt.stations.amfm : {};
+    Object.keys(sa).forEach(function (id) {
+      if (!/^[a-z0-9-]{1,120}$/.test(id) || !Array.isArray(sa[id])) return;
+      var list = [];
+      sa[id].slice(0, 300).forEach(function (st) {
+        if (st && typeof st.name === "string" && st.name.length > 0 && st.name.length <= 120) {
+          list.push({ name: st.name, band: st.band === "am" || st.band === "fm" ? st.band : "" });
+        }
+      });
+      stations.amfm[id] = list;
+    });
+    return { flags: flags, basemaps: basemaps, hidden: hidden, labels: labels, stations: stations };
   }
 
   // Group headings from Drupal (groups.json): key -> plain label, 1-80 chars.
@@ -122,6 +138,69 @@
       if (x && typeof x.key === "string" && typeof x.label === "string" && x.label.length > 0 && x.label.length <= 80) out[x.key] = x.label;
     });
     return out;
+  }
+
+  // Group order from Drupal (groups.json weight): key -> number.
+  function pickGroupWeights(g) {
+    var out = {};
+    (g && Array.isArray(g.items) ? g.items : []).forEach(function (x) {
+      if (x && typeof x.key === "string" && typeof x.weight === "number" && isFinite(x.weight)) out[x.key] = x.weight;
+    });
+    return out;
+  }
+
+  // Order from Drupal on the hand-written sidebar: groups by group weight, and
+  // toggles inside a group by layer weight. A toggle moves with the notes that
+  // follow it. A set is only reordered when every member has a weight and the
+  // order really differs, so the seeded order (which matches index.html) is a
+  // no-op. Stable: equal weights keep their page order.
+  function sortedOrder(items) {
+    var idx = items.map(function (it, i) { return i; });
+    idx.sort(function (a, b) { return items[a].w - items[b].w || a - b; });
+    for (var i = 0; i < idx.length; i += 1) if (idx[i] !== i) return idx;
+    return null;
+  }
+  function applyOrder(d) {
+    if (!cached || !d || typeof d.querySelectorAll !== "function") return 0;
+    var n = 0, gw = cached.groupWeights || {};
+    var groups = Array.prototype.slice.call(d.querySelectorAll("details[data-layer-group]"));
+    groups.forEach(function (g) {
+      var gk = g.getAttribute("data-layer-group"), units = [], cur = null, ok = true, tail = null;
+      for (var c = g.firstElementChild; c; c = c.nextElementSibling) {
+        if (c.tagName === "BUTTON" && c.hasAttribute("data-layer-toggle")) {
+          var l = cached.legacy && cached.legacy[gk + ":" + c.getAttribute("data-layer-toggle")];
+          if (tail || !l || typeof l.weight !== "number") { ok = false; break; }
+          cur = { w: l.weight, nodes: [c] };
+          units.push(cur);
+        } else if (cur && !tail && c.tagName === "P") {
+          cur.nodes.push(c); // a toggle's note travels with it
+        } else if (cur && !tail) {
+          tail = c; // anything else after the toggles (sub-panels) stays put at the end
+        }
+      }
+      if (!ok || units.length < 2 || g.querySelectorAll("button[data-layer-toggle]").length !== units.length) return;
+      var order = sortedOrder(units);
+      if (!order) return;
+      order.forEach(function (i) { units[i].nodes.forEach(function (node) { g.insertBefore(node, tail); }); });
+      n += 1;
+    });
+    // Groups: only when they are all siblings in one unbroken run.
+    if (groups.length > 1) {
+      var parent = groups[0].parentNode, run = true;
+      for (var i = 0; i < groups.length; i += 1) {
+        if (groups[i].parentNode !== parent || typeof gw[groups[i].getAttribute("data-layer-group")] !== "number") { run = false; break; }
+        if (i > 0 && groups[i - 1].nextElementSibling !== groups[i]) { run = false; break; }
+      }
+      if (run) {
+        var order = sortedOrder(groups.map(function (g) { return { w: gw[g.getAttribute("data-layer-group")] }; }));
+        if (order) {
+          var after = groups[groups.length - 1].nextSibling;
+          order.forEach(function (i) { parent.insertBefore(groups[i], after); });
+          n += 1;
+        }
+      }
+    }
+    return n;
   }
 
   // Names from Drupal on the hand-written sidebar (index.html): group headings
@@ -266,6 +345,12 @@
       var v = l && id != null ? l[slug(id)] : null;
       return typeof v === "string" && v ? v : fallback;
     },
+    /** AM/FM stations an editor changed for a place ("<city>-<country>"), or the fallback list. */
+    stations: function (list, id, fallback) {
+      var l = cached && cached.stations && cached.stations[list];
+      var v = l && id != null ? l[slug(id)] : null;
+      return Array.isArray(v) ? v.slice() : fallback;
+    },
     /** Group heading from Drupal, or the fallback. Plain text. */
     groupLabel: function (key, fallback) {
       var v = cached && cached.groups && cached.groups[key];
@@ -274,6 +359,7 @@
     applyNames: applyNames,
     applyHidden: applyHidden,
     layerOff: layerOff,
+    applyOrder: applyOrder,
     refresh: refresh,
   };
 
@@ -285,6 +371,7 @@
   if (cached && !disabled()) {
     try { api.namesApplied = applyNames(doc); } catch (e) { api.namesApplied = 0; }
     try { api.layersHidden = applyHidden(doc); } catch (e) { api.layersHidden = 0; }
+    try { api.orderApplied = applyOrder(doc); } catch (e) { api.orderApplied = 0; }
   }
   // Page title from Drupal (gs_ui_string "site.title"), next visit on.
   if (cached && doc && api.str("site.title", "")) doc.title = api.str("site.title", "");
@@ -307,7 +394,7 @@
         (res[1].items || []).forEach(function (l) {
           layers[l.key] = { key: l.key, name: l.name, group: l.group, color: l.color, swatch: l.swatch,
             credit: l.credit, credit_url: l.credit_url, refresh: l.refresh, locked: l.locked,
-            min_tier: l.min_tier, in_picker: l.in_picker };
+            min_tier: l.min_tier, in_picker: l.in_picker, weight: typeof l.weight === "number" ? l.weight : null };
           if (l.legacy_key) legacy[l.group + ":" + l.legacy_key] = layers[l.key];
         });
         var files = {};
@@ -319,7 +406,9 @@
         s.basemaps = rt.basemaps;
         s.hidden = rt.hidden;
         s.labels = rt.labels;
+        s.stations = rt.stations;
         s.groups = pickGroups(res[4]);
+        s.groupWeights = pickGroupWeights(res[4]);
         writeStore(s);
         return s;
       });
