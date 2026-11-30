@@ -27,6 +27,7 @@ function gs_core_install(): void {
     ->set('include_count', TRUE)
     ->set('default_disabled', TRUE)
     ->save();
+  gs_core_ensure_administrator_role();
   // Editor help and widgets: see gs_core_modules_installed(), which runs once
   // optional config (the account plan field) is in place.
 }
@@ -427,4 +428,30 @@ function gs_core_update_11011(): string {
     return (string) t('Installed gs_app_data.');
   }
   return (string) t('gs_app_data was already installed.');
+}
+
+
+/**
+ * Add the Administrator role (all permissions) if it is missing.
+ */
+function gs_core_update_11012(): string {
+  return gs_core_ensure_administrator_role();
+}
+
+/**
+ * Ensure the is_admin Administrator role exists.
+ */
+function gs_core_ensure_administrator_role(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('user_role');
+  if ($storage->load('administrator')) {
+    return (string) t('Administrator role already exists.');
+  }
+  $role = $storage->create([
+    'id' => 'administrator',
+    'label' => 'Administrator',
+    'weight' => 3,
+    'is_admin' => TRUE,
+  ]);
+  $role->save();
+  return (string) t('Created the Administrator role.');
 }

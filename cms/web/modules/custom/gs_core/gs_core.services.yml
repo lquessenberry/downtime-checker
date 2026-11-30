@@ -34,3 +34,11 @@ services:
   gs_core.licence_registry:
     class: Drupal\gs_core\Licence\LicenceRegistry
     arguments: ['@entity_type.manager', '@state']
+
+  gs_core.welcome_mail:
+    class: Drupal\gs_core\Mail\WelcomeMail
+  Drupal\gs_core\Mail\WelcomeMail: '@gs_core.welcome_mail'
+  gs_core.welcome_sender:
+    class: Drupal\gs_core\Mail\WelcomeSender
+    arguments: ['@gs_core.mail', '@gs_core.welcome_mail']
+  Drupal\gs_core\Mail\WelcomeSender: '@gs_core.welcome_sender'
