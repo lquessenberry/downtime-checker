@@ -37,6 +37,7 @@ final class AttributionsController extends ControllerBase {
         $item['source'],
         ['data' => ['#markup' => $lic]],
         $item['commercial_use'] ? $this->t('Yes') : $this->t('No / unconfirmed'),
+        !empty($item['free_tier_only']) ? $this->t('Free tier only') : $this->t('All plans'),
         $item['attribution'],
       ];
     }
@@ -45,9 +46,10 @@ final class AttributionsController extends ControllerBase {
       'intro' => ['#markup' => '<p>' . Html::escape($set['intro']) . '</p><p>' . Link::fromTextAndUrl($this->t('Acknowledge these licences'), Url::fromRoute('gs_core.licence_acknowledge'))->toString() . ' · ' . $this->t('Set version @v.', ['@v' => $set['set_version']]) . '</p>'],
       'list' => [
         '#type' => 'table',
-        '#header' => [$this->t('Source'), $this->t('Licence'), $this->t('Commercial use'), $this->t('Attribution')],
+        '#header' => [$this->t('Source'), $this->t('Licence'), $this->t('Commercial use'), $this->t('Plans'), $this->t('Attribution')],
         '#rows' => $rows,
         '#attributes' => ['class' => ['gs-licence-table']],
+      '#attached' => ['library' => ['gs_core/licence']],
         '#empty' => $this->t('No third-party sources are listed yet.'),
       ],
     ];

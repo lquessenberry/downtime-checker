@@ -18,7 +18,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "source", "licence", "licence_label", "url", "terms_url", "commercial_use", "attribution", "kind"],
+        "required": ["id", "source", "licence", "licence_label", "url", "terms_url", "commercial_use", "attribution", "kind", "free_tier_only"],
         "properties": {
           "id": { "type": "string" },
           "source": { "type": "string" },
@@ -28,7 +28,8 @@
           "terms_url": { "type": ["string", "null"] },
           "commercial_use": { "type": "boolean" },
           "attribution": { "type": "string" },
-          "kind": { "type": "string", "enum": ["source", "basemap", "licence", "library"] }
+          "kind": { "type": "string", "enum": ["source", "basemap", "licence", "library"] },
+          "free_tier_only": { "type": "boolean", "description": "True when the licence keeps this source out of paid plans (for example GPL-3 historical borders, GADM)." }
         }
       }
     }

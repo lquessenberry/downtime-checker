@@ -37,3 +37,13 @@ gs_app_data.ticker:
     _permission: 'administer gs app data'
   options:
     _admin_route: TRUE
+
+gs_app_data.historical_borders:
+  path: '/admin/config/content/historical-borders'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\HistoricalBordersSettingsForm'
+    _title: 'Historical borders'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE

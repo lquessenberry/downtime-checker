@@ -58,6 +58,7 @@ final class LicenceRegistry {
       'commercial_use' => $row['commercial_use'],
       'attribution' => $row['attribution'],
       'kind' => $row['kind'],
+      'free_tier_only' => $row['free_tier_only'],
     ], $list);
     $set = substr(hash('sha256', json_encode($versionSource, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)), 0, 16);
     $prev = $this->state->get('gs_core.licence_set', []);
@@ -74,7 +75,7 @@ final class LicenceRegistry {
       'set_version' => $set,
       'updated' => $updated,
       'title' => 'Third-party licences',
-      'intro' => 'Global Status uses data, maps and software from third parties. By continuing you acknowledge their licences and terms, including sources whose terms still need a human check. This is one acknowledgement covering every third-party licence listed here. If the set of licences changes, you will be asked again.',
+      'intro' => 'Global Status uses data, maps and software from third parties. By continuing you acknowledge their licences and terms, including sources whose terms still need a human check. Sources marked free tier only are never offered in paid plans. This is one acknowledgement covering every third-party licence listed here. If the set of licences changes, you will be asked again.',
       'items' => $list,
     ];
   }
@@ -135,6 +136,7 @@ final class LicenceRegistry {
         $commercial,
         $attr,
         'source',
+        $node->hasField('field_free_tier_only') && (bool) $node->get('field_free_tier_only')->value,
       );
     }
     return $out;
@@ -207,6 +209,7 @@ final class LicenceRegistry {
         $commercial,
         (string) ($item['attribution'] ?? $item['source']),
         'library',
+        !empty($item['free_tier_only']),
       );
     }
     return $out;
@@ -215,7 +218,7 @@ final class LicenceRegistry {
   /**
    * @return array{id: string, source: string, licence: string, licence_label: string, url: ?string, terms_url: ?string, commercial_use: bool, attribution: string, kind: string}
    */
-  private function row(string $id, string $source, string $licence, string $licence_label, ?string $url, ?string $terms_url, bool $commercial, string $attribution, string $kind): array {
+  private function row(string $id, string $source, string $licence, string $licence_label, ?string $url, ?string $terms_url, bool $commercial, string $attribution, string $kind, bool $free_tier_only = FALSE): array {
     $plain = static fn (string $s): string => html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     return [
       'id' => $id,
@@ -227,6 +230,7 @@ final class LicenceRegistry {
       'commercial_use' => $commercial,
       'attribution' => $plain($attribution),
       'kind' => $kind,
+      'free_tier_only' => $free_tier_only,
     ];
   }
 

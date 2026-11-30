@@ -40,6 +40,23 @@ test.describe('app data (Nuke Simulator)', () => {
     expect(errors).toEqual([]);
   });
 
+  test('historical borders: free tier only, snapshots validated', async ({ page }, info) => {
+    const errors = trackErrors(page);
+    await page.goto('/admin/config/content/historical-borders');
+    await expect(page.locator('h1')).toContainText('Historical borders');
+    await expect(page.locator('.gs-form-intro')).toContainText('free tier only');
+    await expect(page.locator('.gs-form-intro')).toContainText('GNU GPL 3.0');
+    await expect(page.getByLabel('Snapshots')).toHaveValue(/1914 \| Eve of World War I \| world_1914\.geojson/);
+    await noHorizontalOverflow(page);
+    await page.addStyleTag({ content: '.gs-form-actions, .gs-sticky-actions { position: static !important; }' });
+    expect(await axe(page)).toEqual([]);
+    await page.screenshot({ path: `${SHOTS}/app-data-${info.project.name}-historical-borders.png`, fullPage: true });
+    await page.getByLabel('Year shown first').fill('1913');
+    await page.locator('#edit-submit').click();
+    await expect(page.getByText(/Pick one of the snapshot years/)).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test('ticker settings: page, help and save', async ({ page }, info) => {
     const errors = trackErrors(page);
     await page.goto('/admin/config/content/ticker');

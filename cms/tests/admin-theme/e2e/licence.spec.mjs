@@ -24,13 +24,21 @@ test.describe('licence acknowledgement', () => {
     expect((await v.goto('/legal/licences')).status()).toBe(200);
     await expect(v.getByRole('heading', { name: 'Third-party licences' })).toBeVisible();
     await expect(v.getByText('HealthMap').first()).toBeVisible();
+    const borders = v.getByRole('row').filter({ hasText: 'Historical borders' });
+    await expect(borders).toContainText('GNU GPL 3.0');
+    await expect(borders).toContainText('Free tier only');
     await expect(v.getByText(/OSINT/i)).toHaveCount(0);
     await expect(v.locator('body')).not.toContainText('&#039;');
     await expect(v.locator('body')).not.toContainText('&amp;');
     await noHorizontalOverflow(v);
     expect(await axe(v)).toEqual([]);
-    await v.getByLabel(/I have read and acknowledge/).check();
-    await v.getByRole('button', { name: 'Acknowledge licences' }).click();
+    // ~240 rows (21,000 px on a phone): Playwright's pointer actions never settle that far down
+    // on the mobile profile, so use the keyboard, as a keyboard user would.
+    await v.getByLabel(/I have read and acknowledge/).focus();
+    await v.keyboard.press('Space');
+    await expect(v.getByLabel(/I have read and acknowledge/)).toBeChecked();
+    await v.getByRole('button', { name: 'Acknowledge licences' }).focus();
+    await v.keyboard.press('Enter');
     await expect(v.getByText(/acknowledgement of third-party licences has been recorded/)).toBeVisible();
 
     await v.goto('/legal/licences');

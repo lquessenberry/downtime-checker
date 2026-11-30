@@ -13,3 +13,8 @@ gs_app_data.ticker:
   description: 'The ticker along the bottom of the map: on/off, label, speed, and offline feeds, tallies and alerts added by the app.'
   route_name: gs_app_data.ticker
   parent: system.admin_config_content
+gs_app_data.historical_borders:
+  title: 'Historical borders'
+  description: 'The year slider for past country borders (World War I to today): snapshots, labels and the year shown first. Free tier only (GPL-3 data).'
+  route_name: gs_app_data.historical_borders
+  parent: system.admin_config_content

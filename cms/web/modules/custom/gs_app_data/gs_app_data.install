@@ -38,6 +38,7 @@ function gs_app_data_sync(): array {
   $out = array_merge($out, gs_app_data_seed_keyed('gs_ticker_item', 'ticker.json', static fn (array $r): array => [
     'field_ticker_text' => $r['text'], 'field_ticker_kind' => $r['kind'], 'field_weight' => $r['weight'],
   ]));
+  $out = array_merge($out, gs_app_data_seed_historical_source());
   \Drupal::service('gs_core.export_scheduler')->markDirty();
   return $out;
 }
@@ -504,5 +505,64 @@ function gs_app_data_update_11003(): string {
   $out = gs_app_data_sync();
   $out[] = gs_app_data_refresh_optional('views.view.gs_admin_app_data');
   $out[] = gs_app_data_refresh_optional('tour.tour.gs_ticker');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
+}
+
+/**
+ * Historical borders data source (aourednik/historical-basemaps, GPL-3.0).
+ *
+ * Lee, 30 Nov 2026: credit it in the licence registry, free tier only (like
+ * GADM), and list it on the single acknowledgement form. Created once; never
+ * overwrites an editor's changes.
+ */
+function gs_app_data_seed_historical_source(): array {
+  $etm = \Drupal::entityTypeManager();
+  $nodes = $etm->getStorage('node');
+  if (!$etm->getStorage('node_type')->load('gs_data_source') || $nodes->loadByProperties(['type' => 'gs_data_source', 'field_machine_name' => 'historical-borders'])) {
+    return [];
+  }
+  $lic = $etm->getStorage('taxonomy_term')->loadByProperties(['vid' => 'gs_license', 'field_machine_name' => 'gpl-3-0']);
+  $prov = $nodes->loadByProperties(['type' => 'gs_provider', 'field_machine_name' => 'prov-historical-basemaps']);
+  $prov = $prov ? reset($prov) : NULL;
+  if (!$prov && $etm->getStorage('node_type')->load('gs_provider')) {
+    $prov = $nodes->create([
+      'type' => 'gs_provider',
+      'title' => 'historical-basemaps (A. Ourednik)',
+      'uid' => 1,
+      'status' => 1,
+      'field_machine_name' => 'prov-historical-basemaps',
+      'field_provider_kind' => 'research',
+      'field_url' => ['uri' => 'https://github.com/aourednik/historical-basemaps'],
+      'field_license' => $lic ? reset($lic)->id() : NULL,
+    ]);
+    $prov->save();
+  }
+  $node = $nodes->create([
+    'type' => 'gs_data_source',
+    'title' => 'Historical borders (historical-basemaps)',
+    'uid' => 1,
+    'status' => 1,
+    'field_machine_name' => 'historical-borders',
+    'field_provider' => $prov ? $prov->id() : NULL,
+    'field_endpoint' => 'https://github.com/aourednik/historical-basemaps/tree/master/geojson',
+    'field_docs_url' => ['uri' => 'https://github.com/aourednik/historical-basemaps', 'title' => 'historical-basemaps on GitHub'],
+    'field_license' => $lic ? reset($lic)->id() : NULL,
+    'field_license_note' => 'Historical borders: A. Ourednik, historical-basemaps (GNU GPL 3.0), https://github.com/aourednik/historical-basemaps. Free tier only; not offered in paid plans.',
+    'field_access_mode' => 'static_build',
+    'field_format' => 'geojson',
+    'field_status' => 'active',
+    'field_free_tier_only' => TRUE,
+    'field_notes' => ['value' => 'Year slider snapshots 1914-2010 (WW1 to today). GPL-3.0: keep the credit and the link to the source repository; free tier only, like GADM. Settings: /admin/config/content/historical-borders.', 'format' => 'plain_text'],
+  ]);
+  $node->setRevisionLogMessage('gs_app_data: historical borders source (GPL-3.0, free tier only).');
+  $node->save();
+  return ['seeded historical-borders data source and provider'];
+}
+
+/**
+ * Historical borders year slider (GPL-3, free tier only) and Free tier only field on data sources.
+ */
+function gs_app_data_update_11004(): string {
+  $out = gs_app_data_sync();
   return implode('; ', array_filter($out)) ?: 'Nothing to do.';
 }
