@@ -760,6 +760,7 @@ button:hover { border-color: #9fd4e2; }
   border-radius: 4px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
+.aircraft-card[hidden] { display: none; }
 .aircraft-card #ac-close { position: relative; top: auto; right: auto; flex: none; }
 .ac-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
 .ac-top strong { display: block; font-size: 22px; letter-spacing: 0.04em; }
