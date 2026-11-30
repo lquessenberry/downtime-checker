@@ -657,6 +657,31 @@ function gsa_lc_fetch_ndbc($hosts)
     return $out;
 }
 
+// Camera networks switched off in Drupal (runtime.hidden.cams, gs_data_source
+// "livecams-<key>" set to Paused, Broken or Retired), read from the local CMS
+// mirror only. No mirror = nothing off.
+function gsa_lc_cms_off()
+{
+    $rt = function_exists('gsa_cms_mirror_runtime') ? gsa_cms_mirror_runtime() : null;
+    $off = array();
+    foreach ((array) (is_array($rt) ? ($rt['hidden']['cams'] ?? array()) : array()) as $k) {
+        if (is_string($k) && preg_match('/^[a-z0-9]{1,40}$/', $k)) {
+            $off[$k] = true;
+        }
+    }
+    return $off;
+}
+
+// A camera layer's networks, minus those switched off in Drupal.
+function gsa_lc_layer_keys($layer)
+{
+    $layers = gsa_lc_layers();
+    $off = gsa_lc_cms_off();
+    return array_values(array_filter($layers[$layer] ?? array(), function ($k) use ($off) {
+        return !isset($off[$k]);
+    }));
+}
+
 // ---------------------------------------------------------------- cache
 function gsa_lc_source_list($key, $force = false)
 {
@@ -753,8 +778,9 @@ function gsa_lc_layer_route($layer)
     @set_time_limit(120);
     @ignore_user_abort(true);
     $srcs = gsa_lc_sources();
+    $keys = gsa_lc_layer_keys($layer);
     $out = array('layer' => $layer, 'sources' => array(), 'cams' => array());
-    foreach ($layers[$layer] as $i => $key) {
+    foreach ($keys as $i => $key) {
         $list = gsa_lc_source_list($key);
         $n = 0;
         foreach ($list['cams'] ?? array() as $c) {
@@ -785,7 +811,8 @@ function gsa_lc_img_route()
     $srcKey = (string) ($_GET['s'] ?? '');
     $id = (string) ($_GET['id'] ?? '');
     $srcs = gsa_lc_sources();
-    if (!isset($srcs[$srcKey]) || $srcs[$srcKey]['img'] === 'direct' || !preg_match('/^[A-Za-z0-9._-]{1,64}$/', $id)) {
+    $off = gsa_lc_cms_off();
+    if (!isset($srcs[$srcKey]) || isset($off[$srcKey]) || $srcs[$srcKey]['img'] === 'direct' || !preg_match('/^[A-Za-z0-9._-]{1,64}$/', $id)) {
         json_out(404, array('error' => 'Unknown camera'));
     }
     if (!gsa_lc_rate('img', GSA_LC_IMG_PER_MIN)) {
