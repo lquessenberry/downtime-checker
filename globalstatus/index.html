@@ -1289,6 +1289,16 @@
         <div class="welcome-list" id="grid-tester-list"></div>
       </div>
     </div>
+    <div id="licence-ack" class="welcome licence-ack" role="dialog" aria-modal="true" aria-labelledby="licence-ack-title" hidden>
+      <div class="welcome-card">
+        <p class="welcome-kicker">GLOBAL STATUS · LICENCES</p>
+        <h2 id="licence-ack-title">Third-party licences</h2>
+        <p class="welcome-sub" data-licence-intro></p>
+        <div class="licence-ack-list" data-licence-list></div>
+        <label class="welcome-dismiss"><input type="checkbox" data-licence-accept /> I have read and acknowledge every third-party licence listed above.</label>
+        <p class="licence-ack-actions"><button type="button" class="licence-ack-btn" data-licence-submit disabled>Acknowledge licences</button></p>
+      </div>
+    </div>
     <div id="effects-hud" class="effects-hud" hidden>
       <div class="effects-hud-head">
         <button type="button" id="effects-sound" class="effects-sound" aria-pressed="true">Sound on</button>
@@ -1654,7 +1664,8 @@
        globe never waits on the CMS waking. Missing mirror or empty content =
        bundled catalogs only; ?cms=0 turns it off. -->
   <meta name="gs-cms-base" content="/cms/v1/" />
-  <script src="/gs-cms-loader.js?v=20261130cms8"></script>
+  <script src="/gs-cms-loader.js?v=20261130cms9"></script>
+  <script src="/gs-licence-ack.js?v=20261130a"></script>
   <script src="/extra-layers-registry.js?v=20261127b"></script>
   <script src="/extra-layers.js?v=20261127b"></script>
   <script src="/custom-packs-loader.js?v=20261127b"></script>

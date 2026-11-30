@@ -78,6 +78,29 @@
     return out;
   }
 
+  function pickAck(raw) {
+    if (!raw || raw.schema_version !== 1 || typeof raw.set_version !== "string"
+        || !/^[a-f0-9]{8,64}$/.test(raw.set_version) || !Array.isArray(raw.items)) return null;
+    var items = [];
+    for (var i = 0; i < raw.items.length && items.length < 400; i++) {
+      var it = raw.items[i];
+      if (!it || typeof it.source !== "string" || typeof it.licence_label !== "string") continue;
+      items.push({
+        source: it.source.slice(0, 200),
+        licence_label: it.licence_label.slice(0, 200),
+        attribution: typeof it.attribution === "string" ? it.attribution.slice(0, 400) : "",
+        url: typeof it.url === "string" && /^https:\/\//.test(it.url) ? it.url : "",
+        terms_url: typeof it.terms_url === "string" && /^https:\/\//.test(it.terms_url) ? it.terms_url : "",
+      });
+    }
+    return {
+      set_version: raw.set_version,
+      title: typeof raw.title === "string" && raw.title ? raw.title.slice(0, 120) : "Third-party licences",
+      intro: typeof raw.intro === "string" ? raw.intro.slice(0, 2000) : "",
+      items: items,
+    };
+  }
+
   function pickRuntime(rt) {
     var flags = {}, basemaps = {};
     if (rt && rt.flags && typeof rt.flags === "object") {
@@ -361,6 +384,11 @@
     layerOff: layerOff,
     applyOrder: applyOrder,
     refresh: refresh,
+    /** Versioned third-party licence set from the CMS export, or null. */
+    acknowledgement: function () {
+      var s = readStore();
+      return (s && s.acknowledgement) || null;
+    },
   };
 
   if (cached && validRegistry(cached.registry)) {
@@ -376,18 +404,26 @@
   // Page title from Drupal (gs_ui_string "site.title"), next visit on.
   if (cached && doc && api.str("site.title", "")) doc.title = api.str("site.title", "");
 
+  function emitCms(s) {
+    if (doc && typeof doc.dispatchEvent === "function" && typeof root.CustomEvent === "function") {
+      try { doc.dispatchEvent(new root.CustomEvent("gs-cms-updated", { detail: s || null })); } catch (e) { /* ignore */ }
+    }
+    return s;
+  }
+
   function refresh() {
     if (!api.base || disabled() || typeof root.fetch !== "function") return Promise.resolve(null);
     return getJSON(api.base + "app-config.json").then(function (cfg) {
       if (!cfg || cfg.api !== "v1" || !cfg.files || !cfg.files.registry) throw new Error("bad app-config");
       var prev = readStore();
-      if (prev && prev.revision === cfg.revision) return prev;
+      if (prev && prev.revision === cfg.revision) return emitCms(prev);
       return Promise.all([
         getJSON(api.base + cfg.files.registry.path),
         getJSON(api.base + cfg.files.layers.path),
         optional(cfg, "runtime"),
         optional(cfg, "i18n.en"),
         optional(cfg, "groups"),
+        optional(cfg, "acknowledgement"),
       ]).then(function (res) {
         if (!validRegistry(res[0])) throw new Error("bad registry");
         var layers = {}, legacy = {};
@@ -409,8 +445,9 @@
         s.stations = rt.stations;
         s.groups = pickGroups(res[4]);
         s.groupWeights = pickGroupWeights(res[4]);
+        s.acknowledgement = pickAck(res[5]);
         writeStore(s);
-        return s;
+        return emitCms(s);
       });
     }).catch(function (e) {
       if (root.console && root.console.debug) root.console.debug("gs-cms: keeping bundled catalogs", e && e.message);
