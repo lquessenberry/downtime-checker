@@ -631,6 +631,12 @@ function runner_spawn_jobs($names, $max = 4)
     return $results;
 }
 
+if ($job === 'cms-mirror') {
+    $info = gsa_cms_mirror(in_array('--force', $argv, true));
+    runner_print(array('cms-mirror' => $info));
+    exit(!empty($info['ok']) || !empty($info['skipped']) ? 0 : 2);
+}
+
 if ($job === 'loop') {
     fwrite(STDERR, 'gsa poll-runner loop pid=' . getmypid() . "\n");
     while (true) {
@@ -643,6 +649,11 @@ if ($job === 'loop') {
         $gridDue = runner_job_age('grid') >= gsa_adaptive_ttl('grid');
         if ($dueHttp) {
             runner_spawn_jobs($dueHttp, 3);
+        }
+        // CMS export mirror (stage): gated inside (1 h default, 30 min retry).
+        $mirror = gsa_cms_mirror();
+        if (empty($mirror['skipped'])) {
+            fwrite(STDERR, gmdate('c') . ' cms-mirror ' . json_encode($mirror) . "\n");
         }
         if ($gridDue) {
             fwrite(STDERR, gmdate('c') . " poll grid\n");
