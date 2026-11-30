@@ -1,0 +1,95 @@
+<?php
+
+/**
+ * @file
+ * Billing: private records, payments renew subscriptions, plan tiers follow
+ * subscriptions, renewals on cron.
+ */
+
+declare(strict_types=1);
+
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_gs_private_bundles().
+ *
+ * Plans stay public: they are the pricing page.
+ */
+function gs_billing_gs_private_bundles(): array {
+  return ['gs_subscription' => 'billing', 'gs_invoice' => 'billing', 'gs_payment' => 'billing', 'gs_coupon' => 'billing'];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for node.
+ */
+function gs_billing_node_presave(NodeInterface $node): void {
+  if (in_array($node->bundle(), ['gs_plan', 'gs_coupon'], TRUE)) {
+    $node->set('field_machine_name', mb_strtolower(trim((string) $node->get('field_machine_name')->value)));
+  }
+  if ($node->bundle() === 'gs_coupon') {
+    $pct = (int) $node->get('field_percent_off')->value;
+    $node->set('field_percent_off', max(0, min(100, $pct)));
+  }
+  if ($node->bundle() === 'gs_subscription' && in_array($node->get('field_sub_status')->value, ['canceled', 'expired'], TRUE) && $node->get('field_ended_on')->isEmpty()) {
+    $node->set('field_ended_on', gmdate('Y-m-d\TH:i:s', \Drupal::time()->getRequestTime()));
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for node.
+ */
+function gs_billing_node_insert(NodeInterface $node): void {
+  _gs_billing_saved($node, NULL);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for node.
+ */
+function gs_billing_node_update(NodeInterface $node): void {
+  _gs_billing_saved($node, $node->original ?? NULL);
+}
+
+/**
+ * Reacts to saved payments and subscriptions.
+ */
+function _gs_billing_saved(NodeInterface $node, ?NodeInterface $before): void {
+  $billing = \Drupal::service('gs_billing.billing');
+  if ($node->bundle() === 'gs_payment' && (!$before || $before->get('field_payment_status')->value !== $node->get('field_payment_status')->value)) {
+    $billing->applyPayment($node);
+  }
+  if ($node->bundle() === 'gs_subscription') {
+    if (!$before || $before->get('field_sub_status')->value !== $node->get('field_sub_status')->value
+      || $before->get('field_account')->target_id !== $node->get('field_account')->target_id
+      || $before->get('field_plan')->target_id !== $node->get('field_plan')->target_id) {
+      $billing->syncTier($node);
+      if ($before && $before->get('field_account')->target_id && $before->get('field_account')->target_id !== $node->get('field_account')->target_id) {
+        $billing->syncTier($before);
+      }
+    }
+    if ($before && $before->get('field_sub_status')->value !== $node->get('field_sub_status')->value) {
+      \Drupal::logger('gs_billing')->notice('Subscription @id is now @s (customer would be emailed; log-only).', ['@id' => $node->id(), '@s' => $node->get('field_sub_status')->value]);
+    }
+  }
+}
+
+/**
+ * Implements hook_cron().
+ */
+function gs_billing_cron(): void {
+  $state = \Drupal::state();
+  $now = \Drupal::time()->getRequestTime();
+  if ($now - (int) $state->get('gs_billing.renewed_at', 0) >= 3600) {
+    $state->set('gs_billing.renewed_at', $now);
+    $out = \Drupal::service('gs_billing.billing')->renew($now);
+    if (array_sum($out)) {
+      \Drupal::logger('gs_billing')->info('Renewals: @c', ['@c' => http_build_query($out, '', ', ')]);
+    }
+  }
+}
+
+/**
+ * Implements hook_gs_privacy_purge().
+ */
+function gs_billing_gs_privacy_purge(int $now): array {
+  return \Drupal::service('gs_billing.billing')->purge($now);
+}

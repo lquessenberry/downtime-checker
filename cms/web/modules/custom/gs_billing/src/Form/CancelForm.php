@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_billing\Form;
+
+use Drupal\Core\Form\FormBase;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\gs_billing\Billing;
+use Drupal\node\NodeInterface;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
+/**
+ * Signed self-service cancel link: stops renewal at the end of the paid period.
+ */
+final class CancelForm extends FormBase {
+
+  public function getFormId(): string {
+    return 'gs_billing_cancel';
+  }
+
+  private function subscription(int $nid, string $token): NodeInterface {
+    $s = \Drupal::entityTypeManager()->getStorage('node')->load($nid);
+    $email = $s && $s->bundle() === 'gs_subscription' ? (string) ($s->get('field_contact')->entity?->get('field_email')->value ?? '') : '';
+    if ($email === '' || !hash_equals(Billing::cancelToken($nid, $email), $token)) {
+      throw new NotFoundHttpException();
+    }
+    return $s;
+  }
+
+  public function buildForm(array $form, FormStateInterface $form_state, int $nid = 0, string $token = ''): array {
+    $s = $this->subscription((int) $nid, (string) $token);
+    $form_state->set('sid', $s->id());
+    $form['#attributes']['class'][] = 'gs-portal-form';
+    $form['#attached']['library'][] = 'gs_billing/pricing';
+    $form['#cache']['max-age'] = 0;
+    $end = gmdate('j M Y', Billing::ts($s->get('field_period_end')->value));
+    $status = (string) $s->get('field_sub_status')->value;
+    if (in_array($status, ['canceled', 'expired'], TRUE) || $s->get('field_cancel_at_period_end')->value) {
+      $form['done'] = ['#markup' => '<p>' . $this->t('This subscription is already canceled. Access ends on @d.', ['@d' => $end]) . '</p>'];
+      return $form;
+    }
+    $form['what'] = ['#markup' => '<p>' . $this->t('Plan: %plan. You keep access until @d, and you will not be charged again.', ['%plan' => $s->get('field_plan')->entity?->label() ?? '', '@d' => $end]) . '</p>'];
+    $form['actions'] = ['#type' => 'actions', 'submit' => ['#type' => 'submit', '#value' => $this->t('Cancel my subscription')]];
+    return $form;
+  }
+
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
+    $s = \Drupal::entityTypeManager()->getStorage('node')->load($form_state->get('sid'));
+    $s->set('field_cancel_at_period_end', TRUE)->save();
+    \Drupal::logger('gs_billing')->notice('Subscription @id canceled by its link (ends at period end).', ['@id' => $s->id()]);
+    $this->messenger()->addStatus($this->t('Canceled. You keep access until the end of the period you paid for.'));
+  }
+
+}

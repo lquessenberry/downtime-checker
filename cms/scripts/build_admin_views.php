@@ -124,6 +124,33 @@ $module_lists = [
       ],
     ],
   ],
+  'gs_billing' => [
+    'gs_admin_subscriptions' => [
+      'bundle' => 'gs_subscription', 'path' => 'subscriptions', 'title' => 'Subscriptions', 'weight' => 3,
+      'fields' => [
+        'field_sub_status' => ['Status', 'list_default'],
+        'field_plan' => ['Plan', 'entity_reference_label'],
+        'field_period_end' => ['Paid through', 'datetime_default'],
+      ],
+    ],
+    'gs_admin_invoices' => [
+      'bundles' => ['gs_invoice', 'gs_payment'],
+      'path' => 'invoices', 'title' => 'Invoices and payments', 'weight' => 4,
+      'fields' => [
+        'type' => ['Type', 'entity_reference_label'],
+        'field_amount_cents' => ['Amount (cents)', 'number_integer'],
+      ],
+    ],
+    'gs_admin_plans' => [
+      'bundles' => ['gs_plan', 'gs_coupon'],
+      'path' => 'plans', 'title' => 'Plans and coupons', 'weight' => 5,
+      'fields' => [
+        'field_machine_name' => ['Key', 'string'],
+        'type' => ['Type', 'entity_reference_label'],
+        'field_status' => ['Status', 'list_default'],
+      ],
+    ],
+  ],
 ];
 foreach ($module_lists as $module => $defs) {
   if (\Drupal::moduleHandler()->moduleExists($module)) {
