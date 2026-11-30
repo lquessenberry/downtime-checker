@@ -1,0 +1,8 @@
+{
+ "items": [
+  {"id": "lib-cesium", "source": "CesiumJS and Cesium ion", "licence": "cesium-ion-terms", "url": "https://cesium.com/legal/terms-of-service/", "attribution": "Cesium", "kind": "library"},
+  {"id": "lib-mapbox", "source": "Mapbox (geocoding token, if used)", "licence": "mapbox-terms", "url": "https://www.mapbox.com/legal/tos", "attribution": "Mapbox", "kind": "library"},
+  {"id": "lib-osm", "source": "OpenStreetMap data and tiles", "licence": "odbl-1-0", "url": "https://www.openstreetmap.org/copyright", "attribution": "© OpenStreetMap contributors", "kind": "library"},
+  {"id": "lib-nasa-gibs", "source": "NASA GIBS (Blue Marble, Earth at night, and other imagery)", "licence": "nasa-open-data", "url": "https://earthdata.nasa.gov/engage/open-data-services-and-software/data-information-policy", "attribution": "NASA GIBS / Earthdata", "kind": "library"}
+ ]
+}
