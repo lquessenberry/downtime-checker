@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_grid_category
+  - node.type.gs_grid_target
+  module:
+  - options
+id: node.gs_grid_target.field_grid_category
+field_name: field_grid_category
+entity_type: node
+bundle: gs_grid_target
+label: Category
+description: 'The list it came from; it decides the scanner group. <span class="gs-more">Example: <code>military</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

@@ -1,0 +1,76 @@
+# Wiring inventory: everything the app runs on, and where it is managed
+
+Lee's bar (t129u, Nov 29, 2026): *"I want every thing that can be managed by the user for the app to be managed in Drupal."*
+This file lists every user-manageable setting, text, list, source and job, and gives each one a status.
+Written Sun Nov 29, 2026 (America/Chicago) in the overnight run (t128u). Base: `stage/cms` and `stage/globalstatus`.
+
+**Status key**
+- **LIVE**: editable in Drupal, and the app or poller reads it from the CMS export on staging.
+- **EDIT**: editable in Drupal and seeded from the app, but the app still reads its bundled copy. Wiring it to the export is the next step.
+- **MODEL**: the entity type exists but is empty or only partly seeded.
+- **TODO**: not modeled yet.
+- **POLICY**: intentionally not in Drupal (secrets, private code, legal limits). The reason is given.
+
+Regenerate the seeds with `python3 cms/scripts/build_seed.py` (gs_core) and `python3 cms/scripts/build_wiring_seed.py` (gs_wiring).
+Both read the app without writing to it.
+
+## 1. Catalog content (gs_core)
+
+| Item | Where it lives in the app | Drupal entity | Rows | Status | Notes |
+|---|---|---|---|---|---|
+| Layer groups (picker, sidebar) | `index.html` `<details data-layer-group>`, `welcome.js` presets, `extra-layers-registry.js` `newGroups` | taxonomy `gs_layer_group` | 21 | LIVE (registry, groups) | Picker ids, view boxes and subtitles come from #254 |
+| Layers (toggles) | `index.html`, `extra-layers-registry.js`, `community-layers.js`, `live-cams.js`, `sdr-popup.js`, sims | node `gs_layer` | 617 | LIVE for the extra-layers registry; EDIT for hand-written `index.html` layers | The 48 hidden per-simulator layers stay (Lee, t129u) |
+| Data sources / feeds (wired + candidates) | `poll-lib.php`, browser fetches, static builds, `scripts/geo-feeds/catalog.json` | node `gs_data_source` | 313 | EDIT (credits LIVE through `credits.json`) | 149 now linked to License terms (link-licenses.php). About 60 free-text notes still need a person |
+| Providers and designators | Free-text `source`/`credit` strings | node `gs_provider` | 230 | EDIT | |
+| Simulators (catalog rows) | `sims/catalog.json`, `sims/nuke-weapons.json` | node `gs_simulator` | 81 | LIVE (`simulators.json`) | Content files and Will's calculator stay in the app (POLICY: private code) |
+| Curated pins and history | `layers-data/pack-1..9.json`, `sims/nuclear.json` | node `gs_pin` | 2,804 | LIVE (`pins/pack-N`, byte-compatible) | |
+| Regions (countries, states) | `api/internet-centroids.json` | taxonomy `gs_region` | 302 | EDIT | Counties (3,222) and places (51,848) stay as static reference files (TODO: import counties only if needed for crime layers at county level) |
+| Languages | news spec | taxonomy `gs_language` | 14 | EDIT | |
+| Plan tiers | none (new) | taxonomy `gs_plan_tier` | 4 | LIVE (`app-config.json` gating) | Gating enforcement flag is off |
+| Licenses | free text everywhere | taxonomy `gs_license` | 20 | EDIT | Seeded with a commercial-use flag. EOX = CC BY-NC-SA (non-commercial). HealthMap = "Terms not yet checked" |
+| Topics | none | taxonomy `gs_topic` | 54 | EDIT | |
+| Icons, favicons, preview videos | `icons/`, favicon cache (PR #198) | media `gs_icon`, `gs_video`, `gs_image` | 0 | MODEL | Upload after PR #198 lands. Icons exported through `icons.json` |
+| First-party analytics | none | `gs_analytics_event` (read-only) | 0 | MODEL | Hashed session, country only, 400-day purge |
+
+## 2. Wiring (gs_wiring, new tonight)
+
+| Item | Where it lives in the app | Drupal entity | Rows | Status | Notes |
+|---|---|---|---|---|---|
+| API endpoints | `router.php` routes (39) + CMS export/JSON:API (3) | node `gs_endpoint` | 42 | EDIT | Kind, method, cache seconds, filling job, public flag |
+| Poller jobs and cadences | `gsa_source_base_ttl()` in `poll-cache.php` (22 jobs) | node `gs_job` | 22 | EDIT, poller-read NEXT (item C2) | Entity constraint: ≥300 s, ≥900 s for `poll-mil` and `poll-jamming`, requests per day ≤ budget (adsb.lol 500) |
+| Cron tick / runner | `poll-runner.php` (*/5) | node `gs_job` | 1 | EDIT | |
+| GitHub Actions schedules | `.github/workflows/*.yml` (4 crons) | node `gs_job` (read-only record) | 4 | EDIT (record only) | POLICY: schedules change in the workflow file. The bot token has no workflow scope |
+| CMS tasks | cron purge, gs:export, gs-backup | node `gs_job` | 3 | EDIT | |
+| Scanner systems (OpenMHz) | `api/streams.json` | node `gs_stream` | 491 | EDIT | |
+| WebSDR receivers | `api/websdr.json` | node `gs_stream` | 120 | EDIT | |
+| AM/FM station playlists | `api/amfm.json` (2,586 places, 24,840 stations) | node `gs_playlist` | 2,586 | EDIT | One node per place; stations as "Name \| band" lines |
+| Uniden HPDB radio | `api/radio.json` (empty: HPDB not found) | none | 0 | TODO | Needs the HPDB file. RadioReference stays link-only (POLICY) |
+| Live-cam networks | `live-cams.php` (21 networks) | node `gs_data_source` | 21 | EDIT | Per-camera rows are fetched live (not stored, by design) |
+| Basemaps and imagery | `cesium.js` `BASEMAPS` (8) + terrain | node `gs_basemap` | 9 | EDIT | License-linked. Sentinel-2/EOX is flagged non-commercial |
+| Satellite imagery overlays | `satellite-imagery-loader.js` (GIBS, nowCOAST, EUMETSAT) | `gs_layer` (kind wmts/wms/arcgis) | in layers | EDIT | |
+| Feature flags | `GSA_PROBE_MODE`, `gs_sdr_dev`, plus new switches (gating, ads, trial, news, top-10, analytics, payments) | node `gs_feature_flag` | 12 | EDIT, export NEXT | `payments-live` and `ads` default off |
+| UI text | `welcome.js` tile titles and subtitles (40), credits, page title | node `gs_ui_string` | 47 | EDIT, export NEXT | The `i18n.en` export file (#254) covers layer and group labels. UI strings merge into it next |
+| Grid scanner targets | `*.txt` lists (14 files) | node `gs_grid_target` | 1,215 | EDIT | `institutions.txt` is prose and not parsed yet (TODO). Domains only, no sample IPs |
+| Lee's textweb library | `lquessenberry/textweb` `data/catalog-250.json`, `sites.json` | node `gs_resource` | 119 | EDIT | Mirror tier 1–4 |
+| News / RSS feeds | textweb RSS entries; Will's LIVE WORLD NEWS spec (`feat/news-osint`) | node `gs_feed` | 7 | MODEL | Seeded as candidates (unverified). Spec target: 120–200 verified official feeds. URLs are never invented; each must be verified first |
+
+## 3. Wiki, support, CRM, selling, marketing (later items tonight)
+
+| Item | Source | Drupal | Status |
+|---|---|---|---|
+| Wiki pages (PyrateRadio `wiki/`, QuietEarth, app docs) | `lquessenberry/PyrateRadio` branch `docs/initial-wiki` (5 pages), repo `wiki/`, `docs/` | gs_wiki | see PROGRESS.md |
+| Support tickets and KB | none | gs_support | see PROGRESS.md |
+| CRM: contacts, organizations, leads/opportunities, campaigns, touchpoints, ABM lists | none | gs_crm | see PROGRESS.md |
+| Plans, products, subscriptions, payments | none | gs_commerce (manual/test gateway only) | see PROGRESS.md |
+| Landing pages, content calendar, SEO meta, analytics dashboards | none | gs_marketing | see PROGRESS.md |
+
+## 4. Policy: stays out of Drupal
+
+| Item | Why |
+|---|---|
+| API keys and tokens (`/home/box/.geo-keys/`, Fly secrets) | Secrets. Drupal stores only the env var or key-file name (`field_secret_ref`) |
+| Mapbox token in `geocoder.js`, Cesium Ion token in client JS | Flagged in STACK-EVALUATION.md. Move behind a server proxy; never into the CMS |
+| Will's nuke calculator and simulator source | Private code. Only catalog metadata is in Drupal |
+| Sex-offender records, RadioReference data, SPLC/ADL exports | NSOPW link only; RadioReference link only; SPLC/ADL manual exports only |
+| Live feed points (aircraft, ships, quakes) | Hot path stays in the poller snapshots. Drupal holds config, not live data |
+| Private addresses, people | Never stored (no doxxing). Crime layers stay opt-in at county level |

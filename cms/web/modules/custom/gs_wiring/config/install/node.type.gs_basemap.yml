@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: Basemap / imagery
+type: gs_basemap
+description: One choice in the globe's map style menu (street map, satellite, Sentinel-2 ...), with its tile URL, credit and license.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

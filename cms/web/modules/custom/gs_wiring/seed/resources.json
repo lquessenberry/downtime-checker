@@ -1,0 +1,1578 @@
+{
+ "items": [
+  {
+   "id": "textweb-cnn",
+   "label": "CNN",
+   "url": "https://www.cnn.com",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-bbc-news",
+   "label": "BBC News",
+   "url": "https://www.bbc.co.uk/news",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-reuters",
+   "label": "Reuters",
+   "url": "https://www.reuters.com",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-the-guardian",
+   "label": "The Guardian",
+   "url": "https://www.theguardian.com",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-associated-press",
+   "label": "Associated Press",
+   "url": "https://apnews.com",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-al-jazeera",
+   "label": "Al Jazeera",
+   "url": "https://www.aljazeera.com",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-deutsche-welle",
+   "label": "Deutsche Welle",
+   "url": "https://www.dw.com",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-france-24",
+   "label": "France 24",
+   "url": "https://www.france24.com",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-cbc",
+   "label": "CBC",
+   "url": "https://www.cbc.ca",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-abc-australia",
+   "label": "ABC Australia",
+   "url": "https://www.abc.net.au",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-sciencedaily",
+   "label": "ScienceDaily",
+   "url": "https://www.sciencedaily.com",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-phys-org",
+   "label": "Phys.org",
+   "url": "https://phys.org",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-new-scientist",
+   "label": "New Scientist",
+   "url": "https://www.newscientist.com",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-nature",
+   "label": "Nature",
+   "url": "https://www.nature.com",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-science",
+   "label": "Science",
+   "url": "https://www.science.org",
+   "tier": 3,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-quanta-magazine",
+   "label": "Quanta Magazine",
+   "url": "https://www.quantamagazine.org",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-nasa-news",
+   "label": "NASA News",
+   "url": "https://www.nasa.gov",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-noaa",
+   "label": "NOAA",
+   "url": "https://www.noaa.gov",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-usgs",
+   "label": "USGS",
+   "url": "https://www.usgs.gov",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-cdc",
+   "label": "CDC",
+   "url": "https://www.cdc.gov",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-who",
+   "label": "WHO",
+   "url": "https://www.who.int",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-un-news",
+   "label": "UN News",
+   "url": "https://news.un.org",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-reliefweb",
+   "label": "ReliefWeb",
+   "url": "https://reliefweb.int",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-the-conversation",
+   "label": "The Conversation",
+   "url": "https://theconversation.com",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-propublica",
+   "label": "ProPublica",
+   "url": "https://www.propublica.org",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-opensecrets",
+   "label": "OpenSecrets",
+   "url": "https://www.opensecrets.org",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-govtrack",
+   "label": "GovTrack",
+   "url": "https://www.govtrack.us",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-congress-gov",
+   "label": "Congress.gov",
+   "url": "https://www.congress.gov",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-supreme-court",
+   "label": "Supreme Court",
+   "url": "https://www.supremecourt.gov",
+   "tier": 1,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-human-rights-watch",
+   "label": "Human Rights Watch",
+   "url": "https://www.hrw.org",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-amnesty-international",
+   "label": "Amnesty International",
+   "url": "https://www.amnesty.org",
+   "tier": 2,
+   "section": "News, current events, and RSS",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-hacker-news",
+   "label": "Hacker News",
+   "url": "https://news.ycombinator.com",
+   "tier": 2,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [
+    "tech",
+    "aggregator"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "tech"
+    },
+    {
+     "id": "aggregator"
+    }
+   ]
+  },
+  {
+   "id": "textweb-lobsters",
+   "label": "Lobsters",
+   "url": "https://lobste.rs",
+   "tier": 2,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-metafilter",
+   "label": "Metafilter",
+   "url": "https://www.metafilter.com",
+   "tier": 3,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-techdirt",
+   "label": "Techdirt",
+   "url": "https://www.techdirt.com",
+   "tier": 2,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-hackaday",
+   "label": "Hackaday",
+   "url": "https://hackaday.com",
+   "tier": 2,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-brutalist-report",
+   "label": "Brutalist Report",
+   "url": "https://brutalist.report",
+   "tier": 1,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [
+    "text-only",
+    "news"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "text-only"
+    },
+    {
+     "id": "news"
+    }
+   ]
+  },
+  {
+   "id": "textweb-slashdot",
+   "label": "Slashdot",
+   "url": "https://slashdot.org",
+   "tier": 3,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-internet-archive-wayback-machine",
+   "label": "Internet Archive Wayback Machine",
+   "url": "https://web.archive.org",
+   "tier": 1,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [
+    "archive"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "archive"
+    }
+   ]
+  },
+  {
+   "id": "textweb-archive-today",
+   "label": "Archive.today",
+   "url": "https://archive.today",
+   "tier": 2,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-cnn-lite",
+   "label": "CNN Lite",
+   "url": "https://lite.cnn.com",
+   "tier": 2,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [
+    "text-only"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "text-only"
+    }
+   ]
+  },
+  {
+   "id": "textweb-miniflux",
+   "label": "Miniflux",
+   "url": "https://miniflux.app",
+   "tier": 1,
+   "section": "News aggregators, archives, and alternative reading",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-wikipedia",
+   "label": "Wikipedia",
+   "url": "https://www.wikipedia.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [
+    "wiki",
+    "reference"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "wiki"
+    },
+    {
+     "id": "reference"
+    }
+   ]
+  },
+  {
+   "id": "textweb-simple-english-wikipedia",
+   "label": "Simple English Wikipedia",
+   "url": "https://simple.wikipedia.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-wikiquote",
+   "label": "Wikiquote",
+   "url": "https://en.wikiquote.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-wikisource",
+   "label": "Wikisource",
+   "url": "https://en.wikisource.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-wiktionary",
+   "label": "Wiktionary",
+   "url": "https://en.wiktionary.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-wikidata",
+   "label": "Wikidata",
+   "url": "https://www.wikidata.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-kiwix",
+   "label": "Kiwix",
+   "url": "https://www.kiwix.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [
+    "offline"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "offline"
+    }
+   ]
+  },
+  {
+   "id": "textweb-project-gutenberg",
+   "label": "Project Gutenberg",
+   "url": "https://www.gutenberg.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [
+    "books",
+    "public-domain"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "books"
+    },
+    {
+     "id": "public-domain"
+    }
+   ]
+  },
+  {
+   "id": "textweb-standard-ebooks",
+   "label": "Standard Ebooks",
+   "url": "https://standardebooks.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-internet-archive",
+   "label": "Internet Archive",
+   "url": "https://archive.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-open-library",
+   "label": "Open Library",
+   "url": "https://openlibrary.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-pubmed",
+   "label": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-pubmed-central",
+   "label": "PubMed Central",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-doaj",
+   "label": "DOAJ",
+   "url": "https://doaj.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-openstreetmap",
+   "label": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org",
+   "tier": 1,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-semantic-scholar",
+   "label": "Semantic Scholar",
+   "url": "https://www.semanticscholar.org",
+   "tier": 2,
+   "section": "Wikis, encyclopedias, and knowledge bases",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-rfc-editor",
+   "label": "RFC Editor",
+   "url": "https://www.rfc-editor.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [
+    "standards",
+    "rfc"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "standards"
+    },
+    {
+     "id": "rfc"
+    }
+   ]
+  },
+  {
+   "id": "textweb-ietf-datatracker",
+   "label": "IETF Datatracker",
+   "url": "https://datatracker.ietf.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-iana",
+   "label": "IANA",
+   "url": "https://www.iana.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-w3c",
+   "label": "W3C",
+   "url": "https://www.w3.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-mdn-web-docs",
+   "label": "MDN Web Docs",
+   "url": "https://developer.mozilla.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-python-documentation",
+   "label": "Python documentation",
+   "url": "https://docs.python.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-rust-documentation",
+   "label": "Rust documentation",
+   "url": "https://doc.rust-lang.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-go-documentation",
+   "label": "Go documentation",
+   "url": "https://go.dev/doc/",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-linux-kernel",
+   "label": "Linux kernel",
+   "url": "https://www.kernel.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-linux-man-pages",
+   "label": "Linux man-pages",
+   "url": "https://man7.org/linux/man-pages/",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-gnu-coreutils-manual",
+   "label": "GNU coreutils manual",
+   "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-debian",
+   "label": "Debian",
+   "url": "https://www.debian.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-arch-linux",
+   "label": "Arch Linux",
+   "url": "https://archlinux.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-software-heritage",
+   "label": "Software Heritage",
+   "url": "https://www.softwareheritage.org",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-git",
+   "label": "Git",
+   "url": "https://git-scm.com",
+   "tier": 1,
+   "section": "Computing references, standards, and developer documentation",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-wiby",
+   "label": "Wiby",
+   "url": "https://wiby.me",
+   "tier": 1,
+   "section": "Low-bandwidth tools, directories, and searchable services",
+   "tags": [
+    "search",
+    "retro"
+   ],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": [
+    {
+     "id": "search"
+    },
+    {
+     "id": "retro"
+    }
+   ]
+  },
+  {
+   "id": "textweb-marginalia-search",
+   "label": "Marginalia Search",
+   "url": "https://search.marginalia.nu",
+   "tier": 1,
+   "section": "Low-bandwidth tools, directories, and searchable services",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-duckduckgo-lite",
+   "label": "DuckDuckGo Lite",
+   "url": "https://lite.duckduckgo.com",
+   "tier": 1,
+   "section": "Low-bandwidth tools, directories, and searchable services",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-searxng",
+   "label": "SearXNG",
+   "url": "https://searx.be",
+   "tier": 1,
+   "section": "Low-bandwidth tools, directories, and searchable services",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-hacker-news-search",
+   "label": "Hacker News Search",
+   "url": "https://hn.algolia.com",
+   "tier": 2,
+   "section": "Low-bandwidth tools, directories, and searchable services",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-wolframalpha",
+   "label": "WolframAlpha",
+   "url": "https://www.wolframalpha.com",
+   "tier": 3,
+   "section": "Low-bandwidth tools, directories, and searchable services",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-onelook",
+   "label": "OneLook",
+   "url": "https://onelook.com",
+   "tier": 2,
+   "section": "Low-bandwidth tools, directories, and searchable services",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-the-world-factbook",
+   "label": "The World Factbook",
+   "url": "https://www.cia.gov/the-world-factbook/",
+   "tier": 1,
+   "section": "Specialized references, public-interest resources, and offline-friendly material",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-world-bank-data",
+   "label": "World Bank Data",
+   "url": "https://data.worldbank.org",
+   "tier": 1,
+   "section": "Specialized references, public-interest resources, and offline-friendly material",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-our-world-in-data",
+   "label": "Our World in Data",
+   "url": "https://ourworldindata.org",
+   "tier": 1,
+   "section": "Specialized references, public-interest resources, and offline-friendly material",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-openstreetmap-wiki",
+   "label": "OpenStreetMap Wiki",
+   "url": "https://wiki.openstreetmap.org",
+   "tier": 1,
+   "section": "Specialized references, public-interest resources, and offline-friendly material",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-openfoodfacts",
+   "label": "OpenFoodFacts",
+   "url": "https://world.openfoodfacts.org",
+   "tier": 1,
+   "section": "Specialized references, public-interest resources, and offline-friendly material",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-humanitarian-data-exchange",
+   "label": "Humanitarian Data Exchange",
+   "url": "https://data.humdata.org",
+   "tier": 1,
+   "section": "Specialized references, public-interest resources, and offline-friendly material",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-global-forest-watch",
+   "label": "Global Forest Watch",
+   "url": "https://www.globalforestwatch.org",
+   "tier": 2,
+   "section": "Specialized references, public-interest resources, and offline-friendly material",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-atlas-obscura",
+   "label": "Atlas Obscura",
+   "url": "https://www.atlasobscura.com",
+   "tier": 3,
+   "section": "Specialized references, public-interest resources, and offline-friendly material",
+   "tags": [],
+   "notes": "From lquessenberry/textweb data/catalog-250.json v0.1.0.",
+   "tags_ref": []
+  },
+  {
+   "id": "textweb-site-bobcat",
+   "label": "Bobcat",
+   "url": "https://ohmeadhbh.github.io/bobcat/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "lynx",
+    "directory",
+    "text"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "lynx"
+    },
+    {
+     "id": "directory"
+    },
+    {
+     "id": "text"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-greycoder-text-only-news",
+   "label": "Greycoder Text-Only News",
+   "url": "https://greycoder.com/a-list-of-text-only-new-sites/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "news",
+    "directory"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "news"
+    },
+    {
+     "id": "directory"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-1mb-club",
+   "label": "1MB Club",
+   "url": "https://1mb.club/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "directory",
+    "performance"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "directory"
+    },
+    {
+     "id": "performance"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-250kb-club",
+   "label": "250kb Club",
+   "url": "https://250kb.club/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "directory",
+    "performance"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "directory"
+    },
+    {
+     "id": "performance"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-wiby",
+   "label": "Wiby",
+   "url": "https://wiby.me/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "search",
+    "retro",
+    "http"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "search"
+    },
+    {
+     "id": "retro"
+    },
+    {
+     "id": "http"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-frogfind",
+   "label": "FrogFind",
+   "url": "https://frogfind.com/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "proxy",
+    "retro",
+    "search"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "proxy"
+    },
+    {
+     "id": "retro"
+    },
+    {
+     "id": "search"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-the-old-net",
+   "label": "The Old Net",
+   "url": "https://www.theoldnet.com/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "proxy",
+    "retro",
+    "archive"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "proxy"
+    },
+    {
+     "id": "retro"
+    },
+    {
+     "id": "archive"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-protoweb",
+   "label": "Protoweb",
+   "url": "https://protoweb.org/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "proxy",
+    "retro"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "proxy"
+    },
+    {
+     "id": "retro"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-duckduckgo-lite",
+   "label": "DuckDuckGo Lite",
+   "url": "https://duckduckgo.com/lite/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "search",
+    "lynx"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "search"
+    },
+    {
+     "id": "lynx"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-npr-text",
+   "label": "NPR Text",
+   "url": "https://text.npr.org/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "news",
+    "text-only"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "news"
+    },
+    {
+     "id": "text-only"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-cnn-lite",
+   "label": "CNN Lite",
+   "url": "https://lite.cnn.com/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "news"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "news"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-cbc-lite",
+   "label": "CBC Lite",
+   "url": "https://www.cbc.ca/lite/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "news"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "news"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-christian-science-monitor-text",
+   "label": "Christian Science Monitor Text",
+   "url": "https://www.csmonitor.com/layout/set/text/textedition",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "news"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "news"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-brutalist-report",
+   "label": "Brutalist Report",
+   "url": "https://brutalist.report/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "news",
+    "aggregator"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "news"
+    },
+    {
+     "id": "aggregator"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-plaintextsports",
+   "label": "PlainTextSports",
+   "url": "https://plaintextsports.com/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "sports",
+    "text-only"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "sports"
+    },
+    {
+     "id": "text-only"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-wttr-in",
+   "label": "wttr.in",
+   "url": "https://wttr.in/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "weather",
+    "terminal"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "weather"
+    },
+    {
+     "id": "terminal"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-textfiles-com",
+   "label": "textfiles.com",
+   "url": "http://textfiles.com/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "archive",
+    "bbs",
+    "classic"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "archive"
+    },
+    {
+     "id": "bbs"
+    },
+    {
+     "id": "classic"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-first-website",
+   "label": "First Website",
+   "url": "http://info.cern.ch/hypertext/WWW/TheProject.html",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "classic",
+    "history"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "classic"
+    },
+    {
+     "id": "history"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-space-jam-1996",
+   "label": "Space Jam 1996",
+   "url": "https://www.spacejam.com/1996/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "classic",
+    "retro"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "classic"
+    },
+    {
+     "id": "retro"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-hacker-news",
+   "label": "Hacker News",
+   "url": "https://news.ycombinator.com/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "community",
+    "tech"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "community"
+    },
+    {
+     "id": "tech"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-lobsters",
+   "label": "Lobsters",
+   "url": "https://lobste.rs/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "community",
+    "tech"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "community"
+    },
+    {
+     "id": "tech"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-wikipedia-mobile",
+   "label": "Wikipedia Mobile",
+   "url": "https://en.m.wikipedia.org/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "reference"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "reference"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-sdf-org",
+   "label": "SDF.org",
+   "url": "https://sdf.org/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "unix",
+    "community",
+    "tilde"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "unix"
+    },
+    {
+     "id": "community"
+    },
+    {
+     "id": "tilde"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-motherfucking-website",
+   "label": "Motherfucking Website",
+   "url": "https://motherfuckingwebsite.com/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "minimal",
+    "classic"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "minimal"
+    },
+    {
+     "id": "classic"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-best-motherfucking-website",
+   "label": "Best Motherfucking Website",
+   "url": "https://bestmotherfucking.website/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "minimal"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "minimal"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-nocss-club",
+   "label": "nocss.club",
+   "url": "https://nocss.club/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "minimal",
+    "directory"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "minimal"
+    },
+    {
+     "id": "directory"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-awesome-gemini",
+   "label": "Awesome Gemini",
+   "url": "https://github.com/kr1sp1n/awesome-gemini",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "gemini",
+    "directory"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "gemini"
+    },
+    {
+     "id": "directory"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-gemini-protocol",
+   "label": "Gemini Protocol",
+   "url": "https://geminiprotocol.net/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "gemini"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "gemini"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-floodgap-gopher",
+   "label": "Floodgap Gopher",
+   "url": "gopher://gopher.floodgap.com/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "gopher",
+    "directory"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "gopher"
+    },
+    {
+     "id": "directory"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-quux-gopher",
+   "label": "Quux Gopher",
+   "url": "gopher://gopher.quux.org/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "gopher"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "gopher"
+    }
+   ]
+  },
+  {
+   "id": "textweb-site-gemcities",
+   "label": "Gemcities",
+   "url": "https://gemcities.com/",
+   "tier": null,
+   "section": "textweb sites",
+   "tags": [
+    "gemini",
+    "hosting"
+   ],
+   "notes": "From lquessenberry/textweb data/sites.json.",
+   "tags_ref": [
+    {
+     "id": "gemini"
+    },
+    {
+     "id": "hosting"
+    }
+   ]
+  }
+ ]
+}

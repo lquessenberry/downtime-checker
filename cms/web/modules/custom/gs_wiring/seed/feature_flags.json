@@ -1,0 +1,88 @@
+{
+ "items": [
+  {
+   "id": "flag-cms-catalogs",
+   "label": "App reads catalogs from the CMS export",
+   "enabled": true,
+   "scope": "stage_only",
+   "notes": "gs-cms-loader on stage/globalstatus; ?cms=0 turns it off per visit."
+  },
+  {
+   "id": "flag-gating-enforced",
+   "label": "Freemium gating enforced",
+   "enabled": false,
+   "scope": "app",
+   "notes": "When on, layers above the visitor's plan show a lock. Export: gating.enforced."
+  },
+  {
+   "id": "flag-simulator-trial",
+   "label": "Simulators: one free try + preview video",
+   "enabled": false,
+   "scope": "app",
+   "notes": "Uses each simulator's Free trial runs."
+  },
+  {
+   "id": "flag-ads",
+   "label": "Show ads (first tier)",
+   "enabled": false,
+   "scope": "app",
+   "notes": "Off until the basemap/source licenses allow commercial use (EOX, HealthMap)."
+  },
+  {
+   "id": "flag-live-world-news",
+   "label": "LIVE WORLD NEWS category",
+   "enabled": false,
+   "scope": "app",
+   "notes": "14 per-language layers seeded; feeds pending verification."
+  },
+  {
+   "id": "flag-top10-near-you",
+   "label": "GPS 'top 10 near you'",
+   "enabled": false,
+   "scope": "app",
+   "notes": "Global search + nearby list."
+  },
+  {
+   "id": "flag-first-party-analytics",
+   "label": "First-party analytics beacon",
+   "enabled": false,
+   "scope": "app",
+   "notes": "Hashed session, country only, 400-day purge."
+  },
+  {
+   "id": "flag-community-feed",
+   "label": "Community feed uploads",
+   "enabled": true,
+   "scope": "app",
+   "notes": "Opt-in contributor uploads (aircraft, ships, mesh, radio)."
+  },
+  {
+   "id": "flag-probe-mode",
+   "label": "Poller probe mode (GSA_PROBE_MODE)",
+   "enabled": false,
+   "scope": "poller",
+   "notes": "Env var read by router.php; diagnostics only."
+  },
+  {
+   "id": "flag-sdr-dev",
+   "label": "SDR developer mode (localStorage gs_sdr_dev)",
+   "enabled": false,
+   "scope": "app",
+   "notes": "Per-browser developer switch for the SDR popup."
+  },
+  {
+   "id": "flag-inbound-form",
+   "label": "CMS inbound contact form",
+   "enabled": true,
+   "scope": "cms",
+   "notes": "Public /contact-us form creating CRM leads (no emails sent)."
+  },
+  {
+   "id": "flag-payments-live",
+   "label": "Live payments",
+   "enabled": false,
+   "scope": "cms",
+   "notes": "Stays off: manual/test gateway only until Lee signs up a provider."
+  }
+ ]
+}

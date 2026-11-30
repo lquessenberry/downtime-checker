@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_storage_path
+  - node.type.gs_job
+id: node.gs_job.field_storage_path
+field_name: field_storage_path
+entity_type: node
+bundle: gs_job
+label: Snapshot path
+description: 'Where the job writes its output, relative to globalstatus/. <span class="gs-more">Example: <code>data/aircraft.json</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_min_cadence_seconds
+  - node.type.gs_job
+id: node.gs_job.field_min_cadence_seconds
+field_name: field_min_cadence_seconds
+entity_type: node
+bundle: gs_job
+label: Minimum cadence (seconds)
+description: 'The fastest this job may ever run. Set by policy; only raise it. <span class="gs-more">Example: <code>900</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 300
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

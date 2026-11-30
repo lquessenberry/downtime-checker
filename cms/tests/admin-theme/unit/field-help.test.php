@@ -40,7 +40,8 @@ function ok(string $name, bool $pass, string $detail = ''): void {
 $help = new HelpCatalog(new NullBackend('test'));
 $catalog = $help->data();
 $read = static fn (string $f) => Yaml::decode(file_get_contents($f));
-$config = array_merge(glob("$mod/config/install/*.yml"), glob("$mod/config/optional/*.yml"));
+// Every Global Status module's config (gs_core, gs_wiring, gs_crm ...).
+$config = array_merge(glob("$cms/web/modules/custom/gs_*/config/install/*.yml"), glob("$cms/web/modules/custom/gs_*/config/optional/*.yml"));
 
 // 1. Every configured field has help, and its config description matches.
 $fields = [];

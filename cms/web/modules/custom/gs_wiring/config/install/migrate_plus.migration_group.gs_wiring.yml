@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+id: gs_wiring
+label: Global Status wiring
+description: Endpoints, jobs, streams, playlists, basemaps, flags, UI text, grid targets, resources, feeds, licenses and topics (cms/scripts/build_wiring_seed.py).
+source_type: Repo JSON
+module: null
+shared_configuration: null

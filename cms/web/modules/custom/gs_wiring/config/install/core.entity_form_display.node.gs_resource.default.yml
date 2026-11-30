@@ -1,0 +1,76 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_resource.field_machine_name
+  - field.field.node.gs_resource.field_notes
+  - field.field.node.gs_resource.field_section
+  - field.field.node.gs_resource.field_status
+  - field.field.node.gs_resource.field_tags
+  - field.field.node.gs_resource.field_tier
+  - field.field.node.gs_resource.field_url
+  - node.type.gs_resource
+  module:
+  - link
+  - options
+  - text
+id: node.gs_resource.default
+targetEntityType: node
+bundle: gs_resource
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_url:
+    type: link_default
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_tier:
+    type: number
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_section:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_tags:
+    type: entity_reference_autocomplete
+    weight: 4
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

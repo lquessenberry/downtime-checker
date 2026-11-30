@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: Job / cron / runner
+type: gs_job
+description: 'One scheduled task: a poller job, the cron tick, a GitHub Actions schedule or a CMS task.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

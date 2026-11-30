@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_cadence_seconds
+  - node.type.gs_feed
+id: node.gs_feed.field_cadence_seconds
+field_name: field_cadence_seconds
+entity_type: node
+bundle: gs_feed
+label: Fetch cadence (seconds)
+description: 'How often the server re-fetches the feed. 900 (15 minutes) or more. <span class="gs-more">Example: <code>900</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_cache_seconds
+  - node.type.gs_endpoint
+id: node.gs_endpoint.field_cache_seconds
+field_name: field_cache_seconds
+entity_type: node
+bundle: gs_endpoint
+label: Browser cache (seconds)
+description: 'How long browsers and the CDN may keep a copy. Snapshots use 60; static files can use an hour (3600). <span class="gs-more">Example: <code>60</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

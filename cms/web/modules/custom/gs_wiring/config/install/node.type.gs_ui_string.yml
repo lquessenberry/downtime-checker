@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: UI text
+type: gs_ui_string
+description: 'One piece of interface text: a welcome tile title, a credit line, the page title.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

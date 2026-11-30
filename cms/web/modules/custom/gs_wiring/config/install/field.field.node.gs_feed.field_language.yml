@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_language
+  - node.type.gs_feed
+  - taxonomy.vocabulary.gs_language
+id: node.gs_feed.field_language
+field_name: field_language
+entity_type: node
+bundle: gs_feed
+label: Language
+description: 'The feed&#039;s language; it decides which LIVE WORLD NEWS layer shows it. <span class="gs-more">Example: <code>English</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:taxonomy_term
+  handler_settings:
+    target_bundles:
+      gs_language: gs_language
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

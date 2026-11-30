@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_country
+  - node.type.gs_grid_target
+id: node.gs_grid_target.field_country
+field_name: field_country
+entity_type: node
+bundle: gs_grid_target
+label: Country
+description: 'Country or section heading from the source list. <span class="gs-more">Example: <code>United States</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

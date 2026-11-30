@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: Station playlist
+type: gs_playlist
+description: The AM/FM stations saved for one place on the map (the radio dial popup).
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

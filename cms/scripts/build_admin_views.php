@@ -51,6 +51,27 @@ $lists = [
   ],
 ];
 
+// Add-on module lists (only when the module is enabled on the build site).
+$module_lists = [
+  'gs_wiring' => [
+    'gs_admin_wiring' => [
+      'bundles' => ['gs_endpoint', 'gs_job', 'gs_stream', 'gs_playlist', 'gs_basemap', 'gs_feature_flag', 'gs_ui_string', 'gs_grid_target', 'gs_resource', 'gs_feed'],
+      'path' => 'wiring', 'title' => 'Wiring', 'weight' => -5,
+      'fields' => [
+        'field_machine_name' => ['Key', 'string'],
+        'type' => ['Type', 'entity_reference_label'],
+      ],
+    ],
+  ],
+];
+foreach ($module_lists as $module => $defs) {
+  if (\Drupal::moduleHandler()->moduleExists($module)) {
+    foreach ($defs as $id => $def) {
+      $lists[$id] = $def + ['module' => $module];
+    }
+  }
+}
+
 $base = View::load('content');
 foreach ($lists as $id => $def) {
   if ($existing = View::load($id)) {
@@ -64,9 +85,16 @@ foreach ($lists as $id => $def) {
   $opts = &$display['default']['display_options'];
   $opts['title'] = $def['title'];
 
-  // Fixed bundle filter instead of the exposed "Content type" select.
-  $opts['filters']['type']['value'] = [$def['bundle'] => $def['bundle']];
-  $opts['filters']['type']['exposed'] = FALSE;
+  if (!empty($def['bundles'])) {
+    // Several bundles: keep the exposed "Content type" select, reduced to them.
+    $opts['filters']['type']['value'] = array_combine($def['bundles'], $def['bundles']);
+    $opts['filters']['type']['expose']['reduce'] = TRUE;
+  }
+  else {
+    // Fixed bundle filter instead of the exposed "Content type" select.
+    $opts['filters']['type']['value'] = [$def['bundle'] => $def['bundle']];
+    $opts['filters']['type']['exposed'] = FALSE;
+  }
   unset($opts['filters']['langcode']);
 
   // Columns: bulk, title, type-specific fields, status, changed, operations.
@@ -74,6 +102,12 @@ foreach ($lists as $id => $def) {
   $old = $opts['fields'];
   $fields = ['node_bulk_form' => $old['node_bulk_form'], 'title' => $old['title']];
   foreach ($def['fields'] as $name => [$label, $formatter]) {
+    if ($name === 'type') {
+      $f = $template;
+      $f['label'] = $label;
+      $fields['type'] = $f;
+      continue;
+    }
     $f = $template;
     $f['id'] = $name;
     $f['table'] = 'node__' . $name;

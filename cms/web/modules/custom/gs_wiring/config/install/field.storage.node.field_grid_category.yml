@@ -1,0 +1,50 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_grid_category
+field_name: field_grid_category
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: banks-national
+    label: Banks national
+  - value: communications
+    label: Communications
+  - value: food
+    label: Food
+  - value: government-extra
+    label: Government extra
+  - value: institutions
+    label: Institutions
+  - value: military
+    label: Military
+  - value: places
+    label: Places
+  - value: service-sites
+    label: Service sites
+  - value: shipping
+    label: Shipping
+  - value: stores
+    label: Stores
+  - value: transportation
+    label: Transportation
+  - value: utilities-national
+    label: Utilities national
+  - value: weather
+    label: Weather
+  - value: world-exchanges
+    label: World exchanges
+  - value: world-governments
+    label: World governments
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

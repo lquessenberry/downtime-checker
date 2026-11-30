@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: API endpoint
+type: gs_endpoint
+description: One URL the app or the poller serves, like /api/aircraft.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

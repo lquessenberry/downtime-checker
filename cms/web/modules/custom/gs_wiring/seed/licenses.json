@@ -1,0 +1,218 @@
+{
+ "items": [
+  {
+   "id": "public-domain",
+   "label": "Public domain / US Government work",
+   "commercial": true,
+   "url": "https://www.usa.gov/government-works",
+   "aliases": [
+    "public domain",
+    "us gov",
+    "u.s. gov",
+    "noaa",
+    "usgs",
+    "nasa",
+    "public-domain"
+   ]
+  },
+  {
+   "id": "nasa-open-data",
+   "label": "NASA open data",
+   "commercial": true,
+   "url": "https://earthdata.nasa.gov/engage/open-data-services-and-software/data-information-policy",
+   "aliases": [
+    "nasa open"
+   ]
+  },
+  {
+   "id": "odbl-1-0",
+   "label": "Open Database License 1.0 (ODbL)",
+   "commercial": true,
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "aliases": [
+    "odbl",
+    "openstreetmap"
+   ]
+  },
+  {
+   "id": "cc-by-4-0",
+   "label": "Creative Commons Attribution 4.0",
+   "commercial": true,
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "aliases": [
+    "cc by 4.0",
+    "cc-by-4.0",
+    "cc by-4.0",
+    "cc by 4"
+   ]
+  },
+  {
+   "id": "cc-by-sa-4-0",
+   "label": "Creative Commons Attribution-ShareAlike 4.0",
+   "commercial": true,
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "aliases": [
+    "cc by-sa 4",
+    "cc-by-sa-4",
+    "by-sa 4"
+   ]
+  },
+  {
+   "id": "cc-by-sa-2-0",
+   "label": "Creative Commons Attribution-ShareAlike 2.0",
+   "commercial": true,
+   "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "aliases": [
+    "cc by-sa 2.0"
+   ]
+  },
+  {
+   "id": "cc-by-nc-4-0",
+   "label": "Creative Commons Attribution-NonCommercial 4.0",
+   "commercial": false,
+   "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "aliases": [
+    "by-nc 4",
+    "cc by-nc 4",
+    "non-commercial",
+    "noncommercial"
+   ]
+  },
+  {
+   "id": "cc-by-nc-sa-4-0",
+   "label": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0",
+   "commercial": false,
+   "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "aliases": [
+    "by-nc-sa",
+    "eox"
+   ]
+  },
+  {
+   "id": "cc0-1-0",
+   "label": "CC0 1.0 (public domain dedication)",
+   "commercial": true,
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "aliases": [
+    "cc0"
+   ]
+  },
+  {
+   "id": "ogl-uk-3-0",
+   "label": "Open Government Licence v3.0 (UK)",
+   "commercial": true,
+   "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "aliases": [
+    "open government licence",
+    "ogl"
+   ]
+  },
+  {
+   "id": "ogl-canada-2-0",
+   "label": "Open Government Licence - Canada",
+   "commercial": true,
+   "url": "https://open.canada.ca/en/open-government-licence-canada",
+   "aliases": [
+    "open government licence - canada",
+    "ogl-canada"
+   ]
+  },
+  {
+   "id": "esri-terms",
+   "label": "Esri terms of use (proprietary)",
+   "commercial": false,
+   "url": "https://www.esri.com/en-us/legal/terms/full-master-agreement",
+   "aliases": [
+    "esri",
+    "arcgis online"
+   ]
+  },
+  {
+   "id": "mapbox-terms",
+   "label": "Mapbox terms (proprietary)",
+   "commercial": false,
+   "url": "https://www.mapbox.com/legal/tos",
+   "aliases": [
+    "mapbox"
+   ]
+  },
+  {
+   "id": "cesium-ion-terms",
+   "label": "Cesium ion terms (proprietary)",
+   "commercial": false,
+   "url": "https://cesium.com/legal/terms-of-service/",
+   "aliases": [
+    "cesium ion"
+   ]
+  },
+  {
+   "id": "gpl-3-0",
+   "label": "GNU GPL 3.0",
+   "commercial": true,
+   "url": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "aliases": [
+    "gpl"
+   ]
+  },
+  {
+   "id": "mit",
+   "label": "MIT License",
+   "commercial": true,
+   "url": "https://opensource.org/license/mit",
+   "aliases": [
+    "mit license",
+    "(mit)"
+   ]
+  },
+  {
+   "id": "attribution-required",
+   "label": "Free use with attribution (commercial use unconfirmed)",
+   "commercial": false,
+   "url": "",
+   "aliases": [
+    "attribution required",
+    "attribution requested",
+    "with attribution",
+    "free use with attribution"
+   ]
+  },
+  {
+   "id": "check-terms",
+   "label": "Terms not yet checked",
+   "commercial": false,
+   "url": "",
+   "aliases": [
+    "check terms",
+    "check-terms",
+    "unknown",
+    "healthmap",
+    "confirm the provider's terms",
+    "confirm commercial use",
+    "confirm commercial terms",
+    "terms vary",
+    "licences vary"
+   ]
+  },
+  {
+   "id": "link-only",
+   "label": "Link only (never fetched or redistributed)",
+   "commercial": false,
+   "url": "",
+   "aliases": [
+    "link-only",
+    "link only",
+    "link-out only"
+   ]
+  },
+  {
+   "id": "manual-export",
+   "label": "Manual export only",
+   "commercial": false,
+   "url": "",
+   "aliases": [
+    "manual export",
+    "manual-only"
+   ]
+  }
+ ]
+}

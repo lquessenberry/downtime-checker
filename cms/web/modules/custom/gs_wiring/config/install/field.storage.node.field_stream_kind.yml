@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_stream_kind
+field_name: field_stream_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: scanner_system
+    label: Scanner system (trunked radio)
+  - value: websdr
+    label: WebSDR receiver
+  - value: broadcast
+    label: Broadcast radio stream
+  - value: tv
+    label: TV / video stream
+  - value: other
+    label: Other
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

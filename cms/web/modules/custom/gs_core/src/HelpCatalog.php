@@ -41,17 +41,55 @@ final class HelpCatalog {
   }
 
   /**
+   * All catalog files: gs_core's first, then any other custom module's
+   * help/editor-help.yml (gs_wiring, gs_crm ...), merged by bundle.
+   *
+   * @return string[]
+   */
+  public static function paths(): array {
+    $extra = glob(dirname(__DIR__, 2) . '/*/help/editor-help.yml') ?: [];
+    $extra = array_values(array_filter($extra, static fn ($p) => realpath($p) !== realpath(self::path())));
+    sort($extra);
+    return array_merge([self::path()], $extra);
+  }
+
+  /**
+   * Merges module catalogs into the base one (bundles, terms, readonly add up).
+   */
+  public static function merge(array $base, array $more): array {
+    foreach (['bundles', 'terms', 'readonly'] as $key) {
+      foreach ($more[$key] ?? [] as $k => $v) {
+        if ($key === 'bundles' || $key === 'terms') {
+          $base[$key][$k] = ($base[$key][$k] ?? []) + $v;
+        }
+        else {
+          $base[$key][$k] = $v;
+        }
+      }
+    }
+    foreach ($more['common'] ?? [] as $entity => $fields) {
+      $base['common'][$entity] = ($base['common'][$entity] ?? []) + $fields;
+    }
+    return $base;
+  }
+
+  /**
    * The parsed catalog (cached until the file changes).
    */
   public function data(): array {
     if ($this->data === NULL) {
-      $path = self::path();
-      $cid = 'gs_core:help:' . @filemtime($path);
+      $paths = self::paths();
+      $cid = 'gs_core:help:' . md5(implode('|', array_map(static fn ($p) => $p . @filemtime($p), $paths)));
       if ($hit = $this->cache->get($cid)) {
         $this->data = $hit->data;
       }
       else {
-        $this->data = Yaml::decode((string) file_get_contents($path)) ?: [];
+        $data = [];
+        foreach ($paths as $i => $path) {
+          $one = Yaml::decode((string) file_get_contents($path)) ?: [];
+          $data = $i === 0 ? $one : self::merge($data, $one);
+        }
+        $this->data = $data;
         $this->cache->set($cid, $this->data);
       }
     }

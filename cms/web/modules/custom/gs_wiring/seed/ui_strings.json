@@ -1,0 +1,333 @@
+{
+ "items": [
+  {
+   "id": "welcome.tile.sdr.title",
+   "label": "Welcome tile title: sdr",
+   "text": "SDR & MESH",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.sdr.sub",
+   "label": "Welcome tile subtitle: sdr",
+   "text": "Plug in your SDR or mesh radio to see live signals on the map",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.community.title",
+   "label": "Welcome tile title: community",
+   "text": "COMMUNITY FEED",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.community.sub",
+   "label": "Welcome tile subtitle: community",
+   "text": "Live aircraft, ships, mesh and radio pins shared from users' devices",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.transportation.title",
+   "label": "Welcome tile title: transportation",
+   "text": "TRANSPORTATION",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.transportation.sub",
+   "label": "Welcome tile subtitle: transportation",
+   "text": "Live aircraft, ships, airports, FAA TFRs and flight delays",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.livecams.title",
+   "label": "Welcome tile title: livecams",
+   "text": "LIVE CAMS",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.livecams.sub",
+   "label": "Welcome tile subtitle: livecams",
+   "text": "Public road, city, border crossing and volcano cameras",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.space.title",
+   "label": "Welcome tile title: space",
+   "text": "SPACE",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.space.sub",
+   "label": "Welcome tile subtitle: space",
+   "text": "ISS, satellites, aurora and the day / night line",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.weather.title",
+   "label": "Welcome tile title: weather",
+   "text": "WEATHER",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.weather.sub",
+   "label": "Welcome tile subtitle: weather",
+   "text": "Global radar, US weather alerts and hurricanes",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.disasters.title",
+   "label": "Welcome tile title: disasters",
+   "text": "NATURAL DISASTERS",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.disasters.sub",
+   "label": "Welcome tile subtitle: disasters",
+   "text": "Earthquakes, volcanoes, tsunamis, wildfires and disasters",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.floods.title",
+   "label": "Welcome tile title: floods",
+   "text": "FLOODS & WATER",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.floods.sub",
+   "label": "Welcome tile subtitle: floods",
+   "text": "US river gauges in flood and coastal water levels",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.power.title",
+   "label": "Welcome tile title: power",
+   "text": "POWER & COMMUNICATIONS",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.power.sub",
+   "label": "Welcome tile subtitle: power",
+   "text": "Outages, internet, scanners, towers, power grid and GPS jamming",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.emergency.title",
+   "label": "Welcome tile title: emergency",
+   "text": "EMERGENCY SERVICES",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.emergency.sub",
+   "label": "Welcome tile subtitle: emergency",
+   "text": "USA police, sheriff, fire departments and hospitals",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.conflict.title",
+   "label": "Welcome tile title: conflict",
+   "text": "CONFLICT & MILITARY",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.conflict.sub",
+   "label": "Welcome tile subtitle: conflict",
+   "text": "Global conflict tracker and military bases",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.health.title",
+   "label": "Welcome tile title: health",
+   "text": "HEALTH & HUMANITARIAN",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.health.sub",
+   "label": "Welcome tile subtitle: health",
+   "text": "Disease and animal outbreaks, hunger and US air quality",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.firearms.title",
+   "label": "Welcome tile title: firearms",
+   "text": "FIREARMS",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.firearms.sub",
+   "label": "Welcome tile subtitle: firearms",
+   "text": "USA and global gun ownership and carry reciprocity",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.history.title",
+   "label": "Welcome tile title: history",
+   "text": "HISTORY & ARCHAEOLOGY",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.history.sub",
+   "label": "Welcome tile subtitle: history",
+   "text": "Ancient ruins, shipwrecks, battles, explorers and fossil sites",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.environment.title",
+   "label": "Welcome tile title: environment",
+   "text": "ENVIRONMENT & ENERGY",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.environment.sub",
+   "label": "Welcome tile subtitle: environment",
+   "text": "Pollution, nuclear disasters, fracking, Superfund and geoengineering",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.earth.title",
+   "label": "Welcome tile title: earth",
+   "text": "EARTH & OCEANS",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.earth.sub",
+   "label": "Welcome tile subtitle: earth",
+   "text": "Oceans, polar research, climate, biomes and geology",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.government.title",
+   "label": "Welcome tile title: government",
+   "text": "GOVERNMENT & INFRASTRUCTURE",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.government.sub",
+   "label": "Welcome tile subtitle: government",
+   "text": "Borders, government sites, native lands and drone no-fly zones",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.militias.title",
+   "label": "Welcome tile title: militias",
+   "text": "MILITIAS",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.militias.sub",
+   "label": "Welcome tile subtitle: militias",
+   "text": "National, statewide, local and inactive groups",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "welcome.tile.paranormal.title",
+   "label": "Welcome tile title: paranormal",
+   "text": "PARANORMAL",
+   "context": "welcome.js",
+   "max": 40
+  },
+  {
+   "id": "welcome.tile.paranormal.sub",
+   "label": "Welcome tile subtitle: paranormal",
+   "text": "UFO reports and Bigfoot sightings",
+   "context": "welcome.js",
+   "max": 120
+  },
+  {
+   "id": "credit.esri-credit",
+   "label": "Credit: ESRI_CREDIT",
+   "text": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+   "context": "cesium.js",
+   "max": 200
+  },
+  {
+   "id": "credit.basemap.osm",
+   "label": "Basemap credit: osm",
+   "text": "© OpenStreetMap",
+   "context": "cesium.js BASEMAPS",
+   "max": 200
+  },
+  {
+   "id": "credit.basemap.streets",
+   "label": "Basemap credit: streets",
+   "text": "Esri",
+   "context": "cesium.js BASEMAPS",
+   "max": 200
+  },
+  {
+   "id": "credit.basemap.satellite",
+   "label": "Basemap credit: satellite",
+   "text": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+   "context": "cesium.js BASEMAPS",
+   "max": 200
+  },
+  {
+   "id": "credit.basemap.sentinel",
+   "label": "Basemap credit: sentinel",
+   "text": "Sentinel-2 cloudless by EOX",
+   "context": "cesium.js BASEMAPS",
+   "max": 200
+  },
+  {
+   "id": "credit.basemap.marble",
+   "label": "Basemap credit: marble",
+   "text": "NASA Blue Marble",
+   "context": "cesium.js BASEMAPS",
+   "max": 200
+  },
+  {
+   "id": "credit.basemap.night",
+   "label": "Basemap credit: night",
+   "text": "NASA Earth at Night",
+   "context": "cesium.js BASEMAPS",
+   "max": 200
+  },
+  {
+   "id": "credit.basemap.terrain",
+   "label": "Basemap credit: terrain",
+   "text": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+   "context": "cesium.js BASEMAPS",
+   "max": 200
+  },
+  {
+   "id": "site.title",
+   "label": "Page title",
+   "text": "Global Status App",
+   "context": "index.html",
+   "max": 70
+  }
+ ]
+}

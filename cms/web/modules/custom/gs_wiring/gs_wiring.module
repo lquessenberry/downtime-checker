@@ -1,0 +1,41 @@
+<?php
+
+/**
+ * @file
+ * Global Status wiring: seed paths and cadence limits.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityTypeInterface;
+
+/**
+ * Implements hook_migration_plugins_alter().
+ *
+ * gs_wiring seed migrations name their JSON relative to the module.
+ */
+function gs_wiring_migration_plugins_alter(array &$migrations): void {
+  $base = dirname(__FILE__) . '/seed/';
+  foreach ($migrations as &$migration) {
+    if (($migration['migration_group'] ?? '') !== 'gs_wiring') {
+      continue;
+    }
+    foreach ($migration['source']['urls'] ?? [] as $i => $url) {
+      if (!str_starts_with($url, '/') && !str_contains($url, '://')) {
+        $migration['source']['urls'][$i] = $base . basename($url);
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_bundle_field_info_alter().
+ *
+ * Cadence and request-budget limits are entity constraints, so they hold for
+ * forms, migrations and any future API writes alike.
+ */
+function gs_wiring_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
+  if ($entity_type->id() === 'node' && in_array($bundle, ['gs_job', 'gs_feed'], TRUE) && isset($fields['field_cadence_seconds'])) {
+    $fields['field_cadence_seconds']->addConstraint('GsCadenceLimit', []);
+  }
+}

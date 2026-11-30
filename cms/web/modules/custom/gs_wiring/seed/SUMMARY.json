@@ -1,0 +1,14 @@
+{
+ "jobs": 30,
+ "endpoints": 42,
+ "streams": 611,
+ "playlists": 2586,
+ "basemaps": 9,
+ "feature_flags": 12,
+ "ui_strings": 47,
+ "grid_targets": 1215,
+ "resources": 119,
+ "feeds": 7,
+ "licenses": 20,
+ "topics": 54
+}

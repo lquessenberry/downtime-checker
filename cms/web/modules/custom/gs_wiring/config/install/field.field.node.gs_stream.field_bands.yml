@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_bands
+  - node.type.gs_stream
+id: node.gs_stream.field_bands
+field_name: field_bands
+entity_type: node
+bundle: gs_stream
+label: Bands / frequencies
+description: 'One band or frequency range per line, as the receiver lists it. <span class="gs-more">Example: <code>0.000–29.160 MHz · Mini-Whip</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: Feature flag
+type: gs_feature_flag
+description: An on/off switch for an app, poller or CMS feature (gating, ads, news, trial runs).
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false
