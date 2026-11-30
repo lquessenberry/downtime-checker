@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Simulator timeline step
+type: gs_sim_step
+description: One step on a simulator's timeline (Day 1, Week 2, Month 1 ...).
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

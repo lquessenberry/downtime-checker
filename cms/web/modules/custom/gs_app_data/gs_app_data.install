@@ -33,6 +33,7 @@ function gs_app_data_sync(): array {
   $out = gs_app_data_import_missing_config();
   $out = array_merge($out, gs_app_data_form_components());
   $out = array_merge($out, gs_app_data_seed());
+  $out = array_merge($out, gs_app_data_seed_sims());
   \Drupal::service('gs_core.export_scheduler')->markDirty();
   return $out;
 }
@@ -224,4 +225,145 @@ function gs_app_data_seed(): array {
     }
   }
   return $out;
+}
+
+/**
+ * Seeds simulator rings, stages, timeline steps and historic places.
+ *
+ * Chemical, biological and disease content comes from seed/sim_items.json
+ * (built from the app's sims/items by build_sim_seed.py); nuclear weapons'
+ * places come from each weapon's parameters JSON. Missing rows only.
+ */
+function gs_app_data_seed_sims(): array {
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  $seedFile = \Drupal::service('extension.list.module')->getPath('gs_app_data') . '/seed/sim_items.json';
+  $items = is_file($seedFile) ? (json_decode((string) file_get_contents($seedFile), TRUE)['items'] ?? []) : [];
+  $sims = [];
+  foreach ($nodes->loadByProperties(['type' => 'gs_simulator']) as $n) {
+    $sims[(string) $n->get('field_machine_name')->value] = $n;
+  }
+  $existing = [];
+  // Keys are "<simulator>:<ring|stage|step|place>-<id>" so they stay unique across node types
+  // (the UniqueField constraint is per entity type, and a ring and a stage may share an id).
+  $q = \Drupal::database()->select('node__field_machine_name', 'm')->fields('m', ['bundle', 'field_machine_name_value'])
+    ->condition('m.bundle', ['gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place'], 'IN');
+  foreach ($q->execute() as $r) {
+    $existing[$r->bundle . '|' . $r->field_machine_name_value] = TRUE;
+  }
+  $counts = ['gs_sim_ring' => 0, 'gs_sim_stage' => 0, 'gs_sim_step' => 0, 'gs_sim_place' => 0];
+  $make = static function (string $bundle, string $key, string $title, array $values) use ($nodes, &$existing, &$counts): void {
+    if (isset($existing["$bundle|$key"])) {
+      return;
+    }
+    $nodes->create(['type' => $bundle, 'title' => mb_substr($title !== '' ? $title : $key, 0, 255), 'uid' => 1, 'status' => 1,
+      'field_machine_name' => $key, 'field_status' => 'active'] + $values)->save();
+    $existing["$bundle|$key"] = TRUE;
+    $counts[$bundle]++;
+  };
+  $place = static function (string $simKey, int $sid, int $i, array $p, string $kind) use ($make): void {
+    $make('gs_sim_place', "$simKey:place-$i", (string) ($p['name'] ?? $p['place'] ?? ''), [
+      'field_simulator' => $sid, 'field_place_kind' => $kind,
+      'field_geo' => \sprintf('POINT (%F %F)', (float) $p['lon'], (float) $p['lat']),
+      'field_place' => mb_substr((string) ($p['place'] ?? ''), 0, 255), 'field_date_label' => mb_substr((string) ($p['years'] ?? ''), 0, 255),
+      'field_summary' => (string) ($p['summary'] ?? ''), 'field_weight' => $i,
+    ]);
+  };
+  $filled = 0;
+  foreach ($items as $it) {
+    $sim = $sims[$it['id']] ?? NULL;
+    if (!$sim) {
+      continue;
+    }
+    $sid = (int) $sim->id();
+    $k = $it['id'];
+    $changed = FALSE;
+    foreach (['field_treated_cfr' => 'treated_cfr', 'field_untreated_cfr' => 'untreated_cfr'] as $f => $src) {
+      if ($sim->hasField($f) && $sim->get($f)->isEmpty() && isset($it[$src])) {
+        $sim->set($f, $it[$src]);
+        $changed = TRUE;
+      }
+    }
+    if ($changed) {
+      $sim->setNewRevision(TRUE);
+      $sim->setRevisionLogMessage('gs_app_data: treated/untreated case fatality from sims/items (empty fields only).');
+      $sim->save();
+      $filled++;
+    }
+    foreach ($it['rings'] as $i => $r) {
+      $make('gs_sim_ring', "$k:ring-{$r['id']}", (string) $r['label'], ['field_simulator' => $sid, 'field_ring_radius' => $r['r'],
+        'field_ring_share' => $r['share'] ?? NULL, 'field_color' => $r['color'], 'field_zone_text' => (string) ($r['meaning'] ?? ''), 'field_weight' => $i]);
+    }
+    foreach ($it['stages'] as $i => $st) {
+      $make('gs_sim_stage', "$k:stage-{$st['id']}", (string) $st['label'], ['field_simulator' => $sid, 'field_stage_when' => mb_substr((string) ($st['when'] ?? ''), 0, 255),
+        'field_stage_ring' => (string) ($st['zone'] ?? ''), 'field_zone_text' => (string) ($st['text'] ?? ''),
+        'field_untreated_remaining' => mb_substr((string) ($st['untreated_remaining'] ?? ''), 0, 255), 'field_weight' => $i]);
+    }
+    foreach ($it['steps'] as $i => $t) {
+      $e = $t['estimate'] ?? [];
+      $make('gs_sim_step', "$k:step-{$t['id']}", (string) $t['label'], ['field_simulator' => $sid, 'field_day' => (int) ($t['day'] ?? 0),
+        'field_zone_text' => (string) ($t['caption'] ?? ''),
+        'field_treated_infections' => $e['treated']['infections'] ?? NULL, 'field_treated_deaths' => $e['treated']['deaths'] ?? NULL,
+        'field_untreated_infections' => $e['untreated']['infections'] ?? NULL, 'field_untreated_deaths' => $e['untreated']['deaths'] ?? NULL,
+        'field_cohorts' => json_encode((object) ($t['cohorts'] ?? []), JSON_UNESCAPED_SLASHES),
+        'field_ring_sizes' => json_encode((object) ($t['sizes'] ?? []), JSON_UNESCAPED_SLASHES), 'field_weight' => $i]);
+    }
+    foreach ($it['places'] as $i => $p) {
+      $place($k, $sid, $i, $p, $p['kind'] ?? 'history');
+    }
+  }
+  // Nuclear weapons: historic places from the parameters JSON.
+  foreach ($sims as $key => $sim) {
+    if ($sim->get('field_hazard_mode')->value !== 'nuclear') {
+      continue;
+    }
+    $p = json_decode((string) $sim->get('field_parameters')->value, TRUE) ?: [];
+    foreach (array_values((array) ($p['history'] ?? [])) as $i => $h) {
+      if (!is_array($h) || !is_numeric($h['lat'] ?? NULL) || !is_numeric($h['lon'] ?? NULL)) {
+        continue;
+      }
+      $name = (string) ($h['name'] ?? '');
+      $kind = preg_match('/design|assembly|development|laborator/i', $name) ? 'design'
+        : (preg_match('/test|burst|shot|detonation|explosion/i', $name . ' ' . ($h['summary'] ?? '')) ? 'test_site' : 'history');
+      $place($key, (int) $sim->id(), $i, $h, $kind);
+    }
+  }
+  $out = [];
+  foreach ($counts as $b => $c) {
+    if ($c) {
+      $out[] = "seeded $c $b";
+    }
+  }
+  if ($filled) {
+    $out[] = "filled case fatality on $filled simulators";
+  }
+  return $out;
+}
+
+/**
+ * Simulator rings, stages, timeline steps, historic places; treated/untreated outcomes.
+ */
+function gs_app_data_update_11001(): string {
+  $out = gs_app_data_sync();
+  $out[] = gs_app_data_refresh_optional('views.view.gs_admin_app_data');
+  $out[] = gs_app_data_refresh_optional('tour.tour.gs_app_data');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
+}
+
+/**
+ * Re-imports one shipped optional config object over the active copy, keeping its UUID.
+ */
+function gs_app_data_refresh_optional(string $name): string {
+  $dir = \Drupal::service('extension.list.module')->getPath('gs_app_data') . '/config/optional';
+  $data = (new \Drupal\Core\Config\FileStorage($dir))->read($name);
+  if (!$data) {
+    return '';
+  }
+  $config = \Drupal::configFactory()->getEditable($name);
+  if ($config->isNew()) {
+    return '';
+  }
+  $data['uuid'] = $config->get('uuid');
+  $config->setData($data)->save(TRUE);
+  \Drupal::service('router.builder')->setRebuildNeeded();
+  return "refreshed $name";
 }

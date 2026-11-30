@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Simulator historic place
+type: gs_sim_place
+description: 'A historic place pinned while a simulator is open: a test site, where a weapon was used or designed, where a disease was first found, or a country with a programme.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

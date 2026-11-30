@@ -27,6 +27,7 @@ $one = static function (string $bundle, string $key) use ($nodes) {
   $hit = $nodes->loadByProperties(['type' => $bundle, 'field_machine_name' => $key]);
   return reset($hit) ?: NULL;
 };
+\Drupal::moduleHandler()->loadInclude('gs_app_data', 'install');
 $exporter = \Drupal::service('gs_core.app_exporter');
 $nuke = static fn (): array => json_decode(json_encode($exporter->build()['files']['nuke']), TRUE);
 
@@ -107,6 +108,42 @@ foreach (['/jsonapi/node/gs_blast_zone', '/jsonapi/node/gs_nuke_preset', '/jsona
 foreach (['/admin/config/content/nuke-simulator', '/admin/content/app-data'] as $path) {
   $r = $k->handle(Request::create($path, 'GET'));
   $ok("$path is closed to visitors", in_array($r->getStatusCode(), [403, 404], TRUE), (string) $r->getStatusCode());
+}
+
+// 7. Chemical, biological and disease simulators (rings, stages, timeline, places).
+$sims = static fn (): array => json_decode(json_encode($exporter->build()['files']['sims']), TRUE);
+$count4 = [];
+foreach (['gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place'] as $b) {
+  $count4[$b] = (int) $nodes->getQuery()->accessCheck(FALSE)->condition('type', $b)->count()->execute();
+}
+$ok('rings, stages and steps seeded from the app items', $count4['gs_sim_ring'] === 144 && $count4['gs_sim_stage'] === 240 && $count4['gs_sim_step'] === 240, json_encode($count4));
+$ok('historic places seeded for agents and weapons', $count4['gs_sim_place'] >= 250, (string) $count4['gs_sim_place']);
+$again = gs_app_data_seed_sims();
+$ok('sim seeding is idempotent', $again === [], json_encode($again));
+$s = $sims();
+$ok('sims.json lists 48 chemical, biological and disease simulators', count($s['simulators']) === 48, (string) count($s['simulators']));
+$by = array_column($s['simulators'], NULL, 'key');
+$an = $by['anthrax-inhalational'] ?? NULL;
+$ok('anthrax: 3 rings, 5 stages, 5 steps, places', $an && count($an['rings']) === 3 && count($an['stages']) === 5 && count($an['steps']) === 5 && count($an['places']) > 0);
+$ok('stage and ring keys drop their prefixes', $an && $an['stages'][0]['key'] === 'exposure' && $an['rings'][0]['key'] === 'site', json_encode([$an['stages'][0]['key'] ?? NULL, $an['rings'][0]['key'] ?? NULL]));
+$ok('timeline steps are in day order with ring sizes', $an && array_column($an['steps'], 'day') === array_values(array_unique(array_column($an['steps'], 'day'))) && ($an['steps'][1]['ring_sizes']['site'] ?? NULL) == 0.2);
+$withCfr = array_filter($s['simulators'], static fn ($x) => $x['treated_cfr_pct'] !== NULL && $x['untreated_cfr_pct'] !== NULL);
+$ok('treated and untreated case fatality on simulators that have it', count($withCfr) >= 15, (string) count($withCfr));
+$ok('no spread-model internals in sims.json', !preg_match('/"(formula|r0|contact_rate|model)"/i', json_encode($s)));
+$ring = $one('gs_sim_ring', 'anthrax-inhalational:ring-site');
+$ring->set('field_status', 'paused')->save();
+$ok('a paused ring leaves sims.json', !in_array('site', array_column($sims()['simulators'][array_search('anthrax-inhalational', array_column($sims()['simulators'], 'key'))]['rings'], 'key'), TRUE));
+$ring->set('field_status', 'active')->save();
+$lbPlaces = array_column($nuke()['weapons'], 'places', 'key')['nuke-little-boy'] ?? [];
+$ok('Little Boy places come from managed places, with a kind', $lbPlaces && isset($lbPlaces[0]['kind']));
+$pl = $one('gs_sim_place', 'nuke-little-boy:place-0');
+$was = $pl->get('field_summary')->value;
+$pl->set('field_summary', 'Edited in the CMS.')->save();
+$ok('editing a place reaches nuke.json', (array_column($nuke()['weapons'], 'places', 'key')['nuke-little-boy'][0]['summary'] ?? '') === 'Edited in the CMS.');
+$pl->set('field_summary', $was)->save();
+foreach (['/jsonapi/node/gs_sim_ring', '/jsonapi/node/gs_sim_place'] as $path) {
+  $r = $k->handle(Request::create($path, 'GET'));
+  $ok("$path is not exposed", $r->getStatusCode() === 404, (string) $r->getStatusCode());
 }
 
 echo "1..$count\n";

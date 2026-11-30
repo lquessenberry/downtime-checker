@@ -153,11 +153,12 @@ $module_lists = [
   ],
   'gs_app_data' => [
     'gs_admin_app_data' => [
-      'bundles' => ['gs_blast_zone', 'gs_nuke_preset'],
+      'bundles' => ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place'],
       'path' => 'app-data', 'title' => 'App data', 'weight' => 8,
       'fields' => [
         'field_machine_name' => ['Key', 'string'],
         'type' => ['Type', 'entity_reference_label'],
+        'field_simulator' => ['Simulator', 'entity_reference_label'],
         'field_status' => ['In export', 'list_default'],
       ],
     ],

@@ -15,7 +15,7 @@ tips:
     id: intro
     plugin: text
     label: Data the globe's panels read
-    body: 'App data holds what Will''s front end needs that is not a layer or a source: the Nuke Simulator''s damage rings and hypothetical yields. Every edit ships in the next export (nuke.json under /api/v1).'
+    body: 'App data holds what Will''s front end needs that is not a layer or a source: the Nuke Simulator''s damage rings and hypothetical yields, and each chemical, biological or disease simulator''s rings, stages, day-by-day timeline and historic places. Every edit ships in the next export (nuke.json and sims.json under /api/v1).'
     weight: 1
     position: bottom
     selector: h1.gs-title
@@ -27,11 +27,19 @@ tips:
     weight: 2
     position: bottom
     selector: .gs-view__filters
+  agents:
+    id: agents
+    plugin: text
+    label: Agents and diseases grow over days
+    body: 'Simulator ring, stage and timeline step rows belong to one simulator (see the Simulator column). Steps set how far each ring has grown on that day and illustrative counts with and without care. Historic places are the pins shown when a simulator starts, for weapons too. Figures are for public education, not predictions.'
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
   table:
     id: table
     plugin: text
     label: Percentages by distance, never totals
     body: 'Each ring states the share of people inside it who are killed or injured, with a public source. The app works out each ring''s radius from the yield, burst type and height. Historic weapons are on the Simulators list (mode Nuclear), with yield, burst type and default height fields.'
-    weight: 3
+    weight: 4
     position: top
     selector: .gs-table-scroll

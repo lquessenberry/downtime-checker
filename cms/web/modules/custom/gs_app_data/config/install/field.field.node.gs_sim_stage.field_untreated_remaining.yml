@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_untreated_remaining
+  - node.type.gs_sim_stage
+id: node.gs_sim_stage.field_untreated_remaining
+field_name: field_untreated_remaining
+entity_type: node
+bundle: gs_sim_stage
+label: Time left untreated
+description: 'How long an untreated person has from this stage, in plain words. Leave empty when it does not apply. <span class="gs-more">Example: <code>~10 to 21 days</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

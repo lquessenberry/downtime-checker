@@ -18,10 +18,13 @@ use Drupal\gs_core\Export\FieldReader;
 final class AppDataExport {
 
   /** Node bundles whose edits re-run the export. */
-  public const BUNDLES = ['gs_blast_zone', 'gs_nuke_preset'];
+  public const BUNDLES = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place'];
 
   /** Bundles whose machine name must be unique. */
-  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset'];
+  public const KEYED = ['gs_blast_zone', 'gs_nuke_preset', 'gs_sim_ring', 'gs_sim_stage', 'gs_sim_step', 'gs_sim_place'];
+
+  /** Per-simulator historic places, built once per export. */
+  private ?array $placeCache = NULL;
 
   public function __construct(
     private readonly FieldReader $read,
@@ -30,6 +33,7 @@ final class AppDataExport {
 
   public function alter(array &$files): void {
     $files['nuke'] = $this->nuke();
+    $files['sims'] = $this->sims();
   }
 
   /**
@@ -73,7 +77,7 @@ final class AppDataExport {
         'class' => $str($class, $nid) ?: NULL,
         'source_url' => AppExporter::publicUrl($url[$nid] ?? NULL),
         'weight' => $num($weight, $nid),
-        'places' => self::places($params[$nid] ?? NULL),
+        'places' => $this->placesFor($nid) ?? self::places($params[$nid] ?? NULL),
       ];
     }
     usort($weapons, static fn ($a, $b) => [$a['weight'] ?? PHP_INT_MAX, $a['yield_kt'] ?? INF, $a['name']] <=> [$b['weight'] ?? PHP_INT_MAX, $b['yield_kt'] ?? INF, $b['name']]);
@@ -153,6 +157,132 @@ final class AppDataExport {
   }
 
   /**
+   * Places managed as gs_sim_place for one simulator, or NULL when it has none.
+   */
+  private function placesFor(int $sid): ?array {
+    if ($this->placeCache === NULL) {
+      $this->placeCache = [];
+      $sim = $this->read->single('node', 'field_simulator', 'target_id');
+      $kind = $this->read->single('node', 'field_place_kind');
+      $lat = $this->read->single('node', 'field_geo', 'lat');
+      $lon = $this->read->single('node', 'field_geo', 'lon');
+      $place = $this->read->single('node', 'field_place');
+      $years = $this->read->single('node', 'field_date_label');
+      $summary = $this->read->single('node', 'field_summary');
+      $weight = $this->read->single('node', 'field_weight');
+      $status = $this->read->single('node', 'field_status');
+      $rows = [];
+      foreach ($this->read->base('node', 'gs_sim_place') as $nid => $n) {
+        if (!isset($sim[$nid]) || !in_array((string) ($status[$nid] ?? 'active'), ['active', ''], TRUE)) {
+          continue;
+        }
+        if (!is_numeric($lat[$nid] ?? NULL) || !is_numeric($lon[$nid] ?? NULL)) {
+          continue;
+        }
+        $rows[(int) $sim[$nid]][] = [(int) ($weight[$nid] ?? 0), [
+          'name' => $n['label'],
+          'kind' => (string) ($kind[$nid] ?? 'history'),
+          'place' => AppExporter::plain($place[$nid] ?? ''),
+          'lat' => round((float) $lat[$nid], 5),
+          'lon' => round((float) $lon[$nid], 5),
+          'years' => AppExporter::plain($years[$nid] ?? ''),
+          'summary' => AppExporter::plain($summary[$nid] ?? ''),
+        ]];
+      }
+      foreach ($rows as $sid => $list) {
+        usort($list, static fn ($a, $b) => $a[0] <=> $b[0]);
+        $this->placeCache[$sid] = array_column($list, 1);
+      }
+    }
+    return $this->placeCache[$sid] ?? NULL;
+  }
+
+  /**
+   * Chemical, biological and disease simulators: rings, stages, timeline, outcomes, places.
+   *
+   * @return array<string, mixed>
+   */
+  public function sims(): array {
+    $mn = $this->read->single('node', 'field_machine_name');
+    $mode = $this->read->single('node', 'field_hazard_mode');
+    $sim = $this->read->single('node', 'field_simulator', 'target_id');
+    $status = $this->read->single('node', 'field_status');
+    $weight = $this->read->single('node', 'field_weight');
+    $text = $this->read->single('node', 'field_zone_text');
+    $color = $this->read->single('node', 'field_color');
+    $tcfr = $this->read->single('node', 'field_treated_cfr');
+    $ucfr = $this->read->single('node', 'field_untreated_cfr');
+    $num = static fn (array $m, int $id): int|float|null => isset($m[$id]) && $m[$id] !== '' ? $m[$id] + 0 : NULL;
+    $local = static function (string $key): string {
+      $i = strpos($key, ':');
+      $key = $i === FALSE ? $key : substr($key, $i + 1);
+      return (string) preg_replace('/^(ring|stage|step)-/', '', $key);
+    };
+    $active = static fn (int $id): bool => in_array((string) ($status[$id] ?? 'active'), ['active', ''], TRUE);
+    $out = [];
+    foreach ($this->read->base('node', 'gs_simulator') as $nid => $n) {
+      if (!in_array($mode[$nid] ?? '', ['chembio', 'disease'], TRUE)) {
+        continue;
+      }
+      $out[$nid] = ['key' => (string) ($mn[$nid] ?? ''), 'name' => $n['label'], 'mode' => (string) $mode[$nid],
+        'treated_cfr_pct' => $num($tcfr, $nid), 'untreated_cfr_pct' => $num($ucfr, $nid),
+        'rings' => [], 'stages' => [], 'steps' => [], 'places' => $this->placesFor($nid) ?? []];
+    }
+    $collect = function (string $bundle, string $list, callable $row) use (&$out, $sim, $active, $weight, $mn, $local): void {
+      foreach ($this->read->base('node', $bundle) as $nid => $n) {
+        $sid = (int) ($sim[$nid] ?? 0);
+        if (!isset($out[$sid]) || !$active($nid)) {
+          continue;
+        }
+        $out[$sid][$list][] = ['_w' => (int) ($weight[$nid] ?? 0), 'key' => $local((string) ($mn[$nid] ?? '')), 'label' => $n['label']] + $row($nid);
+      }
+    };
+    $r = $this->read->single('node', 'field_ring_radius');
+    $sh = $this->read->single('node', 'field_ring_share');
+    $collect('gs_sim_ring', 'rings', fn (int $id) => ['radius' => $num($r, $id), 'share' => $num($sh, $id),
+      'color' => preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) ($color[$id] ?? '')) ? (string) $color[$id] : NULL, 'text' => AppExporter::plain($text[$id] ?? '')]);
+    $when = $this->read->single('node', 'field_stage_when');
+    $ring = $this->read->single('node', 'field_stage_ring');
+    $left = $this->read->single('node', 'field_untreated_remaining');
+    $collect('gs_sim_stage', 'stages', fn (int $id) => ['when' => (string) ($when[$id] ?? ''), 'ring' => (string) ($ring[$id] ?? ''),
+      'text' => AppExporter::plain($text[$id] ?? ''), 'untreated_remaining' => ($left[$id] ?? '') !== '' ? (string) $left[$id] : NULL]);
+    $day = $this->read->single('node', 'field_day');
+    $ti = $this->read->single('node', 'field_treated_infections');
+    $td = $this->read->single('node', 'field_treated_deaths');
+    $ui = $this->read->single('node', 'field_untreated_infections');
+    $ud = $this->read->single('node', 'field_untreated_deaths');
+    $co = $this->read->single('node', 'field_cohorts');
+    $sz = $this->read->single('node', 'field_ring_sizes');
+    $collect('gs_sim_step', 'steps', fn (int $id) => ['day' => (int) ($day[$id] ?? 0), 'text' => AppExporter::plain($text[$id] ?? ''),
+      'treated' => ['infections' => $num($ti, $id), 'deaths' => $num($td, $id)],
+      'untreated' => ['infections' => $num($ui, $id), 'deaths' => $num($ud, $id)],
+      'cohorts' => (object) array_filter((array) (json_decode((string) ($co[$id] ?? ''), TRUE) ?: []), 'is_string'),
+      'ring_sizes' => (object) array_map(static fn ($v) => max(0, min(1, (float) $v)),
+        array_filter((array) (json_decode((string) ($sz[$id] ?? ''), TRUE) ?: []), 'is_numeric'))]);
+    foreach ($out as &$s) {
+      foreach (['rings', 'stages'] as $l) {
+        usort($s[$l], static fn ($a, $b) => [$a['_w'], $a['key']] <=> [$b['_w'], $b['key']]);
+      }
+      usort($s['steps'], static fn ($a, $b) => [$a['day'], $a['_w']] <=> [$b['day'], $b['_w']]);
+      foreach (['rings', 'stages', 'steps'] as $l) {
+        $s[$l] = array_map(static function ($x) {
+          unset($x['_w']);
+          return $x;
+        }, $s[$l]);
+      }
+    }
+    unset($s);
+    $list = array_values($out);
+    usort($list, static fn ($a, $b) => strcmp($a['key'], $b['key']));
+    return [
+      '$schema' => 'schema/sims.schema.json',
+      'schema_version' => 1,
+      'note' => 'Illustrative figures for public education, not predictions. Rings grow by timeline step; the spread model stays in the app.',
+      'simulators' => $list,
+    ];
+  }
+
+  /**
    * Historic places (tests, use, design sites) from a simulator's parameters JSON.
    *
    * @return list<array{name: string, place: string, lat: float, lon: float, years: string, summary: string}>
@@ -171,6 +301,7 @@ final class AppDataExport {
       }
       $out[] = [
         'name' => AppExporter::plain($h['name'] ?? ''),
+        'kind' => 'history',
         'place' => AppExporter::plain($h['place'] ?? ''),
         'lat' => round($lat, 5),
         'lon' => round($lon, 5),

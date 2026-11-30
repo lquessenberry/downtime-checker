@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Simulator stage
+type: gs_sim_stage
+description: 'One stage of illness or exposure in a simulator, like Incubation or Severe signs: when it happens, which ring it belongs to and what people experience.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

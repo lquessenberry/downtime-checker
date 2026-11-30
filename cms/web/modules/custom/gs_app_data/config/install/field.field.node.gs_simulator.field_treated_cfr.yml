@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_treated_cfr
+  - node.type.gs_simulator
+id: node.gs_simulator.field_treated_cfr
+field_name: field_treated_cfr
+entity_type: node
+bundle: gs_simulator
+label: Deaths with care (%)
+description: 'Share of cases who die with medical care and control measures, as a percent. Shown as the treated outcome. <span class="gs-more">Example: <code>0.9</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: 100
+  prefix: ''
+  suffix: ''
+field_type: float

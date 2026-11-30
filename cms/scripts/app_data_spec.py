@@ -19,6 +19,13 @@ BURST = ("field_burst_type", "list_string", "Burst type", {"list": "burst_type"}
 ALT = ("field_burst_altitude_m", "integer", "Default burst height (metres)", {"min": 0},
        H("Height above the ground for an airburst. Leave empty and the simulator uses the height that spreads 5 psi furthest for this yield. Ignored for ground bursts.", 580))
 
+SIM = ("field_simulator", "entity_reference", "Simulator", {"target": ("node", ["gs_simulator"]), "required": True},
+       H("The simulator (weapon, chemical, biological agent or disease) this belongs to.", "COVID-19"))
+TEXT = ("field_zone_text", "string_long", "Text", {},
+        H("Plain sentences shown to visitors. No HTML.", "Patients are isolated and given supportive care."))
+PCT = lambda name, label, help, ex: (name, "float", label, {"min": 0, "max": 100}, H(help, ex))
+COUNT = lambda name, label, help: (name, "integer", label, {"min": 0}, H(help, 137))
+
 APP_DATA = {
     "group": "gs_app_data", "group_label": "Global Status app data",
     "group_description": "Simulator catalogs, layer counts, ticker, station links, alert categories and the ideas backlog.",
@@ -29,6 +36,8 @@ APP_DATA = {
                           ("hypothetical", "Hypothetical")],
         "blast_effect": [("fireball", "Fireball"), ("overpressure", "Blast overpressure"), ("thermal", "Thermal (burns)"),
                          ("radiation", "Prompt radiation")],
+        "place_kind": [("history", "History (event or use)"), ("origin", "Origin or discovery"), ("possession", "Country with a programme or stockpile"),
+                       ("test_site", "Test site"), ("design", "Design or production site")],
         "threshold_unit": [("none", "None (fireball edge)"), ("psi", "psi (overpressure)"), ("cal_cm2", "cal/cm² (heat)"),
                            ("rem", "rem (radiation dose)")],
     },
@@ -42,6 +51,8 @@ APP_DATA = {
             ("field_weapon_status", "list_string", "Weapon status", {"list": "weapon_status"},
              H("Whether it is in service, retired, a test device or an estimate. Sorts the weapon list and labels each entry.", "retired")),
             REF_URL,
+            PCT("field_treated_cfr", "Deaths with care (%)", "Share of cases who die with medical care and control measures, as a percent. Shown as the treated outcome.", 0.9),
+            PCT("field_untreated_cfr", "Deaths without care (%)", "Share of cases who die without care, as a percent. Shown as the untreated outcome.", 0.9),
         ],
     },
     "node_types": {
@@ -67,6 +78,55 @@ APP_DATA = {
                  H("One or two plain sentences shown when a visitor taps the ring.", "Most buildings collapse. About half the people here are killed.")),
                 WEIGHT, REF_URL, STATUS, NOTES,
             ]},
+        "gs_sim_ring": {
+            "label": "Simulator ring",
+            "intro": "One ring drawn around the starting point of a chemical, biological or disease simulation, like Isolation & care or Contact tracing. Sizes are relative (0 to 1) and the app scales them. Rings grow over time with the simulator's timeline steps.",
+            "checklist": ["Rings show how a response is organized, not a measured distance", "Order inner to outer"],
+            "fields": [MN, SIM,
+                       ("field_ring_radius", "float", "Relative size", {"min": 0, "max": 1},
+                        H("The ring's size from 0 to 1, relative to the largest ring at the first step.", 0.22)),
+                       ("field_ring_share", "float", "Share of cases", {"min": 0, "max": 1},
+                        H("The share of cases expected inside this ring, from 0 to 1. Leave empty when it does not apply.", 0.22)),
+                       ("field_color", "string", "Colour (#hex)", {}, H("The ring colour, as a hex code.", "#ef4444")),
+                       TEXT, WEIGHT, STATUS]},
+        "gs_sim_stage": {
+            "label": "Simulator stage",
+            "intro": "One stage of illness or exposure in a simulator, like Incubation or Severe signs: when it happens, which ring it belongs to and what people experience.",
+            "checklist": ["Plain words a visitor understands", "When is a time span, e.g. 2 to 14 days"],
+            "fields": [MN, SIM,
+                       ("field_stage_when", "string", "When", {}, H("When this stage happens, in plain words.", "2 to 14 days")),
+                       ("field_stage_ring", "string", "Ring", {}, H("The machine name of the ring this stage belongs to (the part after the colon).", "care")),
+                       TEXT,
+                       ("field_untreated_remaining", "string", "Time left untreated", {}, H("How long an untreated person has from this stage, in plain words. Leave empty when it does not apply.", "~10 to 21 days")),
+                       WEIGHT, STATUS]},
+        "gs_sim_step": {
+            "label": "Simulator timeline step",
+            "intro": "One step on a simulator's timeline (Day 1, Week 2, Month 1 ...). The rings grow from step to step, and each step gives illustrative infections and deaths with and without care for the slider.",
+            "checklist": ["Figures are illustrative, not predictions", "Days count from the first case (day 0)"],
+            "fields": [MN, SIM,
+                       ("field_day", "integer", "Day", {"min": 0}, H("Days since the first case or release. The timeline slider orders steps by this.", 14)),
+                       TEXT,
+                       COUNT("field_treated_infections", "Infections with care", "Illustrative people infected by this day with care and control measures."),
+                       COUNT("field_treated_deaths", "Deaths with care", "Illustrative deaths by this day with care and control measures."),
+                       COUNT("field_untreated_infections", "Infections without care", "Illustrative people infected by this day without care."),
+                       COUNT("field_untreated_deaths", "Deaths without care", "Illustrative deaths by this day without care."),
+                       ("field_cohorts", "string_long", "Ring stages (JSON)", {},
+                        H("Which stage each ring is at on this day, as JSON: ring machine name to stage machine name.", '{"care": "progressive"}')),
+                       ("field_ring_sizes", "string_long", "Ring sizes (JSON)", {},
+                        H("How far each ring has grown by this day, as JSON: ring machine name to a share of its full size (0 to 1).", '{"site": 0.2, "exposure": 0.55}')),
+                       WEIGHT, STATUS]},
+        "gs_sim_place": {
+            "label": "Simulator historic place",
+            "intro": "A historic place pinned while a simulator is open: a test site, where a weapon was used or designed, where a disease was first found, or a country with a programme. Pins are hidden again when the simulator closes.",
+            "checklist": ["Country-level pins for programmes and stockpiles, never a private site", "Cite the source in the summary"],
+            "fields": [MN, SIM,
+                       ("field_place_kind", "list_string", "Kind", {"list": "place_kind", "default": "history"},
+                        H("What happened here. Programmes and stockpiles are pinned at the country's centre.", "test_site")),
+                       ("field_geo", "geofield", "Location", {}, H("Where the pin goes: latitude and longitude.", "34.3946, 132.4548")),
+                       ("field_place", "string", "Place", {}, H("The place name as visitors would say it.", "Hiroshima, Japan")),
+                       ("field_date_label", "string", "Years", {}, H("When, as shown on the pin.", "1945")),
+                       ("field_summary", "text_long", "Summary", {}, H("One or two plain sentences.", "First combat use.")),
+                       WEIGHT, STATUS]},
         "gs_nuke_preset": {
             "label": "Nuke Simulator preset",
             "intro": "A hypothetical yield the Nuke Simulator offers beside the historic weapons, like 1 megaton airburst. Historic weapons live on the Simulators list; presets are round numbers for what-if questions.",
