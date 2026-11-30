@@ -100,6 +100,11 @@
       var list = rt && rt.hidden && Array.isArray(rt.hidden[k]) ? rt.hidden[k] : [];
       list.forEach(function (id) { if (typeof id === "string" && /^[a-z0-9-]{1,120}$/.test(id)) hidden[k][id] = 1; });
     });
+    // Layers switched off in Drupal (runtime.hidden.layers): "group:legacy_key".
+    hidden.layers = {};
+    (rt && rt.hidden && Array.isArray(rt.hidden.layers) ? rt.hidden.layers : []).forEach(function (id) {
+      if (typeof id === "string" && /^[A-Za-z0-9_.-]{1,120}:[A-Za-z0-9_.-]{1,120}$/.test(id)) hidden.layers[id] = 1;
+    });
     // Editor renames of scanner systems (runtime.labels.streams): plain strings, at most 120 chars.
     var labels = { streams: {} };
     var ls = rt && rt.labels && rt.labels.streams && typeof rt.labels.streams === "object" && !Array.isArray(rt.labels.streams) ? rt.labels.streams : {};
@@ -149,6 +154,46 @@
       }
     }
     return n;
+  }
+
+  // Hand-written sidebar toggles (index.html) for layers switched off in Drupal
+  // are removed before the app binds them; a group left empty is hidden too.
+  // Layers rendered later by JS already read the registry, which drops them.
+  var offKeys = {};
+  function applyHidden(d) {
+    var h = cached && cached.hidden && cached.hidden.layers;
+    if (!h || !d || typeof d.querySelectorAll !== "function") return 0;
+    var n = 0, onKeys = {}, groups = d.querySelectorAll("details[data-layer-group]");
+    for (var i = 0; i < groups.length; i += 1) {
+      var g = groups[i], gk = g.getAttribute("data-layer-group");
+      var btns = g.querySelectorAll("button[data-layer-toggle]");
+      var left = btns.length;
+      for (var j = 0; j < btns.length; j += 1) {
+        var key = btns[j].getAttribute("data-layer-toggle");
+        if (!h[gk + ":" + key]) { onKeys[key] = 1; continue; }
+        offKeys[key] = 1;
+        if (btns[j].parentNode) btns[j].parentNode.removeChild(btns[j]);
+        left -= 1;
+        n += 1;
+      }
+      if (btns.length > 0 && left === 0) g.hidden = true;
+    }
+    // Shortcut toggles outside the groups (the rail) go too, unless the layer
+    // is still on in another group.
+    var rest = d.querySelectorAll("button[data-layer-toggle]");
+    for (var r = 0; r < rest.length; r += 1) {
+      var rk = rest[r].getAttribute("data-layer-toggle");
+      if (!offKeys[rk] || onKeys[rk]) continue;
+      if (typeof rest[r].closest === "function" && rest[r].closest("details[data-layer-group]")) continue;
+      if (rest[r].parentNode) rest[r].parentNode.removeChild(rest[r]);
+    }
+    for (var k in offKeys) if (onKeys[k]) delete offKeys[k];
+    return n;
+  }
+  // True when Drupal switched a layer off and no sidebar toggle for it is left.
+  function layerOff(key) {
+    if (!offKeys[key] || !doc || typeof doc.querySelector !== "function") return false;
+    try { return !doc.querySelector('[data-layer-toggle="' + String(key).replace(/["\\]/g, "") + '"]'); } catch (e) { return true; }
   }
 
   // Same slug as the CMS seed (build_wiring_seed.py slug()).
@@ -227,6 +272,8 @@
       return typeof v === "string" && v ? v : fallback;
     },
     applyNames: applyNames,
+    applyHidden: applyHidden,
+    layerOff: layerOff,
     refresh: refresh,
   };
 
@@ -237,6 +284,7 @@
   // Sidebar names from Drupal, next visit on (the sidebar above this script is parsed).
   if (cached && !disabled()) {
     try { api.namesApplied = applyNames(doc); } catch (e) { api.namesApplied = 0; }
+    try { api.layersHidden = applyHidden(doc); } catch (e) { api.layersHidden = 0; }
   }
   // Page title from Drupal (gs_ui_string "site.title"), next visit on.
   if (cached && doc && api.str("site.title", "")) doc.title = api.str("site.title", "");

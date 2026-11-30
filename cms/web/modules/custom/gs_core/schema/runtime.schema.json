@@ -225,6 +225,14 @@
             "maxLength": 253
           },
           "description": "Grid-scanner target domains whose every CMS row is switched off."
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,120}:[A-Za-z0-9_.-]{1,120}$"
+          },
+          "description": "Layers an editor switched off (paused, broken, retired) as '<group>:<legacy_key>', so the app also drops hand-written toggles."
         }
       }
     },

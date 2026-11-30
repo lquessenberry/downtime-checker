@@ -122,7 +122,7 @@ $ok('editing a job marks the export dirty', $state->get('gs_core.export_dirty_at
 $job->set('field_cadence_seconds', $was)->save();
 
 // 7. Hidden streams and AM/FM places: status off -> listed in runtime.hidden.
-$ok('nothing hidden in a fresh seed', ($rt['hidden'] ?? NULL) === ['streams' => [], 'amfm' => [], 'grid' => []], json_encode($rt['hidden'] ?? NULL));
+$ok('nothing hidden in a fresh seed', ($rt['hidden'] ?? NULL) === ['streams' => [], 'amfm' => [], 'grid' => [], 'layers' => []], json_encode($rt['hidden'] ?? NULL));
 $sid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_stream')->condition('field_stream_kind', 'scanner_system')->range(0, 1)->execute();
 $pid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_playlist')->range(0, 1)->execute();
 $wid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_stream')->condition('field_stream_kind', 'websdr')->range(0, 1)->execute();
@@ -147,7 +147,7 @@ $place->set('field_status', 'active')->save();
 if ($web) {
   $web->set('field_status', 'active')->save();
 }
-$ok('switching back on un-hides', $exporter->build()['files']['runtime']['hidden'] === ['streams' => [], 'amfm' => [], 'grid' => []]);
+$ok('switching back on un-hides', $exporter->build()['files']['runtime']['hidden'] === ['streams' => [], 'amfm' => [], 'grid' => [], 'layers' => []]);
 
 // 8. Grid targets on/off, and editor renames (streams, grid) in runtime.labels.
 $enc = static fn ($v) => json_encode($v);
@@ -194,6 +194,26 @@ $ok('only renamed rows are exported', count($l['grid']) === 1 && count($l['strea
 $single[1]->setTitle($gWas)->save();
 $stream->setTitle($sWas)->save();
 $ok('restoring the seeded title drops the rename', $enc($exporter->build()['files']['runtime']['labels']) === '{"streams":{},"grid":{}}');
+
+// 8b. Layers switched off: hidden.layers lists "group:legacy_key" so the app drops hand-written toggles too.
+$lq = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_layer')->condition('field_machine_name', 'hospitals')->execute();
+$lay = $lq ? $nodes->load(reset($lq)) : NULL;
+$ok('fresh seed hides no layers', ($exporter->build()['files']['runtime']['hidden']['layers'] ?? NULL) === []);
+if ($lay) {
+  $gk = (string) $lay->get('field_layer_group')->entity->get('field_machine_name')->value;
+  $lk = (string) $lay->get('field_legacy_key')->value ?: (string) $lay->get('field_machine_name')->value;
+  $lay->set('field_status', 'paused')->save();
+  $b = $exporter->build()['files'];
+  $ok('a paused layer is listed in hidden.layers as group:legacy_key', $b['runtime']['hidden']['layers'] === [$gk . ':' . $lk], $enc($b['runtime']['hidden']['layers']));
+  $ok('a paused layer is left out of the layer registry', !in_array('hospitals', array_column($b['layers']['items'], 'key'), TRUE));
+  $lay->set('field_status', 'candidate')->save();
+  $ok('a candidate layer is not hidden (not switched off by an editor)', $exporter->build()['files']['runtime']['hidden']['layers'] === []);
+  $lay->set('field_status', 'active')->save();
+  $ok('layer back on un-hides', $exporter->build()['files']['runtime']['hidden']['layers'] === []);
+}
+else {
+  $ok('hospitals layer seeded', FALSE);
+}
 
 // 9. Layer titles are plain text: update 11008 decodes left-over HTML entities.
 $hq = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_layer')->condition('field_machine_name', 'hospitals')->execute();

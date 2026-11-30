@@ -178,6 +178,25 @@ final class RuntimeExport {
     $hidden['grid'] = array_keys(array_diff_key($gridOff, $gridOn));
     sort($hidden['grid']);
 
+    // Layers switched off (paused, broken, retired) as "group:legacy_key".
+    // The registry already leaves them out; this lets the app also drop the
+    // hand-written toggles in index.html, which don't come from the registry.
+    $hidden['layers'] = [];
+    $lGroup = $this->read->single('node', 'field_layer_group', 'target_id');
+    $lLegacy = $this->read->single('node', 'field_legacy_key');
+    foreach ($this->read->base('node', 'gs_layer') as $nid => $n) {
+      if (!in_array($str($status, $nid), ['paused', 'broken', 'retired'], TRUE)) {
+        continue;
+      }
+      $g = $ref($lGroup, $nid, $tmn) ?? '';
+      $k = $str($lLegacy, $nid) !== '' ? $str($lLegacy, $nid) : $str($mn, $nid);
+      if (preg_match('/^[A-Za-z0-9_.-]{1,120}$/', $g) && preg_match('/^[A-Za-z0-9_.-]{1,120}$/', $k)) {
+        $hidden['layers'][] = $g . ':' . $k;
+      }
+    }
+    sort($hidden['layers']);
+    $hidden['layers'] = array_values(array_unique($hidden['layers']));
+
     // Renames: only where an editor changed the title from the seeded one, so
     // the live lists (OpenMHz, the bundled grid list) keep their own names
     // for everything else.
