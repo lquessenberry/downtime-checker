@@ -71,3 +71,13 @@ node server.mjs
 ```
 
 Open http://127.0.0.1:4173 — pick a mission, watch nodes light up as they answer.
+
+Live overlays (free sources, no keys required):
+
+- **GPS jamming** — [GPSInterference.com](https://gpsinterference.com/) latest hex grid (credit required by their terms)
+- **Aircraft** — adsb.lol, falling back to OpenSky Network
+- **Ships** — Finnish Digitraffic AIS (Baltic). Set `AISSTREAM_API_KEY` for a global [aisstream.io](https://aisstream.io) WebSocket
+- **Conflicts** — CFR Global Conflict Tracker theaters (CFR has no public live API)
+- **Radio** — Uniden BearTracker 885 HPDB (`MasterHpdb_*.gz` from Update Manager). Default path `/Users/lquessenberry/Downloads/BT885_radio_database`, or set `BT885_HPDB` / `BT885_HPDB_DIR`
+
+OpenSky anonymous use is capped (~400 calls/day), so the visualizer prefers adsb.lol.

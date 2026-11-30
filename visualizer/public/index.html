@@ -43,6 +43,14 @@
       <select id="country"></select>
       <button type="button" id="btn-country">LOCK &amp; SCAN</button>
     </label>
+    <div class="feeds">
+      <div class="rail-head"><span>LIVE OVERLAYS</span></div>
+      <button type="button" class="layer on" data-layer="jamming">JAM <em id="n-jamming">—</em></button>
+      <button type="button" class="layer on" data-layer="aircraft">AIR <em id="n-aircraft">—</em></button>
+      <button type="button" class="layer on" data-layer="ships">AIS <em id="n-ships">—</em></button>
+      <button type="button" class="layer on" data-layer="conflicts">WAR <em id="n-conflicts">—</em></button>
+      <button type="button" class="layer on" data-layer="radio">RADIO <em id="n-radio">—</em></button>
+    </div>
   </aside>
 
   <main class="stage">
@@ -78,9 +86,13 @@
   <footer class="hud-bot">
     <canvas id="spark" height="40"></canvas>
     <div class="legend">
-      <span class="swatch up"></span> ICMP / TCP UP
-      <span class="swatch down"></span> NO ANSWER
-      <span class="swatch pending"></span> IN FLIGHT
+      <span class="swatch up"></span> UP
+      <span class="swatch down"></span> DOWN
+      <span class="swatch jam"></span> GPS JAM
+      <span class="swatch air"></span> ADS-B
+      <span class="swatch ais"></span> AIS
+      <span class="swatch war"></span> CONFLICT
+      <span class="swatch radio"></span> RADIO
     </div>
     <div id="status-line">GRID READY · PING THEN 443/80 · LOCATIONS FROM ipwho.is CACHE</div>
   </footer>

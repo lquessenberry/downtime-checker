@@ -25,6 +25,8 @@ const state = {
   up: 0,
   down: 0,
   startedAt: 0,
+  feeds: { jamming: [], aircraft: [], ships: [], conflicts: [], radio: [] },
+  layers: { jamming: true, aircraft: true, ships: true, conflicts: true, radio: true },
 };
 
 const ORIGIN = { lat: 35.84, lon: -90.7 };
@@ -44,6 +46,8 @@ async function boot() {
   fillCountries(catalog.countries);
   hookUi();
   connectEvents();
+  pollFeeds();
+  setInterval(pollFeeds, 8000);
   tickClock();
   resize();
   loop();
@@ -91,6 +95,13 @@ function hookUi() {
       chip.classList.add("on");
       state.filter = chip.dataset.filter;
       renderFeed();
+    });
+  }
+  for (const btn of document.querySelectorAll(".layer")) {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.layer;
+      state.layers[id] = !state.layers[id];
+      btn.classList.toggle("on", state.layers[id]);
     });
   }
   globe.addEventListener("pointerdown", (e) => {
@@ -286,6 +297,25 @@ function selectResult(result) {
   if (result.lat != null) state.rotX = result.lat * Math.PI / 180 * 0.65;
   const el = document.getElementById("selected");
   el.hidden = false;
+  if (result.kind) {
+    const extra = result.url
+      ? `<br><a href="${esc(result.url)}" target="_blank" rel="noreferrer">CFR briefing</a>`
+      : result.pct != null
+        ? `<br>${result.pct}% bad NACp · ${result.bad} degraded reports`
+        : result.alt != null
+          ? `<br>alt ${esc(result.alt)} · track ${esc(result.track || 0)}`
+          : result.sog != null
+            ? `<br>sog ${esc(result.sog)} kn`
+            : Array.isArray(result.mhz)
+              ? `<br>${esc(result.mode || "HPDB")} · ${result.n || result.mhz.length} freqs${
+                  result.mhz.length
+                    ? " · " + result.mhz.map((m) => `${m} MHz`).join(" · ")
+                    : ""
+                }`
+              : "";
+    el.innerHTML = `<b>${esc(result.kind)}</b> ${esc(result.name)}<br>${result.lat.toFixed(2)}, ${result.lon.toFixed(2)}${extra}`;
+    return;
+  }
   el.innerHTML = `<b>${esc(result.status.toUpperCase())}</b> ${esc(result.name)}<br>${esc(result.address)}${result.ip ? " · " + esc(result.ip) : ""}<br>${esc(result.location || result.country || "location pending")}<br>${result.ms}ms · ${esc(result.method || "—")}`;
 }
 
@@ -305,6 +335,88 @@ function updateHud() {
 
 function setStatus(text) {
   document.getElementById("status-line").textContent = text;
+}
+
+async function pollFeeds() {
+  try {
+    const data = await fetch("/api/feeds").then((r) => r.json());
+    for (const key of ["jamming", "aircraft", "ships", "conflicts", "radio"]) {
+      state.feeds[key] = data[key]?.points || [];
+      const n = document.getElementById(`n-${key}`);
+      if (n) n.textContent = data[key]?.count ?? 0;
+    }
+    const bits = [];
+    if (data.jamming?.source) bits.push(`JAM ${data.jamming.count}`);
+    if (data.aircraft?.source) bits.push(`AIR ${data.aircraft.count} ${data.aircraft.source}`);
+    if (data.ships?.source) bits.push(`AIS ${data.ships.count}`);
+    if (data.conflicts?.source) bits.push(`WAR ${data.conflicts.count}`);
+    if (data.radio?.source) bits.push(`RADIO ${data.radio.count}`);
+    if (!state.running && bits.length) setStatus(bits.join(" · "));
+  } catch {
+    /* keep last overlay */
+  }
+}
+
+function drawOverlays(cx, cy, r) {
+  const jamColor = { p: "#c77dff", r: "#ff5c33", y: "#f0c14a" };
+  if (state.layers.jamming) {
+    gctx.globalAlpha = 0.5;
+    for (const p of state.feeds.jamming) {
+      const s = screen(project(p.lat, p.lon), cx, cy, r);
+      if (!s.front) continue;
+      gctx.fillStyle = jamColor[p.band] || "#ff7a3a";
+      gctx.beginPath();
+      gctx.arc(s.x, s.y, p.band === "p" ? 4.2 : p.band === "r" ? 3.2 : 2.4, 0, Math.PI * 2);
+      gctx.fill();
+    }
+    gctx.globalAlpha = 1;
+  }
+  if (state.layers.aircraft) {
+    gctx.fillStyle = "#7ec8ff";
+    for (const p of state.feeds.aircraft) {
+      const s = screen(project(p.lat, p.lon), cx, cy, r);
+      if (!s.front) continue;
+      gctx.beginPath();
+      gctx.arc(s.x, s.y, 1.6, 0, Math.PI * 2);
+      gctx.fill();
+    }
+  }
+  if (state.layers.ships) {
+    gctx.fillStyle = "#3dffd0";
+    for (const p of state.feeds.ships) {
+      const s = screen(project(p.lat, p.lon), cx, cy, r);
+      if (!s.front) continue;
+      gctx.fillRect(s.x - 1.4, s.y - 1.4, 2.8, 2.8);
+    }
+  }
+  if (state.layers.radio) {
+    gctx.fillStyle = "rgba(245,197,66,0.85)";
+    for (const p of state.feeds.radio) {
+      const s = screen(project(p.lat, p.lon), cx, cy, r);
+      if (!s.front) continue;
+      const size = p.n > 20 ? 2.4 : 1.7;
+      gctx.fillRect(s.x - size, s.y - 0.7, size * 2, 1.4);
+      gctx.fillRect(s.x - 0.7, s.y - size, 1.4, size * 2);
+    }
+  }
+  if (state.layers.conflicts) {
+    gctx.strokeStyle = "#ff3b6b";
+    gctx.fillStyle = "rgba(255,59,107,0.35)";
+    gctx.lineWidth = 1.4;
+    for (const p of state.feeds.conflicts) {
+      const s = screen(project(p.lat, p.lon), cx, cy, r);
+      if (!s.front) continue;
+      const size = p === state.selected ? 7 : 5;
+      gctx.beginPath();
+      gctx.moveTo(s.x, s.y - size);
+      gctx.lineTo(s.x + size, s.y);
+      gctx.lineTo(s.x, s.y + size);
+      gctx.lineTo(s.x - size, s.y);
+      gctx.closePath();
+      gctx.fill();
+      gctx.stroke();
+    }
+  }
 }
 
 function tickClock() {
@@ -516,6 +628,7 @@ function drawGlobe() {
 
   gctx.fillStyle = "rgba(60, 240, 255, 0.13)";
   for (const ring of state.land) drawClippedRing(ring, cx, cy, r);
+  drawOverlays(cx, cy, r);
 
   const now = performance.now();
   state.arcs = state.arcs.filter((a) => now - a.born < 2200);
@@ -598,16 +711,22 @@ function pickNode(x, y) {
   const r = Math.min(globe.width, globe.height) * 0.38 * state.zoom;
   let best = null;
   let bestD = 14 * dpr;
-  for (const result of state.results) {
-    if (!result || result.lat == null) continue;
-    const s = screen(project(result.lat, result.lon), cx, cy, r);
-    if (!s.front) continue;
+  const consider = (item) => {
+    if (!item || item.lat == null) return;
+    const s = screen(project(item.lat, item.lon), cx, cy, r);
+    if (!s.front) return;
     const d = Math.hypot(s.x - px, s.y - py);
     if (d < bestD) {
       bestD = d;
-      best = result;
+      best = item;
     }
-  }
+  };
+  for (const result of state.results) consider(result);
+  if (state.layers.radio) for (const p of state.feeds.radio) consider({ ...p, kind: "RADIO" });
+  if (state.layers.conflicts) for (const p of state.feeds.conflicts) consider({ ...p, kind: "CONFLICT" });
+  if (state.layers.jamming) for (const p of state.feeds.jamming) consider({ ...p, kind: "GPS JAM" });
+  if (state.layers.ships) for (const p of state.feeds.ships) consider({ ...p, kind: "AIS" });
+  if (state.layers.aircraft) for (const p of state.feeds.aircraft) consider({ ...p, kind: "ADS-B" });
   return best;
 }
 

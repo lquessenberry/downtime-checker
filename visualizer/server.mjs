@@ -4,6 +4,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { catalog, placesFor, SEARCHES } from "./lib/catalogs.mjs";
+import { snapshotFeeds, startFeeds } from "./lib/feeds.mjs";
 import {
   LOOKUP_WORKERS,
   checkHost,
@@ -215,6 +216,10 @@ const server = http.createServer(async (req, res) => {
       send(res, 200, snapshot());
       return;
     }
+    if (req.method === "GET" && url.pathname === "/api/feeds") {
+      send(res, 200, snapshotFeeds());
+      return;
+    }
     if (req.method === "GET" && url.pathname === "/api/events") {
       res.writeHead(200, {
         "Content-Type": "text/event-stream",
@@ -270,6 +275,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 catalog();
+startFeeds();
 server.listen(PORT, "127.0.0.1", () => {
   const { searches } = catalog();
   const weather = searches.find((s) => s.id === "weather");
