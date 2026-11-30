@@ -127,28 +127,36 @@ final class MarketingController extends ControllerBase {
   }
 
   /**
+   * Touches per type and campaign channel since $days ago.
+   *
+   * @return array<string, array<string, int>>
+   *   [touch type][channel or 'direct'] => count.
+   */
+  public function counts(int $days, ?int $now = NULL): array {
+    $now ??= \Drupal::time()->getRequestTime();
+    $q = \Drupal::database()->select('node__field_touch_type', 't');
+    $q->join('node__field_occurred_on', 'o', 'o.entity_id = t.entity_id');
+    $q->leftJoin('node__field_campaign', 'c', 'c.entity_id = t.entity_id');
+    $q->leftJoin('node__field_campaign_channel', 'ch', 'ch.entity_id = c.field_campaign_target_id');
+    $q->addField('t', 'field_touch_type_value', 'type');
+    $q->addField('ch', 'field_campaign_channel_value', 'channel');
+    $q->addExpression('COUNT(DISTINCT t.entity_id)', 'touches');
+    $q->condition('t.bundle', 'gs_touchpoint');
+    $q->condition('o.field_occurred_on_value', gmdate('Y-m-d\TH:i:s', $now - $days * 86400), '>=');
+    $q->groupBy('type')->groupBy('channel');
+    $out = [];
+    foreach ($q->execute() as $r) {
+      $out[$r->type][$r->channel ?: 'direct'] = (int) $r->touches;
+    }
+    return $out;
+  }
+
+  /**
    * Touch counts per step and channel, step conversion, and the calendar.
    */
   public function dashboard(): array {
     $now = \Drupal::time()->getRequestTime();
-    $db = \Drupal::database();
-    $count = function (int $days) use ($db, $now): array {
-      $q = $db->select('node__field_touch_type', 't');
-      $q->join('node__field_occurred_on', 'o', 'o.entity_id = t.entity_id');
-      $q->leftJoin('node__field_campaign', 'c', 'c.entity_id = t.entity_id');
-      $q->leftJoin('node__field_campaign_channel', 'ch', 'ch.entity_id = c.field_campaign_target_id');
-      $q->addField('t', 'field_touch_type_value', 'type');
-      $q->addField('ch', 'field_campaign_channel_value', 'channel');
-      $q->addExpression('COUNT(*)', 'n');
-      $q->addExpression('COUNT(DISTINCT t.entity_id)', 'touches');
-      $q->condition('o.field_occurred_on_value', gmdate('Y-m-d\TH:i:s', $now - $days * 86400), '>=');
-      $q->groupBy('type')->groupBy('channel');
-      $out = [];
-      foreach ($q->execute() as $r) {
-        $out[$r->type][$r->channel ?: 'direct'] = (int) $r->touches;
-      }
-      return $out;
-    };
+    $count = fn (int $days) => $this->counts($days, $now);
     $d30 = $count(30);
     $d90 = $count(90);
     $sum = static fn (array $d, string $t) => array_sum($d[$t] ?? []);
