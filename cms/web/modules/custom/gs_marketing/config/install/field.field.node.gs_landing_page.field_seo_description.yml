@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_seo_description
+  - node.type.gs_landing_page
+id: node.gs_landing_page.field_seo_description
+field_name: field_seo_description
+entity_type: node
+bundle: gs_landing_page
+label: Search description
+description: 'One or two sentences for search results and link previews, under 160 characters. <span class="gs-more">Example: <code>Power, weather and traffic outages on one live map. Free for 14 days.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

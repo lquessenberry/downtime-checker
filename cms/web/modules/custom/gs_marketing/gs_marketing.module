@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Marketing: the content calendar is private; landing pages are public.
+ */
+
+declare(strict_types=1);
+
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_gs_private_bundles().
+ */
+function gs_marketing_gs_private_bundles(): array {
+  return ['gs_content_item' => 'marketing'];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for node.
+ */
+function gs_marketing_node_presave(NodeInterface $node): void {
+  if ($node->bundle() === 'gs_landing_page') {
+    $node->set('field_machine_name', mb_strtolower(trim((string) $node->get('field_machine_name')->value)));
+    $d = trim((string) $node->get('field_seo_description')->value);
+    if (mb_strlen($d) > 160) {
+      $node->set('field_seo_description', rtrim(mb_substr($d, 0, 159)) . '…');
+    }
+  }
+}

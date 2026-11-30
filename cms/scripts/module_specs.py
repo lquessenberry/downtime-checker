@@ -674,5 +674,49 @@ BILLING = {
     },
 }
 
-MODULES = {"gs_wiring": WIRING, "gs_support": SUPPORT, "gs_crm": CRM, "gs_billing": BILLING}
+
+# --------------------------------------------------------------------------- gs_marketing
+MARKETING = {
+    "group": "gs_marketing", "group_label": "Global Status marketing",
+    "group_description": "Landing pages, a content calendar and SEO settings. No seed data.",
+    "lists": {
+        "content_stage": [("idea", "Idea"), ("drafting", "Drafting"), ("review", "In review"), ("scheduled", "Scheduled"),
+                          ("published", "Published"), ("dropped", "Dropped")],
+        "content_channel": [("blog", "Blog / article"), ("newsletter", "Newsletter"), ("x", "X post"), ("video", "Video"),
+                            ("landing", "Landing page"), ("press", "Press release"), ("event", "Event / webinar"), ("other", "Other")],
+    },
+    "node_types": {
+        "gs_landing_page": {
+            "label": "Landing page",
+            "intro": "A public campaign page at /l/<machine name>: a headline, a short pitch and one clear button (a sign-up form, pricing or the app). Search engines see its title and description; it is listed in /sitemap.xml.",
+            "checklist": ["One goal, one button", "Search description under 160 characters", "Link the campaign and add utm tags to the button"],
+            "fields": [
+                MN,
+                ("field_headline", "string", "Headline", {"required": True}, H("The big line at the top. Say what they get.", "See every outage near you, live")),
+                ("field_body_md", "string_long", "Pitch", {}, H("Two to five short paragraphs or a list (Markdown).", "Power, weather and traffic on one map.")),
+                ("field_cta_label", "string", "Button text", {}, H("What the button says. Starts with a verb.", "Start free trial")),
+                ("field_url", "link", "Button link", {}, H("Where the button goes: /subscribe/<plan>, /go/<form> or the app, ideally with utm tags.", "/go/storm-briefing?utm_source=landing&utm_campaign=winter-storm")),
+                ("field_campaign", "entity_reference", "Campaign", ref(["gs_campaign"]), H("The campaign this page belongs to, for reports.")),
+                ("field_seo_title", "string", "Search title", {}, H("Title shown in search results and link previews. Empty uses the headline.", "Live outage map for emergency managers")),
+                ("field_seo_description", "string", "Search description", {}, H("One or two sentences for search results and link previews, under 160 characters.", "Power, weather and traffic outages on one live map. Free for 14 days.")),
+                ("field_noindex", "boolean", "Hide from search engines", {}, H("Tick for pages only reached from ads or email (adds noindex and leaves it out of the sitemap).")),
+                STATUS, NOTES,
+            ]},
+        "gs_content_item": {
+            "label": "Content calendar item",
+            "intro": "One planned piece of marketing: a post, a newsletter, a video. The calendar list shows what is due next and who owns it. Private to marketing staff.",
+            "checklist": ["Set a publish date and an owner", "Link the campaign", "Paste the live link once published"],
+            "fields": [
+                ("field_content_channel", "list_string", "Channel", {"list": "content_channel", "required": True}, H("Where it will be published.", "newsletter")),
+                ("field_content_stage", "list_string", "Stage", {"list": "content_stage", "required": True, "default": "idea"}, H("How far along it is.", "drafting")),
+                ("field_publish_on", "datetime", "Publish on", {}, H("The planned publish date and time (UTC). Overdue items show first.")),
+                ("field_campaign", "entity_reference", "Campaign", ref(["gs_campaign"]), H("The campaign it supports.")),
+                ("field_body_md", "string_long", "Brief or draft", {}, H("What it says, or a link to the draft (Markdown).", "Three tips for storm season, link to /l/winter-storm")),
+                ("field_url", "link", "Live link", {}, H("Where it was published, once it is out.", "https://x.com/globalstatus/status/1")),
+                OWNER, NOTES,
+            ]},
+    },
+}
+
+MODULES = {"gs_wiring": WIRING, "gs_support": SUPPORT, "gs_crm": CRM, "gs_billing": BILLING, "gs_marketing": MARKETING}
 ALL_MIGRATIONS = {m for spec in MODULES.values() for m in spec.get("migrations", {})}

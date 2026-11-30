@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Gives marketers and CRM managers the marketing bundles.
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ */
+function gs_marketing_install(): void {
+  $perms = [];
+  foreach (['gs_landing_page', 'gs_content_item'] as $b) {
+    $perms[] = "create $b content";
+    $perms[] = "edit any $b content";
+  }
+  foreach (['gs_marketer', 'gs_crm_manager'] as $rid) {
+    if (Role::load($rid)) {
+      user_role_grant_permissions($rid, $perms);
+    }
+  }
+}

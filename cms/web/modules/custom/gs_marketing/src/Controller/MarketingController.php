@@ -1,0 +1,210 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_marketing\Controller;
+
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Cache\CacheableResponse;
+use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Link;
+use Drupal\Core\Url;
+use Drupal\gs_crm\Crm;
+use Drupal\gs_support\Markdown;
+use Drupal\node\NodeInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
+/**
+ * Landing pages, sitemap and the marketing dashboard.
+ */
+final class MarketingController extends ControllerBase {
+
+  /** Funnel steps in order (CRM touch types). */
+  public const STEPS = ['form' => 'Form sent', 'signup' => 'Sign-up', 'trial' => 'Trial started', 'demo' => 'Demo', 'purchase' => 'Purchase'];
+
+  public function __construct(private readonly Crm $crm, private readonly Markdown $markdown) {}
+
+  public static function create(ContainerInterface $container): self {
+    return new self($container->get('gs_crm.crm'), $container->get('gs_support.markdown'));
+  }
+
+  private function page(string $slug): NodeInterface {
+    $n = $this->crm->findOne('gs_landing_page', 'field_machine_name', $slug);
+    if (!$n || !$n->isPublished() || ($n->get('field_status')->value ?: 'active') !== 'active') {
+      throw new NotFoundHttpException();
+    }
+    return $n;
+  }
+
+  public function landingTitle(string $slug): string {
+    return (string) $this->page($slug)->get('field_headline')->value;
+  }
+
+  public function landing(string $slug): array {
+    $n = $this->page($slug);
+    $headline = (string) $n->get('field_headline')->value;
+    $title = trim((string) $n->get('field_seo_title')->value) ?: $headline;
+    $desc = trim((string) $n->get('field_seo_description')->value);
+    $self = Url::fromRoute('gs_marketing.landing', ['slug' => $slug])->setAbsolute()->toString();
+    $build = [
+      '#type' => 'container', '#attributes' => ['class' => ['gs-portal', 'gs-landing']],
+      '#attached' => ['library' => ['gs_marketing/landing']],
+      '#cache' => ['tags' => $n->getCacheTags()],
+    ];
+    if (!$n->get('field_body_md')->isEmpty()) {
+      $build['body'] = ['#markup' => $this->markdown->toHtml((string) $n->get('field_body_md')->value)];
+    }
+    if (!$n->get('field_url')->isEmpty()) {
+      $url = $n->get('field_url')->first()->getUrl();
+      $url->setOption('attributes', ['class' => ['gs-landing__cta']]);
+      $build['cta'] = Link::fromTextAndUrl(trim((string) $n->get('field_cta_label')->value) ?: $this->t('Get started'), $url)->toRenderable();
+    }
+    $head = [
+      ['og:title', 'property', $title], ['og:type', 'property', 'website'], ['og:url', 'property', $self],
+      ['twitter:card', 'name', 'summary'], ['twitter:title', 'name', $title],
+    ];
+    if ($desc !== '') {
+      $head[] = ['description', 'name', $desc];
+      $head[] = ['og:description', 'property', $desc];
+      $head[] = ['twitter:description', 'name', $desc];
+    }
+    if ($n->get('field_noindex')->value) {
+      $head[] = ['robots', 'name', 'noindex, nofollow'];
+    }
+    foreach ($head as $i => [$key, $attr, $value]) {
+      $build['#attached']['html_head'][] = [['#tag' => 'meta', '#attributes' => [$attr => $key, 'content' => $value]], 'gs_landing_' . $i];
+    }
+    $build['#attached']['html_head_link'][] = [['rel' => 'canonical', 'href' => $self], TRUE];
+    return $build;
+  }
+
+  /**
+   * Public pages for search engines: help, wiki (public pages), pricing, landing pages.
+   */
+  public function sitemap(): CacheableResponse {
+    $storage = $this->entityTypeManager()->getStorage('node');
+    $urls = [];
+    $add = static function (Url $u, ?int $changed = NULL) use (&$urls): void {
+      $urls[] = ['loc' => $u->setAbsolute()->toString(), 'lastmod' => $changed ? gmdate('Y-m-d', $changed) : NULL];
+    };
+    foreach (['gs_support.help', 'gs_support.wiki', 'gs_billing.pricing'] as $route) {
+      try {
+        $add(Url::fromRoute($route));
+      }
+      catch (\Throwable) {
+      }
+    }
+    $sets = [
+      ['gs_kb_article', 'gs_support.help_article'],
+      ['gs_wiki_page', 'gs_support.wiki_page'],
+      ['gs_landing_page', 'gs_marketing.landing'],
+    ];
+    foreach ($sets as [$bundle, $route]) {
+      $q = $storage->getQuery()->accessCheck(FALSE)->condition('type', $bundle)->condition('status', 1)->sort('field_machine_name')->range(0, 5000);
+      if ($bundle !== 'gs_landing_page') {
+        $q->condition($q->orConditionGroup()->notExists('field_audience')->condition('field_audience', 'staff', '<>'));
+      }
+      else {
+        $q->condition($q->orConditionGroup()->notExists('field_noindex')->condition('field_noindex', 0))
+          ->condition($q->orConditionGroup()->notExists('field_status')->condition('field_status', 'active'));
+      }
+      foreach (array_chunk($q->execute(), 200) as $chunk) {
+        foreach ($storage->loadMultiple($chunk) as $n) {
+          $add(Url::fromRoute($route, ['slug' => $n->get('field_machine_name')->value]), (int) $n->getChangedTime());
+        }
+      }
+    }
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($urls as $u) {
+      $xml .= '  <url><loc>' . Html::escape($u['loc']) . '</loc>' . ($u['lastmod'] ? '<lastmod>' . $u['lastmod'] . '</lastmod>' : '') . "</url>\n";
+    }
+    $xml .= "</urlset>\n";
+    $r = new CacheableResponse($xml, 200, ['Content-Type' => 'application/xml; charset=utf-8']);
+    $r->addCacheableDependency((new CacheableMetadata())->setCacheTags(['node_list:gs_kb_article', 'node_list:gs_wiki_page', 'node_list:gs_landing_page'])->setCacheContexts(['url.site']));
+    return $r;
+  }
+
+  /**
+   * Touch counts per step and channel, step conversion, and the calendar.
+   */
+  public function dashboard(): array {
+    $now = \Drupal::time()->getRequestTime();
+    $db = \Drupal::database();
+    $count = function (int $days) use ($db, $now): array {
+      $q = $db->select('node__field_touch_type', 't');
+      $q->join('node__field_occurred_on', 'o', 'o.entity_id = t.entity_id');
+      $q->leftJoin('node__field_campaign', 'c', 'c.entity_id = t.entity_id');
+      $q->leftJoin('node__field_campaign_channel', 'ch', 'ch.entity_id = c.field_campaign_target_id');
+      $q->addField('t', 'field_touch_type_value', 'type');
+      $q->addField('ch', 'field_campaign_channel_value', 'channel');
+      $q->addExpression('COUNT(*)', 'n');
+      $q->addExpression('COUNT(DISTINCT t.entity_id)', 'touches');
+      $q->condition('o.field_occurred_on_value', gmdate('Y-m-d\TH:i:s', $now - $days * 86400), '>=');
+      $q->groupBy('type')->groupBy('channel');
+      $out = [];
+      foreach ($q->execute() as $r) {
+        $out[$r->type][$r->channel ?: 'direct'] = (int) $r->touches;
+      }
+      return $out;
+    };
+    $d30 = $count(30);
+    $d90 = $count(90);
+    $sum = static fn (array $d, string $t) => array_sum($d[$t] ?? []);
+    $rows = [];
+    $prev = NULL;
+    foreach (self::STEPS as $k => $label) {
+      $n30 = $sum($d30, $k);
+      $n90 = $sum($d90, $k);
+      $rows[] = [$this->t($label), $n30, $n90, $prev === NULL ? '—' : ($prev > 0 ? round(100 * $n90 / $prev) . '%' : '—')];
+      $prev = $n90;
+    }
+    $channels = [];
+    foreach ($d90 as $type => $byChannel) {
+      foreach ($byChannel as $ch => $n) {
+        $channels[$ch][$type] = $n;
+      }
+    }
+    ksort($channels);
+    $chRows = [];
+    foreach ($channels as $ch => $byType) {
+      $row = [$ch];
+      foreach (array_keys(self::STEPS) as $k) {
+        $row[] = $byType[$k] ?? 0;
+      }
+      $chRows[] = $row;
+    }
+    $storage = $this->entityTypeManager()->getStorage('node');
+    $q = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'gs_content_item')
+      ->condition('field_content_stage', ['published', 'dropped'], 'NOT IN')
+      ->condition('field_publish_on', gmdate('Y-m-d\TH:i:s', $now + 14 * 86400), '<=')->sort('field_publish_on')->range(0, 50);
+    $cal = [];
+    foreach ($storage->loadMultiple($q->execute()) as $item) {
+      $when = (string) $item->get('field_publish_on')->value;
+      $overdue = $when !== '' && strtotime($when . ' UTC') < $now;
+      $cal[] = [
+        ($overdue ? $this->t('Overdue') . ': ' : '') . ($when !== '' ? gmdate('D j M H:i', strtotime($when . ' UTC')) . ' UTC' : ''),
+        Link::fromTextAndUrl($item->label(), $item->toUrl('edit-form')),
+        (string) $item->get('field_content_channel')->value,
+        (string) $item->get('field_content_stage')->value,
+        $item->get('field_assignee')->entity?->getDisplayName() ?? '—',
+      ];
+    }
+    $head = [$this->t('Channel')];
+    foreach (self::STEPS as $label) {
+      $head[] = $this->t($label);
+    }
+    return [
+      'intro' => ['#markup' => '<p>' . $this->t('Counts come from CRM touchpoints (forms, sign-ups, trials, demos, purchases). Conversion compares each step with the one before it over 90 days. Channel is the linked campaign\'s channel; touches without a campaign count as direct.') . '</p>'],
+      'funnel' => ['#type' => 'table', '#caption' => $this->t('Funnel'),
+        '#header' => [$this->t('Step'), $this->t('Last 30 days'), $this->t('Last 90 days'), $this->t('From previous step (90 days)')], '#rows' => $rows],
+      'channels' => ['#type' => 'table', '#caption' => $this->t('By channel (90 days)'), '#header' => $head, '#rows' => $chRows, '#empty' => $this->t('No tracked touches yet.')],
+      'calendar' => ['#type' => 'table', '#caption' => $this->t('Content calendar: overdue and next 14 days'),
+        '#header' => [$this->t('When'), $this->t('Item'), $this->t('Channel'), $this->t('Stage'), $this->t('Owner')], '#rows' => $cal,
+        '#empty' => $this->t('Nothing due in the next 14 days.')],
+      '#cache' => ['max-age' => 0],
+    ];
+  }
+
+}

@@ -22,6 +22,8 @@ drush en gs_crm -y
 drush php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }'
 drush en gs_billing -y
 drush php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }'
+drush en gs_marketing -y
+drush php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }'
 drush role:perm:add anonymous 'access content'
 gs-backup first-install
 drush user:login --uri="$URI"

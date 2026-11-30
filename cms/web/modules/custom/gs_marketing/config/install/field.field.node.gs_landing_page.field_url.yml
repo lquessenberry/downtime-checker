@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_url
+  - node.type.gs_landing_page
+  module:
+  - link
+id: node.gs_landing_page.field_url
+field_name: field_url
+entity_type: node
+bundle: gs_landing_page
+label: Button link
+description: 'Where the button goes: /subscribe/&lt;plan&gt;, /go/&lt;form&gt; or the app, ideally with utm tags. <span class="gs-more">Example: <code>/go/storm-briefing?utm_source=landing&amp;utm_campaign=winter-storm</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 16
+field_type: link

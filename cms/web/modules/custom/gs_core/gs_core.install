@@ -306,3 +306,17 @@ function gs_core_update_11006(): string {
   }
   return (string) t('gs_billing installed (payment method: test); node access rebuilt.');
 }
+
+/**
+ * Install gs_marketing (landing pages, content calendar, sitemap, funnel dashboard).
+ */
+function gs_core_update_11007(): string {
+  if (\Drupal::moduleHandler()->moduleExists('gs_marketing')) {
+    return (string) t('gs_marketing already installed.');
+  }
+  \Drupal::service('module_installer')->install(['gs_marketing']);
+  if (node_access_needs_rebuild()) {
+    node_access_rebuild();
+  }
+  return (string) t('gs_marketing installed; node access rebuilt.');
+}

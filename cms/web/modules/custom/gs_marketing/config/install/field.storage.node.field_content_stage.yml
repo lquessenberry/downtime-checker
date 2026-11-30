@@ -1,0 +1,32 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_content_stage
+field_name: field_content_stage
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: idea
+    label: Idea
+  - value: drafting
+    label: Drafting
+  - value: review
+    label: In review
+  - value: scheduled
+    label: Scheduled
+  - value: published
+    label: Published
+  - value: dropped
+    label: Dropped
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false
