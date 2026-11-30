@@ -9,7 +9,7 @@ field_name: field_cadence_seconds
 entity_type: node
 bundle: gs_job
 label: Cadence (seconds)
-description: 'How often the job runs, in seconds. Leave empty for cron-expression schedules. <span class="gs-more">The CMS refuses anything below the job&#039;s minimum: 300 s for every poller, 900 s for military aircraft and GPS jamming. Example: <code>300</code></span>'
+description: 'How often the job runs, in seconds. Leave empty for cron-expression schedules. <span class="gs-more">The CMS refuses anything below the job&#039;s minimum: 300 s for every poller, 180 s for civilian aircraft, 900 s for military aircraft and GPS jamming. Example: <code>300</code></span>'
 required: false
 translatable: false
 default_value: []

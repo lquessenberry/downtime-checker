@@ -46,14 +46,14 @@ bundles:
           example: stage_poller
         field_cadence_seconds:
           help: How often the job runs, in seconds. Leave empty for cron-expression schedules.
-          more: 'The CMS refuses anything below the job''s minimum: 300 s for every poller, 900 s for military aircraft and GPS jamming.'
+          more: 'The CMS refuses anything below the job''s minimum: 300 s for every poller, 180 s for civilian aircraft, 900 s for military aircraft and GPS jamming.'
           example: 300
         field_min_cadence_seconds:
           help: The fastest this job may ever run. Set by policy; only raise it.
           example: 900
         field_request_budget:
-          help: The most upstream requests a day this job may make. adsb.lol allows about 500.
-          example: 500
+          help: The most upstream requests a day this job may make. adsb.lol allows about 500; the aircraft job keeps to 480.
+          example: 480
         field_schedule:
           help: A cron expression or a plain note for tasks that are not interval-based.
           example: '*/5 * * * *'
