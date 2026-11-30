@@ -1,0 +1,131 @@
+<?php
+
+/**
+ * @file
+ * gs_marketing: landing pages (meta tags, noindex, paused), sitemap, content
+ * calendar privacy, funnel dashboard numbers, roles.
+ *
+ * Run from cms/ on a test install: vendor/bin/drush php:script tests/marketing/marketing-test.php
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Session\AnonymousUserSession;
+use Drupal\user\Entity\User;
+use Symfony\Component\HttpFoundation\Request;
+
+$fails = 0;
+$count = 0;
+$ok = static function (string $name, bool $pass, string $detail = '') use (&$fails, &$count): void {
+  $count++;
+  echo ($pass ? 'ok' : 'not ok') . " $count - $name" . ($pass || $detail === '' ? '' : "\n#   $detail") . "\n";
+  if (!$pass) {
+    $fails++;
+  }
+};
+$nodes = \Drupal::entityTypeManager()->getStorage('node');
+$crm = \Drupal::service('gs_crm.crm');
+$switcher = \Drupal::service('account_switcher');
+$k = \Drupal::service('http_kernel');
+$get = static function (string $path) use ($k) {
+  $r = $k->handle(Request::create($path, 'GET'));
+  return [$r->getStatusCode(), (string) $r->getContent(), $r];
+};
+$made = [];
+$mk = static function (array $v) use ($nodes, &$made) {
+  $n = $nodes->create($v + ['status' => 1, 'uid' => 1]);
+  $n->save();
+  $made[] = $n->id();
+  return $n;
+};
+$now = \Drupal::time()->getRequestTime();
+$iso = static fn (int $t) => gmdate('Y-m-d\TH:i:s', $t);
+
+$camp = $mk(['type' => 'gs_campaign', 'title' => 'Spring', 'field_machine_name' => 'spring-mkt', 'field_campaign_channel' => 'paid_social', 'field_status' => 'active']);
+$lp = $mk(['type' => 'gs_landing_page', 'title' => 'Storm landing', 'field_machine_name' => 'Storm-Map', 'field_headline' => 'See every outage near you, live',
+  'field_body_md' => "Power, weather and **traffic** on one map.\n\n<script>alert(1)</script>", 'field_cta_label' => 'Start free trial',
+  'field_url' => ['uri' => 'internal:/go/storm?utm_source=landing'], 'field_campaign' => $camp,
+  'field_seo_title' => 'Live outage map', 'field_seo_description' => str_repeat('Outages on one live map. ', 10), 'field_status' => 'active']);
+$ok('landing machine name lowercased', $lp->get('field_machine_name')->value === 'storm-map');
+$ok('search description trimmed to 160 characters', mb_strlen((string) $lp->get('field_seo_description')->value) <= 160);
+$hidden = $mk(['type' => 'gs_landing_page', 'title' => 'Ad-only', 'field_machine_name' => 'ad-only', 'field_headline' => 'Ad only', 'field_noindex' => TRUE, 'field_status' => 'active']);
+$paused = $mk(['type' => 'gs_landing_page', 'title' => 'Paused', 'field_machine_name' => 'paused-lp', 'field_headline' => 'Paused', 'field_status' => 'paused']);
+$wikiStaff = $nodes->loadByProperties(['type' => 'gs_wiki_page', 'field_audience' => 'staff']);
+$wikiStaff = reset($wikiStaff);
+
+$switcher->switchTo(new AnonymousUserSession());
+[$c, $html] = $get('/l/storm-map');
+$ok('landing page is public (200)', $c === 200, (string) $c);
+$ok('headline is the page title (h1)', (bool) preg_match('#<h1[^>]*>\s*See every outage near you, live\s*</h1>#', $html));
+$ok('Markdown rendered, raw HTML escaped', str_contains($html, '<strong>traffic</strong>') && !str_contains($html, '<script>alert(1)'));
+$ok('button links to the form with utm tags', str_contains($html, 'href="/go/storm?utm_source=landing"') && str_contains($html, 'Start free trial'));
+$ok('search and link-preview tags present', str_contains($html, '<meta property="og:title" content="Live outage map"') && str_contains($html, 'name="description"') && str_contains($html, 'rel="canonical"'));
+$ok('indexable page has no noindex', !str_contains($html, 'noindex'));
+[$c, $html] = $get('/l/ad-only');
+$ok('ad-only page carries noindex', $c === 200 && str_contains($html, 'noindex, nofollow'));
+[$c] = $get('/l/paused-lp');
+$ok('paused landing page is 404', $c === 404, (string) $c);
+[$c, $xml, $r] = $get('/sitemap.xml');
+$ok('sitemap.xml is XML', $c === 200 && str_contains((string) $r->headers->get('Content-Type'), 'xml') && str_contains($xml, '<urlset'));
+$ok('sitemap lists /help, /wiki, /pricing and the landing page', str_contains($xml, '/help</loc>') && str_contains($xml, '/wiki</loc>') && str_contains($xml, '/pricing</loc>') && str_contains($xml, '/l/storm-map</loc>'));
+$ok('sitemap leaves out noindex and paused pages', !str_contains($xml, '/l/ad-only') && !str_contains($xml, '/l/paused-lp'));
+$ok('sitemap leaves out staff wiki pages', !$wikiStaff || !str_contains($xml, '/wiki/' . $wikiStaff->get('field_machine_name')->value . '<'));
+$ok('sitemap includes public wiki pages', str_contains($xml, '/wiki/pyrateradio-home</loc>'));
+$switcher->switchBack();
+
+// Content calendar.
+$due = $mk(['type' => 'gs_content_item', 'title' => 'Storm newsletter', 'field_content_channel' => 'newsletter', 'field_content_stage' => 'drafting',
+  'field_publish_on' => $iso($now + 3 * 86400), 'field_campaign' => $camp]);
+$late = $mk(['type' => 'gs_content_item', 'title' => 'Late X thread', 'field_content_channel' => 'x', 'field_content_stage' => 'review', 'field_publish_on' => $iso($now - 86400)]);
+$done = $mk(['type' => 'gs_content_item', 'title' => 'Shipped post', 'field_content_channel' => 'blog', 'field_content_stage' => 'published', 'field_publish_on' => $iso($now - 2 * 86400)]);
+$switcher->switchTo(new AnonymousUserSession());
+[$c] = $get('/node/' . $due->id());
+$ok('content calendar items are private', $c === 403, (string) $c);
+foreach (['/admin/reports/gs-marketing', '/admin/content/calendar', '/jsonapi/landing-page', '/jsonapi/content-item'] as $p) {
+  [$c] = $get($p);
+  $ok("$p not public", in_array($c, [403, 404], TRUE), (string) $c);
+}
+$switcher->switchBack();
+
+// Funnel numbers (deltas, so leftovers from other suites don't matter).
+$ctl = \Drupal\gs_marketing\Controller\MarketingController::create(\Drupal::getContainer());
+$n = static fn (array $d, string $t, ?string $ch = NULL) => $ch === NULL ? array_sum($d[$t] ?? []) : ($d[$t][$ch] ?? 0);
+$b30 = $ctl->counts(30);
+$b90 = $ctl->counts(90);
+$p1 = $crm->upsertContact('mkt-a@example-m.org', []);
+$p2 = $crm->upsertContact('mkt-b@example-m.org', []);
+foreach ([[$p1, 'form'], [$p2, 'form'], [$p1, 'trial'], [$p1, 'purchase']] as [$p, $t]) {
+  $crm->touch($t, $p, ['utm_campaign' => 'spring-mkt']);
+}
+$crm->touch('form', $p2, [], ['at' => $now - 60 * 86400]);
+$m = User::create(['name' => 'mkt-' . random_int(1000, 9999), 'status' => 1, 'roles' => ['gs_marketer']]);
+$m->save();
+$switcher->switchTo($m);
+[$c, $html] = $get('/admin/reports/gs-marketing');
+$ok('marketers open the dashboard', $c === 200, (string) $c);
+$ok('marketers can add landing pages and calendar items', \Drupal::entityTypeManager()->getAccessControlHandler('node')->createAccess('gs_landing_page') && \Drupal::entityTypeManager()->getAccessControlHandler('node')->createAccess('gs_content_item'));
+$switcher->switchBack();
+$a30 = $ctl->counts(30);
+$a90 = $ctl->counts(90);
+$ok('funnel: +2 forms in 30 days, +3 in 90 days', $n($a30, 'form') - $n($b30, 'form') === 2 && $n($a90, 'form') - $n($b90, 'form') === 3);
+$ok('funnel: +1 trial, +1 purchase', $n($a30, 'trial') - $n($b30, 'trial') === 1 && $n($a30, 'purchase') - $n($b30, 'purchase') === 1);
+$ok('by channel: campaign touches count under paid_social, untagged under direct', $n($a90, 'form', 'paid_social') - $n($b90, 'form', 'paid_social') === 2 && $n($a90, 'form', 'direct') - $n($b90, 'form', 'direct') === 1);
+$text = preg_replace('/\s+/', ' ', strip_tags($html));
+$ok('dashboard shows the funnel and channel tables', str_contains($text, 'Form sent') && str_contains($text, 'paid_social') && str_contains($text, 'From previous step'));
+$ok('calendar shows overdue and due items, not published ones', str_contains($text, 'Overdue') && str_contains($text, 'Late X thread') && str_contains($text, 'Storm newsletter') && !str_contains($text, 'Shipped post'));
+
+// Export.
+$blob = json_encode(\Drupal::service('gs_core.app_exporter')->build());
+$ok('marketing records stay out of the app export', !str_contains($blob, 'Storm newsletter') && !str_contains($blob, 'mkt-a@example-m.org'));
+
+// Clean up.
+$all = $made;
+foreach (['gs_touchpoint', 'gs_contact', 'gs_organization'] as $b) {
+  $all = array_merge($all, array_values($nodes->getQuery()->accessCheck(FALSE)->condition('type', $b)->execute()));
+}
+$nodes->delete($nodes->loadMultiple($all));
+$m->delete();
+echo "$count tests, $fails failed\n";
+if ($fails) {
+  throw new \RuntimeException("$fails marketing test(s) failed");
+}

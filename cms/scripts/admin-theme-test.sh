@@ -20,6 +20,8 @@ vendor/bin/drush php:script tests/support/support-test.php | tail -2
 vendor/bin/drush php:script tests/crm/crm-test.php | tail -2
 # gs_billing (plans, coupons, test/manual payments, renewals, tiers, privacy).
 vendor/bin/drush php:script tests/billing/billing-test.php | tail -2
+# gs_marketing (landing pages, sitemap, calendar privacy, funnel dashboard).
+vendor/bin/drush php:script tests/marketing/marketing-test.php | tail -2
 vendor/bin/drush cr >/dev/null 2>&1
 
 ( cd web && PHP_CLI_SERVER_WORKERS=4 exec php -d memory_limit=512M -S "127.0.0.1:${PORT}" .ht.router.php ) >/tmp/gs-admin-theme-server.log 2>&1 &

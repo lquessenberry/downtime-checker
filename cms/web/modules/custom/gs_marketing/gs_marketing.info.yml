@@ -1,0 +1,14 @@
+name: 'Global Status marketing'
+type: module
+description: 'Landing pages at /l/{slug} with search and link-preview tags, a private content calendar, /sitemap.xml for public pages, and a funnel dashboard built from CRM touchpoints.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:datetime
+  - drupal:link
+  - drupal:options
+  - gs_core:gs_core
+  - gs_privacy:gs_privacy
+  - gs_support:gs_support
+  - gs_crm:gs_crm

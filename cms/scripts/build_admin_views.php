@@ -151,6 +151,24 @@ $module_lists = [
       ],
     ],
   ],
+  'gs_marketing' => [
+    'gs_admin_calendar' => [
+      'bundle' => 'gs_content_item', 'path' => 'calendar', 'title' => 'Content calendar', 'weight' => 6,
+      'fields' => [
+        'field_publish_on' => ['Publish on', 'datetime_default'],
+        'field_content_channel' => ['Channel', 'list_default'],
+        'field_content_stage' => ['Stage', 'list_default'],
+      ],
+    ],
+    'gs_admin_landing' => [
+      'bundle' => 'gs_landing_page', 'path' => 'landing-pages', 'title' => 'Landing pages', 'weight' => 7,
+      'fields' => [
+        'field_machine_name' => ['Address (/l/…)', 'string'],
+        'field_campaign' => ['Campaign', 'entity_reference_label'],
+        'field_status' => ['Status', 'list_default'],
+      ],
+    ],
+  ],
 ];
 foreach ($module_lists as $module => $defs) {
   if (\Drupal::moduleHandler()->moduleExists($module)) {

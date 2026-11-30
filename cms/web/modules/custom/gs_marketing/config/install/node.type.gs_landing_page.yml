@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_marketing
+name: Landing page
+type: gs_landing_page
+description: 'A public campaign page at /l/<machine name>: a headline, a short pitch and one clear button (a sign-up form, pricing or the app).'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

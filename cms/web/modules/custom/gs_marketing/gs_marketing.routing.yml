@@ -1,0 +1,21 @@
+gs_marketing.landing:
+  path: '/l/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_marketing\Controller\MarketingController::landing'
+    _title_callback: '\Drupal\gs_marketing\Controller\MarketingController::landingTitle'
+  requirements:
+    _permission: 'access content'
+    slug: '[a-z0-9][a-z0-9\-]{0,120}'
+gs_marketing.sitemap:
+  path: '/sitemap.xml'
+  defaults:
+    _controller: '\Drupal\gs_marketing\Controller\MarketingController::sitemap'
+  requirements:
+    _access: 'TRUE'
+gs_marketing.dashboard:
+  path: '/admin/reports/gs-marketing'
+  defaults:
+    _controller: '\Drupal\gs_marketing\Controller\MarketingController::dashboard'
+    _title: 'Marketing funnel and calendar'
+  requirements:
+    _permission: 'view gs private marketing'

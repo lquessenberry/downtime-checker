@@ -1,0 +1,36 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_content_channel
+field_name: field_content_channel
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: blog
+    label: Blog / article
+  - value: newsletter
+    label: Newsletter
+  - value: x
+    label: X post
+  - value: video
+    label: Video
+  - value: landing
+    label: Landing page
+  - value: press
+    label: Press release
+  - value: event
+    label: Event / webinar
+  - value: other
+    label: Other
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false
