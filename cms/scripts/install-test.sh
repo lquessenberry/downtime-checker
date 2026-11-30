@@ -48,6 +48,9 @@ echo "gs_marketing enabled"
 # App data: Nuke Simulator weapon fields, damage rings, presets and labels (seeded on install).
 $DRUSH en gs_app_data -y >/dev/null 2>&1
 echo "gs_app_data enabled"
+# App preview: pane on app edit forms, App preview page, signed preview API.
+$DRUSH en gs_preview -y >/dev/null 2>&1
+echo "gs_preview enabled"
 # Anonymous read access for the public, read-only API.
 $DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
 $DRUSH php:eval '

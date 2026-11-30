@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * App preview pane: the Global Status app in a frame, fed with draft data.
+ *
+ * mode "form": a side pane on app edit forms (hidden until App preview is
+ * pressed; a full-screen sheet on phones). mode "page": the App preview page.
+ * The frame URL and token are set by gs_preview/js/preview-pane.js.
+ */
+#}
+<section id="gs-preview-pane" class="gs-preview gs-preview--{{ mode }}" data-gs-preview data-gs-preview-mode="{{ mode }}" aria-labelledby="gs-preview-title"{% if mode == 'form' %} hidden{% endif %}>
+  {% if mode == 'form' %}
+    <div class="gs-preview__handle" data-gs-preview-handle role="separator" aria-orientation="vertical" aria-label="{{ 'Resize the preview'|t }}" tabindex="0"></div>
+  {% endif %}
+  <div class="gs-preview__bar" role="toolbar" aria-label="{{ 'Preview controls'|t }}">
+    <h2 class="gs-preview__title" id="gs-preview-title">
+      {{ 'App preview'|t }}
+      {% if entity_label %}<span class="gs-preview__subject">{{ entity_label }}</span>{% endif %}
+    </h2>
+    <div class="gs-preview__devices" role="group" aria-label="{{ 'Device size'|t }}" data-gs-preview-devices>
+      <button type="button" class="gs-preview__btn" data-gs-device="desktop" aria-pressed="true">{{ 'Desktop'|t }}</button>
+      <button type="button" class="gs-preview__btn" data-gs-device="tablet" aria-pressed="false">{{ 'Tablet'|t }}</button>
+      <button type="button" class="gs-preview__btn" data-gs-device="phone" aria-pressed="false">{{ 'Phone'|t }}</button>
+    </div>
+    <div class="gs-preview__opts">
+      <label class="gs-preview__check" title="{{ 'Send what you type to the app as you type it'|t }}"><input type="checkbox" data-gs-preview-live checked> {{ 'Live'|t }}</label>
+      <label class="gs-preview__check" title="{{ 'Include unpublished items'|t }}"><input type="checkbox" data-gs-preview-drafts checked> {{ 'Drafts'|t }}</label>
+    </div>
+    <div class="gs-preview__actions">
+      <button type="button" class="gs-preview__btn" data-gs-preview-reload>{{ 'Reload'|t }}</button>
+      <a class="gs-preview__btn" data-gs-preview-open href="{{ app_url }}" target="_blank" rel="opener">{{ 'Open in new tab'|t }}</a>
+      {% if mode == 'form' %}
+        <button type="button" class="gs-preview__btn gs-preview__close" data-gs-preview-close aria-controls="gs-preview-pane">{{ 'Close'|t }}</button>
+      {% endif %}
+    </div>
+  </div>
+  <p class="gs-preview__status" data-gs-preview-status role="status" aria-live="polite">{{ 'Connecting to the app…'|t }}</p>
+  <div class="gs-preview__stage" data-gs-preview-stage>
+    <div class="gs-preview__device" data-gs-preview-device data-device="desktop">
+      <iframe class="gs-preview__frame" data-gs-preview-frame title="{{ 'Global Status app with your draft changes'|t }}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads" allow="fullscreen" referrerpolicy="strict-origin" loading="eager"></iframe>
+    </div>
+  </div>
+</section>

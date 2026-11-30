@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for gs_preview.
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\RoleInterface;
+
+/**
+ * Implements hook_install().
+ *
+ * Grants the preview to roles that already edit content in the admin theme
+ * (administrators have every permission already).
+ */
+function gs_preview_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  gs_preview_grant_access();
+  \Drupal::service('gs_preview.context')->bump();
+}
+
+/**
+ * Grants "use gs app preview" to staff roles that edit content.
+ */
+function gs_preview_grant_access(): void {
+  foreach (\Drupal::entityTypeManager()->getStorage('user_role')->loadMultiple() as $role) {
+    if (!$role instanceof RoleInterface || in_array($role->id(), [RoleInterface::ANONYMOUS_ID, RoleInterface::AUTHENTICATED_ID], TRUE) || $role->isAdmin()) {
+      continue;
+    }
+    if ($role->hasPermission('access content overview') && $role->hasPermission('view the administration theme') && !$role->hasPermission('use gs app preview')) {
+      $role->grantPermission('use gs app preview');
+      $role->save();
+    }
+  }
+}

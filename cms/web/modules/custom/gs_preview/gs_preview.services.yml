@@ -1,0 +1,17 @@
+services:
+  logger.channel.gs_preview:
+    parent: logger.channel_base
+    arguments: ['gs_preview']
+  gs_preview.token:
+    class: Drupal\gs_preview\PreviewToken
+    arguments: ['@config.factory', '@datetime.time', '@private_key', '@entity_type.manager']
+  Drupal\gs_preview\PreviewToken: '@gs_preview.token'
+  gs_preview.context:
+    class: Drupal\gs_preview\PreviewContext
+    arguments: ['@config.factory', '@state', '@extension.list.module']
+  Drupal\gs_preview\PreviewContext: '@gs_preview.context'
+  gs_preview.config_subscriber:
+    class: Drupal\gs_preview\EventSubscriber\ConfigSaveSubscriber
+    arguments: ['@gs_preview.context']
+    tags:
+      - { name: event_subscriber }

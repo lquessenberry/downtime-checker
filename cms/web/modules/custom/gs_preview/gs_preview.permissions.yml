@@ -1,0 +1,4 @@
+use gs app preview:
+  title: 'Use the app preview'
+  description: 'See the app in a preview pane with draft (unpublished and unsaved) catalog data. Issues short-lived preview tokens for the current user.'
+  restrict access: true

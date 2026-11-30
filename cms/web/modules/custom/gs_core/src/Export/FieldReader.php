@@ -17,10 +17,38 @@ use Drupal\Core\Entity\Sql\SqlEntityStorageInterface;
  */
 final class FieldReader {
 
+  /**
+   * Preview builds (gs_preview) also read unpublished drafts. Only ever set
+   * for the duration of one in-memory build; never while writing the export.
+   */
+  private bool $includeUnpublished = FALSE;
+
   public function __construct(
     private readonly Connection $db,
     private readonly EntityTypeManagerInterface $etm,
   ) {}
+
+  /**
+   * Runs $build with unpublished rows included, then restores the default.
+   *
+   * @template T
+   * @param callable(): T $build
+   * @return T
+   */
+  public function withUnpublished(callable $build): mixed {
+    $prev = $this->includeUnpublished;
+    $this->includeUnpublished = TRUE;
+    try {
+      return $build();
+    }
+    finally {
+      $this->includeUnpublished = $prev;
+    }
+  }
+
+  public function includesUnpublished(): bool {
+    return $this->includeUnpublished;
+  }
 
   /**
    * Published base rows for a bundle: id => [id, label, status, weight?].
@@ -28,6 +56,7 @@ final class FieldReader {
    * @return array<int, array<string, mixed>>
    */
   public function base(string $entity_type, string $bundle, bool $published_only = TRUE): array {
+    $published_only = $published_only && !$this->includeUnpublished;
     if ($entity_type === 'node') {
       $q = $this->db->select('node_field_data', 'b')
         ->fields('b', ['nid', 'title', 'status', 'changed'])
