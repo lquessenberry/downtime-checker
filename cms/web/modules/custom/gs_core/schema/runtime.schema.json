@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://globalstatus.app/api/v1/schema/runtime.schema.json",
   "title": "Runtime settings edited in the CMS (gs_wiring)",
-  "description": "Job cadences, public endpoints, basemaps and feature flags. Readers clamp cadences to their own floors and fall back to built-in defaults for anything missing. 'hidden' lists scanner systems and AM/FM places editors switched off (status Paused, Broken or Retired); readers drop them from the live lists.",
+  "description": "Job cadences, public endpoints, basemaps and feature flags. Readers clamp cadences to their own floors and fall back to built-in defaults for anything missing. 'hidden' lists scanner systems and AM/FM places editors switched off (status Paused, Broken or Retired); readers drop them from the live lists. 'hidden.grid' lists grid-scanner domains switched off. 'labels' carries editor renames (only titles changed from the seed) for scanner systems and grid targets.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -197,7 +197,8 @@
       "additionalProperties": false,
       "required": [
         "streams",
-        "amfm"
+        "amfm",
+        "grid"
       ],
       "properties": {
         "streams": {
@@ -215,6 +216,51 @@
             "pattern": "^[a-z0-9-]{1,120}$"
           },
           "description": "AM/FM places as slug('<city>-<country>')."
+        },
+        "grid": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^([a-z0-9-]{1,63}\\.)+[a-z]{2,63}$",
+            "maxLength": 253
+          },
+          "description": "Grid-scanner target domains whose every CMS row is switched off."
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "streams",
+        "grid"
+      ],
+      "description": "Editor renames only (titles changed from the seed). Readers keep the live name for anything not listed.",
+      "properties": {
+        "streams": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]{1,120}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": "OpenMHz system id -> display name."
+        },
+        "grid": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^([a-z0-9-]{1,63}\\.)+[a-z]{2,63}$",
+            "maxLength": 253
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": "Grid target domain -> display name."
         }
       }
     }

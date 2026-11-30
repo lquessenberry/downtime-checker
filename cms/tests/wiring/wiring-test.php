@@ -122,7 +122,7 @@ $ok('editing a job marks the export dirty', $state->get('gs_core.export_dirty_at
 $job->set('field_cadence_seconds', $was)->save();
 
 // 7. Hidden streams and AM/FM places: status off -> listed in runtime.hidden.
-$ok('nothing hidden in a fresh seed', ($rt['hidden']['streams'] ?? NULL) === [] && ($rt['hidden']['amfm'] ?? NULL) === []);
+$ok('nothing hidden in a fresh seed', ($rt['hidden'] ?? NULL) === ['streams' => [], 'amfm' => [], 'grid' => []], json_encode($rt['hidden'] ?? NULL));
 $sid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_stream')->condition('field_stream_kind', 'scanner_system')->range(0, 1)->execute();
 $pid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_playlist')->range(0, 1)->execute();
 $wid = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_stream')->condition('field_stream_kind', 'websdr')->range(0, 1)->execute();
@@ -147,7 +147,53 @@ $place->set('field_status', 'active')->save();
 if ($web) {
   $web->set('field_status', 'active')->save();
 }
-$ok('switching back on un-hides', $exporter->build()['files']['runtime']['hidden'] === ['streams' => [], 'amfm' => []]);
+$ok('switching back on un-hides', $exporter->build()['files']['runtime']['hidden'] === ['streams' => [], 'amfm' => [], 'grid' => []]);
+
+// 8. Grid targets on/off, and editor renames (streams, grid) in runtime.labels.
+$enc = static fn ($v) => json_encode($v);
+$ok('no renames in a fresh seed', $enc($rt['labels'] ?? NULL) === '{"streams":{},"grid":{}}', $enc($rt['labels'] ?? NULL));
+$gq = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_grid_target')->sort('nid')->range(0, 400)->execute();
+$byDomain = [];
+foreach ($nodes->loadMultiple($gq) as $g) {
+  $byDomain[strtolower((string) $g->get('field_domain')->value)][] = $g;
+}
+$single = NULL;
+$dup = NULL;
+foreach ($byDomain as $d => $rows) {
+  if (count($rows) === 1 && !$single) {
+    $single = [$d, $rows[0]];
+  }
+  if (count($rows) > 1 && !$dup) {
+    $dup = [$d, $rows];
+  }
+}
+$state->delete('gs_core.export_dirty_at');
+$single[1]->set('field_status', 'paused')->save();
+$ok('editing a grid target marks the export dirty', $state->get('gs_core.export_dirty_at') !== NULL);
+$h = $exporter->build()['files']['runtime']['hidden'];
+$ok('a paused grid target domain is hidden', $h['grid'] === [$single[0]], $enc($h['grid']));
+if ($dup) {
+  $dup[1][0]->set('field_status', 'retired')->save();
+  $h = $exporter->build()['files']['runtime']['hidden'];
+  $ok('a domain still on in another list stays visible', !in_array($dup[0], $h['grid'], TRUE), $enc($h['grid']));
+  $dup[1][0]->set('field_status', 'active')->save();
+}
+else {
+  $ok('a domain still on in another list stays visible (no duplicate in first 400)', TRUE);
+}
+$single[1]->set('field_status', 'active')->save();
+$ok('grid back on un-hides', $exporter->build()['files']['runtime']['hidden']['grid'] === []);
+$gWas = $single[1]->label();
+$single[1]->setTitle('Renamed <b>target</b>   by editor')->save();
+$sWas = $stream->label();
+$stream->setTitle('Renamed scanner')->save();
+$l = json_decode(json_encode($exporter->build()['files']['runtime']['labels']), TRUE);
+$ok('a renamed grid target is exported, tags and extra spaces stripped', ($l['grid'][$single[0]] ?? NULL) === 'Renamed target by editor', $enc($l));
+$ok('a renamed scanner system is exported by OpenMHz id', ($l['streams'][$sk] ?? NULL) === 'Renamed scanner', $enc($l));
+$ok('only renamed rows are exported', count($l['grid']) === 1 && count($l['streams']) === 1);
+$single[1]->setTitle($gWas)->save();
+$stream->setTitle($sWas)->save();
+$ok('restoring the seeded title drops the rename', $enc($exporter->build()['files']['runtime']['labels']) === '{"streams":{},"grid":{}}');
 
 echo "\n$count tests, $fails failed\n";
 if ($fails) {
