@@ -1,0 +1,10 @@
+gs_app_data.nuke_panel_tab:
+  title: 'Control panel'
+  route_name: gs_app_data.nuke_panel
+  base_route: gs_app_data.nuke_panel
+  weight: 0
+gs_app_data.nuke_classic_tab:
+  title: 'Classic form'
+  route_name: gs_app_data.nuke_settings
+  base_route: gs_app_data.nuke_panel
+  weight: 10

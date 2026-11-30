@@ -509,6 +509,15 @@ function gs_app_data_update_11003(): string {
 }
 
 /**
+ * Nuke Simulator control panel (Next.js, WOR-34): panel tour; classic tour renamed.
+ */
+function gs_app_data_update_11004(): string {
+  $out[] = gs_app_data_refresh_optional('tour.tour.gs_nuke_panel');
+  $out[] = gs_app_data_refresh_optional('tour.tour.gs_nuke_settings');
+  return implode('; ', array_filter($out)) ?: 'Nothing to do.';
+}
+
+/**
  * Historical borders data source (aourednik/historical-basemaps, GPL-3.0).
  *
  * Lee, 30 Nov 2026: credit it in the licence registry, free tier only (like
@@ -562,7 +571,7 @@ function gs_app_data_seed_historical_source(): array {
 /**
  * Historical borders year slider (GPL-3, free tier only) and Free tier only field on data sources.
  */
-function gs_app_data_update_11004(): string {
+function gs_app_data_update_11005(): string {
   $out = gs_app_data_sync();
   return implode('; ', array_filter($out)) ?: 'Nothing to do.';
 }

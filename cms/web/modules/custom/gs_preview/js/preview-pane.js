@@ -78,7 +78,12 @@
     this.live = root.querySelector('[data-gs-preview-live]');
     this.drafts = root.querySelector('[data-gs-preview-drafts]');
     this.form = this.mode === 'form' ? root.closest('form') : null;
-    this.toggles = this.form ? this.form.querySelectorAll('[data-gs-preview-toggle]') : [];
+    // Pages that are not a Drupal form (the Next.js panels, WOR-34) wrap the
+    // pane in [data-gs-preview-host] and send values as a
+    // "gs-preview:values" DOM event instead of form fields.
+    this.host = this.form || (this.mode === 'form' ? root.closest('[data-gs-preview-host]') : null);
+    this.ext = null;
+    this.toggles = this.host ? this.host.querySelectorAll('[data-gs-preview-toggle]') : [];
     this.popup = null;
     this.ready = false;
     this.token = settings.token;
@@ -182,12 +187,12 @@
     return {
       type: type,
       entity: this.s.entity || null,
-      values: this.form && (!this.live || this.live.checked) ? fieldValues(this.form) : {},
+      values: (!this.live || this.live.checked) ? (this.form ? fieldValues(this.form) : (this.ext || {})) : {},
     };
   };
 
   Pane.prototype.sendValues = function () {
-    if (!this.form || (this.live && !this.live.checked)) return;
+    if ((!this.form && !this.ext) || (this.live && !this.live.checked)) return;
     this.post(this.entityMessage('gs-preview:patch'));
   };
 
@@ -306,6 +311,15 @@
       };
       this.form.addEventListener('input', onEdit);
       this.form.addEventListener('change', onEdit);
+    }
+    else if (this.host) {
+      document.addEventListener('gs-preview:values', function (e) {
+        var d = e.detail && e.detail.values;
+        if (!d || typeof d !== 'object') return;
+        self.ext = d;
+        clearTimeout(self.extTimer);
+        self.extTimer = setTimeout(function () { self.sendValues(); }, DEBOUNCE_MS);
+      });
     }
 
     document.addEventListener('keydown', function (e) {

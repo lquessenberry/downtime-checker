@@ -33,4 +33,5 @@
 .ddev/.gitignore-local
 .env
 /.editorconfig
-/.gitattributes
+/.gitattributes# Next.js admin panels: static build copied in by admin-ui/scripts/install-into-drupal.mjs.
+/web/admin-ui/

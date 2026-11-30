@@ -103,7 +103,7 @@ test.describe('app data (Nuke Simulator)', () => {
 
   test('settings: rename the Detonate button and save', async ({ page }, info) => {
     const errors = trackErrors(page);
-    await page.goto('/admin/config/content/nuke-simulator');
+    await page.goto('/admin/config/content/nuke-simulator/classic');
     await expect(page.locator('h1')).toContainText('Nuke Simulator settings');
     await expect(page.locator('.gs-form-intro')).toBeVisible();
     await expect(page.getByLabel('Layer name')).toHaveValue('Nuke Simulator');
@@ -121,7 +121,7 @@ test.describe('app data (Nuke Simulator)', () => {
   });
 
   test('settings: OSINT wording is refused in labels', async ({ page }) => {
-    await page.goto('/admin/config/content/nuke-simulator');
+    await page.goto('/admin/config/content/nuke-simulator/classic');
     await page.locator('#edit-labels > summary').click();
     await page.getByLabel('Panel title').fill('OSINT nuke');
     await page.locator('#edit-submit').click();
