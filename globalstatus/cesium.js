@@ -129,6 +129,8 @@ const state = {
     // PARANORMAL (paranormal.js): UFO reports and Bigfoot sightings.
     ufo: false,
     bigfoot: false,
+    // WORLD POPULATION > UNITED STATES (us-population.js): live Esri state shapes.
+    uspop: false,
   },
   openKind: "",
   openId: "",
@@ -163,6 +165,7 @@ const DELAYS_KEYS = ["delays"];
 const AIRQUALITY_KEYS = ["airquality"];
 const POWERLINES_KEYS = ["powerlines"];
 const PARANORMAL_KEYS = ["ufo", "bigfoot"];
+const USPOP_KEYS = ["uspop"];
 
 const COLORS = {
   up: Cesium.Color.fromCssColorString("#3dff9a"),
@@ -566,6 +569,13 @@ async function startGlobe() {
   }
   if (window.GsaCcw) {
     window.GsaCcw.init({
+      viewer: () => state.viewer,
+      setCount,
+      statusLive: () => statusLive(),
+    });
+  }
+  if (window.GsaUsPop) {
+    window.GsaUsPop.init({
       viewer: () => state.viewer,
       setCount,
       statusLive: () => statusLive(),
@@ -1939,6 +1949,10 @@ function sourceFor(layer) {
     const ccwSource = window.GsaCcw.sourceFor(layer);
     if (ccwSource) return ccwSource;
   }
+  if (window.GsaUsPop && window.GsaUsPop.sourceFor) {
+    const uspopSource = window.GsaUsPop.sourceFor(layer);
+    if (uspopSource) return uspopSource;
+  }
   if (window.GsaFirearms && window.GsaFirearms.sourceFor) {
     const firearmsSource = window.GsaFirearms.sourceFor(layer);
     if (firearmsSource) return firearmsSource;
@@ -2133,7 +2147,7 @@ const VIEW_NUKE_PHONE = [-132, -8, -60, 56];
 const US_LAYERS = new Set([
   "tfr", "delays", "nwsalerts", "rivers", "coastal", "outages", "inetusa", "stream",
   "celltowers", "powerlines", "police", "sheriff", "fire", "hospitals", "airquality",
-  "gunsusa", "ccw", "militianational", "militiastate", "militialocal", "militiainactive",
+  "gunsusa", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive",
   "bigfoot",
 ]);
 
@@ -2255,6 +2269,9 @@ function setLayer(layer, on, options) {
   if (CCW_KEYS.includes(layer) && window.GsaCcw) {
     window.GsaCcw.setActive(layer, state.layers[layer]);
   }
+  if (USPOP_KEYS.includes(layer) && window.GsaUsPop) {
+    window.GsaUsPop.setActive(layer, state.layers[layer]);
+  }
   if (MILITIAS_KEYS.includes(layer) && window.GsaMilitias) {
     window.GsaMilitias.setActive(layer, state.layers[layer]);
   }
@@ -2358,6 +2375,7 @@ const LAYER_LABEL = {
   militiainactive: "INACTIVE GROUPS",
   ufo: "UFO SIGHTINGS",
   bigfoot: "BIGFOOT SIGHTINGS",
+  uspop: "UNITED STATES",
 };
 
 function setupLegendScroll() {
@@ -2378,7 +2396,7 @@ function setupLegendScroll() {
 function syncMobilePick(just) {
   const line = document.getElementById("mobile-pick");
   if (!line) return;
-  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "ships", "tfr", "delays", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
+  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "ships", "tfr", "delays", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
   const on = order.filter((key) => layerShown(key));
   if (just && layerShown(just)) {
     const rest = on.filter((key) => key !== just);
@@ -4076,6 +4094,12 @@ function cullAircraftHorizon() {
       if (ccwSource) sources.push(ccwSource);
     }
   }
+  if (window.GsaUsPop && window.GsaUsPop.KEYS) {
+    for (const key of window.GsaUsPop.KEYS) {
+      const uspopSource = window.GsaUsPop.sourceFor(key);
+      if (uspopSource) sources.push(uspopSource);
+    }
+  }
   if (window.GsaFirearms && window.GsaFirearms.KEYS) {
     for (const key of window.GsaFirearms.KEYS) {
       const firearmsSource = window.GsaFirearms.sourceFor(key);
@@ -4577,6 +4601,9 @@ function liveHtml(item, opts = {}) {
   else if (item.ccw && window.GsaCcw) {
     extra = window.GsaCcw.popupHtml(item, opts);
   }
+  else if (item.uspop && window.GsaUsPop) {
+    extra = window.GsaUsPop.popupHtml(item, opts);
+  }
   else if (item.militias && window.GsaMilitias) {
     extra = window.GsaMilitias.popupHtml(item, opts);
   }
@@ -5063,6 +5090,7 @@ function statusLive(error) {
   if (window.GsaInfra) parts.push(...window.GsaInfra.statusParts());
   if (window.GsaFirearms) parts.push(...window.GsaFirearms.statusParts());
   if (window.GsaCcw) parts.push(...window.GsaCcw.statusParts());
+  if (window.GsaUsPop) parts.push(...window.GsaUsPop.statusParts());
   if (window.GsaMilitias) parts.push(...window.GsaMilitias.statusParts());
   if (window.GsaInternet) parts.push(...window.GsaInternet.statusParts());
   if (window.GsaTfr) parts.push(...window.GsaTfr.statusParts());
