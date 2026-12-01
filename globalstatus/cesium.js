@@ -673,6 +673,12 @@ async function startGlobe() {
   viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_CLICK);
   const popupClicks = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
   popupClicks.setInputAction((click) => {
+    // Cluster click: zoom-to-fit via GsaCluster (cluster.js). Any layer that
+    // tags a pick with GsaCluster.tag() gets this automatically.
+    if (window.GsaCluster && window.GsaCluster.handleClick && window.GsaCluster.handleClick(click.position, viewer)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      return;
+    }
     const sdrHit = window.GsaSdr && window.GsaSdr.pick(click.position);
     if (sdrHit) {
       if (viewer.selectedEntity) viewer.selectedEntity = undefined;
