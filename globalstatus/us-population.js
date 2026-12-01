@@ -1,4 +1,4 @@
-/* Global Status · WORLD POPULATION > UNITED STATES
+/* Global Status · GLOBAL POPULATION > UNITED STATES
  *
  * Live Esri state shapes. Loaded in the browser only. Nothing is saved on the server.
  * Fifty states, colored by people per square mile. The District of Columbia is left out.

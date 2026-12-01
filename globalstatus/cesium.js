@@ -129,7 +129,7 @@ const state = {
     // PARANORMAL (paranormal.js): UFO reports and Bigfoot sightings.
     ufo: false,
     bigfoot: false,
-    // WORLD POPULATION > UNITED STATES (us-population.js): live Esri state shapes.
+    // GLOBAL POPULATION > UNITED STATES (us-population.js): live Esri state shapes.
     uspop: false,
   },
   openKind: "",
