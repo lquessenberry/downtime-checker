@@ -465,7 +465,7 @@ async function startGlobe() {
     navigationHelpButton: false,
     fullscreenButton: false,
     infoBox: false,
-    selectionIndicator: true,
+    selectionIndicator: false,
     baseLayer: new Cesium.ImageryLayer(imagery),
     terrainProvider: new Cesium.EllipsoidTerrainProvider(),
     skyBox: false,
@@ -1839,12 +1839,16 @@ function focusResult(result) {
 
 // Close the nuke / disease / chemical-bio control panels without turning the
 // simulator off, so a pin card can open full screen and not sit on top of them.
+// Also close the Layers/welcome picker: it docks on the left over the pin cards.
 function hideSimulatorPanels() {
   if (window.GsaEffectsRadius && window.GsaEffectsRadius.hideHud) {
     try { window.GsaEffectsRadius.hideHud(); } catch (error) {}
   }
   if (window.GsaHazardSim && window.GsaHazardSim.hideHud) {
     try { window.GsaHazardSim.hideHud(); } catch (error) {}
+  }
+  if (window.GsaWelcome && window.GsaWelcome.close) {
+    try { window.GsaWelcome.close(); } catch (error) {}
   }
 }
 
@@ -3097,6 +3101,7 @@ function findPin(kind, id) {
 
 function openPin(pin, options = {}) {
   if (!pin || !pin.url) return;
+  hideSimulatorPanels();
   if (pin.kind === "conflict") {
     openConflict(pin, options);
     return;
