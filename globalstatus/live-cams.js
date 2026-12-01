@@ -2,8 +2,9 @@
  *
  * Public road, city, border and volcano cameras from the agencies that run them
  * (live-cams.php caches each list on our server). A layer's list is fetched only
- * when its switch is first turned on. Pins cluster when zoomed out: tap a cluster
- * to zoom in, tap a camera for the shared pin card (#selected: scrolls, × close)
+ * when its switch is first turned on. Pins cluster when zoomed out via GsaCluster
+ * (cluster.js): tap a cluster to zoom-to-fit those cameras, tap a camera for the
+ * shared pin card (#selected: scrolls, × close)
  * with the live video (HLS via hls.js, or the agency's MP4 clip) or a snapshot
  * that refreshes on its own. Cards are plain text: no links of any kind.
  * Original code for Global Status App.
@@ -23,13 +24,11 @@
   const BYKEY = Object.fromEntries(LAYERS.map((l) => [l.key, l]));
   const KEYS = LAYERS.map((l) => l.key);
   const REFRESH_MS = 45000;
-  const CLUSTER_PX = 64; // a cluster covers about this many screen pixels
   const URLISH = /(https?:\/\/|www\.)\S*|tel:\S*/gi;
 
   const st = {}; // key -> { on, loading, error, cams, sources, token, prims }
   let ctx = null;
-  let clusterDirty = true;
-  let lastCell = -1;
+  let clusterer = null;
   let media = null; // { timer, hls, video }
 
   function S(key) { return st[key] || (st[key] = { on: false, loading: false, error: "", cams: null, sources: [], token: 0, prims: null }); }
@@ -52,7 +51,7 @@
       `<button type="button" class="welcome-xl lc-layer" data-welcome-lc="${l.key}" aria-pressed="false" title="${attr(l.desc)}">` +
       `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-lc-count="${l.key}">—</em>` +
       `<span class="switch" aria-hidden="true"></span></button>`).join("") +
-      `<p class="gsr-note lc-pnote" data-lc-ui>Public cameras from road agencies, cities and USGS. Lists load when a layer is switched on. Tap a cluster to zoom in, tap a camera to watch it.</p>`;
+      `<p class="gsr-note lc-pnote" data-lc-ui>Public cameras from road agencies, cities and USGS. Lists load when a layer is switched on. Tap a cluster to zoom to those cameras, tap a camera to watch it.</p>`;
   }
   function buildRail() {
     const g = document.getElementById("group-livecams");
@@ -101,12 +100,13 @@
     if (!s.on) {
       s.loading = false;
       s.error = "";
-      removePrims(key);
+      if (clusterer) clusterer.remove(key);
+      s.prims = null;
       if (shown && shown.layerKey === key) hideCard();
       render();
       return;
     }
-    if (s.cams) { clusterDirty = true; draw(); render(); return; }
+    if (s.cams) { redraw(); render(); return; }
     if (!viewer()) { render(); return; } // init() applies it once the globe exists
     load(key, s.token);
   }
@@ -130,8 +130,7 @@
         })).filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
         s.loading = false;
         if (!s.cams.length) s.error = "No cameras answered right now.";
-        clusterDirty = true;
-        draw();
+        redraw();
         render();
       })
       .catch((e) => {
@@ -143,168 +142,54 @@
   }
 
   // ------------------------------------------------------------- clustering
-  // Grid clustering in degrees. The cell size follows the camera height so a
-  // cluster is roughly 50 px across on screen; below ~120 km every camera
-  // gets its own pin.
-  function cellDeg() {
-    const v = viewer();
-    if (!v) return 10;
-    const h = v.camera.positionCartographic.height;
-    if (h < 120000) return 0;
-    // Meters per screen pixel on the short side, so phones get larger cells.
-    const c = v.scene.canvas;
-    const px = Math.max(240, Math.min(c.clientWidth || 800, c.clientHeight || 800));
-    const deg = (CLUSTER_PX * h * 1.15) / px / 111000;
-    // Snap to powers of 2 so a small zoom does not reshuffle every cluster.
-    return Math.pow(2, Math.round(Math.log2(Math.max(0.05, Math.min(deg, 32)))));
+  // Draw, cull and cluster-click zoom-to-fit come from GsaCluster (cluster.js)
+  // so a new clustered layer can reuse the same path.
+  function sources() {
+    return KEYS.filter((k) => S(k).on && S(k).cams && S(k).cams.length).map((key) => ({
+      key,
+      items: S(key).cams,
+      color: BYKEY[key].color,
+      pinId: (c) => ({ lc: true, cam: c }),
+      clusterExtra: () => ({ lc: true, layerKey: key }),
+    }));
   }
 
-  // Grid cells, then merge neighbours whose centres ended up close together
-  // across a cell edge, so clusters do not sit on top of each other.
-  function clusterCams(cams, cell) {
-    const cells = new Map();
-    for (const c of cams) {
-      const k = Math.floor(c.lat / cell) + ":" + Math.floor(c.lon / cell);
-      let g = cells.get(k);
-      if (!g) { g = { n: 0, lat: 0, lon: 0, first: c }; cells.set(k, g); }
-      g.n += 1; g.lat += c.lat; g.lon += c.lon;
-    }
-    const list = Array.from(cells.values());
-    for (const g of list) { g.cy = g.lat / g.n; g.cx = g.lon / g.n; }
-    if (list.length > 1500) return list;
-    list.sort((a, b) => b.n - a.n);
-    const kept = [];
-    const near = cell * 0.9;
-    for (const g of list) {
-      let into = null;
-      for (const k of kept) {
-        const dx = (g.cx - k.cx) * Math.cos(k.cy * Math.PI / 180);
-        if (Math.abs(g.cy - k.cy) < near && Math.abs(dx) < near) { into = k; break; }
-      }
-      if (!into) { kept.push(g); continue; }
-      into.n += g.n; into.lat += g.lat; into.lon += g.lon;
-    }
-    for (const g of kept) { g.cy = g.lat / g.n; g.cx = g.lon / g.n; }
-    return kept;
-  }
-
-  function removePrims(key) {
-    const s = S(key);
-    const v = viewer();
-    if (s.prims && v && !v.isDestroyed()) {
-      v.scene.primitives.remove(s.prims.points);
-      v.scene.primitives.remove(s.prims.labels);
-    }
-    s.prims = null;
-  }
-
-  function prims(key) {
-    const s = S(key);
-    if (s.prims) return s.prims;
-    const v = viewer();
-    const Cesium = root.Cesium;
-    s.prims = {
-      points: v.scene.primitives.add(new Cesium.PointPrimitiveCollection()),
-      labels: v.scene.primitives.add(new Cesium.LabelCollection()),
-    };
-    return s.prims;
+  function ensureClusterer() {
+    if (clusterer || !root.GsaCluster) return clusterer;
+    clusterer = root.GsaCluster.bind({
+      viewer,
+      sources,
+      acceptId: (id) => !!(id && id.lc && (id.cluster ? S(id.layerKey).on : id.cam && S(id.cam.layerKey).on)),
+      onPrims: (key, prims) => { S(key).prims = prims; },
+    });
+    return clusterer;
   }
 
   function draw() {
-    const v = viewer();
-    if (!v) return;
-    const Cesium = root.Cesium;
-    const cell = cellDeg();
-    lastCell = cell;
-    clusterDirty = false;
-    const outline = Cesium.Color.fromCssColorString("#0b1218");
-    const white = Cesium.Color.fromCssColorString("#f1f5f9");
-    for (const key of KEYS) {
-      const s = S(key);
-      if (!s.on || !s.cams) { if (s.prims) removePrims(key); continue; }
-      const p = prims(key);
-      p.points.removeAll();
-      p.labels.removeAll();
-      const color = Cesium.Color.fromCssColorString(BYKEY[key].color);
-      if (!cell) {
-        for (const c of s.cams) {
-          p.points.add({ position: c.pos, color, pixelSize: 9, outlineColor: outline, outlineWidth: 1.5, disableDepthTestDistance: Number.POSITIVE_INFINITY, id: { lc: true, cam: c } });
-        }
-        continue;
-      }
-      for (const g of clusterCams(s.cams, cell)) {
-        if (g.n === 1) {
-          p.points.add({ position: g.first.pos, color, pixelSize: 9, outlineColor: outline, outlineWidth: 1.5, disableDepthTestDistance: Number.POSITIVE_INFINITY, id: { lc: true, cam: g.first } });
-          continue;
-        }
-        const lat = g.cy;
-        const lon = g.cx;
-        const pos = Cesium.Cartesian3.fromDegrees(lon, lat, 0);
-        const size = Math.min(34, 15 + Math.log10(g.n) * 7);
-        const id = { lc: true, cluster: true, n: g.n, lat, lon, layerKey: key };
-        p.points.add({ position: pos, color: color.withAlpha(0.9), pixelSize: size, outlineColor: outline, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, id });
-        p.labels.add({
-          position: pos, text: g.n >= 1000 ? (g.n / 1000).toFixed(g.n >= 10000 ? 0 : 1) + "k" : String(g.n),
-          font: "600 11px ui-monospace, SFMono-Regular, Menlo, monospace", fillColor: Cesium.Color.fromCssColorString("#0b1218"),
-          outlineColor: white, outlineWidth: 0, style: Cesium.LabelStyle.FILL,
-          horizontalOrigin: Cesium.HorizontalOrigin.CENTER, verticalOrigin: Cesium.VerticalOrigin.CENTER,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY, id,
-        });
-      }
-    }
-    cullNow();
-    if (v.scene.requestRender) v.scene.requestRender();
+    const c = ensureClusterer();
+    if (c) c.draw();
   }
 
-  // Hide pins on the far side of the globe (pins draw through the globe).
-  const lastCam = { x: 0, y: 0, z: 0 };
-  function cullNow() {
-    const v = viewer();
-    if (!v) return;
-    const Cesium = root.Cesium;
-    const flat = v.scene.mode !== Cesium.SceneMode.SCENE3D;
-    const occ = cullNow.occ || (cullNow.occ = new Cesium.EllipsoidalOccluder(Cesium.Ellipsoid.WGS84));
-    occ.cameraPosition = v.camera.positionWC;
-    for (const key of KEYS) {
-      const p = S(key).prims;
-      if (!p) continue;
-      for (let i = 0, n = p.points.length; i < n; i += 1) { const q = p.points.get(i); q.show = flat || occ.isPointVisible(q.position); }
-      for (let i = 0, n = p.labels.length; i < n; i += 1) { const q = p.labels.get(i); q.show = flat || occ.isPointVisible(q.position); }
-    }
-  }
-  function onFrame() {
-    if (!KEYS.some((k) => S(k).prims)) return;
-    const v = viewer();
-    const c = v.camera.positionWC;
-    if (c.x === lastCam.x && c.y === lastCam.y && c.z === lastCam.z && !clusterDirty) return;
-    lastCam.x = c.x; lastCam.y = c.y; lastCam.z = c.z;
-    cullNow();
-  }
-  function onMoveEnd() {
-    if (!KEYS.some((k) => S(k).on && S(k).cams)) return;
-    if (clusterDirty || cellDeg() !== lastCell) draw();
+  function redraw() {
+    const c = ensureClusterer();
+    if (c) { c.markDirty(); c.draw(); }
   }
 
   // ------------------------------------------------------------- picking + card
   let shown = null;
   function pick(position) {
-    const v = viewer();
-    if (!v || !KEYS.some((k) => S(k).on)) return null;
-    const hits = v.scene.drillPick(position, 8, 10, 10) || [];
-    for (const h of hits) {
-      const id = h && h.id;
-      if (id && id.lc && (id.cluster ? S(id.layerKey).on : S(id.cam.layerKey).on)) return id;
-    }
+    const c = ensureClusterer();
+    if (c) return c.pick(position);
     return null;
   }
 
-  // Called by cesium.js. A cluster zooms in; a camera opens the card.
+  // Called by cesium.js. A cluster is zoom-to-fit via GsaCluster (also handled
+  // centrally in the shared LEFT_CLICK path); a camera opens the card.
   function open(hit, show) {
     const v = viewer();
     if (hit.cluster) {
-      const h = v.camera.positionCartographic.height;
-      const Cesium = root.Cesium;
-      v.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(hit.lon, hit.lat, Math.max(25000, h / 3.2)), duration: 0.8 });
+      const members = hit.members && hit.members.length ? hit.members : [{ lat: hit.lat, lon: hit.lon }];
+      if (root.GsaCluster && root.GsaCluster.zoomToFit) root.GsaCluster.zoomToFit(v, members);
       return;
     }
     const c = hit.cam;
@@ -486,8 +371,8 @@
     watchCard();
     const v = viewer();
     if (v && v.scene) {
-      v.scene.preRender.addEventListener(onFrame);
-      v.camera.moveEnd.addEventListener(onMoveEnd);
+      const c = ensureClusterer();
+      if (c) c.attach();
     }
     for (const k of KEYS) if (S(k).on && !S(k).cams) load(k, S(k).token);
     render();
@@ -520,7 +405,7 @@
     isOn: (k) => Boolean(st[k] && st[k].on),
     state: st,
     cams: (k) => (S(k).cams || []),
-    redraw: () => { clusterDirty = true; draw(); },
+    redraw,
     viewer: () => viewer(),
   };
 })(window);
