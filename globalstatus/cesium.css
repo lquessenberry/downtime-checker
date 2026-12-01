@@ -2341,6 +2341,7 @@ body:has(#sdr-listen:not([hidden])) .stage-meta { display: none; }
 /* USA CONCEALED CARRY RECIPROCITY (ccw.js): state colors, permit-state banner and card badge. */
 .swatch.ccw { background: linear-gradient(90deg, #2f7bff 0 25%, #1fae4b 0 50%, #f2b233 0 75%, #e5383b 0); border-radius: 2px; }
 .swatch.uspop { background: linear-gradient(90deg, #fff3c4 0 25%, #f2b233 0 50%, #e25b12 0 75%, #8b1e12 0); border-radius: 2px; }
+.swatch.worldpop { background: linear-gradient(90deg, #153c9b 0 25%, #00a85a 0 50%, #ffe14a 0 75%, #e00000 0); border-radius: 2px; }
 .ccw-select { max-width: 100%; margin: 4px 0; padding: 4px 6px; background: #10131c; color: var(--fg, #e8ecf4); border: 1px solid #3a4152; border-radius: 4px; font: inherit; font-size: 12px; }
 .ccw-banner { position: absolute; top: 12px; right: 12px; z-index: 4; max-width: 340px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 10px; background: rgba(12, 15, 22, 0.88); border: 1px solid #2f7bff; border-radius: 6px; color: #e8ecf4; font-size: 12px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .ccw-banner[hidden] { display: none; }

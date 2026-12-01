@@ -131,6 +131,8 @@ const state = {
     bigfoot: false,
     // GLOBAL POPULATION > UNITED STATES (us-population.js): live Esri state shapes.
     uspop: false,
+    // GLOBAL POPULATION > WORLD (world-population.js): GPWv4 2015 density tiles.
+    worldpop: false,
   },
   openKind: "",
   openId: "",
@@ -579,6 +581,13 @@ async function startGlobe() {
       viewer: () => state.viewer,
       setCount,
       statusLive: () => statusLive(),
+    });
+  }
+  if (window.GsaWorldPop) {
+    window.GsaWorldPop.init({
+      viewer: () => state.viewer,
+      setCount,
+      statusLive: (error) => statusLive(error),
     });
   }
   if (window.GsaInternet) {
@@ -2272,6 +2281,9 @@ function setLayer(layer, on, options) {
   if (USPOP_KEYS.includes(layer) && window.GsaUsPop) {
     window.GsaUsPop.setActive(layer, state.layers[layer]);
   }
+  if (layer === "worldpop" && window.GsaWorldPop) {
+    window.GsaWorldPop.setActive(layer, state.layers[layer]);
+  }
   if (MILITIAS_KEYS.includes(layer) && window.GsaMilitias) {
     window.GsaMilitias.setActive(layer, state.layers[layer]);
   }
@@ -2376,6 +2388,7 @@ const LAYER_LABEL = {
   ufo: "UFO SIGHTINGS",
   bigfoot: "BIGFOOT SIGHTINGS",
   uspop: "UNITED STATES",
+  worldpop: "WORLD",
 };
 
 function setupLegendScroll() {
@@ -5091,6 +5104,7 @@ function statusLive(error) {
   if (window.GsaFirearms) parts.push(...window.GsaFirearms.statusParts());
   if (window.GsaCcw) parts.push(...window.GsaCcw.statusParts());
   if (window.GsaUsPop) parts.push(...window.GsaUsPop.statusParts());
+  if (window.GsaWorldPop) parts.push(...window.GsaWorldPop.statusParts());
   if (window.GsaMilitias) parts.push(...window.GsaMilitias.statusParts());
   if (window.GsaInternet) parts.push(...window.GsaInternet.statusParts());
   if (window.GsaTfr) parts.push(...window.GsaTfr.statusParts());
