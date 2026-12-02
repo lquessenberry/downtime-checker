@@ -198,7 +198,7 @@
       var text = psi.map(function (ring, i) {
         return lineFor(ring, plants[i], lines[i], hospitals[i], airports[i]);
       }).join("\n");
-      text += "\nSaved sites inside the existing blast rings: global power plants, US transmission lines, US hospitals, and major airports. A line counts when it crosses the ring. This is not a structural damage model, and it does not add a death rate.";
+      text += "\nSaved sites inside the existing blast rings: global power plants, US transmission lines, US hospitals, and major airports. A line counts when it crosses the ring. This is not a structural damage model.";
       return text;
     });
   }

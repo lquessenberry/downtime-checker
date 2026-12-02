@@ -514,12 +514,17 @@
         '<p class="hz-counter-label">' + esc(popNote(it)) + (st.origin ? " · " + esc(stepWhen(it, stepOf(it))) + " · " : "") + esc(it.model.label || "Illustrative estimate from a simple spread model, not a prediction") + "</p>" +
         '<button type="button" class="hz-linkbtn" data-hz-model>How this estimate works</button>';
     } else if (it.model && it.model.type === "none") {
+      var rate = areaDeathRate(it);
+      var deaths = areaDeaths(it, rate);
+      var inside = areaInside(it);
       cnt.hidden = false;
-      cnt.innerHTML = '<p class="hz-counter-c0">' + esc(it.model.label || "Does not spread person to person (C = 0)") + "</p>" +
-        '<p class="hz-counter-label">' + esc(popNote(it) || "Place it on the map to count the people inside these rings.") + "</p>" +
-        '<p class="hz-counter-label">This file has no death rate. The number is people inside the rings, not deaths.</p>' +
-        '<p class="hz-counter-label">Weeks, months, and years are not in this file. The rings stay on the stored release timeline.</p>' +
-        '<button type="button" class="hz-linkbtn" data-hz-model>Why there is no count</button>';
+      cnt.innerHTML =
+        '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + esc(deaths || "—") + "</strong></span>" +
+        "<span><em>Death rate</em><strong>" + esc(rateShort(rate)) + "</strong></span>" +
+        "<span><em>In this area</em><strong>" + esc(inside || "—") + "</strong></span></div>" +
+        '<p class="hz-counter-label">Death rate: ' + esc(rate ? rate.text : "This file does not store a death rate.") + "</p>" +
+        '<p class="hz-counter-label">' + esc(areaDeathNote(it, rate)) + "</p>" +
+        '<button type="button" class="hz-linkbtn" data-hz-model>How this death rate works</button>';
     } else {
       cnt.hidden = true;
       cnt.innerHTML = "";
@@ -611,9 +616,16 @@
         listHtml("Assumptions", m.assumptions) +
         sourcesHtml({ sources: m.sources || [] });
     } else {
-      html = '<p class="hz-card-kicker">' + esc(it.name) + "</p><p><strong>" + esc(m.label || "Does not spread person to person (C = 0)") + "</strong></p><p>" + esc(m.note || "") + "</p>";
+      var rate = areaDeathRate(it);
+      html = '<p class="hz-card-kicker">' + esc(it.name) + "</p><p><strong>" + esc(m.label || "Does not spread person to person (C = 0)") + "</strong></p>" +
+        "<h3>Death rate</h3><p>" + esc(rate ? rate.text : "This file does not store a death rate.") + "</p>" +
+        "<h3>Blast area</h3><p>The death figure uses the people inside the smallest ring, the release area. It does not run a week, month, or year spread. " +
+        (rate && rate.kind !== "words"
+          ? "Deaths are that headcount times the percent stored in this file."
+          : "Where the file does not give one percent for everyone in that ring, the people count is not turned into deaths.") +
+        "</p><p>" + esc(m.note || "") + "</p>";
     }
-    showCard("How this estimate works", it.color, html);
+    showCard(m.type === "contact-branching" ? "How this estimate works" : "How this death rate works", it.color, html);
   }
   function setCare(it, key) {
     if (!it.model || !it.model.care || !it.model.care[key]) return;
@@ -780,16 +792,17 @@
     if (p && p.n > 0 && p.id === it.id) return p.n;
     return Math.max(1, Number(it.model && it.model.population) || 1);
   }
-  function runModel(it) {
+  function runModel(it, opts) {
     if (!spreads(it)) return null;
-    var N = communitySize(it);
-    var key = it.id + ":" + careKey(it) + ":" + N;
+    var N = opts && opts.n > 0 ? opts.n : communitySize(it);
+    var seed = opts && opts.seed > 0 ? opts.seed : Math.max(1, Number(it.model.seed_cases) || 1);
+    var key = it.id + ":" + careKey(it) + ":" + N + ":" + seed;
     if (st.runs[key]) return st.runs[key];
     var m = it.model;
     var c = careOpt(it);
     var C0 = Number(m.contacts_per_day) * Number(m.p);
     var iv = c.intervention || null;
-    var base = Math.max(1, Number(m.seed_cases) || 1);
+    var base = seed;
     var cum = base;
     var out = [cum];
     for (var d = 1; d <= MAX_DAYS; d += 1) {
@@ -799,7 +812,7 @@
       cum = Math.min(N, cum + base * Math.max(0, N - cum) / N);
       out.push(cum);
     }
-    st.runs[key] = { C0: C0, N: N, cum: out, cfr: Number(c.cfr) };
+    st.runs[key] = { C0: C0, N: N, seed: seed, cum: out, cfr: Number(c.cfr) };
     return st.runs[key];
   }
   function approx(n) {
@@ -815,8 +828,24 @@
     // same formula with the people looked up for this place.
     var synthetic = String(step.id || "").indexOf("day-") === 0;
     var est = !synthetic && step.estimate && step.estimate[careKey(it)];
-    if (est) return { infections: approx(est.infections), deaths: approx(est.deaths), spread: "", cfr: null, C0: null };
-    var r = runModel(it);
+    if (est) {
+      // The file counts are for its illustrative community. Scale them to the
+      // people the global population layer found in this area.
+      var fileN = Math.max(1, Number(it.model && it.model.population) || 1);
+      var localN = communitySize(it);
+      var scale = localN / fileN;
+      var inf = Math.min(localN, Math.max(0, Number(est.infections) || 0) * scale);
+      var deaths = Math.min(inf, Math.max(0, Number(est.deaths) || 0) * scale);
+      return { infections: approx(inf), deaths: approx(deaths), spread: "", cfr: null, C0: null };
+    }
+    // The file plants one case in its illustrative community. Plant that same
+    // share of cases among the people who live in this ring. Ring sizes stay
+    // on the unscaled model (runModel with no options).
+    var fileN = Math.max(1, Number(it.model && it.model.population) || 1);
+    var localN = communitySize(it);
+    var fileSeed = Math.max(1, Number(it.model.seed_cases) || 1);
+    var seed = Math.min(localN, fileSeed * localN / fileN);
+    var r = runModel(it, { n: localN, seed: seed });
     if (!r) return null;
     var day = Math.max(0, Math.min(r.cum.length - 1, stepDayIndex(it, step)));
     var inf = r.cum[day];
@@ -834,7 +863,13 @@
       var c = counterAt(it, i);
       return c ? c.deaths + (c.deaths === "1" ? " death · " : " deaths · ") + c.infections + (c.infections === "1" ? " infection" : " infections") : "";
     }
-    if (it && it.model && it.model.type === "none") return plain(it.model.label || "Does not spread person to person (C = 0)");
+    if (it && it.model && it.model.type === "none") {
+      var rate = areaDeathRate(it);
+      var deaths = areaDeaths(it, rate);
+      if (deaths) return deaths + " deaths in the release area";
+      if (rate) return "Death rate " + rateShort(rate) + " in the release area";
+      return "No death rate stored for this release area";
+    }
     return "";
   }
 
@@ -851,7 +886,13 @@
     var step = stepOf(it, i);
     var lines = [plain(stepWhen(it, step)).toUpperCase()];
     if (counterLine(it, i)) lines.push(counterLine(it, i));
-    if (spreads(it)) lines.push("Illustrative estimate, not a prediction");
+    if (spreads(it)) {
+      var pop = st.pop;
+      if (pop && pop.id === it.id && pop.n > 0 && !pop.status) lines.push("From about " + Math.round(pop.n).toLocaleString("en-US") + " people in this area · 2015");
+      else lines.push("Illustrative estimate, not a prediction");
+    } else if (it.model && it.model.type === "none") {
+      lines.push("Blast area only");
+    }
     var coh = spreads(it) && it.model.cohorts && step.cohorts ? it.model.cohorts : null;
     if (coh && coh.treatment_note) lines.push(plain(isPhone() && coh.treatment_short ? coh.treatment_short : coh.treatment_note));
     lines.push("Illustrative, not to scale" + (coh && isPhone() ? " · *untreated" : ""));
@@ -1435,31 +1476,156 @@
     if (!(p.n > 0)) return "";
     return "About " + Math.round(p.n).toLocaleString("en-US") + " people inside " + p.km + " km · 2015";
   }
+  function roundPopKm(km) {
+    return Math.max(1, Math.round(Number(km) * 10) / 10);
+  }
+  function innerKm(it, i) {
+    var m = 0;
+    var any = false;
+    (it.zones || []).forEach(function (z) {
+      var km = kmOf(it, z, i);
+      if (!(km > 0)) return;
+      if (!any || km < m) { m = km; any = true; }
+    });
+    return any ? m : outerKm(it, i);
+  }
+  function innerZoneName(it) {
+    var best = null;
+    var bestKm = 0;
+    var any = false;
+    (it.zones || []).forEach(function (z) {
+      var km = kmOf(it, z);
+      if (!(km > 0)) return;
+      if (!any || km < bestKm) { best = z; bestKm = km; any = true; }
+    });
+    return best ? zoneLabel(it, best) : "release area";
+  }
+  // A stored case-fatality sentence. A percent is applied to the release area only
+  // when it describes everyone there. A percent limited to a severe subset stays words.
+  function parseDeathRate(text) {
+    var raw = String(text || "").replace(/\s+/g, " ").trim();
+    if (!raw) return null;
+    var range = /(\d+(?:\.\d+)?)\s*(?:to|–|-)\s*(\d+(?:\.\d+)?)\s*percent/i.exec(raw);
+    var under = /(?:less than|under|below)\s+(\d+(?:\.\d+)?)\s*percent/i.exec(raw);
+    var about = /(?:about|approximately|around)\s+(\d+(?:\.\d+)?)\s*percent/i.exec(raw);
+    var bare = /(\d+(?:\.\d+)?)\s*percent/i.exec(raw);
+    function frac(s) { return Number(s) / 100; }
+    function limited(match) {
+      if (!match) return false;
+      var start = Math.max(0, match.index - 80);
+      var slice = raw.slice(start, match.index + match[0].length + 48).toLowerCase();
+      return /among|who develop|who received|severe neurological|severe cases|toxic phase|hospitalized|once clinical|neuroinvasive|hemorrhagic form|overall lower/.test(slice);
+    }
+    if (under && !limited(under)) return { text: raw, kind: "under", hi: frac(under[1]) };
+    if (range && !limited(range) && !/overall lower/i.test(raw)) return { text: raw, kind: "range", lo: frac(range[1]), hi: frac(range[2]) };
+    if (about && !limited(about)) return { text: raw, kind: "about", lo: frac(about[1]) };
+    if (bare && /overall/i.test(raw) && !limited(bare)) return { text: raw, kind: "about", lo: frac(bare[1]) };
+    if (/nearly\s+100\s*percent/i.test(raw) && !/among|once clinical|who develop/i.test(raw)) return { text: raw, kind: "about", lo: 1 };
+    return { text: raw, kind: "words" };
+  }
+  function areaDeathRate(it) {
+    var text = "";
+    var facts = (it && it.facts) || [];
+    for (var i = 0; i < facts.length; i += 1) {
+      if (facts[i] && facts[i].k === "Case fatality") text = String(facts[i].v || "");
+    }
+    if (!text) {
+      var stages = (it && it.stages) || [];
+      for (var s = 0; s < stages.length; s += 1) {
+        var line = String((stages[s] && stages[s].text) || "");
+        if (/fatal|fatality|death/i.test(line)) { text = line; break; }
+      }
+    }
+    return text ? parseDeathRate(text) : null;
+  }
+  function trimPct(frac) {
+    var pct = Math.round(Number(frac) * 1000) / 10;
+    return (pct % 1 === 0 ? String(Math.round(pct)) : String(pct)) + "%";
+  }
+  function rateShort(rate) {
+    if (!rate) return "Not stored";
+    if (rate.kind === "under") return "under " + trimPct(rate.hi);
+    if (rate.kind === "about") return "about " + trimPct(rate.lo);
+    if (rate.kind === "range") return trimPct(rate.lo) + "–" + trimPct(rate.hi);
+    return "Not a single %";
+  }
+  function areaDeaths(it, rate) {
+    var p = st.pop;
+    if (!rate || rate.kind === "words" || !p || p.id !== it.id || !(p.innerN > 0)) return "";
+    var n = function (x) { return Math.max(0, Math.round(p.innerN * x)).toLocaleString("en-US"); };
+    if (rate.kind === "under") return "under " + n(rate.hi);
+    if (rate.kind === "about") return "about " + n(rate.lo);
+    if (rate.kind === "range") return n(rate.lo) + "–" + n(rate.hi);
+    return "";
+  }
+  function areaInside(it) {
+    var p = st.pop;
+    if (!p || p.id !== it.id || !(p.innerN > 0)) return "";
+    return Math.round(p.innerN).toLocaleString("en-US");
+  }
+  function areaDeathNote(it, rate) {
+    if (!st.origin) return "Place it on the map. The death rate applies to the release area only, not weeks, months, or years.";
+    var p = st.pop;
+    if (!p || p.id !== it.id) return "Looking up people in the release area…";
+    if (p.status) return p.status;
+    var zone = innerZoneName(it);
+    var innerBit = p.innerN > 0
+      ? "About " + Math.round(p.innerN).toLocaleString("en-US") + " people inside " + p.innerKm + " km (" + zone + ") · 2015"
+      : "No population estimate in the release area";
+    var outerBit = (p.n > 0 && p.km !== p.innerKm)
+      ? " About " + Math.round(p.n).toLocaleString("en-US") + " people inside the outer " + p.km + " km ring."
+      : "";
+    var how = !rate
+      ? " This file does not store a death rate, so the people count is not turned into deaths."
+      : rate.kind === "words"
+        ? " That rate is not a single percent, so it is not multiplied by the people in the release area."
+        : " Deaths are the people in that release area times the percent stored in this file.";
+    return innerBit + "." + outerBit + how + " Blast area only. The rings stay on the stored release timeline.";
+  }
   function requestAreaPop(it) {
     var seq = ++st.popSeq;
     var o = st.origin;
     if (!it || !o) return;
-    var km = Math.max(1, Math.round((spreads(it) ? extentKm(it) : outerKm(it)) * 10) / 10);
-    st.pop = { id: it.id, km: km, n: null, status: "Looking up people inside " + km + " km…" };
+    var spread = spreads(it);
+    var outer = roundPopKm(outerKm(it));
+    var inner = spread ? outer : roundPopKm(innerKm(it));
+    var prev = st.pop;
+    if (prev && prev.id === it.id && prev.lon === o.lon && prev.lat === o.lat && prev.km === outer && prev.innerKm === inner && prev.n > 0 && !prev.status) return;
+    st.pop = { id: it.id, lon: o.lon, lat: o.lat, km: outer, innerKm: inner, n: null, innerN: null, status: "Looking up people inside " + (spread ? outer : inner) + " km…" };
     var fn = root.GsaWorldPop && root.GsaWorldPop.peopleInRadius;
     if (!fn) {
-      st.pop = { id: it.id, km: km, n: null, status: "Using the file's illustrative community. The population count is not available." };
+      st.pop = { id: it.id, lon: o.lon, lat: o.lat, km: outer, innerKm: inner, n: null, innerN: null, status: "Using the file's illustrative community. The population count is not available." };
       renderHud();
       return;
     }
-    fn(o.lon, o.lat, km).then(function (n) {
+    var jobs = [fn(o.lon, o.lat, spread ? outer : inner)];
+    if (!spread && inner !== outer) jobs.push(fn(o.lon, o.lat, outer));
+    Promise.all(jobs).then(function (vals) {
       if (seq !== st.popSeq || !st.origin) return;
-      if (!(n > 0)) {
-        st.pop = { id: it.id, km: km, n: null, status: "No population estimate here. Using the file's illustrative community." };
+      var innerN = vals[0];
+      var outerN = vals.length > 1 ? vals[1] : vals[0];
+      if (!(outerN > 0) && !(innerN > 0)) {
+        st.pop = { id: it.id, lon: o.lon, lat: o.lat, km: outer, innerKm: inner, n: null, innerN: null, status: "No population estimate here. Using the file's illustrative community." };
       } else {
-        st.pop = { id: it.id, km: km, n: Math.max(1, Math.round(n)), status: "" };
+        st.pop = {
+          id: it.id,
+          lon: o.lon,
+          lat: o.lat,
+          km: outer,
+          innerKm: inner,
+          n: outerN > 0 ? Math.max(1, Math.round(outerN)) : null,
+          innerN: innerN > 0 ? Math.max(1, Math.round(innerN)) : null,
+          status: ""
+        };
         st.runs = {};
       }
-      if (st.origin) drawZones(null);
+      if (st.origin) {
+        try { drawZones(null); } catch (err) { console.warn("hazard-sim drawZones", err); }
+      }
       renderHud();
     }).catch(function () {
       if (seq !== st.popSeq) return;
-      st.pop = { id: it.id, km: km, n: null, status: "The population number did not load. Using the file's illustrative community." };
+      st.pop = { id: it.id, lon: o.lon, lat: o.lat, km: outer, innerKm: inner, n: null, innerN: null, status: "The population number did not load. Using the file's illustrative community." };
       renderHud();
     });
   }
@@ -1475,6 +1641,7 @@
     if (st.origin) {
       drawZones(opts && opts.instant ? null : prev);
       if (!opts || !opts.noFly) flyToStep();
+      if (it.model && (it.model.type === "none" || spreads(it))) requestAreaPop(it);
     }
     renderHud();
   }
@@ -1700,7 +1867,7 @@
     setPersonStep: setPersonStep,
     state: function () {
       var cur = current();
-      return { counter: cur && st.origin ? counterLine(cur) : null, care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, pins: st.pinEnts.length, nukePins: st.nuke.source ? st.nuke.source.entities.values.length : 0, nukeOn: st.nuke.on, zones: st.zoneEnts.length };
+      return { counter: cur && st.origin ? counterLine(cur) : null, popN: st.pop && st.pop.id === (cur && cur.id) ? st.pop.n : null, popStatus: st.pop && st.pop.id === (cur && cur.id) ? st.pop.status : "", care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, pins: st.pinEnts.length, nukePins: st.nuke.source ? st.nuke.source.entities.values.length : 0, nukeOn: st.nuke.on, zones: st.zoneEnts.length };
     }
   };
 })(window);
