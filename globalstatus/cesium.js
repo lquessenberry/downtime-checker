@@ -131,7 +131,7 @@ const state = {
     bigfoot: false,
     // POPULATION > UNITED STATES POPULATION (us-population.js): live Esri state shapes.
     uspop: false,
-    // POPULATION > GLOBAL POPULATION (world-population.js): GPWv4 2015 density tiles.
+    // POPULATION > GLOBAL (world-population.js): GPWv4 2015 density tiles.
     worldpop: false,
   },
   openKind: "",
@@ -1889,6 +1889,12 @@ function fillSelected(html) {
   const body = document.getElementById("selected-body");
   if (!box) return;
   hideSimulatorPanels();
+  if (!html || html.indexOf("data-worldpop-card") === -1) {
+    box.style.left = "";
+    box.style.top = "";
+    box.style.right = "";
+    box.style.bottom = "";
+  }
   box.hidden = false;
   if (body) body.innerHTML = html;
   else box.innerHTML = html;
@@ -2395,7 +2401,7 @@ const LAYER_LABEL = {
   ufo: "UFO SIGHTINGS",
   bigfoot: "BIGFOOT SIGHTINGS",
   uspop: "UNITED STATES POPULATION",
-  worldpop: "GLOBAL POPULATION",
+  worldpop: "GLOBAL",
 };
 
 function setupLegendScroll() {
