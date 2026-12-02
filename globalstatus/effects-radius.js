@@ -487,6 +487,47 @@ function formatYield(kt) {
     return pos;
   }
 
+  function largestRingKm(effects) {
+    var miles = 0;
+    ((effects && effects.rings) || []).forEach(function (ring) {
+      if (ring.miles > miles) miles = ring.miles;
+    });
+    return miles * MILES_TO_KM;
+  }
+
+  // Same placement as the disease / chem-bio deaths tag in hazard-sim.js:
+  // a point 1.06 × the outer ring south of the origin, then 6 px below it.
+  var RING_LABEL_SOUTH = 1.06;
+  var RING_LABEL_PAD_Y = 6;
+
+  function southOf(lon, lat, km) {
+    return { lon: lon, lat: lat - (km / 111.2) };
+  }
+
+  // Visible part of the globe in stage coordinates, above any bottom sheet.
+  function visibleOverlayBox() {
+    var stage = document.querySelector(".stage") || (viewer && viewer.scene && viewer.scene.canvas);
+    if (!stage) return { left: 8, top: 8, right: 800, bottom: 600 };
+    var srect = stage.getBoundingClientRect();
+    var pad = 8;
+    var box = {
+      left: pad,
+      top: pad,
+      right: (stage.clientWidth || srect.width) - pad,
+      bottom: (stage.clientHeight || srect.height) - pad
+    };
+    function clipBottom(node) {
+      if (!node || node.hidden) return;
+      var r = node.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) return;
+      var topIn = r.top - srect.top;
+      if (topIn > (srect.height * 0.35) && topIn < box.bottom) box.bottom = topIn - pad;
+    }
+    clipBottom(el("effects-results"));
+    clipBottom(el("effects-hud"));
+    return box;
+  }
+
   function positionOverlays() {
     var aim = el("effects-aim");
     var label = el("effects-gz-label");
@@ -528,20 +569,24 @@ function formatYield(kt) {
     }
     var gzItem = null;
     if (launch && launch.phase && launch.phase !== "alarm" && launch.gz) {
-      gzItem = { gz: launch.gz, text: "Ground zero · " + formatYield(launch.effects.kt), deaths: deathCaption(blastFor(launch.gz)) };
+      gzItem = { gz: launch.gz, effects: launch.effects, text: "Ground zero · " + formatYield(launch.effects.kt), deaths: deathCaption(blastFor(launch.gz)) };
     } else if (currentBlast) {
-      gzItem = { gz: currentBlast.groundZero, text: "Ground zero · " + formatYield(currentBlast.effects.kt), deaths: deathCaption(currentBlast) };
+      gzItem = { gz: currentBlast.groundZero, effects: currentBlast.effects, text: "Ground zero · " + formatYield(currentBlast.effects.kt), deaths: deathCaption(currentBlast) };
     } else if (blasts.length) {
       var last = blasts[blasts.length - 1];
-      gzItem = { gz: last.groundZero, text: "Ground zero · " + formatYield(last.effects.kt), deaths: deathCaption(last) };
+      gzItem = { gz: last.groundZero, effects: last.effects, text: "Ground zero · " + formatYield(last.effects.kt), deaths: deathCaption(last) };
     }
     if (label) {
       if (!gzItem) {
         label.hidden = true;
       } else {
-        var gp = projectLonLat(gzItem.gz.lon, gzItem.gz.lat);
+        var km = largestRingKm(gzItem.effects);
+        var anchor = km > 0 ? southOf(gzItem.gz.lon, gzItem.gz.lat, km * RING_LABEL_SOUTH) : gzItem.gz;
+        var gp = projectLonLat(anchor.lon, anchor.lat);
         var gs = gp && canvasToStage(gp);
-        if (!gs) {
+        var gzPos = projectLonLat(gzItem.gz.lon, gzItem.gz.lat);
+        var gzScreen = gzPos && canvasToStage(gzPos);
+        if (!gs && !gzScreen) {
           label.hidden = true;
         } else {
           label.hidden = false;
@@ -552,17 +597,20 @@ function formatYield(kt) {
           }
           var lw = label.offsetWidth || 160;
           var lh = label.offsetHeight || 28;
-          var pad = 8;
-          var x = gs.x - lw / 2;
-          var y = gs.y + 36;
-          if (y + lh > gs.ch - pad) {
-            // Stay out of the cloud (never flip above the point). Slide to the side.
-            y = Math.max(pad, gs.ch - lh - pad);
-            x = gs.x + 28;
-            if (x + lw > gs.cw - pad) x = gs.x - lw - 28;
+          var box = visibleOverlayBox();
+          var x, y;
+          if (gs && isFinite(gs.x) && isFinite(gs.y)) {
+            x = gs.x - lw / 2;
+            y = gs.y + RING_LABEL_PAD_Y;
+          } else {
+            // Anchor is behind the globe: sit just below the visible globe, under ground zero.
+            x = (gzScreen ? gzScreen.x : (box.left + box.right) / 2) - lw / 2;
+            y = box.bottom - lh;
           }
-          x = Math.max(pad, Math.min(x, gs.cw - lw - pad));
-          y = Math.max(pad, Math.min(y, gs.ch - lh - pad));
+          // Keep the chip in the visible globe (above a phone sheet). Never flip it
+          // above the rings — clamp down to the bottom of the open map instead.
+          x = Math.max(box.left, Math.min(x, box.right - lw));
+          y = Math.max(box.top, Math.min(y, box.bottom - lh));
           label.style.left = Math.round(x) + "px";
           label.style.top = Math.round(y) + "px";
         }
@@ -730,12 +778,15 @@ function formatYield(kt) {
     var pad = largestMiles * 1.2;
     var dLat = pad / 69;
     var dLon = pad / (69 * Math.max(0.2, Math.cos(latRad)));
+    var phone = isMobile();
     viewer.camera.flyTo({
       destination: Cesium.Rectangle.fromDegrees(
-        gz.lon - dLon * 1.25,
-        gz.lat - dLat * 1.2,
-        gz.lon + dLon * 1.55,
-        gz.lat + dLat * 1.2
+        // Phones: the results sheet covers the lower half, so the rings and
+        // the deaths label under them sit higher — same framing as disease.
+        gz.lon - dLon * (phone ? 1 : 1.25),
+        gz.lat - dLat * (phone ? 6.2 : 1.3),
+        gz.lon + dLon * (phone ? 1 : 1.55),
+        gz.lat + dLat * (phone ? 1.7 : 1.2)
       ),
       duration: 1.35
     });
@@ -1150,7 +1201,9 @@ function formatYield(kt) {
     if (root.GsaNukeDamage && typeof root.GsaNukeDamage.stop === "function") {
       try { root.GsaNukeDamage.stop(); } catch (err) {}
     }
-    var blast = drawRingsOnGlobe(job.effects, true);
+    // Frame the rings and the deaths label under them, the same way the
+    // disease / chem-bio sims frame their rings after a placement.
+    var blast = drawRingsOnGlobe(job.effects, false);
     if (job.cloud) {
       if (blast) blast.cloud = job.cloud;
       else dropCloud(job);
