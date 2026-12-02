@@ -778,10 +778,13 @@
   function pick(position) {
     const v = viewer();
     if (!v || !KEYS.some((key) => st[key].on)) return null;
-    const picked = v.scene.pick(position, 11, 11);
-    const id = picked && picked.id;
-    if (!id || !id.__infra || !st[id.__infra].on) return null;
-    return itemFor(id);
+    // drillPick: pins draw on top of the globe but the globe is often the first hit.
+    const hits = v.scene.drillPick(position, 8, 11, 11) || [];
+    for (const picked of hits) {
+      const id = picked && picked.id;
+      if (id && id.__infra && st[id.__infra].on) return itemFor(id);
+    }
+    return null;
   }
 
   function countryName(map, cc) {

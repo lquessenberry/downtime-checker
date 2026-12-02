@@ -42,6 +42,7 @@
     health: '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" stroke-linejoin="round"/><path d="M8.6 12.2h2l1-2 1.6 3.6.9-1.6h1.4" stroke-linejoin="round" stroke-linecap="round"/>',
     target: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke-linecap="round"/>',
     group: '<circle cx="8.5" cy="8.6" r="2.6"/><circle cx="16" cy="9.6" r="2.2"/><path d="M3.5 19c.4-3.2 2.4-5 5-5s4.6 1.8 5 5M13.2 14.6c.8-.5 1.7-.8 2.8-.8 2.2 0 3.9 1.6 4.3 4.6" stroke-linecap="round"/>',
+    pop: '<circle cx="12" cy="6.7" r="2.15"/><circle cx="5.7" cy="9" r="1.55"/><circle cx="18.3" cy="9" r="1.55"/><path d="M8.3 19.4c.35-2.9 1.8-4.5 3.7-4.5s3.35 1.6 3.7 4.5M2.5 19.4c.25-2.2 1.25-3.3 2.85-3.3s2.45 1.1 2.75 3.3M15.9 19.4c.25-2.2 1.25-3.3 2.85-3.3s2.45 1.1 2.75 3.3" stroke-linecap="round"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z" stroke-linejoin="round"/>',
     spark: '<path d="M12 2.6 14.1 8.8h6.5l-5.3 3.9 2 6.3L12 15.2 6.7 19l2-6.3L3.4 8.8h6.5z" stroke-linejoin="round"/>',
     column: '<path d="M3.5 8.2 12 3.5l8.5 4.7z" stroke-linejoin="round"/><path d="M5.5 10.5v7M9.8 10.5v7M14.2 10.5v7M18.5 10.5v7M3.5 20.5h17" stroke-linecap="round"/>',
@@ -91,6 +92,7 @@
     { id: "earth", group: "group-earth-oceans", title: "EARTH & OCEANS", sub: "Oceans, polar research, climate, biomes and geology", view: VIEW_WORLD, icon: I.wave },
     { id: "government", group: "group-government-infrastructure", title: "GOVERNMENT & INFRASTRUCTURE", sub: "Borders, government sites, native lands and drone no-fly zones", view: VIEW_US, icon: I.capitol },
     { id: "militias", group: "group-militias", title: "MILITIAS", sub: "National, statewide, local and inactive groups", view: VIEW_US, icon: I.group },
+    { id: "population", group: "group-global-population", title: "POPULATION", sub: "US census population density by state", view: VIEW_US, icon: I.pop },
     { id: "paranormal", group: "group-paranormal", title: "PARANORMAL", sub: "UFO reports and Bigfoot sightings", view: VIEW_WORLD, icon: I.spark },
     {
       id: "manual",
@@ -156,7 +158,7 @@
       seen[key] = true;
       var nameEl = buttons[i].querySelector(".layer-name");
       var name = nameEl ? nameEl.textContent.replace(/\s+/g, " ").trim() : key;
-      out.push({ key: key, name: name });
+      out.push({ key: key, name: name, title: buttons[i].getAttribute("title") || "" });
     }
     return out;
   }
@@ -252,7 +254,8 @@
       var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc]");
       for (j = 0; j < layers.length; j += 1) {
         var sub = layers[j].closest(".welcome-xsub");
-        var hay = (layers[j].textContent + " " + catName + " " + (sub ? sub.getAttribute("data-welcome-sub") : "") + " " + (layers[j].getAttribute("title") || "")).toLowerCase();
+        var subText = (head && head.querySelector("em") && head.querySelector("em").textContent) || "";
+        var hay = (layers[j].textContent + " " + catName + " " + subText + " " + (sub ? sub.getAttribute("data-welcome-sub") : "") + " " + (layers[j].getAttribute("title") || "")).toLowerCase();
         var ok = words.every(function (w) { return hay.indexOf(w) !== -1; });
         layers[j].classList.toggle("welcome-hide", !ok);
         if (ok) hits += 1;
@@ -322,8 +325,9 @@
         ].map(simLayerButton).join("");
       } else {
         items = choices.map(function (item) {
-          return '<button type="button" data-welcome-layer="' + item.key + '" data-welcome-preset="' + p.id + '" aria-pressed="false">' +
-            '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;") + "</span>" +
+          var titleAttr = item.title ? ' title="' + escText(item.title) + '"' : "";
+          return '<button type="button" data-welcome-layer="' + item.key + '" data-welcome-preset="' + p.id + '" aria-pressed="false"' + titleAttr + '>' +
+            '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>" +
             '<span class="switch" aria-hidden="true"></span></button>';
         }).join("");
       }

@@ -129,6 +129,10 @@ const state = {
     // PARANORMAL (paranormal.js): UFO reports and Bigfoot sightings.
     ufo: false,
     bigfoot: false,
+    // POPULATION > UNITED STATES (us-population.js): live Esri state shapes.
+    uspop: false,
+    // POPULATION > GLOBAL (world-population.js): GPWv4 2015 density tiles.
+    worldpop: false,
   },
   openKind: "",
   openId: "",
@@ -206,6 +210,7 @@ const DELAYS_KEYS = ["delays"];
 const AIRQUALITY_KEYS = ["airquality"];
 const POWERLINES_KEYS = ["powerlines"];
 const PARANORMAL_KEYS = ["ufo", "bigfoot"];
+const USPOP_KEYS = ["uspop"];
 
 const COLORS = {
   up: Cesium.Color.fromCssColorString("#3dff9a"),
@@ -359,15 +364,29 @@ function phoneLayout() {
   return window.matchMedia("(max-width: 800px)").matches;
 }
 
+// ALL GRAPHICS in the VIEW panel. Off until chosen, so startup stays on the fast globe.
+let graphicsHigh = false;
+let terrainBeforeHigh = "ellipsoid";
+let basemapBeforeHigh = "";
+
 function tuneQuality(basemapId) {
   const viewer = state.viewer;
   if (!viewer) return;
-  const sharp = basemapId === "satellite" || basemapId === "streets" || basemapId === "osm";
+  viewer.useBrowserRecommendedResolution = false;
+  if (graphicsHigh) {
+    // Lower error draws a denser mesh and sharper photos. Phone stays under 2x pixels.
+    viewer.scene.globe.maximumScreenSpaceError = 1;
+    const dpr = window.devicePixelRatio || 1;
+    const cap = phoneLayout() ? 2 : dpr;
+    viewer.resolutionScale = Math.min(dpr, cap) / dpr;
+    if (phoneLayout()) viewer.scene.globe.tileCacheSize = 100;
+    return;
+  }
+  const sharp = basemapId === "satellite" || basemapId === "sentinel" || basemapId === "streets" || basemapId === "osm";
   viewer.scene.globe.maximumScreenSpaceError = sharp ? 2 : 4;
   const dpr = window.devicePixelRatio || 1;
   const cap = sharp ? (phoneLayout() ? 1 : 2) : (phoneLayout() ? 0.85 : 1.5);
   // Pixel ratio is devicePixelRatio times resolutionScale only when this is false.
-  viewer.useBrowserRecommendedResolution = false;
   viewer.resolutionScale = Math.min(dpr, cap) / dpr;
   if (phoneLayout()) viewer.scene.globe.tileCacheSize = 50;
 }
@@ -390,6 +409,7 @@ async function imageryProvider(id) {
 
 let basemapToken = 0;
 let terrainToken = 0;
+let graphicsToken = 0;
 
 function resolvedBasemap(id) {
   // EOX Sentinel-2 (CC BY-NC-SA) is disabled (t130u). Saved views that still
@@ -437,6 +457,63 @@ async function applyBasemap(id) {
   if (select && select.value !== id) select.value = id;
 }
 
+function syncGlobeLighting() {
+  const viewer = state.viewer;
+  if (!viewer) return;
+  // Sun shading needs terrain normals. ArcGIS elevation does not provide them.
+  // Day / Night keeps the sun on even when the globe is simple.
+  viewer.scene.globe.enableLighting = Boolean(state.layers.daynight) || state.terrain === "world";
+}
+
+function syncGraphicsButton() {
+  const button = document.getElementById("graphics-high");
+  if (!button) return;
+  button.classList.toggle("on", graphicsHigh);
+  button.setAttribute("aria-pressed", graphicsHigh ? "true" : "false");
+}
+
+function worldTerrainProvider() {
+  if (Cesium.Terrain && typeof Cesium.Terrain.fromWorldTerrain === "function") {
+    const terrain = Cesium.Terrain.fromWorldTerrain({
+      requestVertexNormals: true,
+      requestWaterMask: true,
+    });
+    if (terrain.ready && terrain.provider) return Promise.resolve(terrain.provider);
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      let removeReady = function () {};
+      let removeError = function () {};
+      let timer = 0;
+      const finish = (error, provider) => {
+        if (settled) return;
+        settled = true;
+        if (timer) clearTimeout(timer);
+        removeReady();
+        removeError();
+        if (error) reject(error);
+        else resolve(provider);
+      };
+      timer = setTimeout(() => finish(new Error("Cesium terrain timed out")), 25000);
+      removeReady = terrain.readyEvent.addEventListener((provider) => finish(null, provider));
+      removeError = terrain.errorEvent.addEventListener((error) => {
+        finish(error || new Error("Cesium terrain failed"));
+      });
+      if (terrain.ready && terrain.provider) finish(null, terrain.provider);
+    });
+  }
+  return Cesium.CesiumTerrainProvider.fromIonAssetId(1, {
+    requestVertexNormals: true,
+    requestWaterMask: true,
+  });
+}
+
+function useSimpleGlobe(viewer) {
+  viewer.terrainProvider = new Cesium.EllipsoidTerrainProvider();
+  viewer.scene.globe.depthTestAgainstTerrain = false;
+  state.terrain = "ellipsoid";
+  syncGlobeLighting();
+}
+
 async function applyTerrain(id) {
   const viewer = state.viewer;
   if (!viewer) return;
@@ -447,22 +524,80 @@ async function applyTerrain(id) {
       if (token !== terrainToken || state.viewer !== viewer) return;
       viewer.terrainProvider = provider;
       viewer.scene.globe.depthTestAgainstTerrain = true;
+      state.terrain = "elevation";
+      syncGlobeLighting();
     } catch (error) {
       if (token !== terrainToken) return;
       console.warn(error);
-      viewer.terrainProvider = new Cesium.EllipsoidTerrainProvider();
-      viewer.scene.globe.depthTestAgainstTerrain = false;
+      useSimpleGlobe(viewer);
+      graphicsHigh = false;
+      syncGraphicsButton();
+      tuneQuality(state.basemap || "natural");
       const select = document.getElementById("terrain");
       if (select) select.value = "ellipsoid";
       setStatus("ELEVATION UNAVAILABLE · USING THE SIMPLE GLOBE");
       return;
     }
+  } else if (id === "world") {
+    try {
+      const provider = await worldTerrainProvider();
+      if (token !== terrainToken || state.viewer !== viewer) return;
+      if (!provider) throw new Error("Cesium terrain missing");
+      viewer.terrainProvider = provider;
+      viewer.scene.globe.depthTestAgainstTerrain = true;
+      state.terrain = "world";
+      syncGlobeLighting();
+    } catch (error) {
+      if (token !== terrainToken) return;
+      console.warn(error);
+      useSimpleGlobe(viewer);
+      graphicsHigh = false;
+      syncGraphicsButton();
+      tuneQuality(state.basemap || "natural");
+      const select = document.getElementById("terrain");
+      if (select) select.value = "ellipsoid";
+      setStatus("CESIUM TERRAIN UNAVAILABLE · USING SIMPLE GLOBE");
+      return;
+    }
   } else if (token === terrainToken) {
-    viewer.terrainProvider = new Cesium.EllipsoidTerrainProvider();
-    viewer.scene.globe.depthTestAgainstTerrain = false;
+    useSimpleGlobe(viewer);
+    id = "ellipsoid";
   }
   const select = document.getElementById("terrain");
   if (select && select.value !== id) select.value = id;
+}
+
+async function setAllGraphics(on) {
+  if (!state.viewer) return;
+  const token = ++graphicsToken;
+  if (on) {
+    if (state.terrain !== "world") terrainBeforeHigh = state.terrain || "ellipsoid";
+    basemapBeforeHigh = state.basemap || "streets";
+    graphicsHigh = true;
+    syncGraphicsButton();
+    tuneQuality(state.basemap || "natural");
+    if (state.basemap !== "satellite") await applyBasemap("satellite");
+    if (token !== graphicsToken) return;
+    await applyTerrain("world");
+    if (token !== graphicsToken) return;
+    if (state.terrain !== "world") {
+      graphicsHigh = false;
+      syncGraphicsButton();
+      if (basemapBeforeHigh && state.basemap === "satellite" && basemapBeforeHigh !== "satellite") {
+        await applyBasemap(basemapBeforeHigh);
+      } else tuneQuality(state.basemap || "natural");
+    }
+    return;
+  }
+  graphicsHigh = false;
+  syncGraphicsButton();
+  const backMap = basemapBeforeHigh;
+  const backTerrain = terrainBeforeHigh || "ellipsoid";
+  basemapBeforeHigh = "";
+  if (backMap && state.basemap === "satellite" && backMap !== "satellite") await applyBasemap(backMap);
+  if (token !== graphicsToken) return;
+  tuneQuality(state.basemap || "natural");
+  if ((state.terrain || "ellipsoid") !== backTerrain) await applyTerrain(backTerrain);
 }
 
 function setSceneMode(mode) {
@@ -525,7 +660,7 @@ async function startGlobe() {
     navigationHelpButton: false,
     fullscreenButton: false,
     infoBox: false,
-    selectionIndicator: true,
+    selectionIndicator: false,
     baseLayer: new Cesium.ImageryLayer(imagery),
     terrainProvider: new Cesium.EllipsoidTerrainProvider(),
     skyBox: false,
@@ -554,6 +689,7 @@ async function startGlobe() {
   state.viewer = viewer;
   if (window.GsaSearch) window.GsaSearch.attach(viewer);
   state.basemap = startupMap;
+  state.terrain = "ellipsoid";
   tuneQuality(startupMap);
   const basemapSelect = document.getElementById("basemap");
   if (basemapSelect) basemapSelect.value = startupMap;
@@ -643,6 +779,22 @@ async function startGlobe() {
       viewer: () => state.viewer,
       setCount,
       statusLive: () => statusLive(),
+    });
+  }
+  if (window.GsaUsPop) {
+    window.GsaUsPop.init({
+      viewer: () => state.viewer,
+      setCount,
+      statusLive: () => statusLive(),
+    });
+  }
+  if (window.GsaWorldPop) {
+    window.GsaWorldPop.init({
+      viewer: () => state.viewer,
+      setCount,
+      statusLive: (error) => statusLive(error),
+      showCard: fillSelected,
+      closePopups: closeMapPopups,
     });
   }
   if (window.GsaInternet) {
@@ -740,10 +892,19 @@ async function startGlobe() {
       if (info) setVisitorOrigin(info);
     });
   }
-  // A second handler, so Cesium can still select a pin. Empty ground is not a pin.
-  // Cesium then inserts a temporary imagery entity; that is not a layer pin either.
+  // Take over LEFT_CLICK. Cesium's default picker uses scene.pick (first hit only),
+  // and pins are drawn with disableDepthTestDistance so they stay visible while the
+  // globe is still the first pick. This handler drill-picks and prefers layer pins.
+  // Empty ground is not a pin; a temporary imagery entity is not a layer pin either.
+  viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_CLICK);
   const popupClicks = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
   popupClicks.setInputAction((click) => {
+    // Cluster click: zoom-to-fit via GsaCluster (cluster.js). Any layer that
+    // tags a pick with GsaCluster.tag() gets this automatically.
+    if (window.GsaCluster && window.GsaCluster.handleClick && window.GsaCluster.handleClick(click.position, viewer)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      return;
+    }
     const sdrHit = window.GsaSdr && window.GsaSdr.pick(click.position);
     if (sdrHit) {
       if (viewer.selectedEntity) viewer.selectedEntity = undefined;
@@ -800,46 +961,42 @@ async function startGlobe() {
       window.GsaHazardSim.handleNukeClick(click.position);
       return;
     }
-    if (pickedMapPin(click.position)) return;
+    const pinEntity = pickedMapPin(click.position);
+    if (pinEntity) {
+      // A state click should open the shared card beside that state, not in the corner.
+      pendingUsPopClick = pinEntity._live && pinEntity._live.uspop ? usPopAnchorFromClick(click.position) : null;
+      if (!pendingUsPopClick) usPopAnchor = null;
+      if (viewer.selectedEntity === pinEntity) openPickedEntity(pinEntity);
+      else viewer.selectedEntity = pinEntity;
+      return;
+    }
     if (window.GsaHazardSim && window.GsaHazardSim.isOn() && window.GsaHazardSim.handleClick(click.position)) return;
     if (state.layers.effects && window.GsaEffectsRadius && window.GsaEffectsRadius.handleClick(click.position)) return;
+    // WORLD: empty ground asks for the 2015 people-per-km² number in that ~1 km square.
+    // Clear a previous pin first. selectedEntityChanged closes cards, and that
+    // must happen before the world card opens.
+    if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+    if (window.GsaWorldPop && window.GsaWorldPop.handleClick(click.position)) return;
+    // No layer pin in the drill-pick list: this is empty ground.
     closeMapPopups();
     if (viewer.selectedEntity) viewer.selectedEntity = undefined;
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   bindEffectsHud();
+  viewer.scene.preRender.addEventListener(cullHorizonPins);
+  viewer.scene.preRender.addEventListener(placeUsPopCard);
   viewer.selectedEntityChanged.addEventListener((entity) => {
     if (entity && (entity._hz || entity._nk)) {
       if (viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
       return;
     }
     if (!entity || !isMapPin(entity)) {
+      // placeConflictMarkers() rebuilds entities and clears the selection; ignore that.
+      if (pinOpenLock) return;
       closeMapPopups();
       if (entity && viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
       return;
     }
-    if (entity._outage) {
-      openOutage(entity._outage, { fly: false });
-      return;
-    }
-    if (entity._hunger) {
-      openHunger(entity._hunger, { fly: false });
-      return;
-    }
-    if (entity._pin) {
-      openPin(entity._pin);
-      return;
-    }
-    if (entity._stream) {
-      openStream(entity._stream, { fly: false });
-      return;
-    }
-    if (entity._live) {
-      showLive(entity._live);
-      return;
-    }
-    if (entity._resultIndex == null) return;
-    const result = state.results[entity._resultIndex];
-    if (result) showSelected(result);
+    openPickedEntity(entity);
   });
 }
 
@@ -1409,8 +1566,18 @@ function hookUi() {
     applyBasemap(event.target.value);
   });
   document.getElementById("terrain").addEventListener("change", (event) => {
-    applyTerrain(event.target.value);
+    const id = event.target.value;
+    if (graphicsHigh && id !== "world") {
+      graphicsHigh = false;
+      syncGraphicsButton();
+      tuneQuality(state.basemap || "natural");
+    }
+    applyTerrain(id);
   });
+  const graphicsButton = document.getElementById("graphics-high");
+  if (graphicsButton) {
+    graphicsButton.addEventListener("click", () => setAllGraphics(!graphicsHigh));
+  }
   document.getElementById("close-menu").addEventListener("click", () => setPanel(""));
   document.getElementById("close-list").addEventListener("click", () => setPanel(""));
   document.getElementById("open-menu").addEventListener("click", resetMap);
@@ -1925,12 +2092,16 @@ function focusResult(result) {
 
 // Close the nuke / disease / chemical-bio control panels without turning the
 // simulator off, so a pin card can open full screen and not sit on top of them.
+// Also close the Layers/welcome picker: it docks on the left over the pin cards.
 function hideSimulatorPanels() {
   if (window.GsaEffectsRadius && window.GsaEffectsRadius.hideHud) {
     try { window.GsaEffectsRadius.hideHud(); } catch (error) {}
   }
   if (window.GsaHazardSim && window.GsaHazardSim.hideHud) {
     try { window.GsaHazardSim.hideHud(); } catch (error) {}
+  }
+  if (window.GsaWelcome && window.GsaWelcome.close) {
+    try { window.GsaWelcome.close(); } catch (error) {}
   }
 }
 
@@ -1939,6 +2110,12 @@ function fillSelected(html) {
   const body = document.getElementById("selected-body");
   if (!box) return;
   hideSimulatorPanels();
+  if (!html || html.indexOf("data-worldpop-card") === -1) {
+    box.style.left = "";
+    box.style.top = "";
+    box.style.right = "";
+    box.style.bottom = "";
+  }
   box.hidden = false;
   if (body) body.innerHTML = html;
   else box.innerHTML = html;
@@ -2015,6 +2192,10 @@ function sourceFor(layer) {
   if (window.GsaCcw && window.GsaCcw.sourceFor) {
     const ccwSource = window.GsaCcw.sourceFor(layer);
     if (ccwSource) return ccwSource;
+  }
+  if (window.GsaUsPop && window.GsaUsPop.sourceFor) {
+    const uspopSource = window.GsaUsPop.sourceFor(layer);
+    if (uspopSource) return uspopSource;
   }
   if (window.GsaFirearms && window.GsaFirearms.sourceFor) {
     const firearmsSource = window.GsaFirearms.sourceFor(layer);
@@ -2211,7 +2392,7 @@ const VIEW_NUKE_PHONE = [-132, -8, -60, 56];
 const US_LAYERS = new Set([
   "tfr", "delays", "nwsalerts", "rivers", "coastal", "outages", "inetusa", "stream",
   "celltowers", "powerlines", "police", "sheriff", "fire", "hospitals", "airquality",
-  "gunsusa", "ccw", "militianational", "militiastate", "militialocal", "militiainactive",
+  "gunsusa", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive",
   "bigfoot",
 ]);
 
@@ -2336,6 +2517,12 @@ function setLayer(layer, on, options) {
   if (CCW_KEYS.includes(layer) && window.GsaCcw) {
     window.GsaCcw.setActive(layer, state.layers[layer]);
   }
+  if (USPOP_KEYS.includes(layer) && window.GsaUsPop) {
+    window.GsaUsPop.setActive(layer, state.layers[layer]);
+  }
+  if (layer === "worldpop" && window.GsaWorldPop) {
+    window.GsaWorldPop.setActive(layer, state.layers[layer]);
+  }
   if (MILITIAS_KEYS.includes(layer) && window.GsaMilitias) {
     window.GsaMilitias.setActive(layer, state.layers[layer]);
   }
@@ -2444,6 +2631,8 @@ const LAYER_LABEL = {
   militiainactive: "INACTIVE GROUPS",
   ufo: "UFO SIGHTINGS",
   bigfoot: "BIGFOOT SIGHTINGS",
+  uspop: "UNITED STATES",
+  worldpop: "GLOBAL",
 };
 
 function setupLegendScroll() {
@@ -2464,7 +2653,7 @@ function setupLegendScroll() {
 function syncMobilePick(just) {
   const line = document.getElementById("mobile-pick");
   if (!line) return;
-  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "ships", "tfr", "delays", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
+  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "ships", "tfr", "delays", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
   const on = order.filter((key) => layerShown(key));
   if (just && layerShown(just)) {
     const rest = on.filter((key) => key !== just);
@@ -3046,6 +3235,8 @@ function placeConflictMarkers() {
     });
     entity._pin = item;
   }
+  horizonCull.dirty = true;
+  cullConflictMarkers();
   const host = document.getElementById("cesium");
   if (host) {
     host.dataset.marker = selected ? CONFLICT_SELECTED : "";
@@ -3191,6 +3382,7 @@ function findPin(kind, id) {
 
 function openPin(pin, options = {}) {
   if (!pin || !pin.url) return;
+  hideSimulatorPanels();
   if (pin.kind === "conflict") {
     openConflict(pin, options);
     return;
@@ -4178,6 +4370,12 @@ function cullAircraftHorizon() {
       if (ccwSource) sources.push(ccwSource);
     }
   }
+  if (window.GsaUsPop && window.GsaUsPop.KEYS) {
+    for (const key of window.GsaUsPop.KEYS) {
+      const uspopSource = window.GsaUsPop.sourceFor(key);
+      if (uspopSource) sources.push(uspopSource);
+    }
+  }
   if (window.GsaFirearms && window.GsaFirearms.KEYS) {
     for (const key of window.GsaFirearms.KEYS) {
       const firearmsSource = window.GsaFirearms.sourceFor(key);
@@ -4411,13 +4609,66 @@ function closeAircraft() {
   if (card) card.hidden = true;
 }
 
+function drillHits(position, limit = 8, width = 11, height = 11) {
+  const viewer = state.viewer;
+  if (!viewer || !position) return [];
+  try {
+    return viewer.scene.drillPick(position, limit, width, height) || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function pickHitId(hit) {
+  return hit && (hit.id ?? (hit.primitive && hit.primitive.id));
+}
+
+// Prefer a layer pin over the globe when several objects sit under the tap.
 function pickedMapPin(position) {
   const viewer = state.viewer;
-  if (!viewer) return false;
-  const picked = viewer.scene.pick(position);
-  if (!Cesium.defined(picked)) return false;
-  const id = picked.id ?? (picked.primitive && picked.primitive.id);
-  return id instanceof Cesium.Entity;
+  if (!viewer) return null;
+  for (const hit of drillHits(position)) {
+    const id = pickHitId(hit);
+    if (id instanceof Cesium.Entity && isMapPin(id)) return id;
+  }
+  return null;
+}
+
+let pinOpenLock = 0;
+
+function openPickedEntity(entity) {
+  pinOpenLock += 1;
+  try {
+    openPickedEntityBody(entity);
+  } finally {
+    pinOpenLock -= 1;
+  }
+}
+
+function openPickedEntityBody(entity) {
+  if (entity._outage) {
+    openOutage(entity._outage, { fly: false });
+    return;
+  }
+  if (entity._hunger) {
+    openHunger(entity._hunger, { fly: false });
+    return;
+  }
+  if (entity._pin) {
+    openPin(entity._pin);
+    return;
+  }
+  if (entity._stream) {
+    openStream(entity._stream, { fly: false });
+    return;
+  }
+  if (entity._live) {
+    showLive(entity._live);
+    return;
+  }
+  if (entity._resultIndex == null) return;
+  const result = state.results[entity._resultIndex];
+  if (result) showSelected(result);
 }
 
 function isMapPin(entity) {
@@ -4445,6 +4696,9 @@ function closeMapPopups() {
   state.selected = null;
   const box = document.getElementById("selected");
   if (box) box.hidden = true;
+  usPopAnchor = null;
+  pendingUsPopClick = null;
+  clearUsPopAnchorStyle();
   for (const popup of document.querySelectorAll("[data-map-popup]")) popup.hidden = true;
 }
 
@@ -4593,6 +4847,7 @@ function mergeAmfmCommunity(places, contrib) {
 }
 
 function showLive(item) {
+  noteUsPopAnchor(item);
   if (item.community) {
     fillSelected(liveHtml(item));
     return;
@@ -4604,6 +4859,99 @@ function showLive(item) {
   // Write into #selected-body so the shared close button and scroll box stay in place
   // for every current and future layer that uses this card.
   fillSelected(liveHtml(item));
+  if (item.uspop) placeUsPopCard();
+}
+
+// United States population: the shared #selected card, parked beside the click.
+// Other layers keep the corner card. A phone still uses the full-screen card.
+let usPopAnchor = null;
+let pendingUsPopClick = null;
+
+function clearUsPopAnchorStyle() {
+  const box = document.getElementById("selected");
+  if (!box) return;
+  box.style.left = "";
+  box.style.top = "";
+  box.style.right = "";
+  box.style.bottom = "";
+}
+
+function usPopAnchorFromClick(position) {
+  const viewer = state.viewer;
+  if (!viewer || !position) return null;
+  let cartesian = null;
+  try {
+    cartesian = viewer.camera.pickEllipsoid(position, Cesium.Ellipsoid.WGS84);
+  } catch (error) {
+    cartesian = null;
+  }
+  if (!cartesian) return null;
+  const carto = Cesium.Cartographic.fromCartesian(cartesian);
+  return {
+    lat: Cesium.Math.toDegrees(carto.latitude),
+    lon: Cesium.Math.toDegrees(carto.longitude),
+  };
+}
+
+function noteUsPopAnchor(item) {
+  if (item && item.uspop) {
+    if (pendingUsPopClick) {
+      usPopAnchor = pendingUsPopClick;
+      pendingUsPopClick = null;
+    } else if (!usPopAnchor && Number.isFinite(Number(item.lat)) && Number.isFinite(Number(item.lon))) {
+      usPopAnchor = { lat: Number(item.lat), lon: Number(item.lon) };
+    }
+    return;
+  }
+  pendingUsPopClick = null;
+  usPopAnchor = null;
+  clearUsPopAnchorStyle();
+}
+
+function placeUsPopCard() {
+  const box = document.getElementById("selected");
+  const viewer = state.viewer;
+  const keep = box && !box.hidden && usPopAnchor && box.querySelector("[data-uspop-card]");
+  if (!keep || phoneLayout() || !viewer || viewer.isDestroyed()) {
+    if (!keep) usPopAnchor = null;
+    clearUsPopAnchorStyle();
+    return;
+  }
+  const cartesian = Cesium.Cartesian3.fromDegrees(usPopAnchor.lon, usPopAnchor.lat, 0);
+  const pos = Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene, cartesian);
+  const stage = box.offsetParent || document.querySelector(".stage");
+  if (!pos || !stage) return;
+  const crect = viewer.scene.canvas.getBoundingClientRect();
+  const srect = stage.getBoundingClientRect();
+  const cx = crect.left - srect.left + pos.x;
+  const cy = crect.top - srect.top + pos.y;
+  const w = box.offsetWidth || 280;
+  const h = box.offsetHeight || 110;
+  const pad = 12;
+  const clamp = (x, y) => [
+    Math.max(pad, Math.min(x, srect.width - w - pad)),
+    Math.max(pad, Math.min(y, srect.height - h - pad)),
+  ];
+  const candidates = [
+    [cx + 18, cy - h / 2],
+    [cx - w - 18, cy - h / 2],
+    [cx + 18, cy + 16],
+    [cx - w - 18, cy + 16],
+    [cx - w / 2, cy - h - 16],
+  ];
+  let chosen = null;
+  for (let i = 0; i < candidates.length; i += 1) {
+    const next = clamp(candidates[i][0], candidates[i][1]);
+    if (Math.abs(next[0] - candidates[i][0]) < 2 && Math.abs(next[1] - candidates[i][1]) < 2) {
+      chosen = next;
+      break;
+    }
+  }
+  if (!chosen) chosen = clamp(cx + 18, cy - 24);
+  box.style.left = Math.round(chosen[0]) + "px";
+  box.style.top = Math.round(chosen[1]) + "px";
+  box.style.right = "auto";
+  box.style.bottom = "auto";
 }
 
 // The text of a live pin's info box. opts.list: for the nearby card's pin list (no
@@ -4635,6 +4983,9 @@ function liveHtml(item, opts = {}) {
   }
   else if (item.ccw && window.GsaCcw) {
     extra = window.GsaCcw.popupHtml(item, opts);
+  }
+  else if (item.uspop && window.GsaUsPop) {
+    extra = window.GsaUsPop.popupHtml(item, opts);
   }
   else if (item.militias && window.GsaMilitias) {
     extra = window.GsaMilitias.popupHtml(item, opts);
@@ -4857,7 +5208,7 @@ async function loadQuakes(opts) {
 }
 
 // DAY / NIGHT · Cesium's own sun lighting, sun, moon, and star background.
-// Off restores the site's normal look (no lighting, no sky box, plain dark background).
+// Off hides the sky. Sun shading stays on while Cesium World Terrain is selected.
 let dayNightTimer = 0;
 
 function applyDayNight(on) {
@@ -4873,7 +5224,7 @@ function applyDayNight(on) {
     scene.sun.show = true;
     scene.moon.show = true;
     viewer.clock.currentTime = Cesium.JulianDate.now();
-    scene.globe.enableLighting = true;
+    syncGlobeLighting();
     if (!dayNightTimer) {
       dayNightTimer = setInterval(() => {
         if (state.viewer) state.viewer.clock.currentTime = Cesium.JulianDate.now();
@@ -4881,7 +5232,7 @@ function applyDayNight(on) {
     }
     setCount("daynight", "ON");
   } else {
-    scene.globe.enableLighting = false;
+    syncGlobeLighting();
     if (scene.skyBox) scene.skyBox.show = false;
     if (scene.sun) scene.sun.show = false;
     if (scene.moon) scene.moon.show = false;
@@ -4892,6 +5243,63 @@ function applyDayNight(on) {
     setCount("daynight", "—");
   }
   if (scene.requestRender) scene.requestRender();
+}
+
+// Hide far-side satellite and conflict pins. They are drawn with
+// disableDepthTestDistance so they stay visible through the Earth, but a click
+// still hits the globe. Live Cams / infra already do this per-frame.
+const horizonCull = { occ: null, x: NaN, y: NaN, z: NaN, dirty: true };
+
+function horizonOccluder() {
+  const viewer = state.viewer;
+  if (!viewer) return null;
+  const Cesium = window.Cesium;
+  const occ = horizonCull.occ || (horizonCull.occ = new Cesium.EllipsoidalOccluder(Cesium.Ellipsoid.WGS84));
+  occ.cameraPosition = viewer.camera.positionWC;
+  return occ;
+}
+
+function pointOnFront(position) {
+  const viewer = state.viewer;
+  if (!viewer || !position) return false;
+  if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return true;
+  const occ = horizonOccluder();
+  return Boolean(occ && occ.isPointVisible(position));
+}
+
+function cullSatEntities() {
+  const layer = state.live.sats;
+  if (!layer || !layer.records) return;
+  const now = Cesium.JulianDate.now();
+  for (const rec of layer.records) {
+    if (!rec.entity) continue;
+    if (!Number.isFinite(rec.lat)) { rec.entity.show = false; continue; }
+    const pos = rec.entity.position && rec.entity.position.getValue(now);
+    rec.entity.show = pointOnFront(pos);
+  }
+}
+
+function cullConflictMarkers() {
+  const source = state.conflictSource;
+  if (!source || !source.show) return;
+  const now = Cesium.JulianDate.now();
+  for (const entity of source.entities.values) {
+    const pos = entity.position && entity.position.getValue(now);
+    entity.show = pointOnFront(pos);
+  }
+}
+
+function cullHorizonPins() {
+  const viewer = state.viewer;
+  if (!viewer) return;
+  const satsOn = Boolean(state.layers.sats && state.live.sats && state.live.sats.records);
+  const conflictsOn = Boolean(state.layers.conflicts && state.conflictSource && state.conflictSource.show);
+  if (!satsOn && !conflictsOn) return;
+  const c = viewer.camera.positionWC;
+  if (!horizonCull.dirty && c.x === horizonCull.x && c.y === horizonCull.y && c.z === horizonCull.z) return;
+  horizonCull.x = c.x; horizonCull.y = c.y; horizonCull.z = c.z; horizonCull.dirty = false;
+  if (satsOn) cullSatEntities();
+  if (conflictsOn) cullConflictMarkers();
 }
 
 // SATELLITES · CelesTrak orbits, positions worked out in the browser with satellite.js (sats.js).
@@ -4995,6 +5403,8 @@ function tickSats() {
     rec.entity.position.setValue(Cesium.Cartesian3.fromDegrees(rec.lon, rec.lat, rec.altKm * 1000));
     shown.push(rec);
   }
+  horizonCull.dirty = true;
+  cullSatEntities();
   const countChanged = layer.points.length !== shown.length;
   layer.points = shown;
   setCount("sats", shown.length);
@@ -5063,6 +5473,8 @@ function statusLive(error) {
   if (window.GsaInfra) parts.push(...window.GsaInfra.statusParts());
   if (window.GsaFirearms) parts.push(...window.GsaFirearms.statusParts());
   if (window.GsaCcw) parts.push(...window.GsaCcw.statusParts());
+  if (window.GsaUsPop) parts.push(...window.GsaUsPop.statusParts());
+  if (window.GsaWorldPop) parts.push(...window.GsaWorldPop.statusParts());
   if (window.GsaMilitias) parts.push(...window.GsaMilitias.statusParts());
   if (window.GsaInternet) parts.push(...window.GsaInternet.statusParts());
   if (window.GsaTfr) parts.push(...window.GsaTfr.statusParts());
