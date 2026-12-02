@@ -588,6 +588,8 @@ async function startGlobe() {
       viewer: () => state.viewer,
       setCount,
       statusLive: (error) => statusLive(error),
+      showCard: fillSelected,
+      closePopups: closeMapPopups,
     });
   }
   if (window.GsaInternet) {
@@ -762,6 +764,11 @@ async function startGlobe() {
     }
     if (window.GsaHazardSim && window.GsaHazardSim.isOn() && window.GsaHazardSim.handleClick(click.position)) return;
     if (state.layers.effects && window.GsaEffectsRadius && window.GsaEffectsRadius.handleClick(click.position)) return;
+    // WORLD: empty ground asks for the 2015 people-per-km² number in that ~1 km square.
+    // Clear a previous pin first. selectedEntityChanged closes cards, and that
+    // must happen before the world card opens.
+    if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+    if (window.GsaWorldPop && window.GsaWorldPop.handleClick(click.position)) return;
     // No layer pin in the drill-pick list: this is empty ground.
     closeMapPopups();
     if (viewer.selectedEntity) viewer.selectedEntity = undefined;
