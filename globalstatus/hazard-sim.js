@@ -48,6 +48,7 @@
     spanDays: 14, // 0 keeps the item's saved stages. Otherwise play this many days.
     stepDays: 1,
     playing: false,
+    listOpen: false, // true only while choosing another disease or weapon
     pop: null,
     popSeq: 0,
     group: { disease: "disease", chembio: "chemical" },
@@ -149,6 +150,7 @@
       '<div class="hz-tabs" id="hz-tabs" role="tablist"></div>' +
       '<div class="hz-list" id="hz-list"></div>' +
       '<div class="hz-detail" id="hz-detail" hidden>' +
+      '  <button type="button" class="hz-change" id="hz-change" hidden>Change</button>' +
       '  <dl class="hz-facts" id="hz-facts"></dl>' +
       '  <div class="hz-actions">' +
       '    <button type="button" class="effects-go hz-btn" id="hz-about">About</button>' +
@@ -232,9 +234,17 @@
       var first = itemsFor(st.mode, st.group[st.mode])[0];
       if (first) selectItem(first.id); else renderHud();
     });
+    $("hz-change").addEventListener("click", function () {
+      st.listOpen = true;
+      renderHud();
+    });
     $("hz-list").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-item]");
-      if (b) selectItem(b.getAttribute("data-hz-item"));
+      if (!b) return;
+      st.listOpen = false;
+      var hud = $("hz-hud");
+      if (hud) hud.scrollTop = 0;
+      selectItem(b.getAttribute("data-hz-item"));
     });
     $("hz-care").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-care]");
@@ -318,6 +328,7 @@
     }
     hud.hidden = st.hudClosed;
     hud.classList.toggle("has-origin", Boolean(st.origin));
+    hud.classList.toggle("is-picked", Boolean(st.sel[st.mode]) && !st.listOpen);
     if (reopen) {
       reopen.hidden = !st.hudClosed;
       reopen.innerHTML = svg(st.mode, "nuke-mark");
@@ -340,7 +351,9 @@
     $("hz-lede").textContent = modeInfo ? modeInfo.lede : "";
     var groups = (modeInfo && modeInfo.groups) || [];
     var g = st.group[st.mode];
-    $("hz-tabs").hidden = groups.length < 2;
+    var picked = Boolean(st.sel[st.mode]) && !st.listOpen;
+    $("hz-lede").hidden = picked;
+    $("hz-tabs").hidden = picked || groups.length < 2;
     $("hz-tabs").innerHTML = groups.length < 2 ? "" : groups.map(function (gr) {
       var n = itemsFor(st.mode, gr.id).length;
       return '<button type="button" role="tab" class="hz-tab' + (gr.id === g ? " on" : "") + '" data-hz-group="' + attr(gr.id) + '" aria-selected="' + (gr.id === g) + '">' +
@@ -348,6 +361,7 @@
     }).join("");
     var list = itemsFor(st.mode, groups.length < 2 ? null : g);
     var sel = st.sel[st.mode];
+    $("hz-list").hidden = picked;
     $("hz-list").innerHTML = list.length ? list.map(function (e) {
       return '<button type="button" class="hz-item' + (e.id === sel ? " on" : "") + '" data-hz-item="' + attr(e.id) + '" aria-pressed="' + (e.id === sel) + '">' +
         "<strong>" + esc(e.name) + "</strong><em>" + esc(e.class || "") + "</em></button>";
@@ -355,6 +369,11 @@
     var it = current();
     var showDetail = Boolean(it) && list.some(function (e) { return e.id === sel; });
     $("hz-detail").hidden = !showDetail;
+    var change = $("hz-change");
+    if (change) {
+      change.hidden = !showDetail || !picked;
+      if (it && picked) change.textContent = "Change " + (st.mode === "disease" ? "disease" : "weapon") + " · " + plain(it.name);
+    }
     if (!showDetail) return;
     $("hz-facts").innerHTML = (it.facts || []).map(function (f) {
       return "<div><dt>" + esc(f.k) + "</dt><dd>" + esc(f.v) + "</dd></div>";
@@ -1504,6 +1523,7 @@
       }
       st.mode = mode;
       st.hudClosed = false;
+      st.listOpen = false;
       render();
       loadCatalog().then(function () {
         if (st.mode !== mode) return;
@@ -1512,6 +1532,8 @@
           var first = itemsFor(mode, mode === "chembio" ? st.group.chembio : null)[0] || itemsFor(mode)[0];
           sel = first ? first.id : null;
         }
+        if (sel) st.sel[mode] = sel;
+        st.listOpen = false;
         render();
         if (sel) selectItem(sel);
       }).catch(function () { render(); });
