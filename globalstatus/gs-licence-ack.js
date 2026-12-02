@@ -37,8 +37,22 @@
     el.setAttribute("aria-hidden", open ? "false" : "true");
   }
 
+  // Product-landing heroes frame the globe with ?embed=1. The acknowledgement
+  // gate stays on the full app. The hero cannot dismiss a modal inside the frame.
+  function embedMode() {
+    try {
+      return /(?:^|[?&])embed=1(?:&|$)/.test(String(root.location && root.location.search || ""));
+    } catch (e) {
+      return false;
+    }
+  }
+
   function apply(store) {
     var el = doc && doc.getElementById("licence-ack");
+    if (embedMode()) {
+      setOpen(el, false);
+      return { shown: false, reason: "embed" };
+    }
     var ack = (store && store.acknowledgement)
       || (root.GsCms && typeof root.GsCms.acknowledgement === "function" ? root.GsCms.acknowledgement() : null);
     if (!ack || !ack.set_version || !ack.items || !ack.items.length) {

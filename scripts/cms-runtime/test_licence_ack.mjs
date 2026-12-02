@@ -216,6 +216,17 @@ await t("malformed acknowledgement is ignored and does not block", async () => {
   assert.equal(rootEl.hidden, true);
 });
 
+await t("embed mode does not open the gate", async () => {
+  const store = new Map();
+  const { win, rootEl } = makeWindow({ store, data: files(true) });
+  win.location.search = "?welcome=0&embed=1";
+  await win.GsCms.refresh();
+  const r = win.GsLicenceAck.apply();
+  assert.equal(r.shown, false);
+  assert.equal(r.reason, "embed");
+  assert.equal(rootEl.hidden, true);
+});
+
 await t("UI copy does not include OSINT", async () => {
   const src = readFileSync(path.join(here, "../../globalstatus/gs-licence-ack.js"), "utf8")
     + readFileSync(path.join(here, "../../globalstatus/index.html"), "utf8");
