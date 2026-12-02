@@ -4,5 +4,6 @@ landing:
       css/landing.css: {}
   js:
     js/play.js: {}
+    js/tour.js: {}
   dependencies:
     - gs_support/portal

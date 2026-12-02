@@ -42,7 +42,7 @@ final class Landing {
     if (!$this->modules->moduleExists('gs_billing')) {
       $secondary = [];
     }
-    $shot = $this->shot($slug);
+    $tour = $this->tour($slug);
     $play = in_array($slug, ['global-status', 'nuclear', 'live-map'], TRUE);
 
     return [
@@ -56,8 +56,9 @@ final class Landing {
       '#slug' => $slug,
       '#cta' => $cta,
       '#secondary' => $secondary,
-      '#chips' => $shot['chips'],
-      '#globe' => $this->globeEmbedUrl($shot),
+      '#chips' => array_column($tour, 'label'),
+      '#tour' => $tour,
+      '#globe' => $this->globeEmbedUrl($tour[0]),
       '#app' => $this->appUrl(),
       '#plans' => $this->planCards($slug),
       '#play' => $play,
@@ -136,30 +137,54 @@ final class Landing {
   }
 
   /**
-   * Beauty shot for this landing: satellite basemap, the layers the page
-   * brags about, and a camera that keeps that data in frame.
+   * One hero beat: the chip label, the basemap, the single layer set, and a
+   * camera that puts that layer on the open side of the hero.
    *
-   * @return array{basemap: string, layers: list<string>, view: array{lon: float, lat: float, alt: float, heading: float, pitch: float}, chips: list<string>}
+   * @param list<string> $layers
+   * @param array{lon: float, lat: float, alt: float, heading: float, pitch: float} $view
+   * @return array{label: string, basemap: string, layers: list<string>, view: array{lon: float, lat: float, alt: float, heading: float, pitch: float}}
    */
-  private function shot(string $slug): array {
+  private function frame(string $label, string $basemap, array $layers, array $view): array {
+    return [
+      'label' => $label,
+      'basemap' => $basemap,
+      'layers' => $layers,
+      'view' => $view,
+    ];
+  }
+
+  /**
+   * Slideshow the hero walks. The iframe opens on the first frame. The rest
+   * are posted as gs-preview:focus so each chip gets the globe to itself.
+   *
+   * @return list<array{label: string, basemap: string, layers: list<string>, view: array{lon: float, lat: float, alt: float, heading: float, pitch: float}}>
+   */
+  private function tour(string $slug): array {
     return match ($slug) {
       'nuclear' => [
-        'basemap' => 'satellite',
-        'layers' => ['effects'],
-        'view' => ['lon' => -107.7, 'lat' => 32.85, 'alt' => 360000, 'heading' => 50, 'pitch' => -68],
-        'chips' => ['Esri World Imagery', 'Nuclear history'],
+        $this->frame('Esri World Imagery', 'satellite', [], ['lon' => -108.4, 'lat' => 33.6, 'alt' => 700000, 'heading' => 40, 'pitch' => -55]),
+        $this->frame('Nuclear history', 'satellite', ['effects'], ['lon' => -107.7, 'lat' => 32.85, 'alt' => 360000, 'heading' => 50, 'pitch' => -68]),
       ],
       'live-map' => [
-        'basemap' => 'satellite',
-        'layers' => ['outages', 'uspop', 'worldpop', 'radar', 'fire', 'hospitals', 'police', 'sheriff'],
-        'view' => ['lon' => -91.4, 'lat' => 32.8, 'alt' => 1650000, 'heading' => -16, 'pitch' => -48],
-        'chips' => ['Esri World Imagery', 'Power outages', 'Population', 'Weather radar', 'Fire', 'Hospitals', 'Police', 'Sheriff'],
+        $this->frame('Esri World Imagery', 'satellite', [], ['lon' => -98, 'lat' => 38, 'alt' => 5200000, 'heading' => -8, 'pitch' => -52]),
+        $this->frame('Power outages', 'satellite', ['outages'], ['lon' => -97, 'lat' => 33, 'alt' => 1800000, 'heading' => -10, 'pitch' => -48]),
+        $this->frame('Population', 'satellite', ['uspop', 'worldpop'], ['lon' => -86, 'lat' => 38, 'alt' => 1600000, 'heading' => -6, 'pitch' => -50]),
+        $this->frame('Weather radar', 'satellite', ['radar'], ['lon' => -93, 'lat' => 39, 'alt' => 2400000, 'heading' => -8, 'pitch' => -50]),
+        $this->frame('Fire', 'satellite', ['fire'], ['lon' => -118, 'lat' => 36, 'alt' => 900000, 'heading' => 8, 'pitch' => -48]),
+        $this->frame('Hospitals', 'satellite', ['hospitals'], ['lon' => -88.4, 'lat' => 41.6, 'alt' => 220000, 'heading' => 24, 'pitch' => -48]),
+        $this->frame('Police', 'satellite', ['police'], ['lon' => -74.5, 'lat' => 40.5, 'alt' => 160000, 'heading' => 28, 'pitch' => -46]),
+        $this->frame('Sheriff', 'satellite', ['sheriff'], ['lon' => -97.5, 'lat' => 35.5, 'alt' => 700000, 'heading' => -8, 'pitch' => -48]),
       ],
       default => [
-        'basemap' => 'sentinel',
-        'layers' => ['worldpop', 'outages', 'radar', 'wildfires', 'quakes', 'aircraft', 'ships', 'sats'],
-        'view' => ['lon' => 16, 'lat' => 8, 'alt' => 16800000, 'heading' => 4, 'pitch' => -72],
-        'chips' => ['Sentinel-2 cloudless', 'Population', 'Outages', 'Weather radar', 'Wildfires', 'Quakes', 'Aircraft', 'Ships', 'Satellites'],
+        $this->frame('Sentinel-2 cloudless', 'sentinel', [], ['lon' => 18, 'lat' => 14, 'alt' => 15500000, 'heading' => 8, 'pitch' => -58]),
+        $this->frame('Population', 'sentinel', ['worldpop'], ['lon' => 22, 'lat' => 18, 'alt' => 8500000, 'heading' => 6, 'pitch' => -62]),
+        $this->frame('Outages', 'sentinel', ['outages'], ['lon' => -98, 'lat' => 38, 'alt' => 4500000, 'heading' => -12, 'pitch' => -50]),
+        $this->frame('Weather radar', 'sentinel', ['radar'], ['lon' => -94, 'lat' => 37, 'alt' => 5200000, 'heading' => -8, 'pitch' => -52]),
+        $this->frame('Wildfires', 'sentinel', ['wildfires'], ['lon' => 18, 'lat' => 6, 'alt' => 11000000, 'heading' => 4, 'pitch' => -60]),
+        $this->frame('Quakes', 'sentinel', ['quakes'], ['lon' => 118, 'lat' => 8, 'alt' => 14000000, 'heading' => -16, 'pitch' => -56]),
+        $this->frame('Aircraft', 'sentinel', ['aircraft'], ['lon' => -95, 'lat' => 39, 'alt' => 2100000, 'heading' => -10, 'pitch' => -48]),
+        $this->frame('Ships', 'sentinel', ['ships'], ['lon' => 1.4, 'lat' => 50.6, 'alt' => 620000, 'heading' => 18, 'pitch' => -42]),
+        $this->frame('Satellites', 'sentinel', ['sats'], ['lon' => 12, 'lat' => 8, 'alt' => 26000000, 'heading' => 6, 'pitch' => -38]),
       ],
     };
   }

@@ -23,9 +23,9 @@
         {% if secondary %}{{ secondary }}{% endif %}
       </div>
       {% if chips %}
-        <ul class="gs-landing__chips">
+        <ul class="gs-landing__chips" data-gs-tour="{{ tour|json_encode|e('html_attr') }}">
           {% for chip in chips %}
-            <li>{{ chip }}</li>
+            <li><button type="button" data-gs-tour-go="{{ loop.index0 }}">{{ chip }}</button></li>
           {% endfor %}
         </ul>
       {% endif %}

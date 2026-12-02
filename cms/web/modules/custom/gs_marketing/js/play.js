@@ -22,6 +22,9 @@
       for (var i = 0; i < panels.length; i += 1) {
         panels[i].hidden = panels[i].getAttribute("data-gs-play-panel") !== name;
       }
+      if (name !== "invite") {
+        document.dispatchEvent(new CustomEvent("gs-play-hold"));
+      }
     }
 
     function say(text) {

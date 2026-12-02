@@ -76,6 +76,7 @@ $ok('product landing is public', $c === 200, (string) $c);
 $ok('product landing headline is in an h1', (bool) preg_match('#<h1[^>]*>\s*The live globe for a world that keeps breaking\s*</h1>#', $html));
 $ok('product landing CTA goes to subscribe', str_contains($html, '/subscribe/supporter-monthly') && str_contains($html, 'Start a 14-day trial'));
 $ok('product landing embeds the globe', str_contains($html, 'embed=1') && str_contains($html, 'gs-landing__globe'));
+$ok('product landing tours the chips', str_contains($html, 'data-gs-tour') && str_contains($html, 'Sentinel-2 cloudless') && str_contains($html, 'data-gs-tour-go="1"'));
 $ok('product landing lists plans to subscribe', str_contains($html, 'gs-landing__plans') && str_contains($html, '/subscribe/'));
 $ok('product landing uses the public shell', str_contains($html, 'gs-landing-shell') && !str_contains($html, 'data-gs-drawer'));
 [$c, $html] = $get('/l/nuclear');

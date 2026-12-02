@@ -37,6 +37,7 @@ final class LandingHooks {
           'eyebrow' => '',
           'slug' => '',
           'chips' => [],
+          'tour' => [],
           'play' => FALSE,
           'play_url' => '',
           'play_next' => '',
