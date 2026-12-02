@@ -48,7 +48,7 @@
     spanDays: 14, // 0 keeps the item's saved stages. Otherwise play this many days.
     stepDays: 1,
     playing: false,
-    listOpen: false, // true only while choosing another disease or weapon
+    listOpen: false, // true while the Choose disease / Choose weapon menu is open
     pop: null,
     popSeq: 0,
     group: { disease: "disease", chembio: "chemical" },
@@ -147,10 +147,14 @@
       '<div class="effects-hud-head"><h2 id="hz-title"></h2>' +
       '<button type="button" id="hz-close" class="pin-card-close" aria-label="Close">×</button></div>' +
       '<p class="effects-lede" id="hz-lede"></p>' +
-      '<div class="hz-tabs" id="hz-tabs" role="tablist"></div>' +
-      '<div class="hz-list" id="hz-list"></div>' +
+      '<div class="hz-drop" id="hz-drop">' +
+      '  <button type="button" class="hz-drop-btn" id="hz-drop-btn" aria-expanded="false" aria-controls="hz-drop-menu">' +
+      '    <span id="hz-drop-label">Choose disease</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
+      '  <div class="hz-drop-menu" id="hz-drop-menu" hidden>' +
+      '    <div class="hz-tabs" id="hz-tabs" role="tablist"></div>' +
+      '    <div class="hz-list" id="hz-list"></div>' +
+      "  </div></div>" +
       '<div class="hz-detail" id="hz-detail" hidden>' +
-      '  <button type="button" class="hz-change" id="hz-change" hidden>Change</button>' +
       '  <dl class="hz-facts" id="hz-facts"></dl>' +
       '  <div class="hz-actions">' +
       '    <button type="button" class="effects-go hz-btn" id="hz-about">About</button>' +
@@ -231,11 +235,18 @@
       var b = e.target.closest("[data-hz-group]");
       if (!b || !st.mode) return;
       st.group[st.mode] = b.getAttribute("data-hz-group");
-      var first = itemsFor(st.mode, st.group[st.mode])[0];
-      if (first) selectItem(first.id); else renderHud();
-    });
-    $("hz-change").addEventListener("click", function () {
       st.listOpen = true;
+      renderHud();
+    });
+    $("hz-drop-btn").addEventListener("click", function () {
+      st.listOpen = !st.listOpen;
+      renderHud();
+    });
+    document.addEventListener("click", function (e) {
+      var drop = $("hz-drop");
+      if (!drop || !st.listOpen) return;
+      if (e.target && (drop.contains(e.target) || !e.target.isConnected)) return;
+      st.listOpen = false;
       renderHud();
     });
     $("hz-list").addEventListener("click", function (e) {
@@ -317,6 +328,23 @@
     renderHud();
   }
 
+  function revealInMenu(menu, el) {
+    if (!menu || !el) return;
+    var menuRect = menu.getBoundingClientRect();
+    var itemRect = el.getBoundingClientRect();
+    if (itemRect.top < menuRect.top) menu.scrollTop -= menuRect.top - itemRect.top;
+    else if (itemRect.bottom > menuRect.bottom) menu.scrollTop += itemRect.bottom - menuRect.bottom;
+  }
+  function choosePrompt() {
+    var noun = st.mode === "disease" ? "disease" : "weapon";
+    var it = current();
+    var name = it && it.name;
+    if (!name && st.mode && st.sel[st.mode]) {
+      var entry = catalogEntry(st.sel[st.mode]);
+      if (entry) name = entry.name;
+    }
+    return name ? "Choose " + noun + " · " + plain(name) : "Choose " + noun;
+  }
   function renderHud() {
     var hud = $("hz-hud");
     if (!hud) return;
@@ -328,7 +356,7 @@
     }
     hud.hidden = st.hudClosed;
     hud.classList.toggle("has-origin", Boolean(st.origin));
-    hud.classList.toggle("is-picked", Boolean(st.sel[st.mode]) && !st.listOpen);
+    hud.classList.toggle("is-picked", Boolean(st.sel[st.mode]));
     if (reopen) {
       reopen.hidden = !st.hudClosed;
       reopen.innerHTML = svg(st.mode, "nuke-mark");
@@ -341,6 +369,7 @@
       hud.classList.remove("is-picked");
       $("hz-lede").hidden = false;
       $("hz-lede").textContent = st.error;
+      if ($("hz-drop-menu")) $("hz-drop-menu").hidden = true;
       $("hz-tabs").hidden = true;
       $("hz-tabs").innerHTML = "";
       $("hz-list").hidden = true;
@@ -356,9 +385,13 @@
     $("hz-lede").textContent = modeInfo ? modeInfo.lede : "";
     var groups = (modeInfo && modeInfo.groups) || [];
     var g = st.group[st.mode];
-    var picked = Boolean(st.sel[st.mode]) && !st.listOpen;
+    var picked = Boolean(st.sel[st.mode]);
     $("hz-lede").hidden = picked;
-    $("hz-tabs").hidden = picked || groups.length < 2;
+    var menu = $("hz-drop-menu");
+    if (menu) menu.hidden = !st.listOpen;
+    if ($("hz-drop-btn")) $("hz-drop-btn").setAttribute("aria-expanded", st.listOpen ? "true" : "false");
+    if ($("hz-drop-label")) $("hz-drop-label").textContent = choosePrompt();
+    $("hz-tabs").hidden = groups.length < 2;
     $("hz-tabs").innerHTML = groups.length < 2 ? "" : groups.map(function (gr) {
       var n = itemsFor(st.mode, gr.id).length;
       return '<button type="button" role="tab" class="hz-tab' + (gr.id === g ? " on" : "") + '" data-hz-group="' + attr(gr.id) + '" aria-selected="' + (gr.id === g) + '">' +
@@ -366,20 +399,19 @@
     }).join("");
     var list = itemsFor(st.mode, groups.length < 2 ? null : g);
     var sel = st.sel[st.mode];
-    $("hz-list").hidden = picked;
+    $("hz-list").hidden = false;
     $("hz-list").innerHTML = list.length ? list.map(function (e) {
       return '<button type="button" class="hz-item' + (e.id === sel ? " on" : "") + '" data-hz-item="' + attr(e.id) + '" aria-pressed="' + (e.id === sel) + '">' +
         "<strong>" + esc(e.name) + "</strong><em>" + esc(e.class || "") + "</em></button>";
     }).join("") : '<p class="hz-empty">Coming in a later phase.</p>';
+    if (st.listOpen && menu) revealInMenu(menu, menu.querySelector(".hz-item.on"));
     var it = current();
-    var showDetail = Boolean(it) && list.some(function (e) { return e.id === sel; });
-    $("hz-detail").hidden = !showDetail;
-    var change = $("hz-change");
-    if (change) {
-      change.hidden = !showDetail || !picked;
-      if (it && picked) change.textContent = "Change " + (st.mode === "disease" ? "disease" : "weapon") + " · " + plain(it.name);
+    if (!it) {
+      if (st.sel[st.mode]) return;
+      $("hz-detail").hidden = true;
+      return;
     }
-    if (!showDetail) return;
+    $("hz-detail").hidden = false;
     $("hz-facts").innerHTML = (it.facts || []).map(function (f) {
       return "<div><dt>" + esc(f.k) + "</dt><dd>" + esc(f.v) + "</dd></div>";
     }).join("");

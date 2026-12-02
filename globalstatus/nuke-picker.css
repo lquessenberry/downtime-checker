@@ -14,16 +14,11 @@
 #nuke-picker-root {
   position: relative;
 }
-#nuke-picker-root > label {
-  margin-bottom: 6px;
-}
+#nuke-picker-root > label { display: none; }
 #nuke-list.hz-list {
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: auto;
-  max-height: min(28vh, 280px);
-  margin-bottom: 8px;
-  padding-right: 2px;
+  max-height: none;
+  margin-bottom: 0;
+  overflow: visible;
 }
 #nuke-list .hz-item strong {
   white-space: normal;
@@ -80,8 +75,7 @@
   line-height: 1.4;
 }
 @media (max-width: 800px) {
-  /* Keep the card list short enough that Yield / Burst / Launch stay reachable. */
-  #nuke-list.hz-list { max-height: min(16vh, 140px); }
+  #nuke-drop .hz-drop-menu { max-height: min(28vh, 200px); }
   #nuke-list .hz-item { padding: 6px 8px; min-height: 40px; }
   #nuke-list .hz-item strong { font-size: 11px; }
   #effects-hud > #nuke-detail { max-height: none; overflow: visible; }
