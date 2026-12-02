@@ -46,8 +46,10 @@ KEY_LISTS = {
     "CCW_KEYS": "GsaCcw", "MILITIAS_KEYS": "GsaMilitias", "INTERNET_KEYS": "GsaInternet",
     "TFR_KEYS": "GsaTfr", "DELAYS_KEYS": "GsaDelays", "AIRQUALITY_KEYS": "GsaAirQuality",
     "POWERLINES_KEYS": "GsaPowerLines", "PARANORMAL_KEYS": "GsaParanormal",
+    "USPOP_KEYS": "GsaUsPop",
 }
-SPECIAL_MODULE = {"effects": "GsaEffectsRadius", "quakes": "GsaQuakes", "sats": "GsaSats"}
+SPECIAL_MODULE = {"effects": "GsaEffectsRadius", "quakes": "GsaQuakes", "sats": "GsaSats",
+                  "worldpop": "GsaWorldPop"}
 
 # Client refresh while a layer is on, in seconds, where cesium.js owns the timer
 # (cesium.js:278-293 boot loop, cesium.js:2079-2094 live loops). Modules with their own
@@ -338,6 +340,9 @@ def apply(groups, layers, sims, pins):
     # Sidebar order is the order of <details data-layer-group> in index.html, including
     # the four empty gsx-new groups extra-layers.js fills (they sit before MILITIAS).
     order = re.findall(r'<details class="layer-group[^"]*"[^>]*data-layer-group="([^"]+)"', _read("index.html"))
+    order = ["population" if gid == "global-population" else gid for gid in order]
+    if "global-population" in pre and "population" not in pre:
+        pre["population"] = pre["global-population"]
     groups.sort(key=lambda g: (order.index(g["id"]) if g["id"] in order else len(order), g["weight"]))
     for i, g in enumerate(groups):
         g["weight"] = i

@@ -67,6 +67,13 @@ def registry():
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     groups, layers = html_groups()
+    # Globe HTML uses data-layer-group="global-population"; the CMS group is population.
+    for g in groups:
+        if g["id"] == "global-population":
+            g["id"] = "population"
+    for l in layers:
+        if l.get("group") == "global-population":
+            l["group"] = "population"
     reg = registry()
     known = {g["id"] for g in groups}
     for g in reg.get("newGroups", []):
@@ -154,6 +161,9 @@ def main():
         ("basemap-eox", "Sentinel-2 cloudless", "EOX", "https://tiles.maps.eox.at/wmts", 0, "CC BY-NC-SA 4.0 (2021 mosaic)", []),
         ("basemap-gibs", "Blue Marble / City Lights", "NASA GIBS", "https://gibs.earthdata.nasa.gov/wmts", 0, "NASA open data", []),
         ("cesium-ion", "Cesium Ion assets (OSM Buildings)", "Cesium", "Cesium Ion token in cesium-ion-config.js", 0, "Cesium Ion terms", []),
+        ("esri-usa-states", "USA state population and density (Esri Living Atlas)", "Esri", "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_States_Generalized_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=STATE_NAME,STATE_ABBR,POPULATION,POP_SQMI&f=geojson", 0, "Esri terms (attribution)", ["uspop"]),
+        ("ciesin-gpwv4-density", "GPWv4 2015 population density 1 km tiles", "CIESIN / NASA SEDAC", "https://tiles.arcgis.com/tiles/nzS0F0zdNLvs7nc8/arcgis/rest/services/GPW_PopulationDensity2015_1km/MapServer", 0, "CC BY 4.0 (CIESIN GPWv4)", ["worldpop"]),
+        ("nasa-gpw-identify", "GPWv4 2015 density identify (click)", "CIESIN / NASA SEDAC", "https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/identify", 0, "CC BY 4.0 (CIESIN GPWv4)", ["worldpop"]),
     ]
     for mid, label, prov, ep, cad, lic, keys in client:
         src("client-" + mid, label, prov, ep, "client_direct", cad, lic, "browser only", layer_keys=keys)

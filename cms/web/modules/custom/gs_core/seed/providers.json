@@ -2299,6 +2299,16 @@
    "is_designator": false,
    "designator_id": "",
    "legal_status": ""
+  },
+  {
+   "id": "prov-ciesin_nasa_sedac",
+   "label": "CIESIN / NASA SEDAC",
+   "kind": "research",
+   "url": "https://sedac.ciesin.columbia.edu/data/collection/gpw-v4",
+   "terms": "CC BY 4.0 (CIESIN GPWv4)",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
   }
  ]
 }

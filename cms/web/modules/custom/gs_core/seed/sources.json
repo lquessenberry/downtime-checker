@@ -6341,6 +6341,63 @@
    "notes": "",
    "provider_id": "prov-council_on_foreign_relations",
    "layers_ref": []
+  },
+  {
+   "id": "client-esri-usa-states",
+   "label": "USA state population and density (Esri Living Atlas)",
+   "provider": "Esri",
+   "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_States_Generalized_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=STATE_NAME,STATE_ABBR,POPULATION,POP_SQMI&f=geojson",
+   "access_mode": "client_direct",
+   "cadence_seconds": 0,
+   "license": "Esri terms (attribution)",
+   "storage": "browser only",
+   "auth": "none",
+   "docs": "https://www.arcgis.com/home/item.html?id=8c2d6d7df8fa47828f44e4dbb1f204fe",
+   "notes": "Browser GeoJSON. Fifty states. District of Columbia is left out in us-population.js.",
+   "provider_id": "prov-esri",
+   "layers_ref": [
+    {
+     "id": "uspop"
+    }
+   ]
+  },
+  {
+   "id": "client-ciesin-gpwv4-density",
+   "label": "GPWv4 2015 population density 1 km tiles",
+   "provider": "CIESIN / NASA SEDAC",
+   "endpoint": "https://tiles.arcgis.com/tiles/nzS0F0zdNLvs7nc8/arcgis/rest/services/GPW_PopulationDensity2015_1km/MapServer",
+   "access_mode": "client_direct",
+   "cadence_seconds": 0,
+   "license": "CC BY 4.0 (CIESIN GPWv4)",
+   "storage": "browser only",
+   "auth": "none",
+   "docs": "https://sedac.ciesin.columbia.edu/data/set/gpw-v4-population-density-rev11",
+   "notes": "ArcGIS MapServer tiles. Loaded in the browser only after GLOBAL is turned on.",
+   "provider_id": "prov-ciesin_nasa_sedac",
+   "layers_ref": [
+    {
+     "id": "worldpop"
+    }
+   ]
+  },
+  {
+   "id": "client-nasa-gpw-identify",
+   "label": "GPWv4 2015 density identify (click)",
+   "provider": "CIESIN / NASA SEDAC",
+   "endpoint": "https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/identify",
+   "access_mode": "client_direct",
+   "cadence_seconds": 0,
+   "license": "CC BY 4.0 (CIESIN GPWv4)",
+   "storage": "browser only",
+   "auth": "none",
+   "docs": "https://gis.earthdata.nasa.gov/portal/home/item.html?id=e5d909e012b44789b9b0a93e214cf3d0",
+   "notes": "Click lookup for people in an about 1 km square. Browser fetch, no Drupal proxy.",
+   "provider_id": "prov-ciesin_nasa_sedac",
+   "layers_ref": [
+    {
+     "id": "worldpop"
+    }
+   ]
   }
  ]
 }

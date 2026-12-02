@@ -210,9 +210,20 @@
    "icon_key": "group"
   },
   {
+   "id": "population",
+   "label": "POPULATION",
+   "weight": 19,
+   "parent": "",
+   "description": "US census population density by state, and world population density",
+   "picker_id": "",
+   "view_bbox": "-127,22,-65,51",
+   "view_bbox_phone": "",
+   "icon_key": "pop"
+  },
+  {
    "id": "paranormal",
    "label": "PARANORMAL",
-   "weight": 19,
+   "weight": 20,
    "parent": "",
    "description": "UFO reports and Bigfoot sightings",
    "picker_id": "",
@@ -223,7 +234,7 @@
   {
    "id": "live-world-news",
    "label": "LIVE WORLD NEWS",
-   "weight": 20,
+   "weight": 21,
    "parent": "",
    "description": "",
    "picker_id": "",
