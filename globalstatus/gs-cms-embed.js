@@ -48,6 +48,7 @@
   var focusEntity = null;
   var basemapTries = 0;
   var demoLock = false;
+  var basemapAsked = "";
 
   function killIntro() {
     try {
@@ -244,16 +245,18 @@
   function setBasemap(id) {
     if (!id) return;
     try {
+      // The #basemap change listener is attached in hookUi(), after the
+      // viewer exists. Calling applyBasemap directly avoids that race.
+      // A second call restarts the swap and wipes overlays still loading.
       if (root.GsaMap && typeof root.GsaMap.setBasemap === "function") {
+        if (basemapAsked === id) return;
+        basemapAsked = id;
         root.GsaMap.setBasemap(id);
         return;
       }
-    } catch (e) { /* fall through */ }
+    } catch (e) { basemapAsked = ""; }
     var sel = document.getElementById("basemap");
     if (!sel || !basemapKnown(id)) return;
-    // A second change event restarts applyBasemap() and wipes imagery that
-    // is still loading. One switch is enough.
-    if (sel.value === id) return;
     sel.value = id;
     try { sel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) { /* ignore */ }
   }

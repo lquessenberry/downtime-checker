@@ -5498,6 +5498,7 @@ window.GsaOrigin = {
 };
 window.GsaMap = {
   setLayer: (layer, on, options) => setLayer(layer, on, options),
+  setBasemap: (id) => applyBasemap(id),
   viewer: () => state.viewer,
   isOn: (layer) => Boolean(layerShown(layer)),
   onKeys: () => Object.keys(state.layers).filter((key) => layerShown(key)),
