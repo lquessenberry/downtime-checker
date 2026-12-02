@@ -365,7 +365,13 @@
       var hzBtn = event.target.closest("[data-welcome-hz]");
       if (hzBtn) {
         stopSpin();
-        if (root.GsaHazardSim) root.GsaHazardSim.setActive(hzBtn.dataset.welcomeHz, !root.GsaHazardSim.isOn(hzBtn.dataset.welcomeHz));
+        if (root.GsaHazardSim) {
+          var hzOn = !root.GsaHazardSim.isOn(hzBtn.dataset.welcomeHz);
+          root.GsaHazardSim.setActive(hzBtn.dataset.welcomeHz, hzOn);
+          // The docked card covers the left of the map, and on a phone it covers the map.
+          // Leave it open and the first click never places a case.
+          if (hzOn) close();
+        }
         syncSwitches();
         return;
       }

@@ -23,7 +23,11 @@
 .hz-change[hidden] { display: none !important; }
 .hz-hud.is-picked .hz-list,
 .hz-hud.is-picked .hz-tabs,
-.hz-hud.is-picked .hz-lede { display: none !important; }
+.hz-hud.is-picked #hz-lede { display: none !important; }
+#hz-detail[hidden],
+#hz-lede[hidden],
+#hz-list[hidden],
+#hz-tabs[hidden] { display: none !important; }
 .hz-hud.is-picked .hz-detail > .hz-stages { order: 0; }
 .hz-hud.is-picked .hz-detail > .hz-actions { order: 2; }
 .hz-hud.is-picked .hz-detail > .hz-place { order: 3; }
