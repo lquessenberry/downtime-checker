@@ -223,6 +223,24 @@
     return url.indexOf(hint) !== -1;
   }
 
+  function basemapKnown(id) {
+    var sel = document.getElementById("basemap");
+    if (!sel || !sel.options) return false;
+    for (var i = 0; i < sel.options.length; i += 1) {
+      if (sel.options[i].value === id) return true;
+    }
+    return false;
+  }
+
+  // EOX Sentinel-2 cloudless is disabled here (CC BY-NC-SA). A shot that still
+  // names it has no #basemap option, so setBasemap used to no-op, basemapReady
+  // stayed false, and the eight retries returned before any layer turned on.
+  // Use the aerial photo this globe actually serves.
+  function playableBasemap(id) {
+    if (id === "sentinel" && !basemapKnown("sentinel") && basemapKnown("satellite")) return "satellite";
+    return id;
+  }
+
   function setBasemap(id) {
     if (!id) return;
     try {
@@ -232,12 +250,10 @@
       }
     } catch (e) { /* fall through */ }
     var sel = document.getElementById("basemap");
-    if (!sel) return;
-    var known = false;
-    for (var i = 0; i < sel.options.length; i += 1) {
-      if (sel.options[i].value === id) { known = true; break; }
-    }
-    if (!known) return;
+    if (!sel || !basemapKnown(id)) return;
+    // A second change event restarts applyBasemap() and wipes imagery that
+    // is still loading. One switch is enough.
+    if (sel.value === id) return;
     sel.value = id;
     try { sel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) { /* ignore */ }
   }
@@ -514,8 +530,9 @@
       // applyBasemap() wipes every imagery layer, and world population will
       // not add itself again after that. Hold the overlays until the new
       // basemap is actually layer 0, then turn them on once.
-      if (focus.basemap && !basemapReady(focus.basemap) && basemapTries < 8) {
-        setBasemap(focus.basemap);
+      var basemap = playableBasemap(focus.basemap);
+      if (basemap && !basemapReady(basemap) && basemapTries < 8) {
+        setBasemap(basemap);
         basemapTries += 1;
         lookAt(focus);
         return;
@@ -550,7 +567,7 @@
     if (shot) applyFocus(shot, true);
   }
 
-  [0, 400, 1200, 2500, 5000, 8000, 12000].forEach(function (ms) {
+  [0, 400, 1200, 2500, 5000, 8000, 12000, 16000].forEach(function (ms) {
     root.setTimeout(function () {
       if (demoLock) return;
       killIntro();
