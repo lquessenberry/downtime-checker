@@ -8,10 +8,108 @@
   const LABEL = "WORLD";
   const URL = "https://tiles.arcgis.com/tiles/nzS0F0zdNLvs7nc8/arcgis/rest/services/GPW_PopulationDensity2015_1km/MapServer";
 
+  const IDENTIFY = "https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/identify";
+
   let ctx = null;
   let imagery = null;
   let loading = null;
+  let clickSeq = 0;
   const st = { on: false, ready: false, error: "" };
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;",
+    }[ch]));
+  }
+
+  function cardHtml(body) {
+    return `<span data-worldpop-card></span><b>${LABEL}</b><br>${body}`;
+  }
+
+  function formatPeople(n) {
+    if (!Number.isFinite(n) || n < 0) return "";
+    if (n === 0) return "0";
+    if (n < 1) return "under 1";
+    if (n >= 100) return Math.round(n).toLocaleString("en-US");
+    return (Math.round(n * 10) / 10).toLocaleString("en-US");
+  }
+
+  function showCard(html) {
+    if (ctx && ctx.showCard) ctx.showCard(html);
+  }
+
+  function hideCard() {
+    const body = document.getElementById("selected-body");
+    if (!body || !body.querySelector("[data-worldpop-card]")) return;
+    const box = document.getElementById("selected");
+    if (box) box.hidden = true;
+    body.textContent = "";
+  }
+
+  function groundPoint(position) {
+    const viewer = ctx && ctx.viewer();
+    const Cesium = root.Cesium;
+    if (!viewer || !Cesium || !position || !viewer.camera || !viewer.scene || !viewer.scene.globe) return null;
+    const ray = viewer.camera.getPickRay(position);
+    if (!ray) return null;
+    const cartesian = viewer.scene.globe.pick(ray, viewer.scene);
+    if (!cartesian) return null;
+    const carto = Cesium.Cartographic.fromCartesian(cartesian);
+    if (!carto) return null;
+    return {
+      lon: Cesium.Math.toDegrees(carto.longitude),
+      lat: Cesium.Math.toDegrees(carto.latitude),
+    };
+  }
+
+  function identifyUrl(lon, lat) {
+    const geometry = JSON.stringify({
+      x: lon,
+      y: lat,
+      spatialReference: { wkid: 4326 },
+    });
+    const params = new URLSearchParams({
+      geometry: geometry,
+      geometryType: "esriGeometryPoint",
+      returnGeometry: "false",
+      f: "json",
+    });
+    return IDENTIFY + "?" + params.toString();
+  }
+
+  function handleClick(position) {
+    if (!st.on) return false;
+    const point = groundPoint(position);
+    if (!point) return false;
+    const seq = ++clickSeq;
+    if (ctx && ctx.closePopups) ctx.closePopups();
+    showCard(cardHtml("Looking up this square…"));
+    fetch(identifyUrl(point.lon, point.lat))
+      .then((response) => {
+        if (!response.ok) throw new Error("lookup failed");
+        return response.json();
+      })
+      .then((data) => {
+        if (seq !== clickSeq || !st.on) return;
+        const raw = data && data.value;
+        const missing = raw == null || String(raw).toLowerCase() === "nodata" || (data && data.error);
+        const n = missing ? NaN : Number(raw);
+        if (!Number.isFinite(n)) {
+          showCard(cardHtml("No population estimate for this square.<br>2015 · about 1 km · CIESIN GPWv4"));
+          return;
+        }
+        showCard(cardHtml(`<b>${esc(formatPeople(n))}</b> people per square kilometer<br>2015 · about 1 km square<br>CIESIN GPWv4`));
+      })
+      .catch(() => {
+        if (seq !== clickSeq || !st.on) return;
+        showCard(cardHtml("The population number for this square did not load."));
+      });
+    return true;
+  }
 
   function renderNote() {
     const note = document.querySelector(`[data-worldpop-note="${KEY}"]`);
@@ -23,7 +121,7 @@
     }
     if (st.error) note.textContent = st.error;
     else if (!st.ready) note.textContent = "Loading world population density…";
-    else note.textContent = "2015 population density for the whole Earth, about 1 km. Brighter color is more crowded. Source: CIESIN GPWv4.";
+    else note.textContent = "2015 population density for the whole Earth, about 1 km. Brighter color is more crowded. Click the map for the number in that square. Source: CIESIN GPWv4.";
   }
 
   function paint() {
@@ -75,7 +173,11 @@
   function setActive(key, on) {
     if (key !== KEY) return;
     st.on = Boolean(on);
-    if (!st.on && ctx && ctx.setCount) ctx.setCount(KEY, "—");
+    if (!st.on) {
+      clickSeq += 1;
+      hideCard();
+      if (ctx && ctx.setCount) ctx.setCount(KEY, "—");
+    }
     paint();
     if (st.on) ensureLoaded();
   }
@@ -90,5 +192,5 @@
     renderNote();
   }
 
-  root.GsaWorldPop = { KEYS: [KEY], init, setActive, statusParts, state: st, labels: { [KEY]: LABEL } };
+  root.GsaWorldPop = { KEYS: [KEY], init, setActive, handleClick, statusParts, state: st, labels: { [KEY]: LABEL } };
 })(typeof window !== "undefined" ? window : globalThis);
