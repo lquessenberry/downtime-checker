@@ -513,14 +513,27 @@ function formatYield(kt) {
         aim.hidden = true;
       }
     }
+    function deathCaption(blast) {
+      if (!blast) return "Counting deaths in the blast area…";
+      if (blast.blastDeaths > 0) return Math.round(blast.blastDeaths).toLocaleString("en-US") + " deaths in the blast area";
+      if (blast.blastDeaths === 0) return "No population estimate in the blast area";
+      return "Counting deaths in the blast area…";
+    }
+    function blastFor(gz) {
+      var found = null;
+      blasts.forEach(function (b) {
+        if (samePoint(b.groundZero, gz)) found = b;
+      });
+      return found;
+    }
     var gzItem = null;
     if (launch && launch.phase && launch.phase !== "alarm" && launch.gz) {
-      gzItem = { gz: launch.gz, text: "Ground zero · " + formatYield(launch.effects.kt) };
+      gzItem = { gz: launch.gz, text: "Ground zero · " + formatYield(launch.effects.kt), deaths: deathCaption(blastFor(launch.gz)) };
     } else if (currentBlast) {
-      gzItem = { gz: currentBlast.groundZero, text: "Ground zero · " + formatYield(currentBlast.effects.kt) };
+      gzItem = { gz: currentBlast.groundZero, text: "Ground zero · " + formatYield(currentBlast.effects.kt), deaths: deathCaption(currentBlast) };
     } else if (blasts.length) {
       var last = blasts[blasts.length - 1];
-      gzItem = { gz: last.groundZero, text: "Ground zero · " + formatYield(last.effects.kt) };
+      gzItem = { gz: last.groundZero, text: "Ground zero · " + formatYield(last.effects.kt), deaths: deathCaption(last) };
     }
     if (label) {
       if (!gzItem) {
@@ -532,9 +545,10 @@ function formatYield(kt) {
           label.hidden = true;
         } else {
           label.hidden = false;
-          if (label.dataset.text !== gzItem.text) {
-            label.innerHTML = '<span class="gz-dot"></span>' + gzItem.text;
-            label.dataset.text = gzItem.text;
+          var chip = gzItem.text + "\n" + gzItem.deaths;
+          if (label.dataset.text !== chip) {
+            label.innerHTML = '<span class="gz-dot"></span><span class="gz-copy"><span class="gz-title">' + gzItem.text + '</span><span class="gz-deaths">' + gzItem.deaths + "</span></span>";
+            label.dataset.text = chip;
           }
           var lw = label.offsetWidth || 160;
           var lh = label.offsetHeight || 28;
@@ -738,7 +752,8 @@ function formatYield(kt) {
       groundZero: { lon: groundZero.lon, lat: groundZero.lat },
       effects: effects,
       entities: [],
-      marker: null
+      marker: null,
+      blastDeaths: null
     };
     var base = blastSeq * 32;
     var ordered = effects.rings.slice().sort(function (a, b) { return b.miles - a.miles; });
@@ -852,11 +867,22 @@ function formatYield(kt) {
       if (seq !== blastPeopleSeq) return;
       var host = el("effects-people");
       if (!host) return;
+      var five = null;
+      lines.forEach(function (line) {
+        if (/^5 psi\b/i.test(line.name || "")) five = line.n;
+      });
+      if (blast) blast.blastDeaths = five > 0 ? Math.round(five) : 0;
+      try { positionOverlays(); } catch (err) {}
+      var deathLine = five > 0
+        ? "Deaths in the blast area: about " + Math.round(five).toLocaleString("en-US")
+        : "Deaths in the blast area: no estimate";
       var text = lines.map(function (line) {
         var count = line.n > 0 ? Math.round(line.n).toLocaleString("en-US") : "no estimate";
         return line.name + ": about " + count + " people inside";
       }).join("\n");
-      host.textContent = text + "\nNo death rate is stored for these blast rings. The counts are people inside each ring, from 2015 population, about 1 km cells.";
+      host.textContent = deathLine +
+        "\nDeath rate: people inside the 5 psi ring, the usual blast radius. 20 psi is inside that ring and is not added again. The 1 psi ring is light damage and is not counted as deaths. Blast area only, not fallout. 2015 population, about 1 km cells.\n" +
+        text;
     });
   }
 
