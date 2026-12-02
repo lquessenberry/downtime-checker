@@ -1,11 +1,11 @@
-/* Global Status · GLOBAL POPULATION > WORLD
+/* Global Status · POPULATION > GLOBAL
    GPWv4 2015 population density, about 1 km, tiled ArcGIS map.
    The picture loads only after the layer is turned on. */
 (function (root) {
   "use strict";
 
   const KEY = "worldpop";
-  const LABEL = "WORLD";
+  const LABEL = "GLOBAL";
   const URL = "https://tiles.arcgis.com/tiles/nzS0F0zdNLvs7nc8/arcgis/rest/services/GPW_PopulationDensity2015_1km/MapServer";
 
   const IDENTIFY = "https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/identify";
@@ -38,8 +38,45 @@
     return (Math.round(n * 10) / 10).toLocaleString("en-US");
   }
 
+  let clickAt = null;
+
+  function resetCardPlace() {
+    const box = document.getElementById("selected");
+    if (!box) return;
+    box.style.left = "";
+    box.style.top = "";
+    box.style.right = "";
+    box.style.bottom = "";
+  }
+
+  function placeCard(position) {
+    const box = document.getElementById("selected");
+    const canvas = document.querySelector("canvas");
+    if (!box || !canvas || !position) return;
+    const canvasBox = canvas.getBoundingClientRect();
+    const parent = box.offsetParent || box.parentElement;
+    if (!parent) return;
+    const parentBox = parent.getBoundingClientRect();
+    const clickX = canvasBox.left + position.x;
+    const clickY = canvasBox.top + position.y;
+    box.style.right = "auto";
+    box.style.bottom = "auto";
+    box.style.left = "0px";
+    box.style.top = "0px";
+    const rect = box.getBoundingClientRect();
+    let left = clickX - parentBox.left + 14;
+    let top = clickY - parentBox.top + 14;
+    if (left + rect.width > parentBox.width - 8) left = clickX - parentBox.left - rect.width - 14;
+    if (top + rect.height > parentBox.height - 8) top = clickY - parentBox.top - rect.height - 14;
+    const maxLeft = Math.max(8, parentBox.width - rect.width - 8);
+    const maxTop = Math.max(8, parentBox.height - rect.height - 8);
+    box.style.left = Math.max(8, Math.min(left, maxLeft)) + "px";
+    box.style.top = Math.max(8, Math.min(top, maxTop)) + "px";
+  }
+
   function showCard(html) {
     if (ctx && ctx.showCard) ctx.showCard(html);
+    placeCard(clickAt);
   }
 
   function hideCard() {
@@ -48,6 +85,13 @@
     const box = document.getElementById("selected");
     if (box) box.hidden = true;
     body.textContent = "";
+    resetCardPlace();
+  }
+
+  function peopleInSquare(density, lat) {
+    const heightKm = 111.32 / 120;
+    const widthKm = heightKm * Math.cos(lat * Math.PI / 180);
+    return density * heightKm * Math.abs(widthKm);
   }
 
   function groundPoint(position) {
@@ -86,6 +130,7 @@
     const point = groundPoint(position);
     if (!point) return false;
     const seq = ++clickSeq;
+    clickAt = position;
     if (ctx && ctx.closePopups) ctx.closePopups();
     showCard(cardHtml("Looking up this square…"));
     fetch(identifyUrl(point.lon, point.lat))
@@ -102,7 +147,8 @@
           showCard(cardHtml("No population estimate for this square.<br>2015 · about 1 km · CIESIN GPWv4"));
           return;
         }
-        showCard(cardHtml(`<b>${esc(formatPeople(n))}</b> people per square kilometer<br>2015 · about 1 km square<br>CIESIN GPWv4`));
+        const count = peopleInSquare(n, point.lat);
+        showCard(cardHtml(`<b>${esc(formatPeople(count))} people</b><br>in this about 1 km square<br>${esc(formatPeople(n))} per square kilometer · 2015<br>CIESIN GPWv4`));
       })
       .catch(() => {
         if (seq !== clickSeq || !st.on) return;
@@ -121,7 +167,7 @@
     }
     if (st.error) note.textContent = st.error;
     else if (!st.ready) note.textContent = "Loading world population density…";
-    else note.textContent = "2015 population density for the whole Earth, about 1 km. Brighter color is more crowded. Click the map for the number in that square. Source: CIESIN GPWv4.";
+    else note.textContent = "2015 population for the whole Earth, about 1 km. Brighter color is more crowded. Click the map for the people in that square. Source: CIESIN GPWv4.";
   }
 
   function paint() {

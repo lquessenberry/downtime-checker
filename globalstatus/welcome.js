@@ -92,7 +92,7 @@
     { id: "earth", group: "group-earth-oceans", title: "EARTH & OCEANS", sub: "Oceans, polar research, climate, biomes and geology", view: VIEW_WORLD, icon: I.wave },
     { id: "government", group: "group-government-infrastructure", title: "GOVERNMENT & INFRASTRUCTURE", sub: "Borders, government sites, native lands and drone no-fly zones", view: VIEW_US, icon: I.capitol },
     { id: "militias", group: "group-militias", title: "MILITIAS", sub: "National, statewide, local and inactive groups", view: VIEW_US, icon: I.group },
-    { id: "population", group: "group-global-population", title: "GLOBAL POPULATION", sub: "US census population density by state", view: VIEW_US, icon: I.pop },
+    { id: "population", group: "group-global-population", title: "POPULATION", sub: "US census population density by state", view: VIEW_US, icon: I.pop },
     { id: "paranormal", group: "group-paranormal", title: "PARANORMAL", sub: "UFO reports and Bigfoot sightings", view: VIEW_WORLD, icon: I.spark },
     {
       id: "manual",
