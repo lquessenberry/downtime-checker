@@ -6,11 +6,11 @@ if ($path === '/') {
     $path = '/index.html';
 }
 $file = $root . $path;
-// Same framing rule as the Caddyfile: only the CMS may frame the page, and
-// only in live preview (?preview=1).
+// Same framing rule as the Caddyfile: the CMS may frame live preview
+// (?preview=1) and product-landing embeds (?embed=1).
 if ($path === '/index.html' && is_file($file)) {
     parse_str((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_QUERY), $q);
-    if (($q['preview'] ?? '') === '1') {
+    if (($q['preview'] ?? '') === '1' || ($q['embed'] ?? '') === '1') {
         $cms = getenv('GS_CMS_PREVIEW_ORIGIN') ?: 'https://globalstatus-cms-stage.fly.dev';
         header("Content-Security-Policy: frame-ancestors 'self' " . $cms);
         header('Cache-Control: no-store');
