@@ -315,7 +315,16 @@
         }
       }
       if (!dest) return false;
-      viewer.camera.setView({ destination: dest, orientation: orient });
+      var dur = Number(focus.fly);
+      if (Number.isFinite(dur) && dur > 0 && viewer.camera.flyTo) {
+        viewer.camera.flyTo({
+          destination: dest,
+          orientation: orient,
+          duration: dur > 4 ? 4 : dur,
+        });
+      } else {
+        viewer.camera.setView({ destination: dest, orientation: orient });
+      }
       if (viewer.scene && viewer.scene.requestRender) viewer.scene.requestRender();
       return true;
     } catch (e) {
@@ -343,6 +352,32 @@
         root.GsaExtraLayers.setActive(key, true);
       }
     } catch (e) { /* extra pack */ }
+  }
+
+  function turnOff(key) {
+    var map = root.GsaMap;
+    try { if (map && map.setLayer) map.setLayer(key, false, { fly: false }); } catch (e) { /* unknown */ }
+    try {
+      if (root.GsaExtraLayers && typeof root.GsaExtraLayers.setActive === "function") {
+        root.GsaExtraLayers.setActive(key, false);
+      }
+    } catch (e) { /* extra pack */ }
+  }
+
+  // Layers the embed turned on. A tour slide replaces this set so the last
+  // layer does not stay piled on the next one.
+  var shownKeys = [];
+
+  function showOnly(keys) {
+    var keep = {};
+    for (var i = 0; i < keys.length; i += 1) keep[keys[i]] = true;
+    for (var j = 0; j < shownKeys.length; j += 1) {
+      if (!keep[shownKeys[j]]) turnOff(shownKeys[j]);
+    }
+    for (var k = 0; k < keys.length; k += 1) {
+      if (shownKeys.indexOf(keys[k]) === -1) turnOn(keys[k]);
+    }
+    shownKeys = keys.slice();
   }
 
   function markPoint(focus) {
@@ -529,7 +564,9 @@
       if (!map) return;
       var layers = focus.layers || [];
       var sig = (focus.basemap || "") + "|" + layers.join(",") + "|" + JSON.stringify(focus.view || null) + "|" + JSON.stringify(focus.bbox || null) + "|" + JSON.stringify(focus.point || null);
-      if (!force && sig === appliedSig) return;
+      // Same shot already stuck. Boot retries pass force and would cancel a
+      // tour fly if they reapplied it.
+      if (sig === appliedSig) return;
       // applyBasemap() wipes every imagery layer, and world population will
       // not add itself again after that. Hold the overlays until the new
       // basemap is actually layer 0, then turn them on once.
@@ -540,7 +577,7 @@
         lookAt(focus);
         return;
       }
-      for (var i = 0; i < layers.length; i += 1) turnOn(layers[i]);
+      showOnly(layers);
       revealLayers(layers);
       var flew = lookAt(focus);
       if (!flew && layers[0]) turnOn(layers[0]);
