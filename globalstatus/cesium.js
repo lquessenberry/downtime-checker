@@ -129,9 +129,9 @@ const state = {
     // PARANORMAL (paranormal.js): UFO reports and Bigfoot sightings.
     ufo: false,
     bigfoot: false,
-    // GLOBAL POPULATION > UNITED STATES (us-population.js): live Esri state shapes.
+    // POPULATION > UNITED STATES POPULATION (us-population.js): live Esri state shapes.
     uspop: false,
-    // GLOBAL POPULATION > WORLD (world-population.js): GPWv4 2015 density tiles.
+    // POPULATION > GLOBAL POPULATION (world-population.js): GPWv4 2015 density tiles.
     worldpop: false,
   },
   openKind: "",
@@ -2394,8 +2394,8 @@ const LAYER_LABEL = {
   militiainactive: "INACTIVE GROUPS",
   ufo: "UFO SIGHTINGS",
   bigfoot: "BIGFOOT SIGHTINGS",
-  uspop: "UNITED STATES",
-  worldpop: "WORLD",
+  uspop: "UNITED STATES POPULATION",
+  worldpop: "GLOBAL POPULATION",
 };
 
 function setupLegendScroll() {

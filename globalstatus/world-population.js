@@ -1,11 +1,11 @@
-/* Global Status · GLOBAL POPULATION > WORLD
+/* Global Status · POPULATION > GLOBAL POPULATION
    GPWv4 2015 population density, about 1 km, tiled ArcGIS map.
    The picture loads only after the layer is turned on. */
 (function (root) {
   "use strict";
 
   const KEY = "worldpop";
-  const LABEL = "WORLD";
+  const LABEL = "GLOBAL POPULATION";
   const URL = "https://tiles.arcgis.com/tiles/nzS0F0zdNLvs7nc8/arcgis/rest/services/GPW_PopulationDensity2015_1km/MapServer";
 
   const IDENTIFY = "https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/identify";

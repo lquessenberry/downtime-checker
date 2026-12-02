@@ -1,4 +1,4 @@
-/* Global Status · GLOBAL POPULATION > UNITED STATES
+/* Global Status · POPULATION > UNITED STATES POPULATION
  *
  * Live Esri state shapes. Loaded in the browser only. Nothing is saved on the server.
  * Fifty states, colored by people per square mile. The District of Columbia is left out.
@@ -7,7 +7,7 @@
 (function (root) {
   const KEY = "uspop";
   const KEYS = [KEY];
-  const LABEL = "UNITED STATES";
+  const LABEL = "UNITED STATES POPULATION";
   const URL = "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_States_Generalized_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=STATE_NAME,STATE_ABBR,POPULATION,POP_SQMI&f=geojson";
 
   let ctx = null;
@@ -155,7 +155,7 @@
         style(source);
         renderNote();
       }).catch((error) => {
-        st.error = "UNITED STATES population is temporarily unavailable. Switch it off and on to try again.";
+        st.error = "United States population is temporarily unavailable. Switch it off and on to try again.";
         st.ready = false;
         if (ctx && ctx.setCount) ctx.setCount(KEY, "ERR");
         renderNote();
