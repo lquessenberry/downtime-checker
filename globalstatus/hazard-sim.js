@@ -19,6 +19,8 @@
   // Outer illustrative extent for an item's "timeline_extent". Never shown as a number.
   var EXTENT_KM = { local: 7, regional: 140 };
   var GROW_MS = 1500; // ring animation between steps
+  var PLAY_MS = GROW_MS + 120; // wait until the ring animation finishes, then advance
+  var MAX_DAYS = 365 * 5; // same contact-branching formula, played out to five years
   // Markers skip the depth test only when the camera is near, so far-side ones stay hidden behind the globe.
   var NEAR_NO_DEPTH = 1.2e6;
   var CATALOG_URL = "/sims/catalog.json?v=20261129b2";
@@ -43,6 +45,11 @@
     sel: { disease: null, chembio: null },
     care: {}, // item id -> model care option (e.g. treated / untreated)
     runs: {}, // cached model runs
+    spanDays: 14, // 0 keeps the item's saved stages. Otherwise play this many days.
+    stepDays: 1,
+    playing: false,
+    pop: null,
+    popSeq: 0,
     group: { disease: "disease", chembio: "chemical" },
     origin: null,
     step: 0,
@@ -153,10 +160,12 @@
       '      <button type="button" role="tab" class="hz-seg" data-hz-seq="person">Person</button>' +
       '      <button type="button" role="tab" class="hz-seg" data-hz-seq="spread">Spread</button></div>' +
       '    <div class="hz-stage-head"><span id="hz-stages-title"></span>' +
-      '      <span class="hz-nav"><button type="button" class="hz-play hz-arrow" id="hz-prev" aria-label="Previous stage">‹</button>' +
+      '      <span class="hz-nav"><button type="button" class="hz-play" id="hz-run" hidden>Play</button>' +
+      '      <button type="button" class="hz-play hz-arrow" id="hz-prev" aria-label="Previous stage">‹</button>' +
       '      <span class="hz-step-count" id="hz-step-count"></span>' +
       '      <button type="button" class="hz-play hz-arrow" id="hz-next" aria-label="Next stage">›</button></span></div>' +
       '    <div class="hz-chips hz-steps" id="hz-chips" role="tablist"></div>' +
+      '    <div class="hz-span" id="hz-span" hidden></div>' +
       '    <div class="hz-care" id="hz-care" role="group" aria-label="Care" hidden></div>' +
       '    <div class="hz-counter" id="hz-counter" aria-live="polite" hidden></div>' +
       '    <div class="hz-stage-text" id="hz-stage-text" aria-live="polite"></div>' +
@@ -198,8 +207,9 @@
     $("hz-card-close").addEventListener("click", hideCard);
     $("hz-about").addEventListener("click", function () { var it = current(); if (it) openAbout(it); });
     $("hz-clear").addEventListener("click", function () { clearOrigin(); renderHud(); });
-    $("hz-prev").addEventListener("click", function () { stepBy(-1); });
-    $("hz-next").addEventListener("click", function () { stepBy(1); });
+    $("hz-run").addEventListener("click", function () { togglePlay(); });
+    $("hz-prev").addEventListener("click", function () { stopPlay(); stepBy(-1); });
+    $("hz-next").addEventListener("click", function () { stopPlay(); stepBy(1); });
     $("hz-seq").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-seq]");
       if (b) setSeq(b.getAttribute("data-hz-seq"));
@@ -231,6 +241,12 @@
       var it = current();
       if (!b || !it) return;
       setCare(it, b.getAttribute("data-hz-care"));
+    });
+    $("hz-span").addEventListener("click", function (e) {
+      var span = e.target.closest("[data-hz-span]");
+      if (span) { setSpan(Number(span.getAttribute("data-hz-span"))); return; }
+      var inc = e.target.closest("[data-hz-inc]");
+      if (inc) setInc(Number(inc.getAttribute("data-hz-inc")));
     });
     $("hz-counter").addEventListener("click", function (e) {
       if (!e.target.closest("[data-hz-model]")) return;
@@ -384,14 +400,33 @@
       $("hz-stage-text").innerHTML = '<p class="hz-when">' + esc(ps.label) + (ps.when ? " · " + esc(ps.when) : "") + "</p><p>" + esc(ps.text) + "</p>";
       $("hz-care").hidden = true;
       $("hz-counter").hidden = true;
+      if ($("hz-span")) $("hz-span").hidden = true;
+      if ($("hz-run")) $("hz-run").hidden = true;
       $("hz-timeline-note").textContent = "One patient's course, for general public-health education only. It does not change the rings; switch to Spread for the map.";
       return;
     }
     $("hz-stages-title").textContent = plain(it.timeline_title || "Over time");
+    var runBtn = $("hz-run");
+    if (runBtn) {
+      var canPlay = spreads(it) && steps.length > 1 && st.seq !== "person";
+      runBtn.hidden = !canPlay;
+      runBtn.disabled = !st.origin;
+      runBtn.textContent = st.playing ? "Pause" : "Play";
+      runBtn.setAttribute("aria-pressed", st.playing ? "true" : "false");
+    }
     $("hz-prev").disabled = !st.origin || st.step <= 0;
     $("hz-next").disabled = !st.origin || st.step >= steps.length - 1;
     $("hz-step-count").textContent = st.origin && steps.length ? (st.step + 1) + " / " + steps.length : "";
-    $("hz-chips").innerHTML = steps.map(function (s, i) {
+    var chipIdx = steps.map(function (s, i) { return i; });
+    if (chipIdx.length > 16) {
+      var around = {};
+      around[0] = true;
+      around[chipIdx.length - 1] = true;
+      for (var ci = Math.max(0, st.step - 2); ci <= Math.min(chipIdx.length - 1, st.step + 2); ci += 1) around[ci] = true;
+      chipIdx = chipIdx.filter(function (i) { return around[i]; });
+    }
+    $("hz-chips").innerHTML = chipIdx.map(function (i) {
+      var s = steps[i];
       var on = st.origin && i === st.step;
       var done = st.origin && i < st.step;
       return '<button type="button" role="tab" class="hz-chip hz-step' + (on ? " on" : "") + (done ? " done" : "") + '" data-hz-step="' + i + '" aria-selected="' + Boolean(on) + '"' + (st.origin ? "" : " disabled") + ">" +
@@ -411,17 +446,23 @@
       return '<button type="button" class="hz-tab' + (on ? " on" : "") + '" data-hz-care="' + attr(k) + '" aria-pressed="' + on + '">' + esc(it.model.care[k].label || k) + "</button>";
     }).join("");
     var cnt = $("hz-counter");
+    renderSpan(it);
     if (spreads(it)) {
       var c = st.origin ? counterAt(it) : counterAt(it, 0);
       cnt.hidden = false;
       cnt.innerHTML =
         '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + esc(c ? c.deaths : "0") + "</strong></span>" +
-        "<span><em>Infections</em><strong>" + esc(c ? c.infections : "1") + "</strong></span></div>" +
-        '<p class="hz-counter-label">' + (st.origin ? esc(stepWhen(it, stepOf(it))) + " · " : "") + esc(it.model.label || "Illustrative estimate from a simple spread model, not a prediction") + "</p>" +
+        "<span><em>Infections</em><strong>" + esc(c ? c.infections : "1") + "</strong></span>" +
+        (c && c.spread ? "<span><em>New this step</em><strong>" + esc(c.spread) + "</strong></span>" : "") + "</div>" +
+        (c && c.cfr != null ? '<p class="hz-counter-label">Fatality ' + Math.round(c.cfr * 100) + "% · spread rate C " + (Math.round(c.C0 * 100) / 100) + "</p>" : "") +
+        '<p class="hz-counter-label">' + esc(popNote(it)) + (st.origin ? " · " + esc(stepWhen(it, stepOf(it))) + " · " : "") + esc(it.model.label || "Illustrative estimate from a simple spread model, not a prediction") + "</p>" +
         '<button type="button" class="hz-linkbtn" data-hz-model>How this estimate works</button>';
     } else if (it.model && it.model.type === "none") {
       cnt.hidden = false;
       cnt.innerHTML = '<p class="hz-counter-c0">' + esc(it.model.label || "Does not spread person to person (C = 0)") + "</p>" +
+        '<p class="hz-counter-label">' + esc(popNote(it) || "Place it on the map to count the people inside these rings.") + "</p>" +
+        '<p class="hz-counter-label">This file has no death rate. The number is people inside the rings, not deaths.</p>' +
+        '<p class="hz-counter-label">Weeks, months, and years are not in this file. The rings stay on the stored release timeline.</p>' +
         '<button type="button" class="hz-linkbtn" data-hz-model>Why there is no count</button>';
     } else {
       cnt.hidden = true;
@@ -554,7 +595,34 @@
   // ---- timeline helpers (data: item.timeline[] with zones { id: 0-1 fraction })
   function fullTimeline(it) { return it && Array.isArray(it.timeline) ? it.timeline : []; }
   // About 5 stages per item, each labeled for that item's real course (Day 1 ... Month 6).
+  function dayLabel(d) {
+    if (d > 1 && d % 365 === 0) return "Year " + (d / 365);
+    if (d >= 30 && d % 30 === 0) return "Month " + (d / 30);
+    if (d >= 7 && d % 7 === 0) return "Week " + (d / 7);
+    return "Day " + d;
+  }
+  function dayStep(d, span) {
+    return {
+      id: "day-" + d,
+      label: dayLabel(d),
+      day: d,
+      caption: "Day " + d + " of " + span + ". The rings use the stored spread model. Counts use the people in this area.",
+    };
+  }
+  function daySteps(it) {
+    if (!spreads(it) || !(st.spanDays > 0)) return null;
+    var span = Math.max(1, Math.min(MAX_DAYS, Math.round(st.spanDays)));
+    var step = Math.max(1, Math.round(st.stepDays) || 1);
+    var list = [dayStep(1, span)];
+    for (var d = step; d < span; d += step) {
+      if (d !== 1) list.push(dayStep(d, span));
+    }
+    if (list[list.length - 1].day !== span) list.push(dayStep(span, span));
+    return list;
+  }
   function timeline(it) {
+    var days = daySteps(it);
+    if (days) return days;
     var t = fullTimeline(it);
     if (t.length) return t;
     var z = {};
@@ -582,7 +650,7 @@
   function stepDayIndex(it, step) {
     var n = Number(step && step.day) || 0;
     if (timelineUnit(it) !== "day") return 0;
-    return Math.max(0, Math.min(365, Math.floor(n)));
+    return Math.max(0, Math.min(MAX_DAYS, Math.floor(n)));
   }
   function stepOf(it, i) { var t = timeline(it); return t[Math.max(0, Math.min(t.length - 1, i == null ? st.step : i))]; }
   function extentKm(it) { return EXTENT_KM[(it && it.timeline_extent) || (st.mode === "disease" ? "regional" : "local")] || 7; }
@@ -651,19 +719,24 @@
   }
   function careOpt(it) { var k = careKey(it); return k ? it.model.care[k] : null; }
   function spreads(it) { return Boolean(it && it.model && it.model.type === "contact-branching" && careOpt(it)); }
+  function communitySize(it) {
+    var p = st.pop;
+    if (p && p.n > 0 && p.id === it.id) return p.n;
+    return Math.max(1, Number(it.model && it.model.population) || 1);
+  }
   function runModel(it) {
     if (!spreads(it)) return null;
-    var key = it.id + ":" + careKey(it);
+    var N = communitySize(it);
+    var key = it.id + ":" + careKey(it) + ":" + N;
     if (st.runs[key]) return st.runs[key];
     var m = it.model;
     var c = careOpt(it);
     var C0 = Number(m.contacts_per_day) * Number(m.p);
-    var N = Math.max(1, Number(m.population) || 1);
     var iv = c.intervention || null;
     var base = Math.max(1, Number(m.seed_cases) || 1);
     var cum = base;
     var out = [cum];
-    for (var d = 1; d <= 365; d += 1) {
+    for (var d = 1; d <= MAX_DAYS; d += 1) {
       var C = C0;
       if (iv && d > iv.start_day) C = C0 * Math.max(iv.floor, Math.pow(1 - iv.daily_reduction, d - iv.start_day));
       base *= C;
@@ -682,14 +755,23 @@
   function counterAt(it, i) {
     var step = stepOf(it, i);
     if (!step || !spreads(it)) return null;
-    // Stored per stage by scripts/sims/sim_model.py; computed here only as a fallback.
-    var est = step.estimate && step.estimate[careKey(it)];
-    if (est) return { infections: approx(est.infections), deaths: approx(est.deaths) };
+    // Saved stages keep the counts stored with the file. A chosen span uses the
+    // same formula with the people looked up for this place.
+    var synthetic = String(step.id || "").indexOf("day-") === 0;
+    var est = !synthetic && step.estimate && step.estimate[careKey(it)];
+    if (est) return { infections: approx(est.infections), deaths: approx(est.deaths), spread: "", cfr: null, C0: null };
     var r = runModel(it);
     if (!r) return null;
-    var day = stepDayIndex(it, step);
+    var day = Math.max(0, Math.min(r.cum.length - 1, stepDayIndex(it, step)));
     var inf = r.cum[day];
-    return { infections: approx(inf), deaths: approx(inf * r.cfr) };
+    var prev = day > 0 ? r.cum[day - 1] : 0;
+    return {
+      infections: approx(inf),
+      deaths: approx(inf * r.cfr),
+      spread: approx(Math.max(0, inf - prev)),
+      cfr: r.cfr,
+      C0: r.C0,
+    };
   }
   function counterLine(it, i) {
     if (spreads(it)) {
@@ -1228,6 +1310,9 @@
   }
 
   function clearOrigin() {
+    stopPlay();
+    st.popSeq += 1;
+    st.pop = null;
     st.origin = null;
     st.step = 0;
     st.anim = null;
@@ -1247,8 +1332,80 @@
     drawZones(null);
     flyToStep();
     st.hudClosed = false;
+    requestAreaPop(it);
     renderHud();
     return true;
+  }
+
+  function setSpan(days) {
+    stopPlay();
+    st.spanDays = days > 0 ? days : 0;
+    st.step = 0;
+    if (st.origin) drawZones(null);
+    renderHud();
+  }
+  function setInc(days) {
+    stopPlay();
+    st.stepDays = days > 0 ? days : 1;
+    st.step = 0;
+    if (st.origin) drawZones(null);
+    renderHud();
+  }
+  function renderSpan(it) {
+    var box = $("hz-span");
+    if (!box) return;
+    if (!spreads(it)) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var spans = [
+      { d: 7, l: "1 week" }, { d: 14, l: "2 weeks" }, { d: 30, l: "1 month" },
+      { d: 90, l: "3 months" }, { d: 180, l: "6 months" }, { d: 365, l: "1 year" },
+      { d: 1825, l: "5 years" }, { d: 0, l: "Saved stages" }
+    ];
+    var incs = [{ d: 1, l: "1 day" }, { d: 7, l: "1 week" }, { d: 30, l: "1 month" }, { d: 365, l: "1 year" }];
+    var chips = function (items, attrName, current) {
+      return items.map(function (item) {
+        var on = item.d === current;
+        return '<button type="button" class="hz-chip' + (on ? " on" : "") + '" ' + attrName + '="' + item.d + '" aria-pressed="' + on + '">' + esc(item.l) + "</button>";
+      }).join("");
+    };
+    box.innerHTML = '<p class="hz-span-label">Span</p>' + chips(spans, "data-hz-span", st.spanDays) +
+      (st.spanDays > 0 ? '<p class="hz-span-label">Step</p>' + chips(incs, "data-hz-inc", st.stepDays) : "") +
+      '<p class="hz-span-label">Play walks the rings through this span, one step at a time.</p>';
+  }
+  function popNote(it) {
+    var p = st.pop;
+    if (!p || p.id !== it.id) return st.origin ? "Looking up people in this area…" : "";
+    if (p.status) return p.status;
+    if (!(p.n > 0)) return "";
+    return "About " + Math.round(p.n).toLocaleString("en-US") + " people inside " + p.km + " km · 2015";
+  }
+  function requestAreaPop(it) {
+    var seq = ++st.popSeq;
+    var o = st.origin;
+    if (!it || !o) return;
+    var km = Math.max(1, Math.round((spreads(it) ? extentKm(it) : outerKm(it)) * 10) / 10);
+    st.pop = { id: it.id, km: km, n: null, status: "Looking up people inside " + km + " km…" };
+    var fn = root.GsaWorldPop && root.GsaWorldPop.peopleInRadius;
+    if (!fn) {
+      st.pop = { id: it.id, km: km, n: null, status: "Using the file's illustrative community. The population count is not available." };
+      renderHud();
+      return;
+    }
+    fn(o.lon, o.lat, km).then(function (n) {
+      if (seq !== st.popSeq || !st.origin) return;
+      if (!(n > 0)) {
+        st.pop = { id: it.id, km: km, n: null, status: "No population estimate here. Using the file's illustrative community." };
+      } else {
+        st.pop = { id: it.id, km: km, n: Math.max(1, Math.round(n)), status: "" };
+        st.runs = {};
+      }
+      if (st.origin) drawZones(null);
+      renderHud();
+    }).catch(function () {
+      if (seq !== st.popSeq) return;
+      st.pop = { id: it.id, km: km, n: null, status: "The population number did not load. Using the file's illustrative community." };
+      renderHud();
+    });
   }
 
   // ------------------------------------------------------------------ timeline
@@ -1256,13 +1413,44 @@
     var it = current();
     var n = timeline(it).length;
     if (!it || !n) return;
+    if (!opts || !opts.fromPlay) stopPlay();
     var prev = st.step;
     st.step = Math.max(0, Math.min(n - 1, i));
     if (st.origin) {
       drawZones(opts && opts.instant ? null : prev);
-      flyToStep();
+      if (!opts || !opts.noFly) flyToStep();
     }
     renderHud();
+  }
+  var playTimer = 0;
+  function stopPlay() {
+    st.playing = false;
+    if (playTimer) { clearTimeout(playTimer); playTimer = 0; }
+  }
+  function playTick() {
+    playTimer = 0;
+    if (!st.playing) return;
+    var it = current();
+    var n = it ? timeline(it).length : 0;
+    if (!it || !st.origin || st.seq === "person" || st.step >= n - 1) {
+      stopPlay();
+      renderHud();
+      return;
+    }
+    setStep(st.step + 1, { fromPlay: true, noFly: true });
+    if (st.playing) playTimer = setTimeout(playTick, PLAY_MS);
+  }
+  function togglePlay() {
+    var it = current();
+    if (!it || !spreads(it) || !st.origin) return;
+    if (st.playing) { stopPlay(); renderHud(); return; }
+    var n = timeline(it).length;
+    if (n < 2) return;
+    if (st.step >= n - 1) setStep(0, { instant: true, fromPlay: true, noFly: true });
+    flyToStep();
+    st.playing = true;
+    renderHud();
+    playTimer = setTimeout(playTick, PLAY_MS);
   }
   function personSteps(it) { return it && Array.isArray(it.stages) ? it.stages : []; }
   function setPersonStep(i) {
@@ -1274,6 +1462,7 @@
   }
   function setSeq(seq) {
     st.seq = seq === "person" && personSteps(current()).length ? "person" : "spread";
+    if (st.seq === "person") stopPlay();
     renderHud();
   }
   function stepBy(d) {
@@ -1282,6 +1471,7 @@
   }
   // ------------------------------------------------------------------ selection + activation
   function selectItem(id) {
+    stopPlay();
     var mode = modeOf(id);
     if (!mode) return;
     st.sel[mode] = id;

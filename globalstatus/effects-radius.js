@@ -828,6 +828,61 @@ function formatYield(kt) {
     popup.style.transform = "none";
   }
 
+  var blastPeopleSeq = 0;
+  function fillBlastPeople(effects, blast) {
+    var seq = ++blastPeopleSeq;
+    var box = el("effects-people");
+    var gz = blast && blast.groundZero;
+    var fn = root.GsaWorldPop && root.GsaWorldPop.peopleInRadius;
+    if (!box) return;
+    if (!gz || !fn) {
+      box.textContent = "People inside these rings could not be counted.";
+      return;
+    }
+    var rings = (effects.rings || []).filter(function (ring) {
+      return ring && ring.miles > 0 && /psi/i.test(ring.name || "");
+    });
+    Promise.all(rings.map(function (ring) {
+      return fn(gz.lon, gz.lat, ring.miles * 1.609344).then(function (n) {
+        return { name: ring.name, n: n };
+      }, function () {
+        return { name: ring.name, n: null };
+      });
+    })).then(function (lines) {
+      if (seq !== blastPeopleSeq) return;
+      var host = el("effects-people");
+      if (!host) return;
+      var text = lines.map(function (line) {
+        var count = line.n > 0 ? Math.round(line.n).toLocaleString("en-US") : "no estimate";
+        return line.name + ": about " + count + " people inside";
+      }).join("\n");
+      host.textContent = text + "\nNo death rate is stored for these blast rings. The counts are people inside each ring, from 2015 population, about 1 km cells.";
+    });
+  }
+
+  var blastInfraSeq = 0;
+  function fillBlastInfra(effects, blast) {
+    var seq = ++blastInfraSeq;
+    var box = el("effects-infra");
+    var gz = blast && blast.groundZero;
+    var fn = root.GsaBlastInfra && root.GsaBlastInfra.report;
+    if (!box) return;
+    if (!gz || !fn) {
+      box.textContent = "Infrastructure inside these rings could not be counted.";
+      return;
+    }
+    fn(gz.lon, gz.lat, effects.rings).then(function (text) {
+      if (seq !== blastInfraSeq) return;
+      var host = el("effects-infra");
+      if (!host) return;
+      host.textContent = text || "No blast rings to count.";
+    }, function () {
+      if (seq !== blastInfraSeq) return;
+      var host = el("effects-infra");
+      if (host) host.textContent = "Infrastructure inside these rings could not be counted.";
+    });
+  }
+
   function showResults(effects, blast) {
     var yieldLine = el("effects-yield-line");
     var popupNote = el("effects-popup-note");
@@ -835,7 +890,25 @@ function formatYield(kt) {
     var popup = el("effects-results");
     if (yieldLine) yieldLine.textContent = effects.yieldLine;
     if (popupNote) popupNote.textContent = effects.note;
-    if (rows) rows.innerHTML = effects.html;
+    if (rows) {
+      rows.innerHTML = effects.html;
+      var people = document.createElement("div");
+      people.id = "effects-people";
+      people.style.whiteSpace = "pre-line";
+      people.style.marginTop = "8px";
+      people.style.fontSize = "13px";
+      people.textContent = "Looking up people inside the blast rings…";
+      rows.appendChild(people);
+      var infra = document.createElement("div");
+      infra.id = "effects-infra";
+      infra.style.whiteSpace = "pre-line";
+      infra.style.marginTop = "8px";
+      infra.style.fontSize = "13px";
+      infra.textContent = "Looking up power plants, transmission lines, hospitals, and airports inside these rings…";
+      rows.appendChild(infra);
+      fillBlastPeople(effects, blast);
+      fillBlastInfra(effects, blast);
+    }
     if (!popup) return;
     hideRingCard();
     shownBlast = blast || null;

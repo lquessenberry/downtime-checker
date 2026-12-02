@@ -9,6 +9,7 @@
   const URL = "https://tiles.arcgis.com/tiles/nzS0F0zdNLvs7nc8/arcgis/rest/services/GPW_PopulationDensity2015_1km/MapServer";
 
   const IDENTIFY = "https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/identify";
+  const AREA_STATS = "https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/computeStatisticsHistograms";
 
   let ctx = null;
   let imagery = null;
@@ -92,6 +93,51 @@
     const heightKm = 111.32 / 120;
     const widthKm = heightKm * Math.cos(lat * Math.PI / 180);
     return density * heightKm * Math.abs(widthKm);
+  }
+
+  function cellAreaKm2(lat) {
+    const heightKm = 111.32 / 120;
+    const widthKm = heightKm * Math.cos(lat * Math.PI / 180);
+    return heightKm * Math.abs(widthKm);
+  }
+
+  function ringGeometry(lon, lat, km) {
+    const ring = [];
+    const R = 6371.0088;
+    const d = km / R;
+    const la = lat * Math.PI / 180;
+    const lo = lon * Math.PI / 180;
+    const n = 48;
+    for (let i = 0; i <= n; i += 1) {
+      const b = (i / n) * 2 * Math.PI;
+      const la2 = Math.asin(Math.sin(la) * Math.cos(d) + Math.cos(la) * Math.sin(d) * Math.cos(b));
+      const lo2 = lo + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(la), Math.cos(d) - Math.sin(la) * Math.sin(la2));
+      ring.push([lo2 * 180 / Math.PI, la2 * 180 / Math.PI]);
+    }
+    return ring;
+  }
+
+  // People inside a circle. GPW density is people per km² on about 1 km cells.
+  // Sum of cell densities times one cell's area. Coasts are overstated.
+  function peopleInRadius(lon, lat, km) {
+    const radius = Number(km);
+    if (!Number.isFinite(lon) || !Number.isFinite(lat) || !(radius > 0)) return Promise.resolve(null);
+    const geometry = {
+      rings: [ringGeometry(lon, lat, radius)],
+      spatialReference: { wkid: 4326 },
+    };
+    const url = AREA_STATS
+      + "?geometry=" + encodeURIComponent(JSON.stringify(geometry))
+      + "&geometryType=esriGeometryPolygon&f=json";
+    return fetch(url).then((res) => {
+      if (!res.ok) throw new Error("population area " + res.status);
+      return res.json();
+    }).then((data) => {
+      const stats = data && data.statistics && data.statistics[0];
+      const sum = stats && Number(stats.sum);
+      if (!stats || !(stats.count > 0) || !Number.isFinite(sum) || sum < 0) return null;
+      return sum * cellAreaKm2(lat);
+    });
   }
 
   function groundPoint(position) {
@@ -238,5 +284,5 @@
     renderNote();
   }
 
-  root.GsaWorldPop = { KEYS: [KEY], init, setActive, handleClick, statusParts, state: st, labels: { [KEY]: LABEL } };
+  root.GsaWorldPop = { KEYS: [KEY], init, setActive, handleClick, peopleInRadius, statusParts, state: st, labels: { [KEY]: LABEL } };
 })(typeof window !== "undefined" ? window : globalThis);
