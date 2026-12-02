@@ -365,6 +365,9 @@ function gs_admin_theme_suggestions_page_alter(array &$suggestions, array $varia
   if ($route && $route->getOption('_gs_admin_theme') === 'auth' && \Drupal::currentUser()->isAnonymous()) {
     $suggestions[] = 'page__gs_auth';
   }
+  if ($route && $route->getOption('_gs_admin_theme') === 'landing') {
+    $suggestions[] = 'page__gs_landing';
+  }
 }
 
 /**

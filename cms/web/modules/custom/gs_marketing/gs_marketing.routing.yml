@@ -6,6 +6,17 @@ gs_marketing.landing:
   requirements:
     _permission: 'access content'
     slug: '[a-z0-9][a-z0-9\-]{0,120}'
+  options:
+    _gs_admin_theme: landing
+gs_marketing.play:
+  path: '/gs/marketing/play'
+  defaults:
+    _controller: '\Drupal\gs_marketing\Controller\MarketingController::play'
+  methods: [POST]
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
 gs_marketing.sitemap:
   path: '/sitemap.xml'
   defaults:

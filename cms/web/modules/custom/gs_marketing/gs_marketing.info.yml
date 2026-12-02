@@ -1,6 +1,6 @@
 name: 'Global Status marketing'
 type: module
-description: 'Landing pages at /l/{slug} with search and link-preview tags, a private content calendar, /sitemap.xml for public pages, and a funnel dashboard built from CRM touchpoints.'
+description: 'Product landing pages at /l/{slug} with a live globe, plan cards, and subscribe CTAs, plus search tags, a private content calendar, /sitemap.xml, and a funnel dashboard.'
 package: 'Global Status'
 core_version_requirement: ^11
 dependencies:
@@ -12,3 +12,4 @@ dependencies:
   - gs_privacy:gs_privacy
   - gs_support:gs_support
   - gs_crm:gs_crm
+  - gs_billing:gs_billing

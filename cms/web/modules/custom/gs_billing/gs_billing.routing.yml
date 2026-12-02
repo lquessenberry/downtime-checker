@@ -5,6 +5,8 @@ gs_billing.pricing:
     _title: 'Plans and pricing'
   requirements:
     _permission: 'access content'
+  options:
+    _gs_admin_theme: landing
 gs_billing.subscribe:
   path: '/subscribe/{slug}'
   defaults:
@@ -13,6 +15,8 @@ gs_billing.subscribe:
   requirements:
     _permission: 'access content'
     slug: '[a-z0-9][a-z0-9\-]{0,120}'
+  options:
+    _gs_admin_theme: landing
 gs_billing.cancel:
   path: '/billing/cancel/{nid}/{token}'
   defaults:

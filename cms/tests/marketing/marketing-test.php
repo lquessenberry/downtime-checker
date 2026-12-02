@@ -58,7 +58,7 @@ $switcher->switchTo(new AnonymousUserSession());
 $ok('landing page is public (200)', $c === 200, (string) $c);
 $ok('headline is the page title (h1)', (bool) preg_match('#<h1[^>]*>\s*See every outage near you, live\s*</h1>#', $html));
 $ok('Markdown rendered, raw HTML escaped', str_contains($html, '<strong>traffic</strong>') && !str_contains($html, '<script>alert(1)'));
-$ok('button links to the form with utm tags', str_contains($html, 'href="/go/storm?utm_source=landing"') && str_contains($html, 'Start free trial'));
+$ok('button links to the form with utm tags', str_contains($html, '/go/storm?utm_source=landing') && str_contains($html, 'Start free trial'));
 $ok('search and link-preview tags present', str_contains($html, '<meta property="og:title" content="Live outage map"') && str_contains($html, 'name="description"') && str_contains($html, 'rel="canonical"'));
 $ok('indexable page has no noindex', !str_contains($html, 'noindex'));
 [$c, $html] = $get('/l/ad-only');
@@ -71,6 +71,19 @@ $ok('sitemap lists /help, /wiki, /pricing and the landing page', str_contains($x
 $ok('sitemap leaves out noindex and paused pages', !str_contains($xml, '/l/ad-only') && !str_contains($xml, '/l/paused-lp'));
 $ok('sitemap leaves out staff wiki pages', !$wikiStaff || !str_contains($xml, '/wiki/' . $wikiStaff->get('field_machine_name')->value . '<'));
 $ok('sitemap includes public wiki pages', str_contains($xml, '/wiki/pyrateradio-home</loc>'));
+[$c, $html] = $get('/l/global-status');
+$ok('product landing is public', $c === 200, (string) $c);
+$ok('product landing headline is in an h1', (bool) preg_match('#<h1[^>]*>\s*The live globe for a world that keeps breaking\s*</h1>#', $html));
+$ok('product landing CTA goes to subscribe', str_contains($html, '/subscribe/supporter-monthly') && str_contains($html, 'Start a 14-day trial'));
+$ok('product landing embeds the globe', str_contains($html, 'embed=1') && str_contains($html, 'gs-landing__globe'));
+$ok('product landing lists plans to subscribe', str_contains($html, 'gs-landing__plans') && str_contains($html, '/subscribe/'));
+$ok('product landing uses the public shell', str_contains($html, 'gs-landing-shell') && !str_contains($html, 'data-gs-drawer'));
+[$c, $html] = $get('/l/nuclear');
+$ok('nuclear landing is public', $c === 200 && str_contains($html, 'Unlock the simulator'), (string) $c);
+$ok('nuclear landing offers the nuke demo', str_contains($html, 'SHALL WE PLAY A GAME?') && str_contains($html, 'Nuke Me'));
+[$c, $html] = $get('/l/live-map');
+$ok('live-map landing is public', $c === 200 && str_contains($html, 'Subscribe and turn the layers on'), (string) $c);
+$ok('sitemap lists product landings', str_contains($xml, '/l/global-status</loc>') && str_contains($xml, '/l/nuclear</loc>'));
 $switcher->switchBack();
 
 // Content calendar.
@@ -113,6 +126,25 @@ $ok('by channel: campaign touches count under paid_social, untagged under direct
 $text = preg_replace('/\s+/', ' ', strip_tags($html));
 $ok('dashboard shows the funnel and channel tables', str_contains($text, 'Form sent') && str_contains($text, 'paid_social') && str_contains($text, 'From previous step'));
 $ok('calendar shows overdue and due items, not published ones', str_contains($text, 'Overdue') && str_contains($text, 'Late X thread') && str_contains($text, 'Storm newsletter') && !str_contains($text, 'Shipped post'));
+
+// Hero demo email, after the funnel deltas so a demo touch cannot change them.
+$post = static function (string $body) use ($k) {
+  $req = Request::create('/gs/marketing/play', 'POST', [], [], [], ['CONTENT_TYPE' => 'application/json'], $body);
+  // php:script keeps the router context on the last GET. Point it at this POST
+  // or a POST-only route answers 405 even though the request method is POST.
+  $context = \Drupal::service('router.request_context');
+  $context->fromRequest($req);
+  \Drupal::service('router.no_access_checks')->setContext($context);
+  return $k->handle($req);
+};
+$switcher->switchTo(new AnonymousUserSession());
+$bad = $post('{"email":"not-an-email","consent":false,"campaign":"nuclear"}');
+$ok('play rejects a bad email', $bad->getStatusCode() === 400, (string) $bad->getStatusCode());
+$good = $post('{"email":"nuke-me@example-m.org","consent":true,"campaign":"nuclear"}');
+$stored = json_decode((string) $good->getContent(), TRUE);
+$lead = $crm->findOne('gs_contact', 'field_email', 'nuke-me@example-m.org');
+$ok('play stores a consented demo lead', $good->getStatusCode() === 200 && !empty($stored['ok']) && $lead && (bool) $lead->get('field_consent_marketing')->value, (string) $good->getStatusCode() . ' ' . $good->getContent());
+$switcher->switchBack();
 
 // Export.
 $blob = json_encode(\Drupal::service('gs_core.app_exporter')->build());

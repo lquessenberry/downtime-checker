@@ -19,7 +19,9 @@ use Symfony\Component\Routing\RouteCollection;
 final class RouteSubscriber extends RouteSubscriberBase {
 
   /**
-   * Route name => layout ('auth' minimal card, 'app' full admin shell).
+   * Route name => layout ('auth' card, 'app' admin shell, 'landing' public bar).
+   *
+   * PHP stamps the option so a stale YAML route cache cannot drop it.
    */
   public const ROUTES = [
     'user.login' => 'auth',
@@ -29,6 +31,9 @@ final class RouteSubscriber extends RouteSubscriberBase {
     'user.reset.form' => 'auth',
     'user.page' => 'app',
     'entity.user.canonical' => 'app',
+    'gs_marketing.landing' => 'landing',
+    'gs_billing.pricing' => 'landing',
+    'gs_billing.subscribe' => 'landing',
   ];
 
   /**

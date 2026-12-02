@@ -23,4 +23,64 @@ function gs_marketing_install(): void {
       user_role_grant_permissions($rid, $perms);
     }
   }
+  gs_marketing_seed_landings();
+  gs_marketing_set_front();
+}
+
+/**
+ * Product landings that show the globe and send visitors to /subscribe.
+ */
+function gs_marketing_update_11001(): string {
+  return gs_marketing_seed_landings() . ' ' . gs_marketing_set_front();
+}
+
+/**
+ * Upsert the product landing pages from seed/landings.json.
+ */
+function gs_marketing_seed_landings(): string {
+  $path = dirname(__FILE__) . '/seed/landings.json';
+  $raw = @file_get_contents($path);
+  if ($raw === FALSE) {
+    throw new \RuntimeException('gs_marketing seed/landings.json is missing.');
+  }
+  $data = json_decode($raw, TRUE);
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $created = 0;
+  $updated = 0;
+  foreach ($data['items'] ?? [] as $item) {
+    $id = (string) ($item['id'] ?? '');
+    if ($id === '') {
+      continue;
+    }
+    $existing = $storage->loadByProperties(['type' => 'gs_landing_page', 'field_machine_name' => $id]);
+    $node = $existing ? reset($existing) : $storage->create(['type' => 'gs_landing_page']);
+    $node->setTitle((string) $item['label']);
+    $node->set('field_machine_name', $id);
+    $node->set('field_headline', (string) $item['headline']);
+    $node->set('field_body_md', (string) $item['body']);
+    $node->set('field_cta_label', (string) $item['cta_label']);
+    $node->set('field_url', ['uri' => (string) $item['cta_uri']]);
+    $node->set('field_seo_title', (string) $item['seo_title']);
+    $node->set('field_seo_description', (string) $item['seo_description']);
+    $node->set('field_status', (string) ($item['status'] ?? 'active'));
+    $node->set('field_noindex', FALSE);
+    $node->setPublished();
+    $node->setOwnerId(1);
+    $node->save();
+    $existing ? $updated++ : $created++;
+  }
+  return "Landing pages: $created created, $updated updated.";
+}
+
+/**
+ * Point the site front page at the main product landing when it is still the default.
+ */
+function gs_marketing_set_front(): string {
+  $site = \Drupal::configFactory()->getEditable('system.site');
+  $front = (string) $site->get('page.front');
+  if (in_array($front, ['', '/user/login', '/node', '/node/1'], TRUE)) {
+    $site->set('page.front', '/l/global-status')->save();
+    return 'Front page is /l/global-status.';
+  }
+  return 'Front page left as ' . $front . '.';
 }

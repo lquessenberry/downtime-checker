@@ -28,3 +28,20 @@ function gs_marketing_node_presave(NodeInterface $node): void {
     }
   }
 }
+
+/**
+ * Implements hook_migration_plugins_alter().
+ */
+function gs_marketing_migration_plugins_alter(array &$migrations): void {
+  $base = dirname(__FILE__) . '/seed/';
+  foreach ($migrations as &$migration) {
+    if (($migration['migration_group'] ?? '') !== 'gs_marketing') {
+      continue;
+    }
+    foreach ($migration['source']['urls'] ?? [] as $i => $url) {
+      if (!str_starts_with($url, '/') && !str_contains($url, '://')) {
+        $migration['source']['urls'][$i] = $base . basename($url);
+      }
+    }
+  }
+}

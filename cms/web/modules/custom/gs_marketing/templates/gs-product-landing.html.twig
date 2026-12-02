@@ -1,0 +1,135 @@
+{#
+/**
+ * @file
+ * Public product landing: full-bleed globe, feature grid, plans.
+ */
+#}
+<article class="gs-landing">
+  <section class="gs-landing__hero">
+    {% if globe %}
+      <div class="gs-landing__stage">
+        <iframe class="gs-landing__globe" src="{{ globe }}" title="{{ 'Live Global Status globe'|t }}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
+      </div>
+    {% endif %}
+    <div class="gs-landing__scrim" aria-hidden="true"></div>
+    <div class="gs-landing__hero-copy">
+      <p class="gs-landing__eyebrow"><span class="gs-landing__live" aria-hidden="true"></span>{{ eyebrow }}</p>
+      <h1 class="gs-landing__headline">{{ headline }}</h1>
+      {% if lede %}
+        <div class="gs-landing__lede">{{ lede|raw }}</div>
+      {% endif %}
+      <div class="gs-landing__actions">
+        {% if cta %}{{ cta }}{% endif %}
+        {% if secondary %}{{ secondary }}{% endif %}
+      </div>
+      {% if chips %}
+        <ul class="gs-landing__chips">
+          {% for chip in chips %}
+            <li>{{ chip }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if app %}
+        <p class="gs-landing__open"><a href="{{ app }}">{{ 'Open the full globe'|t }}</a></p>
+      {% endif %}
+    </div>
+    {% if play %}
+      <aside class="gs-play" data-gs-play data-gs-play-url="{{ play_url }}" data-gs-play-next="{{ play_next }}" data-gs-play-campaign="{{ slug }}">
+        <p class="gs-play__caption">{{ 'SHALL WE PLAY A GAME?'|t }}</p>
+        <div class="gs-play__panel" data-gs-play-panel="invite">
+          <button type="button" class="gs-play__btn" data-gs-play-act="invite">{{ 'Nuke Me'|t }}</button>
+        </div>
+        <div class="gs-play__panel" data-gs-play-panel="place" hidden>
+          <p class="gs-play__copy">{{ 'Little Boy. 15 kilotons. The bomb used on Hiroshima.'|t }}</p>
+          <button type="button" class="gs-play__btn" data-gs-play-act="place">{{ 'Drop it on me'|t }}</button>
+        </div>
+        <form class="gs-play__panel" data-gs-play-panel="mail" hidden>
+          <label class="gs-play__label" for="gs-play-email">{{ 'Email'|t }}</label>
+          <input id="gs-play-email" class="gs-play__input" type="email" name="email" required autocomplete="email" maxlength="254">
+          <label class="gs-play__check">
+            <input type="checkbox" name="consent" value="1">
+            <span>{{ 'Send me the readout and news.'|t }}</span>
+          </label>
+          <div class="gs-play__trap" aria-hidden="true">
+            <label for="gs-play-website">{{ 'Leave this empty'|t }}</label>
+            <input id="gs-play-website" type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="gs-play__btn" data-gs-play-act="launch" disabled>{{ 'Launch'|t }}</button>
+          <p class="gs-play__note" data-gs-play-note hidden></p>
+        </form>
+        <div class="gs-play__panel" data-gs-play-panel="done" hidden>
+          <p class="gs-play__copy">{{ "That's Little Boy on your location."|t }}</p>
+          {% if play_next %}
+            <a class="gs-play__btn" href="{{ play_next }}">{{ 'Start a 14-day trial'|t }}</a>
+          {% endif %}
+        </div>
+      </aside>
+    {% endif %}
+  </section>
+
+  <div class="gs-landing__sheet">
+    {% if slug in ['global-status', 'nuclear', 'live-map'] %}
+      <nav class="gs-landing__switch" aria-label="{{ 'Product'|t }}">
+        {% set stories = {
+          'global-status': 'The globe'|t,
+          'nuclear': 'Nuclear effects'|t,
+          'live-map': 'Outages and services'|t
+        } %}
+        {% for id, label in stories %}
+          <a href="{{ path('gs_marketing.landing', {slug: id}) }}"{% if slug == id %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    {% if sections %}
+      <div class="gs-landing__features">
+        {% for section in sections %}
+          <section class="gs-landing__feature">
+            <h2>{{ section.title }}</h2>
+            {% if section.html %}{{ section.html|raw }}{% endif %}
+          </section>
+        {% endfor %}
+      </div>
+    {% elseif prose %}
+      <div class="gs-landing__prose">{{ prose|raw }}</div>
+    {% endif %}
+
+    {% if plans %}
+      <section class="gs-landing__plans" id="gs-landing-plans" aria-labelledby="gs-landing-plans-title">
+        <header class="gs-landing__plans-head">
+          <h2 id="gs-landing-plans-title">{{ 'Choose a plan'|t }}</h2>
+          <p>{{ 'Free keeps the globe. Member unlocks every layer and simulator for 14 days, then you stay or drop back.'|t }}</p>
+        </header>
+        <div class="gs-landing__plan-grid">
+          {% for plan in plans %}
+            <article class="gs-landing__plan{% if plan.highlight %} gs-landing__plan--highlight{% endif %}">
+              {% if plan.highlight %}<p class="gs-landing__plan-flag">{{ 'Start here'|t }}</p>{% endif %}
+              <h3>{{ plan.title }}</h3>
+              <p class="gs-landing__price">
+                <span class="gs-landing__amount">{{ plan.amount }}</span>
+                {% if plan.cadence %}<span class="gs-landing__cadence">{{ plan.cadence }}</span>{% endif %}
+              </p>
+              {% if plan.trial %}<p class="gs-landing__trial">{{ plan.trial }}</p>{% endif %}
+              {% if plan.features %}
+                <ul>
+                  {% for f in plan.features %}
+                    <li>{{ f }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              <a class="gs-landing__btn{% if plan.highlight %} gs-landing__cta{% else %} gs-landing__btn--ghost{% endif %}" href="{{ plan.url }}">{{ plan.cta }}</a>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <footer class="gs-landing__foot">
+      <div>
+        <p class="gs-landing__eyebrow">{{ 'Subscribe'|t }}</p>
+        <p class="gs-landing__foot-line">{{ 'The same globe. Every layer. Cancel from the receipt.'|t }}</p>
+      </div>
+      {% if cta %}{{ cta }}{% endif %}
+    </footer>
+  </div>
+</article>

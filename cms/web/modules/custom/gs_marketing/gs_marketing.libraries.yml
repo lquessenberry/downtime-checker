@@ -2,5 +2,7 @@ landing:
   css:
     theme:
       css/landing.css: {}
+  js:
+    js/play.js: {}
   dependencies:
     - gs_support/portal

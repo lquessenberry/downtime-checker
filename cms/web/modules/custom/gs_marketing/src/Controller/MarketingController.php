@@ -8,12 +8,17 @@ use Drupal\Component\Utility\Html;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Cache\CacheableResponse;
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Flood\FloodInterface;
 use Drupal\Core\Link;
 use Drupal\Core\Url;
 use Drupal\gs_crm\Crm;
+use Drupal\gs_marketing\Landing;
+use Drupal\gs_support\Form\SupportRequestForm;
 use Drupal\gs_support\Markdown;
 use Drupal\node\NodeInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -24,10 +29,20 @@ final class MarketingController extends ControllerBase {
   /** Funnel steps in order (CRM touch types). */
   public const STEPS = ['form' => 'Form sent', 'signup' => 'Sign-up', 'trial' => 'Trial started', 'demo' => 'Demo', 'purchase' => 'Purchase'];
 
-  public function __construct(private readonly Crm $crm, private readonly Markdown $markdown) {}
+  public function __construct(
+    private readonly Crm $crm,
+    private readonly Markdown $markdown,
+    private readonly Landing $landing,
+    private readonly FloodInterface $flood,
+  ) {}
 
   public static function create(ContainerInterface $container): self {
-    return new self($container->get('gs_crm.crm'), $container->get('gs_support.markdown'));
+    return new self(
+      $container->get('gs_crm.crm'),
+      $container->get('gs_support.markdown'),
+      $container->get('gs_marketing.landing'),
+      $container->get('flood'),
+    );
   }
 
   private function page(string $slug): NodeInterface {
@@ -48,19 +63,8 @@ final class MarketingController extends ControllerBase {
     $title = trim((string) $n->get('field_seo_title')->value) ?: $headline;
     $desc = trim((string) $n->get('field_seo_description')->value);
     $self = Url::fromRoute('gs_marketing.landing', ['slug' => $slug])->setAbsolute()->toString();
-    $build = [
-      '#type' => 'container', '#attributes' => ['class' => ['gs-portal', 'gs-landing']],
-      '#attached' => ['library' => ['gs_marketing/landing']],
-      '#cache' => ['tags' => $n->getCacheTags()],
-    ];
-    if (!$n->get('field_body_md')->isEmpty()) {
-      $build['body'] = ['#markup' => $this->markdown->toHtml((string) $n->get('field_body_md')->value)];
-    }
-    if (!$n->get('field_url')->isEmpty()) {
-      $url = $n->get('field_url')->first()->getUrl();
-      $url->setOption('attributes', ['class' => ['gs-landing__cta']]);
-      $build['cta'] = Link::fromTextAndUrl(trim((string) $n->get('field_cta_label')->value) ?: $this->t('Get started'), $url)->toRenderable();
-    }
+    $build = $this->landing->build($n, $slug);
+    $build['#attached']['library'][] = 'gs_marketing/landing';
     $head = [
       ['og:title', 'property', $title], ['og:type', 'property', 'website'], ['og:url', 'property', $self],
       ['twitter:card', 'name', 'summary'], ['twitter:title', 'name', $title],
@@ -78,6 +82,62 @@ final class MarketingController extends ControllerBase {
     }
     $build['#attached']['html_head_link'][] = [['rel' => 'canonical', 'href' => $self], TRUE];
     return $build;
+  }
+
+  /**
+   * Email capture for the hero nuke demo. Honeypot hits store nothing.
+   */
+  public function play(Request $request): JsonResponse {
+    $origin = (string) $request->headers->get('Origin', '');
+    if ($origin !== '') {
+      $originHost = parse_url($origin, PHP_URL_HOST);
+      if (!is_string($originHost) || strcasecmp($originHost, $request->getHost()) !== 0) {
+        return $this->playJson(['ok' => FALSE, 'error' => 'origin'], 403);
+      }
+    }
+    $data = json_decode((string) $request->getContent(), TRUE);
+    if (!is_array($data)) {
+      return $this->playJson(['ok' => FALSE, 'error' => 'body'], 400);
+    }
+    if (trim((string) ($data['website'] ?? '')) !== '') {
+      return $this->playJson(['ok' => TRUE]);
+    }
+    $email = Crm::normalizeEmail((string) ($data['email'] ?? ''));
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 254) {
+      return $this->playJson(['ok' => FALSE, 'error' => 'email'], 400);
+    }
+    $floodId = SupportRequestForm::floodId($request->getClientIp());
+    if (!$this->flood->isAllowed('gs_marketing.play', 8, 3600, $floodId)) {
+      return $this->playJson(['ok' => FALSE, 'error' => 'flood'], 429);
+    }
+    $this->flood->register('gs_marketing.play', 3600, $floodId);
+    $campaign = mb_strtolower(trim((string) ($data['campaign'] ?? '')));
+    $campaign = preg_replace('/[^a-z0-9\-]/', '', $campaign) ?? '';
+    $campaign = mb_substr($campaign, 0, 80);
+    $contact = $this->crm->upsertContact($email, [
+      'lifecycle' => 'lead',
+      'consent' => !empty($data['consent']),
+      'consent_source' => 'landing:nuke-me',
+    ]);
+    $this->crm->touch('demo', $contact, [
+      'utm_source' => 'landing',
+      'utm_medium' => 'cta',
+      'utm_campaign' => $campaign,
+      'utm_content' => 'nuke-me',
+    ], [
+      'path' => '/l/' . $campaign,
+      'referer' => $request->headers->get('referer'),
+    ]);
+    return $this->playJson(['ok' => TRUE]);
+  }
+
+  /**
+   * @param array<string, mixed> $data
+   */
+  private function playJson(array $data, int $status = 200): JsonResponse {
+    $response = new JsonResponse($data, $status);
+    $response->headers->set('Cache-Control', 'no-store');
+    return $response;
   }
 
   /**

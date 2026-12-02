@@ -1,0 +1,5 @@
+services:
+  gs_marketing.landing:
+    class: Drupal\gs_marketing\Landing
+    arguments: ['@gs_support.markdown', '@module_handler']
+  Drupal\gs_marketing\Landing: '@gs_marketing.landing'
