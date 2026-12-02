@@ -89,7 +89,7 @@ body {
   right: 108px;
   bottom: 68px;
   z-index: 3;
-  width: min(240px, calc(100% - 24px));
+  width: min(300px, calc(100% - 24px));
   display: grid;
   gap: 8px;
   padding: 10px 12px;
@@ -1532,7 +1532,7 @@ button:hover { border-color: #9fd4e2; }
   #sdr-listen { z-index: 40; }
   .sdr-bar { flex-wrap: wrap; }
   #btn-reset { display: none; }
-  .view-settings { right: 100px; bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .view-settings { left: 8px; right: 100px; width: auto; bottom: calc(60px + env(safe-area-inset-bottom)); }
   .view-settings.is-closed { display: none; }
   #close-view { display: block; min-height: 44px; padding: 4px 10px; font-size: 16px; }
   .view-reopen {

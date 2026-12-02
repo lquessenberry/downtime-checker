@@ -129,7 +129,7 @@ const state = {
     // PARANORMAL (paranormal.js): UFO reports and Bigfoot sightings.
     ufo: false,
     bigfoot: false,
-    // POPULATION > UNITED STATES POPULATION (us-population.js): live Esri state shapes.
+    // POPULATION > UNITED STATES (us-population.js): live Esri state shapes.
     uspop: false,
     // POPULATION > GLOBAL (world-population.js): GPWv4 2015 density tiles.
     worldpop: false,
@@ -312,15 +312,29 @@ function phoneLayout() {
   return window.matchMedia("(max-width: 800px)").matches;
 }
 
+// ALL GRAPHICS in the VIEW panel. Off until chosen, so startup stays on the fast globe.
+let graphicsHigh = false;
+let terrainBeforeHigh = "ellipsoid";
+let basemapBeforeHigh = "";
+
 function tuneQuality(basemapId) {
   const viewer = state.viewer;
   if (!viewer) return;
+  viewer.useBrowserRecommendedResolution = false;
+  if (graphicsHigh) {
+    // Lower error draws a denser mesh and sharper photos. Phone stays under 2x pixels.
+    viewer.scene.globe.maximumScreenSpaceError = 1;
+    const dpr = window.devicePixelRatio || 1;
+    const cap = phoneLayout() ? 2 : dpr;
+    viewer.resolutionScale = Math.min(dpr, cap) / dpr;
+    if (phoneLayout()) viewer.scene.globe.tileCacheSize = 100;
+    return;
+  }
   const sharp = basemapId === "satellite" || basemapId === "sentinel" || basemapId === "streets" || basemapId === "osm";
   viewer.scene.globe.maximumScreenSpaceError = sharp ? 2 : 4;
   const dpr = window.devicePixelRatio || 1;
   const cap = sharp ? (phoneLayout() ? 1.25 : 2) : (phoneLayout() ? 1 : 1.5);
   // Pixel ratio is devicePixelRatio times resolutionScale only when this is false.
-  viewer.useBrowserRecommendedResolution = false;
   viewer.resolutionScale = Math.min(dpr, cap) / dpr;
   if (phoneLayout()) viewer.scene.globe.tileCacheSize = 50;
 }
@@ -343,6 +357,7 @@ async function imageryProvider(id) {
 
 let basemapToken = 0;
 let terrainToken = 0;
+let graphicsToken = 0;
 
 async function applyBasemap(id) {
   const viewer = state.viewer;
@@ -382,6 +397,63 @@ async function applyBasemap(id) {
   if (select && select.value !== id) select.value = id;
 }
 
+function syncGlobeLighting() {
+  const viewer = state.viewer;
+  if (!viewer) return;
+  // Sun shading needs terrain normals. ArcGIS elevation does not provide them.
+  // Day / Night keeps the sun on even when the globe is simple.
+  viewer.scene.globe.enableLighting = Boolean(state.layers.daynight) || state.terrain === "world";
+}
+
+function syncGraphicsButton() {
+  const button = document.getElementById("graphics-high");
+  if (!button) return;
+  button.classList.toggle("on", graphicsHigh);
+  button.setAttribute("aria-pressed", graphicsHigh ? "true" : "false");
+}
+
+function worldTerrainProvider() {
+  if (Cesium.Terrain && typeof Cesium.Terrain.fromWorldTerrain === "function") {
+    const terrain = Cesium.Terrain.fromWorldTerrain({
+      requestVertexNormals: true,
+      requestWaterMask: true,
+    });
+    if (terrain.ready && terrain.provider) return Promise.resolve(terrain.provider);
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      let removeReady = function () {};
+      let removeError = function () {};
+      let timer = 0;
+      const finish = (error, provider) => {
+        if (settled) return;
+        settled = true;
+        if (timer) clearTimeout(timer);
+        removeReady();
+        removeError();
+        if (error) reject(error);
+        else resolve(provider);
+      };
+      timer = setTimeout(() => finish(new Error("Cesium terrain timed out")), 25000);
+      removeReady = terrain.readyEvent.addEventListener((provider) => finish(null, provider));
+      removeError = terrain.errorEvent.addEventListener((error) => {
+        finish(error || new Error("Cesium terrain failed"));
+      });
+      if (terrain.ready && terrain.provider) finish(null, terrain.provider);
+    });
+  }
+  return Cesium.CesiumTerrainProvider.fromIonAssetId(1, {
+    requestVertexNormals: true,
+    requestWaterMask: true,
+  });
+}
+
+function useSimpleGlobe(viewer) {
+  viewer.terrainProvider = new Cesium.EllipsoidTerrainProvider();
+  viewer.scene.globe.depthTestAgainstTerrain = false;
+  state.terrain = "ellipsoid";
+  syncGlobeLighting();
+}
+
 async function applyTerrain(id) {
   const viewer = state.viewer;
   if (!viewer) return;
@@ -392,22 +464,80 @@ async function applyTerrain(id) {
       if (token !== terrainToken || state.viewer !== viewer) return;
       viewer.terrainProvider = provider;
       viewer.scene.globe.depthTestAgainstTerrain = true;
+      state.terrain = "elevation";
+      syncGlobeLighting();
     } catch (error) {
       if (token !== terrainToken) return;
       console.warn(error);
-      viewer.terrainProvider = new Cesium.EllipsoidTerrainProvider();
-      viewer.scene.globe.depthTestAgainstTerrain = false;
+      useSimpleGlobe(viewer);
+      graphicsHigh = false;
+      syncGraphicsButton();
+      tuneQuality(state.basemap || "natural");
       const select = document.getElementById("terrain");
       if (select) select.value = "ellipsoid";
       setStatus("ELEVATION UNAVAILABLE · USING THE SIMPLE GLOBE");
       return;
     }
+  } else if (id === "world") {
+    try {
+      const provider = await worldTerrainProvider();
+      if (token !== terrainToken || state.viewer !== viewer) return;
+      if (!provider) throw new Error("Cesium terrain missing");
+      viewer.terrainProvider = provider;
+      viewer.scene.globe.depthTestAgainstTerrain = true;
+      state.terrain = "world";
+      syncGlobeLighting();
+    } catch (error) {
+      if (token !== terrainToken) return;
+      console.warn(error);
+      useSimpleGlobe(viewer);
+      graphicsHigh = false;
+      syncGraphicsButton();
+      tuneQuality(state.basemap || "natural");
+      const select = document.getElementById("terrain");
+      if (select) select.value = "ellipsoid";
+      setStatus("CESIUM TERRAIN UNAVAILABLE · USING SIMPLE GLOBE");
+      return;
+    }
   } else if (token === terrainToken) {
-    viewer.terrainProvider = new Cesium.EllipsoidTerrainProvider();
-    viewer.scene.globe.depthTestAgainstTerrain = false;
+    useSimpleGlobe(viewer);
+    id = "ellipsoid";
   }
   const select = document.getElementById("terrain");
   if (select && select.value !== id) select.value = id;
+}
+
+async function setAllGraphics(on) {
+  if (!state.viewer) return;
+  const token = ++graphicsToken;
+  if (on) {
+    if (state.terrain !== "world") terrainBeforeHigh = state.terrain || "ellipsoid";
+    basemapBeforeHigh = state.basemap || "streets";
+    graphicsHigh = true;
+    syncGraphicsButton();
+    tuneQuality(state.basemap || "natural");
+    if (state.basemap !== "satellite") await applyBasemap("satellite");
+    if (token !== graphicsToken) return;
+    await applyTerrain("world");
+    if (token !== graphicsToken) return;
+    if (state.terrain !== "world") {
+      graphicsHigh = false;
+      syncGraphicsButton();
+      if (basemapBeforeHigh && state.basemap === "satellite" && basemapBeforeHigh !== "satellite") {
+        await applyBasemap(basemapBeforeHigh);
+      } else tuneQuality(state.basemap || "natural");
+    }
+    return;
+  }
+  graphicsHigh = false;
+  syncGraphicsButton();
+  const backMap = basemapBeforeHigh;
+  const backTerrain = terrainBeforeHigh || "ellipsoid";
+  basemapBeforeHigh = "";
+  if (backMap && state.basemap === "satellite" && backMap !== "satellite") await applyBasemap(backMap);
+  if (token !== graphicsToken) return;
+  tuneQuality(state.basemap || "natural");
+  if ((state.terrain || "ellipsoid") !== backTerrain) await applyTerrain(backTerrain);
 }
 
 function setSceneMode(mode) {
@@ -491,6 +621,7 @@ async function startGlobe() {
   state.viewer = viewer;
   if (window.GsaSearch) window.GsaSearch.attach(viewer);
   state.basemap = startupMap;
+  state.terrain = "ellipsoid";
   tuneQuality(startupMap);
   const basemapSelect = document.getElementById("basemap");
   if (basemapSelect) basemapSelect.value = startupMap;
@@ -1357,8 +1488,18 @@ function hookUi() {
     applyBasemap(event.target.value);
   });
   document.getElementById("terrain").addEventListener("change", (event) => {
-    applyTerrain(event.target.value);
+    const id = event.target.value;
+    if (graphicsHigh && id !== "world") {
+      graphicsHigh = false;
+      syncGraphicsButton();
+      tuneQuality(state.basemap || "natural");
+    }
+    applyTerrain(id);
   });
+  const graphicsButton = document.getElementById("graphics-high");
+  if (graphicsButton) {
+    graphicsButton.addEventListener("click", () => setAllGraphics(!graphicsHigh));
+  }
   document.getElementById("close-menu").addEventListener("click", () => setPanel(""));
   document.getElementById("close-list").addEventListener("click", () => setPanel(""));
   document.getElementById("open-menu").addEventListener("click", resetMap);
@@ -2400,7 +2541,7 @@ const LAYER_LABEL = {
   militiainactive: "INACTIVE GROUPS",
   ufo: "UFO SIGHTINGS",
   bigfoot: "BIGFOOT SIGHTINGS",
-  uspop: "UNITED STATES POPULATION",
+  uspop: "UNITED STATES",
   worldpop: "GLOBAL",
 };
 
@@ -4851,7 +4992,7 @@ async function loadQuakes(opts) {
 }
 
 // DAY / NIGHT · Cesium's own sun lighting, sun, moon, and star background.
-// Off restores the site's normal look (no lighting, no sky box, plain dark background).
+// Off hides the sky. Sun shading stays on while Cesium World Terrain is selected.
 let dayNightTimer = 0;
 
 function applyDayNight(on) {
@@ -4867,7 +5008,7 @@ function applyDayNight(on) {
     scene.sun.show = true;
     scene.moon.show = true;
     viewer.clock.currentTime = Cesium.JulianDate.now();
-    scene.globe.enableLighting = true;
+    syncGlobeLighting();
     if (!dayNightTimer) {
       dayNightTimer = setInterval(() => {
         if (state.viewer) state.viewer.clock.currentTime = Cesium.JulianDate.now();
@@ -4875,7 +5016,7 @@ function applyDayNight(on) {
     }
     setCount("daynight", "ON");
   } else {
-    scene.globe.enableLighting = false;
+    syncGlobeLighting();
     if (scene.skyBox) scene.skyBox.show = false;
     if (scene.sun) scene.sun.show = false;
     if (scene.moon) scene.moon.show = false;
