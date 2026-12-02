@@ -42,7 +42,7 @@
     health: '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" stroke-linejoin="round"/><path d="M8.6 12.2h2l1-2 1.6 3.6.9-1.6h1.4" stroke-linejoin="round" stroke-linecap="round"/>',
     target: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke-linecap="round"/>',
     group: '<circle cx="8.5" cy="8.6" r="2.6"/><circle cx="16" cy="9.6" r="2.2"/><path d="M3.5 19c.4-3.2 2.4-5 5-5s4.6 1.8 5 5M13.2 14.6c.8-.5 1.7-.8 2.8-.8 2.2 0 3.9 1.6 4.3 4.6" stroke-linecap="round"/>',
-    pop: '<circle cx="8.2" cy="8.4" r="2.4"/><circle cx="15.8" cy="8.4" r="2.4"/><path d="M4.2 19c.4-3 2.2-4.7 4-4.7s3.6 1.7 4 4.7M11.8 19c.3-2.2 1.5-3.4 2.8-3.6" stroke-linecap="round"/><path d="M18.4 19v-5.4M20.6 19v-3.4M16.2 19v-2.2" stroke-linecap="round"/>',
+    pop: '<circle cx="12" cy="6.7" r="2.15"/><circle cx="5.7" cy="9" r="1.55"/><circle cx="18.3" cy="9" r="1.55"/><path d="M8.3 19.4c.35-2.9 1.8-4.5 3.7-4.5s3.35 1.6 3.7 4.5M2.5 19.4c.25-2.2 1.25-3.3 2.85-3.3s2.45 1.1 2.75 3.3M15.9 19.4c.25-2.2 1.25-3.3 2.85-3.3s2.45 1.1 2.75 3.3" stroke-linecap="round"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z" stroke-linejoin="round"/>',
     spark: '<path d="M12 2.6 14.1 8.8h6.5l-5.3 3.9 2 6.3L12 15.2 6.7 19l2-6.3L3.4 8.8h6.5z" stroke-linejoin="round"/>',
     column: '<path d="M3.5 8.2 12 3.5l8.5 4.7z" stroke-linejoin="round"/><path d="M5.5 10.5v7M9.8 10.5v7M14.2 10.5v7M18.5 10.5v7M3.5 20.5h17" stroke-linecap="round"/>',
