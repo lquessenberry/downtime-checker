@@ -338,13 +338,18 @@
     $("hz-title").innerHTML = svg(st.mode, "nuke-mark") + " " + esc(modeInfo ? modeInfo.title : st.mode === "disease" ? "Global Disease Simulator" : "Chemical & Biological Weapons Simulator");
     $("hz-disc").textContent = disclaimer();
     if (st.error) {
+      hud.classList.remove("is-picked");
+      $("hz-lede").hidden = false;
       $("hz-lede").textContent = st.error;
+      $("hz-tabs").hidden = true;
       $("hz-tabs").innerHTML = "";
+      $("hz-list").hidden = true;
       $("hz-list").innerHTML = "";
       $("hz-detail").hidden = true;
       return;
     }
     if (!st.catalog) {
+      $("hz-lede").hidden = false;
       $("hz-lede").textContent = "Loading…";
       return;
     }
@@ -824,18 +829,19 @@
   function offsetSouth(lon, lat, km) {
     return root.Cesium.Cartesian3.fromDegrees(lon, lat - (km / 111.2), 0);
   }
-  function circle(lon, lat, km, n) {
+  function circle(lon, lat, km, n, heightM) {
     var C = root.Cesium;
     var pts = [];
     var R = 6371.0088;
     var d = km / R;
+    var h = heightM > 0 ? heightM : 0;
     var la = lat * Math.PI / 180;
     var lo = lon * Math.PI / 180;
     for (var i = 0; i <= n; i += 1) {
       var b = (i / n) * 2 * Math.PI;
       var la2 = Math.asin(Math.sin(la) * Math.cos(d) + Math.cos(la) * Math.sin(d) * Math.cos(b));
       var lo2 = lo + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(la), Math.cos(d) - Math.sin(la) * Math.sin(la2));
-      pts.push(C.Cartesian3.fromRadians(lo2, la2, 0));
+      pts.push(C.Cartesian3.fromRadians(lo2, la2, h));
     }
     return pts;
   }
@@ -876,29 +882,28 @@
       var radius = animate
         ? new C.CallbackProperty(function () { return Math.max(1, 1000 * (kmFrom + (kmTo - kmFrom) * ease())); }, false)
         : kmTo * 1000;
+      // Ordinary ellipses. Classification drapes need order-independent translucency,
+      // which this viewer turns off, so those disks never appeared.
       var fill = src.entities.add({
         name: zoneLabel(it, z, to),
         position: C.Cartesian3.fromDegrees(o.lon, o.lat),
         ellipse: {
           semiMajorAxis: radius,
           semiMinorAxis: radius,
-          material: hexColor(z.color, 0.2),
-          classificationType: C.ClassificationType.BOTH,
-          zIndex: 10 + idx
+          height: 45,
+          material: hexColor(z.color, 0.2)
         }
       });
       fill._hz = { type: "zone", zone: z };
       st.zoneEnts.push(fill);
       if (animate || !(kmTo > 0)) return;
-      // Ring outline: a ground polyline (solid, so it draws the same on phones).
       var edge = src.entities.add({
         name: zoneLabel(it, z, to) + " edge",
         polyline: {
-          positions: circle(o.lon, o.lat, kmTo, 160),
-          width: 2.5,
-          clampToGround: true,
-          material: hexColor(z.color, 0.95),
-          zIndex: 20 + idx
+          positions: circle(o.lon, o.lat, kmTo, 160, 70),
+          width: 4,
+          arcType: C.ArcType.NONE,
+          material: hexColor(z.color, 1)
         }
       });
       edge._hz = { type: "zone", zone: z };
@@ -1494,21 +1499,32 @@
     var mode = modeOf(id);
     if (!mode) return;
     st.sel[mode] = id;
+    st.error = "";
     var entry = catalogEntry(id);
     if (entry) st.group[mode] = entry.group;
     hideCard();
     renderHud();
     return loadItem(id).then(function () {
       if (st.mode !== mode || st.sel[mode] !== id) return;
+      st.error = "";
       st.step = 0;
       st.pstep = 0;
-      if (st.origin) { drawZones(null); flyToStep(); }
-      drawHistory();
+      try {
+        if (st.origin) { drawZones(null); flyToStep(); }
+      } catch (err) {
+        console.warn("hazard-sim drawZones", err);
+      }
+      try {
+        drawHistory();
+      } catch (err) {
+        console.warn("hazard-sim drawHistory", err);
+      }
       renderHud();
-    }).catch(function () {
+    }).catch(function (err) {
+      console.warn("hazard-sim loadItem", err);
+      if (st.mode !== mode || st.sel[mode] !== id) return;
       st.error = "Could not load this item. Try again.";
       renderHud();
-      st.error = "";
     });
   }
 
@@ -1582,6 +1598,10 @@
       if (ent._hz.type === "about" || ent._hz.type === "step") { openAbout(it); return true; }
     }
     var cart = v.camera.pickEllipsoid(position, v.scene.globe.ellipsoid);
+    if (!cart && v.camera.getPickRay && v.scene.globe && v.scene.globe.pick) {
+      var ray = v.camera.getPickRay(position);
+      if (ray) cart = v.scene.globe.pick(ray, v.scene);
+    }
     if (!cart) return false;
     var carto = root.Cesium.Cartographic.fromCartesian(cart);
     var lon = root.Cesium.Math.toDegrees(carto.longitude);
