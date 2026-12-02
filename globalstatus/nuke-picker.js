@@ -9,6 +9,7 @@
   var items = [];
   var tab = "all";
   var selected = "";
+  var menuOpen = false;
   var loaded = false;
   var loadError = "";
 
@@ -134,6 +135,13 @@
       err.hidden = !loadError;
       err.textContent = loadError;
     }
+    var menu = $("nuke-drop-menu");
+    var dropBtn = $("nuke-drop-btn");
+    var dropLabel = $("nuke-drop-label");
+    var picked = selectedItem();
+    if (dropLabel) dropLabel.textContent = picked ? "Choose weapon · " + picked.name : "Choose weapon";
+    if (dropBtn) dropBtn.setAttribute("aria-expanded", menuOpen && !loadError ? "true" : "false");
+    if (menu) menu.hidden = !menuOpen || Boolean(loadError);
     if (!tabs || !list) return;
     if (loadError) {
       tabs.innerHTML = "";
@@ -166,6 +174,15 @@
           "</button>";
       }).join("");
     }
+    if (menuOpen && menu) {
+      var onCard = list.querySelector(".hz-item.on");
+      if (onCard) {
+        var menuRect = menu.getBoundingClientRect();
+        var cardRect = onCard.getBoundingClientRect();
+        if (cardRect.top < menuRect.top) menu.scrollTop -= menuRect.top - cardRect.top;
+        else if (cardRect.bottom > menuRect.bottom) menu.scrollTop += cardRect.bottom - menuRect.bottom;
+      }
+    }
 
     var item = selectedItem();
     if (!detail || !facts) return;
@@ -186,18 +203,18 @@
     var select = $("effects-weapon");
     var root = $("nuke-picker-root") || (select && select.parentNode);
     if (!root) return null;
-    if (!$("nuke-tabs")) {
-      var tabs = document.createElement("div");
-      tabs.className = "hz-tabs";
-      tabs.id = "nuke-tabs";
-      tabs.setAttribute("role", "tablist");
-      root.insertBefore(tabs, select);
-    }
-    if (!$("nuke-list")) {
-      var list = document.createElement("div");
-      list.className = "hz-list";
-      list.id = "nuke-list";
-      root.insertBefore(list, select);
+    if (!$("nuke-drop")) {
+      var drop = document.createElement("div");
+      drop.className = "hz-drop";
+      drop.id = "nuke-drop";
+      drop.innerHTML =
+        '<button type="button" class="hz-drop-btn" id="nuke-drop-btn" aria-expanded="false" aria-controls="nuke-drop-menu">' +
+        '<span id="nuke-drop-label">Choose weapon</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
+        '<div class="hz-drop-menu" id="nuke-drop-menu" hidden>' +
+        '<div class="hz-tabs" id="nuke-tabs" role="tablist"></div>' +
+        '<div class="hz-list" id="nuke-list"></div></div>';
+      if (select) root.insertBefore(drop, select);
+      else root.appendChild(drop);
     }
     if (!$("nuke-detail")) {
       var detail = document.createElement("div");
@@ -216,7 +233,9 @@
       err.id = "nuke-picker-error";
       err.className = "hz-empty";
       err.hidden = true;
-      root.insertBefore(err, $("nuke-tabs"));
+      var dropEl = $("nuke-drop");
+      if (dropEl && dropEl.parentNode === root) root.insertBefore(err, dropEl.nextSibling);
+      else root.appendChild(err);
     }
     if (select) {
       select.classList.add("nuke-select-hidden");
@@ -246,6 +265,7 @@
 
   function choose(id) {
     var select = $("effects-weapon");
+    menuOpen = false;
     selected = id || "";
     if (select && select.value !== selected) {
       select.value = selected;
@@ -282,14 +302,27 @@
     if (!root || root.getAttribute("data-nuke-picker-bound")) return;
     root.setAttribute("data-nuke-picker-bound", "1");
     root.addEventListener("click", function (event) {
+      if (event.target.closest("#nuke-drop-btn")) {
+        menuOpen = !menuOpen;
+        render();
+        return;
+      }
       var tabBtn = event.target.closest("[data-nuke-tab]");
       if (tabBtn) {
         tab = tabBtn.getAttribute("data-nuke-tab") || "all";
+        menuOpen = true;
         render();
         return;
       }
       var itemBtn = event.target.closest("[data-nuke-item]");
       if (itemBtn) choose(itemBtn.getAttribute("data-nuke-item"));
+    });
+    document.addEventListener("click", function (event) {
+      var drop = $("nuke-drop");
+      if (!drop || !menuOpen) return;
+      if (event.target && (drop.contains(event.target) || !event.target.isConnected)) return;
+      menuOpen = false;
+      render();
     });
     var select = $("effects-weapon");
     var yieldEl = $("effects-yield");
