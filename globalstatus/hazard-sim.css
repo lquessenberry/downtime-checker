@@ -14,6 +14,20 @@
 .hz-tab.on { border-color: #12b76a; color: #fff; }
 .hz-tab.on em { color: #12b76a; }
 .hz-list { display: grid; gap: 6px; margin: 0 0 10px; }
+.hz-change {
+  order: -1; margin: 0 0 8px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: 4px; background: #101820; color: var(--text); font: inherit; font-size: 12px;
+  letter-spacing: 0.04em; text-align: left; cursor: pointer;
+}
+.hz-change:hover { border-color: #12b76a; }
+.hz-change[hidden] { display: none !important; }
+.hz-hud.is-picked .hz-list,
+.hz-hud.is-picked .hz-tabs,
+.hz-hud.is-picked .hz-lede { display: none !important; }
+.hz-hud.is-picked .hz-detail > .hz-stages { order: 0; }
+.hz-hud.is-picked .hz-detail > .hz-actions { order: 2; }
+.hz-hud.is-picked .hz-detail > .hz-place { order: 3; }
+.hz-hud.is-picked .hz-facts { order: 6; }
 .hz-item {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px;
   padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: #101820; color: var(--text);
@@ -159,8 +173,6 @@
 .hz-linkbtn { padding: 4px 0; border: 0; background: none; color: #9fd4e2; font: inherit; font-size: 10.5px; text-decoration: underline; cursor: pointer; }
 @media (max-width: 800px) {
   /* Once a case or incident is placed, phones show the timeline and counter first. */
-  .hz-hud.has-origin .hz-list,
-  .hz-hud.has-origin .hz-tabs,
   .hz-hud.has-origin .hz-place { display: none; }
   .hz-hud.has-origin .hz-detail > .hz-stages { order: 0; }
   .hz-hud.has-origin .hz-detail > .hz-actions { order: 1; }
