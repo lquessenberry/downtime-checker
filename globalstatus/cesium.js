@@ -889,6 +889,9 @@ async function startGlobe() {
     }
     const pinEntity = pickedMapPin(click.position);
     if (pinEntity) {
+      // A state click should open the shared card beside that state, not in the corner.
+      pendingUsPopClick = pinEntity._live && pinEntity._live.uspop ? usPopAnchorFromClick(click.position) : null;
+      if (!pendingUsPopClick) usPopAnchor = null;
       if (viewer.selectedEntity === pinEntity) openPickedEntity(pinEntity);
       else viewer.selectedEntity = pinEntity;
       return;
@@ -906,6 +909,7 @@ async function startGlobe() {
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   bindEffectsHud();
   viewer.scene.preRender.addEventListener(cullHorizonPins);
+  viewer.scene.preRender.addEventListener(placeUsPopCard);
   viewer.selectedEntityChanged.addEventListener((entity) => {
     if (entity && (entity._hz || entity._nk)) {
       if (viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
@@ -4577,6 +4581,9 @@ function closeMapPopups() {
   state.selected = null;
   const box = document.getElementById("selected");
   if (box) box.hidden = true;
+  usPopAnchor = null;
+  pendingUsPopClick = null;
+  clearUsPopAnchorStyle();
   for (const popup of document.querySelectorAll("[data-map-popup]")) popup.hidden = true;
 }
 
@@ -4725,6 +4732,7 @@ function mergeAmfmCommunity(places, contrib) {
 }
 
 function showLive(item) {
+  noteUsPopAnchor(item);
   if (item.community) {
     fillSelected(liveHtml(item));
     return;
@@ -4736,6 +4744,99 @@ function showLive(item) {
   // Write into #selected-body so the shared close button and scroll box stay in place
   // for every current and future layer that uses this card.
   fillSelected(liveHtml(item));
+  if (item.uspop) placeUsPopCard();
+}
+
+// United States population: the shared #selected card, parked beside the click.
+// Other layers keep the corner card. A phone still uses the full-screen card.
+let usPopAnchor = null;
+let pendingUsPopClick = null;
+
+function clearUsPopAnchorStyle() {
+  const box = document.getElementById("selected");
+  if (!box) return;
+  box.style.left = "";
+  box.style.top = "";
+  box.style.right = "";
+  box.style.bottom = "";
+}
+
+function usPopAnchorFromClick(position) {
+  const viewer = state.viewer;
+  if (!viewer || !position) return null;
+  let cartesian = null;
+  try {
+    cartesian = viewer.camera.pickEllipsoid(position, Cesium.Ellipsoid.WGS84);
+  } catch (error) {
+    cartesian = null;
+  }
+  if (!cartesian) return null;
+  const carto = Cesium.Cartographic.fromCartesian(cartesian);
+  return {
+    lat: Cesium.Math.toDegrees(carto.latitude),
+    lon: Cesium.Math.toDegrees(carto.longitude),
+  };
+}
+
+function noteUsPopAnchor(item) {
+  if (item && item.uspop) {
+    if (pendingUsPopClick) {
+      usPopAnchor = pendingUsPopClick;
+      pendingUsPopClick = null;
+    } else if (!usPopAnchor && Number.isFinite(Number(item.lat)) && Number.isFinite(Number(item.lon))) {
+      usPopAnchor = { lat: Number(item.lat), lon: Number(item.lon) };
+    }
+    return;
+  }
+  pendingUsPopClick = null;
+  usPopAnchor = null;
+  clearUsPopAnchorStyle();
+}
+
+function placeUsPopCard() {
+  const box = document.getElementById("selected");
+  const viewer = state.viewer;
+  const keep = box && !box.hidden && usPopAnchor && box.querySelector("[data-uspop-card]");
+  if (!keep || phoneLayout() || !viewer || viewer.isDestroyed()) {
+    if (!keep) usPopAnchor = null;
+    clearUsPopAnchorStyle();
+    return;
+  }
+  const cartesian = Cesium.Cartesian3.fromDegrees(usPopAnchor.lon, usPopAnchor.lat, 0);
+  const pos = Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene, cartesian);
+  const stage = box.offsetParent || document.querySelector(".stage");
+  if (!pos || !stage) return;
+  const crect = viewer.scene.canvas.getBoundingClientRect();
+  const srect = stage.getBoundingClientRect();
+  const cx = crect.left - srect.left + pos.x;
+  const cy = crect.top - srect.top + pos.y;
+  const w = box.offsetWidth || 280;
+  const h = box.offsetHeight || 110;
+  const pad = 12;
+  const clamp = (x, y) => [
+    Math.max(pad, Math.min(x, srect.width - w - pad)),
+    Math.max(pad, Math.min(y, srect.height - h - pad)),
+  ];
+  const candidates = [
+    [cx + 18, cy - h / 2],
+    [cx - w - 18, cy - h / 2],
+    [cx + 18, cy + 16],
+    [cx - w - 18, cy + 16],
+    [cx - w / 2, cy - h - 16],
+  ];
+  let chosen = null;
+  for (let i = 0; i < candidates.length; i += 1) {
+    const next = clamp(candidates[i][0], candidates[i][1]);
+    if (Math.abs(next[0] - candidates[i][0]) < 2 && Math.abs(next[1] - candidates[i][1]) < 2) {
+      chosen = next;
+      break;
+    }
+  }
+  if (!chosen) chosen = clamp(cx + 18, cy - 24);
+  box.style.left = Math.round(chosen[0]) + "px";
+  box.style.top = Math.round(chosen[1]) + "px";
+  box.style.right = "auto";
+  box.style.bottom = "auto";
 }
 
 // The text of a live pin's info box. opts.list: for the nearby card's pin list (no
