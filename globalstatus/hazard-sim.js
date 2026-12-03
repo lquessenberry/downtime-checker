@@ -824,6 +824,13 @@
     var p = Math.pow(10, Math.floor(Math.log(n) / Math.LN10) - 1);
     return "~" + (Math.round(n / p) * p).toLocaleString("en-US");
   }
+  // A fatality applied to a handful of infections can be a fraction of a person.
+  // Rounding that to 0 made the rate look unused.
+  function deathCount(n) {
+    if (!(n > 0)) return "0";
+    if (n < 0.5) return "under 1";
+    return approx(n);
+  }
   function counterAt(it, i) {
     var step = stepOf(it, i);
     if (!step || !spreads(it)) return null;
@@ -838,8 +845,10 @@
       var localN = communitySize(it);
       var scale = localN / fileN;
       var inf = Math.min(localN, Math.max(0, Number(est.infections) || 0) * scale);
-      var deaths = Math.min(inf, Math.max(0, Number(est.deaths) || 0) * scale);
-      return { infections: approx(inf), deaths: approx(deaths), spread: "", cfr: null, C0: null };
+      var care = careOpt(it);
+      var cfr = care ? Number(care.cfr) : NaN;
+      var deaths = isFinite(cfr) ? Math.min(inf, inf * cfr) : Math.min(inf, Math.max(0, Number(est.deaths) || 0) * scale);
+      return { infections: approx(inf), deaths: deathCount(deaths), spread: "", cfr: null, C0: null };
     }
     // The file plants one case in its illustrative community. Plant that same
     // share of cases among the people who live in this ring. Ring sizes stay
@@ -855,7 +864,7 @@
     var prev = day > 0 ? r.cum[day - 1] : 0;
     return {
       infections: approx(inf),
-      deaths: approx(inf * r.cfr),
+      deaths: deathCount(inf * r.cfr),
       spread: approx(Math.max(0, inf - prev)),
       cfr: r.cfr,
       C0: r.C0,
@@ -864,7 +873,7 @@
   function counterLine(it, i) {
     if (spreads(it)) {
       var c = counterAt(it, i);
-      return c ? c.deaths + (c.deaths === "1" ? " death · " : " deaths · ") + c.infections + (c.infections === "1" ? " infection" : " infections") : "";
+      return c ? c.deaths + (c.deaths === "1" || c.deaths === "under 1" ? " death · " : " deaths · ") + c.infections + (c.infections === "1" ? " infection" : " infections") : "";
     }
     if (it && it.model && it.model.type === "none") {
       var rate = areaDeathRate(it);
