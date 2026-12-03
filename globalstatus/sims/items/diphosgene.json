@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Historical chemical warfare agent related to phosgene; does not spread person to person"
+    },
+    {
+      "k": "Origin",
+      "v": "Germany · 1916"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
     }
   ],
   "overview": "Diphosgene is a colorless liquid whose toxic effects are comparable to those of phosgene. German forces used it as a choking agent in World War I. The first recorded battlefield use was in May 1916 near Verdun, France. It does not spread from person to person.",
@@ -198,6 +206,30 @@
       "publisher": "PubChem",
       "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Diphosgene",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History of Chemical Warfare, chapter 2 of Medical Aspects of Chemical Warfare",
+      "publisher": "Borden Institute",
+      "url": "https://medcoe.army.mil/pfw-images/borden/chemwarfare/CHAP2_Pg_09-76.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The War Gases",
+      "publisher": "Internet Archive (Mario Sartori, 1939)",
+      "url": "https://archive.org/stream/The_War_Gases_Chemistry_and_Analysis_Sartori/The_War_Gases_Chemistry_and_Analysis_Sartori_djvu.txt",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirms all declared chemical weapons stockpiles verified as destroyed, 7 July 2023",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -317,5 +349,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "The Borden Institute chapter says Germany introduced diphosgene in May 1916 and first used it at Verdun. The chapter's table gives the names Surpalite, Superpalite, and Perstoff. The exhibit in the same chapter spells one British name \"superpolite\" and also says diphosgene. The chapter says the compound was developed soon after the first use of phosgene. Mario Sartori's 1939 book, opened on the Internet Archive, says Germany used it in the 1914-1918 war under the name Perstoff. OPCW lists diphosgene (DP) among choking agents. The 7 July 2023 OPCW announcement says all declared chemical-weapon stockpiles were verified destroyed, and it does not name diphosgene. Wikipedia describes present laboratory use. The pin is the town of Verdun, not the battlefield."
 }

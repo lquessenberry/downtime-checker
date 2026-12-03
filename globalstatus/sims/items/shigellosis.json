@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": "shigellosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Shigellosis",
+  "class": "Fecal-oral bacterial illness. It spreads from person to person.",
+  "agent": "Shigella sonnei, Shigella flexneri, Shigella boydii, and Shigella dysenteriae",
+  "color": "#14b8a6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Diarrheal illness caused by Shigella bacteria and spread by stool"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People of all ages, and children younger than 5 are the most likely"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed from stool on food, in water, or by close contact"
+    },
+    {
+      "k": "Incubation",
+      "v": "About page and symptoms page say symptoms usually start 1 to 2 days after infection"
+    },
+    {
+      "k": "Illness",
+      "v": "About page, usually 7 days. Symptoms page, 5 to 7 days or longer. Not merged"
+    },
+    {
+      "k": "Burden",
+      "v": "CDC estimates about 450000 United States cases a year. About is kept"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antibiotics are not always needed. Medicine names are not copied"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No death percent on the opened pages. One species can be deadly, and that is not a rate"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "Shigellosis is still occurring, and CDC pages dated in 2024 still describe it. The clinical page, dated 18 March 2024, estimates about 450000 cases a year in the United States. It spreads from person to person.",
+  "affects": "The bacteria enter through the mouth after contact with stool. Diarrhea, fever, and stomach pain are common, and some people have no symptoms. Diarrhea can be bloody or last more than 3 days, and more than is a bound.",
+  "details": "Shigellosis is a diarrheal illness caused by Shigella bacteria. It spreads when a person swallows the bacteria from stool, including on food, in water, or through close contact. The about page and the symptoms page say illness usually starts 1 to 2 days after infection.",
+  "symptoms": [
+    "Diarrhea, which can be bloody",
+    "Fever",
+    "Stomach pain",
+    "A feeling of needing to pass stool when the bowels are empty",
+    "Some people have no symptoms",
+    "Dehydration if fluids are not replaced",
+    "Joint pain as a later complication in some people",
+    "Seizures reported in some young children"
+  ],
+  "transmission": [
+    "Swallowing something that touched the stool of an infected person",
+    "Contaminated food or water",
+    "Sexual contact that involves stool",
+    "Close contact, including among young children",
+    "Not described as spread by ordinary cough on the opened pages"
+  ],
+  "treatment": [
+    "Many people get better without antibiotics in 5 to 7 days, on the about page",
+    "Fluids and rest may be enough for mild illness",
+    "Antibiotics may be prescribed",
+    "Medicine names are not copied",
+    "Resistance can make treatment harder, and drug names are not copied"
+  ],
+  "protective": [
+    "Wash hands with soap and water",
+    "Take care when changing diapers",
+    "Avoid swallowing water while swimming",
+    "Drink safe water and eat safe food when traveling",
+    "Wait at least two weeks after diarrhea ends before sexual contact"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People swallow the bacteria after contact with stool, including on food or in water, or during close or sexual contact. It spreads from person to person."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1–2 days after exposure",
+      "zone": "care",
+      "text": "The about page and the symptoms page say symptoms usually start 1 to 2 days after infection."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "The about page says symptoms usually last 7 days. The symptoms page says 5 to 7 days, or from a few days to 4 or more weeks. Weeks are not turned into days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Many people improve with fluids and rest. The about page says recovery without antibiotics often takes 5 to 7 days."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No death percent is given. Shigella dysenteriae type 1 can be deadly, and that line is not a rate. Estimated case counts are not death counts."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Shigella Infection, 10 January 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/shigella/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Signs and Symptoms of Shigella Infection, 14 March 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/shigella/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Shigellosis, 18 March 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The bacteria are in stool and spread when someone swallows them on food, in water, on objects, or during close or sexual contact. The about page says people often get better in 5 to 7 days without antibiotics. That recovery line is not the symptom-duration line."
+    },
+    {
+      "id": "s2",
+      "label": "Symptom lengths",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The about page says symptoms usually last 7 days. The symptoms page says 5 to 7 days, and also from a few days to 4 or more weeks. A few is not a number. Or more is a bound. Weeks are not turned into days. The lines are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Counts",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC estimates about 450000 cases a year in the United States, and an estimated 242000 of those infections are hard to treat. About and estimated are kept. A 2019 reported incidence of 5.7 per 100000 people is not that estimate and is not a death rate."
+    },
+    {
+      "id": "s4",
+      "label": "Complications",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The symptoms page says about 2 percent of people infected with certain types, most often Shigella flexneri, get joint pain. The clinical page ties about 2 percent to Shigella flexneri infection. About is kept. They are not merged. A bloodstream range on the symptoms page is an estimate and is not a death rate."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The about page is dated 10 January 2024. The symptoms page is dated 14 March 2024. The clinical page is dated 18 March 2024. All three still describe this illness. No discovery year or city is named. Schools and care settings are not pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Shigella Infection, 10 January 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/shigella/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Signs and Symptoms of Shigella Infection, 14 March 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/shigella/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Shigellosis, 18 March 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

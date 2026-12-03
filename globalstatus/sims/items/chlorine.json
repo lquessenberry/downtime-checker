@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Toxic industrial chemical; historical chemical warfare agent; regulated under the Chemical Weapons Convention when intended for warfare"
+    },
+    {
+      "k": "Origin",
+      "v": "Sweden · 1774"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2026)"
     }
   ],
   "overview": "Chlorine is a greenish-yellow gas that is heavier than air and has a sharp odor. It was the first chemical agent used on a large scale in World War I, released by German forces near Ypres on 22 April 1915. It is widely used in industry today, and accidental releases have caused injuries. It does not spread from person to person.",
@@ -204,6 +212,24 @@
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Ypres",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chlorine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chlorine",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Phosgene",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phosgene",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -359,5 +385,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says Carl Wilhelm Scheele, a Swedish chemist, described chlorine gas in 1774. It says Humphry Davy concluded in 1810 that the gas is an element and gave it the name chlorine. The same page says the German army first used chlorine gas as a weapon on 22 April 1915 at the Second Battle of Ypres. It also describes chlorine as a chemical that is produced for industry and used to disinfect water. OPCW lists chlorine among choking agents. The industrial status uses the year this page was opened, because the page describes present production and does not print a later survey year."
 }

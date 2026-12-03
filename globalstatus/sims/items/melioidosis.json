@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "id": "melioidosis",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Melioidosis",
+  "class": "Bacterial infection from soil or water",
+  "agent": "Burkholderia pseudomallei",
+  "color": "#b45309",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial infection of people and animals"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone, with higher risk if diabetes or chronic illness is present"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing, swallowing, or through a break in the skin"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC 1 to 3 weeks, CDC clinical 1 to 4 weeks, healthdirect 1 to 21 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "CDC clinical says about 10 percent last at least two months"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "healthdirect says there is no vaccine; treatment is antibiotics"
+    },
+    {
+      "k": "Classification",
+      "v": "Widespread in Southeast Asia and northern Australia"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Melioidosis is a Burkholderia pseudomallei infection spread by contaminated soil, water, or dust. CDC says it is very rare for one person to infect another, and healthdirect says passage through breast milk or sexual contact is rare. In 2022 CDC and state partners found the bacteria in Gulf Coast Mississippi soil, the first such find in the continental United States.",
+  "affects": "The illness can stay in one place, often as a skin ulcer or sore, or it can infect the lungs. CDC says it can also spread through the body and cause a bloodstream infection. healthdirect says the first sign is often pneumonia and that the illness can affect the lungs, skin, spleen, liver, kidneys, brain, or heart.",
+  "details": "Melioidosis is an infection caused by Burkholderia pseudomallei. CDC, on a page dated 28 August 2025, says people and animals get it through soil, water, or air, and that it is very rare to catch it from another person. That page says symptoms usually start within 1 to 3 weeks, a CDC clinical page reviewed 25 November 2026 says they generally appear in 1 to 4 weeks, and healthdirect, last reviewed in February 2025, says they usually appear in 1 to 21 days. CDC says the disease is widespread in Southeast Asia and northern Australia, and that the bacteria were found in Gulf Coast Mississippi soil in 2022.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Cough or trouble breathing",
+    "Chest or stomach pain",
+    "Muscle pain",
+    "Confusion",
+    "Seizure",
+    "A skin ulcer, sore, or abscess"
+  ],
+  "transmission": [
+    "CDC says people breathe in contaminated dust or water droplets",
+    "People can swallow contaminated food or water, or get bacteria into a cut",
+    "Cases can rise after hurricanes, heavy rain, or flooding",
+    "CDC says catching it from another person is very rare",
+    "healthdirect says breast milk and sexual contact are rare routes"
+  ],
+  "treatment": [
+    "CDC says melioidosis is treated with antibiotics",
+    "healthdirect says medical help is needed quickly because the illness can be life-threatening",
+    "Drug names and the week or month schedules on the opened pages are not copied",
+    "healthdirect says there is no vaccine and that a person can be infected more than once",
+    "CDC says the prescribed treatment should be finished"
+  ],
+  "protective": [
+    "Cover open wounds and avoid soil and standing water if you have diabetes or kidney disease",
+    "Wear boots for farm or other soil work, as CDC describes",
+    "healthdirect says wear gloves when touching soil and a mask when using a high-pressure hose",
+    "Do not drink untreated water where the disease is widespread",
+    "CDC says healthcare workers should use standard precautions"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "The bacteria are taken in from soil, water, or dust. No earlier day is published."
+    },
+    {
+      "id": "cdc-about-range",
+      "label": "CDC About range",
+      "when": "7–21 days after exposure",
+      "zone": "care",
+      "text": "The 28 August 2025 page says symptoms usually start within 1 to 3 weeks."
+    },
+    {
+      "id": "cdc-clinical-range",
+      "label": "CDC clinical range",
+      "when": "7–28 days after exposure",
+      "zone": "tracing",
+      "text": "The 25 November 2026 clinical page says symptoms generally appear 1 to 4 weeks after exposure."
+    },
+    {
+      "id": "healthdirect-range",
+      "label": "Healthdirect range",
+      "when": "1–21 days after exposure",
+      "zone": "tracing",
+      "text": "healthdirect, reviewed February 2025, says symptoms usually appear between 1 and 21 days."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Day 28 is only the clinical page's upper incubation figure."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Melioidosis, 28 August 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/melioidosis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Melioidosis, reviewed 25 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/melioidosis/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Melioidosis and Cases Around the World, 28 August 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/melioidosis/risk-factors/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Melioidosis, last reviewed February 2025",
+      "publisher": "healthdirect",
+      "url": "https://www.healthdirect.gov.au/melioidosis",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Exposure",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Infection follows contact with contaminated soil, water, or dust. Spread from person to person is described as very rare."
+    },
+    {
+      "id": "s2",
+      "label": "CDC lower week",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The About page's usual start is 1 week. The clinical page's usual start is also 1 week. healthdirect's lower figure is 1 day and is not averaged here."
+    },
+    {
+      "id": "s3",
+      "label": "CDC About upper",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The About page's usual upper figure is 3 weeks. healthdirect's upper figure is 21 days. These are the same span only by coincidence and are still cited separately."
+    },
+    {
+      "id": "s4",
+      "label": "Clinical upper",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The clinical page's general upper figure is 4 weeks. It is not merged with the 1 to 3 week or 1 to 21 day ranges."
+    },
+    {
+      "id": "s5",
+      "label": "Documented cluster",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says four linked United States cases, including two deaths, were confirmed from March through July 2021. No city and no duration in days are given, so the day stays 0."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Melioidosis, 28 August 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/melioidosis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Melioidosis, reviewed 25 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/melioidosis/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Melioidosis and Cases Around the World, 28 August 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/melioidosis/risk-factors/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

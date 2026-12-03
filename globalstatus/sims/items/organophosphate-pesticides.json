@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "id": "organophosphate-pesticides",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Organophosphate pesticides",
+  "class": "Chemical · pesticide class",
+  "agent": "organophosphate pesticides",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "pesticide class, organophosphate insecticides"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people exposed during use; Wikipedia names children and farm workers"
+    },
+    {
+      "k": "Incubation",
+      "v": "Wikipedia names delayed muscle weakness and gives no clock"
+    },
+    {
+      "k": "Classification",
+      "v": "pesticide class still described as in use on a 2026 EPA page"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2026)"
+    }
+  ],
+  "overview": "Organophosphate pesticides are a class of insecticides. The same page says some members of the class were cancelled or restricted, including parathion for every use and chlorpyrifos for home use. They do not spread from person to person.",
+  "affects": "The EPA pages say these pesticides affect the nervous system. Wikipedia says they disrupt nerve signals. Wikipedia names delayed muscle weakness and says there is limited evidence that certain members of the class, including malathion and diazinon, cause cancer. Those cancer statements are not extended to every member of the class. No dose is repeated.",
+  "details": "This item is the pesticide class, not one named compound and not a nerve agent. It says they affect the insect's nervous system, that some are highly toxic to people, and that it gives no number. It says EPA cancelled several and restricted others. It says parathion is no longer registered for any use, and chlorpyrifos is no longer registered for home use. Wikipedia says they disrupt nerve signals, that poisoning can cause death, and that delayed muscle weakness is one risk. It gives no rate. Nerve agents named in the same Wikipedia family are omitted. STATUS_AS_OF is 2026 because the EPA class page was updated then. The class is not marked Banned, because that page still describes uses. No city is pinned.",
+  "symptoms": [
+    "The EPA page says these insecticides affect the nervous system",
+    "The EPA page says some are highly toxic to people and gives no number",
+    "Wikipedia says poisoning can cause death and gives no rate",
+    "Wikipedia names delayed muscle weakness",
+    "Wikipedia names children and farm workers among people at risk",
+    "The opened pages do not give a timed symptom table"
+  ],
+  "transmission": [
+    "They do not spread from person to person",
+    "Exposure can occur where those products are used",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The opened pages do not give first-aid steps",
+    "Get medical care after a suspected exposure",
+    "Leave the area where a product is being used"
+  ],
+  "protective": [
+    "The EPA page says parathion is no longer registered for any use",
+    "The EPA page says chlorpyrifos is no longer registered for home use",
+    "Treat the class as still in use except where EPA names a cancellation",
+    "Keep people, including children, away from a product while it is being used",
+    "Get medical care after a suspected exposure"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The EPA page says these pesticides affect the nervous system."
+    },
+    {
+      "id": "who-is-at-risk",
+      "label": "Who is at risk",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "Wikipedia names children and farm workers among people at risk."
+    },
+    {
+      "id": "delayed-weakness",
+      "label": "Delayed weakness",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "Wikipedia names delayed muscle weakness and gives no hour count."
+    },
+    {
+      "id": "restricted-members",
+      "label": "Restricted members",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The EPA page says some members were cancelled or restricted. It does not time an illness."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Wikipedia says poisoning can cause death and gives no rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Organophosphate",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Organophosphate",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chemically-related groups of active ingredients, updated 14 September 2026",
+      "publisher": "U.S. EPA",
+      "url": "https://www.epa.gov/ingredients-used-pesticide-products/chemically-related-groups-active-ingredients",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Organophosphate alternative, updated 24 August 2026",
+      "publisher": "U.S. EPA",
+      "url": "https://www.epa.gov/pesticide-registration/organophosphate-alternative",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "No discovery year",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The opened pages do not give a discovery year for the class, and no city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Nervous system",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Both EPA pages say the class affects the nervous system. No city."
+    },
+    {
+      "id": "s3",
+      "label": "Cancellations",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The EPA page says parathion is no longer registered for any use and chlorpyrifos is no longer registered for home use."
+    },
+    {
+      "id": "s4",
+      "label": "No incident city",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "No opened page names a city for one incident."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Organophosphate",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Organophosphate",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Chemically-related groups of active ingredients, updated 14 September 2026",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/ingredients-used-pesticide-products/chemically-related-groups-active-ingredients",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Organophosphate alternative, updated 24 August 2026",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/pesticide-registration/organophosphate-alternative",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

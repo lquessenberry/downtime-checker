@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "id": "enterovirus-a71",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Enterovirus A71",
+  "class": "Contagious virus that often causes hand, foot, and mouth disease.",
+  "agent": "Enterovirus A71 (EV-A71)",
+  "color": "#6366f1",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Enterovirus A71, also called enterovirus 71"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Mostly infants and young children. Adults less often show symptoms"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Mouth or nose from droplets, close contact, stool, or blister fluid"
+    },
+    {
+      "k": "Incubation",
+      "v": "Hong Kong: about 3 to 6 days. Queensland: 3 to 5 days. Not merged"
+    },
+    {
+      "k": "Illness length",
+      "v": "Hong Kong page: rash illness resolves in 7 to 10 days"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "CDC: none in the United States. Other pages differ and are not merged"
+    },
+    {
+      "k": "Classification",
+      "v": "Contagious virus that often causes hand, foot, and mouth disease"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "United States · 1969"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Enterovirus A71 is a common cause of hand, foot, and mouth disease in infants and young children. Many infections are mild or cause no symptoms, and a few cause meningitis, brain swelling, or sudden limb weakness.",
+  "affects": "The virus can enter through the mouth or nose after contact with droplets, stool, or fluid from blisters. It often causes a short rash illness or no symptoms at all. On rare occasions it inflames the lining of the brain, the brain and spinal cord, or causes sudden weakness in a limb.",
+  "details": "CDC says enterovirus A71 was first identified in the United States in 1969, and the page does not name a city. The illness is still circulating as of 2026 because the Hong Kong page dated August 2026 and the Queensland page updated 24 April 2026 still describe enterovirus 71 illness.",
+  "symptoms": [
+    "Fever",
+    "Sore throat",
+    "Poor appetite and tiredness",
+    "Painful mouth sores",
+    "Rash on the hands and feet",
+    "No symptoms in some people",
+    "Rare meningitis, brain swelling, or sudden limb weakness"
+  ],
+  "transmission": [
+    "CDC says droplets from a cough, sneeze, or talking can spread it",
+    "Close contact, such as hugging, can spread it",
+    "Stool on the hands can reach the eyes, nose, or mouth",
+    "Fluid from blisters and touched toys or doorknobs can spread it",
+    "People with no symptoms can still spread it"
+  ],
+  "treatment": [
+    "CDC says there is no specific treatment",
+    "Mild illness can clear on its own",
+    "Drink enough liquids and rest",
+    "Severe neurologic illness may need hospital care for support",
+    "Medicine names are not copied"
+  ],
+  "protective": [
+    "Wash hands with soap and water",
+    "Avoid close contact with people who have this illness",
+    "Do not share cups or eating utensils",
+    "Clean frequently touched toys and surfaces",
+    "A Hong Kong page says a person with enterovirus 71 should stay home for two more weeks after fever and rash end and blisters dry"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says the virus spreads by droplets, close contact, stool, blister fluid, and touched objects."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "A Hong Kong page says about 3 to 6 days for the rash illness. Queensland Health says 3 to 5 days for that illness and that neurologic timing is unclear."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "A Hong Kong page says the rash illness resolves in 7 to 10 days. Some people have no symptoms. Rare illness includes meningitis, brain swelling, or sudden limb weakness."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "There is no specific treatment. Mild illness can clear on its own. Severe neurologic illness may need hospital support."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "A 1998 estimate was not agreed, and more than 99.9 percent were said to recover. All 13 children in one series survived."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "Melbourne 1972",
+      "years": "1972",
+      "place": "Melbourne, Victoria, Australia",
+      "lat": -37.8142,
+      "lon": 144.9632,
+      "summary": "Queensland Health says a 1972 neurologic outbreak in Melbourne included 39 cases. The pin is the center of place=city relation 4246124, because no place node was returned."
+    },
+    {
+      "name": "Melbourne 1986",
+      "years": "1986",
+      "place": "Melbourne, Victoria, Australia",
+      "lat": -37.8142,
+      "lon": 144.9632,
+      "summary": "Queensland Health says a 1986 neurologic outbreak in Melbourne included 33 cases. The pin is the center of place=city relation 4246124, because no place node was returned."
+    },
+    {
+      "name": "Sydney 1986",
+      "years": "1986",
+      "place": "Sydney, New South Wales, Australia",
+      "lat": -33.8698,
+      "lon": 151.2083,
+      "summary": "Queensland Health says a 1986 neurologic outbreak included Sydney and does not state the case count. The pin is the center of place=city relation 5750005, because no place node was returned."
+    },
+    {
+      "name": "Perth 1999",
+      "years": "1999",
+      "place": "Perth, Western Australia, Australia",
+      "lat": -31.9559,
+      "lon": 115.8606,
+      "summary": "Queensland Health says a 1999 neurologic outbreak in Perth included 14 cases. The pin is place=city node 29277817."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About Enterovirus A-71, 23 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/non-polio-enterovirus/about/about-enterovirus-a-71.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "HFMD: Causes and How It Spreads, 7 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hand-foot-mouth/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Non-Polio Enteroviruses, 11 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/non-polio-enterovirus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Non-Polio Enterovirus Outbreaks, 4 June 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/non-polio-enterovirus/outbreak-surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Enterovirus A71 Neurologic Disease in Children, Colorado, 2018, 14 September 2018",
+      "publisher": "MMWR",
+      "url": "https://www.cdc.gov/mmwr/volumes/67/wr/mm6736a5.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hand, Foot and Mouth Disease, 14 August 2026",
+      "publisher": "Hong Kong Centre for Health Protection",
+      "url": "https://www.chp.gov.hk/en/healthtopics/content/24/23.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "EV71 Neurological Disease, updated 24 April 2026",
+      "publisher": "Queensland Health",
+      "url": "https://www.health.qld.gov.au/cdcg/index/e71",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Enterovirus Infection with Severe Complications, published 24 November 2014",
+      "publisher": "Taiwan Centers for Disease Control",
+      "url": "https://www.cdc.gov.tw/En/Category/ListContent/bg0g_VU_Ysrgkes_KRUDgQ?uaid=zRqpJ3zn3lI6Tc0LgD0Clw",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Identification",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says this virus was first identified in the United States in 1969 and does not name a city. Queensland Health also says 1969. That year is identification. It is not a claim that illness began then."
+    },
+    {
+      "id": "s2",
+      "label": "Australian outbreaks",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Queensland Health lists separate neurologic outbreaks: 39 cases in Melbourne in 1972, 33 cases in Melbourne in 1986, cases in Sydney in 1986 with no stated count, and 14 cases in Perth in 1999. Those counts are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Taiwan estimate",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Taiwan CDC says a fatality estimate for the first enterovirus 71 outbreak there in 1998 was between 1 in 100,000 and 1 in 10,000, and that experts had not agreed. It also says more than 99.9 percent of patients recover. No city is named. That estimate is not merged with later death counts."
+    },
+    {
+      "id": "s4",
+      "label": "Colorado illness",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "An MMWR report says 34 children in Colorado had neurologic disease linked to this virus as of 26 August 2018, and it describes 13 of them. All 13 survived. Earlier Colorado clusters in 2003 and 2005 included 16 children, and one child died. Those figures are not merged. Colorado is a state and is not pinned."
+    },
+    {
+      "id": "s5",
+      "label": "Current circulation",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A Hong Kong page dated 14 August 2026 still names enterovirus 71 as a cause of severe hand, foot, and mouth disease. A Queensland page updated 24 April 2026 still describes neurologic illness. CDC says no vaccine is available in the United States."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Enterovirus A-71, 23 April 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/non-polio-enterovirus/about/about-enterovirus-a-71.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "HFMD: Causes and How It Spreads, 7 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hand-foot-mouth/causes/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Non-Polio Enteroviruses, 11 April 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/non-polio-enterovirus/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

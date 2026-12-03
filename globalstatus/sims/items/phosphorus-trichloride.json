@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "id": "phosphorus-trichloride",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Phosphorus trichloride",
+  "class": "Chemical · industrial chemical",
+  "agent": "phosphorus trichloride",
+  "color": "#14b8a6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial chemical, phosphorus trichloride"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who breathe the vapour or get it on skin or eyes"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card says breathing, skin, eyes, and swallowing"
+    },
+    {
+      "k": "Incubation",
+      "v": "the card says symptoms may be delayed; lung fluid may wait a few hours"
+    },
+    {
+      "k": "Classification",
+      "v": "industrial chemical used to make other phosphorus compounds"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 1997)"
+    }
+  ],
+  "overview": "Phosphorus trichloride is an industrial liquid used to make other phosphorus compounds. The ILO card of August 1997 says it is corrosive to the eyes, skin, and breathing passages, and that breathing the vapour may cause fluid in the lungs. It says the eyes can water and that vision can be lost. It does not spread from person to person.",
+  "affects": "The ILO card says it is corrosive to the eyes, skin, and breathing passages. It says breathing the vapour may cause fluid in the lungs, and that the effects may be delayed. It lists severe deep burns of the eyes and loss of vision. No dose is repeated.",
+  "details": "Wikipedia says the French chemists Joseph Louis Gay-Lussac and Louis Jacques Thénard first prepared phosphorus trichloride in 1808, and that Humphry Davy produced it later the same year. Wikipedia says it is used to make phosphites and other organophosphorus compounds. The routes are not described. The ILO card is dated August 1997. STATUS_AS_OF is 1997 because that is the card date. Wikipedia's present tense has no survey year. The card ties death to exposure above the occupational limit and gives no number, so no number is copied. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists sore throat, cough, and a burning feeling",
+    "The same card lists nausea, vomiting, shortness of breath, and laboured breathing",
+    "The same card says symptoms may be delayed",
+    "The same card lists skin pain, redness, blisters, and burns",
+    "The same card lists eye pain, redness, watering, severe deep burns, and loss of vision",
+    "The same card lists abdominal pain and collapse if swallowed"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "People breathe the vapour",
+    "Skin, eye, and swallowing contact are named on the ILO card",
+    "Wikipedia says it is used to make other phosphorus compounds",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, a half-upright position, and medical care",
+    "The card says artificial respiration may be needed, and a doctor directs care",
+    "Remove contaminated clothes and rinse the skin with water",
+    "Rinse the eyes and the mouth, and do not induce vomiting",
+    "The card says rest and medical observation, because lung fluid may be delayed"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "The card says to use ventilation or breathing protection",
+    "Avoid skin and eye contact",
+    "The card says the chemical reacts violently with water used to fight a fire",
+    "Get medical care and stay under observation"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists cough, a burning feeling, and shortness of breath, and says symptoms may be delayed."
+    },
+    {
+      "id": "burns",
+      "label": "Burns",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists skin burns and severe deep eye burns, including loss of vision."
+    },
+    {
+      "id": "breathing",
+      "label": "Breathing",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card lists laboured breathing, nausea, and vomiting."
+    },
+    {
+      "id": "delayed-lung-injury",
+      "label": "Delayed lung injury",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says fluid in the lungs may show after a few hours. It does not give a day count."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The opened pages give no death rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Phosphorus trichloride",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phosphorus_trichloride",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0696, Phosphorus trichloride, August 1997",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0696.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Gay-Lussac and Thénard 1808",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Wikipedia says they prepared it in 1808. No second page confirms that, and no city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Davy 1808",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Wikipedia says Davy produced it the same year. That account is not averaged with the other. No city."
+    },
+    {
+      "id": "s3",
+      "label": "Workplace card",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The ILO card of August 1997 describes corrosive injury and lung fluid. No city."
+    },
+    {
+      "id": "s4",
+      "label": "Industrial use",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Wikipedia says it is used to make other phosphorus compounds. The routes are not described."
+    },
+    {
+      "id": "s5",
+      "label": "No incident city",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "No opened page names a city for one incident."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Phosphorus trichloride",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Phosphorus_trichloride",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0696, Phosphorus trichloride, August 1997",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0696.htm",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

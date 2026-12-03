@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Schedule 1 chemical under the Chemical Weapons Convention"
+    },
+    {
+      "k": "Origin",
+      "v": "Germany · 1936"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
     }
   ],
   "overview": "Tabun is a man-made nerve agent developed in Germany in 1936. It inhibits the enzyme that turns off nerve signals, causing muscles and glands to work continuously until they fail. It is not contagious. Large-scale use occurred during the Iran-Iraq War.",
@@ -157,6 +165,14 @@
       "lat": 52.0705,
       "lon": 4.3007,
       "summary": "Tabun is listed as a Schedule 1 chemical under the Chemical Weapons Convention."
+    },
+    {
+      "name": "Discovery",
+      "years": "1936",
+      "place": "Wuppertal, North Rhine-Westphalia, Germany",
+      "lat": 51.264,
+      "lon": 7.178,
+      "summary": "Wikipedia places the discovery at Elberfeld. The pin is the Wuppertal city boundary center, not a factory."
     }
   ],
   "sources": [
@@ -188,6 +204,30 @@
       "title": "Arms Control Association CBW status",
       "publisher": "Arms Control Association",
       "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tabun (nerve agent)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tabun_(nerve_agent)",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Schedule 1",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirms all declared chemical weapons stockpiles verified as destroyed, 7 July 2023",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
       "accessed": "2026-11-29"
     }
   ],
@@ -318,5 +358,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says tabun was the first nerve agent discovered, by Gerhard Schrader in late December 1936 while he was working on insecticides for IG Farben at Elberfeld. It says Germany stockpiled it and did not use it in the war. OPCW lists tabun as a Schedule 1 chemical. The tabun page says production and storage have been regulated by the Chemical Weapons Convention since 1997. It does not give a destruction year of its own. The 7 July 2023 OPCW announcement says all declared chemical-weapon stockpiles were verified destroyed, and it does not name tabun. A factory site named on the Wikipedia page is not pinned."
 }

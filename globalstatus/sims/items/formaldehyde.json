@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "id": "formaldehyde",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Formaldehyde",
+  "class": "Chemical · industrial chemical",
+  "agent": "formaldehyde",
+  "color": "#3b82f6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial chemical, formaldehyde"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who breathe it or get it on skin or eyes"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card says breathing, skin, and swallowing"
+    },
+    {
+      "k": "Incubation",
+      "v": "the card says lung fluid follows the first corrosive effects; no clock"
+    },
+    {
+      "k": "Classification",
+      "v": "industrial chemical still covered by OSHA and EPA pages"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2026)"
+    }
+  ],
+  "overview": "Formaldehyde is an industrial chemical used to make resins and as a preservative and sterilizer. OSHA describes those uses in the present tense, and the EPA page updated 14 September 2026 still points to composite-wood emission standards. The ILO card of June 2012 says the vapour severely irritates the breathing passages and that the substance is carcinogenic to humans. It does not spread from person to person.",
+  "affects": "The ILO card says it is severely irritating to the eyes and skin, and that the vapour is severely irritating to the breathing passages. It says fluid in the lungs may follow the first corrosive effects on the eyes and upper airway. It says repeated contact may inflame the skin and the upper airway, and that the substance is carcinogenic to humans. No dose is repeated.",
+  "details": "Wikipedia says Aleksandr Butlerov, a Russian chemist, discovered formaldehyde in 1859. The method is not described. OSHA's overview says formaldehyde is common in the chemical industry, used as a preservative in medical laboratories, as an embalming fluid, as a sterilizer, and to make resins for particle board, plywood, foam insulation, and textiles. That page has no survey date. The EPA formaldehyde page was updated 14 September 2026 and points to emission standards for composite wood. The opened EPA page does not itself list symptoms. The ILO card is dated June 2012 and covers a water solution. An EPA fact sheet updated January 2000 says a foam insulation product was banned in 1982. That ban is not a ban of the chemical. STATUS_AS_OF is 2026 because the EPA page was updated then. The ILO card says it is carcinogenic to humans. The 2000 EPA sheet calls it a probable human carcinogen and cites limited human studies on lung and nasopharyngeal cancer. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists cough, sore throat, and burning behind the breastbone",
+    "The same card lists headache and shortness of breath",
+    "The same card lists skin redness, pain, and burns",
+    "The same card lists watering eyes, redness, pain, and severe eye burns",
+    "The same card lists mouth and throat burns, nausea, abdominal pain, and collapse if swallowed",
+    "The card says repeated contact may cause dermatitis and skin allergy"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "People breathe the vapour",
+    "Skin contact and swallowing are named on the ILO card",
+    "OSHA says it is used in resins, labs, embalming, and sterilizing",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, a half-upright position, and immediate medical care",
+    "The card says artificial respiration may be needed, and a doctor directs care",
+    "Rinse skin, then wash with soap and water",
+    "Rinse the eyes with water",
+    "Rinse the mouth and do not induce vomiting"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "The card says to use breathing protection or ventilation",
+    "Avoid skin and eye contact",
+    "Wash skin with soap and water",
+    "Get medical care immediately"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists cough, sore throat, and burning behind the breastbone."
+    },
+    {
+      "id": "burns",
+      "label": "Burns",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists skin burns and severe eye burns."
+    },
+    {
+      "id": "airway",
+      "label": "Airway",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says the vapour severely irritates the breathing passages."
+    },
+    {
+      "id": "later-lung-injury",
+      "label": "Later lung injury",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says fluid in the lungs may follow the first corrosive effects. No hour count is given."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The card says the substance is carcinogenic to humans."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Formaldehyde",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Formaldehyde",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0695, Formaldehyde, June 2012",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0695.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Formaldehyde overview",
+      "publisher": "OSHA",
+      "url": "https://www.osha.gov/formaldehyde",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Formaldehyde, updated 14 September 2026",
+      "publisher": "U.S. EPA",
+      "url": "https://www.epa.gov/formaldehyde",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Formaldehyde fact sheet, updated January 2000",
+      "publisher": "U.S. EPA",
+      "url": "https://www.epa.gov/sites/default/files/2016-09/documents/formaldehyde.pdf",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Butlerov 1859",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Wikipedia says Butlerov discovered it in 1859. No second page confirms that, and no city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Workplace card",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The ILO card of June 2012 describes irritation and cancer. No city."
+    },
+    {
+      "id": "s3",
+      "label": "OSHA overview",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "OSHA says it is common in the chemical industry. The page has no date and no city."
+    },
+    {
+      "id": "s4",
+      "label": "EPA 2026",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The EPA page updated 14 September 2026 points to composite-wood standards. No city."
+    },
+    {
+      "id": "s5",
+      "label": "Foam product 1982",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "An EPA fact sheet says a foam insulation product was banned in 1982. That is not a city."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Formaldehyde",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Formaldehyde",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0695, Formaldehyde, June 2012",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0695.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Formaldehyde overview",
+        "publisher": "OSHA",
+        "url": "https://www.osha.gov/formaldehyde",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

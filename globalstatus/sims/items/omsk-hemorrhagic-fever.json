@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "id": "omsk-hemorrhagic-fever",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Omsk hemorrhagic fever",
+  "class": "Tick-borne virus of people and muskrats in western Siberia",
+  "agent": "Omsk hemorrhagic fever virus",
+  "color": "#a855f7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Tick-borne viral hemorrhagic illness in western Siberia"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Hunters, trappers, and others in rural western Siberia. CDC says the disease is rare"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Tick bite or contact with blood, feces, or urine of an infected animal (CDC). No dose is published"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No treatment and no vaccine for this disease (CDC, 25 January 2024)"
+    },
+    {
+      "k": "Classification",
+      "v": "Tick-borne flavivirus (CDC, 25 January 2024)"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Russia · 1947"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Omsk hemorrhagic fever is a rare tick-borne viral illness in western Siberia. A CDC page dated 25 January 2024 says people cannot spread it to each other and that there is no treatment or vaccine for it. A review dated 25 February 2025 says it continues to cause illnesses each year.",
+  "affects": "CDC says the illness can include chills, fever, headache, severe body aches, vomiting, and later diarrhea and bleeding. The same page says most people recover after 1 or 2 weeks, and that some have a second wave with fever and brain swelling in the third week.",
+  "details": "Omsk hemorrhagic fever was identified between 1945 and 1947 in Omsk, Russia, according to a CDC page dated 25 January 2024. A second review, published on 15 February 2025, says cases were detected in 1944 and that the first strain was isolated in 1947. The CDC page says the disease occurs in the Omsk, Novosibirsk, Kurgan, and Tyumen regions and does not spread between people. That page says there is no treatment or vaccine for this disease, and that most people recover after 1 or 2 weeks. The 25 February 2025 review says illnesses continue each year.",
+  "symptoms": [
+    "Chills",
+    "Fever",
+    "Headache",
+    "Severe body aches",
+    "Vomiting",
+    "Diarrhea",
+    "Bleeding from the nose, eyes, or rectum",
+    "Brain swelling in a second wave"
+  ],
+  "transmission": [
+    "CDC says people get it from a tick bite or from blood, feces, or urine of an infected animal, usually a rodent",
+    "CDC names the muskrat, the water vole, and the narrow-skulled vole",
+    "CDC says people cannot spread it to each other",
+    "CDC says spread without direct tick or rodent contact is unusual",
+    "A 25 February 2025 review says no spread between people has been recorded"
+  ],
+  "treatment": [
+    "CDC says there is currently no treatment",
+    "CDC says there is no vaccine for this disease",
+    "CDC says most people fully recover after 1 or 2 weeks",
+    "The 25 February 2025 review says care is supportive and there is no cure",
+    "Drug names and laboratory test methods are not copied"
+  ],
+  "protective": [
+    "CDC says prevent tick bites in rural areas of western Siberia",
+    "CDC says avoid contact with muskrats, voles, and sick or dead animals",
+    "CDC says hunters, campers, forest workers, farmers, and muskrat trappers are at higher risk",
+    "CDC says there is no vaccine for this disease",
+    "Product formulas are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "CDC says infection follows a tick bite or contact with an infected animal. No dose is published."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "A CDC table dated 15 April 2024 says symptoms start in 3 to 8 days. A February 2025 review says 3 to 7 days."
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "3–4 days after exposure",
+      "zone": "exposure",
+      "text": "CDC says diarrhea and bleeding can follow 3 or 4 days after the first symptoms. That interval is not an incubation period."
+    },
+    {
+      "id": "recovery-window",
+      "label": "Recovery window",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "CDC says most people recover after 1 or 2 weeks. The February 2025 review says fever can last 8 to 15 days."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No single death rate is stored. CDC says about 5 to 30 of 1,000 people die. A February 2025 review states 0.5 to 3 percent and 0.4 to 2.4 percent."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "1947 identification in Omsk",
+      "years": "1947",
+      "place": "Omsk, Russia",
+      "lat": 54.983,
+      "lon": 73.3745,
+      "summary": "CDC says identification was between 1945 and 1947 in Omsk. The stored year is 1947 from a February 2025 review, not an average. The pin is city relation 3442814."
+    },
+    {
+      "name": "2004 Nazyvaevsk muskrat isolate",
+      "years": "2004",
+      "place": "Nazyvaevsk, Omsk Oblast, Russia",
+      "lat": 55.5649,
+      "lon": 71.3494,
+      "summary": "A 15 February 2025 review lists a muskrat isolate at Nazyvaevsk locality. The pin is town way 132503726, not a laboratory."
+    },
+    {
+      "name": "1990 Ust-Tarka muskrat isolate",
+      "years": "1990",
+      "place": "Ust-Tarka, Novosibirsk Oblast, Russia",
+      "lat": 55.5639,
+      "lon": 75.706,
+      "summary": "The same review lists a 1990 muskrat isolate at Ust-Tarka. The pin is town way 111293723."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About Omsk Hemorrhagic Fever, 25 January 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/omsk-fever/about/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Viral Hemorrhagic Fevers, 15 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/viral-hemorrhagic-fevers/about/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Omsk hemorrhagic fever virus: review of the biology, ecology, and disease associated with a historic tick-borne pathogen, 25 February 2025",
+      "publisher": "Infectious Diseases and Immunity",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277590/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Omsk Hemorrhagic Fever Virus: A Comprehensive Review from Epidemiology to Diagnosis and Treatment, 15 February 2025",
+      "publisher": "Microorganisms",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11858464/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Identification",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the disease was identified between 1945 and 1947 in Omsk, Russia. The pin is the city relation, not an oblast boundary. A February 2025 review says the virus was first identified in 1947."
+    },
+    {
+      "id": "s2",
+      "label": "Nazyvaevsk",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "A review published on 15 February 2025 lists a 2004 muskrat isolate at Nazyvaevsk locality in the Omsk region. The pin is the town, not a laboratory."
+    },
+    {
+      "id": "s3",
+      "label": "Ust-Tarka",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The same review lists a 1990 muskrat isolate at Ust-Tarka in the Novosibirsk region. The pin is the town."
+    },
+    {
+      "id": "s4",
+      "label": "Still present",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The 25 February 2025 review says illnesses continue each year. CDC, on 25 January 2024, still limits the disease to four western Siberian regions and says people cannot spread it to each other."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Omsk Hemorrhagic Fever, 25 January 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/omsk-fever/about/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Viral Hemorrhagic Fevers, 15 April 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/viral-hemorrhagic-fevers/about/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Omsk hemorrhagic fever virus: review of the biology, ecology, and disease associated with a historic tick-borne pathogen, 25 February 2025",
+        "publisher": "Infectious Diseases and Immunity",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277590/",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "First identification",
+        "years": "1947",
+        "place": "Omsk, Russia",
+        "lat": 54.9830067,
+        "lon": 73.3745224,
+        "summary": "CDC says the disease was identified between 1945 and 1947 in Omsk, Russia. The pin is OpenStreetMap place=city relation 3442814, not the administrative boundary."
+      }
+    ],
+    "possession": []
+  }
+}

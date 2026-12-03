@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "id": "hepatitis-a",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Hepatitis A",
+  "class": "Fecal-oral viral illness. It spreads from person to person.",
+  "agent": "Hepatitis A virus",
+  "color": "#14b8a6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Liver illness caused by the hepatitis A virus, spread by stool contamination"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone not vaccinated or previously infected, especially where sanitation is poor"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed in food or water, or through close contact with an infected person"
+    },
+    {
+      "k": "Incubation",
+      "v": "WHO, usually 14 to 28 days. CDC weeks and a 15 to 50 day range are not merged"
+    },
+    {
+      "k": "Illness",
+      "v": "CDC, usually less than 2 months. Longer illness up to 6 months is not merged"
+    },
+    {
+      "k": "Burden",
+      "v": "CDC reported 1648 United States cases in 2023 and estimates around 3300. Not merged"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccination can prevent it. There is no specific antiviral treatment"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Hepatitis A is still circulating, and CDC pages reviewed 27 October 2026 still describe cases. The WHO fact sheet is dated 28 July 2026 and still gives a yearly death estimate. It spreads from person to person and does not become a chronic infection.",
+  "affects": "The virus enters through the mouth and inflames the liver. Most people recover completely, and a past infection protects against getting it again.",
+  "details": "Hepatitis A is a liver illness caused by the hepatitis A virus. It spreads when a person swallows the virus in contaminated food or water or through close contact with an infected person.",
+  "symptoms": [
+    "Fever",
+    "Tiredness",
+    "Loss of appetite",
+    "Nausea, stomach pain, or diarrhea",
+    "Dark urine",
+    "Yellow skin or eyes",
+    "Joint pain",
+    "Often none, especially in young children"
+  ],
+  "transmission": [
+    "Swallowing food or water contaminated by stool",
+    "Close person-to-person contact, including sexual contact",
+    "Food prepared by an infected person who did not wash their hands",
+    "People without symptoms can still spread the virus",
+    "Casual contact does not spread it, on the WHO page"
+  ],
+  "treatment": [
+    "No specific antiviral treatment",
+    "Rest, food, and fluids",
+    "Medicine names are not copied",
+    "Recovery can take weeks or months, and those spans are not turned into days",
+    "Vaccination can prevent infection"
+  ],
+  "protective": [
+    "Vaccination is the best protection",
+    "Wash hands after using the bathroom and before preparing food",
+    "Drink safe water and eat safe food",
+    "Shot schedules and product names are not copied",
+    "WHO says no vaccine is licensed for children younger than 1 year"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People get infected by swallowing the virus in food, drinks, or water, or through close contact with an infected person. Casual contact does not spread it, on the WHO page."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "WHO says usually 14 to 28 days. CDC basics say 2 to 7 weeks. The clinical page says an average of 28 days, range 15 to 50. Weeks are not turned into days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Illness usually lasts less than 2 months on the CDC pages. Less than is a bound."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "There is no specific antiviral treatment. Care is rest, food, and fluids."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Hepatitis A, 28 July 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hepatitis A Basics, reviewed 27 October 2026, updated 29 August 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hepatitis-a/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Hepatitis A, reviewed 27 October 2026, updated 29 August 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hepatitis-a/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The virus spreads when someone swallows it in contaminated food or water or through close contact, including sexual contact. Casual contact does not spread it. People without symptoms can still spread it."
+    },
+    {
+      "id": "s2",
+      "label": "Timing lines",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says incubation is usually 14 to 28 days. CDC basics say 2 to 7 weeks. The clinical page says an average of 28 days, range 15 to 50 days. Weeks are not turned into days. Spread can begin up to 2 weeks before symptoms. Up to is a bound. The lines are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Child figures",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says only 10 percent of infected children under 6 develop jaundice. The clinical page says 70 percent of infections in children younger than 6 have no symptoms. Those lines are not merged. Adults have symptoms more often than children."
+    },
+    {
+      "id": "s4",
+      "label": "Still present",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages reviewed 27 October 2026 still describe outbreaks since 2016 in multiple states. States are not pinned. WHO names a 1988 outbreak in Shanghai of about 300000 people. About is kept. One city is not enough for history rows, so it is not pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Hepatitis A, 28 July 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Hepatitis A Basics, reviewed 27 October 2026, updated 29 August 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hepatitis-a/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Hepatitis A, reviewed 27 October 2026, updated 29 August 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hepatitis-a/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

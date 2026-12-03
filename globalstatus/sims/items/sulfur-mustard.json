@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Schedule 1 chemical under the Chemical Weapons Convention; banned for warfare"
+    },
+    {
+      "k": "Origin",
+      "v": "United Kingdom · 1860"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
     }
   ],
   "overview": "Sulfur mustard is an oily liquid that can form a vapor. It was first used as a chemical weapon by German forces near Ypres in July 1917 and was later used in other conflicts including the Iran-Iraq War. It causes delayed blistering of skin and mucous membranes and does not spread from person to person.",
@@ -199,6 +207,24 @@
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Ypres",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Sulfur mustard",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sulfur_mustard",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Schedule 1",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -354,5 +380,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "The same page says the German army first used it in combat near Ypres, Belgium, on 12 July 1917, and that the Allies first used captured German shells at Cambrai in November 1917. OPCW lists mustard gas as a Schedule 1 chemical. On 7 July 2023 OPCW said declared chemical-weapon stockpiles had been verified destroyed. That announcement does not name mustard by itself, and it says old and abandoned weapons still had to be recovered."
 }

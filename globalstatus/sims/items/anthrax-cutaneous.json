@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "id": "anthrax-cutaneous",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Cutaneous anthrax",
+  "class": "Most common anthrax form, a skin infection from animal products",
+  "agent": "Bacillus anthracis",
+  "color": "#3b82f6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial skin infection, the most common anthrax form"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People handling infected animals or wool, hides, or hair"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Spores enter a cut or scrape on the skin"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC clinical page: usually 1 to 7 days after exposure"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Human vaccine exists for selected work; antibiotics treat illness"
+    },
+    {
+      "k": "Classification",
+      "v": "Least deadly anthrax form; ECDC says over 95% of cases"
+    },
+    {
+      "k": "Case fatality",
+      "v": "CDC: up to 20% die untreated; almost all survive with antibiotics"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Cutaneous anthrax is a Bacillus anthracis skin infection. CDC says it is the most common and least deadly form and that it follows contact with infected animals or contaminated wool, hides, or hair. WHO says the disease is present in most of the world and that a skin bump can rapidly become a black sore.",
+  "affects": "Spores that enter a break in the skin cause a local skin infection. CDC describes itchy bumps that become a painless sore with a black center, usually on the head, neck, forearms, or hands, with swelling around the sore.",
+  "details": "Cutaneous anthrax is the skin form of infection with Bacillus anthracis. CDC, on a page dated 4 February 2026, says it is the most common form and the least deadly, and that spores enter a cut or scrape when a person handles infected animals or wool, hides, or hair. A CDC clinical page dated 5 February 2026 says infection usually develops 1 to 7 days after exposure, that up to 20% of people die without treatment, and that almost all patients survive with appropriate antibiotic treatment. A WHO Europe question-and-answer page dated 18 November 2016 says an itchy bump rapidly becomes a black sore and that there is a small risk of infection from another person's skin lesions, while the CDC clinical page says anthrax is not contagious. ECDC says skin anthrax accounts for more than 95% of cases and is the least severe form. The status year follows the 2026 CDC pages. The WHO page is dated 2016 and still describes the disease as present.",
+  "symptoms": [
+    "Itchy small blisters or bumps",
+    "Painless sore with a black center, often on the face, neck, arms, or hands",
+    "Swelling around the sore",
+    "Headache, muscle aches, fever, or vomiting in some people, as WHO describes"
+  ],
+  "transmission": [
+    "Handling infected animals or contaminated wool, hides, or hair",
+    "Spores enter through a cut, scrape, or other break in the skin",
+    "WHO says cutaneous lesions carry a small risk of direct infection of another person",
+    "CDC's clinical page says anthrax is not contagious, and that statement is not merged with WHO",
+    "ECDC says people at risk are those in close contact with animals or animal products"
+  ],
+  "treatment": [
+    "CDC says appropriate antibiotic treatment means almost all patients survive",
+    "WHO says anthrax responds to antibiotics prescribed by a medical professional",
+    "WHO says hospitalization is required for human anthrax cases",
+    "ECDC says antibiotic treatment is effective if given early",
+    "Opened pages are not used here for drug names or course lengths"
+  ],
+  "protective": [
+    "Do not handle animals that are sick or have died suddenly, or their meat and hides",
+    "CDC says people in higher-risk jobs may be recommended an anthrax vaccine before exposure",
+    "See a healthcare provider immediately after a possible exposure",
+    "WHO says human vaccine is in limited supply and is mainly for selected occupational use",
+    "ECDC says prevention includes correct disposal of dead animals and vaccination of people at risk"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "skin-exposure",
+      "label": "Skin exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Spores enter a break in the skin during contact with an infected animal or with wool, hides, or hair."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1–7 days after exposure",
+      "zone": "care",
+      "text": "CDC says cutaneous infection usually develops 1 to 7 days after exposure."
+    },
+    {
+      "id": "black-sore",
+      "label": "Black sore",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "WHO says an itchy bump rapidly becomes a black sore. CDC describes swelling around a painless black sore."
+    },
+    {
+      "id": "other-symptoms",
+      "label": "Other symptoms",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "WHO says some people then develop headache, muscle aches, fever, and vomiting. No separate day count is given."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says up to 20% die without treatment and almost all survive with antibiotics. Day 7 is only the incubation bound. No day-to-death count is published."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Anthrax, 4 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/anthrax/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Anthrax, 5 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/anthrax/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Anthrax questions and answers, 18 November 2016",
+      "publisher": "WHO Regional Office for Europe",
+      "url": "https://www.who.int/europe/news-room/questions-and-answers/item/anthrax",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Anthrax",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/anthrax",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Exposure",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A person with a cut handles an infected animal or contaminated wool, hide, or hair, and spores enter the skin."
+    },
+    {
+      "id": "s2",
+      "label": "Lower bound",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC's lower figure for when cutaneous infection usually develops. The page does not describe a separate day-1 event."
+    },
+    {
+      "id": "s3",
+      "label": "Usual onset",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC's usual upper figure for onset. The described picture is a black sore with swelling, often on the head, neck, arms, or hands."
+    },
+    {
+      "id": "s4",
+      "label": "Care",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says hospitalization is required and that antibiotics are prescribed by a clinician. No recovery-day count is published."
+    },
+    {
+      "id": "s5",
+      "label": "Survival",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says almost all treated patients survive and up to 20% die if untreated. No later day number is published."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Anthrax, 4 February 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/anthrax/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Anthrax, 5 February 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/anthrax/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Anthrax questions and answers, 18 November 2016",
+        "publisher": "WHO Regional Office for Europe",
+        "url": "https://www.who.int/europe/news-room/questions-and-answers/item/anthrax",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

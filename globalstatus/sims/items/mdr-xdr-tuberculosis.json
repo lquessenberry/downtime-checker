@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "id": "mdr-xdr-tuberculosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Multidrug-resistant and extensively drug-resistant tuberculosis",
+  "class": "Tuberculosis bacteria that no longer respond to the usual main medicines",
+  "agent": "Mycobacterium tuberculosis",
+  "color": "#ef4444",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Drug-resistant form of tuberculosis, including multidrug-resistant and extensively drug-resistant disease"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in virtually every country; extensively drug-resistant disease is reported in more than 100 countries"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing air that carries resistant tuberculosis bacteria"
+    },
+    {
+      "k": "Illness length",
+      "v": "CDC says treatment can take months or years"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No separate vaccine is named; treatment uses different medicines and must be finished"
+    },
+    {
+      "k": "Classification",
+      "v": "Airborne bacterial disease that is harder to cure than usual tuberculosis"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Multidrug-resistant tuberculosis is tuberculosis that no longer responds to the usual main medicines, and extensively drug-resistant tuberculosis resists still more of them. WHO, on a fact sheet dated 12 November 2026, calls multidrug-resistant tuberculosis a public health crisis. A CDC fact sheet dated 31 August 2026 says it has been reported in virtually every country and that extensively drug-resistant tuberculosis has been reported in more than 100 countries.",
+  "affects": "The bacteria still cause tuberculosis, most often in the lungs, but usual medicines no longer kill them. CDC says people with multidrug-resistant or extensively drug-resistant disease have a greater risk of severe illness and death. WHO says extensively drug-resistant disease leaves very limited treatment options.",
+  "details": "A CDC page dated 21 December 2023 says multidrug-resistant tuberculosis is resistant to two or more of the main tuberculosis medicines, and that extensively drug-resistant tuberculosis is a rare form resistant to nearly all medicines used to treat tuberculosis. A CDC fact sheet dated 31 August 2026 says about 390,000 people became sick in 2024 with multidrug-resistant tuberculosis or a related resistant form and that an estimated 150,000 people died, and those two counts are not turned into a rate. That fact sheet says multidrug-resistant tuberculosis has been reported in virtually every country and extensively drug-resistant tuberculosis in more than 100 countries. A CDC surveillance page dated 19 December 2025 says the United States reported 115 multidrug-resistant cases in 2024, of which 12 were pre-extensively drug-resistant and 5 were extensively drug-resistant, and that count is separate from the global figures.",
+  "symptoms": [
+    "Prolonged cough, sometimes with blood, as the WHO tuberculosis fact sheet describes for tuberculosis disease",
+    "Chest pain",
+    "Fever and night sweats",
+    "Weakness, fatigue, and weight loss",
+    "The opened pages do not list a separate symptom set for the resistant forms"
+  ],
+  "transmission": [
+    "CDC says resistant tuberculosis spreads the same way as other tuberculosis, through the air",
+    "A person with disease of the lungs or throat puts bacteria into the air by coughing, speaking, or singing",
+    "CDC says the bacteria can stay in the air for several hours and spread more easily indoors",
+    "People can be infected by spending time with someone who has drug-resistant tuberculosis disease",
+    "Inactive infection is not described on these pages as a spreading form"
+  ],
+  "treatment": [
+    "CDC says special medicines are required and that treatment can take months or years",
+    "WHO says multidrug-resistant tuberculosis is treatable and curable with other medicines",
+    "The course must be completed, because stopping early is how resistance develops",
+    "CDC says care should come from a tuberculosis expert",
+    "Opened pages are not used here for medicine names or day-by-day schedules"
+  ],
+  "protective": [
+    "CDC says the main prevention is to take all tuberculosis medicines exactly as prescribed",
+    "Do not stop treatment early",
+    "Tell a clinician if the medicines cannot be taken",
+    "People who have spent time with someone who has drug-resistant tuberculosis should seek care",
+    "WHO says only about two in five people with multidrug-resistant tuberculosis accessed treatment in 2025"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC says a person can breathe in resistant tuberculosis bacteria from someone with lung or throat disease who coughs, speaks, or sings."
+    },
+    {
+      "id": "infection",
+      "label": "Infection",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The opened pages do not give a day count from breathing in the bacteria to the start of illness."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Illness can look like other tuberculosis, with a long cough, fever, night sweats, and weight loss. No separate day count is published."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says treatment uses special medicines and can take months or years. Those words are not converted into a day count."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says people with these forms have a greater risk of severe illness and death. No day from first symptom to death is published."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Tuberculosis fact sheet, 12 November 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Drug-Resistant Tuberculosis Disease, 21 December 2023",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tb/about/drug-resistant.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Drug-resistant Tuberculosis Fact Sheet, 31 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/global-hiv-tb/php/resources/drug-resistant-tb-factsheet.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "TB by Drug Resistance, 1993-2024, 19 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tb-surveillance-report-2024/data/drug-resistance.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tackling the drug-resistant TB crisis",
+      "publisher": "WHO",
+      "url": "https://www.who.int/activities/tackling-the-drug-resistant-tb-crisis",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Shared air",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A person with drug-resistant tuberculosis of the lungs or throat coughs, speaks, or sings, and CDC says the bacteria enter the air."
+    },
+    {
+      "id": "s2",
+      "label": "Indoor spread",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the bacteria can remain in the air for several hours and spread more readily indoors than outdoors. No outbreak day number is published."
+    },
+    {
+      "id": "s3",
+      "label": "New infection",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Another person who spends time nearby can breathe in the resistant bacteria. The pages do not give a day when that infection becomes illness."
+    },
+    {
+      "id": "s4",
+      "label": "Illness elsewhere",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC's 2026 fact sheet says multidrug-resistant tuberculosis has been reported in virtually every country. That is not one dated outbreak."
+    },
+    {
+      "id": "s5",
+      "label": "Continued spread",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says that in 2025 only about two in five people with multidrug-resistant tuberculosis accessed treatment. No control-day count is published."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Tuberculosis fact sheet, 12 November 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Drug-Resistant Tuberculosis Disease, 21 December 2023",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/tb/about/drug-resistant.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Drug-resistant Tuberculosis Fact Sheet, 31 August 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/global-hiv-tb/php/resources/drug-resistant-tb-factsheet.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

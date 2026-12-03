@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "id": "rsv",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Respiratory syncytial virus (RSV)",
+  "class": "Common respiratory virus that is usually mild and can be severe in infants and older adults.",
+  "agent": "Respiratory syncytial virus",
+  "color": "#be185d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Respiratory syncytial virus, a common respiratory virus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone; severe illness is more likely in infants, older adults, and people with heart or lung disease"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Droplets, close contact, or a contaminated surface then the face"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC: usually 4 to 6 days; WHO: usually between day 4 and day 7"
+    },
+    {
+      "k": "Illness length",
+      "v": "CDC: most infections go away on their own in a week or two"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Immunizations protect some infants and adults; no routine antiviral medicine"
+    },
+    {
+      "k": "Classification",
+      "v": "Common respiratory virus that can cause bronchiolitis and pneumonia"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "RSV is a common virus that usually causes a mild cold-like illness. Infants and some older adults can become seriously ill and need hospital care. It still spreads each fall and winter, and immunizations can protect some people at higher risk.",
+  "affects": "CDC says RSV infects the nose, throat, airways, and lungs. It can inflame the small airways, which is called bronchiolitis, and it can cause pneumonia. WHO says severe lung illness can lower oxygen in the body and can sometimes cause death.",
+  "details": "A CDC page dated 30 December 2025 says RSV is a common respiratory virus that usually causes mild cold-like illness, that it is the most common cause of bronchiolitis and pneumonia in children younger than 1 year, and that immunizations are recommended for infants, some young children, and some adults. A CDC page dated 20 February 2026 says people are usually contagious for 3 to 8 days and may be contagious a day or two before symptoms, and that some infants and people with weakened immune systems can spread the virus for 4 weeks or longer. The illness is still circulating as of 2026 because CDC pages dated February 2026 still describe current seasonal infection, and there is no antiviral medicine routinely recommended.",
+  "symptoms": [
+    "Runny nose",
+    "Congestion",
+    "Cough",
+    "Sneezing",
+    "Fever",
+    "Wheezing",
+    "Decreased appetite",
+    "In very young infants, irritability, less activity, or trouble breathing"
+  ],
+  "transmission": [
+    "CDC says it spreads when a person with RSV coughs or sneezes nearby",
+    "It also spreads by direct contact, such as kissing a child's face, and by touching a contaminated surface and then the face",
+    "People may be contagious a day or two before symptoms start and are usually contagious for 3 to 8 days",
+    "Some infants and people with weak immunity can spread the virus for 4 weeks or longer",
+    "CDC says nearly all children get RSV before their second birthday, and repeat infections can occur throughout life"
+  ],
+  "treatment": [
+    "CDC says antiviral medicine is not routinely recommended",
+    "Most infections go away in a week or two with rest and fluids",
+    "People who are seriously ill may need oxygen or other support in a hospital",
+    "Fever and pain medicines may be used, and CDC says one fever medicine must not be given to children",
+    "Drug names are not copied"
+  ],
+  "protective": [
+    "CDC recommends immunizations for infants, some young children, and some adults at higher risk",
+    "WHO describes a vaccine given late in pregnancy and an antibody product for infants",
+    "Cover coughs and sneezes, and wash hands",
+    "Stay home when sick",
+    "Clean surfaces that people touch often"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says RSV spreads by coughs, sneezes, close contact, or touching a contaminated surface and then the face."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC says symptoms usually appear within 4 to 6 days. WHO says usually between day 4 and day 7."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says most infections go away on their own in a week or two. That span is not converted into a single day count."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says antiviral medicine is not routinely recommended. Serious illness may need oxygen or other support in a hospital."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About RSV, 30 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rsv/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms and Care of RSV, 20 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rsv/symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "How RSV Spreads, 20 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rsv/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Surveillance of RSV, 23 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rsv/php/surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Respiratory syncytial virus (RSV), 19 December 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/respiratory-syncytial-virus-(rsv)",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Common virus",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says RSV is a common virus that usually causes mild illness and is hard to tell apart from a cold, flu, or COVID-19. No first city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Childhood infection",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says nearly all children get RSV before their second birthday. Repeat infections can occur throughout life and are often mild."
+    },
+    {
+      "id": "s3",
+      "label": "Season",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says that in most of the United States the season starts in the fall and peaks in the winter. WHO says temperate climates tend to see epidemics in late fall and winter."
+    },
+    {
+      "id": "s4",
+      "label": "Current season",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages dated February 2026 still describe RSV as a current seasonal infection. Immunizations are recommended for some infants and some adults, and the virus still circulates."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About RSV, 30 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rsv/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms and Care of RSV, 20 February 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rsv/symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "How RSV Spreads, 20 February 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rsv/causes/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

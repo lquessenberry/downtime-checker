@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "id": "histoplasmosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Histoplasmosis",
+  "class": "Fungal lung infection that does not spread from person to person.",
+  "agent": "Histoplasma capsulatum",
+  "color": "#f43f5e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Fungal lung infection caused by Histoplasma"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone exposed; severe illness is more likely with weak immunity, over age 55, or in infants"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing in spores from soil or from bird or bat droppings"
+    },
+    {
+      "k": "Incubation",
+      "v": "3 to 17 days after breathing in the fungus"
+    },
+    {
+      "k": "Illness length",
+      "v": "Mild illness lasts a few days to a month; medicine, when needed, lasts 3 months to one year"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine on the opened pages; severe illness is treated with antifungal medicine"
+    },
+    {
+      "k": "Classification",
+      "v": "Fungal infection that does not spread from person to person"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Panama · 1905"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Histoplasmosis is a lung infection caused by breathing in spores of the fungus Histoplasma. Most people who breathe in the spores do not get sick, and the illness does not spread from person to person. It still occurs, and severe infection is treated with antifungal medicine.",
+  "affects": "CDC says it is a pneumonia that can become a long-term lung infection, especially when immunity is weak, and that it can rarely reach the brain and spinal cord. After spores enter the lungs they can travel to lymph nodes and other parts of the body. A possible later eye complication, presumed ocular histoplasmosis syndrome, can cause vision loss.",
+  "details": "In 1905, Samuel Taylor Darling identified a microorganism in an autopsy specimen while studying malaria during construction of the Panama Canal, and he named it Histoplasma capsulatum, according to an Emerging Infectious Diseases etymology page. The journal paper cited on that page is from 1906, which is the publication year and not a second discovery year. A CDC page reviewed 3 November 2026 says histoplasmosis is a lung infection caused by breathing in spores of the fungus Histoplasma, that most people who breathe in the spores do not get sick, and that illness can range from mild to life-threatening. The same page says symptoms usually appear 3 to 17 days after breathing in the fungus, that the fungus lives in soil and in bird and bat droppings mixed into soil, and that the illness does not spread between people or between people and pets. A CDC causes page reviewed 29 October 2026 says outbreaks are rare and that 105 outbreaks were reported from 1938 to 2013, and the illness is still circulating as of 2026 because the November 2026 CDC pages still describe current infection.",
+  "symptoms": [
+    "Fever",
+    "Cough",
+    "Fatigue",
+    "Chills",
+    "Headache",
+    "Chest pain",
+    "Body aches",
+    "In severe illness, infection beyond the lungs, or vision loss from a later eye complication"
+  ],
+  "transmission": [
+    "People get it by breathing in spores from soil, or from bird or bat droppings mixed into soil",
+    "Spores enter the air when contaminated soil is disturbed",
+    "In the United States the fungus mainly lives in the central and eastern states",
+    "CDC says it does not spread between people or between people and pets",
+    "Outbreaks are rare, and 105 were reported from 1938 to 2013"
+  ],
+  "treatment": [
+    "Mild symptoms sometimes go away without treatment",
+    "CDC says antifungal medicine is used for severe or long-term lung infection, spread beyond the lungs, and meningitis",
+    "Treatment length can range from 3 months to one year",
+    "Antibiotics used for ordinary bacterial pneumonia do not treat this fungal illness",
+    "Medicine names are not copied"
+  ],
+  "protective": [
+    "The opened pages do not describe a vaccine",
+    "Avoid disturbing soil that contains bird or bat droppings",
+    "CDC says large amounts of bird or bat droppings should be cleaned up by professional companies",
+    "Where the fungus is common in the environment, it is hard to avoid breathing spores",
+    "People with weak immunity, adults over 55, and infants have a higher risk of severe illness"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "CDC says people get histoplasmosis by breathing in spores from soil or from bird or bat droppings. Most people who breathe in the spores do not get sick."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "3–17 days after exposure",
+      "zone": "site",
+      "text": "CDC About and Symptoms pages agree that symptoms usually appear 3 to 17 days after breathing in the fungus."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "CDC says most mild symptoms go away within a few days to a month. Severe illness is not common. Those spans are not turned into one day count."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "CDC says antifungal medicine is used for severe or long-term lung infection, spread beyond the lungs, and meningitis. Treatment can last 3 months to one year."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says death rates are generally around 5 percent. Hospitalized rates generally range from 5 percent to 7 percent."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Histoplasmosis, reviewed 3 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/histoplasmosis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Histoplasmosis, reviewed 3 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/histoplasmosis/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "How People Get Histoplasmosis, reviewed 29 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/histoplasmosis/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Facts and Stats About Histoplasmosis, reviewed 2 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/histoplasmosis/php/statistics/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Reducing Risk for Histoplasmosis, reviewed 3 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/histoplasmosis/prevention/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Etymologia: Histoplasma capsulatum, created 10 February 2021, reviewed 22 February 2021",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/27/3/et-2703_article",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Recognition",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "In 1905 Samuel Taylor Darling identified the organism during Panama Canal construction and named it Histoplasma capsulatum. The cited journal year 1906 is the publication year only. The canal is not pinned."
+    },
+    {
+      "id": "s2",
+      "label": "Outbreak record",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC says 105 outbreaks were reported from 1938 to 2013. Case counts by state on the map are not copied, and no city is pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Exposure pattern",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "CDC says around 60 to 90 percent of people living around the Mississippi and Ohio River valleys are exposed in their lifetime. That range is not a death rate. River valleys are not pinned."
+    },
+    {
+      "id": "s4",
+      "label": "Current illness",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "CDC pages reviewed in October and November 2026 still describe histoplasmosis as a current lung infection that does not spread from person to person."
+    },
+    {
+      "id": "s5",
+      "label": "Care today",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC says antifungal medicine is used when infection is severe, long-term, or has spread beyond the lungs. Medicine names are not copied."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Histoplasmosis, reviewed 3 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/histoplasmosis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Histoplasmosis, reviewed 3 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/histoplasmosis/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "How People Get Histoplasmosis, reviewed 29 October 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/histoplasmosis/causes/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

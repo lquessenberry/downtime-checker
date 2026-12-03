@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Category A bioterrorism agent (CDC); also causes natural foodborne botulism"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Botulinum toxin is produced by Clostridium botulinum and causes botulism, a paralytic illness. It is not transmitted from person to person. Natural cases usually result from improperly preserved food. The toxin has been studied as a potential biological agent because of its potency.",
@@ -193,6 +197,18 @@
       "publisher": "WHO",
       "url": "https://www.who.int/news-room/fact-sheets/detail/botulism",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Botulism, 26 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/botulism/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Botulinum toxin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Botulinum_toxin",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -316,5 +332,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Botulinum toxin is a poison made by Clostridium botulinum and related bacteria. CDC, on a page dated 26 February 2026, says the toxin attacks the nerves and can cause difficulty breathing, muscle paralysis, and death, and that botulism remains a rare illness. The same page says illness can follow a cosmetic or medical injection of the toxin. A WHO fact sheet dated 25 September 2023 says person-to-person transmission of botulism does not occur. Wikipedia says Justinus Kerner, a German physician, described sausage poisoning between 1817 and 1822, and that Émile van Ermengem confirmed a bacterial toxin after an outbreak in Ellezelles on 14 December 1895."
 }

@@ -31,6 +31,10 @@
     {
       "k": "Where it occurs",
       "v": "In soil and livestock in parts of Africa, Asia, Central and South America and Europe"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Anthrax is a serious infection caused by a bacterium that lives in soil as hardy spores. It most often affects grazing animals; people usually catch it from infected animals or animal products such as wool and hides. Inhalation anthrax happens when someone breathes spores in. It is rare, but it is the deadliest form. Anthrax is not contagious.",
@@ -147,6 +151,14 @@
       "lat": 38.9,
       "lon": -77.04,
       "summary": "Letters containing anthrax spores were mailed to news media offices and two US senators. Twenty-two people got anthrax, and five died. The response shaped modern US preparedness."
+    },
+    {
+      "name": "Woolsorter's disease linked",
+      "years": "1878",
+      "place": "Bradford, West Yorkshire, United Kingdom",
+      "lat": 53.7944,
+      "lon": -1.7519,
+      "summary": "Wikipedia says John Henry Bell, a Bradford doctor, showed in 1878 that woolsorter's disease and anthrax were the same. The pin is the city node, not a mill."
     }
   ],
   "sources": [
@@ -161,6 +173,36 @@
       "publisher": "WHO",
       "url": "https://www.who.int/health-topics/anthrax",
       "accessed": "2026-11-28"
+    },
+    {
+      "title": "Anthrax questions and answers, 18 November 2016",
+      "publisher": "WHO Regional Office for Europe",
+      "url": "https://www.who.int/europe/news-room/questions-and-answers/item/anthrax",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Anthrax",
+      "publisher": "WHO Regional Office for the Eastern Mediterranean",
+      "url": "https://www.emro.who.int/health-topics/anthrax",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Anthrax",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/anthrax",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "2001 - Anthrax in the United States - Update 14",
+      "publisher": "WHO",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2001_11_05-en",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Anthrax",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anthrax",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-28",
@@ -312,5 +354,6 @@
         "accessed": "2026-11-28"
       }
     ]
-  }
+  },
+  "details": "Inhalational anthrax is the lung form of infection with Bacillus anthracis. A WHO Europe question-and-answer page dated 18 November 2016 calls it the most severe and rarest human form and says inhalation anthrax cannot be transmitted from person to person. That page says the disease is present in most parts of the world. ECDC, whose page metadata gives an updated time of 10 November 2026, says spores can survive in the environment for decades and that lung anthrax has a 75% death rate. Wikipedia gives two discovery years for Robert Koch, 1875 in Wollstein and 1876 for showing the bacterium causes disease, so those years are not used as a single origin year."
 }

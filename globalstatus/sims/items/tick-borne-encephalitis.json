@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "id": "tick-borne-encephalitis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Tick-borne encephalitis",
+  "class": "Tick-borne viral illness. Not spread in the ordinary way from person to person.",
+  "agent": "Tick-borne encephalitis virus",
+  "color": "#6366f1",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Tick-borne encephalitis, a tick-borne viral illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected ticks in parts of Europe and Asia"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Tick bite is usual. Raw dairy and rare body-fluid routes are also named"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC says usually 7 to 14 days. ECDC says seven days on average. Not merged"
+    },
+    {
+      "k": "Illness length",
+      "v": "A second phase can follow about a week later on the CDC symptoms page"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "A vaccine exists. No medicine treats the infection. Names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Tick-borne viral illness. Ordinary person-to-person spread is not the route"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Subtype rates differ by page and are not merged"
+    },
+    {
+      "k": "Origin",
+      "v": "former Soviet Union · 1937"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Tick-borne encephalitis is a tick-borne viral illness that can inflame the brain. It is still present in parts of Europe and Asia. It is not spread in the ordinary way from person to person.",
+  "affects": "The virus can cause fever and headache, and some people later develop a second illness that affects the brain. Severity differs by subtype.",
+  "details": "Tick-borne encephalitis is a viral illness spread mainly by the bite of an infected tick. A CDC clinical page says the virus was discovered in the former Soviet Union in 1937. It occurs in parts of Europe and Asia and is not found in the United States. Many infections cause no symptoms, and some people develop a severe illness of the brain. No medicine treats the virus, though a vaccine can protect some people.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Vomiting",
+    "Weakness",
+    "Confusion",
+    "Seizures",
+    "Loss of coordination"
+  ],
+  "transmission": [
+    "Bite of an infected tick, the usual route",
+    "Raw milk or cheese from infected goats, sheep, or cows",
+    "Rarely, a transfusion, an organ transplant, or breastfeeding, on the CDC causes page",
+    "The ECDC page says direct person-to-person spread does not occur, apart from a breastfed child",
+    "Small rodents are the main reservoir animals on the ECDC page"
+  ],
+  "treatment": [
+    "No medicine treats the virus",
+    "Rest, fluids, and pain relief may ease some symptoms",
+    "Severe illness may need support for breathing, fluids, or brain swelling",
+    "A vaccine can prevent illness in some people",
+    "Vaccine brand names and dose schedules are not copied"
+  ],
+  "protective": [
+    "A vaccine is available for some people. Brand names are not copied",
+    "Avoid tick bites in forests during warmer months",
+    "Wear covering clothes and remove an attached tick promptly",
+    "Avoid raw milk and cheese where this virus occurs",
+    "Insect-product names are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are usually infected by the bite of an infected tick. Raw dairy, and rare transfusion, transplant, or breastfeeding, are also named."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "CDC pages say illness usually starts 7 to 14 days after a tick bite, with a range of about 4 to 28 days. The ECDC page says seven days on average, and up to 28 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Many people have no symptoms. Others have fever, headache, vomiting, and weakness. Some then develop a second, more severe illness about a week later."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "No medicine treats the virus. Rest, fluids, and pain relief may ease symptoms. Severe illness may need support for breathing, fluids, or brain swelling."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The clinical page gives about 1 to 2 percent, about 6 to 8 percent, and about 20 percent for three subtypes. The ECDC page gives different ranges."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Tick-borne Encephalitis Virus, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tick-borne-encephalitis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Tick-borne Encephalitis, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tick-borne-encephalitis/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tick-borne Encephalitis: Causes and How It Spreads, 15 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tick-borne-encephalitis/causes-and-spread/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Signs and Symptoms of Tick-borne Encephalitis, reviewed 22 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tick-borne-encephalitis/hcp/clinical-signs/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Factsheet on tick-borne encephalitis, last updated 22 January 2024",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/tick-borne-encephalitis/facts",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary contact",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The usual route is the bite of an infected tick. People are dead-end hosts. The CDC causes page also names raw dairy and, rarely, transfusion, transplant, or breastfeeding. The ECDC page names a breastfed child and does not call that ordinary contact."
+    },
+    {
+      "id": "s2",
+      "label": "Where it occurs",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC pages say the virus occurs from western and northern Europe to northern and eastern Asia, and not in the United States. The ECDC page places three subtypes in parts of Europe, Russia, China, and Japan. Those lists are not merged. Countries are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Death rates",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Clinical page: about 1 to 2 percent, about 6 to 8 percent, and about 20 percent for the European, Siberian, and Far Eastern subtypes. ECDC page: 0.5 to 2 percent, 1 to 3 percent, and up to 35 percent for those subtypes. These figures are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Subtypes",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The clinical page and the ECDC page both name European, Far Eastern, and Siberian subtypes. The ECDC page says 20 to 30 percent of European clinical cases have a second phase, and that the Far Eastern form is often a single phase. Those shares are not copied onto the other subtypes."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The clinical page says the virus was discovered in the former Soviet Union in 1937, and no city is named. CDC pages reviewed in June, July, and October 2026 still describe the illness. The ECDC page was last updated on 22 January 2024. That earlier date is not the status year."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Tick-borne Encephalitis Virus, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/tick-borne-encephalitis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Tick-borne Encephalitis, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/tick-borne-encephalitis/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Tick-borne Encephalitis: Causes and How It Spreads, 15 July 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/tick-borne-encephalitis/causes-and-spread/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

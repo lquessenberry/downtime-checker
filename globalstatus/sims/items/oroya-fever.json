@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "id": "oroya-fever",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Oroya fever",
+  "class": "Sand-fly bacterial illness. Not spread in the ordinary way from person to person.",
+  "agent": "Bartonella bacilliformis",
+  "color": "#7c3aed",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Oroya fever, the first phase of South American bartonellosis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected sand flies in Andean parts of three countries"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected sand fly. The fly genus is not the same on both pages"
+    },
+    {
+      "k": "Incubation",
+      "v": "Not given on the opened pages"
+    },
+    {
+      "k": "Illness pattern",
+      "v": "First phase is fever and severe anemia. Later skin phase can last months to years"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antibiotics are required. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Sand-fly bacterial illness. The later skin phase is the same infection"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Manual, may exceed 50 percent if untreated. CDC, up to 70 percent complications. Not merged"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Oroya fever is a sand-fly bacterial illness found in Andean parts of Colombia, Ecuador, and Peru. CDC pages dated in 2026 still describe it. It is not spread by ordinary cough or touch.",
+  "affects": "The bacteria can cause a sudden or slower fever with severe anemia. The manual says muscle and joint pain, severe headache, and sometimes confusion or coma may occur. A later skin phase can last months to years on that page.",
+  "details": "Oroya fever is the first phase of a bacterial illness caused by Bartonella bacilliformis and spread by sand flies. A later phase, verruga peruana, can follow recovery from the first phase. Fever, headache, muscle aches, abdominal pain, and severe anemia can occur. The manual says the fatality may exceed 50 percent in untreated patients. A CDC page says complications may occur in up to 70 percent of patients with this phase, and that figure is not a death rate.",
+  "symptoms": [
+    "Fever",
+    "Severe headache",
+    "Muscle aches",
+    "Abdominal pain",
+    "Severe anemia",
+    "Joint pain",
+    "Confusion",
+    "Bleeding skin sores in the later phase"
+  ],
+  "transmission": [
+    "Bite of an infected sand fly",
+    "The CDC page names the genus Lutzomyia. The manual names Phlebotomus. Not merged",
+    "The manual says the fly carries the bacteria between people. That is not ordinary person-to-person spread",
+    "Sand flies are most active at dawn and dusk, on the CDC page",
+    "No cough or touch route is named on the opened pages"
+  ],
+  "treatment": [
+    "Antibiotics are required",
+    "Medicine names and course lengths are not copied",
+    "More than one antibiotic is often used, on the clinical page",
+    "The manual says treatment can bring a remission and that relapse is common",
+    "Laboratory methods are not copied"
+  ],
+  "protective": [
+    "No vaccine is named",
+    "Avoid sand fly bites",
+    "Wear covering clothes",
+    "Limit outdoor activity at dawn and dusk, on the CDC page",
+    "Insect-product names are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by the bite of an infected sand fly. The manual says the fly carries the bacteria between people. That is not ordinary cough or touch."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "No incubation range is stored."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "The first phase can include fever, headache, muscle aches, abdominal pain, and severe anemia. A later skin phase can form red-to-purple sores that may bleed."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics are required. The manual says remission can be followed by relapse."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The manual says fatality may exceed 50 percent if untreated. The CDC page says complications may occur in up to 70 percent of patients. That figure is not a death rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Bartonella bacilliformis, 23 March 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/bartonella/about/about-bartonella-bacilliformis.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Bartonella bacilliformis, 23 March 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/bartonella/hcp/clinical-overview/bartonella-bacilliformis.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Bartonellosis, 23 March 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/bartonella/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Oroya Fever and Verruga Peruana, full review June 2024, last updated August 2026",
+      "publisher": "Merck Manual",
+      "url": "https://www.merckmanuals.com/professional/infectious-diseases/gram-negative-bacilli/oroya-fever-and-verruga-peruana",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The route is the bite of an infected sand fly. The manual says the fly passes the bacteria from person to person. Ordinary cough or touch is not described. The later skin phase is the same infection, not a second disease."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The CDC page says infected sand flies are in the Andes of Peru, Colombia, and Ecuador at 3,000 to 10,000 feet. The manual says the Andes of Colombia, Ecuador, and Peru at 600 to 2,400 meters. Those ranges are not converted and are not merged. Countries and mountains are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Two phases",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Oroya fever is the first phase. Verruga peruana is the later phase of skin growths. The CDC about page also spells that later phase a different way in one line. That spelling is not stored as a second illness. The manual says the skin lesions may last months to years."
+    },
+    {
+      "id": "s4",
+      "label": "Death and harm",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The manual says fatality may exceed 50 percent in untreated patients. May exceed is a bound. The CDC page says complications may occur in up to 70 percent of patients with Oroya fever, including seizures, heart failure, and fluid in the lungs. Up to is a bound. That figure is not a death rate and is not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages dated 23 March 2026 still describe this infection in parts of South America. A manual last updated in August 2026 still calls it endemic in the Andes. No discovery year or city is named. The illness name is not a pin."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Bartonella bacilliformis, 23 March 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/bartonella/about/about-bartonella-bacilliformis.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Bartonella bacilliformis, 23 March 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/bartonella/hcp/clinical-overview/bartonella-bacilliformis.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Bartonellosis, 23 March 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/bartonella/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "id": "adamsite",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Adamsite",
+  "class": "Chemical · vomiting agent",
+  "agent": "adamsite (DM)",
+  "color": "#ec4899",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "vomiting agent, also called DM and diphenylaminechloroarsine"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who are exposed"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "CDC says most exposures are by breathing"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC says effects take minutes to begin"
+    },
+    {
+      "k": "Illness length",
+      "v": "FM 8-9 says symptoms usually fade in 20 minutes to 2 hours"
+    },
+    {
+      "k": "Classification",
+      "v": "vomiting agent and sternutator in FM 8-9. Not named on the opened OPCW example list."
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Germany · 1915"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 1996"
+    }
+  ],
+  "overview": "Adamsite, called DM, is an arsenical vomiting agent. Wieland prepared it in Germany in 1915, and Adams prepared it in the United States in January 1918. Borden says it was never used on a battlefield. The 1996 handbook still describes it and calls battlefield use of this class a past practice.",
+  "affects": "CDC says it irritates the eyes, the nose, and the breathing passages, and that vomiting or diarrhea can follow. FM 8-9 says this group inflames the upper airway, the sinuses, and the eyes. No dose is repeated.",
+  "details": "Sartori, citing Hanslian, says Heinrich Otto Wieland prepared adamsite in Germany in 1915, and that Roger Adams prepared it independently in January 1918. Borden's table says the same 1915 patent and Wieland's work, and says Adams discovered it during the war. Borden also says it was never used on the battlefield. FM 8-9, dated 1 February 1996, says arsenical smokes had been used on the battlefield in the past and still describes DM as a vomiting agent. The 1996 year is the handbook date, not a destruction announcement.",
+  "symptoms": [
+    "CDC lists nose or throat irritation, cough, and difficult breathing",
+    "CDC says vomiting or diarrhea might occur",
+    "FM 8-9 lists sneezing, a burning nose and throat, and a runny nose",
+    "FM 8-9 lists nausea and vomiting",
+    "FM 8-9 says a severe frontal headache can follow"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "CDC says most exposures are by breathing",
+    "FM 8-9 says this group acts by breathing or on the eyes",
+    "The opened pages do not describe a person-to-person outbreak"
+  ],
+  "treatment": [
+    "Get into fresh air",
+    "FM 8-9 says the eyes and skin may be washed with water",
+    "Get medical care if breathing stays hard"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "Do not stay in an enclosed space where it was released",
+    "Rinse the eyes and skin with water",
+    "Get medical care if breathing is hard"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "CDC says effects take minutes to begin and that most exposures are by breathing."
+    },
+    {
+      "id": "onset",
+      "label": "Onset",
+      "when": "4–10 minutes after exposure",
+      "zone": "isolate",
+      "text": "FM 8-9 says onset can be delayed several minutes, especially with DM, and that symptoms climax in 5 to 10 minutes."
+    },
+    {
+      "id": "main-illness",
+      "label": "Main illness",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "FM 8-9 lists sneezing, cough, nausea, and vomiting. CDC lists nose, throat, and breathing irritation."
+    },
+    {
+      "id": "fade",
+      "label": "Fade",
+      "when": "20 minutes to 2 hours after exposure",
+      "zone": "protect",
+      "text": "FM 8-9 says symptoms usually disappear from 20 minutes to 2 hours after exposure ends."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "FM 8-9 says a few severe lung injuries and deaths followed exposure in enclosed spaces. No rate is given."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Adamsite",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Adamsite",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The War Gases",
+      "publisher": "Internet Archive (Mario Sartori, 1939)",
+      "url": "https://archive.org/stream/The_War_Gases_Chemistry_and_Analysis_Sartori/The_War_Gases_Chemistry_and_Analysis_Sartori_djvu.txt",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History of Chemical Warfare, chapter 2 of Medical Aspects of Chemical Warfare",
+      "publisher": "Borden Institute",
+      "url": "https://medcoe.army.mil/pfw-images/borden/chemwarfare/CHAP2_Pg_09-76.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "FM 8-9, chapter 7, Riot Control Agents",
+      "publisher": "Departments of the Army, the Navy, and the Air Force, via FAS",
+      "url": "https://nuke.fas.org/guide/usa/doctrine/dod/fm8-9/3ch7.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "FM 8-9 table of contents, 1 February 1996",
+      "publisher": "Departments of the Army, the Navy, and the Air Force, via FAS",
+      "url": "https://nuke.fas.org/guide/usa/doctrine/dod/fm8-9/toc.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Case Definition: Adamsite Poisoning",
+      "publisher": "CDC, capture 5 November 2020",
+      "url": "https://web.archive.org/web/20201105041814/https://emergency.cdc.gov/agent/adamsite/casedef.asp",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Germany 1915",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Sartori, citing Hanslian, says Wieland prepared it in Germany in 1915. No city is named. The day number is 0 because the page gives the year only."
+    },
+    {
+      "id": "s2",
+      "label": "Adams 1918",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Sartori says Roger Adams prepared it independently in January 1918. No city is named. Wikipedia's university is not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Battlefield claim",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Borden says it was never used on the battlefield. Wikipedia's later use claims are not on the other opened pages."
+    },
+    {
+      "id": "s4",
+      "label": "Handbook 1996",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "FM 8-9, dated 1 February 1996, says arsenical smokes had been used on the battlefield in the past."
+    },
+    {
+      "id": "s5",
+      "label": "Medical definition",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "A CDC case definition captured in 2020 describes adamsite poisoning. It does not say a stockpile remained, and it gives no city."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Adamsite",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Adamsite",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "The War Gases",
+        "publisher": "Internet Archive (Mario Sartori, 1939)",
+        "url": "https://archive.org/stream/The_War_Gases_Chemistry_and_Analysis_Sartori/The_War_Gases_Chemistry_and_Analysis_Sartori_djvu.txt",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "History of Chemical Warfare, chapter 2 of Medical Aspects of Chemical Warfare",
+        "publisher": "Borden Institute",
+        "url": "https://medcoe.army.mil/pfw-images/borden/chemwarfare/CHAP2_Pg_09-76.pdf",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": [
+      {
+        "country": "Germany",
+        "lat": 51.16,
+        "lon": 10.45,
+        "status": "reported",
+        "summary": "Sartori, citing Hanslian, says Wieland prepared adamsite in Germany in 1915. The page gives the year and no month. December below is only the field format.",
+        "as_of": "1915-12",
+        "source": "The War Gases, Sartori",
+        "destroyed": "ended not stated"
+      },
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Sartori says Roger Adams prepared it independently in January 1918. No facility is named.",
+        "as_of": "1918-01",
+        "source": "The War Gases, Sartori",
+        "destroyed": "ended not stated"
+      }
+    ]
+  }
+}

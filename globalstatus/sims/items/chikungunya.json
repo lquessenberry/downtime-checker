@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Emerging arboviral disease"
+    },
+    {
+      "k": "Origin",
+      "v": "Tanzania · 1952"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Chikungunya is a mosquito-borne viral disease that causes sudden fever and severe joint pain. It is transmitted by Aedes mosquitoes that also spread dengue and Zika. Most people recover, but joint pain can last a long time. Large outbreaks have occurred in Africa, Asia, and the Americas.",
@@ -205,6 +213,12 @@
       "publisher": "CDC EID",
       "url": "https://wwwnc.cdc.gov/eid/article/12/10/06-0596_article",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chikungunya, last updated 22 October 2026",
+      "publisher": "UK Health Security Agency",
+      "url": "https://www.gov.uk/guidance/chikungunya",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -302,5 +316,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Chikungunya is a mosquito-borne viral disease, according to a WHO fact sheet dated 14 April 2025. WHO says the virus was first identified in the United Republic of Tanzania in 1952, and a UKHSA page last updated 22 October 2026 says it was first isolated from patients during an epidemic in Tanzania in 1952. WHO says symptoms typically begin 4 to 8 days after an infected bite, within a range of 2 to 12 days, and UKHSA also says the first symptoms typically take 4 to 8 days. WHO says the illness causes fever and severe joint pain that may last for weeks, months, or years, and that most patients recover fully. WHO says there is no specific antiviral treatment, that severe illness and death are rare, and that the virus has been identified in more than 110 countries. A CDC page dated 22 June 2026 says there is no medicine to treat chikungunya and that the best prevention is to avoid mosquito bites, and WHO says two vaccines have regulatory approval in several countries but are not yet widely available."
 }

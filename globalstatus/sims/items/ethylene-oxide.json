@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "id": "ethylene-oxide",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Ethylene oxide",
+  "class": "Chemical · industrial gas",
+  "agent": "ethylene oxide",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial gas, ethylene oxide"
+    },
+    {
+      "k": "Who is affected",
+      "v": "workers and people who are exposed"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card lists breathing and says skin may absorb it"
+    },
+    {
+      "k": "Classification",
+      "v": "industrial chemical and sterilant. Not named on the opened OPCW example list."
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2026)"
+    }
+  ],
+  "overview": "Ethylene oxide is an industrial gas used as a chemical intermediate and to sterilize medical devices and some spices, according to OSHA. The ILO card says the vapour irritates the eyes, skin, and breathing passages. It does not spread from person to person.",
+  "affects": "The ILO card says the vapour irritates the eyes, skin, and breathing passages, and that water solutions may blister the skin. It says repeated inhalation may cause asthma. OSHA's page, referring to EPA, says there is a cancer concern. No dose is repeated.",
+  "details": "Wikipedia says the French chemist Charles-Adolphe Wurtz first reported ethylene oxide in 1859. OSHA says it is produced in large volumes, used as a chemical intermediate, and used to sterilize medical devices and some spices. The ILO card dated July 2015 says the vapour irritates the eyes, skin, and breathing passages. OSHA's page also points to a cancer concern discussed by EPA. No rate is repeated. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists cough, drowsiness, headache, nausea, and sore throat",
+    "The same card lists vomiting and weakness",
+    "The same card lists eye redness, pain, and blurred vision",
+    "The same card says skin contact can cause redness, pain, and frostbite from the liquid",
+    "The same card says repeated inhalation may cause asthma"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "The ILO card says people breathe the vapour and that skin may absorb it",
+    "OSHA says workers can be exposed where it is used, including sterilization work",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, and medical care",
+    "Rinse skin and eyes with water",
+    "The card says to get medical attention for skin and eye contact"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "Avoid skin contact and rinse with water if the skin was exposed",
+    "Rinse the eyes with water",
+    "Get medical care"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists cough, sore throat, headache, and nausea."
+    },
+    {
+      "id": "eyes-and-skin",
+      "label": "Eyes and skin",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists eye pain, blurred vision, skin redness, and liquid frostbite."
+    },
+    {
+      "id": "further-symptoms",
+      "label": "Further symptoms",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card lists drowsiness, vomiting, and weakness."
+    },
+    {
+      "id": "repeated-exposure",
+      "label": "Repeated exposure",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says repeated inhalation may cause asthma."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "OSHA's page says EPA has raised a cancer concern. No rate is given."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Ethylene oxide",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ethylene_oxide",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0155, Ethylene oxide, July 2015",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0155.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Ethylene Oxide - Overview",
+      "publisher": "Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/ethylene-oxide",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Wurtz 1859",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Wikipedia says Wurtz first reported it in 1859 in France. No second page confirms that, and no city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Workplace card",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The ILO card of July 2015 describes irritation of the eyes, skin, and breathing passages."
+    },
+    {
+      "id": "s3",
+      "label": "OSHA use",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "OSHA says it is used as a chemical intermediate and to sterilize medical devices and some spices. No city."
+    },
+    {
+      "id": "s4",
+      "label": "Cancer concern",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "OSHA's page says EPA has discussed a cancer risk. No rate and no city."
+    },
+    {
+      "id": "s5",
+      "label": "No incident city",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "No opened page names a city for one incident that was read closely enough to pin."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Ethylene oxide",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ethylene_oxide",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0155, Ethylene oxide, July 2015",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0155.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Ethylene Oxide - Overview",
+        "publisher": "Occupational Safety and Health Administration",
+        "url": "https://www.osha.gov/ethylene-oxide",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

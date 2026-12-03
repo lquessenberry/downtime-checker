@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "id": "vibrio-vulnificus",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Vibrio vulnificus infection",
+  "class": "Coastal-water bacterial illness. Not spread from person to person.",
+  "agent": "Vibrio vulnificus",
+  "color": "#b45309",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Severe vibriosis caused by Vibrio vulnificus, not cholera and not every Vibrio"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Higher risk with liver disease, cancer, diabetes, and other named conditions"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed in raw shellfish, or through an open wound in coastal water"
+    },
+    {
+      "k": "Incubation",
+      "v": "No incubation is given on the opened pages"
+    },
+    {
+      "k": "Illness",
+      "v": "Some people die within a day or two of becoming ill. That timing is not an incubation"
+    },
+    {
+      "k": "Burden",
+      "v": "CDC estimates 80000 vibriosis cases a year in the United States. That is all species"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Severe illness may need antibiotics and surgery"
+    },
+    {
+      "k": "Case fatality",
+      "v": "About 1 in 5 people with this infection die. About is kept and is not a percent"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "Vibrio vulnificus infection is still circulating. CDC pages dated in May 2024 still describe it. It is not spread from person to person on those pages. Counts for all vibriosis are not stored as this species alone.",
+  "affects": "The bacteria can cause watery diarrhea after contaminated shellfish is eaten. They can also infect a wound. In some people they enter the bloodstream, and this species can cause severe, life-threatening illness, including a deep soft-tissue infection.",
+  "details": "Vibrio vulnificus is one kind of bacteria that lives in coastal salt water and brackish water and can cause the illness called vibriosis. People usually get vibriosis by eating raw or undercooked shellfish, especially oysters, or when an open wound touches coastal water. This card is this species, not cholera and not every Vibrio species. CDC says about 1 in 5 people with this infection die, sometimes within a day or two, and about is kept.",
+  "symptoms": [
+    "Watery diarrhea",
+    "Stomach cramps",
+    "Nausea or vomiting",
+    "Fever and chills",
+    "Dangerously low blood pressure or blistering skin lesions in bloodstream illness",
+    "Redness, pain, swelling, warmth, discoloration, or discharge in a wound"
+  ],
+  "transmission": [
+    "Eating raw or undercooked shellfish, particularly oysters",
+    "An open wound touching coastal salt water or brackish water",
+    "An open wound touching raw seafood or its drippings",
+    "Not by ordinary cough or touch between people",
+    "Cholera is a different illness and is not this card"
+  ],
+  "treatment": [
+    "Antibiotics are not recommended for mild Vibrio infections",
+    "Antibiotics can be used for severe or prolonged infections",
+    "A wound infection may need surgery, which might include amputation",
+    "Medicine names and dose schedules are not copied",
+    "Drink liquids for mild diarrhea"
+  ],
+  "protective": [
+    "Do not eat raw or undercooked shellfish, especially oysters",
+    "Keep open wounds out of coastal water and away from raw seafood drippings",
+    "People with liver disease and the other named conditions are at higher risk",
+    "No vaccine is named on the opened pages",
+    "Medicine names and dose schedules are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People swallow the bacteria in raw or undercooked shellfish, or the bacteria enter an open wound from coastal water or raw seafood."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "The opened pages give no incubation. Death sometimes within a day or two is an outcome timing, not an incubation, and the two are not merged."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Illness can be diarrhea, a wound infection, or a bloodstream infection. Many people with this species become seriously ill and may need intensive care or amputation."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Mild illness may need only fluids. Severe illness can be treated with antibiotics and, for wounds, surgery."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "About 1 in 5 people with this infection die, sometimes within a day or two of becoming ill. About is kept. That ratio is not turned into a percent."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Vibrio Infection, 14 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vibrio/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Vibriosis, 13 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vibrio/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The routes are eating raw or undercooked shellfish and open wounds in coastal water or raw seafood drippings. The opened pages do not describe spread from person to person. Cholera is named as a different illness."
+    },
+    {
+      "id": "s2",
+      "label": "This species only",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC estimates 80000 vibriosis cases a year in the United States and 52000 from contaminated food. Those estimates cover vibriosis, not this species alone. The about page says about a dozen kinds cause vibriosis. The clinical page says more than 20 species. Those counts are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Death wording",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Both CDC pages say about 1 in 5 people with Vibrio vulnificus infection die, sometimes within a day or two. About is kept. The pages also say many people need intensive care or limb amputation. Those lines are not a second rate."
+    },
+    {
+      "id": "s4",
+      "label": "Where the bacteria live",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The bacteria live in coastal salt water and brackish water, with higher numbers from May through October. A state, a beach, and a facility are not named. Nothing is pinned."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The about page is dated 14 May 2024. The clinical page is dated 13 May 2024. No incubation and no discovery city are given. A laboratory method name and medicine doses are not copied."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Vibrio Infection, 14 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/vibrio/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Vibriosis, 13 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/vibrio/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

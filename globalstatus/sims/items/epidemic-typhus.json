@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "id": "epidemic-typhus",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Epidemic typhus",
+  "class": "Louse-borne bacterial illness that can move between people on shared clothes.",
+  "agent": "Rickettsia prowazekii",
+  "color": "#f43f5e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Epidemic typhus, caused by the bacterium Rickettsia prowazekii"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People exposed to infected body lice, or rarely to flying squirrels"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Infected louse material on broken skin. Pages do not use one wording"
+    },
+    {
+      "k": "Incubation",
+      "v": "Within two weeks on one CDC page. Other pages say 8 to 16 days. Not merged"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine. Antibiotics can treat it. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Louse-borne rickettsial illness. A milder relapse can occur later"
+    },
+    {
+      "k": "Case fatality",
+      "v": "10 to 40 percent in some untreated outbreaks. Not one decimal rate"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Epidemic typhus is a serious bacterial disease spread by human body lice. Infected lice can move between people on shared clothes or bedding, and ordinary touch does not spread it. It is now uncommon, and antibiotics can treat it.",
+  "affects": "Infected louse material can enter through broken skin. Fever, severe headache, and a rash can follow, and confusion can develop. Severe illness can bring breathing trouble, low blood pressure, or kidney trouble.",
+  "details": "Epidemic typhus is a bacterial illness caused by Rickettsia prowazekii and spread by human body lice. CDC says symptoms usually begin within two weeks after contact with infected lice, while the clinical page and a 2026 manual give 8 to 16 days. The illness does not pass by ordinary touch, but infected lice can move from person to person on shared clothes or bedding. It is now uncommon, and cases still occur, including rare cases in the United States after contact with flying squirrels.",
+  "symptoms": [
+    "High fever and chills",
+    "Severe headache",
+    "Body and muscle aches",
+    "Rash on the trunk that may spread",
+    "Cough or rapid breathing",
+    "Nausea or vomiting",
+    "Confusion",
+    "Low blood pressure in severe illness"
+  ],
+  "transmission": [
+    "Contact with feces or crushed bodies of infected body lice on broken skin",
+    "Infected lice moving between people on shared clothes or bedding",
+    "Not by ordinary touching",
+    "Breathing dried louse feces has been reported",
+    "Rare contact with flying squirrels or their nests, described differently by page"
+  ],
+  "treatment": [
+    "Antibiotics can treat the illness if started early",
+    "Care is also supportive",
+    "Medicine names and course lengths are not copied",
+    "People who are treated early usually recover",
+    "A later milder illness can return long after the first one"
+  ],
+  "protective": [
+    "Bathe and change into clean clothes",
+    "Wash clothing and bedding used by someone with body lice",
+    "Do not share clothing, beds, or towels with someone who has body lice",
+    "Avoid contact with flying squirrels and their nests",
+    "No vaccine is available"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Most people are exposed through infected body lice. Infected lice can move between people on shared clothes or bedding. Ordinary touch does not spread the illness."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The CDC about page says symptoms usually begin within two weeks. The clinical page and a 2026 manual say about 8 to 16 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Fever, severe headache, and body aches can start suddenly. A rash may follow, and confusion can develop. Rash timing differs by page and is not stored as one day count."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Antibiotics work best when started soon after symptoms begin. Care is also supportive."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "A 2025 fact sheet says 10 to 40 percent of cases die in outbreaks without antibiotic treatment. Other pages say the illness can be fatal or is rarely fatal."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Epidemic Typhus, reviewed 20 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhus/about/epidemic.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Epidemic Typhus, 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhus/hcp/clinical-overview/clinical-overview-of-epidemic-typhus.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Typhus, reviewed 10 November 2024",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/001363.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Epidemic Typhus, updated June 2026",
+      "publisher": "Merck Manual",
+      "url": "https://www.merckmanuals.com/home/infections/rickettsial-and-related-infections/epidemic-typhus",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Typhus (epidemic, murine and other rickettsial diseases), 30 January 2025",
+      "publisher": "NSW Health",
+      "url": "https://www.health.nsw.gov.au/Infectious/factsheets/Pages/typhus.aspx",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Lice between people",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says body lice spread between people on contaminated bedding and clothes and can cause outbreaks in crowds. A 2025 fact sheet says the illness is not spread directly from person to person, but the louse may move through close contact or shared clothing. Those wordings are not merged."
+    },
+    {
+      "id": "s2",
+      "label": "How bacteria enter",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says infection follows contact with louse feces or crushed lice on broken skin. A 2026 manual also names the eyes or mouth. The 2025 fact sheet's list says bites, while its spread section describes feces at the bite site. Those statements are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Timing windows",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC about page says symptoms usually begin within two weeks. The clinical page says 8 to 16 days, and the manual says about 8 to 16 days. A one-to-two-week line on the 2025 fact sheet covers most forms of typhus, not this form alone. Those windows are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Death wordings",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The 2025 fact sheet says 10 to 40 percent of cases are fatal in outbreaks without antibiotic treatment. The manual says the illness is rarely fatal and that risk rises with age. The encyclopedia says death can occur without treatment, with the highest risk over age 60. Those wordings are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still uncommon",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC page reviewed on 20 November 2026 says the illness is now rare, with occasional cases where lice move between people and rare cases in the United States after flying squirrel exposure. A manual updated in June 2026 says outbreaks are now rare but infections still occur in several regions. No city is named."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Epidemic Typhus, reviewed 20 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhus/about/epidemic.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Epidemic Typhus, 15 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhus/hcp/clinical-overview/clinical-overview-of-epidemic-typhus.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Typhus, reviewed 10 November 2024",
+        "publisher": "MedlinePlus",
+        "url": "https://medlineplus.gov/ency/article/001363.htm",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

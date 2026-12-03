@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "id": "scrub-typhus",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Scrub typhus",
+  "class": "Mite-borne bacterial illness. Opened pages do not describe spread between people.",
+  "agent": "Orientia tsutsugamushi",
+  "color": "#22c55e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Scrub typhus, also called bush typhus or tsutsugamushi disease"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People exposed to infected chiggers. Country lists are not merged"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected larval mite, called a chigger"
+    },
+    {
+      "k": "Incubation",
+      "v": "Within 10 days, 7 or more days, within 7 to 10 days, and usually 9 to 12 days. Not merged"
+    },
+    {
+      "k": "Illness length",
+      "v": "One page says 14 to 21 days without appropriate treatment. Not one shared length"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine. Antibiotics can treat it. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Mite-borne bacterial illness. Not described as spreading between people"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Can be fatal if not treated appropriately. No single rate on the opened pages"
+    },
+    {
+      "k": "Origin",
+      "v": "Japan · 1899"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Scrub typhus is a mite-borne bacterial illness caused by Orientia tsutsugamushi. It is still circulating, and no vaccine is available.",
+  "affects": "A chigger bite can leave a dark scab called an eschar. Fever, headache, and body aches are common, and some people develop a rash. Severe illness can damage organs and cause bleeding.",
+  "details": "Scrub typhus, also called bush typhus, is a bacterial illness caused by Orientia tsutsugamushi.",
+  "symptoms": [
+    "Fever and chills",
+    "Headache",
+    "Body aches and muscle pain",
+    "A dark scab at the chigger bite, called an eschar",
+    "Confusion or other mental changes",
+    "Enlarged lymph nodes",
+    "Rash in some people",
+    "Cough in some people"
+  ],
+  "transmission": [
+    "Bite of an infected larval trombiculid mite, called a chigger",
+    "Mites inject the bacteria as they feed",
+    "People are not described as giving this illness to each other",
+    "Risk is higher in vegetation where these mites live",
+    "Country lists on the opened pages are not the same"
+  ],
+  "treatment": [
+    "Antibiotics work best when started soon after symptoms begin",
+    "Care can start before test results return",
+    "Medicine names and course lengths are not copied",
+    "People treated early usually recover quickly",
+    "Without appropriate treatment, severe illness can follow the first week"
+  ],
+  "protective": [
+    "No vaccine is available",
+    "Avoid vegetation and brush where chiggers live",
+    "Cover skin when outdoors in those areas",
+    "Do not sit or lie on bare ground or grass in those areas",
+    "Tell a clinician where you traveled if fever starts afterward"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by the bite of an infected larval mite."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "About page: usually within 10 days. Clinical page: 7 or more days, and also within 7 to 10 days. Taiwan: usually 9 to 12 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Fever, headache, body aches, and a dark bite scab are listed. Severe illness can damage organs and cause bleeding."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics work best when started soon after symptoms begin. People treated early usually recover quickly."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Without appropriate treatment it can be fatal, with organ damage or severe bleeding. Severe illness usually follows the first untreated week."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Scrub Typhus, reviewed 20 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhus/about/scrub.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Scrub Typhus, reviewed 20 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhus/hcp/clinical-overview/clinical-overview-of-scrub-typhus.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Scrub Typhus, updated September 2026",
+      "publisher": "Merck Manual",
+      "url": "https://www.merckmanuals.com/home/infections/rickettsial-and-related-infections/scrub-typhus",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Typhus (epidemic, murine and other rickettsial diseases), 30 January 2025",
+      "publisher": "NSW Health",
+      "url": "https://www.health.nsw.gov.au/Infectious/factsheets/Pages/typhus.aspx",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Scrub Typhus (Tsutsugamushi Disease), page date 6 April 2017",
+      "publisher": "Taiwan CDC",
+      "url": "https://www.cdc.gov.tw/Category/ListContent/bg0g_VU_Ysrgkes_KRUDgQ?uaid=nx2oarjBljCn_78hBlI5fA",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not between people",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "People get scrub typhus from infected chigger bites. Opened pages do not describe spread from person to person. One consumer sentence about passing between people and animals is defined there as a zoonosis, and that page says a chigger bite is how people are infected."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The about page lists rural Southeast Asia, Indonesia, China, Japan, the Indian subcontinent, and northern Australia. The clinical page lists more Asia-Pacific countries. A consumer page says it occurs worldwide and is rare in the United States. Those claims are not merged, and countries are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Timing windows",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The about page says symptoms usually begin within 10 days. The clinical page says onset is 7 or more days, and also within 7 to 10 days, with illness lasting 14 to 21 days without appropriate treatment. Taiwan says usually 9 to 12 days. A 1-to-2-week line is for most typhus forms, not this one alone."
+    },
+    {
+      "id": "s4",
+      "label": "Rash and season",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "About 25 to 50 percent of patients develop a rash on the clinical page, usually starting on the abdomen. The consumer page says some people get a trunk rash about 5 to 8 days after fever starts. Season is not merged: fall and spring in temperate zones, year-round in the tropics, and spring and summer on the NSW sheet."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages reviewed on 20 November 2026 describe this illness as present in the Asia-Pacific region. No vaccine is available. Taiwan says it was first described from Japan in 1899. No city is named."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Scrub Typhus, reviewed 20 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhus/about/scrub.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Scrub Typhus, reviewed 20 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhus/hcp/clinical-overview/clinical-overview-of-scrub-typhus.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Scrub Typhus, updated September 2026",
+        "publisher": "Merck Manual",
+        "url": "https://www.merckmanuals.com/home/infections/rickettsial-and-related-infections/scrub-typhus",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

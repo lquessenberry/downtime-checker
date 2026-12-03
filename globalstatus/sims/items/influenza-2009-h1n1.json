@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "id": "influenza-2009-h1n1",
+  "mode": "disease",
+  "group": "disease",
+  "name": "2009 influenza pandemic (H1N1)",
+  "class": "Pandemic influenza A virus that still circulates as seasonal flu.",
+  "agent": "Influenza A virus subtype H1N1pdm09",
+  "color": "#ec4899",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Influenza A (H1N1)pdm09, the 2009 pandemic virus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Children and younger adults; about 80 percent of first-year deaths were under age 65"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing in droplets from coughs or sneezes, or from contaminated hands"
+    },
+    {
+      "k": "Incubation",
+      "v": "About 2 days, with a range of 1 to 4 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Usually about a week; cough can last 2 weeks or more"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "A pandemic vaccine was given from October 2009; no antidote is described"
+    },
+    {
+      "k": "Classification",
+      "v": "Pandemic influenza A virus, still seasonal"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "United States · 2009"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "The 2009 pandemic was the first global flu pandemic in 40 years and was caused by a new influenza A virus now called A(H1N1)pdm09. The virus still circulates as seasonal influenza.",
+  "affects": "It is a respiratory infection. WHO says symptoms include sudden fever, cough, headache, muscle pain, sore throat, and a runny nose, usually starting about 2 days after infection. Most people recover in about a week, but CDC says this pandemic caused more of its deaths in people younger than 65 than seasonal flu usually does.",
+  "details": "In the spring of 2009 a new influenza A (H1N1) virus emerged, and a CDC page last reviewed on 11 June 2019 says it was first detected in the United States and spread quickly around the world. A CDC timeline last reviewed on 8 May 2019 says the first human infection was detected in California on 15 April 2009, and an MMWR report says the two first children lived in San Diego County and Imperial County, with illness starting on 30 March and 28 March 2009. The CDC page says the virus continues to circulate as seasonal flu, and a WHO fact sheet dated 28 February 2025 still lists A(H1N1)pdm09 among the influenza A viruses circulating in people, so the status year is 2025.",
+  "symptoms": [
+    "Sudden fever",
+    "Cough, usually dry",
+    "Headache",
+    "Muscle and joint pain",
+    "Sore throat",
+    "Runny nose",
+    "Feeling very unwell",
+    "Vomiting was reported in the first detected child"
+  ],
+  "transmission": [
+    "WHO says influenza spreads in droplets when a person coughs or sneezes, and from contaminated hands",
+    "CDC says this new virus spread quickly across the United States and the world",
+    "The first two children had no known contact with pigs, which raised concern about spread between people",
+    "By 19 June 2009, all 50 states had reported cases",
+    "A second wave in the United States began in August 2009 and peaked in late October"
+  ],
+  "treatment": [
+    "WHO says most people recover with rest, fluids, and care for fever",
+    "People with severe symptoms, and people at higher risk, should seek medical care",
+    "WHO says higher-risk patients should get antiviral medicine promptly",
+    "A monovalent pandemic vaccine was produced, and the first doses in the United States were given on 5 October 2009",
+    "Medicine names and day-by-day schedules are not copied"
+  ],
+  "protective": [
+    "WHO says vaccination is the best prevention and that immunity fades, so flu vaccine is given yearly",
+    "Wash hands, cover coughs and sneezes, and stay home while sick",
+    "Avoid close contact with people who are sick",
+    "CDC recommended temporary dismissal of affected schools during the spring of 2009",
+    "People with chronic illness, pregnant people, young children, and older adults should seek care early if symptoms worsen"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "WHO says the virus spreads in droplets when an infected person coughs or sneezes, and from hands contaminated with the virus."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1–4 days after exposure",
+      "zone": "care",
+      "text": "WHO says symptoms usually begin around 2 days after infection, within a published range of 1 to 4 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "WHO says fever and other symptoms usually last about a week. Cough can last 2 weeks or more."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Most people recover without special care. People who are severely ill or at higher risk should seek medical care."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "2009 H1N1 Pandemic (H1N1pdm09 virus), last reviewed 11 June 2019",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/2009-h1n1-pandemic.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "2009 H1N1 Pandemic Timeline, last reviewed 8 May 2019",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/2009-pandemic-timeline.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "H1N1 Influenza Pandemic, 20 February 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/orr/responses/h1n1-influenza-pandemic.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Swine Influenza A (H1N1) Infection in Two Children, Southern California, 21 April 2009",
+      "publisher": "MMWR",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5815a5.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Influenza (seasonal), 28 February 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First illnesses",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The MMWR says two children in southern California became ill on 28 March and 30 March 2009. No city is named, only San Diego County and Imperial County."
+    },
+    {
+      "id": "s2",
+      "label": "Detection",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC timeline says the first infection was detected in California on 15 April 2009, and a second child about 130 miles away was confirmed two days later."
+    },
+    {
+      "id": "s3",
+      "label": "Global alert",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO declared a public health emergency of international concern on 25 April 2009 and declared a pandemic on 11 June 2009."
+    },
+    {
+      "id": "s4",
+      "label": "United States wave",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Summer activity in the United States peaked in May and June 2009. A second wave began in August and peaked in late October."
+    },
+    {
+      "id": "s5",
+      "label": "Pandemic end",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC pandemic page says WHO declared the pandemic over on 10 August 2010. The virus has kept circulating as seasonal influenza."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "2009 H1N1 Pandemic (H1N1pdm09 virus), last reviewed 11 June 2019",
+        "publisher": "CDC",
+        "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/2009-h1n1-pandemic.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "2009 H1N1 Pandemic Timeline, last reviewed 8 May 2019",
+        "publisher": "CDC",
+        "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/2009-pandemic-timeline.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "H1N1 Influenza Pandemic, 20 February 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/orr/responses/h1n1-influenza-pandemic.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}
