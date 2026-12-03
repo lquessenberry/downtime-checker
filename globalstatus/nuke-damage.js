@@ -755,7 +755,8 @@
     var mobile = isMobileFlag(opts.mobile);
     var dur = damageSeconds(effects.kt);
     ensureOsmBuildings();
-    flyClose(gz, R);
+    // Play the damage FX at the visitor's current zoom. Do not swoop to
+    // street level (flyClose left the camera a few hundred meters up).
     addStages();
     addShock(gz);
     addScar(gz);
