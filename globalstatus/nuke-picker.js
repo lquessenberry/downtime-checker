@@ -4,9 +4,10 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "20261129n2";
+  var VERSION = "20261202n1";
   var DATA_URL = "/sims/nuke-weapons.json?v=" + VERSION;
   var items = [];
+  var accidents = [];
   var selected = "";
   var menuOpen = false;
   var loaded = false;
@@ -52,6 +53,24 @@
         (row.summary ? '<p class="nuke-hist-sum">' + esc(row.summary) + "</p>" : "") +
         "</div>";
     }).join("");
+  }
+
+  function accidentsHtml() {
+    if (!accidents.length) return "";
+    var rows = accidents.map(function (row) {
+      var head = (row.years ? row.years + " · " : "") + (row.name || "");
+      if (row.place) head += " (" + row.place + ")";
+      var source = row.source || {};
+      var line = source.title || "";
+      if (source.publisher) line += (line ? " · " : "") + source.publisher;
+      return '<div class="nuke-hist-row">' +
+        '<p class="nuke-hist-head">' + esc(head) + "</p>" +
+        (row.summary ? '<p class="nuke-hist-sum">' + esc(row.summary) + "</p>" : "") +
+        (line ? '<p class="nuke-hist-sum">' + esc(line) + "</p>" : "") +
+        "</div>";
+    }).join("");
+    return '<details class="nuke-accidents"><summary>Broken Arrow and lost weapons</summary>' +
+      rows + "</details>";
   }
 
   function sourcesHtml(item) {
@@ -136,7 +155,8 @@
     detail.hidden = false;
     facts.innerHTML = detailHtml(item);
     if (history) {
-      history.innerHTML = isPending(item) ? "" : (historyHtml(item) + sourcesHtml(item));
+      var body = isPending(item) ? "" : (historyHtml(item) + sourcesHtml(item));
+      history.innerHTML = body + accidentsHtml();
     }
   }
 
@@ -276,6 +296,7 @@
       return res.json();
     }).then(function (data) {
       items = (data && data.items) || [];
+      accidents = (data && data.accidents) || [];
       loaded = true;
       loadError = items.length ? "" : "Weapon details could not be loaded. You can still type a yield and press Launch Nuke.";
       ensureSelectOptions();

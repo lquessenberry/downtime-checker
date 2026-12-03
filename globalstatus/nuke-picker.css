@@ -102,6 +102,12 @@
   line-height: 1.4;
   color: var(--dim);
 }
+#nuke-history .nuke-accidents { margin-top: 8px; }
+#nuke-history .nuke-accidents summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text);
+}
 #nuke-picker-error {
   margin: 0 0 8px;
   padding: 8px 10px;
