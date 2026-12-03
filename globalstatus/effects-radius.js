@@ -779,15 +779,31 @@ function formatYield(kt) {
     var dLat = pad / 69;
     var dLon = pad / (69 * Math.max(0.2, Math.cos(latRad)));
     var phone = isMobile();
+    var dest = Cesium.Rectangle.fromDegrees(
+      // Phones: the results sheet covers the lower half, so the rings and
+      // the deaths label under them sit higher — same framing as disease.
+      gz.lon - dLon * (phone ? 1 : 1.25),
+      gz.lat - dLat * (phone ? 6.2 : 1.3),
+      gz.lon + dLon * (phone ? 1 : 1.55),
+      gz.lat + dLat * (phone ? 1.7 : 1.2)
+    );
+    var cam = viewer.camera;
+    try {
+      if (!Cesium.Matrix4.equals(cam.transform, Cesium.Matrix4.IDENTITY)) {
+        cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+      }
+    } catch (e) {}
+    var currentH = cam.positionCartographic ? cam.positionCartographic.height : 0;
+    var neededH = 0;
+    try {
+      var pos = cam.getRectangleCameraCoordinates(dest);
+      if (pos) neededH = Cesium.Cartographic.fromCartesian(pos).height;
+    } catch (e) {}
+    // Only frame out if the current zoom is tighter than the rings. Never dive
+    // in closer than the view the visitor already had.
+    if (!(neededH > 0) || currentH >= neededH * 0.9) return;
     viewer.camera.flyTo({
-      destination: Cesium.Rectangle.fromDegrees(
-        // Phones: the results sheet covers the lower half, so the rings and
-        // the deaths label under them sit higher — same framing as disease.
-        gz.lon - dLon * (phone ? 1 : 1.25),
-        gz.lat - dLat * (phone ? 6.2 : 1.3),
-        gz.lon + dLon * (phone ? 1 : 1.55),
-        gz.lat + dLat * (phone ? 1.7 : 1.2)
-      ),
+      destination: dest,
       duration: 1.35
     });
   }
@@ -1235,7 +1251,7 @@ function formatYield(kt) {
       } catch (err) {}
     }
     if (startCloud(job)) return;
-    flyToEffects(job.gz, job.effects);
+    // Stay at the current map zoom if the 3D cloud cannot be drawn.
     if (gifFailed || typeof document === "undefined") {
       finishLaunch(job);
       return;
@@ -1312,7 +1328,8 @@ function formatYield(kt) {
     } catch (err) { cloud = null; }
     if (!cloud) return false;
     job.cloud = cloud;
-    flyToCloud(job.gz, job.effects, cloud.dimensions);
+    // Keep the current map zoom. flyToCloud used to dive to a close,
+    // ground-level view of the stem during "Detonation… tap to skip".
     showIndicator(true, "Detonation… tap to skip");
     job.gifTimer = setTimeout(function () { finishLaunch(job); }, CLOUD_RINGS_MS);
     return true;
