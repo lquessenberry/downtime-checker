@@ -1886,8 +1886,8 @@
   }
   function isForeignLayerClick(el) {
     if (!el || !el.closest) return false;
-    if (el.closest("[data-sdr-ui], [data-welcome-sdr], [data-sdr-toggle], [data-sdr-act], #sdr-workbench")) return false;
-    return Boolean(el.closest("[data-layer-toggle], [data-welcome-layer], [data-welcome-xl], [data-xl-toggle], [data-welcome-cf], [data-cf-toggle], [data-welcome-grid], [data-welcome-preset]"));
+    if (el.closest("[data-sdr-ui], [data-welcome-sdr], [data-sdr-toggle], [data-sdr-act], #sdr-workbench, [data-cat-all='group-sdr'], [data-welcome-cat-all='group-sdr']")) return false;
+    return Boolean(el.closest("[data-layer-toggle], [data-welcome-layer], [data-welcome-xl], [data-xl-toggle], [data-welcome-cf], [data-cf-toggle], [data-welcome-grid], [data-welcome-preset], [data-cat-all], [data-welcome-cat-all]"));
   }
 
   function onDocClick(e) {
