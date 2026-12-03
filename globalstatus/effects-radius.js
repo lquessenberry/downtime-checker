@@ -599,18 +599,23 @@ function formatYield(kt) {
           var lh = label.offsetHeight || 28;
           var box = visibleOverlayBox();
           var x, y;
-          if (gs && isFinite(gs.x) && isFinite(gs.y)) {
+          // Stay pinned under the outer ring whenever that point is still on the
+          // canvas — including the part covered by a phone results sheet. The old
+          // always-on clamp to visibleOverlayBox pulled the chip up onto the rings
+          // (and over to the left) while panning or zooming on a phone.
+          var onCanvas = gs && isFinite(gs.x) && isFinite(gs.y)
+            && gs.x >= 0 && gs.y >= 0 && gs.x <= gs.cw && gs.y <= gs.ch;
+          if (onCanvas) {
             x = gs.x - lw / 2;
             y = gs.y + RING_LABEL_PAD_Y;
           } else {
-            // Anchor is behind the globe: sit just below the visible globe, under ground zero.
-            x = (gzScreen ? gzScreen.x : (box.left + box.right) / 2) - lw / 2;
-            y = box.bottom - lh;
+            // Ring bottom is off-screen or behind the globe: keep the chip on the
+            // open map (above a phone sheet), never flipped above the rings.
+            var cx = (gs && isFinite(gs.x) ? gs.x : (gzScreen ? gzScreen.x : (box.left + box.right) / 2));
+            x = cx - lw / 2;
+            x = Math.max(box.left, Math.min(x, box.right - lw));
+            y = (gs && isFinite(gs.y) && gs.y < 0) ? box.top : (box.bottom - lh);
           }
-          // Keep the chip in the visible globe (above a phone sheet). Never flip it
-          // above the rings — clamp down to the bottom of the open map instead.
-          x = Math.max(box.left, Math.min(x, box.right - lw));
-          y = Math.max(box.top, Math.min(y, box.bottom - lh));
           label.style.left = Math.round(x) + "px";
           label.style.top = Math.round(y) + "px";
         }
