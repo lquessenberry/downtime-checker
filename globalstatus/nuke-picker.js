@@ -4,7 +4,7 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "20261202n1";
+  var VERSION = "20261203b1";
   var DATA_URL = "/sims/nuke-weapons.json?v=" + VERSION;
   var items = [];
   var accidents = [];
@@ -27,6 +27,25 @@
 
   function isPending(item) {
     return !item || item.details_pending;
+  }
+
+  // Country, year, and yield already stored on the card. Pending cards have no country or year.
+  function optionMeta(item) {
+    if (!item) return "";
+    var parts = [];
+    if (!isPending(item)) {
+      var country = item.discovering_country || item.origin_country || "";
+      var year = item.discovery_year != null ? item.discovery_year : item.year;
+      if (country) parts.push(String(country));
+      if (year != null && year !== "") parts.push(String(year));
+    }
+    if (item.yield_label) parts.push(String(item.yield_label));
+    return parts.join(" · ");
+  }
+
+  function optionLabelHtml(item) {
+    var meta = optionMeta(item);
+    return "<strong>" + esc(item.name) + "</strong>" + (meta ? "<em>" + esc(meta) + "</em>" : "");
   }
 
   function selectedItem() {
@@ -113,7 +132,10 @@
     var dropBtn = $("nuke-drop-btn");
     var dropLabel = $("nuke-drop-label");
     var picked = selectedItem();
-    if (dropLabel) dropLabel.textContent = picked ? "Choose weapon · " + picked.name : "Choose weapon";
+    if (dropLabel) {
+      if (picked) dropLabel.innerHTML = optionLabelHtml(picked);
+      else dropLabel.textContent = "Choose weapon";
+    }
     if (dropBtn) dropBtn.setAttribute("aria-expanded", menuOpen && !loadError ? "true" : "false");
     if (menu) menu.hidden = !menuOpen || Boolean(loadError);
     if (!list) return;
@@ -129,13 +151,13 @@
     } else {
       list.innerHTML = items.map(function (item) {
         var on = item.id === selected;
-        return '<button type="button" class="hz-opt' + (on ? " on" : "") +
+        return '<button type="button" class="hz-item' + (on ? " on" : "") +
           '" data-nuke-item="' + esc(item.id) + '" aria-pressed="' + on + '">' +
-          esc(item.name) + "</button>";
+          optionLabelHtml(item) + "</button>";
       }).join("");
     }
     if (menuOpen && menu) {
-      var onCard = list.querySelector(".hz-opt.on");
+      var onCard = list.querySelector(".hz-item.on");
       if (onCard) {
         var menuRect = menu.getBoundingClientRect();
         var cardRect = onCard.getBoundingClientRect();
@@ -170,7 +192,7 @@
       drop.id = "nuke-drop";
       drop.innerHTML =
         '<button type="button" class="hz-drop-btn" id="nuke-drop-btn" aria-expanded="false" aria-controls="nuke-drop-menu">' +
-        '<span id="nuke-drop-label">Choose weapon</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
+        '<span id="nuke-drop-label" class="hz-drop-label">Choose weapon</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
         '<div class="hz-drop-menu" id="nuke-drop-menu" hidden>' +
         '<div class="hz-list" id="nuke-list"></div></div>';
       if (select) root.insertBefore(drop, select);

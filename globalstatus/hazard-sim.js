@@ -149,7 +149,7 @@
       '<p class="effects-lede" id="hz-lede"></p>' +
       '<div class="hz-drop" id="hz-drop">' +
       '  <button type="button" class="hz-drop-btn" id="hz-drop-btn" aria-expanded="false" aria-controls="hz-drop-menu">' +
-      '    <span id="hz-drop-label">Choose disease</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
+      '    <span id="hz-drop-label" class="hz-drop-label">Choose disease</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
       '  <div class="hz-drop-menu" id="hz-drop-menu" hidden>' +
       '    <div class="hz-tabs" id="hz-tabs" role="tablist"></div>' +
       '    <div class="hz-list" id="hz-list"></div>' +
@@ -335,15 +335,17 @@
     if (itemRect.top < menuRect.top) menu.scrollTop -= menuRect.top - itemRect.top;
     else if (itemRect.bottom > menuRect.bottom) menu.scrollTop += itemRect.bottom - menuRect.bottom;
   }
-  function choosePrompt() {
+  function selectionHtml() {
     var noun = st.mode === "disease" ? "disease" : "weapon";
-    var it = current();
-    var name = it && it.name;
-    if (!name && st.mode && st.sel[st.mode]) {
-      var entry = catalogEntry(st.sel[st.mode]);
-      if (entry) name = entry.name;
+    var entry = (st.mode && st.sel[st.mode]) ? catalogEntry(st.sel[st.mode]) : null;
+    var name = entry && entry.name;
+    var sub = (entry && entry.class) || "";
+    if (!name) {
+      var it = current();
+      if (it && it.name) name = it.name;
     }
-    return name ? "Choose " + noun + " · " + plain(name) : "Choose " + noun;
+    if (!name) return "Choose " + noun;
+    return "<strong>" + esc(name) + "</strong>" + (sub ? "<em>" + esc(sub) + "</em>" : "");
   }
   function renderHud() {
     var hud = $("hz-hud");
@@ -390,7 +392,7 @@
     var menu = $("hz-drop-menu");
     if (menu) menu.hidden = !st.listOpen;
     if ($("hz-drop-btn")) $("hz-drop-btn").setAttribute("aria-expanded", st.listOpen ? "true" : "false");
-    if ($("hz-drop-label")) $("hz-drop-label").textContent = choosePrompt();
+    if ($("hz-drop-label")) $("hz-drop-label").innerHTML = selectionHtml();
     $("hz-tabs").hidden = groups.length < 2;
     $("hz-tabs").innerHTML = groups.length < 2 ? "" : groups.map(function (gr) {
       var n = itemsFor(st.mode, gr.id).length;
