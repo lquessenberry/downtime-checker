@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "20261129b2",
+  "version": "20261203a1",
   "disclaimer": "Illustrative simulation, not a prediction. Public-education information from CDC, WHO and OPCW. Not a forecast, not a planning tool, and not medical advice. In a real emergency, follow local officials.",
   "modes": {
     "disease": {
@@ -414,6 +414,1102 @@
       "name": "Middle East respiratory syndrome (MERS)",
       "class": "Viral respiratory disease with limited person-to-person spread, mainly in healthcare settings",
       "file": "items/mers.json"
+    },
+    {
+      "id": "cyanogen-chloride",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Cyanogen chloride",
+      "class": "Chemical · blood agent",
+      "file": "items/cyanogen-chloride.json"
+    },
+    {
+      "id": "arsine",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Arsine",
+      "class": "Chemical · blood agent",
+      "file": "items/arsine.json"
+    },
+    {
+      "id": "bz",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "3-Quinuclidinyl benzilate",
+      "class": "Chemical · incapacitating agent",
+      "file": "items/bz.json"
+    },
+    {
+      "id": "cs-gas",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "CS gas",
+      "class": "Chemical · riot control agent",
+      "file": "items/cs-gas.json"
+    },
+    {
+      "id": "cn-gas",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Chloroacetophenone",
+      "class": "Chemical · riot control agent",
+      "file": "items/cn-gas.json"
+    },
+    {
+      "id": "oc-pepper-spray",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Pepper spray",
+      "class": "Chemical · riot control agent",
+      "file": "items/oc-pepper-spray.json"
+    },
+    {
+      "id": "adamsite",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Adamsite",
+      "class": "Chemical · vomiting agent",
+      "file": "items/adamsite.json"
+    },
+    {
+      "id": "diphenylchloroarsine",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Diphenylchloroarsine",
+      "class": "Chemical · vomiting agent",
+      "file": "items/diphenylchloroarsine.json"
+    },
+    {
+      "id": "diphenylcyanoarsine",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Diphenylcyanoarsine",
+      "class": "Chemical · vomiting agent",
+      "file": "items/diphenylcyanoarsine.json"
+    },
+    {
+      "id": "fentanyl-derivative-aerosol",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Fentanyl-derivative aerosol",
+      "class": "Chemical · aerosol used at a public incident",
+      "file": "items/fentanyl-derivative-aerosol.json"
+    },
+    {
+      "id": "ammonia-anhydrous",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Ammonia (anhydrous)",
+      "class": "Chemical · industrial gas",
+      "file": "items/ammonia-anhydrous.json"
+    },
+    {
+      "id": "methyl-isocyanate",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Methyl isocyanate",
+      "class": "Chemical · industrial intermediate",
+      "file": "items/methyl-isocyanate.json"
+    },
+    {
+      "id": "hydrogen-sulfide",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Hydrogen sulfide",
+      "class": "Chemical · industrial gas",
+      "file": "items/hydrogen-sulfide.json"
+    },
+    {
+      "id": "sulfur-dioxide",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Sulfur dioxide",
+      "class": "Chemical · industrial gas",
+      "file": "items/sulfur-dioxide.json"
+    },
+    {
+      "id": "hydrogen-fluoride",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Hydrogen fluoride",
+      "class": "Chemical · industrial gas",
+      "file": "items/hydrogen-fluoride.json"
+    },
+    {
+      "id": "ethylene-oxide",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Ethylene oxide",
+      "class": "Chemical · industrial gas",
+      "file": "items/ethylene-oxide.json"
+    },
+    {
+      "id": "hydrogen-chloride",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Hydrogen chloride",
+      "class": "Chemical · industrial gas",
+      "file": "items/hydrogen-chloride.json"
+    },
+    {
+      "id": "phosphine",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Phosphine",
+      "class": "Chemical · industrial gas",
+      "file": "items/phosphine.json"
+    },
+    {
+      "id": "bromine",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Bromine",
+      "class": "Chemical · industrial element",
+      "file": "items/bromine.json"
+    },
+    {
+      "id": "fluorine",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Fluorine",
+      "class": "Chemical · industrial element",
+      "file": "items/fluorine.json"
+    },
+    {
+      "id": "nitrogen-dioxide",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Nitrogen dioxide",
+      "class": "Chemical · industrial gas",
+      "file": "items/nitrogen-dioxide.json"
+    },
+    {
+      "id": "formaldehyde",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Formaldehyde",
+      "class": "Chemical · industrial chemical",
+      "file": "items/formaldehyde.json"
+    },
+    {
+      "id": "acrolein",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Acrolein",
+      "class": "Chemical · industrial chemical",
+      "file": "items/acrolein.json"
+    },
+    {
+      "id": "carbon-monoxide",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Carbon monoxide",
+      "class": "Chemical · industrial gas",
+      "file": "items/carbon-monoxide.json"
+    },
+    {
+      "id": "chlorine-dioxide",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Chlorine dioxide",
+      "class": "Chemical · industrial gas",
+      "file": "items/chlorine-dioxide.json"
+    },
+    {
+      "id": "methyl-mercaptan",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Methyl mercaptan",
+      "class": "Chemical · industrial gas",
+      "file": "items/methyl-mercaptan.json"
+    },
+    {
+      "id": "methyl-bromide",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Methyl bromide",
+      "class": "Chemical · industrial chemical",
+      "file": "items/methyl-bromide.json"
+    },
+    {
+      "id": "acrylonitrile",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Acrylonitrile",
+      "class": "Chemical · industrial chemical",
+      "file": "items/acrylonitrile.json"
+    },
+    {
+      "id": "vinyl-chloride",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Vinyl chloride",
+      "class": "Chemical · industrial gas",
+      "file": "items/vinyl-chloride.json"
+    },
+    {
+      "id": "toluene-diisocyanate",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Toluene diisocyanate",
+      "class": "Chemical · industrial chemical",
+      "file": "items/toluene-diisocyanate.json"
+    },
+    {
+      "id": "sulfur-trioxide-oleum",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Sulfur trioxide (oleum)",
+      "class": "Chemical · industrial chemical",
+      "file": "items/sulfur-trioxide-oleum.json"
+    },
+    {
+      "id": "hydrazine",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Hydrazine",
+      "class": "Chemical · industrial chemical",
+      "file": "items/hydrazine.json"
+    },
+    {
+      "id": "titanium-tetrachloride",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Titanium tetrachloride",
+      "class": "Chemical · industrial chemical",
+      "file": "items/titanium-tetrachloride.json"
+    },
+    {
+      "id": "phosphorus-trichloride",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Phosphorus trichloride",
+      "class": "Chemical · industrial chemical",
+      "file": "items/phosphorus-trichloride.json"
+    },
+    {
+      "id": "nickel-carbonyl",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Nickel carbonyl",
+      "class": "Chemical · industrial chemical",
+      "file": "items/nickel-carbonyl.json"
+    },
+    {
+      "id": "organophosphate-pesticides",
+      "mode": "chembio",
+      "group": "chemical",
+      "name": "Organophosphate pesticides",
+      "class": "Chemical · pesticide class",
+      "file": "items/organophosphate-pesticides.json"
+    },
+    {
+      "id": "anthrax-cutaneous",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Cutaneous anthrax",
+      "class": "Most common anthrax form, a skin infection from animal products",
+      "file": "items/anthrax-cutaneous.json"
+    },
+    {
+      "id": "anthrax-gastrointestinal",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Gastrointestinal anthrax",
+      "class": "Anthrax from eating meat of an infected animal",
+      "file": "items/anthrax-gastrointestinal.json"
+    },
+    {
+      "id": "epsilon-toxin",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Epsilon toxin",
+      "class": "Toxin of type D enterotoxemia in sheep and goats",
+      "file": "items/epsilon-toxin.json"
+    },
+    {
+      "id": "melioidosis",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Melioidosis",
+      "class": "Bacterial infection from soil or water",
+      "file": "items/melioidosis.json"
+    },
+    {
+      "id": "psittacosis",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Psittacosis",
+      "class": "Bacterial infection usually caught from birds",
+      "file": "items/psittacosis.json"
+    },
+    {
+      "id": "staphylococcal-enterotoxin-b",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Staphylococcal enterotoxin B",
+      "class": "Bacterial toxin that can cause food poisoning if swallowed",
+      "file": "items/staphylococcal-enterotoxin-b.json"
+    },
+    {
+      "id": "guanarito",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Guanarito virus",
+      "class": "Virus of Venezuelan hemorrhagic fever, linked to rodents",
+      "file": "items/guanarito.json"
+    },
+    {
+      "id": "sabia",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Sabia virus",
+      "class": "Arenavirus linked to rare hemorrhagic fever in Brazil",
+      "file": "items/sabia.json"
+    },
+    {
+      "id": "chapare",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Chapare hemorrhagic fever",
+      "class": "Rare viral hemorrhagic fever linked to rodents in Bolivia",
+      "file": "items/chapare.json"
+    },
+    {
+      "id": "lujo",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Lujo virus",
+      "class": "Arenavirus that caused one known outbreak in southern Africa",
+      "file": "items/lujo.json"
+    },
+    {
+      "id": "hemorrhagic-fever-renal-syndrome",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Hemorrhagic fever with renal syndrome",
+      "class": "Hantavirus illness that mainly damages the kidneys",
+      "file": "items/hemorrhagic-fever-renal-syndrome.json"
+    },
+    {
+      "id": "machupo",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Machupo virus",
+      "class": "Arenavirus that causes Bolivian hemorrhagic fever",
+      "file": "items/machupo.json"
+    },
+    {
+      "id": "junin",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Junin virus",
+      "class": "Arenavirus that causes Argentine haemorrhagic fever",
+      "file": "items/junin.json"
+    },
+    {
+      "id": "andes-virus",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Andes virus",
+      "class": "Hantavirus that causes hantavirus pulmonary syndrome",
+      "file": "items/andes-virus.json"
+    },
+    {
+      "id": "hendra-virus",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Hendra virus",
+      "class": "Virus carried by Australian flying foxes and spread to people by horses",
+      "file": "items/hendra-virus.json"
+    },
+    {
+      "id": "kyasanur-forest-disease",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Kyasanur Forest disease",
+      "class": "Tick-borne virus of people and monkeys in southern India",
+      "file": "items/kyasanur-forest-disease.json"
+    },
+    {
+      "id": "omsk-hemorrhagic-fever",
+      "mode": "chembio",
+      "group": "biological",
+      "name": "Omsk hemorrhagic fever",
+      "class": "Tick-borne virus of people and muskrats in western Siberia",
+      "file": "items/omsk-hemorrhagic-fever.json"
+    },
+    {
+      "id": "tuberculosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Tuberculosis",
+      "class": "Airborne bacterial infection that usually affects the lungs",
+      "file": "items/tuberculosis.json"
+    },
+    {
+      "id": "mdr-xdr-tuberculosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Multidrug-resistant and extensively drug-resistant tuberculosis",
+      "class": "Tuberculosis bacteria that no longer respond to the usual main medicines",
+      "file": "items/mdr-xdr-tuberculosis.json"
+    },
+    {
+      "id": "influenza-1957-h2n2",
+      "mode": "disease",
+      "group": "disease",
+      "name": "1957-1958 influenza pandemic (H2N2)",
+      "class": "Pandemic influenza A virus of 1957 to 1958.",
+      "file": "items/influenza-1957-h2n2.json"
+    },
+    {
+      "id": "influenza-1968-h3n2",
+      "mode": "disease",
+      "group": "disease",
+      "name": "1968 influenza pandemic (H3N2)",
+      "class": "Pandemic influenza A virus that still circulates as seasonal flu.",
+      "file": "items/influenza-1968-h3n2.json"
+    },
+    {
+      "id": "influenza-2009-h1n1",
+      "mode": "disease",
+      "group": "disease",
+      "name": "2009 influenza pandemic (H1N1)",
+      "class": "Pandemic influenza A virus that still circulates as seasonal flu.",
+      "file": "items/influenza-2009-h1n1.json"
+    },
+    {
+      "id": "influenza-h5n1",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Avian influenza A(H5N1)",
+      "class": "Avian influenza A virus with rare human infection and no sustained person-to-person spread.",
+      "file": "items/influenza-h5n1.json"
+    },
+    {
+      "id": "influenza-h7n9",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Avian influenza A(H7N9)",
+      "class": "Avian influenza A virus that caused severe human illness, without sustained person-to-person spread.",
+      "file": "items/influenza-h7n9.json"
+    },
+    {
+      "id": "adenovirus-severe",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Severe adenovirus infection",
+      "class": "Common virus that is usually mild and can cause severe illness and death.",
+      "file": "items/adenovirus-severe.json"
+    },
+    {
+      "id": "legionnaires-disease",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Legionnaires' disease",
+      "class": "Serious bacterial pneumonia that people get from water mist, not from each other.",
+      "file": "items/legionnaires-disease.json"
+    },
+    {
+      "id": "histoplasmosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Histoplasmosis",
+      "class": "Fungal lung infection that does not spread from person to person.",
+      "file": "items/histoplasmosis.json"
+    },
+    {
+      "id": "diphtheria",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Diphtheria",
+      "class": "Serious bacterial infection that spreads from person to person.",
+      "file": "items/diphtheria.json"
+    },
+    {
+      "id": "meningococcal-disease",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Meningococcal disease",
+      "class": "Serious bacterial illness that can cause meningitis or a bloodstream infection.",
+      "file": "items/meningococcal-disease.json"
+    },
+    {
+      "id": "pertussis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Pertussis (whooping cough)",
+      "class": "Very contagious bacterial cough illness that is most dangerous for babies.",
+      "file": "items/pertussis.json"
+    },
+    {
+      "id": "rsv",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Respiratory syncytial virus (RSV)",
+      "class": "Common respiratory virus that is usually mild and can be severe in infants and older adults.",
+      "file": "items/rsv.json"
+    },
+    {
+      "id": "human-metapneumovirus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Human metapneumovirus",
+      "class": "Common respiratory virus that is usually mild and can be severe in infants and older adults.",
+      "file": "items/human-metapneumovirus.json"
+    },
+    {
+      "id": "parainfluenza",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Human parainfluenza virus",
+      "class": "Common respiratory virus that is usually mild and can cause croup or pneumonia.",
+      "file": "items/parainfluenza.json"
+    },
+    {
+      "id": "hib",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Haemophilus influenzae type b (Hib)",
+      "class": "Bacterium that can cause meningitis and other serious illness, mostly in young children.",
+      "file": "items/hib.json"
+    },
+    {
+      "id": "invasive-group-a-strep",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Invasive group A streptococcal disease",
+      "class": "Bacterium that can cause throat and skin illness and deadly invasive disease.",
+      "file": "items/invasive-group-a-strep.json"
+    },
+    {
+      "id": "pneumococcal-disease",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Pneumococcal disease",
+      "class": "Bacterium that can cause pneumonia, meningitis, and bloodstream infection.",
+      "file": "items/pneumococcal-disease.json"
+    },
+    {
+      "id": "rubella",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Rubella",
+      "class": "Contagious virus that is usually mild and can harm a developing baby.",
+      "file": "items/rubella.json"
+    },
+    {
+      "id": "mumps",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Mumps",
+      "class": "Contagious virus that usually causes swollen salivary glands.",
+      "file": "items/mumps.json"
+    },
+    {
+      "id": "leprosy",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Leprosy (Hansen's disease)",
+      "class": "Slow-growing bacteria that can damage skin and nerves.",
+      "file": "items/leprosy.json"
+    },
+    {
+      "id": "enterovirus-a71",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Enterovirus A71",
+      "class": "Contagious virus that often causes hand, foot, and mouth disease.",
+      "file": "items/enterovirus-a71.json"
+    },
+    {
+      "id": "enterovirus-d68",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Enterovirus D68",
+      "class": "Contagious virus that usually causes respiratory illness.",
+      "file": "items/enterovirus-d68.json"
+    },
+    {
+      "id": "mycoplasma-pneumoniae",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Mycoplasma pneumoniae infection",
+      "class": "Contagious bacteria that can cause a chest cold or walking pneumonia.",
+      "file": "items/mycoplasma-pneumoniae.json"
+    },
+    {
+      "id": "hepatitis-b",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Hepatitis B",
+      "class": "Contagious virus that infects the liver.",
+      "file": "items/hepatitis-b.json"
+    },
+    {
+      "id": "hepatitis-c",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Hepatitis C",
+      "class": "Contagious virus that infects the liver.",
+      "file": "items/hepatitis-c.json"
+    },
+    {
+      "id": "hepatitis-d",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Hepatitis D",
+      "class": "Contagious virus that can infect the liver only when hepatitis B is present.",
+      "file": "items/hepatitis-d.json"
+    },
+    {
+      "id": "b-virus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "B virus",
+      "class": "A virus carried by macaque monkeys that can rarely infect people.",
+      "file": "items/b-virus.json"
+    },
+    {
+      "id": "syphilis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Syphilis",
+      "class": "A bacterial sexually transmitted infection that can pass to a baby during pregnancy.",
+      "file": "items/syphilis.json"
+    },
+    {
+      "id": "c-difficile",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Clostridioides difficile",
+      "class": "A spore-forming bacterium that can cause diarrhea and inflame the colon.",
+      "file": "items/c-difficile.json"
+    },
+    {
+      "id": "mrsa-invasive-staph-aureus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Invasive MRSA",
+      "class": "A resistant staph germ that can invade the blood, lungs, or other deep sites.",
+      "file": "items/mrsa-invasive-staph-aureus.json"
+    },
+    {
+      "id": "rat-bite-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Rat-bite fever",
+      "class": "A rodent-associated bacterial illness that does not spread from person to person.",
+      "file": "items/rat-bite-fever.json"
+    },
+    {
+      "id": "malaria-falciparum",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Falciparum malaria",
+      "class": "The deadliest human malaria parasite, spread mainly by Anopheles mosquitoes.",
+      "file": "items/malaria-falciparum.json"
+    },
+    {
+      "id": "malaria-knowlesi",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Knowlesi malaria",
+      "class": "A macaque malaria parasite that also infects people, mainly in Southeast Asia.",
+      "file": "items/malaria-knowlesi.json"
+    },
+    {
+      "id": "malaria-vivax-ovale",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Vivax and ovale malaria",
+      "class": "Two malaria parasites that can relapse from a dormant liver stage.",
+      "file": "items/malaria-vivax-ovale.json"
+    },
+    {
+      "id": "japanese-encephalitis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Japanese encephalitis",
+      "class": "Mosquito-borne viral brain infection with rare blood routes.",
+      "file": "items/japanese-encephalitis.json"
+    },
+    {
+      "id": "plague-septicemic",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Septicemic plague",
+      "class": "Bloodstream form of plague that does not spread by cough.",
+      "file": "items/plague-septicemic.json"
+    },
+    {
+      "id": "epidemic-typhus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Epidemic typhus",
+      "class": "Louse-borne bacterial illness that can move between people on shared clothes.",
+      "file": "items/epidemic-typhus.json"
+    },
+    {
+      "id": "murine-typhus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Murine typhus",
+      "class": "Flea-borne bacterial illness that does not spread from person to person.",
+      "file": "items/murine-typhus.json"
+    },
+    {
+      "id": "scrub-typhus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Scrub typhus",
+      "class": "Mite-borne bacterial illness. Opened pages do not describe spread between people.",
+      "file": "items/scrub-typhus.json"
+    },
+    {
+      "id": "rocky-mountain-spotted-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Rocky Mountain spotted fever",
+      "class": "Tick-borne bacterial illness. Probably not spread directly from person to person.",
+      "file": "items/rocky-mountain-spotted-fever.json"
+    },
+    {
+      "id": "mediterranean-spotted-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Mediterranean spotted fever",
+      "class": "Tick-borne bacterial illness. Normally not spread directly from person to person.",
+      "file": "items/mediterranean-spotted-fever.json"
+    },
+    {
+      "id": "sleeping-sickness-gambiense",
+      "mode": "disease",
+      "group": "disease",
+      "name": "West African sleeping sickness",
+      "class": "Tsetse-borne parasitic illness. Not spread in the ordinary way from person to person.",
+      "file": "items/sleeping-sickness-gambiense.json"
+    },
+    {
+      "id": "sleeping-sickness-rhodesiense",
+      "mode": "disease",
+      "group": "disease",
+      "name": "East African sleeping sickness",
+      "class": "Tsetse-borne parasitic illness. Not spread in the ordinary way from person to person.",
+      "file": "items/sleeping-sickness-rhodesiense.json"
+    },
+    {
+      "id": "chagas-disease",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Chagas disease",
+      "class": "Parasitic illness spread mainly in bug droppings. Not spread like a cold.",
+      "file": "items/chagas-disease.json"
+    },
+    {
+      "id": "visceral-leishmaniasis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Visceral leishmaniasis",
+      "class": "Sand-fly parasitic illness. Not spread in the ordinary way from person to person.",
+      "file": "items/visceral-leishmaniasis.json"
+    },
+    {
+      "id": "babesiosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Babesiosis",
+      "class": "Tick-borne parasitic illness. Not spread in the ordinary way from person to person.",
+      "file": "items/babesiosis.json"
+    },
+    {
+      "id": "tick-borne-encephalitis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Tick-borne encephalitis",
+      "class": "Tick-borne viral illness. Not spread in the ordinary way from person to person.",
+      "file": "items/tick-borne-encephalitis.json"
+    },
+    {
+      "id": "western-equine-encephalitis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Western equine encephalitis",
+      "class": "Mosquito-borne viral illness. Not spread in the ordinary way from person to person.",
+      "file": "items/western-equine-encephalitis.json"
+    },
+    {
+      "id": "venezuelan-equine-encephalitis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Venezuelan equine encephalitis",
+      "class": "Mosquito-borne viral illness. Not spread in the ordinary way from person to person.",
+      "file": "items/venezuelan-equine-encephalitis.json"
+    },
+    {
+      "id": "st-louis-encephalitis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "St. Louis encephalitis",
+      "class": "Mosquito-borne viral illness. Not spread in the ordinary way from person to person.",
+      "file": "items/st-louis-encephalitis.json"
+    },
+    {
+      "id": "murray-valley-encephalitis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Murray Valley encephalitis",
+      "class": "Mosquito-borne viral illness. Not spread in the ordinary way from person to person.",
+      "file": "items/murray-valley-encephalitis.json"
+    },
+    {
+      "id": "la-crosse-encephalitis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "La Crosse encephalitis",
+      "class": "Mosquito-borne viral illness. Not spread in the ordinary way from person to person.",
+      "file": "items/la-crosse-encephalitis.json"
+    },
+    {
+      "id": "powassan-virus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Powassan virus disease",
+      "class": "Tick-borne viral illness. Not spread in the ordinary way from person to person.",
+      "file": "items/powassan-virus.json"
+    },
+    {
+      "id": "sfts",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Severe fever with thrombocytopenia syndrome",
+      "class": "Tick-borne viral illness. Not spread in the ordinary way from person to person.",
+      "file": "items/sfts.json"
+    },
+    {
+      "id": "oropouche-virus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Oropouche virus disease",
+      "class": "Midge-borne viral illness. Not spread in the ordinary way from person to person.",
+      "file": "items/oropouche-virus.json"
+    },
+    {
+      "id": "louse-borne-relapsing-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Louse-borne relapsing fever",
+      "class": "Louse-borne bacterial illness that can move between people on shared clothes.",
+      "file": "items/louse-borne-relapsing-fever.json"
+    },
+    {
+      "id": "tick-borne-relapsing-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Tick-borne relapsing fever",
+      "class": "Soft-tick bacterial illness. Not spread in the ordinary way from person to person.",
+      "file": "items/tick-borne-relapsing-fever.json"
+    },
+    {
+      "id": "oroya-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Oroya fever",
+      "class": "Sand-fly bacterial illness. Not spread in the ordinary way from person to person.",
+      "file": "items/oroya-fever.json"
+    },
+    {
+      "id": "ehrlichiosis-anaplasmosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Ehrlichiosis and anaplasmosis",
+      "class": "Tick-borne bacterial illnesses. Not spread in the ordinary way from person to person.",
+      "file": "items/ehrlichiosis-anaplasmosis.json"
+    },
+    {
+      "id": "schistosomiasis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Schistosomiasis",
+      "class": "Freshwater parasitic worm illness. Not spread in the ordinary way from person to person.",
+      "file": "items/schistosomiasis.json"
+    },
+    {
+      "id": "typhoid-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Typhoid fever",
+      "class": "Fecal-oral bacterial illness. It can spread from person to person.",
+      "file": "items/typhoid-fever.json"
+    },
+    {
+      "id": "paratyphoid-fever",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Paratyphoid fever",
+      "class": "Fecal-oral bacterial illness. It can spread from person to person.",
+      "file": "items/paratyphoid-fever.json"
+    },
+    {
+      "id": "polio",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Polio",
+      "class": "Fecal-oral viral illness. It spreads from person to person.",
+      "file": "items/polio.json"
+    },
+    {
+      "id": "hepatitis-a",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Hepatitis A",
+      "class": "Fecal-oral viral illness. It spreads from person to person.",
+      "file": "items/hepatitis-a.json"
+    },
+    {
+      "id": "hepatitis-e",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Hepatitis E",
+      "class": "Fecal-oral viral illness. It can spread from person to person.",
+      "file": "items/hepatitis-e.json"
+    },
+    {
+      "id": "shigellosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Shigellosis",
+      "class": "Fecal-oral bacterial illness. It spreads from person to person.",
+      "file": "items/shigellosis.json"
+    },
+    {
+      "id": "rotavirus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Rotavirus",
+      "class": "Fecal-oral viral illness. It can spread from person to person.",
+      "file": "items/rotavirus.json"
+    },
+    {
+      "id": "amebic-dysentery",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Amebic dysentery",
+      "class": "Fecal-oral parasitic illness. It can spread from person to person.",
+      "file": "items/amebic-dysentery.json"
+    },
+    {
+      "id": "cryptosporidiosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Cryptosporidiosis",
+      "class": "Fecal-oral parasitic illness. It can spread from person to person.",
+      "file": "items/cryptosporidiosis.json"
+    },
+    {
+      "id": "nontyphoidal-salmonella",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Nontyphoidal Salmonella",
+      "class": "Foodborne bacterial illness. It can also spread from person to person.",
+      "file": "items/nontyphoidal-salmonella.json"
+    },
+    {
+      "id": "shiga-toxin-e-coli",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Shiga toxin-producing E. coli",
+      "class": "Foodborne bacterial illness. It can also spread from person to person.",
+      "file": "items/shiga-toxin-e-coli.json"
+    },
+    {
+      "id": "listeriosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Listeriosis",
+      "class": "Foodborne bacterial illness. Not spread in the ordinary way from person to person.",
+      "file": "items/listeriosis.json"
+    },
+    {
+      "id": "campylobacteriosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Campylobacteriosis",
+      "class": "Foodborne bacterial illness. Not spread in the ordinary way from person to person.",
+      "file": "items/campylobacteriosis.json"
+    },
+    {
+      "id": "norovirus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Norovirus",
+      "class": "Fecal-oral viral illness. It spreads from person to person.",
+      "file": "items/norovirus.json"
+    },
+    {
+      "id": "vibrio-vulnificus",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Vibrio vulnificus infection",
+      "class": "Coastal-water bacterial illness. Not spread from person to person.",
+      "file": "items/vibrio-vulnificus.json"
+    },
+    {
+      "id": "naegleria-fowleri",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Naegleria fowleri infection",
+      "class": "Freshwater ameba. Not spread from person to person.",
+      "file": "items/naegleria-fowleri.json"
+    },
+    {
+      "id": "toxoplasmosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Toxoplasmosis",
+      "class": "Food and cat-stool parasitic illness. Not spread in the ordinary way from person to person.",
+      "file": "items/toxoplasmosis.json"
+    },
+    {
+      "id": "neurocysticercosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Neurocysticercosis",
+      "class": "Fecal-oral parasitic illness of the brain. Eggs can pass from person to person.",
+      "file": "items/neurocysticercosis.json"
+    },
+    {
+      "id": "echinococcosis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Echinococcosis",
+      "class": "Animal-tapeworm illness. People do not pass it on in the ordinary way.",
+      "file": "items/echinococcosis.json"
+    },
+    {
+      "id": "strongyloidiasis",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Strongyloidiasis",
+      "class": "Soil-borne parasitic illness. Ordinary community spread from person to person is not described.",
+      "file": "items/strongyloidiasis.json"
+    },
+    {
+      "id": "variant-cjd",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Variant Creutzfeldt-Jakob disease",
+      "class": "Food-linked prion illness. Ordinary person-to-person spread is not described.",
+      "file": "items/variant-cjd.json"
+    },
+    {
+      "id": "enteritis-necroticans",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Enteritis necroticans",
+      "class": "Food-linked bacterial illness of the small intestine. Ordinary person-to-person spread is not described.",
+      "file": "items/enteritis-necroticans.json"
     }
   ]
 }

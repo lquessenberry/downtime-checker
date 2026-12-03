@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "id": "oc-pepper-spray",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Pepper spray",
+  "class": "Chemical · riot control agent",
+  "agent": "oleoresin capsicum (pepper spray)",
+  "color": "#f59e0b",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "riot control agent, pepper spray (OC), oleoresin capsicum"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who are exposed"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "OPCW says lungs, skin, and eyes"
+    },
+    {
+      "k": "Incubation",
+      "v": "a 2019 paper says this class, including OC, has a fast onset"
+    },
+    {
+      "k": "Illness length",
+      "v": "OPCW says this class of effects fades within a short time"
+    },
+    {
+      "k": "Classification",
+      "v": "OPCW example of a riot-control agent"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still in service (as of 2026)"
+    }
+  ],
+  "overview": "Pepper spray is the riot-control product OPCW lists as OC. Its active material is oleoresin capsicum, which a 2019 paper says contains capsaicin. The April 2003 Justice Department report describes police use in the United States. It does not spread from person to person.",
+  "affects": "OPCW says it causes tears, coughing, and irritation of the eyes, nose, mouth, and skin, and that it constricts the airway. The 2019 paper says oleoresin capsicum contains capsaicin and that capsaicin acts as an irritant. No dose is repeated.",
+  "details": "OPCW lists pepper spray (OC) as a riot-control agent and says states may possess riot-control agents for domestic law enforcement. A U.S. Department of Justice report dated April 2003 says oleoresin capsicum spray was used by law-enforcement and corrections agencies across the United States. That report says the North Carolina State Highway Patrol introduced it in January 1993. A 2019 paper says people in the June 2013 protests in Ankara were exposed to OC and to CS. Wikipedia's 20-to-90-minute figure is not used, because the study it cites was not opened.",
+  "symptoms": [
+    "OPCW lists tears and coughing",
+    "OPCW lists irritation of the eyes, nose, mouth, and skin",
+    "OPCW says the airway is constricted",
+    "The 2019 paper, grouping OC with other tear gases, says irritation of the eyes, nose, mouth, skin, and breathing passages is rapid",
+    "The April 2003 report says pepper spray was a contributing cause in 2 of 63 in-custody deaths, both in people with asthma"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "OPCW says it acts through the lungs, the skin, and the eyes",
+    "The opened pages do not describe a person-to-person outbreak"
+  ],
+  "treatment": [
+    "Get into fresh air",
+    "Rinse the eyes and skin with water",
+    "Get medical care if breathing is hard, especially for a person with asthma"
+  ],
+  "protective": [
+    "Leave the area",
+    "Get into fresh air",
+    "Rinse the eyes and skin with water",
+    "Get medical care if breathing stays hard"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "OPCW lists pepper spray with riot-control agents whose irritation starts rapidly."
+    },
+    {
+      "id": "irritation",
+      "label": "Irritation",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "OPCW lists tears, coughing, and irritation of the eyes, nose, mouth, and skin."
+    },
+    {
+      "id": "airway",
+      "label": "Airway",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "OPCW says it constricts the airway. No separate clock is given."
+    },
+    {
+      "id": "short-course",
+      "label": "Short course",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "OPCW says effects of this class disappear within a short time after exposure ends."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The April 2003 report says it contributed to 2 of 63 in-custody deaths, both in people with asthma."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "Ankara protests",
+      "years": "2013",
+      "place": "Ankara, Türkiye",
+      "lat": 39.9208,
+      "lon": 32.854,
+      "summary": "A 2019 paper says people at the June 2013 protests in Ankara were exposed to OC and CS. City node, not the province."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pepper spray",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pepper_spray",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The Effectiveness and Safety of Pepper Spray, April 2003",
+      "publisher": "National Institute of Justice, U.S. Department of Justice",
+      "url": "https://www.ojp.gov/pdffiles1/nij/195739.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Effectiveness and Safety of Pepper Spray, publisher abstract of the same April 2003 report",
+      "publisher": "Office of Justice Programs",
+      "url": "https://www.ojp.gov/ncjrs/virtual-library/abstracts/effectiveness-and-safety-pepper-spray",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Extensive Exposure to Tear Gases in Ankara",
+      "publisher": "PMC / Turkish Thoracic Society, 2019",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6453633/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "No origin year",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "No opened page gives an invention year or a city of origin."
+    },
+    {
+      "id": "s2",
+      "label": "Highway Patrol 1993",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The April 2003 report says the North Carolina State Highway Patrol introduced pepper spray in January 1993. It names no city."
+    },
+    {
+      "id": "s3",
+      "label": "United States police",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The same report says agencies across the United States were using it. It gives no single city for that sentence."
+    },
+    {
+      "id": "s4",
+      "label": "Ankara June 2013",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "A 2019 paper says people in the June 2013 protests in Ankara were exposed to OC and to CS. The day number is 0 because the paper gives the month and no day count."
+    },
+    {
+      "id": "s5",
+      "label": "Still listed",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "OPCW's page lists Pepper Spray (OC) among riot-control agents that states may possess for law enforcement. The page gives no year."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Pepper spray",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pepper_spray",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "What is a Chemical Weapon?",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "The Effectiveness and Safety of Pepper Spray, April 2003",
+        "publisher": "National Institute of Justice, U.S. Department of Justice",
+        "url": "https://www.ojp.gov/pdffiles1/nij/195739.pdf",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "The April 2003 Justice Department report says law-enforcement and corrections agencies across the United States used pepper spray",
+        "as_of": "2003-04",
+        "source": "The Effectiveness and Safety of Pepper Spray",
+        "destroyed": "ended not stated"
+      },
+      {
+        "country": "Turkey",
+        "lat": 38.96,
+        "lon": 35.24,
+        "status": "reported",
+        "summary": "A 2019 paper says police used pepper gas at the June 2013 protests in Ankara",
+        "as_of": "2013-06",
+        "source": "Extensive Exposure to Tear Gases in Ankara",
+        "destroyed": "ended not stated"
+      }
+    ]
+  }
+}

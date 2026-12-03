@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "id": "c-difficile",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Clostridioides difficile",
+  "class": "A spore-forming bacterium that can cause diarrhea and inflame the colon.",
+  "agent": "Clostridioides difficile",
+  "color": "#8b5cf6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Clostridioides difficile, also called Clostridium difficile"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone, especially people on antibiotics and people age 65 or older"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed after contact with feces, skin, or a contaminated surface"
+    },
+    {
+      "k": "Illness length",
+      "v": "NHS says it may take 1 to 2 weeks to clear. That is not a course length"
+    },
+    {
+      "k": "Classification",
+      "v": "A spore-forming bacterium that can inflame the colon"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1935"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Clostridioides difficile is a bacterium that can cause diarrhea and colon inflammation, most often during or soon after antibiotic use. It spreads in feces and can pass from person to person or from surfaces. CDC still describes it as a current infection that can be life-threatening, and antibiotics can treat it.",
+  "affects": "The germ can be swallowed and reach the gut. Antibiotics can reduce helpful gut germs and let this bacterium grow. It can then inflame the colon and cause diarrhea, and some people become sick again after they improve.",
+  "details": "A 2010 review says Hall and O'Toole first reported this bacterium in 1935 from the stool of a healthy infant, and that page does not name a city or a country. CDC pages dated in 2026 still describe it as a current infection, and CDC estimates almost half a million infections in the United States each year. People are up to 10 times more likely to be infected while taking an antibiotic and during the month after, and the germ can spread even when a person is not sick.",
+  "symptoms": [
+    "Watery diarrhea",
+    "Fever",
+    "Stomach pain or tenderness",
+    "Loss of appetite",
+    "Nausea",
+    "Dehydration",
+    "Inflammation of the colon",
+    "Rarely, a severe bowel complication or sepsis"
+  ],
+  "transmission": [
+    "Person to person from feces, including germs on skin or hands",
+    "Touching a contaminated surface, then swallowing the germ",
+    "A person can carry it without being sick and still spread it",
+    "More common with antibiotic use, older age, and healthcare settings",
+    "Most healthy people do not become ill after ordinary contact at home"
+  ],
+  "treatment": [
+    "A clinician may stop the first antibiotic when that is safe",
+    "Other antibiotics can treat the infection",
+    "Medicine names and course lengths are not copied",
+    "Drink fluids so you do not become dehydrated",
+    "If it returns, further care may include a donor-bacteria procedure, and those steps are not copied"
+  ],
+  "protective": [
+    "Wash hands with soap and water after the bathroom and before eating",
+    "CDC says soap and water is the best way to limit person-to-person spread",
+    "Hand sanitizer is not a substitute",
+    "Take antibiotics only when a clinician says you need them",
+    "NHS says stay home until at least 48 hours after diarrhea stops"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "The bacterium spreads in feces and can be swallowed after contact with an infected person, their skin, or a contaminated surface."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC says risk is up to 10 times higher while taking an antibiotic and during the month after."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Diarrhea, fever, stomach pain, nausea, and loss of appetite are common. NHS says clearing may take 1 to 2 weeks, which is not a copied course length."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "A clinician may test a stool sample and may change antibiotics. Drink fluids to avoid dehydration."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Many people recover. MedlinePlus says about 1 in 6 people get it again within 2 to 8 weeks. CDC lists death as rare and does not give one rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About C. diff, 13 May 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/c-diff/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "C. diff: Facts for Clinicians, 13 April 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/c-diff/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Preventing C. diff, 18 December 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/c-diff/prevention/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clostridioides difficile infection, last reviewed 24 July 2025",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/c-difficile/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "C. diff Infections",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/cdiffinfections.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clostridium difficile Infection, September 2010",
+      "publisher": "American Journal of the Medical Sciences",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2935936/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First report",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A 2010 review says Hall and O'Toole first reported the bacterium in 1935 from the stool of a healthy infant. The page does not name a city or a country. The finding word on that page is not copied. No pin is made."
+    },
+    {
+      "id": "s2",
+      "label": "Later link",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The same review says the bacterium was linked in 1978 to most cases of antibiotic-associated diarrhea. That later year is not stored as the origin year, and no city is named for it."
+    },
+    {
+      "id": "s3",
+      "label": "Burden figures",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC estimates almost half a million infections in the United States each year. A clinician page says it accounts for 15 to 25 percent of antibiotic-associated diarrhea events. MedlinePlus says close to half a million illnesses a year and names no country. Those figures are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Risk and carriage",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says people are up to 10 times more likely to get infected while taking an antibiotic and during the month after. That bound is not a reproduction number, and the month is not converted into days. A person can carry the germ without being sick and still spread it."
+    },
+    {
+      "id": "s5",
+      "label": "Still circulating",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages dated in April and May 2026 still describe this infection as current and possibly life-threatening. MedlinePlus says about 1 in 6 people get it again within 2 to 8 weeks. That bound is not a death rate and is not converted into days."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About C. diff, 13 May 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/c-diff/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "C. diff: Facts for Clinicians, 13 April 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/c-diff/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Preventing C. diff, 18 December 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/c-diff/prevention/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

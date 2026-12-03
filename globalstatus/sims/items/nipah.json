@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Priority pathogen (WHO)"
+    },
+    {
+      "k": "Origin",
+      "v": "Malaysia · 1998"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Nipah virus causes severe respiratory illness and encephalitis. It is transmitted from fruit bats and can spread person-to-person in close-contact settings. Outbreaks are usually small but have high fatality.",
@@ -166,6 +174,14 @@
       "lat": 10.8,
       "lon": 76.3,
       "summary": "Multiple outbreaks with documented person-to-person transmission"
+    },
+    {
+      "name": "1998 Kampung Sungai Nipah outbreak",
+      "years": "1998",
+      "place": "Sungai Nipah, Port Dickson, Negeri Sembilan, Malaysia",
+      "lat": 2.6256,
+      "lon": 101.7472,
+      "summary": "A WHO South-East Asia page says Nipah was first identified in 1998 in Kampung Sungai Nipah, Malaysia. The pin is hamlet node 4795074885, not a river or a farm."
     }
   ],
   "sources": [
@@ -209,6 +225,24 @@
       "title": "Nipah virus review for public health",
       "publisher": "Journal of Infection and Public Health",
       "url": "https://www.sciencedirect.com/science/article/pii/S187603411930084X",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Nipah virus fact sheet, 29 January 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/nipah-virus",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Nipah Virus, 13 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/nipah-virus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "South-East Asia update naming Kampung Sungai Nipah, 22 February 2022",
+      "publisher": "WHO",
+      "url": "https://www.who.int/southeastasia/news/detail/22-02-2022-manual-ld-nipah",
       "accessed": "2026-11-29"
     }
   ],
@@ -408,5 +442,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Nipah virus disease is a zoonotic illness that can spread from animals to people, through contaminated food, or between people, according to a WHO fact sheet dated 29 January 2026. CDC says more than 300 people got sick in that outbreak and more than 100 died. Both pages say there is no licensed treatment or vaccine, and that care is supportive, and WHO says outbreaks have continued in Bangladesh and India, including one in India in 2026."
 }

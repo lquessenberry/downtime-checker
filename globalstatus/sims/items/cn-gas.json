@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "id": "cn-gas",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Chloroacetophenone",
+  "class": "Chemical · riot control agent",
+  "agent": "chloroacetophenone (CN)",
+  "color": "#65a30d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "riot control agent, called CN and chloroacetophenone"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who are exposed"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "eyes, breathing, and skin; ICSC also lists ingestion"
+    },
+    {
+      "k": "Incubation",
+      "v": "FM 8-9 says the worst eye symptoms come in a few minutes"
+    },
+    {
+      "k": "Illness length",
+      "v": "FM 8-9 says those eye symptoms go in about 1 to 2 hours"
+    },
+    {
+      "k": "Classification",
+      "v": "riot control agent. Not named on the opened OPCW agent list."
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1871"
+    },
+    {
+      "k": "Status",
+      "v": "Still in service (as of 2026)"
+    }
+  ],
+  "overview": "Chloroacetophenone, called CN, is a riot-control chemical. FM 8-9 said in 1996 that some police still used it. It does not spread from person to person.",
+  "affects": "FM 8-9 says CN stimulates sensory nerve endings and primarily affects the eyes. The ILO card says it is severely irritating to the eyes and irritating to the skin and the breathing passages. The same card says fluid in the lungs can be delayed by a few hours. No dose is repeated.",
+  "details": "Sartori cites that 1871 paper and says Graebe noted that the vapour irritated the eyes. Borden's World War I table says Graebe discovered it in 1869 and that the United States introduced it after the war. The NATO handbook FM 8-9, dated 1 February 1996, says CN was still used by police in some countries and that CS had superseded it as a training agent. Wikipedia says it is still supplied to police.",
+  "symptoms": [
+    "FM 8-9 lists eye burning, tearing, swollen eyelids, and sensitivity to light",
+    "The same page says the worst of these eye symptoms comes in a few minutes",
+    "The ILO card lists cough, sore throat, nausea, and shortness of breath",
+    "The ILO card lists skin redness and pain, and blurred or partly lost vision",
+    "CDC's tear-gas page, which names CN, lists nose and throat irritation and a choking feeling"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "FM 8-9 and the ILO card describe eye, breathing, and skin contact",
+    "The ILO card also lists swallowing",
+    "CDC says most tear-gas exposures of this class are by breathing, the eyes, or the skin"
+  ],
+  "treatment": [
+    "FM 8-9 says fresh air into the open eyes is enough after a limited exposure",
+    "The same page says the eyes may be washed with water and should not be rubbed",
+    "The ILO card says fresh air, rest, and medical care",
+    "The ILO card says lung symptoms can be delayed, so the person should be watched"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "Do not rub the eyes",
+    "Rinse eyes and skin with water",
+    "Get medical care if breathing becomes hard or vision stays affected"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "FM 8-9 says this class has little or no waiting period. CN eye irritation begins within minutes."
+    },
+    {
+      "id": "peak-eye-effects",
+      "label": "Peak eye effects",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same page says the worst eye symptoms are reached in a few minutes. It gives no sharper clock."
+    },
+    {
+      "id": "breathing-symptoms",
+      "label": "Breathing symptoms",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The ILO card lists cough, sore throat, nausea, and shortness of breath."
+    },
+    {
+      "id": "early-recovery",
+      "label": "Early recovery",
+      "when": "2 hours after exposure",
+      "zone": "protect",
+      "text": "FM 8-9 says the eye symptoms it describes fade after about 1 or 2 hours."
+    },
+    {
+      "id": "later-watch",
+      "label": "Later watch",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The ILO card says lung oedema may not show for a few hours. No death rate is given."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Phenacyl chloride",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phenacyl_chloride",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The War Gases",
+      "publisher": "Internet Archive (Mario Sartori, 1939)",
+      "url": "https://archive.org/stream/The_War_Gases_Chemistry_and_Analysis_Sartori/The_War_Gases_Chemistry_and_Analysis_Sartori_djvu.txt",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History of Chemical Warfare, chapter 2 of Medical Aspects of Chemical Warfare",
+      "publisher": "Borden Institute",
+      "url": "https://medcoe.army.mil/pfw-images/borden/chemwarfare/CHAP2_Pg_09-76.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "FM 8-9, chapter 7, Riot Control Agents",
+      "publisher": "Departments of the Army, the Navy, and the Air Force, via FAS",
+      "url": "https://nuke.fas.org/guide/usa/doctrine/dod/fm8-9/3ch7.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "FM 8-9 table of contents, 1 February 1996",
+      "publisher": "Departments of the Army, the Navy, and the Air Force, via FAS",
+      "url": "https://nuke.fas.org/guide/usa/doctrine/dod/fm8-9/toc.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0128, 2-Chloroacetophenone, August 2002",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0128.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Toxic Syndrome Description: Riot Control Agent Poisoning",
+      "publisher": "CDC, capture 28 December 2020",
+      "url": "https://web.archive.org/web/20201228205336/https://emergency.cdc.gov/agent/riotcontrol/agentpoisoning.asp",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "United States introduction",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Borden says the United States introduced chloroacetophenone after World War I. The table gives no year and no city."
+    },
+    {
+      "id": "s2",
+      "label": "Taiwan 1930",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Wikipedia says Japanese forces used CN in Taiwan in 1930. No city is named, and no second opened page confirms it."
+    },
+    {
+      "id": "s3",
+      "label": "Training use",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "FM 8-9, dated 1 February 1996, says CS had superseded CN as a training agent."
+    },
+    {
+      "id": "s4",
+      "label": "Police use",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The same 1996 handbook says CN was still used by police in some countries. It names no country and no city."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Phenacyl chloride",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Phenacyl_chloride",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "The War Gases",
+        "publisher": "Internet Archive (Mario Sartori, 1939)",
+        "url": "https://archive.org/stream/The_War_Gases_Chemistry_and_Analysis_Sartori/The_War_Gases_Chemistry_and_Analysis_Sartori_djvu.txt",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "History of Chemical Warfare, chapter 2 of Medical Aspects of Chemical Warfare",
+        "publisher": "Borden Institute",
+        "url": "https://medcoe.army.mil/pfw-images/borden/chemwarfare/CHAP2_Pg_09-76.pdf",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Borden says the United States introduced chloroacetophenone after World War I. The table gives no year.",
+        "as_of": "NOT_PUBLISHED(no year)",
+        "source": "History of Chemical Warfare, Borden Institute",
+        "destroyed": "ended not stated"
+      }
+    ]
+  }
+}

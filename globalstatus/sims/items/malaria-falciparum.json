@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": "malaria-falciparum",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Falciparum malaria",
+  "class": "The deadliest human malaria parasite, spread mainly by Anopheles mosquitoes.",
+  "agent": "Plasmodium falciparum",
+  "color": "#a855f7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Plasmodium falciparum, the deadliest human malaria parasite"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected mosquitoes, especially young children and pregnant women"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected female Anopheles mosquito"
+    },
+    {
+      "k": "Incubation",
+      "v": "Pages give different bounds and they are not merged. See NOTE"
+    },
+    {
+      "k": "Illness length",
+      "v": "Untreated, this species can become severe within 24 hours. Not a full course"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "WHO recommends vaccines for children in some areas. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "A mosquito-borne parasite of red blood cells"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Plasmodium falciparum malaria is a parasitic illness spread mainly by infected mosquitoes. It is preventable and curable, and without prompt care it can become severe and cause death.",
+  "affects": "The parasite is passed by the bite of an infected female Anopheles mosquito and infects red blood cells. This species is the one most often tied to shorter incubation times inside the range given for malaria, and it can progress to severe illness, including cerebral malaria. A CDC page links cerebral malaria with high mortality, which is not stored as one rate.",
+  "details": "Plasmodium falciparum is the deadliest malaria parasite and is the most common cause of malaria on the African continent. It spreads mainly by the bite of some infected female Anopheles mosquitoes, and a 2026 CDC page says rare spread can also occur by transfusion, transplant, shared needles, or from a mother to her unborn infant. A WHO fact sheet dated 4 December 2025 gives an estimated 282 million malaria cases and 610 000 malaria deaths in 2024, while a questions page the same day says approximately 610 000 lives, and those wordings are not treated as a new total. The illness is still circulating, antimalarial medicines can cure it when treatment starts promptly, and WHO recommends vaccines for children in some areas.",
+  "symptoms": [
+    "Fever",
+    "Chills and sweats",
+    "Headache",
+    "Nausea, vomiting, or diarrhea",
+    "Body aches and tiredness",
+    "Confusion, seizures, or trouble breathing in severe illness",
+    "Jaundice, dark or bloody urine, or abnormal bleeding in severe illness"
+  ],
+  "transmission": [
+    "Bite of an infected female Anopheles mosquito",
+    "Rarely by blood transfusion, organ transplant, or shared needles",
+    "Rarely from a mother to her unborn infant",
+    "Not by casual contact, and not through sex",
+    "A WHO questions page says malaria cannot spread from one person to another. The fact sheet and a CDC page name the rare routes above. Those statements are not merged"
+  ],
+  "treatment": [
+    "Antimalarial medicines can treat and cure it",
+    "Medicine names and course lengths are not copied",
+    "Early testing and treatment can stop mild illness from becoming severe",
+    "Care is supportive when the illness is already severe",
+    "Outcome can be poor when complications are already present"
+  ],
+  "protective": [
+    "Sleep under a bed net where malaria is present",
+    "Cover skin and use insect repellent",
+    "A clinician may prescribe preventive medicine before travel",
+    "WHO recommends vaccines for children in some areas where this parasite spreads",
+    "People with symptoms after travel should get tested promptly"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Most people get this parasite from the bite of an infected female Anopheles mosquito. Rare routes are transfusion, transplant, shared needles, or mother to unborn infant."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "WHO says symptoms usually start within 10 to 15 days. CDC says most malaria is 7 to 30 days, shorter most often for this species."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Fever, chills, and headache are common. WHO says untreated illness from this parasite can become severe and cause death within 24 hours. That bound is not a full illness length."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "A blood test can confirm the illness. Antimalarial medicines can cure it if started promptly."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Many people recover with prompt treatment. An encyclopedia says the outcome is poor when this species has already caused complications."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Malaria, 4 December 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Malaria questions and answers, 4 December 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/malaria",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Features of Malaria, 20 March 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/malaria/hcp/clinical-features/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "How Malaria Spreads, reviewed 30 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/malaria/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Malaria, reviewed 12 May 2025",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000621.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Main route",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The parasite spreads when a female Anopheles mosquito bites a person who already has it and, about one week later, bites another person. That week is mosquito timing on one CDC page. It is not merged with human incubation bounds."
+    },
+    {
+      "id": "s2",
+      "label": "Rare direct routes",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC page reviewed in 2026 says rare spread can occur by transfusion, organ transplant, shared needles, or from a mother to her unborn infant. A WHO fact sheet names transfusion and contaminated needles. A WHO questions page says malaria cannot spread from one person to another. Those statements are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Where deaths cluster",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The fact sheet says the WHO African Region had about 95 percent of cases and 95 percent of deaths in 2024. A CDC page says an estimated 90 percent of malaria deaths occur in Africa south of the Sahara, mostly in children under 5. The 90 percent and 95 percent figures are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Still circulating",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC page reviewed on 30 November 2026 still calls this species severe and life-threatening, and very common in many countries in Africa south of the Sahara. WHO says the illness is preventable and curable, and recommends vaccines for children in some areas. Vaccine brand names are not copied."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Malaria, 4 December 2025",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Malaria questions and answers, 4 December 2025",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/malaria",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Features of Malaria, 20 March 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/malaria/hcp/clinical-features/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

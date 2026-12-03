@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Chronic viral infection"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "HIV attacks the immune system. Without treatment it progresses to AIDS over years. Modern treatment allows people to live long, healthy lives and prevents transmission. The earliest known sample is from Kinshasa, Democratic Republic of the Congo, in 1959.",
@@ -200,6 +204,18 @@
       "title": "Carolina Population Center untreated survival making",
       "publisher": "CPC",
       "url": "https://www.cpc.unc.edu/resources/publications/bib/14544/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About HIV, 14 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hiv/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC statement on 40 years since the first HIV report, 3 June 2021",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/media/releases/2021/hiv-40-years.html",
       "accessed": "2026-11-29"
     }
   ],
@@ -392,5 +408,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "HIV is a virus that attacks the immune system, and AIDS is the most advanced stage of infection, according to a WHO fact sheet dated 27 July 2026. That page says transmission is still ongoing in every country, that an estimated 41.0 million people were living with HIV at the end of 2025, and that HIV had claimed an estimated 44.2 million lives. WHO says that in 2025 about 570,000 people died from HIV-related causes and about 1.2 million people acquired HIV. CDC, on a page dated 14 January 2025, says most people have flu-like symptoms within 2 to 4 weeks after infection, that some people have no symptoms, and that there is no effective cure. WHO says HIV spreads through body fluids including blood, semen, vaginal fluids, and breast milk, and not through kisses, hugs, or shared food, and that people on antiretroviral treatment with no detectable virus do not transmit HIV to sexual partners."
 }

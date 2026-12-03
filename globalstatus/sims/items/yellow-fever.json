@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Vaccine-preventable disease subject to International Health Regulations"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Yellow fever is a mosquito-borne viral disease found in parts of Africa and South America. Many infections are mild, but a small proportion progress to a severe toxic phase with liver and kidney failure. A single dose of vaccine provides lifelong protection. Outbreaks can occur when vaccination coverage is low.",
@@ -208,6 +212,18 @@
       "publisher": "Gilder Lehrman Institute",
       "url": "https://www.gilderlehrman.org/history-resources/spotlight-primary-source/reports-yellow-fever-epidemic-1793",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Yellow Fever Virus, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/yellow-fever/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Yellow fever",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yellow_fever",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -305,5 +321,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Yellow fever is a mosquito-borne viral disease. A WHO fact sheet dated 20 October 2025 says a single vaccine dose gives lifelong protection, that about 15% of infections become severe, and that about 50% of patients in that severe phase die within 7 to 10 days. CDC, on a page whose header date is 23 June 2026, says the virus is found in tropical and subtropical Africa and South America, that no medicine treats it, and that it can also spread from mother to baby at birth and likely through blood transfusion or organ transplantation. Wikipedia says the disease originated in Africa and spread to the Americas starting in the 17th century, and that the virus was first isolated in 1927."
 }

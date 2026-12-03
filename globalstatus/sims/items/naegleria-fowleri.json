@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "id": "naegleria-fowleri",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Naegleria fowleri infection",
+  "class": "Freshwater ameba. Not spread from person to person.",
+  "agent": "Naegleria fowleri",
+  "color": "#f59e0b",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Brain infection called primary amebic meningoencephalitis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Typically fewer than 10 people a year in the United States. Fewer than is a bound"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Water up the nose. Swallowing the water does not infect"
+    },
+    {
+      "k": "Incubation",
+      "v": "No incubation is given on the opened pages"
+    },
+    {
+      "k": "Illness",
+      "v": "Most die within 1 to 18 days after symptoms begin. A separate line says about 5 days"
+    },
+    {
+      "k": "Burden",
+      "v": "180 patients diagnosed in the United States from 1937 to 2025. Only four survived"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No named cure. Some evidence that certain drugs may help is not a product list"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Nearly everyone who gets it dies. Four survivors of 180 are not a new rate"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Naegleria fowleri infection is still occurring and is rare. A CDC page reviewed 16 November 2026 still describes it. It is not spread from person to person. Nearly every diagnosed illness is fatal, and that wording is kept.",
+  "affects": "The ameba enters through the nose and reaches the brain. Early illness looks like headache, fever, nausea, and vomiting. Later illness includes stiff neck, confusion, and other brain symptoms, and it usually leads to coma and death.",
+  "details": "Naegleria fowleri is a free-living ameba that lives in soil and warm freshwater. If water goes up the nose, it can reach the brain and cause primary amebic meningoencephalitis. Swallowing the water does not cause the infection, and a person cannot catch it from someone else. CDC says typically fewer than 10 people a year in the United States get this illness, and nearly everyone who gets it dies. From 1937 to 2025, CDC says 180 patients were diagnosed in the United States and only four survived.",
+  "symptoms": [
+    "Headache",
+    "Fever",
+    "Nausea or vomiting",
+    "Stiff neck",
+    "Confusion or lack of attention",
+    "Loss of balance",
+    "Hallucinations"
+  ],
+  "transmission": [
+    "Water forced up the nose while swimming or diving in warm freshwater",
+    "Rarely, tap water used to rinse the sinuses",
+    "Very rarely, poorly maintained pools, splash pads, or similar venues",
+    "Swallowing the water does not infect",
+    "A person cannot catch it from someone else or pass it on"
+  ],
+  "treatment": [
+    "Diagnosis uses laboratory tests available in only a few laboratories, including CDC",
+    "The laboratory method name is not copied",
+    "Diagnosis sometimes happens after death",
+    "Some evidence suggests certain drugs may be effective",
+    "No drug name is copied, and no named cure is given"
+  ],
+  "protective": [
+    "Hold the nose or wear a nose clip when jumping or diving into fresh water",
+    "Keep the head above water in hot springs",
+    "Do not dig or stir sediment in shallow warm water",
+    "Use distilled or boiled water for sinus rinsing",
+    "A boil recipe is not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "Water carrying the ameba goes up the nose, usually during swimming or diving in warm freshwater. Swallowing the water does not infect."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "Death timing after symptoms begin is not stored as an incubation."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Early symptoms are headache, fever, nausea, and vomiting. Later symptoms include stiff neck, confusion, loss of balance, and hallucinations."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Laboratory tests in a few laboratories can find the ameba. Some evidence suggests certain drugs may help. No drug name is copied."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Nearly everyone who gets it dies. Most die within 1 to 18 days after symptoms begin. A separate line says coma and death after about 5 days."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Naegleria fowleri, reviewed 16 November 2026, updated 16 July 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/naegleria/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Naegleria fowleri background document, 2025",
+      "publisher": "WHO",
+      "url": "https://iris.who.int/items/94a62a11-7bbc-4cad-8771-113c1c162968",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says you cannot get this from someone else or pass it on. The route is water up the nose. Swallowing contaminated water does not cause the infection."
+    },
+    {
+      "id": "s2",
+      "label": "How rare it is",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Typically fewer than 10 people a year in the United States get this illness. Fewer than is a bound. From 1937 to 2025, 180 patients were diagnosed in the United States, and only four survived. Four of 180 is not stored as a new rate in place of nearly everyone dies."
+    },
+    {
+      "id": "s3",
+      "label": "Death timing",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Most people die within 1 to 18 days after symptoms begin. A separate line says the illness usually leads to coma and death after 5 days. Those lines are not merged. No incubation is given."
+    },
+    {
+      "id": "s4",
+      "label": "Where it lives",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The ameba lives in soil and in warm freshwater lakes, rivers, ponds, and hot springs around the world. A few infections followed sinus rinsing with tap water. A splash pad and a surf park are mentioned without a city, and they are not pinned."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The CDC page was reviewed 16 November 2026. A WHO drinking-water background page dated 2025 also names the ameba and says infection is through the nose, not by swallowing. No discovery city is named. Nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Naegleria fowleri, reviewed 16 November 2026, updated 16 July 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/naegleria/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Naegleria fowleri background document, 2025",
+        "publisher": "WHO",
+        "url": "https://iris.who.int/items/94a62a11-7bbc-4cad-8771-113c1c162968",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

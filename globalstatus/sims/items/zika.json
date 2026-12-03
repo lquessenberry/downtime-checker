@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Emerging arboviral disease"
+    },
+    {
+      "k": "Origin",
+      "v": "Uganda · 1947"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Zika virus is primarily spread by Aedes mosquitoes. Most infections are mild or asymptomatic. Infection during pregnancy can cause microcephaly and other congenital malformations. Large outbreaks occurred in the Americas starting in 2015-2016.",
@@ -206,6 +214,12 @@
       "publisher": "PMC",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5853376/",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Zika virus, page last reviewed 31 July 2025",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/zika/",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -303,5 +317,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Zika virus is primarily transmitted by mosquitoes, according to a WHO fact sheet dated 6 November 2025. WHO says the virus was first identified in Uganda in 1947 in a monkey, and that evidence of infection and disease in humans was found in other African countries in the 1950s, which is not a single year. WHO says most people do not develop symptoms, and that when they do, symptoms typically start 3 to 14 days after infection and usually last 2 to 7 days. WHO says infection during pregnancy can cause microcephaly and other congenital malformations, and that an estimated 5 to 15 percent of infants born to women infected during pregnancy have Zika-related complications, kept as that range. WHO says it declared Zika-related microcephaly a public health emergency in February 2016 and lifted that declaration in November 2016, and that transmission persists at low levels in several countries. A CDC page dated 21 July 2026 says there is no vaccine or medicine to prevent or treat Zika, and that the virus can also spread through sex or to a fetus during pregnancy, and an NHS page last reviewed 31 July 2025 says the illness is usually mild."
 }

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "phosphine",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Phosphine",
+  "class": "Chemical · industrial gas",
+  "agent": "phosphine",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial gas, phosphine"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who are exposed"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card describes breathing it"
+    },
+    {
+      "k": "Classification",
+      "v": "industrial gas. Not named on the opened OPCW example list."
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2013)"
+    }
+  ],
+  "overview": "Phosphine is an industrial gas. The ILO card of April 2013 lists headache, chest pain, irregular heartbeat, convulsions, and unconsciousness. It does not spread from person to person.",
+  "affects": "The ILO card says it severely irritates the breathing passages and may cause fluid in the lungs. It says phosphine may affect the central nervous system, the heart and circulation, the stomach and intestines, the liver, and the kidneys. No dose is repeated.",
+  "details": "Wikipedia says Philippe Gengembre first obtained phosphine in 1783. Wikipedia says phosphine can be made industrially. The reactions are not described. The ILO card dated April 2013 says it severely irritates the breathing passages and can affect the brain, heart, stomach, liver, and kidneys. STATUS_AS_OF is 2013 because that is the card date. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists headache, dizziness, nausea, and diarrhea",
+    "The same card lists chest pain, shortness of breath, and an irregular heartbeat",
+    "The same card lists convulsions and unconsciousness",
+    "The same card says liquid contact can freeze the skin",
+    "The same card says fluid can collect in the lungs"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "The ILO card describes breathing the gas",
+    "Liquid contact can freeze the skin",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, and immediate medical care",
+    "The card says oxygen may be needed and that a doctor decides that",
+    "Rinse frostbitten skin with water and do not pull clothes off"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "Avoid skin contact with the liquid",
+    "Get medical care immediately",
+    "Do not stay where the gas was released"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists headache, dizziness, nausea, and chest pain."
+    },
+    {
+      "id": "heart-and-gut",
+      "label": "Heart and gut",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists diarrhea, shortness of breath, and an irregular heartbeat."
+    },
+    {
+      "id": "severe-symptoms",
+      "label": "Severe symptoms",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card lists convulsions and unconsciousness."
+    },
+    {
+      "id": "lungs",
+      "label": "Lungs",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says fluid in the lungs may follow. No hour count is given."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The opened pages give no death rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Phosphine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phosphine",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0694, Phosphine, April 2013",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0694.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Gengembre 1783",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Wikipedia says Gengembre first obtained it in 1783. The method is not repeated. No city."
+    },
+    {
+      "id": "s2",
+      "label": "Workplace card",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The ILO card of April 2013 describes breathing injury and effects on the heart and brain. No city."
+    },
+    {
+      "id": "s3",
+      "label": "Industrial chemical",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Wikipedia says it can be made industrially. The reactions and plants are not described."
+    },
+    {
+      "id": "s4",
+      "label": "No incident city",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "No opened page names a city for one incident."
+    },
+    {
+      "id": "s5",
+      "label": "Record limit",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "No third page was opened. OSHA's phosphine URL returned 404 and is not cited."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Phosphine",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Phosphine",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0694, Phosphine, April 2013",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0694.htm",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

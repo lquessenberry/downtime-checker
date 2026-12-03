@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Toxic industrial chemical; historical chemical warfare agent; regulated under the Chemical Weapons Convention when intended for warfare"
+    },
+    {
+      "k": "Origin",
+      "v": "United Kingdom · 1812"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2013)"
     }
   ],
   "overview": "Phosgene is a colorless gas with an odor sometimes described as musty hay. It was used as a chemical weapon in World War I, with the first large-scale use against British troops near Ypres in December 1915. It is widely used in industry today. It does not spread from person to person.",
@@ -190,6 +198,24 @@
       "publisher": "CDC NIOSH",
       "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750023.html",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Phosgene",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phosgene",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Schedule 3",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-3",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -335,5 +361,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says the Cornish chemist John Davy first made phosgene in 1812 and named it. The same page says France first used it as a weapon in 1915, and that it was also used mixed with chlorine. It says that in 2013 about three quarters of world use went to isocyanates and most of the rest to polycarbonates. OPCW lists phosgene as a Schedule 3 chemical and as a choking agent."
 }

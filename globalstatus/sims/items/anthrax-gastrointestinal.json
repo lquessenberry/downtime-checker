@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "id": "anthrax-gastrointestinal",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Gastrointestinal anthrax",
+  "class": "Anthrax from eating meat of an infected animal",
+  "agent": "Bacillus anthracis",
+  "color": "#be185d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial gastrointestinal infection"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People who eat raw or undercooked meat from an infected animal"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed spores from contaminated meat"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC clinical page: usually 1 to 7 days after exposure"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Antibiotics if given early; no GI-specific antidote is named"
+    },
+    {
+      "k": "Classification",
+      "v": "CDC: rarely reported in the United States"
+    },
+    {
+      "k": "Case fatality",
+      "v": "CDC: more than half die untreated; 60% survive with treatment"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Gastrointestinal anthrax follows eating raw or undercooked meat from an animal infected with Bacillus anthracis. CDC says it is rarely reported in the United States and can affect the throat, esophagus, stomach, and intestines. WHO says the illness can start like food poisoning and become severe abdominal disease.",
+  "affects": "Swallowed spores can infect the upper gut, stomach, and intestines. CDC lists neck swelling, sore throat, stomach pain, and bleeding from the gut among the symptoms. ECDC says the illness may progress to blood infection and death. No toxin mechanism is described here.",
+  "details": "Gastrointestinal anthrax is the form of Bacillus anthracis infection that follows eating raw or undercooked meat from an infected animal. CDC, on a page dated 4 February 2026, says it has rarely been reported in the United States and that it can affect the throat, esophagus, stomach, and intestines. A CDC clinical page dated 5 February 2026 says infection usually develops from 1 to 7 days after exposure, that more than half of patients die without treatment, and that 60% survive with proper treatment. WHO Europe, on a page dated 18 November 2016, says early symptoms can resemble food poisoning and can worsen to severe abdominal pain, vomiting of blood, and severe diarrhoea. ECDC says this form may progress to blood infection and death.",
+  "symptoms": [
+    "Fever and chills",
+    "Swelling of the neck or neck glands",
+    "Sore throat, hoarseness, and pain when swallowing",
+    "Nausea and vomiting, including vomiting of blood",
+    "Diarrhea or bloody diarrhea",
+    "Stomach pain and swelling",
+    "Headache, red face, red eyes, or fainting"
+  ],
+  "transmission": [
+    "Eating raw or undercooked meat from an infected animal",
+    "CDC's clinical page says anthrax is not contagious",
+    "The opened WHO page limits its person-to-person caution to skin lesions, not this form",
+    "ECDC ties risk to close contact with animals or contaminated animal products",
+    "No opened page describes spread from one patient's gut illness to another person"
+  ],
+  "treatment": [
+    "CDC says 60% of patients survive with proper treatment",
+    "CDC says more than half die without treatment",
+    "ECDC says antibiotic treatment is effective if given early",
+    "WHO says hospitalization is required and that antibiotics are prescribed by a clinician",
+    "Opened pages are not used here for drug names or course lengths"
+  ],
+  "protective": [
+    "Do not eat meat from an animal that was sick or died suddenly",
+    "WHO says animals that die of anthrax should be safely disposed of and not used for food",
+    "See a healthcare provider quickly after a possible exposure",
+    "ECDC says prevention includes correct disposal of dead animals",
+    "CDC says anthrax is rare in the United States but still occurs in grazing animals in some areas"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "meat-exposure",
+      "label": "Meat exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "A person eats raw or undercooked meat from an infected animal."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1–7 days after exposure",
+      "zone": "site",
+      "text": "CDC says gastrointestinal infection usually develops 1 to 7 days after exposure."
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "WHO says the first symptoms can resemble food poisoning. No separate day is given."
+    },
+    {
+      "id": "severe-illness",
+      "label": "Severe illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "WHO says illness can worsen to severe abdominal pain, vomiting of blood, and severe diarrhoea."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says more than half die without treatment and 60% survive with treatment. Day 7 is the incubation bound, not a day of death."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Anthrax, 4 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/anthrax/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Anthrax, 5 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/anthrax/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Anthrax questions and answers, 18 November 2016",
+      "publisher": "WHO Regional Office for Europe",
+      "url": "https://www.who.int/europe/news-room/questions-and-answers/item/anthrax",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Anthrax",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/anthrax",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Exposure",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A person eats raw or undercooked meat from an infected animal. This form does not spread from person to person on the opened pages."
+    },
+    {
+      "id": "s2",
+      "label": "Lower bound",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC's lower figure for when gastrointestinal infection usually develops. The page does not describe a separate day-1 event."
+    },
+    {
+      "id": "s3",
+      "label": "Usual onset",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "CDC's usual upper figure for onset. WHO describes a shift from food-poisoning symptoms to severe abdominal illness, without a day number for that shift."
+    },
+    {
+      "id": "s4",
+      "label": "Care",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "ECDC says antibiotics are effective if given early. WHO says a clinician prescribes them and that hospitalization is required. No recovery day is published."
+    },
+    {
+      "id": "s5",
+      "label": "Survival",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC says 60% survive with proper treatment and more than half die without treatment. No later day number is published."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Anthrax, 4 February 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/anthrax/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Anthrax, 5 February 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/anthrax/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Anthrax questions and answers, 18 November 2016",
+        "publisher": "WHO Regional Office for Europe",
+        "url": "https://www.who.int/europe/news-room/questions-and-answers/item/anthrax",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

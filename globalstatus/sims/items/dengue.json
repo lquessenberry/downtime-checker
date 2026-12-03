@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Neglected tropical disease; expanding geographic range"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Dengue is a mosquito-borne viral disease found in tropical and subtropical climates. Many infections are mild or asymptomatic, but some progress to severe dengue with plasma leakage and shock. Early detection and medical care lower the fatality rate of severe dengue below 1 percent. About half the world's population is at risk.",
@@ -200,6 +204,12 @@
       "publisher": "WHO",
       "url": "https://www.who.int/news-room/questions-and-answers/item/dengue-and-severe-dengue",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Dengue, page last reviewed 13 August 2026",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/dengue/",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -297,5 +307,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Dengue is a viral infection spread to people by the bite of infected mosquitoes, according to a WHO fact sheet dated 21 August 2025. The opened WHO, CDC, and NHS pages do not give a country or year for the first recognition of dengue. WHO says 2024 brought a reported high of over fourteen point six million cases and more than 12,000 dengue-related deaths, which is separate from the estimated infection range. WHO says there is no specific treatment and that most people get better in 1 to 2 weeks, CDC says the best prevention is to avoid mosquito bites, and the NHS page says dengue cannot be caught from another person."
 }

@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Notifiable disease in the United States"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Hantavirus pulmonary syndrome is a severe respiratory illness acquired from rodents. Person-to-person transmission is rare except for certain South American strains (Andes virus). Early intensive supportive care improves survival.",
@@ -199,6 +203,18 @@
       "title": "Andes hantavirus epidemiology",
       "publisher": "GOV.UK",
       "url": "https://www.gov.uk/guidance/andes-hantavirus-epidemiology-outbreaks-and-guidance",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hantavirus",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/hantavirus",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hantavirus pulmonary syndrome",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hantavirus_pulmonary_syndrome",
       "accessed": "2026-11-29"
     }
   ],
@@ -399,5 +415,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Hantavirus pulmonary syndrome is a severe lung disease caused by hantaviruses carried by rodents. CDC, on a page dated 13 May 2024, says the most common hantavirus causing this syndrome in the United States is spread by the deer mouse, that symptoms usually start 1 to 8 weeks after rodent contact, and that 38% of people who develop respiratory symptoms may die. That page says there is no specific treatment, and that Andes virus is the only hantavirus known to spread from person to person, usually limited to close contacts. A WHO health-topics page names hantavirus pulmonary syndrome as the form predominantly reported in the Americas, says limited person-to-person spread has been documented only for Andes virus, and carries news headlines dated May and June 2026 about an Andes-virus response. Wikipedia says the syndrome was recognized in 1993 in the Four Corners region of the United States and gives a case fatality of 30% to 60%."
 }

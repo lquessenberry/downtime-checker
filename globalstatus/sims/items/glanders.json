@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Select agent"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
     }
   ],
   "overview": "Glanders is a rare bacterial disease of horses that can infect humans. It is mainly animal-to-human. Person-to-person transmission is extremely rare. Eradicated from many countries by testing and culling horses. Agent isolated in 1882.",
@@ -151,6 +155,14 @@
       "lat": 26.846,
       "lon": 80.946,
       "summary": "Multiple equine outbreaks reported."
+    },
+    {
+      "name": "Natal case reported",
+      "years": "2024",
+      "place": "Natal, Rio Grande do Norte, Brazil",
+      "lat": -5.8054,
+      "lon": -35.2081,
+      "summary": "A November 2024 CDC journal paper reports confirmed human Burkholderia mallei glanders in a patient hospitalized in Natal. The pin is the city boundary center, not a hospital."
     }
   ],
   "sources": [
@@ -182,6 +194,24 @@
       "title": "UK government Glanders",
       "publisher": "UK government",
       "url": "https://www.gov.uk/guidance/glanders-and-farcy",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Etymologia: Glanders, January 2015",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/21/1/et-2101_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical and Molecular Characterization of Human Burkholderia mallei Infection, Brazil, November 2024",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/30/11/24-0549_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Glanders",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glanders",
       "accessed": "2026-11-29"
     }
   ],
@@ -280,5 +310,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Glanders is a contagious disease of horses caused by Burkholderia mallei that can spread to people. A CDC Emerging Infectious Diseases etymologia from January 2015, reviewed 17 December 2014, says the chronic skin form is called farcy, that the disease is not melioidosis, and that Aristotle mentioned a disease of asses called melis. That page says glanders has been eliminated in many industrialized countries, including the United States, with no naturally acquired human or animal cases since World War II, and that horse outbreaks since 2000 have been reported in North Africa, the Middle East, and other areas. A November 2024 Emerging Infectious Diseases dispatch, first published 19 October 2024 and reviewed 1 November 2024, reports confirmed Burkholderia mallei glanders in a 73-year-old patient hospitalized in Natal, Brazil, with severe pneumonia after that patient's horse had contact with a glanders-positive horse, and says equid infections have occurred across regions of Brazil. Wikipedia says the disease remains endemic in Africa, Asia, the Middle East, and Central and South America, gives a Hippocrates description around 425 BCE, and says United States occurrences had not been reported since 1945 until a laboratory accident in 2000, so those years are not used as an origin year or as a global end date."
 }

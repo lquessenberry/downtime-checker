@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "id": "psittacosis",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Psittacosis",
+  "class": "Bacterial infection usually caught from birds",
+  "agent": "Chlamydia psittaci",
+  "color": "#ec4899",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial respiratory infection"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Bird owners, pet-shop staff, poultry workers, and veterinarians"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing dust from dried bird droppings or secretions"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC typically 5 to 14 days; UKHSA between 1 and 4 weeks"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named; CDC says antibiotics are used"
+    },
+    {
+      "k": "Classification",
+      "v": "Also called parrot fever, though many bird species can carry it"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Psittacosis is usually a mild respiratory illness caused by Chlamydia psittaci. CDC says the most common route is dust from bird droppings or secretions, and that bites and beak-to-mouth contact are less common. Since 2010 CDC has typically received reports of fewer than 10 cases a year in the United States, and UKHSA says England usually has fewer than 10 PCR-confirmed cases a year.",
+  "affects": "CDC says the illness most often looks like another respiratory infection, with fever, headache, muscle aches, and a dry cough. Some people develop pneumonia. The clinical page says less frequent problems include stomach symptoms, rash, and an enlarged spleen, and that severe cases can affect the heart, liver, brain, or breathing.",
+  "details": "Psittacosis is a respiratory infection caused by Chlamydia psittaci, a bacterium that infects birds more often than people. CDC, on a page dated 18 September 2025, says symptoms usually start 5 to 14 days after exposure, and less often later. UK Health Security Agency, on a page last updated 28 November 2024, says the incubation period is between 1 and 4 weeks. CDC says people usually get it by breathing dust from dried bird droppings or secretions, and that spread from one person to another is rare.",
+  "symptoms": [
+    "Dry cough",
+    "Fever and chills",
+    "Headache",
+    "Muscle aches",
+    "Pneumonia in some people",
+    "Stomach symptoms, less often",
+    "Rash, less often",
+    "An enlarged spleen, less often"
+  ],
+  "transmission": [
+    "CDC says the usual route is breathing dust from dried bird droppings or secretions",
+    "Sick birds and birds that look well can both shed the bacteria",
+    "Less often, a bite or beak-to-mouth contact passes it from a bird",
+    "CDC says people do not usually pass it to other people, though rare cases are documented",
+    "CDC says preparing or eating poultry has not been shown to spread it"
+  ],
+  "treatment": [
+    "CDC says people diagnosed with psittacosis usually take antibiotics",
+    "Most people improve quickly if antibiotics start soon after they get sick",
+    "With appropriate antibiotic treatment, CDC says death is less than 1 in 100 cases",
+    "The clinical page's named antibiotics are not copied here",
+    "UKHSA says cases can be treated with appropriate antibiotics"
+  ],
+  "protective": [
+    "Be careful when handling birds and when cleaning cages, as CDC advises",
+    "See a clinician if you get sick after buying or handling a pet bird or live poultry",
+    "UKHSA says reduce buildup of droppings and feathers so infected dust is less likely",
+    "UKHSA says keep ventilation good where birds gather",
+    "The clinical page says isolation of patients and preventive medicine for contacts are not recommended"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Infection follows contact with an infected bird or with dust from droppings or secretions."
+    },
+    {
+      "id": "cdc-incubation",
+      "label": "CDC incubation",
+      "when": "5–14 days after exposure",
+      "zone": "care",
+      "text": "CDC says most people develop signs within 5 to 14 days. Later starts are described as less common, without a further day count."
+    },
+    {
+      "id": "uk-incubation",
+      "label": "UK incubation",
+      "when": "7–28 days after exposure",
+      "zone": "tracing",
+      "text": "UKHSA says the incubation period is between 1 and 4 weeks."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC lists dry cough, fever, headache, and muscle aches in the same window as the usual incubation. No separate illness-length day is published."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No day of death is published. Day 28 is only the UK upper incubation figure. CDC says treated deaths are under 1 in 100."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Psittacosis, 18 September 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/psittacosis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Psittacosis, updated 7 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/psittacosis/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Psittacosis Surveillance and Trends, updated 27 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/psittacosis/php/surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Psittacosis, last updated 28 November 2024",
+      "publisher": "UK Health Security Agency",
+      "url": "https://www.gov.uk/guidance/psittacosis",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Exposure",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A person breathes dust from dried bird droppings or secretions, or, less often, is bitten or has beak-to-mouth contact."
+    },
+    {
+      "id": "s2",
+      "label": "CDC day 5",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC's usual lower figure for the start of symptoms is 5 days. UKHSA's lower figure is 1 week and is not used on this line."
+    },
+    {
+      "id": "s3",
+      "label": "CDC day 14",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC's usual upper figure is 14 days. The page says symptoms can start later, without giving that later day."
+    },
+    {
+      "id": "s4",
+      "label": "UK week 4",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "UKHSA's upper figure is 4 weeks. It is kept separate from the CDC 5 to 14 day range."
+    },
+    {
+      "id": "s5",
+      "label": "2018 outbreak",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says a 2018 multistate outbreak among poultry plant workers had 13 laboratory-confirmed cases. No city and no duration in days are published."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Psittacosis, 18 September 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/psittacosis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Psittacosis, updated 7 August 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/psittacosis/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Psittacosis Surveillance and Trends, updated 27 August 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/psittacosis/php/surveillance/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

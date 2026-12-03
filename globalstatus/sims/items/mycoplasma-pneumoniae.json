@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "id": "mycoplasma-pneumoniae",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Mycoplasma pneumoniae infection",
+  "class": "Contagious bacteria that can cause a chest cold or walking pneumonia.",
+  "agent": "Mycoplasma pneumoniae",
+  "color": "#3b82f6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mycoplasma pneumoniae bacteria"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone. Most common in school-age children and younger children"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing in droplets from a cough or sneeze during close contact"
+    },
+    {
+      "k": "Incubation",
+      "v": "Generally 1 to 4 weeks. Shorter and longer times can occur"
+    },
+    {
+      "k": "Illness length",
+      "v": "About page: several weeks. Clinical features: can persist for months"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine. Mild illness often recovers without medicine"
+    },
+    {
+      "k": "Classification",
+      "v": "Contagious bacteria that can cause walking pneumonia"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Mycoplasma pneumoniae is a common bacterial cause of chest colds and walking pneumonia. Many infections are mild, and some people have no symptoms. It still circulates, and there is no vaccine.",
+  "affects": "The bacteria spread in droplets from coughing or sneezing and can be breathed in during close contact. They can damage the lining of the throat, windpipe, and lungs. Some people develop a chest cold, and fewer develop a lung infection.",
+  "details": "The opened CDC pages do not give a first identification year or a city. The clinical overview says incubation is generally 1 to 4 weeks and that shorter and longer durations can occur, and that span is not converted into days. After a 2024 increase, surveillance says infections have been decreasing since the beginning of 2025 but remain elevated in some regions of the United States in 2025 and into 2026, and infections in children younger than 5 years in 2024 were not more severe than infections from 2018 to 2023. The illness is still circulating as of 2026 because the surveillance page dated 18 May 2026 still reports elevated infections, there is no vaccine, and a statement that serious illness can sometimes cause death is not one death rate.",
+  "symptoms": [
+    "Tiredness",
+    "Fever",
+    "Headache",
+    "Slowly worsening cough",
+    "Sore throat",
+    "Shortness of breath",
+    "No symptoms in some people",
+    "Younger children may have a runny nose, vomiting, or wheezing"
+  ],
+  "transmission": [
+    "Coughing and sneezing spread droplets that contain the bacteria",
+    "Another person can breathe those droplets in",
+    "Spending a long time together raises the chance of spread",
+    "A short visit often does not pass the infection",
+    "People can be infected more than once"
+  ],
+  "treatment": [
+    "Most mild infections recover without medicine",
+    "Pneumonia is often treated with antibiotics",
+    "Medicine names are not copied",
+    "Some infections do not respond to some antibiotics",
+    "Difficulty breathing needs medical care"
+  ],
+  "protective": [
+    "Wash hands with soap and water",
+    "Cover coughs and sneezes",
+    "There is no vaccine",
+    "People who are sick should limit close contact",
+    "Seek care for trouble breathing"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "The bacteria spread when someone coughs or sneezes and another person breathes in the droplets during close contact."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "Symptoms generally take 1 to 4 weeks to appear. Shorter and longer times can occur. That span is not converted into days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "The about page says symptoms can last several weeks. The clinical features page says illness can persist for months."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Most mild infections recover without medicine. Pneumonia is often treated with antibiotics."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Many people recover. Serious complications are uncommon and can sometimes cause death. That is not stored as one death rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Mycoplasma pneumoniae Infection, 18 May 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mycoplasma/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Mycoplasma pneumoniae Infection: Causes and How It Spreads, 18 May 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mycoplasma/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Mycoplasma pneumoniae Infection, 18 May 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mycoplasma/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Features of Mycoplasma pneumoniae Infection, 18 May 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mycoplasma/hcp/clinical-signs/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Mycoplasma pneumoniae Infection Surveillance and Trends, 18 May 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mycoplasma/php/surveillance/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "No first year",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The opened CDC pages do not give a first identification year or a city. Later outbreak reports that were not opened are not used."
+    },
+    {
+      "id": "s2",
+      "label": "Usual burden",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Surveillance says an estimated 2 million infections occur each year in the United States and that the actual number is likely higher. Peaks usually come every 3 to 7 years. The clinical overview says increases are typically thought to occur about every 4 years. Those intervals are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Recent rise",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Surveillance says infections began to re-emerge globally in 2023 after a low period that started with the COVID-19 pandemic. In 2024, infections increased, including in young children. That increase is not described as more severe in children younger than 5 years than infections from 2018 to 2023."
+    },
+    {
+      "id": "s4",
+      "label": "Since 2025",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Surveillance says infections have been decreasing since the beginning of 2025. They remain elevated in some regions of the United States in 2025 and into 2026. There is no national reporting system, so these trends are not a complete case count."
+    },
+    {
+      "id": "s5",
+      "label": "Current illness",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages dated 18 May 2026 still describe this infection as common. There is no vaccine. Serious complications are uncommon and can sometimes cause death, which is not one death rate."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Mycoplasma pneumoniae Infection, 18 May 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mycoplasma/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Mycoplasma pneumoniae Infection: Causes and How It Spreads, 18 May 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mycoplasma/causes/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Mycoplasma pneumoniae Infection, 18 May 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mycoplasma/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "id": "methyl-isocyanate",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Methyl isocyanate",
+  "class": "Chemical · industrial intermediate",
+  "agent": "methyl isocyanate",
+  "color": "#06b6d4",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial chemical, methyl isocyanate (MIC)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who are exposed, including people in Bhopal in 1984"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card lists breathing, skin, eyes, and swallowing"
+    },
+    {
+      "k": "Incubation",
+      "v": "the ILO card says effects may be delayed"
+    },
+    {
+      "k": "Classification",
+      "v": "industrial intermediate. Not named on the opened OPCW example list."
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2026)"
+    }
+  ],
+  "overview": "Methyl isocyanate is an industrial chemical. On 3 December 1984 a release in Bhopal killed thousands of people. The ILO card says it severely irritates the eyes, skin, and breathing passages and that exposure can cause death. It does not spread from person to person.",
+  "affects": "The ILO card says it is severely irritating to the eyes, skin, and breathing passages, and that breathing the vapour may cause fluid in the lungs and asthma-like reactions. The 2005 review lists lung injury, lasting stomach pain, anxiety, and impaired memory among effects reported after Bhopal. No dose is repeated.",
+  "details": "A 2005 review says that on 3 December 1984 methyl isocyanate gas leaked from a pesticide plant in Bhopal and immediately killed at least 3,800 people, with illness and premature death for many thousands more. Wikipedia's lead gives a short-term toll of 4,000 to 8,000 and a later toll of about 15,000 to 20,000. Another Wikipedia paragraph gives about 3,500 immediate deaths and about 8,000 in the first 48 hours. Release amounts are not repeated. The ILO card of November 2003 treats it as a workplace chemical. Wikipedia's present tense calls it a chemical intermediate. The pin is the Bhopal city node, not the plant.",
+  "symptoms": [
+    "The ILO card lists cough, difficult breathing, shortness of breath, sore throat, and vomiting",
+    "The same card lists eye pain, redness, and loss of vision",
+    "The same card lists skin redness, pain, and a burning feeling",
+    "The same card says swallowing causes abdominal pain and can cause collapse",
+    "The 2005 review lists fluid in the lungs, lung inflammation, and lasting stomach and memory problems"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "The ILO card says people are exposed by breathing, skin, eyes, and swallowing",
+    "The 1984 event was a gas release in one city",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, and medical care",
+    "Rinse skin and eyes with water",
+    "The card says not to induce vomiting if it was swallowed",
+    "The card says effects may be delayed, so the person should be watched"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "Avoid skin and eye contact",
+    "Rinse skin and eyes with water if they were exposed",
+    "Get medical care and stay under observation"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists cough, sore throat, and difficult breathing. It says effects may be delayed."
+    },
+    {
+      "id": "eyes-and-skin",
+      "label": "Eyes and skin",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists eye pain, loss of vision, and skin burning."
+    },
+    {
+      "id": "immediate-deaths",
+      "label": "Immediate deaths",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The 2005 review says at least 3,800 people in Bhopal were killed immediately on 3 December 1984."
+    },
+    {
+      "id": "first-two-days",
+      "label": "First two days",
+      "when": "1–2 days after exposure",
+      "zone": "protect",
+      "text": "Wikipedia says about 8,000 people died in the first 48 hours."
+    },
+    {
+      "id": "later-outcome",
+      "label": "Later outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Wikipedia's lead gives 4,000 to 8,000 short-term deaths and about 15,000 to 20,000 later deaths. The review says many thousands more had lasting illness."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "Bhopal disaster",
+      "years": "1984",
+      "place": "Bhopal, Madhya Pradesh, India",
+      "lat": 23.2585,
+      "lon": 77.402,
+      "summary": "On 3 December 1984 a methyl isocyanate release killed thousands. City node, not the plant. The opened pages do not agree on one toll."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Methyl isocyanate",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Methyl_isocyanate",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The Bhopal disaster and its aftermath: a review",
+      "publisher": "PMC, 2005",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1142333/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0004, Methyl isocyanate, November 2003",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0004.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Bhopal release",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "On 3 December 1984 methyl isocyanate gas leaked in Bhopal. The review says at least 3,800 people were killed immediately. The amount released is not repeated."
+    },
+    {
+      "id": "s2",
+      "label": "First 48 hours",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Wikipedia says about 8,000 people died in the first 48 hours and about 3,500 immediately. The review's immediate figure is 3,800. They are not averaged."
+    },
+    {
+      "id": "s3",
+      "label": "Wikipedia ranges",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Wikipedia's lead says 4,000 to 8,000 short-term deaths and about 15,000 to 20,000 premature deaths. No new total is calculated."
+    },
+    {
+      "id": "s4",
+      "label": "Lasting injury",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The review lists lung injury and lasting stomach, anxiety, and memory problems. It gives no end date, so the day number is 0."
+    },
+    {
+      "id": "s5",
+      "label": "Workplace card",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The ILO card of November 2003 still describes methyl isocyanate as a workplace chemical. It gives no city."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Methyl isocyanate",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Methyl_isocyanate",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "The Bhopal disaster and its aftermath: a review",
+        "publisher": "PMC, 2005",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1142333/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0004, Methyl isocyanate, November 2003",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0004.htm",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

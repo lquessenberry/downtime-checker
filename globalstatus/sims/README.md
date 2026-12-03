@@ -84,6 +84,14 @@
 8. Bump `version` in `catalog.json` (and `CATALOG_URL` in `hazard-sim.js`) so browsers refetch.
 9. Run `python3 -m unittest scripts/sims/test_sim_catalog.py`.
 
+## Items loaded from the Dec 2026 research
+
+`scripts/sims/research_v2_load.py` loads Will's SuperGrok research (card + facts format). Items it adds set
+`"timeline_unit": "step"`: the research gives no published clock or spread rate for them, so `timeline.day` is
+the step index, labels are the research's own step names, and `model` is `type: none` (C = 0) with a label that
+says why. They keep only the map pins the research published (it withheld first-developed sites). An optional
+`details` paragraph shows as Background in the About card. NOT_PUBLISHED values are skipped, never guessed.
+
 ## Nuke layer pins (`nuclear.json`)
 
 When the Nuke layer is on, `hazard-sim.js` draws pins from `nuclear.json`: historic sites (`sites`: Los Alamos,

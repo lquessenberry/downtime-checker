@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Historical pandemic strain"
+    },
+    {
+      "k": "Origin",
+      "v": "1918"
+    },
+    {
+      "k": "Status",
+      "v": "Declared over 1919"
     }
   ],
   "overview": "The 1918 influenza pandemic was caused by an H1N1 influenza A virus. It spread rapidly worldwide and caused unusually high mortality, especially among young adults. Secondary bacterial pneumonia contributed to many deaths.",
@@ -149,6 +157,14 @@
       "lat": 39.8,
       "lon": -98.6,
       "summary": "Major waves with high mortality among young adults"
+    },
+    {
+      "name": "October 1918 Philadelphia wave",
+      "years": "1918",
+      "place": "Philadelphia, Pennsylvania, United States",
+      "lat": 39.9527,
+      "lon": -75.1635,
+      "summary": "The CDC timeline says that in October 1918 Philadelphia was hit hard by pandemic flu. The pin is the center of city administrative relation 188022, because Nominatim returned no place node."
     }
   ],
   "sources": [
@@ -192,6 +208,24 @@
       "title": "Key transmission parameters of an institutional outbreak during the 1918 influenza pandemic",
       "publisher": "CDC Stacks",
       "url": "https://stacks.cdc.gov/view/cdc/31257",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "1918 Pandemic (H1N1 virus), last reviewed 20 March 2019",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-pandemic-h1n1.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "1918 Pandemic Influenza Historic Timeline, last reviewed 20 March 2018",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "1918 Influenza: the Mother of All Pandemics, January 2006",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/12/1/05-0979_article",
       "accessed": "2026-11-29"
     }
   ],
@@ -397,5 +431,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "The 1918 influenza pandemic was caused by an H1N1 virus and spread worldwide during 1918 to 1919, according to a CDC page last reviewed on 20 March 2019. That page says there is not universal consensus on where the virus originated, and that in the United States it was first identified in military personnel in the spring of 1918. CDC estimates that about 500 million people, about one third of the world population, were infected, and that deaths were at least 50 million worldwide, with about 675,000 in the United States. A CDC timeline last reviewed on 20 March 2018 says a second wave from September to November 1918 caused most of the deaths, and that a third wave in the winter and spring of 1919 subsided in the summer, which is the year used here because these pages give no separate proclamation date. The same CDC overview page says mortality was high in people younger than 5 years, people 20 to 40 years old, and people 65 years and older, including many healthy adults."
 }

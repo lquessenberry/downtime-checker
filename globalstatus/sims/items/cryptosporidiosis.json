@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "id": "cryptosporidiosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Cryptosporidiosis",
+  "class": "Fecal-oral parasitic illness. It can spread from person to person.",
+  "agent": "Cryptosporidium",
+  "color": "#be185d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Diarrheal illness caused by the parasite Cryptosporidium"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People who swallow the parasite, in the United States and worldwide"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed from water, food, soil, surfaces, hands, diapers, or animals"
+    },
+    {
+      "k": "Incubation",
+      "v": "Symptoms generally begin 2 to 10 days after infection, average 7 days"
+    },
+    {
+      "k": "Illness",
+      "v": "About page, 1 to 2 weeks. Symptoms page, a few days to 4 or more weeks. Not merged"
+    },
+    {
+      "k": "Burden",
+      "v": "Leading cause of waterborne disease in the United States. No case count is given"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. A prescription medicine is approved for some people"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No death percent on the opened pages. Severe illness can be life-threatening"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Cryptosporidiosis is still circulating. CDC pages reviewed in November 2026 still describe it in the United States and worldwide. People can pass it on when stool contaminates water, food, hands, or surfaces.",
+  "affects": "The parasite is swallowed and can cause watery diarrhea. Some people have no symptoms. People with weakened immune systems can become severely ill, and the pages do not give that risk as a death rate.",
+  "details": "Cryptosporidiosis is a diarrheal illness caused by the parasite Cryptosporidium. People get it by swallowing the parasite in water, food, soil, or on surfaces contaminated with infected stool. A CDC page reviewed 5 November 2026 calls it the leading cause of waterborne disease in the United States and says it occurs there and worldwide. Most people with healthy immune systems recover without treatment.",
+  "symptoms": [
+    "Prolonged frequent watery diarrhea",
+    "Stomach cramps or pain",
+    "Nausea",
+    "Vomiting",
+    "Fever",
+    "Weight loss",
+    "Dehydration",
+    "Sometimes none"
+  ],
+  "transmission": [
+    "Swallowing the parasite in water, food, soil, or on surfaces contaminated with stool",
+    "Hands, diapers, and animals are also named on the spread page",
+    "Shedding starts when symptoms such as diarrhea begin",
+    "A person is no longer infectious two weeks after symptoms have resolved",
+    "Two weeks is not stored as a day count"
+  ],
+  "treatment": [
+    "Most people with healthy immune systems recover without treatment",
+    "Drink fluids",
+    "A prescription medicine is approved for healthy immune systems at least one year old",
+    "Effectiveness in people with weakened immune systems is unclear",
+    "The medicine name is not copied"
+  ],
+  "protective": [
+    "Keep stool out of water, food, and hands",
+    "The spread page names water, food, soil, surfaces, hands, diapers, and animals",
+    "No vaccine is named on the opened pages",
+    "Drink fluids during illness",
+    "Disinfectant recipes and medicine names are not copied"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People swallow the parasite in water, food, soil, or on surfaces contaminated with infected stool. Hands, diapers, and animals are also named."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2–10 days after exposure",
+      "zone": "care",
+      "text": "The about page and the symptoms page say symptoms generally begin 2 to 10 days after infection, with an average of 7 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "About page: symptoms last 1 to 2 weeks. Symptoms page: usually 2 to 3 weeks, or a few days to 4 or more weeks, and up to 30 days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Most people with healthy immune systems recover without treatment by drinking fluids. A prescription medicine is approved for some people."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Severe disease in people with weakened immune systems can be life-threatening. That wording is not a rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Cryptosporidiosis, reviewed 5 November 2026, updated 27 May 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/cryptosporidium/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Cryptosporidiosis, reviewed 6 November 2026, updated 16 June 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/cryptosporidium/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "How Cryptosporidium Spreads, reviewed 3 November 2026, updated 8 May 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/cryptosporidium/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Treatment for Cryptosporidiosis, reviewed 5 November 2026, updated 4 June 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/cryptosporidium/treatment/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The parasite leaves the body in stool. Another person can swallow it in water, food, or soil, or from hands, surfaces, diapers, or animals."
+    },
+    {
+      "id": "s2",
+      "label": "Shedding",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Shedding starts when symptoms such as diarrhea begin. A person is no longer infectious two weeks after diarrhea or other symptoms have resolved. Two weeks is not stored as a day count."
+    },
+    {
+      "id": "s3",
+      "label": "Illness span",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The about page says symptoms last 1 to 2 weeks. The symptoms page says healthy immune systems usually resolve within 2 to 3 weeks, from a few days to 4 or more weeks, and symptoms can come and go for up to 30 days. Those lines are not merged. Up to is a bound."
+    },
+    {
+      "id": "s4",
+      "label": "Who becomes severely ill",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Most people with healthy immune systems recover. The symptoms page says severe disease in people with weakened immune systems can be life-threatening. No death percent is given."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The about page was reviewed 5 November 2026, the symptoms page 6 November 2026, and the spread page 3 November 2026. No discovery city is named. Nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Cryptosporidiosis, reviewed 5 November 2026, updated 27 May 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/cryptosporidium/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Cryptosporidiosis, reviewed 6 November 2026, updated 16 June 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/cryptosporidium/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "How Cryptosporidium Spreads, reviewed 3 November 2026, updated 8 May 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/cryptosporidium/causes/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

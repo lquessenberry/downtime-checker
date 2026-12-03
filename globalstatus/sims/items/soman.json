@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Schedule 1 chemical"
+    },
+    {
+      "k": "Origin",
+      "v": "Germany · 1944"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2018"
     }
   ],
   "overview": "Soman is a G-series nerve agent first made in 1944 in Germany by Richard Kuhn. It inhibits acetylcholinesterase. Never used in World War II.",
@@ -183,6 +191,24 @@
       "publisher": "OPCW",
       "url": "https://www.opcw.org/",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Soman",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Soman",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Schedule 1",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -308,5 +334,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says soman was developed in the summer of 1944 in Germany by Richard Kuhn and Konrad Henkel while they were studying earlier nerve agents. It places that work at a research institute in Heidelberg. OPCW lists soman as a Schedule 1 nerve agent. The same Wikipedia page says that after the Chemical Weapons Convention entered into force, the parties' declared soman stockpiles were destroyed by 2018. The pin is the city, not the institute."
 }

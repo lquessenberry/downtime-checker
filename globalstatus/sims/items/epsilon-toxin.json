@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "id": "epsilon-toxin",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Epsilon toxin",
+  "class": "Toxin of type D enterotoxemia in sheep and goats",
+  "agent": "Clostridium perfringens epsilon toxin",
+  "color": "#b45309",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial toxin made by Clostridium perfringens"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Sheep and goats, rarely cattle, mainly young stock"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Absorbed after type D bacteria overgrow in the gut"
+    },
+    {
+      "k": "Illness length",
+      "v": "UGA peracute form about 12 hours after first signs; MSD goats 2 to 4 days"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Livestock vaccines exist; Illinois says no human vaccine"
+    },
+    {
+      "k": "Classification",
+      "v": "Type D enterotoxemia, also called pulpy kidney disease"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Epsilon toxin is the Clostridium perfringens toxin tied to pulpy kidney disease, also called overeating disease, in sheep and goats. MSD says the type D form is found worldwide, rarely affects cattle, and is not contagious. NSW says a sudden change to lush pasture or grain feeding can be followed by sudden death.",
+  "affects": "NSW says the toxin is absorbed into the bloodstream and can damage several organs. MSD says lambs may die after a short neurological and respiratory illness, and some die without signs. This card does not describe how the toxin acts on cells.",
+  "details": "Epsilon toxin is a toxin made by Clostridium perfringens, and the MSD Veterinary Manual names it ETX. The MSD page, fully reviewed in September 2026, says type D enterotoxemia, also called pulpy kidney disease or overeating disease, affects sheep and goats, rarely cattle, and is not contagious. The NSW Government says overgrowth of type D bacteria in the gut releases epsilon toxin and can cause sudden death, and that there is no treatment. The University of Georgia, on a page dated 31 July 2013, says this epsilon toxin is the most significant toxin in the disease and that young lambs and kids are the most susceptible. The Illinois Department of Public Health says Clostridium perfringens toxins cannot spread from person to person and that no human vaccine is available.",
+  "symptoms": [
+    "Sudden death with no earlier signs of illness",
+    "Terminal convulsions",
+    "Loss of appetite",
+    "Abdominal discomfort",
+    "Watery diarrhea, which may be bloody",
+    "Excitement or convulsions in some lambs or kids",
+    "In older goats, diarrhea plus neurological or respiratory signs"
+  ],
+  "transmission": [
+    "NSW says type D bacteria are normal gut flora in healthy sheep",
+    "A sudden move to lush pasture or heavy grain feeding is followed by toxin release",
+    "MSD says spores can be swallowed from feed or water contaminated by soil",
+    "MSD says type D enterotoxemia is not contagious, though a group can be affected together",
+    "Illinois says Clostridium perfringens toxins cannot spread from person to person"
+  ],
+  "treatment": [
+    "NSW Government says there is no treatment for pulpy kidney",
+    "MSD says no treatment strategies are widely available",
+    "NSW Education says there is no specific treatment and many animals are found dead",
+    "Illinois says there is no specific treatment and that care is supportive",
+    "Drug names, antitoxin amounts, and vaccine timing are not copied here"
+  ],
+  "protective": [
+    "NSW says vaccination prevents pulpy kidney in livestock",
+    "NSW says keep roughage in the diet and take care when stock move onto lush feed",
+    "MSD says prevention includes an ETX toxoid vaccine and avoiding sudden large starch-rich feeds",
+    "Illinois says no human vaccine is available",
+    "Illinois says a person who may have had contact should call a clinician or local health department"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "diet-change",
+      "label": "Diet change",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "NSW says a sudden move onto lush pasture or grain is when gut type D bacteria release epsilon toxin. No earlier day is published."
+    },
+    {
+      "id": "first-signs",
+      "label": "First signs",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "UGA lists loss of appetite, abdominal discomfort, and diarrhea. It gives no day from the diet change to the first sign."
+    },
+    {
+      "id": "peracute-course",
+      "label": "Peracute course",
+      "when": "0 to 12 hours after exposure",
+      "zone": "exposure",
+      "text": "UGA says the peracute form can kill about 12 hours after the first signs, sometimes with excitement or convulsions."
+    },
+    {
+      "id": "goat-course",
+      "label": "Goat course",
+      "when": "2–4 days after exposure",
+      "zone": "exposure",
+      "text": "MSD says older goats may have diarrhea and neurological or respiratory signs, with death typically within 2 to 4 days."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "NSW says there is no treatment and animals are often found dead. Day 4 is the MSD goat upper figure, not a death day for every case."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Enterotoxemias in Animals, full review September 2026",
+      "publisher": "MSD Veterinary Manual",
+      "url": "https://www.msdvetmanual.com/generalized-conditions/clostridial-diseases/enterotoxemias-in-animals",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pulpy kidney disease in livestock",
+      "publisher": "NSW Government",
+      "url": "https://www.nsw.gov.au/regional-and-primary-industries/livestock/health-diseases/pulpy-kidney",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Enterotoxemia in Sheep and Goats, 31 July 2013",
+      "publisher": "University of Georgia College of Veterinary Medicine",
+      "url": "https://vet.uga.edu/enterotoxemia-in-sheep-and-goats/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Enterotoxaemia, Pulpy Kidney, Overeating Disease, last modified 17 August 2026",
+      "publisher": "NSW Department of Education",
+      "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-resources/information-and-fact-sheets-about-animals/enterotoxaemia-pulpy-kidney-overeating-disease",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clostridium Perfringens Toxins",
+      "publisher": "Illinois Department of Public Health",
+      "url": "https://dph.illinois.gov/topics-services/emergency-preparedness-response/public-health-care-system-preparedness/clostridium-perfringens-toxins.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clostridium perfringens",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clostridium_perfringens",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Diet change",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "NSW says the toxin is released after a sudden move to lush pasture or grain. This is not spread from one person to another."
+    },
+    {
+      "id": "s2",
+      "label": "First signs",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "UGA describes loss of appetite, abdominal discomfort, and diarrhea. No day number from the feed change is published, so the day stays 0."
+    },
+    {
+      "id": "s3",
+      "label": "Twelve hours",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "UGA says death in the peracute form can follow about 12 hours after the first signs. Some young animals show excitement or convulsions."
+    },
+    {
+      "id": "s4",
+      "label": "Goat days",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "MSD says death in older goats typically occurs within 2 to 4 days, often with diarrhea that can be hemorrhagic."
+    },
+    {
+      "id": "s5",
+      "label": "Outcome",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "NSW says there is no treatment. Day 4 is only the upper figure MSD gives for older goats. The two time spans are not averaged."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Enterotoxemias in Animals, full review September 2026",
+        "publisher": "MSD Veterinary Manual",
+        "url": "https://www.msdvetmanual.com/generalized-conditions/clostridial-diseases/enterotoxemias-in-animals",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Pulpy kidney disease in livestock",
+        "publisher": "NSW Government",
+        "url": "https://www.nsw.gov.au/regional-and-primary-industries/livestock/health-diseases/pulpy-kidney",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Enterotoxemia in Sheep and Goats, 31 July 2013",
+        "publisher": "University of Georgia College of Veterinary Medicine",
+        "url": "https://vet.uga.edu/enterotoxemia-in-sheep-and-goats/",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}
