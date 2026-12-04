@@ -123,6 +123,7 @@
       "html.gs-embed-shot #open-view,",
       "html.gs-embed-shot #earth-spin,",
       "html.gs-embed-shot .view-settings,",
+      "html.gs-embed-shot #effects-gz-label:empty,",
       "html.gs-embed-shot .gsa-locate-note{display:none!important}",
       // The hidden HUD still reserved a 64px top row: let the globe fill it.
       "html.gs-embed-shot .stage{position:fixed!important;inset:0!important;width:auto!important;height:auto!important}",
