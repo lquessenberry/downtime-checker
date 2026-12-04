@@ -66,3 +66,20 @@ flyctl deploy -c fly.frankenphp.toml -a globalstatus-stage --ha=false
 `fly.frankenphp.toml`: auto_stop off, min_machines_running 1, 512 MB
 shared-cpu-1x, 1 GB volume `gsa_data` at `/app/public/data`. Always
 pass `-a globalstatus-stage` and `--ha=false` (no second machine).
+
+## Search sidecar (retrieval only)
+
+`rag/server.py` answers `GET /api/rag/search?q=...[&lat=&lon=&radius_km=&tier=&limit=]` on 127.0.0.1:8791;
+Caddy proxies `/api/rag/*` to it (before the `/api/*` PHP route). `GET /api/rag/health` shows RSS, load state
+and counters. It ranks the CMS `rag` export that the poller mirrors to `data/cms/v1` (dense bge-small-en-v1.5
+int8 + BM25 + geo and tier filters) and never writes answers. Every card cites its source layer.
+
+- Image: `python3 py3-numpy py3-onnxruntime`; the model and vocab are fetched with `ADD --checksum` (same pins as
+  `cms/scripts/rag/model.lock.json`). Set `GS_RAG=0` to not start it.
+- Memory: about 39 MB idle; about 145 MB with index and model loaded. Loads on the first query, exits after
+  `GS_RAG_IDLE_S` (600) idle and `start.sh` restarts it empty. Under `GS_RAG_MIN_AVAIL_MB` (110) free it answers
+  keyword-only. Rate limit `GS_RAG_RATE` (30/min per salted-hash client IP, in memory only).
+- Live data: only a short "as of" summary of an existing poller file named by a layer's source; nothing is fetched.
+- Tests: `python3 -m unittest discover -s deploy/frankenphp/rag/tests`; Playwright in `rag/tests/e2e`
+  (`GS_RAG_BASE=http://127.0.0.1:18080 npm test`, Playwright 1.56 for current Chrome).
+- Page: `/rag-search.html`.
