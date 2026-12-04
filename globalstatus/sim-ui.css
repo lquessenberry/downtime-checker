@@ -1,0 +1,43 @@
+/* Global Status · shared simulator controls (sim-ui.js). Same look in every
+   simulator panel: dark slate, IBM Plex Mono (var(--font)), #12b76a when on. */
+.sim-run { display: grid; gap: 6px; margin: 0 0 10px; }
+.sim-run .hz-place { margin: 0; }
+.sim-go { width: 100%; min-height: 42px; }
+.sim-go:disabled { opacity: 0.45; cursor: default; }
+.sim-tl { display: grid; gap: 6px; margin: 0 0 8px; }
+.sim-tl-span[hidden], .sim-tl [hidden] { display: none !important; }
+.sim-tl-label { display: block; margin: 0 0 4px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.sim-tl-row { display: flex; gap: 6px; }
+.sim-tl-input {
+  flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px;
+  background: #101820; color: var(--text); font: inherit; font-size: 12px;
+}
+.sim-tl-input:focus { outline: none; border-color: #12b76a; }
+.sim-tl-input:disabled { opacity: 0.55; }
+.sim-tl-set { flex: 0 0 auto; min-width: 56px; }
+.sim-tl-hint { margin: 4px 0 0; font-size: 10px; line-height: 1.4; color: var(--dim); }
+.sim-tl-hint.is-error { color: #fca5a5; }
+.sim-tl-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sim-tl-play { min-width: 72px; }
+.sim-tl-play[aria-pressed="true"] { border-color: #12b76a; background: rgba(18, 183, 106, 0.16); color: #fff; }
+.sim-tl .hz-arrow { min-width: 36px; }
+.sim-tl-speed { display: inline-flex; gap: 4px; margin-left: auto; }
+.sim-tl-x { padding: 2px 8px; min-height: 30px; }
+.sim-tl-x.on { border-color: #12b76a; color: #fff; background: rgba(18, 183, 106, 0.16); }
+.sim-tl-slider { width: 100%; height: 28px; margin: 0; accent-color: #12b76a; background: transparent; touch-action: pan-y; cursor: pointer; }
+.sim-tl-slider:disabled { opacity: 0.45; cursor: default; }
+.sim-tl-readout { margin: 0; font-size: 11px; letter-spacing: 0.04em; color: #12b76a; min-height: 1.3em; }
+.sim-tl.is-off .sim-tl-readout { color: var(--dim); }
+.sim-tl button:disabled { opacity: 0.45; cursor: default; }
+/* Native selects behind the shared picker stay in the form but out of sight. */
+select.nuke-select-hidden { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+.effects-hud .sim-drop { margin: 0; }
+.nuke-tl-box { margin: 10px 0 0; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: rgba(16, 24, 32, 0.7); }
+.nuke-tl-box[hidden] { display: none !important; }
+.nuke-tl-text p { margin: 0 0 4px; font-size: 11px; line-height: 1.45; }
+.nuke-tl-text .hz-when { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #12b76a; }
+@media (max-width: 800px) {
+  .sim-tl-input, .sim-tl-slider { font-size: 16px; }
+  .sim-tl-slider { height: 34px; }
+  .sim-tl-speed { margin-left: 0; }
+}
