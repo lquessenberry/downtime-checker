@@ -1752,7 +1752,7 @@ function hookUi() {
   for (const button of document.querySelectorAll("[data-layer-toggle]")) {
     button.addEventListener("click", () => {
       const layer = button.dataset.layerToggle;
-      setLayer(layer, !state.layers[layer]);
+      setLayer(layer, !state.layers[layer], { fly: false });
     });
   }
   for (const button of document.querySelectorAll("[data-feed]")) {
@@ -2577,7 +2577,6 @@ function setLayer(layer, on, options) {
   // Switched off in Drupal (GsCms.layerOff): never turned on from a link, preset or saved view.
   if (on && window.GsCms && typeof window.GsCms.layerOff === "function" && window.GsCms.layerOff(layer)) on = false;
   const wasOn = Boolean(state.layers[layer]);
-  const fly = !options || options.fly !== false;
   state.layers[layer] = Boolean(on);
   const source = sourceFor(layer);
   if (source) source.show = state.layers[layer];
@@ -2708,7 +2707,9 @@ function setLayer(layer, on, options) {
   if (["aircraft", "ships", "mesh", "amfm"].includes(layer) && window.GsaCommunity && window.GsaCommunity.syncRegular) {
     window.GsaCommunity.syncRegular();
   }
-  if (state.mapReady && fly && state.layers[layer] && !wasOn) flyLayerOverview(layer);
+  // Layer on/off must not move the camera. Pin clicks, search, simulators,
+  // Quick Views, and the welcome intro fly on their own when the user asks.
+  if (state.mapReady && options && options.fly === true && state.layers[layer] && !wasOn) flyLayerOverview(layer);
 }
 
 function kickRender() {

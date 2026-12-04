@@ -251,7 +251,7 @@
       const row = ev.target.closest("[data-nearby-layer]");
       if (row && typeof setLayer === "function") {
         const key = row.dataset.nearbyLayer;
-        setLayer(key, !state.layers[key]);
+        setLayer(key, !state.layers[key], { fly: false });
         renderCard();
       }
       const exp = ev.target.closest("[data-nearby-expand]");
