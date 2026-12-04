@@ -1795,8 +1795,108 @@ function paintEarthLevel() {
   if (tiltVal) tiltVal.value = levelTiltLabel(tilt);
   const needle = document.getElementById("level-needle");
   if (needle) needle.setAttribute("transform", `rotate(${heading} 32 32)`);
+  paintLevelGlobes(heading);
+  levelMiniSchedule();
   const readout = document.getElementById("level-compass-readout");
   if (readout) readout.textContent = `${levelHeadingLabel(heading)} · ${levelTiltLabel(tilt)}`;
+}
+
+// Globe icons on the rotate and pan buttons turn with the Earth on screen
+// (north up at heading 0). Only the globe art turns; arrows stay fixed.
+// Writes only when the whole-degree heading changes.
+let levelGlobeDeg = null;
+function paintLevelGlobes(heading) {
+  const deg = Math.round(((360 - heading) % 360 + 360) % 360) % 360;
+  if (deg === levelGlobeDeg) return;
+  levelGlobeDeg = deg;
+  for (const g of document.querySelectorAll(".gs-globe-rot")) {
+    g.setAttribute("transform", `rotate(${deg} ${g.dataset.cx} ${g.dataset.cy})`);
+  }
+}
+
+// Live mini-globe for the rotate/pan icons (GS-115): Natural Earth 110m land
+// (public domain), orthographic, centred on the view centre. Lazy-loaded when
+// the popup opens; redrawn at most ~10 fps and only when the centre moves >1°.
+const levelMini = { land: null, loading: false, lon: null, lat: null, timer: 0, last: 0 };
+function levelMiniCentre() {
+  const v = earthLevel.viewer;
+  if (!v) return null;
+  let c = zoomGroundTarget(v);
+  if (!c) c = Cesium.Cartographic.fromCartesian(v.camera.positionWC);
+  if (!c) return null;
+  return { lon: Cesium.Math.toDegrees(c.longitude), lat: Cesium.Math.toDegrees(c.latitude) };
+}
+function levelMiniDraw() {
+  levelMini.timer = 0;
+  levelMini.last = performance.now();
+  if (!levelMini.land || !levelPanelOpen()) return;
+  const c = levelMiniCentre();
+  if (!c) return;
+  if (levelMini.lon !== null && Math.abs(c.lat - levelMini.lat) < 1 &&
+      Math.abs(((c.lon - levelMini.lon + 540) % 360) - 180) < 1) return;
+  levelMini.lon = c.lon;
+  levelMini.lat = c.lat;
+  const S = 128, R = 60, K = Math.PI / 180;
+  const cv = document.createElement("canvas");
+  cv.width = S;
+  cv.height = S;
+  const g = cv.getContext("2d");
+  g.translate(S / 2, S / 2);
+  const ocean = g.createRadialGradient(-R * 0.25, -R * 0.35, R * 0.1, 0, 0, R);
+  ocean.addColorStop(0, "#3f6680");
+  ocean.addColorStop(0.7, "#22394d");
+  ocean.addColorStop(1, "#0f1c27");
+  g.beginPath(); g.arc(0, 0, R, 0, Math.PI * 2); g.fillStyle = ocean; g.fill();
+  g.save(); g.clip();
+  const l0 = c.lon * K, p0 = c.lat * K, sp0 = Math.sin(p0), cp0 = Math.cos(p0);
+  g.beginPath();
+  for (const ring of levelMini.land) {
+    const pts = [];
+    let any = false;
+    for (let i = 0; i < ring.length; i += 2) {
+      const l = ring[i] * 0.1 * K - l0, p = ring[i + 1] * 0.1 * K;
+      const cp = Math.cos(p), sp = Math.sin(p);
+      let x = cp * Math.sin(l), y = cp0 * sp - sp0 * cp * Math.cos(l);
+      if (sp0 * sp + cp0 * cp * Math.cos(l) >= 0) any = true;
+      else { const n = Math.hypot(x, y) || 1; x /= n; y /= n; }
+      pts.push(x * R, -y * R);
+    }
+    if (!any) continue;
+    g.moveTo(pts[0], pts[1]);
+    for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]);
+    g.closePath();
+  }
+  g.fillStyle = "#7fa894"; g.fill("nonzero");
+  g.strokeStyle = "rgba(185, 220, 203, 0.8)"; g.lineWidth = 1; g.stroke();
+  g.restore();
+  const limb = g.createRadialGradient(-R * 0.25, -R * 0.35, R * 0.55, 0, 0, R);
+  limb.addColorStop(0, "rgba(0,0,0,0)");
+  limb.addColorStop(1, "rgba(0,0,0,0.55)");
+  g.beginPath(); g.arc(0, 0, R, 0, Math.PI * 2); g.fillStyle = limb; g.fill();
+  g.lineWidth = 3; g.strokeStyle = "#9fd4e2"; g.stroke();
+  const url = cv.toDataURL("image/png");
+  for (const img of document.querySelectorAll(".gs-globe-live")) {
+    img.setAttribute("href", url);
+    img.setAttribute("visibility", "visible");
+    const use = img.previousElementSibling;
+    if (use && use.tagName.toLowerCase() === "use") use.setAttribute("visibility", "hidden");
+  }
+}
+function levelMiniSchedule() {
+  if (!levelPanelOpen()) return;
+  if (!levelMini.land) {
+    if (levelMini.loading) return;
+    levelMini.loading = true;
+    fetch("/ne-land-110m.json?v=20261204o")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (Array.isArray(d)) { levelMini.land = d; levelMiniSchedule(); } })
+      .catch(() => {})
+      .finally(() => { levelMini.loading = false; });
+    return;
+  }
+  if (levelMini.timer) return;
+  const wait = Math.max(0, 100 - (performance.now() - levelMini.last));
+  levelMini.timer = setTimeout(levelMiniDraw, wait);
 }
 
 function levelLookDestination(viewer, heading, pitch) {
