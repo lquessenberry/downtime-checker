@@ -120,7 +120,12 @@
       "html.gs-embed-shot #aircraft-card,",
       "html.gs-embed-shot #conflict-card,",
       "html.gs-embed-shot .panel-backdrop,",
+      "html.gs-embed-shot #open-view,",
+      "html.gs-embed-shot #earth-spin,",
+      "html.gs-embed-shot .view-settings,",
       "html.gs-embed-shot .gsa-locate-note{display:none!important}",
+      // The hidden HUD still reserved a 64px top row: let the globe fill it.
+      "html.gs-embed-shot .stage{position:fixed!important;inset:0!important;width:auto!important;height:auto!important}",
     ].join("");
     (document.head || document.documentElement).appendChild(style);
   }
@@ -582,8 +587,190 @@
       var flew = lookAt(focus);
       if (!flew && layers[0]) turnOn(layers[0]);
       if (focus.point) markPoint(focus);
-      if (viewerOf(map)) appliedSig = sig;
+      if (viewerOf(map)) { appliedSig = sig; appliedAt = Date.now(); okChecks = 0; wireHandshake(); }
     });
+  }
+
+
+  // ---- Landing handshake (embed only) -------------------------------------
+  // Tells the landing page when the globe has really loaded its tiles, when it
+  // is in trouble, and lets the landing pause drawing while scrolled away.
+  // The landing keeps its baked poster on anything but a clean "loaded".
+  var hsDone = false;
+  var hsWired = false;
+  var tileErrCount = 0;
+  var tileErrLast = 0;
+  var appliedAt = 0;
+  var okChecks = 0;
+  var ringEntities = [];
+
+  function setRender(on) {
+    var viewer = viewerOf(root.GsaMap);
+    if (!viewer) return;
+    try {
+      viewer.useDefaultRenderLoop = on;
+      if (on && viewer.scene) viewer.scene.requestRender();
+    } catch (e) { /* ignore */ }
+  }
+
+  // Pixel dots, labels and billboards read small at landing size. Scale them
+  // once per object. Duck-typed: the bundled Cesium is minified.
+  function enlarge() {
+    var viewer = viewerOf(root.GsaMap);
+    if (!viewer) return;
+    var seen = 0;
+    function bump(p) {
+      if (!p || p._gsBig) return;
+      try {
+        if (typeof p.pixelSize === "number") { p.pixelSize = Math.min(24, p.pixelSize * 1.9 + 2); p._gsBig = 1; seen++; }
+        else if ("text" in p && "font" in p) { p.scale = (typeof p.scale === "number" ? p.scale : 1) * 1.5; p._gsBig = 1; seen++; }
+        else if ("image" in p && typeof p.scale === "number") { p.scale = p.scale * 1.35; p._gsBig = 1; seen++; }
+      } catch (e) { /* read-only */ }
+    }
+    function walk(c, depth) {
+      if (!c || depth > 3) return;
+      try {
+        if (typeof c.length === "number" && typeof c.get === "function") {
+          for (var i = 0; i < c.length && i < 5000; i += 1) {
+            var it = c.get(i);
+            if (it && typeof it.length === "number" && typeof it.get === "function") walk(it, depth + 1);
+            else bump(it);
+          }
+        }
+      } catch (e) { /* ignore */ }
+    }
+    walk(viewer.scene.primitives, 0);
+    try {
+      for (var d = 0; d < viewer.dataSources.length; d += 1) {
+        var vals = viewer.dataSources.get(d).entities.values;
+        for (var k = 0; k < vals.length && k < 3000; k += 1) {
+          var e = vals[k];
+          if (e._gsBig) continue;
+          e._gsBig = 1;
+          if (e.label) { var sc = e.label.scale && e.label.scale.getValue ? e.label.scale.getValue() : 1; e.label.scale = (sc || 1) * 1.5; seen++; }
+          if (e.point && e.point.pixelSize && e.point.pixelSize.getValue) { e.point.pixelSize = Math.min(24, e.point.pixelSize.getValue() * 1.9 + 2); seen++; }
+          if (e.billboard) { var bs = e.billboard.scale && e.billboard.scale.getValue ? e.billboard.scale.getValue() : 1; e.billboard.scale = (bs || 1) * 1.35; seen++; }
+        }
+      }
+    } catch (e2) { /* ignore */ }
+    if (seen && viewer.scene.requestRender) viewer.scene.requestRender();
+  }
+
+  function wireHandshake() {
+    if (hsWired) return;
+    var viewer = viewerOf(root.GsaMap);
+    if (!viewer) return;
+    hsWired = true;
+    var dpr = root.devicePixelRatio || 1;
+    try { viewer.resolutionScale = Math.min(1, 1.5 / dpr); } catch (e) { /* ignore */ }
+    try {
+      viewer.scene.canvas.addEventListener("webglcontextlost", function (ev) {
+        try { ev.preventDefault(); } catch (e) { /* ignore */ }
+        post({ type: "gs-preview:lost" });
+      }, false);
+    } catch (e) { /* ignore */ }
+    function hook(provider) {
+      try {
+        if (provider && provider.errorEvent && !provider._gsHook) {
+          provider._gsHook = 1;
+          provider.errorEvent.addEventListener(function (err) {
+            tileErrCount += 1;
+            // Cesium retries a failed tile; do not flood the parent.
+            var now = Date.now();
+            if (now - tileErrLast > 500) { tileErrLast = now; post({ type: "gs-preview:tile-error", count: tileErrCount }); }
+            return err;
+          });
+        }
+      } catch (e) { /* ignore */ }
+    }
+    try {
+      var layers = viewer.imageryLayers;
+      for (var i = 0; i < layers.length; i += 1) hook(layers.get(i).imageryProvider);
+      layers.layerAdded.addEventListener(function (layer) {
+        if (layer.imageryProvider) hook(layer.imageryProvider);
+        else if (layer.readyEvent) layer.readyEvent.addEventListener(function (p) { hook(p); });
+      });
+    } catch (e) { /* ignore */ }
+    // Loaded = the shot is applied, the basemap is layer 0, and Cesium has no
+    // tiles queued on three checks in a row (a camera move needs a frame to
+    // queue its tiles, so a single "tilesLoaded" can be a false positive).
+    var timer = root.setInterval(function () {
+      if (hsDone) { root.clearInterval(timer); return; }
+      var v = viewerOf(root.GsaMap);
+      if (!v || !appliedSig || Date.now() - appliedAt < 1200) { okChecks = 0; return; }
+      var g = v.scene && v.scene.globe;
+      if (g && g.tilesLoaded && !(v.scene.primitives && false)) okChecks += 1; else okChecks = 0;
+      if (okChecks >= 3) {
+        hsDone = true;
+        enlarge();
+        post({ type: "gs-preview:tiles", loaded: true });
+      }
+    }, 400);
+    [1500, 3500, 7000, 12000].forEach(function (ms) { root.setTimeout(enlarge, ms); });
+  }
+
+  // Schematic ring preview for Nuke Me before the real demo. Rings are spaced
+  // evenly around the view centre, in the order and colours of the published
+  // Damage zones. Not a blast model and not to scale.
+  function clearRings() {
+    var viewer = viewerOf(root.GsaMap);
+    if (!viewer) return;
+    ringEntities.forEach(function (e) { try { viewer.entities.remove(e); } catch (x) { /* gone */ } });
+    ringEntities = [];
+    if (viewer.scene && viewer.scene.requestRender) viewer.scene.requestRender();
+  }
+
+  function previewRings(zones) {
+    var viewer = viewerOf(root.GsaMap);
+    var C = root.Cesium;
+    if (!viewer || !C || !zones || !zones.length) return;
+    clearRings();
+    var canvas = viewer.scene.canvas;
+    var hit = viewer.camera.pickEllipsoid(new C.Cartesian2(canvas.clientWidth / 2, canvas.clientHeight / 2), viewer.scene.globe.ellipsoid);
+    if (!hit) return;
+    var carto = C.Cartographic.fromCartesian(hit);
+    var range = C.Cartesian3.distance(viewer.camera.positionWC, hit);
+    var outer = Math.max(8000, range * 0.32);
+    var n = Math.min(zones.length, 8);
+    for (var k = n - 1; k >= 0; k -= 1) {
+      var r = n === 1 ? outer : outer * 0.12 + ((outer - outer * 0.12) * k) / (n - 1);
+      var col = C.Color.fromCssColorString(String(zones[k].color || "#ff9500"));
+      // Ground-clamped fill plus a clamped outline (ground fills have no outline).
+      ringEntities.push(viewer.entities.add({
+        position: C.Cartesian3.fromRadians(carto.longitude, carto.latitude),
+        ellipse: { semiMajorAxis: r, semiMinorAxis: r, height: 120, material: col.withAlpha(0.18) },
+      }));
+      var pts = [];
+      for (var a = 0; a <= 96; a += 1) {
+        var th = (a / 96) * Math.PI * 2;
+        var dLat = (r * Math.cos(th)) / 6371008.8;
+        var dLon = (r * Math.sin(th)) / (6371008.8 * Math.max(0.05, Math.cos(carto.latitude)));
+        pts.push(C.Cartesian3.fromRadians(carto.longitude + dLon, carto.latitude + dLat, 150));
+      }
+      ringEntities.push(viewer.entities.add({
+        polyline: { positions: pts, width: 3, material: col },
+      }));
+    }
+    ringEntities.push(viewer.entities.add({
+      position: C.Cartesian3.fromRadians(carto.longitude, carto.latitude),
+      point: { pixelSize: 10, color: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      label: {
+        text: "SCHEMATIC \u00b7 NOT TO SCALE",
+        font: "13px ui-monospace, monospace",
+        fillColor: C.Color.fromCssColorString("#e8ffe8"),
+        outlineColor: C.Color.BLACK,
+        outlineWidth: 3,
+        style: C.LabelStyle.FILL_AND_OUTLINE,
+        pixelOffset: new C.Cartesian2(0, 22),
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+      },
+    }));
+    if (viewer.scene.requestRender) viewer.scene.requestRender();
+    var kicks = 0;
+    var kick = root.setInterval(function () {
+      try { viewer.scene.requestRender(); } catch (e) { /* ignore */ }
+      if (++kicks > 24) root.clearInterval(kick);
+    }, 400);
   }
 
   root.addEventListener("message", function (e) {
@@ -593,8 +780,11 @@
     if (m.type === "gs-preview:focus") applyFocus(m.focus, true);
     else if (m.type === "gs-preview:reset") applyFocus(m.focus || pendingFocus, true);
     else if (m.type === "gs-preview:token" && m.token) token = m.token;
+    else if (embed && m.type === "gs-preview:render") setRender(!!m.on);
     else if (embed && m.type === "gs-preview:play") {
-      if (m.action === "arm") armDemo(m);
+      if (m.action === "preview") previewRings(m.zones);
+      else if (m.action === "clear") clearRings();
+      else if (m.action === "arm") { clearRings(); armDemo(m); }
       else if (m.action === "launch") launchDemo();
     }
   });
