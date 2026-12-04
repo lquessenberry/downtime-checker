@@ -1119,7 +1119,7 @@ function earthSpinStep(now) {
   if (!earthSpin.on) return;
   const v = earthSpin.viewer;
   const b = document.body.classList;
-  if (!v || b.contains("welcome-open") || b.contains("welcome-intro") || b.contains("welcome-spin")) {
+  if (!v || b.contains("welcome-intro") || b.contains("welcome-spin")) {
     stopEarthSpin();
     return;
   }
@@ -1770,22 +1770,33 @@ function levelSetOrientation(viewer, heading, pitch) {
 }
 
 function levelGlobe(viewer) {
+  // Reset orientation: heading north, straight down, roll 0, all in one
+  // smooth flight from any start (sideways, upside down, aimed at the sky).
   if (!viewer || !viewer.camera) return;
   if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
-  const target = zoomGroundTarget(viewer);
-  if (!target) return;
-  const height = zoomCameraHeight(viewer);
-  if (!Number.isFinite(height) || height < 1) return;
+  const cam = viewer.camera;
+  let target = zoomGroundTarget(viewer);
+  let height = zoomCameraHeight(viewer);
+  const here = Cesium.Cartographic.fromCartesian(cam.positionWC);
+  if (!target && here) target = here;
+  if ((!Number.isFinite(height) || height < 1) && here) height = here.height;
+  if (!target || !Number.isFinite(height) || height < 1) return;
   const dest = Cesium.Cartesian3.fromRadians(target.longitude, target.latitude, height);
   if (!dest) return;
-  viewer.camera.cancelFlight();
+  if (window.GsaWelcome && window.GsaWelcome.stopSpin) window.GsaWelcome.stopSpin();
+  cam.cancelFlight();
   stopEarthSpin();
-  viewer.camera.flyTo({
+  if (!Cesium.Matrix4.equals(cam.transform, Cesium.Matrix4.IDENTITY)) cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  let painting = true;
+  const tick = () => { if (!painting) return; paintEarthLevel(); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  const done = () => { painting = false; paintEarthLevel(); };
+  cam.flyTo({
     destination: dest,
     orientation: { heading: 0, pitch: -Cesium.Math.PI_OVER_TWO, roll: 0 },
     duration: levelMotionDuration(LEVEL_FLY_SECONDS),
-    complete: () => paintEarthLevel(),
-    cancel: () => paintEarthLevel(),
+    complete: done,
+    cancel: done,
   });
 }
 
@@ -1801,6 +1812,7 @@ function openLevelPanel() {
   panel.hidden = false;
   if (btn) btn.setAttribute("aria-expanded", "true");
   paintEarthLevel();
+  syncZoomSlider();
 }
 
 function closeLevelPanel() {
@@ -1864,7 +1876,10 @@ function bindHoldControl(el, onStep, onFrame) {
 function levelRotateBy(viewer, degrees) {
   if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
   const heading = viewer.camera.heading + Cesium.Math.toRadians(degrees);
-  levelSetOrientation(viewer, heading, viewer.camera.pitch);
+  // Exactly straight down (e.g. right after Reset Orientation) makes the
+  // look-at heading degenerate, so nudge a hair off -90 for the turn.
+  const pitch = Math.max(viewer.camera.pitch, -Cesium.Math.PI_OVER_TWO + 1e-3);
+  levelSetOrientation(viewer, heading, pitch);
   paintEarthLevel();
 }
 
@@ -1946,6 +1961,11 @@ function levelZoomByFactor(viewer, factor) {
 
 function initEarthLevelUi(viewer) {
   earthLevel.viewer = viewer;
+  document.addEventListener("pointerdown", (event) => {
+    if (!event.target || !event.target.closest) return;
+    if (!event.target.closest(".earth-level, .level-panel")) return;
+    if (window.GsaWelcome && window.GsaWelcome.stopSpin) window.GsaWelcome.stopSpin();
+  }, true);
   const btn = document.getElementById("earth-level");
   const closeBtn = document.getElementById("level-panel-close");
   const resetBtn = document.getElementById("level-reset");
@@ -1970,16 +1990,6 @@ function initEarthLevelUi(viewer) {
   bindHoldControl(document.getElementById("level-pan-s"), () => levelPanStep(viewer, 0, -1), (dt) => levelPanStep(viewer, 0, -2.2 * dt));
   bindHoldControl(document.getElementById("level-pan-e"), () => levelPanStep(viewer, 1, 0), (dt) => levelPanStep(viewer, 2.2 * dt, 0));
   bindHoldControl(document.getElementById("level-pan-w"), () => levelPanStep(viewer, -1, 0), (dt) => levelPanStep(viewer, -2.2 * dt, 0));
-  bindHoldControl(
-    document.getElementById("level-zoom-in"),
-    () => levelZoomByFactor(viewer, LEVEL_ZOOM_FACTOR),
-    (dt) => levelZoomByFactor(viewer, Math.pow(LEVEL_ZOOM_FACTOR, dt * 1.8)),
-  );
-  bindHoldControl(
-    document.getElementById("level-zoom-out"),
-    () => levelZoomByFactor(viewer, 1 / LEVEL_ZOOM_FACTOR),
-    (dt) => levelZoomByFactor(viewer, Math.pow(1 / LEVEL_ZOOM_FACTOR, dt * 1.8)),
-  );
   const applySliders = () => {
     if (!headingEl || !tiltEl) return;
     const heading = Cesium.Math.toRadians(Number(headingEl.value) % 360);
