@@ -1078,6 +1078,7 @@ button:hover { border-color: #9fd4e2; }
 .swatch.effects { background: #ff8f1f; }
 .swatch.quakes { background: radial-gradient(circle, #f6e27a 0 30%, #e25b12 70%); }
 .swatch.daynight { background: linear-gradient(90deg, #ffe9a8 50%, #1b2a44 50%); }
+.swatch.sky { background: radial-gradient(circle at 30% 35%, #ffe9a8 0 22%, transparent 24%), radial-gradient(circle at 72% 62%, #dbe7f3 0 14%, transparent 16%), #1b2a44; }
 .swatch.sats { background: #7fe0ff; }
 .swatch.ufo { background: #9fd4e2; }
 .swatch.bigfoot { background: #c4a574; }

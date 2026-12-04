@@ -81,6 +81,8 @@ const state = {
     effects: false,
     quakes: false,
     daynight: false,
+    // SUN MOON AND STARS (sky.js): shares the sky with DAY / NIGHT.
+    sky: false,
     sats: false,
     iss: false,
     volcanoes: false,
@@ -462,7 +464,7 @@ function syncGlobeLighting() {
   if (!viewer) return;
   // Sun shading needs terrain normals. ArcGIS elevation does not provide them.
   // Day / Night keeps the sun on even when the globe is simple.
-  viewer.scene.globe.enableLighting = Boolean(state.layers.daynight) || state.terrain === "world";
+  viewer.scene.globe.enableLighting = Boolean(state.layers.daynight || state.layers.sky) || state.terrain === "world";
 }
 
 function syncGraphicsButton() {
@@ -839,6 +841,9 @@ async function startGlobe() {
       statusLive: () => statusLive(),
     });
   }
+  if (window.GsaSky) {
+    window.GsaSky.init({ viewer: () => state.viewer, setCount });
+  }
   if (window.GsaParanormal) {
     window.GsaParanormal.init({
       viewer: () => state.viewer,
@@ -926,6 +931,13 @@ async function startGlobe() {
       if (viewer.selectedEntity) viewer.selectedEntity = undefined;
       closeMapPopups();
       window.GsaPowerLines.open(powerHit, showLive);
+      return;
+    }
+    const skyHit = window.GsaSky && window.GsaSky.pick(click.position);
+    if (skyHit) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      closeMapPopups();
+      showLive(skyHit);
       return;
     }
     const paranormalHit = window.GsaParanormal && window.GsaParanormal.pick(click.position);
@@ -3295,7 +3307,8 @@ function setLayer(layer, on, options) {
     if (window.GsaHazardSim && window.GsaHazardSim.setNukePins) window.GsaHazardSim.setNukePins(state.layers.effects);
   }
   if (layer === "quakes" && state.layers.quakes) scheduleQuakes();
-  if (layer === "daynight") applyDayNight(state.layers.daynight);
+  if (layer === "daynight" || layer === "sky") applyDayNight(Boolean(state.layers.daynight || state.layers.sky));
+  if (layer === "sky" && window.GsaSky) window.GsaSky.setActive(layer, state.layers.sky);
   if (layer === "sats") {
     if (state.layers.sats) startSats();
     else stopSats();
@@ -3393,6 +3406,7 @@ const LAYER_LABEL = {
   effects: "NUKE SIMULATOR",
   quakes: "GLOBAL EARTHQUAKES",
   daynight: "DAY / NIGHT",
+  sky: "SUN MOON AND STARS",
   sats: "SATELLITES",
   iss: "ISS POSITION",
   volcanoes: "VOLCANO ALERTS",
@@ -3450,7 +3464,7 @@ function setupLegendScroll() {
 function syncMobilePick(just) {
   const line = document.getElementById("mobile-pick");
   if (!line) return;
-  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "ships", "tfr", "delays", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
+  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "ships", "tfr", "delays", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "sky", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
   const on = order.filter((key) => layerShown(key));
   if (just && layerShown(just)) {
     const rest = on.filter((key) => key !== just);
@@ -5811,6 +5825,9 @@ function liveHtml(item, opts = {}) {
   else if (item.sdr && window.GsaSdr) {
     extra = window.GsaSdr.popupHtml(item, opts);
   }
+  else if (item.sky && window.GsaSky) {
+    extra = window.GsaSky.popupHtml(item, opts);
+  }
   else if (item.paranormal && window.GsaParanormal) {
     extra = window.GsaParanormal.popupHtml(item, opts);
   }
@@ -6004,8 +6021,9 @@ async function loadQuakes(opts) {
   }
 }
 
-// DAY / NIGHT · Cesium's own sun lighting, sun, moon, and star background.
-// Off hides the sky. Sun shading stays on while Cesium World Terrain is selected.
+// DAY / NIGHT and SUN MOON AND STARS share Cesium's own sun lighting, sun, moon, and star
+// background. Either layer on keeps the sky; both off hides it. The clock is set to the
+// real time (no animation or timeline widget) and refreshed every 15 seconds. Sun shading stays on while Cesium World Terrain is selected.
 let dayNightTimer = 0;
 
 function applyDayNight(on) {
@@ -6025,11 +6043,12 @@ function applyDayNight(on) {
     if (!dayNightTimer) {
       dayNightTimer = setInterval(() => {
         if (state.viewer) state.viewer.clock.currentTime = Cesium.JulianDate.now();
-      }, 60000);
+      }, 15000);
     }
-    setCount("daynight", "ON");
+    setCount("daynight", state.layers.daynight ? "ON" : "—");
   } else {
     syncGlobeLighting();
+    setCount("daynight", "—");
     if (scene.skyBox) scene.skyBox.show = false;
     if (scene.sun) scene.sun.show = false;
     if (scene.moon) scene.moon.show = false;
@@ -6037,7 +6056,6 @@ function applyDayNight(on) {
       clearInterval(dayNightTimer);
       dayNightTimer = 0;
     }
-    setCount("daynight", "—");
   }
   if (scene.requestRender) scene.requestRender();
 }
