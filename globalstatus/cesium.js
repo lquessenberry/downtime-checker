@@ -1187,6 +1187,142 @@ function guardCameraFinite(viewer) {
   });
 }
 
+// Far zoom: whole globe, top-down, centered in the free map area (GS-112).
+// A tilted view (the aerial landing over Austin, for example) zoomed straight out
+// kept its tilt, so the globe slid to the bottom of the screen and out of sight.
+// Past FAR_START the camera eases toward looking at the center of the Earth, and
+// by FAR_FULL the globe sits in the middle of the map area that panels leave
+// free (right of the left panel, above a bottom sheet). Only the camera's aim
+// changes, never its position, so flights, picking and panning work as before.
+// Flights are left alone. The farthest zoom also grows when a short or narrow
+// window needs more room to fit the whole globe; otherwise it matches the zoom
+// slider's OUT end, so wheel, pinch and slider all stop at the same full globe.
+const FAR_START = 3500000; // m above the ground
+const FAR_FULL = 9000000;
+const FAR_MID = 1500000;
+const far = { flightUntil: 0, free: null, freeAt: 0 };
+// Panels that sit over the map. Each one that hugs an edge narrows the free area.
+const FAR_PANELS = ["#welcome:not([hidden]) .welcome-card", "#hz-hud:not([hidden])", "#effects-hud:not([hidden])",
+  "#effects-results:not([hidden])", "#view-settings:not(.is-closed)"];
+function farFreeArea(viewer) {
+  const now = performance.now();
+  if (far.free && now - far.freeAt < 400) return far.free;
+  const canvas = viewer.scene.canvas;
+  const c = canvas.getBoundingClientRect();
+  let left = 0, right = 0, bottom = 0, top = 0;
+  FAR_PANELS.forEach((sel) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const st = getComputedStyle(el);
+      if (!(r.width > 0 && r.height > 0) || st.visibility === "hidden" || st.display === "none" || Number(st.opacity) === 0) return;
+      const x0 = Math.max(r.left, c.left), x1 = Math.min(r.right, c.right);
+      const y0 = Math.max(r.top, c.top), y1 = Math.min(r.bottom, c.bottom);
+      if (x1 - x0 < 20 || y1 - y0 < 20) return;
+      const wide = (x1 - x0) > c.width * 0.6;
+      if (!wide && x0 <= c.left + 24 && (y1 - y0) > c.height * 0.4) left = Math.max(left, x1 - c.left);
+      else if (!wide && x1 >= c.right - 24 && (y1 - y0) > c.height * 0.4) right = Math.max(right, c.right - x0);
+      else if (wide && y1 >= c.bottom - 24 && y0 > c.top + c.height * 0.2) bottom = Math.max(bottom, c.bottom - y0);
+      else if (wide && y0 <= c.top + 24 && y1 < c.top + c.height * 0.5) top = Math.max(top, y1 - c.top);
+    });
+  });
+  // Keep at least 40% of each side for the globe.
+  left = Math.min(left, c.width * 0.6); right = Math.min(right, c.width * 0.6 - left);
+  bottom = Math.min(bottom, c.height * 0.6); top = Math.min(top, c.height * 0.6 - bottom);
+  far.free = { w: c.width, h: c.height, x: left, y: top, fw: c.width - left - right, fh: c.height - top - bottom };
+  far.freeAt = now;
+  return far.free;
+}
+function farFocal(viewer, free) {
+  const fr = viewer.camera.frustum;
+  const fovy = fr && Number.isFinite(fr.fovy) ? fr.fovy : Cesium.Math.toRadians(60);
+  return (free.h / 2) / Math.tan(fovy / 2);
+}
+// Height that fits the whole globe in the free area with a margin.
+function farFitHeight(viewer, free) {
+  const R = 6378137;
+  const rpx = 0.42 * Math.min(free.fw, free.fh);
+  if (!(rpx > 20)) return 0;
+  const a = Math.atan(rpx / farFocal(viewer, free));
+  return R / Math.sin(a) - R;
+}
+function initFarView(viewer) {
+  const cam = viewer.camera;
+  const controller = viewer.scene.screenSpaceCameraController;
+  const flyTo = cam.flyTo.bind(cam);
+  cam.flyTo = (options) => {
+    const o = Object.assign({}, options || {});
+    const secs = Number.isFinite(o.duration) ? o.duration : 3;
+    far.flightUntil = performance.now() + secs * 1000 + 400;
+    const done = o.complete, cancel = o.cancel;
+    o.complete = function () { far.flightUntil = 0; if (done) done.apply(this, arguments); };
+    o.cancel = function () { far.flightUntil = 0; if (cancel) cancel.apply(this, arguments); };
+    return flyTo(o);
+  };
+  const tmp = { d0: new Cesium.Cartesian3(), u0: new Cesium.Cartesian3(), r0: new Cesium.Cartesian3(), d: new Cesium.Cartesian3(), u: new Cesium.Cartesian3(), t: new Cesium.Cartesian3() };
+  viewer.scene.preRender.addEventListener(() => {
+    if (performance.now() < far.flightUntil) return;
+    if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+    const carto = cam.positionCartographic;
+    const h = carto && carto.height;
+    const free = farFreeArea(viewer);
+    const fit = farFitHeight(viewer, free);
+    // Same farthest zoom as the OUT end of the zoom slider (the phone path that
+    // already worked), raised only if this window needs more room for the globe.
+    const overview = (typeof earthZoom !== "undefined" && earthZoom.overviewHeight) || ZOOM_OUT_FALLBACK;
+    const maxZoom = Math.max(overview, fit);
+    if (Math.abs(controller.maximumZoomDistance - maxZoom) > 1000) controller.maximumZoomDistance = maxZoom;
+    if (!(h > FAR_MID)) return;
+    let t = Math.min(1, Math.max(0, (h - FAR_START) / (FAR_FULL - FAR_START)));
+    if (h <= FAR_START) {
+      // Safety net between FAR_MID and FAR_START: only step in when the Earth's
+      // center has left the screen (a steep tilt), and then ease it back gently.
+      const w = Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene, Cesium.Cartesian3.ZERO);
+      const facing = Cesium.Cartesian3.dot(cam.directionWC, Cesium.Cartesian3.negate(cam.positionWC, tmp.t)) > 0;
+      if (facing && w && w.x > 0 && w.y > 0 && w.x < free.w && w.y < free.h) return;
+      t = 0.3;
+    }
+    const pos = cam.positionWC;
+    // Straight at the Earth's center, keeping the current "up" (heading) as far as possible.
+    Cesium.Cartesian3.normalize(Cesium.Cartesian3.negate(pos, tmp.d0), tmp.d0);
+    Cesium.Cartesian3.subtract(cam.upWC, Cesium.Cartesian3.multiplyByScalar(tmp.d0, Cesium.Cartesian3.dot(cam.upWC, tmp.d0), tmp.t), tmp.u0);
+    if (Cesium.Cartesian3.magnitude(tmp.u0) < 1e-6) {
+      // Looking along "up": fall back to north.
+      Cesium.Cartesian3.subtract(Cesium.Cartesian3.UNIT_Z, Cesium.Cartesian3.multiplyByScalar(tmp.d0, Cesium.Cartesian3.dot(Cesium.Cartesian3.UNIT_Z, tmp.d0), tmp.t), tmp.u0);
+    }
+    Cesium.Cartesian3.normalize(tmp.u0, tmp.u0);
+    Cesium.Cartesian3.cross(tmp.d0, tmp.u0, tmp.r0);
+    // Aim off center so the Earth's center lands in the middle of the free area.
+    const f = farFocal(viewer, free);
+    const dx = (free.x + free.fw / 2 - free.w / 2) / f;
+    const dy = (free.y + free.fh / 2 - free.h / 2) / f;
+    Cesium.Cartesian3.clone(tmp.d0, tmp.d);
+    Cesium.Cartesian3.add(tmp.d, Cesium.Cartesian3.multiplyByScalar(tmp.r0, -dx, tmp.t), tmp.d);
+    Cesium.Cartesian3.add(tmp.d, Cesium.Cartesian3.multiplyByScalar(tmp.u0, dy, tmp.t), tmp.d);
+    Cesium.Cartesian3.normalize(tmp.d, tmp.d);
+    // Blend from the current aim, a little per frame, harder the farther out.
+    const k = t >= 1 ? 0.5 : 0.25 * t;
+    const dir = Cesium.Cartesian3.lerp(cam.directionWC, tmp.d, k, new Cesium.Cartesian3());
+    Cesium.Cartesian3.normalize(dir, dir);
+    if (Cesium.Cartesian3.dot(dir, cam.directionWC) > 0.9999999 && t < 1) return;
+    if (Cesium.Cartesian3.dot(tmp.d, cam.directionWC) > 0.99999995) return;
+    const up = Cesium.Cartesian3.subtract(tmp.u0, Cesium.Cartesian3.multiplyByScalar(dir, Cesium.Cartesian3.dot(tmp.u0, dir), tmp.t), new Cesium.Cartesian3());
+    Cesium.Cartesian3.normalize(up, up);
+    cam.setView({ destination: Cesium.Cartesian3.clone(pos), orientation: { direction: dir, up: up }, endTransform: Cesium.Matrix4.IDENTITY });
+    if (viewer.scene.requestRender) viewer.scene.requestRender();
+  });
+  window.addEventListener("resize", () => { far.free = null; });
+  window.GsaFarView = {
+    state: () => {
+      const c = cam.positionCartographic;
+      return { heightKm: c ? Math.round(c.height / 1000) : null, pitchDeg: Math.round(Cesium.Math.toDegrees(cam.pitch) * 10) / 10, maxZoomKm: Math.round(controller.maximumZoomDistance / 1000), free: farFreeArea(viewer) };
+    },
+    centerXY: () => {
+      const w = Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene, Cesium.Cartesian3.ZERO);
+      return w ? { x: Math.round(w.x), y: Math.round(w.y) } : null;
+    },
+  };
+}
+
 function initEarthSpin(viewer) {
   earthSpin.viewer = viewer;
   const btn = document.getElementById("earth-spin");
@@ -1208,6 +1344,7 @@ function initEarthSpin(viewer) {
     return flyTo(options);
   };
   guardCameraFinite(viewer);
+  initFarView(viewer);
   window.GsaEarthSpin = { start: startEarthSpin, stop: stopEarthSpin, isOn: () => earthSpin.on };
 }
 
