@@ -1,6 +1,6 @@
 /* Global Status · LIVE CAMS category
  *
- * Public road, city, border, volcano and scenic cameras from the agencies that run them
+ * Public road, city, border and volcano cameras from the agencies that run them
  * (live-cams.php caches each list on our server). A layer's list is fetched only
  * when its switch is first turned on. Pins cluster when zoomed out via GsaCluster
  * (cluster.js): tap a cluster to zoom-to-fit those cameras, tap a camera for the
@@ -20,7 +20,6 @@
     { key: "asiapac", name: "ASIA & PACIFIC ROADS", color: "#fdba74", desc: "Hong Kong, Singapore, New Zealand, Indonesia, Thailand and Keelung, Taiwan" },
     { key: "border", name: "BORDER CROSSINGS", color: "#f87171", desc: "US-Mexico (San Ysidro, Otay Mesa, Calexico) and Canada-US (BC) crossings" },
     { key: "volcano", name: "VOLCANO & NATURE", color: "#fb923c", desc: "USGS volcano webcams and NOAA ocean buoy cameras" },
-    { key: "skyline", name: "GLOBAL WEBCAMS", color: "#2dd4bf", desc: "SkylineWebcams. A pin with video plays live. Some cameras are a still picture. Each pin is the town, not a surveyed camera position." },
   ];
   const BYKEY = Object.fromEntries(LAYERS.map((l) => [l.key, l]));
   const KEYS = LAYERS.map((l) => l.key);
@@ -52,7 +51,7 @@
       `<button type="button" class="welcome-xl lc-layer" data-welcome-lc="${l.key}" aria-pressed="false" title="${attr(l.desc)}">` +
       `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-lc-count="${l.key}">—</em>` +
       `<span class="switch" aria-hidden="true"></span></button>`).join("") +
-      `<p class="gsr-note lc-pnote" data-lc-ui>Public cameras from road agencies, cities, USGS and SkylineWebcams. Lists load when a layer is switched on. Tap a cluster to zoom to those cameras, tap a camera to watch it.</p>`;
+      `<p class="gsr-note lc-pnote" data-lc-ui>Public cameras from road agencies, cities and USGS. Lists load when a layer is switched on. Tap a cluster to zoom to those cameras, tap a camera to watch it.</p>`;
   }
   function buildRail() {
     const g = document.getElementById("group-livecams");
@@ -228,9 +227,8 @@
     if (c.road) parts.push(`<span class="lc-road">${esc(c.road)}</span>`);
     const views = c.extra ? c.extra.split(",").filter(Boolean) : [];
     let mediaHtml = "";
-    const skyline = Boolean(c.src && c.src.key === "skyline" && c.img && /\/_\d+\.jpg$/.test(c.img));
-    const hasVid = Boolean(c.vid) || skyline;
-    const kind = c.vid ? c.vid.slice(0, c.vid.indexOf(":")) : (skyline ? "hls" : "");
+    const hasVid = Boolean(c.vid);
+    const kind = hasVid ? c.vid.slice(0, c.vid.indexOf(":")) : "";
     if (hasVid) {
       mediaHtml += `<div class="lc-media" data-lc-media><video class="lc-video" data-lc-video muted playsinline autoplay ${kind === "mp4" ? "loop" : ""} ${c.img ? `poster="${attr(snapUrl(c))}"` : ""}></video>` +
         `<span class="lc-badge" data-lc-badge>${kind === "mp4" ? "LATEST CLIP" : "LIVE VIDEO"}</span></div>`;
@@ -319,56 +317,40 @@
         if (im) im.src = snapUrl(c, mine.view);
       });
     }
-    const skyline = Boolean(c.src && c.src.key === "skyline" && c.img && /\/_\d+\.jpg$/.test(c.img) && !c.vid);
-    if (img && !skyline) { say("Loading picture…"); startSnapTimer(img); return; }
+    if (img) { say("Loading picture…"); startSnapTimer(img); return; }
     if (!video) return;
-    const kind = skyline ? "hls" : c.vid.slice(0, c.vid.indexOf(":"));
-    const failTimer = setTimeout(() => { if (mine === media && video.readyState < 2) toSnapshot("Video is not answering, showing the latest snapshot."); }, skyline ? 20000 : 12000);
-    const begin = (url) => {
-      video.addEventListener("playing", () => { clearTimeout(failTimer); say(kind === "mp4" ? "Short clip from the camera, updated every few minutes." : "Live."); }, { once: true });
-      video.addEventListener("error", () => { clearTimeout(failTimer); toSnapshot("Video did not play, showing the latest snapshot."); }, { once: true });
-      say("Connecting to video…");
-      if (kind === "mp4") {
-        video.src = url;
-        const p = video.play(); if (p && p.catch) p.catch(() => {});
-        return;
-      }
-      if (video.canPlayType("application/vnd.apple.mpegurl") && !root.MediaSource) {
-        video.src = url;
-        const p = video.play(); if (p && p.catch) p.catch(() => {});
-        return;
-      }
-      loadHls().then((Hls) => {
-        if (mine !== media) return;
-        if (!Hls || !Hls.isSupported()) {
-          if (video.canPlayType("application/vnd.apple.mpegurl")) { video.src = url; video.play().catch(() => {}); return; }
-          toSnapshot("This browser cannot play the live video.");
-          return;
-        }
-        const hls = new Hls({ lowLatencyMode: false, maxBufferLength: 10, backBufferLength: 0, enableWorker: true });
-        mine.hls = hls;
-        hls.on(Hls.Events.ERROR, (_e, data) => {
-          if (data && data.fatal) { clearTimeout(failTimer); toSnapshot("Video stopped, showing the latest snapshot."); }
-        });
-        hls.loadSource(url);
-        hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); });
-      }).catch(() => toSnapshot("Video player did not load."));
-    };
-    if (skyline) {
-      say("Connecting to video…");
-      fetch("/api/live-cams/play?s=skyline&id=" + encodeURIComponent(c.id), { headers: { Accept: "application/json" } })
-        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then((d) => {
-          if (mine !== media) return;
-          const url = d && typeof d.url === "string" ? d.url : "";
-          if (!/^https:\/\/hd-auth\.skylinewebcams\.com\/live\.m3u8\?a=[A-Za-z0-9]{6,80}$/.test(url)) throw new Error("bad play url");
-          begin(url);
-        })
-        .catch(() => { if (mine === media) { clearTimeout(failTimer); toSnapshot("Live video did not start, showing the poster."); } });
+    const kind = c.vid.slice(0, c.vid.indexOf(":"));
+    const url = c.vid.slice(c.vid.indexOf(":") + 1);
+    const failTimer = setTimeout(() => { if (mine === media && video.readyState < 2) toSnapshot("Video is not answering, showing the latest snapshot."); }, 12000);
+    video.addEventListener("playing", () => { clearTimeout(failTimer); say(kind === "mp4" ? "Short clip from the camera, updated every few minutes." : "Live."); }, { once: true });
+    video.addEventListener("error", () => { clearTimeout(failTimer); toSnapshot("Video did not play, showing the latest snapshot."); }, { once: true });
+    say("Connecting to video…");
+    if (kind === "mp4") {
+      video.src = url;
+      const p = video.play(); if (p && p.catch) p.catch(() => {});
       return;
     }
-    begin(c.vid.slice(c.vid.indexOf(":") + 1));
+    if (video.canPlayType("application/vnd.apple.mpegurl") && !root.MediaSource) {
+      video.src = url;
+      const p = video.play(); if (p && p.catch) p.catch(() => {});
+      return;
+    }
+    loadHls().then((Hls) => {
+      if (mine !== media) return;
+      if (!Hls || !Hls.isSupported()) {
+        if (video.canPlayType("application/vnd.apple.mpegurl")) { video.src = url; video.play().catch(() => {}); return; }
+        toSnapshot("This browser cannot play the live video.");
+        return;
+      }
+      const hls = new Hls({ lowLatencyMode: false, maxBufferLength: 10, backBufferLength: 0, enableWorker: true });
+      mine.hls = hls;
+      hls.on(Hls.Events.ERROR, (_e, data) => {
+        if (data && data.fatal) { clearTimeout(failTimer); toSnapshot("Video stopped, showing the latest snapshot."); }
+      });
+      hls.loadSource(url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); });
+    }).catch(() => toSnapshot("Video player did not load."));
   }
 
   function watchCard() {
