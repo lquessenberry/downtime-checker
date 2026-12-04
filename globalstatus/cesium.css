@@ -170,7 +170,12 @@ body {
   cursor: pointer;
 }
 .earth-level svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.earth-level svg path:last-child { fill: currentColor; stroke: none; }
+.earth-level svg { width: 24px; height: 24px; }
+.earth-level .ec-ring { fill: rgba(22, 48, 68, 0.6); stroke: currentColor; stroke-width: 1.5; }
+.earth-level .ec-tick { stroke: #9fd4e2; stroke-width: 1.6; }
+.earth-level .ec-n { fill: #e5484d; stroke: none; }
+.earth-level .ec-s { fill: #d7e6ea; stroke: none; }
+.earth-level .ec-hub { fill: #070b10; stroke: none; }
 .earth-level:hover { border-color: #9fd4e2; }
 .earth-level:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
 .earth-level[aria-expanded="true"] { color: #9fd4e2; border-color: #9fd4e2; background: rgba(22, 48, 68, 0.92); box-shadow: 0 0 0 1px rgba(159, 212, 226, 0.35); }
@@ -418,9 +423,6 @@ body {
 .level-zoom b { color: var(--text); font-weight: 500; font-size: 10px; }
 .level-rotate .level-tool { min-height: 60px; display: grid; place-items: center; padding: 2px; }
 .level-panel .level-rotate svg { width: 56px; height: 56px; display: block; }
-.level-rotate .rg-globe { fill: rgba(22, 48, 68, 0.95); stroke: #9fd4e2; stroke-width: 1.3; }
-.level-rotate .rg-grid { fill: none; stroke: rgba(159, 212, 226, 0.55); stroke-width: 0.8; }
-.level-rotate .rg-land { fill: #5f8f7d; stroke: #9fd4e2; stroke-width: 0.5; }
 .level-rotate .rg-arrow { fill: none; stroke: #d7e6ea; stroke-width: 3; stroke-linecap: round; }
 .level-rotate .rg-head { fill: #d7e6ea; }
 #zoom-slider-range:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; border-radius: 4px; }
