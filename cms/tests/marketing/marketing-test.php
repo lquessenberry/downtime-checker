@@ -73,19 +73,49 @@ $ok('sitemap leaves out staff wiki pages', !$wikiStaff || !str_contains($xml, '/
 $ok('sitemap includes public wiki pages', str_contains($xml, '/wiki/pyrateradio-home</loc>'));
 [$c, $html] = $get('/l/global-status');
 $ok('product landing is public', $c === 200, (string) $c);
-$ok('product landing headline is in an h1', (bool) preg_match('#<h1[^>]*>\s*The live globe for a world that keeps breaking\s*</h1>#', $html));
-$ok('product landing CTA goes to subscribe', str_contains($html, '/subscribe/supporter-monthly') && str_contains($html, 'Start a 14-day trial'));
-$ok('product landing embeds the globe', str_contains($html, 'embed=1') && str_contains($html, 'gs-landing__globe'));
-$ok('product landing tours the chips', str_contains($html, 'data-gs-tour') && str_contains($html, 'Sentinel-2 cloudless') && str_contains($html, 'data-gs-tour-go="1"'));
+$ok('product landing headline is in an h1', (bool) preg_match('~<h1[^>]*>\s*The world(?:\'|&#0?39;)s dangers, live\s*</h1>~', $html));
+$ok('product landing CTA goes to subscribe', str_contains($html, '/subscribe/supporter-monthly') && str_contains($html, 'Start 14-day trial'));
+// The globe iframe is created lazily by hero.js; the page carries the URL, not the iframe.
+$ok('product landing carries the globe URL for lazy start', str_contains($html, 'data-gs-hero-src=') && str_contains($html, 'embed=1') && !str_contains($html, '<iframe'));
+$ok('product landing tours the chips (5 or fewer on the home landing)', str_contains($html, 'data-gs-tour') && str_contains($html, 'Live globe') && str_contains($html, 'data-gs-tour-go="1"') && !str_contains($html, 'data-gs-tour-go="5"'));
+$ok('product landing has a pause control and labelled globe link', str_contains($html, 'data-gs-tour-toggle') && str_contains($html, 'Open the full globe'));
+$ok('product landing never preloads the app splash frame', !str_contains($html, 'loading-v4-frame0'));
+$ok('embed URL uses the classic splash (no video splash preloads)', str_contains($html, 'splash=classic'));
 $ok('product landing lists plans to subscribe', str_contains($html, 'gs-landing__plans') && str_contains($html, '/subscribe/'));
-$ok('product landing uses the public shell', str_contains($html, 'gs-landing-shell') && !str_contains($html, 'data-gs-drawer'));
+// drush keeps the default theme for in-process requests, so the gs_admin shell itself
+// (gs-landing-shell) is asserted over HTTP in e2e/landing-hero.spec.mjs; here: no app drawer.
+$ok('product landing has no app drawer', !str_contains($html, 'data-gs-drawer'));
 [$c, $html] = $get('/l/nuclear');
-$ok('nuclear landing is public', $c === 200 && str_contains($html, 'Unlock the simulator'), (string) $c);
+$ok('nuclear landing is public', $c === 200 && str_contains($html, 'Start 14-day trial') && !str_contains($html, 'Unlock the simulator'), (string) $c);
 $ok('nuclear landing offers the nuke demo', str_contains($html, 'SHALL WE PLAY A GAME?') && str_contains($html, 'Nuke Me'));
+$ok('nuke demo lists the published damage rings, marked schematic', str_contains($html, 'data-gs-zones=') && str_contains($html, 'Fireball') && str_contains($html, 'schematic, not to scale'));
+$ok('nuke demo never carries blast radii or formulas', !preg_match('/data-gs-zones="[^"]*(radius|radii|psi_to|kt)/i', $html));
 [$c, $html] = $get('/l/live-map');
-$ok('live-map landing is public', $c === 200 && str_contains($html, 'Subscribe and turn the layers on'), (string) $c);
+$ok('live-map landing is public', $c === 200 && str_contains($html, 'Who&#039;s in the dark') || str_contains($html, 'Who\'s in the dark'), (string) $c);
 $ok('sitemap lists product landings', str_contains($xml, '/l/global-status</loc>') && str_contains($xml, '/l/nuclear</loc>'));
 $switcher->switchBack();
+
+// Baked hero views: every beat has a poster entry whose key matches the beat.
+foreach (['global-status', 'nuclear', 'live-map'] as $slug) {
+  $beats = \Drupal\gs_marketing\Landing::tour($slug);
+  $man = \Drupal\gs_marketing\Landing::manifest()['slugs'][$slug] ?? [];
+  $fresh = count($man) === count($beats);
+  foreach ($beats as $n => $b) {
+    $e = $man[$n] ?? [];
+    $fresh = $fresh && ($e['id'] ?? '') === $b['id'] && ($e['key'] ?? '') === \Drupal\gs_marketing\Landing::beatKey($b)
+      && !empty($e['wide']['webp']) && !empty($e['wide']['avif']) && !empty($e['square']['webp']) && !empty($e['loop']['webm']) && !empty($e['loop']['mp4']) && !empty($e['lqip'])
+      && is_file(dirname(__DIR__, 2) . '/web/modules/custom/gs_marketing/assets/landing/' . $e['wide']['webp']);
+  }
+  $ok("baked views match the $slug beats (re-run scripts/bake-landing-views.mjs if not)", $fresh);
+}
+$ok('every landing keeps at most 6 chips', count(\Drupal\gs_marketing\Landing::tour('live-map')) <= 6 && count(\Drupal\gs_marketing\Landing::tour('global-status')) <= 5);
+foreach (['global-status', 'nuclear', 'live-map'] as $slug) {
+  foreach (\Drupal\gs_marketing\Landing::tour($slug) as $b) {
+    $ok("$slug/{$b['id']}: no disabled Sentinel basemap or population tile that 404s", $b['basemap'] !== 'sentinel' && !in_array('worldpop', $b['layers'], TRUE));
+  }
+}
+$camera = \Drupal\gs_marketing\Landing::aim(['lon' => -97.0, 'lat' => 38.6, 'range' => 5600000, 'heading' => 0, 'pitch' => -80]);
+$ok('aim() puts the camera south of a north-looking target, above it', $camera['lat'] < 38.6 && $camera['alt'] > 5000000 && abs($camera['lon'] + 97.0) < 0.01);
 
 // Content calendar.
 $due = $mk(['type' => 'gs_content_item', 'title' => 'Storm newsletter', 'field_content_channel' => 'newsletter', 'field_content_stage' => 'drafting',

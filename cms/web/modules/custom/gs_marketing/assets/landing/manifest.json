@@ -1,0 +1,284 @@
+{
+ "slugs": {
+  "global-status": [
+   {
+    "id": "globe",
+    "key": "86dc1ec5a93e",
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBadBCp8+5HLklGFamAA/vKrpXkyP3FwQNeDvSihp03lLujaKdcRqaCCc3eJR/5gnDqY0Q7qdEofMdtz8uDWR/LEhzwAr/9J+ss+F1N3ZyD87SpbGQZlFuAAAA==",
+    "wide": {
+     "webp": "global-status-globe-wide.webp",
+     "avif": "global-status-globe-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "global-status-globe-square.webp",
+     "avif": "global-status-globe-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "global-status-globe-loop.webm",
+     "mp4": "global-status-globe-loop.mp4"
+    }
+   },
+   {
+    "id": "outages",
+    "key": "a6e718b49082",
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBhQBHpozS8Kr9uLk0vAAP7w4Nq515fQ3YQov0waKTyEXM0gr2QGp0Vv6ZGfXgygh5tTFBkOBDvFMLHhY5Cz+VZSY/9cF/ci2YjAUJATTwnZ5R8B0j2Bi9pt+HCsfgnrwAAA",
+    "wide": {
+     "webp": "global-status-outages-wide.webp",
+     "avif": "global-status-outages-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "global-status-outages-square.webp",
+     "avif": "global-status-outages-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "global-status-outages-loop.webm",
+     "mp4": "global-status-outages-loop.mp4"
+    }
+   },
+   {
+    "id": "radar",
+    "key": "9fa9ee2e8dc8",
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBibA+Yf0mulkSPQ4pHrAAD+8RJGPV8MXFwvjjlS+pH9Ihy/CxiBnqnxmTYltzqtU4o+h97mAnKD6SHg9oRH7oE2+Ue9cn3XDz2tC0Ow6VwrzJKydGGzNcM+kIAAAAA=",
+    "wide": {
+     "webp": "global-status-radar-wide.webp",
+     "avif": "global-status-radar-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "global-status-radar-square.webp",
+     "avif": "global-status-radar-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "global-status-radar-loop.webm",
+     "mp4": "global-status-radar-loop.mp4"
+    }
+   },
+   {
+    "id": "hazards",
+    "key": "8cbb096eb0f8",
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYAA4APu1kqk4ppaQiMAgBMB2JYgC7ACFU6gXa9f98+OQAAP7ypojTWR5DFLO/XFtJQ8lw19HpdE0SBeiHm1soR7VEnwjW134mI3qApAv8anDQCtXfPtieqYLkMoBBMQAAAA==",
+    "wide": {
+     "webp": "global-status-hazards-wide.webp",
+     "avif": "global-status-hazards-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "global-status-hazards-square.webp",
+     "avif": "global-status-hazards-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "global-status-hazards-loop.webm",
+     "mp4": "global-status-hazards-loop.mp4"
+    }
+   },
+   {
+    "id": "traffic",
+    "key": "b11af2aa20ee",
+    "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBACdASoYAA4APu1kqk4ppaQiMAgBMB2JYgC1CMggshl/+6lVpPyVWW54AAD+71UIF09+7th6DdUuOipw0WZ+U7wPGPXTnOJNG9Oh34DmbA30U6AsnCyZgADxK6kKk3xh4fivgNeTHYNQNcthR0Z0u/vE4iMnUIerBk0Tcm7MwKfgonYJPCB4AAA=",
+    "wide": {
+     "webp": "global-status-traffic-wide.webp",
+     "avif": "global-status-traffic-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "global-status-traffic-square.webp",
+     "avif": "global-status-traffic-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "global-status-traffic-loop.webm",
+     "mp4": "global-status-traffic-loop.mp4"
+    }
+   }
+  ],
+  "nuclear": [
+   {
+    "id": "trinity",
+    "key": "9fbc3965ce14",
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JQBYdgmCfF+icycqiAACpc4uDOvQB3Yqvg0iYslzbtSP99sVWpvelrhrtlAnq+mK6qpPG4+i+UUdxsEftv49dI5KaI5Bly5PoOyofPvlmVWCEwd1ZlycHv+AKCkqAFUoAAA==",
+    "wide": {
+     "webp": "nuclear-trinity-wide.webp",
+     "avif": "nuclear-trinity-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "nuclear-trinity-square.webp",
+     "avif": "nuclear-trinity-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "nuclear-trinity-loop.webm",
+     "mp4": "nuclear-trinity-loop.mp4"
+    }
+   },
+   {
+    "id": "history",
+    "key": "e89d400f48de",
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCdMoADFSpjvh22lwLe18UfgAD7+OFbc5LZxcTQqKUtiv8kQ2re1ZnCspzhzfUg9d4cxkx119ei+wpq42hMTwJ0kdsFbb0c/fprugogYZIjObB6EziHNkJ4YzUd1Dmfm/hloAA=",
+    "wide": {
+     "webp": "nuclear-history-wide.webp",
+     "avif": "nuclear-history-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "nuclear-history-square.webp",
+     "avif": "nuclear-history-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "nuclear-history-loop.webm",
+     "mp4": "nuclear-history-loop.mp4"
+    }
+   }
+  ],
+  "live-map": [
+   {
+    "id": "us",
+    "key": "56ae017230d0",
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JbACdMoMYAD1t5OAF4GnPHj1V74AA/u0IURpg6XrdkBI0RWLM0DBUtLnCO83ubUYrWvGARBFvVi1wAHa7cCeuqW2rDcpdRs5YyiATofEK+NZXoBmhT2o+Q02glKIDizFN1w9ywkKJIAAA",
+    "wide": {
+     "webp": "live-map-us-wide.webp",
+     "avif": "live-map-us-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "live-map-us-square.webp",
+     "avif": "live-map-us-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "live-map-us-loop.webm",
+     "mp4": "live-map-us-loop.mp4"
+    }
+   },
+   {
+    "id": "outages",
+    "key": "d23b74380c0e",
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JbACdH8AB4WHnzf/L8N/fAAD+8YCHwn7AQKS2lbfmH/l1dDSzrujD+Ojl9Zgwr05B1p4sAg/ZGaBjubl5lvD4DBtMfyLXWGuJ7+BjVzX5d12UsPBiQ6vjkrPXPhOuRNr16EgwBp+e+4V+4rByufo7lAAAAA==",
+    "wide": {
+     "webp": "live-map-outages-wide.webp",
+     "avif": "live-map-outages-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "live-map-outages-square.webp",
+     "avif": "live-map-outages-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "live-map-outages-loop.webm",
+     "mp4": "live-map-outages-loop.mp4"
+    }
+   },
+   {
+    "id": "people",
+    "key": "9bd04ddda048",
+    "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JbACdMoFWZgSq1011ZiJklVvxngAA/uzYIPfY1uB1LjAVvrN2Ur53LEbKN/Xvhk5bJc4j1JnvpQ2499yNNg7JPr0lhjrQChctfrmPYpwv5nc0tViWLS7n9a/EQws9caDjumfoiKe0y3yRto3iL7Mw6jSqQLo5jj81zxcz+GWsyEBXF8TRfIkg7aAAAA==",
+    "wide": {
+     "webp": "live-map-people-wide.webp",
+     "avif": "live-map-people-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "live-map-people-square.webp",
+     "avif": "live-map-people-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "live-map-people-loop.webm",
+     "mp4": "live-map-people-loop.mp4"
+    }
+   },
+   {
+    "id": "radar",
+    "key": "1d2b1d99d45d",
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JagCsIBgBhkL6/XctTXWYAP7vZ+fijWLxrVPQ2e+JRUDSnG4ujM5teHhSkqFf4ihxKJbkFfEPhW2pk56PQztXTXTmBQCWvCbPs7dw+Kxsx2MprCz4S8P6xGUJh7hn/0CEajMEdx9FXCeAAAA=",
+    "wide": {
+     "webp": "live-map-radar-wide.webp",
+     "avif": "live-map-radar-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "live-map-radar-square.webp",
+     "avif": "live-map-radar-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "live-map-radar-loop.webm",
+     "mp4": "live-map-radar-loop.mp4"
+    }
+   },
+   {
+    "id": "hospitals",
+    "key": "cb0969455c95",
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JaACdABtPTjqLj3LSXTDNAAD+zAX4Za2u3MFtgPMF/NT8QKddMu2e24ox8h4GQpb1bhs4BqM3gkRBOSTKbE5t9GGPtL68UKEYRABlsBk0p8ZOBAAAAA==",
+    "wide": {
+     "webp": "live-map-hospitals-wide.webp",
+     "avif": "live-map-hospitals-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "live-map-hospitals-square.webp",
+     "avif": "live-map-hospitals-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "live-map-hospitals-loop.webm",
+     "mp4": "live-map-hospitals-loop.mp4"
+    }
+   },
+   {
+    "id": "police",
+    "key": "e77b3a514ecf",
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAgCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBWABbHAAP7lRo5BuxYfAAxP3ZGE0kquOZ6B1XoqaFhqhBcugXzDJMtZjAuostlOA6XYAAA=",
+    "wide": {
+     "webp": "live-map-police-wide.webp",
+     "avif": "live-map-police-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "live-map-police-square.webp",
+     "avif": "live-map-police-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "live-map-police-loop.webm",
+     "mp4": "live-map-police-loop.mp4"
+    }
+   }
+  ]
+ },
+ "version": "202612042005"
+}

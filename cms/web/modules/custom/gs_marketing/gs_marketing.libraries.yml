@@ -3,6 +3,7 @@ landing:
     theme:
       css/landing.css: {}
   js:
+    js/hero.js: {}
     js/play.js: {}
     js/tour.js: {}
   dependencies:

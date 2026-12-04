@@ -1,7 +1,7 @@
 /**
- * Hero layer tour. Each chip is one globe beat. The iframe hash is beat 0.
- * Later beats are gs-preview:focus so the previous layer turns off.
- * Nuke Me (gs-play-hold) stops the walk and keeps the camera.
+ * Hero layer tour. Each chip is one beat. This file only keeps time and
+ * paints the chips; hero.js shows the beat (live globe or baked poster).
+ * Nuke Me (gs-play-hold) and the Pause tour button stop the walk.
  */
 (function () {
   "use strict";
@@ -10,101 +10,100 @@
 
   function boot() {
     var list = document.querySelector("[data-gs-tour]");
-    var frame = document.querySelector(".gs-landing__globe");
-    if (!list || !frame) return;
-    var steps;
-    try {
-      steps = JSON.parse(list.getAttribute("data-gs-tour") || "[]");
-    } catch (e) {
-      return;
-    }
-    if (!steps || !steps.length) return;
+    if (!list) return;
+    var items = list.querySelectorAll("li");
+    var count = items.length;
+    if (!count) return;
+    var toggle = document.querySelector("[data-gs-tour-toggle]");
+    var toggleLabel = toggle && toggle.querySelector("[data-gs-tour-toggle-label]");
 
     var index = 0;
     var timer = 0;
-    var intro = 0;
     var held = false;
+    var paused = false;
     var reduce = false;
     try {
       reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     } catch (e) { /* keep moving */ }
+    // Reduced motion: no auto-advance. Chips still switch views.
+    if (reduce) paused = true;
     list.style.setProperty("--gs-tour", DWELL + "ms");
 
-    function origin() {
-      try {
-        return new URL(frame.getAttribute("src") || "", window.location.href).origin;
-      } catch (e) {
-        return "";
-      }
-    }
-
     function paint(i) {
-      var items = list.querySelectorAll("li");
-      index = ((i % steps.length) + steps.length) % steps.length;
-      for (var n = 0; n < items.length; n += 1) {
+      index = ((i % count) + count) % count;
+      for (var n = 0; n < count; n += 1) {
         var on = n === index;
-        items[n].classList.toggle("is-on", on);
+        items[n].classList.remove("is-on");
         var button = items[n].querySelector("button");
-        if (button) button.setAttribute("aria-current", on ? "true" : "false");
+        if (button) button.setAttribute("aria-pressed", on ? "true" : "false");
       }
+      // Restart the progress bar animation on the active chip.
+      void list.offsetWidth;
+      items[index].classList.add("is-on");
+      list.classList.toggle("is-paused", paused || held);
     }
 
-    function post(step) {
-      if (!frame.contentWindow) return;
-      var target = origin();
-      if (!target) return;
-      frame.contentWindow.postMessage({
-        v: 1,
-        type: "gs-preview:focus",
-        focus: {
-          basemap: step.basemap,
-          layers: step.layers || [],
-          view: step.view || null,
-          fly: reduce ? 0 : 1.7,
-        },
-      }, target);
+    function show(i) {
+      paint(i);
+      document.dispatchEvent(new CustomEvent("gs-tour:beat", { detail: { index: index } }));
     }
 
     function stop() {
-      window.clearInterval(timer);
-      window.clearTimeout(intro);
+      window.clearTimeout(timer);
       timer = 0;
-      intro = 0;
     }
 
     function queue() {
       stop();
-      if (held || reduce || document.hidden || steps.length < 2) return;
-      timer = window.setInterval(function () {
-        paint(index + 1);
-        post(steps[index]);
+      if (held || paused || document.hidden || count < 2) return;
+      timer = window.setTimeout(function () {
+        show(index + 1);
+        queue();
       }, DWELL);
     }
 
-    paint(0);
+    function syncToggle() {
+      if (!toggle) return;
+      var off = paused || held;
+      toggle.setAttribute("aria-pressed", off ? "true" : "false");
+      if (toggleLabel) toggleLabel.textContent = off ? "Play tour" : "Pause tour";
+      toggle.classList.toggle("is-paused", off);
+      list.classList.toggle("is-paused", off);
+    }
 
-    intro = window.setTimeout(function () {
-      intro = 0;
-      if (held || reduce || document.hidden || steps.length < 2) return;
-      paint(1);
-      post(steps[1]);
-      queue();
-    }, DWELL);
+    paint(0);
+    syncToggle();
+    queue();
 
     list.addEventListener("click", function (e) {
       var button = e.target.closest("[data-gs-tour-go]");
       if (!button || !list.contains(button)) return;
       var next = Number(button.getAttribute("data-gs-tour-go"));
       if (!Number.isFinite(next)) return;
-      stop();
-      paint(next);
-      post(steps[index]);
+      show(next);
       queue();
     });
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        if (held) {
+          held = false;
+          paused = false;
+        } else {
+          paused = !paused;
+        }
+        syncToggle();
+        if (!paused) {
+          show(index + 1);
+        }
+        queue();
+      });
+    }
 
     document.addEventListener("gs-play-hold", function () {
       held = true;
       stop();
+      syncToggle();
     });
 
     document.addEventListener("visibilitychange", function () {

@@ -42,8 +42,9 @@ final class Landing {
     if (!$this->modules->moduleExists('gs_billing')) {
       $secondary = [];
     }
-    $tour = $this->tour($slug);
+    $tour = $this->beats($slug);
     $play = in_array($slug, ['global-status', 'nuclear', 'live-map'], TRUE);
+    $globe = $this->globeEmbedUrl($tour[0]);
 
     return [
       '#theme' => 'gs_product_landing',
@@ -58,7 +59,9 @@ final class Landing {
       '#secondary' => $secondary,
       '#chips' => array_column($tour, 'label'),
       '#tour' => $tour,
-      '#globe' => $this->globeEmbedUrl($tour[0]),
+      '#globe' => $globe,
+      '#globe_origin' => $globe === '' ? '' : (string) preg_replace('#^(https?://[^/]+).*$#', '$1', $globe),
+      '#zones' => $play ? $this->zones() : [],
       '#app' => $this->appUrl(),
       '#plans' => $this->planCards($slug),
       '#play' => $play,
@@ -137,73 +140,244 @@ final class Landing {
   }
 
   /**
-   * One hero beat: the chip label, the basemap, the single layer set, and a
-   * camera that puts that layer on the open side of the hero.
+   * One hero beat: the chip label, the basemap, the layer set, and a camera
+   * aimed at a ground target. The target form (lon, lat, range, heading,
+   * pitch) keeps the subject in the middle of the frame. The view form is the
+   * equivalent camera position for embeds that only read "view".
    *
    * @param list<string> $layers
-   * @param array{lon: float, lat: float, alt: float, heading: float, pitch: float} $view
-   * @return array{label: string, basemap: string, layers: list<string>, view: array{lon: float, lat: float, alt: float, heading: float, pitch: float}}
+   * @param array{lon: float, lat: float, range: float, heading: float, pitch: float} $target
+   * @return array{id: string, label: string, basemap: string, layers: list<string>, target: array{lon: float, lat: float, range: float, heading: float, pitch: float}, view: array{lon: float, lat: float, alt: float, heading: float, pitch: float}}
    */
-  private function frame(string $label, string $basemap, array $layers, array $view): array {
+  public static function frame(string $id, string $label, string $basemap, array $layers, array $target): array {
     return [
+      'id' => $id,
       'label' => $label,
       'basemap' => $basemap,
       'layers' => $layers,
-      'view' => $view,
+      'target' => $target,
+      'view' => self::aim($target),
     ];
   }
 
   /**
-   * Slideshow the hero walks. The iframe opens on the first frame. The rest
-   * are posted as gs-preview:focus so each chip gets the globe to itself.
+   * Camera position that looks at a ground target from range metres away.
+   * Flat-earth offset on a sphere; good to a few km under 6000 km.
    *
-   * @return list<array{label: string, basemap: string, layers: list<string>, view: array{lon: float, lat: float, alt: float, heading: float, pitch: float}}>
+   * @param array{lon: float, lat: float, range: float, heading: float, pitch: float} $t
+   * @return array{lon: float, lat: float, alt: float, heading: float, pitch: float}
    */
-  private function tour(string $slug): array {
+  public static function aim(array $t): array {
+    $pitch = max(-90.0, min(-5.0, (float) $t['pitch']));
+    $range = max(1000.0, (float) $t['range']);
+    $alt = $range * sin(deg2rad(-$pitch));
+    $back = $range * cos(deg2rad(-$pitch));
+    $lon = (float) $t['lon'];
+    $lat = (float) $t['lat'];
+    if ($back > 1.0) {
+      $r = 6371008.8;
+      $d = $back / $r;
+      $brg = deg2rad(fmod((float) $t['heading'] + 180.0, 360.0));
+      $la1 = deg2rad($lat);
+      $lo1 = deg2rad($lon);
+      $la2 = asin(sin($la1) * cos($d) + cos($la1) * sin($d) * cos($brg));
+      $lo2 = $lo1 + atan2(sin($brg) * sin($d) * cos($la1), cos($d) - sin($la1) * sin($la2));
+      $lat = rad2deg($la2);
+      $lon = fmod(rad2deg($lo2) + 540.0, 360.0) - 180.0;
+    }
+    return [
+      'lon' => round($lon, 4),
+      'lat' => round($lat, 4),
+      'alt' => round($alt),
+      'heading' => (float) $t['heading'],
+      'pitch' => $pitch,
+    ];
+  }
+
+  /**
+   * Slideshow the hero walks, one beat per chip. Each beat has a baked
+   * poster (and a loop on wide screens) from scripts/bake-landing-views.mjs,
+   * so the hero never waits on the live globe. Change a beat here, then
+   * re-run the bake: LandingBakeTest fails while the manifest is stale.
+   *
+   * Basemaps: "marble" is NASA GIBS Blue Marble (free). "satellite" is the
+   * app's aerial photo, used only for the close-up beats.
+   *
+   * @return list<array<string, mixed>>
+   */
+  public static function tour(string $slug): array {
+    $t = static fn (float $lon, float $lat, float $range, float $heading = 0.0, float $pitch = -90.0) => [
+      'lon' => $lon, 'lat' => $lat, 'range' => $range, 'heading' => $heading, 'pitch' => $pitch,
+    ];
     return match ($slug) {
       'nuclear' => [
-        $this->frame('Esri World Imagery', 'satellite', [], ['lon' => -108.4, 'lat' => 33.6, 'alt' => 700000, 'heading' => 40, 'pitch' => -55]),
-        $this->frame('Nuclear history', 'satellite', ['effects'], ['lon' => -107.7, 'lat' => 32.85, 'alt' => 360000, 'heading' => 50, 'pitch' => -68]),
+        self::frame('trinity', 'Trinity site', 'satellite', ['effects'], $t(-106.4754, 33.6773, 95000, 18, -52)),
+        self::frame('history', 'Nuclear history', 'satellite', ['effects'], $t(-109.5, 35.4, 1500000, 8, -62)),
       ],
       'live-map' => [
-        $this->frame('Esri World Imagery', 'satellite', [], ['lon' => -98, 'lat' => 38, 'alt' => 5200000, 'heading' => -8, 'pitch' => -52]),
-        $this->frame('Power outages', 'satellite', ['outages'], ['lon' => -97, 'lat' => 33, 'alt' => 1800000, 'heading' => -10, 'pitch' => -48]),
-        $this->frame('Population', 'satellite', ['uspop', 'worldpop'], ['lon' => -86, 'lat' => 38, 'alt' => 1600000, 'heading' => -6, 'pitch' => -50]),
-        $this->frame('Weather radar', 'satellite', ['radar'], ['lon' => -93, 'lat' => 39, 'alt' => 2400000, 'heading' => -8, 'pitch' => -50]),
-        $this->frame('Fire', 'satellite', ['fire'], ['lon' => -118, 'lat' => 36, 'alt' => 900000, 'heading' => 8, 'pitch' => -48]),
-        $this->frame('Hospitals', 'satellite', ['hospitals'], ['lon' => -88.4, 'lat' => 41.6, 'alt' => 220000, 'heading' => 24, 'pitch' => -48]),
-        $this->frame('Police', 'satellite', ['police'], ['lon' => -74.5, 'lat' => 40.5, 'alt' => 160000, 'heading' => 28, 'pitch' => -46]),
-        $this->frame('Sheriff', 'satellite', ['sheriff'], ['lon' => -97.5, 'lat' => 35.5, 'alt' => 700000, 'heading' => -8, 'pitch' => -48]),
+        self::frame('us', 'US overview', 'satellite', [], $t(-97.0, 38.6, 5600000, 0, -80)),
+        self::frame('outages', 'Power outages', 'satellite', ['outages'], $t(-95.5, 37.0, 4600000, 0, -72)),
+        self::frame('people', 'Population', 'satellite', ['uspop'], $t(-96.5, 38.6, 5200000, 0, -78)),
+        self::frame('radar', 'Weather radar', 'satellite', ['radar'], $t(-92.0, 37.5, 3800000, 0, -68)),
+        self::frame('hospitals', 'Hospitals and fire', 'satellite', ['hospitals', 'fire'], $t(-87.75, 41.85, 170000, 12, -58)),
+        self::frame('police', 'Police and sheriff', 'satellite', ['police', 'sheriff'], $t(-97.5, 35.47, 230000, 10, -58)),
       ],
       default => [
-        $this->frame('Sentinel-2 cloudless', 'sentinel', [], ['lon' => 18, 'lat' => 14, 'alt' => 15500000, 'heading' => 8, 'pitch' => -58]),
-        $this->frame('Population', 'sentinel', ['worldpop'], ['lon' => 22, 'lat' => 18, 'alt' => 8500000, 'heading' => 6, 'pitch' => -62]),
-        $this->frame('Outages', 'sentinel', ['outages'], ['lon' => -98, 'lat' => 38, 'alt' => 4500000, 'heading' => -12, 'pitch' => -50]),
-        $this->frame('Weather radar', 'sentinel', ['radar'], ['lon' => -94, 'lat' => 37, 'alt' => 5200000, 'heading' => -8, 'pitch' => -52]),
-        $this->frame('Wildfires', 'sentinel', ['wildfires'], ['lon' => 18, 'lat' => 6, 'alt' => 11000000, 'heading' => 4, 'pitch' => -60]),
-        $this->frame('Quakes', 'sentinel', ['quakes'], ['lon' => 118, 'lat' => 8, 'alt' => 14000000, 'heading' => -16, 'pitch' => -56]),
-        $this->frame('Aircraft', 'sentinel', ['aircraft'], ['lon' => -95, 'lat' => 39, 'alt' => 2100000, 'heading' => -10, 'pitch' => -48]),
-        $this->frame('Ships', 'sentinel', ['ships'], ['lon' => 1.4, 'lat' => 50.6, 'alt' => 620000, 'heading' => 18, 'pitch' => -42]),
-        $this->frame('Satellites', 'sentinel', ['sats'], ['lon' => 12, 'lat' => 8, 'alt' => 26000000, 'heading' => 6, 'pitch' => -38]),
+        self::frame('globe', 'Live globe', 'marble', [], $t(-28.0, 18.0, 17000000)),
+        self::frame('outages', 'Outages', 'marble', ['outages'], $t(-96.0, 38.0, 4800000, 0, -74)),
+        self::frame('radar', 'Weather radar', 'marble', ['radar'], $t(-92.0, 37.0, 4000000, 0, -68)),
+        self::frame('hazards', 'Fires and quakes', 'marble', ['wildfires', 'quakes'], $t(165.0, 8.0, 17500000)),
+        self::frame('traffic', 'Aircraft and ships', 'marble', ['aircraft', 'ships'], $t(2.0, 49.0, 3200000, 0, -66)),
       ],
     };
   }
 
   /**
-   * @param array{basemap: string, layers: list<string>, view: array<string, float>, chips: list<string>} $shot
+   * Stable key for a beat's camera and layers. The bake manifest stores it so
+   * a changed beat shows up as stale instead of a wrong poster.
+   *
+   * @param array<string, mixed> $frame
+   */
+  public static function beatKey(array $frame): string {
+    return substr(hash('sha256', (string) json_encode([$frame['basemap'], $frame['layers'], $frame['target']])), 0, 12);
+  }
+
+  /**
+   * Tour beats with their baked poster, LQIP and loop from the manifest.
+   *
+   * @return list<array<string, mixed>>
+   */
+  public function beats(string $slug): array {
+    $manifest = self::manifest();
+    $baked = $manifest['slugs'][$slug] ?? [];
+    $base = self::assetBase();
+    $v = rawurlencode((string) ($manifest['version'] ?? '0'));
+    $out = [];
+    foreach (self::tour($slug) as $i => $frame) {
+      $key = self::beatKey($frame);
+      $b = $baked[$i] ?? NULL;
+      $poster = NULL;
+      if (is_array($b) && ($b['id'] ?? '') === $frame['id']) {
+        $url = static fn (?string $f) => $f ? $base . $f . '?v=' . $v : '';
+        $poster = [
+          'stale' => ($b['key'] ?? '') !== $key,
+          'lqip' => preg_match('#^data:image/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$#', (string) ($b['lqip'] ?? '')) ? (string) $b['lqip'] : '',
+        ];
+        foreach (['wide', 'square'] as $shape) {
+          if (!empty($b[$shape]['webp'])) {
+            $poster[$shape] = [
+              'avif' => $url($b[$shape]['avif'] ?? NULL),
+              'webp' => $url($b[$shape]['webp']),
+              'w' => (int) ($b[$shape]['w'] ?? 0),
+              'h' => (int) ($b[$shape]['h'] ?? 0),
+            ];
+          }
+        }
+        if (!empty($b['loop']['webm']) || !empty($b['loop']['mp4'])) {
+          $poster['loop'] = [
+            'webm' => $url($b['loop']['webm'] ?? NULL),
+            'mp4' => $url($b['loop']['mp4'] ?? NULL),
+          ];
+        }
+        if (empty($poster['wide'])) {
+          $poster = NULL;
+        }
+      }
+      $frame['key'] = $key;
+      $frame['poster'] = $poster;
+      $out[] = $frame;
+    }
+    return $out;
+  }
+
+  /**
+   * Baked views manifest (assets/landing/manifest.json), or empty.
+   *
+   * @return array<string, mixed>
+   */
+  public static function manifest(): array {
+    static $cache = NULL;
+    if ($cache === NULL) {
+      $raw = @file_get_contents(dirname(__DIR__) . '/assets/landing/manifest.json');
+      $data = $raw === FALSE ? NULL : json_decode($raw, TRUE);
+      $cache = is_array($data) ? $data : [];
+    }
+    return $cache;
+  }
+
+  private static function assetBase(): string {
+    $path = \Drupal::hasService('extension.list.module')
+      ? \Drupal::service('extension.list.module')->getPath('gs_marketing')
+      : 'modules/custom/gs_marketing';
+    return base_path() . $path . '/assets/landing/';
+  }
+
+  /**
+   * Damage-zone order, colours and short labels for the schematic Nuke Me
+   * preview. No radii: the preview spaces rings evenly (see admin-ui
+   * lib/rings.ts). Falls back to the published seed when gs_app_data is off.
+   *
+   * @return list<array{label: string, color: string}>
+   */
+  private function zones(): array {
+    $rows = [];
+    try {
+      if ($this->modules->moduleExists('gs_app_data')) {
+        $storage = \Drupal::entityTypeManager()->getStorage('node');
+        foreach ($storage->loadByProperties(['type' => 'gs_blast_zone', 'status' => 1]) as $n) {
+          $status = $n->hasField('field_status') ? (string) $n->get('field_status')->value : '';
+          if (!in_array($status, ['active', ''], TRUE)) {
+            continue;
+          }
+          $rows[] = [
+            'label' => (string) $n->label(),
+            'color' => $n->hasField('field_color') ? (string) $n->get('field_color')->value : '',
+            'weight' => $n->hasField('field_weight') ? (int) $n->get('field_weight')->value : 0,
+          ];
+        }
+      }
+    }
+    catch (\Throwable) {
+      $rows = [];
+    }
+    if ($rows === []) {
+      $seed = @file_get_contents(dirname(__DIR__, 2) . '/gs_app_data/seed/blast_zones.json');
+      foreach ((json_decode((string) $seed, TRUE)['items'] ?? []) as $z) {
+        $rows[] = ['label' => (string) $z['label'], 'color' => (string) ($z['color'] ?? ''), 'weight' => (int) ($z['w'] ?? 0)];
+      }
+    }
+    usort($rows, static fn ($a, $b) => $a['weight'] <=> $b['weight']);
+    $out = [];
+    foreach (array_slice($rows, 0, 7) as $r) {
+      $label = trim((string) preg_replace('/\s*\(.*\)\s*$/', '', $r['label']));
+      $out[] = [
+        'label' => mb_substr($label, 0, 40),
+        'color' => preg_match('/^#[0-9a-fA-F]{3,8}$/', $r['color']) ? $r['color'] : '#ff9500',
+      ];
+    }
+    return $out;
+  }
+
+  /**
+   * @param array<string, mixed> $shot
    */
   public function globeEmbedUrl(array $shot = []): string {
     $app = $this->appUrl();
     if ($app === '') {
       return '';
     }
-    $url = $app . '?welcome=0&embed=1';
+    // splash=classic: the embed never shows the boot splash, and classic
+    // mode skips the video splash preloads (poster, frame0, end still, MP4s).
+    $url = $app . '?welcome=0&embed=1&splash=classic';
     if ($shot !== []) {
       $payload = [
         'basemap' => $shot['basemap'],
         'layers' => $shot['layers'],
         'view' => $shot['view'],
       ];
+      if (isset($shot['target'])) {
+        $payload['target'] = $shot['target'];
+      }
       $url .= '#gs-shot=' . rawurlencode((string) json_encode($payload));
     }
     return $url;

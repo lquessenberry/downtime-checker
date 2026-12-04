@@ -1,6 +1,8 @@
 /**
  * Hero nuke demo. The card owns the clicks. The iframe stays inert and
- * receives gs-preview:play {action: arm|launch}.
+ * receives gs-preview:play {action: arm|launch}. Nuke Me first shows the
+ * schematic ring preview (hero.js draws it on the live globe or over the
+ * baked poster), from the published Damage zones order and colours only.
  */
 (function () {
   "use strict";
@@ -8,7 +10,9 @@
   function boot() {
     var card = document.querySelector("[data-gs-play]");
     if (!card) return;
-    var iframe = document.querySelector(".gs-landing__globe");
+    var hero = document.querySelector("[data-gs-hero]");
+    var zones = [];
+    try { zones = JSON.parse(card.getAttribute("data-gs-zones") || "[]") || []; } catch (e) { zones = []; }
     var form = card.querySelector("form");
     var note = card.querySelector("[data-gs-play-note]");
     var url = card.getAttribute("data-gs-play-url") || "";
@@ -33,15 +37,20 @@
       note.textContent = text || "";
     }
 
+    function globe() {
+      return document.querySelector(".gs-landing__globe");
+    }
+
+    function isLive() {
+      return !!hero && hero.getAttribute("data-gs-hero") === "live";
+    }
+
     function frameOrigin() {
-      try {
-        return new URL(iframe.getAttribute("src") || "", window.location.href).origin;
-      } catch (e) {
-        return "";
-      }
+      return (hero && hero.getAttribute("data-gs-hero-origin")) || "";
     }
 
     function tell(action) {
+      var iframe = globe();
       if (!iframe || !iframe.contentWindow) return;
       var origin = frameOrigin();
       if (!origin) return;
@@ -59,7 +68,8 @@
 
     window.addEventListener("message", function (e) {
       var origin = frameOrigin();
-      if (!origin || e.origin !== origin) return;
+      var iframe = globe();
+      if (!origin || e.origin !== origin || !iframe || e.source !== iframe.contentWindow) return;
       var m = e.data;
       if (!m || m.v !== 1 || typeof m.type !== "string") return;
       if (m.type === "gs-preview:armed") {
@@ -82,8 +92,14 @@
     card.addEventListener("click", function (e) {
       var button = e.target.closest("[data-gs-play-act]");
       if (!button || button.getAttribute("data-gs-play-act") === "launch") return;
-      if (button.getAttribute("data-gs-play-act") === "invite") show("place");
-      if (button.getAttribute("data-gs-play-act") === "place") locate(button);
+      if (button.getAttribute("data-gs-play-act") === "invite") {
+        show("place");
+        document.dispatchEvent(new CustomEvent("gs-play:preview", { detail: { zones: zones } }));
+      }
+      if (button.getAttribute("data-gs-play-act") === "place") {
+        document.dispatchEvent(new CustomEvent("gs-play:wake"));
+        locate(button);
+      }
     });
 
     function locate(button) {
@@ -91,7 +107,7 @@
       var finish = function () {
         tell("arm");
         show("mail");
-        say("Aiming at your location.");
+        say(isLive() || globe() ? "Aiming at your location." : "Showing the schematic. The live globe is not running on this device.");
       };
       if (!navigator.geolocation) {
         finish();
