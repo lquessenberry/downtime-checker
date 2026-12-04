@@ -9,6 +9,8 @@ Options -Indexes
   RewriteRule ^data/ - [F,L]
   RewriteRule ^(poll-(runner|lib)|community-feed|live-cams)\.php$ - [F,L]
   RewriteRule ^live-cams-les\.json$ - [F,L]
+  # Removed Skyline catalog: the FTP deploy does not delete old files, so keep it blocked.
+  RewriteRule ^live-cams-skyline\.json$ - [F,L]
   RewriteRule ^api(?:/|$) router.php [L,QSA]
 </IfModule>
 
@@ -16,7 +18,7 @@ AddType application/manifest+json .webmanifest
 
 # Cron-only scripts (World Grid and aircraft polls). Never reachable from the web.
 # data/ (scan cache, aircraft cache, locks) is blocked above.
-<FilesMatch "^(poll-runner|poll-lib|community-feed|live-cams)\.php$|^live-cams-les\.json$">
+<FilesMatch "^(poll-runner|poll-lib|community-feed|live-cams)\.php$|^live-cams-les\.json$|^live-cams-skyline\.json$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
