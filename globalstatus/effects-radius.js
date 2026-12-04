@@ -231,10 +231,12 @@ function formatYield(kt) {
     function addGroup(name, meaning) {
       html += row(name, meaning || "", "", true, "");
     }
+    var phase = 0;
     function addRing(name, meaning, miles, color, opacity, stroke) {
       html += row(name, meaning, miles, false, color);
       if (typeof miles === "number" && miles > 0 && isFinite(miles)) {
         rings.push({
+          phase: phase,
           name: name,
           meaning: meaning,
           miles: miles,
@@ -250,11 +252,13 @@ function formatYield(kt) {
       addRing("Crater", "Apparent crater radius in dry soil. Real craters vary with the ground.", craterMiles(kt), "#8d5a32", 0.55, "#6b3f22");
     }
 
+    phase = 2;
     addGroup("Blast");
     addRing("20 psi", "Heavy damage. Reinforced concrete buildings are destroyed.", blastMiles(kt, 20, air), "#e10600", 0.5, "#b00000");
     addRing("5 psi", "Medium damage. Most houses collapse. This is the usual “blast radius.”", blastMiles(kt, 5, air), "#7a7a7a", 0.42, "#4e4e4e");
     addRing("1 psi", "Light damage. Windows break.", blastMiles(kt, 1, air), "#d0d0d0", 0.72, "#6a6a6a");
 
+    phase = 1;
     addGroup("Thermal, on the ground", "Clear-air radiant heat. A wall or the curve of the earth blocks it.");
     [
       ["third", "3rd-degree burns", "About a 50% chance of a third-degree burn on bare skin.", "#ff8f1f", 0.48, "#e06a00"],
@@ -266,6 +270,7 @@ function formatYield(kt) {
       addRing(item[1], item[2], ground, item[3], item[4], item[5]);
     });
 
+    phase = 3;
     addGroup("Prompt radiation, on the ground", "Neutrons and gamma rays in the first minute. Not fallout.");
     [
       [1000, "Usually lethal even with medical care.", "#146b2e", 0.5, "#0d4a1f"],
@@ -633,6 +638,7 @@ function formatYield(kt) {
       var d = distanceMiles(lon, lat, blast.groundZero.lon, blast.groundZero.lat);
       var inner = null;
       (blast.effects.rings || []).forEach(function (ring) {
+        if (blast.phase != null && (ring.phase || 0) > blast.phase) return;
         if (ring.miles > 0 && isFinite(ring.miles) && d <= ring.miles) {
           if (!inner || ring.miles < inner.miles) inner = ring;
         }
@@ -691,6 +697,8 @@ function formatYield(kt) {
     currentBlast = null;
     shownBlast = null;
     rebuildRingList();
+    if (tlPlayer) tlPlayer.pause();
+    try { renderTimeline(); } catch (err) {}
   }
 
   function clearMarker() {
@@ -827,20 +835,44 @@ function formatYield(kt) {
       marker: null,
       blastDeaths: null
     };
-    var base = blastSeq * 32;
-    var ordered = effects.rings.slice().sort(function (a, b) { return b.miles - a.miles; });
-    var ascending = ordered.slice().reverse();
-    // Each ring is drawn as a band from the next smaller ring out to its own
-    // radius, so bands never overlap and every color matches the popup dot.
+    blast.base = blastSeq * 32;
+    blast.phase = PHASES.length - 1;
+    drawBands(blast);
+    // No entity label at the hypocenter — the mushroom stem would cover it.
+    // The "Ground zero · yield" chip is an HTML overlay sitting below the cloud.
+    if (markerEntity) {
+      try { source.entities.remove(markerEntity); } catch (err) {}
+      markerEntity = null;
+    }
+    blast.marker = null;
+    blasts.push(blast);
+    currentBlast = blast;
+    rebuildRingList();
+    if (!skipFly) flyToEffects(blast.groundZero, effects);
+    if (typeof hooks.statusLive === "function") hooks.statusLive();
+    return blast;
+  }
+
+  // Bands for one blast, only the rings whose effect has started by blast.phase
+  // (see PHASES). Each ring is a band from the next smaller shown ring out to its
+  // own radius, so bands never overlap and every color matches the popup dot.
+  function drawBands(blast) {
+    removeEntities(blast.entities);
+    blast.entities = [];
+    var gz = blast.groundZero;
+    var base = blast.base || 0;
+    var shown = (blast.effects.rings || []).filter(function (ring) {
+      return ring.miles > 0 && isFinite(ring.miles) && (ring.phase || 0) <= blast.phase;
+    });
+    var ascending = shown.slice().sort(function (a, b) { return a.miles - b.miles; });
     ascending.forEach(function (ring, index) {
-      if (!(ring.miles > 0) || !isFinite(ring.miles)) return;
       var inner = 0;
       for (var k = index - 1; k >= 0; k--) {
         if (ascending[k].miles > 0 && ascending[k].miles < ring.miles) { inner = ascending[k].miles; break; }
       }
-      var outerPts = circlePositions(groundZero.lon, groundZero.lat, ring.miles);
+      var outerPts = circlePositions(gz.lon, gz.lat, ring.miles);
       var hierarchy = inner > 0
-        ? new Cesium.PolygonHierarchy(outerPts, [new Cesium.PolygonHierarchy(circlePositions(groundZero.lon, groundZero.lat, inner))])
+        ? new Cesium.PolygonHierarchy(outerPts, [new Cesium.PolygonHierarchy(circlePositions(gz.lon, gz.lat, inner))])
         : new Cesium.PolygonHierarchy(outerPts);
       var band = source.entities.add({
         name: ring.name,
@@ -866,19 +898,99 @@ function formatYield(kt) {
       edge._effectsBlast = blast;
       blast.entities.push(edge);
     });
-    // No entity label at the hypocenter — the mushroom stem would cover it.
-    // The "Ground zero · yield" chip is an HTML overlay sitting below the cloud.
-    if (markerEntity) {
-      try { source.entities.remove(markerEntity); } catch (err) {}
-      markerEntity = null;
-    }
-    blast.marker = null;
-    blasts.push(blast);
-    currentBlast = blast;
     rebuildRingList();
-    if (!skipFly) flyToEffects(blast.groundZero, effects);
-    if (typeof hooks.statusLive === "function") hooks.statusLive();
-    return blast;
+    if (viewer && viewer.scene && viewer.scene.requestRender) viewer.scene.requestRender();
+  }
+
+  // ---- Effects over time ---------------------------------------------------
+  // Only the effects this simulator already computes, in the order they start.
+  // Nothing past about 10 minutes is modeled (no fallout over hours, days or years).
+  var PHASES = [
+    { label: "Detonation", when: "0 seconds", text: "The fireball forms at its maximum size. On a surface burst the crater ring is shown too." },
+    { label: "Heat flash", when: "First seconds", text: "Radiant heat reaches the burn rings in clear air. A wall or the curve of the earth blocks it." },
+    { label: "Blast wave", when: "Seconds after", text: "The pressure rings: 20 psi heavy damage, 5 psi most houses collapse, 1 psi windows break. Deaths are counted from the people inside the 5 psi ring." },
+    { label: "Prompt radiation", when: "First minute", text: "Neutron and gamma doses on the ground in the first minute. This is not fallout." },
+    { label: "Cloud stabilized", when: "About 10 minutes", text: "The mushroom cloud reaches its final height about 10 minutes after the burst. Every ring is shown. Fallout over hours, days and years is not modeled here." }
+  ];
+  var tl = null;
+  var tlPlayer = null;
+  function tlBlast() { return currentBlast || shownBlast || (blasts.length ? blasts[blasts.length - 1] : null); }
+  function setPhase(k) {
+    var blast = tlBlast();
+    if (!blast) return;
+    var next = Math.max(0, Math.min(PHASES.length - 1, k));
+    if (blast.phase !== next) { blast.phase = next; drawBands(blast); }
+    renderTimeline();
+  }
+  function ensureTimeline() {
+    if (tl || !root.GsaSimUI) return tl;
+    // The results sheet is what shows after Launch Nuke, so the timeline sits there,
+    // above the ring table.
+    var note = el("effects-popup-note");
+    var hud = el("effects-results");
+    if (!hud) return null;
+    var box = document.createElement("div");
+    box.id = "nuke-tl-box";
+    box.className = "nuke-tl-box";
+    box.hidden = true;
+    box.innerHTML = '<div class="hz-stage-head"><span>Effects over time</span></div><div id="nuke-tl"></div>' +
+      '<div class="nuke-tl-text" id="nuke-tl-text" aria-live="polite"></div><div class="hz-counter" id="nuke-tl-stats"></div>';
+    if (note && note.parentNode === hud) hud.insertBefore(box, note.nextSibling);
+    else hud.appendChild(box);
+    tlPlayer = root.GsaSimUI.player({
+      baseMs: 1600,
+      count: function () { return tlBlast() ? PHASES.length : 0; },
+      index: function () { var b = tlBlast(); return b ? b.phase : 0; },
+      seek: function (i) { setPhase(i); },
+      onChange: function () { renderTimeline(); }
+    });
+    tl = root.GsaSimUI.timeline(el("nuke-tl"), {
+      onPlay: function () { tlPlayer.toggle(); },
+      onReset: function () { tlPlayer.pause(); setPhase(0); },
+      onStep: function (d) { tlPlayer.pause(); var b = tlBlast(); if (b) setPhase(b.phase + d); },
+      onScrubStart: function () { if (tlPlayer.playing) tlPlayer.pause(); },
+      onSeek: function (i) { setPhase(i); },
+      onSpeed: function (x) { tlPlayer.setSpeed(x); }
+    });
+    return tl;
+  }
+  function renderTimeline() {
+    if (!ensureTimeline()) return;
+    var blast = tlBlast();
+    var box = el("nuke-tl-box");
+    if (box) box.hidden = !active || !blast;
+    var k = blast ? blast.phase : 0;
+    var ph = PHASES[k];
+    tl.update({
+      count: PHASES.length,
+      index: k,
+      enabled: Boolean(blast),
+      playing: tlPlayer.playing,
+      canPlay: true,
+      spanShown: true,
+      spanEnabled: false,
+      span: "10 minutes",
+      hint: "Fixed at the first 10 minutes, the part this calculator models. Fallout over hours, days and years is not modeled, so those stages are not shown.",
+      readout: blast ? "Stage " + (k + 1) + " of " + PHASES.length + " · " + ph.label + " · " + ph.when : "Launch a nuke to start the timeline.",
+      speed: tlPlayer.speed
+    });
+    var text = el("nuke-tl-text");
+    if (text) text.innerHTML = blast ? '<p class="hz-when">' + escHtml(ph.label + " · " + ph.when) + "</p><p>" + escHtml(ph.text) + "</p>" : "";
+    var stats = el("nuke-tl-stats");
+    if (stats) {
+      stats.hidden = !blast;
+      if (blast) {
+        var shownRings = (blast.effects.rings || []).filter(function (r) { return (r.phase || 0) <= k; }).length;
+        var deaths = k >= 2 ? (blast.blastDeaths == null ? "…" : blast.blastDeaths > 0 ? "~" + Number(blast.blastDeaths).toLocaleString("en-US") : "No estimate") : "—";
+        stats.innerHTML = '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + escHtml(deaths) + "</strong></span>" +
+          "<span><em>Rings shown</em><strong>" + shownRings + " of " + (blast.effects.rings || []).length + "</strong></span>" +
+          "<span><em>Yield</em><strong>" + escHtml(formatYield(blast.effects.kt)) + "</strong></span></div>" +
+          '<p class="hz-counter-label">Deaths are the people inside the 5 psi ring (2015 population), from the blast wave stage on. Blast area only, not fallout. Illustrative estimate, not a prediction.</p>';
+      }
+    }
+  }
+  function escHtml(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
 
   function positionPopup() {
@@ -944,6 +1056,7 @@ function formatYield(kt) {
         if (/^5 psi\b/i.test(line.name || "")) five = line.n;
       });
       if (blast) blast.blastDeaths = five > 0 ? Math.round(five) : 0;
+      try { renderTimeline(); } catch (err) {}
       try { positionOverlays(); } catch (err) {}
       var deathLine = five > 0
         ? "Deaths in the blast area: about " + Math.round(five).toLocaleString("en-US")
@@ -1231,6 +1344,8 @@ function formatYield(kt) {
       job.cloud = null;
     }
     showResults(job.effects, blast);
+    if (tlPlayer) tlPlayer.pause();
+    renderTimeline();
   }
 
   // Detonate: stop the alarm, start the blast sound, and play the GIF.
@@ -1499,6 +1614,8 @@ function formatYield(kt) {
       warmMedia();
     }
     if (source) source.show = active;
+    if (!active && tlPlayer) tlPlayer.pause();
+    try { renderTimeline(); } catch (err) {}
     syncReopen();
     if (root.GsaNukeDamage && typeof root.GsaNukeDamage.setLayerActive === "function") {
       try { root.GsaNukeDamage.setLayerActive(active); } catch (err) {}
