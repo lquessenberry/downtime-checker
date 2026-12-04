@@ -78,9 +78,11 @@ def idle_watch():
     global _emb
     while True:
         time.sleep(30)
-        if _emb is not None and time.time() - _last_q > IDLE_S:
+        if (_emb is not None or corpus.items) and time.time() - _last_q > IDLE_S:
             with _emb_lock:
                 _emb = None
+                corpus.unload()
+                _cache.clear()
             gc.collect()
             try:
                 ctypes.CDLL("libc.musl-x86_64.so.1").malloc_trim(0)
@@ -173,7 +175,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         if u.path == "/api/rag/health":
-            return self.send(200, {"ok": True, "rss_mb": rss_mb(), "model_loaded": _emb is not None, "chunks": len(corpus.items),
+            return self.send(200, {"ok": True, "loaded": bool(corpus.items), "rss_mb": rss_mb(), "model_loaded": _emb is not None, "chunks": len(corpus.items),
                                    "vectors": 0 if corpus.vec is None else int(corpus.vec.shape[0]), "revision": getattr(corpus, "rev", None),
                                    "mem_available_mb": meminfo_mb("MemAvailable"), **_stats})
         if u.path == "/api/rag/search":
@@ -190,8 +192,5 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     threading.Thread(target=idle_watch, daemon=True).start()
-    try:
-        corpus.refresh()
-    except Exception as e:
-        sys.stderr.write("rag: initial load failed: %r\n" % (e,))
+    # Nothing is loaded until the first query (idle cost is the bare interpreter).
     ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()

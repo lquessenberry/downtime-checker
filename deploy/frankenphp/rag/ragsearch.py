@@ -183,6 +183,13 @@ class Corpus:
         self.loaded_at = time.time()
         return True
 
+    def unload(self):
+        """Drop everything big; the next query reloads from the mirrored files."""
+        self.items, self.layers, self.vec, self.vec_index = [], {}, None, {}
+        self.post, self.df, self.dl, self.title_toks = {}, {}, [], []
+        self.stamp = None
+        self._live = {}
+
     def _index_text(self):
         """Inverted index term -> [(chunk, tf)]: smaller and faster than per-chunk dicts."""
         post = defaultdict(list)
