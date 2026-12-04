@@ -1,0 +1,61 @@
+<?php
+
+/**
+ * @file
+ * Tables for the RAG index: chunks, per-entity decisions, vectors.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function gs_rag_schema(): array {
+  $schema['gs_rag_chunk'] = [
+    'description' => 'Public search chunks built by gs_rag (one entity can have several).',
+    'fields' => [
+      'id' => ['type' => 'varchar_ascii', 'length' => 191, 'not null' => TRUE, 'description' => 'type:key#n'],
+      'entity_type' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE],
+      'entity_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+      'hash' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE, 'description' => 'xxh128 of the text that gets embedded (header + body + chunker version).'],
+      'data' => ['type' => 'text', 'size' => 'big', 'not null' => TRUE, 'description' => 'Chunk record (JSON).'],
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['entity' => ['entity_type', 'entity_id'], 'hash' => ['hash']],
+  ];
+  $schema['gs_rag_decision'] = [
+    'description' => 'Why each candidate entity is in or out of the public index (coverage report).',
+    'fields' => [
+      'entity_type' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE],
+      'entity_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+      'bundle' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE],
+      'label' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE, 'default' => ''],
+      'decision' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE, 'description' => 'include or exclude'],
+      'reason' => ['type' => 'varchar_ascii', 'length' => 48, 'not null' => TRUE],
+      'chunks' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['entity_type', 'entity_id'],
+    'indexes' => ['decision' => ['decision', 'reason'], 'bundle' => ['bundle']],
+  ];
+  $schema['gs_rag_vector'] = [
+    'description' => 'Embedding per chunk hash and model (int8, base64), imported from the box-side embedder.',
+    'fields' => [
+      'hash' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE],
+      'model' => ['type' => 'varchar_ascii', 'length' => 96, 'not null' => TRUE],
+      'vec' => ['type' => 'text', 'not null' => TRUE],
+    ],
+    'primary key' => ['hash', 'model'],
+  ];
+  return $schema;
+}
+
+/**
+ * Implements hook_install().
+ */
+function gs_rag_install(): void {
+  $role = \Drupal::entityTypeManager()->getStorage('user_role')->load('administrator');
+  if ($role && !$role->isAdmin()) {
+    $role->grantPermission('view gs rag coverage')->save();
+  }
+  \Drupal::state()->set('gs_rag.pending', TRUE);
+}

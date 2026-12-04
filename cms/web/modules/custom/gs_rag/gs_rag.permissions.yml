@@ -1,0 +1,4 @@
+view gs rag coverage:
+  title: 'View the RAG coverage report'
+  description: 'See which content is in the public search index, which is left out, and the rule that decided it.'
+  restrict access: true

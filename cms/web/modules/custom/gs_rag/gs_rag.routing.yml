@@ -1,0 +1,10 @@
+gs_rag.coverage:
+  path: '/admin/reports/gs-rag'
+  defaults:
+    _controller: '\Drupal\gs_rag\Controller\CoverageController::page'
+    _title: 'RAG coverage'
+  requirements:
+    _permission: 'view gs rag coverage'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE

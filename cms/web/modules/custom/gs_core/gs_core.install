@@ -466,6 +466,17 @@ function gs_core_update_11015(): string {
 }
 
 /**
+ * Install gs_rag (public search index, retrieval only) and build it once.
+ */
+function gs_core_update_11016(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('gs_rag')) {
+    \Drupal::service('module_installer')->install(['gs_rag']);
+    return (string) t('Installed gs_rag. Run drush gs:rag:build then drush gs:export.');
+  }
+  return (string) t('gs_rag was already installed.');
+}
+
+/**
  * Routes Drupal's own mail through Resend and sets the site address.
  *
  * - system.site mail: noreply@globalstatus.app (was admin@example.com on staging).

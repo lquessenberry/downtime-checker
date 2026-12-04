@@ -19,6 +19,8 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
 - `web/themes/custom/gs_admin/` + `web/modules/custom/gs_admin_ux/`: the custom admin theme (no Gin) and its
   touch-gesture companion; `docs/ADMIN-THEME.md`, `scripts/admin-theme-test.sh` (unit + Playwright).
 - `docs/APP-DISPLAY-CONTRACT.md`: how the globe displays everything today (file:line) and the gap analysis.
+- `docs/RAG-DESIGN.md`: design (t148u) plus the phase-1 build (`gs_rag`, search-only; see its last section): indexing the data into a RAG from Drupal, options, embeddings and cost, geo filtering,
+  tier and licence rules, answer path, hosting, phased plan. `scripts/rag_corpus_estimate.py` counts the corpus from the seed files.
 - `docs/APP-API.md`: the static app export at `/api/v1` (files, headers, regeneration, JSON:API recipes);
   `drush gs:export`; `scripts/app-api-test.sh` (schemas, behaviour, parity → `docs/PARITY-REPORT.md`).
 - `app-adapter/`: proposed app-side loader and patch for `globalstatus/` (not applied here).

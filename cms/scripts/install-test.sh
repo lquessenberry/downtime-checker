@@ -51,6 +51,8 @@ echo "gs_app_data enabled"
 # App preview: pane on app edit forms, App preview page, signed preview API.
 $DRUSH en gs_preview -y >/dev/null 2>&1
 echo "gs_preview enabled"
+$DRUSH en gs_rag -y >/dev/null 2>&1
+echo "gs_rag enabled"
 # Anonymous read access for the public, read-only API.
 $DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
 $DRUSH php:eval '

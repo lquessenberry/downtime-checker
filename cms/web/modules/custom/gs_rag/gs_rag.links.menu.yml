@@ -1,0 +1,5 @@
+gs_rag.coverage:
+  title: 'RAG coverage'
+  description: 'What the public search index holds, what it leaves out and why, and how many chunks still need vectors.'
+  route_name: gs_rag.coverage
+  parent: system.admin_reports
