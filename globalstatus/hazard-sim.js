@@ -1016,32 +1016,66 @@
     g.putImageData(img, 0, 0);
     return cv;
   }
+  // One mask entity per land area, kept across steps. Only its picture changes:
+  // a new Cesium material starts on a plain white texture until its image is
+  // uploaded, so re-creating the entity each step flashed a white box. The
+  // pictures are cached per zone size, and a new entity stays fully transparent
+  // for its first frames so the white placeholder never shows.
+  var MASK_CACHE_MAX = 80;
+  function maskImageFor(A, zs, kms) {
+    var key = zs.map(function (z) { return z.id; }).join(",") + "|" + kms.map(function (k) { return Math.round(k * 1000); }).join(",");
+    var c = A._maskCache || (A._maskCache = { map: {}, keys: [] });
+    if (!c.map[key]) {
+      c.map[key] = maskCanvas(A, zs, kms);
+      c.keys.push(key);
+      if (c.keys.length > MASK_CACHE_MAX) delete c.map[c.keys.shift()];
+    }
+    return c.map[key];
+  }
   function addLandMask(src, it, A, zones, from, to, ease) {
     var C = root.Cesium;
     var zs = zones.slice().sort(function (a, b) { return kmOf(it, a, to) - kmOf(it, b, to); });
     var kmTo = zs.map(function (z) { return kmOf(it, z, to); });
     var kmFrom = from != null ? zs.map(function (z) { return kmOf(it, z, from); }) : kmTo;
-    var cache = {};
     var LEVELS = 12;
-    var pick = function (e) {
-      var lv = Math.round(e * LEVELS);
-      if (!cache[lv]) {
+    var finalImg = maskImageFor(A, zs, kmTo);
+    st.maskImage = from != null
+      ? function () {
+        var lv = Math.round(ease() * LEVELS);
+        if (lv >= LEVELS) return finalImg;
         var f = lv / LEVELS;
-        cache[lv] = maskCanvas(A, zs, kmTo.map(function (t, j) { return kmFrom[j] + (t - kmFrom[j]) * f; }));
+        return maskImageFor(A, zs, kmTo.map(function (t, j) { return kmFrom[j] + (t - kmFrom[j]) * f; }));
       }
-      return cache[lv];
-    };
-    var image = from != null ? new C.CallbackProperty(function () { return pick(ease()); }, false) : pick(1);
-    var half = A.n / 2;
-    var ent = src.entities.add({
-      name: "Affected land",
-      rectangle: {
-        coordinates: C.Rectangle.fromDegrees(A.lon - half * A.dLon, A.lat - half * A.dLat, A.lon + half * A.dLon, A.lat + half * A.dLat),
-        height: 45,
-        material: new C.ImageMaterialProperty({ image: image, transparent: true })
-      }
-    });
-    ent._hz = { type: "mask" };
+      : function () { return finalImg; };
+    var ent = st.maskEnt;
+    if (!ent || ent._maskArea !== A || !src.entities.contains(ent)) {
+      if (ent && src.entities.contains(ent)) { try { src.entities.remove(ent); } catch (e) {} }
+      var half = A.n / 2;
+      var born = performance.now();
+      var clear = C.Color.WHITE.withAlpha(0);
+      var full = C.Color.WHITE;
+      ent = src.entities.add({
+        name: "Affected land",
+        rectangle: {
+          coordinates: C.Rectangle.fromDegrees(A.lon - half * A.dLon, A.lat - half * A.dLat, A.lon + half * A.dLon, A.lat + half * A.dLat),
+          height: 45,
+          material: new C.ImageMaterialProperty({
+            image: new C.CallbackProperty(function () { return st.maskImage ? st.maskImage() : finalImg; }, false),
+            color: new C.CallbackProperty(function () { return performance.now() - born > 300 ? full : clear; }, false),
+            transparent: true
+          })
+        }
+      });
+      ent._hz = { type: "mask" };
+      ent._maskArea = A;
+      st.maskEnt = ent;
+      // Keep frames coming until the picture is on the GPU and the entity fades in.
+      var settle = function () {
+        requestRender();
+        if (performance.now() - born < 450 && st.maskEnt === ent) root.requestAnimationFrame(settle);
+      };
+      root.requestAnimationFrame(settle);
+    }
     st.zoneEnts.push(ent);
   }
 
@@ -1050,7 +1084,11 @@
   // On land the zones follow the land connected to the spot instead of circles.
   function drawZones(from) {
     var src = ensureSource();
+    // The land mask entity is reused when the area is the same (see addLandMask).
+    var keepMask = st.maskEnt && current() && st.origin && drawArea(current()) === st.maskEnt._maskArea ? st.maskEnt : null;
+    if (keepMask) st.zoneEnts = st.zoneEnts.filter(function (e) { return e !== keepMask; });
     removeEnts(st.zoneEnts);
+    if (!keepMask) st.maskEnt = null;
     if (st.originEnt && st.source) { try { st.source.entities.remove(st.originEnt); } catch (e) {} st.originEnt = null; }
     var it = current();
     if (!src || !it || !st.origin) { requestRender(); return; }
