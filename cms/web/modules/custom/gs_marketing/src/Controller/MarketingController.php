@@ -81,6 +81,23 @@ final class MarketingController extends ControllerBase {
       $build['#attached']['html_head'][] = [['#tag' => 'meta', '#attributes' => [$attr => $key, 'content' => $value]], 'gs_landing_' . $i];
     }
     $build['#attached']['html_head_link'][] = [['rel' => 'canonical', 'href' => $self], TRUE];
+    // First baked poster: start the hero image with the HTML. AVIF only, with
+    // type, so browsers without AVIF skip it instead of fetching twice.
+    $first = $build['#tour'][0]['poster'] ?? NULL;
+    if (is_array($first)) {
+      foreach (['wide' => '(min-width: 40.01rem)', 'square' => '(max-width: 40rem)'] as $shape => $media) {
+        $href = $first[$shape]['avif'] ?? ($shape === 'square' ? ($first['wide']['avif'] ?? '') : '');
+        if ($href !== '') {
+          $build['#attached']['html_head_link'][] = [[
+            'rel' => 'preload', 'as' => 'image', 'href' => $href, 'type' => 'image/avif',
+            'media' => $media, 'fetchpriority' => 'high',
+          ], FALSE];
+        }
+      }
+    }
+    if ($build['#globe_origin'] ?? '') {
+      $build['#attached']['html_head_link'][] = [['rel' => 'preconnect', 'href' => $build['#globe_origin']], FALSE];
+    }
     return $build;
   }
 

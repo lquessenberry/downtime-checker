@@ -35,6 +35,49 @@ function gs_marketing_update_11001(): string {
 }
 
 /**
+ * Shorter landing headlines and one honest CTA ("Start 14-day trial": the
+ * button opens the Supporter checkout, not a simulator unlock). Only pages
+ * still carrying the original seed text change; edits made in the CMS stay.
+ */
+function gs_marketing_update_11002(): string {
+  $old = [
+    'global-status' => ['The live globe for a world that keeps breaking', 'Start a 14-day trial'],
+    'nuclear' => ['Run nuclear effects on a real globe', 'Unlock the simulator'],
+    'live-map' => ['Outages, people, and emergency services on one map', 'Subscribe and turn the layers on'],
+  ];
+  $data = json_decode((string) file_get_contents(dirname(__FILE__) . '/seed/landings.json'), TRUE);
+  $new = [];
+  foreach ($data['items'] ?? [] as $item) {
+    $new[(string) $item['id']] = [(string) $item['headline'], (string) $item['cta_label']];
+  }
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $changed = [];
+  foreach ($old as $id => [$headline, $cta]) {
+    if (!isset($new[$id])) {
+      continue;
+    }
+    foreach ($storage->loadByProperties(['type' => 'gs_landing_page', 'field_machine_name' => $id]) as $node) {
+      $dirty = FALSE;
+      if ((string) $node->get('field_headline')->value === $headline) {
+        $node->set('field_headline', $new[$id][0]);
+        $dirty = TRUE;
+      }
+      if ((string) $node->get('field_cta_label')->value === $cta) {
+        $node->set('field_cta_label', $new[$id][1]);
+        $dirty = TRUE;
+      }
+      if ($dirty) {
+        $node->setNewRevision(TRUE);
+        $node->setRevisionLogMessage('Shorter headline and CTA (landing poster cache).');
+        $node->save();
+        $changed[] = $id;
+      }
+    }
+  }
+  return $changed ? 'Updated landing copy: ' . implode(', ', $changed) . '.' : 'Landing copy already edited; left as is.';
+}
+
+/**
  * Upsert the product landing pages from seed/landings.json.
  */
 function gs_marketing_seed_landings(): string {

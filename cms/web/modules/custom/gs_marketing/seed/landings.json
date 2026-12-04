@@ -3,8 +3,8 @@
     {
       "id": "global-status",
       "label": "Global Status",
-      "headline": "The live globe for a world that keeps breaking",
-      "cta_label": "Start a 14-day trial",
+      "headline": "The world's dangers, live",
+      "cta_label": "Start 14-day trial",
       "cta_uri": "internal:/subscribe/supporter-monthly",
       "seo_title": "Global Status — live globe, layers, and simulators",
       "seo_description": "Outages, population, emergency services, and nuclear history on one live globe. Start a 14-day trial.",
@@ -14,8 +14,8 @@
     {
       "id": "nuclear",
       "label": "Nuclear simulator",
-      "headline": "Run nuclear effects on a real globe",
-      "cta_label": "Unlock the simulator",
+      "headline": "Nuclear effects on a real globe",
+      "cta_label": "Start 14-day trial",
       "cta_uri": "internal:/subscribe/supporter-monthly",
       "seo_title": "Nuclear effects simulator on the Global Status globe",
       "seo_description": "Trinity, Hiroshima, and live yield rings on the same globe. Trial Member access for 14 days.",
@@ -25,8 +25,8 @@
     {
       "id": "live-map",
       "label": "Live map",
-      "headline": "Outages, people, and emergency services on one map",
-      "cta_label": "Subscribe and turn the layers on",
+      "headline": "Who's in the dark, and who can help",
+      "cta_label": "Start 14-day trial",
       "cta_uri": "internal:/subscribe/supporter-monthly",
       "seo_title": "Live outage and emergency map — Global Status",
       "seo_description": "US power outages, population, fire, hospitals, police, and sheriff on one globe. Start a 14-day trial.",

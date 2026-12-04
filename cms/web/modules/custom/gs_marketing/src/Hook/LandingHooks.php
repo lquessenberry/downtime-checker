@@ -30,6 +30,8 @@ final class LandingHooks {
           'cta' => [],
           'secondary' => [],
           'globe' => '',
+          'globe_origin' => '',
+          'zones' => [],
           'app' => '',
           'plans' => [],
           'sections' => [],
