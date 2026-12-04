@@ -19,6 +19,7 @@
     { key: "europe", name: "EUROPE ROADS", color: "#fbbf24", desc: "Spain, Finland, Iceland, Norway and Hessen, Germany" },
     { key: "asiapac", name: "ASIA & PACIFIC ROADS", color: "#fdba74", desc: "Hong Kong, Singapore, New Zealand, Indonesia, Thailand and Keelung, Taiwan" },
     { key: "border", name: "BORDER CROSSINGS", color: "#f87171", desc: "US-Mexico (San Ysidro, Otay Mesa, Calexico) and Canada-US (BC) crossings" },
+    { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/state-dot-cards.json?v=20261204h1", desc: "Camera records from the official DOT and 511 lists of Texas, Florida, Utah, Georgia, New York, Washington, Ohio, Virginia, Indiana, Minnesota and Colorado" },
     { key: "volcano", name: "VOLCANO & NATURE", color: "#fb923c", desc: "USGS volcano webcams and NOAA ocean buoy cameras" },
   ];
   const BYKEY = Object.fromEntries(LAYERS.map((l) => [l.key, l]));
@@ -116,11 +117,29 @@
     s.loading = true;
     s.error = "";
     render();
-    fetch("/api/live-cams/" + key, { headers: { Accept: "application/json" } })
+    const file = BYKEY[key].file;
+    fetch(file || "/api/live-cams/" + key, { headers: { Accept: "application/json" } })
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((d) => {
         if (token !== s.token) return;
         const Cesium = root.Cesium;
+        if (file) {
+          // Static camera records (no picture addresses): text-only cards.
+          const f = d.fields || [];
+          const at = (row, name) => row[f.indexOf(name)];
+          s.cams = (d.cams || []).map((row) => {
+            const card = {};
+            for (const name of f) if (name !== "page") card[name] = at(row, name);
+            return { id: card.id, name: card.name, road: card.place, lat: +card.lat, lon: +card.lon, img: "", vid: "", extra: "",
+              card, src: { credit: card.owner }, layerKey: key, pos: Cesium.Cartesian3.fromDegrees(+card.lon, +card.lat, 0) };
+          }).filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
+          s.sources = [{ credit: "State DOT and 511 lists", count: s.cams.length }];
+          s.loading = false;
+          if (!s.cams.length) s.error = "No cameras in the list.";
+          redraw();
+          render();
+          return;
+        }
         const sources = Array.isArray(d.sources) ? d.sources : [];
         s.sources = sources;
         s.cams = (d.cams || []).map((c) => ({
@@ -220,8 +239,25 @@
     return u + (u.indexOf("?") === -1 ? "?" : "&") + "t=" + t;
   }
 
+  function cardText(v) { return plain(String(v || "").replace(/^not published \(([^)]*)\)/i, "Not published ($1)")); }
+  function recordHtml(c) {
+    const k = c.card;
+    const row = (label, v) => (v ? `<span class="lc-row"><b>${esc(label)}</b> ${esc(cardText(v))}</span>` : "");
+    const kind = k.category === "weather" ? "Road weather camera" : k.category === "landmark" ? "Bridge, tunnel or landmark camera" : "Traffic camera";
+    return "<br>" + [
+      `<span class="lc-road">${esc(k.place)}</span>`,
+      row("Type", kind + " · " + k.feed),
+      row("Updates", k.update),
+      k.approx ? row("Location", "Approximate (street point, not the camera pole)") : "",
+      row("Terms", k.terms),
+      `<span class="lc-status">Picture not shown here. Watch it on the agency's own camera map.</span>`,
+      `<span class="gsx-card-credit lc-credit">Source: ${esc(k.list)} · ${esc(k.owner)}</span>`,
+    ].join("");
+  }
+
   function popupHtml(item, opts) {
     const c = item.cam;
+    if (c && c.card) { if (!(opts && opts.list)) shown = c; return recordHtml(c); }
     if (!(opts && opts.list)) shown = c;
     const parts = [];
     if (c.road) parts.push(`<span class="lc-road">${esc(c.road)}</span>`);
