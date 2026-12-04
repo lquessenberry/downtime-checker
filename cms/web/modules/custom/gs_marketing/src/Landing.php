@@ -211,7 +211,7 @@ final class Landing {
     ];
     return match ($slug) {
       'nuclear' => [
-        self::frame('trinity', 'Trinity site', 'satellite', [], $t(-106.4754, 33.6773, 95000, 18, -52)),
+        self::frame('trinity', 'Trinity site', 'satellite', ['effects'], $t(-106.4754, 33.6773, 95000, 18, -52)),
         self::frame('history', 'Nuclear history', 'satellite', ['effects'], $t(-109.5, 35.4, 1500000, 8, -62)),
       ],
       'live-map' => [
