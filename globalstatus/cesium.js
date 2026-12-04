@@ -1774,9 +1774,20 @@ function levelHeadingLabel(deg) {
 }
 
 function levelTiltLabel(tilt) {
-  if (tilt <= 0.5) return "Down";
-  if (tilt >= 89.5) return "Horizon";
   return `${Math.round(tilt)}°`;
+}
+
+// Bearing each pan button moves toward, e.g. heading 30: up 30°, right 120°.
+let levelPanDeg = null;
+function paintLevelPanBearings(heading) {
+  const h = ((Math.round(heading) % 360) + 360) % 360;
+  if (h === levelPanDeg) return;
+  levelPanDeg = h;
+  const offs = { n: 0, e: 90, s: 180, w: 270 };
+  for (const k in offs) {
+    const el = document.getElementById(`level-pan-${k}-deg`);
+    if (el) el.textContent = `${(h + offs[k]) % 360}°`;
+  }
 }
 
 function paintEarthLevel() {
@@ -1796,6 +1807,7 @@ function paintEarthLevel() {
   const needle = document.getElementById("level-needle");
   if (needle) needle.setAttribute("transform", `rotate(${heading} 32 32)`);
   paintLevelGlobes(heading);
+  paintLevelPanBearings(heading);
   levelMiniSchedule();
   const readout = document.getElementById("level-compass-readout");
   if (readout) readout.textContent = `${levelHeadingLabel(heading)} · ${levelTiltLabel(tilt)}`;
@@ -2116,10 +2128,14 @@ function levelSetOrientationAt(viewer, lookTarget, heading, pitch, range) {
   if (viewer.scene.requestRender) viewer.scene.requestRender();
 }
 
-function levelPanStep(viewer, eastSign, northSign, fraction) {
+// Pan arrows are screen-relative: "up" moves toward the current heading.
+function levelPanStep(viewer, rightSign, upSign, fraction) {
   const height = zoomCameraHeight(viewer);
   const step = Math.max(40, (Number.isFinite(height) ? height : 1000) * (fraction || 0.12));
-  levelPanBy(viewer, eastSign * step, northSign * step);
+  const h = viewer.camera.heading;
+  const east = rightSign * Math.cos(h) + upSign * Math.sin(h);
+  const north = -rightSign * Math.sin(h) + upSign * Math.cos(h);
+  levelPanBy(viewer, east * step, north * step);
 }
 
 function levelZoomByFactor(viewer, factor) {
