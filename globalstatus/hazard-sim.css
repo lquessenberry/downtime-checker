@@ -216,18 +216,18 @@
 .hz-care .hz-tab { font-size: 10px; text-transform: none; letter-spacing: 0.02em; min-height: 34px; }
 .hz-counter { margin: 0 0 8px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: #0d151c; }
 .hz-counter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; }
-.hz-counter-row span { display: flex; flex-direction: column; gap: 1px; }
+.hz-counter-row span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .hz-counter-row em { font-style: normal; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
-.hz-counter-row strong { font-size: 18px; letter-spacing: 0.02em; color: #fff; font-variant-numeric: tabular-nums; }
+.hz-counter-row strong { font-size: 16px; letter-spacing: 0.02em; color: #fff; font-variant-numeric: tabular-nums; }
 .hz-counter-label { margin: 4px 0 2px; font-size: 10px; line-height: 1.35; color: var(--dim); }
 .hz-counter-c0 { margin: 0 0 2px; font-size: 11.5px; color: #e6f0f2; }
 .hz-linkbtn { padding: 4px 0; border: 0; background: none; color: #9fd4e2; font: inherit; font-size: 10.5px; text-decoration: underline; cursor: pointer; }
 @media (max-width: 800px) {
   /* Once a case or incident is placed, phones show the timeline and counter first. */
-  .hz-hud.has-origin .hz-place { display: none; }
+  .hz-hud.has-origin:not(.has-aim) .hz-place { display: none; }
   .hz-hud.has-origin .hz-detail > .hz-stages { order: 0; }
   .hz-hud.has-origin .hz-detail > .hz-actions { order: 1; }
-  .hz-counter-row strong { font-size: 16px; }
+  .hz-counter-row strong { font-size: 14px; }
 }
 .hz-nav { display: inline-flex; align-items: center; gap: 6px; }
 .hz-arrow { min-width: 36px; font-size: 16px; line-height: 1; }
