@@ -45,10 +45,10 @@
     sel: { disease: null, chembio: null },
     care: {}, // item id -> model care option (e.g. treated / untreated)
     runs: {}, // cached model runs
-    spanDays: 14, // 0 keeps the item's saved stages. Otherwise play this many days.
-    stepDays: 1,
-    playing: false,
-    listOpen: false, // true while the Choose disease / Choose weapon menu is open
+    spanDays: 14, // typed timeline length for spreading items, in days
+    spanText: "2 weeks",
+    aim: null, // map tap waiting for Run simulation
+    aimEnt: null,
     pop: null,
     popSeq: 0,
     group: { disease: "disease", chembio: "chemical" },
@@ -147,32 +147,23 @@
       '<div class="effects-hud-head"><h2 id="hz-title"></h2>' +
       '<button type="button" id="hz-close" class="pin-card-close" aria-label="Close">×</button></div>' +
       '<p class="effects-lede" id="hz-lede"></p>' +
-      '<div class="hz-drop" id="hz-drop">' +
-      '  <button type="button" class="hz-drop-btn" id="hz-drop-btn" aria-expanded="false" aria-controls="hz-drop-menu">' +
-      '    <span id="hz-drop-label" class="hz-drop-label">Choose disease</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
-      '  <div class="hz-drop-menu" id="hz-drop-menu" hidden>' +
-      '    <div class="hz-tabs" id="hz-tabs" role="tablist"></div>' +
-      '    <div class="hz-list" id="hz-list"></div>' +
-      "  </div></div>" +
+      '<div class="hz-drop-host" id="hz-drop-host"></div>' +
       '<div class="hz-detail" id="hz-detail" hidden>' +
       '  <dl class="hz-facts" id="hz-facts"></dl>' +
       '  <div class="hz-actions">' +
       '    <button type="button" class="effects-go hz-btn" id="hz-about">About</button>' +
       '    <button type="button" class="effects-go hz-btn" id="hz-clear" disabled>Clear map</button>' +
       "  </div>" +
-      '  <p class="hz-place" id="hz-place"></p>' +
+      '  <div class="sim-run" id="hz-run-row">' +
+      '    <p class="hz-place" id="hz-place"></p>' +
+      '    <button type="button" class="effects-go sim-go" id="hz-go" disabled>Run simulation</button></div>' +
       '  <div class="hz-stages" id="hz-stages" hidden>' +
       '    <div class="hz-seq" id="hz-seq" role="tablist" aria-label="Sequence">' +
       '      <button type="button" role="tab" class="hz-seg" data-hz-seq="person">Person</button>' +
       '      <button type="button" role="tab" class="hz-seg" data-hz-seq="spread">Spread</button></div>' +
-      '    <div class="hz-stage-head"><span id="hz-stages-title"></span>' +
-      '      <span class="hz-nav"><button type="button" class="hz-play" id="hz-run" hidden>Play</button>' +
-      '      <button type="button" class="hz-play hz-arrow" id="hz-prev" aria-label="Previous stage">‹</button>' +
-      '      <span class="hz-step-count" id="hz-step-count"></span>' +
-      '      <button type="button" class="hz-play hz-arrow" id="hz-next" aria-label="Next stage">›</button></span></div>' +
-      '    <div class="hz-chips hz-steps" id="hz-chips" role="tablist"></div>' +
-      '    <div class="hz-span" id="hz-span" hidden></div>' +
-      '    <div class="hz-care" id="hz-care" role="group" aria-label="Care" hidden></div>' +
+      '    <div class="hz-stage-head"><span id="hz-stages-title"></span></div>' +
+      '    <div id="hz-tl"></div>' +
+      '    <div class="hz-care" id="hz-care" role="group" aria-label="Scenario" hidden></div>' +
       '    <div class="hz-counter" id="hz-counter" aria-live="polite" hidden></div>' +
       '    <div class="hz-stage-text" id="hz-stage-text" aria-live="polite"></div>' +
       '    <p class="hz-legend-note" id="hz-timeline-note"></p>' +
@@ -213,9 +204,41 @@
     $("hz-card-close").addEventListener("click", hideCard);
     $("hz-about").addEventListener("click", function () { var it = current(); if (it) openAbout(it); });
     $("hz-clear").addEventListener("click", function () { clearOrigin(); renderHud(); });
-    $("hz-run").addEventListener("click", function () { togglePlay(); });
-    $("hz-prev").addEventListener("click", function () { stopPlay(); stepBy(-1); });
-    $("hz-next").addEventListener("click", function () { stopPlay(); stepBy(1); });
+    $("hz-go").addEventListener("click", function () { runAtAim(); });
+    st.drop = root.GsaSimUI.dropdown({
+      host: $("hz-drop-host"),
+      prefix: "hz",
+      placeholder: "Choose",
+      onChoose: function (id) {
+        var h = $("hz-hud");
+        if (h) h.scrollTop = 0;
+        selectItem(id);
+      },
+      onGroup: function (g) { if (st.mode) { st.group[st.mode] = g; renderHud(); } }
+    });
+    st.player = root.GsaSimUI.player({
+      baseMs: PLAY_MS,
+      count: function () { var it = current(); return it && st.origin && st.seq !== "person" ? timeline(it).length : 0; },
+      index: function () { return st.step; },
+      seek: function (i, o) { setStep(i, { fromPlay: true, noFly: true, instant: o && o.instant }); },
+      onChange: function () { renderHud(); }
+    });
+    st.tl = root.GsaSimUI.timeline($("hz-tl"), {
+      onSpan: function (text) {
+        var r = root.GsaSimUI.parseDuration(text, { maxDays: MAX_DAYS, minDays: 2 });
+        if (r.ok) setSpan(r.days, r.text);
+        return r;
+      },
+      onPlay: function () { togglePlay(); },
+      onReset: function () { stopPlay(); if (st.seq === "person") setPersonStep(0); else if (st.origin) setStep(0, { instant: true }); },
+      onStep: function (d) { stopPlay(); stepBy(d); },
+      onScrubStart: function () { if (st.player.playing) { stopPlay(); renderHud(); } },
+      onSeek: function (i) {
+        if (st.seq === "person") { setPersonStep(i); return; }
+        if (st.origin) setStep(i, { instant: true, noFly: true });
+      },
+      onSpeed: function (x) { st.player.setSpeed(x); }
+    });
     $("hz-seq").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-seq]");
       if (b) setSeq(b.getAttribute("data-hz-seq"));
@@ -231,54 +254,16 @@
       if (!st.showHistory) { st.showHistory = true; drawHistory(); renderHud(); }
       flyToHistory();
     });
-    $("hz-tabs").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-hz-group]");
-      if (!b || !st.mode) return;
-      st.group[st.mode] = b.getAttribute("data-hz-group");
-      st.listOpen = true;
-      renderHud();
-    });
-    $("hz-drop-btn").addEventListener("click", function () {
-      st.listOpen = !st.listOpen;
-      renderHud();
-    });
-    document.addEventListener("click", function (e) {
-      var drop = $("hz-drop");
-      if (!drop || !st.listOpen) return;
-      if (e.target && (drop.contains(e.target) || !e.target.isConnected)) return;
-      st.listOpen = false;
-      renderHud();
-    });
-    $("hz-list").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-hz-item]");
-      if (!b) return;
-      st.listOpen = false;
-      var hud = $("hz-hud");
-      if (hud) hud.scrollTop = 0;
-      selectItem(b.getAttribute("data-hz-item"));
-    });
     $("hz-care").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-care]");
       var it = current();
       if (!b || !it) return;
       setCare(it, b.getAttribute("data-hz-care"));
     });
-    $("hz-span").addEventListener("click", function (e) {
-      var span = e.target.closest("[data-hz-span]");
-      if (span) { setSpan(Number(span.getAttribute("data-hz-span"))); return; }
-      var inc = e.target.closest("[data-hz-inc]");
-      if (inc) setInc(Number(inc.getAttribute("data-hz-inc")));
-    });
     $("hz-counter").addEventListener("click", function (e) {
       if (!e.target.closest("[data-hz-model]")) return;
       var it = current();
       if (it) openModel(it);
-    });
-    $("hz-chips").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-hz-step]");
-      if (b && !b.disabled) { setStep(Number(b.getAttribute("data-hz-step"))); return; }
-      var pb = e.target.closest("[data-hz-pstep]");
-      if (pb) setPersonStep(Number(pb.getAttribute("data-hz-pstep")));
     });
     $("hz-legend").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-zone]");
@@ -328,15 +313,7 @@
     renderHud();
   }
 
-  function revealInMenu(menu, el) {
-    if (!menu || !el) return;
-    var menuRect = menu.getBoundingClientRect();
-    var itemRect = el.getBoundingClientRect();
-    if (itemRect.top < menuRect.top) menu.scrollTop -= menuRect.top - itemRect.top;
-    else if (itemRect.bottom > menuRect.bottom) menu.scrollTop += itemRect.bottom - menuRect.bottom;
-  }
-  function selectionHtml() {
-    var noun = st.mode === "disease" ? "disease" : "weapon";
+  function selectionLabel() {
     var entry = (st.mode && st.sel[st.mode]) ? catalogEntry(st.sel[st.mode]) : null;
     var name = entry && entry.name;
     var sub = (entry && entry.class) || "";
@@ -344,8 +321,7 @@
       var it = current();
       if (it && it.name) name = it.name;
     }
-    if (!name) return "Choose " + noun;
-    return "<strong>" + esc(name) + "</strong>" + (sub ? "<em>" + esc(sub) + "</em>" : "");
+    return name ? { name: name, sub: sub } : null;
   }
   function renderHud() {
     var hud = $("hz-hud");
@@ -371,11 +347,7 @@
       hud.classList.remove("is-picked");
       $("hz-lede").hidden = false;
       $("hz-lede").textContent = st.error;
-      if ($("hz-drop-menu")) $("hz-drop-menu").hidden = true;
-      $("hz-tabs").hidden = true;
-      $("hz-tabs").innerHTML = "";
-      $("hz-list").hidden = true;
-      $("hz-list").innerHTML = "";
+      if (st.drop) st.drop.render({ items: [], groups: [], label: null, empty: st.error });
       $("hz-detail").hidden = true;
       return;
     }
@@ -389,24 +361,18 @@
     var g = st.group[st.mode];
     var picked = Boolean(st.sel[st.mode]);
     $("hz-lede").hidden = picked;
-    var menu = $("hz-drop-menu");
-    if (menu) menu.hidden = !st.listOpen;
-    if ($("hz-drop-btn")) $("hz-drop-btn").setAttribute("aria-expanded", st.listOpen ? "true" : "false");
-    if ($("hz-drop-label")) $("hz-drop-label").innerHTML = selectionHtml();
-    $("hz-tabs").hidden = groups.length < 2;
-    $("hz-tabs").innerHTML = groups.length < 2 ? "" : groups.map(function (gr) {
-      var n = itemsFor(st.mode, gr.id).length;
-      return '<button type="button" role="tab" class="hz-tab' + (gr.id === g ? " on" : "") + '" data-hz-group="' + attr(gr.id) + '" aria-selected="' + (gr.id === g) + '">' +
-        esc(gr.label) + ' <em>' + n + "</em></button>";
-    }).join("");
-    var list = itemsFor(st.mode, groups.length < 2 ? null : g);
-    var sel = st.sel[st.mode];
-    $("hz-list").hidden = false;
-    $("hz-list").innerHTML = list.length ? list.map(function (e) {
-      return '<button type="button" class="hz-item' + (e.id === sel ? " on" : "") + '" data-hz-item="' + attr(e.id) + '" aria-pressed="' + (e.id === sel) + '">' +
-        "<strong>" + esc(e.name) + "</strong><em>" + esc(e.class || "") + "</em></button>";
-    }).join("") : '<p class="hz-empty">Coming in a later phase.</p>';
-    if (st.listOpen && menu) revealInMenu(menu, menu.querySelector(".hz-item.on"));
+    var noun = st.mode === "disease" ? "disease" : "weapon";
+    if (st.drop) {
+      st.drop.render({
+        placeholder: "Choose " + noun,
+        groups: groups.length < 2 ? [] : groups.map(function (gr) { return { id: gr.id, label: gr.label, count: itemsFor(st.mode, gr.id).length }; }),
+        group: g,
+        items: itemsFor(st.mode, groups.length < 2 ? null : g).map(function (e) { return { id: e.id, name: e.name, sub: e.class || "" }; }),
+        selected: st.sel[st.mode],
+        label: selectionLabel(),
+        empty: "Coming in a later phase."
+      });
+    }
     var it = current();
     if (!it) {
       if (st.sel[st.mode]) return;
@@ -418,10 +384,16 @@
       return "<div><dt>" + esc(f.k) + "</dt><dd>" + esc(f.v) + "</dd></div>";
     }).join("");
     $("hz-about").textContent = "About " + plain(it.name);
-    $("hz-clear").disabled = !st.origin;
-    $("hz-place").textContent = st.origin
-      ? "Tap a zone or a historical marker for details. Tap outside the zones to move the " + (st.mode === "disease" ? "case." : "incident.")
-      : (isPhone() ? "Tap" : "Click") + " the globe to place an illustrative " + (st.mode === "disease" ? "case" : "incident") + ".";
+    $("hz-clear").disabled = !st.origin && !st.aim;
+    var noun2 = st.mode === "disease" ? "case" : "incident";
+    var aimAt = st.aim || st.origin;
+    $("hz-place").textContent = st.aim
+      ? "Location: " + root.GsaSimUI.placeText(st.aim.lon, st.aim.lat) + ". Press Run simulation to start here."
+      : st.origin
+        ? "Location: " + root.GsaSimUI.placeText(st.origin.lon, st.origin.lat) + ". Tap a zone or a historical marker for details. Tap outside the zones to pick a new place, then press Run simulation again."
+        : (isPhone() ? "Tap" : "Click") + " the globe to choose where the illustrative " + noun2 + " starts, then press Run simulation.";
+    $("hz-go").disabled = !st.aim;
+    $("hz-go").textContent = st.origin && st.aim ? "Run simulation here" : "Run simulation";
     $("hz-hist-label").textContent = "Show " + plain(it.history_title || "historical locations").toLowerCase() + " (" + (it.history || []).length + ")";
     $("hz-hist").checked = st.showHistory;
     $("hz-pins").innerHTML = pinsLegendHtml(it);
@@ -448,55 +420,44 @@
     if (person) {
       var pi = Math.max(0, Math.min(pSteps.length - 1, st.pstep));
       $("hz-stages-title").textContent = plain(it.stages_title || "One person's course");
-      $("hz-prev").disabled = pi <= 0;
-      $("hz-next").disabled = pi >= pSteps.length - 1;
-      $("hz-step-count").textContent = (pi + 1) + " / " + pSteps.length;
-      $("hz-chips").innerHTML = pSteps.map(function (p, i) {
-        return '<button type="button" role="tab" class="hz-chip hz-step' + (i === pi ? " on" : "") + (i < pi ? " done" : "") + '" data-hz-pstep="' + i + '" aria-selected="' + (i === pi) + '">' + esc(p.label) + "</button>";
-      }).join("");
+      if (st.tl) st.tl.update({
+        count: pSteps.length, index: pi, enabled: true, canPlay: false, spanShown: false,
+        readout: "Step " + (pi + 1) + " of " + pSteps.length + " · " + plain(pSteps[pi].label), speed: st.player.speed
+      });
       var ps = pSteps[pi];
       $("hz-stage-text").innerHTML = '<p class="hz-when">' + esc(ps.label) + (ps.when ? " · " + esc(ps.when) : "") + "</p><p>" + esc(ps.text) + "</p>";
       $("hz-care").hidden = true;
       $("hz-counter").hidden = true;
-      if ($("hz-span")) $("hz-span").hidden = true;
-      if ($("hz-run")) $("hz-run").hidden = true;
       $("hz-timeline-note").textContent = "One patient's course, for general public-health education only. It does not change the rings; switch to Spread for the map.";
       return;
     }
     $("hz-stages-title").textContent = plain(it.timeline_title || "Over time");
-    var runBtn = $("hz-run");
-    if (runBtn) {
-      var canPlay = spreads(it) && steps.length > 1 && st.seq !== "person";
-      runBtn.hidden = !canPlay;
-      runBtn.disabled = !st.origin;
-      runBtn.textContent = st.playing ? "Pause" : "Play";
-      runBtn.setAttribute("aria-pressed", st.playing ? "true" : "false");
+    if (st.tl) {
+      var spreading = spreads(it);
+      var noModel = it.model && it.model.type === "none";
+      st.tl.update({
+        count: steps.length,
+        index: st.step,
+        enabled: Boolean(st.origin),
+        playing: st.player.playing,
+        canPlay: steps.length > 1,
+        spanShown: true,
+        spanEnabled: spreading,
+        span: spreading ? st.spanText : "",
+        hint: spreading
+          ? (st.origin ? "Type a length and press Set. The step size is chosen for you." : "Choose a place, press Run simulation, then press Play.")
+          : (noModel ? plain(it.model.label || "No spread is modeled") + ". The stages below follow the research." : "This item has fixed stages."),
+        readout: st.origin ? stepReadout(it) : "Run the simulation to start the timeline.",
+        speed: st.player.speed
+      });
     }
-    $("hz-prev").disabled = !st.origin || st.step <= 0;
-    $("hz-next").disabled = !st.origin || st.step >= steps.length - 1;
-    $("hz-step-count").textContent = st.origin && steps.length ? (st.step + 1) + " / " + steps.length : "";
-    var chipIdx = steps.map(function (s, i) { return i; });
-    if (chipIdx.length > 16) {
-      var around = {};
-      around[0] = true;
-      around[chipIdx.length - 1] = true;
-      for (var ci = Math.max(0, st.step - 2); ci <= Math.min(chipIdx.length - 1, st.step + 2); ci += 1) around[ci] = true;
-      chipIdx = chipIdx.filter(function (i) { return around[i]; });
-    }
-    $("hz-chips").innerHTML = chipIdx.map(function (i) {
-      var s = steps[i];
-      var on = st.origin && i === st.step;
-      var done = st.origin && i < st.step;
-      return '<button type="button" role="tab" class="hz-chip hz-step' + (on ? " on" : "") + (done ? " done" : "") + '" data-hz-step="' + i + '" aria-selected="' + Boolean(on) + '"' + (st.origin ? "" : " disabled") + ">" +
-        esc(s.label) + "</button>";
-    }).join("");
     var s = st.origin ? steps[st.step] : null;
     $("hz-stage-text").innerHTML = s
       ? '<p class="hz-when">' + esc(stepWhen(it, s)) + "</p><p>" + esc(s.caption) + "</p>" +
         (s.cohorts && it.model && it.model.cohorts
           ? '<p class="hz-cohort-note">' + esc(it.model.cohorts.note) + "</p><p class=\"hz-treat-note\">" + esc(it.model.cohorts.treatment_note) + "</p>"
           : "")
-      : '<p class="hz-muted">Place a ' + (st.mode === "disease" ? "case" : "incident") + " first. The rings start at " + esc(steps[0] ? stepWhen(it, steps[0]) : "Day 1") + ", then tap each stage or use the arrows.</p>";
+      : '<p class="hz-muted">Tap the map to choose a place, then press Run simulation. The rings start at ' + esc(steps[0] ? stepWhen(it, steps[0]) : "Day 1") + ".</p>";
     var cares = it.model && it.model.care ? Object.keys(it.model.care) : [];
     $("hz-care").hidden = cares.length < 2;
     $("hz-care").innerHTML = cares.map(function (k) {
@@ -504,7 +465,6 @@
       return '<button type="button" class="hz-tab' + (on ? " on" : "") + '" data-hz-care="' + attr(k) + '" aria-pressed="' + on + '">' + esc(it.model.care[k].label || k) + "</button>";
     }).join("");
     var cnt = $("hz-counter");
-    renderSpan(it);
     if (spreads(it)) {
       var c = st.origin ? counterAt(it) : counterAt(it, 0);
       cnt.hidden = false;
@@ -680,16 +640,32 @@
       caption: "Day " + d + " of " + span + ". The rings use the stored spread model. Counts use the people in this area.",
     };
   }
+  // Typed length -> frames. The step size is chosen from the length (day, week or
+  // month) so a long span stays a sensible number of frames. Same model per frame.
   function daySteps(it) {
     if (!spreads(it) || !(st.spanDays > 0)) return null;
     var span = Math.max(1, Math.min(MAX_DAYS, Math.round(st.spanDays)));
-    var step = Math.max(1, Math.round(st.stepDays) || 1);
-    var list = [dayStep(1, span)];
-    for (var d = step; d < span; d += step) {
-      if (d !== 1) list.push(dayStep(d, span));
+    var step = root.GsaSimUI ? root.GsaSimUI.autoStep(span).days : 1;
+    var list = [];
+    if (step === 1) {
+      for (var d1 = 1; d1 <= span; d1 += 1) list.push(dayStep(d1, span));
+      return list;
     }
-    if (list[list.length - 1].day !== span) list.push(dayStep(span, span));
+    for (var d = step; d < span; d += step) list.push(dayStep(d, span));
+    list.push(dayStep(span, span));
     return list;
+  }
+  function stepReadout(it) {
+    var steps = timeline(it);
+    var s = steps[st.step];
+    if (!s) return "";
+    if (spreads(it) && String(s.id || "").indexOf("day-") === 0) {
+      var span = Math.round(st.spanDays);
+      var a = root.GsaSimUI.autoStep(span);
+      if (a.days === 1) return "Day " + s.day + " of " + span;
+      return a.unit + " " + Math.ceil(s.day / a.days) + " of " + Math.ceil(span / a.days) + " · day " + s.day;
+    }
+    return "Stage " + (st.step + 1) + " of " + steps.length + " · " + plain(stepWhen(it, s));
   }
   function timeline(it) {
     var days = daySteps(it);
@@ -878,7 +854,7 @@
     if (it && it.model && it.model.type === "none") {
       var rate = areaDeathRate(it);
       var deaths = areaDeaths(it, rate);
-      if (deaths) return deaths + " deaths in the release area";
+      if (deaths) return deaths + (deaths === "fewer than 1" || deaths === "about 1" ? " death" : " deaths") + " in the release area";
       if (rate) return "Death rate " + rateShort(rate) + " in the release area";
       return "No death rate stored for this release area";
     }
@@ -1420,6 +1396,7 @@
 
   function clearOrigin() {
     stopPlay();
+    clearAim();
     st.popSeq += 1;
     st.pop = null;
     st.origin = null;
@@ -1446,40 +1423,13 @@
     return true;
   }
 
-  function setSpan(days) {
+  function setSpan(days, text) {
     stopPlay();
-    st.spanDays = days > 0 ? days : 0;
+    st.spanDays = Math.max(2, Math.min(MAX_DAYS, Math.round(days)));
+    st.spanText = text || root.GsaSimUI.fmtDays(st.spanDays);
     st.step = 0;
     if (st.origin) drawZones(null);
     renderHud();
-  }
-  function setInc(days) {
-    stopPlay();
-    st.stepDays = days > 0 ? days : 1;
-    st.step = 0;
-    if (st.origin) drawZones(null);
-    renderHud();
-  }
-  function renderSpan(it) {
-    var box = $("hz-span");
-    if (!box) return;
-    if (!spreads(it)) { box.hidden = true; box.innerHTML = ""; return; }
-    box.hidden = false;
-    var spans = [
-      { d: 7, l: "1 week" }, { d: 14, l: "2 weeks" }, { d: 30, l: "1 month" },
-      { d: 90, l: "3 months" }, { d: 180, l: "6 months" }, { d: 365, l: "1 year" },
-      { d: 1825, l: "5 years" }, { d: 0, l: "Saved stages" }
-    ];
-    var incs = [{ d: 1, l: "1 day" }, { d: 7, l: "1 week" }, { d: 30, l: "1 month" }, { d: 365, l: "1 year" }];
-    var chips = function (items, attrName, current) {
-      return items.map(function (item) {
-        var on = item.d === current;
-        return '<button type="button" class="hz-chip' + (on ? " on" : "") + '" ' + attrName + '="' + item.d + '" aria-pressed="' + on + '">' + esc(item.l) + "</button>";
-      }).join("");
-    };
-    box.innerHTML = '<p class="hz-span-label">Span</p>' + chips(spans, "data-hz-span", st.spanDays) +
-      (st.spanDays > 0 ? '<p class="hz-span-label">Step</p>' + chips(incs, "data-hz-inc", st.stepDays) : "") +
-      '<p class="hz-span-label">Play walks the rings through this span, one step at a time.</p>';
   }
   function popNote(it) {
     var p = st.pop;
@@ -1564,10 +1514,13 @@
   function areaDeaths(it, rate) {
     var p = st.pop;
     if (!rate || rate.kind === "words" || !p || p.id !== it.id || !(p.innerN > 0)) return "";
-    var n = function (x) { return Math.max(0, Math.round(p.innerN * x)).toLocaleString("en-US"); };
-    if (rate.kind === "under") return "under " + n(rate.hi);
-    if (rate.kind === "about") return "about " + n(rate.lo);
-    if (rate.kind === "range") return n(rate.lo) + "–" + n(rate.hi);
+    // A small rate on few people is a fraction of a person. Rounding that to 0
+    // printed "under 0 deaths", so anything below one person reads "fewer than 1".
+    var raw = function (x) { return Math.max(0, p.innerN * x); };
+    var n = function (x) { var v = raw(x); return v > 0 && v < 1 ? "<1" : Math.round(v).toLocaleString("en-US"); };
+    if (rate.kind === "under") return raw(rate.hi) < 1 ? "fewer than 1" : "under " + n(rate.hi);
+    if (rate.kind === "about") return raw(rate.lo) > 0 && raw(rate.lo) < 1 ? "fewer than 1" : "about " + n(rate.lo);
+    if (rate.kind === "range") return raw(rate.hi) < 1 ? "fewer than 1" : n(rate.lo) + "–" + n(rate.hi);
     return "";
   }
   function areaInside(it) {
@@ -1657,35 +1610,17 @@
     }
     renderHud();
   }
-  var playTimer = 0;
   function stopPlay() {
-    st.playing = false;
-    if (playTimer) { clearTimeout(playTimer); playTimer = 0; }
-  }
-  function playTick() {
-    playTimer = 0;
-    if (!st.playing) return;
-    var it = current();
-    var n = it ? timeline(it).length : 0;
-    if (!it || !st.origin || st.seq === "person" || st.step >= n - 1) {
-      stopPlay();
-      renderHud();
-      return;
-    }
-    setStep(st.step + 1, { fromPlay: true, noFly: true });
-    if (st.playing) playTimer = setTimeout(playTick, PLAY_MS);
+    if (st.player) st.player.pause();
   }
   function togglePlay() {
     var it = current();
-    if (!it || !spreads(it) || !st.origin) return;
-    if (st.playing) { stopPlay(); renderHud(); return; }
-    var n = timeline(it).length;
-    if (n < 2) return;
-    if (st.step >= n - 1) setStep(0, { instant: true, fromPlay: true, noFly: true });
+    if (!it || !st.origin || st.seq === "person" || !st.player) return;
+    if (st.player.playing) { stopPlay(); renderHud(); return; }
+    if (timeline(it).length < 2) return;
     flyToStep();
-    st.playing = true;
+    st.player.play();
     renderHud();
-    playTimer = setTimeout(playTick, PLAY_MS);
   }
   function personSteps(it) { return it && Array.isArray(it.stages) ? it.stages : []; }
   function setPersonStep(i) {
@@ -1750,7 +1685,7 @@
       }
       st.mode = mode;
       st.hudClosed = false;
-      st.listOpen = false;
+      if (st.drop) st.drop.setOpen(false);
       render();
       loadCatalog().then(function () {
         if (st.mode !== mode) return;
@@ -1760,7 +1695,7 @@
           sel = first ? first.id : null;
         }
         if (sel) st.sel[mode] = sel;
-        st.listOpen = false;
+        if (st.drop) st.drop.setOpen(false);
         render();
         if (sel) selectItem(sel);
       }).catch(function () { render(); });
@@ -1826,7 +1761,39 @@
       }
     }
     hideCard();
-    return placeAt(lon, lat);
+    return setAim(lon, lat);
+  }
+
+  // A map tap only marks the place. Nothing runs until Run simulation (like Launch Nuke).
+  function clearAim() {
+    st.aim = null;
+    if (st.aimEnt && st.source) { try { st.source.entities.remove(st.aimEnt); } catch (e) {} }
+    st.aimEnt = null;
+  }
+  function setAim(lon, lat) {
+    if (!current()) return false;
+    clearAim();
+    st.aim = { lon: lon, lat: lat };
+    var C = root.Cesium;
+    var src = ensureSource();
+    if (src && C) {
+      st.aimEnt = src.entities.add({
+        position: C.Cartesian3.fromDegrees(lon, lat),
+        point: { pixelSize: 12, color: C.Color.fromCssColorString("#0b1218").withAlpha(0.6), outlineColor: C.Color.fromCssColorString("#5eead4"), outlineWidth: 3, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+        label: { text: root.GsaSimUI.placeText(lon, lat), font: "12px IBM Plex Mono, monospace", fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, -20), disableDepthTestDistance: Number.POSITIVE_INFINITY }
+      });
+    }
+    st.hudClosed = false;
+    requestRender();
+    renderHud();
+    return true;
+  }
+  function runAtAim() {
+    var a = st.aim;
+    if (!a || !current()) return false;
+    stopPlay();
+    clearAim();
+    return placeAt(a.lon, a.lat);
   }
 
   function init(options) {
