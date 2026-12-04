@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "id": "shiga-toxin-e-coli",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Shiga toxin-producing E. coli",
+  "class": "Foodborne bacterial illness. It can also spread from person to person.",
+  "agent": "Shiga toxin-producing Escherichia coli, including O157:H7 and other serotypes",
+  "color": "#22c55e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Diarrheal illness from Shiga toxin-producing E. coli, not from harmless strains"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Higher risk in young children, older adults, travelers, and weakened immunity"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed in food or water, from animals, or from another person"
+    },
+    {
+      "k": "Incubation",
+      "v": "WHO, 3 to 8 days, median 3 to 4 days. CDC pages give no incubation"
+    },
+    {
+      "k": "Illness",
+      "v": "WHO says most people recover within 10 days. Within is a bound"
+    },
+    {
+      "k": "Complication",
+      "v": "WHO says up to 10 percent of patients may develop HUS. Up to is a bound"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antibiotics are not part of treatment on the WHO page"
+    },
+    {
+      "k": "Case fatality",
+      "v": "WHO, HUS case fatality 3 to 5 percent. That is not a rate for every infection"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "Shiga toxin-producing E. coli infection is still circulating. CDC pages dated 14 May 2024 still describe the diarrheal kinds of E. coli, including this group. It can spread from person to person.",
+  "affects": "The bacteria are swallowed and can cause bloody or watery diarrhea and stomach cramps. Some patients develop hemolytic uremic syndrome, which can cause kidney failure, lasting harm, or death.",
+  "details": "Shiga toxin-producing E. coli is a group of E. coli that can cause diarrhea and a kidney complication. Most E. coli are harmless, and those strains are not this illness. People get it by swallowing the germ in food, water, animal contact, or from another person. WHO says symptoms start 3 to 8 days after swallowing the germ, and the opened CDC pages give no incubation, so no CDC number is added. Most people recover within 10 days on the WHO page.",
+  "symptoms": [
+    "Diarrhea that can be bloody or watery",
+    "Stomach cramps",
+    "Vomiting in some people",
+    "A low fever in some people",
+    "Signs of hemolytic uremic syndrome are emergency signs, not a rate"
+  ],
+  "transmission": [
+    "Swallowing the germ in food or water",
+    "Contact with animals that carry it, including cattle and other ruminants",
+    "Person-to-person spread by the oral-fecal route, which WHO calls an important mode",
+    "CDC also names environments and other people",
+    "Adults may excrete the germ for about 1 week or less, and children longer. Longer is not a number"
+  ],
+  "treatment": [
+    "Most people recover within 10 days, on the WHO page",
+    "Drink fluids",
+    "WHO says antibiotics are not part of treatment and may increase the risk of hemolytic uremic syndrome",
+    "Medicine names are not copied",
+    "CDC describes the kidney complication and does not give a treatment percent"
+  ],
+  "protective": [
+    "Keep food, water, and hands free of the germ",
+    "Wash hands after contact with animals",
+    "No vaccine is named on the opened pages",
+    "Cooking and growth figures on the WHO page are not copied",
+    "A facility is not named"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People swallow the germ in food or water, from animals or environments, or from another person. Harmless E. coli are not this illness."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "3–8 days after exposure",
+      "zone": "care",
+      "text": "WHO says incubation is 3 to 8 days, with a median of 3 to 4 days. The opened CDC pages give no incubation. Those pages are not given a number."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "WHO says most people recover within 10 days. Within is a bound. Diarrhea can be bloody or watery. CDC gives no illness length."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Antibiotics are not part of treatment on the WHO page and may increase the risk of hemolytic uremic syndrome. Drink fluids."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "WHO says up to 10 percent of patients may develop hemolytic uremic syndrome, with a case fatality of 3 to 5 percent. Up to is a bound. CDC gives no percent."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About E. coli, 14 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/ecoli/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of E. coli, 14 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/ecoli/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "E. coli, 7 February 2018",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/e-coli",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says people are infected after swallowing the germ in food, water, from animals, from environments, or from other people. WHO says person-to-person oral-fecal spread is an important mode."
+    },
+    {
+      "id": "s2",
+      "label": "Not all E. coli",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Most E. coli are harmless and are not this illness. The CDC site focuses on kinds that cause diarrhea. O157:H7 is the most important serotype on the WHO page, and other serotypes are also involved."
+    },
+    {
+      "id": "s3",
+      "label": "Complication",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Shiga toxin-producing strains can lead to hemolytic uremic syndrome, which can cause kidney failure, permanent problems, and death. WHO says up to 10 percent of patients may develop it. CDC gives no percent. Up to is a bound."
+    },
+    {
+      "id": "s4",
+      "label": "Shedding",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says excretion lasts about 1 week or less in adults and longer in children. About is kept. Longer is not a number. A 2011 event in Europe is mentioned with no case count, so it is not a largest-outbreak count."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC pages are dated 14 May 2024 and are the status year. The WHO fact sheet is dated 7 February 2018. No city is named. Cattle are a reservoir, and no facility is listed."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About E. coli, 14 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/ecoli/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of E. coli, 14 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/ecoli/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "E. coli, 7 February 2018",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/e-coli",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

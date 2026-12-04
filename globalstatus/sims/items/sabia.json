@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "id": "sabia",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Sabia virus",
+  "class": "Arenavirus linked to rare hemorrhagic fever in Brazil",
+  "agent": "Sabia virus",
+  "color": "#0ea5e9",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral hemorrhagic fever"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Rare reported illnesses in São Paulo State, plus separate laboratory-associated illnesses"
+    },
+    {
+      "k": "Classification",
+      "v": "Arenavirus, Tacaribe complex, in the 1994 Lancet paper"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Brazil · 1990"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2020)"
+    }
+  ],
+  "overview": "Sabia virus is a rare cause of hemorrhagic fever that MMWR and a 1994 Lancet paper trace to a 1990 illness in São Paulo State, Brazil. Brazil's Ministry of Health also describes a natural infection in 1999. A CDC page reviewed in May 2020 describes a later fatal illness caused by a Sabia virus-like virus and does not say the original virus was eradicated.",
+  "affects": "The Lancet paper describes fever, bleeding, and death in the first patient, and a long nonfatal illness in a second patient. MMWR says little is known about how Sabia virus causes disease. This card does not describe effects on cells or organs from autopsy text.",
+  "details": "Sabia virus is an arenavirus that a 1994 Lancet paper says was isolated in Brazil from a fatal hemorrhagic fever at first thought to be yellow fever. MMWR says scientists in São Paulo isolated it in 1990, and the Lancet paper says the first patient, a 25-year-old agricultural engineer, was admitted on 12 January 1990. Brazil's Ministry of Health says she had traveled to the municipality of Cotia and that the virus was named for the neighborhood where she probably was infected. MMWR says a second patient, a laboratory technician, recovered after a 15-day illness, and the ministry describes a separate natural infection in 1999 in Espírito Santo do Pinhal. A CDC page reviewed on 19 May 2020 reports a fatal illness in São Paulo in January 2020 from a Sabia virus-like virus, and that page does not call the virus identical to Sabia.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Muscle pain",
+    "Nausea and vomiting",
+    "Weakness",
+    "Bleeding, including vomiting blood in the first patient and bleeding gums in the second",
+    "Sleepiness, tremors, trouble walking, and convulsions in the first patient",
+    "Sore throat, conjunctivitis, diarrhea, and upper-abdominal pain in the second patient"
+  ],
+  "transmission": [
+    "The Lancet paper says the source of the first illness is unknown and that a rodent reservoir is likely",
+    "MMWR says the first patient was probably infected by an infected rodent, the reservoir named for other arenaviruses",
+    "Brazil's Ministry of Health says the first illness was a natural infection after travel to Cotia",
+    "MMWR says other arenaviruses do not readily spread from person to person and that casual contacts are not at risk",
+    "Later illnesses in people doing laboratory work are named by these pages, and those procedures are not described here"
+  ],
+  "treatment": [
+    "The Lancet paper says the second patient needed hospital care and intravenous fluids and recovered",
+    "MMWR says that patient recovered after hospitalization and intravenous fluids",
+    "No vaccine is named on the opened pages",
+    "Drug names used for other patients are not copied",
+    "These pages do not give a Sabia-specific care schedule"
+  ],
+  "protective": [
+    "MMWR says people in casual contact with a sick person are not at risk and do not need medical follow-up",
+    "The pages tie the suspected natural source to rodents and do not give a Sabia household prevention list",
+    "Brazil's Ministry of Health describes arenavirus reservoirs in general and does not give Sabia cleaning steps",
+    "Laboratory procedures named in the pages are not copied",
+    "No opened page says the virus has been eradicated"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "The Lancet paper says the source of the first patient's infection is unknown. The ministry says she traveled to Cotia 10 days before symptoms. That figure is one trip, not an incubation range."
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "0 to 12 days after exposure",
+      "zone": "site",
+      "text": "The Lancet paper says she was admitted on 12 January 1990 after 12 days of fever, headache, muscle pain, nausea, vomiting, and weakness."
+    },
+    {
+      "id": "in-hospital",
+      "label": "In hospital",
+      "when": "12 days after exposure",
+      "zone": "exposure",
+      "text": "The Lancet paper says she worsened over the next 3 days and died on the fourth hospital day."
+    },
+    {
+      "id": "death-timing",
+      "label": "Death timing",
+      "when": "14 days after exposure",
+      "zone": "exposure",
+      "text": "MMWR says she died approximately 2 weeks after becoming ill. The day 14 is that phrase converted because the page states weeks, not a separately counted day."
+    },
+    {
+      "id": "no-general-course",
+      "label": "No general course",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No incubation range for Sabia is published. The 12 days, the fourth hospital day, and about 2 weeks are this patient's figures only."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "First illness",
+      "years": "1990",
+      "place": "Cotia, São Paulo, Brazil",
+      "lat": -23.6039,
+      "lon": -46.9189,
+      "summary": "Ministry says the first patient traveled to Cotia 10 days before symptoms and that Sabia virus was named for that neighborhood. MMWR dates the isolation to 1990."
+    },
+    {
+      "name": "1999 natural infection",
+      "years": "1999",
+      "place": "Espírito Santo do Pinhal, São Paulo, Brazil",
+      "lat": -22.1931,
+      "lon": -46.747,
+      "summary": "Ministry says a 32-year-old man living in a rural area of Espírito Santo do Pinhal died of natural Sabia infection in 1999 after 7 days in hospital."
+    },
+    {
+      "name": "2020 virus-like illness",
+      "years": "2019-2020",
+      "place": "São Paulo, São Paulo, Brazil",
+      "lat": -23.5507,
+      "lon": -46.6334,
+      "summary": "CDC says a man sought care on 30 December 2019 and died on 11 January 2020 of a Sabia virus-like illness in São Paulo. The page does not call it identical Sabia."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arenavirus Infection -- Connecticut, 1994, page last reviewed 2 May 2001",
+      "publisher": "CDC MMWR",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00032515.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "New arenavirus isolated in Brazil, Lancet, 12 February 1994",
+      "publisher": "Lancet via PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3313646/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Sabiá Virus-Like Mammarenavirus in Patient with Fatal Hemorrhagic Fever, Brazil, 2020, page reviewed 19 May 2020",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/26/6/20-0099_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Histórico, febre hemorrágica por arenavírus",
+      "publisher": "Ministério da Saúde, Brazil",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/arenavirus/historico",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "1990 illness",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "MMWR says Sabia virus was isolated in São Paulo, Brazil, in 1990. The Lancet paper says the first patient was admitted on 12 January 1990 and died on the fourth hospital day."
+    },
+    {
+      "id": "s2",
+      "label": "Cotia",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Brazil's Ministry of Health says she traveled to the municipality of Cotia 10 days before symptoms, and that the virus was named for the neighborhood where she probably was infected. The 10 days are not a general incubation."
+    },
+    {
+      "id": "s3",
+      "label": "2020 virus-like case",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "A CDC page says a man in São Paulo sought care on 30 December 2019 and died on 11 January 2020. The page calls the virus Sabia virus-like, not identical Sabia."
+    },
+    {
+      "id": "s4",
+      "label": "Person-to-person",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "MMWR says other arenaviruses do not readily spread from person to person, and casual contacts are not at risk. The CDC page says monitored contacts of the 2020 patient did not develop symptoms."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Arenavirus Infection -- Connecticut, 1994, page last reviewed 2 May 2001",
+        "publisher": "CDC MMWR",
+        "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00032515.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "New arenavirus isolated in Brazil, Lancet, 12 February 1994",
+        "publisher": "Lancet via PMC",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3313646/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Sabiá Virus-Like Mammarenavirus in Patient with Fatal Hemorrhagic Fever, Brazil, 2020, page reviewed 19 May 2020",
+        "publisher": "CDC Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/26/6/20-0099_article",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "First recognition",
+        "years": "1990",
+        "place": "Cotia, São Paulo, Brazil",
+        "lat": -23.603889,
+        "lon": -46.918889,
+        "summary": "Ministry ties the first illness to Cotia and MMWR dates isolation to 1990. The pin is the center of OpenStreetMap city relation 298252, because the search returned no place node."
+      }
+    ],
+    "possession": []
+  }
+}

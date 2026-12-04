@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Schedule 1 chemicals under the Chemical Weapons Convention; banned for warfare"
+    },
+    {
+      "k": "Origin",
+      "v": "Soviet Union · 1971"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 1993"
     }
   ],
   "overview": "Novichok refers to a class of nerve agents developed in the Soviet Union. They inhibit acetylcholinesterase and produce a cholinergic crisis. They were used in the 2018 poisoning of Sergei and Yulia Skripal in Salisbury, United Kingdom, and in a related incident in Amesbury. They do not spread from person to person.",
@@ -198,6 +206,24 @@
       "publisher": "Arms Control Association",
       "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Novichok",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Novichok",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "UK statement to the OPCW Executive Council, 13 March 2018",
+      "publisher": "OPCW document EC-87/NAT.5",
+      "url": "https://www.opcw.org/fileadmin/OPCW/EC/87/en/ec87nat05_e_.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "UK statement on the Salisbury incident",
+      "publisher": "OPCW document EC-M-59/NAT.6",
+      "url": "https://www.opcw.org/fileadmin/OPCW/EC/M-59/en/ecm59nat06_e_.pdf",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -344,5 +370,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says Novichok is a family of nerve agents developed by the Soviet Union and Russia from 1971 to 1993 under a program it calls Foliant. It says they were not used on a battlefield. A United Kingdom statement to the OPCW on 13 March 2018 says a nerve agent of the Novichok group was used in Salisbury on 4 March 2018. A later United Kingdom statement on the OPCW file says the OPCW verified that finding. Wikipedia also records a 2020 poisoning of Alexei Navalny and says Russia denies producing agents under the name Novichok."
 }

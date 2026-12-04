@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "id": "typhoid-fever",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Typhoid fever",
+  "class": "Fecal-oral bacterial illness. It can spread from person to person.",
+  "agent": "Salmonella Typhi",
+  "color": "#0ea5e9",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial illness caused by Salmonella Typhi and spread by contaminated food or water"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People who swallow the bacteria, often where water or food is unsafe"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed in food, drinks, or water, or on food touched by unwashed hands"
+    },
+    {
+      "k": "Incubation",
+      "v": "Clinical page says typhoid fever is typically 6 to 30 days. Paratyphoid's range is not merged"
+    },
+    {
+      "k": "Fever",
+      "v": "Symptoms page says fever can be as high as 103 to 104 degrees Fahrenheit and usually lasts more than 3 days"
+    },
+    {
+      "k": "Burden",
+      "v": "WHO estimates 9 million illnesses a year. CDC estimates 9.2 million. Both are estimates and are not merged"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccination can prevent it. Product names and dose schedules are not copied"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Typhoid fever still occurs worldwide, and a CDC symptoms page reviewed 1 December 2026 describes it as a current illness. WHO, in a fact sheet dated 30 March 2023, still gives yearly estimates. It spreads from person to person through stool that contaminates food or water.",
+  "affects": "After the bacteria are swallowed, they multiply and spread into the bloodstream, according to WHO. Fever is the common symptom, and the symptoms page says it usually lasts more than 3 days. Without treatment, fever can last for weeks or months, and people can still carry the bacteria after symptoms end.",
+  "details": "Typhoid fever is a life-threatening bacterial illness caused by Salmonella Typhi. People get it by swallowing the bacteria in contaminated food or water, including food handled by someone who did not wash their hands.",
+  "symptoms": [
+    "Fever",
+    "Weakness or fatigue",
+    "Stomach pain",
+    "Headache",
+    "Constipation or diarrhea",
+    "Cough",
+    "Loss of appetite",
+    "A rash with flat rose-colored spots in some people"
+  ],
+  "transmission": [
+    "Swallowing food, drinks, or water contaminated by stool",
+    "Food rinsed in contaminated water and then eaten",
+    "Food touched by a person who did not wash their hands after using the bathroom",
+    "Spread by people who are ill and by people who still carry the bacteria after symptoms end",
+    "Salmonella Typhi lives only in humans, on the WHO page"
+  ],
+  "treatment": [
+    "Antibiotics can treat typhoid fever",
+    "Medicine names are not copied",
+    "Finish the full course prescribed",
+    "People can still shed the bacteria after symptoms end",
+    "WHO says resistance is making treatment more complicated, and drug names are not copied"
+  ],
+  "protective": [
+    "Drink safe water and eat food that is cooked and still hot",
+    "Wash hands with soap and water after using the bathroom",
+    "Do not prepare food for other people while ill or carrying the bacteria",
+    "Vaccination can prevent typhoid fever",
+    "Product names and dose schedules are not copied"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People swallow the bacteria in food, drinks, or water contaminated by stool, or on food touched by unwashed hands. People who are ill and people who still carry the bacteria can spread it."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "6–30 days after exposure",
+      "zone": "care",
+      "text": "The clinical page says typhoid fever typically incubates for 6 to 30 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Fever is common and usually lasts more than 3 days. More than is a bound. Without treatment, fever can last for weeks or months, and those spans are not turned into days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Antibiotics can treat typhoid fever. Finish the full course. People can still shed the bacteria after symptoms end."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Typhoid, 30 March 2023",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Typhoid Fever and Paratyphoid Fever, 25 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhoid-fever/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Typhoid Fever and Paratyphoid Fever, reviewed 1 December 2026, published 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhoid-fever/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Typhoid Fever and Paratyphoid Fever, 14 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The bacteria leave the body in stool. Another person can swallow them in food, drinks, or water, or on food touched by unwashed hands. People who are ill and people who still carry the bacteria can spread it."
+    },
+    {
+      "id": "s2",
+      "label": "Not paratyphoid",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC pages also describe paratyphoid fever. Its agent, its 1 to 10 day incubation, and its separate illness estimate are not this disease. A combined South Asia travel line is not stored as typhoid alone."
+    },
+    {
+      "id": "s3",
+      "label": "Burden",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO gives a 2019 estimate of 9 million illnesses a year. CDC estimates 9.2 million illnesses a year worldwide. Both are estimates and are not merged. CDC also estimates 5700 illnesses a year in the United States. That estimate is not a global count."
+    },
+    {
+      "id": "s4",
+      "label": "Carriers",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says people may still carry the bacteria after symptoms end and can spread it in stool. The symptoms page says illness can return, or spread to others, if it is not treated. No page gives one number of days a person stays contagious."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The symptoms page was reviewed 1 December 2026. The clinical page says a hard-to-treat form began in Pakistan in 2016 and that cases still occur, including some in the United States without recent travel. No city is named, so nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Typhoid, 30 March 2023",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Typhoid Fever and Paratyphoid Fever, 25 April 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhoid-fever/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Typhoid Fever and Paratyphoid Fever, reviewed 1 December 2026, published 15 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhoid-fever/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

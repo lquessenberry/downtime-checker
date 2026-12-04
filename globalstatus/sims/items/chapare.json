@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "id": "chapare",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Chapare hemorrhagic fever",
+  "class": "Rare viral hemorrhagic fever linked to rodents in Bolivia",
+  "agent": "Chapare virus",
+  "color": "#65a30d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral hemorrhagic fever"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in Bolivia, including some healthcare workers in 2019"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Rodent saliva, urine, or droppings, or body fluids of a sick person"
+    },
+    {
+      "k": "Incubation",
+      "v": "WHO says 4 to 21 days"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific treatment; CDC says supportive care is used"
+    },
+    {
+      "k": "Classification",
+      "v": "Arenavirus disease known only from Bolivia on these pages"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Bolivia · 2003"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "CDC says outbreaks have been small, with no evidence of sustained community spread. WHO's 20 January 2025 report calls a case notified that month the fifth documented outbreak since the virus was identified in 2003.",
+  "affects": "CDC lists fever, headache, joint and muscle pain, pain behind the eyes, stomach pain, vomiting, diarrhea, bleeding gums, rash, and irritability. WHO says severe illness can include bleeding. This card does not describe how the virus acts on cells.",
+  "details": "Chapare hemorrhagic fever is an illness caused by Chapare virus. WHO, in a Disease Outbreak News report dated 20 January 2025, says the virus was first identified in 2003 in Bolivia. CDC, on a page dated 22 August 2025, says the first outbreak was one fatal case in 2003 in Chapare Province, and that every documented outbreak has been in Bolivia. CDC says the virus reemerged in Caranavi in 2019, with nine cases and four deaths, and that some of those cases were person-to-person spread among healthcare workers. WHO says person-to-person spread is possible but rare in the general population, and that there is no specific antiviral treatment shown to work. The status year follows the 22 August 2025 CDC page, which still describes the disease as a public health concern.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Joint and muscle pain",
+    "Pain behind the eyes",
+    "Stomach pain, vomiting, and diarrhea",
+    "Bleeding gums",
+    "Rash",
+    "Irritability"
+  ],
+  "transmission": [
+    "CDC says contact with saliva, urine, or droppings of infected rodents",
+    "A bite or scratch from an infected rodent, or food contaminated by rodents",
+    "CDC says close contact with body fluids of an infected person",
+    "WHO says person-to-person spread is uncommon and has occurred in healthcare settings",
+    "CDC says there is no evidence of sustained community transmission"
+  ],
+  "treatment": [
+    "CDC says there is no specific treatment",
+    "WHO says no specific antiviral has been shown to work in a randomized trial",
+    "CDC says supportive care includes fluids and care for fever, pain, vomiting, and blood pressure",
+    "Drug names on the WHO page are not copied",
+    "Cleaning recipes and protective-equipment lists are not copied"
+  ],
+  "protective": [
+    "CDC says avoid rodent-infested places and rodent droppings in areas of Bolivia where the virus has been found",
+    "Avoid body fluids of people who are sick with Chapare",
+    "WHO says healthcare workers should use infection-control measures",
+    "WHO says contacts can be watched for up to 21 days after the last exposure",
+    "The virus has not been reported outside Bolivia on these pages"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Infection can follow rodent contact or contact with a sick person's body fluids."
+    },
+    {
+      "id": "lower-incubation",
+      "label": "Lower incubation",
+      "when": "4 days after exposure",
+      "zone": "care",
+      "text": "WHO says the incubation period ranges from 4 to 21 days. The lower figure is 4."
+    },
+    {
+      "id": "upper-incubation",
+      "label": "Upper incubation",
+      "when": "21 days after exposure",
+      "zone": "tracing",
+      "text": "WHO's upper incubation figure is 21 days. CDC does not give a separate day count."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Symptoms named by CDC can appear in that window. No separate illness-length day is published."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No single day of death is published. Day 21 is only WHO's upper incubation figure."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "2019 Caranavi outbreak",
+      "years": "2019",
+      "place": "Caranavi, La Paz, Bolivia",
+      "lat": -15.834,
+      "lon": -67.5659,
+      "summary": "CDC says the virus reemerged in Caranavi in 2019, with nine cases and four deaths, including person-to-person spread among some healthcare workers."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About Chapare Hemorrhagic Fever, 22 August 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chapare/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chapare haemorrhagic fever, the Plurinational State of Bolivia, 20 January 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON553",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Identification",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says the virus was first identified in Bolivia in 2003. CDC says that first outbreak was one fatal case in Chapare Province. No city coordinates are used for the province."
+    },
+    {
+      "id": "s2",
+      "label": "Caranavi",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the virus reemerged in Caranavi in 2019, with nine cases and four deaths. The year is not converted into a day count, so the day stays 0."
+    },
+    {
+      "id": "s3",
+      "label": "Later outbreaks",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO lists a 2021 outbreak in La Paz Department with three confirmed cases, two of them fatal, and a 2024 case in the same department. No day span is published."
+    },
+    {
+      "id": "s4",
+      "label": "January 2025",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says Bolivia notified one laboratory-confirmed case on 7 January 2025 and that no secondary cases were known as of 13 January 2025."
+    },
+    {
+      "id": "s5",
+      "label": "Fatality figures",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says about 60 percent of people with the disease die. WHO says 15 to 30 percent of untreated patients, and as high as 67 percent in outbreaks. These figures are not averaged."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Chapare Hemorrhagic Fever, 22 August 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/chapare/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Chapare haemorrhagic fever, the Plurinational State of Bolivia, 20 January 2025",
+        "publisher": "WHO",
+        "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON553",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

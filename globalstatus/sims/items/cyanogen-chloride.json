@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "id": "cyanogen-chloride",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Cyanogen chloride",
+  "class": "Chemical · blood agent",
+  "agent": "cyanogen chloride",
+  "color": "#d946ef",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "blood agent, listed by OPCW as cyanogen chloride (CK)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who are exposed"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "OPCW says blood agents generally enter through inhalation"
+    },
+    {
+      "k": "Incubation",
+      "v": "Wikipedia says injury can be immediate on contact with the eyes or breathing passages"
+    },
+    {
+      "k": "Classification",
+      "v": "OPCW Schedule 3; also listed by OPCW as a blood agent"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "France · 1916"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
+    }
+  ],
+  "overview": "Cyanogen chloride is a chemical OPCW lists as the blood agent CK and as a Schedule 3 chemical. Sartori records French use in October 1916. Later United States weapons that contained it were not used on a World War II battlefield, and a 1945 rocket described by Wikipedia was never deployed.",
+  "affects": "OPCW says blood agents impair the ability of cells to use oxygen and can damage vital organs. Wikipedia says contact can injure the eyes or the breathing passages at once.",
+  "details": "Mario Sartori's 1939 book says the French used cyanogen chloride in October 1916. The Borden Institute chapter says that on 2 February 1918, near the 6th Field Artillery in Hazelle woods, American gunners fired shells the chapter identifies as cyanogen chloride, together with phosgene shells, and that this was the first gas volley between the German and United States armies. The same chapter says the United States Air Force had cyanogen chloride bombs and that none of those chemical weapons were used on the battlefield in World War II. Wikipedia says that by 1945 the United States Army had a cyanogen chloride rocket and that the rocket was never deployed. OPCW lists cyanogen chloride (CK) among blood agents and on Schedule 3. The 7 July 2023 OPCW announcement says declared chemical-weapon stockpiles were verified destroyed, and it does not name cyanogen chloride.",
+  "symptoms": [
+    "Wikipedia lists drowsiness, runny nose, sore throat, and coughing",
+    "Wikipedia lists confusion, nausea, and vomiting",
+    "Wikipedia lists loss of consciousness and convulsions",
+    "OPCW's blood-agent description says the body's use of oxygen is impaired"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "OPCW says blood agents generally enter the body through inhalation",
+    "The opened pages do not describe a person-to-person outbreak"
+  ],
+  "treatment": [
+    "Get away from the source and into fresh air",
+    "Get medical care"
+  ],
+  "protective": [
+    "Leave the area",
+    "Get into fresh air",
+    "Get medical care",
+    "Do not remain in a low or enclosed place where a gas could linger"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "Wikipedia says injury can be immediate on contact with the eyes or breathing passages."
+    },
+    {
+      "id": "early-symptoms",
+      "label": "Early symptoms",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same page lists nose, throat, and coughing symptoms."
+    },
+    {
+      "id": "further-symptoms",
+      "label": "Further symptoms",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The same page lists confusion, nausea, and vomiting."
+    },
+    {
+      "id": "severe-symptoms",
+      "label": "Severe symptoms",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The same page lists loss of consciousness and convulsions."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The opened pages list death among possible results and do not give a rate or a time."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Cyanogen chloride",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cyanogen_chloride",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Schedule 3",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-3",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The War Gases",
+      "publisher": "Internet Archive (Mario Sartori, 1939)",
+      "url": "https://archive.org/stream/The_War_Gases_Chemistry_and_Analysis_Sartori/The_War_Gases_Chemistry_and_Analysis_Sartori_djvu.txt",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History of Chemical Warfare, chapter 2 of Medical Aspects of Chemical Warfare",
+      "publisher": "Borden Institute",
+      "url": "https://medcoe.army.mil/pfw-images/borden/chemwarfare/CHAP2_Pg_09-76.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirms all declared chemical weapons stockpiles verified as destroyed, 7 July 2023",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "German shells",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "On 2 February 1918 the Borden chapter says 25 phosgene or diphosgene shells fell near the 6th Field Artillery in Hazelle woods and were described as fired harmlessly."
+    },
+    {
+      "id": "s2",
+      "label": "American order",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The same page says the first American offensive instruction to attack with gas was issued that day by Major General Bullard."
+    },
+    {
+      "id": "s3",
+      "label": "Cyanogen chloride shells",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The chapter says 80 gas shells were fired at seven German batteries. It identifies them as No. 4 cyanogen chloride and No. 5 phosgene."
+    },
+    {
+      "id": "s4",
+      "label": "French reaction",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The chapter says the French disapproved because the firing was fast and long-lasting."
+    },
+    {
+      "id": "s5",
+      "label": "First volley",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The chapter says this was the first gas volley between the German and United States armies. It gives no casualty count for these shells."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Cyanogen chloride",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cyanogen_chloride",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "What is a Chemical Weapon?",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Schedule 3",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-3",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": [
+      {
+        "country": "France",
+        "lat": 46.23,
+        "lon": 2.21,
+        "status": "reported",
+        "summary": "Sartori says the French used cyanogen chloride in October 1916",
+        "as_of": "1916-10",
+        "source": "The War Gases, Sartori",
+        "destroyed": "ended not stated"
+      },
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Borden says the United States Air Force had cyanogen chloride bombs and that they were not used on a World War II battlefield",
+        "as_of": "1945-05",
+        "source": "History of Chemical Warfare, Borden Institute",
+        "destroyed": "destruction year not stated"
+      }
+    ]
+  }
+}

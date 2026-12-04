@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "id": "powassan-virus",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Powassan virus disease",
+  "class": "Tick-borne viral illness. Not spread in the ordinary way from person to person.",
+  "agent": "Powassan virus",
+  "color": "#f43f5e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Powassan virus disease, a tick-borne viral illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected ticks. Higher risk in older adults, children, and weakened immunity"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected tick. Rare transfusion is also named"
+    },
+    {
+      "k": "Incubation",
+      "v": "Symptoms page, 1 week to 1 month. Clinical page, 1 to 5 weeks. Not merged"
+    },
+    {
+      "k": "Later harm",
+      "v": "Symptoms, approximately half of severe-illness survivors. Clinical, about half of survivors. Not merged"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine and no treating medicine are named on the CDC pages"
+    },
+    {
+      "k": "Classification",
+      "v": "Tick-borne viral illness. Ordinary person-to-person spread is not the route"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Symptoms, approximately 1 out of 10 severe. Clinical, approximately 10 percent neuroinvasive. Not merged"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Powassan virus disease is a tick-borne viral illness that can inflame the brain. CDC pages reviewed in 2026 still describe cases, and reported cases have been increasing. It is not spread in the ordinary way from person to person.",
+  "affects": "The virus can cause fever and headache, and in some people it inflames the brain or its lining. Severe illness is more likely in older adults, children, and people with weakened immune systems. Some survivors have lasting headaches, weakness, or memory problems.",
+  "details": "Powassan virus disease is a viral illness spread by the bite of an infected tick. Many people who are infected do not feel sick. People who do become ill can have fever, headache, vomiting, and weakness, and some develop illness of the brain or its lining. No vaccine or medicine treats it. A symptoms page says approximately 1 out of 10 people with severe illness die, and a clinical page says approximately 10 percent of neuroinvasive cases are fatal.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Vomiting",
+    "Weakness",
+    "Confusion",
+    "Loss of coordination",
+    "Trouble speaking",
+    "Seizures"
+  ],
+  "transmission": [
+    "Bite of an infected tick, the usual route",
+    "Ixodes scapularis often bites people. Ixodes cookei and Ixodes marxi rarely bite people",
+    "Groundhogs, squirrels, mice, and other rodents can infect feeding ticks",
+    "People are dead-end hosts and do not infect ticks that bite them",
+    "Rarely, a blood transfusion, which is not ordinary person-to-person spread"
+  ],
+  "treatment": [
+    "No medicine treats the infection",
+    "Antibiotics do not treat this virus",
+    "Rest, fluids, and pain relief may ease some symptoms",
+    "Severe illness may need supportive care for breathing, fluids, or brain swelling",
+    "The setting word on the about page is not copied"
+  ],
+  "protective": [
+    "No vaccine is available",
+    "Avoid tick bites",
+    "Do not donate blood or bone marrow for 120 days after infection, on the causes page",
+    "Insect-product names are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by the bite of an infected tick. A blood transfusion is a rare route on the causes page."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "Symptoms page: 1 week to 1 month. Clinical page: 1 to 5 weeks."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Many people have no symptoms. Others have fever, headache, vomiting, and weakness. Some develop inflammation of the brain or of the membranes around the brain and spinal cord."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "No medicine treats the infection. Antibiotics do not treat this virus. Rest, fluids, and pain relief may ease symptoms. Severe illness may need supportive care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Symptoms: approximately 1 out of 10 with severe illness die. Clinical: approximately 10 percent of neuroinvasive cases are fatal."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Powassan Virus, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/powassan/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Powassan, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/powassan/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Powassan: Causes and How It Spreads, 15 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/powassan/cause-and-spread/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Signs and Symptoms of Powassan Virus Disease, reviewed 22 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/powassan/hcp/clinical-signs/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Data and Maps for Powassan, 3 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/powassan/data-maps/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The usual route is the bite of an infected tick. People are dead-end hosts. The causes page says the virus does not spread from person to person except rarely by transfusion. Recently infected people should not donate blood or bone marrow for 120 days."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "About page: most United States cases are in the northeast and Great Lakes. Causes page: United States and parts of Russia, with the three tick types mainly in the eastern half of the United States. Data page also names Canada. Not merged. States are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Season and burden",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "About page: late spring through mid-fall. Data page: late spring, early summer, and mid-fall. Not merged. Reported cases have increased. No single year total was opened."
+    },
+    {
+      "id": "s4",
+      "label": "Harm after illness",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Symptoms page: approximately 1 out of 10 people with severe illness die, and approximately half of survivors have long-term problems. Clinical page: approximately 10 percent of neuroinvasive cases are fatal, and about half of survivors have lasting harm. Key points also say about 10 percent. Not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages dated June, July, and October 2026 still describe this illness, and the data page dated 3 June 2026 points to 2026 case reporting. No discovery year or city is on the opened pages. The disease name is not a pin. A West Nile story on the about page is not a Powassan case."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Powassan Virus, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/powassan/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Powassan, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/powassan/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Powassan: Causes and How It Spreads, 15 July 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/powassan/cause-and-spread/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

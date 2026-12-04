@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "id": "ehrlichiosis-anaplasmosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Ehrlichiosis and anaplasmosis",
+  "class": "Tick-borne bacterial illnesses. Not spread in the ordinary way from person to person.",
+  "agent": "Ehrlichia chaffeensis, Ehrlichia ewingii, Ehrlichia muris eauclairensis, and Anaplasma phagocytophilum",
+  "color": "#06b6d4",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Two tick-borne bacterial illnesses, ehrlichiosis and anaplasmosis, kept separate"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected ticks, and many do not remember a bite"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected tick. Tick species differ and are not merged"
+    },
+    {
+      "k": "Incubation",
+      "v": "Public pages say 1 to 2 weeks. Clinical pages say 5 to 14 days. Not merged"
+    },
+    {
+      "k": "Early illness",
+      "v": "The first 5 days are usually mild or moderate, with fever, headache, and muscle aches"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antibiotics can treat both. The medicine name is not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Tick-borne bacterial illnesses. A rare transfusion is not ordinary person-to-person spread"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No death percent on the opened pages. Severe illness and death are described as possible"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Ehrlichiosis and anaplasmosis are separate tick-borne bacterial illnesses. CDC pages reviewed in 2026 still describe both, and the public anaplasmosis page is dated 4 September 2024. Neither illness is spread in the ordinary way from person to person.",
+  "affects": "The bacteria enter through the bite of an infected tick. Early illness in the first 5 days is usually mild or moderate and often includes fever, headache, and muscle aches. If treatment is delayed, breathing failure, bleeding problems, organ failure, or death can follow, and no death percent is given.",
+  "details": "Ehrlichiosis is the general name for illnesses caused by Ehrlichia chaffeensis, Ehrlichia ewingii, or Ehrlichia muris eauclairensis in the United States. Anaplasmosis is a separate illness caused by Anaplasma phagocytophilum. Both spread mainly by the bite of an infected tick, and the named tick species are not one shared list.",
+  "symptoms": [
+    "Fever",
+    "Chills",
+    "Headache",
+    "Muscle aches",
+    "Nausea, vomiting, or diarrhea",
+    "Confusion, named for ehrlichiosis",
+    "Rash, named more often for ehrlichiosis than for anaplasmosis"
+  ],
+  "transmission": [
+    "Ehrlichiosis spreads by the bite of an infected lone star tick or blacklegged tick",
+    "Anaplasmosis spreads by the bite of an infected blacklegged tick or western blacklegged tick",
+    "Those tick lists are not merged into one species",
+    "A rare blood transfusion is named for anaplasmosis and is not ordinary person-to-person spread",
+    "Not by ordinary cough or touch between people"
+  ],
+  "treatment": [
+    "Antibiotics can treat both illnesses",
+    "The named medicine of choice is not copied",
+    "Clinical pages say people treated early may recover quickly",
+    "Medicine names, doses, and course lengths are not copied",
+    "Supportive care may be needed if illness becomes severe"
+  ],
+  "protective": [
+    "Prevent tick bites",
+    "Prevent ticks on pets",
+    "Prevent ticks in the yard",
+    "No vaccine is named on the opened pages",
+    "Insect-product names and percentages are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected mainly by the bite of an infected tick. Many people do not remember a bite."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "Public pages say signs typically begin within 1 to 2 weeks after a tick bite. Clinical pages say within 5 to 14 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Early illness in the first 5 days is usually mild or moderate. Fever, chills, headache, and muscle aches are common. Gut symptoms are named on both public pages."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics can treat both illnesses. The clinical pages say people treated early may recover quickly."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "If treatment is delayed, severe illness can include breathing failure, bleeding problems, organ failure, or death. No death percent is given. Severe anaplasmosis is called rare on its clinical page."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Ehrlichiosis, reviewed 12 November 2026, published 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/ehrlichiosis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Signs and Symptoms of Ehrlichiosis, reviewed 12 November 2026, published 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/ehrlichiosis/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Signs and Symptoms of Ehrlichiosis, reviewed 12 November 2026, published 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/ehrlichiosis/hcp/clinical-signs/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Anaplasmosis, 4 September 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/anaplasmosis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Signs and Symptoms of Anaplasmosis, reviewed and updated 12 November 2026, published 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/anaplasmosis/hcp/clinical-signs/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The main route is the bite of an infected tick. The opened pages do not describe spread by cough or touch. A rare blood transfusion is named for anaplasmosis and is not stored as ordinary person-to-person spread."
+    },
+    {
+      "id": "s2",
+      "label": "Two illnesses",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Ehrlichiosis is the general name for illnesses caused by Ehrlichia chaffeensis, Ehrlichia ewingii, or Ehrlichia muris eauclairensis in the United States. Anaplasmosis is caused by Anaplasma phagocytophilum. The clinical page says the other two Ehrlichia illnesses are typically less severe. Organisms are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Tick lists",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Ehrlichiosis pages name the lone star tick, Amblyomma americanum, and the blacklegged tick, Ixodes scapularis. Anaplasmosis pages name Ixodes scapularis in the eastern United States and the western blacklegged tick, Ixodes pacificus, along the West Coast. Those lists are not merged. States and maps are not pinned."
+    },
+    {
+      "id": "s4",
+      "label": "Rash and age",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The ehrlichiosis public page says up to 1 in 3 people report a rash. The clinical page says rash in up to 60 percent of children and less than 30 percent of adults. Up to and less than are bounds. Anaplasmosis rash is called uncommon. Age-risk lines are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Timing and death",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "Public pages say 1 to 2 weeks. Clinical pages say 5 to 14 days. Those ranges are not merged and weeks are not converted to days. No death percent is given. The anaplasmosis public page is dated 4 September 2024. Other opened pages were reviewed 12 November 2026."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Ehrlichiosis, reviewed 12 November 2026, published 15 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/ehrlichiosis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Signs and Symptoms of Ehrlichiosis, reviewed 12 November 2026, published 15 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/ehrlichiosis/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Signs and Symptoms of Ehrlichiosis, reviewed 12 November 2026, published 15 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/ehrlichiosis/hcp/clinical-signs/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

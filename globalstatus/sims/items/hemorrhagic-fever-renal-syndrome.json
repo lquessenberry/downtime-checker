@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "id": "hemorrhagic-fever-renal-syndrome",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Hemorrhagic fever with renal syndrome",
+  "class": "Hantavirus illness that mainly damages the kidneys",
+  "agent": "Hantaan virus, Dobrava virus, and Puumala virus",
+  "color": "#65a30d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral hemorrhagic fever with kidney injury"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in Europe and Asia with contact with rodents that carry these viruses"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Rodent urine, droppings, or saliva (CDC, 20 May 2024). No dose is published"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is authorised in the EU/EEA (ECDC). CDC says there is no specific treatment"
+    },
+    {
+      "k": "Classification",
+      "v": "Hantaviruses. Hantaan and Dobrava are usually more severe than Puumala on the CDC page"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "This syndrome is a group of similar hantavirus illnesses that CDC says are found mostly in Europe and Asia. CDC pages dated in May 2024 still describe the illness.",
+  "affects": "CDC says the illness can cause low blood pressure, shock, bleeding from leaky blood vessels, and acute kidney failure. ECDC says the illness has been described in phases, including fever, low blood pressure, low urine, then more urine, then a long recovery, and that those phases can overlap. This card does not describe clotting chemistry.",
+  "details": "Hemorrhagic fever with renal syndrome is a kidney illness caused by several hantaviruses. CDC's page dated 13 May 2024 says Hantaan and Dobrava infections are usually severe, and that Puumala infection is usually more moderate. A CDC clinician page dated 20 May 2024 says the viruses spread from rodents through urine, feces, and saliva. ECDC says Puumala virus usually causes a milder illness called nephropathia epidemica, and that Dobrava virus illness is generally severe.",
+  "symptoms": [
+    "Intense headache",
+    "Back and abdominal pain",
+    "Fever and chills",
+    "Nausea",
+    "Blurred vision",
+    "Flushed face, red eyes, or a rash",
+    "Low blood pressure and shock",
+    "Acute kidney failure"
+  ],
+  "transmission": [
+    "CDC says people are infected by rodents through urine, feces, or saliva",
+    "CDC says a bite or scratch from a rodent can also spread these viruses, and that this is rare",
+    "ECDC says the main route is breathing in dust from rodent urine, feces, or saliva",
+    "CDC's About page says Andes virus is the only hantavirus known to spread from person to person",
+    "ECDC says person-to-person spread has been shown for Andes virus, not for these three"
+  ],
+  "treatment": [
+    "CDC's About page says there is no specific treatment",
+    "CDC says patients should receive supportive care, including rest, hydration, and care for symptoms",
+    "CDC says some patients may need dialysis when the kidneys fail",
+    "ECDC says treatment is mainly supportive, including fluids and dialysis for severe kidney failure",
+    "Drug names in the clinician page and in ECDC are not copied"
+  ],
+  "protective": [
+    "CDC says avoid contact with rodent urine, droppings, saliva, and nesting materials",
+    "CDC says seal holes that let rodents into a home and clean up food that attracts them",
+    "ECDC says prevention focuses on rodent control and avoiding rodent excreta",
+    "Cleaning recipes and equipment lists in those pages are not copied",
+    "No opened page says these three viruses have been eradicated"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "Infection follows contact with a rodent or its urine, droppings, or saliva. No dose is published."
+    },
+    {
+      "id": "usual-start",
+      "label": "Usual start",
+      "when": "7–14 days after exposure",
+      "zone": "site",
+      "text": "CDC says symptoms usually start within 1 to 2 weeks. Seven and 14 days are those weeks converted and labeled."
+    },
+    {
+      "id": "rare-late-start",
+      "label": "Rare late start",
+      "when": "56 days after exposure",
+      "zone": "exposure",
+      "text": "CDC says symptoms rarely take up to 8 weeks. Fifty-six days is that figure converted and labeled."
+    },
+    {
+      "id": "other-range-not-used",
+      "label": "Other range not used",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "ECDC says about 3 weeks, with a range from 10 days to 6 weeks."
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says complete recovery can take weeks to months. Months are not converted into a day count."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Hantavirus, 13 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hantavirus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinician Brief: Hemorrhagic Fever with Renal Syndrome, 20 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hantavirus/hcp/clinical-overview/hfrs.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Factsheet on orthohantavirus infections",
+      "publisher": "European Centre for Disease Prevention and Control",
+      "url": "https://www.ecdc.europa.eu/en/infectious-disease-topics/hantavirus-infection/factsheet-orthohantavirus-infections",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "A Brief History of Bunyaviral Family Hantaviridae, 28 February 2023",
+      "publisher": "Diseases, via PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10047430/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Hantaan recognition",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A 2023 history paper says antigen was shown in striped field mice in South Korea in 1976, and its abstract says Hantaan virus was discovered as a cause of this syndrome in 1978. Those years are not averaged."
+    },
+    {
+      "id": "s2",
+      "label": "Dobrava and Puumala",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "ECDC says Dobrava virus causes severe illness and Puumala virus usually causes milder nephropathia epidemica. No single discovery year for either virus is on the opened pages."
+    },
+    {
+      "id": "s3",
+      "label": "Current illness",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "CDC pages dated 13 May 2024 and 20 May 2024 still describe the syndrome. ECDC says Europe reports cases, mostly Puumala virus, with fewer Dobrava cases."
+    },
+    {
+      "id": "s4",
+      "label": "Fatality figures",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "CDC's About page says 5 to 15 percent of Hantaan and Dobrava cases are fatal and that under 1 percent die from Puumala. The clinician page says up to 15 percent for Hantaan. ECDC says 10 to 12 percent for Dobrava. These are not averaged, and up to or under figures are not stored as rates."
+    },
+    {
+      "id": "s5",
+      "label": "Person-to-person",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC's About page and ECDC say person-to-person spread has been shown for Andes virus. The HFRS clinician page says spread between people may occur but is extremely rare. Those statements are not averaged."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Hantavirus, 13 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hantavirus/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinician Brief: Hemorrhagic Fever with Renal Syndrome, 20 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hantavirus/hcp/clinical-overview/hfrs.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Factsheet on orthohantavirus infections",
+        "publisher": "European Centre for Disease Prevention and Control",
+        "url": "https://www.ecdc.europa.eu/en/infectious-disease-topics/hantavirus-infection/factsheet-orthohantavirus-infections",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

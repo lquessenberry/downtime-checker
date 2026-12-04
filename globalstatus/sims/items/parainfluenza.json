@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "id": "parainfluenza",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Human parainfluenza virus",
+  "class": "Common respiratory virus that is usually mild and can cause croup or pneumonia.",
+  "agent": "Human parainfluenza virus",
+  "color": "#0f766e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Human parainfluenza virus, four types of a common respiratory virus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone; severe illness is more likely in infants, older adults, and people with weak immunity"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Droplets, close contact, or a contaminated surface then the face"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC: generally 2 to 6 days; healthdirect: on average 3 to 5 days"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine and no specific antiviral treatment"
+    },
+    {
+      "k": "Classification",
+      "v": "Common respiratory virus that can cause croup, bronchiolitis, and pneumonia"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Human parainfluenza viruses usually cause a mild cold-like illness. In children they are a common cause of croup, and they can also cause bronchiolitis, bronchitis, or pneumonia. They still spread from person to person, and there is no vaccine.",
+  "affects": "CDC says the viruses can infect the nose, throat, windpipe, and lungs. In children the upper airway can swell and cause a barking cough, hoarseness, or noisy breathing. The illness can also inflame the small airways or infect the lungs.",
+  "details": "Clinical Microbiology Reviews says human parainfluenza viruses were first discovered in the late 1950s, and that in 1959 a fourth virus was found and the group was named, but that decade is not a single year and no country is named. A CDC page dated 27 January 2026 says they usually cause mild cold-like illness, symptoms generally appear 2 to 6 days after infection, and there is no specific antiviral treatment and no vaccine. Clinical Microbiology Reviews gives an estimate of about 18,000 hospitalizations a year in the United States among infants and children for lower respiratory illness caused by type 3, and that estimate is not a case fatality rate. The illness is still circulating as of 2026 because CDC pages dated January 2026 still describe current infection, and there is no vaccine.",
+  "symptoms": [
+    "Fever",
+    "Runny nose",
+    "Cough",
+    "Sneezing",
+    "Sore throat",
+    "Barking cough",
+    "Hoarseness",
+    "Wheezing"
+  ],
+  "transmission": [
+    "CDC says it spreads through the air when an infected person coughs or sneezes",
+    "It also spreads by close contact, such as touching or shaking hands",
+    "Touching a contaminated surface and then the mouth, nose, or eyes can spread it",
+    "CDC says people are most contagious during the early stage of illness",
+    "People can be infected more than once, and later illnesses are often milder"
+  ],
+  "treatment": [
+    "CDC says there is no specific antiviral treatment",
+    "Most people recover on their own with rest and fluids",
+    "Antibiotics do not treat the virus",
+    "CDC says one pain and fever medicine must not be given to children",
+    "Drug names are not copied"
+  ],
+  "protective": [
+    "Wash hands and try not to touch the face",
+    "Cover coughs and sneezes",
+    "Stay home when sick",
+    "Clean surfaces that people touch often",
+    "CDC says there is no vaccine that prevents this infection"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says the virus spreads by coughs, sneezes, close contact, or a contaminated surface and then the face."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC says symptoms generally appear in 2 to 6 days. healthdirect says on average 3 to 5 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Most people recover on their own."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says there is no specific antiviral treatment. Serious illness may need care to make breathing easier."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No opened page gives a case fatality rate. A type 3 hospitalization estimate is not used as a death rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Human Parainfluenza Viruses, 27 January 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/parainfluenza/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Human Parainfluenza Viruses, 27 January 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/parainfluenza/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Parainfluenza Viruses, April 2003",
+      "publisher": "Clinical Microbiology Reviews",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC153148/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Parainfluenza, reviewed 19 August 2024",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/001370.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Human parainfluenza viruses (HPIVs), last reviewed March 2025",
+      "publisher": "healthdirect",
+      "url": "https://www.healthdirect.gov.au/conditions/viral-infections/human-parainfluenza-viruses-hpivs",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Discovery",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Clinical Microbiology Reviews says the viruses were first discovered in the late 1950s. That decade is not a single year, and no country or city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Naming",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The same review says that in 1959 a fourth virus was found and the name parainfluenza viruses was created. That year is not used as the first discovery year."
+    },
+    {
+      "id": "s3",
+      "label": "Seasons",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says type 1 and type 2 illness is more common in the fall, and type 3 illness is more common in spring and early summer. MedlinePlus says infections are most common in fall and winter. Those statements are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Repeat infection",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says most children ages 5 and older have antibodies against type 3, and approximately 75 percent have antibodies against types 1 and 2. People can still be infected again."
+    },
+    {
+      "id": "s5",
+      "label": "Current illness",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages dated 27 January 2026 still describe these viruses as common current infections. There is no vaccine, and the viruses still spread from person to person."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Human Parainfluenza Viruses, 27 January 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/parainfluenza/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Human Parainfluenza Viruses, 27 January 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/parainfluenza/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Parainfluenza Viruses, April 2003",
+        "publisher": "Clinical Microbiology Reviews",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC153148/",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

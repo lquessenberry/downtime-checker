@@ -169,6 +169,117 @@
     });
   }
 
+  // First switch in every category: ALL plus the category name. It turns every
+  // layer in that category on, or off when they are already all on. It is not a
+  // map layer, so it uses data-cat-all instead of data-layer-toggle.
+  var CAT_MEMBER = "[data-layer-toggle], [data-xl-toggle], [data-sdr-toggle], [data-cf-toggle], [data-lc-toggle], [data-sim-toggle]";
+
+  function categoryMembers(group) {
+    return group ? group.querySelectorAll(CAT_MEMBER) : [];
+  }
+  function memberIsOn(btn) {
+    return btn.getAttribute("aria-pressed") === "true";
+  }
+  // Disease and chemical simulators cannot stay on together with the nuke
+  // simulator. The All switch follows the layers that can stay on together.
+  function categoryAllOn(group) {
+    var list = categoryMembers(group);
+    var tracked = 0;
+    var onCount = 0;
+    var i;
+    for (i = 0; i < list.length; i += 1) {
+      if (list[i].hasAttribute("data-sim-toggle")) continue;
+      tracked += 1;
+      if (memberIsOn(list[i])) onCount += 1;
+    }
+    if (tracked) return onCount === tracked;
+    var simOn = 0;
+    for (i = 0; i < list.length; i += 1) if (memberIsOn(list[i])) simOn += 1;
+    return list.length > 0 && simOn === list.length;
+  }
+  function setMember(btn, on) {
+    if (memberIsOn(btn) === Boolean(on)) return;
+    if (btn.hasAttribute("data-layer-toggle")) {
+      var fn = root.GsaMap && root.GsaMap.setLayer;
+      if (fn) fn(btn.getAttribute("data-layer-toggle"), Boolean(on), { fly: false });
+      return;
+    }
+    btn.click();
+  }
+  function toggleCategory(groupId) {
+    var group = document.getElementById(groupId);
+    if (!group) return;
+    var list = categoryMembers(group);
+    if (!list.length) return;
+    var turnOn = !categoryAllOn(group);
+    var i;
+    for (i = 0; i < list.length; i += 1) {
+      if (turnOn && list[i].hasAttribute("data-sim-toggle")) continue;
+      setMember(list[i], turnOn);
+    }
+    syncCategoryAll();
+  }
+  function syncCategoryAll() {
+    var groups = document.querySelectorAll(".rail .layer-group");
+    var i, j;
+    for (i = 0; i < groups.length; i += 1) {
+      var group = groups[i];
+      var list = categoryMembers(group);
+      var tracked = 0;
+      var onCount = 0;
+      var anyOn = 0;
+      for (j = 0; j < list.length; j += 1) {
+        var pressed = memberIsOn(list[j]);
+        if (pressed) anyOn += 1;
+        if (list[j].hasAttribute("data-sim-toggle")) continue;
+        tracked += 1;
+        if (pressed) onCount += 1;
+      }
+      var allOn = tracked ? onCount === tracked : (list.length > 0 && anyOn === list.length);
+      var label = anyOn ? String(anyOn) : "—";
+      var buttons = document.querySelectorAll('[data-cat-all="' + group.id + '"], [data-welcome-cat-all="' + group.id + '"]');
+      for (j = 0; j < buttons.length; j += 1) {
+        buttons[j].classList.toggle("on", allOn);
+        buttons[j].setAttribute("aria-pressed", allOn ? "true" : "false");
+      }
+      var counts = document.querySelectorAll('[data-cat-all-count="' + group.id + '"]');
+      for (j = 0; j < counts.length; j += 1) if (counts[j].textContent !== label) counts[j].textContent = label;
+    }
+  }
+  function allRailButton(groupId, title) {
+    return '<button type="button" class="layer" data-cat-all="' + escText(groupId) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
+      '<span class="layer-name"><span class="swatch" style="background:#e2e8f0"></span> ' + escText("ALL " + title) + '</span>' +
+      '<span class="layer-meta"><em data-cat-all-count="' + escText(groupId) + '">—</em><span class="switch" aria-hidden="true"></span></span></button>';
+  }
+  function allPickerButton(p) {
+    if (!p || !p.group) return "";
+    return '<button type="button" class="welcome-cat-all" data-welcome-cat-all="' + escText(p.group) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
+      '<span class="welcome-layer-name">' + escText("ALL " + p.title) + '</span>' +
+      '<span class="switch" aria-hidden="true"></span></button>';
+  }
+  function installCategoryAll() {
+    var groups = document.querySelectorAll(".rail .layer-group");
+    var i;
+    for (i = 0; i < groups.length; i += 1) {
+      var g = groups[i];
+      if (g.querySelector("[data-cat-all]")) continue;
+      var span = g.querySelector(".layer-group-head span");
+      var title = span ? span.textContent.replace(/\s+/g, " ").trim() : "LAYERS";
+      var summary = g.querySelector("summary");
+      if (!summary) continue;
+      summary.insertAdjacentHTML("afterend", allRailButton(g.id, title));
+    }
+    if (!installCategoryAll.bound) {
+      installCategoryAll.bound = true;
+      document.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest && ev.target.closest("[data-cat-all]");
+        if (!b) return;
+        ev.preventDefault();
+        toggleCategory(b.getAttribute("data-cat-all"));
+      });
+    }
+  }
+
   // EXTRA LAYERS (extra-layers.js): the sidebar group's sub-groups, each collapsible,
   // each layer with its own switch (data-welcome-xl). Read from the page like the rest.
   function xlChoices(p) {
@@ -251,7 +362,7 @@
       var catName = strong ? strong.textContent.toLowerCase() : "";
       var drop = cats[i].querySelector(".welcome-drop");
       var hits = 0;
-      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc]");
+      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc], [data-welcome-cat-all]");
       for (j = 0; j < layers.length; j += 1) {
         var sub = layers[j].closest(".welcome-xsub");
         var subText = (head && head.querySelector("em") && head.querySelector("em").textContent) || "";
@@ -331,6 +442,7 @@
             '<span class="switch" aria-hidden="true"></span></button>';
         }).join("");
       }
+      items = allPickerButton(p) + items;
       items += xlChoices(p);
       if (p.sdr) items += root.GsaSdr && root.GsaSdr.pickerHtml ? root.GsaSdr.pickerHtml() : "";
       if (p.community) items += root.GsaCommunity && root.GsaCommunity.pickerHtml ? root.GsaCommunity.pickerHtml() : "";
@@ -366,6 +478,12 @@
       if (root.performance.now() - openedAt < 450) return;
       // The SDR category's own controls are handled by sdr-popup.js.
       if (event.target.closest("[data-sdr-ui], [data-welcome-sdr], [data-cf-ui], [data-welcome-cf]")) { stopSpin(); return; }
+      var allBtn = event.target.closest("[data-welcome-cat-all]");
+      if (allBtn) {
+        stopSpin();
+        toggleCategory(allBtn.getAttribute("data-welcome-cat-all"));
+        return;
+      }
       var gridBtn = event.target.closest("[data-welcome-grid]");
       if (gridBtn) {
         if (typeof hooks.openGridTester === "function") hooks.openGridTester();
@@ -374,7 +492,13 @@
       var hzBtn = event.target.closest("[data-welcome-hz]");
       if (hzBtn) {
         stopSpin();
-        if (root.GsaHazardSim) root.GsaHazardSim.setActive(hzBtn.dataset.welcomeHz, !root.GsaHazardSim.isOn(hzBtn.dataset.welcomeHz));
+        if (root.GsaHazardSim) {
+          var hzOn = !root.GsaHazardSim.isOn(hzBtn.dataset.welcomeHz);
+          root.GsaHazardSim.setActive(hzBtn.dataset.welcomeHz, hzOn);
+          // The docked card covers the left of the map, and on a phone it covers the map.
+          // Leave it open and the first click never places a case.
+          if (hzOn) close();
+        }
         syncSwitches();
         return;
       }
@@ -559,6 +683,7 @@
     ));
   }
   function syncCategoryIcons() {
+    syncCategoryAll();
     if (!box) return;
     var cats = box.querySelectorAll(".welcome-cat");
     var i, r;
@@ -802,6 +927,7 @@
     hooks.openGridTester = opts.openGridTester || hooks.openGridTester;
     hooks.syncGridTester = opts.syncGridTester || hooks.syncGridTester;
     hooks.syncLayers = opts.syncLayers || hooks.syncLayers;
+    installCategoryAll();
     build();
     var buttons = document.querySelectorAll("[data-welcome-open]");
     for (var i = 0; i < buttons.length; i += 1) {

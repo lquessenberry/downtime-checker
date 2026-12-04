@@ -19,9 +19,11 @@
   // Outer illustrative extent for an item's "timeline_extent". Never shown as a number.
   var EXTENT_KM = { local: 7, regional: 140 };
   var GROW_MS = 1500; // ring animation between steps
+  var PLAY_MS = GROW_MS + 120; // wait until the ring animation finishes, then advance
+  var MAX_DAYS = 365 * 5; // same contact-branching formula, played out to five years
   // Markers skip the depth test only when the camera is near, so far-side ones stay hidden behind the globe.
   var NEAR_NO_DEPTH = 1.2e6;
-  var CATALOG_URL = "/sims/catalog.json?v=20261129b2";
+  var CATALOG_URL = "/sims/catalog.json?v=20261203c1";
   var URLISH = /(https?:\/\/|www\.)\S*/gi;
   var ICONS = {
     disease: '<circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/>',
@@ -43,6 +45,12 @@
     sel: { disease: null, chembio: null },
     care: {}, // item id -> model care option (e.g. treated / untreated)
     runs: {}, // cached model runs
+    spanDays: 14, // 0 keeps the item's saved stages. Otherwise play this many days.
+    stepDays: 1,
+    playing: false,
+    listOpen: false, // true while the Choose disease / Choose weapon menu is open
+    pop: null,
+    popSeq: 0,
     group: { disease: "disease", chembio: "chemical" },
     origin: null,
     step: 0,
@@ -139,8 +147,13 @@
       '<div class="effects-hud-head"><h2 id="hz-title"></h2>' +
       '<button type="button" id="hz-close" class="pin-card-close" aria-label="Close">×</button></div>' +
       '<p class="effects-lede" id="hz-lede"></p>' +
-      '<div class="hz-tabs" id="hz-tabs" role="tablist"></div>' +
-      '<div class="hz-list" id="hz-list"></div>' +
+      '<div class="hz-drop" id="hz-drop">' +
+      '  <button type="button" class="hz-drop-btn" id="hz-drop-btn" aria-expanded="false" aria-controls="hz-drop-menu">' +
+      '    <span id="hz-drop-label" class="hz-drop-label">Choose disease</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
+      '  <div class="hz-drop-menu" id="hz-drop-menu" hidden>' +
+      '    <div class="hz-tabs" id="hz-tabs" role="tablist"></div>' +
+      '    <div class="hz-list" id="hz-list"></div>' +
+      "  </div></div>" +
       '<div class="hz-detail" id="hz-detail" hidden>' +
       '  <dl class="hz-facts" id="hz-facts"></dl>' +
       '  <div class="hz-actions">' +
@@ -153,10 +166,12 @@
       '      <button type="button" role="tab" class="hz-seg" data-hz-seq="person">Person</button>' +
       '      <button type="button" role="tab" class="hz-seg" data-hz-seq="spread">Spread</button></div>' +
       '    <div class="hz-stage-head"><span id="hz-stages-title"></span>' +
-      '      <span class="hz-nav"><button type="button" class="hz-play hz-arrow" id="hz-prev" aria-label="Previous stage">‹</button>' +
+      '      <span class="hz-nav"><button type="button" class="hz-play" id="hz-run" hidden>Play</button>' +
+      '      <button type="button" class="hz-play hz-arrow" id="hz-prev" aria-label="Previous stage">‹</button>' +
       '      <span class="hz-step-count" id="hz-step-count"></span>' +
       '      <button type="button" class="hz-play hz-arrow" id="hz-next" aria-label="Next stage">›</button></span></div>' +
       '    <div class="hz-chips hz-steps" id="hz-chips" role="tablist"></div>' +
+      '    <div class="hz-span" id="hz-span" hidden></div>' +
       '    <div class="hz-care" id="hz-care" role="group" aria-label="Care" hidden></div>' +
       '    <div class="hz-counter" id="hz-counter" aria-live="polite" hidden></div>' +
       '    <div class="hz-stage-text" id="hz-stage-text" aria-live="polite"></div>' +
@@ -198,8 +213,9 @@
     $("hz-card-close").addEventListener("click", hideCard);
     $("hz-about").addEventListener("click", function () { var it = current(); if (it) openAbout(it); });
     $("hz-clear").addEventListener("click", function () { clearOrigin(); renderHud(); });
-    $("hz-prev").addEventListener("click", function () { stepBy(-1); });
-    $("hz-next").addEventListener("click", function () { stepBy(1); });
+    $("hz-run").addEventListener("click", function () { togglePlay(); });
+    $("hz-prev").addEventListener("click", function () { stopPlay(); stepBy(-1); });
+    $("hz-next").addEventListener("click", function () { stopPlay(); stepBy(1); });
     $("hz-seq").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-seq]");
       if (b) setSeq(b.getAttribute("data-hz-seq"));
@@ -219,18 +235,39 @@
       var b = e.target.closest("[data-hz-group]");
       if (!b || !st.mode) return;
       st.group[st.mode] = b.getAttribute("data-hz-group");
-      var first = itemsFor(st.mode, st.group[st.mode])[0];
-      if (first) selectItem(first.id); else renderHud();
+      st.listOpen = true;
+      renderHud();
+    });
+    $("hz-drop-btn").addEventListener("click", function () {
+      st.listOpen = !st.listOpen;
+      renderHud();
+    });
+    document.addEventListener("click", function (e) {
+      var drop = $("hz-drop");
+      if (!drop || !st.listOpen) return;
+      if (e.target && (drop.contains(e.target) || !e.target.isConnected)) return;
+      st.listOpen = false;
+      renderHud();
     });
     $("hz-list").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-item]");
-      if (b) selectItem(b.getAttribute("data-hz-item"));
+      if (!b) return;
+      st.listOpen = false;
+      var hud = $("hz-hud");
+      if (hud) hud.scrollTop = 0;
+      selectItem(b.getAttribute("data-hz-item"));
     });
     $("hz-care").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-care]");
       var it = current();
       if (!b || !it) return;
       setCare(it, b.getAttribute("data-hz-care"));
+    });
+    $("hz-span").addEventListener("click", function (e) {
+      var span = e.target.closest("[data-hz-span]");
+      if (span) { setSpan(Number(span.getAttribute("data-hz-span"))); return; }
+      var inc = e.target.closest("[data-hz-inc]");
+      if (inc) setInc(Number(inc.getAttribute("data-hz-inc")));
     });
     $("hz-counter").addEventListener("click", function (e) {
       if (!e.target.closest("[data-hz-model]")) return;
@@ -291,6 +328,25 @@
     renderHud();
   }
 
+  function revealInMenu(menu, el) {
+    if (!menu || !el) return;
+    var menuRect = menu.getBoundingClientRect();
+    var itemRect = el.getBoundingClientRect();
+    if (itemRect.top < menuRect.top) menu.scrollTop -= menuRect.top - itemRect.top;
+    else if (itemRect.bottom > menuRect.bottom) menu.scrollTop += itemRect.bottom - menuRect.bottom;
+  }
+  function selectionHtml() {
+    var noun = st.mode === "disease" ? "disease" : "weapon";
+    var entry = (st.mode && st.sel[st.mode]) ? catalogEntry(st.sel[st.mode]) : null;
+    var name = entry && entry.name;
+    var sub = (entry && entry.class) || "";
+    if (!name) {
+      var it = current();
+      if (it && it.name) name = it.name;
+    }
+    if (!name) return "Choose " + noun;
+    return "<strong>" + esc(name) + "</strong>" + (sub ? "<em>" + esc(sub) + "</em>" : "");
+  }
   function renderHud() {
     var hud = $("hz-hud");
     if (!hud) return;
@@ -302,6 +358,7 @@
     }
     hud.hidden = st.hudClosed;
     hud.classList.toggle("has-origin", Boolean(st.origin));
+    hud.classList.toggle("is-picked", Boolean(st.sel[st.mode]));
     if (reopen) {
       reopen.hidden = !st.hudClosed;
       reopen.innerHTML = svg(st.mode, "nuke-mark");
@@ -311,19 +368,31 @@
     $("hz-title").innerHTML = svg(st.mode, "nuke-mark") + " " + esc(modeInfo ? modeInfo.title : st.mode === "disease" ? "Global Disease Simulator" : "Chemical & Biological Weapons Simulator");
     $("hz-disc").textContent = disclaimer();
     if (st.error) {
+      hud.classList.remove("is-picked");
+      $("hz-lede").hidden = false;
       $("hz-lede").textContent = st.error;
+      if ($("hz-drop-menu")) $("hz-drop-menu").hidden = true;
+      $("hz-tabs").hidden = true;
       $("hz-tabs").innerHTML = "";
+      $("hz-list").hidden = true;
       $("hz-list").innerHTML = "";
       $("hz-detail").hidden = true;
       return;
     }
     if (!st.catalog) {
+      $("hz-lede").hidden = false;
       $("hz-lede").textContent = "Loading…";
       return;
     }
     $("hz-lede").textContent = modeInfo ? modeInfo.lede : "";
     var groups = (modeInfo && modeInfo.groups) || [];
     var g = st.group[st.mode];
+    var picked = Boolean(st.sel[st.mode]);
+    $("hz-lede").hidden = picked;
+    var menu = $("hz-drop-menu");
+    if (menu) menu.hidden = !st.listOpen;
+    if ($("hz-drop-btn")) $("hz-drop-btn").setAttribute("aria-expanded", st.listOpen ? "true" : "false");
+    if ($("hz-drop-label")) $("hz-drop-label").innerHTML = selectionHtml();
     $("hz-tabs").hidden = groups.length < 2;
     $("hz-tabs").innerHTML = groups.length < 2 ? "" : groups.map(function (gr) {
       var n = itemsFor(st.mode, gr.id).length;
@@ -332,14 +401,19 @@
     }).join("");
     var list = itemsFor(st.mode, groups.length < 2 ? null : g);
     var sel = st.sel[st.mode];
+    $("hz-list").hidden = false;
     $("hz-list").innerHTML = list.length ? list.map(function (e) {
       return '<button type="button" class="hz-item' + (e.id === sel ? " on" : "") + '" data-hz-item="' + attr(e.id) + '" aria-pressed="' + (e.id === sel) + '">' +
         "<strong>" + esc(e.name) + "</strong><em>" + esc(e.class || "") + "</em></button>";
     }).join("") : '<p class="hz-empty">Coming in a later phase.</p>';
+    if (st.listOpen && menu) revealInMenu(menu, menu.querySelector(".hz-item.on"));
     var it = current();
-    var showDetail = Boolean(it) && list.some(function (e) { return e.id === sel; });
-    $("hz-detail").hidden = !showDetail;
-    if (!showDetail) return;
+    if (!it) {
+      if (st.sel[st.mode]) return;
+      $("hz-detail").hidden = true;
+      return;
+    }
+    $("hz-detail").hidden = false;
     $("hz-facts").innerHTML = (it.facts || []).map(function (f) {
       return "<div><dt>" + esc(f.k) + "</dt><dd>" + esc(f.v) + "</dd></div>";
     }).join("");
@@ -384,14 +458,33 @@
       $("hz-stage-text").innerHTML = '<p class="hz-when">' + esc(ps.label) + (ps.when ? " · " + esc(ps.when) : "") + "</p><p>" + esc(ps.text) + "</p>";
       $("hz-care").hidden = true;
       $("hz-counter").hidden = true;
+      if ($("hz-span")) $("hz-span").hidden = true;
+      if ($("hz-run")) $("hz-run").hidden = true;
       $("hz-timeline-note").textContent = "One patient's course, for general public-health education only. It does not change the rings; switch to Spread for the map.";
       return;
     }
     $("hz-stages-title").textContent = plain(it.timeline_title || "Over time");
+    var runBtn = $("hz-run");
+    if (runBtn) {
+      var canPlay = spreads(it) && steps.length > 1 && st.seq !== "person";
+      runBtn.hidden = !canPlay;
+      runBtn.disabled = !st.origin;
+      runBtn.textContent = st.playing ? "Pause" : "Play";
+      runBtn.setAttribute("aria-pressed", st.playing ? "true" : "false");
+    }
     $("hz-prev").disabled = !st.origin || st.step <= 0;
     $("hz-next").disabled = !st.origin || st.step >= steps.length - 1;
     $("hz-step-count").textContent = st.origin && steps.length ? (st.step + 1) + " / " + steps.length : "";
-    $("hz-chips").innerHTML = steps.map(function (s, i) {
+    var chipIdx = steps.map(function (s, i) { return i; });
+    if (chipIdx.length > 16) {
+      var around = {};
+      around[0] = true;
+      around[chipIdx.length - 1] = true;
+      for (var ci = Math.max(0, st.step - 2); ci <= Math.min(chipIdx.length - 1, st.step + 2); ci += 1) around[ci] = true;
+      chipIdx = chipIdx.filter(function (i) { return around[i]; });
+    }
+    $("hz-chips").innerHTML = chipIdx.map(function (i) {
+      var s = steps[i];
       var on = st.origin && i === st.step;
       var done = st.origin && i < st.step;
       return '<button type="button" role="tab" class="hz-chip hz-step' + (on ? " on" : "") + (done ? " done" : "") + '" data-hz-step="' + i + '" aria-selected="' + Boolean(on) + '"' + (st.origin ? "" : " disabled") + ">" +
@@ -411,18 +504,29 @@
       return '<button type="button" class="hz-tab' + (on ? " on" : "") + '" data-hz-care="' + attr(k) + '" aria-pressed="' + on + '">' + esc(it.model.care[k].label || k) + "</button>";
     }).join("");
     var cnt = $("hz-counter");
+    renderSpan(it);
     if (spreads(it)) {
       var c = st.origin ? counterAt(it) : counterAt(it, 0);
       cnt.hidden = false;
       cnt.innerHTML =
         '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + esc(c ? c.deaths : "0") + "</strong></span>" +
-        "<span><em>Infections</em><strong>" + esc(c ? c.infections : "1") + "</strong></span></div>" +
-        '<p class="hz-counter-label">' + (st.origin ? esc(stepWhen(it, stepOf(it))) + " · " : "") + esc(it.model.label || "Illustrative estimate from a simple spread model, not a prediction") + "</p>" +
+        "<span><em>Infections</em><strong>" + esc(c ? c.infections : "1") + "</strong></span>" +
+        (c && c.spread ? "<span><em>New this step</em><strong>" + esc(c.spread) + "</strong></span>" : "") + "</div>" +
+        (c && c.cfr != null ? '<p class="hz-counter-label">Fatality ' + Math.round(c.cfr * 100) + "% · spread rate C " + (Math.round(c.C0 * 100) / 100) + "</p>" : "") +
+        '<p class="hz-counter-label">' + esc(popNote(it)) + (st.origin ? " · " + esc(stepWhen(it, stepOf(it))) + " · " : "") + esc(it.model.label || "Illustrative estimate from a simple spread model, not a prediction") + "</p>" +
         '<button type="button" class="hz-linkbtn" data-hz-model>How this estimate works</button>';
     } else if (it.model && it.model.type === "none") {
+      var rate = areaDeathRate(it);
+      var deaths = areaDeaths(it, rate);
+      var inside = areaInside(it);
       cnt.hidden = false;
-      cnt.innerHTML = '<p class="hz-counter-c0">' + esc(it.model.label || "Does not spread person to person (C = 0)") + "</p>" +
-        '<button type="button" class="hz-linkbtn" data-hz-model>Why there is no count</button>';
+      cnt.innerHTML =
+        '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + esc(deaths || "—") + "</strong></span>" +
+        "<span><em>Death rate</em><strong>" + esc(rateShort(rate)) + "</strong></span>" +
+        "<span><em>In this area</em><strong>" + esc(inside || "—") + "</strong></span></div>" +
+        '<p class="hz-counter-label">Death rate: ' + esc(rate ? rate.text : "This file does not store a death rate.") + "</p>" +
+        '<p class="hz-counter-label">' + esc(areaDeathNote(it, rate)) + "</p>" +
+        '<button type="button" class="hz-linkbtn" data-hz-model>How this death rate works</button>';
     } else {
       cnt.hidden = true;
       cnt.innerHTML = "";
@@ -466,6 +570,7 @@
     var html =
       '<p class="hz-card-kicker">' + esc(it.class) + "</p>" +
       "<h3>Overview</h3><p>" + esc(it.overview) + "</p>" +
+      (it.details ? "<h3>Background</h3><p>" + esc(it.details) + "</p>" : "") +
       "<h3>How it affects people</h3><p>" + esc(it.affects) + "</p>" +
       listHtml("Signs and symptoms", it.symptoms) +
       listHtml(it.stages_title || "How it unfolds", (it.stages || []).map(function (s) { return s.label + " (" + s.when + "): " + s.text; })) +
@@ -514,9 +619,16 @@
         listHtml("Assumptions", m.assumptions) +
         sourcesHtml({ sources: m.sources || [] });
     } else {
-      html = '<p class="hz-card-kicker">' + esc(it.name) + "</p><p><strong>" + esc(m.label || "Does not spread person to person (C = 0)") + "</strong></p><p>" + esc(m.note || "") + "</p>";
+      var rate = areaDeathRate(it);
+      html = '<p class="hz-card-kicker">' + esc(it.name) + "</p><p><strong>" + esc(m.label || "Does not spread person to person (C = 0)") + "</strong></p>" +
+        "<h3>Death rate</h3><p>" + esc(rate ? rate.text : "This file does not store a death rate.") + "</p>" +
+        "<h3>Blast area</h3><p>The death figure uses the people inside the smallest ring, the release area. It does not run a week, month, or year spread. " +
+        (rate && rate.kind !== "words"
+          ? "Deaths are that headcount times the percent stored in this file."
+          : "Where the file does not give one percent for everyone in that ring, the people count is not turned into deaths.") +
+        "</p><p>" + esc(m.note || "") + "</p>";
     }
-    showCard("How this estimate works", it.color, html);
+    showCard(m.type === "contact-branching" ? "How this estimate works" : "How this death rate works", it.color, html);
   }
   function setCare(it, key) {
     if (!it.model || !it.model.care || !it.model.care[key]) return;
@@ -554,7 +666,34 @@
   // ---- timeline helpers (data: item.timeline[] with zones { id: 0-1 fraction })
   function fullTimeline(it) { return it && Array.isArray(it.timeline) ? it.timeline : []; }
   // About 5 stages per item, each labeled for that item's real course (Day 1 ... Month 6).
+  function dayLabel(d) {
+    if (d > 1 && d % 365 === 0) return "Year " + (d / 365);
+    if (d >= 30 && d % 30 === 0) return "Month " + (d / 30);
+    if (d >= 7 && d % 7 === 0) return "Week " + (d / 7);
+    return "Day " + d;
+  }
+  function dayStep(d, span) {
+    return {
+      id: "day-" + d,
+      label: dayLabel(d),
+      day: d,
+      caption: "Day " + d + " of " + span + ". The rings use the stored spread model. Counts use the people in this area.",
+    };
+  }
+  function daySteps(it) {
+    if (!spreads(it) || !(st.spanDays > 0)) return null;
+    var span = Math.max(1, Math.min(MAX_DAYS, Math.round(st.spanDays)));
+    var step = Math.max(1, Math.round(st.stepDays) || 1);
+    var list = [dayStep(1, span)];
+    for (var d = step; d < span; d += step) {
+      if (d !== 1) list.push(dayStep(d, span));
+    }
+    if (list[list.length - 1].day !== span) list.push(dayStep(span, span));
+    return list;
+  }
   function timeline(it) {
+    var days = daySteps(it);
+    if (days) return days;
     var t = fullTimeline(it);
     if (t.length) return t;
     var z = {};
@@ -582,7 +721,7 @@
   function stepDayIndex(it, step) {
     var n = Number(step && step.day) || 0;
     if (timelineUnit(it) !== "day") return 0;
-    return Math.max(0, Math.min(365, Math.floor(n)));
+    return Math.max(0, Math.min(MAX_DAYS, Math.floor(n)));
   }
   function stepOf(it, i) { var t = timeline(it); return t[Math.max(0, Math.min(t.length - 1, i == null ? st.step : i))]; }
   function extentKm(it) { return EXTENT_KM[(it && it.timeline_extent) || (st.mode === "disease" ? "regional" : "local")] || 7; }
@@ -651,26 +790,32 @@
   }
   function careOpt(it) { var k = careKey(it); return k ? it.model.care[k] : null; }
   function spreads(it) { return Boolean(it && it.model && it.model.type === "contact-branching" && careOpt(it)); }
-  function runModel(it) {
+  function communitySize(it) {
+    var p = st.pop;
+    if (p && p.n > 0 && p.id === it.id) return p.n;
+    return Math.max(1, Number(it.model && it.model.population) || 1);
+  }
+  function runModel(it, opts) {
     if (!spreads(it)) return null;
-    var key = it.id + ":" + careKey(it);
+    var N = opts && opts.n > 0 ? opts.n : communitySize(it);
+    var seed = opts && opts.seed > 0 ? opts.seed : Math.max(1, Number(it.model.seed_cases) || 1);
+    var key = it.id + ":" + careKey(it) + ":" + N + ":" + seed;
     if (st.runs[key]) return st.runs[key];
     var m = it.model;
     var c = careOpt(it);
     var C0 = Number(m.contacts_per_day) * Number(m.p);
-    var N = Math.max(1, Number(m.population) || 1);
     var iv = c.intervention || null;
-    var base = Math.max(1, Number(m.seed_cases) || 1);
+    var base = seed;
     var cum = base;
     var out = [cum];
-    for (var d = 1; d <= 365; d += 1) {
+    for (var d = 1; d <= MAX_DAYS; d += 1) {
       var C = C0;
       if (iv && d > iv.start_day) C = C0 * Math.max(iv.floor, Math.pow(1 - iv.daily_reduction, d - iv.start_day));
       base *= C;
       cum = Math.min(N, cum + base * Math.max(0, N - cum) / N);
       out.push(cum);
     }
-    st.runs[key] = { C0: C0, N: N, cum: out, cfr: Number(c.cfr) };
+    st.runs[key] = { C0: C0, N: N, seed: seed, cum: out, cfr: Number(c.cfr) };
     return st.runs[key];
   }
   function approx(n) {
@@ -679,24 +824,64 @@
     var p = Math.pow(10, Math.floor(Math.log(n) / Math.LN10) - 1);
     return "~" + (Math.round(n / p) * p).toLocaleString("en-US");
   }
+  // A fatality applied to a handful of infections can be a fraction of a person.
+  // Rounding that to 0 made the rate look unused.
+  function deathCount(n) {
+    if (!(n > 0)) return "0";
+    if (n < 0.5) return "under 1";
+    return approx(n);
+  }
   function counterAt(it, i) {
     var step = stepOf(it, i);
     if (!step || !spreads(it)) return null;
-    // Stored per stage by scripts/sims/sim_model.py; computed here only as a fallback.
-    var est = step.estimate && step.estimate[careKey(it)];
-    if (est) return { infections: approx(est.infections), deaths: approx(est.deaths) };
-    var r = runModel(it);
+    // Saved stages keep the counts stored with the file. A chosen span uses the
+    // same formula with the people looked up for this place.
+    var synthetic = String(step.id || "").indexOf("day-") === 0;
+    var est = !synthetic && step.estimate && step.estimate[careKey(it)];
+    if (est) {
+      // The file counts are for its illustrative community. Scale them to the
+      // people the global population layer found in this area.
+      var fileN = Math.max(1, Number(it.model && it.model.population) || 1);
+      var localN = communitySize(it);
+      var scale = localN / fileN;
+      var inf = Math.min(localN, Math.max(0, Number(est.infections) || 0) * scale);
+      var care = careOpt(it);
+      var cfr = care ? Number(care.cfr) : NaN;
+      var deaths = isFinite(cfr) ? Math.min(inf, inf * cfr) : Math.min(inf, Math.max(0, Number(est.deaths) || 0) * scale);
+      return { infections: approx(inf), deaths: deathCount(deaths), spread: "", cfr: null, C0: null };
+    }
+    // The file plants one case in its illustrative community. Plant that same
+    // share of cases among the people who live in this ring. Ring sizes stay
+    // on the unscaled model (runModel with no options).
+    var fileN = Math.max(1, Number(it.model && it.model.population) || 1);
+    var localN = communitySize(it);
+    var fileSeed = Math.max(1, Number(it.model.seed_cases) || 1);
+    var seed = Math.min(localN, fileSeed * localN / fileN);
+    var r = runModel(it, { n: localN, seed: seed });
     if (!r) return null;
-    var day = stepDayIndex(it, step);
+    var day = Math.max(0, Math.min(r.cum.length - 1, stepDayIndex(it, step)));
     var inf = r.cum[day];
-    return { infections: approx(inf), deaths: approx(inf * r.cfr) };
+    var prev = day > 0 ? r.cum[day - 1] : 0;
+    return {
+      infections: approx(inf),
+      deaths: deathCount(inf * r.cfr),
+      spread: approx(Math.max(0, inf - prev)),
+      cfr: r.cfr,
+      C0: r.C0,
+    };
   }
   function counterLine(it, i) {
     if (spreads(it)) {
       var c = counterAt(it, i);
-      return c ? c.deaths + (c.deaths === "1" ? " death · " : " deaths · ") + c.infections + (c.infections === "1" ? " infection" : " infections") : "";
+      return c ? c.deaths + (c.deaths === "1" || c.deaths === "under 1" ? " death · " : " deaths · ") + c.infections + (c.infections === "1" ? " infection" : " infections") : "";
     }
-    if (it && it.model && it.model.type === "none") return plain(it.model.label || "Does not spread person to person (C = 0)");
+    if (it && it.model && it.model.type === "none") {
+      var rate = areaDeathRate(it);
+      var deaths = areaDeaths(it, rate);
+      if (deaths) return deaths + " deaths in the release area";
+      if (rate) return "Death rate " + rateShort(rate) + " in the release area";
+      return "No death rate stored for this release area";
+    }
     return "";
   }
 
@@ -713,7 +898,13 @@
     var step = stepOf(it, i);
     var lines = [plain(stepWhen(it, step)).toUpperCase()];
     if (counterLine(it, i)) lines.push(counterLine(it, i));
-    if (spreads(it)) lines.push("Illustrative estimate, not a prediction");
+    if (spreads(it)) {
+      var pop = st.pop;
+      if (pop && pop.id === it.id && pop.n > 0 && !pop.status) lines.push("From about " + Math.round(pop.n).toLocaleString("en-US") + " people in this area · 2015");
+      else lines.push("Illustrative estimate, not a prediction");
+    } else if (it.model && it.model.type === "none") {
+      lines.push("Blast area only");
+    }
     var coh = spreads(it) && it.model.cohorts && step.cohorts ? it.model.cohorts : null;
     if (coh && coh.treatment_note) lines.push(plain(isPhone() && coh.treatment_short ? coh.treatment_short : coh.treatment_note));
     lines.push("Illustrative, not to scale" + (coh && isPhone() ? " · *untreated" : ""));
@@ -723,18 +914,19 @@
   function offsetSouth(lon, lat, km) {
     return root.Cesium.Cartesian3.fromDegrees(lon, lat - (km / 111.2), 0);
   }
-  function circle(lon, lat, km, n) {
+  function circle(lon, lat, km, n, heightM) {
     var C = root.Cesium;
     var pts = [];
     var R = 6371.0088;
     var d = km / R;
+    var h = heightM > 0 ? heightM : 0;
     var la = lat * Math.PI / 180;
     var lo = lon * Math.PI / 180;
     for (var i = 0; i <= n; i += 1) {
       var b = (i / n) * 2 * Math.PI;
       var la2 = Math.asin(Math.sin(la) * Math.cos(d) + Math.cos(la) * Math.sin(d) * Math.cos(b));
       var lo2 = lo + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(la), Math.cos(d) - Math.sin(la) * Math.sin(la2));
-      pts.push(C.Cartesian3.fromRadians(lo2, la2, 0));
+      pts.push(C.Cartesian3.fromRadians(lo2, la2, h));
     }
     return pts;
   }
@@ -775,29 +967,28 @@
       var radius = animate
         ? new C.CallbackProperty(function () { return Math.max(1, 1000 * (kmFrom + (kmTo - kmFrom) * ease())); }, false)
         : kmTo * 1000;
+      // Ordinary ellipses. Classification drapes need order-independent translucency,
+      // which this viewer turns off, so those disks never appeared.
       var fill = src.entities.add({
         name: zoneLabel(it, z, to),
         position: C.Cartesian3.fromDegrees(o.lon, o.lat),
         ellipse: {
           semiMajorAxis: radius,
           semiMinorAxis: radius,
-          material: hexColor(z.color, 0.2),
-          classificationType: C.ClassificationType.BOTH,
-          zIndex: 10 + idx
+          height: 45,
+          material: hexColor(z.color, 0.2)
         }
       });
       fill._hz = { type: "zone", zone: z };
       st.zoneEnts.push(fill);
       if (animate || !(kmTo > 0)) return;
-      // Ring outline: a ground polyline (solid, so it draws the same on phones).
       var edge = src.entities.add({
         name: zoneLabel(it, z, to) + " edge",
         polyline: {
-          positions: circle(o.lon, o.lat, kmTo, 160),
-          width: 2.5,
-          clampToGround: true,
-          material: hexColor(z.color, 0.95),
-          zIndex: 20 + idx
+          positions: circle(o.lon, o.lat, kmTo, 160, 70),
+          width: 4,
+          arcType: C.ArcType.NONE,
+          material: hexColor(z.color, 1)
         }
       });
       edge._hz = { type: "zone", zone: z };
@@ -1228,6 +1419,9 @@
   }
 
   function clearOrigin() {
+    stopPlay();
+    st.popSeq += 1;
+    st.pop = null;
     st.origin = null;
     st.step = 0;
     st.anim = null;
@@ -1247,8 +1441,205 @@
     drawZones(null);
     flyToStep();
     st.hudClosed = false;
+    requestAreaPop(it);
     renderHud();
     return true;
+  }
+
+  function setSpan(days) {
+    stopPlay();
+    st.spanDays = days > 0 ? days : 0;
+    st.step = 0;
+    if (st.origin) drawZones(null);
+    renderHud();
+  }
+  function setInc(days) {
+    stopPlay();
+    st.stepDays = days > 0 ? days : 1;
+    st.step = 0;
+    if (st.origin) drawZones(null);
+    renderHud();
+  }
+  function renderSpan(it) {
+    var box = $("hz-span");
+    if (!box) return;
+    if (!spreads(it)) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var spans = [
+      { d: 7, l: "1 week" }, { d: 14, l: "2 weeks" }, { d: 30, l: "1 month" },
+      { d: 90, l: "3 months" }, { d: 180, l: "6 months" }, { d: 365, l: "1 year" },
+      { d: 1825, l: "5 years" }, { d: 0, l: "Saved stages" }
+    ];
+    var incs = [{ d: 1, l: "1 day" }, { d: 7, l: "1 week" }, { d: 30, l: "1 month" }, { d: 365, l: "1 year" }];
+    var chips = function (items, attrName, current) {
+      return items.map(function (item) {
+        var on = item.d === current;
+        return '<button type="button" class="hz-chip' + (on ? " on" : "") + '" ' + attrName + '="' + item.d + '" aria-pressed="' + on + '">' + esc(item.l) + "</button>";
+      }).join("");
+    };
+    box.innerHTML = '<p class="hz-span-label">Span</p>' + chips(spans, "data-hz-span", st.spanDays) +
+      (st.spanDays > 0 ? '<p class="hz-span-label">Step</p>' + chips(incs, "data-hz-inc", st.stepDays) : "") +
+      '<p class="hz-span-label">Play walks the rings through this span, one step at a time.</p>';
+  }
+  function popNote(it) {
+    var p = st.pop;
+    if (!p || p.id !== it.id) return st.origin ? "Looking up people in this area…" : "";
+    if (p.status) return p.status;
+    if (!(p.n > 0)) return "";
+    return "About " + Math.round(p.n).toLocaleString("en-US") + " people inside " + p.km + " km · 2015";
+  }
+  function roundPopKm(km) {
+    return Math.max(1, Math.round(Number(km) * 10) / 10);
+  }
+  function innerKm(it, i) {
+    var m = 0;
+    var any = false;
+    (it.zones || []).forEach(function (z) {
+      var km = kmOf(it, z, i);
+      if (!(km > 0)) return;
+      if (!any || km < m) { m = km; any = true; }
+    });
+    return any ? m : outerKm(it, i);
+  }
+  function innerZoneName(it) {
+    var best = null;
+    var bestKm = 0;
+    var any = false;
+    (it.zones || []).forEach(function (z) {
+      var km = kmOf(it, z);
+      if (!(km > 0)) return;
+      if (!any || km < bestKm) { best = z; bestKm = km; any = true; }
+    });
+    return best ? zoneLabel(it, best) : "release area";
+  }
+  // A stored case-fatality sentence. A percent is applied to the release area only
+  // when it describes everyone there. A percent limited to a severe subset stays words.
+  function parseDeathRate(text) {
+    var raw = String(text || "").replace(/\s+/g, " ").trim();
+    if (!raw) return null;
+    var range = /(\d+(?:\.\d+)?)\s*(?:to|–|-)\s*(\d+(?:\.\d+)?)\s*percent/i.exec(raw);
+    var under = /(?:less than|under|below)\s+(\d+(?:\.\d+)?)\s*percent/i.exec(raw);
+    var about = /(?:about|approximately|around)\s+(\d+(?:\.\d+)?)\s*percent/i.exec(raw);
+    var bare = /(\d+(?:\.\d+)?)\s*percent/i.exec(raw);
+    function frac(s) { return Number(s) / 100; }
+    function limited(match) {
+      if (!match) return false;
+      var start = Math.max(0, match.index - 80);
+      var slice = raw.slice(start, match.index + match[0].length + 48).toLowerCase();
+      return /among|who develop|who received|severe neurological|severe cases|toxic phase|hospitalized|once clinical|neuroinvasive|hemorrhagic form|overall lower/.test(slice);
+    }
+    if (under && !limited(under)) return { text: raw, kind: "under", hi: frac(under[1]) };
+    if (range && !limited(range) && !/overall lower/i.test(raw)) return { text: raw, kind: "range", lo: frac(range[1]), hi: frac(range[2]) };
+    if (about && !limited(about)) return { text: raw, kind: "about", lo: frac(about[1]) };
+    if (bare && /overall/i.test(raw) && !limited(bare)) return { text: raw, kind: "about", lo: frac(bare[1]) };
+    if (/nearly\s+100\s*percent/i.test(raw) && !/among|once clinical|who develop/i.test(raw)) return { text: raw, kind: "about", lo: 1 };
+    return { text: raw, kind: "words" };
+  }
+  function areaDeathRate(it) {
+    var text = "";
+    var facts = (it && it.facts) || [];
+    for (var i = 0; i < facts.length; i += 1) {
+      if (facts[i] && facts[i].k === "Case fatality") text = String(facts[i].v || "");
+    }
+    if (!text) {
+      var stages = (it && it.stages) || [];
+      for (var s = 0; s < stages.length; s += 1) {
+        var line = String((stages[s] && stages[s].text) || "");
+        if (/fatal|fatality|death/i.test(line)) { text = line; break; }
+      }
+    }
+    return text ? parseDeathRate(text) : null;
+  }
+  function trimPct(frac) {
+    var pct = Math.round(Number(frac) * 1000) / 10;
+    return (pct % 1 === 0 ? String(Math.round(pct)) : String(pct)) + "%";
+  }
+  function rateShort(rate) {
+    if (!rate) return "Not stored";
+    if (rate.kind === "under") return "under " + trimPct(rate.hi);
+    if (rate.kind === "about") return "about " + trimPct(rate.lo);
+    if (rate.kind === "range") return trimPct(rate.lo) + "–" + trimPct(rate.hi);
+    return "Not a single %";
+  }
+  function areaDeaths(it, rate) {
+    var p = st.pop;
+    if (!rate || rate.kind === "words" || !p || p.id !== it.id || !(p.innerN > 0)) return "";
+    var n = function (x) { return Math.max(0, Math.round(p.innerN * x)).toLocaleString("en-US"); };
+    if (rate.kind === "under") return "under " + n(rate.hi);
+    if (rate.kind === "about") return "about " + n(rate.lo);
+    if (rate.kind === "range") return n(rate.lo) + "–" + n(rate.hi);
+    return "";
+  }
+  function areaInside(it) {
+    var p = st.pop;
+    if (!p || p.id !== it.id || !(p.innerN > 0)) return "";
+    return Math.round(p.innerN).toLocaleString("en-US");
+  }
+  function areaDeathNote(it, rate) {
+    if (!st.origin) return "Place it on the map. The death rate applies to the release area only, not weeks, months, or years.";
+    var p = st.pop;
+    if (!p || p.id !== it.id) return "Looking up people in the release area…";
+    if (p.status) return p.status;
+    var zone = innerZoneName(it);
+    var innerBit = p.innerN > 0
+      ? "About " + Math.round(p.innerN).toLocaleString("en-US") + " people inside " + p.innerKm + " km (" + zone + ") · 2015"
+      : "No population estimate in the release area";
+    var outerBit = (p.n > 0 && p.km !== p.innerKm)
+      ? " About " + Math.round(p.n).toLocaleString("en-US") + " people inside the outer " + p.km + " km ring."
+      : "";
+    var how = !rate
+      ? " This file does not store a death rate, so the people count is not turned into deaths."
+      : rate.kind === "words"
+        ? " That rate is not a single percent, so it is not multiplied by the people in the release area."
+        : " Deaths are the people in that release area times the percent stored in this file.";
+    return innerBit + "." + outerBit + how + " Blast area only. The rings stay on the stored release timeline.";
+  }
+  function requestAreaPop(it) {
+    var seq = ++st.popSeq;
+    var o = st.origin;
+    if (!it || !o) return;
+    var spread = spreads(it);
+    var outer = roundPopKm(outerKm(it));
+    var inner = spread ? outer : roundPopKm(innerKm(it));
+    var prev = st.pop;
+    if (prev && prev.id === it.id && prev.lon === o.lon && prev.lat === o.lat && prev.km === outer && prev.innerKm === inner && prev.n > 0 && !prev.status) return;
+    st.pop = { id: it.id, lon: o.lon, lat: o.lat, km: outer, innerKm: inner, n: null, innerN: null, status: "Looking up people inside " + (spread ? outer : inner) + " km…" };
+    var fn = root.GsaWorldPop && root.GsaWorldPop.peopleInRadius;
+    if (!fn) {
+      st.pop = { id: it.id, lon: o.lon, lat: o.lat, km: outer, innerKm: inner, n: null, innerN: null, status: "Using the file's illustrative community. The population count is not available." };
+      renderHud();
+      return;
+    }
+    var jobs = [fn(o.lon, o.lat, spread ? outer : inner)];
+    if (!spread && inner !== outer) jobs.push(fn(o.lon, o.lat, outer));
+    Promise.all(jobs).then(function (vals) {
+      if (seq !== st.popSeq || !st.origin) return;
+      var innerN = vals[0];
+      var outerN = vals.length > 1 ? vals[1] : vals[0];
+      if (!(outerN > 0) && !(innerN > 0)) {
+        st.pop = { id: it.id, lon: o.lon, lat: o.lat, km: outer, innerKm: inner, n: null, innerN: null, status: "No population estimate here. Using the file's illustrative community." };
+      } else {
+        st.pop = {
+          id: it.id,
+          lon: o.lon,
+          lat: o.lat,
+          km: outer,
+          innerKm: inner,
+          n: outerN > 0 ? Math.max(1, Math.round(outerN)) : null,
+          innerN: innerN > 0 ? Math.max(1, Math.round(innerN)) : null,
+          status: ""
+        };
+        st.runs = {};
+      }
+      if (st.origin) {
+        try { drawZones(null); } catch (err) { console.warn("hazard-sim drawZones", err); }
+      }
+      renderHud();
+    }).catch(function () {
+      if (seq !== st.popSeq) return;
+      st.pop = { id: it.id, lon: o.lon, lat: o.lat, km: outer, innerKm: inner, n: null, innerN: null, status: "The population number did not load. Using the file's illustrative community." };
+      renderHud();
+    });
   }
 
   // ------------------------------------------------------------------ timeline
@@ -1256,13 +1647,45 @@
     var it = current();
     var n = timeline(it).length;
     if (!it || !n) return;
+    if (!opts || !opts.fromPlay) stopPlay();
     var prev = st.step;
     st.step = Math.max(0, Math.min(n - 1, i));
     if (st.origin) {
       drawZones(opts && opts.instant ? null : prev);
-      flyToStep();
+      if (!opts || !opts.noFly) flyToStep();
+      if (it.model && (it.model.type === "none" || spreads(it))) requestAreaPop(it);
     }
     renderHud();
+  }
+  var playTimer = 0;
+  function stopPlay() {
+    st.playing = false;
+    if (playTimer) { clearTimeout(playTimer); playTimer = 0; }
+  }
+  function playTick() {
+    playTimer = 0;
+    if (!st.playing) return;
+    var it = current();
+    var n = it ? timeline(it).length : 0;
+    if (!it || !st.origin || st.seq === "person" || st.step >= n - 1) {
+      stopPlay();
+      renderHud();
+      return;
+    }
+    setStep(st.step + 1, { fromPlay: true, noFly: true });
+    if (st.playing) playTimer = setTimeout(playTick, PLAY_MS);
+  }
+  function togglePlay() {
+    var it = current();
+    if (!it || !spreads(it) || !st.origin) return;
+    if (st.playing) { stopPlay(); renderHud(); return; }
+    var n = timeline(it).length;
+    if (n < 2) return;
+    if (st.step >= n - 1) setStep(0, { instant: true, fromPlay: true, noFly: true });
+    flyToStep();
+    st.playing = true;
+    renderHud();
+    playTimer = setTimeout(playTick, PLAY_MS);
   }
   function personSteps(it) { return it && Array.isArray(it.stages) ? it.stages : []; }
   function setPersonStep(i) {
@@ -1274,6 +1697,7 @@
   }
   function setSeq(seq) {
     st.seq = seq === "person" && personSteps(current()).length ? "person" : "spread";
+    if (st.seq === "person") stopPlay();
     renderHud();
   }
   function stepBy(d) {
@@ -1282,24 +1706,36 @@
   }
   // ------------------------------------------------------------------ selection + activation
   function selectItem(id) {
+    stopPlay();
     var mode = modeOf(id);
     if (!mode) return;
     st.sel[mode] = id;
+    st.error = "";
     var entry = catalogEntry(id);
     if (entry) st.group[mode] = entry.group;
     hideCard();
     renderHud();
     return loadItem(id).then(function () {
       if (st.mode !== mode || st.sel[mode] !== id) return;
+      st.error = "";
       st.step = 0;
       st.pstep = 0;
-      if (st.origin) { drawZones(null); flyToStep(); }
-      drawHistory();
+      try {
+        if (st.origin) { drawZones(null); flyToStep(); }
+      } catch (err) {
+        console.warn("hazard-sim drawZones", err);
+      }
+      try {
+        drawHistory();
+      } catch (err) {
+        console.warn("hazard-sim drawHistory", err);
+      }
       renderHud();
-    }).catch(function () {
+    }).catch(function (err) {
+      console.warn("hazard-sim loadItem", err);
+      if (st.mode !== mode || st.sel[mode] !== id) return;
       st.error = "Could not load this item. Try again.";
       renderHud();
-      st.error = "";
     });
   }
 
@@ -1314,6 +1750,7 @@
       }
       st.mode = mode;
       st.hudClosed = false;
+      st.listOpen = false;
       render();
       loadCatalog().then(function () {
         if (st.mode !== mode) return;
@@ -1322,6 +1759,8 @@
           var first = itemsFor(mode, mode === "chembio" ? st.group.chembio : null)[0] || itemsFor(mode)[0];
           sel = first ? first.id : null;
         }
+        if (sel) st.sel[mode] = sel;
+        st.listOpen = false;
         render();
         if (sel) selectItem(sel);
       }).catch(function () { render(); });
@@ -1370,6 +1809,10 @@
       if (ent._hz.type === "about" || ent._hz.type === "step") { openAbout(it); return true; }
     }
     var cart = v.camera.pickEllipsoid(position, v.scene.globe.ellipsoid);
+    if (!cart && v.camera.getPickRay && v.scene.globe && v.scene.globe.pick) {
+      var ray = v.camera.getPickRay(position);
+      if (ray) cart = v.scene.globe.pick(ray, v.scene);
+    }
     if (!cart) return false;
     var carto = root.Cesium.Cartographic.fromCartesian(cart);
     var lon = root.Cesium.Math.toDegrees(carto.longitude);
@@ -1436,7 +1879,7 @@
     setPersonStep: setPersonStep,
     state: function () {
       var cur = current();
-      return { counter: cur && st.origin ? counterLine(cur) : null, care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, pins: st.pinEnts.length, nukePins: st.nuke.source ? st.nuke.source.entities.values.length : 0, nukeOn: st.nuke.on, zones: st.zoneEnts.length };
+      return { counter: cur && st.origin ? counterLine(cur) : null, popN: st.pop && st.pop.id === (cur && cur.id) ? st.pop.n : null, popStatus: st.pop && st.pop.id === (cur && cur.id) ? st.pop.status : "", care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, pins: st.pinEnts.length, nukePins: st.nuke.source ? st.nuke.source.entities.values.length : 0, nukeOn: st.nuke.on, zones: st.zoneEnts.length };
     }
   };
 })(window);

@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "id": "rocky-mountain-spotted-fever",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Rocky Mountain spotted fever",
+  "class": "Tick-borne bacterial illness. Probably not spread directly from person to person.",
+  "agent": "Rickettsia rickettsii",
+  "color": "#0f766e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Rocky Mountain spotted fever, a tick-borne bacterial illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected ticks. Age patterns on opened pages are not merged"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected tick. A rare transfusion route is also named"
+    },
+    {
+      "k": "Incubation",
+      "v": "3 to 12 days on two pages. About 2 to 14 days on the encyclopedia. Not merged"
+    },
+    {
+      "k": "Illness length",
+      "v": "Severe fever can last 15 to 20 days on one page. Not a shared length"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine. Early antibiotics can prevent death. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Tick-borne bacterial illness. Probably not spread directly between people"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Deadly if not treated early. Encyclopedia says about 3 percent die. Not merged"
+    },
+    {
+      "k": "Origin",
+      "v": "United States · 1896"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Rocky Mountain spotted fever is a tick-borne bacterial illness caused by Rickettsia rickettsii. People are infected by a tick bite, and it is probably not spread directly from person to person. It is still circulating, and no vaccine is available.",
+  "affects": "The bacteria infect cells that line blood vessels. Fever and headache come first, and a rash often follows. Severe illness can damage organs, and some people who recover from severe illness keep lasting harm.",
+  "details": "Rocky Mountain spotted fever is a bacterial illness caused by Rickettsia rickettsii. People get it from the bite of an infected tick, and a consumer page says it is probably not spread directly from person to person.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Nausea or vomiting",
+    "Stomach pain",
+    "Muscle pain",
+    "Rash",
+    "Lack of appetite",
+    "Confusion in some people"
+  ],
+  "transmission": [
+    "Bite of an infected American dog tick, Rocky Mountain wood tick, or brown dog tick",
+    "A consumer page says direct spread from person to person is probably not the route",
+    "Blood transfusion spread is described as extremely rare",
+    "Crushing a tick removed from a pet can also infect a person, on the encyclopedia",
+    "Many people do not remember a tick bite"
+  ],
+  "treatment": [
+    "Antibiotics work best when started early, before test results return",
+    "Delay in care can lead to severe illness or death",
+    "Medicine names and course lengths are not copied",
+    "Care usually cures the infection on the encyclopedia page",
+    "There is no evidence of a chronic infection after recovery"
+  ],
+  "protective": [
+    "No vaccine is available",
+    "Avoid tick bites on people and pets",
+    "Cover skin in woods and brush",
+    "Check for ticks and remove them promptly",
+    "Do not crush a removed tick between bare fingers"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by the bite of an infected tick. A consumer page says direct spread from person to person is probably not the route."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "Signs page and consumer page: 3 to 12 days after a bite. Encyclopedia: about 2 to 14 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Fever and headache start the illness."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics work best when started early, before test results return."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Without early treatment it can be fatal. The encyclopedia says about 3 percent of people with this illness die. No opened CDC page gives a percent."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Rocky Mountain Spotted Fever, reviewed 19 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rocky-mountain-spotted-fever/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Signs and Symptoms of Rocky Mountain Spotted Fever, reviewed 19 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Transmission and Epidemiology, reviewed 19 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rocky Mountain spotted fever, review date 5/12/2025 read as 12 May 2025",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000654.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rocky Mountain Spotted Fever, updated October 2026",
+      "publisher": "Merck Manual",
+      "url": "https://www.merckmanuals.com/home/infections/rickettsial-and-related-infections/rocky-mountain-spotted-fever-rmsf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rocky Mountain Spotted Fever, last reviewed 8 July 2014",
+      "publisher": "NIAID",
+      "url": "https://www.niaid.nih.gov/diseases-conditions/rocky-mountain-spotted-fever",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not between people",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says people get this illness from infected tick bites. A consumer page says it is probably not transmitted directly from person to person. The transmission page says spread by blood transfusion is extremely rare, and that spread by organ transplant has not been documented."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC says cases occur throughout the United States. The consumer page also names Central and South America. A line that more than 60 percent of cases are in five states is for the wider spotted fever category, not this illness alone. Those claims are not merged. States are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Timing windows",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The signs page and the consumer page say symptoms begin 3 to 12 days after a bite. The encyclopedia says about 2 to 14 days. Rash usually appears 2 to 4 days after fever on the about page. The consumer page says most people have a rash by the sixth day of fever. Those windows are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Season",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Most cases fall in May through August on the transmission page. The about page says ticks are most active from April through September. The consumer page says mainly March to September, and year-round in five named states. The encyclopedia says spring and summer. Those seasons are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages reviewed on 19 November 2026 describe this illness as still present. No vaccine is available. NIAID says it was first recognized in 1896 in the Snake River Valley of Idaho. That is a valley, not a city, so there is no pin."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Rocky Mountain Spotted Fever, reviewed 19 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rocky-mountain-spotted-fever/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Signs and Symptoms of Rocky Mountain Spotted Fever, reviewed 19 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Transmission and Epidemiology, reviewed 19 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

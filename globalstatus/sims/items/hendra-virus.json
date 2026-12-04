@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "id": "hendra-virus",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Hendra virus",
+  "class": "Virus carried by Australian flying foxes and spread to people by horses",
+  "agent": "Hendra virus",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral illness that can affect the lungs and the brain"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in Australia with close contact with infected horses. Seven cases have been reported"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Contact with tissues or fluids of an infected horse (CDC). No dose is published"
+    },
+    {
+      "k": "Incubation",
+      "v": "9 to 16 days after contact with an infected horse (CDC, 19 November 2025)"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No specific human treatment (WHO). A vaccine for horses is available in Australia (CDC)"
+    },
+    {
+      "k": "Classification",
+      "v": "Same virus family as Nipah virus (CDC). The 1995 article places it in the paramyxovirus family"
+    },
+    {
+      "k": "Case fatality",
+      "v": "57 percent of people who get it (CDC, 19 November 2025)"
+    },
+    {
+      "k": "Origin",
+      "v": "Australia · 1994"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Hendra virus is a rare infection that people have caught from horses in Australia. CDC says it was first identified in Hendra in 1994 and that only seven human cases have been reported. A page dated 19 November 2025 still describes the virus in horses in Queensland and New South Wales.",
+  "affects": "CDC says the illness can cause lung problems with severe flu-like symptoms, and that some cases progress to brain swelling. The 1995 article says the stablehand had fever, muscle pain, headache, lethargy, and vertigo, and that the trainer developed respiratory distress. This card does not describe effects on cells.",
+  "details": "Hendra virus was first identified during a 1994 outbreak of lung and brain disease in horses and people in Hendra, Australia, according to a CDC page dated 19 November 2025. A January 1995 CDC article says veterinary authorities were told on 22 and 23 September 1994 of acute respiratory disease in horses at a stable in that Brisbane suburb. That article says a stablehand became ill on 14 September 1994 and recovered over 6 weeks, and the trainer became ill on 15 September and died after 6 days. The 2025 CDC page says only seven human infections have been reported, all in Australia after contact with infected horses, and that 57 percent of people who get it die. The same page says no spread between people, and no direct infection from flying foxes to people, has been documented.",
+  "symptoms": [
+    "Fever",
+    "Muscle aches",
+    "Headache",
+    "Severe flu-like illness",
+    "Lung problems",
+    "Shortness of breath",
+    "Lethargy",
+    "Brain swelling in some cases"
+  ],
+  "transmission": [
+    "CDC says flying foxes can infect horses by a bite or through urine, droppings, or saliva",
+    "CDC says horses can spread the virus to other horses and to people",
+    "CDC says people have been infected after contact with blood, urine, or other tissues of an infected horse",
+    "CDC says no spread between people has been documented",
+    "CDC says no direct infection from flying foxes to people has been documented"
+  ],
+  "treatment": [
+    "WHO says there is no specific treatment for people",
+    "WHO says care is intensive and supportive",
+    "CDC and WHO say a vaccine for horses is available and can lower the chance that people are exposed",
+    "Names of drugs discussed as laboratory or development work are not copied",
+    "The 1995 article's laboratory methods are not copied"
+  ],
+  "protective": [
+    "CDC says avoid horses that may be infected",
+    "CDC says keep dogs away from horses that show signs of illness",
+    "CDC says the horse vaccine is available in Australia",
+    "WHO says horse vaccination reduces the chance of human exposure",
+    "Equipment lists on the CDC page are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "CDC says the reported human infections followed contact with an infected horse. No dose is published."
+    },
+    {
+      "id": "lower-day",
+      "label": "Lower day",
+      "when": "9 days after exposure",
+      "zone": "site",
+      "text": "CDC says symptoms typically begin 9 to 16 days after that contact. Nine is the lower figure."
+    },
+    {
+      "id": "upper-day",
+      "label": "Upper day",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Sixteen days is the upper figure on the CDC page dated 19 November 2025."
+    },
+    {
+      "id": "1994-dates",
+      "label": "1994 dates",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "The 1995 article dates the two illnesses to 14 and 15 September 1994. Those dates are not turned into a second incubation range."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says 57 percent of people who get the infection die. The trainer died after 6 days. The stablehand was ill for 6 weeks."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "1994 Hendra outbreak",
+      "years": "1994",
+      "place": "Hendra, Queensland, Australia",
+      "lat": -27.4182,
+      "lon": 153.0721,
+      "summary": "CDC and the 1995 article place the first identified outbreak in the Brisbane suburb of Hendra. The pin is the suburb node, not a stable."
+    },
+    {
+      "name": "1994 Cannon Hill horses",
+      "years": "1994",
+      "place": "Cannon Hill, Queensland, Australia",
+      "lat": -27.4683,
+      "lon": 153.0908,
+      "summary": "The 1995 article says the first sick mare was moved from Cannon Hill on 7 September 1994. The pin is the suburb node, not a paddock."
+    },
+    {
+      "name": "1994 Kenilworth horse",
+      "years": "1994",
+      "place": "Kenilworth, Queensland, Australia",
+      "lat": -26.5953,
+      "lon": 152.7273,
+      "summary": "The 1995 article says one horse that had been at the Hendra stable was moved to Kenilworth and recovered. The pin is the town node."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About Hendra Disease, 19 November 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hendra-virus/about/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hendra virus infection",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/health-topics/hendra-virus-infection",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "A Novel Morbillivirus Pneumonia of Horses and its Transmission to Humans, January 1995, page reviewed 16 November 2010",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/1/1/95-0107_article",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Recognition",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The 1995 article says authorities were told on 22 and 23 September 1994 of horse illness at a stable in the Brisbane suburb of Hendra. The pin is the suburb, not the stable."
+    },
+    {
+      "id": "s2",
+      "label": "Cannon Hill",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The article says two horses were moved on 7 September 1994 from Cannon Hill, and one sick mare died within 2 days. The pin is the suburb, not a paddock."
+    },
+    {
+      "id": "s3",
+      "label": "Human cases",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The article says the stablehand became ill on 14 September 1994 and recovered over 6 weeks, and the trainer became ill on 15 September and died after 6 days."
+    },
+    {
+      "id": "s4",
+      "label": "Later count",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "CDC, on a page dated 19 November 2025, says only seven people have been infected, all after contact with horses in Australia, and that 57 percent die. WHO also says seven people."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC still limits horse infections to coastal Queensland and New South Wales. WHO's count of 53 horse incidents is dated July 2016 on that page and is not used as a 2025 total. No spread between people is documented."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Hendra Disease, 19 November 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hendra-virus/about/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Hendra virus infection",
+        "publisher": "World Health Organization",
+        "url": "https://www.who.int/health-topics/hendra-virus-infection",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "A Novel Morbillivirus Pneumonia of Horses and its Transmission to Humans, January 1995, page reviewed 16 November 2010",
+        "publisher": "CDC Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/1/1/95-0107_article",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "First identified outbreak",
+        "years": "1994",
+        "place": "Hendra, Queensland, Australia",
+        "lat": -27.4182182,
+        "lon": 153.0720678,
+        "summary": "CDC says the virus was first identified in Hendra in 1994. The pin is OpenStreetMap place=suburb node 4388475464, not the stable."
+      }
+    ],
+    "possession": []
+  }
+}

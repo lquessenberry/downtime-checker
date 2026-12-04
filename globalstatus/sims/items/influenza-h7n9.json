@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "id": "influenza-h7n9",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Avian influenza A(H7N9)",
+  "class": "Avian influenza A virus that caused severe human illness, without sustained person-to-person spread.",
+  "agent": "Influenza A virus subtype H7N9",
+  "color": "#ec4899",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Avian influenza A(H7N9), first found in people in 2013"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in contact with infected poultry or live-bird markets; early cases were mostly older adults"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Direct or indirect contact with infected poultry, including live-bird markets"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No commercial vaccine as of 14 February 2014; no antidote is described"
+    },
+    {
+      "k": "Classification",
+      "v": "Avian influenza A virus with limited person-to-person spread"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "China · 2013"
+    },
+    {
+      "k": "Status",
+      "v": "Declared over 2019"
+    }
+  ],
+  "overview": "Avian influenza A(H7N9) was first found in people in China in March 2013 and caused mostly severe pneumonia. Sustained spread from person to person has not been reported.",
+  "affects": "WHO says most patients had severe pneumonia, with fever, cough, and shortness of breath. CDC says illness has also included mild upper respiratory symptoms, respiratory failure, encephalitis, and multi-organ failure. A small number of people had mild illness or no symptoms.",
+  "details": "A WHO page says this avian influenza A(H7N9) virus had not been seen in animals or people until it was found in March 2013 in China. An MMWR report posted 1 May 2013 says China CDC confirmed three human infections on 29 March 2013, two adults in Shanghai and one person in Anhui Province, reported them to WHO on 31 March 2013, and that all three patients died after severe pneumonia. A WHO update dated 14 February 2014 says most patients had severe pneumonia with fever, cough, and shortness of breath, that a minority of cases appeared to result from limited person-to-person transmission, and that sustained human-to-human transmission had not been reported. A CDC page dated 1 February 2024 says infection was reported in more than 1,500 people in China, particularly during epidemics from 2013 to 2017, including cases exported to Hong Kong, Macau, Malaysia, Taiwan, and Canada, and that the most recent infection was reported in China in 2019. That CDC page gives two hospitalized fatality figures that are not combined: approximately 40 percent for the infections it lists as low pathogenic, and greater than 40 percent for highly pathogenic infections reported since 2016.",
+  "symptoms": [
+    "Fever",
+    "Cough",
+    "Shortness of breath",
+    "Severe pneumonia",
+    "Respiratory failure in severe illness",
+    "Multi-organ failure in severe illness",
+    "Encephalitis in some severe cases",
+    "Mild illness, or no symptoms, in a small number of people"
+  ],
+  "transmission": [
+    "WHO says most known infections follow direct or indirect contact with infected poultry",
+    "Contact includes visiting markets where infected poultry have been kept or slaughtered",
+    "A minority of cases appeared to result from limited person-to-person transmission",
+    "WHO says sustained human-to-human transmission has not been reported",
+    "CDC says probable limited spread was reported after close unprotected exposure to a sick person"
+  ],
+  "treatment": [
+    "WHO says antiviral medicine can treat H7N9 infection",
+    "People who received that medicine earlier had milder illness than people treated later",
+    "Severe pneumonia needs medical care",
+    "No commercial vaccine for people was available as of the WHO update of 14 February 2014",
+    "Medicine names are not copied"
+  ],
+  "protective": [
+    "Avoid direct contact with live poultry and with surfaces in markets where live birds are sold",
+    "Wash hands, especially after handling animals and before eating",
+    "Cook poultry and eggs thoroughly",
+    "Do not eat animals that are sick or that died unexpectedly",
+    "As of 14 February 2014, WHO was not recommending travel restrictions because of H7N9"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "WHO says most infections follow direct or indirect contact with infected poultry, including live-bird markets."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The opened WHO, CDC, and MMWR pages do not give a day count from exposure to first symptoms."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "WHO says most patients had severe pneumonia, with fever, cough, and shortness of breath. A small number had mild illness."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "WHO says people who received antiviral medicine earlier had milder illness than people treated later."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "First confirmed patients",
+      "years": "2013",
+      "place": "Shanghai, Shanghai, China",
+      "lat": 31.2323,
+      "lon": 121.4691,
+      "summary": "MMWR says two of the first three confirmed patients were adults in Shanghai and were reported to WHO on 31 March 2013. The pin is place=city node 778910398."
+    },
+    {
+      "name": "Exported cases",
+      "years": "2013-2017",
+      "place": "Hong Kong, Hong Kong",
+      "lat": 22.2818,
+      "lon": 114.1583,
+      "summary": "CDC says cases during the 2013 to 2017 epidemics included infections exported to Hong Kong. No place node was returned. The pin is the center of relation 20044132."
+    },
+    {
+      "name": "Exported cases",
+      "years": "2013-2017",
+      "place": "Macau, China",
+      "lat": 22.1899,
+      "lon": 113.538,
+      "summary": "CDC says cases during the 2013 to 2017 epidemics included infections exported to Macau. The pin is place=city node 1939592594, not a same-name village in France."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Avian influenza A(H7N9) virus",
+      "publisher": "WHO",
+      "url": "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-influenza-a-(h7n9)-virus",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Frequently Asked Questions on human infection caused by the avian influenza A(H7N9) virus, 14 February 2014",
+      "publisher": "WHO",
+      "url": "https://cdn.who.int/media/docs/default-source/influenza/avian-and-other-zoonotic-influenza/h7n9-background-information/faqs_influenza-ah7n9_14_feb_2014.pdf?sfvrsn=ca0321b6_5&download=true",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Reported Human Infections with Avian Influenza A Viruses, 1 February 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/bird-flu/php/surveillance/reported-human-infections.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Avian Influenza Weekly Update Number 1070, 13 November 2026",
+      "publisher": "WHO Western Pacific",
+      "url": "https://cdn.who.int/media/docs/default-source/wpro---documents/emergency/surveillance/avian-influenza/ai_20261113.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Emergence of Avian Influenza A(H7N9) Virus Causing Severe Human Illness, China, posted 1 May 2013",
+      "publisher": "MMWR",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6218a6.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Recognition",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says the virus was found in March 2013 in China. MMWR says three infections were confirmed on 29 March 2013 and reported to WHO on 31 March 2013."
+    },
+    {
+      "id": "s2",
+      "label": "Shanghai and Anhui",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "MMWR says two of the first three patients were adults in Shanghai and one was in Anhui Province. The three were not epidemiologically linked. Anhui is not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Early count",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "By 29 April 2013, MMWR says China had reported 126 confirmed infections, among whom 24 had died. That count is not the later cumulative total."
+    },
+    {
+      "id": "s4",
+      "label": "Exports",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says cases during the 2013 to 2017 epidemics were exported to Hong Kong, Macau, Malaysia, Taiwan, and Canada. Malaysia, Taiwan, and Canada are not pinned as cities."
+    },
+    {
+      "id": "s5",
+      "label": "Last reports",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the most recent infection was reported in China in 2019. The WHO update of 13 November 2026 records no new Western Pacific case from 6 to 12 November 2026."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Avian influenza A(H7N9) virus",
+        "publisher": "WHO",
+        "url": "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-influenza-a-(h7n9)-virus",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Frequently Asked Questions on human infection caused by the avian influenza A(H7N9) virus, 14 February 2014",
+        "publisher": "WHO",
+        "url": "https://cdn.who.int/media/docs/default-source/influenza/avian-and-other-zoonotic-influenza/h7n9-background-information/faqs_influenza-ah7n9_14_feb_2014.pdf?sfvrsn=ca0321b6_5&download=true",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Reported Human Infections with Avian Influenza A Viruses, 1 February 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/bird-flu/php/surveillance/reported-human-infections.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "First confirmed patients",
+        "years": "2013",
+        "place": "Shanghai, Shanghai, China",
+        "lat": 31.2323437,
+        "lon": 121.4691024,
+        "summary": "MMWR says two of the first three confirmed patients were adults in Shanghai. The pin is Nominatim place=city node 778910398, not the Shanghai administrative relation."
+      }
+    ],
+    "possession": []
+  }
+}

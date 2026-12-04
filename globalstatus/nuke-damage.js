@@ -11,6 +11,7 @@
 
   var viewer = null;
   var running = null;
+  var cameraLocked = false;
   var uniforms = { flash: 0, tint: 0, desat: 0 };
   var stages = [];
   var particles = [];
@@ -649,8 +650,19 @@
   }
 
   function releaseCamera() {
-    if (!viewer) return;
-    try { viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY); } catch (e) {}
+    if (!viewer) {
+      cameraLocked = false;
+      return;
+    }
+    try {
+      var cam = viewer.camera;
+      // Unlock the local ground-zero frame without moving the camera, so a
+      // drag the visitor already started is not pulled back.
+      if (cameraLocked || !Cesium.Matrix4.equals(cam.transform, Cesium.Matrix4.IDENTITY)) {
+        cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+      }
+    } catch (e) {}
+    cameraLocked = false;
   }
 
   function flyClose(gz, R) {
@@ -664,6 +676,7 @@
         transform,
         new Cesium.HeadingPitchRange(Cesium.Math.toRadians(-48), Cesium.Math.toRadians(-28), range)
       );
+      cameraLocked = true;
     } catch (e) {}
   }
 
@@ -711,6 +724,7 @@
   }
 
   function clear() {
+    releaseCamera();
     running = null;
     stopFx();
     restoreTilesets();
@@ -720,6 +734,7 @@
   }
 
   function stop() {
+    releaseCamera();
     running = null;
     stopFx();
     // Leave damaged buildings and the ground scar until the blast is cleared.
@@ -740,7 +755,8 @@
     var mobile = isMobileFlag(opts.mobile);
     var dur = damageSeconds(effects.kt);
     ensureOsmBuildings();
-    flyClose(gz, R);
+    // Play the damage FX at the visitor's current zoom. Do not swoop to
+    // street level (flyClose left the camera a few hundred meters up).
     addStages();
     addShock(gz);
     addScar(gz);

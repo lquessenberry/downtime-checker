@@ -4,11 +4,12 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "20261129zr";
+  var VERSION = "20261204b1";
   var DATA_URL = "/sims/nuke-weapons.json?v=" + VERSION;
   var items = [];
-  var tab = "all";
+  var accidents = [];
   var selected = "";
+  var menuOpen = false;
   var loaded = false;
   var loadError = "";
 
@@ -28,47 +29,23 @@
     return !item || item.details_pending;
   }
 
-  function statusGroup(item) {
-    if (isPending(item) || !item.status) return null;
-    if (item.status === "in_service") return "in_service";
-    if (item.status === "illustrative") return null;
-    if (item.status === "retired" || item.status === "test_only" || item.status === "designed_not_deployed") {
-      return "retired";
-    }
-    return null;
-  }
-
-  function cardTitle(item) {
-    if (isPending(item) || !item.origin_country || !item.year) return item.name;
-    var title = item.name + " — " + item.origin_country + ", " + item.year;
-    if (item.status_label) title += " — " + item.status_label;
-    return title;
-  }
-
-  function cardSubtitle(item) {
+  // Country, year, and yield already stored on the card. Pending cards have no country or year.
+  function optionMeta(item) {
+    if (!item) return "";
     var parts = [];
-    if (item.class) parts.push(item.class);
-    if (item.yield_label) parts.push(item.yield_label);
+    if (!isPending(item)) {
+      var country = item.discovering_country || item.origin_country || "";
+      var year = item.discovery_year != null ? item.discovery_year : item.year;
+      if (country) parts.push(String(country));
+      if (year != null && year !== "") parts.push(String(year));
+    }
+    if (item.yield_label) parts.push(String(item.yield_label));
     return parts.join(" · ");
   }
 
-  function visibleItems() {
-    return items.filter(function (item) {
-      if (tab === "all") return true;
-      return statusGroup(item) === tab;
-    });
-  }
-
-  function counts() {
-    var all = items.length;
-    var inService = 0;
-    var retired = 0;
-    items.forEach(function (item) {
-      var group = statusGroup(item);
-      if (group === "in_service") inService += 1;
-      if (group === "retired") retired += 1;
-    });
-    return { all: all, in_service: inService, retired: retired };
+  function optionLabelHtml(item) {
+    var meta = optionMeta(item);
+    return "<strong>" + esc(item.name) + "</strong>" + (meta ? "<em>" + esc(meta) + "</em>" : "");
   }
 
   function selectedItem() {
@@ -95,6 +72,24 @@
         (row.summary ? '<p class="nuke-hist-sum">' + esc(row.summary) + "</p>" : "") +
         "</div>";
     }).join("");
+  }
+
+  function accidentsHtml() {
+    if (!accidents.length) return "";
+    var rows = accidents.map(function (row) {
+      var head = (row.years ? row.years + " · " : "") + (row.name || "");
+      if (row.place) head += " (" + row.place + ")";
+      var source = row.source || {};
+      var line = source.title || "";
+      if (source.publisher) line += (line ? " · " : "") + source.publisher;
+      return '<div class="nuke-hist-row">' +
+        '<p class="nuke-hist-head">' + esc(head) + "</p>" +
+        (row.summary ? '<p class="nuke-hist-sum">' + esc(row.summary) + "</p>" : "") +
+        (line ? '<p class="nuke-hist-sum">' + esc(line) + "</p>" : "") +
+        "</div>";
+    }).join("");
+    return '<details class="nuke-accidents"><summary>Broken Arrow and lost weapons</summary>' +
+      rows + "</details>";
   }
 
   function sourcesHtml(item) {
@@ -129,42 +124,46 @@
     var facts = $("nuke-facts");
     var history = $("nuke-history");
     var err = $("nuke-picker-error");
-    var n = counts();
     if (err) {
       err.hidden = !loadError;
       err.textContent = loadError;
     }
-    if (!tabs || !list) return;
+    var menu = $("nuke-drop-menu");
+    var dropBtn = $("nuke-drop-btn");
+    var dropLabel = $("nuke-drop-label");
+    var picked = selectedItem();
+    if (dropLabel) {
+      if (picked) dropLabel.innerHTML = optionLabelHtml(picked);
+      else dropLabel.textContent = "Choose weapon";
+    }
+    if (dropBtn) dropBtn.setAttribute("aria-expanded", menuOpen && !loadError ? "true" : "false");
+    if (menu) menu.hidden = !menuOpen || Boolean(loadError);
+    if (!list) return;
     if (loadError) {
-      tabs.innerHTML = "";
+      if (tabs) tabs.innerHTML = "";
       list.innerHTML = "";
       if (detail) detail.hidden = true;
       return;
     }
-    tabs.innerHTML = [
-      { id: "all", label: "All", count: n.all },
-      { id: "in_service", label: "In service", count: n.in_service },
-      { id: "retired", label: "Retired", count: n.retired }
-    ].map(function (entry) {
-      var on = tab === entry.id;
-      return '<button type="button" role="tab" class="hz-tab' + (on ? " on" : "") +
-        '" data-nuke-tab="' + entry.id + '" aria-selected="' + on + '">' +
-        esc(entry.label) + " <em>" + entry.count + "</em></button>";
-    }).join("");
-
-    var vis = visibleItems();
-    if (!vis.length) {
+    if (tabs) tabs.hidden = true;
+    if (!items.length) {
       list.innerHTML = '<p class="hz-empty">No weapons in this list.</p>';
     } else {
-      list.innerHTML = vis.map(function (item) {
+      list.innerHTML = items.map(function (item) {
         var on = item.id === selected;
-        var sub = cardSubtitle(item);
         return '<button type="button" class="hz-item' + (on ? " on" : "") +
           '" data-nuke-item="' + esc(item.id) + '" aria-pressed="' + on + '">' +
-          "<strong>" + esc(cardTitle(item)) + "</strong>" +
-          (sub ? "<em>" + esc(sub) + "</em>" : "") +
-          "</button>";
+          optionLabelHtml(item) + "</button>";
       }).join("");
+    }
+    if (menuOpen && menu) {
+      var onCard = list.querySelector(".hz-item.on");
+      if (onCard) {
+        var menuRect = menu.getBoundingClientRect();
+        var cardRect = onCard.getBoundingClientRect();
+        if (cardRect.top < menuRect.top) menu.scrollTop -= menuRect.top - cardRect.top;
+        else if (cardRect.bottom > menuRect.bottom) menu.scrollTop += cardRect.bottom - menuRect.bottom;
+      }
     }
 
     var item = selectedItem();
@@ -178,7 +177,8 @@
     detail.hidden = false;
     facts.innerHTML = detailHtml(item);
     if (history) {
-      history.innerHTML = isPending(item) ? "" : (historyHtml(item) + sourcesHtml(item));
+      var body = isPending(item) ? "" : (historyHtml(item) + sourcesHtml(item));
+      history.innerHTML = body + accidentsHtml();
     }
   }
 
@@ -186,18 +186,17 @@
     var select = $("effects-weapon");
     var root = $("nuke-picker-root") || (select && select.parentNode);
     if (!root) return null;
-    if (!$("nuke-tabs")) {
-      var tabs = document.createElement("div");
-      tabs.className = "hz-tabs";
-      tabs.id = "nuke-tabs";
-      tabs.setAttribute("role", "tablist");
-      root.insertBefore(tabs, select);
-    }
-    if (!$("nuke-list")) {
-      var list = document.createElement("div");
-      list.className = "hz-list";
-      list.id = "nuke-list";
-      root.insertBefore(list, select);
+    if (!$("nuke-drop")) {
+      var drop = document.createElement("div");
+      drop.className = "hz-drop";
+      drop.id = "nuke-drop";
+      drop.innerHTML =
+        '<button type="button" class="hz-drop-btn" id="nuke-drop-btn" aria-expanded="false" aria-controls="nuke-drop-menu">' +
+        '<span id="nuke-drop-label" class="hz-drop-label">Choose weapon</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
+        '<div class="hz-drop-menu" id="nuke-drop-menu" hidden>' +
+        '<div class="hz-list" id="nuke-list"></div></div>';
+      if (select) root.insertBefore(drop, select);
+      else root.appendChild(drop);
     }
     if (!$("nuke-detail")) {
       var detail = document.createElement("div");
@@ -216,7 +215,9 @@
       err.id = "nuke-picker-error";
       err.className = "hz-empty";
       err.hidden = true;
-      root.insertBefore(err, $("nuke-tabs"));
+      var dropEl = $("nuke-drop");
+      if (dropEl && dropEl.parentNode === root) root.insertBefore(err, dropEl.nextSibling);
+      else root.appendChild(err);
     }
     if (select) {
       select.classList.add("nuke-select-hidden");
@@ -246,6 +247,7 @@
 
   function choose(id) {
     var select = $("effects-weapon");
+    menuOpen = false;
     selected = id || "";
     if (select && select.value !== selected) {
       select.value = selected;
@@ -282,14 +284,20 @@
     if (!root || root.getAttribute("data-nuke-picker-bound")) return;
     root.setAttribute("data-nuke-picker-bound", "1");
     root.addEventListener("click", function (event) {
-      var tabBtn = event.target.closest("[data-nuke-tab]");
-      if (tabBtn) {
-        tab = tabBtn.getAttribute("data-nuke-tab") || "all";
+      if (event.target.closest("#nuke-drop-btn")) {
+        menuOpen = !menuOpen;
         render();
         return;
       }
       var itemBtn = event.target.closest("[data-nuke-item]");
       if (itemBtn) choose(itemBtn.getAttribute("data-nuke-item"));
+    });
+    document.addEventListener("click", function (event) {
+      var drop = $("nuke-drop");
+      if (!drop || !menuOpen) return;
+      if (event.target && (drop.contains(event.target) || !event.target.isConnected)) return;
+      menuOpen = false;
+      render();
     });
     var select = $("effects-weapon");
     var yieldEl = $("effects-yield");
@@ -310,6 +318,7 @@
       return res.json();
     }).then(function (data) {
       items = (data && data.items) || [];
+      accidents = (data && data.accidents) || [];
       loaded = true;
       loadError = items.length ? "" : "Weapon details could not be loaded. You can still type a yield and press Launch Nuke.";
       ensureSelectOptions();

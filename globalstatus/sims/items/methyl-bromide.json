@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "id": "methyl-bromide",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Methyl bromide",
+  "class": "Chemical · industrial chemical",
+  "agent": "methyl bromide",
+  "color": "#b45309",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial chemical, methyl bromide"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who breathe it or get the liquid on skin"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card says breathing it, and skin can absorb it"
+    },
+    {
+      "k": "Incubation",
+      "v": "the card says effects may be delayed up to 48 hours"
+    },
+    {
+      "k": "Classification",
+      "v": "fumigant and pesticide; the card says it destroys ozone"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Among 7 people in the Dade County series, 57 percent died. The count is not split by medical care."
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2009)"
+    }
+  ],
+  "overview": "Methyl bromide is an industrial chemical used as a fumigant and pesticide. The ILO card of November 2009 says the liquid irritates skin, eyes, and breathing passages, and that effects on the nervous system and kidneys may be delayed up to 48 hours. Wikipedia says the Montreal Protocol severely restricted use and that some uses continued after that. It does not spread from person to person.",
+  "affects": "The ILO card says breathing it may cause fluid in the lungs and effects on the central nervous system and kidneys. The hazard label says inhaled exposure can damage the lungs, kidneys, and central nervous system, and that repeated exposure can damage the liver, kidneys, and nervous system. The EPA sheet of January 2000 lists nervous-system symptoms in people and says the lung may be severely injured. No dose is repeated.",
+  "details": "The opened Wikipedia page does not give a discovery year for methyl bromide, also called bromomethane. It says the chemical was used widely as a pesticide until most countries phased that use out in the early 2000s, and that the Montreal Protocol severely restricted it. It says Chile phased out traditional agricultural use in 2015, with an exemption, and that New Zealand still uses it on export logs. The manufacture route is not described. The ILO card is dated November 2009 and says the chemical destroys ozone in the upper atmosphere. An EPA fact sheet updated January 2000 describes fumigant and pesticide use. STATUS_AS_OF is 2009 because that is the latest dated workplace card. Wikipedia's later sentences have no survey year. The card ties death to high levels and gives no number. No city is pinned. Country rules are not possession pins.",
+  "symptoms": [
+    "The ILO card lists cough, sore throat, dizziness, headache, and shortness of breath",
+    "The same card lists abdominal pain, vomiting, weakness, and confusion",
+    "The same card lists hallucinations, loss of speech, incoordination, and convulsions",
+    "The same card says the liquid can be absorbed and can freeze the skin",
+    "The same card lists itching, burning, redness, blisters, and pain on the skin",
+    "The same card lists blurred vision and temporary loss of vision",
+    "The EPA sheet adds fainting, apathy, numbness, twitching, tremors, and paralysis in severe cases"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "People breathe the gas",
+    "The liquid on skin can be absorbed and can freeze tissue",
+    "The EPA sheet says exposure may occur during fumigation work",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, a half-upright position, and immediate medical care",
+    "The card says artificial respiration may be needed, and a doctor directs care",
+    "Rinse skin with water; on frostbite, rinse and do not remove clothes",
+    "Rinse the eyes with water",
+    "The card says rest and medical observation, because effects may be delayed up to 48 hours"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "The card says to use ventilation or breathing protection",
+    "Avoid skin contact; the card says use personal protection for first aid",
+    "The card says consult a doctor in all cases",
+    "Stay under observation because the delay can be as long as 48 hours"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists cough, dizziness, headache, and shortness of breath."
+    },
+    {
+      "id": "nervous-system",
+      "label": "Nervous system",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The card lists confusion, hallucinations, loss of speech, incoordination, and convulsions."
+    },
+    {
+      "id": "skin-and-eyes",
+      "label": "Skin and eyes",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says the liquid can be absorbed, blister, and freeze the skin, and can blur vision."
+    },
+    {
+      "id": "delayed-injury",
+      "label": "Delayed injury",
+      "when": "58 minutes to 2 days after exposure",
+      "zone": "protect",
+      "text": "The card says effects may be delayed up to 48 hours. It does not time each earlier symptom."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "2–2.0 days after exposure",
+      "zone": "watch",
+      "text": "Two days is the card's 48 hours, not a measured dose."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Bromomethane",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bromomethane",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0109, Methyl bromide, November 2009",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0109.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Methyl bromide fact sheet, updated January 2000",
+      "publisher": "U.S. EPA",
+      "url": "https://www.epa.gov/sites/default/files/2016-09/documents/methyl-bromide.pdf",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "No discovery year",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The opened Wikipedia page does not give a discovery year or a city."
+    },
+    {
+      "id": "s2",
+      "label": "Workplace card",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The ILO card of November 2009 describes lung, kidney, and nervous-system injury. No city."
+    },
+    {
+      "id": "s3",
+      "label": "EPA 2000",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The EPA fact sheet of January 2000 describes fumigant use and nervous-system symptoms. No city."
+    },
+    {
+      "id": "s4",
+      "label": "Montreal restriction",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Wikipedia says the Montreal Protocol severely restricted use. No single ban year is confirmed on that page."
+    },
+    {
+      "id": "s5",
+      "label": "Later use notes",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "Wikipedia gives Chile 2015, a U.S. schedule it marks as needing an update, and present-tense use in New Zealand. No city pin."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Bromomethane",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bromomethane",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0109, Methyl bromide, November 2009",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0109.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Methyl bromide fact sheet, updated January 2000",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/sites/default/files/2016-09/documents/methyl-bromide.pdf",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

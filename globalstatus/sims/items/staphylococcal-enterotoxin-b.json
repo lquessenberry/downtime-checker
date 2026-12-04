@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "id": "staphylococcal-enterotoxin-b",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Staphylococcal enterotoxin B",
+  "class": "Bacterial toxin that can cause food poisoning if swallowed",
+  "agent": "Staphylococcal enterotoxin B",
+  "color": "#d946ef",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Preformed bacterial toxin"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People who swallow the toxin"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed, as the 2004 article describes food poisoning"
+    },
+    {
+      "k": "Incubation",
+      "v": "1 to 6 hours after swallowing, as that article states"
+    },
+    {
+      "k": "Classification",
+      "v": "One of the staphylococcal enterotoxins, called SEB on the page"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 1969"
+    }
+  ],
+  "overview": "Staphylococcal enterotoxin B is a toxin the 2004 CDC article calls SEB. Swallowing it may cause food poisoning within 1 to 6 hours. The article also says it was developed as an incapacitating agent in a United States program that the article dates from 1945 to 1969.",
+  "affects": "The article says swallowed SEB may cause salivation, nausea, vomiting, abdominal cramps, and diarrhea. It says this swallowed illness does not typically include lung symptoms. This card does not describe how the toxin acts on cells.",
+  "details": "Staphylococcal enterotoxin B is one of the enterotoxins made by Staphylococcus, and a 2004 CDC Emerging Infectious Diseases article names it SEB. That article says swallowing SEB may cause food poisoning within 1 to 6 hours, with salivation, nausea, vomiting, abdominal cramps, and diarrhea. The same article says SEB was developed as an incapacitating agent during the United States offensive biological warfare program, which the article dates from 1945 to 1969. The out-of-service year is that program end year. The article does not give a separate stockpile-destruction year, and it does not say foodborne illness ended in 1969.",
+  "symptoms": [
+    "Salivation",
+    "Nausea",
+    "Vomiting",
+    "Abdominal cramps",
+    "Diarrhea"
+  ],
+  "transmission": [
+    "The article describes illness after a person is exposed to the toxin itself",
+    "Swallowing SEB may cause food poisoning",
+    "The article does not describe one person passing the illness to another",
+    "It does not give a food or a city for a foodborne outbreak",
+    "Inhalation events in the article are not used as the spread description here"
+  ],
+  "treatment": [
+    "The article does not name a treatment for foodborne SEB illness",
+    "No drug name or dose from the article is copied",
+    "No antitoxin is named for the foodborne illness",
+    "Care details from the laboratory case reports are not copied",
+    "A clinician should be contacted for any suspected poisoning"
+  ],
+  "protective": [
+    "The article is about laboratory exposure and does not give household food rules",
+    "Do not use the article's exposure amounts or procedures",
+    "The out-of-service year is the warfare-program year, not a food-safety claim",
+    "No personal protective steps for a laboratory are copied",
+    "This card does not describe how the toxin was made or released"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "swallowed",
+      "label": "Swallowed",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "The article's foodborne clock starts when SEB is swallowed. No earlier day is published."
+    },
+    {
+      "id": "earliest-onset",
+      "label": "Earliest onset",
+      "when": "58 minutes after exposure",
+      "zone": "site",
+      "text": "The article says food poisoning may start within 1 hour. One hour is written as 0.04 day."
+    },
+    {
+      "id": "latest-onset",
+      "label": "Latest onset",
+      "when": "6 hours after exposure",
+      "zone": "exposure",
+      "text": "The article's upper figure for the start of food poisoning is 6 hours, written as 0.25 day."
+    },
+    {
+      "id": "symptoms",
+      "label": "Symptoms",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Salivation, nausea, vomiting, cramps, and diarrhea are the foodborne symptoms the article names."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No duration or day of death is published for the foodborne illness. Day 0.25 is only the latest onset."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Laboratory Exposures to Staphylococcal Enterotoxin B, 2004, page reviewed 29 March 2011",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/10/9/04-0250_article",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Swallowed",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Illness follows swallowing the toxin. The article does not describe spread from person to person."
+    },
+    {
+      "id": "s2",
+      "label": "One hour",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Food poisoning may begin within 1 hour. This line uses only the swallowed route."
+    },
+    {
+      "id": "s3",
+      "label": "Six hours",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The article's upper figure for the start of swallowed illness is 6 hours."
+    },
+    {
+      "id": "s4",
+      "label": "Symptoms",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Nausea, vomiting, cramps, and diarrhea are named for the swallowed illness. Lung symptoms are described separately and are not placed on this line."
+    },
+    {
+      "id": "s5",
+      "label": "Outcome",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The article gives no recovery day and no death count for foodborne SEB. The warfare-program end year is 1969 and is not a day on this clock."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Laboratory Exposures to Staphylococcal Enterotoxin B, 2004, page reviewed 29 March 2011",
+        "publisher": "CDC Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/10/9/04-0250_article",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "The 2004 article says SEB was developed as an incapacitating agent in the United States offensive biological warfare program, dated 1945 to 1969. December in the as-of field is the field format only, because the page gives the year and no month.",
+        "as_of": "1969-12",
+        "source": "CDC Emerging Infectious Diseases",
+        "destroyed": "ended"
+      }
+    ]
+  }
+}

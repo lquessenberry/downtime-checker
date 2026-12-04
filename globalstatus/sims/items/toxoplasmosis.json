@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "id": "toxoplasmosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Toxoplasmosis",
+  "class": "Food and cat-stool parasitic illness. Not spread in the ordinary way from person to person.",
+  "agent": "Toxoplasma gondii",
+  "color": "#a855f7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Infection with Toxoplasma gondii that can last up to a lifetime in the body"
+    },
+    {
+      "k": "Who is affected",
+      "v": "More than 40 million people infected in the United States. More than is a bound"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Food, cat stool, or soil. A new infection in pregnancy can reach the baby"
+    },
+    {
+      "k": "Incubation",
+      "v": "No incubation is given on the opened page"
+    },
+    {
+      "k": "Illness",
+      "v": "If symptoms occur, they usually go away within a few weeks to months"
+    },
+    {
+      "k": "Burden",
+      "v": "More than 40 million infected in the United States is not a death count"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Most healthy people do not need treatment"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No death count on the opened page"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Toxoplasmosis is still circulating. A CDC page dated 11 March 2025 still describes it worldwide. Ordinary person-to-person spread is not described. Passage from a newly infected mother to her baby is a separate route.",
+  "affects": "The parasite can stay in the body for up to a lifetime. Most healthy people have no symptoms. Severe disease can damage the brain, the eyes, or other organs, and infants infected before birth may look well at birth and become ill later.",
+  "details": "Toxoplasmosis is infection with the parasite Toxoplasma gondii. It occurs worldwide, and the parasite can remain in the body for up to a lifetime. A CDC page dated 11 March 2025 says more than 40 million people in the United States are infected, and more than is a bound, not a death count. Most healthy people have no symptoms. People are infected by food, cat stool, or soil, and a newly infected mother can pass it to her unborn child. Ordinary spread from one person to another is not described.",
+  "symptoms": [
+    "Often none in healthy people",
+    "Flu-like symptoms",
+    "Swollen lymph nodes",
+    "Muscle aches and pains",
+    "Severe disease can damage the brain, eyes, or other organs",
+    "Infants may have no symptoms at birth and develop them later"
+  ],
+  "transmission": [
+    "Undercooked meat or shellfish, or unwashed produce",
+    "Contact with cat stool or soil that contains it",
+    "A newly infected mother can pass it to her unborn child",
+    "Rarely, an infected organ transplant or blood transfusion",
+    "Ordinary cough or touch between people is not described"
+  ],
+  "treatment": [
+    "Most healthy people do not need treatment",
+    "Symptoms, if they occur, usually go away within a few weeks to months",
+    "Eye disease is treated by an eye specialist",
+    "Medicine names are not copied",
+    "A few weeks to months is not stored as a day count"
+  ],
+  "protective": [
+    "Cook food hot enough to kill the parasite, and freeze meat for several days before cooking",
+    "Rinse or cook produce, and do not drink unpasteurized goat milk",
+    "Do not eat raw oysters, mussels, or clams",
+    "Wear gloves in soil, wash hands, and change cat litter daily",
+    "A temperature figure is not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People swallow the parasite in food or from cat stool or soil. A newly infected mother can pass it to her baby. A transplant or transfusion is rare."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "The opened page gives no incubation. Up to a lifetime in the body is not an incubation, and the two are not merged."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Most healthy people have no symptoms. If symptoms occur, they usually go away within a few weeks to months. Weeks and months are not turned into days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Most healthy people do not need treatment. Eye disease is treated by an eye specialist."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The page gives no death count. More than 40 million people infected in the United States is a bound, not a death count. Severe organ damage is not given as a rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Toxoplasmosis, 11 March 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/toxoplasmosis/about/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The usual routes are food, cat stool, and soil. The page does not describe ordinary spread by cough or touch. Mother-to-baby spread, and rare transplant or transfusion spread, are separate routes."
+    },
+    {
+      "id": "s2",
+      "label": "Cats",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Cats play a key role. People can be infected by contact with cat stool or with soil that contains it. No city is named."
+    },
+    {
+      "id": "s3",
+      "label": "How long it lasts",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The parasite can remain in the body for up to a lifetime. Up to is a bound. Symptoms, if they occur, usually go away within a few weeks to months. Those spans are not merged and are not day counts."
+    },
+    {
+      "id": "s4",
+      "label": "Who becomes ill",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Most healthy people have no symptoms. Severe disease can damage the brain, eyes, or other organs. Infants infected before birth often have no symptoms at birth and can develop symptoms later. No death count is given."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The CDC page is dated 11 March 2025. A WHO fact-sheet address returned 404 and is not cited. No discovery city is named. Nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Toxoplasmosis, 11 March 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/toxoplasmosis/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

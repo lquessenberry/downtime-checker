@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "id": "plague-septicemic",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Septicemic plague",
+  "class": "Bloodstream form of plague that does not spread by cough.",
+  "agent": "Yersinia pestis",
+  "color": "#a855f7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Septicemic plague, bloodstream infection by Yersinia pestis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected rodent fleas or handling infected animals"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Flea bite, infected animal tissue, or untreated bubonic plague"
+    },
+    {
+      "k": "Incubation",
+      "v": "Poorly defined but likely within days. General plague windows are not merged"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine in the United States. Routine vaccination is not recommended"
+    },
+    {
+      "k": "Classification",
+      "v": "Bloodstream form of plague. It does not spread by cough"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Sources disagree. Not stored as one decimal rate"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Septicemic plague is a severe bloodstream illness caused by the plague bacterium. It follows a flea bite, contact with infected animal tissue, or untreated bubonic plague. It does not spread by cough, and antibiotics can cure plague if given promptly.",
+  "affects": "The bacteria multiply in the bloodstream. Fever, weakness, and abdominal pain can move quickly to shock, bleeding, and tissue death on the fingers, toes, or nose. Organ failure and severe breathing trouble can follow.",
+  "details": "Septicemic plague is the bloodstream form of plague, caused by the bacterium Yersinia pestis. CDC says people get it from an infected flea bite, from handling infected animal tissue, or when untreated bubonic plague spreads into the blood. It does not spread from person to person. The lung form is the form that spreads between people, and that is a different illness.",
+  "symptoms": [
+    "Fever and chills",
+    "Extreme weakness",
+    "Abdominal pain",
+    "Nausea, vomiting, or diarrhea",
+    "Shock",
+    "Bleeding into the skin, organs, or from clotting problems",
+    "Black dying tissue on fingers, toes, or the nose",
+    "Organ failure or severe breathing trouble"
+  ],
+  "transmission": [
+    "Bite of a flea that fed on an infected rodent",
+    "Handling tissue or body fluid from an infected animal",
+    "Spread into the blood from untreated bubonic plague",
+    "Not by coughing, sneezing, or ordinary contact",
+    "If the bacteria reach the lungs, the illness becomes the lung form, which can spread between people"
+  ],
+  "treatment": [
+    "Antibiotics can cure plague if given promptly",
+    "Care is also supportive",
+    "Medicine names and course lengths are not copied",
+    "Seek care quickly after a flea bite or animal contact if fever starts",
+    "Do not wait to see which form develops"
+  ],
+  "protective": [
+    "Avoid flea bites where rodents die of plague",
+    "Do not handle sick or dead animals with bare skin",
+    "Keep pets from bringing fleas indoors",
+    "There is no plague vaccine available in the United States",
+    "WHO does not recommend routine vaccination"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "This form follows an infected flea bite, handling of infected animal tissue, or untreated bubonic plague. It does not spread by cough."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "CDC pages say the incubation period is poorly defined but likely within days. WHO gives one to seven days for plague in general."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Fever, chills, extreme weakness, and abdominal pain can start the illness. Shock, bleeding, and black dying tissue can follow. No single day count is published."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics can cure plague if given promptly. Care is also supportive. Seek care quickly after a flea bite or animal contact."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "WHO says this form is fatal if untreated. A CDC transcript says 90 percent untreated and as high as 30 to 40 percent with prompt care."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Signs and Symptoms of Plague, 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/plague/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "How Plague Spreads, 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/plague/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Plague, 29 September 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/plague",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Plague, reviewed 12 May 2025",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000596.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Just-In-Time Training for Plague Response, clinical features, no date printed in the transcript",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/plague/videos/jit-training-response/plague-response-video-part-1-transcript-508.pdf",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "How this form starts",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says a flea bite or handling infected animal tissue can cause this form, and it can also follow untreated bubonic plague. A CDC transcript says it most often follows another form, usually bubonic. Those statements are not merged. No origin city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Not between people",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC says droplets are the only way plague spreads between people, and that route is the lung form. Only that form spreads from person to person. CDC dates the last such spread in the United States to 1924, and MedlinePlus says 1925. Those years are not merged and are not a pin."
+    },
+    {
+      "id": "s3",
+      "label": "Share of cases",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "A CDC training transcript says this form accounts for approximately 15 percent of plague cases. That figure is an estimate, not an exact count. Overall plague totals on other pages are for plague as a whole and are not merged. No city is named."
+    },
+    {
+      "id": "s4",
+      "label": "Death figures",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "WHO says this form is always fatal if left untreated, and says it is invariably fatal unless treated early. A CDC transcript says 90 percent if untreated and as high as 30 to 40 percent with prompt treatment. MedlinePlus says almost everyone with this form dies if not treated right away. Those wordings are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "A WHO fact sheet dated 29 September 2026 still lists this bloodstream form. CDC sign and spread pages dated 15 May 2024 describe it as a current form. MedlinePlus, reviewed 12 May 2025, says there is no plague vaccine in the United States. WHO does not recommend routine vaccination. Those vaccine lines are not merged."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Signs and Symptoms of Plague, 15 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/plague/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "How Plague Spreads, 15 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/plague/causes/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Plague, 29 September 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/plague",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

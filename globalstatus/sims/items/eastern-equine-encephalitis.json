@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Rare but high-consequence arboviral disease"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Eastern equine encephalitis is a rare but severe mosquito-borne disease. The virus circulates between mosquitoes and birds in swampy areas. Humans and horses are dead-end hosts. Most infections are asymptomatic, but the minority that develop encephalitis have a high fatality rate and frequent long-term neurological problems.",
@@ -181,6 +185,18 @@
       "publisher": "CDC",
       "url": "https://www.cdc.gov/eastern-equine-encephalitis/data-maps/index.html",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Eastern equine encephalitis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eastern_equine_encephalitis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Eastern Equine Encephalitis (EEE)",
+      "publisher": "New Jersey Department of Health",
+      "url": "https://www.nj.gov/health/cd/topics/eee.shtml",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -278,5 +294,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Eastern equine encephalitis is a rare viral disease spread to people by the bite of an infected mosquito. CDC, on a page updated and reviewed 22 June 2026, says only a few United States cases are reported each year, mostly in eastern or Gulf Coast states, that about 30% of people who develop severe disease die, and that many survivors have ongoing neurologic problems. That page says there is no vaccine and no specific medicine, that antibiotics do not work against the virus, and that the virus can rarely spread through organ transplantation. Wikipedia says the disease was first recorded in horses in Massachusetts in 1831, that the virus was isolated from horse brains in 1933, and that the first documented human cases were in Massachusetts in 1938. A New Jersey Department of Health page names Eastern equine encephalitis and links to CDC, but the opened text does not add a separate case count or origin year, and no city is named for the 1831 or 1938 events, so no history pin is used."
 }

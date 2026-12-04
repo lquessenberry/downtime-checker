@@ -15,6 +15,23 @@ CACHE = ROOT / "globalstatus" / "poll-cache.php"
 CAMS = ROOT / "globalstatus" / "live-cams.php"
 
 
+
+# Built-in networks plus Live Environment Streams keys for a layer
+# (globalstatus/live-cams-les.json, appended in gsa_lc_layers).
+BUILTIN = {
+    "ushighways": ["caltrans", "iowadot", "deldot", "illinois", "modot"],
+    "uk": ["tfl"],
+}
+
+
+def les_keys(layer):
+    data = json.loads((ROOT / "globalstatus" / "live-cams-les.json").read_text())
+    return [k for k, block in data.items() if isinstance(block, dict) and block.get("layer") == layer]
+
+
+def layer_keys(layer):
+    return BUILTIN.get(layer, []) + les_keys(layer)
+
 @unittest.skipUnless(shutil.which("php"), "php not installed")
 class CmsLiveCamsTest(unittest.TestCase):
     def setUp(self):
@@ -37,12 +54,12 @@ class CmsLiveCamsTest(unittest.TestCase):
         return json.loads(r.stdout)
 
     def test_no_mirror_keeps_every_network(self):
-        self.assertEqual(self.keys("ushighways")["keys"], ["caltrans", "iowadot", "deldot", "illinois", "modot"])
+        self.assertEqual(self.keys("ushighways")["keys"], layer_keys("ushighways"))
 
     def test_switched_off_networks_dropped(self):
         self.mirror({"hidden": {"streams": [], "amfm": [], "grid": [], "cams": ["iowadot", "tfl", "Bad Key", 5, "../x"]}})
         out = self.keys("ushighways")
-        self.assertEqual(out["keys"], ["caltrans", "deldot", "illinois", "modot"])
+        self.assertEqual(out["keys"], [k for k in layer_keys("ushighways") if k != "iowadot"])
         self.assertEqual(sorted(out["off"]), ["iowadot", "tfl"])
         self.assertEqual(self.keys("uk")["keys"], [])
 

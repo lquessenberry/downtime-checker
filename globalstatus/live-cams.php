@@ -20,9 +20,23 @@ defined('GSA_LC_LIST_PER_MIN') || define('GSA_LC_LIST_PER_MIN', 90);   // list c
 defined('GSA_LC_IMG_PER_MIN') || define('GSA_LC_IMG_PER_MIN', 240);    // snapshot calls per network per minute
 defined('GSA_LC_FETCH_TIMEOUT') || define('GSA_LC_FETCH_TIMEOUT', 30);
 
+function gsa_lc_les_meta()
+{
+    static $meta = null;
+    if ($meta !== null) {
+        return $meta;
+    }
+    $raw = @file_get_contents(__DIR__ . '/live-cams-les.json');
+    $meta = json_decode((string) $raw, true);
+    if (!is_array($meta)) {
+        $meta = array();
+    }
+    return $meta;
+}
+
 function gsa_lc_layers()
 {
-    return array(
+    $layers = array(
         'ushighways' => array('caltrans', 'iowadot', 'deldot', 'illinois', 'modot'),
         'uscity' => array('nyc', 'austin', 'batonrouge'),
         'canada' => array('drivebc', 'calgary', 'toronto'),
@@ -32,6 +46,14 @@ function gsa_lc_layers()
         'border' => array('border'),
         'volcano' => array('usgsvolc', 'ndbc'),
     );
+    foreach (gsa_lc_les_meta() as $key => $block) {
+        $layer = $block['layer'] ?? '';
+        if ($layer === '' || !isset($layers[$layer]) || !is_string($key)) {
+            continue;
+        }
+        $layers[$layer][] = $key;
+    }
+    return $layers;
 }
 
 // Each source: credit (plain text, shown in the card), ttl (seconds), hosts the
@@ -40,7 +62,7 @@ function gsa_lc_layers()
 // rotates), or 'proxy' (ask us, we fetch it).
 function gsa_lc_sources()
 {
-    return array(
+    $sources = array(
         'caltrans' => array('credit' => 'Caltrans CCTV (California DOT)', 'ttl' => 43200, 'img' => 'direct', 'hosts' => array('cwwp2.dot.ca.gov', 'wzmedia.dot.ca.gov')),
         'iowadot' => array('credit' => 'Iowa DOT traffic cameras (Iowa DOT open data)', 'ttl' => 43200, 'img' => 'direct', 'hosts' => array('atmsqf.iowadot.gov')),
         'deldot' => array('credit' => 'DelDOT Transportation Management Center', 'ttl' => 21600, 'img' => 'direct', 'hosts' => array('video.deldot.gov')),
@@ -63,6 +85,19 @@ function gsa_lc_sources()
         'usgsvolc' => array('credit' => 'USGS Volcano Hazards Program webcams (public domain)', 'ttl' => 3600, 'img' => 'direct', 'hosts' => array('volcview.wr.usgs.gov')),
         'ndbc' => array('credit' => 'NOAA National Data Buoy Center BuoyCAMs (public domain)', 'ttl' => 21600, 'img' => 'direct', 'hosts' => array('www.ndbc.noaa.gov')),
     );
+    foreach (gsa_lc_les_meta() as $key => $block) {
+        if (!is_string($key) || !is_array($block) || empty($block['hosts']) || empty($block['credit'])) {
+            continue;
+        }
+        $sources[$key] = array(
+            'credit' => $block['credit'],
+            'ttl' => 604800,
+            'img' => 'direct',
+            'hosts' => array_values($block['hosts']),
+            'les' => $key,
+        );
+    }
+    return $sources;
 }
 
 function gsa_lc_file($name)
@@ -665,7 +700,7 @@ function gsa_lc_cms_off()
     $rt = function_exists('gsa_cms_mirror_runtime') ? gsa_cms_mirror_runtime() : null;
     $off = array();
     foreach ((array) (is_array($rt) ? ($rt['hidden']['cams'] ?? array()) : array()) as $k) {
-        if (is_string($k) && preg_match('/^[a-z0-9]{1,40}$/', $k)) {
+        if (is_string($k) && preg_match('/^[a-z0-9_-]{1,40}$/', $k)) {
             $off[$k] = true;
         }
     }
@@ -681,6 +716,39 @@ function gsa_lc_layer_keys($layer)
         return !isset($off[$k]);
     }));
 }
+
+// Static public streams from live-cams-les.json (Live Environment Streams, CC BY 4.0).
+// HLS and MP4 play in the card. MJPEG is the snapshot image.
+function gsa_lc_fetch_les($key, $hosts)
+{
+    $block = gsa_lc_les_meta()[$key] ?? null;
+    if (!is_array($block) || empty($block['cams'])) {
+        return array();
+    }
+    $out = array();
+    foreach ($block['cams'] as $c) {
+        if (!is_array($c) || count($c) < 7) {
+            continue;
+        }
+        $kind = (string) $c[5];
+        $url = (string) $c[6];
+        $img = '';
+        $vid = '';
+        if ($kind === 'mjpeg') {
+            $img = $url;
+        } elseif ($kind === 'hls' || $kind === 'mp4') {
+            $vid = $kind . ':' . $url;
+        } else {
+            continue;
+        }
+        $cam = gsa_lc_cam($c[0], $c[1], $c[2], $c[3], $c[4], $img, $vid, $hosts);
+        if ($cam) {
+            $out[] = $cam;
+        }
+    }
+    return $out;
+}
+
 
 // ---------------------------------------------------------------- cache
 function gsa_lc_source_list($key, $force = false)
@@ -712,7 +780,13 @@ function gsa_lc_source_list($key, $force = false)
     }
     $fn = 'gsa_lc_fetch_' . $key;
     try {
-        $cams = $fn($src['hosts']);
+        if (!empty($src['les'])) {
+            $cams = gsa_lc_fetch_les($src['les'], $src['hosts']);
+        } elseif (function_exists($fn)) {
+            $cams = $fn($src['hosts']);
+        } else {
+            throw new RuntimeException('Unknown camera source');
+        }
         if (!$cams) {
             throw new RuntimeException('Empty list');
         }

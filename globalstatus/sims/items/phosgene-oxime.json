@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Schedule 1 chemical"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2026)"
     }
   ],
   "overview": "Phosgene oxime is a nettle agent that causes immediate intense pain and tissue damage. It was first made in 1929 in Germany. Never used on the battlefield.",
@@ -183,6 +187,12 @@
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Phosgene_oxime",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -285,5 +295,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says phosgene oxime, also called CX, is a chemical weapon of the nettle-agent type and is also used as a reagent in organic chemistry. OPCW lists phosgene oxime among blister and nettle agents. The article body does not say who first made it, where, or in what year. The industrial status uses 2026 because the page describes present reagent use and gives no survey year."
 }

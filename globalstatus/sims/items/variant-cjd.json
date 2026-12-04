@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "id": "variant-cjd",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Variant Creutzfeldt-Jakob disease",
+  "class": "Food-linked prion illness. Ordinary person-to-person spread is not described.",
+  "agent": "A prion linked to bovine spongiform encephalopathy",
+  "color": "#a855f7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Rare fatal brain disease caused by a prion, first reported in 1996"
+    },
+    {
+      "k": "Who is affected",
+      "v": "233 people reported worldwide since 1996. That count is not a rate"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Linked to eating beef from cows with bovine spongiform encephalopathy"
+    },
+    {
+      "k": "Incubation",
+      "v": "Can be 10 years or more. A separate line says about 10 years. Not merged"
+    },
+    {
+      "k": "Illness",
+      "v": "Usually within 14 months, and also one to two years, average 13 to 14 months. Not merged"
+    },
+    {
+      "k": "Age",
+      "v": "Average age 28. The average age of classic disease, 68, is a different illness"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No cure. Care is supportive. No specific medicine is named"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Always fatal once symptoms start. That wording is not turned into a new percent"
+    },
+    {
+      "k": "Origin",
+      "v": "United Kingdom · 1996"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "Variant Creutzfeldt-Jakob disease is still described, and illnesses have been very rare since the early 2000s. A CDC page dated 13 May 2024 does not call it eradicated. It is not the same disease as classic Creutzfeldt-Jakob disease. Ordinary person-to-person spread is not described on that page.",
+  "affects": "The prion damages the brain. Early illness is often psychiatric, including depression, anxiety, and withdrawal, and it can include painful abnormal sensations. Later illness includes dementia and poor coordination, and the disease is always fatal after symptoms begin.",
+  "details": "Variant Creutzfeldt-Jakob disease is a rare, always fatal brain disease caused by a prion. CDC says it was first reported in the United Kingdom in 1996 and is linked to eating beef from cows with bovine spongiform encephalopathy. Worldwide, 233 people have been reported with it since that first report. Illnesses have been very rare since the early 2000s, and the page does not give an end year. Once symptoms start, the disease is always fatal.",
+  "symptoms": [
+    "Depression, anxiety, or withdrawal",
+    "Painful itching, burning, or pins-and-needles sensations",
+    "Later dementia",
+    "Poor coordination",
+    "Always fatal after symptoms begin"
+  ],
+  "transmission": [
+    "Linked to eating beef from cows with bovine spongiform encephalopathy",
+    "Ordinary cough or touch between people is not described on the opened page",
+    "A few later illnesses were in laboratory personnel. No facility and no method are copied",
+    "Blood spread is not stated on this page and is not added",
+    "Classic Creutzfeldt-Jakob disease is a different illness"
+  ],
+  "treatment": [
+    "No cure",
+    "No specific therapy slows or stops the disease once symptoms begin",
+    "Care is supportive",
+    "There is no specific test while the person is alive",
+    "Confirmation uses brain tissue after death. The method name is not copied"
+  ],
+  "protective": [
+    "Avoid bovine spongiform encephalopathy",
+    "CDC says no specific further prevention is needed now, because the cattle disease is rare and safeguards are in place",
+    "A cattle-feed practice is not copied as a method",
+    "No vaccine is named",
+    "Countries named in case reports are not pinned"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "The illness is linked to eating beef from cows with bovine spongiform encephalopathy."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "Symptoms can start 10 years or more after exposure. A separate line says cases appeared about 10 years after possible exposure in the mid-1980s. Years are not days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "One line says death is usually within 14 months of the first symptoms. Another says most people live one to two years, average 13 to 14 months."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "There is no cure and no therapy that slows the disease once symptoms begin. Care is supportive. A test while the person is alive is not available."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The disease is always fatal once symptoms start. Worldwide, 233 people have been reported since 1996. That count is not a rate. Four reports in the United States are not a rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Variant Creutzfeldt-Jakob Disease, 13 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/variant-creutzfeldt-jakob/about/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The opened page links the illness to beef from cows with bovine spongiform encephalopathy. It does not describe ordinary spread by cough or touch. Blood spread is not on this page and is not added."
+    },
+    {
+      "id": "s2",
+      "label": "First report",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC says the illness was first reported in the United Kingdom in 1996. The cattle disease was identified there in the 1980s and peaked in the early 1990s. A decade is not used as the origin year. The country is not given a map pin because no city is named."
+    },
+    {
+      "id": "s3",
+      "label": "How long people live",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Key points say the illness is usually fatal within 14 months of the first symptoms. Another paragraph says most people live with it for one to two years, with an average of 13 to 14 months. A comparison line says death is more than one year after onset. Those lines are not merged. Months are not turned into days."
+    },
+    {
+      "id": "s4",
+      "label": "Counts",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Worldwide, 233 people have been reported since 1996. Four reports were in the United States, and all four are believed to have been acquired elsewhere. Two had lived in the United Kingdom, and one was born in Saudi Arabia. No city is named. Four of 233 is not a rate."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The CDC page is dated 13 May 2024 and says illnesses have been very rare since the early 2000s. Very rare is not an end year. A linked report title names a state and was not opened, so that state is not pinned. A few later illnesses in laboratory personnel name no facility."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Variant Creutzfeldt-Jakob Disease, 13 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/variant-creutzfeldt-jakob/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

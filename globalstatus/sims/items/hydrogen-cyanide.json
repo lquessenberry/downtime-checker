@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Toxic industrial chemical; historical chemical warfare agent; regulated under the Chemical Weapons Convention when intended for warfare"
+    },
+    {
+      "k": "Origin",
+      "v": "France · 1752"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2026)"
     }
   ],
   "overview": "Hydrogen cyanide is a volatile, colorless liquid or gas that interferes with the body's use of oxygen. It has been used historically as a chemical agent and is widely used in industry. It does not spread from person to person. It is lighter than air and disperses quickly outdoors.",
@@ -191,6 +199,24 @@
       "publisher": "WHO",
       "url": "https://www.emro.who.int/ceha/information-resources/hydrogen-cyanide-fact-sheet.html",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hydrogen cyanide",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hydrogen_cyanide",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Schedule 3",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-3",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -330,5 +356,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says the French chemist Pierre Macquer first isolated hydrogen cyanide in 1752. It says Carl Wilhelm Scheele prepared it in 1782. The same page says it is made on an industrial scale and is used to make other chemicals, including chemicals for mining and plastics. It also records its use in Nazi German camps during the Second World War. OPCW lists hydrogen cyanide as a Schedule 3 chemical and as a blood agent."
 }

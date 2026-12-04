@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "id": "human-metapneumovirus",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Human metapneumovirus",
+  "class": "Common respiratory virus that is usually mild and can be severe in infants and older adults.",
+  "agent": "Human metapneumovirus",
+  "color": "#0f766e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Human metapneumovirus, a common respiratory virus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone; severe illness is more likely in infants, older adults, and people with weak immunity"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Droplets, close contact, or a contaminated surface then the face"
+    },
+    {
+      "k": "Illness length",
+      "v": "WHO: most people feel better in a few days"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine and no approved antiviral medicine"
+    },
+    {
+      "k": "Classification",
+      "v": "Common respiratory virus that can cause bronchiolitis and pneumonia"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Netherlands · 2001"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Human metapneumovirus usually causes a mild cold-like illness. Some infants, older adults, and people with lung disease or weak immunity can develop bronchitis, bronchiolitis, or pneumonia. It still circulates, often from winter into spring, and there is no vaccine.",
+  "affects": "CDC says the virus can infect the upper and lower airways. In some people a cold-like illness progresses to bronchitis or pneumonia. WHO says a few people develop a lung infection or swollen airways, and hospital care may include extra oxygen.",
+  "details": "Emerging Infectious Diseases says human metapneumovirus was isolated in the Netherlands, and CDC and WHO date that first identification to 2001. WHO says the virus had already been spreading among people for many decades and is found around the world, so 2001 is not treated as the first year people were infected. A CDC page dated 10 February 2026 says it can cause upper and lower respiratory illness in people of all ages, especially young children, older adults, and people with weakened immune systems, and that there is no specific antiviral therapy and no vaccine. WHO says most people feel better in a few days, while a CDC MMWR dated 3 April 2025 says that before the COVID-19 pandemic the median season lasted 21 weeks, with onset in early January, a peak in late March, and an offset in early June, and that season length is not an illness length. The same MMWR says that among adults in the United States an estimated 12.1 hospitalizations associated with this virus occurred per 100,000 persons each year during 2016 through 2019, and that figure is an estimate, not a case fatality rate. The illness is still circulating as of 2026 because the CDC page dated February 2026 still describes current winter-through-spring infection, and a WHO outbreak note dated 7 January 2025 said seasonal detections, including in China, were within the expected winter range.",
+  "symptoms": [
+    "Cough",
+    "Fever",
+    "Nasal congestion",
+    "Shortness of breath",
+    "Sore throat",
+    "Headache",
+    "Body ache",
+    "Wheezing or difficulty breathing in more severe illness"
+  ],
+  "transmission": [
+    "CDC says it spreads through the air when an infected person coughs or sneezes",
+    "It also spreads by close contact, such as touching or shaking hands",
+    "Touching a contaminated surface and then the mouth, nose, or eyes can spread it",
+    "WHO says temperate regions see most spread in late winter and spring, with lower levels all year",
+    "CDC says people may have this illness more than once in a lifetime"
+  ],
+  "treatment": [
+    "CDC says there is no specific antiviral therapy",
+    "Medical care is supportive, and most people recover on their own",
+    "WHO says rest, fluids, and ordinary medicines for pain, fever, a stuffy nose, or cough may be used",
+    "Drug names are not copied",
+    "People who are seriously ill may need extra oxygen in a hospital"
+  ],
+  "protective": [
+    "Wash hands and clean surfaces that people touch often",
+    "Cover coughs and sneezes",
+    "Stay home when sick",
+    "CDC says there is no vaccine that prevents this infection",
+    "WHO also describes masks in crowded spaces and cleaner indoor air where possible"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says the virus spreads by coughs, sneezes, close contact, or touching a contaminated surface and then the face."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The opened CDC, WHO, and MMWR pages do not give one incubation span."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "WHO says most people feel better in a few days. That phrase is not converted into a single day count."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says there is no specific antiviral therapy and care is supportive. Serious illness may need extra oxygen."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No opened page gives a case fatality rate. A hospitalization estimate is not used as a death rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Human Metapneumovirus, 10 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/human-metapneumovirus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Human metapneumovirus (hMPV) infection, 10 January 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/human-metapneumovirus-(hmpv)-infection",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Human Metapneumovirus Seasonality and Co-Circulation with Respiratory Syncytial Virus, United States, 2014-2024, 3 April 2025",
+      "publisher": "CDC MMWR",
+      "url": "https://www.cdc.gov/mmwr/volumes/74/wr/mm7411a1.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Human Metapneumovirus as a Cause of Community-Acquired Respiratory Illness, page reviewed 16 July 2010",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/8/9/02-0084_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Trends of acute respiratory infection, including human metapneumovirus, in the Northern Hemisphere, 7 January 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON550",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Identification",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Emerging Infectious Diseases says the virus was isolated in the Netherlands and cites a 2001 report from 28 hospitalized children. CDC and WHO date that identification to 2001. No city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Earlier spread",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says the virus had already been spreading among people for many decades before it was identified. That statement is not a single earlier year, and no first city is named."
+    },
+    {
+      "id": "s3",
+      "label": "Season",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC MMWR dated 3 April 2025 says that before the pandemic the median season began in early January, peaked in late March, and ended in early June. The page states a median duration of 21 weeks."
+    },
+    {
+      "id": "s4",
+      "label": "Hospital estimate",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The same MMWR says that among adults in the United States an estimated 12.1 hospitalizations per 100,000 persons occurred each year during 2016 through 2019. That estimate is not a death rate."
+    },
+    {
+      "id": "s5",
+      "label": "Current season",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC page dated 10 February 2026 still describes winter-through-spring infection. A WHO note dated 7 January 2025 said seasonal detections, including in China, were inside the expected winter range."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Human Metapneumovirus, 10 February 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/human-metapneumovirus/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Human metapneumovirus (hMPV) infection, 10 January 2025",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/human-metapneumovirus-(hmpv)-infection",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Human Metapneumovirus Seasonality and Co-Circulation with Respiratory Syncytial Virus, United States, 2014-2024, 3 April 2025",
+        "publisher": "CDC MMWR",
+        "url": "https://www.cdc.gov/mmwr/volumes/74/wr/mm7411a1.htm",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

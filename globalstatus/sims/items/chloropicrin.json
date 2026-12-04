@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Schedule 3 chemical under the Chemical Weapons Convention; also a restricted-use agricultural fumigant in the United States"
+    },
+    {
+      "k": "Origin",
+      "v": "United Kingdom · 1848"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2026)"
     }
   ],
   "overview": "Chloropicrin, also called PS, is an irritant and lung-damaging chemical first made in 1848 by the Scottish chemist John Stenhouse. It was used as a chemical warfare irritant in World War I. Today it is a restricted-use soil fumigant in the United States and is listed as a Schedule 3 chemical under the Chemical Weapons Convention. It does not spread from person to person.",
@@ -205,6 +213,36 @@
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/John_Stenhouse",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "The War Gases",
+      "publisher": "Internet Archive (Mario Sartori, 1939)",
+      "url": "https://archive.org/stream/The_War_Gases_Chemistry_and_Analysis_Sartori/The_War_Gases_Chemistry_and_Analysis_Sartori_djvu.txt",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History of Chemical Warfare, chapter 2 of Medical Aspects of Chemical Warfare",
+      "publisher": "Borden Institute",
+      "url": "https://medcoe.army.mil/pfw-images/borden/chemwarfare/CHAP2_Pg_09-76.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "RED Fact Sheet: Chloropicrin, 10 July 2008",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://www3.epa.gov/pesticides/chem_search/reg_actions/reregistration/fs_PC-081501_10-Jul-08.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Soil Fumigant Chemicals",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://www.epa.gov/soil-fumigants/soil-fumigant-chemicals",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -324,5 +362,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Mario Sartori's 1939 book says chloropicrin was prepared in 1848 by Stenhouse and that Russia first employed it in 1916. The Borden Institute chapter says the English chemist Stenhouse discovered it in 1848. Its table dates use to July 1916 by Germany and the Allies and to August 1916 by Russia. An earlier row in the same table says July 1916 for Germany, rather than for Germany and the Allies. OPCW lists chloropicrin (PS) among choking agents. A US Environmental Protection Agency fact sheet dated 10 July 2008 says it was first registered in the United States in 1975 and describes it as a soil fumigant. EPA's soil-fumigant chemicals page, last updated 10 February 2026, still lists chloropicrin. The origin country is the United Kingdom because the Borden chapter calls Stenhouse an English chemist."
 }

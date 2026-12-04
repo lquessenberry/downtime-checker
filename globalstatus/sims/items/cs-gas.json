@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "id": "cs-gas",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "CS gas",
+  "class": "Chemical · riot control agent",
+  "agent": "2-chlorobenzalmalononitrile",
+  "color": "#14b8a6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "riot-control agent, called tear gas (CS) by OPCW"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who are exposed"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "OPCW says through the lungs, skin, and eyes"
+    },
+    {
+      "k": "Incubation",
+      "v": "OPCW says the effects come on rapidly"
+    },
+    {
+      "k": "Illness length",
+      "v": "Wikipedia says most immediate effects wear off within a few hours. OPCW says they disappear within a short time."
+    },
+    {
+      "k": "Classification",
+      "v": "OPCW riot-control agent. The opened schedule pages do not list it."
+    },
+    {
+      "k": "Case fatality",
+      "v": "Among 187 people with reported CS exposure in a 2025 review, none died. The review does not split medical care."
+    },
+    {
+      "k": "Status",
+      "v": "Still in service (as of 2026)"
+    }
+  ],
+  "overview": "CS is the tear gas OPCW lists as a riot-control agent that states may hold for law enforcement and may not use as a method of warfare. Heinrich's report separates that use from a finding that CS itself killed the people who died in the fire.",
+  "affects": "OPCW says riot-control agents irritate the eyes, mouth, throat, lungs, and skin, and that CS causes tears, coughing, and irritation, and constricts the airway. Wikipedia says most of the immediate effects wear off within a few hours. No dose is repeated.",
+  "details": "OPCW lists tear gas (CS) among riot-control agents. It says states may possess riot-control agents for domestic law enforcement and that use as a method of warfare is prohibited. Wikipedia says Ben Corson and Roger Stoughton made it in 1928. A September 2000 report by Uwe Heinrich to the Office of Special Counsel says the FBI used CS near Waco, Texas, on 19 April 1993, from 6:00 a.m. until shortly after noon. The report says a fire then destroyed the residence, nine people escaped, and more than 75 people, including 28 children, died inside. It says there are no reports of human death related to CS exposure. Its conclusion says a worst-case exposure could contribute to lethal effects if people could not leave, and that people who could leave or were protected would not have had lethal effects from the exposure. The pin is the city of Waco, not the residence.",
+  "symptoms": [
+    "OPCW lists tears",
+    "OPCW lists coughing",
+    "OPCW lists irritation of the eyes, nose, mouth, and skin",
+    "OPCW says the airway is constricted",
+    "Wikipedia says most immediate effects wear off within a few hours"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "OPCW says it acts through the lungs, skin, and eyes",
+    "Wikipedia says contaminated people or objects can cause a second exposure. That is contact with residue, not infection."
+  ],
+  "treatment": [
+    "Get away from the source and into fresh air",
+    "Get medical care if effects continue"
+  ],
+  "protective": [
+    "Leave the area",
+    "Get into fresh air",
+    "Wash skin that was exposed",
+    "Get medical care if effects continue"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "OPCW says the effects come on rapidly."
+    },
+    {
+      "id": "irritation",
+      "label": "Irritation",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "OPCW lists tears, coughing, and irritation of the eyes, nose, mouth, and skin."
+    },
+    {
+      "id": "airway",
+      "label": "Airway",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "OPCW says the airway is constricted."
+    },
+    {
+      "id": "early-recovery",
+      "label": "Early recovery",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "Wikipedia says most immediate effects wear off within a few hours."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Heinrich says he found no reports of human death related to CS exposure."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "FBI use",
+      "years": "1993-04-19",
+      "place": "Waco, McLennan County, Texas, United States",
+      "lat": 31.5545,
+      "lon": -97.1326,
+      "summary": "Heinrich says the FBI used CS near Waco on 19 April 1993. The pin is the city boundary center, not the residence."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CS gas",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/CS_gas",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Use begins",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Heinrich says the FBI began using CS near Waco at 6:00 a.m. on 19 April 1993."
+    },
+    {
+      "id": "s2",
+      "label": "Use continues",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The report says use continued until shortly after noon."
+    },
+    {
+      "id": "s3",
+      "label": "Fire",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The report says a fire shortly after noon destroyed the residence."
+    },
+    {
+      "id": "s4",
+      "label": "Deaths and escapes",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Nine people escaped. More than 75 others, including 28 children, died inside. The report does not assign one cause."
+    },
+    {
+      "id": "s5",
+      "label": "Conclusion",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "Heinrich says there are no reports of human death from CS exposure, and that a worst case could contribute to death only if people could not leave."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "CS gas",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CS_gas",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "What is a Chemical Weapon?",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": [
+      {
+        "country": "United States",
+        "lat": 39.8,
+        "lon": -98.6,
+        "status": "reported",
+        "summary": "Heinrich says the FBI used CS near Waco on 19 April 1993",
+        "as_of": "1993-04",
+        "source": "Heinrich report to the Office of Special Counsel",
+        "destroyed": "ended 1993-04 for that use. The report does not say the country stopped holding the agent."
+      }
+    ]
+  }
+}

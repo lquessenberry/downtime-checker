@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "id": "acrylonitrile",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Acrylonitrile",
+  "class": "Chemical · industrial chemical",
+  "agent": "acrylonitrile",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial chemical, acrylonitrile"
+    },
+    {
+      "k": "Who is affected",
+      "v": "workers and others who breathe it or get it on skin"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card says breathing, skin, and swallowing"
+    },
+    {
+      "k": "Incubation",
+      "v": "the card says the effects may be delayed and gives no clock"
+    },
+    {
+      "k": "Classification",
+      "v": "industrial monomer; cancer statements are not averaged"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Among 6 people who spent the night in a fumigated room, 16.7 percent died."
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2001)"
+    }
+  ],
+  "overview": "Acrylonitrile is an industrial liquid used to make fibers, plastics, and rubbers. The ILO card of March 2001 says it irritates the eyes, skin, and breathing passages and may affect the nervous system. The EPA sheet of January 2000 says short-term worker exposure has caused irritation, headache, dizziness, and nausea. It does not spread from person to person.",
+  "affects": "The ILO card says the substance and the vapour irritate the eyes, skin, and breathing passages, and that it may affect the central nervous system. It says exposure results in cyanide formation. It says repeated contact may sensitize the skin and that the substance may affect the nervous system and liver. The card says it is possibly carcinogenic to humans. No dose is repeated.",
+  "details": "Wikipedia says it is a colorless volatile liquid with a pungent smell and an important monomer for plastics such as polyacrylonitrile. The ILO card is dated March 2001. An EPA fact sheet updated January 2000 says it is used to make acrylic and modacrylic fibers, plastics, and nitrile rubbers. STATUS_AS_OF is 2001 because that is the latest dated workplace card. The card says the substance is possibly carcinogenic to humans. The EPA sheet calls it a probable human carcinogen (Group B1). Wikipedia says IARC calls it a Class 1 carcinogen. The card says exposure results in cyanide formation. The pathway is not described. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists dizziness, headache, nausea, and vomiting",
+    "The same card lists shortness of breath, weakness, convulsions, and chest tightness",
+    "The same card says skin contact can be absorbed and can redden, hurt, and blister",
+    "The same card lists eye redness and pain",
+    "The same card lists abdominal pain and vomiting if swallowed",
+    "The EPA sheet lists mucous-membrane irritation, apprehension, limb weakness, blue skin, collapse, and convulsions"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "People breathe the vapour",
+    "The card says the liquid can be absorbed through the skin",
+    "Swallowing is named on the ILO card",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, and medical care",
+    "The card says specific treatment is necessary and the means must be on hand",
+    "Rinse skin with water for at least 15 minutes, then remove clothes and rinse again",
+    "Rinse the eyes and the mouth",
+    "The card says a conscious person may be given activated charcoal in water and may be made to vomit"
+  ],
+  "protective": [
+    "The card says avoid all contact and consult a doctor",
+    "Leave the area and get into fresh air",
+    "The card says the smell is not a sufficient warning",
+    "Avoid skin and eye contact",
+    "Get medical care and stay under observation"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists dizziness, headache, nausea, and chest tightness."
+    },
+    {
+      "id": "breathing",
+      "label": "Breathing",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists shortness of breath, weakness, and convulsions."
+    },
+    {
+      "id": "skin-and-eyes",
+      "label": "Skin and eyes",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says skin contact can be absorbed and can blister, and lists eye pain."
+    },
+    {
+      "id": "delayed-effects",
+      "label": "Delayed effects",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says the effects may be delayed. No hour count is given."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The EPA sheet reports one child death and gives no rate and no city."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Acrylonitrile",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Acrylonitrile",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0092, Acrylonitrile, March 2001",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0092.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Acrylonitrile fact sheet, updated January 2000",
+      "publisher": "U.S. EPA",
+      "url": "https://www.epa.gov/sites/default/files/2016-09/documents/acrylonitrile.pdf",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Workplace card",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The ILO card of March 2001 describes irritation, cyanide formation, and possible cancer. No city."
+    },
+    {
+      "id": "s2",
+      "label": "EPA 2000",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The EPA fact sheet of January 2000 describes fiber and plastic uses and worker symptoms. No city."
+    },
+    {
+      "id": "s3",
+      "label": "One reported death",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The EPA sheet says one child died after breathing it. No city is named."
+    },
+    {
+      "id": "s4",
+      "label": "No incident city",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "No opened page names a city for one incident."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Acrylonitrile",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Acrylonitrile",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0092, Acrylonitrile, March 2001",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0092.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Acrylonitrile fact sheet, updated January 2000",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/sites/default/files/2016-09/documents/acrylonitrile.pdf",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

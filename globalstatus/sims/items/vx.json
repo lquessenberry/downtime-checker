@@ -31,6 +31,14 @@
     {
       "k": "Contagious",
       "v": "No. It is a chemical, not an infection"
+    },
+    {
+      "k": "Origin",
+      "v": "United Kingdom · 1952"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
     }
   ],
   "overview": "VX is a human-made chemical warfare agent and one of the most toxic nerve agents. It is an oily, amber liquid with no smell or taste that evaporates about as slowly as motor oil, so it can stay on surfaces for a long time. Producing or stockpiling it is banned under the Chemical Weapons Convention, and it is listed in the treaty's strictest category (Schedule 1).",
@@ -196,6 +204,24 @@
       "publisher": "US DOT PHMSA",
       "url": "https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg",
       "accessed": "2026-11-28"
+    },
+    {
+      "title": "VX: a brief for States Parties, 7 March 2017",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/sites/default/files/documents/science-for-diplomats/48%20VX%20A%20Brief%20for%20States%20Parties.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "VX (nerve agent)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/VX_(nerve_agent)",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirms all declared chemical weapons stockpiles verified as destroyed, 7 July 2023",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-28",
@@ -345,5 +371,6 @@
         "accessed": "2026-11-28"
       }
     ]
-  }
+  },
+  "details": "An OPCW brief dated 7 March 2017 says VX was discovered by the British in 1952 during pesticide research, and that its only known use is as a chemical-weapon agent. Wikipedia says Ranajit Ghosh and J. F. Newman discovered the V-series at Imperial Chemical Industries in 1952. The same page says the first documented killing with VX was an attack in Osaka on 12 December 1994. OPCW lists VX as a Schedule 1 chemical. On 7 July 2023 OPCW said the last declared chemical-weapon stockpile had been verified destroyed. That announcement does not name VX by itself, and it says old and abandoned chemical weapons still had to be recovered."
 }

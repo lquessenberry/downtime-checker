@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "id": "hib",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Haemophilus influenzae type b (Hib)",
+  "class": "Bacterium that can cause meningitis and other serious illness, mostly in young children.",
+  "agent": "Haemophilus influenzae type b",
+  "color": "#ef4444",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Haemophilus influenzae type b, a bacterium"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone; serious illness is more common in children younger than 5"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Droplets from coughs or sneezes, or close contact with secretions"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Hib vaccines protect children; antibiotics treat illness"
+    },
+    {
+      "k": "Classification",
+      "v": "Bacterium that can cause meningitis, pneumonia, and throat swelling"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1892"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Haemophilus influenzae type b is a bacterium that can cause meningitis, pneumonia, bloodstream infection, and a swollen throat. It was once a leading cause of bacterial meningitis in young children, and vaccines greatly reduced that illness. Cases still occur, especially in children who did not get all recommended doses.",
+  "affects": "The bacteria often live in the nose and throat without causing harm. They can enter the blood and infect the lining of the brain and spinal cord, the lungs, or the throat. CDC says serious infection can cause long-term harm, including hearing loss or loss of limbs, and can cause death.",
+  "details": "The Pink Book says Richard Pfeiffer first described Haemophilus influenzae in 1892, and it does not name a country or city. The same chapter says type b was the leading cause of bacterial meningitis in children before a vaccine, that about one in 200 children younger than 5 developed invasive disease, and that a meningitis case fatality ratio of 3 percent to 6 percent was reported in that era even with treatment. A CDC vaccine page dated 22 September 2025 says that every year about 20,000 young children got serious Hib disease and about 1,000 died, and that today fewer than 50 cases occur each year in young children in the United States, and those past and present figures are not combined and are not one death rate. A CDC symptoms page dated 22 September 2025 says experts do not know the time from the bacteria entering the body until illness, although it could be as little as a few days, so no single incubation span is used. The illness is still circulating as of 2026 because the surveillance page updated in October 2026 still tracks invasive disease, including type b, and cases still occur.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Stiff neck",
+    "Nausea",
+    "Cough",
+    "Shortness of breath",
+    "Confusion",
+    "Trouble breathing from a swollen throat"
+  ],
+  "transmission": [
+    "CDC says people spread it by coughing or sneezing",
+    "People who are not sick can still carry the bacteria in the nose or throat and spread it",
+    "Close or lengthy contact can also spread it",
+    "The Pink Book says spread is person to person by droplets or direct contact with respiratory secretions",
+    "People can get Hib disease more than once"
+  ],
+  "treatment": [
+    "CDC says people with this illness take antibiotics",
+    "Drug names are not copied",
+    "Serious illness may need hospital care, including breathing support",
+    "There is no single home treatment that replaces medical care",
+    "Vaccination prevents many Hib infections but does not treat an infection already under way"
+  ],
+  "protective": [
+    "CDC recommends Hib vaccination for all children younger than 5",
+    "Vaccines do not prevent disease from other types of this bacterium",
+    "Wash hands and avoid close contact with people who are sick",
+    "A clinician may offer preventive antibiotics to some close contacts of a Hib case",
+    "Drug names for that prevention step are not copied"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says the bacteria spread by coughs or sneezes, and people who are not sick can still carry them."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC says experts do not know the time until illness."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Serious illness can include meningitis, pneumonia, or a swollen throat."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says treatment is antibiotics, and serious illness may need hospital care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Pink Book meningitis fatality of 3 percent to 6 percent is not combined with historical death counts."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Haemophilus influenzae Disease, updated 27 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hi-disease/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Haemophilus influenzae Disease Symptoms and Complications, 22 September 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hi-disease/symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Types of Hib Vaccines, 22 September 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hi-disease/vaccines/types.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Haemophilus influenzae Disease Surveillance and Trends, updated 27 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hi-disease/php/surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chapter 8: Haemophilus influenzae, 21 May 2024",
+      "publisher": "CDC Pink Book",
+      "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-8-haemophilus-influenzae.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Description",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The Pink Book says Richard Pfeiffer first described the bacterium in 1892. No country or city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Before vaccine",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The Pink Book says that before a vaccine about one in 200 children younger than 5 developed invasive Hib disease, and about 20,000 cases a year were estimated in the United States in the early 1980s."
+    },
+    {
+      "id": "s3",
+      "label": "Deaths not a rate",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC page says about 1,000 young children died each year from serious Hib disease in that era. That count is not divided by the case estimate to make a death rate."
+    },
+    {
+      "id": "s4",
+      "label": "After vaccine",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC surveillance says type b incidence in children younger than 5 decreased by 99 percent. The Pink Book says more than 99 percent. Those statements are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Today",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC page dated 22 September 2025 says fewer than 50 Hib cases occur each year in young children in the United States. Surveillance updated 27 October 2026 still tracks the illness."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Haemophilus influenzae Disease, updated 27 October 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hi-disease/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Haemophilus influenzae Disease Symptoms and Complications, 22 September 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hi-disease/symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Types of Hib Vaccines, 22 September 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hi-disease/vaccines/types.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

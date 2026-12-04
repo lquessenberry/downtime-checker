@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "id": "adenovirus-severe",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Severe adenovirus infection",
+  "class": "Common virus that is usually mild and can cause severe illness and death.",
+  "agent": "Adenovirus",
+  "color": "#a855f7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Adenovirus, including types linked to severe respiratory illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "All ages; severe illness is more likely with weak immunity or heart or lung disease"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Coughs, sneezes, hands, contaminated surfaces, stool, or sometimes water"
+    },
+    {
+      "k": "Incubation",
+      "v": "UKHSA: symptoms typically appear between 2 days and 2 weeks after exposure"
+    },
+    {
+      "k": "Illness length",
+      "v": "UKHSA: a few days to a week or two; severe cases can last longer"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine for the public; a military-only vaccine covers two types"
+    },
+    {
+      "k": "Classification",
+      "v": "Common virus that can cause severe pneumonia and death"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Adenoviruses usually cause mild cold-like illness and can also cause pneumonia, pink eye, and stomach illness. CDC says some types, especially types 4 and 7, have been linked to severe illness and death. There is no approved antiviral medicine and no vaccine for the general public.",
+  "affects": "The illness most often affects the breathing tract and can range from a cold to pneumonia. CDC says it can also infect the eyes, the stomach and intestines, the bladder, and, less often, the brain and spinal cord. Some infections cause no symptoms, and some people keep shedding virus after they feel well.",
+  "details": "A CDC page dated 16 December 2025 says adenoviruses are common, usually cause mild cold-like or flu-like illness, and can make people of all ages ill at any time of year. The same page says people with weakened immune systems or existing respiratory or heart disease are at higher risk of severe illness, and that there is no approved antiviral medicine and no adenovirus vaccine for the general public. A CDC outbreaks page dated 17 December 2025 says adenovirus types 4 and 7 have been linked to more severe outcomes than other types, especially in people with weakened immune systems, and that severe illness and death from those types have been reported in the United States in the last 10 years. A CDC vaccine information statement dated 8 January 2020 says infection can rarely lead to severe pneumonia or neurologic disease and death, and that some people need hospital care. The United Kingdom Health Security Agency, on 7 January 2026, says symptoms typically appear between 2 days and 2 weeks after exposure, that most infections last from a few days to a week or two, and that severe cases may take longer. The disease is still circulating as of 2026 because that agency page still describes adenovirus as a common current infection, and the CDC pages of December 2025 still describe ongoing illness, including severe illness.",
+  "symptoms": [
+    "Fever",
+    "Sore throat",
+    "Cough",
+    "Bronchitis",
+    "Pneumonia",
+    "Pink eye",
+    "Diarrhea, vomiting, or stomach pain",
+    "Neurologic disease in less common severe cases"
+  ],
+  "transmission": [
+    "CDC says it spreads by close contact, by coughs and sneezes, and from contaminated hands",
+    "It can also spread in stool",
+    "Spread in water, such as poorly treated swimming pools, is less common",
+    "UKHSA says it spreads easily where people are close together, including hospitals and care homes",
+    "CDC says some people shed virus for weeks or longer after they feel well, especially if immunity is weak"
+  ],
+  "treatment": [
+    "CDC says there is no specific treatment and no approved antiviral medicine",
+    "Most infections are mild and are managed with rest",
+    "Severe illness may need care in a hospital",
+    "UKHSA says babies, older people, and people with weak immune systems are more likely to need hospital care",
+    "Medicine names are not copied"
+  ],
+  "protective": [
+    "Wash hands, and cover coughs and sneezes",
+    "Stay home while sick",
+    "There is no adenovirus vaccine for the general public",
+    "CDC says a vaccine for two adenovirus types is limited to military personnel",
+    "CDC says swimming pools should be properly treated to reduce pink-eye outbreaks"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says the virus spreads by close contact, by coughs and sneezes, and when contaminated hands touch the mouth, nose, or eyes."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "UKHSA says symptoms typically appear between 2 days and 2 weeks after exposure. That span is not converted into one day count."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "UKHSA says most infections last from a few days to a week or two. Severe cases may take longer."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says there is no specific treatment. People who are severely ill may need hospital care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says infection can rarely cause severe pneumonia, neurologic disease, and death."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Adenovirus, 16 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/adenovirus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Adenovirus, 16 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/adenovirus/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Guidelines for Outbreaks, 17 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/adenovirus/hcp/outbreaks/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Adenovirus Vaccine VIS, current edition 8 January 2020",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccines/hcp/current-vis/adenovirus.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What are the symptoms of adenovirus and how does it spread?, 7 January 2026",
+      "publisher": "UK Health Security Agency",
+      "url": "https://ukhsa.blog.gov.uk/2026/01/07/what-are-the-symptoms-of-adenovirus-and-how-does-it-spread/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Common virus",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says adenoviruses are common, can infect people of all ages, and can cause illness at any time of year. No first city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Severe types",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC outbreaks page says types 4 and 7 have been linked to more severe outcomes, especially in people with weakened immune systems."
+    },
+    {
+      "id": "s3",
+      "label": "Recent severe illness",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "That page, dated 17 December 2025, says severe illness and death from types 4 and 7 have been reported in the United States in the last 10 years."
+    },
+    {
+      "id": "s4",
+      "label": "Military outbreaks",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC vaccine statement dated 8 January 2020 says types 4 and 7 have caused severe respiratory outbreaks among military recruits. No base is named, so no facility is pinned."
+    },
+    {
+      "id": "s5",
+      "label": "Current reports",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "UKHSA on 7 January 2026 still describes adenovirus as a common infection that can be severe in people with weakened immune systems."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Adenovirus, 16 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/adenovirus/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Adenovirus, 16 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/adenovirus/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Guidelines for Outbreaks, 17 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/adenovirus/hcp/outbreaks/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

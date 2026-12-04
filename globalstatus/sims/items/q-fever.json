@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Select agent"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Q fever is a zoonotic disease caused by Coxiella burnetii. First described in Brisbane, Australia, in 1937 among abattoir workers.",
@@ -150,6 +154,14 @@
       "lat": 52.132,
       "lon": 5.291,
       "summary": "Large dairy goat-associated outbreak."
+    },
+    {
+      "name": "First description",
+      "years": "1935",
+      "place": "Brisbane, Queensland, Australia",
+      "lat": -27.469,
+      "lon": 153.0235,
+      "summary": "Wikipedia says Edward Holbrook Derrick first described Q fever in 1935 among slaughterhouse workers in Brisbane. The pin is the city relation, not a slaughterhouse."
     }
   ],
   "sources": [
@@ -181,6 +193,12 @@
       "title": "PMC Coxiella burnetii",
       "publisher": "PMC",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3949614",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Q fever",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Q_fever",
       "accessed": "2026-11-29"
     }
   ],
@@ -279,5 +297,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Q fever is a disease caused by the bacterium Coxiella burnetii. CDC, on a page reviewed 23 November 2026, says the bacteria naturally infect goats, sheep, and cows and that people can be infected by breathing dust contaminated by birth products, urine, feces, or milk. That page says some people never become sick, that illness is usually flu-like, that chronic Q fever can be life-threatening, that no vaccine is available in the United States, and that doxycycline is the recommended antibiotic for symptomatic patients while most people recover without antibiotics. ECDC says symptoms, when they occur, follow an incubation of 2 to 3 weeks, that chronic disease can infect heart valves and the liver and can lead to death, and it does not name the bacterium. The CDC page-info block also lists an update of 15 May 2024, and the status year follows the 23 November 2026 review line."
 }
