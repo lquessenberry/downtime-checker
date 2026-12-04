@@ -966,17 +966,32 @@
     return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
   }
   // Finer grid just big enough for this place's largest zone, so small zones stay round.
-  function drawArea(it) {
+  // Grid sized to the zones being drawn now (not the largest zone of the whole
+  // timeline), so an early, small area gets fine cells and follows the land mask
+  // instead of filling one coarse cell. Sizes step up by 1.6x and are cached.
+  var GRID_MIN_KM = 0.25;
+  function needKm(it, from, to) {
+    var m = 0;
+    (it.zones || []).forEach(function (z) {
+      m = Math.max(m, kmOf(it, z, to));
+      if (from != null) m = Math.max(m, kmOf(it, z, from));
+    });
+    return m;
+  }
+  function drawArea(it, km) {
     var L = landFor(it);
     if (!L || L.status !== "ok" || !root.GsaLand) return null;
-    var want = Math.min(L.km, Math.max(0.25, maxOuterKm(it) * 1.12));
-    var key = Math.round(want * 1000);
-    if (L.fine && L.fineKey === key) return L.fine;
-    var A = want >= L.km * 0.98 ? L.area : root.GsaLand.area(st.origin.lon, st.origin.lat, want, 160);
-    if (!A || !A.onLand) A = L.area;
-    L.fine = A;
-    L.fineKey = key;
-    return A;
+    if (km == null) km = needKm(it, null, st.step);
+    var want = Math.max(GRID_MIN_KM, km * 1.15);
+    var b = GRID_MIN_KM * Math.pow(1.6, Math.ceil(Math.log(want / GRID_MIN_KM) / Math.log(1.6) - 1e-9));
+    if (b >= L.km * 0.98) return L.area;
+    var key = Math.round(b * 1000);
+    L.grids = L.grids || {};
+    if (!L.grids[key]) {
+      var A = root.GsaLand.area(st.origin.lon, st.origin.lat, b, 160);
+      L.grids[key] = A && A.onLand ? A : L.area;
+    }
+    return L.grids[key];
   }
   function maskCanvas(A, zs, kms) {
     var n = A.n, px = 2;
@@ -1021,7 +1036,7 @@
   // uploaded, so re-creating the entity each step flashed a white box. The
   // pictures are cached per zone size, and a new entity stays fully transparent
   // for its first frames so the white placeholder never shows.
-  var MASK_CACHE_MAX = 80;
+  var MASK_CACHE_MAX = 40;
   function maskImageFor(A, zs, kms) {
     var key = zs.map(function (z) { return z.id; }).join(",") + "|" + kms.map(function (k) { return Math.round(k * 1000); }).join(",");
     var c = A._maskCache || (A._maskCache = { map: {}, keys: [] });
@@ -1039,7 +1054,7 @@
     var kmFrom = from != null ? zs.map(function (z) { return kmOf(it, z, from); }) : kmTo;
     var LEVELS = 12;
     var finalImg = maskImageFor(A, zs, kmTo);
-    st.maskImage = from != null
+    var imgFn = from != null
       ? function () {
         var lv = Math.round(ease() * LEVELS);
         if (lv >= LEVELS) return finalImg;
@@ -1047,36 +1062,55 @@
         return maskImageFor(A, zs, kmTo.map(function (t, j) { return kmFrom[j] + (t - kmFrom[j]) * f; }));
       }
       : function () { return finalImg; };
-    var ent = st.maskEnt;
-    if (!ent || ent._maskArea !== A || !src.entities.contains(ent)) {
-      if (ent && src.entities.contains(ent)) { try { src.entities.remove(ent); } catch (e) {} }
+    // One entity per grid size, kept for the whole run. Only the shown one is
+    // opaque; the others stay drawn but fully transparent. A new Cesium image
+    // material starts on a plain white texture, so a new entity first "warms up"
+    // transparent while the previous one stays on screen, then they swap.
+    var L = landFor(it);
+    if (st.maskLand !== L) {
+      st.zoneEnts.filter(function (e) { return e._maskArea; }).forEach(function (e) {
+        try { src.entities.remove(e); } catch (err) {}
+      });
+      st.zoneEnts = st.zoneEnts.filter(function (e) { return !e._maskArea; });
+      st.maskLand = L;
+      st.maskShown = null;
+    }
+    var ent = null;
+    st.zoneEnts.forEach(function (e) { if (e._maskArea === A) ent = e; });
+    if (!ent || !src.entities.contains(ent)) {
       var half = A.n / 2;
-      var born = performance.now();
       var clear = C.Color.WHITE.withAlpha(0);
       var full = C.Color.WHITE;
+      var made = { born: performance.now(), frames: 0 };
       ent = src.entities.add({
         name: "Affected land",
         rectangle: {
           coordinates: C.Rectangle.fromDegrees(A.lon - half * A.dLon, A.lat - half * A.dLat, A.lon + half * A.dLon, A.lat + half * A.dLat),
           height: 45,
           material: new C.ImageMaterialProperty({
-            image: new C.CallbackProperty(function () { return st.maskImage ? st.maskImage() : finalImg; }, false),
-            color: new C.CallbackProperty(function () { return performance.now() - born > 300 ? full : clear; }, false),
+            image: new C.CallbackProperty(function () { made.frames += 1; return ent._imgFn(); }, false),
+            color: new C.CallbackProperty(function () { return st.maskShown === ent ? full : clear; }, false),
             transparent: true
           })
         }
       });
       ent._hz = { type: "mask" };
       ent._maskArea = A;
-      st.maskEnt = ent;
-      // Keep frames coming until the picture is on the GPU and the entity fades in.
-      var settle = function () {
-        requestRender();
-        if (performance.now() - born < 450 && st.maskEnt === ent) root.requestAnimationFrame(settle);
-      };
-      root.requestAnimationFrame(settle);
+      ent._made = made;
+      st.zoneEnts.push(ent);
     }
-    st.zoneEnts.push(ent);
+    ent._imgFn = imgFn;
+    st.maskEnt = ent;
+    var warm = function (e) { return e._made.frames > 10 && performance.now() - e._made.born > 600; };
+    if (warm(ent)) { st.maskShown = ent; requestRender(); return; }
+    var target = ent;
+    var wait = function () {
+      requestRender();
+      if (st.maskEnt !== target || !st.source || !st.source.entities.contains(target)) return;
+      if (warm(target)) { st.maskShown = target; requestRender(); return; }
+      root.requestAnimationFrame(wait);
+    };
+    root.requestAnimationFrame(wait);
   }
 
   // Draw the rings for the current step. With from != null, the rings animate from
@@ -1084,11 +1118,15 @@
   // On land the zones follow the land connected to the spot instead of circles.
   function drawZones(from) {
     var src = ensureSource();
-    // The land mask entity is reused when the area is the same (see addLandMask).
-    var keepMask = st.maskEnt && current() && st.origin && drawArea(current()) === st.maskEnt._maskArea ? st.maskEnt : null;
-    if (keepMask) st.zoneEnts = st.zoneEnts.filter(function (e) { return e !== keepMask; });
-    removeEnts(st.zoneEnts);
-    if (!keepMask) st.maskEnt = null;
+    // Land mask entities are kept and their picture swapped (see addLandMask);
+    // everything else is redrawn.
+    var it0 = current();
+    var mask = it0 && st.origin ? drawArea(it0, needKm(it0, from != null && from !== st.step ? from : null, st.step)) : null;
+    var masks = st.zoneEnts.filter(function (e) { return e._maskArea; });
+    var rest = st.zoneEnts.filter(function (e) { return !e._maskArea; });
+    removeEnts(rest);
+    if (!mask) { removeEnts(masks); st.maskEnt = null; st.maskLand = null; st.maskShown = null; masks = []; }
+    st.zoneEnts = masks;
     if (st.originEnt && st.source) { try { st.source.entities.remove(st.originEnt); } catch (e) {} st.originEnt = null; }
     var it = current();
     if (!src || !it || !st.origin) { requestRender(); return; }
@@ -1104,10 +1142,10 @@
       var p = Math.min(1, (performance.now() - anim.t0) / GROW_MS);
       return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     };
+    updateFrame(it);
     var tagText = stepTagText(it, to);
     var tagLines = tagText.split("\n").length;
     var zones = (it.zones || []).slice().sort(function (a, b) { return kmOf(it, b, to) - kmOf(it, a, to); });
-    var mask = drawArea(it);
     if (mask) addLandMask(src, it, mask, zones, animate ? from : null, to, ease);
     zones.forEach(function (z, idx) {
       var kmTo = kmOf(it, z, to);
@@ -1157,7 +1195,7 @@
       var phone = isPhone();
       var cl = src.entities.add({
         name: cohortText(co),
-        position: phone ? offsetSouth(o.lon, o.lat, maxOuterKm(it) * 1.06) : C.Cartesian3.fromDegrees(lonE, o.lat),
+        position: phone ? offsetSouth(o.lon, o.lat, frameKm(it) * 1.06) : C.Cartesian3.fromDegrees(lonE, o.lat),
         label: {
           text: (rank === 0 ? "Center ● " : "● ") + (phone ? plain(co.label) + (co.remaining ? " · " + plain(co.remaining) + " left*" : "") : cohortText(co)),
           font: "600 " + (phone ? 10 : 11) + "px 'IBM Plex Mono', monospace",
@@ -1179,7 +1217,7 @@
     }
     // "Day 1" (etc.) under the rings, plus the illustrative note.
     // Under the largest ring of the sequence, so it never covers the rings as they grow.
-    var outTo = maxOuterKm(it);
+    var outTo = frameKm(it);
     var outFrom = outTo;
     var step = stepOf(it, to);
     var labelPos = animate
@@ -1539,11 +1577,30 @@
   }
 
   // Frame the largest ring of the whole sequence, so the camera holds still and the rings visibly grow.
-  function flyToStep() {
+  // The camera frames a zoom level a few times wider than the current area. The
+  // area grows inside it, and the camera steps out (or back in when scrubbing)
+  // only when the area outgrows the frame or becomes too small to see.
+  function updateFrame(it) {
+    var max = maxOuterKm(it);
+    var cur = outerKm(it, st.step);
+    var f = st.frameKm;
+    if (!f || st.frameMax !== max || cur > f * 0.85 || cur < f * 0.06) {
+      f = Math.min(max, Math.max(cur * 5, 0.6));
+    }
+    st.frameMax = max;
+    st.frameKm = f;
+    return f;
+  }
+  function frameKm(it) { return st.frameKm && st.frameMax === maxOuterKm(it) ? st.frameKm : updateFrame(it); }
+  function flyToStep(force) {
     var v = viewer();
     var it = current();
     if (!v || !st.origin || !it || !root.Cesium) return;
-    var km = maxOuterKm(it) * 1.35;
+    var fk = frameKm(it);
+    if (force === false && st.flownKm === fk && st.flownAt === st.origin) return;
+    st.flownKm = fk;
+    st.flownAt = st.origin;
+    var km = fk * 1.35;
     var dLat = km / 111.2;
     var dLon = km / (111.2 * Math.max(0.2, Math.cos(st.origin.lat * Math.PI / 180)));
     var phone = isPhone();
@@ -1977,7 +2034,7 @@
     st.step = Math.max(0, Math.min(n - 1, i));
     if (st.origin) {
       drawZones(opts && opts.instant ? null : prev);
-      if (!opts || !opts.noFly) flyToStep();
+      flyToStep(!opts || !opts.noFly ? true : false);
       // Release areas change size per stage, so their people are looked up again.
       // Spreading items look up the land and people once per place (requestLand).
       if (it.model && it.model.type === "none") requestAreaPop(it);
