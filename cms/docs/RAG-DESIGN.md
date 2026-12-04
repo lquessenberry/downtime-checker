@@ -548,3 +548,58 @@ Read-only; no network, no keys. The include and exclude rules in the script mirr
 - Pricing: https://developers.openai.com/api/docs/pricing, https://docs.voyageai.com/docs/pricing, https://aistudio.google.com/docs/pricing, https://docs.mistral.ai/inference/pricing, https://fly.io/docs/about/pricing/
 - Models: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B and the model cards for `BAAI/bge-small-en-v1.5` and `nomic-ai/nomic-embed-text-v1.5`
 - In this repo: `cms/docs/DATA-MODEL.md`, `APP-API.md`, `DATA-AUDIT.md` (§2d link-only and manual-only policy), `STACK-EVALUATION.md`, `FLY-DEPLOY.md`; `cms/fly.toml`; `cms/docker/settings.php`; `gs_privacy` (`Privacy.php`, node grants); the seed files under `cms/web/modules/custom/*/seed/`
+
+---
+
+## Phase 1 as built (retrieval only, search-only results)
+
+Decided with Lee: start with search-only results using the free local model. No chat model, no
+generated answers, no API keys, no new Fly resources.
+
+**What shipped**
+
+| Piece | Where | Notes |
+|---|---|---|
+| `gs_rag` module | `cms/web/modules/custom/gs_rag/` | Default-deny allow-list (`RagPolicy::ALLOWED`), Drupal anonymous `access('view')` check, chunks with context headers, xxh128 changed-chunk hashing, coverage screen at `/admin/reports/gs-rag`, drush `gs:rag:build`, `gs:rag:status`, `gs:rag:import-vectors`. Enabled by `gs_core_update_11016`. |
+| Public export | `rag` and `rag-vectors` next to `/api/v1` | Hashed JSON, schemas in `gs_core/schema/`. Vectors are int8, base64 inside JSON (the app mirror only accepts `.json`). |
+| Embeddings | `cms/scripts/rag/embed.py` on the box | bge-small-en-v1.5 (MIT), int8 ONNX, pinned by sha256 in `model.lock.json`. Reads the public export, embeds only chunks whose hash has no vector, `push-vectors.sh` uploads the delta and runs the import. **No `drupal/ai`.** |
+| Search | `deploy/frankenphp/rag/` on the app tier | Python sidecar on 127.0.0.1:8791, proxied at `/api/rag/*`. Dense cosine + BM25 + RRF, exact geo filter (city radius 80 km, state polygon), tier filter, source-layer citations. Static `infra_near` for hospitals, fire, police, sheriff tiles. Live "as of" summary only for layers whose poller snapshot already exists under `data/`. |
+| Page | `globalstatus/rag-search.html` | Standalone; `index.html` is untouched. |
+
+**Query embedding: server-side sidecar versus browser ONNX versus PHP**
+
+- *Sidecar (chosen).* One 34 MB int8 model on the server, nothing for the visitor to download, works
+  in CarPlay and Android Auto. Cost: Alpine `python3 py3-numpy py3-onnxruntime` in the image and
+  about 145 MB RSS while active (39 MB idle). The process loads everything on the first query, exits
+  after 10 minutes idle (exit 75, `start.sh` restarts it empty because musl never returns heap),
+  and answers keyword-only if `MemAvailable` is under 110 MB.
+- *Browser ONNX.* About 45 MB first download per device and no support in the in-car shells. Kept as
+  a later option for the web app.
+- *PHP.* No ONNX runtime and no APCu in the app image.
+
+**Measured** (Docker, Alpine, 512 MB, 1 CPU): cold first query 0.4 s; warm p50 20 ms, p95 80 ms at
+about 109 q/s with 4 clients. Index: 4,164 chunks; `rag` 2.5 MB (428 KB gz), `rag-vectors` 2.2 MB
+(1.3 MB gz). CMS build 4 s and 80 MB peak; embedding 4,156 chunks takes 22 s on 2 box threads.
+
+**Rules actually enforced** (every one has a reason code on the coverage screen)
+
+- Allow-list only: layers, sources, providers, pins, simulators (catalog, `zone_text` of rings,
+  stages and steps; never parameters, radii, shares, deaths, infections, cohorts or CFR), sim
+  places, blast zones, public help articles, alert categories, streams (link-only cards).
+- Left out: unpublished, staff audience, anything anonymous cannot view, candidate sources, link-only
+  and manual-export sources, free-tier-only sources (GPL borders), designator providers, layers with
+  `designation` sensitivity (militia layers) and any layer that reads an excluded source, ideas,
+  landing pages, wiki pages (the `pyrateradio` space and all staff pages), playlists (AM/FM clusters,
+  held for unknown provenance), the `amfm` layer, and streams with no public layer.
+- Belt and braces: any chunk that names SPLC, ADL, Broadcastify, RadioReference, NSOPW, GADM or
+  historical-basemaps is dropped (`deny_term`), whatever the structured rules said.
+- `tests/rag/rag-test.php` (leak test) runs in `scripts/admin-theme-test.sh`.
+
+**Leftovers**
+
+- Re-embedding is manual: run `embed.py` then `push-vectors.sh` after content changes. Until then new
+  or edited chunks are keyword-searchable only. No routine was built.
+- The hospitals, fire, police and sheriff layers have no credit or licence recorded in the CMS, so
+  their cards say "credit: see the layer". Fill `field_credit` and a source on those layers.
+- Scanner streams (611) and the AM/FM clusters stay held until their provenance is settled.
+- `infra_near` reads the static tiles; it is not live data.
