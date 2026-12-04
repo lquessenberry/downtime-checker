@@ -353,7 +353,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261204l1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261204m1" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261204d1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261204d1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261204d1" />
@@ -1529,7 +1529,7 @@
     <button type="button" id="open-view" class="view-reopen" aria-pressed="false" aria-label="View"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.4" ry="8"/><path d="M4.2 12h15.6M5.6 8.4h12.8M5.6 15.6h12.8"/></svg></button>
     <button type="button" id="earth-spin" class="earth-spin" aria-pressed="false" aria-label="Rotate Earth" title="Rotate Earth"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11.5" r="7.2"/><ellipse cx="12" cy="11.5" rx="3.3" ry="7.2"/><path d="M5.6 8.3c1.9.8 4.1 1.2 6.4 1.2s4.5-.4 6.4-1.2"/><path d="M3.2 13.8c2.2 2 5.4 3 8.8 3 3.2 0 6.1-.9 8.2-2.6"/><path d="M17.2 13.4l3.3.5-.6 3.2"/></svg></button>
     <button type="button" id="earth-level" class="earth-level" aria-expanded="false" aria-controls="level-panel" aria-label="Globe heading and tilt" title="Globe heading and tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.2" r="7"/><path d="M5.2 13.2h13.6"/><path d="M12 2.4l2.4 4H9.6z"/></svg></button>
-    <div class="level-panel" id="level-panel" hidden>
+    <div class="level-panel" id="level-panel" role="dialog" aria-label="Reset orientation (north up, level)" hidden>
       <button type="button" id="level-panel-close" aria-label="Close heading and tilt" title="Close heading and tilt">×</button>
       <button type="button" id="level-compass" class="level-compass" aria-label="Compass, click for north up" title="North up">
         <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -1557,8 +1557,8 @@
         <output id="level-tilt-val" for="level-tilt">Down</output>
       </label>
       <div class="level-rotate">
-        <button type="button" id="level-ccw" class="level-tool" aria-label="Rotate counter-clockwise 15 degrees" title="Rotate counter-clockwise">↺ CCW</button>
-        <button type="button" id="level-cw" class="level-tool" aria-label="Rotate clockwise 15 degrees" title="Rotate clockwise">↻ CW</button>
+        <button type="button" id="level-ccw" class="level-tool" aria-label="Rotate counter-clockwise" title="Rotate counter-clockwise"><svg viewBox="0 0 48 48" aria-hidden="true" style="transform:scaleX(-1)"><circle class="rg-globe" cx="24" cy="26" r="15"/><ellipse class="rg-grid" cx="24" cy="26" rx="7" ry="15"/><path class="rg-grid" d="M24 11v30M9 26h30M11 19h26M11 33h26"/><path class="rg-land" d="M15 17c4-2 8-1 9 2s-1 4 1 6-1 5-4 5-2 3-5 2-4-5-4-8 1-5 3-7z"/><path class="rg-land" d="M28 27c3-1 7 0 7 3s-2 6-4 7-4-1-4-4 0-5 1-6z"/><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></svg></button>
+        <button type="button" id="level-cw" class="level-tool" aria-label="Rotate clockwise" title="Rotate clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rg-globe" cx="24" cy="26" r="15"/><ellipse class="rg-grid" cx="24" cy="26" rx="7" ry="15"/><path class="rg-grid" d="M24 11v30M9 26h30M11 19h26M11 33h26"/><path class="rg-land" d="M15 17c4-2 8-1 9 2s-1 4 1 6-1 5-4 5-2 3-5 2-4-5-4-8 1-5 3-7z"/><path class="rg-land" d="M28 27c3-1 7 0 7 3s-2 6-4 7-4-1-4-4 0-5 1-6z"/><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></svg></button>
       </div>
       <div class="level-pad" role="group" aria-label="Pan the view">
         <span></span>
@@ -1571,20 +1571,12 @@
         <button type="button" id="level-pan-s" class="level-tool" aria-label="Pan south" title="Pan south">S</button>
         <span></span>
       </div>
-      <div class="level-zoom-row">
-        <button type="button" id="level-zoom-out" class="level-tool" aria-label="Zoom out" title="Zoom out">− Zoom out</button>
-        <button type="button" id="level-zoom-in" class="level-tool" aria-label="Zoom in" title="Zoom in">+ Zoom in</button>
-      </div>
-      <button type="button" id="level-reset" class="level-reset" aria-label="Level globe (north up)" title="Level globe (north up)">Level (north up)</button>
-    </div>
-    <button type="button" id="earth-zoom" class="earth-zoom" aria-expanded="false" aria-controls="zoom-slider" aria-label="Zoom controls" title="Zoom controls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25"/><path d="M15.2 15.2L20.3 20.3"/></svg></button>
-    <div class="zoom-slider" id="zoom-slider" hidden>
-      <button type="button" id="zoom-slider-close" aria-label="Close zoom slider" title="Close zoom slider">×</button>
-      <button type="button" id="zoom-slider-in" class="zoom-end" aria-label="Zoom all the way in" title="Zoom all the way in"><span>IN</span><span aria-hidden="true">+</span></button>
-      <div class="zoom-slider-track">
-        <input type="range" id="zoom-slider-range" min="0" max="100" step="0.1" value="0" aria-orientation="vertical" aria-label="Zoom level" />
-      </div>
-      <button type="button" id="zoom-slider-out" class="zoom-end" aria-label="Zoom all the way out" title="Zoom all the way out"><span>OUT</span><span aria-hidden="true">−</span></button>
+      <label class="level-zoom" for="zoom-slider-range">
+        <span>ZOOM</span><b aria-hidden="true">OUT −</b>
+        <input type="range" id="zoom-slider-range" min="0" max="100" step="0.1" value="0" aria-label="Zoom, out to the whole globe or in close" />
+        <b aria-hidden="true">+ IN</b>
+      </label>
+      <button type="button" id="level-reset" class="level-reset" aria-label="Reset orientation (north up, level)" title="Reset orientation (north up, level)">Reset Orientation</button>
     </div>
     <button type="button" id="open-grid-results" class="grid-results-open" hidden>VIEW GRID RESULTS</button>
   </main>
@@ -1730,6 +1722,6 @@
   <script src="/live-cams.js?v=20261204i1"></script>
   <script src="/us-population.js?v=20261204d1"></script>
   <script src="/world-population.js?v=20261204d1"></script>
-  <script src="/cesium.js?v=20261204l1"></script>
+  <script src="/cesium.js?v=20261204m1"></script>
 </body>
 </html>
