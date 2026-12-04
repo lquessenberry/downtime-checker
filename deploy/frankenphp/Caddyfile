@@ -28,7 +28,7 @@
 	route {
 		# Never serve PHP source, runner data, dotfiles, or repo notes.
 		@blocked {
-			path *.php *.md *.sh /data /data/* /live-cams-les.json
+			path *.php *.md *.sh /data /data/* /live-cams-les.json /live-cams-skyline.json
 		}
 		respond @blocked `{"error":"Not found"}` 404
 		@dotfile path_regexp dotfile /\.
