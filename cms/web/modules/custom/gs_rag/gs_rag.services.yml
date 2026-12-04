@@ -9,6 +9,10 @@ services:
     class: Drupal\gs_rag\RagIndexer
     arguments: ['@entity_type.manager', '@database', '@state', '@gs_rag.policy', '@gs_rag.chunker', '@logger.channel.gs_rag']
   Drupal\gs_rag\RagIndexer: '@gs_rag.indexer'
+  gs_rag.export:
+    class: Drupal\gs_rag\RagExport
+    arguments: ['@database', '@state', '@gs_rag.indexer']
+  Drupal\gs_rag\RagExport: '@gs_rag.export'
   logger.channel.gs_rag:
     parent: logger.channel_base
     arguments: ['gs_rag']

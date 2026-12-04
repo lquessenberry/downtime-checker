@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/rag-vectors.schema.json",
+  "title": "Public search vectors",
+  "description": "int8 vectors (x*127) for rag items, one per unique chunk hash, base64 of the concatenated 384-byte rows in the order of hashes. Made by the box-side embedder with bge-small-en-v1.5 (MIT). Shipped by gs_rag.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "model",
+    "dims",
+    "quant",
+    "hashes",
+    "data"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "model": {
+      "type": "string"
+    },
+    "dims": {
+      "const": 384
+    },
+    "quant": {
+      "const": "int8"
+    },
+    "hashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{32}$"
+      }
+    },
+    "data": {
+      "type": "string"
+    }
+  }
+}

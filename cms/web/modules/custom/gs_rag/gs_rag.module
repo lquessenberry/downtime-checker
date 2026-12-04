@@ -1,0 +1,54 @@
+<?php
+
+/**
+ * @file
+ * Public search index (retrieval only) for the app.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\gs_core\Export\FieldReader;
+use Drupal\gs_rag\RagPolicy;
+
+/**
+ * Marks the index stale when anything it reads changes; the next export rebuilds.
+ */
+function gs_rag_touch(EntityInterface $entity): void {
+  $b = $entity->bundle();
+  if ($entity->getEntityTypeId() === 'node' && (in_array($b, RagPolicy::ALLOWED, TRUE) || isset(RagPolicy::HELD[$b]) || $b === 'gs_wiki_page')
+    || ($entity->getEntityTypeId() === 'taxonomy_term' && in_array($b, ['gs_layer_group', 'gs_plan_tier', 'gs_license'], TRUE))) {
+    \Drupal::state()->set('gs_rag.pending', TRUE);
+    \Drupal::service('gs_core.export_scheduler')->markDirty();
+  }
+}
+
+function gs_rag_entity_insert(EntityInterface $entity): void {
+  gs_rag_touch($entity);
+}
+
+function gs_rag_entity_update(EntityInterface $entity): void {
+  gs_rag_touch($entity);
+}
+
+function gs_rag_entity_delete(EntityInterface $entity): void {
+  gs_rag_touch($entity);
+}
+
+/**
+ * Implements hook_gs_export_files_alter().
+ */
+function gs_rag_gs_export_files_alter(array &$files, ?FieldReader $read = NULL): void {
+  $files += \Drupal::service('Drupal\gs_rag\RagExport')->files($read?->includesUnpublished() ?? FALSE);
+}
+
+/**
+ * Implements hook_cron(): rebuild once a day so drift can't build up.
+ */
+function gs_rag_cron(): void {
+  $last = \Drupal::state()->get('gs_rag.last_build')['at'] ?? 0;
+  if (\Drupal::time()->getRequestTime() - $last > 86400) {
+    \Drupal::service('gs_rag.indexer')->markPending();
+    \Drupal::service('gs_core.export_scheduler')->markDirty();
+  }
+}

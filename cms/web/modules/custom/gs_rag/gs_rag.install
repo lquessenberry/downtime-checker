@@ -57,5 +57,5 @@ function gs_rag_install(): void {
   if ($role && !$role->isAdmin()) {
     $role->grantPermission('view gs rag coverage')->save();
   }
-  \Drupal::state()->set('gs_rag.full_pending', TRUE);
+  \Drupal::state()->set('gs_rag.pending', TRUE);
 }

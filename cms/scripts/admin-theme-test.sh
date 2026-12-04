@@ -22,6 +22,8 @@ vendor/bin/drush php:script tests/crm/crm-test.php | tail -2
 vendor/bin/drush php:script tests/billing/billing-test.php | tail -2
 # gs_marketing (landing pages, sitemap, calendar privacy, funnel dashboard).
 vendor/bin/drush php:script tests/marketing/marketing-test.php | tail -2
+# gs_rag (allow-list, anonymous access, leak test, changed-chunk hashing, export schemas).
+vendor/bin/drush php:script tests/rag/rag-test.php | tail -2
 # Resend mail transport (disabled without a key; stubbed sends).
 vendor/bin/drush php:script tests/mail/mail-test.php | tail -2
 vendor/bin/drush php:script tests/mail/welcome-test.php | tail -2
