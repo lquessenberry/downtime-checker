@@ -36,6 +36,16 @@
 
 		respond /healthz `{"ok":true,"runtime":"frankenphp"}` 200
 
+		# Retrieval-only search sidecar (deploy/frankenphp/rag). Must come before /api/*.
+		handle /api/rag/* {
+			reverse_proxy 127.0.0.1:8791 {
+				transport http {
+					dial_timeout 1s
+					response_header_timeout 20s
+				}
+			}
+		}
+
 		# The always-open result stream is retired (#24). The page no longer opens it.
 		respond /api/events `{"error":"Retired. Read /api/scan-state."}` 410
 

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Global Status</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b0f14; --card:#121923; --line:#243040; --fg:#e6edf3; --dim:#8b9bb0; --acc:#4da3ff; --ok:#46c28e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 14px 60px; }
+  h1 { font-size: 1.25rem; margin: 0 0 4px; letter-spacing:.04em; }
+  .sub { color:var(--dim); font-size:.9rem; margin:0 0 14px; }
+  form { display:flex; gap:8px; }
+  input[type=search] { flex:1; padding:12px 14px; font-size:1rem; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--fg); }
+  button { padding:12px 16px; border-radius:10px; border:0; background:var(--acc); color:#04121f; font-weight:600; font-size:1rem; cursor:pointer; }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--fg); font-weight:400; padding:6px 10px; font-size:.85rem; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 4px; align-items:center; color:var(--dim); font-size:.85rem; }
+  .chips button { margin-right:4px; }
+  .meta { color:var(--dim); font-size:.82rem; margin:14px 0 8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .card h2 { font-size:1rem; margin:0 0 2px; }
+  .tag { display:inline-block; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); border:1px solid var(--line); border-radius:99px; padding:1px 8px; margin-right:6px; }
+  .snip { color:#c5d0dc; margin:6px 0; font-size:.93rem; }
+  .cite { color:var(--dim); font-size:.8rem; }
+  .cite b { color:var(--fg); font-weight:600; }
+  .live { border-color:var(--ok); }
+  .live h2 { color:var(--ok); }
+  a { color:var(--acc); }
+  .err { color:#ff8b8b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SEARCH GLOBAL STATUS</h1>
+  <p class="sub">Finds layers, places, sources and help. It shows what the data says and where it came from. It does not write answers.</p>
+  <form id="f" role="search">
+    <input id="q" type="search" placeholder="hospitals near Jonesboro" autocomplete="off" aria-label="Search" autofocus>
+    <button type="submit">Search</button>
+  </form>
+  <div class="row chips" id="chips">
+    <button class="ghost" type="button">hospitals near Jonesboro</button>
+    <button class="ghost" type="button">nuclear test sites in Nevada</button>
+    <button class="ghost" type="button">what does the outage layer show</button>
+    <button class="ghost" id="loc" type="button">use my location</button>
+  </div>
+  <div class="meta" id="meta" aria-live="polite"></div>
+  <div id="out"></div>
+</main>
+<script src="rag-search.js"></script>
+</body>
+</html>

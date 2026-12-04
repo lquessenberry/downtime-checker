@@ -25,4 +25,15 @@ fi
     sleep 30
   done
 ) &
+# Search sidecar (127.0.0.1:8791, proxied at /api/rag/*). Loads the model lazily,
+# answers keyword-only if memory is short; a crash only costs search.
+if [ -f /app/share/rag/server.py ] && [ "${GS_RAG:-1}" != "0" ]; then
+  (
+    while true; do
+      python3 /app/share/rag/server.py || true
+      echo "rag server exited; restarting in 30s" >&2
+      sleep 30
+    done
+  ) &
+fi
 exec frankenphp run --config /etc/frankenphp/Caddyfile
