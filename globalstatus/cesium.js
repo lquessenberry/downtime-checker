@@ -811,6 +811,7 @@ async function startGlobe() {
   }
   initEarthSpin(viewer);
   initEarthZoom(viewer);
+  initGlobeLevelControls(viewer);
   dismissBootSplash();
   // Do not pin a hardcoded city. Place the blue hub only after a fresh lookup.
   if (window.GsaSearch && window.GsaSearch.locateStartup) {
@@ -1559,6 +1560,358 @@ function initEarthZoom(viewer) {
     height: () => zoomCameraHeight(earthZoom.viewer),
     overviewHeight: () => zoomOverviewHeight(earthZoom.viewer),
     inHeight: ZOOM_IN_HEIGHT,
+  };
+}
+
+// Keep the globe upright (GS-115). Cesium's default Shift+left-drag is a camera
+// "look" that adds roll, and tilt/pinch can fall back to the same look when a
+// pick misses, which is how the globe ended up sideways with no way back.
+// Shift+left-drag is remapped to the existing tilt control (heading from
+// horizontal movement, pitch from vertical, including straight down). Roll is
+// eased to 0 every frame. Releasing a Ctrl or Shift drag near north eases
+// heading to 0. Right-drag stays zoom. initFarView, picking and flights are left alone.
+const LEVEL_ROLL_EPS = 0.007; // ~0.4 deg; leave tiny initFarView offsets alone
+const LEVEL_ROLL_TAU = 0.16; // seconds; eases roll out in about half a second at any frame rate
+const LEVEL_NORTH_SNAP = 0.14; // ~8 deg
+const LEVEL_NORTH_SECONDS = 0.45;
+let levelRollEaseAt = 0;
+
+function levelMotionDuration(seconds) {
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return Math.min(0.2, seconds);
+  } catch (error) {
+    /* use the standard duration */
+  }
+  return seconds;
+}
+
+function levelFlightBusy(camera) {
+  if (performance.now() < far.flightUntil) return true;
+  if (camera && camera._currentFlight) return true;
+  return false;
+}
+
+function levelEaseRoll(viewer) {
+  const cam = viewer.camera;
+  if (!cam || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  if (levelFlightBusy(cam)) return;
+  const roll = cam.roll;
+  if (!Number.isFinite(roll) || Math.abs(roll) < LEVEL_ROLL_EPS) {
+    levelRollEaseAt = 0;
+    return;
+  }
+  const now = performance.now();
+  const dt = levelRollEaseAt ? Math.min(0.1, (now - levelRollEaseAt) / 1000) : 1 / 60;
+  levelRollEaseAt = now;
+  const next = roll * Math.exp(-dt / LEVEL_ROLL_TAU);
+  const dest = Cesium.Cartesian3.clone(cam.position);
+  const heading = cam.heading;
+  const pitch = cam.pitch;
+  if (!(dest && Number.isFinite(dest.x) && Number.isFinite(heading) && Number.isFinite(pitch))) return;
+  cam.setView({
+    destination: dest,
+    orientation: { heading, pitch, roll: Math.abs(next) < LEVEL_ROLL_EPS * 0.25 ? 0 : next },
+    endTransform: Cesium.Matrix4.IDENTITY,
+  });
+}
+
+function levelNorthDestination(viewer) {
+  const cam = viewer.camera;
+  const target = zoomGroundTarget(viewer);
+  if (!target || !cam) return null;
+  const heading = Cesium.Math.negativePiToPi(cam.heading);
+  if (!Number.isFinite(heading) || Math.abs(heading) < 1e-4 || Math.abs(heading) > LEVEL_NORTH_SNAP) return null;
+  const pitch = cam.pitch;
+  const lookTarget = Cesium.Cartesian3.fromRadians(target.longitude, target.latitude, target.height || 0);
+  const range = Cesium.Cartesian3.distance(cam.positionWC, lookTarget);
+  if (!(range > 1) || !Number.isFinite(pitch)) return null;
+  const saved = {
+    position: Cesium.Cartesian3.clone(cam.positionWC),
+    heading: cam.heading,
+    pitch,
+    roll: cam.roll,
+  };
+  cam.lookAt(lookTarget, new Cesium.HeadingPitchRange(0, pitch, range));
+  const dest = Cesium.Cartesian3.clone(cam.positionWC);
+  const destPitch = cam.pitch;
+  cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  cam.setView({
+    destination: saved.position,
+    orientation: { heading: saved.heading, pitch: saved.pitch, roll: saved.roll },
+    endTransform: Cesium.Matrix4.IDENTITY,
+  });
+  if (!(dest && Number.isFinite(dest.x))) return null;
+  return { dest, pitch: Number.isFinite(destPitch) ? destPitch : pitch };
+}
+
+function levelSnapNorth(viewer) {
+  if (levelFlightBusy(viewer.camera)) return;
+  if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const pose = levelNorthDestination(viewer);
+  if (!pose) return;
+  viewer.camera.cancelFlight();
+  stopEarthSpin();
+  viewer.camera.flyTo({
+    destination: pose.dest,
+    orientation: { heading: 0, pitch: pose.pitch, roll: 0 },
+    duration: levelMotionDuration(LEVEL_NORTH_SECONDS),
+  });
+}
+
+const LEVEL_FLY_SECONDS = 0.7;
+const earthLevel = { viewer: null, dragging: false };
+
+function levelHeadingDeg(camera) {
+  const deg = Cesium.Math.toDegrees(Cesium.Math.zeroToTwoPi(camera.heading));
+  if (!Number.isFinite(deg)) return 0;
+  return deg >= 359.5 ? 0 : deg;
+}
+
+function levelTiltDeg(camera) {
+  const tilt = Cesium.Math.toDegrees(camera.pitch) + 90;
+  if (!Number.isFinite(tilt)) return 0;
+  return Math.max(0, Math.min(90, tilt));
+}
+
+function levelHeadingLabel(deg) {
+  const d = ((Math.round(deg) % 360) + 360) % 360;
+  if (d === 0) return "0° N";
+  if (d === 90) return "90° E";
+  if (d === 180) return "180° S";
+  if (d === 270) return "270° W";
+  return `${d}°`;
+}
+
+function levelTiltLabel(tilt) {
+  if (tilt <= 0.5) return "Down";
+  if (tilt >= 89.5) return "Horizon";
+  return `${Math.round(tilt)}°`;
+}
+
+function paintEarthLevel() {
+  if (earthLevel.dragging) return;
+  const viewer = earthLevel.viewer;
+  const headingEl = document.getElementById("level-heading");
+  const tiltEl = document.getElementById("level-tilt");
+  const headingVal = document.getElementById("level-heading-val");
+  const tiltVal = document.getElementById("level-tilt-val");
+  if (!viewer || !viewer.camera || !headingEl || !tiltEl) return;
+  const heading = levelHeadingDeg(viewer.camera);
+  const tilt = levelTiltDeg(viewer.camera);
+  headingEl.value = String(Math.round(heading));
+  tiltEl.value = String(Math.round(tilt * 2) / 2);
+  if (headingVal) headingVal.value = levelHeadingLabel(heading);
+  if (tiltVal) tiltVal.value = levelTiltLabel(tilt);
+}
+
+function levelLookDestination(viewer, heading, pitch) {
+  const cam = viewer.camera;
+  const target = zoomGroundTarget(viewer);
+  if (!target || !cam) return null;
+  const lookTarget = Cesium.Cartesian3.fromRadians(target.longitude, target.latitude, target.height || 0);
+  const range = Cesium.Cartesian3.distance(cam.positionWC, lookTarget);
+  if (!(range > 1) || !Number.isFinite(heading) || !Number.isFinite(pitch)) return null;
+  const saved = {
+    position: Cesium.Cartesian3.clone(cam.positionWC),
+    heading: cam.heading,
+    pitch: cam.pitch,
+    roll: cam.roll,
+  };
+  cam.lookAt(lookTarget, new Cesium.HeadingPitchRange(heading, pitch, range));
+  const dest = Cesium.Cartesian3.clone(cam.positionWC);
+  const destHeading = cam.heading;
+  const destPitch = cam.pitch;
+  cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  cam.setView({
+    destination: saved.position,
+    orientation: { heading: saved.heading, pitch: saved.pitch, roll: saved.roll },
+    endTransform: Cesium.Matrix4.IDENTITY,
+  });
+  if (!(dest && Number.isFinite(dest.x))) return null;
+  return {
+    dest,
+    heading: Number.isFinite(destHeading) ? destHeading : heading,
+    pitch: Number.isFinite(destPitch) ? destPitch : pitch,
+  };
+}
+
+function levelSetOrientation(viewer, heading, pitch) {
+  const pose = levelLookDestination(viewer, heading, pitch);
+  if (!pose) return;
+  viewer.camera.cancelFlight();
+  stopEarthSpin();
+  viewer.camera.setView({
+    destination: pose.dest,
+    orientation: { heading: pose.heading, pitch: pose.pitch, roll: 0 },
+    endTransform: Cesium.Matrix4.IDENTITY,
+  });
+  if (viewer.scene.requestRender) viewer.scene.requestRender();
+}
+
+function levelGlobe(viewer) {
+  if (!viewer || !viewer.camera) return;
+  if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const target = zoomGroundTarget(viewer);
+  if (!target) return;
+  const height = zoomCameraHeight(viewer);
+  if (!Number.isFinite(height) || height < 1) return;
+  const dest = Cesium.Cartesian3.fromRadians(target.longitude, target.latitude, height);
+  if (!dest) return;
+  viewer.camera.cancelFlight();
+  stopEarthSpin();
+  viewer.camera.flyTo({
+    destination: dest,
+    orientation: { heading: 0, pitch: -Cesium.Math.PI_OVER_TWO, roll: 0 },
+    duration: levelMotionDuration(LEVEL_FLY_SECONDS),
+    complete: () => paintEarthLevel(),
+    cancel: () => paintEarthLevel(),
+  });
+}
+
+function levelPanelOpen() {
+  const panel = document.getElementById("level-panel");
+  return Boolean(panel && !panel.hidden);
+}
+
+function openLevelPanel() {
+  const panel = document.getElementById("level-panel");
+  const btn = document.getElementById("earth-level");
+  if (!panel) return;
+  panel.hidden = false;
+  if (btn) btn.setAttribute("aria-expanded", "true");
+  paintEarthLevel();
+}
+
+function closeLevelPanel() {
+  const panel = document.getElementById("level-panel");
+  const btn = document.getElementById("earth-level");
+  if (panel) panel.hidden = true;
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+
+function toggleLevelPanel() {
+  if (levelPanelOpen()) closeLevelPanel();
+  else openLevelPanel();
+}
+
+function initEarthLevelUi(viewer) {
+  earthLevel.viewer = viewer;
+  const btn = document.getElementById("earth-level");
+  const closeBtn = document.getElementById("level-panel-close");
+  const resetBtn = document.getElementById("level-reset");
+  const headingEl = document.getElementById("level-heading");
+  const tiltEl = document.getElementById("level-tilt");
+  if (btn) btn.addEventListener("click", () => toggleLevelPanel());
+  if (closeBtn) closeBtn.addEventListener("click", () => closeLevelPanel());
+  if (resetBtn) resetBtn.addEventListener("click", () => levelGlobe(viewer));
+  const applySliders = () => {
+    if (!headingEl || !tiltEl) return;
+    const heading = Cesium.Math.toRadians(Number(headingEl.value) % 360);
+    const pitch = Cesium.Math.toRadians(Number(tiltEl.value) - 90);
+    const headingVal = document.getElementById("level-heading-val");
+    const tiltVal = document.getElementById("level-tilt-val");
+    if (headingVal) headingVal.value = levelHeadingLabel(Number(headingEl.value));
+    if (tiltVal) tiltVal.value = levelTiltLabel(Number(tiltEl.value));
+    levelSetOrientation(viewer, heading, pitch);
+  };
+  const startDrag = () => { earthLevel.dragging = true; };
+  const endDrag = () => {
+    if (!earthLevel.dragging) return;
+    if (headingEl) {
+      const deg = Number(headingEl.value);
+      if (deg <= 8 || deg >= 352) {
+        headingEl.value = "0";
+        const headingVal = document.getElementById("level-heading-val");
+        if (headingVal) headingVal.value = levelHeadingLabel(0);
+        const pitch = tiltEl ? Cesium.Math.toRadians(Number(tiltEl.value) - 90) : -Cesium.Math.PI_OVER_TWO;
+        const pose = levelLookDestination(viewer, 0, pitch);
+        earthLevel.dragging = false;
+        if (pose) {
+          viewer.camera.cancelFlight();
+          stopEarthSpin();
+          viewer.camera.flyTo({
+            destination: pose.dest,
+            orientation: { heading: 0, pitch: pose.pitch, roll: 0 },
+            duration: levelMotionDuration(LEVEL_NORTH_SECONDS),
+            complete: () => paintEarthLevel(),
+            cancel: () => paintEarthLevel(),
+          });
+          return;
+        }
+      }
+    }
+    earthLevel.dragging = false;
+    paintEarthLevel();
+  };
+  [headingEl, tiltEl].forEach((el) => {
+    if (!el) return;
+    el.addEventListener("pointerdown", startDrag);
+    el.addEventListener("input", () => {
+      earthLevel.dragging = true;
+      applySliders();
+    });
+    el.addEventListener("pointerup", endDrag);
+    el.addEventListener("pointercancel", endDrag);
+    el.addEventListener("change", endDrag);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeLevelPanel();
+  });
+  viewer.camera.changed.addEventListener(() => paintEarthLevel());
+  viewer.camera.moveEnd.addEventListener(() => {
+    if (!earthLevel.dragging) paintEarthLevel();
+  });
+  paintEarthLevel();
+}
+
+function initGlobeLevelControls(viewer) {
+  const controller = viewer.scene.screenSpaceCameraController;
+  // Shift+left-drag was LOOK (the source of sideways roll). Make it tilt, like
+  // middle-drag and Ctrl+drag already are. Right-drag without a modifier stays zoom.
+  controller.enableLook = false;
+  controller.lookEventTypes = undefined;
+  controller.tiltEventTypes = [
+    Cesium.CameraEventType.MIDDLE_DRAG,
+    Cesium.CameraEventType.PINCH,
+    { eventType: Cesium.CameraEventType.LEFT_DRAG, modifier: Cesium.KeyboardEventModifier.CTRL },
+    { eventType: Cesium.CameraEventType.RIGHT_DRAG, modifier: Cesium.KeyboardEventModifier.CTRL },
+    { eventType: Cesium.CameraEventType.LEFT_DRAG, modifier: Cesium.KeyboardEventModifier.SHIFT },
+  ];
+  viewer.scene.preRender.addEventListener(() => levelEaseRoll(viewer));
+  const canvas = viewer.scene.canvas;
+  let drag = null;
+  const startDrag = (event) => {
+    if (!canvas || event.target !== canvas && !canvas.contains(event.target)) return;
+    const shift = event.shiftKey;
+    const ctrl = event.ctrlKey || event.metaKey;
+    const middle = event.button === 1;
+    if (!shift && !ctrl && !middle) return;
+    if (event.button !== 0 && event.button !== 1 && !(ctrl && event.button === 2)) return;
+    drag = { x: event.clientX, y: event.clientY, shift, ctrl };
+  };
+  const endDrag = (event) => {
+    if (!drag) return;
+    const moved = Math.hypot((event.clientX || 0) - drag.x, (event.clientY || 0) - drag.y);
+    const shouldSnap = drag.shift || drag.ctrl;
+    drag = null;
+    if (!shouldSnap || moved < 6) return;
+    levelSnapNorth(viewer);
+  };
+  if (canvas) {
+    canvas.addEventListener("pointerdown", startDrag);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+  }
+  initEarthLevelUi(viewer);
+  window.GsaGlobeLevel = {
+    snapNorth: () => levelSnapNorth(viewer),
+    level: () => levelGlobe(viewer),
+    open: openLevelPanel,
+    close: closeLevelPanel,
+    isOpen: levelPanelOpen,
+    roll: () => (viewer.camera ? viewer.camera.roll : null),
+    heading: () => (viewer.camera ? viewer.camera.heading : null),
+    pitch: () => (viewer.camera ? viewer.camera.pitch : null),
   };
 }
 
