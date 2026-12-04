@@ -41,3 +41,8 @@ select.nuke-select-hidden { position: absolute !important; width: 1px !important
   .sim-tl-slider { height: 34px; }
   .sim-tl-speed { margin-left: 0; }
 }
+/* Same height for every picker and text box in a simulator panel. */
+.effects-hud .hz-drop-btn { min-height: 42px; }
+.effects-hud .sim-tl-input { min-height: 38px; }
+.effects-hud .sim-tl-slider { min-height: 0; padding: 0; border: 0; background: transparent; }
+.effects-hud select.nuke-select-hidden { min-height: 0 !important; padding: 0 !important; border: 0 !important; }
