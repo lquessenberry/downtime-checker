@@ -1,0 +1,14 @@
+services:
+  gs_rag.policy:
+    class: Drupal\gs_rag\RagPolicy
+  Drupal\gs_rag\RagPolicy: '@gs_rag.policy'
+  gs_rag.chunker:
+    class: Drupal\gs_rag\Chunker
+  Drupal\gs_rag\Chunker: '@gs_rag.chunker'
+  gs_rag.indexer:
+    class: Drupal\gs_rag\RagIndexer
+    arguments: ['@entity_type.manager', '@database', '@state', '@gs_rag.policy', '@gs_rag.chunker', '@logger.channel.gs_rag']
+  Drupal\gs_rag\RagIndexer: '@gs_rag.indexer'
+  logger.channel.gs_rag:
+    parent: logger.channel_base
+    arguments: ['gs_rag']
