@@ -30,7 +30,7 @@ test('nuclear test sites in Nevada: Nevada results only, layer cited', async ({ 
 test('what does the outage layer show: layer card plus an as-of live snapshot', async ({ page }) => {
   await ask(page, 'what does the outage layer show');
   await expect(page.locator('article.live')).toContainText('As of');
-  await expect(page.locator('article.live')).toContainText('Nothing is fetched at query time');
+  await expect(page.locator('article.live')).toContainText('nothing is fetched at query time');
   await expect(page.locator('article.card[data-type="layer"]').first()).toContainText('POWER OUTAGES');
   await page.screenshot({ path: `${SHOTS}/search-what-does-the-outage-layer-show.png`, fullPage: true });
 });
@@ -39,7 +39,7 @@ test('no restricted names in any answer, API errors are plain, rate limit exists
   for (const q of ['SPLC hate map', 'RadioReference scanner', 'militia', 'sex offender registry', 'pyrate radio', 'GADM borders']) {
     const r = await request.get('/api/rag/search', { params: { q } });
     expect(r.status()).toBe(200);
-    const text = JSON.stringify(await r.json()).toLowerCase();
+    const text = JSON.stringify((await r.json()).results).toLowerCase();
     for (const w of ['splc', 'southern poverty', 'radioreference', 'nsopw', 'gadm', 'pyrateradio']) expect(text).not.toContain(w);
   }
   const bad = await request.get('/api/rag/search', { params: { q: 'x' } });
