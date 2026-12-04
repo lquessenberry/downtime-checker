@@ -5,8 +5,6 @@
 //
 // GET /api/live-cams/<layer>       one layer: every source in it, merged.
 //      Each camera is [id, name, road, lat, lon, image, video, extra, source#].
-// GET /api/live-cams/play?s=skyline&id=<id>  current playlist for one Skyline camera.
-//      The playlist key rotates, so it is resolved when the card opens.
 // GET /api/live-cams/img?s=<src>&id=<id>  current snapshot for one camera
 //      (only for sources whose image URL changes every minute, or that need
 //      a proxy). Answers with a redirect or a short-cached copy, never an
@@ -20,38 +18,7 @@
 
 defined('GSA_LC_LIST_PER_MIN') || define('GSA_LC_LIST_PER_MIN', 90);   // list calls per network per minute
 defined('GSA_LC_IMG_PER_MIN') || define('GSA_LC_IMG_PER_MIN', 240);    // snapshot calls per network per minute
-defined('GSA_LC_PLAY_PER_MIN') || define('GSA_LC_PLAY_PER_MIN', 30);   // Skyline card opens per network per minute
-defined('GSA_LC_PLAY_SITE_PER_MIN') || define('GSA_LC_PLAY_SITE_PER_MIN', 180);
 defined('GSA_LC_FETCH_TIMEOUT') || define('GSA_LC_FETCH_TIMEOUT', 30);
-
-function gsa_lc_skyline_meta()
-{
-    static $meta = null;
-    if ($meta !== null) {
-        return $meta;
-    }
-    $raw = @file_get_contents(__DIR__ . '/live-cams-skyline.json');
-    $meta = json_decode((string) $raw, true);
-    if (!is_array($meta)) {
-        $meta = array();
-    }
-    return $meta;
-}
-
-function gsa_lc_skyline_by_id()
-{
-    static $map = null;
-    if ($map !== null) {
-        return $map;
-    }
-    $map = array();
-    foreach (gsa_lc_skyline_meta()['cams'] ?? array() as $c) {
-        if (is_array($c) && isset($c[0]) && is_string($c[0])) {
-            $map[$c[0]] = $c;
-        }
-    }
-    return $map;
-}
 
 function gsa_lc_les_meta()
 {
@@ -78,7 +45,6 @@ function gsa_lc_layers()
         'asiapac' => array('hongkong', 'singapore', 'nzta'),
         'border' => array('border'),
         'volcano' => array('usgsvolc', 'ndbc'),
-        'skyline' => array('skyline'),
     );
     foreach (gsa_lc_les_meta() as $key => $block) {
         $layer = $block['layer'] ?? '';
@@ -118,7 +84,6 @@ function gsa_lc_sources()
         'border' => array('credit' => 'Caltrans CCTV and DriveBC border crossing cameras', 'ttl' => 21600, 'img' => 'direct', 'hosts' => array('cwwp2.dot.ca.gov', 'wzmedia.dot.ca.gov', 'www.drivebc.ca')),
         'usgsvolc' => array('credit' => 'USGS Volcano Hazards Program webcams (public domain)', 'ttl' => 3600, 'img' => 'direct', 'hosts' => array('volcview.wr.usgs.gov')),
         'ndbc' => array('credit' => 'NOAA National Data Buoy Center BuoyCAMs (public domain)', 'ttl' => 21600, 'img' => 'direct', 'hosts' => array('www.ndbc.noaa.gov')),
-        'skyline' => array('credit' => 'SkylineWebcams. The pin is the town, not a surveyed camera position.', 'ttl' => 86400, 'img' => 'direct', 'hosts' => array('cdn.skylinewebcams.com')),
     );
     foreach (gsa_lc_les_meta() as $key => $block) {
         if (!is_string($key) || !is_array($block) || empty($block['hosts']) || empty($block['credit'])) {
@@ -727,107 +692,6 @@ function gsa_lc_fetch_ndbc($hosts)
     return $out;
 }
 
-// SkylineWebcams. The committed catalog holds the stable numeric id, the town
-// coordinate Skyline publishes, and the page path. The playlist key rotates,
-// so the card asks /api/live-cams/play when it opens. The poster is the card image.
-function gsa_lc_fetch_skyline($hosts)
-{
-    $out = array();
-    foreach (gsa_lc_skyline_meta()['cams'] ?? array() as $c) {
-        if (!is_array($c) || count($c) < 6) {
-            continue;
-        }
-        $num = (string) $c[5];
-        if (!preg_match('/^[0-9]{1,8}$/', $num)) {
-            continue;
-        }
-        $kind = (string) ($c[7] ?? 'hls');
-        if ($kind !== 'hls' && $kind !== 'still') {
-            continue;
-        }
-        $img = 'https://cdn.skylinewebcams.com/' . ($kind === 'still' ? '' : '_') . $num . '.jpg';
-        $cam = gsa_lc_cam($c[0], $c[1], $c[2], $c[3], $c[4], $img, '', $hosts);
-        if ($cam) {
-            $out[] = $cam;
-        }
-    }
-    return $out;
-}
-
-function gsa_lc_skyline_token($html)
-{
-    if (!is_string($html) || !preg_match('/livee\.m3u8\?a=([A-Za-z0-9]{6,80})/', $html, $m)) {
-        return '';
-    }
-    return $m[1];
-}
-
-function gsa_lc_skyline_play_url_ok($url)
-{
-    return is_string($url) && preg_match('#^https://hd-auth\.skylinewebcams\.com/live\.m3u8\?a=[A-Za-z0-9]{6,80}$#', $url) === 1;
-}
-
-// Site-wide cap on playlist lookups, separate from the per-visitor play limit.
-function gsa_lc_skyline_upstream_ok($max)
-{
-    $file = gsa_lc_file('sky-upstream');
-    $fh = @fopen($file, 'c+');
-    if (!$fh) {
-        return false;
-    }
-    flock($fh, LOCK_EX);
-    $raw = stream_get_contents($fh);
-    $store = json_decode((string) $raw, true);
-    $min = (int) floor(time() / 60);
-    $n = (is_array($store) && (int) ($store['min'] ?? 0) === $min) ? (int) ($store['n'] ?? 0) + 1 : 1;
-    ftruncate($fh, 0);
-    rewind($fh);
-    fwrite($fh, json_encode(array('min' => $min, 'n' => $n)));
-    fflush($fh);
-    flock($fh, LOCK_UN);
-    fclose($fh);
-    return $n <= $max;
-}
-
-function gsa_lc_play_route()
-{
-    $src = (string) ($_GET['s'] ?? '');
-    $id = (string) ($_GET['id'] ?? '');
-    if ($src !== 'skyline' || !preg_match('/^[a-f0-9]{12}$/', $id)) {
-        json_out(404, array('error' => 'Unknown camera'));
-    }
-    if (!gsa_lc_rate('play', GSA_LC_PLAY_PER_MIN)) {
-        header('Retry-After: 60');
-        json_out(429, array('error' => 'Too many requests, try again in a minute'));
-    }
-    $row = gsa_lc_skyline_by_id()[$id] ?? null;
-    $path = is_array($row) ? (string) ($row[6] ?? '') : '';
-    if ($path === '' || !preg_match('#^/en/webcam/[a-z0-9][a-z0-9./-]{0,220}\.html$#', $path) || strpos($path, '..') !== false) {
-        json_out(404, array('error' => 'Unknown camera'));
-    }
-    $cache = gsa_lc_file('skyplay-' . $id);
-    if (is_file($cache) && time() - filemtime($cache) < 60) {
-        $cached = json_decode((string) @file_get_contents($cache), true);
-        $cachedUrl = is_array($cached) ? (string) ($cached['url'] ?? '') : '';
-        if (gsa_lc_skyline_play_url_ok($cachedUrl)) {
-            json_out(200, array('url' => $cachedUrl));
-        }
-    }
-    if (!gsa_lc_skyline_upstream_ok(GSA_LC_PLAY_SITE_PER_MIN)) {
-        header('Retry-After: 60');
-        json_out(429, array('error' => 'Too many requests, try again in a minute'));
-    }
-    @set_time_limit(40);
-    $page = gsa_lc_get('https://www.skylinewebcams.com' . $path, 'text/html');
-    $token = ($page['ok'] && is_string($page['body'])) ? gsa_lc_skyline_token($page['body']) : '';
-    $url = $token !== '' ? 'https://hd-auth.skylinewebcams.com/live.m3u8?a=' . $token : '';
-    if (!gsa_lc_skyline_play_url_ok($url)) {
-        json_out(404, array('error' => 'This camera has no live video right now'));
-    }
-    gsa_atomic_write($cache, json_encode(array('url' => $url)));
-    json_out(200, array('url' => $url));
-}
-
 // Static public streams from live-cams-les.json (Live Environment Streams, CC BY 4.0).
 // HLS and MP4 play in the card. MJPEG is the snapshot image.
 function gsa_lc_fetch_les($key, $hosts)
@@ -1041,9 +905,6 @@ function gsa_lc_routes($path, $method)
     }
     if ($path === '/api/live-cams/img') {
         gsa_lc_img_route();
-    }
-    if ($path === '/api/live-cams/play') {
-        gsa_lc_play_route();
     }
     if (preg_match('#^/api/live-cams/([a-z]{2,16})$#', $path, $m)) {
         gsa_lc_layer_route($m[1]);
