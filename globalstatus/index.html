@@ -353,7 +353,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261204k1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261204l1" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261204d1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261204d1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261204d1" />
@@ -1531,6 +1531,21 @@
     <button type="button" id="earth-level" class="earth-level" aria-expanded="false" aria-controls="level-panel" aria-label="Globe heading and tilt" title="Globe heading and tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.2" r="7"/><path d="M5.2 13.2h13.6"/><path d="M12 2.4l2.4 4H9.6z"/></svg></button>
     <div class="level-panel" id="level-panel" hidden>
       <button type="button" id="level-panel-close" aria-label="Close heading and tilt" title="Close heading and tilt">×</button>
+      <button type="button" id="level-compass" class="level-compass" aria-label="Compass, click for north up" title="North up">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29"/>
+          <path d="M32 4v6M32 54v6M4 32h6M54 32h6"/>
+          <text x="32" y="16" text-anchor="middle">N</text>
+          <text x="32" y="56" text-anchor="middle">S</text>
+          <text x="12" y="35" text-anchor="middle">W</text>
+          <text x="52" y="35" text-anchor="middle">E</text>
+          <g id="level-needle" transform="rotate(0 32 32)">
+            <path class="level-needle-n" d="M32 10 L36 34 L32 30 L28 34 Z"/>
+            <path class="level-needle-s" d="M32 54 L36 30 L32 34 L28 30 Z"/>
+          </g>
+        </svg>
+        <span id="level-compass-readout">0° N · Down</span>
+      </button>
       <label class="level-row" for="level-heading">
         <span>HEADING</span>
         <input type="range" id="level-heading" min="0" max="360" step="1" value="0" aria-label="Heading, 0 to 360 degrees, north at 0" />
@@ -1541,6 +1556,25 @@
         <input type="range" id="level-tilt" min="0" max="90" step="0.5" value="0" aria-label="Tilt, straight down to horizon" />
         <output id="level-tilt-val" for="level-tilt">Down</output>
       </label>
+      <div class="level-rotate">
+        <button type="button" id="level-ccw" class="level-tool" aria-label="Rotate counter-clockwise 15 degrees" title="Rotate counter-clockwise">↺ CCW</button>
+        <button type="button" id="level-cw" class="level-tool" aria-label="Rotate clockwise 15 degrees" title="Rotate clockwise">↻ CW</button>
+      </div>
+      <div class="level-pad" role="group" aria-label="Pan the view">
+        <span></span>
+        <button type="button" id="level-pan-n" class="level-tool" aria-label="Pan north" title="Pan north">N</button>
+        <span></span>
+        <button type="button" id="level-pan-w" class="level-tool" aria-label="Pan west" title="Pan west">W</button>
+        <span class="level-pad-hub" aria-hidden="true"></span>
+        <button type="button" id="level-pan-e" class="level-tool" aria-label="Pan east" title="Pan east">E</button>
+        <span></span>
+        <button type="button" id="level-pan-s" class="level-tool" aria-label="Pan south" title="Pan south">S</button>
+        <span></span>
+      </div>
+      <div class="level-zoom-row">
+        <button type="button" id="level-zoom-out" class="level-tool" aria-label="Zoom out" title="Zoom out">− Zoom out</button>
+        <button type="button" id="level-zoom-in" class="level-tool" aria-label="Zoom in" title="Zoom in">+ Zoom in</button>
+      </div>
       <button type="button" id="level-reset" class="level-reset" aria-label="Level globe (north up)" title="Level globe (north up)">Level (north up)</button>
     </div>
     <button type="button" id="earth-zoom" class="earth-zoom" aria-expanded="false" aria-controls="zoom-slider" aria-label="Zoom controls" title="Zoom controls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25"/><path d="M15.2 15.2L20.3 20.3"/></svg></button>
@@ -1696,6 +1730,6 @@
   <script src="/live-cams.js?v=20261204i1"></script>
   <script src="/us-population.js?v=20261204d1"></script>
   <script src="/world-population.js?v=20261204d1"></script>
-  <script src="/cesium.js?v=20261204k1"></script>
+  <script src="/cesium.js?v=20261204l1"></script>
 </body>
 </html>

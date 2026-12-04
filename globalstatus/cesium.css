@@ -180,7 +180,7 @@ body {
   right: 108px;
   bottom: 64px;
   z-index: 5;
-  width: 248px;
+  width: 264px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -249,6 +249,66 @@ body {
 }
 .level-reset:hover { border-color: #9fd4e2; }
 .level-reset:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
+.level-compass {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 6px 4px 4px;
+  color: var(--text);
+  background: rgba(8, 14, 20, 0.6);
+  border: 1px solid rgba(120, 190, 210, 0.28);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.level-compass svg { width: 72px; height: 72px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.level-compass text {
+  fill: var(--dim);
+  stroke: none;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  font-family: inherit;
+}
+.level-compass .level-needle-n { fill: #9fd4e2; stroke: none; }
+.level-compass .level-needle-s { fill: rgba(127, 151, 161, 0.85); stroke: none; }
+.level-compass:hover { border-color: #9fd4e2; }
+.level-compass:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
+#level-compass-readout {
+  color: var(--text);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.level-rotate, .level-zoom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.level-pad {
+  display: grid;
+  grid-template-columns: 40px 40px 40px;
+  justify-content: center;
+  gap: 6px;
+}
+.level-pad-hub { display: block; }
+.level-tool {
+  min-height: 36px;
+  min-width: 40px;
+  padding: 4px 6px;
+  color: var(--text);
+  background: rgba(8, 14, 20, 0.78);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.level-tool:hover { border-color: #9fd4e2; }
+.level-tool:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
+.level-tool:active { border-color: #9fd4e2; background: rgba(22, 48, 68, 0.92); }
 /* Zoom controls toggle: sits in the far bottom-right corner so its slider stays tucked off the map, same dark slate style. */
 .earth-zoom {
   display: grid;
@@ -1697,8 +1757,12 @@ button:hover { border-color: #9fd4e2; }
     max-width: calc(100% - 116px);
     bottom: calc(60px + env(safe-area-inset-bottom));
   }
-  #level-panel-close { height: 36px; min-height: 36px; font-size: 24px; }
+  #level-panel-close { height: 40px; min-height: 40px; font-size: 24px; }
   .level-reset { min-height: 40px; font-size: 12px; }
+  .level-tool { min-height: 40px; min-width: 40px; font-size: 12px; }
+  .level-pad { grid-template-columns: 44px 44px 44px; gap: 6px; }
+  .level-compass svg { width: 80px; height: 80px; }
+  #level-compass-readout { font-size: 12px; }
   .zoom-slider {
     right: 8px;
     bottom: calc(60px + env(safe-area-inset-bottom));

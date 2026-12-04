@@ -1627,8 +1627,10 @@ function initEarthZoom(viewer) {
 // pick misses, which is how the globe ended up sideways with no way back.
 // Shift+left-drag is remapped to the existing tilt control (heading from
 // horizontal movement, pitch from vertical, including straight down). Roll is
-// eased to 0 every frame. Releasing a Ctrl or Shift drag near north eases
-// heading to 0. Right-drag stays zoom. initFarView, picking and flights are left alone.
+// eased the short way to 0, and never during an intro flight, the welcome
+// auto-orbit, the Rotate Earth spin, or far-zoom centering. Releasing a Ctrl
+// or Shift drag near north eases heading to 0. Right-drag stays zoom.
+// initFarView, picking and flights are left alone.
 const LEVEL_ROLL_EPS = 0.007; // ~0.4 deg; leave tiny initFarView offsets alone
 const LEVEL_ROLL_TAU = 0.16; // seconds; eases roll out in about half a second at any frame rate
 const LEVEL_NORTH_SNAP = 0.14; // ~8 deg
@@ -1650,12 +1652,30 @@ function levelFlightBusy(camera) {
   return false;
 }
 
+function levelIdleBusy() {
+  if (earthSpin.on) return true;
+  const b = document.body.classList;
+  if (b.contains("welcome-intro") || b.contains("welcome-spin") || b.contains("welcome-open")) return true;
+  if (window.GsaWelcome && window.GsaWelcome.isSpinning && window.GsaWelcome.isSpinning()) return true;
+  return false;
+}
+
+function levelNormalizedRoll(camera) {
+  // Cesium often reports a near-zero roll as ±2π. Easing that "the long way"
+  // to 0 tumbles the globe, which is what made the Earth spin on first load.
+  const roll = Cesium.Math.negativePiToPi(camera.roll);
+  return Number.isFinite(roll) ? roll : 0;
+}
+
 function levelEaseRoll(viewer) {
   const cam = viewer.camera;
   if (!cam || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
-  if (levelFlightBusy(cam)) return;
-  const roll = cam.roll;
-  if (!Number.isFinite(roll) || Math.abs(roll) < LEVEL_ROLL_EPS) {
+  if (levelFlightBusy(cam) || levelIdleBusy()) return;
+  const carto = cam.positionCartographic;
+  // Far zoom is owned by initFarView (GS-112); do not rewrite the camera there.
+  if (carto && carto.height > FAR_MID) return;
+  const roll = levelNormalizedRoll(cam);
+  if (Math.abs(roll) < LEVEL_ROLL_EPS) {
     levelRollEaseAt = 0;
     return;
   }
@@ -1663,15 +1683,12 @@ function levelEaseRoll(viewer) {
   const dt = levelRollEaseAt ? Math.min(0.1, (now - levelRollEaseAt) / 1000) : 1 / 60;
   levelRollEaseAt = now;
   const next = roll * Math.exp(-dt / LEVEL_ROLL_TAU);
-  const dest = Cesium.Cartesian3.clone(cam.position);
-  const heading = cam.heading;
-  const pitch = cam.pitch;
-  if (!(dest && Number.isFinite(dest.x) && Number.isFinite(heading) && Number.isFinite(pitch))) return;
-  cam.setView({
-    destination: dest,
-    orientation: { heading, pitch, roll: Math.abs(next) < LEVEL_ROLL_EPS * 0.25 ? 0 : next },
-    endTransform: Cesium.Matrix4.IDENTITY,
-  });
+  const target = Math.abs(next) < LEVEL_ROLL_EPS * 0.25 ? 0 : next;
+  const delta = target - roll;
+  if (Math.abs(delta) < 1e-6) return;
+  // Twist around the view direction only. Do not rewrite heading or pitch.
+  // twistRight(amount) is look(direction, -amount), which increases roll by amount.
+  cam.twistRight(delta);
 }
 
 function levelNorthDestination(viewer) {
@@ -1761,6 +1778,10 @@ function paintEarthLevel() {
   tiltEl.value = String(Math.round(tilt * 2) / 2);
   if (headingVal) headingVal.value = levelHeadingLabel(heading);
   if (tiltVal) tiltVal.value = levelTiltLabel(tilt);
+  const needle = document.getElementById("level-needle");
+  if (needle) needle.setAttribute("transform", `rotate(${heading} 32 32)`);
+  const readout = document.getElementById("level-compass-readout");
+  if (readout) readout.textContent = `${levelHeadingLabel(heading)} · ${levelTiltLabel(tilt)}`;
 }
 
 function levelLookDestination(viewer, heading, pitch) {
@@ -1853,6 +1874,135 @@ function toggleLevelPanel() {
   else openLevelPanel();
 }
 
+
+const LEVEL_ROTATE_TAP = 15;
+const LEVEL_ROTATE_HOLD = 40; // degrees per second while held
+const LEVEL_HOLD_MS = 400;
+const LEVEL_ZOOM_FACTOR = 0.55;
+
+function bindHoldControl(el, onStep, onFrame) {
+  if (!el) return;
+  let down = false;
+  let held = false;
+  let timer = 0;
+  let raf = 0;
+  let last = 0;
+  const stop = () => {
+    down = false;
+    held = false;
+    if (timer) { clearTimeout(timer); timer = 0; }
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  };
+  const tick = (now) => {
+    if (!down) return;
+    const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
+    last = now;
+    onFrame(dt);
+    raf = requestAnimationFrame(tick);
+  };
+  el.addEventListener("pointerdown", (event) => {
+    if (event.button != null && event.button !== 0) return;
+    event.preventDefault();
+    try { el.setPointerCapture(event.pointerId); } catch (error) { /* not required */ }
+    down = true;
+    held = false;
+    onStep();
+    timer = setTimeout(() => {
+      if (!down) return;
+      held = true;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }, LEVEL_HOLD_MS);
+  });
+  ["pointerup", "pointercancel", "pointerleave", "lostpointercapture"].forEach((type) => {
+    el.addEventListener(type, stop);
+  });
+  el.addEventListener("contextmenu", (event) => event.preventDefault());
+}
+
+function levelRotateBy(viewer, degrees) {
+  if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const heading = viewer.camera.heading + Cesium.Math.toRadians(degrees);
+  levelSetOrientation(viewer, heading, viewer.camera.pitch);
+  paintEarthLevel();
+}
+
+function levelNorthUp(viewer) {
+  if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const pose = levelLookDestination(viewer, 0, viewer.camera.pitch);
+  if (!pose) return;
+  viewer.camera.cancelFlight();
+  stopEarthSpin();
+  viewer.camera.flyTo({
+    destination: pose.dest,
+    orientation: { heading: 0, pitch: pose.pitch, roll: 0 },
+    duration: levelMotionDuration(LEVEL_NORTH_SECONDS),
+    complete: () => paintEarthLevel(),
+    cancel: () => paintEarthLevel(),
+  });
+}
+
+function levelPanBy(viewer, eastM, northM) {
+  if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const target = zoomGroundTarget(viewer);
+  if (!target) return;
+  const radius = 6378137;
+  const lat = target.latitude + northM / radius;
+  const cosLat = Math.max(0.15, Math.cos(target.latitude));
+  const lon = target.longitude + eastM / (radius * cosLat);
+  const lookTarget = Cesium.Cartesian3.fromRadians(lon, lat, target.height || 0);
+  const range = Cesium.Cartesian3.distance(viewer.camera.positionWC, Cesium.Cartesian3.fromRadians(target.longitude, target.latitude, target.height || 0));
+  if (!(range > 1)) return;
+  levelSetOrientationAt(viewer, lookTarget, viewer.camera.heading, viewer.camera.pitch, range);
+  paintEarthLevel();
+}
+
+function levelSetOrientationAt(viewer, lookTarget, heading, pitch, range) {
+  const cam = viewer.camera;
+  const saved = {
+    position: Cesium.Cartesian3.clone(cam.positionWC),
+    heading: cam.heading,
+    pitch: cam.pitch,
+    roll: cam.roll,
+  };
+  cam.lookAt(lookTarget, new Cesium.HeadingPitchRange(heading, pitch, range));
+  const dest = Cesium.Cartesian3.clone(cam.positionWC);
+  const destHeading = cam.heading;
+  const destPitch = cam.pitch;
+  cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  cam.setView({
+    destination: saved.position,
+    orientation: { heading: saved.heading, pitch: saved.pitch, roll: saved.roll },
+    endTransform: Cesium.Matrix4.IDENTITY,
+  });
+  if (!(dest && Number.isFinite(dest.x))) return;
+  cam.cancelFlight();
+  stopEarthSpin();
+  cam.setView({
+    destination: dest,
+    orientation: { heading: Number.isFinite(destHeading) ? destHeading : heading, pitch: Number.isFinite(destPitch) ? destPitch : pitch, roll: 0 },
+    endTransform: Cesium.Matrix4.IDENTITY,
+  });
+  if (viewer.scene.requestRender) viewer.scene.requestRender();
+}
+
+function levelPanStep(viewer, eastSign, northSign, fraction) {
+  const height = zoomCameraHeight(viewer);
+  const step = Math.max(40, (Number.isFinite(height) ? height : 1000) * (fraction || 0.12));
+  levelPanBy(viewer, eastSign * step, northSign * step);
+}
+
+function levelZoomByFactor(viewer, factor) {
+  const height = zoomCameraHeight(viewer);
+  const hMax = zoomOverviewHeight(viewer);
+  const hMin = ZOOM_IN_HEIGHT;
+  const next = Math.max(hMin, Math.min(hMax, height * factor));
+  if (!Number.isFinite(next) || Math.abs(next - height) < 1) return;
+  zoomSetHeight(viewer, next);
+  paintEarthLevel();
+  syncZoomSlider();
+}
+
 function initEarthLevelUi(viewer) {
   earthLevel.viewer = viewer;
   const btn = document.getElementById("earth-level");
@@ -1863,6 +2013,32 @@ function initEarthLevelUi(viewer) {
   if (btn) btn.addEventListener("click", () => toggleLevelPanel());
   if (closeBtn) closeBtn.addEventListener("click", () => closeLevelPanel());
   if (resetBtn) resetBtn.addEventListener("click", () => levelGlobe(viewer));
+  const compass = document.getElementById("level-compass");
+  if (compass) compass.addEventListener("click", () => levelNorthUp(viewer));
+  bindHoldControl(
+    document.getElementById("level-ccw"),
+    () => levelRotateBy(viewer, -LEVEL_ROTATE_TAP),
+    (dt) => levelRotateBy(viewer, -LEVEL_ROTATE_HOLD * dt),
+  );
+  bindHoldControl(
+    document.getElementById("level-cw"),
+    () => levelRotateBy(viewer, LEVEL_ROTATE_TAP),
+    (dt) => levelRotateBy(viewer, LEVEL_ROTATE_HOLD * dt),
+  );
+  bindHoldControl(document.getElementById("level-pan-n"), () => levelPanStep(viewer, 0, 1), (dt) => levelPanStep(viewer, 0, 2.2 * dt));
+  bindHoldControl(document.getElementById("level-pan-s"), () => levelPanStep(viewer, 0, -1), (dt) => levelPanStep(viewer, 0, -2.2 * dt));
+  bindHoldControl(document.getElementById("level-pan-e"), () => levelPanStep(viewer, 1, 0), (dt) => levelPanStep(viewer, 2.2 * dt, 0));
+  bindHoldControl(document.getElementById("level-pan-w"), () => levelPanStep(viewer, -1, 0), (dt) => levelPanStep(viewer, -2.2 * dt, 0));
+  bindHoldControl(
+    document.getElementById("level-zoom-in"),
+    () => levelZoomByFactor(viewer, LEVEL_ZOOM_FACTOR),
+    (dt) => levelZoomByFactor(viewer, Math.pow(LEVEL_ZOOM_FACTOR, dt * 1.8)),
+  );
+  bindHoldControl(
+    document.getElementById("level-zoom-out"),
+    () => levelZoomByFactor(viewer, 1 / LEVEL_ZOOM_FACTOR),
+    (dt) => levelZoomByFactor(viewer, Math.pow(1 / LEVEL_ZOOM_FACTOR, dt * 1.8)),
+  );
   const applySliders = () => {
     if (!headingEl || !tiltEl) return;
     const heading = Cesium.Math.toRadians(Number(headingEl.value) % 360);
@@ -1964,7 +2140,11 @@ function initGlobeLevelControls(viewer) {
   initEarthLevelUi(viewer);
   window.GsaGlobeLevel = {
     snapNorth: () => levelSnapNorth(viewer),
+    northUp: () => levelNorthUp(viewer),
     level: () => levelGlobe(viewer),
+    rotate: (deg) => levelRotateBy(viewer, deg),
+    pan: (east, north) => levelPanStep(viewer, east, north),
+    zoomBy: (factor) => levelZoomByFactor(viewer, factor),
     open: openLevelPanel,
     close: closeLevelPanel,
     isOpen: levelPanelOpen,
