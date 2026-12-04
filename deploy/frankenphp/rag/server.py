@@ -3,14 +3,12 @@
 
 Caddy proxies /api/rag/* here. Embeds the query with bge-small-en-v1.5 (int8
 ONNX, MIT) and ranks the CMS rag export (dense + BM25 + geo + tier filters).
-The model loads on first use and is dropped after IDLE_S without queries. If
+The index and model load on first use; after IDLE_S without queries the process exits (75) and start.sh restarts it empty. If
 free memory is low it answers keyword-only instead of loading. No answers are
 generated; every card carries its source layer and credit. No keys, no
 outbound calls, and no request data is stored (the rate limiter keeps a salted
 hash of the client IP in memory only).
 """
-import ctypes
-import gc
 import hashlib
 import json
 import os
@@ -75,19 +73,14 @@ def get_embedder():
 
 
 def idle_watch():
-    global _emb
+    """After IDLE_S without a query, exit with 75; start.sh restarts the bare process at once.
+
+    Exiting returns every page of the index and the model to the OS (musl never
+    gives freed heap back), so idle cost is the bare interpreter."""
     while True:
         time.sleep(30)
-        if (_emb is not None or corpus.items) and time.time() - _last_q > IDLE_S:
-            with _emb_lock:
-                _emb = None
-                corpus.unload()
-                _cache.clear()
-            gc.collect()
-            try:
-                ctypes.CDLL("libc.musl-x86_64.so.1").malloc_trim(0)
-            except OSError:
-                pass
+        if corpus.items and time.time() - _last_q > IDLE_S:
+            os._exit(75)
 
 
 def client_key(h):

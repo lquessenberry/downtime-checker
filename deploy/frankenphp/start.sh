@@ -30,8 +30,11 @@ fi
 if [ -f /app/share/rag/server.py ] && [ "${GS_RAG:-1}" != "0" ]; then
   (
     while true; do
-      python3 /app/share/rag/server.py || true
-      echo "rag server exited; restarting in 30s" >&2
+      rc=0
+      python3 /app/share/rag/server.py || rc=$?
+      # 75 = idle exit (frees the index and model); restart empty right away.
+      [ "$rc" -eq 75 ] && continue
+      echo "rag server exited ($rc); restarting in 30s" >&2
       sleep 30
     done
   ) &
