@@ -705,7 +705,7 @@
   function chooseLayer(presetId, key) {
     var preset = PRESETS.filter(function (p) { return p.id === presetId; })[0];
     stopSpin();
-    if (hooks.setLayer && key) hooks.setLayer(key, !layerOn(key));
+    if (hooks.setLayer && key) hooks.setLayer(key, !layerOn(key), { fly: false });
     var group = preset && preset.group && document.getElementById(preset.group);
     if (group) group.open = true;
     var host = document.getElementById("cesium");
@@ -724,7 +724,7 @@
       if (!layerOn(keys[i])) turnOn = true;
     }
     for (var j = 0; j < keys.length; j += 1) {
-      if (hooks.setLayer) hooks.setLayer(keys[j], turnOn);
+      if (hooks.setLayer) hooks.setLayer(keys[j], turnOn, { fly: false });
     }
     var host = document.getElementById("cesium");
     if (host) host.dataset.welcomePreset = preset.id;
