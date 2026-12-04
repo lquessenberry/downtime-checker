@@ -4,14 +4,20 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "20261203b1";
+  var VERSION = "20261203b1"; // data version for nuke-weapons.json
   var DATA_URL = "/sims/nuke-weapons.json?v=" + VERSION;
   var items = [];
   var accidents = [];
   var selected = "";
-  var menuOpen = false;
   var loaded = false;
   var loadError = "";
+  var drop = null;
+  var unitDrop = null;
+  var burstDrop = null;
+  function syncSelects() {
+    if (unitDrop && unitDrop.sync) unitDrop.sync();
+    if (burstDrop && burstDrop.sync) burstDrop.sync();
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -118,8 +124,6 @@
   }
 
   function render() {
-    var tabs = $("nuke-tabs");
-    var list = $("nuke-list");
     var detail = $("nuke-detail");
     var facts = $("nuke-facts");
     var history = $("nuke-history");
@@ -128,44 +132,20 @@
       err.hidden = !loadError;
       err.textContent = loadError;
     }
-    var menu = $("nuke-drop-menu");
-    var dropBtn = $("nuke-drop-btn");
-    var dropLabel = $("nuke-drop-label");
     var picked = selectedItem();
-    if (dropLabel) {
-      if (picked) dropLabel.innerHTML = optionLabelHtml(picked);
-      else dropLabel.textContent = "Choose weapon";
+    if (drop) {
+      drop.render({
+        disabled: Boolean(loadError),
+        items: loadError ? [] : items.map(function (item) { return { id: item.id, name: item.name, sub: optionMeta(item) }; }),
+        selected: selected,
+        label: picked ? { name: picked.name, sub: optionMeta(picked) } : null,
+        empty: "No weapons in this list."
+      });
     }
-    if (dropBtn) dropBtn.setAttribute("aria-expanded", menuOpen && !loadError ? "true" : "false");
-    if (menu) menu.hidden = !menuOpen || Boolean(loadError);
-    if (!list) return;
     if (loadError) {
-      if (tabs) tabs.innerHTML = "";
-      list.innerHTML = "";
       if (detail) detail.hidden = true;
       return;
     }
-    if (tabs) tabs.hidden = true;
-    if (!items.length) {
-      list.innerHTML = '<p class="hz-empty">No weapons in this list.</p>';
-    } else {
-      list.innerHTML = items.map(function (item) {
-        var on = item.id === selected;
-        return '<button type="button" class="hz-item' + (on ? " on" : "") +
-          '" data-nuke-item="' + esc(item.id) + '" aria-pressed="' + on + '">' +
-          optionLabelHtml(item) + "</button>";
-      }).join("");
-    }
-    if (menuOpen && menu) {
-      var onCard = list.querySelector(".hz-item.on");
-      if (onCard) {
-        var menuRect = menu.getBoundingClientRect();
-        var cardRect = onCard.getBoundingClientRect();
-        if (cardRect.top < menuRect.top) menu.scrollTop -= menuRect.top - cardRect.top;
-        else if (cardRect.bottom > menuRect.bottom) menu.scrollTop += cardRect.bottom - menuRect.bottom;
-      }
-    }
-
     var item = selectedItem();
     if (!detail || !facts) return;
     if (!item) {
@@ -186,17 +166,26 @@
     var select = $("effects-weapon");
     var root = $("nuke-picker-root") || (select && select.parentNode);
     if (!root) return null;
-    if (!$("nuke-drop")) {
-      var drop = document.createElement("div");
-      drop.className = "hz-drop";
-      drop.id = "nuke-drop";
-      drop.innerHTML =
-        '<button type="button" class="hz-drop-btn" id="nuke-drop-btn" aria-expanded="false" aria-controls="nuke-drop-menu">' +
-        '<span id="nuke-drop-label" class="hz-drop-label">Choose weapon</span><span class="hz-drop-caret" aria-hidden="true"></span></button>' +
-        '<div class="hz-drop-menu" id="nuke-drop-menu" hidden>' +
-        '<div class="hz-list" id="nuke-list"></div></div>';
-      if (select) root.insertBefore(drop, select);
-      else root.appendChild(drop);
+    if (!drop && window.GsaSimUI) {
+      drop = window.GsaSimUI.dropdown({
+        host: root,
+        before: select && select.parentNode === root ? select : null,
+        prefix: "nuke",
+        placeholder: "Choose weapon",
+        label: "Weapon",
+        onChoose: function (id) { choose(id); }
+      });
+    }
+    // Unit and Burst use the same picker. Their selects stay as the form values.
+    if (window.GsaSimUI && !unitDrop) {
+      unitDrop = window.GsaSimUI.enhanceSelect($("effects-unit"), {
+        prefix: "nuke-unit", label: "Unit",
+        describe: function (o) { return { "0.001": "Tons of TNT", "1": "Thousands of tons of TNT", "1000": "Millions of tons of TNT" }[o.value] || ""; }
+      });
+      burstDrop = window.GsaSimUI.enhanceSelect($("effects-burst"), {
+        prefix: "nuke-burst", label: "Burst",
+        describe: function (o) { return o.value === "air" ? "Height set for the widest 5 psi ring" : "Burst at ground level, with a crater"; }
+      });
     }
     if (!$("nuke-detail")) {
       var detail = document.createElement("div");
@@ -247,7 +236,6 @@
 
   function choose(id) {
     var select = $("effects-weapon");
-    menuOpen = false;
     selected = id || "";
     if (select && select.value !== selected) {
       select.value = selected;
@@ -283,31 +271,15 @@
     var root = ensureMount();
     if (!root || root.getAttribute("data-nuke-picker-bound")) return;
     root.setAttribute("data-nuke-picker-bound", "1");
-    root.addEventListener("click", function (event) {
-      if (event.target.closest("#nuke-drop-btn")) {
-        menuOpen = !menuOpen;
-        render();
-        return;
-      }
-      var itemBtn = event.target.closest("[data-nuke-item]");
-      if (itemBtn) choose(itemBtn.getAttribute("data-nuke-item"));
-    });
-    document.addEventListener("click", function (event) {
-      var drop = $("nuke-drop");
-      if (!drop || !menuOpen) return;
-      if (event.target && (drop.contains(event.target) || !event.target.isConnected)) return;
-      menuOpen = false;
-      render();
-    });
     var select = $("effects-weapon");
     var yieldEl = $("effects-yield");
     var unitEl = $("effects-unit");
-    if (select) select.addEventListener("change", syncFromForm);
+    if (select) select.addEventListener("change", function () { syncFromForm(); setTimeout(syncSelects, 0); });
     if (yieldEl) yieldEl.addEventListener("input", syncFromForm);
     if (unitEl) unitEl.addEventListener("change", syncFromForm);
     var presets = $("effects-presets");
     if (presets) presets.addEventListener("click", function () {
-      setTimeout(syncFromForm, 0);
+      setTimeout(function () { syncFromForm(); syncSelects(); }, 0);
     });
   }
 
