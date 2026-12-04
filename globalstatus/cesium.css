@@ -291,11 +291,14 @@ body {
 }
 .level-pad {
   display: grid;
-  grid-template-columns: 40px 40px 40px;
+  grid-template-columns: 48px 48px 48px;
   justify-content: center;
   gap: 6px;
 }
 .level-pad-hub { display: block; }
+.level-pan-globe { min-height: 48px; padding: 0; display: grid; place-items: center; }
+.level-pan-globe svg { width: 44px; height: 44px; display: block; }
+.level-pan-globe .rg-chev { fill: none; stroke: #d7e6ea; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .level-tool {
   min-height: 36px;
   min-width: 40px;
@@ -1775,7 +1778,7 @@ button:hover { border-color: #9fd4e2; }
   #level-panel-close { height: 40px; min-height: 40px; font-size: 24px; }
   .level-reset { min-height: 40px; font-size: 12px; }
   .level-tool { min-height: 40px; min-width: 40px; font-size: 12px; }
-  .level-pad { grid-template-columns: 44px 44px 44px; gap: 6px; }
+  .level-pad { grid-template-columns: 52px 52px 52px; gap: 6px; }
   .level-compass svg { width: 80px; height: 80px; }
   #level-compass-readout { font-size: 12px; }
   .zoom-slider {

@@ -353,7 +353,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261204n" />
+  <link rel="stylesheet" href="/cesium.css?v=20261204o" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261128fix1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
@@ -1558,18 +1558,18 @@
         <output id="level-tilt-val" for="level-tilt">Down</output>
       </label>
       <div class="level-rotate">
-        <button type="button" id="level-ccw" class="level-tool" aria-label="Rotate counter-clockwise" title="Rotate counter-clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-13 24 26)"><use href="#gs-globe" x="8" y="10" width="32" height="32"/></g><g transform="matrix(-1 0 0 1 48 0)"><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></g></svg></button>
-        <button type="button" id="level-cw" class="level-tool" aria-label="Rotate clockwise" title="Rotate clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(13 24 26)"><use href="#gs-globe" x="8" y="10" width="32" height="32"/></g><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></svg></button>
+        <button type="button" id="level-ccw" class="level-tool" aria-label="Rotate counter-clockwise" title="Rotate counter-clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="26"><use href="#gs-globe" x="8" y="10" width="32" height="32"/><image class="gs-globe-live" x="8" y="10" width="32" height="32" href="" visibility="hidden"/></g><g transform="matrix(-1 0 0 1 48 0)"><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></g></svg></button>
+        <button type="button" id="level-cw" class="level-tool" aria-label="Rotate clockwise" title="Rotate clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="26"><use href="#gs-globe" x="8" y="10" width="32" height="32"/><image class="gs-globe-live" x="8" y="10" width="32" height="32" href="" visibility="hidden"/></g><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></svg></button>
       </div>
       <div class="level-pad" role="group" aria-label="Pan the view">
         <span></span>
-        <button type="button" id="level-pan-n" class="level-tool" aria-label="Pan north" title="Pan north">N</button>
+        <button type="button" id="level-pan-n" class="level-tool level-pan-globe" aria-label="Pan north" title="Pan north"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 9l6-6 6 6"/></svg></button>
         <span></span>
-        <button type="button" id="level-pan-w" class="level-tool" aria-label="Pan west" title="Pan west">W</button>
+        <button type="button" id="level-pan-w" class="level-tool level-pan-globe" aria-label="Pan west" title="Pan west"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M9 18l-6 6 6 6"/></svg></button>
         <span class="level-pad-hub" aria-hidden="true"></span>
-        <button type="button" id="level-pan-e" class="level-tool" aria-label="Pan east" title="Pan east">E</button>
+        <button type="button" id="level-pan-e" class="level-tool level-pan-globe" aria-label="Pan east" title="Pan east"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M39 18l6 6-6 6"/></svg></button>
         <span></span>
-        <button type="button" id="level-pan-s" class="level-tool" aria-label="Pan south" title="Pan south">S</button>
+        <button type="button" id="level-pan-s" class="level-tool level-pan-globe" aria-label="Pan south" title="Pan south"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 39l6 6 6-6"/></svg></button>
         <span></span>
       </div>
       <label class="level-zoom" for="zoom-slider-range">
@@ -1723,6 +1723,6 @@
   <script src="/live-cams.js?v=20261204h1"></script>
   <script src="/us-population.js?v=20261201h1"></script>
   <script src="/world-population.js?v=20261202a1"></script>
-  <script src="/cesium.js?v=20261204n"></script>
+  <script src="/cesium.js?v=20261204o"></script>
 </body>
 </html>
