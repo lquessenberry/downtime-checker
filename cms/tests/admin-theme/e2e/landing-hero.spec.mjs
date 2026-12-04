@@ -168,6 +168,8 @@ test.describe('landing hero fallbacks', () => {
 test.describe('landing layout', () => {
   test('hero fits the viewport width and the chips are reachable', async ({ page }, info) => {
     await page.goto('/l/live-map');
+    await expect(page.locator('.gs-landing-shell')).toHaveCount(1); // gs_admin public shell, no app drawer
+    await expect(page.locator('[data-gs-drawer]')).toHaveCount(0);
     const w = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     expect(w[0]).toBeLessThanOrEqual(w[1]);
     const chips = page.locator('.gs-landing__chips button');

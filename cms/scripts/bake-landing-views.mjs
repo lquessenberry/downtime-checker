@@ -26,6 +26,7 @@ const { chromium } = require('@playwright/test');
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const APP = arg('--app', 'https://globalstatus-stage.fly.dev').replace(/\/$/, '');
 const ONLY = (arg('--only', '') || '').split(',').filter(Boolean);
+const BEAT = arg('--beat', ''); // optional beat id, with --only
 const FRAMES = Number(arg('--frames', 30));
 const FPS = 10;
 
@@ -77,6 +78,7 @@ for (const [slug, list] of Object.entries(beats)) {
   manifest.slugs[slug] = manifest.slugs[slug] || [];
   for (let i = 0; i < list.length; i++) {
     const beat = list[i];
+    if (BEAT && beat.id !== BEAT) continue;
     const stem = `${slug}-${beat.id}`;
     const entry = { id: beat.id, key: beat.key };
     for (const [shape, w, h, ow, oh] of [['wide', 1600, 900, 1600, 900], ['square', 900, 900, 800, 800]]) {

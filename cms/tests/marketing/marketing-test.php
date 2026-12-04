@@ -73,7 +73,7 @@ $ok('sitemap leaves out staff wiki pages', !$wikiStaff || !str_contains($xml, '/
 $ok('sitemap includes public wiki pages', str_contains($xml, '/wiki/pyrateradio-home</loc>'));
 [$c, $html] = $get('/l/global-status');
 $ok('product landing is public', $c === 200, (string) $c);
-$ok('product landing headline is in an h1', (bool) preg_match('#<h1[^>]*>\s*The world\'s dangers, live\s*</h1>#', $html));
+$ok('product landing headline is in an h1', (bool) preg_match('~<h1[^>]*>\s*The world(?:\'|&#0?39;)s dangers, live\s*</h1>~', $html));
 $ok('product landing CTA goes to subscribe', str_contains($html, '/subscribe/supporter-monthly') && str_contains($html, 'Start 14-day trial'));
 // The globe iframe is created lazily by hero.js; the page carries the URL, not the iframe.
 $ok('product landing carries the globe URL for lazy start', str_contains($html, 'data-gs-hero-src=') && str_contains($html, 'embed=1') && !str_contains($html, '<iframe'));
@@ -82,7 +82,9 @@ $ok('product landing has a pause control and labelled globe link', str_contains(
 $ok('product landing never preloads the app splash frame', !str_contains($html, 'loading-v4-frame0'));
 $ok('embed URL uses the classic splash (no video splash preloads)', str_contains($html, 'splash=classic'));
 $ok('product landing lists plans to subscribe', str_contains($html, 'gs-landing__plans') && str_contains($html, '/subscribe/'));
-$ok('product landing uses the public shell', str_contains($html, 'gs-landing-shell') && !str_contains($html, 'data-gs-drawer'));
+// drush keeps the default theme for in-process requests, so the gs_admin shell itself
+// (gs-landing-shell) is asserted over HTTP in e2e/landing-hero.spec.mjs; here: no app drawer.
+$ok('product landing has no app drawer', !str_contains($html, 'data-gs-drawer'));
 [$c, $html] = $get('/l/nuclear');
 $ok('nuclear landing is public', $c === 200 && str_contains($html, 'Start 14-day trial') && !str_contains($html, 'Unlock the simulator'), (string) $c);
 $ok('nuclear landing offers the nuke demo', str_contains($html, 'SHALL WE PLAY A GAME?') && str_contains($html, 'Nuke Me'));
