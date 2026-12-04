@@ -21,6 +21,15 @@
   var GROW_MS = 1500; // ring animation between steps
   var PLAY_MS = GROW_MS + 120; // wait until the ring animation finishes, then advance
   var MAX_DAYS = 365 * 5; // same contact-branching formula, played out to five years
+  var HZ_UNITS = ["day", "week", "month", "year"];
+  var POP_SOURCE = "Gridded Population of the World v4, 2015 · NASA SEDAC (CIESIN, Columbia University)";
+  var LAND_SOURCE = "Natural Earth land, minor islands and lakes · Natural Earth";
+  // People are looked up inside these shares of the area's reach, once per place.
+  var AREA_SOURCES = [
+    { title: "Gridded Population of the World, Version 4 (2015)", publisher: "NASA SEDAC (CIESIN, Columbia University)" },
+    { title: "Land, minor islands and lakes", publisher: "Natural Earth" }
+  ];
+  var POP_RADII = [0.02, 0.04, 0.08, 0.15, 0.25, 0.4, 0.6, 0.8, 1];
   // Markers skip the depth test only when the camera is near, so far-side ones stay hidden behind the globe.
   var NEAR_NO_DEPTH = 1.2e6;
   var CATALOG_URL = "/sims/catalog.json?v=20261203c1";
@@ -45,12 +54,16 @@
     sel: { disease: null, chembio: null },
     care: {}, // item id -> model care option (e.g. treated / untreated)
     runs: {}, // cached model runs
-    spanDays: 14, // typed timeline length for spreading items, in days
+    spanDays: 14, // chosen timeline length for spreading items, in days
     spanText: "2 weeks",
+    spanN: 2,
+    spanUnit: "week",
     aim: null, // map tap waiting for Run simulation
     aimEnt: null,
     pop: null,
     popSeq: 0,
+    landSeq: 0,
+    land: null, // land-connected area and people for the current place (see requestLand)
     group: { disease: "disease", chembio: "chemical" },
     origin: null,
     step: 0,
@@ -224,9 +237,10 @@
       onChange: function () { renderHud(); }
     });
     st.tl = root.GsaSimUI.timeline($("hz-tl"), {
-      onSpan: function (text) {
-        var r = root.GsaSimUI.parseDuration(text, { maxDays: MAX_DAYS, minDays: 2 });
-        if (r.ok) setSpan(r.days, r.text);
+      onSpan: function (n, unit) {
+        var r = root.GsaSimUI.clampLength(n, unit, MAX_DAYS, HZ_UNITS);
+        if (r.days < 2) { r.note = "The shortest spread timeline is 2 days, so 2 days are shown."; }
+        setSpan(Math.max(2, r.days), r.text, r);
         return r;
       },
       onPlay: function () { togglePlay(); },
@@ -238,7 +252,7 @@
         if (st.origin) setStep(i, { instant: true, noFly: true });
       },
       onSpeed: function (x) { st.player.setSpeed(x); }
-    });
+    }, { units: HZ_UNITS, n: 2, unit: "week" });
     $("hz-seq").addEventListener("click", function (e) {
       var b = e.target.closest("[data-hz-seq]");
       if (b) setSeq(b.getAttribute("data-hz-seq"));
@@ -334,6 +348,7 @@
     }
     hud.hidden = st.hudClosed;
     hud.classList.toggle("has-origin", Boolean(st.origin));
+    hud.classList.toggle("has-aim", Boolean(st.aim));
     hud.classList.toggle("is-picked", Boolean(st.sel[st.mode]));
     if (reopen) {
       reopen.hidden = !st.hudClosed;
@@ -388,11 +403,15 @@
     var noun2 = st.mode === "disease" ? "case" : "incident";
     var aimAt = st.aim || st.origin;
     $("hz-place").textContent = st.aim
-      ? "Location: " + root.GsaSimUI.placeText(st.aim.lon, st.aim.lat) + ". Press Run simulation to start here."
+      ? (st.aim.land === false
+        ? "Location: " + root.GsaSimUI.placeText(st.aim.lon, st.aim.lat) + " is on water. Pick a spot on land."
+        : st.aim.land == null
+          ? "Location: " + root.GsaSimUI.placeText(st.aim.lon, st.aim.lat) + ". Checking for land…"
+          : "Location: " + root.GsaSimUI.placeText(st.aim.lon, st.aim.lat) + ". Press Run simulation to start here.")
       : st.origin
         ? "Location: " + root.GsaSimUI.placeText(st.origin.lon, st.origin.lat) + ". Tap a zone or a historical marker for details. Tap outside the zones to pick a new place, then press Run simulation again."
         : (isPhone() ? "Tap" : "Click") + " the globe to choose where the illustrative " + noun2 + " starts, then press Run simulation.";
-    $("hz-go").disabled = !st.aim;
+    $("hz-go").disabled = !st.aim || st.aim.land !== true;
     $("hz-go").textContent = st.origin && st.aim ? "Run simulation here" : "Run simulation";
     $("hz-hist-label").textContent = "Show " + plain(it.history_title || "historical locations").toLowerCase() + " (" + (it.history || []).length + ")";
     $("hz-hist").checked = st.showHistory;
@@ -442,10 +461,12 @@
         playing: st.player.playing,
         canPlay: steps.length > 1,
         spanShown: true,
+        pickersShown: spreading,
         spanEnabled: spreading,
-        span: spreading ? st.spanText : "",
+        spanN: st.spanN,
+        spanUnit: st.spanUnit,
         hint: spreading
-          ? (st.origin ? "Type a length and press Set. The step size is chosen for you." : "Choose a place, press Run simulation, then press Play.")
+          ? (st.origin ? "Pick a number and a unit. The step size is chosen for you. Longest is 5 years." : "Choose a place on land, press Run simulation, then press Play.")
           : (noModel ? plain(it.model.label || "No spread is modeled") + ". The stages below follow the research." : "This item has fixed stages."),
         readout: st.origin ? stepReadout(it) : "Run the simulation to start the timeline.",
         speed: st.player.speed
@@ -571,13 +592,15 @@
         "<h3>Formula</h3><p>" + esc(m.formula) + "</p>" +
         "<h3>Numbers used</h3><ul>" +
         "<li>contacts_per_day = " + esc(m.contacts_per_day) + ", p = " + esc(m.p) + ", so C = " + esc((m.contacts_per_day * m.p).toFixed(3)) + "</li>" +
-        "<li>Illustrative community N = " + esc(Number(m.population).toLocaleString("en-US")) + ", starting with " + esc(m.seed_cases || 1) + " case</li>" +
-        "<li>Deaths = cumulative infections × case-fatality rate</li></ul>" +
-        (m.rings && m.rings.note ? "<h3>Ring size</h3><p>" + esc(m.rings.note) + "</p>" : "") +
+        "<li>N = the people who live on land connected to the chosen place, within " + esc(extentKm(it)) + " km, from the population layer" +
+        (landPopReady(it) ? " (about " + esc(Math.round(landPopReady(it).total).toLocaleString("en-US")) + " here)" : "") + ". Starting with " + esc(m.seed_cases || 1) + " case.</li>" +
+        "<li>Infections each step = the formula above with that N. Deaths = cumulative infections × case-fatality rate</li></ul>" +
+        "<h3>Area on the map</h3><p>The colored area grows over land only. It starts at the case and takes in the nearest land connected to it, over land, until it holds as many people as the infections so far. It does not cross water or jump to other islands, and travel by air or sea is not modeled. Inner zones are the stored shares of that distance. People in each band around the place are spread evenly over its land. Where no one lives (for example open ocean or ice), no infections or deaths are counted.</p>" +
+        (m.rings && m.rings.note ? "<p>If the population is not known here, the size falls back to the file rule: " + esc(m.rings.note) + "</p>" : "") +
         (m.cohorts ? "<h3>Ring labels</h3><p>" + esc(m.cohorts.note) + "</p><p>" + esc(m.cohorts.treatment_note) + "</p>" : "") +
         listHtml("Care options", rows) +
         listHtml("Assumptions", m.assumptions) +
-        sourcesHtml({ sources: m.sources || [] });
+        sourcesHtml({ sources: (m.sources || []).concat(AREA_SOURCES) });
     } else {
       var rate = areaDeathRate(it);
       html = '<p class="hz-card-kicker">' + esc(it.name) + "</p><p><strong>" + esc(m.label || "Does not spread person to person (C = 0)") + "</strong></p>" +
@@ -707,6 +730,16 @@
   function ringFrac(it, i) {
     var r = it.model && it.model.rings;
     if (!r || !spreads(it)) return null;
+    // With people known for this place, the outer ring is the land-connected area
+    // around the case that holds as many people as the infections so far.
+    var L = landPopReady(it);
+    if (L) {
+      var run = runModel(it);
+      var step = stepOf(it, i);
+      var inf = run ? run.cum[Math.max(0, Math.min(run.cum.length - 1, stepDayIndex(it, step)))] : 0;
+      var km = radiusForPeople(L, inf);
+      return Math.max(0.03, km) / extentKm(it);
+    }
     var t = timeline(it);
     var inf = t.map(function (s, k) { return infectionsAt(it, k); });
     var top = Math.log(1 + Math.max.apply(null, inf.concat([1])));
@@ -767,6 +800,8 @@
   function careOpt(it) { var k = careKey(it); return k ? it.model.care[k] : null; }
   function spreads(it) { return Boolean(it && it.model && it.model.type === "contact-branching" && careOpt(it)); }
   function communitySize(it) {
+    var L = landPopReady(it);
+    if (L) return Math.max(1, L.total);
     var p = st.pop;
     if (p && p.n > 0 && p.id === it.id) return p.n;
     return Math.max(1, Number(it.model && it.model.population) || 1);
@@ -826,29 +861,39 @@
       var deaths = isFinite(cfr) ? Math.min(inf, inf * cfr) : Math.min(inf, Math.max(0, Number(est.deaths) || 0) * scale);
       return { infections: approx(inf), deaths: deathCount(deaths), spread: "", cfr: null, C0: null };
     }
-    // The file plants one case in its illustrative community. Plant that same
-    // share of cases among the people who live in this ring. Ring sizes stay
-    // on the unscaled model (runModel with no options).
-    var fileN = Math.max(1, Number(it.model && it.model.population) || 1);
-    var localN = communitySize(it);
-    var fileSeed = Math.max(1, Number(it.model.seed_cases) || 1);
-    var seed = Math.min(localN, fileSeed * localN / fileN);
-    var r = runModel(it, { n: localN, seed: seed });
+    // Counts come only from the people who live on the land connected to the case
+    // (population layer). The file's starting cases are planted among them.
+    var L = landPopReady(it);
+    var care0 = careOpt(it);
+    var c0 = Number(it.model.contacts_per_day) * Number(it.model.p);
+    if (!L) {
+      var why = landPopWhy(it);
+      return { infections: why.busy ? "…" : "—", deaths: why.busy ? "…" : "—", spread: "", cfr: care0 ? Number(care0.cfr) : null, C0: c0, none: !why.busy };
+    }
+    var r = runModel(it);
     if (!r) return null;
+    var t = timeline(it);
+    var k = Math.max(0, Math.min(t.length - 1, i == null ? st.step : i));
     var day = Math.max(0, Math.min(r.cum.length - 1, stepDayIndex(it, step)));
     var inf = r.cum[day];
-    var prev = day > 0 ? r.cum[day - 1] : 0;
+    var prevDay = k > 0 ? Math.max(0, Math.min(r.cum.length - 1, stepDayIndex(it, t[k - 1]))) : 0;
+    var prev = k > 0 ? r.cum[prevDay] : 0;
+    var km = radiusForPeople(L, inf);
     return {
       infections: approx(inf),
       deaths: deathCount(inf * r.cfr),
       spread: approx(Math.max(0, inf - prev)),
       cfr: r.cfr,
       C0: r.C0,
+      ringKm: km,
+      ringPeople: landPeople(L, km),
+      total: L.total
     };
   }
   function counterLine(it, i) {
     if (spreads(it)) {
       var c = counterAt(it, i);
+      if (c && c.none) return "No population estimate here, so no infections or deaths are counted";
       return c ? c.deaths + (c.deaths === "1" || c.deaths === "under 1" ? " death · " : " deaths · ") + c.infections + (c.infections === "1" ? " infection" : " infections") : "";
     }
     if (it && it.model && it.model.type === "none") {
@@ -875,9 +920,9 @@
     var lines = [plain(stepWhen(it, step)).toUpperCase()];
     if (counterLine(it, i)) lines.push(counterLine(it, i));
     if (spreads(it)) {
-      var pop = st.pop;
-      if (pop && pop.id === it.id && pop.n > 0 && !pop.status) lines.push("From about " + Math.round(pop.n).toLocaleString("en-US") + " people in this area · 2015");
-      else lines.push("Illustrative estimate, not a prediction");
+      var L = landPopReady(it);
+      if (L) lines.push("Of about " + Math.round(L.total).toLocaleString("en-US") + " people on connected land · 2015");
+      lines.push("Illustrative estimate, not a prediction");
     } else if (it.model && it.model.type === "none") {
       lines.push("Blast area only");
     }
@@ -913,8 +958,96 @@
     var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
   }
+  // ---- land-only zones: a picture of the land cells within each zone's distance
+  // over land, laid on the map as one translucent rectangle.
+  function hexRgb(h) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(h || ""));
+    var v = m ? parseInt(m[1], 16) : 0x5eead4;
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+  // Finer grid just big enough for this place's largest zone, so small zones stay round.
+  function drawArea(it) {
+    var L = landFor(it);
+    if (!L || L.status !== "ok" || !root.GsaLand) return null;
+    var want = Math.min(L.km, Math.max(0.25, maxOuterKm(it) * 1.12));
+    var key = Math.round(want * 1000);
+    if (L.fine && L.fineKey === key) return L.fine;
+    var A = want >= L.km * 0.98 ? L.area : root.GsaLand.area(st.origin.lon, st.origin.lat, want, 160);
+    if (!A || !A.onLand) A = L.area;
+    L.fine = A;
+    L.fineKey = key;
+    return A;
+  }
+  function maskCanvas(A, zs, kms) {
+    var n = A.n, px = 2;
+    var cv = document.createElement("canvas");
+    cv.width = n * px; cv.height = n * px;
+    var g = cv.getContext("2d");
+    var img = g.createImageData(n * px, n * px);
+    var d = img.data;
+    var zi = new Int8Array(n * n);
+    var k, j;
+    for (k = 0; k < zi.length; k += 1) {
+      zi[k] = -1;
+      var dist = A.dist[k];
+      if (!isFinite(dist) || A.radial[k] > A.km) continue;
+      for (j = 0; j < kms.length; j += 1) if (dist <= kms[j]) { zi[k] = j; break; }
+    }
+    var cols = zs.map(function (z) { return hexRgb(z.color); });
+    var last = zs.length - 1;
+    for (var r = 0; r < n; r += 1) {
+      for (var c = 0; c < n; c += 1) {
+        k = r * n + c;
+        j = zi[k];
+        if (j < 0) continue;
+        var edgeOut = false, edgeIn = false;
+        var nbs = [r > 0 ? zi[k - n] : -1, r < n - 1 ? zi[k + n] : -1, c > 0 ? zi[k - 1] : -1, c < n - 1 ? zi[k + 1] : -1];
+        for (var q = 0; q < 4; q += 1) { if (nbs[q] < 0) edgeOut = true; else if (nbs[q] > j) edgeIn = true; }
+        var col, a;
+        if (edgeOut) { col = cols[last]; a = 235; }
+        else if (edgeIn) { col = cols[j]; a = 235; }
+        else { col = cols[j]; a = Math.round(255 * (1 - Math.pow(0.8, zs.length - j))); }
+        for (var yy = 0; yy < px; yy += 1) for (var xx = 0; xx < px; xx += 1) {
+          var o = ((r * px + yy) * n * px + c * px + xx) * 4;
+          d[o] = col[0]; d[o + 1] = col[1]; d[o + 2] = col[2]; d[o + 3] = a;
+        }
+      }
+    }
+    g.putImageData(img, 0, 0);
+    return cv;
+  }
+  function addLandMask(src, it, A, zones, from, to, ease) {
+    var C = root.Cesium;
+    var zs = zones.slice().sort(function (a, b) { return kmOf(it, a, to) - kmOf(it, b, to); });
+    var kmTo = zs.map(function (z) { return kmOf(it, z, to); });
+    var kmFrom = from != null ? zs.map(function (z) { return kmOf(it, z, from); }) : kmTo;
+    var cache = {};
+    var LEVELS = 12;
+    var pick = function (e) {
+      var lv = Math.round(e * LEVELS);
+      if (!cache[lv]) {
+        var f = lv / LEVELS;
+        cache[lv] = maskCanvas(A, zs, kmTo.map(function (t, j) { return kmFrom[j] + (t - kmFrom[j]) * f; }));
+      }
+      return cache[lv];
+    };
+    var image = from != null ? new C.CallbackProperty(function () { return pick(ease()); }, false) : pick(1);
+    var half = A.n / 2;
+    var ent = src.entities.add({
+      name: "Affected land",
+      rectangle: {
+        coordinates: C.Rectangle.fromDegrees(A.lon - half * A.dLon, A.lat - half * A.dLat, A.lon + half * A.dLon, A.lat + half * A.dLat),
+        height: 45,
+        material: new C.ImageMaterialProperty({ image: image, transparent: true })
+      }
+    });
+    ent._hz = { type: "mask" };
+    st.zoneEnts.push(ent);
+  }
+
   // Draw the rings for the current step. With from != null, the rings animate from
   // that step's sizes to the current step's, then freeze as constant shapes.
+  // On land the zones follow the land connected to the spot instead of circles.
   function drawZones(from) {
     var src = ensureSource();
     removeEnts(st.zoneEnts);
@@ -936,10 +1069,16 @@
     var tagText = stepTagText(it, to);
     var tagLines = tagText.split("\n").length;
     var zones = (it.zones || []).slice().sort(function (a, b) { return kmOf(it, b, to) - kmOf(it, a, to); });
+    var mask = drawArea(it);
+    if (mask) addLandMask(src, it, mask, zones, animate ? from : null, to, ease);
     zones.forEach(function (z, idx) {
       var kmTo = kmOf(it, z, to);
       var kmFrom = animate ? kmOf(it, z, from) : kmTo;
       if (!(kmTo > 0) && !(kmFrom > 0)) return;
+      if (mask) {
+        if (!animate && kmTo > 0) addCohortLabel(z, idx, kmTo);
+        return;
+      }
       var radius = animate
         ? new C.CallbackProperty(function () { return Math.max(1, 1000 * (kmFrom + (kmTo - kmFrom) * ease())); }, false)
         : kmTo * 1000;
@@ -969,6 +1108,9 @@
       });
       edge._hz = { type: "zone", zone: z };
       st.zoneEnts.push(edge);
+      addCohortLabel(z, idx, kmTo);
+    });
+    function addCohortLabel(z, idx, kmTo) {
       // Cohort label at the ring's east edge; labels stack (center ring on top) so they stay readable.
       var co = cohortOf(it, z, to);
       if (!co) return;
@@ -996,7 +1138,7 @@
       });
       cl._hz = { type: "zone", zone: z };
       st.zoneEnts.push(cl);
-    });
+    }
     // "Day 1" (etc.) under the rings, plus the illustrative note.
     // Under the largest ring of the sequence, so it never covers the rings as they grow.
     var outTo = maxOuterKm(it);
@@ -1399,6 +1541,8 @@
     clearAim();
     st.popSeq += 1;
     st.pop = null;
+    st.landSeq += 1;
+    st.land = null;
     st.origin = null;
     st.step = 0;
     st.anim = null;
@@ -1423,15 +1567,24 @@
     return true;
   }
 
-  function setSpan(days, text) {
+  function setSpan(days, text, chosen) {
     stopPlay();
     st.spanDays = Math.max(2, Math.min(MAX_DAYS, Math.round(days)));
     st.spanText = text || root.GsaSimUI.fmtDays(st.spanDays);
+    if (chosen && chosen.n) { st.spanN = chosen.n; st.spanUnit = chosen.unit; }
     st.step = 0;
-    if (st.origin) drawZones(null);
+    if (st.origin) { drawZones(null); flyToStep(); }
     renderHud();
   }
   function popNote(it) {
+    if (spreads(it)) {
+      if (!st.origin) return "";
+      var L = landPopReady(it);
+      if (!L) return landPopWhy(it).text;
+      var c = counterAt(it);
+      return "About " + Math.round(L.total).toLocaleString("en-US") + " people live on land connected to this place within " + extentKm(it) + " km. The colored area holds about " +
+        Math.round(c && c.ringPeople || 0).toLocaleString("en-US") + " of them (" + (Math.round((c && c.ringKm || 0) * 10) / 10) + " km over land). Population: " + POP_SOURCE + ". Land: " + LAND_SOURCE;
+    }
     var p = st.pop;
     if (!p || p.id !== it.id) return st.origin ? "Looking up people in this area…" : "";
     if (p.status) return p.status;
@@ -1547,7 +1700,188 @@
         : " Deaths are the people in that release area times the percent stored in this file.";
     return innerBit + "." + outerBit + how + " Blast area only. The rings stay on the stored release timeline.";
   }
+  // ---- land-connected area and its people, once per place and item reach.
+  function landKey(it) { return st.origin ? it.id + "|" + extentKm(it) + "|" + st.origin.lon + "|" + st.origin.lat : ""; }
+  function landFor(it) {
+    var L = st.land;
+    return L && it && L.key === landKey(it) ? L : null;
+  }
+  function landArea(it) {
+    var L = landFor(it);
+    return L && L.status === "ok" ? L.area : null;
+  }
+  function landPopReady(it) {
+    var L = landFor(it);
+    return L && L.status === "ok" && L.popStatus === "ok" && L.total >= 1 ? L : null;
+  }
+  function landPopWhy(it) {
+    var L = landFor(it);
+    if (!L || L.status === "loading" || L.popStatus === "loading") return { busy: true, text: "Looking up the land and the people around this place…" };
+    if (L.status === "water") return { busy: false, text: "This spot is on water. Pick a spot on land." };
+    if (L.status === "error") return { busy: false, text: "The land map did not load, so no infections or deaths are counted." };
+    if (L.popStatus === "error") return { busy: false, text: "The population number did not load, so no infections or deaths are counted." };
+    return { busy: false, text: "No population estimate here, so no infections or deaths are counted. Population: " + POP_SOURCE + "." };
+  }
+  // Split the cells by distance from the spot (rings at POP_RADII) and keep, per ring,
+  // how far over land each connected cell is. People in a ring are spread evenly over
+  // its land cells; water and land not connected to the spot hold no one here.
+  function buildAnnuli(L) {
+    var A = L.area, ext = L.km;
+    var radii = POP_RADII.map(function (f) { return f * ext; });
+    var landCount = radii.map(function () { return 0; });
+    var conn = radii.map(function () { return []; });
+    for (var k = 0; k < A.land.length; k += 1) {
+      if (!A.land[k]) continue;
+      var rr = A.radial[k];
+      if (rr > ext) continue;
+      var j = 0;
+      while (j < radii.length - 1 && rr > radii[j]) j += 1;
+      landCount[j] += 1;
+      if (isFinite(A.dist[k])) conn[j].push(A.dist[k]);
+    }
+    L.radii = radii;
+    L.landCount = landCount;
+    L.conn = conn.map(function (a) { return Float32Array.from(a).sort(); });
+  }
+  // People on connected land within a distance R over land, as a table over R.
+  // Each band's people are spread evenly over its land cells; a cell fills in
+  // gradually as R passes it. Inside the first band people grow with the area (R²).
+  var PEOPLE_STEPS = 1200;
+  function buildPeopleTable(L) {
+    var A = L.area, ext = L.km, cell = A.cellKm;
+    var maxKm = L.maxKm + cell;
+    var dR = maxKm / PEOPLE_STEPS;
+    var diff = new Float64Array(PEOPLE_STEPS + 3);
+    var r0 = L.radii[0];
+    var p0 = Math.max(0, L.pops[0]);
+    var prev = p0;
+    for (var j = 1; j < L.radii.length; j += 1) {
+      var ann = Math.max(0, L.pops[j] - prev);
+      prev = Math.max(prev, L.pops[j]);
+      if (!(L.landCount[j] > 0) || !(ann > 0)) continue;
+      var per = ann / L.landCount[j];
+      var list = L.conn[j];
+      for (var q = 0; q < list.length; q += 1) {
+        // Ramp from d - cell/2 to d + cell/2.
+        // Outer bands only start to count once R leaves the first band.
+        var a = Math.max(r0, list[q] - cell / 2) / dR, b = Math.max(a + 1e-9, Math.max(r0, list[q] + cell / 2) / dR);
+        var ia = Math.min(PEOPLE_STEPS + 1, Math.floor(a)), ib = Math.min(PEOPLE_STEPS + 1, Math.floor(b));
+        // Spread per/(b-a) per table step from ia to ib (coarse but smooth enough).
+        var rate = per / Math.max(1, ib - ia + 1);
+        diff[ia] += rate;
+        diff[ib + 1] -= rate;
+      }
+    }
+    var table = new Float64Array(PEOPLE_STEPS + 1);
+    var run = 0, sum = 0;
+    for (var k = 0; k <= PEOPLE_STEPS; k += 1) {
+      run += diff[k];
+      sum += run;
+      var R = k * dR;
+      var inner = R >= r0 ? p0 : p0 * (R / r0) * (R / r0);
+      table[k] = inner + sum;
+    }
+    L.table = table;
+    L.dR = dR;
+    L.tableKm = maxKm;
+  }
+  function landPeople(L, km) {
+    if (!L.table) return 0;
+    if (km <= L.radii[0]) return Math.max(0, L.pops[0]) * (km / L.radii[0]) * (km / L.radii[0]);
+    var x = Math.max(0, km) / L.dR;
+    var k = Math.floor(x);
+    if (k >= PEOPLE_STEPS) return L.table[PEOPLE_STEPS];
+    return L.table[k] + (L.table[k + 1] - L.table[k]) * (x - k);
+  }
+  // Smallest distance over land whose area holds n people.
+  function radiusForPeople(L, n) {
+    if (!(n > 0) || !L.table) return 0;
+    if (n >= L.total) return L.tableKm;
+    var t = L.table, lo = 0, hi = PEOPLE_STEPS;
+    while (lo < hi) { var m = (lo + hi) >> 1; if (t[m] >= n) hi = m; else lo = m + 1; }
+    if (lo === 0) return 0;
+    var a = t[lo - 1], b = t[lo];
+    var f = b > a ? (n - a) / (b - a) : 1;
+    // Inside the first band, invert R² rather than a straight line.
+    if (lo * L.dR <= L.radii[0] && L.pops[0] > 0) return L.radii[0] * Math.sqrt(Math.min(1, n / L.pops[0]));
+    return (lo - 1 + f) * L.dR;
+  }
+  function landDistAt(it, lon, lat) {
+    var A = landArea(it);
+    if (!A) return null;
+    var c = Math.floor((lon - A.lon) / A.dLon + A.n / 2);
+    var r = Math.floor(A.n / 2 - (lat - A.lat) / A.dLat);
+    if (r < 0 || c < 0 || r >= A.n || c >= A.n) return Infinity;
+    return A.dist[r * A.n + c];
+  }
+  // A few population lookups at a time, so the service is not flooded.
+  function lookupAll(fn, o, radii) {
+    var out = new Array(radii.length), next = 0;
+    function worker() {
+      if (next >= radii.length) return Promise.resolve();
+      var k = next++;
+      return fn(o.lon, o.lat, radii[k]).then(function (v) { out[k] = v; return worker(); });
+    }
+    return Promise.all([worker(), worker(), worker()]).then(function () { return out; });
+  }
+  function requestLand(it) {
+    var o = st.origin;
+    if (!o || !it) return;
+    var key = landKey(it);
+    if (st.land && st.land.key === key) return;
+    var seq = ++st.landSeq;
+    var ext = extentKm(it);
+    var spread = spreads(it);
+    st.land = { key: key, km: ext, status: "loading", popStatus: spread ? "loading" : "", area: null, total: 0 };
+    var L = st.land;
+    var G = root.GsaLand;
+    var redraw = function () {
+      if (seq !== st.landSeq || !st.origin) return;
+      st.runs = {};
+      st.anim = null;
+      try { drawZones(null); } catch (err) { console.warn("hazard-sim drawZones", err); }
+      flyToStep();
+      renderHud();
+    };
+    if (!G) { L.status = "error"; L.popStatus = "error"; return; }
+    G.prepare(o.lon, o.lat, ext * 1.05).then(function () {
+      if (seq !== st.landSeq) return null;
+      var A = G.area(o.lon, o.lat, ext, ext > 30 ? 128 : 96);
+      L.area = A;
+      L.status = A.onLand ? "ok" : "water";
+      if (!A.onLand) { L.popStatus = spread ? "none" : ""; redraw(); return null; }
+      buildAnnuli(L);
+      var far = 0;
+      for (var k = 0; k < A.dist.length; k += 1) if (isFinite(A.dist[k]) && A.radial[k] <= ext) far = Math.max(far, A.dist[k]);
+      L.maxKm = Math.max(far, A.cellKm);
+      redraw();
+      if (!spread) return null;
+      var fn = root.GsaWorldPop && root.GsaWorldPop.peopleInRadius;
+      if (!fn) { L.popStatus = "error"; redraw(); return null; }
+      return lookupAll(fn, o, L.radii).then(function (vals) {
+        if (seq !== st.landSeq) return;
+        var run = 0;
+        L.pops = vals.map(function (v) { run = Math.max(run, Number(v) > 0 ? Number(v) : 0); return run; });
+        buildPeopleTable(L);
+        L.total = L.table[PEOPLE_STEPS];
+        L.popStatus = L.total >= 1 ? "ok" : "none";
+        redraw();
+      }, function () {
+        if (seq !== st.landSeq) return;
+        L.popStatus = "error";
+        redraw();
+      });
+    }).catch(function (err) {
+      if (seq !== st.landSeq) return;
+      console.warn("hazard-sim land", err);
+      L.status = "error";
+      if (spread) L.popStatus = "error";
+      redraw();
+    });
+  }
   function requestAreaPop(it) {
+    requestLand(it);
+    if (spreads(it)) { renderHud(); return; }
     var seq = ++st.popSeq;
     var o = st.origin;
     if (!it || !o) return;
@@ -1606,7 +1940,9 @@
     if (st.origin) {
       drawZones(opts && opts.instant ? null : prev);
       if (!opts || !opts.noFly) flyToStep();
-      if (it.model && (it.model.type === "none" || spreads(it))) requestAreaPop(it);
+      // Release areas change size per stage, so their people are looked up again.
+      // Spreading items look up the land and people once per place (requestLand).
+      if (it.model && it.model.type === "none") requestAreaPop(it);
     }
     renderHud();
   }
@@ -1753,7 +2089,8 @@
     var lon = root.Cesium.Math.toDegrees(carto.longitude);
     var lat = root.Cesium.Math.toDegrees(carto.latitude);
     if (st.origin) {
-      var d = distKm(st.origin, { lon: lon, lat: lat });
+      var landD = landDistAt(it, lon, lat);
+      var d = landD == null ? distKm(st.origin, { lon: lon, lat: lat }) : landD;
       var zones = (it.zones || []).filter(function (z) { return kmOf(it, z) > 0; })
         .sort(function (a, b) { return kmOf(it, a) - kmOf(it, b); });
       for (var i = 0; i < zones.length; i += 1) {
@@ -1773,7 +2110,16 @@
   function setAim(lon, lat) {
     if (!current()) return false;
     clearAim();
-    st.aim = { lon: lon, lat: lat };
+    st.aim = { lon: lon, lat: lat, land: root.GsaLand ? null : true };
+    var aim = st.aim;
+    // The spread only covers land, so a spot on water cannot start a run.
+    if (root.GsaLand) {
+      root.GsaLand.prepare(lon, lat, 4).then(function () {
+        if (st.aim !== aim) return;
+        aim.land = Boolean(root.GsaLand.snap(lon, lat, 1.8));
+        renderHud();
+      }).catch(function () { if (st.aim === aim) { aim.land = true; renderHud(); } });
+    }
     var C = root.Cesium;
     var src = ensureSource();
     if (src && C) {
@@ -1790,7 +2136,7 @@
   }
   function runAtAim() {
     var a = st.aim;
-    if (!a || !current()) return false;
+    if (!a || !current() || a.land !== true) return false;
     stopPlay();
     clearAim();
     return placeAt(a.lon, a.lat);
@@ -1824,6 +2170,12 @@
       var v = viewer();
       if (v) v.camera.flyTo({ destination: root.Cesium.Cartesian3.fromDegrees(lon, lat, (km || 2000) * 1000), duration: 0.8 });
     },
+    screenXY: function (lon, lat) {
+      var v = viewer();
+      if (!v) return null;
+      var w = root.Cesium.SceneTransforms.worldToWindowCoordinates(v.scene, root.Cesium.Cartesian3.fromDegrees(lon, lat));
+      return w ? { x: w.x, y: w.y } : null;
+    },
     pinXY: function (name) {
       var v = viewer();
       if (!v) return null;
@@ -1846,7 +2198,7 @@
     setPersonStep: setPersonStep,
     state: function () {
       var cur = current();
-      return { counter: cur && st.origin ? counterLine(cur) : null, popN: st.pop && st.pop.id === (cur && cur.id) ? st.pop.n : null, popStatus: st.pop && st.pop.id === (cur && cur.id) ? st.pop.status : "", care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, pins: st.pinEnts.length, nukePins: st.nuke.source ? st.nuke.source.entities.values.length : 0, nukeOn: st.nuke.on, zones: st.zoneEnts.length };
+      return { counter: cur && st.origin ? counterLine(cur) : null, popN: st.pop && st.pop.id === (cur && cur.id) ? st.pop.n : null, popStatus: st.pop && st.pop.id === (cur && cur.id) ? st.pop.status : "", care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, pins: st.pinEnts.length, nukePins: st.nuke.source ? st.nuke.source.entities.values.length : 0, nukeOn: st.nuke.on, zones: st.zoneEnts.length, land: st.land ? { status: st.land.status, popStatus: st.land.popStatus, total: Math.round(st.land.total || 0), maxKm: st.land.maxKm } : null, aimLand: st.aim ? st.aim.land : null, counterFull: cur && st.origin ? counterAt(cur) : null };
     }
   };
 })(window);

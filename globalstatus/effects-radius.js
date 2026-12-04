@@ -837,6 +837,7 @@ function formatYield(kt) {
     };
     blast.base = blastSeq * 32;
     blast.phase = PHASES.length - 1;
+    blast.tlStep = PHASES.length - 1;
     drawBands(blast);
     // No entity label at the hypocenter — the mushroom stem would cover it.
     // The "Ground zero · yield" chip is an HTML overlay sitting below the cloud.
@@ -903,23 +904,73 @@ function formatYield(kt) {
   }
 
   // ---- Effects over time ---------------------------------------------------
-  // Only the effects this simulator already computes, in the order they start.
-  // Nothing past about 10 minutes is modeled (no fallout over hours, days or years).
+  // The first 10 minutes use only the effects this simulator already computes.
+  // After that, the frames follow how fast fallout radiation fades (the t^-1.2
+  // rule, about 10x weaker for every 7x more time) against public shelter
+  // guidance. Where fallout lands (wind, rain, terrain) is not modeled.
   var PHASES = [
     { label: "Detonation", when: "0 seconds", text: "The fireball forms at its maximum size. On a surface burst the crater ring is shown too." },
     { label: "Heat flash", when: "First seconds", text: "Radiant heat reaches the burn rings in clear air. A wall or the curve of the earth blocks it." },
     { label: "Blast wave", when: "Seconds after", text: "The pressure rings: 20 psi heavy damage, 5 psi most houses collapse, 1 psi windows break. Deaths are counted from the people inside the 5 psi ring." },
     { label: "Prompt radiation", when: "First minute", text: "Neutron and gamma doses on the ground in the first minute. This is not fallout." },
-    { label: "Cloud stabilized", when: "About 10 minutes", text: "The mushroom cloud reaches its final height about 10 minutes after the burst. Every ring is shown. Fallout over hours, days and years is not modeled here." }
+    { label: "Cloud stabilized", when: "About 10 minutes", text: "The mushroom cloud reaches its final height about 10 minutes after the burst. Every ring is shown. Fallout starts to come down near the burst and downwind." }
   ];
+  var NUKE_UNITS = ["minute", "hour", "day", "week", "month", "year"];
+  var NUKE_MAX_DAYS = 99 * 365;
+  var span = { n: 2, unit: "week", hours: 14 * 24, text: "2 weeks" };
+  // Reference place: the edge of the dangerous fallout zone one hour after the burst.
+  var REF_RATE = 10; // R/h at 1 hour (dangerous fallout zone line)
+  var HOT_LINE = 0.01; // R/h (hot zone line, the common outer guidance)
+  var FALLOUT_SOURCES = [
+    { title: "Planning Guidance for Response to a Nuclear Detonation", publisher: "FEMA / U.S. Department of Homeland Security" },
+    { title: "The Effects of Nuclear Weapons (Glasstone and Dolan)", publisher: "U.S. Department of Defense and Department of Energy" }
+  ];
+  function rateAt(h) { return REF_RATE * Math.pow(h, -1.2); }
+  function hoursUntil(rate) { return Math.pow(REF_RATE / rate, 1 / 1.2); }
+  function fmtHours(h) {
+    var one = function (n, w) { n = Math.round(n); return n + " " + w + (n === 1 ? "" : "s"); };
+    if (h < 1) return one(h * 60, "minute");
+    if (h < 48) return one(h, "hour");
+    var d = h / 24;
+    if (d < 14) return one(d, "day");
+    if (d < 60) return one(d / 7, "week");
+    if (d < 730) return one(d / 30, "month");
+    return one(d / 365, "year");
+  }
+  function dangerAt(h) {
+    var r = rateAt(h);
+    if (h < 24 && r >= HOT_LINE) return { key: "shelter", label: "Still dangerous: shelter", text: "Stay inside a solid building, away from walls and roofs, for at least the first 24 hours unless told to leave." };
+    if (r >= HOT_LINE * 10) return { key: "stay", label: "Dangerous to stay", text: "Still more than 10 times the hot-zone line. Follow official instructions on when and how to leave." };
+    if (r >= HOT_LINE) return { key: "falling", label: "Falling toward safe levels", text: "Within 10 times the hot-zone line and still falling. Short trips may be allowed by officials." };
+    return { key: "below", label: "Below the common safe-return guidance", text: "Under the hot-zone line of 0.01 R/h used in public planning guidance. Officials decide when people can return." };
+  }
+  // Frames after 10 minutes: 1 hour, then spaced out on a log scale to the chosen length.
+  function falloutHours() {
+    var S = span.hours;
+    if (!(S > 1 / 6)) return [];
+    if (S <= 1) return [S];
+    var K = Math.max(2, Math.min(22, Math.round(Math.log(S) / Math.log(1.6)) + 1));
+    var out = [];
+    for (var k = 0; k < K; k += 1) out.push(Math.pow(S, k / (K - 1)));
+    return out;
+  }
+  function frames() {
+    var f = PHASES.map(function (ph, k) { return { kind: "phase", k: k, ph: ph }; });
+    falloutHours().forEach(function (h) { f.push({ kind: "fallout", hours: h }); });
+    return f;
+  }
   var tl = null;
   var tlPlayer = null;
   function tlBlast() { return currentBlast || shownBlast || (blasts.length ? blasts[blasts.length - 1] : null); }
+  function stepOf(blast) { return blast ? (blast.tlStep != null ? blast.tlStep : blast.phase) : 0; }
   function setPhase(k) {
     var blast = tlBlast();
     if (!blast) return;
-    var next = Math.max(0, Math.min(PHASES.length - 1, k));
-    if (blast.phase !== next) { blast.phase = next; drawBands(blast); }
+    var n = frames().length;
+    var next = Math.max(0, Math.min(n - 1, k));
+    blast.tlStep = next;
+    var ring = Math.min(PHASES.length - 1, next);
+    if (blast.phase !== ring) { blast.phase = ring; drawBands(blast); }
     renderTimeline();
   }
   function ensureTimeline() {
@@ -939,53 +990,93 @@ function formatYield(kt) {
     else hud.appendChild(box);
     tlPlayer = root.GsaSimUI.player({
       baseMs: 1600,
-      count: function () { return tlBlast() ? PHASES.length : 0; },
-      index: function () { var b = tlBlast(); return b ? b.phase : 0; },
+      count: function () { return tlBlast() ? frames().length : 0; },
+      index: function () { return stepOf(tlBlast()); },
       seek: function (i) { setPhase(i); },
       onChange: function () { renderTimeline(); }
     });
     tl = root.GsaSimUI.timeline(el("nuke-tl"), {
+      onSpan: function (n, unit) {
+        var r = root.GsaSimUI.clampLength(n, unit, NUKE_MAX_DAYS, NUKE_UNITS);
+        span = { n: r.n, unit: r.unit, hours: r.days * 24, text: r.text };
+        if (span.hours <= 1 / 6 && !r.note) r.note = "The first 10 minutes are always shown. Pick a longer length to follow fallout danger.";
+        tlPlayer.pause();
+        var b = tlBlast();
+        if (b) { var n2 = frames().length; if (stepOf(b) > n2 - 1) setPhase(n2 - 1); }
+        renderTimeline();
+        return r;
+      },
       onPlay: function () { tlPlayer.toggle(); },
       onReset: function () { tlPlayer.pause(); setPhase(0); },
-      onStep: function (d) { tlPlayer.pause(); var b = tlBlast(); if (b) setPhase(b.phase + d); },
+      onStep: function (d) { tlPlayer.pause(); var b = tlBlast(); if (b) setPhase(stepOf(b) + d); },
       onScrubStart: function () { if (tlPlayer.playing) tlPlayer.pause(); },
       onSeek: function (i) { setPhase(i); },
       onSpeed: function (x) { tlPlayer.setSpeed(x); }
-    });
+    }, { units: NUKE_UNITS, n: 2, unit: "week" });
     return tl;
+  }
+  function falloutHtml(blast, h) {
+    var air = blast.effects && blast.effects.air;
+    var d = dangerAt(h);
+    var rel = Math.pow(h, -1.2) * 100;
+    var relText = rel >= 1 ? Math.round(rel) + "%" : rel >= 0.01 ? (Math.round(rel * 100) / 100) + "%" : "under 0.01%";
+    var below = hoursUntil(HOT_LINE);
+    return '<p class="hz-when">' + escHtml(fmtHours(h) + " after the burst · " + d.label) + "</p>" +
+      "<p>" + escHtml(d.text) + "</p>" +
+      "<p>Fallout radiation here is about " + escHtml(relText) + " of its level at 1 hour. It falls about 10 times for every 7 times longer (the t^-1.2 rule).</p>" +
+      "<p>For a place at the edge of the dangerous fallout zone at 1 hour (10 R/h), the level is about " + escHtml(formatRate(rateAt(h))) +
+      " now and drops below the hot-zone line (0.01 R/h) about " + escHtml(fmtHours(below)) + " after the burst. Places that start 10 times higher take about 7 times longer.</p>" +
+      "<p>" + escHtml(air
+        ? "This is an airburst. An airburst at this height leaves little local fallout, so most of the ground near it does not follow this curve unless rain brings fallout down."
+        : "This is a surface burst. It makes heavy local fallout, mostly downwind.") +
+      " Where fallout lands depends on wind, rain, terrain and burst type, and that is not modeled. Fallout on open water is not ground contamination. Illustrative estimate, not a prediction.</p>" +
+      '<p class="hz-counter-label">Sources: ' + FALLOUT_SOURCES.map(function (x) { return escHtml(x.title + " · " + x.publisher); }).join("; ") + "</p>";
+  }
+  function formatRate(r) {
+    if (r >= 1) return (Math.round(r * 10) / 10) + " R/h";
+    if (r >= 0.001) return Math.round(r * 1000) + " mR/h";
+    return "under 1 mR/h";
   }
   function renderTimeline() {
     if (!ensureTimeline()) return;
     var blast = tlBlast();
     var box = el("nuke-tl-box");
     if (box) box.hidden = !active || !blast;
-    var k = blast ? blast.phase : 0;
-    var ph = PHASES[k];
+    var list = frames();
+    var k = Math.min(list.length - 1, stepOf(blast));
+    var fr = list[k];
+    var label = fr.kind === "phase" ? fr.ph.label + " · " + fr.ph.when : fmtHours(fr.hours) + " after · " + dangerAt(fr.hours).label;
     tl.update({
-      count: PHASES.length,
+      count: list.length,
       index: k,
       enabled: Boolean(blast),
       playing: tlPlayer.playing,
       canPlay: true,
       spanShown: true,
-      spanEnabled: false,
-      span: "10 minutes",
-      hint: "Fixed at the first 10 minutes, the part this calculator models. Fallout over hours, days and years is not modeled, so those stages are not shown.",
-      readout: blast ? "Stage " + (k + 1) + " of " + PHASES.length + " · " + ph.label + " · " + ph.when : "Launch a nuke to start the timeline.",
+      spanEnabled: true,
+      spanN: span.n,
+      spanUnit: span.unit,
+      hint: "Pick how long to follow. The first 10 minutes are the blast effects; after that the frames show how long fallout stays dangerous. Longest is 99 years.",
+      readout: blast ? "Stage " + (k + 1) + " of " + list.length + " · " + label : "Launch a nuke to start the timeline.",
       speed: tlPlayer.speed
     });
     var text = el("nuke-tl-text");
-    if (text) text.innerHTML = blast ? '<p class="hz-when">' + escHtml(ph.label + " · " + ph.when) + "</p><p>" + escHtml(ph.text) + "</p>" : "";
+    if (text) text.innerHTML = !blast ? "" : fr.kind === "phase"
+      ? '<p class="hz-when">' + escHtml(fr.ph.label + " · " + fr.ph.when) + "</p><p>" + escHtml(fr.ph.text) + "</p>"
+      : falloutHtml(blast, fr.hours);
     var stats = el("nuke-tl-stats");
     if (stats) {
       stats.hidden = !blast;
       if (blast) {
-        var shownRings = (blast.effects.rings || []).filter(function (r) { return (r.phase || 0) <= k; }).length;
-        var deaths = k >= 2 ? (blast.blastDeaths == null ? "…" : blast.blastDeaths > 0 ? "~" + Number(blast.blastDeaths).toLocaleString("en-US") : "No estimate") : "—";
+        var ph = Math.min(PHASES.length - 1, k);
+        var shownRings = (blast.effects.rings || []).filter(function (r) { return (r.phase || 0) <= ph; }).length;
+        var deaths = ph >= 2 ? (blast.blastDeaths == null ? "…" : blast.blastDeaths > 0 ? "~" + Number(blast.blastDeaths).toLocaleString("en-US") : "No estimate") : "—";
+        var third = fr.kind === "fallout"
+          ? "<span><em>Fallout danger</em><strong>" + escHtml(dangerAt(fr.hours).label) + "</strong></span>"
+          : "<span><em>Yield</em><strong>" + escHtml(formatYield(blast.effects.kt)) + "</strong></span>";
         stats.innerHTML = '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + escHtml(deaths) + "</strong></span>" +
-          "<span><em>Rings shown</em><strong>" + shownRings + " of " + (blast.effects.rings || []).length + "</strong></span>" +
-          "<span><em>Yield</em><strong>" + escHtml(formatYield(blast.effects.kt)) + "</strong></span></div>" +
-          '<p class="hz-counter-label">Deaths are the people inside the 5 psi ring (2015 population), from the blast wave stage on. Blast area only, not fallout. Illustrative estimate, not a prediction.</p>';
+          "<span><em>Rings shown</em><strong>" + shownRings + " of " + (blast.effects.rings || []).length + "</strong></span>" + third + "</div>" +
+          '<p class="hz-counter-label">Deaths are the people inside the 5 psi ring (2015 population), from the blast wave stage on. Blast area only; fallout deaths are not modeled. Illustrative estimate, not a prediction.</p>';
       }
     }
   }

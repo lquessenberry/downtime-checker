@@ -4,7 +4,7 @@
  * Biological), so they look and behave the same:
  *   dropdown()       the two-line picker (name + short line), with optional group tabs
  *   enhanceSelect()  the same picker over a native <select> that stays the source of truth
- *   timeline()       typed length, Play / Pause, Reset, ‹ ›, speed, a slider and a readout
+ *   timeline()       length pickers (1-99 and a unit), Play / Pause, Reset, ‹ ›, speed, a slider, a readout
  *   player()         the play clock behind the timeline (pause, speed, end of timeline)
  *   parseDuration()  "10 days", "6 weeks", "3 months", "2 years", "10d", "6w" ...
  *   placeText()      the "Location" line shown after a map tap
@@ -258,16 +258,55 @@
   }
 
   // ------------------------------------------------------------ timeline controls
-  // cb: { onSpan(text) -> {ok,error,text}, onPlay(), onReset(), onStep(delta), onSeek(i), onSpeed(x) }
+  // Length = a number (1-99) and a unit, each from the shared picker.
+  var UNIT_DEFS = {
+    minute: { one: "Minute", many: "Minutes", days: 1 / 1440 },
+    hour: { one: "Hour", many: "Hours", days: 1 / 24 },
+    day: { one: "Day", many: "Days", days: 1 },
+    week: { one: "Week", many: "Weeks", days: 7 },
+    month: { one: "Month", many: "Months", days: 30 },
+    year: { one: "Year", many: "Years", days: 365 }
+  };
+  var MAX_N = 99;
+  function lengthText(n, unit) {
+    var u = UNIT_DEFS[unit] || UNIT_DEFS.day;
+    return n + " " + (n === 1 ? u.one : u.many).toLowerCase();
+  }
+  // Clamp a chosen length to maxDays. Returns { n, unit, days, text, note }.
+  function clampLength(n, unit, maxDays, units) {
+    n = Math.max(1, Math.min(MAX_N, Math.round(Number(n) || 1)));
+    var u = UNIT_DEFS[unit] ? unit : "day";
+    var days = n * UNIT_DEFS[u].days;
+    var note = "";
+    if (maxDays && days > maxDays + 1e-9) {
+      // Largest whole count of the same unit that fits, else the biggest unit that fits.
+      var fit = Math.floor(maxDays / UNIT_DEFS[u].days);
+      if (fit < 1) {
+        var list = (units || ["day", "week", "month", "year"]).slice().reverse();
+        for (var i = 0; i < list.length; i += 1) {
+          var f = Math.floor(maxDays / UNIT_DEFS[list[i]].days);
+          if (f >= 1) { u = list[i]; fit = Math.min(MAX_N, f); break; }
+        }
+      }
+      n = Math.max(1, Math.min(MAX_N, fit));
+      days = n * UNIT_DEFS[u].days;
+      note = "The longest length here is " + fmtDays(Math.round(maxDays)) + ", so it was set to " + lengthText(n, u) + ".";
+    }
+    return { n: n, unit: u, days: days, text: lengthText(n, u), note: note };
+  }
+
+  // cb: { onSpan(n, unit) -> {text, note}, onPlay(), onReset(), onStep(delta), onSeek(i), onSpeed(x) }
+  // conf: { units: ["day","week","month","year"], n, unit }
   var SPEEDS = [1, 2, 4];
-  function timeline(host, cb) {
+  function timeline(host, cb, conf) {
+    conf = conf || {};
+    var units = conf.units || ["day", "week", "month", "year"];
     var p = host.id || "sim";
     host.classList.add("sim-tl");
     host.innerHTML =
       '<div class="sim-tl-span">' +
-      '  <label class="sim-tl-label" for="' + p + '-len">Timeline</label>' +
-      '  <div class="sim-tl-row"><input type="text" class="sim-tl-input" id="' + p + '-len" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="' + p + '-hint" placeholder="e.g. 2 weeks, 3 months, 10d">' +
-      '  <button type="button" class="hz-play sim-tl-set">Set</button></div>' +
+      '  <p class="sim-tl-label">Timeline length</p>' +
+      '  <div class="sim-tl-row"><div class="sim-tl-n"></div><div class="sim-tl-u"></div></div>' +
       '  <p class="sim-tl-hint" id="' + p + '-hint" aria-live="polite"></p>' +
       "</div>" +
       '<div class="sim-tl-controls">' +
@@ -281,18 +320,32 @@
       '<input type="range" class="sim-tl-slider" min="0" max="0" step="1" value="0" aria-label="Position in the timeline">' +
       '<p class="sim-tl-readout" aria-live="polite"></p>';
     var q = function (s) { return host.querySelector(s); };
-    var input = q(".sim-tl-input"), hint = q(".sim-tl-hint"), slider = q(".sim-tl-slider");
-    var last = {};
-    function submit() {
-      if (!cb.onSpan || input.disabled) return;
-      var r = cb.onSpan(input.value) || {};
-      hint.classList.toggle("is-error", !r.ok);
-      hint.textContent = r.ok ? "Timeline set to " + r.text + ". Press Play." : (r.error || "");
-      if (r.ok) input.value = r.text;
+    var hint = q(".sim-tl-hint"), slider = q(".sim-tl-slider");
+    var cur = { n: conf.n || 2, unit: conf.unit || units[0] };
+    var noteText = "";
+    var nums = [];
+    for (var i = 1; i <= MAX_N; i += 1) nums.push({ id: String(i), name: String(i), sub: "" });
+    var nDrop = dropdown({ host: q(".sim-tl-n"), prefix: p + "-num", placeholder: "Number", label: "Timeline number",
+      onChoose: function (id) { choose(Number(id), cur.unit); } });
+    var uDrop = dropdown({ host: q(".sim-tl-u"), prefix: p + "-unit", placeholder: "Unit", label: "Timeline unit",
+      onChoose: function (id) { choose(cur.n, id); } });
+    function paintLen() {
+      nDrop.render({ items: nums, selected: String(cur.n), label: { name: String(cur.n), sub: "" } });
+      uDrop.render({
+        items: units.map(function (k) { return { id: k, name: cur.n === 1 ? UNIT_DEFS[k].one : UNIT_DEFS[k].many, sub: "" }; }),
+        selected: cur.unit,
+        label: { name: cur.n === 1 ? UNIT_DEFS[cur.unit].one : UNIT_DEFS[cur.unit].many, sub: "" }
+      });
     }
-    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); input.blur(); } });
-    input.addEventListener("change", submit);
-    q(".sim-tl-set").addEventListener("click", submit);
+    function choose(n, unit) {
+      if (!cb.onSpan) return;
+      var r = cb.onSpan(n, unit) || {};
+      if (r.n) { cur.n = r.n; cur.unit = r.unit; } else { cur.n = n; cur.unit = unit; }
+      noteText = r.note || "";
+      hint.textContent = noteText || ("Timeline set to " + (r.text || lengthText(cur.n, cur.unit)) + ". Press Play.");
+      paintLen();
+    }
+    paintLen();
     q(".sim-tl-play").addEventListener("click", function () { if (cb.onPlay) cb.onPlay(); });
     q(".sim-tl-reset").addEventListener("click", function () { if (cb.onReset) cb.onReset(); });
     q(".sim-tl-prev").addEventListener("click", function () { if (cb.onStep) cb.onStep(-1); });
@@ -310,7 +363,8 @@
       if (seekRaf) cancelAnimationFrame(seekRaf);
       seekRaf = requestAnimationFrame(function () { seekRaf = 0; if (cb.onSeek) cb.onSeek(v); });
     });
-    // s: { count, index, playing, enabled, canPlay, readout, span, spanShown, spanEnabled, note, speed, hint }
+    var last = {};
+    // s: { count, index, playing, enabled, canPlay, readout, spanShown, spanEnabled, spanN, spanUnit, hint, speed }
     return {
       el: host,
       update: function (s) {
@@ -318,13 +372,14 @@
         last = s;
         var count = Math.max(0, s.count || 0);
         var enabled = Boolean(s.enabled) && count > 0;
-        var spanBox = q(".sim-tl-span");
-        spanBox.hidden = s.spanShown === false;
-        input.disabled = !s.spanEnabled;
-        q(".sim-tl-set").disabled = !s.spanEnabled;
-        if (document.activeElement !== input && s.span != null) input.value = s.span;
-        if (s.hint != null && !hint.classList.contains("is-error")) hint.textContent = s.hint;
-        if (s.clearError) { hint.classList.remove("is-error"); hint.textContent = s.hint || ""; }
+        q(".sim-tl-span").hidden = s.spanShown === false;
+        q(".sim-tl-row").hidden = s.pickersShown === false;
+        q(".sim-tl-label").hidden = s.pickersShown === false;
+        nDrop.render({ disabled: !s.spanEnabled });
+        uDrop.render({ disabled: !s.spanEnabled });
+        if (s.spanN && s.spanUnit && (s.spanN !== cur.n || s.spanUnit !== cur.unit)) { cur.n = s.spanN; cur.unit = s.spanUnit; paintLen(); }
+        if (s.hint != null && !noteText) hint.textContent = s.hint;
+        if (s.clearNote) { noteText = ""; hint.textContent = s.hint || ""; }
         var play = q(".sim-tl-play");
         play.hidden = s.canPlay === false;
         play.disabled = !enabled || count < 2;
@@ -365,6 +420,9 @@
     timeline: timeline,
     player: player,
     parseDuration: parseDuration,
+    clampLength: clampLength,
+    lengthText: lengthText,
+    UNITS: UNIT_DEFS,
     autoStep: autoStep,
     fmtDays: fmtDays,
     placeText: placeText,
