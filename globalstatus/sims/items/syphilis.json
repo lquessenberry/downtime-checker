@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "id": "syphilis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Syphilis",
+  "class": "A bacterial sexually transmitted infection that can pass to a baby during pregnancy.",
+  "agent": "Treponema pallidum",
+  "color": "#06b6d4",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Syphilis, a bacterial sexually transmitted infection"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Sexually active people, and babies whose mothers have syphilis"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Contact with a sore during sex, or passage to a baby in pregnancy"
+    },
+    {
+      "k": "Incubation",
+      "v": "NHS says first symptoms can take 3 weeks or more. Not merged with other windows"
+    },
+    {
+      "k": "Illness length",
+      "v": "CDC says a primary sore usually lasts 3 to 6 weeks. Later illness can last years"
+    },
+    {
+      "k": "Classification",
+      "v": "WHO names the bacterium Treponema pallidum"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Italy · 1495"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Syphilis is a curable bacterial infection spread mainly by sexual contact and from a pregnant woman to her baby. Many people do not notice the early sore. Without treatment it can stay in the body for years and can later damage the heart, brain, or nerves.",
+  "affects": "The bacterium enters through direct contact with an infectious sore during sex, or it can pass to a baby during pregnancy. The first sore is often painless and can heal while the infection remains. Later the illness can affect the skin, then stay hidden, and in some untreated people it damages the heart, brain, or nerves.",
+  "details": "CDC Emerging Infectious Diseases says the first recorded syphilis epidemic was in 1495, after the French captured Naples, Italy, and the same page says recent research supports a New World origin without naming one country. It is still circulating as of 2026, because an NHS page reviewed on 17 March 2026 describes it as a current infection, and WHO estimates that 8 million adults aged 15 to 49 acquired it in 2022.",
+  "symptoms": [
+    "A firm, round sore that is often painless",
+    "A rash, often on the palms or the soles",
+    "Fever, sore throat, or swollen lymph glands",
+    "Patchy hair loss, headache, or muscle aches",
+    "No visible signs during the latent stage",
+    "Heart, blood vessel, brain, or nerve damage years later",
+    "Eye pain, vision change, hearing loss, or severe headache"
+  ],
+  "transmission": [
+    "Direct contact with a sore during vaginal, anal, or oral sex",
+    "From a pregnant woman to her baby",
+    "WHO also lists spread by blood transfusion",
+    "NHS says shared needles can spread it, and transplant spread is rare",
+    "Not by toilet seats, doorknobs, pools, clothing, or utensils"
+  ],
+  "treatment": [
+    "Antibiotics from a clinician can cure the infection",
+    "Treatment might not undo damage that already happened",
+    "Medicine names and course lengths are not copied",
+    "A person can be infected again after treatment",
+    "Babies with syphilis need treatment right away"
+  ],
+  "protective": [
+    "Get tested if you are sexually active and a clinician advises it",
+    "Pregnant people should be tested and treated if the test is positive",
+    "A long-term relationship with a tested partner who does not have syphilis lowers risk",
+    "Practice safer sex, because a barrier may not cover every sore",
+    "Tell recent partners so they can be tested"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Syphilis usually starts by direct contact with a sore during vaginal, anal, or oral sex. A pregnant woman can also pass it to her baby."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "NHS says the first symptoms can take 3 weeks or more to appear."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "A sore may be followed by a rash and other symptoms that can go away without treatment. Without treatment the infection can remain for years."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "A clinician can test blood or fluid from a sore. Antibiotics can cure the infection."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Most untreated people do not develop tertiary syphilis. When they do, CDC says it is 10 to 30 years after the infection began and can result in death."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Syphilis, 30 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/syphilis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Syphilis, 29 May 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/syphilis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Congenital Syphilis, 31 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/syphilis/about/about-congenital-syphilis.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Etymologia: Syphilis, reviewed 19 October 2012",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/18/6/et-1806_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Syphilis, last reviewed 17 March 2026",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/syphilis/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First recorded epidemic",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the first recorded syphilis epidemic was in 1495, during the First Italian War, after the French captured Naples. The same page says recent research supports a New World origin and does not name one country. The pin is the city center."
+    },
+    {
+      "id": "s2",
+      "label": "Global estimate",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO estimates that 8 million adults aged 15 to 49 acquired syphilis in 2022. That estimate is not one outbreak and is not merged with the CDC report of nearly 4,000 congenital cases in 2024."
+    },
+    {
+      "id": "s3",
+      "label": "Early spread window",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says transmission typically occurs during early stages, up to 2 years after infection. That bound is not stored as a day count and is not one of the three contagion labels."
+    },
+    {
+      "id": "s4",
+      "label": "Pregnancy outcomes",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says untreated, late, or incorrectly treated syphilis in pregnancy results in adverse birth outcomes in 50 to 80 percent of cases. The CDC report of nearly 4,000 congenital cases in 2024 is not merged with that bound."
+    },
+    {
+      "id": "s5",
+      "label": "Still circulating",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "An NHS page reviewed on 17 March 2026 still describes syphilis as a current infection that antibiotics can cure. CDC pages dated in January 2025 also describe it as current and curable. The opened pages do not state whether a vaccine exists."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Syphilis, 30 January 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/syphilis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Syphilis, 29 May 2025",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/syphilis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Congenital Syphilis, 31 January 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/syphilis/about/about-congenital-syphilis.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "First recorded epidemic",
+        "years": "1495",
+        "place": "Naples, Campania, Italy",
+        "lat": 40.8358846,
+        "lon": 14.2487679,
+        "summary": "The first recorded syphilis epidemic was in 1495, after the French captured Naples. No place node was returned. The pin is the center of city relation 40767."
+      }
+    ],
+    "possession": []
+  }
+}

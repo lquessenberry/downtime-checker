@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "id": "diphtheria",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Diphtheria",
+  "class": "Serious bacterial infection that spreads from person to person.",
+  "agent": "Toxin-producing Corynebacterium diphtheriae",
+  "color": "#65a30d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial illness caused by toxin-producing Corynebacterium diphtheriae"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone who is not immune; severe respiratory disease is more likely if vaccines are not up to date"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing in droplets from coughs or sneezes, or touching infected sores"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usually 2 to 5 days; Pink Book also gives a range of 1 to 10 days"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccines are recommended for everyone; respiratory illness is treated with antitoxin and antibiotics"
+    },
+    {
+      "k": "Classification",
+      "v": "Contagious bacterial disease; vaccine is recommended for everyone"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1883"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Diphtheria is a serious illness caused by a toxin from some strains of Corynebacterium diphtheriae. It spreads from person to person and can block the airway and damage the heart and nerves. CDC recommends vaccination for everyone, and the disease still occurs where vaccine coverage is low.",
+  "affects": "CDC says the toxin kills healthy tissue and can form a thick coating in the nose and throat that makes breathing and swallowing hard. The Pink Book says the toxin can damage the heart and the nerves and can affect the kidneys. Skin infection is usually less severe than respiratory disease.",
+  "details": "The CDC Pink Book page dated 23 April 2024 says the bacterium was first observed in diphtheritic membranes by Edwin Klebs in 1883 and cultivated by Friedrich Loeffler in 1884, and it does not name a country or a city for that work. A CDC page reviewed 31 July 2026 says diphtheria is a serious illness caused by a toxin from some strains of Corynebacterium diphtheriae, that it spreads by coughing or sneezing and by touching open sores, and that vaccination is recommended for everyone. A WHO fact sheet dated 15 July 2026 says no WHO region is completely free of diphtheria, that symptoms usually begin 2 to 5 days after exposure, and that for unvaccinated people without proper treatment the illness can be fatal in around 30 percent of cases. A CDC symptoms page reviewed 31 July 2026 says that even with treatment about 1 in 10 people with respiratory diphtheria die, and that without treatment up to half of people die, and those figures are not combined with the WHO figure or with the Pink Book estimate of an overall case fatality ratio of 5 percent to 10 percent. The illness is still circulating as of 2026 because the July 2026 WHO and CDC pages still describe current disease and current vaccination.",
+  "symptoms": [
+    "Mild fever",
+    "Sore throat",
+    "Weakness",
+    "Swollen glands in the neck",
+    "Thick gray coating in the nose or throat",
+    "Open sore or ulcer on the skin",
+    "Heart damage or nerve damage in severe illness",
+    "Trouble breathing if the airway is blocked"
+  ],
+  "transmission": [
+    "CDC says people most often spread it by coughing or sneezing",
+    "People can also get it by touching open sores or ulcers",
+    "WHO says some people can spread the bacteria without becoming ill",
+    "The Pink Book says humans are the reservoir",
+    "It still occurs where vaccination coverage is low"
+  ],
+  "treatment": [
+    "CDC says respiratory diphtheria is treated with antitoxin and antibiotics, and treatment starts without waiting for test results",
+    "CDC says skin infection is generally treated with antibiotics only",
+    "The Pink Book says the illness is usually no longer contagious 48 hours after antibiotics are given",
+    "Drug names and antitoxin instructions are not copied",
+    "People who recover should still receive vaccine if they are not up to date"
+  ],
+  "protective": [
+    "CDC recommends diphtheria vaccination for everyone",
+    "WHO says children need a primary series and booster doses",
+    "Close contacts should be monitored and offered vaccine if they are not up to date",
+    "CDC says close contacts should also receive antibiotics",
+    "Travelers to areas with outbreaks should be up to date on vaccine"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says people most often spread the bacteria by coughing or sneezing. Touching an infected sore can also spread it."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "2–5 days after exposure",
+      "zone": "care",
+      "text": "CDC and WHO say symptoms usually begin 2 to 5 days after exposure."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "The Pink Book says a coating can form within 2 to 3 days, and that in severe illness death can occur within 6 to 10 days. Those spans are not one illness length."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says respiratory illness is treated with antitoxin and antibiotics, started without waiting for test results."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says about 1 in 10 people with respiratory diphtheria die even with treatment, and up to half die without treatment. Other figures are not combined."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Diphtheria, reviewed 31 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/diphtheria/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Diphtheria Symptoms and Complications, reviewed 31 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/diphtheria/symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Diphtheria Surveillance and Trends, reviewed 31 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/diphtheria/php/surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Diphtheria Vaccination, reviewed 31 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/diphtheria/vaccines/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Diphtheria, 15 July 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/diphtheria",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chapter 7: Diphtheria, Pink Book, page dated 23 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-7-diphtheria.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First observation",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The Pink Book says Edwin Klebs first observed the bacterium in 1883 and Friedrich Loeffler cultivated it in 1884. No city is named."
+    },
+    {
+      "id": "s2",
+      "label": "After vaccine",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The same page says cases fell to about 19,000 in 1945 after toxoid vaccines became available, then fell faster after a universal childhood program in the late 1940s."
+    },
+    {
+      "id": "s3",
+      "label": "Recent United States",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The Pink Book says 14 cases and 1 death were reported in the United States from 1996 through 2018. A CDC page reviewed 31 July 2026 says the last confirmed respiratory case in the United States was in 1997."
+    },
+    {
+      "id": "s4",
+      "label": "Current world",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO on 15 July 2026 says no region is free of diphtheria, that outbreaks still occur where vaccination is low, and that in 2025 an estimated 85 percent of infants received 3 primary doses."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Diphtheria, reviewed 31 July 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/diphtheria/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Diphtheria Symptoms and Complications, reviewed 31 July 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/diphtheria/symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Diphtheria Surveillance and Trends, reviewed 31 July 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/diphtheria/php/surveillance/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

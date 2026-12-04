@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Toxin of concern for intentional misuse; not a contagious agent"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
     }
   ],
   "overview": "Ricin is a toxin extracted from castor beans. It is not contagious. It has been used in targeted assassinations, most notably the 1978 killing of Georgi Markov in London with a pellet delivered by an umbrella. Accidental or intentional exposures have also been reported in other incidents.",
@@ -183,6 +187,30 @@
       "publisher": "CDC",
       "url": "https://emergency.cdc.gov/agent/ricin/",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Ricin chemical fact sheet, reviewed 11 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/ricin.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Schedule 1",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirms all declared chemical weapons stockpiles verified as destroyed, 7 July 2023",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Ricin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ricin",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -306,5 +334,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Ricin is a poison found naturally in castor beans. CDC, on a page updated 10 June 2026 and reviewed 11 June 2026, says chewing and swallowing castor beans can release ricin and cause injury, and that ricin poisoning is not contagious. That page says the U.S. military experimented with ricin as a possible warfare agent in the 1940s, and that some reports say it was possibly used as a warfare agent in Iraq in the 1980s. CDC says Georgi Markov, a Bulgarian writer living in London, died of ricin poisoning in 1978. OPCW lists ricin on Schedule 1, and on 7 July 2023 said every declared chemical-weapon stockpile had been verified destroyed."
 }

@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Schedule 1 chemical under the Chemical Weapons Convention"
+    },
+    {
+      "k": "Origin",
+      "v": "Germany"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
     }
   ],
   "overview": "Cyclosarin, also called GF, is a G-series nerve agent first made in Germany during World War II as part of organophosphate research associated with Gerhard Schrader’s team. It was later studied in the United States and the United Kingdom in the early 1950s. Iraq is the only country publicly documented to have made cyclosarin in significant quantity and to have used it in battle, together with sarin, during the Iran–Iraq War (1980–1988). It does not spread from person to person.",
@@ -202,6 +210,24 @@
       "publisher": "Arms Control Association",
       "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Nerve Agent: GF, archived 8 January 2009",
+      "publisher": "CBWInfo",
+      "url": "https://web.archive.org/web/20090108001218/http://www.cbwinfo.com/Chemical/Nerve/GF.shtml",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirms all declared chemical weapons stockpiles verified as destroyed, 7 July 2023",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -333,5 +359,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says cyclosarin, also called GF, comes from a German team led by Gerhard Schrader. Its introduction says the agent came from commercial insecticide laboratories prior to World War II. The same page says Iraq is the only country known to have produced large amounts and to have fielded it. Wikipedia dates battlefield use, together with sarin, to the Iran-Iraq War of 1980 to 1988. OPCW lists cyclosarin (GF) among nerve agents. The 7 July 2023 OPCW announcement says declared chemical-weapon stockpiles were verified destroyed, and it does not name cyclosarin."
 }

@@ -42,6 +42,7 @@
     health: '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" stroke-linejoin="round"/><path d="M8.6 12.2h2l1-2 1.6 3.6.9-1.6h1.4" stroke-linejoin="round" stroke-linecap="round"/>',
     target: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke-linecap="round"/>',
     group: '<circle cx="8.5" cy="8.6" r="2.6"/><circle cx="16" cy="9.6" r="2.2"/><path d="M3.5 19c.4-3.2 2.4-5 5-5s4.6 1.8 5 5M13.2 14.6c.8-.5 1.7-.8 2.8-.8 2.2 0 3.9 1.6 4.3 4.6" stroke-linecap="round"/>',
+    pop: '<circle cx="12" cy="6.7" r="2.15"/><circle cx="5.7" cy="9" r="1.55"/><circle cx="18.3" cy="9" r="1.55"/><path d="M8.3 19.4c.35-2.9 1.8-4.5 3.7-4.5s3.35 1.6 3.7 4.5M2.5 19.4c.25-2.2 1.25-3.3 2.85-3.3s2.45 1.1 2.75 3.3M15.9 19.4c.25-2.2 1.25-3.3 2.85-3.3s2.45 1.1 2.75 3.3" stroke-linecap="round"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z" stroke-linejoin="round"/>',
     spark: '<path d="M12 2.6 14.1 8.8h6.5l-5.3 3.9 2 6.3L12 15.2 6.7 19l2-6.3L3.4 8.8h6.5z" stroke-linejoin="round"/>',
     column: '<path d="M3.5 8.2 12 3.5l8.5 4.7z" stroke-linejoin="round"/><path d="M5.5 10.5v7M9.8 10.5v7M14.2 10.5v7M18.5 10.5v7M3.5 20.5h17" stroke-linecap="round"/>',
@@ -91,6 +92,7 @@
     { id: "earth", group: "group-earth-oceans", title: "EARTH & OCEANS", sub: "Oceans, polar research, climate, biomes and geology", view: VIEW_WORLD, icon: I.wave },
     { id: "government", group: "group-government-infrastructure", title: "GOVERNMENT & INFRASTRUCTURE", sub: "Borders, government sites, native lands and drone no-fly zones", view: VIEW_US, icon: I.capitol },
     { id: "militias", group: "group-militias", title: "MILITIAS", sub: "National, statewide, local and inactive groups", view: VIEW_US, icon: I.group },
+    { id: "population", group: "group-global-population", title: "POPULATION", sub: "US census population density by state", view: VIEW_US, icon: I.pop },
     { id: "paranormal", group: "group-paranormal", title: "PARANORMAL", sub: "UFO reports and Bigfoot sightings", view: VIEW_WORLD, icon: I.spark },
     {
       id: "manual",
@@ -156,7 +158,7 @@
       seen[key] = true;
       var nameEl = buttons[i].querySelector(".layer-name");
       var name = nameEl ? nameEl.textContent.replace(/\s+/g, " ").trim() : key;
-      out.push({ key: key, name: name });
+      out.push({ key: key, name: name, title: buttons[i].getAttribute("title") || "" });
     }
     return out;
   }
@@ -165,6 +167,117 @@
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+
+  // First switch in every category: ALL plus the category name. It turns every
+  // layer in that category on, or off when they are already all on. It is not a
+  // map layer, so it uses data-cat-all instead of data-layer-toggle.
+  var CAT_MEMBER = "[data-layer-toggle], [data-xl-toggle], [data-sdr-toggle], [data-cf-toggle], [data-lc-toggle], [data-sim-toggle]";
+
+  function categoryMembers(group) {
+    return group ? group.querySelectorAll(CAT_MEMBER) : [];
+  }
+  function memberIsOn(btn) {
+    return btn.getAttribute("aria-pressed") === "true";
+  }
+  // Disease and chemical simulators cannot stay on together with the nuke
+  // simulator. The All switch follows the layers that can stay on together.
+  function categoryAllOn(group) {
+    var list = categoryMembers(group);
+    var tracked = 0;
+    var onCount = 0;
+    var i;
+    for (i = 0; i < list.length; i += 1) {
+      if (list[i].hasAttribute("data-sim-toggle")) continue;
+      tracked += 1;
+      if (memberIsOn(list[i])) onCount += 1;
+    }
+    if (tracked) return onCount === tracked;
+    var simOn = 0;
+    for (i = 0; i < list.length; i += 1) if (memberIsOn(list[i])) simOn += 1;
+    return list.length > 0 && simOn === list.length;
+  }
+  function setMember(btn, on) {
+    if (memberIsOn(btn) === Boolean(on)) return;
+    if (btn.hasAttribute("data-layer-toggle")) {
+      var fn = root.GsaMap && root.GsaMap.setLayer;
+      if (fn) fn(btn.getAttribute("data-layer-toggle"), Boolean(on), { fly: false });
+      return;
+    }
+    btn.click();
+  }
+  function toggleCategory(groupId) {
+    var group = document.getElementById(groupId);
+    if (!group) return;
+    var list = categoryMembers(group);
+    if (!list.length) return;
+    var turnOn = !categoryAllOn(group);
+    var i;
+    for (i = 0; i < list.length; i += 1) {
+      if (turnOn && list[i].hasAttribute("data-sim-toggle")) continue;
+      setMember(list[i], turnOn);
+    }
+    syncCategoryAll();
+  }
+  function syncCategoryAll() {
+    var groups = document.querySelectorAll(".rail .layer-group");
+    var i, j;
+    for (i = 0; i < groups.length; i += 1) {
+      var group = groups[i];
+      var list = categoryMembers(group);
+      var tracked = 0;
+      var onCount = 0;
+      var anyOn = 0;
+      for (j = 0; j < list.length; j += 1) {
+        var pressed = memberIsOn(list[j]);
+        if (pressed) anyOn += 1;
+        if (list[j].hasAttribute("data-sim-toggle")) continue;
+        tracked += 1;
+        if (pressed) onCount += 1;
+      }
+      var allOn = tracked ? onCount === tracked : (list.length > 0 && anyOn === list.length);
+      var label = anyOn ? String(anyOn) : "—";
+      var buttons = document.querySelectorAll('[data-cat-all="' + group.id + '"], [data-welcome-cat-all="' + group.id + '"]');
+      for (j = 0; j < buttons.length; j += 1) {
+        buttons[j].classList.toggle("on", allOn);
+        buttons[j].setAttribute("aria-pressed", allOn ? "true" : "false");
+      }
+      var counts = document.querySelectorAll('[data-cat-all-count="' + group.id + '"]');
+      for (j = 0; j < counts.length; j += 1) if (counts[j].textContent !== label) counts[j].textContent = label;
+    }
+  }
+  function allRailButton(groupId, title) {
+    return '<button type="button" class="layer" data-cat-all="' + escText(groupId) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
+      '<span class="layer-name"><span class="swatch" style="background:#e2e8f0"></span> ' + escText("ALL " + title) + '</span>' +
+      '<span class="layer-meta"><em data-cat-all-count="' + escText(groupId) + '">—</em><span class="switch" aria-hidden="true"></span></span></button>';
+  }
+  function allPickerButton(p) {
+    if (!p || !p.group) return "";
+    return '<button type="button" class="welcome-cat-all" data-welcome-cat-all="' + escText(p.group) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
+      '<span class="welcome-layer-name">' + escText("ALL " + p.title) + '</span>' +
+      '<span class="switch" aria-hidden="true"></span></button>';
+  }
+  function installCategoryAll() {
+    var groups = document.querySelectorAll(".rail .layer-group");
+    var i;
+    for (i = 0; i < groups.length; i += 1) {
+      var g = groups[i];
+      if (g.querySelector("[data-cat-all]")) continue;
+      var span = g.querySelector(".layer-group-head span");
+      var title = span ? span.textContent.replace(/\s+/g, " ").trim() : "LAYERS";
+      var summary = g.querySelector("summary");
+      if (!summary) continue;
+      summary.insertAdjacentHTML("afterend", allRailButton(g.id, title));
+    }
+    if (!installCategoryAll.bound) {
+      installCategoryAll.bound = true;
+      document.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest && ev.target.closest("[data-cat-all]");
+        if (!b) return;
+        ev.preventDefault();
+        toggleCategory(b.getAttribute("data-cat-all"));
+      });
+    }
   }
 
   // EXTRA LAYERS (extra-layers.js): the sidebar group's sub-groups, each collapsible,
@@ -249,10 +362,11 @@
       var catName = strong ? strong.textContent.toLowerCase() : "";
       var drop = cats[i].querySelector(".welcome-drop");
       var hits = 0;
-      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc]");
+      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc], [data-welcome-cat-all]");
       for (j = 0; j < layers.length; j += 1) {
         var sub = layers[j].closest(".welcome-xsub");
-        var hay = (layers[j].textContent + " " + catName + " " + (sub ? sub.getAttribute("data-welcome-sub") : "") + " " + (layers[j].getAttribute("title") || "")).toLowerCase();
+        var subText = (head && head.querySelector("em") && head.querySelector("em").textContent) || "";
+        var hay = (layers[j].textContent + " " + catName + " " + subText + " " + (sub ? sub.getAttribute("data-welcome-sub") : "") + " " + (layers[j].getAttribute("title") || "")).toLowerCase();
         var ok = words.every(function (w) { return hay.indexOf(w) !== -1; });
         layers[j].classList.toggle("welcome-hide", !ok);
         if (ok) hits += 1;
@@ -314,11 +428,13 @@
         ].map(simLayerButton).join("");
       } else {
         items = choices.map(function (item) {
-          return '<button type="button" data-welcome-layer="' + item.key + '" data-welcome-preset="' + p.id + '" aria-pressed="false">' +
-            '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;") + "</span>" +
+          var titleAttr = item.title ? ' title="' + escText(item.title) + '"' : "";
+          return '<button type="button" data-welcome-layer="' + item.key + '" data-welcome-preset="' + p.id + '" aria-pressed="false"' + titleAttr + '>' +
+            '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>" +
             '<span class="switch" aria-hidden="true"></span></button>';
         }).join("");
       }
+      items = allPickerButton(p) + items;
       items += xlChoices(p);
       if (p.sdr) items += root.GsaSdr && root.GsaSdr.pickerHtml ? root.GsaSdr.pickerHtml() : "";
       if (p.community) items += root.GsaCommunity && root.GsaCommunity.pickerHtml ? root.GsaCommunity.pickerHtml() : "";
@@ -353,6 +469,12 @@
       if (root.performance.now() - openedAt < 450) return;
       // The SDR category's own controls are handled by sdr-popup.js.
       if (event.target.closest("[data-sdr-ui], [data-welcome-sdr], [data-cf-ui], [data-welcome-cf]")) { stopSpin(); return; }
+      var allBtn = event.target.closest("[data-welcome-cat-all]");
+      if (allBtn) {
+        stopSpin();
+        toggleCategory(allBtn.getAttribute("data-welcome-cat-all"));
+        return;
+      }
       var gridBtn = event.target.closest("[data-welcome-grid]");
       if (gridBtn) {
         if (typeof hooks.openGridTester === "function") hooks.openGridTester();
@@ -361,7 +483,13 @@
       var hzBtn = event.target.closest("[data-welcome-hz]");
       if (hzBtn) {
         stopSpin();
-        if (root.GsaHazardSim) root.GsaHazardSim.setActive(hzBtn.dataset.welcomeHz, !root.GsaHazardSim.isOn(hzBtn.dataset.welcomeHz));
+        if (root.GsaHazardSim) {
+          var hzOn = !root.GsaHazardSim.isOn(hzBtn.dataset.welcomeHz);
+          root.GsaHazardSim.setActive(hzBtn.dataset.welcomeHz, hzOn);
+          // The docked card covers the left of the map, and on a phone it covers the map.
+          // Leave it open and the first click never places a case.
+          if (hzOn) close();
+        }
         syncSwitches();
         return;
       }
@@ -546,6 +674,7 @@
     ));
   }
   function syncCategoryIcons() {
+    syncCategoryAll();
     if (!box) return;
     var cats = box.querySelectorAll(".welcome-cat");
     var i, r;
@@ -789,6 +918,7 @@
     hooks.openGridTester = opts.openGridTester || hooks.openGridTester;
     hooks.syncGridTester = opts.syncGridTester || hooks.syncGridTester;
     hooks.syncLayers = opts.syncLayers || hooks.syncLayers;
+    installCategoryAll();
     build();
     var buttons = document.querySelectorAll("[data-welcome-open]");
     for (var i = 0; i < buttons.length; i += 1) {

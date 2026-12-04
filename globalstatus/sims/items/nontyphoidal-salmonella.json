@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "id": "nontyphoidal-salmonella",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Nontyphoidal Salmonella",
+  "class": "Foodborne bacterial illness. It can also spread from person to person.",
+  "agent": "Salmonella bacteria other than the typhoid and paratyphoid types",
+  "color": "#be185d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Diarrheal illness called salmonellosis, caused by nontyphoidal Salmonella"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People who swallow the bacteria, more often in summer on the CDC page"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed in food or water, or from animals and animal stool"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC, 6 hours to 6 days. WHO, 6 to 72 hours, usually 12 to 36. Not merged"
+    },
+    {
+      "k": "Illness",
+      "v": "CDC, usually 4 to 7 days. WHO, 2 to 7 days. Those spans are not merged"
+    },
+    {
+      "k": "Burden",
+      "v": "CDC estimates about 1.35 million United States infections a year. About is kept"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Mild illness often needs no specific medicine"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No death count on the opened pages. CDC calls it a leading cause of foodborne deaths"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "Nontyphoidal Salmonella infection is still circulating. CDC pages dated 4 October 2024 still describe it in the United States. It spreads mainly through food, and sometimes from person to person.",
+  "affects": "The bacteria are swallowed and usually cause diarrhea and stomach cramps. Some infections spread beyond the intestines.",
+  "details": "Nontyphoidal Salmonella infection is the diarrheal illness CDC calls salmonellosis. People usually get it by swallowing the bacteria in food, and also in water or from animals. CDC estimates about 1.35 million infections a year in the United States, and about is kept. Mild illness often recovers without a specific medicine. This card is not typhoid fever or paratyphoid fever.",
+  "symptoms": [
+    "Watery diarrhea, which might have blood or mucus",
+    "Stomach cramps",
+    "Headache",
+    "Nausea",
+    "Vomiting",
+    "Loss of appetite",
+    "Diarrhea for several months in some people",
+    "Reactive arthritis that can last months or years"
+  ],
+  "transmission": [
+    "Most often through contaminated food",
+    "Also through water and through animals and animal stool",
+    "Sometimes from person to person on unwashed hands",
+    "CDC also names sexual contact as a person-to-person route",
+    "WHO names fecal-oral spread from person to person"
+  ],
+  "treatment": [
+    "Mild cases usually recover without specific treatment",
+    "Drink fluids",
+    "WHO says routine antimicrobial therapy is not recommended for mild or moderate illness in healthy people",
+    "Severe dehydration can be life-threatening",
+    "Medicine names and a trademark rehydration product are not copied"
+  ],
+  "protective": [
+    "Keep food, water, and hands free of the bacteria",
+    "Wash hands after touching animals or animal stool",
+    "The opened pages do not name a vaccine",
+    "This card is not typhoid or paratyphoid fever",
+    "Disinfectant advice on the WHO page is not copied"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People swallow the bacteria, most often in food, and also in water or from animals and animal stool. Some spread is person to person."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC says symptoms usually start from 6 hours to 6 days. WHO says 6 to 72 hours, usually 12 to 36 hours. Hours are not turned into a single day range."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says illness usually lasts 4 to 7 days. WHO says 2 to 7 days. Some people have diarrhea for several months."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Mild cases usually recover without specific treatment. Drink fluids. Routine antimicrobial therapy is not recommended for mild or moderate illness in healthy people."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC gives no death count and calls this a leading cause of foodborne hospitalizations and deaths in the United States. WHO says severe dehydration can be life-threatening. Those lines are not a rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Salmonella, 4 October 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/salmonella/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Salmonella, 4 October 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/salmonella/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "How Salmonella Spreads, 4 October 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/salmonella/spread/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Salmonella (non-typhoidal), 20 February 2018",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/salmonella-(non-typhoidal)",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Most infections come from food. CDC also says water, animals, and sometimes person-to-person spread through unwashed hands or sexual contact. WHO names fecal-oral spread between people."
+    },
+    {
+      "id": "s2",
+      "label": "Not typhoid",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC about page says this site is not typhoid fever or paratyphoid fever. Those illnesses are not merged into this card. More than 2500 types are named, and fewer than 100 cause most human illness. Fewer than is a bound."
+    },
+    {
+      "id": "s3",
+      "label": "Burden",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC estimates about 1.35 million infections a year in the United States. About is kept. CDC estimates only 1 in every 30 infections is diagnosed. That ratio is not a death rate. Contaminated food is the source for most infections."
+    },
+    {
+      "id": "s4",
+      "label": "Incubation lines",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says symptoms usually start from 6 hours to 6 days and usually last 4 to 7 days. WHO says onset is 6 to 72 hours, usually 12 to 36 hours, and illness lasts 2 to 7 days. Those lines are not merged. Hours are not stored as one day count."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC pages are dated 4 October 2024. The WHO fact sheet is dated 20 February 2018 and is not used as the status year. No city and no largest outbreak count are named. Nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Salmonella, 4 October 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/salmonella/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Salmonella, 4 October 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/salmonella/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "How Salmonella Spreads, 4 October 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/salmonella/spread/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

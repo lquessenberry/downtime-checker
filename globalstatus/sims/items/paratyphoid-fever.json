@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": "paratyphoid-fever",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Paratyphoid fever",
+  "class": "Fecal-oral bacterial illness. It can spread from person to person.",
+  "agent": "Salmonella Paratyphi",
+  "color": "#7c3aed",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial illness caused by Salmonella Paratyphi and spread by contaminated food or water"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People who swallow the bacteria, often where water or food is unsafe"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed in food, drinks, or water, or on food touched by unwashed hands"
+    },
+    {
+      "k": "Incubation",
+      "v": "Clinical page says 1 to 10 days. The 6 to 30 day range is typhoid fever and is not merged"
+    },
+    {
+      "k": "Fever",
+      "v": "Symptoms page says fever can be as high as 103 to 104 degrees Fahrenheit and usually lasts more than 3 days"
+    },
+    {
+      "k": "Burden",
+      "v": "CDC estimates 3.8 million illnesses a year worldwide. No United States illness estimate is given"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine for this illness is named. Antibiotics can treat it. Medicine names are not copied"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No death count for this illness on the opened pages. Typhoid death estimates are not used"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Paratyphoid fever is still described on CDC pages, including a symptoms page reviewed 1 December 2026. The about page, dated 25 April 2024, estimates 3.8 million illnesses a year worldwide. It can spread from person to person through stool that contaminates food or water.",
+  "affects": "People swallow the bacteria in contaminated food or water. The symptoms page says fever is common, usually lasts more than 3 days, and that the illnesses share similar symptoms. Without treatment, fever can last for weeks or months, and people can still carry the bacteria after symptoms end.",
+  "details": "Paratyphoid fever is a life-threatening bacterial illness caused by Salmonella Paratyphi. The CDC clinical page says people get it from food or water contaminated by stool from an ill person or a carrier. The symptoms page gives one symptom list for both illnesses and says the symptoms are similar.",
+  "symptoms": [
+    "Fever",
+    "Weakness",
+    "Stomach pain",
+    "Headache",
+    "Constipation or diarrhea",
+    "Cough",
+    "Loss of appetite",
+    "A rash with flat rose-colored spots in some people"
+  ],
+  "transmission": [
+    "Swallowing food, drinks, or water contaminated by stool from an ill person or a carrier",
+    "Food rinsed in contaminated water and then eaten",
+    "Food touched by a person who did not wash their hands after using the bathroom",
+    "Spread by people who are ill and by people who still carry the bacteria",
+    "The clinical page names this route for Salmonella Paratyphi"
+  ],
+  "treatment": [
+    "Antibiotics can treat paratyphoid fever",
+    "Medicine names are not copied",
+    "Finish the full course",
+    "People can still carry the bacteria after symptoms end",
+    "No vaccine for this illness is named on the opened pages"
+  ],
+  "protective": [
+    "Drink safe water and eat food that is cooked and still hot",
+    "Wash hands with soap and water after using the bathroom",
+    "Do not prepare food for other people while ill or carrying the bacteria",
+    "No vaccine for this illness is named on the opened pages",
+    "Typhoid dose schedules are not copied onto this card"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People swallow the bacteria in food, drinks, or water contaminated by stool, or on food touched by unwashed hands. People who are ill and people who still carry the bacteria can spread it."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "1–10 days after exposure",
+      "zone": "care",
+      "text": "The clinical page says paratyphoid fever incubates for 1 to 10 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "The symptoms page gives one list for both illnesses. Fever usually lasts more than 3 days. More than is a bound. Weeks or months of untreated fever are not turned into days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Antibiotics can treat paratyphoid fever. Finish the full course. People can still carry the bacteria after symptoms end."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC estimates 3.8 million illnesses a year and gives no death count for this illness."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Typhoid Fever and Paratyphoid Fever, 25 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhoid-fever/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Typhoid Fever and Paratyphoid Fever, reviewed 1 December 2026, published 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhoid-fever/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Typhoid Fever and Paratyphoid Fever, 14 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The bacteria leave the body in stool. Another person can swallow them in food, drinks, or water, or on food touched by unwashed hands. People who are ill and people who still carry the bacteria can spread it."
+    },
+    {
+      "id": "s2",
+      "label": "Not typhoid",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Typhoid fever is a different illness caused by Salmonella Typhi. Its 6 to 30 day incubation, its illness estimates, and its death estimate are not this disease. A hard-to-treat outbreak named for typhoid fever is not stored here."
+    },
+    {
+      "id": "s3",
+      "label": "Burden and travel",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC estimates 3.8 million illnesses a year worldwide and gives no United States illness estimate. It says 80 percent of people in the United States with this illness report travel in the prior 30 days. An 85 percent line is for typhoid fever only."
+    },
+    {
+      "id": "s4",
+      "label": "Shared symptoms",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The symptoms page says the two illnesses have similar symptoms and gives one list. That list is not split into a separate paratyphoid-only set. Fever as high as 103 to 104 degrees Fahrenheit is a bound. The paired Celsius wording is the same bound."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The symptoms page was reviewed 1 December 2026 and still describes this illness. The about page is dated 25 April 2024. The clinical page is dated 14 May 2024. No discovery year or city is named, so nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Typhoid Fever and Paratyphoid Fever, 25 April 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhoid-fever/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Typhoid Fever and Paratyphoid Fever, reviewed 1 December 2026, published 15 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhoid-fever/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Typhoid Fever and Paratyphoid Fever, 14 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

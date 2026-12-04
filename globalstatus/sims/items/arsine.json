@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "id": "arsine",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Arsine",
+  "class": "Chemical · blood agent",
+  "agent": "arsine",
+  "color": "#a855f7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "blood agent, listed by OPCW as arsine (SA)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who are exposed"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "OPCW says blood agents generally enter through inhalation"
+    },
+    {
+      "k": "Classification",
+      "v": "OPCW lists it as a blood agent. It is not named on the opened Schedule 3 page."
+    },
+    {
+      "k": "Case fatality",
+      "v": "Among patients with arsine-induced renal failure before hemodialysis, published mortality is 100 percent. Among acute arsine patients after hemodialysis, mortality is about 25 percent or less."
+    }
+  ],
+  "overview": "Arsine is a gas OPCW lists with the blood agents. Sartori and Wikipedia agree that it was not used as a weapon.",
+  "affects": "OPCW groups arsine with agents that impair the ability of cells to use oxygen. No dose is repeated.",
+  "details": "OPCW lists arsine (SA) among blood agents. Mario Sartori's 1939 book says arsine had not been used as a war gas. Wikipedia says it was never officially used as a weapon. Wikipedia also says Carl Scheele reported it in 1775. Wikipedia says arsine is used in the semiconductor industry.",
+  "symptoms": [
+    "OPCW's class description says oxygen use in cells is impaired",
+    "OPCW's class description says vital organs can be damaged",
+    "No opened page gives a timed symptom list for arsine alone"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "OPCW says blood agents generally enter the body through inhalation",
+    "Sartori says it was not used as a war gas"
+  ],
+  "treatment": [
+    "Get away from the source and into fresh air",
+    "Get medical care"
+  ],
+  "protective": [
+    "Leave the area",
+    "Get into fresh air",
+    "Get medical care"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The opened pages do not give a timed course for one person."
+    },
+    {
+      "id": "early",
+      "label": "Early",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "OPCW's class description says oxygen use in cells is impaired."
+    },
+    {
+      "id": "further",
+      "label": "Further",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "OPCW's class description says vital organs can be damaged."
+    },
+    {
+      "id": "no-weapon-use",
+      "label": "No weapon use",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "Sartori says arsine was not used as a war gas."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No opened page gives a case-fatality rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Arsine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arsine",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The War Gases",
+      "publisher": "Internet Archive (Mario Sartori, 1939)",
+      "url": "https://archive.org/stream/The_War_Gases_Chemistry_and_Analysis_Sartori/The_War_Gases_Chemistry_and_Analysis_Sartori_djvu.txt",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not a war gas",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Sartori's 1939 book says arsine had not been used as a war gas."
+    },
+    {
+      "id": "s2",
+      "label": "Same statement",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Wikipedia says arsine was never officially used as a weapon."
+    },
+    {
+      "id": "s3",
+      "label": "No city",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Neither page names a city for a use, because both say it was not used."
+    },
+    {
+      "id": "s4",
+      "label": "Listed by OPCW",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "OPCW lists arsine (SA) among example blood agents and does not describe an incident."
+    },
+    {
+      "id": "s5",
+      "label": "No incident row",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "No opened page provides a dated incident that can be placed on a map."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Arsine",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Arsine",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "What is a Chemical Weapon?",
+        "publisher": "OPCW",
+        "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "The War Gases",
+        "publisher": "Internet Archive (Mario Sartori, 1939)",
+        "url": "https://archive.org/stream/The_War_Gases_Chemistry_and_Analysis_Sartori/The_War_Gases_Chemistry_and_Analysis_Sartori_djvu.txt",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

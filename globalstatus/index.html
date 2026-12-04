@@ -353,13 +353,13 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261130zu" />
-  <link rel="stylesheet" href="/extra-layers.css?v=20261128zc" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261128zc" />
-  <link rel="stylesheet" href="/community-layers.css?v=20261128zc" />
-  <link rel="stylesheet" href="/live-cams.css?v=20261128zc" />
-  <link rel="stylesheet" href="/hazard-sim.css?v=20261130zu" />
-  <link rel="stylesheet" href="/nuke-picker.css?v=20261129zr" />
+  <link rel="stylesheet" href="/cesium.css?v=20261204b1" />
+  <link rel="stylesheet" href="/extra-layers.css?v=20261204b1" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261204b1" />
+  <link rel="stylesheet" href="/community-layers.css?v=20261204b1" />
+  <link rel="stylesheet" href="/live-cams.css?v=20261204b1" />
+  <link rel="stylesheet" href="/hazard-sim.css?v=20261204b1" />
+  <link rel="stylesheet" href="/nuke-picker.css?v=20261204b1" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -1256,6 +1256,13 @@
         <button type="button" class="layer" data-layer-toggle="militiainactive" aria-pressed="false"><span class="layer-name"><span class="swatch militiainactive"></span> INACTIVE GROUPS</span><span class="layer-meta"><em data-count="militiainactive">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <p class="sw-note" data-militias-note="militiainactive" hidden></p>
       </details>
+      <details class="layer-group" id="group-global-population" data-layer-group="global-population">
+        <summary class="layer-group-head"><span>POPULATION</span><em class="layer-group-count"></em></summary>
+        <button type="button" class="layer" data-layer-toggle="uspop" aria-pressed="false" title="United States population, census, density, people per square mile"><span class="layer-name"><span class="swatch uspop"></span> UNITED STATES</span><span class="layer-meta"><em data-count="uspop">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <p class="sw-note" data-uspop-note="uspop" hidden></p>
+        <button type="button" class="layer" data-layer-toggle="worldpop" aria-pressed="false" title="Global population density, 2015, people per square kilometer"><span class="layer-name"><span class="swatch worldpop"></span> GLOBAL</span><span class="layer-meta"><em data-count="worldpop">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <p class="sw-note" data-worldpop-note="worldpop" hidden></p>
+      </details>
       <details class="layer-group" id="group-paranormal" data-layer-group="paranormal">
         <summary class="layer-group-head"><span>PARANORMAL</span><em class="layer-group-count"></em></summary>
         <button type="button" class="layer" data-layer-toggle="ufo" aria-pressed="false"><span class="layer-name"><span class="swatch ufo"></span> UFO SIGHTINGS</span><span class="layer-meta"><em data-count="ufo">—</em><span class="switch" aria-hidden="true"></span></span></button>
@@ -1510,8 +1517,13 @@
         <select id="terrain">
           <option value="ellipsoid" selected>Simple (fastest)</option>
           <option value="elevation">Elevation</option>
+          <option value="world">Cesium World Terrain</option>
         </select>
       </label>
+      <span>GRAPHICS</span>
+      <div class="mode-row">
+        <button type="button" id="graphics-high" class="chip" aria-pressed="false" title="Cesium World Terrain, sun lighting, water, and the sharpest picture">ALL GRAPHICS</button>
+      </div>
     </div>
     <button type="button" id="open-view" class="view-reopen" aria-pressed="false" aria-label="View"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.4" ry="8"/><path d="M4.2 12h15.6M5.6 8.4h12.8M5.6 15.6h12.8"/></svg></button>
     <button type="button" id="earth-spin" class="earth-spin" aria-pressed="false" aria-label="Rotate Earth" title="Rotate Earth"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11.5" r="7.2"/><ellipse cx="12" cy="11.5" rx="3.3" ry="7.2"/><path d="M5.6 8.3c1.9.8 4.1 1.2 6.4 1.2s4.5-.4 6.4-1.2"/><path d="M3.2 13.8c2.2 2 5.4 3 8.8 3 3.2 0 6.1-.9 8.2-2.6"/><path d="M17.2 13.4l3.3.5-.6 3.2"/></svg></button>
@@ -1600,6 +1612,8 @@
       <button type="button" class="layer" data-layer-toggle="daynight" aria-pressed="false"><span class="swatch daynight"></span> DAY / NIGHT <span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="layer" data-layer-toggle="sats" aria-pressed="false"><span class="swatch sats"></span> SATELLITES <span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="layer" data-layer-toggle="quakes" aria-pressed="false"><span class="swatch quakes"></span> GLOBAL EARTHQUAKES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="uspop" aria-pressed="false"><span class="swatch uspop"></span> UNITED STATES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="worldpop" aria-pressed="false"><span class="swatch worldpop"></span> GLOBAL <span class="switch" aria-hidden="true"></span></button>
     </div>
     <div id="status-line"><span id="status-track">CESIUM READY · LOADING POWER OUTAGES, JAMMED GPS SIGNALS, AND CONFLICT TRACKER</span></div>
   </footer>
@@ -1629,37 +1643,41 @@
   </div>
 
 
-  <script src="/mushroom-cloud.js?v=20261128za"></script>
-  <script src="/nuke-damage.js?v=20261128zd"></script>
-  <script src="/effects-radius.js?v=20261128zd"></script>
-  <script src="/nuke-picker.js?v=20261129zr"></script>
-  <script src="/hazard-sim.js?v=20261130zu"></script>
+  <script src="/mushroom-cloud.js?v=20261204b1"></script>
+  <script src="/nuke-damage.js?v=20261204b1"></script>
+  <script src="/blast-infra.js?v=20261204b1"></script>
+  <script src="/effects-radius.js?v=20261204b1"></script>
+  <script src="/nuke-picker.js?v=20261204b1"></script>
+  <script src="/hazard-sim.js?v=20261204b1"></script>
   <script src="/quakes.js"></script>
   <script src="/sats.js"></script>
-  <script src="/spaceweather.js?v=20261127b"></script>
-  <script src="/infra.js?v=20261127b"></script>
-  <script src="/firearms.js?v=20261127b"></script>
-  <script src="/ccw.js?v=20261127b"></script>
-  <script src="/militias.js?v=20261127b"></script>
-  <script src="/internet.js?v=20261127b"></script>
-  <script src="/tfr.js?v=20261127b"></script>
-  <script src="/delays.js?v=20261127b"></script>
-  <script src="/airquality.js?v=20261127b"></script>
-  <script src="/powerlines.js?v=20261127b"></script>
-  <script src="/paranormal.js?v=20261127b"></script>
-  <script src="/geocoder.js?v=20261127c"></script>
-  <script src="/nearby.js?v=20261127b"></script>
-  <script src="/welcome.js?v=20261128zk"></script>
-  <script src="/extra-layers-registry.js?v=20261127b"></script>
-  <script src="/extra-layers.js?v=20261127b"></script>
-  <script src="/custom-packs-loader.js?v=20261127b"></script>
-  <script src="/satellite-imagery-loader.js?v=20261127b"></script>
-  <script src="/live-feeds-loader.js?v=20261127b"></script>
-  <script src="/sdr-driver.js?v=20261127sdr3"></script>
-  <script src="/sdr-layers.js?v=20261127sdr3"></script>
-  <script src="/sdr-popup.js?v=20261128u"></script>
-  <script src="/community-layers.js?v=20261128n"></script>
-  <script src="/live-cams.js?v=20261128w"></script>
-  <script src="/cesium.js?v=20261130zu"></script>
+  <script src="/spaceweather.js?v=20261204b1"></script>
+  <script src="/infra.js?v=20261204b1"></script>
+  <script src="/firearms.js?v=20261204b1"></script>
+  <script src="/ccw.js?v=20261204b1"></script>
+  <script src="/militias.js?v=20261204b1"></script>
+  <script src="/internet.js?v=20261204b1"></script>
+  <script src="/tfr.js?v=20261204b1"></script>
+  <script src="/delays.js?v=20261204b1"></script>
+  <script src="/airquality.js?v=20261204b1"></script>
+  <script src="/powerlines.js?v=20261204b1"></script>
+  <script src="/paranormal.js?v=20261204b1"></script>
+  <script src="/geocoder.js?v=20261204b1"></script>
+  <script src="/nearby.js?v=20261204b1"></script>
+  <script src="/welcome.js?v=20261204b1"></script>
+  <script src="/extra-layers-registry.js?v=20261204b1"></script>
+  <script src="/extra-layers.js?v=20261204b1"></script>
+  <script src="/custom-packs-loader.js?v=20261204b1"></script>
+  <script src="/satellite-imagery-loader.js?v=20261204b1"></script>
+  <script src="/live-feeds-loader.js?v=20261204b1"></script>
+  <script src="/sdr-driver.js?v=20261204b1"></script>
+  <script src="/sdr-layers.js?v=20261204b1"></script>
+  <script src="/sdr-popup.js?v=20261204b1"></script>
+  <script src="/community-layers.js?v=20261204b1"></script>
+  <script src="/cluster.js?v=20261204b1"></script>
+  <script src="/live-cams.js?v=20261204b1"></script>
+  <script src="/us-population.js?v=20261204b1"></script>
+  <script src="/world-population.js?v=20261204b1"></script>
+  <script src="/cesium.js?v=20261204b1"></script>
 </body>
 </html>

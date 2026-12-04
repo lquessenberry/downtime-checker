@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "id": "b-virus",
+  "mode": "disease",
+  "group": "disease",
+  "name": "B virus",
+  "class": "A virus carried by macaque monkeys that can rarely infect people.",
+  "agent": "B virus",
+  "color": "#7c3aed",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "B virus, also called herpes B or monkey B virus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten, scratched, or splashed by an infected macaque. Human illness is extremely rare"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "A bite, scratch, or monkey fluid on broken skin or in the eyes, nose, or mouth"
+    },
+    {
+      "k": "Incubation",
+      "v": "Typically within one month. Can be as little as 3 to 7 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Breathing problems or death can follow 1 day to 3 weeks after symptoms"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine. Antiviral medicines may be used. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "A macaque virus that rarely infects people"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1932"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "B virus is a macaque monkey virus that rarely infects people. A bite, scratch, or splash of monkey fluid can start the illness. Human infection is extremely rare, there is no vaccine, and severe illness can cause brain damage or death.",
+  "affects": "The virus enters through a break in the skin or through the eyes, nose, or mouth. Early illness often feels like a flu, and blisters can form near the contact site. It can then inflame the brain and spinal cord.",
+  "details": "CDC says B virus was identified in 1932 and does not name a city or a country for that year. It is still a current risk as of 2026 because CDC pages reviewed in 2026 say macaque monkeys commonly carry it and that people can still be infected, though human illness is extremely rare. Since 1932, CDC says only 50 people have been documented with infection and 21 of them died, and those two counts are not converted into a rate.",
+  "symptoms": [
+    "Fever and chills",
+    "Muscle ache",
+    "Fatigue",
+    "Headache",
+    "Small blisters near the wound",
+    "Nausea or vomiting",
+    "Shortness of breath",
+    "Brain and spinal cord illness in severe cases"
+  ],
+  "transmission": [
+    "A bite or scratch from an infected macaque",
+    "Monkey fluid on broken skin or in the eyes, nose, or mouth",
+    "A cut from a contaminated sharp surface",
+    "Person-to-person spread has been documented only once",
+    "Most people never meet macaques, so their risk is very low"
+  ],
+  "treatment": [
+    "Wash the exposed area and get medical care right away",
+    "Cleaning-product recipes are not copied",
+    "Antiviral medicines may be used",
+    "Medicine names are not copied",
+    "There is no vaccine"
+  ],
+  "protective": [
+    "Stay away from macaque monkeys",
+    "Do not touch or feed them",
+    "There is no vaccine",
+    "People who work with macaques should follow workplace safety rules",
+    "Tell a clinician about any macaque bite, scratch, or splash"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Infection usually starts when an infected macaque bites or scratches a person, or when monkey fluid touches broken skin or the eyes, nose, or mouth."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "Symptoms typically start within one month and can appear in as little as 3 to 7 days. A month is not converted into a day count."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Early illness is often flu-like, with blisters near the contact site. The virus can then inflame the brain and spinal cord."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Wash the exposed area and get medical care right away. Antiviral medicines may be used."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About B Virus, reviewed 14 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/herpes-b-virus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of B Virus, reviewed 20 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/herpes-b-virus/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "B Virus: Causes and How It Spreads, 9 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/herpes-b-virus/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "B Virus Symptoms and Complications, 11 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/herpes-b-virus/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Identification",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says B virus was identified in 1932. The opened pages do not name a city or a country for that year. No pin is made."
+    },
+    {
+      "id": "s2",
+      "label": "Documented people",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Since 1932, CDC says only 50 people have been documented with infection and 21 of them died. Those counts are not converted into a rate and are not one outbreak."
+    },
+    {
+      "id": "s3",
+      "label": "Rare spread",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says hundreds of bites and scratches occur every year in monkey facilities in the United States, but people rarely get infected. A study of more than 300 animal care workers found none infected."
+    },
+    {
+      "id": "s4",
+      "label": "One person-to-person case",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says only one occurrence is documented of an infected person spreading B virus to another person by contact with wounds. No city is named for that occurrence."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages reviewed in August and November 2026 still describe B virus as a current macaque infection that can reach people. There is no vaccine. Human illness remains extremely rare."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About B Virus, reviewed 14 August 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/herpes-b-virus/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of B Virus, reviewed 20 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/herpes-b-virus/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "B Virus: Causes and How It Spreads, 9 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/herpes-b-virus/causes/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

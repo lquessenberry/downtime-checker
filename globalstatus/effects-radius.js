@@ -487,6 +487,47 @@ function formatYield(kt) {
     return pos;
   }
 
+  function largestRingKm(effects) {
+    var miles = 0;
+    ((effects && effects.rings) || []).forEach(function (ring) {
+      if (ring.miles > miles) miles = ring.miles;
+    });
+    return miles * MILES_TO_KM;
+  }
+
+  // Same placement as the disease / chem-bio deaths tag in hazard-sim.js:
+  // a point 1.06 × the outer ring south of the origin, then 6 px below it.
+  var RING_LABEL_SOUTH = 1.06;
+  var RING_LABEL_PAD_Y = 6;
+
+  function southOf(lon, lat, km) {
+    return { lon: lon, lat: lat - (km / 111.2) };
+  }
+
+  // Visible part of the globe in stage coordinates, above any bottom sheet.
+  function visibleOverlayBox() {
+    var stage = document.querySelector(".stage") || (viewer && viewer.scene && viewer.scene.canvas);
+    if (!stage) return { left: 8, top: 8, right: 800, bottom: 600 };
+    var srect = stage.getBoundingClientRect();
+    var pad = 8;
+    var box = {
+      left: pad,
+      top: pad,
+      right: (stage.clientWidth || srect.width) - pad,
+      bottom: (stage.clientHeight || srect.height) - pad
+    };
+    function clipBottom(node) {
+      if (!node || node.hidden) return;
+      var r = node.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) return;
+      var topIn = r.top - srect.top;
+      if (topIn > (srect.height * 0.35) && topIn < box.bottom) box.bottom = topIn - pad;
+    }
+    clipBottom(el("effects-results"));
+    clipBottom(el("effects-hud"));
+    return box;
+  }
+
   function positionOverlays() {
     var aim = el("effects-aim");
     var label = el("effects-gz-label");
@@ -513,42 +554,68 @@ function formatYield(kt) {
         aim.hidden = true;
       }
     }
+    function deathCaption(blast) {
+      if (!blast) return "Counting deaths in the blast area…";
+      if (blast.blastDeaths > 0) return Math.round(blast.blastDeaths).toLocaleString("en-US") + " deaths in the blast area";
+      if (blast.blastDeaths === 0) return "No population estimate in the blast area";
+      return "Counting deaths in the blast area…";
+    }
+    function blastFor(gz) {
+      var found = null;
+      blasts.forEach(function (b) {
+        if (samePoint(b.groundZero, gz)) found = b;
+      });
+      return found;
+    }
     var gzItem = null;
     if (launch && launch.phase && launch.phase !== "alarm" && launch.gz) {
-      gzItem = { gz: launch.gz, text: "Ground zero · " + formatYield(launch.effects.kt) };
+      gzItem = { gz: launch.gz, effects: launch.effects, text: "Ground zero · " + formatYield(launch.effects.kt), deaths: deathCaption(blastFor(launch.gz)) };
     } else if (currentBlast) {
-      gzItem = { gz: currentBlast.groundZero, text: "Ground zero · " + formatYield(currentBlast.effects.kt) };
+      gzItem = { gz: currentBlast.groundZero, effects: currentBlast.effects, text: "Ground zero · " + formatYield(currentBlast.effects.kt), deaths: deathCaption(currentBlast) };
     } else if (blasts.length) {
       var last = blasts[blasts.length - 1];
-      gzItem = { gz: last.groundZero, text: "Ground zero · " + formatYield(last.effects.kt) };
+      gzItem = { gz: last.groundZero, effects: last.effects, text: "Ground zero · " + formatYield(last.effects.kt), deaths: deathCaption(last) };
     }
     if (label) {
       if (!gzItem) {
         label.hidden = true;
       } else {
-        var gp = projectLonLat(gzItem.gz.lon, gzItem.gz.lat);
+        var km = largestRingKm(gzItem.effects);
+        var anchor = km > 0 ? southOf(gzItem.gz.lon, gzItem.gz.lat, km * RING_LABEL_SOUTH) : gzItem.gz;
+        var gp = projectLonLat(anchor.lon, anchor.lat);
         var gs = gp && canvasToStage(gp);
-        if (!gs) {
+        var gzPos = projectLonLat(gzItem.gz.lon, gzItem.gz.lat);
+        var gzScreen = gzPos && canvasToStage(gzPos);
+        if (!gs && !gzScreen) {
           label.hidden = true;
         } else {
           label.hidden = false;
-          if (label.dataset.text !== gzItem.text) {
-            label.innerHTML = '<span class="gz-dot"></span>' + gzItem.text;
-            label.dataset.text = gzItem.text;
+          var chip = gzItem.text + "\n" + gzItem.deaths;
+          if (label.dataset.text !== chip) {
+            label.innerHTML = '<span class="gz-dot"></span><span class="gz-copy"><span class="gz-title">' + gzItem.text + '</span><span class="gz-deaths">' + gzItem.deaths + "</span></span>";
+            label.dataset.text = chip;
           }
           var lw = label.offsetWidth || 160;
           var lh = label.offsetHeight || 28;
-          var pad = 8;
-          var x = gs.x - lw / 2;
-          var y = gs.y + 36;
-          if (y + lh > gs.ch - pad) {
-            // Stay out of the cloud (never flip above the point). Slide to the side.
-            y = Math.max(pad, gs.ch - lh - pad);
-            x = gs.x + 28;
-            if (x + lw > gs.cw - pad) x = gs.x - lw - 28;
+          var box = visibleOverlayBox();
+          var x, y;
+          // Stay pinned under the outer ring whenever that point is still on the
+          // canvas — including the part covered by a phone results sheet. The old
+          // always-on clamp to visibleOverlayBox pulled the chip up onto the rings
+          // (and over to the left) while panning or zooming on a phone.
+          var onCanvas = gs && isFinite(gs.x) && isFinite(gs.y)
+            && gs.x >= 0 && gs.y >= 0 && gs.x <= gs.cw && gs.y <= gs.ch;
+          if (onCanvas) {
+            x = gs.x - lw / 2;
+            y = gs.y + RING_LABEL_PAD_Y;
+          } else {
+            // Ring bottom is off-screen or behind the globe: keep the chip on the
+            // open map (above a phone sheet), never flipped above the rings.
+            var cx = (gs && isFinite(gs.x) ? gs.x : (gzScreen ? gzScreen.x : (box.left + box.right) / 2));
+            x = cx - lw / 2;
+            x = Math.max(box.left, Math.min(x, box.right - lw));
+            y = (gs && isFinite(gs.y) && gs.y < 0) ? box.top : (box.bottom - lh);
           }
-          x = Math.max(pad, Math.min(x, gs.cw - lw - pad));
-          y = Math.max(pad, Math.min(y, gs.ch - lh - pad));
           label.style.left = Math.round(x) + "px";
           label.style.top = Math.round(y) + "px";
         }
@@ -716,13 +783,32 @@ function formatYield(kt) {
     var pad = largestMiles * 1.2;
     var dLat = pad / 69;
     var dLon = pad / (69 * Math.max(0.2, Math.cos(latRad)));
+    var phone = isMobile();
+    var dest = Cesium.Rectangle.fromDegrees(
+      // Phones: the results sheet covers the lower half, so the rings and
+      // the deaths label under them sit higher — same framing as disease.
+      gz.lon - dLon * (phone ? 1 : 1.25),
+      gz.lat - dLat * (phone ? 6.2 : 1.3),
+      gz.lon + dLon * (phone ? 1 : 1.55),
+      gz.lat + dLat * (phone ? 1.7 : 1.2)
+    );
+    var cam = viewer.camera;
+    try {
+      if (!Cesium.Matrix4.equals(cam.transform, Cesium.Matrix4.IDENTITY)) {
+        cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+      }
+    } catch (e) {}
+    var currentH = cam.positionCartographic ? cam.positionCartographic.height : 0;
+    var neededH = 0;
+    try {
+      var pos = cam.getRectangleCameraCoordinates(dest);
+      if (pos) neededH = Cesium.Cartographic.fromCartesian(pos).height;
+    } catch (e) {}
+    // Only frame out if the current zoom is tighter than the rings. Never dive
+    // in closer than the view the visitor already had.
+    if (!(neededH > 0) || currentH >= neededH * 0.9) return;
     viewer.camera.flyTo({
-      destination: Cesium.Rectangle.fromDegrees(
-        gz.lon - dLon * 1.25,
-        gz.lat - dLat * 1.2,
-        gz.lon + dLon * 1.55,
-        gz.lat + dLat * 1.2
-      ),
+      destination: dest,
       duration: 1.35
     });
   }
@@ -738,7 +824,8 @@ function formatYield(kt) {
       groundZero: { lon: groundZero.lon, lat: groundZero.lat },
       effects: effects,
       entities: [],
-      marker: null
+      marker: null,
+      blastDeaths: null
     };
     var base = blastSeq * 32;
     var ordered = effects.rings.slice().sort(function (a, b) { return b.miles - a.miles; });
@@ -828,6 +915,72 @@ function formatYield(kt) {
     popup.style.transform = "none";
   }
 
+  var blastPeopleSeq = 0;
+  function fillBlastPeople(effects, blast) {
+    var seq = ++blastPeopleSeq;
+    var box = el("effects-people");
+    var gz = blast && blast.groundZero;
+    var fn = root.GsaWorldPop && root.GsaWorldPop.peopleInRadius;
+    if (!box) return;
+    if (!gz || !fn) {
+      box.textContent = "People inside these rings could not be counted.";
+      return;
+    }
+    var rings = (effects.rings || []).filter(function (ring) {
+      return ring && ring.miles > 0 && /psi/i.test(ring.name || "");
+    });
+    Promise.all(rings.map(function (ring) {
+      return fn(gz.lon, gz.lat, ring.miles * 1.609344).then(function (n) {
+        return { name: ring.name, n: n };
+      }, function () {
+        return { name: ring.name, n: null };
+      });
+    })).then(function (lines) {
+      if (seq !== blastPeopleSeq) return;
+      var host = el("effects-people");
+      if (!host) return;
+      var five = null;
+      lines.forEach(function (line) {
+        if (/^5 psi\b/i.test(line.name || "")) five = line.n;
+      });
+      if (blast) blast.blastDeaths = five > 0 ? Math.round(five) : 0;
+      try { positionOverlays(); } catch (err) {}
+      var deathLine = five > 0
+        ? "Deaths in the blast area: about " + Math.round(five).toLocaleString("en-US")
+        : "Deaths in the blast area: no estimate";
+      var text = lines.map(function (line) {
+        var count = line.n > 0 ? Math.round(line.n).toLocaleString("en-US") : "no estimate";
+        return line.name + ": about " + count + " people inside";
+      }).join("\n");
+      host.textContent = deathLine +
+        "\nDeath rate: people inside the 5 psi ring, the usual blast radius. 20 psi is inside that ring and is not added again. The 1 psi ring is light damage and is not counted as deaths. Blast area only, not fallout. 2015 population, about 1 km cells.\n" +
+        text;
+    });
+  }
+
+  var blastInfraSeq = 0;
+  function fillBlastInfra(effects, blast) {
+    var seq = ++blastInfraSeq;
+    var box = el("effects-infra");
+    var gz = blast && blast.groundZero;
+    var fn = root.GsaBlastInfra && root.GsaBlastInfra.report;
+    if (!box) return;
+    if (!gz || !fn) {
+      box.textContent = "Infrastructure inside these rings could not be counted.";
+      return;
+    }
+    fn(gz.lon, gz.lat, effects.rings).then(function (text) {
+      if (seq !== blastInfraSeq) return;
+      var host = el("effects-infra");
+      if (!host) return;
+      host.textContent = text || "No blast rings to count.";
+    }, function () {
+      if (seq !== blastInfraSeq) return;
+      var host = el("effects-infra");
+      if (host) host.textContent = "Infrastructure inside these rings could not be counted.";
+    });
+  }
+
   function showResults(effects, blast) {
     var yieldLine = el("effects-yield-line");
     var popupNote = el("effects-popup-note");
@@ -835,7 +988,25 @@ function formatYield(kt) {
     var popup = el("effects-results");
     if (yieldLine) yieldLine.textContent = effects.yieldLine;
     if (popupNote) popupNote.textContent = effects.note;
-    if (rows) rows.innerHTML = effects.html;
+    if (rows) {
+      rows.innerHTML = effects.html;
+      var people = document.createElement("div");
+      people.id = "effects-people";
+      people.style.whiteSpace = "pre-line";
+      people.style.marginTop = "8px";
+      people.style.fontSize = "13px";
+      people.textContent = "Looking up people inside the blast rings…";
+      rows.appendChild(people);
+      var infra = document.createElement("div");
+      infra.id = "effects-infra";
+      infra.style.whiteSpace = "pre-line";
+      infra.style.marginTop = "8px";
+      infra.style.fontSize = "13px";
+      infra.textContent = "Looking up power plants, transmission lines, hospitals, and airports inside these rings…";
+      rows.appendChild(infra);
+      fillBlastPeople(effects, blast);
+      fillBlastInfra(effects, blast);
+    }
     if (!popup) return;
     hideRingCard();
     shownBlast = blast || null;
@@ -1051,7 +1222,9 @@ function formatYield(kt) {
     if (root.GsaNukeDamage && typeof root.GsaNukeDamage.stop === "function") {
       try { root.GsaNukeDamage.stop(); } catch (err) {}
     }
-    var blast = drawRingsOnGlobe(job.effects, true);
+    // Frame the rings and the deaths label under them, the same way the
+    // disease / chem-bio sims frame their rings after a placement.
+    var blast = drawRingsOnGlobe(job.effects, false);
     if (job.cloud) {
       if (blast) blast.cloud = job.cloud;
       else dropCloud(job);
@@ -1083,7 +1256,7 @@ function formatYield(kt) {
       } catch (err) {}
     }
     if (startCloud(job)) return;
-    flyToEffects(job.gz, job.effects);
+    // Stay at the current map zoom if the 3D cloud cannot be drawn.
     if (gifFailed || typeof document === "undefined") {
       finishLaunch(job);
       return;
@@ -1160,7 +1333,8 @@ function formatYield(kt) {
     } catch (err) { cloud = null; }
     if (!cloud) return false;
     job.cloud = cloud;
-    flyToCloud(job.gz, job.effects, cloud.dimensions);
+    // Keep the current map zoom. flyToCloud used to dive to a close,
+    // ground-level view of the stem during "Detonation… tap to skip".
     showIndicator(true, "Detonation… tap to skip");
     job.gifTimer = setTimeout(function () { finishLaunch(job); }, CLOUD_RINGS_MS);
     return true;

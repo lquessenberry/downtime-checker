@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "id": "japanese-encephalitis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Japanese encephalitis",
+  "class": "Mosquito-borne viral brain infection with rare blood routes.",
+  "agent": "Japanese encephalitis virus",
+  "color": "#b45309",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Japanese encephalitis virus, a mosquito-borne flavivirus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Mostly children under 15 in endemic areas. Adults and travelers can also be affected"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected mosquito. Rare blood routes are described separately"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC and a 2026 review say 5 to 15 days. WHO says 4 to 14 days. Not merged"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccines can prevent it. No medicine cures the infection"
+    },
+    {
+      "k": "Classification",
+      "v": "Flavivirus spread by mosquitoes. People are usually dead-end hosts"
+    },
+    {
+      "k": "Case fatality",
+      "v": "About 1 in 4 with encephalitis die (20 to 30 percent). Not one decimal rate"
+    },
+    {
+      "k": "Origin",
+      "v": "Japan · 1871"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Japanese encephalitis is a viral disease spread mainly by mosquitoes in Asia and parts of the western Pacific. Severe brain inflammation is uncommon, but it can kill or leave lasting disability. Vaccines can prevent it, and there is no cure.",
+  "affects": "An infected mosquito passes the virus with a bite, and the virus can inflame the brain. Most people never become ill. In severe illness, fever and headache can progress over a few days to confusion, weakness, seizures, or coma.",
+  "details": "Japanese encephalitis is a mosquito-borne viral illness that still circulates in much of Asia and parts of the western Pacific. WHO says the first documented case was in 1871 in Japan. Most infections are mild or silent. There is no cure, care is supportive, and vaccines can prevent it.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Vomiting",
+    "Neck stiffness",
+    "Disorientation, weakness, or paralysis",
+    "Seizures, especially in children",
+    "Coma in severe illness",
+    "Lasting thinking, movement, or behavior problems in some survivors"
+  ],
+  "transmission": [
+    "Bite of an infected Culex mosquito, especially Culex tritaeniorhynchus",
+    "Mosquitoes, pigs, and wading birds keep the virus circulating",
+    "People usually do not pass the virus on to mosquitoes",
+    "Not by coughing, sneezing, or touching",
+    "Rare transfusion, probable transplant, and fetal spread are described with wording that is not merged"
+  ],
+  "treatment": [
+    "No medicine cures the infection",
+    "Care is supportive and is aimed at severe signs",
+    "Rest and fluids may ease some symptoms",
+    "People who survive brain inflammation may need long-term rehabilitation",
+    "Medicine names are not copied"
+  ],
+  "protective": [
+    "Avoid mosquito bites where the virus circulates",
+    "Cover skin and use insect repellent",
+    "Vaccination is recommended for some travelers and where the disease is a public health problem",
+    "CDC says not to donate blood for 120 days after infection",
+    "Fully cook meat. Spread by eating or touching animals is not shown"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Most people are infected by the bite of an infected mosquito. Rare blood routes are described, and the pages do not use the same wording for transfusion or transplant."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC and a 2026 review say illness usually starts 5 to 15 days after a bite. WHO says 4 to 14 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Fever, headache, and vomiting may start first. Confusion, weakness, seizures, or coma can follow. Most infected people never become ill."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "No medicine cures the infection. Care is supportive. Rest and fluids may ease mild symptoms. Severe illness needs close observation."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "About 1 in 4 people with brain inflammation die. CDC states that share as 20 to 30 percent. WHO says the rate can be as high as 30 percent."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Japanese encephalitis, 6 August 2024",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/japanese-encephalitis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Japanese Encephalitis Virus, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/japanese-encephalitis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Japanese Encephalitis, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/japanese-encephalitis/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Japanese Encephalitis: Causes and How It Spreads, 15 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/japanese-encephalitis/causes-and-spread/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Japanese encephalitis: Current status, recent progress, and persistent challenges, 18 August 2026",
+      "publisher": "PLoS Neglected Tropical Diseases",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13485019/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Where it circulates",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says 24 countries in its South-East Asia and Western Pacific regions have transmission risk, with more than 3 billion people exposed. CDC says the virus occurs in Asia and parts of the western Pacific, mainly in rural agricultural areas. No city is named for 1871, so there is no pin."
+    },
+    {
+      "id": "s2",
+      "label": "Reported counts",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The review says roughly a few thousand cases are reported to WHO each year and that reports undercount illness. Japan had 6,125 reported cases in 1924, called the first major epidemic, not the largest. Separate traveler bounds on that page are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Rare routes",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says people do not infect mosquitoes and do not spread the virus by coughing, sneezing, or touching. One sentence says transfusion has been documented and calls organ transplant probable. Another calls both routes probable but not confirmed. Those sentences are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Still circulating",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages dated 23 June 2026 and 15 July 2026 still describe mosquito spread and say there is no cure. A review dated 18 August 2026 says the disease cannot be eradicated. It reports more than 50 Australian cases through May 2026. That count is not a city pin."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Japanese encephalitis, 6 August 2024",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/japanese-encephalitis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Japanese Encephalitis Virus, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/japanese-encephalitis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Japanese Encephalitis, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/japanese-encephalitis/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

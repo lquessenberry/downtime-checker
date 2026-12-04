@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "id": "titanium-tetrachloride",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Titanium tetrachloride",
+  "class": "Chemical · industrial chemical",
+  "agent": "titanium tetrachloride",
+  "color": "#f59e0b",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial chemical, titanium tetrachloride"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who breathe the vapour or get it on skin"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card says breathing the vapour and swallowing"
+    },
+    {
+      "k": "Incubation",
+      "v": "the card says symptoms may be delayed; lung fluid may wait a few hours"
+    },
+    {
+      "k": "Classification",
+      "v": "industrial chemical used toward titanium and its pigment"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Among 3 contractors on the floor during the Ghent release, 66.7 percent died inside the building."
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2004)"
+    }
+  ],
+  "overview": "Titanium tetrachloride is an industrial liquid used toward titanium metal and titanium dioxide pigment. The ILO card of April 2004 says it is corrosive to the eyes, skin, and breathing passages, and that breathing the vapour may cause fluid in the lungs. It does not spread from person to person.",
+  "affects": "The ILO card says it is corrosive to the eyes, skin, and breathing passages, and corrosive if swallowed. It says breathing the vapour may cause fluid in the lungs, and that the effects may be delayed. It says repeated exposure may impair the lungs and the breathing passages. No dose is repeated.",
+  "details": "Wikipedia says titanium tetrachloride is an intermediate in making titanium metal and the pigment titanium dioxide. It does not give a discovery year. The production route is not described. Wikipedia says the liquid reacts with moist air. A former smoke-screen use on that page is omitted. The ILO card is dated April 2004. STATUS_AS_OF is 2004 because that is the card date. Wikipedia's present tense has no survey year. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists sore throat, cough, and a burning feeling",
+    "The same card lists shortness of breath and laboured breathing",
+    "The same card says symptoms may be delayed",
+    "The same card lists skin pain, redness, and serious burns",
+    "The same card lists eye pain, redness, and severe deep burns",
+    "The same card lists a burning feeling, abdominal pain, and collapse if swallowed"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "People breathe the vapour",
+    "Skin contact and swallowing are named on the ILO card",
+    "Wikipedia says it is used to make titanium metal and titanium dioxide",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, a half-upright position, and medical care",
+    "The card says artificial respiration may be needed, and a doctor directs care",
+    "Remove contaminated clothes and rinse the skin with water",
+    "Rinse the eyes and the mouth, and do not induce vomiting",
+    "The card says rest and medical observation, because lung fluid may be delayed"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "The card says to use ventilation or breathing protection",
+    "Avoid skin and eye contact",
+    "The card says the chemical reacts violently with water used to fight a fire",
+    "Get medical care and stay under observation"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists cough, a burning feeling, and shortness of breath, and says symptoms may be delayed."
+    },
+    {
+      "id": "burns",
+      "label": "Burns",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists serious skin burns and severe deep eye burns."
+    },
+    {
+      "id": "breathing",
+      "label": "Breathing",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card lists laboured breathing and sore throat."
+    },
+    {
+      "id": "delayed-lung-injury",
+      "label": "Delayed lung injury",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says fluid in the lungs may show after a few hours. It does not give a day count."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The opened pages give no death rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Titanium tetrachloride",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Titanium_tetrachloride",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 1230, Titanium tetrachloride, April 2004",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics1230.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "No discovery year",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The opened Wikipedia page does not give a discovery year or a city."
+    },
+    {
+      "id": "s2",
+      "label": "Workplace card",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The ILO card of April 2004 describes corrosive injury and lung fluid. No city."
+    },
+    {
+      "id": "s3",
+      "label": "Titanium metal",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Wikipedia says it is an intermediate for titanium metal. The route is not described."
+    },
+    {
+      "id": "s4",
+      "label": "Pigment",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Wikipedia says it is an intermediate for titanium dioxide pigment. No city."
+    },
+    {
+      "id": "s5",
+      "label": "No incident city",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "No opened page names a city for one incident."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Titanium tetrachloride",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Titanium_tetrachloride",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 1230, Titanium tetrachloride, April 2004",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics1230.htm",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

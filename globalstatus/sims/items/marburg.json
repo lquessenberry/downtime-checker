@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Priority pathogen (WHO)"
+    },
+    {
+      "k": "Origin",
+      "v": "Germany and Serbia · 1967"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
     }
   ],
   "overview": "Marburg virus disease is a severe, often fatal hemorrhagic fever caused by a filovirus. It spreads through direct contact with the body fluids of symptomatic patients or infected animals. Case fatality varies widely depending on outbreak and quality of supportive care.",
@@ -166,6 +174,22 @@
       "lat": 1.6,
       "lon": 10.3,
       "summary": "Outbreak with high reported fatality"
+    },
+    {
+      "name": "1967 Frankfurt outbreak",
+      "years": "1967",
+      "place": "Frankfurt am Main, Hessen, Germany",
+      "lat": 50.1106,
+      "lon": 8.6821,
+      "summary": "WHO says one of the 1967 outbreaks was in Frankfurt, Germany. The pin is Frankfurt am Main city relation 62400 center, not Frankfurt (Oder), and no place node was returned."
+    },
+    {
+      "name": "1967 Belgrade outbreak",
+      "years": "1967",
+      "place": "Belgrade, Serbia",
+      "lat": 44.8178,
+      "lon": 20.4569,
+      "summary": "WHO says one of the 1967 outbreaks was in Belgrade, now in Serbia. The pin is city node 60571493, not the administrative boundary."
     }
   ],
   "sources": [
@@ -209,6 +233,18 @@
       "title": "Marburg Haemorrhagic Fever",
       "publisher": "WHO Regional Office for Africa",
       "url": "https://www.afro.who.int/health-topics/marburg-haemorrhagic-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Marburg, 24 September 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/marburg/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History of Marburg Outbreaks, page dated 31 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/marburg/outbreaks/index.html",
       "accessed": "2026-11-29"
     }
   ],
@@ -407,5 +443,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Marburg virus disease is a severe illness caused by Marburg virus or Ravn virus, according to a WHO fact sheet dated 20 January 2025. WHO says it was first detected in 1967 after simultaneous outbreaks in Marburg and Frankfurt, Germany, and in Belgrade, Serbia. A CDC history page says the first known cases were in 1967 in Germany and in what that page calls Yugoslavia, and the CDC about page dated 24 September 2025 says the disease is named for Marburg. WHO and the CDC about page both say symptoms usually begin 2 to 21 days after infection, and both describe fever with later bleeding. WHO says there is no approved vaccine or antiviral treatment, and that early supportive care with rehydration improves survival."
 }

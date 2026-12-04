@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "id": "carbon-monoxide",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Carbon monoxide",
+  "class": "Chemical · industrial gas",
+  "agent": "carbon monoxide",
+  "color": "#65a30d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial gas, carbon monoxide"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who breathe it, including people with heart disease"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card says by breathing it"
+    },
+    {
+      "k": "Incubation",
+      "v": "the opened pages give no delay clock for the first symptoms"
+    },
+    {
+      "k": "Classification",
+      "v": "combustion gas still described on a 2026 EPA page"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Among unintentional non-fire carbon monoxide poisonings, published mortality is 1 to 3 percent. Among cases in that review, 30 to 40 percent die before reaching a hospital."
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2026)"
+    }
+  ],
+  "overview": "Carbon monoxide is a colorless gas with no smell. The EPA page updated 15 July 2026 says fuel-burning heaters, stoves, generators, and vehicle exhaust put it in indoor air, and that it can kill before a person notices it. The ILO card of April 2024 says it affects the blood and the heart. It does not spread from person to person.",
+  "affects": "The EPA page says the blood effect comes from carboxyhemoglobin, which reduces oxygen intake. The ILO card calls that carboxyhaemoglobinemia and also names heart disorders. It says repeated exposure may affect the heart, circulation, and nervous system, and may be toxic to reproduction or development. No dose is repeated.",
+  "details": "The EPA indoor-air page, updated 15 July 2026, says it is an odorless, colorless, toxic gas from fuel burning, including heaters, furnaces, fireplaces, gas stoves, generators, vehicle exhaust, and tobacco smoke. The ILO card is dated April 2024. STATUS_AS_OF is 2026 because that is the EPA page date. The card says exposure at high levels could cause death, and the EPA page says it is fatal at very high concentrations. Neither gives a number, so no number is copied. OSHA's carbon monoxide overview URL returned 404 and is not cited. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists shortness of breath, headache, weakness, and dizziness",
+    "The same card lists an irregular heartbeat, chest pain, nausea, and unconsciousness",
+    "The EPA page lists fatigue and chest pain in people with heart disease",
+    "The EPA page lists impaired vision and coordination, confusion, and flu-like symptoms",
+    "The EPA page says those flu-like symptoms can clear after the person leaves the home",
+    "The ILO card says refrigerated liquid can freeze the skin"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "People breathe the gas",
+    "The EPA page says it comes from fuel-burning appliances, generators, and vehicle exhaust",
+    "Wikipedia says it forms when fuels such as wood, coal, oil, and natural gas burn incompletely",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, and immediate medical care",
+    "The card says oxygen may be needed and only trained personnel should give it",
+    "The card says artificial respiration may be needed, and a doctor directs care",
+    "The card says specific treatment may be necessary",
+    "The opened pages name no antidote"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "The EPA page says never use a portable generator inside a home, garage, or similar space",
+    "The EPA page says the gas has no smell, taste, or color",
+    "The ILO card says there is no smell warning",
+    "Have a trained person check heaters, flues, and chimneys, as the EPA page says"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists headache, weakness, dizziness, and shortness of breath."
+    },
+    {
+      "id": "blood-and-heart",
+      "label": "Blood and heart",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The card names carboxyhaemoglobinemia, chest pain, and an irregular heartbeat."
+    },
+    {
+      "id": "worse-effects",
+      "label": "Worse effects",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The same card lists nausea and unconsciousness. The EPA page lists confusion."
+    },
+    {
+      "id": "leave-the-source",
+      "label": "Leave the source",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The EPA page says flu-like symptoms can clear after leaving the home. No hour count is given."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The opened pages say exposure can cause death and give no death rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Carbon monoxide",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Carbon_monoxide",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0023, Carbon monoxide, April 2024",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0023.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Carbon Monoxide's Impact on Indoor Air Quality, updated 15 July 2026",
+      "publisher": "U.S. EPA",
+      "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxides-impact-indoor-air-quality",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Scheele 1773",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Wikipedia says Scheele isolated it in 1773. That year is not averaged with 1772. No city."
+    },
+    {
+      "id": "s2",
+      "label": "Workplace card",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The ILO card of April 2024 describes the blood and heart effects. No city."
+    },
+    {
+      "id": "s3",
+      "label": "EPA 2026",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The EPA page of 15 July 2026 describes indoor fuel-burning sources. No city."
+    },
+    {
+      "id": "s4",
+      "label": "No incident city",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "No opened page names a city. OSHA's carbon monoxide URL returned 404 and is not cited."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Carbon monoxide",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Carbon_monoxide",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0023, Carbon monoxide, April 2024",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0023.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Carbon Monoxide's Impact on Indoor Air Quality, updated 15 July 2026",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxides-impact-indoor-air-quality",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

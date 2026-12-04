@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "id": "junin",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Junin virus",
+  "class": "Arenavirus that causes Argentine haemorrhagic fever",
+  "agent": "Junin virus",
+  "color": "#d946ef",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral hemorrhagic fever"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Rural workers in the Argentine Pampas during harvest. Canada says cases are four times as common in males"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Contact with corn mice or their urine and droppings, or rarely body fluids of a sick person. No dose is published"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Candid#1 is approved in Argentina (UKHSA). UKHSA says there is no licensed treatment drug"
+    },
+    {
+      "k": "Classification",
+      "v": "Mammarenavirus juninense, family Arenaviridae (Canada)"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Argentina · 1958"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Junin virus causes Argentine haemorrhagic fever. UK Health Security Agency guidance says it was first discovered in 1958 in remote agricultural areas of Argentina and, on a page updated 14 August 2026, still calls the illness endemic in the Pampas.",
+  "affects": "UKHSA says about 20 percent of patients recover from the first illness and about 80 percent go on to a haemorrhagic fever syndrome, while Canada says about 75 percent improve after the early phase. Those descriptions are not treated as the same claim. Canada says death is commonly from shock, typically 7 to 12 days after the illness starts.",
+  "details": "Junin virus causes Argentine haemorrhagic fever and belongs to the arenavirus family, according to UK Health Security Agency guidance. That guidance says the virus was first discovered in 1958 in remote agricultural areas of Argentina, and that the syndrome had been described several years earlier, without giving a year for that earlier description. The same page, updated on 14 August 2026, says the illness remains endemic in the Pampas provinces of Buenos Aires, Cordoba, Santa Fe, and La Pampa. The CDC article describes one 2020 illness in a woman from Perez in Santa Fe Province who was diagnosed after travel to Brussels.",
+  "symptoms": [
+    "Fever",
+    "Muscle aches",
+    "Fatigue",
+    "Headache",
+    "Bleeding from the gums or nose",
+    "Bruising",
+    "Confusion",
+    "Tremors"
+  ],
+  "transmission": [
+    "UKHSA says the corn mouse lives along the margins of cultivated fields and sheds virus in urine and droppings",
+    "UKHSA says most human exposure is during the harvest, from April through July",
+    "Canada says the peak month is May, which is not averaged with that season",
+    "UKHSA says spread from person to person is very rare and happens through blood, tissues, or body fluids"
+  ],
+  "treatment": [
+    "UKHSA says there are no licensed drugs for this illness",
+    "UKHSA says care is supportive and includes fluids",
+    "UKHSA says immune plasma has been used in the past, with limited evidence, and the method is not copied",
+    "Names of drugs the pages list as under study are not copied",
+    "Canada's laboratory and disinfectant sections are not copied"
+  ],
+  "protective": [
+    "UKHSA says avoid blood and body fluids of a sick person, and bedding those fluids have contaminated",
+    "UKHSA says the Candid#1 vaccine is approved in Argentina for people who may be exposed through their work",
+    "Canada says that vaccine is not available in Canada",
+    "UKHSA says no cases have been reported in the United Kingdom",
+    "Equipment lists and hospital procedures on the pages are not copied"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Infection usually follows contact with a corn mouse or its urine or droppings. No dose is published."
+    },
+    {
+      "id": "ukhsa-lower-day",
+      "label": "UKHSA lower day",
+      "when": "5 days after exposure",
+      "zone": "care",
+      "text": "UKHSA says incubation is usually 5 to 14 days and can be as long as 21 days. Five is the lower usual figure."
+    },
+    {
+      "id": "ukhsa-upper-usual",
+      "label": "UKHSA upper usual",
+      "when": "14 days after exposure",
+      "zone": "tracing",
+      "text": "Fourteen days is the upper end of the usual UKHSA range. The same page also allows a start as late as 21 days."
+    },
+    {
+      "id": "canada-range",
+      "label": "Canada range",
+      "when": "6–14 days after exposure",
+      "zone": "tracing",
+      "text": "Canada says incubation is typically 6 to 14 days."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No single untreated death percent is stored. UKHSA's up to 30 percent is a ceiling, and Canada's 15 to 30 percent is a range."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "2020 Perez illness",
+      "years": "2020",
+      "place": "Perez, Santa Fe, Argentina",
+      "lat": -32.9982,
+      "lon": -60.7709,
+      "summary": "UKHSA and the CDC article say the infection was thought to have been acquired in the city of Perez. The pin is the municipality center, not a hospital."
+    },
+    {
+      "name": "2020 Amsterdam stay",
+      "years": "2020",
+      "place": "Amsterdam, North Holland, Netherlands",
+      "lat": 52.3745,
+      "lon": 4.898,
+      "summary": "The CDC article says she stayed in Amsterdam for four days while already ill, then traveled by bus to Brussels. The pin is the city."
+    },
+    {
+      "name": "2020 Brussels diagnosis",
+      "years": "2020",
+      "place": "Brussels, Brussels-Capital, Belgium",
+      "lat": 50.8467,
+      "lon": 4.3525,
+      "summary": "The CDC article says she was admitted in Brussels in January 2020 and Junin virus was confirmed. The pin is the city, not a hospital."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Argentine haemorrhagic fever: origins, reservoirs, transmission and guidelines, updated 14 August 2026",
+      "publisher": "UK Health Security Agency",
+      "url": "https://www.gov.uk/guidance/argentine-haemorrhagic-fever-origins-reservoirs-transmission-and-guidelines",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Management of Argentine Hemorrhagic Fever, Belgium, 2020, page reviewed 18 June 2020",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/26/7/20-0275_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pathogen Safety Data Sheet, Junin virus, last file update July 2024",
+      "publisher": "Public Health Agency of Canada",
+      "url": "https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment/junin-virus.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Discovery",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "UKHSA says Junin virus was first discovered in 1958 in remote agricultural areas of Argentina. No opened page names a city for that year, so it is not pinned."
+    },
+    {
+      "id": "s2",
+      "label": "Before vaccine",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "UKHSA says that until vaccination in 1990, up to 600 cases a year were diagnosed. Canada says around 1,000 cases a year before a vaccine. A 2020 CDC article says 400 to 500 a year before 1992. Those figures are not averaged."
+    },
+    {
+      "id": "s3",
+      "label": "After vaccine",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Canada says cases later fell to 30 to 50 a year. The 2020 CDC article says 13 confirmed cases were reported in 2018. Those figures are not averaged. The vaccine years 1990 and 1992 are not averaged."
+    },
+    {
+      "id": "s4",
+      "label": "Perez 2020",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "UKHSA and the CDC article describe one illness thought to have been acquired in Perez, Santa Fe, with diagnosis in Brussels in January 2020. She also stayed in Amsterdam. The pins are those cities, not a hospital."
+    },
+    {
+      "id": "s5",
+      "label": "Contacts",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC article says 137 contacts were watched for 21 days and none developed the illness. Passengers were not treated as at risk because bleeding and similar symptoms had not started during travel."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Argentine haemorrhagic fever: origins, reservoirs, transmission and guidelines, updated 14 August 2026",
+        "publisher": "UK Health Security Agency",
+        "url": "https://www.gov.uk/guidance/argentine-haemorrhagic-fever-origins-reservoirs-transmission-and-guidelines",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Management of Argentine Hemorrhagic Fever, Belgium, 2020, page reviewed 18 June 2020",
+        "publisher": "CDC Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/26/7/20-0275_article",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Pathogen Safety Data Sheet, Junin virus, last file update July 2024",
+        "publisher": "Public Health Agency of Canada",
+        "url": "https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment/junin-virus.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Vaccine-preventable zoonosis"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Rabies is a viral disease that causes fatal encephalitis. It is transmitted by the bite or scratch of an infected animal, most often dogs in many parts of the world. Once symptoms appear the disease is almost always fatal. Prompt post-exposure prophylaxis after a bite prevents the disease.",
@@ -199,6 +203,12 @@
       "publisher": "CDC",
       "url": "https://www.cdc.gov/rabies/about/index.html",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Global Rabies: What You Should Know, updated 31 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rabies/around-world/index.html",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -296,5 +306,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Rabies is a vaccine-preventable viral disease that affects the central nervous system, according to a WHO fact sheet dated 17 September 2026. WHO says it is present on every continent except Antarctica, that dog bites and scratches cause 99 percent of human cases, and that once symptoms appear it is virtually always fatal. That page says the incubation period is typically 2 to 3 months and can range from one week to one year, and that early symptoms include fever and unusual sensations at the wound. WHO says prompt vaccination after a bite can prevent death, and that dog vaccination is the main way to stop dog-mediated rabies, which remains a problem mainly in Asia and Africa."
 }

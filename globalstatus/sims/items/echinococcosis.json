@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "id": "echinococcosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Echinococcosis",
+  "class": "Animal-tapeworm illness. People do not pass it on in the ordinary way.",
+  "agent": "Echinococcus granulosus and Echinococcus multilocularis",
+  "color": "#7c3aed",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Cystic and alveolar larval tapeworm disease. People are accidental hosts"
+    },
+    {
+      "k": "Who is affected",
+      "v": "More than 1 million people living with it is a bound, not one exact count"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowing eggs in food, water, or soil, or after contact with animal hosts"
+    },
+    {
+      "k": "Incubation",
+      "v": "Cystic form, many years. Alveolar form, 5 to 15 years. Those spans are not merged"
+    },
+    {
+      "k": "Illness",
+      "v": "Liver and lung cysts are the most common. Alveolar disease can act like a tumor"
+    },
+    {
+      "k": "Surgery figures",
+      "v": "Average 2.2 percent postoperative death and about 6.5 percent relapse. Not the infection rate"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No human vaccine is named. Drugs, drainage, surgery, or watchful waiting"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Echinococcosis is still circulating. A WHO fact sheet dated 24 November 2026 still describes it on every continent except Antarctica for the cystic form. People do not spread it to the animal hosts. A programme that could shorten control is not a completed elimination year.",
+  "affects": "Swallowed eggs form cysts, most often in the liver or lungs. The cystic form can stay silent for many years. The alveolar form grows like a tumor in the liver and can spread to other organs, and WHO says it is progressive and fatal if left untreated.",
+  "details": "Echinococcosis is infection with tapeworms of the genus Echinococcus. The two main human forms are cystic disease and alveolar disease, and two further forms are not separate cards. People are accidental hosts and do not pass the parasite on to the animals that complete its life cycle. Cysts can grow for years without symptoms. WHO says alveolar disease is progressive and fatal if left untreated.",
+  "symptoms": [
+    "Often none for years",
+    "Liver cysts can cause abdominal pain, nausea, and vomiting",
+    "Lung cysts can cause chronic cough, chest pain, and shortness of breath",
+    "Loss of appetite, weight loss, or weakness",
+    "Alveolar disease can add general malaise and signs of liver failure"
+  ],
+  "transmission": [
+    "Swallowing eggs in contaminated food, water, or soil",
+    "Direct contact with dogs, foxes, or other animal hosts",
+    "Dogs and livestock carry the cystic form. Foxes and rodents carry the alveolar form",
+    "People do not pass the infection on to those animal hosts",
+    "WHO also says domestic dogs and cats can carry the alveolar form. That list is not merged with CDC"
+  ],
+  "treatment": [
+    "Antiparasitic drugs, drainage procedures, surgery, or watchful waiting",
+    "Medicine names are not copied",
+    "Average postoperative death of 2.2 percent is a surgical figure, not the infection rate",
+    "About 6.5 percent of cases relapse after an intervention. About is kept",
+    "A dog medicine and a lamb vaccine product are not copied"
+  ],
+  "protective": [
+    "Deworm dogs and keep them from eating infected livestock organs",
+    "Destroy infected offal",
+    "Wash hands after contact with dogs and before handling food",
+    "Public education is named on the WHO page",
+    "A product name for a lamb vaccine is not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People swallow eggs in food, water, or soil, or after contact with an animal host. People do not pass the parasite on to that animal."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "The cystic form can stay without symptoms for many years. The alveolar form has an asymptomatic period of 5 to 15 years."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Cysts are most often in the liver and lungs. The alveolar form grows slowly like a tumor and can spread to other organs."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Care can include drugs, drainage, surgery, or watchful waiting. About half of patients are treated within a few years. About is kept."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Echinococcosis, 24 November 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/echinococcosis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Echinococcosis, 4 September 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/echinococcosis/about/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "People are accidental hosts. WHO says they are not involved in passing the infection back to the animal that completes the life cycle. The route into people is eggs in food, water, soil, or after animal contact."
+    },
+    {
+      "id": "s2",
+      "label": "Two forms",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The cystic form is mainly a dog and livestock cycle. The alveolar form is mainly foxes or other carnivores and small rodents. CDC names foxes, coyotes, and dogs for that form. WHO also names domestic cats. The host lists are not merged. Two further forms are not separate cards."
+    },
+    {
+      "id": "s3",
+      "label": "Timing",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Cystic disease can stay silent for many years. Alveolar disease can stay silent for 5 to 15 years. CDC says cysts often grow unnoticed for years. Those lines are not merged. Approximately half of patients receive medical care within a few years of infection. Approximately is kept and is not a death rate."
+    },
+    {
+      "id": "s4",
+      "label": "Still present",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The WHO fact sheet is dated 24 November 2026. The CDC page is dated 4 September 2024 and is not the status year. A programme could lead to elimination of the cystic form in people in less than 10 years. Could is not a completed year. Regions and countries are not pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Echinococcosis, 24 November 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/echinococcosis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Echinococcosis, 4 September 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/echinococcosis/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

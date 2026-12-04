@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "id": "vinyl-chloride",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Vinyl chloride",
+  "class": "Chemical · industrial gas",
+  "agent": "vinyl chloride",
+  "color": "#8b5cf6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial gas, vinyl chloride"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who breathe it, including workers"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card says by breathing it"
+    },
+    {
+      "k": "Incubation",
+      "v": "the opened pages give no delay clock for the first symptoms"
+    },
+    {
+      "k": "Classification",
+      "v": "industrial gas used to make polyvinyl chloride"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2020)"
+    }
+  ],
+  "overview": "Vinyl chloride is an industrial gas used mainly to make polyvinyl chloride plastic. The EPA fact sheet updated March 2020 says breathing it has caused dizziness, drowsiness, and headache, and that longer exposure has damaged the liver and raised the risk of a rare liver cancer. The ILO card of April 2017 says it can lower consciousness and that it is carcinogenic to humans. It does not spread from person to person.",
+  "affects": "The ILO card says the liquid can freeze the skin and the gas irritates the eyes. It says the substance may affect the central nervous system, including lowered consciousness, convulsions, and seizures. It says repeated exposure may affect the liver, spleen, blood, blood vessels, and the tissue and bones of the fingers. The card says it is carcinogenic to humans. No dose is repeated.",
+  "details": "The method is not described. Wikipedia and an EPA fact sheet updated March 2020 say most of it is used to make polyvinyl chloride plastic. The ILO card is dated April 2017. STATUS_AS_OF is 2020 because that is the EPA sheet date. The card says the smell is not a sufficient warning. The EPA sheet ties acute dizziness, drowsiness, and headache to high levels and gives no number, so no number is copied. The card and the EPA sheet both say it is carcinogenic to humans. The EPA sheet names a rare liver cancer, angiosarcoma of the liver. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists dizziness, drowsiness, headache, and unconsciousness",
+    "The same card lists blurred vision, numbness, and a tingling sensation",
+    "The same card says the liquid can freeze the skin",
+    "The same card lists eye redness and pain",
+    "The card says repeated exposure may affect the liver and the bones of the fingers",
+    "The EPA sheet names angiosarcoma of the liver as a cancer linked to breathing it"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "People breathe the gas",
+    "Liquid on the skin can freeze tissue",
+    "The EPA sheet says most of it is used to make polyvinyl chloride",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, and immediate medical care",
+    "On frostbite, rinse with plenty of water and do not remove clothes",
+    "Rinse the eyes with water",
+    "The card says medical observation is indicated",
+    "The opened pages name no antidote"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "The card says to use ventilation or breathing protection",
+    "The card says the smell is not a sufficient warning",
+    "Avoid skin contact with the liquid",
+    "The card says do not use it near fire, a hot surface, or welding"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists dizziness, drowsiness, and headache."
+    },
+    {
+      "id": "awareness",
+      "label": "Awareness",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists unconsciousness and says consciousness may fall."
+    },
+    {
+      "id": "eyes-and-skin",
+      "label": "Eyes and skin",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card lists eye redness and pain, and frostbite from the liquid."
+    },
+    {
+      "id": "later-injury",
+      "label": "Later injury",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says repeated exposure may affect the liver and the fingers. No hour count is given."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Both the card and the EPA sheet say it can cause cancer."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Vinyl chloride",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vinyl_chloride",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0082, Vinyl chloride, April 2017",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0082.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Vinyl chloride fact sheet, updated March 2020",
+      "publisher": "U.S. EPA",
+      "url": "https://www.epa.gov/sites/default/files/2020-05/documents/vinyl_chloride_march_26_2020.pdf",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Workplace card",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The ILO card of April 2017 describes nervous-system and liver effects. No city."
+    },
+    {
+      "id": "s2",
+      "label": "EPA 2020",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The EPA fact sheet updated March 2020 describes PVC use and liver cancer. No city."
+    },
+    {
+      "id": "s3",
+      "label": "Plastic use",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Wikipedia says it is chiefly used to produce polyvinyl chloride. No city."
+    },
+    {
+      "id": "s4",
+      "label": "No incident city",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "No opened page names a city for one incident."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Vinyl chloride",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Vinyl_chloride",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0082, Vinyl chloride, April 2017",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0082.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Vinyl chloride fact sheet, updated March 2020",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/sites/default/files/2020-05/documents/vinyl_chloride_march_26_2020.pdf",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -189,6 +189,24 @@
       "publisher": "WHO",
       "url": "https://www.who.int/health-topics/smallpox",
       "accessed": "2026-11-28"
+    },
+    {
+      "title": "History of Smallpox",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/smallpox/about/history.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Smallpox questions and answers, 28 June 2016",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/smallpox",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "History of smallpox vaccination",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-28",
@@ -405,5 +423,6 @@
         "accessed": "2026-11-28"
       }
     ]
-  }
+  },
+  "details": "CDC, on a page dated 23 October 2024, says the origin of smallpox is unknown, that it dates back at least 3,000 years, and that the earliest written description of a similar disease appeared in China in the 4th century, while a WHO history page says Egyptian mummy cases date from as early as 1350 BCE. CDC and that WHO page both describe Edward Jenner's 1796 cowpox experiment, and CDC says the last natural case was Ali Maow Maalin in Merca, Somalia, with fever from 22 October 1977. CDC says the 33rd World Health Assembly declared the world free of smallpox on 8 May 1980. A WHO question-and-answer page dated 28 June 2016 says certification was in December 1979 and that the disease was declared eradicated in 1979. The 1980 status line follows the Assembly year on the CDC page and on the WHO vaccination-history page."
 }

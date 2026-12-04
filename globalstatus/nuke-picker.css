@@ -14,21 +14,13 @@
 #nuke-picker-root {
   position: relative;
 }
-#nuke-picker-root > label {
-  margin-bottom: 6px;
-}
+#nuke-picker-root > label { display: none; }
+/* Menu chrome and the two-line name/subtitle live in hazard-sim.css (.hz-drop, .hz-item). */
 #nuke-list.hz-list {
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: auto;
-  max-height: min(28vh, 280px);
-  margin-bottom: 8px;
-  padding-right: 2px;
-}
-#nuke-list .hz-item strong {
-  white-space: normal;
-  line-height: 1.35;
-  text-wrap: pretty;
+  max-height: none;
+  margin-bottom: 0;
+  gap: 0;
+  overflow: visible;
 }
 /* Facts and history sit at the bottom of the HUD, after Launch Nuke.
    They scroll with the outer panel instead of trapping touch in a nested scroller. */
@@ -70,6 +62,12 @@
   line-height: 1.4;
   color: var(--dim);
 }
+#nuke-history .nuke-accidents { margin-top: 8px; }
+#nuke-history .nuke-accidents summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text);
+}
 #nuke-picker-error {
   margin: 0 0 8px;
   padding: 8px 10px;
@@ -80,9 +78,5 @@
   line-height: 1.4;
 }
 @media (max-width: 800px) {
-  /* Keep the card list short enough that Yield / Burst / Launch stay reachable. */
-  #nuke-list.hz-list { max-height: min(16vh, 140px); }
-  #nuke-list .hz-item { padding: 6px 8px; min-height: 40px; }
-  #nuke-list .hz-item strong { font-size: 11px; }
   #effects-hud > #nuke-detail { max-height: none; overflow: visible; }
 }

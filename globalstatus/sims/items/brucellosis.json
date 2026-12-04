@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Category B bioterrorism agent (CDC); naturally occurring zoonosis"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Brucellosis is a zoonotic disease caused by Brucella bacteria that infect livestock and other animals. People usually become infected by consuming unpasteurized dairy products or through contact with infected animals. It is highly infectious by aerosol and has been studied as a potential biological agent. It does not normally spread from person to person.",
@@ -189,6 +193,24 @@
       "publisher": "CDC",
       "url": "https://www.selectagents.gov/",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Brucellosis fact sheet, 29 July 2020",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/brucellosis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Brucellosis",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/brucellosis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Brucellosis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brucellosis",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -302,5 +324,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Brucellosis is a bacterial disease caused by Brucella species that mainly infect cattle, swine, goats, sheep, and dogs. A WHO fact sheet dated 29 July 2020 says people usually acquire it from infected animals, from unpasteurized milk or cheese, or by inhaling airborne material, and that it is found globally. The same page says it typically causes fever, weakness, malaise, and weight loss, and that the illness may be mild. ECDC, whose page metadata gives an updated time of 21 October 2026, says the disease occurs worldwide and that, if untreated, it may become chronic or lead to death. Wikipedia calls it Malta fever and Mediterranean fever and says David Bruce first established the causal relationship in 1887."
 }

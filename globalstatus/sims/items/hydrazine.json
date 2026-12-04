@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "id": "hydrazine",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Hydrazine",
+  "class": "Chemical · industrial chemical",
+  "agent": "hydrazine",
+  "color": "#f43f5e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial chemical, hydrazine"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who breathe it or get it on skin"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card says breathing, skin, and swallowing"
+    },
+    {
+      "k": "Incubation",
+      "v": "the card says asthma symptoms may wait a few hours"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Among 135 acute hydrazine exposures reported to four U.S. poison centers, none died."
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2009)"
+    }
+  ],
+  "overview": "Hydrazine is a flammable industrial liquid. The ILO card of November 2009 says it burns the skin and eyes and can affect the liver and the nervous system. The EPA sheet of January 2000 lists irritation, headache, nausea, fluid in the lungs, seizures, and coma among short-term effects. It does not spread from person to person.",
+  "affects": "The ILO card says the liquid burns the skin and eyes and can be absorbed through the skin. It says breathing it may cause cough, confusion, convulsions, and unconsciousness. The hazard label says it can damage the liver and central nervous system, and that repeated exposure can damage the liver, lungs, kidneys, and nervous system. The card says it is possibly carcinogenic to humans. No dose is repeated.",
+  "details": "Wikipedia says Emil Fischer coined the name hydrazine in 1875 while trying to make related compounds, and that Theodor Curtius in 1887 produced hydrazine sulfate and did not obtain the pure substance. The propellant formulation is not described. The ILO card is dated November 2009. An EPA fact sheet updated January 2000 says people may be exposed at work or to small amounts in tobacco smoke. STATUS_AS_OF is 2009 because that is the latest dated workplace card. The card says it is possibly carcinogenic to humans. The EPA sheet calls it a probable human carcinogen (Group B2). The EPA sheet ties acute symptoms to high levels and gives no number. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists cough, a burning feeling, headache, and confusion",
+    "The same card lists drowsiness, nausea, shortness of breath, convulsions, and unconsciousness",
+    "The same card says the skin can absorb it and lists redness, pain, and burns",
+    "The same card lists eye redness, pain, blurred vision, and severe burns",
+    "The same card lists mouth and throat burns, abdominal pain, diarrhoea, vomiting, and collapse",
+    "The EPA sheet lists nose and throat irritation, fluid in the lungs, seizures, and coma"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "People breathe the vapour",
+    "The card says the liquid can be absorbed through the skin",
+    "Swallowing is named on the ILO card",
+    "The opened pages do not describe a contagious outbreak"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, a half-upright position, and immediate medical care",
+    "The card says specific treatment is necessary and the means must be on hand",
+    "Rinse skin with water for at least 15 minutes, then remove clothes and rinse again",
+    "Rinse the eyes",
+    "Rinse the mouth, give nothing to drink, and do not induce vomiting"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "The card says to use a closed system and ventilation",
+    "The card says the smell is not a sufficient warning",
+    "Avoid skin and eye contact",
+    "Get medical care and stay under observation"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists cough, headache, confusion, and shortness of breath."
+    },
+    {
+      "id": "burns",
+      "label": "Burns",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists skin burns and severe eye burns, and says the skin can absorb it."
+    },
+    {
+      "id": "nervous-system",
+      "label": "Nervous system",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card lists convulsions and unconsciousness. The EPA sheet lists seizures and coma."
+    },
+    {
+      "id": "delayed-effects",
+      "label": "Delayed effects",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says asthma symptoms may show after a few hours. It does not give a day count."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The opened pages give no death rate. Cancer statements on the two pages are not averaged."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Hydrazine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hydrazine",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0281, Hydrazine, November 2009",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0281.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hydrazine fact sheet, updated January 2000",
+      "publisher": "U.S. EPA",
+      "url": "https://www.epa.gov/sites/default/files/2016-09/documents/hydrazine.pdf",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Fischer 1875",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Wikipedia says Fischer coined the name in 1875. That is not averaged with 1887, and no city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Curtius 1887",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Wikipedia says Curtius produced a sulfate in 1887 and did not obtain the pure substance. No city."
+    },
+    {
+      "id": "s3",
+      "label": "Workplace card",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The ILO card of November 2009 describes burns and organ injury. No city."
+    },
+    {
+      "id": "s4",
+      "label": "EPA 2000",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The EPA fact sheet of January 2000 describes workplace exposure and short-term symptoms. No city."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Hydrazine",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hydrazine",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0281, Hydrazine, November 2009",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0281.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Hydrazine fact sheet, updated January 2000",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/sites/default/files/2016-09/documents/hydrazine.pdf",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

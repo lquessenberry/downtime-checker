@@ -89,7 +89,7 @@ body {
   right: 108px;
   bottom: 68px;
   z-index: 3;
-  width: min(240px, calc(100% - 24px));
+  width: min(300px, calc(100% - 24px));
   display: grid;
   gap: 8px;
   padding: 10px 12px;
@@ -519,7 +519,7 @@ button:hover { border-color: #9fd4e2; }
   position: absolute;
   left: 12px;
   top: 12px;
-  z-index: 3;
+  z-index: 25;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -786,7 +786,7 @@ button:hover { border-color: #9fd4e2; }
   position: absolute;
   left: 12px;
   bottom: 28px;
-  z-index: 5;
+  z-index: 25;
   display: flex;
   flex-direction: column;
   max-width: 360px;
@@ -909,6 +909,9 @@ button:hover { border-color: #9fd4e2; }
   box-shadow: none;
   letter-spacing: 0;
 }
+.effects-hud[hidden],
+.effects-results[hidden],
+.effects-ring-card[hidden] { display: none; }
 .effects-hud {
   right: 12px;
   top: 12px;
@@ -1106,9 +1109,9 @@ button:hover { border-color: #9fd4e2; }
 .effects-aim::after { top: 50%; left: 3px; right: 3px; height: 2px; margin-top: -1px; }
 .effects-gz-label {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 7px;
-  max-width: min(280px, calc(100% - 16px));
+  max-width: min(340px, calc(100% - 16px));
   padding: 5px 9px;
   background: rgba(8, 14, 20, 0.92);
   border: 1px solid rgba(120, 190, 210, 0.4);
@@ -1119,15 +1122,30 @@ button:hover { border-color: #9fd4e2; }
   line-height: 1.25;
   letter-spacing: 0.01em;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-  white-space: nowrap;
+  white-space: normal;
 }
 .effects-gz-label .gz-dot {
   flex: 0 0 auto;
   width: 8px;
   height: 8px;
+  margin-top: 4px;
   border-radius: 50%;
   background: #d31212;
   box-shadow: 0 0 0 1px #7a1010;
+}
+.effects-gz-label .gz-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.effects-gz-label .gz-title,
+.effects-gz-label .gz-deaths {
+  white-space: nowrap;
+}
+.effects-gz-label .gz-deaths {
+  color: #e6f0f2;
+  font-size: 12px;
 }
 .effects-ring-card {
   position: fixed;
@@ -1529,7 +1547,7 @@ button:hover { border-color: #9fd4e2; }
   #sdr-listen { z-index: 40; }
   .sdr-bar { flex-wrap: wrap; }
   #btn-reset { display: none; }
-  .view-settings { right: 100px; bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .view-settings { left: 8px; right: 100px; width: auto; bottom: calc(60px + env(safe-area-inset-bottom)); }
   .view-settings.is-closed { display: none; }
   #close-view { display: block; min-height: 44px; padding: 4px 10px; font-size: 16px; }
   .view-reopen {
@@ -2337,6 +2355,8 @@ body:has(#sdr-listen:not([hidden])) .stage-meta { display: none; }
 
 /* USA CONCEALED CARRY RECIPROCITY (ccw.js): state colors, permit-state banner and card badge. */
 .swatch.ccw { background: linear-gradient(90deg, #2f7bff 0 25%, #1fae4b 0 50%, #f2b233 0 75%, #e5383b 0); border-radius: 2px; }
+.swatch.uspop { background: linear-gradient(90deg, #fff3c4 0 25%, #f2b233 0 50%, #e25b12 0 75%, #8b1e12 0); border-radius: 2px; }
+.swatch.worldpop { background: linear-gradient(90deg, #153c9b 0 25%, #00a85a 0 50%, #ffe14a 0 75%, #e00000 0); border-radius: 2px; }
 .ccw-select { max-width: 100%; margin: 4px 0; padding: 4px 6px; background: #10131c; color: var(--fg, #e8ecf4); border: 1px solid #3a4152; border-radius: 4px; font: inherit; font-size: 12px; }
 .ccw-banner { position: absolute; top: 12px; right: 12px; z-index: 4; max-width: 340px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 10px; background: rgba(12, 15, 22, 0.88); border: 1px solid #2f7bff; border-radius: 6px; color: #e8ecf4; font-size: 12px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .ccw-banner[hidden] { display: none; }

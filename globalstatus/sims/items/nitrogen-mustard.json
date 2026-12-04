@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Schedule 1 chemical"
+    },
+    {
+      "k": "Origin",
+      "v": "United States · 1942"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
     }
   ],
   "overview": "Nitrogen mustards are blister agents related to sulfur mustard. Developed in the 1930s. Never used in combat as a weapon but studied as chemotherapeutic agents. First clinical use was at Yale in New Haven in 1942.",
@@ -189,6 +197,24 @@
       "publisher": "OPCW",
       "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Nitrogen mustard",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nitrogen_mustard",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirms all declared chemical weapons stockpiles verified as destroyed, 7 July 2023",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -303,5 +329,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says nitrogen mustards were first made as chemical-warfare agents and were also the first chemotherapy drugs used against cancer. It says Alfred Gilman and Louis Goodman studied them at the Yale School of Medicine and began classified human trials in December 1942. The page does not give the year the chemicals were first made. OPCW lists the nitrogen mustards HN1, HN2, and HN3 on Schedule 1. The 7 July 2023 OPCW announcement covers declared chemical-weapon stockpiles and does not name nitrogen mustard. A Bari air-raid release described on the same page is mustard gas, so it is not entered as a nitrogen-mustard event."
 }

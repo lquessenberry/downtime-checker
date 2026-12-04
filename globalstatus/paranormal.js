@@ -308,10 +308,13 @@
   function pick(position) {
     const v = viewer();
     if (!v || !KEYS.some((key) => shown(key))) return null;
-    const picked = v.scene.pick(position, 11, 11);
-    const item = picked && picked.id;
-    if (!item || !item.paranormal || !shown(item.layer)) return null;
-    return item;
+    // drillPick: pins draw on top of the globe but the globe is often the first hit.
+    const hits = v.scene.drillPick(position, 8, 11, 11) || [];
+    for (const picked of hits) {
+      const item = picked && picked.id;
+      if (item && item.paranormal && shown(item.layer)) return item;
+    }
+    return null;
   }
 
   function cullSoon() { cullDirty = true; }

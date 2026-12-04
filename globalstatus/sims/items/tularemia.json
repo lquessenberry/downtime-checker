@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Category A bioterrorism agent (CDC); naturally occurring in many countries"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Tularemia is a zoonotic bacterial disease caused by Francisella tularensis. It is not transmitted from person to person under normal conditions. Natural cases occur from tick bites, animal contact, or contaminated water. It has been studied as a potential biological agent because of its infectivity by aerosol.",
@@ -199,6 +203,24 @@
       "publisher": "WHO",
       "url": "https://www.who.int/news-room/fact-sheets/detail/tularaemia",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Tularemia, updated 27 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tularemia/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tularaemia",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/tularaemia",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tularemia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tularemia",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -322,5 +344,6 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Tularemia is an illness caused by the bacterium Francisella tularensis. CDC, on a page updated 27 August 2026, says people can be infected by tick and deer-fly bites, by contact with infected animals, by contaminated water, or by dust, and that the illness can be life-threatening. The same page says most infections can be treated with antibiotics and that naturally occurring infections have been reported from every U.S. state except Hawaii. ECDC, whose page metadata gives an updated time of 16 November 2026, says it is mainly found in the northern hemisphere, that there is no effective and safe vaccine, and that the mortality rate is roughly 2% with appropriate treatment and 5% to 15% without. Wikipedia says the disease was discovered in Tulare County, California, in 1911, and also says Homma Soken described hare-meat poisoning in 1837."
 }

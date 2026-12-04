@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "id": "bromine",
+  "mode": "chembio",
+  "group": "chemical",
+  "name": "Bromine",
+  "class": "Chemical · industrial element",
+  "agent": "bromine",
+  "color": "#b45309",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "industrial element, bromine, a liquid that gives off vapour"
+    },
+    {
+      "k": "Who is affected",
+      "v": "people who are exposed"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "the ILO card describes breathing, skin, eyes, and swallowing"
+    },
+    {
+      "k": "Incubation",
+      "v": "the ILO card says symptoms may be delayed"
+    },
+    {
+      "k": "Classification",
+      "v": "industrial chemical. Not named on the opened OPCW example list."
+    },
+    {
+      "k": "Case fatality",
+      "v": "Among 91 people who presented after the Geneva release, none died."
+    },
+    {
+      "k": "Status",
+      "v": "Still in industrial use (as of 2009)"
+    }
+  ],
+  "overview": "Bromine is an industrial chemical element. The ILO card of March 2009 says it burns the eyes, skin, and breathing passages, that effects may be delayed, and that exposure can cause death. It does not spread from person to person.",
+  "affects": "The ILO card says bromine is corrosive to the eyes, skin, and breathing passages, and corrosive if swallowed. It says breathing it may cause asthma-like reactions, lung inflammation, and fluid in the lungs after the first burns. It says exposure can cause death. No dose is repeated.",
+  "details": "Wikipedia says Carl Jacob Löwig and Antoine Jérôme Balard discovered bromine independently, in 1825 and 1826. It also says Justus von Liebig saw it in 1825 and did not recognize it. The ILO card dated March 2009 says bromine is corrosive to the eyes, skin, and breathing passages and that exposure can cause death. Wikipedia says it is used in industry. The reactions are not described. STATUS_AS_OF is 2009 because that is the card date. No city is pinned.",
+  "symptoms": [
+    "The ILO card lists cough, sore throat, wheezing, and difficult breathing",
+    "The same card says the eyes water",
+    "The same card lists skin redness, burning, pain, and serious burns",
+    "The same card says asthma-like reactions can follow",
+    "The same card says symptoms may be delayed"
+  ],
+  "transmission": [
+    "It does not spread from person to person",
+    "People breathe the vapour",
+    "Skin and eye contact causes burns",
+    "Swallowing is corrosive"
+  ],
+  "treatment": [
+    "The ILO card says fresh air, rest, and immediate medical care",
+    "Rinse skin with plenty of water, then remove clothes and rinse again",
+    "The card says effects may be delayed, so the person should be watched"
+  ],
+  "protective": [
+    "Leave the area and get into fresh air",
+    "Avoid skin, eye, and vapour contact",
+    "Rinse skin with water",
+    "Get medical care and stay under observation"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones modeled on how emergency planning guidance (such as the US DOT Emergency Response Guidebook) organizes a response: an isolation area, then a downwind area where people shelter in place or evacuate. Not to scale, not based on any release size or weather, and not a measured distance.",
+  "zones": [
+    {
+      "id": "isolate",
+      "label": "Isolation zone (hot zone)",
+      "meaning": "The area immediately around the release. Responders isolate it so people can get out and stay out until officials say it is safe.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "protect",
+      "label": "Protective action zone",
+      "meaning": "A downwind area where people shelter in place or evacuate, as officials direct.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Stay-informed area",
+      "meaning": "A wider area where people should follow official instructions and stay alert.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "isolate",
+      "text": "The ILO card lists cough, sore throat, and watering eyes. It says symptoms may be delayed."
+    },
+    {
+      "id": "burns",
+      "label": "Burns",
+      "when": "Time not published",
+      "zone": "isolate",
+      "text": "The same card lists serious skin burns and says it is corrosive to the eyes."
+    },
+    {
+      "id": "breathing-injury",
+      "label": "Breathing injury",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says asthma-like reactions and lung inflammation can follow."
+    },
+    {
+      "id": "delayed-lung-injury",
+      "label": "Delayed lung injury",
+      "when": "Time not published",
+      "zone": "protect",
+      "text": "The card says fluid in the lungs may follow the first burns. No hour count is given."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The card says exposure can cause death. No rate is given."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Bromine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bromine",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "ICSC 0107, Bromine, March 2009",
+      "publisher": "ILO / WHO / IPCS",
+      "url": "https://www.inchem.org/documents/icsc/icsc/eics0107.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "After a release",
+  "timeline_extent": "local",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Two discovery years",
+      "day": 0,
+      "zones": {
+        "isolate": 0.2,
+        "protect": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Wikipedia says Löwig in 1825 and Balard in 1826, independently. The years are not averaged. No city."
+    },
+    {
+      "id": "s2",
+      "label": "Liebig",
+      "day": 1,
+      "zones": {
+        "isolate": 0.16,
+        "protect": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Wikipedia says Liebig saw it in 1825 and did not recognize it. No city."
+    },
+    {
+      "id": "s3",
+      "label": "Workplace card",
+      "day": 2,
+      "zones": {
+        "isolate": 0.1,
+        "protect": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The ILO card of March 2009 describes corrosive injury and says exposure can cause death. No city."
+    },
+    {
+      "id": "s4",
+      "label": "No incident city",
+      "day": 3,
+      "zones": {
+        "isolate": 0.06,
+        "protect": 0.165,
+        "watch": 0.3
+      },
+      "caption": "No opened page names a city for one incident."
+    },
+    {
+      "id": "s5",
+      "label": "Third page",
+      "day": 4,
+      "zones": {
+        "isolate": 0.02,
+        "protect": 0.055,
+        "watch": 0.1
+      },
+      "caption": "OSHA's bromine URL returned 404 and is not cited."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Bromine",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bromine",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "ICSC 0107, Bromine, March 2009",
+        "publisher": "ILO / WHO / IPCS",
+        "url": "https://www.inchem.org/documents/icsc/icsc/eics0107.htm",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

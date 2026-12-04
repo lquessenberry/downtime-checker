@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Priority pathogen historically; contained in 2003"
+    },
+    {
+      "k": "Origin",
+      "v": "China · 2002"
+    },
+    {
+      "k": "Status",
+      "v": "Declared over 2003"
     }
   ],
   "overview": "SARS is a viral respiratory illness caused by a coronavirus that emerged in 2002-2003. It spread person-to-person mainly in healthcare and household settings. The outbreak was contained through isolation, contact tracing, and infection control.",
@@ -201,6 +209,18 @@
       "title": "Severe acute respiratory syndrome temporal stability of death rates",
       "publisher": "Emerging Infectious Diseases",
       "url": "https://pubmed.ncbi.nlm.nih.gov/12967499/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "SARS Basics Fact Sheet, last reviewed 6 December 2017",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/sars/about/fs-sars.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "CDC SARS Response Timeline, last reviewed 26 April 2013",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/about/history/sars/timeline.htm",
       "accessed": "2026-11-29"
     }
   ],
@@ -406,5 +426,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Severe acute respiratory syndrome is a viral respiratory disease caused by a coronavirus, according to the WHO health topic page on SARS. That page says cases were detected as early as November 2002 in an outbreak that emerged in China and spread to 28 other countries, and that the incubation period is usually 2 to 7 days and may last as long as 10 days. A CDC timeline last reviewed 26 April 2013 says the first case of atypical pneumonia was reported on 16 November 2002 in Guangdong province in southern China, and that WHO announced on 5 July 2003 that the global outbreak was contained. WHO says the case fatality among confirmed cases is around 9.6 percent. The basics fact sheet says SARS spreads mainly by close person-to-person contact when an infected person coughs or sneezes, and that the 2003 outbreak was contained."
 }

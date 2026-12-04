@@ -1,3 +1,4 @@
+.hz-hud[hidden] { display: none; }
 /* Global Status · Disease and Chemical & Biological Weapons simulators (hazard-sim.js).
    Dark slate HUD like the Nuke Simulator; selected rows and ON states use #12b76a. */
 .hz-hud { z-index: 9; }
@@ -13,6 +14,72 @@
 .hz-tab.on { border-color: #12b76a; color: #fff; }
 .hz-tab.on em { color: #12b76a; }
 .hz-list { display: grid; gap: 6px; margin: 0 0 10px; }
+.hz-drop { position: relative; z-index: 6; margin: 0 0 8px; }
+.hz-drop-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px;
+  background: #101820; color: var(--text); font: inherit; font-size: 12px; letter-spacing: 0.02em;
+  text-align: left; cursor: pointer;
+}
+.hz-drop-btn:hover,
+.hz-drop-btn[aria-expanded="true"] { border-color: #12b76a; }
+.hz-drop-btn[aria-expanded="true"] {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+#nuke-drop-label,
+#hz-drop-label,
+.hz-drop-label {
+  flex: 1 1 auto; min-width: 0; width: 100%; line-height: 1.3;
+  display: flex; flex-direction: column; align-items: stretch; gap: 1px;
+}
+#nuke-drop-label strong,
+#hz-drop-label strong,
+.hz-drop-label strong {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  line-height: 1.25; white-space: normal;
+}
+#nuke-drop-label em,
+#hz-drop-label em,
+.hz-drop-label em {
+  font-style: normal; font-weight: 400; font-size: 10.5px; letter-spacing: 0; text-transform: none;
+  line-height: 1.35; color: var(--dim); white-space: normal;
+}
+.hz-drop-caret {
+  flex: 0 0 auto; width: 0; height: 0;
+  border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #d7e6ea;
+}
+.hz-drop-btn[aria-expanded="true"] .hz-drop-caret { border-top: 0; border-bottom: 6px solid #d7e6ea; }
+.hz-drop-menu {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 7;
+  margin-top: 0; max-height: min(48vh, 360px); overflow: auto;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  background: #101820; border: 1px solid #12b76a; border-top: 0;
+  border-radius: 0 0 4px 4px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+.hz-drop-menu[hidden] { display: none !important; }
+.hz-drop-menu .hz-tabs {
+  position: sticky; top: 0; z-index: 1; margin: 0; padding: 6px; background: #101820;
+}
+.hz-drop-menu .hz-list { margin-bottom: 0; gap: 0; }
+.hz-drop-menu .hz-item {
+  min-height: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent;
+}
+.hz-drop-menu .hz-item:last-child { border-bottom: 0; }
+.hz-drop-menu .hz-item:hover,
+.hz-drop-menu .hz-item.on {
+  background: #163024; color: #fff; border-color: transparent; border-bottom-color: var(--line); box-shadow: none;
+}
+.hz-drop-menu .hz-item:hover em,
+.hz-drop-menu .hz-item.on em { color: #c5ddd0; }
+#hz-detail[hidden],
+#hz-lede[hidden],
+#hz-list[hidden],
+#hz-tabs[hidden] { display: none !important; }
+.hz-hud.is-picked .hz-detail > .hz-stages { order: 0; }
+.hz-hud.is-picked .hz-detail > .hz-actions { order: 2; }
+.hz-hud.is-picked .hz-detail > .hz-place { order: 3; }
+.hz-hud.is-picked .hz-facts { order: 6; }
 .hz-item {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px;
   padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: #101820; color: var(--text);
@@ -34,6 +101,7 @@
 .hz-stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .hz-play { min-height: 32px; min-width: 64px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 4px; background: #101820; color: var(--text); font: inherit; font-size: 11px; cursor: pointer; }
 .hz-play[aria-pressed="true"] { border-color: #12b76a; color: #fff; }
+#hz-run[hidden] { display: none !important; }
 .hz-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; }
 .hz-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 2px 8px 2px 4px; border: 1px solid var(--line); border-radius: 999px; background: #101820; color: var(--text); font: inherit; font-size: 10.5px; cursor: pointer; }
 .hz-chip-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #1b2731; color: var(--dim); font-size: 10px; }
@@ -80,6 +148,7 @@
     max-height: 50vh; padding: 10px 12px;
   }
   .hz-hud .effects-lede { font-size: 10.5px; margin-bottom: 8px; }
+  .hz-drop-menu { max-height: min(30vh, 220px); }
   .hz-facts div { grid-template-columns: 92px 1fr; }
   /* Re-state full-screen here so it wins over the desktop .hz-card rule below/above
      (this file loads after cesium.css). */
@@ -143,10 +212,12 @@
 .hz-zone em { font-style: normal; color: var(--dim); }
 
 /* Illustrative spread estimate (deaths by time) and care toggle. */
+.hz-span { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; align-items: center; }
+.hz-span-label { flex: 1 0 100%; margin: 2px 0 0; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .hz-care { display: flex; gap: 6px; margin: 0 0 6px; }
 .hz-care .hz-tab { font-size: 10px; text-transform: none; letter-spacing: 0.02em; min-height: 34px; }
 .hz-counter { margin: 0 0 8px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: #0d151c; }
-.hz-counter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hz-counter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; }
 .hz-counter-row span { display: flex; flex-direction: column; gap: 1px; }
 .hz-counter-row em { font-style: normal; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
 .hz-counter-row strong { font-size: 18px; letter-spacing: 0.02em; color: #fff; font-variant-numeric: tabular-nums; }
@@ -155,8 +226,6 @@
 .hz-linkbtn { padding: 4px 0; border: 0; background: none; color: #9fd4e2; font: inherit; font-size: 10.5px; text-decoration: underline; cursor: pointer; }
 @media (max-width: 800px) {
   /* Once a case or incident is placed, phones show the timeline and counter first. */
-  .hz-hud.has-origin .hz-list,
-  .hz-hud.has-origin .hz-tabs,
   .hz-hud.has-origin .hz-place { display: none; }
   .hz-hud.has-origin .hz-detail > .hz-stages { order: 0; }
   .hz-hud.has-origin .hz-detail > .hz-actions { order: 1; }
@@ -173,7 +242,7 @@
 .hz-cohort { display: block; margin: 2px 0 0 18px; color: #c9d6dc; font-size: 11px; }
 .hz-cohort-note { color: #c9d6dc; font-size: 11px; }
 .hz-treat-note { color: #12b76a; font-size: 12px; font-weight: 600; }
-.hz-care[hidden], .hz-counter[hidden], .hz-stages[hidden] { display: none !important; }
+.hz-care[hidden], .hz-counter[hidden], .hz-stages[hidden], .hz-span[hidden] { display: none !important; }
 /* Map pins: origin, first developed, programs; nuclear history legend and card images */
 .hz-pins { margin-top: 8px; }
 .hz-pin-row { display: flex; align-items: center; gap: 6px; }
