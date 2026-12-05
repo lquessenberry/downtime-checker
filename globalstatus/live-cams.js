@@ -123,7 +123,12 @@
     // A file layer is a small manifest that lists the record files (one per release batch).
     const first = file
       ? getJson(file).then((m) => Promise.all((m.files || []).map(getJson)).then((parts) => ({
-        fields: parts.length ? parts[0].fields : [], cams: [].concat(...parts.map((p) => p.cams || [])),
+        // Each file names its own fields, so rows become keyed records here.
+        records: [].concat(...parts.map((p) => (p.cams || []).map((row) => {
+          const rec = {};
+          (p.fields || []).forEach((name, i) => { if (name !== "page") rec[name] = row[i]; });
+          return rec;
+        }))),
       })))
       : getJson("/api/live-cams/" + key);
     first
@@ -132,14 +137,10 @@
         const Cesium = root.Cesium;
         if (file) {
           // Static camera records (no picture addresses): text-only cards.
-          const f = d.fields || [];
-          const at = (row, name) => row[f.indexOf(name)];
-          s.cams = (d.cams || []).map((row) => {
-            const card = {};
-            for (const name of f) if (name !== "page") card[name] = at(row, name);
-            return { id: card.id, name: card.name, road: card.place, lat: +card.lat, lon: +card.lon, img: "", vid: "", extra: "",
-              card, src: { credit: card.owner }, layerKey: key, pos: Cesium.Cartesian3.fromDegrees(+card.lon, +card.lat, 0) };
-          }).filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
+          s.cams = (d.records || []).map((card) => ({
+            id: card.id, name: card.name, road: card.place, lat: +card.lat, lon: +card.lon, img: "", vid: "", extra: "",
+            card, src: { credit: card.owner }, layerKey: key, pos: Cesium.Cartesian3.fromDegrees(+card.lon, +card.lat, 0),
+          })).filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
           s.sources = [{ credit: "State DOT and 511 lists", count: s.cams.length }];
           s.loading = false;
           if (!s.cams.length) s.error = "No cameras in the list.";
