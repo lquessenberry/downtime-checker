@@ -21,7 +21,7 @@
     { key: "europe", name: "EUROPE ROADS", color: "#fbbf24", desc: "Spain, Finland, Iceland, Norway and Hessen, Germany" },
     { key: "asiapac", name: "ASIA & PACIFIC ROADS", color: "#fdba74", desc: "Hong Kong, Singapore, New Zealand, Indonesia, Thailand and Keelung, Taiwan" },
     { key: "border", name: "BORDER CROSSINGS", color: "#f87171", desc: "US-Mexico (San Ysidro, Otay Mesa, Calexico) and Canada-US (BC) crossings" },
-    { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/index.json?v=20261205z9", desc: "Camera records from the official state DOT and 511 camera lists, with a source line on every card" },
+    { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/index.json?v=20261205za", desc: "Camera records from the official state DOT and 511 camera lists, with a source line on every card" },
     { key: "volcano", name: "VOLCANO & NATURE", color: "#fb923c", desc: "USGS volcano webcams and NOAA ocean buoy cameras" },
   ];
   const BYKEY = Object.fromEntries(LAYERS.map((l) => [l.key, l]));
