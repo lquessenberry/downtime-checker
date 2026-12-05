@@ -6398,6 +6398,139 @@
      "id": "worldpop"
     }
    ]
+  },
+  {
+   "id": "poll-alpr-osm",
+   "label": "OpenStreetMap ALPR nodes (man_made=surveillance + surveillance:type=ALPR) via Overpass",
+   "provider": "OpenStreetMap contributors",
+   "endpoint": "https://overpass.deflock.org/api/interpreter",
+   "access_mode": "server_poll",
+   "cadence_seconds": 86400,
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "storage": "data/alpr-*.json on the poller volume; baked copy in globalstatus/layers-data/alpr/",
+   "auth": "none",
+   "docs": "https://www.openstreetmap.org/copyright",
+   "notes": "Server side only, at most one national refresh a day, one request at a time with a pause, DeFlock's Overpass first. Tag logic follows DeFlock (MIT). Derived file stays open under ODbL. Editor names are never kept.",
+   "provider_id": "",
+   "layers_ref": [
+    {
+     "id": "alpr-cameras"
+    }
+   ]
+  },
+  {
+   "id": "poll-alpr-atlas",
+   "label": "EFF Atlas of Surveillance, automated license plate reader rows",
+   "provider": "Electronic Frontier Foundation / Reynolds School of Journalism, UNR",
+   "endpoint": "https://www.atlasofsurveillance.org/download.csv",
+   "access_mode": "server_poll",
+   "cadence_seconds": 604800,
+   "license": "CC BY 4.0 (EFF site footer; eff.org/copyright)",
+   "storage": "data/alpr-*.json on the poller volume; baked copy in globalstatus/layers-data/alpr/",
+   "auth": "none",
+   "docs": "https://www.atlasofsurveillance.org/about",
+   "notes": "Server side only, weekly. Keeps agency, kind and vendor; no summaries or news links. Placed at the city or county centre from the Census Gazetteer (public domain).",
+   "provider_id": "",
+   "layers_ref": [
+    {
+     "id": "alpr-agencies"
+    }
+   ]
+  },
+  {
+   "id": "link-deflock",
+   "label": "DeFlock",
+   "provider": "DeFlock",
+   "endpoint": "https://deflock.org",
+   "access_mode": "link_only",
+   "cadence_seconds": 0,
+   "license": "Site content: see site. Code MIT.",
+   "storage": "",
+   "auth": "link-only",
+   "docs": "https://deflock.org/report",
+   "notes": "Link only. Open-source ALPR map and reporting tool built on OpenStreetMap; the report link is in each camera card.",
+   "provider_id": "",
+   "layers_ref": [
+    {
+     "id": "alpr-cameras"
+    }
+   ]
+  },
+  {
+   "id": "link-flockscanner",
+   "label": "FlockScanner",
+   "provider": "FlockScanner",
+   "endpoint": "https://flockscanner.com",
+   "access_mode": "link_only",
+   "cadence_seconds": 0,
+   "license": "Not reused; link only",
+   "storage": "",
+   "auth": "link-only",
+   "docs": "https://flockscanner.com",
+   "notes": "Link only, never scraped. Its own totals are not used.",
+   "provider_id": "",
+   "layers_ref": [
+    {
+     "id": "alpr-cameras"
+    }
+   ]
+  },
+  {
+   "id": "link-flockcameralocations",
+   "label": "Flock Camera Locations",
+   "provider": "Flock Camera Locations",
+   "endpoint": "https://flockcameralocations.com",
+   "access_mode": "link_only",
+   "cadence_seconds": 0,
+   "license": "Not reused; link only",
+   "storage": "",
+   "auth": "link-only",
+   "docs": "https://flockcameralocations.com",
+   "notes": "Link only, never scraped. Its own totals are not used.",
+   "provider_id": "",
+   "layers_ref": [
+    {
+     "id": "alpr-cameras"
+    }
+   ]
+  },
+  {
+   "id": "link-areyouflocked",
+   "label": "Are You Flocked?",
+   "provider": "Are You Flocked?",
+   "endpoint": "https://areyouflocked.com",
+   "access_mode": "link_only",
+   "cadence_seconds": 0,
+   "license": "Not reused; link only",
+   "storage": "",
+   "auth": "link-only",
+   "docs": "https://areyouflocked.com",
+   "notes": "Link only, never scraped. Agency-level; draws on the EFF Atlas, which this site reads directly under CC BY 4.0.",
+   "provider_id": "",
+   "layers_ref": [
+    {
+     "id": "alpr-cameras"
+    }
+   ]
+  },
+  {
+   "id": "link-mapquest-surveillance",
+   "label": "MapQuest surveillance layer",
+   "provider": "MapQuest",
+   "endpoint": "https://www.mapquest.com",
+   "access_mode": "link_only",
+   "cadence_seconds": 0,
+   "license": "Not reused; link only",
+   "storage": "",
+   "auth": "link-only",
+   "docs": "https://www.mapquest.com",
+   "notes": "Link only, never scraped.",
+   "provider_id": "",
+   "layers_ref": [
+    {
+     "id": "alpr-cameras"
+    }
+   ]
   }
  ]
 }

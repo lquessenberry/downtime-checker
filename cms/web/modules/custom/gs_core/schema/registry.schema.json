@@ -71,7 +71,9 @@
               "arcgis",
               "arcgis-image",
               "shapes",
-              "lines"
+              "lines",
+              "alpr-cameras",
+              "alpr-agencies"
             ]
           },
           "color": {
