@@ -65,8 +65,18 @@
      the stages for every care option.
    - Anything that doesn't spread person to person (all chemicals; also toxins and anthrax):
      `"type": "none", "C": 0, "label": "Does not spread person to person (C = 0)", "note": "…"`.
-     **No** `estimate`, `cfr`, `population` or other casualty fields. Chemical zones may hold or
-     shrink over the stages, never grow.
+     No `estimate`, `cfr` or `population` fields in the file. Chemical zones may hold or shrink
+     over the stages, never grow. **Death counts for chemicals and biological agents (Will's
+     decision, Dec 2026)** are worked out in `hazard-sim.js` with the disease simulator's land and
+     people lookup (`landPeople` over land connected to the chosen place), not stored in the file:
+     deaths = people in each zone ring × a coarse illustrative share affected (one table per
+     kind of release: chemical, biological release, natural outbreak; it falls with distance)
+     × the published death rate. The rate is read from the "Case fatality" fact. Where none is
+     published, an item may carry `class_rate` (`kind`, `lo`, `hi`, `class`, `text`), a clearly
+     labelled class estimate borrowed from a cited incident of the same class. Severe-only
+     percents, plain words and animal-only data give no count. A zone's count never goes down
+     when its ring shrinks. The shares are checked against real incidents (Graniteville 2005,
+     the 2001 anthrax letters, Hendra virus) and shown as illustrative, not a prediction.
 5. Write the stage estimates: `python3 scripts/sims/sim_model.py --write globalstatus/sims/items/<id>.json`.
 6. **Map pins (`pins`, every item):** shown when the item is active, each category toggleable in the HUD.
    - `note` (must say pins are country level), `as_of` (e.g. `Nov 2024`), `sources` (https URLs; shown as
@@ -109,5 +119,7 @@ treatment and countermeasures in general terms, protective actions, sources, and
 spreading diseases only, the bounded illustrative estimate above, labeled "not a prediction".
 
 Never: LD50s or lethal or infectious doses; synthesis, production, culturing, enhancement,
-weaponization or dissemination details; chemical casualty estimates by area, release or dose.
-Zones stay generic, unitless and labeled illustrative. The test rejects common out-of-scope wording.
+weaponization or dissemination details; casualty estimates that depend on a release size, a dose,
+weather or dispersal. The only chemical and biological death counts are the coarse zone-level
+ones described above (population layer × a generic share affected × a published rate), labeled
+illustrative and not a prediction. Zones stay generic, unitless and labeled illustrative. The test rejects common out-of-scope wording.

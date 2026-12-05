@@ -276,7 +276,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Soman does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Short-lived vapor. Scale: 1.0 at release, 0.5 at 5 min, 0.2 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
+    "note": "Soman does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Short-lived vapor. Scale: 1.0 at release, 0.5 at 5 min, 0.2 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
@@ -335,5 +335,12 @@
     ]
   },
   "timeline_unit": "minute",
-  "details": "Wikipedia says soman was developed in the summer of 1944 in Germany by Richard Kuhn and Konrad Henkel while they were studying earlier nerve agents. It places that work at a research institute in Heidelberg. OPCW lists soman as a Schedule 1 nerve agent. The same Wikipedia page says that after the Chemical Weapons Convention entered into force, the parties' declared soman stockpiles were destroyed by 2018. The pin is the city, not the institute."
+  "details": "Wikipedia says soman was developed in the summer of 1944 in Germany by Richard Kuhn and Konrad Henkel while they were studying earlier nerve agents. It places that work at a research institute in Heidelberg. OPCW lists soman as a Schedule 1 nerve agent. The same Wikipedia page says that after the Chemical Weapons Convention entered into force, the parties' declared soman stockpiles were destroyed by 2018. The pin is the city, not the institute.",
+  "class_rate": {
+    "kind": "range",
+    "lo": 0.002,
+    "hi": 0.012,
+    "text": "Class estimate, not published for this agent: the nerve-agent range from the sarin incidents (about 0.2 percent to 1.2 percent died among people who sought care at Tokyo in 1995 and Matsumoto in 1994).",
+    "class": "nerve"
+  }
 }
