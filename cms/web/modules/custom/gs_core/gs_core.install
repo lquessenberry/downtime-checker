@@ -536,6 +536,23 @@ function gs_core_update_11019(): string {
 }
 
 /**
+ * Add census-places as a layer kind (cities, towns and unincorporated communities).
+ */
+function gs_core_update_11020(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('field_storage_config')->load('node.field_layer_kind');
+  if (!$storage) {
+    return (string) t('field_layer_kind was not found.');
+  }
+  $values = $storage->getSetting('allowed_values') ?: [];
+  if (isset($values['census-places'])) {
+    return (string) t('census-places was already a layer kind.');
+  }
+  $values['census-places'] = 'Census places (cities, towns, unincorporated communities)';
+  $storage->setSetting('allowed_values', $values)->save();
+  return (string) t('census-places added as a layer kind. Run drush php:script scripts/seed_census_places.php, then drush gs:export.');
+}
+
+/**
  * Routes Drupal's own mail through Resend and sets the site address.
  *
  * - system.site mail: noreply@globalstatus.app (was admin@example.com on staging).

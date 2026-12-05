@@ -42,6 +42,8 @@ settings:
     label: Live news
   - value: aviation-history
     label: Aviation accidents over time
+  - value: census-places
+    label: Census places (cities, towns, unincorporated communities)
   allowed_values_function: ''
 module: options
 locked: false
