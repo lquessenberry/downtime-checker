@@ -192,7 +192,9 @@
 				try_files /data/alpr-{re.alpr.1}.json /layers-data/alpr/{re.alpr.1}.json /router.php
 				@json path *.json
 				header @json Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
-				file_server @json
+				file_server @json {
+					precompressed zstd br gzip
+				}
 				php
 			}
 		}

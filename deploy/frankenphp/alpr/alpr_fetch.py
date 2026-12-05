@@ -64,6 +64,18 @@ def build(cams, states, base_time, stats):
     }
 
 
+
+def write_twin(path):
+    """Write path + '.gz' next to the JSON so Caddy serves it precompressed (no live compression of 10 MB)."""
+    import gzip
+    import shutil
+    tmp = path + ".gz.tmp"
+    with open(path, "rb") as src, gzip.open(tmp, "wb", compresslevel=6) as dst:
+        shutil.copyfileobj(src, dst)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path + ".gz")
+
+
 def main(argv):
     if len(argv) < 3:
         print(json.dumps({"ok": False, "error": "usage: alpr_fetch.py OUT STATES_JSON [PREVIOUS]"}))
@@ -121,6 +133,7 @@ def main(argv):
         json.dump(doc, f, separators=(",", ":"), ensure_ascii=False)
     os.chmod(tmp, 0o644)
     os.replace(tmp, out_path)
+    write_twin(out_path)
     print(json.dumps({"ok": True, "count": doc["count"], "asOf": doc["asOf"], "requests": op.requests,
                       "tiles": len(leaves), "seconds": doc["stats"]["seconds"]}))
     return 0

@@ -121,6 +121,18 @@ def build(csv_text, gaz, state_centres=None):
     }
 
 
+
+def write_twin(path):
+    """Write path + '.gz' next to the JSON so Caddy serves it precompressed (no live compression of 10 MB)."""
+    import gzip
+    import shutil
+    tmp = path + ".gz.tmp"
+    with open(path, "rb") as src, gzip.open(tmp, "wb", compresslevel=6) as dst:
+        shutil.copyfileobj(src, dst)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path + ".gz")
+
+
 def main(argv):
     if len(argv) < 3:
         print(json.dumps({"ok": False, "error": "usage: alpr_atlas.py OUT GAZ [CSV]"}))
@@ -152,6 +164,7 @@ def main(argv):
         json.dump(doc, f, separators=(",", ":"), ensure_ascii=False)
     os.chmod(tmp, 0o644)
     os.replace(tmp, out)
+    write_twin(out)
     print(json.dumps({"ok": True, "count": doc["count"], "atlasRows": doc["atlasRows"], "unplaced": doc["unplaced"]}))
     return 0
 

@@ -204,5 +204,15 @@ class Runner(unittest.TestCase):
         self.assertTrue(json.loads(buf.getvalue())["busy"])
 
 
+class Twin(unittest.TestCase):
+    def test_gz_twin_matches(self):
+        import gzip
+        d = tempfile.mkdtemp()
+        f = os.path.join(d, "alpr-cameras.json")
+        open(f, "w").write('{"count":3}')
+        F.write_twin(f)
+        self.assertEqual(gzip.open(f + ".gz").read(), b'{"count":3}')
+
+
 if __name__ == "__main__":
     unittest.main()
