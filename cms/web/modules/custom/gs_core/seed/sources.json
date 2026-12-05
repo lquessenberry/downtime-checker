@@ -6398,6 +6398,82 @@
      "id": "worldpop"
     }
    ]
+  },
+  {
+   "id": "static-census-tiger-places",
+   "label": "Census TIGER/Line 2026 places and counties",
+   "provider": "US Census Bureau",
+   "endpoint": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US federal)",
+   "storage": "baked once into layers-data/places",
+   "auth": "none",
+   "docs": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/",
+   "notes": "Bulk download, no API key. Baked into static files; the browser never calls this source.",
+   "provider_id": "prov-us_census_bureau",
+   "layers_ref": [
+    {
+     "id": "census-places"
+    }
+   ]
+  },
+  {
+   "id": "static-census-pl94171-2020",
+   "label": "2020 Census PL 94-171 Redistricting Data, P1 total population",
+   "provider": "US Census Bureau",
+   "endpoint": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US federal)",
+   "storage": "baked once into layers-data/places",
+   "auth": "none",
+   "docs": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/",
+   "notes": "Bulk download, no API key. Baked into static files; the browser never calls this source.",
+   "provider_id": "prov-us_census_bureau",
+   "layers_ref": [
+    {
+     "id": "census-places"
+    }
+   ]
+  },
+  {
+   "id": "static-census-acs5-b01003",
+   "label": "ACS 2020-2024 5-year, table B01003 (total population)",
+   "provider": "US Census Bureau",
+   "endpoint": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US federal)",
+   "storage": "baked once into layers-data/places",
+   "auth": "none",
+   "docs": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
+   "notes": "Bulk download, no API key. Baked into static files; the browser never calls this source.",
+   "provider_id": "prov-us_census_bureau",
+   "layers_ref": [
+    {
+     "id": "census-places"
+    }
+   ]
+  },
+  {
+   "id": "static-usgs-gnis-populated",
+   "label": "USGS GNIS Domestic Names, populated places",
+   "provider": "USGS",
+   "endpoint": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US federal)",
+   "storage": "baked once into layers-data/places",
+   "auth": "none",
+   "docs": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/",
+   "notes": "Bulk download, no API key. Baked into static files; the browser never calls this source.",
+   "provider_id": "prov-usgs",
+   "layers_ref": [
+    {
+     "id": "census-places"
+    }
+   ]
   }
  ]
 }

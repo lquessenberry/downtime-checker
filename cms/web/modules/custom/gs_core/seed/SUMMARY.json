@@ -1,7 +1,7 @@
 {
  "layer_groups": 22,
- "layers": 619,
- "sources": 316,
+ "layers": 620,
+ "sources": 320,
  "designators": 10,
  "simulators": 81,
  "historical_events": 4,
@@ -14,7 +14,7 @@
  "sources_by_mode": {
   "server_poll": 43,
   "client_direct": 38,
-  "static_build": 42,
+  "static_build": 46,
   "candidate": 170,
   "catalog_in_app": 12,
   "link_only": 9,
