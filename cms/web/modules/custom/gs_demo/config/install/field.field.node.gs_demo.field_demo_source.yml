@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_demo_source
+  - node.type.gs_demo
+  module:
+  - options
+id: node.gs_demo.field_demo_source
+field_name: field_demo_source
+entity_type: node
+bundle: gs_demo
+label: 'Data source'
+description: 'Which cached poller feed the scan reads (refreshed at most every 5 minutes, never a new scan). Falls back to the recorded snapshot.'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

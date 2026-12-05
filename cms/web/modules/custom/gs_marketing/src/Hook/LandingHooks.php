@@ -47,6 +47,7 @@ final class LandingHooks {
           'credits' => [],
           'scenes' => [],
           'replay' => [],
+          'demo' => NULL,
           'captions' => FALSE,
           'credits' => [],
           'scenes' => [],

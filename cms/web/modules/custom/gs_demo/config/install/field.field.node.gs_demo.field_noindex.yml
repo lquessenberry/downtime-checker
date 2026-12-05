@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_noindex
+  - node.type.gs_demo
+id: node.gs_demo.field_noindex
+field_name: field_noindex
+entity_type: node
+bundle: gs_demo
+label: Hide from search engines
+description: Tick for pages only reached from ads or email (adds noindex and leaves it out of the sitemap).
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

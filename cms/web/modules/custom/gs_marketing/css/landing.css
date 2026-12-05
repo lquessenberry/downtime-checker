@@ -1435,3 +1435,6 @@ html.gs-landing-html .gs-portal-form input[type="submit"] {
 .gs-landing__replay-rings[hidden] {
   display: none;
 }
+
+/* "Watch the demo" button (gs_demo). */
+.gs-landing a.gs-landing__demo { border-color: var(--gs-accent); color: var(--gs-accent); }

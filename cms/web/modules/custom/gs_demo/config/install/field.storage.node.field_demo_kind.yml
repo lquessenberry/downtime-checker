@@ -1,0 +1,29 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - options
+  - node
+  enforced:
+    module:
+    - gs_demo
+id: node.field_demo_kind
+field_name: field_demo_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: scan
+    label: 'Scan (cached data)'
+  - value: tour
+    label: 'Tour (baked views)'
+  - value: chain
+    label: 'Persona (chains demos)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

@@ -49,6 +49,7 @@
       {% endif %}
       <div class="gs-landing__actions">
         {% if cta %}{{ cta }}{% endif %}
+        {% if demo %}<a class="gs-landing__btn gs-landing__btn--ghost gs-landing__demo" href="{{ demo.url }}" data-gs-demo-link>{{ demo.label }}</a>{% endif %}
         {% if secondary %}{{ secondary }}{% endif %}
       </div>
       {% if chips %}

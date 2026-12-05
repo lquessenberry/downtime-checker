@@ -57,6 +57,9 @@ $DRUSH en gs_preview -y >/dev/null 2>&1
 echo "gs_preview enabled"
 $DRUSH en gs_rag -y >/dev/null 2>&1
 echo "gs_rag enabled"
+# Demos: /demo/<name> (outages scan first), persona landings and demos for every persona.
+$DRUSH en gs_demo -y >/dev/null 2>&1
+echo "gs_demo enabled"
 # Anonymous read access for the public, read-only API.
 $DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
 $DRUSH php:eval '

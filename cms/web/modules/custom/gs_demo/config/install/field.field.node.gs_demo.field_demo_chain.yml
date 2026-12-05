@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_demo_chain
+  - node.type.gs_demo
+id: node.gs_demo.field_demo_chain
+field_name: field_demo_chain
+entity_type: node
+bundle: gs_demo
+label: 'Chain'
+description: 'Persona demos only: demo machine names to play in order, comma separated (for example outages, hazards).'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,121 @@
+{#
+/**
+ * @file
+ * Guided demo. The map, markers and summary are real markup from the cached
+ * (or recorded) data, so the first paint is the result and the page reads
+ * without JavaScript. demo.js replays it as a sweep, step by step. The demo
+ * never starts a scan: it plays what the poller already cached.
+ */
+#}
+{% set labels = legend|default(['Up', 'Slow or partial', 'Down']) %}
+<article class="gs-landing gs-demo gs-demo--{{ kind }}" data-gs-demo data-gs-demo-config="{{ config|json_encode|e('html_attr') }}" data-gs-demo-state="poster">
+  <header class="gs-demo__head">
+    <p class="gs-landing__eyebrow"><span class="gs-landing__live" aria-hidden="true"></span>{% if kind == 'chain' %}{{ 'Your demo'|t }}{% elseif kind == 'tour' %}{{ 'Guided tour'|t }}{% elseif history %}{{ 'Historic replay'|t }}{% else %}{{ 'Scan demo'|t }}{% endif %}</p>
+    <h1 class="gs-demo__title">{{ headline }}</h1>
+    {% if lede %}<div class="gs-demo__lede">{{ lede|raw }}</div>{% endif %}
+    <div class="gs-landing__actions">
+      {% if cta %}<a class="gs-landing__btn gs-landing__cta" href="{{ cta.url }}">{{ cta.label }}</a>{% endif %}
+      {% if landing %}<a class="gs-landing__btn gs-landing__btn--ghost" href="{{ landing }}">{{ 'About this view'|t }}</a>{% endif %}
+    </div>
+  </header>
+
+  <section class="gs-demo__stage" aria-label="{{ 'Demo player'|t }}">
+    <div class="gs-demo__map">
+      {% if first_poster %}
+        <picture class="gs-demo__poster is-on" data-gs-demo-poster{% if first_poster.lqip %} style="background-image:url('{{ first_poster.lqip }}')"{% endif %}>
+          {% if first_poster.avif %}<source type="image/avif" srcset="{{ first_poster.avif }}">{% endif %}
+          <img src="{{ first_poster.webp }}" alt="" width="1600" height="900" decoding="async" fetchpriority="high">
+        </picture>
+      {% endif %}
+      {% if kind != 'tour' %}
+        <svg class="gs-demo__svg" data-gs-demo-svg viewBox="{{ viewbox }}" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="gs-demo-maptitle">
+          <title id="gs-demo-maptitle">{{ 'Map of the demo results. Coloured dots are items that are slow, partial or down.'|t }}</title>
+          <image href="{{ map }}" x="0" y="0" width="1000" height="500" preserveAspectRatio="none"/>
+          <g class="gs-demo__marks" data-gs-demo-marks>
+            {% for m in marks %}<circle class="gs-demo__mk s{{ m.s }}" cx="{{ m.x }}" cy="{{ m.y }}"/>{% endfor %}
+            {% for r in rings %}<g class="gs-demo__rings" transform="translate({{ r.x }} {{ r.y }})">{% for i in 1..r.n %}<circle class="gs-demo__ring" r="{{ i * 1.4 }}"/>{% endfor %}</g>{% endfor %}
+          </g>
+          <g class="gs-demo__pulses" data-gs-demo-pulses aria-hidden="true"></g>
+          <rect class="gs-demo__sweep" data-gs-demo-sweep x="-40" y="0" width="40" height="500" aria-hidden="true"/>
+        </svg>
+      {% endif %}
+      <p class="gs-demo__badge" data-gs-demo-badge>
+        {% if history %}{{ 'Documented history, cited below'|t }}{% elseif recorded %}{{ 'Recorded snapshot'|t }}{% elseif kind == 'tour' %}{{ 'Baked views of the live globe'|t }}{% else %}{{ 'Cached poller data'|t }}{% endif %}
+      </p>
+      <p class="gs-demo__caption" data-gs-demo-caption aria-live="polite"></p>
+    </div>
+
+    <div class="gs-demo__panel">
+      <ol class="gs-demo__steps" data-gs-demo-steps>
+        {% if kind == 'chain' %}
+          {% for c in config.chain %}
+            <li><button type="button" data-gs-demo-go="{{ loop.index0 }}"><span class="gs-demo__stepn">{{ loop.index }}</span><span>{{ c.label }}{% if c.lead %}<small>{{ c.lead }}</small>{% endif %}</span></button></li>
+          {% endfor %}
+        {% else %}
+          {% for s in config.steps %}
+            <li><button type="button" data-gs-demo-go="{{ loop.index0 }}"><span class="gs-demo__stepn">{{ loop.index }}</span><span>{{ s.label }}</span></button></li>
+          {% endfor %}
+        {% endif %}
+      </ol>
+      {% if kind != 'tour' %}
+        <div class="gs-demo__progress" role="progressbar" aria-label="{{ 'Replay progress'|t }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-gs-demo-progress><span data-gs-demo-bar></span></div>
+        <p class="gs-demo__now" data-gs-demo-now></p>
+        <dl class="gs-demo__counts" data-gs-demo-counts>
+          {% if not history %}
+            <div class="s0"><dt>{{ labels[0] }}</dt><dd data-gs-demo-count="0">{{ summary.up|default(0)|number_format }}</dd></div>
+            <div class="s1"><dt>{{ labels[1] }}</dt><dd data-gs-demo-count="1">{{ summary.degraded|default(0)|number_format }}</dd></div>
+          {% endif %}
+          <div class="s2"><dt>{{ labels[2] }}</dt><dd data-gs-demo-count="2">{{ summary.down|default(0)|number_format }}</dd></div>
+        </dl>
+        <ul class="gs-demo__ticker" data-gs-demo-ticker aria-hidden="true"></ul>
+      {% endif %}
+      <div class="gs-demo__controls">
+        <button type="button" class="gs-landing__control" data-gs-demo-act="play" aria-pressed="false">{{ 'Play'|t }}</button>
+        <button type="button" class="gs-landing__control" data-gs-demo-act="next">{{ 'Next step'|t }}</button>
+        <button type="button" class="gs-landing__control" data-gs-demo-act="summary">{{ 'Skip to summary'|t }}</button>
+        {% if app %}<a class="gs-landing__control" href="{{ app }}">{{ 'Open the live globe'|t }}</a>{% endif %}
+      </div>
+      <p class="gs-demo__status" data-gs-demo-status role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="gs-demo__summary" data-gs-demo-summary aria-labelledby="gs-demo-summary-title">
+    <h2 id="gs-demo-summary-title">{{ 'Summary'|t }}</h2>
+    {% if summary %}
+      <p class="gs-demo__totals" data-gs-demo-totals>
+        {% if history %}
+          {{ summary.total }} {{ 'documented damage zones'|t }}
+        {% else %}
+          {{ summary.total|number_format }} {{ 'items'|t }}: {{ summary.up|number_format }} {{ labels[0]|lower }}, {{ summary.degraded|number_format }} {{ labels[1]|lower }}, {{ summary.down|number_format }} {{ labels[2]|lower }}.
+        {% endif %}
+        {% if updated %}<span class="gs-demo__updated">{{ 'Data from'|t }} <time datetime="{{ updated }}">{{ updated|date('j M Y, H:i') }} UTC</time>.</span>{% endif %}
+      </p>
+      <ul class="gs-demo__notes" data-gs-demo-notes>{% for n in summary.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+    {% endif %}
+    <div class="gs-demo__cols">
+      <div><h3>{{ 'By region or group'|t }}</h3><ol class="gs-demo__groups" data-gs-demo-groups></ol></div>
+      <div><h3>{{ 'Timeline'|t }}</h3><ol class="gs-demo__timeline" data-gs-demo-timeline></ol></div>
+      <div>
+        <h3>{{ 'Sources'|t }}</h3>
+        <ul class="gs-demo__sources" data-gs-demo-sources>
+          {% for s in sources %}<li>{% if s.url %}<a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}{% if s.credit %}<span>{{ s.credit }}</span>{% endif %}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% if body %}<div class="gs-demo__body">{{ body|raw }}</div>{% endif %}
+    <p class="gs-demo__fine">{{ 'This demo replays data the Global Status poller already cached (refreshed at most every 5 minutes). It never starts a scan or calls a source for you. When the cache does not answer, a recorded snapshot is shown and labelled.'|t }}</p>
+  </section>
+
+  {% if related %}
+    <nav class="gs-landing__switch gs-demo__related" aria-label="{{ 'More demos'|t }}">
+      {% for r in related %}<a href="{{ r.url }}"{% if r.current %} aria-current="page"{% endif %}>{{ r.label }}</a>{% endfor %}
+    </nav>
+  {% endif %}
+  <footer class="gs-landing__foot gs-demo__foot">
+    <div>
+      <p class="gs-landing__eyebrow">{{ 'Next'|t }}</p>
+      <p class="gs-landing__foot-line">{{ 'See it live on the full globe, with every layer.'|t }}</p>
+    </div>
+    {% if cta %}<a class="gs-landing__btn gs-landing__cta" href="{{ cta.url }}">{{ cta.label }}</a>{% endif %}
+  </footer>
+</article>
