@@ -211,10 +211,33 @@
     },
   };
 
-  root.GsaLiveFeeds = { points, shapes, lines };
+  // AVIATION ACCIDENTS (NTSB): aviation-incidents.js is fetched on first toggle only.
+  let avScript = null;
+  function aviationModule() {
+    if (root.GsaAviation) return Promise.resolve(root.GsaAviation.loader);
+    if (!avScript) {
+      avScript = new Promise((resolve, reject) => {
+        const el = document.createElement("script");
+        el.src = "/aviation-incidents.js?v=20261205av1";
+        el.async = true;
+        el.onload = () => (root.GsaAviation ? resolve(root.GsaAviation.loader) : reject(new Error("aviation module missing")));
+        el.onerror = () => { avScript = null; reject(new Error("could not load the aviation module")); };
+        document.head.appendChild(el);
+      });
+    }
+    return avScript;
+  }
+  const aviation = {
+    async add(L, s, api, token) { return (await aviationModule()).add(L, s, api, token); },
+    remove(L, s, api) { if (root.GsaAviation) root.GsaAviation.loader.remove(L, s, api); },
+    popupHtml(item, opts, api) { return root.GsaAviation ? root.GsaAviation.popupHtml(item, opts, api) : ""; },
+  };
+
+  root.GsaLiveFeeds = { points, shapes, lines, aviation };
   if (root.GsaExtraLayers) {
     root.GsaExtraLayers.register("points", points);
     root.GsaExtraLayers.register("shapes", shapes);
     root.GsaExtraLayers.register("lines", lines);
+    root.GsaExtraLayers.register("aviation-history", aviation);
   }
 })(window);

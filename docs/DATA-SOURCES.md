@@ -37,6 +37,16 @@ node scripts/refresh_static_data.mjs all
 Actions: **Refresh static data** (`workflow_dispatch` + cron). Cron only fires from
 the repository **default branch**. The fork default is `feat/globalstatus-prod`.
 
+## Aviation accidents and incidents (NTSB, baked + daily)
+
+| Dataset | Records | Upstream | Cadence | Notes |
+| --- | --- | --- | --- | --- |
+| `layers-data/aviation/yYYYY.json` | 79,320 mapped events, 1982-2026 (avall.mdb 28,081 of 31,551 events; Pre2008.mdb 51,239 of 62,994) | [NTSB avdata](https://data.ntsb.gov/avdata) `avall.zip` (dated 1 Dec 2026), `Pre2008.zip` | Re-bake by hand: `scripts/aviation/build_ntsb_history.py` | Public domain. Events with no coordinates are counted, not mapped. Operator shown only for commercial / public operating rules. |
+| `layers-data/aviation/index.json` | Yearly counts 1962-2026 | Same, plus `PRE1982.zip` (87,038 records, 1962-1981, one per aircraft) | With the bake | PRE1982 has no coordinates: chart only. 1962-1963 are partial. |
+| `/api/aviation/recent` | NTSB weekly updates since the bake | `upDDMON.zip` files on [NTSB avdata](https://data.ntsb.gov/avdata) | Poller, at most once a day (6 h after a failure) | `aviation-lib.php` runs `deploy/frankenphp/aviation/ntsb_recent.py` (mdbtools). Browsers never call NTSB. |
+| FAA preliminary accident and incident notices | not ingested | [faa.gov preliminary data](https://www.faa.gov/data_research/accident_incident/preliminary_data) (CSV on explore.dot.gov) | n/a | explore.dot.gov answered 403 to this server on 5 Dec 2026. Credited, not used. |
+| FAA Accident/Incident Data System (AIDS) | not ingested | [ASIAS AIDS](https://asip.faa.gov/explore/aids/search) | n/a | Incidents only, no coordinates, no documented bulk download. Credited, not used. |
+
 ## Live (do not cron into git)
 
 | Layer | Upstream | Poll | Why not git |
