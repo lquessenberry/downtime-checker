@@ -50,6 +50,49 @@
     if (a === b) return fmtInt(a);
     return fmtInt(a) + "–" + fmtInt(b);
   }
+  // Text for a deaths/injuries range. Never a bare blank: says estimating / unavailable / under 1.
+  function rangeStr(run, c, lo, hi) {
+    if (run.popStatus === "error") return "Unavailable";
+    if (run.popStatus === "loading" && !(c.people > 0)) return "Estimating…";
+    if (hi >= 1) return rangeText(lo, hi);
+    if (hi >= 0.1) return "0–1";
+    if (hi > 0) return "Under 1";
+    return "0";
+  }
+  function oneStr(run, c, v) {
+    if (run.popStatus === "error") return "Unavailable";
+    if (run.popStatus === "loading" && !(c.people > 0)) return "Estimating…";
+    if (v > 0 && v < 1) return "Under 1";
+    return fmtInt(nice(v));
+  }
+  function peopleStr(run, c) {
+    if (run.popStatus === "error") return "Unavailable";
+    if (run.popStatus === "loading" && !(c.people > 0)) return "Estimating…";
+    return fmtInt(nice(c.people));
+  }
+  function usdStr(run, c) {
+    if (run.popStatus === "error") return "Unavailable";
+    if (run.popStatus === "loading" && !(c.people > 0)) return "Estimating…";
+    return usdRange(c.usdLo, c.usdHi);
+  }
+  function usdShort(lo, hi) {
+    var u = hi >= 1e9 ? [1e9, "B"] : hi >= 1e6 ? [1e6, "M"] : [1e3, "K"];
+    var f = function (x) { var v = x / u[0]; return v >= 10 ? String(Math.round(v)) : String(Math.round(v * 10) / 10); };
+    if (!(hi > 0)) return "$0";
+    var a = f(lo), b = f(hi);
+    return "$" + (a === b ? a : a + "–" + b) + u[1];
+  }
+  function pctText(x) { var p = x * 100; return p < 0.1 ? "<0.1%" : p < 10 ? p.toFixed(1) + "%" : Math.round(p) + "%"; }
+  // When fewer than one death is expected, give the chance of any death (Poisson, from the expected range).
+  function chanceRange(c) {
+    if (!(c.dHi < 1)) return "";
+    var lo = pctText(1 - Math.exp(-c.dLo)), hi = pctText(1 - Math.exp(-c.dHi));
+    return lo === hi ? "about " + hi : lo + " to " + hi;
+  }
+  function chanceText(c) {
+    var r = chanceRange(c);
+    return r ? "Fewer than 1 death expected here: chance of any death is " + r + "." : "";
+  }
   function usd(n) {
     if (!(n > 0)) return "$0";
     if (n >= 1e9) return "$" + (Math.round(n / 1e8) / 10).toLocaleString("en-US") + " billion";
@@ -337,6 +380,246 @@
     return c;
   }
 
+  // ------------------------------------------------------------------ storm look (procedural, no imagery)
+  // The tornado is drawn as a few pre-baked frames of one sprite: rain curtain, wall cloud, a
+  // tapered rotating funnel, a dust skirt and a field of orbiting, lofted debris. The frames loop
+  // seamlessly (every orbit and stripe repeats once per loop), so animating is just flipping frames.
+  var FX = { key: "", frames: null, coll: null, bbs: [], idx: -1, W: 320, H: 300, Q: 1, fps: 14, scale: 1, footY: 262, funH: 168 };
+  function fxQ() { return isPhone() ? 0.625 : 1; }
+  function sizeNorm(widthM) { return clamp(Math.log(Math.max(20, widthM) / 46) / Math.log(1650 / 46), 0, 1); }
+  function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function puffSprite(rgb) {
+    var key = "puff" + rgb.join(",");
+    if (tex[key]) return tex[key];
+    var c = document.createElement("canvas"); c.width = c.height = 64;
+    var g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, "rgba(" + rgb.join(",") + ",1)");
+    gr.addColorStop(0.45, "rgba(" + rgb.join(",") + ",0.55)");
+    gr.addColorStop(1, "rgba(" + rgb.join(",") + ",0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    tex[key] = c;
+    return c;
+  }
+  // Funnel half-width at fraction t (0 = cloud base, 1 = ground).
+  function funnelShape(ef, s) {
+    var top = 16 + 46 * s + ef * 1.5;
+    var bot = top * (0.1 + 0.5 * Math.pow(s, 1.1));
+    var pw = 1.5 + (1 - s) * 1.5;
+    return { top: top, bot: bot, hw: function (t) { return bot + (top - bot) * Math.pow(1 - t, pw); } };
+  }
+  function funnelCanvas(ef, s, j, N, Q, fx) {
+    var sh = funnelShape(ef, s), fw = Math.ceil((sh.top * 2 + 60) * Q), fh = Math.ceil((fx.funH + 8) * Q);
+    var c = document.createElement("canvas"); c.width = fw; c.height = fh;
+    var g = c.getContext("2d"), img = g.createImageData(fw, fh), d = img.data;
+    var ph = 2 * Math.PI * j / N, cxMid = fw / 2, sway = (7 + 14 * (1 - s)) * Q, dark = 0.45 + 0.07 * ef + 0.2 * s;
+    var seed = 77 + ef * 13;
+    function vn(x, y) { var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      function h(a, b) { var n = Math.sin(a * 127.1 + b * 311.7 + seed) * 43758.5453; return n - Math.floor(n); }
+      var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      return (h(xi, yi) * (1 - u) + h(xi + 1, yi) * u) * (1 - v) + (h(xi, yi + 1) * (1 - u) + h(xi + 1, yi + 1) * u) * v; }
+    for (var y = 0; y < fh; y += 1) {
+      var t = clamp(y / (fh - 1), 0, 1);
+      var hw = sh.hw(t) * Q;
+      var cx = cxMid + sway * Math.pow(t, 1.5) * Math.sin(ph + t * 2.4) + 4 * Q * (1 - t) * Math.sin(ph * 2);
+      var g1 = 0.16 + 0.84 * t;
+      for (var x = 0; x < fw; x += 1) {
+        var u = (x + 0.5 - cx) / hw;
+        var rag = (vn(x * 0.18 / Q, y * 0.12 / Q + j * 0.0) - 0.5) * (0.28 + 0.3 * t);
+        var e = Math.abs(u) + rag;
+        if (e > 1.05) continue;
+        var a = 1 - smooth(0.74, 1.0, e);
+        if (a <= 0.01) continue;
+        var uc = clamp(u, -1, 1), th = Math.asin(uc);
+        var stripe = 0.5 + 0.5 * Math.sin(3 * (th + ph) + t * 7.5 + vn(th * 2 + 4, t * 6) * 3.2);
+        var lam = Math.sqrt(1 - uc * uc);
+        var lit = 0.52 + 0.48 * lam, side = 1 + 0.16 * uc;
+        var b = (0.74 + 0.36 * stripe) * lit * side;
+        var m = Math.min(0.92, Math.pow(t, 1.9) * dark * 1.6 + 0.08 * (1 - lam));
+        var r = 224 * b, gg = 229 * b, bl = 236 * b;
+        r = r * (1 - m) + 62 * m; gg = gg * (1 - m) + 52 * m; bl = bl * (1 - m) + 46 * m;
+        var k = (y * fw + x) * 4;
+        d[k] = clamp(r, 0, 255); d[k + 1] = clamp(gg, 0, 255); d[k + 2] = clamp(bl, 0, 255);
+        d[k + 3] = Math.round(255 * a * 0.97 * smooth(0, 0.14, t) * (1 - 0.85 * smooth(0.9, 1, t)));
+      }
+    }
+    g.putImageData(img, 0, 0);
+    return { canvas: c, w: fw, h: fh };
+  }
+  function particleSet(ef, s, Q, phone) {
+    var rnd = seeded(9100 + ef * 31 + Math.round(s * 10));
+    var n = Math.round((70 + 55 * ef + 40 * s) * (phone ? 0.4 : 1));
+    n = Math.min(n, phone ? 140 : 380);
+    var list = [], lift = 0.28 + 0.12 * ef;
+    for (var i = 0; i < n; i += 1) {
+      var type = rnd() < 0.5 ? 0 : rnd() < 0.78 ? 1 : 2;
+      list.push({
+        type: type, k: 1 + Math.floor(rnd() * 3), a0: rnd() * 6.283, hf: Math.pow(rnd(), 1.3) * Math.min(1, lift), rm: 1 + rnd() * 0.55,
+        m: 1 + Math.floor(rnd() * 2), p2: rnd(), amp: (0.05 + rnd() * 0.22) * Math.min(1, lift + 0.2), size: type === 0 ? 3 + rnd() * 7 : 1.0 + rnd() * 1.9,
+        tint: Math.floor(rnd() * 3), spin: rnd() * 6.283, alpha: type === 0 ? 0.4 + rnd() * 0.35 : 0.9
+      });
+    }
+    return list;
+  }
+  var DUST = [[132, 112, 90], [96, 84, 72], [168, 158, 146]];
+  var CHUNK = ["#2b2420", "#5a4630", "#3a3a3a"];
+  function bakeFrames(ef, s) {
+    var phone = isPhone(), Q = fxQ(), N = phone ? 10 : 16;
+    var fx = { funH: FX.funH, footY: FX.footY };
+    var W = Math.round(FX.W * Q), H = Math.round(FX.H * Q), cx = FX.W / 2, foot = FX.footY, top = foot - FX.funH;
+    var sh = funnelShape(ef, s), parts = particleSet(ef, s, Q, phone);
+    var skirtN = phone ? 9 : 16, baseR = Math.min(84, 30 + 52 * s + ef * 2), capDust = 0.28 + 0.07 * ef;
+    var frames = [], cloudN = phone ? 14 : 26, rnd = seeded(555 + ef);
+    var lumps = [], i;
+    for (i = 0; i < cloudN; i += 1) lumps.push({ a: rnd() * 6.283, rx: 0.35 + rnd() * 0.65, r: 34 + rnd() * 30, dy: (rnd() - 0.5) * 18, k: rnd() < 0.7 ? 1 : 2, tone: rnd() });
+    var streaks = [], sN = phone ? 34 : 64;
+    for (i = 0; i < sN; i += 1) streaks.push({ x: (rnd() - 0.5) * 2, len: 0.45 + rnd() * 0.55, a: 0.07 + rnd() * 0.14, w: 0.8 + rnd() * 1.4, dash: 9 + rnd() * 10 });
+    for (var j = 0; j < N; j += 1) {
+      var c = document.createElement("canvas"); c.width = W; c.height = H;
+      var g = c.getContext("2d"); g.scale(Q, Q);
+      var ph = 2 * Math.PI * j / N;
+      // 1. rain curtain / wall under the storm (drawn on its own layer so its edges can be feathered)
+      var wallW = Math.min(104, 70 + 40 * s), wallTop = top - 22;
+      var lay = FX.layer || (FX.layer = document.createElement("canvas"));
+      lay.width = W; lay.height = H;
+      var lg = lay.getContext("2d"); lg.setTransform(Q, 0, 0, Q, 0, 0); lg.clearRect(0, 0, FX.W, FX.H);
+      var gr = lg.createLinearGradient(0, wallTop, 0, foot);
+      gr.addColorStop(0, "rgba(44,52,64,0.0)"); gr.addColorStop(0.16, "rgba(50,58,70,0.6)"); gr.addColorStop(0.7, "rgba(92,102,114,0.36)"); gr.addColorStop(1, "rgba(150,158,166,0.3)");
+      lg.beginPath(); lg.moveTo(cx - wallW * 0.7, wallTop); lg.lineTo(cx + wallW * 0.7, wallTop); lg.lineTo(cx + wallW * 1.15, foot + 10); lg.lineTo(cx - wallW * 1.15, foot + 10); lg.closePath();
+      lg.fillStyle = gr; lg.fill();
+      lg.lineCap = "round";
+      streaks.forEach(function (st2, q) {
+        var xx = cx + st2.x * wallW * 1.0, y0 = wallTop + 12, y1 = y0 + (foot - y0) * st2.len;
+        lg.strokeStyle = "rgba(196,206,218," + (st2.a * (1 - Math.abs(st2.x) * 0.5)).toFixed(3) + ")";
+        lg.lineWidth = st2.w; lg.setLineDash([st2.dash, st2.dash * 0.9]);
+        lg.lineDashOffset = -(j / N) * st2.dash * 1.9 * Math.round(1 + (q % 2));
+        lg.beginPath(); lg.moveTo(xx, y0); lg.lineTo(xx + 12 * st2.len, y1); lg.stroke();
+      });
+      lg.setLineDash([]);
+      lg.globalCompositeOperation = "destination-in";
+      var hg = lg.createLinearGradient(cx - wallW * 1.2, 0, cx + wallW * 1.2, 0);
+      hg.addColorStop(0, "rgba(0,0,0,0)"); hg.addColorStop(0.28, "rgba(0,0,0,1)"); hg.addColorStop(0.72, "rgba(0,0,0,1)"); hg.addColorStop(1, "rgba(0,0,0,0)");
+      lg.fillStyle = hg; lg.fillRect(0, 0, FX.W, FX.H);
+      var vg = lg.createLinearGradient(0, foot - 36, 0, foot + 16);
+      vg.addColorStop(0, "rgba(0,0,0,1)"); vg.addColorStop(1, "rgba(0,0,0,0)");
+      lg.fillStyle = vg; lg.fillRect(0, foot - 36, FX.W, 60);
+      lg.globalCompositeOperation = "source-over";
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(lay, 0, 0); g.restore();
+      // 2. wall cloud: dark lumps circling the funnel top, flattened so it reads as a base
+      lumps.forEach(function (L) {
+        var a = L.a - L.k * ph;
+        var x = cx + Math.cos(a) * (40 + 52 * s) * L.rx, y = top - 6 + Math.sin(a) * 15 * L.rx + L.dy * 0.4;
+        var rr = (L.r + 8 * s) * (1 + 0.1 * Math.sin(a));
+        var spr = puffSprite(L.tone < 0.5 ? [58, 65, 76] : L.tone < 0.85 ? [84, 92, 104] : [120, 128, 140]);
+        g.globalAlpha = 0.32 + 0.2 * (1 - L.tone);
+        g.drawImage(spr, x - rr, y - rr * 0.62, rr * 2, rr * 1.24);
+      });
+      g.globalAlpha = 1;
+      // 3. back half of debris and dust
+      var drawP = function (P, front) {
+        var a = P.a0 + P.k * ph;
+        var sa = Math.sin(a);
+        if ((sa >= 0) !== front) return;
+        var hf = clamp(P.hf + P.amp * (0.5 - 0.5 * Math.cos(2 * Math.PI * (P.m * j / N + P.p2))), 0, 1);
+        var hh = hf * FX.funH;
+        var r = Math.min(cx - 14, (sh.hw(1 - hf * 0.9) + 6 + (baseR - sh.bot) * 0.35 * (1 - hf)) * P.rm * (1 + 0.45 * hf));
+        var x = cx + Math.cos(a) * r + (4 * (1 - hf)) * Math.sin(ph), y = foot - hh + sa * r * 0.28;
+        var z = 1 + 0.25 * sa;
+        if (P.type === 0) {
+          var sz = P.size * z * (1 + 0.5 * hf), spr = puffSprite(DUST[P.tint]);
+          g.globalAlpha = P.alpha * (0.85 - 0.3 * hf); g.drawImage(spr, x - sz, y - sz, sz * 2, sz * 2);
+        } else {
+          g.globalAlpha = P.alpha; g.save(); g.translate(x, y); g.rotate(P.spin + P.k * ph * 2);
+          g.fillStyle = P.type === 1 ? CHUNK[P.tint] : "#d9d4c8";
+          var q = P.size * z; g.fillRect(-q, -q * 0.5, q * 2, q); g.restore();
+        }
+      };
+      parts.forEach(function (P) { drawP(P, false); });
+      var puffRing = function (front) {
+        for (var q = 0; q < skirtN * 2; q += 1) {
+          var tier = q % 2, a = (q >> 1) / skirtN * 6.283 + ph * 1 + tier * 0.4;
+          var sa = Math.sin(a); if ((sa >= 0) !== front) continue;
+          var rr = baseR * (tier ? 0.72 : 1);
+          var x = cx + Math.cos(a) * rr, y = foot + 4 + sa * rr * 0.3 - tier * (14 + 10 * s);
+          var pr = (20 + 22 * s) * (tier ? 0.85 : 1) * (1 + 0.15 * sa);
+          g.globalAlpha = Math.min(0.85, (tier ? 0.34 : 0.5) * capDust * 2.4 * Math.min(1.2, 0.7 + 0.1 * ef));
+          g.drawImage(puffSprite(DUST[(q >> 1) % 3 === 2 ? 2 : (q % 4 === 0 ? 0 : 1)]), x - pr, y - pr * 0.7, pr * 2, pr * 1.4);
+        }
+      };
+      puffRing(false);
+      // 4. funnel
+      var f = funnelCanvas(ef, s, j, N, Q, fx);
+      g.globalAlpha = 1;
+      g.drawImage(f.canvas, cx - f.w / (2 * Q), top, f.w / Q, f.h / Q);
+      // 5. front debris and dust skirt
+      puffRing(true);
+      // Dense dust where the funnel meets the ground.
+      for (var q2 = 0; q2 < 3; q2 += 1) {
+        var ga = ph * (q2 + 1) + q2 * 2.1, gx = cx + Math.cos(ga) * baseR * 0.3, gy = foot + 2 + Math.sin(ga) * 5;
+        var gp = (26 + 26 * s) * (1 - q2 * 0.15);
+        g.globalAlpha = 0.5 * Math.min(1, 0.55 + 0.09 * ef);
+        g.drawImage(puffSprite(DUST[1]), gx - gp, gy - gp * 0.6, gp * 2, gp * 1.2);
+      }
+      parts.forEach(function (P) { drawP(P, true); });
+      g.globalAlpha = 1;
+      frames.push(c);
+    }
+    return frames;
+  }
+  function fxKey(run) { var s = sizeNorm(run.widthM); return run.ef + ":" + Math.round(s * 6) + ":" + (isPhone() ? "p" : "d") ; }
+  function fxBuild(run) {
+    var v = viewer(), C = root.Cesium;
+    fxClear();
+    if (!v || !C || !run) return;
+    var s = Math.round(sizeNorm(run.widthM) * 6) / 6;
+    FX.Q = fxQ(); FX.fps = isPhone() ? 10 : 14;
+    FX.frames = bakeFrames(run.ef, s);
+    FX.key = fxKey(run);
+    FX.coll = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
+    FX.bbs = FX.frames.map(function (cv) {
+      return FX.coll.add({ image: cv, show: false, verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY, position: cart(run.pts[0]) });
+    });
+    FX.idx = -1;
+    FX.bbs[0].show = true; FX.idx = 0;
+    if (!FX.post) { FX.post = v.scene.postRender.addEventListener(function () { updateLabelPos(); }); }
+  }
+  function fxClear() {
+    var v = viewer();
+    if (FX.coll && v) { try { v.scene.primitives.remove(FX.coll); } catch (e) {} }
+    FX.coll = null; FX.bbs = []; FX.frames = null; FX.idx = -1; FX.key = "";
+  }
+  // Pixel size of the sprite on screen: sized by real funnel size, with a floor so it stays readable.
+  function fxScale(run, p) {
+    var v = viewer(), C = root.Cesium;
+    var phone = isPhone(), s = sizeNorm(run.widthM);
+    var minPx = (phone ? 74 : 124) + run.ef * (phone ? 6 : 10), maxPx = phone ? 170 : 280;
+    var px = minPx;
+    try {
+      var bs = new C.BoundingSphere(cart(p), 1);
+      var mpp = v.camera.getPixelSize(bs, v.canvas.clientWidth, v.canvas.clientHeight);
+      if (mpp > 0) px = clamp((900 + 900 * s + run.widthM * 0.6) / mpp, minPx, maxPx);
+    } catch (e) {}
+    FX.px = px;
+    return px / (FX.funH * FX.Q);
+  }
+  function fxUpdate(now) {
+    var run = st.run;
+    if (!run || !FX.bbs.length) return;
+    var N = FX.bbs.length, idx = Math.floor(now / (1000 / FX.fps)) % N;
+    var p = pointAt(run, st.t), pos = cart(p), sc = fxScale(run, p);
+    for (var i = 0; i < N; i += 1) {
+      var on = i === idx;
+      if (FX.bbs[i].show !== on) FX.bbs[i].show = on;
+    }
+    var b = FX.bbs[idx];
+    b.position = pos; b.scale = sc;
+    // The sprite's ground contact is above its bottom edge (the dust skirt hangs below it): drop it to the ground point.
+    if (!FX.off) FX.off = new root.Cesium.Cartesian2(0, 0);
+    FX.off.y = (FX.H - FX.footY) * sc * FX.Q; b.pixelOffset = FX.off;
+    FX.scale = sc;
+    FX.idx = idx;
+  }
+
   // ------------------------------------------------------------------ drawing
   function ensureSource() {
     var v = viewer(), C = root.Cesium;
@@ -386,7 +669,7 @@
     }));
     requestRender();
   }
-  function clearRunEnts() { removeEnts(st.runEnts); removeEnts(st.cloudEnts); st.marker = null; st.drawChunks = []; }
+  function clearRunEnts() { removeEnts(st.runEnts); removeEnts(st.cloudEnts); st.marker = null; st.drawChunks = []; fxClear(); var ml = $("tn-map-label"); if (ml) ml.hidden = true; }
   function drawRun() {
     var C = root.Cesium, src = ensureSource(), run = st.run;
     clearRunEnts();
@@ -432,13 +715,15 @@
     var here = function () { var p = pointAt(run, st.t); return cart(p); };
     st.marker = src.entities.add({
       position: new C.CallbackProperty(here, false),
-      billboard: { image: funnelTex(), width: 34, height: 46, verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY },
-      label: { text: "EF" + run.ef, font: "bold 12px IBM Plex Mono, monospace", fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, -52), heightReference: C.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      // Nearly invisible: it only gives the tornado a click target. The visible funnel is the baked sprite.
+      billboard: { image: funnelTex(), width: 64, height: 96, color: C.Color.WHITE.withAlpha(0.02), verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY },
       _tn: { type: "marker" }
     });
     st.runEnts.push(st.marker);
     drawClouds();
+    fxBuild(run);
     paintProgress();
+    ensureLoop();
   }
   // Storm clouds: a few procedural cloud sprites that swirl (counter-clockwise, like a
   // Northern Hemisphere supercell; clockwise south of the equator) around the tornado and move with it.
@@ -478,7 +763,7 @@
     });
     ensureLoop();
   }
-  function paintProgress() {
+  function paintProgress(noRender) {
     var run = st.run;
     if (!run || !st.drawChunks) return;
     var target = st.t * run.km;
@@ -487,7 +772,7 @@
       var on = st.t > 0 && c.km0 < target;
       if (on !== c.shown) { c.shown = on; c.ents.forEach(function (e) { e.show = on; }); }
     }
-    requestRender();
+    if (!noRender) requestRender();
   }
 
   // ------------------------------------------------------------------ animation
@@ -496,6 +781,7 @@
     if (st.raf) return;
     st.last = performance.now();
     var lastPaint = 0;
+    var lastDraw = 0;
     var tick = function (now) {
       st.raf = 0;
       if (!st.on || !st.run) return;
@@ -504,12 +790,13 @@
       if (st.playing) {
         st.t = Math.min(1, st.t + dt * st.speed / durationMs(st.run));
         if (st.t >= 1) st.playing = false;
-        paintProgress();
+        paintProgress(true);
         if (now - lastPaint > 120 || !st.playing) { lastPaint = now; renderLive(); }
       }
-      requestRender();
-      // Keep going while playing or while clouds swirl.
-      if (st.playing || st.cloudEnts.length) st.raf = requestAnimationFrame(tick);
+      // Draw at most ~30 fps (20 on phones): the sprite, clouds and counters all move on this beat.
+      if (now - lastDraw >= (isPhone() ? 50 : 30)) { lastDraw = now; fxUpdate(now); requestRender(); }
+      // The funnel keeps spinning while paused, so the loop runs for as long as a run is on screen.
+      st.raf = requestAnimationFrame(tick);
     };
     st.raf = requestAnimationFrame(tick);
   }
@@ -540,6 +827,8 @@
     drawRun();
     flyToRun(run);
     renderHud();
+    // The live counter sits low in the panel on short screens: bring it into view.
+    setTimeout(function () { var cEl = $("tn-counter"); if (cEl && cEl.scrollIntoView) { try { cEl.scrollIntoView({ block: "nearest" }); } catch (e) {} } }, 60);
     lookupPeople(run).then(function () {
       if (st.run !== run) return;
       renderHud();
@@ -729,6 +1018,12 @@
     reopen.innerHTML = svg("nuke-mark");
     reopenHost.appendChild(reopen);
 
+    var lab = document.createElement("div");
+    lab.id = "tn-map-label";
+    lab.className = "tn-map-label";
+    lab.hidden = true;
+    lab.setAttribute("aria-hidden", "true");
+    host.appendChild(lab);
     $("tn-close").addEventListener("click", function () { st.hudClosed = true; renderHud(); });
     reopen.addEventListener("click", function () { st.hudClosed = false; hideCard(); renderHud(); });
     $("tn-card-close").addEventListener("click", hideCard);
@@ -754,6 +1049,7 @@
       if (w) { st.warned = w.getAttribute("data-tn-warn") === "1"; if (st.run) st.run.warned = st.warned; renderHud(); return; }
       var sp = e.target.closest("[data-tn-speed]");
       if (sp) { st.speed = Number(sp.getAttribute("data-tn-speed")) || 1; renderHud(); return; }
+      if (e.target.closest("[data-tn-retry]")) { retryPop(); return; }
       if (e.target.closest("[data-tn-method]")) { openMethod(); }
     });
     $("tn-wobble").addEventListener("change", function (e) { st.wobble = e.target.checked; if (st.aim) drawAim(); });
@@ -772,6 +1068,42 @@
   function disclaimer() {
     return (st.data && st.data.disclaimer) || "Illustrative estimate for public-safety education, not a prediction. Real tornadoes vary widely.";
   }
+  // Compact figures anchored on the map just below the moving tornado.
+  var LAB = { w: 0, h: 0, html: "", occ: null };
+  function updateLabelText() {
+    var el = $("tn-map-label"), run = st.run;
+    if (!el) return;
+    if (!run || !st.on) { el.hidden = true; return; }
+    var c = counts(run, st.t);
+    if (!c) { el.hidden = true; return; }
+    var html;
+    if (run.popStatus === "error") html = '<div class="tn-ml-row"><b>Population data unavailable</b></div>';
+    else if (run.popStatus === "loading" && !(c.people > 0)) html = '<div class="tn-ml-row"><b>Estimating…</b></div>';
+    else html = '<div class="tn-ml-row"><span><em>Deaths</em><b>' + esc(rangeStr(run, c, c.dLo, c.dHi)) + "</b></span>" +
+      "<span><em>Injuries</em><b>" + esc(rangeStr(run, c, c.iLo, c.iHi)) + "</b></span></div>" +
+      '<div class="tn-ml-row"><span><em>Damage</em><b>' + esc(c.usdHi > 0 ? usdShort(c.usdLo, c.usdHi) : "$0") + "</b></span></div>";
+    if (html !== LAB.html) { LAB.html = html; el.innerHTML = html; LAB.w = 0; }
+  }
+  function updateLabelPos() {
+    var el = $("tn-map-label"), run = st.run, v = viewer(), C = root.Cesium, card = $("tn-card");
+    if (!el) return;
+    if (!run || !st.on || !v || !C || (card && !card.hidden)) { if (!el.hidden) el.hidden = true; return; }
+    var p = pointAt(run, st.t), pos = cart(p);
+    var w = C.SceneTransforms.worldToWindowCoordinates(v.scene, pos);
+    if (!LAB.occ) LAB.occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, v.camera.positionWC);
+    LAB.occ.cameraPosition = v.camera.positionWC;
+    if (!w || !LAB.occ.isPointVisible(pos)) { if (!el.hidden) el.hidden = true; return; }
+    if (el.hidden) { el.hidden = false; LAB.w = 0; }
+    if (!LAB.w) { LAB.w = el.offsetWidth; LAB.h = el.offsetHeight; }
+    var cr = v.canvas.getBoundingClientRect(), hr = el.offsetParent ? el.offsetParent.getBoundingClientRect() : { left: 0, top: 0, width: cr.width };
+    var px = FX.px || 100;
+    // Just under the sprite's bottom edge (the dust skirt), so the funnel stays clear.
+    var below = px * ((FX.H - FX.footY) / FX.funH) + 8;
+    var x = cr.left - hr.left + w.x - LAB.w / 2, y = cr.top - hr.top + w.y + below;
+    var maxX = (el.offsetParent ? el.offsetParent.clientWidth : cr.width) - LAB.w - 4;
+    x = clamp(x, 4, Math.max(4, maxX));
+    el.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+  }
   function renderLive() {
     // Only the parts that change while playing.
     var run = st.run;
@@ -782,6 +1114,7 @@
     $("tn-readout").textContent = "Minute " + Math.round(mins) + " of " + Math.round(run.minutes) + " · " +
       (st.t * run.km / MI_KM).toFixed(1) + " of " + (run.km / MI_KM).toFixed(1) + " mi" + (st.t >= 1 ? " · Done" : "");
     $("tn-counter").innerHTML = counterHtml(run, st.t);
+    updateLabelText();
     var play = $("tn-play");
     play.textContent = st.playing ? "Pause" : "Play";
     play.setAttribute("aria-pressed", st.playing ? "true" : "false");
@@ -789,22 +1122,23 @@
   function counterHtml(run, f) {
     var c = counts(run, f);
     if (!c) return "";
-    var wait = run.popStatus === "loading";
-    var dash = wait && !(c.people > 0) ? "…" : null;
+    var note = f >= 1 || run.popStatus !== "ok" ? chanceText(c) : "";
     return '<div class="hz-counter-row">' +
-      "<span><em>People in path</em><strong>" + esc(dash || fmtInt(nice(c.people))) + "</strong></span>" +
-      "<span><em>Deaths</em><strong>" + esc(dash || rangeText(c.dLo, c.dHi)) + "</strong></span>" +
-      "<span><em>Injuries</em><strong>" + esc(dash || rangeText(c.iLo, c.iHi)) + "</strong></span></div>" +
+      "<span><em>People in path</em><strong>" + esc(peopleStr(run, c)) + "</strong></span>" +
+      "<span><em>Deaths</em><strong>" + esc(rangeStr(run, c, c.dLo, c.dHi)) + "</strong></span>" +
+      "<span><em>Injuries</em><strong>" + esc(rangeStr(run, c, c.iLo, c.iHi)) + "</strong></span></div>" +
       '<div class="hz-counter-row">' +
-      "<span><em>Homes destroyed</em><strong>" + esc(dash || fmtInt(nice(c.destroyed))) + "</strong></span>" +
-      "<span><em>Homes damaged</em><strong>" + esc(dash || fmtInt(nice(c.damaged))) + "</strong></span>" +
-      "<span><em>Damage</em><strong>" + esc(dash || usdRange(c.usdLo, c.usdHi)) + "</strong></span></div>" +
+      "<span><em>Homes destroyed</em><strong>" + esc(oneStr(run, c, c.destroyed)) + "</strong></span>" +
+      "<span><em>Homes damaged</em><strong>" + esc(oneStr(run, c, c.damaged)) + "</strong></span>" +
+      "<span><em>Damage</em><strong>" + esc(usdStr(run, c)) + "</strong></span></div>" +
       '<p class="hz-counter-label">' + esc(popNote(run)) + "</p>" +
+      (run.popStatus === "error" ? '<button type="button" class="hz-linkbtn" data-tn-retry>Try the population lookup again</button> ' : "") +
+      (note && run.popStatus !== "error" ? '<p class="hz-counter-label tn-chance">' + esc(note) + "</p>" : "") +
       '<button type="button" class="hz-linkbtn" data-tn-method>How this estimate works</button>';
   }
   function popNote(run) {
     if (run.popStatus === "loading") return "Looking up people along the path…";
-    if (run.popStatus === "error") return "The population layer did not load, so people and losses show as 0. Try again.";
+    if (run.popStatus === "error") return "Population data unavailable right now, so people, deaths and losses can't be estimated.";
     if (run.popStatus === "partial") return "Some parts of the path did not load and use the average of the rest. " + (run.night ? "Night" : "Day") + ", " + (run.warned ? "warning issued" : "no warning") + ".";
     return "Counts so far along the path. " + (run.night ? "Night" : "Day") + ", " + (run.warned ? "warning issued" : "no warning") + ". Illustrative, not a prediction.";
   }
@@ -889,6 +1223,7 @@
     if (st.run) {
       renderLive();
     } else {
+      updateLabelText();
       $("tn-readout").textContent = "Run the simulation to watch the tornado move.";
       $("tn-counter").innerHTML = "";
       $("tn-scrub").value = "0";
@@ -935,16 +1270,18 @@
       row("Path length", (run.km / MI_KM).toFixed(1) + " mi (" + run.km.toFixed(1) + " km)") +
       row("Path width", widthText(run.widthM)) +
       row("Path area", areaKm2.toFixed(2) + " km² (" + (areaKm2 / 2.58999).toFixed(2) + " sq mi)") +
-      row("People in path", wait ? "Looking up…" : fmtInt(nice(c.people))) +
-      row("Estimated deaths", wait ? "…" : rangeText(c.dLo, c.dHi)) +
-      row("Estimated injuries", wait ? "…" : rangeText(c.iLo, c.iHi)) +
-      row("Homes in path", wait ? "…" : fmtInt(nice(c.homes))) +
-      row("Homes destroyed", wait ? "…" : fmtInt(nice(c.destroyed))) +
-      row("Homes damaged", wait ? "…" : fmtInt(nice(c.damaged)) + " (including destroyed)") +
-      row("Estimated damage", wait ? "…" : usdRange(c.usdLo, c.usdHi) + " (" + st.data.dollars_year + " US dollars)") +
+      row("People in path", peopleStr(run, c)) +
+      row("Estimated deaths", rangeStr(run, c, c.dLo, c.dHi)) +
+      (run.popStatus !== "error" && !wait && c.dHi < 1 ? row("Chance of any death", chanceRange(c)) : "") +
+      row("Estimated injuries", rangeStr(run, c, c.iLo, c.iHi)) +
+      row("Homes in path", oneStr(run, c, c.homes)) +
+      row("Homes destroyed", oneStr(run, c, c.destroyed)) +
+      row("Homes damaged", oneStr(run, c, c.damaged) + (run.popStatus === "error" || wait ? "" : " (including destroyed)")) +
+      row("Estimated damage", usdStr(run, c) + (run.popStatus === "error" || wait ? "" : " (" + st.data.dollars_year + " US dollars)")) +
       row("Time of day", run.night ? "Night" : "Day") +
       row("Warning", run.warned ? "Warning issued" : "No warning") +
       "</dl>" +
+      (run.popStatus === "error" ? '<p><strong>Population data unavailable.</strong> The lookup did not answer, so people, deaths, injuries and damage can\'t be estimated yet. <button type="button" class="hz-linkbtn" data-tn-retry-card>Try again</button></p>' : wait ? "<p>Estimating from population data…</p>" : "") +
       "<h3>What EF" + run.ef + " damage looks like</h3><p>" + esc(r.damage) + "</p>" +
       "<h3>Stay safe</h3><ul>" + (st.data.safety || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
       '<p><button type="button" class="hz-linkbtn" data-tn-method-card>How this estimate works</button></p>' +
@@ -952,6 +1289,20 @@
     showCard("EF" + run.ef + " tornado · results", efColor(run.ef), html);
     var b = $("tn-card-body").querySelector("[data-tn-method-card]");
     if (b) b.addEventListener("click", openMethod);
+    var rb = $("tn-card-body").querySelector("[data-tn-retry-card]");
+    if (rb) rb.addEventListener("click", function () { retryPop(); });
+  }
+  function retryPop() {
+    var run = st.run;
+    if (!run) return;
+    run.popStatus = "loading";
+    renderHud();
+    lookupPeople(run).then(function () {
+      if (st.run !== run) return;
+      renderHud();
+      var card = $("tn-card");
+      if (card && !card.hidden && $("tn-card-title").textContent.indexOf("results") > -1) openResults();
+    });
   }
   function openMethod() {
     var d = st.data;
