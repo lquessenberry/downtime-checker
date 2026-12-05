@@ -1074,9 +1074,17 @@ function formatYield(kt) {
         var third = fr.kind === "fallout"
           ? "<span><em>Fallout danger</em><strong>" + escHtml(dangerAt(fr.hours).label) + "</strong></span>"
           : "<span><em>Yield</em><strong>" + escHtml(formatYield(blast.effects.kt)) + "</strong></span>";
+        var dmg = blast.propertyDamage;
+        var dmgRow = ph >= 2
+          ? '<div class="hz-counter-row">' +
+            "<span><em>Buildings destroyed</em><strong>" + escHtml(dmg ? npRangeText(dmg.destroyedLo, dmg.destroyedHi) : "…") + "</strong></span>" +
+            "<span><em>Buildings damaged</em><strong>" + escHtml(dmg ? npRangeText(dmg.damagedLo, dmg.damagedHi) : "…") + "</strong></span>" +
+            "<span><em>Damage</em><strong>" + escHtml(dmg ? propertyDamageLine(dmg) : "…") + "</strong></span></div>"
+          : "";
         stats.innerHTML = '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + escHtml(deaths) + "</strong></span>" +
           "<span><em>Rings shown</em><strong>" + shownRings + " of " + (blast.effects.rings || []).length + "</strong></span>" + third + "</div>" +
-          '<p class="hz-counter-label">Deaths are the people inside the 5 psi ring (2015 population), from the blast wave stage on. Blast area only; fallout deaths are not modeled. Illustrative estimate, not a prediction.</p>';
+          dmgRow +
+          '<p class="hz-counter-label">Deaths are the people inside the 5 psi ring (2015 population), from the blast wave stage on. Property damage is an illustrative range for buildings in the 20, 5 and 1 psi rings. Blast area only; fallout deaths and fire losses are not modeled. Not a prediction.</p>';
       }
     }
   }
@@ -1118,6 +1126,154 @@ function formatYield(kt) {
     popup.style.transform = "none";
   }
 
+
+  // Public-education property-damage estimate for the existing 20 / 5 / 1 psi
+  // blast rings only. See sims/README.md. Not a prediction, and not a fire,
+  // fallout, or economic-loss model.
+  var NUKE_PROPERTY = {
+    homesPerPerson: 0.424, // 2020 Census: 140.5 million housing units / 331.4 million people
+    unitValueUsd: 360600, // Census ACS 2024 1-year, table B25077 / GCT2510
+    dollarsYear: "2024",
+    // BEA 2024 current-cost net stock of structures (Table 1.1):
+    // residential $34,975,039 million; plus private nonresidential structures
+    // $21,194,240 million = 1.61; plus all nonresidential structures
+    // $38,811,971 million = 2.11.
+    multiplierLo: 1.61,
+    multiplierHi: 2.11,
+    // Fractions of housing units in each annulus (clamped so dest + damaged <= 1).
+    // Glasstone & Dolan 1977: reinforced concrete destroyed at 20 psi; typical
+    // wood-frame house ruined beyond repair at 5 psi (5.55-5.57); at 1.7 psi a
+    // test house stayed standing but was badly damaged and costly to restore
+    // (5.59-5.61). 1 psi is light / window damage, as this simulator already says.
+    heavy:  { destLo: 0.95, destHi: 1.00, dmgLo: 0.00, dmgHi: 0.05, repairLo: 0.50, repairHi: 0.80 },
+    medium: { destLo: 0.75, destHi: 0.95, dmgLo: 0.05, dmgHi: 0.25, repairLo: 0.40, repairHi: 0.70 },
+    light:  { destLo: 0.00, destHi: 0.15, dmgLo: 0.50, dmgHi: 0.85, repairLo: 0.10, repairHi: 0.30 }
+  };
+  var NUKE_PROPERTY_SOURCES = [
+    { title: "The Effects of Nuclear Weapons, third edition", publisher: "U.S. Department of Defense and Energy Research and Development Administration (Glasstone and Dolan, 1977)" },
+    { title: "Median Value of Owner-Occupied Housing Units, ACS 1-year table B25077", publisher: "U.S. Census Bureau, 2024" },
+    { title: "2020 Census housing units and resident population", publisher: "U.S. Census Bureau" },
+    { title: "Current-Cost Net Stock of Fixed Assets and Consumer Durable Goods, Table 1.1", publisher: "U.S. Bureau of Economic Analysis, 2024" },
+    { title: "Planning Guidance for Response to a Nuclear Detonation", publisher: "FEMA" }
+  ];
+
+  function npAnnulus(outer, inner) {
+    var a = outer > 0 ? outer : 0;
+    var b = inner > 0 ? inner : 0;
+    return Math.max(0, a - b);
+  }
+  function npApply(homes, ring, high) {
+    var destF = high ? ring.destHi : ring.destLo;
+    var dmgF = high ? ring.dmgHi : ring.dmgLo;
+    var repair = high ? ring.repairHi : ring.repairLo;
+    destF = Math.max(0, Math.min(1, destF));
+    dmgF = Math.max(0, Math.min(1 - destF, dmgF));
+    var destroyed = homes * destF;
+    var damaged = homes * dmgF;
+    var usd = destroyed * NUKE_PROPERTY.unitValueUsd + damaged * NUKE_PROPERTY.unitValueUsd * repair;
+    return { destroyed: destroyed, damaged: damaged, usd: usd };
+  }
+  function npNice(n) {
+    if (!(n > 0)) return 0;
+    if (n < 20) return Math.round(n);
+    var p = Math.pow(10, Math.floor(Math.log10(n)) - 1);
+    return Math.round(n / p) * p;
+  }
+  function npFmtInt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function npRangeText(lo, hi) {
+    var a = npNice(lo), b = npNice(hi);
+    if (b < 1 && hi > 0) return hi < 0.5 ? "0" : "0–1";
+    if (a === b) return npFmtInt(a);
+    return npFmtInt(a) + "–" + npFmtInt(b);
+  }
+  function npUsd(n) {
+    if (!(n > 0)) return "$0";
+    if (n >= 1e12) return "$" + (Math.round(n / 1e11) / 10).toLocaleString("en-US") + " trillion";
+    if (n >= 1e9) return "$" + (Math.round(n / 1e8) / 10).toLocaleString("en-US") + " billion";
+    if (n >= 1e6) return "$" + (n >= 1e8 ? Math.round(n / 1e6) : Math.round(n / 1e5) / 10).toLocaleString("en-US") + " million";
+    if (n >= 1e3) return "$" + Math.round(n / 1e3).toLocaleString("en-US") + "K";
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+  function npUsdRange(lo, hi) {
+    var a = npUsd(lo), b = npUsd(hi);
+    if (a === b) return a;
+    var ua = a.split(" ")[1], ub = b.split(" ")[1];
+    if (ua && ua === ub) return a.split(" ")[0] + "–" + b.split(" ")[0].replace("$", "") + " " + ub;
+    return a + "–" + b;
+  }
+  function npUsdShort(lo, hi) {
+    var u = hi >= 1e12 ? [1e12, "T"] : hi >= 1e9 ? [1e9, "B"] : hi >= 1e6 ? [1e6, "M"] : [1e3, "K"];
+    var f = function (x) { var v = x / u[0]; return v >= 100 ? String(Math.round(v)) : String(Math.round(v * 10) / 10); };
+    if (!(hi > 0)) return "$0";
+    var a = f(lo), b = f(hi);
+    return "$" + (a === b ? a : a + "–" + b) + u[1];
+  }
+  // ringPeople: { psi20, psi5, psi1 } cumulative people from GsaWorldPop.peopleInRadius.
+  function estimatePropertyDamage(ringPeople) {
+    var p20 = ringPeople && ringPeople.psi20;
+    var p5 = ringPeople && ringPeople.psi5;
+    var p1 = ringPeople && ringPeople.psi1;
+    if (!(p20 >= 0) || !(p5 >= 0) || !(p1 >= 0)) return null;
+    var heavyPeople = npAnnulus(p20, 0);
+    var mediumPeople = npAnnulus(p5, p20);
+    var lightPeople = npAnnulus(p1, p5);
+    var hpp = NUKE_PROPERTY.homesPerPerson;
+    var heavyHomes = heavyPeople * hpp;
+    var mediumHomes = mediumPeople * hpp;
+    var lightHomes = lightPeople * hpp;
+    var loH = npApply(heavyHomes, NUKE_PROPERTY.heavy, false);
+    var loM = npApply(mediumHomes, NUKE_PROPERTY.medium, false);
+    var loL = npApply(lightHomes, NUKE_PROPERTY.light, false);
+    var hiH = npApply(heavyHomes, NUKE_PROPERTY.heavy, true);
+    var hiM = npApply(mediumHomes, NUKE_PROPERTY.medium, true);
+    var hiL = npApply(lightHomes, NUKE_PROPERTY.light, true);
+    var destLo = loH.destroyed + loM.destroyed + loL.destroyed;
+    var destHi = hiH.destroyed + hiM.destroyed + hiL.destroyed;
+    var dmgLo = loH.damaged + loM.damaged + loL.damaged;
+    var dmgHi = hiH.damaged + hiM.damaged + hiL.damaged;
+    return {
+      people20: heavyPeople,
+      people5: mediumPeople,
+      people1: lightPeople,
+      homes: heavyHomes + mediumHomes + lightHomes,
+      destroyedLo: destLo,
+      destroyedHi: destHi,
+      damagedLo: dmgLo,
+      damagedHi: dmgHi,
+      usdLo: (loH.usd + loM.usd + loL.usd) * NUKE_PROPERTY.multiplierLo,
+      usdHi: (hiH.usd + hiM.usd + hiL.usd) * NUKE_PROPERTY.multiplierHi,
+      dollarsYear: NUKE_PROPERTY.dollarsYear
+    };
+  }
+  function propertyDamageHtml(est) {
+    if (!est) {
+      return '<div class="hz-counter" id="effects-damage-box">' +
+        '<div class="hz-counter-row">' +
+        "<span><em>Buildings destroyed</em><strong>Unavailable</strong></span>" +
+        "<span><em>Buildings damaged</em><strong>Unavailable</strong></span>" +
+        "<span><em>Damage</em><strong>Unavailable</strong></span></div>" +
+        '<p class="hz-counter-label">Property damage could not be estimated from the population lookup.</p></div>';
+    }
+    var src = NUKE_PROPERTY_SOURCES.map(function (x) { return escHtml(x.title + " · " + x.publisher); }).join("; ");
+    return '<div class="hz-counter" id="effects-damage-box">' +
+      '<div class="hz-counter-row">' +
+      "<span><em>Buildings destroyed</em><strong>" + escHtml(npRangeText(est.destroyedLo, est.destroyedHi)) + "</strong></span>" +
+      "<span><em>Buildings damaged</em><strong>" + escHtml(npRangeText(est.damagedLo, est.damagedHi)) + "</strong></span>" +
+      "<span><em>Damage</em><strong>" + escHtml(npUsdShort(est.usdLo, est.usdHi)) + "</strong></span></div>" +
+      '<p class="hz-counter-label">Illustrative property damage in the blast rings, ' +
+      escHtml(est.dollarsYear) + " US dollars. Housing units from the same 2015 population layer " +
+      "as the death count (0.424 units per person). Replacement uses the US median home value " +
+      "and a residential-plus-commercial multiplier. Damage shares follow the 20, 5 and 1 psi " +
+      "rings already on the map (heavy, moderate and light). Blast area only; fire and fallout " +
+      "are not added. Outside the US the same rates are used; building types and values differ. " +
+      "Not a prediction.</p>" +
+      '<p class="hz-counter-label">Sources: ' + src + "</p></div>";
+  }
+  function propertyDamageLine(est) {
+    if (!est) return "Unavailable";
+    return npUsdShort(est.usdLo, est.usdHi);
+  }
+
   var blastPeopleSeq = 0;
   function fillBlastPeople(effects, blast) {
     var seq = ++blastPeopleSeq;
@@ -1147,6 +1303,16 @@ function formatYield(kt) {
         if (/^5 psi\b/i.test(line.name || "")) five = line.n;
       });
       if (blast) blast.blastDeaths = five > 0 ? Math.round(five) : 0;
+      var peopleByName = {};
+      lines.forEach(function (line) {
+        peopleByName[String(line.name || "").toLowerCase()] = line.n;
+      });
+      var est = estimatePropertyDamage({
+        psi20: peopleByName["20 psi"],
+        psi5: peopleByName["5 psi"],
+        psi1: peopleByName["1 psi"]
+      });
+      if (blast) blast.propertyDamage = est || null;
       try { renderTimeline(); } catch (err) {}
       try { positionOverlays(); } catch (err) {}
       var deathLine = five > 0
@@ -1156,9 +1322,10 @@ function formatYield(kt) {
         var count = line.n > 0 ? Math.round(line.n).toLocaleString("en-US") : "no estimate";
         return line.name + ": about " + count + " people inside";
       }).join("\n");
-      host.textContent = deathLine +
-        "\nDeath rate: people inside the 5 psi ring, the usual blast radius. 20 psi is inside that ring and is not added again. The 1 psi ring is light damage and is not counted as deaths. Blast area only, not fallout. 2015 population, about 1 km cells.\n" +
-        text;
+      host.innerHTML = "<p>" + escHtml(deathLine) + "</p>" +
+        "<p>Death rate: people inside the 5 psi ring, the usual blast radius. 20 psi is inside that ring and is not added again. The 1 psi ring is light damage and is not counted as deaths. Blast area only, not fallout. 2015 population, about 1 km cells.</p>" +
+        "<p>" + escHtml(text).replace(/\n/g, "<br>") + "</p>" +
+        propertyDamageHtml(est);
     });
   }
 
@@ -1194,20 +1361,24 @@ function formatYield(kt) {
     if (popupNote) popupNote.textContent = effects.note;
     if (rows) {
       rows.innerHTML = effects.html;
+    }
+    var impact = el("effects-impact") || rows;
+    if (impact) {
+      if (impact !== rows) impact.innerHTML = "";
       var people = document.createElement("div");
       people.id = "effects-people";
       people.style.whiteSpace = "pre-line";
       people.style.marginTop = "8px";
       people.style.fontSize = "13px";
-      people.textContent = "Looking up people inside the blast rings…";
-      rows.appendChild(people);
+      people.textContent = "Looking up people and property damage inside the blast rings…";
+      impact.appendChild(people);
       var infra = document.createElement("div");
       infra.id = "effects-infra";
       infra.style.whiteSpace = "pre-line";
       infra.style.marginTop = "8px";
       infra.style.fontSize = "13px";
       infra.textContent = "Looking up power plants, transmission lines, hospitals, and airports inside these rings…";
-      rows.appendChild(infra);
+      impact.appendChild(infra);
       fillBlastPeople(effects, blast);
       fillBlastInfra(effects, blast);
     }
@@ -1823,6 +1994,7 @@ function formatYield(kt) {
     groundFromSlant: groundFromSlant,
     formatRadius: formatRadius,
     formatYield: formatYield,
+    estimatePropertyDamage: estimatePropertyDamage,
     computeEffects: computeEffects,
     bind: bind,
     setActive: setActive,

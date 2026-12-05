@@ -353,7 +353,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261204s3" />
+  <link rel="stylesheet" href="/cesium.css?v=20261205pd1" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261128fix1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
@@ -1400,6 +1400,7 @@
         </thead>
         <tbody id="effects-rows"></tbody>
       </table>
+      <div id="effects-impact" class="effects-impact"></div>
       <footer class="effects-disc">
         <p>Original calculator from public civil-defense reports. It is not NUKEMAP and it does not use that site’s code. Blast distances use the curve fits in Fletcher, Albright, Perret, Franklin, Bowen, and White, <em>Nuclear Bomb Effects Computer</em>, CEX-62.2, U.S. Atomic Energy Commission, 1963 (equations 2.5, 2.61, 2.78, 2.108, 2.110, 2.111, and 2.116). Fireball size and the crater radius use Glasstone and Dolan, <em>The Effects of Nuclear Weapons</em>, 1977, sections 2.127 and 6.09.</p>
     <p>Checked against the published 1 megaton optimum airburst: about 2.8 km at 20 psi, 7.0 km at 5 psi, and 21.7 km at 1 psi. The fits are for roughly 1 kiloton to 20 megatons. Outside that, radii follow the cube-root law. Clear air, flat ground, no terrain, no casualties, and no fallout plume.</p>
@@ -1680,7 +1681,7 @@
   <script src="/nuke-damage.js?v=20261202j1"></script>
   <script src="/blast-infra.js?v=20261202g1"></script>
   <script src="/sim-ui.js?v=20261204d1"></script>
-  <script src="/effects-radius.js?v=20261204d1"></script>
+  <script src="/effects-radius.js?v=20261205pd1"></script>
   <script src="/nuke-picker.js?v=20261204d1"></script>
   <script src="/land-mask.js?v=20261204d1"></script>
   <script src="/tornado-sim.js?v=20261205t11"></script>
