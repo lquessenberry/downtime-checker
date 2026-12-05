@@ -19,7 +19,7 @@
     { key: "europe", name: "EUROPE ROADS", color: "#fbbf24", desc: "Spain, Finland, Iceland, Norway and Hessen, Germany" },
     { key: "asiapac", name: "ASIA & PACIFIC ROADS", color: "#fdba74", desc: "Hong Kong, Singapore, New Zealand, Indonesia, Thailand and Keelung, Taiwan" },
     { key: "border", name: "BORDER CROSSINGS", color: "#f87171", desc: "US-Mexico (San Ysidro, Otay Mesa, Calexico) and Canada-US (BC) crossings" },
-    { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/index.json?v=20261204x1", desc: "Camera records from the official state DOT and 511 camera lists, with a source line on every card" },
+    { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/index.json?v=20261204z1", desc: "Camera records from the official state DOT and 511 camera lists, with a source line on every card" },
     { key: "volcano", name: "VOLCANO & NATURE", color: "#fb923c", desc: "USGS volcano webcams and NOAA ocean buoy cameras" },
   ];
   const BYKEY = Object.fromEntries(LAYERS.map((l) => [l.key, l]));
@@ -122,7 +122,9 @@
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
     // A file layer is a small manifest that lists the record files (one per release batch).
     const first = file
-      ? getJson(file).then((m) => Promise.all((m.files || []).map(getJson)).then((parts) => ({
+      ? getJson(file).then((m) => Promise.all([Promise.all((m.files || []).map(getJson)), m.img ? getJson(m.img).catch(() => ({})) : {}]).then(([parts, pics]) => ({
+        // Official still-picture addresses by camera id: [address, refresh seconds].
+        pics: (pics && pics.img) || {},
         // Each file names its own fields, so rows become keyed records here.
         records: [].concat(...parts.map((p) => (p.cams || []).map((row) => {
           const rec = {};
@@ -136,9 +138,11 @@
         if (token !== s.token) return;
         const Cesium = root.Cesium;
         if (file) {
-          // Static camera records (no picture addresses): text-only cards.
+          // Static camera records. A picture is the agency's own still, loaded straight from it.
+          const pics = d.pics || {};
           s.cams = (d.records || []).map((card) => ({
-            id: card.id, name: card.name, road: card.place, lat: +card.lat, lon: +card.lon, img: "", vid: "", extra: "",
+            id: card.id, name: card.name, road: card.place, lat: +card.lat, lon: +card.lon,
+            img: pics[card.id] && /^https:\/\//.test(pics[card.id][0]) ? pics[card.id][0] : "", imgEvery: pics[card.id] ? pics[card.id][1] : 0, vid: "", extra: "",
             card, src: { credit: card.owner }, layerKey: key, pos: Cesium.Cartesian3.fromDegrees(+card.lon, +card.lat, 0),
           })).filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
           s.sources = [{ credit: "State DOT and 511 lists", count: s.cams.length }];
@@ -215,8 +219,7 @@
   function open(hit, show) {
     const v = viewer();
     if (hit.cluster) {
-      const members = hit.members && hit.members.length ? hit.members : [{ lat: hit.lat, lon: hit.lon }];
-      if (root.GsaCluster && root.GsaCluster.zoomToFit) root.GsaCluster.zoomToFit(v, members);
+      if (root.GsaCluster && root.GsaCluster.activate) root.GsaCluster.activate(v, hit);
       return;
     }
     const c = hit.cam;
@@ -225,6 +228,24 @@
     else fillCard(liveCardFallback(item));
     mount();
   }
+
+  // Several cameras on one spot: zooming cannot split them, so the tap opens a list.
+  function sameSpotList(hit, members) {
+    const cams = (members || []).filter((m) => m && m.layerKey && m.name);
+    if (!cams.length) return;
+    const kind = BYKEY[cams[0].layerKey] ? BYKEY[cams[0].layerKey].name : "CAMERAS";
+    fillCard(`<b>${esc(kind)}</b> ${cams.length} cameras at this spot<br><span class="lc-views">` +
+      cams.map((c, i) => `<button type="button" class="lc-view" data-lc-spot="${i}">${esc(c.name)}</button>`).join("") + `</span>`);
+    const body = document.getElementById("selected-body");
+    if (!body) return;
+    for (const b of body.querySelectorAll("[data-lc-spot]")) {
+      b.addEventListener("click", () => {
+        const c = cams[Number(b.getAttribute("data-lc-spot"))];
+        if (c) open({ cam: c }, root.gsShowLive);
+      });
+    }
+  }
+  if (root.GsaCluster) root.GsaCluster.onSameSpot = sameSpotList;
 
   function liveCardFallback(item) {
     return `<b>${esc(item.kind)}</b> ${esc(item.name)}<br>${item.lat.toFixed(2)}, ${item.lon.toFixed(2)}${popupHtml(item)}`;
@@ -252,14 +273,20 @@
     const k = c.card;
     const row = (label, v) => (v ? `<span class="lc-row"><b>${esc(label)}</b> ${esc(cardText(v))}</span>` : "");
     const kind = k.category === "weather" ? "Road weather camera" : k.category === "landmark" ? "Bridge, tunnel or landmark camera" : "Traffic camera";
+    // Picture first, then the record details.
+    const pic = c.img
+      ? `<div class="lc-media" data-lc-media><img class="lc-img" data-lc-img alt="${attr("Camera view: " + plain(c.name))}" src="${attr(snapUrl(c))}" decoding="async" referrerpolicy="no-referrer">` +
+        `<span class="lc-nopic" data-lc-nopic hidden>Picture not available right now</span><span class="lc-badge" data-lc-badge>SNAPSHOT · REFRESHES</span></div>` +
+        `<span class="lc-status" data-lc-status></span>`
+      : `<span class="lc-status" data-lc-status>${/^(Maryland|Missouri)$/.test(k.state) ? "This agency shares video only, so there is no still picture to show here." : "The agency's list has no still picture for this camera."}</span>`;
     return "<br>" + [
       `<span class="lc-road">${esc(k.place)}</span>`,
+      pic,
       row("Type", kind + " · " + k.feed),
       row("Updates", k.update),
       row("Place name", k.placesrc ? "From " + k.placesrc : ""),
       k.approx ? row("Location", "Approximate (street point, not the camera pole)") : "",
-      row("Terms", k.terms),
-      `<span class="lc-status">Picture not shown here. Watch it on the agency's own camera map.</span>`,
+      row("Terms", c.img ? String(k.terms || "").replace(/No pictures are copied here\.?/i, "The picture loads straight from the agency and is not stored here.") : k.terms),
       `<span class="gsx-card-credit lc-credit">Source: ${esc(k.list)} · ${esc(k.owner)}</span>`,
     ].join("");
   }
@@ -344,15 +371,29 @@
     };
     const startSnapTimer = (im) => {
       if (!im) return;
-      im.addEventListener("load", () => { if (mine === media) say("Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })); });
-      im.addEventListener("error", () => { if (mine === media) say("This camera is not sending a picture right now."); });
+      const nopic = body.querySelector("[data-lc-nopic]");
+      im.addEventListener("load", () => {
+        if (mine !== media) return;
+        im.hidden = false; if (nopic) nopic.hidden = true;
+        if (im.parentNode) im.parentNode.classList.remove("lc-fail");
+        say("Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
+      });
+      im.addEventListener("error", () => {
+        if (mine !== media) return;
+        // Clean fallback: no broken-picture icon. The next refresh tries again.
+        im.hidden = true; if (nopic) nopic.hidden = false;
+        if (im.parentNode) im.parentNode.classList.add("lc-fail");
+        say("This camera is not sending a picture right now. Trying again soon.");
+      });
       mine.timer = setInterval(() => {
         const box = document.getElementById("selected");
         if (mine !== media || !box || box.hidden) { stopMedia(); return; }
         const next = new Image();
         next.onload = () => { if (mine === media) im.src = next.src; };
+        next.onerror = () => { if (mine === media && im.hidden) im.src = snapUrl(c, mine.view); };
+        next.referrerPolicy = "no-referrer";
         next.src = snapUrl(c, mine.view);
-      }, REFRESH_MS);
+      }, c.imgEvery ? Math.min(120000, Math.max(30000, c.imgEvery * 1000)) : REFRESH_MS);
     };
     for (const b of body.querySelectorAll("[data-lc-view]")) {
       b.addEventListener("click", () => {
