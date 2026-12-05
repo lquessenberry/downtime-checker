@@ -1094,7 +1094,7 @@ html.gs-landing-html .gs-portal-form input[type="submit"] {
   position: absolute;
   z-index: 4;
   right: 1rem;
-  bottom: 1rem;
+  top: 1rem;
   max-width: calc(100% - 2rem);
 }
 

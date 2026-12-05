@@ -278,7 +278,141 @@
      "mp4": "live-map-police-loop.mp4"
     }
    }
+  ],
+  "hazards": [
+   {
+    "id": "fires",
+    "key": "938438e718ef",
+    "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoYAA4APu1iqk2ppaQiMAgBMB2JYgCw7BjtBrJVZi2y/0834AD+8rSV9ntoYL+Z7EX3ZMhHnneo2Byr55dBL4wpSqKbFAbcIvvkIjLTjgVjvyzerfqgzz5svclwpvfq0ll5K3f4/SkixhUyDTkOZbmMUV76qWXQ68kAAA==",
+    "wide": {
+     "webp": "hazards-fires-wide.webp",
+     "avif": "hazards-fires-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "hazards-fires-square.webp",
+     "avif": "hazards-fires-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "hazards-fires-loop.webm",
+     "mp4": "hazards-fires-loop.mp4"
+    }
+   },
+   {
+    "id": "quakes",
+    "key": "4aac72ebf7f5",
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCsACB/n1AqswmnYVFcXAAA/vKyDkmP1NSNz9HMK5yFxPS9hInBmWOX2nZ03ze+yoxAgXw4H9xls3tKsVkXsjEEwXZ4nhtp3AtYZC0AAA==",
+    "wide": {
+     "webp": "hazards-quakes-wide.webp",
+     "avif": "hazards-quakes-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "hazards-quakes-square.webp",
+     "avif": "hazards-quakes-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "hazards-quakes-loop.webm",
+     "mp4": "hazards-quakes-loop.mp4"
+    }
+   }
+  ],
+  "skies": [
+   {
+    "id": "aircraft",
+    "key": "34a79bfdb088",
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JQBdgA3Pv3Mro3OeUpnnwAP70MsbBoP3JNCtJJB4o7HvxePHKsn83CVd6Mi0atZi8lUDqtMNYcY9FKEUcLWvizDe6kKRVGjcBJi/flEOuRPKX8X7lzwvy8EUMAAAA",
+    "wide": {
+     "webp": "skies-aircraft-wide.webp",
+     "avif": "skies-aircraft-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "skies-aircraft-square.webp",
+     "avif": "skies-aircraft-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "skies-aircraft-loop.webm",
+     "mp4": "skies-aircraft-loop.mp4"
+    }
+   },
+   {
+    "id": "jamming",
+    "key": "68c4f13a7966",
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZgCsACIhAQCeJ5jvpSjg1b6y4AD+6iGnjy/nAc2Wn4Am3lRpgqGhZipLpa5ROnBqPpPh8WoM/HK7AVrGF3FBlJdQNog6oJaZVgJhbL3ooyJcPr6/6NOtOy50LfnoyU1cUH3R+uPGWfS9CYidXusjTGaJMXzf1gAAAA==",
+    "wide": {
+     "webp": "skies-jamming-wide.webp",
+     "avif": "skies-jamming-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "skies-jamming-square.webp",
+     "avif": "skies-jamming-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "skies-jamming-loop.webm",
+     "mp4": "skies-jamming-loop.mp4"
+    }
+   }
+  ],
+  "outages": [
+   {
+    "id": "us-power",
+    "key": "e5f76aafccec",
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JbACdMoRwAB4cjRON4p/+6jyvAAD+wiMOdxCYDS/Ji05MgH+nxMiSRDY5EkdcITTU2gVw7c90BX7n/ydH5No57Aq8+zriA17IA3aUEkDVhyrQEnwGYUPRkWk2G22V0XzsAA==",
+    "wide": {
+     "webp": "outages-us-power-wide.webp",
+     "avif": "outages-us-power-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "outages-us-power-square.webp",
+     "avif": "outages-us-power-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "outages-us-power-loop.webm",
+     "mp4": "outages-us-power-loop.mp4"
+    }
+   }
+  ],
+  "infrastructure": [
+   {
+    "id": "plants",
+    "key": "61a90b81e61b",
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoYAA4APu1iqU2ppaQiMAgBMB2JbACdMoRwAB6+eJpAvOGd983HgQAA/omhBoZo0ViMGO+JW3adVX1hEzGH5BJdP2qPglvz88PJmj8beSoMGk1e5B14px8R58iP4q6xgXAyFspXV94Uok3xc5TzZ38AAAA=",
+    "wide": {
+     "webp": "infrastructure-plants-wide.webp",
+     "avif": "infrastructure-plants-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "infrastructure-plants-square.webp",
+     "avif": "infrastructure-plants-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "infrastructure-plants-loop.webm",
+     "mp4": "infrastructure-plants-loop.mp4"
+    }
+   }
   ]
  },
- "version": "202612042005"
+ "version": "202612051511"
 }
