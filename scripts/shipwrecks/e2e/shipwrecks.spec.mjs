@@ -3,12 +3,16 @@ const SHOTS = process.env.GS_SHOTS || '/workspace/shipwrecks-layer/shots';
 
 async function openLayer(page) {
   await page.goto('/?cms=0&welcome=0');
+  // test setup only: the boot video covers the canvas and swallows clicks; the app itself is unchanged
+  await page.addStyleTag({ content: '#boot-video,.welcome,#welcome{display:none!important;pointer-events:none!important}' });
   await page.waitForSelector('[data-xl-toggle="shipwrecks"]', { state: 'attached', timeout: 60000 });
   await page.evaluate(() => {
     const b = document.querySelector('[data-xl-toggle="shipwrecks"]');
     for (let d = b && b.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
     window.GsaExtraLayers.setActive('shipwrecks', true);
   });
+  await page.click('#open-categories').catch(() => {}); // the layer rail is a drawer at this width
+  await page.evaluate(() => document.querySelector('.rail').classList.add('is-open'));
   await page.waitForFunction(() => window.GsaShipwrecks && window.GsaShipwrecks.state.manifest && window.GsaShipwrecks.viewer(), null, { timeout: 90000 });
   await page.waitForTimeout(500);
 }
@@ -75,7 +79,7 @@ test('zoomed out: counted bins; zoomed in: tiles for the view only, then single 
 
 test('decade chart and year filter: dated count is stated, filter shows only dated records, reset restores', async ({ page }) => {
   await openLayer(page);
-  const note = page.locator('[data-xl-note="shipwrecks"]');
+  const note = page.locator('#group-earth-oceans [data-xl-note="shipwrecks"]');
   await expect(note.locator('.sw-chart')).toBeVisible();
   await expect(note).toContainText('no years are inferred');
   const m = await page.evaluate(() => window.GsaShipwrecks.state.manifest);
