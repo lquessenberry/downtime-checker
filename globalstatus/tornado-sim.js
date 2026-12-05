@@ -443,7 +443,7 @@
   // The tornado is drawn as a few pre-baked frames of one sprite: rain curtain, wall cloud, a
   // tapered rotating funnel, a dust skirt and a field of orbiting, lofted debris. The frames loop
   // seamlessly (every orbit and stripe repeats once per loop), so animating is just flipping frames.
-  var FX = { key: "", frames: null, coll: null, bbs: [], idx: -1, W: 320, H: 300, Q: 1, fps: 14, scale: 1, footY: 262, funH: 168 };
+  var FX = { key: "", frames: null, coll: null, bbs: [], idx: -1, W: 320, H: 300, Q: 1, fps: 14, scale: 1, footY: 262, funH: 168, liftOff: null };
   function fxQ() { return isPhone() ? 0.625 : 1; }
   function sizeNorm(widthM) { return clamp(Math.log(Math.max(20, widthM) / 46) / Math.log(1650 / 46), 0, 1); }
   function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
@@ -685,7 +685,32 @@
   function fxClear() {
     var v = viewer();
     if (FX.coll && v) { try { v.scene.primitives.remove(FX.coll); } catch (e) {} }
-    FX.coll = null; FX.bbs = []; FX.frames = null; FX.idx = -1; FX.key = "";
+    FX.coll = null; FX.bbs = []; FX.frames = null; FX.idx = -1; FX.key = ""; FX.liftOff = null;
+  }
+  // 1 = fully on the ground, 0 = lifted off and hidden. Starts a ~2 s shrink-and-fade when playback reaches the end.
+  function liftFade() {
+    if (!st.run || st.t < 1) { FX.liftOff = null; return 1; }
+    if (FX.liftOff === -1) return 0;
+    if (FX.liftOff == null) FX.liftOff = performance.now();
+    var u = 1 - (performance.now() - FX.liftOff) / 2000;
+    if (u <= 0) { FX.liftOff = -1; return 0; }
+    return u * u * (3 - 2 * u);
+  }
+  function applyCloudFade(fade) {
+    var C = root.Cesium;
+    for (var i = 0; i < st.cloudEnts.length; i += 1) {
+      var e = st.cloudEnts[i], bb = e && e.billboard;
+      if (!bb) continue;
+      var on = fade > 0.01;
+      if (e.show !== on) e.show = on;
+      if (!on || !C) continue;
+      var a = (e._tnAlpha != null ? e._tnAlpha : 0.7) * fade;
+      var sz = (e._tnSize || 24000) * (0.35 + 0.65 * fade);
+      bb.color = C.Color.WHITE.withAlpha(a);
+      bb.width = sz;
+      bb.height = sz;
+    }
+    if (st.marker) st.marker.show = fade > 0.01;
   }
   // Pixel size of the sprite on screen: sized by real funnel size, with a floor so it stays readable.
   function fxScale(run, p) {
@@ -704,18 +729,28 @@
   function fxUpdate(now) {
     var run = st.run;
     if (!run || !FX.bbs.length) return;
-    var N = FX.bbs.length, idx = Math.floor(now / (1000 / FX.fps)) % N;
+    var fade = liftFade();
+    applyCloudFade(fade);
+    var N = FX.bbs.length;
+    if (fade <= 0) {
+      for (var h = 0; h < N; h += 1) if (FX.bbs[h].show) FX.bbs[h].show = false;
+      return;
+    }
+    var idx = Math.floor(now / (1000 / FX.fps)) % N;
     var p = pointAt(run, st.t), pos = cart(p), sc = fxScale(run, p);
     for (var i = 0; i < N; i += 1) {
       var on = i === idx;
       if (FX.bbs[i].show !== on) FX.bbs[i].show = on;
     }
     var b = FX.bbs[idx];
-    b.position = pos; b.scale = sc;
+    b.position = pos;
+    b.scale = sc * fade;
+    b.color = root.Cesium.Color.WHITE.withAlpha(fade);
     // The sprite's ground contact is above its bottom edge (the dust skirt hangs below it): drop it to the ground point.
+    // Offset uses the unfaded size so the figures label does not slide up as the funnel shrinks.
     if (!FX.off) FX.off = new root.Cesium.Cartesian2(0, 0);
     FX.off.y = (FX.H - FX.footY) * sc * FX.Q; b.pixelOffset = FX.off;
-    FX.scale = sc;
+    FX.scale = sc * fade;
     FX.idx = idx;
   }
 
@@ -946,7 +981,7 @@
         position: pos,
         billboard: { image: cloudTex(d.tex), sizeInMeters: true, width: d.size, height: d.size, rotation: rot,
           color: C.Color.WHITE.withAlpha(d.alpha), heightReference: C.HeightReference.RELATIVE_TO_GROUND },
-        _tn: { type: "cloud" }
+        _tn: { type: "cloud" }, _tnAlpha: d.alpha, _tnSize: d.size
       }));
     });
     ensureLoop();
@@ -1076,7 +1111,9 @@
     st.t = clamp(f, 0, 1);
     AU.dirty = true; // sound jumps to the matching spot the next time it plays
     if (st.playing) audioUpdate("seek");
-    paintProgress(); renderHud();
+    paintProgress();
+    fxUpdate(performance.now());
+    renderHud();
   }
 
   // ------------------------------------------------------------------ run
@@ -1710,7 +1747,10 @@
       return { on: st.on, ef: st.ef, widthPct: st.widthPct, minutes: st.minutes, mph: st.mph, heading: st.heading, night: st.night, warned: st.warned, clouds: st.cloudEnts.length,
         aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat, end: st.aim.end } : null, via: st.via.length, pathDone: st.pathDone, aimKm: st.aim ? st.aim.km : null, t: st.t, playing: st.playing, speed: st.speed,
         run: run ? { km: run.km, widthM: run.widthM, popStatus: run.popStatus, chunks: run.chunks ? run.chunks.length : 0, now: c, full: full } : null,
-        drawn: st.runEnts.length, data: Boolean(st.data), error: st.error };
+        drawn: st.runEnts.length, data: Boolean(st.data), error: st.error,
+        pathOn: st.drawChunks ? st.drawChunks.filter(function (c) { return c.shown; }).length : 0,
+        funnel: (function () { var fade = st.run && FX.bbs.length ? liftFade() : -1; return fade < 0 ? "none" : fade <= 0 ? "gone" : fade < 0.999 ? "fading" : "on"; })(),
+        liftFade: st.run ? liftFade() : 1 };
     }
   };
 })(window);
