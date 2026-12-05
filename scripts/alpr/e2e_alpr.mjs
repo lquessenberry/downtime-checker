@@ -18,7 +18,7 @@ async function run(vp, size, mobile) {
   const hosts = [];
   page.on('request', (r) => hosts.push(r.url()));
   page.on('pageerror', (e) => log.push('pageerror ' + e.message));
-  await page.goto(base + '/?gs-skip-welcome=1', { waitUntil: 'domcontentloaded' });
+  await page.goto(base + '/?welcome=0&splash=classic', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.GsaExtraLayers && window.GsaExtraLayers.registry && window.GsaCluster, null, { timeout: 90000 });
   const reg = await page.evaluate(() => window.GsaExtraLayers.registry.layers.filter((l) => /^alpr-/.test(l.key)).map((l) => [l.key, l.kind]));
   assert.deepEqual(reg.sort(), [['alpr-agencies', 'alpr-agencies'], ['alpr-cameras', 'alpr-cameras']]);
