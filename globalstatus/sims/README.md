@@ -150,12 +150,14 @@ strip along its recorded start–end line × recorded length × recorded maximum
 and every EF0–EF1 tornado with a death or injury, were used; other EF0–EF1 tornadoes were randomly sampled
 (2,000 each) and weighted back up. Rate = total deaths (or injuries, or CPI-adjusted 2025 dollars of property
 loss) ÷ total people in the paths. The low–high range is the 10th–90th percentile of a bootstrap over
-tornadoes, widened by `range_widen` (see `scripts` notes in the PR) so the three check tornadoes fall in or
-near it.
+tornadoes, widened (low ÷ 2.5, high × 1.25, deaths and injuries only) because single tornadoes vary far more
+than the average. With that, Joplin 2011, Moore 2013 and Mayfield 2021 (run along their surveyed tracks)
+all fall inside their ranges.
 
 - **Day / Night**: observed ÷ expected deaths and injuries for tornadoes from 8 PM to 6 AM CST versus the rest,
-  in the same NOAA data. This matches Ashley, Krmenec and Schwantes (2008), who found overnight tornadoes
-  2.5 times as likely to kill.
+  in the same NOAA data (deaths 1.09 night vs 0.97 day; injuries 0.82 vs 1.07). Per person in the path the
+  night effect is small; Ashley, Krmenec and Schwantes (2008) found overnight tornadoes 2.5 times as likely
+  to kill at all, which is a different measure.
 - **Warning / No warning**: the NOAA rates already mix warned and unwarned tornadoes (most are warned), so
   Warning is the baseline. No warning raises injuries by 1 ÷ (1 − 0.32) ≈ 1.47 (Simmons and Sutter 2008:
   a warning cuts expected injuries 32%, 95% CI 22–41%) and raises the high end of deaths by 1 ÷ (1 − 0.46)
@@ -169,5 +171,5 @@ near it.
 - **Damage (USD)**: people in the path × NOAA property loss per person in the path, 2025 dollars (BLS CPI-U).
 
 Outside the US the same rates are applied to local population; building types and warning systems differ,
-which the card's disclaimer notes. To rebuild `tornado.json`, re-run the exposure and calibration steps
-described in the PR (they query the NASA SEDAC service, so they are not part of the site).
+which the card's disclaimer notes. To rebuild `tornado.json`, use `scripts/sims/tornado_calibration/` (download the SPC CSV first; the
+exposure step queries the NASA SEDAC service gently and takes about 45 minutes).

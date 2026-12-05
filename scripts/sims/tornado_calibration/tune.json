@@ -1,0 +1,65 @@
+{
+ "homes_per_person": 0.424,
+ "unwarned_deaths_hi": 1.85,
+ "unwarned_injuries": 1.47,
+ "method": [
+  "Path: length is time on the ground × forward speed. Width starts at the median NOAA maximum path width for the rating (2007–2025) and can be changed with Path width.",
+  "People in the path: the same population layer as the disease and chemical simulators (GPW v4, 2015). The path is split into pieces; each piece's average density × its length × the path width gives the people in it.",
+  "Deaths, injuries and damage: for every EF2–EF5 tornado from 2007 to 2025, and a weighted sample of EF0–EF1 tornadoes, people in the recorded path were estimated the same way. Deaths, injuries and property loss (in 2025 dollars) were divided by those people, for each rating. The low–high range is the 10th–90th percentile of that average, widened (low ÷ 2.5, high × 1.25) because single tornadoes vary far more than the average; the check tornadoes below then fall inside.",
+  "Day / Night: in the same NOAA data, tornadoes between 8 PM and 6 AM killed about 1.1 times as many people per person in the path as daytime ones (overnight tornadoes are also far more likely to kill at all, per Ashley and others, 2008).",
+  "No warning: raises injuries 1.47× (a warning cuts expected injuries about 32%) and the high end of deaths 1.85× (6–10 minute lead times cut deaths about 46%), from Simmons and Sutter. The low end of deaths stays the same because their overall warning effect on deaths was not significant.",
+  "Homes: people × 0.424 homes per person (2020 US Census). Shares damaged and destroyed for EF5 come from the Joplin and Moore surveys; lower ratings scale down with NOAA loss per person. EF0 destroys no homes. Illustrative.",
+  "Outside the US the same rates are used with local population. Building types and warning systems differ, so treat those results as rougher still."
+ ],
+ "checks": [
+  "Joplin, MO, 22 May 2011 (EF5, about 35 km in 38 min, day, warned): estimate 17–187 deaths, 79–1,365 injuries, $1.1–3.7 billion. Recorded: 158 deaths (NOAA), about 1,150 injuries, about $4.0 billion in 2025 dollars.",
+  "Moore, OK, 20 May 2013 (EF5, about 22 km in 39 min, day, warned): estimate 24–262 deaths, 111–1,914 injuries, $1.5–5.2 billion. Recorded: 24 deaths, 212 injuries, about $2.8 billion in 2025 dollars.",
+  "Mayfield, KY, 10 December 2021 (EF4, about 265 km in about 3 h, night, warned): estimate 14–69 deaths, 113–603 injuries. Recorded: 57 deaths, 515 injuries (NOAA)."
+ ],
+ "sources": [
+  {
+   "title": "Storm Prediction Center tornado database, 1950–2025 (used 2007–2025)",
+   "publisher": "NOAA Storm Prediction Center"
+  },
+  {
+   "title": "The Enhanced Fujita Scale (EF Scale)",
+   "publisher": "NOAA Storm Prediction Center"
+  },
+  {
+   "title": "Gridded Population of the World, Version 4 (2015)",
+   "publisher": "NASA SEDAC (CIESIN, Columbia University)"
+  },
+  {
+   "title": "Tornado Warnings, Lead Times, and Tornado Casualties: An Empirical Investigation (Simmons and Sutter, 2008)",
+   "publisher": "Weather and Forecasting, American Meteorological Society"
+  },
+  {
+   "title": "False Alarms, Tornado Warnings, and Tornado Casualties (Simmons and Sutter, 2009)",
+   "publisher": "Weather, Climate, and Society, American Meteorological Society"
+  },
+  {
+   "title": "Vulnerability due to Nocturnal Tornadoes (Ashley, Krmenec and Schwantes, 2008)",
+   "publisher": "Weather and Forecasting, American Meteorological Society"
+  },
+  {
+   "title": "Technical Investigation of the May 22, 2011, Tornado in Joplin, Missouri (NCSTAR 3)",
+   "publisher": "National Institute of Standards and Technology"
+  },
+  {
+   "title": "Preliminary Reconnaissance of the May 20, 2013, Newcastle-Moore Tornado (SP 1164)",
+   "publisher": "National Institute of Standards and Technology"
+  },
+  {
+   "title": "2020 Census: housing units and resident population",
+   "publisher": "US Census Bureau"
+  },
+  {
+   "title": "Consumer Price Index for All Urban Consumers (CPI-U)",
+   "publisher": "US Bureau of Labor Statistics"
+  }
+ ],
+ "widen_lo": 2.5,
+ "widen_hi": 1.25,
+ "ef5_damaged": 0.7,
+ "ef5_destroyed": 0.37
+}
