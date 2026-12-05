@@ -153,9 +153,18 @@
       return res.json();
     }).then((data) => {
       const stats = data && data.statistics && data.statistics[0];
-      if (!stats || !(stats.count > 0)) return { mean: 0, count: 0 };
+      if (!stats || !(stats.count > 0)) return { mean: 0, count: 0, sum: 0, people: 0 };
       const mean = Number(stats.mean);
-      return { mean: Number.isFinite(mean) && mean > 0 ? mean : 0, count: Number(stats.count) || 0 };
+      const sum = Number(stats.sum);
+      const lat = ring.reduce((acc, pt) => acc + pt[1], 0) / ring.length;
+      // Same arithmetic as peopleInRadius: the sum of cell densities times one cell's area.
+      // (sum = mean x count, so people / (count x cell area) is the mean density.)
+      return {
+        mean: Number.isFinite(mean) && mean > 0 ? mean : 0,
+        count: Number(stats.count) || 0,
+        sum: Number.isFinite(sum) && sum > 0 ? sum : 0,
+        people: Number.isFinite(sum) && sum > 0 ? sum * cellAreaKm2(lat) : 0,
+      };
     });
   }
 
@@ -303,5 +312,5 @@
     renderNote();
   }
 
-  root.GsaWorldPop = { KEYS: [KEY], init, setActive, handleClick, peopleInRadius, densityInPolygon, statusParts, state: st, labels: { [KEY]: LABEL } };
+  root.GsaWorldPop = { KEYS: [KEY], init, setActive, handleClick, peopleInRadius, densityInPolygon, peopleInPolygon: densityInPolygon, statusParts, state: st, labels: { [KEY]: LABEL } };
 })(typeof window !== "undefined" ? window : globalThis);
