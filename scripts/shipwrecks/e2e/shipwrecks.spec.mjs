@@ -67,6 +67,7 @@ test('zoomed out: counted bins; zoomed in: tiles for the view only, then single 
     const r = v.scene.canvas.getBoundingClientRect();
     return { x: r.left + w.x, y: r.top + w.y };
   }, target);
+  await page.evaluate(() => document.querySelector('.rail').classList.remove('is-open')); // drawer would cover the map on a phone
   await page.mouse.click(pos.x, pos.y);
   const card = page.locator('#selected');
   await expect(card).toBeVisible({ timeout: 10000 });
