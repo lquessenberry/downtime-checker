@@ -283,6 +283,7 @@ final class Landing {
       $raw = @file_get_contents(dirname(__DIR__) . '/seed/replays.json');
       $data = $raw === FALSE ? NULL : json_decode($raw, TRUE);
       $cache = is_array($data) && is_array($data['replays'] ?? NULL) ? $data : [];
+      unset($cache['_doc']);
     }
     return $cache;
   }
