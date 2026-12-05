@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_notes
+  - node.type.gs_persona
+  module:
+  - text
+id: node.gs_persona.field_notes
+field_name: field_notes
+entity_type: node
+bundle: gs_persona
+label: Validation notes and evidence
+description: What you learned from interviews, forms or analytics, and what changed in this persona because of it. Not shown to visitors.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

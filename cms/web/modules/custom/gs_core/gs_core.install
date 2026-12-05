@@ -477,6 +477,26 @@ function gs_core_update_11016(): string {
 }
 
 /**
+ * Install gs_persona (private buyer personas, persona tags, admin lists and the
+ * coverage report) and seed the hypothesis personas.
+ *
+ * Idempotent: the seed is add-only, so running it again changes nothing that an
+ * editor touched. Landings that ship later are linked by drush gs:persona:seed.
+ */
+function gs_core_update_11017(): string {
+  $handler = \Drupal::moduleHandler();
+  if (!$handler->moduleExists('gs_persona')) {
+    \Drupal::service('module_installer')->install(['gs_persona']);
+    return (string) t('Installed gs_persona and seeded the hypothesis personas. Run drush gs:persona:seed --relink after new landings ship.');
+  }
+  $handler->loadInclude('gs_persona', 'install');
+  $out = \Drupal::service('gs_persona.seeder')->seed();
+  gs_persona_attach_widgets();
+  gs_persona_hide_layer_tag_from_api();
+  return (string) t('gs_persona was already installed. Seed: @s', ['@s' => json_encode($out)]);
+}
+
+/**
  * Routes Drupal's own mail through Resend and sets the site address.
  *
  * - system.site mail: noreply@globalstatus.app (was admin@example.com on staging).
