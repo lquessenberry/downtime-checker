@@ -516,6 +516,26 @@ function gs_core_update_11018(): string {
 }
 
 /**
+ * Add the "aviation-history" layer kind (NTSB aviation accidents over time).
+ *
+ * Run scripts/seed_aviation.php afterwards to create the layer, then
+ * drush gs:persona:seed --relink and drush gs:export.
+ */
+function gs_core_update_11019(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('field_storage_config')->load('node.field_layer_kind');
+  if (!$storage) {
+    return (string) t('field_layer_kind was not found.');
+  }
+  $values = $storage->getSetting('allowed_values') ?: [];
+  if (isset($values['aviation-history'])) {
+    return (string) t('aviation-history was already a layer kind.');
+  }
+  $values['aviation-history'] = 'Aviation accidents over time';
+  $storage->setSetting('allowed_values', $values)->save();
+  return (string) t('aviation-history added as a layer kind.');
+}
+
+/**
  * Routes Drupal's own mail through Resend and sets the site address.
  *
  * - system.site mail: noreply@globalstatus.app (was admin@example.com on staging).

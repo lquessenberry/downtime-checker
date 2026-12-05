@@ -71,7 +71,8 @@
               "arcgis",
               "arcgis-image",
               "shapes",
-              "lines"
+              "lines",
+              "aviation-history"
             ]
           },
           "color": {

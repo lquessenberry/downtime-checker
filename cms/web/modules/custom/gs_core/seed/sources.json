@@ -6398,6 +6398,82 @@
      "id": "worldpop"
     }
    ]
+  },
+  {
+   "id": "static-ntsb-avdata",
+   "label": "NTSB aviation accident database (avall, Pre2008, PRE1982), baked per year",
+   "provider": "NTSB",
+   "endpoint": "https://data.ntsb.gov/avdata",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US Government work)",
+   "storage": "layers-data/aviation/",
+   "auth": "none",
+   "docs": "https://data.ntsb.gov/avdata",
+   "notes": "79,320 mapped events 1982-2026; 1962-1981 counts only (no coordinates). Rebuilt by hand with scripts/aviation/build_ntsb_history.py.",
+   "provider_id": "prov-ntsb",
+   "layers_ref": [
+    {
+     "id": "ntsb-aviation-accidents"
+    }
+   ]
+  },
+  {
+   "id": "poll-ntsb-weekly",
+   "label": "NTSB weekly update files (upDDMON.zip)",
+   "provider": "NTSB",
+   "endpoint": "https://data.ntsb.gov/avdata",
+   "access_mode": "server_poll",
+   "cadence_seconds": 86400,
+   "license": "Public domain (US Government work)",
+   "storage": "data/aviation-recent.json",
+   "auth": "none",
+   "docs": "https://data.ntsb.gov/avdata",
+   "notes": "Poller checks at most once a day (6 h retry after a failure). Browsers never call NTSB.",
+   "provider_id": "prov-ntsb",
+   "layers_ref": [
+    {
+     "id": "ntsb-aviation-accidents"
+    }
+   ]
+  },
+  {
+   "id": "candidate-faa-prelim",
+   "label": "FAA preliminary accident and incident notices (pending)",
+   "provider": "FAA",
+   "endpoint": "https://www.faa.gov/data_research/accident_incident/preliminary_data",
+   "access_mode": "candidate",
+   "cadence_seconds": 0,
+   "license": "Public domain (US Government work)",
+   "storage": "not ingested",
+   "auth": "none",
+   "docs": "https://www.faa.gov/data_research/accident_incident/preliminary_data",
+   "notes": "Pending. The CSV on explore.dot.gov refused this server (HTTP 403) on 5 Dec 2026.",
+   "provider_id": "prov-faa",
+   "layers_ref": [
+    {
+     "id": "ntsb-aviation-accidents"
+    }
+   ]
+  },
+  {
+   "id": "candidate-faa-aids",
+   "label": "FAA Accident/Incident Data System, AIDS (pending)",
+   "provider": "FAA",
+   "endpoint": "https://asip.faa.gov/explore/aids/search",
+   "access_mode": "candidate",
+   "cadence_seconds": 0,
+   "license": "Public domain (US Government work)",
+   "storage": "not ingested",
+   "auth": "none",
+   "docs": "https://asip.faa.gov/explore/aids/search",
+   "notes": "Pending. Incidents only, no coordinates, no documented bulk download.",
+   "provider_id": "prov-faa",
+   "layers_ref": [
+    {
+     "id": "ntsb-aviation-accidents"
+    }
+   ]
   }
  ]
 }
