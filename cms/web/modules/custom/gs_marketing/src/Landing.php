@@ -315,7 +315,7 @@ final class Landing {
       array_slice($layers, 0, 6),
       ['lon' => $lon, 'lat' => $lat, 'range' => $range, 'heading' => (float) ($t[3] ?? 0.0), 'pitch' => (float) ($t[4] ?? -90.0)],
       mb_substr(trim((string) ($b['caption'] ?? '')), 0, 160),
-      mb_substr(trim((string) ($b['credit'] ?? '')), 0, 200),
+      mb_substr(trim((string) ($b['credit'] ?? '')), 0, 320),
     );
   }
 

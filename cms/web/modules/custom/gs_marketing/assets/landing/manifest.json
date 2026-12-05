@@ -321,6 +321,27 @@
      "webm": "hazards-quakes-loop.webm",
      "mp4": "hazards-quakes-loop.mp4"
     }
+   },
+   {
+    "id": "storms",
+    "key": "89ae8cfe8049",
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQBACdASoYAA4APu1iqk2ppaQiMAgBMB2JYwCw7CPttxp/PZHUujfhCBgAAP7qLC48Hx3116bwS08t8ckdBtweRFPgUJkridXgTUBg+snFZTwKvQ0oJ2AVhKByQAAA",
+    "wide": {
+     "webp": "hazards-storms-wide.webp",
+     "avif": "hazards-storms-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "hazards-storms-square.webp",
+     "avif": "hazards-storms-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "hazards-storms-loop.webm",
+     "mp4": "hazards-storms-loop.mp4"
+    }
    }
   ],
   "skies": [
@@ -365,6 +386,27 @@
      "webm": "skies-jamming-loop.webm",
      "mp4": "skies-jamming-loop.mp4"
     }
+   },
+   {
+    "id": "ships",
+    "key": "93ec5d7d6f58",
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoYAA4ALrV2u12jqampiYC0SxgFh2IfDyzwfOaw7JgAAP715VyGph+7jC858zx5JlSY9ETCvuqi2bb1YG0M+TNsfM2CYMnzAZFbqzkAP0wewbgA",
+    "wide": {
+     "webp": "skies-ships-wide.webp",
+     "avif": "skies-ships-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "skies-ships-square.webp",
+     "avif": "skies-ships-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "skies-ships-loop.webm",
+     "mp4": "skies-ships-loop.mp4"
+    }
    }
   ],
   "outages": [
@@ -387,6 +429,27 @@
     "loop": {
      "webm": "outages-us-power-loop.webm",
      "mp4": "outages-us-power-loop.mp4"
+    }
+   },
+   {
+    "id": "internet",
+    "key": "45754f20943b",
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JaACdAB0l5TkuSs3+Soo0OAD+8rDeKUAxtraFUIK/XoTyTb+t7we/EwDSWFHkGEAmpVIa/lUcA/SiGIuDSSn1ybJ/qjFvN38wF5cxmNy6wHhHzM2ePuis3czGl1tjzssscmYSmILwK0Qns4Sw9oAA",
+    "wide": {
+     "webp": "outages-internet-wide.webp",
+     "avif": "outages-internet-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "outages-internet-square.webp",
+     "avif": "outages-internet-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "outages-internet-loop.webm",
+     "mp4": "outages-internet-loop.mp4"
     }
    }
   ],
@@ -414,5 +477,5 @@
    }
   ]
  },
- "version": "202612051511"
+ "version": "202612051513"
 }
