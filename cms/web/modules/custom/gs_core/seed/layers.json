@@ -19215,6 +19215,46 @@
    "render_config": "{\"swatch_class\": \"worldpop\", \"url\": \"https://tiles.arcgis.com/tiles/nzS0F0zdNLvs7nc8/arcgis/rest/services/GPW_PopulationDensity2015_1km/MapServer\", \"identify\": \"https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/identify\", \"alpha\": 0.65, \"year\": 2015, \"resolution_km\": 1}"
   },
   {
+   "key": "ntsb-aviation-accidents",
+   "name": "Aviation Accidents & Incidents Over Time (NTSB)",
+   "group": "transportation",
+   "sub": "Aviation Safety (NTSB / FAA)",
+   "kind": "aviation-history",
+   "origin": "extra-layers-registry.js",
+   "language": "",
+   "sources_ref": [
+    {
+     "id": "static-ntsb-avdata"
+    },
+    {
+     "id": "poll-ntsb-weekly"
+    },
+    {
+     "id": "candidate-faa-prelim"
+    },
+    {
+     "id": "candidate-faa-aids"
+    }
+   ],
+   "sensitivity": "none",
+   "opt_in": false,
+   "min_tier": "free",
+   "weight": 430,
+   "app_module": "GsaExtraLayers",
+   "legacy_key": "",
+   "swatch": "",
+   "legend": "",
+   "overview_bbox": "-127,22,-65,51",
+   "nearby": false,
+   "credit_url": "https://data.ntsb.gov/avdata",
+   "api_path": "/layers-data/aviation/index.json",
+   "color": "#ff6b4a",
+   "refresh": 0,
+   "credit": "National Transportation Safety Board aviation accident database (public domain): avall, Pre2008 and PRE1982 downloads, weekly updates checked once a day. Pre-1982 years are counts only. FAA Accident/Incident Data System and FAA preliminary notices are credited as related sources (pending).",
+   "desc": "US civil aviation accidents and incidents investigated by the NTSB, plus events abroad that it recorded, from 1982 to the latest weekly update. Colour and size show the worst injury. Use the time panel to pick years or play crashes building up month by month; the chart adds yearly counts back to 1962.",
+   "render_config": "{\"default_years\": 10, \"phase\": 5}"
+  },
+  {
    "key": "census-places",
    "name": "Cities, Towns & Unincorporated Communities (US Census)",
    "group": "population",

@@ -71,7 +71,9 @@
               "arcgis",
               "arcgis-image",
               "shapes",
-              "lines"
+              "lines",
+              "aviation-history",
+              "census-places"
             ]
           },
           "color": {
