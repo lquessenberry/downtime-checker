@@ -1046,3 +1046,136 @@ html.gs-landing-html .gs-portal-form input[type="submit"] {
 .gs-play__panel .gs-play__note {
   margin: 0 0 0.75rem;
 }
+
+/* ---- Scenarios: caption, credit, skip controls, switcher ---- */
+@view-transition { navigation: auto; }
+
+.gs-landing__beatinfo {
+  max-width: 36rem;
+  margin: 0.9rem 0 0;
+  min-height: 2.6rem;
+}
+
+.gs-landing__caption {
+  margin: 0;
+  color: #e7fff0;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.gs-landing__credit {
+  margin: 0.25rem 0 0;
+  color: #8fb7a0;
+  font: 500 0.66rem/1.4 var(--gs-font-mono);
+  letter-spacing: 0.06em;
+}
+
+.gs-landing__control--icon {
+  min-width: 2.75rem;
+  justify-content: center;
+}
+
+.gs-landing__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.38s ease;
+}
+
+.gs-landing__cover.is-on {
+  opacity: 1;
+}
+
+.gs-scenes {
+  position: absolute;
+  z-index: 4;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: calc(100% - 2rem);
+}
+
+.gs-scenes ul {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gs-scenes ul::-webkit-scrollbar {
+  display: none;
+}
+
+.gs-scenes a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 4.4rem;
+  padding: 0.3rem;
+  color: #c9ead4;
+  background: rgba(2, 4, 3, 0.72);
+  border: 1px solid rgba(143, 183, 160, 0.3);
+  font: 600 0.58rem/1.15 var(--gs-font-mono);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.gs-scenes a[aria-current="page"] {
+  border-color: var(--gs-accent);
+  color: #f4fff6;
+}
+
+.gs-scenes__thumb {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: #07110b center / cover no-repeat;
+  overflow: hidden;
+}
+
+.gs-scenes__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 64rem) {
+  .gs-scenes {
+    left: calc(34% + 1rem);
+    right: 1rem;
+  }
+  .gs-scenes ul {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 40rem) {
+  .gs-scenes {
+    position: relative;
+    inset: auto;
+    z-index: 4;
+    max-width: none;
+    margin: 1rem 1rem 0;
+    grid-column: 1 / -1;
+  }
+  .gs-scenes a {
+    min-width: 3.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-landing__cover {
+    transition: none;
+  }
+  @view-transition { navigation: none; }
+}

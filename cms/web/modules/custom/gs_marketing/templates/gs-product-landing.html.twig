@@ -57,11 +57,23 @@
           {% endfor %}
         </ul>
       {% endif %}
+      {% if captions or credits %}
+        <div class="gs-landing__beatinfo" data-gs-beatinfo>
+          <p class="gs-landing__caption" data-gs-caption{% if not tour[0].caption|default('') %} hidden{% endif %}>{{ tour[0].caption|default('') }}</p>
+          <p class="gs-landing__credit" data-gs-credit{% if not tour[0].credit|default('') %} hidden{% endif %}>{{ tour[0].credit|default('') }}</p>
+        </div>
+      {% endif %}
       <div class="gs-landing__controls">
         {% if chips|length > 1 %}
           <button type="button" class="gs-landing__control" data-gs-tour-toggle aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
             <span data-gs-tour-toggle-label>{{ 'Pause tour'|t }}</span>
+          </button>
+          <button type="button" class="gs-landing__control gs-landing__control--icon" data-gs-tour-prev aria-label="{{ 'Previous view'|t }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-8 7 8 7zM6 5h2v14H6z"/></svg>
+          </button>
+          <button type="button" class="gs-landing__control gs-landing__control--icon" data-gs-tour-next aria-label="{{ 'Skip to next view'|t }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l8 7-8 7zM16 5h2v14h-2z"/></svg>
           </button>
         {% endif %}
         {% if app %}
@@ -72,6 +84,26 @@
         {% endif %}
         <p class="gs-landing__status" data-gs-hero-status role="status" aria-live="polite"></p>
       </div>
+      {% if scenes %}
+        {#
+          Scenario switcher. scenes.js shows the next scenario's poster over
+          this one (and flies the live globe there) before the page changes;
+          the cross-document view transition finishes the cross-fade. Plain
+          links without JavaScript.
+        #}
+        <nav class="gs-scenes" aria-label="{{ 'Scenarios'|t }}" data-gs-scenes>
+          <ul>
+            {% for s in scenes %}
+              <li>
+                <a href="{{ s.url }}" data-gs-scene="{{ s.slug }}"{% if s.wide %} data-gs-scene-poster="{{ s.wide }}"{% endif %} data-gs-scene-focus="{{ s.focus|json_encode|e('html_attr') }}"{% if s.current %} aria-current="page"{% endif %}>
+                  <span class="gs-scenes__thumb" aria-hidden="true"{% if s.lqip %} style="background-image:url('{{ s.lqip }}')"{% endif %}>{% if s.thumb %}<img data-src="{{ s.thumb }}" alt="" width="56" height="56" decoding="async">{% endif %}</span>
+                  <span class="gs-scenes__label">{{ s.title }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
     </div>
     {% if play %}
       <aside class="gs-play" data-gs-play data-gs-play-url="{{ play_url }}" data-gs-play-next="{{ play_next }}" data-gs-play-campaign="{{ slug }}" data-gs-zones="{{ zones|json_encode|e('html_attr') }}">
@@ -114,15 +146,10 @@
   </section>
 
   <div class="gs-landing__sheet">
-    {% if slug in ['global-status', 'nuclear', 'live-map'] %}
-      <nav class="gs-landing__switch" aria-label="{{ 'Product'|t }}">
-        {% set stories = {
-          'global-status': 'The globe'|t,
-          'nuclear': 'Nuclear effects'|t,
-          'live-map': 'Outages and services'|t
-        } %}
-        {% for id, label in stories %}
-          <a href="{{ path('gs_marketing.landing', {slug: id}) }}"{% if slug == id %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% if scenes %}
+      <nav class="gs-landing__switch" aria-label="{{ 'More scenarios'|t }}">
+        {% for s in scenes %}
+          <a href="{{ s.url }}"{% if s.current %} aria-current="page"{% endif %}>{{ s.title }}</a>
         {% endfor %}
       </nav>
     {% endif %}

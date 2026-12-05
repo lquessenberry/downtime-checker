@@ -13,7 +13,7 @@ $loader->addPsr4('Drupal\\gs_marketing\\', __DIR__ . '/../web/modules/custom/gs_
 use Drupal\gs_marketing\Landing;
 
 $out = [];
-foreach (['global-status', 'nuclear', 'live-map'] as $slug) {
+foreach (Landing::order() as $slug) {
   $out[$slug] = array_map(static function (array $f): array {
     $f['key'] = Landing::beatKey($f);
     return $f;

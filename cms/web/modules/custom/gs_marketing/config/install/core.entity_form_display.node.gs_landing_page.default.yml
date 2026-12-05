@@ -6,6 +6,7 @@ dependencies:
   - field.field.node.gs_landing_page.field_campaign
   - field.field.node.gs_landing_page.field_cta_label
   - field.field.node.gs_landing_page.field_headline
+  - field.field.node.gs_landing_page.field_hero_beats
   - field.field.node.gs_landing_page.field_machine_name
   - field.field.node.gs_landing_page.field_noindex
   - field.field.node.gs_landing_page.field_notes
@@ -89,15 +90,21 @@ content:
     region: content
     settings: {}
     third_party_settings: {}
+  field_hero_beats:
+    type: string_textarea
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
   field_status:
     type: options_select
-    weight: 9
+    weight: 10
     region: content
     settings: {}
     third_party_settings: {}
   field_notes:
     type: text_textarea
-    weight: 10
+    weight: 11
     region: content
     settings: {}
     third_party_settings: {}

@@ -974,6 +974,7 @@ A public campaign page at /l/<machine name>: a headline, a short pitch and one c
 | **Campaign** `field_campaign` | The campaign this page belongs to, for reports. |  |
 | **Button text** `field_cta_label` | What the button says. Starts with a verb. | `Start free trial` |
 | **Headline** `field_headline` | The big line at the top. Say what they get. | `See every outage near you, live` |
+| **Hero views** `field_hero_beats` | Optional. Replaces the built-in globe views for this page, one per line: id \| label \| basemap \| layers \| lon, lat, range m, heading, pitch \| caption \| credit. Posters for new views need a bake (scripts/bake-landing-views.mjs); until then the hero shows the globe without a poster. | `storm \| Storm track \| marble \| radar,hurricanes \| -80, 25, 5500000, 0, -75 \| Named storms and radar. \| Storms: NOAA NHC` |
 | **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
 | **Hide from search engines** `field_noindex` | Tick for pages only reached from ads or email (adds noindex and leaves it out of the sitemap). |  |
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
