@@ -558,16 +558,18 @@
 
   // ---------- note ----------
   function render() {
-    const note = root.document.querySelector('[data-sky-note="' + KEY + '"]');
-    if (note) {
-      note.hidden = !st.on;
-      if (st.on) {
-        const bits = [esc(CREDIT)];
-        if (st.loading) bits.push("Loading the star catalog…");
-        if (st.error) bits.push('<span class="sw-err">' + esc(st.error) + "</span>");
-        bits.push(esc(SOURCES));
-        note.innerHTML = bits.join(" ");
-      }
+    const notes = root.document.querySelectorAll('[data-sky-note="' + KEY + '"]');
+    let html = "";
+    if (st.on) {
+      const bits = [esc(CREDIT)];
+      if (st.loading) bits.push("Loading the star catalog…");
+      if (st.error) bits.push('<span class="sw-err">' + esc(st.error) + "</span>");
+      bits.push(esc(SOURCES));
+      html = bits.join(" ");
+    }
+    for (let i = 0; i < notes.length; i += 1) {
+      notes[i].hidden = !st.on;
+      if (st.on) notes[i].innerHTML = html;
     }
     if (ctx && ctx.setCount) {
       let count = "—";
