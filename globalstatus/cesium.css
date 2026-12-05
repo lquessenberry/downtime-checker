@@ -1094,6 +1094,10 @@ button:hover { border-color: #9fd4e2; }
   box-shadow: none;
   letter-spacing: 0;
 }
+#effects-people p { margin: 0 0 6px; line-height: 1.4; }
+#effects-people .hz-counter { margin-top: 8px; }
+#effects-damage-box .hz-counter-row strong { font-size: 14px; white-space: nowrap; }
+.effects-impact { margin-top: 8px; font-size: 13px; }
 .effects-hud[hidden],
 .effects-results[hidden],
 .effects-ring-card[hidden] { display: none; }
