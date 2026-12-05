@@ -4,7 +4,7 @@ const SHOTS = process.env.GS_SHOTS || '/workspace/shipwrecks-layer/shots';
 async function openLayer(page) {
   await page.goto('/?cms=0&welcome=0');
   // test setup only: the boot video covers the canvas and swallows clicks; the app itself is unchanged
-  await page.addStyleTag({ content: '#boot-video,.welcome,#welcome{display:none!important;pointer-events:none!important}' });
+  await page.addStyleTag({ content: '#boot-splash,#boot-video,.welcome,#welcome{display:none!important;pointer-events:none!important}' });
   await page.waitForSelector('[data-xl-toggle="shipwrecks"]', { state: 'attached', timeout: 60000 });
   await page.evaluate(() => {
     const b = document.querySelector('[data-xl-toggle="shipwrecks"]');
