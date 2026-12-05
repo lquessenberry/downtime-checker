@@ -360,6 +360,7 @@
   <link rel="stylesheet" href="/live-cams.css?v=20261204g1" />
   <link rel="stylesheet" href="/hazard-sim.css?v=20261204d1" />
   <link rel="stylesheet" href="/sim-ui.css?v=20261204d1" />
+  <link rel="stylesheet" href="/tornado-sim.css?v=20261205t1" />
   <link rel="stylesheet" href="/nuke-picker.css?v=20261203b1" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
@@ -1116,6 +1117,7 @@
       
         <button type="button" class="layer" data-sim-toggle="disease" aria-pressed="false" title="Pick a disease and place it on the map"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/></svg> DISEASE SIMULATOR</span><span class="layer-meta"><em data-sim-count="disease">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-sim-toggle="chembio" aria-pressed="false" title="Pick a chemical or biological agent and place it on the map"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 9.2c0-3.2 2.95-5.55 6.7-5.55s6.7 2.35 6.7 5.55"/><circle cx="8.05" cy="11.15" r="2.9"/><circle cx="15.95" cy="11.15" r="2.9"/><path d="M5.35 11.4c.3 2.7 2.35 4.55 4.7 5.15"/><path d="M18.65 11.4c-.35 2.05-1.55 3.4-3.15 4.25"/><circle cx="18.05" cy="18.2" r="4.75"/><circle cx="18.05" cy="16.85" r="1.35"/><circle cx="16.88" cy="18.88" r="1.35"/><circle cx="19.22" cy="18.88" r="1.35"/><circle cx="18.05" cy="18.2" r="0.42" fill="currentColor" stroke="none"/></svg> CHEMICAL &amp; BIOLOGICAL WEAPONS SIMULATOR</span><span class="layer-meta"><em data-sim-count="chembio">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-sim-toggle="tornado" aria-pressed="false" title="Pick a tornado strength and path, then watch it move"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18M5 8.2h14.5M7.4 11.9h10.4M9.6 15.6h6.4M11.4 19.1h3.2M12.6 22h1" stroke-linecap="round"/></svg> TORNADO SIMULATOR</span><span class="layer-meta"><em data-sim-count="tornado">—</em><span class="switch" aria-hidden="true"></span></span></button>
 </details>
       <!-- SDR: your own USB radio (sdr-popup.js fills this). Directly under SIMULATORS. -->
       <details class="layer-group" id="group-sdr" data-layer-group="sdr">
@@ -1681,7 +1683,8 @@
   <script src="/effects-radius.js?v=20261204d1"></script>
   <script src="/nuke-picker.js?v=20261204d1"></script>
   <script src="/land-mask.js?v=20261204d1"></script>
-  <script src="/hazard-sim.js?v=20261204g1"></script>
+  <script src="/tornado-sim.js?v=20261205t1"></script>
+  <script src="/hazard-sim.js?v=20261205t1"></script>
   <script src="/quakes.js"></script>
   <script src="/sats.js"></script>
   <script src="/spaceweather.js?v=20261125e"></script>
@@ -1698,7 +1701,7 @@
   <script src="/sky.js?v=20261204s3"></script>
   <script src="/geocoder.js?v=20261127a"></script>
   <script src="/nearby.js?v=20261204i"></script>
-  <script src="/welcome.js?v=20261204s3"></script>
+  <script src="/welcome.js?v=20261205t1"></script>
   <script src="/extra-layers-registry.js?v=20261127a"></script>
   <script src="/extra-layers.js?v=20261130p1"></script>
   <script src="/custom-packs-loader.js?v=20261127a"></script>
@@ -1711,7 +1714,7 @@
   <script src="/cluster.js?v=20261204g3"></script>
   <script src="/live-cams.js?v=20261205z4"></script>
   <script src="/us-population.js?v=20261201h1"></script>
-  <script src="/world-population.js?v=20261202a1"></script>
+  <script src="/world-population.js?v=20261205t1"></script>
   <script src="/cesium.js?v=20261204s1"></script>
 </body>
 </html>

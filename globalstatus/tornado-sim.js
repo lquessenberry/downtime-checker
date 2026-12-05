@@ -1,0 +1,1038 @@
+/* Global Status · TORNADO SIMULATOR (GsaTornadoSim)
+ *
+ * Public-safety and education estimate. Click the globe to set where a tornado
+ * touches down, drag the arrow (or set a heading) to aim it, pick a strength
+ * (EF0-EF5), time on the ground and forward speed, then press Run simulation.
+ * A tornado marker travels the track at a sped-up pace, the damage path fills in
+ * behind it, storm clouds swirl over it, and the counts on the panel tick up.
+ *
+ * People in the path come from the same population layer as the other simulators
+ * (GPW v4 2015 via GsaWorldPop). Deaths, injuries and damage per person in the path
+ * come from the NOAA SPC tornado database (see sims/README.md and sims/tornado.json).
+ * Illustrative, not a prediction. Cards are plain text with a × close and no links.
+ * Original code for Global Status App.
+ */
+(function (root) {
+  "use strict";
+  var DATA_URL = "/sims/tornado.json?v=20261205t1";
+  var ICON = '<path d="M3 4.5h18M5 8.2h14.5M7.4 11.9h10.4M9.6 15.6h6.4M11.4 19.1h3.2M12.6 22h1" stroke-linecap="round"/>';
+  var MI_KM = 1.609344;
+  var HZ = { KM_PER_DEG: 111.32 };
+  var ctx = null;
+  var st = {
+    on: false, data: null, loading: null, error: "",
+    ef: 3, minutes: 20, mph: 30, heading: 60, widthPct: 100, night: false, warned: true, wobble: true, clouds: true,
+    aim: null, run: null, t: 0, playing: false, speed: 1, hudClosed: false,
+    src: null, aimEnts: [], runEnts: [], cloudEnts: [], marker: null,
+    drag: null, dragHandler: null, justDragged: 0, raf: 0, last: 0, popSeq: 0
+  };
+
+  // ------------------------------------------------------------------ helpers
+  function viewer() { return ctx && ctx.viewer ? ctx.viewer() : null; }
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function svg(cls) { return '<svg class="' + (cls || "layer-mark") + '" viewBox="0 0 24 24" aria-hidden="true">' + ICON + "</svg>"; }
+  function isPhone() { return root.matchMedia && root.matchMedia("(max-width: 800px)").matches; }
+  function requestRender() { var v = viewer(); if (v && v.scene && v.scene.requestRender) v.scene.requestRender(); }
+  function efRow(ef) { return st.data ? st.data.ef[ef] : null; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function fmtInt(n) { return Math.round(n).toLocaleString("en-US"); }
+  // Round a count to 2 significant figures for display (keeps small numbers exact).
+  function nice(n) {
+    if (!(n > 0)) return 0;
+    if (n < 20) return Math.round(n);
+    var p = Math.pow(10, Math.floor(Math.log10(n)) - 1);
+    return Math.round(n / p) * p;
+  }
+  function rangeText(lo, hi) {
+    var a = nice(lo), b = nice(hi);
+    if (b < 1 && hi > 0) return hi < 0.5 ? "0" : "0–1";
+    if (a === b) return fmtInt(a);
+    return fmtInt(a) + "–" + fmtInt(b);
+  }
+  function usd(n) {
+    if (!(n > 0)) return "$0";
+    if (n >= 1e9) return "$" + (Math.round(n / 1e8) / 10).toLocaleString("en-US") + " billion";
+    if (n >= 1e6) return "$" + (n >= 1e8 ? Math.round(n / 1e6) : Math.round(n / 1e5) / 10).toLocaleString("en-US") + " million";
+    if (n >= 1e3) return "$" + Math.round(n / 1e3).toLocaleString("en-US") + "K";
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+  function usdRange(lo, hi) {
+    var a = usd(lo), b = usd(hi);
+    if (a === b) return a;
+    var ua = a.split(" ")[1], ub = b.split(" ")[1];
+    if (ua && ua === ub) return a.split(" ")[0] + "–" + b.split(" ")[0].replace("$", "") + " " + ub;
+    return a + "–" + b;
+  }
+  function compass(deg) {
+    var names = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+    return names[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16];
+  }
+  function minutesText(m) {
+    m = Math.round(m);
+    if (m < 60) return m + " min";
+    var h = Math.floor(m / 60), r = m % 60;
+    return h + " h" + (r ? " " + r + " min" : "");
+  }
+  function placeText(lon, lat) { return root.GsaSimUI && root.GsaSimUI.placeText ? root.GsaSimUI.placeText(lon, lat) : lat.toFixed(3) + ", " + lon.toFixed(3); }
+
+  // Destination point from lon/lat, bearing (degrees from north) and distance (km).
+  function dest(lon, lat, brg, km) {
+    var R = 6371.0088, d = km / R, b = brg * Math.PI / 180;
+    var la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+    var la2 = Math.asin(Math.sin(la) * Math.cos(d) + Math.cos(la) * Math.sin(d) * Math.cos(b));
+    var lo2 = lo + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(la), Math.cos(d) - Math.sin(la) * Math.sin(la2));
+    return { lon: ((lo2 * 180 / Math.PI + 540) % 360) - 180, lat: la2 * 180 / Math.PI };
+  }
+  function bearing(a, b) {
+    var la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180, dl = (b.lon - a.lon) * Math.PI / 180;
+    var y = Math.sin(dl) * Math.cos(la2), x = Math.cos(la1) * Math.sin(la2) - Math.sin(la1) * Math.cos(la2) * Math.cos(dl);
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+  // Small seeded random so a place always wobbles the same way.
+  function seeded(seed) {
+    var s = Math.abs(Math.floor(seed)) % 2147483647 || 1;
+    return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  }
+
+  // ------------------------------------------------------------------ model
+  function lengthKm(o) { return (o.minutes / 60) * o.mph * MI_KM; }
+  // Path width: the EF rating's typical width, scaled by the Path width slider (25%-300%).
+  function widthM(ef, pct) { var r = efRow(ef); return (r ? r.width_m : 300) * ((pct == null ? st.widthPct : pct) / 100); }
+  // Track points with a slight natural wobble (a gentle sideways weave and heading drift).
+  function buildTrack(o) {
+    var L = Math.max(0.05, lengthKm(o));
+    var n = clamp(Math.round(L / 0.25), 24, 400);
+    var rnd = seeded(o.lon * 1000 + o.lat * 7919 + 13);
+    var amp = o.wobble ? Math.min(0.9, 0.025 * L + 0.04) : 0;
+    var drift = o.wobble ? (rnd() - 0.5) * 10 : 0; // degrees of heading change end to end
+    var f1 = 1 + rnd() * 1.5, f2 = 3 + rnd() * 3, p1 = rnd() * 6.28, p2 = rnd() * 6.28;
+    var pts = [];
+    for (var i = 0; i <= n; i += 1) {
+      var f = i / n;
+      var h = o.heading + drift * f;
+      var base = i === 0 ? { lon: o.lon, lat: o.lat } : null;
+      var c = base || dest(o.lon, o.lat, o.heading + drift * f * 0.5, L * f);
+      var side = amp * (Math.sin(f * Math.PI * f1 + p1) * 0.7 + Math.sin(f * Math.PI * f2 + p2) * 0.3) * Math.sin(Math.PI * f);
+      var p = Math.abs(side) > 1e-6 ? dest(c.lon, c.lat, h + 90, side) : c;
+      pts.push({ lon: p.lon, lat: p.lat, f: f });
+    }
+    // Distance along the track.
+    var s = 0;
+    pts[0].km = 0;
+    for (var k = 1; k < pts.length; k += 1) { s += distKm(pts[k - 1], pts[k]); pts[k].km = s; }
+    return { pts: pts, km: s };
+  }
+  function distKm(a, b) {
+    var R = 6371.0088, la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180;
+    var dla = la2 - la1, dlo = (b.lon - a.lon) * Math.PI / 180;
+    var h = Math.sin(dla / 2) * Math.sin(dla / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dlo / 2) * Math.sin(dlo / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  // Point at fraction f (0-1) of the track's length.
+  function pointAt(run, f) {
+    var pts = run.pts, target = clamp(f, 0, 1) * run.km;
+    var lo = 0, hi = pts.length - 1;
+    while (hi - lo > 1) { var m = (lo + hi) >> 1; if (pts[m].km <= target) lo = m; else hi = m; }
+    var a = pts[lo], b = pts[hi], seg = b.km - a.km;
+    var u = seg > 0 ? (target - a.km) / seg : 0;
+    return { lon: a.lon + (b.lon - a.lon) * u, lat: a.lat + (b.lat - a.lat) * u, i: lo };
+  }
+  // A strip polygon around a run of track points, half-width in km, closed ring of [lon, lat].
+  function stripRing(pts, halfKm) {
+    var left = [], right = [];
+    for (var i = 0; i < pts.length; i += 1) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      var h = bearing(a, b);
+      var l = dest(pts[i].lon, pts[i].lat, h - 90, halfKm), r = dest(pts[i].lon, pts[i].lat, h + 90, halfKm);
+      left.push([l.lon, l.lat]);
+      right.push([r.lon, r.lat]);
+    }
+    // Cap the ends so short pieces still cover at least one population cell.
+    var h0 = bearing(pts[0], pts[Math.min(1, pts.length - 1)]);
+    var h1 = bearing(pts[Math.max(0, pts.length - 2)], pts[pts.length - 1]);
+    var s0 = dest(pts[0].lon, pts[0].lat, h0 + 180, halfKm), e1 = dest(pts[pts.length - 1].lon, pts[pts.length - 1].lat, h1, halfKm);
+    var ring = [[s0.lon, s0.lat]].concat(left, [[e1.lon, e1.lat]], right.reverse());
+    ring.push(ring[0]);
+    return ring;
+  }
+  // Rates for the current options: per person in the path, with low and high.
+  function rates(run) {
+    var r = efRow(run.ef), d = st.data;
+    if (!r || !d) return null;
+    var tod = run.night ? d.adjust.night : d.adjust.day;
+    var warn = run.warned ? d.adjust.warned : d.adjust.unwarned;
+    return {
+      dLo: r.deaths_per_person.lo * tod.deaths * warn.deaths_lo,
+      dHi: r.deaths_per_person.hi * tod.deaths * warn.deaths_hi,
+      iLo: r.injuries_per_person.lo * tod.injuries * warn.injuries,
+      iHi: r.injuries_per_person.hi * tod.injuries * warn.injuries,
+      usdLo: r.loss_per_person_usd.lo, usdHi: r.loss_per_person_usd.hi,
+      destroyed: r.homes_destroyed_share, damaged: r.homes_damaged_share,
+      homesPerPerson: d.homes_per_person
+    };
+  }
+  // People the tornado has passed over by fraction f of the track.
+  function peopleBy(run, f) {
+    if (!run.chunks) return 0;
+    var target = clamp(f, 0, 1) * run.km, sum = 0;
+    for (var i = 0; i < run.chunks.length; i += 1) {
+      var c = run.chunks[i];
+      if (!(c.people >= 0)) continue;
+      if (target >= c.km1) sum += c.people;
+      else if (target > c.km0) sum += c.people * (target - c.km0) / Math.max(1e-9, c.km1 - c.km0);
+    }
+    return sum;
+  }
+  function counts(run, f) {
+    var R = rates(run);
+    var people = peopleBy(run, f);
+    if (!R) return null;
+    var homes = people * R.homesPerPerson;
+    return {
+      people: people,
+      dLo: people * R.dLo, dHi: people * R.dHi,
+      iLo: people * R.iLo, iHi: people * R.iHi,
+      homes: homes, destroyed: homes * R.destroyed, damaged: homes * R.damaged,
+      usdLo: people * R.usdLo, usdHi: people * R.usdHi,
+      areaKm2: clamp(f, 0, 1) * run.km * run.widthM / 1000
+    };
+  }
+  function lookupPeople(run) {
+    var fn = root.GsaWorldPop && root.GsaWorldPop.densityInPolygon;
+    var seq = ++st.popSeq;
+    run.popStatus = "loading";
+    // Up to 24 pieces, two at a time, so the population service is not flooded.
+    var K = clamp(Math.round(run.km / 2), 4, 24);
+    var per = Math.ceil((run.pts.length - 1) / K);
+    var chunks = [];
+    for (var i = 0; i < run.pts.length - 1; i += per) {
+      var slice = run.pts.slice(i, Math.min(run.pts.length, i + per + 1));
+      chunks.push({ pts: slice, km0: slice[0].km, km1: slice[slice.length - 1].km, people: null });
+    }
+    run.chunks = chunks;
+    if (!fn) { run.popStatus = "error"; return Promise.resolve(); }
+    var wKm = run.widthM / 1000;
+    var half = Math.max(wKm / 2, 0.75);
+    var next = 0;
+    var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
+    var get = function (ring, tries) {
+      return fn(ring).catch(function (err) {
+        if (tries <= 0 || seq !== st.popSeq) throw err;
+        return wait(900 * (4 - tries)).then(function () { return get(ring, tries - 1); });
+      });
+    };
+    function one(c) {
+      return get(stripRing(c.pts, half), 3).then(function (r) {
+        if (r && r.count > 0) return r;
+        return get(stripRing(c.pts, 2), 3);
+      }).then(function (r) {
+        c.density = r && r.mean > 0 ? r.mean : 0;
+        c.people = c.density * (c.km1 - c.km0) * wKm;
+      }, function () { c.failed = true; });
+    }
+    function worker() {
+      if (seq !== st.popSeq || next >= chunks.length) return Promise.resolve();
+      var c = chunks[next++];
+      return one(c).then(function () { if (seq === st.popSeq) renderHud(); return worker(); });
+    }
+    return Promise.all([worker(), worker()]).then(function () {
+      if (seq !== st.popSeq) return;
+      var failed = chunks.filter(function (c) { return c.failed; });
+      // A piece that did not load borrows the average density of the pieces that did.
+      var okList = chunks.filter(function (c) { return !c.failed; });
+      var mean = okList.length ? okList.reduce(function (a, c) { return a + c.density; }, 0) / okList.length : 0;
+      failed.forEach(function (c) { c.density = mean; c.people = mean * (c.km1 - c.km0) * wKm; });
+      run.popStatus = !okList.length ? "error" : failed.length ? "partial" : "ok";
+      run.people = peopleBy(run, 1);
+      renderHud();
+    });
+  }
+
+  // ------------------------------------------------------------------ data
+  function loadData() {
+    if (st.data) return Promise.resolve(st.data);
+    if (st.loading) return st.loading;
+    st.loading = fetch(DATA_URL, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("tornado " + r.status);
+      return r.json();
+    }).then(function (d) { st.data = d; st.error = ""; return d; }).catch(function (e) {
+      st.loading = null;
+      st.error = "Could not load the tornado data. Check your connection and try again.";
+      throw e;
+    });
+    return st.loading;
+  }
+
+  // ------------------------------------------------------------------ textures (procedural)
+  var tex = {};
+  function noiseCanvas(size, seed, opts) {
+    var c = document.createElement("canvas");
+    c.width = c.height = size;
+    var g = c.getContext("2d");
+    var img = g.createImageData(size, size);
+    var rnd = seeded(seed);
+    var G = 16, grid = [];
+    for (var i = 0; i < G * G; i += 1) grid.push(rnd());
+    function v(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var a = grid[((yi % G + G) % G) * G + ((xi % G + G) % G)], b = grid[((yi % G + G) % G) * G + (((xi + 1) % G + G) % G)];
+      var cc = grid[(((yi + 1) % G + G) % G) * G + ((xi % G + G) % G)], d = grid[(((yi + 1) % G + G) % G) * G + (((xi + 1) % G + G) % G)];
+      var u = xf * xf * (3 - 2 * xf), w = yf * yf * (3 - 2 * yf);
+      return (a * (1 - u) + b * u) * (1 - w) + (cc * (1 - u) + d * u) * w;
+    }
+    var half = size / 2;
+    for (var y = 0; y < size; y += 1) {
+      for (var x = 0; x < size; x += 1) {
+        var dx = (x - half) / half, dy = (y - half) / half;
+        var r = Math.sqrt(dx * dx + dy * dy);
+        // Spiral the noise lookup so the texture has swirling bands.
+        var ang = Math.atan2(dy, dx) + (opts.twist || 0) * r;
+        var sx = Math.cos(ang) * r * 4 + 8, sy = Math.sin(ang) * r * 4 + 8;
+        var n = 0, amp = 0.5, fq = 1;
+        for (var o = 0; o < 5; o += 1) { n += v(sx * fq, sy * fq) * amp; amp *= 0.5; fq *= 2; }
+        var fall = Math.max(0, 1 - r);
+        fall = fall * fall * (3 - 2 * fall);
+        var a = clamp((n - 0.28) * 2.6, 0, 1) * Math.sqrt(fall) * fall * (opts.alpha || 1);
+        // Grey storm tops with lighter edges, so they read on both dark and light maps.
+        var shade = opts.dark ? 105 + n * 95 : 160 + n * 85;
+        var k = (y * size + x) * 4;
+        img.data[k] = shade; img.data[k + 1] = shade + 3; img.data[k + 2] = shade + 8; img.data[k + 3] = Math.round(a * 255);
+      }
+    }
+    g.putImageData(img, 0, 0);
+    return c;
+  }
+  function cloudTex(i) {
+    var key = "c" + i;
+    if (!tex[key]) tex[key] = noiseCanvas(isPhone() ? 128 : 192, 4241 + i * 977, { twist: i === 0 ? 2.6 : 1.2 + i * 0.4, alpha: i === 0 ? 1 : 0.85, dark: i === 0 });
+    return tex[key];
+  }
+  function funnelTex() {
+    if (tex.funnel) return tex.funnel;
+    var c = document.createElement("canvas");
+    c.width = 48; c.height = 64;
+    var g = c.getContext("2d");
+    var grad = g.createLinearGradient(0, 0, 48, 0);
+    grad.addColorStop(0, "rgba(80,90,100,0.95)");
+    grad.addColorStop(0.5, "rgba(205,212,220,0.98)");
+    grad.addColorStop(1, "rgba(80,90,100,0.95)");
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(2, 4);
+    g.bezierCurveTo(14, 10, 18, 30, 22, 60);
+    g.lineTo(27, 60);
+    g.bezierCurveTo(30, 30, 34, 10, 46, 4);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = "rgba(40,50,60,0.55)";
+    g.lineWidth = 1.2;
+    for (var y = 10; y < 58; y += 7) {
+      var w = 22 - (y / 64) * 18;
+      g.beginPath(); g.ellipse(24.5, y, w, 1.6, 0, 0, Math.PI); g.stroke();
+    }
+    g.fillStyle = "rgba(120,100,80,0.6)";
+    g.beginPath(); g.ellipse(24.5, 60, 11, 3.2, 0, 0, Math.PI * 2); g.fill();
+    tex.funnel = c;
+    return c;
+  }
+
+  // ------------------------------------------------------------------ drawing
+  function ensureSource() {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) return null;
+    if (!st.src) { st.src = new C.CustomDataSource("tornado-sim"); v.dataSources.add(st.src); }
+    return st.src;
+  }
+  function removeEnts(list) {
+    if (st.src) list.forEach(function (e) { try { st.src.entities.remove(e); } catch (err) {} });
+    list.length = 0;
+  }
+  function cart(p, h) { return root.Cesium.Cartesian3.fromDegrees(p.lon, p.lat, h || 0); }
+  function efColor(ef) {
+    var r = efRow(ef);
+    return (r && r.color) || ["#f6e05e", "#f6ad55", "#ed8936", "#e53e3e", "#c53030", "#9b2c9b"][ef] || "#e53e3e";
+  }
+  function previewTrack() {
+    var o = options(st.aim);
+    return buildTrack(o);
+  }
+  function options(at) {
+    return { lon: at.lon, lat: at.lat, ef: st.ef, widthPct: st.widthPct, minutes: st.minutes, mph: st.mph, heading: st.heading, night: st.night, warned: st.warned, wobble: st.wobble };
+  }
+  function drawAim() {
+    var C = root.Cesium, src = ensureSource();
+    removeEnts(st.aimEnts);
+    if (!src || !C || !st.aim) { requestRender(); return; }
+    var tr = previewTrack();
+    var end = tr.pts[tr.pts.length - 1];
+    st.aim.end = end;
+    st.aimEnts.push(src.entities.add({
+      polyline: { positions: tr.pts.map(function (p) { return cart(p); }), width: 3, clampToGround: true,
+        material: new C.PolylineDashMaterialProperty({ color: C.Color.fromCssColorString("#5eead4"), dashLength: 14 }) },
+      _tn: { type: "aim" }
+    }));
+    st.aimEnts.push(src.entities.add({
+      position: cart(st.aim),
+      point: { pixelSize: 12, color: C.Color.fromCssColorString("#0b1218").withAlpha(0.7), outlineColor: C.Color.fromCssColorString("#5eead4"), outlineWidth: 3, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      label: { text: "Touchdown", font: "12px IBM Plex Mono, monospace", fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, -20), disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      _tn: { type: "aim" }
+    }));
+    st.aimEnts.push(src.entities.add({
+      position: cart(end),
+      point: { pixelSize: 16, color: C.Color.fromCssColorString("#5eead4").withAlpha(0.85), outlineColor: C.Color.fromCssColorString("#0b1218"), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      label: { text: "Drag to aim", font: "11px IBM Plex Mono, monospace", fillColor: C.Color.fromCssColorString("#5eead4"), outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, 20), disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      _tn: { type: "handle" }
+    }));
+    requestRender();
+  }
+  function clearRunEnts() { removeEnts(st.runEnts); removeEnts(st.cloudEnts); st.marker = null; st.drawChunks = []; }
+  function drawRun() {
+    var C = root.Cesium, src = ensureSource(), run = st.run;
+    clearRunEnts();
+    if (!src || !C || !run) return;
+    var col = efColor(run.ef);
+    var w = run.widthM;
+    var D = clamp(Math.round(run.km / 0.5), 16, 90);
+    var per = Math.max(1, Math.ceil((run.pts.length - 1) / D));
+    st.drawChunks = [];
+    // Fading band: wide pale outer, middle, and a strong core.
+    var layers = [
+      { w: w, a: 0.22, c: col },
+      { w: w * 0.6, a: 0.32, c: col },
+      { w: w * 0.25, a: 0.55, c: "#ffffff" }
+    ];
+    for (var i = 0; i < run.pts.length - 1; i += per) {
+      var slice = run.pts.slice(i, Math.min(run.pts.length, i + per + 1));
+      var pos = slice.map(function (p) { return cart(p); });
+      var ents = [];
+      for (var L = 0; L < layers.length; L += 1) {
+        ents.push(src.entities.add({
+          show: false,
+          corridor: { positions: pos, width: Math.max(8, layers[L].w), cornerType: C.CornerType.ROUNDED,
+            material: C.Color.fromCssColorString(layers[L].c).withAlpha(layers[L].a), classificationType: C.ClassificationType.BOTH },
+          _tn: { type: "path" }
+        }));
+      }
+      // A thin line keeps narrow paths visible when zoomed out.
+      ents.push(src.entities.add({
+        show: false,
+        polyline: { positions: pos, width: 3, clampToGround: true, material: C.Color.fromCssColorString(col).withAlpha(0.9) },
+        _tn: { type: "path" }
+      }));
+      ents.forEach(function (e) { st.runEnts.push(e); });
+      st.drawChunks.push({ km0: slice[0].km, ents: ents, shown: false });
+    }
+    // Planned track, faint, so the whole path is visible before it is covered.
+    st.runEnts.push(src.entities.add({
+      polyline: { positions: run.pts.map(function (p) { return cart(p); }), width: 1.5, clampToGround: true,
+        material: new C.PolylineDashMaterialProperty({ color: C.Color.WHITE.withAlpha(0.55), dashLength: 10 }) },
+      _tn: { type: "path" }
+    }));
+    var here = function () { var p = pointAt(run, st.t); return cart(p); };
+    st.marker = src.entities.add({
+      position: new C.CallbackProperty(here, false),
+      billboard: { image: funnelTex(), width: 34, height: 46, verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      label: { text: "EF" + run.ef, font: "bold 12px IBM Plex Mono, monospace", fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, -52), heightReference: C.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      _tn: { type: "marker" }
+    });
+    st.runEnts.push(st.marker);
+    drawClouds();
+    paintProgress();
+  }
+  // Storm clouds: a few procedural cloud sprites that swirl (counter-clockwise, like a
+  // Northern Hemisphere supercell; clockwise south of the equator) around the tornado and move with it.
+  function drawClouds() {
+    var C = root.Cesium, src = ensureSource(), run = st.run;
+    removeEnts(st.cloudEnts);
+    if (!src || !C || !run || !st.clouds) { requestRender(); return; }
+    var spin = run.lat >= 0 ? 1 : -1;
+    var t0 = performance.now();
+    var phone = isPhone();
+    var defs = [
+      { tex: 0, size: 24000, orbit: 0, rate: 0.12, alpha: 0.9, h: 2500 },
+      { tex: 1, size: 34000, orbit: 8000, rate: 0.06, alpha: 0.7, h: 2800, ph: 0.4 },
+      { tex: 2, size: 30000, orbit: 12000, rate: 0.045, alpha: 0.6, h: 3000, ph: 2.6 },
+      { tex: 1, size: 64000, orbit: 22000, rate: 0.02, alpha: 0.4, h: 3200, ph: 4.4, ahead: true }
+    ];
+    if (phone) defs = defs.slice(0, 3);
+    defs.forEach(function (d) {
+      var pos = new C.CallbackProperty(function () {
+        var p = pointAt(run, st.t);
+        var s = (performance.now() - t0) / 1000;
+        var c = p;
+        if (d.orbit) {
+          // Anvil-like sheet drifts downwind (ahead of the storm); the others circle it.
+          var ang = d.ahead ? run.heading + 25 * Math.sin(s * 0.05) : (d.ph * 57.3 - spin * s * d.rate * 57.3 * 0.6);
+          c = dest(p.lon, p.lat, ang, d.orbit / 1000);
+        }
+        return cart(c, d.h);
+      }, false);
+      var rot = new C.CallbackProperty(function () { return spin * ((performance.now() - t0) / 1000) * d.rate + (d.ph || 0); }, false);
+      st.cloudEnts.push(src.entities.add({
+        position: pos,
+        billboard: { image: cloudTex(d.tex), sizeInMeters: true, width: d.size, height: d.size, rotation: rot,
+          color: C.Color.WHITE.withAlpha(d.alpha), heightReference: C.HeightReference.RELATIVE_TO_GROUND },
+        _tn: { type: "cloud" }
+      }));
+    });
+    ensureLoop();
+  }
+  function paintProgress() {
+    var run = st.run;
+    if (!run || !st.drawChunks) return;
+    var target = st.t * run.km;
+    for (var i = 0; i < st.drawChunks.length; i += 1) {
+      var c = st.drawChunks[i];
+      var on = st.t > 0 && c.km0 < target;
+      if (on !== c.shown) { c.shown = on; c.ents.forEach(function (e) { e.show = on; }); }
+    }
+    requestRender();
+  }
+
+  // ------------------------------------------------------------------ animation
+  function durationMs(run) { return clamp(run.minutes * 400, 6000, 45000); }
+  function ensureLoop() {
+    if (st.raf) return;
+    st.last = performance.now();
+    var lastPaint = 0;
+    var tick = function (now) {
+      st.raf = 0;
+      if (!st.on || !st.run) return;
+      var dt = now - st.last;
+      st.last = now;
+      if (st.playing) {
+        st.t = Math.min(1, st.t + dt * st.speed / durationMs(st.run));
+        if (st.t >= 1) st.playing = false;
+        paintProgress();
+        if (now - lastPaint > 120 || !st.playing) { lastPaint = now; renderLive(); }
+      }
+      requestRender();
+      // Keep going while playing or while clouds swirl.
+      if (st.playing || st.cloudEnts.length) st.raf = requestAnimationFrame(tick);
+    };
+    st.raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (!st.run) return;
+    if (st.t >= 1) st.t = 0;
+    st.playing = true;
+    ensureLoop();
+    renderHud();
+  }
+  function pause() { st.playing = false; renderHud(); }
+  function seek(f) { st.t = clamp(f, 0, 1); paintProgress(); renderHud(); }
+
+  // ------------------------------------------------------------------ run
+  function runAtAim() {
+    if (!st.aim || !st.data) return false;
+    var o = options(st.aim);
+    var tr = buildTrack(o);
+    var run = {
+      lon: o.lon, lat: o.lat, ef: o.ef, minutes: o.minutes, mph: o.mph, heading: o.heading, night: o.night, warned: o.warned, wobble: o.wobble,
+      pts: tr.pts, km: tr.km, widthM: widthM(o.ef, o.widthPct), popStatus: "loading", chunks: null
+    };
+    st.run = run;
+    st.t = 0;
+    st.playing = false;
+    st.aim = null;
+    removeEnts(st.aimEnts);
+    drawRun();
+    flyToRun(run);
+    renderHud();
+    lookupPeople(run).then(function () {
+      if (st.run !== run) return;
+      renderHud();
+    });
+    // Start moving straight away; counts fill in as the population comes back.
+    setTimeout(function () { if (st.run === run && st.on) play(); }, 900);
+    return true;
+  }
+  function flyToRun(run) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) return;
+    var w = 180, s = 90, e = -180, n = -90;
+    run.pts.forEach(function (p) { w = Math.min(w, p.lon); e = Math.max(e, p.lon); s = Math.min(s, p.lat); n = Math.max(n, p.lat); });
+    var padLat = Math.max(0.12, (n - s) * 0.35), padLon = Math.max(0.12 / Math.max(0.2, Math.cos(run.lat * Math.PI / 180)), (e - w) * 0.35);
+    // Phones: the panel covers the lower half, so leave extra room below.
+    var extraS = isPhone() ? (n - s + padLat * 2) * 0.9 : 0;
+    var extraW = !isPhone() ? (e - w + padLon * 2) * 0.45 : 0;
+    try {
+      v.camera.flyTo({ destination: C.Rectangle.fromDegrees(w - padLon - extraW, s - padLat - extraS, e + padLon, n + padLat), duration: 1.2 });
+    } catch (err) {}
+  }
+  function clearRun() {
+    st.popSeq += 1;
+    st.run = null;
+    st.t = 0;
+    st.playing = false;
+    clearRunEnts();
+    requestRender();
+  }
+
+  // ------------------------------------------------------------------ map input
+  function drillHits(position) {
+    var v = viewer();
+    if (!v) return [];
+    try { return v.scene.drillPick(position, 6) || []; } catch (e) { return []; }
+  }
+  function hitTn(position) {
+    var hits = drillHits(position);
+    for (var i = 0; i < hits.length; i += 1) {
+      var e = hits[i] && hits[i].id;
+      if (e && e._tn && st.src && st.src.entities.contains(e)) return e;
+    }
+    return null;
+  }
+  function ownsPick(position) {
+    if (!st.on) return false;
+    var e = hitTn(position);
+    return Boolean(e && (e._tn.type === "path" || e._tn.type === "marker"));
+  }
+  function groundAt(position) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C || !position) return null;
+    var c = v.camera.pickEllipsoid(position, v.scene.globe.ellipsoid);
+    if (!c && v.camera.getPickRay && v.scene.globe && v.scene.globe.pick) {
+      var ray = v.camera.getPickRay(position);
+      if (ray) c = v.scene.globe.pick(ray, v.scene);
+    }
+    if (!c) return null;
+    var g = C.Cartographic.fromCartesian(c);
+    return { lon: C.Math.toDegrees(g.longitude), lat: C.Math.toDegrees(g.latitude) };
+  }
+  function handleClick(position) {
+    if (!st.on) return false;
+    if (performance.now() - st.justDragged < 400) return true;
+    var e = hitTn(position);
+    if (e && (e._tn.type === "path" || e._tn.type === "marker") && st.run) { openResults(); return true; }
+    if (e && (e._tn.type === "handle" || e._tn.type === "aim")) return true;
+    var g = groundAt(position);
+    if (!g) return false;
+    hideCard();
+    st.aim = { lon: g.lon, lat: g.lat };
+    st.hudClosed = false;
+    drawAim();
+    renderHud();
+    return true;
+  }
+  // Drag the touchdown's end handle (or the touchdown itself) to aim the path.
+  function bindDrag() {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C || st.dragHandler) return;
+    var h = new C.ScreenSpaceEventHandler(v.scene.canvas);
+    var near = function (pos, p) {
+      if (!p) return false;
+      var w = C.SceneTransforms.worldToWindowCoordinates(v.scene, cart(p));
+      return w && Math.abs(w.x - pos.x) < 30 && Math.abs(w.y - pos.y) < 30;
+    };
+    h.setInputAction(function (ev) {
+      if (!st.on || !st.aim) return;
+      if (near(ev.position, st.aim.end) || near(ev.position, st.aim)) {
+        st.drag = { from: near(ev.position, st.aim.end) ? "end" : "start", moved: false };
+        v.scene.screenSpaceCameraController.enableInputs = false;
+      }
+    }, C.ScreenSpaceEventType.LEFT_DOWN);
+    h.setInputAction(function (ev) {
+      if (!st.drag || !st.aim) return;
+      var g = groundAt(ev.endPosition);
+      if (!g) return;
+      if (distKm(st.aim, g) < 0.02) return;
+      st.drag.moved = true;
+      st.heading = Math.round(bearing(st.aim, g));
+      if (st.heading >= 360) st.heading -= 360;
+      drawAim();
+      renderHud();
+    }, C.ScreenSpaceEventType.MOUSE_MOVE);
+    var up = function () {
+      if (!st.drag) return;
+      if (st.drag.moved) st.justDragged = performance.now();
+      st.drag = null;
+      v.scene.screenSpaceCameraController.enableInputs = true;
+    };
+    h.setInputAction(up, C.ScreenSpaceEventType.LEFT_UP);
+    st.dragHandler = h;
+  }
+
+  // ------------------------------------------------------------------ HUD
+  function mount() {
+    if ($("tn-hud")) return;
+    var anchor = $("hz-hud") || $("effects-hud");
+    var host = anchor ? anchor.parentNode : document.body;
+    var hud = document.createElement("div");
+    hud.id = "tn-hud";
+    hud.className = "effects-hud hz-hud tn-hud";
+    hud.hidden = true;
+    hud.setAttribute("role", "dialog");
+    hud.setAttribute("aria-labelledby", "tn-title");
+    var efBtns = [0, 1, 2, 3, 4, 5].map(function (k) { return '<button type="button" class="hz-tab tn-ef" data-tn-ef="' + k + '" aria-pressed="false">EF' + k + "</button>"; }).join("");
+    hud.innerHTML =
+      '<div class="effects-hud-head"><h2 id="tn-title">' + svg("nuke-mark") + " Tornado Simulator</h2>" +
+      '<button type="button" id="tn-close" class="pin-card-close" aria-label="Close">×</button></div>' +
+      '<p class="effects-lede" id="tn-lede"></p>' +
+      '<div class="tn-body" id="tn-body">' +
+      '  <p class="tn-label">Strength (Enhanced Fujita scale)</p>' +
+      '  <div class="hz-tabs tn-efs" id="tn-efs" role="group" aria-label="EF rating">' + efBtns + "</div>" +
+      '  <p class="tn-ef-info" id="tn-ef-info"></p>' +
+      '  <label class="tn-range"><span>Path width <strong id="tn-wid-v"></strong></span><input type="range" id="tn-wid" min="25" max="300" step="5" value="100" aria-label="Path width, percent of typical for this rating"></label>' +
+      '  <label class="tn-range"><span>Time on the ground <strong id="tn-min-v"></strong></span><input type="range" id="tn-min" min="1" max="180" step="1" value="20" aria-label="Time on the ground in minutes"></label>' +
+      '  <label class="tn-range"><span>Forward speed <strong id="tn-mph-v"></strong></span><input type="range" id="tn-mph" min="5" max="70" step="1" value="30" aria-label="Forward speed in miles per hour"></label>' +
+      '  <label class="tn-range"><span>Heading <strong id="tn-hdg-v"></strong></span><input type="range" id="tn-hdg" min="0" max="355" step="5" value="60" aria-label="Heading in degrees from north"></label>' +
+      '  <p class="tn-path" id="tn-path"></p>' +
+      '  <div class="tn-toggles">' +
+      '    <div class="hz-seq tn-seg" role="group" aria-label="Time of day"><button type="button" class="hz-seg" data-tn-night="0">Day</button><button type="button" class="hz-seg" data-tn-night="1">Night</button></div>' +
+      '    <div class="hz-seq tn-seg" role="group" aria-label="Warning"><button type="button" class="hz-seg" data-tn-warn="1">Warning</button><button type="button" class="hz-seg" data-tn-warn="0">No warning</button></div>' +
+      "  </div>" +
+      '  <div class="tn-checks"><label class="hz-check"><input type="checkbox" id="tn-wobble" checked> <span>Natural wobble</span></label>' +
+      '  <label class="hz-check"><input type="checkbox" id="tn-clouds" checked> <span>Storm clouds</span></label></div>' +
+      '  <div class="sim-run"><p class="hz-place" id="tn-place"></p>' +
+      '  <button type="button" class="effects-go sim-go" id="tn-go" disabled>Run simulation</button></div>' +
+      '  <div class="sim-tl tn-tl" id="tn-tl">' +
+      '    <div class="sim-tl-controls">' +
+      '      <button type="button" class="hz-play sim-tl-play" id="tn-play" aria-pressed="false">Play</button>' +
+      '      <button type="button" class="hz-play sim-tl-reset" id="tn-reset">Reset</button>' +
+      '      <span class="sim-tl-speed" role="group" aria-label="Playback speed">' +
+      [1, 2, 4].map(function (s) { return '<button type="button" class="hz-chip sim-tl-x" data-tn-speed="' + s + '" aria-pressed="' + (s === 1) + '">' + s + "x</button>"; }).join("") +
+      "      </span></div>" +
+      '    <input type="range" class="sim-tl-slider" id="tn-scrub" min="0" max="1000" step="1" value="0" aria-label="Position along the path">' +
+      '    <p class="sim-tl-readout" id="tn-readout" aria-live="polite"></p>' +
+      "  </div>" +
+      '  <div class="hz-counter tn-counter" id="tn-counter" aria-live="polite"></div>' +
+      '  <div class="hz-actions"><button type="button" class="effects-go hz-btn" id="tn-results" disabled>Full results</button>' +
+      '  <button type="button" class="effects-go hz-btn" id="tn-clear" disabled>Clear map</button></div>' +
+      "</div>" +
+      '<p class="hz-disc" id="tn-disc"></p>';
+    if (anchor && anchor.nextSibling) host.insertBefore(hud, anchor.nextSibling);
+    else host.appendChild(hud);
+
+    var card = document.createElement("div");
+    card.id = "tn-card";
+    card.className = "hz-card tn-card";
+    card.hidden = true;
+    card.setAttribute("data-map-popup", "");
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-labelledby", "tn-card-title");
+    card.innerHTML =
+      '<div class="hz-card-head"><h2><span class="hz-swatch" id="tn-card-swatch"></span><span id="tn-card-title"></span></h2>' +
+      '<button type="button" id="tn-card-close" class="pin-card-close" aria-label="Close">×</button></div>' +
+      '<div class="hz-card-body" id="tn-card-body"></div>';
+    host.insertBefore(card, hud.nextSibling);
+
+    var reopenHost = $("effects-reopen") || host;
+    var reopen = document.createElement("button");
+    reopen.type = "button";
+    reopen.id = "open-tn-hud";
+    reopen.className = "hz-reopen";
+    reopen.hidden = true;
+    reopen.setAttribute("aria-label", "Open Tornado Simulator");
+    reopen.innerHTML = svg("nuke-mark");
+    reopenHost.appendChild(reopen);
+
+    $("tn-close").addEventListener("click", function () { st.hudClosed = true; renderHud(); });
+    reopen.addEventListener("click", function () { st.hudClosed = false; hideCard(); renderHud(); });
+    $("tn-card-close").addEventListener("click", hideCard);
+    $("tn-efs").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-tn-ef]");
+      if (!b) return;
+      st.ef = Number(b.getAttribute("data-tn-ef"));
+      st.widthPct = 100;
+      if (st.aim) drawAim();
+      renderHud();
+    });
+    var range = function (id, key) {
+      $(id).addEventListener("input", function (e) { st[key] = Number(e.target.value); if (st.aim) drawAim(); renderHud(); });
+    };
+    range("tn-wid", "widthPct");
+    range("tn-min", "minutes");
+    range("tn-mph", "mph");
+    range("tn-hdg", "heading");
+    hud.addEventListener("click", function (e) {
+      var n = e.target.closest("[data-tn-night]");
+      if (n) { st.night = n.getAttribute("data-tn-night") === "1"; if (st.run) st.run.night = st.night; renderHud(); return; }
+      var w = e.target.closest("[data-tn-warn]");
+      if (w) { st.warned = w.getAttribute("data-tn-warn") === "1"; if (st.run) st.run.warned = st.warned; renderHud(); return; }
+      var sp = e.target.closest("[data-tn-speed]");
+      if (sp) { st.speed = Number(sp.getAttribute("data-tn-speed")) || 1; renderHud(); return; }
+      if (e.target.closest("[data-tn-method]")) { openMethod(); }
+    });
+    $("tn-wobble").addEventListener("change", function (e) { st.wobble = e.target.checked; if (st.aim) drawAim(); });
+    $("tn-clouds").addEventListener("change", function (e) { st.clouds = e.target.checked; drawClouds(); });
+    $("tn-go").addEventListener("click", function () { runAtAim(); });
+    $("tn-play").addEventListener("click", function () { if (st.playing) pause(); else play(); });
+    $("tn-reset").addEventListener("click", function () { st.playing = false; seek(0); });
+    var scrub = $("tn-scrub");
+    scrub.addEventListener("pointerdown", function () { if (st.playing) pause(); });
+    scrub.addEventListener("input", function () { if (st.playing) st.playing = false; seek(Number(scrub.value) / 1000); });
+    $("tn-results").addEventListener("click", openResults);
+    $("tn-clear").addEventListener("click", function () { clearRun(); st.aim = null; removeEnts(st.aimEnts); hideCard(); renderHud(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("tn-card") && !$("tn-card").hidden) hideCard(); });
+  }
+
+  function disclaimer() {
+    return (st.data && st.data.disclaimer) || "Illustrative estimate for public-safety education, not a prediction. Real tornadoes vary widely.";
+  }
+  function renderLive() {
+    // Only the parts that change while playing.
+    var run = st.run;
+    if (!run || !$("tn-hud")) return;
+    var scrub = $("tn-scrub");
+    if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(st.t * 1000));
+    var mins = st.t * run.minutes;
+    $("tn-readout").textContent = "Minute " + Math.round(mins) + " of " + Math.round(run.minutes) + " · " +
+      (st.t * run.km / MI_KM).toFixed(1) + " of " + (run.km / MI_KM).toFixed(1) + " mi" + (st.t >= 1 ? " · Done" : "");
+    $("tn-counter").innerHTML = counterHtml(run, st.t);
+    var play = $("tn-play");
+    play.textContent = st.playing ? "Pause" : "Play";
+    play.setAttribute("aria-pressed", st.playing ? "true" : "false");
+  }
+  function counterHtml(run, f) {
+    var c = counts(run, f);
+    if (!c) return "";
+    var wait = run.popStatus === "loading";
+    var dash = wait && !(c.people > 0) ? "…" : null;
+    return '<div class="hz-counter-row">' +
+      "<span><em>People in path</em><strong>" + esc(dash || fmtInt(nice(c.people))) + "</strong></span>" +
+      "<span><em>Deaths</em><strong>" + esc(dash || rangeText(c.dLo, c.dHi)) + "</strong></span>" +
+      "<span><em>Injuries</em><strong>" + esc(dash || rangeText(c.iLo, c.iHi)) + "</strong></span></div>" +
+      '<div class="hz-counter-row">' +
+      "<span><em>Homes destroyed</em><strong>" + esc(dash || fmtInt(nice(c.destroyed))) + "</strong></span>" +
+      "<span><em>Homes damaged</em><strong>" + esc(dash || fmtInt(nice(c.damaged))) + "</strong></span>" +
+      "<span><em>Damage</em><strong>" + esc(dash || usdRange(c.usdLo, c.usdHi)) + "</strong></span></div>" +
+      '<p class="hz-counter-label">' + esc(popNote(run)) + "</p>" +
+      '<button type="button" class="hz-linkbtn" data-tn-method>How this estimate works</button>';
+  }
+  function popNote(run) {
+    if (run.popStatus === "loading") return "Looking up people along the path…";
+    if (run.popStatus === "error") return "The population layer did not load, so people and losses show as 0. Try again.";
+    if (run.popStatus === "partial") return "Some parts of the path did not load and use the average of the rest. " + (run.night ? "Night" : "Day") + ", " + (run.warned ? "warning issued" : "no warning") + ".";
+    return "Counts so far along the path. " + (run.night ? "Night" : "Day") + ", " + (run.warned ? "warning issued" : "no warning") + ". Illustrative, not a prediction.";
+  }
+  function render() {
+    var nodes = document.querySelectorAll('[data-sim-toggle="tornado"], [data-welcome-hz="tornado"]');
+    for (var j = 0; j < nodes.length; j += 1) {
+      nodes[j].classList.toggle("on", st.on);
+      nodes[j].setAttribute("aria-pressed", st.on ? "true" : "false");
+    }
+    var counts = document.querySelectorAll('[data-sim-count="tornado"]');
+    for (var k = 0; k < counts.length; k += 1) counts[k].textContent = st.on ? (st.error ? "ERR" : st.data ? "EF0–5" : "…") : "—";
+    if (typeof root.gsSyncLayerGroups === "function") { try { root.gsSyncLayerGroups(); } catch (e) {} }
+    if (root.GsaWelcome && root.GsaWelcome.syncCategoryIcons) { try { root.GsaWelcome.syncCategoryIcons(); } catch (e) {} }
+    renderHud();
+  }
+  function renderHud() {
+    var hud = $("tn-hud");
+    if (!hud) return;
+    var reopen = $("open-tn-hud");
+    if (!st.on) { hud.hidden = true; if (reopen) reopen.hidden = true; return; }
+    hud.hidden = st.hudClosed;
+    if (reopen) reopen.hidden = !st.hudClosed;
+    hud.classList.toggle("has-origin", Boolean(st.run));
+    hud.classList.toggle("has-aim", Boolean(st.aim));
+    $("tn-disc").textContent = disclaimer();
+    if (st.error || !st.data) {
+      $("tn-lede").hidden = false;
+      $("tn-lede").textContent = st.error || "Loading…";
+      $("tn-body").hidden = true;
+      return;
+    }
+    $("tn-body").hidden = false;
+    $("tn-lede").hidden = Boolean(st.run);
+    $("tn-lede").textContent = st.data.lede;
+    var r = efRow(st.ef);
+    Array.prototype.forEach.call(hud.querySelectorAll("[data-tn-ef]"), function (b) {
+      var on = Number(b.getAttribute("data-tn-ef")) === st.ef;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("tn-ef-info").innerHTML = "<strong>EF" + st.ef + " · " + esc(r.wind) + "</strong> · typical path width " + esc(widthText(r.width_m)) + "<br><span>" + esc(r.damage) + "</span>";
+    $("tn-wid").value = String(st.widthPct);
+    $("tn-wid-v").textContent = widthText(widthM(st.ef)) + (st.widthPct === 100 ? " · typical" : " · " + st.widthPct + "% of typical");
+    $("tn-min").value = String(st.minutes);
+    $("tn-mph").value = String(st.mph);
+    $("tn-hdg").value = String(st.heading);
+    $("tn-min-v").textContent = minutesText(st.minutes);
+    $("tn-mph-v").textContent = st.mph + " mph (" + Math.round(st.mph * MI_KM) + " km/h)";
+    $("tn-hdg-v").textContent = st.heading + "° toward " + compass(st.heading);
+    var L = lengthKm({ minutes: st.minutes, mph: st.mph });
+    var area = L * widthM(st.ef) / 1000;
+    $("tn-path").textContent = "Path: " + (L / MI_KM).toFixed(1) + " mi (" + L.toFixed(1) + " km) long × " + widthText(widthM(st.ef)) + " wide · " +
+      area.toFixed(area < 10 ? 2 : 1) + " km² (" + (area / 2.58999).toFixed(area < 10 ? 2 : 1) + " sq mi)";
+    Array.prototype.forEach.call(hud.querySelectorAll("[data-tn-night]"), function (b) {
+      var on = (b.getAttribute("data-tn-night") === "1") === st.night;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call(hud.querySelectorAll("[data-tn-warn]"), function (b) {
+      var on = (b.getAttribute("data-tn-warn") === "1") === st.warned;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call(hud.querySelectorAll("[data-tn-speed]"), function (b) {
+      var on = Number(b.getAttribute("data-tn-speed")) === st.speed;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("tn-wobble").checked = st.wobble;
+    $("tn-clouds").checked = st.clouds;
+    var verb = isPhone() ? "Tap" : "Click";
+    $("tn-place").textContent = st.aim
+      ? "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". Drag the end of the dashed line (or use Heading) to aim it, then press Run simulation."
+      : st.run
+        ? "Touchdown: " + placeText(st.run.lon, st.run.lat) + ". " + verb + " the path for full results, or " + verb.toLowerCase() + " somewhere else to set a new touchdown."
+        : verb + " the globe to set where the tornado touches down.";
+    $("tn-go").disabled = !st.aim;
+    $("tn-go").textContent = st.run && st.aim ? "Run simulation here" : "Run simulation";
+    $("tn-tl").classList.toggle("is-off", !st.run);
+    $("tn-play").disabled = !st.run;
+    $("tn-reset").disabled = !st.run;
+    $("tn-scrub").disabled = !st.run;
+    $("tn-results").disabled = !st.run;
+    $("tn-clear").disabled = !st.run && !st.aim;
+    if (st.run) {
+      renderLive();
+    } else {
+      $("tn-readout").textContent = "Run the simulation to watch the tornado move.";
+      $("tn-counter").innerHTML = "";
+      $("tn-scrub").value = "0";
+      $("tn-play").textContent = "Play";
+    }
+  }
+  function widthText(m) {
+    var yd = m / 0.9144;
+    return (m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.round(m / 10) * 10 + " m") + " (" + Math.round(yd / 10) * 10 + " yd)";
+  }
+
+  // ------------------------------------------------------------------ cards
+  function showCard(title, color, html) {
+    var card = $("tn-card");
+    if (!card) return;
+    // Mobile cards are full screen: close the panel and the layer picker first.
+    st.hudClosed = true;
+    renderHud();
+    if (root.GsaWelcome && root.GsaWelcome.close) { try { root.GsaWelcome.close(); } catch (e) {} }
+    $("tn-card-title").textContent = title;
+    $("tn-card-swatch").style.background = color || "#94a3b8";
+    $("tn-card-body").innerHTML = html + '<p class="hz-disc">' + esc(disclaimer()) + "</p>";
+    $("tn-card-body").scrollTop = 0;
+    card.hidden = false;
+  }
+  function hideCard() { var c = $("tn-card"); if (c) c.hidden = true; }
+  function row(k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; }
+  function sourcesHtml() {
+    var src = (st.data && st.data.sources) || [];
+    return "<h3>Sources</h3><ul>" + src.map(function (s) { return "<li>" + esc(s.title) + " · " + esc(s.publisher) + "</li>"; }).join("") + "</ul>";
+  }
+  function openResults() {
+    var run = st.run;
+    if (!run) return;
+    var r = efRow(run.ef);
+    var c = counts(run, 1);
+    var areaKm2 = run.km * run.widthM / 1000;
+    var wait = run.popStatus === "loading";
+    var html = '<p class="hz-card-kicker">Full path · ' + esc(placeText(run.lon, run.lat)) + "</p>" +
+      '<dl class="hz-facts">' +
+      row("Rating", "EF" + run.ef + " · " + r.wind) +
+      row("Time on ground", minutesText(run.minutes) + " at " + run.mph + " mph") +
+      row("Heading", run.heading + "° toward " + compass(run.heading)) +
+      row("Path length", (run.km / MI_KM).toFixed(1) + " mi (" + run.km.toFixed(1) + " km)") +
+      row("Path width", widthText(run.widthM)) +
+      row("Path area", areaKm2.toFixed(2) + " km² (" + (areaKm2 / 2.58999).toFixed(2) + " sq mi)") +
+      row("People in path", wait ? "Looking up…" : fmtInt(nice(c.people))) +
+      row("Estimated deaths", wait ? "…" : rangeText(c.dLo, c.dHi)) +
+      row("Estimated injuries", wait ? "…" : rangeText(c.iLo, c.iHi)) +
+      row("Homes in path", wait ? "…" : fmtInt(nice(c.homes))) +
+      row("Homes destroyed", wait ? "…" : fmtInt(nice(c.destroyed))) +
+      row("Homes damaged", wait ? "…" : fmtInt(nice(c.damaged)) + " (including destroyed)") +
+      row("Estimated damage", wait ? "…" : usdRange(c.usdLo, c.usdHi) + " (" + st.data.dollars_year + " US dollars)") +
+      row("Time of day", run.night ? "Night" : "Day") +
+      row("Warning", run.warned ? "Warning issued" : "No warning") +
+      "</dl>" +
+      "<h3>What EF" + run.ef + " damage looks like</h3><p>" + esc(r.damage) + "</p>" +
+      "<h3>Stay safe</h3><ul>" + (st.data.safety || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
+      '<p><button type="button" class="hz-linkbtn" data-tn-method-card>How this estimate works</button></p>' +
+      sourcesHtml();
+    showCard("EF" + run.ef + " tornado · results", efColor(run.ef), html);
+    var b = $("tn-card-body").querySelector("[data-tn-method-card]");
+    if (b) b.addEventListener("click", openMethod);
+  }
+  function openMethod() {
+    var d = st.data;
+    if (!d) return;
+    var rowsHtml = "<table class=\"tn-table\"><thead><tr><th>EF</th><th>Tornadoes</th><th>Deaths per 100,000 in path</th><th>Injuries per 100,000</th><th>Damage per person</th></tr></thead><tbody>" +
+      d.ef.map(function (r, k) {
+        return "<tr><td>EF" + k + "</td><td>" + fmtInt(r.n) + "</td><td>" + (r.deaths_per_person.lo * 1e5).toFixed(1) + "–" + (r.deaths_per_person.hi * 1e5).toFixed(1) +
+          "</td><td>" + (r.injuries_per_person.lo * 1e5).toFixed(0) + "–" + (r.injuries_per_person.hi * 1e5).toFixed(0) +
+          "</td><td>" + esc(usd(r.loss_per_person_usd.lo)) + "–" + esc(usd(r.loss_per_person_usd.hi)) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    var html = (d.method || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+      "<h3>Rates from the NOAA tornado record</h3>" + rowsHtml +
+      "<h3>Checked against real tornadoes</h3><ul>" + (d.checks || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
+      sourcesHtml();
+    showCard("How the tornado estimate works", "#94a3b8", html);
+  }
+
+  // ------------------------------------------------------------------ activation
+  function setActive(on) {
+    mount();
+    on = Boolean(on);
+    if (on === st.on) { if (on) { st.hudClosed = false; renderHud(); } return; }
+    if (on) {
+      // One simulator at a time: the others also listen for globe taps.
+      if (root.GsaHazardSim && root.GsaHazardSim.clearOwn) { try { root.GsaHazardSim.clearOwn(); } catch (e) {} }
+      if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) { try { root.GsaMap.setLayer("effects", false); } catch (e) {} }
+      st.on = true;
+      st.hudClosed = false;
+      bindDrag();
+      render();
+      loadData().then(function () { render(); }, function () { render(); });
+    } else {
+      st.on = false;
+      st.aim = null;
+      removeEnts(st.aimEnts);
+      clearRun();
+      hideCard();
+      if (st.drag) { st.drag = null; var v = viewer(); if (v) v.scene.screenSpaceCameraController.enableInputs = true; }
+      render();
+    }
+  }
+  function hideHud() { if (st.on) { st.hudClosed = true; renderHud(); } }
+  function init(o) { ctx = o || ctx; mount(); render(); }
+  function bindRail() {
+    var rail = document.querySelector(".rail .live-overlays");
+    if (!rail || rail.dataset.tnBound) return;
+    rail.dataset.tnBound = "1";
+    // hazard-sim.js routes [data-sim-toggle="tornado"] here (see its bindRail).
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { mount(); bindRail(); });
+  else { mount(); bindRail(); }
+
+  root.GsaTornadoSim = {
+    init: init,
+    setActive: setActive,
+    isOn: function () { return st.on; },
+    clearAll: function () { if (st.on) setActive(false); },
+    hideHud: hideHud,
+    ownsPick: ownsPick,
+    handleClick: handleClick,
+    // Helpers for tests (no side effects beyond the simulator).
+    setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; drawAim(); renderHud(); },
+    set: function (o) { Object.keys(o || {}).forEach(function (k) { if (k in st) st[k] = o[k]; }); if (st.aim) drawAim(); renderHud(); },
+    run: runAtAim,
+    seek: seek,
+    play: play,
+    pause: pause,
+    model: { buildTrack: buildTrack, counts: counts, rates: rates, stripRing: stripRing, lengthKm: lengthKm },
+    screenXY: function (lon, lat) {
+      var v = viewer();
+      if (!v) return null;
+      var w = root.Cesium.SceneTransforms.worldToWindowCoordinates(v.scene, root.Cesium.Cartesian3.fromDegrees(lon, lat));
+      return w ? { x: w.x, y: w.y } : null;
+    },
+    state: function () {
+      var run = st.run;
+      var c = run ? counts(run, st.t) : null;
+      var full = run ? counts(run, 1) : null;
+      return { on: st.on, ef: st.ef, widthPct: st.widthPct, minutes: st.minutes, mph: st.mph, heading: st.heading, night: st.night, warned: st.warned, clouds: st.cloudEnts.length,
+        aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat, end: st.aim.end } : null, t: st.t, playing: st.playing, speed: st.speed,
+        run: run ? { km: run.km, widthM: run.widthM, popStatus: run.popStatus, chunks: run.chunks ? run.chunks.length : 0, now: c, full: full } : null,
+        drawn: st.runEnts.length, data: Boolean(st.data), error: st.error };
+    }
+  };
+})(window);
