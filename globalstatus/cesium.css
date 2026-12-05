@@ -2977,6 +2977,11 @@ body.welcome-open #open-grid-tester { display: none !important; }
 .welcome-cat { display: grid; gap: 4px; min-width: 0; }
 .welcome-drop { display: grid; gap: 4px; }
 .welcome-drop[hidden] { display: none; }
+.welcome-drop .sw-note {
+  margin: 0 8px 6px 12px;
+  padding: 0 4px;
+}
+.welcome.is-filtering .welcome-drop .sw-note { display: none; }
 .welcome-drop button {
   display: flex;
   align-items: center;
