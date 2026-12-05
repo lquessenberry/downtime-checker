@@ -326,6 +326,6 @@
     noteHtml: noteHtml,
     popupHtml: popupHtml
   };
-  root.GsaShipwrecks = { loader: loader, state: st, facts: facts, refresh: refresh, applyRange: applyRange };
+  root.GsaShipwrecks = { loader: loader, state: st, facts: facts, refresh: refresh, applyRange: applyRange, viewer: viewer, noteHtml: noteHtml, popupHtml: popupHtml };
   if (root.GsaExtraLayers) root.GsaExtraLayers.register("shipwrecks", loader);
 })(window);
