@@ -19215,6 +19215,88 @@
    "render_config": "{\"swatch_class\": \"worldpop\", \"url\": \"https://tiles.arcgis.com/tiles/nzS0F0zdNLvs7nc8/arcgis/rest/services/GPW_PopulationDensity2015_1km/MapServer\", \"identify\": \"https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/identify\", \"alpha\": 0.65, \"year\": 2015, \"resolution_km\": 1}"
   },
   {
+   "key": "ntsb-aviation-accidents",
+   "name": "Aviation Accidents & Incidents Over Time (NTSB)",
+   "group": "transportation",
+   "sub": "Aviation Safety (NTSB / FAA)",
+   "kind": "aviation-history",
+   "origin": "extra-layers-registry.js",
+   "language": "",
+   "sources_ref": [
+    {
+     "id": "static-ntsb-avdata"
+    },
+    {
+     "id": "poll-ntsb-weekly"
+    },
+    {
+     "id": "candidate-faa-prelim"
+    },
+    {
+     "id": "candidate-faa-aids"
+    }
+   ],
+   "sensitivity": "none",
+   "opt_in": false,
+   "min_tier": "free",
+   "weight": 430,
+   "app_module": "GsaExtraLayers",
+   "legacy_key": "",
+   "swatch": "",
+   "legend": "",
+   "overview_bbox": "-127,22,-65,51",
+   "nearby": false,
+   "credit_url": "https://data.ntsb.gov/avdata",
+   "api_path": "/layers-data/aviation/index.json",
+   "color": "#ff6b4a",
+   "refresh": 0,
+   "credit": "National Transportation Safety Board aviation accident database (public domain): avall, Pre2008 and PRE1982 downloads, weekly updates checked once a day. Pre-1982 years are counts only. FAA Accident/Incident Data System and FAA preliminary notices are credited as related sources (pending).",
+   "desc": "US civil aviation accidents and incidents investigated by the NTSB, plus events abroad that it recorded, from 1982 to the latest weekly update. Colour and size show the worst injury. Use the time panel to pick years or play crashes building up month by month; the chart adds yearly counts back to 1962.",
+   "render_config": "{\"default_years\": 10, \"phase\": 5}"
+  },
+  {
+   "key": "census-places",
+   "name": "Cities, Towns & Unincorporated Communities (US Census)",
+   "group": "population",
+   "sub": "Places & Census Population (US)",
+   "kind": "census-places",
+   "color": "#3fb7ff",
+   "desc": "Every US city, town and census designated place (the Census Bureau's unincorporated communities) with its official 2020 Census population. Incorporated places and CDPs look different. Filter by type and population range; zoom in for boundaries, labels and named communities from USGS GNIS that have no census count. Complements the state-level United States layer.",
+   "credit": "US Census Bureau TIGER/Line 2026 places, 2020 Census P1 total population (PL 94-171) and ACS 2020-2024 5-year estimates; USGS GNIS populated places. US federal public domain.",
+   "url": "/layers-data/places/index.json",
+   "pack": "",
+   "refresh": 0,
+   "origin": "extra-layers-registry.js",
+   "language": "",
+   "sources_ref": [
+    {
+     "id": "static-census-tiger-places"
+    },
+    {
+     "id": "static-census-pl94171-2020"
+    },
+    {
+     "id": "static-census-acs5-b01003"
+    },
+    {
+     "id": "static-usgs-gnis-populated"
+    }
+   ],
+   "sensitivity": "none",
+   "opt_in": false,
+   "min_tier": "free",
+   "weight": 471,
+   "app_module": "GsaExtraLayers",
+   "legacy_key": "",
+   "swatch": "",
+   "legend": "",
+   "overview_bbox": "",
+   "nearby": false,
+   "credit_url": "",
+   "api_path": "/layers-data/places/index.json",
+   "render_config": "{}"
+  },
+  {
    "key": "alpr-cameras",
    "name": "ALPR Cameras (Community-Mapped)",
    "group": "emergency",

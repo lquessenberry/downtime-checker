@@ -6400,6 +6400,158 @@
    ]
   },
   {
+   "id": "static-ntsb-avdata",
+   "label": "NTSB aviation accident database (avall, Pre2008, PRE1982), baked per year",
+   "provider": "NTSB",
+   "endpoint": "https://data.ntsb.gov/avdata",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US Government work)",
+   "storage": "layers-data/aviation/",
+   "auth": "none",
+   "docs": "https://data.ntsb.gov/avdata",
+   "notes": "79,320 mapped events 1982-2026; 1962-1981 counts only (no coordinates). Rebuilt by hand with scripts/aviation/build_ntsb_history.py.",
+   "provider_id": "prov-ntsb",
+   "layers_ref": [
+    {
+     "id": "ntsb-aviation-accidents"
+    }
+   ]
+  },
+  {
+   "id": "poll-ntsb-weekly",
+   "label": "NTSB weekly update files (upDDMON.zip)",
+   "provider": "NTSB",
+   "endpoint": "https://data.ntsb.gov/avdata",
+   "access_mode": "server_poll",
+   "cadence_seconds": 86400,
+   "license": "Public domain (US Government work)",
+   "storage": "data/aviation-recent.json",
+   "auth": "none",
+   "docs": "https://data.ntsb.gov/avdata",
+   "notes": "Poller checks at most once a day (6 h retry after a failure). Browsers never call NTSB.",
+   "provider_id": "prov-ntsb",
+   "layers_ref": [
+    {
+     "id": "ntsb-aviation-accidents"
+    }
+   ]
+  },
+  {
+   "id": "candidate-faa-prelim",
+   "label": "FAA preliminary accident and incident notices (pending)",
+   "provider": "FAA",
+   "endpoint": "https://www.faa.gov/data_research/accident_incident/preliminary_data",
+   "access_mode": "candidate",
+   "cadence_seconds": 0,
+   "license": "Public domain (US Government work)",
+   "storage": "not ingested",
+   "auth": "none",
+   "docs": "https://www.faa.gov/data_research/accident_incident/preliminary_data",
+   "notes": "Pending. The CSV on explore.dot.gov refused this server (HTTP 403) on 5 Dec 2026.",
+   "provider_id": "prov-faa",
+   "layers_ref": [
+    {
+     "id": "ntsb-aviation-accidents"
+    }
+   ]
+  },
+  {
+   "id": "candidate-faa-aids",
+   "label": "FAA Accident/Incident Data System, AIDS (pending)",
+   "provider": "FAA",
+   "endpoint": "https://asip.faa.gov/explore/aids/search",
+   "access_mode": "candidate",
+   "cadence_seconds": 0,
+   "license": "Public domain (US Government work)",
+   "storage": "not ingested",
+   "auth": "none",
+   "docs": "https://asip.faa.gov/explore/aids/search",
+   "notes": "Pending. Incidents only, no coordinates, no documented bulk download.",
+   "provider_id": "prov-faa",
+   "layers_ref": [
+    {
+     "id": "ntsb-aviation-accidents"
+    }
+   ]
+  },
+  {
+   "id": "static-census-tiger-places",
+   "label": "Census TIGER/Line 2026 places and counties",
+   "provider": "US Census Bureau",
+   "endpoint": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US federal)",
+   "storage": "baked once into layers-data/places",
+   "auth": "none",
+   "docs": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/",
+   "notes": "Bulk download, no API key. Baked into static files; the browser never calls this source.",
+   "provider_id": "prov-us_census_bureau",
+   "layers_ref": [
+    {
+     "id": "census-places"
+    }
+   ]
+  },
+  {
+   "id": "static-census-pl94171-2020",
+   "label": "2020 Census PL 94-171 Redistricting Data, P1 total population",
+   "provider": "US Census Bureau",
+   "endpoint": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US federal)",
+   "storage": "baked once into layers-data/places",
+   "auth": "none",
+   "docs": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/",
+   "notes": "Bulk download, no API key. Baked into static files; the browser never calls this source.",
+   "provider_id": "prov-us_census_bureau",
+   "layers_ref": [
+    {
+     "id": "census-places"
+    }
+   ]
+  },
+  {
+   "id": "static-census-acs5-b01003",
+   "label": "ACS 2020-2024 5-year, table B01003 (total population)",
+   "provider": "US Census Bureau",
+   "endpoint": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US federal)",
+   "storage": "baked once into layers-data/places",
+   "auth": "none",
+   "docs": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
+   "notes": "Bulk download, no API key. Baked into static files; the browser never calls this source.",
+   "provider_id": "prov-us_census_bureau",
+   "layers_ref": [
+    {
+     "id": "census-places"
+    }
+   ]
+  },
+  {
+   "id": "static-usgs-gnis-populated",
+   "label": "USGS GNIS Domestic Names, populated places",
+   "provider": "USGS",
+   "endpoint": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/",
+   "access_mode": "static_build",
+   "cadence_seconds": 0,
+   "license": "Public domain (US federal)",
+   "storage": "baked once into layers-data/places",
+   "auth": "none",
+   "docs": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/",
+   "notes": "Bulk download, no API key. Baked into static files; the browser never calls this source.",
+   "provider_id": "prov-usgs",
+   "layers_ref": [
+    {
+     "id": "census-places"
+    }
+   ]
+  },
+  {
    "id": "poll-alpr-osm",
    "label": "OpenStreetMap ALPR nodes (man_made=surveillance + surveillance:type=ALPR) via Overpass",
    "provider": "OpenStreetMap contributors",

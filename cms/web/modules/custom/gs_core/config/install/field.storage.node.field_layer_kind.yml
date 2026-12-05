@@ -40,6 +40,10 @@ settings:
     label: History pins
   - value: news
     label: Live news
+  - value: aviation-history
+    label: Aviation accidents over time
+  - value: census-places
+    label: Census places (cities, towns, unincorporated communities)
   - value: alpr-cameras
     label: ALPR cameras (community-mapped)
   - value: alpr-agencies

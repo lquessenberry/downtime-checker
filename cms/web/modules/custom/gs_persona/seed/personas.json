@@ -54,6 +54,7 @@
     "uspop",
     "airquality",
     "disease",
+    "census-places",
     "alpr-cameras"
    ],
    "landings": [
@@ -265,7 +266,8 @@
     "aircraft",
     "ships",
     "tfr",
-    "delays"
+    "delays",
+    "census-places"
    ],
    "landings": [
     "live-map",
@@ -361,6 +363,7 @@
     "cp-chernobyl-1986-meltdown",
     "cp-fukushima-2011-meltdown",
     "usgs-4-5-week",
+    "census-places",
     "alpr-cameras"
    ],
    "landings": [
@@ -616,7 +619,8 @@
     "aurora",
     "cp-global-nuclear-detonations",
     "cp-global-nuclear-nightmares-hibakusha",
-    "cp-global-plate-tectonics"
+    "cp-global-plate-tectonics",
+    "census-places"
    ],
    "landings": [
     "nuclear",
@@ -698,7 +702,8 @@
     "jamming",
     "cp-global-space-centers-launch-sites",
     "cp-global-radio-telescopes",
-    "sdr-sat"
+    "sdr-sat",
+    "ntsb-aviation-accidents"
    ],
    "landings": [
     "skies",
@@ -1378,6 +1383,7 @@
     "fire",
     "hospitals",
     "livecams-uscity",
+    "census-places",
     "alpr-cameras"
    ],
    "landings": [
