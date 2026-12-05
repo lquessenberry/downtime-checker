@@ -1,0 +1,242 @@
+{
+ "version": "20261205t1",
+ "title": "Tornado Simulator",
+ "lede": "Click the globe to set where a tornado touches down, drag the end of the dashed line (or use Heading) to aim it, pick a strength, time on the ground and speed, then press Run simulation. Illustrative, not a prediction.",
+ "disclaimer": "Illustrative estimate for public-safety education, not a prediction. Real tornadoes vary widely; deaths depend on shelter, building type and warning. Follow your local weather service.",
+ "dollars_year": 2025,
+ "homes_per_person": 0.424,
+ "ef": [
+  {
+   "ef": 0,
+   "wind": "65–85 mph",
+   "damage": "Light damage. Shingles and gutters torn off, tree branches broken, shallow-rooted trees pushed over.",
+   "color": "#f6e05e",
+   "width_m": 46,
+   "n": 11568,
+   "deaths_per_person": {
+    "mid": 9.45599650808171e-06,
+    "lo": 1.1498781048701256e-06,
+    "hi": 2.2451640878070663e-05
+   },
+   "injuries_per_person": {
+    "mid": 0.0006430077625495563,
+    "lo": 0.00019968171834960205,
+    "hi": 0.0010427627072512131
+   },
+   "loss_per_person_usd": {
+    "mid": 1127.3755507789901,
+    "lo": 877.3566057168532,
+    "hi": 1442.0181643443048
+   },
+   "homes_damaged_share": 0.193,
+   "homes_destroyed_share": 0.0
+  },
+  {
+   "ef": 1,
+   "wind": "86–110 mph",
+   "damage": "Moderate damage. Roofs badly stripped, mobile homes overturned, windows and doors blown in.",
+   "color": "#f6ad55",
+   "width_m": 137,
+   "n": 8306,
+   "deaths_per_person": {
+    "mid": 5.799551680027157e-05,
+    "lo": 1.8302097627227346e-05,
+    "hi": 8.944285641479779e-05
+   },
+   "injuries_per_person": {
+    "mid": 0.0011704549754236627,
+    "lo": 0.0004099249858289713,
+    "hi": 0.0016993290140267354
+   },
+   "loss_per_person_usd": {
+    "mid": 3199.277231840065,
+    "lo": 2489.1682972611816,
+    "hi": 4040.5906358208817
+   },
+   "homes_damaged_share": 0.25,
+   "homes_destroyed_share": 0.047
+  },
+  {
+   "ef": 2,
+   "wind": "111–135 mph",
+   "damage": "Considerable damage. Roofs torn off well-built houses, mobile homes destroyed, large trees snapped or uprooted, cars lifted off the ground.",
+   "color": "#ed8936",
+   "width_m": 274,
+   "n": 2108,
+   "deaths_per_person": {
+    "mid": 0.00023229760564639002,
+    "lo": 7.742447140924174e-05,
+    "hi": 0.00034602078061243607
+   },
+   "injuries_per_person": {
+    "mid": 0.0035089164642375754,
+    "lo": 0.0012137642345014384,
+    "hi": 0.005113771582192788
+   },
+   "loss_per_person_usd": {
+    "mid": 9454.318017764708,
+    "lo": 7201.66349604824,
+    "hi": 11745.64162644623
+   },
+   "homes_damaged_share": 0.328,
+   "homes_destroyed_share": 0.081
+  },
+  {
+   "ef": 3,
+   "wind": "136–165 mph",
+   "damage": "Severe damage. Entire stories of well-built houses destroyed, heavy damage to large buildings such as shopping malls, trains overturned, heavy cars thrown.",
+   "color": "#e53e3e",
+   "width_m": 549,
+   "n": 526,
+   "deaths_per_person": {
+    "mid": 0.0006142614962174837,
+    "lo": 0.0001998775546339529,
+    "hi": 0.0009418708049781768
+   },
+   "injuries_per_person": {
+    "mid": 0.007293488645832877,
+    "lo": 0.0025139277286189508,
+    "hi": 0.010677093875522573
+   },
+   "loss_per_person_usd": {
+    "mid": 19094.196667031858,
+    "lo": 14955.795905643256,
+    "hi": 22984.47360627193
+   },
+   "homes_damaged_share": 0.391,
+   "homes_destroyed_share": 0.115
+  },
+  {
+   "ef": 4,
+   "wind": "166–200 mph",
+   "damage": "Devastating damage. Well-built houses leveled, cars thrown long distances, and heavy debris flung through the air.",
+   "color": "#c53030",
+   "width_m": 892,
+   "n": 98,
+   "deaths_per_person": {
+    "mid": 0.0018156866832155295,
+    "lo": 0.000574454164233525,
+    "hi": 0.002874144779634922
+   },
+   "injuries_per_person": {
+    "mid": 0.020852355363801516,
+    "lo": 0.006198295327934195,
+    "hi": 0.03298366969384232
+   },
+   "loss_per_person_usd": {
+    "mid": 36594.65939750185,
+    "lo": 25501.09896902131,
+    "hi": 48004.477988736726
+   },
+   "homes_damaged_share": 0.46,
+   "homes_destroyed_share": 0.16
+  },
+  {
+   "ef": 5,
+   "wind": "over 200 mph",
+   "damage": "Incredible damage. Strong frame houses leveled and swept away, steel-reinforced concrete buildings badly damaged, high-rise buildings with major structural damage.",
+   "color": "#b83280",
+   "width_m": 1650,
+   "n": 10,
+   "deaths_per_person": {
+    "mid": 0.0072676577342550746,
+    "lo": 0.0015495661846779924,
+    "hi": 0.016689628483203503
+   },
+   "injuries_per_person": {
+    "mid": 0.04235513290824026,
+    "lo": 0.006405153995277156,
+    "hi": 0.11031463187026208
+   },
+   "loss_per_person_usd": {
+    "mid": 196443.08040732157,
+    "lo": 93122.74544934381,
+    "hi": 323935.94519443903
+   },
+   "homes_damaged_share": 0.7,
+   "homes_destroyed_share": 0.37
+  }
+ ],
+ "adjust": {
+  "day": {
+   "deaths": 0.97,
+   "injuries": 1.073
+  },
+  "night": {
+   "deaths": 1.086,
+   "injuries": 0.825
+  },
+  "warned": {
+   "deaths_lo": 1,
+   "deaths_hi": 1,
+   "injuries": 1
+  },
+  "unwarned": {
+   "deaths_lo": 1,
+   "deaths_hi": 1.85,
+   "injuries": 1.47
+  }
+ },
+ "method": [
+  "Path: length is time on the ground × forward speed. Width starts at the median NOAA maximum path width for the rating (2007–2025) and can be changed with Path width.",
+  "People in the path: the same population layer as the disease and chemical simulators (GPW v4, 2015). The path is split into pieces; each piece's average density × its length × the path width gives the people in it.",
+  "Deaths, injuries and damage: for every EF2–EF5 tornado from 2007 to 2025, and a weighted sample of EF0–EF1 tornadoes, people in the recorded path were estimated the same way. Deaths, injuries and property loss (in 2025 dollars) were divided by those people, for each rating. The low–high range is the 10th–90th percentile of that average, widened (low ÷ 2.5, high × 1.25) because single tornadoes vary far more than the average; the check tornadoes below then fall inside.",
+  "Day / Night: in the same NOAA data, tornadoes between 8 PM and 6 AM killed about 1.1 times as many people per person in the path as daytime ones (overnight tornadoes are also far more likely to kill at all, per Ashley and others, 2008).",
+  "No warning: raises injuries 1.47× (a warning cuts expected injuries about 32%) and the high end of deaths 1.85× (6–10 minute lead times cut deaths about 46%), from Simmons and Sutter. The low end of deaths stays the same because their overall warning effect on deaths was not significant.",
+  "Homes: people × 0.424 homes per person (2020 US Census). Shares damaged and destroyed for EF5 come from the Joplin and Moore surveys; lower ratings scale down with NOAA loss per person. EF0 destroys no homes. Illustrative.",
+  "Outside the US the same rates are used with local population. Building types and warning systems differ, so treat those results as rougher still."
+ ],
+ "checks": [
+  "Joplin, MO, 22 May 2011 (EF5, about 35 km in 38 min, day, warned): estimate 17–187 deaths, 79–1,365 injuries, $1.1–3.7 billion. Recorded: 158 deaths (NOAA), about 1,150 injuries, about $4.0 billion in 2025 dollars.",
+  "Moore, OK, 20 May 2013 (EF5, about 22 km in 39 min, day, warned): estimate 24–262 deaths, 111–1,914 injuries, $1.5–5.2 billion. Recorded: 24 deaths, 212 injuries, about $2.8 billion in 2025 dollars.",
+  "Mayfield, KY, 10 December 2021 (EF4, about 265 km in about 3 h, night, warned): estimate 14–69 deaths, 113–603 injuries. Recorded: 57 deaths, 515 injuries (NOAA)."
+ ],
+ "safety": [
+  "When a tornado warning is issued, go to a basement or storm shelter, or an interior room without windows on the lowest floor.",
+  "Mobile homes and cars are not safe in a tornado. Go to a sturdy building or a community shelter ahead of time.",
+  "Cover your head and neck, and wear shoes. Most injuries come from flying debris.",
+  "Have more than one way to get warnings, including at night, such as a weather radio and phone alerts."
+ ],
+ "sources": [
+  {
+   "title": "Storm Prediction Center tornado database, 1950–2025 (used 2007–2025)",
+   "publisher": "NOAA Storm Prediction Center"
+  },
+  {
+   "title": "The Enhanced Fujita Scale (EF Scale)",
+   "publisher": "NOAA Storm Prediction Center"
+  },
+  {
+   "title": "Gridded Population of the World, Version 4 (2015)",
+   "publisher": "NASA SEDAC (CIESIN, Columbia University)"
+  },
+  {
+   "title": "Tornado Warnings, Lead Times, and Tornado Casualties: An Empirical Investigation (Simmons and Sutter, 2008)",
+   "publisher": "Weather and Forecasting, American Meteorological Society"
+  },
+  {
+   "title": "False Alarms, Tornado Warnings, and Tornado Casualties (Simmons and Sutter, 2009)",
+   "publisher": "Weather, Climate, and Society, American Meteorological Society"
+  },
+  {
+   "title": "Vulnerability due to Nocturnal Tornadoes (Ashley, Krmenec and Schwantes, 2008)",
+   "publisher": "Weather and Forecasting, American Meteorological Society"
+  },
+  {
+   "title": "Technical Investigation of the May 22, 2011, Tornado in Joplin, Missouri (NCSTAR 3)",
+   "publisher": "National Institute of Standards and Technology"
+  },
+  {
+   "title": "Preliminary Reconnaissance of the May 20, 2013, Newcastle-Moore Tornado (SP 1164)",
+   "publisher": "National Institute of Standards and Technology"
+  },
+  {
+   "title": "2020 Census: housing units and resident population",
+   "publisher": "US Census Bureau"
+  },
+  {
+   "title": "Consumer Price Index for All Urban Consumers (CPI-U)",
+   "publisher": "US Bureau of Labor Statistics"
+  }
+ ]
+}

@@ -140,6 +140,25 @@
     });
   }
 
+  // Mean GPW density (people per km²) over any polygon ring [[lon, lat], ...], plus the
+  // number of ~1 km cells it covered. Used by the Tornado Simulator for its damage path.
+  function densityInPolygon(ring) {
+    if (!Array.isArray(ring) || ring.length < 4) return Promise.resolve(null);
+    const geometry = { rings: [ring], spatialReference: { wkid: 4326 } };
+    const url = AREA_STATS
+      + "?geometry=" + encodeURIComponent(JSON.stringify(geometry))
+      + "&geometryType=esriGeometryPolygon&f=json";
+    return fetch(url).then((res) => {
+      if (!res.ok) throw new Error("population area " + res.status);
+      return res.json();
+    }).then((data) => {
+      const stats = data && data.statistics && data.statistics[0];
+      if (!stats || !(stats.count > 0)) return { mean: 0, count: 0 };
+      const mean = Number(stats.mean);
+      return { mean: Number.isFinite(mean) && mean > 0 ? mean : 0, count: Number(stats.count) || 0 };
+    });
+  }
+
   function groundPoint(position) {
     const viewer = ctx && ctx.viewer();
     const Cesium = root.Cesium;
@@ -284,5 +303,5 @@
     renderNote();
   }
 
-  root.GsaWorldPop = { KEYS: [KEY], init, setActive, handleClick, peopleInRadius, statusParts, state: st, labels: { [KEY]: LABEL } };
+  root.GsaWorldPop = { KEYS: [KEY], init, setActive, handleClick, peopleInRadius, densityInPolygon, statusParts, state: st, labels: { [KEY]: LABEL } };
 })(typeof window !== "undefined" ? window : globalThis);
