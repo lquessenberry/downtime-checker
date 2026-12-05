@@ -47,7 +47,8 @@ test.describe('persona admin', () => {
 
   test('landing page edit form has the persona checkboxes with help', async ({ page }) => {
     await page.goto('/admin/content/landing-pages');
-    await page.locator('table a[href*="/edit"]').first().click();
+    // On phones the row's Edit link sits in a swipe tray, so follow its address instead of clicking it.
+    await page.goto(await page.locator('table a[href*="/edit"]').first().getAttribute('href'));
     await expect(page.getByText('Personas', { exact: true }).first()).toBeVisible();
     expect(await fieldsWithoutHelp(page)).toEqual([]);
   });
