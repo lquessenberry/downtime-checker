@@ -19213,6 +19213,45 @@
    "credit": "2015 population density, about 1 km. CIESIN Gridded Population of the World version 4, NASA SEDAC.",
    "desc": "Global population density, 2015, people per square kilometer",
    "render_config": "{\"swatch_class\": \"worldpop\", \"url\": \"https://tiles.arcgis.com/tiles/nzS0F0zdNLvs7nc8/arcgis/rest/services/GPW_PopulationDensity2015_1km/MapServer\", \"identify\": \"https://gis.earthdata.nasa.gov/portal/rest/services/gpw-v4/gpw_v4_population_density_adjusted_to_2015_unwpp_country_totals_rev11/ImageServer/identify\", \"alpha\": 0.65, \"year\": 2015, \"resolution_km\": 1}"
+  },
+  {
+   "key": "shipwrecks",
+   "name": "Shipwrecks",
+   "group": "earth-oceans",
+   "sub": "Maritime Hazards",
+   "kind": "shipwrecks",
+   "color": "#e0a458",
+   "desc": "Charted and recorded shipwrecks: US waters from NOAA charts and the retired AWOIS database, plus Wikidata wrecks worldwide. Grouped when zoomed out; year sunk is shown only where a source records it.",
+   "credit": "NOAA Office of Coast Survey ENC Direct (public domain); NOAA AWOIS via MarineCadastre.gov Wrecks and Obstructions (CC0); Wikidata (CC0). Not for navigation.",
+   "url": "",
+   "pack": "",
+   "refresh": 0,
+   "origin": "shipwrecks-registry.js",
+   "language": "",
+   "sources_ref": [
+    {
+     "id": "build-shipwrecks-enc"
+    },
+    {
+     "id": "build-shipwrecks-awois"
+    },
+    {
+     "id": "build-shipwrecks-wikidata"
+    }
+   ],
+   "sensitivity": "none",
+   "opt_in": false,
+   "min_tier": "free",
+   "weight": 900,
+   "app_module": "GsaExtraLayers",
+   "legacy_key": "",
+   "swatch": "",
+   "legend": "",
+   "overview_bbox": "",
+   "nearby": false,
+   "credit_url": "https://www.fisheries.noaa.gov/inport/item/70439",
+   "api_path": "",
+   "render_config": "{\"manifest\": \"/layers-data/shipwrecks/manifest.json\", \"phase\": 5}"
   }
  ]
 }

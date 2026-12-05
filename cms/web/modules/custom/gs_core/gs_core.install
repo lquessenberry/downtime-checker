@@ -636,3 +636,28 @@ function gs_core_apply_user_mail_templates(): string {
   return '';
 }
 
+
+
+/**
+ * Allow the "shipwrecks" layer kind (tiled, lazy-loaded map layer) on Layer.Kind.
+ *
+ * Add-only and idempotent. Config import is never used: this edits the one field
+ * storage setting in place. The layer row itself arrives with
+ * drush migrate:import --group=gs_seed (new rows only, never --update).
+ */
+function gs_core_update_11030(): string {
+  $storage = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_layer_kind');
+  if (!$storage) {
+    return (string) t('field_layer_kind not found; nothing to do.');
+  }
+  $allowed = $storage->getSetting('allowed_values');
+  foreach ($allowed as $row) {
+    if (($row['value'] ?? NULL) === 'shipwrecks') {
+      return (string) t('shipwrecks was already an allowed layer kind.');
+    }
+  }
+  $allowed[] = ['value' => 'shipwrecks', 'label' => 'Shipwrecks (tiled map layer)'];
+  $storage->setSetting('allowed_values', $allowed);
+  $storage->save();
+  return (string) t('Added the shipwrecks layer kind. Next: drush migrate:import --group=gs_seed (never --update), then drush gs:export.');
+}

@@ -40,6 +40,8 @@ settings:
     label: History pins
   - value: news
     label: Live news
+  - value: shipwrecks
+    label: Shipwrecks (tiled map layer)
   allowed_values_function: ''
 module: options
 locked: false
