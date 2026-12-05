@@ -14,7 +14,14 @@
   "use strict";
 
   const CLUSTER_PX = 64;
-  const UNCLUSTER_M = 120000;
+  // The one grouping setting. Pins group only while the camera is higher than
+  // unclusterM metres; lower than that every pin shows on its own.
+  //   120000 (now)  group when far out, split when close
+  //   Infinity      never group by distance: every pin always shows
+  //   0             always group by distance, however close the camera is
+  // Pins on one spot (about 11 m) still bundle into a counted pin whatever this is.
+  // Change it at runtime with GsaCluster.settings.unclusterM = n, then redraw.
+  const settings = { unclusterM: 120000 };
   const DEFAULT_SCALE = 2.4;
   const DEFAULT_MIN_RANGE = 3000;
   // Pins closer together than this share one spot: zooming cannot pull them apart.
@@ -28,7 +35,7 @@
   function cellSize(viewer, opts) {
     if (!viewer) return 10;
     const h = viewer.camera.positionCartographic.height;
-    const uncluster = (opts && opts.unclusterM) || UNCLUSTER_M;
+    const uncluster = opts && opts.unclusterM != null ? opts.unclusterM : settings.unclusterM;
     if (h < uncluster) return 0;
     const canvas = viewer.scene.canvas;
     const px = Math.max(240, Math.min(canvas.clientWidth || 800, canvas.clientHeight || 800));
@@ -348,6 +355,7 @@
   }
 
   root.GsaCluster = {
+    settings,
     cellSize,
     group,
     tag,
