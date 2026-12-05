@@ -210,7 +210,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. The rings show only how a response is organized."
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how a response is organized."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",

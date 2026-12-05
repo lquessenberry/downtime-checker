@@ -496,6 +496,22 @@
         (c && c.cfr != null ? '<p class="hz-counter-label">Fatality ' + Math.round(c.cfr * 100) + "% · spread rate C " + (Math.round(c.C0 * 100) / 100) + "</p>" : "") +
         '<p class="hz-counter-label">' + esc(popNote(it)) + (st.origin ? " · " + esc(stepWhen(it, stepOf(it))) + " · " : "") + esc(it.model.label || "Illustrative estimate from a simple spread model, not a prediction") + "</p>" +
         '<button type="button" class="hz-linkbtn" data-hz-model>How this estimate works</button>';
+    } else if (isChem(it)) {
+      var cc = st.origin ? chemCount(it) : null;
+      var crt = chemRate(it);
+      var rate0 = areaDeathRate(it);
+      var dTxt = cc ? chemDeaths(cc) : "";
+      cnt.hidden = false;
+      cnt.innerHTML =
+        '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + esc(cc && cc.wait ? "…" : (dTxt || "—")) + "</strong></span>" +
+        "<span><em>People affected</em><strong>" + esc(cc && !cc.wait ? plainCount(cc.affected) : "—") + "</strong></span>" +
+        "<span><em>Death rate</em><strong>" + esc(crt ? rateShort(crt.rate) + (crt.classEst ? " (class)" : "") : rateShort(rate0)) + "</strong></span></div>" +
+        (cc && cc.rows ? '<p class="hz-counter-label">' + cc.rows.map(function (rw) {
+          return esc(rw.label) + ": " + esc(plainCount(rw.affected)) + " affected" + (cc.cr ? ", " + esc(deathsText(cc, rw.lo, rw.hi, cc.under)) + deathWord(deathsText(cc, rw.lo, rw.hi, cc.under)) : "");
+        }).join(" · ") + "</p>" : "") +
+        '<p class="hz-counter-label">' + esc(crt ? crt.rate.text : (rate0 ? rate0.text : "This file does not store a death rate.")) + "</p>" +
+        '<p class="hz-counter-label">' + esc(chemNote(it, cc, crt)) + "</p>" +
+        '<button type="button" class="hz-linkbtn" data-hz-model>How this death count works</button>';
     } else if (it.model && it.model.type === "none") {
       var rate = areaDeathRate(it);
       var deaths = areaDeaths(it, rate);
@@ -601,6 +617,27 @@
         listHtml("Care options", rows) +
         listHtml("Assumptions", m.assumptions) +
         sourcesHtml({ sources: (m.sources || []).concat(AREA_SOURCES) });
+    } else if (isChem(it)) {
+      var crt = chemRate(it);
+      var cc = st.origin ? chemCount(it) : null;
+      var kindLabel = AFFECTED_SHARE[chemKind(it)];
+      var sh = kindLabel.shares.map(function (x) { return (x * 100 >= 0.1 ? Math.round(x * 1000) / 10 : Number((x * 100).toPrecision(1))) + "%"; });
+      var zl = (it.zones || []).map(function (z) { return z.label; });
+      html = '<p class="hz-card-kicker">' + esc(it.name) + "</p><p><strong>" + esc(m.label || "Does not spread person to person (C = 0)") + "</strong></p>" +
+        "<h3>Death count</h3><p>" +
+        (crt ? "Deaths = people in each zone × share affected × death rate, added over the zones. The zones are the stored rings for the hour you picked; a ring that shrinks later does not take deaths back."
+             : (it.no_count || "No death rate is published for this one, so no count is shown.")) + "</p>" +
+        "<h3>People</h3><p>People come from the same population layer and land lookup the disease simulator uses: the people who live on land connected to the chosen place" +
+        (landPopReady(it) ? " (about " + esc(Math.round(landPopReady(it).total).toLocaleString("en-US")) + " within " + esc(extentKm(it)) + " km here)" : "") + ", counted in each zone ring over land.</p>" +
+        "<h3>Share affected</h3><p>An illustrative share of the people in each zone, for a " + esc(kindLabel.label) + ": " +
+        sh.map(function (x, k) { return esc(x) + " in " + esc(zl[k] || "zone " + (k + 1)); }).join(", ") +
+        ". It falls with distance. It is a coarse class assumption, not measured for this agent, and not a prediction. It is set so totals stay near real incidents: Graniteville 2005 (597 people sought care, 9 died), the 2001 anthrax letters (11 inhalation cases, 5 died) and Hendra virus (7 cases ever, 4 died).</p>" +
+        "<h3>Death rate</h3><p>" + esc(crt ? crt.rate.text : (areaDeathRate(it) ? areaDeathRate(it).text : "This file does not store a death rate.")) + "</p>" +
+        (cc && cc.rows ? "<h3>This hour</h3><ul>" + cc.rows.map(function (rw) {
+          return "<li>" + esc(rw.label) + ": about " + esc(Math.round(rw.people).toLocaleString("en-US")) + " people, " + esc(plainCount(rw.affected)) + " affected" + (cc.cr ? ", " + esc(deathsText(cc, rw.lo, rw.hi, cc.under)) + deathWord(deathsText(cc, rw.lo, rw.hi, cc.under)) : "") + "</li>";
+        }).join("") + "</ul>" : "") +
+        "<p>" + esc(m.note || "") + " Illustrative, not to scale.</p>" +
+        sourcesHtml({ sources: CHEM_SOURCES.concat(AREA_SOURCES) });
     } else {
       var rate = areaDeathRate(it);
       html = '<p class="hz-card-kicker">' + esc(it.name) + "</p><p><strong>" + esc(m.label || "Does not spread person to person (C = 0)") + "</strong></p>" +
@@ -898,6 +935,15 @@
       if (c && c.none) return "No population estimate here, so no infections or deaths are counted";
       return c ? c.deaths + (c.deaths === "1" || c.deaths === "under 1" ? " death · " : " deaths · ") + c.infections + (c.infections === "1" ? " infection" : " infections") : "";
     }
+    if (isChem(it)) {
+      var cc = chemCount(it, i);
+      if (cc.wait) return cc.wait.busy ? "Counting people in the release area…" : cc.wait.text;
+      var dt = chemDeaths(cc);
+      if (dt) return dt + deathWord(dt) + " · " + plainCount(cc.affected) + personWord(plainCount(cc.affected));
+      var r0 = areaDeathRate(it);
+      if (it.no_count && r0 && r0.kind !== "words") return "Death rate " + rateShort(r0) + " · no count (see note)";
+      return "No published rate, so no count" + (r0 && r0.label && r0.label.indexOf("%") < 0 ? " · " + r0.label.toLowerCase() : "");
+    }
     if (it && it.model && it.model.type === "none") {
       var rate = areaDeathRate(it);
       var deaths = areaDeaths(it, rate);
@@ -925,6 +971,8 @@
     if (spreads(it)) {
       var L = landPopReady(it);
       if (L) lines.push("Of about " + Math.round(L.total).toLocaleString("en-US") + " people on connected land · 2015");
+      lines.push("Illustrative estimate, not a prediction");
+    } else if (isChem(it)) {
       lines.push("Illustrative estimate, not a prediction");
     } else if (it.model && it.model.type === "none") {
       lines.push("Blast area only");
@@ -1787,6 +1835,100 @@
     if (/nearly\s+100\s*percent/i.test(raw) && !/among|once clinical|who develop/i.test(raw)) return { text: raw, kind: "about", lo: 1 };
     return { text: raw, kind: "words" };
   }
+
+  // ---- chemical and biological death counts: the disease simulator's land and people
+  // lookup (landPeople over connected land), applied zone by zone.
+  // Per zone: people there x share affected x published death rate. The share affected is a
+  // coarse illustrative number per kind of release, falling with distance (inner, middle,
+  // outer zone). It is set so totals stay near the real incidents it is checked against:
+  //   chemical: Graniteville 2005, 597 people sought care of 5,453 residents within 1 mile
+  //             (about 11 percent), 9 died; Tokyo 1995, about 5,500 patients. The share sits
+  //             between the two, because a plume covers part of a zone, not all of it.
+  //   release:  2001 US anthrax letters, 11 inhalation cases (5 died) along the eastern US;
+  //             about that many cases across a city-sized area.
+  //   natural:  Hendra virus, 7 human cases ever in Australia, 4 died; about that many cases
+  //             across the Brisbane area.
+  var AFFECTED_SHARE = {
+    chemical: { label: "chemical release", shares: [0.06, 0.015, 0.0015] },
+    release: { label: "biological release", shares: [0.0002, 0.00005, 0.00001] },
+    natural: { label: "natural outbreak", shares: [0.000004, 0.0000004, 0.00000004] }
+  };
+  var CHEM_SOURCES = [
+    { title: "Public Health Consequences from Hazardous Substances Acutely Released During Rail Transit, South Carolina, 2005", publisher: "CDC MMWR" },
+    { title: "Investigation of Bioterrorism-Related Anthrax, United States, 2001: Epidemiologic Findings", publisher: "Emerging Infectious Diseases (CDC)" },
+    { title: "Tokyo Subway Sarin Attack: Emergency Response and Medical Management", publisher: "CHEMM (US HHS)" },
+    { title: "About Hendra Disease", publisher: "CDC" }
+  ];
+  function isChem(it) { return Boolean(it && it.mode === "chembio" && it.model && it.model.type === "none"); }
+  function chemKind(it) {
+    if (it.group === "chemical") return "chemical";
+    return it.timeline_extent === "regional" ? "natural" : "release";
+  }
+  // The rate a count can use: a published percent that covers affected people, or the item's
+  // labelled class estimate. Severe-only percents, plain words and animal-only data give no count.
+  function chemRate(it) {
+    if (it && it.no_count) return null;
+    var r = areaDeathRate(it);
+    if (r && r.kind !== "words" && !r.subset) return { rate: r, classEst: false };
+    var c = it && it.class_rate;
+    if (c && c.kind) return { rate: { text: c.text, kind: c.kind, lo: c.lo, hi: c.hi }, classEst: true, cls: c.class };
+    return null;
+  }
+  function chemZones(it, i) {
+    var steps = timeline(it), zs = it.zones || [], out = [], prev = 0;
+    var last = Math.max(0, Math.min(steps.length - 1, i == null ? st.step : i));
+    zs.forEach(function (z, zi) {
+      var km = 0;
+      for (var k = 0; k <= last; k += 1) km = Math.max(km, kmOf(it, z, k));
+      km = Math.max(km, prev);
+      out.push({ z: z, km: km, label: zoneLabel(it, z, last), share: AFFECTED_SHARE[chemKind(it)].shares[Math.min(zi, 2)] });
+      prev = km;
+    });
+    return out;
+  }
+  // Counts for one hour step. The ring only counts once it has existed, so a ring that
+  // grows adds people and a ring that shrinks (response area) does not take deaths back.
+  function chemCount(it, i) {
+    var L = landPopReady(it);
+    if (!L) return { wait: landPopWhy(it) };
+    var cr = chemRate(it);
+    var zones = chemZones(it, i), prevPeople = 0, totA = 0, lo = 0, hi = 0, under = false;
+    var rows = zones.map(function (zn) {
+      var cum = landPeople(L, zn.km);
+      var band = Math.max(0, cum - prevPeople);
+      prevPeople = Math.max(prevPeople, cum);
+      var aff = band * zn.share;
+      var row = { label: zn.label, km: zn.km, people: band, affected: aff, lo: 0, hi: 0 };
+      if (cr) {
+        var r = cr.rate;
+        row.lo = aff * (r.kind === "under" ? 0 : (r.lo || 0));
+        row.hi = aff * (r.kind === "under" ? r.hi : (r.kind === "about" ? r.lo : r.hi));
+      }
+      totA += aff; lo += row.lo; hi += row.hi;
+      return row;
+    });
+    return { rows: rows, affected: totA, lo: lo, hi: hi, cr: cr, people: prevPeople, kind: AFFECTED_SHARE[chemKind(it)].label, under: Boolean(cr && cr.rate.kind === "under") };
+  }
+  function plainCount(n) { return deathCount(n).replace(/^~/, ""); }
+  function deathWord(t) { return t === "1" || t === "under 1" ? " death" : " deaths"; }
+  function personWord(t) { return t === "1" ? " person affected" : " people affected"; }
+  function deathsText(c, lo, hi, under) {
+    if (under) return "under " + plainCount(hi);
+    var a = plainCount(lo), b = plainCount(hi);
+    return a === b ? (Math.max(lo, hi) >= 10 ? "~" + a : a) : a + "–" + b;
+  }
+  function chemDeaths(c) {
+    if (!c || c.wait || !c.cr) return "";
+    return deathsText(c, c.lo, c.hi, c.under);
+  }
+  function chemNote(it, cc, crt) {
+    if (!st.origin) return "Place it on the map. Counts use the people living near that spot.";
+    if (!cc) return "";
+    if (cc.wait) return cc.wait.text;
+    var base = "About " + Math.round(cc.people).toLocaleString("en-US") + " people live within " + (Math.round(cc.rows[cc.rows.length - 1].km * 10) / 10) + " km over land · 2015.";
+    if (!crt) return base + " " + (it.no_count || "No death rate is published for this one, so no count is shown.") + " The rings stay on the stored timeline.";
+    return base + " Affected people are an illustrative share of each zone (a " + cc.kind + "), times the death rate above" + (crt.classEst ? ", which is a class estimate" : "") + ". Illustrative, not to scale.";
+  }
   function areaDeathRate(it) {
     var text = "";
     var facts = (it && it.facts) || [];
@@ -1997,7 +2139,10 @@
     var seq = ++st.landSeq;
     var ext = extentKm(it);
     var spread = spreads(it);
-    st.land = { key: key, km: ext, status: "loading", popStatus: spread ? "loading" : "", area: null, total: 0 };
+    // Chemical and biological items use the same land and people lookup as the disease
+    // simulator, so their death counts come from the same population layer.
+    var wantPop = spread || isChem(it);
+    st.land = { key: key, km: ext, status: "loading", popStatus: wantPop ? "loading" : "", area: null, total: 0 };
     var L = st.land;
     var G = root.GsaLand;
     var redraw = function () {
@@ -2014,13 +2159,13 @@
       var A = G.area(o.lon, o.lat, ext, ext > 30 ? 128 : 96);
       L.area = A;
       L.status = A.onLand ? "ok" : "water";
-      if (!A.onLand) { L.popStatus = spread ? "none" : ""; redraw(); return null; }
+      if (!A.onLand) { L.popStatus = wantPop ? "none" : ""; redraw(); return null; }
       buildAnnuli(L);
       var far = 0;
       for (var k = 0; k < A.dist.length; k += 1) if (isFinite(A.dist[k]) && A.radial[k] <= ext) far = Math.max(far, A.dist[k]);
       L.maxKm = Math.max(far, A.cellKm);
       redraw();
-      if (!spread) return null;
+      if (!wantPop) return null;
       var fn = root.GsaWorldPop && root.GsaWorldPop.peopleInRadius;
       if (!fn) { L.popStatus = "error"; redraw(); return null; }
       return lookupAll(fn, o, L.radii).then(function (vals) {
@@ -2040,13 +2185,13 @@
       if (seq !== st.landSeq) return;
       console.warn("hazard-sim land", err);
       L.status = "error";
-      if (spread) L.popStatus = "error";
+      if (wantPop) L.popStatus = "error";
       redraw();
     });
   }
   function requestAreaPop(it) {
     requestLand(it);
-    if (spreads(it)) { renderHud(); return; }
+    if (spreads(it) || isChem(it)) { renderHud(); return; }
     var seq = ++st.popSeq;
     var o = st.origin;
     if (!it || !o) return;
