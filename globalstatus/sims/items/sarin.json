@@ -33,6 +33,10 @@
       "v": "No. It is a chemical, not an infection"
     },
     {
+      "k": "Case fatality",
+      "v": "Among 5,510 patients who reached hospitals after the 1995 Tokyo subway attack, 13 died, about 0.2 percent. Among about 600 people exposed in Matsumoto in 1994, 7 died, about 1.2 percent. The counts are not split by medical care."
+    },
+    {
       "k": "Origin",
       "v": "Germany · 1938"
     },
@@ -223,6 +227,18 @@
       "publisher": "OPCW",
       "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tokyo Subway Sarin Attack: Emergency Response and Medical Management",
+      "publisher": "CHEMM (US HHS)",
+      "url": "https://chemm.hhs.gov/practice/case-studies/tokyo-subway-sarin",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "What lessons can we learn from the Japanese sarin attacks?",
+      "publisher": "Przeglad Lekarski (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16225116/",
+      "accessed": "2026-12-04"
     }
   ],
   "last_reviewed": "2026-11-28",
@@ -302,7 +318,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Sarin is a chemical, not an infection, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate chemical casualties. The rings show only how the response is organized."
+    "note": "Sarin is a chemical, not an infection, so the contact spread formula gives C = 0: no one catches it from another person. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. The rings show only how the response is organized."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",

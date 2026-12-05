@@ -502,7 +502,7 @@
       var inside = areaInside(it);
       cnt.hidden = false;
       cnt.innerHTML =
-        '<div class="hz-counter-row"><span><em>Deaths</em><strong>' + esc(deaths || "—") + "</strong></span>" +
+        '<div class="hz-counter-row">' + (it.mode === "chembio" ? "" : "<span><em>Deaths</em><strong>" + esc(deaths || "—") + "</strong></span>") +
         "<span><em>Death rate</em><strong>" + esc(rateShort(rate)) + "</strong></span>" +
         "<span><em>In this area</em><strong>" + esc(inside || "—") + "</strong></span></div>" +
         '<p class="hz-counter-label">Death rate: ' + esc(rate ? rate.text : "This file does not store a death rate.") + "</p>" +
@@ -606,9 +606,11 @@
       html = '<p class="hz-card-kicker">' + esc(it.name) + "</p><p><strong>" + esc(m.label || "Does not spread person to person (C = 0)") + "</strong></p>" +
         "<h3>Death rate</h3><p>" + esc(rate ? rate.text : "This file does not store a death rate.") + "</p>" +
         "<h3>Blast area</h3><p>The death figure uses the people inside the smallest ring, the release area. It does not run a week, month, or year spread. " +
-        (rate && rate.kind !== "words"
-          ? "Deaths are that headcount times the percent stored in this file."
-          : "Where the file does not give one percent for everyone in that ring, the people count is not turned into deaths.") +
+        (it.mode === "chembio"
+          ? "The rate is the published share of affected people who died. It is not multiplied by the people in the area, because no release size is modeled."
+          : rate && rate.kind !== "words"
+            ? "Deaths are that headcount times the percent stored in this file."
+            : "Where the file does not give one percent for everyone in that ring, the people count is not turned into deaths.") +
         "</p><p>" + esc(m.note || "") + "</p>";
     }
     showCard(m.type === "contact-branching" ? "How this estimate works" : "How this death rate works", it.color, html);
@@ -900,7 +902,8 @@
       var rate = areaDeathRate(it);
       var deaths = areaDeaths(it, rate);
       if (deaths) return deaths + (deaths === "fewer than 1" || deaths === "about 1" ? " death" : " deaths") + " in the release area";
-      if (rate) return "Death rate " + rateShort(rate) + " in the release area";
+      if (rate && rate.kind === "words" && rate.label) return "Death rate: " + rateShort(rate) + (rate.label.indexOf("%") >= 0 ? "" : " · no single % published");
+      if (rate) return "Death rate " + rateShort(rate) + (it.mode === "chembio" ? " among people affected" : " in the release area");
       return "No death rate stored for this release area";
     }
     return "";
@@ -1710,9 +1713,60 @@
     });
     return best ? zoneLabel(it, best) : "release area";
   }
-  // A stored case-fatality sentence. A percent is applied to the release area only
-  // when it describes everyone there. A percent limited to a severe subset stays words.
+  // A stored case-fatality sentence turned into a coarse rate. Every percent in the
+  // sentence is read (a range, "under 2", "more than 50", "none died", or one figure),
+  // and the lowest and highest become the rate. Three flags say how far it can be trusted:
+  //   subset: the percent describes only a severe or late phase, so it is shown but never
+  //           multiplied by everyone in the release area.
+  //   small:  the percent comes from a published group under 100 people, so it is shown
+  //           but not multiplied by the people in the release area.
+  //   words:  no percent is published; the stored wording is shown instead.
   function parseDeathRate(text) {
+    var raw = String(text || "").replace(/\s+/g, " ").trim();
+    if (!raw) return null;
+    var lo = null, hi = null, hasUnder = false, hasOver = false, subset = false;
+    function add(a, b) { lo = lo == null ? a : Math.min(lo, a); hi = hi == null ? b : Math.max(hi, b); }
+    var re = /(\d+(?:\.\d+)?)\s*(?:to|–|-)\s*(\d+(?:\.\d+)?)\s*percent|(less than|under|below|more than|over|at least)\s+(\d+(?:\.\d+)?)\s*percent|(nearly)\s+(100)\s*percent|(\d+(?:\.\d+)?)\s*percent|\b(none (?:of them )?died|no (?:one|deaths?) died|no deaths?)\b/gi;
+    var m;
+    var found = 0;
+    while ((m = re.exec(raw))) {
+      var at = m.index;
+      var slice = raw.slice(Math.max(0, at - 70), at + m[0].length + 48).toLowerCase();
+      if (/who develop|severe neurological|severe cases|toxic phase|once clinical|neuroinvasive|hemorrhagic form|overall lower/.test(slice)) subset = true;
+      found += 1;
+      if (m[1] != null) add(Number(m[1]) / 100, Number(m[2]) / 100);
+      else if (m[3]) {
+        var v = Number(m[4]) / 100;
+        if (/more|over|at least/i.test(m[3])) { hasOver = true; add(v, v); } else { hasUnder = true; add(v, v); }
+      } else if (m[5]) add(1, 1);
+      else if (m[7] != null) add(Number(m[7]) / 100, Number(m[7]) / 100);
+      else add(0, 0);
+    }
+    // A rate measured in animals is not a human rate.
+    if (!found || /\b(lambs?|sheep|cattle|animals)\b/i.test(raw)) return { text: raw, kind: "words", label: found ? "No human % published" : wordsLabel(raw) };
+    var small = false;
+    var gre = /among\s+(?:about\s+|approximately\s+)?([\d,]+)\s+(?:\w+\s+){0,2}?(?:people|persons|workers|patients|contractors|cases|residents|lambs)/gi;
+    var g;
+    while ((g = gre.exec(raw))) { if (Number(g[1].replace(/,/g, "")) < 100) small = true; }
+    var out = { text: raw, subset: subset, small: small };
+    if (found === 1 && hasUnder) { out.kind = "under"; out.hi = hi; }
+    else if (hi === lo) { out.kind = "about"; out.lo = lo; }
+    else { out.kind = "range"; out.lo = lo; out.hi = hi; }
+    return out;
+  }
+  // No percent was published: keep a plain-words label from the stored sentence.
+  function wordsLabel(raw) {
+    var t = String(raw || "").toLowerCase();
+    if (/^not (published|stored)/.test(t)) return "No % published";
+    if (/^low to moderate/.test(t)) return "Low to moderate";
+    if (/^usually low/.test(t)) return "Usually low";
+    if (/^low/.test(t)) return "Low";
+    if (/^variable/.test(t)) return "Variable";
+    if (/^high/.test(t)) return /without|untreated/.test(t.split(";")[0]) ? "High if untreated" : "High";
+    if (/not published as a percent/.test(t)) return /life-threatening/.test(t) ? "No %; severe: life-threatening" : "No % published";
+    return "No % published";
+  }
+  function parseDeathRateLegacy(text) {
     var raw = String(text || "").replace(/\s+/g, " ").trim();
     if (!raw) return null;
     var range = /(\d+(?:\.\d+)?)\s*(?:to|–|-)\s*(\d+(?:\.\d+)?)\s*percent/i.exec(raw);
@@ -1746,7 +1800,10 @@
         if (/fatal|fatality|death/i.test(line)) { text = line; break; }
       }
     }
-    return text ? parseDeathRate(text) : null;
+    if (!text) return null;
+    // Chemical and biological agents use the fuller reading (incident counts, ranges,
+    // plain-words labels). Disease items keep the original reading.
+    return it && it.mode === "chembio" ? parseDeathRate(text) : parseDeathRateLegacy(text);
   }
   function trimPct(frac) {
     var pct = Math.round(Number(frac) * 1000) / 10;
@@ -1754,20 +1811,25 @@
   }
   function rateShort(rate) {
     if (!rate) return "Not stored";
-    if (rate.kind === "under") return "under " + trimPct(rate.hi);
-    if (rate.kind === "about") return "about " + trimPct(rate.lo);
-    if (rate.kind === "range") return trimPct(rate.lo) + "–" + trimPct(rate.hi);
-    return "Not a single %";
+    var tail = rate.subset ? " (severe)" : "";
+    if (rate.kind === "under") return "under " + trimPct(rate.hi) + tail;
+    if (rate.kind === "about") return (rate.lo === 0 ? "0%" : "about " + trimPct(rate.lo)) + tail;
+    if (rate.kind === "range") return trimPct(rate.lo) + "–" + trimPct(rate.hi) + tail;
+    return rate.label || "Not a single %";
   }
   function areaDeaths(it, rate) {
     var p = st.pop;
+    // A published case-fatality percent is the share of people who fall ill, not of everyone
+    // standing in the area, and no release size is modeled, so chemical and biological
+    // agents show the rate itself and never turn it into a headcount.
+    if (it && it.mode === "chembio") return "";
     if (!rate || rate.kind === "words" || !p || p.id !== it.id || !(p.innerN > 0)) return "";
     // A small rate on few people is a fraction of a person. Rounding that to 0
     // printed "under 0 deaths", so anything below one person reads "fewer than 1".
     var raw = function (x) { return Math.max(0, p.innerN * x); };
     var n = function (x) { var v = raw(x); return v > 0 && v < 1 ? "<1" : Math.round(v).toLocaleString("en-US"); };
     if (rate.kind === "under") return raw(rate.hi) < 1 ? "fewer than 1" : "under " + n(rate.hi);
-    if (rate.kind === "about") return raw(rate.lo) > 0 && raw(rate.lo) < 1 ? "fewer than 1" : "about " + n(rate.lo);
+    if (rate.kind === "about") return rate.lo === 0 ? "0" : raw(rate.lo) > 0 && raw(rate.lo) < 1 ? "fewer than 1" : "about " + n(rate.lo);
     if (rate.kind === "range") return raw(rate.hi) < 1 ? "fewer than 1" : n(rate.lo) + "–" + n(rate.hi);
     return "";
   }
@@ -1790,9 +1852,17 @@
       : "";
     var how = !rate
       ? " This file does not store a death rate, so the people count is not turned into deaths."
+      : it.mode === "chembio"
+        ? (rate.kind === "words"
+          ? " No percent is published for this one."
+          : rate.subset ? " That percent covers only severe cases." : " That is the published rate among people who are affected, not everyone in the area, so it is not turned into a headcount.")
       : rate.kind === "words"
-        ? " That rate is not a single percent, so it is not multiplied by the people in the release area."
-        : " Deaths are the people in that release area times the percent stored in this file.";
+        ? " No percent is published for this one, so the people count is not turned into deaths."
+        : rate.subset
+          ? " That percent describes only severe cases, so it is not multiplied by everyone in the release area."
+          : rate.small
+            ? " That percent comes from a small published group of people, so it is not multiplied by the people in the release area."
+            : " Deaths are the people in that release area times the percent stored in this file.";
     return innerBit + "." + outerBit + how + " Blast area only. The rings stay on the stored release timeline.";
   }
   // ---- land-connected area and its people, once per place and item reach.
