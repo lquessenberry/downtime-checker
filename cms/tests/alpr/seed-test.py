@@ -49,4 +49,7 @@ for pid in ["newsroom-researcher", "neighborhood-watch", "otr-trucker", "fleet-d
     check("alpr-cameras" in pers[pid]["layers"], "persona %s tagged" % pid)
 check(all(k in by for p in pers.values() for k in p["layers"] if k.startswith("alpr")), "persona ALPR tags resolve to layers")
 check("pyrateradio" in json.dumps(pers).lower(), "PyrateRadio kept")
+seed = open(os.path.join(M, "../../../scripts/seed_alpr.php")).read()
+check("alpr-cameras" in seed and "gs_data_source" in seed and "migrate:import" in seed, "seed_alpr.php present and explains why it avoids migrate:import")
+check("allowed_values')" in inst and "$allowed[$value] = $label" in inst, "hook 11050 writes the value=>label map")
 sys.exit(1 if fail else 0)
