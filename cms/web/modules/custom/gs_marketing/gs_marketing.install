@@ -178,3 +178,16 @@ function gs_marketing_update_11003(): string {
   }
   return 'Hero views: ' . ($made ? implode(', ', $made) : 'already there') . '. New landings: ' . ($created ? implode(', ', $created) : 'none') . '.';
 }
+
+/**
+ * Install gs_demo: guided demos at /demo/<name> (outages scan first), paired
+ * with the landings, plus a persona landing and demo for every persona.
+ * Add-only; also picks up personas added since (drush gs:demo:seed).
+ */
+function gs_marketing_update_11004(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('gs_demo')) {
+    \Drupal::service('module_installer')->install(['gs_demo']);
+    return 'Installed gs_demo and seeded the demos and persona pages.';
+  }
+  return 'gs_demo already installed. Seed: ' . json_encode(\Drupal::service('gs_demo.generator')->run());
+}

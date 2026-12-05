@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_demo_kind
+  - node.type.gs_demo
+  module:
+  - options
+id: node.gs_demo.field_demo_kind
+field_name: field_demo_kind
+entity_type: node
+bundle: gs_demo
+label: 'Kind'
+description: 'Scan: replays a cached data source on the map. Tour: walks the paired landing''s baked views. Persona: plays the demos listed in Chain, in order.'
+required: true
+translatable: false
+default_value: [{value: scan}]
+default_value_callback: ''
+settings: {}
+field_type: list_string

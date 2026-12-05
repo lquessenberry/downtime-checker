@@ -65,6 +65,7 @@ final class Landing {
       '#credits' => $credits,
       '#scenes' => $this->switcher($slug),
       '#replay' => $slug === 'nuclear' ? self::replays() : [],
+      '#demo' => \Drupal::hasService('gs_demo.builder') ? \Drupal::service('gs_demo.builder')->forLanding($slug) : NULL,
       '#globe' => $globe,
       '#globe_origin' => $globe === '' ? '' : (string) preg_replace('#^(https?://[^/]+).*$#', '$1', $globe),
       '#zones' => $play ? $this->zones() : [],
@@ -83,7 +84,7 @@ final class Landing {
         ])->toString()
         : '',
       '#cache' => [
-        'tags' => array_merge($node->getCacheTags(), ['node_list:gs_plan', 'node_list:gs_landing_page']),
+        'tags' => array_merge($node->getCacheTags(), ['node_list:gs_plan', 'node_list:gs_landing_page', 'node_list:gs_demo']),
         'contexts' => ['url.path'],
       ],
     ];
@@ -415,6 +416,15 @@ final class Landing {
       $key = self::beatKey($frame);
       // Posters are matched by beat id, so an editor can reorder beats.
       $b = $byId[$frame['id']] ?? NULL;
+      // A beat copied from another landing (persona landings reuse feature
+      // beats) has no poster under this slug: reuse the one baked for the
+      // same camera and layers anywhere in the manifest.
+      if (!is_array($b) || ($b['key'] ?? '') !== $key) {
+        $b = self::bakedByKey()[$key] ?? $b;
+        if (is_array($b) && ($b['key'] ?? '') === $key) {
+          $b['id'] = $frame['id'];
+        }
+      }
       $poster = NULL;
       if (is_array($b) && ($b['id'] ?? '') === $frame['id']) {
         $url = static fn (?string $f) => $f ? $base . $f . '?v=' . $v : '';
@@ -460,6 +470,26 @@ final class Landing {
       $raw = @file_get_contents(dirname(__DIR__) . '/assets/landing/manifest.json');
       $data = $raw === FALSE ? NULL : json_decode($raw, TRUE);
       $cache = is_array($data) ? $data : [];
+    }
+    return $cache;
+  }
+
+  /**
+   * Every baked beat in the manifest, keyed by its camera/layers key.
+   *
+   * @return array<string, array<string, mixed>>
+   */
+  public static function bakedByKey(): array {
+    static $cache = NULL;
+    if ($cache === NULL) {
+      $cache = [];
+      foreach ((self::manifest()['slugs'] ?? []) as $entries) {
+        foreach ((array) $entries as $e) {
+          if (is_array($e) && !empty($e['key']) && !isset($cache[$e['key']])) {
+            $cache[(string) $e['key']] = $e;
+          }
+        }
+      }
     }
     return $cache;
   }

@@ -1,0 +1,12 @@
+name: 'Global Status demos'
+type: module
+description: 'Guided demos at /demo/<machine name>: a scan replayed from the poller cache (never a live scan of third parties), feature tours, and persona demos that chain them. Each demo pairs with a landing page and its scenario.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:options
+  - drupal:text
+  - gs_core:gs_core
+  - gs_marketing:gs_marketing
+  - gs_persona:gs_persona

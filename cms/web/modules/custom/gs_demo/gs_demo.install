@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Demo bundle permissions and seed.
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ */
+function gs_demo_install(): void {
+  foreach (['gs_marketer', 'gs_crm_manager'] as $rid) {
+    if (Role::load($rid)) {
+      user_role_grant_permissions($rid, ['create gs_demo content', 'edit any gs_demo content']);
+    }
+  }
+  \Drupal::service('gs_demo.generator')->run();
+}
