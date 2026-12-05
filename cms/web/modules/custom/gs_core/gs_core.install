@@ -685,12 +685,13 @@ function gs_core_update_11050(): string {
   if (!$storage) {
     return (string) t('field_layer_kind not found; nothing to do.');
   }
+  // In memory the setting is a value => label map (the same shape 11019 and 11020 use);
+  // Drupal turns it into value/label rows when it saves the config.
   $allowed = $storage->getSetting('allowed_values');
-  $have = array_column($allowed, 'value');
   $added = [];
   foreach (['alpr-cameras' => 'ALPR cameras (community-mapped)', 'alpr-agencies' => 'ALPR agencies (EFF Atlas)'] as $value => $label) {
-    if (!in_array($value, $have, TRUE)) {
-      $allowed[] = ['value' => $value, 'label' => $label];
+    if (!isset($allowed[$value])) {
+      $allowed[$value] = $label;
       $added[] = $value;
     }
   }
@@ -714,13 +715,12 @@ function gs_core_update_11060(): string {
   if (!$storage) {
     return (string) t('field_layer_kind not found; nothing to do.');
   }
+  // value => label map in memory (see 11019, 11020, 11050); Drupal writes the rows.
   $allowed = $storage->getSetting('allowed_values');
-  foreach ($allowed as $row) {
-    if (($row['value'] ?? NULL) === 'shipwrecks') {
-      return (string) t('shipwrecks was already an allowed layer kind.');
-    }
+  if (isset($allowed['shipwrecks'])) {
+    return (string) t('shipwrecks was already an allowed layer kind.');
   }
-  $allowed[] = ['value' => 'shipwrecks', 'label' => 'Shipwrecks (tiled map layer)'];
+  $allowed['shipwrecks'] = 'Shipwrecks (tiled map layer)';
   $storage->setSetting('allowed_values', $allowed);
   $storage->save();
   return (string) t('Added the shipwrecks layer kind. Next: drush migrate:import --group=gs_seed (never --update), then drush gs:export.');
