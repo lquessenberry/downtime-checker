@@ -1288,7 +1288,27 @@ const FAR_START = 3500000; // m above the ground
 const FAR_FULL = 9000000;
 const FAR_MID = 1500000;
 const FAR_KEEP = 100000; // zooming out above this keeps the camera over the same spot
-const far = { flightUntil: 0, free: null, freeAt: 0, zoomUntil: 0, zoomHeld: false, prev: null, hdg: null };
+const far = { flightUntil: 0, free: null, freeAt: 0, zoomOut: false, zoomAt: 0, ptrs: new Map(), upAt: 0, inputAt: 0, prev: null, prevAt: 0, hdg: null, aimAt: 0, aimUntil: 0, pinch: null };
+const FAR_QUIET_MS = 700; // after a drag, wheel or pinch ends, leave the camera alone this long (Cesium inertia)
+const FAR_AIM_MS = 900; // the far-view re-centering runs only this long after a wheel or pinch, or after a flight lands
+const FAR_ZOOM_MS = 450; // a wheel or pinch zoom-out counts as active this long after its last event
+
+// Is the visitor dragging, or still coasting after a drag, wheel or pinch? Corrections that
+// move the camera on their own stay out of the way then.
+function farPointerHeld() {
+  const now = performance.now();
+  for (const [id, t] of far.ptrs) { if (now - t > 60000) far.ptrs.delete(id); }
+  return far.ptrs.size > 0;
+}
+// A single-pointer drag, or the coast after one (a pinch with two pointers is not a drag).
+function farDragBusy() {
+  const now = performance.now();
+  for (const [id, t] of far.ptrs) { if (now - t > 60000) far.ptrs.delete(id); }
+  return far.ptrs.size === 1 || (far.ptrs.size === 0 && now - far.upAt < FAR_QUIET_MS);
+}
+function farUserBusy() {
+  return farPointerHeld() || performance.now() - far.inputAt < FAR_QUIET_MS;
+}
 // Panels that sit over the map. Each one that hugs an edge narrows the free area.
 const FAR_PANELS = ["#welcome:not([hidden]) .welcome-card", "#hz-hud:not([hidden])", "#effects-hud:not([hidden])",
   "#effects-results:not([hidden])", "#view-settings:not(.is-closed)"];
@@ -1342,7 +1362,7 @@ function initFarView(viewer) {
     const secs = Number.isFinite(o.duration) ? o.duration : 3;
     far.flightUntil = performance.now() + secs * 1000 + 400;
     const done = o.complete, cancel = o.cancel;
-    o.complete = function () { far.flightUntil = 0; if (done) done.apply(this, arguments); };
+    o.complete = function () { far.flightUntil = 0; far.aimUntil = performance.now() + 1500; if (done) done.apply(this, arguments); };
     o.cancel = function () { far.flightUntil = 0; if (cancel) cancel.apply(this, arguments); };
     return flyTo(o);
   };
@@ -1354,15 +1374,44 @@ function initFarView(viewer) {
   // while the visitor is zooming (wheel, pinch, right or middle drag), each frame's
   // sideways slide is undone so the camera only moves straight up over the same spot.
   // Zooming in, panning, flights and the zoom slider are left alone.
-  const zoomHold = (ms) => { far.zoomUntil = Math.max(far.zoomUntil, performance.now() + ms); };
+  // Which gesture is active, from the input events themselves (never from camera motion):
+  // a wheel zoom-out, or a pinch that closes the fingers. A drag, a two-finger pan, a wheel
+  // zoom-in or a key press ends it. Times are wall-clock, so the frame rate does not matter.
   const canvasEl = viewer.scene.canvas;
-  canvasEl.addEventListener("wheel", () => zoomHold(1200), { capture: true, passive: true });
-  canvasEl.addEventListener("touchstart", (e) => { if (e.touches && e.touches.length >= 2) { far.zoomHeld = true; zoomHold(1200); } }, { capture: true, passive: true });
-  const touchEnd = (e) => { if (far.zoomHeld && (!e.touches || e.touches.length < 2)) { far.zoomHeld = false; zoomHold(1200); } };
-  canvasEl.addEventListener("touchend", touchEnd, { capture: true, passive: true });
-  canvasEl.addEventListener("touchcancel", touchEnd, { capture: true, passive: true });
-  canvasEl.addEventListener("pointerdown", (e) => { if (e.pointerType !== "touch" && e.button > 0) far.zoomHeld = true; }, { capture: true, passive: true });
-  window.addEventListener("pointerup", (e) => { if (e.pointerType !== "touch" && e.button > 0 && far.zoomHeld) { far.zoomHeld = false; zoomHold(1200); } }, { capture: true, passive: true });
+  const cap = { capture: true, passive: true };
+  const stamp = () => { far.inputAt = performance.now(); };
+  canvasEl.addEventListener("wheel", (e) => {
+    stamp();
+    far.zoomOut = e.deltaY > 0 && !farPointerHeld();
+    far.zoomAt = performance.now();
+    far.aimUntil = far.zoomAt + FAR_AIM_MS;
+  }, cap);
+  canvasEl.addEventListener("pointerdown", (e) => { far.ptrs.set(e.pointerId, performance.now()); far.zoomOut = false; stamp(); }, cap);
+  const release = (e) => { if (far.ptrs.delete(e.pointerId)) { far.upAt = performance.now(); stamp(); } };
+  window.addEventListener("pointerup", release, cap);
+  window.addEventListener("pointercancel", release, cap);
+  window.addEventListener("blur", () => { far.ptrs.clear(); far.zoomOut = false; });
+  window.addEventListener("contextmenu", () => { far.ptrs.clear(); });
+  window.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && e.buttons === 0 && far.ptrs.size) far.ptrs.clear(); }, cap);
+  window.addEventListener("keydown", () => { far.zoomOut = false; }, cap);
+  const touchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const touchMid = (t) => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
+  canvasEl.addEventListener("touchstart", () => { far.pinch = null; far.zoomOut = false; stamp(); }, cap);
+  canvasEl.addEventListener("touchmove", (e) => {
+    stamp();
+    if (!e.touches || e.touches.length !== 2) { far.pinch = null; far.zoomOut = false; return; }
+    far.aimUntil = performance.now() + FAR_AIM_MS;
+    const d = touchDist(e.touches), m = touchMid(e.touches), last = far.pinch;
+    far.pinch = { d, m };
+    if (!last) return;
+    const dd = d - last.d, dm = Math.hypot(m[0] - last.m[0], m[1] - last.m[1]);
+    // Fingers closing, and closing more than the pair slides: a pinch zoom-out.
+    far.zoomOut = dd < -2 && -dd > dm;
+    if (far.zoomOut) far.zoomAt = performance.now();
+  }, cap);
+  const touchEnd = () => { far.pinch = null; far.zoomOut = false; stamp(); };
+  canvasEl.addEventListener("touchend", touchEnd, cap);
+  canvasEl.addEventListener("touchcancel", touchEnd, cap);
   // Heading of the view (0 = north up), read from "up" when looking steeply down so it
   // stays exact at a straight-down view, where Cesium's own heading is noisy.
   const farHeading = (c) => {
@@ -1384,9 +1433,18 @@ function initFarView(viewer) {
     const now = cam.positionCartographic;
     if (!now || !Number.isFinite(now.height) || !Number.isFinite(now.longitude) || !Number.isFinite(now.latitude)) { far.hdg = null; return; }
     let lon = now.longitude, lat = now.latitude;
-    const zooming = far.zoomHeld || performance.now() < far.zoomUntil;
+    const tNow = performance.now();
+    // Only during a live wheel or pinch zoom-out, never during a drag or its coast. A frame
+    // that follows a long stall (a slow device with many pins) is not trusted either.
+    // The gesture stays live while the wheel is turning, and while the camera keeps rising
+    // from it (Cesium's zoom coasts for a while, longer at a low frame rate). Any other input
+    // ends it. It never runs on its own camera motion without a zoom-out input first.
+    const rising = prev && now.height > prev.height * 1.0005;
+    if (far.zoomOut && tNow - far.zoomAt >= FAR_ZOOM_MS && !rising) far.zoomOut = false;
+    const zooming = far.zoomOut && !farPointerHeld();
+    const fresh = prev && tNow - far.prevAt < 1500;
     let kept = false;
-    if (zooming && prev && now.height > FAR_KEEP && now.height > prev.height * 1.0005 && !(typeof earthZoom !== "undefined" && earthZoom.dragging)) {
+    if (zooming && fresh && now.height > FAR_KEEP && now.height > prev.height * 1.0005 && !(typeof earthZoom !== "undefined" && earthZoom.dragging)) {
       if (Math.abs(lon - prev.longitude) + Math.abs(lat - prev.latitude) > 1e-9) {
         // Move the camera back over the old spot, carrying aim and "up" with it (tilt and
         // roll stay), then put the heading back exactly where it was.
@@ -1396,7 +1454,7 @@ function initFarView(viewer) {
         const axis = Cesium.Cartesian3.cross(n1, n0, new Cesium.Cartesian3());
         const sinA = Cesium.Cartesian3.magnitude(axis);
         const hdg0 = far.hdg;
-        if (sinA > 1e-12 && hdg0 !== null) {
+        if (sinA > 1e-12 && sinA < 0.85 && hdg0 !== null) { // a slide of more than ~58 deg is not a zoom ray
           const ang = Math.atan2(sinA, Cesium.Cartesian3.dot(n1, n0));
           const rot = Cesium.Matrix3.fromQuaternion(Cesium.Quaternion.fromAxisAngle(Cesium.Cartesian3.divideByScalar(axis, sinA, axis), ang));
           let dir = Cesium.Matrix3.multiplyByVector(rot, cam.directionWC, new Cesium.Cartesian3());
@@ -1430,9 +1488,13 @@ function initFarView(viewer) {
     // The heading is only re-read when the correction did not run, so it cannot drift.
     if (!kept) far.hdg = farHeading(cam);
     far.prev = { height: now.height, longitude: lon, latitude: lat };
+    far.prevAt = tNow;
   });
   viewer.scene.preRender.addEventListener(() => {
-    if (performance.now() < far.flightUntil) return;
+    const tAim = performance.now();
+    const dtAim = far.aimAt ? Math.min(1000, tAim - far.aimAt) : 16.7;
+    far.aimAt = tAim;
+    if (tAim < far.flightUntil) return;
     if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
     const carto = cam.positionCartographic;
     const h = carto && carto.height;
@@ -1444,6 +1506,12 @@ function initFarView(viewer) {
     const maxZoom = Math.max(overview, fit);
     if (Math.abs(controller.maximumZoomDistance - maxZoom) > 1000) controller.maximumZoomDistance = maxZoom;
     if (!(h > FAR_MID)) return;
+    // Re-centering the aim moves the camera on its own, so it waits while the visitor drags or
+    // the globe coasts after a drag (the aim catches up right after, at the same pace).
+    if (farDragBusy()) return;
+    // At rest the camera never moves by itself: only a live wheel or pinch, or a flight that
+    // just landed, may re-center (the free area is read from the page layout, which can flicker).
+    if (tAim > far.aimUntil) return;
     let t = Math.min(1, Math.max(0, (h - FAR_START) / (FAR_FULL - FAR_START)));
     if (h <= FAR_START) {
       // Safety net between FAR_MID and FAR_START: only step in when the Earth's
@@ -1472,7 +1540,9 @@ function initFarView(viewer) {
     Cesium.Cartesian3.add(tmp.d, Cesium.Cartesian3.multiplyByScalar(tmp.u0, dy, tmp.t), tmp.d);
     Cesium.Cartesian3.normalize(tmp.d, tmp.d);
     // Blend from the current aim, a little per frame, harder the farther out.
-    const k = t >= 1 ? 0.5 : 0.25 * t;
+    // Same pace at any frame rate: the per-frame blend is defined for 60 fps and scaled by the real time.
+    const k0 = t >= 1 ? 0.5 : 0.25 * t;
+    const k = 1 - Math.pow(1 - k0, Math.max(0.25, Math.min(8, dtAim / 16.7)));
     const dir = Cesium.Cartesian3.lerp(cam.directionWC, tmp.d, k, new Cesium.Cartesian3());
     Cesium.Cartesian3.normalize(dir, dir);
     if (Cesium.Cartesian3.dot(dir, cam.directionWC) > 0.9999999 && t < 1) return;
@@ -1784,6 +1854,9 @@ function levelEaseRoll(viewer) {
   const cam = viewer.camera;
   if (!cam || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
   if (levelFlightBusy(cam) || levelIdleBusy()) return;
+  // Never while the visitor drags, pinches or scrolls, or while Cesium coasts after that: the
+  // ease would fight the gesture. It runs once the camera has been still for a moment.
+  if (farUserBusy()) { levelRollEaseAt = 0; return; }
   const carto = cam.positionCartographic;
   // Far zoom is owned by initFarView (GS-112); do not rewrite the camera there.
   if (carto && carto.height > FAR_MID) return;
