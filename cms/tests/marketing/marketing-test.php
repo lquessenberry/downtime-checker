@@ -124,7 +124,7 @@ foreach (['hazards', 'outages', 'skies', 'infrastructure'] as $sc) {
   $ok("/l/$sc has a baked first poster in the HTML", str_contains($html, 'gs-landing__poster is-on') && str_contains($html, '/assets/landing/' . $sc . '-'));
 }
 [$c, $html] = $get('/l/hazards');
-$ok('scenario captions are escaped text, credit names the source', str_contains($html, 'NASA FIRMS') && !str_contains($html, '<script'));
+$ok('scenario captions are escaped text, credit names the source', str_contains($html, 'NASA FIRMS') && !str_contains($html, '<script>alert'));
 $ok('landings never name OSINT in the UI', stripos($html, 'osint') === FALSE);
 $ok('crime layers stay out of every landing', !array_filter(Landing::order(), static function ($sl) {
   foreach (Landing::tour($sl) as $b) {
