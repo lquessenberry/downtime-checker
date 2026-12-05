@@ -278,7 +278,351 @@
      "mp4": "live-map-police-loop.mp4"
     }
    }
+  ],
+  "hazards": [
+   {
+    "id": "fires",
+    "key": "938438e718ef",
+    "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoYAA4APu1iqk2ppaQiMAgBMB2JYgCw7BjtBrJVZi2y/0834AD+8rSV9ntoYL+Z7EX3ZMhHnneo2Byr55dBL4wpSqKbFAbcIvvkIjLTjgVjvyzerfqgzz5svclwpvfq0ll5K3f4/SkixhUyDTkOZbmMUV76qWXQ68kAAA==",
+    "wide": {
+     "webp": "hazards-fires-wide.webp",
+     "avif": "hazards-fires-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "hazards-fires-square.webp",
+     "avif": "hazards-fires-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "hazards-fires-loop.webm",
+     "mp4": "hazards-fires-loop.mp4"
+    }
+   },
+   {
+    "id": "quakes",
+    "key": "4aac72ebf7f5",
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCsACB/n1AqswmnYVFcXAAA/vKyDkmP1NSNz9HMK5yFxPS9hInBmWOX2nZ03ze+yoxAgXw4H9xls3tKsVkXsjEEwXZ4nhtp3AtYZC0AAA==",
+    "wide": {
+     "webp": "hazards-quakes-wide.webp",
+     "avif": "hazards-quakes-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "hazards-quakes-square.webp",
+     "avif": "hazards-quakes-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "hazards-quakes-loop.webm",
+     "mp4": "hazards-quakes-loop.mp4"
+    }
+   },
+   {
+    "id": "storms",
+    "key": "89ae8cfe8049",
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQBACdASoYAA4APu1iqk2ppaQiMAgBMB2JYwCw7CPttxp/PZHUujfhCBgAAP7qLC48Hx3116bwS08t8ckdBtweRFPgUJkridXgTUBg+snFZTwKvQ0oJ2AVhKByQAAA",
+    "wide": {
+     "webp": "hazards-storms-wide.webp",
+     "avif": "hazards-storms-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "hazards-storms-square.webp",
+     "avif": "hazards-storms-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "hazards-storms-loop.webm",
+     "mp4": "hazards-storms-loop.mp4"
+    }
+   },
+   {
+    "id": "volcanoes",
+    "key": "9e0c7db2b4c3",
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoYAA4APu1yrU+pp6QiMAgBMB2JQBOmUABwSFLTUff2BMUwgAD+74JMBjMIMyBJh8tpqXOY7M0ctvx9dZWcwQ3OL/dwoHq0cGKT8eye4UNz2+DwRdGyk8Ny5KgAAA==",
+    "wide": {
+     "webp": "hazards-volcanoes-wide.webp",
+     "avif": "hazards-volcanoes-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "hazards-volcanoes-square.webp",
+     "avif": "hazards-volcanoes-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "hazards-volcanoes-loop.webm",
+     "mp4": "hazards-volcanoes-loop.mp4"
+    }
+   }
+  ],
+  "skies": [
+   {
+    "id": "aircraft",
+    "key": "34a79bfdb088",
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JQBdgA3Pv3Mro3OeUpnnwAP70MsbBoP3JNCtJJB4o7HvxePHKsn83CVd6Mi0atZi8lUDqtMNYcY9FKEUcLWvizDe6kKRVGjcBJi/flEOuRPKX8X7lzwvy8EUMAAAA",
+    "wide": {
+     "webp": "skies-aircraft-wide.webp",
+     "avif": "skies-aircraft-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "skies-aircraft-square.webp",
+     "avif": "skies-aircraft-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "skies-aircraft-loop.webm",
+     "mp4": "skies-aircraft-loop.mp4"
+    }
+   },
+   {
+    "id": "jamming",
+    "key": "68c4f13a7966",
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZgCsACIhAQCeJ5jvpSjg1b6y4AD+6iGnjy/nAc2Wn4Am3lRpgqGhZipLpa5ROnBqPpPh8WoM/HK7AVrGF3FBlJdQNog6oJaZVgJhbL3ooyJcPr6/6NOtOy50LfnoyU1cUH3R+uPGWfS9CYidXusjTGaJMXzf1gAAAA==",
+    "wide": {
+     "webp": "skies-jamming-wide.webp",
+     "avif": "skies-jamming-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "skies-jamming-square.webp",
+     "avif": "skies-jamming-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "skies-jamming-loop.webm",
+     "mp4": "skies-jamming-loop.mp4"
+    }
+   },
+   {
+    "id": "ships",
+    "key": "93ec5d7d6f58",
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoYAA4ALrV2u12jqampiYC0SxgFh2IfDyzwfOaw7JgAAP715VyGph+7jC858zx5JlSY9ETCvuqi2bb1YG0M+TNsfM2CYMnzAZFbqzkAP0wewbgA",
+    "wide": {
+     "webp": "skies-ships-wide.webp",
+     "avif": "skies-ships-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "skies-ships-square.webp",
+     "avif": "skies-ships-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "skies-ships-loop.webm",
+     "mp4": "skies-ships-loop.mp4"
+    }
+   },
+   {
+    "id": "conflicts",
+    "key": "8b962ffc74b9",
+    "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBdgAySQfPZR2niNFAAA/u0gB9mr4/U40ly/Co/pM5nZHibiBYlpftoeasYD2g49sEhCCaJXgceEq8OS1I3NU3Wv1IYdM1SO7L9VX4fvv/r/JpKYSTZ4m5qxaPI5JD2CuZjq2rrHSpgY1rhFrG3OdRAuucQA",
+    "wide": {
+     "webp": "skies-conflicts-wide.webp",
+     "avif": "skies-conflicts-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "skies-conflicts-square.webp",
+     "avif": "skies-conflicts-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "skies-conflicts-loop.webm",
+     "mp4": "skies-conflicts-loop.mp4"
+    }
+   }
+  ],
+  "outages": [
+   {
+    "id": "us-power",
+    "key": "e5f76aafccec",
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JbACdMoRwAB4cjRON4p/+6jyvAAD+wiMOdxCYDS/Ji05MgH+nxMiSRDY5EkdcITTU2gVw7c90BX7n/ydH5No57Aq8+zriA17IA3aUEkDVhyrQEnwGYUPRkWk2G22V0XzsAA==",
+    "wide": {
+     "webp": "outages-us-power-wide.webp",
+     "avif": "outages-us-power-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "outages-us-power-square.webp",
+     "avif": "outages-us-power-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "outages-us-power-loop.webm",
+     "mp4": "outages-us-power-loop.mp4"
+    }
+   },
+   {
+    "id": "internet",
+    "key": "45754f20943b",
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JaACdAB0l5TkuSs3+Soo0OAD+8rDeKUAxtraFUIK/XoTyTb+t7we/EwDSWFHkGEAmpVIa/lUcA/SiGIuDSSn1ybJ/qjFvN38wF5cxmNy6wHhHzM2ePuis3czGl1tjzssscmYSmILwK0Qns4Sw9oAA",
+    "wide": {
+     "webp": "outages-internet-wide.webp",
+     "avif": "outages-internet-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "outages-internet-square.webp",
+     "avif": "outages-internet-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "outages-internet-loop.webm",
+     "mp4": "outages-internet-loop.mp4"
+    }
+   },
+   {
+    "id": "us-internet",
+    "key": "88b6361afc29",
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYAA4APu1kqU2ppaOiMAgBMB2JbACdMoRwABsN4WiyTbvy1FZgAP7lpmHuiJLfUr27R1/+Gwl3L0xGlxYfnxuXhrejX60yNTsgnpWmF9lMWAP/fxBOlu7Gu3kZeSioUE1LpaJ12XMX7ss1dQEkAAAA",
+    "wide": {
+     "webp": "outages-us-internet-wide.webp",
+     "avif": "outages-us-internet-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "outages-us-internet-square.webp",
+     "avif": "outages-us-internet-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "outages-us-internet-loop.webm",
+     "mp4": "outages-us-internet-loop.mp4"
+    }
+   },
+   {
+    "id": "uk-power",
+    "key": "73c1ea6e8c82",
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JbGR5RhYgAgFv91OXAAD+5GWMzVMG/vHfuB+rUO5XNBLkh6oLM5JVXJAWai5wqVsWjRC4DRC0eaY6gPe/tcCLEO8dk0AA",
+    "wide": {
+     "webp": "outages-uk-power-wide.webp",
+     "avif": "outages-uk-power-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "outages-uk-power-square.webp",
+     "avif": "outages-uk-power-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "outages-uk-power-loop.webm",
+     "mp4": "outages-uk-power-loop.mp4"
+    }
+   }
+  ],
+  "infrastructure": [
+   {
+    "id": "plants",
+    "key": "61a90b81e61b",
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoYAA4APu1iqU2ppaQiMAgBMB2JbACdMoRwAB6+eJpAvOGd983HgQAA/omhBoZo0ViMGO+JW3adVX1hEzGH5BJdP2qPglvz88PJmj8beSoMGk1e5B14px8R58iP4q6xgXAyFspXV94Uok3xc5TzZ38AAAA=",
+    "wide": {
+     "webp": "infrastructure-plants-wide.webp",
+     "avif": "infrastructure-plants-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "infrastructure-plants-square.webp",
+     "avif": "infrastructure-plants-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "infrastructure-plants-loop.webm",
+     "mp4": "infrastructure-plants-loop.mp4"
+    }
+   },
+   {
+    "id": "lines",
+    "key": "40fb3cdcd4c1",
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JbACdADA0/FA4AP7laEXB3Kn9bco3xRDpHiqHLCHsMJgAWFmzuzjgqtUmpmxJ3pQBjjp3ZHJlBrtCxWxytmBtZYjsc1XX0PDmPkDBLf7qk+e5VhjtqK9aIYAAAA==",
+    "wide": {
+     "webp": "infrastructure-lines-wide.webp",
+     "avif": "infrastructure-lines-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "infrastructure-lines-square.webp",
+     "avif": "infrastructure-lines-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "infrastructure-lines-loop.webm",
+     "mp4": "infrastructure-lines-loop.mp4"
+    }
+   },
+   {
+    "id": "towers",
+    "key": "fd2a6a84f51c",
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBWABDv8uQvxYreJXIwIAP7Y43Oycp6eHjKaA8DUzv333prpe5avZ4/iRrSaCs98/LwBMCWI14bOQmCAAA==",
+    "wide": {
+     "webp": "infrastructure-towers-wide.webp",
+     "avif": "infrastructure-towers-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "infrastructure-towers-square.webp",
+     "avif": "infrastructure-towers-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "infrastructure-towers-loop.webm",
+     "mp4": "infrastructure-towers-loop.mp4"
+    }
+   },
+   {
+    "id": "hospitals",
+    "key": "598943b5acec",
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBACdASoYAA4APu1kqU2ppaQiMAgBMB2JZgC7MoACtAqwBFjvjhN+sMcgAP50wMITNDICe9YQRJ6ecF2B0mjubHan90hOCkNs6lkx0p69N9OlwDT1j34XQqXQUMAYAaK5rufghE3qySedKgAAAA==",
+    "wide": {
+     "webp": "infrastructure-hospitals-wide.webp",
+     "avif": "infrastructure-hospitals-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "infrastructure-hospitals-square.webp",
+     "avif": "infrastructure-hospitals-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "infrastructure-hospitals-loop.webm",
+     "mp4": "infrastructure-hospitals-loop.mp4"
+    }
+   }
   ]
  },
- "version": "202612042005"
+ "version": "202612051516"
 }

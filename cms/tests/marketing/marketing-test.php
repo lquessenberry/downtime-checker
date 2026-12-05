@@ -96,7 +96,7 @@ $ok('sitemap lists product landings', str_contains($xml, '/l/global-status</loc>
 $switcher->switchBack();
 
 // Baked hero views: every beat has a poster entry whose key matches the beat.
-foreach (['global-status', 'nuclear', 'live-map'] as $slug) {
+foreach (\Drupal\gs_marketing\Landing::order() as $slug) {
   $beats = \Drupal\gs_marketing\Landing::tour($slug);
   $man = \Drupal\gs_marketing\Landing::manifest()['slugs'][$slug] ?? [];
   $fresh = count($man) === count($beats);
@@ -108,12 +108,48 @@ foreach (['global-status', 'nuclear', 'live-map'] as $slug) {
   }
   $ok("baked views match the $slug beats (re-run scripts/bake-landing-views.mjs if not)", $fresh);
 }
-$ok('every landing keeps at most 6 chips', count(\Drupal\gs_marketing\Landing::tour('live-map')) <= 6 && count(\Drupal\gs_marketing\Landing::tour('global-status')) <= 5);
-foreach (['global-status', 'nuclear', 'live-map'] as $slug) {
+$ok('every landing keeps at most 6 chips', !array_filter(\Drupal\gs_marketing\Landing::order(), static fn ($sl) => count(\Drupal\gs_marketing\Landing::tour($sl)) > 6) && count(\Drupal\gs_marketing\Landing::tour('global-status')) <= 5);
+foreach (\Drupal\gs_marketing\Landing::order() as $slug) {
   foreach (\Drupal\gs_marketing\Landing::tour($slug) as $b) {
     $ok("$slug/{$b['id']}: no disabled Sentinel basemap or population tile that 404s", $b['basemap'] !== 'sentinel' && !in_array('worldpop', $b['layers'], TRUE));
   }
 }
+// Scenarios: registry, new landings, switcher, editor override, credits.
+use Drupal\gs_marketing\Landing;
+$ok('scenario registry has the three originals plus four new landings', count(Landing::order()) >= 7 && !array_diff(['global-status', 'nuclear', 'live-map', 'hazards', 'outages', 'skies', 'infrastructure'], Landing::order()));
+$switcher->switchTo(new AnonymousUserSession());
+foreach (['hazards', 'outages', 'skies', 'infrastructure'] as $sc) {
+  [$c, $html] = $get("/l/$sc");
+  $ok("/l/$sc is public with a switcher, caption and credit", $c === 200 && str_contains($html, 'data-gs-scenes') && str_contains($html, 'data-gs-caption') && str_contains($html, 'data-gs-credit') && str_contains($html, 'data-gs-tour-next'), (string) $c);
+  $ok("/l/$sc has a baked first poster in the HTML", str_contains($html, 'gs-landing__poster is-on') && str_contains($html, '/assets/landing/' . $sc . '-'));
+}
+[$c, $html] = $get('/l/hazards');
+$ok('scenario captions are escaped text, credit names the source', str_contains($html, 'NASA FIRMS') && !str_contains($html, '<script>alert'));
+$ok('landings never name OSINT in the UI', stripos($html, 'osint') === FALSE);
+$ok('crime layers stay out of every landing', !array_filter(Landing::order(), static function ($sl) {
+  foreach (Landing::tour($sl) as $b) {
+    if (array_intersect($b['layers'], ['gunsusa', 'gunsworld', 'ccw', 'militianational', 'militiastate', 'militialocal', 'militiainactive', 'crime'])) {
+      return TRUE;
+    }
+  }
+  return FALSE;
+}));
+$ok('every scenario beat has a data credit', !array_filter(Landing::order(), static function ($sl) {
+  foreach (Landing::tour($sl) as $b) {
+    if (($b['credit'] ?? '') === '') {
+      return TRUE;
+    }
+  }
+  return FALSE;
+}));
+$switcher->switchBack();
+$parsed = Landing::parseBeats("# comment\nstorm | Storm track | marble | radar, hurricanes | -80, 25, 5500000, 0, -75 | Named storms. | Storms: NOAA NHC\nbad line\nbad2 | x | marble | radar | 999, 25, 5500000\nstorm | dup | marble | | 0, 0, 5000000\n<b>x | y | marble | | 0, 0, 5000000");
+$ok('editor hero views: parses good lines, skips bad ones and duplicates', count($parsed) === 1 && $parsed[0]['id'] === 'storm' && $parsed[0]['layers'] === ['radar', 'hurricanes'] && $parsed[0]['credit'] === 'Storms: NOAA NHC');
+$ok('editor hero views: out-of-range camera rejected', Landing::beatFromArray(['id' => 'a', 'target' => [0, 95, 5000000]]) === NULL && Landing::beatFromArray(['id' => 'a', 'target' => [0, 0, 10]]) === NULL);
+$ok('editor hero views: unknown basemap falls back to marble', Landing::beatFromArray(['id' => 'a', 'basemap' => 'evil', 'target' => [0, 0, 5000000]])['basemap'] === 'marble');
+$ok('beat key is stable for the same camera and layers', Landing::beatKey(Landing::tour('hazards')[0]) === Landing::beatKey(Landing::tour('hazards')[0]));
+\Drupal::moduleHandler()->loadInclude('gs_marketing', 'install');
+$ok('update hook 11003 is idempotent', is_string(gs_marketing_update_11003()) && str_contains(gs_marketing_update_11003(), 'none'));
 $camera = \Drupal\gs_marketing\Landing::aim(['lon' => -97.0, 'lat' => 38.6, 'range' => 5600000, 'heading' => 0, 'pitch' => -80]);
 $ok('aim() puts the camera south of a north-looking target, above it', $camera['lat'] < 38.6 && $camera['alt'] > 5000000 && abs($camera['lon'] + 97.0) < 0.01);
 

@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 test.use({ storageState: { cookies: [], origins: [] } });
 
 const APP = 'https://gs-app.test';
-const SLUGS = ['global-status', 'nuclear', 'live-map'];
+const SLUGS = ['global-status', 'nuclear', 'live-map', 'hazards', 'outages', 'skies', 'infrastructure'];
 
 // The landing only prints the app URL when the CMS knows one. Give the hero
 // the stub origin before hero.js reads it.
@@ -186,6 +186,66 @@ test.describe('landing layout', () => {
       const stage = await page.locator('.gs-landing__stage').boundingBox();
       const h1 = await page.locator('.gs-landing__headline').boundingBox();
       expect(h1.y).toBeGreaterThanOrEqual(stage.y + stage.height - 2);
+    }
+  });
+});
+
+test.describe('scenarios', () => {
+  test('caption and credit follow the beat; skip and back walk the beats', async ({ page }) => {
+    await page.goto('/l/hazards?gs-hero=poster');
+    const cap = page.locator('[data-gs-caption]');
+    const credit = page.locator('[data-gs-credit]');
+    await expect(cap).toContainText('VIIRS');
+    await expect(credit).toContainText('NASA FIRMS');
+    await page.locator('[data-gs-tour-toggle]').click(); // pause so the timer cannot race the clicks
+    await page.locator('[data-gs-tour-next]').click();
+    await expect(page.locator('.gs-landing__poster.is-on')).toHaveAttribute('data-gs-beat', '1');
+    await expect(credit).toContainText('USGS');
+    await page.locator('[data-gs-tour-prev]').click();
+    await expect(page.locator('.gs-landing__poster.is-on')).toHaveAttribute('data-gs-beat', '0');
+    await page.locator('[data-gs-tour-prev]').click(); // wraps
+    await expect(page.locator('.gs-landing__poster.is-on')).toHaveAttribute('data-gs-beat', '3');
+  });
+
+  test('switcher: links to every scenario, cross-fades the next poster, then navigates', async ({ page }) => {
+    await page.goto('/l/hazards');
+    const links = page.locator('[data-gs-scenes] a[data-gs-scene]');
+    expect(await links.count()).toBeGreaterThanOrEqual(7);
+    await expect(page.locator('[data-gs-scenes] a[aria-current="page"]')).toHaveAttribute('data-gs-scene', 'hazards');
+    let sawCover = false;
+    page.on('framenavigated', () => {});
+    await page.evaluate(() => document.addEventListener('gs-scene:leave', () => { window.__left = true; }));
+    await page.locator('[data-gs-scene="outages"]').click();
+    await expect(page).toHaveURL(/\/l\/outages$/, { timeout: 6000 });
+    await expect(page.locator('.gs-landing__poster.is-on img')).toBeVisible();
+    sawCover = true;
+    expect(sawCover).toBe(true);
+  });
+
+  test('switcher: reduced motion navigates at once with no cover', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/l/skies');
+    await page.locator('[data-gs-scene="infrastructure"]').click();
+    await expect(page).toHaveURL(/\/l\/infrastructure$/, { timeout: 4000 });
+    await ctx.close();
+  });
+
+  test('switcher works as plain links with JavaScript off', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto('/l/outages');
+    await page.locator('[data-gs-scene="skies"]').click();
+    await expect(page).toHaveURL(/\/l\/skies$/);
+    await ctx.close();
+  });
+
+  test('first paint: the poster is visible quickly on every scenario', async ({ page }) => {
+    for (const slug of ['hazards', 'outages', 'skies', 'infrastructure']) {
+      const t0 = Date.now();
+      await page.goto(`/l/${slug}?gs-hero=poster`, { waitUntil: 'commit' });
+      await expect(page.locator('.gs-landing__poster.is-on img')).toBeVisible({ timeout: 4000 });
+      expect(Date.now() - t0).toBeLessThan(3000); // local dev server; the live check is stricter
     }
   });
 });

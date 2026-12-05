@@ -6,5 +6,6 @@ landing:
     js/hero.js: {}
     js/play.js: {}
     js/tour.js: {}
+    js/scenes.js: {}
   dependencies:
     - gs_support/portal
