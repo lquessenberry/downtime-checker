@@ -37,5 +37,10 @@ pers = j("gs_persona/seed/personas.json")["items"]
 w = [p for p in pers if p["id"] == "aviation-space-watcher"][0]
 check("ntsb-aviation-accidents" in w["layers"], "aviation-space-watcher persona tagged")
 check(all(p["id"] != "ntsb-aviation-accidents" for p in pers), "sanity")
+land = {x["id"]: x for x in j("gs_marketing/seed/landings.json")["items"]}["skies"]
+check("NTSB" in land["body"] and "time slider" in land["body"] and "public domain" in land["body"], "skies landing mentions NTSB accidents with a credit")
+demo = {x["id"]: x for x in j("gs_demo/seed/demos.json")["items"]}["skies"]
+check("kind=4" in demo["steps"] and "NTSB" in demo["steps"], "skies demo has the NTSB accidents step")
+check(not re.search(r"osint", json.dumps([land, demo]), re.I), "landing and demo avoid the word OSINT")
 print("PyrateRadio kept:", "pyrateradio" in json.dumps(pers).lower())
 sys.exit(1 if fail else 0)
