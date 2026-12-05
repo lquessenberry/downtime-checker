@@ -53,6 +53,10 @@ function gsa_alpr_waits($status, $now = null)
 function gsa_alpr_refresh($opts = array())
 {
     global $dataDir, $root;
+    // Kill switch: GS_ALPR_REFRESH=0 turns the on-machine refresh off and serves the baked files only.
+    if (getenv('GS_ALPR_REFRESH') === '0') {
+        return array('ok' => true, 'skipped' => true, 'disabled' => true);
+    }
     $force = !empty($opts['force']);
     if (!$force) {
         $w = gsa_alpr_waits(gsa_alpr_status());
