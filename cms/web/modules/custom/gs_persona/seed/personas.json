@@ -700,6 +700,7 @@
    ],
    "landings": [
     "skies",
+    "space",
     "global-status"
    ],
    "gaps": [
@@ -727,7 +728,8 @@
    ],
    "tier_note": "Free to start, Member if alerts, the full simulator catalog, or an ad-free sky tour matter.",
    "tag_landings": [
-    "skies"
+    "skies",
+    "space"
    ],
    "validation": "hypothesis"
   }

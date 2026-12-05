@@ -241,9 +241,9 @@ persona(
 
 def main():
     layers = {l["key"] for l in json.load(open(CUSTOM / "gs_core/seed/layers.json"))["items"]}
-    # The space tour landing ships on its own branch (not on stage/cms yet); until it merges,
-    # gs_persona skips landings that do not exist yet, and `drush gs:persona:seed` links them later.
-    landings = {l["id"] for l in json.load(open(CUSTOM / "gs_marketing/seed/landings.json"))["items"]} | {"space"}
+    # Landing ids are checked against the seed. On a live site a landing that is not created yet is
+    # skipped by gs_persona and linked by a later `drush gs:persona:seed --relink`.
+    landings = {l["id"] for l in json.load(open(CUSTOM / "gs_marketing/seed/landings.json"))["items"]}
     kb = {k["id"] for k in json.load(open(CUSTOM / "gs_support/seed/kb.json"))["items"]}
     wiki = {k["id"] for k in json.load(open(CUSTOM / "gs_support/seed/wiki.json"))["items"]}
     bad = []
