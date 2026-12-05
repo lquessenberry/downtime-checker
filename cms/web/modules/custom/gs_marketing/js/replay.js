@@ -150,7 +150,7 @@
       current = id;
       if (!r) {
         panel.hidden = true;
-        svg.hidden = true;
+        svg.setAttribute("hidden", "");
         stage.classList.remove("is-flyin");
         state("idle");
         return;
@@ -166,7 +166,7 @@
       deviceEl.textContent = r.device + " · " + r.yield + " · " + r.burst;
       buildSources(r);
       buildRings(r);
-      svg.hidden = false;
+      svg.removeAttribute("hidden");
       var n = (r.zones || []).length;
       if (reduce) {
         whenEl.textContent = r.when;
