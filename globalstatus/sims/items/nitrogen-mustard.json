@@ -282,7 +282,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Nitrogen mustard does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Short-lived vapor. Scale: 1.0 at release, 0.5 at 15 min, 0.2 at 60 min, 0.05 at 240 min, 0.01 at 1440 min."
+    "note": "Nitrogen mustard does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Short-lived vapor. Scale: 1.0 at release, 0.5 at 15 min, 0.2 at 60 min, 0.05 at 240 min, 0.01 at 1440 min."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
@@ -330,5 +330,12 @@
     ]
   },
   "timeline_unit": "minute",
-  "details": "Wikipedia says nitrogen mustards were first made as chemical-warfare agents and were also the first chemotherapy drugs used against cancer. It says Alfred Gilman and Louis Goodman studied them at the Yale School of Medicine and began classified human trials in December 1942. The page does not give the year the chemicals were first made. OPCW lists the nitrogen mustards HN1, HN2, and HN3 on Schedule 1. The 7 July 2023 OPCW announcement covers declared chemical-weapon stockpiles and does not name nitrogen mustard. A Bari air-raid release described on the same page is mustard gas, so it is not entered as a nitrogen-mustard event."
+  "details": "Wikipedia says nitrogen mustards were first made as chemical-warfare agents and were also the first chemotherapy drugs used against cancer. It says Alfred Gilman and Louis Goodman studied them at the Yale School of Medicine and began classified human trials in December 1942. The page does not give the year the chemicals were first made. OPCW lists the nitrogen mustards HN1, HN2, and HN3 on Schedule 1. The 7 July 2023 OPCW announcement covers declared chemical-weapon stockpiles and does not name nitrogen mustard. A Bari air-raid release described on the same page is mustard gas, so it is not entered as a nitrogen-mustard event.",
+  "class_rate": {
+    "kind": "under",
+    "lo": 0,
+    "hi": 0.05,
+    "text": "Class estimate, not published for this agent: the blister-agent figure from sulfur mustard (under 5 percent died among people who received care in wartime).",
+    "class": "vesicant"
+  }
 }
