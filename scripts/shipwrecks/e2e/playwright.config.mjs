@@ -9,6 +9,6 @@ export default defineConfig({
   use: {
     baseURL: process.env.GS_SW_BASE || 'http://127.0.0.1:8891',
     launchOptions: { executablePath: process.env.GS_CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
-    viewport: { width: 1280, height: 800 },
+    viewport: { width: Number(process.env.GS_VW || 1280), height: Number(process.env.GS_VH || 800) },
   },
 });

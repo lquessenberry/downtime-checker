@@ -4,7 +4,7 @@ const SHOTS = process.env.GS_SHOTS || '/workspace/shipwrecks-layer/shots';
 async function openLayer(page) {
   await page.goto('/?cms=0&welcome=0');
   // test setup only: the boot video covers the canvas and swallows clicks; the app itself is unchanged
-  await page.addStyleTag({ content: '#boot-video,.welcome,#welcome{display:none!important;pointer-events:none!important}' });
+  await page.addStyleTag({ content: '#boot-splash,#boot-video,.welcome,#welcome{display:none!important;pointer-events:none!important}' });
   await page.waitForSelector('[data-xl-toggle="shipwrecks"]', { state: 'attached', timeout: 60000 });
   await page.evaluate(() => {
     const b = document.querySelector('[data-xl-toggle="shipwrecks"]');
@@ -67,6 +67,7 @@ test('zoomed out: counted bins; zoomed in: tiles for the view only, then single 
     const r = v.scene.canvas.getBoundingClientRect();
     return { x: r.left + w.x, y: r.top + w.y };
   }, target);
+  await page.evaluate(() => document.querySelector('.rail').classList.remove('is-open')); // drawer would cover the map on a phone
   await page.mouse.click(pos.x, pos.y);
   const card = page.locator('#selected');
   await expect(card).toBeVisible({ timeout: 10000 });
