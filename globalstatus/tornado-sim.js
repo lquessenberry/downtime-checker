@@ -556,9 +556,10 @@
     var padLat = Math.max(0.12, (n - s) * 0.35), padLon = Math.max(0.12 / Math.max(0.2, Math.cos(run.lat * Math.PI / 180)), (e - w) * 0.35);
     // Phones: the panel covers the lower half, so leave extra room below.
     var extraS = isPhone() ? (n - s + padLat * 2) * 0.9 : 0;
-    var extraW = !isPhone() ? (e - w + padLon * 2) * 0.45 : 0;
+    // Desktop: the panel docks on the right, so leave extra room on the east side.
+    var extraE = !isPhone() ? (e - w + padLon * 2) * 0.6 : 0;
     try {
-      v.camera.flyTo({ destination: C.Rectangle.fromDegrees(w - padLon - extraW, s - padLat - extraS, e + padLon, n + padLat), duration: 1.2 });
+      v.camera.flyTo({ destination: C.Rectangle.fromDegrees(w - padLon, s - padLat - extraS, e + padLon + extraE, n + padLat), duration: 1.2 });
     } catch (err) {}
   }
   function clearRun() {
@@ -873,7 +874,7 @@
     $("tn-clouds").checked = st.clouds;
     var verb = isPhone() ? "Tap" : "Click";
     $("tn-place").textContent = st.aim
-      ? "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". Drag the end of the dashed line (or use Heading) to aim it, then press Run simulation."
+      ? "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". Drag from the touchdown or the end of the dashed line (or use Heading) to aim it, then press Run simulation."
       : st.run
         ? "Touchdown: " + placeText(st.run.lon, st.run.lat) + ". " + verb + " the path for full results, or " + verb.toLowerCase() + " somewhere else to set a new touchdown."
         : verb + " the globe to set where the tornado touches down.";
