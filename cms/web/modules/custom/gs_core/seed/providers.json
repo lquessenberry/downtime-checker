@@ -2309,6 +2309,16 @@
    "is_designator": false,
    "designator_id": "",
    "legal_status": ""
+  },
+  {
+   "id": "prov-ntsb",
+   "label": "National Transportation Safety Board (NTSB)",
+   "kind": "government",
+   "url": "https://www.ntsb.gov/",
+   "terms": "Public domain (US Government work)",
+   "is_designator": false,
+   "designator_id": "",
+   "legal_status": ""
   }
  ]
 }
