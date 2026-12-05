@@ -98,4 +98,21 @@ test.describe('historic replay', () => {
     expect(b.x).toBeGreaterThanOrEqual(-2);
     expect(b.x + b.width).toBeLessThanOrEqual(w[1] + 2);
   });
+
+  test('replay card does not overlap the Nuke Me card', async ({ browser, isMobile }) => {
+    test.skip(isMobile, 'widths are set explicitly, including 390');
+    const boxesOverlap = (a, b) => !(a.x + a.width <= b.x + 1 || b.x + b.width <= a.x + 1 || a.y + a.height <= b.y + 1 || b.y + b.height <= a.y + 1);
+    for (const { width, height } of [{ width: 390, height: 844 }, { width: 1024, height: 800 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }]) {
+      const ctx = await browser.newContext({ viewport: { width, height } });
+      const page = await ctx.newPage();
+      await page.goto('/l/nuclear?gs-hero=poster');
+      await expect(panel(page)).toHaveAttribute('data-state', 'done', { timeout: 14000 });
+      const replay = await panel(page).boundingBox();
+      const play = await page.locator('[data-gs-play]').boundingBox();
+      expect(replay, `replay missing at ${width}`).toBeTruthy();
+      expect(play, `Nuke Me missing at ${width}`).toBeTruthy();
+      expect(boxesOverlap(replay, play), `overlap at ${width}: replay=${JSON.stringify(replay)} play=${JSON.stringify(play)}`).toBe(false);
+      await ctx.close();
+    }
+  });
 });
