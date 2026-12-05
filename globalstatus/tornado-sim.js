@@ -738,6 +738,7 @@
     var run = st.run;
     if (!run || !FX.bbs.length) return;
     var fade = liftFade();
+    if (st.t >= 1) audioOnLiftOff(fade);
     var p = pointAt(run, st.t), pos = cart(p), sz = fxWorldSize(run);
     FX.worldW = sz.w; FX.worldH = sz.h;
     var mpp = fxMpp(p);
@@ -1029,8 +1030,8 @@
   // ------------------------------------------------------------------ sound
   // The damage clip starts at touchdown and loops until lift-off, then fades out.
   // Audio stays at (almost) normal speed: faster playback only nudges the rate and the browser keeps the pitch.
-  var AUDIO_V = "20261205t8";
-  var AU = { dmg: null, active: "none", dirty: true, fade: 0, blocked: false };
+  var AUDIO_V = "20261205t13";
+  var AU = { dmg: null, active: "none", dirty: true, fade: 0, blocked: false, gen: 0 };
   function audioEnsure() {
     if (AU.dmg) return;
     AU.dmg = new Audio("/sims/audio/tornado-damage.mp3?v=" + AUDIO_V);
@@ -1042,13 +1043,18 @@
   }
   function audioRate() { return st.speed >= 4 ? 1.2 : st.speed >= 2 ? 1.1 : 1; }
   function audioPlay(el) {
+    var gen = AU.gen;
     var pr;
     try { pr = el.play(); } catch (e) { return; }
-    if (pr && pr.catch) pr.catch(function () { AU.blocked = true; });
+    if (pr && pr.then) pr.then(function () {
+      // A late play() must not restart the clip after lift-off or Clear has stopped it.
+      if (gen !== AU.gen || AU.active !== "damage") { try { el.pause(); } catch (e) {} }
+    }, function () { if (gen === AU.gen) AU.blocked = true; });
   }
   function audioStart(offset) {
     audioEnsure();
     if (AU.fade) { cancelAnimationFrame(AU.fade); AU.fade = 0; }
+    AU.dmg.loop = true;
     AU.dmg.volume = 1;
     AU.dmg.playbackRate = audioRate();
     try { if (Math.abs(AU.dmg.currentTime - offset) > 0.25) AU.dmg.currentTime = offset; } catch (e) {}
@@ -1060,16 +1066,23 @@
   function audioOffset() { return st.run ? st.t * durationMs(st.run) / 1000 : 0; }
   function audioUpdate(reason) {
     if (!st.sound || !st.run) { audioStop(); return; }
+    // At lift-off the funnel is fading: never restart the loop, only fade or stop it.
+    if (st.t >= 1 && reason !== "play") {
+      if (reason === "end" || reason === "lift") audioFadeOut();
+      else if (!AU.fade) audioStop();
+      return;
+    }
     if (!AU.dmg) audioEnsure();
     if (!st.playing) {
-      if (reason === "end") { audioFadeOut(); return; }
-      AU.dmg.pause();
+      if (reason === "end" || reason === "lift") { audioFadeOut(); return; }
+      if (!AU.fade) AU.dmg.pause();
       return;
     }
     var resume = !AU.dirty && AU.active === "damage" && (reason === "play" || reason === "speed");
     if (resume) {
       AU.dmg.playbackRate = audioRate();
       AU.dmg.volume = 1;
+      AU.dmg.loop = true;
       audioPlay(AU.dmg);
       return;
     }
@@ -1078,20 +1091,37 @@
     audioStart(audioOffset() % dur);
   }
   function audioStop() {
+    AU.gen += 1;
     if (AU.fade) { cancelAnimationFrame(AU.fade); AU.fade = 0; }
-    if (AU.dmg) { AU.dmg.pause(); try { AU.dmg.currentTime = 0; } catch (e) {} AU.dmg.volume = 1; }
+    if (AU.dmg) {
+      AU.dmg.loop = false;
+      try { AU.dmg.pause(); } catch (e) {}
+      try { AU.dmg.currentTime = 0; } catch (e) {}
+      try { AU.dmg.volume = 1; } catch (e) {}
+    }
     AU.active = "none"; AU.dirty = true;
   }
+  // Fade the damage clip out in about 1.2 s (used at lift-off). Safe to call more than once.
   function audioFadeOut() {
-    var el = AU.active === "damage" ? AU.dmg : null;
+    if (AU.fade) return;
+    var el = AU.dmg;
     if (!el || el.paused) { audioStop(); return; }
-    var t0 = performance.now(), v0 = el.volume;
+    el.loop = false;
+    var t0 = performance.now(), v0 = el.volume > 0 ? el.volume : 1, gen = AU.gen;
     var step = function (now) {
-      var k = Math.min(1, (now - t0) / 1300);
-      el.volume = Math.max(0, v0 * (1 - k));
-      if (k < 1) AU.fade = requestAnimationFrame(step); else { AU.fade = 0; audioStop(); }
+      if (gen !== AU.gen) return;
+      var k = Math.min(1, (now - t0) / 1200);
+      try { el.volume = Math.max(0, v0 * (1 - k)); } catch (e) {}
+      if (k < 1) AU.fade = requestAnimationFrame(step);
+      else { AU.fade = 0; audioStop(); }
     };
     AU.fade = requestAnimationFrame(step);
+  }
+  // Keep the sound in step with the #440 funnel fade: start the 1.2 s fade when lift-off
+  // begins, and force a stop once the funnel is gone.
+  function audioOnLiftOff(fade) {
+    if (fade <= 0) { audioStop(); return; }
+    if (fade < 1) audioFadeOut();
   }
   function setSound(on) {
     st.sound = Boolean(on);
@@ -1156,11 +1186,12 @@
       lon: o.lon, lat: o.lat, ef: o.ef, minutes: o.minutes, mph: o.mph, heading: o.heading, night: o.night, warned: o.warned, wobble: o.wobble,
       drawn: o.via.length > 0, pts: tr.pts, km: tr.km, widthM: widthM(o.ef, o.widthPct), popStatus: "loading", chunks: null
     };
+    audioStop();
     st.run = run;
     st.t = 0;
     st.playing = false;
     AU.dirty = true;
-    if (st.sound) audioEnsure(); // start loading the clips from the Run click
+    if (st.sound) audioEnsure(); // start loading the clip from the Run click
     clearAim();
     drawRun();
     flyToRun(run);
