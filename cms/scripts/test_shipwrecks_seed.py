@@ -26,7 +26,7 @@ class T(unittest.TestCase):
     def test_update_hook_number_is_unique(self):
         nums = re.findall(r"function gs_core_update_(\d+)\(", (M / "gs_core.install").read_text())
         self.assertEqual(len(nums), len(set(nums)))
-        self.assertIn("11030", nums)
+        self.assertIn("11060", nums)
 
 if __name__ == "__main__":
     unittest.main()

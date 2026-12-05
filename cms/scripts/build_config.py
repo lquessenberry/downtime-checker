@@ -36,6 +36,7 @@ LIST = {
                    ("simulator", "Simulator"), ("pins", "History pins"), ("news", "Live news"),
                    ("aviation-history", "Aviation accidents over time"),
                    ("census-places", "Census places (cities, towns, unincorporated communities)"),
+                   ("alpr-cameras", "ALPR cameras (community-mapped)"), ("alpr-agencies", "ALPR agencies (EFF Atlas)"),
                    ("shipwrecks", "Shipwrecks (tiled map layer)")],
     "sensitivity": [("none", "None"), ("crime", "Crime (opt-in, county level)"),
                     ("designation", "Designation (opt-in, designator named)"), ("firearms", "Firearms"),
