@@ -22,7 +22,7 @@
   var st = {
     on: false, data: null, loading: null, error: "",
     ef: 3, minutes: 20, mph: 30, heading: 60, widthPct: 100, night: false, warned: true, wobble: true, clouds: true,
-    aim: null, via: [], pathDone: false, lastClick: null, run: null, t: 0, playing: false, speed: 1, hudClosed: false,
+    sound: true, aim: null, via: [], pathDone: false, lastClick: null, run: null, t: 0, playing: false, speed: 1, hudClosed: false,
     src: null, aimEnts: [], runEnts: [], cloudEnts: [], marker: null,
     drag: null, dragHandler: null, justDragged: 0, raf: 0, last: 0, popSeq: 0
   };
@@ -963,6 +963,89 @@
     if (!noRender) requestRender();
   }
 
+  // ------------------------------------------------------------------ sound
+  // Alarm clip at touchdown; if the run outlasts it, the damage clip takes over and loops until lift-off, then fades out.
+  // Audio stays at (almost) normal speed: faster playback only nudges the rate and the browser keeps the pitch.
+  var AUDIO_V = "20261205t5";
+  var AU = { alarm: null, dmg: null, active: "none", dirty: true, fade: 0, blocked: false, alarmLen: 12.9 };
+  function audioEnsure() {
+    if (AU.alarm) return;
+    AU.alarm = new Audio("/sims/audio/tornado-alarm.mp3?v=" + AUDIO_V);
+    AU.dmg = new Audio("/sims/audio/tornado-damage.mp3?v=" + AUDIO_V);
+    AU.alarm.preload = "auto"; AU.dmg.preload = "auto"; AU.dmg.loop = true;
+    [AU.alarm, AU.dmg].forEach(function (a) { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; });
+    AU.alarm.addEventListener("loadedmetadata", function () { if (AU.alarm.duration > 0) AU.alarmLen = AU.alarm.duration; });
+    AU.alarm.addEventListener("ended", function () {
+      // The run is longer than the alarm: hand over to the damage sound.
+      if (st.sound && st.playing && st.run && st.t < 1) audioStart("damage", 0);
+    });
+  }
+  function audioRate() { return st.speed >= 4 ? 1.2 : st.speed >= 2 ? 1.1 : 1; }
+  function audioPlay(el) {
+    var pr;
+    try { pr = el.play(); } catch (e) { return; }
+    if (pr && pr.catch) pr.catch(function () { AU.blocked = true; });
+  }
+  function audioStart(which, offset) {
+    audioEnsure();
+    if (AU.fade) { cancelAnimationFrame(AU.fade); AU.fade = 0; }
+    var on = which === "alarm" ? AU.alarm : AU.dmg, off = which === "alarm" ? AU.dmg : AU.alarm;
+    off.pause();
+    on.volume = 1;
+    on.playbackRate = audioRate();
+    try { if (Math.abs(on.currentTime - offset) > 0.25) on.currentTime = offset; } catch (e) {}
+    AU.active = which;
+    AU.blocked = false;
+    audioPlay(on);
+  }
+  // Seconds of sound that match the current spot on the run at normal speed.
+  function audioOffset() { return st.run ? st.t * durationMs(st.run) / 1000 : 0; }
+  function audioUpdate(reason) {
+    if (!st.sound || !st.run) { audioStop(); return; }
+    if (!AU.alarm) audioEnsure();
+    if (!st.playing) {
+      if (reason === "end") { audioFadeOut(); return; }
+      AU.alarm.pause(); AU.dmg.pause();
+      return;
+    }
+    var resume = !AU.dirty && AU.active !== "none" && (reason === "play" || reason === "speed");
+    if (resume) {
+      if (AU.active === "alarm" && AU.alarm.ended) { audioStart("damage", 0); return; }
+      var el = AU.active === "alarm" ? AU.alarm : AU.dmg;
+      el.playbackRate = audioRate();
+      el.volume = 1;
+      audioPlay(el);
+      return;
+    }
+    AU.dirty = false;
+    var pos = audioOffset();
+    if (pos < AU.alarmLen) audioStart("alarm", pos);
+    else audioStart("damage", (pos - AU.alarmLen) % Math.max(1, AU.dmg.duration || 49.6));
+  }
+  function audioStop() {
+    if (AU.fade) { cancelAnimationFrame(AU.fade); AU.fade = 0; }
+    if (AU.alarm) { AU.alarm.pause(); AU.dmg.pause(); try { AU.alarm.currentTime = 0; AU.dmg.currentTime = 0; } catch (e) {} AU.alarm.volume = 1; AU.dmg.volume = 1; }
+    AU.active = "none"; AU.dirty = true;
+  }
+  function audioFadeOut() {
+    var el = AU.active === "alarm" ? AU.alarm : AU.active === "damage" ? AU.dmg : null;
+    if (!el || el.paused) { audioStop(); return; }
+    var t0 = performance.now(), v0 = el.volume;
+    var step = function (now) {
+      var k = Math.min(1, (now - t0) / 1300);
+      el.volume = Math.max(0, v0 * (1 - k));
+      if (k < 1) AU.fade = requestAnimationFrame(step); else { AU.fade = 0; audioStop(); }
+    };
+    AU.fade = requestAnimationFrame(step);
+  }
+  function setSound(on) {
+    st.sound = Boolean(on);
+    try { root.localStorage.setItem("gsa_tn_sound", st.sound ? "1" : "0"); } catch (e) {}
+    if (!st.sound) audioStop(); else if (st.playing) { AU.dirty = true; audioUpdate("play"); }
+    var b = $("tn-sound");
+    if (b) { b.textContent = "Sound: " + (st.sound ? "on" : "off"); b.setAttribute("aria-pressed", st.sound ? "true" : "false"); b.classList.toggle("on", st.sound); }
+  }
+
   // ------------------------------------------------------------------ animation
   function durationMs(run) { return clamp(run.minutes * 400, 6000, 45000); }
   function ensureLoop() {
@@ -977,7 +1060,7 @@
       st.last = now;
       if (st.playing) {
         st.t = Math.min(1, st.t + dt * st.speed / durationMs(st.run));
-        if (st.t >= 1) st.playing = false;
+        if (st.t >= 1) { st.playing = false; audioUpdate("end"); }
         paintProgress(true);
         if (now - lastPaint > 120 || !st.playing) { lastPaint = now; renderLive(); }
       }
@@ -990,13 +1073,19 @@
   }
   function play() {
     if (!st.run) return;
-    if (st.t >= 1) st.t = 0;
+    if (st.t >= 1) { st.t = 0; AU.dirty = true; }
     st.playing = true;
     ensureLoop();
     renderHud();
+    audioUpdate("play");
   }
-  function pause() { st.playing = false; renderHud(); }
-  function seek(f) { st.t = clamp(f, 0, 1); paintProgress(); renderHud(); }
+  function pause() { st.playing = false; renderHud(); audioUpdate("pause"); }
+  function seek(f) {
+    st.t = clamp(f, 0, 1);
+    AU.dirty = true; // sound jumps to the matching spot the next time it plays
+    if (st.playing) audioUpdate("seek");
+    paintProgress(); renderHud();
+  }
 
   // ------------------------------------------------------------------ run
   function runAtAim() {
@@ -1013,6 +1102,8 @@
     st.run = run;
     st.t = 0;
     st.playing = false;
+    AU.dirty = true;
+    if (st.sound) audioEnsure(); // start loading the clips from the Run click
     clearAim();
     drawRun();
     flyToRun(run);
@@ -1042,6 +1133,7 @@
     } catch (err) {}
   }
   function clearRun() {
+    audioStop();
     st.popSeq += 1;
     st.run = null;
     st.t = 0;
@@ -1202,6 +1294,7 @@
       "      </span></div>" +
       '    <input type="range" class="sim-tl-slider" id="tn-scrub" min="0" max="1000" step="1" value="0" aria-label="Position along the path">' +
       '    <p class="sim-tl-readout" id="tn-readout" aria-live="polite"></p>' +
+      '    <button type="button" class="hz-linkbtn tn-sound" id="tn-sound" aria-pressed="true">Sound: on</button>' +
       "  </div>" +
       '  <div class="hz-counter tn-counter" id="tn-counter" aria-live="polite"></div>' +
       '  <div class="hz-actions"><button type="button" class="effects-go hz-btn" id="tn-results" disabled>Full results</button>' +
@@ -1264,21 +1357,23 @@
       var w = e.target.closest("[data-tn-warn]");
       if (w) { st.warned = w.getAttribute("data-tn-warn") === "1"; if (st.run) st.run.warned = st.warned; renderHud(); return; }
       var sp = e.target.closest("[data-tn-speed]");
-      if (sp) { st.speed = Number(sp.getAttribute("data-tn-speed")) || 1; renderHud(); return; }
+      if (sp) { st.speed = Number(sp.getAttribute("data-tn-speed")) || 1; renderHud(); if (st.playing) audioUpdate("speed"); return; }
+      if (e.target.closest("#tn-sound")) { setSound(!st.sound); return; }
       if (e.target.closest("[data-tn-retry]")) { retryPop(); return; }
       if (e.target.closest("[data-tn-method]")) { openMethod(); }
     });
     $("tn-wobble").addEventListener("change", function (e) { st.wobble = e.target.checked; if (st.aim) drawAim(); });
     $("tn-clouds").addEventListener("change", function (e) { st.clouds = e.target.checked; drawClouds(); });
     $("tn-go").addEventListener("click", function () { runAtAim(); });
+    try { if (root.localStorage.getItem("gsa_tn_sound") === "0") setSound(false); } catch (e) {}
     $("tn-finish").addEventListener("click", finishPath);
     $("tn-undo").addEventListener("click", undoPoint);
     $("tn-clearpath").addEventListener("click", function () { clearAim(); hideCard(); renderHud(); requestRender(); });
     $("tn-play").addEventListener("click", function () { if (st.playing) pause(); else play(); });
-    $("tn-reset").addEventListener("click", function () { st.playing = false; seek(0); });
+    $("tn-reset").addEventListener("click", function () { st.playing = false; audioStop(); seek(0); });
     var scrub = $("tn-scrub");
     scrub.addEventListener("pointerdown", function () { if (st.playing) pause(); });
-    scrub.addEventListener("input", function () { if (st.playing) st.playing = false; seek(Number(scrub.value) / 1000); });
+    scrub.addEventListener("input", function () { if (st.playing) { st.playing = false; audioUpdate("pause"); } seek(Number(scrub.value) / 1000); });
     $("tn-results").addEventListener("click", openResults);
     $("tn-clear").addEventListener("click", function () { clearRun(); clearAim(); hideCard(); renderHud(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("tn-card") && !$("tn-card").hidden) hideCard(); });
@@ -1611,6 +1706,10 @@
       if (!v) return null;
       var w = root.Cesium.SceneTransforms.worldToWindowCoordinates(v.scene, root.Cesium.Cartesian3.fromDegrees(lon, lat));
       return w ? { x: w.x, y: w.y } : null;
+    },
+    audio: function () {
+      var f = function (a) { return a ? { t: Math.round(a.currentTime * 10) / 10, paused: a.paused, vol: Math.round(a.volume * 100) / 100, rate: a.playbackRate, dur: Math.round((a.duration || 0) * 10) / 10, err: a.error ? a.error.code : 0, rs: a.readyState } : null; };
+      return { sound: st.sound, active: AU.active, blocked: AU.blocked, alarm: f(AU.alarm), damage: f(AU.dmg) };
     },
     state: function () {
       var run = st.run;
