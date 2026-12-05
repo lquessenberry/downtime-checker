@@ -964,18 +964,21 @@
   }
 
   // ------------------------------------------------------------------ sound
-  // The damage clip starts at touchdown and loops until lift-off, then fades out.
+  // Alarm clip at touchdown; if the run outlasts it, the damage clip takes over and loops until lift-off, then fades out.
   // Audio stays at (almost) normal speed: faster playback only nudges the rate and the browser keeps the pitch.
-  var AUDIO_V = "20261205t6";
-  var AU = { dmg: null, active: "none", dirty: true, fade: 0, blocked: false };
+  var AUDIO_V = "20261205t7";
+  var AU = { alarm: null, dmg: null, active: "none", dirty: true, fade: 0, blocked: false, alarmLen: 12.9 };
   function audioEnsure() {
-    if (AU.dmg) return;
+    if (AU.alarm) return;
+    AU.alarm = new Audio("/sims/audio/tornado-alarm.mp3?v=" + AUDIO_V);
     AU.dmg = new Audio("/sims/audio/tornado-damage.mp3?v=" + AUDIO_V);
-    AU.dmg.preload = "auto";
-    AU.dmg.loop = true;
-    AU.dmg.preservesPitch = true;
-    AU.dmg.mozPreservesPitch = true;
-    AU.dmg.webkitPreservesPitch = true;
+    AU.alarm.preload = "auto"; AU.dmg.preload = "auto"; AU.dmg.loop = true;
+    [AU.alarm, AU.dmg].forEach(function (a) { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; });
+    AU.alarm.addEventListener("loadedmetadata", function () { if (AU.alarm.duration > 0) AU.alarmLen = AU.alarm.duration; });
+    AU.alarm.addEventListener("ended", function () {
+      // The run is longer than the alarm: hand over to the damage sound.
+      if (st.sound && st.playing && st.run && st.t < 1) audioStart("damage", 0);
+    });
   }
   function audioRate() { return st.speed >= 4 ? 1.2 : st.speed >= 2 ? 1.1 : 1; }
   function audioPlay(el) {
@@ -983,44 +986,49 @@
     try { pr = el.play(); } catch (e) { return; }
     if (pr && pr.catch) pr.catch(function () { AU.blocked = true; });
   }
-  function audioStart(offset) {
+  function audioStart(which, offset) {
     audioEnsure();
     if (AU.fade) { cancelAnimationFrame(AU.fade); AU.fade = 0; }
-    AU.dmg.volume = 1;
-    AU.dmg.playbackRate = audioRate();
-    try { if (Math.abs(AU.dmg.currentTime - offset) > 0.25) AU.dmg.currentTime = offset; } catch (e) {}
-    AU.active = "damage";
+    var on = which === "alarm" ? AU.alarm : AU.dmg, off = which === "alarm" ? AU.dmg : AU.alarm;
+    off.pause();
+    on.volume = 1;
+    on.playbackRate = audioRate();
+    try { if (Math.abs(on.currentTime - offset) > 0.25) on.currentTime = offset; } catch (e) {}
+    AU.active = which;
     AU.blocked = false;
-    audioPlay(AU.dmg);
+    audioPlay(on);
   }
   // Seconds of sound that match the current spot on the run at normal speed.
   function audioOffset() { return st.run ? st.t * durationMs(st.run) / 1000 : 0; }
   function audioUpdate(reason) {
     if (!st.sound || !st.run) { audioStop(); return; }
-    if (!AU.dmg) audioEnsure();
+    if (!AU.alarm) audioEnsure();
     if (!st.playing) {
       if (reason === "end") { audioFadeOut(); return; }
-      AU.dmg.pause();
+      AU.alarm.pause(); AU.dmg.pause();
       return;
     }
-    var resume = !AU.dirty && AU.active === "damage" && (reason === "play" || reason === "speed");
+    var resume = !AU.dirty && AU.active !== "none" && (reason === "play" || reason === "speed");
     if (resume) {
-      AU.dmg.playbackRate = audioRate();
-      AU.dmg.volume = 1;
-      audioPlay(AU.dmg);
+      if (AU.active === "alarm" && AU.alarm.ended) { audioStart("damage", 0); return; }
+      var el = AU.active === "alarm" ? AU.alarm : AU.dmg;
+      el.playbackRate = audioRate();
+      el.volume = 1;
+      audioPlay(el);
       return;
     }
     AU.dirty = false;
-    var dur = Math.max(1, AU.dmg.duration || 49.6);
-    audioStart(audioOffset() % dur);
+    var pos = audioOffset();
+    if (pos < AU.alarmLen) audioStart("alarm", pos);
+    else audioStart("damage", (pos - AU.alarmLen) % Math.max(1, AU.dmg.duration || 49.6));
   }
   function audioStop() {
     if (AU.fade) { cancelAnimationFrame(AU.fade); AU.fade = 0; }
-    if (AU.dmg) { AU.dmg.pause(); try { AU.dmg.currentTime = 0; } catch (e) {} AU.dmg.volume = 1; }
+    if (AU.alarm) { AU.alarm.pause(); AU.dmg.pause(); try { AU.alarm.currentTime = 0; AU.dmg.currentTime = 0; } catch (e) {} AU.alarm.volume = 1; AU.dmg.volume = 1; }
     AU.active = "none"; AU.dirty = true;
   }
   function audioFadeOut() {
-    var el = AU.active === "damage" ? AU.dmg : null;
+    var el = AU.active === "alarm" ? AU.alarm : AU.active === "damage" ? AU.dmg : null;
     if (!el || el.paused) { audioStop(); return; }
     var t0 = performance.now(), v0 = el.volume;
     var step = function (now) {
@@ -1701,7 +1709,7 @@
     },
     audio: function () {
       var f = function (a) { return a ? { t: Math.round(a.currentTime * 10) / 10, paused: a.paused, vol: Math.round(a.volume * 100) / 100, rate: a.playbackRate, dur: Math.round((a.duration || 0) * 10) / 10, err: a.error ? a.error.code : 0, rs: a.readyState } : null; };
-      return { sound: st.sound, active: AU.active, blocked: AU.blocked, damage: f(AU.dmg) };
+      return { sound: st.sound, active: AU.active, blocked: AU.blocked, alarm: f(AU.alarm), damage: f(AU.dmg) };
     },
     state: function () {
       var run = st.run;
