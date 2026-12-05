@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_archetype
+  - node.type.gs_persona
+id: node.gs_persona.field_archetype
+field_name: field_archetype
+entity_type: node
+bundle: gs_persona
+label: Archetype
+description: 'The kind of person in a few words. The persona&#039;s title is the fictional name; this is what they are. <span class="gs-more">Example: <code>County or regional emergency manager</code></span>'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

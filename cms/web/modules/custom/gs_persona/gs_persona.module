@@ -1,0 +1,50 @@
+<?php
+
+/**
+ * @file
+ * Personas: a private marketing bundle, tagged onto content and CRM records.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Field\FieldDefinitionInterface;
+use Drupal\Core\Field\FieldItemListInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_gs_private_bundles().
+ *
+ * Personas are working notes for marketing, so they follow the marketing area:
+ * hidden from visitors, JSON:API (default-disabled) and the app export.
+ */
+function gs_persona_gs_private_bundles(): array {
+  return ['gs_persona' => 'marketing'];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for node.
+ */
+function gs_persona_node_presave(NodeInterface $node): void {
+  if ($node->bundle() !== 'gs_persona') {
+    return;
+  }
+  $node->set('field_machine_name', mb_strtolower(trim((string) $node->get('field_machine_name')->value)));
+  if ($node->get('field_validation_status')->isEmpty()) {
+    $node->set('field_validation_status', 'hypothesis');
+  }
+}
+
+/**
+ * Implements hook_entity_field_access().
+ *
+ * The persona tag is editor-only. This keeps it out of JSON:API (anonymous
+ * layer and other public resources) even if a resource config is regenerated.
+ */
+function gs_persona_entity_field_access(string $operation, FieldDefinitionInterface $field_definition, AccountInterface $account, ?FieldItemListInterface $items = NULL) {
+  if ($operation === 'view' && $field_definition->getName() === 'field_personas' && $field_definition->getTargetEntityTypeId() === 'node') {
+    return AccessResult::forbiddenIf(!$account->hasPermission('view gs private marketing'))->cachePerPermissions();
+  }
+  return AccessResult::neutral();
+}

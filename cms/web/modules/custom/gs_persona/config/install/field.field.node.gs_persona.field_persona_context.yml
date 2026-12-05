@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_persona_context
+  - node.type.gs_persona
+  module:
+  - text
+id: node.gs_persona.field_persona_context
+field_name: field_persona_context
+entity_type: node
+bundle: gs_persona
+label: Role and context
+description: 'Who they are and where they work or live. Plain language; no real people. <span class="gs-more">Example: <code>Staff in a county emergency management office, covering several hazards with a thin team.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

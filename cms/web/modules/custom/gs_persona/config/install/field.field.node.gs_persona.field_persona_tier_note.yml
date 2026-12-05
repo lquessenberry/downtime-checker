@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_persona_tier_note
+  - node.type.gs_persona
+id: node.gs_persona.field_persona_tier_note
+field_name: field_persona_tier_note
+entity_type: node
+bundle: gs_persona
+label: Pricing note
+description: 'Why that tier, in a sentence. Prices are test drafts until the pricing decision is made. <span class="gs-more">Example: <code>Data partner for the office; Member for personal use.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -44,6 +44,7 @@ Every field on every edit screen shows the short help below it; tap **More** for
 - [Inbound form](#inbound-form)
 - [Landing page](#landing-page)
 - [Content calendar item](#content-calendar-item)
+- [Persona](#persona)
 - [Wiki page](#wiki-page)
 - [Help article](#help-article)
 - [Support ticket](#support-ticket)
@@ -215,6 +216,7 @@ A layer is one toggle in the app's LAYERS picker, such as LIVE AIR TRAFFIC or Gl
 | **Swatch (CSS background)** `field_swatch` | The little color chip next to the layer name, as a CSS background. Leave empty to use the color above. Use it for chips that show more than one color, like a gradient for alert levels. Plain colors belong in the Color field. | `linear-gradient(90deg,` |
 | **Topics** `field_tags` | Topics that link this layer to related pins and simulators in search. Type to pick one, or type a new topic to create it. |  |
 | **Picker order** `field_weight` | Where the layer sits in its group's list. Lower numbers come first; leave empty to sort by name. Built-in layers keep the order they had in the app's sidebar (0, 1, 2 ...). Curated and imagery layers have no number and are listed A to Z inside their sub-group, which is what the app does today. | `3` |
+| **Personas** `field_personas` | The personas who rely on this layer. Editors only; never sent to the app or the public API. |  |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -770,6 +772,7 @@ One person we talk to: a subscriber, lead or customer. Private CRM data: only CR
 | **Organization** `field_organization` | The company or agency they work for. Forms link it from the email domain (not for free mail like gmail.com). |  |
 | **Name** `field_person_name` | How the person wrote their name. | `Sam Rivera` |
 | **Unsubscribed** `field_unsubscribed` | Ticked when they asked to stop. Clears marketing consent and keeps them off every list. |  |
+| **Personas** `field_personas` | The personas this person fits, from what they told us or what they did. |  |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -799,6 +802,7 @@ A company, agency or group. Account-based marketing (ABM) happens here: tier, sc
 | **Industry** `field_industry` | The sector, for target lists and reports. | `utilities` |
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
 | **Account tier** `field_org_tier` | Where the account stands. Target accounts get ABM scoring and lists; Excluded is never marketed to. | `target` |
+| **Personas** `field_personas` | The personas this organization represents (for example a county emergency office is the emergency manager persona). |  |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -830,6 +834,7 @@ A possible sale: a team plan, a data licence, a sponsorship. Won opportunities c
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
 | **Stage** `field_opp_stage` | How far the deal has got. | `qualified` |
 | **Organization** `field_organization` | The buying organization. |  |
+| **Personas** `field_personas` | The personas behind this deal, for win and loss reports. |  |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -861,6 +866,7 @@ A marketing push with its own UTM tags: a newsletter, a storm-season ad, a confe
 | **Landing page** `field_url` | Where the campaign sends people. Use a landing page or inbound form address. | `https://globalstatus.app/go/storm-briefing` |
 | **UTM medium** `field_utm_medium` | The kind of channel, as in ?utm_medium=. | `email` |
 | **UTM source** `field_utm_source` | Where the visit came from, as in ?utm_source=. Lowercase, no spaces. | `newsletter` |
+| **Personas** `field_personas` | The personas this campaign targets, for reports. |  |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -919,6 +925,7 @@ A named list of target accounts for account-based marketing: who to focus on and
 | **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
 | **Focus score** `field_min_score` | Accounts at or above this ABM score appear in the focus report. | `30` |
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
+| **Personas** `field_personas` | The personas this account list is built around. |  |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -949,6 +956,7 @@ A public sign-up or contact form at /go/<machine name>. Each submission creates 
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
 | **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
 | **Thank-you message** `field_thanks_md` | Shown after sending (Markdown). | `Thanks! Check your inbox.` |
+| **Personas** `field_personas` | The persona a person who fills this form most likely is. New contacts can be tagged from it. |  |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -981,6 +989,7 @@ A public campaign page at /l/<machine name>: a headline, a short pitch and one c
 | **Search title** `field_seo_title` | Title shown in search results and link previews. Empty uses the headline. | `Live outage map for emergency managers` |
 | **Status** `field_status` | Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it. | `active` |
 | **Button link** `field_url` | Where the button goes: /subscribe/<plan>, /go/<form> or the app, ideally with utm tags. | `/go/storm-briefing?utm_source=landing&utm_campaign=winter-storm` |
+| **Personas** `field_personas` | The personas this landing page is written for. Used by the persona coverage report. |  |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -1010,6 +1019,52 @@ One planned piece of marketing: a post, a newsletter, a video. The calendar list
 | **Notes** `field_notes` | Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors. |  |
 | **Publish on** `field_publish_on` | The planned publish date and time (UTC). Overdue items show first. |  |
 | **Live link** `field_url` | Where it was published, once it is out. | `https://x.com/globalstatus/status/1` |
+| **Personas** `field_personas` | The personas this planned piece of content is for. |  |
+| **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
+| **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
+| **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
+| **Revision log message** `revision_log` | One line on what you changed and why. Shown in the revision history so others can follow edits. | `Raised poll cadence to 15 min after upstream rate-limit email.` |
+| **Language** `langcode` | Language of this item. Only English is set up, so leave it as is. |  |
+
+## Persona
+
+_Content, `gs_persona`_
+
+A buyer persona: who Global Status is for, the problems they bring, the layers and features that solve them and the content that would reach them. Private to marketing staff and never in the public API or the app export. Every persona starts as a hypothesis; mark it Validated only with evidence.
+
+**Checklist**
+
+- [ ] One person, one problem set
+- [ ] Real layers and landings linked
+- [ ] Mark Validated only with evidence in the notes
+- [ ] Keep prices out of the copy; they are test drafts
+
+| Field | What it is and how to fill it in | Example |
+|---|---|---|
+| **Title** `title` | The name editors and visitors see. |  |
+| **Archetype** `field_archetype` | The kind of person in a few words. The persona's title is the fictional name; this is what they are. | `County or regional emergency manager` |
+| **Industry** `field_industry` | The CRM industry that matches this persona, so ABM lists and the funnel can be sliced the same way. | `emergency` |
+| **Layers** `field_layers` | The globe layers this persona relies on. Pick the real layers so a layer's page can show who it serves. |  |
+| **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
+| **Validation notes and evidence** `field_notes` | What you learned from interviews, forms or analytics, and what changed in this persona because of it. Not shown to visitors. |  |
+| **Where they hang out** `field_persona_channels` | Communities, publications and tools where this persona is found. One per line. | `IAEM and state emergency-management associations` |
+| **Content ideas** `field_persona_content_ideas` | Wiki guides, landing scenarios, newsletters and forum posts that would reach them. One per line. | `Wiki: A county briefing on the globe.` |
+| **Role and context** `field_persona_context` | Who they are and where they work or live. Plain language; no real people. | `Staff in a county emergency management office, covering several hazards with a thin team.` |
+| **Features that solve it** `field_persona_features` | Named landings, simulators, alerts and other features that serve this persona. One per line. | `Live-map landing; alerts near you.` |
+| **Feature gaps worth building** `field_persona_gaps` | Value-added features this persona would use that do not exist yet. One per line. | `Saved area briefings that can be shared.` |
+| **Goals** `field_persona_goals` | What they are trying to get done. One goal per line. | `Brief incident command with one map of hazards, people, and services.` |
+| **Jobs to be done** `field_persona_jobs` | One 'When X, I want to Y' job per line. | `When a storm starts, put outages and hospitals on one globe for the 8 a.m. brief.` |
+| **Landings** `field_persona_landings` | The landing pages (/l/...) written for this persona. |  |
+| **Objections** `field_persona_objections` | What would stop them from trying or paying. One per line. | `We already pay for WebEOC or a state portal.` |
+| **Pain points and how the app helps** `field_persona_pains` | One problem per line, then ' :: ' and the Global Status layers or features that solve it. The persona page splits on the two colons. | `Hazards, grid, and services sit in different systems :: Live-map and infrastructure landings; hospitals, fire, police.` |
+| **Priority** `field_persona_priority` | Primary personas get the first content series and feature work. | `primary` |
+| **Pricing note** `field_persona_tier_note` | Why that tier, in a sentence. Prices are test drafts until the pricing decision is made. | `Data partner for the office; Member for personal use.` |
+| **Likely plan tiers** `field_persona_tiers` | The plan tiers this persona is likely to use, from Free to Data partner. | `Member` |
+| **Trigger moments** `field_persona_triggers` | What sends them looking for a tool like this. One moment per line. | `Activation for weather, wildfire, flood, or a large outage.` |
+| **Last reviewed on** `field_reviewed_on` | When someone last checked this persona against evidence. |  |
+| **One-line summary** `field_summary` | One sentence: what this person wants from Global Status. | `Needs a multi-hazard common operating picture she can brief, without waiting on a vendor GIS project.` |
+| **Validation status** `field_validation_status` | Hypothesis until interviews, signup answers or landing analytics support it. Mark Validated only with evidence noted below. | `hypothesis` |
+| **Order** `field_weight` | Lower numbers list first. | `10` |
 | **Authored by** `uid` | The editor responsible for this item. Defaults to you. |  |
 | **Authored on** `created` | When the item was first created. Leave it as is unless you are fixing an import. |  |
 | **Published** `status` | Unticked items are drafts. They stay in Drupal but are left out of the next export to the app. |  |
@@ -1031,6 +1086,7 @@ A reference page in the wiki: the PyrateRadio analog-radio guides, how Global St
 | Field | What it is and how to fill it in | Example |
 |---|---|---|
 | **Title** `title` | The name editors and visitors see. |  |
+| **Personas** `field_personas` | The personas this wiki page serves. Tagging does not change the page itself. |  |
 | **Audience** `field_audience` | Public pages show on the help site and wiki. Staff pages are only for signed-in staff; visitors get 'access denied'. | `public` |
 | **Body (Markdown)** `field_body_md` | The page text in Markdown: # headings, - lists, **bold**, [links](https://...). HTML is shown as text, never run. | `## Before you start - Check the layer is on` |
 | **Machine name** `field_machine_name` | The stable key the app and API use for this item. Lowercase letters, numbers and dashes; never change it once the item is live. Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. |  |
@@ -1061,6 +1117,7 @@ A short answer for visitors and customers: how to do one thing or fix one proble
 | Field | What it is and how to fill it in | Example |
 |---|---|---|
 | **Title** `title` | The name editors and visitors see. |  |
+| **Personas** `field_personas` | The personas this help article serves. |  |
 | **Audience** `field_audience` | Public pages show on the help site and wiki. Staff pages are only for signed-in staff; visitors get 'access denied'. | `public` |
 | **Body (Markdown)** `field_body_md` | The page text in Markdown: # headings, - lists, **bold**, [links](https://...). HTML is shown as text, never run. | `## Before you start - Check the layer is on` |
 | **Not helpful votes** `field_helpful_no` | Counted from the 'Was this helpful?' buttons. A high count means the article needs work. | `0` |
