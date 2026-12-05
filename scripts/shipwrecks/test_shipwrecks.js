@@ -23,14 +23,14 @@ st.from = 1850; st.to = 2005;
 
 // -- card from a tile row: every field, only fixed source links, hazard flag only when set
 const tile = { lon: [1], lat: [1], y: [1944], c: [1], d: [125], f: [1 | (3 << 2)], x: { 0: { n: "ALPHA <b>", nt: "note <script>", q: "Q1", t: "steamship", k: "torpedo", dd: 12, ch: 2010 } } };
-const html = SW.popupHtml({ sw: { t: tile, i: 0 } });
+const html = SW.popupHtml({ wreck: { t: tile, i: 0 } });
 assert(html.includes("HAZARD TO NAVIGATION"));
 assert(html.includes("1944") && html.includes("steamship") && html.includes("torpedo"));
 assert(html.includes("charted 12.5 m"), "depth in metres");
 assert(html.includes("https://nauticalcharts.noaa.gov/learn/encdirect/"));
 assert(html.includes("https://www.fisheries.noaa.gov/inport/item/70439"));
 assert(!html.includes("<script>") && !html.includes("<b>ALPHA"), "text is escaped");
-const none = SW.popupHtml({ sw: { row: { y: 0, c: 0, d: null, h: 0, s: 4, q: "Q42" } } });
+const none = SW.popupHtml({ wreck: { row: { y: 0, c: 0, d: null, h: 0, s: 4, q: "Q42" } } });
 assert(!none.includes("HAZARD"), "no hazard flag where the source has none");
 assert(none.includes("Date sunk</dt><dd>not recorded") && none.includes("not charted"));
 assert(none.includes("https://www.wikidata.org/wiki/Q42"));

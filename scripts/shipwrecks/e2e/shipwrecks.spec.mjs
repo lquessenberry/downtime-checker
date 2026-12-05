@@ -93,7 +93,7 @@ test('decade chart and year filter: dated count is stated, filter shows only dat
   expect(info.active).toBe(true);
   expect(info.n).toBeLessThanOrEqual(m.dated);
   expect(info.n).toBeGreaterThan(0);
-  const counted = await page.evaluate(() => window.GsaShipwrecks.state.cur.every((it) => it.sw.row.y >= window.GsaShipwrecks.state.from && it.sw.row.y <= window.GsaShipwrecks.state.to));
+  const counted = await page.evaluate(() => window.GsaShipwrecks.state.cur.every((it) => it.wreck.row.y >= window.GsaShipwrecks.state.from && it.wreck.row.y <= window.GsaShipwrecks.state.to));
   expect(counted).toBe(true);
   await page.screenshot({ path: `${SHOTS}/filtered-${page.viewportSize().width}.png` });
   await note.locator('[data-sw-reset]').click();

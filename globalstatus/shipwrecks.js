@@ -37,7 +37,7 @@
 
   // ------------------------------------------------------------------ items
   function mkItem(f, name, lat, lon) {
-    return { lat: lat, lon: lon, xl: true, xlKey: KEY, layer: "xl:" + KEY, kind: "SHIPWRECK", name: name || "Unnamed wreck", sw: f };
+    return { lat: lat, lon: lon, xl: true, xlKey: KEY, layer: "xl:" + KEY, kind: "SHIPWRECK", name: name || "Unnamed wreck", wreck: f };
   }
   function tileItems(t) {
     if (t.items) return t.items;
@@ -50,7 +50,7 @@
     return out;
   }
   function facts(it) {
-    var f = it.sw;
+    var f = it.wreck;
     if (f.t) {
       var t = f.t, i = f.i, x = t.x[i] || {}, fl = t.f[i];
       return { n: x.n || "", y: t.y[i], c: t.c[i], d: t.d[i] < 0 ? null : t.d[i] / 10, h: fl & 1, ar: (fl >> 1) & 1, s: fl >> 2,
@@ -120,7 +120,7 @@
     return out;
   }
   function filteredDated() {
-    return datedItems().filter(function (it) { var y = it.sw.row.y; return y >= st.from && y <= st.to; });
+    return datedItems().filter(function (it) { var y = it.wreck.row.y; return y >= st.from && y <= st.to; });
   }
   function drawItems(items) {
     st.shown = items.length;
@@ -170,7 +170,7 @@
     st.manifest.bins.forEach(function (b) {
       var pos = Cesium.Cartesian3.fromDegrees(b[0], b[1], 0);
       var g = { n: b[2], cy: b[1], cx: b[0], members: [{ lat: b[1] - 1, lon: b[0] - 1 }, { lat: b[1] + 1, lon: b[0] + 1 }] };
-      var id = root.GsaCluster.tag(g, { layerKey: KEY, sw: true });
+      var id = root.GsaCluster.tag(g, { layerKey: KEY, wrk: true });
       points.add({ position: pos, color: color, pixelSize: Math.min(34, 15 + Math.log10(b[2]) * 7), outlineColor: outline, outlineWidth: 2,
         disableDepthTestDistance: Number.POSITIVE_INFINITY, id: id });
       labels.add({ position: pos, text: b[2] >= 1000 ? (b[2] / 1000).toFixed(b[2] >= 10000 ? 0 : 1) + "k" : String(b[2]),
