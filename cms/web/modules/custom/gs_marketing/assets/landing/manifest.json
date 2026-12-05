@@ -664,7 +664,135 @@
      "mp4": "infrastructure-hospitals-loop.mp4"
     }
    }
+  ],
+  "space": [
+   {
+    "id": "earth",
+    "key": "588978f6a4da",
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZQC+SCHgRls//R0HVQAA/vK5cFa/5UPdCufzsu1p3N0TWmgId/8iYBSfnm5PAh+5hMSgAAA=",
+    "wide": {
+     "webp": "space-earth-wide.webp",
+     "avif": "space-earth-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "space-earth-square.webp",
+     "avif": "space-earth-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "space-earth-loop.webm",
+     "mp4": "space-earth-loop.mp4"
+    }
+   },
+   {
+    "id": "iss",
+    "key": "c245a9ed41a5",
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoYAA4APu1kqk4ppaQiMAgBMB2JYwC7ACFT4Hy6r21gacCAAP7ypCh0SF5CElNtihpOGZybk++Xu7rqJh5361xoY45E3Xk035YbGzYRaV0RLx6XQUAAAA==",
+    "wide": {
+     "webp": "space-iss-wide.webp",
+     "avif": "space-iss-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "space-iss-square.webp",
+     "avif": "space-iss-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "space-iss-loop.webm",
+     "mp4": "space-iss-loop.mp4"
+    }
+   },
+   {
+    "id": "sats",
+    "key": "e0b88da5f8f6",
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYAA4APu1kqk4ppaQiMAgBMB2JZQC7ACHu1JjFD42ZzoR4AAD+8qQb1XOxJ/sqyMTGJ4jdKvcNceMpsGrSRcygDjcj9T6PrhhYH3fKBnTT4pwAAAA=",
+    "wide": {
+     "webp": "space-sats-wide.webp",
+     "avif": "space-sats-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "space-sats-square.webp",
+     "avif": "space-sats-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "space-sats-loop.webm",
+     "mp4": "space-sats-loop.mp4"
+    }
+   },
+   {
+    "id": "aurora",
+    "key": "019e861a1a6c",
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JbACdABk4YfefPUvh13WS+AD+8ygRfPFKjFocFrgE0Vayuo2bBk/SXTH4wJ9UuFveDQQm5lPN+By8HxGbjWUFHvHtR/pQpGN4wfCxCk7hglEO9w7r7OdT6S6u+D6NFGVePuiY6jTbCcm/3Yw1Pk/iVNgAAA==",
+    "wide": {
+     "webp": "space-aurora-wide.webp",
+     "avif": "space-aurora-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "space-aurora-square.webp",
+     "avif": "space-aurora-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "space-aurora-loop.webm",
+     "mp4": "space-aurora-loop.mp4"
+    }
+   },
+   {
+    "id": "daynight",
+    "key": "b1907db98288",
+    "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAwAwCdASoYAA4APu1iqU2ppaQjMAgBMB2JaQAAW+qs6UsAAP70GyFWBedp7/HHe9xNC10AAAA=",
+    "wide": {
+     "webp": "space-daynight-wide.webp",
+     "avif": "space-daynight-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "space-daynight-square.webp",
+     "avif": "space-daynight-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "space-daynight-loop.webm",
+     "mp4": "space-daynight-loop.mp4"
+    }
+   },
+   {
+    "id": "sky",
+    "key": "1648bb459edd",
+    "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABwAwCdASoYAA4APu1mqk4ppaOiMAgBMB2JZwAAW+sv2eLxRAAA/vQaeWDlDSLJDCVzMapwgQAAAA==",
+    "wide": {
+     "webp": "space-sky-wide.webp",
+     "avif": "space-sky-wide.avif",
+     "w": 1600,
+     "h": 900
+    },
+    "square": {
+     "webp": "space-sky-square.webp",
+     "avif": "space-sky-square.avif",
+     "w": 800,
+     "h": 800
+    },
+    "loop": {
+     "webm": "space-sky-loop.webm",
+     "mp4": "space-sky-loop.mp4"
+    }
+   }
   ]
  },
- "version": "202612051609"
+ "version": "202612051635"
 }
