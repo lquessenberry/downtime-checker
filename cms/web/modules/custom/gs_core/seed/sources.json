@@ -6690,12 +6690,12 @@
    "provider": "NOAA Office of Coast Survey",
    "endpoint": "https://encdirect.noaa.gov/arcgis/rest/services/encdirect/",
    "access_mode": "static_build",
-   "cadence_seconds": 86400,
+   "cadence_seconds": 0,
    "license": "US Government work (public domain)",
-   "storage": "globalstatus/layers-data/shipwrecks/ (tiles); daily server-side refresh cache",
+   "storage": "globalstatus/layers-data/shipwrecks/ (tiles)",
    "auth": "none",
    "docs": "https://nauticalcharts.noaa.gov/learn/encdirect/",
-   "notes": "Fetched server side at most once a day, never from a visitor's browser. Not for navigation.",
+   "notes": "Fetched by the build script and baked into static tiles (NOAA updates ENC Direct weekly; a daily server-side refresh is not built yet). The browser never calls NOAA. Not for navigation.",
    "provider_id": "",
    "layers_ref": [
     {
@@ -6728,12 +6728,12 @@
    "provider": "Wikimedia Foundation (Wikidata)",
    "endpoint": "https://query.wikidata.org/sparql",
    "access_mode": "static_build",
-   "cadence_seconds": 86400,
+   "cadence_seconds": 0,
    "license": "CC0",
    "storage": "globalstatus/layers-data/shipwrecks/ (tiles)",
    "auth": "none",
    "docs": "https://www.wikidata.org/wiki/Wikidata:Licensing",
-   "notes": "Fetched server side at most once a day. Year sunk is taken only from dated shipwrecking, sinking or scuttling events.",
+   "notes": "Fetched by the build script and baked into static tiles; the browser never calls Wikidata. Year sunk is taken only from dated shipwrecking, sinking or scuttling events.",
    "provider_id": "prov-wikimedia",
    "layers_ref": [
     {
