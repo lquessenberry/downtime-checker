@@ -73,8 +73,13 @@ foreach ($personas as $p) {
     && in_array((int) $p->id(), array_map(static fn ($v) => (int) $v['target_id'], $d->get('field_personas')->getValue()), TRUE);
   $ok("$slug: landing and chained demo exist, tagged with the persona", $tagged && $d->get('field_demo_kind')->value === 'chain' && trim((string) $d->get('field_demo_chain')->value) !== '');
 }
-$marcus = $find('gs_landing_page', 'for-radio-mesh-operator');
-$ok('radio operator landing keeps its PyrateRadio reading (wiki pages tagged with the persona)', $marcus && stripos((string) $marcus->get('field_body_md')->value, 'pyrateradio') !== FALSE, $marcus ? substr((string) $marcus->get('field_body_md')->value, -400) : 'missing');
+foreach (['radio-mesh-operator', 'ham-operator'] as $hs) {
+  if (!$find('gs_persona', $hs)) {
+    continue;
+  }
+  $hl = $find('gs_landing_page', 'for-' . $hs);
+  $ok("for-$hs keeps its PyrateRadio reading list", $hl && str_contains((string) $hl->get('field_body_md')->value, '](/wiki/pyrateradio'), $hl ? substr((string) $hl->get('field_body_md')->value, -400) : 'missing');
+}
 $em = $find('gs_landing_page', 'for-county-emergency-manager');
 $ok('county EM landing: Data partner CTA from the tier note, hero views reuse baked beats', $em && $em->get('field_cta_label')->value === 'See Data partner plans' && trim((string) $em->get('field_hero_beats')->value) !== '');
 $hh = $find('gs_demo', 'for-prepared-household');

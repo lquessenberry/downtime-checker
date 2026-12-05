@@ -197,7 +197,7 @@ class Generator {
     if (str_starts_with($t, 'data partner')) {
       return ['See Data partner plans', 'internal:/pricing'];
     }
-    if (str_starts_with($t, 'free')) {
+    if (str_starts_with($t, 'free') || str_starts_with($t, 'mostly free')) {
       return ['Start free', 'internal:/subscribe/free'];
     }
     return ['Start 14-day trial', 'internal:/subscribe/supporter-monthly'];
@@ -291,6 +291,14 @@ class Generator {
         }
       }
       $reads = $this->taggedWiki($pid);
+      $text = implode("\n", array_merge($pains, self::lines($persona, 'field_persona_channels'), self::lines($persona, 'field_persona_content_ideas')));
+      if (stripos($text, 'pyrateradio') !== FALSE) {
+        foreach ($this->wikiByPrefix('pyrateradio') as $w) {
+          if (!in_array($w, $reads, TRUE)) {
+            $reads[] = $w;
+          }
+        }
+      }
       if ($reads) {
         $body .= "\n## Read next\n";
         foreach ($reads as [$title, $wslug]) {
@@ -354,6 +362,25 @@ class Generator {
       }
     }
     return implode("\n", $lines);
+  }
+
+  /**
+   * Public wiki pages whose machine name starts with a prefix.
+   *
+   * @return list<array{0: string, 1: string}>
+   */
+  private function wikiByPrefix(string $prefix): array {
+    $out = [];
+    try {
+      $storage = $this->etm->getStorage('node');
+      $q = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'gs_wiki_page')->condition('status', 1)->condition('field_machine_name', $prefix, 'STARTS_WITH')->sort('field_machine_name')->range(0, 8);
+      foreach ($storage->loadMultiple($q->execute()) as $w) {
+        $out[] = [str_replace(['[', ']'], '', (string) $w->label()), (string) $w->get('field_machine_name')->value];
+      }
+    }
+    catch (\Throwable) {
+    }
+    return $out;
   }
 
   /**

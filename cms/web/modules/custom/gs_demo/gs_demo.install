@@ -19,4 +19,38 @@ function gs_demo_install(): void {
     }
   }
   \Drupal::service('gs_demo.generator')->run();
+  gs_demo_persona_view();
+}
+
+/**
+ * Lists demos in the "Content tagged to a persona" admin view.
+ */
+function gs_demo_persona_view(): string {
+  $cfg = \Drupal::configFactory()->getEditable('views.view.gs_admin_persona_content');
+  if ($cfg->isNew()) {
+    return 'persona content view not installed';
+  }
+  $changed = FALSE;
+  foreach (array_keys((array) $cfg->get('display')) as $d) {
+    foreach (['type', 'type_1'] as $f) {
+      $key = "display.$d.display_options.filters.$f.value";
+      $v = $cfg->get($key);
+      if (is_array($v) && !isset($v['gs_demo'])) {
+        $v['gs_demo'] = 'gs_demo';
+        $cfg->set($key, $v);
+        $changed = TRUE;
+      }
+    }
+  }
+  $deps = (array) $cfg->get('dependencies.config');
+  if (!in_array('node.type.gs_demo', $deps, TRUE)) {
+    $deps[] = 'node.type.gs_demo';
+    sort($deps);
+    $cfg->set('dependencies.config', $deps);
+    $changed = TRUE;
+  }
+  if ($changed) {
+    $cfg->save();
+  }
+  return $changed ? 'demos listed in the persona content view' : 'persona content view already lists demos';
 }

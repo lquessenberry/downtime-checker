@@ -118,8 +118,10 @@ test.describe('feature and persona demos', () => {
     await page.goto('/l/for-county-emergency-manager');
     await expect(page.locator('h1')).toContainText('emergency manager');
     await expect(page.locator('.gs-landing__poster.is-on')).toBeAttached();
+    // The landing may wake its live globe (the app iframe); the demo must not.
     await page.locator('[data-gs-demo-link]').click();
     await expect(page).toHaveURL(/\/demo\/for-county-emergency-manager$/);
+    offsite.length = 0;
     await expect(page.locator('[data-gs-demo-steps] li')).toHaveCount(4);
     await expect(page.locator('[data-gs-demo-steps] li small').first()).not.toBeEmpty();
     await expect.poll(async () => page.locator('[data-gs-demo-marks] circle').count(), { timeout: 15000 }).toBeGreaterThan(0);

@@ -189,5 +189,6 @@ function gs_marketing_update_11004(): string {
     \Drupal::service('module_installer')->install(['gs_demo']);
     return 'Installed gs_demo and seeded the demos and persona pages.';
   }
-  return 'gs_demo already installed. Seed: ' . json_encode(\Drupal::service('gs_demo.generator')->run());
+  \Drupal::moduleHandler()->loadInclude('gs_demo', 'install');
+  return 'gs_demo already installed. Seed: ' . json_encode(\Drupal::service('gs_demo.generator')->run()) . '; ' . gs_demo_persona_view();
 }
