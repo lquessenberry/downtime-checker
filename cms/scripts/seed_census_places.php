@@ -21,10 +21,11 @@ function gs_cp_load_key(string $type, string $key) {
 }
 
 $group = NULL;
-foreach ($terms->loadByProperties(['vid' => 'gs_layer_group', 'field_machine_name' => 'population']) as $term) {
-  $group = $term;
-  break;
-}
+// Stage has two POPULATION group terms with the same machine name; the exporter and every other
+// population layer use the oldest (lowest tid), so pick that one.
+$popGroups = $terms->loadByProperties(['vid' => 'gs_layer_group', 'field_machine_name' => 'population']);
+ksort($popGroups);
+$group = $popGroups ? reset($popGroups) : NULL;
 if (!$group) {
   echo "population group not found\n";
   return;
