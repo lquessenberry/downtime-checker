@@ -731,9 +731,9 @@
     list.length = 0;
   }
   function cart(p, h) { return root.Cesium.Cartesian3.fromDegrees(p.lon, p.lat, h || 0); }
+  // Scoured-earth browns (darker for stronger tornadoes); also the results card swatch.
   function efColor(ef) {
-    var r = efRow(ef);
-    return (r && r.color) || ["#f6e05e", "#f6ad55", "#ed8936", "#e53e3e", "#c53030", "#9b2c9b"][ef] || "#e53e3e";
+    return ["#8a6a45", "#7d5f3c", "#6b4f32", "#5a4129", "#4a3826", "#3b2a1c"][ef] || "#6b4f32";
   }
   function previewTrack() {
     var o = options(st.aim);
@@ -817,37 +817,78 @@
     renderHud();
   }
   function clearRunEnts() { removeEnts(st.runEnts); removeEnts(st.cloudEnts); st.marker = null; st.drawChunks = []; fxClear(); var ml = $("tn-map-label"); if (ml) ml.hidden = true; }
+  // Smooth 1-D noise in [-1, 1] along the track (km), so ragged edges are continuous across pieces.
+  function ragged(seed, km, scale) {
+    var x = km / scale, i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
+    function h(k) { var n = Math.sin(k * 127.1 + seed * 311.7) * 43758.5453; return (n - Math.floor(n)) * 2 - 1; }
+    return h(i) * (1 - u) + h(i + 1) * u;
+  }
+  // Closed ring [lon, lat, lon, lat, ...] around a run of track points with a ragged edge; halfKm is the half width.
+  function ragRing(pts, halfKm, amp, seed) {
+    var left = [], right = [];
+    for (var i = 0; i < pts.length; i += 1) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], h = bearing(a, b), km = pts[i].km;
+      var wl = Math.max(0.004, halfKm * (1 + amp * (ragged(seed, km, 0.4) * 0.7 + ragged(seed + 1, km, 0.1) * 0.3)));
+      var wr = Math.max(0.004, halfKm * (1 + amp * (ragged(seed + 7, km, 0.4) * 0.7 + ragged(seed + 8, km, 0.1) * 0.3)));
+      var l = dest(pts[i].lon, pts[i].lat, h - 90, wl), r = dest(pts[i].lon, pts[i].lat, h + 90, wr);
+      left.push([l.lon, l.lat]); right.push([r.lon, r.lat]);
+    }
+    var ring = left.concat(right.reverse()), flat = [];
+    ring.forEach(function (p) { flat.push(p[0], p[1]); });
+    return flat;
+  }
   function drawRun() {
     var C = root.Cesium, src = ensureSource(), run = st.run;
     clearRunEnts();
     if (!src || !C || !run) return;
     var col = efColor(run.ef);
-    var w = run.widthM;
-    var D = clamp(Math.round(run.km / 0.5), 16, 90);
+    var w = run.widthM, ef = run.ef, dk = ef / 5, phone = isPhone();
+    var D = clamp(Math.round(run.km / 0.8), 12, phone ? 36 : 60);
     var per = Math.max(1, Math.ceil((run.pts.length - 1) / D));
     st.drawChunks = [];
-    // Fading band: wide pale outer, middle, and a strong core.
+    // Scoured earth: muted browns, partly see-through so the imagery shows, darkest along the core,
+    // with ragged edges and broken streaks. Stronger tornadoes scour darker.
+    var mix = function (a, b2, t) { return C.Color.lerp(C.Color.fromCssColorString(a), C.Color.fromCssColorString(b2), clamp(t, 0, 1), new C.Color()); };
     var layers = [
-      { w: w, a: 0.22, c: col },
-      { w: w * 0.6, a: 0.32, c: col },
-      { w: w * 0.25, a: 0.55, c: "#ffffff" }
+      { w: 1.0, amp: 0.2, seed: 3, c: mix("#8a6a45", "#5a4129", dk * 0.6), a: Math.min(0.42, 0.2 + 0.045 * ef) },
+      { w: 0.62, amp: 0.14, seed: 11, c: mix("#6b4f32", "#3f2d1e", dk * 0.6), a: Math.min(0.5, 0.3 + 0.05 * ef) },
+      { w: 0.24 + 0.03 * ef, amp: 0.1, seed: 23, c: mix("#4a3826", "#251a11", dk * 0.7), a: Math.min(0.85, 0.45 + 0.07 * ef) }
     ];
+    var streakC = mix("#4a3826", "#1f160e", dk * 0.6);
+    var lanes = [], srnd = seeded(run.lon * 100 + run.lat * 31 + ef), nLanes = (phone ? 2 : 3) + (ef >= 3 ? 1 : 0);
+    for (var ln = 0; ln < nLanes; ln += 1) lanes.push({ u: (srnd() * 2 - 1) * 0.72, seed: 40 + ln * 7, a: 0.28 + srnd() * 0.18 + 0.04 * ef, wpx: 1.5 + srnd() * 1.6 });
     for (var i = 0; i < run.pts.length - 1; i += per) {
       var slice = run.pts.slice(i, Math.min(run.pts.length, i + per + 1));
       var pos = slice.map(function (p) { return cart(p); });
       var ents = [];
       for (var L = 0; L < layers.length; L += 1) {
+        var ring = ragRing(slice, w / 2000 * layers[L].w, layers[L].amp, layers[L].seed);
         ents.push(src.entities.add({
           show: false,
-          corridor: { positions: pos, width: Math.max(8, layers[L].w), cornerType: C.CornerType.ROUNDED,
-            material: C.Color.fromCssColorString(layers[L].c).withAlpha(layers[L].a), classificationType: C.ClassificationType.BOTH },
+          polygon: { hierarchy: C.Cartesian3.fromDegreesArray(ring), material: layers[L].c.withAlpha(layers[L].a), classificationType: C.ClassificationType.BOTH },
           _tn: { type: "path" }
         }));
       }
-      // A thin line keeps narrow paths visible when zoomed out.
+      // Broken streaks of darker scour inside the swath.
+      lanes.forEach(function (ln2, k) {
+        if (ragged(ln2.seed + 5, slice[0].km, 0.6) < -0.25) return;
+        var line = [];
+        slice.forEach(function (p, q) {
+          var a2 = slice[Math.max(0, q - 1)], b3 = slice[Math.min(slice.length - 1, q + 1)];
+          var off = (ln2.u + 0.14 * ragged(ln2.seed, p.km, 0.5)) * (w / 2000) * 0.9;
+          var c2 = dest(p.lon, p.lat, bearing(a2, b3) + 90, off);
+          line.push(c2.lon, c2.lat);
+        });
+        ents.push(src.entities.add({
+          show: false,
+          polyline: { positions: C.Cartesian3.fromDegreesArray(line), width: ln2.wpx, clampToGround: true, material: streakC.withAlpha(ln2.a) },
+          _tn: { type: "path" }
+        }));
+      });
+      // A thin earth-brown line keeps narrow paths visible when zoomed out.
       ents.push(src.entities.add({
         show: false,
-        polyline: { positions: pos, width: 3, clampToGround: true, material: C.Color.fromCssColorString(col).withAlpha(0.9) },
+        polyline: { positions: pos, width: 2, clampToGround: true, material: C.Color.fromCssColorString("#4a3826").withAlpha(0.75) },
         _tn: { type: "path" }
       }));
       ents.forEach(function (e) { st.runEnts.push(e); });
