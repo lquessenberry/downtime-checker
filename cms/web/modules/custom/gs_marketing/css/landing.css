@@ -1400,6 +1400,19 @@ html.gs-landing-html .gs-portal-form input[type="submit"] {
   font-weight: 700;
 }
 
+/* Wide desktop: both cards sit on the right. Keep the replay card above
+   the Nuke Me card (same gutter) and let either scroll if it runs long. */
+@media (min-width: 72.01rem) {
+  .gs-landing__hero:has([data-gs-replay]):has([data-gs-play]) .gs-play {
+    max-height: 8rem;
+    overflow-y: auto;
+  }
+  .gs-landing__hero:has([data-gs-replay]):has([data-gs-play]) .gs-replay {
+    bottom: calc(6vh + 8rem + 0.75rem);
+    max-height: none;
+  }
+}
+
 @media (max-width: 40rem) {
   .gs-replay {
     position: relative;
