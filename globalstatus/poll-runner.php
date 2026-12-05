@@ -411,6 +411,9 @@ function runner_aircraft($opts)
     if (empty($opts['skipAq'])) {
         $out['airquality'] = runner_aq(!empty($opts['forceAq']));
     }
+    if (empty($opts['skipAlpr'])) {
+        $out['alpr'] = runner_alpr(); // starts the daily/weekly ALPR refresh in the background, returns at once
+    }
     return $out;
 }
 
@@ -505,6 +508,12 @@ if ($job === 'tfr') {
 if ($job === 'delays') {
     $info = runner_delays($forceDelays);
     runner_print(array('delays' => $info));
+    exit(runner_ok($info) ? 0 : 2);
+}
+
+if ($job === 'alpr') {
+    $info = runner_alpr(in_array('--force', $argv, true));
+    runner_print(array('alpr' => $info));
     exit(runner_ok($info) ? 0 : 2);
 }
 

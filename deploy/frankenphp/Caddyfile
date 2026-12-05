@@ -183,6 +183,21 @@
 				php
 			}
 		}
+		# ALPR cameras (OpenStreetMap, once a day) and agencies (EFF Atlas, weekly): written by the
+		# poller to data/alpr-*.json; the image bakes a first copy in layers-data/alpr/. Caddy's ETag
+		# follows mtime/size, and encode compresses the large camera file on the wire.
+		@alpr path_regexp alpr ^/api/alpr/(cameras|agencies)$
+		handle @alpr {
+			route {
+				try_files /data/alpr-{re.alpr.1}.json /layers-data/alpr/{re.alpr.1}.json /router.php
+				@json path *.json
+				header @json Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+				file_server @json {
+					precompressed zstd br gzip
+				}
+				php
+			}
+		}
 		handle /api/flight-delays {
 			route {
 				try_files /data/flight-delays-cache.json /router.php
