@@ -19,7 +19,7 @@
     { key: "europe", name: "EUROPE ROADS", color: "#fbbf24", desc: "Spain, Finland, Iceland, Norway and Hessen, Germany" },
     { key: "asiapac", name: "ASIA & PACIFIC ROADS", color: "#fdba74", desc: "Hong Kong, Singapore, New Zealand, Indonesia, Thailand and Keelung, Taiwan" },
     { key: "border", name: "BORDER CROSSINGS", color: "#f87171", desc: "US-Mexico (San Ysidro, Otay Mesa, Calexico) and Canada-US (BC) crossings" },
-    { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/state-dot-cards.json?v=20261204h1", desc: "Camera records from the official DOT and 511 lists of Texas, Florida, Utah, Georgia, New York, Washington, Ohio, Virginia, Indiana, Minnesota and Colorado" },
+    { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/index.json?v=20261204t1", desc: "Camera records from the official state DOT and 511 camera lists, with a source line on every card" },
     { key: "volcano", name: "VOLCANO & NATURE", color: "#fb923c", desc: "USGS volcano webcams and NOAA ocean buoy cameras" },
   ];
   const BYKEY = Object.fromEntries(LAYERS.map((l) => [l.key, l]));
@@ -118,21 +118,29 @@
     s.error = "";
     render();
     const file = BYKEY[key].file;
-    fetch(file || "/api/live-cams/" + key, { headers: { Accept: "application/json" } })
-      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    const getJson = (u) => fetch(u, { headers: { Accept: "application/json" } })
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    // A file layer is a small manifest that lists the record files (one per release batch).
+    const first = file
+      ? getJson(file).then((m) => Promise.all((m.files || []).map(getJson)).then((parts) => ({
+        // Each file names its own fields, so rows become keyed records here.
+        records: [].concat(...parts.map((p) => (p.cams || []).map((row) => {
+          const rec = {};
+          (p.fields || []).forEach((name, i) => { if (name !== "page") rec[name] = row[i]; });
+          return rec;
+        }))),
+      })))
+      : getJson("/api/live-cams/" + key);
+    first
       .then((d) => {
         if (token !== s.token) return;
         const Cesium = root.Cesium;
         if (file) {
           // Static camera records (no picture addresses): text-only cards.
-          const f = d.fields || [];
-          const at = (row, name) => row[f.indexOf(name)];
-          s.cams = (d.cams || []).map((row) => {
-            const card = {};
-            for (const name of f) if (name !== "page") card[name] = at(row, name);
-            return { id: card.id, name: card.name, road: card.place, lat: +card.lat, lon: +card.lon, img: "", vid: "", extra: "",
-              card, src: { credit: card.owner }, layerKey: key, pos: Cesium.Cartesian3.fromDegrees(+card.lon, +card.lat, 0) };
-          }).filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
+          s.cams = (d.records || []).map((card) => ({
+            id: card.id, name: card.name, road: card.place, lat: +card.lat, lon: +card.lon, img: "", vid: "", extra: "",
+            card, src: { credit: card.owner }, layerKey: key, pos: Cesium.Cartesian3.fromDegrees(+card.lon, +card.lat, 0),
+          })).filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
           s.sources = [{ credit: "State DOT and 511 lists", count: s.cams.length }];
           s.loading = false;
           if (!s.cams.length) s.error = "No cameras in the list.";
@@ -248,6 +256,7 @@
       `<span class="lc-road">${esc(k.place)}</span>`,
       row("Type", kind + " · " + k.feed),
       row("Updates", k.update),
+      row("Place name", k.placesrc ? "From " + k.placesrc : ""),
       k.approx ? row("Location", "Approximate (street point, not the camera pole)") : "",
       row("Terms", k.terms),
       `<span class="lc-status">Picture not shown here. Watch it on the agency's own camera map.</span>`,
