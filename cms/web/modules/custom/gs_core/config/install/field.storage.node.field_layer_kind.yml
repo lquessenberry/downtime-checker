@@ -48,6 +48,8 @@ settings:
     label: ALPR cameras (community-mapped)
   - value: alpr-agencies
     label: ALPR agencies (EFF Atlas)
+  - value: shipwrecks
+    label: Shipwrecks (tiled map layer)
   allowed_values_function: ''
 module: options
 locked: false
