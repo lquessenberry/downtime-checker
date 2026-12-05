@@ -308,8 +308,8 @@
         if (!st.from) { st.from = m.year_min; st.to = m.year_max; }
         var v = viewer();
         if (v && !st.bound) {
-          v.camera.moveEnd.addListener(function () { if (st.s && st.s.on) schedule(60); });
-          v.scene.preRender.addListener(function () { if (st.prims && st.s && st.s.on) cullBins(); });
+          v.camera.moveEnd.addEventListener(function () { if (st.s && st.s.on) schedule(60); });
+          v.scene.preRender.addEventListener(function () { if (st.prims && st.s && st.s.on) cullBins(); });
           st.bound = true;
         }
         s.count = m.total;

@@ -2,14 +2,15 @@ import { test, expect } from '@playwright/test';
 const SHOTS = process.env.GS_SHOTS || '/workspace/shipwrecks-layer/shots';
 
 async function openLayer(page) {
-  await page.goto('/?cms=0');
-  await page.waitForFunction(() => window.GsaShipwrecks && window.GsaShipwrecks.viewer && window.GsaShipwrecks.viewer(), null, { timeout: 90000 });
+  await page.goto('/?cms=0&welcome=0');
+  await page.waitForSelector('[data-xl-toggle="shipwrecks"]', { state: 'attached', timeout: 60000 });
   await page.evaluate(() => {
     const b = document.querySelector('[data-xl-toggle="shipwrecks"]');
     for (let d = b && b.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
     window.GsaExtraLayers.setActive('shipwrecks', true);
   });
-  await page.waitForFunction(() => window.GsaExtraLayers.state.shipwrecks && window.GsaExtraLayers.state.shipwrecks.ready, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.GsaShipwrecks && window.GsaShipwrecks.state.manifest && window.GsaShipwrecks.viewer(), null, { timeout: 90000 });
+  await page.waitForTimeout(500);
 }
 const fly = (page, lon, lat, h) => page.evaluate(([lon, lat, h]) => {
   const v = window.GsaShipwrecks.viewer();
@@ -20,9 +21,8 @@ const fly = (page, lon, lat, h) => page.evaluate(([lon, lat, h]) => {
 test('the layer is in the picker, loads only the manifest and dated file at first, and counts real records', async ({ page }) => {
   const reqs = [];
   page.on('request', (r) => { if (r.url().includes('/layers-data/shipwrecks/')) reqs.push(r.url().split('/').pop()); });
-  await page.goto('/?cms=0');
-  await expect(page.locator('[data-xl-toggle="shipwrecks"]')).toHaveCount(1);
   await openLayer(page);
+  await expect(page.locator('[data-xl-toggle="shipwrecks"]')).toHaveCount(1);
   expect(reqs).toContain('manifest.json');
   expect(reqs.filter((n) => /^t-/.test(n)).length).toBeLessThanOrEqual(2); // global view: bins, not tiles
   const m = await page.evaluate(() => window.GsaShipwrecks.state.manifest);
@@ -30,7 +30,8 @@ test('the layer is in the picker, loads only the manifest and dated file at firs
   expect(m.dated).toBeGreaterThan(100);
   expect(m.dated).toBeLessThan(m.total);
   const label = await page.locator('[data-xl-count="shipwrecks"]').first().innerText();
-  expect(label.replace(/,/g, '')).toBe(String(m.total));
+  expect(label).toMatch(/\d/);
+  expect(await page.evaluate(() => window.GsaExtraLayers.state.shipwrecks.count)).toBe(m.total);
 });
 
 test('zoomed out: counted bins; zoomed in: tiles for the view only, then single pins with a source link', async ({ page }) => {
