@@ -1,17 +1,100 @@
 {
   "_doc": "Landing hero scenarios: one entry per /l/{slug}. Each beat is one chip: label, basemap, app layer keys, camera target [lon, lat, range m, heading, pitch], and an optional caption and data credit. Change a beat, then re-run scripts/bake-landing-views.mjs (tests/marketing fails while a poster is stale). Editors can override the beats per landing page in the CMS (Hero views field). 'order' is the scenario switcher order. Crime layers stay out of landings.",
-  "order": ["global-status", "nuclear", "live-map", "hazards", "outages", "skies", "infrastructure"],
+  "order": [
+    "global-status",
+    "nuclear",
+    "live-map",
+    "hazards",
+    "outages",
+    "skies",
+    "infrastructure"
+  ],
   "scenarios": {
     "global-status": {
       "title": "The globe",
       "eyebrow": "Live globe",
       "play": true,
       "beats": [
-        {"id": "globe", "label": "Live globe", "basemap": "marble", "layers": [], "target": [-28.0, 18.0, 17000000, 0, -90], "credit": "Imagery: NASA GIBS Blue Marble"},
-        {"id": "outages", "label": "Outages", "basemap": "marble", "layers": ["outages"], "target": [-96.0, 38.0, 4800000, 0, -74], "credit": "US power outages: DOE / ORNL ODIN"},
-        {"id": "radar", "label": "Weather radar", "basemap": "marble", "layers": ["radar"], "target": [-92.0, 37.0, 4000000, 0, -68], "credit": "Weather data by RainViewer"},
-        {"id": "hazards", "label": "Fires and quakes", "basemap": "marble", "layers": ["wildfires", "quakes"], "target": [165.0, 8.0, 17500000, 0, -90], "credit": "Fires: NASA FIRMS · Earthquakes: USGS"},
-        {"id": "traffic", "label": "Aircraft and ships", "basemap": "marble", "layers": ["aircraft", "ships"], "target": [2.0, 49.0, 3200000, 0, -66], "credit": "Aircraft: adsb.lol (ODbL 1.0) · Ships: Open Waters AIS"}
+        {
+          "id": "globe",
+          "label": "Live globe",
+          "basemap": "marble",
+          "layers": [],
+          "target": [
+            -28.0,
+            18.0,
+            17000000,
+            0,
+            -90
+          ],
+          "credit": "Imagery: NASA GIBS Blue Marble"
+        },
+        {
+          "id": "outages",
+          "label": "Outages",
+          "basemap": "marble",
+          "layers": [
+            "outages"
+          ],
+          "target": [
+            -96.0,
+            38.0,
+            4800000,
+            0,
+            -74
+          ],
+          "credit": "US power outages: DOE / ORNL ODIN"
+        },
+        {
+          "id": "radar",
+          "label": "Weather radar",
+          "basemap": "marble",
+          "layers": [
+            "radar"
+          ],
+          "target": [
+            -92.0,
+            37.0,
+            4000000,
+            0,
+            -68
+          ],
+          "credit": "Weather data by RainViewer"
+        },
+        {
+          "id": "hazards",
+          "label": "Fires and quakes",
+          "basemap": "marble",
+          "layers": [
+            "wildfires",
+            "quakes"
+          ],
+          "target": [
+            165.0,
+            8.0,
+            17500000,
+            0,
+            -90
+          ],
+          "credit": "Fires: NASA FIRMS · Earthquakes: USGS"
+        },
+        {
+          "id": "traffic",
+          "label": "Aircraft and ships",
+          "basemap": "marble",
+          "layers": [
+            "aircraft",
+            "ships"
+          ],
+          "target": [
+            2.0,
+            49.0,
+            3200000,
+            0,
+            -66
+          ],
+          "credit": "Aircraft: adsb.lol (ODbL 1.0) · Ships: Open Waters AIS"
+        }
       ]
     },
     "nuclear": {
@@ -19,8 +102,68 @@
       "eyebrow": "Simulator",
       "play": true,
       "beats": [
-        {"id": "trinity", "label": "Trinity site", "basemap": "satellite", "layers": ["effects"], "target": [-106.4754, 33.6773, 95000, 18, -52], "credit": "Imagery: Esri World Imagery"},
-        {"id": "history", "label": "Nuclear history", "basemap": "satellite", "layers": ["effects"], "target": [-109.5, 35.4, 1500000, 8, -62], "credit": "Imagery: Esri World Imagery"}
+        {
+          "id": "hiroshima",
+          "label": "Hiroshima 1945",
+          "basemap": "satellite",
+          "layers": [],
+          "target": [
+            132.4553,
+            34.3946,
+            14000,
+            0,
+            -72
+          ],
+          "caption": "6 August 1945, 08:15. Little Boy, about 600 m above the city.",
+          "credit": "Documented figures: Manhattan Engineer District 1946, US Strategic Bombing Survey 1946, RERF DS02 · Imagery: Esri World Imagery"
+        },
+        {
+          "id": "nagasaki",
+          "label": "Nagasaki 1945",
+          "basemap": "satellite",
+          "layers": [],
+          "target": [
+            129.8639,
+            32.7736,
+            14000,
+            0,
+            -72
+          ],
+          "caption": "9 August 1945, 11:02. Fat Man, about 503 m above the Urakami valley.",
+          "credit": "Documented figures: Manhattan Engineer District 1946, US Strategic Bombing Survey 1946, RERF DS02 · Imagery: Esri World Imagery"
+        },
+        {
+          "id": "trinity",
+          "label": "Trinity site",
+          "basemap": "satellite",
+          "layers": [
+            "effects"
+          ],
+          "target": [
+            -106.4754,
+            33.6773,
+            95000,
+            18,
+            -52
+          ],
+          "credit": "Imagery: Esri World Imagery"
+        },
+        {
+          "id": "history",
+          "label": "Nuclear history",
+          "basemap": "satellite",
+          "layers": [
+            "effects"
+          ],
+          "target": [
+            -109.5,
+            35.4,
+            1500000,
+            8,
+            -62
+          ],
+          "credit": "Imagery: Esri World Imagery"
+        }
       ]
     },
     "live-map": {
@@ -28,52 +171,401 @@
       "eyebrow": "Live map",
       "play": true,
       "beats": [
-        {"id": "us", "label": "US overview", "basemap": "satellite", "layers": [], "target": [-97.0, 38.6, 5600000, 0, -80], "credit": "Imagery: Esri World Imagery"},
-        {"id": "outages", "label": "Power outages", "basemap": "satellite", "layers": ["outages"], "target": [-95.5, 37.0, 4600000, 0, -72], "credit": "US power outages: DOE / ORNL ODIN"},
-        {"id": "people", "label": "Population", "basemap": "satellite", "layers": ["uspop"], "target": [-96.5, 38.6, 5200000, 0, -78], "credit": "Population: Esri Living Atlas (USA States Generalized Boundaries)"},
-        {"id": "radar", "label": "Weather radar", "basemap": "satellite", "layers": ["radar"], "target": [-92.0, 37.5, 3800000, 0, -68], "credit": "Weather data by RainViewer"},
-        {"id": "hospitals", "label": "Hospitals and fire", "basemap": "satellite", "layers": ["hospitals", "fire"], "target": [-87.75, 41.85, 170000, 12, -58], "credit": "Hospitals: HIFLD (public domain) · Fire stations: OpenStreetMap (ODbL)"},
-        {"id": "police", "label": "Police and sheriff", "basemap": "satellite", "layers": ["police", "sheriff"], "target": [-97.5, 35.47, 230000, 10, -58], "credit": "Police and sheriff: OpenStreetMap (ODbL)"}
+        {
+          "id": "us",
+          "label": "US overview",
+          "basemap": "satellite",
+          "layers": [],
+          "target": [
+            -97.0,
+            38.6,
+            5600000,
+            0,
+            -80
+          ],
+          "credit": "Imagery: Esri World Imagery"
+        },
+        {
+          "id": "outages",
+          "label": "Power outages",
+          "basemap": "satellite",
+          "layers": [
+            "outages"
+          ],
+          "target": [
+            -95.5,
+            37.0,
+            4600000,
+            0,
+            -72
+          ],
+          "credit": "US power outages: DOE / ORNL ODIN"
+        },
+        {
+          "id": "people",
+          "label": "Population",
+          "basemap": "satellite",
+          "layers": [
+            "uspop"
+          ],
+          "target": [
+            -96.5,
+            38.6,
+            5200000,
+            0,
+            -78
+          ],
+          "credit": "Population: Esri Living Atlas (USA States Generalized Boundaries)"
+        },
+        {
+          "id": "radar",
+          "label": "Weather radar",
+          "basemap": "satellite",
+          "layers": [
+            "radar"
+          ],
+          "target": [
+            -92.0,
+            37.5,
+            3800000,
+            0,
+            -68
+          ],
+          "credit": "Weather data by RainViewer"
+        },
+        {
+          "id": "hospitals",
+          "label": "Hospitals and fire",
+          "basemap": "satellite",
+          "layers": [
+            "hospitals",
+            "fire"
+          ],
+          "target": [
+            -87.75,
+            41.85,
+            170000,
+            12,
+            -58
+          ],
+          "credit": "Hospitals: HIFLD (public domain) · Fire stations: OpenStreetMap (ODbL)"
+        },
+        {
+          "id": "police",
+          "label": "Police and sheriff",
+          "basemap": "satellite",
+          "layers": [
+            "police",
+            "sheriff"
+          ],
+          "target": [
+            -97.5,
+            35.47,
+            230000,
+            10,
+            -58
+          ],
+          "credit": "Police and sheriff: OpenStreetMap (ODbL)"
+        }
       ]
     },
     "hazards": {
       "title": "Fires, quakes, storms",
       "eyebrow": "Hazards",
       "beats": [
-        {"id": "fires", "label": "Wildfires", "basemap": "marble", "layers": ["wildfires"], "target": [20.0, 2.0, 13000000, 0, -90], "caption": "Every fire the VIIRS satellites saw in the last 24 hours.", "credit": "Fires: NASA FIRMS (VIIRS, last 24 h), part of NASA EOSDIS"},
-        {"id": "quakes", "label": "Earthquakes", "basemap": "marble", "layers": ["quakes"], "target": [145.0, 22.0, 11000000, 0, -86], "caption": "Magnitude 2.5 and up, past day, around the Pacific rim.", "credit": "Earthquakes: USGS (public domain)"},
-        {"id": "storms", "label": "Storms and radar", "basemap": "marble", "layers": ["hurricanes", "radar"], "target": [-80.0, 25.0, 5500000, 0, -75], "caption": "Named storms and live radar over the Atlantic basin.", "credit": "Storms: NOAA National Hurricane Center · Radar: RainViewer"},
-        {"id": "volcanoes", "label": "Volcano alerts", "basemap": "marble", "layers": ["volcanoes"], "target": [-160.0, 45.0, 8000000, 0, -82], "caption": "US volcanoes at an elevated alert level.", "credit": "Volcano alerts: USGS Volcano Hazards Program"}
+        {
+          "id": "fires",
+          "label": "Wildfires",
+          "basemap": "marble",
+          "layers": [
+            "wildfires"
+          ],
+          "target": [
+            20.0,
+            2.0,
+            13000000,
+            0,
+            -90
+          ],
+          "caption": "Every fire the VIIRS satellites saw in the last 24 hours.",
+          "credit": "Fires: NASA FIRMS (VIIRS, last 24 h), part of NASA EOSDIS"
+        },
+        {
+          "id": "quakes",
+          "label": "Earthquakes",
+          "basemap": "marble",
+          "layers": [
+            "quakes"
+          ],
+          "target": [
+            145.0,
+            22.0,
+            11000000,
+            0,
+            -86
+          ],
+          "caption": "Magnitude 2.5 and up, past day, around the Pacific rim.",
+          "credit": "Earthquakes: USGS (public domain)"
+        },
+        {
+          "id": "storms",
+          "label": "Storms and radar",
+          "basemap": "marble",
+          "layers": [
+            "hurricanes",
+            "radar"
+          ],
+          "target": [
+            -80.0,
+            25.0,
+            5500000,
+            0,
+            -75
+          ],
+          "caption": "Named storms and live radar over the Atlantic basin.",
+          "credit": "Storms: NOAA National Hurricane Center · Radar: RainViewer"
+        },
+        {
+          "id": "volcanoes",
+          "label": "Volcano alerts",
+          "basemap": "marble",
+          "layers": [
+            "volcanoes"
+          ],
+          "target": [
+            -160.0,
+            45.0,
+            8000000,
+            0,
+            -82
+          ],
+          "caption": "US volcanoes at an elevated alert level.",
+          "credit": "Volcano alerts: USGS Volcano Hazards Program"
+        }
       ]
     },
     "outages": {
       "title": "Who's offline",
       "eyebrow": "Outages",
       "beats": [
-        {"id": "us-power", "label": "US power", "basemap": "satellite", "layers": ["outages"], "target": [-95.0, 37.5, 4700000, 0, -74], "caption": "Customers without power, by county.", "credit": "US power outages: DOE / ORNL ODIN (public domain)"},
-        {"id": "internet", "label": "Internet outages", "basemap": "satellite", "layers": ["inetglobal"], "target": [25.0, 25.0, 12000000, 0, -86], "caption": "Countries and networks dropping off the internet.", "credit": "Internet outages: Georgia Tech IODA · RIPE Atlas (RIPE NCC)"},
-        {"id": "us-internet", "label": "US internet", "basemap": "satellite", "layers": ["inetusa"], "target": [-96.0, 38.0, 5200000, 0, -78], "caption": "US regions and networks with an outage signal.", "credit": "Internet outages: Georgia Tech IODA · RIPE Atlas (RIPE NCC)"},
-        {"id": "uk-power", "label": "UK power", "basemap": "satellite", "layers": ["ukout"], "target": [-2.5, 54.0, 1500000, 0, -72], "caption": "Live faults from the UK network operators.", "credit": "UK power outages: UKPN, NPG, NGED, ENWL, SSEN open data"}
+        {
+          "id": "us-power",
+          "label": "US power",
+          "basemap": "satellite",
+          "layers": [
+            "outages"
+          ],
+          "target": [
+            -95.0,
+            37.5,
+            4700000,
+            0,
+            -74
+          ],
+          "caption": "Customers without power, by county.",
+          "credit": "US power outages: DOE / ORNL ODIN (public domain)"
+        },
+        {
+          "id": "internet",
+          "label": "Internet outages",
+          "basemap": "satellite",
+          "layers": [
+            "inetglobal"
+          ],
+          "target": [
+            25.0,
+            25.0,
+            12000000,
+            0,
+            -86
+          ],
+          "caption": "Countries and networks dropping off the internet.",
+          "credit": "Internet outages: Georgia Tech IODA · RIPE Atlas (RIPE NCC)"
+        },
+        {
+          "id": "us-internet",
+          "label": "US internet",
+          "basemap": "satellite",
+          "layers": [
+            "inetusa"
+          ],
+          "target": [
+            -96.0,
+            38.0,
+            5200000,
+            0,
+            -78
+          ],
+          "caption": "US regions and networks with an outage signal.",
+          "credit": "Internet outages: Georgia Tech IODA · RIPE Atlas (RIPE NCC)"
+        },
+        {
+          "id": "uk-power",
+          "label": "UK power",
+          "basemap": "satellite",
+          "layers": [
+            "ukout"
+          ],
+          "target": [
+            -2.5,
+            54.0,
+            1500000,
+            0,
+            -72
+          ],
+          "caption": "Live faults from the UK network operators.",
+          "credit": "UK power outages: UKPN, NPG, NGED, ENWL, SSEN open data"
+        }
       ]
     },
     "skies": {
       "title": "Air, sea, jamming",
       "eyebrow": "Air and sea",
       "beats": [
-        {"id": "aircraft", "label": "Air traffic", "basemap": "marble", "layers": ["aircraft"], "target": [8.0, 49.0, 2800000, 0, -66], "caption": "Aircraft broadcasting ADS-B, refreshed every few minutes.", "credit": "Aircraft: adsb.lol (ODbL 1.0)"},
-        {"id": "jamming", "label": "GPS jamming", "basemap": "marble", "layers": ["jamming"], "target": [32.0, 46.0, 4200000, 0, -70], "caption": "Where aircraft reported degraded GPS in the last day.", "credit": "GPS interference: GPSInterference.com (adsb.lol globe history, ODbL)"},
-        {"id": "ships", "label": "Ships", "basemap": "marble", "layers": ["ships"], "target": [104.0, 4.0, 4200000, 0, -72], "caption": "Vessel positions through the Strait of Malacca.", "credit": "Ships: Open Waters AIS"},
-        {"id": "conflicts", "label": "Conflicts and bases", "basemap": "marble", "layers": ["conflicts", "bases"], "target": [40.0, 30.0, 8000000, 0, -82], "caption": "Active conflict theaters and mapped military bases.", "credit": "Conflicts: CFR Global Conflict Tracker · Bases: OpenStreetMap (ODbL)"}
+        {
+          "id": "aircraft",
+          "label": "Air traffic",
+          "basemap": "marble",
+          "layers": [
+            "aircraft"
+          ],
+          "target": [
+            8.0,
+            49.0,
+            2800000,
+            0,
+            -66
+          ],
+          "caption": "Aircraft broadcasting ADS-B, refreshed every few minutes.",
+          "credit": "Aircraft: adsb.lol (ODbL 1.0)"
+        },
+        {
+          "id": "jamming",
+          "label": "GPS jamming",
+          "basemap": "marble",
+          "layers": [
+            "jamming"
+          ],
+          "target": [
+            32.0,
+            46.0,
+            4200000,
+            0,
+            -70
+          ],
+          "caption": "Where aircraft reported degraded GPS in the last day.",
+          "credit": "GPS interference: GPSInterference.com (adsb.lol globe history, ODbL)"
+        },
+        {
+          "id": "ships",
+          "label": "Ships",
+          "basemap": "marble",
+          "layers": [
+            "ships"
+          ],
+          "target": [
+            104.0,
+            4.0,
+            4200000,
+            0,
+            -72
+          ],
+          "caption": "Vessel positions through the Strait of Malacca.",
+          "credit": "Ships: Open Waters AIS"
+        },
+        {
+          "id": "conflicts",
+          "label": "Conflicts and bases",
+          "basemap": "marble",
+          "layers": [
+            "conflicts",
+            "bases"
+          ],
+          "target": [
+            40.0,
+            30.0,
+            8000000,
+            0,
+            -82
+          ],
+          "caption": "Active conflict theaters and mapped military bases.",
+          "credit": "Conflicts: CFR Global Conflict Tracker · Bases: OpenStreetMap (ODbL)"
+        }
       ]
     },
     "infrastructure": {
       "title": "Grid and help",
       "eyebrow": "Infrastructure",
       "beats": [
-        {"id": "plants", "label": "Power plants", "basemap": "satellite", "layers": ["powerplants"], "target": [-92.0, 38.0, 4800000, 0, -76], "caption": "Generating stations mapped by OpenStreetMap volunteers.", "credit": "Power plants: OpenStreetMap via QLever (ODbL 1.0)"},
-        {"id": "lines", "label": "Power lines", "basemap": "satellite", "layers": ["powerlines"], "target": [-88.0, 36.5, 2000000, 0, -66], "caption": "High-voltage transmission lines across the US.", "credit": "Transmission lines: HIFLD (public domain)"},
-        {"id": "towers", "label": "Cell towers", "basemap": "satellite", "layers": ["celltowers"], "target": [-84.39, 33.75, 320000, 10, -58], "caption": "Registered antenna structures around Atlanta.", "credit": "Antenna structures: FCC (public domain)"},
-        {"id": "hospitals", "label": "Hospitals and fire", "basemap": "satellite", "layers": ["hospitals", "fire"], "target": [-95.37, 29.76, 190000, 12, -58], "caption": "Hospitals, trauma centers and fire stations in Houston.", "credit": "Hospitals: HIFLD (public domain) · Fire stations: OpenStreetMap (ODbL)"}
+        {
+          "id": "plants",
+          "label": "Power plants",
+          "basemap": "satellite",
+          "layers": [
+            "powerplants"
+          ],
+          "target": [
+            -92.0,
+            38.0,
+            4800000,
+            0,
+            -76
+          ],
+          "caption": "Generating stations mapped by OpenStreetMap volunteers.",
+          "credit": "Power plants: OpenStreetMap via QLever (ODbL 1.0)"
+        },
+        {
+          "id": "lines",
+          "label": "Power lines",
+          "basemap": "satellite",
+          "layers": [
+            "powerlines"
+          ],
+          "target": [
+            -88.0,
+            36.5,
+            2000000,
+            0,
+            -66
+          ],
+          "caption": "High-voltage transmission lines across the US.",
+          "credit": "Transmission lines: HIFLD (public domain)"
+        },
+        {
+          "id": "towers",
+          "label": "Cell towers",
+          "basemap": "satellite",
+          "layers": [
+            "celltowers"
+          ],
+          "target": [
+            -84.39,
+            33.75,
+            320000,
+            10,
+            -58
+          ],
+          "caption": "Registered antenna structures around Atlanta.",
+          "credit": "Antenna structures: FCC (public domain)"
+        },
+        {
+          "id": "hospitals",
+          "label": "Hospitals and fire",
+          "basemap": "satellite",
+          "layers": [
+            "hospitals",
+            "fire"
+          ],
+          "target": [
+            -95.37,
+            29.76,
+            190000,
+            12,
+            -58
+          ],
+          "caption": "Hospitals, trauma centers and fire stations in Houston.",
+          "credit": "Hospitals: HIFLD (public domain) · Fire stations: OpenStreetMap (ODbL)"
+        }
       ]
     }
   }

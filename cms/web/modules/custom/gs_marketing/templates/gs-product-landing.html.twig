@@ -38,6 +38,7 @@
       {% endfor %}
       <video class="gs-landing__loop" muted playsinline loop preload="none" disablepictureinpicture hidden></video>
       <svg class="gs-landing__rings" data-gs-rings viewBox="-100 -100 200 200" hidden></svg>
+      <svg class="gs-landing__replay-rings" data-gs-replay-rings viewBox="-100 -100 200 200" aria-hidden="true" hidden></svg>
     </div>
     <div class="gs-landing__scrim" aria-hidden="true"></div>
     <div class="gs-landing__hero-copy">
@@ -105,6 +106,28 @@
         </nav>
       {% endif %}
     </div>
+    {% if replay and replay.replays %}
+      {#
+        Historic replay. replay.js plays it when the Hiroshima or Nagasaki view
+        is on: fly-in (the globe's own camera move, or a poster zoom), a
+        timestamp, then the five rings in turn. Rings are a schematic, not to
+        scale; each carries its documented distance and a cited source.
+        Everything is real text in the page, so it reads without the globe.
+      #}
+      <aside class="gs-replay" data-gs-replay data-gs-replay-data="{{ replay|json_encode|e('html_attr') }}" aria-labelledby="gs-replay-title" hidden>
+        <p class="gs-replay__when" data-gs-replay-when></p>
+        <h2 class="gs-replay__title" id="gs-replay-title" data-gs-replay-title></h2>
+        <p class="gs-replay__device" data-gs-replay-device></p>
+        <ol class="gs-replay__zones" data-gs-replay-zones aria-live="polite"></ol>
+        <p class="gs-replay__totals" data-gs-replay-totals hidden></p>
+        <p class="gs-replay__memorial" data-gs-replay-memorial hidden>{{ replay.memorial }}</p>
+        <div class="gs-replay__bar">
+          <button type="button" class="gs-replay__btn" data-gs-replay-act="replay">{{ 'Replay'|t }}</button>
+          <span class="gs-replay__note">{{ replay.note }}</span>
+        </div>
+        <ul class="gs-replay__sources" data-gs-replay-sources></ul>
+      </aside>
+    {% endif %}
     {% if play %}
       <aside class="gs-play" data-gs-play data-gs-play-url="{{ play_url }}" data-gs-play-next="{{ play_next }}" data-gs-play-campaign="{{ slug }}" data-gs-zones="{{ zones|json_encode|e('html_attr') }}">
         <p class="gs-play__caption">{{ 'SHALL WE PLAY A GAME?'|t }}</p>

@@ -7,5 +7,6 @@ landing:
     js/play.js: {}
     js/tour.js: {}
     js/scenes.js: {}
+    js/replay.js: {}
   dependencies:
     - gs_support/portal

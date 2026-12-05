@@ -64,6 +64,7 @@ final class Landing {
       '#captions' => array_values(array_filter(array_map(static fn ($b) => (string) ($b['caption'] ?? ''), $tour))) !== [],
       '#credits' => $credits,
       '#scenes' => $this->switcher($slug),
+      '#replay' => $slug === 'nuclear' ? self::replays() : [],
       '#globe' => $globe,
       '#globe_origin' => $globe === '' ? '' : (string) preg_replace('#^(https?://[^/]+).*$#', '$1', $globe),
       '#zones' => $play ? $this->zones() : [],
@@ -268,6 +269,22 @@ final class Landing {
       }
     }
     return $order;
+  }
+
+  /**
+   * Historic replays (seed/replays.json) for the nuclear landing, keyed by
+   * beat id, with the cited sources. Documented figures only.
+   *
+   * @return array<string, mixed>
+   */
+  public static function replays(): array {
+    static $cache = NULL;
+    if ($cache === NULL) {
+      $raw = @file_get_contents(dirname(__DIR__) . '/seed/replays.json');
+      $data = $raw === FALSE ? NULL : json_decode($raw, TRUE);
+      $cache = is_array($data) && is_array($data['replays'] ?? NULL) ? $data : [];
+    }
+    return $cache;
   }
 
   /**

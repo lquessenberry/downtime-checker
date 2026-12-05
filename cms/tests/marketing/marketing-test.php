@@ -150,6 +150,30 @@ $ok('editor hero views: unknown basemap falls back to marble', Landing::beatFrom
 $ok('beat key is stable for the same camera and layers', Landing::beatKey(Landing::tour('hazards')[0]) === Landing::beatKey(Landing::tour('hazards')[0]));
 \Drupal::moduleHandler()->loadInclude('gs_marketing', 'install');
 $ok('update hook 11003 is idempotent', is_string(gs_marketing_update_11003()) && str_contains(gs_marketing_update_11003(), 'none'));
+// Historic replays on /l/nuclear: documented figures, cited, schematic, no formulas.
+$rp = \Drupal\gs_marketing\Landing::replays();
+$ok('replays: Hiroshima and Nagasaki exist with five zones each', isset($rp['replays']['hiroshima'], $rp['replays']['nagasaki']) && count($rp['replays']['hiroshima']['zones']) === 5 && count($rp['replays']['nagasaki']['zones']) === 5);
+$ok('replays: both cities are tour beats with baked posters', !array_diff(['hiroshima', 'nagasaki'], array_column(\Drupal\gs_marketing\Landing::tour('nuclear'), 'id')));
+$ok('replays: yield and burst height cite RERF DS02 (16 kt, 600 m, DS86 580 m)', str_contains($rp['replays']['hiroshima']['yield'], '16') && str_contains($rp['replays']['hiroshima']['burst'], '600 m') && str_contains($rp['replays']['hiroshima']['burst'], '580 m') && str_contains($rp['replays']['nagasaki']['yield'], '21'));
+$allCited = TRUE;
+foreach ($rp['replays'] as $city) {
+  foreach ($city['zones'] as $z) {
+    $allCited = $allCited && isset($rp['sources'][$z['source']]) && $z['dist'] !== '' && $z['name'] !== '';
+  }
+  $allCited = $allCited && $city['cite'] && $city['totals'] !== '';
+}
+$ok('replays: every zone has a documented distance and a cited source', $allCited);
+$ok('replays: sources are the public MED, USSBS, DS02 and RERF documents', count(array_filter($rp['sources'], static fn ($s) => preg_match('#^https://(www\.)?(atomicarchive\.com|rerf\.or\.jp)/#', $s['url']))) === 4);
+$ok('replays: memorial line and schematic note present', str_contains($rp['memorial'], 'In memory') && str_contains($rp['note'], 'not to scale') && str_contains($rp['note'], 'NUKEMAP'));
+$blob = (string) json_encode($rp);
+$ok('replays: no formulas, scaling laws or private-calculator terms', !preg_match('/cube.?root|\bW\^|psi_to|scaling|overpressure|calculator|\bformula/i', $blob));
+$ok('replays: no gore and no OSINT wording', !preg_match('/gore|corpse|charred bod|mutilat|osint/i', $blob));
+$switcher->switchTo(new AnonymousUserSession());
+[$c, $html] = $get('/l/nuclear');
+$ok('nuclear landing carries the replay panel, rings, replay button and sources', $c === 200 && str_contains($html, 'data-gs-replay-data') && str_contains($html, 'data-gs-replay-rings') && str_contains($html, 'data-gs-replay-act="replay"') && str_contains($html, 'Hiroshima 1945') && str_contains($html, 'Nagasaki 1945'), (string) $c);
+[$c, $html] = $get('/l/hazards');
+$ok('other landings do not carry the replay', !str_contains($html, 'data-gs-replay'));
+$switcher->switchBack();
 $camera = \Drupal\gs_marketing\Landing::aim(['lon' => -97.0, 'lat' => 38.6, 'range' => 5600000, 'heading' => 0, 'pitch' => -80]);
 $ok('aim() puts the camera south of a north-looking target, above it', $camera['lat'] < 38.6 && $camera['alt'] > 5000000 && abs($camera['lon'] + 97.0) < 0.01);
 

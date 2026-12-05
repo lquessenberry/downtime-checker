@@ -1179,3 +1179,242 @@ html.gs-landing-html .gs-portal-form input[type="submit"] {
   }
   @view-transition { navigation: none; }
 }
+
+/* ---- Historic replay (/l/nuclear) ---- */
+.gs-landing__replay-rings {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(60%, 60vh, 28rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gs-landing__replay-rings g {
+  opacity: 0;
+}
+
+.gs-landing__replay-rings g.is-on {
+  opacity: 1;
+}
+
+.gs-landing__replay-rings text {
+  fill: #f1fff6;
+  font: 600 5.2px/1 var(--gs-font-mono);
+  letter-spacing: 0.06em;
+  paint-order: stroke;
+  stroke: #020403;
+  stroke-width: 1.6px;
+}
+
+.gs-landing__replay-rings .gs-replay__svgnote {
+  fill: #d7ffe4;
+  font-size: 4.6px;
+  letter-spacing: 0.12em;
+}
+
+.gs-landing__replay-rings .gs-landing__gz {
+  fill: #f3fff6;
+  stroke: #020403;
+}
+
+@media (min-width: 64rem) {
+  .gs-landing__replay-rings {
+    left: 38%;
+    width: min(44%, 58vh, 26rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gs-landing__replay-rings g.is-on circle {
+    transform-origin: 0 0;
+    animation: gs-ring-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .gs-landing__replay-rings g.is-on text {
+    animation: gs-replay-fade 0.6s 0.35s ease both;
+  }
+  .gs-landing__stage.is-flyin .gs-landing__poster.is-on,
+  .gs-landing__stage.is-flyin .gs-landing__loop {
+    animation: gs-flyin 2.1s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes gs-flyin {
+  from { transform: scale(1.45); filter: brightness(0.7); }
+  to { transform: scale(1); filter: none; }
+}
+
+@keyframes gs-replay-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gs-replay {
+  position: absolute;
+  z-index: 3;
+  top: 7.4rem;
+  right: 4vw;
+  width: min(23rem, calc(100% - 3rem));
+  max-height: calc(100% - 7.4rem - 1rem);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 0.9rem 1rem 0.8rem;
+  border: 1px solid rgba(143, 183, 160, 0.4);
+  background: rgba(3, 6, 4, 0.9);
+  color: #e7fff0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.gs-replay[hidden] {
+  display: none;
+}
+
+.gs-replay__when {
+  min-height: 0.9rem;
+  margin: 0 0 0.2rem;
+  color: var(--gs-accent);
+  font: 600 0.68rem/1 var(--gs-font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gs-replay__title {
+  margin: 0;
+  color: #f4fff6;
+  font: 700 1.25rem/1.15 var(--gs-font-display);
+}
+
+.gs-replay__device {
+  margin: 0.25rem 0 0.7rem;
+  color: #a9cdb6;
+  font-size: 0.74rem;
+}
+
+.gs-replay__zones {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs-replay__zone {
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--gs-zone, #888);
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.gs-replay__zone.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.gs-replay__zhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  margin: 0;
+}
+
+.gs-replay__swatch {
+  display: none;
+}
+
+.gs-replay__dist {
+  color: #c9ead4;
+  font: 500 0.7rem/1.3 var(--gs-font-mono);
+}
+
+.gs-replay__detail,
+.gs-replay__cas {
+  margin: 0.1rem 0 0;
+  color: #cfe9d8;
+}
+
+.gs-replay__cas {
+  color: #f4d9a8;
+}
+
+.gs-replay__src {
+  color: #8fb7a0;
+  font: 500 0.62rem/1 var(--gs-font-mono);
+}
+
+.gs-replay__totals {
+  margin: 0.8rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(143, 183, 160, 0.3);
+  color: #f1fff6;
+}
+
+.gs-replay__memorial {
+  margin: 0.7rem 0 0;
+  color: #d9e8dd;
+  font-style: italic;
+}
+
+.gs-replay__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+.gs-replay__btn {
+  flex: 0 0 auto;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--gs-accent);
+  background: transparent;
+  color: var(--gs-accent);
+  font: 700 0.72rem/1 var(--gs-font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gs-replay__note {
+  color: #8fb7a0;
+  font-size: 0.64rem;
+  line-height: 1.35;
+}
+
+.gs-replay__sources {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #8fb7a0;
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.gs-replay__sources a {
+  color: #bfe6cd;
+  font-weight: 700;
+}
+
+@media (max-width: 40rem) {
+  .gs-replay {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    max-height: none;
+    margin: 0 1rem 1rem;
+    z-index: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-replay__zone {
+    opacity: 1;
+    transform: none;
+  }
+}
