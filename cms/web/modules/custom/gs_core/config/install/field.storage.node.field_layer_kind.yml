@@ -44,6 +44,10 @@ settings:
     label: Aviation accidents over time
   - value: census-places
     label: Census places (cities, towns, unincorporated communities)
+  - value: alpr-cameras
+    label: ALPR cameras (community-mapped)
+  - value: alpr-agencies
+    label: ALPR agencies (EFF Atlas)
   allowed_values_function: ''
 module: options
 locked: false

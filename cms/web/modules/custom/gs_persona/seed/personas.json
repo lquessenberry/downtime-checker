@@ -54,7 +54,8 @@
     "uspop",
     "airquality",
     "disease",
-    "census-places"
+    "census-places",
+    "alpr-cameras"
    ],
    "landings": [
     "live-map",
@@ -362,7 +363,8 @@
     "cp-chernobyl-1986-meltdown",
     "cp-fukushima-2011-meltdown",
     "usgs-4-5-week",
-    "census-places"
+    "census-places",
+    "alpr-cameras"
    ],
    "landings": [
     "global-status",
@@ -1381,7 +1383,8 @@
     "fire",
     "hospitals",
     "livecams-uscity",
-    "census-places"
+    "census-places",
+    "alpr-cameras"
    ],
    "landings": [
     "live-map",
@@ -1649,7 +1652,8 @@
     "rivers",
     "riv-gauges",
     "outages",
-    "bts-ports"
+    "bts-ports",
+    "alpr-cameras"
    ],
    "landings": [
     "hazards",
@@ -1736,7 +1740,8 @@
     "wildfires",
     "airquality",
     "hospitals",
-    "fire"
+    "fire",
+    "alpr-cameras"
    ],
    "landings": [
     "hazards",

@@ -73,7 +73,9 @@
               "shapes",
               "lines",
               "aviation-history",
-              "census-places"
+              "census-places",
+              "alpr-cameras",
+              "alpr-agencies"
             ]
           },
           "color": {

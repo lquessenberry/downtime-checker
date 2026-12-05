@@ -673,3 +673,31 @@ function gs_core_apply_user_mail_templates(): string {
   return '';
 }
 
+/**
+ * Allow the "alpr-cameras" and "alpr-agencies" layer kinds on Layer.Kind.
+ *
+ * Add-only and idempotent. Config import is never used: this edits the one field
+ * storage setting in place. The layer rows arrive with
+ * drush migrate:import --group=gs_seed (new rows only, never --update).
+ */
+function gs_core_update_11050(): string {
+  $storage = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_layer_kind');
+  if (!$storage) {
+    return (string) t('field_layer_kind not found; nothing to do.');
+  }
+  $allowed = $storage->getSetting('allowed_values');
+  $have = array_column($allowed, 'value');
+  $added = [];
+  foreach (['alpr-cameras' => 'ALPR cameras (community-mapped)', 'alpr-agencies' => 'ALPR agencies (EFF Atlas)'] as $value => $label) {
+    if (!in_array($value, $have, TRUE)) {
+      $allowed[] = ['value' => $value, 'label' => $label];
+      $added[] = $value;
+    }
+  }
+  if (!$added) {
+    return (string) t('The ALPR layer kinds were already allowed.');
+  }
+  $storage->setSetting('allowed_values', $allowed);
+  $storage->save();
+  return (string) t('Added layer kinds: @k. Next: drush migrate:import --group=gs_seed (never --update), drush gs:persona:seed --relink, then drush gs:export.', ['@k' => implode(', ', $added)]);
+}

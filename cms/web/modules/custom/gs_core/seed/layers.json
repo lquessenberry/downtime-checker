@@ -19295,6 +19295,87 @@
    "credit_url": "",
    "api_path": "/layers-data/places/index.json",
    "render_config": "{}"
+  },
+  {
+   "key": "alpr-cameras",
+   "name": "ALPR Cameras (Community-Mapped)",
+   "group": "emergency",
+   "sub": "License Plate Readers",
+   "kind": "alpr-cameras",
+   "color": "#ff4d3a",
+   "desc": "Automatic license plate reader cameras that volunteers have mapped in OpenStreetMap, with a direction cone where the direction is tagged. Community-mapped and incomplete: a blank area does not mean there are no cameras. Not authoritative and not an official list from Flock Safety or any agency. Counts are computed from the file, not from other sites' claims.",
+   "credit": "OpenStreetMap contributors (ODbL). Tag logic as DeFlock (MIT). Refreshed once a day by the server; the browser never calls other sites.",
+   "url": "/api/alpr/cameras",
+   "pack": "",
+   "refresh": 0,
+   "origin": "extra-layers-registry.js",
+   "language": "",
+   "sources_ref": [
+    {
+     "id": "poll-alpr-osm"
+    },
+    {
+     "id": "link-deflock"
+    },
+    {
+     "id": "link-flockscanner"
+    },
+    {
+     "id": "link-flockcameralocations"
+    },
+    {
+     "id": "link-areyouflocked"
+    },
+    {
+     "id": "link-mapquest-surveillance"
+    }
+   ],
+   "sensitivity": "none",
+   "opt_in": false,
+   "min_tier": "free",
+   "weight": 910,
+   "app_module": "GsaAlpr",
+   "legacy_key": "",
+   "swatch": "",
+   "legend": "",
+   "overview_bbox": "",
+   "nearby": false,
+   "credit_url": "https://www.openstreetmap.org/copyright",
+   "api_path": "/api/alpr/cameras",
+   "render_config": "{\"cadence\": \"daily\", \"phase\": 6, \"us_only\": true}"
+  },
+  {
+   "key": "alpr-agencies",
+   "name": "ALPR Agencies (EFF Atlas of Surveillance)",
+   "group": "emergency",
+   "sub": "License Plate Readers",
+   "kind": "alpr-agencies",
+   "color": "#7c8cff",
+   "desc": "Law enforcement and public agencies that the EFF Atlas of Surveillance lists as using automated license plate readers. A pin is the centre of the agency's city or county, not the location of a camera.",
+   "credit": "Atlas of Surveillance, Electronic Frontier Foundation and the Reynolds School of Journalism, University of Nevada, Reno (CC BY 4.0). Checked weekly.",
+   "url": "/api/alpr/agencies",
+   "pack": "",
+   "refresh": 0,
+   "origin": "extra-layers-registry.js",
+   "language": "",
+   "sources_ref": [
+    {
+     "id": "poll-alpr-atlas"
+    }
+   ],
+   "sensitivity": "none",
+   "opt_in": false,
+   "min_tier": "free",
+   "weight": 911,
+   "app_module": "GsaAlpr",
+   "legacy_key": "",
+   "swatch": "",
+   "legend": "",
+   "overview_bbox": "",
+   "nearby": false,
+   "credit_url": "https://www.atlasofsurveillance.org",
+   "api_path": "/api/alpr/agencies",
+   "render_config": "{\"cadence\": \"weekly\", \"phase\": 6, \"us_only\": true}"
   }
  ]
 }
