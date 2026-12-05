@@ -16,6 +16,7 @@ if (!is_dir($dataDir)) {
 require $root . '/poll-lib.php';
 require $root . '/community-feed.php';
 require $root . '/live-cams.php';
+require $root . '/alpr-lib.php';
 
 // Web requests only. poll-runner.php (cron) loads this file for its functions.
 if (!defined('GSA_RUNNER')) {
@@ -114,6 +115,10 @@ function gsa_http_routes()
     // TRANSPORTATION > FAA TFR: FAA temporary flight restrictions cache (*/5 cron).
     if ($path === '/api/faa-tfr' && $method === 'GET') {
         json_out(200, gsa_tfr_snapshot());
+    }
+    // PUBLIC SAFETY > ALPR cameras (OpenStreetMap) and agencies (EFF Atlas): files written by the poller.
+    if (($path === '/api/alpr/cameras' || $path === '/api/alpr/agencies') && $method === 'GET') {
+        gsa_alpr_serve(substr($path, strlen('/api/alpr/')));
     }
     // RIPE Atlas probes that went offline, shown in the same two layers.
     if ($path === '/api/internet-probes' && $method === 'GET') {
