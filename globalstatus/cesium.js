@@ -1214,7 +1214,7 @@ const FAR_START = 3500000; // m above the ground
 const FAR_FULL = 9000000;
 const FAR_MID = 1500000;
 const FAR_KEEP = 100000; // zooming out above this keeps the camera over the same spot
-const far = { flightUntil: 0, free: null, freeAt: 0, zoomUntil: 0, zoomHeld: false, prev: null };
+const far = { flightUntil: 0, free: null, freeAt: 0, zoomUntil: 0, zoomHeld: false, prev: null, hdg: null };
 // Panels that sit over the map. Each one that hugs an edge narrows the free area.
 const FAR_PANELS = ["#welcome:not([hidden]) .welcome-card", "#hz-hud:not([hidden])", "#effects-hud:not([hidden])",
   "#effects-results:not([hidden])", "#view-settings:not(.is-closed)"];
@@ -1289,36 +1289,72 @@ function initFarView(viewer) {
   canvasEl.addEventListener("touchcancel", touchEnd, { capture: true, passive: true });
   canvasEl.addEventListener("pointerdown", (e) => { if (e.pointerType !== "touch" && e.button > 0) far.zoomHeld = true; }, { capture: true, passive: true });
   window.addEventListener("pointerup", (e) => { if (e.pointerType !== "touch" && e.button > 0 && far.zoomHeld) { far.zoomHeld = false; zoomHold(1200); } }, { capture: true, passive: true });
+  // Heading of the view (0 = north up), read from "up" when looking steeply down so it
+  // stays exact at a straight-down view, where Cesium's own heading is noisy.
+  const farHeading = (c) => {
+    const enu = Cesium.Transforms.eastNorthUpToFixedFrame(c.positionWC);
+    const inv = Cesium.Matrix4.getMatrix3(Cesium.Matrix4.inverseTransformation(enu, new Cesium.Matrix4()), new Cesium.Matrix3());
+    const dirL = Cesium.Matrix3.multiplyByVector(inv, c.directionWC, new Cesium.Cartesian3());
+    const v = dirL.z < -0.7 ? Cesium.Matrix3.multiplyByVector(inv, c.upWC, new Cesium.Cartesian3()) : dirL;
+    const h = Math.atan2(v.x, v.y);
+    return Number.isFinite(h) ? h : null;
+  };
   viewer.scene.preRender.addEventListener(() => {
     const prev = far.prev;
     far.prev = null;
-    if (performance.now() < far.flightUntil || cam._currentFlight) return;
-    if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+    // Never touch the camera during a flight, in a flat map, or while another feature
+    // (a simulator's ground-zero view, for example) holds the camera in its own frame.
+    if (performance.now() < far.flightUntil || cam._currentFlight) { far.hdg = null; return; }
+    if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) { far.hdg = null; return; }
+    if (!Cesium.Matrix4.equals(cam.transform, Cesium.Matrix4.IDENTITY)) { far.hdg = null; return; }
     const now = cam.positionCartographic;
-    if (!now || !Number.isFinite(now.height) || !Number.isFinite(now.longitude) || !Number.isFinite(now.latitude)) return;
+    if (!now || !Number.isFinite(now.height) || !Number.isFinite(now.longitude) || !Number.isFinite(now.latitude)) { far.hdg = null; return; }
     let lon = now.longitude, lat = now.latitude;
     const zooming = far.zoomHeld || performance.now() < far.zoomUntil;
+    let kept = false;
     if (zooming && prev && now.height > FAR_KEEP && now.height > prev.height * 1.0005 && !(typeof earthZoom !== "undefined" && earthZoom.dragging)) {
       if (Math.abs(lon - prev.longitude) + Math.abs(lat - prev.latitude) > 1e-9) {
-        // Turn the view with the slide: carry the aim and "up" from the old spot to the
-        // new one, so heading and tilt stay exactly as they were (no heading read-back).
+        // Move the camera back over the old spot, carrying aim and "up" with it (tilt and
+        // roll stay), then put the heading back exactly where it was.
         const E = Cesium.Ellipsoid.WGS84;
         const n1 = E.geodeticSurfaceNormal(cam.positionWC, new Cesium.Cartesian3());
         const n0 = E.geodeticSurfaceNormal(Cesium.Cartesian3.fromRadians(prev.longitude, prev.latitude, 0), new Cesium.Cartesian3());
         const axis = Cesium.Cartesian3.cross(n1, n0, new Cesium.Cartesian3());
         const sinA = Cesium.Cartesian3.magnitude(axis);
-        if (sinA > 1e-12) {
+        const hdg0 = far.hdg;
+        if (sinA > 1e-12 && hdg0 !== null) {
           const ang = Math.atan2(sinA, Cesium.Cartesian3.dot(n1, n0));
           const rot = Cesium.Matrix3.fromQuaternion(Cesium.Quaternion.fromAxisAngle(Cesium.Cartesian3.divideByScalar(axis, sinA, axis), ang));
-          const dir = Cesium.Matrix3.multiplyByVector(rot, cam.directionWC, new Cesium.Cartesian3());
-          const up = Cesium.Matrix3.multiplyByVector(rot, cam.upWC, new Cesium.Cartesian3());
-          if ([dir.x, dir.y, dir.z, up.x, up.y, up.z].every(Number.isFinite)) {
-            lon = prev.longitude; lat = prev.latitude;
-            cam.setView({ destination: Cesium.Cartesian3.fromRadians(lon, lat, now.height), orientation: { direction: dir, up: up }, endTransform: Cesium.Matrix4.IDENTITY });
+          let dir = Cesium.Matrix3.multiplyByVector(rot, cam.directionWC, new Cesium.Cartesian3());
+          let up = Cesium.Matrix3.multiplyByVector(rot, cam.upWC, new Cesium.Cartesian3());
+          const dest = Cesium.Cartesian3.fromRadians(prev.longitude, prev.latitude, now.height);
+          // Heading as it would be at the new spot, then turn about the local vertical.
+          const enu = Cesium.Transforms.eastNorthUpToFixedFrame(dest);
+          const inv = Cesium.Matrix4.getMatrix3(Cesium.Matrix4.inverseTransformation(enu, new Cesium.Matrix4()), new Cesium.Matrix3());
+          const dl = Cesium.Matrix3.multiplyByVector(inv, dir, new Cesium.Cartesian3());
+          const ul = Cesium.Matrix3.multiplyByVector(inv, up, new Cesium.Cartesian3());
+          const vv = dl.z < -0.7 ? ul : dl;
+          const h1 = Math.atan2(vv.x, vv.y);
+          if (Number.isFinite(h1)) {
+            // Heading grows clockwise (east of north); a counter-clockwise turn about up lowers it.
+            const turn = Cesium.Math.negativePiToPi(h1 - hdg0);
+            const spin = Cesium.Matrix3.fromQuaternion(Cesium.Quaternion.fromAxisAngle(n0, turn));
+            dir = Cesium.Matrix3.multiplyByVector(spin, dir, dir);
+            up = Cesium.Matrix3.multiplyByVector(spin, up, up);
+            Cesium.Cartesian3.normalize(dir, dir);
+            // Keep "up" exactly square to the aim.
+            Cesium.Cartesian3.subtract(up, Cesium.Cartesian3.multiplyByScalar(dir, Cesium.Cartesian3.dot(up, dir), new Cesium.Cartesian3()), up);
+            Cesium.Cartesian3.normalize(up, up);
+            if ([dir.x, dir.y, dir.z, up.x, up.y, up.z].every(Number.isFinite)) {
+              lon = prev.longitude; lat = prev.latitude; kept = true;
+              cam.setView({ destination: dest, orientation: { direction: dir, up: up }, endTransform: Cesium.Matrix4.IDENTITY });
+            }
           }
         }
       }
     }
+    // The heading is only re-read when the correction did not run, so it cannot drift.
+    if (!kept) far.hdg = farHeading(cam);
     far.prev = { height: now.height, longitude: lon, latitude: lat };
   });
   viewer.scene.preRender.addEventListener(() => {
@@ -1635,6 +1671,7 @@ function initEarthZoom(viewer) {
 // initFarView, picking and flights are left alone.
 const LEVEL_ROLL_EPS = 0.007; // ~0.4 deg; leave tiny initFarView offsets alone
 const LEVEL_ROLL_TAU = 0.16; // seconds; eases roll out in about half a second at any frame rate
+const LEVEL_STEEP_PITCH = -1.13; // ~-65 deg; steeper than this the roll reading is not a real tilt
 const LEVEL_NORTH_SNAP = 0.14; // ~8 deg
 const LEVEL_NORTH_SECONDS = 0.45;
 let levelRollEaseAt = 0;
@@ -1676,6 +1713,10 @@ function levelEaseRoll(viewer) {
   const carto = cam.positionCartographic;
   // Far zoom is owned by initFarView (GS-112); do not rewrite the camera there.
   if (carto && carto.height > FAR_MID) return;
+  // Looking steeply down, Cesium splits the turn of the map into heading and roll, so a
+  // north-up view can read a roll near 90 deg (the far-zoom aim sits off center when a
+  // simulator panel is open). Easing that "roll" to 0 turned the map sideways.
+  if (cam.pitch < LEVEL_STEEP_PITCH) return;
   const roll = levelNormalizedRoll(cam);
   if (Math.abs(roll) < LEVEL_ROLL_EPS) {
     levelRollEaseAt = 0;
