@@ -700,7 +700,7 @@ MARKETING = {
                 ("field_seo_title", "string", "Search title", {}, H("Title shown in search results and link previews. Empty uses the headline.", "Live outage map for emergency managers")),
                 ("field_seo_description", "string", "Search description", {}, H("One or two sentences for search results and link previews, under 160 characters.", "Power, weather and traffic outages on one live map. Free for 14 days.")),
                 ("field_noindex", "boolean", "Hide from search engines", {}, H("Tick for pages only reached from ads or email (adds noindex and leaves it out of the sitemap).")),
-                ("field_hero_beats", "string_long", "Hero views", {}, H("Optional. Replaces the built-in globe views for this page, one per line: id | label | basemap | layers | lon, lat, range m, heading, pitch | caption | credit. Posters for new views need a bake (scripts/bake-landing-views.mjs); until then the hero shows the globe without a poster.", "storm | Storm track | marble | radar,hurricanes | -80, 25, 5500000, 0, -75 | Named storms and radar. | Storms: NOAA NHC")),
+                ("field_hero_beats", "string_long", "Hero views", {}, H("Optional. Replaces the built-in views, one per line: id | label | basemap | layers | lon, lat, range m, heading, pitch | caption | credit. New views need a poster bake first.", "storm | Storm track | marble | radar,hurricanes | -80, 25, 5500000, 0, -75 | Named storms and radar. | Storms: NOAA NHC")),
                 STATUS, NOTES,
             ]},
         "gs_content_item": {

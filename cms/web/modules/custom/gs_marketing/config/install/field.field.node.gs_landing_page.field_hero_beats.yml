@@ -9,7 +9,7 @@ field_name: field_hero_beats
 entity_type: node
 bundle: gs_landing_page
 label: Hero views
-description: 'Optional. Replaces the built-in globe views for this page, one per line: id | label | basemap | layers | lon, lat, range m, heading, pitch | caption | credit. Posters for new views need a bake (scripts/bake-landing-views.mjs); until then the hero shows the globe without a poster. <span class="gs-more">Example: <code>storm | Storm track | marble | radar,hurricanes | -80, 25, 5500000, 0, -75 | Named storms and radar. | Storms: NOAA NHC</code></span>'
+description: 'Optional. Replaces the built-in views, one per line: id | label | basemap | layers | lon, lat, range m, heading, pitch | caption | credit. New views need a poster bake first. <span class="gs-more">Example: <code>storm | Storm track | marble | radar,hurricanes | -80, 25, 5500000, 0, -75 | Named storms and radar. | Storms: NOAA NHC</code></span>'
 required: false
 translatable: true
 default_value: []

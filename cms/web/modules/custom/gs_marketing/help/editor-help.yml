@@ -29,7 +29,7 @@ bundles:
         field_noindex:
           help: Tick for pages only reached from ads or email (adds noindex and leaves it out of the sitemap).
         field_hero_beats:
-          help: 'Optional. Replaces the built-in globe views for this page, one per line: id | label | basemap | layers | lon, lat, range m, heading, pitch | caption | credit. Posters for new views need a bake (scripts/bake-landing-views.mjs); until then the hero shows the globe without a poster.'
+          help: 'Optional. Replaces the built-in views, one per line: id | label | basemap | layers | lon, lat, range m, heading, pitch | caption | credit. New views need a poster bake first.'
           example: 'storm | Storm track | marble | radar,hurricanes | -80, 25, 5500000, 0, -75 | Named storms and radar. | Storms: NOAA NHC'
         field_status:
           help: Whether this is live. Only Active items are exported to the app; Paused keeps the record without using it.
