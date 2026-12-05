@@ -12,7 +12,8 @@
  *   points/shapes/lines           live-feeds-loader.js
  *
  * Pins are Cesium point primitives. Cards reuse the shared #selected card (close ×,
- * scrollable body) and are plain text only: no links of any kind.
+ * scrollable body) and are plain text only: no links of any kind, except a loader's
+ * own popupHtml (aviation-history: the event's official NTSB docket page).
  */
 (function (root) {
   // CMS export (cached by gs-cms-loader.js on an earlier visit) wins; bundled registry is the fallback.
@@ -288,6 +289,9 @@
   function popupHtml(item, opts) {
     if (!(opts && opts.list)) lastShown = item;
     const L = byKey.get(item.xlKey) || {};
+    // A loader may draw its own card (aviation: one official NTSB docket link).
+    const own = loaders[L.kind];
+    if (own && own.popupHtml) return own.popupHtml(item, opts, api);
     const out = [];
     if (item.region) out.push(`<span class="gsx-card-region">${esc(item.region)}</span>`);
     if (item.era) out.push(`<span class="gsx-card-era">${esc(item.era)}</span>`);

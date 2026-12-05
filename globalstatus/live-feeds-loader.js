@@ -211,10 +211,36 @@
     },
   };
 
+  // ALPR CAMERAS (OpenStreetMap) and AGENCIES (EFF Atlas): alpr-cameras.js is fetched on first toggle only.
+  let alprScript = null;
+  function alprModule() {
+    if (root.GsaAlpr) return Promise.resolve(root.GsaAlpr);
+    if (!alprScript) {
+      alprScript = new Promise((resolve, reject) => {
+        const el = document.createElement("script");
+        el.src = "/alpr-cameras.js?v=20261205al1";
+        el.async = true;
+        el.onload = () => (root.GsaAlpr ? resolve(root.GsaAlpr) : reject(new Error("ALPR module missing")));
+        el.onerror = () => { alprScript = null; reject(new Error("could not load the ALPR module")); };
+        document.head.appendChild(el);
+      });
+    }
+    return alprScript;
+  }
+  function alprStub(which) {
+    return {
+      async add(L, s, api, token) { return (await alprModule())[which].add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaAlpr) root.GsaAlpr[which].remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaAlpr ? root.GsaAlpr.popupHtml(item, opts, api) : ""; },
+    };
+  }
+
   root.GsaLiveFeeds = { points, shapes, lines };
   if (root.GsaExtraLayers) {
     root.GsaExtraLayers.register("points", points);
     root.GsaExtraLayers.register("shapes", shapes);
     root.GsaExtraLayers.register("lines", lines);
+    root.GsaExtraLayers.register("alpr-cameras", alprStub("cameras"));
+    root.GsaExtraLayers.register("alpr-agencies", alprStub("agencies"));
   }
 })(window);

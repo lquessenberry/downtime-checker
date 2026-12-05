@@ -19,6 +19,8 @@ ADD --checksum=sha256:6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee
 ADD --checksum=sha256:07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3 https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/vocab.txt /app/share/rag-model/vocab.txt
 COPY deploy/frankenphp/rag/ /app/share/rag/
 ENV PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 GS_RAG_MODEL=/app/share/rag-model
+# ALPR refresh scripts (OpenStreetMap + EFF Atlas), started in the background by the poller.
+COPY deploy/frankenphp/alpr/ /app/share/alpr/
 COPY globalstatus/ /app/public/
 
 # Precompress the big static files once, so requests never compress them live.
