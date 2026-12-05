@@ -33,6 +33,10 @@
       "v": "No. It is a chemical, not an infection"
     },
     {
+      "k": "Case fatality",
+      "v": "Not published as a percent. CDC states that severe exposure can be life-threatening, and no mass-exposure fatality rate is published in the research sources."
+    },
+    {
       "k": "Origin",
       "v": "United Kingdom · 1952"
     },
@@ -301,7 +305,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "VX is a chemical, not an infection, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate chemical casualties. Exposure depends on the incident, and the rings show only how the response is organized."
+    "note": "VX is a chemical, not an infection, so the contact spread formula gives C = 0: no one catches it from another person. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. Exposure depends on the incident, and the rings show only how the response is organized."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
