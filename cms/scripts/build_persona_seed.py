@@ -228,22 +228,22 @@ persona(
     triggers=["A visible ISS pass, aurora at mid-latitudes, a notable launch, or a widely shared jamming or TFR story."],
     features=["Skies landing and the space tour", "ISS, satellites, aurora and day/night layers", "FAA TFR, flight delays and airports", "GPS jamming layer"],
     layers=["aircraft", "airports", "tfr", "delays", "iss", "sats", "aurora", "daynight", "jamming", "cp-global-space-centers-launch-sites", "cp-global-radio-telescopes", "sdr-sat"],
-    landings=["skies", "global-status"],
+    landings=["skies", "space", "global-status"],
     gaps=["The guided space-tour landing, with the same instant poster and smooth fly-through as the other heroes.", "Pass predictions and a notify-me alert for ISS or aurora near a saved place."],
     content_ideas=["Wiki: Watch the ISS on Global Status; Read the aurora and jamming layers. Newsletter items on visible aurora and launches, always with credits."],
     channels=["Flight-tracking communities", "ADS-B Discord and forums", "Reddit space and aviation threads", "Space-weather sites", "Launch-viewing groups", "Amateur satellite operators (overlap with Marcus)"],
     objections=["FlightAware, ADS-B sites, and satellite apps already scratch the itch.", "If the tour is slow or the poster is stale, they will bounce."],
     tiers=["free", "member"],
     tier_note="Free to start, Member if alerts, the full simulator catalog, or an ad-free sky tour matter.",
-    tag_landings=["skies"],
+    tag_landings=["skies", "space"],
 )
 
 
 def main():
     layers = {l["key"] for l in json.load(open(CUSTOM / "gs_core/seed/layers.json"))["items"]}
-    # hazards, outages, skies and infrastructure ship with feat/cms-landing-scenarios; until that merges,
+    # The space tour landing ships on its own branch (not on stage/cms yet); until it merges,
     # gs_persona skips landings that do not exist yet, and `drush gs:persona:seed` links them later.
-    landings = {l["id"] for l in json.load(open(CUSTOM / "gs_marketing/seed/landings.json"))["items"]} | {"hazards", "outages", "skies", "infrastructure"}
+    landings = {l["id"] for l in json.load(open(CUSTOM / "gs_marketing/seed/landings.json"))["items"]} | {"space"}
     kb = {k["id"] for k in json.load(open(CUSTOM / "gs_support/seed/kb.json"))["items"]}
     wiki = {k["id"] for k in json.load(open(CUSTOM / "gs_support/seed/wiki.json"))["items"]}
     bad = []
