@@ -5,7 +5,8 @@ FROM dunglas/frankenphp:1-php8.4-alpine
 
 # iputils: real ICMP ping for the grid pass (otherwise probe_mode falls back to HTTPS).
 # su-exec: start as root to chown the Fly volume, then drop to user app.
-RUN apk add --no-cache zstd brotli iputils su-exec python3 py3-numpy py3-onnxruntime \
+# mdbtools-utils: mdb-export for the daily NTSB weekly-update refresh (aviation/).
+RUN apk add --no-cache zstd brotli iputils su-exec python3 py3-numpy py3-onnxruntime mdbtools-utils \
  && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 COPY deploy/frankenphp/php.ini $PHP_INI_DIR/conf.d/zz-globalstatus.ini
@@ -18,6 +19,8 @@ COPY deploy/frankenphp/targets.json /app/share/targets.json
 ADD --checksum=sha256:6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4 https://huggingface.co/Xenova/bge-small-en-v1.5/resolve/ea104dacec62c0de699686887e3f920caeb4f3e3/onnx/model_quantized.onnx /app/share/rag-model/model.onnx
 ADD --checksum=sha256:07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3 https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/vocab.txt /app/share/rag-model/vocab.txt
 COPY deploy/frankenphp/rag/ /app/share/rag/
+# NTSB aviation refresh (public domain data, run by the poller at most once a day).
+COPY deploy/frankenphp/aviation/ /app/share/aviation/
 ENV PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 GS_RAG_MODEL=/app/share/rag-model
 # ALPR refresh scripts (OpenStreetMap + EFF Atlas), started in the background by the poller.
 COPY deploy/frankenphp/alpr/ /app/share/alpr/
@@ -30,7 +33,7 @@ RUN rm -f /app/public/vendor/cesium/index.js /app/public/vendor/cesium/index.cjs
           /app/public/dev-router.php /app/public/.htaccess /app/public/data/.htaccess /app/public/media/.htaccess \
  && find /app/public -type f \( -name '*.js' -o -name '*.json' -o -name '*.css' -o -name '*.html' -o -name '*.svg' -o -name '*.geojson' -o -name '*.webmanifest' \) \
       -not -path '/app/public/data/*' -size +1k \
-      -exec sh -c 'for f; do gzip -9 -k -f "$f"; brotli -q 11 -f -k "$f"; zstd -q -19 -f -k "$f"; done' _ {} + \
+      -exec sh -c 'for f; do gzip -9 -k -f "$f"; brotli -q 11 -f -k "$f"; case "$f" in */layers-data/places/*) ;; *) zstd -q -19 -f -k "$f";; esac; done' _ {} + \
  && chmod -R a+rX /app/share/rag /app/share/rag-model && rm -rf /app/share/rag/tests \
  && chmod +x /usr/local/bin/gsa-start \
  && adduser -D -H -u 10001 app \

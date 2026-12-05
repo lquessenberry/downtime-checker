@@ -402,6 +402,9 @@ function runner_aircraft($opts)
     if (empty($opts['skipTfr'])) {
         $out['tfr'] = runner_tfr(!empty($opts['forceTfr']));
     }
+    if (empty($opts['skipAviation'])) {
+        $out['aviation'] = runner_aviation(); // NTSB weekly updates, gated to once a day
+    }
     if (empty($opts['skipDelays'])) {
         $out['delays'] = runner_delays(!empty($opts['forceDelays']));
     }
@@ -487,6 +490,12 @@ if ($job === 'ioda') {
 if ($job === 'ripe') {
     $info = runner_ripe($forceRipe);
     runner_print(array('ripe' => $info));
+    exit(runner_ok($info) ? 0 : 2);
+}
+
+if ($job === 'aviation') {
+    $info = runner_aviation(in_array('--force', $argv, true));
+    runner_print(array('aviation' => $info));
     exit(runner_ok($info) ? 0 : 2);
 }
 

@@ -61,6 +61,10 @@
       `<div class="gsx-note" data-xl-note="${esc(L.key)}" hidden></div>`;
   }
 
+  // The CMS calls the population group "population"; the page element is group-global-population.
+  const GROUP_ALIAS = { population: "global-population" };
+  function groupEl(gid) { return document.getElementById("group-" + gid) || (GROUP_ALIAS[gid] && document.getElementById("group-" + GROUP_ALIAS[gid])); }
+
   function buildSidebar() {
     for (const g of REG.newGroups) ensureGroup(g.id, g.label);
     const groups = new Map();
@@ -71,7 +75,7 @@
       subs.get(L.sub).push(L);
     }
     for (const [gid, subs] of groups) {
-      const g = document.getElementById("group-" + gid);
+      const g = groupEl(gid);
       if (!g) continue;
       const names = Array.from(subs.keys()).sort((a, b) => a.localeCompare(b));
       for (const name of names) {
@@ -273,6 +277,13 @@
       let item = picked && picked.id;
       if (item && item._xl) item = item._xl; // GeoJSON entity
       if (item && item.xl && S(item.xlKey).on) return item;
+    }
+    // Loaders that draw boundaries as map tiles resolve the click themselves (census-places).
+    for (const key of Object.keys(st)) {
+      if (!st[key].on) continue;
+      const L = byKey.get(key), ld = L && loaders[L.kind];
+      const hit = ld && ld.pickAt ? ld.pickAt(position) : null;
+      if (hit) return hit;
     }
     return null;
   }

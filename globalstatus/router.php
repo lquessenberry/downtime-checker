@@ -17,6 +17,7 @@ require $root . '/poll-lib.php';
 require $root . '/community-feed.php';
 require $root . '/live-cams.php';
 require $root . '/alpr-lib.php';
+require $root . '/aviation-lib.php';
 
 // Web requests only. poll-runner.php (cron) loads this file for its functions.
 if (!defined('GSA_RUNNER')) {
@@ -115,6 +116,10 @@ function gsa_http_routes()
     // TRANSPORTATION > FAA TFR: FAA temporary flight restrictions cache (*/5 cron).
     if ($path === '/api/faa-tfr' && $method === 'GET') {
         json_out(200, gsa_tfr_snapshot());
+    }
+    // TRANSPORTATION > AVIATION ACCIDENTS (NTSB): daily volume cache, see aviation-lib.php.
+    if ($path === '/api/aviation/recent' && $method === 'GET') {
+        gsa_aviation_serve();
     }
     // PUBLIC SAFETY > ALPR cameras (OpenStreetMap) and agencies (EFF Atlas): files written by the poller.
     if (($path === '/api/alpr/cameras' || $path === '/api/alpr/agencies') && $method === 'GET') {

@@ -172,6 +172,17 @@
 				php
 			}
 		}
+		# NTSB aviation accidents, recent weeks: written by the poller at most once
+		# a day (aviation-lib.php). Caddy's ETag follows mtime/size.
+		handle /api/aviation/recent {
+			route {
+				try_files /data/aviation-recent.json /router.php
+				@json path *.json
+				header @json Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+				file_server @json
+				php
+			}
+		}
 		# ALPR cameras (OpenStreetMap, once a day) and agencies (EFF Atlas, weekly): written by the
 		# poller to data/alpr-*.json; the image bakes a first copy in layers-data/alpr/. Caddy's ETag
 		# follows mtime/size, and encode compresses the large camera file on the wire.
