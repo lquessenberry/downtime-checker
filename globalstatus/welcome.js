@@ -437,9 +437,13 @@
       } else {
         items = choices.map(function (item) {
           var titleAttr = item.title ? ' title="' + escText(item.title) + '"' : "";
-          return '<button type="button" data-welcome-layer="' + item.key + '" data-welcome-preset="' + p.id + '" aria-pressed="false"' + titleAttr + '>' +
+          var row = '<button type="button" data-welcome-layer="' + item.key + '" data-welcome-preset="' + p.id + '" aria-pressed="false"' + titleAttr + '>' +
             '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>" +
             '<span class="switch" aria-hidden="true"></span></button>';
+          if (item.key === "sky") {
+            row += '<p class="sw-note" data-sky-note="sky" hidden></p>';
+          }
+          return row;
         }).join("");
       }
       items = allPickerButton(p) + items;
@@ -517,7 +521,7 @@
         syncSwitches();
         return;
       }
-      if (event.target.closest(".welcome-xsub > summary, .gsx-note, .welcome-filter")) return;
+      if (event.target.closest(".welcome-xsub > summary, .gsx-note, .sw-note, .welcome-filter")) return;
       var soonBtn = event.target.closest("[data-welcome-soon]");
       if (soonBtn) {
         stopSpin();
