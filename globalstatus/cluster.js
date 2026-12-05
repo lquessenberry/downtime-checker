@@ -16,12 +16,14 @@
   const CLUSTER_PX = 64;
   // The one grouping setting. Pins group only while the camera is higher than
   // unclusterM metres; lower than that every pin shows on its own.
-  //   120000 (now)  group when far out, split when close
+  //   120000        group when far out, split when close (the old behaviour)
   //   Infinity      never group by distance: every pin always shows
   //   0             always group by distance, however close the camera is
-  // Pins on one spot (about 11 m) still bundle into a counted pin whatever this is.
-  // Change it at runtime with GsaCluster.settings.unclusterM = n, then redraw.
-  const settings = { unclusterM: 120000 };
+  // Now Infinity: no pin is ever grouped, every pin shows on its own (Will, t719u).
+  // Pins on one spot are drawn on top of each other; a tap on them opens a list (see pick).
+  // sameSpotBundle: true turns on a counted pin for pins on one spot (about 11 m).
+  // Change at runtime with GsaCluster.settings.unclusterM = n, then redraw.
+  const settings = { unclusterM: Infinity, sameSpotBundle: false };
   const DEFAULT_SCALE = 2.4;
   const DEFAULT_MIN_RANGE = 3000;
   // Pins closer together than this share one spot: zooming cannot pull them apart.
@@ -52,6 +54,9 @@
     // Fully zoomed in (no cell), pins that sit on the same spot still bundle into one
     // pin with a count, so none hides under another. The tap then opens a list.
     const tiny = !cell;
+    if (tiny && !settings.sameSpotBundle) {
+      return listItems.map((it) => ({ n: 1, lat: it.lat, lon: it.lon, members: [it], first: it, cy: it.lat, cx: it.lon }));
+    }
     if (tiny) cell = SAME_SPOT_DEG;
     const cells = new Map();
     for (const c of listItems) {
@@ -330,11 +335,29 @@
       if (!v || !st.prims.size) return null;
       const hits = v.scene.drillPick(position, 8, 10, 10) || [];
       const accept = opts.acceptId || ((id) => !!id && (id.cluster || id.cam || id.pin));
+      const found = [];
       for (let i = 0; i < hits.length; i += 1) {
         const id = hits[i] && hits[i].id;
-        if (accept(id)) return id;
+        if (accept(id)) found.push(id);
       }
-      return null;
+      if (!found.length) return null;
+      if (found[0].cluster) return found[0];
+      // Several single pins under one tap (same spot, or too close to tell apart):
+      // hand back a bundle so the tap zooms in on them, or lists them if they share a spot.
+      const seen = new Set();
+      const pinsHit = found.filter((id) => {
+        const m = id.cam || id.pin;
+        if (!m || seen.has(m)) return false;
+        seen.add(m);
+        return true;
+      });
+      if (pinsHit.length > 1) {
+        const members = pinsHit.map((id) => id.cam || id.pin);
+        const first = pinsHit[0];
+        const g = { n: members.length, cy: members[0].lat, cx: members[0].lon, members };
+        return tag(g, Object.assign({}, first.lc ? { lc: true } : {}, { layerKey: (first.cam && first.cam.layerKey) || undefined }));
+      }
+      return found[0];
     }
 
     function attach() {
