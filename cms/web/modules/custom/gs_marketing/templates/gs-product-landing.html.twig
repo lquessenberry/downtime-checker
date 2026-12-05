@@ -38,7 +38,7 @@
       {% endfor %}
       <video class="gs-landing__loop" muted playsinline loop preload="none" disablepictureinpicture hidden></video>
       <svg class="gs-landing__rings" data-gs-rings viewBox="-100 -100 200 200" hidden></svg>
-      <svg class="gs-landing__replay-rings" data-gs-replay-rings viewBox="-100 -100 200 200" aria-hidden="true" hidden></svg>
+      {% if replay and replay.replays %}<svg class="gs-landing__replay-rings" data-gs-replay-rings viewBox="-100 -100 200 200" aria-hidden="true" hidden></svg>{% endif %}
     </div>
     <div class="gs-landing__scrim" aria-hidden="true"></div>
     <div class="gs-landing__hero-copy">

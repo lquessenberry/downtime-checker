@@ -1418,3 +1418,7 @@ html.gs-landing-html .gs-portal-form input[type="submit"] {
     transform: none;
   }
 }
+
+.gs-landing__replay-rings[hidden] {
+  display: none;
+}
