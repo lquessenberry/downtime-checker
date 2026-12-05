@@ -364,7 +364,8 @@
     "cp-fukushima-2011-meltdown",
     "usgs-4-5-week",
     "census-places",
-    "alpr-cameras"
+    "alpr-cameras",
+    "shipwrecks"
    ],
    "landings": [
     "global-status",
@@ -620,7 +621,8 @@
     "cp-global-nuclear-detonations",
     "cp-global-nuclear-nightmares-hibakusha",
     "cp-global-plate-tectonics",
-    "census-places"
+    "census-places",
+    "shipwrecks"
    ],
    "landings": [
     "nuclear",

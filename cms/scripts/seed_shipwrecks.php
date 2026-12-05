@@ -3,14 +3,15 @@
 /**
  * @file
  * Seed the shipwrecks layer and its three sources into the running CMS from the
- * checked-in seed files, then tag nothing (persona tags come from drush gs:persona:seed --relink).
+ * checked-in seed files, and add a short mention on the skies landing (only if that
+ * body is still the seeded text). Persona tags come from drush gs:persona:seed --relink.
  *
  * Why not migrate:import --group=gs_seed: that import creates every seed row that has no migrate map entry, and
  * rows made by seed scripts (aviation, census, ALPR) have none, so it would duplicate them. This script touches only the
  * shipwrecks key and is idempotent: running it again updates the same rows.
  *
  * Usage: drush php:script scripts/seed_shipwrecks.php
- * Then:  drush gs:persona:seed --relink && drush gs:export
+ * Then:  drush gs:persona:seed --relink && drush gs:export && drush cr
  */
 
 declare(strict_types=1);
@@ -107,6 +108,34 @@ foreach ($layerRows as $r) {
     $node->save();
   }
 }
+
+// Skies landing: add a short shipwrecks mention. Only when the node still has the
+// seeded text (including the NTSB line), so an editor's own wording is never overwritten.
+$refresh = function (string $type, string $key, string $field, string $old, string $new) use ($nodes, &$out): void {
+  $found = $nodes->loadByProperties(['type' => $type, 'field_machine_name' => $key]);
+  $n = $found ? reset($found) : NULL;
+  if (!$n) {
+    return;
+  }
+  $cur = (string) $n->get($field)->value;
+  if ($cur === $new) {
+    return;
+  }
+  if ($cur !== $old) {
+    $out[] = "left $type $key $field alone (edited)";
+    return;
+  }
+  $n->set($field, $new);
+  $n->save();
+  $out[] = "updated $type $key $field";
+};
+$landingOld = "Who is moving, and where the signals break. Aircraft, ships, GPS interference and conflict theaters, with the sources named.\n\n## On this globe\n- Aircraft broadcasting ADS-B\n- Ships reporting AIS\n- GPS interference seen by aircraft\n- Conflict theaters and mapped military bases\n- Aircraft accidents and incidents since 1962, with a time slider (NTSB)\n\n## Credits\nadsb.lol (ODbL), Open Waters AIS, GPSInterference.com, CFR Global Conflict Tracker, OpenStreetMap, NTSB aviation accident database (public domain).";
+$landingNew = str_replace(
+  ["- Aircraft accidents and incidents since 1962, with a time slider (NTSB)\n\n## Credits\n", "NTSB aviation accident database (public domain)."],
+  ["- Aircraft accidents and incidents since 1962, with a time slider (NTSB)\n- Charted shipwrecks in US waters and worldwide; year sunk is shown only where a source records it\n\n## Credits\n", "NTSB aviation accident database (public domain), NOAA ENC Direct (public domain), NOAA AWOIS via MarineCadastre.gov (CC0), Wikidata (CC0)."],
+  $landingOld
+);
+$refresh('gs_landing_page', 'skies', 'field_body_md', $landingOld, $landingNew);
 
 \Drupal::service('gs_core.export_scheduler')->markDirty();
 foreach ($out as $line) {

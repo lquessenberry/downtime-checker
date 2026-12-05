@@ -1,7 +1,8 @@
 """Shipwrecks layer: seed rows, kind enum in schema/config, update hook. Run: python3 -m unittest cms/scripts/test_shipwrecks_seed.py"""
 import json, re, unittest
 from pathlib import Path
-M = Path(__file__).resolve().parents[1] / "web/modules/custom/gs_core"
+CMS = Path(__file__).resolve().parents[1]
+M = CMS / "web/modules/custom/gs_core"
 
 class T(unittest.TestCase):
     def test_layer_row(self):
@@ -23,6 +24,24 @@ class T(unittest.TestCase):
         self.assertIn('"shipwrecks"', (M / "schema/registry.schema.json").read_text())
         self.assertIn("value: shipwrecks", (M / "config/install/field.storage.node.field_layer_kind.yml").read_text())
         self.assertIn('"shipwrecks"', (M.parents[3] / "scripts/build_config.py").read_text())
+
+    def test_personas_and_skies_landing(self):
+        personas = {p["id"]: p for p in json.loads((CMS / "web/modules/custom/gs_persona/seed/personas.json").read_text())["items"]}
+        for pid in ("newsroom-researcher", "civics-geography-teacher"):
+            self.assertIn("shipwrecks", personas[pid]["layers"], pid)
+        for pid in ("storm-spotter", "otr-trucker", "radio-mesh-operator", "prepared-household"):
+            self.assertNotIn("shipwrecks", personas[pid]["layers"], pid)
+        land = {x["id"]: x for x in json.loads((CMS / "web/modules/custom/gs_marketing/seed/landings.json").read_text())["items"]}["skies"]
+        self.assertIn("Charted shipwrecks", land["body"])
+        self.assertIn("year sunk is shown only where a source records it", land["body"])
+        self.assertIn("NOAA ENC Direct", land["body"])
+        self.assertIn("Wikidata (CC0)", land["body"])
+        self.assertIn("NTSB", land["body"])  # keep the existing aviation mention
+        self.assertIsNone(re.search(r"osint", land["body"], re.I))
+        php = (CMS / "scripts/seed_shipwrecks.php").read_text()
+        self.assertIn("left $type $key $field alone (edited)", php)
+        self.assertIn("Charted shipwrecks in US waters and worldwide", php)
+
     def test_update_hook_number_is_unique(self):
         nums = re.findall(r"function gs_core_update_(\d+)\(", (M / "gs_core.install").read_text())
         self.assertEqual(len(nums), len(set(nums)))
