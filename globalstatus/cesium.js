@@ -1287,7 +1287,8 @@ function guardCameraFinite(viewer) {
 const FAR_START = 3500000; // m above the ground
 const FAR_FULL = 9000000;
 const FAR_MID = 1500000;
-const far = { flightUntil: 0, free: null, freeAt: 0 };
+const FAR_KEEP = 100000; // zooming out above this keeps the camera over the same spot
+const far = { flightUntil: 0, free: null, freeAt: 0, zoomUntil: 0, zoomHeld: false, prev: null };
 // Panels that sit over the map. Each one that hugs an edge narrows the free area.
 const FAR_PANELS = ["#welcome:not([hidden]) .welcome-card", "#hz-hud:not([hidden])", "#effects-hud:not([hidden])",
   "#effects-results:not([hidden])", "#view-settings:not(.is-closed)"];
@@ -1346,6 +1347,54 @@ function initFarView(viewer) {
     return flyTo(o);
   };
   const tmp = { d0: new Cesium.Cartesian3(), u0: new Cesium.Cartesian3(), r0: new Cesium.Cartesian3(), d: new Cesium.Cartesian3(), u: new Cesium.Cartesian3(), t: new Cesium.Cartesian3() };
+  // Zooming out keeps the globe where the visitor left it. Cesium zooms along the ray
+  // through the cursor (or along the tilt), so a zoom-out from an off-center cursor or a
+  // tilted view slides the camera sideways over the Earth. The view then looks like the
+  // globe turned by itself, and zooming back in lands somewhere else. From FAR_KEEP (100 km) up,
+  // while the visitor is zooming (wheel, pinch, right or middle drag), each frame's
+  // sideways slide is undone so the camera only moves straight up over the same spot.
+  // Zooming in, panning, flights and the zoom slider are left alone.
+  const zoomHold = (ms) => { far.zoomUntil = Math.max(far.zoomUntil, performance.now() + ms); };
+  const canvasEl = viewer.scene.canvas;
+  canvasEl.addEventListener("wheel", () => zoomHold(1200), { capture: true, passive: true });
+  canvasEl.addEventListener("touchstart", (e) => { if (e.touches && e.touches.length >= 2) { far.zoomHeld = true; zoomHold(1200); } }, { capture: true, passive: true });
+  const touchEnd = (e) => { if (far.zoomHeld && (!e.touches || e.touches.length < 2)) { far.zoomHeld = false; zoomHold(1200); } };
+  canvasEl.addEventListener("touchend", touchEnd, { capture: true, passive: true });
+  canvasEl.addEventListener("touchcancel", touchEnd, { capture: true, passive: true });
+  canvasEl.addEventListener("pointerdown", (e) => { if (e.pointerType !== "touch" && e.button > 0) far.zoomHeld = true; }, { capture: true, passive: true });
+  window.addEventListener("pointerup", (e) => { if (e.pointerType !== "touch" && e.button > 0 && far.zoomHeld) { far.zoomHeld = false; zoomHold(1200); } }, { capture: true, passive: true });
+  viewer.scene.preRender.addEventListener(() => {
+    const prev = far.prev;
+    far.prev = null;
+    if (performance.now() < far.flightUntil || cam._currentFlight) return;
+    if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+    const now = cam.positionCartographic;
+    if (!now || !Number.isFinite(now.height) || !Number.isFinite(now.longitude) || !Number.isFinite(now.latitude)) return;
+    let lon = now.longitude, lat = now.latitude;
+    const zooming = far.zoomHeld || performance.now() < far.zoomUntil;
+    if (zooming && prev && now.height > FAR_KEEP && now.height > prev.height * 1.0005 && !(typeof earthZoom !== "undefined" && earthZoom.dragging)) {
+      if (Math.abs(lon - prev.longitude) + Math.abs(lat - prev.latitude) > 1e-9) {
+        // Turn the view with the slide: carry the aim and "up" from the old spot to the
+        // new one, so heading and tilt stay exactly as they were (no heading read-back).
+        const E = Cesium.Ellipsoid.WGS84;
+        const n1 = E.geodeticSurfaceNormal(cam.positionWC, new Cesium.Cartesian3());
+        const n0 = E.geodeticSurfaceNormal(Cesium.Cartesian3.fromRadians(prev.longitude, prev.latitude, 0), new Cesium.Cartesian3());
+        const axis = Cesium.Cartesian3.cross(n1, n0, new Cesium.Cartesian3());
+        const sinA = Cesium.Cartesian3.magnitude(axis);
+        if (sinA > 1e-12) {
+          const ang = Math.atan2(sinA, Cesium.Cartesian3.dot(n1, n0));
+          const rot = Cesium.Matrix3.fromQuaternion(Cesium.Quaternion.fromAxisAngle(Cesium.Cartesian3.divideByScalar(axis, sinA, axis), ang));
+          const dir = Cesium.Matrix3.multiplyByVector(rot, cam.directionWC, new Cesium.Cartesian3());
+          const up = Cesium.Matrix3.multiplyByVector(rot, cam.upWC, new Cesium.Cartesian3());
+          if ([dir.x, dir.y, dir.z, up.x, up.y, up.z].every(Number.isFinite)) {
+            lon = prev.longitude; lat = prev.latitude;
+            cam.setView({ destination: Cesium.Cartesian3.fromRadians(lon, lat, now.height), orientation: { direction: dir, up: up }, endTransform: Cesium.Matrix4.IDENTITY });
+          }
+        }
+      }
+    }
+    far.prev = { height: now.height, longitude: lon, latitude: lat };
+  });
   viewer.scene.preRender.addEventListener(() => {
     if (performance.now() < far.flightUntil) return;
     if (viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
