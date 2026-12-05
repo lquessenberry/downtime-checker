@@ -48,6 +48,8 @@ for (const [vp, size, mobile] of vps) {
     assert.match(txt, /Jonesboro/); assert.match(txt, /78,576/); assert.match(txt, /Craighead County/); assert.match(txt, /data\.census\.gov\/profile\?g=1600000US0535710/);
   });
   await page.screenshot({ path: `${out}/jonesboro-card-${vp}.png` });
+  await fly(view(-90.58, 35.93, 75000)); await page.waitForTimeout(8000);
+  await page.screenshot({ path: `${out}/craighead-cdps-${vp}.png` });
   await step('type filter hides CDPs; population filter narrows matches', async () => {
     const n = await page.evaluate(async () => {
       const S = window.GsaCensusPlaces._state; const all = S.matched;
