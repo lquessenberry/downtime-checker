@@ -53,7 +53,8 @@
     "sheriff",
     "uspop",
     "airquality",
-    "disease"
+    "disease",
+    "census-places"
    ],
    "landings": [
     "live-map",
@@ -264,7 +265,8 @@
     "aircraft",
     "ships",
     "tfr",
-    "delays"
+    "delays",
+    "census-places"
    ],
    "landings": [
     "live-map",
@@ -359,7 +361,8 @@
     "cp-global-nuclear-detonations",
     "cp-chernobyl-1986-meltdown",
     "cp-fukushima-2011-meltdown",
-    "usgs-4-5-week"
+    "usgs-4-5-week",
+    "census-places"
    ],
    "landings": [
     "global-status",
@@ -614,7 +617,8 @@
     "aurora",
     "cp-global-nuclear-detonations",
     "cp-global-nuclear-nightmares-hibakusha",
-    "cp-global-plate-tectonics"
+    "cp-global-plate-tectonics",
+    "census-places"
    ],
    "landings": [
     "nuclear",
@@ -696,7 +700,8 @@
     "jamming",
     "cp-global-space-centers-launch-sites",
     "cp-global-radio-telescopes",
-    "sdr-sat"
+    "sdr-sat",
+    "ntsb-aviation-accidents"
    ],
    "landings": [
     "skies",
@@ -1375,7 +1380,8 @@
     "sheriff",
     "fire",
     "hospitals",
-    "livecams-uscity"
+    "livecams-uscity",
+    "census-places"
    ],
    "landings": [
     "live-map",

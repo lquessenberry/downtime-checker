@@ -72,6 +72,8 @@
               "arcgis-image",
               "shapes",
               "lines",
+              "aviation-history",
+              "census-places",
               "shipwrecks"
             ]
           },

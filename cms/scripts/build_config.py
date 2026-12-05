@@ -34,6 +34,8 @@ LIST = {
                    ("points", "Live points"), ("lines", "Lines"), ("shapes", "Shapes"),
                    ("community", "Community feed"), ("livecams", "Live cams"), ("sdr-local", "Local SDR"),
                    ("simulator", "Simulator"), ("pins", "History pins"), ("news", "Live news"),
+                   ("aviation-history", "Aviation accidents over time"),
+                   ("census-places", "Census places (cities, towns, unincorporated communities)"),
                    ("shipwrecks", "Shipwrecks (tiled map layer)")],
     "sensitivity": [("none", "None"), ("crime", "Crime (opt-in, county level)"),
                     ("designation", "Designation (opt-in, designator named)"), ("firearms", "Firearms"),
