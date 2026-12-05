@@ -16,10 +16,14 @@
   const CLUSTER_PX = 64;
   const UNCLUSTER_M = 120000;
   const DEFAULT_SCALE = 2.4;
-  const DEFAULT_MIN_RANGE = 12000;
+  const DEFAULT_MIN_RANGE = 3000;
+  // Pins closer together than this share one spot: zooming cannot pull them apart.
+  const SAME_SPOT_DEG = 0.0001; // about 11 m
+  const SAME_SPOT_M = 150;
   const DEFAULT_DURATION = 0.8;
 
   function C() { return root.Cesium; }
+  const binds = []; // each bound layer's moveEnd redraw
 
   function cellSize(viewer, opts) {
     if (!viewer) return 10;
@@ -38,9 +42,10 @@
   // Each group keeps its member items so zoom-to-fit can frame them.
   function group(items, cell) {
     const listItems = items || [];
-    if (!cell) {
-      return listItems.map((it) => ({ n: 1, lat: it.lat, lon: it.lon, members: [it], first: it, cy: it.lat, cx: it.lon }));
-    }
+    // Fully zoomed in (no cell), pins that sit on the same spot still bundle into one
+    // pin with a count, so none hides under another. The tap then opens a list.
+    const tiny = !cell;
+    if (tiny) cell = SAME_SPOT_DEG;
     const cells = new Map();
     for (const c of listItems) {
       const k = Math.floor(c.lat / cell) + ":" + Math.floor(c.lon / cell);
@@ -53,7 +58,7 @@
     }
     const list = Array.from(cells.values());
     for (const g of list) { g.cy = g.lat / g.n; g.cx = g.lon / g.n; }
-    if (list.length > 1500) return list;
+    if (tiny || list.length > 1500) return list;
     list.sort((a, b) => b.n - a.n);
     const kept = [];
     const near = cell * 0.9;
@@ -113,6 +118,8 @@
     const Cesium = C();
     const pts = cartesiansOf(members);
     if (!pts.length) return false;
+    // Redraw right when the flight lands so bundles split at once.
+    const landed = () => { for (let i = 0; i < binds.length; i += 1) { try { binds[i](); } catch (e) { /* a layer's redraw failed */ } } };
     const duration = (opts && opts.duration != null) ? opts.duration : DEFAULT_DURATION;
     const scale = (opts && opts.scale) || DEFAULT_SCALE;
     const minRange = (opts && opts.minRange) || DEFAULT_MIN_RANGE;
@@ -120,7 +127,7 @@
       const carto = Cesium.Cartographic.fromCartesian(pts[0]);
       viewer.camera.flyTo({
         destination: Cesium.Cartesian3.fromRadians(carto.longitude, carto.latitude, Math.max(minRange, 25000)),
-        duration,
+        duration, complete: landed,
       });
       return true;
     }
@@ -130,9 +137,31 @@
     const range = Math.max(sphere.radius * scale, minRange);
     viewer.camera.flyToBoundingSphere(sphere, {
       duration,
+      complete: landed,
       offset: new Cesium.HeadingPitchRange(heading, -Math.PI / 2, range),
     });
     return true;
+  }
+
+  // Radius in metres of the smallest sphere around the members.
+  function spreadM(members) {
+    const Cesium = C();
+    const pts = cartesiansOf(members);
+    if (pts.length < 2) return 0;
+    const sphere = Cesium.BoundingSphere.fromPoints(pts);
+    return sphere && Number.isFinite(sphere.radius) ? sphere.radius : 0;
+  }
+
+  // A layer registers a list opener here (GsaCluster.onSameSpot = fn(hit, members)).
+  // It runs when a tapped bundle sits on one spot, where zooming cannot split it.
+  function activate(viewer, hit) {
+    const members = hit.members && hit.members.length ? hit.members : [{ lat: hit.lat, lon: hit.lon }];
+    if (members.length > 1 && spreadM(members) < SAME_SPOT_M) {
+      zoomToFit(viewer, members, { minRange: 2500 });
+      if (typeof root.GsaCluster.onSameSpot === "function") root.GsaCluster.onSameSpot(hit, members);
+      return true;
+    }
+    return zoomToFit(viewer, members);
   }
 
   function pickCluster(position, viewer) {
@@ -150,8 +179,7 @@
   function handleClick(position, viewer) {
     const hit = pickCluster(position, viewer);
     if (!hit) return false;
-    const members = hit.members && hit.members.length ? hit.members : [{ lat: hit.lat, lon: hit.lon }];
-    return zoomToFit(viewer, members);
+    return activate(viewer, hit);
   }
 
   function bind(opts) {
@@ -245,6 +273,15 @@
       if (v.scene.requestRender) v.scene.requestRender();
     }
 
+    // Horizon test on a point raised a little, so pins on hills or near the edge of a
+    // tilted view are not dropped while their ground is still in sight.
+    const liftTmp = {};
+    function lifted(occ, p) {
+      const Cesium = C();
+      const len = Cesium.Cartesian3.magnitude(p);
+      return occ.isPointVisible(Cesium.Cartesian3.multiplyByScalar(p, 1 + 4000 / (len || 6378137), liftTmp.v || (liftTmp.v = new Cesium.Cartesian3())));
+    }
+
     function cullNow() {
       const v = viewerOf();
       if (!v) return;
@@ -255,11 +292,11 @@
       st.prims.forEach((p) => {
         for (let i = 0, n = p.points.length; i < n; i += 1) {
           const q = p.points.get(i);
-          q.show = flat || occ.isPointVisible(q.position);
+          q.show = flat || lifted(occ, q.position);
         }
         for (let i = 0, n = p.labels.length; i < n; i += 1) {
           const q = p.labels.get(i);
-          q.show = flat || occ.isPointVisible(q.position);
+          q.show = flat || lifted(occ, q.position);
         }
       });
     }
@@ -306,6 +343,7 @@
       for (const key of Array.from(st.prims.keys())) remove(key);
     }
 
+    binds.push(onMoveEnd);
     return { draw, pick, cull: cullNow, onFrame, onMoveEnd, attach, markDirty, remove, removeAll, primsOf: (key) => st.prims.get(key) };
   }
 
@@ -315,6 +353,7 @@
     tag,
     isCluster,
     zoomToFit,
+    activate,
     handleClick,
     pickCluster,
     bind,
