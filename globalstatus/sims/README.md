@@ -173,3 +173,9 @@ all fall inside their ranges.
 Outside the US the same rates are applied to local population; building types and warning systems differ,
 which the card's disclaimer notes. To rebuild `tornado.json`, use `scripts/sims/tornado_calibration/` (download the SPC CSV first; the
 exposure step queries the NASA SEDAC service gently and takes about 45 minutes).
+
+### Tornado Simulator: drawn paths, counters and look
+
+- **Drawing a path.** The first click sets the touchdown. More clicks add bend points. A double-click (or double-tap), or the Finish path button, sets lift-off. Undo point removes the last point, and Clear starts over. The track is a centripetal Catmull-Rom curve through the points (computed on a flat plane centred on the touchdown, so distances are true), resampled evenly, with a small natural wobble. Path length ÷ forward speed sets the time on the ground, so the time slider is read-only while a drawn path is active. With only a touchdown, the older click-plus-heading mode still works. Deaths, injuries and damage use the curved swath, split into up to 24 pieces along it.
+- **Counters.** Deaths and injuries always show as a range. When the lookup is still running they read "Estimating…", when the population service does not answer they read "Unavailable" (with a retry button), and when fewer than one death is expected they read "0–1" or "Under 1" with the chance of any death. A compact label under the moving tornado repeats deaths, injuries and damage.
+- **Look.** The tornado is a procedural sprite (rain curtain, wall cloud, funnel built from many soft noisy puffs, dust skirt, orbiting and lofted debris) baked into a few looping frames at run start. No imagery is copied. Phones bake fewer, smaller frames with fewer particles, and draw at a lower rate.
