@@ -126,6 +126,72 @@ if ($node->hasField('field_data_mode')) {
 $node->save();
 $out[] = "$action layer ntsb-aviation-accidents nid=" . $node->id();
 
+
+// Skies landing and skies demo: add the aviation lines. Only when the node still has the
+// original seeded text, so an editor's own wording is never overwritten.
+$refresh = function (string $type, string $key, string $field, string $old, string $new) use ($nodes, &$out): void {
+  $found = $nodes->loadByProperties(['type' => $type, 'field_machine_name' => $key]);
+  $n = $found ? reset($found) : NULL;
+  if (!$n) {
+    return;
+  }
+  $cur = (string) $n->get($field)->value;
+  if ($cur === $new) {
+    return;
+  }
+  if ($cur !== $old) {
+    $out[] = "left $type $key $field alone (edited)";
+    return;
+  }
+  $n->set($field, $new);
+  $n->save();
+  $out[] = "updated $type $key $field";
+};
+$landingOld = "Who is moving, and where the signals break. Aircraft, ships, GPS interference and conflict theaters, with the sources named.\n\n## On this globe\n- Aircraft broadcasting ADS-B\n- Ships reporting AIS\n- GPS interference seen by aircraft\n- Conflict theaters and mapped military bases\n\n## Credits\nadsb.lol (ODbL), Open Waters AIS, GPSInterference.com, CFR Global Conflict Tracker, OpenStreetMap.";
+$landingNew = str_replace(
+  ["- Conflict theaters and mapped military bases\n\n## Credits\n", "OpenStreetMap."],
+  ["- Conflict theaters and mapped military bases\n- Aircraft accidents and incidents since 1962, with a time slider (NTSB)\n\n## Credits\n", "OpenStreetMap, NTSB aviation accident database (public domain)."],
+  $landingOld
+);
+$refresh('gs_landing_page', 'skies', 'field_body_md', $landingOld, $landingNew);
+$demoStepsOld = "aircraft | Aircraft | kind=0 | 0, 30, 1 | A sample of {count} aircraft from the cached feed; {down} squawking an emergency.\nmil | Military aircraft | kind=1 | -40, 40, 1.4 | {count} military aircraft broadcasting a position.\njamming | GPS interference | kind=2 | 35, 42, 4 | {count} areas where aircraft report degraded GPS, {down} at 50% or more.\ndelays | Airport delays | kind=3 | -97, 38, 3.2 | {count} US airports with delays or programs in effect.";
+$demoStepsNew = $demoStepsOld . "\naccidents | NTSB accidents | kind=4 | -97, 38, 3.2 | {count} fatal or serious-injury accidents from the latest year of the NTSB database, {down} fatal.";
+$refresh('gs_demo', 'skies', 'field_demo_steps', $demoStepsOld, $demoStepsNew);
+$demoBodyOld = 'Aircraft, military traffic, GPS interference and airport delays from the cached feeds, swept across the map.';
+$demoBodyNew = 'Aircraft, military traffic, GPS interference, airport delays and NTSB aircraft accidents from the cached feeds and the baked accident history, swept across the map.';
+$refresh('gs_demo', 'skies', 'field_body_md', $demoBodyOld, $demoBodyNew);
+
+// Record the rows this script created in the seed migrations' id maps, so gs_providers,
+// gs_sources and gs_layers read as fully processed. Without it, "migrate:import
+// --group=gs_wiring" stops with "Missing migrations gs_sources" (gs_wiring_jobs requires
+// gs_sources to be complete). A plain migrate:import of those groups would otherwise
+// also create duplicate nodes for rows that already exist.
+$mm = \Drupal::service('plugin.manager.migration');
+$idmapNote = function (string $migration, string $idName, array $keys, array $nidByKey) use ($mm, &$out): void {
+  try {
+    $m = $mm->createInstance($migration);
+  }
+  catch (\Throwable $e) {
+    $out[] = "idmap: $migration not available";
+    return;
+  }
+  if (!$m) {
+    return;
+  }
+  $map = $m->getIdMap();
+  foreach ($keys as $k) {
+    if (!isset($nidByKey[$k]) || $map->lookupDestinationIds([$idName => $k])) {
+      continue;
+    }
+    $row = new \Drupal\migrate\Row([$idName => $k], [$idName => ['type' => 'string']]);
+    $map->saveIdMapping($row, [$nidByKey[$k]], \Drupal\migrate\Plugin\MigrateIdMapInterface::STATUS_IMPORTED);
+    $out[] = "idmap: $migration $k";
+  }
+};
+$idmapNote('gs_providers', 'id', ['prov-ntsb'], $providerNids);
+$idmapNote('gs_sources', 'id', array_keys($sourceNids), $sourceNids);
+$idmapNote('gs_layers', 'key', ['ntsb-aviation-accidents'], ['ntsb-aviation-accidents' => (int) $node->id()]);
+
 \Drupal::service('gs_core.export_scheduler')->markDirty();
 foreach ($out as $line) {
   echo $line, PHP_EOL;
