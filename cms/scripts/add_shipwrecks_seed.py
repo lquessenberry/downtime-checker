@@ -26,19 +26,19 @@ LAYER = {
 }
 SOURCES = [
     {"id": "build-shipwrecks-enc", "label": "NOAA ENC Direct wreck points and areas (all scale bands)", "provider": "NOAA Office of Coast Survey",
-     "endpoint": "https://encdirect.noaa.gov/arcgis/rest/services/encdirect/", "access_mode": "static_build", "cadence_seconds": 86400,
-     "license": "US Government work (public domain)", "storage": "globalstatus/layers-data/shipwrecks/ (tiles); daily server-side refresh cache",
+     "endpoint": "https://encdirect.noaa.gov/arcgis/rest/services/encdirect/", "access_mode": "static_build", "cadence_seconds": 0,
+     "license": "US Government work (public domain)", "storage": "globalstatus/layers-data/shipwrecks/ (tiles)",
      "auth": "none", "docs": "https://nauticalcharts.noaa.gov/learn/encdirect/",
-     "notes": "Fetched server side at most once a day, never from a visitor's browser. Not for navigation.", "provider_id": "", "layers_ref": [{"id": "shipwrecks"}]},
+     "notes": "Fetched by the build script and baked into static tiles (NOAA updates ENC Direct weekly; a daily server-side refresh is not built yet). The browser never calls NOAA. Not for navigation.", "provider_id": "", "layers_ref": [{"id": "shipwrecks"}]},
     {"id": "build-shipwrecks-awois", "label": "NOAA AWOIS wrecks via MarineCadastre.gov Wrecks and Obstructions", "provider": "NOAA OCM / Office of Coast Survey (MarineCadastre.gov)",
      "endpoint": "https://hifld.publicenvirodata.org/collections/hifld/datasets/wrecks-and-obstructions-1", "access_mode": "static_build", "cadence_seconds": 0,
      "license": "CC0 (data.gov); NOAA public domain", "storage": "globalstatus/layers-data/shipwrecks/ (tiles)", "auth": "none",
      "docs": "https://www.fisheries.noaa.gov/inport/item/70439",
      "notes": "AWOIS was retired by NOAA in 2016; only its wreck records are used, served by the PEDP HIFLD Next mirror curated by the MarineCadastre.gov team.", "provider_id": "", "layers_ref": [{"id": "shipwrecks"}]},
     {"id": "build-shipwrecks-wikidata", "label": "Wikidata shipwrecks with coordinates", "provider": "Wikimedia Foundation (Wikidata)",
-     "endpoint": "https://query.wikidata.org/sparql", "access_mode": "static_build", "cadence_seconds": 86400, "license": "CC0",
+     "endpoint": "https://query.wikidata.org/sparql", "access_mode": "static_build", "cadence_seconds": 0, "license": "CC0",
      "storage": "globalstatus/layers-data/shipwrecks/ (tiles)", "auth": "none", "docs": "https://www.wikidata.org/wiki/Wikidata:Licensing",
-     "notes": "Fetched server side at most once a day. Year sunk is taken only from dated shipwrecking, sinking or scuttling events.", "provider_id": "prov-wikimedia", "layers_ref": [{"id": "shipwrecks"}]},
+     "notes": "Fetched by the build script and baked into static tiles; the browser never calls Wikidata. Year sunk is taken only from dated shipwrecking, sinking or scuttling events.", "provider_id": "prov-wikimedia", "layers_ref": [{"id": "shipwrecks"}]},
 ]
 
 
