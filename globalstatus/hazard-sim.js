@@ -301,6 +301,8 @@
       if (!b) return;
       ev.preventDefault();
       var mode = b.getAttribute("data-sim-toggle");
+      // The Tornado Simulator (tornado-sim.js) has its own panel.
+      if (mode === "tornado") { if (root.GsaTornadoSim) root.GsaTornadoSim.setActive(!root.GsaTornadoSim.isOn()); return; }
       setActive(mode, st.mode !== mode);
     });
   }
@@ -533,6 +535,7 @@
 
   // ------------------------------------------------------------------ cards (scroll, ×, no links)
   function hideHud() {
+    if (root.GsaTornadoSim && root.GsaTornadoSim.hideHud) root.GsaTornadoSim.hideHud();
     if (!st.mode) return;
     st.hudClosed = true;
     renderHud();
@@ -2320,11 +2323,14 @@
     });
   }
 
+  function tornadoOn() { return Boolean(root.GsaTornadoSim && root.GsaTornadoSim.isOn()); }
   function setActive(mode, on) {
+    if (mode === "tornado") { if (root.GsaTornadoSim) root.GsaTornadoSim.setActive(on); return; }
     if (MODES.indexOf(mode) === -1) return;
     mount();
     if (on) {
       if (st.mode && st.mode !== mode) deactivate();
+      if (tornadoOn()) root.GsaTornadoSim.setActive(false);
       // One simulator at a time: the Nuke Simulator also listens for globe taps.
       if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) {
         try { root.GsaMap.setLayer("effects", false); } catch (e) {}
@@ -2358,10 +2364,16 @@
     st.mode = null;
     requestRender();
   }
-  function clearAll() { if (st.mode) { deactivate(); render(); } }
-  function isOn(mode) { return mode ? st.mode === mode : Boolean(st.mode); }
+  // clearOwn: only Disease and Chemical & Biological. clearAll also turns off the Tornado Simulator.
+  function clearOwn() { if (st.mode) { deactivate(); render(); } }
+  function clearAll() { clearOwn(); if (root.GsaTornadoSim) root.GsaTornadoSim.clearAll(); }
+  function isOn(mode) {
+    if (mode === "tornado") return tornadoOn();
+    return mode ? st.mode === mode : Boolean(st.mode) || tornadoOn();
+  }
 
   function ownsPick(position) {
+    if (tornadoOn()) return root.GsaTornadoSim.ownsPick(position);
     var v = viewer();
     if (!st.mode || !v || !position) return false;
     var hits = drillHits(position);
@@ -2374,6 +2386,7 @@
 
   // Called by cesium.js on a globe tap after other pins had their chance.
   function handleClick(position) {
+    if (tornadoOn()) return root.GsaTornadoSim.handleClick(position);
     var v = viewer();
     if (!st.mode || !v || !position) return false;
     var it = current();
@@ -2454,6 +2467,7 @@
 
   function init(options) {
     ctx = options || ctx;
+    if (root.GsaTornadoSim) { try { root.GsaTornadoSim.init(options); } catch (e) { console.warn("Tornado Simulator init failed", e); } }
     mount();
     bindRail();
     render();
@@ -2467,6 +2481,7 @@
     setActive: setActive,
     isOn: isOn,
     clearAll: clearAll,
+    clearOwn: clearOwn,
     handleClick: handleClick,
     hideHud: hideHud,
     ownsPick: ownsPick,

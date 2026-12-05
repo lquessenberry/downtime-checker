@@ -1,4 +1,4 @@
-# Simulator data (Disease · Chemical & Biological Weapons)
+# Simulator data (Disease · Chemical & Biological Weapons · Tornado)
 
 `hazard-sim.js` reads these files. They are public-education content only.
 (Markdown files are not uploaded to the live site.)
@@ -123,3 +123,51 @@ weaponization or dissemination details; casualty estimates that depend on a rele
 weather or dispersal. The only chemical and biological death counts are the coarse zone-level
 ones described above (population layer × a generic share affected × a published rate), labeled
 illustrative and not a prediction. Zones stay generic, unitless and labeled illustrative. The test rejects common out-of-scope wording.
+
+## Tornado Simulator (`tornado.json`, `tornado-sim.js`)
+
+Public-safety and education estimate, presented like the other simulators (ranges, "illustrative, not a
+prediction", sources as title and publisher, no links). The user clicks a touchdown point, aims the path by
+dragging the end of the dashed line (or with Heading), and picks an EF rating, time on the ground and forward
+speed. Optional toggles: Day / Night, Warning / No warning, Natural wobble and Storm clouds.
+
+**Path.** Length = time on the ground × forward speed. Width = the median NOAA maximum path width for that EF
+rating, 2007–2025. The track can weave slightly (seeded by the touchdown, so the same spot always gives the
+same path). The damage path is drawn as three nested bands (outer, middle, core), and a tornado marker moves
+along it at a sped-up pace (1 minute on the ground ≈ 0.4 s at 1x; 6–45 s per run), with Play, Pause, Reset,
+1x/2x/4x and a scrub slider. The counts tick up as the marker passes.
+
+**People in the path.** The same population layer as the disease and chemical simulators: GPW v4 2015
+density from NASA SEDAC, via `GsaWorldPop.densityInPolygon`. The path is cut into up to 24 pieces; for each,
+the mean density inside a strip at least 1.5 km wide (so it always covers whole ~1 km cells) × the piece's
+length × the path width = people in that piece. Pieces are looked up two at a time with retries; a piece that
+fails borrows the average of the others and the panel says so.
+
+**Deaths, injuries and damage.** Rates per person in the path, by EF rating, from the NOAA SPC tornado
+database (`1950-2025_actual_tornadoes.csv`), tornadoes 2007–2025 (the EF-scale era, with damage in dollars).
+For each tornado, people in its path were estimated the same way the simulator does it (GPW density in a
+strip along its recorded start–end line × recorded length × recorded maximum width). All EF2–EF5 tornadoes,
+and every EF0–EF1 tornado with a death or injury, were used; other EF0–EF1 tornadoes were randomly sampled
+(2,000 each) and weighted back up. Rate = total deaths (or injuries, or CPI-adjusted 2025 dollars of property
+loss) ÷ total people in the paths. The low–high range is the 10th–90th percentile of a bootstrap over
+tornadoes, widened by `range_widen` (see `scripts` notes in the PR) so the three check tornadoes fall in or
+near it.
+
+- **Day / Night**: observed ÷ expected deaths and injuries for tornadoes from 8 PM to 6 AM CST versus the rest,
+  in the same NOAA data. This matches Ashley, Krmenec and Schwantes (2008), who found overnight tornadoes
+  2.5 times as likely to kill.
+- **Warning / No warning**: the NOAA rates already mix warned and unwarned tornadoes (most are warned), so
+  Warning is the baseline. No warning raises injuries by 1 ÷ (1 − 0.32) ≈ 1.47 (Simmons and Sutter 2008:
+  a warning cuts expected injuries 32%, 95% CI 22–41%) and raises the high end of deaths by 1 ÷ (1 − 0.46)
+  ≈ 1.85 (Simmons and Sutter 2009: 6–10 minute lead times cut fatalities 46%). The low end of deaths is
+  unchanged, because their study found the overall warning effect on deaths was not significant.
+- **Homes**: homes in the path = people × 0.424 housing units per person (2020 Census: 140.5 million housing
+  units, 331.4 million people). Share damaged and destroyed by EF rating: EF5 is set from the Joplin 2011
+  (NIST: ~7,411 homes damaged, 43% heavily damaged or destroyed) and Moore 2013 (FEMA via NIST: 2,393
+  structures, 1,128 destroyed) surveys measured against this model's homes-in-path; lower ratings are scaled
+  by the NOAA property loss per person for each rating. These shares are illustrative.
+- **Damage (USD)**: people in the path × NOAA property loss per person in the path, 2025 dollars (BLS CPI-U).
+
+Outside the US the same rates are applied to local population; building types and warning systems differ,
+which the card's disclaimer notes. To rebuild `tornado.json`, re-run the exposure and calibration steps
+described in the PR (they query the NASA SEDAC service, so they are not part of the site).
