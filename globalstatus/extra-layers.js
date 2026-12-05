@@ -124,6 +124,7 @@
     for (const note of document.querySelectorAll(`[data-xl-note="${key}"]`)) {
       if (!L) break;
       const imagery = /^(wmts|wms|arcgis|arcgis-image)$/.test(L.kind);
+      const ldr = loaders[L.kind];
       if (!s.on) { note.hidden = true; note.innerHTML = ""; }
       else {
         let html = "";
@@ -131,6 +132,7 @@
         if (L.desc) html += `<p>${esc(L.desc)}</p>`;
         if (L.note) html += `<p>${esc(L.note)}</p>`;
         if (s.info) html += `<p>${esc(s.info)}</p>`;
+        if (ldr && typeof ldr.noteHtml === "function" && s.ready) html += ldr.noteHtml(L, s, api);
         html += `<p class="gsx-credit">${esc(L.credit || "")}</p>`;
         if (imagery) {
           const v = Math.round((s.opacity == null ? (L.opacity || 0.75) : s.opacity) * 100);
