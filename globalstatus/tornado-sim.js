@@ -966,7 +966,7 @@
   // ------------------------------------------------------------------ sound
   // Alarm clip at touchdown; if the run outlasts it, the damage clip takes over and loops until lift-off, then fades out.
   // Audio stays at (almost) normal speed: faster playback only nudges the rate and the browser keeps the pitch.
-  var AUDIO_V = "20261205t5";
+  var AUDIO_V = "20261205t7";
   var AU = { alarm: null, dmg: null, active: "none", dirty: true, fade: 0, blocked: false, alarmLen: 12.9 };
   function audioEnsure() {
     if (AU.alarm) return;
