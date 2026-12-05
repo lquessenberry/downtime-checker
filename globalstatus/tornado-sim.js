@@ -720,8 +720,7 @@
     }
     if (st.marker) st.marker.show = fade > 0.01 && !FX.zoomHide;
   }
-  // Real-world size of the baked sprite: the dust skirt is a little wider than the damage path,
-  // so the funnel stays in proportion to the swath at every zoom.
+  // Real-world size of the baked sprite: the dust skirt is a little wider than the damage path.
   function fxWorldSize(run) {
     var w = Math.max(40, run.widthM) * 1.25;
     return { w: w, h: w * (FX.H / FX.W) };
@@ -734,6 +733,19 @@
     } catch (e) {}
     return mpp > 0 ? mpp : 0;
   }
+  function fxCamHeight() {
+    var v = viewer(), C = root.Cesium, h = 0;
+    try { h = C.Cartographic.fromCartesian(v.camera.position).height; } catch (e) {}
+    return h > 0 ? h : 0;
+  }
+  // ~70 px floor at city/regional zoom; ease down after 100 km and hide at 1,500–2,000 km.
+  var FX_MIN_PX = 70, FX_TAPER_M = 100000, FX_HIDE_0 = 1500000, FX_HIDE_1 = 2000000;
+  function fxMinPx(camH) {
+    if (!(camH > 0) || camH <= FX_TAPER_M) return FX_MIN_PX;
+    if (camH >= FX_HIDE_1) return 0;
+    var t = (camH - FX_TAPER_M) / (FX_HIDE_1 - FX_TAPER_M);
+    return FX_MIN_PX * (1 - t * t);
+  }
   function fxUpdate(now) {
     var run = st.run;
     if (!run || !FX.bbs.length) return;
@@ -743,10 +755,20 @@
     FX.worldW = sz.w; FX.worldH = sz.h;
     var mpp = fxMpp(p);
     FX.mpp = mpp;
-    // Unfaded sprite height in pixels. Hide (and fade) when it would be a few pixels or less.
-    var px = mpp > 0 ? sz.h / mpp : 0;
-    FX.px = px;
-    var distFade = !px ? 1 : px <= 2 ? 0 : px < 8 ? (px - 2) / 6 : 1;
+    var camH = fxCamHeight();
+    FX.camH = camH;
+    var realPx = mpp > 0 ? sz.h / mpp : 0;
+    var floorPx = fxMinPx(camH);
+    // Displayed height in pixels: real-world size up close, at least ~70 px at city/regional zoom.
+    var px = Math.max(realPx, floorPx);
+    FX.px = px; FX.realPx = realPx;
+    var distFade = 1;
+    if (camH >= FX_HIDE_1 || px <= 2) distFade = 0;
+    else if (px < 8) distFade = (px - 2) / 6;
+    else if (camH >= FX_HIDE_0) {
+      var u = Math.min(1, (camH - FX_HIDE_0) / (FX_HIDE_1 - FX_HIDE_0));
+      distFade = 1 - u * u * (3 - 2 * u);
+    }
     FX.zoomHide = distFade <= 0;
     applyCloudFade(fade);
     var N = FX.bbs.length;
@@ -760,11 +782,14 @@
       var on = i === idx;
       if (FX.bbs[i].show !== on) FX.bbs[i].show = on;
     }
+    // Inflate the meter size when the floor is in effect, so sizeInMeters still applies.
+    var drawH = mpp > 0 ? px * mpp : sz.h;
+    var drawW = drawH * (FX.W / FX.H);
     var b = FX.bbs[idx], C = root.Cesium;
     b.position = pos;
     b.sizeInMeters = true;
-    b.width = sz.w;
-    b.height = sz.h;
+    b.width = drawW;
+    b.height = drawH;
     b.scale = fade;
     b.color = C.Color.WHITE.withAlpha(fade * distFade);
     // The sprite's ground contact is above its bottom edge (the dust skirt hangs below it): drop it to the ground point.
@@ -777,8 +802,8 @@
     if (st.marker && st.marker.billboard) {
       var mb = st.marker.billboard;
       mb.sizeInMeters = true;
-      mb.width = sz.w;
-      mb.height = sz.h;
+      mb.width = drawW;
+      mb.height = drawH;
       mb.scale = fade;
     }
   }
@@ -1819,7 +1844,7 @@
         pathOn: st.drawChunks ? st.drawChunks.filter(function (c) { return c.shown; }).length : 0,
         funnel: (function () { var fade = st.run && FX.bbs.length ? liftFade() : -1; return fade < 0 ? "none" : fade <= 0 ? "gone" : FX.zoomHide ? "hidden" : fade < 0.999 ? "fading" : "on"; })(),
         liftFade: st.run ? liftFade() : 1,
-        funnelPx: FX.px || 0, funnelM: FX.worldH || 0, zoomHide: Boolean(FX.zoomHide), mpp: FX.mpp || 0 };
+        funnelPx: FX.px || 0, funnelM: FX.worldH || 0, realPx: FX.realPx || 0, camH: Math.round(FX.camH || 0), zoomHide: Boolean(FX.zoomHide), mpp: FX.mpp || 0 };
     }
   };
 })(window);
