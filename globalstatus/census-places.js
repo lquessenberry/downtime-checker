@@ -332,7 +332,7 @@
       const facts = [fact("Type", "Named community (USGS GNIS), outside any Census place"), fact("County", esc(g.county)), fact("State", esc(g.ab)),
         fact("2020 population", "No Census count: not a Census place")].join("");
       const link = /^\d{1,9}$/.test(String(g.id)) ? `<span class="gs-cp-card"><a href="https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/${g.id}" target="_blank" rel="noopener noreferrer">USGS GNIS record</a></span>` : "";
-      return ["<dl class=\"nearby-facts gsx-facts\">" + facts + "</dl>", link, credit].map((x) => "<br>" + x).join("");
+      return ["<dl class=\"gs-cp-facts\">" + facts + "</dl>", link, credit].map((x) => "<br>" + x).join("");
     }
     const c = item.census || {};
     let p = null;
@@ -344,7 +344,7 @@
         loadState(st.st).catch(() => {});
         const facts = [fact("Type", esc(KIND[r[3]] || "Place")), fact("State", esc(st.name)), fact("2020 population", r[4] == null ? "Not counted for this boundary" : num(r[4])),
           fact("More detail", "Zoom in to load county, area and density")].join("");
-        return ["<dl class=\"nearby-facts gsx-facts\">" + facts + "</dl>", credit].map((x) => "<br>" + x).join("");
+        return ["<dl class=\"gs-cp-facts\">" + facts + "</dl>", credit].map((x) => "<br>" + x).join("");
       }
     }
     if (!p) return "";
@@ -360,7 +360,7 @@
       fact("GEOID", esc(geoid)),
     ].join("");
     const link = `<span class="gs-cp-card"><a href="https://data.census.gov/profile?g=1600000US${encodeURIComponent(geoid)}" target="_blank" rel="noopener noreferrer">Census profile (data.census.gov)</a></span>`;
-    return ["<dl class=\"nearby-facts gsx-facts\">" + facts + "</dl>", link, credit].map((x) => "<br>" + x).join("");
+    return ["<dl class=\"gs-cp-facts\">" + facts + "</dl>", link, credit].map((x) => "<br>" + x).join("");
   }
 
   // ------------------------------------------------------------ panel
@@ -378,17 +378,20 @@
 .gs-cp-credit{margin-top:4px;color:#8a9bab;font-size:11px}
 .gs-cp-min .gs-cp-body{display:none}
 .gs-cp-card a{color:#9cc0e6}
+.gs-cp-facts{display:block;margin:2px 0}.gs-cp-facts div{display:block;margin:1px 0}.gs-cp-facts dt{display:inline;color:var(--dim,#8a9bab)}.gs-cp-facts dt::after{content:": "}.gs-cp-facts dd{display:inline;margin:0;color:var(--text,#dfe8f1)}
 @media (max-width:600px){.gs-cp{bottom:8px;right:8px;padding:8px 10px;font-size:11px}.gs-cp-credit{display:none}}
 `;
   function popOpts(sel, none) {
     return POP_STEPS.map((n) => `<option value="${n}"${n === sel ? " selected" : ""}>${n === 0 ? none : num(n)}</option>`).join("");
   }
+  function injectCss() {
+    if (document.getElementById("gs-cp-css")) return;
+    const st = document.createElement("style");
+    st.id = "gs-cp-css"; st.textContent = CSS; document.head.appendChild(st);
+  }
   function ensurePanel() {
     if (S.panel) return S.panel;
-    if (!document.getElementById("gs-cp-css")) {
-      const st = document.createElement("style");
-      st.id = "gs-cp-css"; st.textContent = CSS; document.head.appendChild(st);
-    }
+    injectCss();
     const t = S.index.totals;
     const p = document.createElement("section");
     p.className = "gs-cp"; p.id = "gs-census-places-panel"; p.setAttribute("aria-label", "Census places filters");
@@ -415,6 +418,7 @@
       scheduleLayerRebuild(); scheduleUpdate();
     };
     p.addEventListener("change", apply);
+    if (root.matchMedia && root.matchMedia("(max-width:600px)").matches) p.classList.add("gs-cp-min");
     S.panel = p;
     return p;
   }
@@ -467,5 +471,5 @@
     pickAt, popupHtml,
   };
 
-  root.GsaCensusPlaces = { loader, popupHtml, pickAt, _state: S };
+  root.GsaCensusPlaces = { loader, popupHtml, pickAt, _state: S, _test: { decodeState, pip, passes, merc, mx } };
 })(window);
