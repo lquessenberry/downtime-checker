@@ -12,7 +12,8 @@
  *   points/shapes/lines           live-feeds-loader.js
  *
  * Pins are Cesium point primitives. Cards reuse the shared #selected card (close ×,
- * scrollable body) and are plain text only: no links of any kind.
+ * scrollable body) and are plain text only: no links of any kind, except a loader's
+ * own popupHtml (aviation-history: the event's official NTSB docket page).
  */
 (function (root) {
   // CMS export (cached by gs-cms-loader.js on an earlier visit) wins; bundled registry is the fallback.
@@ -60,6 +61,10 @@
       `<div class="gsx-note" data-xl-note="${esc(L.key)}" hidden></div>`;
   }
 
+  // The CMS calls the population group "population"; the page element is group-global-population.
+  const GROUP_ALIAS = { population: "global-population" };
+  function groupEl(gid) { return document.getElementById("group-" + gid) || (GROUP_ALIAS[gid] && document.getElementById("group-" + GROUP_ALIAS[gid])); }
+
   function buildSidebar() {
     for (const g of REG.newGroups) ensureGroup(g.id, g.label);
     const groups = new Map();
@@ -70,7 +75,7 @@
       subs.get(L.sub).push(L);
     }
     for (const [gid, subs] of groups) {
-      const g = document.getElementById("group-" + gid);
+      const g = groupEl(gid);
       if (!g) continue;
       const names = Array.from(subs.keys()).sort((a, b) => a.localeCompare(b));
       for (const name of names) {
@@ -273,6 +278,13 @@
       if (item && item._xl) item = item._xl; // GeoJSON entity
       if (item && item.xl && S(item.xlKey).on) return item;
     }
+    // Loaders that draw boundaries as map tiles resolve the click themselves (census-places).
+    for (const key of Object.keys(st)) {
+      if (!st[key].on) continue;
+      const L = byKey.get(key), ld = L && loaders[L.kind];
+      const hit = ld && ld.pickAt ? ld.pickAt(position) : null;
+      if (hit) return hit;
+    }
     return null;
   }
 
@@ -288,6 +300,9 @@
   function popupHtml(item, opts) {
     if (!(opts && opts.list)) lastShown = item;
     const L = byKey.get(item.xlKey) || {};
+    // A loader may draw its own card (aviation: one official NTSB docket link).
+    const own = loaders[L.kind];
+    if (own && own.popupHtml) return own.popupHtml(item, opts, api);
     const out = [];
     if (item.region) out.push(`<span class="gsx-card-region">${esc(item.region)}</span>`);
     if (item.era) out.push(`<span class="gsx-card-era">${esc(item.era)}</span>`);

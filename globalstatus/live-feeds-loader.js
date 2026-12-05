@@ -211,10 +211,34 @@
     },
   };
 
-  root.GsaLiveFeeds = { points, shapes, lines };
+  // CENSUS PLACES (cities, towns, unincorporated communities): census-places.js is fetched on first toggle only.
+  let cpScript = null;
+  function censusModule() {
+    if (root.GsaCensusPlaces) return Promise.resolve(root.GsaCensusPlaces.loader);
+    if (!cpScript) {
+      cpScript = new Promise((resolve, reject) => {
+        const el = document.createElement("script");
+        el.src = "/census-places.js?v=20261205cp1";
+        el.async = true;
+        el.onload = () => (root.GsaCensusPlaces ? resolve(root.GsaCensusPlaces.loader) : reject(new Error("places module missing")));
+        el.onerror = () => { cpScript = null; reject(new Error("could not load the places module")); };
+        document.head.appendChild(el);
+      });
+    }
+    return cpScript;
+  }
+  const censusPlaces = {
+    async add(L, s, api, token) { return (await censusModule()).add(L, s, api, token); },
+    remove(L, s, api) { if (root.GsaCensusPlaces) root.GsaCensusPlaces.loader.remove(L, s, api); },
+    popupHtml(item, opts, api) { return root.GsaCensusPlaces ? root.GsaCensusPlaces.popupHtml(item, opts, api) : ""; },
+    pickAt(position) { return root.GsaCensusPlaces ? root.GsaCensusPlaces.pickAt(position) : null; },
+  };
+
+  root.GsaLiveFeeds = { points, shapes, lines, censusPlaces };
   if (root.GsaExtraLayers) {
     root.GsaExtraLayers.register("points", points);
     root.GsaExtraLayers.register("shapes", shapes);
     root.GsaExtraLayers.register("lines", lines);
+    root.GsaExtraLayers.register("census-places", censusPlaces);
   }
 })(window);

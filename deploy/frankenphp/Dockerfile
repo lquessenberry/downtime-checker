@@ -28,7 +28,7 @@ RUN rm -f /app/public/vendor/cesium/index.js /app/public/vendor/cesium/index.cjs
           /app/public/dev-router.php /app/public/.htaccess /app/public/data/.htaccess /app/public/media/.htaccess \
  && find /app/public -type f \( -name '*.js' -o -name '*.json' -o -name '*.css' -o -name '*.html' -o -name '*.svg' -o -name '*.geojson' -o -name '*.webmanifest' \) \
       -not -path '/app/public/data/*' -size +1k \
-      -exec sh -c 'for f; do gzip -9 -k -f "$f"; brotli -q 11 -f -k "$f"; zstd -q -19 -f -k "$f"; done' _ {} + \
+      -exec sh -c 'for f; do gzip -9 -k -f "$f"; brotli -q 11 -f -k "$f"; case "$f" in */layers-data/places/*) ;; *) zstd -q -19 -f -k "$f";; esac; done' _ {} + \
  && chmod -R a+rX /app/share/rag /app/share/rag-model && rm -rf /app/share/rag/tests \
  && chmod +x /usr/local/bin/gsa-start \
  && adduser -D -H -u 10001 app \
