@@ -307,6 +307,8 @@
     p.id = "gs-alpr-panel";
     p.setAttribute("aria-label", "ALPR cameras panel");
     p.hidden = true;
+    // Phones start with the panel folded to its heading and the disclaimer, so the map stays in view.
+    if (root.matchMedia && root.matchMedia("(max-width:600px)").matches) p.classList.add("min");
     p.addEventListener("change", (e) => {
       const t = e.target;
       if (t.dataset && t.dataset.alprFilter) { S.filter[t.dataset.alprFilter] = t.checked; redraw(); }

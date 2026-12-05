@@ -33,6 +33,16 @@ async function run(vp, size, mobile) {
 
   const panel = page.locator('#gs-alpr-panel');
   await panel.waitFor({ state: 'visible' });
+  const setMin = async (min) => {
+    const isMin = await panel.evaluate((e) => e.classList.contains('min'));
+    if (isMin !== min) await panel.locator('[data-alpr-act="min"]').click();
+  };
+  if (mobile) {
+    assert.ok(await panel.evaluate((e) => e.classList.contains('min')), 'phone panel starts folded');
+    assert.match(await panel.innerText(), /blank area does not mean there are no cameras/i);
+    ok(vp + ' phone panel starts folded with the disclaimer showing');
+  }
+  await setMin(false);
   const text = await panel.innerText();
   assert.match(text, /community-mapped and incomplete/i);
   assert.match(text, /blank area does not mean there are no cameras/i);
@@ -58,6 +68,9 @@ async function run(vp, size, mobile) {
   ok(vp + ' Jonesboro view shows ' + near + ' mapped cameras');
   const pin = await page.evaluate(() => window.GsaAlpr.visiblePin());
   assert.ok(pin, 'a camera pin is drawn near Jonesboro');
+  await page.screenshot({ path: `${shots}/jonesboro-${vp}-cameras-panel.png` });
+  await setMin(true);
+  await page.waitForTimeout(300);
   await page.screenshot({ path: `${shots}/jonesboro-${vp}-cameras.png` });
 
   await page.mouse.click(pin.x, pin.y);
@@ -79,6 +92,8 @@ async function run(vp, size, mobile) {
   await page.waitForFunction(() => !window.GsaAlpr.state().camOn, null, { timeout: 10000 });
   assert.ok(await page.locator('#gs-alpr-panel').isVisible(), 'panel stays while the agency layer is on');
   ok(vp + ' agency layer toggles on its own: ' + ag.national + ' agencies, ' + ag.arkansas + ' in Arkansas');
+  await setMin(false);
+  await page.waitForTimeout(300);
   await page.screenshot({ path: `${shots}/jonesboro-${vp}-agencies.png` });
   await page.evaluate(() => window.GsaExtraLayers.setActive('alpr-agencies', false));
   await page.waitForTimeout(300);
