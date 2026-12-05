@@ -119,6 +119,7 @@
     for (const note of document.querySelectorAll(`[data-xl-note="${key}"]`)) {
       if (!L) break;
       const imagery = /^(wmts|wms|arcgis|arcgis-image)$/.test(L.kind);
+      const ldr = loaders[L.kind];
       if (!s.on) { note.hidden = true; note.innerHTML = ""; }
       else {
         let html = "";
@@ -126,6 +127,7 @@
         if (L.desc) html += `<p>${esc(L.desc)}</p>`;
         if (L.note) html += `<p>${esc(L.note)}</p>`;
         if (s.info) html += `<p>${esc(s.info)}</p>`;
+        if (ldr && typeof ldr.noteHtml === "function" && s.ready) html += ldr.noteHtml(L, s, api);
         html += `<p class="gsx-credit">${esc(L.credit || "")}</p>`;
         if (imagery) {
           const v = Math.round((s.opacity == null ? (L.opacity || 0.75) : s.opacity) * 100);
@@ -288,6 +290,9 @@
   function popupHtml(item, opts) {
     if (!(opts && opts.list)) lastShown = item;
     const L = byKey.get(item.xlKey) || {};
+    // A loader that draws its own card body (shipwrecks: links, depth, flags) takes over here.
+    const own = loaders[L.kind];
+    if (own && typeof own.popupHtml === "function") return own.popupHtml(item, L, api, opts);
     const out = [];
     if (item.region) out.push(`<span class="gsx-card-region">${esc(item.region)}</span>`);
     if (item.era) out.push(`<span class="gsx-card-era">${esc(item.era)}</span>`);
