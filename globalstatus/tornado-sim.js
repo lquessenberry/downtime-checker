@@ -22,7 +22,7 @@
   var st = {
     on: false, data: null, loading: null, error: "",
     ef: 3, minutes: 20, mph: 30, heading: 60, widthPct: 100, night: false, warned: true, wobble: true, clouds: true,
-    aim: null, run: null, t: 0, playing: false, speed: 1, hudClosed: false,
+    aim: null, via: [], pathDone: false, lastClick: null, run: null, t: 0, playing: false, speed: 1, hudClosed: false,
     src: null, aimEnts: [], runEnts: [], cloudEnts: [], marker: null,
     drag: null, dragHandler: null, justDragged: 0, raf: 0, last: 0, popSeq: 0
   };
@@ -143,7 +143,63 @@
   // Path width: the EF rating's typical width, scaled by the Path width slider (25%-300%).
   function widthM(ef, pct) { var r = efRow(ef); return (r ? r.width_m : 300) * ((pct == null ? st.widthPct : pct) / 100); }
   // Track points with a slight natural wobble (a gentle sideways weave and heading drift).
+  // A drawn path: touchdown, bend points and lift-off joined by a smooth (centripetal Catmull-Rom) curve.
+  // Points are placed on a flat plane centred on the touchdown (azimuthal equidistant, so distances are true),
+  // the curve is resampled evenly, then a small natural wobble is added sideways.
+  function curveTrack(o) {
+    var P = [{ lon: o.lon, lat: o.lat }].concat(o.via || []);
+    var org = P[0];
+    var xy = P.map(function (p) {
+      var d = distKm(org, p), b = bearing(org, p) * Math.PI / 180;
+      return { x: d * Math.sin(b), y: d * Math.cos(b) };
+    });
+    var n0 = xy.length;
+    // Phantom end points so the curve leaves and arrives smoothly.
+    var first = { x: 2 * xy[0].x - xy[1].x, y: 2 * xy[0].y - xy[1].y };
+    var last = { x: 2 * xy[n0 - 1].x - xy[n0 - 2].x, y: 2 * xy[n0 - 1].y - xy[n0 - 2].y };
+    var Q = [first].concat(xy, [last]);
+    function tj(a, b) { return Math.sqrt(Math.max(1e-6, Math.hypot(b.x - a.x, b.y - a.y))); }
+    var dense = [xy[0]];
+    for (var i = 1; i < Q.length - 2; i += 1) {
+      var p0 = Q[i - 1], p1 = Q[i], p2 = Q[i + 1], p3 = Q[i + 2];
+      var t0 = 0, t1 = t0 + tj(p0, p1), t2 = t1 + tj(p1, p2), t3 = t2 + tj(p2, p3);
+      var segKm = Math.hypot(p2.x - p1.x, p2.y - p1.y), K = clamp(Math.ceil(segKm / 0.15), 8, 120);
+      for (var k = 1; k <= K; k += 1) {
+        var t = t1 + (t2 - t1) * (k / K);
+        var mix = function (a, b, ta, tb) { var w = (t - ta) / (tb - ta); return { x: a.x + (b.x - a.x) * w, y: a.y + (b.y - a.y) * w }; };
+        var A1 = mix(p0, p1, t0, t1), A2 = mix(p1, p2, t1, t2), A3 = mix(p2, p3, t2, t3);
+        var B1 = mix(A1, A2, t0, t2), B2 = mix(A2, A3, t1, t3);
+        dense.push(mix(B1, B2, t1, t2));
+      }
+    }
+    // Arc length of the dense curve, then even resampling.
+    var cum = [0];
+    for (var m = 1; m < dense.length; m += 1) cum.push(cum[m - 1] + Math.hypot(dense[m].x - dense[m - 1].x, dense[m].y - dense[m - 1].y));
+    var L = Math.max(0.05, cum[cum.length - 1]);
+    var n = clamp(Math.round(L / 0.25), 24, 400);
+    var rnd = seeded(o.lon * 1000 + o.lat * 7919 + 13 + (o.via ? o.via.length : 0));
+    var amp = o.wobble ? Math.min(0.4, 0.012 * L + 0.03) : 0;
+    var f1 = 1 + rnd() * 1.5, f2 = 3 + rnd() * 3, p1s = rnd() * 6.28, p2s = rnd() * 6.28;
+    var pts = [], seg = 1;
+    for (var q = 0; q <= n; q += 1) {
+      var f = q / n, target = f * L;
+      while (seg < cum.length - 1 && cum[seg] < target) seg += 1;
+      var a = dense[seg - 1], b = dense[seg], span = Math.max(1e-9, cum[seg] - cum[seg - 1]), u = clamp((target - cum[seg - 1]) / span, 0, 1);
+      var x = a.x + (b.x - a.x) * u, y = a.y + (b.y - a.y) * u;
+      var tx = b.x - a.x, ty = b.y - a.y, tl = Math.hypot(tx, ty) || 1;
+      var side = amp * (Math.sin(f * Math.PI * f1 + p1s) * 0.7 + Math.sin(f * Math.PI * f2 + p2s) * 0.3) * Math.sin(Math.PI * f);
+      x += (ty / tl) * side; y += (-tx / tl) * side;
+      var d = Math.hypot(x, y), brg = Math.atan2(x, y) * 180 / Math.PI;
+      var c = d < 1e-6 ? { lon: org.lon, lat: org.lat } : dest(org.lon, org.lat, brg, d);
+      pts.push({ lon: c.lon, lat: c.lat, f: f });
+    }
+    var sKm = 0;
+    pts[0].km = 0;
+    for (var z = 1; z < pts.length; z += 1) { sKm += distKm(pts[z - 1], pts[z]); pts[z].km = sKm; }
+    return { pts: pts, km: sKm };
+  }
   function buildTrack(o) {
+    if (o.via && o.via.length) return curveTrack(o);
     var L = Math.max(0.05, lengthKm(o));
     var n = clamp(Math.round(L / 0.25), 24, 400);
     var rnd = seeded(o.lon * 1000 + o.lat * 7919 + 13);
@@ -400,50 +456,90 @@
     tex[key] = c;
     return c;
   }
-  // Funnel half-width at fraction t (0 = cloud base, 1 = ground).
+  // Funnel half-width at fraction t (0 = cloud base, 1 = ground): wide and smoothly tapered, flaring into the wall cloud.
   function funnelShape(ef, s) {
-    var top = 16 + 46 * s + ef * 1.5;
-    var bot = top * (0.1 + 0.5 * Math.pow(s, 1.1));
-    var pw = 1.5 + (1 - s) * 1.5;
-    return { top: top, bot: bot, hw: function (t) { return bot + (top - bot) * Math.pow(1 - t, pw); } };
+    var top = 20 + 42 * s + ef * 1.2;
+    var bot = top * (0.16 + 0.4 * s);
+    var pw = 1.25 + (1 - s) * 1.0;
+    return { top: top, bot: bot, hw: function (t) { return bot + (top - bot) * Math.pow(1 - t, pw) + top * 0.32 * Math.exp(-t * 14); } };
   }
-  function funnelCanvas(ef, s, j, N, Q, fx) {
-    var sh = funnelShape(ef, s), fw = Math.ceil((sh.top * 2 + 60) * Q), fh = Math.ceil((fx.funH + 8) * Q);
-    var c = document.createElement("canvas"); c.width = fw; c.height = fh;
-    var g = c.getContext("2d"), img = g.createImageData(fw, fh), d = img.data;
-    var ph = 2 * Math.PI * j / N, cxMid = fw / 2, sway = (7 + 14 * (1 - s)) * Q, dark = 0.45 + 0.07 * ef + 0.2 * s;
-    var seed = 77 + ef * 13;
-    function vn(x, y) { var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-      function h(a, b) { var n = Math.sin(a * 127.1 + b * 311.7 + seed) * 43758.5453; return n - Math.floor(n); }
-      var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  // Soft, noisy puff in one tone. Many of these, overlapped and drifting, make the funnel: no stripes, no hard edges.
+  var TONES = [[208, 210, 212], [180, 180, 178], [142, 132, 122], [108, 95, 82], [76, 66, 57], [64, 70, 80]];
+  function noisePuff(tone, variant) {
+    var key = "np" + tone + "_" + variant;
+    if (tex[key]) return tex[key];
+    var S = 64, c = document.createElement("canvas"); c.width = c.height = S;
+    var g = c.getContext("2d"), img = g.createImageData(S, S), d = img.data, rgb = TONES[tone];
+    var seed = 31 + variant * 17 + tone * 5;
+    function h(a, b2) { var n = Math.sin(a * 127.1 + b2 * 311.7 + seed) * 43758.5453; return n - Math.floor(n); }
+    function vn(x, y) { var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
       return (h(xi, yi) * (1 - u) + h(xi + 1, yi) * u) * (1 - v) + (h(xi, yi + 1) * (1 - u) + h(xi + 1, yi + 1) * u) * v; }
-    for (var y = 0; y < fh; y += 1) {
-      var t = clamp(y / (fh - 1), 0, 1);
-      var hw = sh.hw(t) * Q;
-      var cx = cxMid + sway * Math.pow(t, 1.5) * Math.sin(ph + t * 2.4) + 4 * Q * (1 - t) * Math.sin(ph * 2);
-      var g1 = 0.16 + 0.84 * t;
-      for (var x = 0; x < fw; x += 1) {
-        var u = (x + 0.5 - cx) / hw;
-        var rag = (vn(x * 0.18 / Q, y * 0.12 / Q + j * 0.0) - 0.5) * (0.28 + 0.3 * t);
-        var e = Math.abs(u) + rag;
-        if (e > 1.05) continue;
-        var a = 1 - smooth(0.74, 1.0, e);
-        if (a <= 0.01) continue;
-        var uc = clamp(u, -1, 1), th = Math.asin(uc);
-        var stripe = 0.5 + 0.5 * Math.sin(3 * (th + ph) + t * 7.5 + vn(th * 2 + 4, t * 6) * 3.2);
-        var lam = Math.sqrt(1 - uc * uc);
-        var lit = 0.52 + 0.48 * lam, side = 1 + 0.16 * uc;
-        var b = (0.74 + 0.36 * stripe) * lit * side;
-        var m = Math.min(0.92, Math.pow(t, 1.9) * dark * 1.6 + 0.08 * (1 - lam));
-        var r = 224 * b, gg = 229 * b, bl = 236 * b;
-        r = r * (1 - m) + 62 * m; gg = gg * (1 - m) + 52 * m; bl = bl * (1 - m) + 46 * m;
-        var k = (y * fw + x) * 4;
-        d[k] = clamp(r, 0, 255); d[k + 1] = clamp(gg, 0, 255); d[k + 2] = clamp(bl, 0, 255);
-        d[k + 3] = Math.round(255 * a * 0.97 * smooth(0, 0.14, t) * (1 - 0.85 * smooth(0.9, 1, t)));
+    for (var y = 0; y < S; y += 1) {
+      for (var x = 0; x < S; x += 1) {
+        var dx = (x - 31.5) / 32, dy = (y - 31.5) / 32, r = Math.sqrt(dx * dx + dy * dy);
+        var n = vn(x / 9, y / 9) * 0.6 + vn(x / 4, y / 4) * 0.4;
+        var edge = 1 - smooth(0.35 + 0.25 * (n - 0.5), 1, r);
+        var a = edge * (0.45 + 0.9 * n);
+        var k = (y * S + x) * 4, sh = 0.88 + 0.24 * n;
+        d[k] = Math.min(255, rgb[0] * sh); d[k + 1] = Math.min(255, rgb[1] * sh); d[k + 2] = Math.min(255, rgb[2] * sh); d[k + 3] = Math.round(255 * clamp(a, 0, 1));
       }
     }
     g.putImageData(img, 0, 0);
-    return { canvas: c, w: fw, h: fh };
+    tex[key] = c;
+    return c;
+  }
+  function funnelPuffs(ef, s, phone) {
+    var rnd = seeded(4400 + ef * 19 + Math.round(s * 10));
+    var n = (phone ? 44 : 110) + ef * (phone ? 2 : 5), list = [];
+    for (var i = 0; i < n; i += 1) {
+      var u = (i + rnd()) / n;
+      var t = Math.pow(u, 0.9);
+      var base = Math.pow(t, 1.3) * 4;
+      list.push({ t: t, th: rnd() * 6.283, k: rnd() < 0.65 ? 1 : 2, rho: 0.1 + 0.7 * Math.sqrt(rnd()), rr: 0.7 + rnd() * 0.5, a: 0.3 + rnd() * 0.22,
+        tone: t < 0.07 ? 5 : clamp(Math.floor(base + rnd() * 1.3), 0, 4), v: Math.floor(rnd() * 3), spin: rnd() * 6.283 });
+    }
+    return list;
+  }
+  function funnelCanvas(ef, s, j, N, Q, fx, puffs) {
+    var sh = funnelShape(ef, s), fw = Math.ceil((sh.hw(0) * 3.2 + 50) * Q), Y0 = 30, fh = Math.ceil((fx.funH + 8 + Y0 + 34) * Q), fhL = fx.funH;
+    var c = document.createElement("canvas"); c.width = fw; c.height = fh;
+    var g = c.getContext("2d"); g.scale(Q, Q);
+    var ph = 2 * Math.PI * j / N, cxMid = fw / (2 * Q);
+    var lean = (8 + 12 * (1 - s)) * ((ef % 2) ? 1 : -1), bend = 5 + 9 * (1 - s);
+    var dirt = 0.5 + 0.1 * ef;
+    function axis(t) { return cxMid + lean * Math.pow(t, 1.4) + bend * Math.sin(t * 3.1 + 0.6) * t + 2.5 * Math.sin(ph + t * 4) * t; }
+    function pass(front) {
+      puffs.forEach(function (P) {
+        var th = P.th + P.k * ph, sn = Math.sin(th);
+        if ((sn >= 0) !== front) return;
+        var t = P.t, hw = sh.hw(t);
+        var x = axis(t) + Math.cos(th) * hw * P.rho * 0.62;
+        var y = Y0 + 4 + t * (fhL - 6);
+        var r = (hw * 0.5 + 4 + 6 * t * dirt) * P.rr;
+        var spr = noisePuff(P.tone, P.v);
+        // Back puffs are shaded a little; the base is wider and dirtier so it merges into the debris cloud.
+        g.globalAlpha = clamp(P.a * (front ? 1 : 0.8) * (t > 0.8 ? 1.25 : 1), 0, 0.6);
+        g.save(); g.translate(x, y); g.rotate(P.spin + P.k * ph * 0.5);
+        g.drawImage(spr, -r, -r * 0.9, r * 2, r * 1.8);
+        g.restore();
+      });
+    }
+    // Soft body: a stack of wide, faint, noisy puffs along the bent axis gives the funnel one smooth tapered shape.
+    for (var bi = 0; bi < 9; bi += 1) {
+      var bt = (bi + 0.5) / 9, bh = sh.hw(bt), byy = Y0 + 4 + bt * (fhL - 6), brr = bh * 0.9 + 3;
+      g.globalAlpha = 0.5 + 0.14 * bt;
+      g.drawImage(noisePuff(bt < 0.1 ? 5 : bt < 0.4 ? 0 : bt < 0.7 ? 1 : bt < 0.88 ? 2 : 3, bi % 3), axis(bt) - brr, byy - brr * 0.7, brr * 2, brr * 1.9);
+    }
+    pass(false); pass(true);
+    // Dirty, dark foot where the funnel meets the dust.
+    for (var q = 0; q < 6; q += 1) {
+      var a2 = q * 1.1 + ph * (1 + (q % 2)), tt = 0.9 + 0.1 * (q / 6), hw2 = sh.hw(tt);
+      g.globalAlpha = 0.26 * Math.min(1, dirt + 0.3);
+      var rr2 = hw2 * 0.9 + 8;
+      g.drawImage(noisePuff(q % 2 ? 4 : 3, q % 3), axis(tt) + Math.cos(a2) * hw2 * 0.5 - rr2, Y0 + 4 + tt * (fhL - 6) - rr2 * 0.8, rr2 * 2, rr2 * 1.6);
+    }
+    g.globalAlpha = 1;
+    return { canvas: c, w: fw, h: fh, y0: Y0 };
   }
   function particleSet(ef, s, Q, phone) {
     var rnd = seeded(9100 + ef * 31 + Math.round(s * 10));
@@ -455,7 +551,7 @@
       list.push({
         type: type, k: 1 + Math.floor(rnd() * 3), a0: rnd() * 6.283, hf: Math.pow(rnd(), 1.3) * Math.min(1, lift), rm: 1 + rnd() * 0.55,
         m: 1 + Math.floor(rnd() * 2), p2: rnd(), amp: (0.05 + rnd() * 0.22) * Math.min(1, lift + 0.2), size: type === 0 ? 3 + rnd() * 7 : 1.0 + rnd() * 1.9,
-        tint: Math.floor(rnd() * 3), spin: rnd() * 6.283, alpha: type === 0 ? 0.4 + rnd() * 0.35 : 0.9
+        tint: Math.floor(rnd() * 3), spin: rnd() * 6.283, alpha: type === 0 ? 0.28 + rnd() * 0.3 : 0.9
       });
     }
     return list;
@@ -466,7 +562,7 @@
     var phone = isPhone(), Q = fxQ(), N = phone ? 10 : 16;
     var fx = { funH: FX.funH, footY: FX.footY };
     var W = Math.round(FX.W * Q), H = Math.round(FX.H * Q), cx = FX.W / 2, foot = FX.footY, top = foot - FX.funH;
-    var sh = funnelShape(ef, s), parts = particleSet(ef, s, Q, phone);
+    var sh = funnelShape(ef, s), parts = particleSet(ef, s, Q, phone), fpuffs = funnelPuffs(ef, s, phone);
     var skirtN = phone ? 9 : 16, baseR = Math.min(84, 30 + 52 * s + ef * 2), capDust = 0.28 + 0.07 * ef;
     var frames = [], cloudN = phone ? 14 : 26, rnd = seeded(555 + ef);
     var lumps = [], i;
@@ -483,7 +579,7 @@
       lay.width = W; lay.height = H;
       var lg = lay.getContext("2d"); lg.setTransform(Q, 0, 0, Q, 0, 0); lg.clearRect(0, 0, FX.W, FX.H);
       var gr = lg.createLinearGradient(0, wallTop, 0, foot);
-      gr.addColorStop(0, "rgba(44,52,64,0.0)"); gr.addColorStop(0.16, "rgba(50,58,70,0.6)"); gr.addColorStop(0.7, "rgba(92,102,114,0.36)"); gr.addColorStop(1, "rgba(150,158,166,0.3)");
+      gr.addColorStop(0, "rgba(44,52,64,0.0)"); gr.addColorStop(0.16, "rgba(50,58,70,0.46)"); gr.addColorStop(0.7, "rgba(92,102,114,0.26)"); gr.addColorStop(1, "rgba(150,158,166,0.2)");
       lg.beginPath(); lg.moveTo(cx - wallW * 0.7, wallTop); lg.lineTo(cx + wallW * 0.7, wallTop); lg.lineTo(cx + wallW * 1.15, foot + 10); lg.lineTo(cx - wallW * 1.15, foot + 10); lg.closePath();
       lg.fillStyle = gr; lg.fill();
       lg.lineCap = "round";
@@ -541,15 +637,15 @@
           var rr = baseR * (tier ? 0.72 : 1);
           var x = cx + Math.cos(a) * rr, y = foot + 4 + sa * rr * 0.3 - tier * (14 + 10 * s);
           var pr = (20 + 22 * s) * (tier ? 0.85 : 1) * (1 + 0.15 * sa);
-          g.globalAlpha = Math.min(0.85, (tier ? 0.34 : 0.5) * capDust * 2.4 * Math.min(1.2, 0.7 + 0.1 * ef));
+          g.globalAlpha = Math.min(0.7, (tier ? 0.3 : 0.44) * capDust * 2 * Math.min(1.2, 0.7 + 0.1 * ef));
           g.drawImage(puffSprite(DUST[(q >> 1) % 3 === 2 ? 2 : (q % 4 === 0 ? 0 : 1)]), x - pr, y - pr * 0.7, pr * 2, pr * 1.4);
         }
       };
       puffRing(false);
       // 4. funnel
-      var f = funnelCanvas(ef, s, j, N, Q, fx);
+      var f = funnelCanvas(ef, s, j, N, Q, fx, fpuffs);
       g.globalAlpha = 1;
-      g.drawImage(f.canvas, cx - f.w / (2 * Q), top, f.w / Q, f.h / Q);
+      g.drawImage(f.canvas, cx - f.w / (2 * Q), top - f.y0, f.w / Q, f.h / Q);
       // 5. front debris and dust skirt
       puffRing(true);
       // Dense dust where the funnel meets the ground.
@@ -641,7 +737,7 @@
     return buildTrack(o);
   }
   function options(at) {
-    return { lon: at.lon, lat: at.lat, ef: st.ef, widthPct: st.widthPct, minutes: st.minutes, mph: st.mph, heading: st.heading, night: st.night, warned: st.warned, wobble: st.wobble };
+    return { lon: at.lon, lat: at.lat, via: st.via.slice(), ef: st.ef, widthPct: st.widthPct, minutes: st.minutes, mph: st.mph, heading: st.heading, night: st.night, warned: st.warned, wobble: st.wobble };
   }
   function drawAim() {
     var C = root.Cesium, src = ensureSource();
@@ -650,6 +746,8 @@
     var tr = previewTrack();
     var end = tr.pts[tr.pts.length - 1];
     st.aim.end = end;
+    st.aim.km = tr.km;
+    if (st.via.length) { drawDrawn(tr); return; }
     st.aimEnts.push(src.entities.add({
       polyline: { positions: tr.pts.map(function (p) { return cart(p); }), width: 3, clampToGround: true,
         material: new C.PolylineDashMaterialProperty({ color: C.Color.fromCssColorString("#5eead4"), dashLength: 14 }) },
@@ -668,6 +766,52 @@
       _tn: { type: "handle" }
     }));
     requestRender();
+  }
+  // A hand-drawn path: dashed curve, numbered bend points and the lift-off point.
+  function drawDrawn(tr) {
+    var C = root.Cesium, src = ensureSource();
+    var teal = C.Color.fromCssColorString("#5eead4"), dark = C.Color.fromCssColorString("#0b1218");
+    st.aimEnts.push(src.entities.add({
+      polyline: { positions: tr.pts.map(function (p) { return cart(p); }), width: 3, clampToGround: true,
+        material: new C.PolylineDashMaterialProperty({ color: teal, dashLength: 14 }) },
+      _tn: { type: "aim" }
+    }));
+    var all = [st.aim].concat(st.via);
+    all.forEach(function (p, i) {
+      var isFirst = i === 0, isLast = i === all.length - 1;
+      var text = isFirst ? "Touchdown" : isLast ? (st.pathDone ? "Lift-off" : "Last point") : "";
+      st.aimEnts.push(src.entities.add({
+        position: cart(p),
+        point: { pixelSize: isFirst ? 12 : isLast ? 14 : 9, color: isLast && !isFirst ? teal.withAlpha(0.9) : dark.withAlpha(0.75), outlineColor: teal, outlineWidth: isLast ? 2 : 3,
+          disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+        label: text ? { text: text, font: "12px IBM Plex Mono, monospace", fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE,
+          pixelOffset: new C.Cartesian2(0, isFirst ? -20 : 20), disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND } : undefined,
+        _tn: { type: "aim" }
+      }));
+    });
+    requestRender();
+  }
+  function clearAim() { st.aim = null; st.via = []; st.pathDone = false; st.lastClick = null; removeEnts(st.aimEnts); }
+  function addPoint(g) {
+    if (!st.aim || st.pathDone || st.via.length >= 40) return false;
+    var prev = st.via.length ? st.via[st.via.length - 1] : st.aim;
+    if (distKm(prev, g) < 0.05) return false;
+    st.via.push({ lon: g.lon, lat: g.lat });
+    drawAim();
+    renderHud();
+    return true;
+  }
+  function finishPath() {
+    if (!st.aim || !st.via.length) return;
+    st.pathDone = true;
+    drawAim();
+    renderHud();
+  }
+  function undoPoint() {
+    if (!st.aim) return;
+    if (st.via.length) { st.via.pop(); st.pathDone = false; drawAim(); }
+    else { clearAim(); }
+    renderHud();
   }
   function clearRunEnts() { removeEnts(st.runEnts); removeEnts(st.cloudEnts); st.marker = null; st.drawChunks = []; fxClear(); var ml = $("tn-map-label"); if (ml) ml.hidden = true; }
   function drawRun() {
@@ -813,17 +957,19 @@
   // ------------------------------------------------------------------ run
   function runAtAim() {
     if (!st.aim || !st.data) return false;
+    if (st.via.length) st.pathDone = true;
     var o = options(st.aim);
     var tr = buildTrack(o);
+    // A drawn path sets the time on the ground: length / forward speed.
+    if (o.via.length) o.minutes = clamp(tr.km / (o.mph * MI_KM) * 60, 0.5, 600);
     var run = {
       lon: o.lon, lat: o.lat, ef: o.ef, minutes: o.minutes, mph: o.mph, heading: o.heading, night: o.night, warned: o.warned, wobble: o.wobble,
-      pts: tr.pts, km: tr.km, widthM: widthM(o.ef, o.widthPct), popStatus: "loading", chunks: null
+      drawn: o.via.length > 0, pts: tr.pts, km: tr.km, widthM: widthM(o.ef, o.widthPct), popStatus: "loading", chunks: null
     };
     st.run = run;
     st.t = 0;
     st.playing = false;
-    st.aim = null;
-    removeEnts(st.aimEnts);
+    clearAim();
     drawRun();
     flyToRun(run);
     renderHud();
@@ -877,7 +1023,7 @@
   function ownsPick(position) {
     if (!st.on) return false;
     var e = hitTn(position);
-    return Boolean(e && (e._tn.type === "path" || e._tn.type === "marker"));
+    return Boolean(e);
   }
   function groundAt(position) {
     var v = viewer(), C = root.Cesium;
@@ -895,11 +1041,27 @@
     if (!st.on) return false;
     if (performance.now() - st.justDragged < 400) return true;
     var e = hitTn(position);
-    if (e && (e._tn.type === "path" || e._tn.type === "marker") && st.run) { openResults(); return true; }
-    if (e && (e._tn.type === "handle" || e._tn.type === "aim")) return true;
+    var now = performance.now(), last = st.lastClick;
+    var quick = last && now - last.t < 380 && Math.abs(position.x - last.x) < 16 && Math.abs(position.y - last.y) < 16;
+    st.lastClick = { t: now, x: position.x, y: position.y };
+    // A drawn path in progress: clicks add bend points; a quick second click (double-click / double-tap) sets lift-off.
+    if (st.aim && !st.pathDone) {
+      if (quick) { if (st.via.length) finishPath(); return true; }
+      if (!st.via.length && e && e._tn.type === "handle") return true;
+      var gp = groundAt(position);
+      if (!gp) return false;
+      hideCard();
+      st.hudClosed = false;
+      addPoint(gp);
+      return true;
+    }
+    if (e && (e._tn.type === "path" || e._tn.type === "marker") && st.run && !st.aim) { openResults(); return true; }
+    if (e && (e._tn.type === "handle") && !st.via.length) return true;
     var g = groundAt(position);
     if (!g) return false;
     hideCard();
+    clearAim();
+    st.lastClick = { t: now, x: position.x, y: position.y };
     st.aim = { lon: g.lon, lat: g.lat };
     st.hudClosed = false;
     drawAim();
@@ -917,7 +1079,7 @@
       return w && Math.abs(w.x - pos.x) < 30 && Math.abs(w.y - pos.y) < 30;
     };
     h.setInputAction(function (ev) {
-      if (!st.on || !st.aim) return;
+      if (!st.on || !st.aim || st.via.length) return;
       if (near(ev.position, st.aim.end) || near(ev.position, st.aim)) {
         st.drag = { from: near(ev.position, st.aim.end) ? "end" : "start", moved: false };
         v.scene.screenSpaceCameraController.enableInputs = false;
@@ -976,6 +1138,10 @@
       '  <div class="tn-checks"><label class="hz-check"><input type="checkbox" id="tn-wobble" checked> <span>Natural wobble</span></label>' +
       '  <label class="hz-check"><input type="checkbox" id="tn-clouds" checked> <span>Storm clouds</span></label></div>' +
       '  <div class="sim-run"><p class="hz-place" id="tn-place"></p>' +
+      '  <div class="tn-pathbar" id="tn-pathbar" role="group" aria-label="Draw the path">' +
+      '    <button type="button" class="hz-play" id="tn-finish" disabled>Finish path</button>' +
+      '    <button type="button" class="hz-play" id="tn-undo" disabled>Undo point</button>' +
+      '    <button type="button" class="hz-play" id="tn-clearpath" disabled>Clear</button></div>' +
       '  <button type="button" class="effects-go sim-go" id="tn-go" disabled>Run simulation</button></div>' +
       '  <div class="sim-tl tn-tl" id="tn-tl">' +
       '    <div class="sim-tl-controls">' +
@@ -1055,13 +1221,16 @@
     $("tn-wobble").addEventListener("change", function (e) { st.wobble = e.target.checked; if (st.aim) drawAim(); });
     $("tn-clouds").addEventListener("change", function (e) { st.clouds = e.target.checked; drawClouds(); });
     $("tn-go").addEventListener("click", function () { runAtAim(); });
+    $("tn-finish").addEventListener("click", finishPath);
+    $("tn-undo").addEventListener("click", undoPoint);
+    $("tn-clearpath").addEventListener("click", function () { clearAim(); hideCard(); renderHud(); requestRender(); });
     $("tn-play").addEventListener("click", function () { if (st.playing) pause(); else play(); });
     $("tn-reset").addEventListener("click", function () { st.playing = false; seek(0); });
     var scrub = $("tn-scrub");
     scrub.addEventListener("pointerdown", function () { if (st.playing) pause(); });
     scrub.addEventListener("input", function () { if (st.playing) st.playing = false; seek(Number(scrub.value) / 1000); });
     $("tn-results").addEventListener("click", openResults);
-    $("tn-clear").addEventListener("click", function () { clearRun(); st.aim = null; removeEnts(st.aimEnts); hideCard(); renderHud(); });
+    $("tn-clear").addEventListener("click", function () { clearRun(); clearAim(); hideCard(); renderHud(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("tn-card") && !$("tn-card").hidden) hideCard(); });
   }
 
@@ -1182,13 +1351,19 @@
     $("tn-ef-info").innerHTML = "<strong>EF" + st.ef + " · " + esc(r.wind) + "</strong> · typical path width " + esc(widthText(r.width_m)) + "<br><span>" + esc(r.damage) + "</span>";
     $("tn-wid").value = String(st.widthPct);
     $("tn-wid-v").textContent = widthText(widthM(st.ef)) + (st.widthPct === 100 ? " · typical" : " · " + st.widthPct + "% of typical");
-    $("tn-min").value = String(st.minutes);
+    var drawn = Boolean(st.aim && st.via.length);
+    var drawnKm = drawn && st.aim.km ? st.aim.km : 0;
+    var minsShown = drawn ? clamp(drawnKm / (st.mph * MI_KM) * 60, 0.5, 600) : st.minutes;
+    $("tn-min").value = String(clamp(Math.round(minsShown), 1, 180));
+    $("tn-min").disabled = drawn;
+    $("tn-hdg").disabled = drawn;
+    $("tn-min").setAttribute("aria-readonly", drawn ? "true" : "false");
     $("tn-mph").value = String(st.mph);
     $("tn-hdg").value = String(st.heading);
-    $("tn-min-v").textContent = minutesText(st.minutes);
+    $("tn-min-v").textContent = drawn ? minutesText(Math.max(1, Math.round(minsShown))) + " · set by path length ÷ speed" : minutesText(st.minutes);
     $("tn-mph-v").textContent = st.mph + " mph (" + Math.round(st.mph * MI_KM) + " km/h)";
     $("tn-hdg-v").textContent = st.heading + "° toward " + compass(st.heading);
-    var L = lengthKm({ minutes: st.minutes, mph: st.mph });
+    var L = drawn && drawnKm ? drawnKm : lengthKm({ minutes: st.minutes, mph: st.mph });
     var area = L * widthM(st.ef) / 1000;
     $("tn-path").textContent = "Path: " + (L / MI_KM).toFixed(1) + " mi (" + L.toFixed(1) + " km) long × " + widthText(widthM(st.ef)) + " wide · " +
       area.toFixed(area < 10 ? 2 : 1) + " km² (" + (area / 2.58999).toFixed(area < 10 ? 2 : 1) + " sq mi)";
@@ -1207,11 +1382,19 @@
     $("tn-wobble").checked = st.wobble;
     $("tn-clouds").checked = st.clouds;
     var verb = isPhone() ? "Tap" : "Click";
+    var vl = verb.toLowerCase();
     $("tn-place").textContent = st.aim
-      ? "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". Drag from the touchdown or the end of the dashed line (or use Heading) to aim it, then press Run simulation."
+      ? (st.via.length
+          ? (st.pathDone
+              ? "Path set: touchdown, " + (st.via.length - 1) + " bend point" + (st.via.length === 2 ? "" : "s") + " and lift-off, " + (drawnKm / MI_KM).toFixed(1) + " mi long. Press Run simulation, or Undo point to keep drawing."
+              : "Touchdown plus " + st.via.length + " point" + (st.via.length === 1 ? "" : "s") + " so far, " + (drawnKm / MI_KM).toFixed(1) + " mi. " + verb + " to add bend points. Double-" + vl + " or press Finish path to set lift-off.")
+          : "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". " + verb + " again to draw a bending path (bend points, then double-" + vl + " to lift off), or drag the end of the dashed line / use Heading for a straight one.")
       : st.run
-        ? "Touchdown: " + placeText(st.run.lon, st.run.lat) + ". " + verb + " the path for full results, or " + verb.toLowerCase() + " somewhere else to set a new touchdown."
+        ? "Touchdown: " + placeText(st.run.lon, st.run.lat) + ". " + verb + " the path for full results, or " + vl + " somewhere else to start a new path."
         : verb + " the globe to set where the tornado touches down.";
+    $("tn-finish").disabled = !(st.aim && st.via.length && !st.pathDone);
+    $("tn-undo").disabled = !st.aim;
+    $("tn-clearpath").disabled = !st.aim;
     $("tn-go").disabled = !st.aim;
     $("tn-go").textContent = st.run && st.aim ? "Run simulation here" : "Run simulation";
     $("tn-tl").classList.toggle("is-off", !st.run);
@@ -1336,8 +1519,7 @@
       loadData().then(function () { render(); }, function () { render(); });
     } else {
       st.on = false;
-      st.aim = null;
-      removeEnts(st.aimEnts);
+      clearAim();
       clearRun();
       hideCard();
       if (st.drag) { st.drag = null; var v = viewer(); if (v) v.scene.screenSpaceCameraController.enableInputs = true; }
@@ -1364,7 +1546,10 @@
     ownsPick: ownsPick,
     handleClick: handleClick,
     // Helpers for tests (no side effects beyond the simulator).
-    setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; drawAim(); renderHud(); },
+    setAim: function (lon, lat) { clearAim(); st.aim = { lon: lon, lat: lat }; drawAim(); renderHud(); },
+    addPoint: function (lon, lat) { return addPoint({ lon: lon, lat: lat }); },
+    finish: finishPath,
+    undo: undoPoint,
     set: function (o) { Object.keys(o || {}).forEach(function (k) { if (k in st) st[k] = o[k]; }); if (st.aim) drawAim(); renderHud(); },
     run: runAtAim,
     seek: seek,
@@ -1382,7 +1567,7 @@
       var c = run ? counts(run, st.t) : null;
       var full = run ? counts(run, 1) : null;
       return { on: st.on, ef: st.ef, widthPct: st.widthPct, minutes: st.minutes, mph: st.mph, heading: st.heading, night: st.night, warned: st.warned, clouds: st.cloudEnts.length,
-        aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat, end: st.aim.end } : null, t: st.t, playing: st.playing, speed: st.speed,
+        aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat, end: st.aim.end } : null, via: st.via.length, pathDone: st.pathDone, aimKm: st.aim ? st.aim.km : null, t: st.t, playing: st.playing, speed: st.speed,
         run: run ? { km: run.km, widthM: run.widthM, popStatus: run.popStatus, chunks: run.chunks ? run.chunks.length : 0, now: c, full: full } : null,
         drawn: st.runEnts.length, data: Boolean(st.data), error: st.error };
     }
