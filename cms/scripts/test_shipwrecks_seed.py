@@ -12,7 +12,7 @@ class T(unittest.TestCase):
         self.assertEqual(hit[0]["kind"], "shipwrecks")
         keys = [r["key"] for r in rows]
         self.assertEqual(len(keys), len(set(keys)), "layer keys must be unique")
-        self.assertIn("aviation-history", keys)
+        self.assertIn("ntsb-aviation-accidents", keys)
         self.assertIn("census-places", keys)
     def test_sources_credit_every_data_set(self):
         rows = json.loads((M / "seed/sources.json").read_text())
