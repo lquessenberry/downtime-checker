@@ -283,7 +283,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Phosgene does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Phosgene is a volatile gas that is heavier than air. The hazard area is largest in the first minutes as the cloud moves downwind and shrinks rapidly as the gas dilutes and disperses. Low-lying areas retain higher concentrations longer. Protective actions emphasize upwind and uphill movement. Published emergency guides describe isolation and protective action distances for phosgene releases. The hazard area does not expand after the release ends."
+    "note": "Phosgene does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Phosgene is a volatile gas that is heavier than air. The hazard area is largest in the first minutes as the cloud moves downwind and shrinks rapidly as the gas dilutes and disperses. Low-lying areas retain higher concentrations longer. Protective actions emphasize upwind and uphill movement. Published emergency guides describe isolation and protective action distances for phosgene releases. The hazard area does not expand after the release ends."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
@@ -362,5 +362,12 @@
     ]
   },
   "timeline_unit": "minute",
-  "details": "Wikipedia says the Cornish chemist John Davy first made phosgene in 1812 and named it. The same page says France first used it as a weapon in 1915, and that it was also used mixed with chlorine. It says that in 2013 about three quarters of world use went to isocyanates and most of the rest to polycarbonates. OPCW lists phosgene as a Schedule 3 chemical and as a choking agent."
+  "details": "Wikipedia says the Cornish chemist John Davy first made phosgene in 1812 and named it. The same page says France first used it as a weapon in 1915, and that it was also used mixed with chlorine. It says that in 2013 about three quarters of world use went to isocyanates and most of the rest to polycarbonates. OPCW lists phosgene as a Schedule 3 chemical and as a choking agent.",
+  "class_rate": {
+    "kind": "about",
+    "lo": 0.015,
+    "hi": 0.015,
+    "text": "Class estimate, not published for this agent: the choking-agent figure from the chlorine release at Graniteville in 2005 (about 1.5 percent died among people who sought care).",
+    "class": "choking"
+  }
 }

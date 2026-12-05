@@ -295,7 +295,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Cyclosarin (GF) does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Short-lived nerve-agent vapor. Scale: 1.0 at release, 0.5 at 5 min, 0.2 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
+    "note": "Cyclosarin (GF) does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Short-lived nerve-agent vapor. Scale: 1.0 at release, 0.5 at 5 min, 0.2 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
@@ -360,5 +360,12 @@
     ]
   },
   "timeline_unit": "minute",
-  "details": "Wikipedia says cyclosarin, also called GF, comes from a German team led by Gerhard Schrader. Its introduction says the agent came from commercial insecticide laboratories prior to World War II. The same page says Iraq is the only country known to have produced large amounts and to have fielded it. Wikipedia dates battlefield use, together with sarin, to the Iran-Iraq War of 1980 to 1988. OPCW lists cyclosarin (GF) among nerve agents. The 7 July 2023 OPCW announcement says declared chemical-weapon stockpiles were verified destroyed, and it does not name cyclosarin."
+  "details": "Wikipedia says cyclosarin, also called GF, comes from a German team led by Gerhard Schrader. Its introduction says the agent came from commercial insecticide laboratories prior to World War II. The same page says Iraq is the only country known to have produced large amounts and to have fielded it. Wikipedia dates battlefield use, together with sarin, to the Iran-Iraq War of 1980 to 1988. OPCW lists cyclosarin (GF) among nerve agents. The 7 July 2023 OPCW announcement says declared chemical-weapon stockpiles were verified destroyed, and it does not name cyclosarin.",
+  "class_rate": {
+    "kind": "range",
+    "lo": 0.002,
+    "hi": 0.012,
+    "text": "Class estimate, not published for this agent: the nerve-agent range from the sarin incidents (about 0.2 percent to 1.2 percent died among people who sought care at Tokyo in 1995 and Matsumoto in 1994).",
+    "class": "nerve"
+  }
 }

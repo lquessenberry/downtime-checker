@@ -291,7 +291,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Yellow fever does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Yellow fever does not spread directly person to person. The hazard is limited to areas with infected mosquitoes and susceptible people. Control focuses on vaccination and mosquito reduction. The risk area shrinks rapidly with high vaccination coverage."
+    "note": "Yellow fever does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Yellow fever does not spread directly person to person. The hazard is limited to areas with infected mosquitoes and susceptible people. Control focuses on vaccination and mosquito reduction. The risk area shrinks rapidly with high vaccination coverage."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",

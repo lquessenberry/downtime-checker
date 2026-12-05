@@ -260,7 +260,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Phosgene oxime does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Very short-lived. Scale: 1.0 at release, 0.3 at 5 min, 0.1 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
+    "note": "Phosgene oxime does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Very short-lived. Scale: 1.0 at release, 0.3 at 5 min, 0.1 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
@@ -296,5 +296,12 @@
     ]
   },
   "timeline_unit": "minute",
-  "details": "Wikipedia says phosgene oxime, also called CX, is a chemical weapon of the nettle-agent type and is also used as a reagent in organic chemistry. OPCW lists phosgene oxime among blister and nettle agents. The article body does not say who first made it, where, or in what year. The industrial status uses 2026 because the page describes present reagent use and gives no survey year."
+  "details": "Wikipedia says phosgene oxime, also called CX, is a chemical weapon of the nettle-agent type and is also used as a reagent in organic chemistry. OPCW lists phosgene oxime among blister and nettle agents. The article body does not say who first made it, where, or in what year. The industrial status uses 2026 because the page describes present reagent use and gives no survey year.",
+  "class_rate": {
+    "kind": "under",
+    "lo": 0,
+    "hi": 0.05,
+    "text": "Class estimate, not published for this agent: the blister-agent figure from sulfur mustard (under 5 percent died among people who received care in wartime).",
+    "class": "vesicant"
+  }
 }
