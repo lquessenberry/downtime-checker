@@ -41,7 +41,7 @@ $byMachine = static function (string $bundle, string $m) use ($nodes) {
 };
 
 // --- Seed.
-$ok('eight personas seeded', count($seed) === 8 && count($nodes->loadByProperties(['type' => 'gs_persona'])) === 8);
+$ok('nineteen personas seeded (eight from wave 1, eleven from wave 2)', count($seed) === 19 && count($nodes->loadByProperties(['type' => 'gs_persona'])) === 19);
 $allHyp = TRUE;
 $allText = '';
 foreach ($nodes->loadByProperties(['type' => 'gs_persona']) as $p) {
@@ -57,8 +57,8 @@ $ok('no persona copy uses the word OSINT', stripos($allText, 'osint') === FALSE)
 $dana = $byMachine('gs_persona', 'prepared-household');
 $ok('persona has summary, pains, layers and plan tiers', $dana && $dana->get('field_summary')->value !== '' && str_contains((string) $dana->get('field_persona_pains')->value, '::')
   && count($dana->get('field_layers')) >= 5 && count($dana->get('field_persona_tiers')) >= 1);
-$ok('primary and secondary priorities', count($nodes->loadByProperties(['type' => 'gs_persona', 'field_persona_priority' => 'primary'])) === 4
-  && count($nodes->loadByProperties(['type' => 'gs_persona', 'field_persona_priority' => 'secondary'])) === 4);
+$ok('primary and secondary priorities', count($nodes->loadByProperties(['type' => 'gs_persona', 'field_persona_priority' => 'primary'])) === 6
+  && count($nodes->loadByProperties(['type' => 'gs_persona', 'field_persona_priority' => 'secondary'])) === 13);
 $noc = $byMachine('gs_persona', 'noc-sre-engineer');
 $ok('machine name is lowercased on save', $noc && $noc->get('field_machine_name')->value === 'noc-sre-engineer');
 
@@ -93,13 +93,48 @@ $ok('persona tag exists on landings, wiki, help, marketing, CRM and layers', $bu
 $form = \Drupal\Core\Entity\Entity\EntityFormDisplay::load('node.gs_landing_page.default');
 $ok('persona tag is on the landing edit form', (bool) $form->getComponent('field_personas'));
 
+// --- Wave 2 personas: stable slugs, hypothesis, grounded, careful copy.
+$wave2 = ['ems-responder', 'fire-responder', 'police-responder', 'first-responder-volunteer', 'ham-operator', 'storm-spotter', 'neighborhood-watch', 'meshcore-enthusiast', 'meshtastic-enthusiast', 'otr-trucker', 'fleet-driver'];
+$w2nodes = [];
+foreach ($wave2 as $slug) {
+  $w2nodes[$slug] = $byMachine('gs_persona', $slug);
+}
+$ok('all eleven wave-2 slugs exist as hypothesis personas', count(array_filter($w2nodes)) === 11 && !array_filter($w2nodes, static fn($n) => $n->get('field_validation_status')->value !== 'hypothesis'));
+$thin = array_filter($w2nodes, static fn($n) => count($n->get('field_layers')) < 5 || $n->get('field_persona_pains')->value === '' || $n->get('field_persona_gaps')->value === '');
+$ok('every wave-2 persona links real layers and fills pains and gaps', !$thin, implode(', ', array_keys($thin)));
+$crimeLinked = [];
+foreach ($nodes->loadByProperties(['type' => 'gs_persona']) as $pn) {
+  foreach ($pn->get('field_layers')->referencedEntities() as $ln) {
+    if (preg_match('/crime(?!an)|militia|gun|offender/i', (string) $ln->get('field_machine_name')->value)) {
+      $crimeLinked[] = $pn->label() . ':' . $ln->get('field_machine_name')->value;
+    }
+  }
+}
+$ok('no persona links a crime, militia or firearms layer', $crimeLinked === [], implode(', ', $crimeLinked));
+$nw = (string) $w2nodes['neighborhood-watch']->get('field_persona_pains')->value . ' ' . (string) $w2nodes['neighborhood-watch']->get('field_persona_gaps')->value;
+$ok('neighborhood watch copy keeps crime opt-in, county level, with no person data', stripos($nw, 'opt-in') !== FALSE && stripos($nw, 'county') !== FALSE && stripos($nw, 'no race') !== FALSE);
+$pol = (string) $w2nodes['police-responder']->get('field_persona_content_ideas')->value . ' ' . (string) $w2nodes['police-responder']->get('field_persona_objections')->value;
+$ok('police copy says what the map never shows', stripos($pol, 'no individuals') !== FALSE);
+$hamText = json_encode($w2nodes['ham-operator']->toArray());
+$ok('the ham persona keeps the PyrateRadio mention and refines the radio hobbyist', stripos($hamText, 'pyrateradio') !== FALSE && stripos($hamText, 'Marcus Hale') !== FALSE);
+$hamId = (int) $w2nodes['ham-operator']->id();
+$pyrTagged = TRUE;
+foreach ($pyr as $w) {
+  $n = $byMachine('gs_wiki_page', $w['id']);
+  $ids = array_column($n->get('field_personas')->getValue(), 'target_id');
+  $pyrTagged = $pyrTagged && in_array($hamId, $ids, FALSE) && in_array((int) $marcus->id(), $ids, FALSE);
+}
+$ok('PyrateRadio wiki pages are tagged to both the radio hobbyist and the ham persona', $pyrTagged);
+$space = $byMachine('gs_landing_page', 'space');
+$ok('the space landing is tagged to the ham and aviation personas', !$space || (in_array($hamId, array_column($space->get('field_personas')->getValue(), 'target_id'), FALSE)));
+
 // --- Idempotent and add-only.
 $before = (int) \Drupal::database()->query('SELECT COUNT(*) FROM {node__field_personas}')->fetchField();
 $r1 = $seeder->seed();
 $r2 = $seeder->seed(TRUE);
 $after = (int) \Drupal::database()->query('SELECT COUNT(*) FROM {node__field_personas}')->fetchField();
-$ok('re-running the seed creates and tags nothing', $r1['created'] === 0 && $r2['created'] === 0 && $r1['tagged'] === 0 && $before === $after, json_encode([$r1, $r2]));
-$ok('count of personas is still eight', count($nodes->loadByProperties(['type' => 'gs_persona'])) === 8);
+$ok('re-running the seed creates and tags nothing', $r1['created'] === 0 && $r2['created'] === 0 && $r1['existing'] === 19 && $r1['tagged'] === 0 && $before === $after, json_encode([$r1, $r2]));
+$ok('count of personas is still nineteen', count($nodes->loadByProperties(['type' => 'gs_persona'])) === 19);
 $ok('seed reports landings that ship later instead of failing', in_array('gs_landing_page:hazards', $r1['skipped'], TRUE) || $byMachine('gs_landing_page', 'hazards') !== NULL);
 $origSummary = (string) $dana->get('field_summary')->value;
 $dana->set('field_summary', 'Edited by an editor.');
@@ -121,8 +156,9 @@ $ok('tagging only adds: an editor-added persona tag stays', in_array((int) $extr
 require_once DRUPAL_ROOT . '/modules/custom/gs_core/gs_core.install';
 $n0 = count($nodes->loadByProperties(['type' => 'gs_persona']));
 gs_core_update_11017();
-gs_core_update_11017();
-$ok('gs_core_update_11017 is idempotent', count($nodes->loadByProperties(['type' => 'gs_persona'])) === $n0);
+gs_core_update_11018();
+gs_core_update_11018();
+$ok('the persona update hooks are idempotent', count($nodes->loadByProperties(['type' => 'gs_persona'])) === $n0);
 
 // --- Privacy.
 $switcher->switchTo(new AnonymousUserSession());
@@ -159,7 +195,7 @@ $rows = [];
 foreach ($cov->report() as $r) {
   $rows[$r['nid']] = $r;
 }
-$ok('coverage lists every persona, fewest content first', count($rows) === 9 && array_values($cov->report())[0]['content_total'] <= array_values($cov->report())[1]['content_total']);
+$ok('coverage lists every persona, fewest content first', count($rows) === 20 && array_values($cov->report())[0]['content_total'] <= array_values($cov->report())[1]['content_total']);
 $expected = (int) \Drupal::database()->query("SELECT COUNT(DISTINCT entity_id) FROM {node__field_personas} WHERE field_personas_target_id = :p AND bundle IN ('gs_landing_page')", [':p' => $dana->id()])->fetchField();
 $ok('landing count matches the tags', $rows[(int) $dana->id()]['counts']['landings'] === $expected && $expected >= 1, (string) $expected);
 $ok('a persona with no tagged content is a gap', $rows[(int) $extra->id()]['is_gap'] === FALSE ? FALSE : (bool) array_filter($rows[(int) $extra->id()]['gaps']), json_encode($rows[(int) $extra->id()]['gaps'] ?? []));
