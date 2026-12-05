@@ -674,8 +674,11 @@
     FX.frames = bakeFrames(run.ef, s);
     FX.key = fxKey(run);
     FX.coll = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
+    var wsz = fxWorldSize(run);
+    FX.worldW = wsz.w; FX.worldH = wsz.h;
     FX.bbs = FX.frames.map(function (cv) {
-      return FX.coll.add({ image: cv, show: false, verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND,
+      return FX.coll.add({ image: cv, show: false, sizeInMeters: true, width: wsz.w, height: wsz.h,
+        verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND,
         disableDepthTestDistance: Number.POSITIVE_INFINITY, position: cart(run.pts[0]) });
     });
     FX.idx = -1;
@@ -697,61 +700,86 @@
     return u * u * (3 - 2 * u);
   }
   function applyCloudFade(fade) {
-    var C = root.Cesium;
+    var C = root.Cesium, mpp = FX.mpp || 0;
     for (var i = 0; i < st.cloudEnts.length; i += 1) {
       var e = st.cloudEnts[i], bb = e && e.billboard;
       if (!bb) continue;
-      var on = fade > 0.01;
+      var distFade = 1;
+      if (mpp > 0) {
+        var cpx = (e._tnSize || 24000) / mpp;
+        distFade = cpx <= 2 ? 0 : cpx < 8 ? (cpx - 2) / 6 : 1;
+      }
+      var on = fade > 0.01 && distFade > 0;
       if (e.show !== on) e.show = on;
       if (!on || !C) continue;
-      var a = (e._tnAlpha != null ? e._tnAlpha : 0.7) * fade;
+      var a = (e._tnAlpha != null ? e._tnAlpha : 0.7) * fade * distFade;
       var sz = (e._tnSize || 24000) * (0.35 + 0.65 * fade);
       bb.color = C.Color.WHITE.withAlpha(a);
       bb.width = sz;
       bb.height = sz;
     }
-    if (st.marker) st.marker.show = fade > 0.01;
+    if (st.marker) st.marker.show = fade > 0.01 && !FX.zoomHide;
   }
-  // Pixel size of the sprite on screen: sized by real funnel size, with a floor so it stays readable.
-  function fxScale(run, p) {
-    var v = viewer(), C = root.Cesium;
-    var phone = isPhone(), s = sizeNorm(run.widthM);
-    var minPx = (phone ? 74 : 124) + run.ef * (phone ? 6 : 10), maxPx = phone ? 170 : 280;
-    var px = minPx;
+  // Real-world size of the baked sprite: the dust skirt is a little wider than the damage path,
+  // so the funnel stays in proportion to the swath at every zoom.
+  function fxWorldSize(run) {
+    var w = Math.max(40, run.widthM) * 1.25;
+    return { w: w, h: w * (FX.H / FX.W) };
+  }
+  function fxMpp(p) {
+    var v = viewer(), C = root.Cesium, mpp = 0;
     try {
       var bs = new C.BoundingSphere(cart(p), 1);
-      var mpp = v.camera.getPixelSize(bs, v.canvas.clientWidth, v.canvas.clientHeight);
-      if (mpp > 0) px = clamp((900 + 900 * s + run.widthM * 0.6) / mpp, minPx, maxPx);
+      mpp = v.camera.getPixelSize(bs, v.canvas.clientWidth, v.canvas.clientHeight);
     } catch (e) {}
-    FX.px = px;
-    return px / (FX.funH * FX.Q);
+    return mpp > 0 ? mpp : 0;
   }
   function fxUpdate(now) {
     var run = st.run;
     if (!run || !FX.bbs.length) return;
     var fade = liftFade();
+    var p = pointAt(run, st.t), pos = cart(p), sz = fxWorldSize(run);
+    FX.worldW = sz.w; FX.worldH = sz.h;
+    var mpp = fxMpp(p);
+    FX.mpp = mpp;
+    // Unfaded sprite height in pixels. Hide (and fade) when it would be a few pixels or less.
+    var px = mpp > 0 ? sz.h / mpp : 0;
+    FX.px = px;
+    var distFade = !px ? 1 : px <= 2 ? 0 : px < 8 ? (px - 2) / 6 : 1;
+    FX.zoomHide = distFade <= 0;
     applyCloudFade(fade);
     var N = FX.bbs.length;
-    if (fade <= 0) {
+    if (fade <= 0 || FX.zoomHide) {
       for (var h = 0; h < N; h += 1) if (FX.bbs[h].show) FX.bbs[h].show = false;
+      if (st.marker) st.marker.show = false;
       return;
     }
     var idx = Math.floor(now / (1000 / FX.fps)) % N;
-    var p = pointAt(run, st.t), pos = cart(p), sc = fxScale(run, p);
     for (var i = 0; i < N; i += 1) {
       var on = i === idx;
       if (FX.bbs[i].show !== on) FX.bbs[i].show = on;
     }
-    var b = FX.bbs[idx];
+    var b = FX.bbs[idx], C = root.Cesium;
     b.position = pos;
-    b.scale = sc * fade;
-    b.color = root.Cesium.Color.WHITE.withAlpha(fade);
+    b.sizeInMeters = true;
+    b.width = sz.w;
+    b.height = sz.h;
+    b.scale = fade;
+    b.color = C.Color.WHITE.withAlpha(fade * distFade);
     // The sprite's ground contact is above its bottom edge (the dust skirt hangs below it): drop it to the ground point.
-    // Offset uses the unfaded size so the figures label does not slide up as the funnel shrinks.
-    if (!FX.off) FX.off = new root.Cesium.Cartesian2(0, 0);
-    FX.off.y = (FX.H - FX.footY) * sc * FX.Q; b.pixelOffset = FX.off;
-    FX.scale = sc * fade;
+    // Offset is in pixels of the unfaded size so the figures label does not slide as the funnel shrinks at lift-off.
+    if (!FX.off) FX.off = new C.Cartesian2(0, 0);
+    FX.off.y = (FX.H - FX.footY) / FX.H * px;
+    b.pixelOffset = FX.off;
+    FX.scale = fade;
     FX.idx = idx;
+    if (st.marker && st.marker.billboard) {
+      var mb = st.marker.billboard;
+      mb.sizeInMeters = true;
+      mb.width = sz.w;
+      mb.height = sz.h;
+      mb.scale = fade;
+    }
   }
 
   // ------------------------------------------------------------------ drawing
@@ -939,7 +967,7 @@
     st.marker = src.entities.add({
       position: new C.CallbackProperty(here, false),
       // Nearly invisible: it only gives the tornado a click target. The visible funnel is the baked sprite.
-      billboard: { image: funnelTex(), width: 64, height: 96, color: C.Color.WHITE.withAlpha(0.02), verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      billboard: { image: funnelTex(), sizeInMeters: true, width: 200, height: 200, color: C.Color.WHITE.withAlpha(0.02), verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY },
       _tn: { type: "marker" }
     });
     st.runEnts.push(st.marker);
@@ -1430,7 +1458,7 @@
   function updateLabelPos() {
     var el = $("tn-map-label"), run = st.run, v = viewer(), C = root.Cesium, card = $("tn-card");
     if (!el) return;
-    if (!run || !st.on || !v || !C || (card && !card.hidden)) { if (!el.hidden) el.hidden = true; return; }
+    if (!run || !st.on || !v || !C || (card && !card.hidden) || FX.zoomHide || (FX.px > 0 && FX.px < 20)) { if (!el.hidden) el.hidden = true; return; }
     var p = pointAt(run, st.t), pos = cart(p);
     var w = C.SceneTransforms.worldToWindowCoordinates(v.scene, pos);
     if (!LAB.occ) LAB.occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, v.camera.positionWC);
@@ -1439,9 +1467,9 @@
     if (el.hidden) { el.hidden = false; LAB.w = 0; }
     if (!LAB.w) { LAB.w = el.offsetWidth; LAB.h = el.offsetHeight; }
     var cr = v.canvas.getBoundingClientRect(), hr = el.offsetParent ? el.offsetParent.getBoundingClientRect() : { left: 0, top: 0, width: cr.width };
-    var px = FX.px || 100;
+    var px = FX.px || 0;
     // Just under the sprite's bottom edge (the dust skirt), so the funnel stays clear.
-    var below = px * ((FX.H - FX.footY) / FX.funH) + 8;
+    var below = px * ((FX.H - FX.footY) / FX.H) + 8;
     var x = cr.left - hr.left + w.x - LAB.w / 2, y = cr.top - hr.top + w.y + below;
     var maxX = (el.offsetParent ? el.offsetParent.clientWidth : cr.width) - LAB.w - 4;
     x = clamp(x, 4, Math.max(4, maxX));
@@ -1736,6 +1764,15 @@
       var w = root.Cesium.SceneTransforms.worldToWindowCoordinates(v.scene, root.Cesium.Cartesian3.fromDegrees(lon, lat));
       return w ? { x: w.x, y: w.y } : null;
     },
+    cameraHeight: function (h) {
+      var v = viewer(), C = root.Cesium;
+      if (!v || !C) return 0;
+      if (h > 0) {
+        var p = st.run ? pointAt(st.run, st.t) : st.aim || { lon: -94.59, lat: 37.05 };
+        try { v.camera.setView({ destination: C.Cartesian3.fromDegrees(p.lon, p.lat, h) }); } catch (e) {}
+      }
+      try { return C.Cartographic.fromCartesian(v.camera.position).height; } catch (e) { return 0; }
+    },
     audio: function () {
       var f = function (a) { return a ? { t: Math.round(a.currentTime * 10) / 10, paused: a.paused, vol: Math.round(a.volume * 100) / 100, rate: a.playbackRate, dur: Math.round((a.duration || 0) * 10) / 10, err: a.error ? a.error.code : 0, rs: a.readyState } : null; };
       return { sound: st.sound, active: AU.active, blocked: AU.blocked, damage: f(AU.dmg) };
@@ -1749,8 +1786,9 @@
         run: run ? { km: run.km, widthM: run.widthM, popStatus: run.popStatus, chunks: run.chunks ? run.chunks.length : 0, now: c, full: full } : null,
         drawn: st.runEnts.length, data: Boolean(st.data), error: st.error,
         pathOn: st.drawChunks ? st.drawChunks.filter(function (c) { return c.shown; }).length : 0,
-        funnel: (function () { var fade = st.run && FX.bbs.length ? liftFade() : -1; return fade < 0 ? "none" : fade <= 0 ? "gone" : fade < 0.999 ? "fading" : "on"; })(),
-        liftFade: st.run ? liftFade() : 1 };
+        funnel: (function () { var fade = st.run && FX.bbs.length ? liftFade() : -1; return fade < 0 ? "none" : fade <= 0 ? "gone" : FX.zoomHide ? "hidden" : fade < 0.999 ? "fading" : "on"; })(),
+        liftFade: st.run ? liftFade() : 1,
+        funnelPx: FX.px || 0, funnelM: FX.worldH || 0, zoomHide: Boolean(FX.zoomHide), mpp: FX.mpp || 0 };
     }
   };
 })(window);
