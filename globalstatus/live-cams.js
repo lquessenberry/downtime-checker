@@ -2,8 +2,8 @@
  *
  * Public road, city, border and volcano cameras from the agencies that run them
  * (live-cams.php caches each list on our server). A layer's list is fetched only
- * when its switch is first turned on. Pins cluster when zoomed out via GsaCluster
- * (cluster.js): tap a cluster to zoom-to-fit those cameras, tap a camera for the
+ * when its switch is first turned on. Pins never group (GsaCluster.settings in
+ * cluster.js); overlapping pins open a list. Tap a camera for the
  * shared pin card (#selected: scrolls, × close)
  * with the live video (HLS via hls.js, or the agency's MP4 clip) or a snapshot
  * that refreshes on its own. Cards are plain text: no links of any kind.
@@ -20,7 +20,7 @@
     { key: "europe", name: "EUROPE ROADS", color: "#fbbf24", desc: "Spain, Finland, Iceland, Norway and Hessen, Germany" },
     { key: "asiapac", name: "ASIA & PACIFIC ROADS", color: "#fdba74", desc: "Hong Kong, Singapore, New Zealand, Indonesia, Thailand and Keelung, Taiwan" },
     { key: "border", name: "BORDER CROSSINGS", color: "#f87171", desc: "US-Mexico (San Ysidro, Otay Mesa, Calexico) and Canada-US (BC) crossings" },
-    { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/index.json?v=20261204h2", desc: "Camera records from the official state DOT and 511 camera lists, with a source line on every card" },
+    { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/index.json?v=20261204h3", desc: "Camera records from the official state DOT and 511 camera lists, with a source line on every card" },
     { key: "volcano", name: "VOLCANO & NATURE", color: "#fb923c", desc: "USGS volcano webcams and NOAA ocean buoy cameras" },
   ];
   const BYKEY = Object.fromEntries(LAYERS.map((l) => [l.key, l]));
