@@ -7,7 +7,8 @@
     "hazards",
     "outages",
     "skies",
-    "infrastructure"
+    "infrastructure",
+    "space"
   ],
   "scenarios": {
     "global-status": {
@@ -565,6 +566,112 @@
           ],
           "caption": "Hospitals, trauma centers and fire stations in Houston.",
           "credit": "Hospitals: HIFLD (public domain) · Fire stations: OpenStreetMap (ODbL)"
+        }
+      ]
+    },
+    "space": {
+      "title": "Space tour",
+      "eyebrow": "Space",
+      "beats": [
+        {
+          "id": "earth",
+          "label": "Earth",
+          "basemap": "marble",
+          "layers": [],
+          "target": [
+            -80.0,
+            25.0,
+            2500000,
+            0,
+            -58
+          ],
+          "caption": "Start on the ground. Everything else on this tour is above it.",
+          "credit": "Imagery: NASA GIBS Blue Marble"
+        },
+        {
+          "id": "iss",
+          "label": "ISS",
+          "basemap": "marble",
+          "layers": [
+            "iss"
+          ],
+          "target": [
+            -30.0,
+            20.0,
+            22000000,
+            0,
+            -90
+          ],
+          "caption": "The International Space Station, about 400 km up, once around in roughly 92 minutes.",
+          "credit": "ISS position: wheretheiss.at"
+        },
+        {
+          "id": "sats",
+          "label": "Satellites",
+          "basemap": "marble",
+          "layers": [
+            "sats"
+          ],
+          "target": [
+            10.0,
+            15.0,
+            24000000,
+            0,
+            -90
+          ],
+          "caption": "Space stations, GPS, the brightest satellites and a sample of Starlink, moving on their real orbits.",
+          "credit": "Orbits: CelesTrak · positions: satellite.js (MIT)"
+        },
+        {
+          "id": "aurora",
+          "label": "Aurora",
+          "basemap": "marble",
+          "layers": [
+            "aurora"
+          ],
+          "target": [
+            -100.0,
+            70.0,
+            9000000,
+            0,
+            -90
+          ],
+          "caption": "Where the aurora is likely tonight, from the NOAA forecast and the planetary Kp index.",
+          "credit": "Aurora forecast and Kp: NOAA SWPC (OVATION)"
+        },
+        {
+          "id": "daynight",
+          "label": "Day and night",
+          "basemap": "marble",
+          "layers": [
+            "daynight"
+          ],
+          "target": [
+            60.0,
+            10.0,
+            30000000,
+            0,
+            -90
+          ],
+          "caption": "The line between day and night, worked out for the current time.",
+          "credit": "Day and night line computed in the browser · Imagery: NASA GIBS Blue Marble"
+        },
+        {
+          "id": "sky",
+          "label": "Sun, Moon, stars",
+          "basemap": "marble",
+          "layers": [
+            "sky"
+          ],
+          "target": [
+            10.0,
+            10.0,
+            45000000,
+            0,
+            -48
+          ],
+          "caption": "Where the Sun and Moon are overhead right now, the planets, and about 5,000 stars.",
+          "credit": "Tycho Catalog Skymap (NASA/GSFC SVS) · Astronomy Engine (Don Cross, MIT) · HYG Database (Astronomy Nexus, CC BY-SA 4.0) · Stellarium sky cultures (CC BY-SA)"
         }
       ]
     }

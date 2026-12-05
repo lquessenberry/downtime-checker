@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 test.use({ storageState: { cookies: [], origins: [] } });
 
 const APP = 'https://gs-app.test';
-const SLUGS = ['global-status', 'nuclear', 'live-map', 'hazards', 'outages', 'skies', 'infrastructure'];
+const SLUGS = ['global-status', 'nuclear', 'live-map', 'hazards', 'outages', 'skies', 'infrastructure', 'space'];
 
 // The landing only prints the app URL when the CMS knows one. Give the hero
 // the stub origin before hero.js reads it.
@@ -247,5 +247,78 @@ test.describe('scenarios', () => {
       await expect(page.locator('.gs-landing__poster.is-on img')).toBeVisible({ timeout: 4000 });
       expect(Date.now() - t0).toBeLessThan(3000); // local dev server; the live check is stricter
     }
+  });
+});
+
+test.describe('space tour', () => {
+  test('six stops, each with a caption and a credit; play/pause and skip work', async ({ page }) => {
+    await page.goto('/l/space?gs-hero=poster');
+    await expect(page.locator('.gs-landing__chips button')).toHaveCount(6);
+    const credit = page.locator('[data-gs-credit]');
+    await expect(credit).toContainText('NASA GIBS');
+    await expect(page.locator('[data-gs-tour-toggle]')).toContainText(/pause tour/i);
+    await page.locator('[data-gs-tour-toggle]').click();
+    await expect(page.locator('[data-gs-tour-toggle]')).toContainText(/play tour/i);
+    const want = [['iss', 'wheretheiss.at'], ['sats', 'CelesTrak'], ['aurora', 'NOAA SWPC'], ['daynight', 'computed'], ['sky', 'Stellarium']];
+    for (let i = 0; i < want.length; i++) {
+      await page.locator('[data-gs-tour-next]').click();
+      await expect(page.locator('.gs-landing__poster.is-on')).toHaveAttribute('data-gs-beat', String(i + 1));
+      await expect(credit).toContainText(want[i][1]);
+      await expect(page.locator('[data-gs-caption]')).not.toBeEmpty();
+    }
+  });
+
+  test('auto-tour advances while playing', async ({ page }) => {
+    await page.goto('/l/space?gs-hero=poster');
+    await expect(page.locator('.gs-landing__poster.is-on')).toHaveAttribute('data-gs-beat', '1', { timeout: 9000 });
+  });
+
+  test('no WebGL: poster tour still works, no globe', async ({ page }) => {
+    await page.addInitScript(() => {
+      const orig = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...rest) { return /webgl/i.test(String(type)) ? null : orig.call(this, type, ...rest); };
+    });
+    await page.goto('/l/space');
+    expect(await reason(page)).toBe('no-webgl');
+    await page.locator('[data-gs-tour-go="3"]').click();
+    await expect(page.locator('.gs-landing__poster.is-on')).toHaveAttribute('data-gs-beat', '3');
+    await expect(page.locator('[data-gs-credit]')).toContainText('NOAA SWPC');
+    expect(await page.locator('iframe.gs-landing__globe').count()).toBe(0);
+  });
+
+  test('reduced motion: no auto-advance, skip still works', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/l/space');
+    expect(await reason(page)).toBe('reduced-motion');
+    await page.waitForTimeout(6500);
+    await expect(page.locator('.gs-landing__poster.is-on')).toHaveAttribute('data-gs-beat', '0');
+    await page.locator('[data-gs-tour-next]').click();
+    await expect(page.locator('.gs-landing__poster.is-on')).toHaveAttribute('data-gs-beat', '1');
+    await ctx.close();
+  });
+
+  test('live globe is told to focus each stop', async ({ page }) => {
+    await page.addInitScript((app) => {
+      document.addEventListener('DOMContentLoaded', () => {
+        const h = document.querySelector('[data-gs-hero]');
+        h.setAttribute('data-gs-hero-src', app + '/?welcome=0&embed=1');
+        h.setAttribute('data-gs-hero-origin', app);
+      });
+    }, APP);
+    await page.route(APP + '/**', (route) => route.fulfill({ contentType: 'text/html', body: `<!doctype html><script>
+      const seen = []; window.__seen = seen;
+      addEventListener('message', (e) => { if (e.data && e.data.type === 'gs-preview:focus') parent.postMessage({ v: 1, type: 'gs-test:focus', layers: e.data.focus.layers, fly: e.data.focus.fly }, '*'); });
+      addEventListener('load', () => { parent.postMessage({ v: 1, type: 'gs-preview:ready' }, '*'); setTimeout(() => parent.postMessage({ v: 1, type: 'gs-preview:tiles', loaded: true }, '*'), 400); });
+    </script>` }));
+    await page.addInitScript(() => { window.__focus = []; window.addEventListener('message', (e) => { if (e.data && e.data.type === 'gs-test:focus') window.__focus.push(e.data); }); });
+    await page.goto('/l/space?gs-hero=live');
+    await expect(hero(page)).toHaveAttribute('data-gs-hero', 'live', { timeout: 8000 });
+    await page.locator('[data-gs-tour-toggle]').click();
+    await page.locator('[data-gs-tour-go="2"]').click();
+    await expect.poll(() => page.evaluate(() => window.__focus.length)).toBeGreaterThan(0);
+    const last = await page.evaluate(() => window.__focus[window.__focus.length - 1]);
+    expect(last.layers).toEqual(['sats']);
+    expect(last.fly).toBeGreaterThan(0); // the camera flies, it does not cut
   });
 });
