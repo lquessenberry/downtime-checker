@@ -1,0 +1,12 @@
+services:
+  gs_persona.seeder:
+    class: Drupal\gs_persona\Seeder
+    arguments: ['@entity_type.manager', '@logger.channel.gs_persona']
+  Drupal\gs_persona\Seeder: '@gs_persona.seeder'
+  gs_persona.coverage:
+    class: Drupal\gs_persona\Coverage
+    arguments: ['@entity_type.manager', '@database', '@config.factory']
+  Drupal\gs_persona\Coverage: '@gs_persona.coverage'
+  logger.channel.gs_persona:
+    parent: logger.channel_base
+    arguments: ['gs_persona']

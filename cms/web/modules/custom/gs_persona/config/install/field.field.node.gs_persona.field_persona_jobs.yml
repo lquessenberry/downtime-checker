@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_persona_jobs
+  - node.type.gs_persona
+  module:
+  - text
+id: node.gs_persona.field_persona_jobs
+field_name: field_persona_jobs
+entity_type: node
+bundle: gs_persona
+label: Jobs to be done
+description: 'One &#039;When X, I want to Y&#039; job per line. <span class="gs-more">Example: <code>When a storm starts, put outages and hospitals on one globe for the 8 a.m. brief.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

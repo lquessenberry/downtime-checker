@@ -1,0 +1,5 @@
+gs_persona.coverage:
+  title: 'Persona coverage'
+  description: 'Which buyer personas have little content, and what each one is missing.'
+  route_name: gs_persona.coverage
+  parent: system.admin_reports

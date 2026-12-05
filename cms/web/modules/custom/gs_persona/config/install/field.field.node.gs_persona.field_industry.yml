@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_industry
+  - node.type.gs_persona
+  module:
+  - options
+id: node.gs_persona.field_industry
+field_name: field_industry
+entity_type: node
+bundle: gs_persona
+label: Industry
+description: 'The CRM industry that matches this persona, so ABM lists and the funnel can be sliced the same way. <span class="gs-more">Example: <code>emergency</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

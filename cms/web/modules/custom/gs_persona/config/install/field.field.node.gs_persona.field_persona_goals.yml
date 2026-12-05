@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_persona_goals
+  - node.type.gs_persona
+  module:
+  - text
+id: node.gs_persona.field_persona_goals
+field_name: field_persona_goals
+entity_type: node
+bundle: gs_persona
+label: Goals
+description: 'What they are trying to get done. One goal per line. <span class="gs-more">Example: <code>Brief incident command with one map of hazards, people, and services.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

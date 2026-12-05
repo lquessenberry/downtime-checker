@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_summary
+  - node.type.gs_persona
+  module:
+  - text
+id: node.gs_persona.field_summary
+field_name: field_summary
+entity_type: node
+bundle: gs_persona
+label: One-line summary
+description: 'One sentence: what this person wants from Global Status. <span class="gs-more">Example: <code>Needs a multi-hazard common operating picture she can brief, without waiting on a vendor GIS project.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long
