@@ -49,6 +49,12 @@
   font: 600 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.04em;
 }
+#selected .lc-media img[hidden], #selected .lc-nopic[hidden] { display: none; }
+#selected .lc-media.lc-fail .lc-badge { display: none; }
+#selected .lc-nopic {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px;
+  text-align: center; color: var(--dim, #94a3b8); font: 600 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 #selected .lc-views { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; }
 #selected .lc-view {
   flex: 1 1 auto;
