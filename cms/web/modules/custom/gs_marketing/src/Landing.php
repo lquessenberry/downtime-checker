@@ -42,9 +42,11 @@ final class Landing {
     if (!$this->modules->moduleExists('gs_billing')) {
       $secondary = [];
     }
-    $tour = $this->beats($slug);
-    $play = in_array($slug, ['global-status', 'nuclear', 'live-map'], TRUE);
-    $globe = $this->globeEmbedUrl($tour[0]);
+    $tour = $this->beats($slug, $node);
+    $scenario = self::scenario($slug);
+    $play = !empty($scenario['play']);
+    $globe = $tour === [] ? '' : $this->globeEmbedUrl($tour[0]);
+    $credits = array_values(array_unique(array_filter(array_map(static fn ($b) => (string) ($b['credit'] ?? ''), $tour))));
 
     return [
       '#theme' => 'gs_product_landing',
@@ -59,6 +61,10 @@ final class Landing {
       '#secondary' => $secondary,
       '#chips' => array_column($tour, 'label'),
       '#tour' => $tour,
+      '#captions' => array_values(array_filter(array_map(static fn ($b) => (string) ($b['caption'] ?? ''), $tour))) !== [],
+      '#credits' => $credits,
+      '#scenes' => $this->switcher($slug),
+      '#replay' => $slug === 'nuclear' ? self::replays() : [],
       '#globe' => $globe,
       '#globe_origin' => $globe === '' ? '' : (string) preg_replace('#^(https?://[^/]+).*$#', '$1', $globe),
       '#zones' => $play ? $this->zones() : [],
@@ -77,7 +83,7 @@ final class Landing {
         ])->toString()
         : '',
       '#cache' => [
-        'tags' => array_merge($node->getCacheTags(), ['node_list:gs_plan']),
+        'tags' => array_merge($node->getCacheTags(), ['node_list:gs_plan', 'node_list:gs_landing_page']),
         'contexts' => ['url.path'],
       ],
     ];
@@ -149,8 +155,8 @@ final class Landing {
    * @param array{lon: float, lat: float, range: float, heading: float, pitch: float} $target
    * @return array{id: string, label: string, basemap: string, layers: list<string>, target: array{lon: float, lat: float, range: float, heading: float, pitch: float}, view: array{lon: float, lat: float, alt: float, heading: float, pitch: float}}
    */
-  public static function frame(string $id, string $label, string $basemap, array $layers, array $target): array {
-    return [
+  public static function frame(string $id, string $label, string $basemap, array $layers, array $target, string $caption = '', string $credit = ''): array {
+    $f = [
       'id' => $id,
       'label' => $label,
       'basemap' => $basemap,
@@ -158,6 +164,13 @@ final class Landing {
       'target' => $target,
       'view' => self::aim($target),
     ];
+    if ($caption !== '') {
+      $f['caption'] = $caption;
+    }
+    if ($credit !== '') {
+      $f['credit'] = $credit;
+    }
+    return $f;
   }
 
   /**
@@ -195,41 +208,173 @@ final class Landing {
   }
 
   /**
-   * Slideshow the hero walks, one beat per chip. Each beat has a baked
-   * poster (and a loop on wide screens) from scripts/bake-landing-views.mjs,
-   * so the hero never waits on the live globe. Change a beat here, then
-   * re-run the bake: LandingBakeTest fails while the manifest is stale.
+   * Slideshow the hero walks, one beat per chip, from seed/scenarios.json.
+   * Each beat has a baked poster (and a loop on wide screens) from
+   * scripts/bake-landing-views.mjs, so the hero never waits on the live
+   * globe. Change a beat there, then re-run the bake: tests/marketing fails
+   * while the manifest is stale. An unknown slug gets the home landing's beats.
    *
    * Basemaps: "marble" is NASA GIBS Blue Marble (free). "satellite" is the
-   * app's aerial photo, used only for the close-up beats.
+   * app's aerial photo (Esri World Imagery), used for the closer beats.
    *
    * @return list<array<string, mixed>>
    */
   public static function tour(string $slug): array {
-    $t = static fn (float $lon, float $lat, float $range, float $heading = 0.0, float $pitch = -90.0) => [
-      'lon' => $lon, 'lat' => $lat, 'range' => $range, 'heading' => $heading, 'pitch' => $pitch,
-    ];
-    return match ($slug) {
-      'nuclear' => [
-        self::frame('trinity', 'Trinity site', 'satellite', ['effects'], $t(-106.4754, 33.6773, 95000, 18, -52)),
-        self::frame('history', 'Nuclear history', 'satellite', ['effects'], $t(-109.5, 35.4, 1500000, 8, -62)),
-      ],
-      'live-map' => [
-        self::frame('us', 'US overview', 'satellite', [], $t(-97.0, 38.6, 5600000, 0, -80)),
-        self::frame('outages', 'Power outages', 'satellite', ['outages'], $t(-95.5, 37.0, 4600000, 0, -72)),
-        self::frame('people', 'Population', 'satellite', ['uspop'], $t(-96.5, 38.6, 5200000, 0, -78)),
-        self::frame('radar', 'Weather radar', 'satellite', ['radar'], $t(-92.0, 37.5, 3800000, 0, -68)),
-        self::frame('hospitals', 'Hospitals and fire', 'satellite', ['hospitals', 'fire'], $t(-87.75, 41.85, 170000, 12, -58)),
-        self::frame('police', 'Police and sheriff', 'satellite', ['police', 'sheriff'], $t(-97.5, 35.47, 230000, 10, -58)),
-      ],
-      default => [
-        self::frame('globe', 'Live globe', 'marble', [], $t(-28.0, 18.0, 17000000)),
-        self::frame('outages', 'Outages', 'marble', ['outages'], $t(-96.0, 38.0, 4800000, 0, -74)),
-        self::frame('radar', 'Weather radar', 'marble', ['radar'], $t(-92.0, 37.0, 4000000, 0, -68)),
-        self::frame('hazards', 'Fires and quakes', 'marble', ['wildfires', 'quakes'], $t(165.0, 8.0, 17500000)),
-        self::frame('traffic', 'Aircraft and ships', 'marble', ['aircraft', 'ships'], $t(2.0, 49.0, 3200000, 0, -66)),
-      ],
-    };
+    $s = self::scenario($slug) ?: self::scenario('global-status');
+    $out = [];
+    foreach (($s['beats'] ?? []) as $b) {
+      $f = self::beatFromArray(is_array($b) ? $b : []);
+      if ($f !== NULL) {
+        $out[] = $f;
+      }
+    }
+    return $out;
+  }
+
+  /**
+   * seed/scenarios.json, read once per request.
+   *
+   * @return array<string, mixed>
+   */
+  private static function registry(): array {
+    static $cache = NULL;
+    if ($cache === NULL) {
+      $raw = @file_get_contents(dirname(__DIR__) . '/seed/scenarios.json');
+      $data = $raw === FALSE ? NULL : json_decode($raw, TRUE);
+      $cache = is_array($data) ? $data : [];
+    }
+    return $cache;
+  }
+
+  /**
+   * Every scenario in the registry, keyed by landing slug.
+   *
+   * @return array<string, array<string, mixed>>
+   */
+  public static function scenarios(): array {
+    $s = self::registry()['scenarios'] ?? NULL;
+    return is_array($s) ? $s : [];
+  }
+
+  /**
+   * Switcher order: registry "order" first, then any other scenario.
+   *
+   * @return list<string>
+   */
+  public static function order(): array {
+    $order = array_values(array_filter((array) (self::registry()['order'] ?? []), 'is_string'));
+    foreach (array_keys(self::scenarios()) as $slug) {
+      if (!in_array($slug, $order, TRUE)) {
+        $order[] = (string) $slug;
+      }
+    }
+    return $order;
+  }
+
+  /**
+   * Historic replays (seed/replays.json) for the nuclear landing, keyed by
+   * beat id, with the cited sources. Documented figures only.
+   *
+   * @return array<string, mixed>
+   */
+  public static function replays(): array {
+    static $cache = NULL;
+    if ($cache === NULL) {
+      $raw = @file_get_contents(dirname(__DIR__) . '/seed/replays.json');
+      $data = $raw === FALSE ? NULL : json_decode($raw, TRUE);
+      $cache = is_array($data) && is_array($data['replays'] ?? NULL) ? $data : [];
+      unset($cache['_doc']);
+    }
+    return $cache;
+  }
+
+  /**
+   * @return array<string, mixed>
+   */
+  public static function scenario(string $slug): array {
+    return self::scenarios()[$slug] ?? [];
+  }
+
+  /**
+   * One registry or editor beat to a frame, or NULL when it is unusable.
+   * Numbers are cast to float so the bake key matches the PHP-built beats.
+   *
+   * @param array<string, mixed> $b
+   * @return array<string, mixed>|null
+   */
+  public static function beatFromArray(array $b): ?array {
+    $id = strtolower(trim((string) ($b['id'] ?? '')));
+    $t = $b['target'] ?? NULL;
+    if (!preg_match('/^[a-z0-9][a-z0-9\-]{0,40}$/', $id) || !is_array($t) || count($t) < 3) {
+      return NULL;
+    }
+    $t = array_values($t);
+    foreach ($t as $v) {
+      if (!is_numeric($v)) {
+        return NULL;
+      }
+    }
+    $lon = (float) $t[0];
+    $lat = (float) $t[1];
+    $range = (float) $t[2];
+    if ($lon < -180 || $lon > 180 || $lat < -90 || $lat > 90 || $range < 1000 || $range > 400000000) {
+      return NULL;
+    }
+    $basemap = (string) ($b['basemap'] ?? 'marble');
+    if (!in_array($basemap, ['marble', 'satellite', 'osm', 'topo', 'dark', 'streets'], TRUE)) {
+      $basemap = 'marble';
+    }
+    $layers = array_values(array_filter(array_map(static fn ($k) => strtolower(trim((string) $k)), (array) ($b['layers'] ?? [])), static fn ($k) => (bool) preg_match('/^[a-z0-9][a-z0-9_\-]{0,60}$/', $k)));
+    $label = trim((string) ($b['label'] ?? $id));
+    return self::frame(
+      $id,
+      mb_substr($label === '' ? $id : $label, 0, 40),
+      $basemap,
+      array_slice($layers, 0, 6),
+      ['lon' => $lon, 'lat' => $lat, 'range' => $range, 'heading' => (float) ($t[3] ?? 0.0), 'pitch' => (float) ($t[4] ?? -90.0)],
+      mb_substr(trim((string) ($b['caption'] ?? '')), 0, 160),
+      mb_substr(trim((string) ($b['credit'] ?? '')), 0, 320),
+    );
+  }
+
+  /**
+   * Editor override from the landing page's "Hero views" field. One beat per
+   * line: id | label | basemap | layer, layer | lon, lat, range[, heading,
+   * pitch] | caption | credit. Blank lines and lines starting with # are
+   * skipped; a line that does not parse is skipped too.
+   *
+   * @return list<array<string, mixed>>
+   */
+  public static function parseBeats(string $text): array {
+    $out = [];
+    $seen = [];
+    foreach (preg_split('/\R/', $text) ?: [] as $line) {
+      $line = trim($line);
+      if ($line === '' || str_starts_with($line, '#')) {
+        continue;
+      }
+      $p = array_map('trim', explode('|', $line));
+      if (count($p) < 5) {
+        continue;
+      }
+      $f = self::beatFromArray([
+        'id' => $p[0],
+        'label' => $p[1],
+        'basemap' => $p[2],
+        'layers' => $p[3] === '' ? [] : explode(',', $p[3]),
+        'target' => array_map('trim', explode(',', $p[4])),
+        'caption' => $p[5] ?? '',
+        'credit' => $p[6] ?? '',
+      ]);
+      if ($f !== NULL && !isset($seen[$f['id']])) {
+        $seen[$f['id']] = TRUE;
+        $out[] = $f;
+      }
+      if (count($out) >= 8) {
+        break;
+      }
+    }
+    return $out;
   }
 
   /**
@@ -247,15 +392,29 @@ final class Landing {
    *
    * @return list<array<string, mixed>>
    */
-  public function beats(string $slug): array {
+  public function beats(string $slug, ?NodeInterface $node = NULL): array {
     $manifest = self::manifest();
     $baked = $manifest['slugs'][$slug] ?? [];
+    $byId = [];
+    foreach ($baked as $entry) {
+      if (is_array($entry) && isset($entry['id'])) {
+        $byId[(string) $entry['id']] = $entry;
+      }
+    }
     $base = self::assetBase();
     $v = rawurlencode((string) ($manifest['version'] ?? '0'));
+    $frames = self::tour($slug);
+    if ($node && $node->hasField('field_hero_beats') && trim((string) $node->get('field_hero_beats')->value) !== '') {
+      $edited = self::parseBeats((string) $node->get('field_hero_beats')->value);
+      if ($edited !== []) {
+        $frames = $edited;
+      }
+    }
     $out = [];
-    foreach (self::tour($slug) as $i => $frame) {
+    foreach ($frames as $i => $frame) {
       $key = self::beatKey($frame);
-      $b = $baked[$i] ?? NULL;
+      // Posters are matched by beat id, so an editor can reorder beats.
+      $b = $byId[$frame['id']] ?? NULL;
       $poster = NULL;
       if (is_array($b) && ($b['id'] ?? '') === $frame['id']) {
         $url = static fn (?string $f) => $f ? $base . $f . '?v=' . $v : '';
@@ -400,7 +559,66 @@ final class Landing {
     return trim($label);
   }
 
+  /**
+   * Scenario switcher: every published, active landing in the registry, in
+   * order, with its first baked poster as the thumbnail and its first beat so
+   * the live globe can fly there before the page changes.
+   *
+   * @return list<array{slug: string, title: string, url: string, current: bool, thumb: string, lqip: string, wide: string, focus: array<string, mixed>}>
+   */
+  public function switcher(string $slug): array {
+    $order = self::order();
+    if (count($order) < 2) {
+      return [];
+    }
+    $live = [];
+    try {
+      $storage = \Drupal::entityTypeManager()->getStorage('node');
+      $ids = $storage->getQuery()->accessCheck(FALSE)
+        ->condition('type', 'gs_landing_page')
+        ->condition('status', 1)
+        ->condition('field_machine_name', $order, 'IN')
+        ->execute();
+      foreach ($storage->loadMultiple($ids) as $n) {
+        $st = (string) ($n->get('field_status')->value ?: 'active');
+        if ($st === 'active' && !$n->get('field_noindex')->value) {
+          $live[(string) $n->get('field_machine_name')->value] = TRUE;
+        }
+      }
+    }
+    catch (\Throwable) {
+      return [];
+    }
+    $out = [];
+    foreach ($order as $s) {
+      if (!isset($live[$s]) && $s !== $slug) {
+        continue;
+      }
+      $beats = $this->beats($s);
+      $first = $beats[0] ?? NULL;
+      if (!$first) {
+        continue;
+      }
+      $p = $first['poster'] ?? NULL;
+      $out[] = [
+        'slug' => $s,
+        'title' => (string) (self::scenario($s)['title'] ?? $s),
+        'url' => Url::fromRoute('gs_marketing.landing', ['slug' => $s])->toString(),
+        'current' => $s === $slug,
+        'thumb' => is_array($p) ? (string) ($p['square']['webp'] ?? $p['wide']['webp'] ?? '') : '',
+        'lqip' => is_array($p) ? (string) ($p['lqip'] ?? '') : '',
+        'wide' => is_array($p) ? (string) ($p['wide']['avif'] ?: $p['wide']['webp']) : '',
+        'focus' => ['basemap' => $first['basemap'], 'layers' => $first['layers'], 'view' => $first['view'], 'target' => $first['target']],
+      ];
+    }
+    return count($out) > 1 ? $out : [];
+  }
+
   private function eyebrow(string $slug): string {
+    $e = trim((string) (self::scenario($slug)['eyebrow'] ?? ''));
+    if ($e !== '') {
+      return $e;
+    }
     return match ($slug) {
       'nuclear' => (string) $this->t('Simulator'),
       'live-map' => (string) $this->t('Live map'),

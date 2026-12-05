@@ -43,6 +43,13 @@ final class LandingHooks {
           'play' => FALSE,
           'play_url' => '',
           'play_next' => '',
+          'captions' => FALSE,
+          'credits' => [],
+          'scenes' => [],
+          'replay' => [],
+          'captions' => FALSE,
+          'credits' => [],
+          'scenes' => [],
         ],
       ],
     ];

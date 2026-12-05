@@ -84,6 +84,11 @@
       queue();
     });
 
+    var prev = document.querySelector("[data-gs-tour-prev]");
+    var next = document.querySelector("[data-gs-tour-next]");
+    if (prev) prev.addEventListener("click", function () { show(index - 1); queue(); });
+    if (next) next.addEventListener("click", function () { show(index + 1); queue(); });
+
     if (toggle) {
       toggle.addEventListener("click", function () {
         if (held) {

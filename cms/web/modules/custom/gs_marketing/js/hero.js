@@ -263,10 +263,19 @@
       }
     });
 
+    var capEl = hero.querySelector("[data-gs-caption]");
+    var creditEl = hero.querySelector("[data-gs-credit]");
+    function describe(i) {
+      var s = steps[i] || {};
+      if (capEl) { capEl.textContent = s.caption || ""; capEl.hidden = !s.caption; }
+      if (creditEl) { creditEl.textContent = s.credit || ""; creditEl.hidden = !s.credit; }
+    }
+
     document.addEventListener("gs-tour:beat", function (e) {
       var i = e.detail && Number(e.detail.index);
       if (!Number.isFinite(i)) return;
       beat = i;
+      describe(i);
       if (live) {
         post({ type: "gs-preview:focus", focus: focusMsg(i, cap.reduce ? 0 : 1.7) });
       } else {

@@ -127,3 +127,54 @@ function gs_marketing_set_front(): string {
   }
   return 'Front page left as ' . $front . '.';
 }
+
+/**
+ * Scenario landings (hazards, outages, skies, infrastructure, space) and the
+ * "Hero views" field on landing pages. Only creates what is missing: existing
+ * landing pages and editor changes are never overwritten.
+ */
+function gs_marketing_update_11003(): string {
+  $dir = dirname(__FILE__) . '/config/install';
+  $fs = new \Drupal\Core\Config\FileStorage($dir);
+  $made = [];
+  $storageName = 'field.storage.node.field_hero_beats';
+  if (!\Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_hero_beats') && ($data = $fs->read($storageName))) {
+    \Drupal\field\Entity\FieldStorageConfig::create($data)->save();
+    $made[] = 'storage';
+  }
+  $fieldName = 'field.field.node.gs_landing_page.field_hero_beats';
+  if (!\Drupal\field\Entity\FieldConfig::loadByName('node', 'gs_landing_page', 'field_hero_beats') && ($data = $fs->read($fieldName))) {
+    \Drupal\field\Entity\FieldConfig::create($data)->save();
+    $made[] = 'field';
+  }
+  $form = \Drupal::entityTypeManager()->getStorage('entity_form_display')->load('node.gs_landing_page.default');
+  if ($form && !$form->getComponent('field_hero_beats')) {
+    $form->setComponent('field_hero_beats', ['type' => 'string_textarea', 'weight' => 40, 'settings' => ['rows' => 6], 'region' => 'content'])->save();
+    $made[] = 'form';
+  }
+  $data = json_decode((string) file_get_contents(dirname(__FILE__) . '/seed/landings.json'), TRUE);
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $created = [];
+  foreach ($data['items'] ?? [] as $item) {
+    $id = (string) ($item['id'] ?? '');
+    if ($id === '' || $storage->loadByProperties(['type' => 'gs_landing_page', 'field_machine_name' => $id])) {
+      continue;
+    }
+    $node = $storage->create(['type' => 'gs_landing_page']);
+    $node->setTitle((string) $item['label']);
+    $node->set('field_machine_name', $id);
+    $node->set('field_headline', (string) $item['headline']);
+    $node->set('field_body_md', (string) $item['body']);
+    $node->set('field_cta_label', (string) $item['cta_label']);
+    $node->set('field_url', ['uri' => (string) $item['cta_uri']]);
+    $node->set('field_seo_title', (string) $item['seo_title']);
+    $node->set('field_seo_description', (string) $item['seo_description']);
+    $node->set('field_status', 'active');
+    $node->set('field_noindex', FALSE);
+    $node->setPublished();
+    $node->setOwnerId(1);
+    $node->save();
+    $created[] = $id;
+  }
+  return 'Hero views: ' . ($made ? implode(', ', $made) : 'already there') . '. New landings: ' . ($created ? implode(', ', $created) : 'none') . '.';
+}

@@ -38,6 +38,7 @@
       {% endfor %}
       <video class="gs-landing__loop" muted playsinline loop preload="none" disablepictureinpicture hidden></video>
       <svg class="gs-landing__rings" data-gs-rings viewBox="-100 -100 200 200" hidden></svg>
+      {% if replay and replay.replays %}<svg class="gs-landing__replay-rings" data-gs-replay-rings viewBox="-100 -100 200 200" aria-hidden="true" hidden></svg>{% endif %}
     </div>
     <div class="gs-landing__scrim" aria-hidden="true"></div>
     <div class="gs-landing__hero-copy">
@@ -57,11 +58,23 @@
           {% endfor %}
         </ul>
       {% endif %}
+      {% if captions or credits %}
+        <div class="gs-landing__beatinfo" data-gs-beatinfo>
+          <p class="gs-landing__caption" data-gs-caption{% if not tour[0].caption|default('') %} hidden{% endif %}>{{ tour[0].caption|default('') }}</p>
+          <p class="gs-landing__credit" data-gs-credit{% if not tour[0].credit|default('') %} hidden{% endif %}>{{ tour[0].credit|default('') }}</p>
+        </div>
+      {% endif %}
       <div class="gs-landing__controls">
         {% if chips|length > 1 %}
           <button type="button" class="gs-landing__control" data-gs-tour-toggle aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
             <span data-gs-tour-toggle-label>{{ 'Pause tour'|t }}</span>
+          </button>
+          <button type="button" class="gs-landing__control gs-landing__control--icon" data-gs-tour-prev aria-label="{{ 'Previous view'|t }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-8 7 8 7zM6 5h2v14H6z"/></svg>
+          </button>
+          <button type="button" class="gs-landing__control gs-landing__control--icon" data-gs-tour-next aria-label="{{ 'Skip to next view'|t }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l8 7-8 7zM16 5h2v14h-2z"/></svg>
           </button>
         {% endif %}
         {% if app %}
@@ -72,7 +85,49 @@
         {% endif %}
         <p class="gs-landing__status" data-gs-hero-status role="status" aria-live="polite"></p>
       </div>
+      {% if scenes %}
+        {#
+          Scenario switcher. scenes.js shows the next scenario's poster over
+          this one (and flies the live globe there) before the page changes;
+          the cross-document view transition finishes the cross-fade. Plain
+          links without JavaScript.
+        #}
+        <nav class="gs-scenes" aria-label="{{ 'Scenarios'|t }}" data-gs-scenes>
+          <ul>
+            {% for s in scenes %}
+              <li>
+                <a href="{{ s.url }}" data-gs-scene="{{ s.slug }}"{% if s.wide %} data-gs-scene-poster="{{ s.wide }}"{% endif %} data-gs-scene-focus="{{ s.focus|json_encode|e('html_attr') }}"{% if s.current %} aria-current="page"{% endif %}>
+                  <span class="gs-scenes__thumb" aria-hidden="true"{% if s.lqip %} style="background-image:url('{{ s.lqip }}')"{% endif %}>{% if s.thumb %}<img data-src="{{ s.thumb }}" alt="" width="56" height="56" decoding="async">{% endif %}</span>
+                  <span class="gs-scenes__label">{{ s.title }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
     </div>
+    {% if replay and replay.replays %}
+      {#
+        Historic replay. replay.js plays it when the Hiroshima or Nagasaki view
+        is on: fly-in (the globe's own camera move, or a poster zoom), a
+        timestamp, then the five rings in turn. Rings are a schematic, not to
+        scale; each carries its documented distance and a cited source.
+        Everything is real text in the page, so it reads without the globe.
+      #}
+      <aside class="gs-replay" data-gs-replay data-gs-replay-data="{{ replay|json_encode|e('html_attr') }}" aria-labelledby="gs-replay-title" hidden>
+        <p class="gs-replay__when" data-gs-replay-when></p>
+        <h2 class="gs-replay__title" id="gs-replay-title" data-gs-replay-title></h2>
+        <p class="gs-replay__device" data-gs-replay-device></p>
+        <ol class="gs-replay__zones" data-gs-replay-zones aria-live="polite"></ol>
+        <p class="gs-replay__totals" data-gs-replay-totals hidden></p>
+        <p class="gs-replay__memorial" data-gs-replay-memorial hidden>{{ replay.memorial }}</p>
+        <div class="gs-replay__bar">
+          <button type="button" class="gs-replay__btn" data-gs-replay-act="replay">{{ 'Replay'|t }}</button>
+          <span class="gs-replay__note">{{ replay.note }}</span>
+        </div>
+        <ul class="gs-replay__sources" data-gs-replay-sources></ul>
+      </aside>
+    {% endif %}
     {% if play %}
       <aside class="gs-play" data-gs-play data-gs-play-url="{{ play_url }}" data-gs-play-next="{{ play_next }}" data-gs-play-campaign="{{ slug }}" data-gs-zones="{{ zones|json_encode|e('html_attr') }}">
         <p class="gs-play__caption">{{ 'SHALL WE PLAY A GAME?'|t }}</p>
@@ -114,15 +169,10 @@
   </section>
 
   <div class="gs-landing__sheet">
-    {% if slug in ['global-status', 'nuclear', 'live-map'] %}
-      <nav class="gs-landing__switch" aria-label="{{ 'Product'|t }}">
-        {% set stories = {
-          'global-status': 'The globe'|t,
-          'nuclear': 'Nuclear effects'|t,
-          'live-map': 'Outages and services'|t
-        } %}
-        {% for id, label in stories %}
-          <a href="{{ path('gs_marketing.landing', {slug: id}) }}"{% if slug == id %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% if scenes %}
+      <nav class="gs-landing__switch" aria-label="{{ 'More scenarios'|t }}">
+        {% for s in scenes %}
+          <a href="{{ s.url }}"{% if s.current %} aria-current="page"{% endif %}>{{ s.title }}</a>
         {% endfor %}
       </nav>
     {% endif %}
