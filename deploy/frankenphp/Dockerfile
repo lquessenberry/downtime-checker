@@ -22,6 +22,8 @@ COPY deploy/frankenphp/rag/ /app/share/rag/
 # NTSB aviation refresh (public domain data, run by the poller at most once a day).
 COPY deploy/frankenphp/aviation/ /app/share/aviation/
 ENV PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 GS_RAG_MODEL=/app/share/rag-model
+# ALPR refresh scripts (OpenStreetMap + EFF Atlas), started in the background by the poller.
+COPY deploy/frankenphp/alpr/ /app/share/alpr/
 COPY globalstatus/ /app/public/
 
 # Precompress the big static files once, so requests never compress them live.

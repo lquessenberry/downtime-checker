@@ -16,6 +16,7 @@ if (!is_dir($dataDir)) {
 require $root . '/poll-lib.php';
 require $root . '/community-feed.php';
 require $root . '/live-cams.php';
+require $root . '/alpr-lib.php';
 require $root . '/aviation-lib.php';
 
 // Web requests only. poll-runner.php (cron) loads this file for its functions.
@@ -119,6 +120,10 @@ function gsa_http_routes()
     // TRANSPORTATION > AVIATION ACCIDENTS (NTSB): daily volume cache, see aviation-lib.php.
     if ($path === '/api/aviation/recent' && $method === 'GET') {
         gsa_aviation_serve();
+    }
+    // PUBLIC SAFETY > ALPR cameras (OpenStreetMap) and agencies (EFF Atlas): files written by the poller.
+    if (($path === '/api/alpr/cameras' || $path === '/api/alpr/agencies') && $method === 'GET') {
+        gsa_alpr_serve(substr($path, strlen('/api/alpr/')));
     }
     // RIPE Atlas probes that went offline, shown in the same two layers.
     if ($path === '/api/internet-probes' && $method === 'GET') {
