@@ -76,6 +76,17 @@
       "seo_title": "The grid, and who can help — Global Status",
       "seo_description": "Power plants, transmission lines, cell towers, hospitals and fire stations on one globe. Start a 14-day trial.",
       "body": "The systems a city leans on, and the stations that respond when they fail.\n\n## On this globe\n- Power plants and US transmission lines\n- Registered cell tower structures\n- Hospitals, trauma centers and fire stations\n\n## Credits\nOpenStreetMap (ODbL), HIFLD (public domain), FCC (public domain)."
+    },
+    {
+      "id": "space",
+      "label": "Space tour",
+      "headline": "A tour of the space layers",
+      "cta_label": "Start 14-day trial",
+      "cta_uri": "internal:/subscribe/supporter-monthly",
+      "status": "active",
+      "seo_title": "A tour of the space layers — Global Status",
+      "seo_description": "Fly from Earth to orbit: the ISS, satellites, aurora, the day and night line, and the Sun, Moon and stars. Start a 14-day trial.",
+      "body": "Pull out from Earth and visit each space layer: the International Space Station, thousands of satellites, the aurora, the day and night line, and the Sun, Moon and stars.\n\n## On this globe\n- ISS position, updated every few seconds\n- Satellites from CelesTrak orbits\n- Aurora forecast and space weather from NOAA SWPC\n- Day and night, and the Sun, Moon, planets and stars\n\n## Credits\nISS: wheretheiss.at. Orbits: CelesTrak, positions by satellite.js. Aurora: NOAA SWPC (OVATION). Sky: Tycho Catalog Skymap (NASA/GSFC SVS), Astronomy Engine (MIT), HYG Database (CC BY-SA 4.0), Stellarium sky cultures (CC BY-SA)."
     }
   ]
 }

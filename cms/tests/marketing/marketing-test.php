@@ -147,6 +147,14 @@ $parsed = Landing::parseBeats("# comment\nstorm | Storm track | marble | radar, 
 $ok('editor hero views: parses good lines, skips bad ones and duplicates', count($parsed) === 1 && $parsed[0]['id'] === 'storm' && $parsed[0]['layers'] === ['radar', 'hurricanes'] && $parsed[0]['credit'] === 'Storms: NOAA NHC');
 $ok('editor hero views: out-of-range camera rejected', Landing::beatFromArray(['id' => 'a', 'target' => [0, 95, 5000000]]) === NULL && Landing::beatFromArray(['id' => 'a', 'target' => [0, 0, 10]]) === NULL);
 $ok('editor hero views: unknown basemap falls back to marble', Landing::beatFromArray(['id' => 'a', 'basemap' => 'evil', 'target' => [0, 0, 5000000]])['basemap'] === 'marble');
+$switcher->switchTo(new AnonymousUserSession());
+[$c, $html] = $get('/l/space');
+$ok('/l/space is public with the space tour', $c === 200 && str_contains($html, 'data-gs-scenes') && str_contains($html, 'data-gs-tour-go="5"') && !str_contains($html, 'data-gs-tour-go="6"'), (string) $c);
+$ok('space tour names its data credits (ISS, CelesTrak, NOAA SWPC, sky sources)', str_contains($html, 'wheretheiss.at') && str_contains($html, 'CelesTrak') && str_contains($html, 'NOAA SWPC') && str_contains($html, 'Stellarium') && str_contains($html, 'HYG'));
+$spaceLayers = array_merge(...array_map(static fn ($b) => $b['layers'], Landing::tour('space')));
+$ok('space tour uses only the wired space layers', !array_diff($spaceLayers, ['iss', 'sats', 'aurora', 'daynight', 'sky']) && count(array_unique($spaceLayers)) === 5, implode(',', $spaceLayers));
+$ok('space tour pulls out from Earth to orbit (range grows over the first beats)', Landing::tour('space')[0]['target']['range'] < Landing::tour('space')[1]['target']['range']);
+$switcher->switchBack();
 $ok('beat key is stable for the same camera and layers', Landing::beatKey(Landing::tour('hazards')[0]) === Landing::beatKey(Landing::tour('hazards')[0]));
 \Drupal::moduleHandler()->loadInclude('gs_marketing', 'install');
 $ok('update hook 11003 is idempotent', is_string(gs_marketing_update_11003()) && str_contains(gs_marketing_update_11003(), 'none'));
