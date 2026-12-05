@@ -318,7 +318,7 @@
     var get = function (ring, tries) {
       return fn(ring).catch(function (err) {
         if (tries <= 0 || seq !== st.popSeq) throw err;
-        return wait(900 * (4 - tries)).then(function () { return get(ring, tries - 1); });
+        return wait(600 * (4 - tries)).then(function () { return get(ring, tries - 1); });
       });
     };
     function one(c) {
@@ -330,13 +330,16 @@
         c.people = c.density * (c.km1 - c.km0) * wKm;
       }, function () { c.failed = true; });
     }
+    // If the service is down, stop after the first two pieces fail instead of waiting through every piece.
+    var down = function () { var f = 0, ok = 0; chunks.forEach(function (c) { if (c.failed) f += 1; else if (c.people != null) ok += 1; }); return ok === 0 && f >= 2; };
     function worker() {
-      if (seq !== st.popSeq || next >= chunks.length) return Promise.resolve();
+      if (seq !== st.popSeq || next >= chunks.length || down()) return Promise.resolve();
       var c = chunks[next++];
       return one(c).then(function () { if (seq === st.popSeq) renderHud(); return worker(); });
     }
     return Promise.all([worker(), worker()]).then(function () {
       if (seq !== st.popSeq) return;
+      chunks.forEach(function (c) { if (c.people == null) c.failed = true; });
       var failed = chunks.filter(function (c) { return c.failed; });
       // A piece that did not load borrows the average density of the pieces that did.
       var okList = chunks.filter(function (c) { return !c.failed; });
@@ -1037,17 +1040,23 @@
     var g = C.Cartographic.fromCartesian(c);
     return { lon: C.Math.toDegrees(g.longitude), lat: C.Math.toDegrees(g.latitude) };
   }
+  function nearScreen(pos, p) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C || !p || !pos) return false;
+    var w = C.SceneTransforms.worldToWindowCoordinates(v.scene, cart(p));
+    return Boolean(w && Math.abs(w.x - pos.x) < 26 && Math.abs(w.y - pos.y) < 26);
+  }
   function handleClick(position) {
     if (!st.on) return false;
     if (performance.now() - st.justDragged < 400) return true;
     var e = hitTn(position);
     var now = performance.now(), last = st.lastClick;
-    var quick = last && now - last.t < 380 && Math.abs(position.x - last.x) < 16 && Math.abs(position.y - last.y) < 16;
+    var quick = last && now - last.t < 450 && Math.abs(position.x - last.x) < 16 && Math.abs(position.y - last.y) < 16;
     st.lastClick = { t: now, x: position.x, y: position.y };
     // A drawn path in progress: clicks add bend points; a quick second click (double-click / double-tap) sets lift-off.
     if (st.aim && !st.pathDone) {
       if (quick) { if (st.via.length) finishPath(); return true; }
-      if (!st.via.length && e && e._tn.type === "handle") return true;
+      if (!st.via.length && e && e._tn.type === "handle" && nearScreen(position, st.aim.end)) return true;
       var gp = groundAt(position);
       if (!gp) return false;
       hideCard();
@@ -1056,7 +1065,7 @@
       return true;
     }
     if (e && (e._tn.type === "path" || e._tn.type === "marker") && st.run && !st.aim) { openResults(); return true; }
-    if (e && (e._tn.type === "handle") && !st.via.length) return true;
+    if (e && (e._tn.type === "handle") && !st.via.length && st.aim && nearScreen(position, st.aim.end)) return true;
     var g = groundAt(position);
     if (!g) return false;
     hideCard();
