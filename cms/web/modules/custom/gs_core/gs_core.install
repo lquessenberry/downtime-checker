@@ -497,6 +497,25 @@ function gs_core_update_11017(): string {
 }
 
 /**
+ * Seed the wave-2 personas (EMS, fire, police, first-responder volunteers, hams,
+ * storm spotters, neighborhood watch, MeshCore, Meshtastic, truckers, fleet drivers).
+ *
+ * Idempotent and add-only: existing personas are never changed. Run
+ * drush gs:persona:seed --relink afterwards if landings arrive later.
+ */
+function gs_core_update_11018(): string {
+  $handler = \Drupal::moduleHandler();
+  if (!$handler->moduleExists('gs_persona')) {
+    \Drupal::service('module_installer')->install(['gs_persona']);
+    return (string) t('Installed gs_persona with every persona.');
+  }
+  $handler->loadInclude('gs_persona', 'install');
+  $out = \Drupal::service('gs_persona.seeder')->seed();
+  gs_persona_attach_widgets();
+  return (string) t('Persona seed: @s', ['@s' => json_encode($out)]);
+}
+
+/**
  * Routes Drupal's own mail through Resend and sets the site address.
  *
  * - system.site mail: noreply@globalstatus.app (was admin@example.com on staging).
