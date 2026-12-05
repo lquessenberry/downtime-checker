@@ -13,7 +13,7 @@ for (const [vp, size, mobile] of vps) {
   await ctx.addInitScript(() => { try { localStorage.setItem('gsa_welcome_dismissed', '1'); } catch (e) {} });
   const page = await ctx.newPage();
   const errs = [];
-  page.on('pageerror', (e) => errs.push(e.message));
+  page.on('pageerror', (e) => errs.push(e.message + ' @ ' + String(e.stack || '').split('\n').slice(1, 3).join(' ')));
   const fly = (v) => page.evaluate((v) => { const C = window.Cesium; window.GsaCensusPlaces._state.api.viewer().camera.setView({ destination: C.Cartesian3.fromDegrees(v.lon, v.lat, v.h), orientation: { heading: 0, pitch: -Math.PI / 2, roll: 0 } }); }, v);
   const step = async (name, fn) => { try { await fn(); console.log(`ok   ${vp} ${name}`); } catch (e) { failures += 1; console.log(`FAIL ${vp} ${name}: ${e.message.split('\n')[0]}`); } };
   await page.goto(base + '/?welcome=0');
@@ -49,8 +49,15 @@ for (const [vp, size, mobile] of vps) {
   });
   await page.screenshot({ path: `${out}/jonesboro-card-${vp}.png` });
   await step('type filter hides CDPs; population filter narrows matches', async () => {
-    const n = await page.evaluate(async () => { const S = window.GsaCensusPlaces._state; const all = S.matched; S.f.cdp = false; S.f.min = 100000; window.GsaCensusPlaces.loader; document.querySelector('[data-cp-cdp]').dispatchEvent(new Event('change', { bubbles: true })); await new Promise((r) => setTimeout(r, 900)); return { all, after: S.matched }; });
-    assert.ok(n.after < 400 && n.after < n.all, JSON.stringify(n));
+    const n = await page.evaluate(async () => {
+      const S = window.GsaCensusPlaces._state; const all = S.matched;
+      const cdp = document.querySelector('[data-cp-cdp]'); cdp.checked = false;
+      const min = document.querySelector('[data-cp-min-pop]'); min.value = '100000';
+      cdp.dispatchEvent(new Event('change', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 1200));
+      return { all, after: S.matched, cdpFlag: S.f.cdp, min: S.f.min };
+    });
+    assert.ok(n.after > 100 && n.after < 400 && n.cdpFlag === false && n.min === 100000, JSON.stringify(n));
   });
   await step('turning the layer off removes everything', async () => {
     await page.evaluate(() => window.GsaExtraLayers.setActive('census-places', false)); await page.waitForTimeout(500);
