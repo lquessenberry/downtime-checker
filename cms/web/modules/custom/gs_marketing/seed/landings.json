@@ -64,7 +64,7 @@
       "status": "active",
       "seo_title": "Air, sea and signal interference — Global Status",
       "seo_description": "Live aircraft, ships, GPS jamming and conflict theaters on one globe. Start a 14-day trial.",
-      "body": "Who is moving, and where the signals break. Aircraft, ships, GPS interference and conflict theaters, with the sources named.\n\n## On this globe\n- Aircraft broadcasting ADS-B\n- Ships reporting AIS\n- GPS interference seen by aircraft\n- Conflict theaters and mapped military bases\n\n## Credits\nadsb.lol (ODbL), Open Waters AIS, GPSInterference.com, CFR Global Conflict Tracker, OpenStreetMap."
+      "body": "Who is moving, and where the signals break. Aircraft, ships, GPS interference and conflict theaters, with the sources named.\n\n## On this globe\n- Aircraft broadcasting ADS-B\n- Ships reporting AIS\n- GPS interference seen by aircraft\n- Conflict theaters and mapped military bases\n- Aircraft accidents and incidents since 1962, with a time slider (NTSB)\n\n## Credits\nadsb.lol (ODbL), Open Waters AIS, GPSInterference.com, CFR Global Conflict Tracker, OpenStreetMap, NTSB aviation accident database (public domain)."
     },
     {
       "id": "infrastructure",

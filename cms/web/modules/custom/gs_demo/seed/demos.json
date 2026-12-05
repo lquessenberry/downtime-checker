@@ -37,12 +37,12 @@
       "source": "skies",
       "landing": "skies",
       "headline": "Watch the skies sweep",
-      "body": "Aircraft, military traffic, GPS interference and airport delays from the cached feeds, swept across the map.",
-      "steps": "aircraft | Aircraft | kind=0 | 0, 30, 1 | A sample of {count} aircraft from the cached feed; {down} squawking an emergency.\nmil | Military aircraft | kind=1 | -40, 40, 1.4 | {count} military aircraft broadcasting a position.\njamming | GPS interference | kind=2 | 35, 42, 4 | {count} areas where aircraft report degraded GPS, {down} at 50% or more.\ndelays | Airport delays | kind=3 | -97, 38, 3.2 | {count} US airports with delays or programs in effect.",
+      "body": "Aircraft, military traffic, GPS interference, airport delays and NTSB aircraft accidents from the cached feeds and the baked accident history, swept across the map.",
+      "steps": "aircraft | Aircraft | kind=0 | 0, 30, 1 | A sample of {count} aircraft from the cached feed; {down} squawking an emergency.\nmil | Military aircraft | kind=1 | -40, 40, 1.4 | {count} military aircraft broadcasting a position.\njamming | GPS interference | kind=2 | 35, 42, 4 | {count} areas where aircraft report degraded GPS, {down} at 50% or more.\ndelays | Airport delays | kind=3 | -97, 38, 3.2 | {count} US airports with delays or programs in effect.\naccidents | NTSB accidents | kind=4 | -97, 38, 3.2 | {count} fatal or serious-injury accidents from the latest year of the NTSB database, {down} fatal.",
       "cta_label": "Start 14-day trial",
       "cta_uri": "internal:/subscribe/supporter-monthly",
       "seo_title": "Skies sweep demo — Global Status",
-      "seo_description": "Aircraft, military traffic, GPS interference and airport delays replayed on one map."
+      "seo_description": "Aircraft, military traffic, GPS interference, airport delays and NTSB accidents replayed on one map."
     },
     {
       "id": "infrastructure",

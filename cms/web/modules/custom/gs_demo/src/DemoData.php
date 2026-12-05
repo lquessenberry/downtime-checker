@@ -160,7 +160,52 @@ final class DemoData {
     if (!isset($raw[$main])) {
       return NULL;
     }
+    if ($source === 'skies' && ($acc = $this->fetchAccidents($appUrl))) {
+      $raw['accidents'] = $acc;
+    }
     return self::normalise($source, $raw);
+  }
+
+  /**
+   * Latest year file of the baked NTSB aviation history (read from the app,
+   * never from NTSB). NULL when it does not answer; the demo then simply has
+   * no accident step.
+   *
+   * @return array<string, mixed>|null
+   */
+  private function fetchAccidents(string $appUrl): ?array {
+    $get = function (string $path) use ($appUrl): ?array {
+      try {
+        $res = $this->http->request('GET', rtrim($appUrl, '/') . '/' . $path, [
+          'timeout' => 8,
+          'connect_timeout' => 3,
+          'headers' => ['Accept' => 'application/json', 'User-Agent' => 'GlobalStatus-CMS-demo/1 (reads the baked aviation history)'],
+          'http_errors' => FALSE,
+        ]);
+        $j = $res->getStatusCode() === 200 ? json_decode((string) $res->getBody(), TRUE) : NULL;
+        return is_array($j) ? $j : NULL;
+      }
+      catch (\Throwable) {
+        return NULL;
+      }
+    };
+    $index = $get('layers-data/aviation/index.json');
+    $files = is_array($index['files'] ?? NULL) ? $index['files'] : [];
+    if (!$files) {
+      return NULL;
+    }
+    $years = array_map('intval', array_keys($files));
+    $latest = max($years);
+    $file = (string) ($files[(string) $latest] ?? '');
+    if (!preg_match('/^y\d{4}\.json$/', $file)) {
+      return NULL;
+    }
+    $year = $get('layers-data/aviation/' . $file);
+    if (!$year || empty($year['r'])) {
+      return NULL;
+    }
+    $year['as_of'] = (string) ($index['as_of'] ?? '');
+    return $year;
   }
 
   /**
@@ -462,7 +507,32 @@ final class DemoData {
         $items[] = [mb_substr((string) ($p['code'] ?? '') . ' ' . (string) ($p['name'] ?? ''), 0, 60), self::region($ll[0], $ll[1]), 3, $hard ? 2 : 1, $ll[0], $ll[1], mb_substr(implode(', ', array_unique(array_filter($kinds))), 0, 80) ?: 'Delay'];
       }
     }
+    // NTSB: fatal and serious-injury accidents of the latest year in the baked
+    // history, newest first, capped. No operator names (privacy), only recorded fields.
+    $acc = $raw['accidents'] ?? [];
+    $accRows = [];
+    foreach (self::rows($acc['r'] ?? []) as $r) {
+      if (is_array($r) && in_array($r[4] ?? '', ['F', 'S'], TRUE) && is_numeric($r[2] ?? NULL) && is_numeric($r[3] ?? NULL)) {
+        $accRows[] = $r;
+      }
+    }
+    usort($accRows, static fn ($a, $b) => ((int) $b[1]) <=> ((int) $a[1]));
+    $makes = is_array($acc['mk'] ?? NULL) ? $acc['mk'] : [];
+    $phases = is_array($acc['ph'] ?? NULL) ? $acc['ph'] : [];
+    $accYear = (int) ($acc['y'] ?? 0);
+    foreach (array_slice($accRows, 0, 300) as $r) {
+      $fatal = $r[4] === 'F';
+      $mmdd = (int) $r[1];
+      $when = sprintf('%04d-%02d-%02d', $accYear, intdiv($mmdd, 100), $mmdd % 100);
+      $what = trim((string) ($makes[$r[6]] ?? '') . ' ' . (string) $r[7]);
+      $ph = (string) ($phases[$r[9]] ?? '');
+      $hurt = $fatal ? ((int) $r[10] > 0 ? (int) $r[10] . ' killed' : 'fatal') : 'serious injury';
+      $items[] = [mb_substr((string) $r[0], 0, 40), self::region((float) $r[2], (float) $r[3]), 4, $fatal ? 2 : 1, (float) $r[2], (float) $r[3], mb_substr(implode(' · ', array_filter([$when, $what, $ph, $hurt])), 0, 120)];
+    }
     $notes = [];
+    if ($accRows) {
+      $notes[] = self::num(count($accRows)) . ' fatal or serious-injury NTSB accidents in ' . $accYear . ' (database as of ' . substr((string) ($acc['as_of'] ?? ''), 0, 10) . '); the newest ' . self::num(min(300, count($accRows))) . ' are drawn.';
+    }
     if (isset($raw['aircraft']['count'])) {
       $notes[] = self::num($raw['aircraft']['count']) . ' aircraft in the cached feed; a sample is drawn here.';
     }
@@ -471,10 +541,10 @@ final class DemoData {
     }
     $sources = [];
     $timeline = [];
-    $meta = ['aircraft' => ['Aircraft', 'adsb.lol (ODbL 1.0)', 'https://adsb.lol/'], 'mil' => ['Military aircraft', 'adsb.lol (ODbL 1.0)', 'https://adsb.lol/'], 'jamming' => ['GPS interference', 'Derived from ADS-B navigation accuracy reports', ''], 'delays' => ['Airport delays', 'FAA National Airspace System Status', 'https://nasstatus.faa.gov/'], 'tfr' => ['Flight restrictions', 'FAA, tfr.faa.gov', 'https://tfr.faa.gov/']];
+    $meta = ['aircraft' => ['Aircraft', 'adsb.lol (ODbL 1.0)', 'https://adsb.lol/'], 'mil' => ['Military aircraft', 'adsb.lol (ODbL 1.0)', 'https://adsb.lol/'], 'jamming' => ['GPS interference', 'Derived from ADS-B navigation accuracy reports', ''], 'delays' => ['Airport delays', 'FAA National Airspace System Status', 'https://nasstatus.faa.gov/'], 'tfr' => ['Flight restrictions', 'FAA, tfr.faa.gov', 'https://tfr.faa.gov/'], 'accidents' => ['NTSB accidents', 'National Transportation Safety Board aviation accident database (public domain)', 'https://data.ntsb.gov/avdata']];
     foreach ($meta as $k => [$name, $credit, $url]) {
       if (isset($raw[$k])) {
-        $u = self::iso($raw[$k]['updated'] ?? ($raw[$k]['at'] ?? ''));
+        $u = self::iso($raw[$k]['updated'] ?? ($raw[$k]['at'] ?? ($raw[$k]['as_of'] ?? '')));
         $sources[] = ['name' => $name, 'url' => $url, 'credit' => $credit, 'updated' => $u];
         if ($u !== '') {
           $timeline[] = ['t' => $u, 'label' => $name . ' updated'];
@@ -487,8 +557,8 @@ final class DemoData {
       'title' => 'Skies sweep',
       'updated' => self::iso($raw['aircraft']['updated'] ?? ''),
       'legend' => ['Normal traffic', 'Watch', 'Disrupted'],
-      'legendNotes' => ['Civil aircraft in the sample.', 'Military aircraft, GPS interference under 50%, airport delays.', 'Emergency squawks (7500, 7600, 7700), GPS interference of 50% or more, ground stops.'],
-      'kinds' => ['Aircraft', 'Military aircraft', 'GPS interference', 'Airport delays'],
+      'legendNotes' => ['Civil aircraft in the sample.', 'Military aircraft, GPS interference under 50%, airport delays, serious-injury accidents.', 'Emergency squawks (7500, 7600, 7700), GPS interference of 50% or more, ground stops, fatal accidents.'],
+      'kinds' => ['Aircraft', 'Military aircraft', 'GPS interference', 'Airport delays', 'NTSB accidents'],
       'groups' => self::REGIONS,
       'items' => $items,
       'summary' => self::count($items, array_merge($notes, ['Replayed from the poller cache (aircraft every 3 minutes, military and jamming every 15).'])),
