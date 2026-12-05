@@ -10,6 +10,7 @@ Last stdout line is a JSON summary for the poller.
 import datetime
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -21,29 +22,29 @@ LICENCE = "ODbL 1.0, (c) OpenStreetMap contributors"
 
 
 def build(cams, states, base_time, stats):
-    """cams: list of camera dicts (already US only). Returns the output document."""
+    """cams: list of (Cam, state code) pairs, US only. Returns the output document."""
     brands, ops, bidx, oidx = [], [], {}, {}
-    scodes = sorted({c["state"] for c in cams})
+    scodes = sorted({st for _, st in cams})
     sidx = {s: i for i, s in enumerate(scodes)}
     rows = []
     by_state, by_brand = {}, {}
     flock = 0
-    for c in sorted(cams, key=lambda x: (x["t"], x["id"])):
-        b = c["brand"]
+    for c, state in sorted(cams, key=lambda x: (x[0].t, x[0].id)):
+        b = c.brand
         key = b.lower()
         if b and key not in bidx:
             bidx[key] = len(brands)
             brands.append(b)
-        o = c["op"]
+        o = c.op
         okey = o.lower()
         if o and okey not in oidx:
             oidx[okey] = len(ops)
             ops.append(o)
-        d = c["dirs"]
+        d = c.dirs
         dirv = -1 if not d else (int(round(d[0])) % 360 if len(d) == 1 else [int(round(x)) % 360 for x in d][:6])
-        rows.append([c["lat"], c["lon"], c["t"], c["id"], dirv, bidx.get(key, -1), oidx.get(okey, -1),
-                     sidx[c["state"]], c["edited"], c["zone"], c["mount"]])
-        by_state[c["state"]] = by_state.get(c["state"], 0) + 1
+        rows.append([c.lat, c.lon, c.t, c.id, dirv, bidx.get(key, -1), oidx.get(okey, -1),
+                     sidx[state], c.edited, c.zone, c.mount])
+        by_state[state] = by_state.get(state, 0) + 1
         bl = brands[bidx[key]] if b else "Not tagged"
         by_brand[bl] = by_brand.get(bl, 0) + 1
         if "flock" in key:
@@ -92,12 +93,12 @@ def main(argv):
             if k in foreign:
                 outside += 1
                 continue
-            st = states.find(c["lat"], c["lon"])
+            st = states.find(c.lat, c.lon)
             if not st:
                 outside += 1
                 continue
-            c["state"] = st
-            cams.append(c)
+            cams.append((c, st))
+        del merged
         doc = build(cams, states, op.base_time, {"tiles": len(leaves), "requests": op.requests, "raw": raw,
                                                   "outside": outside, "seconds": round(os.times()[4] - t0, 1)})
     except Exception as e:  # noqa: BLE001
@@ -106,7 +107,9 @@ def main(argv):
     # Never replace a bigger file with one that lost more than 10 percent of it.
     try:
         with open(prev_path, encoding="utf-8") as f:
-            prev = json.load(f).get("count", 0)
+            head = f.read(4096)  # count sits before the rows; do not parse the whole old file
+        m = re.search(r'"count":(\d+)', head)
+        prev = int(m.group(1)) if m else 0
         if prev and doc["count"] < prev * 0.9:
             print(json.dumps({"ok": False, "error": "new count %d is under 90%% of the previous %d, kept the previous file" % (doc["count"], prev)}))
             return 1

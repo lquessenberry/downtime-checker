@@ -46,12 +46,12 @@ class Elements(unittest.TestCase):
 
     def test_tags_match_deflock(self):
         c = L.elements_to_cameras([self.el()])[(0, 1)]
-        self.assertEqual((c["brand"], c["op"], c["dirs"], c["edited"], c["mount"]), ("Flock Safety", "Jonesboro Police Department", [255.0], 20251109, "pole"))
+        self.assertEqual((c.brand, c.op, c.dirs, c.edited, c.mount), ("Flock Safety", "Jonesboro Police Department", (255.0,), 20251109, "pole"))
 
     def test_no_editor_identity_kept(self):
         c = L.elements_to_cameras([self.el()])[(0, 1)]
-        self.assertNotIn("someone", json.dumps(c))
-        self.assertFalse({"user", "uid", "changeset"} & set(c))
+        self.assertNotIn("someone", json.dumps(list(c)))
+        self.assertFalse({"user", "uid", "changeset"} & set(c._fields))
 
     def test_only_alpr(self):
         e = self.el()
@@ -64,12 +64,12 @@ class Elements(unittest.TestCase):
         nodes = [{"type": "node", "id": 10, "lat": 1.0, "lon": 1.0}, {"type": "node", "id": 11, "lat": 3.0, "lon": 3.0}]
         way = {"type": "way", "id": 5, "nodes": [10, 11], "tags": {"man_made": "surveillance", "surveillance:type": "ALPR"}}
         c = L.elements_to_cameras(nodes + [way])[(1, 5)]
-        self.assertEqual((c["lat"], c["lon"]), (2.0, 2.0))
+        self.assertEqual((c.lat, c.lon), (2.0, 2.0))
 
     def test_brand_falls_back_to_manufacturer(self):
         e = self.el()
         e["tags"] = dict(e["tags"], brand="Motorola Solutions")
-        self.assertEqual(L.elements_to_cameras([e])[(0, 1)]["brand"], "Motorola Solutions")
+        self.assertEqual(L.elements_to_cameras([e])[(0, 1)].brand, "Motorola Solutions")
 
 
 class Tiling(unittest.TestCase):
@@ -140,7 +140,7 @@ class StateLookup(unittest.TestCase):
 class Build(unittest.TestCase):
     def test_document_counts_and_privacy(self):
         st = L.States(STATES)
-        mk = lambda i, brand, d, s: {"t": 0, "id": i, "lat": 35.8, "lon": -90.7, "dirs": d, "brand": brand, "op": "PD", "zone": "traffic", "mount": "pole", "edited": 20250101, "ver": 1, "state": s}
+        mk = lambda i, brand, d, s: (L.Cam(0, i, 35.8, -90.7, tuple(d), brand, "PD", "traffic", "pole", 20250101, 1), s)
         doc = F.build([mk(1, "Flock Safety", [90.0], "AR"), mk(2, "flock safety", [], "AR"), mk(3, "Axis", [10.0, 200.0], "TX")], st, "2026-12-05T00:00:00Z", {})
         self.assertEqual(doc["count"], 3)
         self.assertEqual(doc["byState"], {"AR": 2, "TX": 1})

@@ -6,9 +6,11 @@ MIT; data/cameras/lib.mjs and tiled-fetch.mjs). OSM data is ODbL, (c) OpenStreet
 contributors. We keep only the camera's fixed public position and its equipment tags.
 OSM editor names, user ids and changesets are never read into the output.
 """
+import collections
 import json
 import math
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -200,13 +202,17 @@ class Overpass:
 
 
 # ------------------------------------------------------------------ elements -> camera records
+Cam = collections.namedtuple("Cam", "t id lat lon dirs brand op zone mount edited ver")
+
+
 def _clip(v, n):
     v = re.sub(r"\s+", " ", str(v)).strip()
-    return v[:n]
+    return sys.intern(v[:n])  # the same maker and operator names repeat tens of thousands of times
 
 
 def element_to_camera(el, nodes):
-    """One camera record or None. Only fixed position + equipment tags; never an editor name."""
+    """One Cam or None. Only fixed position + equipment tags; never an editor name.
+    A plain tuple keeps all ~120,000 cameras under about 40 MB on the 512 MB machine."""
     tags = el.get("tags") or {}
     if tags.get("man_made") != "surveillance" or tags.get("surveillance:type") != "ALPR":
         return None
@@ -219,19 +225,13 @@ def element_to_camera(el, nodes):
     if lat is None or lon is None:
         return None
     dtag = tags.get("direction") or tags.get("camera:direction")
-    dirs = parse_directions(dtag)
+    dirs = tuple(round(x, 1) for x in parse_directions(dtag))
     ts = el.get("timestamp") or ""
     m = re.match(r"(\d{4})-(\d{2})-(\d{2})", ts)
-    return {
-        "t": 1 if el.get("type") == "way" else 0, "id": el["id"], "lat": round(lat, 5), "lon": round(lon, 5),
-        "dirs": [round(x, 1) for x in dirs],
-        "brand": _clip(tags.get("brand") or tags.get("manufacturer") or "", 60),
-        "op": _clip(tags.get("operator") or "", 80),
-        "zone": _clip(tags.get("surveillance:zone") or "", 24),
-        "mount": _clip(tags.get("camera:mount") or "", 24),
-        "edited": int(m.group(1) + m.group(2) + m.group(3)) if m else 0,
-        "ver": int(el.get("version") or 0),
-    }
+    return Cam(1 if el.get("type") == "way" else 0, el["id"], round(lat, 5), round(lon, 5), dirs,
+               _clip(tags.get("brand") or tags.get("manufacturer") or "", 60), _clip(tags.get("operator") or "", 80),
+               _clip(tags.get("surveillance:zone") or "", 24), _clip(tags.get("camera:mount") or "", 24),
+               int(m.group(1) + m.group(2) + m.group(3)) if m else 0, int(el.get("version") or 0))
 
 
 def elements_to_cameras(elements):
@@ -240,7 +240,7 @@ def elements_to_cameras(elements):
     for el in elements:
         c = element_to_camera(el, nodes)
         if c:
-            out[(c["t"], c["id"])] = c
+            out[(c.t, c.id)] = c
     return out
 
 
