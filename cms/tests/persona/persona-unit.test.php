@@ -63,11 +63,11 @@ $ok('splitPain without a solution leaves it empty', Seeder::splitPain('Only a pr
 
 // --- Seed file
 $items = Seeder::items();
-$ok('eight personas in the seed', count($items) === 8);
+$ok('nineteen personas in the seed', count($items) === 19);
 $ids = array_column($items, 'id');
-$ok('persona ids are unique, lowercase and URL safe', count(array_unique($ids)) === 8 && !array_filter($ids, static fn($i) => !preg_match('/^[a-z0-9-]+$/', $i)));
+$ok('persona ids are unique, lowercase and URL safe', count(array_unique($ids)) === 19 && !array_filter($ids, static fn($i) => !preg_match('/^[a-z0-9-]+$/', $i)));
 $ok('every persona is a hypothesis', !array_filter($items, static fn($p) => ($p['validation'] ?? 'hypothesis') !== 'hypothesis'));
-$ok('four primary and four secondary', count(array_filter($items, static fn($p) => $p['priority'] === 'primary')) === 4 && count(array_filter($items, static fn($p) => $p['priority'] === 'secondary')) === 4);
+$ok('six primary and thirteen secondary', count(array_filter($items, static fn($p) => $p['priority'] === 'primary')) === 6 && count(array_filter($items, static fn($p) => $p['priority'] === 'secondary')) === 13);
 $ok('no seed copy uses the word OSINT', stripos((string) file_get_contents($root . '/gs_persona/seed/personas.json'), 'osint') === FALSE);
 $layers = array_column(json_decode((string) file_get_contents($root . '/gs_core/seed/layers.json'), TRUE)['items'], 'key');
 $bad = [];
@@ -98,5 +98,16 @@ $ok('every pain line has a problem and a solution', $pains);
 $radio = array_values(array_filter($items, static fn($p) => $p['id'] === 'radio-mesh-operator'))[0] ?? [];
 $ok('the radio persona keeps PyrateRadio in its copy and wiki tags', stripos(json_encode($radio), 'pyrateradio') !== FALSE && count(array_filter($radio['tag_wiki'] ?? [], static fn($w) => str_starts_with($w, 'pyrateradio-'))) === 5);
 
+$stable = ['prepared-household', 'radio-mesh-operator', 'county-emergency-manager', 'newsroom-researcher', 'noc-sre-engineer', 'fleet-dispatcher', 'civics-geography-teacher', 'aviation-space-watcher',
+  'ems-responder', 'fire-responder', 'police-responder', 'first-responder-volunteer', 'ham-operator', 'storm-spotter', 'neighborhood-watch', 'meshcore-enthusiast', 'meshtastic-enthusiast', 'otr-trucker', 'fleet-driver'];
+$ok('persona slugs are stable (other work builds demos from them)', $ids === $stable, json_encode(array_diff($stable, $ids)));
+$nw = array_values(array_filter($items, static fn($p) => $p['id'] === 'neighborhood-watch'))[0] ?? [];
+$nwText = json_encode($nw);
+$ok('neighborhood watch keeps crime data opt-in, county level and free of person data', stripos($nwText, 'opt-in') !== FALSE && stripos($nwText, 'county level') !== FALSE && stripos($nwText, 'no race') !== FALSE && stripos($nwText, 'no individual addresses') !== FALSE);
+$ham = array_values(array_filter($items, static fn($p) => $p['id'] === 'ham-operator'))[0] ?? [];
+$ok('the ham persona keeps PyrateRadio in its copy and tags the five wiki pages', stripos(json_encode($ham), 'pyrateradio') !== FALSE && count($ham['tag_wiki'] ?? []) === 5);
+$ok('no persona links a crime layer', !array_filter($items, static fn($p) => array_filter($p['layers'], static fn($l) => stripos($l, 'crime') !== FALSE)));
+$stats = array_filter($items, static fn($p) => preg_match('/\\d+(\\.\\d+)?\\s?%/', json_encode($p)));
+$ok('no percentage statistics in persona copy', !$stats, implode(', ', array_column($stats, 'id')));
 echo "$count tests, $fails failed\n";
 exit($fails ? 1 : 0);
