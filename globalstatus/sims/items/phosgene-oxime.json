@@ -260,7 +260,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Phosgene oxime does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Very short-lived. Scale: 1.0 at release, 0.3 at 5 min, 0.1 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
+    "note": "Phosgene oxime does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death rate shown is a published case-fatality figure, applied to the release area only. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Very short-lived. Scale: 1.0 at release, 0.3 at 5 min, 0.1 at 15 min, 0.05 at 60 min, 0.01 at 240 min."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
