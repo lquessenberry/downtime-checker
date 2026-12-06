@@ -26,6 +26,15 @@
   ];
   const BYKEY = Object.fromEntries(LAYERS.map((l) => [l.key, l]));
   const KEYS = LAYERS.map((l) => l.key);
+  // US-only master switch (ALL USA CAMS), under ALL LIVE CAMS. Covers the
+  // state DOT files plus the US Highways and US Cities server adapters, not
+  // VOLCANO & NATURE or the mixed US/Canada border layer. Load order is the
+  // smaller lists first, then the big state DOT file. USA_KEEP is which pin
+  // to keep when two US sources share a spot (state DOT cards are richer;
+  // this also drops MN and LA overlap with the mndot and ladotd_511 adapters).
+  const USA_KEYS = ["uscity", "ushighways", "statedot"];
+  const USA_KEEP = ["statedot", "uscity", "ushighways"];
+  const USA_KEYSET = Object.fromEntries(USA_KEYS.map((k) => [k, true]));
   const REFRESH_MS = 45000;
   const URLISH = /(https?:\/\/|www\.)\S*|tel:\S*/gi;
 
@@ -33,6 +42,9 @@
   let ctx = null;
   let clusterer = null;
   let media = null; // { timer, hls, video }
+  let usaWanted = false; // visitor turned ALL USA CAMS on, or every US layer is on
+  let usaSnapshot = null; // layer-on map saved when the master is turned on
+  let usaToken = 0; // cancels an in-flight progressive load or restore
 
   function S(key) { return st[key] || (st[key] = { on: false, loading: false, error: "", cams: null, sources: [], token: 0, prims: null }); }
   function viewer() { return ctx && ctx.viewer ? ctx.viewer() : null; }
@@ -42,15 +54,27 @@
   function fmt(n) { return Number(n).toLocaleString("en-US"); }
 
   // ------------------------------------------------------------- sidebar + picker
+  const USA_TITLE = "Turns on every United States traffic camera layer: state DOT lists, US highways and US cities. Cameras at the same spot from more than one source are shown once.";
+  function usaButton(kind) {
+    if (kind === "rail") {
+      return `<button type="button" class="layer lc-rail-layer" data-lc-allusa="1" aria-pressed="false" title="${attr(USA_TITLE)}">` +
+        `<span class="layer-name"><span class="swatch" style="background:#7dd3fc"></span> ALL USA CAMS</span>` +
+        `<span class="layer-meta"><em data-lc-allusa-count>—</em><span class="switch" aria-hidden="true"></span></span></button>` +
+        `<p class="sw-note lc-note" data-lc-allusa-note hidden></p>`;
+    }
+    return `<button type="button" class="welcome-xl lc-layer" data-lc-allusa="1" aria-pressed="false" title="${attr(USA_TITLE)}">` +
+      `<span class="welcome-layer-name">ALL USA CAMS</span><em class="welcome-xl-count" data-lc-allusa-count>—</em>` +
+      `<span class="switch" aria-hidden="true"></span></button>`;
+  }
   function railHtml() {
-    return LAYERS.map((l) =>
+    return usaButton("rail") + LAYERS.map((l) =>
       `<button type="button" class="layer lc-rail-layer" data-lc-toggle="${l.key}" aria-pressed="false" title="${attr(l.desc)}">` +
       `<span class="layer-name"><span class="swatch" style="background:${l.color}"></span> ${esc(l.name)}</span>` +
       `<span class="layer-meta"><em data-lc-count="${l.key}">—</em><span class="switch" aria-hidden="true"></span></span></button>` +
       `<p class="sw-note lc-note" data-lc-note="${l.key}" hidden></p>`).join("");
   }
   function pickerHtml() {
-    return LAYERS.map((l) =>
+    return usaButton("picker") + LAYERS.map((l) =>
       `<button type="button" class="welcome-xl lc-layer" data-welcome-lc="${l.key}" aria-pressed="false" title="${attr(l.desc)}">` +
       `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-lc-count="${l.key}">—</em>` +
       `<span class="switch" aria-hidden="true"></span></button>`).join("") +
@@ -58,11 +82,17 @@
   }
   function buildRail() {
     const g = document.getElementById("group-livecams");
-    if (g && !g.querySelector("[data-lc-toggle]")) g.insertAdjacentHTML("beforeend", railHtml());
+    if (g && !g.querySelector("[data-lc-toggle], [data-lc-allusa]")) g.insertAdjacentHTML("beforeend", railHtml());
     const rail = document.querySelector(".rail .live-overlays");
     if (rail && !rail.dataset.lcBound) {
       rail.dataset.lcBound = "1";
       rail.addEventListener("click", (ev) => {
+        const usa = ev.target.closest("[data-lc-allusa]");
+        if (usa) {
+          ev.preventDefault();
+          setAllUsa(!isAllUsaOn());
+          return;
+        }
         const b = ev.target.closest("[data-lc-toggle]");
         if (!b) return;
         ev.preventDefault();
@@ -90,8 +120,90 @@
         n.hidden = false;
       }
     }
+    const allOn = isAllUsaOn();
+    const u = usaUniqueCount();
+    let usaLabel = "—";
+    if (allOn || u.any) usaLabel = u.err && !u.n ? "ERR" : (u.loading && !u.n ? "…" : (u.n ? fmt(u.n) : (allOn ? "…" : "—")));
+    for (const b of document.querySelectorAll("[data-lc-allusa]")) {
+      b.classList.toggle("on", allOn);
+      b.setAttribute("aria-pressed", allOn ? "true" : "false");
+    }
+    for (const c of document.querySelectorAll("[data-lc-allusa-count]")) if (c.textContent !== usaLabel) c.textContent = usaLabel;
+    for (const n of document.querySelectorAll("[data-lc-allusa-note]")) {
+      if (!allOn && !u.any) { n.hidden = true; n.textContent = ""; continue; }
+      let t = u.loading ? "Loading US camera layers…" : (u.n ? fmt(u.n) + " US cameras (duplicates at the same spot counted once)" : "");
+      if (u.err) t = (u.err + " " + t).trim();
+      if (n.textContent !== t) n.textContent = plain(t);
+      n.hidden = !t;
+    }
     if (typeof root.gsSyncLayerGroups === "function") root.gsSyncLayerGroups();
     if (root.GsaWelcome && root.GsaWelcome.syncCategoryIcons) root.GsaWelcome.syncCategoryIcons();
+  }
+
+  function usaSpotKey(c) {
+    return (+c.lat).toFixed(4) + "," + (+c.lon).toFixed(4);
+  }
+  function usaUniqueCount() {
+    const seen = new Set();
+    let n = 0, loading = false, err = "";
+    for (const k of USA_KEYS) {
+      const s = S(k);
+      if (!s.on) continue;
+      if (s.loading) loading = true;
+      if (s.error) err = s.error;
+      for (const c of (s.cams || [])) {
+        const id = usaSpotKey(c);
+        if (seen.has(id)) continue;
+        seen.add(id);
+        n += 1;
+      }
+    }
+    return { n, loading, err, any: USA_KEYS.some((k) => S(k).on) };
+  }
+  function isAllUsaOn() {
+    return usaWanted || USA_KEYS.every((k) => S(k).on);
+  }
+  function afterFrame(fn) {
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(fn);
+    else setTimeout(fn, 0);
+  }
+  function setAllUsa(on) {
+    usaToken += 1;
+    const token = usaToken;
+    if (on) {
+      usaSnapshot = {};
+      for (const k of USA_KEYS) usaSnapshot[k] = Boolean(S(k).on);
+      usaWanted = true;
+      render();
+      const pending = USA_KEYS.filter((k) => !S(k).on);
+      const step = (i) => {
+        if (token !== usaToken || !usaWanted) return;
+        if (i >= pending.length) { render(); return; }
+        const key = pending[i];
+        setActive(key, true);
+        const wait = () => {
+          if (token !== usaToken || !usaWanted) return;
+          if (S(key).loading) { setTimeout(wait, 40); return; }
+          afterFrame(() => step(i + 1));
+        };
+        wait();
+      };
+      step(0);
+      return;
+    }
+    usaWanted = false;
+    const snap = usaSnapshot;
+    usaSnapshot = null;
+    const keys = USA_KEYS.slice();
+    const stepOff = (i) => {
+      if (token !== usaToken) return;
+      if (i >= keys.length) { render(); return; }
+      const key = keys[i];
+      const want = snap ? Boolean(snap[key]) : false;
+      if (S(key).on !== want) setActive(key, want);
+      afterFrame(() => stepOff(i + 1));
+    };
+    stepOff(0);
   }
 
   // ------------------------------------------------------------- data
@@ -100,6 +212,10 @@
     const s = S(key);
     s.on = Boolean(on);
     s.token += 1;
+    if (USA_KEYSET[key]) {
+      if (!s.on) usaWanted = false;
+      else if (USA_KEYS.every((k) => S(k).on)) usaWanted = true;
+    }
     if (!s.on) {
       s.loading = false;
       s.error = "";
@@ -178,13 +294,29 @@
   // Draw, cull and cluster-click zoom-to-fit come from GsaCluster (cluster.js)
   // so a new clustered layer can reuse the same path.
   function sources() {
-    return KEYS.filter((k) => S(k).on && S(k).cams && S(k).cams.length).map((key) => ({
-      key,
-      items: S(key).cams,
-      color: BYKEY[key].color,
-      pinId: (c) => ({ lc: true, cam: c }),
-      clusterExtra: () => ({ lc: true, layerKey: key }),
-    }));
+    const keys = KEYS.filter((k) => S(k).on && S(k).cams && S(k).cams.length);
+    const usaActive = USA_KEYS.filter((k) => keys.indexOf(k) !== -1);
+    const keep = new Map();
+    if (usaActive.length > 1) {
+      for (const k of USA_KEEP) {
+        if (keys.indexOf(k) === -1) continue;
+        for (const c of S(k).cams) {
+          const id = usaSpotKey(c);
+          if (!keep.has(id)) keep.set(id, k);
+        }
+      }
+    }
+    return keys.map((key) => {
+      let items = S(key).cams;
+      if (keep.size && USA_KEYSET[key]) items = items.filter((c) => keep.get(usaSpotKey(c)) === key);
+      return {
+        key,
+        items,
+        color: BYKEY[key].color,
+        pinId: (c) => ({ lc: true, cam: c }),
+        clusterExtra: () => ({ lc: true, layerKey: key }),
+      };
+    });
   }
 
   function ensureClusterer() {
@@ -253,6 +385,10 @@
     return `<b>${esc(item.kind)}</b> ${esc(item.name)}<br>${item.lat.toFixed(2)}, ${item.lon.toFixed(2)}${popupHtml(item)}`;
   }
   function fillCard(html) {
+    // Opening a camera card closes the layer picker (same rule as fillSelected).
+    if (root.GsaWelcome && root.GsaWelcome.close) {
+      try { root.GsaWelcome.close(); } catch (e) {}
+    }
     const box = document.getElementById("selected");
     const body = document.getElementById("selected-body");
     if (!box) return;
@@ -451,7 +587,12 @@
     }).observe(box, { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true });
   }
 
-  function clearAll() { for (const k of KEYS) if (S(k).on) setActive(k, false); }
+  function clearAll() {
+    usaToken += 1;
+    usaWanted = false;
+    usaSnapshot = null;
+    for (const k of KEYS) if (S(k).on) setActive(k, false);
+  }
 
   function init(options) {
     ctx = options;
@@ -489,10 +630,11 @@
   else document.addEventListener("DOMContentLoaded", buildRail);
 
   root.GsaLiveCams = {
-    KEYS, LAYERS, init, setActive, pick, open, popupHtml, mount, clearAll, render, pickerHtml, visiblePin,
+    KEYS, LAYERS, USA_KEYS, init, setActive, setAllUsa, isAllUsaOn, pick, open, popupHtml, mount, clearAll, render, pickerHtml, visiblePin,
     isOn: (k) => Boolean(st[k] && st[k].on),
     state: st,
     cams: (k) => (S(k).cams || []),
+    usaCount: () => usaUniqueCount().n,
     redraw,
     viewer: () => viewer(),
   };
