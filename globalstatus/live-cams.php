@@ -44,7 +44,7 @@ function gsa_lc_layers()
         'europe' => array('dgt', 'digitraffic', 'iceland'),
         'asiapac' => array('hongkong', 'singapore', 'nzta'),
         'border' => array('border'),
-        'volcano' => array('usgsvolc', 'ndbc'),
+        'volcano' => array('usgsvolc', 'ndbc', 'gml'),
     );
     foreach (gsa_lc_les_meta() as $key => $block) {
         $layer = $block['layer'] ?? '';
@@ -84,6 +84,7 @@ function gsa_lc_sources()
         'border' => array('credit' => 'Caltrans CCTV and DriveBC border crossing cameras', 'ttl' => 21600, 'img' => 'direct', 'hosts' => array('cwwp2.dot.ca.gov', 'wzmedia.dot.ca.gov', 'www.drivebc.ca')),
         'usgsvolc' => array('credit' => 'USGS Volcano Hazards Program webcams (public domain)', 'ttl' => 3600, 'img' => 'direct', 'hosts' => array('volcview.wr.usgs.gov')),
         'ndbc' => array('credit' => 'NOAA National Data Buoy Center BuoyCAMs (public domain)', 'ttl' => 21600, 'img' => 'direct', 'hosts' => array('www.ndbc.noaa.gov')),
+        'gml' => array('credit' => 'NOAA Global Monitoring Laboratory', 'ttl' => 86400, 'img' => 'direct', 'hosts' => array('gml.noaa.gov', 'www.gml.noaa.gov')),
     );
     foreach (gsa_lc_les_meta() as $key => $block) {
         if (!is_string($key) || !is_array($block) || empty($block['hosts']) || empty($block['credit'])) {
@@ -694,6 +695,26 @@ function gsa_lc_fetch_ndbc($hosts)
 
 // Static public streams from live-cams-les.json (Live Environment Streams, CC BY 4.0).
 // HLS and MP4 play in the card. MJPEG is the snapshot image.
+function gsa_lc_fetch_gml($hosts)
+{
+    $raw = @file_get_contents(__DIR__ . '/geo/cams/noaa-gml.json');
+    $j = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($j) || empty($j['cams']) || !is_array($j['cams'])) {
+        return array();
+    }
+    $out = array();
+    foreach ($j['cams'] as $c) {
+        if (!is_array($c)) {
+            continue;
+        }
+        $cam = gsa_lc_cam($c['id'] ?? '', $c['name'] ?? '', $c['place'] ?? '', $c['lat'] ?? null, $c['lon'] ?? null, $c['img'] ?? '', '', $hosts);
+        if ($cam) {
+            $out[] = $cam;
+        }
+    }
+    return $out;
+}
+
 function gsa_lc_fetch_les($key, $hosts)
 {
     $block = gsa_lc_les_meta()[$key] ?? null;
