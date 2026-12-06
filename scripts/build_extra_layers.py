@@ -40,6 +40,7 @@ NEW_GROUPS = [
     ("environment-energy", "ENVIRONMENT & ENERGY"),
     ("earth-oceans", "EARTH & OCEANS"),
     ("government-infrastructure", "GOVERNMENT & INFRASTRUCTURE"),
+    ("surveillance", "SURVEILLANCE"),
 ]
 CAT_TO_GROUP = {
     "HISTORY & ARCHAEOLOGY": "history-archaeology",
@@ -438,6 +439,14 @@ counts["aeronet"] = write_snap("aeronet-sites.json", ae)
 for L in layers:
     if L["key"] in counts: L["count"] = counts[L["key"]]
 
+# Hand-built layers with their own loader (kept when this script regenerates the registry).
+STATIC_LAYERS = [
+    {"key": "alpr-cameras", "name": "ALPR Cameras (Community-Mapped)", "group": "surveillance", "sub": "License Plate Readers", "kind": "alpr-cameras", "color": "#ff4d3a", "url": "/layers-data/alpr/cameras.json.gz", "desc": "Automatic license plate reader cameras that volunteers have mapped in OpenStreetMap, with a direction cone where the direction is tagged. Community-mapped and incomplete: a blank area does not mean there are no cameras. Not authoritative and not an official list from Flock Safety or any agency. Counts are computed from the file, not from other sites' claims.", "credit": "OpenStreetMap contributors (ODbL). Tag logic as DeFlock (MIT). A saved copy, refreshed by Global Status; the browser never calls other sites."},
+    {"key": "alpr-agencies", "name": "ALPR Agencies (EFF Atlas of Surveillance)", "group": "surveillance", "sub": "License Plate Readers", "kind": "alpr-agencies", "color": "#7c8cff", "url": "/layers-data/alpr/agencies.json", "desc": "Law enforcement and public agencies that the EFF Atlas of Surveillance lists as using automated license plate readers. A pin is the centre of the agency's city or county, not the location of a camera.", "credit": "Atlas of Surveillance, Electronic Frontier Foundation and the Reynolds School of Journalism, University of Nevada, Reno (CC BY 4.0). A saved copy, refreshed by Global Status."},
+    {"key": "atlas-cell-site-simulators", "name": "Cell-Site Simulator Agencies (EFF Atlas of Surveillance)", "group": "surveillance", "sub": "Agencies Using Surveillance Technology", "kind": "alpr-cellsite", "color": "#ffd23f", "url": "/layers-data/alpr/cell-site-simulators.json", "desc": "Law enforcement and public agencies that the EFF Atlas of Surveillance lists as using cell-site simulators. A pin is the agency, placed at the centre of its city or county. It is not the location of a device, and it does not show where or how often one is used. The Atlas is built from public records and news reports and is incomplete.", "credit": "Atlas of Surveillance, Electronic Frontier Foundation and the Reynolds School of Journalism, University of Nevada, Reno (CC BY 4.0). A saved copy, refreshed by Global Status."},
+    {"key": "atlas-face-recognition", "name": "Face Recognition Agencies (EFF Atlas of Surveillance)", "group": "surveillance", "sub": "Agencies Using Surveillance Technology", "kind": "alpr-face", "color": "#2ee6c4", "url": "/layers-data/alpr/face-recognition.json", "desc": "Law enforcement and public agencies that the EFF Atlas of Surveillance lists as using face recognition. A pin is the agency, placed at the centre of its city or county. It is not the location of a camera or device, and it does not show where or how often the technology is used. The Atlas is built from public records and news reports and is incomplete.", "credit": "Atlas of Surveillance, Electronic Frontier Foundation and the Reynolds School of Journalism, University of Nevada, Reno (CC BY 4.0). A saved copy, refreshed by Global Status."},
+]
+layers.extend(STATIC_LAYERS)
 # ---------------------------------------------------------------- checks + write
 names = [L["name"] for L in layers]
 assert len(names) == len(set(names)), [n for n in names if names.count(n) > 1]
