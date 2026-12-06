@@ -27,9 +27,9 @@
       try { w = window.innerWidth || 0; h = window.innerHeight || 0; } catch (e) {}
       var narrow = w <= 800;
       var wide = !narrow && w >= 1600;
-      var v = "20261128tw1";
-      var v0 = "20261128tw4";
-      var vEnd = "20261128tw5";
+      var v = "20261128zi";
+      var v0 = "20261128zi";
+      var vEnd = "20261128zj";
       function preload(href, as) {
         var l = document.createElement("link");
         l.rel = "preload";
@@ -339,8 +339,8 @@
   <!-- Phone numbers in cards stay plain text: no automatic tel: links on phones. -->
   <meta name="format-detection" content="telephone=no, address=no, email=no" />
   <title>Global Status App</title>
-  <link rel="icon" href="/favicon.png?v=20261126h" type="image/png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261126h" />
+  <link rel="icon" href="/favicon.png?v=20261127b" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261127b" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#070b10" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -353,15 +353,15 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261205mz1" />
-  <link rel="stylesheet" href="/extra-layers.css?v=20261128fix1" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
-  <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
-  <link rel="stylesheet" href="/live-cams.css?v=20261205usa1" />
-  <link rel="stylesheet" href="/hazard-sim.css?v=20261204d1" />
-  <link rel="stylesheet" href="/sim-ui.css?v=20261204d1" />
-  <link rel="stylesheet" href="/tornado-sim.css?v=20261205t5" />
-  <link rel="stylesheet" href="/nuke-picker.css?v=20261203b1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261206u2" />
+  <link rel="stylesheet" href="/extra-layers.css?v=20261206u2" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261206u2" />
+  <link rel="stylesheet" href="/community-layers.css?v=20261206u2" />
+  <link rel="stylesheet" href="/live-cams.css?v=20261206u2" />
+  <link rel="stylesheet" href="/hazard-sim.css?v=20261206u2" />
+  <link rel="stylesheet" href="/sim-ui.css?v=20261206u2" />
+  <link rel="stylesheet" href="/tornado-sim.css?v=20261206u2" />
+  <link rel="stylesheet" href="/nuke-picker.css?v=20261206u2" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -371,7 +371,7 @@
     } catch (e) { /* the picker still closes the terrain panel once it opens */ }
   </script>
   <script src="/vendor/cesium/Cesium.js"></script>
-  <script src="/cesium-ion-config.js?v=20261128nd2"></script>
+  <script src="/cesium-ion-config.js?v=20261128zd"></script>
 </head>
 <body>
   <div id="boot-splash" class="boot-splash">
@@ -505,17 +505,17 @@
       // Desktop gets a higher-res encode of the 1280x720 master (1920x1080 under 1600px,
       // 2560x1440 at 1600px and up). Mobile keeps the existing 720p file and poster.
       video.poster = narrow
-        ? "/media/globalstatus-loading-v4-poster.jpg?v=20261128tw1"
+        ? "/media/globalstatus-loading-v4-poster.jpg?v=20261128zi"
         : (wide
-          ? "/media/globalstatus-loading-v4-poster-1440.jpg?v=20261128tw1"
-          : "/media/globalstatus-loading-v4-poster-1080.jpg?v=20261128tw1");
+          ? "/media/globalstatus-loading-v4-poster-1440.jpg?v=20261128zi"
+          : "/media/globalstatus-loading-v4-poster-1080.jpg?v=20261128zi");
       video.autoplay = false;
       video.preload = "auto";
       video.src = narrow
-        ? "/media/globalstatus-loading-v4-720.mp4?v=20261128tw1"
+        ? "/media/globalstatus-loading-v4-720.mp4?v=20261128zi"
         : (wide
-          ? "/media/globalstatus-loading-v4-1440.mp4?v=20261128tw1"
-          : "/media/globalstatus-loading-v4-1080.mp4?v=20261128tw1");
+          ? "/media/globalstatus-loading-v4-1440.mp4?v=20261128zi"
+          : "/media/globalstatus-loading-v4-1080.mp4?v=20261128zi");
       var title = document.getElementById("boot-title");
       var log = document.getElementById("boot-log");
       var reduce = false;
@@ -601,10 +601,10 @@
         var base = portrait
           ? ((box.width * dprStill > 720) ? "/media/globalstatus-end-v4-loop-mobile-1080" : "/media/globalstatus-end-v4-loop-mobile-720")
           : (wideStill ? "/media/globalstatus-end-v4-loop-desktop-1440" : "/media/globalstatus-end-v4-loop-desktop-1080");
-        var src = base + ".mp4?v=20261128tw5";
+        var src = base + ".mp4?v=20261128zj";
         if (src !== stillSrc) {
           stillSrc = src;
-          still.poster = base + "-poster.jpg?v=20261128tw5";
+          still.poster = base + "-poster.jpg?v=20261128zj";
           still.src = src;
           try { var pp = still.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
         }
@@ -907,11 +907,11 @@
       video.setAttribute("width", narrow ? "1280" : "1920");
       video.setAttribute("height", narrow ? "720" : "1080");
       video.setAttribute("aria-label", "A satellite opens its downlink above the Earth, then the globe lights up with live data layers and nuclear detonations appear");
-      video.poster = "/media/globalstatus-loading-poster.jpg?v=20261127classic1";
+      video.poster = "/media/globalstatus-loading-poster.jpg?v=20261128v";
       video.autoplay = true;
       video.src = narrow
-        ? "/media/globalstatus-loading-720.mp4?v=20261127classic1"
-        : "/media/globalstatus-loading-1080.mp4?v=20261127classic1";
+        ? "/media/globalstatus-loading-720.mp4?v=20261128v"
+        : "/media/globalstatus-loading-1080.mp4?v=20261128v";
       var title = document.getElementById("boot-title");
       var log = document.getElementById("boot-log");
       var reduce = false;
@@ -1019,7 +1019,7 @@
       v.setAttribute("width", "736"); v.setAttribute("height", "416");
       v.setAttribute("aria-label", "Satellite above the Earth");
       v.loop = true; v.autoplay = true;
-      v.src = "/start-satellite.mp4?v=20261126n";
+      v.src = "/start-satellite.mp4?v=20261127b";
       var p0 = v.play(); if (p0 && p0.catch) p0.catch(function () {});
       mountLaunch(v.parentNode, true);
       var classicDone = false;
@@ -1117,7 +1117,6 @@
       
         <button type="button" class="layer" data-sim-toggle="disease" aria-pressed="false" title="Pick a disease and place it on the map"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/></svg> DISEASE SIMULATOR</span><span class="layer-meta"><em data-sim-count="disease">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-sim-toggle="chembio" aria-pressed="false" title="Pick a chemical or biological agent and place it on the map"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 9.2c0-3.2 2.95-5.55 6.7-5.55s6.7 2.35 6.7 5.55"/><circle cx="8.05" cy="11.15" r="2.9"/><circle cx="15.95" cy="11.15" r="2.9"/><path d="M5.35 11.4c.3 2.7 2.35 4.55 4.7 5.15"/><path d="M18.65 11.4c-.35 2.05-1.55 3.4-3.15 4.25"/><circle cx="18.05" cy="18.2" r="4.75"/><circle cx="18.05" cy="16.85" r="1.35"/><circle cx="16.88" cy="18.88" r="1.35"/><circle cx="19.22" cy="18.88" r="1.35"/><circle cx="18.05" cy="18.2" r="0.42" fill="currentColor" stroke="none"/></svg> CHEMICAL &amp; BIOLOGICAL WEAPONS SIMULATOR</span><span class="layer-meta"><em data-sim-count="chembio">—</em><span class="switch" aria-hidden="true"></span></span></button>
-        <button type="button" class="layer" data-sim-toggle="tornado" aria-pressed="false" title="Pick a tornado strength and path, then watch it move"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18M5 8.2h14.5M7.4 11.9h10.4M9.6 15.6h6.4M11.4 19.1h3.2M12.6 22h1" stroke-linecap="round"/></svg> TORNADO SIMULATOR</span><span class="layer-meta"><em data-sim-count="tornado">—</em><span class="switch" aria-hidden="true"></span></span></button>
 </details>
       <!-- SDR: your own USB radio (sdr-popup.js fills this). Directly under SIMULATORS. -->
       <details class="layer-group" id="group-sdr" data-layer-group="sdr">
@@ -1689,45 +1688,45 @@
   </div>
 
 
-  <script src="/mushroom-cloud.js?v=20261128mc2"></script>
-  <script src="/nuke-damage.js?v=20261202j1"></script>
-  <script src="/blast-infra.js?v=20261202g1"></script>
-  <script src="/sim-ui.js?v=20261204d1"></script>
-  <script src="/effects-radius.js?v=20261205pd1"></script>
+  <script src="/mushroom-cloud.js?v=20261204d1"></script>
+  <script src="/nuke-damage.js?v=20261204d1"></script>
+  <script src="/blast-infra.js?v=20261204d1"></script>
+  <script src="/sim-ui.js?v=20261204e1"></script>
+  <script src="/effects-radius.js?v=20261205zz5"></script>
   <script src="/nuke-picker.js?v=20261204d1"></script>
-  <script src="/land-mask.js?v=20261204d1"></script>
-  <script src="/tornado-sim.js?v=20261205t14"></script>
-  <script src="/hazard-sim.js?v=20261205t1"></script>
+  <script src="/land-mask.js?v=20261205zz8"></script>
+  <script src="/tornado-sim.js?v=20261205zz8"></script>
+  <script src="/hazard-sim.js?v=20261205zz8"></script>
   <script src="/quakes.js"></script>
   <script src="/sats.js"></script>
-  <script src="/spaceweather.js?v=20261125e"></script>
-  <script src="/infra.js?v=20261130p1"></script>
-  <script src="/firearms.js?v=20261124p"></script>
-  <script src="/ccw.js?v=20261126a"></script>
-  <script src="/militias.js?v=20261124k"></script>
-  <script src="/internet.js?v=20261125a"></script>
-  <script src="/tfr.js?v=20261125c"></script>
-  <script src="/delays.js?v=20261125e"></script>
-  <script src="/airquality.js?v=20261125f"></script>
-  <script src="/powerlines.js?v=20261130p1"></script>
-  <script src="/paranormal.js?v=20261130p1"></script>
-  <script src="/sky.js?v=20261204s3"></script>
-  <script src="/geocoder.js?v=20261206lp1"></script>
-  <script src="/nearby.js?v=20261204i"></script>
-  <script src="/welcome.js?v=20261206sv1"></script>
-  <script src="/extra-layers-registry.js?v=20261206sv1"></script>
-  <script src="/extra-layers.js?v=20261206sv1"></script>
-  <script src="/custom-packs-loader.js?v=20261127a"></script>
-  <script src="/satellite-imagery-loader.js?v=20261127a"></script>
-  <script src="/live-feeds-loader.js?v=20261206sv1"></script>
-  <script src="/sdr-driver.js?v=20261127sdr2"></script>
-  <script src="/sdr-layers.js?v=20261130p1"></script>
-  <script src="/sdr-popup.js?v=20261203f1"></script>
-  <script src="/community-layers.js?v=20261127icon2"></script>
-  <script src="/cluster.js?v=20261204g3"></script>
-  <script src="/live-cams.js?v=20261205aa20"></script>
-  <script src="/us-population.js?v=20261201h1"></script>
-  <script src="/world-population.js?v=20261205t5"></script>
-  <script src="/cesium.js?v=20261206lp1"></script>
+  <script src="/spaceweather.js?v=20261206u2"></script>
+  <script src="/infra.js?v=20261206u2"></script>
+  <script src="/firearms.js?v=20261206u2"></script>
+  <script src="/ccw.js?v=20261206u2"></script>
+  <script src="/militias.js?v=20261206u2"></script>
+  <script src="/internet.js?v=20261206u2"></script>
+  <script src="/tfr.js?v=20261206u2"></script>
+  <script src="/delays.js?v=20261206u2"></script>
+  <script src="/airquality.js?v=20261206u2"></script>
+  <script src="/powerlines.js?v=20261206u2"></script>
+  <script src="/paranormal.js?v=20261206u2"></script>
+  <script src="/sky.js?v=20261206u2"></script>
+  <script src="/geocoder.js?v=20261206u2"></script>
+  <script src="/nearby.js?v=20261206u2"></script>
+  <script src="/welcome.js?v=20261206u2"></script>
+  <script src="/extra-layers-registry.js?v=20261206u2"></script>
+  <script src="/extra-layers.js?v=20261206u2"></script>
+  <script src="/custom-packs-loader.js?v=20261206u2"></script>
+  <script src="/satellite-imagery-loader.js?v=20261206u2"></script>
+  <script src="/live-feeds-loader.js?v=20261206u2"></script>
+  <script src="/sdr-driver.js?v=20261206u2"></script>
+  <script src="/sdr-layers.js?v=20261206u2"></script>
+  <script src="/sdr-popup.js?v=20261206u2"></script>
+  <script src="/community-layers.js?v=20261206u2"></script>
+  <script src="/cluster.js?v=20261206u2"></script>
+  <script src="/live-cams.js?v=20261206u2"></script>
+  <script src="/us-population.js?v=20261206u2"></script>
+  <script src="/world-population.js?v=20261206u2"></script>
+  <script src="/cesium.js?v=20261206u2"></script>
 </body>
 </html>
