@@ -363,7 +363,7 @@
       var catName = strong ? strong.textContent.toLowerCase() : "";
       var drop = cats[i].querySelector(".welcome-drop");
       var hits = 0;
-      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc], [data-welcome-cat-all]");
+      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc], [data-welcome-cat-all], [data-lc-allusa]");
       for (j = 0; j < layers.length; j += 1) {
         var sub = layers[j].closest(".welcome-xsub");
         var subText = (head && head.querySelector("em") && head.querySelector("em").textContent) || "";
@@ -495,6 +495,15 @@
           // The docked card covers the left of the map, and on a phone it covers the map.
           // Leave it open and the first click never places a case.
           if (hzOn) close();
+        }
+        syncSwitches();
+        return;
+      }
+      var usaBtn = event.target.closest("[data-lc-allusa]");
+      if (usaBtn) {
+        stopSpin();
+        if (root.GsaLiveCams && root.GsaLiveCams.setAllUsa) {
+          root.GsaLiveCams.setAllUsa(!root.GsaLiveCams.isAllUsaOn());
         }
         syncSwitches();
         return;
