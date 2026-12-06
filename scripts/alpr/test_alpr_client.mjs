@@ -57,20 +57,19 @@ win.fetch = async () => ({ ok: true, json: async () => doc });
 const s = {};
 await A.cameras.add(L, s, { viewer: () => null }, 1);
 test('layer count is the file count', () => assert.equal(s.count, 5));
-test('popup: operator, direction, edit date, OSM node link, DeFlock links, ODbL credit', () => {
+test('popup: operator, direction, edit date, plain text (no links), ODbL credit', () => {
   const h = A.popupHtml({ alpr: { i: 0 } });
   assert.match(h, /Flock Safety/);
   assert.match(h, /Jonesboro Police Department/);
   assert.match(h, /255° WSW/);
   assert.match(h, /9 Nov 2025/);
-  assert.match(h, /https:\/\/www\.openstreetmap\.org\/node\/111/);
-  assert.match(h, /https:\/\/deflock\.org\/report/);
+  assert.doesNotMatch(h, /https?:\/\/|<a\b/);  // prod (#483): cards are plain text, no links
   assert.match(h, /OpenStreetMap contributors/);
   assert.match(h, /not authoritative/i);
 });
-test('popup: way link, two directions, untagged maker, escaped operator', () => {
+test('popup: two directions, untagged maker, escaped operator, no links', () => {
   const h = A.popupHtml({ alpr: { i: 2 } });
-  assert.match(h, /openstreetmap\.org\/way\/113/);
+  assert.doesNotMatch(h, /https?:\/\/|<a\b/);
   assert.match(h, /10° N, 200° SSW/);
   assert.match(h, /&lt;b&gt;x&lt;\/b&gt;/);
   assert.doesNotMatch(h, /<b>x<\/b>/);
@@ -80,7 +79,7 @@ test('popup: way link, two directions, untagged maker, escaped operator', () => 
 test('popup: agency card says the pin is not a camera and credits EFF CC BY 4.0', () => {
   const h = A.popupHtml({ alprAgency: { list: [{ name: 'Jonesboro Police Department', kind: 'Police', vendors: ['Flock Safety'], county: 'Craighead County', state: 'AR' }] } });
   assert.match(h, /Jonesboro Police Department/);
-  assert.match(h, /not a camera location/);
+  assert.match(h, /not the location of a camera/);
   assert.match(h, /CC BY 4\.0/);
 });
 test('counts: national, Arkansas, state and filters', () => {
