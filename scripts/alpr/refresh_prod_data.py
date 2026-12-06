@@ -93,8 +93,14 @@ def dropped(old, new):
 
 def write_gz(src_json, dest_gz):
     tmp = dest_gz + ".tmp"
-    with open(src_json, "rb") as inp, gzip.open(tmp, "wb", compresslevel=9, mtime=0) as out:
-        shutil.copyfileobj(inp, out)
+    # gzip.open has no mtime argument (that belongs to GzipFile). The fetcher also
+    # writes a .gz twin next to the JSON; use it when present.
+    twin = src_json + ".gz"
+    if os.path.isfile(twin):
+        shutil.copyfile(twin, tmp)
+    else:
+        with open(src_json, "rb") as inp, gzip.open(tmp, "wb", compresslevel=9) as out:
+            shutil.copyfileobj(inp, out)
     os.replace(tmp, dest_gz)
 
 
