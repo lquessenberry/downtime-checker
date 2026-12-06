@@ -1,6 +1,6 @@
 /* Splash-asset service worker. Cache-first for /media/globalstatus-*-v4* only.
    Never intercepts API, PHP, data, HTML, or other site requests. */
-var CACHE = "gs-splash-20261205zz9";
+var CACHE = "gs-splash-20261205zzz1";
 var PRECACHE = [
   "/media/globalstatus-loading-v4-poster.jpg?v=20261128zi",
   "/media/globalstatus-loading-v4-poster-1080.jpg?v=20261128zi",
