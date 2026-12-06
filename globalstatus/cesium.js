@@ -1232,6 +1232,7 @@ function startEarthSpin() {
   const v = earthSpin.viewer;
   if (!v || earthSpin.on) return;
   if (window.GsaWelcome && window.GsaWelcome.stopSpin) window.GsaWelcome.stopSpin();
+  levelClearStepMemory();
   v.camera.cancelFlight();
   earthSpin.on = true;
   earthSpin.last = 0;
@@ -1679,6 +1680,7 @@ function zoomFlyTo(viewer, height) {
 function zoomSetHeight(viewer, height) {
   const dest = zoomDestination(viewer, height);
   if (!dest) return;
+  levelClearStepMemory();
   viewer.camera.cancelFlight();
   stopEarthSpin();
   viewer.camera.setView({
@@ -1945,7 +1947,29 @@ function levelSnapNorth(viewer) {
 }
 
 const LEVEL_FLY_SECONDS = 0.7;
+const LEVEL_STEP_DEG = 10;
+const LEVEL_STEP_SECONDS = 0.18;
+const LEVEL_STEP_HOLD = 40; // degrees per second while the arrow is held
 const earthLevel = { viewer: null, dragging: false };
+let levelStepAnim = null;
+let levelStepLast = null; // last intended camera heading/pitch, so steps stay on the 10° ladder
+
+function levelCancelStepAnim() {
+  if (!levelStepAnim) return;
+  if (levelStepAnim.raf) cancelAnimationFrame(levelStepAnim.raf);
+  levelStepAnim = null;
+}
+
+function levelClearStepMemory() {
+  levelCancelStepAnim();
+  levelStepLast = null;
+}
+
+// Do not let far-view re-centering undo an explicit heading or tilt change
+// (it stays armed for 1.5s after Reset Orientation's flight).
+function levelSuspendFarAim() {
+  if (typeof far !== "undefined" && far) far.aimUntil = 0;
+}
 
 function levelHeadingDeg(camera) {
   const deg = Cesium.Math.toDegrees(Cesium.Math.zeroToTwoPi(camera.heading));
@@ -1972,19 +1996,8 @@ function levelTiltLabel(tilt) {
   return `${Math.round(tilt)}°`;
 }
 
-// Bearing each pan button moves toward, e.g. heading 30: up 30°, right 120°.
-let levelPanDeg = null;
-function paintLevelPanBearings(heading) {
-  const h = ((Math.round(heading) % 360) + 360) % 360;
-  if (h === levelPanDeg) return;
-  levelPanDeg = h;
-  const offs = { n: 0, e: 90, s: 180, w: 270 };
-  for (const k in offs) {
-    const el = document.getElementById(`level-pan-${k}-deg`);
-    if (el) el.textContent = `${(h + offs[k]) % 360}°`;
-  }
-}
-
+// NSEW arrows nudge heading (left/right) or tilt (up/down) by 10° per click.
+// Labels under the arrows are the fixed step, "−10°" / "+10°".
 function paintEarthLevel() {
   if (earthLevel.dragging) return;
   const viewer = earthLevel.viewer;
@@ -2002,7 +2015,6 @@ function paintEarthLevel() {
   const needle = document.getElementById("level-needle");
   if (needle) needle.setAttribute("transform", `rotate(${heading} 32 32)`);
   paintLevelGlobes(heading);
-  paintLevelPanBearings(heading);
   levelMiniSchedule();
   const readout = document.getElementById("level-compass-readout");
   if (readout) readout.textContent = `${levelHeadingLabel(heading)} · ${levelTiltLabel(tilt)}`;
@@ -2140,6 +2152,8 @@ function levelLookDestination(viewer, heading, pitch) {
 function levelSetOrientation(viewer, heading, pitch) {
   const pose = levelLookDestination(viewer, heading, pitch);
   if (!pose) return;
+  levelClearStepMemory();
+  levelSuspendFarAim();
   viewer.camera.cancelFlight();
   stopEarthSpin();
   viewer.camera.setView({
@@ -2165,6 +2179,7 @@ function levelGlobe(viewer) {
   const dest = Cesium.Cartesian3.fromRadians(target.longitude, target.latitude, height);
   if (!dest) return;
   if (window.GsaWelcome && window.GsaWelcome.stopSpin) window.GsaWelcome.stopSpin();
+  levelClearStepMemory();
   cam.cancelFlight();
   stopEarthSpin();
   if (!Cesium.Matrix4.equals(cam.transform, Cesium.Matrix4.IDENTITY)) cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
@@ -2269,6 +2284,7 @@ function levelNorthUp(viewer) {
   if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
   const pose = levelLookDestination(viewer, 0, viewer.camera.pitch);
   if (!pose) return;
+  levelClearStepMemory();
   viewer.camera.cancelFlight();
   stopEarthSpin();
   viewer.camera.flyTo({
@@ -2314,6 +2330,7 @@ function levelSetOrientationAt(viewer, lookTarget, heading, pitch, range) {
     endTransform: Cesium.Matrix4.IDENTITY,
   });
   if (!(dest && Number.isFinite(dest.x))) return;
+  levelClearStepMemory();
   cam.cancelFlight();
   stopEarthSpin();
   cam.setView({
@@ -2322,6 +2339,151 @@ function levelSetOrientationAt(viewer, lookTarget, heading, pitch, range) {
     endTransform: Cesium.Matrix4.IDENTITY,
   });
   if (viewer.scene.requestRender) viewer.scene.requestRender();
+}
+
+function levelStepClampPitch(pitch, range) {
+  const minP = -Cesium.Math.PI_OVER_TWO + 1e-3;
+  // pitch 0 (tilt 90°) puts the camera at the look-at point's height, which is
+  // on the ground. Keep a little elevation so lookAt stays valid at any range.
+  let maxP = -1e-3;
+  if (Number.isFinite(range) && range > 400) {
+    const maxTilt = Math.acos(Math.min(1, 200 / range));
+    if (Number.isFinite(maxTilt)) maxP = Math.min(maxP, maxTilt - Cesium.Math.PI_OVER_TWO);
+  }
+  if (!Number.isFinite(pitch)) return minP;
+  return Math.max(minP, Math.min(maxP, pitch));
+}
+
+function levelStepEase(t) {
+  return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+}
+
+// Orbit around the same ground point so a heading/tilt step cannot slide the globe sideways.
+// heading/pitch are the desired CAMERA values (what the sliders show). lookAt uses a
+// different frame, so we solve for the look-at HPR that yields those camera values.
+function levelApplyLook(viewer, lookTarget, heading, pitch, range) {
+  const cam = viewer.camera;
+  if (!cam || !lookTarget || !(range > 1)) return false;
+  const wantP = levelStepClampPitch(pitch, range);
+  const saved = {
+    position: Cesium.Cartesian3.clone(cam.positionWC),
+    heading: cam.heading,
+    pitch: cam.pitch,
+    roll: cam.roll,
+  };
+  let lookH = heading;
+  let lookP = wantP;
+  let dest, destHeading, destPitch;
+  for (let i = 0; i < 8; i++) {
+    lookP = levelStepClampPitch(lookP, range);
+    cam.lookAt(lookTarget, new Cesium.HeadingPitchRange(lookH, lookP, range));
+    dest = Cesium.Cartesian3.clone(cam.positionWC);
+    destHeading = cam.heading;
+    destPitch = cam.pitch;
+    if (!(dest && Number.isFinite(dest.x) && Number.isFinite(destHeading) && Number.isFinite(destPitch))) break;
+    const eH = Cesium.Math.negativePiToPi(heading - destHeading);
+    const eP = wantP - destPitch;
+    if (Math.abs(eH) < 1e-4 && Math.abs(eP) < 1e-4) break;
+    lookH += eH;
+    lookP += eP;
+  }
+  cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  if (!(dest && Number.isFinite(dest.x) && Number.isFinite(destHeading) && Number.isFinite(destPitch))) {
+    cam.setView({
+      destination: saved.position,
+      orientation: { heading: saved.heading, pitch: saved.pitch, roll: saved.roll },
+      endTransform: Cesium.Matrix4.IDENTITY,
+    });
+    return false;
+  }
+  cam.setView({
+    destination: dest,
+    orientation: { heading: destHeading, pitch: destPitch, roll: 0 },
+    endTransform: Cesium.Matrix4.IDENTITY,
+  });
+  if (viewer.scene.requestRender) viewer.scene.requestRender();
+  return true;
+}
+
+function levelCaptureLook(viewer) {
+  const cam = viewer.camera;
+  const target = zoomGroundTarget(viewer);
+  if (!target || !cam) return null;
+  const lookTarget = Cesium.Cartesian3.fromRadians(target.longitude, target.latitude, target.height || 0);
+  const range = Cesium.Cartesian3.distance(cam.positionWC, lookTarget);
+  if (!(range > 1)) return null;
+  return { lookTarget, range };
+}
+
+// Left/right change heading, up/down change tilt, 10° per click. Repeated clicks
+// add to the in-flight target so they accumulate instead of cancelling each other.
+function levelNudgeOrientation(viewer, dHeadingDeg, dTiltDeg) {
+  if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const cam = viewer.camera;
+  const fromH = levelStepAnim && Number.isFinite(levelStepAnim.curH) ? levelStepAnim.curH : cam.heading;
+  const fromP = levelStepAnim && Number.isFinite(levelStepAnim.curP) ? levelStepAnim.curP : cam.pitch;
+  const baseH = levelStepAnim && Number.isFinite(levelStepAnim.toH)
+    ? levelStepAnim.toH
+    : (levelStepLast && Number.isFinite(levelStepLast.heading) ? levelStepLast.heading : cam.heading);
+  const tilt0 = levelStepAnim && Number.isFinite(levelStepAnim.toP)
+    ? Cesium.Math.toDegrees(levelStepAnim.toP) + 90
+    : (levelStepLast && Number.isFinite(levelStepLast.tilt) ? levelStepLast.tilt : levelTiltDeg(cam));
+  const tilt = Math.max(0, Math.min(90, tilt0 + dTiltDeg));
+  const toH = baseH + Cesium.Math.toRadians(dHeadingDeg);
+  if (Math.abs(toH - baseH) < 1e-8 && Math.abs(tilt - tilt0) < 1e-8) return;
+
+  let lookTarget = levelStepAnim && levelStepAnim.lookTarget;
+  let range = levelStepAnim && levelStepAnim.range;
+  if (!lookTarget) {
+    const cap = levelCaptureLook(viewer);
+    if (!cap) {
+      levelSetOrientation(viewer, toH, levelStepClampPitch(Cesium.Math.toRadians(tilt - 90)));
+      paintEarthLevel();
+      return;
+    }
+    lookTarget = cap.lookTarget;
+    range = cap.range;
+  }
+  const toPClamped = levelStepClampPitch(Cesium.Math.toRadians(tilt - 90), range);
+  const basePClamped = levelStepClampPitch(Cesium.Math.toRadians(tilt0 - 90), range);
+  if (Math.abs(toH - baseH) < 1e-8 && Math.abs(toPClamped - basePClamped) < 1e-8) return;
+
+  if (levelStepAnim && levelStepAnim.raf) cancelAnimationFrame(levelStepAnim.raf);
+  levelSuspendFarAim();
+  cam.cancelFlight();
+  stopEarthSpin();
+
+  const dur = levelMotionDuration(LEVEL_STEP_SECONDS) * 1000;
+  const start = performance.now();
+  const anim = {
+    fromH,
+    fromP,
+    toH,
+    toP: toPClamped,
+    curH: fromH,
+    curP: fromP,
+    lookTarget,
+    range,
+    raf: 0,
+  };
+  levelStepAnim = anim;
+  const tick = (now) => {
+    if (levelStepAnim !== anim) return;
+    const t = dur <= 0 ? 1 : Math.max(0, Math.min(1, (now - start) / dur));
+    const e = levelStepEase(t);
+    anim.curH = anim.fromH + (anim.toH - anim.fromH) * e;
+    anim.curP = anim.fromP + (anim.toP - anim.fromP) * e;
+    levelApplyLook(viewer, anim.lookTarget, anim.curH, anim.curP, anim.range);
+    paintEarthLevel();
+    if (t >= 1) {
+      levelStepLast = { heading: anim.toH, tilt: Cesium.Math.toDegrees(anim.toP) + 90 };
+      levelStepAnim = null;
+      paintEarthLevel();
+      return;
+    }
+    anim.raf = requestAnimationFrame(tick);
+  };
+  anim.raf = requestAnimationFrame(tick);
 }
 
 // Pan arrows are screen-relative: "up" moves toward the current heading.
@@ -2347,6 +2509,11 @@ function levelZoomByFactor(viewer, factor) {
 
 function initEarthLevelUi(viewer) {
   earthLevel.viewer = viewer;
+  const canvas = viewer.scene && viewer.scene.canvas;
+  if (canvas) {
+    canvas.addEventListener("pointerdown", () => levelClearStepMemory());
+    canvas.addEventListener("wheel", () => levelClearStepMemory(), { passive: true });
+  }
   document.addEventListener("pointerdown", (event) => {
     if (!event.target || !event.target.closest) return;
     if (!event.target.closest(".earth-level, .level-panel")) return;
@@ -2372,10 +2539,26 @@ function initEarthLevelUi(viewer) {
     () => levelRotateBy(viewer, LEVEL_ROTATE_TAP),
     (dt) => levelRotateBy(viewer, LEVEL_ROTATE_HOLD * dt),
   );
-  bindHoldControl(document.getElementById("level-pan-n"), () => levelPanStep(viewer, 0, 1), (dt) => levelPanStep(viewer, 0, 2.2 * dt));
-  bindHoldControl(document.getElementById("level-pan-s"), () => levelPanStep(viewer, 0, -1), (dt) => levelPanStep(viewer, 0, -2.2 * dt));
-  bindHoldControl(document.getElementById("level-pan-e"), () => levelPanStep(viewer, 1, 0), (dt) => levelPanStep(viewer, 2.2 * dt, 0));
-  bindHoldControl(document.getElementById("level-pan-w"), () => levelPanStep(viewer, -1, 0), (dt) => levelPanStep(viewer, -2.2 * dt, 0));
+  bindHoldControl(
+    document.getElementById("level-pan-n"),
+    () => levelNudgeOrientation(viewer, 0, LEVEL_STEP_DEG),
+    (dt) => levelNudgeOrientation(viewer, 0, LEVEL_STEP_HOLD * dt),
+  );
+  bindHoldControl(
+    document.getElementById("level-pan-s"),
+    () => levelNudgeOrientation(viewer, 0, -LEVEL_STEP_DEG),
+    (dt) => levelNudgeOrientation(viewer, 0, -LEVEL_STEP_HOLD * dt),
+  );
+  bindHoldControl(
+    document.getElementById("level-pan-e"),
+    () => levelNudgeOrientation(viewer, LEVEL_STEP_DEG, 0),
+    (dt) => levelNudgeOrientation(viewer, LEVEL_STEP_HOLD * dt, 0),
+  );
+  bindHoldControl(
+    document.getElementById("level-pan-w"),
+    () => levelNudgeOrientation(viewer, -LEVEL_STEP_DEG, 0),
+    (dt) => levelNudgeOrientation(viewer, -LEVEL_STEP_HOLD * dt, 0),
+  );
   const applySliders = () => {
     if (!headingEl || !tiltEl) return;
     const heading = Cesium.Math.toRadians(Number(headingEl.value) % 360);
