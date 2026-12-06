@@ -1703,16 +1703,28 @@ function paintEarthZoom() {
   btn.title = "Zoom controls";
 }
 
+function zoomRangeEls() {
+  return ["zoom-slider-range", "level-zoom-range"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+}
+
+function isMobileGlobeControls() {
+  return window.matchMedia("(max-width: 800px)").matches;
+}
+
 function syncZoomSlider() {
   if (earthZoom.dragging) return;
-  const range = document.getElementById("zoom-slider-range");
   const v = earthZoom.viewer;
-  if (!range || !v) return;
+  if (!v) return;
   const val = heightToSlider(zoomCameraHeight(v), v);
-  if (Math.abs(Number(range.value) - val) > 0.15) range.value = String(val);
+  zoomRangeEls().forEach((range) => {
+    if (Math.abs(Number(range.value) - val) > 0.15) range.value = String(val);
+  });
 }
 
 function openZoomSlider() {
+  if (!isMobileGlobeControls()) return;
   const panel = document.getElementById("zoom-slider");
   if (!panel) return;
   panel.hidden = false;
@@ -1741,8 +1753,8 @@ function initEarthZoom(viewer) {
   if (btn) btn.addEventListener("click", toggleZoomSlider);
   const close = document.getElementById("zoom-slider-close");
   if (close) close.addEventListener("click", closeZoomSlider);
-  const range = document.getElementById("zoom-slider-range");
-  if (range) {
+  const bindRange = (range) => {
+    if (!range) return;
     range.addEventListener("pointerdown", () => { earthZoom.dragging = true; });
     range.addEventListener("input", (event) => {
       earthZoom.dragging = true;
@@ -1756,7 +1768,15 @@ function initEarthZoom(viewer) {
     range.addEventListener("pointerup", endDrag);
     range.addEventListener("pointercancel", endDrag);
     range.addEventListener("change", endDrag);
-  }
+  };
+  zoomRangeEls().forEach(bindRange);
+  const onGlobeControlsBreak = () => {
+    if (isMobileGlobeControls()) closeLevelPanel();
+    else closeZoomSlider();
+  };
+  const mq = window.matchMedia("(max-width: 800px)");
+  if (mq.addEventListener) mq.addEventListener("change", onGlobeControlsBreak);
+  else if (mq.addListener) mq.addListener(onGlobeControlsBreak);
   const outBtn = document.getElementById("zoom-slider-out");
   const inBtn = document.getElementById("zoom-slider-in");
   if (outBtn) outBtn.addEventListener("click", () => zoomFlyTo(viewer, zoomOverviewHeight(viewer)));
@@ -2152,6 +2172,7 @@ function levelPanelOpen() {
 }
 
 function openLevelPanel() {
+  if (isMobileGlobeControls()) return;
   const panel = document.getElementById("level-panel");
   const btn = document.getElementById("earth-level");
   if (!panel) return;
