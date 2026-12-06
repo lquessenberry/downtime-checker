@@ -37,7 +37,7 @@ AddType application/manifest+json .webmanifest
 # SURVEILLANCE layer files (layers-data/alpr/). The splash service worker never
 # caches these; this header makes the browser revalidate so a weekly data refresh
 # reaches visitors without bumping sw.js. 304 replies are still allowed.
-<FilesMatch "^(cameras\.json\.gz|agencies\.json|cell-site-simulators\.json|face-recognition\.json)$">
+<FilesMatch "^(cameras\.json\.gz|agencies\.json|cell-site-simulators\.json|face-recognition\.json|layer-counts\.json)$">
   <IfModule mod_headers.c>
     Header set Cache-Control "no-cache"
   </IfModule>

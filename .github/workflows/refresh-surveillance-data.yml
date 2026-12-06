@@ -57,6 +57,7 @@ jobs:
             flags+=(--force)
           fi
           python3 scripts/alpr/refresh_prod_data.py "${flags[@]}"
+          python3 scripts/build_layer_counts.py
 
       - name: Open a data PR and merge it
         id: commit
@@ -72,7 +73,8 @@ jobs:
             globalstatus/layers-data/alpr/cameras.json.gz \
             globalstatus/layers-data/alpr/agencies.json \
             globalstatus/layers-data/alpr/cell-site-simulators.json \
-            globalstatus/layers-data/alpr/face-recognition.json
+            globalstatus/layers-data/alpr/face-recognition.json \
+            globalstatus/layer-counts.json
           if git diff --cached --quiet; then
             echo "committed=false" >> "$GITHUB_OUTPUT"
             echo "No file differences after the refresh"
