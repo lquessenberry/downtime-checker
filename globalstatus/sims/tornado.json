@@ -1,7 +1,7 @@
 {
  "version": "20261205t1",
  "title": "Tornado Simulator",
- "lede": "Click the globe to set where a tornado touches down, drag the end of the dashed line (or use Heading) to aim it, pick a strength, time on the ground and speed, then press Run simulation. Illustrative, not a prediction.",
+ "lede": "Click or tap the globe to set where a tornado touches down, then drag the end of the dashed line (or drag from the touchdown) to set the path length and heading. Time on the ground follows that length, and the slider stays in sync. You can also use the Time on the ground and Heading sliders. Pick a strength and speed, then press Run simulation. Illustrative, not a prediction.",
  "disclaimer": "Illustrative estimate for public-safety education, not a prediction. Real tornadoes vary widely; deaths depend on shelter, building type and warning. Follow your local weather service.",
  "dollars_year": 2025,
  "homes_per_person": 0.424,

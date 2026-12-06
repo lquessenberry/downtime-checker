@@ -1,8 +1,11 @@
 /* Global Status · TORNADO SIMULATOR (GsaTornadoSim)
  *
  * Public-safety and education estimate. Click the globe to set where a tornado
- * touches down, drag the arrow (or set a heading) to aim it, pick a strength
- * (EF0-EF5), time on the ground and forward speed, then press Run simulation.
+ * touches down, then drag the end of the path (or drag from the touchdown) to
+ * set its length and heading. Time on the ground follows that length and the
+ * current forward speed, and the slider stays in sync. The Time on the ground
+ * slider still lengthens or shortens the path along its heading. Pick a strength
+ * (EF0-EF5) and forward speed, then press Run simulation.
  * A tornado marker travels the track at a sped-up pace, the damage path fills in
  * behind it, storm clouds swirl over it, and the counts on the panel tick up.
  *
@@ -14,7 +17,7 @@
  */
 (function (root) {
   "use strict";
-  var DATA_URL = "/sims/tornado.json?v=20261205t1";
+  var DATA_URL = "/sims/tornado.json?v=20261206td1";
   var ICON = '<path d="M3 4.5h18M5 8.2h14.5M7.4 11.9h10.4M9.6 15.6h6.4M11.4 19.1h3.2M12.6 22h1" stroke-linecap="round"/>';
   var MI_KM = 1.609344;
   var HZ = { KM_PER_DEG: 111.32 };
@@ -139,7 +142,9 @@
   }
 
   // ------------------------------------------------------------------ model
+  var MIN_MINUTES = 1, MAX_MINUTES = 180;
   function lengthKm(o) { return (o.minutes / 60) * o.mph * MI_KM; }
+  function minutesFromKm(km, mph) { return (km / (Math.max(1, mph || 1) * MI_KM)) * 60; }
   // Path width: the EF rating's typical width, scaled by the Path width slider (25%-300%).
   function widthM(ef, pct) { var r = efRow(ef); return (r ? r.width_m : 300) * ((pct == null ? st.widthPct : pct) / 100); }
   // Track points with a slight natural wobble (a gentle sideways weave and heading drift).
@@ -845,16 +850,30 @@
         material: new C.PolylineDashMaterialProperty({ color: C.Color.fromCssColorString("#5eead4"), dashLength: 14 }) },
       _tn: { type: "aim" }
     }));
+    var phone = isPhone();
+    var teal0 = C.Color.fromCssColorString("#5eead4"), dark0 = C.Color.fromCssColorString("#0b1218");
     st.aimEnts.push(src.entities.add({
       position: cart(st.aim),
-      point: { pixelSize: 12, color: C.Color.fromCssColorString("#0b1218").withAlpha(0.7), outlineColor: C.Color.fromCssColorString("#5eead4"), outlineWidth: 3, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
-      label: { text: "Touchdown", font: "12px IBM Plex Mono, monospace", fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, -20), disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      point: { pixelSize: phone ? 36 : 22, color: teal0.withAlpha(0.18), outlineColor: teal0.withAlpha(0.7), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
       _tn: { type: "aim" }
     }));
     st.aimEnts.push(src.entities.add({
+      position: cart(st.aim),
+      point: { pixelSize: phone ? 16 : 12, color: dark0.withAlpha(0.7), outlineColor: teal0, outlineWidth: 3, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      label: { text: "Touchdown", font: (phone ? "13px" : "12px") + " IBM Plex Mono, monospace", fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, phone ? -26 : -20), disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      _tn: { type: "aim" }
+    }));
+    var teal = C.Color.fromCssColorString("#5eead4"), dark = C.Color.fromCssColorString("#0b1218");
+    // A faint halo under the handle so it is easy to grab on a phone.
+    st.aimEnts.push(src.entities.add({
       position: cart(end),
-      point: { pixelSize: 16, color: C.Color.fromCssColorString("#5eead4").withAlpha(0.85), outlineColor: C.Color.fromCssColorString("#0b1218"), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
-      label: { text: "Drag to aim", font: "11px IBM Plex Mono, monospace", fillColor: C.Color.fromCssColorString("#5eead4"), outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, 20), disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      point: { pixelSize: phone ? 42 : 28, color: teal.withAlpha(0.22), outlineColor: teal.withAlpha(0.85), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      _tn: { type: "handle" }
+    }));
+    st.aimEnts.push(src.entities.add({
+      position: cart(end),
+      point: { pixelSize: phone ? 22 : 16, color: teal.withAlpha(0.95), outlineColor: dark, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      label: { text: "Drag to set the path", font: (phone ? "13px" : "11px") + " IBM Plex Mono, monospace", fillColor: teal, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, phone ? 26 : 20), disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
       _tn: { type: "handle" }
     }));
     requestRender();
@@ -1290,7 +1309,8 @@
     var v = viewer(), C = root.Cesium;
     if (!v || !C || !p || !pos) return false;
     var w = C.SceneTransforms.worldToWindowCoordinates(v.scene, cart(p));
-    return Boolean(w && Math.abs(w.x - pos.x) < 26 && Math.abs(w.y - pos.y) < 26);
+    var pad = isPhone() ? 44 : 26;
+    return Boolean(w && Math.abs(w.x - pos.x) < pad && Math.abs(w.y - pos.y) < pad);
   }
   function handleClick(position) {
     if (!st.on) return false;
@@ -1323,40 +1343,61 @@
     renderHud();
     return true;
   }
-  // Drag the touchdown's end handle (or the touchdown itself) to aim the path.
+  // Drag the path's end handle (or from the touchdown) to set heading and length.
+  // Time on the ground is length / forward speed, clamped to the slider's range.
+  // A drag on the handle or touchdown must not pan or rotate the globe.
   function bindDrag() {
     var v = viewer(), C = root.Cesium;
     if (!v || !C || st.dragHandler) return;
     var h = new C.ScreenSpaceEventHandler(v.scene.canvas);
     var near = function (pos, p) {
-      if (!p) return false;
+      if (!p || !pos) return false;
       var w = C.SceneTransforms.worldToWindowCoordinates(v.scene, cart(p));
-      return w && Math.abs(w.x - pos.x) < 30 && Math.abs(w.y - pos.y) < 30;
+      var pad = isPhone() ? 48 : 30;
+      return w && Math.abs(w.x - pos.x) < pad && Math.abs(w.y - pos.y) < pad;
     };
-    h.setInputAction(function (ev) {
-      if (!st.on || !st.aim || st.via.length) return;
-      if (near(ev.position, st.aim.end) || near(ev.position, st.aim)) {
-        st.drag = { from: near(ev.position, st.aim.end) ? "end" : "start", moved: false };
-        v.scene.screenSpaceCameraController.enableInputs = false;
-      }
-    }, C.ScreenSpaceEventType.LEFT_DOWN);
-    h.setInputAction(function (ev) {
-      if (!st.drag || !st.aim) return;
-      var g = groundAt(ev.endPosition);
-      if (!g) return;
-      if (distKm(st.aim, g) < 0.02) return;
+    var onHandle = function (pos) {
+      return Boolean(st.aim) && !st.via.length && (near(pos, st.aim.end) || near(pos, st.aim));
+    };
+    var applyDrag = function (g) {
+      var km = distKm(st.aim, g);
+      if (km < 0.02) return;
       st.drag.moved = true;
-      st.heading = Math.round(bearing(st.aim, g));
-      if (st.heading >= 360) st.heading -= 360;
+      var hdg = Math.round(bearing(st.aim, g));
+      if (hdg >= 360) hdg -= 360;
+      st.heading = hdg;
+      var maxKm = lengthKm({ minutes: MAX_MINUTES, mph: st.mph });
+      var minKm = lengthKm({ minutes: MIN_MINUTES, mph: st.mph });
+      var used = clamp(km, minKm, maxKm);
+      st.minutes = clamp(Math.round(minutesFromKm(used, st.mph)), MIN_MINUTES, MAX_MINUTES);
       drawAim();
       renderHud();
-    }, C.ScreenSpaceEventType.MOUSE_MOVE);
+    };
+    var down = function (ev) {
+      if (!st.on || !st.aim || st.via.length) return;
+      if (!onHandle(ev.position)) return;
+      st.drag = { from: near(ev.position, st.aim.end) ? "end" : "start", moved: false };
+      v.scene.screenSpaceCameraController.enableInputs = false;
+      if (v.scene.canvas) v.scene.canvas.style.cursor = "grabbing";
+    };
+    var move = function (ev) {
+      var pos = ev.endPosition || ev.position;
+      if (st.drag && st.aim) {
+        var g = groundAt(pos);
+        if (g) applyDrag(g);
+        return;
+      }
+      if (v.scene.canvas) v.scene.canvas.style.cursor = (st.on && onHandle(pos)) ? "grab" : "";
+    };
     var up = function () {
       if (!st.drag) return;
       if (st.drag.moved) st.justDragged = performance.now();
       st.drag = null;
       v.scene.screenSpaceCameraController.enableInputs = true;
+      if (v.scene.canvas) v.scene.canvas.style.cursor = "";
     };
+    h.setInputAction(down, C.ScreenSpaceEventType.LEFT_DOWN);
+    h.setInputAction(move, C.ScreenSpaceEventType.MOUSE_MOVE);
     h.setInputAction(up, C.ScreenSpaceEventType.LEFT_UP);
     st.dragHandler = h;
   }
@@ -1598,7 +1639,7 @@
       return;
     }
     $("tn-body").hidden = false;
-    $("tn-lede").hidden = Boolean(st.run);
+    $("tn-lede").hidden = Boolean(st.run) || Boolean(st.aim);
     $("tn-lede").textContent = st.data.lede;
     var r = efRow(st.ef);
     Array.prototype.forEach.call(hud.querySelectorAll("[data-tn-ef]"), function (b) {
@@ -1612,7 +1653,7 @@
     var drawn = Boolean(st.aim && st.via.length);
     var drawnKm = drawn && st.aim.km ? st.aim.km : 0;
     var minsShown = drawn ? clamp(drawnKm / (st.mph * MI_KM) * 60, 0.5, 600) : st.minutes;
-    $("tn-min").value = String(clamp(Math.round(minsShown), 1, 180));
+    $("tn-min").value = String(clamp(Math.round(minsShown), MIN_MINUTES, MAX_MINUTES));
     $("tn-min").disabled = drawn;
     $("tn-hdg").disabled = drawn;
     $("tn-min").setAttribute("aria-readonly", drawn ? "true" : "false");
@@ -1646,7 +1687,7 @@
           ? (st.pathDone
               ? "Path set: touchdown, " + (st.via.length - 1) + " bend point" + (st.via.length === 2 ? "" : "s") + " and lift-off, " + (drawnKm / MI_KM).toFixed(1) + " mi long. Press Run simulation, or Undo point to keep drawing."
               : "Touchdown plus " + st.via.length + " point" + (st.via.length === 1 ? "" : "s") + " so far, " + (drawnKm / MI_KM).toFixed(1) + " mi. " + verb + " to add bend points. Double-" + vl + " or press Finish path to set lift-off.")
-          : "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". " + verb + " again to draw a bending path (bend points, then double-" + vl + " to lift off), or drag the end of the dashed line / use Heading for a straight one.")
+          : "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". Drag the end of the dashed line, or from the touchdown, to set the path length and heading. Time on the ground follows that length. The slider also lengthens or shortens the path. " + verb + " again to draw a bending path (bend points, then double-" + vl + " to lift off).")
       : st.run
         ? "Touchdown: " + placeText(st.run.lon, st.run.lat) + ". " + verb + " the path for full results, or " + vl + " somewhere else to start a new path."
         : verb + " the globe to set where the tornado touches down.";
