@@ -19,7 +19,7 @@ All of it is community-mapped / agency-listed and incomplete; a blank area does 
 
 A weekly GitHub Actions job ("Refresh SURVEILLANCE data") runs every Sunday at 4:17 AM CT
 in winter (5:17 AM CT in summer). It uses the same fetchers as below, refuses to commit if a
-fetch fails or a count drops more than 20%, does nothing when the data is unchanged, and then
+fetch fails or a count drops more than 20%, does nothing when the data is unchanged, opens a pull request for the data (production requires one), merges it, and then
 dispatches the usual "Deploy production FTP" workflow so the files go live. You can also run
 it by hand from the Actions tab.
 
