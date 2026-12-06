@@ -353,15 +353,15 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261206u5" />
-  <link rel="stylesheet" href="/extra-layers.css?v=20261206u5" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261206u5" />
-  <link rel="stylesheet" href="/community-layers.css?v=20261206u5" />
-  <link rel="stylesheet" href="/live-cams.css?v=20261206u5" />
-  <link rel="stylesheet" href="/hazard-sim.css?v=20261206u5" />
-  <link rel="stylesheet" href="/sim-ui.css?v=20261206u5" />
-  <link rel="stylesheet" href="/tornado-sim.css?v=20261206u5" />
-  <link rel="stylesheet" href="/nuke-picker.css?v=20261206u5" />
+  <link rel="stylesheet" href="/cesium.css?v=20261206u7" />
+  <link rel="stylesheet" href="/extra-layers.css?v=20261206u7" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261206u7" />
+  <link rel="stylesheet" href="/community-layers.css?v=20261206u7" />
+  <link rel="stylesheet" href="/live-cams.css?v=20261206u7" />
+  <link rel="stylesheet" href="/hazard-sim.css?v=20261206u7" />
+  <link rel="stylesheet" href="/sim-ui.css?v=20261206u7" />
+  <link rel="stylesheet" href="/tornado-sim.css?v=20261206u7" />
+  <link rel="stylesheet" href="/nuke-picker.css?v=20261206u7" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -1561,15 +1561,15 @@
         <button type="button" id="level-ccw" class="level-tool" aria-label="Rotate counter-clockwise" title="Rotate counter-clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="26"><use href="#gs-globe" x="8" y="10" width="32" height="32"/><image class="gs-globe-live" x="8" y="10" width="32" height="32" href="" visibility="hidden"/></g><g transform="matrix(-1 0 0 1 48 0)"><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></g></svg></button>
         <button type="button" id="level-cw" class="level-tool" aria-label="Rotate clockwise" title="Rotate clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="26"><use href="#gs-globe" x="8" y="10" width="32" height="32"/><image class="gs-globe-live" x="8" y="10" width="32" height="32" href="" visibility="hidden"/></g><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></svg></button>
       </div>
-      <div class="level-pad" role="group" aria-label="Pan the view">
+      <div class="level-pad" role="group" aria-label="Turn and tilt in 10 degree steps">
         <span></span>
-        <button type="button" id="level-pan-n" class="level-tool level-pan-globe" aria-label="Pan north" title="Pan north"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 9l6-6 6 6"/></svg><span class="level-pan-deg" id="level-pan-n-deg">–</span></button>
+        <button type="button" id="level-pan-n" class="level-tool level-pan-globe" aria-label="Tilt up 10 degrees" title="Tilt up 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 9l6-6 6 6"/></svg><span class="level-pan-deg" id="level-pan-n-deg">+10°</span></button>
         <span></span>
-        <button type="button" id="level-pan-w" class="level-tool level-pan-globe" aria-label="Pan west" title="Pan west"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M9 18l-6 6 6 6"/></svg><span class="level-pan-deg" id="level-pan-w-deg">–</span></button>
+        <button type="button" id="level-pan-w" class="level-tool level-pan-globe" aria-label="Turn left 10 degrees" title="Turn left 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M9 18l-6 6 6 6"/></svg><span class="level-pan-deg" id="level-pan-w-deg">−10°</span></button>
         <span class="level-pad-hub" aria-hidden="true"></span>
-        <button type="button" id="level-pan-e" class="level-tool level-pan-globe" aria-label="Pan east" title="Pan east"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M39 18l6 6-6 6"/></svg><span class="level-pan-deg" id="level-pan-e-deg">–</span></button>
+        <button type="button" id="level-pan-e" class="level-tool level-pan-globe" aria-label="Turn right 10 degrees" title="Turn right 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M39 18l6 6-6 6"/></svg><span class="level-pan-deg" id="level-pan-e-deg">+10°</span></button>
         <span></span>
-        <button type="button" id="level-pan-s" class="level-tool level-pan-globe" aria-label="Pan south" title="Pan south"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 39l6 6 6-6"/></svg><span class="level-pan-deg" id="level-pan-s-deg">–</span></button>
+        <button type="button" id="level-pan-s" class="level-tool level-pan-globe" aria-label="Tilt down 10 degrees" title="Tilt down 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 39l6 6 6-6"/></svg><span class="level-pan-deg" id="level-pan-s-deg">−10°</span></button>
         <span></span>
       </div>
       <label class="level-zoom" for="level-zoom-range">
@@ -1707,35 +1707,35 @@
   <script src="/hazard-sim.js?v=20261205zz8"></script>
   <script src="/quakes.js"></script>
   <script src="/sats.js"></script>
-  <script src="/spaceweather.js?v=20261206u5"></script>
-  <script src="/infra.js?v=20261206u5"></script>
-  <script src="/firearms.js?v=20261206u5"></script>
-  <script src="/ccw.js?v=20261206u5"></script>
-  <script src="/militias.js?v=20261206u5"></script>
-  <script src="/internet.js?v=20261206u5"></script>
-  <script src="/tfr.js?v=20261206u5"></script>
-  <script src="/delays.js?v=20261206u5"></script>
-  <script src="/airquality.js?v=20261206u5"></script>
-  <script src="/powerlines.js?v=20261206u5"></script>
-  <script src="/paranormal.js?v=20261206u5"></script>
-  <script src="/sky.js?v=20261206u5"></script>
-  <script src="/geocoder.js?v=20261206u5"></script>
-  <script src="/nearby.js?v=20261206u5"></script>
-  <script src="/scope.js?v=20261206u5"></script>
-  <script src="/welcome.js?v=20261206u5"></script>
-  <script src="/extra-layers-registry.js?v=20261206u5"></script>
-  <script src="/extra-layers.js?v=20261206u5"></script>
-  <script src="/custom-packs-loader.js?v=20261206u5"></script>
-  <script src="/satellite-imagery-loader.js?v=20261206u5"></script>
-  <script src="/live-feeds-loader.js?v=20261206u5"></script>
-  <script src="/sdr-driver.js?v=20261206u5"></script>
-  <script src="/sdr-layers.js?v=20261206u5"></script>
-  <script src="/sdr-popup.js?v=20261206u5"></script>
-  <script src="/community-layers.js?v=20261206u5"></script>
-  <script src="/cluster.js?v=20261206u5"></script>
-  <script src="/live-cams.js?v=20261206u5"></script>
-  <script src="/us-population.js?v=20261206u5"></script>
-  <script src="/world-population.js?v=20261206u5"></script>
-  <script src="/cesium.js?v=20261206u5"></script>
+  <script src="/spaceweather.js?v=20261206u7"></script>
+  <script src="/infra.js?v=20261206u7"></script>
+  <script src="/firearms.js?v=20261206u7"></script>
+  <script src="/ccw.js?v=20261206u7"></script>
+  <script src="/militias.js?v=20261206u7"></script>
+  <script src="/internet.js?v=20261206u7"></script>
+  <script src="/tfr.js?v=20261206u7"></script>
+  <script src="/delays.js?v=20261206u7"></script>
+  <script src="/airquality.js?v=20261206u7"></script>
+  <script src="/powerlines.js?v=20261206u7"></script>
+  <script src="/paranormal.js?v=20261206u7"></script>
+  <script src="/sky.js?v=20261206u7"></script>
+  <script src="/geocoder.js?v=20261206u7"></script>
+  <script src="/nearby.js?v=20261206u7"></script>
+  <script src="/scope.js?v=20261206u7"></script>
+  <script src="/welcome.js?v=20261206u7"></script>
+  <script src="/extra-layers-registry.js?v=20261206u7"></script>
+  <script src="/extra-layers.js?v=20261206u7"></script>
+  <script src="/custom-packs-loader.js?v=20261206u7"></script>
+  <script src="/satellite-imagery-loader.js?v=20261206u7"></script>
+  <script src="/live-feeds-loader.js?v=20261206u7"></script>
+  <script src="/sdr-driver.js?v=20261206u7"></script>
+  <script src="/sdr-layers.js?v=20261206u7"></script>
+  <script src="/sdr-popup.js?v=20261206u7"></script>
+  <script src="/community-layers.js?v=20261206u7"></script>
+  <script src="/cluster.js?v=20261206u7"></script>
+  <script src="/live-cams.js?v=20261206u7"></script>
+  <script src="/us-population.js?v=20261206u7"></script>
+  <script src="/world-population.js?v=20261206u7"></script>
+  <script src="/cesium.js?v=20261206u7"></script>
 </body>
 </html>
