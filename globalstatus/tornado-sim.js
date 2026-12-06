@@ -1,11 +1,12 @@
 /* Global Status · TORNADO SIMULATOR (GsaTornadoSim)
  *
  * Public-safety and education estimate. Click the globe to set where a tornado
- * touches down, then drag the end of the path (or drag from the touchdown) to
- * set its length and heading. Time on the ground follows that length and the
+ * touches down, then drag either handle. Dragging the start handle moves the
+ * touchdown and keeps the end where it is; dragging the end handle sets the
+ * path length and heading. Time on the ground follows that length and the
  * current forward speed, and the slider stays in sync. The Time on the ground
- * slider still lengthens or shortens the path along its heading. Pick a strength
- * (EF0-EF5) and forward speed, then press Run simulation.
+ * slider still lengthens or shortens the path from the touchdown along its
+ * heading. Pick a strength (EF0-EF5) and forward speed, then press Run simulation.
  * A tornado marker travels the track at a sped-up pace, the damage path fills in
  * behind it, storm clouds swirl over it, and the counts on the panel tick up.
  *
@@ -17,7 +18,7 @@
  */
 (function (root) {
   "use strict";
-  var DATA_URL = "/sims/tornado.json?v=20261206td1";
+  var DATA_URL = "/sims/tornado.json?v=20261206sd1";
   var ICON = '<path d="M3 4.5h18M5 8.2h14.5M7.4 11.9h10.4M9.6 15.6h6.4M11.4 19.1h3.2M12.6 22h1" stroke-linecap="round"/>';
   var MI_KM = 1.609344;
   var HZ = { KM_PER_DEG: 111.32 };
@@ -851,20 +852,19 @@
       _tn: { type: "aim" }
     }));
     var phone = isPhone();
-    var teal0 = C.Color.fromCssColorString("#5eead4"), dark0 = C.Color.fromCssColorString("#0b1218");
-    st.aimEnts.push(src.entities.add({
-      position: cart(st.aim),
-      point: { pixelSize: phone ? 36 : 22, color: teal0.withAlpha(0.18), outlineColor: teal0.withAlpha(0.7), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
-      _tn: { type: "aim" }
-    }));
-    st.aimEnts.push(src.entities.add({
-      position: cart(st.aim),
-      point: { pixelSize: phone ? 16 : 12, color: dark0.withAlpha(0.7), outlineColor: teal0, outlineWidth: 3, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
-      label: { text: "Touchdown", font: (phone ? "13px" : "12px") + " IBM Plex Mono, monospace", fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, phone ? -26 : -20), disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
-      _tn: { type: "aim" }
-    }));
     var teal = C.Color.fromCssColorString("#5eead4"), dark = C.Color.fromCssColorString("#0b1218");
-    // A faint halo under the handle so it is easy to grab on a phone.
+    // Start and end handles use the same grab size so both are easy to drag on a phone.
+    st.aimEnts.push(src.entities.add({
+      position: cart(st.aim),
+      point: { pixelSize: phone ? 42 : 28, color: teal.withAlpha(0.22), outlineColor: teal.withAlpha(0.85), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      _tn: { type: "handle" }
+    }));
+    st.aimEnts.push(src.entities.add({
+      position: cart(st.aim),
+      point: { pixelSize: phone ? 22 : 16, color: teal.withAlpha(0.95), outlineColor: dark, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      label: { text: "Drag to move start", font: (phone ? "13px" : "11px") + " IBM Plex Mono, monospace", fillColor: teal, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, phone ? -28 : -22), disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
+      _tn: { type: "handle" }
+    }));
     st.aimEnts.push(src.entities.add({
       position: cart(end),
       point: { pixelSize: phone ? 42 : 28, color: teal.withAlpha(0.22), outlineColor: teal.withAlpha(0.85), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, heightReference: C.HeightReference.CLAMP_TO_GROUND },
@@ -1322,7 +1322,7 @@
     // A drawn path in progress: clicks add bend points; a quick second click (double-click / double-tap) sets lift-off.
     if (st.aim && !st.pathDone) {
       if (quick) { if (st.via.length) finishPath(); return true; }
-      if (!st.via.length && e && e._tn.type === "handle" && nearScreen(position, st.aim.end)) return true;
+      if (!st.via.length && st.aim && (nearScreen(position, st.aim.end) || nearScreen(position, st.aim))) return true;
       var gp = groundAt(position);
       if (!gp) return false;
       hideCard();
@@ -1331,7 +1331,7 @@
       return true;
     }
     if (e && (e._tn.type === "path" || e._tn.type === "marker") && st.run && !st.aim) { openResults(); return true; }
-    if (e && (e._tn.type === "handle") && !st.via.length && st.aim && nearScreen(position, st.aim.end)) return true;
+    if (!st.via.length && st.aim && (nearScreen(position, st.aim.end) || nearScreen(position, st.aim))) return true;
     var g = groundAt(position);
     if (!g) return false;
     hideCard();
@@ -1343,9 +1343,10 @@
     renderHud();
     return true;
   }
-  // Drag the path's end handle (or from the touchdown) to set heading and length.
+  // Drag the end handle to set heading and length, with the touchdown fixed.
+  // Drag the start handle to move the touchdown, with the end point fixed.
   // Time on the ground is length / forward speed, clamped to the slider's range.
-  // A drag on the handle or touchdown must not pan or rotate the globe.
+  // A drag on either handle must not pan or rotate the globe.
   function bindDrag() {
     var v = viewer(), C = root.Cesium;
     if (!v || !C || st.dragHandler) return;
@@ -1356,27 +1357,64 @@
       var pad = isPhone() ? 48 : 30;
       return w && Math.abs(w.x - pos.x) < pad && Math.abs(w.y - pos.y) < pad;
     };
-    var onHandle = function (pos) {
-      return Boolean(st.aim) && !st.via.length && (near(pos, st.aim.end) || near(pos, st.aim));
+    var screenDist = function (pos, p) {
+      if (!p || !pos) return 1e9;
+      var w = C.SceneTransforms.worldToWindowCoordinates(v.scene, cart(p));
+      return w ? Math.hypot(w.x - pos.x, w.y - pos.y) : 1e9;
     };
-    var applyDrag = function (g) {
-      var km = distKm(st.aim, g);
-      if (km < 0.02) return;
-      st.drag.moved = true;
-      var hdg = Math.round(bearing(st.aim, g));
+    var whichHandle = function (pos) {
+      if (!st.aim || st.via.length) return null;
+      var nEnd = near(pos, st.aim.end), nStart = near(pos, st.aim);
+      if (nEnd && nStart) return screenDist(pos, st.aim.end) <= screenDist(pos, st.aim) ? "end" : "start";
+      if (nEnd) return "end";
+      if (nStart) return "start";
+      return null;
+    };
+    var setLengthHeading = function (from, to) {
+      var km = distKm(from, to);
+      if (km < 0.02) return false;
+      var hdg = Math.round(bearing(from, to));
       if (hdg >= 360) hdg -= 360;
       st.heading = hdg;
       var maxKm = lengthKm({ minutes: MAX_MINUTES, mph: st.mph });
       var minKm = lengthKm({ minutes: MIN_MINUTES, mph: st.mph });
       var used = clamp(km, minKm, maxKm);
       st.minutes = clamp(Math.round(minutesFromKm(used, st.mph)), MIN_MINUTES, MAX_MINUTES);
+      return used;
+    };
+    var applyDrag = function (g) {
+      if (st.drag.from === "start") {
+        var end = st.drag.end || st.aim.end;
+        if (!end) return;
+        var km = distKm(g, end);
+        if (km < 0.02) return;
+        st.drag.moved = true;
+        var maxKm = lengthKm({ minutes: MAX_MINUTES, mph: st.mph });
+        var minKm = lengthKm({ minutes: MIN_MINUTES, mph: st.mph });
+        var used = clamp(km, minKm, maxKm);
+        var start = g;
+        // If the drag exceeds the slider range, keep the start on the line
+        // from the fixed end through the pointer, at the clamped distance.
+        if (km > maxKm || km < minKm) start = dest(end.lon, end.lat, bearing(end, g), used);
+        st.aim.lon = start.lon;
+        st.aim.lat = start.lat;
+        setLengthHeading(start, end);
+        drawAim();
+        renderHud();
+        return;
+      }
+      var used = setLengthHeading(st.aim, g);
+      if (used === false) return;
+      st.drag.moved = true;
       drawAim();
       renderHud();
     };
     var down = function (ev) {
       if (!st.on || !st.aim || st.via.length) return;
-      if (!onHandle(ev.position)) return;
-      st.drag = { from: near(ev.position, st.aim.end) ? "end" : "start", moved: false };
+      var from = whichHandle(ev.position);
+      if (!from) return;
+      var end = st.aim.end ? { lon: st.aim.end.lon, lat: st.aim.end.lat } : null;
+      st.drag = { from: from, moved: false, end: end };
       v.scene.screenSpaceCameraController.enableInputs = false;
       if (v.scene.canvas) v.scene.canvas.style.cursor = "grabbing";
     };
@@ -1387,7 +1425,7 @@
         if (g) applyDrag(g);
         return;
       }
-      if (v.scene.canvas) v.scene.canvas.style.cursor = (st.on && onHandle(pos)) ? "grab" : "";
+      if (v.scene.canvas) v.scene.canvas.style.cursor = (st.on && whichHandle(pos)) ? "grab" : "";
     };
     var up = function () {
       if (!st.drag) return;
@@ -1687,7 +1725,7 @@
           ? (st.pathDone
               ? "Path set: touchdown, " + (st.via.length - 1) + " bend point" + (st.via.length === 2 ? "" : "s") + " and lift-off, " + (drawnKm / MI_KM).toFixed(1) + " mi long. Press Run simulation, or Undo point to keep drawing."
               : "Touchdown plus " + st.via.length + " point" + (st.via.length === 1 ? "" : "s") + " so far, " + (drawnKm / MI_KM).toFixed(1) + " mi. " + verb + " to add bend points. Double-" + vl + " or press Finish path to set lift-off.")
-          : "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". Drag the end of the dashed line, or from the touchdown, to set the path length and heading. Time on the ground follows that length. The slider also lengthens or shortens the path. " + verb + " again to draw a bending path (bend points, then double-" + vl + " to lift off).")
+          : "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". Drag the start handle to move the touchdown (the end stays put), or drag the end handle to set the path length and heading. Time on the ground follows that length. The slider also lengthens or shortens the path from the touchdown. " + verb + " again to draw a bending path (bend points, then double-" + vl + " to lift off).")
       : st.run
         ? "Touchdown: " + placeText(st.run.lon, st.run.lat) + ". " + verb + " the path for full results, or " + vl + " somewhere else to start a new path."
         : verb + " the globe to set where the tornado touches down.";
