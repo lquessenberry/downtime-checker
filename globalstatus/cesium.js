@@ -2792,6 +2792,8 @@ function hookUi() {
   for (const button of document.querySelectorAll("[data-air-filter]")) {
     button.addEventListener("click", () => setAirFilter(button.dataset.airFilter, true));
   }
+  const airToggle = document.getElementById("air-filters-toggle");
+  if (airToggle) airToggle.addEventListener("click", () => toggleAirFiltersBar());
   for (const button of document.querySelectorAll("[data-ship-filter]")) {
     button.addEventListener("click", () => setShipFilter(button.dataset.shipFilter, true));
   }
@@ -3955,16 +3957,64 @@ function placeCreditBehindGlobe() {
   }
 }
 
+
+const AIR_FILTERS_STORE = "gsa_air_filters_open";
+
+function airFiltersWanted() {
+  try {
+    return localStorage.getItem(AIR_FILTERS_STORE) === "1";
+  } catch (err) {
+    return false;
+  }
+}
+
+function setAirFiltersWanted(on) {
+  try {
+    localStorage.setItem(AIR_FILTERS_STORE, on ? "1" : "0");
+  } catch (err) { /* private mode */ }
+}
+
+function airFiltersBarOpen() {
+  const airOn = layerShown("aircraft");
+  const shipOn = layerShown("ships");
+  const pane = state.trafficPane === "ships" ? "ships" : "air";
+  return Boolean(airOn && airFiltersWanted() && (!shipOn || pane === "air"));
+}
+
+function syncAirFiltersToggle() {
+  const airOn = layerShown("aircraft");
+  const barOpen = airFiltersBarOpen();
+  const airBar = document.querySelector(".air-filters");
+  if (airBar) airBar.classList.toggle("is-open", barOpen);
+  const btn = document.getElementById("air-filters-toggle");
+  if (!btn) return;
+  btn.hidden = !airOn;
+  btn.classList.toggle("is-on", barOpen);
+  btn.setAttribute("aria-expanded", barOpen ? "true" : "false");
+  btn.setAttribute("aria-pressed", barOpen ? "true" : "false");
+  const filtered = (state.airFilter || "all") !== "all";
+  btn.classList.toggle("has-filter", Boolean(airOn && filtered && !barOpen));
+  btn.title = !airOn
+    ? "Show aircraft options"
+    : (barOpen ? "Hide aircraft options" : (filtered ? "Show aircraft options (filter on)" : "Show aircraft options"));
+}
+
+function toggleAirFiltersBar() {
+  const next = !airFiltersWanted();
+  setAirFiltersWanted(next);
+  if (next && layerShown("aircraft") && layerShown("ships")) state.trafficPane = "air";
+  syncTrafficBars();
+}
+
 function syncTrafficBars() {
   const airOn = layerShown("aircraft");
   const shipOn = layerShown("ships");
   const pane = state.trafficPane === "ships" ? "ships" : "air";
   const switcher = document.querySelector(".traffic-switch");
   if (switcher) switcher.hidden = !(airOn && shipOn);
-  const airBar = document.querySelector(".air-filters");
   const shipBar = document.querySelector(".ship-filters");
-  if (airBar) airBar.classList.toggle("is-open", airOn && (!shipOn || pane === "air"));
   if (shipBar) shipBar.classList.toggle("is-open", shipOn && (!airOn || pane === "ships"));
+  syncAirFiltersToggle();
   const shipCreditLine = document.querySelector(".ship-credit");
   if (shipCreditLine) shipCreditLine.hidden = !shipOn;
   const airCreditLine = document.querySelector(".air-credit");
@@ -4953,6 +5003,7 @@ function setAirFilter(filter, turnOn) {
   } else {
     publishAircraft(state.aircraftFeed || []);
   }
+  syncAirFiltersToggle();
   if (!state.running) statusLive();
 }
 

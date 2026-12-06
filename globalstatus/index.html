@@ -353,15 +353,15 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261206u7" />
-  <link rel="stylesheet" href="/extra-layers.css?v=20261206u7" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261206u7" />
-  <link rel="stylesheet" href="/community-layers.css?v=20261206u7" />
-  <link rel="stylesheet" href="/live-cams.css?v=20261206u7" />
-  <link rel="stylesheet" href="/hazard-sim.css?v=20261206u7" />
-  <link rel="stylesheet" href="/sim-ui.css?v=20261206u7" />
-  <link rel="stylesheet" href="/tornado-sim.css?v=20261206u7" />
-  <link rel="stylesheet" href="/nuke-picker.css?v=20261206u7" />
+  <link rel="stylesheet" href="/cesium.css?v=20261206u8" />
+  <link rel="stylesheet" href="/extra-layers.css?v=20261206u8" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261206u8" />
+  <link rel="stylesheet" href="/community-layers.css?v=20261206u8" />
+  <link rel="stylesheet" href="/live-cams.css?v=20261206u8" />
+  <link rel="stylesheet" href="/hazard-sim.css?v=20261206u8" />
+  <link rel="stylesheet" href="/sim-ui.css?v=20261206u8" />
+  <link rel="stylesheet" href="/tornado-sim.css?v=20261206u8" />
+  <link rel="stylesheet" href="/nuke-picker.css?v=20261206u8" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -1433,7 +1433,7 @@
         <button type="button" class="on" data-traffic-pane="air" aria-pressed="true">AIR</button>
         <button type="button" data-traffic-pane="ships" aria-pressed="false">MARITIME</button>
       </div>
-      <div class="air-filters" role="group" aria-label="Aircraft traffic">
+      <div class="air-filters" id="air-filters" role="group" aria-label="Aircraft traffic">
         <button type="button" class="on" data-air-filter="all" aria-pressed="true">ALL TRAFFIC</button>
         <button type="button" data-air-filter="mil" aria-pressed="false">MILITARY ONLY</button>
         <button type="button" data-air-filter="airliner" aria-pressed="false">AIRLINERS</button>
@@ -1537,6 +1537,7 @@
     <button type="button" id="earth-spin" class="earth-spin" aria-pressed="false" aria-label="Rotate Earth" title="Rotate Earth"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11.5" r="7.2"/><ellipse cx="12" cy="11.5" rx="3.3" ry="7.2"/><path d="M5.6 8.3c1.9.8 4.1 1.2 6.4 1.2s4.5-.4 6.4-1.2"/><path d="M3.2 13.8c2.2 2 5.4 3 8.8 3 3.2 0 6.1-.9 8.2-2.6"/><path d="M17.2 13.4l3.3.5-.6 3.2"/></svg></button>
     <button type="button" id="earth-level" class="earth-level" aria-expanded="false" aria-controls="level-panel" aria-label="Orientation &amp; zoom" title="Orientation &amp; zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ec-ring" cx="12" cy="12" r="9.5"/><path class="ec-tick" d="M12 1.6v2.6"/><path class="ec-n" d="M12 5.2l2.6 6.8h-5.2z"/><path class="ec-s" d="M12 18.8l2.6-6.8h-5.2z"/><circle class="ec-hub" cx="12" cy="12" r="1.1"/></svg></button>
     <button type="button" id="radius-scope" class="radius-scope" aria-haspopup="true" aria-expanded="false" aria-controls="scope-menu" aria-pressed="false" aria-label="Layer scope: entire map or radius around me" title="Layer scope: entire map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2.6 2.4"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button>
+    <button type="button" id="air-filters-toggle" class="air-filters-toggle" hidden aria-expanded="false" aria-pressed="false" aria-controls="air-filters" aria-label="Aircraft options" title="Show aircraft options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5v2l7.5-2.3v3.6L8.5 20.3v1.2l3.5-.9 3.5.9v-1.2l-2-1.5v-3.6l7.5 2.3z"/></svg></button>
     <div class="scope-menu" id="scope-menu" role="menu" aria-label="Layer scope" hidden>
       <p class="scope-title">LAYER SCOPE</p>
       <button type="button" role="menuitemradio" class="scope-opt" data-scope="entire" aria-checked="true"><b>Entire map</b><span>Layers show all of their pins across the map. This is the default.</span></button>
@@ -1707,35 +1708,35 @@
   <script src="/hazard-sim.js?v=20261205zz8"></script>
   <script src="/quakes.js"></script>
   <script src="/sats.js"></script>
-  <script src="/spaceweather.js?v=20261206u7"></script>
-  <script src="/infra.js?v=20261206u7"></script>
-  <script src="/firearms.js?v=20261206u7"></script>
-  <script src="/ccw.js?v=20261206u7"></script>
-  <script src="/militias.js?v=20261206u7"></script>
-  <script src="/internet.js?v=20261206u7"></script>
-  <script src="/tfr.js?v=20261206u7"></script>
-  <script src="/delays.js?v=20261206u7"></script>
-  <script src="/airquality.js?v=20261206u7"></script>
-  <script src="/powerlines.js?v=20261206u7"></script>
-  <script src="/paranormal.js?v=20261206u7"></script>
-  <script src="/sky.js?v=20261206u7"></script>
-  <script src="/geocoder.js?v=20261206u7"></script>
-  <script src="/nearby.js?v=20261206u7"></script>
-  <script src="/scope.js?v=20261206u7"></script>
-  <script src="/welcome.js?v=20261206u7"></script>
-  <script src="/extra-layers-registry.js?v=20261206u7"></script>
-  <script src="/extra-layers.js?v=20261206u7"></script>
-  <script src="/custom-packs-loader.js?v=20261206u7"></script>
-  <script src="/satellite-imagery-loader.js?v=20261206u7"></script>
-  <script src="/live-feeds-loader.js?v=20261206u7"></script>
-  <script src="/sdr-driver.js?v=20261206u7"></script>
-  <script src="/sdr-layers.js?v=20261206u7"></script>
-  <script src="/sdr-popup.js?v=20261206u7"></script>
-  <script src="/community-layers.js?v=20261206u7"></script>
-  <script src="/cluster.js?v=20261206u7"></script>
-  <script src="/live-cams.js?v=20261206u7"></script>
-  <script src="/us-population.js?v=20261206u7"></script>
-  <script src="/world-population.js?v=20261206u7"></script>
-  <script src="/cesium.js?v=20261206u7"></script>
+  <script src="/spaceweather.js?v=20261206u8"></script>
+  <script src="/infra.js?v=20261206u8"></script>
+  <script src="/firearms.js?v=20261206u8"></script>
+  <script src="/ccw.js?v=20261206u8"></script>
+  <script src="/militias.js?v=20261206u8"></script>
+  <script src="/internet.js?v=20261206u8"></script>
+  <script src="/tfr.js?v=20261206u8"></script>
+  <script src="/delays.js?v=20261206u8"></script>
+  <script src="/airquality.js?v=20261206u8"></script>
+  <script src="/powerlines.js?v=20261206u8"></script>
+  <script src="/paranormal.js?v=20261206u8"></script>
+  <script src="/sky.js?v=20261206u8"></script>
+  <script src="/geocoder.js?v=20261206u8"></script>
+  <script src="/nearby.js?v=20261206u8"></script>
+  <script src="/scope.js?v=20261206u8"></script>
+  <script src="/welcome.js?v=20261206u8"></script>
+  <script src="/extra-layers-registry.js?v=20261206u8"></script>
+  <script src="/extra-layers.js?v=20261206u8"></script>
+  <script src="/custom-packs-loader.js?v=20261206u8"></script>
+  <script src="/satellite-imagery-loader.js?v=20261206u8"></script>
+  <script src="/live-feeds-loader.js?v=20261206u8"></script>
+  <script src="/sdr-driver.js?v=20261206u8"></script>
+  <script src="/sdr-layers.js?v=20261206u8"></script>
+  <script src="/sdr-popup.js?v=20261206u8"></script>
+  <script src="/community-layers.js?v=20261206u8"></script>
+  <script src="/cluster.js?v=20261206u8"></script>
+  <script src="/live-cams.js?v=20261206u8"></script>
+  <script src="/us-population.js?v=20261206u8"></script>
+  <script src="/world-population.js?v=20261206u8"></script>
+  <script src="/cesium.js?v=20261206u8"></script>
 </body>
 </html>
