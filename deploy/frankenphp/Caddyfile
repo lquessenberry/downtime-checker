@@ -25,6 +25,11 @@
 		Referrer-Policy strict-origin-when-cross-origin
 	}
 
+	# SURVEILLANCE layer files (prod .htaccess, #484): revalidate so the weekly
+	# data refresh reaches visitors; 304s are still allowed.
+	@alprdata path_regexp alprdata ^/layers-data/alpr/(cameras\.json\.gz|agencies\.json|cell-site-simulators\.json|face-recognition\.json)$
+	header @alprdata Cache-Control "no-cache"
+
 	route {
 		# Never serve PHP source, runner data, dotfiles, or repo notes.
 		@blocked {
