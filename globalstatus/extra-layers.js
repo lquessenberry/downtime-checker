@@ -79,6 +79,7 @@
         g.appendChild(d);
       }
     }
+    for (const L of REG.layers) render(L.key);
     const rail = document.querySelector(".rail .live-overlays");
     rail.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-xl-toggle]");
@@ -113,6 +114,10 @@
       else if (s.loading) label = "…";
       else if (s.count != null) label = Number(s.count).toLocaleString("en-US");
       else label = "ON";
+    } else {
+      const n = (L && typeof L.count === "number" && L.count > 0) ? L.count
+        : (root.GsaLayerCounts && root.GsaLayerCounts.get(key));
+      if (n != null) label = Number(n).toLocaleString("en-US");
     }
     for (const c of document.querySelectorAll(`[data-xl-count="${key}"]`)) c.textContent = label;
     for (const note of document.querySelectorAll(`[data-xl-note="${key}"]`)) {
