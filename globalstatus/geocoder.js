@@ -344,8 +344,10 @@
   function goTo(info) {
     lastPicked = info.name;
     if (viewerRef && viewerRef.geocoder) viewerRef.geocoder.viewModel.searchText = info.name;
-    dropPin(info);
+    // The visitor location marker lives on GsaOrigin (the large red pin). Do not
+    // also drop the gold address-search pin, which blends in with layer pins.
     if (root.GsaOrigin) root.GsaOrigin.set(info);
+    else dropPin(info);
     if (root.GsaNearby) root.GsaNearby.start(info);
     else if (viewerRef) viewerRef.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(info.lon, info.lat, 60000) });
   }
