@@ -239,25 +239,32 @@
         if (pressed) onCount += 1;
       }
       var allOn = tracked ? onCount === tracked : (list.length > 0 && anyOn === list.length);
-      var label = anyOn ? String(anyOn) : "—";
       var buttons = document.querySelectorAll('[data-cat-all="' + group.id + '"], [data-welcome-cat-all="' + group.id + '"]');
       for (j = 0; j < buttons.length; j += 1) {
         buttons[j].classList.toggle("on", allOn);
         buttons[j].setAttribute("aria-pressed", allOn ? "true" : "false");
       }
-      var counts = document.querySelectorAll('[data-cat-all-count="' + group.id + '"]');
-      for (j = 0; j < counts.length; j += 1) if (counts[j].textContent !== label) counts[j].textContent = label;
+      var counts = document.querySelectorAll('[data-cat-items="' + group.id + '"]');
+      var itemLabel = (root.GsaLayerCounts && root.GsaLayerCounts.groupTotal)
+        ? (function () { var n = root.GsaLayerCounts.groupTotal(group.id); return n != null ? root.GsaLayerCounts.fmt(n) : "—"; }())
+        : "—";
+      for (j = 0; j < counts.length; j += 1) {
+        if (counts[j].textContent === "—" || counts[j].textContent === "–" || /^\d[\d,]*$/.test(counts[j].textContent)) {
+          if (itemLabel !== "—" && counts[j].textContent !== itemLabel) counts[j].textContent = itemLabel;
+        }
+      }
     }
   }
   function allRailButton(groupId, title) {
     return '<button type="button" class="layer" data-cat-all="' + escText(groupId) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
       '<span class="layer-name"><span class="swatch" style="background:#e2e8f0"></span> ' + escText("ALL " + title) + '</span>' +
-      '<span class="layer-meta"><em data-cat-all-count="' + escText(groupId) + '">—</em><span class="switch" aria-hidden="true"></span></span></button>';
+      '<span class="layer-meta"><em data-cat-items="' + escText(groupId) + '">—</em><span class="switch" aria-hidden="true"></span></span></button>';
   }
   function allPickerButton(p) {
     if (!p || !p.group) return "";
     return '<button type="button" class="welcome-cat-all" data-welcome-cat-all="' + escText(p.group) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
       '<span class="welcome-layer-name">' + escText("ALL " + p.title) + '</span>' +
+      '<em class="welcome-xl-count" data-cat-items="' + escText(p.group) + '">—</em>' +
       '<span class="switch" aria-hidden="true"></span></button>';
   }
   function installCategoryAll() {
@@ -435,6 +442,7 @@
           var titleAttr = item.title ? ' title="' + escText(item.title) + '"' : "";
           var row = '<button type="button" data-welcome-layer="' + item.key + '" data-welcome-preset="' + p.id + '" aria-pressed="false"' + titleAttr + '>' +
             '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>" +
+            '<em class="welcome-xl-count" data-count="' + escText(item.key) + '">—</em>' +
             '<span class="switch" aria-hidden="true"></span></button>';
           if (item.key === "sky") {
             row += '<p class="sw-note" data-sky-note="sky" hidden></p>';
@@ -558,6 +566,7 @@
     }
     var check = box.querySelector("[data-welcome-dismiss]");
     check.addEventListener("change", function () { storeSet(check.checked); });
+    if (root.GsaLayerCounts && root.GsaLayerCounts.apply) root.GsaLayerCounts.apply();
     return box;
   }
 

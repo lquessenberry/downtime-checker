@@ -3453,7 +3453,11 @@ function sourceFor(layer) {
 
 function setCount(key, value) {
   kickRender();
-  const text = String(value);
+  let text = String(value);
+  if ((text === "—" || text === "–" || text === "-" || text === "") && window.GsaLayerCounts && typeof window.GsaLayerCounts.get === "function") {
+    const known = window.GsaLayerCounts.get(key);
+    if (known != null) text = window.GsaLayerCounts.fmt(known);
+  }
   for (const el of document.querySelectorAll(`[data-count="${key}"]`)) el.textContent = text;
 }
 

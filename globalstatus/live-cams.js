@@ -102,11 +102,16 @@
     }
   }
 
+  function knownCount(key) {
+    return root.GsaLayerCounts && typeof root.GsaLayerCounts.get === "function"
+      ? root.GsaLayerCounts.get(key) : null;
+  }
   function render() {
     for (const l of LAYERS) {
       const s = S(l.key);
       let label = "—";
       if (s.on) label = s.error ? "ERR" : s.loading ? "…" : s.cams ? fmt(s.cams.length) : "ON";
+      else { const n = knownCount(l.key); if (n != null) label = fmt(n); }
       for (const b of document.querySelectorAll(`[data-welcome-lc="${l.key}"], [data-lc-toggle="${l.key}"]`)) {
         b.classList.toggle("on", s.on);
         b.setAttribute("aria-pressed", s.on ? "true" : "false");
@@ -125,6 +130,7 @@
     const u = usaUniqueCount();
     let usaLabel = "—";
     if (allOn || u.any) usaLabel = u.err && !u.n ? "ERR" : (u.loading && !u.n ? "…" : (u.n ? fmt(u.n) : (allOn ? "…" : "—")));
+    else { const n = knownCount("allusa"); if (n != null) usaLabel = fmt(n); }
     for (const b of document.querySelectorAll("[data-lc-allusa]")) {
       b.classList.toggle("on", allOn);
       b.setAttribute("aria-pressed", allOn ? "true" : "false");
