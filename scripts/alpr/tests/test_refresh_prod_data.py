@@ -35,5 +35,24 @@ class DropTests(unittest.TestCase):
         self.assertFalse(R.dropped(83, 67))
 
 
+class WriteGzTests(unittest.TestCase):
+    def test_roundtrip(self):
+        import json, tempfile
+        d=tempfile.mkdtemp()
+        src=os.path.join(d,"c.json")
+        dest=os.path.join(d,"c.json.gz")
+        with open(src,"w",encoding="utf-8") as f: json.dump({"count":3},f)
+        R.write_gz(src,dest)
+        self.assertEqual(R.load(dest,gz=True),{"count":3})
+        # prefers the fetcher twin when present
+        with open(src+".gz","wb") as f: f.write(b"not-used-if-we-wrote-already")
+        dest2=os.path.join(d,"d.json.gz")
+        # write a real twin
+        import gzip, shutil
+        with open(src,"rb") as inp, gzip.open(src+".gz","wb") as out: shutil.copyfileobj(inp,out)
+        R.write_gz(src,dest2)
+        self.assertEqual(R.load(dest2,gz=True),{"count":3})
+
+
 if __name__ == "__main__":
     unittest.main()
