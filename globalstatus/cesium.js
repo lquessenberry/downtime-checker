@@ -818,7 +818,7 @@ async function startGlobe() {
   initEarthZoom(viewer);
   initGlobeLevelControls(viewer);
   dismissBootSplash();
-  // Do not pin a hardcoded city. Place the blue hub only after a fresh lookup.
+  // Do not pin a hardcoded city. Place the location pin only after a fresh lookup.
   if (window.GsaSearch && window.GsaSearch.locateStartup) {
     window.GsaSearch.locateStartup().then((info) => {
       if (info) setVisitorOrigin(info);
@@ -2831,29 +2831,68 @@ function setVisitorOrigin(info) {
   paintOrigin();
 }
 
+// Visitor location marker (MY AREA / MY EXACT LOCATION).
+// The PNG is 3× (180×198) of a 60×66 viewBox. Display size 56×62 px, clearly
+// larger than layer dots and the 44 px address-search pin. The hotspot is the
+// pin tip / ellipse centre, so pixelOffset shifts the bottom of the image down
+// past the ring that hangs below the tip. eyeOffset + disableDepthTestDistance
+// keep it in front of terrain and other billboards without passing the camera at close range.
+const ORIGIN_ICON = "icons/my-location.png?v=20261206lp1";
+const ORIGIN_W = 56;
+const ORIGIN_H = 62;
+const ORIGIN_TIP_FROM_BOTTOM = 15; // (66 - 49.6) / 66 * 62
+
+function originBillboard() {
+  return {
+    image: ORIGIN_ICON,
+    width: ORIGIN_W,
+    height: ORIGIN_H,
+    verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+    horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+    pixelOffset: new Cesium.Cartesian2(0, ORIGIN_TIP_FROM_BOTTOM),
+    heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+    disableDepthTestDistance: Number.POSITIVE_INFINITY,
+    eyeOffset: new Cesium.Cartesian3(0, 0, -80),
+  };
+}
+
+function originCaption(text) {
+  return {
+    text,
+    font: '600 13px "IBM Plex Mono", ui-monospace, monospace',
+    fillColor: Cesium.Color.fromCssColorString("#d7e6ea"),
+    showBackground: true,
+    backgroundColor: Cesium.Color.fromCssColorString("rgba(7,11,16,0.85)"),
+    backgroundPadding: new Cesium.Cartesian2(6, 4),
+    verticalOrigin: Cesium.VerticalOrigin.TOP,
+    pixelOffset: new Cesium.Cartesian2(0, 16),
+    heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+    disableDepthTestDistance: Number.POSITIVE_INFINITY,
+    eyeOffset: new Cesium.Cartesian3(0, 0, -80),
+  };
+}
+
 function paintOrigin() {
   if (!state.viewer || !visitorOrigin) return;
   const pos = Cesium.Cartesian3.fromDegrees(visitorOrigin.lon, visitorOrigin.lat, 0);
   const label = visitorOrigin.label;
+  const caption = visitorOrigin.name || label;
   if (state.origin) {
     state.origin.position = pos;
     state.origin.name = label;
     state.origin.description = label;
+    if (state.origin.label) state.origin.label.text = caption;
     return;
   }
   state.origin = state.viewer.entities.add({
+    id: "gsa-visitor-origin",
     name: label,
     description: label,
     position: pos,
-    _gsaOrigin: true,
-    point: {
-      pixelSize: 8,
-      color: Cesium.Color.fromCssColorString("#7ef6ff"),
-      outlineColor: Cesium.Color.BLACK,
-      outlineWidth: 1,
-      disableDepthTestDistance: Number.POSITIVE_INFINITY,
-    },
+    billboard: originBillboard(),
+    label: originCaption(caption),
   });
+  state.origin._gsaOrigin = true;
 }
 
 function ensureOrigin() {
@@ -5554,6 +5593,7 @@ function openPickedEntityBody(entity) {
 function isMapPin(entity) {
   const viewer = state.viewer;
   if (!entity || !viewer) return false;
+  if (entity._gsaOrigin || entity.id === "gsa-visitor-origin") return false;
   if (entity._outage || entity._hunger || entity._pin || entity._stream || entity._live || entity._resultIndex != null) return true;
   const sources = viewer.dataSources;
   for (let i = 0; i < sources.length; i += 1) {
