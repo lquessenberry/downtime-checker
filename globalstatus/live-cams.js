@@ -20,6 +20,7 @@
     { key: "uk", name: "UK ROADS (LONDON)", color: "#f9a8d4", desc: "Transport for London JamCams with short video clips" },
     { key: "europe", name: "EUROPE ROADS", color: "#fbbf24", desc: "Spain, Finland, Iceland, Norway and Hessen, Germany" },
     { key: "asiapac", name: "ASIA & PACIFIC ROADS", color: "#fdba74", desc: "Hong Kong, Singapore, New Zealand, Indonesia, Thailand and Keelung, Taiwan" },
+    { key: "asiapaclists", name: "ASIA & PACIFIC CAMERA LISTS", color: "#fed7aa", file: "/geo/cams/asia-pac-lists-index.json?v=20261205aa20", credit: "Official road agency lists", desc: "Camera records from official road agency open-data lists (Hiroshima Prefecture, Japan), with the agency's own picture and a source line on every card" },
     { key: "border", name: "BORDER CROSSINGS", color: "#f87171", desc: "US-Mexico (San Ysidro, Otay Mesa, Calexico) and Canada-US (BC) crossings" },
     { key: "statedot", name: "STATE DOT CAMERAS", color: "#5eead4", file: "/geo/cams/index.json?v=20261205aa18", desc: "Camera records from the official state DOT and 511 camera lists, with a source line on every card" },
     { key: "volcano", name: "VOLCANO & NATURE", color: "#fb923c", desc: "USGS volcano webcams and NOAA ocean buoy cameras" },
