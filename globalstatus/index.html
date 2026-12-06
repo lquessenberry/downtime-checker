@@ -353,7 +353,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261205pd1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261205mz1" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261128fix1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
@@ -1562,12 +1562,21 @@
         <button type="button" id="level-pan-s" class="level-tool level-pan-globe" aria-label="Pan south" title="Pan south"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 39l6 6 6-6"/></svg><span class="level-pan-deg" id="level-pan-s-deg">–</span></button>
         <span></span>
       </div>
-      <label class="level-zoom" for="zoom-slider-range">
+      <label class="level-zoom" for="level-zoom-range">
         <span>ZOOM</span><b aria-hidden="true">OUT −</b>
-        <input type="range" id="zoom-slider-range" min="0" max="100" step="0.1" value="0" aria-label="Zoom, out to the whole globe or in close" />
+        <input type="range" id="level-zoom-range" min="0" max="100" step="0.1" value="0" aria-label="Zoom, out to the whole globe or in close" />
         <b aria-hidden="true">+ IN</b>
       </label>
       <button type="button" id="level-reset" class="level-reset" aria-label="Reset orientation (north up, level)" title="Reset orientation (north up, level)">Reset Orientation</button>
+    </div>
+    <button type="button" id="earth-zoom" class="earth-zoom" aria-expanded="false" aria-controls="zoom-slider" aria-label="Zoom controls" title="Zoom controls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25"/><path d="M15.2 15.2L20.3 20.3"/></svg></button>
+    <div class="zoom-slider" id="zoom-slider" hidden>
+      <button type="button" id="zoom-slider-close" aria-label="Close zoom slider" title="Close zoom slider">×</button>
+      <button type="button" id="zoom-slider-in" class="zoom-end" aria-label="Zoom all the way in" title="Zoom all the way in"><span>IN</span><span aria-hidden="true">+</span></button>
+      <div class="zoom-slider-track">
+        <input type="range" id="zoom-slider-range" min="0" max="100" step="0.1" value="0" aria-orientation="vertical" aria-label="Zoom level" />
+      </div>
+      <button type="button" id="zoom-slider-out" class="zoom-end" aria-label="Zoom all the way out" title="Zoom all the way out"><span>OUT</span><span aria-hidden="true">−</span></button>
     </div>
     <button type="button" id="open-grid-results" class="grid-results-open" hidden>VIEW GRID RESULTS</button>
   </main>
@@ -1716,6 +1725,6 @@
   <script src="/live-cams.js?v=20261205usa1"></script>
   <script src="/us-population.js?v=20261201h1"></script>
   <script src="/world-population.js?v=20261205t5"></script>
-  <script src="/cesium.js?v=20261205g3"></script>
+  <script src="/cesium.js?v=20261205mz1"></script>
 </body>
 </html>
