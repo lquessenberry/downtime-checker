@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Agency layer from the EFF Atlas of Surveillance (CC BY 4.0, credit EFF / Reynolds School of
-Journalism, UNR). Usage: alpr_atlas.py OUT.json GAZ.json.gz [CSV]
-Keeps one row per agency that the Atlas lists with automated license plate readers:
+Journalism, UNR). Usage: alpr_atlas.py OUT.json GAZ.json.gz [CSV] [--tech "Face Recognition" --kind face-agencies]
+Keeps one row per agency that the Atlas lists with automated license plate readers
+(or with the technology named by --tech, e.g. "Face Recognition" or "Cell-site Simulator"):
 agency name, kind, vendor names, and the centre of its city or county. No summaries, no
 news links, no people. Agency points are NOT camera locations.
 Without a CSV argument it downloads https://www.atlasofsurveillance.org/download.csv.
@@ -73,11 +74,11 @@ def vendors_of(v):
     return out[:5]
 
 
-def build(csv_text, gaz, state_centres=None):
+def build(csv_text, gaz, state_centres=None, tech=TECH, kind="alpr-agencies"):
     rd = csv.DictReader(io.StringIO(csv_text))
     agencies, total, unplaced = {}, 0, 0
     for r in rd:
-        if (r.get("Technology") or "").strip() != TECH:
+        if (r.get("Technology") or "").strip() != tech:
             continue
         total += 1
         state = (r.get("State") or "").strip().upper()
@@ -93,7 +94,7 @@ def build(csv_text, gaz, state_centres=None):
         key = (agency.lower(), state)
         a = agencies.get(key)
         vend = vendors_of(r.get("Vendor"))
-        flock = "flock" in (r.get("Vendor", "") + " " + r.get("Summary", "")).lower()
+        flock = tech == TECH and "flock" in (r.get("Vendor", "") + " " + r.get("Summary", "")).lower()
         if a:
             for v in vend:
                 if v.lower() not in {x.lower() for x in a["vendors"]}:
@@ -111,8 +112,8 @@ def build(csv_text, gaz, state_centres=None):
     pidx = {"city": 0, "county": 1, "state": 2}
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {
-        "v": 1, "kind": "alpr-agencies", "licence": LICENCE, "fetchedAt": now,
-        "source": "EFF Atlas of Surveillance, technology: Automated License Plate Readers (atlasofsurveillance.org)",
+        "v": 1, "kind": kind, "licence": LICENCE, "fetchedAt": now,
+        "source": "EFF Atlas of Surveillance, technology: %s (atlasofsurveillance.org)" % tech,
         "fields": ["lat", "lon", "name", "kind", "state", "city", "county", "vendors", "flock", "precision"],
         "atlasRows": total, "unplaced": unplaced, "count": len(rows), "flock": sum(1 for a in rows if a["flock"]),
         "byState": by_state,
@@ -137,6 +138,18 @@ def main(argv):
     if len(argv) < 3:
         print(json.dumps({"ok": False, "error": "usage: alpr_atlas.py OUT GAZ [CSV]"}))
         return 2
+    args = [a for a in argv]
+    tech, kind = TECH, "alpr-agencies"
+    for flag in ("--tech", "--kind"):
+        if flag in args:
+            i = args.index(flag)
+            val = args[i + 1]
+            del args[i:i + 2]
+            if flag == "--tech":
+                tech = val
+            else:
+                kind = val
+    argv = args
     out, gazp = argv[1], argv[2]
     try:
         if len(argv) > 3:
@@ -152,9 +165,10 @@ def main(argv):
                 d = json.load(open(cand, encoding="utf-8"))
                 centres = {k: [v["c"][1], v["c"][0]] for k, v in d["states"].items() if v.get("c")}
                 break
-        doc = build(text, load_gaz(gazp), centres)
-        if doc["atlasRows"] < MIN_ROWS or doc["count"] < MIN_ROWS * 0.8:
-            raise RuntimeError("Atlas returned only %d ALPR rows" % doc["atlasRows"])
+        doc = build(text, load_gaz(gazp), centres, tech, kind)
+        floor = MIN_ROWS if tech == TECH else 40
+        if doc["atlasRows"] < floor or doc["count"] < floor * 0.8:
+            raise RuntimeError("Atlas returned only %d %s rows" % (doc["atlasRows"], tech))
     except Exception as e:  # noqa: BLE001
         print(json.dumps({"ok": False, "error": str(e)[:300]}))
         return 1

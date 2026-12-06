@@ -218,7 +218,7 @@
     if (!alprScript) {
       alprScript = new Promise((resolve, reject) => {
         const el = document.createElement("script");
-        el.src = "/alpr-cameras.js?v=20261205al1";
+        el.src = "/alpr-cameras.js?v=20261206u1";
         el.async = true;
         el.onload = () => (root.GsaAlpr ? resolve(root.GsaAlpr) : reject(new Error("ALPR module missing")));
         el.onerror = () => { alprScript = null; reject(new Error("could not load the ALPR module")); };
@@ -289,5 +289,7 @@
     root.GsaExtraLayers.register("alpr-agencies", alprStub("agencies"));
     root.GsaExtraLayers.register("aviation-history", aviation);
     root.GsaExtraLayers.register("census-places", censusPlaces);
+    root.GsaExtraLayers.register("alpr-cellsite", alprStub("cellsite"));
+    root.GsaExtraLayers.register("alpr-face", alprStub("face"));
   }
 })(window);

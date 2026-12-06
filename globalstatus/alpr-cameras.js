@@ -1,14 +1,16 @@
-/* Global Status · PUBLIC SAFETY > ALPR cameras (community-mapped) and ALPR agencies
+/* Global Status · SURVEILLANCE > License Plate Readers: ALPR cameras (community-mapped) and ALPR agencies
  *
- * Loaded on first toggle (live-feeds-loader.js registers stubs for the kinds "alpr-cameras"
- * and "alpr-agencies"). Data, read only from this site:
- *   /api/alpr/cameras    OpenStreetMap nodes tagged man_made=surveillance + surveillance:type=ALPR,
- *                        refreshed by the server poller at most once a day. ODbL, (c) OpenStreetMap contributors.
- *   /api/alpr/agencies   Agencies the EFF Atlas of Surveillance lists with plate readers (CC BY 4.0),
- *                        refreshed weekly. A point is the city or county centre, never a camera.
+ * Ported from Lee Quessenberry's PR #453. Loaded on first toggle (live-feeds-loader.js registers stubs
+ * for the kinds "alpr-cameras" and "alpr-agencies"). Data, read only from this site (saved copies):
+ *   /layers-data/alpr/cameras.json.gz  OpenStreetMap nodes tagged man_made=surveillance + surveillance:type=ALPR.
+ *                                    ODbL, (c) OpenStreetMap contributors.
+ *   /layers-data/alpr/agencies.json  Agencies the EFF Atlas of Surveillance lists with plate readers (CC BY 4.0).
+ *                                    A point is the city or county centre, never a camera.
  * The browser never calls Overpass, EFF or any camera map. Counts are computed here from the
  * files; no aggregator's claimed total is used. Only fixed public locations are mapped; there is
  * no personal data about anyone.
+ * Pins are never grouped. Zoomed in, only the pins in view (plus a margin) are drawn, so ~150,000
+ * cameras stay fast. Cards and the panel are plain text: no links.
  */
 (function (root) {
   "use strict";
@@ -19,28 +21,33 @@
     { id: "none", label: "Maker not tagged", color: "#9aa4b2" },
   ];
   const GID = { flock: 0, moto: 1, other: 2, none: 3 };
-  const AGENCY_COLOR = "#7c8cff";
-  const UNCLUSTER_M = 60000;       // pins group while the camera is higher than this
+  // Agency layers, all from the EFF Atlas of Surveillance. One pin per city or county centre; a pin is an agency, never a device.
+  const AGENCY_KINDS = {
+    ag: { id: "ag", loader: "agencies", color: "#7c8cff", noun: "plate readers", title: "Agencies with plate readers (EFF Atlas)", path: "/layers-data/alpr/agencies.json",
+          what: "automated license plate readers", info: "Agencies the EFF Atlas of Surveillance lists with plate readers." },
+    cell: { id: "cell", loader: "cellsite", color: "#ffd23f", noun: "cell-site simulators", title: "Agencies with cell-site simulators (EFF Atlas)", path: "/layers-data/alpr/cell-site-simulators.json",
+            what: "cell-site simulators", info: "Agencies the EFF Atlas of Surveillance lists with cell-site simulators." },
+    face: { id: "face", loader: "face", color: "#2ee6c4", noun: "face recognition", title: "Agencies with face recognition (EFF Atlas)", path: "/layers-data/alpr/face-recognition.json",
+            what: "face recognition", info: "Agencies the EFF Atlas of Surveillance lists with face recognition." },
+  };
+  const AG_IDS = Object.keys(AGENCY_KINDS);
+  for (const id of AG_IDS) Object.assign(AGENCY_KINDS[id], { data: null, L: null, on: false, bind: null, token: 0 });  const NEVER_GROUP = Infinity;    // GsaCluster.bind option: every pin always shows on its own
   const CONE_MAX_H = 25000;        // direction cones only below this height (metres)
   const CONE_MAX = 1200;
   const JONESBORO = { lon: -90.7043, lat: 35.8423, h: 18000 };
-  const DEFLOCK_MAP = "https://maps.deflock.org";
-  const DEFLOCK_REPORT = "https://deflock.org/report";
+  // Sources are shown as title plus publisher, plain text.
   const SOURCES = [
-    ["DeFlock", "https://deflock.org", "open-source ALPR map and reporting, built on OpenStreetMap"],
-    ["FlockScanner", "https://flockscanner.com", "national, state and city maps built from OpenStreetMap"],
-    ["Flock Camera Locations", "https://flockcameralocations.com", "map and directory of mapped cameras"],
-    ["Are You Flocked?", "https://areyouflocked.com", "agency-level deployments, drawing on the EFF Atlas"],
-    ["MapQuest surveillance layer", "https://www.mapquest.com", "surveillance layer built on the same community data"],
-    ["EFF Atlas of Surveillance", "https://www.atlasofsurveillance.org", "which agencies use plate readers (CC BY 4.0)"],
-    ["OpenStreetMap", "https://www.openstreetmap.org/copyright", "the map data (ODbL), (c) OpenStreetMap contributors"],
+    ["ALPR camera locations", "OpenStreetMap contributors, ODbL"],
+    ["Tag logic for finding plate readers", "DeFlock, MIT licence"],
+    ["Atlas of Surveillance", "Electronic Frontier Foundation and the Reynolds School of Journalism, University of Nevada, Reno, CC BY 4.0"],
+    ["US city and county centres", "US Census Bureau Gazetteer, public domain"],
   ];
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 
   const S = {
-    api: null, cams: null, ag: null, camL: null, agL: null, camOn: false, agOn: false,
-    camBind: null, agBind: null, camToken: 0, agToken: 0, coneP: null, panel: null,
+    api: null, cams: null, camL: null, camOn: false,
+    camBind: null, camToken: 0, coneP: null, panel: null,
     filter: { flock: true, moto: true, other: true, none: true }, state: "", hooked: false, timer: 0,
     view: null, counts: null,
   };
@@ -52,7 +59,16 @@
   async function getJson(url) {
     const r = await fetch(url, { credentials: "omit" });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
+    if (!/\.gz$/i.test(url)) return r.json();
+    // The camera file is saved gzipped (about a quarter of the size). Some servers unzip it on the way,
+    // so look at the first two bytes rather than trust the headers.
+    const buf = new Uint8Array(await r.arrayBuffer());
+    if (buf.length > 2 && buf[0] === 0x1f && buf[1] === 0x8b) {
+      if (typeof root.DecompressionStream !== "function") throw new Error("this browser cannot unzip the camera file");
+      const text = await new Response(new Blob([buf]).stream().pipeThrough(new root.DecompressionStream("gzip"))).text();
+      return JSON.parse(text);
+    }
+    return JSON.parse(new TextDecoder("utf-8").decode(buf));
   }
   function groupOf(brand) {
     if (!brand) return "none";
@@ -101,20 +117,52 @@
       if (!s) { s = { lat: r[0], lon: r[1], list: [] }; spots.set(k, s); }
       s.list.push({ name: r[2], kind: r[3], state: r[4], city: r[5], county: r[6], vendors: r[7], flock: r[8], prec: r[9] });
     }
-    return { b, spots: Array.from(spots.values()) };
+    return { b, spots: Array.from(spots.values()), byKey: spots };
   }
 
   // ------------------------------------------------------------ view + counts
-  function viewRect() {
+  const MARGIN = 0.15;
+  const WHOLE_GLOBE_M = 6000000;   // above this height with no readable view, draw every pin
+  function expand(r, m) {
+    const px = (r.e - r.w) * m, py = (r.n - r.s) * m;
+    return { w: r.w - px, e: r.e + px, s: r.s - py, n: r.n + py };
+  }
+  // The part of the map on screen, in degrees (no margin). null = the whole globe (or it crosses the date line).
+  function rawRect() {
     const v = S.api && S.api.viewer();
     if (!v || !root.Cesium) return null;
-    const r = v.camera.computeViewRectangle();
-    if (!r) return null;
     const C = root.Cesium.Math;
-    let w = C.toDegrees(r.west), e = C.toDegrees(r.east), s = C.toDegrees(r.south), n = C.toDegrees(r.north);
-    if (e - w > 300 || n - s > 120) return null; // whole globe
-    const px = (e - w) * 0.15, py = (n - s) * 0.15;
-    return { w: w - px, e: e + px, s: s - py, n: n + py };
+    const r = v.camera.computeViewRectangle();
+    if (r) {
+      const w = C.toDegrees(r.west), e = C.toDegrees(r.east), s = C.toDegrees(r.south), n = C.toDegrees(r.north);
+      if (e - w > 300 || n - s > 120 || e < w) return null;
+      return { w, e, s, n };
+    }
+    // A steep tilt can leave no rectangle: use a box around the camera instead.
+    const h = height();
+    if (h > WHOLE_GLOBE_M) return null;
+    const c = v.camera.positionCartographic;
+    const la = C.toDegrees(c.latitude), lo = C.toDegrees(c.longitude);
+    const d = Math.min(60, h / 111000 * 1.2 + 0.5);
+    const dx = d / Math.max(0.2, Math.cos(la * Math.PI / 180));
+    return { w: lo - dx, e: lo + dx, s: la - d, n: la + d };
+  }
+  // The rectangle that pins are drawn for: the screen plus a margin. null = draw all.
+  function viewRect() {
+    const r = rawRect();
+    return r ? expand(r, MARGIN) : null;
+  }
+  function area(r) { return (r.e - r.w) * (r.n - r.s); }
+  // Redraw only when the view has left what was drawn, or has zoomed in a lot.
+  function needsRedraw() {
+    const last = S.drawn;
+    if (!last) return true;
+    const raw = rawRect();
+    if (!raw) return !!last.rect;
+    if (!last.rect) return true;
+    const L = last.rect;
+    const inside = raw.w >= L.w && raw.e <= L.e && raw.s >= L.s && raw.n <= L.n;
+    return !inside || area(L) > area(raw) * 6;
   }
   function height() {
     const v = S.api && S.api.viewer();
@@ -125,7 +173,7 @@
   function computeCounts() {
     const D = S.cams, out = {};
     if (D) {
-      const r = viewRect();
+      const r = rawRect();
       let inView = 0, shown = 0;
       const total = D.n;
       const stI = S.state ? D.b.states.indexOf(S.state) : -1;
@@ -138,12 +186,14 @@
       const ar = D.b.states.indexOf("AR");
       out.cams = { national: total, shown, inView, state: stateTotal, arkansas: ar >= 0 ? D.b.byState.AR : 0 };
     }
-    const A = S.ag;
-    if (A) {
-      const r = viewRect();
+    out.agencies = {};
+    for (const id of AG_IDS) {
+      const A = AGENCY_KINDS[id].data;
+      if (!A) continue;
+      const r = rawRect();
       let inView = 0;
       for (const sp of A.spots) if (inRect(r, sp.lat, sp.lon)) inView += sp.list.length;
-      out.ag = { national: A.b.count, flock: A.b.flock, inView, state: S.state ? (A.b.byState[S.state] || 0) : 0, arkansas: A.b.byState.AR || 0 };
+      out.agencies[id] = { national: A.b.count, flock: A.b.flock, inView, state: S.state ? (A.b.byState[S.state] || 0) : 0, arkansas: A.b.byState.AR || 0 };
     }
     S.counts = out;
     return out;
@@ -154,8 +204,8 @@
     const D = S.cams;
     if (!D || !S.camOn) return [];
     const items = itemsOf(D);
-    const near = height() < UNCLUSTER_M;
-    const r = near ? viewRect() : null;
+    const r = viewRect();
+    S.drawn = { rect: r };
     const buckets = [[], [], [], []];
     for (let i = 0; i < D.n; i += 1) {
       const g = D.grp[i];
@@ -167,7 +217,6 @@
     return GROUPS.map((g, gi) => ({
       key: L.key + "|" + g.id, color: g.color, items: buckets[gi], pinSize: 9,
       pinId: (it) => camPinId(it),
-      clusterExtra: () => ({ layerKey: L.key }),
     })).filter((s) => s.items.length);
   }
   function camPinId(it) {
@@ -178,16 +227,17 @@
       lat: it.lat, lon: it.lon, alpr: { i: it.i } };
     return it._id;
   }
-  function agSources() {
-    const A = S.ag;
-    if (!A || !S.agOn) return [];
-    const L = S.agL;
-    return [{
-      key: L.key, color: AGENCY_COLOR, pinSize: 11, items: A.spots,
-      pinId: (sp) => ({ xl: true, xlKey: L.key, layer: "xl:" + L.key, kind: L.name,
-        name: sp.list.length === 1 ? sp.list[0].name : sp.list.length + " agencies", lat: sp.lat, lon: sp.lon, alprAgency: sp }),
-      clusterExtra: () => ({ layerKey: L.key }),
-    }];
+  function agSourcesOf(K) {
+    return function () {
+      const A = K.data;
+      if (!A || !K.on) return [];
+      const L = K.L;
+      return [{
+        key: L.key, color: K.color, pinSize: 11, items: A.spots,
+        pinId: (sp) => ({ xl: true, xlKey: L.key, layer: "xl:" + L.key, kind: L.name,
+          name: sp.list.length === 1 ? sp.list[0].name : sp.list.length + " agencies", lat: sp.lat, lon: sp.lon, alprAgency: sp, agKind: K.id }),
+      }];
+    };
   }
 
   function drawCones() {
@@ -228,7 +278,7 @@
 
   function redraw() {
     if (S.camBind) { S.camBind.markDirty(); S.camBind.draw(); }
-    if (S.agBind) { S.agBind.markDirty(); S.agBind.draw(); }
+    for (const id of AG_IDS) { const K = AGENCY_KINDS[id]; if (K.bind) { K.bind.markDirty(); K.bind.draw(); } }
     drawCones();
     computeCounts();
     renderPanel();
@@ -236,7 +286,7 @@
   function onMoveEnd() {
     clearTimeout(S.timer);
     S.timer = setTimeout(() => {
-      if (S.camOn && height() < UNCLUSTER_M && S.camBind) { S.camBind.markDirty(); S.camBind.draw(); }
+      if (S.camOn && S.camBind && needsRedraw()) { S.camBind.markDirty(); S.camBind.draw(); }
       drawCones();
       computeCounts();
       renderPanel();
@@ -245,12 +295,15 @@
   function ensureBinds() {
     const v = S.api.viewer();
     if (!S.camBind && root.GsaCluster) {
-      S.camBind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources: camSources, unclusterM: UNCLUSTER_M });
+      S.camBind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources: camSources, unclusterM: NEVER_GROUP });
       S.camBind.attach();
     }
-    if (!S.agBind && root.GsaCluster) {
-      S.agBind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources: agSources, unclusterM: 300000, clusterPx: 48 });
-      S.agBind.attach();
+    for (const id of AG_IDS) {
+      const K = AGENCY_KINDS[id];
+      if (!K.bind && root.GsaCluster) {
+        K.bind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources: agSourcesOf(K), unclusterM: NEVER_GROUP });
+        K.bind.attach();
+      }
     }
     if (v && !S.hooked) { v.camera.moveEnd.addEventListener(onMoveEnd); S.hooked = true; }
   }
@@ -278,9 +331,11 @@
   // ------------------------------------------------------------ panel
   const CSS = `
 .gs-alpr{position:fixed;left:12px;bottom:18px;z-index:40;width:min(340px,calc(100vw - 24px));max-height:70vh;overflow:auto;
- background:rgba(7,11,16,.93);border:1px solid rgba(156,192,230,.35);border-radius:10px;color:#dfe8f1;font:12px/1.4 system-ui,sans-serif;
+ background:rgba(7,11,16,.93);border:1px solid rgba(156,192,230,.35);border-radius:10px;color:#dfe8f1;font-family:var(--font,inherit);font-size:12px;line-height:1.4;
  padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
 .gs-alpr[hidden]{display:none}
+body.welcome-open .gs-alpr,body:has(#selected:not([hidden])) .gs-alpr{display:none}
+body:has(aside.rail.is-open) .gs-alpr{display:none}
 .gs-alpr h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;font-weight:700;color:#9cc0e6;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .gs-alpr h3 button{background:none;border:0;color:#9cc0e6;font-size:16px;cursor:pointer;padding:0 4px;line-height:1}
 .gs-alpr .warn{margin:0 0 8px;padding:6px 8px;border-left:3px solid #ffb02e;background:rgba(255,176,46,.08);color:#f3dfb7}
@@ -327,13 +382,16 @@
   function renderPanel() {
     const p = S.panel;
     if (!p) return;
-    p.hidden = !(S.camOn || S.agOn);
+    const anyAg = AG_IDS.some((id) => AGENCY_KINDS[id].on);
+    p.hidden = !(S.camOn || anyAg);
     if (p.hidden) return;
     const c = S.counts || computeCounts();
-    const D = S.cams, A = S.ag;
+    const D = S.cams;
     const min = p.classList.contains("min");
-    let h = `<h3><span>ALPR CAMERAS · COMMUNITY-MAPPED</span><button type="button" data-alpr-act="min" aria-label="${min ? "Expand" : "Collapse"} panel">${min ? "+" : "–"}</button></h3>`;
-    h += `<p class="warn"><b>Community-mapped and incomplete.</b> A blank area does not mean there are no cameras. Not authoritative, and not an official list from Flock Safety or any agency.</p>`;
+    let h = `<h3><span>SURVEILLANCE</span><button type="button" data-alpr-act="min" aria-label="${min ? "Expand" : "Collapse"} panel">${min ? "+" : "–"}</button></h3>`;
+    h += S.camOn
+      ? `<p class="warn"><b>Community-mapped and incomplete.</b> A blank area does not mean there are no cameras. Not authoritative, and not an official list from Flock Safety or any agency.</p>`
+      : `<p class="warn"><b>Agency lists, not device locations.</b> The Atlas is built from public records and news reports and is incomplete. A blank area does not mean an agency does not use the technology.</p>`;
     if (!min) {
       if (S.camOn && c.cams) {
         const asOf = D.b.asOf ? D.b.asOf.slice(0, 10) : "";
@@ -341,7 +399,7 @@
         h += `<dt>Arkansas</dt><dd id="gs-alpr-n-ar">${fmt(c.cams.arkansas)}</dd>`;
         if (S.state) h += `<dt>${esc(D.b.stateNames[S.state] || S.state)}</dt><dd>${fmt(c.cams.state)}</dd>`;
         h += `<dt>In current view</dt><dd id="gs-alpr-n-view">${fmt(c.cams.inView)}</dd></dl>`;
-        h += `<div class="small">Counted from OpenStreetMap data of ${esc(asOf)}, refreshed daily. State counts are approximate (simplified state outlines).</div>`;
+        h += `<div class="small">Counted from OpenStreetMap data of ${esc(asOf)}, saved copy. State counts are approximate (simplified state outlines).</div>`;
         h += `<div class="row"><label for="gs-alpr-state">State</label><select id="gs-alpr-state" aria-label="Show a state"><option value="">United States</option>` +
           D.b.states.map((s) => `<option value="${esc(s)}"${s === S.state ? " selected" : ""}>${esc(D.b.stateNames[s] || s)} (${fmt(D.b.byState[s])})</option>`).join("") +
           `</select><button type="button" class="btn" data-alpr-act="jonesboro">Jonesboro, AR</button></div>`;
@@ -352,14 +410,16 @@
         }).join("");
         h += `<div class="small">Cones show the mapped direction where the tag exists; zoom in to see them.</div>`;
       }
-      if (S.agOn && c.ag) {
-        h += `<dl style="margin-top:8px"><dt>Agencies with plate readers (EFF Atlas)</dt><dd>${fmt(c.ag.national)}</dd>` +
-          `<dt>Arkansas</dt><dd>${fmt(c.ag.arkansas)}</dd><dt>Agencies in current view</dt><dd>${fmt(c.ag.inView)}</dd></dl>` +
-          `<div class="small">Agency pins sit at the city or county centre, not at a camera. Source: EFF Atlas of Surveillance, CC BY 4.0.</div>`;
+      for (const id of AG_IDS) {
+        const K = AGENCY_KINDS[id], a = c.agencies && c.agencies[id];
+        if (!K.on || !a) continue;
+        h += `<dl style="margin-top:8px"><dt><span class="sw" style="background:${K.color}"></span> ${esc(K.title)}</dt><dd>${fmt(a.national)}</dd>` +
+          (id === "ag" ? `<dt>Arkansas</dt><dd>${fmt(a.arkansas)}</dd>` : "") +
+          `<dt>Agencies in current view</dt><dd>${fmt(a.inView)}</dd></dl>` +
+          `<div class="small">A pin is an agency, at its city or county centre. It is not the location of a ${id === "ag" ? "camera" : "device"}. Source: EFF Atlas of Surveillance, CC BY 4.0.</div>`;
       }
-      h += `<details><summary>Community sources</summary><p class="small">Other maps built from the same community data. Links only: nothing is copied from them, and their own totals are not used here.</p><ul>` +
-        SOURCES.map((s) => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a> <span class="small">${esc(s[2])}</span></li>`).join("") +
-        `<li><a href="${DEFLOCK_REPORT}" target="_blank" rel="noopener noreferrer">Report or correct a camera on DeFlock</a></li></ul></details>`;
+      h += `<details><summary>Sources</summary><p class="small">Counts come from the saved files, not from other sites' totals.</p><ul>` +
+        SOURCES.map((s) => `<li>${esc(s[0])} <span class="small">${esc(s[1])}</span></li>`).join("") + `</ul></details>`;
       h += `<div class="small" style="margin-top:6px">© OpenStreetMap contributors (ODbL). Derived data stays open under ODbL.</div>`;
     }
     if (p.dataset.last !== h) { p.innerHTML = h; p.dataset.last = h; }
@@ -371,7 +431,7 @@
     return Array.isArray(d) ? d.map(one).join(", ") : one(d);
   }
   function popupHtml(item) {
-    if (item.alprAgency) return agencyPopup(item.alprAgency);
+    if (item.alprAgency) return agencyPopup(item.alprAgency, AGENCY_KINDS[item.agKind] || AGENCY_KINDS.ag);
     if (!item.alpr || !S.cams) return "";
     const D = S.cams, r = D.rows[item.alpr.i];
     const brand = r[5] >= 0 ? D.b.brands[r[5]] : "";
@@ -383,34 +443,42 @@
       ["Last edited in OSM", dateText(r[8])],
       ["State", D.b.stateNames[D.b.states[r[7]]] || ""],
     ].filter((f) => f[1]);
-    const osm = "https://www.openstreetmap.org/" + (r[2] === 1 ? "way/" : "node/") + encodeURIComponent(r[3]);
     const out = [
       `<dl class="gs-alpr-card">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`,
-      `<span class="gs-alpr-card"><a href="${osm}" target="_blank" rel="noopener noreferrer">View this camera on OpenStreetMap</a> · ` +
-        `<a href="${DEFLOCK_REPORT}" target="_blank" rel="noopener noreferrer">Report or correct on DeFlock</a> · ` +
-        `<a href="${DEFLOCK_MAP}" target="_blank" rel="noopener noreferrer">DeFlock map</a></span>`,
       `<span class="gsx-card-credit">© OpenStreetMap contributors (ODbL). Community-mapped and incomplete; not authoritative.</span>`,
     ];
     return out.map((x) => "<br>" + x).join("");
   }
-  function agencyPopup(sp) {
+  function agencyRows(sp) {
     const rows = sp.list.slice(0, 12).map((a) => {
       const bits = [a.kind, a.vendors && a.vendors.length ? "vendor: " + a.vendors.join(", ") : "", a.county, a.state].filter(Boolean);
       return `<li><b>${esc(a.name)}</b><br><span class="small">${esc(bits.join(" · "))}</span></li>`;
     }).join("");
     const more = sp.list.length > 12 ? `<br>and ${sp.list.length - 12} more here` : "";
-    const out = [
-      `<ul class="gs-alpr-card">${rows}</ul>${more}`,
-      `<span class="gsx-card-credit">The Atlas lists these agencies with automated license plate readers. The pin is the city or county centre, not a camera location. Source: EFF Atlas of Surveillance (CC BY 4.0), ` +
-        `<a href="https://www.atlasofsurveillance.org" target="_blank" rel="noopener noreferrer">atlasofsurveillance.org</a>.</span>`,
-    ];
+    return `<ul class="gs-alpr-card">${rows}</ul>${more}`;
+  }
+  // The pin that was clicked, plus the same city or county centre in any other agency layer that is on
+  // (those pins sit on top of each other, so one card lists them all).
+  function agencyPopup(sp, K) {
+    const out = [];
+    const key = sp.lat + "," + sp.lon;
+    const shown = [];
+    for (const id of [K.id].concat(AG_IDS.filter((x) => x !== K.id))) {
+      const X = AGENCY_KINDS[id];
+      const spot = id === K.id ? sp : (X.on && X.data ? X.data.byKey.get(key) : null);
+      if (!spot) continue;
+      shown.push(X);
+      out.push(`<b>${esc(X.title.replace(" (EFF Atlas)", ""))}</b>`);
+      out.push(agencyRows(spot));
+    }
+    out.push(`<span class="gsx-card-credit">The Atlas lists ${shown.length > 1 ? "these agencies, each with the technology named above" : "these agencies with " + K.what}. A pin is the agency, placed at the centre of its city or county. It is not the location of a ${K.id === "ag" ? "camera" : "device"}, and it does not say where or how often the technology is used. Source: Atlas of Surveillance, Electronic Frontier Foundation and the Reynolds School of Journalism, University of Nevada, Reno (CC BY 4.0).</span>`);
     return out.map((x) => "<br>" + x).join("");
   }
 
   // ------------------------------------------------------------ loaders
   function teardown(which) {
     const v = S.api && S.api.viewer();
-    const bind = which === "cams" ? S.camBind : S.agBind;
+    const bind = which === "cams" ? S.camBind : AGENCY_KINDS[which].bind;
     if (bind) bind.removeAll();
     if (which === "cams") drawCones();
     if (v && v.scene.requestRender) v.scene.requestRender();
@@ -420,7 +488,7 @@
       S.api = api; S.camL = L; S.camOn = true;
       const tok = ++S.camToken;
       ensurePanel();
-      if (!S.cams) S.cams = decodeCameras(await getJson(L.url && /^\/[a-z0-9/_.-]+$/i.test(L.url) ? L.url : "/api/alpr/cameras"));
+      if (!S.cams) S.cams = decodeCameras(await getJson(L.url && /^\/[a-z0-9/_.-]+$/i.test(L.url) ? L.url : "/layers-data/alpr/cameras.json.gz"));
       if (tok !== S.camToken) return null;
       ensureBinds();
       s.count = S.cams.n;
@@ -431,26 +499,29 @@
     remove() { S.camOn = false; S.camToken += 1; teardown("cams"); computeCounts(); renderPanel(); },
     popupHtml,
   };
-  const agLoader = {
-    async add(L, s, api, token) {
-      S.api = api; S.agL = L; S.agOn = true;
-      const tok = ++S.agToken;
-      ensurePanel();
-      if (!S.ag) S.ag = decodeAgencies(await getJson(L.url && /^\/[a-z0-9/_.-]+$/i.test(L.url) ? L.url : "/api/alpr/agencies"));
-      if (tok !== S.agToken) return null;
-      ensureBinds();
-      s.count = S.ag.b.count;
-      s.info = "Agencies the EFF Atlas of Surveillance lists with plate readers. Pins are city or county centres, not cameras.";
-      redraw();
-      return { agencies: true };
-    },
-    remove() { S.agOn = false; S.agToken += 1; teardown("ag"); computeCounts(); renderPanel(); },
-    popupHtml,
-  };
+  function agLoaderOf(K) {
+    return {
+      async add(L, s, api, token) {
+        S.api = api; K.L = L; K.on = true;
+        const tok = ++K.token;
+        ensurePanel();
+        if (!K.data) K.data = decodeAgencies(await getJson(L.url && /^\/[a-z0-9/_.-]+$/i.test(L.url) ? L.url : K.path));
+        if (tok !== K.token) return null;
+        ensureBinds();
+        s.count = K.data.b.count;
+        s.info = K.info + " Pins are city or county centres, not devices.";
+        redraw();
+        return { agencies: true };
+      },
+      remove() { K.on = false; K.token += 1; teardown(K.id); computeCounts(); renderPanel(); },
+      popupHtml,
+    };
+  }
+  const agLoader = agLoaderOf(AGENCY_KINDS.ag), cellLoader = agLoaderOf(AGENCY_KINDS.cell), faceLoader = agLoaderOf(AGENCY_KINDS.face);
 
   root.GsaAlpr = {
-    cameras: camLoader, agencies: agLoader, popupHtml,
-    state: () => ({ camOn: S.camOn, agOn: S.agOn, counts: S.counts, filter: Object.assign({}, S.filter), state: S.state }),
+    cameras: camLoader, agencies: agLoader, cellsite: cellLoader, face: faceLoader, popupHtml,
+    state: () => ({ camOn: S.camOn, agOn: AGENCY_KINDS.ag.on, cellOn: AGENCY_KINDS.cell.on, faceOn: AGENCY_KINDS.face.on, counts: S.counts, filter: Object.assign({}, S.filter), state: S.state }),
     counts: computeCounts,
     flyToJonesboro: () => flyTo(JONESBORO.lon, JONESBORO.lat, JONESBORO.h),
     // Screen position of a drawn camera pin (QA / Playwright).

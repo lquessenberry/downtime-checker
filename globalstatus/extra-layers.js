@@ -302,7 +302,7 @@
   function popupHtml(item, opts) {
     if (!(opts && opts.list)) lastShown = item;
     const L = byKey.get(item.xlKey) || {};
-    // A loader may draw its own card (aviation: one official NTSB docket link).
+    // A loader may draw its own card (aviation: one official NTSB docket link; the ALPR layers: plain text).
     const own = loaders[L.kind];
     if (own && own.popupHtml) return own.popupHtml(item, opts, api);
     const out = [];
