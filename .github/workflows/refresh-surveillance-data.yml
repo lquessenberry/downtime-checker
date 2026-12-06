@@ -1,0 +1,95 @@
+name: Refresh SURVEILLANCE data
+
+# Weekly rebuild of the SURVEILLANCE layer files the live site reads
+# (OpenStreetMap ALPR cameras and EFF Atlas agency lists). Cron only runs
+# from the repository default branch, which is feat/globalstatus-prod.
+#
+# Sunday 10:17 UTC is 4:17 AM CT in winter (CST) and 5:17 AM CT in summer (CDT).
+# A push made with GITHUB_TOKEN does not start other workflows, so after a
+# data commit this job dispatches "Deploy production FTP" with dry_run=false.
+# That reuses the existing deploy workflow and its secrets; this job has none.
+# sw.js is not bumped: it only caches splash media, never layers-data.
+
+on:
+  schedule:
+    - cron: "17 10 * * 0"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Commit even if only fetch timestamps changed (still fails if a fetch fails or counts drop more than 20%)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh-surveillance-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Fetch, commit and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout production
+        uses: actions/checkout@v4
+        with:
+          ref: feat/globalstatus-prod
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetcher tests
+        run: python3 -m unittest deploy/frankenphp/alpr/tests/test_alpr.py scripts/alpr/tests/test_refresh_prod_data.py
+
+      - name: Refresh layer files
+        id: data
+        run: |
+          set -euo pipefail
+          flags=()
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            flags+=(--force)
+          fi
+          python3 scripts/alpr/refresh_prod_data.py "${flags[@]}"
+
+      - name: Commit if the files changed
+        id: commit
+        if: steps.data.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "Will Casey"
+          git config user.email "212274135+willlccasey@users.noreply.github.com"
+          git add \
+            globalstatus/layers-data/alpr/cameras.json.gz \
+            globalstatus/layers-data/alpr/agencies.json \
+            globalstatus/layers-data/alpr/cell-site-simulators.json \
+            globalstatus/layers-data/alpr/face-recognition.json
+          if git diff --cached --quiet; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            echo "No file differences after the refresh"
+            exit 0
+          fi
+          counts='${{ steps.data.outputs.counts }}'
+          git commit -m "SURVEILLANCE data: weekly refresh ${counts}"
+          git pull --rebase origin feat/globalstatus-prod
+          git push origin HEAD:feat/globalstatus-prod
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the new files
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # dry_run defaults to true on a manual click; a data refresh must actually publish.
+          gh workflow run "Deploy production FTP" \
+            --ref feat/globalstatus-prod \
+            -f dry_run=false \
+            -f with_data=false
+          echo "Dispatched Deploy production FTP (real upload, no scan caches) for the data commit."

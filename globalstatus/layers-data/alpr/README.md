@@ -15,16 +15,19 @@ A point is the agency's city or county centre (US Census Gazetteer, public domai
 
 All of it is community-mapped / agency-listed and incomplete; a blank area does not mean there is nothing there.
 
-## Refreshing (by hand; nothing refreshes these on its own)
+## Refreshing
 
-From the repo root, with `GS_US_STATES=globalstatus/geo/us-states.json`:
+A weekly GitHub Actions job ("Refresh SURVEILLANCE data") runs every Sunday at 4:17 AM CT
+in winter (5:17 AM CT in summer). It uses the same fetchers as below, refuses to commit if a
+fetch fails or a count drops more than 20%, does nothing when the data is unchanged, and then
+dispatches the usual "Deploy production FTP" workflow so the files go live. You can also run
+it by hand from the Actions tab.
 
-    python3 deploy/frankenphp/alpr/alpr_fetch.py /tmp/cameras.json $GS_US_STATES        # about 10 minutes, polite
-    gzip -9 -n -c /tmp/cameras.json > globalstatus/layers-data/alpr/cameras.json.gz
-    curl -sSL -o /tmp/atlas.csv https://www.atlasofsurveillance.org/download.csv
-    A=deploy/frankenphp/alpr; D=globalstatus/layers-data/alpr
-    python3 $A/alpr_atlas.py $D/agencies.json $A/gaz.json.gz /tmp/atlas.csv
-    python3 $A/alpr_atlas.py $D/cell-site-simulators.json $A/gaz.json.gz /tmp/atlas.csv --tech "Cell-site Simulator" --kind cellsite-agencies
-    python3 $A/alpr_atlas.py $D/face-recognition.json $A/gaz.json.gz /tmp/atlas.csv --tech "Face Recognition" --kind face-agencies
+To refresh locally from the repo root:
 
-Delete the `.json.gz` twins that `alpr_atlas.py` writes next to its output; only `cameras.json.gz` is served.
+    python3 scripts/alpr/refresh_prod_data.py
+    # python3 scripts/alpr/refresh_prod_data.py --force   # write files even if only timestamps changed
+
+That script is polite to Overpass, pulls the public Atlas CSV once, writes only the files the
+live site reads, and deletes the extra `.json.gz` twins that `alpr_atlas.py` would otherwise leave
+next to the agency files.
