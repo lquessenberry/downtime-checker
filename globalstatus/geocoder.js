@@ -340,16 +340,55 @@
   }
 
   // ---------- MY AREA / MY EXACT LOCATION ----------
-  // Same path as a picked search result: pin, search box text, nearby radius card.
+  // Tapping a button drops the location pin (red = approximate, green = exact) and flies
+  // there. It does NOT open the "within N mi" radius panel any more; that is chosen with
+  // the radius button in the bottom-right controls (nearby.js / scope.js). The pin stays
+  // until the visitor turns it off by tapping the lit button again.
+  let quietFly = 0;
   function goTo(info) {
     lastPicked = info.name;
     if (viewerRef && viewerRef.geocoder) viewerRef.geocoder.viewModel.searchText = info.name;
-    // The visitor location marker lives on GsaOrigin (the large red pin). Do not
-    // also drop the gold address-search pin, which blends in with layer pins.
+    // The visitor location marker lives on GsaOrigin (the large red or green pin). Do
+    // not also drop the gold address-search pin, which blends in with layer pins.
     if (root.GsaOrigin) root.GsaOrigin.set(info);
     else dropPin(info);
-    if (root.GsaNearby) root.GsaNearby.start(info);
-    else if (viewerRef) viewerRef.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(info.lon, info.lat, 60000) });
+    const nb = root.GsaNearby;
+    if (nb && nb.active && nb.active() && nb.scope() === "me") {
+      nb.start(info, { scope: "me" }); // the radius follows the new fix
+      return;
+    }
+    if (quietFly || !viewerRef) return;
+    viewerRef.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(info.lon, info.lat, info.approx ? 150000 : 12000),
+      duration: 1.6,
+      endTransform: Cesium.Matrix4.IDENTITY,
+    });
+  }
+
+  // The pin's off switch: only a deliberate tap on the lit button (or GsaOrigin.clear()).
+  function turnOffLocation() {
+    locateSeq += 1;
+    busy(false);
+    const nb = root.GsaNearby;
+    if (nb && nb.active && nb.active() && nb.scope() === "me" && nb.exit) nb.exit();
+    const o = root.GsaOrigin && root.GsaOrigin.get();
+    const text = viewerRef && viewerRef.geocoder && String(viewerRef.geocoder.viewModel.searchText || "");
+    if (root.GsaOrigin) root.GsaOrigin.clear();
+    if (o && text && text === lastPicked) {
+      lastPicked = "";
+      viewerRef.geocoder.viewModel.searchText = "";
+    }
+    note("Location pin turned off.", 4000);
+  }
+
+  // For the scope button: the visitor's location, getting it first when there is none
+  // (exact, falling back to approximate inside locateExact()). Never flies on its own.
+  async function ensureLocation() {
+    const have = root.GsaOrigin && root.GsaOrigin.get();
+    if (have) return have;
+    quietFly += 1;
+    try { await locateExact(); } finally { quietFly -= 1; }
+    return (root.GsaOrigin && root.GsaOrigin.get()) || null;
   }
 
   function note(text, ms) {
@@ -542,10 +581,33 @@
     box.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-gsa-locate]");
       if (!b || b.disabled) return;
-      if (b.dataset.gsaLocate === "exact") locateExact();
+      const o = root.GsaOrigin && root.GsaOrigin.get();
+      const kind = b.dataset.gsaLocate;
+      // A lit button is a switch: tap it again to turn the pin off.
+      if (o && ((kind === "exact" && o.exact) || (kind === "approx" && o.approx))) {
+        turnOffLocation();
+        return;
+      }
+      if (kind === "exact") locateExact();
       else locateApprox();
     });
+    syncLocateButtons();
   }
+
+  // Lit state: green = exact pin showing, red = approximate pin showing (matches the pins).
+  function syncLocateButtons() {
+    const o = root.GsaOrigin && root.GsaOrigin.get();
+    for (const b of document.querySelectorAll("[data-gsa-locate]")) {
+      const kind = b.dataset.gsaLocate;
+      const on = Boolean(o && ((kind === "exact" && o.exact) || (kind === "approx" && o.approx)));
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.title = on
+        ? `${kind === "exact" ? "Exact location" : "Approximate area"} is on the map. Tap again to turn it off.`
+        : kind === "exact" ? "Use my exact location (asks permission)" : "Show my approximate area (city-level, from my internet address)";
+    }
+  }
+  root.addEventListener("gsa-origin", syncLocateButtons);
 
   root.GsaSearch = {
     enabled: () => Boolean(MAPBOX_TOKEN),
@@ -569,7 +631,10 @@
           lastPicked = "";
           hideRadiusAsk();
           clearPin();
-          if (root.GsaNearby) root.GsaNearby.clear();
+          // Clearing the box never removes the location pin (GsaOrigin), and a radius
+          // around the visitor (bottom-right button) stays too.
+          const nb = root.GsaNearby;
+          if (nb && !(nb.active && nb.active() && nb.scope() === "me")) nb.clear();
         }
       });
     },
@@ -587,6 +652,8 @@
     locateApprox,
     locateExact,
     locateStartup,
+    ensureLocation,
+    turnOffLocation,
     IP_SERVICES: IP_SERVICES.map((s) => s.name),
     _parseLatLon: parseLatLon,
   };
