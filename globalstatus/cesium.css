@@ -422,20 +422,20 @@ body {
   cursor: pointer;
   transform: rotate(-90deg);
 }
-.level-panel #zoom-slider-range { position: static; width: 100%; height: 24px; transform: none; }
+#level-zoom-range { position: static; width: 100%; height: 24px; margin: 0; padding: 0; background: transparent; accent-color: #9fd4e2; cursor: pointer; transform: none; }
 .level-zoom { display: grid; grid-template-columns: 62px auto 1fr auto; align-items: center; gap: 6px; color: var(--dim); font-size: 10px; letter-spacing: 0.08em; }
 .level-zoom b { color: var(--text); font-weight: 500; font-size: 10px; }
 .level-rotate .level-tool { min-height: 60px; display: grid; place-items: center; padding: 2px; }
 .level-panel .level-rotate svg { width: 56px; height: 56px; display: block; }
 .level-rotate .rg-arrow { fill: none; stroke: #d7e6ea; stroke-width: 3; stroke-linecap: round; }
 .level-rotate .rg-head { fill: #d7e6ea; }
-#zoom-slider-range:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; border-radius: 4px; }
-#zoom-slider-range::-webkit-slider-runnable-track {
+#zoom-slider-range:focus-visible, #level-zoom-range:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; border-radius: 4px; }
+#zoom-slider-range::-webkit-slider-runnable-track, #level-zoom-range::-webkit-slider-runnable-track {
   height: 4px;
   background: rgba(120, 190, 210, 0.35);
   border-radius: 999px;
 }
-#zoom-slider-range::-webkit-slider-thumb {
+#zoom-slider-range::-webkit-slider-thumb, #level-zoom-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 16px;
@@ -446,17 +446,22 @@ body {
   border-radius: 50%;
   box-shadow: 0 0 0 1px rgba(8, 14, 20, 0.6);
 }
-#zoom-slider-range::-moz-range-track {
+#zoom-slider-range::-moz-range-track, #level-zoom-range::-moz-range-track {
   height: 4px;
   background: rgba(120, 190, 210, 0.35);
   border-radius: 999px;
 }
-#zoom-slider-range::-moz-range-thumb {
+#zoom-slider-range::-moz-range-thumb, #level-zoom-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
   background: #9fd4e2;
   border: 1px solid #d7e6ea;
   border-radius: 50%;
+}
+/* Compact zoom button is phones-only; desktop keeps the orientation panel and current button layout. */
+@media (min-width: 801px) {
+  .earth-zoom,
+  .zoom-slider { display: none; }
 }
 /* Phones hide the bottom-right controls behind the welcome card; desktop keeps them usable. */
 @media (max-width: 800px) {
@@ -1771,9 +1776,11 @@ button:hover { border-color: #9fd4e2; }
   .view-reopen svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .view-reopen.is-on { border-color: #9fd4e2; }
   .view-reopen[hidden] { display: none; }
-  .earth-spin { right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; }
+  .earth-level,
+  .level-panel { display: none; }
+  .earth-spin { right: 54px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; }
   .earth-level { right: 54px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; }
-  .earth-zoom { right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; }
+  .earth-zoom { display: grid; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; }
   .level-panel {
     right: 8px;
     left: 8px;
