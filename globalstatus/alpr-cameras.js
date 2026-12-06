@@ -47,7 +47,7 @@
 
   const S = {
     api: null, cams: null, camL: null, camOn: false,
-    camBind: null, camToken: 0, coneP: null, panel: null,
+    camBind: null, camToken: 0, coneP: null, panel: null, reopen: null, closed: null,
     filter: { flock: true, moto: true, other: true, none: true }, state: "", hooked: false, timer: 0,
     view: null, counts: null,
   };
@@ -329,6 +329,20 @@
   }
 
   // ------------------------------------------------------------ panel
+  const PANEL_STORE = "gsa_alpr_panel_closed";
+  function anyLayerOn() {
+    return S.camOn || AG_IDS.some((id) => AGENCY_KINDS[id].on);
+  }
+  function panelClosed() {
+    if (S.closed != null) return S.closed;
+    try { S.closed = root.localStorage.getItem(PANEL_STORE) === "1"; } catch (e) { S.closed = false; }
+    return S.closed;
+  }
+  function setPanelClosed(v) {
+    S.closed = Boolean(v);
+    try { root.localStorage.setItem(PANEL_STORE, S.closed ? "1" : "0"); } catch (e) { /* private mode */ }
+  }
+
   const CSS = `
 .gs-alpr{position:fixed;left:12px;bottom:18px;z-index:40;width:min(340px,calc(100vw - 24px));max-height:70vh;overflow:auto;
  background:rgba(7,11,16,.93);border:1px solid rgba(156,192,230,.35);border-radius:10px;color:#dfe8f1;font-family:var(--font,inherit);font-size:12px;line-height:1.4;
@@ -337,7 +351,18 @@
 body.welcome-open .gs-alpr,body:has(#selected:not([hidden])) .gs-alpr{display:none}
 body:has(aside.rail.is-open) .gs-alpr{display:none}
 .gs-alpr h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;font-weight:700;color:#9cc0e6;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gs-alpr h3 .acts{display:flex;align-items:center;gap:2px;margin-left:auto}
 .gs-alpr h3 button{background:none;border:0;color:#9cc0e6;font-size:16px;cursor:pointer;padding:0 4px;line-height:1}
+.gs-alpr h3 .close{font-size:22px;line-height:1;padding:0 2px 2px;color:#dfe8f1}
+.gs-alpr h3 .close:hover,.gs-alpr h3 .close:focus-visible{color:#fff}
+.gs-alpr-reopen{position:fixed;left:12px;bottom:18px;z-index:40;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;display:grid;place-items:center;
+ color:#dfe8f1;background:rgba(8,14,20,.78);border:1px solid rgba(120,190,210,.4);border-radius:8px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.gs-alpr-reopen svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gs-alpr-reopen:hover{border-color:#9fd4e2}
+.gs-alpr-reopen:focus-visible{outline:2px solid #9fd4e2;outline-offset:2px}
+.gs-alpr-reopen[hidden]{display:none}
+body.welcome-open .gs-alpr-reopen,body:has(#selected:not([hidden])) .gs-alpr-reopen,body:has(aside.rail.is-open) .gs-alpr-reopen{display:none}
+@media (max-width:800px){.gs-alpr-reopen{left:8px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 .gs-alpr .warn{margin:0 0 8px;padding:6px 8px;border-left:3px solid #ffb02e;background:rgba(255,176,46,.08);color:#f3dfb7}
 .gs-alpr dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:0 0 8px}
 .gs-alpr dt{color:#9db3c8}.gs-alpr dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
@@ -374,21 +399,34 @@ body:has(aside.rail.is-open) .gs-alpr{display:none}
       if (!t) return;
       if (t.dataset.alprAct === "jonesboro") flyTo(JONESBORO.lon, JONESBORO.lat, JONESBORO.h);
       if (t.dataset.alprAct === "min") { p.classList.toggle("min"); renderPanel(); }
+      if (t.dataset.alprAct === "close") { setPanelClosed(true); renderPanel(); }
     });
     document.body.appendChild(p);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.id = "gs-alpr-reopen";
+    b.className = "gs-alpr-reopen";
+    b.setAttribute("aria-label", "Show the SURVEILLANCE info panel");
+    b.hidden = true;
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    b.addEventListener("click", () => { setPanelClosed(false); renderPanel(); });
+    document.body.appendChild(b);
     S.panel = p;
+    S.reopen = b;
     return p;
   }
   function renderPanel() {
+    ensurePanel();
     const p = S.panel;
-    if (!p) return;
-    const anyAg = AG_IDS.some((id) => AGENCY_KINDS[id].on);
-    p.hidden = !(S.camOn || anyAg);
+    const on = anyLayerOn();
+    const closed = panelClosed();
+    p.hidden = !on || closed;
+    if (S.reopen) S.reopen.hidden = !(on && closed);
     if (p.hidden) return;
     const c = S.counts || computeCounts();
     const D = S.cams;
     const min = p.classList.contains("min");
-    let h = `<h3><span>SURVEILLANCE</span><button type="button" data-alpr-act="min" aria-label="${min ? "Expand" : "Collapse"} panel">${min ? "+" : "–"}</button></h3>`;
+    let h = `<h3><span>SURVEILLANCE</span><span class="acts"><button type="button" data-alpr-act="min" aria-label="${min ? "Expand" : "Collapse"} panel">${min ? "+" : "–"}</button><button type="button" class="close" data-alpr-act="close" aria-label="Close surveillance panel">×</button></span></h3>`;
     h += S.camOn
       ? `<p class="warn"><b>Community-mapped and incomplete.</b> A blank area does not mean there are no cameras. Not authoritative, and not an official list from Flock Safety or any agency.</p>`
       : `<p class="warn"><b>Agency lists, not device locations.</b> The Atlas is built from public records and news reports and is incomplete. A blank area does not mean an agency does not use the technology.</p>`;
