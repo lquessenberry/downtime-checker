@@ -287,6 +287,9 @@
   function popupHtml(item, opts) {
     if (!(opts && opts.list)) lastShown = item;
     const L = byKey.get(item.xlKey) || {};
+    // A loader may draw its own plain-text card (the ALPR layers).
+    const own = loaders[L.kind];
+    if (own && own.popupHtml) return own.popupHtml(item, opts, api);
     const out = [];
     if (item.region) out.push(`<span class="gsx-card-region">${esc(item.region)}</span>`);
     if (item.era) out.push(`<span class="gsx-card-era">${esc(item.era)}</span>`);
