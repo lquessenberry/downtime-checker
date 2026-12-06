@@ -2904,6 +2904,24 @@ function setVisitorOrigin(info) {
     service: info.service || "",
   };
   paintOrigin();
+  announceOrigin();
+}
+
+// The location pin stays until the visitor turns it off on purpose (tap the lit
+// MY EXACT LOCATION / MY AREA button again). Closing panels, clearing layers or a
+// search, and RESET MAP never come through here.
+function clearVisitorOrigin() {
+  if (!visitorOrigin && !state.origin) return;
+  visitorOrigin = null;
+  if (state.origin && state.viewer) state.viewer.entities.remove(state.origin);
+  state.origin = null;
+  announceOrigin();
+}
+
+function announceOrigin() {
+  try {
+    window.dispatchEvent(new CustomEvent("gsa-origin", { detail: visitorOrigin ? { ...visitorOrigin } : null }));
+  } catch (error) { /* older browsers: the buttons still work, they just do not relight */ }
 }
 
 // Visitor location marker (MY AREA / MY EXACT LOCATION).
@@ -2912,14 +2930,21 @@ function setVisitorOrigin(info) {
 // pin tip / ellipse centre, so pixelOffset shifts the bottom of the image down
 // past the ring that hangs below the tip. eyeOffset + disableDepthTestDistance
 // keep it in front of terrain and other billboards without passing the camera at close range.
-const ORIGIN_ICON = "icons/my-location.png?v=20261206lp1";
+// Red = approximate (MY AREA, from the internet address). Green = exact (device location).
+const ORIGIN_ICON_APPROX = "icons/my-location.png?v=20261206lp1";
+const ORIGIN_ICON_EXACT = "icons/my-location-green.png?v=20261206rs1";
+const ORIGIN_ICON = ORIGIN_ICON_APPROX;
 const ORIGIN_W = 56;
 const ORIGIN_H = 62;
 const ORIGIN_TIP_FROM_BOTTOM = 15; // (66 - 49.6) / 66 * 62
 
+function originIcon() {
+  return visitorOrigin && visitorOrigin.exact ? ORIGIN_ICON_EXACT : ORIGIN_ICON_APPROX;
+}
+
 function originBillboard() {
   return {
-    image: ORIGIN_ICON,
+    image: originIcon(),
     width: ORIGIN_W,
     height: ORIGIN_H,
     verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
@@ -2957,6 +2982,7 @@ function paintOrigin() {
     state.origin.name = label;
     state.origin.description = label;
     if (state.origin.label) state.origin.label.text = caption;
+    if (state.origin.billboard) state.origin.billboard.image = originIcon();
     return;
   }
   state.origin = state.viewer.entities.add({
@@ -6534,6 +6560,7 @@ boot().catch((error) => setStatus(error.message || String(error)));
 window.GsaOrigin = {
   get: () => (visitorOrigin ? { ...visitorOrigin } : null),
   set: setVisitorOrigin,
+  clear: clearVisitorOrigin,
 };
 window.GsaMap = {
   setLayer: (layer, on, options) => setLayer(layer, on, options),

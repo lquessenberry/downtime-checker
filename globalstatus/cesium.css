@@ -466,8 +466,14 @@ body {
 /* Phones hide the bottom-right controls behind the welcome card; desktop keeps them usable. */
 @media (max-width: 800px) {
 html.welcome-pending .earth-spin,
+html.welcome-pending .radius-scope,
+html.welcome-pending .scope-menu,
 body.welcome-open .earth-spin,
+body.welcome-open .radius-scope,
+body.welcome-open .scope-menu,
 body.welcome-intro .earth-spin,
+body.welcome-intro .radius-scope,
+body.welcome-intro .scope-menu,
 html.welcome-pending .earth-level,
 body.welcome-open .earth-level,
 body.welcome-intro .earth-level,
@@ -1647,10 +1653,20 @@ button:hover { border-color: #9fd4e2; }
   .stage:has(#aircraft-card:not([hidden])) .view-reopen,
 
   .stage:has(#selected:not([hidden])) .earth-spin,
+  .stage:has(#selected:not([hidden])) .radius-scope,
+  .stage:has(#selected:not([hidden])) .scope-menu,
   .stage:has(#outage-card:not([hidden])) .earth-spin,
+  .stage:has(#outage-card:not([hidden])) .radius-scope,
+  .stage:has(#outage-card:not([hidden])) .scope-menu,
   .stage:has(#hunger-card:not([hidden])) .earth-spin,
+  .stage:has(#hunger-card:not([hidden])) .radius-scope,
+  .stage:has(#hunger-card:not([hidden])) .scope-menu,
   .stage:has(#conflict-card:not([hidden])) .earth-spin,
+  .stage:has(#conflict-card:not([hidden])) .radius-scope,
+  .stage:has(#conflict-card:not([hidden])) .scope-menu,
   .stage:has(#aircraft-card:not([hidden])) .earth-spin,
+  .stage:has(#aircraft-card:not([hidden])) .radius-scope,
+  .stage:has(#aircraft-card:not([hidden])) .scope-menu,
   .stage:has(#selected:not([hidden])) .earth-level,
   .stage:has(#outage-card:not([hidden])) .earth-level,
   .stage:has(#hunger-card:not([hidden])) .earth-level,
@@ -1675,6 +1691,8 @@ button:hover { border-color: #9fd4e2; }
   .stage:has(#hz-card:not([hidden])) .view-settings,
   .stage:has(#hz-card:not([hidden])) .view-reopen,
   .stage:has(#hz-card:not([hidden])) .earth-spin,
+  .stage:has(#hz-card:not([hidden])) .radius-scope,
+  .stage:has(#hz-card:not([hidden])) .scope-menu,
   .stage:has(#hz-card:not([hidden])) .earth-level,
   .stage:has(#hz-card:not([hidden])) .level-panel,
   .stage:has(#hz-card:not([hidden])) .earth-zoom,
@@ -2509,6 +2527,8 @@ button:hover { border-color: #9fd4e2; }
   .stage:has(#effects-hud:not([hidden])) .gsa-locate,
   .stage:has(#effects-hud:not([hidden])) .earth-zoom,
   .stage:has(#effects-hud:not([hidden])) .earth-spin,
+  .stage:has(#effects-hud:not([hidden])) .radius-scope,
+  .stage:has(#effects-hud:not([hidden])) .scope-menu,
   .stage:has(#effects-hud:not([hidden])) .earth-level,
   .stage:has(#effects-hud:not([hidden])) .level-panel,
   .stage:has(#effects-hud:not([hidden])) .zoom-slider,
@@ -2516,6 +2536,8 @@ button:hover { border-color: #9fd4e2; }
   .stage:has(#hz-hud:not([hidden])) .gsa-locate,
   .stage:has(#hz-hud:not([hidden])) .earth-zoom,
   .stage:has(#hz-hud:not([hidden])) .earth-spin,
+  .stage:has(#hz-hud:not([hidden])) .radius-scope,
+  .stage:has(#hz-hud:not([hidden])) .scope-menu,
   .stage:has(#hz-hud:not([hidden])) .earth-level,
   .stage:has(#hz-hud:not([hidden])) .level-panel,
   .stage:has(#hz-hud:not([hidden])) .zoom-slider,
@@ -3191,3 +3213,79 @@ body.welcome-open #open-grid-tester { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .welcome, .welcome .welcome-card { transition: none; }
 }
+
+/* LAYER SCOPE (scope.js): bottom-right button left of VIEW, same dark slate size and style. */
+.radius-scope {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 156px;
+  bottom: 16px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  color: var(--text);
+  background: rgba(8, 14, 20, 0.78);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.radius-scope svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.radius-scope:hover { border-color: #9fd4e2; }
+.radius-scope:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
+.radius-scope[aria-expanded="true"] { border-color: #9fd4e2; }
+.radius-scope.is-on { color: #12b76a; border-color: #12b76a; background: rgba(18, 183, 106, 0.16); box-shadow: 0 0 0 1px rgba(18, 183, 106, 0.35); }
+.radius-scope[hidden] { display: none; }
+.scope-menu {
+  position: absolute;
+  right: 12px;
+  bottom: 64px;
+  z-index: 5;
+  width: min(280px, calc(100vw - 24px));
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  color: var(--text);
+  background: rgba(8, 14, 20, 0.94);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 8px;
+}
+.scope-menu[hidden] { display: none; }
+.scope-title { margin: 0; font-size: 11px; letter-spacing: 0.08em; color: var(--dim); }
+.scope-opt, .scope-open {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  text-align: left;
+  color: var(--text);
+  background: rgba(8, 14, 20, 0.78);
+  border: 1px solid rgba(120, 190, 210, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.scope-opt b { font-size: 13px; letter-spacing: 0.04em; }
+.scope-opt span { font-size: 11px; line-height: 1.35; color: var(--dim); font-weight: 400; }
+.scope-opt[aria-checked="true"] { border-color: #9fd4e2; }
+.scope-opt.is-on { border-color: #12b76a; background: rgba(18, 183, 106, 0.14); }
+.scope-opt.is-on b { color: #12b76a; }
+.scope-open { min-height: 36px; font-size: 11px; letter-spacing: 0.06em; text-align: center; }
+.scope-open[hidden] { display: none; }
+.scope-note { margin: 0; font-size: 11px; line-height: 1.35; color: var(--dim); }
+.scope-note[hidden] { display: none; }
+@media (max-width: 800px) {
+  .radius-scope { right: 146px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; }
+  .scope-menu { right: 8px; bottom: calc(60px + env(safe-area-inset-bottom)); width: min(300px, calc(100vw - 16px)); z-index: 7; }
+  /* The closed radius card is a bar at the bottom: lift it (and the menu) above the control cluster. */
+  .nearby-card.is-min { bottom: calc(60px + env(safe-area-inset-bottom)); }
+  /* ...and tuck it away while the layer drawer is open so it never sits on the drawer's buttons. */
+  body:has(aside.rail.is-open) .nearby-card.is-min { display: none; }
+  .stage:has(.nearby-card.is-min:not([hidden])) .scope-menu { bottom: calc(120px + env(safe-area-inset-bottom)); }
+}
+/* Locate buttons are switches: green while the exact pin shows, red while the approximate pin shows. */
+.gsa-locate [data-gsa-locate="exact"].is-on { color: #12b76a; border-color: #12b76a; background: rgba(18, 183, 106, 0.16); }
+.gsa-locate [data-gsa-locate="approx"].is-on { color: #ff6b6b; border-color: #e5484d; background: rgba(229, 72, 77, 0.16); }

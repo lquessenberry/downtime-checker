@@ -30,7 +30,7 @@
   const MAX_WAIT_MS = 14000;
   const QUIET_MS = 2500;
 
-  const run = { place: null, miles: DEFAULT_MILES, autoOn: new Set(), probing: new Set(), showAll: false, mode: {}, hooked: new Set(), expanded: new Set(), limit: {}, pins: {}, counts: {}, token: 0, checking: false, startedAt: 0, ms: 0 };
+  const run = { scope: "place", follow: new Set(), place: null, miles: DEFAULT_MILES, autoOn: new Set(), probing: new Set(), showAll: false, mode: {}, hooked: new Set(), expanded: new Set(), limit: {}, pins: {}, counts: {}, token: 0, checking: false, startedAt: 0, ms: 0 };
   let circleSource = null;
 
   const $ = (id) => document.getElementById(id);
@@ -160,7 +160,7 @@
 
   // Card-enabled layers: circle only, or everything when SHOW ALL is on.
   function refreshModes() {
-    for (const k of run.autoOn) setMode(k, run.showAll ? null : "circle");
+    for (const k of new Set([...run.autoOn, ...run.follow])) setMode(k, run.showAll ? null : "circle");
   }
 
   function settled(key, since) {
@@ -543,11 +543,16 @@
     run.probing.clear();
   }
 
-  function start(place) {
+  // opts.scope "me": the radius is around the visitor's own location (bottom-right
+  // scope button). Layers switched on by hand while it is active follow the circle too.
+  // Default "place": an address search pick, where hand-switched layers stay worldwide.
+  function start(place, opts) {
     if (!place || !Number.isFinite(place.lat) || !Number.isFinite(place.lon)) return;
     // A new search: layers this card turned on for the last place go back off first.
     run.token += 1;
     undoAuto();
+    releaseFollow(true);
+    run.scope = opts && opts.scope === "me" ? "me" : "place";
     run.showAll = false;
     run.place = { name: place.name, lat: place.lat, lon: place.lon };
     card().classList.remove("is-min"); // a new place opens the full list
@@ -555,6 +560,7 @@
     run.counts = {};
     drawCircle();
     frameCircle();
+    announce();
     return check();
   }
 
@@ -563,6 +569,7 @@
     run.miles = miles;
     drawCircle();
     frameCircle();
+    announce();
     if (run.checking) return renderCard();
     recount();
     applyCounts();
@@ -576,6 +583,7 @@
   function clear(opts) {
     const restore = !opts || opts.restore !== false;
     run.token += 1;
+    releaseFollow(true);
     if (restore) undoAuto();
     else {
       for (const k of new Set([...run.autoOn, ...run.probing])) {
@@ -586,12 +594,86 @@
     run.autoOn.clear();
     run.probing.clear();
     run.place = null;
+    run.scope = "place";
     run.checking = false;
     run.showAll = false;
     run.counts = {};
     if (circleSource) circleSource.entities.removeAll();
     const el = $("nearby-card");
     if (el) el.hidden = true;
+    announce();
+  }
+
+  // Back to "Entire map": the circle and panel go away, layers that are on stay on and
+  // show all of their pins again. Layers the check was still probing (not yet decided)
+  // go back off. The visitor's location pin is not touched here.
+  function exit() {
+    if (!run.place) return;
+    run.token += 1;
+    for (const k of run.probing) {
+      if (typeof setLayer === "function") setLayer(k, false);
+      state.probeHidden.delete(k);
+    }
+    for (const k of new Set([...run.autoOn, ...run.probing, ...run.follow])) setMode(k, null);
+    run.autoOn.clear();
+    run.probing.clear();
+    releaseFollow(false);
+    run.place = null;
+    run.scope = "place";
+    run.checking = false;
+    run.showAll = false;
+    run.counts = {};
+    if (circleSource) circleSource.entities.removeAll();
+    const el = $("nearby-card");
+    if (el) el.hidden = true;
+    announce();
+  }
+
+  // Layers switched on by hand while a "me" radius is active (see start()).
+  function releaseFollow(unfilter) {
+    if (unfilter) for (const k of run.follow) if (!run.autoOn.has(k)) setMode(k, null);
+    run.follow.clear();
+  }
+
+  function visibleKeys() {
+    const host = document.getElementById("cesium");
+    return new Set(String((host && host.dataset.visibleLayers) || "").split(" ").filter(Boolean));
+  }
+  let seenKeys = visibleKeys();
+  function syncFollow() {
+    const now = visibleKeys();
+    if (run.place && run.scope === "me") {
+      for (const k of now) {
+        if (seenKeys.has(k) || run.autoOn.has(k) || run.probing.has(k) || run.follow.has(k)) continue;
+        run.follow.add(k);
+        setMode(k, run.showAll ? null : "circle");
+      }
+      for (const k of [...run.follow]) {
+        if (!now.has(k)) { run.follow.delete(k); setMode(k, null); }
+      }
+    }
+    seenKeys = now;
+  }
+  (function watchLayers() {
+    const host = document.getElementById("cesium");
+    if (!host) { document.addEventListener("DOMContentLoaded", watchLayers, { once: true }); return; }
+    new MutationObserver(syncFollow).observe(host, { attributes: true, attributeFilter: ["data-visible-layers"] });
+  })();
+
+  // Tell the scope button (bottom right) what the radius is doing.
+  function announce() {
+    try {
+      root.dispatchEvent(new CustomEvent("gsa-radius", { detail: { on: Boolean(run.place), scope: run.scope, miles: run.miles, name: run.place ? run.place.name : "" } }));
+    } catch (error) { /* ignore */ }
+  }
+
+  // Open the panel again after the visitor hid it (HIDE / CLOSE).
+  function openPanel() {
+    const el = $("nearby-card");
+    if (!run.place || !el) return;
+    el.hidden = false;
+    el.classList.remove("is-min");
+    minLabel();
   }
 
   // A layer switched from the MENU or the dot row belongs to the user again: full
@@ -603,7 +685,7 @@
     const k = b.dataset.layerToggle;
     if (run.autoOn.has(k)) {
       run.autoOn.delete(k);
-      setMode(k, null);
+      setMode(k, run.scope === "me" && !run.showAll ? "circle" : null);
       if (run.place) setTimeout(renderCard, 0);
     }
   }, true);
@@ -612,6 +694,10 @@
     start,
     setMiles,
     clear,
+    exit,
+    openPanel,
+    active: () => Boolean(run.place),
+    scope: () => (run.place ? run.scope : "entire"),
     state: run,
     CANDIDATES,
     RADII,
