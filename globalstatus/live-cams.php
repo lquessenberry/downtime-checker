@@ -3,6 +3,7 @@
 // Public camera lists from road agencies, cities and USGS, cut down to
 // [id, name, road, lat, lon, image, video] so the globe can pin them.
 //
+// GET /api/live-cams/counts        camera counts from cache + LES, no refresh.
 // GET /api/live-cams/<layer>       one layer: every source in it, merged.
 //      Each camera is [id, name, road, lat, lon, image, video, extra, source#].
 // GET /api/live-cams/img?s=<src>&id=<id>  current snapshot for one camera
@@ -947,6 +948,56 @@ function gsa_lc_img_route()
     exit;
 }
 
+
+// Counts only, from lists we already have. Never refreshes a source: a cold
+// cache stays off this payload so a page load cannot stampede the agencies.
+function gsa_lc_counts_route()
+{
+    $layers = gsa_lc_layers();
+    $srcs = gsa_lc_sources();
+    $out = array('layers' => array());
+    foreach ($layers as $layer => $keys) {
+        $n = 0;
+        $any = false;
+        foreach ($keys as $key) {
+            if (!isset($srcs[$key])) {
+                continue;
+            }
+            $src = $srcs[$key];
+            $file = gsa_lc_file($key);
+            $cached = is_file($file) ? json_decode((string) @file_get_contents($file), true) : null;
+            if (is_array($cached) && isset($cached['cams']) && is_array($cached['cams'])) {
+                $n += count($cached['cams']);
+                $any = true;
+                continue;
+            }
+            if (!empty($src['les'])) {
+                $cams = gsa_lc_fetch_les($src['les'], $src['hosts']);
+                $n += is_array($cams) ? count($cams) : 0;
+                $any = true;
+                continue;
+            }
+            // NOAA GML stills ship as a static file the fetcher already reads.
+            if ($key === 'gml') {
+                $gml = __DIR__ . '/geo/cams/noaa-gml.json';
+                if (is_file($gml)) {
+                    $j = json_decode((string) @file_get_contents($gml), true);
+                    $n += is_array($j) && isset($j['cams']) && is_array($j['cams']) ? count($j['cams']) : 0;
+                    $any = true;
+                }
+            }
+        }
+        if ($any) {
+            $out['layers'][$layer] = $n;
+        }
+    }
+    http_response_code(200);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: public, max-age=300');
+    echo json_encode($out, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 function gsa_lc_routes($path, $method)
 {
     if ($method !== 'GET') {
@@ -954,6 +1005,9 @@ function gsa_lc_routes($path, $method)
     }
     if ($path === '/api/live-cams/img') {
         gsa_lc_img_route();
+    }
+    if ($path === '/api/live-cams/counts') {
+        gsa_lc_counts_route();
     }
     if (preg_match('#^/api/live-cams/([a-z]{2,16})$#', $path, $m)) {
         gsa_lc_layer_route($m[1]);
