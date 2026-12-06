@@ -23,6 +23,7 @@ on:
 permissions:
   contents: write
   actions: write
+  pull-requests: write
 
 concurrency:
   group: refresh-surveillance-data
@@ -57,9 +58,12 @@ jobs:
           fi
           python3 scripts/alpr/refresh_prod_data.py "${flags[@]}"
 
-      - name: Commit if the files changed
+      - name: Open a data PR and merge it
         id: commit
         if: steps.data.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           git config user.name "Will Casey"
@@ -75,9 +79,15 @@ jobs:
             exit 0
           fi
           counts='${{ steps.data.outputs.counts }}'
+          branch="chore/surveillance-data-$(date -u +%Y%m%dT%H%MZ)"
+          git checkout -b "$branch"
           git commit -m "SURVEILLANCE data: weekly refresh ${counts}"
-          git pull --rebase origin feat/globalstatus-prod
-          git push origin HEAD:feat/globalstatus-prod
+          git push -u origin "$branch"
+          gh pr create --base feat/globalstatus-prod --head "$branch" \
+            --title "SURVEILLANCE data: weekly refresh" \
+            --body "Automatic weekly refresh of the SURVEILLANCE layer files the live site reads (OpenStreetMap ALPR cameras and EFF Atlas agency lists). Counts: \`${counts}\`. No code changes."
+          # Rebase merge keeps the Will Casey author. The ruleset allows rebase and does not require reviews.
+          gh pr merge --rebase --delete-branch
           echo "committed=true" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
