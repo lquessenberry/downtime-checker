@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Rebuild the SURVEILLANCE files the live site reads (cameras.json.gz and the
-twelve EFF Atlas agency JSON files). Used by the weekly GitHub Actions job and
+"""Rebuild the SURVEILLANCE files the live site reads (cameras.json.gz,
+cctv-cameras.json.gz and the twelve EFF Atlas agency JSON files). Used by the weekly GitHub Actions job and
 safe to run by hand from the repo root.
 
 A fetch error, or a count more than 20% below the file already in the tree,
@@ -36,6 +36,12 @@ LAYERS = (
         "id": "cameras",
         "name": "ALPR cameras (OpenStreetMap)",
         "dest": "cameras.json.gz",
+        "gz": True,
+    },
+    {
+        "id": "cctv",
+        "name": "CCTV cameras (OpenStreetMap)",
+        "dest": "cctv-cameras.json.gz",
         "gz": True,
     },
     {
@@ -214,6 +220,22 @@ def fetch_cameras(work, prev_json):
     return load(out), out
 
 
+def fetch_cctv(work, prev_json):
+    """OpenStreetMap man_made=surveillance, leaving out ALPR (cctv_fetch.py, same polite Overpass client)."""
+    out = os.path.join(work, "cctv-cameras.json")
+    env = os.environ.copy()
+    env["GS_US_STATES"] = STATES
+    run(
+        [sys.executable, os.path.join(FETCH, "cctv_fetch.py"), out, STATES, prev_json],
+        timeout=2400,
+        env=env,
+    )
+    twin = out + ".gz"
+    if os.path.isfile(twin):
+        os.remove(twin)
+    return load(out), out
+
+
 def fetch_atlas(work, csv_path):
     docs = {}
     paths = {}
@@ -221,7 +243,7 @@ def fetch_atlas(work, csv_path):
     env = os.environ.copy()
     env["GS_US_STATES"] = STATES
     for layer in LAYERS:
-        if layer["id"] == "cameras":
+        if layer["id"] in ("cameras", "cctv"):
             continue
         out = os.path.join(work, layer["dest"])
         cmd = [sys.executable, os.path.join(FETCH, "alpr_atlas.py"), out, gaz, csv_path]
@@ -272,6 +294,10 @@ def main(argv=None):
         with open(prev_cam, "w", encoding="utf-8") as f:
             json.dump(old["cameras"], f, separators=(",", ":"), ensure_ascii=False)
         cam_doc, cam_path = fetch_cameras(work, prev_cam)
+        prev_cctv = os.path.join(work, "previous-cctv.json")
+        with open(prev_cctv, "w", encoding="utf-8") as f:
+            json.dump(old["cctv"], f, separators=(",", ":"), ensure_ascii=False)
+        cctv_doc, cctv_path = fetch_cctv(work, prev_cctv)
         csv_path = os.path.join(work, "atlas.csv")
         download_csv(csv_path)
         atlas_docs, atlas_paths = fetch_atlas(work, csv_path)
@@ -281,7 +307,7 @@ def main(argv=None):
         shutil.rmtree(work, ignore_errors=True)
         return 2
 
-    new = {"cameras": cam_doc, **atlas_docs}
+    new = {"cameras": cam_doc, "cctv": cctv_doc, **atlas_docs}
     drops = []
     for layer in LAYERS:
         o = int(old[layer["id"]].get("count") or 0)
@@ -320,8 +346,9 @@ def main(argv=None):
 
     # Install only after every part succeeded and passed the drop check.
     write_gz(cam_path, os.path.join(dest, "cameras.json.gz"))
+    write_gz(cctv_path, os.path.join(dest, "cctv-cameras.json.gz"))
     for layer in LAYERS:
-        if layer["id"] == "cameras":
+        if layer["id"] in ("cameras", "cctv"):
             continue
         shutil.copyfile(atlas_paths[layer["id"]], os.path.join(dest, layer["dest"]))
         twin = os.path.join(dest, layer["dest"] + ".gz")

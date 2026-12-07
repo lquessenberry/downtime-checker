@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T15:52:18Z",
+  "generated": "2026-12-07T16:09:09Z",
   "layers": {
     "aeronet": 1676,
     "airports": 5282,
@@ -23,6 +23,7 @@
     "border": 45,
     "canada": 1617,
     "canada511": 1416,
+    "cctv-cameras": 43581,
     "ccw": 51,
     "celltowers": 139645,
     "cp-american-civil-war-part-1": 24,
@@ -231,7 +232,7 @@
     "group-militias": 142,
     "group-power-comms": 190440,
     "group-space": 84,
-    "group-surveillance": 162984,
+    "group-surveillance": 206565,
     "group-transportation": 5577
   }
 }
