@@ -25,6 +25,19 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 GS = os.path.join(ROOT, "globalstatus")
 OUT = os.path.join(GS, "layer-counts.json")
 
+# Nine more EFF Atlas of Surveillance agency layers: layer key -> file in layers-data/alpr/ (no extension).
+ATLAS_EXTRA = {
+    "atlas-body-worn-cameras": "body-worn-cameras",
+    "atlas-drones": "drones",
+    "atlas-investigative-platforms": "investigative-platforms",
+    "atlas-camera-registries": "camera-registries",
+    "atlas-real-time-crime-centers": "real-time-crime-centers",
+    "atlas-gunshot-detection": "gunshot-detection",
+    "atlas-predictive-policing": "predictive-policing",
+    "atlas-video-analytics": "video-analytics",
+    "atlas-fusion-centers": "fusion-centers",
+}
+
 
 def load_json(path):
     with open(path, "r", encoding="utf-8") as f:
@@ -198,8 +211,13 @@ def adapter_counts(data_dir):
         counts[layer] += len(cams)
         for c in cams:
             try:
-                spots[layer].add(f"{float(c[lat_i]):.4f},{float(c[lon_i]):.4f}")
-            except (TypeError, ValueError, IndexError):
+                # Most lists are arrays (lat at 3, lon at 4); static lists such as NOAA GML use objects.
+                if isinstance(c, dict):
+                    la, lo = c["lat"], c["lon"]
+                else:
+                    la, lo = c[lat_i], c[lon_i]
+                spots[layer].add(f"{float(la):.4f},{float(lo):.4f}")
+            except (TypeError, ValueError, IndexError, KeyError):
                 pass
 
     for layer, keys in sources.items():
@@ -333,6 +351,8 @@ def main():
         "atlas-cell-site-simulators": os.path.join(alpr_dir, "cell-site-simulators.json"),
         "atlas-face-recognition": os.path.join(alpr_dir, "face-recognition.json"),
     }
+    for key, name in ATLAS_EXTRA.items():
+        alpr_files[key] = os.path.join(alpr_dir, name + ".json")
     for key, path in alpr_files.items():
         if os.path.isfile(path):
             n = alpr_count(path)
@@ -423,7 +443,7 @@ def main():
     n = sum_keys([
         "alpr-cameras", "alpr-agencies",
         "atlas-cell-site-simulators", "atlas-face-recognition",
-    ])
+    ] + list(ATLAS_EXTRA))
     if n is not None:
         groups["group-surveillance"] = n
     n = sum_keys(["police", "sheriff", "fire", "hospitals"])
@@ -453,7 +473,7 @@ def main():
     for L in reg.get("layers") or []:
         gid = "group-" + L.get("group", "")
         key = L.get("key")
-        if key in layers and L.get("kind") in ("pack", "alpr-cameras", "alpr-agencies", "alpr-cellsite", "alpr-face"):
+        if key in layers and (L.get("kind") in ("pack", "alpr-cameras", "alpr-agencies", "alpr-cellsite", "alpr-face") or str(L.get("kind") or "").startswith("alpr-")):
             by_group[gid] += layers[key]
             has[gid] = True
     # Add pack totals to any core totals already computed. SURVEILLANCE

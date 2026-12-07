@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rebuild the SURVEILLANCE files the live site reads (cameras.json.gz and the
-three EFF Atlas agency JSON files). Used by the weekly GitHub Actions job and
+twelve EFF Atlas agency JSON files). Used by the weekly GitHub Actions job and
 safe to run by hand from the repo root.
 
 A fetch error, or a count more than 20% below the file already in the tree,
@@ -61,6 +61,79 @@ LAYERS = (
         "gz": False,
         "tech": "Face Recognition",
         "kind": "face-agencies",
+    },
+    # Nine more EFF Atlas technologies. "tech" is the Atlas "Technology" column value.
+    {
+        "id": "bodycam",
+        "name": "Body-worn camera agencies (EFF Atlas)",
+        "dest": "body-worn-cameras.json",
+        "gz": False,
+        "tech": "Body-worn Cameras",
+        "kind": "bodycam-agencies",
+    },
+    {
+        "id": "drone",
+        "name": "Police drone agencies (EFF Atlas)",
+        "dest": "drones.json",
+        "gz": False,
+        "tech": "Drones",
+        "kind": "drone-agencies",
+    },
+    {
+        "id": "platform",
+        "name": "Investigative platform agencies (EFF Atlas)",
+        "dest": "investigative-platforms.json",
+        "gz": False,
+        "tech": "Third-party Investigative Platforms",
+        "kind": "platform-agencies",
+    },
+    {
+        "id": "registry",
+        "name": "Camera registry agencies (EFF Atlas)",
+        "dest": "camera-registries.json",
+        "gz": False,
+        "tech": "Camera Registry",
+        "kind": "registry-agencies",
+    },
+    {
+        "id": "rtcc",
+        "name": "Real-time crime center agencies (EFF Atlas)",
+        "dest": "real-time-crime-centers.json",
+        "gz": False,
+        "tech": "Real-Time Crime Center",
+        "kind": "rtcc-agencies",
+    },
+    {
+        "id": "gunshot",
+        "name": "Gunshot detection agencies (EFF Atlas)",
+        "dest": "gunshot-detection.json",
+        "gz": False,
+        "tech": "Gunshot Detection",
+        "kind": "gunshot-agencies",
+    },
+    {
+        "id": "policing",
+        "name": "Predictive policing agencies (EFF Atlas)",
+        "dest": "predictive-policing.json",
+        "gz": False,
+        "tech": "Software-Directed Policing",
+        "kind": "policing-agencies",
+    },
+    {
+        "id": "analytics",
+        "name": "Video analytics agencies (EFF Atlas)",
+        "dest": "video-analytics.json",
+        "gz": False,
+        "tech": "Video Analytics",
+        "kind": "analytics-agencies",
+    },
+    {
+        "id": "fusion",
+        "name": "Fusion center agencies (EFF Atlas)",
+        "dest": "fusion-centers.json",
+        "gz": False,
+        "tech": "Fusion Center",
+        "kind": "fusion-agencies",
     },
 )
 

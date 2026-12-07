@@ -54,5 +54,48 @@ class WriteGzTests(unittest.TestCase):
         self.assertEqual(R.load(dest2,gz=True),{"count":3})
 
 
+class LayerListTests(unittest.TestCase):
+    NEW = {
+        "Body-worn Cameras": "body-worn-cameras.json", "Drones": "drones.json",
+        "Third-party Investigative Platforms": "investigative-platforms.json",
+        "Camera Registry": "camera-registries.json", "Real-Time Crime Center": "real-time-crime-centers.json",
+        "Gunshot Detection": "gunshot-detection.json", "Software-Directed Policing": "predictive-policing.json",
+        "Video Analytics": "video-analytics.json", "Fusion Center": "fusion-centers.json",
+    }
+
+    def test_twelve_atlas_layers_plus_cameras(self):
+        ids = [l["id"] for l in R.LAYERS]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len([l for l in R.LAYERS if l["id"] != "cameras"]), 12)
+
+    def test_new_layers_use_the_atlas_technology_column(self):
+        by_tech = {l.get("tech"): l for l in R.LAYERS}
+        for tech, dest in self.NEW.items():
+            self.assertIn(tech, by_tech)
+            self.assertEqual(by_tech[tech]["dest"], dest)
+            self.assertFalse(by_tech[tech]["gz"])
+
+    def test_dests_and_kinds_are_unique(self):
+        dests = [l["dest"] for l in R.LAYERS]
+        kinds = [l.get("kind") for l in R.LAYERS if l.get("kind")]
+        self.assertEqual(len(dests), len(set(dests)))
+        self.assertEqual(len(kinds), len(set(kinds)))
+
+    def test_every_layer_file_is_in_the_tree_and_the_workflow(self):
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+        wf = open(os.path.join(root, ".github", "workflows", "refresh-surveillance-data.yml"), encoding="utf-8").read()
+        for l in R.LAYERS:
+            self.assertTrue(os.path.isfile(os.path.join(root, "globalstatus", "layers-data", "alpr", l["dest"])), l["dest"])
+            self.assertIn("globalstatus/layers-data/alpr/" + l["dest"], wf, l["dest"])
+
+    def test_every_layer_has_a_drop_guard_count(self):
+        # The 20% guard in main() reads "count" from each file.
+        import json
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+        for l in R.LAYERS:
+            doc = R.load(os.path.join(root, "globalstatus", "layers-data", "alpr", l["dest"]), gz=l["gz"])
+            self.assertGreater(int(doc.get("count") or 0), 0, l["id"])
+
+
 if __name__ == "__main__":
     unittest.main()
