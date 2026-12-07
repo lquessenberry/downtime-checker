@@ -1,7 +1,7 @@
 name: Refresh SURVEILLANCE data
 
 # Weekly rebuild of the SURVEILLANCE layer files the live site reads
-# (OpenStreetMap ALPR cameras and twelve EFF Atlas agency lists). Cron only runs
+# (OpenStreetMap ALPR and CCTV cameras and twelve EFF Atlas agency lists). Cron only runs
 # from the repository default branch, which is feat/globalstatus-prod.
 #
 # Sunday 10:17 UTC is 4:17 AM CT in winter (CST) and 5:17 AM CT in summer (CDT).
@@ -46,7 +46,7 @@ jobs:
           python-version: "3.12"
 
       - name: Fetcher tests
-        run: python3 -m unittest deploy/frankenphp/alpr/tests/test_alpr.py scripts/alpr/tests/test_refresh_prod_data.py
+        run: python3 -m unittest deploy/frankenphp/alpr/tests/test_alpr.py deploy/frankenphp/alpr/tests/test_cctv.py scripts/alpr/tests/test_refresh_prod_data.py
 
       - name: Refresh layer files
         id: data
@@ -71,6 +71,7 @@ jobs:
           git config user.email "212274135+willlccasey@users.noreply.github.com"
           git add \
             globalstatus/layers-data/alpr/cameras.json.gz \
+            globalstatus/layers-data/alpr/cctv-cameras.json.gz \
             globalstatus/layers-data/alpr/agencies.json \
             globalstatus/layers-data/alpr/cell-site-simulators.json \
             globalstatus/layers-data/alpr/face-recognition.json \
@@ -96,7 +97,7 @@ jobs:
           git push -u origin "$branch"
           gh pr create --base feat/globalstatus-prod --head "$branch" \
             --title "SURVEILLANCE data: weekly refresh" \
-            --body "Automatic weekly refresh of the SURVEILLANCE layer files the live site reads (OpenStreetMap ALPR cameras and twelve EFF Atlas agency lists). Counts: \`${counts}\`. No code changes."
+            --body "Automatic weekly refresh of the SURVEILLANCE layer files the live site reads (OpenStreetMap ALPR and CCTV cameras and twelve EFF Atlas agency lists). Counts: \`${counts}\`. No code changes."
           # Rebase merge keeps the Will Casey author. The ruleset allows rebase and does not require reviews.
           gh pr merge --rebase --delete-branch
           echo "committed=true" >> "$GITHUB_OUTPUT"

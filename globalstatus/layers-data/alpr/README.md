@@ -8,6 +8,13 @@ Overpass, the EFF Atlas or any camera map. Ported from Lee Quessenberry's PR #45
 derived file stays open under ODbL. It holds each camera's fixed public position and equipment tags only; no
 OSM editor names. `asOf` is the OpenStreetMap database time of the fetch.
 
+`cctv-cameras.json.gz`: OpenStreetMap nodes and ways tagged `man_made=surveillance`, **leaving out**
+`surveillance:type=ALPR` (those are in `cameras.json.gz`), US only, gzipped. (c) OpenStreetMap contributors,
+**ODbL 1.0**: this derived file stays open under ODbL. It holds each camera's fixed public position and its
+equipment tags only (`surveillance`, `surveillance:type`, `surveillance:zone`, `camera:type`, `operator`); the
+query asks Overpass for no editor names, user ids or changesets. Camera pins are never grouped; zoomed in, only
+the pins in view are drawn. `asOf` is the OpenStreetMap database time of the fetch.
+
 `agencies.json`, `cell-site-simulators.json`, `face-recognition.json` and nine more: agencies the EFF Atlas of
 Surveillance lists with automated license plate readers, cell-site simulators, face recognition and the technologies
 below. Atlas of Surveillance, Electronic Frontier Foundation and the Reynolds School of Journalism, University of
@@ -38,7 +45,7 @@ All of it is community-mapped / agency-listed and incomplete; a blank area does 
 ## Refreshing
 
 A weekly GitHub Actions job ("Refresh SURVEILLANCE data") runs every Sunday at 4:17 AM CT
-in winter (5:17 AM CT in summer). It uses the same fetchers as below, refuses to commit if a
+in winter (5:17 AM CT in summer). It uses the same fetchers as below (ALPR and CCTV cameras from Overpass, one request at a time), refuses to commit if a
 fetch fails or any layer's count drops more than 20%, does nothing when the data is unchanged, opens a pull request for the data (production requires one), merges it, and then
 dispatches the usual "Deploy production FTP" workflow so the files go live. You can also run
 it by hand from the Actions tab.
