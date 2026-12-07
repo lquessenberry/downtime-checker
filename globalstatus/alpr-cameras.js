@@ -237,7 +237,7 @@
     }
     const L = S.camL;
     return GROUPS.map((g, gi) => ({
-      key: L.key + "|" + g.id, color: g.color, items: buckets[gi], pinSize: 9,
+      key: L.key + "|" + g.id, scopeKey: L.key, color: g.color, items: buckets[gi], pinSize: 9,
       pinId: (it) => camPinId(it),
     })).filter((s) => s.items.length);
   }
@@ -255,7 +255,7 @@
       if (!A || !K.on) return [];
       const L = K.L;
       return [{
-        key: L.key, color: K.color, pinSize: 11, items: A.spots,
+        key: L.key, scopeKey: L.key, color: K.color, pinSize: 11, items: A.spots,
         pinId: (sp) => ({ xl: true, xlKey: L.key, layer: "xl:" + L.key, kind: L.name,
           name: sp.list.length === 1 ? sp.list[0].name : sp.list.length + " agencies", lat: sp.lat, lon: sp.lon, alprAgency: sp, agKind: K.id }),
       }];
@@ -276,6 +276,7 @@
     for (let i = 0; i < D.n && insts.length < CONE_MAX; i += 1) {
       const dir = D.rows[i][4];
       if (dir === -1 || !S.filter[GROUPS[D.grp[i]].id] || !inRect(r, D.lat[i], D.lon[i])) continue;
+      if (root.GsaNearby && S.camL && typeof root.GsaNearby.keepsPin === "function" && !root.GsaNearby.keepsPin(S.camL.key, D.lat[i], D.lon[i])) continue;
       const dirs = Array.isArray(dir) ? dir : [dir];
       for (const d of dirs) {
         const pts = [D.lon[i], D.lat[i]];
@@ -317,13 +318,13 @@
   function ensureBinds() {
     const v = S.api.viewer();
     if (!S.camBind && root.GsaCluster) {
-      S.camBind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources: camSources, unclusterM: NEVER_GROUP });
+      S.camBind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources: camSources, unclusterM: NEVER_GROUP, obeyScope: true });
       S.camBind.attach();
     }
     for (const id of AG_IDS) {
       const K = AGENCY_KINDS[id];
       if (!K.bind && root.GsaCluster) {
-        K.bind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources: agSourcesOf(K), unclusterM: NEVER_GROUP });
+        K.bind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources: agSourcesOf(K), unclusterM: NEVER_GROUP, obeyScope: true });
         K.bind.attach();
       }
     }

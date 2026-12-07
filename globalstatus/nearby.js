@@ -156,6 +156,27 @@
         });
       } else root.GsaInfra.setFilter(key, null);
     }
+    pokeScope();
+  }
+
+  // Surveillance and live-cam pins read keepsPin when they draw. One redraw per
+  // burst of setMode calls, so changing the miles or turning the ring off updates now.
+  let scopePoke = false;
+  function pokeScope() {
+    if (scopePoke) return;
+    scopePoke = true;
+    const kick = () => {
+      scopePoke = false;
+      try { root.dispatchEvent(new CustomEvent("gsa-scope-pins")); } catch (error) { /* ignore */ }
+    };
+    if (typeof queueMicrotask === "function") queueMicrotask(kick);
+    else setTimeout(kick, 0);
+  }
+
+  function keepsPin(key, lat, lon) {
+    if (run.mode[key] !== "circle" || !run.place || run.showAll) return true;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return false;
+    return km(lat, lon, run.place.lat, run.place.lon) <= run.miles * MILE / 1000;
   }
 
   // Card-enabled layers: circle only, or everything when SHOW ALL is on.
@@ -555,7 +576,10 @@
     run.scope = opts && opts.scope === "me" ? "me" : "place";
     run.showAll = false;
     run.place = { name: place.name, lat: place.lat, lon: place.lon };
-    card().classList.remove("is-min"); // a new place opens the full list
+    // Phones: the open card is a full-screen sheet. Leave it minimized so it does
+    // not cover the layer picker. The mile chips stay on that bar.
+    if (PHONE && PHONE.matches) card().classList.add("is-min");
+    else card().classList.remove("is-min");
     run.expanded.clear();
     run.counts = {};
     drawCircle();
@@ -574,6 +598,7 @@
     recount();
     applyCounts();
     renderCard();
+    refreshModes();
     // The camera reframes and small-airport tiles load after it lands: filter them too.
     const token = run.token;
     for (const ms of [1500, 4000]) setTimeout(() => { if (token === run.token && run.miles === miles) refreshModes(); }, ms);
@@ -635,9 +660,14 @@
     run.follow.clear();
   }
 
-  function visibleKeys() {
+  function readList(name) {
     const host = document.getElementById("cesium");
-    return new Set(String((host && host.dataset.visibleLayers) || "").split(" ").filter(Boolean));
+    return String((host && host.dataset[name]) || "").split(" ").filter(Boolean);
+  }
+  function visibleKeys() {
+    // Standard layers, plus SURVEILLANCE and every Live Cams layer. Same follow
+    // rule: a layer switched on while "around me" is active stays inside the circle.
+    return new Set([...readList("visibleLayers"), ...readList("visibleSurveillance"), ...readList("visibleLivecams")]);
   }
   let seenKeys = visibleKeys();
   function syncFollow() {
@@ -657,7 +687,7 @@
   (function watchLayers() {
     const host = document.getElementById("cesium");
     if (!host) { document.addEventListener("DOMContentLoaded", watchLayers, { once: true }); return; }
-    new MutationObserver(syncFollow).observe(host, { attributes: true, attributeFilter: ["data-visible-layers"] });
+    new MutationObserver(syncFollow).observe(host, { attributes: true, attributeFilter: ["data-visible-layers", "data-visible-surveillance", "data-visible-livecams"] });
   })();
 
   // Tell the scope button (bottom right) what the radius is doing.
@@ -672,7 +702,8 @@
     const el = $("nearby-card");
     if (!run.place || !el) return;
     el.hidden = false;
-    el.classList.remove("is-min");
+    if (PHONE && PHONE.matches) el.classList.add("is-min");
+    else el.classList.remove("is-min");
     minLabel();
   }
 
@@ -697,6 +728,7 @@
     exit,
     openPanel,
     active: () => Boolean(run.place),
+    keepsPin,
     scope: () => (run.place ? run.scope : "entire"),
     state: run,
     CANDIDATES,

@@ -2592,6 +2592,9 @@ button:hover { border-color: #9fd4e2; }
   .nearby-card:not(.is-min) .nearby-head strong { font-size: 14px; }
   .nearby-card:not(.is-min) .nearby-list { flex: 1 1 auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .nearby-card:not(.is-min) .nearby-min { min-width: 92px; border-color: #9fd4e2; }
+  /* Mile chips stay on the small bar. The full sheet stays off the layer picker. */
+  .nearby-card.is-min .nearby-radius { display: flex; }
+  body:has(#welcome:not([hidden])) .nearby-card { display: none; }
 }
 
 /* The listen panel fills the stage; hide the heading so it does not show through. */
