@@ -17,6 +17,10 @@ visualizer/data/feeds.json
 .ftp-credentials
 .netrc
 globalstatus/data/*.lock
+globalstatus/data/voacap-ssn.json
+globalstatus/data/voacap-ssn.json.gz
+globalstatus/data/voacap-ssn.json.zst
+globalstatus/data/voacap-cache/
 globalstatus/data/stop.flag
 globalstatus/data/scan-cache.json
 globalstatus/data/poll-status.json

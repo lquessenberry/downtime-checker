@@ -139,6 +139,7 @@
       `<button type="button" class="gsr-btn" data-sdr-act="mesh-tab">MESH RADIO</button>` +
       `<button type="button" class="gsr-btn gsr-wide" data-sdr-act="workbench">OPEN SDR WORKBENCH</button>` +
       `<button type="button" class="gsr-btn gsr-wide" data-sdr-act="mesh-workbench">OPEN MESH WORKBENCH</button>` +
+      `<button type="button" class="gsr-btn gsr-wide" data-sdr-act="field">RADIO FIELD TEST</button>` +
       `<button type="button" class="gsr-btn gsr-wide gsr-share" data-sdr-act="share" aria-pressed="false">SHARE LIVE FEED: OFF</button>` +
       `</div>` +
       `<p class="gsr-bar-note gsr-share-note" data-sdr-sharenote>${esc(SHARE_OFF_NOTE)}</p>` +
@@ -1909,6 +1910,7 @@
       else if (a === "mesh-send") meshSend();
       else if (a === "mydev") myDevicesClick();
       else if (a === "workbench") { if (st.wbOpen) closeWorkbench(); else openWorkbench(); }
+      else if (a === "field" && root.GsaRadioField) root.GsaRadioField.open();
       return;
     }
     const sw = t.closest("[data-sdr-toggle], [data-welcome-sdr]");

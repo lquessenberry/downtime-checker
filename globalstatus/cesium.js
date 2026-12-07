@@ -859,6 +859,9 @@ async function startGlobe() {
   if (window.GsaSdr) {
     try { window.GsaSdr.init({ viewer: () => state.viewer }); } catch (error) { console.warn("SDR init failed", error); }
   }
+  if (window.GsaRadioField) {
+    try { window.GsaRadioField.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Radio field init failed", error); }
+  }
   if (window.GsaCommunity) {
     try { window.GsaCommunity.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Community Feed init failed", error); }
   }
@@ -905,6 +908,10 @@ async function startGlobe() {
   viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_CLICK);
   const popupClicks = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
   popupClicks.setInputAction((click) => {
+    if (window.GsaRadioField && window.GsaRadioField.takeClick && window.GsaRadioField.takeClick(click, viewer)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      return;
+    }
     // Cluster click: zoom-to-fit via GsaCluster (cluster.js). Any layer that
     // tags a pick with GsaCluster.tag() gets this automatically.
     if (window.GsaCluster && window.GsaCluster.handleClick && window.GsaCluster.handleClick(click.position, viewer)) {

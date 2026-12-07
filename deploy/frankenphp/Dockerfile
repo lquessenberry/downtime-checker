@@ -1,12 +1,31 @@
 # FrankenPHP (Caddy + PHP 8.4, classic mode) serving the globalstatus/ Cesium site.
 # Build from the repo root:
 #   docker build -f deploy/frankenphp/Dockerfile -t globalstatus-franken .
+
+# VOACAP (ITS public domain; James Watson's Linux port is CC0).
+# Pinned to jawatson/voacapl v0.7.7, commit c12a98b348c39f36f2659b8b3aa97b86284c8a1d.
+# make -j breaks the anttyp99 Fortran modules, so the build is serial.
+# /opt/voacap/itshfbc must stay at or under 52 characters with no spaces.
+FROM dunglas/frankenphp:1-php8.4-alpine AS voacap
+RUN apk add --no-cache build-base gfortran
+ADD --checksum=sha256:744ba977bb97394e3ba68fd53e82fc0d51ef1234023ebee89b4fe4bbc98c922c \
+    https://github.com/jawatson/voacapl/archive/refs/tags/v0.7.7.tar.gz /tmp/voacapl.tar.gz
+RUN tar -xzf /tmp/voacapl.tar.gz -C /tmp \
+ && cd /tmp/voacapl-0.7.7 \
+ && ./configure --prefix=/opt/voacap \
+ && make -j1 \
+ && make install \
+ && HOME=/opt/voacap /opt/voacap/bin/makeitshfbc \
+ && test -x /opt/voacap/bin/voacapl \
+ && test -d /opt/voacap/itshfbc/coeffs \
+ && rm -rf /tmp/voacapl-0.7.7 /tmp/voacapl.tar.gz
+
 FROM dunglas/frankenphp:1-php8.4-alpine
 
 # iputils: real ICMP ping for the grid pass (otherwise probe_mode falls back to HTTPS).
 # su-exec: start as root to chown the Fly volume, then drop to user app.
 # mdbtools-utils: mdb-export for the daily NTSB weekly-update refresh (aviation/).
-RUN apk add --no-cache zstd brotli iputils su-exec python3 py3-numpy py3-onnxruntime mdbtools-utils \
+RUN apk add --no-cache zstd brotli iputils su-exec python3 py3-numpy py3-onnxruntime mdbtools-utils libgfortran \
  && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 COPY deploy/frankenphp/php.ini $PHP_INI_DIR/conf.d/zz-globalstatus.ini
@@ -21,9 +40,11 @@ ADD --checksum=sha256:07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c99
 COPY deploy/frankenphp/rag/ /app/share/rag/
 # NTSB aviation refresh (public domain data, run by the poller at most once a day).
 COPY deploy/frankenphp/aviation/ /app/share/aviation/
-ENV PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 GS_RAG_MODEL=/app/share/rag-model
+ENV PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 GS_RAG_MODEL=/app/share/rag-model \
+    GS_VOACAP_BIN=/opt/voacap/bin/voacapl GS_ITSHFBC=/opt/voacap/itshfbc
 # ALPR refresh scripts (OpenStreetMap + EFF Atlas), started in the background by the poller.
 COPY deploy/frankenphp/alpr/ /app/share/alpr/
+COPY --from=voacap /opt/voacap /opt/voacap
 COPY globalstatus/ /app/public/
 
 # Precompress the big static files once, so requests never compress them live.
@@ -38,7 +59,7 @@ RUN rm -f /app/public/vendor/cesium/index.js /app/public/vendor/cesium/index.cjs
  && chmod +x /usr/local/bin/gsa-start \
  && adduser -D -H -u 10001 app \
  && mkdir -p /app/public/data /data/caddy /config/caddy \
- && chown -R app:app /app/public /app/share /data/caddy /config/caddy
+ && chown -R app:app /app/public /app/share /opt/voacap /data/caddy /config/caddy
 
 ENV PORT=8080 XDG_DATA_HOME=/data XDG_CONFIG_HOME=/config
 EXPOSE 8080
