@@ -63,11 +63,12 @@ class LayerListTests(unittest.TestCase):
         "Video Analytics": "video-analytics.json", "Fusion Center": "fusion-centers.json",
     }
 
-    def test_twelve_atlas_layers_plus_both_camera_files(self):
+    def test_twelve_atlas_layers_plus_camera_files(self):
         ids = [l["id"] for l in R.LAYERS]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len([l for l in R.LAYERS if l["id"] not in ("cameras", "cctv")]), 12)
+        self.assertEqual(len([l for l in R.LAYERS if l["id"] not in ("cameras", "cctv", "speed")]), 12)
         self.assertIn("cctv", ids)
+        self.assertIn("speed", ids)
 
     def test_new_layers_use_the_atlas_technology_column(self):
         by_tech = {l.get("tech"): l for l in R.LAYERS}

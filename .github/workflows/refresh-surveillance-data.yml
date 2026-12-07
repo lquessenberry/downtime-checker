@@ -1,7 +1,7 @@
 name: Refresh SURVEILLANCE data
 
 # Weekly rebuild of the SURVEILLANCE layer files the live site reads
-# (OpenStreetMap ALPR and CCTV cameras and twelve EFF Atlas agency lists). Cron only runs
+# (OpenStreetMap ALPR, CCTV, and speed and red-light cameras, and twelve EFF Atlas agency lists). Cron only runs
 # from the repository default branch, which is feat/globalstatus-prod.
 #
 # Sunday 10:17 UTC is 4:17 AM CT in winter (CST) and 5:17 AM CT in summer (CDT).
@@ -46,7 +46,7 @@ jobs:
           python-version: "3.12"
 
       - name: Fetcher tests
-        run: python3 -m unittest deploy/frankenphp/alpr/tests/test_alpr.py deploy/frankenphp/alpr/tests/test_cctv.py scripts/alpr/tests/test_refresh_prod_data.py
+        run: python3 -m unittest deploy/frankenphp/alpr/tests/test_alpr.py deploy/frankenphp/alpr/tests/test_cctv.py deploy/frankenphp/alpr/tests/test_speed.py scripts/alpr/tests/test_refresh_prod_data.py
 
       - name: Refresh layer files
         id: data
@@ -72,6 +72,7 @@ jobs:
           git add \
             globalstatus/layers-data/alpr/cameras.json.gz \
             globalstatus/layers-data/alpr/cctv-cameras.json.gz \
+            globalstatus/layers-data/alpr/speed-cameras.json.gz \
             globalstatus/layers-data/alpr/agencies.json \
             globalstatus/layers-data/alpr/cell-site-simulators.json \
             globalstatus/layers-data/alpr/face-recognition.json \
