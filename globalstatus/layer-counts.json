@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T18:36:00Z",
+  "generated": "2026-12-07T19:05:00Z",
   "layers": {
     "aeronet": 1676,
     "airports": 5282,
@@ -220,12 +220,13 @@
     "ushighways": 9907,
     "volcano": 297,
     "emergency-sirens": 6230,
-    "ambulance-stations": 2327
+    "ambulance-stations": 2327,
+    "jails-prisons": 3345
   },
   "groups": {
     "group-conflict-military": 24195,
     "group-earth-oceans": 301,
-    "group-emergency": 86750,
+    "group-emergency": 90095,
     "group-environment-energy": 426,
     "group-firearms": 372,
     "group-government-infrastructure": 384,

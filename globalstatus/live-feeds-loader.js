@@ -340,5 +340,28 @@
       popupHtml(item, opts, api) { return root.GsaEms ? root.GsaEms.popupHtml(item, opts, api) : ""; },
     };
     root.GsaExtraLayers.register("ambulance-stations", emsStub);
+
+    // JAILS & PRISONS (OpenStreetMap): jails-prisons.js is fetched on first toggle only.
+    let jailScript = null;
+    function jailModule() {
+      if (root.GsaJails) return Promise.resolve(root.GsaJails);
+      if (!jailScript) {
+        jailScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/jails-prisons.js?v=20261207jail1";
+          el.async = true;
+          el.onload = () => (root.GsaJails ? resolve(root.GsaJails) : reject(new Error("jail module missing")));
+          el.onerror = () => { jailScript = null; reject(new Error("could not load the jail module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return jailScript;
+    }
+    const jailStub = {
+      async add(L, s, api, token) { return (await jailModule()).prisons.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaJails) root.GsaJails.prisons.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaJails ? root.GsaJails.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("jails-prisons", jailStub);
   }
 })(window);
