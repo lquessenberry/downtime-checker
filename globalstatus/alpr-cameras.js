@@ -1,7 +1,7 @@
 /* Global Status · SURVEILLANCE > License Plate Readers: ALPR cameras (community-mapped) and ALPR agencies
  *
  * Ported from Lee Quessenberry's PR #453. Loaded on first toggle (live-feeds-loader.js registers stubs
- * for the kinds "alpr-cameras" and "alpr-agencies"). Data, read only from this site (saved copies):
+ * for the kinds "alpr-cameras", "alpr-agencies" and one per EFF Atlas technology). Data, read only from this site (saved copies):
  *   /layers-data/alpr/cameras.json.gz  OpenStreetMap nodes tagged man_made=surveillance + surveillance:type=ALPR.
  *                                    ODbL, (c) OpenStreetMap contributors.
  *   /layers-data/alpr/agencies.json  Agencies the EFF Atlas of Surveillance lists with plate readers (CC BY 4.0).
@@ -23,13 +23,35 @@
   const GID = { flock: 0, moto: 1, other: 2, none: 3 };
   // Agency layers, all from the EFF Atlas of Surveillance. One pin per city or county centre; a pin is an agency, never a device.
   const AGENCY_KINDS = {
-    ag: { id: "ag", loader: "agencies", color: "#7c8cff", noun: "plate readers", title: "Agencies with plate readers (EFF Atlas)", path: "/layers-data/alpr/agencies.json",
+    ag: { id: "ag", loader: "agencies", color: "#7c8cff", noun: "plate readers", tech: "License Plate Readers", title: "Agencies with plate readers (EFF Atlas)", path: "/layers-data/alpr/agencies.json",
           what: "automated license plate readers", info: "Agencies the EFF Atlas of Surveillance lists with plate readers." },
-    cell: { id: "cell", loader: "cellsite", color: "#ffd23f", noun: "cell-site simulators", title: "Agencies with cell-site simulators (EFF Atlas)", path: "/layers-data/alpr/cell-site-simulators.json",
+    cell: { id: "cell", loader: "cellsite", color: "#ffd23f", noun: "cell-site simulators", tech: "Cell-Site Simulators", title: "Agencies with cell-site simulators (EFF Atlas)", path: "/layers-data/alpr/cell-site-simulators.json",
             what: "cell-site simulators", info: "Agencies the EFF Atlas of Surveillance lists with cell-site simulators." },
-    face: { id: "face", loader: "face", color: "#2ee6c4", noun: "face recognition", title: "Agencies with face recognition (EFF Atlas)", path: "/layers-data/alpr/face-recognition.json",
+    face: { id: "face", loader: "face", color: "#2ee6c4", noun: "face recognition", tech: "Face Recognition", title: "Agencies with face recognition (EFF Atlas)", path: "/layers-data/alpr/face-recognition.json",
             what: "face recognition", info: "Agencies the EFF Atlas of Surveillance lists with face recognition." },
+    // Nine more Atlas technologies. tech is the plain name shown on cards; thing is what a pin is not.
+    bodycam: { id: "bodycam", loader: "bodycam", color: "#ff8fb1", noun: "body-worn cameras", tech: "Body-worn Cameras", thing: "camera", title: "Agencies with body-worn cameras (EFF Atlas)", path: "/layers-data/alpr/body-worn-cameras.json",
+               what: "body-worn cameras", info: "Agencies the EFF Atlas of Surveillance lists with body-worn cameras." },
+    drone: { id: "drone", loader: "drone", color: "#a3e635", noun: "police drones", tech: "Police Drones", thing: "drone", title: "Agencies with police drones (EFF Atlas)", path: "/layers-data/alpr/drones.json",
+             what: "drones", info: "Agencies the EFF Atlas of Surveillance lists with drones." },
+    platform: { id: "platform", loader: "platform", color: "#a78bfa", noun: "investigative platforms", tech: "Investigative Platforms", thing: "platform", title: "Agencies with investigative platforms (EFF Atlas)", path: "/layers-data/alpr/investigative-platforms.json",
+                what: "third-party investigative platforms", info: "Agencies the EFF Atlas of Surveillance lists with third-party investigative platforms." },
+    registry: { id: "registry", loader: "registry", color: "#fb923c", noun: "camera registries", tech: "Camera Registries", thing: "camera", title: "Agencies with camera registries (EFF Atlas)", path: "/layers-data/alpr/camera-registries.json",
+                what: "camera registries", info: "Agencies the EFF Atlas of Surveillance lists with camera registries." },
+    rtcc: { id: "rtcc", loader: "rtcc", color: "#38bdf8", noun: "real-time crime centers", tech: "Real-Time Crime Centers", thing: "facility", title: "Agencies with real-time crime centers (EFF Atlas)", path: "/layers-data/alpr/real-time-crime-centers.json",
+            what: "real-time crime centers", info: "Agencies the EFF Atlas of Surveillance lists with real-time crime centers." },
+    gunshot: { id: "gunshot", loader: "gunshot", color: "#f87171", noun: "gunshot detection", tech: "Gunshot Detection", thing: "sensor", title: "Agencies with gunshot detection (EFF Atlas)", path: "/layers-data/alpr/gunshot-detection.json",
+               what: "gunshot detection", info: "Agencies the EFF Atlas of Surveillance lists with gunshot detection." },
+    policing: { id: "policing", loader: "policing", color: "#f0abfc", noun: "predictive policing", tech: "Predictive Policing", thing: "tool", title: "Agencies with predictive policing (EFF Atlas)", path: "/layers-data/alpr/predictive-policing.json",
+                what: "software-directed (predictive) policing", info: "Agencies the EFF Atlas of Surveillance lists with software-directed (predictive) policing." },
+    analytics: { id: "analytics", loader: "analytics", color: "#fde68a", noun: "video analytics", tech: "Video Analytics", thing: "camera", title: "Agencies with video analytics (EFF Atlas)", path: "/layers-data/alpr/video-analytics.json",
+                 what: "video analytics", info: "Agencies the EFF Atlas of Surveillance lists with video analytics." },
+    fusion: { id: "fusion", loader: "fusion", color: "#e2e8f0", noun: "fusion centers", tech: "Fusion Centers", thing: "facility", title: "Agencies with fusion centers (EFF Atlas)", path: "/layers-data/alpr/fusion-centers.json",
+              what: "fusion centers", info: "Agencies the EFF Atlas of Surveillance lists with fusion centers." },
   };
+  // What a pin is not (cards and panel): a camera for the ALPR agencies, a device for the older Atlas layers.
+  function thingOf(K) { return K.thing || (K.id === "ag" ? "camera" : "device"); }
+  function techOf(K) { return K.tech || K.noun.replace(/^./, (c) => c.toUpperCase()); }
   const AG_IDS = Object.keys(AGENCY_KINDS);
   for (const id of AG_IDS) Object.assign(AGENCY_KINDS[id], { data: null, L: null, on: false, bind: null, token: 0 });  const NEVER_GROUP = Infinity;    // GsaCluster.bind option: every pin always shows on its own
   const CONE_MAX_H = 25000;        // direction cones only below this height (metres)
@@ -448,13 +470,21 @@ body.welcome-open .gs-alpr-reopen,body:has(#selected:not([hidden])) .gs-alpr-reo
         }).join("");
         h += `<div class="small">Cones show the mapped direction where the tag exists; zoom in to see them.</div>`;
       }
-      for (const id of AG_IDS) {
-        const K = AGENCY_KINDS[id], a = c.agencies && c.agencies[id];
-        if (!K.on || !a) continue;
-        h += `<dl style="margin-top:8px"><dt><span class="sw" style="background:${K.color}"></span> ${esc(K.title)}</dt><dd>${fmt(a.national)}</dd>` +
-          (id === "ag" ? `<dt>Arkansas</dt><dd>${fmt(a.arkansas)}</dd>` : "") +
-          `<dt>Agencies in current view</dt><dd>${fmt(a.inView)}</dd></dl>` +
-          `<div class="small">A pin is an agency, at its city or county centre. It is not the location of a ${id === "ag" ? "camera" : "device"}. Source: EFF Atlas of Surveillance, CC BY 4.0.</div>`;
+      const onIds = AG_IDS.filter((id) => AGENCY_KINDS[id].on && c.agencies && c.agencies[id]);
+      if (onIds.length > 3) {
+        // Many layers on (ALL SURVEILLANCE): one row per layer, agencies in view / all agencies.
+        h += `<dl style="margin-top:8px">` + onIds.map((id) => {
+          const K = AGENCY_KINDS[id], a = c.agencies[id];
+          return `<dt><span class="sw" style="background:${K.color}"></span> ${esc(techOf(K))}</dt><dd>${fmt(a.inView)} / ${fmt(a.national)}</dd>`;
+        }).join("") + `</dl><div class="small">Agencies in the current view / agencies in the Atlas. A pin is an agency, at its city or county centre. It is not the location of a camera or device. Source: EFF Atlas of Surveillance, CC BY 4.0.</div>`;
+      } else {
+        for (const id of onIds) {
+          const K = AGENCY_KINDS[id], a = c.agencies[id];
+          h += `<dl style="margin-top:8px"><dt><span class="sw" style="background:${K.color}"></span> ${esc(K.title)}</dt><dd>${fmt(a.national)}</dd>` +
+            (id === "ag" ? `<dt>Arkansas</dt><dd>${fmt(a.arkansas)}</dd>` : "") +
+            `<dt>Agencies in current view</dt><dd>${fmt(a.inView)}</dd></dl>` +
+            `<div class="small">A pin is an agency, at its city or county centre. It is not the location of a ${thingOf(K)}. Source: EFF Atlas of Surveillance, CC BY 4.0.</div>`;
+        }
       }
       h += `<details><summary>Sources</summary><p class="small">Counts come from the saved files, not from other sites' totals.</p><ul>` +
         SOURCES.map((s) => `<li>${esc(s[0])} <span class="small">${esc(s[1])}</span></li>`).join("") + `</ul></details>`;
@@ -487,9 +517,9 @@ body.welcome-open .gs-alpr-reopen,body:has(#selected:not([hidden])) .gs-alpr-reo
     ];
     return out.map((x) => "<br>" + x).join("");
   }
-  function agencyRows(sp) {
+  function agencyRows(sp, tech) {
     const rows = sp.list.slice(0, 12).map((a) => {
-      const bits = [a.kind, a.vendors && a.vendors.length ? "vendor: " + a.vendors.join(", ") : "", a.county, a.state].filter(Boolean);
+      const bits = [tech, a.kind, a.vendors && a.vendors.length ? "vendor: " + a.vendors.join(", ") : "", a.county, a.state].filter(Boolean);
       return `<li><b>${esc(a.name)}</b><br><span class="small">${esc(bits.join(" · "))}</span></li>`;
     }).join("");
     const more = sp.list.length > 12 ? `<br>and ${sp.list.length - 12} more here` : "";
@@ -507,9 +537,9 @@ body.welcome-open .gs-alpr-reopen,body:has(#selected:not([hidden])) .gs-alpr-reo
       if (!spot) continue;
       shown.push(X);
       out.push(`<b>${esc(X.title.replace(" (EFF Atlas)", ""))}</b>`);
-      out.push(agencyRows(spot));
+      out.push(agencyRows(spot, techOf(X)));
     }
-    out.push(`<span class="gsx-card-credit">The Atlas lists ${shown.length > 1 ? "these agencies, each with the technology named above" : "these agencies with " + K.what}. A pin is the agency, placed at the centre of its city or county. It is not the location of a ${K.id === "ag" ? "camera" : "device"}, and it does not say where or how often the technology is used. Source: Atlas of Surveillance, Electronic Frontier Foundation and the Reynolds School of Journalism, University of Nevada, Reno (CC BY 4.0).</span>`);
+    out.push(`<span class="gsx-card-credit">The Atlas lists ${shown.length > 1 ? "these agencies, each with the technology named above" : "these agencies with " + K.what}. A pin is the agency, placed at the centre of its city or county. It is not the location of a ${thingOf(K)}, and it does not say where or how often the technology is used. Source: Atlas of Surveillance, Electronic Frontier Foundation and the Reynolds School of Journalism, University of Nevada, Reno (CC BY 4.0).</span>`);
     return out.map((x) => "<br>" + x).join("");
   }
 
@@ -555,11 +585,14 @@ body.welcome-open .gs-alpr-reopen,body:has(#selected:not([hidden])) .gs-alpr-reo
       popupHtml,
     };
   }
-  const agLoader = agLoaderOf(AGENCY_KINDS.ag), cellLoader = agLoaderOf(AGENCY_KINDS.cell), faceLoader = agLoaderOf(AGENCY_KINDS.face);
+  // One loader per Atlas technology, keyed by K.loader (live-feeds-loader.js registers a stub for each kind).
+  const agLoaders = {};
+  for (const id of AG_IDS) agLoaders[AGENCY_KINDS[id].loader] = agLoaderOf(AGENCY_KINDS[id]);
 
-  root.GsaAlpr = {
-    cameras: camLoader, agencies: agLoader, cellsite: cellLoader, face: faceLoader, popupHtml,
-    state: () => ({ camOn: S.camOn, agOn: AGENCY_KINDS.ag.on, cellOn: AGENCY_KINDS.cell.on, faceOn: AGENCY_KINDS.face.on, counts: S.counts, filter: Object.assign({}, S.filter), state: S.state }),
+  root.GsaAlpr = Object.assign({}, agLoaders, {
+    cameras: camLoader, agencies: agLoaders.agencies, cellsite: agLoaders.cellsite, face: agLoaders.face, popupHtml,
+    state: () => ({ camOn: S.camOn, agOn: AGENCY_KINDS.ag.on, cellOn: AGENCY_KINDS.cell.on, faceOn: AGENCY_KINDS.face.on,
+      on: AG_IDS.reduce((o, id) => { o[id] = AGENCY_KINDS[id].on; return o; }, {}), counts: S.counts, filter: Object.assign({}, S.filter), state: S.state }),
     counts: computeCounts,
     flyToJonesboro: () => flyTo(JONESBORO.lon, JONESBORO.lat, JONESBORO.h),
     // Screen position of a drawn camera pin (QA / Playwright).
@@ -584,5 +617,5 @@ body.welcome-open .gs-alpr-reopen,body:has(#selected:not([hidden])) .gs-alpr-reo
       return null;
     },
     _groupOf: groupOf, _decodeCameras: decodeCameras, _decodeAgencies: decodeAgencies, _dateText: dateText, _esc: esc,
-  };
+  });
 })(window);

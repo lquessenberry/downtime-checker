@@ -1,7 +1,7 @@
 name: Refresh SURVEILLANCE data
 
 # Weekly rebuild of the SURVEILLANCE layer files the live site reads
-# (OpenStreetMap ALPR cameras and EFF Atlas agency lists). Cron only runs
+# (OpenStreetMap ALPR cameras and twelve EFF Atlas agency lists). Cron only runs
 # from the repository default branch, which is feat/globalstatus-prod.
 #
 # Sunday 10:17 UTC is 4:17 AM CT in winter (CST) and 5:17 AM CT in summer (CDT).
@@ -74,6 +74,15 @@ jobs:
             globalstatus/layers-data/alpr/agencies.json \
             globalstatus/layers-data/alpr/cell-site-simulators.json \
             globalstatus/layers-data/alpr/face-recognition.json \
+            globalstatus/layers-data/alpr/body-worn-cameras.json \
+            globalstatus/layers-data/alpr/drones.json \
+            globalstatus/layers-data/alpr/investigative-platforms.json \
+            globalstatus/layers-data/alpr/camera-registries.json \
+            globalstatus/layers-data/alpr/real-time-crime-centers.json \
+            globalstatus/layers-data/alpr/gunshot-detection.json \
+            globalstatus/layers-data/alpr/predictive-policing.json \
+            globalstatus/layers-data/alpr/video-analytics.json \
+            globalstatus/layers-data/alpr/fusion-centers.json \
             globalstatus/layer-counts.json
           if git diff --cached --quiet; then
             echo "committed=false" >> "$GITHUB_OUTPUT"
@@ -87,7 +96,7 @@ jobs:
           git push -u origin "$branch"
           gh pr create --base feat/globalstatus-prod --head "$branch" \
             --title "SURVEILLANCE data: weekly refresh" \
-            --body "Automatic weekly refresh of the SURVEILLANCE layer files the live site reads (OpenStreetMap ALPR cameras and EFF Atlas agency lists). Counts: \`${counts}\`. No code changes."
+            --body "Automatic weekly refresh of the SURVEILLANCE layer files the live site reads (OpenStreetMap ALPR cameras and twelve EFF Atlas agency lists). Counts: \`${counts}\`. No code changes."
           # Rebase merge keeps the Will Casey author. The ruleset allows rebase and does not require reviews.
           gh pr merge --rebase --delete-branch
           echo "committed=true" >> "$GITHUB_OUTPUT"

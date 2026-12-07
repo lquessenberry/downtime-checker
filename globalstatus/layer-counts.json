@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T19:49:18Z",
+  "generated": "2026-12-07T15:52:18Z",
   "layers": {
     "aeronet": 1676,
     "airports": 5282,
@@ -8,8 +8,17 @@
     "alpr-cameras": 147829,
     "asiapac": 2084,
     "asiapaclists": 368,
+    "atlas-body-worn-cameras": 5635,
+    "atlas-camera-registries": 828,
     "atlas-cell-site-simulators": 83,
+    "atlas-drones": 1930,
     "atlas-face-recognition": 963,
+    "atlas-fusion-centers": 78,
+    "atlas-gunshot-detection": 248,
+    "atlas-investigative-platforms": 1047,
+    "atlas-predictive-policing": 152,
+    "atlas-real-time-crime-centers": 253,
+    "atlas-video-analytics": 88,
     "bases": 24100,
     "border": 45,
     "canada": 1617,
@@ -222,7 +231,7 @@
     "group-militias": 142,
     "group-power-comms": 190440,
     "group-space": 84,
-    "group-surveillance": 152725,
+    "group-surveillance": 162984,
     "group-transportation": 5577
   }
 }
