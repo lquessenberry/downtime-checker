@@ -348,6 +348,7 @@ def main():
     alpr_files = {
         "alpr-cameras": os.path.join(alpr_dir, "cameras.json.gz"),
         "cctv-cameras": os.path.join(alpr_dir, "cctv-cameras.json.gz"),
+        "speed-cameras": os.path.join(alpr_dir, "speed-cameras.json.gz"),
         "alpr-agencies": os.path.join(alpr_dir, "agencies.json"),
         "atlas-cell-site-simulators": os.path.join(alpr_dir, "cell-site-simulators.json"),
         "atlas-face-recognition": os.path.join(alpr_dir, "face-recognition.json"),
@@ -442,7 +443,7 @@ def main():
     if n is not None:
         groups["group-livecams"] = n
     n = sum_keys([
-        "alpr-cameras", "cctv-cameras", "alpr-agencies",
+        "alpr-cameras", "cctv-cameras", "speed-cameras", "alpr-agencies",
         "atlas-cell-site-simulators", "atlas-face-recognition",
     ] + list(ATLAS_EXTRA))
     if n is not None:
@@ -474,7 +475,7 @@ def main():
     for L in reg.get("layers") or []:
         gid = "group-" + L.get("group", "")
         key = L.get("key")
-        if key in layers and (L.get("kind") in ("pack", "alpr-cameras", "cctv-cameras", "alpr-agencies", "alpr-cellsite", "alpr-face") or str(L.get("kind") or "").startswith("alpr-")):
+        if key in layers and (L.get("kind") in ("pack", "alpr-cameras", "cctv-cameras", "speed-cameras", "alpr-agencies", "alpr-cellsite", "alpr-face") or str(L.get("kind") or "").startswith("alpr-")):
             by_group[gid] += layers[key]
             has[gid] = True
     # Add pack totals to any core totals already computed. SURVEILLANCE

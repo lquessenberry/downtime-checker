@@ -271,5 +271,28 @@
       root.GsaExtraLayers.register("alpr-" + k, alprStub(k));
     });
     root.GsaExtraLayers.register("cctv-cameras", cctvStub);
+
+    // SPEED & RED-LIGHT CAMERAS (OpenStreetMap): speed-cameras.js is fetched on first toggle only.
+    let speedScript = null;
+    function speedModule() {
+      if (root.GsaSpeed) return Promise.resolve(root.GsaSpeed);
+      if (!speedScript) {
+        speedScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/speed-cameras.js?v=20261207spd1";
+          el.async = true;
+          el.onload = () => (root.GsaSpeed ? resolve(root.GsaSpeed) : reject(new Error("speed camera module missing")));
+          el.onerror = () => { speedScript = null; reject(new Error("could not load the speed camera module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return speedScript;
+    }
+    const speedStub = {
+      async add(L, s, api, token) { return (await speedModule()).cameras.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaSpeed) root.GsaSpeed.cameras.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaSpeed ? root.GsaSpeed.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("speed-cameras", speedStub);
   }
 })(window);

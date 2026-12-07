@@ -15,6 +15,13 @@ equipment tags only (`surveillance`, `surveillance:type`, `surveillance:zone`, `
 query asks Overpass for no editor names, user ids or changesets. Camera pins are never grouped; zoomed in, only
 the pins in view are drawn. `asOf` is the OpenStreetMap database time of the fetch.
 
+`speed-cameras.json.gz`: OpenStreetMap nodes tagged `highway=speed_camera`, plus nodes and relations tagged
+`enforcement=maxspeed` or `enforcement=traffic_signals`, US only, gzipped. Ways are not included. (c) OpenStreetMap
+contributors, **ODbL 1.0**: this derived file stays open under ODbL. It holds each camera's fixed public position
+and only the type (speed or red-light), `maxspeed` and `direction` tags. A relation is stored at its centre.
+The query asks Overpass for no editor names, user ids or changesets. Pins are never grouped. `asOf` is the
+OpenStreetMap database time of the fetch.
+
 `agencies.json`, `cell-site-simulators.json`, `face-recognition.json` and nine more: agencies the EFF Atlas of
 Surveillance lists with automated license plate readers, cell-site simulators, face recognition and the technologies
 below. Atlas of Surveillance, Electronic Frontier Foundation and the Reynolds School of Journalism, University of
@@ -45,7 +52,7 @@ All of it is community-mapped / agency-listed and incomplete; a blank area does 
 ## Refreshing
 
 A weekly GitHub Actions job ("Refresh SURVEILLANCE data") runs every Sunday at 4:17 AM CT
-in winter (5:17 AM CT in summer). It uses the same fetchers as below (ALPR and CCTV cameras from Overpass, one request at a time), refuses to commit if a
+in winter (5:17 AM CT in summer). It uses the same fetchers as below (ALPR, CCTV, and speed and red-light cameras from Overpass, one request at a time), refuses to commit if a
 fetch fails or any layer's count drops more than 20%, does nothing when the data is unchanged, opens a pull request for the data (production requires one), merges it, and then
 dispatches the usual "Deploy production FTP" workflow so the files go live. You can also run
 it by hand from the Actions tab.
@@ -56,5 +63,5 @@ To refresh locally from the repo root:
     # python3 scripts/alpr/refresh_prod_data.py --force   # write files even if only timestamps changed
 
 That script is polite to Overpass, pulls the public Atlas CSV once, writes only the files the
-live site reads (the camera file and the twelve agency files), and deletes the extra `.json.gz` twins that `alpr_atlas.py` would otherwise leave
+live site reads (the ALPR, CCTV, and speed and red-light camera files, and the twelve agency files), and deletes the extra `.json.gz` twins that `alpr_atlas.py` would otherwise leave
 next to the agency files.
