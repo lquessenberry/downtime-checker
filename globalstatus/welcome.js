@@ -85,7 +85,7 @@
     { id: "disasters", group: "group-natural-disasters", title: "NATURAL DISASTERS", sub: "Earthquakes, volcanoes, tsunamis, wildfires and disasters", view: VIEW_WORLD, icon: I.quake },
     { id: "floods", group: "group-floods-water", title: "FLOODS & WATER", sub: "US river gauges in flood and coastal water levels", view: VIEW_US, icon: I.water },
     { id: "power", group: "group-power-comms", title: "POWER & COMMUNICATIONS", sub: "Outages, internet, scanners, towers, power grid and GPS jamming", view: [-130, 8, 5, 62], icon: I.bolt },
-    { id: "emergency", group: "group-emergency", title: "EMERGENCY SERVICES", sub: "USA police, sheriff, fire departments, hospitals, and tornado and emergency sirens", view: VIEW_US, icon: I.shield },
+    { id: "emergency", group: "group-emergency", title: "EMERGENCY SERVICES", sub: "USA police, sheriff, fire departments, hospitals, tornado and emergency sirens, and EMS and ambulance stations", view: VIEW_US, icon: I.shield },
     { id: "surveillance", group: "group-surveillance", title: "SURVEILLANCE", sub: "License plate readers, CCTV, speed and red-light cameras, and the agencies that use them", view: VIEW_US, icon: I.eye },
     { id: "conflict", group: "group-conflict-military", title: "CONFLICT & MILITARY", sub: "Global conflict tracker and military bases", view: VIEW_WORLD, icon: I.flag },
     { id: "health", group: "group-health", title: "HEALTH & HUMANITARIAN", sub: "Disease and animal outbreaks, hunger and US air quality", view: VIEW_WORLD, icon: I.health },

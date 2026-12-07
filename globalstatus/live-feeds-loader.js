@@ -317,5 +317,28 @@
       popupHtml(item, opts, api) { return root.GsaSiren ? root.GsaSiren.popupHtml(item, opts, api) : ""; },
     };
     root.GsaExtraLayers.register("emergency-sirens", sirenStub);
+
+    // EMS / AMBULANCE STATIONS (OpenStreetMap): ambulance-stations.js is fetched on first toggle only.
+    let emsScript = null;
+    function emsModule() {
+      if (root.GsaEms) return Promise.resolve(root.GsaEms);
+      if (!emsScript) {
+        emsScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/ambulance-stations.js?v=20261207ems1";
+          el.async = true;
+          el.onload = () => (root.GsaEms ? resolve(root.GsaEms) : reject(new Error("ambulance station module missing")));
+          el.onerror = () => { emsScript = null; reject(new Error("could not load the ambulance station module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return emsScript;
+    }
+    const emsStub = {
+      async add(L, s, api, token) { return (await emsModule()).stations.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaEms) root.GsaEms.stations.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaEms ? root.GsaEms.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("ambulance-stations", emsStub);
   }
 })(window);

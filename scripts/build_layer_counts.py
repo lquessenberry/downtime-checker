@@ -365,6 +365,7 @@ def main():
     emergency_dir = os.path.join(GS, "layers-data/emergency")
     emergency_files = {
         "emergency-sirens": os.path.join(emergency_dir, "emergency-sirens.json.gz"),
+        "ambulance-stations": os.path.join(emergency_dir, "ambulance-stations.json.gz"),
     }
     for key, path in emergency_files.items():
         if os.path.isfile(path):
@@ -459,7 +460,7 @@ def main():
     ] + list(ATLAS_EXTRA))
     if n is not None:
         groups["group-surveillance"] = n
-    n = sum_keys(["police", "sheriff", "fire", "hospitals", "emergency-sirens"])
+    n = sum_keys(["police", "sheriff", "fire", "hospitals", "emergency-sirens", "ambulance-stations"])
     if n is not None:
         groups["group-emergency"] = n
     n = sum_keys(["airports"])
