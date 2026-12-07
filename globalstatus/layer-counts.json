@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T16:09:09Z",
+  "generated": "2026-12-07T17:47:32Z",
   "layers": {
     "aeronet": 1676,
     "airports": 5282,
@@ -213,6 +213,7 @@
     "powerlines": 10618,
     "powerplants": 40032,
     "sheriff": 3965,
+    "speed-cameras": 2143,
     "statedot": 16886,
     "uk": 785,
     "uscity": 2257,
@@ -232,7 +233,7 @@
     "group-militias": 142,
     "group-power-comms": 190440,
     "group-space": 84,
-    "group-surveillance": 206565,
+    "group-surveillance": 208708,
     "group-transportation": 5577
   }
 }
