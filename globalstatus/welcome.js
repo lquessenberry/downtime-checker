@@ -255,6 +255,100 @@
       }
     }
   }
+  // ------------------------------------------------------------------ subcategory ALL
+  // Bulk on/off for a subcategory runs a few layers per frame so heavy imagery groups
+  // (43 NASA overlays) do not freeze the page, phones included.
+  var SUB_BATCH = 1;
+  var subJobs = new WeakMap();
+  var subSeq = 0;
+  var SUB_MEMBER = "[data-welcome-xl], [data-xl-toggle]";
+
+  function subMembers(details) {
+    if (!details) return [];
+    return Array.prototype.filter.call(details.querySelectorAll(SUB_MEMBER), function (b) {
+      return b.closest("details.welcome-xsub, details.gsx-sub") === details;
+    });
+  }
+  function subKey(btn) {
+    return btn.getAttribute("data-welcome-xl") || btn.getAttribute("data-xl-toggle");
+  }
+  function subLayerOn(btn) {
+    var key = subKey(btn);
+    if (root.GsaExtraLayers && root.GsaExtraLayers.isOn) return Boolean(root.GsaExtraLayers.isOn(key));
+    return btn.getAttribute("aria-pressed") === "true";
+  }
+  function subState(details) {
+    var list = subMembers(details);
+    var on = 0;
+    for (var i = 0; i < list.length; i += 1) if (subLayerOn(list[i])) on += 1;
+    if (!list.length || on === 0) return "off";
+    return on === list.length ? "on" : "mixed";
+  }
+  function paintSubAll(btn, state) {
+    var on = state === "on";
+    btn.classList.toggle("on", on);
+    btn.classList.toggle("is-mixed", state === "mixed");
+    btn.setAttribute("aria-checked", on ? "true" : state === "mixed" ? "mixed" : "false");
+  }
+  function syncSubAll() {
+    var subs = document.querySelectorAll("details.welcome-xsub, details.gsx-sub");
+    for (var i = 0; i < subs.length; i += 1) {
+      var btn = subs[i].querySelector(":scope > summary > [data-sub-all]");
+      if (btn) paintSubAll(btn, subState(subs[i]));
+    }
+  }
+  function toggleSubAll(details) {
+    if (!details) return;
+    var list = subMembers(details);
+    if (list.length < 2) return;
+    var job = subJobs.get(details);
+    if (job) job.cancelled = true;
+    // All on -> turn all off. Off or partly on -> turn the rest on (like the category ALL switch).
+    var turnOn = subState(details) !== "on";
+    var keys = [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (subLayerOn(list[i]) !== turnOn) keys.push(subKey(list[i]));
+    }
+    var mine = { cancelled: false, id: ++subSeq };
+    subJobs.set(details, mine);
+    var at = 0;
+    function step() {
+      if (mine.cancelled) return;
+      var end = Math.min(keys.length, at + SUB_BATCH);
+      for (; at < end; at += 1) {
+        if (root.GsaExtraLayers) root.GsaExtraLayers.setActive(keys[at], turnOn);
+      }
+      syncSwitches();
+      if (at < keys.length) root.setTimeout(step, 16);
+      else subJobs.delete(details);
+    }
+    step();
+  }
+  // The sidebar has the same subcategories (details.gsx-sub). Add the switch there too.
+  function installRailSubAll() {
+    var subs = document.querySelectorAll(".rail details.gsx-sub");
+    for (var i = 0; i < subs.length; i += 1) {
+      var sum = subs[i].querySelector(":scope > summary");
+      if (!sum || sum.querySelector("[data-sub-all]")) continue;
+      var n = subMembers(subs[i]).length;
+      if (n < 2) continue;
+      var nameEl = sum.querySelector("span");
+      sum.insertAdjacentHTML("beforeend", subAllSwitch(nameEl ? nameEl.textContent.trim() : "this group", n));
+    }
+    syncSubAll();
+  }
+  if (!installRailSubAll.bound) {
+    installRailSubAll.bound = true;
+    // Capture phase, so the <summary> default (fold / unfold) never runs for a switch tap.
+    document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest(".rail [data-sub-all]");
+      if (!b) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      toggleSubAll(b.closest("details"));
+    }, true);
+  }
+
   function allRailButton(groupId, title) {
     return '<button type="button" class="layer" data-cat-all="' + escText(groupId) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
       '<span class="layer-name"><span class="swatch" style="background:#e2e8f0"></span> ' + escText("ALL " + title) + '</span>' +
@@ -290,6 +384,13 @@
     }
   }
 
+  // One ALL switch on each subcategory header (2+ layers), like the category ALL switches.
+  function subAllSwitch(name, n) {
+    if (n < 2) return "";
+    return '<button type="button" class="sub-all" data-sub-all role="switch" aria-checked="false" aria-label="Turn every layer in ' + escText(name) + ' on or off" title="Turns every layer in this group on or off">' +
+      '<span class="switch" aria-hidden="true"></span></button>';
+  }
+
   // EXTRA LAYERS (extra-layers.js): the sidebar group's sub-groups, each collapsible,
   // each layer with its own switch (data-welcome-xl). Read from the page like the rest.
   function xlChoices(p) {
@@ -310,7 +411,8 @@
           '<div class="gsx-note" data-xl-note="' + escText(key) + '" hidden></div>';
       }
       html += '<details class="welcome-xsub" data-welcome-sub="' + escText(subs[i].getAttribute("data-xl-sub")) + '">' +
-        '<summary><span>' + escText(subs[i].getAttribute("data-xl-sub")) + '</span><em>' + buttons.length + '</em></summary>' + rows + '</details>';
+        '<summary><span>' + escText(subs[i].getAttribute("data-xl-sub")) + '</span><em>' + buttons.length + '</em>' +
+        subAllSwitch(subs[i].getAttribute("data-xl-sub"), buttons.length) + '</summary>' + rows + '</details>';
     }
     return html;
   }
@@ -482,6 +584,15 @@
     list.addEventListener("click", function (event) {
       // A tap that stopped the dive must not land on a row of the picker that opened
       // under the same finger, so rows ignore clicks for a moment after opening.
+      var subBtn = event.target.closest("[data-sub-all]");
+      if (subBtn) {
+        // A switch inside <summary>: never let the tap fold or unfold the group.
+        event.preventDefault();
+        event.stopPropagation();
+        stopSpin();
+        toggleSubAll(subBtn.closest("details"));
+        return;
+      }
       if (root.performance.now() - openedAt < 450) return;
       // The SDR category's own controls are handled by sdr-popup.js.
       if (event.target.closest("[data-sdr-ui], [data-welcome-sdr], [data-cf-ui], [data-welcome-cf]")) { stopSpin(); return; }
@@ -652,6 +763,7 @@
 
   // Mirror the sidebar switches. The picker stays open either way.
   function syncSwitches() {
+    syncSubAll();
     if (!box) return;
     var layers = box.querySelectorAll("[data-welcome-layer]");
     for (var i = 0; i < layers.length; i += 1) {
@@ -946,6 +1058,7 @@
     hooks.syncLayers = opts.syncLayers || hooks.syncLayers;
     installCategoryAll();
     build();
+    installRailSubAll();
     var buttons = document.querySelectorAll("[data-welcome-open]");
     for (var i = 0; i < buttons.length; i += 1) {
       buttons[i].addEventListener("click", function () {
