@@ -361,6 +361,17 @@ def main():
             if n is not None:
                 layers[key] = n
 
+    # EMERGENCY SERVICES pin files. Counted here, not by the surveillance refresh.
+    emergency_dir = os.path.join(GS, "layers-data/emergency")
+    emergency_files = {
+        "emergency-sirens": os.path.join(emergency_dir, "emergency-sirens.json.gz"),
+    }
+    for key, path in emergency_files.items():
+        if os.path.isfile(path):
+            n = alpr_count(path)
+            if n is not None:
+                layers[key] = n
+
     # ----- EXTRA LAYERS (pack counts already in the registry) -----
     reg = registry()
     for L in reg.get("layers") or []:
@@ -448,7 +459,7 @@ def main():
     ] + list(ATLAS_EXTRA))
     if n is not None:
         groups["group-surveillance"] = n
-    n = sum_keys(["police", "sheriff", "fire", "hospitals"])
+    n = sum_keys(["police", "sheriff", "fire", "hospitals", "emergency-sirens"])
     if n is not None:
         groups["group-emergency"] = n
     n = sum_keys(["airports"])
