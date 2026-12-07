@@ -341,5 +341,28 @@
       popupHtml(item, opts, api) { return root.GsaSpeed ? root.GsaSpeed.popupHtml(item, opts, api) : ""; },
     };
     root.GsaExtraLayers.register("speed-cameras", speedStub);
+
+    // TORNADO & EMERGENCY SIRENS (OpenStreetMap): emergency-sirens.js is fetched on first toggle only.
+    let sirenScript = null;
+    function sirenModule() {
+      if (root.GsaSiren) return Promise.resolve(root.GsaSiren);
+      if (!sirenScript) {
+        sirenScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/emergency-sirens.js?v=20261207u14";
+          el.async = true;
+          el.onload = () => (root.GsaSiren ? resolve(root.GsaSiren) : reject(new Error("siren module missing")));
+          el.onerror = () => { sirenScript = null; reject(new Error("could not load the siren module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return sirenScript;
+    }
+    const sirenStub = {
+      async add(L, s, api, token) { return (await sirenModule()).sirens.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaSiren) root.GsaSiren.sirens.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaSiren ? root.GsaSiren.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("emergency-sirens", sirenStub);
   }
 })(window);
