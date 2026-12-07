@@ -59,3 +59,14 @@
   font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .rf-hint { margin: 0; color: #94a3b8; font-size: 10.5px; }
+.rf-grid .rf-btn { align-self: end; margin-bottom: 6px; }
+.rf-btn:disabled { opacity: 0.6; cursor: progress; }
+.rf-bands-wrap { margin: 0 0 6px; overflow-x: auto; }
+.rf-bands { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rf-bands th, .rf-bands td { padding: 2px 4px; text-align: right; }
+.rf-bands th { color: #94a3b8; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; }
+.rf-bands td:first-child, .rf-bands th:first-child { text-align: left; }
+.rf-rel-good { color: #34d399; }
+.rf-rel-mid { color: #fbbf24; }
+.rf-rel-bad { color: #f87171; }
+.rf-band-on td { background: rgba(56, 189, 248, 0.12); }

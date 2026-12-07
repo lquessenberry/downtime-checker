@@ -23,7 +23,8 @@ poller from `deploy/globalstatus-live`.
 - Last-poll timestamps and caches live on a 1 GB Fly volume mounted at
   `/app/public/data`, so a restart does not immediately re-poll.
 - The machine is always on (`auto_stop` off, `min_machines_running` 1).
-- HTTP visitors only read caches. They never hit upstream.
+- HTTP visitors only read caches, except search and the HF forecast.
+  They never hit an upstream for a live layer.
 
 ## What changes for visitors
 
@@ -83,3 +84,17 @@ int8 + BM25 + geo and tier filters) and never writes answers. Every card cites i
 - Tests: `python3 -m unittest discover -s deploy/frankenphp/rag/tests`; Playwright in `rag/tests/e2e`
   (`GS_RAG_BASE=http://127.0.0.1:18080 npm test`, Playwright 1.56 for current Chrome).
 - Page: `/rag-search.html`.
+
+## HF forecast (VOACAP)
+
+`GET /api/hf/circuit` runs [voacapl](https://github.com/jawatson/voacapl) 0.7.7 in the
+image (ITS model, US public domain; Watson's port is CC0) and returns one
+Method 30 circuit for the path already in the radio field panel. Nine amateur
+band centers, plus the typed frequency, for the current UTC hour. The sunspot
+number is the latest NOAA SWPC monthly value, cached for twelve hours. A
+repeated path is cached for six hours under `data/voacap-cache/`.
+
+The result is a monthly median. It does not know today's Kp. Antennas are
+0 dBi isotropic and the required SNR is 10 dB. Where the binary is absent the
+route answers `available: false` and the panel keeps the geometric hops.
+Production static hosting does not run this engine.

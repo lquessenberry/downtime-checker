@@ -273,6 +273,9 @@
   let labels = null;
   let pickMode = null;
   let terrainToken = 0;
+  let forecast = null;
+  let forecastKey = "";
+  let forecastToken = 0;
 
   function viewer() { return viewerFn ? viewerFn() : null; }
   function C() { return root.Cesium; }
@@ -337,6 +340,7 @@
       hopH: num(q("[data-rf-hoph]").value),
       foF2: num(q("[data-rf-fof2]").value),
       hfMhz: num(q("[data-rf-hfmhz]").value),
+      power: num(q("[data-rf-power]").value),
       hops: num(q("[data-rf-hops]").value),
       takeoff: num(q("[data-rf-takeoff]").value),
       showDish: q("[data-rf-show-dish]").checked,
@@ -395,6 +399,7 @@
         freqMHz: Number.isFinite(form.hfMhz) ? form.hfMhz : 14.074,
         hops: form.hops,
       });
+      out.hf = forecastedWave(form, out.hf);
       out.flatHop = flatHopKm({
         heightKm: Number.isFinite(form.hopH) ? form.hopH : 300,
         takeoffDeg: Number.isFinite(form.takeoff) ? form.takeoff : 15,
@@ -450,13 +455,105 @@
       "MUF for one hop " + fmt(s.mufHop, 2) + " MHz (foF2 " + fmt(model.form.foF2, 2) + ")",
       zone,
       one,
+      forecastLine(model),
     ].filter(Boolean).join("\n");
+  }
+
+  function pathKey(form) {
+    if (!form.station || !form.far) return "";
+    const power = Number.isFinite(form.power) ? form.power : 100;
+    return [
+      form.station.lat.toFixed(2), form.station.lon.toFixed(2),
+      form.far.lat.toFixed(2), form.far.lon.toFixed(2),
+      power.toFixed(0),
+    ].join("|");
+  }
+
+  function forecastFresh(form) {
+    return Boolean(forecast && forecast.available && forecastKey === pathKey(form));
+  }
+
+  function chosenBand(form) {
+    if (!forecast || !forecast.bands || !forecast.bands.length) return null;
+    const want = Number.isFinite(form.hfMhz) ? form.hfMhz : 14.074;
+    let best = forecast.bands[0];
+    let gap = Math.abs(best.mhz - want);
+    forecast.bands.forEach((band) => {
+      const next = Math.abs(band.mhz - want);
+      if (next < gap) { gap = next; best = band; }
+    });
+    return best;
+  }
+
+  function forecastedWave(form, wave) {
+    if (!wave || !forecastFresh(form)) return wave;
+    const band = chosenBand(form);
+    if (!band) return wave;
+    const height = band.virtualHeightKm > 0 ? band.virtualHeightKm : (Number.isFinite(form.hopH) ? form.hopH : 300);
+    const next = skywave({
+      tx: form.station,
+      rx: form.far,
+      heightKm: height,
+      foF2: Number.isFinite(form.foF2) ? form.foF2 : 8,
+      freqMHz: Number.isFinite(form.hfMhz) ? form.hfMhz : 14.074,
+      hops: band.hops >= 1 ? band.hops : form.hops,
+    });
+    if (!next) return wave;
+    next.reliability = band.rel;
+    next.mode = band.mode;
+    next.forecastBand = band;
+    return next;
+  }
+
+  function forecastLine(model) {
+    if (!forecastFresh(model.form) || !model.hf || !model.hf.forecastBand) return "";
+    const band = model.hf.forecastBand;
+    const rel = Number.isFinite(band.rel) ? Math.round(band.rel * 100) + "%" : "—";
+    const snr = Number.isFinite(band.snr) ? Math.round(band.snr) + " dB" : "—";
+    const when = String(forecast.hour).padStart(2, "0") + ":00 UTC";
+    const ssn = Number.isFinite(forecast.ssn) ? " · sunspot " + forecast.ssn : "";
+    return "VOACAP " + band.name + " · reliability " + rel + " · SNR " + snr + " · mode " + (band.mode || "—")
+      + "\nMonthly median for " + when + ssn + ". Ignores today's Kp.";
+  }
+
+  function esc(text) {
+    return String(text == null ? "" : text).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  }
+
+  function relClass(rel) {
+    if (!(rel >= 0.2)) return "rf-rel-bad";
+    if (rel >= 0.5) return "rf-rel-good";
+    return "rf-rel-mid";
+  }
+
+  function voaHint(form) {
+    if (!forecast) return "Geometry until you ask for a forecast. The forecast is a monthly median for this UTC hour and ignores today's Kp.";
+    if (!forecast.available) return forecast.note || "This copy has no VOACAP engine. The arcs stay geometric.";
+    if (!forecastFresh(form)) return "The path changed. Forecast again. The arcs are back to geometry.";
+    return "Arcs follow the VOACAP mode and virtual height for the typed frequency. " + (forecast.credit || "");
+  }
+
+  function bandTable(form) {
+    if (!forecast || !forecast.available || !forecast.bands) return "";
+    const picked = forecastFresh(form) ? chosenBand(form) : null;
+    const rows = forecast.bands.map((band) => {
+      const on = picked && picked.mhz === band.mhz ? " rf-band-on" : "";
+      const rel = Number.isFinite(band.rel) ? Math.round(band.rel * 100) + "%" : "—";
+      const snr = Number.isFinite(band.snr) ? Math.round(band.snr) : "—";
+      return `<tr class="${relClass(band.rel)}${on}"><td>${esc(band.name)}</td><td>${esc(rel)}</td><td>${esc(snr)}</td><td>${esc(band.mode || "—")}</td></tr>`;
+    }).join("");
+    const stale = forecastFresh(form) ? "" : `<p class="rf-hint">The path changed. Forecast again.</p>`;
+    return stale + `<table class="rf-bands"><thead><tr><th>Band</th><th>REL</th><th>SNR</th><th>Mode</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   function paint(model) {
     panel.querySelector("[data-rf-dish]").textContent = dishText(model);
     panel.querySelector("[data-rf-los]").textContent = losText(model);
     panel.querySelector("[data-rf-hf]").textContent = hfText(model);
+    const bands = panel.querySelector("[data-rf-bands]");
+    const hint = panel.querySelector("[data-rf-voahint]");
+    if (bands) bands.innerHTML = bandTable(model.form);
+    if (hint) hint.textContent = voaHint(model.form);
     const gridEl = panel.querySelector("[data-rf-grid]");
     if (model.grid && root.document.activeElement !== gridEl) gridEl.value = model.grid;
     draw(model);
@@ -603,8 +700,15 @@
     addLabel(b.lon, b.lat, Math.max(0, b.rayM), "RX " + fmt(profile.distanceKm, 1) + " km", hue);
   }
 
+  function relColor(rel) {
+    if (!(rel >= 0)) return "#c4b5fd";
+    if (rel >= 0.5) return "#34d399";
+    if (rel >= 0.2) return "#fbbf24";
+    return "#f87171";
+  }
+
   function drawHf(form, wave) {
-    const hue = "#c4b5fd";
+    const hue = relColor(wave.reliability);
     wave.arcs.forEach((arc) => {
       addLine(arc.map((p) => cart(p.lon, p.lat, p.heightM)), cssColor(hue, 0.9), 2, false);
     });
@@ -668,8 +772,11 @@
       `<label>Hops<input data-rf-hops inputmode="numeric" placeholder="auto" aria-label="Number of hops"></label></div>` +
       `<label class="rf-full">Takeoff ° for one flat hop<input data-rf-takeoff inputmode="decimal" value="15" aria-label="Takeoff angle in degrees"></label>` +
       `<label class="rf-check"><input type="checkbox" data-rf-show-hf checked> Show hops and the skip ring</label>` +
+      `<div class="rf-grid"><label>Power W<input data-rf-power inputmode="decimal" value="100" aria-label="Transmitter power in watts"></label>` +
+      `<button type="button" class="rf-btn rf-primary" data-rf="forecast">FORECAST</button></div>` +
       `<pre class="rf-out" data-rf-hf></pre>` +
-      `<p class="rf-hint">Geometry at one virtual height. Not a VOACAP reliability forecast.</p></section>` +
+      `<div class="rf-bands-wrap" data-rf-bands></div>` +
+      `<p class="rf-hint" data-rf-voahint>Geometry until you ask for a forecast. The forecast is a monthly median for this UTC hour and ignores today's Kp.</p></section>` +
       `<div class="rf-row"><button type="button" class="rf-btn rf-primary" data-rf="copy">COPY</button>` +
       `<button type="button" class="rf-btn" data-rf="clear">CLEAR LINES</button></div>`;
     host.appendChild(el);
@@ -722,6 +829,51 @@
     else if (act === "show") showOnGlobe();
     else if (act === "clear") { clearDraw(); setNote("Lines cleared."); }
     else if (act === "copy") copyReport();
+    else if (act === "forecast") requestForecast();
+  }
+
+  function requestForecast() {
+    const form = readForm();
+    if (!form.station || !form.far) {
+      setNote("Set both ends of the path.");
+      return;
+    }
+    const token = ++forecastToken;
+    const btn = panel.querySelector("[data-rf='forecast']");
+    btn.disabled = true;
+    setNote("Running the monthly forecast…");
+    const q = new URLSearchParams();
+    q.set("txlat", form.station.lat.toFixed(4));
+    q.set("txlon", form.station.lon.toFixed(4));
+    q.set("rxlat", form.far.lat.toFixed(4));
+    q.set("rxlon", form.far.lon.toFixed(4));
+    if (Number.isFinite(form.hfMhz)) q.set("mhz", String(form.hfMhz));
+    q.set("powerW", String(Number.isFinite(form.power) ? form.power : 100));
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 25000);
+    const finish = () => {
+      clearTimeout(timer);
+      if (panel && token === forecastToken) btn.disabled = false;
+    };
+    fetch("/api/hf/circuit?" + q.toString(), { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: "application/json" } })
+      .then((res) => res.json().then((body) => ({ ok: res.ok, body })))
+      .then((res) => {
+        if (token !== forecastToken || !panel) return;
+        if (!res.ok || !res.body || typeof res.body !== "object") {
+          setNote(res.body && res.body.error ? res.body.error : "The forecast was rejected.");
+          return;
+        }
+        forecast = res.body;
+        forecastKey = pathKey(form);
+        if (!forecast.available) setNote(forecast.note || "This copy has no VOACAP engine. The arcs stay geometric.");
+        else setNote("Forecast ready for " + String(forecast.hour).padStart(2, "0") + ":00 UTC.");
+        refresh();
+      })
+      .catch(() => {
+        if (token !== forecastToken || !panel) return;
+        setNote("The forecast service did not answer. The arcs stay geometric.");
+      })
+      .then(finish, finish);
   }
 
   function useMyLocation() {
