@@ -1,0 +1,61 @@
+/* Global Status · Radio field panel. Same slate palette as the SDR workbench. */
+
+.rf-panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 26;
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100% - 88px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 10px 12px 12px;
+  color: #cbd5e1;
+  background: rgba(11, 17, 23, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.rf-panel[hidden] { display: none; }
+.rf-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.rf-head strong { color: #e2e8f0; letter-spacing: 0.08em; font-size: 12px; }
+.rf-x {
+  width: 32px; height: 32px; padding: 0;
+  color: #e2e8f0; background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 4px;
+  font-size: 18px; line-height: 1; cursor: pointer;
+}
+.rf-banner { min-height: 1.2em; margin: 0 0 8px; color: #7dd3fc; }
+.rf-sec { margin: 0 0 10px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.22); }
+.rf-sec h3 { margin: 0 0 6px; color: #e2e8f0; font-size: 11px; letter-spacing: 0.08em; font-weight: 600; }
+.rf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rf-panel label { display: grid; gap: 2px; margin: 0 0 6px; color: #94a3b8; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+.rf-full { grid-column: 1 / -1; }
+.rf-panel input, .rf-panel select {
+  width: 100%; box-sizing: border-box;
+  min-height: 34px; padding: 6px 8px;
+  color: #e2e8f0; background: #0f1722;
+  border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 4px;
+  font: inherit; font-size: 16px; letter-spacing: 0; text-transform: none;
+}
+.rf-panel input:focus, .rf-panel select:focus { outline: none; border-color: #38bdf8; }
+.rf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.rf-btn {
+  min-height: 34px; padding: 6px 8px;
+  color: #e2e8f0; background: #162130;
+  border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 4px;
+  font: inherit; font-size: 11px; letter-spacing: 0.06em; cursor: pointer;
+}
+.rf-btn:hover, .rf-btn:focus-visible { border-color: #38bdf8; outline: none; }
+.rf-btn[aria-pressed="true"], .rf-btn.rf-primary { background: rgba(56, 189, 248, 0.14); border-color: #38bdf8; }
+.rf-check { grid-template-columns: auto 1fr; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 12px; color: #cbd5e1; }
+.rf-check input { width: auto; min-height: 0; }
+.rf-out {
+  margin: 0 0 6px; padding: 8px;
+  white-space: pre-wrap;
+  color: #e2e8f0; background: #0f1722;
+  border-radius: 4px;
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.rf-hint { margin: 0; color: #94a3b8; font-size: 10.5px; }
