@@ -218,7 +218,7 @@
     if (!alprScript) {
       alprScript = new Promise((resolve, reject) => {
         const el = document.createElement("script");
-        el.src = "/alpr-cameras.js?v=20261206pc1";
+        el.src = "/alpr-cameras.js?v=20261207as1";
         el.async = true;
         el.onload = () => (root.GsaAlpr ? resolve(root.GsaAlpr) : reject(new Error("ALPR module missing")));
         el.onerror = () => { alprScript = null; reject(new Error("could not load the ALPR module")); };
@@ -244,5 +244,9 @@
     root.GsaExtraLayers.register("alpr-agencies", alprStub("agencies"));
     root.GsaExtraLayers.register("alpr-cellsite", alprStub("cellsite"));
     root.GsaExtraLayers.register("alpr-face", alprStub("face"));
+    // The nine other EFF Atlas technologies (body-worn cameras, drones, and so on): one kind each, same module.
+    ["bodycam", "drone", "platform", "registry", "rtcc", "gunshot", "policing", "analytics", "fusion"].forEach(function (k) {
+      root.GsaExtraLayers.register("alpr-" + k, alprStub(k));
+    });
   }
 })(window);
