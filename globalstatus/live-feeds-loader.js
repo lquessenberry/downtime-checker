@@ -218,7 +218,7 @@
     if (!alprScript) {
       alprScript = new Promise((resolve, reject) => {
         const el = document.createElement("script");
-        el.src = "/alpr-cameras.js?v=20261207as1";
+        el.src = "/alpr-cameras.js?v=20261207rad1";
         el.async = true;
         el.onload = () => (root.GsaAlpr ? resolve(root.GsaAlpr) : reject(new Error("ALPR module missing")));
         el.onerror = () => { alprScript = null; reject(new Error("could not load the ALPR module")); };
@@ -242,7 +242,7 @@
     if (!cctvScript) {
       cctvScript = new Promise((resolve, reject) => {
         const el = document.createElement("script");
-        el.src = "/cctv-cameras.js?v=20261207cc1";
+        el.src = "/cctv-cameras.js?v=20261207rad1";
         el.async = true;
         el.onload = () => (root.GsaCctv ? resolve(root.GsaCctv) : reject(new Error("CCTV module missing")));
         el.onerror = () => { cctvScript = null; reject(new Error("could not load the CCTV module")); };
@@ -279,7 +279,7 @@
       if (!speedScript) {
         speedScript = new Promise((resolve, reject) => {
           const el = document.createElement("script");
-          el.src = "/speed-cameras.js?v=20261207spd1";
+          el.src = "/speed-cameras.js?v=20261207rad1";
           el.async = true;
           el.onload = () => (root.GsaSpeed ? resolve(root.GsaSpeed) : reject(new Error("speed camera module missing")));
           el.onerror = () => { speedScript = null; reject(new Error("could not load the speed camera module")); };

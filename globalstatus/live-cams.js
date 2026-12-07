@@ -214,10 +214,18 @@
   }
 
   // ------------------------------------------------------------- data
+  function publishLive() {
+    const host = document.getElementById("cesium");
+    if (!host) return;
+    const next = LAYERS.filter((l) => S(l.key).on).map((l) => l.key).join(" ");
+    if (host.dataset.visibleLivecams !== next) host.dataset.visibleLivecams = next;
+  }
+
   function setActive(key, on) {
     if (!BYKEY[key]) return;
     const s = S(key);
     s.on = Boolean(on);
+    publishLive();
     s.token += 1;
     if (USA_KEYSET[key]) {
       if (!s.on) usaWanted = false;
@@ -331,6 +339,7 @@
     clusterer = root.GsaCluster.bind({
       viewer,
       sources,
+      obeyScope: true,
       acceptId: (id) => !!(id && id.lc && (id.cluster ? S(id.layerKey).on : id.cam && S(id.cam.layerKey).on)),
       onPrims: (key, prims) => { S(key).prims = prims; },
     });

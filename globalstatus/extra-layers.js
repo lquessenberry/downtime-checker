@@ -141,6 +141,18 @@
     }
     if (root.gsSyncLayerGroups) root.gsSyncLayerGroups();
     if (root.GsaWelcome && root.GsaWelcome.syncSwitches) root.GsaWelcome.syncSwitches();
+    publishSurveillance();
+  }
+
+  function publishSurveillance() {
+    const host = document.getElementById("cesium");
+    if (!host) return;
+    const on = [];
+    byKey.forEach((L, key) => {
+      if (L.group === "surveillance" && S(key).on) on.push(key);
+    });
+    const next = on.join(" ");
+    if (host.dataset.visibleSurveillance !== next) host.dataset.visibleSurveillance = next;
   }
 
   function setActive(key, on) {
