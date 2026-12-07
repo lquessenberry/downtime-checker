@@ -280,6 +280,28 @@
     popupHtml(item, opts, api) { return root.GsaAviation ? root.GsaAviation.popupHtml(item, opts, api) : ""; },
   };
 
+  // CCTV CAMERAS (OpenStreetMap): cctv-cameras.js is fetched on first toggle only.
+  let cctvScript = null;
+  function cctvModule() {
+    if (root.GsaCctv) return Promise.resolve(root.GsaCctv);
+    if (!cctvScript) {
+      cctvScript = new Promise((resolve, reject) => {
+        const el = document.createElement("script");
+        el.src = "/cctv-cameras.js?v=20261207cc1";
+        el.async = true;
+        el.onload = () => (root.GsaCctv ? resolve(root.GsaCctv) : reject(new Error("CCTV module missing")));
+        el.onerror = () => { cctvScript = null; reject(new Error("could not load the CCTV module")); };
+        document.head.appendChild(el);
+      });
+    }
+    return cctvScript;
+  }
+  const cctvStub = {
+    async add(L, s, api, token) { return (await cctvModule()).cameras.add(L, s, api, token); },
+    remove(L, s, api) { if (root.GsaCctv) root.GsaCctv.cameras.remove(L, s, api); },
+    popupHtml(item, opts, api) { return root.GsaCctv ? root.GsaCctv.popupHtml(item, opts, api) : ""; },
+  };
+
   root.GsaLiveFeeds = { points, shapes, lines, aviation, censusPlaces };
   if (root.GsaExtraLayers) {
     root.GsaExtraLayers.register("points", points);
@@ -295,5 +317,6 @@
     ["bodycam", "drone", "platform", "registry", "rtcc", "gunshot", "policing", "analytics", "fusion"].forEach(function (k) {
       root.GsaExtraLayers.register("alpr-" + k, alprStub(k));
     });
+    root.GsaExtraLayers.register("cctv-cameras", cctvStub);
   }
 })(window);
