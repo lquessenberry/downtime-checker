@@ -64,6 +64,7 @@
     feed: '<circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.4 7.4a6.6 6.6 0 0 0 0 9.2M16.6 7.4a6.6 6.6 0 0 1 0 9.2" stroke-linecap="round"/><path d="M4.6 4.6a10.6 10.6 0 0 0 0 14.8M19.4 4.6a10.6 10.6 0 0 1 0 14.8" stroke-linecap="round"/>',
     radio: '<rect x="3" y="10" width="13" height="8" rx="1.6"/><path d="M16 12.2h3.6v3.6H16M19.6 13.3h1.4M19.6 14.7h1.4" stroke-linejoin="round"/><path d="M6.5 10V3.2" stroke-linecap="round"/><path d="M4 5.4a3.6 3.6 0 0 1 5 0M2.6 3.6a5.6 5.6 0 0 1 7.8 0" stroke-linecap="round"/><circle cx="6.5" cy="14" r="1.3"/><path d="M10 14h3.5" stroke-linecap="round"/>',
     cam: '<rect x="2.6" y="7" width="13.4" height="10" rx="1.8"/><path d="m16 10.6 5.2-3v8.8l-5.2-3z" stroke-linejoin="round"/><circle cx="7.4" cy="12" r="1.6" fill="currentColor"/>',
+    bag: '<path d="M6.2 8.2h11.6l-.9 11.4a1.3 1.3 0 0 1-1.3 1.2H8.4a1.3 1.3 0 0 1-1.3-1.2z" stroke-linejoin="round"/><path d="M9 8.2V6.6a3 3 0 0 1 6 0v1.6" stroke-linecap="round"/>',
     web: '<circle cx="12" cy="6.4" r="3.5"/><path d="M12 3.1v6.6M9.1 5.1h5.8M9.4 7.7h5.2M12 9.9v2M4.2 11.9h15.6M4.2 11.9v1.8M12 11.9v1.8M19.8 11.9v1.8M2.2 18.5h4.6M9.7 18.5h4.6M17.2 18.5h4.6"/><rect x="2.2" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="9.7" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="17.2" y="14.3" width="4.6" height="3.4" rx="0.7"/>',
 
     scope: '<circle cx="12" cy="12" r="8.7"/><circle cx="12" cy="12" r="5.3"/><circle cx="12" cy="12" r="1.5"/><path d="M12 3.3v2.8M12 17.9v2.8M3.3 12h2.8M17.9 12h2.8" stroke-linecap="round"/><path d="M12 12 L16.6 6.3" stroke-linecap="round"/><circle cx="16.2" cy="9.6" r="0.85" fill="currentColor" stroke="none"/><circle cx="8.6" cy="15.6" r="0.7" fill="currentColor" stroke="none"/>',
@@ -101,6 +102,7 @@
     { id: "conflict", group: "group-conflict-military", title: "CONFLICT & MILITARY", sub: "Global conflict tracker and military bases", view: VIEW_WORLD, icon: I.flag },
     { id: "health", group: "group-health", title: "HEALTH & HUMANITARIAN", sub: "Disease and animal outbreaks, hunger and US air quality", view: VIEW_WORLD, icon: I.health },
     { id: "firearms", group: "group-firearms", title: "FIREARMS", sub: "USA and global gun ownership and carry reciprocity", view: VIEW_US, icon: I.target },
+    { id: "retail", group: "group-retail", title: "RETAIL & GROCERY", sub: "Grocery and retail stores mapped in OpenStreetMap", view: VIEW_WORLD, icon: I.bag },
     { id: "history", group: "group-history-archaeology", title: "HISTORY & ARCHAEOLOGY", sub: "Ancient ruins, shipwrecks, battles, explorers and fossil sites", view: VIEW_WORLD, icon: I.column },
     { id: "environment", group: "group-environment-energy", title: "ENVIRONMENT & ENERGY", sub: "Pollution, nuclear disasters, fracking, Superfund and geoengineering", view: VIEW_WORLD, icon: I.factory },
     { id: "earth", group: "group-earth-oceans", title: "EARTH & OCEANS", sub: "Oceans, polar research, climate, biomes and geology", view: VIEW_WORLD, icon: I.wave },
