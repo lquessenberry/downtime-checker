@@ -1506,7 +1506,9 @@ button:hover { border-color: #9fd4e2; }
   .hud-top .brand,
   .hud-top .meters,
   .hud-top .clock,
-  .hud-top .mobile-nav { pointer-events: auto; }
+  .hud-top .mobile-nav,
+  .hud-top .views-open { pointer-events: auto; }
+  #copy-link-mobile.is-copied { color: #12b76a; border-color: #0a5c38; }
   .brand { flex: 1 1 auto; min-width: min-content; }
   .brand h1 {
     display: block;
@@ -2912,6 +2914,7 @@ html[data-splash="classic"] #boot-splash.is-done { opacity: 0; pointer-events: n
    #9fd4e2 hover / selected borders and #163044 selected fills, 4px corners. */
 .views-open { flex: 0 0 auto; white-space: nowrap; padding: 6px 10px; font-size: 11px; letter-spacing: 0.12em; color: var(--text); background: #101820; border-color: var(--line); }
 .views-open:hover, .views-open:focus-visible { border-color: #9fd4e2; outline: none; }
+#copy-link.is-copied { color: #12b76a; border-color: #0a5c38; }
 .welcome { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; pointer-events: none; transition: opacity 0.45s ease; }
 .welcome .welcome-card { transition: transform 0.45s ease; }
 .welcome.is-entering { opacity: 0; transition: none; }
@@ -3188,7 +3191,7 @@ body.welcome-open #open-grid-tester { display: none !important; }
   .tag { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .meters { min-width: 0; }
   .mobile-nav { display: flex; flex: 0 0 auto; width: auto; gap: 6px; margin-left: 10px; }
-  #open-views-mobile, #reset-mobile { display: none; }
+  #open-views-mobile, #reset-mobile, #copy-link-mobile { display: none; }
   .mobile-nav button {
     flex: 0 0 40px;
     width: 40px;

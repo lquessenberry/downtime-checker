@@ -801,6 +801,8 @@ async function startGlobe() {
   viewer.camera.setView({
     destination: Cesium.Rectangle.fromDegrees(-168, -48, 150, 72),
   });
+  // A shared link replaces that wide view before the welcome intro can start.
+  if (window.GsaMapLink && window.GsaMapLink.hasView()) window.GsaMapLink.applyCamera(viewer);
   // First launch view picker (welcome.js): turns on preset layers and flies the camera.
   if (window.GsaWelcome) {
     window.GsaWelcome.init({
@@ -813,6 +815,10 @@ async function startGlobe() {
       syncGridTester: syncGridTesterButton,
       syncLayers: syncLayersButton,
     });
+  }
+  if (window.GsaMapLink) {
+    window.GsaMapLink.arm(viewer);
+    window.GsaMapLink.applyLayers();
   }
   initEarthSpin(viewer);
   initEarthZoom(viewer);
@@ -3738,6 +3744,7 @@ function setLayer(layer, on, options) {
   // Layer on/off must not move the camera. Pin clicks, search, simulators,
   // Quick Views, and the welcome intro fly on their own when the user asks.
   if (state.mapReady && options && options.fly === true && state.layers[layer] && !wasOn) flyLayerOverview(layer);
+  if (state.mapReady && window.GsaMapLink && window.GsaMapLink.note) window.GsaMapLink.note();
 }
 
 const LAYER_LABEL = {
@@ -6688,6 +6695,7 @@ window.GsaOrigin = {
 window.GsaMap = {
   setLayer: (layer, on, options) => setLayer(layer, on, options),
   isOn: (layer) => Boolean(layerShown(layer)),
+  layerKeys: () => Object.keys(state.layers),
   onKeys: () => Object.keys(state.layers).filter((key) => layerShown(key)),
   scanVisible: () => {
     const src = state.scanSource;

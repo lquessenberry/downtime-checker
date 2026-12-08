@@ -225,6 +225,7 @@
     if (!BYKEY[key]) return;
     const s = S(key);
     s.on = Boolean(on);
+    if (root.GsaMapLink && root.GsaMapLink.note) root.GsaMapLink.note();
     publishLive();
     s.token += 1;
     if (USA_KEYSET[key]) {

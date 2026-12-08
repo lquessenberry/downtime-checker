@@ -894,6 +894,7 @@
     if (!region) return false;
     stopSpin();
     endIntro("closed");
+    if (root.GsaMapLink && root.GsaMapLink.allow) root.GsaMapLink.allow();
     var v = viewer();
     var C = root.Cesium;
     if (!v || !C) return false;
@@ -1100,6 +1101,7 @@
     try {
       var params = new URLSearchParams(root.location.search);
       if (params.get("welcome") === "0") return false;
+      if (root.GsaMapLink && root.GsaMapLink.hasView && root.GsaMapLink.hasView()) return false;
     } catch (e) { /* ignore */ }
     return true;
   }

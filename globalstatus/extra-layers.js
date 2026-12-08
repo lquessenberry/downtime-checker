@@ -161,6 +161,7 @@
     const s = S(key);
     const ld = loaders[L.kind];
     s.on = Boolean(on);
+    if (root.GsaMapLink && root.GsaMapLink.note) root.GsaMapLink.note();
     if (!s.on) {
       s.token += 1;
       s.loading = false;
