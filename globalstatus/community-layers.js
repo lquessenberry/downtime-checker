@@ -218,6 +218,7 @@
   function setLayer(key, on) {
     if (!BYKEY[key]) return;
     st.layers[key] = Boolean(on);
+    if (root.GsaMapLink && root.GsaMapLink.note) root.GsaMapLink.note();
     if (LAYERS.some((l) => st.layers[l.key])) {
       startPoll();
       poll();
@@ -252,6 +253,7 @@
 
   root.GsaCommunity = {
     init, pickerHtml, railHtml, render, clearAll, syncRegular, setLayer,
+    keys: LAYERS.map((l) => l.key),
     isOn: (k) => Boolean(st.layers[k]),
     version: V,
   };
