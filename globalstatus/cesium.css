@@ -3002,6 +3002,23 @@ body.welcome-open #open-grid-tester { display: none !important; }
 /* Category rows: two columns on wide screens so all categories fit without scrolling. */
 .welcome-card { width: min(720px, 100%); }
 .welcome-section { margin: 6px 0 0; color: var(--dim); font-size: 10.5px; letter-spacing: 0.14em; }
+.welcome-regions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.welcome-region {
+  min-height: 36px;
+  padding: 6px 10px;
+  color: var(--text);
+  background: #101820;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.welcome-region:hover, .welcome-region:focus-visible { outline: none; border-color: #9fd4e2; background: #163044; }
+.welcome-region.on, .welcome-region[aria-pressed="true"] {
+  color: #fff;
+  background: #12b76a;
+  border-color: #0a5c38;
+}
 .welcome-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .welcome-row.is-category { min-height: 50px; padding: 7px 10px; gap: 10px; grid-template-columns: 30px 1fr auto; }
 .welcome-row.is-category .welcome-icon { width: 30px; height: 30px; }
@@ -3212,6 +3229,7 @@ body.welcome-open #open-grid-tester { display: none !important; }
   .welcome-icon { width: 32px; height: 32px; }
   .welcome-cats { grid-template-columns: 1fr; }
   .welcome-row.is-category { min-height: 48px; }
+  .welcome-region { min-height: 40px; padding: 8px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .welcome, .welcome .welcome-card { transition: none; }
