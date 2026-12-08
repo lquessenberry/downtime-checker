@@ -221,7 +221,8 @@
     "volcano": 297,
     "emergency-sirens": 6230,
     "ambulance-stations": 2327,
-    "jails-prisons": 3345
+    "jails-prisons": 3345,
+    "walmart": 5694
   },
   "groups": {
     "group-conflict-military": 24195,
@@ -237,6 +238,7 @@
     "group-power-comms": 190440,
     "group-space": 84,
     "group-surveillance": 208708,
-    "group-transportation": 5577
+    "group-transportation": 5577,
+    "group-retail": 5694
   }
 }

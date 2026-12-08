@@ -363,5 +363,28 @@
       popupHtml(item, opts, api) { return root.GsaJails ? root.GsaJails.popupHtml(item, opts, api) : ""; },
     };
     root.GsaExtraLayers.register("jails-prisons", jailStub);
+
+    // WALMART (OpenStreetMap): walmart.js is fetched on first toggle only.
+    let walmartScript = null;
+    function walmartModule() {
+      if (root.GsaWalmart) return Promise.resolve(root.GsaWalmart);
+      if (!walmartScript) {
+        walmartScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/walmart.js?v=20261208wal1";
+          el.async = true;
+          el.onload = () => (root.GsaWalmart ? resolve(root.GsaWalmart) : reject(new Error("walmart module missing")));
+          el.onerror = () => { walmartScript = null; reject(new Error("could not load the walmart module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return walmartScript;
+    }
+    const walmartStub = {
+      async add(L, s, api, token) { return (await walmartModule()).stores.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaWalmart) root.GsaWalmart.stores.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaWalmart ? root.GsaWalmart.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("walmart", walmartStub);
   }
 })(window);
