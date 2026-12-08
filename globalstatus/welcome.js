@@ -416,10 +416,12 @@
         var key = buttons[j].getAttribute("data-xl-toggle");
         var nameEl = buttons[j].querySelector(".layer-name");
         var name = nameEl ? nameEl.textContent.replace(/\s+/g, " ").trim() : key;
-        rows += '<button type="button" class="welcome-xl" data-welcome-xl="' + escText(key) + '" aria-pressed="false" title="' + escText(buttons[j].getAttribute("title") || "") + '">' +
+        var xlCard = root.GsaSourceCards && root.GsaSourceCards.forExtraKey ? root.GsaSourceCards.forExtraKey(key) : "";
+        rows += '<div class="gs-src-row"><button type="button" class="welcome-xl" data-welcome-xl="' + escText(key) + '" aria-pressed="false" title="' + escText(buttons[j].getAttribute("title") || "") + '">' +
           '<span class="welcome-layer-name">' + escText(name) + '</span><em class="welcome-xl-count" data-xl-count="' + escText(key) + '">—</em>' +
           '<span class="switch" aria-hidden="true"></span></button>' +
-          '<div class="gsx-note" data-xl-note="' + escText(key) + '" hidden></div>';
+          xlCard +
+          '<div class="gsx-note" data-xl-note="' + escText(key) + '" hidden></div></div>';
       }
       html += '<details class="welcome-xsub" data-welcome-sub="' + escText(subs[i].getAttribute("data-xl-sub")) + '">' +
         '<summary><span>' + escText(subs[i].getAttribute("data-xl-sub")) + '</span><em>' + buttons.length + '</em>' +
@@ -492,6 +494,8 @@
         var hay = (layers[j].textContent + " " + catName + " " + subText + " " + (sub ? sub.getAttribute("data-welcome-sub") : "") + " " + (layers[j].getAttribute("title") || "")).toLowerCase();
         var ok = words.every(function (w) { return hay.indexOf(w) !== -1; });
         layers[j].classList.toggle("welcome-hide", !ok);
+        var srcRow = layers[j].closest(".gs-src-row");
+        if (srcRow) srcRow.classList.toggle("welcome-hide", !ok);
         if (ok) hits += 1;
       }
       var subs = cats[i].querySelectorAll(".welcome-xsub");
@@ -557,9 +561,9 @@
             '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>" +
             '<em class="welcome-xl-count" data-count="' + escText(item.key) + '">—</em>' +
             '<span class="switch" aria-hidden="true"></span></button>';
-          if (item.key === "sky") {
-            row += '<p class="sw-note" data-sky-note="sky" hidden></p>';
-          }
+          var card = root.GsaSourceCards && root.GsaSourceCards.forKey ? root.GsaSourceCards.forKey(item.key) : "";
+          var skyNote = item.key === "sky" ? '<p class="sw-note" data-sky-note="sky" hidden></p>' : "";
+          if (card || skyNote) row = '<div class="gs-src-row">' + row + card + skyNote + "</div>";
           return row;
         }).join("");
       }
@@ -609,6 +613,20 @@
         return;
       }
       if (root.performance.now() - openedAt < 450) return;
+      var srcBtn = event.target.closest("[data-source-open]");
+      if (srcBtn) {
+        event.preventDefault();
+        event.stopPropagation();
+        stopSpin();
+        var srcCard = srcBtn.parentNode && srcBtn.parentNode.querySelector("[data-source-card]");
+        if (srcCard) {
+          var srcOpen = srcCard.hidden;
+          srcCard.hidden = !srcOpen;
+          srcBtn.setAttribute("aria-expanded", srcOpen ? "true" : "false");
+        }
+        return;
+      }
+      if (event.target.closest("[data-source-card]")) return;
       var regionBtn = event.target.closest("[data-welcome-region]");
       if (regionBtn) {
         flyRegion(regionBtn.getAttribute("data-welcome-region"));
