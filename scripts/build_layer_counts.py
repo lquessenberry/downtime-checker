@@ -378,6 +378,7 @@ def main():
     retail_dir = os.path.join(GS, "layers-data/retail")
     retail_files = {
         "walmart": os.path.join(retail_dir, "walmart.json.gz"),
+        "lowes": os.path.join(retail_dir, "lowes.json.gz"),
     }
     for key, path in retail_files.items():
         if os.path.isfile(path):
@@ -475,7 +476,7 @@ def main():
     n = sum_keys(["police", "sheriff", "fire", "hospitals", "emergency-sirens", "ambulance-stations", "jails-prisons"])
     if n is not None:
         groups["group-emergency"] = n
-    n = sum_keys(["walmart"])
+    n = sum_keys(["walmart", "lowes"])
     if n is not None:
         groups["group-retail"] = n
     n = sum_keys(["airports"])

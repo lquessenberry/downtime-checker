@@ -386,5 +386,28 @@
       popupHtml(item, opts, api) { return root.GsaWalmart ? root.GsaWalmart.popupHtml(item, opts, api) : ""; },
     };
     root.GsaExtraLayers.register("walmart", walmartStub);
+
+    // LOWE'S (OpenStreetMap): lowes.js is fetched on first toggle only.
+    let lowesScript = null;
+    function lowesModule() {
+      if (root.GsaLowes) return Promise.resolve(root.GsaLowes);
+      if (!lowesScript) {
+        lowesScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/lowes.js?v=20261208low1";
+          el.async = true;
+          el.onload = () => (root.GsaLowes ? resolve(root.GsaLowes) : reject(new Error("lowes module missing")));
+          el.onerror = () => { lowesScript = null; reject(new Error("could not load the lowes module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return lowesScript;
+    }
+    const lowesStub = {
+      async add(L, s, api, token) { return (await lowesModule()).stores.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaLowes) root.GsaLowes.stores.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaLowes ? root.GsaLowes.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("lowes", lowesStub);
   }
 })(window);
