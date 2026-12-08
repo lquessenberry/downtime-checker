@@ -1082,6 +1082,7 @@ button:hover { border-color: #9fd4e2; }
 .swatch.stream { background: #c084fc; }
 .swatch.jam { background: #ff7a3a; }
 .swatch.air { background: #7ec8ff; }
+.swatch.airemerg { background: #ff5c5c; }
 .swatch.ais { background: #3dffd0; }
 .swatch.war { background: #d65b29; }
 .swatch.hunger { background: #af4729; }

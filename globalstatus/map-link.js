@@ -239,7 +239,7 @@
       if (root.GsaMap && root.GsaMap.layerKeys && root.GsaMap.setLayer) {
         root.GsaMap.layerKeys().forEach(function (key) {
           var on = Boolean(built[key]);
-          if (Boolean(root.GsaMap.isOn(key)) !== on) root.GsaMap.setLayer(key, on, { fly: false });
+          if (Boolean(root.GsaMap.isOn(key)) !== on) root.GsaMap.setLayer(key, on, { fly: false, quiet: true });
         });
       }
       if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) {
