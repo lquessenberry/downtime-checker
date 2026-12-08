@@ -1021,6 +1021,9 @@
   function endIntro(phase) {
     if (intro.timer) root.clearTimeout(intro.timer);
     intro.timer = 0;
+    // The dive class hides the phone controls. Drop it as soon as the dive ends
+    // or the picker closes, or those buttons stay gone.
+    document.body.classList.remove("welcome-intro");
     if (intro.phase === "flying") {
       intro.phase = phase || "done";
       intro.endedAt = root.performance.now();
