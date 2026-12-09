@@ -224,7 +224,8 @@
     "jails-prisons": 3345,
     "walmart": 5694,
     "lowes": 1784,
-    "kroger": 1262
+    "kroger": 1262,
+    "target": 2053
   },
   "groups": {
     "group-conflict-military": 24195,
@@ -241,6 +242,6 @@
     "group-space": 84,
     "group-surveillance": 208708,
     "group-transportation": 5577,
-    "group-retail": 8740
+    "group-retail": 10793
   }
 }
