@@ -578,11 +578,26 @@ function setPanel(which) {
   const openList = which === "list";
   rail.classList.toggle("is-open", openMenu);
   feed.classList.toggle("is-open", openList);
-  backdrop.hidden = !(openMenu || openList);
+  // The results list sits beside the categories. Do not dim them.
+  backdrop.hidden = !openMenu;
   const menuBtn = document.getElementById("open-menu");
   const listBtn = document.getElementById("open-list");
   if (menuBtn) menuBtn.classList.toggle("is-on", openMenu);
   if (listBtn) listBtn.classList.toggle("is-on", openList);
+}
+
+function openGridFeed() {
+  setFeedMode("returns");
+  const welcome = document.getElementById("welcome");
+  const grid = document.getElementById("grid-tester");
+  const home = welcome && welcome.querySelector("[data-welcome-home]");
+  if (welcome && !welcome.hidden) {
+    if (grid) grid.hidden = true;
+    if (home) home.hidden = false;
+    welcome.setAttribute("aria-labelledby", "welcome-title");
+    syncGridTesterButton();
+  }
+  setPanel("list");
 }
 
 async function startGlobe() {
@@ -2854,7 +2869,7 @@ function replayScan(snap) {
   paintHeading(snap.heading || "GRID");
   document.getElementById("btn-stop").hidden = false;
   if (state.scanSource) state.scanSource.show = true;
-  setFeedMode("returns");
+  openGridFeed();
   document.getElementById("link-dot").className = "pulse-dot live";
   document.getElementById("selected").hidden = true;
   setStatus(`TASKING ${results.length} NODES · ${state.heading.toUpperCase()}`);
@@ -2935,7 +2950,7 @@ function connectEvents() {
       paintHeading(event.heading);
       document.getElementById("btn-stop").hidden = false;
       if (state.scanSource) state.scanSource.show = true;
-      setFeedMode("returns");
+      openGridFeed();
       document.getElementById("link-dot").className = "pulse-dot live";
       document.getElementById("selected").hidden = true;
       setStatus(`TASKING ${event.total} NODES · ${event.heading.toUpperCase()}`);
@@ -3473,6 +3488,7 @@ function resetMap() {
   renderFeed();
   updateHud();
   setGridResultsOpen(false);
+  setPanel("");
   setStatus("MAP RESET · LAYERS OFF");
 }
 
@@ -3652,13 +3668,8 @@ function setLayer(layer, on, options) {
       setFeedMode("airemerg");
       if (!state.aircraftFeed.length) pollAircraft().catch((error) => statusLive(error.message || String(error)));
       else publishEmergencies();
-      if (state.mapReady && !(options && options.quiet)) {
-        if (window.GsaWelcome && window.GsaWelcome.close) window.GsaWelcome.close();
-        setPanel("list");
-      }
     } else {
       publishEmergencies();
-      if (state.feedMode === "airemerg") setPanel("");
       const selected = state.viewer && state.viewer.selectedEntity;
       if (selected && selected._live && selected._live.layer === "airemerg") {
         state.viewer.selectedEntity = undefined;
