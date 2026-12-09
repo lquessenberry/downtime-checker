@@ -1,0 +1,747 @@
+/* Global Status · FLOOD AND SEA-LEVEL RISE (GsaFloodSim)
+ *
+ * One flat water level on low land that connects to the sea.
+ * Public-safety illustration, not a prediction. Levees are not
+ * in the elevation. A slow rise is not a wave.
+ */
+(function (root) {
+  "use strict";
+
+  var Y0 = 2025;
+  var Y_FULL = 2100;
+  var Y1 = 2150;
+  var H0 = 0;
+  var H_RISE = 3;
+  var H1 = 6;
+  var HALF_KM = 40;
+  var PRESETS = [
+    { id: "low", m: 0.3, feet: "1 ft", name: "Low" },
+    { id: "ilow", m: 0.5, feet: "1.6 ft", name: "Intermediate-Low" },
+    { id: "mid", m: 1.0, feet: "3.3 ft", name: "Intermediate" },
+    { id: "ihigh", m: 1.5, feet: "4.9 ft", name: "Intermediate-High" },
+    { id: "high", m: 2.0, feet: "6.6 ft", name: "High" }
+  ];
+
+  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+  function num(n, fallback) { return Number.isFinite(Number(n)) ? Number(n) : fallback; }
+  function presetById(id) {
+    var i;
+    for (i = 0; i < PRESETS.length; i += 1) if (PRESETS[i].id === id) return PRESETS[i];
+    return null;
+  }
+  function presetFor(levelM) {
+    var i, p;
+    for (i = 0; i < PRESETS.length; i += 1) {
+      p = PRESETS[i];
+      if (Math.abs(p.m - Number(levelM)) < 0.001) return p;
+    }
+    return null;
+  }
+  function yearAt(f) { return Y0 + clamp(num(f, 0), 0, 1) * (Y1 - Y0); }
+  function hourAt(f) { return H0 + clamp(num(f, 0), 0, 1) * (H1 - H0); }
+  function waterFraction(mode, f) {
+    if (mode === "sudden") return clamp(hourAt(f) / H_RISE, 0, 1);
+    var year = yearAt(f);
+    if (year <= Y0) return 0;
+    if (year >= Y_FULL) return 1;
+    return (year - Y0) / (Y_FULL - Y0);
+  }
+  function riseClass(levelM) {
+    return Math.max(0, num(levelM, 0)) / H_RISE >= 0.5 ? "fast" : "slow";
+  }
+  function windowBox(lon, lat) {
+    var half = HALF_KM;
+    var cos = Math.max(0.2, Math.cos(lat * Math.PI / 180));
+    var dLat = half / 111.2;
+    var dLon = half / (111.2 * cos);
+    return {
+      west: lon - dLon, east: lon + dLon,
+      south: lat - dLat, north: lat + dLat
+    };
+  }
+  function injuryFraction(depthM) {
+    var d = Math.max(0, num(depthM, 0));
+    if (d <= 0) return [0, 0];
+    if (d < 0.5) return [0.002, 0.04];
+    if (d < 2) return [0.01, 0.12];
+    if (d < 5) return [0.04, 0.25];
+    return [0.08, 0.4];
+  }
+  /* Wide shares for homes sitting below a still water line.
+     Not a copied depth-damage table. */
+  function belowShares(depthM) {
+    var d = Math.max(0, num(depthM, 0));
+    if (d <= 0) return { destLo: 0, destHi: 0, dmgLo: 0, dmgHi: 0, repairLo: 0, repairHi: 0 };
+    if (d < 0.3) return { destLo: 0, destHi: 0.05, dmgLo: 0.05, dmgHi: 0.4, repairLo: 0.05, repairHi: 0.2 };
+    if (d < 1) return { destLo: 0.05, destHi: 0.25, dmgLo: 0.2, dmgHi: 0.7, repairLo: 0.1, repairHi: 0.35 };
+    if (d < 2) return { destLo: 0.15, destHi: 0.5, dmgLo: 0.25, dmgHi: 0.8, repairLo: 0.15, repairHi: 0.45 };
+    return { destLo: 0.3, destHi: 0.7, dmgLo: 0.2, dmgHi: 0.85, repairLo: 0.2, repairHi: 0.5 };
+  }
+
+  function flood(grid, opts) {
+    var FG = root.GsaFloodGrid && root.GsaFloodGrid.model;
+    if (!FG) throw new Error("Flood grid is not loaded");
+    opts = opts || {};
+    var levelM = Math.max(0, num(opts.levelM, 0));
+    var frac = opts.fraction == null ? 1 : clamp(num(opts.fraction, 1), 0, 1);
+    var surface = levelM * frac;
+    var filled = FG.fillHeights(grid.heights, grid.cols, grid.rows, surface, { sea: opts.sea !== false });
+    var classes = {};
+    FG.CLASSES.forEach(function (item) {
+      classes[item.id] = { id: item.id, label: item.label, areaKm2: 0, depthSum: 0 };
+    });
+    var landArea = 0;
+    var i, row, area, id, h;
+    for (i = 0; i < filled.depth.length; i += 1) {
+      h = grid.heights[i];
+      if (!(h > 0)) {
+        filled.depth[i] = 0;
+        filled.flooded[i] = 0;
+        continue;
+      }
+      if (!(filled.depth[i] > 0)) continue;
+      row = Math.floor(i / grid.cols);
+      area = FG.cellAreaKm2(grid, row);
+      id = FG.classOf(filled.depth[i]);
+      if (!id) continue;
+      classes[id].areaKm2 += area;
+      classes[id].depthSum += filled.depth[i] * area;
+      landArea += area;
+    }
+    var list = FG.CLASSES.map(function (item) {
+      var c = classes[item.id];
+      return {
+        id: c.id, label: c.label, areaKm2: c.areaKm2,
+        depthM: c.areaKm2 > 0 ? c.depthSum / c.areaKm2 : 0
+      };
+    });
+    return {
+      depth: filled.depth,
+      flooded: filled.flooded,
+      classes: list,
+      landAreaKm2: landArea,
+      fraction: frac,
+      surfaceM: surface,
+      levelM: levelM
+    };
+  }
+
+  function impacts(opts) {
+    var FG = root.GsaFloodGrid && root.GsaFloodGrid.model;
+    var C = root.GsaSimCommon;
+    if (!FG || !C) throw new Error("Shared helpers are not loaded");
+    opts = opts || {};
+    var mode = opts.mode === "sudden" ? "sudden" : "slow";
+    var evac = clamp(num(opts.evac, 0), 0, 0.95);
+    var levelM = Math.max(0, num(opts.levelM, 0));
+    var rise = mode === "sudden" ? (opts.rise || riseClass(levelM)) : "slow";
+    var P = C.property;
+    var people = 0;
+    var deathsLo = 0, deathsHi = 0, deathsLikely = 0;
+    var injuredLo = 0, injuredHi = 0;
+    var displacedLo = 0, displacedHi = 0;
+    var destroyedLo = 0, destroyedHi = 0, damagedLo = 0, damagedHi = 0, usdLo = 0, usdHi = 0;
+    (opts.classes || []).forEach(function (item) {
+      var n = Math.max(0, num(item.people, 0));
+      if (!(n > 0)) return;
+      people += n;
+      var depthM = Math.max(0, num(item.depthM, 0));
+      var shares = mode === "sudden" ? FG.buildingShares(depthM) : belowShares(depthM);
+      var dmg = C.damage(n, shares);
+      if (dmg) {
+        destroyedLo += dmg.destroyedLo;
+        destroyedHi += dmg.destroyedHi;
+        damagedLo += dmg.damagedLo;
+        damagedHi += dmg.damagedHi;
+        if (mode === "sudden") {
+          usdLo += dmg.usdLo;
+          usdHi += dmg.usdHi;
+        } else if (dmg.homes > 0) {
+          usdLo += dmg.homes * P.unitValueUsd * P.multiplierLo;
+          usdHi += dmg.homes * P.unitValueUsd * P.multiplierHi;
+        }
+      }
+      if (mode === "slow") {
+        var leaveLo = 0.35 + 0.65 * evac;
+        displacedLo += n * leaveLo;
+        displacedHi += n;
+        return;
+      }
+      var stay = n * (1 - evac);
+      var fat = FG.fatalityFraction(depthM, rise);
+      deathsLo += stay * fat.lo;
+      deathsHi += stay * fat.hi;
+      var mid = fat.lo > 0 && fat.hi > 0 ? Math.sqrt(fat.lo * fat.hi) : (fat.lo + fat.hi) / 2;
+      deathsLikely += stay * mid;
+      var inj = injuryFraction(depthM);
+      injuredLo += stay * inj[0];
+      injuredHi += stay * inj[1];
+      var homeLo = depthM >= 0.5 ? 0.25 : 0.05;
+      var homeHi = depthM >= 2 ? 0.9 : depthM >= 0.5 ? 0.65 : 0.3;
+      displacedLo += n * evac + stay * homeLo;
+      displacedHi += n * evac + stay * homeHi;
+    });
+    displacedHi = Math.min(people, displacedHi);
+    displacedLo = Math.min(displacedLo, displacedHi);
+    return {
+      people: people,
+      deathsLo: deathsLo, deathsHi: deathsHi, deathsLikely: deathsLikely,
+      injuredLo: injuredLo, injuredHi: injuredHi,
+      displacedLo: displacedLo, displacedHi: displacedHi,
+      destroyedLo: destroyedLo, destroyedHi: destroyedHi,
+      damagedLo: damagedLo, damagedHi: damagedHi,
+      usdLo: usdLo, usdHi: usdHi,
+      dollarsYear: P.dollarsYear,
+      mode: mode, rise: rise, evac: evac, levelM: levelM, wide: true
+    };
+  }
+
+  var model = {
+    PRESETS: PRESETS,
+    Y0: Y0, Y_FULL: Y_FULL, Y1: Y1,
+    H0: H0, H_RISE: H_RISE, H1: H1,
+    HALF_KM: HALF_KM,
+    presetById: presetById,
+    presetFor: presetFor,
+    yearAt: yearAt,
+    hourAt: hourAt,
+    waterFraction: waterFraction,
+    riseClass: riseClass,
+    windowBox: windowBox,
+    injuryFraction: injuryFraction,
+    belowShares: belowShares,
+    flood: flood,
+    impacts: impacts
+  };
+  root.GsaFloodModel = model;
+  root.GsaFloodSim = { model: model };
+  if (typeof document === "undefined") return;
+
+  var st = {
+    on: false, hudClosed: true, levelM: 1, preset: "mid", mode: "slow", evac: 0,
+    aim: null, grid: null, run: null, f: 0, playing: false, speed: 1, raf: 0,
+    popSeq: 0, popTimer: 0, busy: false, data: null, lastPaint: -1
+  };
+  var ui = null;
+  var ctx = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function icon() {
+    return '<svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 14.2V8.6h8v5.6"/><path d="M6.6 8.6 12 4.2l5.4 4.4"/><path d="M3.2 17.2c1.5-1.15 2.9-1.15 4.4 0s2.9 1.15 4.4 0 2.9-1.15 4.4 0 2.9 1.15 4.4 0" stroke-linecap="round"/><path d="M3.2 20.4c1.5-1.15 2.9-1.15 4.4 0s2.9 1.15 4.4 0 2.9-1.15 4.4 0 2.9 1.15 4.4 0" stroke-linecap="round"/></svg>';
+  }
+  function viewer() {
+    try {
+      if (ctx && typeof ctx.viewer === "function") return ctx.viewer();
+      if (ctx && ctx.viewer) return ctx.viewer;
+      if (root.GsaInfra && root.GsaInfra.viewer) return root.GsaInfra.viewer();
+    } catch (e) { /* globe not up */ }
+    return null;
+  }
+  function requestRender() {
+    var v = viewer();
+    if (v && v.scene) v.scene.requestRender();
+  }
+  function clearEnts() {
+    var v = viewer();
+    if (!v || !st._ents) { st._ents = []; return; }
+    st._ents.forEach(function (e) { try { v.entities.remove(e); } catch (err) {} });
+    st._ents = [];
+  }
+  function addEnt(opts) {
+    var v = viewer();
+    if (!v) return null;
+    var e = v.entities.add(opts);
+    st._ents = st._ents || [];
+    st._ents.push(e);
+    return e;
+  }
+  function color(hex, a) {
+    return root.Cesium.Color.fromCssColorString(hex).withAlpha(a == null ? 1 : a);
+  }
+  function gridCap() {
+    var FG = root.GsaFloodGrid && root.GsaFloodGrid.model;
+    var w = root.innerWidth || 1200;
+    var base = FG && FG.cellsForWidth ? FG.cellsForWidth(w) : 64;
+    return Math.min(base, w < 800 ? 48 : 64);
+  }
+  function mount() {
+    if (ui || !root.GsaSimCommon) return ui;
+    ui = root.GsaSimCommon.mount({
+      id: "fl",
+      title: "Flood & Sea-Level Rise",
+      icon: icon(),
+      lede: "Click a coastal window. The blue water is one flat level on low land that connects to the sea.",
+      disclaimer: "Illustrative estimate for public-safety education, not a prediction."
+    });
+    if (!ui) return null;
+    ui.inputs.innerHTML =
+      '<div class="hz-seq fl-presets" role="group" aria-label="2100 global-mean height">' +
+      PRESETS.map(function (p) {
+        return '<button type="button" class="hz-seg" data-fl-preset="' + p.id + '">' + p.m.toFixed(1) + " m</button>";
+      }).join("") +
+      "</div>" +
+      '<p class="hz-place" id="fl-preset-note"></p>' +
+      '<label class="tn-range"><span>Level above today\'s high water <strong id="fl-level-v"></strong></span>' +
+      '<input type="range" id="fl-level" min="0.25" max="10" step="0.05" value="1" aria-label="Water level in metres"></label>' +
+      '<div class="hz-seq" role="group" aria-label="Mode"><button type="button" class="hz-seg" data-fl-mode="slow">Slow rise</button><button type="button" class="hz-seg" data-fl-mode="sudden">Sudden flood</button></div>' +
+      '<div class="hz-seq" role="group" aria-label="Evacuation"><button type="button" class="hz-seg" data-fl-evac="0">None</button><button type="button" class="hz-seg" data-fl-evac="0.5">Partial 50%</button><button type="button" class="hz-seg" data-fl-evac="0.9">Ordered 90%</button></div>' +
+      '<p class="hz-place" id="fl-fan"></p>';
+    $("fl-level").addEventListener("input", function (e) {
+      st.levelM = Number(e.target.value);
+      var hit = presetFor(st.levelM);
+      st.preset = hit ? hit.id : "";
+      onShape();
+    });
+    ui.inputs.addEventListener("click", function (e) {
+      var pre = e.target.closest("[data-fl-preset]");
+      var mode = e.target.closest("[data-fl-mode]");
+      var ev = e.target.closest("[data-fl-evac]");
+      if (pre) {
+        var item = presetById(pre.getAttribute("data-fl-preset"));
+        if (!item) return;
+        st.preset = item.id;
+        st.levelM = item.m;
+        onShape();
+      }
+      if (mode) {
+        st.mode = mode.getAttribute("data-fl-mode") === "sudden" ? "sudden" : "slow";
+        st.f = 0;
+        st.playing = false;
+        onShape();
+      }
+      if (ev) {
+        st.evac = Number(ev.getAttribute("data-fl-evac"));
+        renderHud();
+      }
+    });
+    ui.go.addEventListener("click", runAtAim);
+    ui.play.addEventListener("click", function () { if (st.playing) pause(); else play(); });
+    ui.reset.addEventListener("click", function () { pause(); seek(0); });
+    ui.scrub.addEventListener("input", function () { pause(); seek(Number(ui.scrub.value) / 1000); });
+    ui.hud.addEventListener("click", function (e) {
+      var sp = e.target.closest("[data-sim-speed]");
+      if (sp) { st.speed = Number(sp.getAttribute("data-sim-speed")) || 1; renderHud(); return; }
+      if (e.target.closest("[data-sim-retry]")) retryPop();
+      if (e.target.closest("#fl-method")) openMethod();
+    });
+    ui.results.addEventListener("click", openResults);
+    ui.clear.addEventListener("click", clearMap);
+    $("fl-close").addEventListener("click", function () { st.hudClosed = true; });
+    ui.reopen.addEventListener("click", function () { st.hudClosed = false; });
+    var method = document.createElement("button");
+    method.type = "button";
+    method.id = "fl-method";
+    method.className = "hz-linkbtn";
+    method.textContent = "How this estimate works";
+    ui.hud.insertBefore(method, ui.disc);
+    return ui;
+  }
+  function segOn(nodes, attr, value) {
+    var i;
+    for (i = 0; i < nodes.length; i += 1) {
+      var on = nodes[i].getAttribute(attr) === String(value);
+      nodes[i].classList.toggle("on", on);
+      nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function fractionNow() { return waterFraction(st.mode, st.f); }
+  function liveFlood() {
+    if (!st.grid) return null;
+    return flood(st.grid, { levelM: st.levelM, fraction: fractionNow() });
+  }
+  function fullFlood() {
+    if (!st.grid) return null;
+    return flood(st.grid, { levelM: st.levelM, fraction: 1 });
+  }
+  function liveCounts() {
+    var run = st.run;
+    if (!run || !st.grid) return {};
+    var now = liveFlood();
+    var full = run.full;
+    if (!now || !full) return {};
+    var mean = run.areaFull > 0 ? run.peopleFull / run.areaFull : 0;
+    var classes = now.classes.map(function (c) {
+      var fullClass = null;
+      var i;
+      for (i = 0; i < full.classes.length; i += 1) if (full.classes[i].id === c.id) fullClass = full.classes[i];
+      var depthM = c.areaKm2 > 0 ? c.depthM : (fullClass && fullClass.depthM) || 0;
+      return { id: c.id, depthM: depthM, people: mean * c.areaKm2 };
+    });
+    var counts = impacts({
+      classes: classes, evac: st.evac, levelM: st.levelM, mode: st.mode, rise: riseClass(st.levelM)
+    });
+    counts.landAreaKm2 = now.landAreaKm2;
+    counts.fraction = now.fraction;
+    counts.surfaceM = now.surfaceM;
+    return counts;
+  }
+  function clockText() {
+    var frac = fractionNow();
+    if (st.mode === "sudden") {
+      return hourAt(st.f).toFixed(1) + " h, water at " + Math.round(frac * 100) + " percent";
+    }
+    return "Year " + Math.round(yearAt(st.f)) + ", water at " + Math.round(frac * 100) + " percent";
+  }
+  function renderHud() {
+    if (!ui) return;
+    ui.hud.hidden = !st.on || st.hudClosed;
+    ui.reopen.hidden = !st.on || !st.hudClosed;
+    root.GsaSimCommon.syncPressed("flood", st.on);
+    var counts = document.querySelectorAll('[data-sim-count="flood"]');
+    for (var c = 0; c < counts.length; c += 1) counts[c].textContent = "0.25–10 m";
+    if (typeof root.gsSyncLayerGroups === "function") { try { root.gsSyncLayerGroups(); } catch (e) {} }
+    if (root.GsaWelcome && root.GsaWelcome.syncCategoryIcons) { try { root.GsaWelcome.syncCategoryIcons(); } catch (e2) {} }
+    var hit = presetFor(st.levelM);
+    if ($("fl-preset-note")) {
+      $("fl-preset-note").textContent = hit
+        ? hit.name + " is " + hit.m.toFixed(1) + " m (" + hit.feet + ") in 2100 on the 2022 global-mean scenarios. Not a local forecast."
+        : "Custom level. The five buttons are the 2022 global-mean heights for 2100, from 0.3 m to 2.0 m.";
+    }
+    if ($("fl-level")) $("fl-level").value = String(st.levelM);
+    if ($("fl-level-v")) $("fl-level-v").textContent = st.levelM.toFixed(2) + " m";
+    segOn(ui.inputs.querySelectorAll("[data-fl-preset]"), "data-fl-preset", st.preset);
+    segOn(ui.inputs.querySelectorAll("[data-fl-mode]"), "data-fl-mode", st.mode);
+    segOn(ui.inputs.querySelectorAll("[data-fl-evac]"), "data-fl-evac", st.evac);
+    var where = "Click the globe to set the window. About 80 km on a side.";
+    if (st.aim) {
+      var place = root.GsaSimUI && root.GsaSimUI.placeText
+        ? root.GsaSimUI.placeText(st.aim.lon, st.aim.lat)
+        : (st.aim.lat.toFixed(2) + ", " + st.aim.lon.toFixed(2));
+      where = "Location: window center, " + place + ".";
+    }
+    ui.place.textContent = where;
+    var rate = st.levelM / H_RISE;
+    var fan = st.mode === "sudden"
+      ? "Sudden flood. The water rises over 3 hours and holds through hour 6. Rise about " + rate.toFixed(2) + " m per hour, so deaths use the " + riseClass(st.levelM) + " side of the wide range."
+      : "Slow rise, 2025 to 2150. The water reaches the chosen level in 2100 and then holds. Deaths stay at zero. The property line is exposed home value, not a wave repair bill.";
+    fan += " Only low land connected to the sea. Open water is not painted.";
+    if (st.busy) fan = "Reading elevation… " + fan;
+    if ($("fl-fan")) $("fl-fan").textContent = fan;
+    ui.go.disabled = !st.aim || st.busy;
+    ui.results.disabled = !st.run || st.run.popStatus === "loading" || st.busy;
+    ui.clear.disabled = !st.run && !st.aim;
+    var speeds = ui.hud.querySelectorAll("[data-sim-speed]");
+    for (var s = 0; s < speeds.length; s += 1) {
+      speeds[s].setAttribute("aria-pressed", Number(speeds[s].getAttribute("data-sim-speed")) === st.speed ? "true" : "false");
+    }
+    ui.play.textContent = st.playing ? "Pause" : "Play";
+    ui.play.setAttribute("aria-pressed", st.playing ? "true" : "false");
+    paintReadout();
+  }
+  function paintReadout() {
+    if (!ui) return;
+    if (!st.run) {
+      ui.readout.textContent = "Run the simulation to start the clock.";
+      ui.counter.innerHTML = "";
+      ui.scrub.value = "0";
+      return;
+    }
+    ui.readout.textContent = clockText();
+    if (document.activeElement !== ui.scrub) ui.scrub.value = String(Math.round(clamp(st.f, 0, 1) * 1000));
+    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(liveCounts(), st.run.popStatus);
+  }
+  function clearFlood() {
+    if (root.GsaFloodGrid && root.GsaFloodGrid.clear) {
+      try { root.GsaFloodGrid.clear(); } catch (e) { /* layer already gone */ }
+    }
+  }
+  function clearMap() {
+    st.run = null;
+    st.playing = false;
+    st.f = 0;
+    st.aim = null;
+    st.grid = null;
+    st.busy = false;
+    st.lastPaint = -1;
+    clearEnts();
+    clearFlood();
+    if (ui) ui.hideCard();
+    renderHud();
+    requestRender();
+  }
+  function draw() {
+    clearEnts();
+    var C = root.Cesium;
+    var at = st.aim;
+    if (!at || !C) return;
+    var box = windowBox(at.lon, at.lat);
+    addEnt({
+      polyline: {
+        positions: C.Cartesian3.fromDegreesArray([
+          box.west, box.south, box.east, box.south, box.east, box.north, box.west, box.north, box.west, box.south
+        ]),
+        width: 2,
+        material: color("#d7e6ea", 0.9)
+      }
+    });
+    var mark = addEnt({
+      position: C.Cartesian3.fromDegrees(at.lon, at.lat),
+      point: { pixelSize: 11, color: color("#2f6fed", 1), outlineColor: color("#0b1218", 1), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY }
+    });
+    if (mark) mark._fl = "mark";
+    requestRender();
+  }
+  function groundAt(position) {
+    var v = viewer();
+    var C = root.Cesium;
+    if (!v || !C || !position) return null;
+    var c = null;
+    try { c = v.camera.pickEllipsoid(position, v.scene.globe.ellipsoid); } catch (e) { c = null; }
+    if (!c && v.scene.globe.pick) {
+      var ray = v.camera.getPickRay(position);
+      if (ray) c = v.scene.globe.pick(ray, v.scene);
+    }
+    if (!c) return null;
+    var carto = C.Cartographic.fromCartesian(c);
+    return { lon: C.Math.toDegrees(carto.longitude), lat: C.Math.toDegrees(carto.latitude) };
+  }
+  function paintDepth(depth) {
+    if (!root.GsaFloodGrid || !root.GsaFloodGrid.paint) return Promise.resolve(null);
+    st.lastPaint = fractionNow();
+    return root.GsaFloodGrid.paint(depth);
+  }
+  function ensureLoop() {
+    if (st.raf) return;
+    var last = performance.now();
+    var span = st.mode === "sudden" ? 12 : 20;
+    var tick = function (now) {
+      st.raf = 0;
+      if (!st.on || !st.run) return;
+      if (st.playing) {
+        var dt = now - last;
+        st.f = Math.min(1, st.f + (dt / 1000) * st.speed / span);
+        if (st.f >= 1) st.playing = false;
+        var frac = fractionNow();
+        if (Math.abs(frac - st.lastPaint) >= 0.04 || !st.playing) {
+          var nowFlood = liveFlood();
+          if (nowFlood) paintDepth(nowFlood.depth);
+        }
+        renderHud();
+      }
+      last = now;
+      if (st.playing) st.raf = requestAnimationFrame(tick);
+    };
+    st.raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (!st.run) return;
+    if (st.f >= 1) st.f = 0;
+    st.playing = true;
+    ensureLoop();
+    renderHud();
+  }
+  function pause() { st.playing = false; renderHud(); }
+  function seek(f) {
+    st.f = clamp(num(f, 0), 0, 1);
+    var nowFlood = liveFlood();
+    if (nowFlood) paintDepth(nowFlood.depth);
+    renderHud();
+    if (st.playing) ensureLoop();
+  }
+  function applyPeople(run, stat, full) {
+    run.popStatus = stat && stat.status ? stat.status : "error";
+    run.peopleFull = stat && stat.people > 0 ? stat.people : 0;
+    run.areaFull = full.landAreaKm2;
+    run.full = full;
+  }
+  function lookup(run) {
+    var seq = ++st.popSeq;
+    var full = fullFlood();
+    if (!full) return;
+    run.full = full;
+    run.areaFull = full.landAreaKm2;
+    if (!root.GsaFloodGrid || !root.GsaFloodGrid.stats) {
+      run.popStatus = "error";
+      renderHud();
+      return;
+    }
+    root.GsaFloodGrid.stats(full.depth).then(function (stat) {
+      if (st.run !== run || seq !== st.popSeq) return;
+      applyPeople(run, stat, full);
+      renderHud();
+    }, function () {
+      if (st.run !== run || seq !== st.popSeq) return;
+      run.popStatus = "error";
+      renderHud();
+    });
+  }
+  function lookupSoon(run) {
+    if (st.popTimer) clearTimeout(st.popTimer);
+    st.popTimer = setTimeout(function () {
+      st.popTimer = 0;
+      if (st.run === run) lookup(run);
+    }, 350);
+  }
+  function retryPop() { if (st.run) { st.run.popStatus = "loading"; lookup(st.run); } }
+  function onShape() {
+    if (st.run && st.grid) {
+      st.run.popStatus = "loading";
+      lookupSoon(st.run);
+      var nowFlood = liveFlood();
+      if (nowFlood) paintDepth(nowFlood.depth);
+    }
+    draw();
+    renderHud();
+  }
+  function runAtAim() {
+    if (!st.aim || !root.GsaFloodGrid || !root.GsaFloodGrid.load) return;
+    var aim = st.aim;
+    var seq = ++st.popSeq;
+    st.busy = true;
+    st.playing = false;
+    st.f = 0;
+    st.run = null;
+    renderHud();
+    var box = windowBox(aim.lon, aim.lat);
+    root.GsaFloodGrid.load(box, { maxCells: gridCap(), level: 11 }).then(function (grid) {
+      if (!st.on || st.aim !== aim || seq !== st.popSeq) {
+        if (seq === st.popSeq) st.busy = false;
+        return;
+      }
+      st.grid = grid;
+      st.busy = false;
+      var full = flood(grid, { levelM: st.levelM, fraction: 1 });
+      var run = { popStatus: "loading", peopleFull: 0, areaFull: full.landAreaKm2, full: full };
+      st.run = run;
+      st.f = 0;
+      var early = flood(grid, { levelM: st.levelM, fraction: waterFraction(st.mode, 0) });
+      paintDepth(early.depth);
+      draw();
+      renderHud();
+      return root.GsaFloodGrid.stats(full.depth).then(function (stat) {
+        if (st.run !== run || seq !== st.popSeq) return;
+        applyPeople(run, stat, full);
+        renderHud();
+        play();
+      });
+    }).catch(function () {
+      if (seq !== st.popSeq) return;
+      st.busy = false;
+      if (ui) ui.place.textContent = "Elevation did not load, so the water was not drawn.";
+      renderHud();
+    });
+  }
+  function factRows(counts) {
+    var C = root.GsaSimCommon;
+    var hit = presetFor(st.levelM);
+    var rows = C.row("Level", st.levelM.toFixed(2) + " m above today's high water") +
+      C.row("Scenario", hit ? hit.name + ", 2100 global mean" : "Custom level") +
+      C.row("Mode", st.mode === "sudden" ? "Sudden flood, hours" : "Slow rise, 2025 to 2150") +
+      C.row("Evacuation", st.evac >= 0.9 ? "Ordered, 90 percent" : st.evac >= 0.5 ? "Partial, 50 percent" : "None");
+    if (st.mode === "sudden") {
+      rows += C.row("Rise", counts.rise === "fast" ? "Fast, at least 0.5 m per hour" : "Slow, under 0.5 m per hour");
+    }
+    if (!st.run || st.run.popStatus === "error") rows += C.row("People, deaths, buildings", "Unavailable");
+    else {
+      var money = st.mode === "slow" ? "Exposed value (" + counts.dollarsYear + ")" : "Property damage (" + counts.dollarsYear + ")";
+      rows += C.row("People exposed", C.fmt(counts.people)) +
+        C.row("Deaths, low–high", C.range(counts.deathsLo, counts.deathsHi)) +
+        C.row("Deaths, likely", C.fmt(counts.deathsLikely)) +
+        C.row("Injured", C.range(counts.injuredLo, counts.injuredHi)) +
+        C.row("Displaced", C.range(counts.displacedLo, counts.displacedHi)) +
+        C.row("Buildings destroyed", C.range(counts.destroyedLo, counts.destroyedHi)) +
+        C.row("Buildings damaged", C.range(counts.damagedLo, counts.damagedHi)) +
+        C.row(money, C.usdRange(counts.usdLo, counts.usdHi));
+    }
+    if (st.run) rows += C.row("Wet land in the window", (counts.landAreaKm2 || 0).toFixed(0) + " km² at this moment");
+    return rows;
+  }
+  function openResults() {
+    if (!st.run || !ui || st.run.popStatus === "loading") return;
+    st.hudClosed = true;
+    var note = st.mode === "slow"
+      ? "<p>Deaths stay at zero because the rise takes decades. This is not a wave and it is not a storm tide. The property line is the 2025 value of homes on land below the water. An evacuation changes how many people are counted as displaced. It does not change the buildings.</p>"
+      : "<p>Deaths and injuries use the people who remain. Buildings do not change when an evacuation is on. The rise over the first 3 hours picks the fast or slow side of the wide range.</p>";
+    note += "<p>Only low land connected to the sea is wet. A hollow behind high ground stays dry. Land at or below 0 m is treated as open water and is not counted. Levees, seawalls, and tide gates are not in the elevation. A sampled height can be off by several metres.</p>";
+    ui.showCard("Full results", "#2f6fed", "<dl class=\"hz-facts\">" + factRows(liveCounts()) + "</dl>" + note);
+  }
+  function openMethod() {
+    if (!ui) return;
+    st.hudClosed = true;
+    var d = st.data || {};
+    var lines = (d.method || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+    ui.showCard("How this estimate works", "#94a3b8", lines + root.GsaSimCommon.sourcesHtml(d.sources || []));
+  }
+  function loadData() {
+    if (st.data) return Promise.resolve(st.data);
+    return fetch("/sims/flood.json").then(function (r) { return r.json(); }).then(function (d) {
+      st.data = d;
+      if (ui && d.disclaimer) ui.disc.textContent = d.disclaimer;
+      return d;
+    }, function () { return null; });
+  }
+  function setActive(on) {
+    mount();
+    on = Boolean(on);
+    if (on === st.on) { if (on) { st.hudClosed = false; renderHud(); } return; }
+    if (on) {
+      if (root.GsaTornadoSim && root.GsaTornadoSim.isOn && root.GsaTornadoSim.isOn()) root.GsaTornadoSim.setActive(false);
+      if (root.GsaHazardSim && root.GsaHazardSim.clearOwn) { try { root.GsaHazardSim.clearOwn(); } catch (e) {} }
+      if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) { try { root.GsaMap.setLayer("effects", false); } catch (e2) {} }
+      st.on = true;
+      st.hudClosed = false;
+      loadData();
+      renderHud();
+    } else {
+      st.on = false;
+      st.playing = false;
+      st.run = null;
+      st.aim = null;
+      st.grid = null;
+      st.busy = false;
+      clearEnts();
+      clearFlood();
+      if (ui) ui.hideCard();
+      renderHud();
+    }
+  }
+  function hideHud() { if (st.on) { st.hudClosed = true; renderHud(); } }
+  function ownsPick(position) {
+    if (!st.on) return false;
+    var v = viewer();
+    if (!v) return false;
+    var hits = [];
+    try { hits = v.scene.drillPick(position, 6) || []; } catch (e) { return false; }
+    return hits.some(function (hit) { return hit && hit.id && hit.id._fl; });
+  }
+  function handleClick(position) {
+    if (!st.on) return false;
+    if (ownsPick(position)) return true;
+    var g = groundAt(position);
+    if (!g) return false;
+    st.aim = g;
+    st.run = null;
+    st.grid = null;
+    st.playing = false;
+    st.f = 0;
+    st.lastPaint = -1;
+    clearFlood();
+    if (ui) { ui.hideCard(); st.hudClosed = false; }
+    draw();
+    renderHud();
+    return true;
+  }
+  function init(o) { ctx = o || ctx; mount(); }
+  function clearAll() { if (st.on) setActive(false); }
+
+  if (root.GsaSimRegistry) {
+    root.GsaSimRegistry.register("flood", {
+      init: init, setActive: setActive, isOn: function () { return st.on; }, clearAll: clearAll,
+      hideHud: hideHud, ownsPick: ownsPick, handleClick: handleClick
+    });
+  }
+  root.GsaFloodSim = {
+    init: init, setActive: setActive, isOn: function () { return st.on; }, clearAll: clearAll,
+    hideHud: hideHud, ownsPick: ownsPick, handleClick: handleClick,
+    model: model,
+    setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; draw(); renderHud(); },
+    seek: seek, play: play, pause: pause
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { mount(); });
+  else mount();
+})(typeof window !== "undefined" ? window : globalThis);
