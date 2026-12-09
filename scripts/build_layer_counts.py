@@ -395,6 +395,13 @@ def main():
         if n is not None:
             layers["koreawar"] = n
 
+    # Vietnam War battles. Counted from the saved Wikidata file, once.
+    vietnam_path = os.path.join(GS, "layers-data/history/vietnam-war.json.gz")
+    if os.path.isfile(vietnam_path):
+        n = alpr_count(vietnam_path)
+        if n is not None:
+            layers["vietnamwar"] = n
+
     # ----- EXTRA LAYERS (pack counts already in the registry) -----
     reg = registry()
     for L in reg.get("layers") or []:
@@ -524,6 +531,8 @@ def main():
         groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["westfront"])
     if layers.get("koreawar"):
         groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["koreawar"])
+    if layers.get("vietnamwar"):
+        groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["vietnamwar"])
 
     # If a file-layer was also added to volcano (NOAA static file), the
     # volcano adapter count and the file count should not be double-summed

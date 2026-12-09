@@ -433,5 +433,28 @@
     };
     root.GsaExtraLayers.register("koreawar", koreanWarStub);
 
+    // VIETNAM WAR (Wikidata): vietnam-war.js is fetched on first toggle only.
+    let vietnamWarScript = null;
+    function vietnamWarModule() {
+      if (root.GsaVietnamWar) return Promise.resolve(root.GsaVietnamWar);
+      if (!vietnamWarScript) {
+        vietnamWarScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/vietnam-war.js?v=20261208vn1";
+          el.async = true;
+          el.onload = () => (root.GsaVietnamWar ? resolve(root.GsaVietnamWar) : reject(new Error("vietnam war module missing")));
+          el.onerror = () => { vietnamWarScript = null; reject(new Error("could not load the vietnam war module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return vietnamWarScript;
+    }
+    const vietnamWarStub = {
+      async add(L, s, api, token) { return (await vietnamWarModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaVietnamWar) root.GsaVietnamWar.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaVietnamWar ? root.GsaVietnamWar.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("vietnamwar", vietnamWarStub);
+
   }
 })(window);
