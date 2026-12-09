@@ -1,8 +1,18 @@
-/* Bottom ticker. BBC News headlines, refreshed every 5 minutes.
-   The BBC feed does not allow a browser fetch, so this uses the rss2json proxy.
+/* Bottom ticker. Headlines from several news feeds, refreshed every 5 minutes.
+   The feeds do not allow a browser fetch, so this uses the rss2json proxy.
    Titles are inserted as text. A link is kept only when it is http or https. */
 (function () {
-  var FEED = "https://feeds.bbci.co.uk/news/world/rss.xml";
+  var FEEDS = [
+    { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { name: "BBC News", url: "https://feeds.bbci.co.uk/news/rss.xml" },
+    { name: "NPR", url: "https://feeds.npr.org/1001/rss.xml" },
+    { name: "Guardian", url: "https://www.theguardian.com/world/rss" },
+    { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+    { name: "DW", url: "https://rss.dw.com/rdf/rss-en-all" },
+    { name: "France 24", url: "https://www.france24.com/en/rss" },
+    { name: "ABC", url: "https://abcnews.go.com/abcnews/internationalheadlines" },
+    { name: "UN News", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml" }
+  ];
   var track = document.getElementById("status-track");
   if (!track) return;
   track.dataset.news = "1";
@@ -18,25 +28,55 @@
     }
   }
 
-  function restart() {
+  function norm(title) {
+    return String(title || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function mix(lists) {
+    var used = {};
+    var index = [];
+    var out = [];
+    var f;
+    for (f = 0; f < lists.length; f += 1) index.push(0);
+    var added = true;
+    while (added) {
+      added = false;
+      for (f = 0; f < lists.length; f += 1) {
+        var list = lists[f];
+        while (index[f] < list.items.length) {
+          var item = list.items[index[f]];
+          index[f] += 1;
+          var title = item && item.title ? String(item.title).trim() : "";
+          var href = item && item.link ? safeLink(item.link) : "";
+          var key = norm(title);
+          if (!title || !href || !key || used[key]) continue;
+          used[key] = true;
+          out.push({ title: list.name + " · " + title, link: href });
+          added = true;
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
+  function restart(count) {
     track.style.animation = "none";
     void track.offsetWidth;
     track.style.animation = "";
+    track.style.animationDuration = Math.max(60, count * 3) + "s";
   }
 
   function showItems(items) {
     var frag = document.createDocumentFragment();
     var count = 0;
     items.forEach(function (item) {
-      var title = item && item.title ? String(item.title).trim() : "";
-      var href = item && item.link ? safeLink(item.link) : "";
-      if (!title || !href) return;
       if (count) frag.appendChild(document.createTextNode(" • "));
       var link = document.createElement("a");
-      link.href = href;
+      link.href = item.link;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = title;
+      link.textContent = item.title;
       frag.appendChild(link);
       count += 1;
     });
@@ -45,23 +85,30 @@
       return;
     }
     track.replaceChildren(frag);
-    restart();
+    restart(count);
   }
 
-  function loadNews() {
-    var rssUrl = encodeURIComponent(FEED);
+  function loadFeed(feed) {
+    var rssUrl = encodeURIComponent(feed.url);
     return fetch("https://api.rss2json.com/v1/api.json?rss_url=" + rssUrl)
       .then(function (res) {
         if (!res.ok) throw new Error("bad status");
         return res.json();
       })
       .then(function (data) {
-        if (!data.items || !data.items.length) throw new Error("No items");
-        showItems(data.items);
+        return { name: feed.name, items: data.items || [] };
       })
       .catch(function () {
-        track.textContent = "News temporarily unavailable";
+        return { name: feed.name, items: [] };
       });
+  }
+
+  function loadNews() {
+    return Promise.all(FEEDS.map(loadFeed)).then(function (lists) {
+      var items = mix(lists);
+      if (!items.length) track.textContent = "News temporarily unavailable";
+      else showItems(items);
+    });
   }
 
   loadNews();
