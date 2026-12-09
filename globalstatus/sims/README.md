@@ -1,4 +1,4 @@
-# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid · Volcano · Wildfire)
+# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid · Volcano · Wildfire · Flood grid)
 
 ## Shared helpers
 
@@ -242,6 +242,14 @@ Public-safety and education estimate. The user clicks an assumed fire start, pic
 **People and damage.** Population uses the 2015 grid on five fractions of the final ellipse (0.2, 0.4, 0.6, 0.8, and 1), then the clock interpolates. Deaths and building shares are a wide range, not a copied table. A warning multiplies deaths by about 0.35 and counts more people as displaced. Destroyed homes are capped at 85 percent. Homes are 0.424 per person, the median home is the 2024 Census figure, and dollars are 2025.
 
 **Named fires, same order only.** The surface ellipse does not rebuild these events, because their losses were mostly embers and building-to-building spread. Camp Fire 2018: CAL FIRE lists 85 deaths, 18,804 structures destroyed, and 153,336 acres. About 30,000 people in chaparral at 30 miles per hour spans 85 deaths (about 4 to 122) and a few thousand destroyed buildings (high end about 7,400). Tubbs Fire 2017: the CAL FIRE incident assessment lists 22 deaths, 5,636 destroyed, and 317 damaged. The destructive-fire list gives 36,807 acres and 5,636 structures. The deadliest-fire list says 5,643 structures. Marshall Fire 2021: Calkin and others (2023) give 2 deaths and 1,084 structures. Acres were not used. Lahaina 2023: published counts disagree. One 2023 account gives 98 deaths and more than 2,200 structures. Other accounts are near 100 deaths, a few thousand structures, and about 2,170 acres. The comparison stays at that order. A rural start of about 15 people in timber litter stays under one death.
+
+## Flood grid (`flood-grid.js`)
+
+Shared elevation grid for later flood illustrations. It has no panel of its own. A window is at most 120 km on a side. The grid is at most 256 by 256 cells, and 160 by 160 on a phone. Heights come from `Cesium.sampleTerrainMostDetailed` on the ArcGIS elevation service. If that fails, the same call uses Cesium World Terrain. The browser does not fetch Terrarium tiles.
+
+Water fills only cells below the chosen level that touch the sea (a boundary cell at or below 0 m) or a seed. A low hollow with no connection stays dry. The paint is one blue image removed on clear. Population uses at most 24 tiles of the 2015 grid, times the flooded area in each depth class, not the dry part of the tile.
+
+Deaths are a wide range by depth. The 2008 Journal of Flood Risk Management lognormal constants could not be read from an open copy, so this is not that fitted curve. A faster rise uses the high side of the range. Building loss is also a wide range, in the manner of FEMA Hazus and U.S. Army Corps of Engineers depth-damage tables. The Hazus Flood Model Technical Manual names the function library and says a one-story contents function from the New Orleans District reaches about 91 percent at 5 feet. That figure is not used as a structure share. The foot-by-foot structure table was not in the pages that could be read. The card text says heights can be off by several metres and that levees, seawalls, and tide gates are not modelled.
 
 ## Nuke Simulator: property damage (`effects-radius.js`)
 
