@@ -1,4 +1,4 @@
-# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid · Volcano · Wildfire · Flood grid · Hurricane)
+# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid · Volcano · Wildfire · Flood grid · Hurricane · Flood & sea-level rise)
 
 ## Shared helpers
 
@@ -260,6 +260,18 @@ The peak sits 15 miles to the right of the track, the average radius in that 200
 The shared flood grid does the connected fill and the blue paint. The sample is terrain level 11, measured at about 5 seconds for a 110 km window near Galveston (48 by 48 posts). The finest tiles on that service go to level 16 and took about 44 seconds for a 16 km window, so a surge-sized window stays on level 11. Posts are a few hundred metres apart. A ridge stays dry behind it. Levees are not in the elevation. The clock is 12 hours before landfall to 6 hours after, with the main rise in the last 3 hours. A rise of at least 0.5 m per hour uses the fast side of the flood-grid death range. Wind and rain are not added.
 
 People are the 2015 grid over at most 24 tiles. Evacuation (none, 50 percent, 90 percent) lowers deaths and injuries and does not change buildings. Dollars are 2025, same housing math as the other simulators. The Katrina check (248,000 people near 3 m and 148,000 near 6 m, ordered evacuation) spans the report's 1,392 fatalities, and the high end of the dollars is about $91 billion against the report's $125 billion in 2005 dollars. The Ike check (100,000 people near 1.2 m, 20 ft, ordered evacuation) spans the report's 21 direct deaths in Texas, Louisiana, and Arkansas, and the high end is about $21 billion against the report's about $29.5 billion. Neither check is a reconstruction.
+
+## Flood and sea-level rise (`flood.json`, `flood-sim.js`)
+
+One flat level above today's high water, 0.25 m to 10 m, on an 80 km window. The five buttons are the 2100 global-mean heights in the 2022 Sea Level Rise Technical Report: 0.3 m, 0.5 m, 1.0 m, 1.5 m, and 2.0 m (1 ft, 1.6 ft, 3.3 ft, 4.9 ft, and 6.6 ft). A button is that global-mean height, not a local forecast. The clock runs from 2025 to 2150. The water reaches the chosen height in 2100 and then holds. Later rise discussed in the report is not added.
+
+The shared flood grid does the connected fill and the blue paint, at terrain level 11, with the same 64 or 48 cell cap the surge window uses. A ridge stays dry behind it. Cells at or below 0 m are treated as open water and are not counted. Levees are not in the elevation.
+
+Slow rise keeps deaths and injuries at zero. Displaced people are a wide share of the people on wet land, and an ordered evacuation raises the low end of that share. The property line is the 2025 exposed value of homes on that land (0.424 homes per person, the 2024 median, and the 1.61 to 2.11 multiplier), not a wave repair bill. Building counts use a wide depth share that is not a copied table.
+
+Sudden flood rises over 3 hours and holds through hour 6. A full level of at least 1.5 m is a rise of at least 0.5 m per hour, so deaths use the fast side of the shared wide range. Under that, they use the slow side. The lognormal constants in Jonkman and Vrijling, Journal of Flood Risk Management, 2008, could not be read from an open copy, so the range is not that curve. Evacuation lowers deaths and injuries and does not change buildings. Sudden dollars use the shared flood-grid depth shares.
+
+A point query of the public NOAA Sea Level Rise Viewer map service, at 1 ft and at 3 ft, returned no depth pixel at Charleston, Miami Beach, or Norfolk. The low-lying layer at those points was one nationwide polygon. No local area from the viewer is claimed.
 
 ## Nuke Simulator: property damage (`effects-radius.js`)
 

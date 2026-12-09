@@ -1,0 +1,5 @@
+/* Flood and sea-level simulator. Shared panel styles live in hazard-sim.css and sim-common.css. */
+#fl-hud .tn-range { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-size: 13px; }
+#fl-hud .tn-range input[type="range"] { width: 100%; }
+#fl-hud .fl-presets { flex-wrap: wrap; }
+#fl-hud .fl-presets .hz-seg { flex: 1 1 18%; }

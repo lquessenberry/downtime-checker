@@ -73,6 +73,7 @@
     volcano: '<path d="M4.5 19.5 12 6.5 19.5 19.5Z"/><path d="M12 6.5c1.6-2.4 1.5-4.6-.2-6.2" stroke-linecap="round"/><path d="M12.4 5.2c2.2-.6 4.2-.2 5.8 1.2" stroke-linecap="round"/>',
     wildfire: '<path d="M12 21c-3.6 0-6-2.7-6-6.2 0-2.2 1.2-3.9 2.4-5.3.5 1.5 1.4 2.2 2.3 2.3C10 8.8 11.2 5.4 12 3.2c.8 2.2 2 5.6 1.3 8.6.9-.1 1.8-1 2.3-2.3C16.8 10.9 18 12.6 18 14.8 18 18.3 15.6 21 12 21Z"/><path d="M12 21c-1.4 0-2.4-1.1-2.4-2.6 0-.9.4-1.6.9-2.2.3.7.8 1 1.2.9.2-1.1.7-2.4 1.1-3.3.3 1 .8 2.2 1.1 3.3.4.1.9-.2 1.2-.9.5.6.9 1.3.9 2.2 0 1.5-1 2.6-2.4 2.6Z"/>',
     hurricane: '<circle cx="12" cy="12" r="1.45"/><path d="M12 9.2c2.1.2 3.4 1.5 3.3 3.2-.2 2-1.8 3.2-3.6 3" stroke-linecap="round"/><path d="M12 6.3c3.8.4 6.2 2.6 5.9 5.6-.4 3.6-3.3 5.8-6.6 5.4" stroke-linecap="round"/><path d="M12 3.4c5.4.5 8.8 3.8 8.4 8" stroke-linecap="round"/>',
+    flood: '<path d="M8 14.2V8.6h8v5.6"/><path d="M6.6 8.6 12 4.2l5.4 4.4"/><path d="M3.2 17.2c1.5-1.15 2.9-1.15 4.4 0s2.9 1.15 4.4 0 2.9-1.15 4.4 0 2.9 1.15 4.4 0" stroke-linecap="round"/><path d="M3.2 20.4c1.5-1.15 2.9-1.15 4.4 0s2.9 1.15 4.4 0 2.9-1.15 4.4 0 2.9 1.15 4.4 0" stroke-linecap="round"/>',
     virus: '<circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15" stroke-linecap="round"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/>',
     chem: '<path d="M5.3 9.2c0-3.2 2.95-5.55 6.7-5.55s6.7 2.35 6.7 5.55" stroke-linecap="round"/><circle cx="8.05" cy="11.15" r="2.9"/><circle cx="15.95" cy="11.15" r="2.9"/><path d="M5.35 11.4c.3 2.7 2.35 4.55 4.7 5.15" stroke-linecap="round"/><path d="M18.65 11.4c-.35 2.05-1.55 3.4-3.15 4.25" stroke-linecap="round"/><circle cx="18.05" cy="18.2" r="4.75"/><circle cx="18.05" cy="16.85" r="1.35"/><circle cx="16.88" cy="18.88" r="1.35"/><circle cx="19.22" cy="18.88" r="1.35"/><circle cx="18.05" cy="18.2" r="0.42" fill="currentColor" stroke="none"/>',
 
@@ -85,7 +86,7 @@
       group: "group-simulators",
       featured: true,
       title: "SIMULATORS",
-      sub: "Nuke, disease, chemical & biological weapons, tornado, asteroid, volcano, wildfire, and hurricane simulators",
+      sub: "Nuke, disease, chemical & biological weapons, tornado, asteroid, volcano, wildfire, hurricane, and flood simulators",
       view: [-128, 18, -62, 54],
       // Phones: the simulator panel covers the lower half, so the US sits higher on screen.
       phoneView: [-132, -8, -60, 56],
@@ -561,7 +562,8 @@
           { key: "asteroid-sim", hz: "asteroid", name: "ASTEROID SIMULATOR", sub: "Pick a size, click the impact point, and watch the blast rings", icon: I.asteroid },
           { key: "volcano-sim", hz: "volcano", name: "VOLCANO SIMULATOR", sub: "Pick a volcano and a wind, then watch the ash spread", icon: I.volcano },
           { key: "wildfire-sim", hz: "wildfire", name: "WILDFIRE SIMULATOR", sub: "Click an assumed fire start and watch the outline grow", icon: I.wildfire },
-          { key: "hurricane-sim", hz: "hurricane", name: "HURRICANE SIMULATOR", sub: "Click a coast and watch the surge, highest to the right of the track", icon: I.hurricane }
+          { key: "hurricane-sim", hz: "hurricane", name: "HURRICANE SIMULATOR", sub: "Click a coast and watch the surge, highest to the right of the track", icon: I.hurricane },
+          { key: "flood-sim", hz: "flood", name: "FLOOD & SEA-LEVEL RISE", sub: "Click a coastal window and set a water level above today's high water", icon: I.flood }
         ].map(simLayerButton).join("");
       } else {
         items = choices.map(function (item) {
