@@ -1,4 +1,4 @@
-# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid · Volcano)
+# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid · Volcano · Wildfire)
 
 ## Shared helpers
 
@@ -228,6 +228,20 @@ Public-safety and education estimate. The user picks a historical eruption, sear
 **Wind and the flow circle.** Downwind reach grows with wind speed. Upwind reach is at most 10 percent of downwind. The ellipse keeps the still-air area. Below 1 m/s the contour is a circle. The orange circle is a proximal flow zone: 16 km at VEI 6, from the published radial reach at Pinatubo, and about 1.6 times smaller or larger per VEI step. That step was not read from a runout table. A directed blast is not a circle.
 
 **People and damage.** Counts use the 2015 population grid on the final circle and the 30 cm, 10 cm, 1 cm, and 1 mm contours, then grow with area as the deposit thickens. Deaths are a wide range anchored so that about 600,000 people under 10–30 cm of ash spans the 189 Pinatubo roof deaths. Evacuation cuts flow-circle deaths by about ten times. Building shares are a wide range in the spirit of roof-loading studies, not a copy of those tables. Dollars are 2025.
+
+## Wildfire spread (`wildfire.json`, `wildfire-sim.js`)
+
+Public-safety and education estimate. The user clicks an assumed fire start, picks a fuel, a moisture bracket, and a slope bracket, and sets midflame wind speed, the direction the fire spreads toward, and a duration from 1 to 72 hours. Warned or not changes deaths and displacement. It does not change buildings. Spotting, crown fire, fire moving from building to building, and firefighting are not modelled.
+
+**Spread.** The rate is Rothermel (1972) with Albini's 1976 weighting, in the English units Andrews writes in RMRS-GTR-371. Fuels are Anderson's 1982 standard models 1, 3, 4, 8, and 10 (short grass, tall grass, chaparral, timber litter, timber and understory). Live moisture stays at 100 percent. Dead moisture is a chosen bracket: Dry 5 percent, Moderate 8 percent (Anderson's worked example), Humid 12 percent. Slope is a chosen bracket: Flat, Moderate at 30 percent, Steep at 60 percent.
+
+**Worked examples.** At 5 miles per hour, moderate moisture, and flat ground the unlimited rates are about 81, 102, 71, 1.75, and 7.87 chains per hour, against Anderson's 78, 104, 75, 1.6, and 7.9. Flame lengths are about 4.1, 12.1, 18.7, 1.0, and 4.8 feet, against 4, 12, 19, 1.0, and 4.8. Characteristic surface-area-to-volume is 3500, 1739, 1889, and 1764 per foot for models 1, 4, 8, and 10. Short grass is more than 20 times timber litter. If the wind in feet per minute exceeds 0.9 times the reaction intensity, the extra speed is dropped. The 5 mile per hour examples do not hit that cap. Short grass at 30 miles per hour does, near 4 kilometres per hour, and it is still faster than the 5 mile per hour grass rate.
+
+**Outline.** Anderson (1983) equation (1): length over full breadth is 1 plus 0.50 times wind speed in miles per hour. A ponderosa field fit used 0.44. This simulator uses 0.50. Backing is 0.492 times e to the power of minus 0.1845 times that wind, as a fraction of the forward distance. Below 0.5 miles per hour the outline is a circle. The regressions were fit from about 0 to 12 miles per hour, so a stronger wind is an extrapolation. Area is pi times the semi-axes, not Anderson's area formula. The drag handle is a fixed 8 km line used only to turn the wind.
+
+**People and damage.** Population uses the 2015 grid on five fractions of the final ellipse (0.2, 0.4, 0.6, 0.8, and 1), then the clock interpolates. Deaths and building shares are a wide range, not a copied table. A warning multiplies deaths by about 0.35 and counts more people as displaced. Destroyed homes are capped at 85 percent. Homes are 0.424 per person, the median home is the 2024 Census figure, and dollars are 2025.
+
+**Named fires, same order only.** The surface ellipse does not rebuild these events, because their losses were mostly embers and building-to-building spread. Camp Fire 2018: CAL FIRE lists 85 deaths, 18,804 structures destroyed, and 153,336 acres. About 30,000 people in chaparral at 30 miles per hour spans 85 deaths (about 4 to 122) and a few thousand destroyed buildings (high end about 7,400). Tubbs Fire 2017: the CAL FIRE incident assessment lists 22 deaths, 5,636 destroyed, and 317 damaged. The destructive-fire list gives 36,807 acres and 5,636 structures. The deadliest-fire list says 5,643 structures. Marshall Fire 2021: Calkin and others (2023) give 2 deaths and 1,084 structures. Acres were not used. Lahaina 2023: published counts disagree. One 2023 account gives 98 deaths and more than 2,200 structures. Other accounts are near 100 deaths, a few thousand structures, and about 2,170 acres. The comparison stays at that order. A rural start of about 15 people in timber litter stays under one death.
 
 ## Nuke Simulator: property damage (`effects-radius.js`)
 
