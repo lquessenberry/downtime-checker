@@ -124,7 +124,6 @@ body {
   border-radius: 8px;
 }
 .view-reopen svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.view-reopen.is-on { border-color: #9fd4e2; }
 .view-reopen[hidden] { display: none; }
 /* Rotate Earth toggle: sits between the VIEW globe button and the far-right Zoom button, same dark slate style. */
 .earth-spin {
@@ -148,7 +147,6 @@ body {
 .earth-spin svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .earth-spin:hover { border-color: #9fd4e2; }
 .earth-spin:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
-.earth-spin[aria-pressed="true"] { color: #9fd4e2; border-color: #9fd4e2; background: rgba(22, 48, 68, 0.92); box-shadow: 0 0 0 1px rgba(159, 212, 226, 0.35); }
 .earth-spin[hidden] { display: none; }
 /* Heading / tilt panel: sits between Rotate Earth and the VIEW button, same dark slate style. */
 .earth-level {
@@ -178,7 +176,6 @@ body {
 .earth-level .ec-hub { fill: #070b10; stroke: none; }
 .earth-level:hover { border-color: #9fd4e2; }
 .earth-level:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
-.earth-level[aria-expanded="true"] { color: #9fd4e2; border-color: #9fd4e2; background: rgba(22, 48, 68, 0.92); box-shadow: 0 0 0 1px rgba(159, 212, 226, 0.35); }
 .earth-level[hidden] { display: none; }
 .level-panel {
   position: absolute;
@@ -340,7 +337,6 @@ body {
 .earth-zoom svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .earth-zoom:hover { border-color: #9fd4e2; }
 .earth-zoom:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
-.earth-zoom[aria-expanded="true"] { color: #9fd4e2; border-color: #9fd4e2; background: rgba(22, 48, 68, 0.92); box-shadow: 0 0 0 1px rgba(159, 212, 226, 0.35); }
 .earth-zoom[hidden] { display: none; }
 .zoom-slider {
   position: absolute;
@@ -1816,7 +1812,6 @@ body.welcome-open .traffic-dock {
     border-radius: 8px;
   }
   .view-reopen svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .view-reopen.is-on { border-color: #9fd4e2; }
   .view-reopen[hidden] { display: none; }
   .earth-level,
   .level-panel { display: none; }
@@ -3387,8 +3382,6 @@ body.welcome-open #open-grid-tester { display: none !important; }
 .radius-scope svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .radius-scope:hover { border-color: #9fd4e2; }
 .radius-scope:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
-.radius-scope[aria-expanded="true"] { border-color: #9fd4e2; }
-.radius-scope.is-on { color: #12b76a; border-color: #12b76a; background: rgba(18, 183, 106, 0.16); box-shadow: 0 0 0 1px rgba(18, 183, 106, 0.35); }
 .radius-scope[hidden] { display: none; }
 .scope-menu {
   position: absolute;
@@ -3451,20 +3444,7 @@ body.welcome-open #open-grid-tester { display: none !important; }
 .air-filters-toggle svg { width: 20px; height: 20px; display: block; fill: currentColor; stroke: none; }
 .air-filters-toggle:hover { border-color: #9fd4e2; }
 .air-filters-toggle:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
-.air-filters-toggle.is-on { color: #12b76a; border-color: #12b76a; background: rgba(18, 183, 106, 0.16); box-shadow: 0 0 0 1px rgba(18, 183, 106, 0.35); }
 .air-filters-toggle[hidden] { display: none; }
-.air-filters-toggle.has-filter::after {
-  content: "";
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #12b76a;
-  box-shadow: 0 0 0 1px rgba(8, 14, 20, 0.85);
-  pointer-events: none;
-}
 @media (max-width: 800px) {
   .radius-scope { right: 146px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
   .air-filters-toggle { right: 192px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
