@@ -105,7 +105,7 @@
   }
 
   function load() {
-    const manifest = getJson("/layer-counts.json?v=20261208tar1").then((j) => {
+    const manifest = getJson("/layer-counts.json?v=20261208rx1").then((j) => {
       merge(j);
       loaded = true;
     }).catch(() => { loaded = true; apply(); });
