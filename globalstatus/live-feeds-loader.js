@@ -387,5 +387,28 @@
     };
     root.GsaExtraLayers.register("eastfront", eastFrontStub);
 
+    // WESTERN FRONT (Wikidata): west-front.js is fetched on first toggle only.
+    let westFrontScript = null;
+    function westFrontModule() {
+      if (root.GsaWestFront) return Promise.resolve(root.GsaWestFront);
+      if (!westFrontScript) {
+        westFrontScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/west-front.js?v=20261208wf1";
+          el.async = true;
+          el.onload = () => (root.GsaWestFront ? resolve(root.GsaWestFront) : reject(new Error("western front module missing")));
+          el.onerror = () => { westFrontScript = null; reject(new Error("could not load the western front module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return westFrontScript;
+    }
+    const westFrontStub = {
+      async add(L, s, api, token) { return (await westFrontModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaWestFront) root.GsaWestFront.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaWestFront ? root.GsaWestFront.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("westfront", westFrontStub);
+
   }
 })(window);

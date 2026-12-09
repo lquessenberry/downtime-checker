@@ -381,6 +381,13 @@ def main():
         if n is not None:
             layers["eastfront"] = n
 
+    # Western Front battles. Counted from the saved Wikidata file, once.
+    west_path = os.path.join(GS, "layers-data/history/west-front.json.gz")
+    if os.path.isfile(west_path):
+        n = alpr_count(west_path)
+        if n is not None:
+            layers["westfront"] = n
+
     # ----- EXTRA LAYERS (pack counts already in the registry) -----
     reg = registry()
     for L in reg.get("layers") or []:
@@ -506,6 +513,8 @@ def main():
         groups[gid] = groups.get(gid, 0) + n
     if layers.get("eastfront"):
         groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["eastfront"])
+    if layers.get("westfront"):
+        groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["westfront"])
 
     # If a file-layer was also added to volcano (NOAA static file), the
     # volcano adapter count and the file count should not be double-summed
