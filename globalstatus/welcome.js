@@ -856,7 +856,8 @@
     syncCategoryIcons();
   }
 
-  // Green icon tile when any layer in that category is on; otherwise the default slate tile.
+  // Green icon tile when any layer in that category is on. An open category
+  // with nothing on paints that same tile red in CSS.
   function categoryHasOn(cat) {
     return Boolean(cat.querySelector(
       "[data-welcome-layer][aria-pressed='true'], [data-welcome-xl][aria-pressed='true'], " +

@@ -2132,7 +2132,11 @@ button:hover { border-color: #9fd4e2; }
   padding-left: 6px;
 }
 .layer-group[open] > .layer:not(.on),
-.layer-group[open] .gsx-sub .layer:not(.on) { opacity: 1; }
+.layer-group[open] .gsx-sub .layer:not(.on) {
+  opacity: 1;
+  border-color: #d92d20;
+  background: rgba(217, 45, 32, 0.12);
+}
 .layer-group[open] .switch { background: #d92d20; }
 .layer-group[open] .switch::after { background: #fff; }
 .layer-group[open] .layer.on .switch,
@@ -2141,6 +2145,7 @@ button:hover { border-color: #9fd4e2; }
 .layer-group[open] .layer.on .switch::after,
 .layer-group[open] .on > .switch::after,
 .layer-group[open] .sub-all.on .switch::after { left: 16px; background: #fff; }
+.layer-group[open] .sub-all.is-mixed .switch { background: linear-gradient(90deg, #12b76a 0 50%, #d92d20 50% 100%); }
 .sw-note {
   margin: 0 10px 6px 30px;
   color: var(--dim);
@@ -3263,6 +3268,24 @@ body.welcome-open #open-grid-tester { display: none !important; }
   background: #12b76a;
   border-color: #0a5c38;
 }
+/* Off layers in the open category use the same marks that turn green when on. */
+.welcome-cat:has(> .welcome-row[aria-expanded="true"]) > .welcome-row:not(.is-active) .welcome-icon,
+.welcome-cat:has(> .welcome-row[aria-expanded="true"]) > .welcome-row:not(.is-active):hover .welcome-icon,
+.welcome-cat:has(> .welcome-row[aria-expanded="true"]) > .welcome-row:not(.is-active):focus-visible .welcome-icon {
+  color: #fff;
+  background: #d92d20;
+  border-color: #8f1d16;
+}
+.welcome-drop button:not(.on):not(.gs-src-open):not(.sub-all),
+.welcome-drop button.welcome-sim-layer:not(.on),
+.welcome-drop button.welcome-sim-layer[aria-disabled="true"]:hover,
+.welcome-drop button.welcome-sim-layer[aria-disabled="true"]:focus-visible {
+  border-color: #d92d20;
+  background: rgba(217, 45, 32, 0.12);
+}
+.welcome-xsub[open]:not(.is-active) > summary::before,
+.welcome-xsub[open]:not(.is-active) > summary > em { color: #d92d20; }
+.welcome-drop .sub-all.is-mixed .switch { background: linear-gradient(90deg, #12b76a 0 50%, #d92d20 50% 100%); }
 @media (min-width: 801px) {
   body {
     grid-template-columns: minmax(0, 1fr);
