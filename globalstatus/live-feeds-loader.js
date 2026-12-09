@@ -371,7 +371,7 @@
       if (!walmartScript) {
         walmartScript = new Promise((resolve, reject) => {
           const el = document.createElement("script");
-          el.src = "/walmart.js?v=20261208wal1";
+          el.src = "/walmart.js?v=20261208kro1";
           el.async = true;
           el.onload = () => (root.GsaWalmart ? resolve(root.GsaWalmart) : reject(new Error("walmart module missing")));
           el.onerror = () => { walmartScript = null; reject(new Error("could not load the walmart module")); };
@@ -394,7 +394,7 @@
       if (!lowesScript) {
         lowesScript = new Promise((resolve, reject) => {
           const el = document.createElement("script");
-          el.src = "/lowes.js?v=20261208low1";
+          el.src = "/lowes.js?v=20261208kro1";
           el.async = true;
           el.onload = () => (root.GsaLowes ? resolve(root.GsaLowes) : reject(new Error("lowes module missing")));
           el.onerror = () => { lowesScript = null; reject(new Error("could not load the lowes module")); };
@@ -409,5 +409,28 @@
       popupHtml(item, opts, api) { return root.GsaLowes ? root.GsaLowes.popupHtml(item, opts, api) : ""; },
     };
     root.GsaExtraLayers.register("lowes", lowesStub);
+
+    // KROGER (OpenStreetMap): kroger.js is fetched on first toggle only.
+    let krogerScript = null;
+    function krogerModule() {
+      if (root.GsaKroger) return Promise.resolve(root.GsaKroger);
+      if (!krogerScript) {
+        krogerScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/kroger.js?v=20261208kro1";
+          el.async = true;
+          el.onload = () => (root.GsaKroger ? resolve(root.GsaKroger) : reject(new Error("kroger module missing")));
+          el.onerror = () => { krogerScript = null; reject(new Error("could not load the kroger module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return krogerScript;
+    }
+    const krogerStub = {
+      async add(L, s, api, token) { return (await krogerModule()).stores.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaKroger) root.GsaKroger.stores.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaKroger ? root.GsaKroger.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("kroger", krogerStub);
   }
 })(window);
