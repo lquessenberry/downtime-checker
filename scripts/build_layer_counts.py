@@ -374,20 +374,6 @@ def main():
             if n is not None:
                 layers[key] = n
 
-    # RETAIL & GROCERY pin files. Counted from the saved OSM pack, once.
-    retail_dir = os.path.join(GS, "layers-data/retail")
-    retail_files = {
-        "walmart": os.path.join(retail_dir, "walmart.json.gz"),
-        "lowes": os.path.join(retail_dir, "lowes.json.gz"),
-        "kroger": os.path.join(retail_dir, "kroger.json.gz"),
-        "target": os.path.join(retail_dir, "target.json.gz"),
-    }
-    for key, path in retail_files.items():
-        if os.path.isfile(path):
-            n = alpr_count(path)
-            if n is not None:
-                layers[key] = n
-
     # ----- EXTRA LAYERS (pack counts already in the registry) -----
     reg = registry()
     for L in reg.get("layers") or []:
@@ -478,9 +464,6 @@ def main():
     n = sum_keys(["police", "sheriff", "fire", "hospitals", "emergency-sirens", "ambulance-stations", "jails-prisons"])
     if n is not None:
         groups["group-emergency"] = n
-    n = sum_keys(["walmart", "lowes", "kroger", "target"])
-    if n is not None:
-        groups["group-retail"] = n
     n = sum_keys(["airports"])
     if n is not None:
         groups["group-transportation"] = n

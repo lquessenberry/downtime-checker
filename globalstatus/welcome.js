@@ -102,7 +102,6 @@
     { id: "conflict", group: "group-conflict-military", title: "CONFLICT & MILITARY", sub: "Global conflict tracker and military bases", view: VIEW_WORLD, icon: I.flag },
     { id: "health", group: "group-health", title: "HEALTH & HUMANITARIAN", sub: "Disease and animal outbreaks, hunger and US air quality", view: VIEW_WORLD, icon: I.health },
     { id: "firearms", group: "group-firearms", title: "FIREARMS", sub: "USA and global gun ownership and carry reciprocity", view: VIEW_US, icon: I.target },
-    { id: "retail", group: "group-retail", title: "RETAIL & GROCERY", sub: "Grocery and retail stores mapped in OpenStreetMap", view: VIEW_WORLD, icon: I.bag },
     { id: "history", group: "group-history-archaeology", title: "HISTORY & ARCHAEOLOGY", sub: "Ancient ruins, shipwrecks, battles, explorers and fossil sites", view: VIEW_WORLD, icon: I.column },
     { id: "environment", group: "group-environment-energy", title: "ENVIRONMENT & ENERGY", sub: "Pollution, nuclear disasters, fracking, Superfund and geoengineering", view: VIEW_WORLD, icon: I.factory },
     { id: "earth", group: "group-earth-oceans", title: "EARTH & OCEANS", sub: "Oceans, polar research, climate, biomes and geology", view: VIEW_WORLD, icon: I.wave },
