@@ -1,5 +1,19 @@
 # Simulator data (Disease · Chemical & Biological Weapons · Tornado)
 
+## Shared helpers
+
+`sim-common.js` adds `GsaSimRegistry` and `GsaSimCommon`. A new simulator calls
+`GsaSimRegistry.register(id, { init, setActive, isOn, clearAll, hideHud, ownsPick, handleClick })`.
+`hazard-sim.js` turns that simulator on from the rail and the welcome picker, and
+turns it off when Nuke, Disease, Chemical & Biological, or Tornado turns on.
+Those four are not registered and their panels are unchanged.
+
+`GsaSimCommon` formats counts and dollars, looks up people in pieces with retry,
+estimates building damage from the same housing rate as the Nuke Simulator, and
+builds the shared panel (title, inputs, location, Run simulation, timeline,
+live counter, Full results, Clear map). Cards stay plain text. Sources are a
+title and a publisher. Dollar figures are labeled 2025.
+
 `hazard-sim.js` reads these files. They are public-education content only.
 (Markdown files are not uploaded to the live site.)
 
