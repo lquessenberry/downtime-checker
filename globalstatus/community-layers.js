@@ -93,8 +93,7 @@
       const button = `<button type="button" class="welcome-xl gsc-layer" data-welcome-cf="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
         `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-cf-count="${l.key}">—</em>` +
         `<span class="switch" aria-hidden="true"></span></button>`;
-      const card = root.GsaSourceCards && root.GsaSourceCards.forCommunity ? root.GsaSourceCards.forCommunity(l) : "";
-      return card ? `<div class="gs-src-row">${button}${card}</div>` : button;
+      return button;
     }).join("");
     return rows +
       `<p class="gsr-note gsc-note" data-cf-ui>When this is the only category on, the map shows only live data people opted to share. Turn on LIVE AIR TRAFFIC, GLOBAL MARITIME TRAFFIC, GLOBAL MESH NODES or GLOBAL AM FM TOWERS as well and missing targets are added there too.</p>` +

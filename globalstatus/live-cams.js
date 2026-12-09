@@ -74,17 +74,11 @@
       `<span class="layer-meta"><em data-lc-count="${l.key}">—</em><span class="switch" aria-hidden="true"></span></span></button>` +
       `<p class="sw-note lc-note" data-lc-note="${l.key}" hidden></p>`).join("");
   }
-  function withSource(button, card) {
-    return card ? `<div class="gs-src-row">${button}${card}</div>` : button;
-  }
   function pickerHtml() {
-    const usaCard = root.GsaSourceCards && root.GsaSourceCards.forUsa ? root.GsaSourceCards.forUsa() : "";
-    return withSource(usaButton("picker"), usaCard) + LAYERS.map((l) => {
-      const button = `<button type="button" class="welcome-xl lc-layer" data-welcome-lc="${l.key}" aria-pressed="false" title="${attr(l.desc)}">` +
+    return usaButton("picker") + LAYERS.map((l) => {
+      return `<button type="button" class="welcome-xl lc-layer" data-welcome-lc="${l.key}" aria-pressed="false" title="${attr(l.desc)}">` +
         `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-lc-count="${l.key}">—</em>` +
         `<span class="switch" aria-hidden="true"></span></button>`;
-      const card = root.GsaSourceCards && root.GsaSourceCards.forCam ? root.GsaSourceCards.forCam(l) : "";
-      return withSource(button, card);
     }).join("") +
       `<p class="gsr-note lc-pnote" data-lc-ui>Public cameras from road agencies, cities and USGS. Lists load when a layer is switched on. Tap a cluster to zoom to those cameras, tap a camera to watch it.</p>`;
   }
