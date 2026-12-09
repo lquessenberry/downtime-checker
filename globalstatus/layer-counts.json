@@ -226,7 +226,8 @@
     "westfront": 123,
     "koreawar": 67,
     "vietnamwar": 61,
-    "napoleonic": 342
+    "napoleonic": 342,
+    "spc-storms": 357
   },
   "groups": {
     "group-conflict-military": 24195,
@@ -242,6 +243,7 @@
     "group-power-comms": 190440,
     "group-space": 84,
     "group-surveillance": 208708,
-    "group-transportation": 5577
+    "group-transportation": 5577,
+    "group-weather": 357
   }
 }

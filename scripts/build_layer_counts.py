@@ -409,6 +409,13 @@ def main():
         if n is not None:
             layers["napoleonic"] = n
 
+    # NOAA SPC storm reports. Counted from the saved file, once.
+    storm_path = os.path.join(GS, "layers-data/weather/spc-storms.json.gz")
+    if os.path.isfile(storm_path):
+        n = alpr_count(storm_path)
+        if n is not None:
+            layers["spc-storms"] = n
+
     # ----- EXTRA LAYERS (pack counts already in the registry) -----
     reg = registry()
     for L in reg.get("layers") or []:
@@ -542,6 +549,8 @@ def main():
         groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["vietnamwar"])
     if layers.get("napoleonic"):
         groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["napoleonic"])
+    if layers.get("spc-storms"):
+        groups["group-weather"] = groups.get("group-weather", 0) + int(layers["spc-storms"])
 
     # If a file-layer was also added to volcano (NOAA static file), the
     # volcano adapter count and the file count should not be double-summed
