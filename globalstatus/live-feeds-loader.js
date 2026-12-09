@@ -410,5 +410,28 @@
     };
     root.GsaExtraLayers.register("westfront", westFrontStub);
 
+    // KOREAN WAR (Wikidata): korean-war.js is fetched on first toggle only.
+    let koreanWarScript = null;
+    function koreanWarModule() {
+      if (root.GsaKoreanWar) return Promise.resolve(root.GsaKoreanWar);
+      if (!koreanWarScript) {
+        koreanWarScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/korean-war.js?v=20261208kw1";
+          el.async = true;
+          el.onload = () => (root.GsaKoreanWar ? resolve(root.GsaKoreanWar) : reject(new Error("korean war module missing")));
+          el.onerror = () => { koreanWarScript = null; reject(new Error("could not load the korean war module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return koreanWarScript;
+    }
+    const koreanWarStub = {
+      async add(L, s, api, token) { return (await koreanWarModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaKoreanWar) root.GsaKoreanWar.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaKoreanWar ? root.GsaKoreanWar.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("koreawar", koreanWarStub);
+
   }
 })(window);
