@@ -272,7 +272,12 @@
     }
     return Promise.resolve(C.CesiumTerrainProvider.fromIonAssetId(1, { requestWaterMask: true }));
   }
-  function sample(C, provider, positions) {
+  function sample(C, provider, positions, level) {
+    // A caller can ask for one terrain level. The finest tiles are the default.
+    // A wide window at the finest level asks for hundreds of tiles, one at a time.
+    if (typeof level === "number" && level >= 0 && typeof C.sampleTerrain === "function") {
+      return C.sampleTerrain(provider, level, positions);
+    }
     return C.sampleTerrainMostDetailed(provider, positions);
   }
   async function load(bbox, opts) {
@@ -280,6 +285,7 @@
     var C = cesium();
     if (!C) throw new Error("Cesium is not loaded");
     var grid = planGrid(bbox, opts.maxCells || maxCells());
+    var level = typeof opts.level === "number" ? opts.level : null;
     var positions = [];
     var row, col, at;
     for (row = 0; row < grid.rows; row += 1) {
@@ -291,11 +297,11 @@
     var source = "arcgis";
     try {
       var arc = await C.ArcGISTiledElevationTerrainProvider.fromUrl(TERRAIN_URL);
-      await sample(C, arc, positions);
+      await sample(C, arc, positions, level);
     } catch (err) {
       source = "world";
       var world = await worldProvider(C);
-      await sample(C, world, positions);
+      await sample(C, world, positions, level);
     }
     var heights = positions.map(function (p) {
       var h = p && p.height;
@@ -303,6 +309,7 @@
     });
     grid.heights = heights;
     grid.source = source;
+    grid.level = level;
     state.grid = grid;
     state.filled = null;
     return grid;

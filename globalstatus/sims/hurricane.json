@@ -1,0 +1,31 @@
+{
+  "disclaimer": "Illustrative estimate for public-safety education, not a prediction.",
+  "method": [
+    "Category buttons set the midpoint of the old Saffir-Simpson surge ranges printed by the National Hurricane Center in 2001. Category 1 is 4 to 5 ft, category 2 is 6 to 8 ft, category 3 is 9 to 12 ft, and category 4 is 13 to 18 ft. Category 5 is only given as greater than 18 ft, so that button uses 20 ft. The slider is the height this run uses. Those ranges were later taken off the scale. The same office notes that Ike in 2008 was a category 2 with a peak surge of about 20 ft, and Charley in 2004 was a category 4 with a peak of about 7 ft. A button is a typical value, not a forecast.",
+    "The highest water is placed 15 miles to the right of the track, the average radius of maximum winds in that 2001 note. Along the coast the height follows the peak times an exponential falloff with the square of the distance. At 12 mph the length scale is 48 km, so the height is about half roughly 25 miles from the peak. A faster forward speed stretches that length, between 0.6 and 1.8 times, and does not change the peak. Shelf depth and the size of the wind field are not in this formula.",
+    "Away from the coast line the water surface falls by 8/15 of a metre per kilometre. On flat land at sea level, 8 m of water reaches 15 km inland, inside the 10 to 20 km band used to set that slope. A real hill stops it sooner. The Katrina report says the surge along the Mississippi coast went at least six miles inland, and the highest water mark was 27.8 ft. The 8 m case is near that mark on flat land. It is not a map of that flood.",
+    "The clock runs from 12 hours before landfall to 6 hours after. The main rise is the last 3 hours, from 20 percent of the peak to the full height. If that rise is at least half a metre per hour, deaths use the fast side of the shared flood range. The category 1 button is slow. Category 2 and higher are fast at the button heights.",
+    "Water reaches only low land that connects to the sea. A ridge stops it. Levees, seawalls, and tide gates are not in the elevation, so low land behind one can draw as wet. Wind and rain are not added. The picture samples terrain level 11, a few hundred metres between posts, so a window about 110 km wide can load. The finest tiles did not return a window that wide in time to draw. A sampled height can be off by several metres.",
+    "People come from the 2015 population grid, at most 24 tiles, times the flooded land in each depth class. Earlier hours use the average density of the full footprint. Deaths and injuries are a wide range by depth, applied to the people who remain. Evacuation removes none, half, or 90 percent of the people from those counts and does not change the buildings. Displaced people are those who leave, plus a share of those who stay in deeper water. The injury shares are an illustration band, not a copied table.",
+    "Buildings and dollars use the same 2025 housing math as the other simulators: 0.424 homes per person, the 2024 median home value, and a 1.61 to 2.11 regional multiplier. Damage shares are a wide range by depth because the foot-by-foot structure table could not be read. They are not that table."
+  ],
+  "checks": [
+    "On a flat coast at 0.05 m, an 8 m surge reaches about 14 km inland at the peak, inside 10 to 20 km, and a 40 m ridge stops the water behind it.",
+    "The category 4 button is 15.5 ft, inside 13 to 18 ft. The category 5 button is 20 ft, above the published floor of 18 ft. Raising the forward speed widens the coast that gets wet and leaves the inland reach at the peak unchanged. Reversing the heading moves the deep water to the other side of the track.",
+    "A synthetic headcount of 248,000 people in about 3 m and 148,000 people in about 6 m, with the ordered evacuation, gives about 1,400 to 19,000 deaths and a likely value near 5,100. That spans the 1,392 fatalities in the Katrina report. With no evacuation the low end is about 14,000, and the buildings stay the same. The high end of the dollars is about $91 billion in 2025 prices, the same order as the report's $125 billion in 2005 dollars. This is not a reconstruction.",
+    "A synthetic headcount of 100,000 people in about 1.2 m, a 20 ft surge, and the ordered evacuation, gives deaths from 20 to about 1,000. That spans the 21 direct deaths the Ike report counts in Texas, Louisiana, and Arkansas. The high end of the dollars is about $21 billion, the same order as the report's estimate of about $29.5 billion. The low end is near $1 billion because the damage shares are wide. The report's figure doubled insured losses. It is not a reconstruction, and it leaves out the Caribbean deaths in that report's total of 103."
+  ],
+  "safety": [
+    "Illustrative estimate for public-safety education, not a prediction.",
+    "Surge only. Wind, rain, and waves on top of the surge are not included.",
+    "It gives no instructions for making a storm more destructive, and it does not describe a levee failing."
+  ],
+  "sources": [
+    { "title": "The Deadliest, Costliest, and Most Intense United States Hurricanes from 1900 to 2000", "publisher": "National Hurricane Center, 2001" },
+    { "title": "Saffir-Simpson Hurricane Wind Scale", "publisher": "National Hurricane Center" },
+    { "title": "Tropical Cyclone Report, Hurricane Katrina, updated 4 January 2023", "publisher": "National Hurricane Center" },
+    { "title": "Tropical Cyclone Report, Hurricane Ike, updated 10 August 2011", "publisher": "National Hurricane Center" },
+    { "title": "Gridded Population of the World, version 4 (2015)", "publisher": "NASA SEDAC" },
+    { "title": "American Community Survey 2024 housing units and median home value, with regional multipliers", "publisher": "U.S. Census Bureau and Bureau of Economic Analysis" }
+  ]
+}
