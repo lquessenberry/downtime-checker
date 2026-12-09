@@ -432,5 +432,28 @@
       popupHtml(item, opts, api) { return root.GsaKroger ? root.GsaKroger.popupHtml(item, opts, api) : ""; },
     };
     root.GsaExtraLayers.register("kroger", krogerStub);
+
+    // TARGET (OpenStreetMap): target.js is fetched on first toggle only.
+    let targetScript = null;
+    function targetModule() {
+      if (root.GsaTarget) return Promise.resolve(root.GsaTarget);
+      if (!targetScript) {
+        targetScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/target.js?v=20261208tar1";
+          el.async = true;
+          el.onload = () => (root.GsaTarget ? resolve(root.GsaTarget) : reject(new Error("target module missing")));
+          el.onerror = () => { targetScript = null; reject(new Error("could not load the target module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return targetScript;
+    }
+    const targetStub = {
+      async add(L, s, api, token) { return (await targetModule()).stores.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaTarget) root.GsaTarget.stores.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaTarget ? root.GsaTarget.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("target", targetStub);
   }
 })(window);
