@@ -1,4 +1,4 @@
-# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid)
+# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid · Volcano)
 
 ## Shared helpers
 
@@ -214,6 +214,20 @@ Public-safety and education estimate. The user picks a preset or sets diameter (
 **Checks, same order of magnitude.** Chelyabinsk 2013 preset (20 m, 3,000 kg per cubic meter, 19 km/s, 18 degrees): airburst near 32 km, deaths 0, drawn glass ring about 28 km. Tunguska 1908 preset (40 m stone, 15 km/s, 45 degrees): 1 psi ground ring about 28 km, against a flattened forest of about 2,150 square kilometres. Meteor Crater iron preset (40 m, 7,800 kg per cubic meter, 12 km/s, 45 degrees): rim about 1.25 km, within 30 percent of the 1.2 km crater.
 
 What is not modelled: tsunami, fire, thermal burns, fallout, fragment strewn fields, and the long glowing path of a shallow entry.
+
+## Volcano ash (`volcano.json`, `volcano-sim.js`)
+
+Public-safety and education estimate. The user picks a historical eruption, searches the Smithsonian Holocene volcano list, or clicks a vent. VEI runs from 2 to 7. Wind speed and the direction the ash blows toward stretch the contours. Duration is 1 to 72 hours. Evacuated or not changes deaths and displacement. Lahars and lava are not modelled.
+
+**Thickness.** One exponential from Pyle (1989): thickness halves every half-distance, and volume is 13.08 times vent thickness times half-distance squared. The half-distance is 16.62 times bulk volume to the power 0.3. That constant puts a 3.9 km³ deposit (the middle of Pinatubo layer C, 3.4–4.4 km³) at about 61,000 km² inside 1 cm, against about 61,500 km² measured by Wiesner and others. Their 2 cm contour was about 36,100 km². The same law lands nearby. It is one slope, not every lobe.
+
+**St. Helens.** The preset uses 1.1 km³, the published minimum uncompacted bulk. An earlier open-file report gave about 0.73 km³ at 0.5 g/cm³. The model 1 cm area is about 22,000 km², the same order as published ash-affected areas over 25,000 km². That figure is not a closed 1 cm contour. The single slope does not match the roughly 16 km² that held 20 cm or more.
+
+**Other presets.** Tambora, Eyjafjallajokull, and Vesuvius use the VEI class midpoint, 10^(VEI−4.5). Those are not surveyed volumes. The volcano list has no VEI field, and the simulator does not guess one.
+
+**Wind and the flow circle.** Downwind reach grows with wind speed. Upwind reach is at most 10 percent of downwind. The ellipse keeps the still-air area. Below 1 m/s the contour is a circle. The orange circle is a proximal flow zone: 16 km at VEI 6, from the published radial reach at Pinatubo, and about 1.6 times smaller or larger per VEI step. That step was not read from a runout table. A directed blast is not a circle.
+
+**People and damage.** Counts use the 2015 population grid on the final circle and the 30 cm, 10 cm, 1 cm, and 1 mm contours, then grow with area as the deposit thickens. Deaths are a wide range anchored so that about 600,000 people under 10–30 cm of ash spans the 189 Pinatubo roof deaths. Evacuation cuts flow-circle deaths by about ten times. Building shares are a wide range in the spirit of roof-loading studies, not a copy of those tables. Dollars are 2025.
 
 ## Nuke Simulator: property damage (`effects-radius.js`)
 
