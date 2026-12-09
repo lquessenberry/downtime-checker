@@ -3,3 +3,9 @@
 #as-hud .tn-range input[type="range"] { width: 100%; }
 #as-hud .hz-seq { display: flex; gap: 6px; margin: 8px 0; }
 #as-hud .hz-seq .hz-seg { flex: 1; }
+#as-impact {
+  position: fixed;
+  z-index: 7;
+  pointer-events: none;
+  user-select: none;
+}
