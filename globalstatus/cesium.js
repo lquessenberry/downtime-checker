@@ -3325,6 +3325,8 @@ function paintHeading(text) {
 
 function setStatus(text) {
   const track = document.getElementById("status-track");
+  // News owns this line. Layer counts and scan notes must not replace the headlines.
+  if (track && track.dataset.news === "1") return;
   if (track) track.textContent = text;
   else document.getElementById("status-line").textContent = text;
 }
