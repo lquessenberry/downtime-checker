@@ -479,5 +479,28 @@
     };
     root.GsaExtraLayers.register("napoleonic", napoleonicStub);
 
+    // STORM REPORTS (NOAA SPC, saved 1 to 8 December 2026): spc-storms.js is fetched on first toggle only.
+    let stormScript = null;
+    function stormModule() {
+      if (root.GsaStormReports) return Promise.resolve(root.GsaStormReports);
+      if (!stormScript) {
+        stormScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/spc-storms.js?v=20261208sp1";
+          el.async = true;
+          el.onload = () => (root.GsaStormReports ? resolve(root.GsaStormReports) : reject(new Error("storm reports module missing")));
+          el.onerror = () => { stormScript = null; reject(new Error("could not load the storm reports module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return stormScript;
+    }
+    const stormStub = {
+      async add(L, s, api, token) { return (await stormModule()).storms.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaStormReports) root.GsaStormReports.storms.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaStormReports ? root.GsaStormReports.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("spc-storms", stormStub);
+
   }
 })(window);
