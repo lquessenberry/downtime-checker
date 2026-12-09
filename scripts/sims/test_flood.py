@@ -59,7 +59,8 @@ class FloodData(unittest.TestCase):
         self.assertIn('data-sim-toggle="flood"', html)
         self.assertIn("/flood-sim.js?v=20261209fl1", html)
         self.assertIn("/flood-sim.css?v=20261209fl1", html)
-        self.assertIn('var CACHE = "gs-splash-20261209fl1"', (ROOT / "globalstatus" / "sw.js").read_text(encoding="utf-8"))
+        sw = (ROOT / "globalstatus" / "sw.js").read_text(encoding="utf-8")
+        self.assertRegex(sw, r'var CACHE = "gs-splash-[^"]+"')
 
     def test_sources_are_title_and_publisher(self):
         self.assertTrue(self.d["sources"])

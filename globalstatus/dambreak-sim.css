@@ -1,0 +1,5 @@
+/* Dam-break simulator. Shared panel styles live in hazard-sim.css and sim-common.css. */
+#db-hud .tn-range { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-size: 13px; }
+#db-hud .tn-range input[type="range"] { width: 100%; }
+#db-hud .db-presets { flex-wrap: wrap; }
+#db-hud .db-presets .hz-seg { flex: 1 1 30%; }

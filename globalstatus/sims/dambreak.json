@@ -1,0 +1,35 @@
+{
+  "disclaimer": "Illustrative estimate for public-safety education, not a prediction.",
+  "method": [
+    "The peak flow is Froehlich's 1995 equation, Q = 0.607 times reservoir volume to the power 0.295 times water height to the power 1.24. Volume is cubic metres and height is metres. The opening width is 0.1803 times a factor times volume to the power 0.32 times height to the power 0.19. The factor is 1.4 for overtopping and 1.0 for seepage. The time for the opening to form is 0.00254 times volume to the power 0.53 times height to the power -0.90, in hours. Those width and time equations are the 1995 forms reprinted by the Bureau of Reclamation in DSO-98-004. The same height is used for the water depth and the opening height, because the panel has one height.",
+    "If a triangle with that peak and that formation time would hold more water than the reservoir, the peak is lowered until the triangle matches the reservoir. Water left on the valley is subtracted from the volume that continues, and the peak is reduced by the same fraction. The stored volume never exceeds the reservoir.",
+    "The path is the steepest descent on the elevation grid, for at most 50 km. Graham's 1999 procedure says studies usually stop near 30 miles, about 50 km. Depth at each step uses Manning's equation with a floodplain roughness of 0.06, which is an assumption, not a measured channel. The clock uses the kinematic-wave speed, five-thirds of the mean speed, and not less than 0.4 metres per second. This is a storage route. It is not the NRCS TR-66 chart, and it is not a full Muskingum-Cunge hydrograph. A cell about a kilometre wide cannot see a narrow gorge, so a canyon is drawn wider and shallower than the real channel.",
+    "Deaths follow Table 7 in Bureau of Reclamation DSO-99-06. Under 10 feet of water is the low row. Ten feet or more is the medium row. The high row is not used. That row is only for a flood that sweeps the ground clean in seconds, and this model does not decide that. The table also splits a vague warning from a precise one. The 30 minute button covers 15 to 60 minutes, and the 2 hour button covers more than 60 minutes. The range covers both kinds of understanding. Where the table gives two suggested rates, the likely value is their average.",
+    "Injuries are not in that table. They are a wide illustration: about 2 to 15 percent of people in water under 10 feet, and about 5 to 30 percent in deeper water, after the death range is set aside. Displaced people are everyone the wave has reached, with the low end counted only where the water is at least 0.5 metres.",
+    "Buildings and dollars use the shared wide depth shares, in the manner of a FEMA Hazus depth-damage table. The foot-by-foot percentages were not copied. Dollars are 2025 values: 0.424 homes per person, a median home of $360,600 from the 2024 American Community Survey, then a 1.61 to 2.11 regional multiplier. A warning does not change the buildings.",
+    "People come from the 2015 population grid, sampled on the wet cells. The wave on the clock uses the share of each depth class that has been reached, so a town downstream appears when the wave gets there. Levees are not in the elevation. A sampled height can be off by several metres. St. Francis and Malpasset were concrete, and Froehlich's equations were fit to earth dams, so those two peaks are only an order check."
+  ],
+  "checks": [
+    "Teton 1976, 270 feet of water and 251,700 acre-feet, gives a peak near 1.6 million cubic feet per second. The USGS reported about 2.3 million. Same order. The published toll is 11 deaths.",
+    "Johnstown 1889, about 70 feet and 14.6 million cubic metres, gives a peak near 3,500 cubic metres per second. A published range for that peak is about 7,200 to 10,300. Same order. The National Park Service counts 2,209 deaths.",
+    "Malpasset 1959, 66.5 metres and 50 million cubic metres, gives a formula peak near 21,000 cubic metres per second. French authorities count 423 deaths. The equation is an earth-dam fit, so this is not a reconstruction of the arch.",
+    "Banqiao 1975, 24.5 metres and 492 million cubic metres, gives a formula peak near 12,000 cubic metres per second. A published peak near 78,000 is the same order. Printed death tolls run from 26,000 to about 240,000, so no single toll is used. A 50 metre dam with 100 million cubic metres on a test valley of 3,600 people gives deaths of about 108 to 1,260 with no warning, and about 7 to 216 with a warning of more than an hour. The warning does not change the buildings."
+  ],
+  "safety": [
+    "Illustrative estimate for public-safety education, not a prediction.",
+    "The five named cases are past events. The panel does not list operating dams.",
+    "Nothing here is guidance for harm. It does not describe a way to open a dam, enlarge an opening, or increase the damage."
+  ],
+  "sources": [
+    { "title": "Peak Outflow from Breached Embankment Dam", "publisher": "Journal of Water Resources Planning and Management, 1995" },
+    { "title": "Prediction of Embankment Dam Breach Parameters, DSO-98-004", "publisher": "U.S. Bureau of Reclamation" },
+    { "title": "A Procedure for Estimating Loss of Life Caused by Dam Failure, DSO-99-06", "publisher": "U.S. Bureau of Reclamation" },
+    { "title": "The flood in southeastern Idaho from the Teton Dam failure of June 5, 1976", "publisher": "U.S. Geological Survey" },
+    { "title": "The South Fork Dam", "publisher": "National Park Service, Johnstown Flood National Memorial" },
+    { "title": "Burst of a dam, 2 December 1959, Malpasset", "publisher": "French Ministry of Sustainable Development, BARPI" },
+    { "title": "Banqiao Dam, China, 1975, case study", "publisher": "Association of State Dam Safety Officials" },
+    { "title": "Gridded Population of the World, version 4, 2015", "publisher": "NASA SEDAC" },
+    { "title": "American Community Survey 2024 and regional multipliers", "publisher": "U.S. Census Bureau and U.S. Bureau of Economic Analysis" },
+    { "title": "Hazus Flood Model Technical Manual", "publisher": "FEMA" }
+  ]
+}
