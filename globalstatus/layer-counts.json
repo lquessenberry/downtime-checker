@@ -221,7 +221,8 @@
     "volcano": 297,
     "emergency-sirens": 6230,
     "ambulance-stations": 2327,
-    "jails-prisons": 3345
+    "jails-prisons": 3345,
+    "eastfront": 82
   },
   "groups": {
     "group-conflict-military": 24195,
@@ -231,7 +232,7 @@
     "group-firearms": 372,
     "group-government-infrastructure": 384,
     "group-health": 92,
-    "group-history-archaeology": 914,
+    "group-history-archaeology": 996,
     "group-livecams": 39413,
     "group-militias": 142,
     "group-power-comms": 190440,
