@@ -22,7 +22,7 @@
   const WHOLE_GLOBE_M = 6000000;
   const SOURCE = ["Walmart store locations", "© OpenStreetMap contributors, ODbL"];
   const CSS = ".gs-wal-card{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0}.gs-wal-card dt{color:#94a3b8}.gs-wal-card dd{margin:0;color:#e2e8f0;overflow-wrap:anywhere}";
-  const S = { api: null, L: null, on: false, D: null, bind: null, token: 0, hooked: false, timer: 0, drawn: null };
+  const S = { api: null, L: null, on: false, D: null, bind: null, token: 0, hooked: false, timer: 0 };
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -89,24 +89,12 @@
     const r = rawRect();
     return r ? expand(r, MARGIN) : null;
   }
-  function area(r) { return (r.e - r.w) * (r.n - r.s); }
   function inRect(r, la, lo) { return !r || (la >= r.s && la <= r.n && lo >= r.w && lo <= r.e); }
-  function needsRedraw() {
-    const last = S.drawn;
-    if (!last) return true;
-    const raw = rawRect();
-    if (!raw) return !!last.rect;
-    if (!last.rect) return true;
-    const L = last.rect;
-    const inside = raw.w >= L.w && raw.e <= L.e && raw.s >= L.s && raw.n <= L.n;
-    return !inside || area(L) > area(raw) * 6;
-  }
   function sources() {
     const D = S.D;
     if (!D || !S.on) return [];
     const items = itemsOf(D);
     const r = viewRect();
-    S.drawn = { rect: r };
     const bucket = [];
     for (let i = 0; i < D.n; i += 1) {
       if (r && !inRect(r, D.lat[i], D.lon[i])) continue;
@@ -138,8 +126,10 @@
   }
   function onMoveEnd() {
     clearTimeout(S.timer);
+    // Draw again whenever the camera stops. The cluster asks which stores
+    // are in view before it draws, so a "rect changed" check can skip them.
     S.timer = setTimeout(() => {
-      if (S.on && S.bind && needsRedraw()) { S.bind.markDirty(); S.bind.draw(); }
+      if (S.on && S.bind) redraw();
     }, 150);
   }
   function ensureBind() {
