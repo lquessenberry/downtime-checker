@@ -364,6 +364,7 @@
   <link rel="stylesheet" href="/sim-common.css?v=20261208sc1" />
   <link rel="stylesheet" href="/asteroid-sim.css?v=20261208as1" />
   <link rel="stylesheet" href="/volcano-sim.css?v=20261209vo1" />
+  <link rel="stylesheet" href="/wildfire-sim.css?v=20261209wi1" />
   <link rel="stylesheet" href="/nuke-picker.css?v=20261203b1" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
@@ -1125,6 +1126,7 @@
         <button type="button" class="layer" data-sim-toggle="tornado" aria-pressed="false" title="Pick a tornado strength and path, then watch it move"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18M5 8.2h14.5M7.4 11.9h10.4M9.6 15.6h6.4M11.4 19.1h3.2M12.6 22h1" stroke-linecap="round"/></svg> TORNADO SIMULATOR</span><span class="layer-meta"><em data-sim-count="tornado">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-sim-toggle="asteroid" aria-pressed="false" title="Pick a size, click the impact point, and watch the blast rings"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="12" r="4.1"/><path d="M10.2 7.4 6.6 5.2M9.4 12H4.4M10.2 16.6 6.6 18.8" stroke-linecap="round"/></svg> ASTEROID SIMULATOR</span><span class="layer-meta"><em data-sim-count="asteroid">10 m–1 km</em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-sim-toggle="volcano" aria-pressed="false" title="Pick a volcano, a wind, and watch the ash spread"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 12 6.5 19.5 19.5Z"/><path d="M12 6.5c1.6-2.4 1.5-4.6-.2-6.2" stroke-linecap="round"/><path d="M12.4 5.2c2.2-.6 4.2-.2 5.8 1.2" stroke-linecap="round"/></svg> VOLCANO SIMULATOR</span><span class="layer-meta"><em data-sim-count="volcano">VEI 2–7</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-sim-toggle="wildfire" aria-pressed="false" title="Click an assumed fire start, then set wind, fuel, and slope"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.6 0-6-2.7-6-6.2 0-2.2 1.2-3.9 2.4-5.3.5 1.5 1.4 2.2 2.3 2.3C10 8.8 11.2 5.4 12 3.2c.8 2.2 2 5.6 1.3 8.6.9-.1 1.8-1 2.3-2.3C16.8 10.9 18 12.6 18 14.8 18 18.3 15.6 21 12 21Z"/><path d="M12 21c-1.4 0-2.4-1.1-2.4-2.6 0-.9.4-1.6.9-2.2.3.7.8 1 1.2.9.2-1.1.7-2.4 1.1-3.3.3 1 .8 2.2 1.1 3.3.4.1.9-.2 1.2-.9.5.6.9 1.3.9 2.2 0 1.5-1 2.6-2.4 2.6Z"/></svg> WILDFIRE SIMULATOR</span><span class="layer-meta"><em data-sim-count="wildfire">1–72 h</em><span class="switch" aria-hidden="true"></span></span></button>
 </details>
       <!-- SDR: your own USB radio (sdr-popup.js fills this). Directly under SIMULATORS. -->
       <details class="layer-group" id="group-sdr" data-layer-group="sdr">
@@ -1726,6 +1728,7 @@
   <script src="/sim-common.js?v=20261208sc1"></script>
   <script src="/asteroid-sim.js?v=20261208as1"></script>
   <script src="/volcano-sim.js?v=20261209vo1"></script>
+  <script src="/wildfire-sim.js?v=20261209wi1"></script>
   <script src="/hazard-sim.js?v=20261208sc1"></script>
   <script src="/quakes.js"></script>
   <script src="/sats.js"></script>
@@ -1747,7 +1750,7 @@
   <script src="/layer-counts.js?v=20261208sp1"></script>
   <script src="/map-link.js?v=20261208em1"></script>
   <script src="/source-cards.js?v=20261208src1"></script>
-  <script src="/welcome.js?v=20261209vo1"></script>
+  <script src="/welcome.js?v=20261209wi1"></script>
   <script src="/extra-layers-registry.js?v=20261208sp1"></script>
   <script src="/extra-layers.js?v=20261208link1"></script>
   <script src="/custom-packs-loader.js?v=20261127a"></script>

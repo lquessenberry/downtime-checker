@@ -1,0 +1,5 @@
+/* Wildfire simulator. Shared panel styles live in hazard-sim.css and sim-common.css. */
+#wf-hud .tn-range { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-size: 13px; }
+#wf-hud .tn-range input[type="range"] { width: 100%; }
+#wf-hud .wf-fuels { flex-wrap: wrap; }
+#wf-hud .wf-fuels .hz-seg { flex: 1 1 45%; }
