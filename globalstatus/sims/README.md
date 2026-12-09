@@ -1,4 +1,4 @@
-# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid · Volcano · Wildfire · Flood grid)
+# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid · Volcano · Wildfire · Flood grid · Hurricane)
 
 ## Shared helpers
 
@@ -245,11 +245,21 @@ Public-safety and education estimate. The user clicks an assumed fire start, pic
 
 ## Flood grid (`flood-grid.js`)
 
-Shared elevation grid for later flood illustrations. It has no panel of its own. A window is at most 120 km on a side. The grid is at most 256 by 256 cells, and 160 by 160 on a phone. Heights come from `Cesium.sampleTerrainMostDetailed` on the ArcGIS elevation service. If that fails, the same call uses Cesium World Terrain. The browser does not fetch Terrarium tiles.
+Shared elevation grid for later flood illustrations. It has no panel of its own. A window is at most 120 km on a side. The grid is at most 256 by 256 cells, and 160 by 160 on a phone. Heights come from `Cesium.sampleTerrainMostDetailed` on the ArcGIS elevation service. A caller can pass `level` to sample that one terrain level instead, which is what a wide window needs. If the first service fails, the same call uses Cesium World Terrain. The browser does not fetch Terrarium tiles.
 
 Water fills only cells below the chosen level that touch the sea (a boundary cell at or below 0 m) or a seed. A low hollow with no connection stays dry. The paint is one blue image removed on clear. Population uses at most 24 tiles of the 2015 grid, times the flooded area in each depth class, not the dry part of the tile.
 
 Deaths are a wide range by depth. The 2008 Journal of Flood Risk Management lognormal constants could not be read from an open copy, so this is not that fitted curve. A faster rise uses the high side of the range. Building loss is also a wide range, in the manner of FEMA Hazus and U.S. Army Corps of Engineers depth-damage tables. The Hazus Flood Model Technical Manual names the function library and says a one-story contents function from the New Orleans District reaches about 91 percent at 5 feet. That figure is not used as a structure share. The foot-by-foot structure table was not in the pages that could be read. The card text says heights can be off by several metres and that levees, seawalls, and tide gates are not modelled.
+
+## Hurricane Simulator (`hurricane-sim.js`)
+
+Surge only. Category buttons use the old Saffir-Simpson ranges in the National Hurricane Center's 2001 hurricane facts memo: 4 to 5 ft, 6 to 8 ft, 9 to 12 ft, 13 to 18 ft, and greater than 18 ft. The category 5 button uses 20 ft because that table has no upper value. The slider is the height the run uses. Those ranges were later removed from the scale. The wind-scale note says Ike (2008, category 2) peaked near 20 ft and Charley (2004, category 4) near 7 ft, so a button is typical, not a forecast.
+
+The peak sits 15 miles to the right of the track, the average radius in that 2001 note. Along the coast, height = peak × exp(-(distance / L)²). L is 48 km at 12 mph (about half the peak near 25 miles from the high point) and scales with forward speed from 0.6 to 1.8. Speed does not change the peak. From the coast line the surface falls 8/15 m per km, so 8 m on flat land at sea level reaches 15 km, inside 10 to 20 km. The Katrina report's Mississippi coast penetration of at least six miles, and its 27.8 ft high-water mark, are the comparison for that slope. Real hills stop the water sooner.
+
+The shared flood grid does the connected fill and the blue paint. The sample is terrain level 11, measured at about 5 seconds for a 110 km window near Galveston (48 by 48 posts). The finest tiles on that service go to level 16 and took about 44 seconds for a 16 km window, so a surge-sized window stays on level 11. Posts are a few hundred metres apart. A ridge stays dry behind it. Levees are not in the elevation. The clock is 12 hours before landfall to 6 hours after, with the main rise in the last 3 hours. A rise of at least 0.5 m per hour uses the fast side of the flood-grid death range. Wind and rain are not added.
+
+People are the 2015 grid over at most 24 tiles. Evacuation (none, 50 percent, 90 percent) lowers deaths and injuries and does not change buildings. Dollars are 2025, same housing math as the other simulators. The Katrina check (248,000 people near 3 m and 148,000 near 6 m, ordered evacuation) spans the report's 1,392 fatalities, and the high end of the dollars is about $91 billion against the report's $125 billion in 2005 dollars. The Ike check (100,000 people near 1.2 m, 20 ft, ordered evacuation) spans the report's 21 direct deaths in Texas, Louisiana, and Arkansas, and the high end is about $21 billion against the report's about $29.5 billion. Neither check is a reconstruction.
 
 ## Nuke Simulator: property damage (`effects-radius.js`)
 
