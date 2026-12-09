@@ -302,7 +302,15 @@
       ev.preventDefault();
       var mode = b.getAttribute("data-sim-toggle");
       // The Tornado Simulator (tornado-sim.js) has its own panel.
-      if (mode === "tornado") { if (root.GsaTornadoSim) root.GsaTornadoSim.setActive(!root.GsaTornadoSim.isOn()); return; }
+      if (mode === "tornado") {
+        var tornadoNext = !(root.GsaTornadoSim && root.GsaTornadoSim.isOn());
+        if (tornadoNext) registryOff();
+        if (root.GsaTornadoSim) root.GsaTornadoSim.setActive(tornadoNext);
+        return;
+      }
+      // Later simulators register with GsaSimRegistry. Built-in modes never do.
+      var regHit = registered(mode);
+      if (regHit) { setActive(mode, !(regHit.isOn && regHit.isOn())); return; }
       setActive(mode, st.mode !== mode);
     });
   }
@@ -536,6 +544,8 @@
   // ------------------------------------------------------------------ cards (scroll, ×, no links)
   function hideHud() {
     if (root.GsaTornadoSim && root.GsaTornadoSim.hideHud) root.GsaTornadoSim.hideHud();
+    var R = simRegistry();
+    if (R && R.hideAll) { try { R.hideAll(); } catch (e) {} }
     if (!st.mode) return;
     st.hudClosed = true;
     renderHud();
@@ -2324,11 +2334,42 @@
   }
 
   function tornadoOn() { return Boolean(root.GsaTornadoSim && root.GsaTornadoSim.isOn()); }
+  function simRegistry() { return root.GsaSimRegistry || null; }
+  function registered(mode) {
+    var R = simRegistry();
+    if (!mode || !R || !R.get || (R.builtin && R.builtin(mode))) return null;
+    return R.get(mode);
+  }
+  function registryOff() {
+    var R = simRegistry();
+    if (R && R.offExcept) { try { R.offExcept(null); } catch (e) {} }
+  }
   function setActive(mode, on) {
-    if (mode === "tornado") { if (root.GsaTornadoSim) root.GsaTornadoSim.setActive(on); return; }
+    if (mode === "tornado") {
+      if (on) registryOff();
+      if (root.GsaTornadoSim) root.GsaTornadoSim.setActive(on);
+      return;
+    }
+    var regApi = registered(mode);
+    if (regApi) {
+      if (on) {
+        if (tornadoOn()) root.GsaTornadoSim.setActive(false);
+        if (st.mode) { deactivate(); render(); }
+        if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) {
+          try { root.GsaMap.setLayer("effects", false); } catch (e) {}
+        }
+        var R = simRegistry();
+        if (R && R.offExcept) R.offExcept(mode);
+        regApi.setActive(true);
+      } else if (regApi.setActive) {
+        regApi.setActive(false);
+      }
+      return;
+    }
     if (MODES.indexOf(mode) === -1) return;
     mount();
     if (on) {
+      registryOff();
       if (st.mode && st.mode !== mode) deactivate();
       if (tornadoOn()) root.GsaTornadoSim.setActive(false);
       // One simulator at a time: the Nuke Simulator also listens for globe taps.
@@ -2366,14 +2407,25 @@
   }
   // clearOwn: only Disease and Chemical & Biological. clearAll also turns off the Tornado Simulator.
   function clearOwn() { if (st.mode) { deactivate(); render(); } }
-  function clearAll() { clearOwn(); if (root.GsaTornadoSim) root.GsaTornadoSim.clearAll(); }
+  function clearAll() {
+    clearOwn();
+    if (root.GsaTornadoSim) root.GsaTornadoSim.clearAll();
+    var R = simRegistry();
+    if (R && R.clearAll) { try { R.clearAll(); } catch (e) {} }
+  }
   function isOn(mode) {
     if (mode === "tornado") return tornadoOn();
-    return mode ? st.mode === mode : Boolean(st.mode) || tornadoOn();
+    var regApi = registered(mode);
+    if (regApi) return Boolean(regApi.isOn && regApi.isOn());
+    if (mode) return st.mode === mode;
+    var R = simRegistry();
+    return Boolean(st.mode) || tornadoOn() || Boolean(R && R.anyOn && R.anyOn());
   }
 
   function ownsPick(position) {
     if (tornadoOn()) return root.GsaTornadoSim.ownsPick(position);
+    var R = simRegistry();
+    if (R && R.anyOn && R.anyOn()) return Boolean(R.ownsPick && R.ownsPick(position));
     var v = viewer();
     if (!st.mode || !v || !position) return false;
     var hits = drillHits(position);
@@ -2387,6 +2439,8 @@
   // Called by cesium.js on a globe tap after other pins had their chance.
   function handleClick(position) {
     if (tornadoOn()) return root.GsaTornadoSim.handleClick(position);
+    var R = simRegistry();
+    if (R && R.anyOn && R.anyOn()) return Boolean(R.handleClick && R.handleClick(position));
     var v = viewer();
     if (!st.mode || !v || !position) return false;
     var it = current();
@@ -2468,6 +2522,8 @@
   function init(options) {
     ctx = options || ctx;
     if (root.GsaTornadoSim) { try { root.GsaTornadoSim.init(options); } catch (e) { console.warn("Tornado Simulator init failed", e); } }
+    var R = simRegistry();
+    if (R && R.initAll) { try { R.initAll(options); } catch (e) { console.warn("Simulator registry init failed", e); } }
     mount();
     bindRail();
     render();
