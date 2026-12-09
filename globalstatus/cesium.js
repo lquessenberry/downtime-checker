@@ -3013,11 +3013,28 @@ function applySnapshot(snap) {
   syncGridResultsButton();
 }
 
+let scanClearGen = 0;
+
 function clearPoints() {
   if (!state.viewer) return;
-  if (state.scanSource) state.scanSource.entities.removeAll();
+  const source = state.scanSource;
   state.points.clear();
   state.arcs.clear();
+  const gen = ++scanClearGen;
+  if (source) {
+    // Hide the lines immediately. Destroying every glow arc in this click
+    // is what freezes Reset, so the leftovers go in small batches.
+    const pending = source.entities.values.slice();
+    source.show = false;
+    const step = () => {
+      if (gen !== scanClearGen) return;
+      for (let i = 0; i < 8 && pending.length; i += 1) source.entities.remove(pending.pop());
+      if (pending.length) requestAnimationFrame(step);
+      else if (gen === scanClearGen) source.show = true;
+    };
+    if (pending.length) requestAnimationFrame(step);
+    else source.show = true;
+  }
   ensureOrigin();
 }
 
@@ -3462,7 +3479,13 @@ function resetMap() {
   // Keep the visitor hub pin if we already know this visitor's location.
   // It is not a map layer, and RESET should not fall back to a default city.
   if (state.viewer) state.viewer.selectedEntity = undefined;
-  for (const key of Object.keys(state.layers)) setLayer(key, false);
+  // A layer switch turns off one layer. Reset used to run that for every
+  // layer, including ones already off, and redrew the category list each time.
+  for (const key of Object.keys(state.layers)) {
+    if (state.layers[key]) setLayer(key, false, { quiet: true });
+  }
+  syncLayerGroups();
+  if (window.GsaWelcome && window.GsaWelcome.syncSwitches) window.GsaWelcome.syncSwitches();
   if (window.GsaExtraLayers) window.GsaExtraLayers.clearAll();
   if (window.GsaSdr) window.GsaSdr.clearAll();
   // Reset also turns off every simulator (nuke, chemical, biological, disease)
@@ -3776,7 +3799,7 @@ function setLayer(layer, on, options) {
     loadHunger().catch((error) => statusLive(error.message || String(error)));
   }
   syncMobilePick(layer);
-  if (window.GsaWelcome && window.GsaWelcome.syncSwitches) window.GsaWelcome.syncSwitches();
+  if (!(options && options.quiet) && window.GsaWelcome && window.GsaWelcome.syncSwitches) window.GsaWelcome.syncSwitches();
   if (["aircraft", "ships", "mesh", "amfm"].includes(layer) && window.GsaCommunity && window.GsaCommunity.syncRegular) {
     window.GsaCommunity.syncRegular();
   }
