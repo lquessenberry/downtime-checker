@@ -1,4 +1,4 @@
-# Simulator data (Disease · Chemical & Biological Weapons · Tornado)
+# Simulator data (Disease · Chemical & Biological Weapons · Tornado · Asteroid)
 
 ## Shared helpers
 
@@ -200,6 +200,20 @@ exposure step queries the NASA SEDAC service gently and takes about 45 minutes).
 - **Sound.** `sims/audio/tornado-damage.mp3` (49.6 s, a broadband roar, mono 96 kbps, about 600 KB) starts at touchdown and loops until lift-off, then fades out. Pause, resume and scrub follow the playback; faster speeds only nudge the playback rate (1.1x at 2x, 1.2x at 4x) and the browser keeps the pitch. The Sound toggle is on by default; sound starts when the user presses Run or Play, which satisfies browser autoplay rules. The clip is not added to the service-worker cache (it is about 600 KB).
 - **Lift-off.** When playback reaches the end, the funnel, debris, dust skirt, wall cloud, rain curtain and storm-cloud overlay shrink and fade out over about 2 seconds, then hide. The damage swath and the figures stay. Scrubbing back or pressing Play again brings the funnel back; The damage sound fades out in about 1.2 seconds as the funnel lifts off, and it stops on Clear, on closing or switching the simulator, and on a new run. Reset and Clear work as before.
 - **Zoom.** Up close, the funnel, debris, dust skirt, wall cloud and rain curtain stay at a real-world size (the dust skirt is a little wider than the damage path). At city and regional zoom they stay at least about 70 pixels tall so they remain easy to see, then shrink gradually as you zoom out and hide at whole-globe scale (about 1,500–2,000 km camera height). The figures label stays with the funnel until that hide. Storm clouds are also sized in meters.
+
+## Asteroid / meteor impact (`asteroid.json`, `asteroid-sim.js`)
+
+Public-safety and education estimate. The user picks a preset or sets diameter (10 m to 1 km), density (1,500, 3,000 or 7,800 kg per cubic meter), speed (11–30 km/s) and entry angle (15–90 degrees), clicks an impact point, and may drag a handle to draw the approach line. The line does not change the energy. On the ocean the map draws blast rings only. A tsunami is not modelled.
+
+**Entry and crater.** Energy is one half mass times speed squared. Breakup height and airburst height follow Collins, Melosh and Marcus (2005), re-implemented from that paper. A crater uses their transient-crater formula on the original diameter and the speed at the surface, then 1.25 times that width when the transient crater is under 3.2 km. Larger craters use their complex-crater step. The pancake width decides airburst versus surface only.
+
+**Blast.** The 20, 5 and 1 psi distances use the same CEX-62.2 curve as the Nuke Simulator, at this impact's yield. A burst above the ground is treated as a slant range, and the ground ring is the horizontal distance left after the height is removed. A 0.5 psi glass ring is added from Glasstone and Dolan. If that isobar stays above the ground, the map draws the 0.3 psi ground distance and the card says so. That wider ring is a window-break range past the usual 1 psi table.
+
+**People and damage.** People inside each ring come from the GPW v4 2015 grid. Deaths, low: everyone inside 20 psi plus 25 percent of the people between 5 and 20 psi. Likely: everyone inside 5 psi. High: that plus 5 percent of the people between 1 and 5 psi. Injuries are a wide share of the 1–5 psi ring plus a smaller share of the glass ring. The wider glass ring uses a much smaller share, because Collins does not publish injury fractions. Buildings follow the Nuke Simulator shares. The glass ring uses the light-damage share. Dollars are 2025. The rings grow at the speed of sound, and the counts grow with the area the blast has reached.
+
+**Checks, same order of magnitude.** Chelyabinsk 2013 preset (20 m, 3,000 kg per cubic meter, 19 km/s, 18 degrees): airburst near 32 km, deaths 0, drawn glass ring about 28 km. Tunguska 1908 preset (40 m stone, 15 km/s, 45 degrees): 1 psi ground ring about 28 km, against a flattened forest of about 2,150 square kilometres. Meteor Crater iron preset (40 m, 7,800 kg per cubic meter, 12 km/s, 45 degrees): rim about 1.25 km, within 30 percent of the 1.2 km crater.
+
+What is not modelled: tsunami, fire, thermal burns, fallout, fragment strewn fields, and the long glowing path of a shallow entry.
 
 ## Nuke Simulator: property damage (`effects-radius.js`)
 
