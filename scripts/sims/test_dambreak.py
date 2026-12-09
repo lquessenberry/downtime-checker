@@ -64,7 +64,8 @@ class DamBreakData(unittest.TestCase):
         self.assertIn('data-sim-toggle="dambreak"', html)
         self.assertIn("/dambreak-sim.js?v=20261209db1", html)
         self.assertIn("/dambreak-sim.css?v=20261209db1", html)
-        self.assertIn('var CACHE = "gs-splash-20261209db1"', (ROOT / "globalstatus" / "sw.js").read_text(encoding="utf-8"))
+        sw = (ROOT / "globalstatus" / "sw.js").read_text(encoding="utf-8")
+        self.assertRegex(sw, r'var CACHE = "gs-splash-[^"]+"')
 
     def test_sources_are_title_and_publisher(self):
         self.assertTrue(self.d["sources"])

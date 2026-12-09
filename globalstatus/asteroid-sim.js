@@ -345,6 +345,127 @@
     return e;
   }
 
+  var IMPACT_IMAGE = "/images/asteroid-impact.png?v=20261209ai1";
+  var IMPACT_SOUND = "/sounds/asteroid-impact.mp3?v=20261209ai1";
+  var IMPACT_SHOW_SEC = 4;
+  var IMPACT_BASE = 276 / 384;
+  var SOUND_KEY = "gsa-asteroid-sound";
+
+  function isMuted() {
+    try { return window.localStorage.getItem(SOUND_KEY) === "off"; } catch (err) { return false; }
+  }
+  function setMuted(on) {
+    try { window.localStorage.setItem(SOUND_KEY, on ? "off" : "on"); } catch (err) {}
+    updateSoundChip();
+  }
+  function updateSoundChip() {
+    var chip = $("as-sound");
+    if (!chip) return;
+    var muted = isMuted();
+    chip.textContent = muted ? "Sound off" : "Sound on";
+    chip.setAttribute("aria-pressed", muted ? "false" : "true");
+    chip.setAttribute("aria-label", muted ? "Impact sound is off. Turn it on." : "Impact sound is on. Turn it off.");
+  }
+  function getImpactAudio() {
+    if (st.impactAudio || typeof Audio === "undefined") return st.impactAudio;
+    try {
+      var audio = new Audio();
+      audio.preload = "auto";
+      audio.src = IMPACT_SOUND;
+      audio.setAttribute("data-as-boom", "1");
+      audio.hidden = true;
+      document.body.appendChild(audio);
+      audio.load();
+      st.impactAudio = audio;
+    } catch (err) {
+      st.impactAudio = null;
+    }
+    return st.impactAudio;
+  }
+  function stopBoom() {
+    st.boomRun = null;
+    var audio = st.impactAudio;
+    if (!audio) return;
+    try { audio.pause(); audio.currentTime = 0; } catch (err) {}
+  }
+  function beginBoom(run) {
+    st.boomRun = run;
+    if (isMuted()) return;
+    var audio = getImpactAudio();
+    if (!audio) return;
+    try {
+      audio.playbackRate = st.speed || 1;
+      audio.currentTime = 0;
+      var pending = audio.play();
+      if (pending && typeof pending.catch === "function") pending.catch(function () {});
+    } catch (err) {}
+  }
+  function resumeBoom() {
+    if (isMuted() || !st.run || !st.playing) return;
+    var audio = getImpactAudio();
+    if (!audio) return;
+    var sec = st.t * st.run.duration;
+    var limit = audio.duration && isFinite(audio.duration) ? audio.duration : 10.1;
+    if (sec >= limit) return;
+    try {
+      audio.playbackRate = st.speed || 1;
+      if (Math.abs((audio.currentTime || 0) - sec) > 0.35) audio.currentTime = Math.max(0, sec);
+      var pending = audio.play();
+      if (pending && typeof pending.catch === "function") pending.catch(function () {});
+      st.boomRun = st.run;
+    } catch (err) {}
+  }
+  function impactAlpha(sec) {
+    if (!(sec >= 0) || sec >= IMPACT_SHOW_SEC) return 0;
+    if (sec < 1.2) return 1;
+    return Math.max(0, 1 - (sec - 1.2) / (IMPACT_SHOW_SEC - 1.2));
+  }
+  function impactNode() {
+    if (st.impactImg) return st.impactImg;
+    var img = document.createElement("img");
+    img.id = "as-impact";
+    img.alt = "";
+    img.src = IMPACT_IMAGE;
+    img.hidden = true;
+    document.body.appendChild(img);
+    st.impactImg = img;
+    return img;
+  }
+  function placeImpact() {
+    var img = st.impactImg || impactNode();
+    var run = st.run;
+    var v = viewer();
+    var C = root.Cesium;
+    var sec = run ? st.t * run.duration : IMPACT_SHOW_SEC;
+    var alpha = run && st.on ? impactAlpha(sec) : 0;
+    if (!(alpha > 0) || !v || !C) {
+      img.hidden = true;
+      return;
+    }
+    var pos = null;
+    try {
+      pos = C.SceneTransforms.worldToWindowCoordinates(v.scene, C.Cartesian3.fromDegrees(run.lon, run.lat));
+    } catch (err) { pos = null; }
+    if (!pos || !isFinite(pos.x) || !isFinite(pos.y)) {
+      img.hidden = true;
+      return;
+    }
+    var rect = v.scene.canvas.getBoundingClientRect();
+    var px = Math.round(Math.max(180, Math.min(460, rect.height * 0.42)));
+    img.style.width = px + "px";
+    img.style.height = px + "px";
+    img.style.left = Math.round(rect.left + pos.x - px / 2) + "px";
+    img.style.top = Math.round(rect.top + pos.y - px * IMPACT_BASE) + "px";
+    img.style.opacity = String(alpha);
+    img.hidden = false;
+  }
+  function ensureImpactFollow() {
+    var v = viewer();
+    if (!v || !v.scene || st.impactFollow) return;
+    st.impactFollow = function () { placeImpact(); };
+    v.scene.preRender.addEventListener(st.impactFollow);
+  }
+
   function mount() {
     if (ui || !root.GsaSimCommon) return ui;
     ui = root.GsaSimCommon.mount({
@@ -386,7 +507,12 @@
     ui.scrub.addEventListener("input", function () { pause(); seek(Number(ui.scrub.value) / 1000); });
     ui.hud.addEventListener("click", function (e) {
       var sp = e.target.closest("[data-sim-speed]");
-      if (sp) { st.speed = Number(sp.getAttribute("data-sim-speed")) || 1; renderHud(); return; }
+      if (sp) {
+        st.speed = Number(sp.getAttribute("data-sim-speed")) || 1;
+        if (st.impactAudio) { try { st.impactAudio.playbackRate = st.speed; } catch (err) {} }
+        renderHud();
+        return;
+      }
       if (e.target.closest("[data-sim-retry]")) retryPop();
       if (e.target.closest("#as-method")) openMethod();
     });
@@ -397,7 +523,9 @@
       st.t = 0;
       st.aim = null;
       st.ocean = null;
+      stopBoom();
       clearEnts();
+      placeImpact();
       if (ui) ui.hideCard();
       renderHud();
       requestRender();
@@ -410,6 +538,20 @@
     method.className = "hz-linkbtn";
     method.textContent = "How this estimate works";
     ui.hud.insertBefore(method, ui.disc);
+    var soundBtn = document.createElement("button");
+    soundBtn.type = "button";
+    soundBtn.id = "as-sound";
+    soundBtn.className = "effects-sound";
+    soundBtn.addEventListener("click", function () {
+      setMuted(!isMuted());
+      if (isMuted()) {
+        var audio = st.impactAudio;
+        if (audio && !audio.paused) { try { audio.pause(); } catch (err) {} }
+      } else if (st.playing) resumeBoom();
+    });
+    var head = ui.hud.querySelector(".effects-hud-head");
+    if (head) head.insertBefore(soundBtn, head.firstChild);
+    updateSoundChip();
     paintPreset();
     return ui;
   }
@@ -571,6 +713,8 @@
         point: { pixelSize: 18 + flash * 28, color: color("#fff4cc", 0.35 + flash * 0.6), disableDepthTestDistance: Number.POSITIVE_INFINITY }
       });
     }
+    ensureImpactFollow();
+    placeImpact();
     requestRender();
   }
 
@@ -645,6 +789,7 @@
     st.aim = null;
     clearEnts();
     drawRun();
+    beginBoom(run);
     renderHud();
     lookup(run);
     checkOcean(aim.lon, aim.lat).then(function () {
@@ -703,16 +848,37 @@
   }
   function play() {
     if (!st.run) return;
-    if (st.t >= 1) st.t = 0;
+    var restarted = st.t >= 1;
+    if (restarted) st.t = 0;
     st.playing = true;
     ensureLoop();
+    var sec = st.t * st.run.duration;
+    var audio = getImpactAudio();
+    var limit = audio && audio.duration && isFinite(audio.duration) ? audio.duration : 10.1;
+    if (restarted || (sec < 0.05 && st.boomRun !== st.run)) beginBoom(st.run);
+    else if (sec < limit && audio && audio.paused) resumeBoom();
+    renderHud();
+    placeImpact();
+  }
+  function pause() {
+    st.playing = false;
+    var audio = st.impactAudio;
+    if (audio && !audio.paused) { try { audio.pause(); } catch (err) {} }
     renderHud();
   }
-  function pause() { st.playing = false; renderHud(); }
   function seek(f) {
     st.t = clamp(f, 0, 1);
     drawRun();
     renderHud();
+    var audio = st.impactAudio;
+    var sec = st.run ? st.t * st.run.duration : 0;
+    if (audio) {
+      var limit = audio.duration && isFinite(audio.duration) ? audio.duration : 10.1;
+      try {
+        if (sec < limit) audio.currentTime = Math.max(0, sec);
+        if (!st.playing || sec >= limit) audio.pause();
+      } catch (err) {}
+    }
     if (st.playing) ensureLoop();
   }
 
@@ -789,7 +955,9 @@
       st.playing = false;
       st.run = null;
       st.aim = null;
+      stopBoom();
       clearEnts();
+      placeImpact();
       if (ui) ui.hideCard();
       renderHud();
     }
@@ -809,7 +977,7 @@
     if (ownsPick(position)) return true;
     var g = groundAt(position);
     if (!g) return false;
-    if (st.run) { st.run = null; st.playing = false; }
+    if (st.run) { st.run = null; st.playing = false; stopBoom(); placeImpact(); }
     st.aim = g;
     st.ocean = null;
     checkOcean(g.lon, g.lat).then(function () { renderHud(); });
