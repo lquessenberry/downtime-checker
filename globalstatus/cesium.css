@@ -2125,6 +2125,27 @@ button:hover { border-color: #9fd4e2; }
 .layer-group > summary em { font-style: normal; color: #3dff9a; font-size: 10px; }
 .rail-head + .layer-group { margin-top: 0; border-top: 0; }
 .layer-group .layer { width: 100%; letter-spacing: 0.04em; }
+/* An open menu category is one block: a red edge, and red switches on its layers.
+   A layer that is on turns that same switch green, so the group still reads as one list. */
+.layer-group[open] {
+  border-left: 3px solid #d92d20;
+  padding-left: 6px;
+}
+.layer-group[open] > .layer:not(.on),
+.layer-group[open] .gsx-sub .layer:not(.on) {
+  opacity: 1;
+  border-color: #d92d20;
+  background: rgba(217, 45, 32, 0.12);
+}
+.layer-group[open] .switch { background: #d92d20; }
+.layer-group[open] .switch::after { background: #fff; }
+.layer-group[open] .layer.on .switch,
+.layer-group[open] .on > .switch,
+.layer-group[open] .sub-all.on .switch { background: #12b76a; }
+.layer-group[open] .layer.on .switch::after,
+.layer-group[open] .on > .switch::after,
+.layer-group[open] .sub-all.on .switch::after { left: 16px; background: #fff; }
+.layer-group[open] .sub-all.is-mixed .switch { background: linear-gradient(90deg, #12b76a 0 50%, #d92d20 50% 100%); }
 .sw-note {
   margin: 0 10px 6px 30px;
   color: var(--dim);
@@ -3218,6 +3239,53 @@ body.welcome-open #open-grid-tester { display: none !important; }
 }
 
 .welcome-row[aria-expanded="true"] .welcome-arrow { color: #9fd4e2; }
+/* Open category in the views picker: the red edge shows where this group ends.
+   Icon tiles and switches stay red while off, and turn green when that layer is on. */
+.welcome-cat:has(> .welcome-row[aria-expanded="true"]) {
+  border-left: 3px solid #d92d20;
+  padding-left: 6px;
+}
+.welcome-xsub[open] {
+  border-left: 3px solid #d92d20;
+  margin-left: 4px;
+  padding-left: 6px;
+}
+.welcome-drop .switch { background: #d92d20; }
+.welcome-drop .switch::after { background: #fff; }
+.welcome-drop button.welcome-sim-layer .welcome-icon {
+  color: #fff;
+  background: #d92d20;
+  border-color: #8f1d16;
+}
+.welcome-drop button.on .switch,
+.welcome-drop button.welcome-sim-layer.on .switch,
+.welcome-drop .sub-all.on .switch { background: #12b76a; }
+.welcome-drop button.on .switch::after,
+.welcome-drop button.welcome-sim-layer.on .switch::after,
+.welcome-drop .sub-all.on .switch::after { left: 16px; background: #fff; }
+.welcome-drop button.welcome-sim-layer.on .welcome-icon {
+  color: #fff;
+  background: #12b76a;
+  border-color: #0a5c38;
+}
+/* Off layers in the open category use the same marks that turn green when on. */
+.welcome-cat:has(> .welcome-row[aria-expanded="true"]) > .welcome-row:not(.is-active) .welcome-icon,
+.welcome-cat:has(> .welcome-row[aria-expanded="true"]) > .welcome-row:not(.is-active):hover .welcome-icon,
+.welcome-cat:has(> .welcome-row[aria-expanded="true"]) > .welcome-row:not(.is-active):focus-visible .welcome-icon {
+  color: #fff;
+  background: #d92d20;
+  border-color: #8f1d16;
+}
+.welcome-drop button:not(.on):not(.gs-src-open):not(.sub-all),
+.welcome-drop button.welcome-sim-layer:not(.on),
+.welcome-drop button.welcome-sim-layer[aria-disabled="true"]:hover,
+.welcome-drop button.welcome-sim-layer[aria-disabled="true"]:focus-visible {
+  border-color: #d92d20;
+  background: rgba(217, 45, 32, 0.12);
+}
+.welcome-xsub[open]:not(.is-active) > summary::before,
+.welcome-xsub[open]:not(.is-active) > summary > em { color: #d92d20; }
+.welcome-drop .sub-all.is-mixed .switch { background: linear-gradient(90deg, #12b76a 0 50%, #d92d20 50% 100%); }
 @media (min-width: 801px) {
   body {
     grid-template-columns: minmax(0, 1fr);

@@ -373,7 +373,8 @@
       '<span class="layer-meta"><em data-cat-items="' + escText(groupId) + '">—</em><span class="switch" aria-hidden="true"></span></span></button>';
   }
   function allPickerButton(p) {
-    if (!p || !p.group) return "";
+    // Simulators run one at a time, so this category has no master switch.
+    if (!p || !p.group || p.id === "simulators") return "";
     return '<button type="button" class="welcome-cat-all" data-welcome-cat-all="' + escText(p.group) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
       '<span class="welcome-layer-name">' + escText("ALL " + p.title) + '</span>' +
       '<em class="welcome-xl-count" data-cat-items="' + escText(p.group) + '">—</em>' +
@@ -384,6 +385,7 @@
     var i;
     for (i = 0; i < groups.length; i += 1) {
       var g = groups[i];
+      if (g.id === "group-simulators") continue;
       if (g.querySelector("[data-cat-all]")) continue;
       var span = g.querySelector(".layer-group-head span");
       var title = span ? span.textContent.replace(/\s+/g, " ").trim() : "LAYERS";
@@ -854,7 +856,8 @@
     syncCategoryIcons();
   }
 
-  // Green icon tile when any layer in that category is on; otherwise the default slate tile.
+  // Green icon tile when any layer in that category is on. An open category
+  // with nothing on paints that same tile red in CSS.
   function categoryHasOn(cat) {
     return Boolean(cat.querySelector(
       "[data-welcome-layer][aria-pressed='true'], [data-welcome-xl][aria-pressed='true'], " +
