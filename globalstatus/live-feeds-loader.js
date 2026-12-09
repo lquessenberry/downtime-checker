@@ -364,5 +364,28 @@
     };
     root.GsaExtraLayers.register("jails-prisons", jailStub);
 
+    // EASTERN FRONT (Wikidata): east-front.js is fetched on first toggle only.
+    let eastFrontScript = null;
+    function eastFrontModule() {
+      if (root.GsaEastFront) return Promise.resolve(root.GsaEastFront);
+      if (!eastFrontScript) {
+        eastFrontScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/east-front.js?v=20261208ef1";
+          el.async = true;
+          el.onload = () => (root.GsaEastFront ? resolve(root.GsaEastFront) : reject(new Error("eastern front module missing")));
+          el.onerror = () => { eastFrontScript = null; reject(new Error("could not load the eastern front module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return eastFrontScript;
+    }
+    const eastFrontStub = {
+      async add(L, s, api, token) { return (await eastFrontModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaEastFront) root.GsaEastFront.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaEastFront ? root.GsaEastFront.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("eastfront", eastFrontStub);
+
   }
 })(window);
