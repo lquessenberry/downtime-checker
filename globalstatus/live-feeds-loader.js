@@ -456,5 +456,28 @@
     };
     root.GsaExtraLayers.register("vietnamwar", vietnamWarStub);
 
+    // NAPOLEONIC WARS (Wikidata): napoleonic.js is fetched on first toggle only.
+    let napoleonicScript = null;
+    function napoleonicModule() {
+      if (root.GsaNapoleonic) return Promise.resolve(root.GsaNapoleonic);
+      if (!napoleonicScript) {
+        napoleonicScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/napoleonic.js?v=20261208np1";
+          el.async = true;
+          el.onload = () => (root.GsaNapoleonic ? resolve(root.GsaNapoleonic) : reject(new Error("napoleonic module missing")));
+          el.onerror = () => { napoleonicScript = null; reject(new Error("could not load the napoleonic module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return napoleonicScript;
+    }
+    const napoleonicStub = {
+      async add(L, s, api, token) { return (await napoleonicModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaNapoleonic) root.GsaNapoleonic.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaNapoleonic ? root.GsaNapoleonic.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("napoleonic", napoleonicStub);
+
   }
 })(window);
