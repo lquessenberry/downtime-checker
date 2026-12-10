@@ -1065,6 +1065,22 @@ body.welcome-open .traffic-dock {
   overscroll-behavior: contain;
   padding: 10px 40px 10px 12px;
 }
+.sat-card { color: var(--text); font-size: 13px; line-height: 1.35; }
+.sat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 28px; }
+.sat-top strong { font-size: 18px; letter-spacing: 0.04em; }
+.sat-class { flex: none; border: 1px solid var(--line); padding: 1px 6px; font-size: 11px; letter-spacing: 0.14em; }
+.sat-group { color: var(--dim); font-size: 11px; letter-spacing: 0.08em; margin-top: 2px; }
+.sat-facts { margin: 4px 0 0; }
+.sat-facts div { display: grid; grid-template-columns: 88px 1fr; gap: 8px; padding: 2px 0; }
+.sat-facts dt { color: var(--dim); }
+.sat-facts dd { margin: 0; text-align: right; }
+.sat-id, .sat-from { color: var(--dim); font-size: 12px; margin: 8px 0 0; }
+.sat-sky { display: block; width: min(200px, 78%); height: auto; margin: 8px auto; }
+.sat-sky .ring { fill: none; stroke: rgba(120, 190, 210, 0.4); stroke-width: 1; }
+.sat-sky .path { fill: none; stroke: #9fd4e2; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sat-sky .end { fill: none; stroke: #d7e6ea; stroke-width: 1.4; }
+.sat-sky .mark { fill: #d7e6ea; }
+.sat-sky text { fill: #7f97a1; font-size: 11px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
 
 .progress-wrap {
   position: absolute;

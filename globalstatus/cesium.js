@@ -6463,6 +6463,10 @@ function showLive(item) {
     openAircraft(item);
     return;
   }
+  if (item.layer === "sats" && window.GsaSats && window.GsaSats.cardHtml) {
+    fillSelected(window.GsaSats.cardHtml(item, satObserver()));
+    return;
+  }
   if (item.layer === "airemerg") {
     openEmergency(item, { fly: false });
     return;
@@ -6647,7 +6651,6 @@ function liveHtml(item, opts = {}) {
       item.docked && item.docked.length ? `Docked here: ${item.docked.join(", ")}` : "",
     ].filter(Boolean).map((part) => esc(String(part)));
     extra = `<br>${bits.join("<br>")}`;
-    extra += `<br><a href="https://celestrak.org/satcat/table-satcat.php?CATNR=${encodeURIComponent(item.norad)}" target="_blank" rel="noreferrer">CelesTrak record</a>`;
   }
   else if (item.url) extra = `<br><a href="${esc(item.url)}" target="_blank" rel="noreferrer">CFR briefing</a>`;
   else if (item.pct != null) extra = `<br>${item.pct}% bad NACp · ${item.bad || 0} degraded`;
@@ -7027,7 +7030,34 @@ function tickSats() {
   if (countChanged) statusLive();
   const selected = state.viewer && state.viewer.selectedEntity;
   const box = document.getElementById("selected");
-  if (selected && selected._live && selected._live.layer === "sats" && box && !box.hidden) showLive(selected._live);
+  if (selected && selected._live && selected._live.layer === "sats" && box && !box.hidden) {
+    const observer = satObserver();
+    if (!(window.GsaSats && window.GsaSats.patchCard && window.GsaSats.patchCard(selected._live, observer))) showLive(selected._live);
+  }
+}
+
+// Passes are timed from the visitor's pin when they have turned location on,
+// and from the point under the camera otherwise.
+function satObserver() {
+  const origin = window.GsaOrigin && window.GsaOrigin.get && window.GsaOrigin.get();
+  if (origin && Number.isFinite(Number(origin.lat)) && Number.isFinite(Number(origin.lon))) {
+    return { lat: Number(origin.lat), lon: Number(origin.lon), mine: true };
+  }
+  const viewer = state.viewer;
+  if (!viewer) return null;
+  try {
+    const carto = viewer.camera.positionCartographic;
+    if (carto && Number.isFinite(carto.latitude) && Number.isFinite(carto.longitude)) {
+      return {
+        lat: Cesium.Math.toDegrees(carto.latitude),
+        lon: Cesium.Math.toDegrees(carto.longitude),
+        mine: false,
+      };
+    }
+  } catch (error) {
+    return null;
+  }
+  return null;
 }
 
 function statusLive(error) {
