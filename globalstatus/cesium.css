@@ -3705,6 +3705,6 @@ body:has(#air-filters-toggle:not([hidden])) .street-view { right: 300px; }
   body:has(aside.rail.is-open) .nearby-card.is-min { display: none; }
   .stage:has(.nearby-card.is-min:not([hidden])) .scope-menu { bottom: calc(120px + env(safe-area-inset-bottom)); }
 }
-/* Locate buttons are switches: green while the exact pin shows, red while the approximate pin shows. */
-.gsa-locate [data-gsa-locate="exact"].is-on { color: #12b76a; border-color: #12b76a; background: rgba(18, 183, 106, 0.16); }
+/* MY EXACT LOCATION keeps the light site text while it is on. Green text was hard to read on the map. */
+.gsa-locate [data-gsa-locate="exact"].is-on { color: #d7e6ea; border-color: #9fd4e2; background: rgba(8, 14, 20, 0.92); }
 .gsa-locate [data-gsa-locate="approx"].is-on { color: #ff6b6b; border-color: #e5484d; background: rgba(229, 72, 77, 0.16); }
