@@ -3452,7 +3452,8 @@ body.welcome-open #open-grid-tester { display: none !important; }
   body:has(.feed-col.is-open) .view-settings { right: calc(108px + min(380px, 42vw) + 12px); }
   body:has(.feed-col.is-open) .radius-scope { right: calc(156px + min(380px, 42vw) + 12px); }
   body:has(.feed-col.is-open) .air-filters-toggle { right: calc(204px + min(380px, 42vw) + 12px); }
-  body:has(.feed-col.is-open) .measure-tape { right: calc(252px + min(380px, 42vw) + 12px); }
+  body:has(.feed-col.is-open) .measure-tape { right: calc(204px + min(380px, 42vw) + 12px); }
+  body:has(.feed-col.is-open):has(#air-filters-toggle:not([hidden])) .measure-tape { right: calc(252px + min(380px, 42vw) + 12px); }
   body:has(.feed-col.is-open) .traffic-dock,
   body:has(.feed-col.is-open) .level-panel,
   body:has(.feed-col.is-open) .scope-menu { right: calc(12px + min(380px, 42vw) + 12px); }
@@ -3559,12 +3560,12 @@ body.welcome-open #open-grid-tester { display: none !important; }
 .air-filters-toggle:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
 .air-filters-toggle[hidden] { display: none; }
 
-/* MEASURING TAPE: one slot left of the airplane button. The icon stays --text even while on. */
+/* MEASURING TAPE: same gap as the other map buttons. It uses the airplane slot until that button is showing. */
 .measure-tape {
   display: grid;
   place-items: center;
   position: absolute;
-  right: 252px;
+  right: 204px;
   bottom: 16px;
   z-index: 4;
   width: 40px;
@@ -3583,10 +3584,12 @@ body.welcome-open #open-grid-tester { display: none !important; }
 .measure-tape[aria-pressed="true"] { border-color: #9fd4e2; }
 .measure-tape:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
 .measure-tape[hidden] { display: none; }
+body:has(#air-filters-toggle:not([hidden])) .measure-tape { right: 252px; }
 @media (max-width: 800px) {
   .radius-scope { right: 146px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
   .air-filters-toggle { right: 192px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
-  .measure-tape { right: 238px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
+  .measure-tape { right: 192px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
+  body:has(#air-filters-toggle:not([hidden])) .measure-tape { right: 238px; }
   .traffic-dock { right: 8px; bottom: calc(60px + env(safe-area-inset-bottom)); max-width: calc(100% - 16px); z-index: 25; }
   /* The tape is always on the right. Keep the Cesium ion logo, and keep the credit line clear of the buttons. */
   .cesium-credit-expand-link { display: none !important; }
