@@ -34,9 +34,23 @@ function gsa_street_http($url)
     return $body === false ? null : $body;
 }
 
-function gsa_street_pick($data)
+function gsa_street_meters($lat1, $lon1, $lat2, $lon2)
 {
-    $fallback = null;
+    $radius = 6371000.0;
+    $p1 = deg2rad($lat1);
+    $p2 = deg2rad($lat2);
+    $dp = deg2rad($lat2 - $lat1);
+    $dl = deg2rad($lon2 - $lon1);
+    $a = sin($dp / 2) * sin($dp / 2) + cos($p1) * cos($p2) * sin($dl / 2) * sin($dl / 2);
+    return $radius * 2 * asin(min(1, sqrt($a)));
+}
+
+function gsa_street_pick($data, $lat, $lng)
+{
+    $best = null;
+    $bestMeters = 500;
+    $pano = null;
+    $panoMeters = 500;
     foreach ($data as $item) {
         if (!is_array($item)) continue;
         $url = '';
@@ -44,22 +58,30 @@ function gsa_street_pick($data)
         else if (!empty($item['thumb_1024_url']) && is_string($item['thumb_1024_url'])) $url = $item['thumb_1024_url'];
         if (strpos($url, 'https://') !== 0) continue;
         if (stripos($url, 'access_token') !== false || stripos($url, 'MLY|') !== false) continue;
+        $coords = $item['geometry']['coordinates'] ?? null;
+        if (!is_array($coords) || count($coords) < 2) continue;
+        $meters = gsa_street_meters($lat, $lng, (float) $coords[1], (float) $coords[0]);
+        if ($meters > 500) continue;
         $row = array(
             'ok' => true,
             'id' => (string) ($item['id'] ?? ''),
             'pano' => !empty($item['is_pano']),
             'compass' => isset($item['compass_angle']) ? (float) $item['compass_angle'] : null,
             'image' => $url,
+            'lon' => (float) $coords[0],
+            'lat' => (float) $coords[1],
         );
-        $coords = $item['geometry']['coordinates'] ?? null;
-        if (is_array($coords) && count($coords) >= 2) {
-            $row['lon'] = (float) $coords[0];
-            $row['lat'] = (float) $coords[1];
+        if ($meters <= $bestMeters) {
+            $best = $row;
+            $bestMeters = $meters;
         }
-        if ($row['pano']) return $row;
-        if ($fallback === null) $fallback = $row;
+        if ($row['pano'] && $meters <= $panoMeters) {
+            $pano = $row;
+            $panoMeters = $meters;
+        }
     }
-    return $fallback;
+    if ($pano && $panoMeters <= $bestMeters + 120) return $pano;
+    return $best;
 }
 
 function gsa_street_near()
@@ -69,19 +91,31 @@ function gsa_street_near()
     if ($lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) {
         json_out(400, array('ok' => false, 'error' => 'bad point'));
     }
-    $query = http_build_query(array(
-        'access_token' => gsa_street_token(),
-        'fields' => 'id,is_pano,thumb_2048_url,thumb_1024_url,geometry,compass_angle,captured_at',
-        'lat' => round($lat, 6),
-        'lng' => round($lng, 6),
-        'radius' => 50,
-        'limit' => 10,
-    ));
-    $raw = gsa_street_http('https://graph.mapillary.com/images?' . $query);
-    if ($raw === null) json_out(502, array('ok' => false, 'error' => 'unavailable'));
-    $body = json_decode($raw, true);
-    $data = is_array($body) && isset($body['data']) && is_array($body['data']) ? $body['data'] : array();
-    $picked = gsa_street_pick($data);
+    $pad = 600;
+    $dlat = $pad / 111320;
+    $cos = cos(deg2rad($lat));
+    if ($cos < 0.2) $cos = 0.2;
+    $dlon = $pad / (111320 * $cos);
+    $bbox = max(-180, $lng - $dlon) . ',' . max(-90, $lat - $dlat) . ',' . min(180, $lng + $dlon) . ',' . min(90, $lat + $dlat);
+    $picked = gsa_street_bbox($lat, $lng, $bbox, true);
+    if (!$picked) $picked = gsa_street_bbox($lat, $lng, $bbox, false);
+    if ($picked === false) json_out(502, array('ok' => false, 'error' => 'unavailable'));
     if (!$picked) json_out(200, array('ok' => false));
     json_out(200, $picked);
+}
+
+function gsa_street_bbox($lat, $lng, $bbox, $panoOnly)
+{
+    $query = array(
+        'access_token' => gsa_street_token(),
+        'fields' => 'id,is_pano,thumb_2048_url,thumb_1024_url,geometry,compass_angle',
+        'bbox' => $bbox,
+        'limit' => 40,
+    );
+    if ($panoOnly) $query['is_pano'] = 'true';
+    $raw = gsa_street_http('https://graph.mapillary.com/images?' . http_build_query($query));
+    if ($raw === null) return false;
+    $body = json_decode($raw, true);
+    if (!is_array($body) || !isset($body['data']) || !is_array($body['data'])) return false;
+    return gsa_street_pick($body['data'], $lat, $lng);
 }
