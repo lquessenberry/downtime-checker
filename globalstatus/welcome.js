@@ -96,7 +96,7 @@
     // SDR (sdr-popup.js): your own USB radio, listed directly under SIMULATORS.
     { id: "sdr", group: "group-sdr", sdr: true, title: "SDR & MESH", sub: "Plug in your SDR or mesh radio to see live signals on the map", icon: I.radio },
     { id: "community", group: "group-community", community: true, title: "COMMUNITY FEED", sub: "Live aircraft, ships, mesh and radio pins shared from users' devices", icon: I.feed },
-    { id: "transportation", group: "group-transportation", title: "TRANSPORTATION", sub: "Live aircraft, aircraft emergencies, ships, airports, FAA TFRs and flight delays", view: VIEW_US, icon: I.plane },
+    { id: "transportation", group: "group-transportation", title: "TRANSPORTATION", sub: "Live aircraft, aircraft emergencies, ships, airports, FAA TFRs, flight delays, and airport weather", view: VIEW_US, icon: I.plane },
     { id: "livecams", group: "group-livecams", livecams: true, title: "LIVE CAMS", sub: "Public road, city, border crossing and volcano cameras", view: VIEW_WORLD, icon: I.cam },
     { id: "space", group: "group-space", title: "SPACE", sub: "ISS, satellites, aurora, the day / night line, and the Sun, Moon and stars", view: VIEW_WORLD, icon: I.space },
     { id: "weather", group: "group-weather", title: "WEATHER", sub: "Global radar, US weather alerts and hurricanes", view: [-168, 5, -48, 74], icon: I.cloud },

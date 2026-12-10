@@ -353,7 +353,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261210tk1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261210aw1" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261207sub1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
@@ -1152,6 +1152,8 @@
         <p class="sw-note" data-tfr-note="tfr" hidden></p>
         <button type="button" class="layer" data-layer-toggle="delays" aria-pressed="false"><span class="layer-name"><span class="swatch delays"></span> FLIGHT DELAYS</span><span class="layer-meta"><em data-count="delays">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <p class="sw-note" data-delays-note="delays" hidden></p>
+        <button type="button" class="layer" data-layer-toggle="airportwx" aria-pressed="false"><span class="layer-name"><span class="swatch airportwx"></span> GLOBAL AIRPORT WEATHER</span><span class="layer-meta"><em data-count="airportwx">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <p class="sw-note" data-airportwx-note="airportwx" hidden></p>
       </details>
       <!-- LIVE CAMS (live-cams.js fills this): public road, city, border and volcano cameras. -->
       <details class="layer-group" id="group-livecams" data-layer-group="livecams">
@@ -1774,6 +1776,7 @@
   <script src="/internet.js?v=20261125a"></script>
   <script src="/tfr.js?v=20261125c"></script>
   <script src="/delays.js?v=20261125e"></script>
+  <script src="/airport-wx.js?v=20261210aw1"></script>
   <script src="/airquality.js?v=20261125f"></script>
   <script src="/powerlines.js?v=20261130p1"></script>
   <script src="/paranormal.js?v=20261130p1"></script>
@@ -1783,8 +1786,8 @@
   <script src="/scope.js?v=20261206rs1"></script>
   <script src="/layer-counts.js?v=20261208sp1"></script>
   <script src="/map-link.js?v=20261208em1"></script>
-  <script src="/source-cards.js?v=20261208src1"></script>
-  <script src="/welcome.js?v=20261209ns1"></script>
+  <script src="/source-cards.js?v=20261210aw1"></script>
+  <script src="/welcome.js?v=20261210aw1"></script>
   <script src="/extra-layers-registry.js?v=20261208sp1"></script>
   <script src="/extra-layers.js?v=20261208link1"></script>
   <script src="/custom-packs-loader.js?v=20261127a"></script>
@@ -1801,6 +1804,6 @@
   <script src="/news-ticker.js?v=20261210tk1"></script>
   <script src="/measure.js?v=20261210sv1"></script>
   <script src="/street.js?v=20261210sv2"></script>
-  <script src="/cesium.js?v=20261210gt2"></script>
+  <script src="/cesium.js?v=20261210aw1"></script>
 </body>
 </html>

@@ -87,6 +87,12 @@
       freshness: "This page re-reads the server about every 5 minutes while the layer is on. The server checks about every 5 minutes.",
       limits: "Delays are for flights the FAA manages at that airport. An individual flight may differ."
     },
+    airportwx: {
+      shows: "Current weather at airports in the area on the map, and the short forecast.",
+      provider: "NOAA Aviation Weather Center",
+      freshness: "The page reloads when the map moves. The server keeps each area for about 10 minutes.",
+      limits: "A wide view shows the center of the map. Zoom in for airports farther out. This is not flight delays or the airport list."
+    },
     iss: {
       shows: "Where the International Space Station is.",
       provider: "wheretheiss.at",
