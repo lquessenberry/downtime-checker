@@ -1684,10 +1684,15 @@ function syncZoomSlider() {
   if (earthZoom.dragging) return;
   const v = earthZoom.viewer;
   if (!v) return;
-  const val = heightToSlider(zoomCameraHeight(v), v);
-  zoomRangeEls().forEach((range) => {
-    if (Math.abs(Number(range.value) - val) > 0.15) range.value = String(val);
-  });
+  const mobileVal = heightToSlider(zoomCameraHeight(v), v);
+  const mobile = document.getElementById("zoom-slider-range");
+  if (mobile && Math.abs(Number(mobile.value) - mobileVal) > 0.15) mobile.value = String(mobileVal);
+  const level = document.getElementById("level-zoom-range");
+  if (!level) return;
+  const cap = levelCaptureLook(v);
+  const basis = cap ? cap.range : zoomCameraHeight(v);
+  const levelVal = heightToSlider(basis, v);
+  if (Math.abs(Number(level.value) - levelVal) > 0.15) level.value = String(levelVal);
 }
 
 function openZoomSlider() {
@@ -1736,7 +1741,10 @@ function initEarthZoom(viewer) {
     range.addEventListener("pointercancel", endDrag);
     range.addEventListener("change", endDrag);
   };
-  zoomRangeEls().forEach(bindRange);
+  zoomRangeEls().forEach((range) => {
+    if (range.id === "level-zoom-range") return;
+    bindRange(range);
+  });
   const onGlobeControlsBreak = () => {
     if (isMobileGlobeControls()) closeLevelPanel();
     else closeZoomSlider();
@@ -2446,15 +2454,70 @@ function levelPanStep(viewer, rightSign, upSign, fraction) {
   levelPanBy(viewer, east * step, north * step);
 }
 
-function levelZoomByFactor(viewer, factor) {
-  const height = zoomCameraHeight(viewer);
+const levelZoomDrag = { cap: null };
+
+function levelZoomHeight(viewer, height) {
+  const cam = viewer.camera;
+  const carto = cam && cam.positionCartographic;
+  if (!carto) return false;
   const hMax = zoomOverviewHeight(viewer);
   const hMin = ZOOM_IN_HEIGHT;
-  const next = Math.max(hMin, Math.min(hMax, height * factor));
-  if (!Number.isFinite(next) || Math.abs(next - height) < 1) return;
-  zoomSetHeight(viewer, next);
+  const next = Math.max(hMin, Math.min(hMax, Number(height)));
+  if (!Number.isFinite(next) || Math.abs(next - carto.height) < 1) return false;
+  const dest = Cesium.Cartesian3.fromRadians(carto.longitude, carto.latitude, next);
+  levelClearStepMemory();
+  levelSuspendFarAim();
+  cam.cancelFlight();
+  stopEarthSpin();
+  if (!Cesium.Matrix4.equals(cam.transform, Cesium.Matrix4.IDENTITY)) cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  cam.setView({
+    destination: dest,
+    orientation: { heading: cam.heading, pitch: cam.pitch, roll: 0 },
+    endTransform: Cesium.Matrix4.IDENTITY,
+  });
+  if (viewer.scene.requestRender) viewer.scene.requestRender();
   paintEarthLevel();
   syncZoomSlider();
+  return true;
+}
+
+function levelZoomByFactor(viewer, factor) {
+  if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const cap = levelCaptureLook(viewer);
+  const hMax = zoomOverviewHeight(viewer);
+  const hMin = ZOOM_IN_HEIGHT;
+  if (cap) {
+    const next = Math.max(hMin, Math.min(hMax, cap.range * factor));
+    if (Number.isFinite(next) && Math.abs(next - cap.range) >= 1) {
+      levelClearStepMemory();
+      levelSuspendFarAim();
+      viewer.camera.cancelFlight();
+      stopEarthSpin();
+      if (levelApplyLook(viewer, cap.lookTarget, viewer.camera.heading, viewer.camera.pitch, next)) {
+        paintEarthLevel();
+        syncZoomSlider();
+        return;
+      }
+    }
+  }
+  levelZoomHeight(viewer, zoomCameraHeight(viewer) * factor);
+}
+
+function levelZoomToSlider(viewer, value) {
+  if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const cap = levelZoomDrag.cap || levelCaptureLook(viewer);
+  if (!cap) return;
+  if (!Number.isFinite(cap.heading)) cap.heading = viewer.camera.heading;
+  if (!Number.isFinite(cap.pitch)) cap.pitch = viewer.camera.pitch;
+  levelZoomDrag.cap = cap;
+  const next = sliderToHeight(value, viewer);
+  if (!Number.isFinite(next)) return;
+  levelClearStepMemory();
+  levelSuspendFarAim();
+  viewer.camera.cancelFlight();
+  stopEarthSpin();
+  if (!levelApplyLook(viewer, cap.lookTarget, cap.heading, cap.pitch, next)) levelZoomHeight(viewer, next);
+  else paintEarthLevel();
 }
 
 function initEarthLevelUi(viewer) {
@@ -2509,6 +2572,41 @@ function initEarthLevelUi(viewer) {
     () => levelNudgeOrientation(viewer, -LEVEL_STEP_DEG, 0),
     (dt) => levelNudgeOrientation(viewer, -LEVEL_STEP_HOLD * dt, 0),
   );
+  bindHoldControl(
+    document.getElementById("level-zoom-in"),
+    () => levelZoomByFactor(viewer, LEVEL_ZOOM_FACTOR),
+    (dt) => levelZoomByFactor(viewer, Math.pow(LEVEL_ZOOM_FACTOR, dt / 0.35)),
+  );
+  bindHoldControl(
+    document.getElementById("level-zoom-out"),
+    () => levelZoomByFactor(viewer, 1 / LEVEL_ZOOM_FACTOR),
+    (dt) => levelZoomByFactor(viewer, Math.pow(1 / LEVEL_ZOOM_FACTOR, dt / 0.35)),
+  );
+  const levelZoom = document.getElementById("level-zoom-range");
+  if (levelZoom) {
+    levelZoom.addEventListener("pointerdown", () => {
+      earthZoom.dragging = true;
+      const cap = levelCaptureLook(viewer);
+      if (cap && viewer.camera) {
+        cap.heading = viewer.camera.heading;
+        cap.pitch = viewer.camera.pitch;
+      }
+      levelZoomDrag.cap = cap;
+    });
+    levelZoom.addEventListener("input", (event) => {
+      earthZoom.dragging = true;
+      levelZoomToSlider(viewer, event.target.value);
+    });
+    const endZoomDrag = () => {
+      earthZoom.dragging = false;
+      levelZoomDrag.cap = null;
+      paintEarthLevel();
+      syncZoomSlider();
+    };
+    levelZoom.addEventListener("pointerup", endZoomDrag);
+    levelZoom.addEventListener("pointercancel", endZoomDrag);
+    levelZoom.addEventListener("change", endZoomDrag);
+  }
   const applySliders = () => {
     if (!headingEl || !tiltEl) return;
     const heading = Cesium.Math.toRadians(Number(headingEl.value) % 360);
