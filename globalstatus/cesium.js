@@ -2851,6 +2851,7 @@ function hookUi() {
   window.addEventListener("resize", () => {
     tuneQuality(state.basemap || "natural");
     restyleArcs();
+    restyleSatTrack();
     syncGridTesterButton();
     syncLayersButton();
     if (!phoneLayout()) {
@@ -7101,10 +7102,12 @@ function tickSats() {
 let satTrackNorad = "";
 let satTrackAt = 0;
 let satTrackEntities = [];
+let satTrackRec = null;
 
 function clearSatTrack() {
   satTrackNorad = "";
   satTrackAt = 0;
+  satTrackRec = null;
   const viewer = state.viewer;
   if (!viewer) {
     satTrackEntities = [];
@@ -7112,6 +7115,18 @@ function clearSatTrack() {
   }
   for (const entity of satTrackEntities) viewer.entities.remove(entity);
   satTrackEntities = [];
+}
+
+// Same stroke as the grid-tester arcs. A ground polyline drops the glow, so
+// the desktop line rides the ellipsoid. Phones keep the solid color on the ground.
+function satTrackStroke(color) {
+  const style = arcStyle(color);
+  return {
+    width: style.width,
+    material: style.material,
+    depthFail: style.depthFail,
+    clamp: style.material === color,
+  };
 }
 
 function showSatTrack(rec) {
@@ -7135,20 +7150,29 @@ function showSatTrack(rec) {
       positions.push(Cesium.Cartesian3.fromDegrees(point.lon, point.lat, 0));
     }
     if (positions.length < 2) continue;
-    const entity = viewer.entities.add({
-      polyline: {
-        positions,
-        width: 2,
-        material: color,
-        arcType: Cesium.ArcType.GEODESIC,
-        clampToGround: true,
-      },
-    });
+    const stroke = satTrackStroke(color);
+    const polyline = {
+      positions,
+      width: stroke.width,
+      material: stroke.material,
+      depthFailMaterial: stroke.depthFail,
+      arcType: Cesium.ArcType.GEODESIC,
+    };
+    if (stroke.clamp) polyline.clampToGround = true;
+    const entity = viewer.entities.add({ polyline });
     entity._satTrack = true;
     satTrackEntities.push(entity);
   }
   satTrackNorad = norad;
   satTrackAt = Date.now();
+  satTrackRec = rec;
+}
+
+function restyleSatTrack() {
+  const rec = satTrackRec;
+  if (!rec || !satTrackEntities.length) return;
+  satTrackAt = 0;
+  showSatTrack(rec);
 }
 
 // Passes are timed from the visitor's pin when they have turned location on,
