@@ -418,9 +418,54 @@ body {
   cursor: pointer;
   transform: rotate(-90deg);
 }
-#level-zoom-range { position: static; width: 100%; height: 24px; margin: 0; padding: 0; background: transparent; accent-color: #9fd4e2; cursor: pointer; transform: none; }
-.level-zoom { display: grid; grid-template-columns: 62px auto 1fr auto; align-items: center; gap: 6px; color: var(--dim); font-size: 10px; letter-spacing: 0.08em; }
-.level-zoom b { color: var(--text); font-weight: 500; font-size: 10px; }
+.level-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  gap: 8px;
+  align-items: stretch;
+}
+.level-zoom-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 0;
+}
+.level-zoom-end {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 4px 2px;
+  color: var(--text);
+  background: rgba(8, 14, 20, 0.78);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  cursor: pointer;
+}
+.level-zoom-end:hover { border-color: #9fd4e2; color: #9fd4e2; }
+.level-zoom-end:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
+.level-zoom-track {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#level-zoom-range {
+  position: absolute;
+  width: 128px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  accent-color: #9fd4e2;
+  cursor: pointer;
+  transform: rotate(-90deg);
+}
 .level-rotate .level-tool { min-height: 60px; display: grid; place-items: center; padding: 2px; }
 .level-panel .level-rotate svg { width: 56px; height: 56px; display: block; }
 .level-rotate .rg-arrow { fill: none; stroke: #d7e6ea; stroke-width: 3; stroke-linecap: round; }
@@ -454,6 +499,8 @@ body {
   border: 1px solid #d7e6ea;
   border-radius: 50%;
 }
+#level-zoom-range::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -7px; background: #c5ebf6; }
+#level-zoom-range::-moz-range-thumb { width: 18px; height: 18px; background: #c5ebf6; }
 /* Compact zoom button is phones-only; desktop keeps the orientation panel and current button layout. */
 @media (min-width: 801px) {
   .earth-zoom,
