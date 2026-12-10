@@ -274,7 +274,9 @@
       if (id !== requestId || !on) return;
       busy = false;
       if (!body || !body.ok || !body.image) {
-        showNote("No street photo within 50 m of that point.");
+        showNote(body && body.error === "unavailable"
+          ? "Street photos are not available right now."
+          : "No street photo near that point.");
         return;
       }
       openPhoto(body);
