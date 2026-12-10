@@ -6965,6 +6965,54 @@ function stopSats() {
   }
 }
 
+// Same satellite silhouette the orbit tracker draws: body, panel wings, cell lines.
+// White pixels take the group color. Black lines stay black.
+function satPinCanvas() {
+  if (satPinCanvas.image) return satPinCanvas.image;
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas;
+  const half = size / 2;
+  const shrink = 0.9;
+  const panels = [[6, 25, 13, 14], [45, 25, 13, 14], [19, 30, 4, 4], [41, 30, 4, 4], [23, 21, 18, 22]];
+  const cells = [[10, 25, 1.5, 14], [14.5, 25, 1.5, 14], [48, 25, 1.5, 14], [52.5, 25, 1.5, 14]];
+  ctx.save();
+  ctx.translate(half, half);
+  ctx.scale(shrink, shrink);
+  ctx.translate(-half, -half);
+  ctx.fillStyle = "#000000";
+  ctx.strokeStyle = "#000000";
+  ctx.lineWidth = (2 * 3.5) / shrink;
+  ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
+  ctx.shadowBlur = 10;
+  ctx.beginPath();
+  for (const box of panels) ctx.rect(box[0], box[1], box[2], box[3]);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  for (const box of panels) ctx.fillRect(box[0], box[1], box[2], box[3]);
+  ctx.fillStyle = "#000000";
+  for (const box of cells) ctx.fillRect(box[0], box[1], box[2], box[3]);
+  ctx.restore();
+  satPinCanvas.image = canvas;
+  return canvas;
+}
+
+function satBillboard(rec) {
+  const near = rec.size >= 9 ? 0.56 : rec.size >= 7 ? 0.48 : rec.size >= 6 ? 0.44 : 0.36;
+  const far = rec.size >= 9 ? 0.40 : rec.size >= 7 ? 0.32 : rec.size >= 6 ? 0.28 : 0.24;
+  return {
+    image: satPinCanvas(),
+    color: Cesium.Color.fromCssColorString(rec.color).withAlpha(0.95),
+    scaleByDistance: new Cesium.NearFarScalar(4e5, near, 2.2e7, far),
+    disableDepthTestDistance: Number.POSITIVE_INFINITY,
+  };
+}
+
 function buildSatEntities() {
   const layer = state.live.sats;
   const source = layer.source;
@@ -6997,13 +7045,7 @@ function buildSatEntities() {
       id: rec.id,
       name: rec.name,
       position: new Cesium.ConstantPositionProperty(start),
-      point: {
-        pixelSize: rec.size,
-        color: Cesium.Color.fromCssColorString(rec.color),
-        outlineColor: Cesium.Color.fromCssColorString(MARKER_OUTLINE),
-        outlineWidth: 1,
-        disableDepthTestDistance: Number.POSITIVE_INFINITY,
-      },
+      billboard: satBillboard(rec),
     });
     entity._live = rec;
     rec.entity = entity;
