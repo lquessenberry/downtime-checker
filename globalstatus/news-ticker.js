@@ -65,7 +65,8 @@
     track.style.animation = "none";
     void track.offsetWidth;
     track.style.animation = "";
-    track.style.animationDuration = Math.max(60, count * 3) + "s";
+    // 40 percent slower than the old pace (that one was max(60, count * 3)).
+    track.style.animationDuration = Math.max(100, count * 5) + "s";
     track.style.paddingLeft = "";
   }
 
