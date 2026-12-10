@@ -2760,6 +2760,15 @@ function hookUi() {
   document.getElementById("outage-filter").addEventListener("input", renderOutageList);
   const emergFilter = document.getElementById("airemerg-filter");
   if (emergFilter) emergFilter.addEventListener("input", renderEmergencyList);
+  const aircraftFilter = document.getElementById("aircraft-filter");
+  if (aircraftFilter) aircraftFilter.addEventListener("input", renderAircraftList);
+  const aircraftPhoto = document.getElementById("ac-photo");
+  if (aircraftPhoto) {
+    aircraftPhoto.addEventListener("error", () => {
+      aircraftPhoto.hidden = true;
+      aircraftPhoto.removeAttribute("src");
+    });
+  }
   document.getElementById("outage-close").addEventListener("click", hideOutageCard);
   document.getElementById("hunger-filter").addEventListener("input", renderHungerList);
   document.getElementById("hunger-close").addEventListener("click", hideHungerCard);
@@ -3467,7 +3476,7 @@ function tickClock() {
 }
 
 function setFeedMode(mode) {
-  const allowed = ["outages", "hunger", "stream", "conflicts", "returns", "airemerg"];
+  const allowed = ["outages", "hunger", "stream", "conflicts", "returns", "airemerg", "aircraft"];
   state.feedMode = allowed.includes(mode) ? mode : "outages";
   for (const name of allowed) {
     const pane = document.getElementById(`${name}-pane`);
@@ -3481,6 +3490,11 @@ function setFeedMode(mode) {
   const title = document.getElementById("feed-title");
   if (state.feedMode === "outages") title.textContent = `POWER OUTAGES ${outageListPoints().length}`;
   else if (state.feedMode === "airemerg") title.textContent = `AIRCRAFT EMERGENCIES ${emergencyPoints().length}`;
+  else if (state.feedMode === "aircraft") {
+    title.textContent = `LIVE AIRCRAFT ${aircraftListPoints().length}`;
+    renderAircraftList();
+    if (!(state.aircraftFeed || []).length) pollAircraft().catch((error) => statusLive(error.message || String(error)));
+  }
   else if (state.feedMode === "hunger") title.textContent = `GLOBAL HUNGER ${state.hungerPoints.length}`;
   else if (state.feedMode === "stream") title.textContent = `SCANNERS ${state.streamPoints.length}`;
   else if (state.feedMode === "conflicts") title.textContent = `CONFLICT TRACKER ${state.conflicts.length}`;
@@ -5072,6 +5086,133 @@ function aircraftMatches(point) {
   return true;
 }
 
+function aircraftFlag(reg) {
+  const raw = String(reg || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!raw) return "";
+  const mark = (cc) => String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65);
+  if (raw.startsWith("BH") || raw.startsWith("BK") || raw.startsWith("BL")) return mark("HK");
+  if (raw.startsWith("BM")) return mark("MO");
+  if (/^B\d/.test(raw)) return mark("TW");
+  if (raw.startsWith("B")) return mark("CN");
+  const pairs = [
+    ["A9C", "BH"], ["A4O", "OM"], ["A6", "AE"], ["A7", "QA"],
+    ["VH", "AU"], ["ZK", "NZ"], ["ZL", "NZ"], ["9V", "SG"], ["9M", "MY"], ["9K", "KW"],
+    ["HS", "TH"], ["HL", "KR"], ["JA", "JP"], ["PK", "ID"], ["RP", "PH"], ["VT", "IN"],
+    ["XA", "MX"], ["XB", "MX"], ["XC", "MX"], ["LV", "AR"], ["HK", "CO"], ["OB", "PE"],
+    ["YV", "VE"], ["PP", "BR"], ["PR", "BR"], ["PT", "BR"], ["PU", "BR"],
+    ["CC", "CL"], ["CN", "MA"], ["CS", "PT"], ["CU", "CU"], ["CX", "UY"], ["C6", "BS"],
+    ["EI", "IE"], ["EJ", "IE"], ["PH", "NL"], ["OO", "BE"], ["OE", "AT"], ["OH", "FI"],
+    ["OY", "DK"], ["LN", "NO"], ["SE", "SE"], ["HB", "CH"], ["EC", "ES"], ["TC", "TR"],
+    ["SP", "PL"], ["OK", "CZ"], ["HA", "HU"], ["YR", "RO"], ["UR", "UA"], ["LZ", "BG"],
+    ["SX", "GR"], ["TF", "IS"], ["LX", "LU"], ["SU", "EG"], ["ET", "ET"], ["5Y", "KE"],
+    ["5N", "NG"], ["4X", "IL"], ["HZ", "SA"], ["JY", "JO"], ["ZS", "ZA"], ["RA", "RU"],
+    ["D", "DE"], ["F", "FR"], ["G", "GB"], ["I", "IT"], ["N", "US"], ["C", "CA"],
+  ];
+  for (const pair of pairs) {
+    if (raw.startsWith(pair[0])) return mark(pair[1]);
+  }
+  return "";
+}
+
+function aircraftListPoints() {
+  const rows = [];
+  for (const point of state.live.aircraft.points || []) {
+    if (!point || point.lat == null || point.lon == null) continue;
+    if (!aircraftMatches(point)) continue;
+    rows.push(point);
+  }
+  rows.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")) || String(a.hex || "").localeCompare(String(b.hex || "")));
+  return rows;
+}
+
+function aircraftCell(value) {
+  const text = value == null ? "" : String(value);
+  return text;
+}
+
+function renderAircraftList() {
+  const list = document.getElementById("aircraft-list");
+  if (!list) return;
+  const query = (document.getElementById("aircraft-filter")?.value || "").trim().toLowerCase();
+  const points = aircraftListPoints().filter((point) => {
+    if (!query) return true;
+    const hay = `${point.name || ""} ${point.r || ""} ${point.hex || ""} ${point.t || ""}`.toLowerCase();
+    return hay.includes(query);
+  });
+  list.replaceChildren();
+  if (!points.length) {
+    const empty = document.createElement("p");
+    empty.className = "layer-credit";
+    empty.textContent = (state.aircraftFeed || []).length
+      ? "No aircraft match that filter."
+      : "Waiting for the aircraft feed.";
+    list.append(empty);
+  } else {
+    const table = document.createElement("table");
+    table.className = "air-table";
+    const head = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    for (const label of ["Hex ID", "Callsign", "Type", "Alt (ft)", "Spd (kt)", "Wind D.", "Wind (kt)"]) {
+      const cell = document.createElement("th");
+      cell.textContent = label;
+      headRow.append(cell);
+    }
+    head.append(headRow);
+    table.append(head);
+    const body = document.createElement("tbody");
+    for (const point of points) {
+      const row = document.createElement("tr");
+      row.tabIndex = 0;
+      const call = String(point.name || "").trim();
+      const flag = aircraftFlag(point.r);
+      const alt = point.alt === "ground" ? "0" : aircraftCell(aircraftNumber(point.alt, 0, "")).replace(/[^\d.-]/g, "");
+      const spd = aircraftCell(aircraftNumber(point.gs, 0, "")).replace(/[^\d.-]/g, "");
+      const windDir = point.wd == null || point.wd === "" || !Number.isFinite(Number(point.wd)) ? "" : `${Math.round(Number(point.wd))}°`;
+      const windKt = point.ws == null || point.ws === "" || !Number.isFinite(Number(point.ws)) ? "" : String(Math.round(Number(point.ws)));
+      const values = [
+        String(point.hex || "").toUpperCase(),
+        flag ? `${flag} ${call}` : call,
+        String(point.t || ""),
+        alt,
+        spd,
+        windDir,
+        windKt,
+      ];
+      for (const value of values) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      const open = () => openAircraftFromList(point);
+      row.addEventListener("click", open);
+      row.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open();
+        }
+      });
+      body.append(row);
+    }
+    table.append(body);
+    list.append(table);
+  }
+  if (state.feedMode === "aircraft") {
+    const title = document.getElementById("feed-title");
+    if (title) title.textContent = `LIVE AIRCRAFT ${aircraftListPoints().length}`;
+  }
+}
+
+function openAircraftFromList(point) {
+  if (!point) return;
+  openAircraft(Object.assign({ layer: "aircraft" }, point));
+  if (!state.viewer) return;
+  const lat = Number(point.lat);
+  const lon = Number(point.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const h = Math.max(80000, Math.min(state.viewer.camera.positionCartographic.height, 400000));
+  state.viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(lon, lat, h), duration: 0.9 });
+}
+
 function aircraftVisibleCount(points) {
   let count = 0;
   for (const point of points || []) {
@@ -5105,6 +5246,7 @@ function publishAircraft(points) {
   const total = state.live.aircraft.points.length;
   setCount("aircraft", state.airFilter === "all" ? total : aircraftVisibleCount(state.live.aircraft.points));
   placeLiveLayer("aircraft", state.live.aircraft.points);
+  if (state.feedMode === "aircraft") renderAircraftList();
 }
 
 const SHIP_TILES = "https://ais.openwaters.io/v1/vessels/tiles";
@@ -6638,6 +6780,7 @@ async function openAircraft(item) {
   if (!/^[0-9a-f]{6}$/.test(hex)) return;
   const params = new URLSearchParams();
   if (item.name) params.set("callsign", String(item.name).trim());
+  if (item.r) params.set("reg", String(item.r).trim());
   if (item.lat != null) params.set("lat", String(item.lat));
   if (item.lon != null) params.set("lon", String(item.lon));
   if (item.t) params.set("type", String(item.t));

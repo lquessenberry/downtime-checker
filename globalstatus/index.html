@@ -353,7 +353,7 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261209zm1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261209la1" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261207sub1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261128fix1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
@@ -1625,6 +1625,7 @@
         <button type="button" class="chip" data-feed="conflicts">TRACKER</button>
         <button type="button" class="chip" data-feed="hunger">HUNGER</button>
         <button type="button" class="chip" data-feed="airemerg">EMERGENCIES</button>
+        <button type="button" class="chip" data-feed="aircraft">AIRCRAFT</button>
       </div>
     </div>
     <div id="outages-pane">
@@ -1654,6 +1655,13 @@
         <input id="conflict-filter" type="search" placeholder="Conflict, region, or status" autocomplete="off" />
       </label>
       <div class="feed" id="conflict-list"></div>
+    </div>
+    <div id="aircraft-pane" hidden>
+      <p class="layer-credit">Live aircraft from adsb.lol, ODbL 1.0. Wind is shown when the feed reports it. A row opens that aircraft.</p>
+      <label class="sdr-filter-wrap">
+        <input id="aircraft-filter" type="search" placeholder="Callsign, hex, or type" autocomplete="off" />
+      </label>
+      <div class="feed" id="aircraft-list"></div>
     </div>
     <div id="airemerg-pane" hidden>
       <p class="layer-credit">Squawk 7500 is unlawful interference, 7600 is radio failure, and 7700 is a general emergency. Aircraft positions. adsb.lol, ODbL 1.0. This list is not an official alert.</p>
@@ -1781,6 +1789,6 @@
   <script src="/us-population.js?v=20261201h1"></script>
   <script src="/world-population.js?v=20261205t5"></script>
   <script src="/news-ticker.js?v=20261209nf1"></script>
-  <script src="/cesium.js?v=20261209zm1"></script>
+  <script src="/cesium.js?v=20261209la1"></script>
 </body>
 </html>

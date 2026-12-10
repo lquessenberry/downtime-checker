@@ -350,6 +350,8 @@ function gsa_map_adsb_point($row, $tag)
         'ladd' => (bool) ($flags & 8) || $tag === 'ladd',
         'baro_rate' => $row['baro_rate'] ?? null,
         'seen_pos' => $row['seen_pos'] ?? null,
+        'wd' => is_numeric($row['wd'] ?? null) ? (int) round((float) $row['wd']) : null,
+        'ws' => is_numeric($row['ws'] ?? null) ? (int) round((float) $row['ws']) : null,
         'ts' => (int) round(microtime(true) * 1000),
     );
 }

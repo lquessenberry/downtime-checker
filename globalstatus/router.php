@@ -1855,21 +1855,42 @@ function aircraft_detail($hex, $query)
         }
     }
     // Photos come from PlaneSpotters, not adsb.lol, and do not spend the
-    // 500/day cap. Skip quietly if the photo service is down.
-    $photos = remote_json('https://api.planespotters.net/pub/photos/hex/' . strtoupper($hex));
-    if (is_array($photos) && !empty($photos['photos'][0]) && is_array($photos['photos'][0])) {
-        $photo = $photos['photos'][0];
-        $thumb = $photo['thumbnail_large'] ?? ($photo['thumbnail'] ?? array());
-        $src = is_array($thumb) ? (string) ($thumb['src'] ?? '') : '';
-        if (strpos($src, 'https://') === 0) {
-            $detail['photo'] = array(
-                'src' => $src,
-                'link' => $photo['link'] ?? '',
-                'photographer' => $photo['photographer'] ?? '',
-            );
+    // 500/day cap. A hex miss tries the registration. Skip quietly if the
+    // photo service is down.
+    $detail['photo'] = aircraft_photo_from(remote_json('https://api.planespotters.net/pub/photos/hex/' . strtoupper($hex)));
+    if ($detail['photo'] === null) {
+        $reg = is_array($aircraft) ? strtoupper(trim((string) ($aircraft['r'] ?? ''))) : '';
+        if ($reg === '' && isset($query['reg'])) {
+            $reg = strtoupper(trim((string) $query['reg']));
+        }
+        $reg = preg_replace('/[^A-Z0-9-]/', '', $reg);
+        if ($reg !== '') {
+            $detail['photo'] = aircraft_photo_from(remote_json('https://api.planespotters.net/pub/photos/reg/' . rawurlencode($reg)));
         }
     }
     return $detail;
+}
+
+function aircraft_photo_from($photos)
+{
+    if (!is_array($photos) || empty($photos['photos']) || !is_array($photos['photos'])) {
+        return null;
+    }
+    foreach ($photos['photos'] as $photo) {
+        if (!is_array($photo)) {
+            continue;
+        }
+        $thumb = $photo['thumbnail_large'] ?? ($photo['thumbnail'] ?? array());
+        $src = is_array($thumb) ? (string) ($thumb['src'] ?? '') : '';
+        if (strpos($src, 'https://') === 0) {
+            return array(
+                'src' => $src,
+                'link' => is_string($photo['link'] ?? null) ? $photo['link'] : '',
+                'photographer' => is_string($photo['photographer'] ?? null) ? $photo['photographer'] : '',
+            );
+        }
+    }
+    return null;
 }
 
 function mesh_snapshot()
