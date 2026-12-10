@@ -17,6 +17,7 @@ require $root . '/poll-lib.php';
 require $root . '/community-feed.php';
 require $root . '/live-cams.php';
 require $root . '/street.php';
+require $root . '/airport-wx.php';
 
 // Web requests only. poll-runner.php (cron) loads this file for its functions.
 if (!defined('GSA_RUNNER')) {
@@ -108,6 +109,10 @@ function gsa_http_routes()
     // TRANSPORTATION > FLIGHT DELAYS: FAA NAS Status cache (*/5 cron).
     if ($path === '/api/flight-delays' && $method === 'GET') {
         json_out(200, gsa_fd_snapshot());
+    }
+    // TRANSPORTATION > GLOBAL AIRPORT WEATHER: NOAA METAR and TAF for the box on screen.
+    if ($path === '/api/airport-weather' && $method === 'GET') {
+        json_out(200, gsa_awx_query($_GET));
     }
     // TRANSPORTATION > FAA TFR: FAA temporary flight restrictions cache (*/5 cron).
     if ($path === '/api/faa-tfr' && $method === 'GET') {

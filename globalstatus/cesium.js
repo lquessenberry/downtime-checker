@@ -124,6 +124,8 @@ const state = {
     tfr: false,
     // FLIGHT DELAYS (delays.js): live FAA NAS Status airport delays.
     delays: false,
+    // GLOBAL AIRPORT WEATHER (airport-wx.js): NOAA METAR and TAF for the area on screen.
+    airportwx: false,
     // USA AIR QUALITY (airquality.js): live EPA AirNow monitors + NOAA HMS smoke.
     airquality: false,
     // MILITIAS (militias.js): saved static pin layers, not a live feed.
@@ -169,6 +171,7 @@ const MILITIAS_KEYS = ["militianational", "militiastate", "militialocal", "milit
 const INTERNET_KEYS = ["inetusa", "inetglobal"];
 const TFR_KEYS = ["tfr"];
 const DELAYS_KEYS = ["delays"];
+const AIRPORTWX_KEYS = ["airportwx"];
 const AIRQUALITY_KEYS = ["airquality"];
 const POWERLINES_KEYS = ["powerlines"];
 const PARANORMAL_KEYS = ["ufo", "bigfoot"];
@@ -752,6 +755,13 @@ async function startGlobe() {
   }
   if (window.GsaDelays) {
     window.GsaDelays.init({
+      viewer: () => state.viewer,
+      setCount,
+      statusLive: () => statusLive(),
+    });
+  }
+  if (window.GsaAirportWx) {
+    window.GsaAirportWx.init({
       viewer: () => state.viewer,
       setCount,
       statusLive: () => statusLive(),
@@ -3553,6 +3563,10 @@ function sourceFor(layer) {
     const delaysSource = window.GsaDelays.sourceFor(layer);
     if (delaysSource) return delaysSource;
   }
+  if (window.GsaAirportWx && window.GsaAirportWx.sourceFor) {
+    const airportWxSource = window.GsaAirportWx.sourceFor(layer);
+    if (airportWxSource) return airportWxSource;
+  }
   if (window.GsaAirQuality && window.GsaAirQuality.sourceFor) {
     const aqSource = window.GsaAirQuality.sourceFor(layer);
     if (aqSource) return aqSource;
@@ -3897,6 +3911,9 @@ function setLayer(layer, on, options) {
   if (DELAYS_KEYS.includes(layer) && window.GsaDelays) {
     window.GsaDelays.setActive(layer, state.layers[layer]);
   }
+  if (AIRPORTWX_KEYS.includes(layer) && window.GsaAirportWx) {
+    window.GsaAirportWx.setActive(layer, state.layers[layer]);
+  }
   if (AIRQUALITY_KEYS.includes(layer) && window.GsaAirQuality) {
     window.GsaAirQuality.setActive(layer, state.layers[layer]);
   }
@@ -3986,6 +4003,7 @@ const LAYER_LABEL = {
   inetglobal: "GLOBAL INTERNET OUTAGES",
   tfr: "FAA TFR",
   delays: "FLIGHT DELAYS",
+  airportwx: "GLOBAL AIRPORT WEATHER",
   airquality: "USA AIR QUALITY",
   militianational: "NATIONAL GROUPS",
   militiastate: "STATEWIDE GROUPS",
@@ -4015,7 +4033,7 @@ function setupLegendScroll() {
 function syncMobilePick(just) {
   const line = document.getElementById("mobile-pick");
   if (!line) return;
-  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "airemerg", "ships", "tfr", "delays", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "sky", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
+  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "airemerg", "ships", "tfr", "delays", "airportwx", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "sky", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
   const on = order.filter((key) => layerShown(key));
   if (just && layerShown(just)) {
     const rest = on.filter((key) => key !== just);
@@ -6024,6 +6042,12 @@ function cullAircraftHorizon() {
       if (delaysSource) sources.push(delaysSource);
     }
   }
+  if (window.GsaAirportWx && window.GsaAirportWx.KEYS) {
+    for (const key of window.GsaAirportWx.KEYS) {
+      const airportWxSource = window.GsaAirportWx.sourceFor(key);
+      if (airportWxSource) sources.push(airportWxSource);
+    }
+  }
   // USA AIR QUALITY monitor pins and smoke plumes (plumes carry their center).
   if (window.GsaAirQuality && window.GsaAirQuality.KEYS) {
     for (const key of window.GsaAirQuality.KEYS) {
@@ -6630,6 +6654,9 @@ function liveHtml(item, opts = {}) {
   }
   else if (item.delays && window.GsaDelays) {
     extra = window.GsaDelays.popupHtml(item, opts);
+  }
+  else if (item.airportwx && window.GsaAirportWx) {
+    extra = window.GsaAirportWx.popupHtml(item, opts);
   }
   else if (item.airquality && window.GsaAirQuality) {
     extra = window.GsaAirQuality.popupHtml(item, opts);
@@ -7264,6 +7291,7 @@ function statusLive(error) {
   if (window.GsaInternet) parts.push(...window.GsaInternet.statusParts());
   if (window.GsaTfr) parts.push(...window.GsaTfr.statusParts());
   if (window.GsaDelays) parts.push(...window.GsaDelays.statusParts());
+  if (window.GsaAirportWx) parts.push(...window.GsaAirportWx.statusParts());
   if (window.GsaAirQuality) parts.push(...window.GsaAirQuality.statusParts());
   if (window.GsaPowerLines) parts.push(...window.GsaPowerLines.statusParts());
   if (error) parts.push(error);
