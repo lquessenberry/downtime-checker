@@ -41,14 +41,14 @@
     if (charIndex < current.length) {
       textEl.textContent += current.charAt(charIndex);
       charIndex += 1;
-      setTimeout(typeHeadline, 40);
+      setTimeout(typeHeadline, 60);
     } else {
       setTimeout(function () {
         textEl.textContent = "";
         charIndex = 0;
         index = (index + 1) % headlines.length;
         typeHeadline();
-      }, 2500);
+      }, 3750);
     }
   }
 
