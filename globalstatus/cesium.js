@@ -3795,6 +3795,10 @@ function setLayer(layer, on, options) {
     syncTrafficBars();
   }
   if (layer === "aircraft" && state.layers.aircraft) {
+    if (!wasOn) {
+      setFeedMode("aircraft");
+      setPanel("list");
+    }
     tickAircraft();
     if (!state.aircraftFeed.length) pollAircraft().catch((error) => statusLive(error.message || String(error)));
   }
