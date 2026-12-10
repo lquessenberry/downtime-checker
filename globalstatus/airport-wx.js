@@ -106,27 +106,70 @@
     };
   }
 
-  function viewBox() {
+  // The corners of the picture, not the camera's view rectangle. That rectangle
+  // was a small box around the look point, so a wide photo of the countryside
+  // only drew the few airports at the center.
+  function screenBox() {
     const v = viewer();
     const Cesium = root.Cesium;
-    if (!v || !Cesium) return null;
-    try {
-      const rect = v.camera.computeViewRectangle();
-      if (rect) {
-        const s = Cesium.Math.toDegrees(rect.south);
-        const n = Cesium.Math.toDegrees(rect.north);
-        const w = Cesium.Math.toDegrees(rect.west);
-        const e = Cesium.Math.toDegrees(rect.east);
-        let lonSpan = e - w;
-        if (lonSpan < 0) lonSpan += 360;
-        const latSpan = n - s;
-        if (latSpan > 0 && latSpan <= 12 && lonSpan > 0 && lonSpan <= 14) {
-          wideView = false;
-          return { s, w, n, e };
+    if (!v || !Cesium || !v.scene || !v.scene.canvas) return null;
+    const canvas = v.scene.canvas;
+    const width = canvas.clientWidth || 1;
+    const height = canvas.clientHeight || 1;
+    const hits = [];
+    for (let row = 0; row <= 6; row += 1) {
+      for (let col = 0; col <= 6; col += 1) {
+        let cart = null;
+        try {
+          cart = v.camera.pickEllipsoid(new Cesium.Cartesian2((width * col) / 6, (height * row) / 6), Cesium.Ellipsoid.WGS84);
+        } catch (error) {
+          cart = null;
         }
+        if (!cart) continue;
+        const geo = Cesium.Cartographic.fromCartesian(cart);
+        hits.push({
+          lat: Cesium.Math.toDegrees(geo.latitude),
+          lon: Cesium.Math.toDegrees(geo.longitude),
+        });
       }
-    } catch (error) {
-      /* Fall through to the point under the middle of the map. */
+    }
+    if (hits.length < 4) return null;
+    let south = 90;
+    let north = -90;
+    for (const hit of hits) {
+      if (hit.lat < south) south = hit.lat;
+      if (hit.lat > north) north = hit.lat;
+    }
+    const origin = hits[0].lon;
+    let min = 0;
+    let max = 0;
+    for (const hit of hits) {
+      let delta = hit.lon - origin;
+      while (delta > 180) delta -= 360;
+      while (delta < -180) delta += 360;
+      if (delta < min) min = delta;
+      if (delta > max) max = delta;
+    }
+    const latSpan = north - south;
+    const lonSpan = max - min;
+    if (latSpan <= 0 || lonSpan <= 0) return null;
+    const latPad = Math.max(0.2, latSpan * 0.06);
+    const lonPad = Math.max(0.2, lonSpan * 0.06);
+    return {
+      s: Math.max(-85, south - latPad),
+      n: Math.min(85, north + latPad),
+      w: origin + min - lonPad,
+      e: origin + max + lonPad,
+    };
+  }
+
+  function viewBox() {
+    const box = screenBox();
+    if (box) {
+      let lonSpan = box.e - box.w;
+      if (lonSpan < 0) lonSpan += 360;
+      wideView = box.n - box.s > 10 || lonSpan > 12;
+      return box;
     }
     wideView = true;
     return lookBox();
