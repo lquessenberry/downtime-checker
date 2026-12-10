@@ -487,6 +487,47 @@
     return true;
   }
 
+  // One orbit of the point on the ground under the satellite. Split at the
+  // date line so the line does not streak across the map. The last propagate
+  // puts the record back at `when` for the live pin.
+  function groundTrack(lib, rec, when) {
+    const orbit = orbitOf(rec);
+    if (!lib || !orbit || !when || !rec.satrec) return [];
+    const periodMs = orbit.periodMin * 60 * 1000;
+    if (!Number.isFinite(periodMs) || periodMs < 10 * 60 * 1000 || periodMs > 48 * 3600000) return [];
+    const samples = Math.max(48, Math.min(180, Math.round(orbit.periodMin)));
+    const step = periodMs / samples;
+    const start = when.getTime();
+    const points = [];
+    try {
+      for (let i = 0; i <= samples; i += 1) {
+        const date = new Date(start + i * step);
+        const pv = lib.propagate(rec.satrec, date);
+        const pos = pv && pv.position;
+        if (!pos || !Number.isFinite(pos.x)) continue;
+        const geo = lib.eciToGeodetic(pos, lib.gstime(date));
+        const lat = lib.degreesLat(geo.latitude);
+        const lon = lib.degreesLong(geo.longitude);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+        points.push({ lat, lon });
+      }
+    } finally {
+      try { lib.propagate(rec.satrec, when); } catch (error) { /* the next pin tick restores it */ }
+    }
+    const segments = [];
+    let current = [];
+    for (let i = 0; i < points.length; i += 1) {
+      const prev = points[i - 1];
+      if (prev && Math.abs(points[i].lon - prev.lon) > 180) {
+        if (current.length > 1) segments.push(current);
+        current = [];
+      }
+      current.push(points[i]);
+    }
+    if (current.length > 1) segments.push(current);
+    return segments;
+  }
+
   root.GsaSats = {
     BASE,
     CACHE_KEY,
@@ -500,6 +541,7 @@
     fetchElements,
     buildRecords,
     propagateAll,
+    groundTrack,
     cardHtml,
     patchCard,
   };

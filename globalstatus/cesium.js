@@ -6286,7 +6286,7 @@ function openPickedEntityBody(entity) {
 function isMapPin(entity) {
   const viewer = state.viewer;
   if (!entity || !viewer) return false;
-  if (entity._gsaOrigin || entity.id === "gsa-visitor-origin") return false;
+  if (entity._gsaOrigin || entity.id === "gsa-visitor-origin" || entity._satTrack) return false;
   if (entity._outage || entity._hunger || entity._pin || entity._stream || entity._live || entity._resultIndex != null) return true;
   const sources = viewer.dataSources;
   for (let i = 0; i < sources.length; i += 1) {
@@ -6313,6 +6313,7 @@ function closeMapPopups() {
   pendingUsPopClick = null;
   clearUsPopAnchorStyle();
   for (const popup of document.querySelectorAll("[data-map-popup]")) popup.hidden = true;
+  clearSatTrack();
 }
 
 // COMMUNITY LIVE SDR FEED (GS-58). Points shared from visitors' own radios, merged into
@@ -6461,6 +6462,8 @@ function mergeAmfmCommunity(places, contrib) {
 
 function showLive(item) {
   noteUsPopAnchor(item);
+  // The ground line belongs to the open satellite. Any other card takes it off.
+  if (item && item.layer !== "sats") clearSatTrack();
   if (item.community) {
     fillSelected(liveHtml(item));
     return;
@@ -6471,6 +6474,7 @@ function showLive(item) {
   }
   if (item.layer === "sats" && window.GsaSats && window.GsaSats.cardHtml) {
     fillSelected(window.GsaSats.cardHtml(item, satObserver()));
+    showSatTrack(item);
     return;
   }
   if (item.layer === "airemerg") {
@@ -6969,6 +6973,7 @@ function stopSats() {
     clearInterval(satTimer);
     satTimer = 0;
   }
+  clearSatTrack();
 }
 
 // Same satellite silhouette the orbit tracker draws: body, panel wings, cell lines.
@@ -7081,7 +7086,63 @@ function tickSats() {
   if (selected && selected._live && selected._live.layer === "sats" && box && !box.hidden) {
     const observer = satObserver();
     if (!(window.GsaSats && window.GsaSats.patchCard && window.GsaSats.patchCard(selected._live, observer))) showLive(selected._live);
+    else showSatTrack(selected._live);
   }
+}
+
+// The ground path of the open satellite. One orbit, redrawn about once a minute.
+// Closing the card or turning the layer off removes it. The camera stays put.
+let satTrackNorad = "";
+let satTrackAt = 0;
+let satTrackEntities = [];
+
+function clearSatTrack() {
+  satTrackNorad = "";
+  satTrackAt = 0;
+  const viewer = state.viewer;
+  if (!viewer) {
+    satTrackEntities = [];
+    return;
+  }
+  for (const entity of satTrackEntities) viewer.entities.remove(entity);
+  satTrackEntities = [];
+}
+
+function showSatTrack(rec) {
+  const viewer = state.viewer;
+  if (!viewer || !rec || !window.GsaSats || !window.GsaSats.groundTrack || !window.satellite) return;
+  const norad = String(rec.norad || "");
+  if (satTrackNorad === norad && satTrackEntities.length && Date.now() - satTrackAt < 60000) return;
+  clearSatTrack();
+  let segments = [];
+  try {
+    segments = window.GsaSats.groundTrack(window.satellite, rec, new Date()) || [];
+  } catch (error) {
+    return;
+  }
+  const color = Cesium.Color.fromCssColorString("#9fd4e2").withAlpha(0.92);
+  for (const seg of segments) {
+    if (!seg || seg.length < 2) continue;
+    const positions = [];
+    for (const point of seg) {
+      if (!Number.isFinite(point.lat) || !Number.isFinite(point.lon)) continue;
+      positions.push(Cesium.Cartesian3.fromDegrees(point.lon, point.lat, 0));
+    }
+    if (positions.length < 2) continue;
+    const entity = viewer.entities.add({
+      polyline: {
+        positions,
+        width: 2,
+        material: color,
+        arcType: Cesium.ArcType.GEODESIC,
+        clampToGround: true,
+      },
+    });
+    entity._satTrack = true;
+    satTrackEntities.push(entity);
+  }
+  satTrackNorad = norad;
+  satTrackAt = Date.now();
 }
 
 // Passes are timed from the visitor's pin when they have turned location on,
