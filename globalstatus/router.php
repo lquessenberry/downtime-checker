@@ -695,13 +695,13 @@ function browser_agent()
     return 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 }
 
-function remote_json($url, $post = null)
+function remote_json($url, $post = null, $agent = null)
 {
     if (!function_exists('curl_init')) {
         return null;
     }
     $ch = curl_init($url);
-    $headers = array('Accept: application/json', 'User-Agent: ' . browser_agent());
+    $headers = array('Accept: application/json', 'User-Agent: ' . ($agent ? $agent : browser_agent()));
     curl_setopt_array($ch, array(
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 8,
@@ -1855,9 +1855,11 @@ function aircraft_detail($hex, $query)
         }
     }
     // Photos come from PlaneSpotters, not adsb.lol, and do not spend the
-    // 500/day cap. A hex miss tries the registration. Skip quietly if the
-    // photo service is down.
-    $detail['photo'] = aircraft_photo_from(remote_json('https://api.planespotters.net/pub/photos/hex/' . strtoupper($hex)));
+    // 500/day cap. PlaneSpotters rejects a browser user agent; the contact
+    // URL is required. A hex miss tries the registration. Skip quietly if
+    // the photo service is down.
+    $spotter = 'GlobalStatusApp/1.0 (+https://globalstatus.app)';
+    $detail['photo'] = aircraft_photo_from(remote_json('https://api.planespotters.net/pub/photos/hex/' . strtoupper($hex), null, $spotter));
     if ($detail['photo'] === null) {
         $reg = is_array($aircraft) ? strtoupper(trim((string) ($aircraft['r'] ?? ''))) : '';
         if ($reg === '' && isset($query['reg'])) {
@@ -1865,7 +1867,7 @@ function aircraft_detail($hex, $query)
         }
         $reg = preg_replace('/[^A-Z0-9-]/', '', $reg);
         if ($reg !== '') {
-            $detail['photo'] = aircraft_photo_from(remote_json('https://api.planespotters.net/pub/photos/reg/' . rawurlencode($reg)));
+            $detail['photo'] = aircraft_photo_from(remote_json('https://api.planespotters.net/pub/photos/reg/' . rawurlencode($reg), null, $spotter));
         }
     }
     return $detail;
