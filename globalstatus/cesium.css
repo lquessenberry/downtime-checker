@@ -512,10 +512,12 @@ body {
 html.welcome-pending .earth-spin,
 html.welcome-pending .radius-scope,
 html.welcome-pending .air-filters-toggle,
+html.welcome-pending .measure-tape,
 html.welcome-pending .scope-menu,
 body.welcome-intro .earth-spin,
 body.welcome-intro .radius-scope,
 body.welcome-intro .air-filters-toggle,
+body.welcome-intro .measure-tape,
 body.welcome-intro .scope-menu,
 html.welcome-pending .earth-level,
 body.welcome-open .earth-level,
@@ -1752,22 +1754,27 @@ body.welcome-open .traffic-dock {
   .stage:has(#selected:not([hidden])) .earth-spin,
   .stage:has(#selected:not([hidden])) .radius-scope,
   .stage:has(#selected:not([hidden])) .air-filters-toggle,
+  .stage:has(#selected:not([hidden])) .measure-tape,
   .stage:has(#selected:not([hidden])) .scope-menu,
   .stage:has(#outage-card:not([hidden])) .earth-spin,
   .stage:has(#outage-card:not([hidden])) .radius-scope,
   .stage:has(#outage-card:not([hidden])) .air-filters-toggle,
+  .stage:has(#outage-card:not([hidden])) .measure-tape,
   .stage:has(#outage-card:not([hidden])) .scope-menu,
   .stage:has(#hunger-card:not([hidden])) .earth-spin,
   .stage:has(#hunger-card:not([hidden])) .radius-scope,
   .stage:has(#hunger-card:not([hidden])) .air-filters-toggle,
+  .stage:has(#hunger-card:not([hidden])) .measure-tape,
   .stage:has(#hunger-card:not([hidden])) .scope-menu,
   .stage:has(#conflict-card:not([hidden])) .earth-spin,
   .stage:has(#conflict-card:not([hidden])) .radius-scope,
   .stage:has(#conflict-card:not([hidden])) .air-filters-toggle,
+  .stage:has(#conflict-card:not([hidden])) .measure-tape,
   .stage:has(#conflict-card:not([hidden])) .scope-menu,
   .stage:has(#aircraft-card:not([hidden])) .earth-spin,
   .stage:has(#aircraft-card:not([hidden])) .radius-scope,
   .stage:has(#aircraft-card:not([hidden])) .air-filters-toggle,
+  .stage:has(#aircraft-card:not([hidden])) .measure-tape,
   .stage:has(#aircraft-card:not([hidden])) .scope-menu,
   .stage:has(#selected:not([hidden])) .earth-level,
   .stage:has(#outage-card:not([hidden])) .earth-level,
@@ -1795,6 +1802,7 @@ body.welcome-open .traffic-dock {
   .stage:has(#hz-card:not([hidden])) .earth-spin,
   .stage:has(#hz-card:not([hidden])) .radius-scope,
   .stage:has(#hz-card:not([hidden])) .air-filters-toggle,
+  .stage:has(#hz-card:not([hidden])) .measure-tape,
   .stage:has(#hz-card:not([hidden])) .scope-menu,
   .stage:has(#hz-card:not([hidden])) .earth-level,
   .stage:has(#hz-card:not([hidden])) .level-panel,
@@ -2661,6 +2669,7 @@ body.welcome-open .traffic-dock {
   .stage:has(#effects-hud:not([hidden])) .earth-spin,
   .stage:has(#effects-hud:not([hidden])) .radius-scope,
   .stage:has(#effects-hud:not([hidden])) .air-filters-toggle,
+  .stage:has(#effects-hud:not([hidden])) .measure-tape,
   .stage:has(#effects-hud:not([hidden])) .scope-menu,
   .stage:has(#effects-hud:not([hidden])) .earth-level,
   .stage:has(#effects-hud:not([hidden])) .level-panel,
@@ -2671,6 +2680,7 @@ body.welcome-open .traffic-dock {
   .stage:has(#hz-hud:not([hidden])) .earth-spin,
   .stage:has(#hz-hud:not([hidden])) .radius-scope,
   .stage:has(#hz-hud:not([hidden])) .air-filters-toggle,
+  .stage:has(#hz-hud:not([hidden])) .measure-tape,
   .stage:has(#hz-hud:not([hidden])) .scope-menu,
   .stage:has(#hz-hud:not([hidden])) .earth-level,
   .stage:has(#hz-hud:not([hidden])) .level-panel,
@@ -3442,6 +3452,7 @@ body.welcome-open #open-grid-tester { display: none !important; }
   body:has(.feed-col.is-open) .view-settings { right: calc(108px + min(380px, 42vw) + 12px); }
   body:has(.feed-col.is-open) .radius-scope { right: calc(156px + min(380px, 42vw) + 12px); }
   body:has(.feed-col.is-open) .air-filters-toggle { right: calc(204px + min(380px, 42vw) + 12px); }
+  body:has(.feed-col.is-open) .measure-tape { right: calc(252px + min(380px, 42vw) + 12px); }
   body:has(.feed-col.is-open) .traffic-dock,
   body:has(.feed-col.is-open) .level-panel,
   body:has(.feed-col.is-open) .scope-menu { right: calc(12px + min(380px, 42vw) + 12px); }
@@ -3547,14 +3558,42 @@ body.welcome-open #open-grid-tester { display: none !important; }
 .air-filters-toggle:hover { border-color: #9fd4e2; }
 .air-filters-toggle:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
 .air-filters-toggle[hidden] { display: none; }
+
+/* MEASURING TAPE: one slot left of the airplane button. The icon stays --text even while on. */
+.measure-tape {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 252px;
+  bottom: 16px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  color: var(--text);
+  background: rgba(8, 14, 20, 0.78);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.measure-tape svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.measure-tape:hover,
+.measure-tape[aria-pressed="true"] { border-color: #9fd4e2; }
+.measure-tape:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
+.measure-tape[hidden] { display: none; }
 @media (max-width: 800px) {
   .radius-scope { right: 146px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
   .air-filters-toggle { right: 192px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
+  .measure-tape { right: 238px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
   .traffic-dock { right: 8px; bottom: calc(60px + env(safe-area-inset-bottom)); max-width: calc(100% - 16px); z-index: 25; }
-  /* Five cluster buttons leave less room: keep the Cesium ion logo, drop the attribution link so it cannot sit under the airplane button. */
+  /* The tape is always on the right. Keep the Cesium ion logo, and keep the credit line clear of the buttons. */
+  .cesium-credit-expand-link { display: none !important; }
+  .cesium-widget-credits { max-width: calc(100vw - 288px); overflow: hidden; }
   body:has(#air-filters-toggle:not([hidden])) .cesium-credit-expand-link { display: none !important; }
   body:has(#air-filters-toggle:not([hidden])) .cesium-widget-credits {
-    max-width: calc(100vw - 242px);
+    max-width: calc(100vw - 288px);
     overflow: hidden;
   }
   .scope-menu { right: 8px; bottom: calc(60px + env(safe-area-inset-bottom)); width: min(300px, calc(100vw - 16px)); z-index: 26; }

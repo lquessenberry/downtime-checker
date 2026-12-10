@@ -841,6 +841,7 @@ async function startGlobe() {
   initEarthSpin(viewer);
   initEarthZoom(viewer);
   initGlobeLevelControls(viewer);
+  if (window.GsaMeasure) window.GsaMeasure.attach(viewer);
   dismissBootSplash();
   // Do not pin a hardcoded city. Place the location pin only after a fresh lookup.
   if (window.GsaSearch && window.GsaSearch.locateStartup) {
@@ -855,6 +856,11 @@ async function startGlobe() {
   viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_CLICK);
   const popupClicks = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
   popupClicks.setInputAction((click) => {
+    // Measuring tape owns the click while it is on, including taps on pins.
+    if (window.GsaMeasure && window.GsaMeasure.active() && window.GsaMeasure.addPoint(click.position)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      return;
+    }
     // Cluster click: zoom-to-fit via GsaCluster (cluster.js). Any layer that
     // tags a pick with GsaCluster.tag() gets this automatically.
     if (window.GsaCluster && window.GsaCluster.handleClick && window.GsaCluster.handleClick(click.position, viewer)) {
