@@ -841,6 +841,7 @@ async function startGlobe() {
   initEarthSpin(viewer);
   initEarthZoom(viewer);
   initGlobeLevelControls(viewer);
+  if (window.GsaStreet) window.GsaStreet.attach(viewer);
   if (window.GsaMeasure) window.GsaMeasure.attach(viewer);
   dismissBootSplash();
   // Do not pin a hardcoded city. Place the location pin only after a fresh lookup.
@@ -856,6 +857,11 @@ async function startGlobe() {
   viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_CLICK);
   const popupClicks = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
   popupClicks.setInputAction((click) => {
+    // Street view owns the click while it is on, including taps on pins.
+    if (window.GsaStreet && window.GsaStreet.active() && window.GsaStreet.pick(click.position)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      return;
+    }
     // Measuring tape owns the click while it is on, including taps on pins.
     if (window.GsaMeasure && window.GsaMeasure.active() && window.GsaMeasure.addPoint(click.position)) {
       if (viewer.selectedEntity) viewer.selectedEntity = undefined;

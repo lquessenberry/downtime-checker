@@ -513,11 +513,13 @@ html.welcome-pending .earth-spin,
 html.welcome-pending .radius-scope,
 html.welcome-pending .air-filters-toggle,
 html.welcome-pending .measure-tape,
+html.welcome-pending .street-view,
 html.welcome-pending .scope-menu,
 body.welcome-intro .earth-spin,
 body.welcome-intro .radius-scope,
 body.welcome-intro .air-filters-toggle,
 body.welcome-intro .measure-tape,
+body.welcome-intro .street-view,
 body.welcome-intro .scope-menu,
 html.welcome-pending .earth-level,
 body.welcome-open .earth-level,
@@ -1755,26 +1757,31 @@ body.welcome-open .traffic-dock {
   .stage:has(#selected:not([hidden])) .radius-scope,
   .stage:has(#selected:not([hidden])) .air-filters-toggle,
   .stage:has(#selected:not([hidden])) .measure-tape,
+  .stage:has(#selected:not([hidden])) .street-view,
   .stage:has(#selected:not([hidden])) .scope-menu,
   .stage:has(#outage-card:not([hidden])) .earth-spin,
   .stage:has(#outage-card:not([hidden])) .radius-scope,
   .stage:has(#outage-card:not([hidden])) .air-filters-toggle,
   .stage:has(#outage-card:not([hidden])) .measure-tape,
+  .stage:has(#outage-card:not([hidden])) .street-view,
   .stage:has(#outage-card:not([hidden])) .scope-menu,
   .stage:has(#hunger-card:not([hidden])) .earth-spin,
   .stage:has(#hunger-card:not([hidden])) .radius-scope,
   .stage:has(#hunger-card:not([hidden])) .air-filters-toggle,
   .stage:has(#hunger-card:not([hidden])) .measure-tape,
+  .stage:has(#hunger-card:not([hidden])) .street-view,
   .stage:has(#hunger-card:not([hidden])) .scope-menu,
   .stage:has(#conflict-card:not([hidden])) .earth-spin,
   .stage:has(#conflict-card:not([hidden])) .radius-scope,
   .stage:has(#conflict-card:not([hidden])) .air-filters-toggle,
   .stage:has(#conflict-card:not([hidden])) .measure-tape,
+  .stage:has(#conflict-card:not([hidden])) .street-view,
   .stage:has(#conflict-card:not([hidden])) .scope-menu,
   .stage:has(#aircraft-card:not([hidden])) .earth-spin,
   .stage:has(#aircraft-card:not([hidden])) .radius-scope,
   .stage:has(#aircraft-card:not([hidden])) .air-filters-toggle,
   .stage:has(#aircraft-card:not([hidden])) .measure-tape,
+  .stage:has(#aircraft-card:not([hidden])) .street-view,
   .stage:has(#aircraft-card:not([hidden])) .scope-menu,
   .stage:has(#selected:not([hidden])) .earth-level,
   .stage:has(#outage-card:not([hidden])) .earth-level,
@@ -1803,6 +1810,7 @@ body.welcome-open .traffic-dock {
   .stage:has(#hz-card:not([hidden])) .radius-scope,
   .stage:has(#hz-card:not([hidden])) .air-filters-toggle,
   .stage:has(#hz-card:not([hidden])) .measure-tape,
+  .stage:has(#hz-card:not([hidden])) .street-view,
   .stage:has(#hz-card:not([hidden])) .scope-menu,
   .stage:has(#hz-card:not([hidden])) .earth-level,
   .stage:has(#hz-card:not([hidden])) .level-panel,
@@ -2670,6 +2678,7 @@ body.welcome-open .traffic-dock {
   .stage:has(#effects-hud:not([hidden])) .radius-scope,
   .stage:has(#effects-hud:not([hidden])) .air-filters-toggle,
   .stage:has(#effects-hud:not([hidden])) .measure-tape,
+  .stage:has(#effects-hud:not([hidden])) .street-view,
   .stage:has(#effects-hud:not([hidden])) .scope-menu,
   .stage:has(#effects-hud:not([hidden])) .earth-level,
   .stage:has(#effects-hud:not([hidden])) .level-panel,
@@ -2681,6 +2690,7 @@ body.welcome-open .traffic-dock {
   .stage:has(#hz-hud:not([hidden])) .radius-scope,
   .stage:has(#hz-hud:not([hidden])) .air-filters-toggle,
   .stage:has(#hz-hud:not([hidden])) .measure-tape,
+  .stage:has(#hz-hud:not([hidden])) .street-view,
   .stage:has(#hz-hud:not([hidden])) .scope-menu,
   .stage:has(#hz-hud:not([hidden])) .earth-level,
   .stage:has(#hz-hud:not([hidden])) .level-panel,
@@ -3454,6 +3464,8 @@ body.welcome-open #open-grid-tester { display: none !important; }
   body:has(.feed-col.is-open) .air-filters-toggle { right: calc(204px + min(380px, 42vw) + 12px); }
   body:has(.feed-col.is-open) .measure-tape { right: calc(204px + min(380px, 42vw) + 12px); }
   body:has(.feed-col.is-open):has(#air-filters-toggle:not([hidden])) .measure-tape { right: calc(252px + min(380px, 42vw) + 12px); }
+  body:has(.feed-col.is-open) .street-view { right: calc(252px + min(380px, 42vw) + 12px); }
+  body:has(.feed-col.is-open):has(#air-filters-toggle:not([hidden])) .street-view { right: calc(300px + min(380px, 42vw) + 12px); }
   body:has(.feed-col.is-open) .traffic-dock,
   body:has(.feed-col.is-open) .level-panel,
   body:has(.feed-col.is-open) .scope-menu { right: calc(12px + min(380px, 42vw) + 12px); }
@@ -3585,18 +3597,105 @@ body.welcome-open #open-grid-tester { display: none !important; }
 .measure-tape:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
 .measure-tape[hidden] { display: none; }
 body:has(#air-filters-toggle:not([hidden])) .measure-tape { right: 252px; }
+
+/* STREET VIEW: one slot left of the measuring tape. It shifts with the airplane button so the row stays closed. */
+.street-view {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 252px;
+  bottom: 16px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  color: var(--text);
+  background: rgba(8, 14, 20, 0.78);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.street-view svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.street-view:hover,
+.street-view[aria-pressed="true"] { border-color: #9fd4e2; color: var(--text); }
+.street-view:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
+.street-view[hidden] { display: none; }
+body:has(#air-filters-toggle:not([hidden])) .street-view { right: 300px; }
+.street-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #070b10;
+  touch-action: none;
+}
+.street-stage[hidden] { display: none; }
+.street-stage canvas,
+.street-stage img { width: 100%; height: 100%; display: block; object-fit: contain; background: #070b10; }
+.street-credit,
+.street-hint,
+.street-note {
+  margin: 0;
+  color: #d7e6ea;
+  font: 600 12px "IBM Plex Mono", ui-monospace, monospace;
+}
+.street-credit,
+.street-hint {
+  position: absolute;
+  left: 12px;
+  background: rgba(8, 14, 20, 0.78);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 8px;
+  padding: 6px 8px;
+  pointer-events: none;
+}
+.street-credit { bottom: 72px; }
+.street-hint { bottom: 108px; }
+.street-hint[hidden] { display: none; }
+.street-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  color: #d7e6ea;
+  background: rgba(8, 14, 20, 0.78);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+  font: 600 22px "IBM Plex Mono", ui-monospace, monospace;
+}
+.street-note {
+  position: absolute;
+  right: 12px;
+  bottom: 64px;
+  z-index: 5;
+  max-width: min(320px, calc(100vw - 24px));
+  background: rgba(8, 14, 20, 0.92);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.street-note[hidden] { display: none; }
 @media (max-width: 800px) {
   .radius-scope { right: 146px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
   .air-filters-toggle { right: 192px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
   .measure-tape { right: 192px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
   body:has(#air-filters-toggle:not([hidden])) .measure-tape { right: 238px; }
+  .street-view { right: 238px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 44px; min-height: 44px; z-index: 24; }
+  body:has(#air-filters-toggle:not([hidden])) .street-view { right: 284px; }
+  .street-stage { z-index: 20; }
+  .street-credit { bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .street-hint { bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .street-note { bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 26; }
   .traffic-dock { right: 8px; bottom: calc(60px + env(safe-area-inset-bottom)); max-width: calc(100% - 16px); z-index: 25; }
   /* The tape is always on the right. Keep the Cesium ion logo, and keep the credit line clear of the buttons. */
   .cesium-credit-expand-link { display: none !important; }
-  .cesium-widget-credits { max-width: calc(100vw - 288px); overflow: hidden; }
+  .cesium-widget-credits { max-width: calc(100vw - 334px); overflow: hidden; }
   body:has(#air-filters-toggle:not([hidden])) .cesium-credit-expand-link { display: none !important; }
   body:has(#air-filters-toggle:not([hidden])) .cesium-widget-credits {
-    max-width: calc(100vw - 288px);
+    max-width: calc(100vw - 380px);
     overflow: hidden;
   }
   .scope-menu { right: 8px; bottom: calc(60px + env(safe-area-inset-bottom)); width: min(300px, calc(100vw - 16px)); z-index: 26; }

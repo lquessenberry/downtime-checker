@@ -76,6 +76,7 @@
   }
 
   function begin() {
+    if (root.GsaStreet && root.GsaStreet.active && root.GsaStreet.active()) root.GsaStreet.clear();
     points = [];
     removeDrawn();
     on = true;
