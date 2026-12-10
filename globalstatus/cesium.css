@@ -1146,7 +1146,7 @@ body.welcome-open .traffic-dock {
   display: inline-block;
   white-space: nowrap;
   padding-left: 100%;
-  animation: status-marquee 100s linear infinite;
+  animation: status-marquee 167s linear infinite;
 }
 #status-track a {
   color: inherit;
