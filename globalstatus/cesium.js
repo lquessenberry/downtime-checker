@@ -128,6 +128,8 @@ const state = {
     airportwx: false,
     // GLOBAL UPCOMING LAUNCHES (launches.js): The Space Devs Launch Library, next 30 days.
     launches: false,
+    // GLOBAL MAJOR DAMS (dams.js): saved list of named OpenStreetMap dams, not a live water level.
+    dams: false,
     // USA AIR QUALITY (airquality.js): live EPA AirNow monitors + NOAA HMS smoke.
     airquality: false,
     // MILITIAS (militias.js): saved static pin layers, not a live feed.
@@ -164,7 +166,7 @@ const state = {
 };
 
 // SPACE & WEATHER layer keys (spaceweather.js owns their data and timers).
-const SPACE_KEYS = ["iss", "volcanoes", "disasters", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires"];
+const SPACE_KEYS = ["iss", "volcanoes", "disasters", "radar", "nwsalerts", "rivers", "coastal", "dams", "aurora", "tsunami", "hurricanes", "wildfires"];
 // INFRASTRUCTURE layer keys (infra.js draws them as point primitives, not entities).
 const INFRA_KEYS = ["airports", "bases", "celltowers", "powerplants", "police", "sheriff", "fire", "hospitals"];
 const FIREARMS_KEYS = ["gunsusa", "gunsworld"];
@@ -175,6 +177,7 @@ const TFR_KEYS = ["tfr"];
 const DELAYS_KEYS = ["delays"];
 const AIRPORTWX_KEYS = ["airportwx"];
 const LAUNCHES_KEYS = ["launches"];
+const DAMS_KEYS = ["dams"];
 const AIRQUALITY_KEYS = ["airquality"];
 const POWERLINES_KEYS = ["powerlines"];
 const PARANORMAL_KEYS = ["ufo", "bigfoot"];
@@ -772,6 +775,13 @@ async function startGlobe() {
   }
   if (window.GsaLaunches) {
     window.GsaLaunches.init({
+      viewer: () => state.viewer,
+      setCount,
+      statusLive: () => statusLive(),
+    });
+  }
+  if (window.GsaDams) {
+    window.GsaDams.init({
       viewer: () => state.viewer,
       setCount,
       statusLive: () => statusLive(),
@@ -3584,6 +3594,10 @@ function sourceFor(layer) {
     const launchesSource = window.GsaLaunches.sourceFor(layer);
     if (launchesSource) return launchesSource;
   }
+  if (window.GsaDams && window.GsaDams.sourceFor) {
+    const damsSource = window.GsaDams.sourceFor(layer);
+    if (damsSource) return damsSource;
+  }
   if (window.GsaAirQuality && window.GsaAirQuality.sourceFor) {
     const aqSource = window.GsaAirQuality.sourceFor(layer);
     if (aqSource) return aqSource;
@@ -3935,6 +3949,9 @@ function setLayer(layer, on, options) {
   if (LAUNCHES_KEYS.includes(layer) && window.GsaLaunches) {
     window.GsaLaunches.setActive(layer, state.layers[layer]);
   }
+  if (DAMS_KEYS.includes(layer) && window.GsaDams) {
+    window.GsaDams.setActive(layer, state.layers[layer]);
+  }
   if (AIRQUALITY_KEYS.includes(layer) && window.GsaAirQuality) {
     window.GsaAirQuality.setActive(layer, state.layers[layer]);
   }
@@ -4026,6 +4043,7 @@ const LAYER_LABEL = {
   delays: "FLIGHT DELAYS",
   airportwx: "GLOBAL AIRPORT WEATHER",
   launches: "GLOBAL UPCOMING LAUNCHES",
+  dams: "GLOBAL MAJOR DAMS",
   airquality: "USA AIR QUALITY",
   militianational: "NATIONAL GROUPS",
   militiastate: "STATEWIDE GROUPS",
@@ -6077,6 +6095,13 @@ function cullAircraftHorizon() {
       if (launchesSource) sources.push(launchesSource);
     }
   }
+  // GLOBAL MAJOR DAMS pins.
+  if (window.GsaDams && window.GsaDams.KEYS) {
+    for (const key of window.GsaDams.KEYS) {
+      const damsSource = window.GsaDams.sourceFor(key);
+      if (damsSource) sources.push(damsSource);
+    }
+  }
   // USA AIR QUALITY monitor pins and smoke plumes (plumes carry their center).
   if (window.GsaAirQuality && window.GsaAirQuality.KEYS) {
     for (const key of window.GsaAirQuality.KEYS) {
@@ -6737,6 +6762,9 @@ function liveHtml(item, opts = {}) {
   else if (item.launches && window.GsaLaunches) {
     extra = window.GsaLaunches.popupHtml(item, opts);
   }
+  else if (item.dams && window.GsaDams) {
+    extra = window.GsaDams.popupHtml(item, opts);
+  }
   else if (item.airquality && window.GsaAirQuality) {
     extra = window.GsaAirQuality.popupHtml(item, opts);
   }
@@ -7375,6 +7403,7 @@ function statusLive(error) {
   if (window.GsaDelays) parts.push(...window.GsaDelays.statusParts());
   if (window.GsaAirportWx) parts.push(...window.GsaAirportWx.statusParts());
   if (window.GsaLaunches) parts.push(...window.GsaLaunches.statusParts());
+  if (window.GsaDams) parts.push(...window.GsaDams.statusParts());
   if (window.GsaAirQuality) parts.push(...window.GsaAirQuality.statusParts());
   if (window.GsaPowerLines) parts.push(...window.GsaPowerLines.statusParts());
   if (error) parts.push(error);

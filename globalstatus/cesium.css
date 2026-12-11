@@ -2756,6 +2756,8 @@ body:has(#sdr-listen:not([hidden])) .stage-meta { display: none; }
 .swatch.delays { background: #ff8c1a; box-shadow: 0 0 0 2px #ff2d2d inset; border-radius: 50%; }
 /* GLOBAL UPCOMING LAUNCHES (launches.js): violet pad pin. */
 .swatch.launches { background: #b794f6; box-shadow: 0 0 0 2px #1a1d27 inset; border-radius: 50%; }
+/* GLOBAL MAJOR DAMS (dams.js): sand-gold dam pin. */
+.swatch.dams { background: #e0b567; box-shadow: 0 0 0 2px #1a1d27 inset; border-radius: 50%; }
 .swatch.airportwx { background: #12b76a; box-shadow: 0 0 0 2px #d92d20 inset; border-radius: 50%; }
 
 /* USA AIR QUALITY (airquality.js): AQI green to maroon, with a smoke-gray ring. */
