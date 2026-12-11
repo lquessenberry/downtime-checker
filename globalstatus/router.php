@@ -20,6 +20,7 @@ require $root . '/alpr-lib.php';
 require $root . '/aviation-lib.php';
 require $root . '/street.php';
 require $root . '/airport-wx.php';
+require $root . '/launches.php';
 
 // Web requests only. poll-runner.php (cron) loads this file for its functions.
 if (!defined('GSA_RUNNER')) {
@@ -121,6 +122,10 @@ function gsa_http_routes()
     // TRANSPORTATION > GLOBAL AIRPORT WEATHER: NOAA METAR and TAF for the box on screen.
     if ($path === '/api/airport-weather' && $method === 'GET') {
         json_out(200, gsa_awx_query($_GET));
+    }
+    // SPACE > GLOBAL UPCOMING LAUNCHES: The Space Devs Launch Library 2.3.0, cached 30 minutes.
+    if ($path === '/api/launches' && $method === 'GET') {
+        json_out(200, gsa_launches_snapshot());
     }
     // TRANSPORTATION > FAA TFR: FAA temporary flight restrictions cache (*/5 cron).
     if ($path === '/api/faa-tfr' && $method === 'GET') {
