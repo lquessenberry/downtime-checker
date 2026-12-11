@@ -57,7 +57,7 @@ class FloodData(unittest.TestCase):
         self.assertNotRegex(page, r"\bWorld\b")
         html = INDEX.read_text(encoding="utf-8")
         self.assertIn('data-sim-toggle="flood"', html)
-        self.assertIn("/flood-sim.js?v=20261209fl1", html)
+        self.assertIn("/flood-sim.js?v=20261211fl2", html)
         self.assertIn("/flood-sim.css?v=20261209fl1", html)
         sw = (ROOT / "globalstatus" / "sw.js").read_text(encoding="utf-8")
         self.assertRegex(sw, r'var CACHE = "gs-splash-[^"]+"')
