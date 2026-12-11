@@ -65,7 +65,9 @@ body {
 .pulse-dot.live { background: var(--up); box-shadow: 0 0 0 4px rgba(61, 255, 154, 0.15); }
 .pulse-dot.hot { background: var(--down); box-shadow: 0 0 0 4px rgba(255, 77, 77, 0.18); }
 
-.meters { display: flex; gap: 18px; }
+/* CHECKED / ONLINE / OFFLINE / UPTIME belong to the Grid Tester: hidden unless it is open or a grid pass is on the map. */
+.meters { display: none; gap: 18px; }
+body.grid-tester-active .meters { display: flex; }
 .meter { display: flex; flex-direction: column; min-width: 72px; }
 .meter span { color: var(--dim); font-size: 10px; letter-spacing: 0.12em; }
 .meter strong { font-size: 18px; }
@@ -3352,6 +3354,28 @@ body.welcome-open #open-grid-tester { display: none !important; }
 }
 
 .welcome-row[aria-expanded="true"] .welcome-arrow { color: #9fd4e2; }
+/* Open category in the LAYERS picker: only its category icon tile turns green (splash active-icon
+   style: white icon on #12b76a). A closed category keeps the normal slate tile even when one of its
+   layers is on, so green marks only the category that is actually open. Layer rows are unchanged. */
+.welcome-row.is-category.is-active .welcome-icon,
+.welcome-row.is-category.is-active:hover .welcome-icon,
+.welcome-row.is-category.is-active:focus-visible .welcome-icon {
+  color: var(--dim);
+  background: rgba(120, 190, 210, 0.08);
+  border-color: var(--line);
+}
+.welcome-row.is-category.is-active:hover .welcome-icon,
+.welcome-row.is-category.is-active:focus-visible .welcome-icon { color: var(--text); }
+.welcome-row.is-category[aria-expanded="true"] .welcome-icon,
+.welcome-row.is-category[aria-expanded="true"]:hover .welcome-icon,
+.welcome-row.is-category[aria-expanded="true"]:focus-visible .welcome-icon,
+.welcome-row.is-category.is-active[aria-expanded="true"] .welcome-icon,
+.welcome-row.is-category.is-active[aria-expanded="true"]:hover .welcome-icon,
+.welcome-row.is-category.is-active[aria-expanded="true"]:focus-visible .welcome-icon {
+  color: #fff;
+  background: #12b76a;
+  border-color: #0a5c38;
+}
 /* Open category in the views picker: only the switch pill changes colour, red while off and green
    when that layer is on. Rows, icon tiles and the category header keep the normal dark slate look. */
 .welcome-drop .switch { background: #d92d20; }

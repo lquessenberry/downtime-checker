@@ -30,6 +30,23 @@ class FlatLayersTest(unittest.TestCase):
         self.assertNotIn("rgba(217, 45, 32, 0.12)", css)
         self.assertNotIn("border-left: 3px solid #d92d20", css)
 
+    def test_open_category_icon_tile_is_green(self):
+        css = read("cesium.css")
+        self.assertRegex(css, r'\.welcome-row\.is-category\[aria-expanded="true"\] \.welcome-icon,')
+        block = css.split('.welcome-row.is-category[aria-expanded="true"] .welcome-icon,')[1].split("}")[0]
+        self.assertIn("background: #12b76a;", block)
+        self.assertIn("color: #fff;", block)
+        closed = css.split(".welcome-row.is-category.is-active .welcome-icon,")[1].split("}")[0]
+        self.assertNotIn("#12b76a", closed)
+
+    def test_stats_bar_hidden_unless_grid_tester_active(self):
+        css = read("cesium.css")
+        js = read("cesium.js")
+        self.assertIn(".meters { display: none; gap: 18px; }", css)
+        self.assertIn("body.grid-tester-active .meters { display: flex; }", css)
+        self.assertIn('document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);', js)
+        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261211ci1")
+
     def test_boot_splash_switch_is_red_then_green(self):
         for name in ("index.html", "cesium.css"):
             text = read(name)
@@ -47,9 +64,10 @@ class FlatLayersTest(unittest.TestCase):
         self.assertLess(html.index('id="clock"'), html.index('id="open-categories"'))
 
     def test_versions_bumped(self):
-        self.assertIn('CACHE = "gs-splash-20261211fl1"', read("sw.js"))
+        self.assertIn('CACHE = "gs-splash-20261211ci1"', read("sw.js"))
         html = read("index.html")
-        for asset in ("cesium.css", "extra-layers.css", "welcome.js", "extra-layers.js"):
+        self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261211ci1")
+        for asset in ("extra-layers.css", "welcome.js", "extra-layers.js"):
             self.assertRegex(html, re.escape("/" + asset) + r"\?v=20261211fl1")
 
 
