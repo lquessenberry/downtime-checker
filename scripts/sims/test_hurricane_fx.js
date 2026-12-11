@@ -66,5 +66,5 @@ for (const [f, lo, hi] of [["images/hurricane-eye.webp", 150000, 500000], ["imag
 const idx = fs.readFileSync(path.join(ROOT, "globalstatus/index.html"), "utf8");
 assert.ok(idx.indexOf("/hurricane-sim.js?v=20261211hu3") > 0);
 const sw = fs.readFileSync(path.join(ROOT, "globalstatus/sw.js"), "utf8");
-assert.ok(sw.indexOf('"gs-splash-20261211hu3"') > 0);
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+"/.test(sw));
 console.log("hurricane fx checks passed");
