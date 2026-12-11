@@ -411,28 +411,24 @@
       '<span class="switch" aria-hidden="true"></span></button>';
   }
 
-  // EXTRA LAYERS (extra-layers.js): the sidebar group's sub-groups, each collapsible,
-  // each layer with its own switch (data-welcome-xl). Read from the page like the rest.
+  // EXTRA LAYERS (extra-layers.js): the sidebar group's layers as one flat list, each
+  // layer with its own switch (data-welcome-xl). Read from the page like the rest.
   function xlChoices(p) {
     var group = p.group && document.getElementById(p.group);
     if (!group) return "";
-    var subs = group.querySelectorAll("details.gsx-sub");
+    // Flat list: every layer in the category is shown directly, with no nested
+    // collapsible subcategory (▸) headers. The former subcategory name stays on
+    // each row as data-welcome-sub so the search box can still match it.
+    var buttons = group.querySelectorAll("[data-xl-toggle]");
     var html = "";
-    for (var i = 0; i < subs.length; i += 1) {
-      var buttons = subs[i].querySelectorAll("[data-xl-toggle]");
-      var rows = "";
-      for (var j = 0; j < buttons.length; j += 1) {
-        var key = buttons[j].getAttribute("data-xl-toggle");
-        var nameEl = buttons[j].querySelector(".layer-name");
-        var name = nameEl ? nameEl.textContent.replace(/\s+/g, " ").trim() : key;
-        rows += '<button type="button" class="welcome-xl" data-welcome-xl="' + escText(key) + '" aria-pressed="false" title="' + escText(buttons[j].getAttribute("title") || "") + '">' +
-          '<span class="welcome-layer-name">' + escText(name) + '</span><em class="welcome-xl-count" data-xl-count="' + escText(key) + '">—</em>' +
-          '<span class="switch" aria-hidden="true"></span></button>' +
-          '<div class="gsx-note" data-xl-note="' + escText(key) + '" hidden></div>';
-      }
-      html += '<details class="welcome-xsub" data-welcome-sub="' + escText(subs[i].getAttribute("data-xl-sub")) + '">' +
-        '<summary><span>' + escText(subs[i].getAttribute("data-xl-sub")) + '</span><em>' + buttons.length + '</em>' +
-        subAllSwitch(subs[i].getAttribute("data-xl-sub"), buttons.length) + '</summary>' + rows + '</details>';
+    for (var j = 0; j < buttons.length; j += 1) {
+      var key = buttons[j].getAttribute("data-xl-toggle");
+      var nameEl = buttons[j].querySelector(".layer-name");
+      var name = nameEl ? nameEl.textContent.replace(/\s+/g, " ").trim() : key;
+      html += '<button type="button" class="welcome-xl" data-welcome-xl="' + escText(key) + '" data-welcome-sub="' + escText(buttons[j].getAttribute("data-xl-sub") || "") + '" aria-pressed="false" title="' + escText(buttons[j].getAttribute("title") || "") + '">' +
+        '<span class="welcome-layer-name">' + escText(name) + '</span><em class="welcome-xl-count" data-xl-count="' + escText(key) + '">—</em>' +
+        '<span class="switch" aria-hidden="true"></span></button>' +
+        '<div class="gsx-note" data-xl-note="' + escText(key) + '" hidden></div>';
     }
     return html;
   }
@@ -497,8 +493,9 @@
       var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc], [data-welcome-cat-all], [data-lc-allusa]");
       for (j = 0; j < layers.length; j += 1) {
         var sub = layers[j].closest(".welcome-xsub");
+        var subName = (sub && sub.getAttribute("data-welcome-sub")) || layers[j].getAttribute("data-welcome-sub") || "";
         var subText = (head && head.querySelector("em") && head.querySelector("em").textContent) || "";
-        var hay = (layers[j].textContent + " " + catName + " " + subText + " " + (sub ? sub.getAttribute("data-welcome-sub") : "") + " " + (layers[j].getAttribute("title") || "")).toLowerCase();
+        var hay = (layers[j].textContent + " " + catName + " " + subText + " " + subName + " " + (layers[j].getAttribute("title") || "")).toLowerCase();
         var ok = words.every(function (w) { return hay.indexOf(w) !== -1; });
         layers[j].classList.toggle("welcome-hide", !ok);
         if (ok) hits += 1;

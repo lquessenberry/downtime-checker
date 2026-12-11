@@ -1,0 +1,57 @@
+"""Static checks for the flat LAYERS picker, open-category switch colours, boot splash
+switches and the icon-only desktop header. Offline: reads files in globalstatus/ only."""
+import re
+import unittest
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[2] / "globalstatus"
+
+
+def read(name):
+    return (SITE / name).read_text(encoding="utf-8")
+
+
+class FlatLayersTest(unittest.TestCase):
+    def test_no_nested_subcategory_markup(self):
+        extra = read("extra-layers.js")
+        welcome = read("welcome.js")
+        self.assertNotIn('class: "gsx-sub"', extra)
+        self.assertNotIn("welcome-xsub", welcome.split("function xlChoices")[1].split("function applyFilter")[0])
+        self.assertNotIn("<summary><span>' + escText(subs", welcome)
+
+    def test_former_subcategory_stays_searchable(self):
+        self.assertIn('data-xl-sub="${esc(L.sub', read("extra-layers.js"))
+        self.assertIn('data-welcome-sub="', read("welcome.js"))
+
+    def test_open_category_only_switch_is_coloured(self):
+        css = read("cesium.css")
+        self.assertIn(".welcome-drop .switch { background: #d92d20; }", css)
+        self.assertIn(".layer-group[open] .switch { background: #d92d20; }", css)
+        self.assertNotIn("rgba(217, 45, 32, 0.12)", css)
+        self.assertNotIn("border-left: 3px solid #d92d20", css)
+
+    def test_boot_splash_switch_is_red_then_green(self):
+        for name in ("index.html", "cesium.css"):
+            text = read(name)
+            self.assertRegex(text, r"#boot-layers \.bl-switch \{[^}]*background: #d92d20")
+            self.assertRegex(text, r"#boot-layers \.bl-row\.on \.bl-switch \{ background: #12b76a; \}")
+
+    def test_desktop_header_uses_icon_buttons(self):
+        html = read("index.html")
+        css = read("cesium.css")
+        self.assertIn('title="Quick views"', html)
+        self.assertIn('title="Copy link"', html)
+        desktop = css.split("@media (min-width: 801px)")[-1]
+        self.assertIn(".views-open { display: none; }", desktop)
+        self.assertNotIn("#open-views-mobile, #reset-mobile, #copy-link-mobile { display: none; }", css)
+        self.assertLess(html.index('id="clock"'), html.index('id="open-categories"'))
+
+    def test_versions_bumped(self):
+        self.assertIn('CACHE = "gs-splash-20261211fl1"', read("sw.js"))
+        html = read("index.html")
+        for asset in ("cesium.css", "extra-layers.css", "welcome.js", "extra-layers.js"):
+            self.assertRegex(html, re.escape("/" + asset) + r"\?v=20261211fl1")
+
+
+if __name__ == "__main__":
+    unittest.main()
