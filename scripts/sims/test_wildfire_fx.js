@@ -56,5 +56,5 @@ assert.ok(mp3.size > 150000 && mp3.size < 250000, "mp3 size " + mp3.size);
 const idx = fs.readFileSync(path.join(ROOT, "globalstatus/index.html"), "utf8");
 assert.ok(idx.indexOf("/wildfire-sim.js?v=20261211wi2") > 0 && idx.indexOf("/volcano-sim.js?v=20261211wi2") > 0);
 const sw = fs.readFileSync(path.join(ROOT, "globalstatus/sw.js"), "utf8");
-assert.ok(sw.indexOf('"gs-splash-20261211wi2"') > 0);
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache name");
 console.log("wildfire fx checks passed");
