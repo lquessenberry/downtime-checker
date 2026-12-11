@@ -99,6 +99,12 @@
       freshness: "This page re-reads the server about every 30 minutes while the layer is on. The server checks the schedule about every 30 minutes.",
       limits: "Dates can slip, and some launches only have a day or a month. A launch with no pad location is counted and not drawn. This is the schedule, not the launch sites layer."
     },
+    dams: {
+      shows: "Named dams around the Global, from a saved list of OpenStreetMap places. Each card shows the name, and the height or river when the map has it.",
+      provider: "OpenStreetMap contributors",
+      freshness: "This is a saved list, not a live feed. It was pulled once and is not refreshed on a visit.",
+      limits: "Dams without a name and weirs are left out, and OpenStreetMap does not map every dam. It does not show a water level or whether a dam is safe. This is not the dam break simulator."
+    },
     iss: {
       shows: "Where the International Space Station is.",
       provider: "wheretheiss.at",
