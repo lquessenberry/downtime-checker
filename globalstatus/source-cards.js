@@ -93,6 +93,12 @@
       freshness: "The page reloads when the map moves. The server keeps each area for about 10 minutes.",
       limits: "A wide view shows the center of the map. Zoom in for airports farther out. This is not flight delays or the airport list."
     },
+    launches: {
+      shows: "Rocket launches planned for the next 30 days, with the rocket, the provider, the pad and the time in UTC.",
+      provider: "The Space Devs Launch Library",
+      freshness: "This page re-reads the server about every 30 minutes while the layer is on. The server checks the schedule about every 30 minutes.",
+      limits: "Dates can slip, and some launches only have a day or a month. A launch with no pad location is counted and not drawn. This is the schedule, not the launch sites layer."
+    },
     iss: {
       shows: "Where the International Space Station is.",
       provider: "wheretheiss.at",
