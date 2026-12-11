@@ -409,7 +409,7 @@
     });
     ui.go.addEventListener("click", runAtAim);
     ui.play.addEventListener("click", function () { if (st.playing) pause(); else play(); });
-    ui.reset.addEventListener("click", function () { pause(); seek(0); });
+    ui.reset.addEventListener("click", function () { pause(); if (snd) snd.stop(); seek(0); });
     ui.scrub.addEventListener("input", function () { pause(); seek(Number(ui.scrub.value) / 1000); });
     ui.hud.addEventListener("click", function (e) {
       var sp = e.target.closest("[data-sim-speed]");
@@ -419,8 +419,17 @@
     });
     ui.results.addEventListener("click", openResults);
     ui.clear.addEventListener("click", clearMap);
-    $("hu-close").addEventListener("click", function () { st.hudClosed = true; });
-    ui.reopen.addEventListener("click", function () { st.hudClosed = false; });
+    // Closing the panel pauses the storm, stops the sound and lifts the picture.
+    $("hu-close").addEventListener("click", function () {
+      st.hudClosed = true;
+      st.playing = false;
+      FX.hidden = true;
+      if (snd) snd.stop();
+      fxClear();
+      renderHud();
+    });
+    ui.reopen.addEventListener("click", function () { st.hudClosed = false; FX.hidden = false; fxUpdate(); renderHud(); });
+    snd = ui.sound({ id: "hu", src: HURRICANE_SOUND, label: "Storm sound", storageKey: "gsa-hurricane-sound", buttonId: "hu-sound", volume: 0.85, isPlaying: function () { return Boolean(st.on && st.run && st.playing); } });
     var method = document.createElement("button");
     method.type = "button";
     method.id = "hu-method";
@@ -498,6 +507,7 @@
     ui.play.textContent = st.playing ? "Pause" : "Play";
     ui.play.setAttribute("aria-pressed", st.playing ? "true" : "false");
     paintReadout();
+    soundSync();
   }
   function paintReadout() {
     if (!ui) return;
@@ -510,7 +520,8 @@
     var frac = surgeFraction(st.hour);
     ui.readout.textContent = clockText(st.hour) + ", water at " + Math.round(frac * 100) + " percent of the peak";
     if (document.activeElement !== ui.scrub) ui.scrub.value = String(Math.round(((st.hour - T0) / (T1 - T0)) * 1000));
-    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(liveCounts(), st.run.popStatus);
+    var counts = liveCounts();
+    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(counts, st.run.popStatus, { note: liveNote(counts) });
   }
   function clearFlood() {
     if (root.GsaFloodGrid && root.GsaFloodGrid.clear) {
@@ -526,6 +537,8 @@
     st.busy = false;
     st.lastPaint = -1;
     clearEnts();
+    fxClear();
+    if (snd) snd.stop();
     clearFlood();
     if (ui) ui.hideCard();
     renderHud();
@@ -535,7 +548,7 @@
     clearEnts();
     var C = root.Cesium;
     var at = st.aim;
-    if (!at || !C) return;
+    if (!at || !C) { fxUpdate(); return; }
     var back = destPoint(at.lon, at.lat, st.heading + 180, 28);
     var ahead = destPoint(at.lon, at.lat, st.heading, 18);
     addEnt({
@@ -559,8 +572,254 @@
       point: { pixelSize: 4, color: color("#2f6fed", 0.01), disableDepthTestDistance: Number.POSITIVE_INFINITY }
     });
     if (origin) origin._hu = "origin";
+    fxUpdate();
     requestRender();
   }
+
+  // ------------------------------------------------------------------ storm picture
+  // Will's two animated pictures, as transparent sprite sheets flipped on
+  // BillboardCollections (the tornado, volcano and wildfire way: no new engine, no 3D tiles).
+  // The hurricane eye travels the approach track at the forward speed, reaching the coast at
+  // landfall while the surge rises, then moves inland and fades. The wind-whipped trees stand
+  // at the landfall coast, mostly to the right of the track where the water is highest, and
+  // come in as the storm nears. Picture only: the surge heights, inland reach, elevation grid
+  // and casualty shares are not touched, and no wind damage is added.
+  var EYE_SHEET = "/images/hurricane-eye.webp?v=20261211hu2";
+  var WIND_SHEET = "/images/hurricane-winds.webp?v=20261211hu2";
+  var FX = {
+    eye: null, wind: null, eyeFrames: [], winds: [], hidden: false, pre: null, pose: null, flip: false,
+    eyeSheet: { src: EYE_SHEET, FW: 354, FH: 271, N: 37, urls: null, flipped: null, loading: false, failed: false },
+    windSheet: { src: WIND_SHEET, FW: 298, FH: 168, N: 25, urls: null, loading: false, failed: false },
+    eyeOn: -1, eyeFps: 6, windFps: 4, idx: 0, eyePx: 0, windPx: 0, camH: 0, mpp: 0, W: 3
+  };
+  function loadSheet(sh) {
+    if (sh.urls || sh.loading || sh.failed || typeof Image === "undefined") return;
+    sh.loading = true;
+    var img = new Image();
+    img.onload = function () {
+      sh.loading = false;
+      var n = Math.max(1, Math.round(img.naturalWidth / sh.FW));
+      sh.FH = img.naturalHeight; sh.N = n;
+      var urls = [], flipped = [];
+      for (var i = 0; i < n; i += 1) {
+        var c = document.createElement("canvas");
+        c.width = sh.FW; c.height = sh.FH;
+        var g = c.getContext("2d");
+        g.drawImage(img, i * sh.FW, 0, sh.FW, sh.FH, 0, 0, sh.FW, sh.FH);
+        urls.push(c);
+        if (sh === FX.eyeSheet) {
+          // South of the equator a hurricane turns the other way, so the eye is mirrored there.
+          var m = document.createElement("canvas");
+          m.width = sh.FW; m.height = sh.FH;
+          var mg = m.getContext("2d");
+          mg.translate(sh.FW, 0); mg.scale(-1, 1);
+          mg.drawImage(c, 0, 0);
+          flipped.push(m);
+        }
+      }
+      sh.urls = urls;
+      if (flipped.length) sh.flipped = flipped;
+      if (st.on && st.run) fxUpdate();
+    };
+    img.onerror = function () { sh.loading = false; sh.failed = true; };
+    img.src = sh.src;
+  }
+  function fxEnsure(flip) {
+    var v = viewer();
+    var C = root.Cesium;
+    if (!v || !C) return false;
+    if (FX.eye && FX.flip !== flip) fxClear();
+    if (FX.eye) return true;
+    var es = FX.eyeSheet, ws = FX.windSheet;
+    if (!es.urls || !ws.urls) { loadSheet(es); loadSheet(ws); return false; }
+    FX.flip = flip;
+    FX.wind = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
+    FX.eye = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
+    var f, s, urls = flip ? es.flipped : es.urls;
+    FX.eyeFrames = [];
+    for (f = 0; f < es.N; f += 1) {
+      FX.eyeFrames.push(FX.eye.add({ id: { _huFx: "eye" }, image: urls[f], show: false, sizeInMeters: true,
+        width: 1000 * es.FW / es.FH, height: 1000, disableDepthTestDistance: Number.POSITIVE_INFINITY }));
+    }
+    FX.eyeOn = -1;
+    FX.winds = [];
+    for (s = 0; s < FX.W; s += 1) {
+      var frames = [];
+      for (f = 0; f < ws.N; f += 1) {
+        frames.push(FX.wind.add({ id: { _huFx: "wind" }, image: ws.urls[f], show: false, sizeInMeters: true,
+          width: 1000 * ws.FW / ws.FH, height: 1000, verticalOrigin: C.VerticalOrigin.BOTTOM,
+          disableDepthTestDistance: Number.POSITIVE_INFINITY }));
+      }
+      FX.winds.push({ frames: frames, on: -1 });
+    }
+    // Size is set every frame from the camera (the tornado pattern), so both pictures keep
+    // their real-world size and shrink with the globe as the camera zooms out.
+    if (!FX.pre) FX.pre = v.scene.preRender.addEventListener(function () { fxLayout(); });
+    return true;
+  }
+  function fxClear() {
+    var v = viewer();
+    if (v) {
+      if (FX.eye) { try { v.scene.primitives.remove(FX.eye); } catch (e) {} }
+      if (FX.wind) { try { v.scene.primitives.remove(FX.wind); } catch (e2) {} }
+    }
+    if (FX.pre) { try { FX.pre(); } catch (e3) {} FX.pre = null; }
+    FX.eye = null; FX.wind = null; FX.eyeFrames = []; FX.winds = []; FX.eyeOn = -1; FX.pose = null;
+    FX.eyePx = 0; FX.windPx = 0;
+    requestRender();
+  }
+  function fxActive() {
+    return Boolean(st.on && st.run && st.aim && !FX.hidden && (st.playing || st.hour > T0));
+  }
+  // Zoom sizing, the tornado pattern: real-world meters, a small pixel floor at city and
+  // regional zoom that falls with distance past 100 km, hidden at 1,500-2,000 km.
+  var FX_TAPER_M = 100000, FX_HIDE_0 = 1500000, FX_HIDE_1 = 2000000;
+  function fxMpp(pos) {
+    var v = viewer(), C = root.Cesium, mpp = 0;
+    try { mpp = v.camera.getPixelSize(new C.BoundingSphere(pos, 1), v.canvas.clientWidth, v.canvas.clientHeight); } catch (e) {}
+    return mpp > 0 ? mpp : 0;
+  }
+  function fxCamHeight() {
+    var v = viewer(), C = root.Cesium, h = 0;
+    try { h = C.Cartographic.fromCartesian(v.camera.position).height; } catch (e) {}
+    return h > 0 ? h : 0;
+  }
+  function fxFloor(minPx, camH) {
+    if (!(camH > 0) || camH <= FX_TAPER_M) return minPx;
+    if (camH >= FX_HIDE_1) return 0;
+    // Past 100 km the floor falls with distance, so the picture never gets bigger than the globe around it.
+    return minPx * FX_TAPER_M / camH;
+  }
+  function fxDistFade(px, camH) {
+    if (camH >= FX_HIDE_1 || px <= 2) return 0;
+    if (px < 8) return (px - 2) / 6;
+    if (camH >= FX_HIDE_0) {
+      var u = Math.min(1, (camH - FX_HIDE_0) / (FX_HIDE_1 - FX_HIDE_0));
+      return 1 - u * u * (3 - 2 * u);
+    }
+    return 1;
+  }
+  function smooth(a, b, x) {
+    var u = clamp((x - a) / (b - a), 0, 1);
+    return u * u * (3 - 2 * u);
+  }
+  function fxLayout() {
+    var pose = FX.pose, C = root.Cesium;
+    if (!pose || !FX.eye || !C) return;
+    var camH = fxCamHeight();
+    var es = FX.eyeSheet, ws = FX.windSheet;
+    // Eye: one frame shown at a time.
+    var mpp = fxMpp(pose.eyePos);
+    FX.mpp = mpp; FX.camH = camH;
+    var real = mpp > 0 ? pose.eyeM / mpp : 0;
+    var px = Math.max(real, fxFloor(40, camH));
+    var fade = fxDistFade(px, camH);
+    var drawH = mpp > 0 ? px * mpp : pose.eyeM;
+    if (FX.eyeOn >= 0 && FX.eyeOn !== pose.eyeFrame && FX.eyeFrames[FX.eyeOn]) FX.eyeFrames[FX.eyeOn].show = false;
+    FX.eyeOn = pose.eyeFrame;
+    var b = FX.eyeFrames[pose.eyeFrame];
+    if (b) {
+      b.show = fade > 0 && pose.eyeAlpha > 0.01;
+      b.position = pose.eyePos;
+      // Billboard sizes are packed into 16 bits, so a storm 100+ km across would wrap.
+      // The billboard stays 1 km tall and scale carries the real size.
+      b.width = 1000 * es.FW / es.FH;
+      b.height = 1000;
+      b.scale = drawH / 1000;
+      b.color = C.Color.WHITE.withAlpha(fade * pose.eyeAlpha);
+    }
+    FX.eyePx = b && b.show ? px : 0;
+    // Wind-whipped trees at the landfall coast.
+    var windPx = 0;
+    for (var i = 0; i < FX.winds.length; i += 1) {
+      var site = FX.winds[i], sp = pose.winds[i];
+      var wb = site.frames[sp.frame];
+      if (site.on >= 0 && site.on !== sp.frame) site.frames[site.on].show = false;
+      site.on = sp.frame;
+      var m2 = fxMpp(sp.pos);
+      var realW = m2 > 0 ? sp.worldH / m2 : 0;
+      var pxW = Math.max(realW, fxFloor(26 * sp.k, camH));
+      var fadeW = fxDistFade(pxW, camH);
+      var hW = m2 > 0 ? pxW * m2 : sp.worldH;
+      wb.show = fadeW > 0 && pose.windAlpha > 0.01;
+      wb.position = sp.pos;
+      wb.width = 1000 * ws.FW / ws.FH;
+      wb.height = 1000;
+      wb.scale = hW / 1000;
+      wb.color = C.Color.WHITE.withAlpha(fadeW * pose.windAlpha);
+      if (i === 0 && wb.show) windPx = pxW;
+    }
+    FX.windPx = windPx;
+  }
+  function eyeKmAlong(hour) {
+    // Distance of the eye from the landfall point along the track: forward speed times hours.
+    return st.speedMph * MILE_KM * hour;
+  }
+  function fxUpdate() {
+    if (!fxActive()) { if (FX.eye) fxClear(); return; }
+    var C = root.Cesium;
+    var at = st.aim;
+    if (!fxEnsure(at.lat < 0)) return;
+    var now = performance.now();
+    var tick = Math.floor((now / 1000) * FX.eyeFps);
+    if (!st.playing && FX.idx) tick = FX.idx;
+    FX.idx = tick;
+    var es = FX.eyeSheet, ws = FX.windSheet;
+    var cat = catById(st.cat);
+    var h = st.hour;
+    var km = eyeKmAlong(h);
+    var p = km >= 0 ? destPoint(at.lon, at.lat, st.heading, km) : destPoint(at.lon, at.lat, st.heading + 180, -km);
+    var after = Math.max(0, h) / T1;
+    // Picture size only: a bigger category draws a bigger storm (about 75 to 135 km across
+    // the cloud bands, the eye itself roughly a third of that). It fades over land.
+    var eyeM = (60 + 15 * cat.id) * 1000 * (1 - 0.2 * after);
+    var eyeAlpha = 0.82 * smooth(T0 - 0.01, T0 + 1.2, h) * (1 - 0.65 * after);
+    var wfps = Math.floor((now / 1000) * FX.windFps);
+    if (!st.playing && FX.widx) wfps = FX.widx;
+    FX.widx = wfps;
+    var windAlpha = smooth(-5, -1.5, h) * (1 - 0.25 * after);
+    var winds = [], cross = [0, 12, 24], ks = [0.8, 1, 1.15];
+    for (var s = 0; s < FX.W; s += 1) {
+      var inland = destPoint(at.lon, at.lat, st.heading, 2 + s * 1.5);
+      var q = destPoint(inland.lon, inland.lat, st.heading + 90, cross[s]);
+      winds.push({ pos: C.Cartesian3.fromDegrees(q.lon, q.lat), worldH: (2500 + 600 * cat.id) * ks[s], k: ks[s], frame: (wfps + s * 9) % ws.N });
+    }
+    FX.pose = {
+      eyePos: C.Cartesian3.fromDegrees(p.lon, p.lat, 3000), eyeM: eyeM, eyeAlpha: eyeAlpha, eyeFrame: tick % es.N,
+      eyeKm: km, winds: winds, windAlpha: windAlpha
+    };
+    fxLayout();
+    requestRender();
+  }
+
+  // ------------------------------------------------------------------ storm sound
+  var HURRICANE_SOUND = "/sounds/hurricane-storm.mp3?v=20261211hu2";
+  var snd = null;
+  function soundSync() {
+    if (!snd) return;
+    snd.sync(Boolean(st.on && st.run && st.playing && !FX.hidden));
+  }
+  function evacText() {
+    return st.evac >= 0.9 ? "Ordered evacuation (90%)" : st.evac >= 0.5 ? "Partial evacuation (50%)" : "No evacuation";
+  }
+  function liveNote(counts) {
+    if (!st.run) return "";
+    var cat = catById(st.cat);
+    var frac = surgeFraction(st.hour);
+    var km = eyeKmAlong(st.hour);
+    var note = "Hour " + (st.hour > 0 ? "+" : "") + st.hour.toFixed(1) + " (" + clockText(st.hour) + "). Cat " + cat.id + ", ";
+    if (km < -0.5) note += "eye about " + Math.round(-km) + " km offshore";
+    else if (km > 0.5) note += "eye about " + Math.round(km) + " km inland";
+    else note += "eye at the coast";
+    note += ", moving " + st.speedMph + " mph toward " + Math.round(st.heading) % 360 + "°. ";
+    note += "Surge " + (st.surgeM * frac).toFixed(1) + " m of " + st.surgeM.toFixed(1) + " m peak (" + Math.round(frac * 100) + "%)";
+    if (counts && counts.landAreaKm2 > 0) note += ", water on about " + Math.round(counts.landAreaKm2).toLocaleString("en-US") + " km² of land";
+    note += ". " + evacText() + (st.evac > 0
+      ? ": deaths use the people who remain; buildings are unchanged."
+      : ": choose Partial or Ordered to see deaths fall and displaced rise.");
+    return note;
+  }
+
   function groundAt(position) {
     var v = viewer();
     var C = root.Cesium;
@@ -629,6 +888,7 @@
           var nowFlood = liveFlood();
           if (nowFlood) paintDepth(nowFlood.depth);
         }
+        fxUpdate();
         renderHud();
       }
       last = now;
@@ -643,11 +903,12 @@
     ensureLoop();
     renderHud();
   }
-  function pause() { st.playing = false; renderHud(); }
+  function pause() { st.playing = false; fxUpdate(); renderHud(); }
   function seek(f) {
     st.hour = T0 + clamp(f, 0, 1) * (T1 - T0);
     var nowFlood = liveFlood();
     if (nowFlood) paintDepth(nowFlood.depth);
+    fxUpdate();
     renderHud();
     if (st.playing) ensureLoop();
   }
@@ -747,6 +1008,7 @@
       rows += C.row("People exposed", C.fmt(counts.people)) +
         C.row("Deaths, low–high", C.range(counts.deathsLo, counts.deathsHi)) +
         C.row("Deaths, likely", C.fmt(counts.deathsLikely)) +
+        C.row("Death rate", C.pctRange(counts)) +
         C.row("Injured", C.range(counts.injuredLo, counts.injuredHi)) +
         C.row("Displaced", C.range(counts.displacedLo, counts.displacedHi)) +
         C.row("Buildings destroyed", C.range(counts.destroyedLo, counts.destroyedHi)) +
@@ -760,7 +1022,9 @@
     st.hudClosed = true;
     var evac = st.evac >= 0.9 ? "An ordered evacuation is on, so deaths use the people who remain. Buildings are unchanged." : st.evac >= 0.5 ? "A partial evacuation is on, so deaths use the people who remain. Buildings are unchanged." : "No evacuation is on.";
     var note = "<p>" + evac + "</p><p>Wind and rain are not added. The water is one surge surface that falls inland. Levees, seawalls, and tide gates are not in the elevation. Earlier hours use the average density of the full surge footprint.</p>";
-    ui.showCard("Full results", "#2f6fed", "<dl class=\"hz-facts\">" + factRows(liveCounts()) + "</dl>" + note);
+    var counts = liveCounts();
+    var top = '<div class="hz-counter">' + root.GsaSimCommon.counterHtml(counts, st.run.popStatus, { note: liveNote(counts) }) + "</div>";
+    ui.showCard("Full results", "#2f6fed", top + "<dl class=\"hz-facts\">" + factRows(counts) + "</dl>" + note);
   }
   function openMethod() {
     if (!ui) return;
@@ -813,6 +1077,7 @@
       if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) { try { root.GsaMap.setLayer("effects", false); } catch (e2) {} }
       st.on = true;
       st.hudClosed = false;
+      FX.hidden = false;
       try { bindDrag(); } catch (eDrag) { /* the panel still opens if the globe canvas is not ready */ }
       loadData();
       renderHud();
@@ -824,6 +1089,8 @@
       st.grid = null;
       st.busy = false;
       clearEnts();
+      fxClear();
+      if (snd) snd.stop();
       clearFlood();
       if (ui) ui.hideCard();
       renderHud();
@@ -871,7 +1138,23 @@
     hideHud: hideHud, ownsPick: ownsPick, handleClick: handleClick,
     model: model,
     setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; st.snapNote = "Set from the test."; draw(); renderHud(); },
-    seek: seek, play: play, pause: pause
+    seek: seek, play: play, pause: pause,
+    debug: function () {
+      var eyeShown = 0, windShown = 0;
+      FX.eyeFrames.forEach(function (b) { if (b.show) eyeShown += 1; });
+      FX.winds.forEach(function (site) { site.frames.forEach(function (b) { if (b.show) windShown += 1; }); });
+      var eye = null;
+      try {
+        if (FX.pose) {
+          var c = root.Cesium.Cartographic.fromCartesian(FX.pose.eyePos);
+          eye = { lon: root.Cesium.Math.toDegrees(c.longitude), lat: root.Cesium.Math.toDegrees(c.latitude), km: Math.round(FX.pose.eyeKm) };
+        }
+      } catch (e) {}
+      return { playing: st.playing, hour: st.hour, fx: Boolean(FX.eye), fxHidden: FX.hidden, eyeShown: eyeShown, windShown: windShown,
+        eye: eye, eyePx: Math.round(FX.eyePx || 0), windPx: Math.round(FX.windPx || 0), fxCamH: Math.round(FX.camH || 0),
+        eyeMeters: Math.round((FX.eyePx || 0) * (FX.mpp || 0)), flip: FX.flip,
+        soundPlaying: Boolean(snd && snd.playing()), soundMuted: Boolean(snd && snd.muted()) };
+    }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { mount(); });
   else mount();
