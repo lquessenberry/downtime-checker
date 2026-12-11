@@ -431,7 +431,7 @@
     });
     ui.go.addEventListener("click", runAtAim);
     ui.play.addEventListener("click", function () { if (st.playing) pause(); else play(); });
-    ui.reset.addEventListener("click", function () { pause(); seek(0); });
+    ui.reset.addEventListener("click", function () { pause(); if (snd) snd.stop(); seek(0); });
     ui.scrub.addEventListener("input", function () { pause(); seek(Number(ui.scrub.value) / 1000); });
     ui.hud.addEventListener("click", function (e) {
       var sp = e.target.closest("[data-sim-speed]");
@@ -446,12 +446,23 @@
       st.hour = 0;
       st.aim = null;
       clearEnts();
+      fxClear();
+      if (snd) snd.stop();
       if (ui) ui.hideCard();
       renderHud();
       requestRender();
     });
-    $("wf-close").addEventListener("click", function () { st.hudClosed = true; });
-    ui.reopen.addEventListener("click", function () { st.hudClosed = false; });
+    // Closing the panel pauses the fire, stops the sound and lifts the picture.
+    $("wf-close").addEventListener("click", function () {
+      st.hudClosed = true;
+      st.playing = false;
+      FX.hidden = true;
+      if (snd) snd.stop();
+      fxClear();
+      renderHud();
+    });
+    ui.reopen.addEventListener("click", function () { st.hudClosed = false; FX.hidden = false; draw(); renderHud(); });
+    snd = ui.sound({ id: "wf", src: WILDFIRE_SOUND, label: "Fire sound", storageKey: "gsa-wildfire-sound", buttonId: "wf-sound", volume: 0.85, isPlaying: function () { return Boolean(st.on && st.run && st.playing); } });
     var method = document.createElement("button");
     method.type = "button";
     method.id = "wf-method";
@@ -529,6 +540,7 @@
     ui.play.textContent = st.playing ? "Pause" : "Play";
     ui.play.setAttribute("aria-pressed", st.playing ? "true" : "false");
     paintReadout();
+    soundSync();
   }
   function paintReadout() {
     if (!ui) return;
@@ -541,7 +553,7 @@
     var ell = ellipseAt(st.run.rate, st.hour);
     ui.readout.textContent = st.hour.toFixed(1) + " h, about " + Math.round(ell.acres).toLocaleString("en-US") + " acres";
     if (document.activeElement !== ui.scrub) ui.scrub.value = String(Math.round(timeFrac() * 1000));
-    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(liveCounts(), st.run.popStatus);
+    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(liveCounts(), st.run.popStatus, { note: liveNote() });
   }
   function liveCounts() {
     var run = st.run;
@@ -566,7 +578,7 @@
     clearEnts();
     var C = root.Cesium;
     var at = origin();
-    if (!at || !C) return;
+    if (!at || !C) { fxUpdate(); return; }
     var rate = st.run ? st.run.rate : currentRate();
     var hours = st.run ? st.hour : st.hours;
     var ell = ellipseAt(rate, hours);
@@ -595,8 +607,257 @@
       point: { pixelSize: 14, color: color("#d7e6ea", 1), outlineColor: color("#0b1218", 1), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY }
     });
     if (handle) handle._wf = "handle";
+    fxUpdate();
     requestRender();
   }
+
+  // ------------------------------------------------------------------ fire and smoke picture
+  // Will's animated flames, as one transparent sprite sheet (31 frames, black keyed out),
+  // plus a drawn charcoal smoke plume. Frames are flipped on BillboardCollections (the
+  // tornado and volcano way, no new engine, no 3D tiles). Flames sit along the burning
+  // edge of the ellipse, biggest at the head; the smoke rises and drifts downwind. It
+  // follows the playhead and never changes the spread rate or the ellipse.
+  var FLAME_SHEET = "/images/wildfire-flames.webp?v=20261211wi2";
+  var FX = { flame: null, smoke: null, fl: [], sm: [], N: 31, FW: 335, FH: 254, SW: 128, S: 13, P: 18, fps: 6,
+    idx: -1, hidden: false, pre: null, pose: null, urls: null, puffUrls: null, loading: false, failed: false,
+    smokeT: 0, lastNow: 0, px: 0, smokePx: 0, camH: 0, mpp: 0 };
+  function seeded(seed) {
+    var x = seed >>> 0;
+    return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+  }
+  function loadSheet() {
+    if (FX.urls || FX.loading || FX.failed || typeof Image === "undefined") return;
+    FX.loading = true;
+    var img = new Image();
+    img.onload = function () {
+      FX.loading = false;
+      var n = Math.max(1, Math.round(img.naturalWidth / FX.FW));
+      FX.FH = img.naturalHeight; FX.N = n;
+      var urls = [];
+      for (var i = 0; i < n; i += 1) {
+        var c = document.createElement("canvas");
+        c.width = FX.FW; c.height = FX.FH;
+        c.getContext("2d").drawImage(img, i * FX.FW, 0, FX.FW, FX.FH, 0, 0, FX.FW, FX.FH);
+        // One data URL per frame, so every flame on the edge shares the same texture.
+        urls.push(c.toDataURL("image/png"));
+      }
+      FX.urls = urls;
+      if (st.on && st.run) draw();
+    };
+    img.onerror = function () { FX.loading = false; FX.failed = true; };
+    img.src = FLAME_SHEET;
+  }
+  function bakePuffs() {
+    var W = FX.SW, out = [], rnd = seeded(5531);
+    for (var v = 0; v < 3; v += 1) {
+      var c = document.createElement("canvas");
+      c.width = W; c.height = W;
+      var g = c.getContext("2d");
+      for (var i = 0; i < 9; i += 1) {
+        var ang = rnd() * Math.PI * 2, d = rnd() * W * 0.18, r = W * (0.18 + rnd() * 0.16);
+        var x = W / 2 + Math.cos(ang) * d, y = W / 2 + Math.sin(ang) * d;
+        var gr = g.createRadialGradient(x - r * 0.2, y - r * 0.25, r * 0.1, x, y, r);
+        gr.addColorStop(0, "rgba(104,112,120,0.9)");
+        gr.addColorStop(0.5, "rgba(58,66,74,0.72)");
+        gr.addColorStop(1, "rgba(30,36,42,0)");
+        g.fillStyle = gr;
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      }
+      out.push(c.toDataURL("image/png"));
+    }
+    return out;
+  }
+  function fxEnsure() {
+    var v = viewer();
+    var C = root.Cesium;
+    if (!v || !C || FX.flame) return Boolean(FX.flame);
+    if (!FX.urls) { loadSheet(); return false; }
+    if (!FX.puffUrls) FX.puffUrls = bakePuffs();
+    // Smoke first so the flames draw over it.
+    FX.smoke = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
+    FX.flame = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
+    var rnd = seeded(733), s, f, j;
+    FX.sm = [];
+    for (j = 0; j < FX.P; j += 1) {
+      FX.sm.push({
+        ph: j / FX.P, sx: rnd() * 2 - 1, rot: rnd() * Math.PI * 2,
+        bb: FX.smoke.add({ id: { _wfFx: "smoke" }, image: FX.puffUrls[j % 3], show: false, sizeInMeters: true, width: 1000, height: 1000,
+          rotation: rnd() * Math.PI * 2, disableDepthTestDistance: Number.POSITIVE_INFINITY })
+      });
+    }
+    FX.fl = [];
+    for (s = 0; s < FX.S; s += 1) {
+      var frames = [];
+      for (f = 0; f < FX.N; f += 1) {
+        frames.push(FX.flame.add({ id: { _wfFx: "flame" }, image: FX.urls[f], show: false, sizeInMeters: true, width: 1000 * FX.FW / FX.FH, height: 1000,
+          verticalOrigin: C.VerticalOrigin.BOTTOM, disableDepthTestDistance: Number.POSITIVE_INFINITY }));
+      }
+      FX.fl.push({ frames: frames, on: -1 });
+    }
+    // Size is set every frame from the camera (like the tornado funnel), so the
+    // fire keeps its real-world size and shrinks as the camera zooms out.
+    if (!FX.pre) FX.pre = v.scene.preRender.addEventListener(function () { fxLayout(); });
+    return true;
+  }
+  function fxClear() {
+    var v = viewer();
+    if (v) {
+      if (FX.flame) { try { v.scene.primitives.remove(FX.flame); } catch (e) {} }
+      if (FX.smoke) { try { v.scene.primitives.remove(FX.smoke); } catch (e2) {} }
+    }
+    if (FX.pre) { try { FX.pre(); } catch (e3) {} FX.pre = null; }
+    FX.flame = null; FX.smoke = null; FX.fl = []; FX.sm = []; FX.idx = -1; FX.pose = null; FX.px = 0; FX.smokePx = 0;
+    requestRender();
+  }
+  function fxActive() {
+    return Boolean(st.on && st.run && !FX.hidden && (st.playing || st.hour > 0));
+  }
+  // Zoom sizing, the tornado pattern: real-world meters up close, a small pixel floor at
+  // city and regional zoom that falls with distance past 100 km and hides at 1,500-2,000 km.
+  var FX_TAPER_M = 100000, FX_HIDE_0 = 1500000, FX_HIDE_1 = 2000000;
+  function fxMpp(pos) {
+    var v = viewer(), C = root.Cesium, mpp = 0;
+    try { mpp = v.camera.getPixelSize(new C.BoundingSphere(pos, 1), v.canvas.clientWidth, v.canvas.clientHeight); } catch (e) {}
+    return mpp > 0 ? mpp : 0;
+  }
+  function fxCamHeight() {
+    var v = viewer(), C = root.Cesium, h = 0;
+    try { h = C.Cartographic.fromCartesian(v.camera.position).height; } catch (e) {}
+    return h > 0 ? h : 0;
+  }
+  function fxFloor(minPx, camH) {
+    if (!(camH > 0) || camH <= FX_TAPER_M) return minPx;
+    if (camH >= FX_HIDE_1) return 0;
+    // Past 100 km the floor falls with distance, so the picture never gets bigger than the globe around it.
+    return minPx * FX_TAPER_M / camH;
+  }
+  function fxDistFade(px, camH) {
+    if (camH >= FX_HIDE_1 || px <= 2) return 0;
+    if (px < 8) return (px - 2) / 6;
+    if (camH >= FX_HIDE_0) {
+      var u = Math.min(1, (camH - FX_HIDE_0) / (FX_HIDE_1 - FX_HIDE_0));
+      return 1 - u * u * (3 - 2 * u);
+    }
+    return 1;
+  }
+  function perimeterAt(at, windDeg, ell, phiDeg) {
+    var phi = phiDeg * Math.PI / 180;
+    var x = ell.offsetKm + ell.aKm * Math.cos(phi);
+    var y = ell.bKm * Math.sin(phi);
+    var dist = Math.sqrt(x * x + y * y);
+    if (dist < 1e-4) return { lon: at.lon, lat: at.lat };
+    return destPoint(at.lon, at.lat, windDeg + Math.atan2(y, x) * 180 / Math.PI, dist);
+  }
+  function fxLayout() {
+    var pose = FX.pose, C = root.Cesium;
+    if (!pose || !FX.flame || !C) return;
+    var mpp = fxMpp(pose.headPos), camH = fxCamHeight();
+    FX.mpp = mpp; FX.camH = camH;
+    if (!FX.off) FX.off = new C.Cartesian2(0, 0);
+    var headPx = 0, i, j;
+    for (i = 0; i < FX.fl.length; i += 1) {
+      var site = FX.fl[i], sp = pose.sites[i];
+      var b = site.frames[sp.frame];
+      if (site.on >= 0 && site.on !== sp.frame) site.frames[site.on].show = false;
+      site.on = sp.frame;
+      var real = mpp > 0 ? sp.worldH / mpp : 0;
+      var px = Math.max(real, fxFloor(26 * sp.k, camH));
+      var fade = fxDistFade(px, camH);
+      if (i === pose.head) headPx = fade > 0 ? px : 0;
+      var drawH = mpp > 0 ? px * mpp : sp.worldH;
+      b.show = fade > 0;
+      b.position = sp.pos;
+      b.width = drawH * FX.FW / FX.FH;
+      b.height = drawH;
+      // The sheet is cropped so the base of the flames is the bottom edge: it stands on the edge point.
+      b.color = C.Color.WHITE.withAlpha(fade * pose.fade);
+    }
+    var smokePx = 0;
+    for (j = 0; j < FX.sm.length; j += 1) {
+      var p = FX.sm[j], q = pose.puffs[j], bb = p.bb;
+      var realS = mpp > 0 ? q.worldM / mpp : 0;
+      var pxS = Math.max(realS, fxFloor(26 * (0.5 + q.u), camH));
+      var fadeS = fxDistFade(pxS, camH);
+      if (j === 0) smokePx = fadeS > 0 ? pxS : 0;
+      var sz = mpp > 0 ? pxS * mpp : q.worldM;
+      bb.show = fadeS > 0 && q.alpha > 0.01;
+      bb.position = q.pos;
+      bb.width = sz;
+      bb.height = sz;
+      bb.color = new C.Color(q.tint, q.tint * 0.97, q.tint * 0.95, q.alpha * fadeS * pose.fade);
+    }
+    FX.px = headPx; FX.smokePx = smokePx;
+  }
+  function fxUpdate() {
+    if (!fxActive()) { if (FX.flame) fxClear(); return; }
+    var C = root.Cesium;
+    var run = st.run;
+    var at = { lon: run.lon, lat: run.lat };
+    if (!fxEnsure()) return;
+    var now = performance.now();
+    if (st.playing && FX.lastNow) FX.smokeT += Math.min(0.1, (now - FX.lastNow) / 1000) * 0.07;
+    FX.lastNow = st.playing ? now : 0;
+    var idx = Math.floor((now / 1000) * FX.fps) % FX.N;
+    if (!st.playing && FX.idx >= 0) idx = FX.idx;
+    FX.idx = idx;
+    var ell = ellipseAt(run.rate, st.hour);
+    var wind = run.windDeg;
+    var fuelK = clamp(0.7 + run.rate.flameFt / 25, 0.7, 1.5);
+    // Picture size only: flames scale with the outline so a big fire reads as big.
+    var flameM = clamp(800 + ell.bKm * 1000 * 0.9, 800, 12000) * fuelK;
+    var sites = [], head = 0, s;
+    for (s = 0; s < FX.S; s += 1) {
+      var phi = -150 + s * (300 / (FX.S - 1));
+      if (Math.abs(phi) < 1e-6) head = s;
+      var k = 0.45 + 0.55 * Math.pow((1 + Math.cos(phi * Math.PI / 180)) / 2, 1.5);
+      var pt = perimeterAt(at, wind, ell, phi);
+      sites.push({ pos: C.Cartesian3.fromDegrees(pt.lon, pt.lat), worldH: flameM * k, k: k, frame: (idx + s * 7) % FX.N });
+    }
+    var hp = perimeterAt(at, wind, ell, 0);
+    var calm = run.windMph < 0.5;
+    var L = calm ? 2 : clamp(5 + ell.lengthKm, 5, 90);
+    var Hmax = 2500 + 4000 * Math.min(1, ell.areaKm2 / 200);
+    var size0 = 1.2 + L * 0.12;
+    var puffs = [];
+    for (var j = 0; j < FX.sm.length; j += 1) {
+      var p = FX.sm[j];
+      var u = (p.ph + FX.smokeT) % 1;
+      var c = destPoint(hp.lon, hp.lat, wind, u * L);
+      var side = destPoint(c.lon, c.lat, wind + 90, p.sx * (ell.bKm * 0.5 + u * L * 0.18));
+      var alpha = 0.72 * Math.min(1, u / 0.08) * (u > 0.75 ? (1 - u) / 0.25 : 1);
+      puffs.push({ u: u, pos: C.Cartesian3.fromDegrees(side.lon, side.lat, 200 + u * Hmax), worldM: (0.6 + 2.2 * u) * size0 * 1000, alpha: alpha, tint: 0.78 + 0.22 * u });
+    }
+    FX.pose = { sites: sites, head: head, headPos: sites[head].pos, puffs: puffs, fade: st.hour >= run.hours && !st.playing ? 0.85 : 1 };
+    fxLayout();
+    requestRender();
+  }
+
+  // ------------------------------------------------------------------ fire sound
+  var WILDFIRE_SOUND = "/sounds/wildfire-burn.mp3?v=20261211wi2";
+  var snd = null;
+  function soundSync() {
+    if (!snd) return;
+    snd.sync(Boolean(st.on && st.run && st.playing && !FX.hidden));
+  }
+  function liveNote() {
+    var run = st.run;
+    if (!run) return "";
+    var f = timeFrac();
+    var ell = ellipseAt(run.rate, st.hour);
+    var fuel = fuelById(run.fuel);
+    var note = "Hour " + st.hour.toFixed(1) + " of " + run.hours + ". ";
+    if (ell.forwardKm > 0.05) {
+      note += (ell.circle ? "The edge is " : "The head is ") + ell.forwardKm.toFixed(1) + " km " + (ell.circle ? "out" : "downwind") +
+        ", about " + Math.round(ell.acres).toLocaleString("en-US") + " acres (" + ell.areaKm2.toFixed(ell.areaKm2 < 10 ? 1 : 0) + " km²) burned";
+    } else note += "The fire is just starting";
+    note += f >= 1 ? " (full outline). " : " and is still spreading. ";
+    note += fuel.name + ", wind " + run.windMph + " mph toward " + Math.round(run.windDeg) % 360 + "°, " + run.rate.chainsPerHour.toFixed(1) + " chains/hour. ";
+    note += run.warned
+      ? "Warned: deaths are lower and more people are displaced."
+      : "No warning: switch on Warned to see deaths fall and displaced rise.";
+    return note;
+  }
+
   function groundAt(position) {
     var v = viewer();
     var C = root.Cesium;
@@ -660,6 +921,7 @@
     st.run = run;
     st.hour = 0;
     st.playing = false;
+    FX.hidden = false;
     draw();
     renderHud();
     lookup(run);
@@ -726,6 +988,7 @@
     if (!st.run) return;
     if (st.hour >= st.run.hours) st.hour = 0;
     st.playing = true;
+    FX.hidden = false;
     ensureLoop();
     renderHud();
   }
@@ -755,6 +1018,7 @@
       rows += C.row("People exposed", C.fmt(counts.people)) +
         C.row("Deaths, low–high", C.range(counts.deathsLo, counts.deathsHi)) +
         C.row("Deaths, likely", C.fmt(counts.deathsLikely)) +
+        C.row("Death rate", C.pctRange(counts)) +
         C.row("Injured", C.range(counts.injuredLo, counts.injuredHi)) +
         C.row("Displaced", C.range(counts.displacedLo, counts.displacedHi)) +
         C.row("Buildings destroyed", C.range(counts.destroyedLo, counts.destroyedHi)) +
@@ -768,7 +1032,9 @@
     st.hudClosed = true;
     var note = "<p>" + (st.run.warned ? "A warning is on, so the death range is lower and more people are counted as displaced." : "No warning is on.") + "</p>";
     note += "<p>The outline is a surface fire only. Spotting, crown fire, and fire moving from building to building are not modelled. A long run keeps the same fuel and wind the whole time, which a real fire does not.</p>";
-    ui.showCard("Full results", "#e08a3c", "<dl class=\"hz-facts\">" + factRows(st.run, liveCounts()) + "</dl>" + note);
+    var counts = liveCounts();
+    var top = '<div class="hz-counter">' + root.GsaSimCommon.counterHtml(counts, st.run.popStatus, { note: liveNote() }) + "</div>";
+    ui.showCard("Full results", "#e08a3c", top + "<dl class=\"hz-facts\">" + factRows(st.run, counts) + "</dl>" + note);
   }
   function openMethod() {
     if (!ui) return;
@@ -796,6 +1062,7 @@
       if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) { try { root.GsaMap.setLayer("effects", false); } catch (e2) {} }
       st.on = true;
       st.hudClosed = false;
+      FX.hidden = false;
       bindDrag();
       loadData();
       renderHud();
@@ -805,6 +1072,8 @@
       st.run = null;
       st.aim = null;
       clearEnts();
+      fxClear();
+      if (snd) snd.stop();
       if (ui) ui.hideCard();
       renderHud();
     }
@@ -847,7 +1116,15 @@
     hideHud: hideHud, ownsPick: ownsPick, handleClick: handleClick,
     model: root.GsaWildfireModel,
     setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; draw(); renderHud(); },
-    seek: seek, play: play, pause: pause
+    seek: seek, play: play, pause: pause,
+    debug: function () {
+      var shown = 0;
+      FX.fl.forEach(function (site) { site.frames.forEach(function (b) { if (b.show) shown += 1; }); });
+      return { playing: st.playing, hour: st.hour, fx: Boolean(FX.flame), fxFrame: FX.idx, fxHidden: FX.hidden, flamesShown: shown,
+        fxPx: Math.round(FX.px || 0), smokePx: Math.round(FX.smokePx || 0), fxCamH: Math.round(FX.camH || 0), fxMeters: Math.round((FX.px || 0) * (FX.mpp || 0)),
+        atlas: (function () { try { var t = FX.flame._textureAtlas.texture; return t.width + "x" + t.height; } catch (e) { return ""; } })(),
+        soundPlaying: Boolean(snd && snd.playing()), soundMuted: Boolean(snd && snd.muted()) };
+    }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { mount(); });
   else mount();
