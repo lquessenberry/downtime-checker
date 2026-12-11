@@ -29,6 +29,17 @@
   // [west, south, east, north] in degrees for each view.
   var VIEW_US = [-127, 22, -65, 51];
   var VIEW_WORLD = [-168, -48, 150, 72]; // the site's normal startup framing
+  // Map presets. "Global" uses the site's normal framing. The others frame one region.
+  var REGIONS = [
+    { id: "global", name: "Global", rect: VIEW_WORLD },
+    { id: "americas", name: "Americas", rect: [-170, -56, -30, 75] },
+    { id: "europe", name: "Europe", rect: [-25, 34, 45, 72] },
+    { id: "mena", name: "MENA", rect: [-18, 12, 63, 43] },
+    { id: "asia", name: "Asia", rect: [60, -12, 155, 75] },
+    { id: "africa", name: "Africa", rect: [-20, -36, 52, 38] },
+    { id: "oceania", name: "Oceania", rect: [110, -48, 180, 5] },
+    { id: "latin-america", name: "Latin America", rect: [-118, -56, -34, 33] },
+  ];
   var I = {
     nuke: '<path d="M 5.01 10.74 L 4.75 10.63 L 4.51 10.51 L 4.29 10.37 L 4.11 10.21 L 3.97 10.03 L 3.86 9.74 L 3.88 9.43 L 3.95 9.21 L 4.07 9.00 L 4.23 8.80 L 4.42 8.60 L 4.56 8.42 L 4.57 8.14 L 4.59 7.87 L 4.62 7.60 L 4.67 7.33 L 4.73 7.06 L 4.80 6.79 L 4.88 6.53 L 4.98 6.27 L 4.89 5.94 L 4.80 5.69 L 4.74 5.44 L 4.73 5.09 L 4.82 4.78 L 4.94 4.61 L 5.11 4.47 L 5.32 4.36 L 5.56 4.28 L 5.82 4.23 L 6.11 4.20 L 6.34 4.15 L 6.55 3.94 L 6.76 3.75 L 6.98 3.56 L 7.21 3.38 L 7.45 3.21 L 7.69 3.04 L 7.95 2.89 L 8.21 2.74 L 8.33 2.55 L 8.42 2.28 L 8.53 2.04 L 8.67 1.82 L 8.83 1.64 L 9.02 1.51 L 9.23 1.42 L 9.57 1.39 L 9.81 1.44 L 10.06 1.53 L 10.31 1.66 L 10.56 1.81 L 10.78 1.91 L 11.08 1.87 L 11.39 1.84 L 11.69 1.82 L 12.00 1.82 L 12.31 1.82 L 12.61 1.84 L 12.92 1.87 L 13.22 1.91 L 13.44 1.81 L 13.69 1.66 L 13.94 1.53 L 14.19 1.44 L 14.43 1.39 L 14.77 1.42 L 14.98 1.51 L 15.17 1.64 L 15.33 1.82 L 15.47 2.04 L 15.58 2.28 L 15.67 2.55 L 15.79 2.74 L 16.05 2.89 L 16.31 3.04 L 16.55 3.21 L 16.79 3.38 L 17.02 3.56 L 17.24 3.75 L 17.45 3.94 L 17.66 4.15 L 17.89 4.20 L 18.18 4.23 L 18.44 4.28 L 18.68 4.36 L 18.89 4.47 L 19.06 4.61 L 19.18 4.78 L 19.27 5.09 L 19.26 5.44 L 19.20 5.69 L 19.11 5.94 L 19.00 6.18 L 19.09 6.44 L 19.17 6.71 L 19.25 6.97 L 19.31 7.24 L 19.36 7.51 L 19.40 7.78 L 19.43 8.05 L 19.44 8.33 L 19.58 8.60 L 19.77 8.80 L 19.93 9.00 L 20.05 9.21 L 20.12 9.43 L 20.14 9.74 L 20.03 10.03 L 19.89 10.21 L 19.71 10.37 L 19.49 10.51 L 19.25 10.63 L 18.99 10.74 L 18.70 10.67 L 18.41 10.59 L 18.12 10.52 L 17.83 10.45 L 17.54 10.37 L 17.24 10.30 L 16.95 10.24 L 16.66 10.17 L 16.37 10.11 L 16.08 10.05 L 15.79 9.99 L 15.50 9.93 L 15.20 9.88 L 14.91 9.83 L 14.62 9.79 L 14.33 9.75 L 14.04 9.72 L 13.75 9.69 L 13.46 9.66 L 13.17 9.64 L 12.87 9.62 L 12.58 9.61 L 12.29 9.60 L 12.00 9.60 L 11.71 9.60 L 11.42 9.61 L 11.13 9.62 L 10.83 9.64 L 10.54 9.66 L 10.25 9.69 L 9.96 9.72 L 9.67 9.75 L 9.38 9.79 L 9.09 9.83 L 8.80 9.88 L 8.50 9.93 L 8.21 9.99 L 7.92 10.05 L 7.63 10.11 L 7.34 10.17 L 7.05 10.24 L 6.76 10.30 L 6.46 10.37 L 6.17 10.45 L 5.88 10.52 L 5.59 10.59 L 5.30 10.67 Z"/><path d="M11.08 9.75 V16.57"/><path d="M12.92 9.75 V16.57"/><path d="M 8.53 17.40 L 8.77 17.18 L 9.00 16.98 L 9.23 16.82 L 9.46 16.71 L 9.92 16.71 L 10.15 16.82 L 10.38 16.98 L 10.61 17.18 L 10.84 17.40 L 11.31 17.40 L 11.77 17.40 L 12.23 17.40 L 12.69 17.40 L 13.16 17.40 L 13.39 17.18 L 13.62 16.98 L 13.85 16.82 L 14.08 16.71 L 14.54 16.71 L 14.77 16.82 L 15.00 16.98 L 15.23 17.18 L 15.47 17.40"/><path d="M 4.46 19.90 L 4.67 19.64 L 4.89 19.41 L 5.10 19.23 L 5.32 19.11 L 5.75 19.11 L 5.97 19.23 L 6.18 19.41 L 6.40 19.64 L 6.61 19.90 L 7.04 19.90 L 7.47 19.90 L 7.91 19.90 L 8.34 19.90 L 8.77 19.90 L 8.98 19.64 L 9.20 19.41 L 9.41 19.23 L 9.63 19.11 L 10.06 19.11 L 10.28 19.23 L 10.49 19.41 L 10.71 19.64 L 10.92 19.90 L 11.35 19.90 L 11.78 19.90 L 12.22 19.90 L 12.65 19.90 L 13.08 19.90 L 13.29 19.64 L 13.51 19.41 L 13.72 19.23 L 13.94 19.11 L 14.37 19.11 L 14.59 19.23 L 14.80 19.41 L 15.02 19.64 L 15.23 19.90 L 15.66 19.90 L 16.09 19.90 L 16.53 19.90 L 16.96 19.90 L 17.39 19.90 L 17.60 19.64 L 17.82 19.41 L 18.03 19.23 L 18.25 19.11 L 18.68 19.11 L 18.90 19.23 L 19.11 19.41 L 19.33 19.64 L 19.54 19.90"/>',
     plane: '<path d="M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5v2l7.5-2.3v3.6L8.5 20.3v1.2l3.5-.9 3.5.9v-1.2l-2-1.5v-3.6l7.5 2.3z" stroke-linejoin="round"/>',
@@ -53,10 +64,17 @@
     feed: '<circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.4 7.4a6.6 6.6 0 0 0 0 9.2M16.6 7.4a6.6 6.6 0 0 1 0 9.2" stroke-linecap="round"/><path d="M4.6 4.6a10.6 10.6 0 0 0 0 14.8M19.4 4.6a10.6 10.6 0 0 1 0 14.8" stroke-linecap="round"/>',
     radio: '<rect x="3" y="10" width="13" height="8" rx="1.6"/><path d="M16 12.2h3.6v3.6H16M19.6 13.3h1.4M19.6 14.7h1.4" stroke-linejoin="round"/><path d="M6.5 10V3.2" stroke-linecap="round"/><path d="M4 5.4a3.6 3.6 0 0 1 5 0M2.6 3.6a5.6 5.6 0 0 1 7.8 0" stroke-linecap="round"/><circle cx="6.5" cy="14" r="1.3"/><path d="M10 14h3.5" stroke-linecap="round"/>',
     cam: '<rect x="2.6" y="7" width="13.4" height="10" rx="1.8"/><path d="m16 10.6 5.2-3v8.8l-5.2-3z" stroke-linejoin="round"/><circle cx="7.4" cy="12" r="1.6" fill="currentColor"/>',
+    bag: '<path d="M6.2 8.2h11.6l-.9 11.4a1.3 1.3 0 0 1-1.3 1.2H8.4a1.3 1.3 0 0 1-1.3-1.2z" stroke-linejoin="round"/><path d="M9 8.2V6.6a3 3 0 0 1 6 0v1.6" stroke-linecap="round"/>',
     web: '<circle cx="12" cy="6.4" r="3.5"/><path d="M12 3.1v6.6M9.1 5.1h5.8M9.4 7.7h5.2M12 9.9v2M4.2 11.9h15.6M4.2 11.9v1.8M12 11.9v1.8M19.8 11.9v1.8M2.2 18.5h4.6M9.7 18.5h4.6M17.2 18.5h4.6"/><rect x="2.2" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="9.7" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="17.2" y="14.3" width="4.6" height="3.4" rx="0.7"/>',
 
     scope: '<circle cx="12" cy="12" r="8.7"/><circle cx="12" cy="12" r="5.3"/><circle cx="12" cy="12" r="1.5"/><path d="M12 3.3v2.8M12 17.9v2.8M3.3 12h2.8M17.9 12h2.8" stroke-linecap="round"/><path d="M12 12 L16.6 6.3" stroke-linecap="round"/><circle cx="16.2" cy="9.6" r="0.85" fill="currentColor" stroke="none"/><circle cx="8.6" cy="15.6" r="0.7" fill="currentColor" stroke="none"/>',
     tornado: '<path d="M3 4.5h18M5 8.2h14.5M7.4 11.9h10.4M9.6 15.6h6.4M11.4 19.1h3.2M12.6 22h1" stroke-linecap="round"/>',
+    asteroid: '<circle cx="16" cy="12" r="4.1"/><path d="M10.2 7.4 6.6 5.2M9.4 12H4.4M10.2 16.6 6.6 18.8" stroke-linecap="round"/>',
+    volcano: '<path d="M4.5 19.5 12 6.5 19.5 19.5Z"/><path d="M12 6.5c1.6-2.4 1.5-4.6-.2-6.2" stroke-linecap="round"/><path d="M12.4 5.2c2.2-.6 4.2-.2 5.8 1.2" stroke-linecap="round"/>',
+    wildfire: '<path d="M12 21c-3.6 0-6-2.7-6-6.2 0-2.2 1.2-3.9 2.4-5.3.5 1.5 1.4 2.2 2.3 2.3C10 8.8 11.2 5.4 12 3.2c.8 2.2 2 5.6 1.3 8.6.9-.1 1.8-1 2.3-2.3C16.8 10.9 18 12.6 18 14.8 18 18.3 15.6 21 12 21Z"/><path d="M12 21c-1.4 0-2.4-1.1-2.4-2.6 0-.9.4-1.6.9-2.2.3.7.8 1 1.2.9.2-1.1.7-2.4 1.1-3.3.3 1 .8 2.2 1.1 3.3.4.1.9-.2 1.2-.9.5.6.9 1.3.9 2.2 0 1.5-1 2.6-2.4 2.6Z"/>',
+    hurricane: '<circle cx="12" cy="12" r="1.45"/><path d="M12 9.2c2.1.2 3.4 1.5 3.3 3.2-.2 2-1.8 3.2-3.6 3" stroke-linecap="round"/><path d="M12 6.3c3.8.4 6.2 2.6 5.9 5.6-.4 3.6-3.3 5.8-6.6 5.4" stroke-linecap="round"/><path d="M12 3.4c5.4.5 8.8 3.8 8.4 8" stroke-linecap="round"/>',
+    flood: '<path d="M8 14.2V8.6h8v5.6"/><path d="M6.6 8.6 12 4.2l5.4 4.4"/><path d="M3.2 17.2c1.5-1.15 2.9-1.15 4.4 0s2.9 1.15 4.4 0 2.9-1.15 4.4 0 2.9 1.15 4.4 0" stroke-linecap="round"/><path d="M3.2 20.4c1.5-1.15 2.9-1.15 4.4 0s2.9 1.15 4.4 0 2.9-1.15 4.4 0 2.9 1.15 4.4 0" stroke-linecap="round"/>',
+    dambreak: '<path d="M8 15.2V6.2h3.2v9"/><path d="M6.4 15.2h12.4"/><path d="M3.2 18.2c1.5-1.1 2.9-1.1 4.4 0s2.9 1.1 4.4 0 2.9-1.1 4.4 0 2.9 1.1 4.4 0" stroke-linecap="round"/><path d="M3.2 21.2c1.5-1.1 2.9-1.1 4.4 0s2.9 1.1 4.4 0 2.9-1.1 4.4 0 2.9 1.1 4.4 0" stroke-linecap="round"/>',
     virus: '<circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15" stroke-linecap="round"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/>',
     chem: '<path d="M5.3 9.2c0-3.2 2.95-5.55 6.7-5.55s6.7 2.35 6.7 5.55" stroke-linecap="round"/><circle cx="8.05" cy="11.15" r="2.9"/><circle cx="15.95" cy="11.15" r="2.9"/><path d="M5.35 11.4c.3 2.7 2.35 4.55 4.7 5.15" stroke-linecap="round"/><path d="M18.65 11.4c-.35 2.05-1.55 3.4-3.15 4.25" stroke-linecap="round"/><circle cx="18.05" cy="18.2" r="4.75"/><circle cx="18.05" cy="16.85" r="1.35"/><circle cx="16.88" cy="18.88" r="1.35"/><circle cx="19.22" cy="18.88" r="1.35"/><circle cx="18.05" cy="18.2" r="0.42" fill="currentColor" stroke="none"/>',
 
@@ -69,7 +87,7 @@
       group: "group-simulators",
       featured: true,
       title: "SIMULATORS",
-      sub: "Nuke, disease, chemical & biological weapons, and tornado simulators",
+      sub: "Nuke, disease, chemical & biological weapons, tornado, asteroid, volcano, wildfire, hurricane, flood, and dam break simulators",
       view: [-128, 18, -62, 54],
       // Phones: the simulator panel covers the lower half, so the US sits higher on screen.
       phoneView: [-132, -8, -60, 56],
@@ -78,14 +96,14 @@
     // SDR (sdr-popup.js): your own USB radio, listed directly under SIMULATORS.
     { id: "sdr", group: "group-sdr", sdr: true, title: "SDR & MESH", sub: "Plug in your SDR or mesh radio to see live signals on the map", icon: I.radio },
     { id: "community", group: "group-community", community: true, title: "COMMUNITY FEED", sub: "Live aircraft, ships, mesh and radio pins shared from users' devices", icon: I.feed },
-    { id: "transportation", group: "group-transportation", title: "TRANSPORTATION", sub: "Live aircraft, ships, airports, FAA TFRs and flight delays", view: VIEW_US, icon: I.plane },
+    { id: "transportation", group: "group-transportation", title: "TRANSPORTATION", sub: "Live aircraft, aircraft emergencies, ships, airports, FAA TFRs, flight delays, and airport weather", view: VIEW_US, icon: I.plane },
     { id: "livecams", group: "group-livecams", livecams: true, title: "LIVE CAMS", sub: "Public road, city, border crossing and volcano cameras", view: VIEW_WORLD, icon: I.cam },
     { id: "space", group: "group-space", title: "SPACE", sub: "ISS, satellites, aurora, the day / night line, and the Sun, Moon and stars", view: VIEW_WORLD, icon: I.space },
     { id: "weather", group: "group-weather", title: "WEATHER", sub: "Global radar, US weather alerts and hurricanes", view: [-168, 5, -48, 74], icon: I.cloud },
     { id: "disasters", group: "group-natural-disasters", title: "NATURAL DISASTERS", sub: "Earthquakes, volcanoes, tsunamis, wildfires and disasters", view: VIEW_WORLD, icon: I.quake },
     { id: "floods", group: "group-floods-water", title: "FLOODS & WATER", sub: "US river gauges in flood and coastal water levels", view: VIEW_US, icon: I.water },
     { id: "power", group: "group-power-comms", title: "POWER & COMMUNICATIONS", sub: "Outages, internet, scanners, towers, power grid and GPS jamming", view: [-130, 8, 5, 62], icon: I.bolt },
-    { id: "emergency", group: "group-emergency", title: "EMERGENCY SERVICES", sub: "USA police, sheriff, fire departments, hospitals, and tornado and emergency sirens", view: VIEW_US, icon: I.shield },
+    { id: "emergency", group: "group-emergency", title: "EMERGENCY SERVICES", sub: "USA police, sheriff, fire departments, hospitals, tornado and emergency sirens, EMS and ambulance stations, and jails and prisons", view: VIEW_US, icon: I.shield },
     { id: "surveillance", group: "group-surveillance", title: "SURVEILLANCE", sub: "License plate readers, CCTV, speed and red-light cameras, and the agencies that use them", view: VIEW_US, icon: I.eye },
     { id: "conflict", group: "group-conflict-military", title: "CONFLICT & MILITARY", sub: "Global conflict tracker and military bases", view: VIEW_WORLD, icon: I.flag },
     { id: "health", group: "group-health", title: "HEALTH & HUMANITARIAN", sub: "Disease and animal outbreaks, hunger and US air quality", view: VIEW_WORLD, icon: I.health },
@@ -255,13 +273,108 @@
       }
     }
   }
+  // ------------------------------------------------------------------ subcategory ALL
+  // Bulk on/off for a subcategory runs a few layers per frame so heavy imagery groups
+  // (43 NASA overlays) do not freeze the page, phones included.
+  var SUB_BATCH = 1;
+  var subJobs = new WeakMap();
+  var subSeq = 0;
+  var SUB_MEMBER = "[data-welcome-xl], [data-xl-toggle]";
+
+  function subMembers(details) {
+    if (!details) return [];
+    return Array.prototype.filter.call(details.querySelectorAll(SUB_MEMBER), function (b) {
+      return b.closest("details.welcome-xsub, details.gsx-sub") === details;
+    });
+  }
+  function subKey(btn) {
+    return btn.getAttribute("data-welcome-xl") || btn.getAttribute("data-xl-toggle");
+  }
+  function subLayerOn(btn) {
+    var key = subKey(btn);
+    if (root.GsaExtraLayers && root.GsaExtraLayers.isOn) return Boolean(root.GsaExtraLayers.isOn(key));
+    return btn.getAttribute("aria-pressed") === "true";
+  }
+  function subState(details) {
+    var list = subMembers(details);
+    var on = 0;
+    for (var i = 0; i < list.length; i += 1) if (subLayerOn(list[i])) on += 1;
+    if (!list.length || on === 0) return "off";
+    return on === list.length ? "on" : "mixed";
+  }
+  function paintSubAll(btn, state) {
+    var on = state === "on";
+    btn.classList.toggle("on", on);
+    btn.classList.toggle("is-mixed", state === "mixed");
+    btn.setAttribute("aria-checked", on ? "true" : state === "mixed" ? "mixed" : "false");
+  }
+  function syncSubAll() {
+    var subs = document.querySelectorAll("details.welcome-xsub, details.gsx-sub");
+    for (var i = 0; i < subs.length; i += 1) {
+      var btn = subs[i].querySelector(":scope > summary > [data-sub-all]");
+      if (btn) paintSubAll(btn, subState(subs[i]));
+    }
+  }
+  function toggleSubAll(details) {
+    if (!details) return;
+    var list = subMembers(details);
+    if (list.length < 2) return;
+    var job = subJobs.get(details);
+    if (job) job.cancelled = true;
+    // All on -> turn all off. Off or partly on -> turn the rest on (like the category ALL switch).
+    var turnOn = subState(details) !== "on";
+    var keys = [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (subLayerOn(list[i]) !== turnOn) keys.push(subKey(list[i]));
+    }
+    var mine = { cancelled: false, id: ++subSeq };
+    subJobs.set(details, mine);
+    var at = 0;
+    function step() {
+      if (mine.cancelled) return;
+      var end = Math.min(keys.length, at + SUB_BATCH);
+      for (; at < end; at += 1) {
+        if (root.GsaExtraLayers) root.GsaExtraLayers.setActive(keys[at], turnOn);
+      }
+      syncSwitches();
+      if (at < keys.length) root.setTimeout(step, 16);
+      else subJobs.delete(details);
+    }
+    step();
+  }
+  // The sidebar has the same subcategories (details.gsx-sub). Add the switch there too.
+  function installRailSubAll() {
+    var subs = document.querySelectorAll(".rail details.gsx-sub");
+    for (var i = 0; i < subs.length; i += 1) {
+      var sum = subs[i].querySelector(":scope > summary");
+      if (!sum || sum.querySelector("[data-sub-all]")) continue;
+      var n = subMembers(subs[i]).length;
+      if (n < 2) continue;
+      var nameEl = sum.querySelector("span");
+      sum.insertAdjacentHTML("beforeend", subAllSwitch(nameEl ? nameEl.textContent.trim() : "this group", n));
+    }
+    syncSubAll();
+  }
+  if (!installRailSubAll.bound) {
+    installRailSubAll.bound = true;
+    // Capture phase, so the <summary> default (fold / unfold) never runs for a switch tap.
+    document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest(".rail [data-sub-all]");
+      if (!b) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      toggleSubAll(b.closest("details"));
+    }, true);
+  }
+
   function allRailButton(groupId, title) {
     return '<button type="button" class="layer" data-cat-all="' + escText(groupId) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
       '<span class="layer-name"><span class="swatch" style="background:#e2e8f0"></span> ' + escText("ALL " + title) + '</span>' +
       '<span class="layer-meta"><em data-cat-items="' + escText(groupId) + '">—</em><span class="switch" aria-hidden="true"></span></span></button>';
   }
   function allPickerButton(p) {
-    if (!p || !p.group) return "";
+    // Simulators run one at a time, so this category has no master switch.
+    if (!p || !p.group || p.id === "simulators") return "";
     return '<button type="button" class="welcome-cat-all" data-welcome-cat-all="' + escText(p.group) + '" aria-pressed="false" title="Turns every layer in this category on or off">' +
       '<span class="welcome-layer-name">' + escText("ALL " + p.title) + '</span>' +
       '<em class="welcome-xl-count" data-cat-items="' + escText(p.group) + '">—</em>' +
@@ -272,6 +385,7 @@
     var i;
     for (i = 0; i < groups.length; i += 1) {
       var g = groups[i];
+      if (g.id === "group-simulators") continue;
       if (g.querySelector("[data-cat-all]")) continue;
       var span = g.querySelector(".layer-group-head span");
       var title = span ? span.textContent.replace(/\s+/g, " ").trim() : "LAYERS";
@@ -288,6 +402,13 @@
         toggleCategory(b.getAttribute("data-cat-all"));
       });
     }
+  }
+
+  // One ALL switch on each subcategory header (2+ layers), like the category ALL switches.
+  function subAllSwitch(name, n) {
+    if (n < 2) return "";
+    return '<button type="button" class="sub-all" data-sub-all role="switch" aria-checked="false" aria-label="Turn every layer in ' + escText(name) + ' on or off" title="Turns every layer in this group on or off">' +
+      '<span class="switch" aria-hidden="true"></span></button>';
   }
 
   // EXTRA LAYERS (extra-layers.js): the sidebar group's sub-groups, each collapsible,
@@ -310,7 +431,8 @@
           '<div class="gsx-note" data-xl-note="' + escText(key) + '" hidden></div>';
       }
       html += '<details class="welcome-xsub" data-welcome-sub="' + escText(subs[i].getAttribute("data-xl-sub")) + '">' +
-        '<summary><span>' + escText(subs[i].getAttribute("data-xl-sub")) + '</span><em>' + buttons.length + '</em></summary>' + rows + '</details>';
+        '<summary><span>' + escText(subs[i].getAttribute("data-xl-sub")) + '</span><em>' + buttons.length + '</em>' +
+        subAllSwitch(subs[i].getAttribute("data-xl-sub"), buttons.length) + '</summary>' + rows + '</details>';
     }
     return html;
   }
@@ -443,7 +565,13 @@
           { key: "effects", name: "NUKE SIMULATOR", sub: "Interactive blast radius and fallout simulator", icon: I.nuke },
           { key: "disease-sim", hz: "disease", name: "DISEASE SIMULATOR", sub: "Pick a disease and place it on the map", icon: I.virus },
           { key: "chem-bio-sim", hz: "chembio", name: "CHEMICAL & BIOLOGICAL WEAPONS SIMULATOR", sub: "Pick a chemical or biological agent and place it on the map", icon: I.chem },
-          { key: "tornado-sim", hz: "tornado", name: "TORNADO SIMULATOR", sub: "Pick a strength and path, then watch it move with deaths and damage", icon: I.tornado }
+          { key: "tornado-sim", hz: "tornado", name: "TORNADO SIMULATOR", sub: "Pick a strength and path, then watch it move with deaths and damage", icon: I.tornado },
+          { key: "asteroid-sim", hz: "asteroid", name: "ASTEROID SIMULATOR", sub: "Pick a size, click the impact point, and watch the blast rings", icon: I.asteroid },
+          { key: "volcano-sim", hz: "volcano", name: "VOLCANO SIMULATOR", sub: "Pick a volcano and a wind, then watch the ash spread", icon: I.volcano },
+          { key: "wildfire-sim", hz: "wildfire", name: "WILDFIRE SIMULATOR", sub: "Click an assumed fire start and watch the outline grow", icon: I.wildfire },
+          { key: "hurricane-sim", hz: "hurricane", name: "HURRICANE SIMULATOR", sub: "Click a coast and watch the surge, highest to the right of the track", icon: I.hurricane },
+          { key: "flood-sim", hz: "flood", name: "FLOOD & SEA-LEVEL RISE", sub: "Click a coastal window and set a water level above today's high water", icon: I.flood },
+          { key: "dambreak-sim", hz: "dambreak", name: "DAM BREAK", sub: "Click above a valley and watch the water follow the slope", icon: I.dambreak }
         ].map(simLayerButton).join("");
       } else {
         items = choices.map(function (item) {
@@ -452,9 +580,7 @@
             '<span class="welcome-layer-name">' + item.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>" +
             '<em class="welcome-xl-count" data-count="' + escText(item.key) + '">—</em>' +
             '<span class="switch" aria-hidden="true"></span></button>';
-          if (item.key === "sky") {
-            row += '<p class="sw-note" data-sky-note="sky" hidden></p>';
-          }
+          if (item.key === "sky") row += '<p class="sw-note" data-sky-note="sky" hidden></p>';
           return row;
         }).join("");
       }
@@ -484,14 +610,33 @@
       '<span class="welcome-arrow" aria-hidden="true">→</span></button>';
     var filter = '<div class="welcome-filter"><input type="search" data-welcome-filter placeholder="Search all layers" aria-label="Search all layers" autocomplete="off" spellcheck="false">' +
       '<span data-welcome-filter-n aria-live="polite"></span></div>';
-    list.innerHTML = simRow + sdrRow + communityRow + gridRow + filter +
+    var regions = '<p class="welcome-section">REGIONS</p><div class="welcome-regions" role="group" aria-label="Map regions">' +
+      REGIONS.map(function (r) {
+        return '<button type="button" class="welcome-region" data-welcome-region="' + r.id + '" aria-pressed="false">' + r.name + "</button>";
+      }).join("") + "</div>";
+    list.innerHTML = regions + simRow + sdrRow + communityRow + gridRow + filter +
       '<p class="welcome-section">ALL CATEGORIES</p><div class="welcome-cats">' +
       cats.map(cat).join("") + "</div>" +
       row(PRESETS[PRESETS.length - 1], 1);
     list.addEventListener("click", function (event) {
       // A tap that stopped the dive must not land on a row of the picker that opened
       // under the same finger, so rows ignore clicks for a moment after opening.
+      var subBtn = event.target.closest("[data-sub-all]");
+      if (subBtn) {
+        // A switch inside <summary>: never let the tap fold or unfold the group.
+        event.preventDefault();
+        event.stopPropagation();
+        stopSpin();
+        toggleSubAll(subBtn.closest("details"));
+        return;
+      }
       if (root.performance.now() - openedAt < 450) return;
+      var regionBtn = event.target.closest("[data-welcome-region]");
+      if (regionBtn) {
+        flyRegion(regionBtn.getAttribute("data-welcome-region"));
+        close();
+        return;
+      }
       // The SDR category's own controls are handled by sdr-popup.js.
       if (event.target.closest("[data-sdr-ui], [data-welcome-sdr], [data-cf-ui], [data-welcome-cf]")) { stopSpin(); return; }
       var allBtn = event.target.closest("[data-welcome-cat-all]");
@@ -661,6 +806,7 @@
 
   // Mirror the sidebar switches. The picker stays open either way.
   function syncSwitches() {
+    syncSubAll();
     if (!box) return;
     var layers = box.querySelectorAll("[data-welcome-layer]");
     for (var i = 0; i < layers.length; i += 1) {
@@ -699,7 +845,8 @@
     syncCategoryIcons();
   }
 
-  // Green icon tile when any layer in that category is on; otherwise the default slate tile.
+  // Green icon tile when any layer in that category is on. An open category
+  // with nothing on paints that same tile red in CSS.
   function categoryHasOn(cat) {
     return Boolean(cat.querySelector(
       "[data-welcome-layer][aria-pressed='true'], [data-welcome-xl][aria-pressed='true'], " +
@@ -746,6 +893,43 @@
     var host = document.getElementById("cesium");
     if (host && preset) host.dataset.welcomePreset = preset.id + ":" + key;
     syncSwitches();
+  }
+
+  function markRegion(id) {
+    if (box) {
+      var chips = box.querySelectorAll("[data-welcome-region]");
+      for (var i = 0; i < chips.length; i += 1) {
+        var on = chips[i].getAttribute("data-welcome-region") === id;
+        chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+        chips[i].classList.toggle("on", on);
+      }
+    }
+    var host = document.getElementById("cesium");
+    if (host) host.dataset.mapRegion = id || "";
+  }
+
+  // Fly the globe to a regional preset. Does not turn layers on.
+  function flyRegion(id) {
+    var region = null;
+    for (var i = 0; i < REGIONS.length; i += 1) {
+      if (REGIONS[i].id === id) region = REGIONS[i];
+    }
+    if (!region) return false;
+    stopSpin();
+    endIntro("closed");
+    if (root.GsaMapLink && root.GsaMapLink.allow) root.GsaMapLink.allow();
+    var v = viewer();
+    var C = root.Cesium;
+    if (!v || !C) return false;
+    if (v.camera.cancelFlight) v.camera.cancelFlight();
+    var r = region.rect;
+    v.camera.flyTo({
+      destination: C.Rectangle.fromDegrees(r[0], r[1], r[2], r[3]),
+      orientation: { heading: 0, pitch: -C.Math.PI_OVER_TWO, roll: 0 },
+      duration: 1.6,
+    });
+    markRegion(id);
+    return true;
   }
 
   function choose(id) {
@@ -840,6 +1024,9 @@
   function endIntro(phase) {
     if (intro.timer) root.clearTimeout(intro.timer);
     intro.timer = 0;
+    // The dive class hides the phone controls. Drop it as soon as the dive ends
+    // or the picker closes, or those buttons stay gone.
+    document.body.classList.remove("welcome-intro");
     if (intro.phase === "flying") {
       intro.phase = phase || "done";
       intro.endedAt = root.performance.now();
@@ -940,6 +1127,7 @@
     try {
       var params = new URLSearchParams(root.location.search);
       if (params.get("welcome") === "0") return false;
+      if (root.GsaMapLink && root.GsaMapLink.hasView && root.GsaMapLink.hasView()) return false;
     } catch (e) { /* ignore */ }
     return true;
   }
@@ -955,6 +1143,7 @@
     hooks.syncLayers = opts.syncLayers || hooks.syncLayers;
     installCategoryAll();
     build();
+    installRailSubAll();
     var buttons = document.querySelectorAll("[data-welcome-open]");
     for (var i = 0; i < buttons.length; i += 1) {
       buttons[i].addEventListener("click", function () {
@@ -993,6 +1182,8 @@
     init: init,
     open: open,
     close: close,
+    flyRegion: flyRegion,
+    regions: REGIONS,
     choose: choose,
     isOpen: isOpen,
     isSpinning: function () { return spinning; },

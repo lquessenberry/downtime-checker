@@ -1,0 +1,7 @@
+/* Shared simulator scaffold. Reuses .hz-hud, .hz-card and .hz-reopen.
+   These rules apply only to panels built by GsaSimCommon.mount.
+   Nuke, Disease, Chemical & Biological, and Tornado keep their own styles. */
+.sim-common-hud .sim-common-inputs { display: grid; gap: 8px; }
+.sim-common-hud .sim-tl.is-off { opacity: 0.55; }
+.sim-common-card[hidden],
+.sim-common-hud[hidden] { display: none; }

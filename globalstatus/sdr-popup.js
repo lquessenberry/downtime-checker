@@ -148,10 +148,12 @@
       `</div>`;
   }
   function pickerHtml() {
-    const rows = LAYERS.map((l) =>
-      `<button type="button" class="welcome-xl gsr-layer" data-welcome-sdr="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
-      `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-sdr-count="${l.key}">—</em>` +
-      `<span class="switch" aria-hidden="true"></span></button>`).join("");
+    const rows = LAYERS.map((l) => {
+      const button = `<button type="button" class="welcome-xl gsr-layer" data-welcome-sdr="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
+        `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-sdr-count="${l.key}">—</em>` +
+        `<span class="switch" aria-hidden="true"></span></button>`;
+      return button;
+    }).join("");
     return barHtml("picker") + myDevHtml("picker") + rows +
       `<p class="gsr-note" data-sdr-ui data-sdr-bandnote>One radio hears one band at a time. The layer you switch on last is tuned; the others keep their pins and show PAUSED.</p>` +
       `<p class="gsr-note gsr-compare" data-sdr-ui>Keep LIVE AIR TRAFFIC, GLOBAL MARITIME TRAFFIC and GLOBAL MESH NODES on as well to compare what the internet reports with what your own antenna hears.</p>`;

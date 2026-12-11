@@ -132,7 +132,7 @@
       buckets[D.grp[i]].push(items[i]);
     }
     return GROUPS.map((g, gi) => ({
-      key: S.L.key + "|" + g.id, color: g.color, items: buckets[gi], pinSize: 8, pinId: (it) => pinId(it),
+      key: S.L.key + "|" + g.id, scopeKey: S.L.key, color: g.color, items: buckets[gi], pinSize: 8, pinId: (it) => pinId(it),
     })).filter((s) => s.items.length);
   }
   // Mappers also use man_made=surveillance for detectors, sensors and microphones; name those honestly.
@@ -159,7 +159,7 @@
   function ensureBind() {
     const v = S.api.viewer();
     if (!S.bind && root.GsaCluster) {
-      S.bind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources, unclusterM: NEVER_GROUP });
+      S.bind = root.GsaCluster.bind({ viewer: () => S.api.viewer(), sources, unclusterM: NEVER_GROUP, obeyScope: true });
       S.bind.attach();
     }
     if (v && !S.hooked) { v.camera.moveEnd.addEventListener(onMoveEnd); S.hooked = true; }

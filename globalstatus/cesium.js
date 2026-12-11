@@ -42,6 +42,7 @@ const state = {
   live: {
     jamming: { source: null, points: [] },
     aircraft: { source: null, points: [] },
+    airemerg: { source: null, points: [] },
     ships: { source: null, points: [] },
     mesh: { source: null, points: [] },
     disease: { source: null, points: [] },
@@ -72,6 +73,8 @@ const state = {
     stream: false,
     jamming: false,
     aircraft: false,
+    // AIRCRAFT EMERGENCIES: squawk 7500, 7600 and 7700 from the same adsb.lol feed. Off until asked.
+    airemerg: false,
     ships: false,
     conflicts: false,
     mesh: false,
@@ -121,6 +124,8 @@ const state = {
     tfr: false,
     // FLIGHT DELAYS (delays.js): live FAA NAS Status airport delays.
     delays: false,
+    // GLOBAL AIRPORT WEATHER (airport-wx.js): NOAA METAR and TAF for the area on screen.
+    airportwx: false,
     // USA AIR QUALITY (airquality.js): live EPA AirNow monitors + NOAA HMS smoke.
     airquality: false,
     // MILITIAS (militias.js): saved static pin layers, not a live feed.
@@ -209,6 +214,7 @@ const MILITIAS_KEYS = ["militianational", "militiastate", "militialocal", "milit
 const INTERNET_KEYS = ["inetusa", "inetglobal"];
 const TFR_KEYS = ["tfr"];
 const DELAYS_KEYS = ["delays"];
+const AIRPORTWX_KEYS = ["airportwx"];
 const AIRQUALITY_KEYS = ["airquality"];
 const POWERLINES_KEYS = ["powerlines"];
 const PARANORMAL_KEYS = ["ufo", "bigfoot"];
@@ -635,11 +641,26 @@ function setPanel(which) {
   const openList = which === "list";
   rail.classList.toggle("is-open", openMenu);
   feed.classList.toggle("is-open", openList);
-  backdrop.hidden = !(openMenu || openList);
+  // The results list sits beside the categories. Do not dim them.
+  backdrop.hidden = !openMenu;
   const menuBtn = document.getElementById("open-menu");
   const listBtn = document.getElementById("open-list");
   if (menuBtn) menuBtn.classList.toggle("is-on", openMenu);
   if (listBtn) listBtn.classList.toggle("is-on", openList);
+}
+
+function openGridFeed() {
+  setFeedMode("returns");
+  const welcome = document.getElementById("welcome");
+  const grid = document.getElementById("grid-tester");
+  const home = welcome && welcome.querySelector("[data-welcome-home]");
+  if (welcome && !welcome.hidden) {
+    if (grid) grid.hidden = true;
+    if (home) home.hidden = false;
+    welcome.setAttribute("aria-labelledby", "welcome-title");
+    syncGridTesterButton();
+  }
+  setPanel("list");
 }
 
 async function startGlobe() {
@@ -713,7 +734,7 @@ async function startGlobe() {
   viewer.dataSources.add(state.conflictSource);
   viewer.dataSources.add(state.scanSource);
   viewer.camera.changed.addEventListener(refreshPhoneArcs);
-  for (const key of ["jamming", "aircraft", "ships", "mesh", "disease", "animal", "amfm", "effects", "quakes", "sats", ...SPACE_KEYS]) {
+  for (const key of ["jamming", "aircraft", "airemerg", "ships", "mesh", "disease", "animal", "amfm", "effects", "quakes", "sats", ...SPACE_KEYS]) {
     state.live[key].source = new Cesium.CustomDataSource(key);
     viewer.dataSources.add(state.live[key].source);
   }
@@ -813,6 +834,13 @@ async function startGlobe() {
       statusLive: () => statusLive(),
     });
   }
+  if (window.GsaAirportWx) {
+    window.GsaAirportWx.init({
+      viewer: () => state.viewer,
+      setCount,
+      statusLive: () => statusLive(),
+    });
+  }
   if (window.GsaAirQuality) {
     window.GsaAirQuality.init({
       viewer: () => state.viewer,
@@ -875,6 +903,8 @@ async function startGlobe() {
   viewer.camera.setView({
     destination: Cesium.Rectangle.fromDegrees(-168, -48, 150, 72),
   });
+  // A shared link replaces that wide view before the welcome intro can start.
+  if (window.GsaMapLink && window.GsaMapLink.hasView()) window.GsaMapLink.applyCamera(viewer);
   // First launch view picker (welcome.js): turns on preset layers and flies the camera.
   if (window.GsaWelcome) {
     window.GsaWelcome.init({
@@ -888,9 +918,15 @@ async function startGlobe() {
       syncLayers: syncLayersButton,
     });
   }
+  if (window.GsaMapLink) {
+    window.GsaMapLink.arm(viewer);
+    window.GsaMapLink.applyLayers();
+  }
   initEarthSpin(viewer);
   initEarthZoom(viewer);
   initGlobeLevelControls(viewer);
+  if (window.GsaStreet) window.GsaStreet.attach(viewer);
+  if (window.GsaMeasure) window.GsaMeasure.attach(viewer);
   dismissBootSplash();
   // Do not pin a hardcoded city. Place the location pin only after a fresh lookup.
   if (window.GsaSearch && window.GsaSearch.locateStartup) {
@@ -905,6 +941,16 @@ async function startGlobe() {
   viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_CLICK);
   const popupClicks = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
   popupClicks.setInputAction((click) => {
+    // Street view owns the click while it is on, including taps on pins.
+    if (window.GsaStreet && window.GsaStreet.active() && window.GsaStreet.pick(click.position)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      return;
+    }
+    // Measuring tape owns the click while it is on, including taps on pins.
+    if (window.GsaMeasure && window.GsaMeasure.active() && window.GsaMeasure.addPoint(click.position)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      return;
+    }
     // Cluster click: zoom-to-fit via GsaCluster (cluster.js). Any layer that
     // tags a pick with GsaCluster.tag() gets this automatically.
     if (window.GsaCluster && window.GsaCluster.handleClick && window.GsaCluster.handleClick(click.position, viewer)) {
@@ -983,6 +1029,8 @@ async function startGlobe() {
       else viewer.selectedEntity = pinEntity;
       return;
     }
+    // A click on the aircraft path line does nothing: it is not a pin and not empty ground.
+    if (!pinEntity && aircraftPathHit(click.position)) return;
     if (window.GsaHazardSim && window.GsaHazardSim.isOn() && window.GsaHazardSim.handleClick(click.position)) return;
     if (state.layers.effects && window.GsaEffectsRadius && window.GsaEffectsRadius.handleClick(click.position)) return;
     // WORLD: empty ground asks for the 2015 people-per-km² number in that ~1 km square.
@@ -1002,6 +1050,7 @@ async function startGlobe() {
       if (viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
       return;
     }
+    if (entity && entity._aircraftPath) return;
     if (!entity || !isMapPin(entity)) {
       // placeConflictMarkers() rebuilds entities and clears the selection; ignore that.
       if (pinOpenLock) return;
@@ -1734,10 +1783,15 @@ function syncZoomSlider() {
   if (earthZoom.dragging) return;
   const v = earthZoom.viewer;
   if (!v) return;
-  const val = heightToSlider(zoomCameraHeight(v), v);
-  zoomRangeEls().forEach((range) => {
-    if (Math.abs(Number(range.value) - val) > 0.15) range.value = String(val);
-  });
+  const mobileVal = heightToSlider(zoomCameraHeight(v), v);
+  const mobile = document.getElementById("zoom-slider-range");
+  if (mobile && Math.abs(Number(mobile.value) - mobileVal) > 0.15) mobile.value = String(mobileVal);
+  const level = document.getElementById("level-zoom-range");
+  if (!level) return;
+  const cap = levelCaptureLook(v);
+  const basis = cap ? cap.range : zoomCameraHeight(v);
+  const levelVal = heightToSlider(basis, v);
+  if (Math.abs(Number(level.value) - levelVal) > 0.15) level.value = String(levelVal);
 }
 
 function openZoomSlider() {
@@ -1786,7 +1840,10 @@ function initEarthZoom(viewer) {
     range.addEventListener("pointercancel", endDrag);
     range.addEventListener("change", endDrag);
   };
-  zoomRangeEls().forEach(bindRange);
+  zoomRangeEls().forEach((range) => {
+    if (range.id === "level-zoom-range") return;
+    bindRange(range);
+  });
   const onGlobeControlsBreak = () => {
     if (isMobileGlobeControls()) closeLevelPanel();
     else closeZoomSlider();
@@ -2496,15 +2553,70 @@ function levelPanStep(viewer, rightSign, upSign, fraction) {
   levelPanBy(viewer, east * step, north * step);
 }
 
-function levelZoomByFactor(viewer, factor) {
-  const height = zoomCameraHeight(viewer);
+const levelZoomDrag = { cap: null };
+
+function levelZoomHeight(viewer, height) {
+  const cam = viewer.camera;
+  const carto = cam && cam.positionCartographic;
+  if (!carto) return false;
   const hMax = zoomOverviewHeight(viewer);
   const hMin = ZOOM_IN_HEIGHT;
-  const next = Math.max(hMin, Math.min(hMax, height * factor));
-  if (!Number.isFinite(next) || Math.abs(next - height) < 1) return;
-  zoomSetHeight(viewer, next);
+  const next = Math.max(hMin, Math.min(hMax, Number(height)));
+  if (!Number.isFinite(next) || Math.abs(next - carto.height) < 1) return false;
+  const dest = Cesium.Cartesian3.fromRadians(carto.longitude, carto.latitude, next);
+  levelClearStepMemory();
+  levelSuspendFarAim();
+  cam.cancelFlight();
+  stopEarthSpin();
+  if (!Cesium.Matrix4.equals(cam.transform, Cesium.Matrix4.IDENTITY)) cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  cam.setView({
+    destination: dest,
+    orientation: { heading: cam.heading, pitch: cam.pitch, roll: 0 },
+    endTransform: Cesium.Matrix4.IDENTITY,
+  });
+  if (viewer.scene.requestRender) viewer.scene.requestRender();
   paintEarthLevel();
   syncZoomSlider();
+  return true;
+}
+
+function levelZoomByFactor(viewer, factor) {
+  if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const cap = levelCaptureLook(viewer);
+  const hMax = zoomOverviewHeight(viewer);
+  const hMin = ZOOM_IN_HEIGHT;
+  if (cap) {
+    const next = Math.max(hMin, Math.min(hMax, cap.range * factor));
+    if (Number.isFinite(next) && Math.abs(next - cap.range) >= 1) {
+      levelClearStepMemory();
+      levelSuspendFarAim();
+      viewer.camera.cancelFlight();
+      stopEarthSpin();
+      if (levelApplyLook(viewer, cap.lookTarget, viewer.camera.heading, viewer.camera.pitch, next)) {
+        paintEarthLevel();
+        syncZoomSlider();
+        return;
+      }
+    }
+  }
+  levelZoomHeight(viewer, zoomCameraHeight(viewer) * factor);
+}
+
+function levelZoomToSlider(viewer, value) {
+  if (!viewer || !viewer.camera || viewer.scene.mode !== Cesium.SceneMode.SCENE3D) return;
+  const cap = levelZoomDrag.cap || levelCaptureLook(viewer);
+  if (!cap) return;
+  if (!Number.isFinite(cap.heading)) cap.heading = viewer.camera.heading;
+  if (!Number.isFinite(cap.pitch)) cap.pitch = viewer.camera.pitch;
+  levelZoomDrag.cap = cap;
+  const next = sliderToHeight(value, viewer);
+  if (!Number.isFinite(next)) return;
+  levelClearStepMemory();
+  levelSuspendFarAim();
+  viewer.camera.cancelFlight();
+  stopEarthSpin();
+  if (!levelApplyLook(viewer, cap.lookTarget, cap.heading, cap.pitch, next)) levelZoomHeight(viewer, next);
+  else paintEarthLevel();
 }
 
 function initEarthLevelUi(viewer) {
@@ -2559,6 +2671,41 @@ function initEarthLevelUi(viewer) {
     () => levelNudgeOrientation(viewer, -LEVEL_STEP_DEG, 0),
     (dt) => levelNudgeOrientation(viewer, -LEVEL_STEP_HOLD * dt, 0),
   );
+  bindHoldControl(
+    document.getElementById("level-zoom-in"),
+    () => levelZoomByFactor(viewer, LEVEL_ZOOM_FACTOR),
+    (dt) => levelZoomByFactor(viewer, Math.pow(LEVEL_ZOOM_FACTOR, dt / 0.35)),
+  );
+  bindHoldControl(
+    document.getElementById("level-zoom-out"),
+    () => levelZoomByFactor(viewer, 1 / LEVEL_ZOOM_FACTOR),
+    (dt) => levelZoomByFactor(viewer, Math.pow(1 / LEVEL_ZOOM_FACTOR, dt / 0.35)),
+  );
+  const levelZoom = document.getElementById("level-zoom-range");
+  if (levelZoom) {
+    levelZoom.addEventListener("pointerdown", () => {
+      earthZoom.dragging = true;
+      const cap = levelCaptureLook(viewer);
+      if (cap && viewer.camera) {
+        cap.heading = viewer.camera.heading;
+        cap.pitch = viewer.camera.pitch;
+      }
+      levelZoomDrag.cap = cap;
+    });
+    levelZoom.addEventListener("input", (event) => {
+      earthZoom.dragging = true;
+      levelZoomToSlider(viewer, event.target.value);
+    });
+    const endZoomDrag = () => {
+      earthZoom.dragging = false;
+      levelZoomDrag.cap = null;
+      paintEarthLevel();
+      syncZoomSlider();
+    };
+    levelZoom.addEventListener("pointerup", endZoomDrag);
+    levelZoom.addEventListener("pointercancel", endZoomDrag);
+    levelZoom.addEventListener("change", endZoomDrag);
+  }
   const applySliders = () => {
     if (!headingEl || !tiltEl) return;
     const heading = Cesium.Math.toRadians(Number(headingEl.value) % 360);
@@ -2710,6 +2857,17 @@ function hookUi() {
   });
   document.getElementById("sdr-back").addEventListener("click", closePin);
   document.getElementById("outage-filter").addEventListener("input", renderOutageList);
+  const emergFilter = document.getElementById("airemerg-filter");
+  if (emergFilter) emergFilter.addEventListener("input", renderEmergencyList);
+  const aircraftFilter = document.getElementById("aircraft-filter");
+  if (aircraftFilter) aircraftFilter.addEventListener("input", renderAircraftList);
+  const aircraftPhoto = document.getElementById("ac-photo");
+  if (aircraftPhoto) {
+    aircraftPhoto.addEventListener("error", () => {
+      aircraftPhoto.hidden = true;
+      aircraftPhoto.removeAttribute("src");
+    });
+  }
   document.getElementById("outage-close").addEventListener("click", hideOutageCard);
   document.getElementById("hunger-filter").addEventListener("input", renderHungerList);
   document.getElementById("hunger-close").addEventListener("click", hideHungerCard);
@@ -2780,6 +2938,7 @@ function hookUi() {
   window.addEventListener("resize", () => {
     tuneQuality(state.basemap || "natural");
     restyleArcs();
+    restyleSatTrack();
     syncGridTesterButton();
     syncLayersButton();
     if (!phoneLayout()) {
@@ -2917,7 +3076,7 @@ function replayScan(snap) {
   paintHeading(snap.heading || "GRID");
   document.getElementById("btn-stop").hidden = false;
   if (state.scanSource) state.scanSource.show = true;
-  setFeedMode("returns");
+  openGridFeed();
   document.getElementById("link-dot").className = "pulse-dot live";
   document.getElementById("selected").hidden = true;
   setStatus(`TASKING ${results.length} NODES · ${state.heading.toUpperCase()}`);
@@ -2999,7 +3158,7 @@ function connectEvents() {
       paintHeading(event.heading);
       document.getElementById("btn-stop").hidden = false;
       if (state.scanSource) state.scanSource.show = true;
-      setFeedMode("returns");
+      openGridFeed();
       document.getElementById("link-dot").className = "pulse-dot live";
       document.getElementById("selected").hidden = true;
       setStatus(`TASKING ${event.total} NODES · ${event.heading.toUpperCase()}`);
@@ -3062,11 +3221,28 @@ function applySnapshot(snap) {
   syncGridResultsButton();
 }
 
+let scanClearGen = 0;
+
 function clearPoints() {
   if (!state.viewer) return;
-  if (state.scanSource) state.scanSource.entities.removeAll();
+  const source = state.scanSource;
   state.points.clear();
   state.arcs.clear();
+  const gen = ++scanClearGen;
+  if (source) {
+    // Hide the lines immediately. Destroying every glow arc in this click
+    // is what freezes Reset, so the leftovers go in small batches.
+    const pending = source.entities.values.slice();
+    source.show = false;
+    const step = () => {
+      if (gen !== scanClearGen) return;
+      for (let i = 0; i < 8 && pending.length; i += 1) source.entities.remove(pending.pop());
+      if (pending.length) requestAnimationFrame(step);
+      else if (gen === scanClearGen) source.show = true;
+    };
+    if (pending.length) requestAnimationFrame(step);
+    else source.show = true;
+  }
   ensureOrigin();
 }
 
@@ -3390,6 +3566,8 @@ function paintHeading(text) {
 
 function setStatus(text) {
   const track = document.getElementById("status-track");
+  // News owns this line. Layer counts and scan notes must not replace the headlines.
+  if (track && track.dataset.news === "1") return;
   if (track) track.textContent = text;
   else document.getElementById("status-line").textContent = text;
 }
@@ -3400,7 +3578,7 @@ function tickClock() {
 }
 
 function setFeedMode(mode) {
-  const allowed = ["outages", "hunger", "stream", "conflicts", "returns"];
+  const allowed = ["outages", "hunger", "stream", "conflicts", "returns", "airemerg", "aircraft"];
   state.feedMode = allowed.includes(mode) ? mode : "outages";
   if (state.feedMode === "stream") ensureStreams();
   for (const name of allowed) {
@@ -3414,6 +3592,12 @@ function setFeedMode(mode) {
   }
   const title = document.getElementById("feed-title");
   if (state.feedMode === "outages") title.textContent = `POWER OUTAGES ${outageListPoints().length}`;
+  else if (state.feedMode === "airemerg") title.textContent = `AIRCRAFT EMERGENCIES ${emergencyPoints().length}`;
+  else if (state.feedMode === "aircraft") {
+    title.textContent = `LIVE AIRCRAFT ${aircraftListPoints().length}`;
+    renderAircraftList();
+    if (!(state.aircraftFeed || []).length) pollAircraft().catch((error) => statusLive(error.message || String(error)));
+  }
   else if (state.feedMode === "hunger") title.textContent = `GLOBAL HUNGER ${state.hungerPoints.length}`;
   else if (state.feedMode === "stream") title.textContent = `SCANNERS ${state.streamPoints.length}`;
   else if (state.feedMode === "conflicts") title.textContent = `CONFLICT TRACKER ${state.conflicts.length}`;
@@ -3458,6 +3642,10 @@ function sourceFor(layer) {
   if (window.GsaDelays && window.GsaDelays.sourceFor) {
     const delaysSource = window.GsaDelays.sourceFor(layer);
     if (delaysSource) return delaysSource;
+  }
+  if (window.GsaAirportWx && window.GsaAirportWx.sourceFor) {
+    const airportWxSource = window.GsaAirportWx.sourceFor(layer);
+    if (airportWxSource) return airportWxSource;
   }
   if (window.GsaAirQuality && window.GsaAirQuality.sourceFor) {
     const aqSource = window.GsaAirQuality.sourceFor(layer);
@@ -3511,7 +3699,13 @@ function resetMap() {
   // Keep the visitor hub pin if we already know this visitor's location.
   // It is not a map layer, and RESET should not fall back to a default city.
   if (state.viewer) state.viewer.selectedEntity = undefined;
-  for (const key of Object.keys(state.layers)) setLayer(key, false);
+  // A layer switch turns off one layer. Reset used to run that for every
+  // layer, including ones already off, and redrew the category list each time.
+  for (const key of Object.keys(state.layers)) {
+    if (state.layers[key]) setLayer(key, false, { quiet: true });
+  }
+  syncLayerGroups();
+  if (window.GsaWelcome && window.GsaWelcome.syncSwitches) window.GsaWelcome.syncSwitches();
   if (window.GsaExtraLayers) window.GsaExtraLayers.clearAll();
   if (window.GsaSdr) window.GsaSdr.clearAll();
   // Reset also turns off every simulator (nuke, chemical, biological, disease)
@@ -3537,6 +3731,7 @@ function resetMap() {
   renderFeed();
   updateHud();
   setGridResultsOpen(false);
+  setPanel("");
   setStatus("MAP RESET · LAYERS OFF");
 }
 
@@ -3709,9 +3904,29 @@ function setLayer(layer, on, options) {
     }
     syncTrafficBars();
   }
+  if (layer === "aircraft" && !state.layers.aircraft) clearAircraftPath();
   if (layer === "aircraft" && state.layers.aircraft) {
+    if (!wasOn) {
+      setFeedMode("aircraft");
+      setPanel("list");
+    }
     tickAircraft();
     if (!state.aircraftFeed.length) pollAircraft().catch((error) => statusLive(error.message || String(error)));
+  }
+  if (layer === "airemerg") {
+    if (state.layers.airemerg) {
+      setFeedMode("airemerg");
+      if (!state.aircraftFeed.length) pollAircraft().catch((error) => statusLive(error.message || String(error)));
+      else publishEmergencies();
+    } else {
+      publishEmergencies();
+      const selected = state.viewer && state.viewer.selectedEntity;
+      if (selected && selected._live && selected._live.layer === "airemerg") {
+        state.viewer.selectedEntity = undefined;
+        const box = document.getElementById("selected");
+        if (box) box.hidden = true;
+      }
+    }
   }
   if (layer === "jamming") {
     const jamCreditLine = document.querySelector(".jam-credit");
@@ -3781,6 +3996,9 @@ function setLayer(layer, on, options) {
   if (DELAYS_KEYS.includes(layer) && window.GsaDelays) {
     window.GsaDelays.setActive(layer, state.layers[layer]);
   }
+  if (AIRPORTWX_KEYS.includes(layer) && window.GsaAirportWx) {
+    window.GsaAirportWx.setActive(layer, state.layers[layer]);
+  }
   if (AIRQUALITY_KEYS.includes(layer) && window.GsaAirQuality) {
     window.GsaAirQuality.setActive(layer, state.layers[layer]);
   }
@@ -3813,13 +4031,14 @@ function setLayer(layer, on, options) {
   }
   syncMobilePick(layer);
   kickRender();
-  if (window.GsaWelcome && window.GsaWelcome.syncSwitches) window.GsaWelcome.syncSwitches();
+  if (!(options && options.quiet) && window.GsaWelcome && window.GsaWelcome.syncSwitches) window.GsaWelcome.syncSwitches();
   if (["aircraft", "ships", "mesh", "amfm"].includes(layer) && window.GsaCommunity && window.GsaCommunity.syncRegular) {
     window.GsaCommunity.syncRegular();
   }
   // Layer on/off must not move the camera. Pin clicks, search, simulators,
   // Quick Views, and the welcome intro fly on their own when the user asks.
   if (state.mapReady && options && options.fly === true && state.layers[layer] && !wasOn) flyLayerOverview(layer);
+  if (state.mapReady && window.GsaMapLink && window.GsaMapLink.note) window.GsaMapLink.note();
 }
 
 function kickRender() {
@@ -3834,6 +4053,7 @@ const LAYER_LABEL = {
   stream: "SCANNERS",
   jamming: "GLOBAL JAMMED GPS SIGNALS",
   aircraft: "LIVE AIR TRAFFIC",
+  airemerg: "AIRCRAFT EMERGENCIES",
   ships: "GLOBAL MARITIME TRAFFIC",
   conflicts: "GLOBAL CONFLICT TRACKER",
   hunger: "GLOBAL HUNGER",
@@ -3873,6 +4093,7 @@ const LAYER_LABEL = {
   inetglobal: "GLOBAL INTERNET OUTAGES",
   tfr: "FAA TFR",
   delays: "FLIGHT DELAYS",
+  airportwx: "GLOBAL AIRPORT WEATHER",
   airquality: "USA AIR QUALITY",
   militianational: "NATIONAL GROUPS",
   militiastate: "STATEWIDE GROUPS",
@@ -3902,7 +4123,7 @@ function setupLegendScroll() {
 function syncMobilePick(just) {
   const line = document.getElementById("mobile-pick");
   if (!line) return;
-  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "ships", "tfr", "delays", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "sky", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
+  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "airemerg", "ships", "tfr", "delays", "airportwx", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "sky", "iss", "sats", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
   const on = order.filter((key) => layerShown(key));
   if (just && layerShown(just)) {
     const rest = on.filter((key) => key !== just);
@@ -4981,6 +5202,7 @@ function aircraftIcon(point) {
 const LIVE_STYLE = {
   jamming: { color: "#ff7a3a", outline: MARKER_OUTLINE, size: () => MARKER_SIZE, kind: "JAMMED GPS SIGNALS" },
   aircraft: { color: "#7ec8ff", outline: "#082033", size: () => 5, kind: "ADS-B" },
+  airemerg: { color: "#ff5c5c", outline: "#3a0810", size: () => 11, kind: "ADS-B EMERG" },
   ships: { color: "#3dffd0", outline: MARKER_OUTLINE, size: () => MARKER_SIZE, kind: "MARITIME" },
   mesh: { color: "#8fe04a", outline: MARKER_OUTLINE, size: () => MARKER_SIZE, kind: "MESH NODES" },
   disease: { color: "#ff4d6a", outline: MARKER_OUTLINE, size: () => MARKER_SIZE, kind: "DISEASE OUTBREAK" },
@@ -5004,6 +5226,133 @@ function aircraftMatches(point) {
   if (filter === "heli") return category === "A7";
   if (filter === "ground") return aircraftOnGround(point);
   return true;
+}
+
+function aircraftFlag(reg) {
+  const raw = String(reg || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!raw) return "";
+  const mark = (cc) => String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65);
+  if (raw.startsWith("BH") || raw.startsWith("BK") || raw.startsWith("BL")) return mark("HK");
+  if (raw.startsWith("BM")) return mark("MO");
+  if (/^B\d/.test(raw)) return mark("TW");
+  if (raw.startsWith("B")) return mark("CN");
+  const pairs = [
+    ["A9C", "BH"], ["A4O", "OM"], ["A6", "AE"], ["A7", "QA"],
+    ["VH", "AU"], ["ZK", "NZ"], ["ZL", "NZ"], ["9V", "SG"], ["9M", "MY"], ["9K", "KW"],
+    ["HS", "TH"], ["HL", "KR"], ["JA", "JP"], ["PK", "ID"], ["RP", "PH"], ["VT", "IN"],
+    ["XA", "MX"], ["XB", "MX"], ["XC", "MX"], ["LV", "AR"], ["HK", "CO"], ["OB", "PE"],
+    ["YV", "VE"], ["PP", "BR"], ["PR", "BR"], ["PT", "BR"], ["PU", "BR"],
+    ["CC", "CL"], ["CN", "MA"], ["CS", "PT"], ["CU", "CU"], ["CX", "UY"], ["C6", "BS"],
+    ["EI", "IE"], ["EJ", "IE"], ["PH", "NL"], ["OO", "BE"], ["OE", "AT"], ["OH", "FI"],
+    ["OY", "DK"], ["LN", "NO"], ["SE", "SE"], ["HB", "CH"], ["EC", "ES"], ["TC", "TR"],
+    ["SP", "PL"], ["OK", "CZ"], ["HA", "HU"], ["YR", "RO"], ["UR", "UA"], ["LZ", "BG"],
+    ["SX", "GR"], ["TF", "IS"], ["LX", "LU"], ["SU", "EG"], ["ET", "ET"], ["5Y", "KE"],
+    ["5N", "NG"], ["4X", "IL"], ["HZ", "SA"], ["JY", "JO"], ["ZS", "ZA"], ["RA", "RU"],
+    ["D", "DE"], ["F", "FR"], ["G", "GB"], ["I", "IT"], ["N", "US"], ["C", "CA"],
+  ];
+  for (const pair of pairs) {
+    if (raw.startsWith(pair[0])) return mark(pair[1]);
+  }
+  return "";
+}
+
+function aircraftListPoints() {
+  const rows = [];
+  for (const point of state.live.aircraft.points || []) {
+    if (!point || point.lat == null || point.lon == null) continue;
+    if (!aircraftMatches(point)) continue;
+    rows.push(point);
+  }
+  rows.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")) || String(a.hex || "").localeCompare(String(b.hex || "")));
+  return rows;
+}
+
+function aircraftCell(value) {
+  const text = value == null ? "" : String(value);
+  return text;
+}
+
+function renderAircraftList() {
+  const list = document.getElementById("aircraft-list");
+  if (!list) return;
+  const query = (document.getElementById("aircraft-filter")?.value || "").trim().toLowerCase();
+  const points = aircraftListPoints().filter((point) => {
+    if (!query) return true;
+    const hay = `${point.name || ""} ${point.r || ""} ${point.hex || ""} ${point.t || ""}`.toLowerCase();
+    return hay.includes(query);
+  });
+  list.replaceChildren();
+  if (!points.length) {
+    const empty = document.createElement("p");
+    empty.className = "layer-credit";
+    empty.textContent = (state.aircraftFeed || []).length
+      ? "No aircraft match that filter."
+      : "Waiting for the aircraft feed.";
+    list.append(empty);
+  } else {
+    const table = document.createElement("table");
+    table.className = "air-table";
+    const head = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    for (const label of ["Hex ID", "Callsign", "Type", "Alt (ft)", "Spd (kt)", "Wind D.", "Wind (kt)"]) {
+      const cell = document.createElement("th");
+      cell.textContent = label;
+      headRow.append(cell);
+    }
+    head.append(headRow);
+    table.append(head);
+    const body = document.createElement("tbody");
+    for (const point of points) {
+      const row = document.createElement("tr");
+      row.tabIndex = 0;
+      const call = String(point.name || "").trim();
+      const flag = aircraftFlag(point.r);
+      const alt = point.alt === "ground" ? "0" : aircraftCell(aircraftNumber(point.alt, 0, "")).replace(/[^\d.-]/g, "");
+      const spd = aircraftCell(aircraftNumber(point.gs, 0, "")).replace(/[^\d.-]/g, "");
+      const windDir = point.wd == null || point.wd === "" || !Number.isFinite(Number(point.wd)) ? "" : `${Math.round(Number(point.wd))}°`;
+      const windKt = point.ws == null || point.ws === "" || !Number.isFinite(Number(point.ws)) ? "" : String(Math.round(Number(point.ws)));
+      const values = [
+        String(point.hex || "").toUpperCase(),
+        flag ? `${flag} ${call}` : call,
+        String(point.t || ""),
+        alt,
+        spd,
+        windDir,
+        windKt,
+      ];
+      for (const value of values) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      const open = () => openAircraftFromList(point);
+      row.addEventListener("click", open);
+      row.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open();
+        }
+      });
+      body.append(row);
+    }
+    table.append(body);
+    list.append(table);
+  }
+  if (state.feedMode === "aircraft") {
+    const title = document.getElementById("feed-title");
+    if (title) title.textContent = `LIVE AIRCRAFT ${aircraftListPoints().length}`;
+  }
+}
+
+function openAircraftFromList(point) {
+  if (!point) return;
+  openAircraft(Object.assign({ layer: "aircraft" }, point));
+  if (!state.viewer) return;
+  const lat = Number(point.lat);
+  const lon = Number(point.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const h = Math.max(80000, Math.min(state.viewer.camera.positionCartographic.height, 400000));
+  state.viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(lon, lat, h), duration: 0.9 });
 }
 
 function aircraftVisibleCount(points) {
@@ -5039,6 +5388,7 @@ function publishAircraft(points) {
   const total = state.live.aircraft.points.length;
   setCount("aircraft", state.airFilter === "all" ? total : aircraftVisibleCount(state.live.aircraft.points));
   placeLiveLayer("aircraft", state.live.aircraft.points);
+  if (state.feedMode === "aircraft") renderAircraftList();
 }
 
 const SHIP_TILES = "https://ais.openwaters.io/v1/vessels/tiles";
@@ -5568,6 +5918,113 @@ function applyAircraftSnapshot(body) {
   state.militaryPoints = points.filter((point) => point.mil);
   if (state.airFilter === "mil") publishAircraft(state.militaryPoints);
   else publishAircraft(state.aircraftFeed);
+  publishEmergencies();
+}
+
+function emergencySquawk(point) {
+  const code = String((point && point.squawk) || "");
+  if (code === "7500" || code === "7600" || code === "7700") return code;
+  return "";
+}
+
+function emergencyMeaning(code) {
+  if (code === "7500") return "unlawful interference";
+  if (code === "7600") return "radio failure";
+  if (code === "7700") return "general emergency";
+  return "";
+}
+
+function emergencyPoints() {
+  const rows = [];
+  for (const point of state.aircraftFeed || []) {
+    if (!emergencySquawk(point)) continue;
+    if (point.lat == null || point.lon == null) continue;
+    rows.push(point);
+  }
+  rows.sort((a, b) => emergencySquawk(a).localeCompare(emergencySquawk(b)) || String(a.name || "").localeCompare(String(b.name || "")));
+  return rows;
+}
+
+function emergencyStyle(point) {
+  const code = emergencySquawk(point);
+  if (code === "7600") return { color: "#ffb020", outline: "#3a2808", size: 11, kind: "ADS-B 7600" };
+  if (code === "7500") return { color: "#ff4d6a", outline: "#3a0810", size: 12, kind: "ADS-B 7500" };
+  return { color: "#ff5c5c", outline: "#3a0810", size: 11, kind: "ADS-B 7700" };
+}
+
+function publishEmergencies() {
+  const points = emergencyPoints();
+  if (state.live.airemerg) state.live.airemerg.points = points;
+  setCount("airemerg", points.length);
+  placeLiveLayer("airemerg", state.layers.airemerg ? points : []);
+  renderEmergencyList();
+}
+
+function renderEmergencyList() {
+  const list = document.getElementById("airemerg-list");
+  if (!list) return;
+  const query = (document.getElementById("airemerg-filter")?.value || "").trim().toLowerCase();
+  const points = emergencyPoints().filter((point) => {
+    if (!query) return true;
+    const code = emergencySquawk(point);
+    const hay = `${point.name || ""} ${point.r || ""} ${point.hex || ""} ${point.t || ""} ${code} ${emergencyMeaning(code)}`.toLowerCase();
+    return hay.includes(query);
+  });
+  list.innerHTML = "";
+  if (!points.length) {
+    const empty = document.createElement("p");
+    empty.className = "layer-credit";
+    empty.textContent = state.aircraftFeed.length
+      ? "No aircraft are squawking 7500, 7600, or 7700."
+      : "Waiting for the aircraft feed.";
+    list.append(empty);
+  }
+  for (const point of points) {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "sdr-row";
+    const code = emergencySquawk(point);
+    const name = String(point.name || point.hex || "Aircraft").trim();
+    row.innerHTML = `<div class="name">${esc(name)}</div><div class="host">${esc(code)} · ${esc(emergencyMeaning(code))}</div>`;
+    row.addEventListener("click", () => openEmergency(point, { fly: true }));
+    list.append(row);
+  }
+  if (state.feedMode === "airemerg") {
+    const title = document.getElementById("feed-title");
+    if (title) title.textContent = `AIRCRAFT EMERGENCIES ${emergencyPoints().length}`;
+  }
+}
+
+function emergencyHtml(point) {
+  const code = emergencySquawk(point);
+  const name = String(point.name || point.hex || "Aircraft").trim();
+  const facts = [
+    aircraftFact("Squawk", code ? `${code} · ${emergencyMeaning(code)}` : ""),
+    aircraftFact("Reg.", point.r || ""),
+    aircraftFact("Type", point.t || ""),
+    aircraftFact("ICAO", point.hex ? String(point.hex).toUpperCase() : ""),
+    aircraftFact("Groundspeed", aircraftNumber(point.gs, 0, " kt")),
+    aircraftFact("Baro. alt.", point.alt === "ground" ? "ground" : aircraftNumber(point.alt, 0, " ft")),
+    aircraftFact("Track", aircraftNumber(point.track, 1, "°")),
+  ].join("");
+  return `<b>${esc(name)}</b><br>Aircraft emergency<br><dl class="nearby-facts">${facts}</dl><p>Aircraft positions<br>adsb.lol, ODbL 1.0</p>`;
+}
+
+function openEmergency(point, options = {}) {
+  if (!point) return;
+  hideSimulatorPanels();
+  closeAircraft();
+  if (state.openKind === "conflict") closeConflict();
+  hideOutageCard();
+  hideHungerCard();
+  if (phoneLayout()) setPanel("");
+  fillSelected(emergencyHtml(point));
+  if (!(options && options.fly) || !state.viewer) return;
+  const lat = Number(point.lat);
+  const lon = Number(point.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const h = Math.max(80000, Math.min(state.viewer.camera.positionCartographic.height, 400000));
+  state.viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(lon, lat, h), duration: 0.9 });
 }
 
 async function refreshMilitary() {
@@ -5636,6 +6093,7 @@ function cullAircraftHorizon() {
   const sources = [
     state.live.jamming.source,
     state.live.aircraft.source,
+    state.live.airemerg.source,
     state.live.ships.source,
     state.live.mesh.source,
     state.live.disease.source,
@@ -5691,6 +6149,12 @@ function cullAircraftHorizon() {
     for (const key of window.GsaDelays.KEYS) {
       const delaysSource = window.GsaDelays.sourceFor(key);
       if (delaysSource) sources.push(delaysSource);
+    }
+  }
+  if (window.GsaAirportWx && window.GsaAirportWx.KEYS) {
+    for (const key of window.GsaAirportWx.KEYS) {
+      const airportWxSource = window.GsaAirportWx.sourceFor(key);
+      if (airportWxSource) sources.push(airportWxSource);
     }
   }
   // USA AIR QUALITY monitor pins and smoke plumes (plumes carry their center).
@@ -5814,11 +6278,11 @@ function placeLiveLayer(key, points) {
     if (key === "aircraft" && !aircraftMatches(point)) continue;
     if (key === "ships" && !shipMatches(point)) continue;
     if (key === "amfm" && !amfmStations(point).length) continue;
-    let height = key === "aircraft" ? Number(point.altM) || 0 : 0;
+    let height = key === "aircraft" || key === "airemerg" ? Number(point.altM) || 0 : 0;
     let lon = point.lon;
     let lat = point.lat;
     let track = Number(point.track) || 0;
-    if (key === "aircraft") {
+    if (key === "aircraft" || key === "airemerg") {
       const coasted = aircraftCoasted(point, Date.now());
       lon = coasted.lon;
       lat = coasted.lat;
@@ -5846,14 +6310,14 @@ function placeLiveLayer(key, points) {
       };
       kind = "ADS-B";
     } else {
-      const style = key === "aircraft" ? aircraftStyle(point) : {
+      const style = key === "airemerg" ? emergencyStyle(point) : key === "aircraft" ? aircraftStyle(point) : {
         color: base.color,
         outline: base.outline,
         size: MARKER_SIZE,
         kind: base.kind,
       };
       kind = style.kind;
-      entityOptions.point = key === "aircraft"
+      entityOptions.point = key === "aircraft" || key === "airemerg"
         ? {
           pixelSize: style.size,
           color: Cesium.Color.fromCssColorString(style.color),
@@ -5903,8 +6367,55 @@ let aircraftRequest = 0;
 
 function closeAircraft() {
   aircraftRequest += 1;
+  clearAircraftPath();
   const card = document.getElementById("aircraft-card");
   if (card) card.hidden = true;
+}
+
+// AIRCRAFT PATH ON CLICK: one ground line for the plane whose card is open,
+// drawn from the recent trace (about the last 30 minutes) that
+// /api/aircraft/{hex} returns as "path". Not a pin: a click on it does nothing.
+let aircraftPathEntity = null;
+
+function clearAircraftPath() {
+  const viewer = state.viewer;
+  if (aircraftPathEntity && viewer) viewer.entities.remove(aircraftPathEntity);
+  aircraftPathEntity = null;
+}
+
+function drawAircraftPath(path) {
+  clearAircraftPath();
+  const viewer = state.viewer;
+  if (!viewer || !Array.isArray(path)) return;
+  const positions = [];
+  for (const point of path) {
+    if (!point || typeof point !== "object") continue;
+    const lat = point.lat;
+    const lon = point.lon;
+    if (typeof lat !== "number" || typeof lon !== "number") continue;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    positions.push(Cesium.Cartesian3.fromDegrees(lon, lat, 0));
+  }
+  if (positions.length < 2) return;
+  const entity = viewer.entities.add({
+    polyline: {
+      positions,
+      width: 3,
+      material: Cesium.Color.fromCssColorString("#9fd4e2").withAlpha(0.92),
+      arcType: Cesium.ArcType.GEODESIC,
+      clampToGround: true,
+    },
+  });
+  entity._aircraftPath = true;
+  aircraftPathEntity = entity;
+}
+
+function aircraftPathHit(position) {
+  if (!aircraftPathEntity) return false;
+  for (const hit of drillHits(position)) {
+    if (pickHitId(hit) === aircraftPathEntity) return true;
+  }
+  return false;
 }
 
 function drillHits(position, limit = 8, width = 11, height = 11) {
@@ -5972,7 +6483,7 @@ function openPickedEntityBody(entity) {
 function isMapPin(entity) {
   const viewer = state.viewer;
   if (!entity || !viewer) return false;
-  if (entity._gsaOrigin || entity.id === "gsa-visitor-origin") return false;
+  if (entity._gsaOrigin || entity.id === "gsa-visitor-origin" || entity._satTrack || entity._aircraftPath) return false;
   if (entity._outage || entity._hunger || entity._pin || entity._stream || entity._live || entity._resultIndex != null) return true;
   const sources = viewer.dataSources;
   for (let i = 0; i < sources.length; i += 1) {
@@ -5999,6 +6510,7 @@ function closeMapPopups() {
   pendingUsPopClick = null;
   clearUsPopAnchorStyle();
   for (const popup of document.querySelectorAll("[data-map-popup]")) popup.hidden = true;
+  clearSatTrack();
 }
 
 // COMMUNITY LIVE SDR FEED (GS-58). Points shared from visitors' own radios, merged into
@@ -6147,12 +6659,23 @@ function mergeAmfmCommunity(places, contrib) {
 
 function showLive(item) {
   noteUsPopAnchor(item);
+  // The ground line belongs to the open satellite. Any other card takes it off.
+  if (item && item.layer !== "sats") clearSatTrack();
   if (item.community) {
     fillSelected(liveHtml(item));
     return;
   }
   if (item.layer === "aircraft") {
     openAircraft(item);
+    return;
+  }
+  if (item.layer === "sats" && window.GsaSats && window.GsaSats.cardHtml) {
+    fillSelected(window.GsaSats.cardHtml(item, satObserver()));
+    showSatTrack(item);
+    return;
+  }
+  if (item.layer === "airemerg") {
+    openEmergency(item, { fly: false });
     return;
   }
   // Write into #selected-body so the shared close button and scroll box stay in place
@@ -6298,6 +6821,9 @@ function liveHtml(item, opts = {}) {
   else if (item.delays && window.GsaDelays) {
     extra = window.GsaDelays.popupHtml(item, opts);
   }
+  else if (item.airportwx && window.GsaAirportWx) {
+    extra = window.GsaAirportWx.popupHtml(item, opts);
+  }
   else if (item.airquality && window.GsaAirQuality) {
     extra = window.GsaAirQuality.popupHtml(item, opts);
   }
@@ -6335,7 +6861,6 @@ function liveHtml(item, opts = {}) {
       item.docked && item.docked.length ? `Docked here: ${item.docked.join(", ")}` : "",
     ].filter(Boolean).map((part) => esc(String(part)));
     extra = `<br>${bits.join("<br>")}`;
-    extra += `<br><a href="https://celestrak.org/satcat/table-satcat.php?CATNR=${encodeURIComponent(item.norad)}" target="_blank" rel="noreferrer">CelesTrak record</a>`;
   }
   else if (item.url) extra = `<br><a href="${esc(item.url)}" target="_blank" rel="noreferrer">CFR briefing</a>`;
   else if (item.pct != null) extra = `<br>${item.pct}% bad NACp · ${item.bad || 0} degraded`;
@@ -6464,6 +6989,8 @@ async function openAircraft(item) {
   hideOutageCard();
   hideHungerCard();
   const request = ++aircraftRequest;
+  // Another plane (or the same one again) replaces the previous line.
+  clearAircraftPath();
   hideSimulatorPanels();
   document.getElementById("aircraft-card").hidden = false;
   document.getElementById("selected").hidden = true;
@@ -6472,6 +6999,7 @@ async function openAircraft(item) {
   if (!/^[0-9a-f]{6}$/.test(hex)) return;
   const params = new URLSearchParams();
   if (item.name) params.set("callsign", String(item.name).trim());
+  if (item.r) params.set("reg", String(item.r).trim());
   if (item.lat != null) params.set("lat", String(item.lat));
   if (item.lon != null) params.set("lon", String(item.lon));
   if (item.t) params.set("type", String(item.t));
@@ -6479,6 +7007,7 @@ async function openAircraft(item) {
     const detail = await fetch(`/api/aircraft/${hex}?${params}`).then((response) => response.json());
     if (request !== aircraftRequest) return;
     renderAircraft(item, detail);
+    if (state.layers.aircraft) drawAircraftPath(detail && detail.path);
   } catch (error) {
     if (request === aircraftRequest) renderAircraft(item, null);
   }
@@ -6647,6 +7176,55 @@ function stopSats() {
     clearInterval(satTimer);
     satTimer = 0;
   }
+  clearSatTrack();
+}
+
+// Same satellite silhouette the orbit tracker draws: body, panel wings, cell lines.
+// White pixels take the group color. Black lines stay black.
+function satPinCanvas() {
+  if (satPinCanvas.image) return satPinCanvas.image;
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas;
+  const half = size / 2;
+  const shrink = 0.9;
+  const panels = [[6, 25, 13, 14], [45, 25, 13, 14], [19, 30, 4, 4], [41, 30, 4, 4], [23, 21, 18, 22]];
+  const cells = [[10, 25, 1.5, 14], [14.5, 25, 1.5, 14], [48, 25, 1.5, 14], [52.5, 25, 1.5, 14]];
+  ctx.save();
+  ctx.translate(half, half);
+  ctx.scale(shrink, shrink);
+  ctx.translate(-half, -half);
+  ctx.fillStyle = "#000000";
+  ctx.strokeStyle = "#000000";
+  ctx.lineWidth = (2 * 3.5) / shrink;
+  ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
+  ctx.shadowBlur = 10;
+  ctx.beginPath();
+  for (const box of panels) ctx.rect(box[0], box[1], box[2], box[3]);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  for (const box of panels) ctx.fillRect(box[0], box[1], box[2], box[3]);
+  ctx.fillStyle = "#000000";
+  for (const box of cells) ctx.fillRect(box[0], box[1], box[2], box[3]);
+  ctx.restore();
+  satPinCanvas.image = canvas;
+  return canvas;
+}
+
+function satBillboard(rec) {
+  const near = rec.size >= 9 ? 0.56 : rec.size >= 7 ? 0.48 : rec.size >= 6 ? 0.44 : 0.36;
+  const far = rec.size >= 9 ? 0.40 : rec.size >= 7 ? 0.32 : rec.size >= 6 ? 0.28 : 0.24;
+  return {
+    image: satPinCanvas(),
+    color: Cesium.Color.fromCssColorString(rec.color).withAlpha(0.95),
+    scaleByDistance: new Cesium.NearFarScalar(4e5, near, 2.2e7, far),
+    disableDepthTestDistance: Number.POSITIVE_INFINITY,
+  };
 }
 
 function buildSatEntities() {
@@ -6681,13 +7259,7 @@ function buildSatEntities() {
       id: rec.id,
       name: rec.name,
       position: new Cesium.ConstantPositionProperty(start),
-      point: {
-        pixelSize: rec.size,
-        color: Cesium.Color.fromCssColorString(rec.color),
-        outlineColor: Cesium.Color.fromCssColorString(MARKER_OUTLINE),
-        outlineWidth: 1,
-        disableDepthTestDistance: Number.POSITIVE_INFINITY,
-      },
+      billboard: satBillboard(rec),
     });
     entity._live = rec;
     rec.entity = entity;
@@ -6714,7 +7286,113 @@ function tickSats() {
   if (countChanged) statusLive();
   const selected = state.viewer && state.viewer.selectedEntity;
   const box = document.getElementById("selected");
-  if (selected && selected._live && selected._live.layer === "sats" && box && !box.hidden) showLive(selected._live);
+  if (selected && selected._live && selected._live.layer === "sats" && box && !box.hidden) {
+    const observer = satObserver();
+    if (!(window.GsaSats && window.GsaSats.patchCard && window.GsaSats.patchCard(selected._live, observer))) showLive(selected._live);
+    else showSatTrack(selected._live);
+  }
+}
+
+// The ground path of the open satellite. One orbit, redrawn about once a minute.
+// Closing the card or turning the layer off removes it. The camera stays put.
+let satTrackNorad = "";
+let satTrackAt = 0;
+let satTrackEntities = [];
+let satTrackRec = null;
+
+function clearSatTrack() {
+  satTrackNorad = "";
+  satTrackAt = 0;
+  satTrackRec = null;
+  const viewer = state.viewer;
+  if (!viewer) {
+    satTrackEntities = [];
+    return;
+  }
+  for (const entity of satTrackEntities) viewer.entities.remove(entity);
+  satTrackEntities = [];
+}
+
+// Same stroke as the grid-tester arcs. A ground polyline drops the glow, so
+// the desktop line rides the ellipsoid. Phones keep the solid color on the ground.
+function satTrackStroke(color) {
+  const style = arcStyle(color);
+  return {
+    width: style.width,
+    material: style.material,
+    depthFail: style.depthFail,
+    clamp: style.material === color,
+  };
+}
+
+function showSatTrack(rec) {
+  const viewer = state.viewer;
+  if (!viewer || !rec || !window.GsaSats || !window.GsaSats.groundTrack || !window.satellite) return;
+  const norad = String(rec.norad || "");
+  if (satTrackNorad === norad && satTrackEntities.length && Date.now() - satTrackAt < 60000) return;
+  clearSatTrack();
+  let segments = [];
+  try {
+    segments = window.GsaSats.groundTrack(window.satellite, rec, new Date()) || [];
+  } catch (error) {
+    return;
+  }
+  const color = Cesium.Color.fromCssColorString("#9fd4e2").withAlpha(0.92);
+  for (const seg of segments) {
+    if (!seg || seg.length < 2) continue;
+    const positions = [];
+    for (const point of seg) {
+      if (!Number.isFinite(point.lat) || !Number.isFinite(point.lon)) continue;
+      positions.push(Cesium.Cartesian3.fromDegrees(point.lon, point.lat, 0));
+    }
+    if (positions.length < 2) continue;
+    const stroke = satTrackStroke(color);
+    const polyline = {
+      positions,
+      width: stroke.width,
+      material: stroke.material,
+      depthFailMaterial: stroke.depthFail,
+      arcType: Cesium.ArcType.GEODESIC,
+    };
+    if (stroke.clamp) polyline.clampToGround = true;
+    const entity = viewer.entities.add({ polyline });
+    entity._satTrack = true;
+    satTrackEntities.push(entity);
+  }
+  satTrackNorad = norad;
+  satTrackAt = Date.now();
+  satTrackRec = rec;
+}
+
+function restyleSatTrack() {
+  const rec = satTrackRec;
+  if (!rec || !satTrackEntities.length) return;
+  satTrackAt = 0;
+  showSatTrack(rec);
+}
+
+// Passes are timed from the visitor's pin when they have turned location on,
+// and from the point under the camera otherwise.
+function satObserver() {
+  const origin = window.GsaOrigin && window.GsaOrigin.get && window.GsaOrigin.get();
+  if (origin && Number.isFinite(Number(origin.lat)) && Number.isFinite(Number(origin.lon))) {
+    return { lat: Number(origin.lat), lon: Number(origin.lon), mine: true };
+  }
+  const viewer = state.viewer;
+  if (!viewer) return null;
+  try {
+    const carto = viewer.camera.positionCartographic;
+    if (carto && Number.isFinite(carto.latitude) && Number.isFinite(carto.longitude)) {
+      return {
+        lat: Cesium.Math.toDegrees(carto.latitude),
+        lon: Cesium.Math.toDegrees(carto.longitude),
+        mine: false,
+      };
+    }
+  } catch (error) {
+    return null;
+  }
+  return null;
 }
 
 function statusLive(error) {
@@ -6782,6 +7460,7 @@ function statusLive(error) {
   if (window.GsaInternet) parts.push(...window.GsaInternet.statusParts());
   if (window.GsaTfr) parts.push(...window.GsaTfr.statusParts());
   if (window.GsaDelays) parts.push(...window.GsaDelays.statusParts());
+  if (window.GsaAirportWx) parts.push(...window.GsaAirportWx.statusParts());
   if (window.GsaAirQuality) parts.push(...window.GsaAirQuality.statusParts());
   if (window.GsaPowerLines) parts.push(...window.GsaPowerLines.statusParts());
   if (error) parts.push(error);
@@ -6805,6 +7484,7 @@ window.GsaMap = {
   setBasemap: (id) => applyBasemap(id),
   viewer: () => state.viewer,
   isOn: (layer) => Boolean(layerShown(layer)),
+  layerKeys: () => Object.keys(state.layers),
   onKeys: () => Object.keys(state.layers).filter((key) => layerShown(key)),
   scanVisible: () => {
     const src = state.scanSource;

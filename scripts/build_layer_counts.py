@@ -365,12 +365,56 @@ def main():
     emergency_dir = os.path.join(GS, "layers-data/emergency")
     emergency_files = {
         "emergency-sirens": os.path.join(emergency_dir, "emergency-sirens.json.gz"),
+        "ambulance-stations": os.path.join(emergency_dir, "ambulance-stations.json.gz"),
+        "jails-prisons": os.path.join(emergency_dir, "jails-prisons.json.gz"),
     }
     for key, path in emergency_files.items():
         if os.path.isfile(path):
             n = alpr_count(path)
             if n is not None:
                 layers[key] = n
+
+    # Eastern Front battles. Counted from the saved Wikidata file, once.
+    east_path = os.path.join(GS, "layers-data/history/east-front.json.gz")
+    if os.path.isfile(east_path):
+        n = alpr_count(east_path)
+        if n is not None:
+            layers["eastfront"] = n
+
+    # Western Front battles. Counted from the saved Wikidata file, once.
+    west_path = os.path.join(GS, "layers-data/history/west-front.json.gz")
+    if os.path.isfile(west_path):
+        n = alpr_count(west_path)
+        if n is not None:
+            layers["westfront"] = n
+
+    # Korean War battles. Counted from the saved Wikidata file, once.
+    korea_path = os.path.join(GS, "layers-data/history/korean-war.json.gz")
+    if os.path.isfile(korea_path):
+        n = alpr_count(korea_path)
+        if n is not None:
+            layers["koreawar"] = n
+
+    # Vietnam War battles. Counted from the saved Wikidata file, once.
+    vietnam_path = os.path.join(GS, "layers-data/history/vietnam-war.json.gz")
+    if os.path.isfile(vietnam_path):
+        n = alpr_count(vietnam_path)
+        if n is not None:
+            layers["vietnamwar"] = n
+
+    # Napoleonic Wars battles. Counted from the saved Wikidata file, once.
+    napoleon_path = os.path.join(GS, "layers-data/history/napoleonic.json.gz")
+    if os.path.isfile(napoleon_path):
+        n = alpr_count(napoleon_path)
+        if n is not None:
+            layers["napoleonic"] = n
+
+    # NOAA SPC storm reports. Counted from the saved file, once.
+    storm_path = os.path.join(GS, "layers-data/weather/spc-storms.json.gz")
+    if os.path.isfile(storm_path):
+        n = alpr_count(storm_path)
+        if n is not None:
+            layers["spc-storms"] = n
 
     # ----- EXTRA LAYERS (pack counts already in the registry) -----
     reg = registry()
@@ -459,7 +503,7 @@ def main():
     ] + list(ATLAS_EXTRA))
     if n is not None:
         groups["group-surveillance"] = n
-    n = sum_keys(["police", "sheriff", "fire", "hospitals", "emergency-sirens"])
+    n = sum_keys(["police", "sheriff", "fire", "hospitals", "emergency-sirens", "ambulance-stations", "jails-prisons"])
     if n is not None:
         groups["group-emergency"] = n
     n = sum_keys(["airports"])
@@ -495,6 +539,18 @@ def main():
         if not has[gid] or gid == "group-surveillance":
             continue
         groups[gid] = groups.get(gid, 0) + n
+    if layers.get("eastfront"):
+        groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["eastfront"])
+    if layers.get("westfront"):
+        groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["westfront"])
+    if layers.get("koreawar"):
+        groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["koreawar"])
+    if layers.get("vietnamwar"):
+        groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["vietnamwar"])
+    if layers.get("napoleonic"):
+        groups["group-history-archaeology"] = groups.get("group-history-archaeology", 0) + int(layers["napoleonic"])
+    if layers.get("spc-storms"):
+        groups["group-weather"] = groups.get("group-weather", 0) + int(layers["spc-storms"])
 
     # If a file-layer was also added to volcano (NOAA static file), the
     # volcano adapter count and the file count should not be double-summed

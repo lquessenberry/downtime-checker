@@ -1,0 +1,5 @@
+/* Hurricane simulator. Shared panel styles live in hazard-sim.css and sim-common.css. */
+#hu-hud .tn-range { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-size: 13px; }
+#hu-hud .tn-range input[type="range"] { width: 100%; }
+#hu-hud .hu-cats { flex-wrap: wrap; }
+#hu-hud .hu-cats .hz-seg { flex: 1 1 18%; }

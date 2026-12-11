@@ -52,7 +52,7 @@
   }
 
   function buttonHtml(L) {
-    const imagery = /^(wmts|wms|arcgis|arcgis-image)$/.test(L.kind);
+    const imagery = /^(wmts|wms|arcgis|arcgis-image|goes-loop)$/.test(L.kind);
     const sw = imagery ? "gsx-swatch gsx-img" : "gsx-swatch";
     const style = imagery ? "" : ` style="background:${esc(L.color || "#9fd4e2")}"`;
     return `<button type="button" class="layer gsx-layer" data-xl-toggle="${esc(L.key)}" aria-pressed="false" title="${esc(L.desc || "")}">` +
@@ -128,7 +128,7 @@
     for (const c of document.querySelectorAll(`[data-xl-count="${key}"]`)) c.textContent = label;
     for (const note of document.querySelectorAll(`[data-xl-note="${key}"]`)) {
       if (!L) break;
-      const imagery = /^(wmts|wms|arcgis|arcgis-image)$/.test(L.kind);
+      const imagery = /^(wmts|wms|arcgis|arcgis-image|goes-loop)$/.test(L.kind);
       const ldr = loaders[L.kind];
       if (!s.on) { note.hidden = true; note.innerHTML = ""; }
       else {
@@ -149,6 +149,18 @@
     }
     if (root.gsSyncLayerGroups) root.gsSyncLayerGroups();
     if (root.GsaWelcome && root.GsaWelcome.syncSwitches) root.GsaWelcome.syncSwitches();
+    publishSurveillance();
+  }
+
+  function publishSurveillance() {
+    const host = document.getElementById("cesium");
+    if (!host) return;
+    const on = [];
+    byKey.forEach((L, key) => {
+      if (L.group === "surveillance" && S(key).on) on.push(key);
+    });
+    const next = on.join(" ");
+    if (host.dataset.visibleSurveillance !== next) host.dataset.visibleSurveillance = next;
   }
 
   function setActive(key, on) {
@@ -157,6 +169,7 @@
     const s = S(key);
     const ld = loaders[L.kind];
     s.on = Boolean(on);
+    if (root.GsaMapLink && root.GsaMapLink.note) root.GsaMapLink.note();
     if (!s.on) {
       s.token += 1;
       s.loading = false;

@@ -278,6 +278,7 @@ function gsa_filter_scan_state($snap, $id, $country)
 // Aircraft cron cache. The runner is the only process that calls adsb.lol.
 // Visitors read data/aircraft-cache.json through /api/aircraft and /api/mil.
 defined('GSA_AIRCRAFT_PRUNE_MS') || define('GSA_AIRCRAFT_PRUNE_MS', 15 * 60 * 1000);
+defined('GSA_AIRCRAFT_EMERG_PRUNE_MS') || define('GSA_AIRCRAFT_EMERG_PRUNE_MS', 45 * 60 * 1000);
 defined('GSA_AIRCRAFT_CAP') || define('GSA_AIRCRAFT_CAP', 2500);
 defined('GSA_AIRCRAFT_MIL_SEC') || define('GSA_AIRCRAFT_MIL_SEC', 15 * 60);
 defined('GSA_AIRCRAFT_STALE_SEC') || define('GSA_AIRCRAFT_STALE_SEC', 20 * 60);
@@ -382,18 +383,26 @@ function gsa_adsb_retry_at($value)
 
 function gsa_adsb_civilian_job($step)
 {
-    $cycle = array('origin', 'ladd', 'pia', 'squawk7700');
-    $kind = $cycle[((int) $step) % count($cycle)];
-    if ($kind === 'origin') {
-        return array('tag' => 'origin', 'url' => 'https://api.adsb.lol/v2/point/35.84/-90.7/250');
+    // One request per cron tick. 7500, 7600 and 7700 rotate with the other
+    // civilian pulls so the emergency layer stays inside the daily cap.
+    $cycle = array(
+        array('tag' => 'origin', 'url' => 'https://api.adsb.lol/v2/point/35.84/-90.7/250'),
+        array('tag' => 'ladd', 'url' => 'https://api.adsb.lol/v2/ladd'),
+        array('tag' => 'pia', 'url' => 'https://api.adsb.lol/v2/pia'),
+        array('tag' => 'squawk7700', 'url' => 'https://api.adsb.lol/v2/squawk/7700'),
+        array('tag' => 'squawk7600', 'url' => 'https://api.adsb.lol/v2/squawk/7600'),
+        array('tag' => 'squawk7500', 'url' => 'https://api.adsb.lol/v2/squawk/7500'),
+    );
+    return $cycle[((int) $step) % count($cycle)];
+}
+
+function gsa_aircraft_is_emergency($point)
+{
+    if (!is_array($point)) {
+        return false;
     }
-    if ($kind === 'ladd') {
-        return array('tag' => 'ladd', 'url' => 'https://api.adsb.lol/v2/ladd');
-    }
-    if ($kind === 'pia') {
-        return array('tag' => 'pia', 'url' => 'https://api.adsb.lol/v2/pia');
-    }
-    return array('tag' => 'squawk7700', 'url' => 'https://api.adsb.lol/v2/squawk/7700');
+    $squawk = (string) ($point['squawk'] ?? '');
+    return $squawk === '7500' || $squawk === '7600' || $squawk === '7700';
 }
 
 function gsa_map_adsb_point($row, $tag)
@@ -436,6 +445,8 @@ function gsa_map_adsb_point($row, $tag)
         'ladd' => (bool) ($flags & 8) || $tag === 'ladd',
         'baro_rate' => $row['baro_rate'] ?? null,
         'seen_pos' => $row['seen_pos'] ?? null,
+        'wd' => is_numeric($row['wd'] ?? null) ? (int) round((float) $row['wd']) : null,
+        'ws' => is_numeric($row['ws'] ?? null) ? (int) round((float) $row['ws']) : null,
         'ts' => (int) round(microtime(true) * 1000),
     );
 }
@@ -452,10 +463,16 @@ function gsa_aircraft_live_load()
 
 function gsa_aircraft_live_prune($map)
 {
-    $cut = (int) round(microtime(true) * 1000) - GSA_AIRCRAFT_PRUNE_MS;
+    $now = (int) round(microtime(true) * 1000);
+    $cut = $now - GSA_AIRCRAFT_PRUNE_MS;
+    $emergCut = $now - GSA_AIRCRAFT_EMERG_PRUNE_MS;
     $kept = array();
     foreach ($map as $key => $point) {
-        if (is_array($point) && (int) ($point['ts'] ?? 0) >= $cut) {
+        if (!is_array($point)) {
+            continue;
+        }
+        $limit = gsa_aircraft_is_emergency($point) ? $emergCut : $cut;
+        if ((int) ($point['ts'] ?? 0) >= $limit) {
             $kept[$key] = $point;
         }
     }
@@ -483,11 +500,29 @@ function gsa_aircraft_publish($map, $meta)
     $count = count($map);
     $points = array_values($map);
     // Hash map already dedupes by hex. Only sort when we have to cap.
+    // Emergency squawks (7500/7600/7700) always survive the cap.
     if ($count > GSA_AIRCRAFT_CAP) {
         usort($points, function ($a, $b) {
             return ((int) ($b['ts'] ?? 0)) <=> ((int) ($a['ts'] ?? 0));
         });
-        $points = array_slice($points, 0, GSA_AIRCRAFT_CAP);
+        $emerg = array();
+        $rest = array();
+        foreach ($points as $point) {
+            if (gsa_aircraft_is_emergency($point)) {
+                $emerg[] = $point;
+            } else {
+                $rest[] = $point;
+            }
+        }
+        if (count($emerg) >= GSA_AIRCRAFT_CAP) {
+            $points = array_slice($emerg, 0, GSA_AIRCRAFT_CAP);
+        } else {
+            $room = GSA_AIRCRAFT_CAP - count($emerg);
+            if (count($rest) > $room) {
+                $rest = array_slice($rest, 0, $room);
+            }
+            $points = array_merge($emerg, $rest);
+        }
     }
     $layer = array(
         'points' => $points,

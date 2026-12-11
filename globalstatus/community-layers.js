@@ -89,10 +89,12 @@
   }
 
   function pickerHtml() {
-    const rows = LAYERS.map((l) =>
-      `<button type="button" class="welcome-xl gsc-layer" data-welcome-cf="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
-      `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-cf-count="${l.key}">—</em>` +
-      `<span class="switch" aria-hidden="true"></span></button>`).join("");
+    const rows = LAYERS.map((l) => {
+      const button = `<button type="button" class="welcome-xl gsc-layer" data-welcome-cf="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
+        `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-cf-count="${l.key}">—</em>` +
+        `<span class="switch" aria-hidden="true"></span></button>`;
+      return button;
+    }).join("");
     return rows +
       `<p class="gsr-note gsc-note" data-cf-ui>When this is the only category on, the map shows only live data people opted to share. Turn on LIVE AIR TRAFFIC, GLOBAL MARITIME TRAFFIC, GLOBAL MESH NODES or GLOBAL AM FM TOWERS as well and missing targets are added there too.</p>` +
       `<p class="gsr-note gsc-note" data-cf-ui>Pagers, tire sensors, Bluetooth, meters, radio GPS units and audio are never shared or shown here.</p>`;
@@ -218,6 +220,7 @@
   function setLayer(key, on) {
     if (!BYKEY[key]) return;
     st.layers[key] = Boolean(on);
+    if (root.GsaMapLink && root.GsaMapLink.note) root.GsaMapLink.note();
     if (LAYERS.some((l) => st.layers[l.key])) {
       startPoll();
       poll();
@@ -252,6 +255,7 @@
 
   root.GsaCommunity = {
     init, pickerHtml, railHtml, render, clearAll, syncRegular, setLayer,
+    keys: LAYERS.map((l) => l.key),
     isOn: (k) => Boolean(st.layers[k]),
     version: V,
   };
