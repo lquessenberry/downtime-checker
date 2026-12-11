@@ -1818,6 +1818,131 @@ function military_snapshot()
     );
 }
 
+// AIRCRAFT PATH ON CLICK. The recent trace (about the last 30 minutes) of the
+// plane a visitor clicked, from adsb.lol's trace files. The folder is the LAST
+// two characters of the lowercase hex. The body is gzip even when the
+// Content-Type says JSON, so the bytes are fetched raw, gzdecoded, then
+// json_decoded. remote_json() is not used: it json_decodes without gzdecode.
+// Not trace_full (a whole day), not api.adsb.lol, not stored positions.
+
+function gsa_aircraft_trace_url($hex)
+{
+    $hex = strtolower((string) $hex);
+    return 'https://adsb.lol/data/traces/' . substr($hex, -2) . '/trace_recent_' . $hex . '.json';
+}
+
+// Returns array('ok' => bool, 'code' => int, 'body' => string|null).
+function gsa_aircraft_trace_fetch($url)
+{
+    if (!function_exists('curl_init')) {
+        return array('ok' => false, 'code' => 0, 'body' => null);
+    }
+    $ch = curl_init($url);
+    curl_setopt_array($ch, array(
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 8,
+        CURLOPT_HTTPHEADER => array('Accept: application/json'),
+        CURLOPT_USERAGENT => 'GlobalStatusApp/1.0 (+https://globalstatus.app)',
+    ));
+    $body = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    if ($body === false || $code !== 200) {
+        return array('ok' => false, 'code' => $code, 'body' => null);
+    }
+    return array('ok' => true, 'code' => $code, 'body' => (string) $body);
+}
+
+// Turns the raw trace bytes into a list of array('lat' => .., 'lon' => ..).
+// A row is kept only when latitude and longitude are both numbers.
+function gsa_aircraft_trace_parse($bytes)
+{
+    if (!is_string($bytes) || $bytes === '') {
+        return array();
+    }
+    if (substr($bytes, 0, 2) === "\x1f\x8b") {
+        $bytes = @gzdecode($bytes);
+        if ($bytes === false) {
+            return array();
+        }
+    }
+    $data = json_decode($bytes, true);
+    if (!is_array($data) || !isset($data['trace']) || !is_array($data['trace'])) {
+        return array();
+    }
+    $path = array();
+    foreach ($data['trace'] as $row) {
+        if (!is_array($row) || count($row) < 3) {
+            continue;
+        }
+        $lat = $row[1];
+        $lon = $row[2];
+        if (!is_int($lat) && !is_float($lat)) {
+            continue;
+        }
+        if (!is_int($lon) && !is_float($lon)) {
+            continue;
+        }
+        if (!is_finite((float) $lat) || !is_finite((float) $lon)) {
+            continue;
+        }
+        if ($lat < -90 || $lat > 90 || $lon < -180 || $lon > 180) {
+            continue;
+        }
+        $path[] = array('lat' => $lat, 'lon' => $lon);
+    }
+    return $path;
+}
+
+// The cached lat/lon list for one hex. A 404, timeout, or bad body gives an
+// empty list, which is cached too so a missing plane is not refetched on
+// every click. $fetcher is only replaced by the offline test.
+function gsa_aircraft_path($hex, $fetcher = null)
+{
+    global $dataDir;
+    $hex = strtolower(trim((string) $hex));
+    if (!preg_match('/^[0-9a-f]{6}$/', $hex)) {
+        return array();
+    }
+    // Cached per hex for 3 minutes (inside the 2 to 5 minute range).
+    $ttl = 180;
+    $dir = $dataDir . '/aircraft-path';
+    $file = $dir . '/' . $hex . '.json';
+    if (is_file($file)) {
+        $cached = json_decode((string) @file_get_contents($file), true);
+        if (is_array($cached) && isset($cached['path']) && is_array($cached['path'])
+            && (time() - (int) ($cached['fetchedAt'] ?? 0)) < $ttl) {
+            return array_values($cached['path']);
+        }
+    }
+    if ($fetcher === null) {
+        $fetcher = 'gsa_aircraft_trace_fetch';
+    }
+    $result = $fetcher(gsa_aircraft_trace_url($hex));
+    $path = array();
+    if (is_array($result) && !empty($result['ok']) && isset($result['body'])) {
+        $path = gsa_aircraft_trace_parse($result['body']);
+    }
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+    if (is_dir($dir)) {
+        $tmp = $file . '.' . getmypid() . '.tmp';
+        if (@file_put_contents($tmp, json_encode(array('fetchedAt' => time(), 'path' => $path))) !== false) {
+            @rename($tmp, $file);
+        }
+        // Old per-hex files are not needed once they are well past the TTL.
+        foreach ((array) @glob($dir . '/*.json') as $old) {
+            if (is_file($old) && time() - (int) @filemtime($old) > 3600) {
+                @unlink($old);
+            }
+        }
+    }
+    return $path;
+}
+
 function aircraft_detail($hex, $query)
 {
     global $root;
@@ -1879,6 +2004,9 @@ function aircraft_detail($hex, $query)
             $detail['photo'] = aircraft_photo_from(remote_json('https://api.planespotters.net/pub/photos/reg/' . rawurlencode($reg), null, $spotter));
         }
     }
+    // Recent path of this plane (about the last 30 minutes). Empty when the
+    // trace is missing or failed; the card still opens.
+    $detail['path'] = gsa_aircraft_path($hex);
     return $detail;
 }
 
