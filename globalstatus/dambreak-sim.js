@@ -552,8 +552,16 @@
     });
     ui.results.addEventListener("click", openResults);
     ui.clear.addEventListener("click", clearMap);
-    $("db-close").addEventListener("click", function () { st.hudClosed = true; });
-    ui.reopen.addEventListener("click", function () { st.hudClosed = false; });
+    // Closing the panel pauses the wave, stops the sound and lifts the pictures.
+    $("db-close").addEventListener("click", function () {
+      st.hudClosed = true;
+      st.playing = false;
+      FX.hidden = true;
+      fxClear();
+      renderHud();
+    });
+    ui.reopen.addEventListener("click", function () { st.hudClosed = false; FX.hidden = false; renderHud(); });
+    snd = ui.sound({ id: "db", src: DAM_SOUND, label: "Dam break sound", storageKey: "gsa-dambreak-sound", buttonId: "db-sound", volume: 0.85, isPlaying: soundOn });
     var method = document.createElement("button");
     method.type = "button";
     method.id = "db-method";
@@ -562,6 +570,227 @@
     method.addEventListener("click", openMethod);
     ui.hud.insertBefore(method, ui.disc);
     return ui;
+  }
+  // ------------------------------------------------------------------ breach and wave pictures
+  // Will's Dam Break picture at the breach and a softly feathered oval of his rushing floodwater riding the wave front
+  // down the valley. Transparent sprite sheets flipped on one BillboardCollection (the tornado,
+  // volcano, wildfire, hurricane and flood way). The pictures follow the path and arrival times
+  // the model already computed; they do not change the path, the depth or the counts.
+  var BREACH_SHEET = "/images/dam-breach.webp?v=20261211db2";
+  var WAVE_SHEET = "/images/dam-wave.webp?v=20261211db2";
+  var FX = {
+    coll: null, sites: [], hidden: false, pre: null, timer: 0, px: 0, camH: 0, mpp: 0, shown: 0,
+    breach: { src: BREACH_SHEET, FW: 307, FH: 169, N: 37, urls: null, loading: false, failed: false },
+    wave: { src: WAVE_SHEET, FW: 360, FH: 147, N: 25, urls: null, loading: false, failed: false },
+    fps: 6, waveFps: 8, t0: 0, built: null, front: null, waveKm: 0, wavePx: 0,
+    breachH: 2500, waveH: 1700, LOOP: 12
+  };
+  function loadSheet(sh) {
+    if (sh.urls || sh.loading || sh.failed || typeof Image === "undefined") return;
+    sh.loading = true;
+    var img = new Image();
+    img.onload = function () {
+      sh.loading = false;
+      var n = Math.max(1, Math.round(img.naturalWidth / sh.FW));
+      sh.FH = img.naturalHeight; sh.N = n;
+      var urls = [];
+      for (var i = 0; i < n; i += 1) {
+        var c = document.createElement("canvas");
+        c.width = sh.FW; c.height = sh.FH;
+        c.getContext("2d").drawImage(img, i * sh.FW, 0, sh.FW, sh.FH, 0, 0, sh.FW, sh.FH);
+        // One data URL per frame, so every billboard shares the same texture (no dark boxes).
+        urls.push(c.toDataURL("image/png"));
+      }
+      sh.urls = urls;
+      fxUpdate();
+    };
+    img.onerror = function () { sh.loading = false; sh.failed = true; };
+    img.src = sh.src;
+  }
+  function fxActive() {
+    return Boolean(st.on && st.run && st.route && st.grid && !FX.hidden && (st.playing || st.f > 0));
+  }
+  // Where the wave front is now: between the last path cell the water reached and the next
+  // one, by the arrival times the model already computed.
+  function waveFront() {
+    var r = st.route, g = st.grid;
+    if (!r || !g || !r.path || r.path.length < 2) return null;
+    if (st.ptsFor !== r) { st.pts = pathPoints(g, r.path); st.ptsFor = r; }
+    var t = timeSec(), pts = st.pts;
+    var last = 0, i;
+    for (i = 1; i < r.path.length; i += 1) {
+      if (r.arrival[r.path[i]] <= t) last = i;
+      else break;
+    }
+    var a = pts[last], km = r.distKm[last] || 0, depth = r.depth[r.path[last]] || 0;
+    var next = last + 1 < r.path.length ? r.path[last + 1] : -1;
+    var lon = a.lon, lat = a.lat, end = true;
+    if (next >= 0 && r.arrival[next] < Infinity) {
+      var t0 = r.arrival[r.path[last]], t1 = r.arrival[next];
+      var u = t1 > t0 ? clamp((t - t0) / (t1 - t0), 0, 1) : 0;
+      var b = pts[last + 1];
+      lon = a.lon + (b.lon - a.lon) * u;
+      lat = a.lat + (b.lat - a.lat) * u;
+      km += ((r.distKm[last + 1] || km) - km) * u;
+      end = false;
+    }
+    return { lon: lon, lat: lat, km: km, depthM: depth, end: end, idx: last };
+  }
+  function fxEnsure() {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) return false;
+    if (FX.coll) return true;
+    loadSheet(FX.breach); loadSheet(FX.wave);
+    if (!FX.breach.urls || !FX.wave.urls) return false;
+    FX.coll = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
+    if (!FX.pre) FX.pre = v.scene.preRender.addEventListener(function () { fxLayout(); });
+    // The pictures keep moving while they are up, even with the clock paused.
+    if (!FX.timer) FX.timer = setInterval(requestRender, Math.round(1000 / FX.waveFps));
+    FX.t0 = performance.now();
+    return true;
+  }
+  function fxSite(kind, sh, pos, worldH, k, off) {
+    var C = root.Cesium, frames = [];
+    for (var f = 0; f < sh.N; f += 1) {
+      frames.push(FX.coll.add({ id: { _dbFx: kind }, image: sh.urls[f], show: false, sizeInMeters: true, position: pos,
+        width: 1000 * sh.FW / sh.FH, height: 1000,
+        verticalOrigin: kind === "breach" ? C.VerticalOrigin.BOTTOM : C.VerticalOrigin.CENTER,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY }));
+    }
+    return { kind: kind, sh: sh, pos: pos, worldH: worldH, k: k, off: off, frames: frames, on: -1 };
+  }
+  function fxBuildSites() {
+    var C = root.Cesium;
+    FX.sites.forEach(function (s) { s.frames.forEach(function (b) { try { FX.coll.remove(b); } catch (e) {} }); });
+    var at = st.aim;
+    var breachPos = C.Cartesian3.fromDegrees(at.lon, at.lat, 0);
+    FX.sites = [
+      fxSite("wave", FX.wave, breachPos, FX.waveH * 0.7, 0.7, 11),
+      fxSite("wave", FX.wave, breachPos, FX.waveH, 1, 0),
+      fxSite("breach", FX.breach, breachPos, FX.breachH, 1, 0)
+    ];
+    FX.built = st.route;
+  }
+  function fxClear() {
+    var v = viewer();
+    if (v && FX.coll) { try { v.scene.primitives.remove(FX.coll); } catch (e) {} }
+    if (FX.pre) { try { FX.pre(); } catch (e2) {} FX.pre = null; }
+    if (FX.timer) { clearInterval(FX.timer); FX.timer = 0; }
+    FX.coll = null; FX.sites = []; FX.built = null; FX.px = 0; FX.shown = 0; FX.front = null; FX.wavePx = 0;
+    requestRender();
+  }
+  // Zoom sizing, the tornado pattern: real-world meters, a small pixel floor at city zoom
+  // that falls with distance past 100 km, hidden at 1,500-2,000 km. Never grows on zoom-out.
+  var FX_TAPER_M = 100000, FX_HIDE_0 = 1500000, FX_HIDE_1 = 2000000;
+  function fxMpp(pos) {
+    var v = viewer(), C = root.Cesium, mpp = 0;
+    try { mpp = v.camera.getPixelSize(new C.BoundingSphere(pos, 1), v.canvas.clientWidth, v.canvas.clientHeight); } catch (e) {}
+    return mpp > 0 ? mpp : 0;
+  }
+  function fxCamHeight() {
+    var v = viewer(), C = root.Cesium, h = 0;
+    try { h = C.Cartographic.fromCartesian(v.camera.position).height; } catch (e) {}
+    return h > 0 ? h : 0;
+  }
+  function fxFloor(minPx, camH) {
+    if (!(camH > 0) || camH <= FX_TAPER_M) return minPx;
+    if (camH >= FX_HIDE_1) return 0;
+    return minPx * FX_TAPER_M / camH;
+  }
+  function fxDistFade(px, camH) {
+    if (camH >= FX_HIDE_1 || px <= 2) return 0;
+    if (px < 8) return (px - 2) / 6;
+    if (camH >= FX_HIDE_0) {
+      var u = Math.min(1, (camH - FX_HIDE_0) / (FX_HIDE_1 - FX_HIDE_0));
+      return 1 - u * u * (3 - 2 * u);
+    }
+    return 1;
+  }
+  // The breach plays once from the moment it shows, then loops its last frames (water pouring through).
+  function breachFrame(sh, now) {
+    var n = Math.floor(((now - FX.t0) / 1000) * FX.fps);
+    if (n < sh.N) return Math.max(0, n);
+    var loop = Math.min(FX.LOOP, sh.N);
+    return sh.N - loop + ((n - sh.N) % loop);
+  }
+  function fxLayout() {
+    var C = root.Cesium;
+    if (!FX.coll || !C) return;
+    var camH = fxCamHeight();
+    FX.camH = camH;
+    var now = performance.now();
+    var tick = Math.floor((now / 1000) * FX.waveFps);
+    var front = waveFront();
+    FX.front = front;
+    var trail = null;
+    if (front && st.route) {
+      // A smaller second crest a little behind the front, on the path.
+      var j = Math.max(0, front.idx - 2), pts = st.pts;
+      if (pts && j < front.idx) trail = pts[j];
+    }
+    var px0 = 0, shown = 0, wavePx = 0;
+    for (var i = 0; i < FX.sites.length; i += 1) {
+      var s = FX.sites[i], sh = s.sh;
+      var fr = s.kind === "breach" ? breachFrame(sh, now) : (tick + s.off) % sh.N;
+      if (s.on >= 0 && s.on !== fr && s.frames[s.on]) s.frames[s.on].show = false;
+      s.on = fr;
+      var b = s.frames[fr];
+      var alpha = 1, pos = s.pos;
+      if (s.kind === "wave") {
+        var at = s.k < 1 ? trail : front;
+        if (!at || !front || front.km < 0.3) { b.show = false; continue; }
+        pos = C.Cartesian3.fromDegrees(at.lon, at.lat, 0);
+        b.position = pos;
+        // Fades in leaving the dam; settles a little once the water stops spreading.
+        alpha = clamp(front.km / 1.5, 0, 1) * (front.end && st.f >= 1 ? 0.75 : 1);
+      }
+      var mpp = fxMpp(pos);
+      var worldH = s.worldH;
+      var real = mpp > 0 ? worldH / mpp : 0;
+      var px = Math.max(real, fxFloor((s.kind === "breach" ? 30 : 24) * s.k, camH));
+      var fade = fxDistFade(px, camH);
+      // Billboard sizes are packed into 16 bits, so the billboard stays 1 km tall and scale carries the size.
+      b.width = 1000 * sh.FW / sh.FH;
+      b.height = 1000;
+      b.scale = (mpp > 0 ? px * mpp : worldH) / 1000;
+      b.color = C.Color.WHITE.withAlpha(fade * alpha);
+      b.show = fade * alpha > 0;
+      if (b.show) shown += 1;
+      if (s.kind === "breach") { px0 = b.show ? px : 0; FX.mpp = mpp; }
+      else if (s.k === 1) wavePx = b.show ? px : 0;
+    }
+    FX.px = px0; FX.wavePx = wavePx; FX.shown = shown;
+  }
+  function fxUpdate() {
+    if (!fxActive()) { if (FX.coll) fxClear(); return; }
+    if (!fxEnsure()) return;
+    if (FX.built !== st.route) fxBuildSites();
+    requestRender();
+  }
+  // ------------------------------------------------------------------ dam break sound
+  var DAM_SOUND = "/sounds/dam-break.mp3?v=20261211db2";
+  var snd = null;
+  function soundOn() { return Boolean(st.on && st.run && st.route && st.playing && !FX.hidden); }
+  function soundSync() { if (snd) snd.sync(soundOn()); }
+  function timeText(t) {
+    return t < 3600 ? Math.round(t / 60) + " min" : (t / 3600).toFixed(1) + " h";
+  }
+  function warnLine() {
+    return st.warning === "h2" ? "Warning more than 2 hours ahead" : st.warning === "min30" ? "Warning about 30 minutes ahead" : "No warning";
+  }
+  function liveNote(counts) {
+    if (!st.run || !st.route) return "";
+    var t = timeSec();
+    var front = waveFront();
+    var km = front ? front.km : (counts && counts.reachedKm) || 0;
+    var depth = front ? front.depthM : 0;
+    var area = (counts && counts.wetKm2) || 0;
+    if (!front) {
+      return timeText(t) + " after the breach. The water pools at the break, because the path stops in a hollow here. About " +
+        area.toFixed(0) + " km² under water. " + warnLine() + ".";
+    }
+    return timeText(t) + " after the breach. Wave front " + km.toFixed(1) + " km down the valley, about " +
+      depth.toFixed(1) + " m deep there, " + area.toFixed(0) + " km² under water. " + warnLine() + ".";
   }
   function segOn(nodes, attr, value) {
     var i;
@@ -632,6 +861,8 @@
     ui.play.textContent = st.playing ? "Pause" : "Play";
     ui.play.setAttribute("aria-pressed", st.playing ? "true" : "false");
     paintReadout();
+    fxUpdate();
+    soundSync();
   }
   function paintReadout() {
     if (!ui) return;
@@ -643,7 +874,8 @@
     }
     ui.readout.textContent = clockText();
     if (document.activeElement !== ui.scrub) ui.scrub.value = String(Math.round(clamp(st.f, 0, 1) * 1000));
-    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(liveCounts(), st.run.popStatus);
+    var live = liveCounts();
+    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(live, st.run.popStatus, { note: liveNote(live) });
   }
   function clearFlood() {
     if (root.GsaFloodGrid && root.GsaFloodGrid.clear) {
@@ -831,6 +1063,7 @@
     st.f = 0;
     st.run = null;
     st.route = null;
+    FX.hidden = false;
     renderHud();
     var box = windowBox(aim.lon, aim.lat);
     root.GsaFloodGrid.load(box, { maxCells: gridCap(), level: 11 }).then(function (grid) {
@@ -880,6 +1113,7 @@
     else {
       rows += C.row("People exposed", C.fmt(counts.people)) +
         C.row("Deaths, low–high", C.range(counts.deathsLo, counts.deathsHi)) +
+        C.row("Death rate", C.pctRange(counts)) +
         C.row("Deaths, likely", C.fmt(counts.deathsLikely)) +
         C.row("Injured", C.range(counts.injuredLo, counts.injuredHi)) +
         C.row("Displaced", C.range(counts.displacedLo, counts.displacedHi)) +
@@ -895,7 +1129,9 @@
     st.hudClosed = true;
     var note = "<p>Deaths use Graham's 1999 table for low and medium severity. The high row is not used, because that row is only for a flood that sweeps the ground clean in seconds, and this model does not decide that. A warning lowers deaths. It does not change buildings.</p>" +
       "<p>Injuries are not in that table. They are a wide illustration beside the death range. The path stops at 50 km, at a hollow, or at the edge of the window. Levees are not in the elevation. A sampled height can be off by several metres.</p>";
-    ui.showCard("Full results", "#2f6fed", "<dl class=\"hz-facts\">" + factRows(liveCounts()) + "</dl>" + note);
+    var live = liveCounts();
+    ui.showCard("Full results", "#2f6fed", '<div class="hz-counter">' + root.GsaSimCommon.counterHtml(live, st.run.popStatus, { note: liveNote(live) }) + "</div>" +
+      "<dl class=\"hz-facts\">" + factRows(live) + "</dl>" + note);
   }
   function openMethod() {
     if (!ui) return;
@@ -922,6 +1158,7 @@
       if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) { try { root.GsaMap.setLayer("effects", false); } catch (e2) {} }
       st.on = true;
       st.hudClosed = false;
+      FX.hidden = false;
       loadData();
       renderHud();
     } else {
@@ -945,7 +1182,7 @@
     if (!v) return false;
     var hits = [];
     try { hits = v.scene.drillPick(position, 6) || []; } catch (e) { return false; }
-    return hits.some(function (hit) { return hit && hit.id && hit.id._db; });
+    return hits.some(function (hit) { return hit && hit.id && (hit.id._db || hit.id._dbFx); });
   }
   function handleClick(position) {
     if (!st.on) return false;
@@ -979,7 +1216,15 @@
     hideHud: hideHud, ownsPick: ownsPick, handleClick: handleClick,
     model: model,
     setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; draw(); renderHud(); },
-    seek: seek, play: play, pause: pause
+    seek: seek, play: play, pause: pause,
+    debug: function () {
+      var f = FX.front;
+      return { playing: st.playing, f: st.f, fx: Boolean(FX.coll), fxHidden: FX.hidden, shown: FX.shown,
+        px: Math.round(FX.px || 0), wavePx: Math.round(FX.wavePx || 0), camH: Math.round(FX.camH || 0),
+        meters: Math.round((FX.px || 0) * (FX.mpp || 0)), frontKm: f ? Math.round(f.km * 10) / 10 : 0,
+        frontLon: f ? f.lon : null, frontLat: f ? f.lat : null, aim: st.aim,
+        soundPlaying: Boolean(snd && snd.playing()), soundMuted: Boolean(snd && snd.muted()) };
+    }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { mount(); });
   else mount();

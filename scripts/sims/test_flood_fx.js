@@ -46,7 +46,7 @@ assert.ok(src.includes('storageKey: "gsa-flood-sound"'));
 
 // Cache busting.
 assert.ok(html.includes("/flood-sim.js?v=20261211fl2"));
-assert.ok(sw.includes('var CACHE = "gs-splash-20261211fl2"'));
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+"/.test(sw));
 
 // Assets exist and are within budget.
 const webp = fs.readFileSync(path.join(ROOT, "globalstatus/images/flood-water.webp"));
