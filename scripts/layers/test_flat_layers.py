@@ -64,7 +64,8 @@ class FlatLayersTest(unittest.TestCase):
         self.assertLess(html.index('id="clock"'), html.index('id="open-categories"'))
 
     def test_versions_bumped(self):
-        self.assertIn('CACHE = "gs-splash-20261211ci1"', read("sw.js"))
+        # Later pushes bump the cache name again; any newer splash cache is fine.
+        self.assertRegex(read("sw.js"), r'CACHE = "gs-splash-20261211[a-z]{2}\d"')
         html = read("index.html")
         self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261211ci1")
         for asset in ("extra-layers.css", "welcome.js", "extra-layers.js"):
