@@ -156,8 +156,18 @@ class WiringTest(unittest.TestCase):
 
     def test_layer_is_wired_in_cesium(self):
         js = self.read("cesium.js")
-        for needle in ('dams: false', 'DAMS_KEYS', 'GsaDams.init', 'GsaDams.sourceFor', 'GsaDams.setActive', 'GsaDams.statusParts', 'GsaDams.popupHtml', 'dams: "GLOBAL MAJOR DAMS"', '"coastal", "dams"'):
+        for needle in ('dams: false', 'DAMS_KEYS', 'GsaDams.init', 'GsaDams.sourceFor', 'GsaDams.setActive', 'GsaDams.statusParts', 'GsaDams.popupHtml', 'dams: "GLOBAL MAJOR DAMS"'):
             self.assertIn(needle, js)
+
+    def test_dams_is_not_a_space_weather_key(self):
+        # Startup makes a data source for every SPACE_KEYS entry from state.live,
+        # which has no dams slot, so listing dams there stopped the globe opening.
+        js = self.read("cesium.js")
+        space = re.search(r"const SPACE_KEYS = \[([^\]]*)\];", js).group(1)
+        self.assertNotIn('"dams"', space)
+        live = js.split("  live: {")[1].split("\n  },")[0]
+        for key in re.findall(r'"([^"]+)"', space):
+            self.assertRegex(live, r"\n    " + re.escape(key) + r": \{", key)
 
     def test_layer_never_touches_the_simulator(self):
         js = self.read("dams.js")

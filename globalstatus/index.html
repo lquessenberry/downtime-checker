@@ -690,7 +690,7 @@
           return true;
         }
         if (splash) splash.classList.remove("is-desktop-split");
-        splash.classList.remove("is-copy-over");
+        if (splash) splash.classList.remove("is-copy-over");
         if (panel.parentNode !== visual) visual.appendChild(panel);
         if (copy && splash && copy.parentNode !== splash) splash.appendChild(copy);
         return false;
@@ -1793,7 +1793,7 @@
   <script src="/layer-counts.js?v=20261208sp1"></script>
   <script src="/map-link.js?v=20261208em1"></script>
   <script src="/source-cards.js?v=20261211dm1"></script>
-  <script src="/welcome.js?v=20261211dm1"></script>
+  <script src="/welcome.js?v=20261211dm2"></script>
   <script src="/extra-layers-registry.js?v=20261208sp1"></script>
   <script src="/extra-layers.js?v=20261208link1"></script>
   <script src="/custom-packs-loader.js?v=20261127a"></script>
@@ -1810,6 +1810,6 @@
   <script src="/news-ticker.js?v=20261210tk1"></script>
   <script src="/measure.js?v=20261210sv1"></script>
   <script src="/street.js?v=20261210sv2"></script>
-  <script src="/cesium.js?v=20261211dm1"></script>
+  <script src="/cesium.js?v=20261211dm2"></script>
 </body>
 </html>

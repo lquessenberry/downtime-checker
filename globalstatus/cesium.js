@@ -166,7 +166,7 @@ const state = {
 };
 
 // SPACE & WEATHER layer keys (spaceweather.js owns their data and timers).
-const SPACE_KEYS = ["iss", "volcanoes", "disasters", "radar", "nwsalerts", "rivers", "coastal", "dams", "aurora", "tsunami", "hurricanes", "wildfires"];
+const SPACE_KEYS = ["iss", "volcanoes", "disasters", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires"];
 // INFRASTRUCTURE layer keys (infra.js draws them as point primitives, not entities).
 const INFRA_KEYS = ["airports", "bases", "celltowers", "powerplants", "police", "sheriff", "fire", "hospitals"];
 const FIREARMS_KEYS = ["gunsusa", "gunsworld"];
