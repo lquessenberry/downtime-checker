@@ -40,10 +40,16 @@ assert.ok(vsrc.indexOf("BillboardCollection") > 0 && vsrc.indexOf("function fxCl
 assert.ok((vsrc.match(/fxClear\(\);/g) || []).length >= 3, "picture cleared on clear, close, off");
 assert.ok((vsrc.match(/snd\.stop\(\)/g) || []).length >= 4, "sound stopped on reset, clear, close, off");
 assert.ok(vsrc.indexOf("counterHtml(liveCounts(), st.run.popStatus, { note: liveNote() })") > 0, "live counter");
+// Zoom: the eruption is sized in real-world meters (tornado pattern), not fixed pixels.
+assert.ok(vsrc.indexOf("sizeInMeters: true") > 0 && vsrc.indexOf("scaleByDistance") < 0, "eruption sized in meters");
+assert.ok(vsrc.indexOf("camera.getPixelSize") > 0 && vsrc.indexOf("preRender.addEventListener") > 0, "eruption resized from the camera");
+assert.ok(vsrc.indexOf('"/images/volcano-eruption.webp?v=20261211wi2"') > 0, "eruption sprite sheet");
+const sheet = fs.statSync(path.join(ROOT, "globalstatus/images/volcano-eruption.webp"));
+assert.ok(sheet.size > 100000 && sheet.size < 600000, "sheet size " + sheet.size);
 const mp3 = fs.statSync(path.join(ROOT, "globalstatus/sounds/volcano-eruption.mp3"));
 assert.ok(mp3.size > 100000 && mp3.size < 300000, "mp3 size");
 const css = fs.readFileSync(path.join(ROOT, "globalstatus/sim-common.css"), "utf8");
 assert.ok(css.indexOf(".sim-common-hud.sim-has-count > .hz-counter { order: 1;") >= 0, "counter first after Run");
 const idx = fs.readFileSync(path.join(ROOT, "globalstatus/index.html"), "utf8");
-assert.ok(idx.indexOf("/volcano-sim.js?v=20261211vo2") > 0 && idx.indexOf("/sim-common.js?v=20261211vo2") > 0);
+assert.ok(idx.indexOf("/volcano-sim.js?v=20261211wi2") > 0 && idx.indexOf("/sim-common.js?v=20261211vo2") > 0);
 console.log("sim readout checks passed");
