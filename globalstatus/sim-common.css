@@ -5,3 +5,31 @@
 .sim-common-hud .sim-tl.is-off { opacity: 0.55; }
 .sim-common-card[hidden],
 .sim-common-hud[hidden] { display: none; }
+/* After Run, the counter moves to the top of the panel (under the title) and the
+   timeline follows it, so deaths, the death rate and losses show without scrolling. */
+.sim-common-hud.sim-has-count { display: flex; flex-direction: column; }
+.sim-common-hud.sim-has-count > * { flex: 0 0 auto; order: 5; }
+.sim-common-hud.sim-has-count > .effects-hud-head { order: 0; }
+.sim-common-hud.sim-has-count > .hz-counter { order: 1; margin-top: 2px; }
+.sim-common-hud.sim-has-count > .sim-tl { order: 2; }
+.sim-common-hud.sim-has-count > .sim-run { order: 3; }
+.sim-common-hud.sim-has-count > [hidden] { display: none; }
+.sim-common-hud .hz-counter { border-color: #2b3c46; }
+.sim-common-hud .hz-counter-row + .hz-counter-row { margin-top: 6px; }
+.sim-common-hud .hz-counter-row { grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); }
+.sim-common-hud .hz-counter-row strong { font-size: 12.5px; line-height: 1.25; letter-spacing: 0; overflow-wrap: normal; }
+.sim-common-hud .hz-counter-live { margin: 6px 0 0; font-size: 10.5px; line-height: 1.4; color: #d7e6ea; }
+@media (min-width: 801px) {
+  .sim-common-hud.sim-has-count > .hz-counter { position: sticky; top: -1px; z-index: 3; box-shadow: 0 6px 10px rgba(11, 18, 24, 0.7); }
+}
+@media (max-width: 800px) {
+  .sim-common-hud.sim-has-count > .effects-lede { display: none; }
+  .sim-common-hud .hz-counter-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .sim-common-hud .hz-counter-row em { font-size: 8.5px; letter-spacing: 0.06em; }
+  .sim-common-hud .hz-counter-row strong { font-size: 12.5px; }
+  .sim-common-hud .hz-counter-label { display: none; }
+}
+/* The results card repeats the live counter at the top (full screen on phones). */
+.sim-common-card .hz-counter { margin: 0 0 10px; }
+.sim-common-card .hz-counter-row strong { font-size: 14px; }
+.sim-common-card .hz-counter-live { margin: 6px 0 0; font-size: 11px; color: #d7e6ea; }
