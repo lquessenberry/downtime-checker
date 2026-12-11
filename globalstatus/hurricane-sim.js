@@ -584,12 +584,12 @@
   // at the landfall coast, mostly to the right of the track where the water is highest, and
   // come in as the storm nears. Picture only: the surge heights, inland reach, elevation grid
   // and casualty shares are not touched, and no wind damage is added.
-  var EYE_SHEET = "/images/hurricane-eye.webp?v=20261211hu2";
-  var WIND_SHEET = "/images/hurricane-winds.webp?v=20261211hu2";
+  var EYE_SHEET = "/images/hurricane-eye.webp?v=20261211hu3";
+  var WIND_SHEET = "/images/hurricane-winds.webp?v=20261211hu3";
   var FX = {
     eye: null, wind: null, eyeFrames: [], winds: [], hidden: false, pre: null, pose: null, flip: false,
     eyeSheet: { src: EYE_SHEET, FW: 354, FH: 271, N: 37, urls: null, flipped: null, loading: false, failed: false },
-    windSheet: { src: WIND_SHEET, FW: 298, FH: 168, N: 25, urls: null, loading: false, failed: false },
+    windSheet: { src: WIND_SHEET, FW: 288, FH: 163, N: 25, urls: null, loading: false, failed: false },
     eyeOn: -1, eyeFps: 6, windFps: 4, idx: 0, eyePx: 0, windPx: 0, camH: 0, mpp: 0, W: 3
   };
   function loadSheet(sh) {
@@ -606,7 +606,8 @@
         c.width = sh.FW; c.height = sh.FH;
         var g = c.getContext("2d");
         g.drawImage(img, i * sh.FW, 0, sh.FW, sh.FH, 0, 0, sh.FW, sh.FH);
-        urls.push(c);
+        // One data URL per frame, so every site shares the same texture (the wildfire way).
+        urls.push(c.toDataURL("image/png"));
         if (sh === FX.eyeSheet) {
           // South of the equator a hurricane turns the other way, so the eye is mirrored there.
           var m = document.createElement("canvas");
@@ -614,7 +615,7 @@
           var mg = m.getContext("2d");
           mg.translate(sh.FW, 0); mg.scale(-1, 1);
           mg.drawImage(c, 0, 0);
-          flipped.push(m);
+          flipped.push(m.toDataURL("image/png"));
         }
       }
       sh.urls = urls;
@@ -793,7 +794,7 @@
   }
 
   // ------------------------------------------------------------------ storm sound
-  var HURRICANE_SOUND = "/sounds/hurricane-storm.mp3?v=20261211hu2";
+  var HURRICANE_SOUND = "/sounds/hurricane-storm.mp3?v=20261211hu3";
   var snd = null;
   function soundSync() {
     if (!snd) return;
