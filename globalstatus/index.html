@@ -353,22 +353,22 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261211u1" />
-  <link rel="stylesheet" href="/extra-layers.css?v=20261211u1" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261211u1" />
-  <link rel="stylesheet" href="/community-layers.css?v=20261211u1" />
-  <link rel="stylesheet" href="/live-cams.css?v=20261211u1" />
-  <link rel="stylesheet" href="/hazard-sim.css?v=20261211u1" />
-  <link rel="stylesheet" href="/sim-ui.css?v=20261211u1" />
-  <link rel="stylesheet" href="/tornado-sim.css?v=20261211u1" />
-  <link rel="stylesheet" href="/sim-common.css?v=20261211u1" />
-  <link rel="stylesheet" href="/asteroid-sim.css?v=20261211u1" />
-  <link rel="stylesheet" href="/volcano-sim.css?v=20261211u1" />
-  <link rel="stylesheet" href="/wildfire-sim.css?v=20261211u1" />
-  <link rel="stylesheet" href="/hurricane-sim.css?v=20261211u1" />
-  <link rel="stylesheet" href="/flood-sim.css?v=20261211u1" />
-  <link rel="stylesheet" href="/dambreak-sim.css?v=20261211u1" />
-  <link rel="stylesheet" href="/nuke-picker.css?v=20261211u1" />
+  <link rel="stylesheet" href="/cesium.css?v=20261211u2" />
+  <link rel="stylesheet" href="/extra-layers.css?v=20261211u2" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261211u2" />
+  <link rel="stylesheet" href="/community-layers.css?v=20261211u2" />
+  <link rel="stylesheet" href="/live-cams.css?v=20261211u2" />
+  <link rel="stylesheet" href="/hazard-sim.css?v=20261211u2" />
+  <link rel="stylesheet" href="/sim-ui.css?v=20261211u2" />
+  <link rel="stylesheet" href="/tornado-sim.css?v=20261211u2" />
+  <link rel="stylesheet" href="/sim-common.css?v=20261211u2" />
+  <link rel="stylesheet" href="/asteroid-sim.css?v=20261211u2" />
+  <link rel="stylesheet" href="/volcano-sim.css?v=20261211u2" />
+  <link rel="stylesheet" href="/wildfire-sim.css?v=20261211u2" />
+  <link rel="stylesheet" href="/hurricane-sim.css?v=20261211u2" />
+  <link rel="stylesheet" href="/flood-sim.css?v=20261211u2" />
+  <link rel="stylesheet" href="/dambreak-sim.css?v=20261211u2" />
+  <link rel="stylesheet" href="/nuke-picker.css?v=20261211u2" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -1164,6 +1164,8 @@
         <button type="button" class="layer" data-layer-toggle="iss" aria-pressed="false"><span class="layer-name"><span class="swatch sw-iss"></span> ISS POSITION</span><span class="layer-meta"><em data-count="iss">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <p class="sw-note" data-sw-note="iss" hidden></p>
         <button type="button" class="layer" data-layer-toggle="sats" aria-pressed="false"><span class="layer-name"><span class="swatch sats"></span> SATELLITES</span><span class="layer-meta"><em data-count="sats">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-layer-toggle="launches" aria-pressed="false"><span class="layer-name"><span class="swatch launches"></span> GLOBAL UPCOMING LAUNCHES</span><span class="layer-meta"><em data-count="launches">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <p class="sw-note" data-launches-note="launches" hidden></p>
         <button type="button" class="layer" data-layer-toggle="aurora" aria-pressed="false"><span class="layer-name"><span class="swatch sw-aurora"></span> AURORA / SPACE WEATHER</span><span class="layer-meta"><em data-count="aurora">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <p class="sw-note" data-sw-note="aurora" hidden></p>
         <button type="button" class="layer" data-layer-toggle="daynight" aria-pressed="false"><span class="layer-name"><span class="swatch daynight"></span> DAY / NIGHT</span><span class="layer-meta"><em data-count="daynight">—</em><span class="switch" aria-hidden="true"></span></span></button>
@@ -1197,6 +1199,8 @@
         <p class="sw-note" data-sw-note="rivers" hidden></p>
         <button type="button" class="layer" data-layer-toggle="coastal" aria-pressed="false"><span class="layer-name"><span class="swatch sw-coastal"></span> COASTAL WATER LEVELS (US)</span><span class="layer-meta"><em data-count="coastal">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <p class="sw-note" data-sw-note="coastal" hidden></p>
+        <button type="button" class="layer" data-layer-toggle="dams" aria-pressed="false"><span class="layer-name"><span class="swatch dams"></span> GLOBAL MAJOR DAMS</span><span class="layer-meta"><em data-count="dams">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <p class="sw-note" data-dams-note="dams" hidden></p>
       </details>
       <details class="layer-group" id="group-power-comms" data-layer-group="power-comms">
         <summary class="layer-group-head"><span>POWER &amp; COMMUNICATIONS</span><em class="layer-group-count"></em></summary>
@@ -1749,61 +1753,63 @@
   </div>
 
 
-  <script src="/mushroom-cloud.js?v=20261211u1"></script>
-  <script src="/nuke-damage.js?v=20261211u1"></script>
-  <script src="/blast-infra.js?v=20261211u1"></script>
-  <script src="/sim-ui.js?v=20261211u1"></script>
-  <script src="/effects-radius.js?v=20261211u1"></script>
-  <script src="/nuke-picker.js?v=20261211u1"></script>
-  <script src="/land-mask.js?v=20261211u1"></script>
-  <script src="/tornado-sim.js?v=20261211u1"></script>
-  <script src="/sim-common.js?v=20261211u1"></script>
-  <script src="/asteroid-sim.js?v=20261211u1"></script>
-  <script src="/volcano-sim.js?v=20261211u1"></script>
-  <script src="/wildfire-sim.js?v=20261211u1"></script>
-  <script src="/flood-grid.js?v=20261211u1"></script>
-  <script src="/hurricane-sim.js?v=20261211u1"></script>
-  <script src="/flood-sim.js?v=20261211u1"></script>
-  <script src="/dambreak-sim.js?v=20261211u1"></script>
-  <script src="/hazard-sim.js?v=20261211u1"></script>
+  <script src="/mushroom-cloud.js?v=20261211u2"></script>
+  <script src="/nuke-damage.js?v=20261211u2"></script>
+  <script src="/blast-infra.js?v=20261211u2"></script>
+  <script src="/sim-ui.js?v=20261211u2"></script>
+  <script src="/effects-radius.js?v=20261211u2"></script>
+  <script src="/nuke-picker.js?v=20261211u2"></script>
+  <script src="/land-mask.js?v=20261211u2"></script>
+  <script src="/tornado-sim.js?v=20261211u2"></script>
+  <script src="/sim-common.js?v=20261211u2"></script>
+  <script src="/asteroid-sim.js?v=20261211u2"></script>
+  <script src="/volcano-sim.js?v=20261211u2"></script>
+  <script src="/wildfire-sim.js?v=20261211u2"></script>
+  <script src="/flood-grid.js?v=20261211u2"></script>
+  <script src="/hurricane-sim.js?v=20261211u2"></script>
+  <script src="/flood-sim.js?v=20261211u2"></script>
+  <script src="/dambreak-sim.js?v=20261211u2"></script>
+  <script src="/hazard-sim.js?v=20261211u2"></script>
   <script src="/quakes.js"></script>
-  <script src="/sats.js?v=20261211u1"></script>
-  <script src="/spaceweather.js?v=20261211u1"></script>
-  <script src="/infra.js?v=20261211u1"></script>
-  <script src="/firearms.js?v=20261211u1"></script>
-  <script src="/ccw.js?v=20261211u1"></script>
-  <script src="/militias.js?v=20261211u1"></script>
-  <script src="/internet.js?v=20261211u1"></script>
-  <script src="/tfr.js?v=20261211u1"></script>
-  <script src="/delays.js?v=20261211u1"></script>
-  <script src="/airport-wx.js?v=20261211u1"></script>
-  <script src="/airquality.js?v=20261211u1"></script>
-  <script src="/powerlines.js?v=20261211u1"></script>
-  <script src="/paranormal.js?v=20261211u1"></script>
-  <script src="/sky.js?v=20261211u1"></script>
-  <script src="/geocoder.js?v=20261211u1"></script>
-  <script src="/nearby.js?v=20261211u1"></script>
-  <script src="/scope.js?v=20261211u1"></script>
-  <script src="/layer-counts.js?v=20261211u1"></script>
-  <script src="/map-link.js?v=20261211u1"></script>
-  <script src="/source-cards.js?v=20261211u1"></script>
-  <script src="/welcome.js?v=20261211u1"></script>
-  <script src="/extra-layers-registry.js?v=20261211u1"></script>
-  <script src="/extra-layers.js?v=20261211u1"></script>
-  <script src="/custom-packs-loader.js?v=20261211u1"></script>
-  <script src="/satellite-imagery-loader.js?v=20261211u1"></script>
-  <script src="/live-feeds-loader.js?v=20261211u1"></script>
-  <script src="/sdr-driver.js?v=20261211u1"></script>
-  <script src="/sdr-layers.js?v=20261211u1"></script>
-  <script src="/sdr-popup.js?v=20261211u1"></script>
-  <script src="/community-layers.js?v=20261211u1"></script>
-  <script src="/cluster.js?v=20261211u1"></script>
-  <script src="/live-cams.js?v=20261211u1"></script>
-  <script src="/us-population.js?v=20261211u1"></script>
-  <script src="/world-population.js?v=20261211u1"></script>
-  <script src="/news-ticker.js?v=20261211u1"></script>
-  <script src="/measure.js?v=20261211u1"></script>
-  <script src="/street.js?v=20261211u1"></script>
-  <script src="/cesium.js?v=20261211u1"></script>
+  <script src="/sats.js?v=20261211u2"></script>
+  <script src="/spaceweather.js?v=20261211u2"></script>
+  <script src="/infra.js?v=20261211u2"></script>
+  <script src="/firearms.js?v=20261211u2"></script>
+  <script src="/ccw.js?v=20261211u2"></script>
+  <script src="/militias.js?v=20261211u2"></script>
+  <script src="/internet.js?v=20261211u2"></script>
+  <script src="/tfr.js?v=20261211u2"></script>
+  <script src="/delays.js?v=20261211u2"></script>
+  <script src="/airport-wx.js?v=20261211u2"></script>
+  <script src="/launches.js?v=20261211u2"></script>
+  <script src="/dams.js?v=20261211u2"></script>
+  <script src="/airquality.js?v=20261211u2"></script>
+  <script src="/powerlines.js?v=20261211u2"></script>
+  <script src="/paranormal.js?v=20261211u2"></script>
+  <script src="/sky.js?v=20261211u2"></script>
+  <script src="/geocoder.js?v=20261211u2"></script>
+  <script src="/nearby.js?v=20261211u2"></script>
+  <script src="/scope.js?v=20261211u2"></script>
+  <script src="/layer-counts.js?v=20261211u2"></script>
+  <script src="/map-link.js?v=20261211u2"></script>
+  <script src="/source-cards.js?v=20261211u2"></script>
+  <script src="/welcome.js?v=20261211u2"></script>
+  <script src="/extra-layers-registry.js?v=20261211u2"></script>
+  <script src="/extra-layers.js?v=20261211u2"></script>
+  <script src="/custom-packs-loader.js?v=20261211u2"></script>
+  <script src="/satellite-imagery-loader.js?v=20261211u2"></script>
+  <script src="/live-feeds-loader.js?v=20261211u2"></script>
+  <script src="/sdr-driver.js?v=20261211u2"></script>
+  <script src="/sdr-layers.js?v=20261211u2"></script>
+  <script src="/sdr-popup.js?v=20261211u2"></script>
+  <script src="/community-layers.js?v=20261211u2"></script>
+  <script src="/cluster.js?v=20261211u2"></script>
+  <script src="/live-cams.js?v=20261211u2"></script>
+  <script src="/us-population.js?v=20261211u2"></script>
+  <script src="/world-population.js?v=20261211u2"></script>
+  <script src="/news-ticker.js?v=20261211u2"></script>
+  <script src="/measure.js?v=20261211u2"></script>
+  <script src="/street.js?v=20261211u2"></script>
+  <script src="/cesium.js?v=20261211u2"></script>
 </body>
 </html>
