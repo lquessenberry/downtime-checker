@@ -41,6 +41,7 @@
     } finally {
       busy = false;
     }
+    stopSounds(keep);
   }
   function clearAll() {
     if (busy) return;
@@ -53,6 +54,7 @@
     } finally {
       busy = false;
     }
+    stopSounds(null);
   }
   function hideAll() {
     each(function (api) { if (api.hideHud) api.hideHud(); });
@@ -310,14 +312,44 @@
     });
   }
 
+  // Death rate is deaths divided by people exposed, from the shares each simulator
+  // already uses. It is shown as a percent or a percent range.
+  function pctOne(x) {
+    if (!(x > 0)) return "0%";
+    var p = x * 100;
+    if (p >= 99.95) return "100%";
+    if (p >= 10) return p.toFixed(0) + "%";
+    if (p >= 1) return p.toFixed(1) + "%";
+    if (p >= 0.1) return p.toFixed(2) + "%";
+    if (p >= 0.001) return p.toFixed(3) + "%";
+    return "<0.001%";
+  }
+  function deathRate(c) {
+    c = c || {};
+    var people = Number(c.people);
+    if (!(people > 0)) return null;
+    var lo = Math.max(0, Number(c.deathsLo) || 0) / people;
+    var hi = Math.max(0, Number(c.deathsHi) || 0) / people;
+    if (hi < lo) { var t = lo; lo = hi; hi = t; }
+    return { lo: Math.min(1, lo), hi: Math.min(1, hi) };
+  }
+  function pctRange(c) {
+    var r = deathRate(c);
+    if (!r) return "0%";
+    var a = pctOne(r.lo), b = pctOne(r.hi);
+    if (a === b) return a;
+    return a + " – " + b;
+  }
   function numText(status, text) {
     if (status === "error") return "Unavailable";
     if (status === "loading") return "Estimating…";
     return text;
   }
-  function counterHtml(c, status) {
+  // extra: { note } adds a live line about the run (time, reach, evacuation).
+  function counterHtml(c, status, extra) {
     c = c || {};
     status = status || "ok";
+    extra = extra || {};
     function cell(label, value) {
       return "<span><em>" + esc(label) + "</em><strong>" + esc(value) + "</strong></span>";
     }
@@ -332,6 +364,7 @@
     return '<div class="hz-counter-row">' +
       cell("People exposed", numText(status, fmt(c.people))) +
       cell("Deaths", pair(c.deathsLo, c.deathsHi)) +
+      cell("Death rate", numText(status, pctRange(c))) +
       cell("Injured", pair(c.injuredLo, c.injuredHi)) +
       "</div>" +
       '<div class="hz-counter-row">' +
@@ -340,7 +373,97 @@
       cell("Buildings damaged", pair(c.damagedLo, c.damagedHi)) +
       cell("Property damage", numText(status, usdRange(c.usdLo, c.usdHi))) +
       "</div>" +
+      (extra.note && status !== "error" ? '<p class="hz-counter-live">' + esc(plain(extra.note)) + "</p>" : "") +
       '<p class="hz-counter-label">' + esc(note) + "</p>" + retry;
+  }
+  // Shared Sound on / Sound off chip (same class as the asteroid chip, effects-sound).
+  // Nothing plays until the simulator calls sync(true), which it does only while
+  // the visitor's run is playing. Only one simulator sound plays at a time.
+  var sounds = {};
+  function stopSounds(keep) {
+    Object.keys(sounds).forEach(function (k) { if (k !== keep && sounds[k]) sounds[k].stop(); });
+  }
+  function sound(opts) {
+    opts = opts || {};
+    var id = String(opts.id || "");
+    if (!id) return null;
+    if (sounds[id]) return sounds[id];
+    var key = opts.storageKey || ("gsa-" + id + "-sound");
+    var label = plain(opts.label || "Simulator sound");
+    var vol = opts.volume == null ? 0.8 : clamp01(opts.volume);
+    var audio = null, fadeTimer = 0, button = null;
+    function isMuted() {
+      try { return root.localStorage.getItem(key) === "off"; } catch (e) { return false; }
+    }
+    function paint() {
+      if (!button) return;
+      var m = isMuted();
+      button.textContent = m ? "Sound off" : "Sound on";
+      button.setAttribute("aria-pressed", m ? "false" : "true");
+      button.setAttribute("aria-label", m ? label + " is off. Turn it on." : label + " is on. Turn it off.");
+    }
+    function getAudio() {
+      if (audio || typeof Audio === "undefined" || typeof document === "undefined") return audio;
+      try {
+        audio = new Audio();
+        audio.preload = "auto";
+        audio.loop = opts.loop !== false;
+        audio.src = opts.src;
+        audio.setAttribute("data-sim-sound", id);
+        audio.hidden = true;
+        document.body.appendChild(audio);
+      } catch (e) { audio = null; }
+      return audio;
+    }
+    function clearFade() { if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = 0; } }
+    function playing() { return Boolean(audio && !audio.paused); }
+    function start() {
+      if (isMuted()) return false;
+      var a = getAudio();
+      if (!a) return false;
+      stopSounds(id);
+      clearFade();
+      if (!a.paused) { a.volume = vol; return true; }
+      try {
+        a.volume = 0;
+        var pending = a.play();
+        if (pending && typeof pending.catch === "function") pending.catch(function () {});
+      } catch (e) { return false; }
+      var step = 0;
+      fadeTimer = setInterval(function () {
+        step += 1;
+        try { a.volume = Math.min(vol, vol * step / 6); } catch (e) {}
+        if (step >= 6) clearFade();
+      }, 50);
+      return true;
+    }
+    function pause() {
+      clearFade();
+      if (audio && !audio.paused) { try { audio.pause(); } catch (e) {} }
+    }
+    function stop() {
+      pause();
+      if (audio) { try { audio.currentTime = 0; } catch (e) {} }
+    }
+    function sync(on) {
+      if (on && !isMuted()) start();
+      else pause();
+    }
+    function setMuted(m) {
+      try { root.localStorage.setItem(key, m ? "off" : "on"); } catch (e) {}
+      paint();
+      if (m) pause();
+      else if (opts.isPlaying && opts.isPlaying()) start();
+    }
+    if (opts.head && typeof document !== "undefined") {
+      button = el("button", { type: "button", id: opts.buttonId || (id + "-sound"), class: "effects-sound" });
+      button.addEventListener("click", function () { setMuted(!isMuted()); });
+      opts.head.insertBefore(button, opts.head.firstChild);
+      paint();
+    }
+    var ctl = { id: id, key: key, button: button, muted: isMuted, setMuted: setMuted, start: start, pause: pause, stop: stop, sync: sync, playing: playing, audio: function () { return audio; } };
+    sounds[id] = ctl;
+    return ctl;
   }
   function row(k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; }
   function sourcesHtml(sources) {
@@ -446,6 +569,18 @@
     reopen.innerHTML = opts.icon || "";
     reopenHost.appendChild(reopen);
 
+    // Once a run fills the counter, the panel shows it first (right under the
+    // title), so deaths and losses are visible without scrolling.
+    var hadCount = false;
+    var syncCount = function () {
+      var has = Boolean(counter.innerHTML && counter.innerHTML.trim());
+      hud.classList.toggle("sim-has-count", has);
+      if (has && !hadCount) { try { hud.scrollTop = 0; } catch (e) {} }
+      hadCount = has;
+    };
+    if (typeof MutationObserver === "function") {
+      try { new MutationObserver(syncCount).observe(counter, { childList: true }); } catch (e) {}
+    }
     var ui = {
       id: id, hud: hud, card: card, reopen: reopen, lede: lede, inputs: inputs, place: place, go: go,
       play: play, reset: reset, scrub: scrub, readout: readout, counter: counter, results: results,
@@ -461,6 +596,14 @@
     ui.hideCard = function () { hideCard(id); };
     ui.row = row;
     ui.sourcesHtml = sourcesHtml;
+    ui.head = head;
+    ui.syncCount = syncCount;
+    ui.sound = function (o) {
+      o = o || {};
+      o.id = o.id || id;
+      o.head = o.head || head;
+      return sound(o);
+    };
     return ui;
   }
 
@@ -474,6 +617,10 @@
     damage: damage,
     lookupPeople: lookupPeople,
     counterHtml: counterHtml,
+    deathRate: deathRate,
+    pctRange: pctRange,
+    sound: sound,
+    stopSounds: stopSounds,
     row: row,
     sourcesHtml: sourcesHtml,
     showCard: showCard,
