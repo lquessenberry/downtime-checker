@@ -304,7 +304,7 @@
   var st = {
     on: false, hudClosed: true, preset: "m140", diameterM: 140, density: 3000, speedKms: 20, angleDeg: 45,
     heading: 270, aim: null, ocean: null, run: null, t: 0, playing: false, speed: 1, popSeq: 0,
-    drag: null, justDragged: 0, data: null, src: null
+    drag: null, justDragged: 0, data: null, src: null, d: 0
   };
   var ctx = null;
   var ui = null;
@@ -345,125 +345,226 @@
     return e;
   }
 
-  var IMPACT_IMAGE = "/images/asteroid-impact.png?v=20261209ai1";
+  // ------------------------------------------------------------------ falling asteroid and impact pictures
+  // Will's Falling Asteroid picture rides the approach line down to the strike point, then his Impact
+  // Explosion picture plays at ground zero and holds its glowing plume for the whole run, the way the
+  // nuke cloud stays up with the rings. Transparent sprite sheets flipped on one BillboardCollection
+  // (the tornado, volcano, wildfire, hurricane, flood and dam break way). Pictures only: the energy,
+  // crater, rings and counts are not changed by them.
+  var FALL_SHEET = "/images/asteroid-fall.webp?v=20261211ai2";
+  var BLAST_SHEET = "/images/asteroid-impact.webp?v=20261211ai2";
+  // The sound already has its entry roar; its boom lands 3.65 s in, so the descent lasts that long.
   var IMPACT_SOUND = "/sounds/asteroid-impact.mp3?v=20261209ai1";
-  var IMPACT_SHOW_SEC = 4;
-  var IMPACT_BASE = 276 / 384;
+  var DESCENT_SEC = 3.65;
   var SOUND_KEY = "gsa-asteroid-sound";
-
-  function isMuted() {
-    try { return window.localStorage.getItem(SOUND_KEY) === "off"; } catch (err) { return false; }
+  var snd = null;
+  var FX = {
+    coll: null, pre: null, timer: 0, hidden: false, built: null,
+    fall: { src: FALL_SHEET, FW: 145, FH: 280, N: 31, urls: null, loading: false, failed: false, frames: [], on: -1 },
+    blast: { src: BLAST_SHEET, FW: 298, FH: 168, N: 37, urls: null, loading: false, failed: false, frames: [], on: -1 },
+    fps: 10, HOLD_FROM: 18, fallPx: 0, blastPx: 0, camH: 0, fallOn: false, blastOn: false, rot: 0
+  };
+  function loadSheet(sh) {
+    if (sh.urls || sh.loading || sh.failed || typeof Image === "undefined") return;
+    sh.loading = true;
+    var img = new Image();
+    img.onload = function () {
+      sh.loading = false;
+      var n = Math.max(1, Math.round(img.naturalWidth / sh.FW));
+      sh.FH = img.naturalHeight; sh.N = n;
+      var urls = [];
+      for (var i = 0; i < n; i += 1) {
+        var c = document.createElement("canvas");
+        c.width = sh.FW; c.height = sh.FH;
+        c.getContext("2d").drawImage(img, i * sh.FW, 0, sh.FW, sh.FH, 0, 0, sh.FW, sh.FH);
+        // One data URL per frame, so every billboard shares the same texture (no dark boxes).
+        urls.push(c.toDataURL("image/png"));
+      }
+      sh.urls = urls;
+      fxUpdate();
+    };
+    img.onerror = function () { sh.loading = false; sh.failed = true; };
+    img.src = sh.src;
   }
-  function setMuted(on) {
-    try { window.localStorage.setItem(SOUND_KEY, on ? "off" : "on"); } catch (err) {}
-    updateSoundChip();
+  function fxActive() {
+    return Boolean(st.on && st.run && !FX.hidden && (st.playing || st.d > 0 || st.t > 0));
   }
-  function updateSoundChip() {
-    var chip = $("as-sound");
-    if (!chip) return;
-    var muted = isMuted();
-    chip.textContent = muted ? "Sound off" : "Sound on";
-    chip.setAttribute("aria-pressed", muted ? "false" : "true");
-    chip.setAttribute("aria-label", muted ? "Impact sound is off. Turn it on." : "Impact sound is on. Turn it off.");
+  function fxEnsure() {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) return false;
+    if (FX.coll) return true;
+    loadSheet(FX.fall); loadSheet(FX.blast);
+    if (!FX.fall.urls || !FX.blast.urls) return false;
+    FX.coll = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
+    if (!FX.pre) FX.pre = v.scene.preRender.addEventListener(function () { fxLayout(); });
+    // The held plume keeps moving while it is up, even with the clock paused.
+    if (!FX.timer) FX.timer = setInterval(requestRender, Math.round(1000 / FX.fps));
+    return true;
   }
-  function getImpactAudio() {
-    if (st.impactAudio || typeof Audio === "undefined") return st.impactAudio;
-    try {
-      var audio = new Audio();
-      audio.preload = "auto";
-      audio.src = IMPACT_SOUND;
-      audio.setAttribute("data-as-boom", "1");
-      audio.hidden = true;
-      document.body.appendChild(audio);
-      audio.load();
-      st.impactAudio = audio;
-    } catch (err) {
-      st.impactAudio = null;
+  function fxFrames(sh, kind, origin) {
+    var C = root.Cesium, frames = [];
+    for (var f = 0; f < sh.N; f += 1) {
+      frames.push(FX.coll.add({ id: { _asFx: kind }, image: sh.urls[f], show: false, sizeInMeters: true,
+        position: C.Cartesian3.fromDegrees(st.run.lon, st.run.lat, 0),
+        width: 1000 * sh.FW / sh.FH, height: 1000, verticalOrigin: origin,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY }));
     }
-    return st.impactAudio;
+    sh.frames = frames; sh.on = -1;
   }
-  function stopBoom() {
-    st.boomRun = null;
-    var audio = st.impactAudio;
-    if (!audio) return;
-    try { audio.pause(); audio.currentTime = 0; } catch (err) {}
-  }
-  function beginBoom(run) {
-    st.boomRun = run;
-    if (isMuted()) return;
-    var audio = getImpactAudio();
-    if (!audio) return;
-    try {
-      audio.playbackRate = st.speed || 1;
-      audio.currentTime = 0;
-      var pending = audio.play();
-      if (pending && typeof pending.catch === "function") pending.catch(function () {});
-    } catch (err) {}
-  }
-  function resumeBoom() {
-    if (isMuted() || !st.run || !st.playing) return;
-    var audio = getImpactAudio();
-    if (!audio) return;
-    var sec = st.t * st.run.duration;
-    var limit = audio.duration && isFinite(audio.duration) ? audio.duration : 10.1;
-    if (sec >= limit) return;
-    try {
-      audio.playbackRate = st.speed || 1;
-      if (Math.abs((audio.currentTime || 0) - sec) > 0.35) audio.currentTime = Math.max(0, sec);
-      var pending = audio.play();
-      if (pending && typeof pending.catch === "function") pending.catch(function () {});
-      st.boomRun = st.run;
-    } catch (err) {}
-  }
-  function impactAlpha(sec) {
-    if (!(sec >= 0) || sec >= IMPACT_SHOW_SEC) return 0;
-    if (sec < 1.2) return 1;
-    return Math.max(0, 1 - (sec - 1.2) / (IMPACT_SHOW_SEC - 1.2));
-  }
-  function impactNode() {
-    if (st.impactImg) return st.impactImg;
-    var img = document.createElement("img");
-    img.id = "as-impact";
-    img.alt = "";
-    img.src = IMPACT_IMAGE;
-    img.hidden = true;
-    document.body.appendChild(img);
-    st.impactImg = img;
-    return img;
-  }
-  function placeImpact() {
-    var img = st.impactImg || impactNode();
-    var run = st.run;
-    var v = viewer();
+  function fxBuild() {
     var C = root.Cesium;
-    var sec = run ? st.t * run.duration : IMPACT_SHOW_SEC;
-    var alpha = run && st.on ? impactAlpha(sec) : 0;
-    if (!(alpha > 0) || !v || !C) {
-      img.hidden = true;
-      return;
-    }
-    var pos = null;
-    try {
-      pos = C.SceneTransforms.worldToWindowCoordinates(v.scene, C.Cartesian3.fromDegrees(run.lon, run.lat));
-    } catch (err) { pos = null; }
-    if (!pos || !isFinite(pos.x) || !isFinite(pos.y)) {
-      img.hidden = true;
-      return;
-    }
-    var rect = v.scene.canvas.getBoundingClientRect();
-    var px = Math.round(Math.max(180, Math.min(460, rect.height * 0.42)));
-    img.style.width = px + "px";
-    img.style.height = px + "px";
-    img.style.left = Math.round(rect.left + pos.x - px / 2) + "px";
-    img.style.top = Math.round(rect.top + pos.y - px * IMPACT_BASE) + "px";
-    img.style.opacity = String(alpha);
-    img.hidden = false;
+    FX.coll.removeAll();
+    fxFrames(FX.fall, "fall", C.VerticalOrigin.CENTER);
+    fxFrames(FX.blast, "blast", C.VerticalOrigin.BOTTOM);
+    FX.built = st.run;
   }
-  function ensureImpactFollow() {
+  function fxClear() {
     var v = viewer();
-    if (!v || !v.scene || st.impactFollow) return;
-    st.impactFollow = function () { placeImpact(); };
-    v.scene.preRender.addEventListener(st.impactFollow);
+    if (v && FX.coll) { try { v.scene.primitives.remove(FX.coll); } catch (e) {} }
+    if (FX.pre) { try { FX.pre(); } catch (e2) {} FX.pre = null; }
+    if (FX.timer) { clearInterval(FX.timer); FX.timer = 0; }
+    FX.coll = null; FX.built = null; FX.fall.frames = []; FX.blast.frames = [];
+    FX.fallPx = 0; FX.blastPx = 0; FX.fallOn = false; FX.blastOn = false;
+    requestRender();
+  }
+  function fxUpdate() {
+    if (!fxActive()) { if (FX.coll) fxClear(); return; }
+    if (!fxEnsure()) return;
+    if (FX.built !== st.run) fxBuild();
+    requestRender();
+  }
+  // Display sizes only. The blast picture spans about the 20 psi ground ring (or the crater, or half
+  // the 5 psi ring for a high burst); the falling rock is drawn larger than life so it can be seen.
+  function blastWidthM(run) {
+    var rg = run.rings;
+    var craterKm = !run.ocean && run.hit.craterM > 0 ? run.hit.craterM / 1000 : 0;
+    var km = Math.max(rg.psi20.groundKm, rg.psi5.groundKm * 0.5, craterKm * 1.5, 0.8);
+    return 2 * km * 1000;
+  }
+  function blastHeightM(run) { return blastWidthM(run) * FX.blast.FH / FX.blast.FW; }
+  function fallHeightM(run) { return Math.max(4000, blastHeightM(run) * 0.7); }
+  // The approach: from the handle side, down the entry angle, to the impact point.
+  function approach(run) {
+    var tan = Math.tan(clamp(run.hit.angleDeg, 15, 89.5) * Math.PI / 180);
+    var lineKm = Math.max(30, outerKm(run.rings) * 0.85);
+    var altKm = clamp(lineKm * tan, 8, 45);
+    return { altKm: altKm, horKm: altKm / tan };
+  }
+  function fallAt(run, u) {
+    var ap = approach(run);
+    var p = dest(run.lon, run.lat, run.heading, ap.horKm * (1 - u));
+    return { lon: p.lon, lat: p.lat, h: ap.altKm * 1000 * (1 - u) };
+  }
+  // Zoom sizing, the tornado pattern: real-world meters, a small pixel floor at city zoom
+  // that falls with distance past 100 km, hidden at 1,500-2,000 km. Never grows on zoom-out.
+  var FX_TAPER_M = 100000, FX_HIDE_0 = 1500000, FX_HIDE_1 = 2000000;
+  function fxMpp(pos) {
+    var v = viewer(), C = root.Cesium, mpp = 0;
+    try { mpp = v.camera.getPixelSize(new C.BoundingSphere(pos, 1), v.canvas.clientWidth, v.canvas.clientHeight); } catch (e) {}
+    return mpp > 0 ? mpp : 0;
+  }
+  function fxCamHeight() {
+    var v = viewer(), C = root.Cesium, h = 0;
+    try { h = C.Cartographic.fromCartesian(v.camera.position).height; } catch (e) {}
+    return h > 0 ? h : 0;
+  }
+  function fxFloor(minPx, camH) {
+    if (!(camH > 0) || camH <= FX_TAPER_M) return minPx;
+    if (camH >= FX_HIDE_1) return 0;
+    return minPx * FX_TAPER_M / camH;
+  }
+  function fxDistFade(px, camH) {
+    if (camH >= FX_HIDE_1 || px <= 2) return 0;
+    if (px < 8) return (px - 2) / 6;
+    if (camH >= FX_HIDE_0) {
+      var u = Math.min(1, (camH - FX_HIDE_0) / (FX_HIDE_1 - FX_HIDE_0));
+      return 1 - u * u * (3 - 2 * u);
+    }
+    return 1;
+  }
+  function fxSize(b, sh, pos, worldH, minPx, camH) {
+    var mpp = fxMpp(pos);
+    var real = mpp > 0 ? worldH / mpp : 0;
+    var px = Math.max(real, fxFloor(minPx, camH));
+    // Billboard sizes are packed into 16 bits, so the billboard stays 1 km tall and scale carries the size.
+    b.width = 1000 * sh.FW / sh.FH;
+    b.height = 1000;
+    b.scale = (mpp > 0 ? px * mpp : worldH) / 1000;
+    return px;
+  }
+  function showFrame(sh, fr) {
+    if (sh.on >= 0 && sh.on !== fr && sh.frames[sh.on]) sh.frames[sh.on].show = false;
+    sh.on = fr;
+    return sh.frames[fr];
+  }
+  function hideSheet(sh) {
+    if (sh.on >= 0 && sh.frames[sh.on]) sh.frames[sh.on].show = false;
+    sh.on = -1;
+  }
+  // The blast plays once from the strike, then rocks back and forth over its glowing plume frames
+  // until Reset, Clear, Close or another simulator.
+  function blastFrame(sh, sec, now) {
+    var n = Math.floor(sec * FX.fps);
+    if (n < sh.N) return Math.max(0, n);
+    var a = Math.min(FX.HOLD_FROM, sh.N - 2), span = sh.N - 1 - a;
+    var k = Math.floor((now / 1000) * FX.fps * 0.6) % (2 * span);
+    return k <= span ? sh.N - 1 - k : a + (k - span);
+  }
+  function fxLayout() {
+    var C = root.Cesium, v = viewer(), run = st.run;
+    if (!FX.coll || !C || !v || !run || FX.built !== run) return;
+    var camH = fxCamHeight();
+    FX.camH = camH;
+    var now = performance.now();
+    FX.fallOn = false; FX.blastOn = false; FX.fallPx = 0; FX.blastPx = 0;
+    if (st.d < 1) {
+      hideSheet(FX.blast);
+      var u = clamp(st.d, 0, 1);
+      var at = fallAt(run, u);
+      var pos = C.Cartesian3.fromDegrees(at.lon, at.lat, at.h);
+      var fr = Math.min(FX.fall.N - 1, Math.floor(u * FX.fall.N));
+      var b = showFrame(FX.fall, fr);
+      b.position = pos;
+      var px = fxSize(b, FX.fall, pos, fallHeightM(run), 46, camH);
+      // Turn the picture so its fiery tail trails behind the rock on screen.
+      try {
+        var p0 = C.SceneTransforms.worldToWindowCoordinates(v.scene, pos);
+        var p1 = C.SceneTransforms.worldToWindowCoordinates(v.scene, C.Cartesian3.fromDegrees(run.lon, run.lat, 0));
+        if (p0 && p1 && Math.hypot(p1.x - p0.x, p1.y - p0.y) > 3) FX.rot = Math.atan2(p1.x - p0.x, p1.y - p0.y);
+      } catch (e) {}
+      b.rotation = FX.rot;
+      var fade = fxDistFade(px, camH) * clamp(u / 0.08 + 0.15, 0, 1);
+      b.color = C.Color.WHITE.withAlpha(fade);
+      b.show = fade > 0;
+      FX.fallOn = b.show; FX.fallPx = b.show ? px : 0;
+      return;
+    }
+    hideSheet(FX.fall);
+    var gz = C.Cartesian3.fromDegrees(run.lon, run.lat, 0);
+    var bb = showFrame(FX.blast, blastFrame(FX.blast, st.t * run.duration, now));
+    bb.position = gz;
+    var bpx = fxSize(bb, FX.blast, gz, blastHeightM(run), 40, camH);
+    var bfade = fxDistFade(bpx, camH);
+    bb.color = C.Color.WHITE.withAlpha(bfade);
+    bb.show = bfade > 0;
+    FX.blastOn = bb.show; FX.blastPx = bb.show ? bpx : 0;
+  }
+  // ------------------------------------------------------------------ sound (shared Sound on / Sound off chip)
+  function audioSec() { return st.run ? clamp(st.d, 0, 1) * DESCENT_SEC + st.t * st.run.duration : 0; }
+  function soundOn() { return Boolean(st.on && st.run && st.playing && !FX.hidden); }
+  function soundSync() {
+    if (!snd) return;
+    var a = snd.audio();
+    var limit = a && a.duration && isFinite(a.duration) ? a.duration : 10.1;
+    var sec = audioSec();
+    if (!soundOn() || sec >= limit - 0.05) { snd.pause(); return; }
+    if (!snd.start()) return;
+    a = snd.audio();
+    if (!a) return;
+    try {
+      a.playbackRate = st.speed || 1;
+      if (Math.abs((a.currentTime || 0) - sec) > 0.35) a.currentTime = Math.max(0, sec);
+    } catch (err) {}
   }
 
   function mount() {
@@ -503,13 +604,13 @@
     });
     ui.go.addEventListener("click", runAtAim);
     ui.play.addEventListener("click", function () { if (st.playing) pause(); else play(); });
-    ui.reset.addEventListener("click", function () { pause(); seek(0); });
+    ui.reset.addEventListener("click", function () { pause(); st.d = 0; seek(0, true); if (snd) snd.stop(); });
     ui.scrub.addEventListener("input", function () { pause(); seek(Number(ui.scrub.value) / 1000); });
     ui.hud.addEventListener("click", function (e) {
       var sp = e.target.closest("[data-sim-speed]");
       if (sp) {
         st.speed = Number(sp.getAttribute("data-sim-speed")) || 1;
-        if (st.impactAudio) { try { st.impactAudio.playbackRate = st.speed; } catch (err) {} }
+        soundSync();
         renderHud();
         return;
       }
@@ -523,35 +624,31 @@
       st.t = 0;
       st.aim = null;
       st.ocean = null;
-      stopBoom();
+      st.d = 0;
+      if (snd) snd.stop();
       clearEnts();
-      placeImpact();
+      fxClear();
       if (ui) ui.hideCard();
       renderHud();
       requestRender();
     });
-    $("as-close").addEventListener("click", function () { st.hudClosed = true; });
-    ui.reopen.addEventListener("click", function () { st.hudClosed = false; });
+    // Closing the panel pauses the run, stops the sound and lifts the pictures.
+    $("as-close").addEventListener("click", function () {
+      st.hudClosed = true;
+      st.playing = false;
+      FX.hidden = true;
+      fxClear();
+      soundSync();
+      renderHud();
+    });
+    ui.reopen.addEventListener("click", function () { st.hudClosed = false; FX.hidden = false; fxUpdate(); renderHud(); });
     var method = document.createElement("button");
     method.type = "button";
     method.id = "as-method";
     method.className = "hz-linkbtn";
     method.textContent = "How this estimate works";
     ui.hud.insertBefore(method, ui.disc);
-    var soundBtn = document.createElement("button");
-    soundBtn.type = "button";
-    soundBtn.id = "as-sound";
-    soundBtn.className = "effects-sound";
-    soundBtn.addEventListener("click", function () {
-      setMuted(!isMuted());
-      if (isMuted()) {
-        var audio = st.impactAudio;
-        if (audio && !audio.paused) { try { audio.pause(); } catch (err) {} }
-      } else if (st.playing) resumeBoom();
-    });
-    var head = ui.hud.querySelector(".effects-hud-head");
-    if (head) head.insertBefore(soundBtn, head.firstChild);
-    updateSoundChip();
+    snd = ui.sound({ id: "as", src: IMPACT_SOUND, label: "Impact sound", storageKey: SOUND_KEY, buttonId: "as-sound", volume: 0.9, loop: false, isPlaying: soundOn });
     paintPreset();
     return ui;
   }
@@ -629,10 +726,22 @@
       return;
     }
     var sec = st.t * st.run.duration;
-    ui.readout.textContent = Math.round(sec) + " s after impact · " + Math.round(st.t * 100) + "% of the blast";
+    ui.readout.textContent = st.d < 1
+      ? "Entering the atmosphere · " + Math.max(0, (1 - st.d) * DESCENT_SEC).toFixed(1) + " s to impact"
+      : Math.round(sec) + " s after impact · " + Math.round(st.t * 100) + "% of the blast";
     if (document.activeElement !== ui.scrub) ui.scrub.value = String(Math.round(st.t * 1000));
     var counts = liveCounts();
-    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(counts, st.run.popStatus);
+    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(counts, st.run.popStatus, { note: liveNote() });
+  }
+  function liveNote() {
+    var run = st.run;
+    if (!run) return "";
+    if (st.d < 1) return "Incoming at " + run.hit.speedKms + " km/s, " + run.hit.angleDeg + "° entry. Impact in " + Math.max(0, (1 - st.d) * DESCENT_SEC).toFixed(1) + " s.";
+    var sec = st.t * run.duration;
+    var full = outerKm(run.rings);
+    var front = shownKm(full, sec);
+    var kind = run.hit.mode === "airburst" ? "Airburst at " + (run.hit.burstM / 1000).toFixed(1) + " km" : "Surface impact";
+    return kind + ". " + Math.round(sec) + " s after impact. Blast front " + front.toFixed(1) + " of " + full.toFixed(1) + " km.";
   }
   function liveCounts() {
     var run = st.run;
@@ -688,7 +797,7 @@
       ["psi1", "#9aa6b2"],
       ["glass", "#8fb4d9"]
     ];
-    if (!run.ocean && run.hit.craterM > 0) {
+    if (st.d >= 1 && !run.ocean && run.hit.craterM > 0) {
       addEnt({
         polygon: {
           hierarchy: new C.PolygonHierarchy(positions(run.lon, run.lat, run.hit.craterM / 2000)),
@@ -706,15 +815,14 @@
         polyline: { positions: positions(run.lon, run.lat, km), width: 2, material: color(b[1], 0.95) }
       });
     });
-    var flash = Math.max(0, 1 - sec / 3);
+    var flash = st.d >= 1 ? Math.max(0, 1 - sec / 3) : 0;
     if (flash > 0) {
       addEnt({
         position: C.Cartesian3.fromDegrees(run.lon, run.lat),
-        point: { pixelSize: 18 + flash * 28, color: color("#fff4cc", 0.35 + flash * 0.6), disableDepthTestDistance: Number.POSITIVE_INFINITY }
+        point: { pixelSize: 18 + flash * 28, color: color("#fff4cc", 0.15 + flash * 0.3), disableDepthTestDistance: Number.POSITIVE_INFINITY }
       });
     }
-    ensureImpactFollow();
-    placeImpact();
+    fxUpdate();
     requestRender();
   }
 
@@ -785,11 +893,12 @@
     };
     st.run = run;
     st.t = 0;
+    st.d = 0;
     st.playing = false;
     st.aim = null;
+    FX.hidden = false;
     clearEnts();
     drawRun();
-    beginBoom(run);
     renderHud();
     lookup(run);
     checkOcean(aim.lon, aim.lat).then(function () {
@@ -836,10 +945,13 @@
       if (!st.on || !st.run) return;
       if (st.playing) {
         var dt = now - last;
-        st.t = Math.min(1, st.t + (dt / 1000) * st.speed / st.run.duration);
+        var adv = (dt / 1000) * st.speed;
+        if (st.d < 1) st.d = Math.min(1, st.d + adv / DESCENT_SEC);
+        else st.t = Math.min(1, st.t + adv / st.run.duration);
         if (st.t >= 1) st.playing = false;
         drawRun();
         renderHud();
+        soundSync();
       }
       last = now;
       if (st.playing) st.raf = requestAnimationFrame(tick);
@@ -848,37 +960,26 @@
   }
   function play() {
     if (!st.run) return;
-    var restarted = st.t >= 1;
-    if (restarted) st.t = 0;
+    if (st.t >= 1) { st.t = 0; st.d = 0; if (snd) snd.stop(); }
     st.playing = true;
+    FX.hidden = false;
     ensureLoop();
-    var sec = st.t * st.run.duration;
-    var audio = getImpactAudio();
-    var limit = audio && audio.duration && isFinite(audio.duration) ? audio.duration : 10.1;
-    if (restarted || (sec < 0.05 && st.boomRun !== st.run)) beginBoom(st.run);
-    else if (sec < limit && audio && audio.paused) resumeBoom();
     renderHud();
-    placeImpact();
+    fxUpdate();
+    soundSync();
   }
   function pause() {
     st.playing = false;
-    var audio = st.impactAudio;
-    if (audio && !audio.paused) { try { audio.pause(); } catch (err) {} }
+    soundSync();
     renderHud();
   }
-  function seek(f) {
+  // Seeking moves the blast clock; the rock has already struck unless keepDescent is set (Reset).
+  function seek(f, keepDescent) {
     st.t = clamp(f, 0, 1);
+    if (!keepDescent) st.d = 1;
     drawRun();
     renderHud();
-    var audio = st.impactAudio;
-    var sec = st.run ? st.t * st.run.duration : 0;
-    if (audio) {
-      var limit = audio.duration && isFinite(audio.duration) ? audio.duration : 10.1;
-      try {
-        if (sec < limit) audio.currentTime = Math.max(0, sec);
-        if (!st.playing || sec >= limit) audio.pause();
-      } catch (err) {}
-    }
+    soundSync();
     if (st.playing) ensureLoop();
   }
 
@@ -898,6 +999,7 @@
       C.row("1 psi ground", rg.psi1.groundKm.toFixed(1) + " km") +
       C.row(rg.glassWide ? "Glass, under 0.5 psi" : "Glass, 0.5 psi", rg.glass.groundKm.toFixed(1) + " km") +
       C.row("Deaths, low–high", C.range(counts.deathsLo, counts.deathsHi)) +
+      C.row("Death rate", C.pctRange(counts)) +
       C.row("Deaths, likely", C.fmt(counts.deathsLikely)) +
       C.row("Injured", C.range(counts.injuredLo, counts.injuredHi)) +
       C.row("Displaced", C.range(counts.displacedLo, counts.displacedHi)) +
@@ -911,7 +1013,8 @@
     var counts = liveCounts();
     var note = st.run.ocean ? "<p>Ocean impact. Blast rings only. A tsunami is not modelled.</p>" : "";
     if (st.run.rings.glassWide) note += "<p>The 0.5 psi glass isobar stays above the ground. The outer ring is the 0.3 psi ground distance, a wider window-break range.</p>";
-    ui.showCard("Full results", "#f5d76e", "<dl class=\"hz-facts\">" + factRows(st.run, counts) + "</dl>" + note);
+    ui.showCard("Full results", "#f5d76e", '<div class="hz-counter">' + root.GsaSimCommon.counterHtml(counts, st.run.popStatus, { note: liveNote() }) + "</div>" +
+      "<dl class=\"hz-facts\">" + factRows(st.run, counts) + "</dl>" + note);
   }
   function openMethod() {
     if (!ui) return;
@@ -955,9 +1058,10 @@
       st.playing = false;
       st.run = null;
       st.aim = null;
-      stopBoom();
+      st.d = 0;
+      if (snd) snd.stop();
       clearEnts();
-      placeImpact();
+      fxClear();
       if (ui) ui.hideCard();
       renderHud();
     }
@@ -977,7 +1081,7 @@
     if (ownsPick(position)) return true;
     var g = groundAt(position);
     if (!g) return false;
-    if (st.run) { st.run = null; st.playing = false; stopBoom(); placeImpact(); }
+    if (st.run) { st.run = null; st.playing = false; st.d = 0; if (snd) snd.stop(); fxClear(); }
     st.aim = g;
     st.ocean = null;
     checkOcean(g.lon, g.lat).then(function () { renderHud(); });
@@ -1000,7 +1104,19 @@
     hideHud: hideHud, ownsPick: ownsPick, handleClick: handleClick,
     model: root.GsaAsteroidModel,
     setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; drawAim(); renderHud(); },
-    seek: seek, play: play, pause: pause
+    seek: seek, play: play, pause: pause,
+    debug: function () {
+      return {
+        playing: st.playing, d: st.d, t: st.t, fallOn: FX.fallOn, blastOn: FX.blastOn,
+        fallPx: FX.fallPx, blastPx: FX.blastPx, camH: FX.camH, sheets: Boolean(FX.fall.urls && FX.blast.urls),
+        sound: Boolean(snd && snd.playing()), muted: Boolean(snd && snd.muted()),
+        fallXY: (function () {
+          var b = FX.fall.on >= 0 ? FX.fall.frames[FX.fall.on] : null, v = viewer();
+          if (!b || !b.show || !v) return null;
+          try { var p = root.Cesium.SceneTransforms.worldToWindowCoordinates(v.scene, b.position); return p ? [Math.round(p.x), Math.round(p.y)] : null; } catch (e) { return null; }
+        })()
+      };
+    }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { mount(); });
   else mount();
