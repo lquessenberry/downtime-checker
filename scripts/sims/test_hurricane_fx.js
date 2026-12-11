@@ -48,9 +48,9 @@ assert.ok(html.indexOf("hz-counter-live") > 0, "live line");
 // Wiring: live counter, death rate in Full results, sound chip, picture.
 assert.ok(src.indexOf("counterHtml(counts, st.run.popStatus, { note: liveNote(counts) })") > 0, "live counter");
 assert.ok(src.indexOf('C.row("Death rate", C.pctRange(counts))') > 0, "death rate row");
-assert.ok(src.indexOf('"/sounds/hurricane-storm.mp3?v=20261211hu2"') > 0, "sound path");
+assert.ok(src.indexOf('"/sounds/hurricane-storm.mp3?v=20261211hu3"') > 0, "sound path");
 assert.ok(/ui\.sound\(\{[^}]*storageKey: "gsa-hurricane-sound"/.test(src), "sound chip wired");
-assert.ok(src.indexOf('"/images/hurricane-eye.webp?v=20261211hu2"') > 0 && src.indexOf('"/images/hurricane-winds.webp?v=20261211hu2"') > 0, "sprite sheets");
+assert.ok(src.indexOf('"/images/hurricane-eye.webp?v=20261211hu3"') > 0 && src.indexOf('"/images/hurricane-winds.webp?v=20261211hu3"') > 0, "sprite sheets");
 assert.ok(src.indexOf("BillboardCollection") > 0 && src.indexOf("function fxClear") > 0, "storm picture");
 assert.ok(src.indexOf("sizeInMeters: true") > 0 && src.indexOf("scaleByDistance") < 0, "sized in meters, not fixed pixels");
 assert.ok(src.indexOf("camera.getPixelSize") > 0 && src.indexOf("preRender.addEventListener") > 0, "resized from the camera");
@@ -64,7 +64,7 @@ for (const [f, lo, hi] of [["images/hurricane-eye.webp", 150000, 500000], ["imag
   assert.ok(size > lo && size < hi, f + " size " + size);
 }
 const idx = fs.readFileSync(path.join(ROOT, "globalstatus/index.html"), "utf8");
-assert.ok(idx.indexOf("/hurricane-sim.js?v=20261211hu2") > 0);
+assert.ok(idx.indexOf("/hurricane-sim.js?v=20261211hu3") > 0);
 const sw = fs.readFileSync(path.join(ROOT, "globalstatus/sw.js"), "utf8");
-assert.ok(sw.indexOf('"gs-splash-20261211hu2"') > 0);
+assert.ok(sw.indexOf('"gs-splash-20261211hu3"') > 0);
 console.log("hurricane fx checks passed");
