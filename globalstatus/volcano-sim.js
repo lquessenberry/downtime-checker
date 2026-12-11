@@ -644,140 +644,106 @@
   }
 
 
-  // ------------------------------------------------------------------ eruption picture (procedural)
-  // A few pre-baked frames of one sprite: a dark cone with a glowing vent and lava
-  // streaks, a billowing ash column with an umbrella cloud, and ember bombs. The
-  // frames loop seamlessly, so animating is just flipping frames (like the tornado).
-  // It sits on top of the ash bands, grows with VEI and the playhead, and never
-  // changes the ash math.
-  var FX = { frames: null, coll: null, bbs: [], idx: -1, W: 256, H: 360, N: 16, fps: 12, hidden: false };
+  // ------------------------------------------------------------------ eruption picture
+  // Will's animated volcano, as one transparent sprite sheet (30 frames, outer
+  // background removed). The sheet is sliced into canvases once and shown on one
+  // BillboardCollection by flipping frames (like the tornado). It sits on top of the
+  // ash bands, follows VEI and the playhead, and never changes the ash math.
+  var VOLCANO_SHEET = "/images/volcano-eruption.webp?v=20261211wi2";
+  var FX = { frames: null, coll: null, bbs: [], idx: -1, W: 328, H: 192, N: 30, fps: 5, hidden: false, img: null, loading: false, failed: false };
   function isPhone() { return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 800px)").matches; }
-  function seeded(seed) {
-    var x = seed >>> 0;
-    return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
-  }
-  function puff(g, x, y, r, inner, outer, a) {
-    var gr = g.createRadialGradient(x - r * 0.25, y - r * 0.3, r * 0.1, x, y, r);
-    gr.addColorStop(0, inner);
-    gr.addColorStop(0.45, outer);
-    gr.addColorStop(0.8, "rgba(40,48,56,0.35)");
-    gr.addColorStop(1, "rgba(20,26,32,0)");
-    g.globalAlpha = a;
-    g.fillStyle = gr;
-    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-    g.globalAlpha = 1;
-  }
-  function bakeFrames() {
-    var W = FX.W, H = FX.H, N = FX.N;
-    var baseY = H - 34, cx = W / 2, colTop = 92;
-    var rnd = seeded(7151);
-    var puffs = [], umb = [], bombs = [], streaks = [];
-    var i;
-    for (i = 0; i < 64; i += 1) puffs.push({ ph: i / 64, sx: rnd() * 2 - 1, sr: 0.75 + rnd() * 0.5, sh: rnd() });
-    for (i = 0; i < 40; i += 1) umb.push({ ph: i / 40, side: i % 2 ? 1 : -1, sy: rnd() * 2 - 1, sr: 0.7 + rnd() * 0.6, sh: rnd() });
-    for (i = 0; i < 14; i += 1) bombs.push({ ph: rnd(), ang: (rnd() * 2 - 1) * 1.05, v: 0.55 + rnd() * 0.45 });
-    for (i = 0; i < 5; i += 1) streaks.push({ side: i % 2 ? 1 : -1, off: rnd() * 0.5 + 0.2, len: 0.45 + rnd() * 0.45 });
-    var frames = [];
-    for (var f = 0; f < N; f += 1) {
-      var t = f / N;
-      var c = document.createElement("canvas");
-      c.width = W; c.height = H;
-      var g = c.getContext("2d");
-      // ground glow
-      var glow = g.createRadialGradient(cx, baseY - 4, 2, cx, baseY - 4, 70);
-      var pulse = 0.75 + 0.25 * Math.sin(t * Math.PI * 4);
-      glow.addColorStop(0, "rgba(255,190,90," + (0.95 * pulse).toFixed(3) + ")");
-      glow.addColorStop(0.35, "rgba(255,110,30," + (0.55 * pulse).toFixed(3) + ")");
-      glow.addColorStop(1, "rgba(255,80,20,0)");
-      g.fillStyle = glow;
-      g.beginPath(); g.ellipse(cx, baseY - 4, 82, 40, 0, 0, Math.PI * 2); g.fill();
-      // ash column: puffs rise from the vent and widen, looping once per cycle
-      puffs.forEach(function (p) {
-        var u = (p.ph + t) % 1;
-        var y = baseY - 20 - u * (baseY - 20 - colTop);
-        var r = (10 + u * 26) * p.sr;
-        var x = cx + p.sx * (4 + u * 22) + Math.sin((u + p.sh) * Math.PI * 2) * 3;
-        var hot = Math.max(0, 1 - u * 2.2);
-        var inner = hot > 0.05 ? "rgba(" + Math.round(150 + 90 * hot) + "," + Math.round(96 + 40 * hot) + ",60,0.95)" : "rgba(122,132,142,0.95)";
-        var outer = hot > 0.05 ? "rgba(70,52,44,0.9)" : "rgba(52,62,72,0.9)";
-        puff(g, x, y, r, inner, outer, Math.min(1, 0.55 + u * 0.6) * (u > 0.94 ? (1 - u) / 0.06 : 1));
-      });
-      // umbrella cloud spreading at the top of the column
-      umb.forEach(function (p) {
-        var u = (p.ph + t) % 1;
-        var x = cx + p.side * u * (W * 0.44);
-        var y = colTop + 4 + p.sy * (10 + u * 10) - Math.sin(u * Math.PI) * 6;
-        var r = (16 + u * 14) * p.sr;
-        var a = (u < 0.1 ? u / 0.1 : 1) * (u > 0.8 ? (1 - u) / 0.2 : 1) * 0.92;
-        puff(g, x, y, r, p.sh > 0.5 ? "rgba(138,148,158,0.95)" : "rgba(110,120,130,0.95)", "rgba(46,56,66,0.88)", a);
-      });
-      // core of the umbrella stays put so the cap never empties
-      puff(g, cx, colTop + 2, 46, "rgba(128,138,148,0.95)", "rgba(56,66,76,0.9)", 0.9);
-      puff(g, cx - 30, colTop + 8, 30, "rgba(112,122,132,0.9)", "rgba(50,60,70,0.85)", 0.8);
-      puff(g, cx + 30, colTop + 8, 30, "rgba(112,122,132,0.9)", "rgba(50,60,70,0.85)", 0.8);
-      // cone
-      g.fillStyle = "#1b232b";
-      g.beginPath();
-      g.moveTo(cx - 92, baseY + 26); g.lineTo(cx - 16, baseY - 18); g.lineTo(cx + 16, baseY - 18); g.lineTo(cx + 92, baseY + 26);
-      g.closePath(); g.fill();
-      g.strokeStyle = "rgba(215,230,234,0.35)"; g.lineWidth = 1.2; g.stroke();
-      // lava streaks down the flanks
-      streaks.forEach(function (s2) {
-        var x0 = cx + s2.side * 14 * s2.off, y0 = baseY - 17;
-        var x1 = x0 + s2.side * 70 * s2.len, y1 = y0 + 42 * s2.len;
-        var lg = g.createLinearGradient(x0, y0, x1, y1);
-        lg.addColorStop(0, "rgba(255,200,90,0.95)");
-        lg.addColorStop(1, "rgba(220,70,20,0)");
-        g.strokeStyle = lg; g.lineWidth = 2.4;
-        g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2 + s2.side * 4, (y0 + y1) / 2 - 3, x1, y1); g.stroke();
-      });
-      // vent flash
-      var vg = g.createRadialGradient(cx, baseY - 20, 1, cx, baseY - 20, 22);
-      vg.addColorStop(0, "rgba(255,240,180,1)");
-      vg.addColorStop(0.5, "rgba(255,140,40,0.85)");
-      vg.addColorStop(1, "rgba(255,90,20,0)");
-      g.fillStyle = vg;
-      g.beginPath(); g.ellipse(cx, baseY - 20, 26, 12, 0, 0, Math.PI * 2); g.fill();
-      // ember bombs on ballistic arcs
-      bombs.forEach(function (b) {
-        var u = (b.ph + t) % 1;
-        var vx = Math.sin(b.ang) * 95 * b.v, vy = Math.cos(b.ang) * 150 * b.v;
-        var x = cx + vx * u, y = baseY - 20 - vy * u + 170 * u * u;
-        if (y > baseY + 20) return;
-        g.fillStyle = "rgba(255," + Math.round(200 - 110 * u) + ",70," + (1 - u * 0.6).toFixed(3) + ")";
-        g.beginPath(); g.arc(x, y, 2.4 - u, 0, Math.PI * 2); g.fill();
-      });
-      frames.push(c);
-    }
-    return frames;
+  function loadSheet() {
+    if (FX.frames || FX.loading || FX.failed || typeof Image === "undefined") return;
+    FX.loading = true;
+    var img = new Image();
+    img.onload = function () {
+      FX.loading = false;
+      var n = Math.max(1, Math.round(img.naturalWidth / FX.W));
+      FX.H = img.naturalHeight; FX.N = n;
+      var frames = [];
+      for (var i = 0; i < n; i += 1) {
+        var c = document.createElement("canvas");
+        c.width = FX.W; c.height = FX.H;
+        c.getContext("2d").drawImage(img, i * FX.W, 0, FX.W, FX.H, 0, 0, FX.W, FX.H);
+        frames.push(c);
+      }
+      FX.frames = frames;
+      if (st.on && st.run) draw();
+    };
+    img.onerror = function () { FX.loading = false; FX.failed = true; };
+    img.src = VOLCANO_SHEET;
   }
   function fxEnsure() {
     var v = viewer();
     var C = root.Cesium;
     if (!v || !C || FX.coll) return Boolean(FX.coll);
-    if (!FX.frames) FX.frames = bakeFrames();
+    if (!FX.frames) { loadSheet(); return false; }
     FX.coll = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
     FX.bbs = FX.frames.map(function (cv, i) {
       return FX.coll.add({
         id: { _voFx: i }, image: cv, show: false,
         verticalOrigin: C.VerticalOrigin.BOTTOM,
-        pixelOffset: new C.Cartesian2(0, 54),
-        width: FX.W, height: FX.H,
-        scaleByDistance: new C.NearFarScalar(1.5e5, 1.25, 1.2e7, 0.5),
-        pixelOffsetScaleByDistance: new C.NearFarScalar(1.5e5, 1.25, 1.2e7, 0.5),
+        sizeInMeters: true, width: 1000, height: 1000 * FX.H / FX.W,
         disableDepthTestDistance: Number.POSITIVE_INFINITY
       });
     });
+    // Size is set every frame from the camera (like the tornado funnel), so the
+    // eruption keeps its real-world size and shrinks as the camera zooms out.
+    if (!FX.pre) FX.pre = v.scene.preRender.addEventListener(function () { fxLayout(); });
     return true;
   }
   function fxClear() {
     var v = viewer();
     if (FX.coll && v) { try { v.scene.primitives.remove(FX.coll); } catch (e) {} }
-    FX.coll = null; FX.bbs = []; FX.idx = -1;
+    if (FX.pre) { try { FX.pre(); } catch (e2) {} FX.pre = null; }
+    FX.coll = null; FX.bbs = []; FX.idx = -1; FX.pose = null; FX.px = 0;
     requestRender();
   }
   function fxActive() {
     return Boolean(st.on && st.run && !FX.hidden && (st.playing || st.hour > 0));
+  }
+  // Zoom sizing, the tornado pattern: real-world meters up close, a ~70 px floor at
+  // city and regional zoom that eases down past 100 km and hides at 1,500-2,000 km.
+  var FX_MIN_PX = 70, FX_TAPER_M = 100000, FX_HIDE_0 = 1500000, FX_HIDE_1 = 2000000;
+  function fxMpp(pos) {
+    var v = viewer(), C = root.Cesium, mpp = 0;
+    try { mpp = v.camera.getPixelSize(new C.BoundingSphere(pos, 1), v.canvas.clientWidth, v.canvas.clientHeight); } catch (e) {}
+    return mpp > 0 ? mpp : 0;
+  }
+  function fxCamHeight() {
+    var v = viewer(), C = root.Cesium, h = 0;
+    try { h = C.Cartographic.fromCartesian(v.camera.position).height; } catch (e) {}
+    return h > 0 ? h : 0;
+  }
+  function fxMinPx(camH) {
+    if (!(camH > 0) || camH <= FX_TAPER_M) return FX_MIN_PX;
+    if (camH >= FX_HIDE_1) return 0;
+    // Past 100 km the floor falls with distance, so the picture never gets bigger than the globe around it.
+    return FX_MIN_PX * FX_TAPER_M / camH;
+  }
+  function fxLayout() {
+    var pose = FX.pose, C = root.Cesium;
+    if (!pose || !FX.bbs.length || !C) return;
+    var b = FX.bbs[pose.idx];
+    if (!b) return;
+    var mpp = fxMpp(pose.pos), camH = fxCamHeight();
+    var realPx = mpp > 0 ? pose.worldH / mpp : 0;
+    var px = Math.max(realPx, fxMinPx(camH));
+    var distFade = 1;
+    if (camH >= FX_HIDE_1 || px <= 2) distFade = 0;
+    else if (px < 8) distFade = (px - 2) / 6;
+    else if (camH >= FX_HIDE_0) {
+      var u = Math.min(1, (camH - FX_HIDE_0) / (FX_HIDE_1 - FX_HIDE_0));
+      distFade = 1 - u * u * (3 - 2 * u);
+    }
+    FX.px = distFade > 0 ? px : 0; FX.camH = camH; FX.mpp = mpp;
+    var drawH = mpp > 0 ? px * mpp : pose.worldH;
+    b.show = distFade > 0;
+    b.position = pose.pos;
+    b.width = drawH * FX.W / FX.H;
+    b.height = drawH;
+    // The sheet is cropped so the foot of the mountain is the bottom edge: it stands on the vent point.
+    b.color = C.Color.WHITE.withAlpha(pose.fade * distFade);
   }
   function fxUpdate() {
     if (!fxActive()) { if (FX.coll) fxClear(); return; }
@@ -786,24 +752,15 @@
     if (!fxEnsure()) return;
     var p = timeFrac();
     // The column grows over the first fifth of the run, then holds; size follows VEI.
-    var grow = 0.3 + 0.7 * Math.min(1, p / 0.2);
-    var veiK = 0.55 + (clamp(st.run.vei, 2, 7) - 2) * 0.13;
-    var k = grow * veiK * (isPhone() ? 0.62 : 0.85);
+    // Picture size only (km of sprite height), not the ash math.
+    var grow = 0.7 + 0.3 * Math.min(1, p / 0.2);
+    var worldH = 12000 * Math.pow(1.4, clamp(st.run.vei, 2, 7) - 2) * grow;
     var idx = Math.floor((performance.now() / 1000) * FX.fps) % FX.N;
     if (!st.playing && FX.idx >= 0) idx = FX.idx;
-    var pos = C.Cartesian3.fromDegrees(at.lon, at.lat);
-    var fade = p >= 1 ? 0.8 : 1;
-    for (var i = 0; i < FX.bbs.length; i += 1) {
-      var b = FX.bbs[i];
-      b.show = i === idx;
-      if (i === idx) {
-        b.position = pos;
-        b.scale = k;
-        b.pixelOffset = new C.Cartesian2(0, 54 * k);
-        b.color = C.Color.WHITE.withAlpha(fade);
-      }
-    }
+    for (var i = 0; i < FX.bbs.length; i += 1) if (i !== idx) FX.bbs[i].show = false;
+    FX.pose = { idx: idx, pos: C.Cartesian3.fromDegrees(at.lon, at.lat), worldH: worldH, fade: p >= 1 ? 0.8 : 1 };
     FX.idx = idx;
+    fxLayout();
     requestRender();
   }
 
@@ -1127,7 +1084,7 @@
     },
     seek: seek, play: play, pause: pause,
     debug: function () {
-      return { playing: st.playing, hour: st.hour, fx: Boolean(FX.coll), fxFrame: FX.idx, fxHidden: FX.hidden, soundPlaying: Boolean(snd && snd.playing()), soundMuted: Boolean(snd && snd.muted()) };
+      return { playing: st.playing, hour: st.hour, fx: Boolean(FX.coll), fxFrame: FX.idx, fxHidden: FX.hidden, fxPx: Math.round(FX.px || 0), fxCamH: Math.round(FX.camH || 0), fxMeters: Math.round((FX.px || 0) * (FX.mpp || 0)), soundPlaying: Boolean(snd && snd.playing()), soundMuted: Boolean(snd && snd.muted()) };
     }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { mount(); });
