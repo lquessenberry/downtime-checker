@@ -955,6 +955,8 @@ async function startGlobe() {
       else viewer.selectedEntity = pinEntity;
       return;
     }
+    // A click on the aircraft path line does nothing: it is not a pin and not empty ground.
+    if (!pinEntity && aircraftPathHit(click.position)) return;
     if (window.GsaHazardSim && window.GsaHazardSim.isOn() && window.GsaHazardSim.handleClick(click.position)) return;
     if (state.layers.effects && window.GsaEffectsRadius && window.GsaEffectsRadius.handleClick(click.position)) return;
     // WORLD: empty ground asks for the 2015 people-per-km² number in that ~1 km square.
@@ -974,6 +976,7 @@ async function startGlobe() {
       if (viewer.selectedEntity === entity) viewer.selectedEntity = undefined;
       return;
     }
+    if (entity && entity._aircraftPath) return;
     if (!entity || !isMapPin(entity)) {
       // placeConflictMarkers() rebuilds entities and clears the selection; ignore that.
       if (pinOpenLock) return;
@@ -3821,6 +3824,7 @@ function setLayer(layer, on, options) {
     }
     syncTrafficBars();
   }
+  if (layer === "aircraft" && !state.layers.aircraft) clearAircraftPath();
   if (layer === "aircraft" && state.layers.aircraft) {
     if (!wasOn) {
       setFeedMode("aircraft");
@@ -6248,8 +6252,55 @@ let aircraftRequest = 0;
 
 function closeAircraft() {
   aircraftRequest += 1;
+  clearAircraftPath();
   const card = document.getElementById("aircraft-card");
   if (card) card.hidden = true;
+}
+
+// AIRCRAFT PATH ON CLICK: one ground line for the plane whose card is open,
+// drawn from the recent trace (about the last 30 minutes) that
+// /api/aircraft/{hex} returns as "path". Not a pin: a click on it does nothing.
+let aircraftPathEntity = null;
+
+function clearAircraftPath() {
+  const viewer = state.viewer;
+  if (aircraftPathEntity && viewer) viewer.entities.remove(aircraftPathEntity);
+  aircraftPathEntity = null;
+}
+
+function drawAircraftPath(path) {
+  clearAircraftPath();
+  const viewer = state.viewer;
+  if (!viewer || !Array.isArray(path)) return;
+  const positions = [];
+  for (const point of path) {
+    if (!point || typeof point !== "object") continue;
+    const lat = point.lat;
+    const lon = point.lon;
+    if (typeof lat !== "number" || typeof lon !== "number") continue;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    positions.push(Cesium.Cartesian3.fromDegrees(lon, lat, 0));
+  }
+  if (positions.length < 2) return;
+  const entity = viewer.entities.add({
+    polyline: {
+      positions,
+      width: 3,
+      material: Cesium.Color.fromCssColorString("#9fd4e2").withAlpha(0.92),
+      arcType: Cesium.ArcType.GEODESIC,
+      clampToGround: true,
+    },
+  });
+  entity._aircraftPath = true;
+  aircraftPathEntity = entity;
+}
+
+function aircraftPathHit(position) {
+  if (!aircraftPathEntity) return false;
+  for (const hit of drillHits(position)) {
+    if (pickHitId(hit) === aircraftPathEntity) return true;
+  }
+  return false;
 }
 
 function drillHits(position, limit = 8, width = 11, height = 11) {
@@ -6317,7 +6368,7 @@ function openPickedEntityBody(entity) {
 function isMapPin(entity) {
   const viewer = state.viewer;
   if (!entity || !viewer) return false;
-  if (entity._gsaOrigin || entity.id === "gsa-visitor-origin" || entity._satTrack) return false;
+  if (entity._gsaOrigin || entity.id === "gsa-visitor-origin" || entity._satTrack || entity._aircraftPath) return false;
   if (entity._outage || entity._hunger || entity._pin || entity._stream || entity._live || entity._resultIndex != null) return true;
   const sources = viewer.dataSources;
   for (let i = 0; i < sources.length; i += 1) {
@@ -6823,6 +6874,8 @@ async function openAircraft(item) {
   hideOutageCard();
   hideHungerCard();
   const request = ++aircraftRequest;
+  // Another plane (or the same one again) replaces the previous line.
+  clearAircraftPath();
   hideSimulatorPanels();
   document.getElementById("aircraft-card").hidden = false;
   document.getElementById("selected").hidden = true;
@@ -6839,6 +6892,7 @@ async function openAircraft(item) {
     const detail = await fetch(`/api/aircraft/${hex}?${params}`).then((response) => response.json());
     if (request !== aircraftRequest) return;
     renderAircraft(item, detail);
+    if (state.layers.aircraft) drawAircraftPath(detail && detail.path);
   } catch (error) {
     if (request === aircraftRequest) renderAircraft(item, null);
   }
