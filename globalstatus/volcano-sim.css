@@ -1,0 +1,8 @@
+/* Volcano simulator. Shared panel styles live in hazard-sim.css and sim-common.css. */
+#vo-hud .tn-range { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-size: 13px; }
+#vo-hud .tn-range input[type="range"],
+#vo-hud .tn-range input[type="search"] { width: 100%; }
+#vo-hud .hz-seq { display: flex; gap: 6px; margin: 8px 0; }
+#vo-hud .hz-seq .hz-seg { flex: 1; }
+#vo-hits { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; }
+#vo-hits .vo-hit { text-align: left; }

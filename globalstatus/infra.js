@@ -10,9 +10,9 @@
  *   USA CELL TOWERS FCC Antenna Structure Registration (public domain) plus FCC
  *                   cellular license sites (HIFLD Cellular Towers) for carrier names,
  *                   built by scripts/build_cell_towers.py
- *                   /infra/cell-towers/overview.json  thinned set for globe distance
+ *                   /infra/cell-towers/overview.json  thinned stand-in until the tiles load
  *                   /infra/cell-towers/<tile>.json    every site, 2-degree tiles,
- *                   fetched only when zoomed in over that tile
+ *                   all of them drawn at every camera height
  *                   Cards are on-screen text only: no links off globalstatus.app.
  *   GLOBAL POWER PLANTS  WRI Global Power Plant Database v1.3 (CC BY 4.0) outside the
  *                   US; EIA-860M operating generators (grouped by plant) for the US and
@@ -53,12 +53,11 @@
   const MAX_TILES = 16;
   const CELL_V = "20261124m";
   const CELL_URL = "/infra/cell-towers/";
-  // Every cell site appears below this camera height; above it, the thinned overview.
-  const CELL_NEAR_HEIGHT = 450 * 1000;
-  const CELL_MAX_TILES = 40;
-  // Loaded tiles are dropped and refetched after this many, so panning the whole
-  // country does not keep 140,000 points in the per-frame horizon cull.
-  const CELL_KEEP_TILES = 90;
+  // Every registered site is a point primitive at every camera height. Tiles load
+  // a few at a time. The horizon cull records visibility while the camera is
+  // still and writes those flags once, so a spin never rewrites the points.
+  const CELL_LOAD_AT_ONCE = 6;
+  const CELL_CULL_CHUNK = 20000;
   const PLANT_V = "20261124q";
   const PLANT_URL = "/infra/power-plants/";
   // Plants under 50 MW appear below this camera height.
@@ -85,7 +84,7 @@
       label: "USA CELL TOWERS",
       // Plain text on purpose: nothing in this layer links off globalstatus.app.
       credit: "Cell towers: FCC Antenna Structure Registration and FCC cellular license sites (public records)",
-      caption: "Constructed towers, monopoles, poles and masts registered with the FCC, US and territories. Most carry cellular antennas; some are broadcast, utility, railroad or public-safety radio towers. Zoom in to see every site. Carriers are named only where an FCC cellular license lists the site; the FCC tower file does not list tenants, so most towers show the owner only.",
+      caption: "Constructed towers, monopoles, poles and masts registered with the FCC, US and territories. Most carry cellular antennas; some are broadcast, utility, railroad or public-safety radio towers. Every registered site is shown at every zoom. Carriers are named only where an FCC cellular license lists the site; the FCC tower file does not list tenants, so most towers show the owner only.",
     },
     powerplants: {
       label: "GLOBAL POWER PLANTS",
@@ -128,7 +127,7 @@
     "2TOWER": "Two towers", SITE: "Cell site (structure type not listed)", TANK: "Water tank",
     B: "Building", BANT: "Antenna on a building", SILO: "Silo", OTHER: "Other structure",
   };
-  const CELL_STYLE = { color: "#3fd0c9", size: 5, far: true };
+  const CELL_STYLE = { color: "#3fd0c9", size: 4, outlineWidth: 0, depth: false, height: 200 };
   // GLOBAL POWER PLANTS: fuel colors (build script FUELS order), size by capacity.
   const PLANT_FUELS = ["coal", "gas", "oil", "nuclear", "hydro", "solar", "wind", "other"];
   const PLANT_FUEL_LABEL = { coal: "Coal", gas: "Gas", oil: "Oil", nuclear: "Nuclear", hydro: "Hydro", solar: "Solar", wind: "Wind", other: "Other" };
@@ -141,7 +140,7 @@
     const key = `${name}:${size}`;
     return plantStyles[key] || (plantStyles[key] = { color: PLANT_COLORS[name], size, far: true });
   }
-  const CELL_CARRIER_STYLE = { color: "#ffcf5a", size: 6, far: true };
+  const CELL_CARRIER_STYLE = { color: "#ffcf5a", size: 5, outlineWidth: 0, depth: false, height: 200 };
   // USA POLICE DEPARTMENTS: blue with a white ring, so it never reads as another layer.
   const POLICE_TYPES = ["Police department", "Sheriff's office", "State police or highway patrol", "Campus police", "Tribal police", "Marshal", "Constable", "Public safety department", "Law enforcement"];
   const POLICE_STYLE = { color: "#2f6bff", outline: "#ffffff", size: 7, far: true };
@@ -205,7 +204,7 @@
   const plant = { ov: null, near: null, index: null, indexLoading: null, tiles: new Map(), nearShown: false, nearCount: 0, total: 0, sources: [] };
   const stations = {};
   for (const key of Object.keys(STATION)) stations[key] = { ov: null, near: null, index: null, indexLoading: null, tiles: new Map(), nearShown: false, nearCount: 0, total: 0, newest: 0 };
-  const cell = { ov: null, near: null, index: null, indexLoading: null, tiles: new Map(), nearShown: false, nearCount: 0, total: 0, source: "", types: CELL_TYPES };
+  const cell = { ov: null, near: null, index: null, indexLoading: null, tiles: new Map(), nearShown: false, nearCount: 0, total: 0, source: "", types: CELL_TYPES, complete: false, loadingAll: false, cullFrom: 0 };
   let lastShown = null;
 
   // Address-search area check (nearby.js): hidden while loading, then optionally only
@@ -244,10 +243,12 @@
     }
   }
 
-  function newCollection() {
+  function newCollection(opaque) {
     const v = viewer();
     const Cesium = C();
-    const coll = new Cesium.PointPrimitiveCollection();
+    const coll = opaque
+      ? new Cesium.PointPrimitiveCollection({ blendOption: Cesium.BlendOption.OPAQUE })
+      : new Cesium.PointPrimitiveCollection();
     coll.show = false;
     v.scene.primitives.add(coll);
     return coll;
@@ -256,12 +257,12 @@
   function addPoint(coll, lat, lon, style, id) {
     const Cesium = C();
     coll.add({
-      position: Cesium.Cartesian3.fromDegrees(lon, lat, 0),
+      position: Cesium.Cartesian3.fromDegrees(lon, lat, style.height || 0),
       pixelSize: style.size,
       color: style.cssColor || (style.cssColor = Cesium.Color.fromCssColorString(style.color)),
       outlineColor: style.cssOutline || (style.cssOutline = Cesium.Color.fromCssColorString(style.outline || OUTLINE)),
       outlineWidth: style.outlineWidth != null ? style.outlineWidth : (style.outline ? 1.5 : 1),
-      disableDepthTestDistance: Number.POSITIVE_INFINITY,
+      disableDepthTestDistance: style.depth === false ? 0 : Number.POSITIVE_INFINITY,
       // USA CELL TOWERS: smaller dots from far away so the country is not one solid blob.
       scaleByDistance: style.far ? (style.scale || (style.scale = new Cesium.NearFarScalar(1.5e6, 1.0, 1.2e7, 0.4))) : undefined,
       id,
@@ -301,9 +302,9 @@
         }
         if (s.ready && key === "bases") bits.push(`${fmt(s.count)} mapped sites (bases, barracks, airfields, naval bases)`);
         if (s.ready && key === "celltowers") {
-          bits.push(cell.nearShown
-            ? `${fmt(cell.nearCount)} sites loaded around this view, of ${fmt(cell.total)} in all`
-            : `${fmt(s.count)} of ${fmt(cell.total)} sites shown at this distance. Zoom in to see every site`);
+          bits.push(cell.complete
+            ? `${fmt(cell.total)} sites`
+            : `Loading every site (${fmt(cell.nearCount)} of ${fmt(cell.total)})`);
         }
         if (s.ready && key === "powerplants") {
           bits.push(PLANT_FUELS.map((f) => `<span class="pp-key" style="--pp:${PLANT_COLORS[f]}"></span>${esc(PLANT_FUEL_LABEL[f])}`).join(" "));
@@ -512,8 +513,8 @@
 
   async function loadCellTowers() {
     const body = await getJsonRetry(`${CELL_URL}overview.json?v=${CELL_V}`);
-    cell.ov = newCollection();
-    cell.near = newCollection();
+    cell.ov = newCollection(true);
+    cell.near = newCollection(true);
     st.celltowers.count = addCellRows(cell.ov, body, "overview");
     cell.total = Number(body.total) || 0;
     cell.source = body.source || "";
@@ -550,29 +551,46 @@
 
   async function updateCellTowers() {
     if (!st.celltowers.on || !st.celltowers.ready || !cell.near) return;
-    const near = cameraHeight() < CELL_NEAR_HEIGHT;
-    cell.nearShown = near;
-    cell.near.show = near && !hidden("celltowers");
-    cullSoon();
-    if (near) {
-      try {
-        const index = await ensureCellIndex();
-        if (!st.celltowers.on) return;
-        const deg = Number(index.tile_deg) || 2;
-        const inView = tileKeysInView(deg).filter((key) => index.tiles && index.tiles[key]);
-        if (cell.tiles.size + inView.filter((key) => !cell.tiles.has(key)).length > CELL_KEEP_TILES) {
-          cell.near.removeAll();
-          cell.tiles.clear();
-          cell.nearCount = 0;
+    // The full set stays loaded at every camera height. The thinned overview is
+    // only a stand-in until every tile has been drawn.
+    cell.nearShown = true;
+    cell.near.show = shown("celltowers");
+    if (cell.ov) cell.ov.show = shown("celltowers") && !cell.complete;
+    if (cell.complete || cell.loadingAll) return;
+    cell.loadingAll = true;
+    try {
+      const index = await ensureCellIndex();
+      if (!st.celltowers.on) return;
+      const keys = Object.keys((index && index.tiles) || {});
+      let cursor = 0;
+      async function worker() {
+        while (cursor < keys.length && st.celltowers.on) {
+          const key = keys[cursor];
+          cursor += 1;
+          await loadCellTile(key);
         }
-        const want = inView.filter((key) => !cell.tiles.has(key)).slice(0, CELL_MAX_TILES);
-        await Promise.all(want.map((key) => loadCellTile(key)));
-        if (want.length) cullSoon();
-      } catch (error) {
-        st.celltowers.error = `Cell towers: ${error && error.message ? error.message : String(error)}`;
       }
+      const workers = Math.min(CELL_LOAD_AT_ONCE, keys.length);
+      await Promise.all(Array.from({ length: workers }, () => worker()));
+      if (!st.celltowers.on) return;
+      if (keys.length && keys.every((key) => cell.tiles.has(key))) {
+        cell.complete = true;
+        if (cell.ov) cell.ov.show = false;
+        cell.near.show = shown("celltowers");
+        cullSoon();
+      }
+    } catch (error) {
+      st.celltowers.error = `Cell towers: ${error && error.message ? error.message : String(error)}`;
+    } finally {
+      cell.loadingAll = false;
+      const s = st.celltowers;
+      s.complete = cell.complete;
+      s.full = cell.nearCount;
+      s.points = cell.near ? cell.near.length : 0;
+      s.showing = !!(cell.near && cell.near.show);
+      s.overview = !!(cell.ov && cell.ov.show);
+      render("celltowers");
     }
-    render("celltowers");
   }
 
   // ---------- USA POLICE DEPARTMENTS ----------
@@ -747,31 +765,79 @@
     return [air.major, air.small, mil.coll, cell.ov, cell.near, plant.ov, plant.near, ...Object.values(stations).flatMap((sl) => [sl.ov, sl.near])].filter((coll) => coll && coll.show);
   }
 
+  function pointKept(p, flat, occluder) {
+    const f = p.id && filters[p.id.__infra];
+    return (flat || occluder.isPointVisible(p.position)) && (!f || f(p.position));
+  }
+
   function cull() {
     const v = viewer();
     if (!v) return;
-    const colls = collections();
-    if (!colls.length) return;
     const Cesium = C();
     const cam = v.camera.positionWC;
     const dir = v.camera.directionWC;
     const moved = cam.x !== lastCam.x || cam.y !== lastCam.y || cam.z !== lastCam.z || dir.x !== lastCam.dx;
-    if (!moved && !cullDirty) return;
+    const colls = collections();
+    if (!colls.length) return;
+    // A spin drops any tower slice already in progress. Nothing on that
+    // collection is read or written until a later frame sees the same camera.
+    if (moved && cell.near && cell.near.length > CELL_CULL_CHUNK) cell.cullFrom = 0;
+    if (!cell.near || !cell.near.show) cell.cullFrom = 0;
+    st.celltowers.cullFrom = cell.cullFrom;
+    const midPass = cell.cullFrom > 0;
+    if (!moved && !cullDirty && !midPass) return;
     const now = performance.now();
-    if (!cullDirty && now - cullAt < 120) return;
-    cullAt = now;
-    cullDirty = false;
-    lastCam.x = cam.x; lastCam.y = cam.y; lastCam.z = cam.z; lastCam.dx = dir.x;
+    if (!cullDirty && !midPass && now - cullAt < 120) return;
     const flat = v.scene.mode !== Cesium.SceneMode.SCENE3D;
     const occluder = cull.occluder || (cull.occluder = new Cesium.EllipsoidalOccluder(Cesium.Ellipsoid.WGS84));
     occluder.cameraPosition = cam;
+    // Small layers are walked whole. The full cell-tower set is only recorded
+    // while the camera is still, then applied in one write so the spin does not
+    // rebuild the point buffer.
+    let passLeft = false;
+    let skippedHeavy = false;
     for (const coll of colls) {
-      for (let i = 0, n = coll.length; i < n; i += 1) {
-        const p = coll.get(i);
-        const f = p.id && filters[p.id.__infra];
-        p.show = (flat || occluder.isPointVisible(p.position)) && (!f || f(p.position));
+      const n = coll.length;
+      const isCells = coll === cell.near && n > CELL_CULL_CHUNK;
+      if (!isCells) {
+        for (let i = 0; i < n; i += 1) {
+          const p = coll.get(i);
+          p.show = pointKept(p, flat, occluder);
+        }
+        continue;
+      }
+      if (moved) {
+        skippedHeavy = true;
+        continue;
+      }
+      if (!cell.vis || cell.vis.length !== n) cell.vis = new Uint8Array(n);
+      const from = cell.cullFrom;
+      const end = Math.min(n, from + CELL_CULL_CHUNK);
+      for (let i = from; i < end; i += 1) cell.vis[i] = pointKept(coll.get(i), flat, occluder) ? 1 : 0;
+      if (end < n) {
+        cell.cullFrom = end;
+        st.celltowers.cullReady = false;
+        passLeft = true;
+      } else {
+        for (let i = 0; i < n; i += 1) {
+          const p = coll.get(i);
+          const on = cell.vis[i] === 1;
+          if (p.show !== on) p.show = on;
+        }
+        cell.cullFrom = 0;
+        st.celltowers.cullReady = true;
+        st.celltowers.showing = true;
       }
     }
+    if (passLeft) { cullDirty = true; return; }
+    if (skippedHeavy) {
+      cullDirty = true;
+      lastCam.x = cam.x; lastCam.y = cam.y; lastCam.z = cam.z; lastCam.dx = dir.x;
+      return;
+    }
+    cullDirty = false;
+    cullAt = now;
+    lastCam.x = cam.x; lastCam.y = cam.y; lastCam.z = cam.z; lastCam.dx = dir.x;
   }
 
   // ---------- picking and popups ----------
@@ -973,8 +1039,8 @@
     }
     if (key === "bases" && mil.coll) mil.coll.show = shown(key);
     if (key === "celltowers") {
-      if (cell.ov) cell.ov.show = shown(key);
-      if (cell.near) cell.near.show = shown(key) && cell.nearShown;
+      if (cell.ov) cell.ov.show = shown(key) && !cell.complete;
+      if (cell.near) cell.near.show = shown(key);
     }
     if (key === "powerplants") {
       if (plant.ov) plant.ov.show = shown(key);
@@ -995,7 +1061,7 @@
             air.major.show = shown("airports");
             updateSmall();
           } else if (key === "celltowers") {
-            cell.ov.show = shown("celltowers");
+            cell.ov.show = shown("celltowers") && !cell.complete;
             updateCellTowers();
           } else if (key === "powerplants") {
             plant.ov.show = shown("powerplants");
@@ -1047,6 +1113,7 @@
   function setFilter(key, fn) {
     if (fn) filters[key] = fn;
     else delete filters[key];
+    if (key === "celltowers") cell.cullFrom = 0;
     cullSoon();
     try { cull(); } catch (error) { /* the next frame retries */ }
   }
@@ -1057,6 +1124,7 @@
     itemFor,
     init,
     setActive,
+    viewer,
     pick,
     popupHtml,
     statusParts,

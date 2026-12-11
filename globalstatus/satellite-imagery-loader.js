@@ -9,6 +9,9 @@
  * arcgis        ArcGIS MapServer /export images (NOAA, USGS, EPA, Census).
  * arcgis-image  ArcGIS ImageServer /exportImage (NOAA MRMS and air quality grids).
  *
+ * goes-loop    Recent GOES-East and GOES-West GeoColor frames from NASA GIBS, played
+ *               in order. No API key. The credit is plain text.
+ *
  * Every layer has its own opacity slider. Switching a layer off removes its
  * imagery layer from the globe (no hidden layers left behind).
  * Credits are plain text Cesium credits (no links).
@@ -198,7 +201,125 @@
     setOpacity: wmts.setOpacity,
   };
 
-  const loaders = { wmts, wms, arcgis, "arcgis-image": arcgisImage };
-  root.GsaSatelliteImagery = { loaders, eumetsatTime };
+  // GOES-East and GOES-West GeoColor on NASA GIBS. Full-disk frames are ten minutes
+  // apart. "default" resolves through the layer-time-actual header; a date-only Time
+  // is a different product and is not used. Only the current frame is shown.
+  const GOES_EAST = "GOES-East_ABI_GeoColor";
+  const GOES_WEST = "GOES-West_ABI_GeoColor";
+  const GOES_TMS = "GoogleMapsCompatible_Level7";
+  const GOES_LEVEL = 6;
+  const GOES_FRAMES = 6;
+  const GOES_STEP_MS = 10 * 60 * 1000;
+  const GOES_FRAME_MS = 800;
+  const GOES_CREDIT = "NOAA / NASA GOES";
+
+  function goesStamp(ms) {
+    const d = new Date(ms);
+    d.setUTCSeconds(0, 0);
+    d.setUTCMinutes(d.getUTCMinutes() - (d.getUTCMinutes() % 10));
+    return d.toISOString().replace(/\.\d{3}Z$/, "Z");
+  }
+
+  async function latestGoesStamp() {
+    const url = GIBS + GOES_EAST + "/default/default/" + GOES_TMS + "/0/0/0.png";
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const actual = res.headers.get("layer-time-actual");
+    if (actual && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(actual)) return actual;
+    throw new Error("GOES time was not available");
+  }
+
+  function goesProvider(layerName, time, withCredit) {
+    const Cesium = root.Cesium;
+    return new Cesium.WebMapTileServiceImageryProvider({
+      url: GIBS + layerName + "/default/{Time}/" + GOES_TMS + "/{TileMatrix}/{TileRow}/{TileCol}.png",
+      layer: layerName,
+      style: "default",
+      format: "image/png",
+      tileMatrixSetID: GOES_TMS,
+      maximumLevel: GOES_LEVEL,
+      tilingScheme: new Cesium.WebMercatorTilingScheme(),
+      dimensions: { Time: time },
+      credit: withCredit ? credit({ credit: GOES_CREDIT }) : undefined,
+    });
+  }
+
+  function goesClock(times, at) {
+    const host = document.getElementById("cesium");
+    if (host) host.dataset.goesFrame = times[at];
+  }
+
+  const goesLoop = {
+    async add(L, s, api, token) {
+      const latest = await latestGoesStamp();
+      if (token !== s.token) return null;
+      const end = Date.parse(latest);
+      const times = [];
+      for (let i = GOES_FRAMES - 1; i >= 0; i -= 1) times.push(goesStamp(end - i * GOES_STEP_MS));
+      const v = api.viewer();
+      if (!v || token !== s.token) return null;
+      const frames = [];
+      const layers = [];
+      let credited = false;
+      for (const t of times) {
+        const west = v.imageryLayers.addImageryProvider(goesProvider(GOES_WEST, t, false));
+        const east = v.imageryLayers.addImageryProvider(goesProvider(GOES_EAST, t, !credited));
+        credited = true;
+        west.show = false;
+        east.show = false;
+        frames.push({ t, west, east });
+        layers.push(west, east);
+      }
+      let at = frames.length - 1;
+      const show = (i) => {
+        const alpha = s.opacity == null ? 0.75 : s.opacity;
+        for (let n = 0; n < frames.length; n += 1) {
+          const on = n === i;
+          frames[n].west.show = on;
+          frames[n].east.show = on;
+          frames[n].west.alpha = alpha;
+          frames[n].east.alpha = alpha;
+        }
+        goesClock(times, i);
+        const scene = v.scene;
+        if (scene && scene.requestRender) scene.requestRender();
+      };
+      show(at);
+      s.info = "Playing the six most recent frames, about ten minutes apart.";
+      const timer = setInterval(() => {
+        if (token !== s.token) {
+          clearInterval(timer);
+          return;
+        }
+        at = (at + 1) % frames.length;
+        show(at);
+      }, GOES_FRAME_MS);
+      return { frames, layers, timer, times };
+    },
+    remove(L, s, api) {
+      const h = s.handle;
+      if (h && h.timer) clearInterval(h.timer);
+      const v = api.viewer();
+      if (h && h.layers && v && !v.isDestroyed()) {
+        for (const layer of h.layers) {
+          try { v.imageryLayers.remove(layer, true); } catch (e) { /* already gone */ }
+        }
+      }
+      const host = document.getElementById("cesium");
+      if (host && host.dataset.goesFrame) delete host.dataset.goesFrame;
+      s.info = "";
+    },
+    setOpacity(L, s, a) {
+      const h = s.handle;
+      if (!h || !h.frames) return;
+      for (const frame of h.frames) {
+        frame.west.alpha = a;
+        frame.east.alpha = a;
+      }
+    },
+  };
+
+  const loaders = { wmts, wms, arcgis, "arcgis-image": arcgisImage, "goes-loop": goesLoop };
+  root.GsaSatelliteImagery = { loaders, eumetsatTime, goesStamp };
   if (root.GsaExtraLayers) for (const k in loaders) root.GsaExtraLayers.register(k, loaders[k]);
 })(window);

@@ -353,15 +353,22 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261206u10" />
-  <link rel="stylesheet" href="/extra-layers.css?v=20261206u10" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261206u10" />
-  <link rel="stylesheet" href="/community-layers.css?v=20261206u10" />
-  <link rel="stylesheet" href="/live-cams.css?v=20261206u10" />
-  <link rel="stylesheet" href="/hazard-sim.css?v=20261206u10" />
-  <link rel="stylesheet" href="/sim-ui.css?v=20261206u10" />
-  <link rel="stylesheet" href="/tornado-sim.css?v=20261206u10" />
-  <link rel="stylesheet" href="/nuke-picker.css?v=20261206u10" />
+  <link rel="stylesheet" href="/cesium.css?v=20261211u1" />
+  <link rel="stylesheet" href="/extra-layers.css?v=20261211u1" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261211u1" />
+  <link rel="stylesheet" href="/community-layers.css?v=20261211u1" />
+  <link rel="stylesheet" href="/live-cams.css?v=20261211u1" />
+  <link rel="stylesheet" href="/hazard-sim.css?v=20261211u1" />
+  <link rel="stylesheet" href="/sim-ui.css?v=20261211u1" />
+  <link rel="stylesheet" href="/tornado-sim.css?v=20261211u1" />
+  <link rel="stylesheet" href="/sim-common.css?v=20261211u1" />
+  <link rel="stylesheet" href="/asteroid-sim.css?v=20261211u1" />
+  <link rel="stylesheet" href="/volcano-sim.css?v=20261211u1" />
+  <link rel="stylesheet" href="/wildfire-sim.css?v=20261211u1" />
+  <link rel="stylesheet" href="/hurricane-sim.css?v=20261211u1" />
+  <link rel="stylesheet" href="/flood-sim.css?v=20261211u1" />
+  <link rel="stylesheet" href="/dambreak-sim.css?v=20261211u1" />
+  <link rel="stylesheet" href="/nuke-picker.css?v=20261211u1" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -1088,11 +1095,13 @@
       <div class="meter"><span>UPTIME</span><strong id="stat-pct">—</strong></div>
     </div>
     <button type="button" class="views-open" id="open-views" data-welcome-open aria-haspopup="dialog">QUICK VIEWS</button>
+    <button type="button" class="views-open" id="copy-link" aria-label="Copy map link">COPY LINK</button>
     <div class="clock" id="clock">00:00:00Z</div>
     <div class="mobile-nav">
       <button type="button" id="open-menu" aria-label="Reset map" aria-pressed="false"><svg class="icon-layers" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4.5V9h-4.5"/></svg></button>
       <button type="button" id="open-categories" aria-label="Layers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.2" y="4.4" width="9.6" height="3.2" rx="1.05"/><rect x="5.6" y="10.4" width="12.8" height="3.2" rx="1.05"/><rect x="4" y="16.4" width="16" height="3.2" rx="1.05"/></svg></button>
       <button type="button" id="open-list" aria-label="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>
+      <button type="button" id="copy-link-mobile" aria-label="Copy map link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l1.9-1.9a5 5 0 0 0-7.1-7.1L10.8 5.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-1.9 1.9a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
       <button type="button" id="open-views-mobile" data-welcome-open aria-haspopup="dialog" aria-label="Views"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4"/></svg></button>
       <button type="button" id="reset-mobile" aria-label="Reset map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4.5V9h-4.5"/></svg></button>
     </div>
@@ -1117,6 +1126,13 @@
       
         <button type="button" class="layer" data-sim-toggle="disease" aria-pressed="false" title="Pick a disease and place it on the map"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/></svg> DISEASE SIMULATOR</span><span class="layer-meta"><em data-sim-count="disease">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-sim-toggle="chembio" aria-pressed="false" title="Pick a chemical or biological agent and place it on the map"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 9.2c0-3.2 2.95-5.55 6.7-5.55s6.7 2.35 6.7 5.55"/><circle cx="8.05" cy="11.15" r="2.9"/><circle cx="15.95" cy="11.15" r="2.9"/><path d="M5.35 11.4c.3 2.7 2.35 4.55 4.7 5.15"/><path d="M18.65 11.4c-.35 2.05-1.55 3.4-3.15 4.25"/><circle cx="18.05" cy="18.2" r="4.75"/><circle cx="18.05" cy="16.85" r="1.35"/><circle cx="16.88" cy="18.88" r="1.35"/><circle cx="19.22" cy="18.88" r="1.35"/><circle cx="18.05" cy="18.2" r="0.42" fill="currentColor" stroke="none"/></svg> CHEMICAL &amp; BIOLOGICAL WEAPONS SIMULATOR</span><span class="layer-meta"><em data-sim-count="chembio">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-sim-toggle="tornado" aria-pressed="false" title="Pick a tornado strength and path, then watch it move"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18M5 8.2h14.5M7.4 11.9h10.4M9.6 15.6h6.4M11.4 19.1h3.2M12.6 22h1" stroke-linecap="round"/></svg> TORNADO SIMULATOR</span><span class="layer-meta"><em data-sim-count="tornado">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-sim-toggle="asteroid" aria-pressed="false" title="Pick a size, click the impact point, and watch the blast rings"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="12" r="4.1"/><path d="M10.2 7.4 6.6 5.2M9.4 12H4.4M10.2 16.6 6.6 18.8" stroke-linecap="round"/></svg> ASTEROID SIMULATOR</span><span class="layer-meta"><em data-sim-count="asteroid">10 m–1 km</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-sim-toggle="volcano" aria-pressed="false" title="Pick a volcano, a wind, and watch the ash spread"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 12 6.5 19.5 19.5Z"/><path d="M12 6.5c1.6-2.4 1.5-4.6-.2-6.2" stroke-linecap="round"/><path d="M12.4 5.2c2.2-.6 4.2-.2 5.8 1.2" stroke-linecap="round"/></svg> VOLCANO SIMULATOR</span><span class="layer-meta"><em data-sim-count="volcano">VEI 2–7</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-sim-toggle="wildfire" aria-pressed="false" title="Click an assumed fire start, then set wind, fuel, and slope"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.6 0-6-2.7-6-6.2 0-2.2 1.2-3.9 2.4-5.3.5 1.5 1.4 2.2 2.3 2.3C10 8.8 11.2 5.4 12 3.2c.8 2.2 2 5.6 1.3 8.6.9-.1 1.8-1 2.3-2.3C16.8 10.9 18 12.6 18 14.8 18 18.3 15.6 21 12 21Z"/><path d="M12 21c-1.4 0-2.4-1.1-2.4-2.6 0-.9.4-1.6.9-2.2.3.7.8 1 1.2.9.2-1.1.7-2.4 1.1-3.3.3 1 .8 2.2 1.1 3.3.4.1.9-.2 1.2-.9.5.6.9 1.3.9 2.2 0 1.5-1 2.6-2.4 2.6Z"/></svg> WILDFIRE SIMULATOR</span><span class="layer-meta"><em data-sim-count="wildfire">1–72 h</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-sim-toggle="hurricane" aria-pressed="false" title="Click a coast and watch the storm surge"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.45"/><path d="M12 9.2c2.1.2 3.4 1.5 3.3 3.2-.2 2-1.8 3.2-3.6 3" stroke-linecap="round"/><path d="M12 6.3c3.8.4 6.2 2.6 5.9 5.6-.4 3.6-3.3 5.8-6.6 5.4" stroke-linecap="round"/><path d="M12 3.4c5.4.5 8.8 3.8 8.4 8" stroke-linecap="round"/></svg> HURRICANE SIMULATOR</span><span class="layer-meta"><em data-sim-count="hurricane">Cat 1–5</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-sim-toggle="flood" aria-pressed="false" title="Click a coastal window and set a water level"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 14.2V8.6h8v5.6"/><path d="M6.6 8.6 12 4.2l5.4 4.4"/><path d="M3.2 17.2c1.5-1.15 2.9-1.15 4.4 0s2.9 1.15 4.4 0 2.9-1.15 4.4 0 2.9 1.15 4.4 0" stroke-linecap="round"/><path d="M3.2 20.4c1.5-1.15 2.9-1.15 4.4 0s2.9 1.15 4.4 0 2.9-1.15 4.4 0 2.9 1.15 4.4 0" stroke-linecap="round"/></svg> FLOOD &amp; SEA-LEVEL RISE</span><span class="layer-meta"><em data-sim-count="flood">0.25–10 m</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-sim-toggle="dambreak" aria-pressed="false" title="Click above a valley and watch the water follow the slope"><span class="layer-name"><svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15.2V6.2h3.2v9"/><path d="M6.4 15.2h12.4"/><path d="M3.2 18.2c1.5-1.1 2.9-1.1 4.4 0s2.9 1.1 4.4 0 2.9-1.1 4.4 0 2.9 1.1 4.4 0" stroke-linecap="round"/><path d="M3.2 21.2c1.5-1.1 2.9-1.1 4.4 0s2.9 1.1 4.4 0 2.9-1.1 4.4 0 2.9 1.1 4.4 0" stroke-linecap="round"/></svg> DAM BREAK</span><span class="layer-meta"><em data-sim-count="dambreak">5–200 m</em><span class="switch" aria-hidden="true"></span></span></button>
 </details>
       <!-- SDR: your own USB radio (sdr-popup.js fills this). Directly under SIMULATORS. -->
       <details class="layer-group" id="group-sdr" data-layer-group="sdr">
@@ -1128,6 +1144,7 @@
       <details class="layer-group" id="group-transportation" data-layer-group="transportation">
         <summary class="layer-group-head"><span>TRANSPORTATION</span><em class="layer-group-count"></em></summary>
         <button type="button" class="layer" data-layer-toggle="aircraft" aria-pressed="false"><span class="layer-name"><span class="swatch air"></span> LIVE AIR TRAFFIC</span><span class="layer-meta"><em data-count="aircraft">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-layer-toggle="airemerg" aria-pressed="false" title="Aircraft squawking 7500, 7600, or 7700"><span class="layer-name"><span class="swatch airemerg"></span> AIRCRAFT EMERGENCIES</span><span class="layer-meta"><em data-count="airemerg">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="ships" aria-pressed="false"><span class="layer-name"><span class="swatch ais"></span> GLOBAL MARITIME TRAFFIC</span><span class="layer-meta"><em data-count="ships">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="airports" aria-pressed="false"><span class="layer-name"><span class="swatch infra-airports"></span> GLOBAL AIRPORTS</span><span class="layer-meta"><em data-count="airports">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <p class="sw-note" data-infra-note="airports" hidden></p>
@@ -1135,6 +1152,8 @@
         <p class="sw-note" data-tfr-note="tfr" hidden></p>
         <button type="button" class="layer" data-layer-toggle="delays" aria-pressed="false"><span class="layer-name"><span class="swatch delays"></span> FLIGHT DELAYS</span><span class="layer-meta"><em data-count="delays">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <p class="sw-note" data-delays-note="delays" hidden></p>
+        <button type="button" class="layer" data-layer-toggle="airportwx" aria-pressed="false"><span class="layer-name"><span class="swatch airportwx"></span> GLOBAL AIRPORT WEATHER</span><span class="layer-meta"><em data-count="airportwx">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <p class="sw-note" data-airportwx-note="airportwx" hidden></p>
       </details>
       <!-- LIVE CAMS (live-cams.js fills this): public road, city, border and volcano cameras. -->
       <details class="layer-group" id="group-livecams" data-layer-group="livecams">
@@ -1283,6 +1302,14 @@
 
   <main class="stage">
     <div id="cesium"></div>
+    <div id="street-stage" class="street-stage" hidden>
+      <canvas id="street-view-canvas"></canvas>
+      <img id="street-view-flat" alt="" hidden>
+      <p class="street-credit">© Mapillary</p>
+      <p id="street-hint" class="street-hint" hidden>Drag to look around</p>
+      <button type="button" id="street-view-close" class="street-close" aria-label="Close street view">×</button>
+    </div>
+    <p id="street-note" class="street-note" role="status" hidden></p>
     <div id="effects-aim" class="effects-aim" hidden aria-hidden="true"></div>
     <div id="effects-gz-label" class="effects-gz-label" hidden></div>
     <div id="ccw-banner" class="ccw-banner" hidden></div>
@@ -1291,7 +1318,7 @@
         <button type="button" class="welcome-close" data-welcome-close aria-label="Close">×</button>
         <p class="welcome-kicker">GLOBAL STATUS · FIRST LAUNCH</p>
         <h2 id="welcome-title">Choose your first view</h2>
-        <p class="welcome-sub">Start with the Nuke Simulator, or open a category and choose one layer.</p>
+        <p class="welcome-sub">Start with a region or the Nuke Simulator, or open a category and choose one layer.</p>
         <div class="welcome-list" data-welcome-list></div>
         <label class="welcome-dismiss"><input type="checkbox" data-welcome-dismiss /> Don’t show this again</label>
       </div>
@@ -1429,27 +1456,6 @@
       <button type="button" id="open-grid-tester" hidden aria-label="Open grid tester"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.4" r="3.5"/><path d="M12 3.1v6.6M9.1 5.1h5.8M9.4 7.7h5.2M12 9.9v2M4.2 11.9h15.6M4.2 11.9v1.8M12 11.9v1.8M19.8 11.9v1.8M2.2 18.5h4.6M9.7 18.5h4.6M17.2 18.5h4.6"/><rect x="2.2" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="9.7" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="17.2" y="14.3" width="4.6" height="3.4" rx="0.7"/></svg></button>
     </div>
     <div class="stage-stack">
-      <div class="traffic-switch" hidden role="group" aria-label="Which traffic filters">
-        <button type="button" class="on" data-traffic-pane="air" aria-pressed="true">AIR</button>
-        <button type="button" data-traffic-pane="ships" aria-pressed="false">MARITIME</button>
-      </div>
-      <div class="air-filters" id="air-filters" role="group" aria-label="Aircraft traffic">
-        <button type="button" class="on" data-air-filter="all" aria-pressed="true">ALL TRAFFIC</button>
-        <button type="button" data-air-filter="mil" aria-pressed="false">MILITARY ONLY</button>
-        <button type="button" data-air-filter="airliner" aria-pressed="false">AIRLINERS</button>
-        <button type="button" data-air-filter="heli" aria-pressed="false">HELICOPTERS</button>
-        <button type="button" data-air-filter="ground" aria-pressed="false">GROUND</button>
-      </div>
-      <div class="ship-filters" role="group" aria-label="Maritime traffic">
-        <button type="button" data-ship-filter="all" aria-pressed="false">ALL TRAFFIC</button>
-        <button type="button" class="on" data-ship-filter="underway" aria-pressed="true">UNDERWAY</button>
-        <button type="button" data-ship-filter="stopped" aria-pressed="false">STOPPED</button>
-        <button type="button" data-ship-filter="fast" aria-pressed="false">FAST</button>
-        <button type="button" data-ship-filter="cargo" aria-pressed="false">CARGO</button>
-        <button type="button" data-ship-filter="tanker" aria-pressed="false">TANKER</button>
-        <button type="button" data-ship-filter="passenger" aria-pressed="false">PASSENGER</button>
-        <button type="button" data-ship-filter="fishing" aria-pressed="false">FISHING</button>
-      </div>
       <aside id="outage-card" class="outage-card" data-map-popup hidden>
         <button type="button" id="outage-close" aria-label="Close">×</button>
         <h2 id="outage-title"></h2>
@@ -1533,11 +1539,36 @@
         <button type="button" id="graphics-high" class="chip" aria-pressed="false" title="Cesium World Terrain, sun lighting, water, and the sharpest picture">ALL GRAPHICS</button>
       </div>
     </div>
-    <button type="button" id="open-view" class="view-reopen" aria-pressed="false" aria-label="View"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.4" ry="8"/><path d="M4.2 12h15.6M5.6 8.4h12.8M5.6 15.6h12.8"/></svg></button>
+    <button type="button" id="open-view" class="view-reopen" aria-pressed="false" aria-label="View" title="View"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 19.6 6.2 12 10 4.4 6.2Z"/><path d="M12 7.6 19.6 11.4 12 15.2 4.4 11.4Z"/><path d="M12 12.8 19.6 16.6 12 20.4 4.4 16.6Z"/></svg></button>
     <button type="button" id="earth-spin" class="earth-spin" aria-pressed="false" aria-label="Rotate Earth" title="Rotate Earth"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11.5" r="7.2"/><ellipse cx="12" cy="11.5" rx="3.3" ry="7.2"/><path d="M5.6 8.3c1.9.8 4.1 1.2 6.4 1.2s4.5-.4 6.4-1.2"/><path d="M3.2 13.8c2.2 2 5.4 3 8.8 3 3.2 0 6.1-.9 8.2-2.6"/><path d="M17.2 13.4l3.3.5-.6 3.2"/></svg></button>
     <button type="button" id="earth-level" class="earth-level" aria-expanded="false" aria-controls="level-panel" aria-label="Orientation &amp; zoom" title="Orientation &amp; zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ec-ring" cx="12" cy="12" r="9.5"/><path class="ec-tick" d="M12 1.6v2.6"/><path class="ec-n" d="M12 5.2l2.6 6.8h-5.2z"/><path class="ec-s" d="M12 18.8l2.6-6.8h-5.2z"/><circle class="ec-hub" cx="12" cy="12" r="1.1"/></svg></button>
     <button type="button" id="radius-scope" class="radius-scope" aria-haspopup="true" aria-expanded="false" aria-controls="scope-menu" aria-pressed="false" aria-label="Layer scope: entire map or radius around me" title="Layer scope: entire map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2.6 2.4"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button>
+    <div class="traffic-dock">
+      <div class="traffic-switch" hidden role="group" aria-label="Which traffic filters">
+        <button type="button" class="on" data-traffic-pane="air" aria-pressed="true">AIR</button>
+        <button type="button" data-traffic-pane="ships" aria-pressed="false">MARITIME</button>
+      </div>
+      <div class="air-filters" id="air-filters" role="group" aria-label="Aircraft traffic">
+        <button type="button" class="on" data-air-filter="all" aria-pressed="true">ALL TRAFFIC</button>
+        <button type="button" data-air-filter="mil" aria-pressed="false">MILITARY ONLY</button>
+        <button type="button" data-air-filter="airliner" aria-pressed="false">AIRLINERS</button>
+        <button type="button" data-air-filter="heli" aria-pressed="false">HELICOPTERS</button>
+        <button type="button" data-air-filter="ground" aria-pressed="false">GROUND</button>
+      </div>
+      <div class="ship-filters" role="group" aria-label="Maritime traffic">
+        <button type="button" data-ship-filter="all" aria-pressed="false">ALL TRAFFIC</button>
+        <button type="button" class="on" data-ship-filter="underway" aria-pressed="true">UNDERWAY</button>
+        <button type="button" data-ship-filter="stopped" aria-pressed="false">STOPPED</button>
+        <button type="button" data-ship-filter="fast" aria-pressed="false">FAST</button>
+        <button type="button" data-ship-filter="cargo" aria-pressed="false">CARGO</button>
+        <button type="button" data-ship-filter="tanker" aria-pressed="false">TANKER</button>
+        <button type="button" data-ship-filter="passenger" aria-pressed="false">PASSENGER</button>
+        <button type="button" data-ship-filter="fishing" aria-pressed="false">FISHING</button>
+      </div>
+    </div>
     <button type="button" id="air-filters-toggle" class="air-filters-toggle" hidden aria-expanded="false" aria-pressed="false" aria-controls="air-filters" aria-label="Aircraft options" title="Show aircraft options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5v2l7.5-2.3v3.6L8.5 20.3v1.2l3.5-.9 3.5.9v-1.2l-2-1.5v-3.6l7.5 2.3z"/></svg></button>
+    <button type="button" id="street-view" class="street-view" aria-pressed="false" aria-label="Street view" title="Street view"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2"/><path d="M12 7.2v4.4"/><path d="M8 10.2h8"/><path d="M12 11.6 9.4 19"/><path d="M12 11.6 14.6 19"/><path d="M6.5 20.2h11"/></svg></button>
+    <button type="button" id="measure-tape" class="measure-tape" aria-pressed="false" aria-label="Measure distance" title="Measure distance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="2"/><path d="M11 12h10"/><path d="M14.5 10.2v3.6"/><path d="M17.5 10.8v2.4"/><path d="M20.5 10.2v3.6"/></svg></button>
     <div class="scope-menu" id="scope-menu" role="menu" aria-label="Layer scope" hidden>
       <p class="scope-title">LAYER SCOPE</p>
       <button type="button" role="menuitemradio" class="scope-opt" data-scope="entire" aria-checked="true"><b>Entire map</b><span>Layers show all of their pins across the map. This is the default.</span></button>
@@ -1562,6 +1593,7 @@
         <button type="button" id="level-ccw" class="level-tool" aria-label="Rotate counter-clockwise" title="Rotate counter-clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="26"><use href="#gs-globe" x="8" y="10" width="32" height="32"/><image class="gs-globe-live" x="8" y="10" width="32" height="32" href="" visibility="hidden"/></g><g transform="matrix(-1 0 0 1 48 0)"><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></g></svg></button>
         <button type="button" id="level-cw" class="level-tool" aria-label="Rotate clockwise" title="Rotate clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="26"><use href="#gs-globe" x="8" y="10" width="32" height="32"/><image class="gs-globe-live" x="8" y="10" width="32" height="32" href="" visibility="hidden"/></g><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></svg></button>
       </div>
+      <div class="level-lower">
       <div class="level-pad" role="group" aria-label="Turn and tilt in 10 degree steps">
         <span></span>
         <button type="button" id="level-pan-n" class="level-tool level-pan-globe" aria-label="Tilt up 10 degrees" title="Tilt up 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 9l6-6 6 6"/></svg><span class="level-pan-deg" id="level-pan-n-deg">+10°</span></button>
@@ -1573,11 +1605,14 @@
         <button type="button" id="level-pan-s" class="level-tool level-pan-globe" aria-label="Tilt down 10 degrees" title="Tilt down 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 39l6 6 6-6"/></svg><span class="level-pan-deg" id="level-pan-s-deg">−10°</span></button>
         <span></span>
       </div>
-      <label class="level-zoom" for="level-zoom-range">
-        <span>ZOOM</span><b aria-hidden="true">OUT −</b>
-        <input type="range" id="level-zoom-range" min="0" max="100" step="0.1" value="0" aria-label="Zoom, out to the whole globe or in close" />
-        <b aria-hidden="true">+ IN</b>
-      </label>
+      <div class="level-zoom-col" role="group" aria-label="Zoom">
+        <button type="button" id="level-zoom-in" class="level-zoom-end" aria-label="Zoom in" title="Zoom in">IN <span aria-hidden="true">+</span></button>
+        <div class="level-zoom-track">
+          <input type="range" id="level-zoom-range" min="0" max="100" step="0.1" value="0" aria-orientation="vertical" aria-label="Zoom, out to the whole globe or in close" />
+        </div>
+        <button type="button" id="level-zoom-out" class="level-zoom-end" aria-label="Zoom out" title="Zoom out">OUT <span aria-hidden="true">−</span></button>
+      </div>
+      </div>
       <button type="button" id="level-reset" class="level-reset" aria-label="Reset orientation (north up, level)" title="Reset orientation (north up, level)">Reset Orientation</button>
     </div>
     <button type="button" id="earth-zoom" class="earth-zoom" aria-expanded="false" aria-controls="zoom-slider" aria-label="Zoom controls" title="Zoom controls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25"/><path d="M15.2 15.2L20.3 20.3"/></svg></button>
@@ -1601,6 +1636,8 @@
         <button type="button" class="chip" data-feed="stream">SCANNERS</button>
         <button type="button" class="chip" data-feed="conflicts">TRACKER</button>
         <button type="button" class="chip" data-feed="hunger">HUNGER</button>
+        <button type="button" class="chip" data-feed="airemerg">EMERGENCIES</button>
+        <button type="button" class="chip" data-feed="aircraft">AIRCRAFT</button>
       </div>
     </div>
     <div id="outages-pane">
@@ -1631,6 +1668,20 @@
       </label>
       <div class="feed" id="conflict-list"></div>
     </div>
+    <div id="aircraft-pane" hidden>
+      <p class="layer-credit">Live aircraft from adsb.lol, ODbL 1.0. Wind is shown when the feed reports it. A row opens that aircraft.</p>
+      <label class="sdr-filter-wrap">
+        <input id="aircraft-filter" type="search" placeholder="Callsign, hex, or type" autocomplete="off" />
+      </label>
+      <div class="feed" id="aircraft-list"></div>
+    </div>
+    <div id="airemerg-pane" hidden>
+      <p class="layer-credit">Squawk 7500 is unlawful interference, 7600 is radio failure, and 7700 is a general emergency. Aircraft positions. adsb.lol, ODbL 1.0. This list is not an official alert.</p>
+      <label class="sdr-filter-wrap">
+        <input id="airemerg-filter" type="search" placeholder="Callsign, squawk, or hex" autocomplete="off" />
+      </label>
+      <div class="feed" id="airemerg-list"></div>
+    </div>
     <div id="returns-pane" hidden>
       <div class="rail-head sub">
         <span>LIVE RETURNS</span>
@@ -1654,6 +1705,7 @@
       <button type="button" class="layer" data-layer-toggle="stream" aria-pressed="false"><span class="swatch stream"></span> SCANNERS <span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="layer" data-layer-toggle="jamming" aria-pressed="false"><span class="swatch jam"></span> GLOBAL JAMMED GPS SIGNALS <span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="layer" data-layer-toggle="aircraft" aria-pressed="false"><span class="swatch air"></span> LIVE AIR TRAFFIC <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="airemerg" aria-pressed="false"><span class="swatch airemerg"></span> AIRCRAFT EMERGENCIES <span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="layer" data-layer-toggle="ships" aria-pressed="false"><span class="swatch ais"></span> GLOBAL MARITIME TRAFFIC <span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="layer" data-layer-toggle="conflicts" aria-pressed="false"><span class="swatch war"></span> GLOBAL CONFLICT TRACKER <span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="layer" data-layer-toggle="hunger" aria-pressed="false"><span class="swatch hunger"></span> GLOBAL HUNGER <span class="switch" aria-hidden="true"></span></button>
@@ -1669,7 +1721,7 @@
       <button type="button" class="layer" data-layer-toggle="uspop" aria-pressed="false"><span class="swatch uspop"></span> UNITED STATES <span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="layer" data-layer-toggle="worldpop" aria-pressed="false"><span class="swatch worldpop"></span> GLOBAL <span class="switch" aria-hidden="true"></span></button>
     </div>
-    <div id="status-line"><span id="status-track">CESIUM READY · LOADING POWER OUTAGES, JAMMED GPS SIGNALS, AND CONFLICT TRACKER</span></div>
+    <div id="status-line"><span id="status-track">Loading news...</span></div>
   </footer>
 
   <div id="sdr-listen" data-map-popup hidden>
@@ -1697,47 +1749,61 @@
   </div>
 
 
-  <script src="/mushroom-cloud.js?v=20261204d1"></script>
-  <script src="/nuke-damage.js?v=20261204d1"></script>
-  <script src="/blast-infra.js?v=20261204d1"></script>
-  <script src="/sim-ui.js?v=20261204e1"></script>
-  <script src="/effects-radius.js?v=20261205zz5"></script>
-  <script src="/nuke-picker.js?v=20261204d1"></script>
-  <script src="/land-mask.js?v=20261206zz2"></script>
-  <script src="/tornado-sim.js?v=20261206zz2"></script>
-  <script src="/hazard-sim.js?v=20261206zz2"></script>
+  <script src="/mushroom-cloud.js?v=20261211u1"></script>
+  <script src="/nuke-damage.js?v=20261211u1"></script>
+  <script src="/blast-infra.js?v=20261211u1"></script>
+  <script src="/sim-ui.js?v=20261211u1"></script>
+  <script src="/effects-radius.js?v=20261211u1"></script>
+  <script src="/nuke-picker.js?v=20261211u1"></script>
+  <script src="/land-mask.js?v=20261211u1"></script>
+  <script src="/tornado-sim.js?v=20261211u1"></script>
+  <script src="/sim-common.js?v=20261211u1"></script>
+  <script src="/asteroid-sim.js?v=20261211u1"></script>
+  <script src="/volcano-sim.js?v=20261211u1"></script>
+  <script src="/wildfire-sim.js?v=20261211u1"></script>
+  <script src="/flood-grid.js?v=20261211u1"></script>
+  <script src="/hurricane-sim.js?v=20261211u1"></script>
+  <script src="/flood-sim.js?v=20261211u1"></script>
+  <script src="/dambreak-sim.js?v=20261211u1"></script>
+  <script src="/hazard-sim.js?v=20261211u1"></script>
   <script src="/quakes.js"></script>
-  <script src="/sats.js"></script>
-  <script src="/spaceweather.js?v=20261207u14"></script>
-  <script src="/infra.js?v=20261207u14"></script>
-  <script src="/firearms.js?v=20261207u14"></script>
-  <script src="/ccw.js?v=20261207u14"></script>
-  <script src="/militias.js?v=20261207u14"></script>
-  <script src="/internet.js?v=20261207u14"></script>
-  <script src="/tfr.js?v=20261207u14"></script>
-  <script src="/delays.js?v=20261207u14"></script>
-  <script src="/airquality.js?v=20261207u14"></script>
-  <script src="/powerlines.js?v=20261207u14"></script>
-  <script src="/paranormal.js?v=20261207u14"></script>
-  <script src="/sky.js?v=20261207u14"></script>
-  <script src="/geocoder.js?v=20261207u14"></script>
-  <script src="/nearby.js?v=20261207u14"></script>
-  <script src="/scope.js?v=20261207u14"></script>
-  <script src="/layer-counts.js?v=20261207u14"></script>
-  <script src="/welcome.js?v=20261207u14"></script>
-  <script src="/extra-layers-registry.js?v=20261207u14"></script>
-  <script src="/extra-layers.js?v=20261207u14"></script>
-  <script src="/custom-packs-loader.js?v=20261207u14"></script>
-  <script src="/satellite-imagery-loader.js?v=20261207u14"></script>
-  <script src="/live-feeds-loader.js?v=20261207u14"></script>
-  <script src="/sdr-driver.js?v=20261207u14"></script>
-  <script src="/sdr-layers.js?v=20261207u14"></script>
-  <script src="/sdr-popup.js?v=20261207u14"></script>
-  <script src="/community-layers.js?v=20261207u14"></script>
-  <script src="/cluster.js?v=20261207u14"></script>
-  <script src="/live-cams.js?v=20261207u14"></script>
-  <script src="/us-population.js?v=20261207u14"></script>
-  <script src="/world-population.js?v=20261207u14"></script>
-  <script src="/cesium.js?v=20261207u14"></script>
+  <script src="/sats.js?v=20261211u1"></script>
+  <script src="/spaceweather.js?v=20261211u1"></script>
+  <script src="/infra.js?v=20261211u1"></script>
+  <script src="/firearms.js?v=20261211u1"></script>
+  <script src="/ccw.js?v=20261211u1"></script>
+  <script src="/militias.js?v=20261211u1"></script>
+  <script src="/internet.js?v=20261211u1"></script>
+  <script src="/tfr.js?v=20261211u1"></script>
+  <script src="/delays.js?v=20261211u1"></script>
+  <script src="/airport-wx.js?v=20261211u1"></script>
+  <script src="/airquality.js?v=20261211u1"></script>
+  <script src="/powerlines.js?v=20261211u1"></script>
+  <script src="/paranormal.js?v=20261211u1"></script>
+  <script src="/sky.js?v=20261211u1"></script>
+  <script src="/geocoder.js?v=20261211u1"></script>
+  <script src="/nearby.js?v=20261211u1"></script>
+  <script src="/scope.js?v=20261211u1"></script>
+  <script src="/layer-counts.js?v=20261211u1"></script>
+  <script src="/map-link.js?v=20261211u1"></script>
+  <script src="/source-cards.js?v=20261211u1"></script>
+  <script src="/welcome.js?v=20261211u1"></script>
+  <script src="/extra-layers-registry.js?v=20261211u1"></script>
+  <script src="/extra-layers.js?v=20261211u1"></script>
+  <script src="/custom-packs-loader.js?v=20261211u1"></script>
+  <script src="/satellite-imagery-loader.js?v=20261211u1"></script>
+  <script src="/live-feeds-loader.js?v=20261211u1"></script>
+  <script src="/sdr-driver.js?v=20261211u1"></script>
+  <script src="/sdr-layers.js?v=20261211u1"></script>
+  <script src="/sdr-popup.js?v=20261211u1"></script>
+  <script src="/community-layers.js?v=20261211u1"></script>
+  <script src="/cluster.js?v=20261211u1"></script>
+  <script src="/live-cams.js?v=20261211u1"></script>
+  <script src="/us-population.js?v=20261211u1"></script>
+  <script src="/world-population.js?v=20261211u1"></script>
+  <script src="/news-ticker.js?v=20261211u1"></script>
+  <script src="/measure.js?v=20261211u1"></script>
+  <script src="/street.js?v=20261211u1"></script>
+  <script src="/cesium.js?v=20261211u1"></script>
 </body>
 </html>

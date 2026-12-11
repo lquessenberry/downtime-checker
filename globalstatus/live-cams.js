@@ -75,10 +75,11 @@
       `<p class="sw-note lc-note" data-lc-note="${l.key}" hidden></p>`).join("");
   }
   function pickerHtml() {
-    return usaButton("picker") + LAYERS.map((l) =>
-      `<button type="button" class="welcome-xl lc-layer" data-welcome-lc="${l.key}" aria-pressed="false" title="${attr(l.desc)}">` +
-      `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-lc-count="${l.key}">—</em>` +
-      `<span class="switch" aria-hidden="true"></span></button>`).join("") +
+    return usaButton("picker") + LAYERS.map((l) => {
+      return `<button type="button" class="welcome-xl lc-layer" data-welcome-lc="${l.key}" aria-pressed="false" title="${attr(l.desc)}">` +
+        `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-lc-count="${l.key}">—</em>` +
+        `<span class="switch" aria-hidden="true"></span></button>`;
+    }).join("") +
       `<p class="gsr-note lc-pnote" data-lc-ui>Public cameras from road agencies, cities and USGS. Lists load when a layer is switched on. Tap a cluster to zoom to those cameras, tap a camera to watch it.</p>`;
   }
   function buildRail() {
@@ -214,10 +215,19 @@
   }
 
   // ------------------------------------------------------------- data
+  function publishLive() {
+    const host = document.getElementById("cesium");
+    if (!host) return;
+    const next = LAYERS.filter((l) => S(l.key).on).map((l) => l.key).join(" ");
+    if (host.dataset.visibleLivecams !== next) host.dataset.visibleLivecams = next;
+  }
+
   function setActive(key, on) {
     if (!BYKEY[key]) return;
     const s = S(key);
     s.on = Boolean(on);
+    if (root.GsaMapLink && root.GsaMapLink.note) root.GsaMapLink.note();
+    publishLive();
     s.token += 1;
     if (USA_KEYSET[key]) {
       if (!s.on) usaWanted = false;
@@ -331,6 +341,7 @@
     clusterer = root.GsaCluster.bind({
       viewer,
       sources,
+      obeyScope: true,
       acceptId: (id) => !!(id && id.lc && (id.cluster ? S(id.layerKey).on : id.cam && S(id.cam.layerKey).on)),
       onPrims: (key, prims) => { S(key).prims = prims; },
     });

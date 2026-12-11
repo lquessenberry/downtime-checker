@@ -16,6 +16,8 @@ if (!is_dir($dataDir)) {
 require $root . '/poll-lib.php';
 require $root . '/community-feed.php';
 require $root . '/live-cams.php';
+require $root . '/street.php';
+require $root . '/airport-wx.php';
 
 // Web requests only. poll-runner.php (cron) loads this file for its functions.
 if (!defined('GSA_RUNNER')) {
@@ -69,6 +71,9 @@ function gsa_http_routes()
     if (strncmp($path, '/api/live-cams/', 15) === 0) {
         gsa_lc_routes($path, $method);
     }
+    if ($path === '/api/street' && $method === 'GET') {
+        gsa_street_near();
+    }
     if ($path === '/api/aircraft' && $method === 'GET') {
         json_out(200, gsa_cf_merge_aircraft(gsa_aircraft_snapshot()));
     }
@@ -110,6 +115,10 @@ function gsa_http_routes()
     // TRANSPORTATION > FLIGHT DELAYS: FAA NAS Status cache (*/5 cron).
     if ($path === '/api/flight-delays' && $method === 'GET') {
         json_out(200, gsa_fd_snapshot());
+    }
+    // TRANSPORTATION > GLOBAL AIRPORT WEATHER: NOAA METAR and TAF for the box on screen.
+    if ($path === '/api/airport-weather' && $method === 'GET') {
+        json_out(200, gsa_awx_query($_GET));
     }
     // TRANSPORTATION > FAA TFR: FAA temporary flight restrictions cache (*/5 cron).
     if ($path === '/api/faa-tfr' && $method === 'GET') {
@@ -713,13 +722,13 @@ function browser_agent()
     return 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 }
 
-function remote_json($url, $post = null)
+function remote_json($url, $post = null, $agent = null)
 {
     if (!function_exists('curl_init')) {
         return null;
     }
     $ch = curl_init($url);
-    $headers = array('Accept: application/json', 'User-Agent: ' . browser_agent());
+    $headers = array('Accept: application/json', 'User-Agent: ' . ($agent ? $agent : browser_agent()));
     curl_setopt_array($ch, array(
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 8,
@@ -1832,6 +1841,178 @@ function military_snapshot()
     );
 }
 
+// AIRCRAFT PATH ON CLICK. The recent trace (about the last 30 minutes) of the
+// plane a visitor clicked, from adsb.lol's trace files. The folder is the LAST
+// two characters of the lowercase hex. The body is gzip even when the
+// Content-Type says JSON, so the bytes are fetched raw, gzdecoded, then
+// json_decoded. remote_json() is not used: it json_decodes without gzdecode.
+// Not trace_full (a whole day), not api.adsb.lol, not stored positions.
+
+function gsa_aircraft_trace_url($hex)
+{
+    $hex = strtolower((string) $hex);
+    return 'https://adsb.lol/data/traces/' . substr($hex, -2) . '/trace_recent_' . $hex . '.json';
+}
+
+// Returns array('ok' => bool, 'code' => int, 'body' => string|null).
+function gsa_aircraft_trace_fetch($url)
+{
+    if (!function_exists('curl_init')) {
+        return array('ok' => false, 'code' => 0, 'body' => null);
+    }
+    $ch = curl_init($url);
+    curl_setopt_array($ch, array(
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 8,
+        CURLOPT_HTTPHEADER => array('Accept: application/json'),
+        CURLOPT_USERAGENT => 'GlobalStatusApp/1.0 (+https://globalstatus.app)',
+    ));
+    $body = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    if ($body === false || $code !== 200) {
+        return array('ok' => false, 'code' => $code, 'body' => null);
+    }
+    return array('ok' => true, 'code' => $code, 'body' => (string) $body);
+}
+
+// Turns the raw trace bytes into a list of array('lat' => .., 'lon' => ..).
+// A row is kept only when latitude and longitude are both numbers.
+function gsa_aircraft_trace_parse($bytes)
+{
+    if (!is_string($bytes) || $bytes === '') {
+        return array();
+    }
+    if (substr($bytes, 0, 2) === "\x1f\x8b") {
+        $bytes = @gzdecode($bytes);
+        if ($bytes === false) {
+            return array();
+        }
+    }
+    $data = json_decode($bytes, true);
+    if (!is_array($data) || !isset($data['trace']) || !is_array($data['trace'])) {
+        return array();
+    }
+    $path = array();
+    foreach ($data['trace'] as $row) {
+        if (!is_array($row) || count($row) < 3) {
+            continue;
+        }
+        $lat = $row[1];
+        $lon = $row[2];
+        if (!is_int($lat) && !is_float($lat)) {
+            continue;
+        }
+        if (!is_int($lon) && !is_float($lon)) {
+            continue;
+        }
+        if (!is_finite((float) $lat) || !is_finite((float) $lon)) {
+            continue;
+        }
+        if ($lat < -90 || $lat > 90 || $lon < -180 || $lon > 180) {
+            continue;
+        }
+        $path[] = array('lat' => $lat, 'lon' => $lon);
+    }
+    return $path;
+}
+
+// The cached lat/lon list for one hex. A 404, timeout, or bad body gives an
+// empty list, which is cached too so a missing plane is not refetched on
+// every click. $fetcher is only replaced by the offline test.
+function gsa_aircraft_path($hex, $fetcher = null)
+{
+    global $dataDir;
+    $hex = strtolower(trim((string) $hex));
+    if (!preg_match('/^[0-9a-f]{6}$/', $hex)) {
+        return array();
+    }
+    // Cached per hex for 3 minutes (inside the 2 to 5 minute range).
+    $ttl = 180;
+    $dir = $dataDir . '/aircraft-path';
+    $file = $dir . '/' . $hex . '.json';
+    if (is_file($file)) {
+        $cached = json_decode((string) @file_get_contents($file), true);
+        if (is_array($cached) && isset($cached['path']) && is_array($cached['path'])
+            && (time() - (int) ($cached['fetchedAt'] ?? 0)) < $ttl) {
+            return array_values($cached['path']);
+        }
+    }
+    if ($fetcher === null) {
+        // Staging (FrankenPHP poller): visitor clicks share adsb.lol with the
+        // runner (~384 api.adsb.lol calls/day). Trace pulls get their own small
+        // daily budget and honor the runner's Retry-After back-off, so the
+        // total stays under ~500/day. Over budget: no path, nothing cached.
+        if (!gsa_aircraft_trace_budget_take()) {
+            return array();
+        }
+        $fetcher = 'gsa_aircraft_trace_fetch';
+    }
+    $result = $fetcher(gsa_aircraft_trace_url($hex));
+    $path = array();
+    if (is_array($result) && !empty($result['ok']) && isset($result['body'])) {
+        $path = gsa_aircraft_trace_parse($result['body']);
+    }
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+    if (is_dir($dir)) {
+        $tmp = $file . '.' . getmypid() . '.tmp';
+        if (@file_put_contents($tmp, json_encode(array('fetchedAt' => time(), 'path' => $path))) !== false) {
+            @rename($tmp, $file);
+        }
+        // Old per-hex files are not needed once they are well past the TTL.
+        foreach ((array) @glob($dir . '/*.json') as $old) {
+            if (is_file($old) && time() - (int) @filemtime($old) > 3600) {
+                @unlink($old);
+            }
+        }
+    }
+    return $path;
+}
+
+defined('GSA_AIRCRAFT_TRACE_DAILY') || define('GSA_AIRCRAFT_TRACE_DAILY', 96);
+
+// One slot from today's (UTC) trace budget. False when spent or when the
+// runner is backing off adsb.lol after a 429.
+function gsa_aircraft_trace_budget_take()
+{
+    global $dataDir;
+    if (function_exists('gsa_adsb_state_read')) {
+        $adsb = gsa_adsb_state_read();
+        if ((int) ($adsb['retryAfter'] ?? 0) > time()) {
+            return false;
+        }
+    }
+    $file = $dataDir . '/aircraft-path-budget.json';
+    $fp = @fopen($file, 'c+');
+    if (!$fp) {
+        return false;
+    }
+    $ok = false;
+    if (flock($fp, LOCK_EX)) {
+        $raw = stream_get_contents($fp);
+        $state = json_decode((string) $raw, true);
+        $today = gmdate('Y-m-d');
+        if (!is_array($state) || ($state['day'] ?? '') !== $today) {
+            $state = array('day' => $today, 'requests' => 0);
+        }
+        if ((int) $state['requests'] < GSA_AIRCRAFT_TRACE_DAILY) {
+            $state['requests'] = (int) $state['requests'] + 1;
+            $ok = true;
+        }
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($state));
+        fflush($fp);
+        flock($fp, LOCK_UN);
+    }
+    fclose($fp);
+    return $ok;
+}
+
 function aircraft_detail($hex, $query)
 {
     global $root;
@@ -1878,21 +2059,47 @@ function aircraft_detail($hex, $query)
         }
     }
     // Photos come from PlaneSpotters, not adsb.lol, and do not spend the
-    // 500/day cap. Skip quietly if the photo service is down.
-    $photos = remote_json('https://api.planespotters.net/pub/photos/hex/' . strtoupper($hex));
-    if (is_array($photos) && !empty($photos['photos'][0]) && is_array($photos['photos'][0])) {
-        $photo = $photos['photos'][0];
+    // 500/day cap. PlaneSpotters rejects a browser user agent; the contact
+    // URL is required. A hex miss tries the registration. Skip quietly if
+    // the photo service is down.
+    $spotter = 'GlobalStatusApp/1.0 (+https://globalstatus.app)';
+    $detail['photo'] = aircraft_photo_from(remote_json('https://api.planespotters.net/pub/photos/hex/' . strtoupper($hex), null, $spotter));
+    if ($detail['photo'] === null) {
+        $reg = is_array($aircraft) ? strtoupper(trim((string) ($aircraft['r'] ?? ''))) : '';
+        if ($reg === '' && isset($query['reg'])) {
+            $reg = strtoupper(trim((string) $query['reg']));
+        }
+        $reg = preg_replace('/[^A-Z0-9-]/', '', $reg);
+        if ($reg !== '') {
+            $detail['photo'] = aircraft_photo_from(remote_json('https://api.planespotters.net/pub/photos/reg/' . rawurlencode($reg), null, $spotter));
+        }
+    }
+    // Recent path of this plane (about the last 30 minutes). Empty when the
+    // trace is missing or failed; the card still opens.
+    $detail['path'] = gsa_aircraft_path($hex);
+    return $detail;
+}
+
+function aircraft_photo_from($photos)
+{
+    if (!is_array($photos) || empty($photos['photos']) || !is_array($photos['photos'])) {
+        return null;
+    }
+    foreach ($photos['photos'] as $photo) {
+        if (!is_array($photo)) {
+            continue;
+        }
         $thumb = $photo['thumbnail_large'] ?? ($photo['thumbnail'] ?? array());
         $src = is_array($thumb) ? (string) ($thumb['src'] ?? '') : '';
         if (strpos($src, 'https://') === 0) {
-            $detail['photo'] = array(
+            return array(
                 'src' => $src,
-                'link' => $photo['link'] ?? '',
-                'photographer' => $photo['photographer'] ?? '',
+                'link' => is_string($photo['link'] ?? null) ? $photo['link'] : '',
+                'photographer' => is_string($photo['photographer'] ?? null) ? $photo['photographer'] : '',
             );
         }
     }
-    return $detail;
+    return null;
 }
 
 function mesh_snapshot()

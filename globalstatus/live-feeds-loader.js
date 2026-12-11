@@ -218,7 +218,7 @@
     if (!alprScript) {
       alprScript = new Promise((resolve, reject) => {
         const el = document.createElement("script");
-        el.src = "/alpr-cameras.js?v=20261207as1";
+        el.src = "/alpr-cameras.js?v=20261207rad1";
         el.async = true;
         el.onload = () => (root.GsaAlpr ? resolve(root.GsaAlpr) : reject(new Error("ALPR module missing")));
         el.onerror = () => { alprScript = null; reject(new Error("could not load the ALPR module")); };
@@ -242,7 +242,7 @@
     if (!cctvScript) {
       cctvScript = new Promise((resolve, reject) => {
         const el = document.createElement("script");
-        el.src = "/cctv-cameras.js?v=20261207cc1";
+        el.src = "/cctv-cameras.js?v=20261207rad1";
         el.async = true;
         el.onload = () => (root.GsaCctv ? resolve(root.GsaCctv) : reject(new Error("CCTV module missing")));
         el.onerror = () => { cctvScript = null; reject(new Error("could not load the CCTV module")); };
@@ -279,7 +279,7 @@
       if (!speedScript) {
         speedScript = new Promise((resolve, reject) => {
           const el = document.createElement("script");
-          el.src = "/speed-cameras.js?v=20261207u13";
+          el.src = "/speed-cameras.js?v=20261211u1";
           el.async = true;
           el.onload = () => (root.GsaSpeed ? resolve(root.GsaSpeed) : reject(new Error("speed camera module missing")));
           el.onerror = () => { speedScript = null; reject(new Error("could not load the speed camera module")); };
@@ -317,5 +317,190 @@
       popupHtml(item, opts, api) { return root.GsaSiren ? root.GsaSiren.popupHtml(item, opts, api) : ""; },
     };
     root.GsaExtraLayers.register("emergency-sirens", sirenStub);
+
+    // EMS / AMBULANCE STATIONS (OpenStreetMap): ambulance-stations.js is fetched on first toggle only.
+    let emsScript = null;
+    function emsModule() {
+      if (root.GsaEms) return Promise.resolve(root.GsaEms);
+      if (!emsScript) {
+        emsScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/ambulance-stations.js?v=20261207ems1";
+          el.async = true;
+          el.onload = () => (root.GsaEms ? resolve(root.GsaEms) : reject(new Error("ambulance station module missing")));
+          el.onerror = () => { emsScript = null; reject(new Error("could not load the ambulance station module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return emsScript;
+    }
+    const emsStub = {
+      async add(L, s, api, token) { return (await emsModule()).stations.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaEms) root.GsaEms.stations.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaEms ? root.GsaEms.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("ambulance-stations", emsStub);
+
+    // JAILS & PRISONS (OpenStreetMap): jails-prisons.js is fetched on first toggle only.
+    let jailScript = null;
+    function jailModule() {
+      if (root.GsaJails) return Promise.resolve(root.GsaJails);
+      if (!jailScript) {
+        jailScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/jails-prisons.js?v=20261207jail1";
+          el.async = true;
+          el.onload = () => (root.GsaJails ? resolve(root.GsaJails) : reject(new Error("jail module missing")));
+          el.onerror = () => { jailScript = null; reject(new Error("could not load the jail module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return jailScript;
+    }
+    const jailStub = {
+      async add(L, s, api, token) { return (await jailModule()).prisons.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaJails) root.GsaJails.prisons.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaJails ? root.GsaJails.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("jails-prisons", jailStub);
+
+    // EASTERN FRONT (Wikidata): east-front.js is fetched on first toggle only.
+    let eastFrontScript = null;
+    function eastFrontModule() {
+      if (root.GsaEastFront) return Promise.resolve(root.GsaEastFront);
+      if (!eastFrontScript) {
+        eastFrontScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/east-front.js?v=20261208ef1";
+          el.async = true;
+          el.onload = () => (root.GsaEastFront ? resolve(root.GsaEastFront) : reject(new Error("eastern front module missing")));
+          el.onerror = () => { eastFrontScript = null; reject(new Error("could not load the eastern front module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return eastFrontScript;
+    }
+    const eastFrontStub = {
+      async add(L, s, api, token) { return (await eastFrontModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaEastFront) root.GsaEastFront.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaEastFront ? root.GsaEastFront.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("eastfront", eastFrontStub);
+
+    // WESTERN FRONT (Wikidata): west-front.js is fetched on first toggle only.
+    let westFrontScript = null;
+    function westFrontModule() {
+      if (root.GsaWestFront) return Promise.resolve(root.GsaWestFront);
+      if (!westFrontScript) {
+        westFrontScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/west-front.js?v=20261208wf1";
+          el.async = true;
+          el.onload = () => (root.GsaWestFront ? resolve(root.GsaWestFront) : reject(new Error("western front module missing")));
+          el.onerror = () => { westFrontScript = null; reject(new Error("could not load the western front module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return westFrontScript;
+    }
+    const westFrontStub = {
+      async add(L, s, api, token) { return (await westFrontModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaWestFront) root.GsaWestFront.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaWestFront ? root.GsaWestFront.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("westfront", westFrontStub);
+
+    // KOREAN WAR (Wikidata): korean-war.js is fetched on first toggle only.
+    let koreanWarScript = null;
+    function koreanWarModule() {
+      if (root.GsaKoreanWar) return Promise.resolve(root.GsaKoreanWar);
+      if (!koreanWarScript) {
+        koreanWarScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/korean-war.js?v=20261208kw1";
+          el.async = true;
+          el.onload = () => (root.GsaKoreanWar ? resolve(root.GsaKoreanWar) : reject(new Error("korean war module missing")));
+          el.onerror = () => { koreanWarScript = null; reject(new Error("could not load the korean war module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return koreanWarScript;
+    }
+    const koreanWarStub = {
+      async add(L, s, api, token) { return (await koreanWarModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaKoreanWar) root.GsaKoreanWar.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaKoreanWar ? root.GsaKoreanWar.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("koreawar", koreanWarStub);
+
+    // VIETNAM WAR (Wikidata): vietnam-war.js is fetched on first toggle only.
+    let vietnamWarScript = null;
+    function vietnamWarModule() {
+      if (root.GsaVietnamWar) return Promise.resolve(root.GsaVietnamWar);
+      if (!vietnamWarScript) {
+        vietnamWarScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/vietnam-war.js?v=20261208vn1";
+          el.async = true;
+          el.onload = () => (root.GsaVietnamWar ? resolve(root.GsaVietnamWar) : reject(new Error("vietnam war module missing")));
+          el.onerror = () => { vietnamWarScript = null; reject(new Error("could not load the vietnam war module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return vietnamWarScript;
+    }
+    const vietnamWarStub = {
+      async add(L, s, api, token) { return (await vietnamWarModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaVietnamWar) root.GsaVietnamWar.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaVietnamWar ? root.GsaVietnamWar.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("vietnamwar", vietnamWarStub);
+
+    // NAPOLEONIC WARS (Wikidata): napoleonic.js is fetched on first toggle only.
+    let napoleonicScript = null;
+    function napoleonicModule() {
+      if (root.GsaNapoleonic) return Promise.resolve(root.GsaNapoleonic);
+      if (!napoleonicScript) {
+        napoleonicScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/napoleonic.js?v=20261208np1";
+          el.async = true;
+          el.onload = () => (root.GsaNapoleonic ? resolve(root.GsaNapoleonic) : reject(new Error("napoleonic module missing")));
+          el.onerror = () => { napoleonicScript = null; reject(new Error("could not load the napoleonic module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return napoleonicScript;
+    }
+    const napoleonicStub = {
+      async add(L, s, api, token) { return (await napoleonicModule()).battles.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaNapoleonic) root.GsaNapoleonic.battles.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaNapoleonic ? root.GsaNapoleonic.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("napoleonic", napoleonicStub);
+
+    // STORM REPORTS (NOAA SPC, saved 1 to 8 December 2026): spc-storms.js is fetched on first toggle only.
+    let stormScript = null;
+    function stormModule() {
+      if (root.GsaStormReports) return Promise.resolve(root.GsaStormReports);
+      if (!stormScript) {
+        stormScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/spc-storms.js?v=20261208sp1";
+          el.async = true;
+          el.onload = () => (root.GsaStormReports ? resolve(root.GsaStormReports) : reject(new Error("storm reports module missing")));
+          el.onerror = () => { stormScript = null; reject(new Error("could not load the storm reports module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return stormScript;
+    }
+    const stormStub = {
+      async add(L, s, api, token) { return (await stormModule()).storms.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaStormReports) root.GsaStormReports.storms.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaStormReports ? root.GsaStormReports.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("spc-storms", stormStub);
+
   }
 })(window);

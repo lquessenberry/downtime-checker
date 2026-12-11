@@ -30,6 +30,7 @@ globalstatus/data/ripe-atlas-cache.json
 globalstatus/data/ripe-asnames.json
 globalstatus/data/tfr-cache.json
 globalstatus/data/flight-delays-cache.json
+globalstatus/data/airport-wx/
 globalstatus/data/airquality-cache.json
 globalstatus/data/outages-uk-cache.json
 globalstatus/data/outages-ca-cache.json
@@ -53,3 +54,4 @@ screenshots/
 # Community live SDR feed runtime store (GS-58). Lives only on the server.
 globalstatus/data/community-*
 globalstatus/data/livecams-*
+globalstatus/data/aircraft-path/

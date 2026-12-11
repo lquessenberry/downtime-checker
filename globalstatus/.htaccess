@@ -7,7 +7,7 @@ Options -Indexes
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   RewriteRule ^data/ - [F,L]
-  RewriteRule ^(poll-(runner|lib)|community-feed|live-cams)\.php$ - [F,L]
+  RewriteRule ^(poll-(runner|lib)|community-feed|live-cams|street)\.php$ - [F,L]
   RewriteRule ^live-cams-les\.json$ - [F,L]
   # Removed Skyline catalog: the FTP deploy does not delete old files, so keep it blocked.
   RewriteRule ^live-cams-skyline\.json$ - [F,L]

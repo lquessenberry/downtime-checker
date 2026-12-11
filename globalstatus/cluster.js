@@ -33,6 +33,15 @@
 
   function C() { return root.Cesium; }
   const binds = []; // each bound layer's moveEnd redraw
+  const scopedRedraws = [];
+  let scopeHooked = false;
+  function hookScopePins() {
+    if (scopeHooked) return;
+    scopeHooked = true;
+    root.addEventListener("gsa-scope-pins", () => {
+      for (let i = 0; i < scopedRedraws.length; i += 1) scopedRedraws[i]();
+    });
+  }
 
   function cellSize(viewer, opts) {
     if (!viewer) return 10;
@@ -242,7 +251,15 @@
         p.points.removeAll();
         p.labels.removeAll();
         const color = Cesium.Color.fromCssColorString(src.color || "#60a5fa");
-        const groups = group(src.items, cell);
+        let items = src.items;
+        // LAYER SCOPE: surveillance and live-cam pins follow the same circle as the
+        // standard layers. The check reads the current miles, so a radius change redraws now.
+        if (opts.obeyScope && root.GsaNearby && typeof root.GsaNearby.keepsPin === "function") {
+          const scopeKey = src.scopeKey || opts.scopeKey || src.key;
+          items = items.filter((it) => root.GsaNearby.keepsPin(scopeKey, it.lat, it.lon));
+        }
+        if (!items.length) continue;
+        const groups = group(items, cell);
         for (const g of groups) {
           if (g.n === 1) {
             const item = g.first;
@@ -374,6 +391,10 @@
     }
 
     binds.push(onMoveEnd);
+    if (opts.obeyScope) {
+      hookScopePins();
+      scopedRedraws.push(() => { markDirty(); draw(); });
+    }
     return { draw, pick, cull: cullNow, onFrame, onMoveEnd, attach, markDirty, remove, removeAll, primsOf: (key) => st.prims.get(key) };
   }
 

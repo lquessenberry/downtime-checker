@@ -1,0 +1,986 @@
+/* Global Status · DAM BREAK (GsaDamBreakSim)
+ *
+ * A stored volume let go above a valley. Public-safety illustration,
+ * not a prediction. Historical cases only. No operating dams.
+ */
+(function (root) {
+  "use strict";
+
+  var FT = 0.3048;
+  var ACRE_FT = 1233.48183754752;
+  var FT10 = 10 * FT;
+  var STUDY_KM = 50;
+  var HALF_KM = 50;
+  var N_MANN = 0.06;
+  var S_MIN = 0.0005;
+  var CFS = 0.028316846592;
+  var PLAY_SPAN = 16;
+
+  var PRESETS = [
+    {
+      id: "teton", name: "Teton 1976", short: "Teton",
+      heightM: 270 * FT, volumeM3: 251700 * ACRE_FT, mode: "seepage",
+      note: "270 ft of water and 251,700 acre-feet. USGS peak about 2.3 million cubic feet per second. 11 deaths."
+    },
+    {
+      id: "stfrancis", name: "St. Francis 1928", short: "St. Francis",
+      heightM: 182 * FT, volumeM3: 38168 * ACRE_FT, mode: "seepage",
+      note: "182 ft of water and 38,168 acre-feet. Deaths are about 400 or more, and 431 is often cited. A concrete dam sits outside the earth-dam equations."
+    },
+    {
+      id: "johnstown", name: "Johnstown 1889", short: "Johnstown",
+      heightM: 70 * FT, volumeM3: 1.455e7, mode: "overtop",
+      note: "About 70 ft of water and 14.6 million cubic metres. National Park Service counts 2,209 deaths."
+    },
+    {
+      id: "malpasset", name: "Malpasset 1959", short: "Malpasset",
+      heightM: 66.5, volumeM3: 50e6, mode: "seepage",
+      note: "66.5 m above the foundation and 50 million cubic metres. French authorities count 423 deaths. A concrete arch sits outside the earth-dam equations."
+    },
+    {
+      id: "banqiao", name: "Banqiao 1975", short: "Banqiao",
+      heightM: 24.5, volumeM3: 492e6, mode: "overtop",
+      note: "24.5 m and 492 million cubic metres. Printed death tolls run from 26,000 to about 240,000, so this is not checked against one count."
+    }
+  ];
+
+  var GRAHAM = {
+    low: {
+      none: { lo: 0, hi: 0.02, likely: 0.01 },
+      min30: { lo: 0, hi: 0.015, likely: 0.0045 },
+      h2: { lo: 0, hi: 0.0006, likely: 0.00025 }
+    },
+    medium: {
+      none: { lo: 0.03, hi: 0.35, likely: 0.15 },
+      min30: { lo: 0.005, hi: 0.08, likely: 0.03 },
+      h2: { lo: 0.002, hi: 0.06, likely: 0.02 }
+    }
+  };
+
+  var INJURY = {
+    low: { lo: 0.02, hi: 0.15 },
+    medium: { lo: 0.05, hi: 0.3 }
+  };
+
+  var CLASS_DEPTH = { shallow: 0.25, wade: 1.2, deep: 3.5, severe: 6 };
+
+  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+  function num(n, fallback) { return Number.isFinite(Number(n)) ? Number(n) : fallback; }
+  function presetById(id) {
+    var i;
+    for (i = 0; i < PRESETS.length; i += 1) if (PRESETS[i].id === id) return PRESETS[i];
+    return null;
+  }
+  function opening(volumeM3, heightM, mode) {
+    var V = Math.max(0, num(volumeM3, 0));
+    var h = Math.max(0.5, num(heightM, 0));
+    var k0 = mode === "overtop" ? 1.4 : 1.0;
+    var Qp = 0.607 * Math.pow(V, 0.295) * Math.pow(h, 1.24);
+    var widthM = 0.1803 * k0 * Math.pow(V, 0.32) * Math.pow(h, 0.19);
+    var tfHours = 0.00254 * Math.pow(V, 0.53) * Math.pow(h, -0.90);
+    var riseSec = Math.max(60, tfHours * 3600);
+    var Quse = Qp;
+    if (riseSec > 0 && 0.5 * Qp * riseSec > V) Quse = (2 * V) / riseSec;
+    var durationSec = Quse > 0 ? (2 * V) / Quse : 0;
+    if (durationSec < riseSec) durationSec = riseSec;
+    return {
+      Qp: Qp, Quse: Quse, widthM: widthM, tfHours: tfHours,
+      riseSec: riseSec, durationSec: durationSec, k0: k0, volumeM3: V, heightM: h, mode: mode === "overtop" ? "overtop" : "seepage"
+    };
+  }
+  function severityOf(depthM) {
+    if (!(depthM > 0)) return null;
+    return depthM < FT10 ? "low" : "medium";
+  }
+  function graham(severity, warning) {
+    var band = GRAHAM[severity];
+    if (!band) return { lo: 0, hi: 0, likely: 0 };
+    return band[warning] || band.none;
+  }
+  function manningDepth(Q, widthM, slope) {
+    var W = Math.max(1, widthM);
+    var S = Math.max(S_MIN, slope);
+    var target = Math.max(0, Q);
+    var lo = 0;
+    var hi = 1;
+    function qAt(h) {
+      var A = W * h;
+      var R = A / (W + 2 * h);
+      return (1 / N_MANN) * A * Math.pow(R, 2 / 3) * Math.sqrt(S);
+    }
+    while (qAt(hi) < target && hi < 200) hi *= 2;
+    var n;
+    for (n = 0; n < 40; n += 1) {
+      var mid = (lo + hi) / 2;
+      if (qAt(mid) < target) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+  function neighbors(i, cols, rows) {
+    var c = i % cols;
+    var r = (i - c) / cols;
+    var out = [];
+    var dr, dc, rr, cc;
+    for (dr = -1; dr <= 1; dr += 1) {
+      for (dc = -1; dc <= 1; dc += 1) {
+        if (!dr && !dc) continue;
+        rr = r + dr;
+        cc = c + dc;
+        if (rr < 0 || cc < 0 || rr >= rows || cc >= cols) continue;
+        out.push({ i: rr * cols + cc, step: (!dr || !dc) ? 1 : Math.SQRT2 });
+      }
+    }
+    return out;
+  }
+  function steepest(heights, cols, rows, seed, cellKm) {
+    var path = [seed];
+    var seen = {};
+    seen[seed] = 1;
+    var dist = 0;
+    var guard = 0;
+    while (guard < cols * rows && dist < STUDY_KM) {
+      guard += 1;
+      var cur = path[path.length - 1];
+      var z = heights[cur];
+      var best = null;
+      neighbors(cur, cols, rows).forEach(function (n) {
+        if (seen[n.i]) return;
+        var zn = heights[n.i];
+        if (!(zn < z)) return;
+        var stepKm = cellKm * n.step;
+        var slope = (z - zn) / Math.max(1, stepKm * 1000);
+        if (!best || slope > best.slope) best = { i: n.i, slope: slope, stepKm: stepKm };
+      });
+      if (!best) break;
+      seen[best.i] = 1;
+      path.push(best.i);
+      dist += best.stepKm;
+    }
+    return path;
+  }
+  function stepBetween(a, b, cols, cellKm) {
+    var dc = Math.abs((b % cols) - (a % cols));
+    var dr = Math.abs(Math.floor(b / cols) - Math.floor(a / cols));
+    if (dc && dr) return cellKm * Math.SQRT2;
+    if (dc || dr) return cellKm;
+    return cellKm;
+  }
+  function sideCells(heights, cols, rows, cur, prev, nxt, Ws, onPath) {
+    var out = [];
+    neighbors(cur, cols, rows).forEach(function (item) {
+      if (item.step !== 1) return;
+      if (item.i === prev || item.i === nxt || onPath[item.i]) return;
+      if (!(heights[item.i] < Ws)) return;
+      out.push(item.i);
+    });
+    return out;
+  }
+  function route(heights, cols, rows, seed, br, cellKm) {
+    var n = cols * rows;
+    var depth = new Float64Array(n);
+    var arrival = new Float64Array(n);
+    var z;
+    for (z = 0; z < n; z += 1) arrival[z] = Infinity;
+    var path = steepest(heights, cols, rows, seed, cellKm);
+    var onPath = {};
+    path.forEach(function (iCell) { onPath[iCell] = 1; });
+    var distKm = [0];
+    var iPath;
+    for (iPath = 1; iPath < path.length; iPath += 1) {
+      distKm[iPath] = distKm[iPath - 1] + stepBetween(path[iPath - 1], path[iPath], cols, cellKm);
+    }
+    var cellArea = cellKm * cellKm;
+    var Q = br.Quse;
+    var remain = br.volumeM3;
+    var t = 0;
+    var stored = 0;
+    function stamp(iCell, d, when) {
+      if (d > depth[iCell]) {
+        depth[iCell] = d;
+        arrival[iCell] = when;
+      }
+    }
+    var p;
+    for (p = 0; p < path.length && remain > 1 && Q > 0.1; p += 1) {
+      var cur = path[p];
+      var nxt = p + 1 < path.length ? path[p + 1] : cur;
+      var dx = stepBetween(cur, nxt, cols, cellKm) * 1000;
+      var slope = p + 1 < path.length ? Math.max(S_MIN, (heights[cur] - heights[nxt]) / dx) : S_MIN;
+      var prev = p > 0 ? path[p - 1] : -1;
+      var h = Math.min(br.heightM, manningDepth(Q, br.widthM, slope));
+      var sides = sideCells(heights, cols, rows, cur, prev, nxt, heights[cur] + h, onPath);
+      var widthM = br.widthM + sides.length * cellKm * 1000;
+      var h2 = Math.min(br.heightM, manningDepth(Q, widthM, slope));
+      var Ws2 = heights[cur] + h2;
+      var kept = sideCells(heights, cols, rows, cur, prev, nxt, Ws2, onPath);
+      var slice = [{ i: cur, d: h2 }];
+      var sliceStore = h2 * br.widthM * dx;
+      kept.forEach(function (iCell) {
+        var d = Ws2 - heights[iCell];
+        if (!(d > 0)) return;
+        slice.push({ i: iCell, d: Math.min(h2, d) });
+        sliceStore += Math.min(h2, d) * cellArea * 1e6;
+      });
+      if (!(sliceStore > 0)) break;
+      if (sliceStore > remain) {
+        var scale = remain / sliceStore;
+        sliceStore = remain;
+        slice.forEach(function (item) { item.d *= scale; });
+      }
+      slice.forEach(function (item) { stamp(item.i, item.d, t); });
+      stored += sliceStore;
+      var before = remain;
+      remain = Math.max(0, remain - sliceStore);
+      Q = before > 0 ? Q * (remain / before) : 0;
+      var flowArea = Math.max(1, widthM * Math.max(h2, 0.05));
+      var speed = Math.max(0.4, (5 / 3) * Math.max(Q, 0.01) / flowArea);
+      t += dx / speed;
+    }
+    return {
+      path: path, distKm: distKm, depth: depth, arrival: arrival,
+      Qend: Q, volumeLeft: remain, stored: stored, tend: t, opening: br
+    };
+  }
+  function classId(depthM) {
+    if (!(depthM > 0)) return null;
+    if (depthM < 0.5) return "shallow";
+    if (depthM < 2) return "wade";
+    if (depthM < 5) return "deep";
+    return "severe";
+  }
+  function cellAreaKm2(grid, row) {
+    var FG = root.GsaFloodGrid && root.GsaFloodGrid.model;
+    if (FG && FG.cellAreaKm2 && grid && grid.west != null) return FG.cellAreaKm2(grid, row);
+    var km = (grid && grid.cellKm) || 1;
+    return km * km;
+  }
+  function areasAt(route, grid, tSec) {
+    var areas = { shallow: 0, wade: 0, deep: 0, severe: 0, deepLow: 0, deepMed: 0, wet: 0, half: 0 };
+    var cols = grid.cols;
+    var i, d, id, area;
+    for (i = 0; i < route.depth.length; i += 1) {
+      if (!(route.arrival[i] <= tSec)) continue;
+      d = route.depth[i];
+      id = classId(d);
+      if (!id) continue;
+      area = cellAreaKm2(grid, Math.floor(i / cols));
+      areas[id] += area;
+      areas.wet += area;
+      if (d >= 0.5) areas.half += area;
+      if (id === "deep") {
+        if (d < FT10) areas.deepLow += area;
+        else areas.deepMed += area;
+      }
+    }
+    return areas;
+  }
+  function blankCounts() {
+    return {
+      people: 0, deathsLo: 0, deathsHi: 0, deathsLikely: 0,
+      injuredLo: 0, injuredHi: 0, displacedLo: 0, displacedHi: 0,
+      destroyedLo: 0, destroyedHi: 0, damagedLo: 0, damagedHi: 0,
+      usdLo: 0, usdHi: 0, dollarsYear: 2025, wide: true
+    };
+  }
+  function applyRates(counts, lowP, medP, warning) {
+    var low = graham("low", warning);
+    var med = graham("medium", warning);
+    counts.deathsLo = lowP * low.lo + medP * med.lo;
+    counts.deathsHi = lowP * low.hi + medP * med.hi;
+    counts.deathsLikely = lowP * low.likely + medP * med.likely;
+    var injL = INJURY.low;
+    var injM = INJURY.medium;
+    counts.injuredLo = injL.lo * Math.max(0, lowP - lowP * low.hi) + injM.lo * Math.max(0, medP - medP * med.hi);
+    counts.injuredHi = injL.hi * Math.max(0, lowP - lowP * low.lo) + injM.hi * Math.max(0, medP - medP * med.lo);
+    if (counts.injuredHi < counts.injuredLo) counts.injuredHi = counts.injuredLo;
+  }
+  function addBuildings(counts, bins) {
+    var C = root.GsaSimCommon;
+    var FG = root.GsaFloodGrid && root.GsaFloodGrid.model;
+    if (!C || !C.damage || !FG || !FG.buildingShares) return counts;
+    var i, dmg;
+    for (i = 0; i < bins.length; i += 1) {
+      if (!(bins[i].people > 0)) continue;
+      dmg = C.damage(bins[i].people, FG.buildingShares(bins[i].depthM));
+      if (!dmg) continue;
+      counts.destroyedLo += dmg.destroyedLo;
+      counts.destroyedHi += dmg.destroyedHi;
+      counts.damagedLo += dmg.damagedLo;
+      counts.damagedHi += dmg.damagedHi;
+      counts.usdLo += dmg.usdLo;
+      counts.usdHi += dmg.usdHi;
+      counts.dollarsYear = dmg.dollarsYear || counts.dollarsYear;
+    }
+    return counts;
+  }
+  function impactsCells(route, people, tSec, warning) {
+    var counts = blankCounts();
+    var lowP = 0;
+    var medP = 0;
+    var bins = { shallow: 0, wade: 0, deep: 0, severe: 0 };
+    var i, d, sev, id, p;
+    for (i = 0; i < route.depth.length; i += 1) {
+      if (!(route.arrival[i] <= tSec)) continue;
+      d = route.depth[i];
+      p = people && people[i] > 0 ? people[i] : 0;
+      if (!(d > 0) || !(p > 0)) continue;
+      counts.people += p;
+      if (d >= 0.5) counts.displacedHi += p;
+      counts.displacedLo = counts.displacedHi;
+      sev = severityOf(d);
+      if (sev === "low") lowP += p;
+      else if (sev === "medium") medP += p;
+      id = classId(d);
+      if (id) bins[id] += p;
+    }
+    counts.displacedHi = counts.people;
+    counts.displacedLo = 0;
+    for (i = 0; i < route.depth.length; i += 1) {
+      if (!(route.arrival[i] <= tSec)) continue;
+      if (!(route.depth[i] >= 0.5)) continue;
+      if (people && people[i] > 0) counts.displacedLo += people[i];
+    }
+    applyRates(counts, lowP, medP, warning);
+    addBuildings(counts, [
+      { people: bins.shallow, depthM: CLASS_DEPTH.shallow },
+      { people: bins.wade, depthM: CLASS_DEPTH.wade },
+      { people: bins.deep, depthM: CLASS_DEPTH.deep },
+      { people: bins.severe, depthM: CLASS_DEPTH.severe }
+    ]);
+    counts.reachedKm = reachedKm(route, tSec);
+    return counts;
+  }
+  function reachedKm(route, tSec) {
+    var km = 0;
+    var i;
+    if (!route || !route.path) return 0;
+    for (i = 0; i < route.path.length; i += 1) {
+      if (route.arrival[route.path[i]] <= tSec) km = route.distKm[i] || km;
+    }
+    return km;
+  }
+  function countsFromStat(route, stat, grid, tSec, warning) {
+    var counts = blankCounts();
+    if (!route || !grid) return counts;
+    var full = areasAt(route, grid, Infinity);
+    var now = areasAt(route, grid, tSec);
+    var byId = {};
+    var classes = (stat && stat.classes) || [];
+    var i;
+    for (i = 0; i < classes.length; i += 1) byId[classes[i].id] = classes[i];
+    function scaled(id) {
+      var fullA = full[id] || 0;
+      var nowA = now[id] || 0;
+      var people = byId[id] && byId[id].people > 0 ? byId[id].people : 0;
+      if (!(fullA > 0)) return 0;
+      return people * (nowA / fullA);
+    }
+    var shallow = scaled("shallow");
+    var wade = scaled("wade");
+    var deep = scaled("deep");
+    var severe = scaled("severe");
+    var deepShare = now.deep > 0 ? now.deepLow / now.deep : 1;
+    var lowP = shallow + wade + deep * deepShare;
+    var medP = severe + deep * (1 - deepShare);
+    counts.people = shallow + wade + deep + severe;
+    counts.displacedHi = counts.people;
+    counts.displacedLo = wade + deep + severe;
+    applyRates(counts, lowP, medP, warning);
+    addBuildings(counts, [
+      { people: shallow, depthM: CLASS_DEPTH.shallow },
+      { people: wade, depthM: CLASS_DEPTH.wade },
+      { people: deep, depthM: CLASS_DEPTH.deep },
+      { people: severe, depthM: CLASS_DEPTH.severe }
+    ]);
+    counts.reachedKm = reachedKm(route, tSec);
+    counts.wetKm2 = now.wet;
+    return counts;
+  }
+  function depthAt(route, tSec) {
+    var out = new Float64Array(route.depth.length);
+    var i;
+    for (i = 0; i < out.length; i += 1) {
+      if (route.arrival[i] <= tSec) out[i] = route.depth[i];
+    }
+    return out;
+  }
+  function cellIndex(grid, lon, lat) {
+    var col = Math.floor((lon - grid.west) / (grid.east - grid.west) * grid.cols);
+    var row = Math.floor((grid.north - lat) / (grid.north - grid.south) * grid.rows);
+    col = clamp(col, 0, grid.cols - 1);
+    row = clamp(row, 0, grid.rows - 1);
+    return row * grid.cols + col;
+  }
+  function windowBox(lon, lat) {
+    var cos = Math.max(0.2, Math.cos(lat * Math.PI / 180));
+    var dLat = HALF_KM / 111.2;
+    var dLon = HALF_KM / (111.2 * cos);
+    return { west: lon - dLon, east: lon + dLon, south: lat - dLat, north: lat + dLat };
+  }
+
+  var model = {
+    PRESETS: PRESETS, FT: FT, ACRE_FT: ACRE_FT, FT10: FT10, STUDY_KM: STUDY_KM,
+    HALF_KM: HALF_KM, N_MANN: N_MANN, CFS: CFS, GRAHAM: GRAHAM,
+    presetById: presetById, opening: opening, severityOf: severityOf, graham: graham,
+    route: route, impactsCells: impactsCells, countsFromStat: countsFromStat,
+    depthAt: depthAt, cellIndex: cellIndex, windowBox: windowBox, reachedKm: reachedKm,
+    areasAt: areasAt
+  };
+  root.GsaDamBreakSim = { model: model };
+  if (typeof document === "undefined") return;
+
+  var st = {
+    on: false, hudClosed: true, heightM: 50, volumeM3: 100e6, mode: "overtop", warning: "none", preset: "",
+    aim: null, grid: null, route: null, f: 0, playing: false, speed: 1, raf: 0,
+    popSeq: 0, popTimer: 0, busy: false, data: null, lastPaint: -1
+  };
+  var ui = null;
+  var ctx = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function icon() {
+    return '<svg class="layer-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15.2V6.2h3.2v9"/><path d="M6.4 15.2h12.4"/><path d="M3.2 18.2c1.5-1.1 2.9-1.1 4.4 0s2.9 1.1 4.4 0 2.9-1.1 4.4 0 2.9 1.1 4.4 0" stroke-linecap="round"/><path d="M3.2 21.2c1.5-1.1 2.9-1.1 4.4 0s2.9 1.1 4.4 0 2.9-1.1 4.4 0 2.9 1.1 4.4 0" stroke-linecap="round"/></svg>';
+  }
+  function viewer() {
+    try {
+      if (ctx && typeof ctx.viewer === "function") return ctx.viewer();
+      if (ctx && ctx.viewer) return ctx.viewer;
+      if (root.GsaInfra && root.GsaInfra.viewer) return root.GsaInfra.viewer();
+    } catch (e) { /* globe not up */ }
+    return null;
+  }
+  function requestRender() {
+    var v = viewer();
+    if (v && v.scene) v.scene.requestRender();
+  }
+  function clearEnts() {
+    var v = viewer();
+    if (!v || !st._ents) { st._ents = []; return; }
+    st._ents.forEach(function (e) { try { v.entities.remove(e); } catch (err) {} });
+    st._ents = [];
+  }
+  function addEnt(opts) {
+    var v = viewer();
+    if (!v) return null;
+    var e = v.entities.add(opts);
+    st._ents = st._ents || [];
+    st._ents.push(e);
+    return e;
+  }
+  function color(hex, a) {
+    return root.Cesium.Color.fromCssColorString(hex).withAlpha(a == null ? 1 : a);
+  }
+  function gridCap() {
+    var FG = root.GsaFloodGrid && root.GsaFloodGrid.model;
+    var w = root.innerWidth || 1200;
+    var base = FG && FG.cellsForWidth ? FG.cellsForWidth(w) : 64;
+    return Math.min(base, w < 800 ? 48 : 64);
+  }
+  function mount() {
+    if (ui || !root.GsaSimCommon) return ui;
+    ui = root.GsaSimCommon.mount({
+      id: "db",
+      title: "Dam Break",
+      icon: icon(),
+      lede: "Click a point above a valley. Blue water follows the steepest descent. Historical cases are past events, not operating dams.",
+      disclaimer: "Illustrative estimate for public-safety education, not a prediction."
+    });
+    if (!ui) return null;
+    ui.inputs.innerHTML =
+      '<div class="hz-seq db-presets" role="group" aria-label="Historical cases">' +
+      PRESETS.map(function (p) {
+        return '<button type="button" class="hz-seg" data-db-preset="' + p.id + '">' + esc(p.short) + "</button>";
+      }).join("") +
+      "</div>" +
+      '<p class="hz-place" id="db-preset-note"></p>' +
+      '<label class="tn-range"><span>Height of water <strong id="db-height-v"></strong></span>' +
+      '<input type="range" id="db-height" min="5" max="200" step="0.5" value="50" aria-label="Height of water in metres"></label>' +
+      '<label class="tn-range"><span>Reservoir <strong id="db-volume-v"></strong></span>' +
+      '<input type="range" id="db-volume" min="1" max="800" step="1" value="100" aria-label="Reservoir volume in million cubic metres"></label>' +
+      '<div class="hz-seq" role="group" aria-label="Opening class"><button type="button" class="hz-seg" data-db-mode="overtop">Overtopping</button><button type="button" class="hz-seg" data-db-mode="seepage">Seepage</button></div>' +
+      '<div class="hz-seq" role="group" aria-label="Warning"><button type="button" class="hz-seg" data-db-warn="none">No warning</button><button type="button" class="hz-seg" data-db-warn="min30">30 min</button><button type="button" class="hz-seg" data-db-warn="h2">2 h+</button></div>' +
+      '<p class="hz-place" id="db-fan"></p>';
+    $("db-height").addEventListener("input", function (e) {
+      st.heightM = Number(e.target.value);
+      st.preset = "";
+      onShape();
+    });
+    $("db-volume").addEventListener("input", function (e) {
+      st.volumeM3 = Number(e.target.value) * 1e6;
+      st.preset = "";
+      onShape();
+    });
+    ui.inputs.addEventListener("click", function (e) {
+      var pre = e.target.closest("[data-db-preset]");
+      var mode = e.target.closest("[data-db-mode]");
+      var warn = e.target.closest("[data-db-warn]");
+      if (pre) {
+        var item = presetById(pre.getAttribute("data-db-preset"));
+        if (!item) return;
+        st.preset = item.id;
+        st.heightM = item.heightM;
+        st.volumeM3 = item.volumeM3;
+        st.mode = item.mode;
+        onShape();
+      }
+      if (mode) {
+        st.mode = mode.getAttribute("data-db-mode") === "seepage" ? "seepage" : "overtop";
+        st.preset = "";
+        onShape();
+      }
+      if (warn) {
+        var w = warn.getAttribute("data-db-warn");
+        st.warning = w === "min30" || w === "h2" ? w : "none";
+        renderHud();
+      }
+    });
+    ui.go.addEventListener("click", runAtAim);
+    ui.play.addEventListener("click", function () { if (st.playing) pause(); else play(); });
+    ui.reset.addEventListener("click", function () { pause(); seek(0); });
+    ui.scrub.addEventListener("input", function () { pause(); seek(Number(ui.scrub.value) / 1000); });
+    ui.hud.addEventListener("click", function (e) {
+      var sp = e.target.closest("[data-sim-speed]");
+      if (sp) { st.speed = Number(sp.getAttribute("data-sim-speed")) || 1; renderHud(); return; }
+      if (e.target.closest("[data-sim-retry]")) retryPop();
+      if (e.target.closest("#db-method")) openMethod();
+    });
+    ui.results.addEventListener("click", openResults);
+    ui.clear.addEventListener("click", clearMap);
+    $("db-close").addEventListener("click", function () { st.hudClosed = true; });
+    ui.reopen.addEventListener("click", function () { st.hudClosed = false; });
+    var method = document.createElement("button");
+    method.type = "button";
+    method.id = "db-method";
+    method.className = "hz-linkbtn";
+    method.textContent = "How this estimate works";
+    method.addEventListener("click", openMethod);
+    ui.hud.insertBefore(method, ui.disc);
+    return ui;
+  }
+  function segOn(nodes, attr, value) {
+    var i;
+    for (i = 0; i < nodes.length; i += 1) {
+      var on = nodes[i].getAttribute(attr) === String(value);
+      nodes[i].classList.toggle("on", on);
+      nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function timeSec() {
+    if (!st.route) return 0;
+    return clamp(st.f, 0, 1) * (st.route.tend || 0);
+  }
+  function liveCounts() {
+    if (!st.route || !st.grid || !st.run) return blankCounts();
+    return countsFromStat(st.route, st.run.stat, st.grid, timeSec(), st.warning);
+  }
+  function clockText() {
+    var t = timeSec();
+    var km = st.route ? reachedKm(st.route, t) : 0;
+    return (t / 3600).toFixed(1) + " h, wave at " + km.toFixed(0) + " km";
+  }
+  function renderHud() {
+    if (!ui) return;
+    ui.hud.hidden = !st.on || st.hudClosed;
+    ui.reopen.hidden = !st.on || !st.hudClosed;
+    root.GsaSimCommon.syncPressed("dambreak", st.on);
+    var counts = document.querySelectorAll('[data-sim-count="dambreak"]');
+    var c;
+    for (c = 0; c < counts.length; c += 1) counts[c].textContent = "5–200 m";
+    if (typeof root.gsSyncLayerGroups === "function") { try { root.gsSyncLayerGroups(); } catch (e) {} }
+    if (root.GsaWelcome && root.GsaWelcome.syncCategoryIcons) { try { root.GsaWelcome.syncCategoryIcons(); } catch (e2) {} }
+    var hit = presetById(st.preset);
+    if ($("db-preset-note")) {
+      $("db-preset-note").textContent = hit
+        ? hit.name + ". " + hit.note
+        : "Hypothetical dam. The buttons are past events, not a list of operating dams.";
+    }
+    if ($("db-height")) $("db-height").value = String(st.heightM);
+    if ($("db-volume")) $("db-volume").value = String(Math.round(st.volumeM3 / 1e6));
+    if ($("db-height-v")) $("db-height-v").textContent = st.heightM.toFixed(1) + " m";
+    if ($("db-volume-v")) $("db-volume-v").textContent = Math.round(st.volumeM3 / 1e6) + " million m³";
+    segOn(ui.inputs.querySelectorAll("[data-db-preset]"), "data-db-preset", st.preset);
+    segOn(ui.inputs.querySelectorAll("[data-db-mode]"), "data-db-mode", st.mode);
+    segOn(ui.inputs.querySelectorAll("[data-db-warn]"), "data-db-warn", st.warning);
+    var where = "Click the globe above a valley.";
+    if (st.aim) {
+      var place = root.GsaSimUI && root.GsaSimUI.placeText
+        ? root.GsaSimUI.placeText(st.aim.lon, st.aim.lat)
+        : (st.aim.lat.toFixed(2) + ", " + st.aim.lon.toFixed(2));
+      where = "Location: " + place + ".";
+    }
+    ui.place.textContent = where;
+    var open = opening(st.volumeM3, st.heightM, st.mode);
+    var fan = (st.mode === "overtop" ? "Overtopping" : "Seepage") +
+      " uses factor " + open.k0.toFixed(1) + ". Peak about " + Math.round(open.Quse).toLocaleString("en-US") +
+      " cubic metres per second. A warning changes deaths only. Buildings stay the same.";
+    if (st.busy) fan = "Reading elevation… " + fan;
+    if ($("db-fan")) $("db-fan").textContent = fan;
+    ui.go.disabled = !st.aim || st.busy;
+    ui.results.disabled = !st.run || st.run.popStatus === "loading" || st.busy;
+    ui.clear.disabled = !st.run && !st.aim;
+    var speeds = ui.hud.querySelectorAll("[data-sim-speed]");
+    var s;
+    for (s = 0; s < speeds.length; s += 1) {
+      speeds[s].setAttribute("aria-pressed", Number(speeds[s].getAttribute("data-sim-speed")) === st.speed ? "true" : "false");
+    }
+    ui.play.textContent = st.playing ? "Pause" : "Play";
+    ui.play.setAttribute("aria-pressed", st.playing ? "true" : "false");
+    paintReadout();
+  }
+  function paintReadout() {
+    if (!ui) return;
+    if (!st.run) {
+      ui.readout.textContent = "Run the simulation to start the clock.";
+      ui.counter.innerHTML = "";
+      ui.scrub.value = "0";
+      return;
+    }
+    ui.readout.textContent = clockText();
+    if (document.activeElement !== ui.scrub) ui.scrub.value = String(Math.round(clamp(st.f, 0, 1) * 1000));
+    ui.counter.innerHTML = root.GsaSimCommon.counterHtml(liveCounts(), st.run.popStatus);
+  }
+  function clearFlood() {
+    if (root.GsaFloodGrid && root.GsaFloodGrid.clear) {
+      try { root.GsaFloodGrid.clear(); } catch (e) { /* layer already gone */ }
+    }
+  }
+  function clearMap() {
+    st.run = null;
+    st.route = null;
+    st.playing = false;
+    st.f = 0;
+    st.aim = null;
+    st.grid = null;
+    st.busy = false;
+    st.lastPaint = -1;
+    clearEnts();
+    clearFlood();
+    if (ui) ui.hideCard();
+    renderHud();
+    requestRender();
+  }
+  function pathPoints(grid, path) {
+    var FG = root.GsaFloodGrid && root.GsaFloodGrid.model;
+    return path.map(function (iCell) {
+      var col = iCell % grid.cols;
+      var row = (iCell - col) / grid.cols;
+      if (FG && FG.cellCenter) return FG.cellCenter(grid, col, row);
+      return {
+        lon: grid.west + (col + 0.5) / grid.cols * (grid.east - grid.west),
+        lat: grid.north - (row + 0.5) / grid.rows * (grid.north - grid.south)
+      };
+    });
+  }
+  function draw() {
+    clearEnts();
+    var C = root.Cesium;
+    var at = st.aim;
+    if (!at || !C) return;
+    var mark = addEnt({
+      position: C.Cartesian3.fromDegrees(at.lon, at.lat),
+      point: { pixelSize: 12, color: color("#2f6fed", 1), outlineColor: color("#0b1218", 1), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY }
+    });
+    if (mark) mark._db = "mark";
+    var routed = st.route;
+    var grid = st.grid;
+    if (!routed || !grid || routed.path.length < 2) { requestRender(); return; }
+    var pts = pathPoints(grid, routed.path);
+    var deg = [];
+    pts.forEach(function (p) { deg.push(p.lon, p.lat); });
+    addEnt({
+      polyline: {
+        positions: C.Cartesian3.fromDegreesArray(deg),
+        width: 3,
+        material: color("#9ec5ff", 0.95)
+      }
+    });
+    var lastKm = -999;
+    var i;
+    for (i = 0; i < pts.length; i += 1) {
+      var km = routed.distKm[i] || 0;
+      if (i !== 0 && i !== pts.length - 1 && km - lastKm < 8) continue;
+      lastKm = km;
+      var hours = routed.arrival[routed.path[i]];
+      if (!(hours < Infinity)) continue;
+      addEnt({
+        position: C.Cartesian3.fromDegrees(pts[i].lon, pts[i].lat),
+        label: {
+          text: (hours / 3600).toFixed(1) + " h",
+          font: "600 13px sans-serif",
+          fillColor: color("#d7e6ea", 1),
+          outlineColor: color("#0b1218", 1),
+          outlineWidth: 3,
+          style: C.LabelStyle ? C.LabelStyle.FILL_AND_OUTLINE : undefined,
+          pixelOffset: new C.Cartesian2(0, -16),
+          disableDepthTestDistance: Number.POSITIVE_INFINITY
+        }
+      });
+    }
+    requestRender();
+  }
+  function groundAt(position) {
+    var v = viewer();
+    var C = root.Cesium;
+    if (!v || !C || !position) return null;
+    var c = null;
+    try { c = v.camera.pickEllipsoid(position, v.scene.globe.ellipsoid); } catch (e) { c = null; }
+    if (!c && v.scene.globe.pick) {
+      var ray = v.camera.getPickRay(position);
+      if (ray) c = v.scene.globe.pick(ray, v.scene);
+    }
+    if (!c) return null;
+    var carto = C.Cartographic.fromCartesian(c);
+    return { lon: C.Math.toDegrees(carto.longitude), lat: C.Math.toDegrees(carto.latitude) };
+  }
+  function paintDepth(depth) {
+    if (!root.GsaFloodGrid || !root.GsaFloodGrid.paint) return Promise.resolve(null);
+    st.lastPaint = st.f;
+    return root.GsaFloodGrid.paint(depth);
+  }
+  function ensureLoop() {
+    if (st.raf) return;
+    var last = performance.now();
+    var tick = function (now) {
+      st.raf = 0;
+      if (!st.on || !st.run) return;
+      if (st.playing) {
+        var dt = now - last;
+        st.f = Math.min(1, st.f + (dt / 1000) * st.speed / PLAY_SPAN);
+        if (st.f >= 1) st.playing = false;
+        if (Math.abs(st.f - st.lastPaint) >= 0.03 || !st.playing) {
+          if (st.route) paintDepth(depthAt(st.route, timeSec()));
+        }
+        renderHud();
+      }
+      last = now;
+      if (st.playing) st.raf = requestAnimationFrame(tick);
+    };
+    st.raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (!st.run) return;
+    if (st.f >= 1) st.f = 0;
+    st.playing = true;
+    ensureLoop();
+    renderHud();
+  }
+  function pause() { st.playing = false; renderHud(); }
+  function seek(f) {
+    st.f = clamp(num(f, 0), 0, 1);
+    if (st.route) paintDepth(depthAt(st.route, timeSec()));
+    renderHud();
+    if (st.playing) ensureLoop();
+  }
+  function fullDepth() {
+    return st.route ? depthAt(st.route, Infinity) : null;
+  }
+  function lookup(run) {
+    var seq = ++st.popSeq;
+    var depth = fullDepth();
+    if (!depth || !root.GsaFloodGrid || !root.GsaFloodGrid.stats) {
+      run.popStatus = "error";
+      renderHud();
+      return;
+    }
+    root.GsaFloodGrid.stats(depth).then(function (stat) {
+      if (st.run !== run || seq !== st.popSeq) return;
+      run.popStatus = stat && stat.status ? stat.status : "error";
+      run.stat = stat;
+      renderHud();
+    }, function () {
+      if (st.run !== run || seq !== st.popSeq) return;
+      run.popStatus = "error";
+      renderHud();
+    });
+  }
+  function lookupSoon(run) {
+    if (st.popTimer) clearTimeout(st.popTimer);
+    st.popTimer = setTimeout(function () {
+      st.popTimer = 0;
+      if (st.run === run) lookup(run);
+    }, 350);
+  }
+  function retryPop() { if (st.run) { st.run.popStatus = "loading"; lookup(st.run); } }
+  function onShape() {
+    if (st.grid && st.aim) {
+      st.route = route(st.grid.heights, st.grid.cols, st.grid.rows, cellIndex(st.grid, st.aim.lon, st.aim.lat), opening(st.volumeM3, st.heightM, st.mode), st.grid.cellKm || 1);
+      st.f = 0;
+      st.playing = false;
+      if (st.run) {
+        st.run.popStatus = "loading";
+        st.run.stat = null;
+        lookupSoon(st.run);
+      }
+      paintDepth(depthAt(st.route, 0));
+    }
+    draw();
+    renderHud();
+  }
+  function runAtAim() {
+    if (!st.aim || !root.GsaFloodGrid || !root.GsaFloodGrid.load) return;
+    var aim = st.aim;
+    var seq = ++st.popSeq;
+    st.busy = true;
+    st.playing = false;
+    st.f = 0;
+    st.run = null;
+    st.route = null;
+    renderHud();
+    var box = windowBox(aim.lon, aim.lat);
+    root.GsaFloodGrid.load(box, { maxCells: gridCap(), level: 11 }).then(function (grid) {
+      if (!st.on || st.aim !== aim || seq !== st.popSeq) {
+        if (seq === st.popSeq) st.busy = false;
+        return;
+      }
+      st.grid = grid;
+      st.busy = false;
+      st.route = route(grid.heights, grid.cols, grid.rows, cellIndex(grid, aim.lon, aim.lat), opening(st.volumeM3, st.heightM, st.mode), grid.cellKm || 1);
+      var run = { popStatus: "loading", stat: null };
+      st.run = run;
+      st.f = 0;
+      paintDepth(depthAt(st.route, 0));
+      draw();
+      renderHud();
+      return root.GsaFloodGrid.stats(depthAt(st.route, Infinity)).then(function (stat) {
+        if (st.run !== run || seq !== st.popSeq) return;
+        run.popStatus = stat && stat.status ? stat.status : "error";
+        run.stat = stat;
+        renderHud();
+        play();
+      }, function () {
+        if (st.run !== run || seq !== st.popSeq) return;
+        run.popStatus = "error";
+        renderHud();
+      });
+    }).catch(function () {
+      if (seq !== st.popSeq) return;
+      st.busy = false;
+      if (ui) ui.place.textContent = "Elevation did not load, so the water was not drawn.";
+      renderHud();
+    });
+  }
+  function factRows(counts) {
+    var C = root.GsaSimCommon;
+    var open = opening(st.volumeM3, st.heightM, st.mode);
+    var hit = presetById(st.preset);
+    var warn = st.warning === "h2" ? "More than 2 hours" : st.warning === "min30" ? "About 30 minutes" : "None";
+    var rows = C.row("Case", hit ? hit.name : "Hypothetical") +
+      C.row("Height of water", st.heightM.toFixed(1) + " m") +
+      C.row("Reservoir", Math.round(st.volumeM3 / 1e6) + " million m³") +
+      C.row("Opening class", st.mode === "overtop" ? "Overtopping, factor 1.4" : "Seepage, factor 1.0") +
+      C.row("Peak flow", Math.round(open.Quse).toLocaleString("en-US") + " m³/s") +
+      C.row("Warning", warn);
+    if (!st.run || st.run.popStatus === "error") rows += C.row("People, deaths, buildings", "Unavailable");
+    else {
+      rows += C.row("People exposed", C.fmt(counts.people)) +
+        C.row("Deaths, low–high", C.range(counts.deathsLo, counts.deathsHi)) +
+        C.row("Deaths, likely", C.fmt(counts.deathsLikely)) +
+        C.row("Injured", C.range(counts.injuredLo, counts.injuredHi)) +
+        C.row("Displaced", C.range(counts.displacedLo, counts.displacedHi)) +
+        C.row("Buildings destroyed", C.range(counts.destroyedLo, counts.destroyedHi)) +
+        C.row("Buildings damaged", C.range(counts.damagedLo, counts.damagedHi)) +
+        C.row("Property damage (" + counts.dollarsYear + ")", C.usdRange(counts.usdLo, counts.usdHi));
+    }
+    if (st.route) rows += C.row("Wave", (counts.reachedKm || 0).toFixed(0) + " km along the path");
+    return rows;
+  }
+  function openResults() {
+    if (!st.run || !ui || st.run.popStatus === "loading") return;
+    st.hudClosed = true;
+    var note = "<p>Deaths use Graham's 1999 table for low and medium severity. The high row is not used, because that row is only for a flood that sweeps the ground clean in seconds, and this model does not decide that. A warning lowers deaths. It does not change buildings.</p>" +
+      "<p>Injuries are not in that table. They are a wide illustration beside the death range. The path stops at 50 km, at a hollow, or at the edge of the window. Levees are not in the elevation. A sampled height can be off by several metres.</p>";
+    ui.showCard("Full results", "#2f6fed", "<dl class=\"hz-facts\">" + factRows(liveCounts()) + "</dl>" + note);
+  }
+  function openMethod() {
+    if (!ui) return;
+    st.hudClosed = true;
+    var d = st.data || {};
+    var lines = (d.method || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+    ui.showCard("How this estimate works", "#94a3b8", lines + root.GsaSimCommon.sourcesHtml(d.sources || []));
+  }
+  function loadData() {
+    if (st.data) return Promise.resolve(st.data);
+    return fetch("/sims/dambreak.json").then(function (r) { return r.json(); }).then(function (d) {
+      st.data = d;
+      if (ui && d.disclaimer) ui.disc.textContent = d.disclaimer;
+      return d;
+    }, function () { return null; });
+  }
+  function setActive(on) {
+    mount();
+    on = Boolean(on);
+    if (on === st.on) { if (on) { st.hudClosed = false; renderHud(); } return; }
+    if (on) {
+      if (root.GsaTornadoSim && root.GsaTornadoSim.isOn && root.GsaTornadoSim.isOn()) root.GsaTornadoSim.setActive(false);
+      if (root.GsaHazardSim && root.GsaHazardSim.clearOwn) { try { root.GsaHazardSim.clearOwn(); } catch (e) {} }
+      if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) { try { root.GsaMap.setLayer("effects", false); } catch (e2) {} }
+      st.on = true;
+      st.hudClosed = false;
+      loadData();
+      renderHud();
+    } else {
+      st.on = false;
+      st.playing = false;
+      st.run = null;
+      st.route = null;
+      st.aim = null;
+      st.grid = null;
+      st.busy = false;
+      clearEnts();
+      clearFlood();
+      if (ui) ui.hideCard();
+      renderHud();
+    }
+  }
+  function hideHud() { if (st.on) { st.hudClosed = true; renderHud(); } }
+  function ownsPick(position) {
+    if (!st.on) return false;
+    var v = viewer();
+    if (!v) return false;
+    var hits = [];
+    try { hits = v.scene.drillPick(position, 6) || []; } catch (e) { return false; }
+    return hits.some(function (hit) { return hit && hit.id && hit.id._db; });
+  }
+  function handleClick(position) {
+    if (!st.on) return false;
+    if (ownsPick(position)) return true;
+    var g = groundAt(position);
+    if (!g) return false;
+    st.aim = g;
+    st.run = null;
+    st.route = null;
+    st.grid = null;
+    st.playing = false;
+    st.f = 0;
+    st.lastPaint = -1;
+    clearFlood();
+    if (ui) { ui.hideCard(); st.hudClosed = false; }
+    draw();
+    renderHud();
+    return true;
+  }
+  function init(o) { ctx = o || ctx; mount(); }
+  function clearAll() { if (st.on) setActive(false); }
+
+  if (root.GsaSimRegistry) {
+    root.GsaSimRegistry.register("dambreak", {
+      init: init, setActive: setActive, isOn: function () { return st.on; }, clearAll: clearAll,
+      hideHud: hideHud, ownsPick: ownsPick, handleClick: handleClick
+    });
+  }
+  root.GsaDamBreakSim = {
+    init: init, setActive: setActive, isOn: function () { return st.on; }, clearAll: clearAll,
+    hideHud: hideHud, ownsPick: ownsPick, handleClick: handleClick,
+    model: model,
+    setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; draw(); renderHud(); },
+    seek: seek, play: play, pause: pause
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { mount(); });
+  else mount();
+})(typeof window !== "undefined" ? window : globalThis);
