@@ -2268,27 +2268,23 @@ body.welcome-open .traffic-dock {
 .layer-group > summary em { font-style: normal; color: #3dff9a; font-size: 10px; }
 .rail-head + .layer-group { margin-top: 0; border-top: 0; }
 .layer-group .layer { width: 100%; letter-spacing: 0.04em; }
-/* An open menu category is one block: a red edge, and red switches on its layers.
-   A layer that is on turns that same switch green, so the group still reads as one list. */
-.layer-group[open] {
-  border-left: 3px solid #d92d20;
-  padding-left: 6px;
-}
-.layer-group[open] > .layer:not(.on),
-.layer-group[open] .gsx-sub .layer:not(.on) {
+/* An open menu category: only each layer's switch pill changes colour (red when off, green when on).
+   The rows keep the normal dark slate look, so open and closed categories are easy to tell apart. */
+.layer-group[open] > .layer,
+.layer-group[open] .layer {
   opacity: 1;
-  border-color: #d92d20;
-  background: rgba(217, 45, 32, 0.12);
+}
+.layer-group[open] > .layer.on,
+.layer-group[open] .layer.on {
+  border-color: transparent;
+  background: transparent;
 }
 .layer-group[open] .switch { background: #d92d20; }
 .layer-group[open] .switch::after { background: #fff; }
 .layer-group[open] .layer.on .switch,
-.layer-group[open] .on > .switch,
-.layer-group[open] .sub-all.on .switch { background: #12b76a; }
+.layer-group[open] .on > .switch { background: #12b76a; }
 .layer-group[open] .layer.on .switch::after,
-.layer-group[open] .on > .switch::after,
-.layer-group[open] .sub-all.on .switch::after { left: 16px; background: #fff; }
-.layer-group[open] .sub-all.is-mixed .switch { background: linear-gradient(90deg, #12b76a 0 50%, #d92d20 50% 100%); }
+.layer-group[open] .on > .switch::after { left: 16px; background: #fff; }
 .sw-note {
   margin: 0 10px 6px 30px;
   color: var(--dim);
@@ -2810,10 +2806,10 @@ html[data-splash="video-v4"] #boot-layers .bl-icon { flex: 0 0 22px; display: fl
 html[data-splash="video-v4"] #boot-layers .bl-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
 html[data-splash="video-v4"] #boot-layers .bl-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-html[data-splash="video-v4"] #boot-layers .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #243038; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
-html[data-splash="video-v4"] #boot-layers .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #7f97a1; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
-html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch { background: rgba(18, 183, 106, 0.28); }
-html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch::after { left: 15px; background: #12b76a; }
+html[data-splash="video-v4"] #boot-layers .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #d92d20; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
+html[data-splash="video-v4"] #boot-layers .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #fff; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
+html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch { background: #12b76a; }
+html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch::after { left: 15px; background: #fff; }
 /* Room under the video (phones, tablets): the panel sits below it in two columns, clear of the picture and the text. */
 html[data-splash="video-v4"] #boot-layers.is-below { width: min(calc(100% - 24px), 420px); }
 html[data-splash="video-v4"] #boot-layers.is-below .bl-list { grid-template-columns: 1fr 1fr; }
@@ -3033,11 +3029,11 @@ html[data-splash="video-v4"] #boot-layers.is-below.is-tight .bl-row.boot-launch 
 #boot-launch-wrap .bl-icon { flex: 0 0 22px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: #7f97a1; background: rgba(120, 190, 210, 0.08); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 4px; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
 #boot-launch-wrap .bl-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 #boot-launch-wrap .bl-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-#boot-launch-wrap .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #243038; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
-#boot-launch-wrap .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #7f97a1; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
+#boot-launch-wrap .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #d92d20; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
+#boot-launch-wrap .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #fff; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
 #boot-launch-wrap .boot-launch.on .bl-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
-#boot-launch-wrap .boot-launch.on .bl-switch { background: rgba(18, 183, 106, 0.28); }
-#boot-launch-wrap .boot-launch.on .bl-switch::after { left: 15px; background: #12b76a; }
+#boot-launch-wrap .boot-launch.on .bl-switch { background: #12b76a; }
+#boot-launch-wrap .boot-launch.on .bl-switch::after { left: 15px; background: #fff; }
 @media (prefers-reduced-motion: reduce) { #boot-splash .boot-launch, #boot-splash .boot-launch * { animation: none !important; } }
 /* Classic splash (the original, kept so it can be switched back). */
 html[data-splash="classic"] #boot-splash { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; margin: 0; padding: 0; background: #000; color: var(--text); font-family: var(--font); text-align: center; }
@@ -3225,8 +3221,6 @@ body.welcome-open #open-grid-tester { display: none !important; }
 .welcome-drop button .welcome-layer-name { flex: 1 1 auto; min-width: 0; }
 .welcome-drop button:hover, .welcome-drop button:focus-visible { border-color: #9fd4e2; outline: none; }
 .welcome-drop button.on {
-  border-color: #12b76a;
-  background: rgba(18, 183, 106, 0.12);
   color: var(--text);
 }
 .welcome-drop button.on .switch,
@@ -3293,17 +3287,6 @@ body.welcome-open #open-grid-tester { display: none !important; }
 }
 .welcome-drop button.welcome-sim-layer .welcome-icon { width: 34px; height: 34px; }
 .welcome-drop button.welcome-sim-layer .welcome-icon svg { width: 24px; height: 24px; display: block; }
-.welcome-drop button.welcome-sim-layer.on,
-.welcome-drop button.welcome-sim-layer.on:hover,
-.welcome-drop button.welcome-sim-layer.on:focus-visible {
-  border-color: #12b76a;
-  background: rgba(18, 183, 106, 0.12);
-}
-.welcome-drop button.welcome-sim-layer.on .welcome-icon {
-  color: #fff;
-  background: #12b76a;
-  border-color: #0a5c38;
-}
 .welcome-drop button.welcome-sim-layer .welcome-text { display: grid; gap: 3px; min-width: 0; text-align: left; }
 .welcome-drop button.welcome-sim-layer .welcome-text strong {
   color: var(--text);
@@ -3380,53 +3363,16 @@ body.welcome-open #open-grid-tester { display: none !important; }
 }
 
 .welcome-row[aria-expanded="true"] .welcome-arrow { color: #9fd4e2; }
-/* Open category in the views picker: the red edge shows where this group ends.
-   Icon tiles and switches stay red while off, and turn green when that layer is on. */
-.welcome-cat:has(> .welcome-row[aria-expanded="true"]) {
-  border-left: 3px solid #d92d20;
-  padding-left: 6px;
-}
-.welcome-xsub[open] {
-  border-left: 3px solid #d92d20;
-  margin-left: 4px;
-  padding-left: 6px;
-}
+/* Open category in the views picker: only the switch pill changes colour, red while off and green
+   when that layer is on. Rows, icon tiles and the category header keep the normal dark slate look. */
 .welcome-drop .switch { background: #d92d20; }
 .welcome-drop .switch::after { background: #fff; }
-.welcome-drop button.welcome-sim-layer .welcome-icon {
-  color: #fff;
-  background: #d92d20;
-  border-color: #8f1d16;
-}
 .welcome-drop button.on .switch,
 .welcome-drop button.welcome-sim-layer.on .switch,
 .welcome-drop .sub-all.on .switch { background: #12b76a; }
 .welcome-drop button.on .switch::after,
 .welcome-drop button.welcome-sim-layer.on .switch::after,
 .welcome-drop .sub-all.on .switch::after { left: 16px; background: #fff; }
-.welcome-drop button.welcome-sim-layer.on .welcome-icon {
-  color: #fff;
-  background: #12b76a;
-  border-color: #0a5c38;
-}
-/* Off layers in the open category use the same marks that turn green when on. */
-.welcome-cat:has(> .welcome-row[aria-expanded="true"]) > .welcome-row:not(.is-active) .welcome-icon,
-.welcome-cat:has(> .welcome-row[aria-expanded="true"]) > .welcome-row:not(.is-active):hover .welcome-icon,
-.welcome-cat:has(> .welcome-row[aria-expanded="true"]) > .welcome-row:not(.is-active):focus-visible .welcome-icon {
-  color: #fff;
-  background: #d92d20;
-  border-color: #8f1d16;
-}
-.welcome-drop button:not(.on):not(.gs-src-open):not(.sub-all),
-.welcome-drop button.welcome-sim-layer:not(.on),
-.welcome-drop button.welcome-sim-layer[aria-disabled="true"]:hover,
-.welcome-drop button.welcome-sim-layer[aria-disabled="true"]:focus-visible {
-  border-color: #d92d20;
-  background: rgba(217, 45, 32, 0.12);
-}
-.welcome-xsub[open]:not(.is-active) > summary::before,
-.welcome-xsub[open]:not(.is-active) > summary > em { color: #d92d20; }
-.welcome-drop .sub-all.is-mixed .switch { background: linear-gradient(90deg, #12b76a 0 50%, #d92d20 50% 100%); }
 @media (min-width: 801px) {
   body {
     grid-template-columns: minmax(0, 1fr);
@@ -3440,7 +3386,10 @@ body.welcome-open #open-grid-tester { display: none !important; }
   .tag { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .meters { min-width: 0; }
   .mobile-nav { display: flex; flex: 0 0 auto; width: auto; gap: 6px; margin-left: 10px; }
-  #open-views-mobile, #reset-mobile, #copy-link-mobile { display: none; }
+  /* QUICK VIEWS and COPY LINK use the same icon buttons as mobile; the clock sits to their left. */
+  .views-open { display: none; }
+  #reset-mobile { display: none; }
+  #copy-link-mobile.is-copied { color: #12b76a; border-color: #0a5c38; }
   .mobile-nav button {
     flex: 0 0 40px;
     width: 40px;

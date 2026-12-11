@@ -108,10 +108,10 @@
     html[data-splash="video-v4"] #boot-layers .bl-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
     html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
     html[data-splash="video-v4"] #boot-layers .bl-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-    html[data-splash="video-v4"] #boot-layers .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #243038; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
-    html[data-splash="video-v4"] #boot-layers .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #7f97a1; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
-    html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch { background: rgba(18, 183, 106, 0.28); }
-    html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch::after { left: 15px; background: #12b76a; }
+    html[data-splash="video-v4"] #boot-layers .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #d92d20; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
+    html[data-splash="video-v4"] #boot-layers .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #fff; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
+    html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch { background: #12b76a; }
+    html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch::after { left: 15px; background: #fff; }
     /* Room under the video (phones, tablets): the panel sits below it in two columns, clear of the picture and the text. */
     html[data-splash="video-v4"] #boot-layers.is-below { width: min(calc(100% - 24px), 420px); }
     html[data-splash="video-v4"] #boot-layers.is-below .bl-list { grid-template-columns: 1fr 1fr; }
@@ -329,11 +329,11 @@
     #boot-launch-wrap .bl-icon { flex: 0 0 22px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: #7f97a1; background: rgba(120, 190, 210, 0.08); border: 1px solid rgba(120, 190, 210, 0.28); border-radius: 4px; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
     #boot-launch-wrap .bl-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
     #boot-launch-wrap .bl-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-    #boot-launch-wrap .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #243038; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
-    #boot-launch-wrap .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #7f97a1; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
+    #boot-launch-wrap .bl-switch { flex: 0 0 26px; width: 26px; height: 13px; border-radius: 99px; background: #d92d20; position: relative; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); transition: background-color 0.25s ease; }
+    #boot-launch-wrap .bl-switch::after { content: ""; position: absolute; width: 9px; height: 9px; top: 2px; left: 2px; border-radius: 50%; background: #fff; transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.22s ease; }
     #boot-launch-wrap .boot-launch.on .bl-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
-    #boot-launch-wrap .boot-launch.on .bl-switch { background: rgba(18, 183, 106, 0.28); }
-    #boot-launch-wrap .boot-launch.on .bl-switch::after { left: 15px; background: #12b76a; }
+    #boot-launch-wrap .boot-launch.on .bl-switch { background: #12b76a; }
+    #boot-launch-wrap .boot-launch.on .bl-switch::after { left: 15px; background: #fff; }
     @media (prefers-reduced-motion: reduce) { #boot-splash .boot-launch, #boot-splash .boot-launch * { animation: none !important; } }
   </style>
   <!-- Phone numbers in cards stay plain text: no automatic tel: links on phones. -->
@@ -353,22 +353,22 @@
        Then open http://127.0.0.1:4180/ and refresh after edits.
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=20261211u3" />
-  <link rel="stylesheet" href="/extra-layers.css?v=20261211u3" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261211u3" />
-  <link rel="stylesheet" href="/community-layers.css?v=20261211u3" />
-  <link rel="stylesheet" href="/live-cams.css?v=20261211u3" />
-  <link rel="stylesheet" href="/hazard-sim.css?v=20261211u3" />
-  <link rel="stylesheet" href="/sim-ui.css?v=20261211u3" />
-  <link rel="stylesheet" href="/tornado-sim.css?v=20261211u3" />
-  <link rel="stylesheet" href="/sim-common.css?v=20261211u3" />
-  <link rel="stylesheet" href="/asteroid-sim.css?v=20261211u3" />
-  <link rel="stylesheet" href="/volcano-sim.css?v=20261211u3" />
-  <link rel="stylesheet" href="/wildfire-sim.css?v=20261211u3" />
-  <link rel="stylesheet" href="/hurricane-sim.css?v=20261211u3" />
-  <link rel="stylesheet" href="/flood-sim.css?v=20261211u3" />
-  <link rel="stylesheet" href="/dambreak-sim.css?v=20261211u3" />
-  <link rel="stylesheet" href="/nuke-picker.css?v=20261211u3" />
+  <link rel="stylesheet" href="/cesium.css?v=20261211u4" />
+  <link rel="stylesheet" href="/extra-layers.css?v=20261211u4" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261211u4" />
+  <link rel="stylesheet" href="/community-layers.css?v=20261211u4" />
+  <link rel="stylesheet" href="/live-cams.css?v=20261211u4" />
+  <link rel="stylesheet" href="/hazard-sim.css?v=20261211u4" />
+  <link rel="stylesheet" href="/sim-ui.css?v=20261211u4" />
+  <link rel="stylesheet" href="/tornado-sim.css?v=20261211u4" />
+  <link rel="stylesheet" href="/sim-common.css?v=20261211u4" />
+  <link rel="stylesheet" href="/asteroid-sim.css?v=20261211u4" />
+  <link rel="stylesheet" href="/volcano-sim.css?v=20261211u4" />
+  <link rel="stylesheet" href="/wildfire-sim.css?v=20261211u4" />
+  <link rel="stylesheet" href="/hurricane-sim.css?v=20261211u4" />
+  <link rel="stylesheet" href="/flood-sim.css?v=20261211u4" />
+  <link rel="stylesheet" href="/dambreak-sim.css?v=20261211u4" />
+  <link rel="stylesheet" href="/nuke-picker.css?v=20261211u4" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
     try {
@@ -1098,11 +1098,11 @@
     <button type="button" class="views-open" id="copy-link" aria-label="Copy map link">COPY LINK</button>
     <div class="clock" id="clock">00:00:00Z</div>
     <div class="mobile-nav">
-      <button type="button" id="open-menu" aria-label="Reset map" aria-pressed="false"><svg class="icon-layers" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4.5V9h-4.5"/></svg></button>
-      <button type="button" id="open-categories" aria-label="Layers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.2" y="4.4" width="9.6" height="3.2" rx="1.05"/><rect x="5.6" y="10.4" width="12.8" height="3.2" rx="1.05"/><rect x="4" y="16.4" width="16" height="3.2" rx="1.05"/></svg></button>
-      <button type="button" id="open-list" aria-label="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>
-      <button type="button" id="copy-link-mobile" aria-label="Copy map link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l1.9-1.9a5 5 0 0 0-7.1-7.1L10.8 5.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-1.9 1.9a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
-      <button type="button" id="open-views-mobile" data-welcome-open aria-haspopup="dialog" aria-label="Views"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4"/></svg></button>
+      <button type="button" id="open-menu" aria-label="Reset map" title="Reset map" aria-pressed="false"><svg class="icon-layers" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4.5V9h-4.5"/></svg></button>
+      <button type="button" id="open-categories" aria-label="Layers" title="Layers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.2" y="4.4" width="9.6" height="3.2" rx="1.05"/><rect x="5.6" y="10.4" width="12.8" height="3.2" rx="1.05"/><rect x="4" y="16.4" width="16" height="3.2" rx="1.05"/></svg></button>
+      <button type="button" id="open-list" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>
+      <button type="button" id="copy-link-mobile" aria-label="Copy map link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l1.9-1.9a5 5 0 0 0-7.1-7.1L10.8 5.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-1.9 1.9a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+      <button type="button" id="open-views-mobile" data-welcome-open aria-haspopup="dialog" aria-label="Quick views" title="Quick views"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4"/></svg></button>
       <button type="button" id="reset-mobile" aria-label="Reset map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4.5V9h-4.5"/></svg></button>
     </div>
   </header>
@@ -1762,47 +1762,47 @@
   </div>
 
 
-  <script src="/mushroom-cloud.js?v=20261211u3"></script>
-  <script src="/nuke-damage.js?v=20261211u3"></script>
-  <script src="/blast-infra.js?v=20261211u3"></script>
-  <script src="/sim-ui.js?v=20261211u3"></script>
-  <script src="/effects-radius.js?v=20261211u3"></script>
-  <script src="/nuke-picker.js?v=20261211u3"></script>
-  <script src="/land-mask.js?v=20261211u3"></script>
-  <script src="/tornado-sim.js?v=20261211u3"></script>
-  <script src="/sim-common.js?v=20261211u3"></script>
-  <script src="/asteroid-sim.js?v=20261211u3"></script>
-  <script src="/volcano-sim.js?v=20261211u3"></script>
-  <script src="/wildfire-sim.js?v=20261211u3"></script>
-  <script src="/flood-grid.js?v=20261211u3"></script>
-  <script src="/hurricane-sim.js?v=20261211u3"></script>
-  <script src="/flood-sim.js?v=20261211u3"></script>
-  <script src="/dambreak-sim.js?v=20261211u3"></script>
-  <script src="/hazard-sim.js?v=20261211u3"></script>
+  <script src="/mushroom-cloud.js?v=20261211u4"></script>
+  <script src="/nuke-damage.js?v=20261211u4"></script>
+  <script src="/blast-infra.js?v=20261211u4"></script>
+  <script src="/sim-ui.js?v=20261211u4"></script>
+  <script src="/effects-radius.js?v=20261211u4"></script>
+  <script src="/nuke-picker.js?v=20261211u4"></script>
+  <script src="/land-mask.js?v=20261211u4"></script>
+  <script src="/tornado-sim.js?v=20261211u4"></script>
+  <script src="/sim-common.js?v=20261211u4"></script>
+  <script src="/asteroid-sim.js?v=20261211u4"></script>
+  <script src="/volcano-sim.js?v=20261211u4"></script>
+  <script src="/wildfire-sim.js?v=20261211u4"></script>
+  <script src="/flood-grid.js?v=20261211u4"></script>
+  <script src="/hurricane-sim.js?v=20261211u4"></script>
+  <script src="/flood-sim.js?v=20261211u4"></script>
+  <script src="/dambreak-sim.js?v=20261211u4"></script>
+  <script src="/hazard-sim.js?v=20261211u4"></script>
   <script src="/quakes.js"></script>
-  <script src="/sats.js?v=20261211u3"></script>
-  <script src="/spaceweather.js?v=20261211u3"></script>
-  <script src="/infra.js?v=20261211u3"></script>
-  <script src="/firearms.js?v=20261211u3"></script>
-  <script src="/ccw.js?v=20261211u3"></script>
-  <script src="/militias.js?v=20261211u3"></script>
-  <script src="/internet.js?v=20261211u3"></script>
-  <script src="/tfr.js?v=20261211u3"></script>
-  <script src="/delays.js?v=20261211u3"></script>
-  <script src="/airport-wx.js?v=20261211u3"></script>
-  <script src="/launches.js?v=20261211u3"></script>
-  <script src="/dams.js?v=20261211u3"></script>
-  <script src="/airquality.js?v=20261211u3"></script>
-  <script src="/powerlines.js?v=20261211u3"></script>
-  <script src="/paranormal.js?v=20261211u3"></script>
-  <script src="/sky.js?v=20261211u3"></script>
-  <script src="/geocoder.js?v=20261211u3"></script>
-  <script src="/nearby.js?v=20261211u3"></script>
-  <script src="/scope.js?v=20261211u3"></script>
-  <script src="/layer-counts.js?v=20261211u3"></script>
-  <script src="/map-link.js?v=20261211u3"></script>
-  <script src="/source-cards.js?v=20261211u3"></script>
-  <script src="/welcome.js?v=20261211u3"></script>
+  <script src="/sats.js?v=20261211u4"></script>
+  <script src="/spaceweather.js?v=20261211u4"></script>
+  <script src="/infra.js?v=20261211u4"></script>
+  <script src="/firearms.js?v=20261211u4"></script>
+  <script src="/ccw.js?v=20261211u4"></script>
+  <script src="/militias.js?v=20261211u4"></script>
+  <script src="/internet.js?v=20261211u4"></script>
+  <script src="/tfr.js?v=20261211u4"></script>
+  <script src="/delays.js?v=20261211u4"></script>
+  <script src="/airport-wx.js?v=20261211u4"></script>
+  <script src="/launches.js?v=20261211u4"></script>
+  <script src="/dams.js?v=20261211u4"></script>
+  <script src="/airquality.js?v=20261211u4"></script>
+  <script src="/powerlines.js?v=20261211u4"></script>
+  <script src="/paranormal.js?v=20261211u4"></script>
+  <script src="/sky.js?v=20261211u4"></script>
+  <script src="/geocoder.js?v=20261211u4"></script>
+  <script src="/nearby.js?v=20261211u4"></script>
+  <script src="/scope.js?v=20261211u4"></script>
+  <script src="/layer-counts.js?v=20261211u4"></script>
+  <script src="/map-link.js?v=20261211u4"></script>
+  <script src="/source-cards.js?v=20261211u4"></script>
+  <script src="/welcome.js?v=20261211u4"></script>
   <!-- CMS catalogs (static export). Stage only: the poller mirrors the CMS
        staging export onto this app's volume (/cms/v1/, gsa_cms_mirror), so the
        globe never waits on the CMS waking. Missing mirror or empty content =
@@ -1815,24 +1815,24 @@
   <script src="/gs-cms-embed.js?v=20261202e5"></script>
   <script src="/gs-cms-loader.js?v=20261130cms10"></script>
   <script src="/gs-licence-ack.js?v=20261202lic1"></script>
-  <script src="/extra-layers-registry.js?v=20261211u3"></script>
+  <script src="/extra-layers-registry.js?v=20261211u4"></script>
   <script src="/shipwrecks-registry.js?v=20261205sw1"></script>
-  <script src="/extra-layers.js?v=20261211u3"></script>
-  <script src="/custom-packs-loader.js?v=20261211u3"></script>
-  <script src="/satellite-imagery-loader.js?v=20261211u3"></script>
-  <script src="/live-feeds-loader.js?v=20261211u3"></script>
-  <script src="/sdr-driver.js?v=20261211u3"></script>
-  <script src="/sdr-layers.js?v=20261211u3"></script>
-  <script src="/sdr-popup.js?v=20261211u3"></script>
-  <script src="/community-layers.js?v=20261211u3"></script>
-  <script src="/cluster.js?v=20261211u3"></script>
+  <script src="/extra-layers.js?v=20261211u4"></script>
+  <script src="/custom-packs-loader.js?v=20261211u4"></script>
+  <script src="/satellite-imagery-loader.js?v=20261211u4"></script>
+  <script src="/live-feeds-loader.js?v=20261211u4"></script>
+  <script src="/sdr-driver.js?v=20261211u4"></script>
+  <script src="/sdr-layers.js?v=20261211u4"></script>
+  <script src="/sdr-popup.js?v=20261211u4"></script>
+  <script src="/community-layers.js?v=20261211u4"></script>
+  <script src="/cluster.js?v=20261211u4"></script>
   <script src="/shipwrecks.js?v=20261205sw1"></script>
-  <script src="/live-cams.js?v=20261211u3"></script>
-  <script src="/us-population.js?v=20261211u3"></script>
-  <script src="/world-population.js?v=20261211u3"></script>
-  <script src="/news-ticker.js?v=20261211u3"></script>
-  <script src="/measure.js?v=20261211u3"></script>
-  <script src="/street.js?v=20261211u3"></script>
-  <script src="/cesium.js?v=20261211u3"></script>
+  <script src="/live-cams.js?v=20261211u4"></script>
+  <script src="/us-population.js?v=20261211u4"></script>
+  <script src="/world-population.js?v=20261211u4"></script>
+  <script src="/news-ticker.js?v=20261211u4"></script>
+  <script src="/measure.js?v=20261211u4"></script>
+  <script src="/street.js?v=20261211u4"></script>
+  <script src="/cesium.js?v=20261211u4"></script>
 </body>
 </html>

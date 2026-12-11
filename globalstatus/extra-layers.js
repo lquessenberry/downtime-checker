@@ -1,9 +1,9 @@
 /* Global Status · EXTRA LAYERS core
  *
  * Builds the sidebar for every layer in window.GSX_REGISTRY (extra-layers-registry.js):
- * four new categories and collapsible sub-groups inside each category. welcome.js
+ * four new categories, each one a flat list of layers (no nested sub-groups). welcome.js
  * (the LAYERS picker people actually open) reads these groups from the page, shows the
- * sub-groups with their switches, and has the one search box for every layer.
+ * layers with their switches, and has the one search box for every layer.
  *
  * Toggles use data-xl-toggle, so cesium.js / welcome.js handlers for
  * data-layer-toggle never see them. Loaders register by kind:
@@ -55,7 +55,7 @@
     const imagery = /^(wmts|wms|arcgis|arcgis-image|goes-loop)$/.test(L.kind);
     const sw = imagery ? "gsx-swatch gsx-img" : "gsx-swatch";
     const style = imagery ? "" : ` style="background:${esc(L.color || "#9fd4e2")}"`;
-    return `<button type="button" class="layer gsx-layer" data-xl-toggle="${esc(L.key)}" aria-pressed="false" title="${esc(L.desc || "")}">` +
+    return `<button type="button" class="layer gsx-layer" data-xl-toggle="${esc(L.key)}" data-xl-sub="${esc(L.sub || "")}" aria-pressed="false" title="${esc(L.desc || "")}">` +
       `<span class="layer-name"><span class="${sw}"${style}></span> ${esc(L.name)}</span>` +
       `<span class="layer-meta"><em data-xl-count="${esc(L.key)}">—</em><span class="switch gsx-switch" aria-hidden="true"></span></span></button>` +
       `<div class="gsx-note" data-xl-note="${esc(L.key)}" hidden></div>`;
@@ -80,9 +80,8 @@
       const names = Array.from(subs.keys()).sort((a, b) => a.localeCompare(b));
       for (const name of names) {
         const list = subs.get(name).slice().sort((a, b) => a.name.localeCompare(b.name));
-        const d = el("details", { class: "gsx-sub", "data-xl-sub": name },
-          `<summary><span>${esc(name)}</span><em class="gsx-sub-count">${list.length}</em></summary>` + list.map(buttonHtml).join(""));
-        g.appendChild(d);
+        // Flat list: no collapsible subcategory headers inside a category.
+        g.insertAdjacentHTML("beforeend", list.map(buttonHtml).join(""));
       }
     }
     for (const L of REG.layers) render(L.key);
