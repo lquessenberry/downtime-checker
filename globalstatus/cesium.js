@@ -1193,7 +1193,18 @@ function syncLayersButton() {
   btn.setAttribute("aria-pressed", on ? "true" : "false");
 }
 
+// The header stats bar (CHECKED / ONLINE / OFFLINE / UPTIME) shows only while the Grid Tester
+// panel is open or a grid pass is running or still drawn on the map.
+function syncGridMeters() {
+  const welcome = document.getElementById("welcome");
+  const grid = document.getElementById("grid-tester");
+  const panelOpen = Boolean(welcome && !welcome.hidden && grid && !grid.hidden);
+  const passOnMap = Boolean(state.running || state.scanLive || state.scanWanted);
+  document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);
+}
+
 function syncGridTesterButton() {
+  syncGridMeters();
   const btn = document.getElementById("open-grid-tester");
   if (!btn) return;
   const welcome = document.getElementById("welcome");
@@ -3565,6 +3576,7 @@ function showSelected(result) {
 }
 
 function updateHud() {
+  syncGridMeters();
   document.getElementById("stat-done").textContent = state.done;
   document.getElementById("stat-total").textContent = `/ ${state.total}`;
   document.getElementById("stat-up").textContent = state.up;
