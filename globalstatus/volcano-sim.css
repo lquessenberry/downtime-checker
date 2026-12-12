@@ -8,7 +8,7 @@
 #vo-hits .vo-hit { text-align: left; }
 /* Historical eruptions: picker and the Historical Event Info write-up (same look as the Tornado, Hurricane, Flood, Wildfire and Asteroid Simulators). */
 #vo-hud .vo-label { margin: 0 0 6px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
-#vo-hud .vo-hist-drop { margin: 0 0 8px; }
+#vo-hud .vo-hist-drop, #vo-hud #vo-drop { margin: 0 0 8px; }
 #vo-hud .vo-hist { margin: 0 0 12px; padding: 9px 10px 8px; border: 1px solid rgba(18, 183, 106, 0.35); border-left: 3px solid #12b76a; border-radius: 6px; background: rgba(18, 183, 106, 0.06); color: #d7e6ea; }
 #vo-hud .vo-hist[hidden] { display: none; }
 #vo-hud .tn-hist-title { margin: 0 0 4px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #12b76a; font-weight: 600; }

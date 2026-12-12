@@ -111,9 +111,9 @@
       if (st.sig !== sig) {
         st.sig = sig;
         st.drop.render({
-          items: [{ id: "custom", name: "Custom", sub: "Pick your own ground zero and yield" }].concat(LIST.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+          items: [{ id: "custom", name: "None", sub: "Back to your own setup above" }].concat(LIST.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
           selected: sig,
-          label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical detonations" }
+          label: h ? { name: h.name, sub: h.sub } : { name: "None selected", sub: "Historical detonations" }
         });
       }
     }
@@ -397,7 +397,10 @@
     wrap.innerHTML = '<p class="tn-label nh-label">Historical detonations</p>' +
       '<div id="nh-pick" class="tn-hist-drop nh-hist-drop"></div>' +
       '<div class="tn-hist nh-hist" id="nh-hist" hidden aria-live="polite"></div>';
-    form.parentNode.insertBefore(wrap, form);
+    // Custom on top: the Weapon picker comes first, then the historical detonations picker right under it.
+    var wpn = $("nuke-picker-root");
+    if (wpn && wpn.parentNode) wpn.parentNode.insertBefore(wrap, wpn.nextSibling);
+    else form.parentNode.insertBefore(wrap, form);
     if (root.GsaSimUI && root.GsaSimUI.dropdown) {
       st.drop = root.GsaSimUI.dropdown({
         prefix: "nh-hist", host: $("nh-pick"), placeholder: "Historical detonations", label: "Historical detonations",

@@ -98,10 +98,11 @@ assert.ok(!/https?:|world/i.test(hist.replace(/^\/\*[\s\S]*?\*\//, "")), "data f
 // Wiring in the simulator.
 assert.ok(db.includes("root.GsaDamBreakHistory"), "reads the data");
 assert.ok(db.includes('prefix: "db-hist"') && db.includes("GsaSimUI.dropdown"), "shared picker");
-assert.ok(db.indexOf('id="db-histpick"') < db.indexOf('class="hz-seq db-presets"'), "historical picker at the top of the panel");
+assert.ok(db.indexOf('id="db-prepick"') < db.indexOf('id="db-histpick"'), "custom dam picker on top, historical picker second");
+assert.ok(!db.includes("data-db-preset") && !db.includes("db-presets"), "no leftover preset button grid");
 assert.ok(db.includes('id="db-hist"') && db.includes("Historical Event Info"), "info card");
 assert.ok(db.includes("root.GsaSimCommon.historyPhotosHtml(h.photos, h.name)"), "shared photo strip and viewer");
-assert.ok(db.includes('{ id: "custom", name: "Custom"'), "Custom first");
+assert.ok(db.includes('{ id: "custom", name: "None"'), "Custom first");
 assert.ok((db.match(/leaveHist\(\);/g) || []).length >= 7, "manual edits leave historical mode");
 assert.ok(/flyHist\(h, function \(\) \{[\s\S]{0,140}runAtAim\(\);/.test(db), "flies, then runs the flood");
 assert.ok(db.includes("root.GsaSimCommon.collapseOnRun(ui"), "phones still fold the panel on Run");

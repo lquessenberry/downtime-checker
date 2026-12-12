@@ -91,9 +91,9 @@ assert.ok(catalog.items.some((e) => e.id === "smallpox" && e.mode === "chembio")
 // Wiring in the simulator. The spread model is unchanged.
 assert.ok(hz.includes("root.GsaDiseaseHistory"), "reads the data");
 assert.ok(hz.includes('prefix: "hz-pan"') && hz.includes("GsaSimUI.dropdown"), "shared picker");
-assert.ok(hz.indexOf('id="hz-histpick"') < hz.indexOf('id="hz-drop-host"'), "historical picker above the disease picker, like the Nuke Simulator");
+assert.ok(hz.indexOf('id="hz-drop-host"') < hz.indexOf('id="hz-histpick"'), "disease picker on top, historical picker second");
 assert.ok(hz.includes('id="hz-histinfo"') && hz.includes("Historical Event Info"), "info card");
-assert.ok(hz.includes('{ id: "custom", name: "Custom"'), "Custom first");
+assert.ok(hz.includes('{ id: "custom", name: "None"'), "Custom first");
 assert.ok(hz.includes("root.GsaSimCommon.historyPhotosHtml(h.photos, h.name)"), "shared photo strip and viewer");
 assert.ok(/var on = st\.mode === "disease"/.test(hz), "Disease Simulator only, not Chemical & Biological");
 assert.ok((hz.match(/leaveHist\(\);/g) || []).length >= 4, "manual edits leave historical mode");

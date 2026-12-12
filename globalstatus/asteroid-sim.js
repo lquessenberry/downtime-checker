@@ -645,11 +645,11 @@
     ui.hud.id = "as-hud";
     var box = ui.inputs;
     box.innerHTML =
+      '<p class="tn-label as-label">Custom asteroid</p>' +
+      '<div id="as-drop"></div>' +
       '<p class="tn-label as-label">Historical impacts</p>' +
       '<div id="as-histpick" class="tn-hist-drop as-hist-drop"></div>' +
       '<div class="tn-hist as-hist" id="as-hist" hidden aria-live="polite"></div>' +
-      '<p class="tn-label as-label">Size presets</p>' +
-      '<div id="as-drop"></div>' +
       '<label class="tn-range"><span>Diameter <strong id="as-dia-v"></strong></span><input type="range" id="as-dia" min="10" max="1000" step="1" value="140" aria-label="Diameter in meters"></label>' +
       '<div class="hz-seq" role="group" aria-label="Density"><button type="button" class="hz-seg" data-as-rho="1500">1,500</button><button type="button" class="hz-seg" data-as-rho="3000">3,000</button><button type="button" class="hz-seg" data-as-rho="7800">7,800</button></div>' +
       '<label class="tn-range"><span>Speed <strong id="as-spd-v"></strong></span><input type="range" id="as-spd" min="11" max="30" step="1" value="20" aria-label="Speed in kilometers per second"></label>' +
@@ -1058,9 +1058,9 @@
     if (st.histSig !== sig) {
       st.histSig = sig;
       st.histDrop.render({
-        items: [{ id: "custom", name: "Custom", sub: "Pick your own impact point and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        items: [{ id: "custom", name: "None", sub: "Back to your own setup above" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
         selected: h ? h.id : "custom",
-        label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical impacts" }
+        label: h ? { name: h.name, sub: h.sub } : { name: "None selected", sub: "Historical impacts" }
       });
     }
     var info = $("as-hist");
