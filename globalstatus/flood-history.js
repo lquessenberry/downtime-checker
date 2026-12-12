@@ -8,6 +8,7 @@
   root.GsaFloodHistory = [
  {
   "id": "noah",
+  "photos": [{"src": "assets/history/flood/noah-1.webp", "caption": "The Deluge, engraving from Gustave Doré's illustrated Bible (1866)", "credit": "Gustave Doré, 1866 / Public Domain"}, {"src": "assets/history/flood/noah-2.webp", "caption": "The Deluge, painting by John Martin (1834)", "credit": "John Martin, Yale Center for British Art / Public Domain"}, {"src": "assets/history/flood/noah-3.webp", "caption": "The Descent of Noah from Ararat, painting by Ivan Aivazovsky (1889)", "credit": "Ivan Aivazovsky, National Gallery of Armenia / Public Domain"}],
   "name": "Noah's Flood (Genesis 6–9, KJV)",
   "sub": "600th year of Noah's life · global · 8 survivors",
   "kjv": true,
@@ -49,6 +50,7 @@
  },
  {
   "id": "china-1931",
+  "photos": [{"src": "assets/history/flood/china-1931-1.webp", "caption": "Hankow (Wuhan) city hall standing in the floodwater, 1931", "credit": "Unknown photographer, 1931 / Public Domain"}, {"src": "assets/history/flood/china-1931-2.webp", "caption": "Flooded streets of Hankou during the 1931 flood", "credit": "Mission Covenant Church of Sweden archive (CC0)"}, {"src": "assets/history/flood/china-1931-3.webp", "caption": "Flood victims in China, August 1931", "credit": "German Federal Archive, Bild 102-12231 (CC BY-SA 3.0 DE)"}],
   "name": "1931 China Floods",
   "sub": "Jul–Aug 1931 · Yangtze, Huai & Yellow · deadliest on record",
   "date": "Summer 1931, peaking July–August",
@@ -223,6 +225,7 @@
  },
  {
   "id": "yellow-1887",
+  "photos": [{"src": "assets/history/flood/yellow-1887-1.webp", "caption": "1888 Dutch engineering map of northern China showing the 1887 Yellow River breach", "credit": "M. J. van de Bosse, De Ingenieur, 1888 / Public Domain"}, {"src": "assets/history/flood/yellow-1887-2.webp", "caption": "Map of the changing courses of the Yellow River (Hwang-ho)", "credit": "Hugh Robert Mill, The International Geography, 1899 / Public Domain"}],
   "name": "1887 Yellow River Flood",
   "sub": "Sep 1887 · Henan · China's Sorrow",
   "date": "September–October 1887 (breach on September 28)",
@@ -301,6 +304,7 @@
  },
  {
   "id": "yellow-1938",
+  "photos": [{"src": "assets/history/flood/yellow-1938-1.webp", "caption": "Refugees of the 1938 Yellow River flood", "credit": "Mainichi Newspaper photo magazine, 1938 / Public Domain"}, {"src": "assets/history/flood/yellow-1938-2.webp", "caption": "Floodwater spreading across the plain after the dikes were broken, 1938", "credit": "Unknown photographer, 1938 / Public Domain"}],
   "name": "1938 Yellow River Flood",
   "sub": "Jun 1938 · Huayuankou wartime breach · Henan to Jiangsu",
   "date": "June 1938 (dikes cut at Huayuankou on June 9)",
@@ -399,6 +403,7 @@
  },
  {
   "id": "bhola-1970",
+  "photos": [{"src": "assets/history/flood/bhola-1970-1.webp", "caption": "The Bhola cyclone over the Bay of Bengal, November 12, 1970", "credit": "NOAA ITOS 1 satellite / Public Domain"}, {"src": "assets/history/flood/bhola-1970-2.webp", "caption": "The cyclone seen from space on November 11, 1970", "credit": "NOAA / Public Domain"}],
   "name": "1970 Bhola Cyclone Storm Surge",
   "sub": "Nov 12, 1970 · Ganges-Brahmaputra Delta",
   "date": "November 12–13, 1970",
@@ -477,6 +482,7 @@
  },
  {
   "id": "banqiao-1975",
+  "photos": [{"src": "assets/history/flood/banqiao-1975-1.webp", "caption": "Diagram of how the water ran when the Banqiao and Shimantan dams failed (no free photos of the disaster are known)", "credit": "Skyfiler, Wikimedia Commons (CC BY-SA 3.0)"}, {"src": "assets/history/flood/banqiao-1975-2.webp", "caption": "Map of the Banqiao Dam on the Ru River in Henan", "credit": "Rolfmueller, Wikimedia Commons (CC BY-SA 3.0)"}],
   "name": "1975 Banqiao Dam Failure",
   "sub": "Aug 8, 1975 · Ru River / Huai basin, Henan",
   "date": "August 8, 1975 (around 1 a.m.)",
@@ -547,6 +553,7 @@
  },
  {
   "id": "johnstown-1889",
+  "photos": [{"src": "assets/history/flood/johnstown-1889-1.webp", "caption": "Ruins at Johnstown, Pennsylvania after the flood, May 31, 1889", "credit": "Library of Congress / Public Domain"}, {"src": "assets/history/flood/johnstown-1889-2.webp", "caption": "A tree driven through the Schultz house by the flood wave", "credit": "Unknown photographer, 1889 / Public Domain"}, {"src": "assets/history/flood/johnstown-1889-3.webp", "caption": "Wrecked Pullman cars and engines at Conemaugh", "credit": "Ernest Walter Histed, Library of Congress / Public Domain"}],
   "name": "Johnstown Flood",
   "sub": "May 31, 1889 · Johnstown, Pennsylvania · deadliest U.S. flash flood",
   "date": "May 31, 1889 (South Fork Dam failed at about 3:10 p.m.)",
@@ -646,6 +653,7 @@
  },
  {
   "id": "mississippi-1927",
+  "photos": [{"src": "assets/history/flood/mississippi-1927-1.webp", "caption": "The start of a levee crevasse on the Mississippi, 1927", "credit": "Historic NWS Collection, NOAA / Public Domain"}, {"src": "assets/history/flood/mississippi-1927-2.webp", "caption": "Refugee camp at Vicksburg, Mississippi, May 1927", "credit": "Historic NWS Collection, NOAA / Public Domain"}, {"src": "assets/history/flood/mississippi-1927-3.webp", "caption": "Poultry and livestock crowded on a levee above the floodwater", "credit": "U.S. National Archives / Public Domain"}],
   "name": "Great Mississippi Flood of 1927",
   "sub": "Spring 1927 · Lower Mississippi Valley",
   "date": "Spring 1927 (Mounds Landing levee broke April 21)",
@@ -756,6 +764,7 @@
  },
  {
   "id": "kaifeng-1642",
+  "photos": [{"src": "assets/history/flood/kaifeng-1642-1.webp", "caption": "Kaifeng (then Bianjing) on its river, from the Song dynasty scroll Along the River During the Qingming Festival (no images of the 1642 flood survive)", "credit": "Zhang Zeduan, 12th century / Public Domain"}, {"src": "assets/history/flood/kaifeng-1642-2.webp", "caption": "Qing dynasty manuscript map of the Yellow River dikes in Henan", "credit": "Zeng Guoquan, Library of Congress / Public Domain"}, {"src": "assets/history/flood/kaifeng-1642-3.webp", "caption": "The shifting courses of the Yellow River over 3,000 years", "credit": "Élisée Reclus, The Earth and Its Inhabitants / Public Domain"}],
   "name": "1642 Kaifeng Flood",
   "sub": "Oct 1642 · Yellow River · Kaifeng, Henan",
   "date": "October 1642 (late Ming dynasty)",
@@ -818,6 +827,7 @@
  },
  {
   "id": "stfelix-1530",
+  "photos": [{"src": "assets/history/flood/stfelix-1530-1.webp", "caption": "Reimerswaal around 1560, a town later lost to the sea after the 1530 flood", "credit": "Jacob van Deventer, c. 1560 / Public Domain"}, {"src": "assets/history/flood/stfelix-1530-2.webp", "caption": "Old views of Reimerswaal from the Chronicle of Zeeland", "credit": "Smallegange and Luyken, 1696 / Public Domain"}, {"src": "assets/history/flood/stfelix-1530-3.webp", "caption": "The drowned villages of Zuid-Beveland, swallowed by the 1530 flood", "credit": "Romaine, Wikimedia Commons (CC0)"}],
   "name": "1530 St. Felix's Flood",
   "sub": "Nov 5, 1530 · North Sea storm surge · Zeeland",
   "date": "Saturday, November 5, 1530 (St. Felix's Day, \"Evil Saturday\")",
@@ -880,6 +890,7 @@
  },
  {
   "id": "yangtze-1954",
+  "photos": [{"src": "assets/history/flood/yangtze-1954-1.webp", "caption": "Wuhan's memorial to the people who held back the 1954 Yangtze flood", "credit": "Vmenkov, Wikimedia Commons (CC BY-SA 3.0)"}, {"src": "assets/history/flood/yangtze-1954-2.webp", "caption": "The 1954 flood memorial on the Hankou riverfront", "credit": "Vmenkov, Wikimedia Commons (CC BY-SA 3.0)"}],
   "name": "1954 Yangtze River Flood",
   "sub": "Jun–Sep 1954 · Hubei / Wuhan",
   "date": "June–September 1954 (Wuhan peak on August 18)",
@@ -954,6 +965,7 @@
  },
  {
   "id": "katrina-2005",
+  "photos": [{"src": "assets/history/flood/katrina-2005-1.webp", "caption": "Breach in the 17th Street Canal floodwall, New Orleans", "credit": "NOAA / Public Domain"}, {"src": "assets/history/flood/katrina-2005-2.webp", "caption": "Floodwater around downtown New Orleans and the Superdome", "credit": "U.S. Navy / Public Domain"}, {"src": "assets/history/flood/katrina-2005-3.webp", "caption": "Houses on Pratt Drive behind the London Avenue Canal breach", "credit": "Infrogmation, Wikimedia Commons (CC BY 2.5)"}],
   "name": "2005 Hurricane Katrina · New Orleans Levee Failures",
   "sub": "Aug 29, 2005 · New Orleans, Louisiana",
   "date": "August 29, 2005",

@@ -621,6 +621,7 @@
       : "The blue outline is a simplified footprint of the historical flood, spreading from where the water came from (green dot). The window water and counts are the simulator at this place with today's elevation and population, not the historical toll; inland river floods show mainly in the footprint.";
     return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
       '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      (root.GsaSimCommon && root.GsaSimCommon.historyPhotosHtml ? root.GsaSimCommon.historyPhotosHtml(h.photos, h.name) : "") +
       '<p class="fl-hist-clock" id="fl-hist-clock">' + esc(histClockText(h)) + "</p>" +
       '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
       '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
