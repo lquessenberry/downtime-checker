@@ -169,14 +169,14 @@
       '<div class="effects-hud-head"><h2 id="hz-title"></h2>' +
       '<button type="button" id="hz-close" class="pin-card-close" aria-label="Close">×</button></div>' +
       '<p class="effects-lede" id="hz-lede"></p>' +
-      '<div id="hz-chistpick" class="tn-hist-drop hz-chist-drop" hidden><p class="tn-label hz-label">Historical chemical attacks</p></div>' +
-      '<div class="tn-hist hz-chist" id="hz-chist" hidden aria-live="polite"></div>' +
-      '<div class="hz-histpick" id="hz-histpick" hidden><p class="tn-label hz-label">Historical pandemics</p><div id="hz-histdrop" class="tn-hist-drop hz-hist-drop"></div>' +
-      '<div class="tn-hist hz-histinfo" id="hz-histinfo" hidden aria-live="polite"></div></div>' +
       '<p class="tn-label hz-label" id="hz-drop-title" hidden></p>' +
       '<div class="hz-drop-host" id="hz-drop-host"></div>' +
       '<p class="tn-label hz-label" id="hz-bio-title" hidden></p>' +
       '<div class="hz-drop-host" id="hz-bio-host" hidden></div>' +
+      '<div id="hz-chistpick" class="tn-hist-drop hz-chist-drop" hidden><p class="tn-label hz-label">Historical chemical attacks</p></div>' +
+      '<div class="tn-hist hz-chist" id="hz-chist" hidden aria-live="polite"></div>' +
+      '<div class="hz-histpick" id="hz-histpick" hidden><p class="tn-label hz-label">Historical pandemics</p><div id="hz-histdrop" class="tn-hist-drop hz-hist-drop"></div>' +
+      '<div class="tn-hist hz-histinfo" id="hz-histinfo" hidden aria-live="polite"></div></div>' +
       '<div class="hz-detail" id="hz-detail" hidden>' +
       '  <dl class="hz-facts" id="hz-facts"></dl>' +
       '  <div class="hz-actions">' +
@@ -439,9 +439,9 @@
     var dropTitle = $("hz-drop-title"), bioTitle = $("hz-bio-title"), bioHost = $("hz-bio-host");
     if (dropTitle) {
       dropTitle.hidden = false;
-      dropTitle.textContent = split ? (groups[0].label + " agents") : (st.mode === "disease" ? "Disease" : "Weapon");
+      dropTitle.textContent = "Custom " + (split ? groups[0].label.toLowerCase() + " agent" : (st.mode === "disease" ? "disease" : "weapon"));
     }
-    if (bioTitle) { bioTitle.hidden = !split; bioTitle.textContent = split ? groups[1].label + " agents" : ""; }
+    if (bioTitle) { bioTitle.hidden = !split; bioTitle.textContent = split ? "Custom " + groups[1].label.toLowerCase() + " agent" : ""; }
     if (bioHost) bioHost.hidden = !split;
     if (st.drop) {
       var inA = !split || (selEntry && selEntry.group === groups[0].id);
@@ -2462,9 +2462,9 @@
     if (st.histSig !== sig) {
       st.histSig = sig;
       st.histDrop.render({
-        items: [{ id: "custom", name: "Custom", sub: "Pick your own disease and place" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        items: [{ id: "custom", name: "None", sub: "Back to your own setup above" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
         selected: h ? h.id : "custom",
-        label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical pandemics" }
+        label: h ? { name: h.name, sub: h.sub } : { name: "None selected", sub: "Historical pandemics" }
       });
     }
     var info = $("hz-histinfo");
@@ -2574,9 +2574,9 @@
       if (st.chistSig !== sig) {
         st.chistSig = sig;
         st.chistDrop.render({
-          items: [{ id: "custom", name: "Custom", sub: "Pick your own agent and place" }].concat(chemHistList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+          items: [{ id: "custom", name: "None", sub: "Back to your own setup above" }].concat(chemHistList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
           selected: h ? h.id : "custom",
-          label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical chemical attacks" }
+          label: h ? { name: h.name, sub: h.sub } : { name: "None selected", sub: "Historical chemical attacks" }
         });
       }
     }

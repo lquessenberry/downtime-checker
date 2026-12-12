@@ -62,7 +62,7 @@ assert.ok(!/https?:|world/i.test(hist.replace(/^\/\*[\s\S]*?\*\//, "")), "data f
 assert.ok(wf.includes("root.GsaWildfireHistory"), "reads the data");
 assert.ok(wf.includes('prefix: "wf-hist"') && wf.includes("GsaSimUI.dropdown"), "shared picker");
 assert.ok(wf.includes('id="wf-hist"') && wf.includes("Historical Event Info"), "info card");
-assert.ok(wf.includes('{ id: "custom", name: "Custom"'), "Custom first");
+assert.ok(wf.includes('{ id: "custom", name: "None"'), "Custom first");
 assert.ok((wf.match(/leaveHist\(\);/g) || []).length >= 8, "manual edits leave historical mode");
 assert.ok(wf.includes("history: { list: histList, apply: applyHist"), "API");
 const card = wf.slice(wf.indexOf("historical wildfires"), wf.indexOf("fire and smoke picture"));

@@ -748,9 +748,9 @@
     if (!st.histDrop) return;
     var h = curHist();
     st.histDrop.render({
-      items: [{ id: "custom", name: "Custom", sub: "Pick your own coast and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+      items: [{ id: "custom", name: "None", sub: "Pick your own coast and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
       selected: h ? h.id : "custom",
-      label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical hurricanes" }
+      label: h ? { name: h.name, sub: h.sub } : { name: "None selected", sub: "Historical hurricanes" }
     });
     var info = $("hu-hist");
     if (info) {

@@ -482,6 +482,31 @@
     var base = FG && FG.cellsForWidth ? FG.cellsForWidth(w) : 64;
     return Math.min(base, w < 800 ? 48 : 64);
   }
+  function presetSub(p) { return p.heightM.toFixed(0) + " m of water, " + Math.round(p.volumeM3 / 1e6) + " million m³"; }
+  function choosePreset(id) {
+    var item = presetById(id);
+    leaveHist();
+    if (!item) { st.preset = ""; onShape(); return; }
+    st.preset = item.id;
+    st.heightM = item.heightM;
+    st.volumeM3 = item.volumeM3;
+    st.mode = item.mode;
+    onShape();
+  }
+  function paintPre() {
+    if (!st.preDrop) return;
+    var hit = curHist() ? null : presetById(st.preset);
+    var sig = hit ? hit.id : "custom";
+    if (st.preSig === sig) return;
+    st.preSig = sig;
+    st.preDrop.render({
+      items: [{ id: "custom", name: "Custom dam", sub: "Set your own height and reservoir" }].concat(PRESETS.map(function (p) {
+        return { id: p.id, name: p.name, sub: presetSub(p) };
+      })),
+      selected: sig,
+      label: hit ? { name: hit.name, sub: presetSub(hit) } : { name: "Custom dam", sub: "Set your own height and reservoir" }
+    });
+  }
   function mount() {
     if (ui || !root.GsaSimCommon) return ui;
     ui = root.GsaSimCommon.mount({
@@ -493,14 +518,11 @@
     });
     if (!ui) return null;
     ui.inputs.innerHTML =
+      '<p class="tn-label db-label">Custom dam</p>' +
+      '<div id="db-prepick" class="tn-hist-drop db-hist-drop"></div>' +
       '<p class="tn-label db-label">Historical dam failures</p>' +
       '<div id="db-histpick" class="tn-hist-drop db-hist-drop"></div>' +
       '<div class="tn-hist db-hist" id="db-hist" hidden aria-live="polite"></div>' +
-      '<div class="hz-seq db-presets" role="group" aria-label="Historical cases">' +
-      PRESETS.map(function (p) {
-        return '<button type="button" class="hz-seg" data-db-preset="' + p.id + '">' + esc(p.short) + "</button>";
-      }).join("") +
-      "</div>" +
       '<p class="hz-place" id="db-preset-note"></p>' +
       '<label class="tn-range"><span>Height of water <strong id="db-height-v"></strong></span>' +
       '<input type="range" id="db-height" min="5" max="200" step="0.5" value="50" aria-label="Height of water in metres"></label>' +
@@ -510,6 +532,11 @@
       '<div class="hz-seq" role="group" aria-label="Warning"><button type="button" class="hz-seg" data-db-warn="none">No warning</button><button type="button" class="hz-seg" data-db-warn="min30">30 min</button><button type="button" class="hz-seg" data-db-warn="h2">2 h+</button></div>' +
       '<p class="hz-place" id="db-fan"></p>';
     if (root.GsaSimUI && root.GsaSimUI.dropdown) {
+      // Custom on top (a dam you place on the map), historical failures second.
+      st.preDrop = root.GsaSimUI.dropdown({
+        prefix: "db-pre", host: $("db-prepick"), placeholder: "Dam preset", label: "Dam preset",
+        onChoose: function (id) { choosePreset(id); }
+      });
       st.histDrop = root.GsaSimUI.dropdown({
         prefix: "db-hist", host: $("db-histpick"), placeholder: "Historical dam failures", label: "Historical dam failures",
         onChoose: function (id) { applyHist(id); }
@@ -528,19 +555,8 @@
       onShape();
     });
     ui.inputs.addEventListener("click", function (e) {
-      var pre = e.target.closest("[data-db-preset]");
       var mode = e.target.closest("[data-db-mode]");
       var warn = e.target.closest("[data-db-warn]");
-      if (pre) {
-        var item = presetById(pre.getAttribute("data-db-preset"));
-        if (!item) return;
-        leaveHist();
-        st.preset = item.id;
-        st.heightM = item.heightM;
-        st.volumeM3 = item.volumeM3;
-        st.mode = item.mode;
-        onShape();
-      }
       if (mode) {
         leaveHist();
         st.mode = mode.getAttribute("data-db-mode") === "seepage" ? "seepage" : "overtop";
@@ -854,13 +870,13 @@
         ? hh.name + ". Simulator set to " + histSetText(hh) + "."
         : hit
         ? hit.name + ". " + hit.note
-        : "Hypothetical dam. The buttons are past events, not a list of operating dams.";
+        : "Hypothetical dam. The presets are past events, not a list of operating dams.";
     }
     if ($("db-height")) $("db-height").value = String(st.heightM);
     if ($("db-volume")) $("db-volume").value = String(Math.round(st.volumeM3 / 1e6));
     if ($("db-height-v")) $("db-height-v").textContent = st.heightM.toFixed(1) + " m";
     if ($("db-volume-v")) $("db-volume-v").textContent = Math.round(st.volumeM3 / 1e6) + " million m³";
-    segOn(ui.inputs.querySelectorAll("[data-db-preset]"), "data-db-preset", st.preset);
+    paintPre();
     segOn(ui.inputs.querySelectorAll("[data-db-mode]"), "data-db-mode", st.mode);
     segOn(ui.inputs.querySelectorAll("[data-db-warn]"), "data-db-warn", st.warning);
     var where = "Click the globe above a valley.";
@@ -1321,9 +1337,9 @@
     if (st.histSig !== sig) {
       st.histSig = sig;
       st.histDrop.render({
-        items: [{ id: "custom", name: "Custom", sub: "Pick your own spot and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        items: [{ id: "custom", name: "None", sub: "Back to your own setup above" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
         selected: h ? h.id : "custom",
-        label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical dam failures" }
+        label: h ? { name: h.name, sub: h.sub } : { name: "None selected", sub: "Historical dam failures" }
       });
     }
     var info = $("db-hist");

@@ -73,9 +73,9 @@ assert.ok(!/https?:|world/i.test(hist.replace(/^\/\*[\s\S]*?\*\//, "")), "data f
 // Wiring in the simulator.
 assert.ok(as.includes("root.GsaAsteroidHistory"), "reads the data");
 assert.ok(as.includes('prefix: "as-hist"') && as.includes("GsaSimUI.dropdown"), "shared picker");
-assert.ok(as.indexOf('id="as-histpick"') < as.indexOf('id="as-drop"'), "historical picker at the top of the panel");
+assert.ok(as.indexOf('id="as-drop"') < as.indexOf('id="as-histpick"'), "custom picker on top, historical picker second");
 assert.ok(as.includes('id="as-hist"') && as.includes("Historical Event Info"), "info card");
-assert.ok(as.includes('{ id: "custom", name: "Custom"'), "Custom first");
+assert.ok(as.includes('{ id: "custom", name: "None"'), "Custom first");
 assert.ok(as.includes("HIST_DUP = { chelyabinsk: 1, tunguska: 1, meteor: 1 }"), "no duplicate events in the size presets");
 assert.ok((as.match(/leaveHist\(\);/g) || []).length >= 9, "manual edits leave historical mode");
 assert.ok(as.includes("history: { list: histList, apply: applyHist"), "API");
