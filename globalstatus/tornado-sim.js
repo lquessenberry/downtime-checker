@@ -28,7 +28,8 @@
     ef: 3, minutes: 20, mph: 30, heading: 60, widthPct: 100, night: false, warned: true, wobble: true, clouds: true,
     sound: true, aim: null, via: [], pathDone: false, lastClick: null, run: null, t: 0, playing: false, speed: 1, hudClosed: false,
     src: null, aimEnts: [], runEnts: [], cloudEnts: [], marker: null,
-    drag: null, dragHandler: null, justDragged: 0, raf: 0, last: 0, popSeq: 0
+    drag: null, dragHandler: null, justDragged: 0, raf: 0, last: 0, popSeq: 0,
+    hist: "custom", histW: 0, histWobble: null
   };
 
   // ------------------------------------------------------------------ helpers
@@ -148,6 +149,89 @@
   function minutesFromKm(km, mph) { return (km / (Math.max(1, mph || 1) * MI_KM)) * 60; }
   // Path width: the EF rating's typical width, scaled by the Path width slider (25%-300%).
   function widthM(ef, pct) { var r = efRow(ef); return (r ? r.width_m : 300) * ((pct == null ? st.widthPct : pct) / 100); }
+  // ------------------------------------------------------------------ historical tornadoes
+  // Real tornadoes from tornado-history.js. Picking one loads its track (touchdown, towns, lift-off),
+  // rating, forward speed and real maximum width, then runs it. The tornado math is unchanged.
+  var YD_M = 0.9144;
+  function histList() { return root.GsaTornadoHistory || []; }
+  function histById(id) { var L = histList(); for (var i = 0; i < L.length; i += 1) if (L[i].id === id) return L[i]; return null; }
+  function curHist() { return st.hist && st.hist !== "custom" ? histById(st.hist) : null; }
+  // Width used on the map: the real maximum width for a historical tornado, otherwise the slider.
+  function curWidthM() { return curHist() && st.histW > 0 ? st.histW : widthM(st.ef); }
+  // Leave historical mode (keeps whatever is on the map); restores the wobble setting.
+  function leaveHist() {
+    if (!curHist()) return;
+    st.hist = "custom";
+    st.histW = 0;
+    if (st.histWobble != null) { st.wobble = st.histWobble; st.histWobble = null; }
+  }
+  function applyHist(id) {
+    var h = histById(id);
+    if (!h) {
+      var was = Boolean(curHist());
+      leaveHist();
+      if (was) { clearRun(); clearAim(); hideCard(); }
+      renderHud();
+      return false;
+    }
+    if (!st.data) { loadData().then(function () { if (st.on) applyHist(id); }); return false; }
+    if (st.histWobble == null) st.histWobble = st.wobble;
+    st.hist = h.id;
+    st.ef = h.ef;
+    st.mph = clamp(Math.round(h.mph), 5, 70);
+    st.heading = Math.round(h.heading / 5) * 5 % 360;
+    st.histW = h.widthYd * YD_M;
+    var r = efRow(h.ef);
+    st.widthPct = clamp(Math.round(st.histW / (r ? r.width_m : 300) * 100 / 5) * 5, 25, 300);
+    st.minutes = clamp(Math.round(h.minutes), MIN_MINUTES, MAX_MINUTES);
+    st.wobble = false; // follow the real route
+    clearRun();
+    clearAim();
+    hideCard();
+    st.hudClosed = false;
+    st.aim = { lon: h.lon, lat: h.lat };
+    st.via = h.route.slice(1).map(function (p) { return { lon: p[1], lat: p[0] }; });
+    st.pathDone = true;
+    drawAim();
+    runAtAim();
+    var info = $("tn-hist");
+    if (info) { try { info.scrollTop = 0; } catch (e) {} }
+    return true;
+  }
+  function histHtml(h) {
+    var f = function (k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; };
+    var wm = h.widthYd * YD_M;
+    return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      '<dl class="hz-facts tn-hist-facts">' +
+      f("Date", h.date + " · " + h.time) +
+      f("Route", h.places) +
+      f("Rating", h.rating) +
+      f("Peak winds", h.peak) +
+      f("Path", h.lengthMi + " mi (" + Math.round(h.lengthMi * MI_KM) + " km) long · up to " + fmtInt(h.widthYd) + " yd (" + (wm >= 1000 ? (wm / 1000).toFixed(1) + " km" : Math.round(wm) + " m") + ") wide") +
+      f("Forward speed", "About " + h.mph + " mph · on the ground about " + minutesText(h.minutes)) +
+      f("Deaths", fmtInt(h.deaths)) +
+      f("Injuries", fmtInt(h.injuries)) +
+      f("Damage", h.damage) +
+      "</dl>" +
+      '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
+      '<p class="hz-note">The map replays the real route with present-day population. Counts on the panel are the simulator estimate, not the historical toll.</p>';
+  }
+  function paintHist() {
+    if (!st.histDrop) return;
+    var h = curHist();
+    st.histDrop.render({
+      items: [{ id: "custom", name: "Custom", sub: "Pick your own spot and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+      selected: h ? h.id : "custom",
+      label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical tornadoes" }
+    });
+    var info = $("tn-hist");
+    if (info) {
+      info.hidden = !h;
+      var key = h ? h.id : "";
+      if (info.getAttribute("data-tn-hist") !== key) { info.setAttribute("data-tn-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
+    }
+  }
   // Track points with a slight natural wobble (a gentle sideways weave and heading drift).
   // A drawn path: touchdown, bend points and lift-off joined by a smooth (centripetal Catmull-Rom) curve.
   // Points are placed on a flat plane centred on the touchdown (azimuthal equidistant, so distances are true),
@@ -1048,7 +1132,7 @@
     if (o.via.length) o.minutes = clamp(tr.km / (o.mph * MI_KM) * 60, 0.5, 600);
     var run = {
       lon: o.lon, lat: o.lat, ef: o.ef, minutes: o.minutes, mph: o.mph, heading: o.heading, night: o.night, warned: o.warned, wobble: o.wobble,
-      drawn: o.via.length > 0, pts: tr.pts, km: tr.km, widthM: widthM(o.ef, o.widthPct), popStatus: "loading", chunks: null
+      drawn: o.via.length > 0, pts: tr.pts, km: tr.km, widthM: curHist() && st.histW > 0 ? st.histW : widthM(o.ef, o.widthPct), hist: st.hist, popStatus: "loading", chunks: null
     };
     audioStop();
     st.run = run;
@@ -1155,6 +1239,7 @@
     var g = groundAt(position);
     if (!g) return false;
     hideCard();
+    leaveHist();
     clearAim();
     st.lastClick = { t: now, x: position.x, y: position.y };
     st.aim = { lon: g.lon, lat: g.lat };
@@ -1277,6 +1362,9 @@
       '<button type="button" id="tn-close" class="pin-card-close" aria-label="Close">×</button></div>' +
       '<p class="effects-lede" id="tn-lede"></p>' +
       '<div class="tn-body" id="tn-body">' +
+      '  <p class="tn-label">Historical tornadoes</p>' +
+      '  <div id="tn-histpick" class="tn-hist-drop"></div>' +
+      '  <div class="tn-hist" id="tn-hist" hidden aria-live="polite"></div>' +
       '  <p class="tn-label">Strength (Enhanced Fujita scale)</p>' +
       '  <div class="hz-tabs tn-efs" id="tn-efs" role="group" aria-label="EF rating">' + efBtns + "</div>" +
       '  <p class="tn-ef-info" id="tn-ef-info"></p>' +
@@ -1345,19 +1433,26 @@
     lab.hidden = true;
     lab.setAttribute("aria-hidden", "true");
     host.appendChild(lab);
+    if (root.GsaSimUI && root.GsaSimUI.dropdown) {
+      st.histDrop = root.GsaSimUI.dropdown({
+        prefix: "tn-hist", host: $("tn-histpick"), placeholder: "Historical tornadoes", label: "Historical tornadoes",
+        onChoose: function (id) { applyHist(id); }
+      });
+    }
     $("tn-close").addEventListener("click", function () { st.hudClosed = true; renderHud(); });
     reopen.addEventListener("click", function () { st.hudClosed = false; hideCard(); renderHud(); });
     $("tn-card-close").addEventListener("click", hideCard);
     $("tn-efs").addEventListener("click", function (e) {
       var b = e.target.closest("[data-tn-ef]");
       if (!b) return;
+      leaveHist();
       st.ef = Number(b.getAttribute("data-tn-ef"));
       st.widthPct = 100;
       if (st.aim) drawAim();
       renderHud();
     });
     var range = function (id, key) {
-      $(id).addEventListener("input", function (e) { st[key] = Number(e.target.value); if (st.aim) drawAim(); renderHud(); });
+      $(id).addEventListener("input", function (e) { leaveHist(); st[key] = Number(e.target.value); if (st.aim) drawAim(); renderHud(); });
     };
     range("tn-wid", "widthPct");
     range("tn-min", "minutes");
@@ -1374,20 +1469,20 @@
       if (e.target.closest("[data-tn-retry]")) { retryPop(); return; }
       if (e.target.closest("[data-tn-method]")) { openMethod(); }
     });
-    $("tn-wobble").addEventListener("change", function (e) { st.wobble = e.target.checked; if (st.aim) drawAim(); });
+    $("tn-wobble").addEventListener("change", function (e) { leaveHist(); st.wobble = e.target.checked; if (st.aim) drawAim(); });
     $("tn-clouds").addEventListener("change", function (e) { st.clouds = e.target.checked; drawClouds(); });
     $("tn-go").addEventListener("click", function () { runAtAim(); });
     try { if (root.localStorage.getItem("gsa_tn_sound") === "0") setSound(false); } catch (e) {}
     $("tn-finish").addEventListener("click", finishPath);
     $("tn-undo").addEventListener("click", undoPoint);
-    $("tn-clearpath").addEventListener("click", function () { clearAim(); hideCard(); renderHud(); requestRender(); });
+    $("tn-clearpath").addEventListener("click", function () { leaveHist(); clearAim(); hideCard(); renderHud(); requestRender(); });
     $("tn-play").addEventListener("click", function () { if (st.playing) pause(); else play(); });
     $("tn-reset").addEventListener("click", function () { st.playing = false; audioStop(); seek(0); });
     var scrub = $("tn-scrub");
     scrub.addEventListener("pointerdown", function () { if (st.playing) pause(); });
     scrub.addEventListener("input", function () { if (st.playing) { st.playing = false; audioUpdate("pause"); } seek(Number(scrub.value) / 1000); });
     $("tn-results").addEventListener("click", openResults);
-    $("tn-clear").addEventListener("click", function () { clearRun(); clearAim(); hideCard(); renderHud(); });
+    $("tn-clear").addEventListener("click", function () { leaveHist(); clearRun(); clearAim(); hideCard(); renderHud(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("tn-card") && !$("tn-card").hidden) hideCard(); });
   }
 
@@ -1497,6 +1592,7 @@
       return;
     }
     $("tn-body").hidden = false;
+    paintHist();
     $("tn-lede").hidden = Boolean(st.run) || Boolean(st.aim);
     $("tn-lede").textContent = st.data.lede;
     var r = efRow(st.ef);
@@ -1507,7 +1603,7 @@
     });
     $("tn-ef-info").innerHTML = "<strong>EF" + st.ef + " · " + esc(r.wind) + "</strong> · typical path width " + esc(widthText(r.width_m)) + "<br><span>" + esc(r.damage) + "</span>";
     $("tn-wid").value = String(st.widthPct);
-    $("tn-wid-v").textContent = widthText(widthM(st.ef)) + (st.widthPct === 100 ? " · typical" : " · " + st.widthPct + "% of typical");
+    $("tn-wid-v").textContent = curHist() && st.histW > 0 ? widthText(st.histW) + " · real max width" : widthText(widthM(st.ef)) + (st.widthPct === 100 ? " · typical" : " · " + st.widthPct + "% of typical");
     var drawn = Boolean(st.aim && st.via.length);
     var drawnKm = drawn && st.aim.km ? st.aim.km : 0;
     var minsShown = drawn ? clamp(drawnKm / (st.mph * MI_KM) * 60, 0.5, 600) : st.minutes;
@@ -1521,8 +1617,8 @@
     $("tn-mph-v").textContent = st.mph + " mph (" + Math.round(st.mph * MI_KM) + " km/h)";
     $("tn-hdg-v").textContent = st.heading + "° toward " + compass(st.heading);
     var L = drawn && drawnKm ? drawnKm : lengthKm({ minutes: st.minutes, mph: st.mph });
-    var area = L * widthM(st.ef) / 1000;
-    $("tn-path").textContent = "Path: " + (L / MI_KM).toFixed(1) + " mi (" + L.toFixed(1) + " km) long × " + widthText(widthM(st.ef)) + " wide · " +
+    var area = L * curWidthM() / 1000;
+    $("tn-path").textContent = "Path: " + (L / MI_KM).toFixed(1) + " mi (" + L.toFixed(1) + " km) long × " + widthText(curWidthM()) + " wide · " +
       area.toFixed(area < 10 ? 2 : 1) + " km² (" + (area / 2.58999).toFixed(area < 10 ? 2 : 1) + " sq mi)";
     Array.prototype.forEach.call(hud.querySelectorAll("[data-tn-night]"), function (b) {
       var on = (b.getAttribute("data-tn-night") === "1") === st.night;
@@ -1547,7 +1643,7 @@
               : "Touchdown plus " + st.via.length + " point" + (st.via.length === 1 ? "" : "s") + " so far, " + (drawnKm / MI_KM).toFixed(1) + " mi. " + verb + " to add bend points. Double-" + vl + " or press Finish path to set lift-off.")
           : "Touchdown: " + placeText(st.aim.lon, st.aim.lat) + ". Drag the start handle to move the touchdown (the end stays put), or drag the end handle to set the path length and heading. Time on the ground follows that length. The slider also lengthens or shortens the path from the touchdown. " + verb + " again to draw a bending path (bend points, then double-" + vl + " to lift off).")
       : st.run
-        ? "Touchdown: " + placeText(st.run.lon, st.run.lat) + ". " + verb + " the path for full results, or " + vl + " somewhere else to start a new path."
+        ? (curHist() && st.run.hist === st.hist ? "Historical track: " + curHist().name + ", " + (st.run.km / MI_KM).toFixed(0) + " mi as drawn. " : "Touchdown: " + placeText(st.run.lon, st.run.lat) + ". ") + verb + " the path for full results, or " + vl + " somewhere else to start a new path."
         : verb + " the globe to set where the tornado touches down.";
     $("tn-finish").disabled = !(st.aim && st.via.length && !st.pathDone);
     $("tn-undo").disabled = !st.aim;
@@ -1678,6 +1774,7 @@
       loadData().then(function () { render(); }, function () { render(); });
     } else {
       st.on = false;
+      leaveHist();
       clearAim();
       clearRun();
       hideCard();
@@ -1711,6 +1808,7 @@
     undo: undoPoint,
     set: function (o) { Object.keys(o || {}).forEach(function (k) { if (k in st) st[k] = o[k]; }); if (st.aim) drawAim(); renderHud(); },
     run: runAtAim,
+    history: { list: histList, apply: applyHist, current: function () { return st.hist; } },
     seek: seek,
     play: play,
     pause: pause,
@@ -1740,7 +1838,7 @@
       var run = st.run;
       var c = run ? counts(run, st.t) : null;
       var full = run ? counts(run, 1) : null;
-      return { on: st.on, ef: st.ef, widthPct: st.widthPct, minutes: st.minutes, mph: st.mph, heading: st.heading, night: st.night, warned: st.warned, clouds: st.cloudEnts.length,
+      return { on: st.on, hist: st.hist, histW: st.histW, ef: st.ef, widthPct: st.widthPct, minutes: st.minutes, mph: st.mph, heading: st.heading, night: st.night, warned: st.warned, clouds: st.cloudEnts.length,
         aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat, end: st.aim.end } : null, via: st.via.length, pathDone: st.pathDone, aimKm: st.aim ? st.aim.km : null, t: st.t, playing: st.playing, speed: st.speed,
         run: run ? { km: run.km, widthM: run.widthM, popStatus: run.popStatus, chunks: run.chunks ? run.chunks.length : 0, now: c, full: full } : null,
         drawn: st.runEnts.length, data: Boolean(st.data), error: st.error,
