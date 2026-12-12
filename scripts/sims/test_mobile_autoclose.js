@@ -49,7 +49,7 @@ function fakeUi() {
 // 2. Every simulator that runs from a Run button folds the panel on phones, and only folds.
 const folds = {
   "asteroid-sim.js": "as", "flood-sim.js": "fl", "wildfire-sim.js": "wf",
-  "hurricane-sim.js": "hu", "volcano-sim.js": "vo", "dambreak-sim.js": "db"
+  "hurricane-sim.js": "hu", "volcano-sim.js": "vo", "dambreak-sim.js": "db", "earthquake-sim.js": "eq"
 };
 Object.keys(folds).forEach((f) => {
   const src = read(f);
