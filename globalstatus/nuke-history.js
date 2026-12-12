@@ -158,17 +158,17 @@
   // end is timed here and every run gets a fresh object URL so it always starts from frame 1.
   // To add a delivery system: add an entry to DELIVERY (files and the GIF's exact duration)
   // and list the weapon-list values that use it in WEAPON_DELIVERY. Nothing else changes.
-  var DELIVERY_V = "20261212nh2";
+  var DELIVERY_V = "20261212nh3";
   var DELIVERY = {
-    b29: { gif: "images/nuke-b29-flyover.gif", mp3: "sounds/nuke-b29-engine.mp3", ms: 12010, w: 640, h: 352, volume: 0.8 },
+    b29: { gif: "images/nuke-b29-flyover.gif", mp3: "sounds/nuke-b29-engine.mp3", ms: 12010, w: 640, h: 362, volume: 0.8 },
     icbm: { gif: "images/nuke-icbm-delivery.gif", mp3: "sounds/nuke-icbm-delivery.mp3", ms: 3000, w: 480, h: 270, volume: 0.8 },
-    // Aircraft: each GIF runs 4 frames = 2250 ms; each sound is a 2.25 s clip cut to match.
-    f16: { gif: "images/nuke-f16-delivery.gif", mp3: "sounds/nuke-f16-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 },
-    mirage2000: { gif: "images/nuke-mirage2000-delivery.gif", mp3: "sounds/nuke-mirage2000-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 },
-    b52: { gif: "images/nuke-b52-delivery.gif", mp3: "sounds/nuke-b52-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 },
-    b2: { gif: "images/nuke-b2-delivery.gif", mp3: "sounds/nuke-b2-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 },
-    b36: { gif: "images/nuke-b36-delivery.gif", mp3: "sounds/nuke-b36-delivery.mp3", ms: 2250, w: 520, h: 293, volume: 0.8 },
-    tu95: { gif: "images/nuke-tu95-delivery.gif", mp3: "sounds/nuke-tu95-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 }
+    // Aircraft: each GIF is a 640x360, 56-frame top-down level pass = 2250 ms; each sound is a 2.25 s clip cut to match.
+    f16: { gif: "images/nuke-f16-delivery.gif", mp3: "sounds/nuke-f16-delivery.mp3", ms: 2250, w: 640, h: 360, volume: 0.8 },
+    mirage2000: { gif: "images/nuke-mirage2000-delivery.gif", mp3: "sounds/nuke-mirage2000-delivery.mp3", ms: 2250, w: 640, h: 360, volume: 0.8 },
+    b52: { gif: "images/nuke-b52-delivery.gif", mp3: "sounds/nuke-b52-delivery.mp3", ms: 2250, w: 640, h: 360, volume: 0.8 },
+    b2: { gif: "images/nuke-b2-delivery.gif", mp3: "sounds/nuke-b2-delivery.mp3", ms: 2250, w: 640, h: 360, volume: 0.8 },
+    b36: { gif: "images/nuke-b36-delivery.gif", mp3: "sounds/nuke-b36-delivery.mp3", ms: 2250, w: 640, h: 360, volume: 0.8 },
+    tu95: { gif: "images/nuke-tu95-delivery.gif", mp3: "sounds/nuke-tu95-delivery.mp3", ms: 2250, w: 640, h: 360, volume: 0.8 }
   };
   var WEAPON_DELIVERY = {
     "little-boy": "b29", "fat-man": "b29",
