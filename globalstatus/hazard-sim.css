@@ -20,6 +20,8 @@
    the Asteroid 140 M size picker under Historical Impacts) draws on top of the open menu. */
 .hz-drop:has(> .hz-drop-btn[aria-expanded="true"]),
 .hz-drop.is-open { z-index: 60; }
+/* Nuke Simulator: the Historical Detonations picker opens over the weapon picker below it. */
+#effects-hud .nh-wrap:has(.hz-drop.is-open) { position: relative; z-index: 60; }
 /* Timeline length pickers sit in positioned wrappers; raise the wrapper that holds the open picker. */
 .sim-tl-n:has(.hz-drop-btn[aria-expanded="true"]),
 .sim-tl-u:has(.hz-drop-btn[aria-expanded="true"]) { z-index: 60; }
