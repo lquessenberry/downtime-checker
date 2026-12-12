@@ -150,25 +150,37 @@
       v.camera.flyTo({ destination: Cz.Rectangle.fromDegrees(w, s, e, n), duration: 2.2, complete: done, cancel: done });
     } catch (err) { done(); }
   }
-  // ---- B-29 flyover (Hiroshima and Nagasaki only) --------------------------------
-  // After the map reaches the hypocenter the B-29 GIF plays once over the target with the
-  // engine sound. When the GIF's full run (B29.ms) ends, the GIF is removed, the engine sound
-  // is stopped and reset, and the simulator's own launch (alarm, blast GIF, rings) takes over.
-  // Custom launches never go through here. A browser loops a GIF forever, so the end is timed
-  // here and every run gets a fresh object URL so it always starts from frame 1.
-  var B29 = { gif: "images/nuke-b29-flyover.gif", mp3: "sounds/nuke-b29-engine.mp3", ms: 12010, w: 640, h: 352, v: "20261212nh2" };
+  // ---- Delivery animations (B-29, ICBM) ------------------------------------------
+  // A delivery system is a GIF and a sound that play once over the target before the simulator's
+  // own launch. When the GIF's full run (ms) ends the GIF is removed, its sound is stopped and
+  // reset, and the simulator launches right then: the explosion sound and the blast GIF start
+  // together (the siren is skipped for these weapons). A browser loops a GIF forever, so the
+  // end is timed here and every run gets a fresh object URL so it always starts from frame 1.
+  // To add a delivery system: add an entry to DELIVERY (files and the GIF's exact duration)
+  // and list the weapon-list values that use it in WEAPON_DELIVERY. Nothing else changes.
+  var DELIVERY_V = "20261212nh2";
+  var DELIVERY = {
+    b29: { gif: "images/nuke-b29-flyover.gif", mp3: "sounds/nuke-b29-engine.mp3", ms: 12010, w: 640, h: 352, volume: 0.8 },
+    icbm: { gif: "images/nuke-icbm-delivery.gif", mp3: "sounds/nuke-icbm-delivery.mp3", ms: 3000, w: 480, h: 270, volume: 0.8 }
+  };
+  var WEAPON_DELIVERY = {
+    "little-boy": "b29", "fat-man": "b29",
+    w87: "icbm", w78: "icbm", topol: "icbm", w59: "icbm", df4: "icbm", df5: "icbm", w53: "icbm"
+  };
   var fo = null;
-  var b29Blob = null, b29Loading = null, b29Failed = false, b29Runs = 0;
-  function loadB29() {
-    if (b29Blob || b29Failed) return Promise.resolve(b29Blob);
-    if (b29Loading) return b29Loading;
-    if (typeof root.fetch !== "function" || !root.URL || !root.URL.createObjectURL) { b29Failed = true; return Promise.resolve(null); }
-    b29Loading = root.fetch(B29.gif + "?v=" + B29.v).then(function (r) {
+  var dcache = {}, druns = 0;
+  function loadDelivery(id) {
+    var d = DELIVERY[id], c = dcache[id] || (dcache[id] = { blob: null, loading: null, failed: false });
+    if (!d || c.blob || c.failed) return Promise.resolve(c.blob);
+    if (c.loading) return c.loading;
+    if (typeof root.fetch !== "function" || !root.URL || !root.URL.createObjectURL) { c.failed = true; return Promise.resolve(null); }
+    c.loading = root.fetch(d.gif + "?v=" + DELIVERY_V).then(function (r) {
       if (!r.ok) throw new Error("GIF " + r.status);
       return r.blob();
-    }).then(function (b) { b29Blob = b; return b; }).catch(function () { b29Failed = true; return null; }).then(function (b) { b29Loading = null; return b; });
-    return b29Loading;
+    }).then(function (b) { c.blob = b; return b; }).catch(function () { c.failed = true; return null; }).then(function (b) { c.loading = null; return b; });
+    return c.loading;
   }
+  function preloadDelivery() { Object.keys(DELIVERY).forEach(loadDelivery); }
   function stopAudio(a) {
     if (!a) return;
     try { a.pause(); } catch (err) {}
@@ -209,8 +221,9 @@
     try { pos = Cz.SceneTransforms.worldToWindowCoordinates(v.scene, Cz.Cartesian3.fromDegrees(f.site[1], f.site[0])); } catch (err) { pos = null; }
     if (!pos || !isFinite(pos.x) || !isFinite(pos.y)) { f.img.style.visibility = "hidden"; return; }
     var rect = v.scene.canvas.getBoundingClientRect();
-    var w = Math.round(Math.min(B29.w, rect.width * 0.92));
-    var hh = Math.round(w * B29.h / B29.w);
+    var d = f.sys;
+    var w = Math.round(Math.min(d.w, rect.width * 0.92));
+    var hh = Math.round(w * d.h / d.w);
     f.img.style.width = w + "px";
     f.img.style.height = hh + "px";
     f.img.style.left = Math.round(rect.left + pos.x - w / 2) + "px";
@@ -230,33 +243,33 @@
     if (gone || f.seq !== st.seq) { cancelFlyover(); return; }
     if (muted() && f.audio && !f.audio.paused) stopAudio(f.audio);
   }
-  // t: { site: [lat, lon], seq, aim (set the ground zero first), ok() (still wanted), go() (the launch) }
+  // t: { sys (DELIVERY id), site: [lat, lon], seq, aim (set the ground zero first), ok() (still wanted), go() (the launch) }
   function startFlyover(t) {
     cancelFlyover();
-    var e = E();
-    if (!e) return false;
+    var e = E(), sys = DELIVERY[t.sys];
+    if (!e || !sys) return false;
     if (typeof e.isLaunching === "function" && e.isLaunching() && typeof e.cancelLaunch === "function") e.cancelLaunch();
-    var f = fo = { site: t.site, seq: t.seq, ok: t.ok, go: t.go, img: null, audio: null, url: "", timer: 0, loadTimer: 0, watch: 0, unpost: null, started: false };
-    b29Runs += 1;
-    var run = b29Runs;
+    var f = fo = { sys: sys, site: t.site, seq: t.seq, ok: t.ok, go: t.go, img: null, audio: null, url: "", timer: 0, loadTimer: 0, watch: 0, unpost: null, started: false };
+    druns += 1;
+    var run = druns;
     if (t.aim) e.setGroundZero(t.site[1], t.site[0]);
     try {
       if (typeof root.Audio === "function") {
-        f.audio = new root.Audio(B29.mp3 + "?v=" + B29.v);
+        f.audio = new root.Audio(sys.mp3 + "?v=" + DELIVERY_V);
         f.audio.preload = "auto";
         f.audio.loop = false;
-        f.audio.volume = 0.8;
+        f.audio.volume = sys.volume;
       }
     } catch (err) { f.audio = null; }
     f.watch = setInterval(function () { watchFlyover(f); }, 200);
     // A GIF that has not loaded in 8 s is skipped: go straight to the blast.
     f.loadTimer = setTimeout(function () { finishFlyover(f); }, 8000);
-    loadB29().then(function (blob) {
+    loadDelivery(t.sys).then(function (blob) {
       if (fo !== f) return;
       var img = document.createElement("img");
       img.alt = "";
       img.setAttribute("aria-hidden", "true");
-      img.className = "nh-b29";
+      img.className = "nh-delivery nh-delivery-" + t.sys;
       img.draggable = false;
       var sty = img.style;
       sty.position = "fixed"; sty.left = "0px"; sty.top = "0px"; sty.zIndex = "17"; sty.maxWidth = "none";
@@ -273,38 +286,40 @@
         if (f.audio && !muted()) {
           try { var pr = f.audio.play(); if (pr && typeof pr.catch === "function") pr.catch(function () {}); } catch (err) {}
         }
-        f.timer = setTimeout(function () { finishFlyover(f); }, B29.ms);
+        f.timer = setTimeout(function () { finishFlyover(f); }, sys.ms);
       };
       img.onerror = function () { finishFlyover(f); };
       f.img = img;
-      f.url = blob ? root.URL.createObjectURL(blob) : B29.gif + "?v=" + B29.v + "&play=" + run;
+      f.url = blob ? root.URL.createObjectURL(blob) : sys.gif + "?v=" + DELIVERY_V + "&play=" + run;
       document.body.appendChild(img);
       img.src = f.url;
     });
     return true;
   }
-  // Little Boy and Fat Man picked in the normal weapon list also fly the B-29 in over the target
-  // before the simulator's own launch. Same rule as the weapon list's label: the weapon is
-  // selected and the yield box still holds its value.
-  var BOMBS = { "little-boy": 1, "fat-man": 1 };
-  function bombSelected() {
+  // Any weapon listed in WEAPON_DELIVERY picked in the normal weapon list gets its delivery
+  // animation over the target before the simulator's own launch. Same rule as the weapon list's
+  // label: the weapon is selected and the yield box still holds its value.
+  function selectedDelivery() {
     var sel = $("effects-weapon"), y = $("effects-yield"), u = $("effects-unit");
-    if (!sel || !y || !u || !sel.options) return false;
+    if (!sel || !y || !u || !sel.options) return "";
     var opt = sel.options[sel.selectedIndex];
-    if (!opt || !BOMBS[opt.value]) return false;
-    return opt.getAttribute("data-amount") === String(y.value).trim() && opt.getAttribute("data-unit") === String(u.value);
+    var id = opt ? WEAPON_DELIVERY[opt.value] : "";
+    if (!id || !DELIVERY[id]) return "";
+    return opt.getAttribute("data-amount") === String(y.value).trim() && opt.getAttribute("data-unit") === String(u.value) ? id : "";
   }
+  function bombSelected() { return selectedDelivery() !== ""; }
   function startBombFlyover() {
     var e = E(), gz = e && typeof e.getGroundZero === "function" ? e.getGroundZero() : null;
     if (!gz) return false;
-    var site = [gz.lat, gz.lon], seq = st.seq;
+    var site = [gz.lat, gz.lon], seq = st.seq, sys = selectedDelivery();
+    if (!sys) return false;
     return startFlyover({
-      site: site, seq: seq, aim: false,
+      sys: sys, site: site, seq: seq, aim: false,
       ok: function () { var g = e.getGroundZero(); return seq === st.seq && Boolean(g) && samePlace(g, { site: site }); },
       go: function () { submitNoSiren(e); }
     });
   }
-  // Little Boy and Fat Man have the B-29 engine instead of the siren: the simulator's own launch
+  // Weapons with a delivery animation have its sound instead of the siren: the simulator's own launch
   // is started with its alarm treated as unavailable, so it goes straight to the explosion sound
   // and the blast GIF at the same moment the flyover ends. The real alarm audio is put back
   // right after, so every other weapon keeps its siren.
@@ -339,11 +354,11 @@
     paint();
     var info = $("nh-hist");
     if (info) { try { info.scrollTop = 0; } catch (err) {} }
-    loadB29();
+    preloadDelivery();
     fly(h, function () {
       if (seq !== st.seq || !cur()) return;
       if (!startFlyover({
-        site: h.site, seq: seq, aim: true,
+        sys: h.system || "b29", site: h.site, seq: seq, aim: true,
         ok: function () { return seq === st.seq && cur() === h; },
         go: function () { launch(h); }
       })) launch(h);
@@ -371,7 +386,7 @@
       st.drop = root.GsaSimUI.dropdown({
         prefix: "nh-hist", host: $("nh-pick"), placeholder: "Historical detonations", label: "Historical detonations",
         onChoose: function (id) { apply(id); },
-        onOpen: function (on) { if (on) loadB29(); }
+        onOpen: function (on) { if (on) preloadDelivery(); }
       });
     }
     wrap.addEventListener("click", function (ev) {
@@ -403,7 +418,7 @@
         if (gz && !samePlace(gz, h)) leave();
       }, 0);
     });
-    // Launch Nuke with Little Boy or Fat Man selected: B-29 flyover first, then the normal launch.
+    // Launch Nuke with a delivery-system weapon selected (Little Boy, Fat Man, the ICBM warheads): its animation first, then the normal launch.
     // Every other weapon, yield or burst goes straight through, untouched.
     document.addEventListener("submit", function (ev) {
       var t = ev.target;
@@ -435,7 +450,7 @@
     }
     paint();
   }
-  api.flyover = { active: function () { return Boolean(fo); }, cancel: cancelFlyover, ms: B29.ms, gif: B29.gif, mp3: B29.mp3, bombSelected: bombSelected };
+  api.flyover = { active: function () { return Boolean(fo); }, cancel: cancelFlyover, ms: DELIVERY.b29.ms, gif: DELIVERY.b29.gif, mp3: DELIVERY.b29.mp3, systems: DELIVERY, weapons: WEAPON_DELIVERY, bombSelected: bombSelected, selectedDelivery: selectedDelivery };
   api.apply = apply;
   api.leave = leave;
   api.current = cur;

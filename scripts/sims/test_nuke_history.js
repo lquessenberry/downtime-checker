@@ -112,6 +112,26 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
   assert.ok(src.includes("ms: 12010"), "flyover timed to the GIF's full duration");
   assert.ok(src.includes('gif: "images/nuke-b29-flyover.gif"') && src.includes('mp3: "sounds/nuke-b29-engine.mp3"'), "asset paths");
   assert.ok(!/loop\s*=\s*true/.test(src), "engine sound never loops");
+  // ICBM delivery: 480x270, 5 frames, 3000 ms; its sound is a real MP3 shorter than the GIF.
+  const ig = fs.readFileSync(path.join(G, "images/nuke-icbm-delivery.gif"));
+  const im = fs.readFileSync(path.join(G, "sounds/nuke-icbm-delivery.mp3"));
+  assert.strictEqual(ig.toString("ascii", 0, 6), "GIF89a", "ICBM GIF header");
+  assert.strictEqual(ig.readUInt16LE(6), 480, "ICBM GIF width");
+  assert.strictEqual(ig.readUInt16LE(8), 270, "ICBM GIF height");
+  let it = 0, ifr = 0;
+  for (let i = 0; i < ig.length - 7; i += 1) {
+    if (ig[i] === 0x21 && ig[i + 1] === 0xf9 && ig[i + 2] === 4) { it += ig.readUInt16LE(i + 4) * 10; ifr += 1; }
+  }
+  assert.strictEqual(ifr, 5, "ICBM GIF frame count");
+  assert.strictEqual(it, 3000, "ICBM GIF total duration in ms");
+  assert.ok(im.length > 10000 && (im.toString("ascii", 0, 3) === "ID3" || (im[0] === 0xff && (im[1] & 0xe0) === 0xe0)), "ICBM MP3 header");
+  assert.ok(src.includes("ms: 3000") && src.includes('gif: "images/nuke-icbm-delivery.gif"') && src.includes('mp3: "sounds/nuke-icbm-delivery.mp3"'), "ICBM timed to its GIF and its asset paths");
+  // Every delivery weapon is a real option in the weapon list, with the yield the page ships.
+  for (const w of ["little-boy", "fat-man", "w87", "w78", "topol", "w59", "df4", "df5", "w53"]) {
+    assert.ok(html.includes('<option value="' + w + '" data-amount="'), "weapon option " + w);
+    assert.ok(src.includes('"' + w + '": "') || src.includes(" " + w + ': "icbm"'), "delivery mapping for " + w);
+  }
+  assert.ok(!src.includes('"castle-bravo": "') && !src.includes('w76: "') && !src.includes('"w76": "'), "other weapons have no delivery system");
 }
 
 // Regression + flyover: Hiroshima -> Nagasaki -> Hiroshima with a virtual clock and a fake page.
@@ -128,7 +148,7 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
   for (const id of ["effects-hud", "effects-calc", "effects-weapon", "effects-yield", "effects-unit", "effects-burst", "effects-presets", "effects-results", "effects-impact"]) els[id] = mkEl("div");
   els["effects-calc"].parentNode = els["effects-hud"];
   const opt = (value, amount, unit) => ({ value, getAttribute: (k) => (k === "data-amount" ? amount : k === "data-unit" ? unit : null) });
-  els["effects-weapon"].options = [opt("", null, null), opt("little-boy", "15", "1"), opt("fat-man", "20", "1"), opt("w76", "100", "1")];
+  els["effects-weapon"].options = [opt("", null, null), opt("little-boy", "15", "1"), opt("fat-man", "20", "1"), opt("w76", "100", "1"), opt("w87", "300", "1"), opt("w78", "350", "1"), opt("topol", "800", "1"), opt("w59", "1", "1000"), opt("df4", "3.3", "1000"), opt("df5", "5", "1000"), opt("w53", "9", "1000"), opt("castle-bravo", "15", "1000")];
   els["effects-weapon"].selectedIndex = 0;
   els["effects-yield"].value = "15"; els["effects-unit"].value = "1";
   const body = mkEl("body");
@@ -189,7 +209,7 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
   const docEvent = (type, ev) => { for (const f of docHandlers[type] || []) f(ev); };
   const docClick = (tag) => docEvent("click", { target: { tagName: tag } });
   const finishFly = async () => { const d = flyDone; flyDone = null; if (d) d(); await advance(1); };
-  const gifImg = () => body.children.find((c) => c.className === "nh-b29") || null;
+  const gifImg = () => body.children.find((c) => /^nh-delivery /.test(c.className)) || null;
   const gifLoaded = async () => { const i = gifImg(); assert.ok(i, "B-29 GIF is on the page"); i.onload(); await advance(1); };
   const NH = win.GsaNukeHistory;
   const playing = () => audios.filter((a) => !a.paused).length;
@@ -290,7 +310,7 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
 
     // --- Little Boy / Fat Man from the normal weapon list, detonated on any map target.
     const submitEv = () => { const ev = { target: { id: "effects-calc" }, prevented: false, preventDefault() { this.prevented = true; }, stopImmediatePropagation() {} }; docEvent("submit", ev); return ev; };
-    const setWeapon = (i, yieldVal) => { els["effects-weapon"].selectedIndex = i; els["effects-yield"].value = yieldVal; els["effects-unit"].value = "1"; };
+    const setWeapon = (i, yieldVal, unit) => { els["effects-weapon"].selectedIndex = i; els["effects-yield"].value = yieldVal; els["effects-unit"].value = unit || "1"; };
     const subs0 = () => sim.submits.length;
     sim.gz = { lat: 40.0, lon: -100.0 };
     // No weapon / other weapons: straight through, untouched.
@@ -318,7 +338,7 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     submitEv(); await advance(1); await gifLoaded();
     await advance(3000); submitEv(); await advance(1); await gifLoaded();
     assert.strictEqual(playing(), 1, "a second Launch restarts with one engine sound");
-    assert.strictEqual(body.children.filter((c) => c.className === "nh-b29").length, 1, "one GIF only");
+    assert.strictEqual(body.children.filter((c) => /^nh-delivery /.test(c.className)).length, 1, "one GIF only");
     await advance(12011);
     assert.strictEqual(subs0(), before + 1, "one blast after the restarted flyover"); assert.strictEqual(playing(), 0);
     assert.strictEqual(sim.sirenSkipped[before], true, "Fat Man: siren skipped");
@@ -346,11 +366,58 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     setWeapon(1, "15");
     assert.strictEqual(subs0(), before);
 
+    // --- ICBM delivery: the seven ICBM warheads, anywhere on the map. Same sequence and rules.
+    const W = { w87: [4, "300", "1"], w78: [5, "350", "1"], topol: [6, "800", "1"], w59: [7, "1", "1000"], df4: [8, "3.3", "1000"], df5: [9, "5", "1000"], w53: [10, "9", "1000"] };
+    const lastAudio = () => audios[audios.length - 1];
+    for (const [name, [idx, yv, un]] of Object.entries(W)) {
+      sim.gz = { lat: 51.0, lon: 10.0 }; setWeapon(idx, yv, un);
+      assert.strictEqual(NH.flyover.selectedDelivery(), "icbm", name + " uses the ICBM delivery");
+      before = subs0(); ev = submitEv();
+      assert.ok(ev.prevented && NH.flyover.active(), name + " launch is held for the ICBM");
+      await advance(1); await gifLoaded();
+      assert.strictEqual(gifImg().className, "nh-delivery nh-delivery-icbm", name + " ICBM GIF");
+      assert.ok(/nuke-icbm-delivery\.mp3/.test(lastAudio().src) && !lastAudio().paused, name + " ICBM sound plays");
+      assert.strictEqual(playing(), 1, name + " only the ICBM sound");
+      assert.strictEqual(subs0(), before, name + " no blast during the ICBM animation");
+      await advance(2990);
+      assert.ok(gifImg() && playing() === 1 && subs0() === before, name + " still on 10 ms before the GIF ends");
+      await advance(15);
+      assert.strictEqual(gifImg(), null, name + " GIF removed at 3000 ms");
+      assert.strictEqual(playing(), 0, name + " ICBM sound stopped"); assert.strictEqual(lastAudio().currentTime, 0);
+      assert.strictEqual(subs0(), before + 1, name + " detonation right away");
+      assert.strictEqual(sim.sirenSkipped[before], true, name + " siren skipped");
+      assert.deepStrictEqual(sim.submits[before].slice(0, 2), [51.0, 10.0], name + " at the target");
+    }
+    assert.strictEqual(sounds.alarm, REAL_ALARM, "siren restored after the ICBM launches");
+    // ICBM cancel paths: Clear, weapon switch, new detonation, closing.
+    sim.gz = { lat: 51.0, lon: 10.0 }; setWeapon(4, "300"); before = subs0();
+    submitEv(); await advance(1); await gifLoaded(); win.GsaEffectsRadius.clear(); await advance(250);
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "Clear stops the ICBM sound");
+    await advance(5000); assert.strictEqual(subs0(), before, "Clear: no ICBM blast");
+    sim.gz = { lat: 51.0, lon: 10.0 }; setWeapon(4, "300"); submitEv(); await advance(1); await gifLoaded();
+    setWeapon(2, "20"); for (const f of els["effects-weapon"].handlers.change || []) f();
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "switching weapon stops the ICBM sound");
+    await advance(5000); assert.strictEqual(subs0(), before, "switched: no blast");
+    sim.gz = { lat: 51.0, lon: 10.0 }; setWeapon(4, "300"); submitEv(); await advance(1); await gifLoaded();
+    await advance(1000); sim.gz = { lat: 52.0, lon: 11.0 }; submitEv(); await advance(1); await gifLoaded();
+    assert.strictEqual(playing(), 1, "new detonation restarts with one ICBM sound");
+    assert.strictEqual(body.children.filter((c) => /^nh-delivery /.test(c.className)).length, 1, "one GIF only");
+    await advance(3015); assert.strictEqual(subs0(), before + 1, "one blast for the restarted ICBM"); assert.strictEqual(playing(), 0);
+    // A historical preset in between uses the B-29, not the ICBM.
+    NH.apply("nagasaki"); await finishFly(); assert.ok(/nh-delivery-b29/.test(gifImg().className), "historical presets keep the B-29");
+    NH.leave(); await advance(250); assert.strictEqual(gifImg(), null);
+    // Castle Bravo and W-76: no delivery animation, siren untouched.
+    for (const [idx, yv, un] of [[11, "15", "1000"], [3, "100", "1"]]) {
+      sim.gz = { lat: 51.0, lon: 10.0 }; setWeapon(idx, yv, un);
+      assert.strictEqual(NH.flyover.selectedDelivery(), "", "no delivery system for option " + idx);
+      ev = submitEv(); assert.ok(!ev.prevented && !NH.flyover.active(), "option " + idx + " goes straight through");
+    }
+
     // --- A real map tap elsewhere still leaves historical mode.
     sim.gz = { lat: 35.0, lon: 139.0 }; docClick("CANVAS"); await advance(5);
     assert.strictEqual(NH.current(), null, "map tap elsewhere leaves historical mode");
     // Custom launches never touch the flyover.
     assert.strictEqual(NH.flyover.active(), false);
-    console.log("nuke history flyover + switch checks passed (Hiroshima -> Nagasaki -> Hiroshima, 12010 ms GIF, engine stops, cancel paths)");
+    console.log("nuke history flyover + switch checks passed (Hiroshima -> Nagasaki -> Hiroshima, 12010 ms B-29 GIF, 3000 ms ICBM GIF x7 weapons, sounds stop, siren skipped, cancel paths)");
   })().catch((e) => { console.error(e); process.exit(1); });
 }
