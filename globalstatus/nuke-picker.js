@@ -35,7 +35,51 @@
     return !item || item.details_pending;
   }
 
-  // Country, year, and yield already stored on the card. Pending cards have no country or year.
+  // Delivery method shown at the end of every weapon's dropdown description line.
+  // Weapons with a delivery animation (nuke-history.js WEAPON_DELIVERY) use that animation's
+  // system; every other weapon uses its real historical delivery method or test setup.
+  var DELIVERY_METHOD = {
+    "davy-crockett": "Recoilless rifle",
+    "crude-terrorist": "Truck / covert",
+    "b61-mod3": "F-16",
+    "nk-2006": "Underground test",
+    "nk-2009": "Underground test",
+    "nk-2013": "Underground test",
+    "improvised-heu": "Truck / covert",
+    "little-boy": "B-29",
+    "gadget": "Test tower",
+    "fat-man": "B-29",
+    "pakistan": "F-16",
+    "india": "Mirage 2000",
+    "w76": "SLBM",
+    "nk-2017": "Underground test",
+    "w80": "B-52",
+    "w87": "ICBM",
+    "tn8081": "Mirage 2000",
+    "b61-mod7": "B-2",
+    "w78": "ICBM",
+    "w88": "SLBM",
+    "ivy-king": "B-36",
+    "topol": "ICBM",
+    "w59": "ICBM",
+    "b83": "B-2",
+    "r12": "MRBM",
+    "df4": "ICBM",
+    "w39": "Bomber / missile",
+    "df5": "ICBM",
+    "w53": "ICBM",
+    "ivy-mike": "Surface test",
+    "castle-bravo": "Surface test",
+    "tsar-tested": "Tu-95",
+    "tsar-designed": "Tu-95"
+  };
+  function deliveryMethod(item) {
+    if (!item) return "";
+    return Object.prototype.hasOwnProperty.call(DELIVERY_METHOD, item.id) ? DELIVERY_METHOD[item.id] : "";
+  }
+
+  // Country, year, and yield already stored on the card, then the delivery method.
+  // Pending cards have no country or year.
   function optionMeta(item) {
     if (!item) return "";
     var parts = [];
@@ -46,6 +90,8 @@
       if (year != null && year !== "") parts.push(String(year));
     }
     if (item.yield_label) parts.push(String(item.yield_label));
+    var delivery = deliveryMethod(item);
+    if (delivery) parts.push(delivery);
     return parts.join(" · ");
   }
 
@@ -307,6 +353,7 @@
     version: VERSION,
     start: start,
     items: function () { return items.slice(); },
+    deliveryMethod: deliveryMethod,
     selected: function () { return selected; }
   };
 
