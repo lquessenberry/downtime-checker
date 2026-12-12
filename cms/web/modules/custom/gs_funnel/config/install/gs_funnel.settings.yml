@@ -1,0 +1,89 @@
+base_url: ''
+min_gap_hours: 24
+max_attempts: 5
+postal_footer: ''
+footer: |-
+  You are getting this because you asked for Global Status updates on our site. [Unsubscribe]({{ unsubscribe_url }}) any time.
+
+  {{ postal_footer }}
+simulators: |-
+  Nuke Simulator, with Hiroshima and Nagasaki history | /l/nuclear | Published yields and damage rings. A schematic, not a forecast.
+  Tornado, hurricane, wildfire, flood and earthquake simulators | app: | Replay a historic event with photos and sound, or set your own.
+  Disease and outbreak simulator | app: | Watch a historic pandemic spread across a grid.
+  Asteroid impact simulator | app: | Historic impact presets with a crater left on the map.
+tools: |-
+  Live map demo | /demo/live-map | Everything live on one map.
+  Outages scan | /demo/outages | Replay the latest service check, power feeds and internet signals.
+  Hazards sweep | /demo/hazards | Rivers, coastal flooding, fires and weather alerts.
+  Skies sweep | /demo/skies | Aircraft, GPS interference and airport delays.
+  # Add single-purpose tool pages here as they ship, for example:
+  # Population within a radius | /tools/population-within-radius | Who lives inside a circle.
+emails:
+  step1:
+    delay_days: 0
+    subject: 'Welcome to Global Status: your quick-start'
+    preheader: 'Your live globe, your demo, and the layers worth turning on first.'
+    body: |-
+      Hi there,
+
+      Thanks for joining Global Status. It puts live hazards, outages, aircraft, space and historic simulators on one globe, so you can see what is happening and what it means for you.
+
+      We matched this to what you told us about: **{{ persona_name }}**.
+
+      ## Start here
+      {{ quickstart_links }}
+
+      ## Layers worth turning on first
+      {{ top_layers }}
+
+      Every layer is credited to its source, and the simulators are for learning, not forecasts.
+
+      In two days we will show you the simulators and the one-purpose geo tools. Questions? [Ask us]({{ support_url }}).
+
+      Global Status
+  step2:
+    delay_days: 2
+    subject: 'Run a disaster, then map it'
+    preheader: 'Interactive simulators and one-purpose geo tools, one minute each.'
+    body: |-
+      Hi there,
+
+      Global Status is more than a live map. Two things people use most:
+
+      ## Interactive simulators
+      {{ simulator_links }}
+
+      Each one is built from published figures and credited. They are for learning and planning, not forecasts.
+
+      ## Single-purpose geo tools and demos
+      {{ tool_links }}
+
+      Pick one, use it for a minute, and the full globe is one tap away: [Open the live globe]({{ globe_url }}).
+
+      In a few days: what Member adds, and where the community hangs out.
+
+      Global Status
+  step3:
+    delay_days: 5
+    subject: 'Go ad-free with Member, and meet the community'
+    preheader: 'Every layer and simulator with no ads, plus the wiki and PyrateRadio guides.'
+    body: |-
+      Hi there,
+
+      The free globe stays free. Member is for people who use it every day:
+
+      - Every layer and every simulator
+      - No ads
+      - Alerts near you
+
+      [See Member plans and the trial]({{ pricing_url }})
+
+      ## Wiki and community
+      - [Global Status wiki]({{ wiki_url }}): how the data works, with sources and credits.
+      - [PyrateRadio wiki]({{ pyrateradio_url }}): band, free-to-air and peer-to-peer radio guides.
+      - [Help articles]({{ help_url }})
+      - [Ask us a question or suggest a layer]({{ support_url }})
+
+      Thanks for being here.
+
+      Global Status

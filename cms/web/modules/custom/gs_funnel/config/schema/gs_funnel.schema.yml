@@ -1,0 +1,52 @@
+gs_funnel.settings:
+  type: config_object
+  label: 'Global Status funnel settings'
+  mapping:
+    base_url:
+      type: string
+      label: 'Public site URL for email links'
+    min_gap_hours:
+      type: integer
+      label: 'Minimum hours between two welcome emails'
+    max_attempts:
+      type: integer
+      label: 'Send attempts before a lead is marked failed'
+    postal_footer:
+      type: text
+      label: 'Postal address line for the email footer'
+    footer:
+      type: text
+      label: 'Footer added to every welcome email'
+    simulators:
+      type: text
+      label: 'Simulator spotlight lines'
+    tools:
+      type: text
+      label: 'Geo tool spotlight lines'
+    emails:
+      type: mapping
+      label: 'Welcome emails'
+      mapping:
+        step1:
+          type: gs_funnel.email
+        step2:
+          type: gs_funnel.email
+        step3:
+          type: gs_funnel.email
+
+gs_funnel.email:
+  type: mapping
+  label: 'One welcome email'
+  mapping:
+    delay_days:
+      type: integer
+      label: 'Days after sign-up'
+    subject:
+      type: label
+      label: 'Subject'
+    preheader:
+      type: label
+      label: 'Preview text'
+    body:
+      type: text
+      label: 'Body'

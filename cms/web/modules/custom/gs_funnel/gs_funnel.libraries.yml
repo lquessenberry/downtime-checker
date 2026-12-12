@@ -1,0 +1,6 @@
+capture:
+  css:
+    theme:
+      css/funnel.css: {}
+  js:
+    js/funnel.js: {}

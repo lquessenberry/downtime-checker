@@ -1,0 +1,5 @@
+gs_funnel.settings:
+  title: 'Funnel and welcome emails'
+  description: 'Edit the three welcome emails, the spotlight lists and the footer. Shows whether Resend is in dry-run mode.'
+  route_name: gs_funnel.settings
+  parent: system.admin_config_services

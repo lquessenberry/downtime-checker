@@ -15,3 +15,7 @@ upload_dirs:
 web_environment:
   # Read by the poller/app sync job, never committed with a value.
   - GS_CMS_PUBLIC_URL=https://globalstatus-cms.ddev.site
+  # Funnel welcome emails: absolute links in local mail previews, and dry run
+  # (log only, never send) unless someone sets this to 0 on purpose.
+  - GS_FUNNEL_BASE_URL=http://globalstatus-cms.ddev.site
+  - GS_RESEND_DRY_RUN=1
