@@ -1,4 +1,4 @@
-"""Runs the Node checks for the Disease Simulator red spread picture."""
+"""Runs the Node checks for the Disease Simulator animated grid-spread picture."""
 import subprocess
 import unittest
 from pathlib import Path
