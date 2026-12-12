@@ -299,6 +299,10 @@
 
 /* Historical pandemics (disease-history.js): picker and Historical Event Info card, same look as the other simulators. */
 #hz-hud .hz-histpick[hidden] { display: none; }
+/* Picker titles, same as the Nuke Simulator "Historical detonations" label. */
+#hz-hud .hz-label { margin: 0 0 6px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+#hz-hud .hz-label[hidden], #hz-hud .hz-drop-host[hidden] { display: none; }
+#hz-hud .hz-drop-host { margin: 0 0 8px; }
 #hz-hud .hz-hist-drop { margin: 0 0 8px; }
 #hz-hud .hz-histinfo { margin: 0 0 12px; padding: 9px 10px 8px; border: 1px solid rgba(18, 183, 106, 0.35); border-left: 3px solid #12b76a; border-radius: 6px; background: rgba(18, 183, 106, 0.06); color: #d7e6ea; }
 #hz-hud .hz-histinfo[hidden] { display: none; }

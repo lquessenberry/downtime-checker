@@ -2,7 +2,7 @@
  *
  * One set of parts for every simulator panel (Nuke, Disease, Chemical and
  * Biological), so they look and behave the same:
- *   dropdown()       the two-line picker (name + short line), with optional group tabs
+ *   dropdown()       the two-line picker (name + short line); every list gets its own picker
  *   enhanceSelect()  the same picker over a native <select> that stays the source of truth
  *   timeline()       length pickers (1-99 and a unit), Play / Pause, Reset, ‹ ›, speed, a slider, a readout
  *   player()         the play clock behind the timeline (pause, speed, end of timeline)
@@ -92,6 +92,7 @@
         return '<button type="button" role="option" class="hz-item' + (on ? " on" : "") + '" data-sim-item="' + esc(it.id) + '" aria-selected="' + on + '" aria-pressed="' + on + '">' +
           labelHtml(it.name, it.sub) + "</button>";
       }).join("") : '<p class="hz-empty">' + esc(state.empty || "Nothing to choose yet.") + "</p>";
+      fitMenu();
       if (state.open) {
         var cur = list.querySelector(".hz-item.on");
         if (cur) {
@@ -101,6 +102,37 @@
           else if (cr.bottom > mr.bottom) menu.scrollTop += cr.bottom - mr.bottom;
         }
       }
+    }
+    // An open menu reaches exactly to the bottom edge of the scrolling panel that holds it,
+    // so no slider or control below the picker peeks out under the open list.
+    function scrollHost(el) {
+      for (var n = el.parentElement; n && n !== document.body; n = n.parentElement) {
+        var oy = root.getComputedStyle ? root.getComputedStyle(n).overflowY : "";
+        if (oy === "auto" || oy === "scroll") return n;
+      }
+      return null;
+    }
+    function fitMenu() {
+      menu.style.maxHeight = "";
+      if (!state.open) return;
+      var sp = scrollHost(wrap);
+      var vh = root.innerHeight || document.documentElement.clientHeight || 0;
+      var br = btn.getBoundingClientRect();
+      var top = 0, bottom = vh;
+      if (sp) {
+        var spr = sp.getBoundingClientRect();
+        top = spr.top + sp.clientTop;
+        bottom = Math.min(vh, top + sp.clientHeight);
+      }
+      var MIN = 180;
+      var avail = bottom - br.bottom - 1;
+      if (sp && avail < MIN) {
+        // Scroll the panel so the picker button rises and the list has room.
+        var room = Math.max(0, br.top - top - 8);
+        var by = Math.min(room, MIN - avail);
+        if (by > 0) { sp.scrollTop += by; br = btn.getBoundingClientRect(); avail = bottom - br.bottom - 1; }
+      }
+      if (avail > 60) menu.style.maxHeight = Math.floor(avail) + "px";
     }
     btn.addEventListener("click", function () { api.setOpen(!state.open); });
     tabs.addEventListener("click", function (e) {
@@ -118,6 +150,7 @@
       if (typeof opts.onOpen === "function") opts.onOpen(false);
       if (typeof opts.onChoose === "function") opts.onChoose(b.getAttribute("data-sim-item"));
     });
+    api.fit = fitMenu;
     drops.push(api);
     return api;
   }
@@ -128,6 +161,9 @@
       if (e.target && (d.el.contains(e.target) || !e.target.isConnected)) return;
       d.setOpen(false);
     });
+  });
+  if (root.addEventListener) root.addEventListener("resize", function () {
+    drops.forEach(function (d) { if (d.isOpen() && d.fit) d.fit(); });
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
