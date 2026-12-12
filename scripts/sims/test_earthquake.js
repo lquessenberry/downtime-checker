@@ -142,13 +142,100 @@ assert.ok(!/https?:\/\/|<a\s/i.test(eq.replace(/^\/\*[\s\S]*?\*\//, "")), "no li
 assert.ok(!/\bWorld\b/.test(eq), "no World");
 assert.ok(html.includes('data-sim-toggle="earthquake"') && html.includes('data-sim-count="earthquake"') && html.includes("EARTHQUAKE SIMULATOR"), "rail button");
 assert.ok(html.indexOf('data-sim-toggle="dambreak"') < html.indexOf('data-sim-toggle="earthquake"'), "after Dam Break");
-assert.ok(html.indexOf('/sim-common.js?v=') < html.indexOf('/earthquake-history.js?v=20261212eq1') && html.indexOf('/earthquake-history.js?v=') < html.indexOf('/earthquake-sim.js?v=20261212ud1') && html.indexOf('/earthquake-sim.js?v=') < html.indexOf('/hazard-sim.js?v='), "script order");
+assert.ok(html.indexOf('/sim-common.js?v=') < html.indexOf('/earthquake-history.js?v=20261212eq1') && html.indexOf('/earthquake-history.js?v=') < html.indexOf('/earthquake-sim.js?v=20261212eq2') && html.indexOf('/earthquake-sim.js?v=') < html.indexOf('/hazard-sim.js?v='), "script order");
 assert.ok(/\/hazard-sim\.css\?v=2026\d{4}[a-z0-9]+/.test(html), "css version");
 assert.ok(/1\.128/.test(html), "Cesium 1.128");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 assert.ok(css.includes("#eq-hud .eq-toggle.on .switch { background: #12b76a; }"), "green switch");
 assert.ok(!/\.(hz-drop|sim-drop)[^{]*\{[^}]*z-index/.test(css.slice(css.indexOf("Earthquake Simulator"))), "no picker z-index override");
 assert.ok(welcome.includes('hz: "earthquake"') && welcome.includes("I.earthquake"), "welcome entry");
+// 4. Click anywhere on the map (like the Nuke Simulator): pin a custom epicenter, then pick an earthquake or run your own.
+const F = M.flow;
+assert.ok(F && typeof F.click === "function" && typeof F.choose === "function" && typeof F.target === "function", "placement rules exported");
+const fresh = () => ({ hist: "custom", group: "historical", pin: null, aim: null, mw: 7, depthKm: 15, fault: "strike", strike: 315, ruptureFrac: 0.5, region: null, tsunami: false, tsunamiAuto: true, ocean: null });
+const preset = (id) => H.find((h) => h.id === id);
+const AUSTIN = { lon: -97.74, lat: 30.27 };
+{
+  // (a) Click the map, set your own magnitude / depth / fault, Run: runs at the clicked coordinates.
+  const s = fresh();
+  assert.strictEqual(F.target(s), null, "nothing to run before a click");
+  F.click(s, AUSTIN.lon, AUSTIN.lat);
+  assert.deepStrictEqual(s.pin, AUSTIN); assert.deepStrictEqual(s.aim, AUSTIN);
+  s.mw = 6.4; s.depthKm = 22; s.fault = "normal";
+  assert.deepStrictEqual(F.target(s), AUSTIN, "run at the clicked spot");
+  const own = M.quake({ mw: s.mw, depthKm: s.depthKm, fault: s.fault });
+  assert.strictEqual(own.mw, 6.4); assert.strictEqual(own.depthKm, 22); assert.strictEqual(own.fault, "normal");
+  s.aim = null; // after a run the aim is consumed but the pinned spot stays, so Run Simulation can run again right there
+  assert.deepStrictEqual(F.target(s), AUSTIN, "pinned spot survives a run");
+  // Clicking again moves the pin with no Clear in between.
+  F.click(s, 2.35, 48.85);
+  assert.deepStrictEqual(F.target(s), { lon: 2.35, lat: 48.85 });
+  F.clear(s);
+  assert.strictEqual(F.target(s), null, "Clear forgets the spot");
+}
+{
+  // (b) Click the map, THEN choose a historical or future earthquake: its settings run at the clicked spot, not at its real site.
+  ["sf1906", "sumatra2004", "newmadrid", "cascadia", "northridge"].forEach((id) => {
+    const h = preset(id), s = fresh();
+    F.click(s, AUSTIN.lon, AUSTIN.lat);
+    s.ocean = id === "sumatra2004" || id === "cascadia" ? true : false;
+    assert.strictEqual(F.choose(s, h), "pin", id + " applied at the pin");
+    assert.deepStrictEqual(F.target(s), AUSTIN, id + " runs at the clicked spot");
+    assert.notDeepStrictEqual(F.target(s), { lon: h.site[1], lat: h.site[0] });
+    const i = M.inputs(h.sim);
+    assert.strictEqual(s.mw, i.mw); assert.strictEqual(s.depthKm, i.depthKm); assert.strictEqual(s.fault, i.fault);
+    assert.strictEqual(s.strike, i.strike); assert.strictEqual(s.ruptureFrac, i.ruptureFrac); assert.strictEqual(s.region, h.sim.region || null);
+    assert.strictEqual(s.hist, id);
+    // A tsunami only runs where the pin is offshore and the fault is a megathrust.
+    assert.strictEqual(s.tsunami, i.fault === "megathrust" && s.ocean === true, id + " tsunami follows the spot");
+  });
+  const inland = fresh();
+  F.click(inland, AUSTIN.lon, AUSTIN.lat); inland.ocean = false;
+  F.choose(inland, preset("sumatra2004"));
+  assert.strictEqual(inland.tsunami, false, "no tsunami front on land");
+  assert.strictEqual(M.quake({ mw: inland.mw, depthKm: inland.depthKm, fault: inland.fault, tsunami: inland.tsunami }).tsunami, false);
+}
+{
+  // (c) Choose an earthquake FIRST, then click a new spot: the epicenter moves there and keeps that quake's settings.
+  const h = preset("northridge"), s = fresh();
+  assert.strictEqual(F.choose(s, h), "site", "no pin: goes to its historical site");
+  assert.deepStrictEqual(F.target(s), { lon: h.site[1], lat: h.site[0] });
+  assert.strictEqual(s.pin, null);
+  F.click(s, AUSTIN.lon, AUSTIN.lat);
+  assert.deepStrictEqual(F.target(s), AUSTIN, "moved to the clicked spot");
+  assert.strictEqual(s.hist, "northridge", "the earthquake stays chosen");
+  const i = M.inputs(h.sim);
+  assert.strictEqual(s.mw, i.mw); assert.strictEqual(s.depthKm, i.depthKm); assert.strictEqual(s.fault, i.fault);
+  assert.strictEqual(s.region, h.sim.region || null); assert.strictEqual(s.ruptureFrac, i.ruptureFrac);
+  // Picking another quake keeps the pinned spot; Reset to historical location goes back to the real site.
+  F.choose(s, preset("sf1906"));
+  assert.deepStrictEqual(F.target(s), AUSTIN);
+  F.resetSite(s);
+  assert.strictEqual(F.target(s), null);
+  assert.strictEqual(F.choose(s, preset("sf1906")), "site");
+  assert.deepStrictEqual(F.target(s), { lon: preset("sf1906").site[1], lat: preset("sf1906").site[0] });
+}
+{
+  // (d) Fresh open, no click: every earthquake still goes to its real location with its info card and photos.
+  H.forEach((h) => {
+    const s = fresh();
+    assert.strictEqual(F.choose(s, h), "site", h.id);
+    assert.deepStrictEqual(F.target(s), { lon: h.site[1], lat: h.site[0] }, h.id + " historical site");
+    assert.strictEqual(s.pin, null, h.id);
+    assert.ok(Array.isArray(h.photos) && h.photos.length >= 2 && h.photos.length <= 3 && text(h.summary), h.id + " info card and photos");
+    const i = M.inputs(h.sim);
+    assert.strictEqual(s.tsunami, i.tsunami, h.id + " keeps its own tsunami setting at home");
+  });
+}
+// Wiring: the map click always works, in Custom mode and after an earthquake was chosen.
+assert.ok(/function handleClick\(position\)[\s\S]{0,200}return placeAt\(g\.lon, g\.lat\);/.test(eq), "map click places the epicenter");
+const placeFn = eq.slice(eq.indexOf("function placeAt("), eq.indexOf("function pinOcean("));
+assert.ok(placeFn.includes("M.flow.click(st, lon, lat)") && !placeFn.includes("leaveHist()"), "a click keeps the chosen earthquake and its settings");
+assert.ok(placeFn.includes("cancelFlight()"), "a click during a fly-to cancels the auto run");
+assert.ok(eq.includes("M.flow.choose(st, h)") && eq.includes('if (mode === "pin") return true;'), "choosing with a pinned spot applies it there");
+assert.ok(eq.includes("data-eq-site") && eq.includes("Reset to historical location") && eq.includes("function resetToSite()"), "reset to historical location");
+assert.ok(eq.includes("ui.go.disabled = !M.flow.target(st);"), "Run Simulation enabled for a pinned spot");
+assert.ok(eq.includes("Click anywhere on the globe to place an epicenter"), "readout and lede say click anywhere");
 const data = JSON.parse(read("sims/earthquake.json"));
 assert.deepStrictEqual(data.presets, HISTORICAL.concat(FUTURE));
 console.log("earthquake checks passed (" + photos + " photos, " + Math.round(bytes / 1024) + " KB)");
