@@ -583,7 +583,7 @@
     breach: { src: BREACH_SHEET, FW: 307, FH: 169, N: 37, urls: null, loading: false, failed: false },
     wave: { src: WAVE_SHEET, FW: 360, FH: 147, N: 25, urls: null, loading: false, failed: false },
     fps: 6, waveFps: 8, t0: 0, built: null, front: null, waveKm: 0, wavePx: 0,
-    breachH: 2500, waveH: 1700, LOOP: 12
+    breachH: 2500, waveH: 1700, BREACH_HOLD: 0.4, BREACH_FADE: 0.8, breachAlpha: 0
   };
   function loadSheet(sh) {
     if (sh.urls || sh.loading || sh.failed || typeof Image === "undefined") return;
@@ -706,12 +706,16 @@
     }
     return 1;
   }
-  // The breach plays once from the moment it shows, then loops its last frames (water pouring through).
+  // The breach plays its collapse once from the moment it shows. Once the dam has fully broken open
+  // (last frame) it fades away and only the rushing water rides on down the valley (Will, Dec 11).
+  // Play from the start or Reset brings it back.
   function breachFrame(sh, now) {
     var n = Math.floor(((now - FX.t0) / 1000) * FX.fps);
-    if (n < sh.N) return Math.max(0, n);
-    var loop = Math.min(FX.LOOP, sh.N);
-    return sh.N - loop + ((n - sh.N) % loop);
+    return clamp(n, 0, sh.N - 1);
+  }
+  function breachAlpha(sh, now) {
+    var past = (now - FX.t0) / 1000 - sh.N / FX.fps - FX.BREACH_HOLD;
+    return past <= 0 ? 1 : clamp(1 - past / FX.BREACH_FADE, 0, 1);
   }
   function fxLayout() {
     var C = root.Cesium;
@@ -736,6 +740,11 @@
       s.on = fr;
       var b = s.frames[fr];
       var alpha = 1, pos = s.pos;
+      if (s.kind === "breach") {
+        alpha = breachAlpha(sh, now);
+        FX.breachAlpha = alpha;
+        if (alpha <= 0) { b.show = false; px0 = 0; continue; }
+      }
       if (s.kind === "wave") {
         var at = s.k < 1 ? trail : front;
         if (!at || !front || front.km < 0.3) { b.show = false; continue; }
@@ -997,6 +1006,8 @@
   }
   function play() {
     if (!st.run) return;
+    // Starting over shows the breaking dam again.
+    if (st.f >= 1 || st.f === 0) FX.t0 = performance.now();
     if (st.f >= 1) st.f = 0;
     st.playing = true;
     ensureLoop();
@@ -1005,6 +1016,7 @@
   function pause() { st.playing = false; renderHud(); }
   function seek(f) {
     st.f = clamp(num(f, 0), 0, 1);
+    if (st.f === 0) FX.t0 = performance.now();
     if (st.route) paintDepth(depthAt(st.route, timeSec()));
     renderHud();
     if (st.playing) ensureLoop();
@@ -1223,6 +1235,7 @@
         px: Math.round(FX.px || 0), wavePx: Math.round(FX.wavePx || 0), camH: Math.round(FX.camH || 0),
         meters: Math.round((FX.px || 0) * (FX.mpp || 0)), frontKm: f ? Math.round(f.km * 10) / 10 : 0,
         frontLon: f ? f.lon : null, frontLat: f ? f.lat : null, aim: st.aim,
+        breachAlpha: Math.round((FX.breachAlpha || 0) * 100) / 100, breachOn: FX.px > 0,
         soundPlaying: Boolean(snd && snd.playing()), soundMuted: Boolean(snd && snd.muted()) };
     }
   };
