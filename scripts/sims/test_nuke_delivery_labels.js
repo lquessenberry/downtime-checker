@@ -27,13 +27,15 @@ assert.ok(wd, "WEAPON_DELIVERY present");
 const sysLabel = { b29: "B-29", icbm: "ICBM", f16: "F-16", mirage2000: "Mirage 2000", b52: "B-52", b2: "B-2", b36: "B-36", tu95: "Tu-95" };
 const animated = {};
 wd[1].replace(/"?([\w-]+)"?:\s*"(\w+)"/g, (_, id, sys) => { animated[id] = sys; return _; });
-assert.strictEqual(Object.keys(animated).length, 19, "19 animated-delivery weapons");
+assert.strictEqual(Object.keys(animated).length, 21, "21 animated-delivery weapons");
 
 assert.strictEqual(weapons.length, 33, "33 weapons in the dropdown");
 weapons.forEach((w) => {
   const d = P.deliveryMethod(w);
   assert.ok(typeof d === "string" && d.trim().length > 0, w.id + " has a delivery method");
-  if (animated[w.id]) assert.strictEqual(d, sysLabel[animated[w.id]], w.id + " matches its delivery animation");
+  // The missile animation serves ICBMs (label ICBM) and SLBMs (label SLBM).
+  if (animated[w.id] === "icbm") assert.ok(d === "ICBM" || d === "SLBM", w.id + " missile delivery labelled ICBM or SLBM");
+  else if (animated[w.id]) assert.strictEqual(d, sysLabel[animated[w.id]], w.id + " matches its delivery animation");
   if (w.details_pending) assert.ok(w.yield_label, w.id + " pending yield");
 });
 // Labels only for weapons that exist.
