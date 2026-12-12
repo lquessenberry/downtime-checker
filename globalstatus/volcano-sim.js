@@ -262,7 +262,8 @@
     on: false, hudClosed: true, preset: "custom", name: "", vei: 5, volumeKm3: 0,
     windMs: 10, windDeg: 90, hours: 12, evacuated: false, aim: null,
     run: null, hour: 0, playing: false, speed: 1, popSeq: 0, popTimer: 0,
-    drag: null, justDragged: 0, data: null, volcanoes: null, listError: false
+    drag: null, justDragged: 0, data: null, volcanoes: null, listError: false,
+    hist: "custom", histDrop: null, histSeq: 0, histSig: ""
   };
   var ctx = null;
   var ui = null;
@@ -328,6 +329,10 @@
     });
     if (!ui) return null;
     ui.inputs.innerHTML =
+      '<p class="tn-label vo-label">Historical eruptions</p>' +
+      '<div id="vo-histpick" class="tn-hist-drop vo-hist-drop"></div>' +
+      '<div class="tn-hist vo-hist" id="vo-hist" hidden aria-live="polite"></div>' +
+      '<p class="tn-label vo-label">Quick presets</p>' +
       '<div id="vo-drop"></div>' +
       '<label class="tn-range"><span>Search volcanoes</span><input type="search" id="vo-find" placeholder="Type a name" autocomplete="off" aria-label="Search volcanoes"></label>' +
       '<div id="vo-hits"></div>' +
@@ -339,11 +344,16 @@
       '<p class="hz-place" id="vo-fan"></p>';
     if (root.GsaSimUI) {
       drop = root.GsaSimUI.dropdown({
-        prefix: "vo-pre", host: $("vo-drop"), placeholder: "Historical eruption", label: "Historical eruption",
-        onChoose: function (id) { applyPreset(id); }
+        prefix: "vo-pre", host: $("vo-drop"), placeholder: "Quick preset", label: "Quick preset",
+        onChoose: function (id) { leaveHist(); applyPreset(id); }
+      });
+      st.histDrop = root.GsaSimUI.dropdown({
+        prefix: "vo-hist", host: $("vo-histpick"), placeholder: "Historical eruptions", label: "Historical eruptions",
+        onChoose: function (id) { applyHist(id); }
       });
     }
     $("vo-vei").addEventListener("input", function (e) {
+      leaveHist();
       st.preset = "custom";
       st.volumeKm3 = 0;
       st.vei = Number(e.target.value);
@@ -368,7 +378,7 @@
         return;
       }
       var g = e.target.closest("[data-vo-gvp]");
-      if (g) applyGvp(Number(g.getAttribute("data-vo-gvp")));
+      if (g) { leaveHist(); applyGvp(Number(g.getAttribute("data-vo-gvp"))); }
     });
     ui.go.addEventListener("click", runAtAim);
     // Phones: fold the panel away on Run so the run is in view (the run keeps playing).
@@ -384,6 +394,7 @@
     });
     ui.results.addEventListener("click", openResults);
     ui.clear.addEventListener("click", function () {
+      leaveHist();
       st.run = null;
       st.playing = false;
       st.hour = 0;
@@ -454,9 +465,9 @@
   function paintPreset() {
     if (!drop) return;
     var cur = PRESETS.filter(function (p) { return p.id === st.preset; })[0];
-    var label = cur ? { name: cur.name, sub: "VEI " + cur.vei } : { name: st.name || "Choose a vent", sub: st.preset === "gvp" ? "From the volcano list" : "Click the map or search" };
+    var label = cur && !HIST_DUP[cur.id] ? { name: cur.name, sub: "VEI " + cur.vei } : { name: curHist() ? "Choose a preset" : (st.name || "Choose a vent"), sub: curHist() ? "Historical eruption above" : (st.preset === "gvp" ? "From the volcano list" : "Click the map or search") };
     drop.render({
-      items: PRESETS.map(function (p) { return { id: p.id, name: p.name, sub: "VEI " + p.vei }; }),
+      items: PRESETS.filter(function (p) { return !HIST_DUP[p.id]; }).map(function (p) { return { id: p.id, name: p.name, sub: "VEI " + p.vei }; }),
       selected: st.preset,
       label: label
     });
@@ -531,6 +542,7 @@
       evacBtns[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
     paintPreset();
+    paintHist();
     var geo = st.run ? st.run.geo : finalGeo();
     var place = "Click the globe to set the vent. Drag the handle to turn the wind. Ash blows toward that heading.";
     if (st.aim) {
@@ -788,6 +800,134 @@
     return note;
   }
 
+  // ------------------------------------------------------------------ historical eruptions
+  // Real eruptions from volcano-history.js. Picking one flies to the real vent, loads the closest
+  // VEI, wind and duration, and plays the eruption there with the existing ash bands, picture and
+  // sound. A green point marks a place the eruption hit. The ash, flow and casualty math are unchanged.
+  var HX = { ents: [] };
+  var HIST_DUP = { tambora: 1, vesuvius: 1 };
+  function histList() { return root.GsaVolcanoHistory || []; }
+  function histById(id) { var L = histList(); for (var i = 0; i < L.length; i += 1) if (L[i].id === id) return L[i]; return null; }
+  function curHist() { return st.hist && st.hist !== "custom" ? histById(st.hist) : null; }
+  function hxAdd(o) { var v = viewer(); if (!v) return null; var e = v.entities.add(o); HX.ents.push(e); return e; }
+  function hxClear() {
+    var v = viewer();
+    if (v) HX.ents.forEach(function (e) { try { v.entities.remove(e); } catch (err) {} });
+    HX.ents = [];
+    requestRender();
+  }
+  function drawMark(h) {
+    var C = root.Cesium;
+    if (!C || !viewer() || !h.mark || !h.mark.ll) return;
+    var lon = h.mark.ll[1], lat = h.mark.ll[0];
+    hxAdd({ position: C.Cartesian3.fromDegrees(lon, lat),
+      point: { pixelSize: 9, color: color("#12b76a", 1), outlineColor: color("#0b1218", 1), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      label: { text: h.mark.label, font: "12px 'IBM Plex Mono', monospace", fillColor: color("#d7e6ea", 1), outlineColor: color("#0b1218", 1), outlineWidth: 3,
+        style: C.LabelStyle.FILL_AND_OUTLINE, verticalOrigin: C.VerticalOrigin.BOTTOM, pixelOffset: new C.Cartesian2(0, -8), disableDepthTestDistance: Number.POSITIVE_INFINITY } });
+    requestRender();
+  }
+  function histViewKm(h) {
+    var geo = finalGeo();
+    var r = geo ? clamp(geo.bands.cm1.downKm * 0.7, 25, 700) : 60;
+    if (h.mark && h.mark.ll) {
+      var dy = (h.mark.ll[0] - h.site[0]) * 111.2, dx = (h.mark.ll[1] - h.site[1]) * 111.2 * Math.cos(h.site[0] * Math.PI / 180);
+      r = Math.max(r, Math.sqrt(dx * dx + dy * dy) * 1.4);
+    }
+    return r;
+  }
+  function flyHist(h, done) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) { done(); return; }
+    var r = histViewKm(h), lon = h.site[1], lat = h.site[0];
+    var n = dest(lon, lat, 0, r).lat, s = dest(lon, lat, 180, r).lat, e = dest(lon, lat, 90, r).lon, w = dest(lon, lat, 270, r).lon;
+    // Leave room for the panel: below on a phone, to the right on a desktop.
+    if (isPhone()) s -= (n - s) * 0.9; else e += (e - w) * 0.55;
+    try {
+      v.camera.flyTo({ destination: C.Rectangle.fromDegrees(w, Math.max(-89, s), e, Math.min(89, n)), duration: 2.4, complete: done, cancel: done });
+    } catch (err) { done(); }
+  }
+  function leaveHist() {
+    if (!curHist()) return;
+    st.hist = "custom";
+    st.histSeq += 1;
+    hxClear();
+    paintHist();
+  }
+  function applyHist(id) {
+    var h = histById(id);
+    if (!h) {
+      var was = Boolean(curHist());
+      leaveHist();
+      if (was) { st.run = null; st.playing = false; st.hour = 0; if (snd) snd.stop(); fxClear(); if (ui) ui.hideCard(); draw(); }
+      renderHud();
+      return false;
+    }
+    hxClear();
+    if (snd) snd.stop();
+    fxClear();
+    st.hist = h.id;
+    var seq = (st.histSeq += 1);
+    st.preset = "hist";
+    st.name = h.name;
+    st.vei = clamp(Math.round(num(h.sim.vei, 5)), 2, 7);
+    st.volumeKm3 = h.sim.volumeKm3 > 0 ? Number(h.sim.volumeKm3) : 0;
+    st.windDeg = ((num(h.sim.windDeg, 90) % 360) + 360) % 360;
+    st.windMs = clamp(Math.round(num(h.sim.windMs, 10)), 0, 40);
+    st.hours = clamp(Math.round(num(h.sim.hours, 12)), 1, 72);
+    st.aim = { lon: h.site[1], lat: h.site[0] };
+    st.run = null;
+    st.playing = false;
+    st.hour = 0;
+    st.hudClosed = false;
+    FX.hidden = false;
+    if (ui) ui.hideCard();
+    draw();
+    drawMark(h);
+    renderHud();
+    var info = $("vo-hist");
+    if (info) { try { info.scrollTop = 0; } catch (e) {} }
+    flyHist(h, function () {
+      if (seq !== st.histSeq || !curHist()) return;
+      if (st.on) runAtAim();
+    });
+    return true;
+  }
+  function histHtml(h) {
+    var f = function (k, v) { return v ? "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>" : ""; };
+    var set = "VEI " + h.sim.vei + ", wind " + h.sim.windMs + " m/s toward " + h.sim.windDeg + "°, " + h.sim.hours + " h" +
+      (h.sim.volumeKm3 > 0 ? ", " + h.sim.volumeKm3 + " km³ published bulk" : ", VEI class midpoint volume");
+    var rows = f("Date", h.date) + f("Location", h.location) + f("Elevation", h.elevation) + f("VEI", h.vei) +
+      f("Eruption", h.style) + f("Deaths", h.deaths) + f("Cause", h.causes) + f("Effects", h.effects) +
+      f("Aftermath", h.aftermath) + f("Simulator settings", set);
+    var note = "The green point marks a place the eruption hit. The ash bands, flow circle, picture and counts are the simulator at the closest settings with today's population, not the historical toll. Lahars, tsunamis, lava and gas are not modelled.";
+    return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      (root.GsaSimCommon && root.GsaSimCommon.historyPhotosHtml ? root.GsaSimCommon.historyPhotosHtml(h.photos, h.name) : "") +
+      '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
+      '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
+      '<p class="hz-note">' + esc(note) + "</p>";
+  }
+  function paintHist() {
+    if (!st.histDrop) return;
+    var h = curHist();
+    // Repaint the picker only when it changes, so its open list is not rebuilt every animation frame.
+    var sig = (h ? h.id : "custom") + "|" + histList().length;
+    if (st.histSig !== sig) {
+      st.histSig = sig;
+      st.histDrop.render({
+        items: [{ id: "custom", name: "Custom", sub: "Pick your own vent and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        selected: h ? h.id : "custom",
+        label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical eruptions" }
+      });
+    }
+    var info = $("vo-hist");
+    if (info) {
+      info.hidden = !h;
+      var key = h ? h.id : "";
+      if (info.getAttribute("data-vo-hist") !== key) { info.setAttribute("data-vo-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
+    }
+  }
+
   function groundAt(position) {
     var v = viewer();
     var C = root.Cesium;
@@ -1032,6 +1172,7 @@
       st.playing = false;
       st.run = null;
       st.aim = null;
+      leaveHist();
       clearEnts();
       fxClear();
       if (snd) snd.stop();
@@ -1054,6 +1195,7 @@
     if (ownsPick(position)) return true;
     var g = groundAt(position);
     if (!g) return false;
+    leaveHist();
     st.aim = g;
     st.name = "";
     st.preset = "custom";
@@ -1085,6 +1227,7 @@
       renderHud();
     },
     seek: seek, play: play, pause: pause,
+    history: { list: histList, apply: applyHist, current: function () { return st.hist; } },
     debug: function () {
       return { playing: st.playing, hour: st.hour, fx: Boolean(FX.coll), fxFrame: FX.idx, fxHidden: FX.hidden, fxPx: Math.round(FX.px || 0), fxCamH: Math.round(FX.camH || 0), fxMeters: Math.round((FX.px || 0) * (FX.mpp || 0)), soundPlaying: Boolean(snd && snd.playing()), soundMuted: Boolean(snd && snd.muted()) };
     }
