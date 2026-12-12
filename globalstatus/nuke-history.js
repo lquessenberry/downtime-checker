@@ -12,7 +12,7 @@
     {
       id: "hiroshima",
       name: "Hiroshima (\"Little Boy\")",
-      sub: "Hiroshima, Japan · August 6, 1945 · 8:15 AM",
+      sub: "Hiroshima, Japan · Aug 6, 1945 · 8:15 AM · B-29",
       photos: [
         { src: "assets/history/nuke/hiroshima-1.webp", caption: "The cloud rising over Hiroshima, photographed from the tail of the Enola Gay", credit: "George R. Caron, U.S. National Archives (NARA 542192) / Public Domain" },
         { src: "assets/history/nuke/hiroshima-2.webp", caption: "The Industrial Promotion Hall, now the Genbaku (A-Bomb) Dome, among the ruins in October 1945", credit: "Shigeo Hayashi, 1945 / Public Domain" },
@@ -38,7 +38,7 @@
     {
       id: "nagasaki",
       name: "Nagasaki (\"Fat Man\")",
-      sub: "Nagasaki, Japan · August 9, 1945 · 11:02 AM",
+      sub: "Nagasaki, Japan · Aug 9, 1945 · 11:02 AM · B-29",
       photos: [
         { src: "assets/history/nuke/nagasaki-1.webp", caption: "The cloud rising about 18 km over Nagasaki, photographed from the observation plane", credit: "Charles Levy, U.S. National Archives / Public Domain" },
         { src: "assets/history/nuke/nagasaki-2.webp", caption: "Ruins of the Urakami Cathedral, about 500 m from the hypocenter, 1945", credit: "Unknown photographer, 1945, Wikimedia Commons / Public Domain" },
@@ -150,7 +150,7 @@
       v.camera.flyTo({ destination: Cz.Rectangle.fromDegrees(w, s, e, n), duration: 2.2, complete: done, cancel: done });
     } catch (err) { done(); }
   }
-  // ---- Delivery animations (B-29, ICBM, six aircraft) ------------------------------------------
+  // ---- Delivery animations (B-29, missile for ICBMs and SLBMs, six aircraft) ------------------------------------------
   // A delivery system is a GIF and a sound that play once over the target before the simulator's
   // own launch. When the GIF's full run (ms) ends the GIF is removed, its sound is stopped and
   // reset, and the simulator launches right then: the explosion sound and the blast GIF start
@@ -158,10 +158,11 @@
   // end is timed here and every run gets a fresh object URL so it always starts from frame 1.
   // To add a delivery system: add an entry to DELIVERY (files and the GIF's exact duration)
   // and list the weapon-list values that use it in WEAPON_DELIVERY. Nothing else changes.
-  var DELIVERY_V = "20261212nh3";
+  var DELIVERY_V = "20261212nd1";
   var DELIVERY = {
     b29: { gif: "images/nuke-b29-flyover.gif", mp3: "sounds/nuke-b29-engine.mp3", ms: 12010, w: 640, h: 362, volume: 0.8 },
-    icbm: { gif: "images/nuke-icbm-delivery.gif", mp3: "sounds/nuke-icbm-delivery.mp3", ms: 3000, w: 480, h: 270, volume: 0.8 },
+    // Missile (every ICBM and SLBM): 640x360, 26-frame dive from upper-left onto the target = 1040 ms; the sound is 1045 ms.
+    icbm: { gif: "images/nuke-icbm-delivery.gif", mp3: "sounds/nuke-icbm-delivery.mp3", ms: 1040, w: 640, h: 360, volume: 0.8 },
     // Aircraft: each GIF is a 640x360, 56-frame top-down level pass = 2250 ms; each sound is a 2.25 s clip cut to match.
     f16: { gif: "images/nuke-f16-delivery.gif", mp3: "sounds/nuke-f16-delivery.mp3", ms: 2250, w: 640, h: 360, volume: 0.8 },
     mirage2000: { gif: "images/nuke-mirage2000-delivery.gif", mp3: "sounds/nuke-mirage2000-delivery.mp3", ms: 2250, w: 640, h: 360, volume: 0.8 },
@@ -173,6 +174,7 @@
   var WEAPON_DELIVERY = {
     "little-boy": "b29", "fat-man": "b29",
     w87: "icbm", w78: "icbm", topol: "icbm", w59: "icbm", df4: "icbm", df5: "icbm", w53: "icbm",
+    w76: "icbm", w88: "icbm",
     "b61-mod3": "f16", pakistan: "f16",
     india: "mirage2000", tn8081: "mirage2000",
     w80: "b52",
