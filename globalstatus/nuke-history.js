@@ -150,7 +150,7 @@
       v.camera.flyTo({ destination: Cz.Rectangle.fromDegrees(w, s, e, n), duration: 2.2, complete: done, cancel: done });
     } catch (err) { done(); }
   }
-  // ---- Delivery animations (B-29, ICBM) ------------------------------------------
+  // ---- Delivery animations (B-29, ICBM, six aircraft) ------------------------------------------
   // A delivery system is a GIF and a sound that play once over the target before the simulator's
   // own launch. When the GIF's full run (ms) ends the GIF is removed, its sound is stopped and
   // reset, and the simulator launches right then: the explosion sound and the blast GIF start
@@ -161,11 +161,24 @@
   var DELIVERY_V = "20261212nh2";
   var DELIVERY = {
     b29: { gif: "images/nuke-b29-flyover.gif", mp3: "sounds/nuke-b29-engine.mp3", ms: 12010, w: 640, h: 352, volume: 0.8 },
-    icbm: { gif: "images/nuke-icbm-delivery.gif", mp3: "sounds/nuke-icbm-delivery.mp3", ms: 3000, w: 480, h: 270, volume: 0.8 }
+    icbm: { gif: "images/nuke-icbm-delivery.gif", mp3: "sounds/nuke-icbm-delivery.mp3", ms: 3000, w: 480, h: 270, volume: 0.8 },
+    // Aircraft: each GIF runs 4 frames = 2250 ms; each sound is a 2.25 s clip cut to match.
+    f16: { gif: "images/nuke-f16-delivery.gif", mp3: "sounds/nuke-f16-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 },
+    mirage2000: { gif: "images/nuke-mirage2000-delivery.gif", mp3: "sounds/nuke-mirage2000-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 },
+    b52: { gif: "images/nuke-b52-delivery.gif", mp3: "sounds/nuke-b52-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 },
+    b2: { gif: "images/nuke-b2-delivery.gif", mp3: "sounds/nuke-b2-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 },
+    b36: { gif: "images/nuke-b36-delivery.gif", mp3: "sounds/nuke-b36-delivery.mp3", ms: 2250, w: 520, h: 293, volume: 0.8 },
+    tu95: { gif: "images/nuke-tu95-delivery.gif", mp3: "sounds/nuke-tu95-delivery.mp3", ms: 2250, w: 480, h: 270, volume: 0.8 }
   };
   var WEAPON_DELIVERY = {
     "little-boy": "b29", "fat-man": "b29",
-    w87: "icbm", w78: "icbm", topol: "icbm", w59: "icbm", df4: "icbm", df5: "icbm", w53: "icbm"
+    w87: "icbm", w78: "icbm", topol: "icbm", w59: "icbm", df4: "icbm", df5: "icbm", w53: "icbm",
+    "b61-mod3": "f16", pakistan: "f16",
+    india: "mirage2000", tn8081: "mirage2000",
+    w80: "b52",
+    "b61-mod7": "b2", b83: "b2",
+    "ivy-king": "b36",
+    "tsar-tested": "tu95", "tsar-designed": "tu95"
   };
   var fo = null;
   var dcache = {}, druns = 0;
@@ -418,7 +431,7 @@
         if (gz && !samePlace(gz, h)) leave();
       }, 0);
     });
-    // Launch Nuke with a delivery-system weapon selected (Little Boy, Fat Man, the ICBM warheads): its animation first, then the normal launch.
+    // Launch Nuke with a delivery-system weapon selected (bombs, ICBM warheads, aircraft-delivered weapons): its animation first, then the normal launch.
     // Every other weapon, yield or burst goes straight through, untouched.
     document.addEventListener("submit", function (ev) {
       var t = ev.target;
