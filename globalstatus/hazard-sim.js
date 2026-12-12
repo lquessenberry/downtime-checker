@@ -11,6 +11,7 @@
  * Data lives in /sims/catalog.json and /sims/items/<id>.json (see
  * sims/README.md). Adding an item is a data-only change: add its JSON file and
  * one catalog entry. Cards are plain text with a × close and no links.
+ * Historical pandemics (disease-history.js) are playable presets with a Historical Event Info card.
  * Original code for Global Status App.
  */
 (function (root) {
@@ -32,7 +33,7 @@
   var POP_RADII = [0.02, 0.04, 0.08, 0.15, 0.25, 0.4, 0.6, 0.8, 1];
   // Markers skip the depth test only when the camera is near, so far-side ones stay hidden behind the globe.
   var NEAR_NO_DEPTH = 1.2e6;
-  var CATALOG_URL = "/sims/catalog.json?v=20261203c1";
+  var CATALOG_URL = "/sims/catalog.json?v=20261212dh1";
   var URLISH = /(https?:\/\/|www\.)\S*/gi;
   var ICONS = {
     disease: '<circle cx="12" cy="12" r="4.05"/><path d="M12 7.95V4.7M12 19.3v-3.25M7.95 12H4.7M19.3 12h-3.25M8.85 8.85 6.55 6.55M17.45 17.45 15.15 15.15M15.15 8.85 17.45 6.55M6.55 17.45 8.85 15.15"/><circle cx="12" cy="3.7" r="1.15"/><circle cx="12" cy="20.3" r="1.15"/><circle cx="3.7" cy="12" r="1.15"/><circle cx="20.3" cy="12" r="1.15"/><circle cx="6.05" cy="6.05" r="1.15"/><circle cx="17.95" cy="17.95" r="1.15"/><circle cx="17.95" cy="6.05" r="1.15"/><circle cx="6.05" cy="17.95" r="1.15"/>',
@@ -74,6 +75,9 @@
     zoneEnts: [],
     histEnts: [],
     originEnt: null,
+    hist: "custom", // historical pandemic from disease-history.js, or "custom"
+    histSeq: 0,
+    histDrop: null,
     error: ""
   };
 
@@ -161,6 +165,8 @@
       '<button type="button" id="hz-close" class="pin-card-close" aria-label="Close">×</button></div>' +
       '<p class="effects-lede" id="hz-lede"></p>' +
       '<div class="hz-drop-host" id="hz-drop-host"></div>' +
+      '<div class="hz-histpick" id="hz-histpick" hidden><div id="hz-histdrop" class="tn-hist-drop hz-hist-drop"></div>' +
+      '<div class="tn-hist hz-histinfo" id="hz-histinfo" hidden aria-live="polite"></div></div>' +
       '<div class="hz-detail" id="hz-detail" hidden>' +
       '  <dl class="hz-facts" id="hz-facts"></dl>' +
       '  <div class="hz-actions">' +
@@ -216,7 +222,7 @@
     reopen.addEventListener("click", function () { st.hudClosed = false; st.runFold = false; renderHud(); });
     $("hz-card-close").addEventListener("click", hideCard);
     $("hz-about").addEventListener("click", function () { var it = current(); if (it) openAbout(it); });
-    $("hz-clear").addEventListener("click", function () { clearOrigin(); renderHud(); });
+    $("hz-clear").addEventListener("click", function () { leaveHist(); clearOrigin(); renderHud(); });
     $("hz-go").addEventListener("click", function () {
       var ran = runAtAim();
       // Phones: fold the panel away on Run, but keep the spread picture on the map.
@@ -229,9 +235,14 @@
       onChoose: function (id) {
         var h = $("hz-hud");
         if (h) h.scrollTop = 0;
+        leaveHist();
         selectItem(id);
       },
       onGroup: function (g) { if (st.mode) { st.group[st.mode] = g; renderHud(); } }
+    });
+    st.histDrop = root.GsaSimUI.dropdown({
+      prefix: "hz-pan", host: $("hz-histdrop"), placeholder: "Historical pandemics", label: "Historical pandemics",
+      onChoose: function (id) { applyHist(id); }
     });
     st.player = root.GsaSimUI.player({
       baseMs: PLAY_MS,
@@ -407,6 +418,7 @@
         empty: "Coming in a later phase."
       });
     }
+    paintHist();
     var it = current();
     if (!it) {
       if (st.sel[st.mode]) return;
@@ -2320,6 +2332,105 @@
     if (st.seq === "person") { setPersonStep(st.pstep + d); return; }
     if (st.origin) setStep(st.step + d);
   }
+  // ------------------------------------------------------------------ historical pandemics
+  // Real pandemics from disease-history.js (Disease Simulator only). Picking one loads the matching
+  // disease item and model option (care), sets the timeline length, flies to the real origin and plays
+  // the spread there. The spread model, rings and counts are unchanged and stay illustrative.
+  function histList() { return root.GsaDiseaseHistory || []; }
+  function histById(id) { var L = histList(); for (var i = 0; i < L.length; i += 1) if (L[i].id === id) return L[i]; return null; }
+  function curHist() { return st.mode === "disease" && st.hist && st.hist !== "custom" ? histById(st.hist) : null; }
+  function leaveHist() {
+    if (!st.hist || st.hist === "custom") return;
+    st.hist = "custom";
+    st.histSeq += 1;
+    paintHist();
+  }
+  function flyHistSite(h, done) {
+    var v = viewer(), C = root.Cesium;
+    var finished = false;
+    var fin = function () { if (!finished) { finished = true; done(); } };
+    if (!v || !C) { fin(); return; }
+    try {
+      v.camera.flyTo({ destination: C.Cartesian3.fromDegrees(h.site[1], Math.max(-80, h.site[0] - (isPhone() ? 9 : 0)), 4.5e6), duration: 2.2, complete: fin, cancel: fin });
+    } catch (e) { fin(); }
+  }
+  function applyHist(id) {
+    var h = histById(id);
+    if (!h || st.mode !== "disease" || !catalogEntry(h.item)) {
+      leaveHist();
+      renderHud();
+      return false;
+    }
+    stopPlay();
+    clearOrigin();
+    hideCard();
+    st.hist = h.id;
+    var seq = (st.histSeq += 1);
+    st.hudClosed = false;
+    st.runFold = false;
+    var info = $("hz-histinfo");
+    if (info) { try { info.scrollTop = 0; } catch (e) {} }
+    var hud = $("hz-hud");
+    if (hud) { try { hud.scrollTop = 0; } catch (e) {} }
+    Promise.resolve(selectItem(h.item)).then(function () {
+      if (seq !== st.histSeq || st.mode !== "disease") return;
+      var it = current();
+      if (!it || st.sel.disease !== h.item) return;
+      if (h.care && it.model && it.model.care && it.model.care[h.care]) st.care[it.id] = h.care;
+      var r = root.GsaSimUI.clampLength(h.span.n, h.span.unit, MAX_DAYS, HZ_UNITS);
+      setSpan(Math.max(2, r.days), r.text, r);
+      flyHistSite(h, function () {
+        if (seq !== st.histSeq || st.mode !== "disease" || current() !== it) return;
+        placeAt(h.site[1], h.site[0]);
+        if (st.player && !st.player.playing && timeline(it).length > 1) st.player.play();
+        renderHud();
+      });
+    });
+    renderHud();
+    return true;
+  }
+  function histHtml(h) {
+    var f = function (k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; };
+    var entry = catalogEntry(h.item);
+    var it = st.items[h.item];
+    var care = it && it.model && it.model.care && it.model.care[h.care] ? it.model.care[h.care].label : h.care;
+    var span = root.GsaSimUI.clampLength(h.span.n, h.span.unit, MAX_DAYS, HZ_UNITS).text;
+    var set = (entry ? entry.name : h.item) + " · " + care + " · " + span + " timeline, starting at the origin";
+    var rows = f("Pathogen", h.pathogen) + f("Years", h.date) + f("Origin", h.location) + f("Spread route", h.spread) +
+      f("Deaths", h.deaths) + f("R0 (spread)", h.r0) + f("Fatality", h.cfr) + f("Incubation", h.incubation) +
+      f("How it ended", h.ended) + f("Simulator settings", set);
+    var note = "The colored rings and counts are the simulator's simple spread model for one case in an illustrative community at today's population, not the historical toll. Pins mark other historical outbreaks of this disease.";
+    return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      (root.GsaSimCommon && root.GsaSimCommon.historyPhotosHtml ? root.GsaSimCommon.historyPhotosHtml(h.photos, h.name) : "") +
+      '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
+      '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
+      '<p class="hz-note">' + esc(note) + "</p>";
+  }
+  function paintHist() {
+    var box = $("hz-histpick");
+    if (!box || !st.histDrop) return;
+    var on = st.mode === "disease" && histList().length > 0 && Boolean(st.catalog) && !st.error;
+    box.hidden = !on;
+    if (!on) return;
+    var h = curHist();
+    // Repaint the picker only when it changes, so its open list is not rebuilt on every render.
+    var sig = (h ? h.id : "custom") + "|" + histList().length;
+    if (st.histSig !== sig) {
+      st.histSig = sig;
+      st.histDrop.render({
+        items: [{ id: "custom", name: "Custom", sub: "Pick your own disease and place" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        selected: h ? h.id : "custom",
+        label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical pandemics" }
+      });
+    }
+    var info = $("hz-histinfo");
+    if (!info) return;
+    info.hidden = !h;
+    var key = h ? h.id + (st.items[h.item] ? "+" : "") : "";
+    if (info.getAttribute("data-hz-hist") !== key) { info.setAttribute("data-hz-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
+  }
+
   // ------------------------------------------------------------------ selection + activation
   function selectItem(id) {
     stopPlay();
@@ -2424,6 +2535,8 @@
     }
   }
   function deactivate() {
+    st.hist = "custom";
+    st.histSeq += 1;
     clearOrigin();
     removeEnts(st.histEnts);
     removeEnts(st.pinEnts);
@@ -2501,6 +2614,7 @@
       }
     }
     hideCard();
+    leaveHist();
     return setAim(lon, lat);
   }
 
@@ -2603,6 +2717,7 @@
     handleNukeClick: handleNukeClick,
     setSeq: setSeq,
     setPersonStep: setPersonStep,
+    history: { list: histList, apply: applyHist, current: function () { return st.hist; } },
     state: function () {
       var cur = current();
       return { counter: cur && st.origin ? counterLine(cur) : null, popN: st.pop && st.pop.id === (cur && cur.id) ? st.pop.n : null, popStatus: st.pop && st.pop.id === (cur && cur.id) ? st.pop.status : "", care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, pins: st.pinEnts.length, nukePins: st.nuke.source ? st.nuke.source.entities.values.length : 0, nukeOn: st.nuke.on, zones: st.zoneEnts.length, land: st.land ? { status: st.land.status, popStatus: st.land.popStatus, total: Math.round(st.land.total || 0), maxKm: st.land.maxKm } : null, aimLand: st.aim ? st.aim.land : null, counterFull: cur && st.origin ? counterAt(cur) : null };

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "20261203c1",
+  "version": "20261212dh1",
   "disclaimer": "Illustrative simulation, not a prediction. Public-education information from CDC, WHO and OPCW. Not a forecast, not a planning tool, and not medical advice. In a real emergency, follow local officials.",
   "modes": {
     "disease": {
@@ -102,6 +102,14 @@
       "name": "HIV",
       "class": "Blood-borne and sexually transmitted viral infection",
       "file": "items/hiv.json"
+    },
+    {
+      "id": "smallpox-natural",
+      "mode": "disease",
+      "group": "disease",
+      "name": "Smallpox (natural disease, eradicated)",
+      "class": "Viral · spread person to person, eradicated in 1980",
+      "file": "items/smallpox-natural.json"
     },
     {
       "id": "rabies",
