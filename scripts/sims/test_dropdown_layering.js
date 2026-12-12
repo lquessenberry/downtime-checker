@@ -38,6 +38,10 @@ assert.ok(/\.hz-drop > \.hz-drop-menu \{ background: #101820; opacity: 1; \}/.te
 assert.ok(/wrap\.classList\.toggle\("is-open", state\.open\);/.test(ui), "is-open class follows open state");
 assert.ok(/if \(on\) drops\.forEach\(function \(d\) \{ if \(d !== api && d\.isOpen\(\)\) d\.setOpen\(false\); \}\);/.test(ui), "opening one picker closes the others");
 
+// 5b. An open menu is fitted to the bottom edge of its scrolling panel, so nothing below peeks out.
+assert.ok(/function fitMenu\(\)/.test(ui) && /menu\.style\.maxHeight = Math\.floor\(avail\) \+ "px";/.test(ui), "open menu fitted to the panel bottom");
+assert.ok(!/onGroup/.test(read("earthquake-sim.js")) && !/onGroup/.test(read("hazard-sim.js")), "no tabbed pickers in any simulator");
+
 // 6. No simulator stylesheet overrides the picker stacking with its own z-index.
 ["sim-common.css", "sim-ui.css", "asteroid-sim.css", "tornado-sim.css", "hurricane-sim.css", "flood-sim.css", "wildfire-sim.css", "volcano-sim.css", "dambreak-sim.css", "nuke-picker.css"].forEach((f) => {
   const s = read(f);

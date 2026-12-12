@@ -125,8 +125,13 @@ assert.ok(nm.zones[4].km > 500, "New Madrid shaking carries far");
 // 3. Wiring.
 assert.ok(eq.includes('GsaSimRegistry.register("earthquake"'), "registered");
 assert.ok(eq.includes("root.GsaSimCommon.historyPhotosHtml(h.photos, h.name)"), "photo strip");
-assert.ok(eq.includes('prefix: "eq-hist"') && eq.includes("GsaSimUI.dropdown") && eq.includes("onGroup"), "shared grouped picker");
-assert.ok(eq.includes('{ id: "historical", label: "Historical"') && eq.includes('{ id: "future", label: "Potential future"'), "two groups");
+// Two separate stacked pickers like the Nuke Simulator (no tabs inside one picker).
+assert.ok(eq.includes('prefix: "eq-hist"') && eq.includes('prefix: "eq-fut"') && eq.includes("GsaSimUI.dropdown"), "two separate shared pickers");
+assert.ok(!eq.includes("onGroup") && !/groups:\s*\[\{/.test(eq), "no group tabs");
+assert.ok(eq.includes('Historical earthquakes</p>') && eq.includes('Potential future earthquakes</p>'), "picker titles");
+assert.ok(eq.indexOf('id="eq-histpick"') < eq.indexOf('id="eq-futpick"'), "historical picker above potential future picker");
+assert.ok(eq.includes('{ name: "Custom", sub: "Historical earthquakes" }') && eq.includes('{ name: "Custom", sub: "Choose potential future scenario" }'), "custom defaults");
+assert.ok(/function chooseIn\(group, id\)/.test(eq) && eq.includes('chooseIn("historical", id)') && eq.includes('chooseIn("future", id)'), "picking in one resets the other");
 const run = 'ui.go.addEventListener("click", runAtAim);';
 const fold = "root.GsaSimCommon.collapseOnRun(ui, function () { st.hudClosed = true; renderHud(); });";
 assert.ok(eq.indexOf(run) > 0 && eq.indexOf(fold) > eq.indexOf(run), "phone fold on Run");
@@ -137,7 +142,7 @@ assert.ok(!/https?:\/\/|<a\s/i.test(eq.replace(/^\/\*[\s\S]*?\*\//, "")), "no li
 assert.ok(!/\bWorld\b/.test(eq), "no World");
 assert.ok(html.includes('data-sim-toggle="earthquake"') && html.includes('data-sim-count="earthquake"') && html.includes("EARTHQUAKE SIMULATOR"), "rail button");
 assert.ok(html.indexOf('data-sim-toggle="dambreak"') < html.indexOf('data-sim-toggle="earthquake"'), "after Dam Break");
-assert.ok(html.indexOf('/sim-common.js?v=') < html.indexOf('/earthquake-history.js?v=20261212eq1') && html.indexOf('/earthquake-history.js?v=') < html.indexOf('/earthquake-sim.js?v=20261212eq1') && html.indexOf('/earthquake-sim.js?v=') < html.indexOf('/hazard-sim.js?v='), "script order");
+assert.ok(html.indexOf('/sim-common.js?v=') < html.indexOf('/earthquake-history.js?v=20261212eq1') && html.indexOf('/earthquake-history.js?v=') < html.indexOf('/earthquake-sim.js?v=20261212ud1') && html.indexOf('/earthquake-sim.js?v=') < html.indexOf('/hazard-sim.js?v='), "script order");
 assert.ok(/\/hazard-sim\.css\?v=2026\d{4}[a-z0-9]+/.test(html), "css version");
 assert.ok(/1\.128/.test(html), "Cesium 1.128");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
