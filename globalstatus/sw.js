@@ -1,10 +1,6 @@
 /* Splash-asset service worker. Cache-first for /media/globalstatus-*-v4* only.
    Never intercepts API, PHP, data, HTML, or other site requests. */
-<<<<<<< HEAD
-var CACHE = "gs-splash-20261212vh1";
-=======
 var CACHE = "gs-splash-20261212db1";
->>>>>>> c2937a0 (Add 7 historical dam failures with photos to the Dam Break Simulator)
 var PRECACHE = [
   "/media/globalstatus-loading-v4-poster.jpg?v=20261128tw1",
   "/media/globalstatus-loading-v4-poster-1080.jpg?v=20261128tw1",
