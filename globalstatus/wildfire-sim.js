@@ -785,6 +785,7 @@
     var note = "The pale outline is an approximate footprint sized to the real area burned, not a surveyed perimeter; it spreads from the starting point (green dot). The orange outline, flames and counts are the simulator from the real starting point with today's population, not the historical toll. The model has no ember spotting or crown fire, so the wind and hours are tuned so its outline reaches about as far as the real fire's main run; the real peak winds are listed above.";
     return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
       '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      (root.GsaSimCommon && root.GsaSimCommon.historyPhotosHtml ? root.GsaSimCommon.historyPhotosHtml(h.photos, h.name) : "") +
       '<p class="wf-hist-clock" id="wf-hist-clock">' + esc(histClockText(h)) + "</p>" +
       '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
       '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +

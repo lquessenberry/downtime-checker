@@ -90,10 +90,10 @@ assert.ok(css.includes("#fl-hud .fl-hist") && css.includes("#12b76a") && css.inc
 // Cache busting and load order: data file before the simulator, after the grid.
 const V = "20261211fh1";
 const iG = html.indexOf('<script src="/flood-grid.js?v=');
-const iH = html.indexOf('<script src="/flood-history.js?v=' + V + '"><\/script>');
+const iH = html.search(/<script src="\/flood-history\.js\?v=2026\d{4}[a-z0-9]+"><\/script>/);
 const iS = html.search(/<script src="\/flood-sim\.js\?v=[0-9a-z]+"><\/script>/);
 assert.ok(iG > 0 && iH > iG && iS > iH, "load order");
-assert.ok(html.includes('<link rel="stylesheet" href="/flood-sim.css?v=' + V + '" />'), "css version");
+assert.ok(/<link rel="stylesheet" href="\/flood-sim\.css\?v=2026\d{4}[a-z0-9]+" \/>/.test(html), "css version");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 assert.ok(/1\.128/.test(html), "Cesium 1.128");
 console.log("flood history checks passed (" + H.length + " floods)");

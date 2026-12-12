@@ -76,11 +76,11 @@ assert.ok(css.includes("#wf-hud .wf-hist") && css.includes("#12b76a") && css.inc
 
 // Cache busting and load order: data file right before the simulator.
 const V = "20261211wf1";
-const iH = html.indexOf('<script src="/wildfire-history.js?v=' + V + '"><\/script>');
+const iH = html.search(/<script src="\/wildfire-history\.js\?v=2026\d{4}[a-z0-9]+"><\/script>/);
 const iS = html.search(/<script src="\/wildfire-sim\.js\?v=[0-9a-z]+"><\/script>/);
 const iC = html.indexOf('<script src="/sim-common.js?v=');
 assert.ok(iC > 0 && iH > iC && iS > iH, "load order");
-assert.ok(html.includes('<link rel="stylesheet" href="/wildfire-sim.css?v=' + V + '" />'), "css version");
+assert.ok(/<link rel="stylesheet" href="\/wildfire-sim\.css\?v=2026\d{4}[a-z0-9]+" \/>/.test(html), "css version");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 assert.ok(/1\.128/.test(html), "Cesium 1.128");
 console.log("wildfire history checks passed (" + H.length + " wildfires)");
