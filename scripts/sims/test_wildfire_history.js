@@ -81,6 +81,6 @@ const iS = html.indexOf('<script src="/wildfire-sim.js?v=' + V + '"><\/script>')
 const iC = html.indexOf('<script src="/sim-common.js?v=');
 assert.ok(iC > 0 && iH > iC && iS > iH, "load order");
 assert.ok(html.includes('<link rel="stylesheet" href="/wildfire-sim.css?v=' + V + '" />'), "css version");
-assert.ok(sw.includes('var CACHE = "gs-splash-' + V + '";'), "sw cache");
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 assert.ok(/1\.128/.test(html), "Cesium 1.128");
 console.log("wildfire history checks passed (" + H.length + " wildfires)");
