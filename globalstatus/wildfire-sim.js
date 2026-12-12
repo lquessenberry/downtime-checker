@@ -340,7 +340,8 @@
     on: false, hudClosed: true, fuel: "grass", moisture: "moderate", slope: "flat",
     windMph: 10, windDeg: 90, hours: 12, warned: false, aim: null,
     run: null, hour: 0, playing: false, speed: 1, popSeq: 0, popTimer: 0,
-    drag: null, justDragged: 0, data: null
+    drag: null, justDragged: 0, data: null,
+    hist: "custom", histDrop: null, histSeq: 0
   };
   var ctx = null;
   var ui = null;
@@ -395,6 +396,9 @@
     });
     if (!ui) return null;
     ui.inputs.innerHTML =
+      '<p class="tn-label wf-label">Historical wildfires</p>' +
+      '<div id="wf-histpick" class="tn-hist-drop wf-hist-drop"></div>' +
+      '<div class="tn-hist wf-hist" id="wf-hist" hidden aria-live="polite"></div>' +
       '<div class="hz-seq wf-fuels" role="group" aria-label="Fuel">' +
       FUELS.map(function (f) {
         return '<button type="button" class="hz-seg" data-wf-fuel="' + f.id + '">' + esc(f.name) + '</button>';
@@ -407,9 +411,16 @@
       '<label class="tn-range"><span>Duration <strong id="wf-hrs-v"></strong></span><input type="range" id="wf-hrs" min="1" max="72" step="1" value="12" aria-label="Hours the same fuel and wind continue"></label>' +
       '<div class="hz-seq" role="group" aria-label="Warning"><button type="button" class="hz-seg" data-wf-warn="0">No warning</button><button type="button" class="hz-seg" data-wf-warn="1">Warned</button></div>' +
       '<p class="hz-place" id="wf-fan"></p>';
-    $("wf-wind").addEventListener("input", function (e) { st.windMph = Number(e.target.value); onGeometry(); });
-    $("wf-dir").addEventListener("input", function (e) { st.windDeg = Number(e.target.value); onGeometry(); });
+    if (root.GsaSimUI && root.GsaSimUI.dropdown) {
+      st.histDrop = root.GsaSimUI.dropdown({
+        prefix: "wf-hist", host: $("wf-histpick"), placeholder: "Historical wildfires", label: "Historical wildfires",
+        onChoose: function (id) { applyHist(id); }
+      });
+    }
+    $("wf-wind").addEventListener("input", function (e) { leaveHist(); st.windMph = Number(e.target.value); onGeometry(); });
+    $("wf-dir").addEventListener("input", function (e) { leaveHist(); st.windDeg = Number(e.target.value); onGeometry(); });
     $("wf-hrs").addEventListener("input", function (e) {
+      leaveHist();
       st.hours = Number(e.target.value);
       if (st.hour > st.hours) st.hour = st.hours;
       if (st.run) st.run.hours = st.hours;
@@ -420,6 +431,7 @@
       var moist = e.target.closest("[data-wf-moist]");
       var slope = e.target.closest("[data-wf-slope]");
       var warn = e.target.closest("[data-wf-warn]");
+      if (fuel || moist || slope || warn) leaveHist();
       if (fuel) { st.fuel = fuel.getAttribute("data-wf-fuel"); onGeometry(); }
       if (moist) { st.moisture = moist.getAttribute("data-wf-moist"); onGeometry(); }
       if (slope) { st.slope = slope.getAttribute("data-wf-slope"); onGeometry(); }
@@ -441,6 +453,7 @@
     });
     ui.results.addEventListener("click", openResults);
     ui.clear.addEventListener("click", function () {
+      leaveHist();
       st.run = null;
       st.playing = false;
       st.hour = 0;
@@ -539,6 +552,7 @@
     for (var s = 0; s < speeds.length; s += 1) speeds[s].setAttribute("aria-pressed", Number(speeds[s].getAttribute("data-sim-speed")) === st.speed ? "true" : "false");
     ui.play.textContent = st.playing ? "Pause" : "Play";
     ui.play.setAttribute("aria-pressed", st.playing ? "true" : "false");
+    paintHist();
     paintReadout();
     soundSync();
   }
@@ -609,6 +623,185 @@
     if (handle) handle._wf = "handle";
     fxUpdate();
     requestRender();
+  }
+
+  // ------------------------------------------------------------------ historical wildfires
+  // Real fires from wildfire-history.js. Picking one flies to the real place, loads the closest
+  // fuel, moisture, slope, wind and duration into the controls, draws an approximate footprint
+  // sized to the real area burned growing out from the starting point, and plays the fire from
+  // the real starting point. The spread math, casualty tables, sound and flames are unchanged.
+  var HX = { ents: [], timer: 0, t0: 0, dur: 0, p: 0 };
+  function histList() { return root.GsaWildfireHistory || []; }
+  function histById(id) { var L = histList(); for (var i = 0; i < L.length; i += 1) if (L[i].id === id) return L[i]; return null; }
+  function curHist() { return st.hist && st.hist !== "custom" ? histById(st.hist) : null; }
+  function isPhone() { return (root.innerWidth || 1200) < 800; }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  // Approximate footprint: an ellipse with the real area burned, on the fire's main run.
+  function footRing(h) {
+    var f = h.foot, out = [], n = 64;
+    if (!f) return out;
+    var b = Math.sqrt(f.km2 / (Math.PI * f.lb)), a = b * f.lb;
+    for (var i = 0; i < n; i += 1) {
+      var t = (i / n) * Math.PI * 2, x = a * Math.cos(t), y = b * Math.sin(t);
+      var d = Math.sqrt(x * x + y * y);
+      var p = d < 1e-6 ? { lon: f.c[1], lat: f.c[0] } : destPoint(f.c[1], f.c[0], f.brg + Math.atan2(y, x) * 180 / Math.PI, d);
+      out.push([p.lat, p.lon]);
+    }
+    return out;
+  }
+  function histBox(h) {
+    var w = 180, s = 90, e = -180, n = -90;
+    var add = function (p) { w = Math.min(w, p[1]); e = Math.max(e, p[1]); s = Math.min(s, p[0]); n = Math.max(n, p[0]); };
+    footRing(h).forEach(add);
+    add(h.start);
+    return { w: w, s: s, e: e, n: n };
+  }
+  function hxAdd(o) { var v = viewer(); if (!v) return null; o.id = undefined; var e = v.entities.add(o); HX.ents.push(e); return e; }
+  function hxClear() {
+    var v = viewer();
+    if (HX.timer) { clearInterval(HX.timer); HX.timer = 0; }
+    if (v) HX.ents.forEach(function (e) { try { v.entities.remove(e); } catch (err) {} });
+    HX.ents = []; HX.p = 0;
+    requestRender();
+  }
+  function histClockText(h) {
+    if (!h) return "";
+    return HX.p >= 1 ? "Approximate historical footprint drawn in full. The fire plays from the real starting point." : "Historical footprint spreading from the starting point · " + Math.round(HX.p * 100) + "%";
+  }
+  function hxTick() {
+    var h = curHist();
+    if (!h) { hxClear(); return; }
+    HX.p = HX.dur > 0 ? clamp((performance.now() - HX.t0) / HX.dur, 0, 1) : 1;
+    var clk = $("wf-hist-clock");
+    if (clk) clk.textContent = histClockText(h);
+    requestRender();
+    if (HX.p >= 1) { clearInterval(HX.timer); HX.timer = 0; }
+  }
+  function hxStart(ms) {
+    if (HX.timer) clearInterval(HX.timer);
+    HX.t0 = performance.now(); HX.dur = ms; HX.p = 0;
+    HX.timer = setInterval(hxTick, 60);
+    hxTick();
+  }
+  function drawFootprint(h) {
+    var C = root.Cesium;
+    if (!C || !viewer()) return;
+    var ringLL = footRing(h), src = h.start;
+    if (ringLL.length >= 6) {
+      var grow = function () { return ease(HX.p); };
+      var pts = function () {
+        var g = Math.max(0.02, grow()), flat = [];
+        ringLL.forEach(function (p) { flat.push(src[1] + (p[1] - src[1]) * g, src[0] + (p[0] - src[0]) * g); });
+        return flat;
+      };
+      hxAdd({ polygon: {
+        hierarchy: new C.CallbackProperty(function () { return new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(pts())); }, false),
+        material: new C.ColorMaterialProperty(new C.CallbackProperty(function () { return color("#7a2e12", grow() > 0.02 ? 0.28 : 0); }, false)),
+        height: 0
+      } });
+      hxAdd({ polyline: {
+        positions: new C.CallbackProperty(function () { var f = pts(); f.push(f[0], f[1]); return C.Cartesian3.fromDegreesArray(f); }, false),
+        width: 2, material: color("#d7e6ea", 0.85), depthFailMaterial: color("#d7e6ea", 0.85),
+        show: new C.CallbackProperty(function () { return grow() > 0.02; }, false)
+      } });
+    }
+    hxAdd({ position: C.Cartesian3.fromDegrees(src[1], src[0]),
+      point: { pixelSize: 9, color: color("#12b76a", 1), outlineColor: color("#0b1218", 1), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY } });
+    requestRender();
+  }
+  function flyHist(h, done) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) { done(); return; }
+    var b = histBox(h);
+    var pLat = Math.max(0.03, (b.n - b.s) * 0.18), pLon = Math.max(0.03, (b.e - b.w) * 0.18);
+    var extraS = isPhone() ? (b.n - b.s + pLat * 2) * 0.9 : 0;
+    var extraE = isPhone() ? 0 : (b.e - b.w + pLon * 2) * 0.55;
+    try {
+      v.camera.flyTo({ destination: C.Rectangle.fromDegrees(b.w - pLon, b.s - pLat - extraS, b.e + pLon + extraE, b.n + pLat), duration: 2.4,
+        complete: done, cancel: done });
+    } catch (err) { done(); }
+  }
+  function leaveHist() {
+    if (!curHist()) return;
+    st.hist = "custom";
+    st.histSeq += 1;
+    hxClear();
+    paintHist();
+  }
+  function clearRun() {
+    st.run = null;
+    st.playing = false;
+    st.hour = 0;
+    st.aim = null;
+    clearEnts();
+    fxClear();
+    if (snd) snd.stop();
+    if (ui) ui.hideCard();
+  }
+  function applyHist(id) {
+    var h = histById(id);
+    if (!h) {
+      var was = Boolean(curHist());
+      leaveHist();
+      if (was) clearRun();
+      renderHud();
+      requestRender();
+      return false;
+    }
+    hxClear();
+    clearRun();
+    st.hist = h.id;
+    var seq = (st.histSeq += 1);
+    st.fuel = fuelById(h.fuel).id;
+    st.moisture = MOISTURE[h.moisture] != null ? h.moisture : "dry";
+    st.slope = SLOPE[h.slope] != null ? h.slope : "flat";
+    st.windMph = clamp(Math.round(num(h.windMph, 10)), 0, 40);
+    st.windDeg = ((Math.round(num(h.windDeg, 90)) % 360) + 360) % 360;
+    st.hours = clamp(Math.round(num(h.hours, 12)), 1, 72);
+    st.warned = false;
+    st.hudClosed = false;
+    FX.hidden = false;
+    st.aim = { lon: h.start[1], lat: h.start[0] };
+    draw();
+    drawFootprint(h);
+    renderHud();
+    var info = $("wf-hist");
+    if (info) { try { info.scrollTop = 0; } catch (e) {} }
+    flyHist(h, function () {
+      if (seq !== st.histSeq || !curHist()) return;
+      hxStart(9000);
+      if (st.on) runAtAim();
+    });
+    return true;
+  }
+  function histHtml(h) {
+    var f = function (k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; };
+    var rows = f("Date", h.date) + f("Location", h.location) + f("Start / cause", h.cause) + f("Area burned", h.area) +
+      f("Peak wind / conditions", h.wind) + f("Structures destroyed", h.structures) + f("Deaths", h.deaths) + f("Damage", h.damage);
+    var fuel = fuelById(h.fuel);
+    rows += f("Simulator settings", fuel.name + ", " + h.moisture + " fuel, " + h.slope + " slope, wind " + h.windMph + " mph toward " + h.windDeg + "°, " + h.hours + " h");
+    var note = "The pale outline is an approximate footprint sized to the real area burned, not a surveyed perimeter; it spreads from the starting point (green dot). The orange outline, flames and counts are the simulator from the real starting point with today's population, not the historical toll. The model has no ember spotting or crown fire, so the wind and hours are tuned so its outline reaches about as far as the real fire's main run; the real peak winds are listed above.";
+    return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      '<p class="wf-hist-clock" id="wf-hist-clock">' + esc(histClockText(h)) + "</p>" +
+      '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
+      '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
+      '<p class="hz-note">' + esc(note) + "</p>";
+  }
+  function paintHist() {
+    if (!st.histDrop) return;
+    var h = curHist();
+    st.histDrop.render({
+      items: [{ id: "custom", name: "Custom", sub: "Pick your own fire start and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+      selected: h ? h.id : "custom",
+      label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical wildfires" }
+    });
+    var info = $("wf-hist");
+    if (info) {
+      info.hidden = !h;
+      var key = h ? h.id : "";
+      if (info.getAttribute("data-wf-hist") !== key) { info.setAttribute("data-wf-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
+    }
   }
 
   // ------------------------------------------------------------------ fire and smoke picture
@@ -892,6 +1085,7 @@
       var g = groundAt(ev.endPosition || ev.position);
       if (!at || !g) return;
       st.drag.moved = true;
+      leaveHist();
       st.windDeg = bearingOf(at, g);
       if (st.run) st.run.windDeg = st.windDeg;
       draw();
@@ -1068,6 +1262,7 @@
       renderHud();
     } else {
       st.on = false;
+      leaveHist();
       st.playing = false;
       st.run = null;
       st.aim = null;
@@ -1093,6 +1288,7 @@
     if (ownsPick(position)) return true;
     var g = groundAt(position);
     if (!g) return false;
+    leaveHist();
     st.aim = g;
     st.run = null;
     st.playing = false;
@@ -1117,6 +1313,12 @@
     model: root.GsaWildfireModel,
     setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; draw(); renderHud(); },
     seek: seek, play: play, pause: pause,
+    history: { list: histList, apply: applyHist, current: function () { return st.hist; } },
+    state: function () {
+      return { on: st.on, hist: st.hist, fuel: st.fuel, moisture: st.moisture, slope: st.slope, windMph: st.windMph, windDeg: st.windDeg,
+        hours: st.hours, aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat } : null, run: Boolean(st.run), hour: st.hour, playing: st.playing,
+        overlay: HX.ents.length, p: HX.p };
+    },
     debug: function () {
       var shown = 0;
       FX.fl.forEach(function (site) { site.frames.forEach(function (b) { if (b.show) shown += 1; }); });
