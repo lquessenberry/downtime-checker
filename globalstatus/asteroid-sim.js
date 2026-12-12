@@ -546,10 +546,74 @@
     bb.position = gz;
     var bpx = fxSize(bb, FX.blast, gz, blastHeightM(run), 40, camH);
     var bfade = fxDistFade(bpx, camH);
+    // Ground strike with the crater picture: once the explosion has played through, the held plume fades out
+    // over PLUME_FADE_SEC, leaving Will's crater picture on the map (GS-150). Airbursts and ocean strikes keep
+    // the held plume as before.
+    if (st.crater && st.crater.run === run) bfade *= plumeKeep(run);
     bb.color = C.Color.WHITE.withAlpha(bfade);
     bb.show = bfade > 0;
     FX.blastOn = bb.show; FX.blastPx = bb.show ? bpx : 0;
   }
+  // ------------------------------------------------------------------ persistent crater picture
+  // Will's top-down crater picture (transparent WebP, ejecta rays fading to the ground) is draped on the map
+  // at ground zero once the rock has struck and fades up while the blast plays, then stays until Clear,
+  // a new strike, Reset or closing the simulator. Its inner rim is about CRATER_RIM of the picture width,
+  // so the picture is scaled until that rim lands on the simulated crater rim (ejecta reach about 1.9x
+  // the rim radius). Ground strikes only: airbursts and ocean strikes have craterM 0 and draw nothing.
+  // Display only; the crater size, rings and counts are not changed by it.
+  var CRATER_IMG = "/images/asteroid-crater.webp?v=20261212ac1";
+  var CRATER_RIM = 0.5375;
+  var CRATER_FADE_FROM = 1.0, CRATER_FADE_SEC = 2.7;
+  // A real ground impact into a shallow sea (Chicxulub, Chesapeake Bay) sits on the land mask's ocean side,
+  // where the rings-only ocean rule zeroes the simulated crater. Its picture is still drawn, at the crater
+  // size the simulator worked out before that rule, because the real event did leave a crater.
+  function craterSeaGround(run) {
+    var h = run && run.histId ? histById(run.histId) : null;
+    return Boolean(h && /^Ground impact/i.test(h.kind || "") && run.craterRawM > 0 && run.hit.mode !== "airburst");
+  }
+  function craterSizeM(run) {
+    if (!run || !run.hit) return 0;
+    if (!run.ocean) return run.hit.craterM > 0 ? run.hit.craterM : 0;
+    return craterSeaGround(run) ? run.craterRawM : 0;
+  }
+  function craterWanted(run) {
+    return Boolean(run && st.d >= 1 && craterSizeM(run) > 0);
+  }
+  function craterAlpha() {
+    if (!st.run) return 0;
+    return clamp((st.t * st.run.duration - CRATER_FADE_FROM) / CRATER_FADE_SEC, 0, 1);
+  }
+  var PLUME_FADE_SEC = 2.0;
+  function plumeKeep(run) {
+    var played = FX.blast.N / FX.fps;
+    return 1 - clamp((st.t * run.duration - played) / PLUME_FADE_SEC, 0, 1);
+  }
+  function craterClear() {
+    var v = viewer();
+    if (st.crater && v) { try { v.entities.remove(st.crater.ent); } catch (e) {} }
+    st.crater = null;
+  }
+  function craterSync(run) {
+    var C = root.Cesium, v = viewer();
+    if (!craterWanted(run) || !C || !v) { if (st.crater) { craterClear(); requestRender(); } return; }
+    var sizeM = craterSizeM(run);
+    if (st.crater && st.crater.run === run && st.crater.craterM === sizeM) return;
+    craterClear();
+    var half = sizeM / 2 / CRATER_RIM;
+    var ent = v.entities.add({
+      position: C.Cartesian3.fromDegrees(run.lon, run.lat),
+      ellipse: {
+        semiMajorAxis: half, semiMinorAxis: half, zIndex: 2,
+        material: new C.ImageMaterialProperty({
+          image: CRATER_IMG, transparent: true,
+          color: new C.CallbackProperty(function () { return C.Color.WHITE.withAlpha(craterAlpha()); }, false)
+        })
+      }
+    });
+    st.crater = { run: run, craterM: sizeM, ent: ent };
+    requestRender();
+  }
+
   // ------------------------------------------------------------------ sound (shared Sound on / Sound off chip)
   function audioSec() { return st.run ? clamp(st.d, 0, 1) * DESCENT_SEC + st.t * st.run.duration : 0; }
   function soundOn() { return Boolean(st.on && st.run && st.playing && !FX.hidden); }
@@ -640,6 +704,7 @@
       st.d = 0;
       if (snd) snd.stop();
       clearEnts();
+      craterClear();
       fxClear();
       if (ui) ui.hideCard();
       renderHud();
@@ -820,6 +885,7 @@
       addEnt({
         polygon: {
           hierarchy: new C.PolygonHierarchy(positions(run.lon, run.lat, run.hit.craterM / 2000)),
+          zIndex: 1,
           material: color("#1c2430", 0.72),
           outline: true,
           outlineColor: color("#d7e6ea", 0.8)
@@ -841,6 +907,7 @@
         point: { pixelSize: 18 + flash * 28, color: color("#fff4cc", 0.15 + flash * 0.3), disableDepthTestDistance: Number.POSITIVE_INFINITY }
       });
     }
+    craterSync(run);
     fxUpdate();
     requestRender();
   }
@@ -925,6 +992,7 @@
     st.ocean = null;
     if (snd) snd.stop();
     clearEnts();
+    craterClear();
     fxClear();
     if (ui) ui.hideCard();
   }
@@ -1067,7 +1135,8 @@
     var rg = rings(hit);
     var run = {
       lon: aim.lon, lat: aim.lat, hit: hit, rings: rg, heading: st.heading,
-      duration: durationSec(rg), people: {}, popStatus: "loading", ocean: st.ocean, oceanUnknown: st.ocean == null
+      duration: durationSec(rg), people: {}, popStatus: "loading", ocean: st.ocean, oceanUnknown: st.ocean == null,
+      histId: st.hist && st.hist !== "custom" ? st.hist : null
     };
     st.run = run;
     st.t = 0;
@@ -1076,6 +1145,7 @@
     st.aim = null;
     FX.hidden = false;
     clearEnts();
+    craterClear();
     drawRun();
     renderHud();
     lookup(run);
@@ -1083,7 +1153,7 @@
       if (st.run !== run) return;
       run.ocean = st.ocean;
       run.oceanUnknown = st.ocean == null;
-      if (run.ocean) { run.hit = Object.assign({}, run.hit, { craterM: 0 }); }
+      if (run.ocean) { run.craterRawM = run.hit.craterM; run.hit = Object.assign({}, run.hit, { craterM: 0 }); }
       drawRun();
       renderHud();
     });
@@ -1166,7 +1236,7 @@
     var hit = run.hit;
     var rg = run.rings;
     var kind = hit.mode === "airburst" ? "Airburst at " + (hit.burstM / 1000).toFixed(1) + " km" : "Surface impact";
-    var crater = run.ocean ? "Not drawn. A tsunami is not modelled." : (hit.craterM > 0 ? (hit.craterM / 1000).toFixed(2) + " km rim" : "No crater (airburst)");
+    var crater = run.ocean ? (craterSeaGround(run) ? "Picture only (shallow sea). A tsunami is not modelled." : "Not drawn. A tsunami is not modelled.") : (hit.craterM > 0 ? (hit.craterM / 1000).toFixed(2) + " km rim" : "No crater (airburst)");
     if (run.oceanUnknown) crater = "Not drawn. Land or ocean was not confirmed.";
     return C.row("Kind", kind) +
       C.row("Energy", Math.round(hit.energyKt).toLocaleString("en-US") + " kilotons") +
@@ -1242,6 +1312,7 @@
       st.d = 0;
       if (snd) snd.stop();
       clearEnts();
+      craterClear();
       fxClear();
       if (ui) ui.hideCard();
       renderHud();
@@ -1263,7 +1334,7 @@
     var g = groundAt(position);
     if (!g) return false;
     leaveHist();
-    if (st.run) { st.run = null; st.playing = false; st.d = 0; if (snd) snd.stop(); fxClear(); }
+    if (st.run) { st.run = null; st.playing = false; st.d = 0; if (snd) snd.stop(); craterClear(); fxClear(); }
     st.aim = g;
     st.ocean = null;
     checkOcean(g.lon, g.lat).then(function () { renderHud(); });
@@ -1292,7 +1363,7 @@
       return { on: st.on, hist: st.hist, preset: st.preset, diameterM: st.diameterM, density: st.density, speedKms: st.speedKms,
         angleDeg: st.angleDeg, heading: st.heading, aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat } : null,
         run: st.run ? { lon: st.run.lon, lat: st.run.lat, mode: st.run.hit.mode } : null, d: st.d, t: st.t, playing: st.playing,
-        overlay: HX.ents.length };
+        overlay: HX.ents.length, crater: st.crater ? { alpha: craterAlpha(), craterM: st.crater.craterM, semiM: Math.round(st.crater.craterM / 2 / CRATER_RIM) } : null };
     },
     debug: function () {
       return {
