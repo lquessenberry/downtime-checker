@@ -1,0 +1,956 @@
+{
+ "_doc": "Historic presets from the Global Status simulators (Will Casey, globalstatus.app through PR #597): name, place, date and documented toll only. No simulator settings or formulas. Items: [name, group, kind, status, lat, lon, detail, id]. Status 2 historic, 1 potential future scenario.",
+ "kinds": [
+  "Earthquakes",
+  "Volcanic eruptions",
+  "Hurricanes, cyclones and typhoons",
+  "Asteroid impacts and airbursts",
+  "Tornadoes",
+  "Floods",
+  "Wildfires",
+  "Dam failures"
+ ],
+ "groups": [
+  "Earthquakes",
+  "Volcanic eruptions",
+  "Hurricanes, cyclones and typhoons",
+  "Asteroid impacts and airbursts",
+  "Tornadoes",
+  "Floods",
+  "Wildfires",
+  "Dam failures",
+  "Earthquake scenarios (potential future)"
+ ],
+ "items": [
+  [
+   "Tri-State Tornado 1925",
+   4,
+   4,
+   2,
+   37.24,
+   -90.99,
+   "Missouri · Illinois · Indiana · F5 · 695",
+   "tristate-1925"
+  ],
+  [
+   "Joplin 2011",
+   4,
+   4,
+   2,
+   37.055,
+   -94.59,
+   "Joplin, Missouri · EF5 · 158",
+   "joplin-2011"
+  ],
+  [
+   "Bridge Creek–Moore 1999",
+   4,
+   4,
+   2,
+   35.13,
+   -97.85,
+   "Central Oklahoma · F5 · 301 mph · 36",
+   "moore-1999"
+  ],
+  [
+   "Hackleburg–Phil Campbell 2011",
+   4,
+   4,
+   2,
+   34.1,
+   -88.15,
+   "Alabama · Tennessee · EF5 · 72",
+   "hackleburg-2011"
+  ],
+  [
+   "Glazier–Higgins–Woodward 1947",
+   4,
+   4,
+   2,
+   35.98,
+   -100.45,
+   "Texas · Oklahoma · F5 · 181",
+   "woodward-1947"
+  ],
+  [
+   "Tupelo 1936",
+   4,
+   4,
+   2,
+   34.235,
+   -88.77,
+   "Tupelo, Mississippi · F5 · 216",
+   "tupelo-1936"
+  ],
+  [
+   "Waco 1953",
+   4,
+   4,
+   2,
+   31.386,
+   -97.215,
+   "Waco, Texas · F5 · 114",
+   "waco-1953"
+  ],
+  [
+   "Flint–Beecher 1953",
+   4,
+   4,
+   2,
+   43.1,
+   -83.77,
+   "Flint, Michigan · F5 · 116",
+   "flint-1953"
+  ],
+  [
+   "Jarrell 1997",
+   4,
+   4,
+   2,
+   30.82,
+   -97.62,
+   "Jarrell, Texas · F5 · 27",
+   "jarrell-1997"
+  ],
+  [
+   "New Richmond 1899",
+   4,
+   4,
+   2,
+   44.95,
+   -92.73,
+   "New Richmond, Wisconsin · F5 · 117",
+   "newrichmond-1899"
+  ],
+  [
+   "El Reno 2013",
+   4,
+   4,
+   2,
+   35.49,
+   -98.1,
+   "El Reno, Oklahoma · EF3 · widest · 8",
+   "elreno-2013"
+  ],
+  [
+   "Western Kentucky 2021",
+   4,
+   4,
+   2,
+   36.48,
+   -89.14,
+   "Tennessee · Kentucky · EF4 · 57",
+   "wky-2021"
+  ],
+  [
+   "Daulatpur–Saturia 1989",
+   4,
+   4,
+   2,
+   23.97,
+   89.68,
+   "Manikganj, Bangladesh · deadliest on Earth · 1300",
+   "daulatpur-1989"
+  ],
+  [
+   "Great Hurricane of 1780",
+   2,
+   2,
+   2,
+   13.1,
+   -59.55,
+   "Oct 1780 · Lesser Antilles · deadliest Atlantic · About 22,000–27,500 (highest Atlantic toll on record)",
+   "great-1780"
+  ],
+  [
+   "Great Galveston Hurricane",
+   2,
+   2,
+   2,
+   29.1,
+   -95.1,
+   "Sep 8, 1900 · Galveston, Texas · Cat 4 · About 8,000–12,000 (deadliest U.S. natural disaster)",
+   "galveston-1900"
+  ],
+  [
+   "Hurricane Mitch",
+   2,
+   2,
+   2,
+   15.9,
+   -85.7,
+   "Oct–Nov 1998 · Honduras & Nicaragua · Cat 5 · About 11,000–19,000 (with thousands missing)",
+   "mitch-1998"
+  ],
+  [
+   "Hurricane Katrina",
+   2,
+   2,
+   2,
+   30.2,
+   -89.6,
+   "Aug 29, 2005 · Louisiana & Mississippi · Cat 5 peak · About 1,200–1,800 (direct and indirect)",
+   "katrina-2005"
+  ],
+  [
+   "1935 Labor Day Hurricane",
+   2,
+   2,
+   2,
+   24.8,
+   -80.8,
+   "Sep 2, 1935 · Florida Keys · Cat 5 · About 400–600, many of them veterans in work camps",
+   "laborday-1935"
+  ],
+  [
+   "Hurricane Camille",
+   2,
+   2,
+   2,
+   30.3,
+   -89.4,
+   "Aug 17, 1969 · Mississippi coast · Cat 5 · About 259 (including about 150 in the Virginia floods)",
+   "camille-1969"
+  ],
+  [
+   "Hurricane Wilma",
+   2,
+   2,
+   2,
+   25.9,
+   -81.7,
+   "Oct 2005 · Yucatán & South Florida · 882 mb · About 52–87 (counts vary)",
+   "wilma-2005"
+  ],
+  [
+   "Hurricane Allen",
+   2,
+   2,
+   2,
+   26.3,
+   -97.4,
+   "Aug 1980 · Caribbean to South Texas · 190 mph · About 269–281",
+   "allen-1980"
+  ],
+  [
+   "1928 Okeechobee Hurricane",
+   2,
+   2,
+   2,
+   26.7,
+   -80,
+   "Sep 1928 · Puerto Rico & Florida · Cat 5 · About 2,500–4,000 (about 2,500 in Florida)",
+   "okeechobee-1928"
+  ],
+  [
+   "Hurricane Maria",
+   2,
+   2,
+   2,
+   18,
+   -65.9,
+   "Sep 20, 2017 · Dominica & Puerto Rico · Cat 5 · About 2,900–3,000+ (official revised figure for Puerto Rico)",
+   "maria-2017"
+  ],
+  [
+   "Hurricane Andrew",
+   2,
+   2,
+   2,
+   25.5,
+   -80.3,
+   "Aug 24, 1992 · South Florida · Cat 5 · About 65 (26 direct)",
+   "andrew-1992"
+  ],
+  [
+   "Hurricane Patricia",
+   2,
+   2,
+   2,
+   19.4,
+   -105,
+   "Oct 23, 2015 · Jalisco, Mexico · 215 mph · About 13",
+   "patricia-2015"
+  ],
+  [
+   "1970 Bhola Cyclone",
+   2,
+   2,
+   2,
+   21.9,
+   89.9,
+   "Nov 12, 1970 · Bay of Bengal · deadliest cyclone · About 300,000–500,000 (deadliest tropical cyclone on record)",
+   "bhola-1970"
+  ],
+  [
+   "Cyclone Nargis",
+   2,
+   2,
+   2,
+   16,
+   94.45,
+   "May 2, 2008 · Irrawaddy Delta, Myanmar · Cat 4 · About 138,000 (138,373 dead and missing)",
+   "nargis-2008"
+  ],
+  [
+   "Super Typhoon Tip",
+   2,
+   2,
+   2,
+   33.85,
+   135.15,
+   "Oct 1979 · Western Pacific · 870 mb record · About 99",
+   "tip-1979"
+  ],
+  [
+   "1931 China Floods",
+   5,
+   5,
+   2,
+   30.6,
+   114.28,
+   "Jul–Aug 1931 · Yangtze, Huai & Yellow · deadliest on record · About 1–4 million including famine and disease (about 140,000+ drowned; about 2 million is a commonly cited figure)",
+   "china-1931"
+  ],
+  [
+   "1887 Yellow River Flood",
+   5,
+   5,
+   2,
+   34.75,
+   114,
+   "Sep 1887 · Henan · China's Sorrow · About 900,000 to 2 million (drowning, famine and disease)",
+   "yellow-1887"
+  ],
+  [
+   "1938 Yellow River Flood",
+   5,
+   5,
+   2,
+   34.4,
+   114.4,
+   "Jun 1938 · Huayuankou wartime breach · Henan to Jiangsu · About 500,000 to 900,000",
+   "yellow-1938"
+  ],
+  [
+   "1970 Bhola Cyclone Storm Surge",
+   5,
+   5,
+   2,
+   22.25,
+   90.75,
+   "Nov 12, 1970 · Ganges-Brahmaputra Delta · About 300,000 to 500,000",
+   "bhola-1970"
+  ],
+  [
+   "1975 Banqiao Dam Failure",
+   5,
+   5,
+   2,
+   33,
+   114.3,
+   "Aug 8, 1975 · Ru River / Huai basin, Henan · About 26,000 to 240,000 (wide estimates; many later from disease and famine)",
+   "banqiao-1975"
+  ],
+  [
+   "Johnstown Flood",
+   5,
+   5,
+   2,
+   40.326,
+   -78.92,
+   "May 31, 1889 · Johnstown, Pennsylvania · deadliest U.S. flash flood · About 2,209, plus hundreds missing",
+   "johnstown-1889"
+  ],
+  [
+   "Great Mississippi Flood of 1927",
+   5,
+   5,
+   2,
+   33.41,
+   -91.06,
+   "Spring 1927 · Lower Mississippi Valley · About 246–500+ direct (more with secondary effects)",
+   "mississippi-1927"
+  ],
+  [
+   "1642 Kaifeng Flood",
+   5,
+   5,
+   2,
+   34.8,
+   114.31,
+   "Oct 1642 · Yellow River · Kaifeng, Henan · About 300,000 (of a city population near 378,000), from drowning, famine and plague",
+   "kaifeng-1642"
+  ],
+  [
+   "1530 St. Felix's Flood",
+   5,
+   5,
+   2,
+   51.42,
+   4.1,
+   "Nov 5, 1530 · North Sea storm surge · Zeeland · Contemporary accounts say over 100,000 (modern historians think the true toll was lower)",
+   "stfelix-1530"
+  ],
+  [
+   "1954 Yangtze River Flood",
+   5,
+   5,
+   2,
+   30.58,
+   114.3,
+   "Jun–Sep 1954 · Hubei / Wuhan · About 33,000 to 149,000 (higher figures include famine and disease)",
+   "yangtze-1954"
+  ],
+  [
+   "2005 Hurricane Katrina · New Orleans Levee Failures",
+   5,
+   5,
+   2,
+   29.98,
+   -90.06,
+   "Aug 29, 2005 · New Orleans, Louisiana · About 1,800 from Hurricane Katrina in total, most of them in Louisiana",
+   "katrina-2005"
+  ],
+  [
+   "1871 Peshtigo Fire",
+   6,
+   6,
+   2,
+   45.02,
+   -87.82,
+   "Oct 8, 1871 · Wisconsin & Michigan · deadliest wildfire on record · About 1,200–2,500 (estimates; the 1873 report to the Wisconsin Legislature listed 1,182 named dead or missing); more than 350 unidentified v",
+   "peshtigo-1871"
+  ],
+  [
+   "2018 Camp Fire",
+   6,
+   6,
+   2,
+   39.81,
+   -121.43,
+   "Nov 8, 2018 · Paradise, California · deadliest & most destructive CA fire · 85",
+   "camp-2018"
+  ],
+  [
+   "2023 Maui / Lahaina Fire",
+   6,
+   6,
+   2,
+   20.886,
+   -156.668,
+   "Aug 8, 2023 · Lahaina, Hawaii · deadliest U.S. fire in over a century · 102, the deadliest U.S. wildfire since the 1918 Cloquet–Moose Lake fire",
+   "lahaina-2023"
+  ],
+  [
+   "2009 Black Saturday · Kilmore East Fire",
+   6,
+   6,
+   2,
+   -37.31,
+   145.04,
+   "Feb 7, 2009 · Victoria, Australia · deadliest Australian bushfire · 119 (of 173 people killed by all of the Black Saturday fires)",
+   "kilmore-2009"
+  ],
+  [
+   "1910 Big Burn (Great Fire of 1910)",
+   6,
+   6,
+   2,
+   47.2,
+   -115.75,
+   "Aug 20–21, 1910 · Idaho & Montana · 3 million acres in 2 days · 87, at least 78 of them firefighters",
+   "bigburn-1910"
+  ],
+  [
+   "1918 Cloquet–Moose Lake Fire",
+   6,
+   6,
+   2,
+   46.87,
+   -92.6,
+   "Oct 12, 1918 · northeast Minnesota · 453 deaths · 453 (official); about 52,000 people injured or displaced",
+   "cloquet-1918"
+  ],
+  [
+   "2019–20 Black Summer · Gospers Mountain Megafire",
+   6,
+   6,
+   2,
+   -33.03,
+   150.68,
+   "Oct 26, 2019–Jan 12, 2020 · NSW, Australia · largest forest fire · No deaths are attributed directly to this fire in standard summaries; Black Summer killed 33 people directly",
+   "gospers-2019"
+  ],
+  [
+   "1987 Black Dragon Fire",
+   6,
+   6,
+   2,
+   52.98,
+   122.2,
+   "May 6–Jun 2, 1987 · Greater Khingan, China & USSR · 211 deaths · 211 (266 people burned or injured)",
+   "blackdragon-1987"
+  ],
+  [
+   "2016 Fort McMurray Fire (Horse River)",
+   6,
+   6,
+   2,
+   56.68,
+   -111.46,
+   "May 1, 2016 · Alberta, Canada · costliest Canadian disaster · No direct fire deaths; 2 people died in a vehicle crash during the evacuation",
+   "fortmcmurray-2016"
+  ],
+  [
+   "2025 Palisades Fire",
+   6,
+   6,
+   2,
+   34.083,
+   -118.545,
+   "Jan 7, 2025 · Pacific Palisades & Malibu, Los Angeles · 6,837 structures · 12",
+   "palisades-2025"
+  ],
+  [
+   "Chicxulub Impact",
+   3,
+   3,
+   2,
+   21.4,
+   -89.5,
+   "Yucatán, Mexico · about 66 million years ago",
+   "chicxulub"
+  ],
+  [
+   "Vredefort Impact",
+   3,
+   3,
+   2,
+   -27,
+   27.5,
+   "Free State, South Africa · about 2.02 billion years ago",
+   "vredefort"
+  ],
+  [
+   "Sudbury Basin Impact",
+   3,
+   3,
+   2,
+   46.6,
+   -81.183,
+   "Ontario, Canada · about 1.85 billion years ago",
+   "sudbury"
+  ],
+  [
+   "Popigai Impact",
+   3,
+   3,
+   2,
+   71.65,
+   111.183,
+   "Siberia, Russia · about 35.7 million years ago",
+   "popigai"
+  ],
+  [
+   "Chesapeake Bay Impact",
+   3,
+   3,
+   2,
+   37.283,
+   -76.017,
+   "Virginia, United States · about 35.5 million years ago",
+   "chesapeake"
+  ],
+  [
+   "Nördlinger Ries Impact",
+   3,
+   3,
+   2,
+   48.883,
+   10.567,
+   "Bavaria, Germany · about 14.8 million years ago",
+   "ries"
+  ],
+  [
+   "Barringer / Meteor Crater",
+   3,
+   3,
+   2,
+   35.028,
+   -111.023,
+   "Winslow, Arizona, United States · about 50,000 years ago",
+   "barringer"
+  ],
+  [
+   "1908 Tunguska Event",
+   3,
+   3,
+   2,
+   60.903,
+   101.91,
+   "Siberia, Russia · June 30, 1908 · airburst",
+   "tunguska"
+  ],
+  [
+   "1947 Sikhote-Alin Meteorite Fall",
+   3,
+   3,
+   2,
+   46.16,
+   134.653,
+   "Primorsky Krai, Russia · Feb 12, 1947 · iron fall",
+   "sikhotealin"
+  ],
+  [
+   "2013 Chelyabinsk Bolide",
+   3,
+   3,
+   2,
+   54.8,
+   61.1,
+   "Chelyabinsk Oblast, Russia · Feb 15, 2013 · airburst",
+   "chelyabinsk"
+  ],
+  [
+   "Mount Tambora, 1815",
+   1,
+   1,
+   2,
+   -8.25,
+   118,
+   "Sumbawa, Indonesia · April 1815 · VEI 7 · About 10,000–12,000 killed outright by flows and ash; about 71,000 in all with the famine and disease that followed on Sumbawa and Lombok (o",
+   "tambora"
+  ],
+  [
+   "Krakatoa, 1883",
+   1,
+   1,
+   2,
+   -6.102,
+   105.423,
+   "Sunda Strait, Indonesia · 26–27 August 1883 · VEI 6 · 36,417 officially counted, most of them drowned by the tsunamis (some estimates are higher)",
+   "krakatoa"
+  ],
+  [
+   "Mount Pelée, 1902",
+   1,
+   1,
+   2,
+   14.809,
+   -61.165,
+   "Martinique, Caribbean · 8 May 1902 · VEI 4 · About 28,000–30,000; nearly everyone in Saint-Pierre died within minutes, and about 1,000–2,000 more were killed at Morne-Rouge on 30 August",
+   "pelee"
+  ],
+  [
+   "Nevado del Ruiz, 1985",
+   1,
+   1,
+   2,
+   4.892,
+   -75.324,
+   "Andes, Colombia · 13 November 1985 · VEI 3 · About 23,000–25,000, more than 20,000 of them in Armero; about 1,800 more died at Chinchiná on the west side",
+   "ruiz"
+  ],
+  [
+   "Mount Unzen, 1792",
+   1,
+   1,
+   2,
+   32.761,
+   130.299,
+   "Kyushu, Japan · 21 May 1792 · VEI 2 · About 15,000: roughly 10,000 in Shimabara and about 5,000 across the Ariake Sea in Higo (Kumamoto)",
+   "unzen"
+  ],
+  [
+   "Laki (Lakagígar), 1783–1784",
+   1,
+   1,
+   2,
+   64.064,
+   -18.226,
+   "Iceland · June 1783 to February 1784 · fissure eruption · About 9,000–10,000 in Iceland, roughly a fifth to a quarter of the population, mostly from the famine that followed; excess deaths in Britai",
+   "laki"
+  ],
+  [
+   "Mount Vesuvius, 79 AD",
+   1,
+   1,
+   2,
+   40.821,
+   14.426,
+   "Bay of Naples, Italy · 79 AD · VEI 5 · At least 2,000 counted from the remains found so far (about 1,150 at Pompeii and more than 300 at Herculaneum); estimates for the whole regi",
+   "vesuvius"
+  ],
+  [
+   "Kelud (Kelut), 1586 and 1919",
+   1,
+   1,
+   2,
+   -7.93,
+   112.308,
+   "East Java, Indonesia · 1586 and 20 May 1919 · VEI 4–5 · About 10,000 in 1586; about 5,100–5,200 in 1919",
+   "kelud"
+  ],
+  [
+   "Santa María, 1902",
+   1,
+   1,
+   2,
+   14.757,
+   -91.552,
+   "Quetzaltenango, Guatemala · 24–25 October 1902 · VEI 6 · At least 5,000 killed by the eruption, with thousands more from a malaria outbreak that followed; estimates run from about 5,000 to more tha",
+   "santamaria"
+  ],
+  [
+   "Shaanxi Earthquake",
+   0,
+   0,
+   2,
+   34.5,
+   109.7,
+   "Shaanxi Province, China · Jan 23, 1556 · about M8.0 · About 820,000–830,000 deaths, the deadliest earthquake on record",
+   "shaanxi"
+  ],
+  [
+   "Tangshan Earthquake",
+   0,
+   0,
+   2,
+   39.63,
+   118.18,
+   "Tangshan, Hebei, China · Jul 28, 1976 · M7.5–7.8 · 242,769 official deaths; some estimates run as high as 650,000–700,000",
+   "tangshan"
+  ],
+  [
+   "Haiyuan Earthquake",
+   0,
+   0,
+   2,
+   36.6,
+   105.3,
+   "Ningxia–Gansu, China · Dec 16, 1920 · M7.8–8.3 · About 200,000–273,000 deaths",
+   "haiyuan"
+  ],
+  [
+   "Antioch Earthquake",
+   0,
+   0,
+   2,
+   36.2,
+   36.16,
+   "Antioch (Antakya), Türkiye · May 526 AD · about M7.0 · About 250,000 deaths",
+   "antioch"
+  ],
+  [
+   "Indian Ocean Earthquake & Tsunami",
+   0,
+   0,
+   2,
+   3.32,
+   95.85,
+   "Off Sumatra, Indonesia · Dec 26, 2004 · M9.1–9.3 · About 227,000–230,000 deaths in 14 countries",
+   "sumatra2004"
+  ],
+  [
+   "1906 San Francisco Earthquake",
+   0,
+   0,
+   2,
+   37.75,
+   -122.55,
+   "San Francisco, CA, USA · Apr 18, 1906 · about M7.9 · 3,000 or more deaths (early official counts of a few hundred were far too low)",
+   "sf1906"
+  ],
+  [
+   "1964 Great Alaska Earthquake",
+   0,
+   0,
+   2,
+   61.02,
+   -147.65,
+   "Prince William Sound, AK, USA · Mar 27, 1964 · M9.2 · About 130 deaths (about 115 in Alaska, most from tsunamis, and 16 in Oregon and California)",
+   "alaska1964"
+  ],
+  [
+   "1811–1812 New Madrid Earthquakes",
+   0,
+   0,
+   2,
+   36.3,
+   -89.6,
+   "New Madrid Seismic Zone, MO, USA · Dec 1811–Feb 1812 · M7.5–8.0 · Unknown, likely tens to hundreds; the region was thinly settled",
+   "newmadrid1811"
+  ],
+  [
+   "1700 Cascadia Earthquake",
+   0,
+   0,
+   2,
+   45.5,
+   -125,
+   "Cascadia Subduction Zone, Pacific Northwest · Jan 26, 1700 · M8.7–9.2 · Unknown; oral histories of coastal First Nations and Native American peoples tell of villages lost",
+   "cascadia1700"
+  ],
+  [
+   "1989 Loma Prieta Earthquake",
+   0,
+   0,
+   2,
+   37.04,
+   -121.88,
+   "SF Bay Area, CA, USA · Oct 17, 1989 · M6.9 · 63 deaths and about 3,757 injuries",
+   "lomaprieta"
+  ],
+  [
+   "1994 Northridge Earthquake",
+   0,
+   0,
+   2,
+   34.21,
+   -118.54,
+   "Los Angeles, CA, USA · Jan 17, 1994 · M6.7 · 57 or more deaths (up to 72 counting indirect deaths) and over 8,700 injuries",
+   "northridge"
+  ],
+  [
+   "1965 Rat Islands Earthquake",
+   0,
+   0,
+   2,
+   51.21,
+   178.5,
+   "Aleutian Islands, AK, USA · Feb 4, 1965 · M8.7 · No deaths; little damage in the sparsely settled islands",
+   "ratislands"
+  ],
+  [
+   "1957 Andreanof Islands Earthquake",
+   0,
+   0,
+   2,
+   51.56,
+   -175.39,
+   "Aleutian Islands, AK, USA · Mar 9, 1957 · M8.6 · No deaths reported; damage in Hawaii and the Aleutians",
+   "andreanof"
+  ],
+  [
+   "Nankai Trough Megaquake",
+   8,
+   0,
+   1,
+   33,
+   135.5,
+   "Scenario, not a forecast · Off Pacific coast of Japan · up to about M9.0 · scenario · About 70–80% chance of an M8–9 in the next 30 years (Japan's Earthquake Research Committee); worst case about 298,000 deaths (2025 Cab",
+   "nankai"
+  ],
+  [
+   "Cascadia Subduction Zone",
+   8,
+   0,
+   1,
+   44.5,
+   -124.9,
+   "Scenario, not a forecast · Offshore NorCal to British Columbia · M8.0–9.2 · scenario · About 10–15% chance of a full M9 in the next 50 years, and higher for a partial M8+ in the south; FEMA planning scenarios estimate th",
+   "cascadia"
+  ],
+  [
+   "Tokyo Metropolitan Area Earthquake",
+   8,
+   0,
+   1,
+   35.65,
+   139.8,
+   "Scenario, not a forecast · Greater Tokyo, Japan · about M7.0–7.5 · scenario · About 70% chance of an M7-class quake under the capital region in 30 years; worst-case estimates run from about 10,000 to more than 20,000 d",
+   "tokyo"
+  ],
+  [
+   "Southern San Andreas Fault",
+   8,
+   0,
+   1,
+   33.35,
+   -115.73,
+   "Scenario, not a forecast · Salton Sea to Los Angeles, CA · about M7.8–8.0 · scenario · The southern San Andreas last broke in 1857 (Fort Tejon, M7.9) and its southernmost part in about 1690; the ShakeOut scenario estimat",
+   "sanandreas"
+  ],
+  [
+   "New Madrid Seismic Zone",
+   8,
+   0,
+   1,
+   36.3,
+   -89.6,
+   "Scenario, not a forecast · MO/AR/TN/KY Mississippi Valley · M7.0–8.0 · scenario · About 7–10% chance of an M7+ in 50 years and 25–40% for an M6+ (USGS); a 2009 FEMA study estimated about 3,500 deaths and 7 million people",
+   "newmadrid"
+  ],
+  [
+   "Banqiao Dam Failure (and cascade)",
+   7,
+   7,
+   2,
+   32.983,
+   113.617,
+   "Henan, China · Aug 8, 1975 · Typhoon Nina · About 26,000 drowned in the first flood (official count); 85,000 to about 240,000 including the famine and disease that followed (estimates ",
+   "banqiao"
+  ],
+  [
+   "Machchhu II Dam Failure",
+   7,
+   7,
+   2,
+   22.75,
+   70.857,
+   "Morbi, Gujarat, India · Aug 11, 1979 · About 1,800–2,000 deaths in official counts; other estimates run as high as 25,000",
+   "machchhu"
+  ],
+  [
+   "South Fork Dam Failure (Johnstown Flood)",
+   7,
+   7,
+   2,
+   40.348,
+   -78.773,
+   "South Fork, Pennsylvania, USA · May 31, 1889 · 2,209 confirmed deaths, including 99 entire families and 396 children",
+   "southfork"
+  ],
+  [
+   "Vajont Dam Disaster",
+   7,
+   7,
+   2,
+   46.2675,
+   12.3289,
+   "Longarone, Veneto, Italy · Oct 9, 1963 · landslide megatsunami · About 1,910–2,000 deaths (commonly cited as 1,917)",
+   "vajont"
+  ],
+  [
+   "St. Francis Dam Disaster",
+   7,
+   7,
+   2,
+   34.5469,
+   -118.5114,
+   "San Francisquito Canyon, California, USA · Mar 12–13, 1928 · At least 431 deaths (estimates range from about 425 to over 600)",
+   "stfrancis"
+  ],
+  [
+   "Malpasset Dam Failure",
+   7,
+   7,
+   2,
+   43.5117,
+   6.7567,
+   "Fréjus, Var, France · Dec 2, 1959 · 423 deaths (official count)",
+   "malpasset"
+  ],
+  [
+   "Teton Dam Failure",
+   7,
+   7,
+   2,
+   43.9097,
+   -111.5389,
+   "Fremont and Madison Counties, Idaho, USA · June 5, 1976 · 11 deaths (some counts include later deaths for 14); about 13,000 cattle killed",
+   "teton"
+  ]
+ ]
+}

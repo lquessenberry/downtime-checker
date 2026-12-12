@@ -54,3 +54,11 @@ function gs_demo_persona_view(): string {
   }
   return $changed ? 'demos listed in the persona content view' : 'persona content view already lists demos';
 }
+
+/**
+ * Adds the historic simulator and live-layer demos (add-only).
+ */
+function gs_demo_update_11001(): string {
+  $made = \Drupal::service('gs_demo.generator')->run();
+  return $made['demos'] ? 'Demos added: ' . implode(', ', $made['demos']) : 'No new demos to add.';
+}

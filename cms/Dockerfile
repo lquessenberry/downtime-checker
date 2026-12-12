@@ -36,6 +36,7 @@ COPY --from=adminui /src/out web/admin-ui
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-progress \
       --prefer-dist --optimize-autoloader \
  && rm -rf /root/.composer/cache web/sites/default/files web/sites/default/settings.php \
+ && rm -f web/robots.txt \
  && mkdir -p web/sites/default config/sync \
  && cp docker/settings.php web/sites/default/settings.php \
  && cp docker/healthz.php web/healthz.php \

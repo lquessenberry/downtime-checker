@@ -163,7 +163,7 @@
     var s = d.summary || {}, lg = d.legend || ['Up', 'Slow or partial', 'Down'];
     var tot = q('[data-gs-demo-totals]');
     if (tot) {
-      tot.textContent = d.history ? (s.total + ' documented damage zones.') :
+      tot.textContent = d.history ? (s.total + ' ' + (d.unit || 'documented damage zones') + '.') :
         fmt(s.total) + ' items: ' + fmt(s.up) + ' ' + lg[0].toLowerCase() + ', ' + fmt(s.degraded) + ' ' + lg[1].toLowerCase() + ', ' + fmt(s.down) + ' ' + lg[2].toLowerCase() + '.' +
         (d.updated ? ' Data from ' + new Date(d.updated).toUTCString().slice(5, 22) + ' UTC.' : '');
     }
@@ -184,7 +184,7 @@
         .sort(function (a, b) { return b.c[2] - a.c[2] || b.c[1] - a.c[1]; })
         .forEach(function (r) {
           var li = document.createElement('li');
-          li.textContent = r.g + ': ' + (d.history ? r.c[2] + ' zones' : fmt(r.c[2]) + ' ' + lg[2].toLowerCase() + ', ' + fmt(r.c[1]) + ' ' + lg[1].toLowerCase() + ', ' + fmt(r.c[0]) + ' ' + lg[0].toLowerCase());
+          li.textContent = r.g + ': ' + (d.history ? r.c[2] + ' ' + (d.unit ? d.unit.replace(/^documented /, '') : 'zones') : fmt(r.c[2]) + ' ' + lg[2].toLowerCase() + ', ' + fmt(r.c[1]) + ' ' + lg[1].toLowerCase() + ', ' + fmt(r.c[0]) + ' ' + lg[0].toLowerCase());
           groups.appendChild(li);
         });
     }

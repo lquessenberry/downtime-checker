@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tool_about
+  - node.type.gs_tool_page
+id: node.gs_tool_page.field_tool_about
+field_name: field_tool_about
+entity_type: node
+bundle: gs_tool_page
+label: 'Good to know'
+description: 'Limits, data sources and caveats. Markdown. Say what the numbers are (estimates, 2015 baseline) and what they are not for.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

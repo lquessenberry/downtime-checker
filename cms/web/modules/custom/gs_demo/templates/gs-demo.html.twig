@@ -84,7 +84,7 @@
     {% if summary %}
       <p class="gs-demo__totals" data-gs-demo-totals>
         {% if history %}
-          {{ summary.total }} {{ 'documented damage zones'|t }}
+          {{ summary.total }} {{ unit|default('documented damage zones') }}
         {% else %}
           {{ summary.total|number_format }} {{ 'items'|t }}: {{ summary.up|number_format }} {{ labels[0]|lower }}, {{ summary.degraded|number_format }} {{ labels[1]|lower }}, {{ summary.down|number_format }} {{ labels[2]|lower }}.
         {% endif %}
@@ -103,7 +103,11 @@
       </div>
     </div>
     {% if body %}<div class="gs-demo__body">{{ body|raw }}</div>{% endif %}
-    <p class="gs-demo__fine">{{ 'This demo replays data the Global Status poller already cached (refreshed at most every 5 minutes). It never starts a scan or calls a source for you. When the cache does not answer, a recorded snapshot is shown and labelled.'|t }}</p>
+    {% if history %}
+      <p class="gs-demo__fine">{{ 'This demo replays documented history that ships with the page. It never starts a scan or calls a source for you.'|t }}</p>
+    {% else %}
+      <p class="gs-demo__fine">{{ 'This demo replays data the Global Status poller already cached (refreshed at most every 5 minutes). It never starts a scan or calls a source for you. When the cache does not answer, a recorded snapshot is shown and labelled.'|t }}</p>
+    {% endif %}
   </section>
 
   {% if related %}
