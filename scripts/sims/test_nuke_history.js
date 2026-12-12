@@ -100,7 +100,7 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
   const mp3 = fs.readFileSync(path.join(G, "sounds/nuke-b29-engine.mp3"));
   assert.strictEqual(gif.toString("ascii", 0, 6), "GIF89a", "B-29 GIF header");
   assert.strictEqual(gif.readUInt16LE(6), 640, "GIF width");
-  assert.strictEqual(gif.readUInt16LE(8), 352, "GIF height");
+  assert.strictEqual(gif.readUInt16LE(8), 362, "GIF height");
   // Sum the per-frame delays from the graphic control extensions (units of 10 ms).
   let total = 0, frames = 0;
   for (let i = 0; i < gif.length - 7; i += 1) {
@@ -126,8 +126,8 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
   assert.strictEqual(it, 3000, "ICBM GIF total duration in ms");
   assert.ok(im.length > 10000 && (im.toString("ascii", 0, 3) === "ID3" || (im[0] === 0xff && (im[1] & 0xe0) === 0xe0)), "ICBM MP3 header");
   assert.ok(src.includes("ms: 3000") && src.includes('gif: "images/nuke-icbm-delivery.gif"') && src.includes('mp3: "sounds/nuke-icbm-delivery.mp3"'), "ICBM timed to its GIF and its asset paths");
-  // Six aircraft: 4-frame GIFs of 2250 ms each, with a 2.25 s clip of its own sound, 128 kbps stereo.
-  const AIR = { f16: [480, 270], mirage2000: [480, 270], b52: [480, 270], b2: [480, 270], b36: [520, 293], tu95: [480, 270] };
+  // Six aircraft: 640x360 top-down 56-frame GIFs of 2250 ms each, with a 2.25 s clip of its own sound, 128 kbps stereo.
+  const AIR = { f16: [640, 360], mirage2000: [640, 360], b52: [640, 360], b2: [640, 360], b36: [640, 360], tu95: [640, 360] };
   for (const [k, [w, h]] of Object.entries(AIR)) {
     const g = fs.readFileSync(path.join(G, "images/nuke-" + k + "-delivery.gif"));
     const m = fs.readFileSync(path.join(G, "sounds/nuke-" + k + "-delivery.mp3"));
@@ -137,7 +137,7 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     for (let i = 0; i < g.length - 7; i += 1) {
       if (g[i] === 0x21 && g[i + 1] === 0xf9 && g[i + 2] === 4) { tot += g.readUInt16LE(i + 4) * 10; fr += 1; }
     }
-    assert.strictEqual(fr, 4, k + " GIF frames"); assert.strictEqual(tot, 2250, k + " GIF duration in ms");
+    assert.strictEqual(fr, 56, k + " GIF frames"); assert.strictEqual(tot, 2250, k + " GIF duration in ms");
     assert.ok(m.toString("ascii", 0, 3) === "ID3" || (m[0] === 0xff && (m[1] & 0xe0) === 0xe0), k + " MP3 header");
     const secs = m.length * 8 / 128000;
     assert.ok(secs > 2.2 && secs < 2.6 && m.length < 60000, k + " MP3 is a trimmed ~2.25 s clip (" + secs.toFixed(2) + " s, " + m.length + " B)");
