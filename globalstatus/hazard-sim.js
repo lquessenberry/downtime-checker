@@ -169,11 +169,14 @@
       '<div class="effects-hud-head"><h2 id="hz-title"></h2>' +
       '<button type="button" id="hz-close" class="pin-card-close" aria-label="Close">×</button></div>' +
       '<p class="effects-lede" id="hz-lede"></p>' +
-      '<div id="hz-chistpick" class="tn-hist-drop hz-chist-drop" hidden></div>' +
+      '<div id="hz-chistpick" class="tn-hist-drop hz-chist-drop" hidden><p class="tn-label hz-label">Historical chemical attacks</p></div>' +
       '<div class="tn-hist hz-chist" id="hz-chist" hidden aria-live="polite"></div>' +
-      '<div class="hz-drop-host" id="hz-drop-host"></div>' +
-      '<div class="hz-histpick" id="hz-histpick" hidden><div id="hz-histdrop" class="tn-hist-drop hz-hist-drop"></div>' +
+      '<div class="hz-histpick" id="hz-histpick" hidden><p class="tn-label hz-label">Historical pandemics</p><div id="hz-histdrop" class="tn-hist-drop hz-hist-drop"></div>' +
       '<div class="tn-hist hz-histinfo" id="hz-histinfo" hidden aria-live="polite"></div></div>' +
+      '<p class="tn-label hz-label" id="hz-drop-title" hidden></p>' +
+      '<div class="hz-drop-host" id="hz-drop-host"></div>' +
+      '<p class="tn-label hz-label" id="hz-bio-title" hidden></p>' +
+      '<div class="hz-drop-host" id="hz-bio-host" hidden></div>' +
       '<div class="hz-detail" id="hz-detail" hidden>' +
       '  <dl class="hz-facts" id="hz-facts"></dl>' +
       '  <div class="hz-actions">' +
@@ -235,19 +238,28 @@
       // Phones: fold the panel away on Run, but keep the spread picture on the map.
       if (ran && isPhone()) { st.hudClosed = true; st.runFold = true; renderHud(); }
     });
+    function chooseAgent(id) {
+      var h = $("hz-hud");
+      if (h) h.scrollTop = 0;
+      leaveHist();
+      var ch = curChemHist();
+      if (ch && ch.agent !== id) leaveChemHist();
+      selectItem(id);
+    }
+    // Disease: one Disease picker. Chemical & Biological: separate Chemical agents and
+    // Biological agents pickers (no tabs inside one picker), like the Nuke Simulator.
     st.drop = root.GsaSimUI.dropdown({
       host: $("hz-drop-host"),
       prefix: "hz",
       placeholder: "Choose",
-      onChoose: function (id) {
-        var h = $("hz-hud");
-        if (h) h.scrollTop = 0;
-        leaveHist();
-        var ch = curChemHist();
-        if (ch && ch.agent !== id) leaveChemHist();
-        selectItem(id);
-      },
-      onGroup: function (g) { if (st.mode) { st.group[st.mode] = g; renderHud(); } }
+      onChoose: chooseAgent
+    });
+    st.bioDrop = root.GsaSimUI.dropdown({
+      host: $("hz-bio-host"),
+      prefix: "hz-bio",
+      placeholder: "Choose biological agent",
+      label: "Biological agents",
+      onChoose: chooseAgent
     });
     st.chistDrop = root.GsaSimUI.dropdown({
       prefix: "hz-chist", host: $("hz-chistpick"), placeholder: "Historical chemical attacks", label: "Historical chemical attacks",
@@ -406,6 +418,8 @@
       $("hz-lede").hidden = false;
       $("hz-lede").textContent = st.error;
       if (st.drop) st.drop.render({ items: [], groups: [], label: null, empty: st.error });
+      if ($("hz-bio-host")) $("hz-bio-host").hidden = true;
+      if ($("hz-bio-title")) $("hz-bio-title").hidden = true;
       $("hz-detail").hidden = true;
       return;
     }
@@ -420,17 +434,39 @@
     var picked = Boolean(st.sel[st.mode]);
     $("hz-lede").hidden = picked;
     var noun = st.mode === "disease" ? "disease" : "weapon";
+    var split = groups.length >= 2;
+    var selEntry = st.sel[st.mode] ? catalogEntry(st.sel[st.mode]) : null;
+    var asItems = function (list) { return list.map(function (e) { return { id: e.id, name: e.name, sub: e.class || "" }; }); };
+    var dropTitle = $("hz-drop-title"), bioTitle = $("hz-bio-title"), bioHost = $("hz-bio-host");
+    if (dropTitle) {
+      dropTitle.hidden = false;
+      dropTitle.textContent = split ? (groups[0].label + " agents") : (st.mode === "disease" ? "Disease" : "Weapon");
+    }
+    if (bioTitle) { bioTitle.hidden = !split; bioTitle.textContent = split ? groups[1].label + " agents" : ""; }
+    if (bioHost) bioHost.hidden = !split;
     if (st.drop) {
+      var inA = !split || (selEntry && selEntry.group === groups[0].id);
       st.drop.render({
-        placeholder: "Choose " + noun,
-        groups: groups.length < 2 ? [] : groups.map(function (gr) { return { id: gr.id, label: gr.label, count: itemsFor(st.mode, gr.id).length }; }),
-        group: g,
-        items: itemsFor(st.mode, groups.length < 2 ? null : g).map(function (e) { return { id: e.id, name: e.name, sub: e.class || "" }; }),
-        selected: st.sel[st.mode],
-        label: selectionLabel(),
+        placeholder: split ? "Choose " + groups[0].label.toLowerCase() + " agent" : "Choose " + noun,
+        groups: [],
+        group: null,
+        items: asItems(itemsFor(st.mode, split ? groups[0].id : null)),
+        selected: inA ? st.sel[st.mode] : null,
+        label: inA ? selectionLabel() : null,
         empty: "Coming in a later phase."
       });
     }
+    if (st.bioDrop && split) {
+      var inB = selEntry && selEntry.group === groups[1].id;
+      st.bioDrop.render({
+        placeholder: "Choose " + groups[1].label.toLowerCase() + " agent",
+        items: asItems(itemsFor(st.mode, groups[1].id)),
+        selected: inB ? st.sel[st.mode] : null,
+        label: inB ? selectionLabel() : null,
+        empty: "Coming in a later phase."
+      });
+    }
+    void g;
     paintHist();
     paintChemHist();
     var it = current();
@@ -2643,6 +2679,7 @@
       // Same for the chemical and biological cloud.
       if (mode === "chembio" && root.GsaChemBioFx) root.GsaChemBioFx.preload();
       if (st.drop) st.drop.setOpen(false);
+      if (st.bioDrop) st.bioDrop.setOpen(false);
       render();
       loadCatalog().then(function () {
         if (st.mode !== mode) return;

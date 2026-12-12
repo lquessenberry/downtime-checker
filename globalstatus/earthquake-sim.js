@@ -255,8 +255,10 @@
     var box = ui.inputs;
     var faultBtns = FAULT_IDS.map(function (f) { return '<button type="button" class="hz-seg" data-eq-fault="' + f + '">' + esc(FAULTS[f].label) + "</button>"; }).join("");
     box.innerHTML =
-      '<p class="tn-label eq-label">Historical &amp; future earthquakes</p>' +
+      '<p class="tn-label eq-label">Historical earthquakes</p>' +
       '<div id="eq-histpick" class="tn-hist-drop eq-hist-drop"></div>' +
+      '<p class="tn-label eq-label">Potential future earthquakes</p>' +
+      '<div id="eq-futpick" class="tn-hist-drop eq-hist-drop eq-fut-drop"></div>' +
       '<div class="tn-hist eq-hist" id="eq-hist" hidden aria-live="polite"></div>' +
       '<label class="tn-range"><span>Moment magnitude <strong id="eq-mw-v"></strong></span><input type="range" id="eq-mw" min="4.5" max="9.5" step="0.1" value="7" aria-label="Moment magnitude"></label>' +
       '<label class="tn-range"><span>Focal depth <strong id="eq-dep-v"></strong></span><input type="range" id="eq-dep" min="5" max="300" step="1" value="15" aria-label="Focal depth in kilometers"></label>' +
@@ -265,10 +267,15 @@
       '<label class="tn-range"><span>Fault strike <strong id="eq-str-v"></strong></span><input type="range" id="eq-str" min="0" max="359" step="1" value="315" aria-label="Fault strike in degrees"></label>' +
       '<button type="button" class="eq-toggle" id="eq-tsu" aria-pressed="false"><span>Tsunami wave front</span><span class="switch" aria-hidden="true"></span></button>';
     if (root.GsaSimUI) {
+      // Two separate pickers, like the Nuke Simulator: Historical, then Potential future.
+      // Picking in one resets the other to Custom.
       st.drop = root.GsaSimUI.dropdown({
-        prefix: "eq-hist", host: $("eq-histpick"), placeholder: "Historical & future earthquakes", label: "Historical and future earthquakes",
-        onGroup: function (g) { st.group = g; st.histSig = ""; paintHist(); },
-        onChoose: function (id) { applyHist(id); }
+        prefix: "eq-hist", host: $("eq-histpick"), placeholder: "Historical earthquakes", label: "Historical earthquakes",
+        onChoose: function (id) { chooseIn("historical", id); }
+      });
+      st.futDrop = root.GsaSimUI.dropdown({
+        prefix: "eq-fut", host: $("eq-futpick"), placeholder: "Potential future earthquakes", label: "Potential future earthquakes",
+        onChoose: function (id) { chooseIn("future", id); }
       });
     }
     $("eq-mw").addEventListener("input", function (e) { leaveHist(); st.mw = Number(e.target.value); renderHud(); });
@@ -543,6 +550,12 @@
     });
     return true;
   }
+  // Custom in a picker only leaves an event chosen from that same picker.
+  function chooseIn(group, id) {
+    var h = curHist();
+    if (id === "custom" && h && h.group !== group) { st.histSig = ""; paintHist(); return false; }
+    return applyHist(id);
+  }
   function f(k, v) { return v ? "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>" : ""; }
   function histHtml(h) {
     var s = M.inputs(h.sim);
@@ -565,16 +578,20 @@
     var L = histList();
     var hist = L.filter(function (x) { return x.group === "historical"; });
     var fut = L.filter(function (x) { return x.group === "future"; });
-    var sig = (h ? h.id : "custom") + "|" + st.group + "|" + L.length;
+    var sig = (h ? h.id : "custom") + "|" + L.length;
     if (st.histSig !== sig) {
       st.histSig = sig;
-      var list = st.group === "future" ? fut : hist;
+      var hOn = h && h.group === "historical" ? h : null;
+      var fOn = h && h.group === "future" ? h : null;
       st.drop.render({
-        groups: [{ id: "historical", label: "Historical", count: hist.length }, { id: "future", label: "Potential future", count: fut.length }],
-        group: st.group,
-        items: [{ id: "custom", name: "Custom", sub: "Click the globe and set your own earthquake" }].concat(list.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
-        selected: h ? h.id : "custom",
-        label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "13 historical · 5 potential future" }
+        items: [{ id: "custom", name: "Custom", sub: "Click the globe and set your own earthquake" }].concat(hist.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        selected: hOn ? hOn.id : "custom",
+        label: hOn ? { name: hOn.name, sub: hOn.sub } : { name: "Custom", sub: "Historical earthquakes" }
+      });
+      if (st.futDrop) st.futDrop.render({
+        items: [{ id: "custom", name: "Custom", sub: "Choose potential future scenario" }].concat(fut.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        selected: fOn ? fOn.id : "custom",
+        label: fOn ? { name: fOn.name, sub: fOn.sub } : { name: "Custom", sub: "Choose potential future scenario" }
       });
     }
     var info = $("eq-hist");
