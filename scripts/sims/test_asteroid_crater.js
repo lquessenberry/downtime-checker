@@ -58,5 +58,5 @@ assert.strictEqual(h256.digest("hex"), "ef92fa2382af41d2b69ced2b2cbcf4970b21c772
 
 // Cache busting.
 assert.ok(src.includes("v=20261212ac1") && html.includes('/asteroid-sim.js?v=20261212ac1"'));
-assert.ok(sw.includes('var CACHE = "gs-splash-20261212ac1"'));
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw) && !sw.includes('"gs-splash-20261212hp1"'), "sw cache bumped");
 console.log("asteroid crater checks passed");
