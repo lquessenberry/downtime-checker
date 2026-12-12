@@ -55,7 +55,7 @@ assert.ok(src.includes("st.playing && !FX.hidden"));
 assert.ok(src.includes('storageKey: "gsa-dambreak-sound"'));
 
 // Cache busting.
-assert.ok(html.includes("/dambreak-sim.js?v=20261211db2"));
+assert.ok(html.includes("/dambreak-sim.js?v=20261211nk2"));
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+"/.test(sw));
 
 // Assets exist and are within budget.

@@ -1050,6 +1050,8 @@
       if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) { try { root.GsaMap.setLayer("effects", false); } catch (e2) {} }
       st.on = true;
       st.hudClosed = false;
+      // Start loading both pictures when the panel opens, so the falling rock shows from the first frame of Play.
+      loadSheet(FX.fall); loadSheet(FX.blast);
       bindDrag();
       loadData();
       renderHud();
@@ -1108,7 +1110,7 @@
     debug: function () {
       return {
         playing: st.playing, d: st.d, t: st.t, fallOn: FX.fallOn, blastOn: FX.blastOn,
-        fallPx: FX.fallPx, blastPx: FX.blastPx, camH: FX.camH, sheets: Boolean(FX.fall.urls && FX.blast.urls),
+        fallPx: FX.fallPx, blastPx: FX.blastPx, camH: FX.camH, sheets: Boolean(FX.fall.urls && FX.blast.urls), sheetsLoading: Boolean(FX.fall.loading || FX.blast.loading),
         sound: Boolean(snd && snd.playing()), muted: Boolean(snd && snd.muted()),
         fallXY: (function () {
           var b = FX.fall.on >= 0 ? FX.fall.frames[FX.fall.on] : null, v = viewer();
