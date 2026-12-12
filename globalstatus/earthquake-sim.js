@@ -191,7 +191,53 @@
     return R[clamp(Math.floor(m + 1e-9), 1, 10) - 1];
   }
 
+  // Where an earthquake is placed and which settings it carries. Plain state in, plain state out (no map, no DOM), so the
+  // rules are testable: a click on the map pins a custom epicenter ANYWHERE and keeps the chosen earthquake's settings; picking an
+  // earthquake while a spot is pinned applies it AT that spot; picking one with no pinned spot goes to its historical site.
+  //   s: { hist, group, pin, aim, mw, depthKm, fault, strike, ruptureFrac, region, tsunami, tsunamiAuto, ocean }
+  var FLOW = {
+    syncTsunami: function (s) {
+      if (s.tsunamiAuto) s.tsunami = s.fault === "megathrust" && s.ocean !== false;
+    },
+    // Map click or tap: pin the epicenter at (lon, lat). The chosen earthquake (if any) and the sliders stay as they are.
+    click: function (s, lon, lat) {
+      s.pin = { lon: lon, lat: lat };
+      s.aim = { lon: lon, lat: lat };
+      s.ocean = null;
+      s.tsunamiAuto = true;
+      FLOW.syncTsunami(s);
+      return s;
+    },
+    // Pick an earthquake preset h. Returns "pin" when it was applied at the pinned map spot, "site" for its historical location.
+    choose: function (s, h) {
+      var i = inputs(h.sim);
+      s.hist = h.id;
+      s.group = h.group;
+      s.mw = i.mw; s.depthKm = i.depthKm; s.fault = i.fault; s.strike = i.strike; s.ruptureFrac = i.ruptureFrac;
+      s.region = h.sim.region || null;
+      if (s.pin) {
+        s.aim = { lon: s.pin.lon, lat: s.pin.lat };
+        s.tsunamiAuto = true;
+        FLOW.syncTsunami(s);
+        return "pin";
+      }
+      s.tsunami = i.tsunami;
+      s.tsunamiAuto = false;
+      s.aim = { lon: h.site[1], lat: h.site[0] };
+      return "site";
+    },
+    // Where Run Simulation runs: the epicenter being aimed, else the pinned map spot.
+    target: function (s) {
+      var at = s.aim || s.pin;
+      return at ? { lon: at.lon, lat: at.lat } : null;
+    },
+    // Back to the chosen earthquake's own historical location.
+    resetSite: function (s) { s.pin = null; s.aim = null; return s; },
+    clear: function (s) { s.pin = null; s.aim = null; s.ocean = null; return s; }
+  };
+
   root.GsaEarthquakeModel = {
+    flow: FLOW,
     faults: FAULTS, faultIds: FAULT_IDS, zones: ZONES, rates: RATES, ipe: IPE,
     inputs: inputs, energyJ: energyJ, ruptureKm: ruptureKm, mmiAt: mmiAt, radiusFor: radiusFor, pgaG: pgaG,
     quake: quake, secAt: secAt, waveKm: waveKm, areaFrac: areaFrac, stadiumKm2: stadiumKm2, toll: toll,
@@ -208,7 +254,7 @@
   var st = {
     on: false, hudClosed: true, mw: 7.0, depthKm: 15, fault: "strike", strike: 315, ruptureFrac: 0.5, region: null, tsunami: false, tsunamiAuto: true,
     aim: null, ocean: null, run: null, u: 0, playing: false, speed: 1, popSeq: 0, data: null,
-    hist: "custom", histSeq: 0, group: "historical", drop: null
+    hist: "custom", histSeq: 0, group: "historical", drop: null, pin: null, flying: false
   };
   var ctx = null, ui = null, snd = null, ents = [], HX = [];
 
@@ -236,9 +282,7 @@
   }
   function cart(pairs) { return pairs.map(function (p) { return root.Cesium.Cartesian3.fromDegrees(p[0], p[1]); }); }
   function settings() { return { mw: st.mw, depthKm: st.depthKm, fault: st.fault, strike: st.strike, ruptureFrac: st.ruptureFrac, tsunami: st.tsunami, region: st.region }; }
-  function syncAutoTsunami() {
-    if (st.tsunamiAuto) st.tsunami = st.fault === "megathrust" && st.ocean !== false;
-  }
+  function syncAutoTsunami() { M.flow.syncTsunami(st); }
 
   // ------------------------------------------------------------------ panel
   function mount() {
@@ -247,7 +291,7 @@
       id: "eq",
       title: "Earthquake Simulator",
       icon: icon(),
-      lede: "Pick a historical or future earthquake, or click the globe to set an epicenter. Rings are the P and S waves; colors are modeled shaking (MMI). This is an illustration for public-safety education, not a prediction.",
+      lede: "Click anywhere on the globe to place an epicenter, then pick an earthquake or set your own magnitude, depth and fault type and press Run Simulation. Or pick one first to replay it at its real location. Rings are the P and S waves; colors are modeled shaking (MMI). This is an illustration for public-safety education, not a prediction.",
       disclaimer: "Illustrative estimate for public-safety education, not a prediction."
     });
     if (!ui) return null;
@@ -283,6 +327,7 @@
     $("eq-str").addEventListener("input", function (e) { leaveHist(); st.strike = Number(e.target.value); if (st.aim && !st.run) drawAim(); renderHud(); });
     $("eq-tsu").addEventListener("click", function () { leaveHist(); st.tsunamiAuto = false; st.tsunami = !st.tsunami; renderHud(); });
     box.addEventListener("click", function (e) {
+      if (e.target.closest("[data-eq-site]")) { resetToSite(); return; }
       var b = e.target.closest("[data-eq-fault]");
       if (!b) return;
       leaveHist();
@@ -307,6 +352,7 @@
     ui.clear.addEventListener("click", function () {
       leaveHist();
       clearRun();
+      M.flow.clear(st);
       renderHud();
       requestRender();
     });
@@ -351,14 +397,20 @@
       fb[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
     paintHist();
-    var place = "Click the globe to set the epicenter, or pick an earthquake above.";
+    var place = "Click anywhere on the globe to place an epicenter, then pick an earthquake or set your own and press Run Simulation.";
+    var ch = curHist();
     if (st.aim) {
-      var where = root.GsaSimUI && root.GsaSimUI.placeText ? root.GsaSimUI.placeText(st.aim.lon, st.aim.lat) : (st.aim.lat.toFixed(2) + ", " + st.aim.lon.toFixed(2));
-      place = "Epicenter: " + where + ". Fault strike " + st.strike + "°.";
+      place = "Epicenter: " + whereText(st.aim) + ".";
+      if (ch && st.pin) place += " " + ch.name + " (Mw " + st.mw.toFixed(1) + ", " + st.depthKm + " km, " + FAULTS[st.fault].short + ") applied at your map spot.";
+      else if (st.pin) place += " Your own earthquake: Mw " + st.mw.toFixed(1) + ", " + st.depthKm + " km, " + FAULTS[st.fault].short + ".";
+      place += " Fault strike " + st.strike + "°.";
       if (st.ocean === true) place += " Offshore.";
+      if (st.pin) place += " Press Run Simulation.";
+    } else if (st.run) {
+      place = "Running at " + whereText(st.run) + ". Click the globe to move the epicenter" + (st.pin ? ", or press Run Simulation to run it again here." : ".");
     }
     ui.place.textContent = place;
-    ui.go.disabled = !st.aim;
+    ui.go.disabled = !M.flow.target(st);
     ui.results.disabled = !st.run;
     ui.clear.disabled = !st.run && !st.aim;
     var speeds = ui.hud.querySelectorAll("[data-sim-speed]");
@@ -366,6 +418,9 @@
     ui.play.textContent = st.playing ? "Pause" : "Play";
     ui.play.setAttribute("aria-pressed", st.playing ? "true" : "false");
     paintReadout();
+  }
+  function whereText(p) {
+    return root.GsaSimUI && root.GsaSimUI.placeText ? root.GsaSimUI.placeText(p.lon, p.lat) : (p.lat.toFixed(2) + ", " + p.lon.toFixed(2));
   }
   function clock(sec) {
     if (sec < 120) return Math.round(sec) + " s";
@@ -413,7 +468,7 @@
     var r = M.rupture(st.aim.lon, st.aim.lat, st.strike, q.ruptureKm, st.ruptureFrac);
     addEnt({ polyline: { positions: cart([[r.a.lon, r.a.lat], [r.b.lon, r.b.lat]]), width: 3, material: new C.PolylineDashMaterialProperty({ color: color("#f5d76e", 0.9), dashLength: 12 }) } });
     var e = addEnt({ position: C.Cartesian3.fromDegrees(st.aim.lon, st.aim.lat),
-      point: { pixelSize: 11, color: color("#0b1218", 0.75), outlineColor: color("#f5d76e", 1), outlineWidth: 3, disableDepthTestDistance: Number.POSITIVE_INFINITY } });
+      point: { pixelSize: 15, color: color("#0b1218", 0.75), outlineColor: color("#f5d76e", 1), outlineWidth: 4, disableDepthTestDistance: Number.POSITIVE_INFINITY } });
     if (e) e._eq = "epicenter";
     requestRender();
   }
@@ -497,15 +552,24 @@
     hxClear();
     paintHist();
   }
-  function clearRun() {
+  // Stops and removes the run but keeps the epicenter, the pinned map spot and what is known about it.
+  function stopRun() {
     st.run = null;
     st.playing = false;
     st.u = 0;
-    st.aim = null;
-    st.ocean = null;
     if (snd) snd.stop();
     clearEnts();
     if (ui) ui.hideCard();
+  }
+  function clearRun() {
+    stopRun();
+    st.aim = null;
+    st.ocean = null;
+  }
+  function cancelFlight() {
+    var v = viewer();
+    if (st.flying && v && v.camera && v.camera.cancelFlight) { try { v.camera.cancelFlight(); } catch (e) {} }
+    st.flying = false;
   }
   function flyTo(lon, lat, km, done) {
     var v = viewer(), C = root.Cesium;
@@ -522,33 +586,72 @@
     var h = histById(id);
     if (!h) {
       var was = Boolean(curHist());
+      cancelFlight();
       leaveHist();
-      if (was) clearRun();
+      if (was) {
+        if (st.pin) { stopRun(); M.flow.click(st, st.pin.lon, st.pin.lat); st.ocean = null; pinOcean(); drawAim(); }
+        else clearRun();
+      }
       renderHud();
       requestRender();
       return false;
     }
+    cancelFlight();
     hxClear();
-    clearRun();
-    st.hist = h.id;
-    st.group = h.group;
+    if (st.pin) stopRun(); else clearRun();
     var seq = (st.histSeq += 1);
+    var mode = M.flow.choose(st, h);
     var s = M.inputs(h.sim);
-    st.mw = s.mw; st.depthKm = s.depthKm; st.fault = s.fault; st.strike = s.strike; st.ruptureFrac = s.ruptureFrac; st.region = h.sim.region || null;
-    st.tsunami = s.tsunami; st.tsunamiAuto = false;
     st.hudClosed = false;
-    st.aim = { lon: h.site[1], lat: h.site[0] };
     drawAim();
     renderHud();
     var info = $("eq-hist");
     if (info) { try { info.scrollTop = 0; } catch (e) {} }
+    // A map spot is pinned: the earthquake is applied right there (press Run Simulation). No flight, no auto run.
+    if (mode === "pin") return true;
     var q = M.quake(s);
     var km = clamp(Math.max(q.zones[3].km, q.ruptureKm * 0.7) * 1.15, 80, 1400);
+    st.flying = true;
     flyTo(h.site[1], h.site[0], km, function () {
-      if (seq !== st.histSeq || !curHist()) return;
+      st.flying = false;
+      if (seq !== st.histSeq || !curHist() || st.pin) return;
       if (st.on) runAtAim();
     });
     return true;
+  }
+  // Back to the chosen earthquake's real location: fly there and replay it.
+  function resetToSite() {
+    var h = curHist();
+    if (!h) return false;
+    M.flow.resetSite(st);
+    clearRun();
+    st.histSig = "";
+    return applyHist(h.id);
+  }
+  // Put the epicenter at a map spot, anywhere. An earthquake already chosen keeps its settings and runs at the spot.
+  function placeAt(lon, lat) {
+    if (curHist()) { st.histSeq += 1; cancelFlight(); hxClear(); }
+    if (st.run) stopRun();
+    M.flow.click(st, lon, lat);
+    var g = { lon: lon, lat: lat };
+    checkOcean(lon, lat).then(function () {
+      if (!st.aim || st.aim.lon !== g.lon || st.aim.lat !== g.lat) return;
+      M.flow.syncTsunami(st);
+      renderHud();
+    });
+    drawAim();
+    if (ui) { ui.hideCard(); st.hudClosed = false; }
+    renderHud();
+    return true;
+  }
+  function pinOcean() {
+    if (!st.pin) return;
+    var p = { lon: st.pin.lon, lat: st.pin.lat };
+    checkOcean(p.lon, p.lat).then(function () {
+      if (!st.pin || st.pin.lon !== p.lon || st.pin.lat !== p.lat) return;
+      M.flow.syncTsunami(st);
+      renderHud();
+    });
   }
   // Custom in a picker only leaves an event chosen from that same picker.
   function chooseIn(group, id) {
@@ -557,7 +660,7 @@
     return applyHist(id);
   }
   function f(k, v) { return v ? "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>" : ""; }
-  function histHtml(h) {
+  function histHtml(h, mode) {
     var s = M.inputs(h.sim);
     var set = "Mw " + s.mw.toFixed(1) + ", " + s.depthKm + " km deep, " + FAULTS[s.fault].label + ", strike " + s.strike + "°" + (s.tsunami ? ", tsunami on" : "");
     var future = h.group === "future";
@@ -565,8 +668,11 @@
       f(future ? "Probability / deaths" : "Deaths", h.toll) + f("Depth", h.depth) + f("Fault", h.fault) + f("Geology", h.geology) +
       f(future ? "Expected damage" : "Damage", h.damage) + f(future ? "Preparation" : "Aftermath", h.aftermath) + f("Simulator settings", set);
     var note = "The rupture line, rings, shaking zones and counts are the simulator at these settings with today's population, not the " + (future ? "official scenario" : "historical toll") + ". Shaking zones are modeled estimates.";
+    var pinNote = "";
+    if (mode === "pin") pinNote = '<p class="hz-note eq-pinned">Applied at your map spot, not at its real location. <button type="button" class="hz-linkbtn" data-eq-site>Reset to historical location</button></p>';
+    else if (mode === "ran-pin") pinNote = '<p class="hz-note eq-pinned">This run used the earthquake\'s settings at a spot you chose on the map, not at its real location.</p>';
     return '<h3 class="tn-hist-title">' + (future ? "Potential Future Scenario" : "Historical Event Info") + "</h3>" +
-      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" + pinNote +
       (root.GsaSimCommon && root.GsaSimCommon.historyPhotosHtml ? root.GsaSimCommon.historyPhotosHtml(h.photos, h.name) : "") +
       '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
       '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
@@ -597,8 +703,8 @@
     var info = $("eq-hist");
     if (info) {
       info.hidden = !h;
-      var key = h ? h.id : "";
-      if (info.getAttribute("data-eq-hist") !== key) { info.setAttribute("data-eq-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
+      var key = h ? h.id + (st.pin ? "@pin" : "") : "";
+      if (info.getAttribute("data-eq-hist") !== key) { info.setAttribute("data-eq-hist", key); info.innerHTML = h ? histHtml(h, st.pin ? "pin" : "") : ""; }
     }
   }
 
@@ -626,10 +732,10 @@
     }, function () { st.ocean = null; return null; });
   }
   function runAtAim() {
-    if (!st.aim) return false;
-    var aim = { lon: st.aim.lon, lat: st.aim.lat };
+    var aim = M.flow.target(st);
+    if (!aim) return false;
     var q = M.quake(settings());
-    var run = { id: (st.runSeq = (st.runSeq || 0) + 1), lon: aim.lon, lat: aim.lat, q: q, people: {}, popStatus: "loading", histId: curHist() ? st.hist : null };
+    var run = { id: (st.runSeq = (st.runSeq || 0) + 1), lon: aim.lon, lat: aim.lat, q: q, people: {}, popStatus: "loading", histId: curHist() ? st.hist : null, pinned: Boolean(st.pin) };
     st.run = run;
     st.u = 0;
     st.playing = false;
@@ -734,7 +840,7 @@
     var h = st.run.histId ? histById(st.run.histId) : null;
     ui.showCard("Full results", "#f97316", '<div class="hz-counter">' + C.counterHtml(counts, st.run.popStatus, { note: liveNote() }) + "</div>" +
       '<dl class="hz-facts">' + rows + "</dl>" + '<p class="hz-note">Shaking zones and ground motion are modeled estimates from published attenuation equations, not measured values.</p>' +
-      (h ? '<div class="eq-card-hist">' + histHtml(h) + "</div>" : ""));
+      (h ? '<div class="eq-card-hist">' + histHtml(h, st.run.pinned ? "ran-pin" : "") + "</div>" : ""));
   }
   function openMethod() {
     if (!ui) return;
@@ -774,6 +880,7 @@
       st.on = false;
       leaveHist();
       clearRun();
+      M.flow.clear(st);
       renderHud();
       requestRender();
     }
@@ -791,21 +898,7 @@
     if (!st.on) return false;
     var g = groundAt(position);
     if (!g) return false;
-    leaveHist();
-    if (st.run) { st.run = null; st.playing = false; st.u = 0; if (snd) snd.stop(); }
-    st.aim = g;
-    st.ocean = null;
-    st.tsunamiAuto = true;
-    syncAutoTsunami();
-    checkOcean(g.lon, g.lat).then(function () {
-      if (!st.aim || st.aim.lon !== g.lon || st.aim.lat !== g.lat) return;
-      syncAutoTsunami();
-      renderHud();
-    });
-    drawAim();
-    if (ui) { ui.hideCard(); st.hudClosed = false; }
-    renderHud();
-    return true;
+    return placeAt(g.lon, g.lat);
   }
   function init(o) { ctx = o || ctx; mount(); }
   function clearAll() { if (st.on) setActive(false); }
@@ -820,11 +913,11 @@
     init: init, setActive: setActive, isOn: function () { return st.on; }, clearAll: clearAll,
     hideHud: hideHud, ownsPick: ownsPick, handleClick: handleClick,
     model: root.GsaEarthquakeModel,
-    setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; drawAim(); renderHud(); },
+    setAim: function (lon, lat) { return placeAt(lon, lat); }, placeAt: placeAt, resetToSite: resetToSite,
     run: runAtAim, seek: seek, play: play, pause: pause,
     history: { list: histList, apply: applyHist, current: function () { return st.hist; } },
     state: function () {
-      return { on: st.on, hist: st.hist, group: st.group, mw: st.mw, depthKm: st.depthKm, fault: st.fault, strike: st.strike, tsunami: st.tsunami,
+      return { on: st.on, hist: st.hist, group: st.group, mw: st.mw, depthKm: st.depthKm, fault: st.fault, strike: st.strike, tsunami: st.tsunami, ruptureFrac: st.ruptureFrac, region: st.region, pin: st.pin ? { lon: st.pin.lon, lat: st.pin.lat } : null,
         aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat } : null, u: st.u, playing: st.playing, ents: ents.length,
         run: st.run ? { lon: st.run.lon, lat: st.run.lat, mw: st.run.q.mw, popStatus: st.run.popStatus, zones: st.run.q.zones.map(function (z) { return [z.id, Math.round(z.km)]; }) } : null,
         sound: Boolean(snd && snd.playing()) };
