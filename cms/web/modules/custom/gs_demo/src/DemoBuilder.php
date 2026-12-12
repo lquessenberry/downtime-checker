@@ -87,6 +87,10 @@ final class DemoBuilder {
         elseif (preg_match('/^beat=([a-z0-9\-]{1,40})$/', $cond, $m)) {
           $step['beat'] = $m[1];
         }
+        elseif (preg_match('/^only=([a-z0-9\-,\s]{1,200})$/', $cond, $m)) {
+          // Chain parts: play only these steps of the linked demo.
+          $step['only'] = array_values(array_filter(array_map('trim', explode(',', $m[1])), 'strlen'));
+        }
       }
       $cam = array_map('trim', explode(',', $p[3] ?? ''));
       if (count($cam) >= 3 && is_numeric($cam[0]) && is_numeric($cam[1]) && is_numeric($cam[2])) {
@@ -145,7 +149,7 @@ final class DemoBuilder {
       $parts = [];
       $leads = [];
       foreach ($steps as $s) {
-        $leads[$s['id']] = ['label' => $s['label'], 'lead' => $s['caption']];
+        $leads[$s['id']] = ['label' => $s['label'], 'lead' => $s['caption'], 'only' => $s['only'] ?? []];
       }
       $chain = array_filter(array_map('trim', explode(',', (string) $n->get('field_demo_chain')->value)));
       if ($chain === []) {
@@ -157,6 +161,10 @@ final class DemoBuilder {
           continue;
         }
         $sub = $this->config($d, 1);
+        if (!empty($leads[$c]['only'])) {
+          $keep = $leads[$c]['only'];
+          $sub['steps'] = array_values(array_filter($sub['steps'], static fn ($st) => in_array($st['id'], $keep, TRUE))) ?: $sub['steps'];
+        }
         $sub['lead'] = $leads[$c]['lead'] ?? '';
         $sub['label'] = $leads[$c]['label'] ?? $sub['title'];
         $sub['url'] = Url::fromRoute('gs_demo.demo', ['slug' => $c])->toString();
@@ -279,6 +287,7 @@ final class DemoBuilder {
       '#sources' => $d['sources'] ?? [],
       '#recorded' => !empty($d['recorded']),
       '#history' => !empty($d['history']),
+      '#unit' => (string) ($d['unit'] ?? 'documented damage zones'),
       '#updated' => (string) ($d['updated'] ?? ''),
       '#first_poster' => $cfg['kind'] === 'tour' ? ($cfg['steps'][0]['poster'] ?? NULL) : NULL,
       '#cta' => $cta,

@@ -117,6 +117,499 @@
     "US power outages: DOE / ORNL ODIN",
     "Imagery: NASA GIBS Blue Marble"
    ]
+  },
+  {
+   "id": "tornado-damage-estimator",
+   "label": "Tornado Damage Estimator",
+   "headline": "Tornado damage estimator",
+   "category": "Simulators",
+   "weight": 30,
+   "seo_title": "Tornado Damage Estimator: EF Scale Path Simulator | Global Status",
+   "seo_description": "Place a tornado on a live globe, pick an EF rating and see a schematic damage path, or replay 13 historic tornadoes such as Joplin and Moore. Free.",
+   "body": "Drop a tornado anywhere on the globe, choose its EF rating and direction, and see a schematic damage path with the estimated people who live inside it. Or replay one of 13 historic tornadoes, from the 1925 Tri-State Tornado to Western Kentucky in 2021.\n\nThe map below is the same live globe as the full app, opened on radar and weather alerts so you can see today's storms first.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button. The view on this page starts on live radar and weather alerts.",
+    "Open the Tornado Simulator | In the layer list, open SIMULATORS and choose the Tornado Simulator.",
+    "Pick a rating or a historic tornado | Choose an EF rating and direction and click the map to place it, or pick a historic tornado such as Joplin 2011 or Bridge Creek–Moore 1999 from the list.",
+    "Read the path | The damage path is drawn as schematic bands by rating, with the estimated people who live inside each band.",
+    "Compare with today | Turn radar and weather alerts back on to see where storms are now."
+   ],
+   "faq": [
+    "How do I estimate tornado damage for my town? | Search your town, open the Tornado Simulator, set an EF rating and place the tornado. The bands show what that rating can do along a path. It is a schematic for learning, not a forecast.",
+    "What is the EF scale? | The Enhanced Fujita scale rates tornadoes from EF0 to EF5 by the damage they leave, as surveyed by the National Weather Service. Tornadoes before 2007 were rated on the original Fujita (F) scale.",
+    "Which historic tornadoes can I replay? | 13, including the 1925 Tri-State Tornado, Joplin 2011, Bridge Creek–Moore 1999, El Reno 2013, Western Kentucky 2021 and Daulatpur–Saturia 1989 in Bangladesh.",
+    "Is this a tornado warning service? | No. For warnings use the National Weather Service, NOAA Weather Radio and your local officials. Global Status is for context and learning.",
+    "Is it free? | Yes, the globe and this simulator are free to look at. Member plans remove ads and add more; see the pricing page for what each plan includes."
+   ],
+   "about": "Damage paths are **schematic**, not predictions or surveys. Historic tolls and ratings come from published records and can differ between sources. Never use this instead of official warnings.",
+   "features": [
+    "Place a tornado anywhere and pick its EF rating and direction",
+    "13 historic tornadoes with photos and records",
+    "Estimated people inside each damage band",
+    "Live radar and weather alerts on the same globe",
+    "Works in a modern browser with no sign-up to look around"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "radar",
+     "nwsalerts"
+    ],
+    "target": {
+     "lon": -95,
+     "lat": 37,
+     "range": 4200000,
+     "heading": 0,
+     "pitch": -72
+    }
+   },
+   "personas": [
+    "storm-spotter",
+    "prepared-household",
+    "first-responder-volunteer",
+    "county-emergency-manager",
+    "civics-geography-teacher",
+    "otr-trucker"
+   ],
+   "demos": [
+    "history-storms-floods-fires",
+    "hazards"
+   ],
+   "credits": [
+    "Historic tornado records: NOAA Storm Prediction Center and National Weather Service storm surveys; published studies.",
+    "Radar and alerts: NOAA / National Weather Service",
+    "Population: GPWv4, NASA SEDAC / CIESIN, Columbia University (CC BY 4.0)",
+    "Historic presets: Global Status Tornado Simulator (Will Casey)",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
+  },
+  {
+   "id": "earthquake-simulator",
+   "label": "Earthquake Simulator and Shaking Map",
+   "headline": "Earthquake simulator and shaking map",
+   "category": "Simulators",
+   "weight": 40,
+   "seo_title": "Earthquake Simulator and Shaking Map: Free Live Globe | Global Status",
+   "seo_description": "Set a magnitude, depth and fault type, see schematic shaking rings on a live globe, or replay 13 historic quakes and 5 future scenarios such as Cascadia.",
+   "body": "Choose a magnitude, depth and fault type, place an earthquake anywhere, and see schematic shaking rings with the estimated people who live inside them. Replay 13 historic earthquakes, from Shaanxi in 1556 to Northridge in 1994, or 5 potential future scenarios such as the Cascadia Subduction Zone and New Madrid.\n\nThe map below is the same live globe as the full app, opened on the live earthquakes layer from the USGS.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button. This view already shows recent earthquakes.",
+    "Open the Earthquake Simulator | In the layer list, open SIMULATORS and choose the Earthquake Simulator.",
+    "Set the quake | Pick a magnitude, depth and fault type and click the map to place it, or choose a historic quake or a future scenario from the list.",
+    "Read the rings | Shaking rings are drawn around the epicenter, with the estimated people inside each ring.",
+    "Check what happened today | Turn the earthquakes layer on to see the latest quakes reported by the USGS."
+   ],
+   "faq": [
+    "Can I simulate a Cascadia earthquake? | Yes. Cascadia is one of 5 potential future scenarios, next to the Nankai Trough, Tokyo, the southern San Andreas Fault and New Madrid. Scenarios are illustrations, not forecasts.",
+    "Which historic earthquakes are included? | 13, including Shaanxi 1556, the 1906 San Francisco earthquake, the 1964 Great Alaska earthquake, the 2004 Indian Ocean earthquake and tsunami, Loma Prieta 1989 and Northridge 1994.",
+    "Where do live earthquakes come from? | The earthquakes layer reads the US Geological Survey feed of recent quakes worldwide.",
+    "Is this an earthquake prediction? | No. Nobody can predict the time and place of an earthquake. The rings are schematic and the scenario probabilities quoted come from agencies such as the USGS.",
+    "Is it free? | Yes, the globe and this simulator are free to look at. Member plans remove ads and add more; see the pricing page for what each plan includes."
+   ],
+   "about": "Shaking rings are **schematic**, not a ShakeMap or a prediction. Pre-instrument magnitudes and old death tolls are estimates and vary between sources.",
+   "features": [
+    "Magnitude, depth and fault type settings",
+    "13 historic earthquakes and 5 future scenarios",
+    "Estimated people inside each ring",
+    "Live USGS earthquakes on the same globe"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "quakes"
+    ],
+    "target": {
+     "lon": -150,
+     "lat": 30,
+     "range": 14000000,
+     "heading": 0,
+     "pitch": -80
+    }
+   },
+   "personas": [
+    "first-responder-volunteer",
+    "prepared-household",
+    "county-emergency-manager",
+    "civics-geography-teacher",
+    "newsroom-researcher"
+   ],
+   "demos": [
+    "history-earthquakes",
+    "hazards"
+   ],
+   "credits": [
+    "Live earthquakes: US Geological Survey (USGS)",
+    "Historic and scenario records: USGS, NOAA NCEI, FEMA, the Earthquake Research Committee and Cabinet Office of Japan, and published studies",
+    "Population: GPWv4, NASA SEDAC / CIESIN, Columbia University (CC BY 4.0)",
+    "Historic presets: Global Status Earthquake Simulator (Will Casey)",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
+  },
+  {
+   "id": "hurricane-simulator",
+   "label": "Hurricane Simulator and Storm Track",
+   "headline": "Hurricane simulator and storm track",
+   "category": "Simulators",
+   "weight": 50,
+   "seo_title": "Hurricane Simulator and Storm Track Map: Free | Global Status",
+   "seo_description": "Steer a hurricane into any coast, pick its category and see schematic wind bands, or replay 15 historic storms such as Katrina, Galveston and Super Typhoon Tip.",
+   "body": "Pick a category, aim a hurricane at any coast and see schematic wind bands with the estimated people who live inside them. Replay 15 historic storms with their tracks, from the Great Hurricane of 1780 and the 1900 Galveston hurricane to Katrina, Maria and Super Typhoon Tip.\n\nThe map below is the same live globe as the full app, opened on the active tropical storms layer.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button. This view shows active tropical storms when there are any.",
+    "Open the Hurricane Simulator | In the layer list, open SIMULATORS and choose the Hurricane Simulator.",
+    "Set the storm | Pick a category and click the coast to place landfall, or choose a historic storm such as Katrina 2005 or Galveston 1900.",
+    "Read the bands | Wind bands are drawn along the track, with the estimated people inside each band.",
+    "Check the live season | Turn the hurricanes layer on to see active storms."
+   ],
+   "faq": [
+    "Which historic hurricanes can I replay? | 15, including the Great Hurricane of 1780, Galveston 1900, the 1935 Labor Day hurricane, Camille, Andrew, Katrina, Maria, Patricia, the 1970 Bhola cyclone, Cyclone Nargis and Super Typhoon Tip.",
+    "Where do live storms come from? | Active storms come from public agency feeds such as the NOAA National Hurricane Center.",
+    "Can I see storm surge? | Historic storms list documented surge where it is known. The simulator bands are schematic and are not a surge forecast.",
+    "Should I use this to decide whether to evacuate? | No. Follow the National Hurricane Center and your local officials.",
+    "Is it free? | Yes, the globe and this simulator are free to look at. Member plans remove ads and add more; see the pricing page for what each plan includes."
+   ],
+   "about": "Wind bands are **schematic**, not a forecast cone. Historic tolls and pressures come from published records and vary between sources.",
+   "features": [
+    "Category and landfall settings",
+    "15 historic hurricanes, cyclones and typhoons",
+    "Estimated people inside each wind band",
+    "Live tropical storms on the same globe"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "hurricanes"
+    ],
+    "target": {
+     "lon": -80,
+     "lat": 24,
+     "range": 7000000,
+     "heading": 0,
+     "pitch": -75
+    }
+   },
+   "personas": [
+    "storm-spotter",
+    "prepared-household",
+    "county-emergency-manager",
+    "first-responder-volunteer",
+    "fleet-dispatcher",
+    "civics-geography-teacher"
+   ],
+   "demos": [
+    "history-hurricanes",
+    "hazards"
+   ],
+   "credits": [
+    "Historic tracks and records: NOAA National Hurricane Center (HURDAT2), IBTrACS and published studies",
+    "Active storms: NOAA National Hurricane Center and partner agencies",
+    "Population: GPWv4, NASA SEDAC / CIESIN, Columbia University (CC BY 4.0)",
+    "Historic presets: Global Status Hurricane Simulator (Will Casey)",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
+  },
+  {
+   "id": "volcano-simulator",
+   "label": "Volcano Eruption Simulator",
+   "headline": "Volcano eruption simulator",
+   "category": "Simulators",
+   "weight": 60,
+   "seo_title": "Volcano Eruption Simulator: Ash and VEI on a Live Globe | Global Status",
+   "seo_description": "Set a VEI, wind and duration, see a schematic ash spread on a live globe, or replay Tambora 1815, Krakatoa 1883, Vesuvius 79 AD and 6 more eruptions.",
+   "body": "Pick a volcano, set the eruption size on the Volcanic Explosivity Index (VEI), the wind and how long it lasts, and see a schematic ash spread with the estimated people underneath it. Replay 9 historic eruptions, including Mount Tambora in 1815, Krakatoa in 1883, Mount Pelée in 1902 and Vesuvius in 79 AD.\n\nThe map below is the same live globe as the full app, opened on the volcanoes layer.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button. This view shows volcanoes on the globe.",
+    "Open the Volcano Simulator | In the layer list, open SIMULATORS and choose the Volcano Simulator.",
+    "Set the eruption | Choose a VEI from 2 to 7, a wind direction and speed and a duration, then click a volcano, or pick a historic eruption from the list.",
+    "Read the ash spread | The ash plume is drawn downwind, with the estimated people under it.",
+    "Read the history | Historic eruptions open with photos, dates, tolls and sources."
+   ],
+   "faq": [
+    "What is VEI? | The Volcanic Explosivity Index rates eruptions from 0 to 8 by the volume of material thrown out. Each step is roughly ten times bigger than the one before.",
+    "Which historic eruptions are included? | 9: Tambora 1815, Krakatoa 1883, Mount Pelée 1902, Nevado del Ruiz 1985, Unzen 1792, Laki 1783–1784, Vesuvius 79 AD, Kelud 1586 and 1919, and Santa María 1902.",
+    "Where does volcano data come from? | Historic figures come from the Smithsonian Global Volcanism Program, the USGS and published studies.",
+    "Is this an ash forecast for flights? | No. Aviation ash advisories come from the Volcanic Ash Advisory Centers.",
+    "Is it free? | Yes, the globe and this simulator are free to look at. Member plans remove ads and add more; see the pricing page for what each plan includes."
+   ],
+   "about": "Ash spreads are **schematic**. Death tolls and volumes are estimates and vary between sources.",
+   "features": [
+    "VEI 2 to 7, wind and duration settings",
+    "9 historic eruptions with photos and records",
+    "Estimated people under the ash",
+    "Volcanoes layer on the same globe"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "volcanoes"
+    ],
+    "target": {
+     "lon": 115,
+     "lat": -5,
+     "range": 9000000,
+     "heading": 0,
+     "pitch": -78
+    }
+   },
+   "personas": [
+    "civics-geography-teacher",
+    "aviation-space-watcher",
+    "newsroom-researcher",
+    "prepared-household"
+   ],
+   "demos": [
+    "history-volcanoes",
+    "hazards"
+   ],
+   "credits": [
+    "Historic eruptions: Smithsonian Global Volcanism Program, USGS, the Royal Society Krakatoa report (1888) and published studies",
+    "Population: GPWv4, NASA SEDAC / CIESIN, Columbia University (CC BY 4.0)",
+    "Historic presets: Global Status Volcano Simulator (Will Casey)",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
+  },
+  {
+   "id": "asteroid-impact-simulator",
+   "label": "Asteroid Impact Simulator",
+   "headline": "Asteroid impact simulator",
+   "category": "Simulators",
+   "weight": 70,
+   "seo_title": "Asteroid Impact Simulator: Drop One on Any Place | Global Status",
+   "seo_description": "Pick an asteroid's size, speed and angle, drop it anywhere and see schematic effect rings, or replay Chicxulub, Tunguska, Chelyabinsk and 7 more impacts.",
+   "body": "Choose an asteroid's size, makeup, speed and entry angle, drop it on any place and see schematic effect rings with the estimated people inside them. Replay 10 historic impacts and airbursts, from Chicxulub 66 million years ago to the 1908 Tunguska event and the 2013 Chelyabinsk bolide.\n\nThe map below is the same live globe as the full app, opened on the population layer so you can see who lives where.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button.",
+    "Open the Asteroid Simulator | In the layer list, open SIMULATORS and choose the Asteroid Simulator.",
+    "Set the impactor | Pick a size, composition, speed and angle and click the map, or choose a historic impact such as Tunguska 1908 or Chelyabinsk 2013.",
+    "Read the rings | Effect rings are drawn around the impact point, with the estimated people inside each ring.",
+    "Read the history | Historic impacts open with photos, crater size and sources."
+   ],
+   "faq": [
+    "Which impacts can I replay? | 10: Chicxulub, Vredefort, Sudbury, Popigai, Chesapeake Bay, Nördlinger Ries, Barringer (Meteor Crater), Tunguska 1908, Sikhote-Alin 1947 and Chelyabinsk 2013.",
+    "What is an airburst? | A rocky body that breaks up in the air before reaching the ground, as at Tunguska and Chelyabinsk. The blast wave does the damage.",
+    "Is an asteroid going to hit Earth? | NASA's Center for Near Earth Object Studies tracks known asteroids. This simulator is for learning, not a hazard alert.",
+    "Is it free? | Yes, the globe and this simulator are free to look at. Member plans remove ads and add more; see the pricing page for what each plan includes."
+   ],
+   "about": "Effect rings are **schematic**, not predictions. Impactor sizes for ancient craters are scientific estimates.",
+   "features": [
+    "Size, composition, speed and angle settings",
+    "10 historic impacts and airbursts",
+    "Estimated people inside each ring",
+    "Same live globe as the full app"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "worldpop"
+    ],
+    "target": {
+     "lon": 60,
+     "lat": 45,
+     "range": 12000000,
+     "heading": 0,
+     "pitch": -80
+    }
+   },
+   "personas": [
+    "aviation-space-watcher",
+    "civics-geography-teacher",
+    "newsroom-researcher"
+   ],
+   "demos": [
+    "history-asteroids",
+    "space"
+   ],
+   "credits": [
+    "Historic impacts: Earth Impact Database (Planetary and Space Science Centre, University of New Brunswick), NASA and published studies",
+    "Population: GPWv4, NASA SEDAC / CIESIN, Columbia University (CC BY 4.0)",
+    "Historic presets: Global Status Asteroid Simulator (Will Casey)",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
+  },
+  {
+   "id": "nuclear-blast-radius",
+   "label": "Nuclear Blast Radius Estimator",
+   "headline": "Nuclear blast radius estimator",
+   "category": "Simulators",
+   "weight": 80,
+   "seo_title": "Nuclear Blast Radius Estimator: Schematic Rings | Global Status",
+   "seo_description": "See schematic blast rings for a chosen weapon on a live globe, and the documented damage zones of Hiroshima and Nagasaki in 1945. For education.",
+   "body": "Choose a weapon, place it on the globe and see schematic damage rings with the estimated people who live inside them. The simulator also holds the documented damage zones of Hiroshima and Nagasaki in August 1945, each with its cited source, told with the respect those cities are owed.\n\nThe map below is the same live globe as the full app, opened on the population layer.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button.",
+    "Open the Nuke Simulator | In the layer list, open SIMULATORS and choose the Nuke Simulator.",
+    "Pick a weapon and a place | Choose a weapon from the list and click the map to place it.",
+    "Read the rings | Schematic rings are drawn around the point, with the estimated people inside each ring.",
+    "Learn the history | Open Hiroshima or Nagasaki to read the documented damage zones of 1945 with their sources."
+   ],
+   "faq": [
+    "What do the rings show? | A schematic of the kinds of damage a weapon of that size can cause at increasing distance, for education. They are not to scale for any real event and not a prediction.",
+    "Can I see what happened at Hiroshima and Nagasaki? | Yes. The documented damage zones of 6 and 9 August 1945 are shown ring by ring, each with its cited source. History, not a forecast.",
+    "How does the estimator work? | It uses published public figures to draw schematic rings. Global Status does not publish its calculations.",
+    "Is it free? | Yes, the globe and this simulator are free to look at. Member plans remove ads and add more; see the pricing page for what each plan includes."
+   ],
+   "about": "Rings are **schematic** and for education only, not a prediction or planning tool. We remember the people of Hiroshima and Nagasaki; the 1945 figures are documented history with cited sources.\n\nInspired by NUKEMAP by Alex Wellerstein, credited with thanks. Global Status is not affiliated with it.",
+   "features": [
+    "Weapon list with schematic damage rings",
+    "Estimated people inside each ring",
+    "Documented Hiroshima and Nagasaki damage zones with sources",
+    "Same live globe as the full app"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "worldpop"
+    ],
+    "target": {
+     "lon": 132.4553,
+     "lat": 34.3946,
+     "range": 900000,
+     "heading": 0,
+     "pitch": -70
+    }
+   },
+   "personas": [
+    "civics-geography-teacher",
+    "newsroom-researcher",
+    "county-emergency-manager"
+   ],
+   "demos": [
+    "nuclear"
+   ],
+   "credits": [
+    "Hiroshima and Nagasaki: documented records cited on each zone in the app and the historic replay demo",
+    "Population: GPWv4, NASA SEDAC / CIESIN, Columbia University (CC BY 4.0)",
+    "Inspiration: NUKEMAP by Alex Wellerstein",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
+  },
+  {
+   "id": "flood-dam-break-simulator",
+   "label": "Flood and Dam Break Simulator",
+   "headline": "Flood and dam break simulator",
+   "category": "Simulators",
+   "weight": 90,
+   "seo_title": "Flood and Dam Break Simulator: Free Live Map | Global Status",
+   "seo_description": "Raise the water or break a dam on a live globe and see a schematic flood, or replay 12 historic floods and 7 dam failures such as Johnstown and Banqiao.",
+   "body": "Raise the water in a river valley or break one of the 3,027 major dams on the globe and see a schematic flood with the estimated people in its way. Replay 12 historic floods, such as the 1927 Great Mississippi Flood and the 1931 China floods, and 7 dam failures, such as South Fork (Johnstown, 1889), St. Francis (1928) and Banqiao (1975).\n\nThe map below is the same live globe as the full app, opened on rivers in flood and global major dams.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button. This view shows river gauges and major dams.",
+    "Open a simulator | In the layer list, open SIMULATORS and choose the Flood Simulator or the Dam Break Simulator.",
+    "Set the flood | Set the water level and click a place, or click a dam to break it, or choose a historic flood or dam failure from the list.",
+    "Read the flood | The flooded area is drawn schematically, with the estimated people inside it.",
+    "Check the rivers now | Turn on rivers in flood to see US river gauges reporting flooding."
+   ],
+   "faq": [
+    "Which historic floods are included? | 12, including the 1887 and 1938 Yellow River floods, the 1931 China floods, the 1927 Great Mississippi Flood, the 1889 Johnstown Flood, the 1970 Bhola cyclone surge and the 2005 New Orleans levee failures.",
+    "Which dam failures are included? | 7: Banqiao (1975), Machchhu II (1979), South Fork (1889), Vajont (1963), St. Francis (1928), Malpasset (1959) and Teton (1976).",
+    "Where does the dam list come from? | Named major dams from OpenStreetMap contributors, saved as a list. It is not a live water level.",
+    "Is this a flood warning? | No. Use the National Weather Service and your local officials for warnings.",
+    "Is it free? | Yes, the globe and this simulator are free to look at. Member plans remove ads and add more; see the pricing page for what each plan includes."
+   ],
+   "about": "Flooded areas are **schematic**, not an inundation model or a forecast. Historic tolls vary widely between sources.",
+   "features": [
+    "Water level and dam break settings",
+    "12 historic floods and 7 dam failures",
+    "3,027 global major dams",
+    "Estimated people inside the flooded area",
+    "Rivers in flood on the same globe"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "rivers",
+     "dams"
+    ],
+    "target": {
+     "lon": -90,
+     "lat": 36,
+     "range": 4000000,
+     "heading": 0,
+     "pitch": -74
+    }
+   },
+   "personas": [
+    "county-emergency-manager",
+    "prepared-household",
+    "first-responder-volunteer",
+    "storm-spotter",
+    "civics-geography-teacher"
+   ],
+   "demos": [
+    "history-storms-floods-fires",
+    "hazards"
+   ],
+   "credits": [
+    "River gauges: NOAA National Weather Service / USGS",
+    "Major dams: OpenStreetMap contributors (ODbL)",
+    "Historic floods and dam failures: published records and studies",
+    "Population: GPWv4, NASA SEDAC / CIESIN, Columbia University (CC BY 4.0)",
+    "Historic presets: Global Status Flood and Dam Break Simulators (Will Casey)",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
+  },
+  {
+   "id": "live-air-traffic-launches",
+   "label": "Live Air Traffic and Upcoming Space Launches",
+   "headline": "Live air traffic and upcoming space launches",
+   "category": "Sky and space",
+   "weight": 100,
+   "seo_title": "Live Air Traffic Map and Upcoming Rocket Launches | Global Status",
+   "seo_description": "Live aircraft with their recent paths, satellites with orbits, and rocket launches planned for the next 30 days, all on one free live globe.",
+   "body": "Watch live aircraft with the path each one just flew, satellites with their orbits and ground tracks, the ISS, and every rocket launch planned for the next 30 days pinned at its launch pad, all on one globe.\n\nThe map below is the same live globe as the full app, opened on aircraft and upcoming launches.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button. This view shows aircraft and launch pads.",
+    "Pick a plane | Click an aircraft to see its card and the recent path it flew.",
+    "See the launches | Turn on upcoming launches and click a pad to see what is planned for the next 30 days.",
+    "Follow a satellite | Turn on satellites and click one to see its orbit and ground track, or follow the ISS.",
+    "Add context | Turn on airport weather, airport delays or GPS interference for the bigger picture."
+   ],
+   "faq": [
+    "Where does aircraft data come from? | The aircraft layer reads the community feed from adsb.lol (ODbL 1.0), cached by the Global Status server.",
+    "Where do launch dates come from? | The Space Devs Launch Library. Launch times often slip, so check the provider before you travel to watch one.",
+    "Where do satellite positions come from? | Orbits from CelesTrak, with positions worked out in your browser.",
+    "Can I track a specific flight? | You can click any aircraft broadcasting a position to see its card and recent path. Some aircraft do not broadcast or are filtered by the feed.",
+    "Is it free? | Yes, the globe and this simulator are free to look at. Member plans remove ads and add more; see the pricing page for what each plan includes."
+   ],
+   "about": "Aircraft positions come from a community receiver network and can lag or have gaps. Launch dates change often. Never use this map for navigation.",
+   "features": [
+    "Live aircraft with recent path",
+    "Rocket launches for the next 30 days",
+    "Satellites with orbits and ground tracks, and the ISS",
+    "Airport weather, delays and GPS interference layers"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "aircraft",
+     "launches"
+    ],
+    "target": {
+     "lon": -85,
+     "lat": 32,
+     "range": 6000000,
+     "heading": 0,
+     "pitch": -72
+    }
+   },
+   "personas": [
+    "aviation-space-watcher",
+    "radio-mesh-operator",
+    "ham-operator",
+    "fleet-dispatcher",
+    "civics-geography-teacher"
+   ],
+   "demos": [
+    "live-skies-launches",
+    "skies",
+    "space"
+   ],
+   "credits": [
+    "Aircraft: adsb.lol (ODbL 1.0)",
+    "Launches: The Space Devs Launch Library",
+    "Satellites: CelesTrak",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
   }
  ]
 }

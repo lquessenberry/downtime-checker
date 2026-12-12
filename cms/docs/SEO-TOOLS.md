@@ -12,3 +12,10 @@ Module: `cms/web/modules/custom/gs_tools`. Content lives in Drupal.
 
 Test: `vendor/bin/drush php:script tests/tools/tools-test.php`.
 Deploy: `drush en gs_tools -y && drush cr` (never `drush cim`). Add seed tools later with `drush php:eval "\\Drupal::service('gs_tools.seeder')->run();"`.
+
+## Wave 1 (landings and demos)
+
+- Eight more tool pages in seed/tools.json: tornado-damage-estimator, earthquake-simulator, hurricane-simulator, volcano-simulator, asteroid-impact-simulator, nuclear-blast-radius, flood-dam-break-simulator, live-air-traffic-launches. Existing sites get them with drush updb (gs_tools_update_11001, add-only; it runs after gs_demo_update_11001).
+- Seven new demos in gs_demo/seed/demos.json: history-earthquakes, history-volcanoes, history-hurricanes, history-asteroids, history-storms-floods-fires (scan demos on the baked history source, gs_demo/data/history.json, built from the simulator presets: names, places, dates and tolls only) and live-skies-launches, radio-shack (chains; a chain step's only=a,b plays just those steps of the linked demo).
+- Persona landings (/l/for-*) get a "Tools and demos for you" section from hook_gs_marketing_landing_alter (gs_tools PersonaLinks): tool pages that list the persona, the matching new demos, then the full globe with UTM tags. Landing text, CTAs and wiki links (PyrateRadio included) are not changed.
+- Nuclear page: NUKEMAP is credited as inspiration in Good to know and credits only, never in the title, description, h1, FAQ or keywords. Rings are described as schematic; no formulas are published.

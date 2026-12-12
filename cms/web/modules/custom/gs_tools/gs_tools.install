@@ -21,3 +21,19 @@ function gs_tools_install(): void {
   // Seeds new tools only. A tool that already exists (and may have been edited) is never touched.
   \Drupal::service('gs_tools.seeder')->run();
 }
+
+/**
+ * Adds the next wave of tool pages (add-only; edited tools are never touched).
+ */
+function gs_tools_update_11001(): string {
+  $made = \Drupal::service('gs_tools.seeder')->run();
+  return $made ? 'Tool pages added: ' . implode(', ', $made) : 'No new tool pages to add.';
+}
+
+/**
+ * Implements hook_update_dependencies().
+ */
+function gs_tools_update_dependencies(): array {
+  // New tool pages link the new demos, so seed the demos first.
+  return ['gs_tools' => [11001 => ['gs_demo' => 11001]]];
+}

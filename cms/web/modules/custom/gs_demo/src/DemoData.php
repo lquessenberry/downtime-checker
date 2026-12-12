@@ -34,7 +34,11 @@ final class DemoData {
     'skies' => ['aircraft' => 'api/aircraft', 'mil' => 'api/mil', 'jamming' => 'api/jamming', 'delays' => 'api/flight-delays', 'tfr' => 'api/faa-tfr'],
     'infrastructure' => ['scan' => 'api/scan-state', 'mesh' => 'api/mesh'],
     'nuclear' => [],
+    'history' => [],
   ];
+
+  /** Sources baked into the module (documented history): never fetched. */
+  public const STATIC = ['nuclear', 'history'];
 
   public const REGIONS = ['North America', 'Latin America', 'Europe', 'Africa', 'Middle East', 'Asia', 'Oceania'];
 
@@ -65,7 +69,7 @@ final class DemoData {
     if (is_array($good) && ($now - (int) ($good['_at'] ?? 0)) < self::TTL) {
       return $this->out($good, $now);
     }
-    if ($source !== 'nuclear' && $appUrl !== '' && $this->lock->acquire('gs_demo:data:' . $source, 20)) {
+    if (!in_array($source, self::STATIC, TRUE) && $appUrl !== '' && $this->lock->acquire('gs_demo:data:' . $source, 20)) {
       try {
         $fresh = $this->fetch($source, $appUrl);
         if ($fresh !== NULL) {
@@ -105,6 +109,9 @@ final class DemoData {
     if ($source === 'nuclear') {
       return self::nuclear();
     }
+    if ($source === 'history') {
+      return self::history();
+    }
     $raw = @file_get_contents(dirname(__DIR__) . '/snapshots/' . basename($source) . '.json');
     $d = $raw === FALSE ? NULL : json_decode($raw, TRUE);
     if (!is_array($d)) {
@@ -136,6 +143,9 @@ final class DemoData {
   public function fetch(string $source, string $appUrl): ?array {
     if ($source === 'nuclear') {
       return self::nuclear();
+    }
+    if ($source === 'history') {
+      return self::history();
     }
     $raw = [];
     foreach (self::SOURCES[$source] as $key => $path) {
@@ -684,6 +694,51 @@ final class DemoData {
       'summary' => self::count($items, $notes),
       'timeline' => $timeline,
       'sources' => $sources,
+    ];
+  }
+
+  /**
+   * Historic events from the simulators' presets (data/history.json): name,
+   * place, date and documented toll only. No simulator settings or formulas.
+   *
+   * @return array<string, mixed>
+   */
+  public static function history(): array {
+    $raw = @file_get_contents(dirname(__DIR__) . '/data/history.json');
+    $d = $raw === FALSE ? NULL : json_decode($raw, TRUE);
+    if (!is_array($d) || !is_array($d['items'] ?? NULL)) {
+      return [];
+    }
+    $items = [];
+    foreach ($d['items'] as $i) {
+      if (!is_array($i) || count($i) < 7 || !is_numeric($i[4]) || !is_numeric($i[5])) {
+        continue;
+      }
+      $items[] = [mb_substr((string) $i[0], 0, 60), (int) $i[1], (int) $i[2], 2, round((float) $i[4], 4), round((float) $i[5], 4), mb_substr((string) $i[6], 0, 220)];
+    }
+    return [
+      'source' => 'history',
+      'title' => 'Historic events',
+      'updated' => '',
+      'live' => FALSE,
+      'recorded' => FALSE,
+      'history' => TRUE,
+      'unit' => 'documented events',
+      'legend' => ['', '', 'Documented event'],
+      'legendNotes' => ['', '', 'Dates, places and tolls from published records; tolls are estimates and vary between sources. Scenarios are marked and are not forecasts.'],
+      'kinds' => array_values(array_map('strval', (array) ($d['kinds'] ?? []))),
+      'groups' => array_values(array_map('strval', (array) ($d['groups'] ?? []))),
+      'items' => $items,
+      'summary' => self::count($items, ['Historic presets from the Global Status simulators on globalstatus.app. History, not a forecast.']),
+      'timeline' => [],
+      'sources' => [
+        ['name' => 'US Geological Survey (USGS)', 'url' => 'https://www.usgs.gov/programs/earthquake-hazards', 'credit' => 'Earthquakes and scenario probabilities', 'updated' => ''],
+        ['name' => 'Smithsonian Global Volcanism Program', 'url' => 'https://volcano.si.edu/', 'credit' => 'Volcanic eruptions', 'updated' => ''],
+        ['name' => 'NOAA National Hurricane Center and IBTrACS', 'url' => 'https://www.nhc.noaa.gov/', 'credit' => 'Hurricanes, cyclones and typhoons', 'updated' => ''],
+        ['name' => 'NOAA Storm Prediction Center', 'url' => 'https://www.spc.noaa.gov/', 'credit' => 'Tornadoes', 'updated' => ''],
+        ['name' => 'Earth Impact Database (University of New Brunswick)', 'url' => 'http://www.passc.net/EarthImpactDatabase/', 'credit' => 'Impact craters', 'updated' => ''],
+        ['name' => 'Global Status simulators (Will Casey)', 'url' => '', 'credit' => 'Historic presets with photos and full citations in the app', 'updated' => ''],
+      ],
     ];
   }
 

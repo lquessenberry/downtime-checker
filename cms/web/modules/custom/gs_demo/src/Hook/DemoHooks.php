@@ -35,6 +35,7 @@ final class DemoHooks {
           'sources' => [],
           'recorded' => FALSE,
           'history' => FALSE,
+          'unit' => 'documented damage zones',
           'updated' => '',
           'first_poster' => NULL,
           'cta' => NULL,

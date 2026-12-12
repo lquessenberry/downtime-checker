@@ -48,7 +48,7 @@ final class Landing {
     $globe = $tour === [] ? '' : $this->globeEmbedUrl($tour[0]);
     $credits = array_values(array_unique(array_filter(array_map(static fn ($b) => (string) ($b['credit'] ?? ''), $tour))));
 
-    return [
+    $build = [
       '#theme' => 'gs_product_landing',
       '#headline' => $headline,
       '#lede' => $lede === '' ? '' : $this->markdown->toHtml($lede),
@@ -88,6 +88,10 @@ final class Landing {
         'contexts' => ['url.path'],
       ],
     ];
+    // Other modules add to a landing (gs_tools: tool and demo links on
+    // persona landings). Context: the landing node and its slug.
+    $this->modules->alter('gs_marketing_landing', $build, $node, $slug);
+    return $build;
   }
 
   /**

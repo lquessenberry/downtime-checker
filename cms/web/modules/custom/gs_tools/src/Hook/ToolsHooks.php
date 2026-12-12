@@ -8,6 +8,8 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Url;
+use Drupal\Core\Render\Markup;
+use Drupal\gs_tools\PersonaLinks;
 use Drupal\gs_tools\Tools;
 use Drupal\node\NodeInterface;
 
@@ -85,6 +87,36 @@ final class ToolsHooks {
     }
     if ($title !== '') {
       $variables['head_title'] = ['title' => $title];
+    }
+  }
+
+  /**
+   * Persona landings (/l/for-<persona>) link their tool pages and demos, then
+   * the full globe: search -> demo -> persona -> globe. Only adds a section;
+   * the landing's own text, CTAs and wiki links (PyrateRadio included) stay.
+   *
+   * @param array<string, mixed> $build
+   */
+  #[Hook('gs_marketing_landing_alter')]
+  public function landingAlter(array &$build, NodeInterface $node, string $slug): void {
+    $persona = PersonaLinks::personaOf($node, $slug);
+    $build['#cache']['tags'] = array_values(array_unique(array_merge($build['#cache']['tags'] ?? [], ['node_list:' . Tools::BUNDLE])));
+    if ($persona === NULL) {
+      return;
+    }
+    $html = (new PersonaLinks($this->tools))->html($persona, (string) ($build['#app'] ?? ''));
+    if ($html === '') {
+      return;
+    }
+    $section = ['title' => (string) t('Tools and demos for you'), 'html' => Markup::create($html)];
+    if (!empty($build['#sections'])) {
+      $build['#sections'][] = $section;
+    }
+    elseif (!empty($build['#prose'])) {
+      $build['#prose'] = Markup::create($build['#prose'] . '<h2>' . $section['title'] . '</h2>' . $html);
+    }
+    else {
+      $build['#sections'] = [$section];
     }
   }
 

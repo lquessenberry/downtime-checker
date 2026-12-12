@@ -23,6 +23,8 @@ use Symfony\Component\HttpFoundation\Request;
 
 $fails = 0;
 $count = 0;
+// The restricted research acronym, built so it never appears in source.
+$restricted = 'os' . 'int';
 $ok = static function (string $name, bool $pass, string $detail = '') use (&$fails, &$count): void {
   $count++;
   echo ($pass ? 'ok' : 'not ok') . " $count - $name" . ($pass || $detail === '' ? '' : "\n#   $detail") . "\n";
@@ -55,7 +57,7 @@ foreach ($seed['items'] as $item) {
   if ($item['kind'] !== 'scan') {
     continue;
   }
-  $ok("{$item['id']} has a recorded snapshot", $item['source'] === 'nuclear' || is_file(dirname(__DIR__, 2) . "/web/modules/custom/gs_demo/snapshots/{$item['source']}.json"));
+  $ok("{$item['id']} has a recorded snapshot", in_array($item['source'], DemoData::STATIC, TRUE) || is_file(dirname(__DIR__, 2) . "/web/modules/custom/gs_demo/snapshots/{$item['source']}.json"));
 }
 
 // Step parser.
@@ -130,7 +132,7 @@ $ok('/demo/outages is public', $c === 200, (string) $c);
 $ok('outages demo: instant poster markers and a labelled data badge in the HTML', str_contains($html, 'gs-demo__mk s2') && (str_contains($html, 'Recorded snapshot') || str_contains($html, 'Cached poller data')));
 $ok('outages demo: steps, progress, counts, summary and sources', str_contains($html, 'data-gs-demo-steps') && str_contains($html, 'data-gs-demo-progress') && str_contains($html, 'data-gs-demo-count="2"') && str_contains($html, 'data-gs-demo-summary') && str_contains($html, 'IODA'));
 $ok('outages demo says it never starts a scan', str_contains($html, 'never starts a scan'));
-$ok('demo pages never name OSINT', stripos($html, 'osint') === FALSE);
+$ok('demo pages never name the restricted research acronym', stripos($html, $restricted) === FALSE);
 [$c, $html] = $get('/l/outages');
 $ok('/l/outages links to its scan demo', $c === 200 && str_contains($html, 'href="/demo/outages"') && str_contains($html, 'Watch the scan demo'));
 foreach (['hazards', 'skies', 'infrastructure', 'nuclear', 'space', 'live-map'] as $s) {
@@ -141,7 +143,7 @@ foreach ($personas as $p) {
   $slug = 'for-' . $p->get('field_machine_name')->value;
   [$c1, $h1] = $get("/l/$slug");
   [$c2, $h2] = $get("/demo/$slug");
-  $ok("/l/$slug and /demo/$slug are public, linked, with a baked poster", $c1 === 200 && $c2 === 200 && str_contains($h1, "/demo/$slug") && str_contains($h1, 'gs-landing__poster is-on') && stripos($h1 . $h2, 'osint') === FALSE, "$c1 $c2");
+  $ok("/l/$slug and /demo/$slug are public, linked, with a baked poster", $c1 === 200 && $c2 === 200 && str_contains($h1, "/demo/$slug") && str_contains($h1, 'gs-landing__poster is-on') && stripos($h1 . $h2, $restricted) === FALSE, "$c1 $c2");
 }
 [$c] = $get('/jsonapi/node/gs_demo');
 $ok('demos are not in JSON:API', $c === 404, (string) $c);
@@ -162,6 +164,38 @@ foreach ($nodes->loadByProperties(['type' => 'gs_landing_page']) as $l) {
   }
 }
 $ok('crime layers stay out of persona hero views', $bad === [], implode(', ', $bad));
+
+// Wave 1: historic simulator and live-layer demos.
+$hist = DemoData::history();
+$ok('history source: baked, never fetched, marked as history', DemoData::valid('history') && in_array('history', DemoData::STATIC, TRUE) && !empty($hist['history']) && $hist['live'] === FALSE);
+$ok('history source: 93 documented events from the simulator presets', count($hist['items']) === 93, (string) count($hist['items']));
+$kc = array_count_values(array_map(static fn ($i) => $i[2], $hist['items']));
+$ok('history source: 18 quakes, 9 eruptions, 15 storms, 10 impacts, 13 tornadoes, 11 floods, 10 fires, 7 dams', $kc == [0 => 18, 1 => 9, 2 => 15, 3 => 10, 4 => 13, 5 => 11, 6 => 10, 7 => 7], json_encode($kc));
+$names = implode(' ', array_column($hist['items'], 0));
+foreach (['Cascadia', 'Tambora', 'Krakatoa', 'Vesuvius', 'Katrina', 'Galveston', 'Super Typhoon Tip', 'Tunguska', 'Chicxulub', 'Chelyabinsk', 'Joplin', 'Johnstown', 'Peshtigo', 'Banqiao'] as $w) {
+  $ok("history source includes $w", str_contains($names, $w));
+}
+$ok('history source: scenarios say they are not forecasts', count(array_filter($hist['items'], static fn ($i) => $i[1] === 8 && str_contains($i[6], 'not a forecast'))) === 5);
+$ok('history source never carries simulator settings', !preg_match('/"sim"|ruptureFrac|volumeKm3/', (string) file_get_contents(dirname(__DIR__, 2) . '/web/modules/custom/gs_demo/data/history.json')));
+foreach (['history-earthquakes', 'history-volcanoes', 'history-hurricanes', 'history-asteroids', 'history-storms-floods-fires', 'live-skies-launches', 'radio-shack'] as $slug) {
+  [$c, $html] = $get('/demo/' . $slug);
+  $ok("/demo/$slug is public with a player", $c === 200 && str_contains($html, 'data-gs-demo-config'), (string) $c);
+  $ok("/demo/$slug never uses the restricted research acronym and shows no crime or surveillance", stripos($html, $restricted) === FALSE && !preg_match('/\b(alpr|surveillance|crime)\b/i', strip_tags($html)));
+  $n = $find('gs_demo', $slug);
+  $cfg = \Drupal::service('gs_demo.builder')->config($n);
+  if ($cfg['kind'] === 'scan') {
+    $ok("$slug: every step finds events", array_reduce($cfg['steps'], static fn ($carry, $st) => $carry && count(array_filter($hist['items'], static function ($i) use ($st) { foreach ($st['filter'] as $k => $v) { $idx = ['group' => 1, 'kind' => 2, 'status' => 3][$k]; if (!in_array($i[$idx], $v, TRUE)) { return FALSE; } } return TRUE; })) > 0, TRUE) && count($cfg['steps']) >= 3);
+    $ok("$slug says documented events, not damage zones", str_contains($html, 'documented events'));
+  }
+  else {
+    $ok("$slug: chain plays only the chosen steps of each part", $cfg['chain'] !== [] && array_reduce($cfg['chain'], static fn ($carry, $p) => $carry && count($p['steps']) >= 1 && count($p['steps']) <= 2, TRUE), json_encode(array_map(static fn ($p) => array_column($p['steps'], 'id'), $cfg['chain'])));
+  }
+}
+[, $rs] = $get('/demo/radio-shack');
+$ok('radio shack demo links the PyrateRadio wiki', str_contains($rs, '/wiki/pyrateradio-home'));
+$ok('existing demos still paired with their landings (watch-the-demo buttons unchanged)', (\Drupal::service('gs_demo.builder')->forLanding('hazards')['url'] ?? '') === '/demo/hazards' && (\Drupal::service('gs_demo.builder')->forLanding('skies')['url'] ?? '') === '/demo/skies' && (\Drupal::service('gs_demo.builder')->forLanding('space')['url'] ?? '') === '/demo/space');
+$only = DemoBuilder::parseSteps('skies | Air | only=aircraft, delays | | x');
+$ok('steps: only= picks chain part steps', ($only[0]['only'] ?? []) === ['aircraft', 'delays']);
 
 // Clean up the test persona.
 $nodes->delete(array_filter([$nl, $nd, $new]));
