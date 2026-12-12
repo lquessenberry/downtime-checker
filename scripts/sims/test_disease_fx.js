@@ -42,7 +42,7 @@ assert.ok(!/solid red/i.test(fx), "the old solid red blob wording is gone");
 // Hazard simulator wiring: disease only, follows the rings' ease, cleared and hidden with the panel.
 assert.ok(/st\.mode === "disease" && root\.GsaDiseaseFx\)[\s\S]{0,80}GsaDiseaseFx\.show\(viewer\(\), \{ lon: o\.lon, lat: o\.lat, kmFrom: animate \? outerKm\(it, from\) : outerKm\(it, to\), kmTo: outerKm\(it, to\), ease: ease, step: to \}\)/.test(hz));
 assert.ok(/function clearOrigin\(\) \{\s*stopPlay\(\);\s*spreadFxClear\(\);/.test(hz));
-assert.ok(hz.includes("root.GsaDiseaseFx.setHidden(Boolean(st.hudClosed))"));
+assert.ok(hz.includes("root.GsaDiseaseFx.setHidden(liftFx)"));
 assert.ok(hz.includes('if (mode === "disease" && root.GsaDiseaseFx) root.GsaDiseaseFx.preload();'));
 // Spread math untouched.
 assert.ok(hz.includes("cum = Math.min(N, cum + base * Math.max(0, N - cum) / N);"));

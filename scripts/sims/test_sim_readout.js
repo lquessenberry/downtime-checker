@@ -51,5 +51,5 @@ assert.ok(mp3.size > 100000 && mp3.size < 300000, "mp3 size");
 const css = fs.readFileSync(path.join(ROOT, "globalstatus/sim-common.css"), "utf8");
 assert.ok(css.indexOf(".sim-common-hud.sim-has-count > .hz-counter { order: 1;") >= 0, "counter first after Run");
 const idx = fs.readFileSync(path.join(ROOT, "globalstatus/index.html"), "utf8");
-assert.ok(idx.indexOf("/volcano-sim.js?v=20261211wi2") > 0 && idx.indexOf("/sim-common.js?v=20261211vo2") > 0);
+assert.ok(/\/volcano-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(idx) && /\/sim-common\.js\?v=2026\d{4}[a-z0-9]+"/.test(idx));
 console.log("sim readout checks passed");

@@ -613,6 +613,8 @@
       renderHud();
     });
     ui.go.addEventListener("click", runAtAim);
+    // Phones: fold the panel away on Run so the run is in view (the run keeps playing).
+    root.GsaSimCommon.collapseOnRun(ui, function () { st.hudClosed = true; renderHud(); });
     ui.play.addEventListener("click", function () { if (st.playing) pause(); else play(); });
     ui.reset.addEventListener("click", function () { pause(); st.d = 0; seek(0, true); if (snd) snd.stop(); });
     ui.scrub.addEventListener("input", function () { pause(); seek(Number(ui.scrub.value) / 1000); });

@@ -472,6 +472,14 @@
       return "<li>" + esc(plain(s.title)) + " · " + esc(plain(s.publisher)) + "</li>";
     }).join("") + "</ul>";
   }
+  // Phones only (the site's phone breakpoint). On a phone the settings panel covers the map,
+  // so pressing Run folds it away and the run plays in full view. The run is not touched;
+  // the simulator's round icon (#effects-reopen) brings the panel back.
+  function isPhone() { return Boolean(root.matchMedia && root.matchMedia("(max-width: 800px)").matches); }
+  function collapseOnRun(ui, collapse) {
+    if (!ui || !ui.go || typeof collapse !== "function") return;
+    ui.go.addEventListener("click", function () { if (isPhone()) collapse(); });
+  }
   function byId(id) { return document.getElementById(id); }
   function el(tag, attrs) {
     var node = document.createElement(tag);
@@ -626,6 +634,8 @@
     showCard: showCard,
     hideCard: hideCard,
     syncPressed: syncPressed,
+    isPhone: isPhone,
+    collapseOnRun: collapseOnRun,
     mount: mount
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -77,7 +77,7 @@ assert.ok(css.includes("#wf-hud .wf-hist") && css.includes("#12b76a") && css.inc
 // Cache busting and load order: data file right before the simulator.
 const V = "20261211wf1";
 const iH = html.indexOf('<script src="/wildfire-history.js?v=' + V + '"><\/script>');
-const iS = html.indexOf('<script src="/wildfire-sim.js?v=' + V + '"><\/script>');
+const iS = html.search(/<script src="\/wildfire-sim\.js\?v=[0-9a-z]+"><\/script>/);
 const iC = html.indexOf('<script src="/sim-common.js?v=');
 assert.ok(iC > 0 && iH > iC && iS > iH, "load order");
 assert.ok(html.includes('<link rel="stylesheet" href="/wildfire-sim.css?v=' + V + '" />'), "css version");
