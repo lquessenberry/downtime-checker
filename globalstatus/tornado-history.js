@@ -9,6 +9,7 @@
   root.GsaTornadoHistory = [
     {
       "id": "tristate-1925",
+      "photos": [{"src": "assets/history/tornado/tristate-1925-1.webp", "caption": "Longfellow School in Murphysboro, Illinois, destroyed by the tornado", "credit": "Unknown photographer, 1925 / Public Domain"}, {"src": "assets/history/tornado/tristate-1925-2.webp", "caption": "Destroyed homes in Gorham, Illinois", "credit": "Unknown photographer, 1925 / Public Domain"}, {"src": "assets/history/tornado/tristate-1925-3.webp", "caption": "Destruction in Griffin, Indiana", "credit": "Edeans, Wikimedia Commons (CC BY-SA 3.0)"}],
       "name": "Tri-State Tornado 1925",
       "sub": "Missouri · Illinois · Indiana · F5",
       "date": "March 18, 1925",
@@ -81,6 +82,7 @@
     },
     {
       "id": "joplin-2011",
+      "photos": [{"src": "assets/history/tornado/joplin-2011-1.webp", "caption": "St. John's Regional Medical Center after the tornado", "credit": "Intelati, Wikimedia Commons (CC0)"}, {"src": "assets/history/tornado/joplin-2011-2.webp", "caption": "Neighborhoods flattened across Joplin", "credit": "NOAA / Public Domain"}, {"src": "assets/history/tornado/joplin-2011-3.webp", "caption": "Debris field in Joplin weeks later", "credit": "U.S. Army Corps of Engineers / Public Domain"}],
       "name": "Joplin 2011",
       "sub": "Joplin, Missouri · EF5",
       "date": "May 22, 2011",
@@ -125,6 +127,7 @@
     },
     {
       "id": "moore-1999",
+      "photos": [{"src": "assets/history/tornado/moore-1999-1.webp", "caption": "The tornado on the ground near Moore, May 3, 1999", "credit": "Mike Eilts, NOAA NSSL / Public Domain"}, {"src": "assets/history/tornado/moore-1999-2.webp", "caption": "Homes destroyed in Moore, Oklahoma", "credit": "Xpda, Wikimedia Commons (CC BY 3.0)"}, {"src": "assets/history/tornado/moore-1999-3.webp", "caption": "A Moore house torn apart by the tornado", "credit": "Mike Branick, NOAA / Public Domain"}],
       "name": "Bridge Creek–Moore 1999",
       "sub": "Central Oklahoma · F5 · 301 mph",
       "date": "May 3, 1999",
@@ -173,6 +176,7 @@
     },
     {
       "id": "hackleburg-2011",
+      "photos": [{"src": "assets/history/tornado/hackleburg-2011-1.webp", "caption": "A house swept away in Hackleburg, Alabama", "credit": "NWS Birmingham / Public Domain"}, {"src": "assets/history/tornado/hackleburg-2011-2.webp", "caption": "Damage in Phil Campbell, Alabama", "credit": "NWS Huntsville / Public Domain"}, {"src": "assets/history/tornado/hackleburg-2011-3.webp", "caption": "Aerial view of the damage path", "credit": "Alabama National Guard / Public Domain"}],
       "name": "Hackleburg–Phil Campbell 2011",
       "sub": "Alabama · Tennessee · EF5",
       "date": "April 27, 2011",
@@ -225,6 +229,7 @@
     },
     {
       "id": "woodward-1947",
+      "photos": [{"src": "assets/history/tornado/woodward-1947-1.webp", "caption": "Aerial view of Woodward, Oklahoma after the tornado", "credit": "Unknown photographer, 1947 / Public Domain"}, {"src": "assets/history/tornado/woodward-1947-2.webp", "caption": "The south side of Glazier, Texas", "credit": "Vernon W. Schaad, NWS / Public Domain"}, {"src": "assets/history/tornado/woodward-1947-3.webp", "caption": "Damaged Woodward County Courthouse", "credit": "U.S. Weather Bureau / Public Domain"}],
       "name": "Glazier–Higgins–Woodward 1947",
       "sub": "Texas · Oklahoma · F5",
       "date": "April 9, 1947",
@@ -273,6 +278,7 @@
     },
     {
       "id": "tupelo-1936",
+      "photos": [{"src": "assets/history/tornado/tupelo-1936-1.webp", "caption": "Tupelo, Mississippi after the Palm Sunday tornado", "credit": "The Commercial Appeal Air Service / Public Domain"}, {"src": "assets/history/tornado/tupelo-1936-2.webp", "caption": "Aerial view of the destruction in Tupelo", "credit": "The Commercial Appeal, 1936 / Public Domain"}],
       "name": "Tupelo 1936",
       "sub": "Tupelo, Mississippi · F5",
       "date": "April 5, 1936",
@@ -313,6 +319,7 @@
     },
     {
       "id": "waco-1953",
+      "photos": [{"src": "assets/history/tornado/waco-1953-1.webp", "caption": "Aerial view of downtown Waco after the tornado", "credit": "Squire Haskins, 1953 / Public Domain"}, {"src": "assets/history/tornado/waco-1953-2.webp", "caption": "Dr Pepper Museum building in Waco, still marked by 1953 tornado damage", "credit": "Ichabod, Wikimedia Commons (CC BY-SA 3.0)"}],
       "name": "Waco 1953",
       "sub": "Waco, Texas · F5",
       "date": "May 11, 1953",
@@ -357,6 +364,7 @@
     },
     {
       "id": "flint-1953",
+      "photos": [{"src": "assets/history/tornado/flint-1953-1.webp", "caption": "Destroyed homes in Beecher, Michigan", "credit": "NOAA / Public Domain"}],
       "name": "Flint–Beecher 1953",
       "sub": "Flint, Michigan · F5",
       "date": "June 8, 1953",
@@ -397,6 +405,7 @@
     },
     {
       "id": "jarrell-1997",
+      "photos": [{"src": "assets/history/tornado/jarrell-1997-1.webp", "caption": "Double Creek Estates swept clean in Jarrell, Texas", "credit": "NWS storm survey / Public Domain"}, {"src": "assets/history/tornado/jarrell-1997-2.webp", "caption": "The Jarrell tornado on the ground, May 27, 1997", "credit": "Charlotte Vancil, Wikimedia Commons (CC BY-SA 4.0)"}, {"src": "assets/history/tornado/jarrell-1997-3.webp", "caption": "Ground scoured bare outside Jarrell", "credit": "NWS storm survey / Public Domain"}],
       "name": "Jarrell 1997",
       "sub": "Jarrell, Texas · F5",
       "date": "May 27, 1997",
@@ -433,6 +442,7 @@
     },
     {
       "id": "newrichmond-1899",
+      "photos": [{"src": "assets/history/tornado/newrichmond-1899-1.webp", "caption": "Downtown New Richmond, Wisconsin after the tornado", "credit": "J. W. Rand, 1899 / Public Domain"}, {"src": "assets/history/tornado/newrichmond-1899-2.webp", "caption": "Ruins in New Richmond two days after the storm", "credit": "Edward A. Bromley, 1899 / Public Domain"}, {"src": "assets/history/tornado/newrichmond-1899-3.webp", "caption": "Eyewitness drawing of the tornado", "credit": "Sewell Ford, Daily River Press, 1899 / Public Domain"}],
       "name": "New Richmond 1899",
       "sub": "New Richmond, Wisconsin · F5",
       "date": "June 12, 1899",
@@ -477,6 +487,7 @@
     },
     {
       "id": "elreno-2013",
+      "photos": [{"src": "assets/history/tornado/elreno-2013-1.webp", "caption": "The El Reno tornado near peak width", "credit": "Daniel Rodriguez, Wikimedia Commons (CC BY 2.0)"}, {"src": "assets/history/tornado/elreno-2013-2.webp", "caption": "Damage found by the survey team west of El Reno", "credit": "NWS Norman / Public Domain"}, {"src": "assets/history/tornado/elreno-2013-3.webp", "caption": "The highest rated damage found on the path", "credit": "NWS Norman / Public Domain"}],
       "name": "El Reno 2013",
       "sub": "El Reno, Oklahoma · EF3 · widest",
       "date": "May 31, 2013",
@@ -521,6 +532,7 @@
     },
     {
       "id": "wky-2021",
+      "photos": [{"src": "assets/history/tornado/wky-2021-1.webp", "caption": "Aerial view of Mayfield, Kentucky on December 12", "credit": "State Farm, Wikimedia Commons (CC BY 2.0)"}, {"src": "assets/history/tornado/wky-2021-2.webp", "caption": "Destruction in Dawson Springs, Kentucky", "credit": "NWS Paducah / Public Domain"}, {"src": "assets/history/tornado/wky-2021-3.webp", "caption": "A freight car thrown from the tracks in Barnsley", "credit": "NWS Paducah / Public Domain"}],
       "name": "Western Kentucky 2021",
       "sub": "Tennessee · Kentucky · EF4",
       "date": "December 10, 2021",
@@ -573,6 +585,7 @@
     },
     {
       "id": "daulatpur-1989",
+      "photos": [{"src": "assets/history/tornado/daulatpur-1989-1.webp", "caption": "Area hit in Manikganj District, Bangladesh (no free photos of this tornado are known)", "credit": "RedThunder, Wikimedia Commons / Public Domain"}],
       "name": "Daulatpur–Saturia 1989",
       "sub": "Manikganj, Bangladesh · deadliest on Earth",
       "date": "April 26, 1989",
