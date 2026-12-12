@@ -220,7 +220,8 @@
   var st = {
     on: false, hudClosed: true, levelM: 1, preset: "mid", mode: "slow", evac: 0,
     aim: null, grid: null, run: null, f: 0, playing: false, speed: 1, raf: 0,
-    popSeq: 0, popTimer: 0, busy: false, data: null, lastPaint: -1
+    popSeq: 0, popTimer: 0, busy: false, data: null, lastPaint: -1,
+    hist: "custom", histDrop: null, histSeq: 0
   };
   var ui = null;
   var ctx = null;
@@ -280,6 +281,9 @@
     });
     if (!ui) return null;
     ui.inputs.innerHTML =
+      '<p class="tn-label fl-label">Historical floods</p>' +
+      '<div id="fl-histpick" class="tn-hist-drop fl-hist-drop"></div>' +
+      '<div class="tn-hist fl-hist" id="fl-hist" hidden aria-live="polite"></div>' +
       '<div class="hz-seq fl-presets" role="group" aria-label="2100 global-mean height">' +
       PRESETS.map(function (p) {
         return '<button type="button" class="hz-seg" data-fl-preset="' + p.id + '">' + p.m.toFixed(1) + " m</button>";
@@ -291,7 +295,14 @@
       '<div class="hz-seq" role="group" aria-label="Mode"><button type="button" class="hz-seg" data-fl-mode="slow">Slow rise</button><button type="button" class="hz-seg" data-fl-mode="sudden">Sudden flood</button></div>' +
       '<div class="hz-seq" role="group" aria-label="Evacuation"><button type="button" class="hz-seg" data-fl-evac="0">None</button><button type="button" class="hz-seg" data-fl-evac="0.5">Partial 50%</button><button type="button" class="hz-seg" data-fl-evac="0.9">Ordered 90%</button></div>' +
       '<p class="hz-place" id="fl-fan"></p>';
+    if (root.GsaSimUI && root.GsaSimUI.dropdown) {
+      st.histDrop = root.GsaSimUI.dropdown({
+        prefix: "fl-hist", host: $("fl-histpick"), placeholder: "Historical floods", label: "Historical floods",
+        onChoose: function (id) { applyHist(id); }
+      });
+    }
     $("fl-level").addEventListener("input", function (e) {
+      leaveHist();
       st.levelM = Number(e.target.value);
       var hit = presetFor(st.levelM);
       st.preset = hit ? hit.id : "";
@@ -304,11 +315,13 @@
       if (pre) {
         var item = presetById(pre.getAttribute("data-fl-preset"));
         if (!item) return;
+        leaveHist();
         st.preset = item.id;
         st.levelM = item.m;
         onShape();
       }
       if (mode) {
+        leaveHist();
         st.mode = mode.getAttribute("data-fl-mode") === "sudden" ? "sudden" : "slow";
         st.f = 0;
         st.playing = false;
@@ -330,7 +343,7 @@
       if (e.target.closest("#fl-method")) openMethod();
     });
     ui.results.addEventListener("click", openResults);
-    ui.clear.addEventListener("click", clearMap);
+    ui.clear.addEventListener("click", function () { leaveHist(); clearMap(); });
     // Closing the panel pauses the flood, stops the sound and lifts the picture.
     $("fl-close").addEventListener("click", function () {
       st.hudClosed = true;
@@ -348,6 +361,283 @@
     method.textContent = "How this estimate works";
     ui.hud.insertBefore(method, ui.disc);
     return ui;
+  }
+  // ------------------------------------------------------------------ historical floods
+  // Real floods from flood-history.js. Picking one flies to the real place, loads the closest
+  // mode and level into the controls, draws the historical footprint growing out from where the
+  // water came from, and runs the simulator window at the real place. Noah's Flood (Genesis 6-9,
+  // KJV) plays a global inundation on a day clock and recedes to the Ark on the mountains of
+  // Ararat. The flood math, sound and water picture are unchanged.
+  var HX = { ents: [], prim: null, timer: 0, t0: 0, dur: 0, p: 0, polys: [], corr: null };
+  var NOAH_DAYS = 371;
+  var NOAH_STEPS = [
+    [0, "The fountains of the great deep are broken up and the windows of heaven opened (Genesis 7:11)"],
+    [1, "Rain upon the earth forty days and forty nights (Genesis 7:12)"],
+    [40, "The waters increase and bear up the ark; all the high hills are covered, fifteen cubits upward (Genesis 7:17–20)"],
+    [110, "The waters prevail upon the earth an hundred and fifty days (Genesis 7:24)"],
+    [150, "The ark rests upon the mountains of Ararat, 7th month, 17th day (Genesis 8:4)"],
+    [224, "The waters decrease; the tops of the mountains are seen, 10th month, 1st day (Genesis 8:5)"],
+    [264, "Noah sends forth a raven, then a dove; the dove returns with an olive leaf (Genesis 8:6–11)"],
+    [314, "The face of the ground is dry, 1st month, 1st day of Noah's 601st year (Genesis 8:13)"],
+    [370, "The earth is dried; Noah leaves the ark. The rainbow is the token of the covenant (Genesis 8:14; 9:13)"]
+  ];
+  function histList() { return root.GsaFloodHistory || []; }
+  function histById(id) { var L = histList(); for (var i = 0; i < L.length; i += 1) if (L[i].id === id) return L[i]; return null; }
+  function curHist() { return st.hist && st.hist !== "custom" ? histById(st.hist) : null; }
+  function isPhone() { return (root.innerWidth || 1200) < 800; }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function noahDay() { return Math.min(NOAH_DAYS, Math.floor(HX.p * NOAH_DAYS)); }
+  // Water cover over the whole globe by day: up in the 40 days of rain, full through day 150, gone by day 370.
+  function noahCover(day) {
+    if (day <= 40) return 0.15 + 0.85 * ease(day / 40);
+    if (day <= 150) return 1;
+    if (day <= 370) return 1 - ease((day - 150) / 220);
+    return 0;
+  }
+  function histClockText(h) {
+    if (!h) return "";
+    if (h.kjv) {
+      var d = noahDay(), line = NOAH_STEPS[0][1];
+      for (var i = 0; i < NOAH_STEPS.length; i += 1) if (d >= NOAH_STEPS[i][0]) line = NOAH_STEPS[i][1];
+      return "Day " + Math.max(1, d) + " of " + NOAH_DAYS + " · " + line;
+    }
+    return HX.p >= 1 ? "Historical footprint drawn in full." : "Historical footprint spreading from the source · " + Math.round(HX.p * 100) + "%";
+  }
+  function corridorRing(c) {
+    var P = c.path, half = c.widthKm / 2, left = [], right = [];
+    for (var i = 0; i < P.length; i += 1) {
+      var a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+      var cos = Math.max(0.2, Math.cos(P[i][0] * Math.PI / 180));
+      var dx = (b[1] - a[1]) * 111.2 * cos, dy = (b[0] - a[0]) * 111.2, L = Math.sqrt(dx * dx + dy * dy) || 1;
+      var nx = -dy / L * half, ny = dx / L * half;
+      left.push([P[i][0] + ny / 111.2, P[i][1] + nx / (111.2 * cos)]);
+      right.push([P[i][0] - ny / 111.2, P[i][1] - nx / (111.2 * cos)]);
+    }
+    return { left: left, right: right };
+  }
+  function centroid(ring) {
+    var la = 0, lo = 0;
+    ring.forEach(function (p) { la += p[0]; lo += p[1]; });
+    return [la / ring.length, lo / ring.length];
+  }
+  function histBox(h) {
+    var w = 180, s = 90, e = -180, n = -90;
+    var add = function (p) { w = Math.min(w, p[1]); e = Math.max(e, p[1]); s = Math.min(s, p[0]); n = Math.max(n, p[0]); };
+    (h.polys || []).forEach(function (q) { q.ring.forEach(add); });
+    if (h.corridor) h.corridor.path.forEach(add);
+    if (h.src) add(h.src);
+    return { w: w, s: s, e: e, n: n };
+  }
+  function hxAdd(o) { var v = viewer(); if (!v) return null; var e = v.entities.add(o); HX.ents.push(e); return e; }
+  function hxClear() {
+    var v = viewer();
+    if (HX.timer) { clearInterval(HX.timer); HX.timer = 0; }
+    if (v) {
+      HX.ents.forEach(function (e) { try { v.entities.remove(e); } catch (err) {} });
+      if (HX.prim) { try { v.scene.primitives.remove(HX.prim); } catch (err2) {} }
+    }
+    HX.ents = []; HX.prim = null; HX.p = 0; HX.polys = []; HX.corr = null;
+    requestRender();
+  }
+  function hxTick() {
+    var h = curHist();
+    if (!h) { hxClear(); return; }
+    HX.p = HX.dur > 0 ? clamp((performance.now() - HX.t0) / HX.dur, 0, 1) : 1;
+    if (h.kjv && HX.prim && HX.prim.ready) {
+      try {
+        var a = HX.prim.getGeometryInstanceAttributes("gs-noah");
+        if (a) a.color = root.Cesium.ColorGeometryInstanceAttribute.toValue(color("#1d6fb8", 0.78 * noahCover(noahDay())));
+      } catch (e) {}
+    }
+    var clk = $("fl-hist-clock");
+    if (clk) clk.textContent = histClockText(h);
+    requestRender();
+    if (HX.p >= 1) { clearInterval(HX.timer); HX.timer = 0; }
+  }
+  function hxStart(ms) {
+    if (HX.timer) clearInterval(HX.timer);
+    HX.t0 = performance.now();
+    HX.dur = ms;
+    HX.p = 0;
+    HX.timer = setInterval(hxTick, 60);
+    hxTick();
+  }
+  function drawFootprint(h) {
+    var C = root.Cesium;
+    if (!C || !viewer()) return;
+    (h.polys || []).forEach(function (q, k) {
+      var src = q.src || (h.corridor ? q.ring[0] && centroid(q.ring) : null) || h.src || centroid(q.ring);
+      if (!q.src && !h.corridor && (h.polys.length > 1)) src = centroid(q.ring);
+      var delay = h.corridor ? 0.55 : k * 0.15;
+      var grow = function () { return ease((HX.p - delay) / Math.max(0.2, 1 - delay)); };
+      var pts = function () {
+        var g = Math.max(0.02, grow());
+        var flat = [];
+        q.ring.forEach(function (p) { flat.push(src[1] + (p[1] - src[1]) * g, src[0] + (p[0] - src[0]) * g); });
+        return flat;
+      };
+      hxAdd({ polygon: {
+        hierarchy: new C.CallbackProperty(function () { return new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(pts())); }, false),
+        material: new C.ColorMaterialProperty(new C.CallbackProperty(function () { return color("#2f6fed", grow() > 0.02 ? 0.42 : 0); }, false)),
+        height: 0
+      } });
+      hxAdd({ polyline: {
+        positions: new C.CallbackProperty(function () { var f = pts(); f.push(f[0], f[1]); return C.Cartesian3.fromDegreesArray(f); }, false),
+        width: 2, material: color("#d7e6ea", 0.85), depthFailMaterial: color("#d7e6ea", 0.85),
+        show: new C.CallbackProperty(function () { return grow() > 0.02; }, false)
+      } });
+    });
+    if (h.corridor) {
+      var cr = corridorRing(h.corridor), n = h.corridor.path.length;
+      var front = function () { return Math.max(2, Math.ceil(ease(Math.min(1, HX.p / 0.6)) * n)); };
+      hxAdd({ polygon: {
+        hierarchy: new C.CallbackProperty(function () {
+          var m = front(), flat = [];
+          cr.left.slice(0, m).forEach(function (p) { flat.push(p[1], p[0]); });
+          cr.right.slice(0, m).reverse().forEach(function (p) { flat.push(p[1], p[0]); });
+          return new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(flat));
+        }, false),
+        material: color("#2f6fed", 0.55), height: 0
+      } });
+      hxAdd({ polyline: {
+        positions: new C.CallbackProperty(function () {
+          var flat = [];
+          h.corridor.path.slice(0, front()).forEach(function (p) { flat.push(p[1], p[0]); });
+          return C.Cartesian3.fromDegreesArray(flat);
+        }, false),
+        width: 3, material: color("#d7e6ea", 0.9), depthFailMaterial: color("#d7e6ea", 0.9)
+      } });
+    }
+    if (h.src) {
+      hxAdd({ position: C.Cartesian3.fromDegrees(h.src[1], h.src[0]),
+        point: { pixelSize: 9, color: color("#12b76a", 1), outlineColor: color("#0b1218", 1), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY } });
+    }
+    requestRender();
+  }
+  function drawNoah(h) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) return;
+    // One translucent water shell over the whole globe, 9 km up (above the highest mountains plus fifteen cubits).
+    try {
+      var E = C.Ellipsoid.WGS84.radii;
+      HX.prim = v.scene.primitives.add(new C.Primitive({
+        geometryInstances: new C.GeometryInstance({ id: "gs-noah",
+          geometry: new C.EllipsoidGeometry({ radii: new C.Cartesian3(E.x + 9000, E.y + 9000, E.z + 9000), stackPartitions: 64, slicePartitions: 64, vertexFormat: C.PerInstanceColorAppearance.VERTEX_FORMAT }),
+          attributes: { color: C.ColorGeometryInstanceAttribute.fromColor(color("#1d6fb8", 0.12)) } }),
+        appearance: new C.PerInstanceColorAppearance({ translucent: true, flat: true }),
+        asynchronous: false
+      }));
+    } catch (e) { HX.prim = null; }
+    var A = h.src;
+    var day = function () { return noahDay(); };
+    hxAdd({ position: C.Cartesian3.fromDegrees(A[1], A[0], 9500),
+      point: { pixelSize: 12, color: color("#12b76a", 1), outlineColor: color("#ffffff", 1), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        show: new C.CallbackProperty(function () { return day() >= 150; }, false) },
+      label: { text: "Ark rests · mountains of Ararat", font: "12px 'IBM Plex Mono', monospace", fillColor: color("#d7e6ea", 1), outlineColor: color("#0b1218", 1), outlineWidth: 3,
+        style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, 20), disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        show: new C.CallbackProperty(function () { return day() >= 150; }, false) } });
+    // The waters recede toward Ararat: dry land shows first round the mountains and spreads outward.
+    hxAdd({ position: C.Cartesian3.fromDegrees(A[1], A[0]), ellipse: {
+      semiMajorAxis: new C.CallbackProperty(function () { return 1000 + 9000000 * ease((day() - 224) / 146); }, false),
+      semiMinorAxis: new C.CallbackProperty(function () { return 1000 + 9000000 * ease((day() - 224) / 146); }, false),
+      height: 9600, fill: false, outline: true, outlineColor: color("#d7e6ea", 0.9), outlineWidth: 2,
+      show: new C.CallbackProperty(function () { return day() >= 224 && day() < 370; }, false) } });
+    // Rainbow covenant arcs over Ararat at the end (Genesis 9:13).
+    ["#ef4444", "#f97316", "#facc15", "#22c55e", "#3b82f6", "#6366f1", "#a855f7"].forEach(function (hex, i) {
+      var r = 1400 - i * 90, flat = [];
+      for (var k = 0; k <= 36; k += 1) {
+        var t = Math.PI * k / 36;
+        flat.push(A[1] + (r * Math.cos(t)) / (111.2 * Math.cos(A[0] * Math.PI / 180)), A[0] + (r * Math.sin(t)) / 111.2 * 0.55);
+      }
+      hxAdd({ polyline: { positions: C.Cartesian3.fromDegreesArray(flat), width: 4, material: color(hex, 0.85), depthFailMaterial: color(hex, 0.85),
+        show: new C.CallbackProperty(function () { return day() >= 370; }, false) } });
+    });
+    requestRender();
+  }
+  function flyHist(h, seq, done) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) { done(); return; }
+    if (h.kjv) {
+      var hg = isPhone() ? 24000000 : 19000000;
+      var dLat = isPhone() ? -22 : 0, dLon = isPhone() ? 0 : 28;
+      try { v.camera.flyTo({ destination: C.Cartesian3.fromDegrees(h.src[1] + dLon, h.src[0] + dLat, hg), duration: 2.4, complete: done, cancel: done }); } catch (err) { done(); }
+      return;
+    }
+    var b = histBox(h);
+    var pLat = Math.max(0.12, (b.n - b.s) * 0.18), pLon = Math.max(0.12, (b.e - b.w) * 0.18);
+    var extraS = isPhone() ? (b.n - b.s + pLat * 2) * 0.9 : 0;
+    var extraE = isPhone() ? 0 : (b.e - b.w + pLon * 2) * 0.55;
+    try {
+      v.camera.flyTo({ destination: C.Rectangle.fromDegrees(b.w - pLon, b.s - pLat - extraS, b.e + pLon + extraE, b.n + pLat), duration: 2.4,
+        complete: done, cancel: done });
+    } catch (err2) { done(); }
+  }
+  function leaveHist() {
+    if (!curHist()) return;
+    st.hist = "custom";
+    st.histSeq += 1;
+    hxClear();
+    paintHist();
+  }
+  function applyHist(id) {
+    var h = histById(id);
+    if (!h) {
+      var was = Boolean(curHist());
+      leaveHist();
+      if (was) clearMap(); else renderHud();
+      return false;
+    }
+    hxClear();
+    clearMap();
+    st.hist = h.id;
+    var seq = (st.histSeq += 1);
+    st.mode = h.mode === "slow" ? "slow" : "sudden";
+    st.levelM = clamp(Math.round(Number(h.levelM) * 20) / 20, 0.25, 10);
+    var hit = presetFor(st.levelM);
+    st.preset = hit ? hit.id : "";
+    st.hudClosed = false;
+    FX.hidden = false;
+    if (h.aim) { st.aim = { lon: h.aim[1], lat: h.aim[0] }; draw(); }
+    if (h.kjv) drawNoah(h); else drawFootprint(h);
+    renderHud();
+    var info = $("fl-hist");
+    if (info) { try { info.scrollTop = 0; } catch (e) {} }
+    flyHist(h, seq, function () {
+      if (seq !== st.histSeq || !curHist()) return;
+      hxStart(h.kjv ? 24000 : 9000);
+      if (h.aim && st.on) runAtAim();
+    });
+    return true;
+  }
+  function histHtml(h) {
+    var f = function (k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; };
+    var rows = f("Date", h.date) + f("Location", h.location) + f(h.kjv ? "Waters" : "Rivers / coast", h.rivers) +
+      f("Peak depth", h.depth) + f("Extent", h.extent) + f("Duration", h.duration) + f("Deaths", h.deaths) + f("Damage", h.damage);
+    (h.extra || []).forEach(function (x) { rows += f(x[0], x[1]); });
+    var note = h.kjv
+      ? "The globe plays the account on a day clock: the water rises over the whole globe through the 40 days of rain, prevails 150 days, then recedes from the mountains of Ararat until the earth is dried on day 370–371. Quotations are from the King James Version."
+      : "The blue outline is a simplified footprint of the historical flood, spreading from where the water came from (green dot). The window water and counts are the simulator at this place with today's elevation and population, not the historical toll; inland river floods show mainly in the footprint.";
+    return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      '<p class="fl-hist-clock" id="fl-hist-clock">' + esc(histClockText(h)) + "</p>" +
+      '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
+      '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
+      '<p class="hz-note">' + esc(note) + "</p>";
+  }
+  function paintHist() {
+    if (!st.histDrop) return;
+    var h = curHist();
+    st.histDrop.render({
+      items: [{ id: "custom", name: "Custom", sub: "Pick your own window and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+      selected: h ? h.id : "custom",
+      label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical floods" }
+    });
+    var info = $("fl-hist");
+    if (info) {
+      info.hidden = !h;
+      var key = h ? h.id : "";
+      if (info.getAttribute("data-fl-hist") !== key) { info.setAttribute("data-fl-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
+    }
   }
   // ------------------------------------------------------------------ sudden-flood picture
   // Will's rushing floodwater, a transparent sprite sheet flipped on one BillboardCollection
@@ -590,6 +880,7 @@
     for (var c = 0; c < counts.length; c += 1) counts[c].textContent = "0.25–10 m";
     if (typeof root.gsSyncLayerGroups === "function") { try { root.gsSyncLayerGroups(); } catch (e) {} }
     if (root.GsaWelcome && root.GsaWelcome.syncCategoryIcons) { try { root.GsaWelcome.syncCategoryIcons(); } catch (e2) {} }
+    paintHist();
     var hit = presetFor(st.levelM);
     if ($("fl-preset-note")) {
       $("fl-preset-note").textContent = hit
@@ -890,6 +1181,7 @@
       renderHud();
     } else {
       st.on = false;
+      leaveHist();
       st.playing = false;
       st.run = null;
       st.aim = null;
@@ -915,6 +1207,7 @@
     if (ownsPick(position)) return true;
     var g = groundAt(position);
     if (!g) return false;
+    leaveHist();
     st.aim = g;
     st.run = null;
     st.grid = null;
@@ -942,6 +1235,12 @@
     model: model,
     setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; draw(); renderHud(); },
     seek: seek, play: play, pause: pause,
+    history: { list: histList, apply: applyHist, current: function () { return st.hist; } },
+    state: function () {
+      return { on: st.on, hist: st.hist, mode: st.mode, levelM: st.levelM, aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat } : null,
+        run: Boolean(st.run), busy: st.busy, f: st.f, playing: st.playing, overlay: HX.ents.length + (HX.prim ? 1 : 0),
+        globe: Boolean(HX.prim), p: HX.p, day: curHist() && curHist().kjv ? noahDay() : null };
+    },
     debug: function () {
       return { playing: st.playing, mode: st.mode, f: st.f, fx: Boolean(FX.coll), fxHidden: FX.hidden, spots: FX.spots.length,
         shown: FX.shown, px: Math.round(FX.px || 0), camH: Math.round(FX.camH || 0), meters: Math.round((FX.px || 0) * (FX.mpp || 0)),
