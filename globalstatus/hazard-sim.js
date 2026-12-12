@@ -359,6 +359,7 @@
     hud.hidden = st.hudClosed;
     // Close lifts the red spread picture; reopening brings it back.
     if (root.GsaDiseaseFx) root.GsaDiseaseFx.setHidden(Boolean(st.hudClosed));
+    if (root.GsaChemBioFx) root.GsaChemBioFx.setHidden(Boolean(st.hudClosed));
     hud.classList.toggle("has-origin", Boolean(st.origin));
     hud.classList.toggle("has-aim", Boolean(st.aim));
     hud.classList.toggle("is-picked", Boolean(st.sel[st.mode]));
@@ -1195,7 +1196,7 @@
     st.zoneEnts = masks;
     if (st.originEnt && st.source) { try { st.source.entities.remove(st.originEnt); } catch (e) {} st.originEnt = null; }
     var it = current();
-    if (!src || !it || !st.origin) { spreadFxClear(); requestRender(); return; }
+    if (!src || !it || !st.origin) { spreadFxClear(); cloudFxClear(); requestRender(); return; }
     var C = root.Cesium;
     var o = st.origin;
     var to = st.step;
@@ -1213,6 +1214,10 @@
     if (st.mode === "disease" && root.GsaDiseaseFx) {
       root.GsaDiseaseFx.show(viewer(), { lon: o.lon, lat: o.lat, kmFrom: animate ? outerKm(it, from) : outerKm(it, to), kmTo: outerKm(it, to), ease: ease, step: to });
     } else spreadFxClear();
+    // Will's billowing yellow-green cloud at the release, sized to the outer ring (picture only).
+    if (st.mode === "chembio" && root.GsaChemBioFx) {
+      root.GsaChemBioFx.show(viewer(), { lon: o.lon, lat: o.lat, kmFrom: animate ? outerKm(it, from) : outerKm(it, to), kmTo: outerKm(it, to), ease: ease, step: to });
+    } else cloudFxClear();
     var tagText = stepTagText(it, to);
     var tagLines = tagText.split("\n").length;
     var zones = (it.zones || []).slice().sort(function (a, b) { return kmOf(it, b, to) - kmOf(it, a, to); });
@@ -1702,9 +1707,11 @@
   }
 
   function spreadFxClear() { if (root.GsaDiseaseFx) { try { root.GsaDiseaseFx.clear(); } catch (e) {} } }
+  function cloudFxClear() { if (root.GsaChemBioFx) { try { root.GsaChemBioFx.clear(); } catch (e) {} } }
   function clearOrigin() {
     stopPlay();
     spreadFxClear();
+    cloudFxClear();
     clearAim();
     st.popSeq += 1;
     st.pop = null;
@@ -2388,6 +2395,8 @@
       st.hudClosed = false;
       // Start loading the red spread picture now, so it shows from the first Run.
       if (mode === "disease" && root.GsaDiseaseFx) root.GsaDiseaseFx.preload();
+      // Same for the chemical and biological cloud.
+      if (mode === "chembio" && root.GsaChemBioFx) root.GsaChemBioFx.preload();
       if (st.drop) st.drop.setOpen(false);
       render();
       loadCatalog().then(function () {
