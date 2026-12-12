@@ -4,7 +4,8 @@
 .sim-common-hud .sim-common-inputs { display: grid; gap: 8px; }
 .sim-common-hud .sim-tl.is-off { opacity: 0.55; }
 .sim-common-card[hidden],
-.sim-common-hud[hidden] { display: none; }
+.sim-common-hud[hidden],
+.sim-common-hud.sim-has-count[hidden] { display: none; }
 /* After Run, the counter moves to the top of the panel (under the title) and the
    timeline follows it, so deaths, the death rate and losses show without scrolling. */
 .sim-common-hud.sim-has-count { display: flex; flex-direction: column; }

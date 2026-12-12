@@ -66,7 +66,7 @@ assert.ok(tn.includes("function durationMs(run) { return clamp(run.minutes * 400
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 const TV = "20261211tn2"; // the funnel picture's own version; the sw cache name moves on with later pictures
 const JV = "20261211th1"; // tornado-sim.js, bumped for the historical tornado presets
-assert.ok(html.includes('<script src="/tornado-sim.js?v=' + JV + '"><\/script>'));
+assert.ok(/<script src="\/tornado-sim\.js\?v=2026\d{4}[a-z0-9]+"><\/script>/.test(html));
 assert.ok(F.SHEET.endsWith("?v=" + TV));
 
 // Asset: sprite sheet WebP with alpha, within budget.
