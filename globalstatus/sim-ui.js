@@ -78,6 +78,7 @@
       if (lab) lab.innerHTML = state.label && state.label.name ? labelHtml(state.label.name, state.label.sub) : esc(opts.placeholder || "Choose");
       btn.setAttribute("aria-expanded", state.open ? "true" : "false");
       menu.hidden = !state.open;
+      wrap.classList.toggle("is-open", state.open);
       var g = state.groups || [];
       tabs.hidden = g.length < 2;
       tabs.innerHTML = g.length < 2 ? "" : g.map(function (x) {

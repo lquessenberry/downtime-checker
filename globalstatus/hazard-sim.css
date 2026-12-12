@@ -15,6 +15,16 @@
 .hz-tab.on em { color: #12b76a; }
 .hz-list { display: grid; gap: 6px; margin: 0 0 10px; }
 .hz-drop { position: relative; z-index: 6; margin: 0 0 8px; }
+/* An open picker paints above every later picker and control in the panel. Each .hz-drop
+   is its own stacking context (z-index 6), so without this a later sibling picker (for example
+   the Asteroid 140 M size picker under Historical Impacts) draws on top of the open menu. */
+.hz-drop:has(> .hz-drop-btn[aria-expanded="true"]),
+.hz-drop.is-open { z-index: 60; }
+/* Timeline length pickers sit in positioned wrappers; raise the wrapper that holds the open picker. */
+.sim-tl-n:has(.hz-drop-btn[aria-expanded="true"]),
+.sim-tl-u:has(.hz-drop-btn[aria-expanded="true"]) { z-index: 60; }
+/* Open menus are fully opaque so nothing behind shows through. */
+.hz-drop > .hz-drop-menu { background: #101820; opacity: 1; }
 .hz-drop-btn {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px;
