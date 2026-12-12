@@ -314,9 +314,17 @@ function formatYield(kt) {
     if (blastBtn) blastBtn.hidden = !(active && savedBlast && popup && popup.hidden);
   }
 
+  function blastFxHidden(on) {
+    if (root.GsaNukeBlast && typeof root.GsaNukeBlast.setHidden === "function") {
+      try { root.GsaNukeBlast.setHidden(on); } catch (err) {}
+    }
+  }
+
   function hideHud() {
     var hud = el("effects-hud");
     if (hud) hud.hidden = true;
+    // Closing the panel lifts the blast picture; reopening brings it back.
+    blastFxHidden(true);
     syncReopen();
   }
 
@@ -324,6 +332,7 @@ function formatYield(kt) {
     if (!active) return;
     var hud = el("effects-hud");
     if (hud) hud.hidden = false;
+    blastFxHidden(false);
     if (isMobile()) {
       var popup = el("effects-results");
       if (popup && !popup.hidden) {
@@ -1007,7 +1016,12 @@ function formatYield(kt) {
         return r;
       },
       onPlay: function () { tlPlayer.toggle(); },
-      onReset: function () { tlPlayer.pause(); setPhase(0); },
+      onReset: function () {
+        tlPlayer.pause(); setPhase(0);
+        // Reset replays the blast picture from the burst.
+        var rb = tlBlast();
+        if (rb && rb.cloud && typeof rb.cloud.restart === "function") { try { rb.cloud.restart(); } catch (err) {} }
+      },
       onStep: function (d) { tlPlayer.pause(); var b = tlBlast(); if (b) setPhase(stepOf(b) + d); },
       onScrubStart: function () { if (tlPlayer.playing) tlPlayer.pause(); },
       onSeek: function (i) { setPhase(i); },
@@ -1693,6 +1707,19 @@ function formatYield(kt) {
   }
 
   function startCloud(job) {
+    // Will's animated fireball / mushroom cloud (nuke-blast-fx.js), sized from the yield in
+    // real-world meters. The 3D puff cloud below stays as the fallback.
+    var B = root.GsaNukeBlast;
+    if (B && viewer && B.supported(viewer)) {
+      var sprite = null;
+      try { sprite = B.start(viewer, { lon: job.gz.lon, lat: job.gz.lat, kt: job.effects.kt }); } catch (err) { sprite = null; }
+      if (sprite) {
+        job.cloud = sprite;
+        showIndicator(true, "Detonation… tap to skip");
+        job.gifTimer = setTimeout(function () { finishLaunch(job); }, CLOUD_RINGS_MS);
+        return true;
+      }
+    }
     var M = root.GsaMushroom;
     if (!M || !viewer || !M.supported(viewer)) return false;
     var air = job.effects.air;
@@ -1874,6 +1901,11 @@ function formatYield(kt) {
     } else {
       updateLede();
       warmMedia();
+      // Start loading the blast picture now so it shows the moment the bomb goes off.
+      blastFxHidden(false);
+      if (root.GsaNukeBlast && typeof root.GsaNukeBlast.preload === "function") {
+        try { root.GsaNukeBlast.preload(); } catch (err) {}
+      }
     }
     if (source) source.show = active;
     if (!active && tlPlayer) tlPlayer.pause();
@@ -2031,6 +2063,11 @@ function formatYield(kt) {
     getShownBlast: function () { return shownBlast; },
     openBlast: openBlast,
     hasResult: hasResult,
-    isActive: function () { return active; }
+    isActive: function () { return active; },
+    getBlastFx: function () {
+      var holder = launch && launch.cloud ? launch.cloud : null;
+      if (!holder) { for (var i = blasts.length - 1; i >= 0; i -= 1) { if (blasts[i].cloud) { holder = blasts[i].cloud; break; } } }
+      return holder && holder.stats ? { kind: holder.kind || "puffs", alive: holder.isAlive(), stats: holder.stats, dimensions: holder.dimensions } : null;
+    }
   };
 })(typeof window !== "undefined" ? window : globalThis);
