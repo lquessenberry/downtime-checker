@@ -1,0 +1,16 @@
+gs_funnel.subscribe:
+  path: '/gs/funnel/subscribe'
+  defaults:
+    _controller: '\Drupal\gs_funnel\Controller\SubscribeController::subscribe'
+  methods: [POST]
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+gs_funnel.settings:
+  path: '/admin/config/services/gs-funnel'
+  defaults:
+    _form: '\Drupal\gs_funnel\Form\FunnelSettingsForm'
+    _title: 'Funnel and welcome emails'
+  requirements:
+    _permission: 'administer gs funnel'

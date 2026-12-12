@@ -1,0 +1,42 @@
+services:
+  logger.channel.gs_funnel:
+    parent: logger.channel_base
+    arguments: ['gs_funnel']
+  gs_funnel.personas:
+    class: Drupal\gs_funnel\Persona\PersonaCatalog
+    factory: ['Drupal\gs_funnel\Persona\PersonaCatalogFactory', 'create']
+  Drupal\gs_funnel\Persona\PersonaCatalog: '@gs_funnel.personas'
+  gs_funnel.repository:
+    class: Drupal\gs_funnel\DbLeadRepository
+    arguments: ['@database']
+  Drupal\gs_funnel\LeadRepositoryInterface: '@gs_funnel.repository'
+  gs_funnel.crm:
+    class: Drupal\gs_funnel\DrupalCrmBridge
+    arguments: ['@gs_crm.crm', '@entity_type.manager']
+  Drupal\gs_funnel\CrmBridge: '@gs_funnel.crm'
+  gs_funnel.limiter:
+    class: Drupal\gs_funnel\FloodRateLimiter
+    arguments: ['@flood']
+  Drupal\gs_funnel\RateLimiterInterface: '@gs_funnel.limiter'
+  gs_funnel.leads:
+    class: Drupal\gs_funnel\LeadService
+    arguments: ['@gs_funnel.repository', '@gs_funnel.crm', '@gs_funnel.limiter', '@gs_funnel.personas']
+  Drupal\gs_funnel\LeadService: '@gs_funnel.leads'
+  gs_funnel.composer:
+    class: Drupal\gs_funnel\Mail\WelcomeComposer
+    arguments: ['@gs_funnel.personas']
+  Drupal\gs_funnel\Mail\WelcomeComposer: '@gs_funnel.composer'
+  gs_funnel.sender:
+    class: Drupal\gs_funnel\Mail\ResendSender
+    factory: ['Drupal\gs_funnel\Mail\ResendSenderFactory', 'create']
+    arguments: ['@logger.channel.gs_funnel', '@http_client']
+  Drupal\gs_funnel\Mail\ResendSender: '@gs_funnel.sender'
+  gs_funnel.urls:
+    class: Drupal\gs_funnel\SiteUrls
+    arguments: ['@config.factory', '@request_stack', '@module_handler']
+  Drupal\gs_funnel\SiteUrls: '@gs_funnel.urls'
+  gs_funnel.processor:
+    class: Drupal\gs_funnel\WelcomeProcessor
+    factory: ['Drupal\gs_funnel\WelcomeProcessorFactory', 'create']
+    arguments: ['@gs_funnel.repository', '@gs_funnel.crm', '@gs_funnel.composer', '@gs_funnel.sender', '@logger.channel.gs_funnel', '@config.factory', '@gs_funnel.urls']
+  Drupal\gs_funnel\WelcomeProcessor: '@gs_funnel.processor'

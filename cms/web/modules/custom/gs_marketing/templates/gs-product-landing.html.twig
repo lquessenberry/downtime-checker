@@ -48,7 +48,7 @@
         <div class="gs-landing__lede">{{ lede|raw }}</div>
       {% endif %}
       <div class="gs-landing__actions">
-        {% if cta %}{{ cta }}{% endif %}
+        {% if funnel_hero %}{{ funnel_hero }}{% elseif cta %}{{ cta }}{% endif %}
         {% if demo %}<a class="gs-landing__btn gs-landing__btn--ghost gs-landing__demo" href="{{ demo.url }}" data-gs-demo-link>{{ demo.label }}</a>{% endif %}
         {% if secondary %}{{ secondary }}{% endif %}
       </div>
@@ -170,6 +170,12 @@
   </section>
 
   <div class="gs-landing__sheet">
+    {#
+      Persona landings only (gs_funnel): the email capture block with the
+      persona's primary CTA and the Member upgrade link.
+    #}
+    {% if funnel %}{{ funnel }}{% endif %}
+
     {% if scenes %}
       <nav class="gs-landing__switch" aria-label="{{ 'More scenarios'|t }}">
         {% for s in scenes %}
@@ -226,7 +232,7 @@
         <p class="gs-landing__eyebrow">{{ 'Subscribe'|t }}</p>
         <p class="gs-landing__foot-line">{{ 'The same globe. Every layer. Cancel from the receipt.'|t }}</p>
       </div>
-      {% if cta %}{{ cta }}{% endif %}
+      {% if funnel_member %}{{ funnel_member }}{% elseif cta %}{{ cta }}{% endif %}
     </footer>
   </div>
 </article>

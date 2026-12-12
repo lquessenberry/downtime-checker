@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Email capture block on persona landings. A plain HTML form that posts to
+ * /gs/funnel/subscribe and works without JavaScript; funnel.js upgrades it to
+ * a fetch call with an inline answer.
+ */
+#}
+<section class="gs-funnel" id="gs-funnel" aria-labelledby="gs-funnel-title" data-gs-funnel-block data-persona="{{ persona }}">
+  <div class="gs-funnel__copy">
+    <h2 id="gs-funnel-title">{{ 'Get your quick-start'|t }}</h2>
+    <p>{{ 'Three short emails for the @persona: your best layers and demo, the simulators and geo tools, and what Member adds. No spam. Unsubscribe in one click.'|t({'@persona': persona_name|lower}) }}</p>
+    <div class="gs-funnel__actions">
+      <a class="gs-landing__btn gs-landing__cta" href="{{ globe_url }}" data-gs-funnel="open-globe">{{ 'Open Live Globe'|t }}</a>
+      <a class="gs-landing__btn gs-landing__btn--ghost" href="{{ demo_url }}" data-gs-funnel="persona-demo">{{ 'Your guided demo'|t }}</a>
+    </div>
+  </div>
+  <form class="gs-funnel__form" method="post" action="{{ action }}" data-gs-funnel-form>
+    <label class="gs-funnel__label" for="gs-funnel-email">{{ 'Email'|t }}</label>
+    <input id="gs-funnel-email" class="gs-funnel__input" type="email" name="email" required autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com">
+    <label class="gs-funnel__check">
+      <input type="checkbox" name="consent" value="1" required>
+      <span>{{ 'Yes, email me the welcome series and Global Status news. I can unsubscribe any time.'|t }}</span>
+    </label>
+    <div class="gs-funnel__trap" aria-hidden="true">
+      <label for="gs-funnel-website">{{ 'Leave this empty'|t }}</label>
+      <input id="gs-funnel-website" type="text" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="persona_slug" value="{{ persona }}">
+    <input type="hidden" name="source_path" value="{{ source_path }}">
+    <input type="hidden" name="utm_source" value="{{ utm.utm_source }}" data-gs-utm="utm_source">
+    <input type="hidden" name="utm_medium" value="{{ utm.utm_medium }}" data-gs-utm="utm_medium">
+    <input type="hidden" name="utm_campaign" value="{{ utm.utm_campaign }}" data-gs-utm="utm_campaign">
+    <button type="submit" class="gs-landing__btn gs-landing__cta gs-funnel__submit">{{ 'Send my quick-start'|t }}</button>
+    <p class="gs-funnel__status" data-gs-funnel-status role="status" aria-live="polite"></p>
+  </form>
+  <p class="gs-funnel__member">
+    {{ 'Want no ads and every layer and simulator?'|t }}
+    <a href="{{ pricing_url }}" data-gs-funnel="member-upgrade">{{ 'See the Member plan'|t }}</a>
+  </p>
+</section>
