@@ -86,7 +86,7 @@ assert.ok(!/\.(hz-drop|sim-drop)[^{]*\{[^}]*z-index/.test(css), "sim-common.css 
 const iE = html.indexOf('<script src="/effects-radius.js?v=');
 const iU = html.indexOf('<script src="/sim-ui.js?v=');
 const iC = html.indexOf('<script src="/sim-common.js?v=');
-const iN = html.search(/<script src="\/nuke-history\.js\?v=20261212n[dh][0-9]+"><\/script>/);
+const iN = html.search(/<script src="\/nuke-history\.js\?v=20261212n[dhm][0-9]+"><\/script>/);
 assert.ok(iE > 0 && iU > 0 && iC > 0 && iN > iC && iN > iE && iN > iU, "load order");
 // Later pushes may bump hazard-sim.css and the splash cache again; any newer version is fine.
 assert.ok(html.includes('/sim-common.css?v=20261212nh1"') && /\/hazard-sim\.css\?v=2026\d{4}[a-z0-9]+"/.test(html) && !html.includes('/hazard-sim.css?v=20261212dz1"'), "css versions");
@@ -144,13 +144,13 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     assert.ok(src.includes(k + ': { gif: "images/nuke-' + k + '-delivery.gif", mp3: "sounds/nuke-' + k + '-delivery.mp3", ms: 2250, w: ' + w + ', h: ' + h), k + " DELIVERY entry matches the files");
   }
   // Every delivery weapon is a real option in the weapon list, with the yield the page ships.
-  for (const w of ["little-boy", "fat-man", "w87", "w78", "topol", "w59", "df4", "df5", "w53", "b61-mod3", "pakistan", "india", "tn8081", "w80", "b61-mod7", "b83", "ivy-king", "tsar-tested", "tsar-designed", "w76", "w88"]) {
+  for (const w of ["little-boy", "fat-man", "w87", "w78", "topol", "w59", "df4", "df5", "w53", "b61-mod3", "pakistan", "india", "tn8081", "w80", "b61-mod7", "b83", "ivy-king", "tsar-tested", "tsar-designed", "w76", "w88", "r12"]) {
     assert.ok(html.includes('<option value="' + w + '" data-amount="'), "weapon option " + w);
   }
-  assert.ok(!src.includes('"davy-crockett": "') && !src.includes('"castle-bravo": "') && !src.includes('"r12": "') && !src.includes('"w39": "'), "other weapons have no delivery system");
+  assert.ok(!src.includes('"davy-crockett": "') && !src.includes('"castle-bravo": "') && !src.includes('"w39": "'), "other weapons have no delivery system");
   const animatedWeapons = {};
   /var WEAPON_DELIVERY = \{([\s\S]*?)\};/.exec(src)[1].replace(/"?([\w-]+)"?:\s*"(\w+)"/g, (_, id, sys) => { animatedWeapons[id] = sys; return _; });
-  assert.deepStrictEqual(Object.keys(animatedWeapons).filter((k) => animatedWeapons[k] === "icbm").sort(), ["df4", "df5", "topol", "w53", "w59", "w76", "w78", "w87", "w88"], "every ICBM and SLBM uses the missile delivery");
+  assert.deepStrictEqual(Object.keys(animatedWeapons).filter((k) => animatedWeapons[k] === "icbm").sort(), ["df4", "df5", "r12", "topol", "w53", "w59", "w76", "w78", "w87", "w88"], "every ICBM, SLBM and MRBM uses the missile delivery");
 }
 
 // Regression + flyover: Hiroshima -> Nagasaki -> Hiroshima with a virtual clock and a fake page.
@@ -167,7 +167,7 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
   for (const id of ["effects-hud", "effects-calc", "effects-weapon", "effects-yield", "effects-unit", "effects-burst", "effects-presets", "effects-results", "effects-impact"]) els[id] = mkEl("div");
   els["effects-calc"].parentNode = els["effects-hud"];
   const opt = (value, amount, unit) => ({ value, getAttribute: (k) => (k === "data-amount" ? amount : k === "data-unit" ? unit : null) });
-  els["effects-weapon"].options = [opt("", null, null), opt("little-boy", "15", "1"), opt("fat-man", "20", "1"), opt("w76", "100", "1"), opt("w87", "300", "1"), opt("w78", "350", "1"), opt("topol", "800", "1"), opt("w59", "1", "1000"), opt("df4", "3.3", "1000"), opt("df5", "5", "1000"), opt("w53", "9", "1000"), opt("castle-bravo", "15", "1000"), opt("b61-mod3", "300", "0.001"), opt("pakistan", "45", "1"), opt("india", "60", "1"), opt("tn8081", "300", "1"), opt("w80", "150", "1"), opt("b61-mod7", "340", "1"), opt("b83", "1.2", "1000"), opt("ivy-king", "500", "1"), opt("tsar-tested", "50", "1000"), opt("tsar-designed", "100", "1000"), opt("davy-crockett", "20", "0.001"), opt("w88", "455", "1")];
+  els["effects-weapon"].options = [opt("", null, null), opt("little-boy", "15", "1"), opt("fat-man", "20", "1"), opt("w76", "100", "1"), opt("w87", "300", "1"), opt("w78", "350", "1"), opt("topol", "800", "1"), opt("w59", "1", "1000"), opt("df4", "3.3", "1000"), opt("df5", "5", "1000"), opt("w53", "9", "1000"), opt("castle-bravo", "15", "1000"), opt("b61-mod3", "300", "0.001"), opt("pakistan", "45", "1"), opt("india", "60", "1"), opt("tn8081", "300", "1"), opt("w80", "150", "1"), opt("b61-mod7", "340", "1"), opt("b83", "1.2", "1000"), opt("ivy-king", "500", "1"), opt("tsar-tested", "50", "1000"), opt("tsar-designed", "100", "1000"), opt("davy-crockett", "20", "0.001"), opt("w88", "455", "1"), opt("r12", "2.42", "1000")];
   els["effects-weapon"].selectedIndex = 0;
   els["effects-yield"].value = "15"; els["effects-unit"].value = "1";
   const body = mkEl("body");
@@ -385,8 +385,8 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     setWeapon(1, "15");
     assert.strictEqual(subs0(), before);
 
-    // --- Missile delivery: the seven ICBM warheads and the two SLBM warheads (W76, W88), anywhere on the map. Same sequence and rules.
-    const W = { w87: [4, "300", "1"], w78: [5, "350", "1"], topol: [6, "800", "1"], w59: [7, "1", "1000"], df4: [8, "3.3", "1000"], df5: [9, "5", "1000"], w53: [10, "9", "1000"], w76: [3, "100", "1"], w88: [23, "455", "1"] };
+    // --- Missile delivery: the seven ICBM warheads, the two SLBM warheads (W76, W88) and the MRBM (R-12), anywhere on the map. Same sequence and rules.
+    const W = { w87: [4, "300", "1"], w78: [5, "350", "1"], topol: [6, "800", "1"], w59: [7, "1", "1000"], df4: [8, "3.3", "1000"], df5: [9, "5", "1000"], w53: [10, "9", "1000"], w76: [3, "100", "1"], w88: [23, "455", "1"], r12: [24, "2.42", "1000"] };
     const lastAudio = () => audios[audios.length - 1];
     for (const [name, [idx, yv, un]] of Object.entries(W)) {
       sim.gz = { lat: 51.0, lon: 10.0 }; setWeapon(idx, yv, un);
@@ -485,6 +485,6 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     assert.strictEqual(NH.current(), null, "map tap elsewhere leaves historical mode");
     // Custom launches never touch the flyover.
     assert.strictEqual(NH.flyover.active(), false);
-    console.log("nuke history flyover + switch checks passed (Hiroshima -> Nagasaki -> Hiroshima, 12010 ms B-29 GIF, 1040 ms missile GIF x9 ICBM/SLBM weapons, 2250 ms aircraft GIFs x10 weapons / 6 systems, sounds stop, siren skipped, cancel paths)");
+    console.log("nuke history flyover + switch checks passed (Hiroshima -> Nagasaki -> Hiroshima, 12010 ms B-29 GIF, 1040 ms missile GIF x10 ICBM/SLBM/MRBM weapons, 2250 ms aircraft GIFs x10 weapons / 6 systems, sounds stop, siren skipped, cancel paths)");
   })().catch((e) => { console.error(e); process.exit(1); });
 }
