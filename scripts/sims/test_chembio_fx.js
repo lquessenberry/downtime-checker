@@ -47,7 +47,8 @@ assert.ok(hz.includes('release: { label: "biological release", shares: [0.0002, 
 assert.ok(/<script src="\/chembio-cloud-fx\.js\?v=(2026\d{4}[a-z0-9]+)"><\/script>\n  <script src="\/hazard-sim\.js\?v=\1"><\/script>/.test(html));
 const m = /var CACHE = "gs-splash-(2026\d{4}[a-z0-9]+)";/.exec(sw);
 assert.ok(m, "sw cache");
-assert.ok(html.includes("/chembio-cloud-fx.js?v=" + m[1]));
+// Later PRs bump the cache name; the cloud files keep their own version.
+assert.ok(/\/chembio-cloud-fx\.js\?v=2026\d{4}[a-z0-9]+"/.test(html));
 
 // Asset: animated sprite sheet WebP with alpha, within budget.
 const webp = fs.readFileSync(path.join(ROOT, "globalstatus/images/chembio-cloud.webp"));
