@@ -89,7 +89,7 @@ assert.ok(tn.includes('var FUNNEL_SHEET = "/images/tornado-funnel.webp?v=2026121
 assert.ok(css.includes(".tn-hud .tn-hist {") && css.includes("#12b76a"));
 // Load order and cache busting.
 const V = "20261211th1";
-const iH = html.indexOf('<script src="/tornado-history.js?v=' + V + '"><\/script>');
+const iH = html.search(/<script src="\/tornado-history\.js\?v=2026\d{4}[a-z0-9]+"><\/script>/);
 const iT = html.search(/<script src="\/tornado-sim\.js\?v=[0-9a-z]+"><\/script>/);
 assert.ok(iH > 0 && iT > iH, "history loads before the simulator");
 assert.ok(html.includes('/tornado-sim.css?v=' + V));

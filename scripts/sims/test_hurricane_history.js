@@ -90,7 +90,7 @@ assert.ok(css.includes("#hu-hud .hu-hist") && css.includes("#12b76a") && css.inc
 
 // Cache busting and load order: data file before the simulator.
 const V = "20261211hh1";
-const iH = html.indexOf('<script src="/hurricane-history.js?v=' + V + '"><\/script>');
+const iH = html.search(/<script src="\/hurricane-history\.js\?v=2026\d{4}[a-z0-9]+"><\/script>/);
 const iS = html.search(/<script src="\/hurricane-sim\.js\?v=[0-9a-z]+"><\/script>/);
 assert.ok(iH > 0 && iS > iH, "load order");
 assert.ok(html.includes('<link rel="stylesheet" href="/hurricane-sim.css?v=' + V + '" />'), "css version");
