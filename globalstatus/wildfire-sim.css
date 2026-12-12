@@ -3,3 +3,20 @@
 #wf-hud .tn-range input[type="range"] { width: 100%; }
 #wf-hud .wf-fuels { flex-wrap: wrap; }
 #wf-hud .wf-fuels .hz-seg { flex: 1 1 45%; }
+/* Historical wildfires: picker and the Historical Event Info write-up (same look as the Tornado, Hurricane and Flood Simulators). */
+#wf-hud .wf-label { margin: 0 0 6px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+#wf-hud .wf-hist-drop { margin: 0 0 8px; }
+#wf-hud .wf-hist { margin: 0 0 12px; padding: 9px 10px 8px; border: 1px solid rgba(18, 183, 106, 0.35); border-left: 3px solid #12b76a; border-radius: 6px; background: rgba(18, 183, 106, 0.06); color: #d7e6ea; }
+#wf-hud .wf-hist[hidden] { display: none; }
+#wf-hud .tn-hist-title { margin: 0 0 4px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #12b76a; font-weight: 600; }
+#wf-hud .tn-hist-name { margin: 0 0 6px; font-size: 12.5px; color: #fff; }
+#wf-hud .wf-hist-clock { margin: 0 0 8px; padding: 5px 7px; border-radius: 4px; background: rgba(224, 138, 60, 0.14); font-size: 11px; line-height: 1.45; color: #d7e6ea; }
+#wf-hud .tn-hist-facts { margin: 0 0 8px; }
+#wf-hud .tn-hist-facts div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+#wf-hud .tn-hist-facts dt { color: var(--dim); font-size: 10.5px; }
+#wf-hud .tn-hist-facts dd { margin: 0; font-size: 11px; line-height: 1.4; color: #fff; overflow-wrap: anywhere; }
+#wf-hud .tn-hist-sum { margin: 0 0 6px; font-size: 11.5px; line-height: 1.5; color: #d7e6ea; }
+@media (max-width: 800px) {
+  #wf-hud .tn-hist-facts div { grid-template-columns: 88px 1fr; }
+  #wf-hud .tn-hist-sum, #wf-hud .tn-hist-facts dd, #wf-hud .wf-hist-clock { font-size: 12px; }
+}

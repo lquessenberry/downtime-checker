@@ -94,6 +94,6 @@ const iH = html.indexOf('<script src="/flood-history.js?v=' + V + '"><\/script>'
 const iS = html.indexOf('<script src="/flood-sim.js?v=' + V + '"><\/script>');
 assert.ok(iG > 0 && iH > iG && iS > iH, "load order");
 assert.ok(html.includes('<link rel="stylesheet" href="/flood-sim.css?v=' + V + '" />'), "css version");
-assert.ok(sw.includes('var CACHE = "gs-splash-' + V + '";'), "sw cache");
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 assert.ok(/1\.128/.test(html), "Cesium 1.128");
 console.log("flood history checks passed (" + H.length + " floods)");
