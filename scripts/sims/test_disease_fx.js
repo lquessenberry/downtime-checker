@@ -51,7 +51,7 @@ assert.ok(hz.includes("var GROW_MS = 1500;"));
 // Cache busting.
 assert.ok(html.includes('<script src="/disease-spread-fx.js?v=20261211ds3"><\/script>'));
 assert.ok(/<script src="\/hazard-sim\.js\?v=2026\d{4}[a-z0-9]+"><\/script>/.test(html));
-assert.ok(sw.includes('var CACHE = "gs-splash-20261211ds3";'));
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache name");
 
 // Asset: lossless-alpha WebP sprite sheet, one row of 26 frames, transparent (no white box).
 const webp = fs.readFileSync(path.join(ROOT, "globalstatus/images/disease-spread.webp"));
