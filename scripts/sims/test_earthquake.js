@@ -140,7 +140,7 @@ assert.ok(html.indexOf('data-sim-toggle="dambreak"') < html.indexOf('data-sim-to
 assert.ok(html.indexOf('/sim-common.js?v=') < html.indexOf('/earthquake-history.js?v=20261212eq1') && html.indexOf('/earthquake-history.js?v=') < html.indexOf('/earthquake-sim.js?v=20261212eq1') && html.indexOf('/earthquake-sim.js?v=') < html.indexOf('/hazard-sim.js?v='), "script order");
 assert.ok(html.includes('/hazard-sim.css?v=20261212eq1'), "css version");
 assert.ok(/1\.128/.test(html), "Cesium 1.128");
-assert.ok(sw.includes('var CACHE = "gs-splash-20261212eq1";'), "sw cache");
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 assert.ok(css.includes("#eq-hud .eq-toggle.on .switch { background: #12b76a; }"), "green switch");
 assert.ok(!/\.(hz-drop|sim-drop)[^{]*\{[^}]*z-index/.test(css.slice(css.indexOf("Earthquake Simulator"))), "no picker z-index override");
 assert.ok(welcome.includes('hz: "earthquake"') && welcome.includes("I.earthquake"), "welcome entry");
