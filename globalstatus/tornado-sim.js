@@ -445,256 +445,84 @@
     return c;
   }
 
-  // ------------------------------------------------------------------ storm look (procedural, no imagery)
-  // The tornado is drawn as a few pre-baked frames of one sprite: rain curtain, wall cloud, a
-  // tapered rotating funnel, a dust skirt and a field of orbiting, lofted debris. The frames loop
-  // seamlessly (every orbit and stripe repeats once per loop), so animating is just flipping frames.
-  var FX = { key: "", frames: null, coll: null, bbs: [], idx: -1, W: 320, H: 300, Q: 1, fps: 14, scale: 1, footY: 262, funH: 168, liftOff: null };
-  function fxQ() { return isPhone() ? 0.625 : 1; }
-  function sizeNorm(widthM) { return clamp(Math.log(Math.max(20, widthM) / 46) / Math.log(1650 / 46), 0, 1); }
-  function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
-  function puffSprite(rgb) {
-    var key = "puff" + rgb.join(",");
-    if (tex[key]) return tex[key];
-    var c = document.createElement("canvas"); c.width = c.height = 64;
-    var g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, "rgba(" + rgb.join(",") + ",1)");
-    gr.addColorStop(0.45, "rgba(" + rgb.join(",") + ",0.55)");
-    gr.addColorStop(1, "rgba(" + rgb.join(",") + ",0)");
-    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
-    tex[key] = c;
-    return c;
-  }
-  // Funnel half-width at fraction t (0 = cloud base, 1 = ground): wide and smoothly tapered, flaring into the wall cloud.
-  function funnelShape(ef, s) {
-    var top = 20 + 42 * s + ef * 1.2;
-    var bot = top * (0.16 + 0.4 * s);
-    var pw = 1.25 + (1 - s) * 1.0;
-    return { top: top, bot: bot, hw: function (t) { return bot + (top - bot) * Math.pow(1 - t, pw) + top * 0.32 * Math.exp(-t * 14); } };
-  }
-  // Soft, noisy puff in one tone. Many of these, overlapped and drifting, make the funnel: no stripes, no hard edges.
-  var TONES = [[208, 210, 212], [180, 180, 178], [142, 132, 122], [108, 95, 82], [76, 66, 57], [64, 70, 80]];
-  function noisePuff(tone, variant) {
-    var key = "np" + tone + "_" + variant;
-    if (tex[key]) return tex[key];
-    var S = 64, c = document.createElement("canvas"); c.width = c.height = S;
-    var g = c.getContext("2d"), img = g.createImageData(S, S), d = img.data, rgb = TONES[tone];
-    var seed = 31 + variant * 17 + tone * 5;
-    function h(a, b2) { var n = Math.sin(a * 127.1 + b2 * 311.7 + seed) * 43758.5453; return n - Math.floor(n); }
-    function vn(x, y) { var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-      return (h(xi, yi) * (1 - u) + h(xi + 1, yi) * u) * (1 - v) + (h(xi, yi + 1) * (1 - u) + h(xi + 1, yi + 1) * u) * v; }
-    for (var y = 0; y < S; y += 1) {
-      for (var x = 0; x < S; x += 1) {
-        var dx = (x - 31.5) / 32, dy = (y - 31.5) / 32, r = Math.sqrt(dx * dx + dy * dy);
-        var n = vn(x / 9, y / 9) * 0.6 + vn(x / 4, y / 4) * 0.4;
-        var edge = 1 - smooth(0.35 + 0.25 * (n - 0.5), 1, r);
-        var a = edge * (0.45 + 0.9 * n);
-        var k = (y * S + x) * 4, sh = 0.88 + 0.24 * n;
-        d[k] = Math.min(255, rgb[0] * sh); d[k + 1] = Math.min(255, rgb[1] * sh); d[k + 2] = Math.min(255, rgb[2] * sh); d[k + 3] = Math.round(255 * clamp(a, 0, 1));
+  // ------------------------------------------------------------------ storm look (Will's tornado funnel)
+  // The tornado is Will's animated funnel (swirling funnel, flying debris and a dust skirt at the base),
+  // made from his GIF with the green screen keyed out: images/tornado-funnel.webp, a transparent sprite
+  // sheet (8 frames per row, 37 frames, lossless alpha). Each frame is cut into its own canvas once and
+  // turned into ONE data URL that its billboard uses, so Cesium never draws a black box around it.
+  // Zoom: every billboard is 1 km tall in meters and Cesium scale carries the real-world size (billboard
+  // sizes are packed into 16 bits, so big meter sizes are never set directly). It shrinks with the map on
+  // zoom-out and never grows relative to the globe. Picture only: path, wind, width, damage, casualty math,
+  // readouts and sounds are not changed by it.
+  var FUNNEL_SHEET = "/images/tornado-funnel.webp?v=20261211tn2";
+  var FSH = { src: FUNNEL_SHEET, FW: 242, FH: 149, N: 37, COLS: 8, urls: null, loading: false, failed: false, waits: [] };
+  var FUNNEL_FOOT = 0.965;  // the dust skirt's ground line, as a fraction of the frame height
+  var FUNNEL_MIN_M = 700;   // shortest funnel (EF0), so even a weak tornado is clearly visible up close
+  var FUNNEL_EF_M = 120;    // extra height per EF step
+  var FUNNEL_WIDTH_K = 1.3; // wide, violent tornadoes tower: height at least 1.3 x the path width
+  var FUNNEL_MAX_M = 3000;
+  var FX = { coll: null, bbs: [], idx: -1, fps: 6, px: 0, realPx: 0, worldH: 0, worldW: 0, camH: 0, mpp: 0, zoomHide: false, liftOff: null, off: null, t0: 0 };
+  function loadFunnel(done) {
+    if (typeof done === "function") {
+      if (FSH.urls || FSH.failed) { done(); return; }
+      FSH.waits.push(done);
+    }
+    if (FSH.urls || FSH.loading || FSH.failed || typeof Image === "undefined" || typeof document === "undefined") return;
+    FSH.loading = true;
+    var img = new Image();
+    img.onload = function () {
+      FSH.loading = false;
+      var urls = [];
+      for (var i = 0; i < FSH.N; i += 1) {
+        var c = document.createElement("canvas");
+        c.width = FSH.FW; c.height = FSH.FH;
+        var sx = (i % FSH.COLS) * FSH.FW, sy = Math.floor(i / FSH.COLS) * FSH.FH;
+        c.getContext("2d").drawImage(img, sx, sy, FSH.FW, FSH.FH, 0, 0, FSH.FW, FSH.FH);
+        // One data URL per frame, so every billboard shares the same texture (no dark boxes).
+        urls.push(c.toDataURL("image/png"));
       }
-    }
-    g.putImageData(img, 0, 0);
-    tex[key] = c;
-    return c;
+      FSH.urls = urls;
+      flushFunnel();
+    };
+    img.onerror = function () { FSH.loading = false; FSH.failed = true; flushFunnel(); };
+    img.src = FSH.src;
   }
-  function funnelPuffs(ef, s, phone) {
-    var rnd = seeded(4400 + ef * 19 + Math.round(s * 10));
-    var n = (phone ? 44 : 110) + ef * (phone ? 2 : 5), list = [];
-    for (var i = 0; i < n; i += 1) {
-      var u = (i + rnd()) / n;
-      var t = Math.pow(u, 0.9);
-      var base = Math.pow(t, 1.3) * 4;
-      list.push({ t: t, th: rnd() * 6.283, k: rnd() < 0.65 ? 1 : 2, rho: 0.1 + 0.7 * Math.sqrt(rnd()), rr: 0.7 + rnd() * 0.5, a: 0.3 + rnd() * 0.22,
-        tone: t < 0.07 ? 5 : clamp(Math.floor(base + rnd() * 1.3), 0, 4), v: Math.floor(rnd() * 3), spin: rnd() * 6.283 });
-    }
-    return list;
+  function flushFunnel() {
+    var w = FSH.waits; FSH.waits = [];
+    w.forEach(function (fn) { try { fn(); } catch (e) {} });
   }
-  function funnelCanvas(ef, s, j, N, Q, fx, puffs) {
-    var sh = funnelShape(ef, s), fw = Math.ceil((sh.hw(0) * 3.2 + 50) * Q), Y0 = 30, fh = Math.ceil((fx.funH + 8 + Y0 + 34) * Q), fhL = fx.funH;
-    var c = document.createElement("canvas"); c.width = fw; c.height = fh;
-    var g = c.getContext("2d"); g.scale(Q, Q);
-    var ph = 2 * Math.PI * j / N, cxMid = fw / (2 * Q);
-    var lean = (8 + 12 * (1 - s)) * ((ef % 2) ? 1 : -1), bend = 5 + 9 * (1 - s);
-    var dirt = 0.5 + 0.1 * ef;
-    function axis(t) { return cxMid + lean * Math.pow(t, 1.4) + bend * Math.sin(t * 3.1 + 0.6) * t + 2.5 * Math.sin(ph + t * 4) * t; }
-    function pass(front) {
-      puffs.forEach(function (P) {
-        var th = P.th + P.k * ph, sn = Math.sin(th);
-        if ((sn >= 0) !== front) return;
-        var t = P.t, hw = sh.hw(t);
-        var x = axis(t) + Math.cos(th) * hw * P.rho * 0.62;
-        var y = Y0 + 4 + t * (fhL - 6);
-        var r = (hw * 0.5 + 4 + 6 * t * dirt) * P.rr;
-        var spr = noisePuff(P.tone, P.v);
-        // Back puffs are shaded a little; the base is wider and dirtier so it merges into the debris cloud.
-        g.globalAlpha = clamp(P.a * (front ? 1 : 0.8) * (t > 0.8 ? 1.25 : 1), 0, 0.6);
-        g.save(); g.translate(x, y); g.rotate(P.spin + P.k * ph * 0.5);
-        g.drawImage(spr, -r, -r * 0.9, r * 2, r * 1.8);
-        g.restore();
-      });
-    }
-    // Soft body: a stack of wide, faint, noisy puffs along the bent axis gives the funnel one smooth tapered shape.
-    for (var bi = 0; bi < 9; bi += 1) {
-      var bt = (bi + 0.5) / 9, bh = sh.hw(bt), byy = Y0 + 4 + bt * (fhL - 6), brr = bh * 0.9 + 3;
-      g.globalAlpha = 0.5 + 0.14 * bt;
-      g.drawImage(noisePuff(bt < 0.1 ? 5 : bt < 0.4 ? 0 : bt < 0.7 ? 1 : bt < 0.88 ? 2 : 3, bi % 3), axis(bt) - brr, byy - brr * 0.7, brr * 2, brr * 1.9);
-    }
-    pass(false); pass(true);
-    // Dirty, dark foot where the funnel meets the dust.
-    for (var q = 0; q < 6; q += 1) {
-      var a2 = q * 1.1 + ph * (1 + (q % 2)), tt = 0.9 + 0.1 * (q / 6), hw2 = sh.hw(tt);
-      g.globalAlpha = 0.26 * Math.min(1, dirt + 0.3);
-      var rr2 = hw2 * 0.9 + 8;
-      g.drawImage(noisePuff(q % 2 ? 4 : 3, q % 3), axis(tt) + Math.cos(a2) * hw2 * 0.5 - rr2, Y0 + 4 + tt * (fhL - 6) - rr2 * 0.8, rr2 * 2, rr2 * 1.6);
-    }
-    g.globalAlpha = 1;
-    return { canvas: c, w: fw, h: fh, y0: Y0 };
+  function preloadFunnel() { loadFunnel(); }
+  // Real-world funnel height (m): taller for stronger ratings and wider paths.
+  function funnelHeightM(ef, widthM) {
+    return clamp(Math.max(FUNNEL_MIN_M + FUNNEL_EF_M * (Number(ef) || 0), (Number(widthM) || 0) * FUNNEL_WIDTH_K), FUNNEL_MIN_M, FUNNEL_MAX_M);
   }
-  function particleSet(ef, s, Q, phone) {
-    var rnd = seeded(9100 + ef * 31 + Math.round(s * 10));
-    var n = Math.round((70 + 55 * ef + 40 * s) * (phone ? 0.4 : 1));
-    n = Math.min(n, phone ? 140 : 380);
-    var list = [], lift = 0.28 + 0.12 * ef;
-    for (var i = 0; i < n; i += 1) {
-      var type = rnd() < 0.5 ? 0 : rnd() < 0.78 ? 1 : 2;
-      list.push({
-        type: type, k: 1 + Math.floor(rnd() * 3), a0: rnd() * 6.283, hf: Math.pow(rnd(), 1.3) * Math.min(1, lift), rm: 1 + rnd() * 0.55,
-        m: 1 + Math.floor(rnd() * 2), p2: rnd(), amp: (0.05 + rnd() * 0.22) * Math.min(1, lift + 0.2), size: type === 0 ? 3 + rnd() * 7 : 1.0 + rnd() * 1.9,
-        tint: Math.floor(rnd() * 3), spin: rnd() * 6.283, alpha: type === 0 ? 0.28 + rnd() * 0.3 : 0.9
-      });
-    }
-    return list;
-  }
-  var DUST = [[132, 112, 90], [96, 84, 72], [168, 158, 146]];
-  var CHUNK = ["#2b2420", "#5a4630", "#3a3a3a"];
-  function bakeFrames(ef, s) {
-    var phone = isPhone(), Q = fxQ(), N = phone ? 10 : 16;
-    var fx = { funH: FX.funH, footY: FX.footY };
-    var W = Math.round(FX.W * Q), H = Math.round(FX.H * Q), cx = FX.W / 2, foot = FX.footY, top = foot - FX.funH;
-    var sh = funnelShape(ef, s), parts = particleSet(ef, s, Q, phone), fpuffs = funnelPuffs(ef, s, phone);
-    var skirtN = phone ? 9 : 16, baseR = Math.min(84, 30 + 52 * s + ef * 2), capDust = 0.28 + 0.07 * ef;
-    var frames = [], cloudN = phone ? 14 : 26, rnd = seeded(555 + ef);
-    var lumps = [], i;
-    for (i = 0; i < cloudN; i += 1) lumps.push({ a: rnd() * 6.283, rx: 0.35 + rnd() * 0.65, r: 34 + rnd() * 30, dy: (rnd() - 0.5) * 18, k: rnd() < 0.7 ? 1 : 2, tone: rnd() });
-    var streaks = [], sN = phone ? 34 : 64;
-    for (i = 0; i < sN; i += 1) streaks.push({ x: (rnd() - 0.5) * 2, len: 0.45 + rnd() * 0.55, a: 0.07 + rnd() * 0.14, w: 0.8 + rnd() * 1.4, dash: 9 + rnd() * 10 });
-    for (var j = 0; j < N; j += 1) {
-      var c = document.createElement("canvas"); c.width = W; c.height = H;
-      var g = c.getContext("2d"); g.scale(Q, Q);
-      var ph = 2 * Math.PI * j / N;
-      // 1. rain curtain / wall under the storm (drawn on its own layer so its edges can be feathered)
-      var wallW = Math.min(104, 70 + 40 * s), wallTop = top - 22;
-      var lay = FX.layer || (FX.layer = document.createElement("canvas"));
-      lay.width = W; lay.height = H;
-      var lg = lay.getContext("2d"); lg.setTransform(Q, 0, 0, Q, 0, 0); lg.clearRect(0, 0, FX.W, FX.H);
-      var gr = lg.createLinearGradient(0, wallTop, 0, foot);
-      gr.addColorStop(0, "rgba(44,52,64,0.0)"); gr.addColorStop(0.16, "rgba(50,58,70,0.46)"); gr.addColorStop(0.7, "rgba(92,102,114,0.26)"); gr.addColorStop(1, "rgba(150,158,166,0.2)");
-      lg.beginPath(); lg.moveTo(cx - wallW * 0.7, wallTop); lg.lineTo(cx + wallW * 0.7, wallTop); lg.lineTo(cx + wallW * 1.15, foot + 10); lg.lineTo(cx - wallW * 1.15, foot + 10); lg.closePath();
-      lg.fillStyle = gr; lg.fill();
-      lg.lineCap = "round";
-      streaks.forEach(function (st2, q) {
-        var xx = cx + st2.x * wallW * 1.0, y0 = wallTop + 12, y1 = y0 + (foot - y0) * st2.len;
-        lg.strokeStyle = "rgba(196,206,218," + (st2.a * (1 - Math.abs(st2.x) * 0.5)).toFixed(3) + ")";
-        lg.lineWidth = st2.w; lg.setLineDash([st2.dash, st2.dash * 0.9]);
-        lg.lineDashOffset = -(j / N) * st2.dash * 1.9 * Math.round(1 + (q % 2));
-        lg.beginPath(); lg.moveTo(xx, y0); lg.lineTo(xx + 12 * st2.len, y1); lg.stroke();
-      });
-      lg.setLineDash([]);
-      lg.globalCompositeOperation = "destination-in";
-      var hg = lg.createLinearGradient(cx - wallW * 1.2, 0, cx + wallW * 1.2, 0);
-      hg.addColorStop(0, "rgba(0,0,0,0)"); hg.addColorStop(0.28, "rgba(0,0,0,1)"); hg.addColorStop(0.72, "rgba(0,0,0,1)"); hg.addColorStop(1, "rgba(0,0,0,0)");
-      lg.fillStyle = hg; lg.fillRect(0, 0, FX.W, FX.H);
-      var vg = lg.createLinearGradient(0, foot - 36, 0, foot + 16);
-      vg.addColorStop(0, "rgba(0,0,0,1)"); vg.addColorStop(1, "rgba(0,0,0,0)");
-      lg.fillStyle = vg; lg.fillRect(0, foot - 36, FX.W, 60);
-      lg.globalCompositeOperation = "source-over";
-      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(lay, 0, 0); g.restore();
-      // 2. wall cloud: dark lumps circling the funnel top, flattened so it reads as a base
-      lumps.forEach(function (L) {
-        var a = L.a - L.k * ph;
-        var x = cx + Math.cos(a) * (40 + 52 * s) * L.rx, y = top - 6 + Math.sin(a) * 15 * L.rx + L.dy * 0.4;
-        var rr = (L.r + 8 * s) * (1 + 0.1 * Math.sin(a));
-        var spr = puffSprite(L.tone < 0.5 ? [58, 65, 76] : L.tone < 0.85 ? [84, 92, 104] : [120, 128, 140]);
-        g.globalAlpha = 0.32 + 0.2 * (1 - L.tone);
-        g.drawImage(spr, x - rr, y - rr * 0.62, rr * 2, rr * 1.24);
-      });
-      g.globalAlpha = 1;
-      // 3. back half of debris and dust
-      var drawP = function (P, front) {
-        var a = P.a0 + P.k * ph;
-        var sa = Math.sin(a);
-        if ((sa >= 0) !== front) return;
-        var hf = clamp(P.hf + P.amp * (0.5 - 0.5 * Math.cos(2 * Math.PI * (P.m * j / N + P.p2))), 0, 1);
-        var hh = hf * FX.funH;
-        var r = Math.min(cx - 14, (sh.hw(1 - hf * 0.9) + 6 + (baseR - sh.bot) * 0.35 * (1 - hf)) * P.rm * (1 + 0.45 * hf));
-        var x = cx + Math.cos(a) * r + (4 * (1 - hf)) * Math.sin(ph), y = foot - hh + sa * r * 0.28;
-        var z = 1 + 0.25 * sa;
-        if (P.type === 0) {
-          var sz = P.size * z * (1 + 0.5 * hf), spr = puffSprite(DUST[P.tint]);
-          g.globalAlpha = P.alpha * (0.85 - 0.3 * hf); g.drawImage(spr, x - sz, y - sz, sz * 2, sz * 2);
-        } else {
-          g.globalAlpha = P.alpha; g.save(); g.translate(x, y); g.rotate(P.spin + P.k * ph * 2);
-          g.fillStyle = P.type === 1 ? CHUNK[P.tint] : "#d9d4c8";
-          var q = P.size * z; g.fillRect(-q, -q * 0.5, q * 2, q); g.restore();
-        }
-      };
-      parts.forEach(function (P) { drawP(P, false); });
-      var puffRing = function (front) {
-        for (var q = 0; q < skirtN * 2; q += 1) {
-          var tier = q % 2, a = (q >> 1) / skirtN * 6.283 + ph * 1 + tier * 0.4;
-          var sa = Math.sin(a); if ((sa >= 0) !== front) continue;
-          var rr = baseR * (tier ? 0.72 : 1);
-          var x = cx + Math.cos(a) * rr, y = foot + 4 + sa * rr * 0.3 - tier * (14 + 10 * s);
-          var pr = (20 + 22 * s) * (tier ? 0.85 : 1) * (1 + 0.15 * sa);
-          g.globalAlpha = Math.min(0.7, (tier ? 0.3 : 0.44) * capDust * 2 * Math.min(1.2, 0.7 + 0.1 * ef));
-          g.drawImage(puffSprite(DUST[(q >> 1) % 3 === 2 ? 2 : (q % 4 === 0 ? 0 : 1)]), x - pr, y - pr * 0.7, pr * 2, pr * 1.4);
-        }
-      };
-      puffRing(false);
-      // 4. funnel
-      var f = funnelCanvas(ef, s, j, N, Q, fx, fpuffs);
-      g.globalAlpha = 1;
-      g.drawImage(f.canvas, cx - f.w / (2 * Q), top - f.y0, f.w / Q, f.h / Q);
-      // 5. front debris and dust skirt
-      puffRing(true);
-      // Dense dust where the funnel meets the ground.
-      for (var q2 = 0; q2 < 3; q2 += 1) {
-        var ga = ph * (q2 + 1) + q2 * 2.1, gx = cx + Math.cos(ga) * baseR * 0.3, gy = foot + 2 + Math.sin(ga) * 5;
-        var gp = (26 + 26 * s) * (1 - q2 * 0.15);
-        g.globalAlpha = 0.5 * Math.min(1, 0.55 + 0.09 * ef);
-        g.drawImage(puffSprite(DUST[1]), gx - gp, gy - gp * 0.6, gp * 2, gp * 1.2);
-      }
-      parts.forEach(function (P) { drawP(P, true); });
-      g.globalAlpha = 1;
-      frames.push(c);
-    }
-    return frames;
-  }
-  function fxKey(run) { var s = sizeNorm(run.widthM); return run.ef + ":" + Math.round(s * 6) + ":" + (isPhone() ? "p" : "d") ; }
+  function funnelFrameAt(ms) { return Math.floor(Math.max(0, ms) / (1000 / FX.fps)) % FSH.N; }
   function fxBuild(run) {
     var v = viewer(), C = root.Cesium;
     fxClear();
     if (!v || !C || !run) return;
-    var s = Math.round(sizeNorm(run.widthM) * 6) / 6;
-    FX.Q = fxQ(); FX.fps = isPhone() ? 10 : 14;
-    FX.frames = bakeFrames(run.ef, s);
-    FX.key = fxKey(run);
+    if (!FSH.urls) {
+      // Shown as soon as the sheet is ready (it is preloaded when the simulator opens).
+      loadFunnel(function () { if (st.run === run && !FX.coll && FSH.urls) { fxBuild(run); fxUpdate(performance.now()); requestRender(); } });
+      return;
+    }
     FX.coll = v.scene.primitives.add(new C.BillboardCollection({ scene: v.scene }));
-    var wsz = fxWorldSize(run);
-    FX.worldW = wsz.w; FX.worldH = wsz.h;
-    FX.bbs = FX.frames.map(function (cv) {
-      return FX.coll.add({ image: cv, show: false, sizeInMeters: true, width: wsz.w, height: wsz.h,
-        verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND,
-        disableDepthTestDistance: Number.POSITIVE_INFINITY, position: cart(run.pts[0]) });
+    FX.worldH = funnelHeightM(run.ef, run.widthM);
+    FX.worldW = FX.worldH * FSH.FW / FSH.FH;
+    var pos = cart(run.pts[0]);
+    FX.bbs = FSH.urls.map(function (url) {
+      return FX.coll.add({ id: { _tnFx: true }, image: url, show: false, sizeInMeters: true, width: 1000 * FSH.FW / FSH.FH, height: 1000,
+        verticalOrigin: C.VerticalOrigin.BOTTOM, pixelOffset: new C.Cartesian2(0, 0),
+        disableDepthTestDistance: Number.POSITIVE_INFINITY, position: pos });
     });
     FX.idx = -1;
-    FX.bbs[0].show = true; FX.idx = 0;
+    FX.t0 = performance.now();
     if (!FX.post) { FX.post = v.scene.postRender.addEventListener(function () { updateLabelPos(); }); }
   }
   function fxClear() {
     var v = viewer();
     if (FX.coll && v) { try { v.scene.primitives.remove(FX.coll); } catch (e) {} }
-    FX.coll = null; FX.bbs = []; FX.frames = null; FX.idx = -1; FX.key = ""; FX.liftOff = null;
+    FX.coll = null; FX.bbs = []; FX.idx = -1; FX.liftOff = null; FX.px = 0; FX.realPx = 0;
   }
   // 1 = fully on the ground, 0 = lifted off and hidden. Starts a ~2 s shrink-and-fade when playback reaches the end.
   function liftFade() {
@@ -726,11 +554,6 @@
     }
     if (st.marker) st.marker.show = fade > 0.01 && !FX.zoomHide;
   }
-  // Real-world size of the baked sprite: the dust skirt is a little wider than the damage path.
-  function fxWorldSize(run) {
-    var w = Math.max(40, run.widthM) * 1.25;
-    return { w: w, h: w * (FX.H / FX.W) };
-  }
   function fxMpp(p) {
     var v = viewer(), C = root.Cesium, mpp = 0;
     try {
@@ -744,29 +567,29 @@
     try { h = C.Cartographic.fromCartesian(v.camera.position).height; } catch (e) {}
     return h > 0 ? h : 0;
   }
-  // ~70 px floor at city/regional zoom; ease down after 100 km and hide at 1,500–2,000 km.
-  var FX_MIN_PX = 70, FX_TAPER_M = 100000, FX_HIDE_0 = 1500000, FX_HIDE_1 = 2000000;
+  // A small pixel floor up close that falls with distance (like the map), so the funnel shrinks with the
+  // map on zoom-out and never grows relative to the globe; it eases out and hides at 1,500–2,000 km.
+  var FX_MIN_PX = 28, FX_TAPER_M = 20000, FX_HIDE_0 = 1500000, FX_HIDE_1 = 2000000;
   function fxMinPx(camH) {
     if (!(camH > 0) || camH <= FX_TAPER_M) return FX_MIN_PX;
     if (camH >= FX_HIDE_1) return 0;
-    var t = (camH - FX_TAPER_M) / (FX_HIDE_1 - FX_TAPER_M);
-    return FX_MIN_PX * (1 - t * t);
+    return FX_MIN_PX * FX_TAPER_M / camH;
   }
   function fxUpdate(now) {
     var run = st.run;
     if (!run || !FX.bbs.length) return;
     var fade = liftFade();
     if (st.t >= 1) audioOnLiftOff(fade);
-    var p = pointAt(run, st.t), pos = cart(p), sz = fxWorldSize(run);
-    FX.worldW = sz.w; FX.worldH = sz.h;
+    var p = pointAt(run, st.t), pos = cart(p);
+    var worldH = funnelHeightM(run.ef, run.widthM);
+    FX.worldH = worldH; FX.worldW = worldH * FSH.FW / FSH.FH;
     var mpp = fxMpp(p);
     FX.mpp = mpp;
     var camH = fxCamHeight();
     FX.camH = camH;
-    var realPx = mpp > 0 ? sz.h / mpp : 0;
-    var floorPx = fxMinPx(camH);
-    // Displayed height in pixels: real-world size up close, at least ~70 px at city/regional zoom.
-    var px = Math.max(realPx, floorPx);
+    var realPx = mpp > 0 ? worldH / mpp : 0;
+    // Displayed height in pixels: real-world size, with a small floor that falls with distance.
+    var px = Math.max(realPx, fxMinPx(camH));
     FX.px = px; FX.realPx = realPx;
     var distFade = 1;
     if (camH >= FX_HIDE_1 || px <= 2) distFade = 0;
@@ -783,34 +606,31 @@
       if (st.marker) st.marker.show = false;
       return;
     }
-    var idx = Math.floor(now / (1000 / FX.fps)) % N;
+    var idx = funnelFrameAt(now - FX.t0);
     for (var i = 0; i < N; i += 1) {
       var on = i === idx;
       if (FX.bbs[i].show !== on) FX.bbs[i].show = on;
     }
-    // Inflate the meter size when the floor is in effect, so sizeInMeters still applies.
-    var drawH = mpp > 0 ? px * mpp : sz.h;
-    var drawW = drawH * (FX.W / FX.H);
-    var b = FX.bbs[idx], C = root.Cesium;
+    var C = root.Cesium, b = FX.bbs[idx];
+    // Billboard sizes are packed into 16 bits, so the billboard stays 1 km tall and scale carries the size.
+    var drawH = mpp > 0 ? px * mpp : worldH;
     b.position = pos;
-    b.sizeInMeters = true;
-    b.width = drawW;
-    b.height = drawH;
-    b.scale = fade;
+    b.width = 1000 * FSH.FW / FSH.FH;
+    b.height = 1000;
+    b.scale = drawH / 1000 * fade;
     b.color = C.Color.WHITE.withAlpha(fade * distFade);
-    // The sprite's ground contact is above its bottom edge (the dust skirt hangs below it): drop it to the ground point.
-    // Offset is in pixels of the unfaded size so the figures label does not slide as the funnel shrinks at lift-off.
+    // The dust skirt's ground line sits just above the frame's bottom edge: drop it onto the track point.
     if (!FX.off) FX.off = new C.Cartesian2(0, 0);
-    FX.off.y = (FX.H - FX.footY) / FX.H * px;
+    FX.off.y = (1 - FUNNEL_FOOT) * px * fade;
     b.pixelOffset = FX.off;
     FX.scale = fade;
     FX.idx = idx;
     if (st.marker && st.marker.billboard) {
       var mb = st.marker.billboard;
       mb.sizeInMeters = true;
-      mb.width = drawW;
-      mb.height = drawH;
-      mb.scale = fade;
+      mb.width = 1000 * FSH.FW / FSH.FH;
+      mb.height = 1000;
+      mb.scale = drawH / 1000 * fade;
     }
   }
 
@@ -1011,7 +831,7 @@
     var here = function () { var p = pointAt(run, st.t); return cart(p); };
     st.marker = src.entities.add({
       position: new C.CallbackProperty(here, false),
-      // Nearly invisible: it only gives the tornado a click target. The visible funnel is the baked sprite.
+      // Nearly invisible: it only gives the tornado a click target. The visible funnel is Will's animated sprite.
       billboard: { image: funnelTex(), sizeInMeters: true, width: 200, height: 200, color: C.Color.WHITE.withAlpha(0.02), verticalOrigin: C.VerticalOrigin.BOTTOM, heightReference: C.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY },
       _tn: { type: "marker" }
     });
@@ -1604,7 +1424,7 @@
     var cr = v.canvas.getBoundingClientRect(), hr = el.offsetParent ? el.offsetParent.getBoundingClientRect() : { left: 0, top: 0, width: cr.width };
     var px = FX.px || 0;
     // Just under the sprite's bottom edge (the dust skirt), so the funnel stays clear.
-    var below = px * ((FX.H - FX.footY) / FX.H) + 8;
+    var below = px * (1 - FUNNEL_FOOT) + 8;
     var x = cr.left - hr.left + w.x - LAB.w / 2, y = cr.top - hr.top + w.y + below;
     var maxX = (el.offsetParent ? el.offsetParent.clientWidth : cr.width) - LAB.w - 4;
     x = clamp(x, 4, Math.max(4, maxX));
@@ -1851,6 +1671,8 @@
       if (root.GsaMap && root.GsaMap.isOn && root.GsaMap.isOn("effects")) { try { root.GsaMap.setLayer("effects", false); } catch (e) {} }
       st.on = true;
       st.hudClosed = false;
+      // Load Will's funnel now, so it is on the map the moment a run starts.
+      preloadFunnel();
       bindDrag();
       render();
       loadData().then(function () { render(); }, function () { render(); });
@@ -1893,6 +1715,8 @@
     play: play,
     pause: pause,
     model: { buildTrack: buildTrack, counts: counts, rates: rates, stripRing: stripRing, lengthKm: lengthKm },
+    funnel: { SHEET: FUNNEL_SHEET, FOOT: FUNNEL_FOOT, frames: FSH.N, heightM: funnelHeightM, frameAt: funnelFrameAt, minPx: function (h) { return fxMinPx(h); },
+      ready: function () { return Boolean(FSH.urls); }, loading: function () { return FSH.loading; }, failed: function () { return FSH.failed; } },
     screenXY: function (lon, lat) {
       var v = viewer();
       if (!v) return null;
@@ -1923,7 +1747,8 @@
         pathOn: st.drawChunks ? st.drawChunks.filter(function (c) { return c.shown; }).length : 0,
         funnel: (function () { var fade = st.run && FX.bbs.length ? liftFade() : -1; return fade < 0 ? "none" : fade <= 0 ? "gone" : FX.zoomHide ? "hidden" : fade < 0.999 ? "fading" : "on"; })(),
         liftFade: st.run ? liftFade() : 1,
-        funnelPx: FX.px || 0, funnelM: FX.worldH || 0, realPx: FX.realPx || 0, camH: Math.round(FX.camH || 0), zoomHide: Boolean(FX.zoomHide), mpp: FX.mpp || 0 };
+        funnelPx: FX.px || 0, funnelM: FX.worldH || 0, realPx: FX.realPx || 0, camH: Math.round(FX.camH || 0), zoomHide: Boolean(FX.zoomHide), mpp: FX.mpp || 0,
+        funnelReady: Boolean(FSH.urls), funnelFrame: FX.idx, funnelBillboards: FX.bbs.length, funnelScale: FX.bbs.length && FX.idx >= 0 ? FX.bbs[FX.idx].scale : 0 };
     }
   };
 })(window);
