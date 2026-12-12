@@ -27,14 +27,14 @@ assert.ok(wd, "WEAPON_DELIVERY present");
 const sysLabel = { b29: "B-29", icbm: "ICBM", f16: "F-16", mirage2000: "Mirage 2000", b52: "B-52", b2: "B-2", b36: "B-36", tu95: "Tu-95" };
 const animated = {};
 wd[1].replace(/"?([\w-]+)"?:\s*"(\w+)"/g, (_, id, sys) => { animated[id] = sys; return _; });
-assert.strictEqual(Object.keys(animated).length, 21, "21 animated-delivery weapons");
+assert.strictEqual(Object.keys(animated).length, 22, "22 animated-delivery weapons");
 
 assert.strictEqual(weapons.length, 33, "33 weapons in the dropdown");
 weapons.forEach((w) => {
   const d = P.deliveryMethod(w);
   assert.ok(typeof d === "string" && d.trim().length > 0, w.id + " has a delivery method");
   // The missile animation serves ICBMs (label ICBM) and SLBMs (label SLBM).
-  if (animated[w.id] === "icbm") assert.ok(d === "ICBM" || d === "SLBM", w.id + " missile delivery labelled ICBM or SLBM");
+  if (animated[w.id] === "icbm") assert.ok(["ICBM", "SLBM", "MRBM"].includes(d), w.id + " missile delivery labelled ICBM, SLBM or MRBM");
   else if (animated[w.id]) assert.strictEqual(d, sysLabel[animated[w.id]], w.id + " matches its delivery animation");
   if (w.details_pending) assert.ok(w.yield_label, w.id + " pending yield");
 });
@@ -52,6 +52,18 @@ const expect = {
 };
 Object.keys(expect).forEach((id) => assert.strictEqual(P.deliveryMethod({ id }), expect[id], id));
 
+const AIR_LAUNCHED_MISSILE_ON_AIRCRAFT = { w80: "B-52", tn8081: "Mirage 2000" };
+// W39 armed the Mark 39 gravity bomb as well as the Redstone and Snark missiles, so it keeps the siren.
+AIR_LAUNCHED_MISSILE_ON_AIRCRAFT.w39 = "Bomber / missile";
+weapons.forEach((w) => {
+  const d = P.deliveryMethod(w);
+  if (/missile|ICBM|SLBM|MRBM|IRBM|SRBM|rocket/i.test(d) || /missile/i.test(w.class || "")) {
+    if (AIR_LAUNCHED_MISSILE_ON_AIRCRAFT[w.id]) assert.strictEqual(d, AIR_LAUNCHED_MISSILE_ON_AIRCRAFT[w.id], w.id + " keeps its carrier aircraft");
+    else assert.strictEqual(animated[w.id], "icbm", w.id + " (" + d + ") is missile-delivered and must use the missile GIF and sound");
+  }
+});
+assert.strictEqual(animated.r12, "icbm", "R-12 MRBM uses the missile delivery");
+
 // The description line keeps country · year · yield and adds the delivery at the end.
 assert.ok(/var delivery = deliveryMethod\(item\);\s*if \(delivery\) parts\.push\(delivery\);\s*return parts\.join\(" · "\);/.test(picker), "delivery appended with · separator");
 assert.ok(/sub: optionMeta\(item\)/.test(picker), "dropdown uses optionMeta");
@@ -62,7 +74,7 @@ H.list.forEach((h) => assert.ok(/ · B-29$/.test(h.sub) && / · Aug [69], 1945 �
 
 // Cache busting.
 assert.ok(html.includes('<script src="/nuke-picker.js?v=20261212nd1"><\/script>'), "nuke-picker.js cache-busted");
-assert.ok(/<script src="\/nuke-history\.js\?v=20261212n[dh]\d+"><\/script>/.test(html), "nuke-history.js cache-busted");
+assert.ok(/<script src="\/nuke-history\.js\?v=20261212n[dhm]\d+"><\/script>/.test(html), "nuke-history.js cache-busted");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 console.log("nuke delivery label checks passed (" + weapons.length + " weapons)");
 weapons.forEach((w) => console.log("  " + w.id + " -> " + P.deliveryMethod(w)));
