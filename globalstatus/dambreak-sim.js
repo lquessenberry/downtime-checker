@@ -493,6 +493,9 @@
     });
     if (!ui) return null;
     ui.inputs.innerHTML =
+      '<p class="tn-label db-label">Historical dam failures</p>' +
+      '<div id="db-histpick" class="tn-hist-drop db-hist-drop"></div>' +
+      '<div class="tn-hist db-hist" id="db-hist" hidden aria-live="polite"></div>' +
       '<div class="hz-seq db-presets" role="group" aria-label="Historical cases">' +
       PRESETS.map(function (p) {
         return '<button type="button" class="hz-seg" data-db-preset="' + p.id + '">' + esc(p.short) + "</button>";
@@ -506,12 +509,20 @@
       '<div class="hz-seq" role="group" aria-label="Opening class"><button type="button" class="hz-seg" data-db-mode="overtop">Overtopping</button><button type="button" class="hz-seg" data-db-mode="seepage">Seepage</button></div>' +
       '<div class="hz-seq" role="group" aria-label="Warning"><button type="button" class="hz-seg" data-db-warn="none">No warning</button><button type="button" class="hz-seg" data-db-warn="min30">30 min</button><button type="button" class="hz-seg" data-db-warn="h2">2 h+</button></div>' +
       '<p class="hz-place" id="db-fan"></p>';
+    if (root.GsaSimUI && root.GsaSimUI.dropdown) {
+      st.histDrop = root.GsaSimUI.dropdown({
+        prefix: "db-hist", host: $("db-histpick"), placeholder: "Historical dam failures", label: "Historical dam failures",
+        onChoose: function (id) { applyHist(id); }
+      });
+    }
     $("db-height").addEventListener("input", function (e) {
+      leaveHist();
       st.heightM = Number(e.target.value);
       st.preset = "";
       onShape();
     });
     $("db-volume").addEventListener("input", function (e) {
+      leaveHist();
       st.volumeM3 = Number(e.target.value) * 1e6;
       st.preset = "";
       onShape();
@@ -523,6 +534,7 @@
       if (pre) {
         var item = presetById(pre.getAttribute("data-db-preset"));
         if (!item) return;
+        leaveHist();
         st.preset = item.id;
         st.heightM = item.heightM;
         st.volumeM3 = item.volumeM3;
@@ -530,6 +542,7 @@
         onShape();
       }
       if (mode) {
+        leaveHist();
         st.mode = mode.getAttribute("data-db-mode") === "seepage" ? "seepage" : "overtop";
         st.preset = "";
         onShape();
@@ -553,7 +566,7 @@
       if (e.target.closest("#db-method")) openMethod();
     });
     ui.results.addEventListener("click", openResults);
-    ui.clear.addEventListener("click", clearMap);
+    ui.clear.addEventListener("click", function () { leaveHist(); clearMap(); });
     // Closing the panel pauses the wave, stops the sound and lifts the pictures.
     $("db-close").addEventListener("click", function () {
       st.hudClosed = true;
@@ -835,8 +848,11 @@
     if (typeof root.gsSyncLayerGroups === "function") { try { root.gsSyncLayerGroups(); } catch (e) {} }
     if (root.GsaWelcome && root.GsaWelcome.syncCategoryIcons) { try { root.GsaWelcome.syncCategoryIcons(); } catch (e2) {} }
     var hit = presetById(st.preset);
+    var hh = curHist();
     if ($("db-preset-note")) {
-      $("db-preset-note").textContent = hit
+      $("db-preset-note").textContent = hh
+        ? hh.name + ". Simulator set to " + histSetText(hh) + "."
+        : hit
         ? hit.name + ". " + hit.note
         : "Hypothetical dam. The buttons are past events, not a list of operating dams.";
     }
@@ -871,6 +887,7 @@
     }
     ui.play.textContent = st.playing ? "Pause" : "Play";
     ui.play.setAttribute("aria-pressed", st.playing ? "true" : "false");
+    paintHist();
     paintReadout();
     fxUpdate();
     soundSync();
@@ -1117,7 +1134,8 @@
     var open = opening(st.volumeM3, st.heightM, st.mode);
     var hit = presetById(st.preset);
     var warn = st.warning === "h2" ? "More than 2 hours" : st.warning === "min30" ? "About 30 minutes" : "None";
-    var rows = C.row("Case", hit ? hit.name : "Hypothetical") +
+    var hh = curHist();
+    var rows = C.row("Case", hh ? hh.name : hit ? hit.name : "Hypothetical") +
       C.row("Height of water", st.heightM.toFixed(1) + " m") +
       C.row("Reservoir", Math.round(st.volumeM3 / 1e6) + " million m³") +
       C.row("Opening class", st.mode === "overtop" ? "Overtopping, factor 1.4" : "Seepage, factor 1.0") +
@@ -1162,6 +1180,159 @@
       return d;
     }, function () { return null; });
   }
+
+  // ------------------------------------------------------------------ historical dam failures
+  // Real failures from dam-break-history.js. Picking one flies to the real dam, loads its height of
+  // water, reservoir and opening class (clamped to the sliders; the real figures are in the card),
+  // sets the breach just below the dam on the downstream bearing and runs the flood there. The dam
+  // and the town it hit are marked for reference. The breach, routing, depth and casualty math
+  // are unchanged.
+  var HX = { ents: [] };
+  var H_MIN = 5, H_MAX = 200, V_MIN = 1e6, V_MAX = 800e6;
+  function histList() { return root.GsaDamBreakHistory || []; }
+  function histById(id) { var L = histList(); for (var i = 0; i < L.length; i += 1) if (L[i].id === id) return L[i]; return null; }
+  function curHist() { return st.hist && st.hist !== "custom" ? histById(st.hist) : null; }
+  function histSim(h) {
+    var s = (h && h.sim) || {};
+    return {
+      heightM: clamp(num(s.heightM, 50), H_MIN, H_MAX),
+      volumeM3: clamp(num(s.volumeM3, 100e6), V_MIN, V_MAX),
+      mode: s.mode === "seepage" ? "seepage" : "overtop"
+    };
+  }
+  function histSetText(h) {
+    var m = histSim(h);
+    return m.heightM.toFixed(1) + " m of water, " + Math.round(m.volumeM3 / 1e6).toLocaleString("en-US") + " million m³, " +
+      (m.mode === "overtop" ? "overtopping" : "seepage") + " opening";
+  }
+  function destLL(lon, lat, brgDeg, km) {
+    var R = 6371.0088, d = km / R, b = brgDeg * Math.PI / 180;
+    var p1 = lat * Math.PI / 180, l1 = lon * Math.PI / 180;
+    var p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(b));
+    var l2 = l1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2));
+    return { lon: ((l2 * 180 / Math.PI + 540) % 360) - 180, lat: p2 * 180 / Math.PI };
+  }
+  function histAim(h) { return destLL(h.site[1], h.site[0], num(h.bearing, 180), Math.max(0, num(h.aimKm, 1))); }
+  function isPhone() { return (root.innerWidth || 1200) < 800; }
+  function hxAdd(o) { var v = viewer(); if (!v) return null; var e = v.entities.add(o); e._db = "hist"; HX.ents.push(e); return e; }
+  function hxClear() {
+    var v = viewer();
+    if (v) HX.ents.forEach(function (e) { try { v.entities.remove(e); } catch (err) {} });
+    HX.ents = [];
+    requestRender();
+  }
+  function hxPoint(ll, text, hex) {
+    var C = root.Cesium;
+    hxAdd({ position: C.Cartesian3.fromDegrees(ll[1], ll[0]),
+      point: { pixelSize: 9, color: color(hex, 1), outlineColor: color("#0b1218", 1), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      label: { text: text, font: "12px 'IBM Plex Mono', monospace", fillColor: color("#d7e6ea", 1), outlineColor: color("#0b1218", 1), outlineWidth: 3,
+        style: C.LabelStyle.FILL_AND_OUTLINE, verticalOrigin: C.VerticalOrigin.BOTTOM, pixelOffset: new C.Cartesian2(0, -10),
+        disableDepthTestDistance: Number.POSITIVE_INFINITY } });
+  }
+  function drawHistMarks(h) {
+    var C = root.Cesium;
+    if (!C || !viewer()) return;
+    hxPoint(h.site, h.name.replace(/ \(.*\)$/, "").replace(/ (Failure|Disaster)$/, ""), "#12b76a");
+    if (h.mark && h.mark.ll) {
+      hxPoint(h.mark.ll, h.mark.label, "#12b76a");
+      hxAdd({ polyline: { positions: C.Cartesian3.fromDegreesArray([h.site[1], h.site[0], h.mark.ll[1], h.mark.ll[0]]), width: 2,
+        material: new C.PolylineDashMaterialProperty({ color: color("#12b76a", 0.85), dashLength: 14 }) } });
+    }
+    requestRender();
+  }
+  function flyHist(h, done) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) { done(); return; }
+    var lat = h.site[0], lon = h.site[1];
+    var pts = [[lat, lon]];
+    if (h.mark && h.mark.ll) pts.push(h.mark.ll);
+    var a = histAim(h);
+    pts.push([a.lat, a.lon]);
+    var n = -90, s = 90, e = -180, w = 180;
+    pts.forEach(function (p) { n = Math.max(n, p[0]); s = Math.min(s, p[0]); e = Math.max(e, p[1]); w = Math.min(w, p[1]); });
+    // At least about 30 km across, plus a margin.
+    var padLat = Math.max(0.14, (n - s) * 0.35), padLon = Math.max(0.14 / Math.max(0.2, Math.cos(lat * Math.PI / 180)), (e - w) * 0.35);
+    n += padLat; s -= padLat; e += padLon; w -= padLon;
+    // Leave room for the panel: below on a phone, to the right on a desktop.
+    if (isPhone()) s -= (n - s) * 0.9; else e += (e - w) * 0.55;
+    try {
+      v.camera.flyTo({ destination: C.Rectangle.fromDegrees(w, Math.max(-89, s), e, Math.min(89, n)), duration: 2.4, complete: done, cancel: done });
+    } catch (err) { done(); }
+  }
+  function leaveHist() {
+    if (!curHist()) return;
+    st.hist = "custom";
+    st.histSeq = (st.histSeq || 0) + 1;
+    hxClear();
+    paintHist();
+  }
+  function applyHist(id) {
+    var h = histById(id);
+    if (!h) {
+      var was = Boolean(curHist());
+      leaveHist();
+      if (was) clearMap();
+      renderHud();
+      return false;
+    }
+    hxClear();
+    clearMap();
+    st.hist = h.id;
+    var seq = (st.histSeq = (st.histSeq || 0) + 1);
+    var m = histSim(h);
+    st.heightM = m.heightM;
+    st.volumeM3 = m.volumeM3;
+    st.mode = m.mode;
+    st.preset = h.preset && presetById(h.preset) ? h.preset : "";
+    st.hudClosed = false;
+    FX.hidden = false;
+    st.aim = histAim(h);
+    draw();
+    drawHistMarks(h);
+    renderHud();
+    var info = $("db-hist");
+    if (info) { try { info.scrollTop = 0; } catch (e) {} }
+    flyHist(h, function () {
+      if (seq !== st.histSeq || !curHist()) return;
+      if (st.on) runAtAim();
+    });
+    return true;
+  }
+  function histHtml(h) {
+    var f = function (k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; };
+    var m = histSim(h);
+    var set = histSetText(h);
+    if (num(h.sim && h.sim.heightM, 0) > m.heightM + 0.01) set += ". The real water height is above the slider's 200 m maximum, so it is drawn at 200 m.";
+    var rows = f("Date", h.date) + f("Location", h.location) + f("Dam", h.dam) + f("Reservoir", h.reservoir) +
+      f("Cause", h.cause) + f("Deaths", h.toll) + f("Aftermath", h.effects) + f("Simulator settings", set);
+    var note = "The green points mark the real dam and the town the flood hit. The blue water, path, times and counts are the simulator at the closest settings over today's terrain and population, not the historical flood or toll.";
+    return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      (root.GsaSimCommon && root.GsaSimCommon.historyPhotosHtml ? root.GsaSimCommon.historyPhotosHtml(h.photos, h.name) : "") +
+      '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
+      '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
+      '<p class="hz-note">' + esc(note) + "</p>";
+  }
+  function paintHist() {
+    if (!st.histDrop) return;
+    var h = curHist();
+    // Repaint the picker only when it changes, so its open list is not rebuilt every animation frame.
+    var sig = (h ? h.id : "custom") + "|" + histList().length;
+    if (st.histSig !== sig) {
+      st.histSig = sig;
+      st.histDrop.render({
+        items: [{ id: "custom", name: "Custom", sub: "Pick your own spot and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        selected: h ? h.id : "custom",
+        label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical dam failures" }
+      });
+    }
+    var info = $("db-hist");
+    if (info) {
+      info.hidden = !h;
+      var key = h ? h.id : "";
+      if (info.getAttribute("data-db-hist") !== key) { info.setAttribute("data-db-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
+    }
+  }
   function setActive(on) {
     mount();
     on = Boolean(on);
@@ -1176,6 +1347,7 @@
       loadData();
       renderHud();
     } else {
+      leaveHist();
       st.on = false;
       st.playing = false;
       st.run = null;
@@ -1203,6 +1375,7 @@
     if (ownsPick(position)) return true;
     var g = groundAt(position);
     if (!g) return false;
+    leaveHist();
     st.aim = g;
     st.run = null;
     st.route = null;
@@ -1231,6 +1404,12 @@
     model: model,
     setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; draw(); renderHud(); },
     seek: seek, play: play, pause: pause,
+    history: { list: histList, apply: applyHist, current: function () { return st.hist || "custom"; }, aim: histAim, settings: histSim },
+    state: function () {
+      return { on: st.on, hist: st.hist || "custom", preset: st.preset, heightM: st.heightM, volumeM3: st.volumeM3, mode: st.mode,
+        aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat } : null, run: Boolean(st.run), route: Boolean(st.route), f: st.f,
+        playing: st.playing, overlay: HX.ents.length, hudClosed: st.hudClosed };
+    },
     debug: function () {
       var f = FX.front;
       return { playing: st.playing, f: st.f, fx: Boolean(FX.coll), fxHidden: FX.hidden, shown: FX.shown,

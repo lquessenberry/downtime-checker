@@ -63,7 +63,7 @@ class DamBreakData(unittest.TestCase):
         html = INDEX.read_text(encoding="utf-8")
         self.assertIn('data-sim-toggle="dambreak"', html)
         self.assertRegex(html, r"/dambreak-sim\.js\?v=2026\d{4}[a-z0-9]+")
-        self.assertIn("/dambreak-sim.css?v=20261209db1", html)
+        self.assertRegex(html, r"/dambreak-sim\.css\?v=2026\d{4}[a-z0-9]+")
         sw = (ROOT / "globalstatus" / "sw.js").read_text(encoding="utf-8")
         self.assertRegex(sw, r'var CACHE = "gs-splash-[^"]+"')
 
