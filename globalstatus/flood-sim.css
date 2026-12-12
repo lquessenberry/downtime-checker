@@ -1,8 +1,6 @@
 /* Flood and sea-level simulator. Shared panel styles live in hazard-sim.css and sim-common.css. */
 #fl-hud .tn-range { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-size: 13px; }
 #fl-hud .tn-range input[type="range"] { width: 100%; }
-#fl-hud .fl-presets { flex-wrap: wrap; }
-#fl-hud .fl-presets .hz-seg { flex: 1 1 18%; }
 /* Historical floods: picker and the Historical Event Info write-up (same look as the Tornado and Hurricane Simulators). */
 #fl-hud .fl-label { margin: 0 0 6px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
 #fl-hud .fl-hist-drop { margin: 0 0 8px; }

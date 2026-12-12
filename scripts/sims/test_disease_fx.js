@@ -31,7 +31,7 @@ assert.ok(hz.includes("root.GsaChemBioFx.setHidden(liftFx)"));
 assert.ok(/<script src="\/disease-history\.js\?v=2026\d{4}[a-z0-9]+"><\/script>/.test(html));
 
 // Cache busting.
-assert.ok(html.includes('<script src="/hazard-sim.js?v=20261212dr1"></script>'));
+assert.ok(html.includes('<script src="/hazard-sim.js?v=20261212ud2"></script>'));
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache name");
 
 console.log("disease rings checks passed");

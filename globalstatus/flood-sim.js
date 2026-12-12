@@ -270,6 +270,29 @@
     var base = FG && FG.cellsForWidth ? FG.cellsForWidth(w) : 64;
     return Math.min(base, w < 800 ? 48 : 64);
   }
+  function presetSub(p) { return p.m.toFixed(1) + " m (" + p.feet + ") by 2100"; }
+  function choosePreset(id) {
+    var item = presetById(id);
+    leaveHist();
+    if (!item) { st.preset = ""; onShape(); return; }
+    st.preset = item.id;
+    st.levelM = item.m;
+    onShape();
+  }
+  function paintPre() {
+    if (!st.preDrop) return;
+    var hit = curHist() ? null : presetFor(st.levelM);
+    var sig = hit ? hit.id : "custom";
+    if (st.preSig === sig) return;
+    st.preSig = sig;
+    st.preDrop.render({
+      items: [{ id: "custom", name: "Custom level", sub: "Set your own water level" }].concat(PRESETS.map(function (p) {
+        return { id: p.id, name: p.name, sub: presetSub(p) };
+      })),
+      selected: sig,
+      label: hit ? { name: hit.name, sub: presetSub(hit) } : { name: "Custom level", sub: "Set your own water level" }
+    });
+  }
   function mount() {
     if (ui || !root.GsaSimCommon) return ui;
     ui = root.GsaSimCommon.mount({
@@ -281,14 +304,11 @@
     });
     if (!ui) return null;
     ui.inputs.innerHTML =
+      '<p class="tn-label fl-label">Custom sea level</p>' +
+      '<div id="fl-prepick" class="tn-hist-drop fl-hist-drop"></div>' +
       '<p class="tn-label fl-label">Historical floods</p>' +
       '<div id="fl-histpick" class="tn-hist-drop fl-hist-drop"></div>' +
       '<div class="tn-hist fl-hist" id="fl-hist" hidden aria-live="polite"></div>' +
-      '<div class="hz-seq fl-presets" role="group" aria-label="2100 global-mean height">' +
-      PRESETS.map(function (p) {
-        return '<button type="button" class="hz-seg" data-fl-preset="' + p.id + '">' + p.m.toFixed(1) + " m</button>";
-      }).join("") +
-      "</div>" +
       '<p class="hz-place" id="fl-preset-note"></p>' +
       '<label class="tn-range"><span>Level above today\'s high water <strong id="fl-level-v"></strong></span>' +
       '<input type="range" id="fl-level" min="0.25" max="10" step="0.05" value="1" aria-label="Water level in metres"></label>' +
@@ -296,6 +316,11 @@
       '<div class="hz-seq" role="group" aria-label="Evacuation"><button type="button" class="hz-seg" data-fl-evac="0">None</button><button type="button" class="hz-seg" data-fl-evac="0.5">Partial 50%</button><button type="button" class="hz-seg" data-fl-evac="0.9">Ordered 90%</button></div>' +
       '<p class="hz-place" id="fl-fan"></p>';
     if (root.GsaSimUI && root.GsaSimUI.dropdown) {
+      // Custom on top (a sea level you place on the map), historical floods second.
+      st.preDrop = root.GsaSimUI.dropdown({
+        prefix: "fl-pre", host: $("fl-prepick"), placeholder: "Sea-level preset", label: "Sea-level preset",
+        onChoose: function (id) { choosePreset(id); }
+      });
       st.histDrop = root.GsaSimUI.dropdown({
         prefix: "fl-hist", host: $("fl-histpick"), placeholder: "Historical floods", label: "Historical floods",
         onChoose: function (id) { applyHist(id); }
@@ -309,17 +334,8 @@
       onShape();
     });
     ui.inputs.addEventListener("click", function (e) {
-      var pre = e.target.closest("[data-fl-preset]");
       var mode = e.target.closest("[data-fl-mode]");
       var ev = e.target.closest("[data-fl-evac]");
-      if (pre) {
-        var item = presetById(pre.getAttribute("data-fl-preset"));
-        if (!item) return;
-        leaveHist();
-        st.preset = item.id;
-        st.levelM = item.m;
-        onShape();
-      }
       if (mode) {
         leaveHist();
         st.mode = mode.getAttribute("data-fl-mode") === "sudden" ? "sudden" : "slow";
@@ -631,9 +647,9 @@
     if (!st.histDrop) return;
     var h = curHist();
     st.histDrop.render({
-      items: [{ id: "custom", name: "Custom", sub: "Pick your own window and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+      items: [{ id: "custom", name: "None", sub: "Back to your own setup above" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
       selected: h ? h.id : "custom",
-      label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical floods" }
+      label: h ? { name: h.name, sub: h.sub } : { name: "None selected", sub: "Historical floods" }
     });
     var info = $("fl-hist");
     if (info) {
@@ -888,11 +904,11 @@
     if ($("fl-preset-note")) {
       $("fl-preset-note").textContent = hit
         ? hit.name + " is " + hit.m.toFixed(1) + " m (" + hit.feet + ") in 2100 on the 2022 global-mean scenarios. Not a local forecast."
-        : "Custom level. The five buttons are the 2022 global-mean heights for 2100, from 0.3 m to 2.0 m.";
+        : "Custom level. The presets are the 2022 global-mean heights for 2100, from 0.3 m to 2.0 m.";
     }
     if ($("fl-level")) $("fl-level").value = String(st.levelM);
     if ($("fl-level-v")) $("fl-level-v").textContent = st.levelM.toFixed(2) + " m";
-    segOn(ui.inputs.querySelectorAll("[data-fl-preset]"), "data-fl-preset", st.preset);
+    paintPre();
     segOn(ui.inputs.querySelectorAll("[data-fl-mode]"), "data-fl-mode", st.mode);
     segOn(ui.inputs.querySelectorAll("[data-fl-evac]"), "data-fl-evac", st.evac);
     var where = "Click the globe to set the window. About 80 km on a side.";

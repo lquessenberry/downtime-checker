@@ -74,7 +74,7 @@ H.list.forEach((h) => assert.ok(/ · B-29$/.test(h.sub) && / · Aug [69], 1945 �
 
 // Cache busting.
 assert.ok(html.includes('<script src="/nuke-picker.js?v=20261212nd1"><\/script>'), "nuke-picker.js cache-busted");
-assert.ok(/<script src="\/nuke-history\.js\?v=20261212n[dhm]\d+"><\/script>/.test(html), "nuke-history.js cache-busted");
+assert.ok(/<script src="\/nuke-history\.js\?v=20261212(n[dhm]|ud)\d+"><\/script>/.test(html), "nuke-history.js cache-busted");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 console.log("nuke delivery label checks passed (" + weapons.length + " weapons)");
 weapons.forEach((w) => console.log("  " + w.id + " -> " + P.deliveryMethod(w)));

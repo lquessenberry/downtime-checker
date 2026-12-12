@@ -77,7 +77,7 @@ assert.ok(src.includes("C.historyPhotosHtml(h.photos, h.name)"), "shared photo s
 assert.ok(src.includes("e.setGroundZero(h.site[1], h.site[0])") && src.includes("e.setInputs(h.sim.kt, 1, h.sim.burst)") && src.includes("e.submit()"), "launch via the simulator");
 assert.ok(src.includes("camera.flyTo"), "flies to the hypocenter");
 assert.ok(src.includes("data-nh-replay"), "replay");
-assert.ok(src.includes('{ id: "custom", name: "Custom"'), "Custom first");
+assert.ok(src.includes('{ id: "custom", name: "None"'), "Custom first");
 assert.ok(css.includes(".nh-hist .nh-facts") && css.includes(".nh-replay"), "card styles");
 assert.ok(hz.includes("#effects-hud .nh-wrap:has(.hz-drop.is-open)"), "dropdown layering");
 assert.ok(!/\.(hz-drop|sim-drop)[^{]*\{[^}]*z-index/.test(css), "sim-common.css leaves picker z-index alone");
@@ -86,10 +86,10 @@ assert.ok(!/\.(hz-drop|sim-drop)[^{]*\{[^}]*z-index/.test(css), "sim-common.css 
 const iE = html.indexOf('<script src="/effects-radius.js?v=');
 const iU = html.indexOf('<script src="/sim-ui.js?v=');
 const iC = html.indexOf('<script src="/sim-common.js?v=');
-const iN = html.search(/<script src="\/nuke-history\.js\?v=20261212n[dhm][0-9]+"><\/script>/);
+const iN = html.search(/<script src="\/nuke-history\.js\?v=20261212(n[dhm]|ud)[0-9]+"><\/script>/);
 assert.ok(iE > 0 && iU > 0 && iC > 0 && iN > iC && iN > iE && iN > iU, "load order");
 // Later pushes may bump hazard-sim.css and the splash cache again; any newer version is fine.
-assert.ok(html.includes('/sim-common.css?v=20261212nh1"') && /\/hazard-sim\.css\?v=2026\d{4}[a-z0-9]+"/.test(html) && !html.includes('/hazard-sim.css?v=20261212dz1"'), "css versions");
+assert.ok(/\/sim-common\.css\?v=2026\d{4}[a-z0-9]+"/.test(html) && /\/hazard-sim\.css\?v=2026\d{4}[a-z0-9]+"/.test(html) && !html.includes('/hazard-sim.css?v=20261212dz1"'), "css versions");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw) && !sw.includes('"gs-splash-20261212ac1"'), "sw cache");
 console.log("nuke history checks passed (" + H.list.length + " detonations, " + photos + " photos, " + Math.round(bytes / 1024) + " KB)");
 

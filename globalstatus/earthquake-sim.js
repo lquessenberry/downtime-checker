@@ -299,6 +299,8 @@
     var box = ui.inputs;
     var faultBtns = FAULT_IDS.map(function (f) { return '<button type="button" class="hz-seg" data-eq-fault="' + f + '">' + esc(FAULTS[f].label) + "</button>"; }).join("");
     box.innerHTML =
+      '<p class="tn-label eq-label">Custom earthquake</p>' +
+      '<div id="eq-prepick" class="tn-hist-drop eq-hist-drop"></div>' +
       '<p class="tn-label eq-label">Historical earthquakes</p>' +
       '<div id="eq-histpick" class="tn-hist-drop eq-hist-drop"></div>' +
       '<p class="tn-label eq-label">Potential future earthquakes</p>' +
@@ -311,8 +313,12 @@
       '<label class="tn-range"><span>Fault strike <strong id="eq-str-v"></strong></span><input type="range" id="eq-str" min="0" max="359" step="1" value="315" aria-label="Fault strike in degrees"></label>' +
       '<button type="button" class="eq-toggle" id="eq-tsu" aria-pressed="false"><span>Tsunami wave front</span><span class="switch" aria-hidden="true"></span></button>';
     if (root.GsaSimUI) {
-      // Two separate pickers, like the Nuke Simulator: Historical, then Potential future.
-      // Picking in one resets the other to Custom.
+      // Custom on top (a size you place on the map), then Historical, then Potential future.
+      // Picking in a historical or future picker resets the other to Custom.
+      st.preDrop = root.GsaSimUI.dropdown({
+        prefix: "eq-pre", host: $("eq-prepick"), placeholder: "Earthquake preset", label: "Earthquake preset",
+        onChoose: function (id) { chooseMag(id); }
+      });
       st.drop = root.GsaSimUI.dropdown({
         prefix: "eq-hist", host: $("eq-histpick"), placeholder: "Historical earthquakes", label: "Historical earthquakes",
         onChoose: function (id) { chooseIn("historical", id); }
@@ -653,6 +659,38 @@
       renderHud();
     });
   }
+  // Custom earthquake sizes: the top picker sets the magnitude and leaves the rest to the sliders.
+  var MAG_PRESETS = [
+    { id: "mw55", name: "Moderate, Mw 5.5", sub: "Felt widely, light damage", mw: 5.5 },
+    { id: "mw65", name: "Strong, Mw 6.5", sub: "Damage to weak buildings", mw: 6.5 },
+    { id: "mw70", name: "Major, Mw 7.0", sub: "Serious damage over a wide area", mw: 7 },
+    { id: "mw80", name: "Great, Mw 8.0", sub: "Destruction near the rupture", mw: 8 },
+    { id: "mw90", name: "Giant, Mw 9.0", sub: "Ocean-basin tsunami class", mw: 9 }
+  ];
+  function magPresetFor(mw) {
+    for (var i = 0; i < MAG_PRESETS.length; i += 1) if (Math.abs(MAG_PRESETS[i].mw - mw) < 0.001) return MAG_PRESETS[i];
+    return null;
+  }
+  function chooseMag(id) {
+    var p = null;
+    for (var i = 0; i < MAG_PRESETS.length; i += 1) if (MAG_PRESETS[i].id === id) p = MAG_PRESETS[i];
+    leaveHist();
+    if (p) st.mw = p.mw;
+    st.magSig = "";
+    renderHud();
+  }
+  function paintMag() {
+    if (!st.preDrop) return;
+    var hit = curHist() ? null : magPresetFor(st.mw);
+    var sig = hit ? hit.id : "custom";
+    if (st.magSig === sig) return;
+    st.magSig = sig;
+    st.preDrop.render({
+      items: [{ id: "custom", name: "Custom earthquake", sub: "Set your own magnitude and depth" }].concat(MAG_PRESETS.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+      selected: sig,
+      label: hit ? { name: hit.name, sub: hit.sub } : { name: "Custom earthquake", sub: "Set your own magnitude and depth" }
+    });
+  }
   // Custom in a picker only leaves an event chosen from that same picker.
   function chooseIn(group, id) {
     var h = curHist();
@@ -680,6 +718,7 @@
   }
   function paintHist() {
     if (!st.drop) return;
+    paintMag();
     var h = curHist();
     var L = histList();
     var hist = L.filter(function (x) { return x.group === "historical"; });
@@ -690,14 +729,14 @@
       var hOn = h && h.group === "historical" ? h : null;
       var fOn = h && h.group === "future" ? h : null;
       st.drop.render({
-        items: [{ id: "custom", name: "Custom", sub: "Click the globe and set your own earthquake" }].concat(hist.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        items: [{ id: "custom", name: "None", sub: "Back to your own setup above" }].concat(hist.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
         selected: hOn ? hOn.id : "custom",
-        label: hOn ? { name: hOn.name, sub: hOn.sub } : { name: "Custom", sub: "Historical earthquakes" }
+        label: hOn ? { name: hOn.name, sub: hOn.sub } : { name: "None selected", sub: "Historical earthquakes" }
       });
       if (st.futDrop) st.futDrop.render({
-        items: [{ id: "custom", name: "Custom", sub: "Choose potential future scenario" }].concat(fut.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        items: [{ id: "custom", name: "None", sub: "Back to your own setup above" }].concat(fut.map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
         selected: fOn ? fOn.id : "custom",
-        label: fOn ? { name: fOn.name, sub: fOn.sub } : { name: "Custom", sub: "Choose potential future scenario" }
+        label: fOn ? { name: fOn.name, sub: fOn.sub } : { name: "None selected", sub: "Potential future earthquakes" }
       });
     }
     var info = $("eq-hist");

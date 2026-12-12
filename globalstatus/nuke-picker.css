@@ -14,7 +14,6 @@
 #nuke-picker-root {
   position: relative;
 }
-#nuke-picker-root > label { display: none; }
 /* Menu chrome and the two-line name/subtitle live in hazard-sim.css (.hz-drop, .hz-item). */
 #nuke-list.hz-list {
   max-height: none;

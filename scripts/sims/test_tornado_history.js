@@ -75,7 +75,7 @@ assert.ok(by["tristate-1925"].heading > 45 && by["tristate-1925"].heading < 90, 
 assert.ok(tn.includes('prefix: "tn-hist", host: $("tn-histpick"), placeholder: "Historical tornadoes"'));
 assert.ok(tn.includes('<div class="tn-hist" id="tn-hist" hidden aria-live="polite"></div>'));
 assert.ok(tn.includes("Historical Event Info"));
-assert.ok(tn.includes('[{ id: "custom", name: "Custom"'), "Custom first");
+assert.ok(tn.includes('[{ id: "custom", name: "None"'), "Custom first");
 assert.ok(/function applyHist\(id\) \{[\s\S]*?st\.pathDone = true;\s*drawAim\(\);\s*runAtAim\(\);/.test(tn), "preset runs its real track");
 assert.ok(/function leaveHist\(\)/.test(tn));
 assert.ok((tn.match(/leaveHist\(\);/g) || []).length >= 7, "custom mode on manual changes");
