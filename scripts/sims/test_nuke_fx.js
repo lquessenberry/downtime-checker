@@ -57,7 +57,7 @@ assert.ok(/st\.hudClosed = false;\s*\/\/[^\n]*\n\s*loadSheet\(FX\.fall\); loadSh
 assert.ok(html.includes('<script src="/nuke-blast-fx.js?v=20261211nk2"><\/script>\n  <script src="/effects-radius.js?v=20261211nk2"><\/script>'));
 assert.ok(html.includes("/asteroid-sim.js?v=20261211nk2"));
 assert.ok(html.includes("/dambreak-sim.js?v=20261211nk2"));
-assert.ok(sw.includes('var CACHE = "gs-splash-20261211nk2";'));
+assert.ok(sw.includes('var CACHE = "gs-splash-20261211ds2";'));
 
 // Asset exists and is within budget.
 const webp = fs.readFileSync(path.join(ROOT, "globalstatus/images/nuke-blast.webp"));
