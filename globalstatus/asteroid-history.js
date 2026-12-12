@@ -11,6 +11,7 @@
   root.GsaAsteroidHistory = [
  {
   "id": "chicxulub",
+  "photos": [{"src": "assets/history/asteroid/chicxulub-1.webp", "caption": "Shaded relief of the Yucatán showing the buried crater's rim", "credit": "NASA/JPL-Caltech / Public Domain"}, {"src": "assets/history/asteroid/chicxulub-2.webp", "caption": "Gravity map of the buried Chicxulub crater", "credit": "J. Klokočník et al., 2010 (CC BY 3.0)"}, {"src": "assets/history/asteroid/chicxulub-3.webp", "caption": "The thin K-Pg boundary layer left by the impact", "credit": "Mike Beauregard (CC BY 2.0)"}],
   "name": "Chicxulub Impact",
   "sub": "Yucatán, Mexico · about 66 million years ago",
   "date": "About 66 million years ago (radiometric age 66.04 million years), end of the Cretaceous",
@@ -42,6 +43,7 @@
  },
  {
   "id": "vredefort",
+  "photos": [{"src": "assets/history/asteroid/vredefort-1.webp", "caption": "The Vredefort Dome seen from the Space Shuttle, 1985", "credit": "NASA / Public Domain"}, {"src": "assets/history/asteroid/vredefort-2.webp", "caption": "The Vredefort impact structure seen by Landsat 8", "credit": "NASA Earth Observatory / Public Domain"}, {"src": "assets/history/asteroid/vredefort-3.webp", "caption": "View from Aasvoëlkop in the heart of the Vredefort Dome", "credit": "Tadpolefarm, Wikimedia Commons (CC BY-SA 4.0)"}],
   "name": "Vredefort Impact",
   "sub": "Free State, South Africa · about 2.02 billion years ago",
   "date": "About 2.02 billion years ago (radiometric age 2,023 ± 4 million years)",
@@ -73,6 +75,7 @@
  },
  {
   "id": "sudbury",
+  "photos": [{"src": "assets/history/asteroid/sudbury-1.webp", "caption": "The Sudbury Basin and Lake Wanapitei from satellite imagery", "credit": "NASA Landsat / Public Domain"}, {"src": "assets/history/asteroid/sudbury-2.webp", "caption": "A shatter cone in rock from the Sudbury impact", "credit": "James St. John (CC BY 2.0)"}, {"src": "assets/history/asteroid/sudbury-3.webp", "caption": "Impact melt rock from the Sudbury crater", "credit": "Mike Beauregard (CC BY 2.0)"}],
   "name": "Sudbury Basin Impact",
   "sub": "Ontario, Canada · about 1.85 billion years ago",
   "date": "About 1.85 billion years ago (radiometric age 1,849 million years)",
@@ -104,6 +107,7 @@
  },
  {
   "id": "popigai",
+  "photos": [{"src": "assets/history/asteroid/popigai-1.webp", "caption": "The Popigai crater from a declassified 1967 spy satellite", "credit": "USGS EarthExplorer / Public Domain"}, {"src": "assets/history/asteroid/popigai-2.webp", "caption": "The Popigai crater in Siberia seen by Landsat", "credit": "NASA / Public Domain"}, {"src": "assets/history/asteroid/popigai-3.webp", "caption": "Impact diamonds found at Popigai under the microscope", "credit": "Hiroaki Ohfuji et al., 2015 (CC BY 4.0)"}],
   "name": "Popigai Impact",
   "sub": "Siberia, Russia · about 35.7 million years ago",
   "date": "About 35.7 million years ago (radiometric age 35.7 ± 0.2 million years), late Eocene",
@@ -135,6 +139,7 @@
  },
  {
   "id": "chesapeake",
+  "photos": [{"src": "assets/history/asteroid/chesapeake-1.webp", "caption": "Cross section of the buried Chesapeake Bay crater and its core holes", "credit": "USGS / Public Domain"}, {"src": "assets/history/asteroid/chesapeake-2.webp", "caption": "Shocked quartz grain from the USGS-NASA Langley core", "credit": "Glen A. Izett, USGS / Public Domain"}, {"src": "assets/history/asteroid/chesapeake-3.webp", "caption": "Outline of the buried crater under the bay", "credit": "Danfolkes, Wikimedia Commons (CC0)"}],
   "name": "Chesapeake Bay Impact",
   "sub": "Virginia, United States · about 35.5 million years ago",
   "date": "About 35.5 million years ago (35.5 ± 0.3 million years), late Eocene",
@@ -166,6 +171,7 @@
  },
  {
   "id": "ries",
+  "photos": [{"src": "assets/history/asteroid/ries-1.webp", "caption": "The Nördlinger Ries crater floor seen from its rim", "credit": "Bernd Haynold, Wikimedia Commons (CC BY 2.5)"}, {"src": "assets/history/asteroid/ries-2.webp", "caption": "Nördlingen, the walled town built inside the crater", "credit": "Kucharek, Wikimedia Commons (CC BY-SA 3.0)"}, {"src": "assets/history/asteroid/ries-3.webp", "caption": "The Ries and Steinheim craters from satellite imagery", "credit": "NASA Landsat / Public Domain"}],
   "name": "Nördlinger Ries Impact",
   "sub": "Bavaria, Germany · about 14.8 million years ago",
   "date": "About 14.8 million years ago (radiometric age 14.81 million years), Miocene",
@@ -197,6 +203,7 @@
  },
  {
   "id": "barringer",
+  "photos": [{"src": "assets/history/asteroid/barringer-1.webp", "caption": "Meteor Crater, Arizona from the air", "credit": "D. Roddy, USGS / Public Domain"}, {"src": "assets/history/asteroid/barringer-2.webp", "caption": "Meteor Crater from above", "credit": "USGS National Map, NASA Earth Observatory / Public Domain"}, {"src": "assets/history/asteroid/barringer-3.webp", "caption": "The largest iron fragment found at Meteor Crater", "credit": "Mario Roberto Durán Ortiz, Wikimedia Commons (CC BY-SA 3.0)"}],
   "name": "Barringer / Meteor Crater",
   "sub": "Winslow, Arizona, United States · about 50,000 years ago",
   "date": "About 50,000 years ago (Pleistocene)",
@@ -228,6 +235,7 @@
  },
  {
   "id": "tunguska",
+  "photos": [{"src": "assets/history/asteroid/tunguska-1.webp", "caption": "Trees flattened by the blast, photographed by the Kulik expedition", "credit": "Leonid Kulik expedition, 1929 / Public Domain"}, {"src": "assets/history/asteroid/tunguska-2.webp", "caption": "Knocked-down forest near the Tunguska swamps, 1930", "credit": "Vokrug Sveta, 1931 / Public Domain"}, {"src": "assets/history/asteroid/tunguska-3.webp", "caption": "Leonid Kulik, who led the first expeditions to the site", "credit": "Yevgeny Krinov / Public Domain"}],
   "name": "1908 Tunguska Event",
   "sub": "Siberia, Russia · June 30, 1908 · airburst",
   "date": "June 30, 1908, about 7:14 a.m. local time",
@@ -259,6 +267,7 @@
  },
  {
   "id": "sikhotealin",
+  "photos": [{"src": "assets/history/asteroid/sikhotealin-1.webp", "caption": "1957 Soviet stamp of P. I. Medvedev's painting of the fireball", "credit": "USSR Post, 1957 / Public Domain"}, {"src": "assets/history/asteroid/sikhotealin-2.webp", "caption": "An oriented Sikhote-Alin iron meteorite", "credit": "Jon Taylor (CC BY-SA 2.0)"}, {"src": "assets/history/asteroid/sikhotealin-3.webp", "caption": "Shrapnel piece of the Sikhote-Alin iron", "credit": "James St. John (CC BY 2.0)"}],
   "name": "1947 Sikhote-Alin Meteorite Fall",
   "sub": "Primorsky Krai, Russia · Feb 12, 1947 · iron fall",
   "date": "February 12, 1947, about 10:30 a.m. local time",
@@ -290,6 +299,7 @@
  },
  {
   "id": "chelyabinsk",
+  "photos": [{"src": "assets/history/asteroid/chelyabinsk-1.webp", "caption": "The bolide's trail over Chelyabinsk, February 15, 2013", "credit": "Nikita Plekhanov, Wikimedia Commons (CC BY-SA 3.0)"}, {"src": "assets/history/asteroid/chelyabinsk-2.webp", "caption": "Zinc factory roof collapsed by the shock wave", "credit": "Pospel A, Wikimedia Commons (CC BY-SA 3.0)"}, {"src": "assets/history/asteroid/chelyabinsk-3.webp", "caption": "A meteorite piece found on the ice of Lake Chebarkul", "credit": "Denis Panteleev (CC BY-SA 3.0)"}],
   "name": "2013 Chelyabinsk Bolide",
   "sub": "Chelyabinsk Oblast, Russia · Feb 15, 2013 · airburst",
   "date": "February 15, 2013, 9:20 a.m. local time",

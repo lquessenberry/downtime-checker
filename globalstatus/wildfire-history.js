@@ -10,6 +10,7 @@
   root.GsaWildfireHistory = [
  {
   "id": "peshtigo-1871",
+  "photos": [{"src": "assets/history/wildfire/peshtigo-1871-1.webp", "caption": "People taking refuge in the Peshtigo River from the fire", "credit": "G. J. Tisdale, Peshtigo Fire Museum / Public Domain"}, {"src": "assets/history/wildfire/peshtigo-1871-2.webp", "caption": "The ruins of Peshtigo and the burned landscape after the fire", "credit": "Unknown artist, 1871 / Public Domain"}, {"src": "assets/history/wildfire/peshtigo-1871-3.webp", "caption": "The forest fire at Peshtigo, contemporary wood engraving", "credit": "Unknown artist, 1871 / Public Domain"}],
   "name": "1871 Peshtigo Fire",
   "sub": "Oct 8, 1871 · Wisconsin & Michigan · deadliest wildfire on record",
   "date": "Sunday evening, October 8, 1871, into the morning of October 9",
@@ -43,6 +44,7 @@
  },
  {
   "id": "camp-2018",
+  "photos": [{"src": "assets/history/wildfire/camp-2018-1.webp", "caption": "Ruins of the Seventh-day Adventist church in Paradise, California", "credit": "Activist, Wikimedia Commons (CC BY-SA 4.0)"}, {"src": "assets/history/wildfire/camp-2018-2.webp", "caption": "Burned trees and empty lots in Paradise eight months after the fire", "credit": "Frank Schulenburg, Wikimedia Commons (CC BY-SA 4.0)"}, {"src": "assets/history/wildfire/camp-2018-3.webp", "caption": "The Camp Fire burning on November 8, 2018, seen by Landsat", "credit": "NASA Earth Observatory / Public Domain"}],
   "name": "2018 Camp Fire",
   "sub": "Nov 8, 2018 · Paradise, California · deadliest & most destructive CA fire",
   "date": "Thursday, November 8, 2018, about 6:30 a.m.; fully contained November 25, 2018",
@@ -76,6 +78,7 @@
  },
  {
   "id": "lahaina-2023",
+  "photos": [{"src": "assets/history/wildfire/lahaina-2023-1.webp", "caption": "Lahaina from the air after the fire", "credit": "U.S. Coast Guard / Public Domain"}, {"src": "assets/history/wildfire/lahaina-2023-2.webp", "caption": "Burned homes and buildings in Lahaina", "credit": "State Farm (CC BY 2.0)"}, {"src": "assets/history/wildfire/lahaina-2023-3.webp", "caption": "Wildfire damage along a Lahaina street", "credit": "Dominick Del Vecchio, FEMA / Public Domain"}],
   "name": "2023 Maui / Lahaina Fire",
   "sub": "Aug 8, 2023 · Lahaina, Hawaii · deadliest U.S. fire in over a century",
   "date": "Tuesday, August 8, 2023; a morning fire about 6:30 a.m. was declared out, then rekindled at 2:52 p.m.",
@@ -109,6 +112,7 @@
  },
  {
   "id": "kilmore-2009",
+  "photos": [{"src": "assets/history/wildfire/kilmore-2009-1.webp", "caption": "A property destroyed by the fire at Kinglake", "credit": "Nick Pitsas, CSIRO (CC BY 3.0)"}, {"src": "assets/history/wildfire/kilmore-2009-2.webp", "caption": "Kinglake National Park after the Black Saturday fires", "credit": "Nick Pitsas, CSIRO (CC BY 3.0)"}, {"src": "assets/history/wildfire/kilmore-2009-3.webp", "caption": "A house damaged by the Kinglake fire complex at Steels Creek", "credit": "English Wikipedia contributor, Wikimedia Commons / Public Domain"}],
   "name": "2009 Black Saturday · Kilmore East Fire",
   "sub": "Feb 7, 2009 · Victoria, Australia · deadliest Australian bushfire",
   "date": "Saturday, February 7, 2009, about 11:47 a.m. (Black Saturday)",
@@ -142,6 +146,7 @@
  },
  {
   "id": "bigburn-1910",
+  "photos": [{"src": "assets/history/wildfire/bigburn-1910-1.webp", "caption": "Wallace, Idaho after the 1910 fires", "credit": "National Photo Company, Library of Congress / Public Domain"}, {"src": "assets/history/wildfire/bigburn-1910-2.webp", "caption": "White pine forest flattened by the fire in the St. Joe country, Idaho", "credit": "National Photo Company, Library of Congress / Public Domain"}, {"src": "assets/history/wildfire/bigburn-1910-3.webp", "caption": "Burned slopes in the St. Joe National Forest, 1910", "credit": "J. B. Halm, U.S. Forest Service / Public Domain"}],
   "name": "1910 Big Burn (Great Fire of 1910)",
   "sub": "Aug 20–21, 1910 · Idaho & Montana · 3 million acres in 2 days",
   "date": "August 20–21, 1910 (the Big Blowup)",
@@ -175,6 +180,7 @@
  },
  {
   "id": "cloquet-1918",
+  "photos": [{"src": "assets/history/wildfire/cloquet-1918-1.webp", "caption": "A residential area of Cloquet, Minnesota after the 1918 fire", "credit": "Minnesota Historical Society / Public Domain"}, {"src": "assets/history/wildfire/cloquet-1918-2.webp", "caption": "Historic marker for the Fires of Autumn 1918", "credit": "Minnesota Historical Society (CC BY-SA 2.0)"}, {"src": "assets/history/wildfire/cloquet-1918-3.webp", "caption": "Moose Lake depot, now the Fires of 1918 Museum", "credit": "Myotus, Wikimedia Commons (CC BY-SA 4.0)"}],
   "name": "1918 Cloquet–Moose Lake Fire",
   "sub": "Oct 12, 1918 · northeast Minnesota · 453 deaths",
   "date": "Saturday, October 12, 1918 (burned in less than 15 hours)",
@@ -208,6 +214,7 @@
  },
  {
   "id": "gospers-2019",
+  "photos": [{"src": "assets/history/wildfire/gospers-2019-1.webp", "caption": "Burned bush in the Blue Mountains along Bells Line of Road, January 2020", "credit": "Classy Melissa, Wikimedia Commons (CC0)"}, {"src": "assets/history/wildfire/gospers-2019-2.webp", "caption": "Road damage left by the Blue Mountains fires", "credit": "Classy Melissa, Wikimedia Commons / Public Domain"}, {"src": "assets/history/wildfire/gospers-2019-3.webp", "caption": "Smoke from the New South Wales fires seen from space, November 2019", "credit": "NASA MODIS / Public Domain"}],
   "name": "2019–20 Black Summer · Gospers Mountain Megafire",
   "sub": "Oct 26, 2019–Jan 12, 2020 · NSW, Australia · largest forest fire",
   "date": "Lightning start October 26, 2019; brought under control January 12, 2020 (79 days)",
@@ -241,6 +248,7 @@
  },
  {
   "id": "blackdragon-1987",
+  "photos": [{"src": "assets/history/wildfire/blackdragon-1987-1.webp", "caption": "Memorial hall for the 1987 Daxing'anling fire in Mohe (no free photos of the fire are known)", "credit": "Yan Han, Wikimedia Commons (CC BY-SA 4.0)"}, {"src": "assets/history/wildfire/blackdragon-1987-2.webp", "caption": "The May 6 Fire Memorial Museum, Mohe City", "credit": "Baycrest, Wikimedia Commons (CC BY-SA 2.5)"}],
   "name": "1987 Black Dragon Fire",
   "sub": "May 6–Jun 2, 1987 · Greater Khingan, China & USSR · 211 deaths",
   "date": "May 6 – June 2, 1987",
@@ -274,6 +282,7 @@
  },
  {
   "id": "fortmcmurray-2016",
+  "photos": [{"src": "assets/history/wildfire/fortmcmurray-2016-1.webp", "caption": "Flames and smoke beside Highway 63 in south Fort McMurray", "credit": "DarrenRD, Wikimedia Commons (CC BY-SA 4.0)"}, {"src": "assets/history/wildfire/fortmcmurray-2016-2.webp", "caption": "Burned Super 8 motel in Fort McMurray, May 4, 2016", "credit": "Jason Woodhead (CC BY 2.0)"}, {"src": "assets/history/wildfire/fortmcmurray-2016-3.webp", "caption": "The fire spreading into Fort McMurray, seen by Landsat", "credit": "NASA Earth Observatory / Public Domain"}],
   "name": "2016 Fort McMurray Fire (Horse River)",
   "sub": "May 1, 2016 · Alberta, Canada · costliest Canadian disaster",
   "date": "Started May 1, 2016, about 4:00 p.m.; burned into Fort McMurray May 3; declared out August 2, 2017",
@@ -307,6 +316,7 @@
  },
  {
   "id": "palisades-2025",
+  "photos": [{"src": "assets/history/wildfire/palisades-2025-1.webp", "caption": "Homes destroyed in the Palisades Fire", "credit": "Sgt. 1st Class Jon Soucy, National Guard / Public Domain"}, {"src": "assets/history/wildfire/palisades-2025-2.webp", "caption": "The Palisades Fire burning at night, January 2025", "credit": "CAL FIRE / Public Domain"}, {"src": "assets/history/wildfire/palisades-2025-3.webp", "caption": "Burned homes in Malibu awaiting debris removal", "credit": "Christopher Rosario, U.S. Army Corps of Engineers / Public Domain"}],
   "name": "2025 Palisades Fire",
   "sub": "Jan 7, 2025 · Pacific Palisades & Malibu, Los Angeles · 6,837 structures",
   "date": "Tuesday, January 7, 2025, about 10:30 a.m.; 100% contained January 31, 2025",
