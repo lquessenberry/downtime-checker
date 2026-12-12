@@ -34,3 +34,34 @@
 .sim-common-card .hz-counter { margin: 0 0 10px; }
 .sim-common-card .hz-counter-row strong { font-size: 14px; }
 .sim-common-card .hz-counter-live { margin: 6px 0 0; font-size: 11px; color: #d7e6ea; }
+
+/* Historical photos: thumbnail strip inside Historical Event Info and a tap-to-enlarge viewer. */
+.sim-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0 10px; max-width: 100%; }
+.sim-photos-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sim-photos-1 { grid-template-columns: minmax(0, 1fr); }
+.sim-photo { display: block; position: relative; padding: 0; margin: 0; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #1f2e3a; border-radius: 6px; background: #0b1218; cursor: zoom-in; }
+.sim-photos-1 .sim-photo { aspect-ratio: 16 / 9; }
+.sim-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.92); transition: transform 0.2s ease, filter 0.2s ease; }
+.sim-photo:hover img, .sim-photo:focus-visible img { transform: scale(1.04); filter: none; }
+.sim-photo:focus-visible { outline: 2px solid #8fb3c4; outline-offset: 1px; }
+.sim-photos-note { grid-column: 1 / -1; margin: 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: 0.04em; color: #8a9ba6; }
+.sim-lb[hidden] { display: none; }
+.sim-lb { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(4, 8, 11, 0.86); box-sizing: border-box; }
+.sim-lb-box { display: flex; flex-direction: column; width: min(920px, 100%); max-height: 100%; background: #0b1218; border: 1px solid #1f2e3a; border-radius: 10px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6); overflow: hidden; box-sizing: border-box; }
+.sim-lb-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #1f2e3a; font-family: "IBM Plex Mono", ui-monospace, monospace; color: #e4eef2; min-width: 0; }
+.sim-lb-title { flex: 1 1 auto; min-width: 0; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sim-lb-count { flex: 0 0 auto; font-size: 11px; color: #8a9ba6; }
+.sim-lb-close { flex: 0 0 auto; width: 32px; height: 32px; border: 1px solid #2b3c46; border-radius: 6px; background: #13202a; color: #e4eef2; font-size: 20px; line-height: 1; cursor: pointer; }
+.sim-lb-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; flex: 1 1 auto; background: #05090c; }
+.sim-lb-img { display: block; max-width: 100%; max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px); object-fit: contain; }
+.sim-lb-prev, .sim-lb-next { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 52px; border: 1px solid #2b3c46; border-radius: 6px; background: rgba(11, 18, 24, 0.78); color: #e4eef2; font-size: 28px; line-height: 1; cursor: pointer; }
+.sim-lb-prev { left: 8px; }
+.sim-lb-next { right: 8px; }
+.sim-lb-prev[hidden], .sim-lb-next[hidden] { display: none; }
+.sim-lb-cap { margin: 0; padding: 10px 12px 2px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; line-height: 1.45; color: #d7e6ea; }
+.sim-lb-credit { margin: 0; padding: 0 12px 12px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; color: #8a9ba6; }
+@media (max-width: 800px) {
+  .sim-lb { padding: 8px; }
+  .sim-lb-img { max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); }
+  .sim-lb-prev, .sim-lb-next { width: 36px; height: 46px; font-size: 24px; }
+}

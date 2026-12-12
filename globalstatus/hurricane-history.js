@@ -8,6 +8,7 @@
   root.GsaHurricaneHistory = [
  {
   "id": "great-1780",
+  "photos": [{"src": "assets/history/hurricane/great-1780-1.webp", "caption": "Engraving of the loss of HMS Stirling Castle in the hurricane", "credit": "William Elliott and Valentine Green, 1780s / Public Domain"}, {"src": "assets/history/hurricane/great-1780-2.webp", "caption": "Engraving of HMS Hector and HMS Bristol battered by the storm", "credit": "William Elliott and Valentine Green, 1780s / Public Domain"}],
   "name": "Great Hurricane of 1780",
   "sub": "Oct 1780 · Lesser Antilles · deadliest Atlantic",
   "date": "October 9–20, 1780",
@@ -121,6 +122,7 @@
  },
  {
   "id": "galveston-1900",
+  "photos": [{"src": "assets/history/hurricane/galveston-1900-1.webp", "caption": "Galveston homes reduced to timber", "credit": "NOAA Photo Library / Public Domain"}, {"src": "assets/history/hurricane/galveston-1900-2.webp", "caption": "Searching the wreckage for valuables", "credit": "Unknown photographer, 1900 / Public Domain"}, {"src": "assets/history/hurricane/galveston-1900-3.webp", "caption": "A house tipped over on Avenue N", "credit": "Griffith and Griffith, Library of Congress / Public Domain"}],
   "name": "Great Galveston Hurricane",
   "sub": "Sep 8, 1900 · Galveston, Texas · Cat 4",
   "date": "August 27 – September 15, 1900 (landfall September 8)",
@@ -359,6 +361,7 @@
  },
  {
   "id": "mitch-1998",
+  "photos": [{"src": "assets/history/hurricane/mitch-1998-1.webp", "caption": "Damage in Tegucigalpa, Honduras", "credit": "USGS / Public Domain"}, {"src": "assets/history/hurricane/mitch-1998-2.webp", "caption": "Casita volcano mudslide, Nicaragua", "credit": "USGS / Public Domain"}, {"src": "assets/history/hurricane/mitch-1998-3.webp", "caption": "A bridge wrecked by floodwater in Honduras", "credit": "USGS / Public Domain"}],
   "name": "Hurricane Mitch",
   "sub": "Oct–Nov 1998 · Honduras & Nicaragua · Cat 5",
   "date": "October 22 – November 5, 1998",
@@ -592,6 +595,7 @@
  },
  {
   "id": "katrina-2005",
+  "photos": [{"src": "assets/history/hurricane/katrina-2005-1.webp", "caption": "Flooded New Orleans neighborhoods", "credit": "Cmdr. Mark Moran, NOAA / Public Domain"}, {"src": "assets/history/hurricane/katrina-2005-2.webp", "caption": "Destroyed businesses in Long Beach, Mississippi", "credit": "Mark Wolfe, FEMA / Public Domain"}, {"src": "assets/history/hurricane/katrina-2005-3.webp", "caption": "Fallen water tower in Buras, Louisiana", "credit": "U.S. EPA / Public Domain"}],
   "name": "Hurricane Katrina",
   "sub": "Aug 29, 2005 · Louisiana & Mississippi · Cat 5 peak",
   "date": "August 23–30, 2005",
@@ -715,6 +719,7 @@
  },
  {
   "id": "laborday-1935",
+  "photos": [{"src": "assets/history/hurricane/laborday-1935-1.webp", "caption": "Relief train derailed near Islamorada", "credit": "Unknown photographer, 1935 / Public Domain"}, {"src": "assets/history/hurricane/laborday-1935-2.webp", "caption": "Wreckage in the Florida Keys", "credit": "Unknown photographer, 1935 / Public Domain"}, {"src": "assets/history/hurricane/laborday-1935-3.webp", "caption": "The wrecked church at Islamorada", "credit": "Florida Keys Public Libraries (CC BY 2.0)"}],
   "name": "1935 Labor Day Hurricane",
   "sub": "Sep 2, 1935 · Florida Keys · Cat 5",
   "date": "August 29 – September 10, 1935 (landfall September 2)",
@@ -883,6 +888,7 @@
  },
  {
   "id": "camille-1969",
+  "photos": [{"src": "assets/history/hurricane/camille-1969-1.webp", "caption": "The Richelieu Apartments site after Camille", "credit": "NOAA / Public Domain"}, {"src": "assets/history/hurricane/camille-1969-2.webp", "caption": "Large ships thrown ashore at Gulfport", "credit": "NOAA / Public Domain"}, {"src": "assets/history/hurricane/camille-1969-3.webp", "caption": "Ruins of a gas station on the Mississippi coast", "credit": "NOAA / Public Domain"}],
   "name": "Hurricane Camille",
   "sub": "Aug 17, 1969 · Mississippi coast · Cat 5",
   "date": "August 14–22, 1969 (landfall late August 17)",
@@ -1016,6 +1022,7 @@
  },
  {
   "id": "wilma-2005",
+  "photos": [{"src": "assets/history/hurricane/wilma-2005-1.webp", "caption": "Damaged homes in the Bahamas", "credit": "Iain Mill, Wikimedia Commons (CC BY-SA 2.0)"}, {"src": "assets/history/hurricane/wilma-2005-2.webp", "caption": "Flooding in Key Haven, Florida", "credit": "Marc Averette, Wikimedia Commons (CC BY 3.0)"}, {"src": "assets/history/hurricane/wilma-2005-3.webp", "caption": "Shattered glass facade in Fort Lauderdale", "credit": "Scott von Berg, Wikimedia Commons (CC BY-SA 2.0)"}],
   "name": "Hurricane Wilma",
   "sub": "Oct 2005 · Yucatán & South Florida · 882 mb",
   "date": "October 15–26, 2005",
@@ -1174,6 +1181,7 @@
  },
  {
   "id": "allen-1980",
+  "photos": [{"src": "assets/history/hurricane/allen-1980-1.webp", "caption": "Ruins on Corpus Christi Beach, Texas", "credit": "Jay Phagan, Wikimedia Commons (CC BY 2.0)"}, {"src": "assets/history/hurricane/allen-1980-2.webp", "caption": "A building smashed off its foundation", "credit": "Jay Phagan, Wikimedia Commons (CC BY 2.0)"}, {"src": "assets/history/hurricane/allen-1980-3.webp", "caption": "Del Mar Motel after the storm", "credit": "Jay Phagan, Wikimedia Commons (CC BY 2.0)"}],
   "name": "Hurricane Allen",
   "sub": "Aug 1980 · Caribbean to South Texas · 190 mph",
   "date": "July 31 – August 11, 1980",
@@ -1327,6 +1335,7 @@
  },
  {
   "id": "okeechobee-1928",
+  "photos": [{"src": "assets/history/hurricane/okeechobee-1928-1.webp", "caption": "Aftermath in South Florida", "credit": "NOAA / Public Domain"}, {"src": "assets/history/hurricane/okeechobee-1928-2.webp", "caption": "Scenes of destruction from the 1928 hurricane", "credit": "Unknown photographers, 1928 / Public Domain"}, {"src": "assets/history/hurricane/okeechobee-1928-3.webp", "caption": "A board driven through a palm tree in Puerto Rico", "credit": "NOAA Photo Library / Public Domain"}],
   "name": "1928 Okeechobee Hurricane",
   "sub": "Sep 1928 · Puerto Rico & Florida · Cat 5",
   "date": "September 6–21, 1928 (Florida landfall September 16)",
@@ -1520,6 +1529,7 @@
  },
  {
   "id": "maria-2017",
+  "photos": [{"src": "assets/history/hurricane/maria-2017-1.webp", "caption": "Homes in ruin in Puerto Rico", "credit": "U.S. Customs and Border Protection / Public Domain"}, {"src": "assets/history/hurricane/maria-2017-2.webp", "caption": "Roof damage across Roseau, Dominica", "credit": "UK DFID, Wikimedia Commons (CC BY 2.0)"}, {"src": "assets/history/hurricane/maria-2017-3.webp", "caption": "The morning after Maria in Dominica", "credit": "Office of Roosevelt Skerrit / Public Domain"}],
   "name": "Hurricane Maria",
   "sub": "Sep 20, 2017 · Dominica & Puerto Rico · Cat 5",
   "date": "September 16 – October 2, 2017",
@@ -1728,6 +1738,7 @@
  },
  {
   "id": "andrew-1992",
+  "photos": [{"src": "assets/history/hurricane/andrew-1992-1.webp", "caption": "Destruction in Dade County, Florida", "credit": "NOAA / Public Domain"}, {"src": "assets/history/hurricane/andrew-1992-2.webp", "caption": "Aerial view of flattened neighborhoods", "credit": "Bob Epstein, FEMA / Public Domain"}, {"src": "assets/history/hurricane/andrew-1992-3.webp", "caption": "Dadeland Mobile Home Park after Andrew", "credit": "NOAA Photo Library / Public Domain"}],
   "name": "Hurricane Andrew",
   "sub": "Aug 24, 1992 · South Florida · Cat 5",
   "date": "August 16–28, 1992",
@@ -1901,6 +1912,7 @@
  },
  {
   "id": "patricia-2015",
+  "photos": [{"src": "assets/history/hurricane/patricia-2015-1.webp", "caption": "Coastal damage in Colima, Mexico", "credit": "Presidencia de la Republica Mexicana (CC BY 2.0)"}, {"src": "assets/history/hurricane/patricia-2015-2.webp", "caption": "Bulk carrier Los Llanitos grounded in Jalisco", "credit": "SEMARNAT / Public Domain"}, {"src": "assets/history/hurricane/patricia-2015-3.webp", "caption": "Patricia near peak strength, seen from space", "credit": "NASA Terra MODIS / Public Domain"}],
   "name": "Hurricane Patricia",
   "sub": "Oct 23, 2015 · Jalisco, Mexico · 215 mph",
   "date": "October 20–24, 2015",
@@ -1984,6 +1996,7 @@
  },
  {
   "id": "bhola-1970",
+  "photos": [{"src": "assets/history/hurricane/bhola-1970-1.webp", "caption": "The Bhola cyclone over the Bay of Bengal, seen from space", "credit": "NOAA / Public Domain"}],
   "name": "1970 Bhola Cyclone",
   "sub": "Nov 12, 1970 · Bay of Bengal · deadliest cyclone",
   "date": "November 8–13, 1970",
@@ -2077,6 +2090,7 @@
  },
  {
   "id": "nargis-2008",
+  "photos": [{"src": "assets/history/hurricane/nargis-2008-1.webp", "caption": "A home destroyed in Yangon (Rangoon), Myanmar", "credit": "U.S. Department of State / Public Domain"}, {"src": "assets/history/hurricane/nargis-2008-2.webp", "caption": "Wind and rain damage in Myanmar, May 3, 2008", "credit": "Mohd Nor Azmil Abdul Rahman (CC BY 2.0)"}, {"src": "assets/history/hurricane/nargis-2008-3.webp", "caption": "Destruction along a road near Yangon", "credit": "U.S. Department of State / Public Domain"}],
   "name": "Cyclone Nargis",
   "sub": "May 2, 2008 · Irrawaddy Delta, Myanmar · Cat 4",
   "date": "April 27 – May 3, 2008",
@@ -2205,6 +2219,7 @@
  },
  {
   "id": "tip-1979",
+  "photos": [{"src": "assets/history/hurricane/tip-1979-1.webp", "caption": "Tip at record peak strength, October 12, 1979", "credit": "NOAA / Public Domain"}, {"src": "assets/history/hurricane/tip-1979-2.webp", "caption": "Flooding in Tottori, Japan", "credit": "Japan MLIT (CC BY 4.0)"}, {"src": "assets/history/hurricane/tip-1979-3.webp", "caption": "Riverbank erosion on the Sendai River, Tottori", "credit": "Japan MLIT (CC BY 4.0)"}],
   "name": "Super Typhoon Tip",
   "sub": "Oct 1979 · Western Pacific · 870 mb record",
   "date": "October 4–24, 1979 (Japan landfall October 19)",
