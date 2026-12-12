@@ -14,7 +14,7 @@ const html = read("index.html");
 // 1. Every simulator picker is the shared .hz-drop built by GsaSimUI (or hazard-sim for Disease / Chem-Bio).
 assert.ok(/\.hz-drop \{ position: relative; z-index: 6; margin: 0 0 8px; \}/.test(css), "shared picker base rule");
 assert.ok(/wrap\.className = "hz-drop sim-drop";/.test(ui), "shared picker class");
-["asteroid-sim.js", "tornado-sim.js", "hurricane-sim.js", "flood-sim.js", "wildfire-sim.js", "volcano-sim.js", "hazard-sim.js", "nuke-picker.js"].forEach((f) => {
+["asteroid-sim.js", "tornado-sim.js", "hurricane-sim.js", "flood-sim.js", "wildfire-sim.js", "volcano-sim.js", "earthquake-sim.js", "hazard-sim.js", "nuke-picker.js"].forEach((f) => {
   const s = read(f);
   assert.ok(/GsaSimUI\.(dropdown|enhanceSelect|timeline)\(/.test(s), f + " uses the shared picker");
 });

@@ -1,0 +1,81 @@
+{
+  "disclaimer": "Illustrative estimate for public-safety education, not a prediction.",
+  "method": [
+    "Energy: log10 E = 1.5 Mw + 4.8 joules (Gutenberg and Richter). One kiloton of TNT is 4.184 × 10^12 joules.",
+    "Rupture length is the subsurface rupture length of Wells and Coppersmith (1994) for strike-slip, dip-slip and intraplate faults, and Strasser et al. (2010) for megathrusts. Historical ruptures could be longer or shorter; the real length is in each card.",
+    "Shaking intensity (Modified Mercalli, MMI) follows the Atkinson and Wald (2007) intensity prediction equation, measured from the rupture line with a depth term. Intraplate quakes in old continental interiors use their central and eastern North America version, where shaking carries much farther.",
+    "Peak ground acceleration is converted from the peak modeled intensity with Worden et al. (2012).",
+    "The P wave ring moves at about 6.5 km/s and the S wave ring at about 3.6 km/s. The rupture line grows at about 2.8 km/s. Shaking zones fill in as the S wave passes.",
+    "A tsunami front is drawn for offshore megathrust quakes at about 720 km/h, the open-ocean speed in deep water. Wave heights, run-up and flooding are not modeled.",
+    "People are the 2015 population grid inside each shaking zone. Deaths, injuries, displaced people and building damage use wide per-zone ranges in the spirit of the USGS PAGER system for a mix of building types. Real losses depend heavily on local buildings, soils, time of day and preparation.",
+    "What is not modelled: local soils and basins, landslides, liquefaction, fire, aftershocks, dam failures and tsunami heights."
+  ],
+  "checks": [
+    "An Mw 9.1 megathrust gives about 700 km of modeled rupture and energy near 4 × 10^18 joules, the same order as the 2004 Sumatra earthquake.",
+    "An Mw 6.7 dip-slip quake 18 km deep peaks near MMI VII–VIII, close to the 1994 Northridge ShakeMap in the epicentral area.",
+    "Intraplate quakes in the central United States reach MMI V several hundred kilometers away, as in 1811–1812."
+  ],
+  "safety": [
+    "Drop, cover and hold on when the shaking starts.",
+    "On the coast, if the shaking is strong or lasts a long time, walk to high ground right away without waiting for an official warning.",
+    "Expect aftershocks."
+  ],
+  "presets": [
+    "shaanxi",
+    "tangshan",
+    "haiyuan",
+    "antioch",
+    "sumatra2004",
+    "sf1906",
+    "alaska1964",
+    "newmadrid1811",
+    "cascadia1700",
+    "lomaprieta",
+    "northridge",
+    "ratislands",
+    "andreanof",
+    "nankai",
+    "cascadia",
+    "tokyo",
+    "sanandreas",
+    "newmadrid"
+  ],
+  "sources": [
+    {
+      "title": "Earthquake magnitude, energy release and shaking intensity",
+      "publisher": "U.S. Geological Survey"
+    },
+    {
+      "title": "New empirical relationships among magnitude, rupture length, rupture width, rupture area and surface displacement",
+      "publisher": "Wells and Coppersmith, Bulletin of the Seismological Society of America, 1994"
+    },
+    {
+      "title": "Scaling of the source dimensions of interface and intraslab subduction-zone earthquakes",
+      "publisher": "Strasser, Arango and Bommer, Seismological Research Letters, 2010"
+    },
+    {
+      "title": "An empirical relationship between intensity, magnitude and distance",
+      "publisher": "Atkinson and Wald, Seismological Research Letters, 2007"
+    },
+    {
+      "title": "Probabilistic relationships between ground-motion parameters and Modified Mercalli intensity in California",
+      "publisher": "Worden et al., Bulletin of the Seismological Society of America, 2012"
+    },
+    {
+      "title": "PAGER: Prompt Assessment of Global Earthquakes for Response",
+      "publisher": "U.S. Geological Survey"
+    },
+    {
+      "title": "Significant Earthquake and Tsunami Databases",
+      "publisher": "NOAA National Centers for Environmental Information"
+    },
+    {
+      "title": "Long-term evaluation of the Nankai Trough and capital-region earthquakes",
+      "publisher": "Earthquake Research Committee and Cabinet Office of Japan"
+    },
+    {
+      "title": "The ShakeOut Scenario",
+      "publisher": "U.S. Geological Survey, 2008"
+    }
+  ]
+}

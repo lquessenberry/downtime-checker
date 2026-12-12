@@ -88,6 +88,7 @@ const iU = html.indexOf('<script src="/sim-ui.js?v=');
 const iC = html.indexOf('<script src="/sim-common.js?v=');
 const iN = html.indexOf('<script src="/nuke-history.js?v=20261212nh1"><\/script>');
 assert.ok(iE > 0 && iU > 0 && iC > 0 && iN > iC && iN > iE && iN > iU, "load order");
-assert.ok(html.includes('/sim-common.css?v=20261212nh1"') && html.includes('/hazard-sim.css?v=20261212nh1"'), "css versions");
-assert.ok(sw.includes('var CACHE = "gs-splash-20261212nh1";'), "sw cache");
+// Later pushes may bump hazard-sim.css and the splash cache again; any newer version is fine.
+assert.ok(html.includes('/sim-common.css?v=20261212nh1"') && /\/hazard-sim\.css\?v=2026\d{4}[a-z0-9]+"/.test(html) && !html.includes('/hazard-sim.css?v=20261212dz1"'), "css versions");
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw) && !sw.includes('"gs-splash-20261212ac1"'), "sw cache");
 console.log("nuke history checks passed (" + H.list.length + " detonations, " + photos + " photos, " + Math.round(bytes / 1024) + " KB)");
