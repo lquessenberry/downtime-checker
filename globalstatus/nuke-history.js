@@ -150,7 +150,7 @@
       v.camera.flyTo({ destination: Cz.Rectangle.fromDegrees(w, s, e, n), duration: 2.2, complete: done, cancel: done });
     } catch (err) { done(); }
   }
-  // ---- Delivery animations (B-29, missile for ICBMs and SLBMs, six aircraft) ------------------------------------------
+  // ---- Delivery animations (B-29, missile for ICBMs, SLBMs and MRBMs, six aircraft) ------------------------------------------
   // A delivery system is a GIF and a sound that play once over the target before the simulator's
   // own launch. When the GIF's full run (ms) ends the GIF is removed, its sound is stopped and
   // reset, and the simulator launches right then: the explosion sound and the blast GIF start
@@ -158,7 +158,7 @@
   // end is timed here and every run gets a fresh object URL so it always starts from frame 1.
   // To add a delivery system: add an entry to DELIVERY (files and the GIF's exact duration)
   // and list the weapon-list values that use it in WEAPON_DELIVERY. Nothing else changes.
-  var DELIVERY_V = "20261212nd1";
+  var DELIVERY_V = "20261212nm1";
   var DELIVERY = {
     b29: { gif: "images/nuke-b29-flyover.gif", mp3: "sounds/nuke-b29-engine.mp3", ms: 12010, w: 640, h: 362, volume: 0.8 },
     // Missile (every ICBM and SLBM): 640x360, 26-frame dive from upper-left onto the target = 1040 ms; the sound is 1045 ms.
@@ -175,6 +175,7 @@
     "little-boy": "b29", "fat-man": "b29",
     w87: "icbm", w78: "icbm", topol: "icbm", w59: "icbm", df4: "icbm", df5: "icbm", w53: "icbm",
     w76: "icbm", w88: "icbm",
+    r12: "icbm",
     "b61-mod3": "f16", pakistan: "f16",
     india: "mirage2000", tn8081: "mirage2000",
     w80: "b52",
