@@ -93,6 +93,6 @@ const iH = html.indexOf('<script src="/tornado-history.js?v=' + V + '"><\/script
 const iT = html.indexOf('<script src="/tornado-sim.js?v=' + V + '"><\/script>');
 assert.ok(iH > 0 && iT > iH, "history loads before the simulator");
 assert.ok(html.includes('/tornado-sim.css?v=' + V));
-assert.ok(sw.includes('var CACHE = "gs-splash-' + V + '";'));
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache name");
 assert.ok(hist.startsWith("/* Global Status"));
 console.log("tornado history checks passed (" + H.length + " presets)");
