@@ -162,7 +162,9 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     play() { this.paused = false; this.plays += 1; return Promise.resolve(); }
     pause() { if (!this.paused) this.stops += 1; this.paused = true; } }
   let muted = false, active = true;
-  const sim = { gz: null, kt: null, burst: null, blasts: [], clears: 0, submits: [] };
+  const REAL_ALARM = { real: true, error: false };
+  const sounds = { alarm: REAL_ALARM, blast: null };
+  const sim = { gz: null, kt: null, burst: null, blasts: [], clears: 0, submits: [], sirenSkipped: [] };
   const log = [];
   const win = { setTimeout: setT, clearTimeout: clr, setInterval: setI, clearInterval: clr, document: doc, innerWidth: 1440, addEventListener() {}, MutationObserver: null,
     Audio: FakeAudio, fetch: () => Promise.resolve({ ok: true, blob: () => Promise.resolve({ size: 1 }) }),
@@ -175,7 +177,8 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     clear() { sim.clears += 1; sim.blasts = []; sim.gz = null; log.push("clear"); },
     setGroundZero(lon, lat) { sim.gz = { lon, lat }; },
     setInputs(a, u, b) { sim.kt = a; sim.burst = b; },
-    submit() { sim.blasts.push({ gz: sim.gz, kt: sim.kt }); sim.submits.push([sim.gz.lat, sim.gz.lon, sim.kt, sim.burst]); log.push("launch"); return true; },
+    getSounds: () => sounds,
+    submit() { sim.blasts.push({ gz: sim.gz, kt: sim.kt }); sim.submits.push([sim.gz.lat, sim.gz.lon, sim.kt, sim.burst]); sim.sirenSkipped.push(sounds.alarm !== REAL_ALARM && sounds.alarm.error === true && sounds.alarm.networkState === 3); log.push("launch"); return true; },
     getGroundZero: () => sim.gz, getBlasts: () => sim.blasts,
   };
   let flyDone = null;
@@ -207,6 +210,8 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     assert.strictEqual(playing(), 0, "engine sound stopped when the GIF ends");
     assert.strictEqual(audios[audios.length - 1].currentTime, 0, "engine sound reset");
     assert.deepStrictEqual(sim.submits[0], [34.3947, 132.4547, 15, "air"], "Hiroshima 15 kt airburst launches right after");
+    assert.strictEqual(sim.sirenSkipped[0], true, "Hiroshima: siren skipped, the blast sound fires as the B-29 ends");
+    assert.strictEqual(sounds.alarm, REAL_ALARM, "the real siren is put back for other weapons");
     assert.deepStrictEqual(log.slice(-1), ["launch"]);
     assert.ok(!NH.flyover.active());
     // A map-panel click right after must keep historical mode.
@@ -293,6 +298,7 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     assert.ok(!ev.prevented && !NH.flyover.active(), "no weapon: not intercepted");
     setWeapon(3, "100"); ev = submitEv();
     assert.ok(!ev.prevented && !NH.flyover.active(), "W-76: not intercepted");
+    assert.strictEqual(sim.sirenSkipped.length, subs0(), "other weapons never touch the siren (their own submit is not routed through the flyover)");
     // Little Boy at a custom target.
     setWeapon(1, "15"); assert.strictEqual(NH.flyover.bombSelected(), true);
     let before = subs0();
@@ -305,6 +311,8 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "engine stops when the GIF ends");
     assert.strictEqual(subs0(), before + 1, "then the normal launch runs");
     assert.deepStrictEqual(sim.submits[before].slice(0, 2), [40.0, -100.0], "at the tapped target");
+    assert.strictEqual(sim.sirenSkipped[before], true, "custom Little Boy: siren skipped");
+    assert.strictEqual(sounds.alarm, REAL_ALARM, "siren restored after the launch");
     // Fat Man, then press Launch again mid-flyover: restarts, one engine, one blast.
     setWeapon(2, "20"); before = subs0();
     submitEv(); await advance(1); await gifLoaded();
@@ -313,6 +321,7 @@ console.log("nuke history checks passed (" + H.list.length + " detonations, " + 
     assert.strictEqual(body.children.filter((c) => c.className === "nh-b29").length, 1, "one GIF only");
     await advance(12011);
     assert.strictEqual(subs0(), before + 1, "one blast after the restarted flyover"); assert.strictEqual(playing(), 0);
+    assert.strictEqual(sim.sirenSkipped[before], true, "Fat Man: siren skipped");
     // Clear mid-flyover.
     before = subs0(); submitEv(); await advance(1); await gifLoaded();
     win.GsaEffectsRadius.clear(); await advance(250);

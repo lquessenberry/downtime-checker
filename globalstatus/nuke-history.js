@@ -301,8 +301,19 @@
     return startFlyover({
       site: site, seq: seq, aim: false,
       ok: function () { var g = e.getGroundZero(); return seq === st.seq && Boolean(g) && samePlace(g, { site: site }); },
-      go: function () { e.submit(); }
+      go: function () { submitNoSiren(e); }
     });
+  }
+  // Little Boy and Fat Man have the B-29 engine instead of the siren: the simulator's own launch
+  // is started with its alarm treated as unavailable, so it goes straight to the explosion sound
+  // and the blast GIF at the same moment the flyover ends. The real alarm audio is put back
+  // right after, so every other weapon keeps its siren.
+  function submitNoSiren(e) {
+    var sounds = typeof e.getSounds === "function" ? e.getSounds() : null;
+    if (!sounds || typeof sounds !== "object") return e.submit();
+    var saved = sounds.alarm;
+    sounds.alarm = { error: true, networkState: 3, paused: true, currentTime: 0, pause: function () {}, play: function () { return Promise.resolve(); }, addEventListener: function () {}, removeEventListener: function () {} };
+    try { return e.submit(); } finally { sounds.alarm = saved; }
   }
   function launch(h) {
     var e = E();
@@ -310,7 +321,7 @@
     if (typeof e.isLaunching === "function" && e.isLaunching() && typeof e.cancelLaunch === "function") e.cancelLaunch();
     e.setGroundZero(h.site[1], h.site[0]);
     e.setInputs(h.sim.kt, 1, h.sim.burst);
-    return e.submit();
+    return submitNoSiren(e);
   }
   function apply(id) {
     var h = api.byId(id);
