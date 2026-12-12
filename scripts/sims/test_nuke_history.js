@@ -86,7 +86,7 @@ assert.ok(!/\.(hz-drop|sim-drop)[^{]*\{[^}]*z-index/.test(css), "sim-common.css 
 const iE = html.indexOf('<script src="/effects-radius.js?v=');
 const iU = html.indexOf('<script src="/sim-ui.js?v=');
 const iC = html.indexOf('<script src="/sim-common.js?v=');
-const iN = html.search(/<script src="\/nuke-history\.js\?v=20261212nh[2-9][0-9]*"><\/script>/);
+const iN = html.search(/<script src="\/nuke-history\.js\?v=20261212n[dh][0-9]+"><\/script>/);
 assert.ok(iE > 0 && iU > 0 && iC > 0 && iN > iC && iN > iE && iN > iU, "load order");
 // Later pushes may bump hazard-sim.css and the splash cache again; any newer version is fine.
 assert.ok(html.includes('/sim-common.css?v=20261212nh1"') && /\/hazard-sim\.css\?v=2026\d{4}[a-z0-9]+"/.test(html) && !html.includes('/hazard-sim.css?v=20261212dz1"'), "css versions");

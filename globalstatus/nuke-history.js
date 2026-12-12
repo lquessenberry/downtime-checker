@@ -12,7 +12,7 @@
     {
       id: "hiroshima",
       name: "Hiroshima (\"Little Boy\")",
-      sub: "Hiroshima, Japan · August 6, 1945 · 8:15 AM",
+      sub: "Hiroshima, Japan · Aug 6, 1945 · 8:15 AM · B-29",
       photos: [
         { src: "assets/history/nuke/hiroshima-1.webp", caption: "The cloud rising over Hiroshima, photographed from the tail of the Enola Gay", credit: "George R. Caron, U.S. National Archives (NARA 542192) / Public Domain" },
         { src: "assets/history/nuke/hiroshima-2.webp", caption: "The Industrial Promotion Hall, now the Genbaku (A-Bomb) Dome, among the ruins in October 1945", credit: "Shigeo Hayashi, 1945 / Public Domain" },
@@ -38,7 +38,7 @@
     {
       id: "nagasaki",
       name: "Nagasaki (\"Fat Man\")",
-      sub: "Nagasaki, Japan · August 9, 1945 · 11:02 AM",
+      sub: "Nagasaki, Japan · Aug 9, 1945 · 11:02 AM · B-29",
       photos: [
         { src: "assets/history/nuke/nagasaki-1.webp", caption: "The cloud rising about 18 km over Nagasaki, photographed from the observation plane", credit: "Charles Levy, U.S. National Archives / Public Domain" },
         { src: "assets/history/nuke/nagasaki-2.webp", caption: "Ruins of the Urakami Cathedral, about 500 m from the hypocenter, 1945", credit: "Unknown photographer, 1945, Wikimedia Commons / Public Domain" },
