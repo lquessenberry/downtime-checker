@@ -85,3 +85,51 @@ The app URL for "Open the live globe" comes from the existing `GS_PREVIEW_APP_UR
 
 `tests/funnel/run.sh` (PHP only): syntax, the dry-run test, and a secret and wording scan. The Drupal-side pieces
 (routes, table, hooks, form) need a Drupal install to exercise: run `scripts/install-test.sh` after enabling gs_funnel.
+
+
+## Run it locally with DDEV
+
+The repo already ships `cms/.ddev/config.yaml` (Drupal 11, `docroot: web`, PHP 8.4, MariaDB 10.11).
+It sets `GS_FUNNEL_BASE_URL=http://globalstatus-cms.ddev.site` (so email links are absolute) and
+`GS_RESEND_DRY_RUN=1` (log only, never send). Needs Docker (or another DDEV-supported runtime) and DDEV.
+
+```bash
+cd cms
+ddev start
+ddev composer install
+ddev gs-install-all          # fresh install + every gs_* module, personas and landings (drops the DB!)
+ddev drush en gs_funnel -y   # creates gs_funnel_lead
+ddev drush cr
+ddev launch /l/for-storm-spotter
+```
+
+Check the funnel:
+
+```bash
+ddev drush gs:funnel-status                       # mode, lead counts, site URL for links
+ddev drush gs:funnel-preview 1 storm-spotter      # render, sends nothing
+ddev drush gs:funnel-process                      # dry run: logs due emails
+ddev drush watchdog:show --type=gs_funnel         # the "DRY RUN, nothing sent" lines
+```
+
+Submit the form on a persona page, or post JSON to `/gs/funnel/subscribe` with an `Origin` header
+matching the site. To see emails 2 and 3 without waiting, backdate a lead:
+`ddev drush sql:query "UPDATE gs_funnel_lead SET consented_at = consented_at - 259200"`, then run
+`gs:funnel-process` again. If you hit HTTP 429, the rate limit is doing its job; clear it locally with
+`ddev drush sql:query "DELETE FROM flood WHERE event LIKE 'gs_funnel%'"`.
+
+Notes for this kind of Linux box:
+- DDEV 1.25 needs docker buildx 0.17 or newer. If Debian's buildx is older, run
+  `ddev config global --docker-buildx-version=0.39.0`.
+- If the web container cannot reach `db` (connection timed out) and `iptables-legacy` has
+  `FORWARD DROP`, allow traffic between the Docker bridge networks:
+  `sudo iptables-legacy -I FORWARD 1 -i br-+ -o br-+ -j ACCEPT`.
+
+Without Docker, the same checks run on the host PHP if it has mbstring, pdo_sqlite, gd and dom
+(for example `. /workspace/phpext/env.sh`), using `scripts/install-test.sh` and then
+`vendor/bin/drush en gs_funnel -y`. `tests/funnel/run.sh` needs only PHP.
+
+Site URL rules: `GS_FUNNEL_BASE_URL`, then the "Public site URL" setting, then `DDEV_PRIMARY_URL`,
+then `GS_CMS_PUBLIC_URL`, then the current request. `https://` is always accepted; plain `http://`
+only for local hosts (`localhost`, `127.0.0.1`, `*.ddev.site`, `*.localhost`).
+

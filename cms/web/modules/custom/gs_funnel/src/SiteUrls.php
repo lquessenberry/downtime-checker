@@ -11,7 +11,8 @@ use Symfony\Component\HttpFoundation\RequestStack;
 /**
  * Absolute site and app URLs for email links. Cron and drush have no browser
  * request, so the site URL comes from GS_FUNNEL_BASE_URL, then the
- * "Public site URL" setting, then the current request.
+ * "Public site URL" setting, then the DDEV URL, then GS_CMS_PUBLIC_URL, then
+ * the current request.
  */
 final class SiteUrls {
 
@@ -22,14 +23,40 @@ final class SiteUrls {
   ) {}
 
   public function site(): string {
-    foreach ([getenv('GS_FUNNEL_BASE_URL') ?: '', (string) $this->config->get('gs_funnel.settings')->get('base_url')] as $u) {
-      $u = rtrim(trim((string) $u), '/');
-      if (preg_match('#^https://[a-z0-9.\-]+(:\d+)?$#i', $u)) {
-        return $u;
+    $candidates = [
+      getenv('GS_FUNNEL_BASE_URL') ?: '',
+      (string) $this->config->get('gs_funnel.settings')->get('base_url'),
+      // Local DDEV: its own URL (http is fine there), then the CMS public URL.
+      getenv('DDEV_PRIMARY_URL') ?: '',
+      getenv('GS_CMS_PUBLIC_URL') ?: '',
+    ];
+    foreach ($candidates as $u) {
+      if ($clean = self::clean((string) $u)) {
+        return $clean;
       }
     }
     $r = $this->requests->getCurrentRequest();
-    return $r && $r->getHost() !== '' && $r->getHost() !== 'default' && $r->isSecure() ? rtrim($r->getSchemeAndHttpHost(), '/') : '';
+    if ($r && $r->getHost() !== '' && $r->getHost() !== 'default') {
+      return self::clean($r->getSchemeAndHttpHost());
+    }
+    return '';
+  }
+
+  /**
+   * A usable absolute base URL without a trailing slash, or ''. https is always
+   * fine; plain http only for local hosts (DDEV, localhost), never in production.
+   */
+  public static function clean(string $u): string {
+    $u = rtrim(trim($u), '/');
+    if (!preg_match('#^(https?)://([a-z0-9.\-]+)(:\d+)?$#i', $u, $m)) {
+      return '';
+    }
+    if (strtolower($m[1]) === 'https') {
+      return $u;
+    }
+    $host = strtolower($m[2]);
+    $local = $host === 'localhost' || $host === '127.0.0.1' || str_ends_with($host, '.ddev.site') || str_ends_with($host, '.localhost');
+    return $local ? $u : '';
   }
 
   public function app(): string {
