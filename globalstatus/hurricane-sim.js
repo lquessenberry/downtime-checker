@@ -278,7 +278,8 @@
     heading: 0, evac: 0, aim: null, raw: null, snapNote: "", grid: null, run: null,
     hour: T0, playing: false, speed: 1, raf: 0, drag: null, dragHandler: null,
     justDragged: 0, popSeq: 0, popTimer: 0, snapSeq: 0, busy: false, data: null,
-    lastPaint: -1
+    lastPaint: -1,
+    hist: "custom", histDrop: null, histEnts: [], histPath: null, histSeq: 0
   };
   var ui = null;
   var ctx = null;
@@ -375,6 +376,9 @@
     });
     if (!ui) return null;
     ui.inputs.innerHTML =
+      '<p class="tn-label hu-label">Historical hurricanes</p>' +
+      '<div id="hu-histpick" class="tn-hist-drop hu-hist-drop"></div>' +
+      '<div class="tn-hist hu-hist" id="hu-hist" hidden aria-live="polite"></div>' +
       '<div class="hz-seq hu-cats" role="group" aria-label="Category">' +
       CATS.map(function (c) {
         return '<button type="button" class="hz-seg" data-hu-cat="' + c.id + '">Cat ' + c.id + '</button>';
@@ -385,11 +389,19 @@
       '<label class="tn-range"><span>Forward speed <strong id="hu-speed-v"></strong></span><input type="range" id="hu-speed" min="5" max="25" step="1" value="12" aria-label="Forward speed in miles per hour"></label>' +
       '<div class="hz-seq" role="group" aria-label="Evacuation"><button type="button" class="hz-seg" data-hu-evac="0">None</button><button type="button" class="hz-seg" data-hu-evac="0.5">Partial 50%</button><button type="button" class="hz-seg" data-hu-evac="0.9">Ordered 90%</button></div>' +
       '<p class="hz-place" id="hu-fan"></p>';
+    if (root.GsaSimUI && root.GsaSimUI.dropdown) {
+      st.histDrop = root.GsaSimUI.dropdown({
+        prefix: "hu-hist", host: $("hu-histpick"), placeholder: "Historical hurricanes", label: "Historical hurricanes",
+        onChoose: function (id) { applyHist(id); }
+      });
+    }
     $("hu-surge").addEventListener("input", function (e) {
+      leaveHist();
       st.surgeM = Number(e.target.value);
       onShape();
     });
     $("hu-speed").addEventListener("input", function (e) {
+      leaveHist();
       st.speedMph = Number(e.target.value);
       onShape();
     });
@@ -397,6 +409,7 @@
       var cat = e.target.closest("[data-hu-cat]");
       var ev = e.target.closest("[data-hu-evac]");
       if (cat) {
+        leaveHist();
         st.cat = Number(cat.getAttribute("data-hu-cat"));
         st.surgeM = catById(st.cat).typicalM;
         onShape();
@@ -418,7 +431,7 @@
       if (e.target.closest("#hu-method")) openMethod();
     });
     ui.results.addEventListener("click", openResults);
-    ui.clear.addEventListener("click", clearMap);
+    ui.clear.addEventListener("click", function () { leaveHist(); clearMap(); });
     // Closing the panel pauses the storm, stops the sound and lifts the picture.
     $("hu-close").addEventListener("click", function () {
       st.hudClosed = true;
@@ -479,6 +492,7 @@
     for (var c = 0; c < counts.length; c += 1) counts[c].textContent = "Cat 1–5";
     if (typeof root.gsSyncLayerGroups === "function") { try { root.gsSyncLayerGroups(); } catch (e) {} }
     if (root.GsaWelcome && root.GsaWelcome.syncCategoryIcons) { try { root.GsaWelcome.syncCategoryIcons(); } catch (e2) {} }
+    paintHist();
     var cat = catById(st.cat);
     if ($("hu-range")) {
       $("hu-range").textContent = "Category " + cat.id + " on the old scale was " + rangeText(cat) + ". Typical, not a forecast. Category 5 has no upper foot value in that table, so its button uses 20 ft.";
@@ -574,6 +588,173 @@
     if (origin) origin._hu = "origin";
     fxUpdate();
     requestRender();
+  }
+
+  // ------------------------------------------------------------------ historical hurricanes
+  // Real storms from hurricane-history.js. Picking one loads the real best track, the landfall
+  // category, surge, forward speed and approach heading into the controls, draws the whole track
+  // (coloured by strength), flies the camera to it and runs the surge at the real landfall.
+  // The eye picture follows the real track at the real forward speed. The surge math is unchanged.
+  var KT_MPH = 1.15078;
+  function histList() { return root.GsaHurricaneHistory || []; }
+  function histById(id) { var L = histList(); for (var i = 0; i < L.length; i += 1) if (L[i].id === id) return L[i]; return null; }
+  function curHist() { return st.hist && st.hist !== "custom" ? histById(st.hist) : null; }
+  function gcKm(a, b) {
+    var r = Math.PI / 180, la1 = a.lat * r, la2 = b.lat * r;
+    var h = Math.pow(Math.sin((la2 - la1) / 2), 2) + Math.cos(la1) * Math.cos(la2) * Math.pow(Math.sin((b.lon - a.lon) * r / 2), 2);
+    return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function trackPath(h) {
+    var pts = h.route.map(function (p) { return { lat: p[0], lon: p[1] }; });
+    var cum = [0];
+    for (var i = 1; i < pts.length; i += 1) cum.push(cum[i - 1] + gcKm(pts[i - 1], pts[i]));
+    return { pts: pts, cum: cum, total: cum[cum.length - 1], lfKm: cum[h.lfIndex] || 0 };
+  }
+  // Point on the real track, km after (+) or before (-) the landfall.
+  function histPointAt(km) {
+    var P = curHist() && st.histPath;
+    if (!P || !st.run) return null;
+    var d = clamp(P.lfKm + km, 0, P.total);
+    for (var i = 1; i < P.pts.length; i += 1) {
+      if (P.cum[i] >= d) {
+        var seg = P.cum[i] - P.cum[i - 1];
+        var a = P.pts[i - 1], b = P.pts[i];
+        if (!(seg > 0)) return { lon: b.lon, lat: b.lat };
+        return destPoint(a.lon, a.lat, bearingOf(a, b), d - P.cum[i - 1]);
+      }
+    }
+    var last = P.pts[P.pts.length - 1];
+    return { lon: last.lon, lat: last.lat };
+  }
+  function ktColor(kt) {
+    if (kt == null) return "#d7e6ea";
+    var mph = kt * KT_MPH;
+    if (mph >= 157) return "#c026d3";
+    if (mph >= 130) return "#dc2626";
+    if (mph >= 111) return "#f97316";
+    if (mph >= 96) return "#f59e0b";
+    if (mph >= 74) return "#facc15";
+    if (mph >= 39) return "#12b76a";
+    return "#60a5fa";
+  }
+  function clearTrack() {
+    var v = viewer();
+    if (v) st.histEnts.forEach(function (e) { try { v.entities.remove(e); } catch (err) {} });
+    st.histEnts = [];
+  }
+  function drawTrack(h) {
+    clearTrack();
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) return;
+    var R = h.route;
+    for (var i = 1; i < R.length; i += 1) {
+      st.histEnts.push(v.entities.add({ polyline: {
+        positions: C.Cartesian3.fromDegreesArray([R[i - 1][1], R[i - 1][0], R[i][1], R[i][0]]),
+        width: 3, arcType: C.ArcType.GEODESIC, material: color(ktColor(R[i][2] != null ? R[i][2] : R[i - 1][2]), 0.9)
+      } }));
+    }
+    R.forEach(function (p, j) {
+      st.histEnts.push(v.entities.add({ position: C.Cartesian3.fromDegrees(p[1], p[0]),
+        point: { pixelSize: j === h.lfIndex ? 0 : 5, color: color(ktColor(p[2]), 1), outlineColor: color("#0b1218", 1), outlineWidth: 1 } }));
+    });
+    requestRender();
+  }
+  function isPhone() { return (root.innerWidth || 1200) < 800; }
+  function flyHist(h, seq, done) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) { done(); return; }
+    var w = 180, s = 90, e = -180, n = -90;
+    h.route.forEach(function (p) { w = Math.min(w, p[1]); e = Math.max(e, p[1]); s = Math.min(s, p[0]); n = Math.max(n, p[0]); });
+    var pLat = Math.max(2, (n - s) * 0.15), pLon = Math.max(2, (e - w) * 0.15);
+    var extraS = isPhone() ? (n - s + pLat * 2) * 0.8 : 0;
+    var extraE = isPhone() ? 0 : (e - w + pLon * 2) * 0.45;
+    var lf = h.landfall;
+    var close = function () {
+      if (seq !== st.histSeq || !curHist()) return;
+      var hgt = isPhone() ? 1150000 : 850000;
+      // Landfall view: the coast in the middle, offset so the panel does not cover it.
+      var dLat = isPhone() ? -3.2 : 0, dLon = isPhone() ? 0 : 2.4 / Math.max(0.3, Math.cos(lf.lat * Math.PI / 180));
+      try { v.camera.flyTo({ destination: C.Cartesian3.fromDegrees(lf.lon + dLon, lf.lat + dLat, hgt), duration: 2.2 }); } catch (err) {}
+      done();
+    };
+    try {
+      v.camera.flyTo({ destination: C.Rectangle.fromDegrees(Math.max(-180, w - pLon), Math.max(-89, s - pLat - extraS), Math.min(180, e + pLon + extraE), Math.min(89, n + pLat)), duration: 2.2,
+        complete: function () { setTimeout(close, 1400); }, cancel: close });
+    } catch (err2) { close(); }
+  }
+  function leaveHist() {
+    if (!curHist()) return;
+    st.hist = "custom";
+    st.histSeq += 1;
+    st.histPath = null;
+    clearTrack();
+    requestRender();
+  }
+  function applyHist(id) {
+    var h = histById(id);
+    if (!h) {
+      var was = Boolean(curHist());
+      leaveHist();
+      if (was) clearMap(); else renderHud();
+      return false;
+    }
+    var lf = h.landfall;
+    clearMap();
+    st.hist = h.id;
+    var seq = (st.histSeq += 1);
+    st.cat = clamp(lf.cat || h.peakCat || 4, 1, 5);
+    st.surgeM = clamp(Math.round((lf.surgeM != null ? lf.surgeM : catById(st.cat).typicalM) * 10) / 10, 0.5, 10);
+    st.speedMph = clamp(Math.round(lf.fwdMph || REF_MPH), 5, 25);
+    st.heading = ((Math.round(lf.heading) % 360) + 360) % 360;
+    st.histPath = trackPath(h);
+    st.aim = { lon: lf.lon, lat: lf.lat };
+    st.raw = st.aim;
+    st.snapNote = "Historical landfall: " + lf.place + ", " + lf.date + ".";
+    st.hudClosed = false;
+    FX.hidden = false;
+    drawTrack(h);
+    draw();
+    renderHud();
+    var info = $("hu-hist");
+    if (info) { try { info.scrollTop = 0; } catch (e) {} }
+    flyHist(h, seq, function () { if (seq === st.histSeq && curHist() && st.on) runAtAim(); });
+    return true;
+  }
+  function histHtml(h) {
+    var f = function (k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; };
+    var lf = h.landfall;
+    var lfTxt = "Cat " + lf.cat + (lf.mph ? " · " + lf.mph + " mph (" + Math.round(lf.mph * MILE_KM) + " km/h)" : " · winds not measured") + (lf.mb ? " · " + lf.mb + " mb" : "");
+    return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      '<dl class="hz-facts tn-hist-facts">' +
+      f("Date", h.date) +
+      f("Basin", h.basin) +
+      f("Route", h.areas) +
+      f("Peak", h.peak) +
+      f("Min. pressure", h.pressure) +
+      f("Landfall shown", lf.place + ", " + lf.date + " · " + lfTxt) +
+      f("Forward speed", "About " + lf.fwdMph + " mph (" + Math.round(lf.fwdMph * MILE_KM) + " km/h) near landfall" + (lf.fwdMph > 25 || lf.fwdMph < 5 ? " · the slider runs 5–25 mph" : "")) +
+      f("Storm surge", h.surge) +
+      f("Deaths", h.deaths) +
+      f("Damage", h.damage) +
+      "</dl>" +
+      '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
+      '<p class="hz-note">Track: ' + esc(h.track) + ", coloured by strength (green tropical storm, yellow to magenta Cat 1–5, pale where winds are unknown). The water is the simulator surge at the landfall with present-day population; the counts are the simulator estimate, not the historical toll.</p>";
+  }
+  function paintHist() {
+    if (!st.histDrop) return;
+    var h = curHist();
+    st.histDrop.render({
+      items: [{ id: "custom", name: "Custom", sub: "Pick your own coast and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+      selected: h ? h.id : "custom",
+      label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical hurricanes" }
+    });
+    var info = $("hu-hist");
+    if (info) {
+      info.hidden = !h;
+      var key = h ? h.id : "";
+      if (info.getAttribute("data-hu-hist") !== key) { info.setAttribute("data-hu-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
+    }
   }
 
   // ------------------------------------------------------------------ storm picture
@@ -769,7 +950,7 @@
     var cat = catById(st.cat);
     var h = st.hour;
     var km = eyeKmAlong(h);
-    var p = km >= 0 ? destPoint(at.lon, at.lat, st.heading, km) : destPoint(at.lon, at.lat, st.heading + 180, -km);
+    var p = histPointAt(km) || (km >= 0 ? destPoint(at.lon, at.lat, st.heading, km) : destPoint(at.lon, at.lat, st.heading + 180, -km));
     var after = Math.max(0, h) / T1;
     // Picture size only: a bigger category draws a bigger storm (about 75 to 135 km across
     // the cloud bands, the eye itself roughly a third of that). It fades over land.
@@ -853,6 +1034,7 @@
       var g = groundAt(ev.endPosition || ev.position);
       if (!g) return;
       st.drag.moved = true;
+      leaveHist();
       st.heading = bearingOf(g, st.aim);
       draw();
       renderHud();
@@ -1084,6 +1266,7 @@
       renderHud();
     } else {
       st.on = false;
+      leaveHist();
       st.playing = false;
       st.run = null;
       st.aim = null;
@@ -1112,6 +1295,7 @@
     if (ownsPick(position)) return true;
     var g = groundAt(position);
     if (!g) return false;
+    leaveHist();
     st.raw = g;
     st.aim = g;
     st.run = null;
@@ -1140,6 +1324,12 @@
     model: model,
     setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; st.snapNote = "Set from the test."; draw(); renderHud(); },
     seek: seek, play: play, pause: pause,
+    history: { list: histList, apply: applyHist, current: function () { return st.hist; } },
+    state: function () {
+      return { on: st.on, hist: st.hist, cat: st.cat, surgeM: st.surgeM, speedMph: st.speedMph, heading: st.heading,
+        aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat } : null, run: Boolean(st.run), busy: st.busy, hour: st.hour, playing: st.playing,
+        track: st.histEnts.length, pathKm: st.histPath ? Math.round(st.histPath.total) : 0 };
+    },
     debug: function () {
       var eyeShown = 0, windShown = 0;
       FX.eyeFrames.forEach(function (b) { if (b.show) eyeShown += 1; });
