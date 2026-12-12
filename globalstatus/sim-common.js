@@ -615,6 +615,120 @@
     return ui;
   }
 
+  // ------------------------------------------------------------------ historical photos
+  // A thumbnail strip for Historical Event Info cards plus a tap-to-enlarge viewer.
+  // Photos are local files with a plain-text caption and credit (no outbound links).
+  var photoBox = null;
+  var photoState = { list: [], title: "", i: 0, back: null };
+  function historyPhotosHtml(photos, title) {
+    if (!photos || !photos.length) return "";
+    var data = esc(JSON.stringify({ t: String(title || ""), p: photos.map(function (p) { return { s: p.src, c: p.caption, r: p.credit }; }) }));
+    var n = Math.min(photos.length, 3);
+    return '<div class="sim-photos sim-photos-' + n + '" data-sim-photos="' + data + '">' +
+      photos.map(function (p, i) {
+        return '<button type="button" class="sim-photo" data-sim-photo="' + i + '" aria-label="' + esc("Enlarge photo: " + p.caption) + '">' +
+          '<img src="' + esc(p.src) + '" alt="' + esc(p.caption) + '" loading="lazy" decoding="async" />' +
+          "</button>";
+      }).join("") +
+      '<p class="sim-photos-note">' + esc(photos.length === 1 ? "Historical photo · tap to enlarge" : photos.length + " historical photos · tap to enlarge") + "</p>" +
+      "</div>";
+  }
+  function photoPaint() {
+    if (!photoBox) return;
+    var L = photoState.list, p = L[photoState.i];
+    if (!p) return;
+    var img = photoBox.querySelector(".sim-lb-img");
+    img.src = p.s;
+    img.alt = p.c;
+    photoBox.querySelector(".sim-lb-title").textContent = photoState.title;
+    photoBox.querySelector(".sim-lb-cap").textContent = p.c;
+    photoBox.querySelector(".sim-lb-credit").textContent = "Photo: " + p.r;
+    photoBox.querySelector(".sim-lb-count").textContent = L.length > 1 ? (photoState.i + 1) + " / " + L.length : "";
+    var multi = L.length > 1;
+    photoBox.querySelector(".sim-lb-prev").hidden = !multi;
+    photoBox.querySelector(".sim-lb-next").hidden = !multi;
+  }
+  function photoStep(d) {
+    var n = photoState.list.length;
+    if (n < 2) return;
+    photoState.i = (photoState.i + d + n) % n;
+    photoPaint();
+  }
+  function closePhotos() {
+    if (!photoBox || photoBox.hidden) return;
+    photoBox.hidden = true;
+    document.documentElement.classList.remove("sim-lb-open");
+    var b = photoState.back;
+    photoState.back = null;
+    if (b && b.focus) { try { b.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function photoUi() {
+    if (photoBox) return photoBox;
+    photoBox = document.createElement("div");
+    photoBox.className = "sim-lb";
+    photoBox.hidden = true;
+    photoBox.setAttribute("role", "dialog");
+    photoBox.setAttribute("aria-modal", "true");
+    photoBox.setAttribute("aria-label", "Historical photo");
+    photoBox.innerHTML = '<div class="sim-lb-box">' +
+      '<div class="sim-lb-head"><strong class="sim-lb-title"></strong><span class="sim-lb-count"></span>' +
+      '<button type="button" class="sim-lb-close" aria-label="Close photo">×</button></div>' +
+      '<div class="sim-lb-stage"><button type="button" class="sim-lb-prev" aria-label="Previous photo">‹</button>' +
+      '<img class="sim-lb-img" alt="" decoding="async" />' +
+      '<button type="button" class="sim-lb-next" aria-label="Next photo">›</button></div>' +
+      '<p class="sim-lb-cap"></p><p class="sim-lb-credit"></p></div>';
+    document.body.appendChild(photoBox);
+    photoBox.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === photoBox || (t.classList && t.classList.contains("sim-lb-stage"))) { closePhotos(); return; }
+      if (t.closest(".sim-lb-close")) closePhotos();
+      else if (t.closest(".sim-lb-prev")) photoStep(-1);
+      else if (t.closest(".sim-lb-next")) photoStep(1);
+    });
+    var sx = null;
+    photoBox.addEventListener("touchstart", function (e) { sx = e.touches && e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    photoBox.addEventListener("touchend", function (e) {
+      if (sx == null || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      sx = null;
+      if (Math.abs(dx) > 50) photoStep(dx < 0 ? 1 : -1);
+    });
+    return photoBox;
+  }
+  function openPhotos(list, title, i, back) {
+    if (!list || !list.length) return;
+    photoUi();
+    photoState.list = list;
+    photoState.title = title || "";
+    photoState.i = Math.max(0, Math.min(list.length - 1, i || 0));
+    photoState.back = back || null;
+    photoPaint();
+    photoBox.hidden = false;
+    document.documentElement.classList.add("sim-lb-open");
+    var c = photoBox.querySelector(".sim-lb-close");
+    if (c) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-sim-photo]") : null;
+      if (!b) return;
+      var wrap = b.closest("[data-sim-photos]");
+      if (!wrap) return;
+      var d = null;
+      try { d = JSON.parse(wrap.getAttribute("data-sim-photos")); } catch (err) { d = null; }
+      if (!d || !d.p) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openPhotos(d.p, d.t, Number(b.getAttribute("data-sim-photo")) || 0, b);
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if (!photoBox || photoBox.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closePhotos(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); photoStep(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); photoStep(1); }
+    }, true);
+  }
+
   root.GsaSimCommon = {
     property: PROPERTY,
     propertySources: PROPERTY_SOURCES,
@@ -636,6 +750,9 @@
     syncPressed: syncPressed,
     isPhone: isPhone,
     collapseOnRun: collapseOnRun,
+    historyPhotosHtml: historyPhotosHtml,
+    openPhotos: openPhotos,
+    closePhotos: closePhotos,
     mount: mount
   };
 })(typeof window !== "undefined" ? window : globalThis);

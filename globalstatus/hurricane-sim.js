@@ -728,6 +728,7 @@
     var lfTxt = "Cat " + lf.cat + (lf.mph ? " · " + lf.mph + " mph (" + Math.round(lf.mph * MILE_KM) + " km/h)" : " · winds not measured") + (lf.mb ? " · " + lf.mb + " mb" : "");
     return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
       '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      (root.GsaSimCommon && root.GsaSimCommon.historyPhotosHtml ? root.GsaSimCommon.historyPhotosHtml(h.photos, h.name) : "") +
       '<dl class="hz-facts tn-hist-facts">' +
       f("Date", h.date) +
       f("Basin", h.basin) +
