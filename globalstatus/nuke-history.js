@@ -150,6 +150,160 @@
       v.camera.flyTo({ destination: Cz.Rectangle.fromDegrees(w, s, e, n), duration: 2.2, complete: done, cancel: done });
     } catch (err) { done(); }
   }
+  // ---- B-29 flyover (Hiroshima and Nagasaki only) --------------------------------
+  // After the map reaches the hypocenter the B-29 GIF plays once over the target with the
+  // engine sound. When the GIF's full run (B29.ms) ends, the GIF is removed, the engine sound
+  // is stopped and reset, and the simulator's own launch (alarm, blast GIF, rings) takes over.
+  // Custom launches never go through here. A browser loops a GIF forever, so the end is timed
+  // here and every run gets a fresh object URL so it always starts from frame 1.
+  var B29 = { gif: "images/nuke-b29-flyover.gif", mp3: "sounds/nuke-b29-engine.mp3", ms: 12010, w: 640, h: 352, v: "20261212nh2" };
+  var fo = null;
+  var b29Blob = null, b29Loading = null, b29Failed = false, b29Runs = 0;
+  function loadB29() {
+    if (b29Blob || b29Failed) return Promise.resolve(b29Blob);
+    if (b29Loading) return b29Loading;
+    if (typeof root.fetch !== "function" || !root.URL || !root.URL.createObjectURL) { b29Failed = true; return Promise.resolve(null); }
+    b29Loading = root.fetch(B29.gif + "?v=" + B29.v).then(function (r) {
+      if (!r.ok) throw new Error("GIF " + r.status);
+      return r.blob();
+    }).then(function (b) { b29Blob = b; return b; }).catch(function () { b29Failed = true; return null; }).then(function (b) { b29Loading = null; return b; });
+    return b29Loading;
+  }
+  function stopAudio(a) {
+    if (!a) return;
+    try { a.pause(); } catch (err) {}
+    try { a.currentTime = 0; } catch (err) {}
+  }
+  function muted() { var e = E(); return Boolean(e && typeof e.isMuted === "function" && e.isMuted()); }
+  // Cancels a pending or running flyover: timers, GIF and engine sound. Safe to call any time.
+  function cancelFlyover() {
+    var f = fo;
+    if (!f) return;
+    fo = null;
+    clearTimeout(f.timer);
+    clearTimeout(f.loadTimer);
+    clearInterval(f.watch);
+    if (f.unpost) { try { f.unpost(); } catch (err) {} f.unpost = null; }
+    if (f.img) {
+      f.img.onload = null;
+      f.img.onerror = null;
+      if (f.img.parentNode) f.img.parentNode.removeChild(f.img);
+      f.img = null;
+    }
+    if (f.url && f.url.indexOf("blob:") === 0) { try { root.URL.revokeObjectURL(f.url); } catch (err) {} }
+    stopAudio(f.audio);
+    f.audio = null;
+  }
+  // The flyover ended (or was skipped or failed to load): stop everything, then hand over to the launch.
+  function finishFlyover(f) {
+    if (fo !== f) return;
+    cancelFlyover();
+    if (!f.ok()) return;
+    f.go();
+  }
+  function positionFlyover(f) {
+    if (fo !== f || !f.img) return;
+    var v = root.GsaInfra && typeof root.GsaInfra.viewer === "function" ? root.GsaInfra.viewer() : null;
+    var Cz = root.Cesium, pos = null;
+    if (!v || !Cz || !v.scene) return;
+    try { pos = Cz.SceneTransforms.worldToWindowCoordinates(v.scene, Cz.Cartesian3.fromDegrees(f.site[1], f.site[0])); } catch (err) { pos = null; }
+    if (!pos || !isFinite(pos.x) || !isFinite(pos.y)) { f.img.style.visibility = "hidden"; return; }
+    var rect = v.scene.canvas.getBoundingClientRect();
+    var w = Math.round(Math.min(B29.w, rect.width * 0.92));
+    var hh = Math.round(w * B29.h / B29.w);
+    f.img.style.width = w + "px";
+    f.img.style.height = hh + "px";
+    f.img.style.left = Math.round(rect.left + pos.x - w / 2) + "px";
+    f.img.style.top = Math.round(rect.top + pos.y - hh / 2) + "px";
+    f.img.style.visibility = "visible";
+  }
+  // Runs every 200 ms while a flyover is pending: Clear, closing the simulator, a different
+  // ground zero or a newer selection all cancel it (GIF removed, engine sound stopped).
+  function watchFlyover(f) {
+    if (fo !== f) return;
+    var e = E();
+    var gone = !e || (typeof e.isActive === "function" && !e.isActive());
+    if (!gone && typeof e.getGroundZero === "function") {
+      var gz = e.getGroundZero();
+      gone = !gz || !samePlace(gz, f);
+    }
+    if (gone || f.seq !== st.seq) { cancelFlyover(); return; }
+    if (muted() && f.audio && !f.audio.paused) stopAudio(f.audio);
+  }
+  // t: { site: [lat, lon], seq, aim (set the ground zero first), ok() (still wanted), go() (the launch) }
+  function startFlyover(t) {
+    cancelFlyover();
+    var e = E();
+    if (!e) return false;
+    if (typeof e.isLaunching === "function" && e.isLaunching() && typeof e.cancelLaunch === "function") e.cancelLaunch();
+    var f = fo = { site: t.site, seq: t.seq, ok: t.ok, go: t.go, img: null, audio: null, url: "", timer: 0, loadTimer: 0, watch: 0, unpost: null, started: false };
+    b29Runs += 1;
+    var run = b29Runs;
+    if (t.aim) e.setGroundZero(t.site[1], t.site[0]);
+    try {
+      if (typeof root.Audio === "function") {
+        f.audio = new root.Audio(B29.mp3 + "?v=" + B29.v);
+        f.audio.preload = "auto";
+        f.audio.loop = false;
+        f.audio.volume = 0.8;
+      }
+    } catch (err) { f.audio = null; }
+    f.watch = setInterval(function () { watchFlyover(f); }, 200);
+    // A GIF that has not loaded in 8 s is skipped: go straight to the blast.
+    f.loadTimer = setTimeout(function () { finishFlyover(f); }, 8000);
+    loadB29().then(function (blob) {
+      if (fo !== f) return;
+      var img = document.createElement("img");
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
+      img.className = "nh-b29";
+      img.draggable = false;
+      var sty = img.style;
+      sty.position = "fixed"; sty.left = "0px"; sty.top = "0px"; sty.zIndex = "17"; sty.maxWidth = "none";
+      sty.pointerEvents = "none"; sty.userSelect = "none"; sty.visibility = "hidden";
+      img.onload = function () {
+        if (fo !== f || f.started) return;
+        f.started = true;
+        clearTimeout(f.loadTimer);
+        positionFlyover(f);
+        var v = root.GsaInfra && typeof root.GsaInfra.viewer === "function" ? root.GsaInfra.viewer() : null;
+        if (v && v.scene && v.scene.postRender && typeof v.scene.postRender.addEventListener === "function") {
+          f.unpost = v.scene.postRender.addEventListener(function () { positionFlyover(f); });
+        }
+        if (f.audio && !muted()) {
+          try { var pr = f.audio.play(); if (pr && typeof pr.catch === "function") pr.catch(function () {}); } catch (err) {}
+        }
+        f.timer = setTimeout(function () { finishFlyover(f); }, B29.ms);
+      };
+      img.onerror = function () { finishFlyover(f); };
+      f.img = img;
+      f.url = blob ? root.URL.createObjectURL(blob) : B29.gif + "?v=" + B29.v + "&play=" + run;
+      document.body.appendChild(img);
+      img.src = f.url;
+    });
+    return true;
+  }
+  // Little Boy and Fat Man picked in the normal weapon list also fly the B-29 in over the target
+  // before the simulator's own launch. Same rule as the weapon list's label: the weapon is
+  // selected and the yield box still holds its value.
+  var BOMBS = { "little-boy": 1, "fat-man": 1 };
+  function bombSelected() {
+    var sel = $("effects-weapon"), y = $("effects-yield"), u = $("effects-unit");
+    if (!sel || !y || !u || !sel.options) return false;
+    var opt = sel.options[sel.selectedIndex];
+    if (!opt || !BOMBS[opt.value]) return false;
+    return opt.getAttribute("data-amount") === String(y.value).trim() && opt.getAttribute("data-unit") === String(u.value);
+  }
+  function startBombFlyover() {
+    var e = E(), gz = e && typeof e.getGroundZero === "function" ? e.getGroundZero() : null;
+    if (!gz) return false;
+    var site = [gz.lat, gz.lon], seq = st.seq;
+    return startFlyover({
+      site: site, seq: seq, aim: false,
+      ok: function () { var g = e.getGroundZero(); return seq === st.seq && Boolean(g) && samePlace(g, { site: site }); },
+      go: function () { e.submit(); }
+    });
+  }
   function launch(h) {
     var e = E();
     if (!e) return false;
@@ -161,23 +315,32 @@
   function apply(id) {
     var h = api.byId(id);
     if (!h) { leave(); return false; }
-    var prev = cur();
-    if (prev && prev.id !== h.id) {
-      var pe = E();
-      if (pe && typeof pe.clear === "function") { try { pe.clear(); } catch (err) {} }
+    // Replace everything from before: pending flyover, running launch and any blast on the map.
+    cancelFlyover();
+    var pe = E();
+    if (pe && typeof pe.clear === "function") {
+      var busy = Boolean(cur()) || (typeof pe.isLaunching === "function" && pe.isLaunching()) ||
+        (typeof pe.getBlasts === "function" && pe.getBlasts().length > 0);
+      if (busy) { try { pe.clear(); } catch (err) {} }
     }
     st.hist = h.id;
     var seq = (st.seq += 1);
     paint();
     var info = $("nh-hist");
     if (info) { try { info.scrollTop = 0; } catch (err) {} }
+    loadB29();
     fly(h, function () {
       if (seq !== st.seq || !cur()) return;
-      launch(h);
+      if (!startFlyover({
+        site: h.site, seq: seq, aim: true,
+        ok: function () { return seq === st.seq && cur() === h; },
+        go: function () { launch(h); }
+      })) launch(h);
     });
     return true;
   }
   function leave() {
+    cancelFlyover();
     if (st.hist === "custom") return;
     st.hist = "custom";
     st.seq += 1;
@@ -196,7 +359,8 @@
     if (root.GsaSimUI && root.GsaSimUI.dropdown) {
       st.drop = root.GsaSimUI.dropdown({
         prefix: "nh-hist", host: $("nh-pick"), placeholder: "Historical detonations", label: "Historical detonations",
-        onChoose: function (id) { apply(id); }
+        onChoose: function (id) { apply(id); },
+        onOpen: function (on) { if (on) loadB29(); }
       });
     }
     wrap.addEventListener("click", function (ev) {
@@ -228,6 +392,21 @@
         if (gz && !samePlace(gz, h)) leave();
       }, 0);
     });
+    // Launch Nuke with Little Boy or Fat Man selected: B-29 flyover first, then the normal launch.
+    // Every other weapon, yield or burst goes straight through, untouched.
+    document.addEventListener("submit", function (ev) {
+      var t = ev.target;
+      if (!t || t.id !== "effects-calc" || !bombSelected()) return;
+      var e = E();
+      if (!e || typeof e.getGroundZero !== "function" || !e.getGroundZero()) return;
+      ev.preventDefault();
+      if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+      startBombFlyover();
+    }, true);
+    // Escape skips the flyover straight to the blast.
+    document.addEventListener("keydown", function (ev) {
+      if (fo && (ev.key === "Escape" || ev.key === "Esc")) finishFlyover(fo);
+    });
     var res = $("effects-results");
     if (res) {
       var box = document.createElement("div");
@@ -245,6 +424,7 @@
     }
     paint();
   }
+  api.flyover = { active: function () { return Boolean(fo); }, cancel: cancelFlyover, ms: B29.ms, gif: B29.gif, mp3: B29.mp3, bombSelected: bombSelected };
   api.apply = apply;
   api.leave = leave;
   api.current = cur;

@@ -93,75 +93,255 @@ assert.ok(html.includes('/sim-common.css?v=20261212nh1"') && /\/hazard-sim\.css\
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw) && !sw.includes('"gs-splash-20261212ac1"'), "sw cache");
 console.log("nuke history checks passed (" + H.list.length + " detonations, " + photos + " photos, " + Math.round(bytes / 1024) + " KB)");
 
-// Regression: switching directly Hiroshima -> Nagasaki -> Hiroshima (no Clear) must stay in
-// historical mode, replace the previous blast, fly to the new hypocenter and launch it.
+
+// B-29 flyover assets: real files, GIF plays once for its full 12,010 ms, MP3 is a real MP3.
 {
-  const mkEl = (tag) => {
-    const el = { tagName: tag.toUpperCase(), id: "", hidden: false, children: [], attrs: {}, handlers: {}, innerHTML: "", value: "", parentNode: null,
-      classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
-      setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
-      addEventListener(t, f) { (this.handlers[t] = this.handlers[t] || []).push(f); },
-      appendChild(c) { c.parentNode = this; this.children.push(c); return c; },
-      insertBefore(c) { c.parentNode = this; this.children.push(c); return c; },
-      querySelector() { return null; }, closest() { return null; }, scrollTop: 0 };
-    return el;
-  };
+  const gif = fs.readFileSync(path.join(G, "images/nuke-b29-flyover.gif"));
+  const mp3 = fs.readFileSync(path.join(G, "sounds/nuke-b29-engine.mp3"));
+  assert.strictEqual(gif.toString("ascii", 0, 6), "GIF89a", "B-29 GIF header");
+  assert.strictEqual(gif.readUInt16LE(6), 640, "GIF width");
+  assert.strictEqual(gif.readUInt16LE(8), 352, "GIF height");
+  // Sum the per-frame delays from the graphic control extensions (units of 10 ms).
+  let total = 0, frames = 0;
+  for (let i = 0; i < gif.length - 7; i += 1) {
+    if (gif[i] === 0x21 && gif[i + 1] === 0xf9 && gif[i + 2] === 4) { total += gif.readUInt16LE(i + 4) * 10; frames += 1; }
+  }
+  assert.strictEqual(frames, 96, "GIF frame count");
+  assert.strictEqual(total, 12010, "GIF total duration in ms");
+  assert.ok(mp3.length > 100000 && (mp3.toString("ascii", 0, 3) === "ID3" || (mp3[0] === 0xff && (mp3[1] & 0xe0) === 0xe0)), "MP3 header");
+  assert.ok(src.includes("ms: 12010"), "flyover timed to the GIF's full duration");
+  assert.ok(src.includes('gif: "images/nuke-b29-flyover.gif"') && src.includes('mp3: "sounds/nuke-b29-engine.mp3"'), "asset paths");
+  assert.ok(!/loop\s*=\s*true/.test(src), "engine sound never loops");
+}
+
+// Regression + flyover: Hiroshima -> Nagasaki -> Hiroshima with a virtual clock and a fake page.
+{
+  const mkEl = (tag) => ({ tagName: tag.toUpperCase(), id: "", hidden: false, children: [], attrs: {}, handlers: {}, value: "", parentNode: null, style: {}, scrollTop: 0, onload: null, onerror: null,
+    classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
+    setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
+    addEventListener(t, f) { (this.handlers[t] = this.handlers[t] || []).push(f); },
+    appendChild(c) { c.parentNode = this; this.children.push(c); return c; },
+    insertBefore(c) { c.parentNode = this; this.children.push(c); return c; },
+    removeChild(c) { this.children = this.children.filter((x) => x !== c); c.parentNode = null; return c; },
+    querySelector() { return null; }, closest() { return null; } });
   const els = {};
   for (const id of ["effects-hud", "effects-calc", "effects-weapon", "effects-yield", "effects-unit", "effects-burst", "effects-presets", "effects-results", "effects-impact"]) els[id] = mkEl("div");
   els["effects-calc"].parentNode = els["effects-hud"];
+  const opt = (value, amount, unit) => ({ value, getAttribute: (k) => (k === "data-amount" ? amount : k === "data-unit" ? unit : null) });
+  els["effects-weapon"].options = [opt("", null, null), opt("little-boy", "15", "1"), opt("fat-man", "20", "1"), opt("w76", "100", "1")];
+  els["effects-weapon"].selectedIndex = 0;
+  els["effects-yield"].value = "15"; els["effects-unit"].value = "1";
+  const body = mkEl("body");
   const docHandlers = {};
-  const doc = { readyState: "complete", getElementById: (id) => els[id] || null, createElement: (t) => { const el = mkEl(t); Object.defineProperty(el, "innerHTML", { set(v) { this._html = v; for (const m of String(v).matchAll(/id="([^"]+)"/g)) { els[m[1]] = mkEl("div"); els[m[1]].id = m[1]; } }, get() { return this._html || ""; } }); return el; },
+  const doc = { readyState: "complete", body, getElementById: (id) => els[id] || null,
+    createElement: (t) => { const el = mkEl(t); if (t === "div") Object.defineProperty(el, "innerHTML", { set(v) { this._html = v; for (const m of String(v).matchAll(/id="([^"]+)"/g)) { els[m[1]] = mkEl("div"); els[m[1]].id = m[1]; } }, get() { return this._html || ""; } }); return el; },
     addEventListener: (t, f) => { (docHandlers[t] = docHandlers[t] || []).push(f); } };
-  let chosen = null;
-  const win = { setTimeout, clearTimeout, document: doc, innerWidth: 1440, addEventListener() {}, MutationObserver: null,
-    GsaSimUI: { dropdown: (o) => { chosen = o.onChoose; return { render() {} }; } },
-    GsaEffectsRadius: null, GsaSimCommon: null };
+  // Virtual clock.
+  let now = 0, nextId = 1; const timers = new Map();
+  const setT = (fn, ms) => { const id = nextId++; timers.set(id, { at: now + (ms || 0), fn, every: 0 }); return id; };
+  const setI = (fn, ms) => { const id = nextId++; timers.set(id, { at: now + ms, fn, every: ms }); return id; };
+  const clr = (id) => { timers.delete(id); };
+  const advance = async (ms) => {
+    const end = now + ms;
+    const tick = async () => { for (let k = 0; k < 20; k += 1) await Promise.resolve(); };
+    for (;;) {
+      await tick();
+      let best = null, bid = 0;
+      for (const [id, t] of timers) if (t.at <= end && (!best || t.at < best.at)) { best = t; bid = id; }
+      if (!best) break;
+      now = Math.max(now, best.at);
+      if (best.every) best.at += best.every; else timers.delete(bid);
+      best.fn();
+    }
+    now = end;
+    await tick();
+  };
+  // Fake audio: records plays, pauses and resets.
+  const audios = [];
+  class FakeAudio { constructor(src) { this.src = src; this.paused = true; this.currentTime = 0; this.plays = 0; this.stops = 0; audios.push(this); }
+    play() { this.paused = false; this.plays += 1; return Promise.resolve(); }
+    pause() { if (!this.paused) this.stops += 1; this.paused = true; } }
+  let muted = false, active = true;
+  const sim = { gz: null, kt: null, burst: null, blasts: [], clears: 0, submits: [] };
+  const log = [];
+  const win = { setTimeout: setT, clearTimeout: clr, setInterval: setI, clearInterval: clr, document: doc, innerWidth: 1440, addEventListener() {}, MutationObserver: null,
+    Audio: FakeAudio, fetch: () => Promise.resolve({ ok: true, blob: () => Promise.resolve({ size: 1 }) }),
+    URL: { createObjectURL: () => "blob:gif" + (nextId++), revokeObjectURL() {} },
+    GsaSimUI: { dropdown: () => ({ render() {} }) }, GsaSimCommon: null };
   win.window = win;
-  // Fake simulator: ground zero, inputs and blasts.
-  const sim = { gz: null, kt: null, burst: null, blasts: [], clears: 0 };
   win.GsaEffectsRadius = {
-    optimumHeightFeet: (kt) => 2000,
-    isLaunching: () => false, cancelLaunch() {},
-    clear() { sim.clears += 1; sim.blasts = []; sim.gz = null; },
+    optimumHeightFeet: () => 2000,
+    isLaunching: () => false, cancelLaunch() {}, isMuted: () => muted, isActive: () => active,
+    clear() { sim.clears += 1; sim.blasts = []; sim.gz = null; log.push("clear"); },
     setGroundZero(lon, lat) { sim.gz = { lon, lat }; },
     setInputs(a, u, b) { sim.kt = a; sim.burst = b; },
-    submit() { sim.blasts.push({ gz: sim.gz, kt: sim.kt }); return true; },
-    getGroundZero: () => sim.gz,
-    getBlasts: () => sim.blasts,
+    submit() { sim.blasts.push({ gz: sim.gz, kt: sim.kt }); sim.submits.push([sim.gz.lat, sim.gz.lon, sim.kt, sim.burst]); log.push("launch"); return true; },
+    getGroundZero: () => sim.gz, getBlasts: () => sim.blasts,
   };
   let flyDone = null;
   win.GsaInfra = { viewer: () => ({ camera: { transform: {}, flyTo: (o) => { flyDone = o.complete; }, lookAtTransform() {} } }) };
   win.Cesium = { Matrix4: { IDENTITY: {}, equals: () => true }, Rectangle: { fromDegrees: (...a) => a } };
-  const vm = require("vm");
-  vm.createContext(win);
-  try { vm.runInContext(src, win); } catch (e) { console.log("mount error", e.message); }
-  const docClick = (tag) => { for (const f of docHandlers.click || []) f({ target: { tagName: tag } }); };
-  const flush = () => new Promise((r) => setTimeout(r, 5));
-  const finishFly = () => { const d = flyDone; flyDone = null; if (d) d(); };
+  require("vm").createContext(win);
+  require("vm").runInContext(src, win);
+  const docEvent = (type, ev) => { for (const f of docHandlers[type] || []) f(ev); };
+  const docClick = (tag) => docEvent("click", { target: { tagName: tag } });
+  const finishFly = async () => { const d = flyDone; flyDone = null; if (d) d(); await advance(1); };
+  const gifImg = () => body.children.find((c) => c.className === "nh-b29") || null;
+  const gifLoaded = async () => { const i = gifImg(); assert.ok(i, "B-29 GIF is on the page"); i.onload(); await advance(1); };
   const NH = win.GsaNukeHistory;
+  const playing = () => audios.filter((a) => !a.paused).length;
   (async () => {
-    NH.apply("hiroshima"); finishFly(); await flush();
+    // --- Hiroshima: fly, then the B-29 over the target with engine sound, then the blast.
+    NH.apply("hiroshima"); await finishFly();
     assert.strictEqual(NH.current().id, "hiroshima");
-    assert.deepStrictEqual([sim.gz.lat, sim.gz.lon, sim.kt, sim.burst], [34.3947, 132.4547, 15, "air"]);
-    // Hiroshima -> Nagasaki: the menu click bubbles to the document while the ground zero is still Hiroshima.
-    NH.apply("nagasaki"); docClick("BUTTON"); await flush();
+    assert.strictEqual(sim.blasts.length, 0, "no blast during the flyover");
+    assert.ok(gifImg() && NH.flyover.active(), "B-29 GIF shown after the fly-to");
+    assert.deepStrictEqual([sim.gz.lat, sim.gz.lon], [34.3947, 132.4547], "aimed at the hypocenter");
+    await gifLoaded();
+    assert.strictEqual(playing(), 1, "engine sound plays with the GIF");
+    assert.ok(/nuke-b29-engine\.mp3/.test(audios[audios.length - 1].src), "engine file");
+    await advance(12000);
+    assert.ok(gifImg() && playing() === 1 && sim.blasts.length === 0, "still flying 10 ms before the GIF ends");
+    await advance(15);
+    assert.strictEqual(gifImg(), null, "GIF removed when it ends");
+    assert.strictEqual(playing(), 0, "engine sound stopped when the GIF ends");
+    assert.strictEqual(audios[audios.length - 1].currentTime, 0, "engine sound reset");
+    assert.deepStrictEqual(sim.submits[0], [34.3947, 132.4547, 15, "air"], "Hiroshima 15 kt airburst launches right after");
+    assert.deepStrictEqual(log.slice(-1), ["launch"]);
+    assert.ok(!NH.flyover.active());
+    // A map-panel click right after must keep historical mode.
+    docClick("BUTTON"); await advance(5);
+    assert.strictEqual(NH.current().id, "hiroshima");
+
+    // --- Switch to Nagasaki mid-flyover cancels the first flyover cleanly, then runs its own.
+    NH.apply("hiroshima"); await finishFly(); await gifLoaded();
+    assert.strictEqual(playing(), 1);
+    NH.apply("nagasaki"); docClick("BUTTON");
+    assert.strictEqual(gifImg(), null, "switching removes the old GIF");
+    assert.strictEqual(playing(), 0, "switching stops the old engine sound");
+    assert.strictEqual(NH.flyover.active(), false);
+    await advance(30000);
+    assert.strictEqual(sim.submits.length, 1, "the cancelled flyover never launches a blast");
+    await finishFly(); await gifLoaded();
     assert.ok(NH.current() && NH.current().id === "nagasaki", "Hiroshima -> Nagasaki stays historical");
-    assert.strictEqual(sim.clears, 1, "previous blast cleared on switch");
-    finishFly(); await flush();
-    assert.deepStrictEqual([sim.gz.lat, sim.gz.lon, sim.kt, sim.burst], [32.7737, 129.8633, 21, "air"], "Nagasaki 21 kt airburst at its hypocenter");
-    assert.strictEqual(sim.blasts.length, 1, "one blast after switch");
-    // Nagasaki -> Hiroshima
-    NH.apply("hiroshima"); docClick("BUTTON"); await flush();
+    assert.deepStrictEqual([sim.gz.lat, sim.gz.lon], [32.7737, 129.8633], "Nagasaki aimed");
+    assert.strictEqual(playing(), 1);
+    await advance(12011);
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "engine stopped before the blast");
+    assert.deepStrictEqual(sim.submits[1], [32.7737, 129.8633, 21, "air"], "Nagasaki 21 kt airburst");
+    assert.strictEqual(sim.blasts.length, 1, "one blast on the map");
+
+    // --- Nagasaki -> Hiroshima (old blast cleared).
+    const c0 = sim.clears;
+    NH.apply("hiroshima"); docClick("BUTTON"); await finishFly(); await gifLoaded();
+    assert.ok(sim.clears > c0 && sim.blasts.length === 0, "previous blast cleared before the flyover");
     assert.ok(NH.current() && NH.current().id === "hiroshima", "Nagasaki -> Hiroshima stays historical");
-    finishFly(); await flush();
-    assert.deepStrictEqual([sim.gz.lat, sim.gz.lon, sim.kt, sim.burst], [34.3947, 132.4547, 15, "air"], "Hiroshima 15 kt airburst again");
-    assert.strictEqual(sim.blasts.length, 1, "one blast after switching back");
-    // Replay click inside the card keeps historical mode.
-    docClick("BUTTON"); await flush();
-    assert.ok(NH.current() && NH.current().id === "hiroshima", "panel clicks keep historical mode");
-    // A real map tap on a new ground zero still leaves historical mode.
-    sim.gz = { lat: 35.0, lon: 139.0 }; docClick("CANVAS"); await flush();
+    await advance(12011);
+    assert.deepStrictEqual(sim.submits[2], [34.3947, 132.4547, 15, "air"]);
+    assert.strictEqual(sim.blasts.length, 1);
+    assert.strictEqual(playing(), 0);
+
+    // --- Clear mid-flyover.
+    NH.apply("nagasaki"); await finishFly(); await gifLoaded();
+    assert.strictEqual(playing(), 1);
+    win.GsaEffectsRadius.clear(); await advance(250);
+    assert.strictEqual(gifImg(), null, "Clear removes the GIF"); assert.strictEqual(playing(), 0, "Clear stops the engine");
+    const n = sim.submits.length; await advance(20000);
+    assert.strictEqual(sim.submits.length, n, "Clear: no blast afterwards");
+
+    // --- Closing the simulator mid-flyover.
+    NH.apply("hiroshima"); await finishFly(); await gifLoaded();
+    active = false; await advance(250);
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "closing the simulator stops the engine");
+    active = true; await advance(20000);
+    assert.strictEqual(sim.submits.length, n, "closed: no blast afterwards");
+
+    // --- Switching to Custom (editing the yield) mid-flyover.
+    NH.apply("nagasaki"); await finishFly(); await gifLoaded();
+    for (const f of els["effects-yield"].handlers.input || []) f();
+    assert.strictEqual(NH.current(), null, "editing leaves historical mode");
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "Custom stops the engine");
+    await advance(20000);
+    assert.strictEqual(sim.submits.length, n, "Custom: no historical blast");
+
+    // --- Muted: GIF plays, no engine sound.
+    muted = true; const a0 = audios.length;
+    NH.apply("hiroshima"); await finishFly(); await gifLoaded();
+    assert.strictEqual(playing(), 0, "muted: no engine sound"); assert.ok(gifImg(), "muted: GIF still plays");
+    await advance(12011);
+    assert.strictEqual(sim.submits.length, n + 1, "muted: blast follows");
+    muted = false;
+
+    // --- GIF that never loads is skipped after 8 s straight to the blast.
+    NH.apply("nagasaki"); await finishFly();
+    assert.ok(gifImg()); await advance(8001);
+    assert.strictEqual(gifImg(), null); assert.strictEqual(sim.submits.length, n + 2, "unloaded GIF: straight to the blast");
+    assert.strictEqual(playing(), 0);
+
+    // --- Escape skips the flyover; the blast still follows and the sound stops.
+    NH.apply("hiroshima"); await finishFly(); await gifLoaded();
+    docEvent("keydown", { key: "Escape" }); await advance(1);
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0); assert.strictEqual(sim.submits.length, n + 3, "Escape: straight to the blast");
+
+    // --- Little Boy / Fat Man from the normal weapon list, detonated on any map target.
+    const submitEv = () => { const ev = { target: { id: "effects-calc" }, prevented: false, preventDefault() { this.prevented = true; }, stopImmediatePropagation() {} }; docEvent("submit", ev); return ev; };
+    const setWeapon = (i, yieldVal) => { els["effects-weapon"].selectedIndex = i; els["effects-yield"].value = yieldVal; els["effects-unit"].value = "1"; };
+    const subs0 = () => sim.submits.length;
+    sim.gz = { lat: 40.0, lon: -100.0 };
+    // No weapon / other weapons: straight through, untouched.
+    setWeapon(0, "15"); let ev = submitEv();
+    assert.ok(!ev.prevented && !NH.flyover.active(), "no weapon: not intercepted");
+    setWeapon(3, "100"); ev = submitEv();
+    assert.ok(!ev.prevented && !NH.flyover.active(), "W-76: not intercepted");
+    // Little Boy at a custom target.
+    setWeapon(1, "15"); assert.strictEqual(NH.flyover.bombSelected(), true);
+    let before = subs0();
+    ev = submitEv();
+    assert.ok(ev.prevented && NH.flyover.active(), "Little Boy launch is held for the B-29");
+    await advance(1); await gifLoaded();
+    assert.strictEqual(playing(), 1, "engine sound plays for Little Boy");
+    assert.strictEqual(subs0(), before, "no blast during the flyover");
+    await advance(12011);
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "engine stops when the GIF ends");
+    assert.strictEqual(subs0(), before + 1, "then the normal launch runs");
+    assert.deepStrictEqual(sim.submits[before].slice(0, 2), [40.0, -100.0], "at the tapped target");
+    // Fat Man, then press Launch again mid-flyover: restarts, one engine, one blast.
+    setWeapon(2, "20"); before = subs0();
+    submitEv(); await advance(1); await gifLoaded();
+    await advance(3000); submitEv(); await advance(1); await gifLoaded();
+    assert.strictEqual(playing(), 1, "a second Launch restarts with one engine sound");
+    assert.strictEqual(body.children.filter((c) => c.className === "nh-b29").length, 1, "one GIF only");
+    await advance(12011);
+    assert.strictEqual(subs0(), before + 1, "one blast after the restarted flyover"); assert.strictEqual(playing(), 0);
+    // Clear mid-flyover.
+    before = subs0(); submitEv(); await advance(1); await gifLoaded();
+    win.GsaEffectsRadius.clear(); await advance(250);
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "Clear stops the engine (Fat Man)");
+    await advance(20000); assert.strictEqual(subs0(), before, "Clear: no blast");
+    // Changing the weapon mid-flyover.
+    sim.gz = { lat: 40.0, lon: -100.0 }; setWeapon(1, "15"); submitEv(); await advance(1); await gifLoaded();
+    for (const f of els["effects-weapon"].handlers.change || []) f();
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "switching weapon stops the engine");
+    await advance(20000); assert.strictEqual(subs0(), before, "switched: no blast");
+    // Moving ground zero mid-flyover cancels it; closing the simulator too.
+    setWeapon(1, "15"); submitEv(); await advance(1); await gifLoaded();
+    sim.gz = { lat: 41.0, lon: -101.0 }; await advance(250);
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "new ground zero cancels the flyover");
+    sim.gz = { lat: 40.0, lon: -100.0 }; submitEv(); await advance(1); await gifLoaded();
+    active = false; await advance(250); active = true;
+    assert.strictEqual(gifImg(), null); assert.strictEqual(playing(), 0, "closing stops the engine");
+    // Yield edited after picking the bomb: ordinary launch, no flyover.
+    els["effects-yield"].value = "16"; ev = submitEv();
+    assert.ok(!ev.prevented, "edited yield is a normal launch");
+    // Historical preset then Little Boy: the preset's own launch is not double-held.
+    setWeapon(1, "15");
+    assert.strictEqual(subs0(), before);
+
+    // --- A real map tap elsewhere still leaves historical mode.
+    sim.gz = { lat: 35.0, lon: 139.0 }; docClick("CANVAS"); await advance(5);
     assert.strictEqual(NH.current(), null, "map tap elsewhere leaves historical mode");
-    console.log("nuke history switch checks passed (Hiroshima -> Nagasaki -> Hiroshima)");
+    // Custom launches never touch the flyover.
+    assert.strictEqual(NH.flyover.active(), false);
+    console.log("nuke history flyover + switch checks passed (Hiroshima -> Nagasaki -> Hiroshima, 12010 ms GIF, engine stops, cancel paths)");
   })().catch((e) => { console.error(e); process.exit(1); });
 }
