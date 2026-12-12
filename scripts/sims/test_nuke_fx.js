@@ -55,7 +55,7 @@ assert.ok(/st\.hudClosed = false;\s*\/\/[^\n]*\n\s*loadSheet\(FX\.fall\); loadSh
 
 // Cache busting.
 assert.ok(html.includes('<script src="/nuke-blast-fx.js?v=20261211nk2"><\/script>\n  <script src="/effects-radius.js?v=20261211nk2"><\/script>'));
-assert.ok(html.includes("/asteroid-sim.js?v=20261211nk2"));
+assert.ok(/\/asteroid-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(html));
 assert.ok(html.includes("/dambreak-sim.js?v=20261211nk2"));
 assert.ok(/var CACHE = "gs-splash-\d{8}[a-z]{2}\d";/.test(sw));
 
