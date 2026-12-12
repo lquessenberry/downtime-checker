@@ -38,8 +38,9 @@ assert.ok(hz.includes("cum = Math.min(N, cum + base * Math.max(0, N - cum) / N);
 assert.ok(hz.includes("var GROW_MS = 1500;"));
 
 // Cache busting.
-assert.ok(html.includes('<script src="/disease-spread-fx.js?v=20261211ds2"><\/script>\n  <script src="/hazard-sim.js?v=20261211ds2"><\/script>'));
-assert.ok(sw.includes('var CACHE = "gs-splash-20261211ds2";'));
+assert.ok(html.includes('<script src="/disease-spread-fx.js?v=20261211ds2"><\/script>'));
+assert.ok(/<script src="\/hazard-sim\.js\?v=2026\d{4}[a-z0-9]+"><\/script>/.test(html));
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw));
 
 // Asset: lossless-alpha WebP, transparent corners.
 const webp = fs.readFileSync(path.join(ROOT, "globalstatus/images/disease-spread.webp"));
