@@ -77,6 +77,9 @@ assert.ok(!/https?:|world/i.test(hist.replace(/^\/\*[\s\S]*?\*\//, "")), "data f
 assert.ok(hz.includes("root.GsaChemBioHistory"), "reads the data");
 assert.ok(hz.includes('prefix: "hz-chist"') && hz.includes("GsaSimUI.dropdown"), "shared picker");
 assert.ok(hz.indexOf('id="hz-chistpick"') < hz.indexOf('id="hz-drop-host"'), "historical picker at the top of the panel");
+// Chemical and Biological agents are two separate pickers, not tabs inside one picker.
+assert.ok(hz.indexOf('id="hz-drop-host"') < hz.indexOf('id="hz-bio-host"') && hz.includes('prefix: "hz-bio"'), "separate biological agents picker");
+assert.ok(!hz.includes("onGroup"), "no group tabs in the agent picker");
 assert.ok(hz.includes('id="hz-chist"') && hz.includes("Historical Event Info"), "info card");
 assert.ok(hz.includes('{ id: "custom", name: "Custom"'), "Custom first");
 assert.ok(hz.includes("root.GsaSimCommon.historyPhotosHtml(h.photos, h.name)"), "shared photo strip and lightbox");
