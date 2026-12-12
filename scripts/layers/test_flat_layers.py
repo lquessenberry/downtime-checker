@@ -68,8 +68,10 @@ class FlatLayersTest(unittest.TestCase):
         self.assertRegex(read("sw.js"), r'CACHE = "gs-splash-2026\d{4}[a-z]{2}\d"')
         html = read("index.html")
         self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261211ci1")
-        for asset in ("extra-layers.css", "welcome.js", "extra-layers.js"):
+        for asset in ("extra-layers.css", "extra-layers.js"):
             self.assertRegex(html, re.escape("/" + asset) + r"\?v=20261211fl1")
+        # welcome.js was bumped again later (Earthquake Simulator entry); any newer version is fine.
+        self.assertRegex(html, re.escape("/welcome.js") + r"\?v=2026\d{4}[a-z0-9]+")
 
 
 if __name__ == "__main__":
