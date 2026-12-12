@@ -977,6 +977,7 @@
     var note = "The dashed green circle is the real crater or footprint size, drawn for reference. The falling rock, impact picture, rings, crater and counts are the simulator at the closest settings with today's population, not the historical toll. The approach line is drawing only.";
     return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
       '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      (root.GsaSimCommon && root.GsaSimCommon.historyPhotosHtml ? root.GsaSimCommon.historyPhotosHtml(h.photos, h.name) : "") +
       '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
       '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
       '<p class="hz-note">' + esc(note) + "</p>";
