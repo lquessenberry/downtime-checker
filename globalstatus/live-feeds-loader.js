@@ -279,7 +279,7 @@
       if (!speedScript) {
         speedScript = new Promise((resolve, reject) => {
           const el = document.createElement("script");
-          el.src = "/speed-cameras.js?v=20261207rad1";
+          el.src = "/speed-cameras.js?v=20261211u1";
           el.async = true;
           el.onload = () => (root.GsaSpeed ? resolve(root.GsaSpeed) : reject(new Error("speed camera module missing")));
           el.onerror = () => { speedScript = null; reject(new Error("could not load the speed camera module")); };
@@ -302,7 +302,7 @@
       if (!sirenScript) {
         sirenScript = new Promise((resolve, reject) => {
           const el = document.createElement("script");
-          el.src = "/emergency-sirens.js?v=20261207sir1";
+          el.src = "/emergency-sirens.js?v=20261207u14";
           el.async = true;
           el.onload = () => (root.GsaSiren ? resolve(root.GsaSiren) : reject(new Error("siren module missing")));
           el.onerror = () => { sirenScript = null; reject(new Error("could not load the siren module")); };

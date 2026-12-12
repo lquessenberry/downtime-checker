@@ -58,7 +58,7 @@
   // still and writes those flags once, so a spin never rewrites the points.
   const CELL_LOAD_AT_ONCE = 6;
   const CELL_CULL_CHUNK = 20000;
-  const PLANT_V = "20261124p";
+  const PLANT_V = "20261124q";
   const PLANT_URL = "/infra/power-plants/";
   // Plants under 50 MW appear below this camera height.
   const PLANT_NEAR_HEIGHT = 2500 * 1000;
