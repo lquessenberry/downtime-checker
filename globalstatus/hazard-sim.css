@@ -314,3 +314,10 @@
   #hz-hud .tn-hist-sum, #hz-hud .tn-hist-facts dd { font-size: 12px; }
 }
 
+
+/* Historical chemical attacks (Chemical & Biological mode): picker and Historical Event Info card.
+   The shared #hz-hud .tn-hist-* write-up styles above are reused. */
+#hz-hud .hz-chist-drop { margin: 0 0 8px; }
+#hz-hud .hz-chist-drop[hidden] { display: none; }
+#hz-hud .hz-chist { margin: 0 0 12px; padding: 9px 10px 8px; border: 1px solid rgba(18, 183, 106, 0.35); border-left: 3px solid #12b76a; border-radius: 6px; background: rgba(18, 183, 106, 0.06); color: #d7e6ea; }
+#hz-hud .hz-chist[hidden] { display: none; }
