@@ -304,7 +304,8 @@
   var st = {
     on: false, hudClosed: true, preset: "m140", diameterM: 140, density: 3000, speedKms: 20, angleDeg: 45,
     heading: 270, aim: null, ocean: null, run: null, t: 0, playing: false, speed: 1, popSeq: 0,
-    drag: null, justDragged: 0, data: null, src: null, d: 0
+    drag: null, justDragged: 0, data: null, src: null, d: 0,
+    hist: "custom", histDrop: null, histSeq: 0
   };
   var ctx = null;
   var ui = null;
@@ -580,6 +581,10 @@
     ui.hud.id = "as-hud";
     var box = ui.inputs;
     box.innerHTML =
+      '<p class="tn-label as-label">Historical impacts</p>' +
+      '<div id="as-histpick" class="tn-hist-drop as-hist-drop"></div>' +
+      '<div class="tn-hist as-hist" id="as-hist" hidden aria-live="polite"></div>' +
+      '<p class="tn-label as-label">Size presets</p>' +
       '<div id="as-drop"></div>' +
       '<label class="tn-range"><span>Diameter <strong id="as-dia-v"></strong></span><input type="range" id="as-dia" min="10" max="1000" step="1" value="140" aria-label="Diameter in meters"></label>' +
       '<div class="hz-seq" role="group" aria-label="Density"><button type="button" class="hz-seg" data-as-rho="1500">1,500</button><button type="button" class="hz-seg" data-as-rho="3000">3,000</button><button type="button" class="hz-seg" data-as-rho="7800">7,800</button></div>' +
@@ -589,15 +594,20 @@
     if (root.GsaSimUI) {
       drop = root.GsaSimUI.dropdown({
         prefix: "as-pre", host: $("as-drop"), placeholder: "Preset", label: "Impact preset",
-        onChoose: function (id) { applyPreset(id); }
+        onChoose: function (id) { leaveHist(); applyPreset(id); }
+      });
+      st.histDrop = root.GsaSimUI.dropdown({
+        prefix: "as-hist", host: $("as-histpick"), placeholder: "Historical impacts", label: "Historical impacts",
+        onChoose: function (id) { applyHist(id); }
       });
     }
-    $("as-dia").addEventListener("input", function (e) { st.preset = "custom"; st.diameterM = Number(e.target.value); renderHud(); });
-    $("as-spd").addEventListener("input", function (e) { st.preset = "custom"; st.speedKms = Number(e.target.value); renderHud(); });
-    $("as-ang").addEventListener("input", function (e) { st.preset = "custom"; st.angleDeg = Number(e.target.value); renderHud(); });
+    $("as-dia").addEventListener("input", function (e) { leaveHist(); st.preset = "custom"; st.diameterM = Number(e.target.value); renderHud(); });
+    $("as-spd").addEventListener("input", function (e) { leaveHist(); st.preset = "custom"; st.speedKms = Number(e.target.value); renderHud(); });
+    $("as-ang").addEventListener("input", function (e) { leaveHist(); st.preset = "custom"; st.angleDeg = Number(e.target.value); renderHud(); });
     box.addEventListener("click", function (e) {
       var b = e.target.closest("[data-as-rho]");
       if (!b) return;
+      leaveHist();
       st.preset = "custom";
       st.density = Number(b.getAttribute("data-as-rho"));
       renderHud();
@@ -619,6 +629,7 @@
     });
     ui.results.addEventListener("click", openResults);
     ui.clear.addEventListener("click", function () {
+      leaveHist();
       st.run = null;
       st.playing = false;
       st.t = 0;
@@ -665,9 +676,14 @@
   }
   function paintPreset() {
     if (!drop) return;
-    var cur = PRESETS.filter(function (p) { return p.id === st.preset; })[0];
+    // The real events (Chelyabinsk, Tunguska, Meteor Crater) live in the Historical impacts picker;
+    // this one keeps the plain size presets so the two never show the same event.
+    var sizes = PRESETS.filter(function (p) { return !HIST_DUP[p.id]; });
+    var cur = sizes.filter(function (p) { return p.id === st.preset; })[0];
+    if (st.preSig === st.preset) return;
+    st.preSig = st.preset;
     drop.render({
-      items: PRESETS.map(function (p) { return { id: p.id, name: p.name, sub: p.sub }; }),
+      items: sizes.map(function (p) { return { id: p.id, name: p.name, sub: p.sub }; }),
       selected: st.preset,
       label: cur ? { name: cur.name, sub: cur.sub } : { name: "Custom", sub: "Sliders" }
     });
@@ -691,6 +707,7 @@
     if ($("as-ang-v")) $("as-ang-v").textContent = st.angleDeg + "°";
     boxPressed();
     paintPreset();
+    paintHist();
     var place = "Click the globe to set the impact point. Drag the handle to set the approach line. The line is drawing only.";
     if (st.aim) {
       var where = root.GsaSimUI && root.GsaSimUI.placeText ? root.GsaSimUI.placeText(st.aim.lon, st.aim.lat) : (st.aim.lat.toFixed(2) + ", " + st.aim.lon.toFixed(2));
@@ -826,6 +843,163 @@
     requestRender();
   }
 
+  // ------------------------------------------------------------------ historical impacts
+  // Real impacts from asteroid-history.js. Picking one flies to the real site, loads the closest
+  // diameter, density, speed and angle (clamped to the sliders; the real size is in the card),
+  // and plays the strike there with the existing falling rock, impact picture, rings and sound.
+  // A dashed green circle marks the real crater or footprint for reference. The entry, airburst,
+  // crater, blast and casualty math are unchanged.
+  var HX = { ents: [] };
+  var HIST_DUP = { chelyabinsk: 1, tunguska: 1, meteor: 1 };
+  function histList() { return root.GsaAsteroidHistory || []; }
+  function histById(id) { var L = histList(); for (var i = 0; i < L.length; i += 1) if (L[i].id === id) return L[i]; return null; }
+  function curHist() { return st.hist && st.hist !== "custom" ? histById(st.hist) : null; }
+  function isPhone() { return (root.innerWidth || 1200) < 800; }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function hxAdd(o) { var v = viewer(); if (!v) return null; var e = v.entities.add(o); HX.ents.push(e); return e; }
+  function hxClear() {
+    var v = viewer();
+    if (v) HX.ents.forEach(function (e) { try { v.entities.remove(e); } catch (err) {} });
+    HX.ents = [];
+    requestRender();
+  }
+  function hxLabel(lon, lat, text) {
+    var C = root.Cesium;
+    hxAdd({ position: C.Cartesian3.fromDegrees(lon, lat), label: { text: text, font: "12px 'IBM Plex Mono', monospace",
+      fillColor: color("#d7e6ea", 1), outlineColor: color("#0b1218", 1), outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE,
+      verticalOrigin: C.VerticalOrigin.BOTTOM, pixelOffset: new C.Cartesian2(0, -8), disableDepthTestDistance: Number.POSITIVE_INFINITY } });
+  }
+  function drawRef(h) {
+    var C = root.Cesium;
+    if (!C || !viewer()) return;
+    if (h.ref && h.ref.km > 0) {
+      var r = h.ref.km / 2;
+      hxAdd({ polyline: { positions: positions(h.site[1], h.site[0], r), width: 2,
+        material: new C.PolylineDashMaterialProperty({ color: color("#12b76a", 0.95), dashLength: 14 }) } });
+      var top = dest(h.site[1], h.site[0], 0, r);
+      hxLabel(top.lon, top.lat, h.ref.label);
+    }
+    if (h.mark && h.mark.ll) {
+      hxAdd({ position: C.Cartesian3.fromDegrees(h.mark.ll[1], h.mark.ll[0]),
+        point: { pixelSize: 9, color: color("#12b76a", 1), outlineColor: color("#0b1218", 1), outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY } });
+      hxLabel(h.mark.ll[1], h.mark.ll[0], h.mark.label);
+    }
+    requestRender();
+  }
+  function histViewKm(h) {
+    var refR = h.ref && h.ref.km > 0 ? h.ref.km / 2 : 0;
+    var outer = outerKm(rings(currentHit()));
+    var r = Math.max(refR * 1.8, Math.min(outer, 60) * 0.9, 12);
+    if (h.mark && h.mark.ll) {
+      var dy = (h.mark.ll[0] - h.site[0]) * 111.2, dx = (h.mark.ll[1] - h.site[1]) * 111.2 * Math.cos(h.site[0] * Math.PI / 180);
+      r = Math.max(r, Math.sqrt(dx * dx + dy * dy) * 1.3);
+    }
+    return r;
+  }
+  function flyHist(h, done) {
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C) { done(); return; }
+    var r = histViewKm(h), lon = h.site[1], lat = h.site[0];
+    var n = dest(lon, lat, 0, r).lat, s = dest(lon, lat, 180, r).lat, e = dest(lon, lat, 90, r).lon, w = dest(lon, lat, 270, r).lon;
+    // Leave room for the panel: below on a phone, to the right on a desktop.
+    if (isPhone()) s -= (n - s) * 0.9; else e += (e - w) * 0.55;
+    try {
+      v.camera.flyTo({ destination: C.Rectangle.fromDegrees(w, Math.max(-89, s), e, Math.min(89, n)), duration: 2.4, complete: done, cancel: done });
+    } catch (err) { done(); }
+  }
+  function leaveHist() {
+    if (!curHist()) return;
+    st.hist = "custom";
+    st.histSeq += 1;
+    hxClear();
+    paintHist();
+  }
+  function clearRun() {
+    st.run = null;
+    st.playing = false;
+    st.t = 0;
+    st.d = 0;
+    st.aim = null;
+    st.ocean = null;
+    if (snd) snd.stop();
+    clearEnts();
+    fxClear();
+    if (ui) ui.hideCard();
+  }
+  function applyHist(id) {
+    var h = histById(id);
+    if (!h) {
+      var was = Boolean(curHist());
+      leaveHist();
+      if (was) clearRun();
+      renderHud();
+      requestRender();
+      return false;
+    }
+    hxClear();
+    clearRun();
+    st.hist = h.id;
+    var seq = (st.histSeq += 1);
+    var m = inputs(h.sim);
+    st.preset = "custom";
+    st.diameterM = Math.round(m.diameterM);
+    st.density = m.density;
+    st.speedKms = Math.round(m.speedKms);
+    st.angleDeg = Math.round(m.angleDeg);
+    st.heading = ((num(h.sim.heading, 270) % 360) + 360) % 360;
+    st.hudClosed = false;
+    FX.hidden = false;
+    st.aim = { lon: h.site[1], lat: h.site[0] };
+    drawAim();
+    drawRef(h);
+    renderHud();
+    var info = $("as-hist");
+    if (info) { try { info.scrollTop = 0; } catch (e) {} }
+    flyHist(h, function () {
+      if (seq !== st.histSeq || !curHist()) return;
+      if (st.on) runAtAim();
+    });
+    return true;
+  }
+  function rockName(rho) { return rho === 7800 ? "iron" : (rho === 1500 ? "porous rock or ice" : "stone"); }
+  function sizeText(m) { return m >= 1000 ? (m / 1000).toLocaleString("en-US") + " km" : m.toLocaleString("en-US") + " m"; }
+  function histHtml(h) {
+    var f = function (k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; };
+    var m = inputs(h.sim);
+    var set = sizeText(m.diameterM) + " " + rockName(m.density) + " (" + m.density.toLocaleString("en-US") + " kg/m³), " + m.speedKms + " km/s, " + m.angleDeg + "° entry";
+    if (h.realM > m.diameterM * 1.05) set += ". The real impactor (about " + sizeText(h.realM) + ") is beyond the slider's 1 km maximum, so the simulator's crater, rings and counts are far smaller than the real event.";
+    else if (h.realM < m.diameterM * 0.95) set += ". The real body (about " + sizeText(h.realM) + ") is below the slider's 10 m minimum, so the simulator's energy is far larger than the real event.";
+    var rows = f("Date / age", h.date) + f("Location", h.location) + f("Impactor size", h.impactor) + f("Composition", h.composition) +
+      f("Speed / angle", h.speedAngle) + f("Airburst or ground", h.kind) + f("Energy", h.energy) + f("Crater / footprint", h.crater) +
+      f("Effects", h.effects) + f("Simulator settings", set);
+    var note = "The dashed green circle is the real crater or footprint size, drawn for reference. The falling rock, impact picture, rings, crater and counts are the simulator at the closest settings with today's population, not the historical toll. The approach line is drawing only.";
+    return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
+      '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
+      '<p class="hz-note">' + esc(note) + "</p>";
+  }
+  function paintHist() {
+    if (!st.histDrop) return;
+    var h = curHist();
+    // Repaint the picker only when it changes, so its open list is not rebuilt every animation frame.
+    var sig = (h ? h.id : "custom") + "|" + histList().length;
+    if (st.histSig !== sig) {
+      st.histSig = sig;
+      st.histDrop.render({
+        items: [{ id: "custom", name: "Custom", sub: "Pick your own impact point and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        selected: h ? h.id : "custom",
+        label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical impacts" }
+      });
+    }
+    var info = $("as-hist");
+    if (info) {
+      info.hidden = !h;
+      var key = h ? h.id : "";
+      if (info.getAttribute("data-as-hist") !== key) { info.setAttribute("data-as-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
+    }
+  }
+
   function groundAt(position) {
     var v = viewer();
     var C = root.Cesium;
@@ -859,6 +1033,7 @@
       var g = groundAt(ev.endPosition || ev.position);
       if (!g) return;
       st.drag.moved = true;
+      leaveHist();
       st.heading = bearing(st.aim, g);
       drawAim();
       renderHud();
@@ -1057,6 +1232,7 @@
       renderHud();
     } else {
       st.on = false;
+      leaveHist();
       st.playing = false;
       st.run = null;
       st.aim = null;
@@ -1083,6 +1259,7 @@
     if (ownsPick(position)) return true;
     var g = groundAt(position);
     if (!g) return false;
+    leaveHist();
     if (st.run) { st.run = null; st.playing = false; st.d = 0; if (snd) snd.stop(); fxClear(); }
     st.aim = g;
     st.ocean = null;
@@ -1107,6 +1284,13 @@
     model: root.GsaAsteroidModel,
     setAim: function (lon, lat) { st.aim = { lon: lon, lat: lat }; drawAim(); renderHud(); },
     seek: seek, play: play, pause: pause,
+    history: { list: histList, apply: applyHist, current: function () { return st.hist; } },
+    state: function () {
+      return { on: st.on, hist: st.hist, preset: st.preset, diameterM: st.diameterM, density: st.density, speedKms: st.speedKms,
+        angleDeg: st.angleDeg, heading: st.heading, aim: st.aim ? { lon: st.aim.lon, lat: st.aim.lat } : null,
+        run: st.run ? { lon: st.run.lon, lat: st.run.lat, mode: st.run.hit.mode } : null, d: st.d, t: st.t, playing: st.playing,
+        overlay: HX.ents.length };
+    },
     debug: function () {
       return {
         playing: st.playing, d: st.d, t: st.t, fallOn: FX.fallOn, blastOn: FX.blastOn,

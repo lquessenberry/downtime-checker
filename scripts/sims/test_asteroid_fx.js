@@ -49,7 +49,7 @@ assert.ok(src.includes('SOUND_KEY = "gsa-asteroid-sound"') && src.includes("ui.s
 assert.ok(src.includes("st.playing && !FX.hidden"));
 
 // Cache busting.
-assert.ok(html.includes("/asteroid-sim.js?v=20261211nk2"));
-assert.ok(html.includes("/asteroid-sim.css?v=20261211ai2"));
+assert.ok(/\/asteroid-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(html));
+assert.ok(/\/asteroid-sim\.css\?v=2026\d{4}[a-z0-9]+"/.test(html));
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+"/.test(sw));
 console.log("asteroid fx checks passed");
