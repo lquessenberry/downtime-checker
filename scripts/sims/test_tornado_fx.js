@@ -63,10 +63,10 @@ assert.ok(tn.includes("function lengthKm(o) { return (o.minutes / 60) * o.mph * 
 assert.ok(tn.includes("function durationMs(run) { return clamp(run.minutes * 400, 6000, 45000); }"));
 
 // Cache busting.
-const m = /var CACHE = "gs-splash-(2026\d{4}[a-z0-9]+)";/.exec(sw);
-assert.ok(m, "sw cache");
-assert.ok(html.includes('<script src="/tornado-sim.js?v=' + m[1] + '"><\/script>'));
-assert.ok(F.SHEET.endsWith("?v=" + m[1]));
+assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
+const TV = "20261211tn2"; // the tornado files' own version; the sw cache name moves on with later pictures
+assert.ok(html.includes('<script src="/tornado-sim.js?v=' + TV + '"><\/script>'));
+assert.ok(F.SHEET.endsWith("?v=" + TV));
 
 // Asset: sprite sheet WebP with alpha, within budget.
 const webp = fs.readFileSync(path.join(ROOT, "globalstatus/images/tornado-funnel.webp"));
