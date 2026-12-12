@@ -76,6 +76,11 @@
     histEnts: [],
     originEnt: null,
     hist: "custom", // historical pandemic from disease-history.js, or "custom"
+    chist: "custom", // historical chemical attack id (chem-bio-history.js) or "custom"
+    chistSeq: 0,
+    chistDrop: null,
+    chistSig: "",
+    chistEnts: [],
     histSeq: 0,
     histDrop: null,
     error: ""
@@ -164,6 +169,8 @@
       '<div class="effects-hud-head"><h2 id="hz-title"></h2>' +
       '<button type="button" id="hz-close" class="pin-card-close" aria-label="Close">×</button></div>' +
       '<p class="effects-lede" id="hz-lede"></p>' +
+      '<div id="hz-chistpick" class="tn-hist-drop hz-chist-drop" hidden></div>' +
+      '<div class="tn-hist hz-chist" id="hz-chist" hidden aria-live="polite"></div>' +
       '<div class="hz-drop-host" id="hz-drop-host"></div>' +
       '<div class="hz-histpick" id="hz-histpick" hidden><div id="hz-histdrop" class="tn-hist-drop hz-hist-drop"></div>' +
       '<div class="tn-hist hz-histinfo" id="hz-histinfo" hidden aria-live="polite"></div></div>' +
@@ -222,7 +229,7 @@
     reopen.addEventListener("click", function () { st.hudClosed = false; st.runFold = false; renderHud(); });
     $("hz-card-close").addEventListener("click", hideCard);
     $("hz-about").addEventListener("click", function () { var it = current(); if (it) openAbout(it); });
-    $("hz-clear").addEventListener("click", function () { leaveHist(); clearOrigin(); renderHud(); });
+    $("hz-clear").addEventListener("click", function () { leaveHist(); leaveChemHist(); clearOrigin(); renderHud(); });
     $("hz-go").addEventListener("click", function () {
       var ran = runAtAim();
       // Phones: fold the panel away on Run, but keep the spread picture on the map.
@@ -236,9 +243,15 @@
         var h = $("hz-hud");
         if (h) h.scrollTop = 0;
         leaveHist();
+        var ch = curChemHist();
+        if (ch && ch.agent !== id) leaveChemHist();
         selectItem(id);
       },
       onGroup: function (g) { if (st.mode) { st.group[st.mode] = g; renderHud(); } }
+    });
+    st.chistDrop = root.GsaSimUI.dropdown({
+      prefix: "hz-chist", host: $("hz-chistpick"), placeholder: "Historical chemical attacks", label: "Historical chemical attacks",
+      onChoose: function (id) { applyChemHist(id); }
     });
     st.histDrop = root.GsaSimUI.dropdown({
       prefix: "hz-pan", host: $("hz-histdrop"), placeholder: "Historical pandemics", label: "Historical pandemics",
@@ -419,6 +432,7 @@
       });
     }
     paintHist();
+    paintChemHist();
     var it = current();
     if (!it) {
       if (st.sel[st.mode]) return;
@@ -2431,6 +2445,119 @@
     if (info.getAttribute("data-hz-hist") !== key) { info.setAttribute("data-hz-hist", key); info.innerHTML = h ? histHtml(h) : ""; }
   }
 
+  // ------------------------------------------------------------------ historical chemical attacks
+  // Real battles from chem-bio-history.js (Chemical & Biological mode only). Picking one loads the
+  // closest agent, flies to the real site, places the release there and plays the simulator's own
+  // timeline. A dashed arrow shows the historical wind (drawing only). The release areas, rings,
+  // people and death math are unchanged; the card carries the historical figures.
+  function chemHistList() { return root.GsaChemBioHistory || []; }
+  function chemHistById(id) { var L = chemHistList(); for (var i = 0; i < L.length; i += 1) if (L[i].id === id) return L[i]; return null; }
+  function curChemHist() { return st.mode === "chembio" && st.chist && st.chist !== "custom" ? chemHistById(st.chist) : null; }
+  function chemWindClear() {
+    var v = viewer();
+    if (v) st.chistEnts.forEach(function (e) { try { v.entities.remove(e); } catch (err) {} });
+    st.chistEnts = [];
+    requestRender();
+  }
+  function chemDest(lon, lat, brg, km) {
+    var b = brg * Math.PI / 180;
+    return { lon: lon + km * Math.sin(b) / (111.2 * Math.max(0.2, Math.cos(lat * Math.PI / 180))), lat: lat + km * Math.cos(b) / 111.2 };
+  }
+  function chemCompass(deg) { return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(((deg % 360) + 360) % 360 / 45) % 8]; }
+  function drawChemWind(h, it) {
+    chemWindClear();
+    var v = viewer(), C = root.Cesium;
+    if (!v || !C || !h.wind || h.wind.fromDeg == null) return;
+    var km = Math.max(1.5, Math.min(60, maxOuterKm(it) * 1.25));
+    var lon = h.site[1], lat = h.site[0], to = (h.wind.fromDeg + 180) % 360;
+    var a = chemDest(lon, lat, h.wind.fromDeg, km * 0.6), b = chemDest(lon, lat, to, km);
+    var add = function (o) { var e = v.entities.add(o); st.chistEnts.push(e); return e; };
+    add({ polyline: { positions: C.Cartesian3.fromDegreesArray([a.lon, a.lat, b.lon, b.lat]), width: 9, clampToGround: true,
+      material: new C.PolylineArrowMaterialProperty(C.Color.fromCssColorString("#12b76a").withAlpha(0.85)) } });
+    add({ position: C.Cartesian3.fromDegrees(a.lon, a.lat), label: { text: "Historical wind from " + chemCompass(h.wind.fromDeg) + (h.wind.kmh ? " · about " + h.wind.kmh + " km/h" : ""),
+      font: "12px 'IBM Plex Mono', monospace", fillColor: C.Color.fromCssColorString("#d7e6ea"), outlineColor: C.Color.fromCssColorString("#0b1218"), outlineWidth: 3,
+      style: C.LabelStyle.FILL_AND_OUTLINE, verticalOrigin: C.VerticalOrigin.BOTTOM, pixelOffset: new C.Cartesian2(0, -8), disableDepthTestDistance: NEAR_NO_DEPTH } });
+    requestRender();
+  }
+  function leaveChemHist() {
+    if (!st.chist || st.chist === "custom") return;
+    st.chist = "custom";
+    st.chistSeq += 1;
+    chemWindClear();
+    paintChemHist();
+  }
+  function applyChemHist(id) {
+    var h = chemHistById(id);
+    if (!h || st.mode !== "chembio" || !catalogEntry(h.agent)) {
+      var was = Boolean(curChemHist());
+      leaveChemHist();
+      if (was) clearOrigin();
+      renderHud();
+      return false;
+    }
+    stopPlay();
+    chemWindClear();
+    clearOrigin();
+    hideCard();
+    st.chist = h.id;
+    var seq = (st.chistSeq += 1);
+    st.hudClosed = false;
+    st.runFold = false;
+    var hud = $("hz-hud");
+    if (hud) { try { hud.scrollTop = 0; } catch (e) {} }
+    var go = function () {
+      if (seq !== st.chistSeq || st.mode !== "chembio" || st.sel.chembio !== h.agent || !current()) return;
+      placeAt(h.site[1], h.site[0]);
+      drawChemWind(h, current());
+      // Replay the release after the camera arrives.
+      setTimeout(function () {
+        if (seq !== st.chistSeq || !st.origin || !st.player || st.player.playing) return;
+        if (timeline(current()).length > 1) togglePlay();
+      }, 1500);
+    };
+    var p = selectItem(h.agent);
+    if (p && p.then) p.then(go); else go();
+    renderHud();
+    return true;
+  }
+  function chemHistHtml(h) {
+    var f = function (k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; };
+    var entry = catalogEntry(h.agent);
+    var rows = f("Date", h.date) + f("Location", h.location) + f("Agent", h.agentText) + f("Release", h.release) +
+      f("Wind", h.wind ? h.wind.text : "") + f("Casualties", h.casualties) + f("Tactical impact", h.impact) + f("Outcome", h.outcome) +
+      f("Simulator settings", (entry ? entry.name : h.agent) + " released at the historical site");
+    var note = "The green arrow shows the historical wind and is drawing only. The release areas, cloud, rings and counts are the simulator's own model for this agent with today's population, not the historical toll or the real size of the attack.";
+    return '<h3 class="tn-hist-title">Historical Event Info</h3>' +
+      '<p class="tn-hist-name"><strong>' + esc(h.name) + "</strong></p>" +
+      (root.GsaSimCommon && root.GsaSimCommon.historyPhotosHtml ? root.GsaSimCommon.historyPhotosHtml(h.photos, h.name) : "") +
+      '<dl class="hz-facts tn-hist-facts">' + rows + "</dl>" +
+      '<p class="tn-hist-sum">' + esc(h.summary) + "</p>" +
+      '<p class="hz-note">' + esc(note) + "</p>";
+  }
+  function paintChemHist() {
+    var pick = $("hz-chistpick"), info = $("hz-chist");
+    var on = st.mode === "chembio" && chemHistList().length > 0;
+    if (pick) pick.hidden = !on;
+    var h = curChemHist();
+    if (on && st.chistDrop) {
+      // Repaint the picker only when it changes, so its open list is not rebuilt every frame.
+      var sig = (h ? h.id : "custom") + "|" + chemHistList().length;
+      if (st.chistSig !== sig) {
+        st.chistSig = sig;
+        st.chistDrop.render({
+          items: [{ id: "custom", name: "Custom", sub: "Pick your own agent and place" }].concat(chemHistList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+          selected: h ? h.id : "custom",
+          label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical chemical attacks" }
+        });
+      }
+    }
+    if (info) {
+      info.hidden = !(on && h);
+      var key = on && h ? h.id : "";
+      if (info.getAttribute("data-hz-chist") !== key) { info.setAttribute("data-hz-chist", key); info.innerHTML = key ? chemHistHtml(h) : ""; }
+    }
+  }
+
   // ------------------------------------------------------------------ selection + activation
   function selectItem(id) {
     stopPlay();
@@ -2535,6 +2662,7 @@
     }
   }
   function deactivate() {
+    leaveChemHist();
     st.hist = "custom";
     st.histSeq += 1;
     clearOrigin();
@@ -2615,6 +2743,7 @@
     }
     hideCard();
     leaveHist();
+    leaveChemHist();
     return setAim(lon, lat);
   }
 
@@ -2718,6 +2847,7 @@
     setSeq: setSeq,
     setPersonStep: setPersonStep,
     history: { list: histList, apply: applyHist, current: function () { return st.hist; } },
+    chemHistory: { list: chemHistList, apply: applyChemHist, current: function () { return st.chist; } },
     state: function () {
       var cur = current();
       return { counter: cur && st.origin ? counterLine(cur) : null, popN: st.pop && st.pop.id === (cur && cur.id) ? st.pop.n : null, popStatus: st.pop && st.pop.id === (cur && cur.id) ? st.pop.status : "", care: cur ? careKey(cur) : null, steps: cur ? timeline(cur).length : 0, mode: st.mode, selected: st.mode ? st.sel[st.mode] : null, origin: st.origin, seq: st.seq, pstep: st.pstep, ringKm: cur && st.origin ? Math.round(outerKm(cur) * 100) / 100 : null, ringsKm: cur ? timeline(cur).map(function (x, k) { return Math.round(outerKm(cur, k) * 100) / 100; }) : [], step: st.step, stepLabel: current() && st.origin ? stepOf(current()).label : null, loaded: Object.keys(st.items), catalog: Boolean(st.catalog), error: st.error, history: st.histEnts.length, pins: st.pinEnts.length, nukePins: st.nuke.source ? st.nuke.source.entities.values.length : 0, nukeOn: st.nuke.on, zones: st.zoneEnts.length, land: st.land ? { status: st.land.status, popStatus: st.land.popStatus, total: Math.round(st.land.total || 0), maxKm: st.land.maxKm } : null, aimLand: st.aim ? st.aim.land : null, counterFull: cur && st.origin ? counterAt(cur) : null };
