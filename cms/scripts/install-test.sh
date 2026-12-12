@@ -60,6 +60,9 @@ echo "gs_rag enabled"
 # Demos: /demo/<name> (outages scan first), persona landings and demos for every persona.
 $DRUSH en gs_demo -y >/dev/null 2>&1
 echo "gs_demo enabled"
+# Tool pages: /tools, /tools/<name>, robots.txt, llms.txt, sitemap entries.
+$DRUSH en gs_tools -y >/dev/null 2>&1
+echo "gs_tools enabled"
 # Anonymous read access for the public, read-only API.
 $DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
 $DRUSH php:eval '

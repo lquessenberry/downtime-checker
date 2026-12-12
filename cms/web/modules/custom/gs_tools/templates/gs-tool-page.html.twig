@@ -1,0 +1,119 @@
+{#
+/**
+ * @file
+ * One single-purpose tool page. Real headings, one h1, a visible FAQ that
+ * matches the FAQPage JSON-LD, and ad-slot containers that are not rendered at
+ * all for ad-free Members (the ads variable is empty for them).
+ */
+#}
+{% set top = ads|filter(a => a.name == 'top')|first %}
+{% set middle = ads|filter(a => a.name == 'middle')|first %}
+{% set bottom = ads|filter(a => a.name == 'bottom')|first %}
+<article class="gs-landing gs-tool" data-gs-tool="{{ tool.slug }}">
+  <nav class="gs-tool__crumbs" aria-label="{{ 'Breadcrumb'|t }}">
+    <ol>
+      <li><a href="/">{{ 'Global Status'|t }}</a></li>
+      <li><a href="{{ index_path }}">{{ 'Tools'|t }}</a></li>
+      <li aria-current="page">{{ tool.headline }}</li>
+    </ol>
+  </nav>
+
+  <header class="gs-tool__head">
+    <p class="gs-landing__eyebrow"><span class="gs-landing__live" aria-hidden="true"></span>{{ tool.category }}</p>
+    <h1 class="gs-tool__title">{{ tool.headline }}</h1>
+    {% if tool.lede_html %}<div class="gs-tool__lede">{{ tool.lede_html|raw }}</div>{% endif %}
+    {% if tool.cta %}
+      <div class="gs-landing__actions">
+        <a class="gs-landing__btn gs-landing__cta" href="{{ tool.cta.url }}" data-gs-tool-cta="open-globe">{{ tool.cta.label }}</a>
+      </div>
+    {% endif %}
+  </header>
+
+  {% if top %}
+    <aside class="gs-ad" id="{{ top.id }}" data-gs-ad-slot="top"{% if top.live %} data-gs-ad-client="{{ top.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+  {% endif %}
+
+  {% if tool.embed %}
+    <section class="gs-tool__stage" aria-label="{{ 'Interactive globe'|t }}">
+      <iframe class="gs-tool__frame" src="{{ tool.embed }}" title="{{ tool.headline }}: {{ 'live globe view'|t }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
+      <noscript><p>{{ 'The globe needs JavaScript.'|t }}{% if tool.cta %} <a href="{{ tool.cta.url }}">{{ tool.cta.label }}</a>{% endif %}</p></noscript>
+      {% if tool.cta %}
+        <p class="gs-tool__stage-cta"><a class="gs-landing__btn gs-landing__btn--ghost" href="{{ tool.cta.url }}" data-gs-tool-cta="open-globe-under-embed">{{ tool.cta.label }}</a></p>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if tool.body_html %}<section class="gs-tool__body">{{ tool.body_html|raw }}</section>{% endif %}
+
+  {% if tool.steps %}
+    <section class="gs-tool__steps" aria-labelledby="gs-tool-steps-h">
+      <h2 id="gs-tool-steps-h">{{ 'How to use it'|t }}</h2>
+      <ol>
+        {% for s in tool.steps %}
+          <li><strong>{{ s.title }}.</strong> <span>{{ s.html|raw }}</span></li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  {% if middle %}
+    <aside class="gs-ad" id="{{ middle.id }}" data-gs-ad-slot="middle"{% if middle.live %} data-gs-ad-client="{{ middle.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+  {% endif %}
+
+  {% if tool.faq %}
+    <section class="gs-tool__faq" aria-labelledby="gs-tool-faq-h">
+      <h2 id="gs-tool-faq-h">{{ 'Questions and answers'|t }}</h2>
+      {% for row in tool.faq %}
+        <div class="gs-tool__qa">
+          <h3>{{ row.q }}</h3>
+          <div>{{ row.a_html|raw }}</div>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% if tool.about_html %}
+    <section class="gs-tool__about" aria-labelledby="gs-tool-about-h">
+      <h2 id="gs-tool-about-h">{{ 'Good to know'|t }}</h2>
+      {{ tool.about_html|raw }}
+    </section>
+  {% endif %}
+
+  {% if tool.personas or tool.demos %}
+    <section class="gs-tool__related" aria-labelledby="gs-tool-related-h">
+      <h2 id="gs-tool-related-h">{{ 'Who uses this, and a demo'|t }}</h2>
+      <div class="gs-tool__cols">
+        {% if tool.personas %}
+          <div>
+            <h3>{{ 'Built for'|t }}</h3>
+            <ul>{% for p in tool.personas %}<li><a href="{{ p.path }}">{{ p.label }}</a></li>{% endfor %}</ul>
+          </div>
+        {% endif %}
+        {% if tool.demos %}
+          <div>
+            <h3>{{ 'Watch a demo'|t }}</h3>
+            <ul>{% for d in tool.demos %}<li><a href="{{ d.path }}">{{ d.label }}</a></li>{% endfor %}</ul>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if more %}
+    <nav class="gs-landing__switch gs-tool__more" aria-label="{{ 'More tools'|t }}">
+      {% for m in more %}<a href="{{ m.path }}">{{ m.headline }}</a>{% endfor %}
+      <a href="{{ index_path }}">{{ 'All tools'|t }}</a>
+    </nav>
+  {% endif %}
+
+  {% if bottom %}
+    <aside class="gs-ad" id="{{ bottom.id }}" data-gs-ad-slot="bottom"{% if bottom.live %} data-gs-ad-client="{{ bottom.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+  {% endif %}
+
+  {% if tool.credits %}
+    <footer class="gs-tool__credits">
+      <h2>{{ 'Data and imagery credits'|t }}</h2>
+      <ul>{% for c in tool.credits %}<li>{{ c }}</li>{% endfor %}</ul>
+    </footer>
+  {% endif %}
+</article>

@@ -193,13 +193,15 @@ final class MarketingController extends ControllerBase {
         }
       }
     }
+    // Other modules (gs_tools) add their public pages here; entries above stay as they are.
+    $this->moduleHandler()->alter('gs_marketing_sitemap', $urls);
     $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach ($urls as $u) {
       $xml .= '  <url><loc>' . Html::escape($u['loc']) . '</loc>' . ($u['lastmod'] ? '<lastmod>' . $u['lastmod'] . '</lastmod>' : '') . "</url>\n";
     }
     $xml .= "</urlset>\n";
     $r = new CacheableResponse($xml, 200, ['Content-Type' => 'application/xml; charset=utf-8']);
-    $r->addCacheableDependency((new CacheableMetadata())->setCacheTags(['node_list:gs_kb_article', 'node_list:gs_wiki_page', 'node_list:gs_landing_page'])->setCacheContexts(['url.site']));
+    $r->addCacheableDependency((new CacheableMetadata())->setCacheTags(['node_list:gs_kb_article', 'node_list:gs_wiki_page', 'node_list:gs_landing_page', 'node_list:gs_tool_page', 'node_list:gs_demo'])->setCacheContexts(['url.site']));
     return $r;
   }
 

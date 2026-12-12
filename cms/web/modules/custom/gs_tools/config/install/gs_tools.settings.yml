@@ -1,0 +1,20 @@
+index_title: 'Free map tools'
+index_intro: 'Single-purpose map tools that open on the same live globe as the full app. No sign-up to look around.'
+index_seo_title: 'Free map tools: population and radius | Global Status'
+index_seo_description: 'Free single-purpose map tools: population within a radius and a radius map around any address, on one live globe.'
+public_hosts:
+  - globalstatus.app
+  - www.globalstatus.app
+ai_crawlers:
+  - OAI-SearchBot
+  - ChatGPT-User
+  - GPTBot
+  - PerplexityBot
+  - Perplexity-User
+  - ClaudeBot
+  - Claude-User
+  - Claude-SearchBot
+  - Google-Extended
+  - Applebot-Extended
+ads_enabled: false
+ad_client: ''

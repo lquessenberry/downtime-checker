@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tool_features
+  - node.type.gs_tool_page
+id: node.gs_tool_page.field_tool_features
+field_name: field_tool_features
+entity_type: node
+bundle: gs_tool_page
+label: 'Feature list'
+description: 'One feature per line. Used as the feature list in structured data. Only list what the tool does today.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

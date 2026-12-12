@@ -1,0 +1,35 @@
+/**
+ * Tool pages. Same phosphor chrome as the landings and demos (landing.css).
+ */
+.gs-tool { max-width: 62rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
+.gs-tool__crumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: 0.85rem; color: var(--gs-text-dim, #9fd4ae); }
+.gs-tool__crumbs li + li::before { content: "/"; margin-right: 0.4rem; opacity: 0.6; }
+.gs-tool__crumbs a { color: inherit; }
+.gs-tool__title { margin: 0; color: var(--gs-text-strong, #f3fff6); font: 700 clamp(1.7rem, 3.4vw, 2.7rem)/1.1 var(--gs-font-display); letter-spacing: 0.02em; }
+.gs-tool__lede, .gs-tool__lede p { color: var(--gs-text, #d7ffe4); font-size: 1.08rem; line-height: 1.55; max-width: 46rem; }
+.gs-tool .gs-landing__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.gs-tool__stage { margin: 1.5rem 0; border: 1px solid var(--gs-line, rgba(57, 242, 106, 0.28)); background: #04101a; }
+.gs-tool__frame { display: block; width: 100%; height: min(70vh, 34rem); min-height: 20rem; border: 0; background: #04101a; }
+.gs-tool__stage-cta { margin: 0; padding: 0.75rem; text-align: center; }
+.gs-tool h2 { margin: 2rem 0 0.75rem; color: var(--gs-text-strong, #f3fff6); font: 700 1.35rem/1.2 var(--gs-font-display); }
+.gs-tool h3 { margin: 1rem 0 0.35rem; color: var(--gs-text-strong, #f3fff6); font-size: 1.05rem; }
+.gs-tool p, .gs-tool li { color: var(--gs-text, #d7ffe4); line-height: 1.55; }
+.gs-tool a { color: var(--gs-accent, #39f26a); }
+.gs-tool a.gs-landing__btn { color: inherit; }
+.gs-tool__steps ol { padding-left: 1.3rem; }
+.gs-tool__steps li { margin: 0.5rem 0; }
+.gs-tool__steps li p { display: inline; margin: 0; }
+.gs-tool__qa { border-top: 1px solid var(--gs-line, rgba(57, 242, 106, 0.2)); padding-bottom: 0.5rem; }
+.gs-tool__qa p { margin: 0.2rem 0 0.6rem; }
+.gs-tool__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+.gs-tool__cols ul, .gs-tool__credits ul { margin: 0; padding-left: 1.2rem; }
+.gs-tool__more { margin-top: 2rem; }
+.gs-tool__credits { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--gs-line, rgba(57, 242, 106, 0.2)); font-size: 0.85rem; }
+.gs-tool__credits h2 { font-size: 0.95rem; margin-top: 0; }
+.gs-tool__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.gs-tool__card { padding: 1rem; border: 1px solid var(--gs-line, rgba(57, 242, 106, 0.28)); }
+.gs-tool__card h3 { margin-top: 0; }
+.gs-tool__card p { margin: 0.4rem 0 0; font-size: 0.95rem; }
+/* Ad slots: reserved, and invisible until an ad network is switched on. */
+.gs-ad { display: block; margin: 1.25rem 0; min-height: 90px; text-align: center; }
+.gs-ad[hidden] { display: none; }

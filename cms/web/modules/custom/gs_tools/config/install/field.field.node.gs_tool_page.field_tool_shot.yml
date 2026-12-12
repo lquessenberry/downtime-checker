@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tool_shot
+  - node.type.gs_tool_page
+id: node.gs_tool_page.field_tool_shot
+field_name: field_tool_shot
+entity_type: node
+bundle: gs_tool_page
+label: 'Embedded globe view'
+description: 'JSON for the embedded globe: {"basemap":"marble","layers":["worldpop"],"target":{"lon":-98,"lat":39,"range":9000000,"heading":0,"pitch":-80}}. Layer keys are the app layer keys. Leave empty to show no embed.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

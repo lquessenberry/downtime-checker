@@ -1,0 +1,122 @@
+{
+ "_doc": "Seed tool pages. Created once, never overwritten; editors own them after.",
+ "items": [
+  {
+   "id": "population-radius",
+   "label": "Population Within a Radius",
+   "headline": "Population within a radius",
+   "category": "Population",
+   "weight": 10,
+   "seo_title": "Population Within a Radius: Free Map Tool | Global Status",
+   "seo_description": "See how densely people live around any place on a free live globe. Population density map with ring estimates, from NASA SEDAC GPWv4 data.",
+   "body": "Pick a place on the globe and see how densely people live around it. Global Status shows a worldwide population density map and, in its simulators, an estimate of the people inside each ring around the point you choose.\n\nThe map below is the same live globe as the full app, opened on the population layer.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button. The view on this page already shows the population layer.",
+    "Turn on population | Switch on the World population layer, or the US population layer for state-level density, from the layer list.",
+    "Find your place | Search an address or place name, or let the browser share your location when it asks.",
+    "Read the people inside each ring | Open a simulator such as the Tornado or Nuke simulator, place the point and set the size. The results list the estimated people inside each ring."
+   ],
+   "faq": [
+    "How many people live within 10 miles of me? | Place the point where you live and read the ring estimate in a simulator. It is an estimate from a grid of about 1 km cells, so dense cities are better covered than a few scattered homes.",
+    "Where does the population data come from? | Gridded Population of the World, Version 4 (GPWv4), 2015, from NASA SEDAC and CIESIN at Columbia University, licensed CC BY 4.0. US place populations come from the US Census Bureau.",
+    "How accurate is it? | It is a 2015 baseline on a grid of about 1 km. Use it to compare places and get a sense of scale. For official counts use the US Census Bureau, and do not use it for legal or emergency decisions.",
+    "Does it work outside the United States? | Yes. The density grid covers the world. The US also has a state-level layer and a Census places layer.",
+    "Is it free? | Yes, the globe and the population layer are free to look at. Member plans remove ads and add more; see the pricing page for what each plan includes."
+   ],
+   "about": "Population figures are **estimates** from public data with a 2015 baseline. Simulator rings are schematic, not predictions.",
+   "features": [
+    "Worldwide population density map (about 1 km grid, 2015 baseline)",
+    "US state population density layer",
+    "Estimated people inside each ring in the simulators",
+    "Address and place search",
+    "Works in a modern browser with no sign-up to look around"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "worldpop"
+    ],
+    "target": {
+     "lon": 78,
+     "lat": 22,
+     "range": 8000000,
+     "heading": 0,
+     "pitch": -75
+    }
+   },
+   "personas": [
+    "prepared-household",
+    "county-emergency-manager",
+    "newsroom-researcher",
+    "civics-geography-teacher"
+   ],
+   "demos": [
+    "hazards",
+    "nuclear"
+   ],
+   "credits": [
+    "Population density: Gridded Population of the World, Version 4 (GPWv4), 2015. NASA SEDAC / CIESIN, Columbia University. CC BY 4.0.",
+    "US places: US Census Bureau; USGS GNIS.",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
+  },
+  {
+   "id": "radius-map",
+   "label": "Radius Map Around Any Address",
+   "headline": "Radius map around any address",
+   "category": "Maps",
+   "weight": 20,
+   "seo_title": "Radius Map Around Any Address: Free Tool | Global Status",
+   "seo_description": "Search an address, draw a 10 to 250 mile circle on a live globe, and see only the layers with something inside it. Free to use.",
+   "body": "Type an address or place, pick a distance from 10 to 250 miles, and see a circle on the globe with only the layers that have something inside it.\n\nThe map below is the same live globe as the full app.",
+   "steps": [
+    "Open the globe | Press the Open in Full Globe button to load the live map.",
+    "Search an address | Type an address, city or place into search, or let the browser share your location when it asks.",
+    "Pick a radius | In What's Nearby choose 10, 25, 50, 100 or 250 miles.",
+    "Read the results | The circle is drawn and the list shows each layer that has pins inside it, with counts. Tap one to zoom to it.",
+    "Stay local | Use the layer scope switch at the bottom right to show only the radius around you instead of the whole map."
+   ],
+   "faq": [
+    "How do I draw a radius around an address? | Search the address, open What's Nearby and pick a distance. The circle appears on the globe around the address you found.",
+    "What distances can I use? | 10, 25, 50, 100 and 250 miles.",
+    "What shows up inside the circle? | Any layer with pins inside it, such as earthquakes, fires or outages, with a count for each.",
+    "Can I use my current location? | Yes. Your browser asks for permission first, and you can decline and search an address instead.",
+    "Is it free? | Yes, the globe and this tool are free to look at. Member plans remove ads; see the pricing page for what each plan includes."
+   ],
+   "about": "Layer counts come from the live data the globe already shows, refreshed on each layer's own schedule, so a layer can lag the real world. Each layer credits its sources in the app.",
+   "features": [
+    "Address and place search",
+    "Circle of 10, 25, 50, 100 or 250 miles",
+    "List of layers with pins inside the circle",
+    "Layer scope switch for the radius around you"
+   ],
+   "shot": {
+    "basemap": "marble",
+    "layers": [
+     "outages"
+    ],
+    "target": {
+     "lon": -96,
+     "lat": 38,
+     "range": 4800000,
+     "heading": 0,
+     "pitch": -74
+    }
+   },
+   "personas": [
+    "prepared-household",
+    "county-emergency-manager",
+    "otr-trucker",
+    "storm-spotter"
+   ],
+   "demos": [
+    "live-map",
+    "hazards"
+   ],
+   "credits": [
+    "US power outages: DOE / ORNL ODIN",
+    "Imagery: NASA GIBS Blue Marble"
+   ]
+  }
+ ]
+}

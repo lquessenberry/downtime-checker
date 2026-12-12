@@ -1,0 +1,17 @@
+services:
+  gs_tools.tools:
+    class: Drupal\gs_tools\Tools
+    arguments: ['@entity_type.manager', '@gs_marketing.landing', '@gs_support.markdown', '@config.factory']
+  Drupal\gs_tools\Tools: '@gs_tools.tools'
+  gs_tools.ads:
+    class: Drupal\gs_tools\AdGate
+    arguments: ['@current_user', '@entity_type.manager', '@config.factory']
+  Drupal\gs_tools\AdGate: '@gs_tools.ads'
+  gs_tools.discovery:
+    class: Drupal\gs_tools\Discovery
+    arguments: ['@entity_type.manager', '@gs_tools.tools', '@config.factory']
+  Drupal\gs_tools\Discovery: '@gs_tools.discovery'
+  gs_tools.seeder:
+    class: Drupal\gs_tools\Seeder
+    arguments: ['@entity_type.manager']
+  Drupal\gs_tools\Seeder: '@gs_tools.seeder'

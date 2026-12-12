@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tool_category
+  - node.type.gs_tool_page
+id: node.gs_tool_page.field_tool_category
+field_name: field_tool_category
+entity_type: node
+bundle: gs_tool_page
+label: 'Group'
+description: 'Heading this tool is listed under on /tools, for example "Population" or "Maps".'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

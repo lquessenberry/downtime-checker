@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Tool pages: editor permissions and the two first tools.
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ */
+function gs_tools_install(): void {
+  foreach (['gs_marketer', 'gs_crm_manager'] as $rid) {
+    if (Role::load($rid)) {
+      user_role_grant_permissions($rid, ['create gs_tool_page content', 'edit any gs_tool_page content']);
+    }
+  }
+  // Seeds new tools only. A tool that already exists (and may have been edited) is never touched.
+  \Drupal::service('gs_tools.seeder')->run();
+}

@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * The /tools hub: every live tool, grouped. Ad-slot containers are not
+ * rendered for ad-free Members (the ads variable is empty for them).
+ */
+#}
+{% set top = ads|filter(a => a.name == 'top')|first %}
+{% set bottom = ads|filter(a => a.name == 'bottom')|first %}
+<article class="gs-landing gs-tool gs-tool--index">
+  <nav class="gs-tool__crumbs" aria-label="{{ 'Breadcrumb'|t }}">
+    <ol>
+      <li><a href="/">{{ 'Global Status'|t }}</a></li>
+      <li aria-current="page">{{ 'Tools'|t }}</li>
+    </ol>
+  </nav>
+  <header class="gs-tool__head">
+    <p class="gs-landing__eyebrow"><span class="gs-landing__live" aria-hidden="true"></span>{{ 'Tools'|t }}</p>
+    <h1 class="gs-tool__title">{{ title_text }}</h1>
+    {% if intro %}<p class="gs-tool__lede">{{ intro }}</p>{% endif %}
+  </header>
+  {% if top %}
+    <aside class="gs-ad" id="{{ top.id }}" data-gs-ad-slot="top"{% if top.live %} data-gs-ad-client="{{ top.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+  {% endif %}
+  {% for name, tools in groups %}
+    <section class="gs-tool__group" aria-labelledby="gs-tools-g{{ loop.index }}">
+      <h2 id="gs-tools-g{{ loop.index }}">{{ name }}</h2>
+      <ul class="gs-tool__cards">
+        {% for t in tools %}
+          <li class="gs-tool__card">
+            <h3><a href="{{ t.path }}">{{ t.headline }}</a></h3>
+            <p>{{ t.description }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% else %}
+    <p>{{ 'No tools are live yet.'|t }}</p>
+  {% endfor %}
+  {% if bottom %}
+    <aside class="gs-ad" id="{{ bottom.id }}" data-gs-ad-slot="bottom"{% if bottom.live %} data-gs-ad-client="{{ bottom.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+  {% endif %}
+  {% if app %}
+    <footer class="gs-landing__foot">
+      <div><p class="gs-landing__eyebrow">{{ 'Next'|t }}</p><p class="gs-landing__foot-line">{{ 'Every tool opens on the same live globe, with every layer.'|t }}</p></div>
+      <a class="gs-landing__btn gs-landing__cta" href="{{ app }}">{{ 'Open the live globe'|t }}</a>
+    </footer>
+  {% endif %}
+</article>
