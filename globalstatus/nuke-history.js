@@ -161,6 +161,11 @@
   function apply(id) {
     var h = api.byId(id);
     if (!h) { leave(); return false; }
+    var prev = cur();
+    if (prev && prev.id !== h.id) {
+      var pe = E();
+      if (pe && typeof pe.clear === "function") { try { pe.clear(); } catch (err) {} }
+    }
     st.hist = h.id;
     var seq = (st.seq += 1);
     paint();
@@ -207,9 +212,16 @@
     });
     var chips = $("effects-presets");
     if (chips) chips.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("button")) leave(); }, true);
-    // Tapping a new ground zero on the globe leaves historical mode.
-    document.addEventListener("click", function () {
+    // Tapping a new ground zero on the globe leaves historical mode. Only taps on the
+    // map canvas count: clicks inside the panel (picking another detonation, Replay,
+    // photos) must never leave historical mode, even though the ground zero is still the
+    // previous detonation until the fly-to finishes and the new one launches.
+    document.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || String(t.tagName).toUpperCase() !== "CANVAS") return;
+      var seq = st.seq;
       setTimeout(function () {
+        if (seq !== st.seq) return;
         var h = cur(), e = E();
         if (!h || !e || typeof e.getGroundZero !== "function") return;
         var gz = e.getGroundZero();
