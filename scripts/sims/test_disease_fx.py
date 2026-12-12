@@ -12,7 +12,7 @@ class DiseaseFx(unittest.TestCase):
     def test_node_checks(self):
         proc = subprocess.run([NODE, str(JS)], cwd=str(ROOT), capture_output=True, text=True, timeout=30)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn("disease fx checks passed", proc.stdout)
+        self.assertIn("disease rings checks passed", proc.stdout)
 
 
 if __name__ == "__main__":

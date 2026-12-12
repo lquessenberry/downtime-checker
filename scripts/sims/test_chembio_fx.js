@@ -33,12 +33,12 @@ assert.ok(/var SHEET = "\/images\/chembio-cloud\.webp\?v=2026\d{4}[a-z0-9]+"/.te
 // Hazard simulator wiring: chembio only, cleared, hidden with the panel, preloaded on open.
 assert.ok(/st\.mode === "chembio" && root\.GsaChemBioFx\)[\s\S]{0,80}GsaChemBioFx\.show\(viewer\(\), \{ lon: o\.lon, lat: o\.lat/.test(hz));
 assert.ok(hz.includes("} else cloudFxClear();"));
-assert.ok(/function clearOrigin\(\) \{\s*stopPlay\(\);\s*spreadFxClear\(\);\s*cloudFxClear\(\);/.test(hz));
+assert.ok(/function clearOrigin\(\) \{\s*stopPlay\(\);\s*cloudFxClear\(\);/.test(hz));
 assert.ok(hz.includes("root.GsaChemBioFx.setHidden(liftFx)"));
 assert.ok(hz.includes('if (mode === "chembio" && root.GsaChemBioFx) root.GsaChemBioFx.preload();'));
-// Disease picture still wired.
-assert.ok(hz.includes('if (mode === "disease" && root.GsaDiseaseFx) root.GsaDiseaseFx.preload();'));
-assert.ok(hz.includes("root.GsaDiseaseFx.setHidden(liftFx)"));
+// Disease Simulator is back to its original rings only (no spread picture).
+assert.ok(!hz.includes("GsaDiseaseFx.preload"));
+assert.ok(!hz.includes("GsaDiseaseFx.setHidden"));
 // Chem/bio math untouched.
 assert.ok(hz.includes('chemical: { label: "chemical release", shares: [0.06, 0.015, 0.0015] },'));
 assert.ok(hz.includes('release: { label: "biological release", shares: [0.0002, 0.00005, 0.00001] },'));

@@ -72,7 +72,7 @@ assert.ok(/reopen\.addEventListener\("click", function \(\) \{ st\.hudClosed = f
 const hz = read("hazard-sim.js");
 assert.ok(/var ran = runAtAim\(\);[\s\S]{0,200}if \(ran && isPhone\(\)\) \{ st\.hudClosed = true; st\.runFold = true; renderHud\(\); \}/.test(hz), "disease and chemical fold on a phone");
 assert.ok(/var liftFx = Boolean\(st\.hudClosed\) && !st\.runFold;/.test(hz), "run fold keeps the spread picture");
-assert.ok(/GsaDiseaseFx\.setHidden\(liftFx\)/.test(hz) && /GsaChemBioFx\.setHidden\(liftFx\)/.test(hz), "fx follow liftFx");
+assert.ok(/GsaChemBioFx\.setHidden\(liftFx\)/.test(hz) && !/GsaDiseaseFx/.test(hz), "cloud follows liftFx; disease is rings only");
 assert.ok(/\$\("hz-close"\)\.addEventListener\("click", function \(\) \{ st\.hudClosed = true; st\.runFold = false;/.test(hz), "x still lifts the picture");
 assert.ok(/reopen\.addEventListener\("click", function \(\) \{ st\.hudClosed = false; st\.runFold = false;/.test(hz), "reopen clears the fold");
 assert.ok(/function isPhone\(\) \{ return root\.matchMedia && root\.matchMedia\("\(max-width: 800px\)"\)\.matches; \}/.test(hz), "hazard phone breakpoint");
