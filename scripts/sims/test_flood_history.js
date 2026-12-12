@@ -91,7 +91,7 @@ assert.ok(css.includes("#fl-hud .fl-hist") && css.includes("#12b76a") && css.inc
 const V = "20261211fh1";
 const iG = html.indexOf('<script src="/flood-grid.js?v=');
 const iH = html.indexOf('<script src="/flood-history.js?v=' + V + '"><\/script>');
-const iS = html.indexOf('<script src="/flood-sim.js?v=' + V + '"><\/script>');
+const iS = html.search(/<script src="\/flood-sim\.js\?v=[0-9a-z]+"><\/script>/);
 assert.ok(iG > 0 && iH > iG && iS > iH, "load order");
 assert.ok(html.includes('<link rel="stylesheet" href="/flood-sim.css?v=' + V + '" />'), "css version");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");

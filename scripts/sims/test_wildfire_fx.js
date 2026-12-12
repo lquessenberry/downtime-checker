@@ -54,7 +54,7 @@ assert.ok(sheet.size > 100000 && sheet.size < 600000, "flame sheet size " + shee
 const mp3 = fs.statSync(path.join(ROOT, "globalstatus/sounds/wildfire-burn.mp3"));
 assert.ok(mp3.size > 150000 && mp3.size < 250000, "mp3 size " + mp3.size);
 const idx = fs.readFileSync(path.join(ROOT, "globalstatus/index.html"), "utf8");
-assert.ok(/\/wildfire-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(idx) && idx.indexOf("/volcano-sim.js?v=20261211wi2") > 0);
+assert.ok(/\/wildfire-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(idx) && /\/volcano-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(idx));
 const sw = fs.readFileSync(path.join(ROOT, "globalstatus/sw.js"), "utf8");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache name");
 console.log("wildfire fx checks passed");

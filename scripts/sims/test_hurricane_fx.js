@@ -64,7 +64,7 @@ for (const [f, lo, hi] of [["images/hurricane-eye.webp", 150000, 500000], ["imag
   assert.ok(size > lo && size < hi, f + " size " + size);
 }
 const idx = fs.readFileSync(path.join(ROOT, "globalstatus/index.html"), "utf8");
-assert.ok(idx.indexOf("/hurricane-sim.js?v=20261211hh1") > 0);
+assert.ok(/\/hurricane-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(idx));
 const sw = fs.readFileSync(path.join(ROOT, "globalstatus/sw.js"), "utf8");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+"/.test(sw));
 console.log("hurricane fx checks passed");

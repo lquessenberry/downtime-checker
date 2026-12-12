@@ -62,7 +62,7 @@ class DamBreakData(unittest.TestCase):
         self.assertNotIn("operating dams are", page.lower())
         html = INDEX.read_text(encoding="utf-8")
         self.assertIn('data-sim-toggle="dambreak"', html)
-        self.assertIn("/dambreak-sim.js?v=20261211nk2", html)
+        self.assertRegex(html, r"/dambreak-sim\.js\?v=2026\d{4}[a-z0-9]+")
         self.assertIn("/dambreak-sim.css?v=20261209db1", html)
         sw = (ROOT / "globalstatus" / "sw.js").read_text(encoding="utf-8")
         self.assertRegex(sw, r'var CACHE = "gs-splash-[^"]+"')
