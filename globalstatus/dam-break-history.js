@@ -2,8 +2,8 @@
  * Figures from the U.S. Bureau of Reclamation, USGS, the National Park Service, the French and Italian
  * inquiry reports, the Henan provincial record and published studies (Fanelli & Fanelli, Si Yinglu,
  * Sandesara & Wooten 2011, Rogers 1995 and others). Death tolls are given as ranges where sources differ.
- * site is the dam [lat, lon]. bearing is the downstream direction (degrees from north); the simulator's
- * breach point sits aimKm along it so the water starts in the valley below the dam. mark is the town the
+ * site is the dam [lat, lon]. bearing is the downstream direction (degrees from north), tuned on the simulator's
+ * 1.5 km elevation grid; the breach point sits aimKm along it so the water starts in the valley below the dam. mark is the town the
  * flood hit. sim is the Dam Break Simulator setting (height of water 5-200 m, reservoir 1-800 million m³,
  * overtop or seepage opening). preset names the matching button in the simulator, when there is one. */
 (function (root) {
@@ -43,8 +43,8 @@
    32.983,
    113.617
   ],
-  "bearing": 90,
-  "aimKm": 1.2,
+  "bearing": 60,
+  "aimKm": 3,
   "mark": {
    "ll": [
     32.98,
@@ -92,7 +92,7 @@
    22.75,
    70.857
   ],
-  "bearing": 345,
+  "bearing": 315,
   "aimKm": 1,
   "mark": {
    "ll": [
@@ -141,7 +141,7 @@
    40.348,
    -78.773
   ],
-  "bearing": 260,
+  "bearing": 245,
   "aimKm": 1,
   "mark": {
    "ll": [
@@ -190,8 +190,8 @@
    46.2675,
    12.3289
   ],
-  "bearing": 270,
-  "aimKm": 0.6,
+  "bearing": 300,
+  "aimKm": 0.5,
   "mark": {
    "ll": [
     46.2667,
@@ -239,8 +239,8 @@
    34.5469,
    -118.5114
   ],
-  "bearing": 190,
-  "aimKm": 1,
+  "bearing": 175,
+  "aimKm": 3,
   "mark": {
    "ll": [
     34.44,
@@ -288,8 +288,8 @@
    43.5117,
    6.7567
   ],
-  "bearing": 190,
-  "aimKm": 0.8,
+  "bearing": 175,
+  "aimKm": 1,
   "mark": {
    "ll": [
     43.433,
@@ -337,7 +337,7 @@
    43.9097,
    -111.5389
   ],
-  "bearing": 250,
+  "bearing": 280,
   "aimKm": 1,
   "mark": {
    "ll": [

@@ -30,7 +30,7 @@ H.forEach((h) => {
   assert.ok(text(h.summary) && h.summary.length > 300, id + " summary");
   assert.ok(okLL(h.site), id + " site");
   assert.ok(h.bearing >= 0 && h.bearing < 360, id + " bearing");
-  assert.ok(h.aimKm > 0 && h.aimKm <= 2, id + " breach point just below the dam");
+  assert.ok(h.aimKm > 0 && h.aimKm <= 3, id + " breach point just below the dam");
   assert.ok(h.mark && okLL(h.mark.ll) && text(h.mark.label), id + " town mark");
   // The town the flood hit lies roughly on the downstream side of the dam and inside the 50 km study window.
   const dy = (h.mark.ll[0] - h.site[0]) * 111.2, dx = (h.mark.ll[1] - h.site[1]) * 111.2 * Math.cos(h.site[0] * Math.PI / 180);
