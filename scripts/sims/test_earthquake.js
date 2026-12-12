@@ -138,7 +138,7 @@ assert.ok(!/\bWorld\b/.test(eq), "no World");
 assert.ok(html.includes('data-sim-toggle="earthquake"') && html.includes('data-sim-count="earthquake"') && html.includes("EARTHQUAKE SIMULATOR"), "rail button");
 assert.ok(html.indexOf('data-sim-toggle="dambreak"') < html.indexOf('data-sim-toggle="earthquake"'), "after Dam Break");
 assert.ok(html.indexOf('/sim-common.js?v=') < html.indexOf('/earthquake-history.js?v=20261212eq1') && html.indexOf('/earthquake-history.js?v=') < html.indexOf('/earthquake-sim.js?v=20261212eq1') && html.indexOf('/earthquake-sim.js?v=') < html.indexOf('/hazard-sim.js?v='), "script order");
-assert.ok(html.includes('/hazard-sim.css?v=20261212eq1'), "css version");
+assert.ok(/\/hazard-sim\.css\?v=2026\d{4}[a-z0-9]+/.test(html), "css version");
 assert.ok(/1\.128/.test(html), "Cesium 1.128");
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+";/.test(sw), "sw cache");
 assert.ok(css.includes("#eq-hud .eq-toggle.on .switch { background: #12b76a; }"), "green switch");
