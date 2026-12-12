@@ -45,7 +45,7 @@ assert.ok(src.includes('st.playing && st.mode === "sudden" && !FX.hidden'));
 assert.ok(src.includes('storageKey: "gsa-flood-sound"'));
 
 // Cache busting.
-assert.ok(html.includes("/flood-sim.js?v=20261211fl2"));
+assert.ok(/\/flood-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(html));
 assert.ok(/var CACHE = "gs-splash-2026\d{4}[a-z0-9]+"/.test(sw));
 
 // Assets exist and are within budget.
