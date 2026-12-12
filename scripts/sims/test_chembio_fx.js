@@ -34,17 +34,17 @@ assert.ok(/var SHEET = "\/images\/chembio-cloud\.webp\?v=2026\d{4}[a-z0-9]+"/.te
 assert.ok(/st\.mode === "chembio" && root\.GsaChemBioFx\)[\s\S]{0,80}GsaChemBioFx\.show\(viewer\(\), \{ lon: o\.lon, lat: o\.lat/.test(hz));
 assert.ok(hz.includes("} else cloudFxClear();"));
 assert.ok(/function clearOrigin\(\) \{\s*stopPlay\(\);\s*spreadFxClear\(\);\s*cloudFxClear\(\);/.test(hz));
-assert.ok(hz.includes("root.GsaChemBioFx.setHidden(Boolean(st.hudClosed))"));
+assert.ok(hz.includes("root.GsaChemBioFx.setHidden(liftFx)"));
 assert.ok(hz.includes('if (mode === "chembio" && root.GsaChemBioFx) root.GsaChemBioFx.preload();'));
 // Disease picture still wired.
 assert.ok(hz.includes('if (mode === "disease" && root.GsaDiseaseFx) root.GsaDiseaseFx.preload();'));
-assert.ok(hz.includes("root.GsaDiseaseFx.setHidden(Boolean(st.hudClosed))"));
+assert.ok(hz.includes("root.GsaDiseaseFx.setHidden(liftFx)"));
 // Chem/bio math untouched.
 assert.ok(hz.includes('chemical: { label: "chemical release", shares: [0.06, 0.015, 0.0015] },'));
 assert.ok(hz.includes('release: { label: "biological release", shares: [0.0002, 0.00005, 0.00001] },'));
 
 // Cache busting.
-assert.ok(/<script src="\/chembio-cloud-fx\.js\?v=(2026\d{4}[a-z0-9]+)"><\/script>\n  <script src="\/hazard-sim\.js\?v=\1"><\/script>/.test(html));
+assert.ok(/<script src="\/chembio-cloud-fx\.js\?v=(2026\d{4}[a-z0-9]+)"><\/script>\n  <script src="\/hazard-sim\.js\?v=2026\d{4}[a-z0-9]+"><\/script>/.test(html));
 const m = /var CACHE = "gs-splash-(2026\d{4}[a-z0-9]+)";/.exec(sw);
 assert.ok(m, "sw cache");
 // Later PRs bump the cache name; the cloud files keep their own version.

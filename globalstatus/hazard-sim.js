@@ -212,12 +212,16 @@
     reopen.setAttribute("aria-label", "Open simulator");
     reopenHost.appendChild(reopen);
 
-    $("hz-close").addEventListener("click", function () { st.hudClosed = true; renderHud(); });
-    reopen.addEventListener("click", function () { st.hudClosed = false; renderHud(); });
+    $("hz-close").addEventListener("click", function () { st.hudClosed = true; st.runFold = false; renderHud(); });
+    reopen.addEventListener("click", function () { st.hudClosed = false; st.runFold = false; renderHud(); });
     $("hz-card-close").addEventListener("click", hideCard);
     $("hz-about").addEventListener("click", function () { var it = current(); if (it) openAbout(it); });
     $("hz-clear").addEventListener("click", function () { clearOrigin(); renderHud(); });
-    $("hz-go").addEventListener("click", function () { runAtAim(); });
+    $("hz-go").addEventListener("click", function () {
+      var ran = runAtAim();
+      // Phones: fold the panel away on Run, but keep the spread picture on the map.
+      if (ran && isPhone()) { st.hudClosed = true; st.runFold = true; renderHud(); }
+    });
     st.drop = root.GsaSimUI.dropdown({
       host: $("hz-drop-host"),
       prefix: "hz",
@@ -358,8 +362,10 @@
     }
     hud.hidden = st.hudClosed;
     // Close lifts the red spread picture; reopening brings it back.
-    if (root.GsaDiseaseFx) root.GsaDiseaseFx.setHidden(Boolean(st.hudClosed));
-    if (root.GsaChemBioFx) root.GsaChemBioFx.setHidden(Boolean(st.hudClosed));
+    // (A panel folded away by Run on a phone keeps the picture on the map.)
+    var liftFx = Boolean(st.hudClosed) && !st.runFold;
+    if (root.GsaDiseaseFx) root.GsaDiseaseFx.setHidden(liftFx);
+    if (root.GsaChemBioFx) root.GsaChemBioFx.setHidden(liftFx);
     hud.classList.toggle("has-origin", Boolean(st.origin));
     hud.classList.toggle("has-aim", Boolean(st.aim));
     hud.classList.toggle("is-picked", Boolean(st.sel[st.mode]));
@@ -551,6 +557,7 @@
     if (R && R.hideAll) { try { R.hideAll(); } catch (e) {} }
     if (!st.mode) return;
     st.hudClosed = true;
+    st.runFold = false;
     renderHud();
   }
   function showCard(title, color, html, discText) {

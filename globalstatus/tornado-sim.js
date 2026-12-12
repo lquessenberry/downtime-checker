@@ -1471,7 +1471,11 @@
     });
     $("tn-wobble").addEventListener("change", function (e) { leaveHist(); st.wobble = e.target.checked; if (st.aim) drawAim(); });
     $("tn-clouds").addEventListener("change", function (e) { st.clouds = e.target.checked; drawClouds(); });
-    $("tn-go").addEventListener("click", function () { runAtAim(); });
+    $("tn-go").addEventListener("click", function () {
+      runAtAim();
+      // Phones: fold the panel away on Run so the run is in view (the run keeps playing).
+      if (isPhone() && st.run) { st.hudClosed = true; renderHud(); }
+    });
     try { if (root.localStorage.getItem("gsa_tn_sound") === "0") setSound(false); } catch (e) {}
     $("tn-finish").addEventListener("click", finishPath);
     $("tn-undo").addEventListener("click", undoPoint);
