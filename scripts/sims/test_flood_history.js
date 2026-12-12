@@ -71,7 +71,7 @@ assert.ok(!/https?:|world/i.test(hist.replace(/^\/\*[\s\S]*?\*\//, "")), "data f
 assert.ok(fl.includes("root.GsaFloodHistory"), "reads the data");
 assert.ok(fl.includes('prefix: "fl-hist"') && fl.includes("GsaSimUI.dropdown"), "shared picker");
 assert.ok(fl.includes('id="fl-hist"') && fl.includes("Historical Event Info"), "info card");
-assert.ok(fl.includes('{ id: "custom", name: "Custom"'), "Custom first");
+assert.ok(fl.includes('{ id: "custom", name: "None"'), "Custom first");
 assert.ok((fl.match(/leaveHist\(\);/g) || []).length >= 7, "manual edits leave historical mode");
 assert.ok(fl.includes("history: { list: histList, apply: applyHist"), "API");
 assert.ok(fl.includes("EllipsoidGeometry") && fl.includes("Ark rests"), "Noah globe and Ararat marker");

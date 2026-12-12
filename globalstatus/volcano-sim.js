@@ -329,11 +329,11 @@
     });
     if (!ui) return null;
     ui.inputs.innerHTML =
+      '<p class="tn-label vo-label">Custom eruption</p>' +
+      '<div id="vo-drop"></div>' +
       '<p class="tn-label vo-label">Historical eruptions</p>' +
       '<div id="vo-histpick" class="tn-hist-drop vo-hist-drop"></div>' +
       '<div class="tn-hist vo-hist" id="vo-hist" hidden aria-live="polite"></div>' +
-      '<p class="tn-label vo-label">Quick presets</p>' +
-      '<div id="vo-drop"></div>' +
       '<label class="tn-range"><span>Search volcanoes</span><input type="search" id="vo-find" placeholder="Type a name" autocomplete="off" aria-label="Search volcanoes"></label>' +
       '<div id="vo-hits"></div>' +
       '<label class="tn-range"><span>VEI <strong id="vo-vei-v"></strong></span><input type="range" id="vo-vei" min="2" max="7" step="1" value="5" aria-label="Volcanic explosivity index"></label>' +
@@ -344,7 +344,7 @@
       '<p class="hz-place" id="vo-fan"></p>';
     if (root.GsaSimUI) {
       drop = root.GsaSimUI.dropdown({
-        prefix: "vo-pre", host: $("vo-drop"), placeholder: "Quick preset", label: "Quick preset",
+        prefix: "vo-pre", host: $("vo-drop"), placeholder: "Eruption preset", label: "Eruption preset",
         onChoose: function (id) { leaveHist(); applyPreset(id); }
       });
       st.histDrop = root.GsaSimUI.dropdown({
@@ -465,7 +465,7 @@
   function paintPreset() {
     if (!drop) return;
     var cur = PRESETS.filter(function (p) { return p.id === st.preset; })[0];
-    var label = cur && !HIST_DUP[cur.id] ? { name: cur.name, sub: "VEI " + cur.vei } : { name: curHist() ? "Choose a preset" : (st.name || "Choose a vent"), sub: curHist() ? "Historical eruption above" : (st.preset === "gvp" ? "From the volcano list" : "Click the map or search") };
+    var label = cur && !HIST_DUP[cur.id] ? { name: cur.name, sub: "VEI " + cur.vei } : { name: curHist() ? "Choose a preset" : (st.name || "Choose a vent"), sub: curHist() ? "Historical eruption below" : (st.preset === "gvp" ? "From the volcano list" : "Click the map or search") };
     drop.render({
       items: PRESETS.filter(function (p) { return !HIST_DUP[p.id]; }).map(function (p) { return { id: p.id, name: p.name, sub: "VEI " + p.vei }; }),
       selected: st.preset,
@@ -915,9 +915,9 @@
     if (st.histSig !== sig) {
       st.histSig = sig;
       st.histDrop.render({
-        items: [{ id: "custom", name: "Custom", sub: "Pick your own vent and settings" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
+        items: [{ id: "custom", name: "None", sub: "Back to your own setup above" }].concat(histList().map(function (x) { return { id: x.id, name: x.name, sub: x.sub }; })),
         selected: h ? h.id : "custom",
-        label: h ? { name: h.name, sub: h.sub } : { name: "Custom", sub: "Historical eruptions" }
+        label: h ? { name: h.name, sub: h.sub } : { name: "None selected", sub: "Historical eruptions" }
       });
     }
     var info = $("vo-hist");

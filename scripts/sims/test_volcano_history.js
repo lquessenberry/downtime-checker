@@ -91,9 +91,9 @@ assert.ok(!/https?:|world/i.test(hist.replace(/^\/\*[\s\S]*?\*\//, "")), "data f
 // Wiring in the simulator.
 assert.ok(vo.includes("root.GsaVolcanoHistory"), "reads the data");
 assert.ok(vo.includes('prefix: "vo-hist"') && vo.includes("GsaSimUI.dropdown"), "shared picker");
-assert.ok(vo.indexOf('id="vo-histpick"') < vo.indexOf('id="vo-drop"'), "historical picker at the top of the panel");
+assert.ok(vo.indexOf('id="vo-drop"') < vo.indexOf('id="vo-histpick"'), "custom picker on top, historical picker second");
 assert.ok(vo.includes('id="vo-hist"') && vo.includes("Historical Event Info"), "info card");
-assert.ok(vo.includes('{ id: "custom", name: "Custom"'), "Custom first");
+assert.ok(vo.includes('{ id: "custom", name: "None"'), "Custom first");
 assert.ok(vo.includes("HIST_DUP = { tambora: 1, vesuvius: 1 }"), "no duplicate events in the quick presets");
 assert.ok((vo.match(/leaveHist\(\);/g) || []).length >= 6, "manual edits leave historical mode");
 assert.ok(vo.includes("history: { list: histList, apply: applyHist"), "API");

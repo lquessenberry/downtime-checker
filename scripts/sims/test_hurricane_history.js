@@ -76,7 +76,7 @@ assert.ok(!/https?:|world/i.test(hist.replace(/^\/\*[\s\S]*?\*\//, "")), "data f
 assert.ok(hu.includes("root.GsaHurricaneHistory"), "reads the data");
 assert.ok(hu.includes('prefix: "hu-hist"') && hu.includes("GsaSimUI.dropdown"), "shared picker");
 assert.ok(hu.includes('id="hu-hist"') && hu.includes("Historical Event Info"), "info card");
-assert.ok(hu.includes('{ id: "custom", name: "Custom"'), "Custom first");
+assert.ok(hu.includes('{ id: "custom", name: "None"'), "Custom first");
 assert.ok((hu.match(/leaveHist\(\);/g) || []).length >= 7, "manual edits leave historical mode");
 assert.ok(hu.includes("history: { list: histList, apply: applyHist"), "API");
 assert.ok(!/world/i.test(hu.slice(hu.indexOf("historical hurricanes"), hu.indexOf("storm picture"))), "no World in the card code");
