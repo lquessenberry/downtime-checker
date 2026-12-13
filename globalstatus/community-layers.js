@@ -15,7 +15,7 @@
  */
 (function (root) {
   "use strict";
-  const V = "20261213mf1";
+  const V = "20261213ai1";
   const COLOR = "#c084fc";
   const POLL_MS = 20000;
   const LAYERS = [
@@ -146,38 +146,26 @@
     };
   }
 
-  // Shared-feed aircraft use the same top-down aircraft icon as LIVE AIR TRAFFIC
-  // (heading-rotated, tinted the community purple) instead of a plain dot.
+  // Shared-feed aircraft use the same blue plane icon and label style as the
+  // LOCAL ADS-B AIRCRAFT layer drawn by sdr-layers.js, on phones and desktop alike.
   const AIRCRAFT_KINDS = { adsb: true, uat: true, acars: true };
-  let iconsRequested = false;
-  function requestIcons() {
-    if (iconsRequested || typeof root.gsEnsureAircraftIcons !== "function") return;
-    iconsRequested = true;
-    root.gsEnsureAircraftIcons().then(() => draw()).catch(() => { iconsRequested = false; });
-  }
-  function iconFor(p) {
-    if (!AIRCRAFT_KINDS[p.k] || typeof root.gsAircraftIcon !== "function") return null;
-    if (typeof root.gsAircraftIconsReady === "function" && !root.gsAircraftIconsReady()) { requestIcons(); return null; }
-    try { return root.gsAircraftIcon(p) || null; } catch (e) { return null; }
-  }
+  const PLANE_ICON = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M16 2.5 17.9 12 28.5 17.6v2.3L17.9 16.8l-.5 7.7 3.6 2.9v1.9L16 28l-5 1.3v-1.9l3.6-2.9-.5-7.7L3.5 19.9v-2.3L14.1 12z" fill="#38bdf8" stroke="#0b1117" stroke-width="1.4" stroke-linejoin="round"/></svg>');
+  function isAircraft(p) { return Boolean(AIRCRAFT_KINDS[p.k]); }
   function markerFor(p, live, Cs) {
-    const image = iconFor(p);
-    if (image) {
-      return {
-        billboard: {
-          image,
-          color: Cs.Color.fromCssColorString(COLOR),
-          rotation: -Cs.Math.toRadians(Number(p.track) || 0),
-          width: 48,
-          height: 48,
-          sizeInMeters: false,
-          scale: 1,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          alignedAxis: Cs.Cartesian3.UNIT_Z,
-          verticalOrigin: Cs.VerticalOrigin.CENTER,
-          horizontalOrigin: Cs.HorizontalOrigin.CENTER,
-        },
+    if (isAircraft(p)) {
+      const bb = {
+        image: PLANE_ICON,
+        width: 26,
+        height: 26,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        alignedAxis: Cs.Cartesian3.ZERO,
       };
+      const track = Number(p.track);
+      if (p.track != null && p.track !== "" && Number.isFinite(track)) {
+        bb.alignedAxis = Cs.Cartesian3.UNIT_Z;
+        bb.rotation = -Cs.Math.toRadians(track);
+      }
+      return { billboard: bb };
     }
     return {
       point: {
@@ -187,6 +175,33 @@
         outlineWidth: 1,
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
       },
+    };
+  }
+  function labelFor(p, Cs) {
+    const text = String(labelOf(p)).slice(0, 18);
+    if (isAircraft(p)) {
+      return {
+        text,
+        font: "600 11px ui-monospace, SFMono-Regular, Menlo, monospace",
+        fillColor: Cs.Color.fromCssColorString("#e2e8f0"),
+        outlineColor: Cs.Color.fromCssColorString("#0b1117"),
+        outlineWidth: 3,
+        style: Cs.LabelStyle.FILL_AND_OUTLINE,
+        pixelOffset: new Cs.Cartesian2(14, -2),
+        horizontalOrigin: Cs.HorizontalOrigin.LEFT,
+        verticalOrigin: Cs.VerticalOrigin.CENTER,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+      };
+    }
+    return {
+      text,
+      font: "11px sans-serif",
+      fillColor: Cs.Color.fromCssColorString("#e2e8f0"),
+      outlineColor: Cs.Color.fromCssColorString("#0f172a"),
+      outlineWidth: 3,
+      style: Cs.LabelStyle.FILL_AND_OUTLINE,
+      pixelOffset: new Cs.Cartesian2(0, -14),
+      disableDepthTestDistance: Number.POSITIVE_INFINITY,
     };
   }
 
@@ -214,16 +229,7 @@
           name: live.name,
           position: Cs.Cartesian3.fromDegrees(p.lon, p.lat, Number(p.altM) || 0),
           ...markerFor(p, live, Cs),
-          label: {
-            text: String(labelOf(p)).slice(0, 18),
-            font: "11px sans-serif",
-            fillColor: Cs.Color.fromCssColorString("#e2e8f0"),
-            outlineColor: Cs.Color.fromCssColorString("#0f172a"),
-            outlineWidth: 3,
-            style: Cs.LabelStyle.FILL_AND_OUTLINE,
-            pixelOffset: new Cs.Cartesian2(0, iconFor(p) ? -32 : -14),
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          },
+          label: labelFor(p, Cs),
         });
         entity._live = live;
       }
