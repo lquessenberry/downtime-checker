@@ -3686,3 +3686,24 @@ body:has(#air-filters-toggle:not([hidden])) .street-view { right: 300px; }
 /* MY EXACT LOCATION keeps the light site text while it is on. Green text was hard to read on the map. */
 .gsa-locate [data-gsa-locate="exact"].is-on { color: #d7e6ea; border-color: #9fd4e2; background: rgba(8, 14, 20, 0.92); }
 .gsa-locate [data-gsa-locate="approx"].is-on { color: #ff6b6b; border-color: #e5484d; background: rgba(229, 72, 77, 0.16); }
+
+/* MOBILE: the Street View button joins the top-right stack under the search and
+   location buttons, so nothing covers the Cesium ion logo at the bottom left. */
+@media (max-width: 800px) {
+  .street-view,
+  body:has(#air-filters-toggle:not([hidden])) .street-view,
+  body:has(.feed-col.is-open) .street-view,
+  body:has(.feed-col.is-open):has(#air-filters-toggle:not([hidden])) .street-view {
+    top: 246px;
+    right: 8px;
+    bottom: auto;
+    left: auto;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 4px;
+    z-index: 5;
+  }
+  .cesium-viewer-geocoderContainer:focus-within ~ .gsa-locate ~ .street-view { display: none; }
+}

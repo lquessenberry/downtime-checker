@@ -600,17 +600,69 @@ async function setAllGraphics(on) {
 }
 
 function setSceneMode(mode) {
-  const scene = state.viewer && state.viewer.scene;
+  const viewer = state.viewer;
+  const scene = viewer && viewer.scene;
   if (!scene) return;
-  const target = mode === "2d" ? Cesium.SceneMode.SCENE2D : Cesium.SceneMode.SCENE3D;
+  const wanted = mode === "2d" ? "2d" : mode === "2.5d" ? "2.5d" : "3d";
+  const target = wanted === "2d"
+    ? Cesium.SceneMode.SCENE2D
+    : wanted === "2.5d"
+      ? Cesium.SceneMode.COLUMBUS_VIEW
+      : Cesium.SceneMode.SCENE3D;
   if (scene.mode !== target && scene.mode !== Cesium.SceneMode.MORPHING) {
-    if (mode === "2d") scene.morphTo2D(0.5);
+    if (wanted === "2d") scene.morphTo2D(0.5);
+    else if (wanted === "2.5d") {
+      columbusFocus = columbusScreenCenter(viewer);
+      // Instant switch: the animated morph pulls the camera out to a world view at 0,0.
+      scene.morphToColumbusView(0);
+    }
     else scene.morphTo3D(0.5);
   }
-  document.getElementById("mode-3d").classList.toggle("on", mode !== "2d");
-  document.getElementById("mode-3d").setAttribute("aria-pressed", mode !== "2d" ? "true" : "false");
-  document.getElementById("mode-2d").classList.toggle("on", mode === "2d");
-  document.getElementById("mode-2d").setAttribute("aria-pressed", mode === "2d" ? "true" : "false");
+  syncSceneModeButtons(wanted);
+}
+
+// VIEW panel: 3D globe, 2.5D Columbus View (tilted flat map), 2D flat map.
+function syncSceneModeButtons(mode) {
+  for (const [id, value] of [["mode-3d", "3d"], ["mode-25d", "2.5d"], ["mode-2d", "2d"]]) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const on = mode === value;
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+
+// Ground spot at the middle of the screen (lat/lon) plus the camera height, saved
+// before switching into Columbus View so the tilted view stays over the same place.
+let columbusFocus = null;
+function columbusScreenCenter(viewer) {
+  const camera = viewer.camera;
+  const canvas = viewer.scene.canvas;
+  const ellipsoid = viewer.scene.globe.ellipsoid;
+  const center = new Cesium.Cartesian2(canvas.clientWidth * 0.5, canvas.clientHeight * 0.5);
+  let picked = null;
+  try { picked = camera.pickEllipsoid(center, ellipsoid); } catch (error) { picked = null; }
+  const ground = picked ? Cesium.Cartographic.fromCartesian(picked, ellipsoid) : null;
+  const here = camera.positionCartographic;
+  const height = here && Number.isFinite(here.height) ? here.height : 4000000;
+  if (ground) return { longitude: ground.longitude, latitude: ground.latitude, height };
+  if (here && viewer.scene.mode === Cesium.SceneMode.SCENE3D) {
+    return { longitude: here.longitude, latitude: here.latitude, height };
+  }
+  return null;
+}
+
+// In Columbus View, tilt the camera so the flat map is seen in perspective
+// (about 45 degrees down) over the saved spot.
+function frameColumbusView(viewer) {
+  if (!viewer || viewer.scene.mode !== Cesium.SceneMode.COLUMBUS_VIEW) return;
+  const focus = columbusFocus;
+  columbusFocus = null;
+  if (!focus) return;
+  const target = Cesium.Cartesian3.fromRadians(focus.longitude, focus.latitude, 0);
+  const range = Math.min(Math.max(focus.height * 1.3, 300), 18000000);
+  viewer.camera.lookAt(target, new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-45), range));
+  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
 }
 
 function setViewOpen(open) {
@@ -737,6 +789,9 @@ async function startGlobe() {
   viewer.selectedEntityChanged.addEventListener(kickRender);
   viewer.scene.preRender.addEventListener(cullAircraftHorizon);
   viewer.scene.preRender.addEventListener(keepFlatMapIntact);
+  viewer.scene.morphComplete.addEventListener(() => {
+    if (viewer.scene.mode === Cesium.SceneMode.COLUMBUS_VIEW) frameColumbusView(viewer);
+  });
   viewer.scene.preRender.addEventListener(placeCreditBehindGlobe);
   viewer.camera.moveEnd.addEventListener(() => {
     if (state.layers.ships) scheduleShips();
@@ -2910,6 +2965,7 @@ function hookUi() {
   });
   document.getElementById("ac-close").addEventListener("click", closeAircraft);
   document.getElementById("mode-3d").addEventListener("click", () => setSceneMode("3d"));
+  document.getElementById("mode-25d").addEventListener("click", () => setSceneMode("2.5d"));
   document.getElementById("mode-2d").addEventListener("click", () => setSceneMode("2d"));
   document.getElementById("basemap").addEventListener("change", (event) => {
     applyBasemap(event.target.value);
