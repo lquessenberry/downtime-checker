@@ -5151,6 +5151,11 @@ async function loadAdsbIcons() {
   return state.adsbIcons;
 }
 
+// Shared with the COMMUNITY FEED category so shared-feed aircraft draw the same icon.
+window.gsEnsureAircraftIcons = loadAdsbIcons;
+window.gsAircraftIconsReady = () => Boolean(state.adsbIcons);
+window.gsAircraftIcon = (point) => (state.adsbIcons ? aircraftIcon(point || {}) : null);
+
 function spriteIndex(point) {
   const meta = state.adsbIcons.meta;
   const type = String(point.t || "").toUpperCase();
