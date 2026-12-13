@@ -30,7 +30,7 @@
   </header>
 
   {% if top %}
-    <aside class="gs-ad" id="{{ top.id }}" data-gs-ad-slot="top"{% if top.live %} data-gs-ad-client="{{ top.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+    <aside class="gs-ad{% if top.live %} gs-ad--live{% endif %}" id="{{ top.id }}" data-gs-ad-slot="top"{% if top.live %} data-gs-ad-client="{{ top.client }}" style="min-height: {{ top.height }}px"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}">{{ top.html }}</aside>
   {% endif %}
 
   {% if tool.embed %}
@@ -57,7 +57,7 @@
   {% endif %}
 
   {% if middle %}
-    <aside class="gs-ad" id="{{ middle.id }}" data-gs-ad-slot="middle"{% if middle.live %} data-gs-ad-client="{{ middle.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+    <aside class="gs-ad{% if middle.live %} gs-ad--live{% endif %}" id="{{ middle.id }}" data-gs-ad-slot="middle"{% if middle.live %} data-gs-ad-client="{{ middle.client }}" style="min-height: {{ middle.height }}px"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}">{{ middle.html }}</aside>
   {% endif %}
 
   {% if tool.faq %}
@@ -107,7 +107,7 @@
   {% endif %}
 
   {% if bottom %}
-    <aside class="gs-ad" id="{{ bottom.id }}" data-gs-ad-slot="bottom"{% if bottom.live %} data-gs-ad-client="{{ bottom.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+    <aside class="gs-ad{% if bottom.live %} gs-ad--live{% endif %}" id="{{ bottom.id }}" data-gs-ad-slot="bottom"{% if bottom.live %} data-gs-ad-client="{{ bottom.client }}" style="min-height: {{ bottom.height }}px"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}">{{ bottom.html }}</aside>
   {% endif %}
 
   {% if tool.credits %}

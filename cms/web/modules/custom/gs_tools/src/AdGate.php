@@ -50,6 +50,11 @@ final class AdGate {
    * @return list<array{id: string, name: string, live: bool, client: string}>
    */
   public function slots(string $page): array {
+    // With gs_ads on, its gate is the single decider (allowlist, exclusions,
+    // env switch, publisher id, consent). This class keeps the Member check.
+    if (\Drupal::hasService('gs_ads.gate')) {
+      return \Drupal::service('gs_ads.gate')->slots($page);
+    }
     if ($this->isAdFree()) {
       return [];
     }

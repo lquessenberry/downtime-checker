@@ -1,0 +1,140 @@
+updated: '2026-12-13'
+pages:
+  privacy:
+    title: 'Privacy policy'
+    description: 'What [site_name] collects, the cookies it and Google use for ads, and how to opt out of personalized ads.'
+    body: |
+      [site_name] shows world dangers by the numbers on a live globe. We try to collect as little as we can. This page says plainly what we collect, why, and the choices you have.
+
+      ## What we collect
+
+      - **If you just look around:** our servers keep standard request logs (IP address, browser, the page asked for, time) for security and to keep the site running. Logs are kept for a short time and are not sold.
+      - **If you give us your email:** we keep the address and the page you signed up from so we can send what you asked for. Every email has an unsubscribe link.
+      - **If you make an account or subscribe:** we keep your account details and plan. Card payments are handled by Stripe; we never see or store your full card number.
+      - **If you write to us:** we keep the message so we can answer it.
+
+      We do not sell your personal information.
+
+      ## Advertising and cookies
+
+      Some free pages may show ads served by Google AdSense. Paying members never see ads.
+
+      - Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.
+      - Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.
+      - You may opt out of personalized advertising by visiting [Google Ads Settings](https://adssettings.google.com). You can also opt out of some third-party vendors' use of cookies for personalized advertising at [aboutads.info](https://www.aboutads.info/choices/).
+      - Learn more in [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
+
+      Where the law requires it (for example in the EEA, the UK, Switzerland and some US states), you will be asked for consent or given a choice before personalized ads are shown. Non-personalized ads still use cookies for frequency capping, fraud prevention and measurement.
+
+      See the [cookie policy](/cookies) for the full list of cookies.
+
+      ## Services we use
+
+      We build on free and open-source software and open data first. To run the site we also use: Fly.io (hosting), Stripe (payments), Resend (email delivery) and, on some free pages, Google AdSense (ads). Each handles data under its own privacy policy.
+
+      ## Your choices and rights
+
+      You can ask us to show you, correct or delete the personal information we hold about you, and you can close your account at any time. Write to [contact_email]. Depending on where you live (for example under the GDPR or California law) you may have further rights, including the right to opt out of the sale or sharing of personal information. We do not sell it.
+
+      ## Children
+
+      [site_name] is not directed at children under 13 and we do not knowingly collect their information.
+
+      ## Changes
+
+      If this policy changes, we update the date at the top of this page.
+
+      ## Contact
+
+      Questions about privacy: [contact_email].[postal_address_line]
+  terms:
+    title: 'Terms of use'
+    description: 'The plain-language terms for using [site_name], its free tools and paid plans.'
+    body: |
+      These terms cover your use of [site_name], operated by [entity_name]. By using the site you agree to them.
+
+      ## Information, not advice
+
+      [site_name] puts public data about natural hazards, outages, conflict and other world dangers on one map. The data comes from public sources and can be late, incomplete or wrong. Simulators and estimators are schematic and for learning; they are not engineering, medical, legal or emergency advice. **In an emergency, follow official warnings and call your local emergency number.**
+
+      ## Free tools and accounts
+
+      You may use the free tools for personal, educational and professional research. Keep your account details safe and do not share your login. Do not try to break, overload or scrape the service in ways that harm other users, and do not use it for anything unlawful.
+
+      ## Paid plans
+
+      Paid plans renew until you cancel. You can cancel from your account or your receipt and keep access until the end of the paid period. Prices are shown before you pay.
+
+      ## Data and credits
+
+      Map data, imagery and feeds belong to their providers and are used under their licences, credited on the pages that use them. Open-source parts of [site_name] keep their own licences.
+
+      ## Ads
+
+      Some free pages may show ads. We do not control the content of third-party ads and are not responsible for advertisers' products.
+
+      ## No warranty
+
+      The service is provided "as is", without warranties of any kind. To the extent the law allows, [entity_name] is not liable for losses that come from using or relying on the site.
+
+      ## Changes
+
+      We may update these terms; the date at the top shows the latest version. Questions: [contact_email].
+  cookies:
+    title: 'Cookie policy'
+    description: 'The cookies [site_name] sets, the advertising cookies Google may set, and how to control them.'
+    body: |
+      Cookies are small files a website stores in your browser. Here is what [site_name] uses.
+
+      ## Strictly necessary
+
+      - **Session cookie** (only if you sign in): keeps you signed in. Deleted when you sign out or it expires.
+
+      ## Preferences
+
+      - Your color scheme and similar display choices are kept in your browser's local storage, not sent to us.
+
+      ## Advertising (only on some free pages, only when ads are on)
+
+      - Google and its partners may set cookies such as those used by Google AdSense to show ads, limit how often you see an ad, measure ads and prevent fraud. If you consent (or where consent is not required), these cookies may also be used for personalized ads.
+      - Paying members, account pages, landing pages and pages about nuclear weapons or disaster memorials never load ad cookies from us.
+      - Learn more in [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites). Opt out of personalized ads at [Google Ads Settings](https://adssettings.google.com).
+
+      ## Your choices
+
+      Where required, a consent message lets you accept or refuse advertising cookies, and you can change your choice later from the same message. You can also block or delete cookies in your browser settings; the site still works without advertising cookies.
+
+      Questions: [contact_email]. See also the [privacy policy](/privacy).
+  about:
+    title: 'About [site_name]'
+    description: '[site_name] shows world dangers by the numbers on one live globe, built on free and open-source software and open data.'
+    body: |
+      [site_name] shows world dangers by the numbers: earthquakes, storms, fires, floods, outages, air traffic, space weather and more, on one live 3D globe.
+
+      ## Free and open source first
+
+      We build on free and open-source software and open public data wherever we can, and we credit every source on the page that uses it. Free tools stay free to look around, with no sign-up.
+
+      ## What we are for
+
+      - Seeing what is happening near people and places you care about.
+      - Learning how hazards work, with schematic simulators and history you can explore.
+      - Helping households, teachers, radio operators, spotters and responders plan ahead.
+
+      ## How we pay for it
+
+      Members who subscribe keep the lights on and never see ads. Some free pages may show a small number of clearly marked ads. Pages about nuclear weapons, memorials and casualty-heavy history never show ads.
+
+      ## Get in touch
+
+      See the [contact page](/contact).
+  contact:
+    title: 'Contact'
+    description: 'How to reach the [site_name] team for questions, corrections, privacy requests and support.'
+    body: |
+      We read everything and answer as soon as we can.
+
+      - **Email:** [contact_email]
+      - **Help and support:** browse the [help center](/help) and [wiki](/wiki).
+      - **Corrections to map data:** tell us the page and what looks wrong; most data comes from public sources, which we credit on each page.
+      - **Privacy requests:** email us with "Privacy" in the subject. See the [privacy policy](/privacy).

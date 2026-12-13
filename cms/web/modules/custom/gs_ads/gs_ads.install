@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * gs_ads install: nothing to migrate; ads stay off.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function gs_ads_install(): void {
+  // Ads stay off: ads_enabled is FALSE in config and GS_ADS_ENABLED must also be "1".
+  \Drupal::service('router.builder')->setRebuildNeeded();
+}
+
+/**
+ * Implements hook_requirements().
+ */
+function gs_ads_requirements(string $phase): array {
+  if ($phase !== 'runtime') {
+    return [];
+  }
+  $gate = \Drupal::service('gs_ads.gate');
+  $state = $gate->enabled() ? 'on' : 'off';
+  return ['gs_ads' => [
+    'title' => t('Global Status ads'),
+    'value' => t('Ads @state; publisher id @pub; consent @c', ['@state' => $state, '@pub' => $gate->publisherId() ?: 'not set', '@c' => $gate->consentReady('/tools') ? 'ready' : 'not ready (ads cannot load)']),
+    'severity' => REQUIREMENT_INFO,
+  ]];
+}

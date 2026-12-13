@@ -1,0 +1,8 @@
+gs_ads.settings_tab:
+  title: 'Ads'
+  route_name: gs_ads.settings
+  base_route: gs_ads.settings
+gs_ads.pages_tab:
+  title: 'Legal pages'
+  route_name: gs_ads.pages
+  base_route: gs_ads.settings

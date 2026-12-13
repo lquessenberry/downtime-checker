@@ -1,0 +1,85 @@
+gs_ads.settings:
+  type: config_object
+  label: 'Global Status ads settings'
+  mapping:
+    ads_enabled:
+      type: boolean
+      label: 'Ads enabled (also needs GS_ADS_ENABLED=1)'
+    publisher_id:
+      type: string
+      label: 'AdSense publisher id'
+    consent_mode:
+      type: string
+      label: 'Consent mode'
+    allow_history_demos:
+      type: boolean
+      label: 'Allow ads on /demo/history-* pages'
+    slots:
+      type: sequence
+      label: 'Manual ad slots'
+      sequence:
+        type: mapping
+        mapping:
+          slot_id:
+            type: string
+            label: 'Ad unit slot id'
+          height:
+            type: integer
+            label: 'Reserved height (px)'
+    allow_paths:
+      type: sequence
+      label: 'Allowed paths'
+      sequence:
+        type: string
+    exclude_paths:
+      type: sequence
+      label: 'Excluded paths'
+      sequence:
+        type: string
+    sensitive_words:
+      type: sequence
+      label: 'Sensitive words (any path containing one never shows ads)'
+      sequence:
+        type: string
+    site_name:
+      type: label
+      label: 'Site name'
+    contact_email:
+      type: email
+      label: 'Public contact email'
+    contact_email_confirmed:
+      type: boolean
+      label: 'Contact email confirmed'
+    legal_entity_name:
+      type: string
+      label: 'Legal entity name'
+    postal_address:
+      type: string
+      label: 'Postal address'
+    todo:
+      type: sequence
+      label: 'Owner to-dos (never shown publicly)'
+      sequence:
+        type: string
+gs_ads.pages:
+  type: config_object
+  label: 'Global Status legal and trust pages'
+  mapping:
+    updated:
+      type: string
+      label: 'Last updated date'
+    pages:
+      type: sequence
+      label: 'Pages'
+      sequence:
+        type: mapping
+        mapping:
+          title:
+            type: label
+            label: 'Title'
+          description:
+            type: text
+            label: 'Search description'
+          body:
+            type: text
+            label: 'Body (Markdown)'
