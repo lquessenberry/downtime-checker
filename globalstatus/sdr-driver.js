@@ -128,12 +128,23 @@
       await this.vout(HR.SAMPLE_RATE_SET, 0, 0, b.buffer);
       let bw = HR_FILTERS[0];
       for (const f of HR_FILTERS) if (f <= sps * 0.75) bw = f;
-      await this.vout(HR.BASEBAND_FILTER_BANDWIDTH_SET, bw & 0xffff, bw >>> 16);
+      this.bw = 0;
+      await this.setBaseband(bw);
       this.rate = sps;
+    }
+    async setBaseband(hz) { // MAX2837 baseband filter, nearest supported width at or below hz
+      let bw = HR_FILTERS[0];
+      for (const f of HR_FILTERS) if (f <= hz) bw = f;
+      if (bw === this.bw) return;
+      await this.vout(HR.BASEBAND_FILTER_BANDWIDTH_SET, bw & 0xffff, bw >>> 16);
+      this.bw = bw;
     }
     async setGain(pct) { // 0..100 -> LNA 0..40 dB (8 dB steps) + VGA 0..62 dB (2 dB steps)
       const p = Math.max(0, Math.min(100, pct)) / 100;
-      const lna = Math.round((p * 40) / 8) * 8, vga = Math.round((p * 62) / 2) * 2;
+      await this.setGainDb(Math.round((p * 40) / 8) * 8, Math.round((p * 62) / 2) * 2);
+    }
+    async setGainDb(lna, vga) { // LNA 0..40 dB in 8 dB steps, VGA 0..62 dB in 2 dB steps
+      lna = Math.max(0, Math.min(40, Math.round(lna / 8) * 8)); vga = Math.max(0, Math.min(62, Math.round(vga / 2) * 2));
       await this.vin(HR.SET_LNA_GAIN, 0, lna, 1);
       await this.vin(HR.SET_VGA_GAIN, 0, vga, 1);
       this.lna = lna; this.vga = vga;

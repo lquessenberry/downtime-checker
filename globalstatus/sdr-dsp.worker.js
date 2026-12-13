@@ -28,7 +28,7 @@ const S = {
   ref: null, // receiver lat/lon for local CPR
   band: "fm",
 };
-const H = { samples: 0, transfers: 0, dropped: 0, rmsAcc: 0, rmsN: 0, iqRMS: 0, packets: { adsb: 0, ais: 0, aprs: 0, sonde: 0, pager: 0, device: 0 }, crcFail: 0 };
+const H = { samples: 0, transfers: 0, dropped: 0, rmsAcc: 0, rmsN: 0, iqRMS: 0, preambles: 0, packets: { adsb: 0, ais: 0, aprs: 0, sonde: 0, pager: 0, device: 0 }, crcFail: 0 };
 
 // ------------------------------------------------------------------ bands
 // Which decoders run is decided only by where the radio is tuned (one radio, one band).
@@ -376,6 +376,7 @@ function adsbBlock(iq, n) {
     const high = (m0 + m2 + m7 + m9) / 4;
     if (high < floor * 3) continue;
     if (m[i + 4] > high / 2 || m[i + 5] > high / 2 || m[i + 11] > high / 2 || m[i + 12] > high / 2 || m[i + 13] > high / 2) continue;
+    H.preambles += 1;
     bytes.fill(0);
     for (let b = 0; b < 112; b += 1) {
       const a = m[i + 16 + 2 * b], c = m[i + 17 + 2 * b];
@@ -924,7 +925,7 @@ function onIQ(buf, fmt) {
 function health() {
   H.iqRMS = H.rmsN ? Math.sqrt(H.rmsAcc / H.rmsN) : 0;
   H.rmsAcc = 0; H.rmsN = 0;
-  post({ t: "health", h: { iqRMS: H.iqRMS, rate: S.rate, samples: H.samples, transfers: H.transfers, dropped: H.dropped, packets: Object.assign({}, H.packets), crcFail: H.crcFail, band: S.band, tuned: S.tuned, center: S.center } });
+  post({ t: "health", h: { iqRMS: H.iqRMS, rate: S.rate, samples: H.samples, transfers: H.transfers, dropped: H.dropped, packets: Object.assign({}, H.packets), crcFail: H.crcFail, preambles: H.preambles, band: S.band, tuned: S.tuned, center: S.center } });
   if (CAP.on || CAP.bytes) post({ t: "cap", on: CAP.on, bytes: CAP.bytes, secs: CAP.bytes / 2 / (CAP.rate || S.rate) });
 }
 
