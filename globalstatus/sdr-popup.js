@@ -19,7 +19,7 @@
  */
 (function (root) {
   "use strict";
-  const V = "20261128u";
+  const V = "20261213z5";
   const D = () => root.GsaSdrDriver;
   const L = () => root.GsaSdrLayers;
 
@@ -147,6 +147,34 @@
       `<p class="gsr-bar-msg" data-mesh-msg hidden></p>` +
       `</div>`;
   }
+  // Live ADS-B receiver line (shown while LOCAL ADS-B AIRCRAFT is on and a radio is connected).
+  const ADSB_STAT_HTML = '<p class="gsr-note gsr-adsbstat" data-sdr-ui data-sdr-adsbstat role="status" aria-live="off" hidden></p>';
+  function adsbStatText() {
+    if (!st.layers.adsb || !st.dev) return "";
+    if (bandOf(st.tuned) !== "adsb") return "ADS-B: paused · radio is on " + mhz(st.tuned) + " MHz for another layer or the Workbench";
+    const a = st.adsbStat;
+    if (!a || !a.ready) return "ADS-B: 1090.000 MHz · starting…";
+    if (!a.flowing) return "ADS-B: 1090.000 MHz · no samples arriving from the radio";
+    const now = Date.now(), ttl = BYKEY.adsb.ttl;
+    let heard = 0, onMap = 0;
+    for (const t of st.targets.adsb.values()) if (now - t.seen <= ttl) { heard += 1; if (Number.isFinite(t.lat)) onMap += 1; }
+    return "ADS-B: 1090.000 MHz · signal " + a.dbfs + " dBFS · " + a.pre + " preambles/s · " + a.ok + " valid msgs/s (CRC ok) · " + a.bad + " CRC fails/s · " + heard + " aircraft heard, " + onMap + " on map";
+  }
+  function onAdsbHealth(h) {
+    const now = Date.now(), a = st.adsbStat || (st.adsbStat = { at: 0 });
+    if (!h || h.band !== "adsb") { a.at = 0; a.ready = false; return; }
+    if (!a.at) { Object.assign(a, { at: now, pre0: h.preambles || 0, ok0: h.packets.adsb || 0, bad0: h.crcFail || 0, tr0: h.transfers, ready: false }); return; }
+    const dt = (now - a.at) / 1000;
+    if (dt < 1) return;
+    a.pre = Math.round(((h.preambles || 0) - a.pre0) / dt); a.ok = Math.round(((h.packets.adsb || 0) - a.ok0) / dt); a.bad = Math.round(((h.crcFail || 0) - a.bad0) / dt);
+    a.flowing = h.transfers > a.tr0;
+    a.dbfs = h.iqRMS > 0 ? Math.round(20 * Math.log10(h.iqRMS)) : -99;
+    Object.assign(a, { at: now, pre0: h.preambles || 0, ok0: h.packets.adsb || 0, bad0: h.crcFail || 0, tr0: h.transfers, ready: true });
+  }
+  function renderAdsbStat() {
+    const text = adsbStatText();
+    for (const n of document.querySelectorAll("[data-sdr-adsbstat]")) { n.hidden = !text; if (n.textContent !== text) n.textContent = text; }
+  }
   function pickerHtml() {
     const rows = LAYERS.map((l) => {
       const button = `<button type="button" class="welcome-xl gsr-layer" data-welcome-sdr="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
@@ -154,7 +182,7 @@
         `<span class="switch" aria-hidden="true"></span></button>`;
       return button;
     }).join("");
-    return barHtml("picker") + myDevHtml("picker") + rows +
+    return barHtml("picker") + myDevHtml("picker") + rows + ADSB_STAT_HTML +
       `<p class="gsr-note" data-sdr-ui data-sdr-bandnote>One radio hears one band at a time. The layer you switch on last is tuned; the others keep their pins and show PAUSED.</p>` +
       `<p class="gsr-note gsr-compare" data-sdr-ui>Keep LIVE AIR TRAFFIC, GLOBAL MARITIME TRAFFIC and GLOBAL MESH NODES on as well to compare what the internet reports with what your own antenna hears.</p>`;
   }
@@ -163,7 +191,7 @@
       `<button type="button" class="layer gsr-rail-layer" data-sdr-toggle="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
       `<span class="layer-name"><span class="swatch" style="background:${l.sw}"></span> ${esc(l.name)}</span>` +
       `<span class="layer-meta"><em data-sdr-count="${l.key}">—</em><span class="switch" aria-hidden="true"></span></span></button>`).join("");
-    return barHtml("rail") + myDevHtml("rail") + rows + `<p class="sw-note gsr-note" data-sdr-ui data-sdr-bandnote></p>`;
+    return barHtml("rail") + myDevHtml("rail") + rows + ADSB_STAT_HTML + `<p class="sw-note gsr-note" data-sdr-ui data-sdr-bandnote></p>`;
   }
   function buildRail() {
     const g = document.getElementById("group-sdr");
@@ -235,6 +263,7 @@
       setText(`[data-sdr-count="${l.key}"]`, countText(l.key));
     }
     setText("[data-sdr-bandnote]", bandNote());
+    renderAdsbStat();
     renderMyDevices();
     renderMeshBar();
     if (root.gsSyncLayerGroups) root.gsSyncLayerGroups();
@@ -351,7 +380,11 @@
     if (!opts.fromLayer) st.tunerHz = hz;
     if (dev) {
       try {
-        await serial(async () => { if (st.rate !== rate) await dev.setSampleRate(rate); await dev.setFrequency(center); });
+        await serial(async () => {
+          if (st.rate !== rate) await dev.setSampleRate(rate);
+          await dev.setFrequency(center);
+          if (dev.kind === "hackrf") await hackrfBandProfile(dev, band, rate);
+        });
       } catch (e) { addLog("Tune failed: " + D().friendlyError(e, dev.kind)); }
     }
     st.rate = rate; st.center = center;
@@ -359,6 +392,15 @@
     if (!opts.quiet || prevBand !== band) addLog(`Tuned ${mhz(hz)} MHz (${band.toUpperCase()}) · ${st.mode}`);
     render();
     renderTuner();
+  }
+  // HackRF on 1090/978 MHz starts from what the PortaPack Mayhem ADS-B RX app uses: 2 MS/s,
+  // 2.5 MHz baseband filter, LNA 32, VGA 32, RF amp ON (about +14 dB). Moving the gain slider
+  // while there overrides LNA/VGA; every other band goes back to the slider gain, amp off.
+  async function hackrfBandProfile(dev, band, rate) {
+    const air = band === "adsb" || band === "uat";
+    if (dev.setBaseband) { let bw = 1750000; for (const f of [1750000, 2500000, 3500000, 5000000, 5500000, 6000000, 7000000, 8000000, 9000000, 10000000]) if (f <= rate * 0.75) bw = f; await dev.setBaseband(air ? 2500000 : bw); }
+    if (dev.setGainDb) { if (air && !st.airGainTouched) await dev.setGainDb(32, 32); else if (dev.airGain) await dev.setGain(st.gain); dev.airGain = air && !st.airGainTouched; }
+    if (dev.setAmp) await dev.setAmp(air);
   }
   function focusLayer() {
     for (let i = st.order.length - 1; i >= 0; i -= 1) { const l = BYKEY[st.order[i]]; if (l && l.tune && st.layers[l.key] && !(l.key === "mesh" && st.mesh.dev)) return l; }
@@ -463,7 +505,7 @@
       case "burst": st.bursts.unshift({ t: nowTime(), at: Date.now(), runs: m.runs || [], label: plain(m.label), rssi: m.rssi, freq: st.tuned }); if (st.bursts.length > 30) st.bursts.length = 30; if (st.wbOpen && st.tab === "spectrum") renderSpectrumTab(); break;
       case "act": st.act = m.list || []; st.actFloor = m.floor; if (st.wbOpen && st.tab === "spectrum") renderSpectrumTab(); break;
       case "atsc": if (m.msg && m.msg.on) { st.atsc[m.msg.channel || mhz(m.msg.freq)] = Object.assign({ t: nowTime(), at: Date.now() }, m.msg); if (st.wbOpen && st.tab === "trains") renderTrains(); } break;
-      case "health": st.health = m.h; if (st.wbOpen && st.tab === "log") renderLog(); break;
+      case "health": st.health = m.h; onAdsbHealth(m.h); renderAdsbStat(); if (st.wbOpen && st.tab === "log") renderLog(); break;
       case "cap": st.cap = { on: m.on, bytes: m.bytes, secs: m.secs }; if (st.wbOpen && st.tab === "capture") renderCapture(); break;
       case "capdata": saveCapture(m); break;
       case "log": addLog(m.text); break;
@@ -837,13 +879,23 @@
     buf.copyToChannel(m.pcm, 0);
     const src = ac.createBufferSource();
     src.buffer = buf; src.connect(ac.destination);
+    if (!st.audioSrcs) st.audioSrcs = new Set();
+    st.audioSrcs.add(src);
+    src.onended = () => { st.audioSrcs.delete(src); try { src.disconnect(); } catch (e) { /* gone */ } };
     const now = ac.currentTime;
     if (st.audioNext < now + 0.05 || st.audioNext > now + 0.6) st.audioNext = now + 0.12;
     src.start(st.audioNext);
     st.audioNext += buf.duration;
   }
+  function stopAudio() { // silence now: drop every queued buffer and park the AudioContext
+    if (st.audioSrcs) for (const src of st.audioSrcs) { try { src.onended = null; src.stop(); src.disconnect(); } catch (e) { /* already ended */ } }
+    if (st.audioSrcs) st.audioSrcs.clear();
+    st.audioNext = 0;
+    if (st.audio && st.audio.state === "running") st.audio.suspend().catch(() => {});
+  }
   function setMuted(on) {
     st.muted = on;
+    if (on) stopAudio();
     if (!on) { const ac = ensureAudio(); if (ac && ac.state === "suspended") ac.resume(); }
     config();
     renderTuner();
@@ -904,7 +956,20 @@
     showTab(tab || st.tab);
     renderWorkbench();
   }
-  function closeWorkbench() { st.wbOpen = false; st.scan = false; if (st.wb) st.wb.hidden = true; document.body.classList.remove("sdr-wb-open"); }
+  function closeWorkbench() {
+    const wasOpen = st.wbOpen;
+    st.wbOpen = false; st.scan = false; if (st.wb) st.wb.hidden = true; document.body.classList.remove("sdr-wb-open");
+    if (!wasOpen) return;
+    // Closing the Workbench ends what it was doing (audio, sweeps) but keeps the radio connected
+    // and hands it back to the map layers that are switched on (e.g. 1090 MHz for LOCAL ADS-B AIRCRAFT).
+    if (st.sweep && st.sweep.on) st.sweep.on = false;
+    if (!st.muted) setMuted(true); else stopAudio();
+    const focus = focusLayer();
+    if (st.dev && focus && (st.tuned !== focus.tune || st.mode !== focus.mode)) {
+      addLog("Workbench closed: radio back on " + focus.name + " (" + mhz(focus.tune) + " MHz)");
+      tune(focus.tune, { mode: focus.mode, fromLayer: true });
+    }
+  }
   function showTab(tab) {
     st.tab = tab;
     if (!st.wb) return;
@@ -1075,7 +1140,7 @@
   function onWbInput(e) {
     const t = e.target;
     if (t.matches("[data-gsr-sq]")) { st.squelch = Number(t.value); config(); renderTuner(); }
-    else if (t.matches("[data-gsr-gain]")) { st.gain = Number(t.value); st.wb.querySelector("[data-gsr-gv]").textContent = st.gain + "%"; clearTimeout(st.gainTimer); st.gainTimer = setTimeout(applyGain, 120); }
+    else if (t.matches("[data-gsr-gain]")) { st.gain = Number(t.value); if (st.dev && st.dev.airGain) { st.airGainTouched = true; st.dev.airGain = false; } st.wb.querySelector("[data-gsr-gv]").textContent = st.gain + "%"; clearTimeout(st.gainTimer); st.gainTimer = setTimeout(applyGain, 120); }
     else if (t.matches("[data-gsr-pagerfilter]")) { st.pagerFilter = t.value; renderPagers(true); }
     else if (t.matches("[data-mesh-chat-text]")) { st.mesh.chat.text = t.value; meshChatMeta(); }
   }
