@@ -101,6 +101,7 @@
       await this.setTransceiverMode(MODE_OFF);
       await this.setBiasT(false); // always off on connect
       await this.vout(HR.AMP_ENABLE, 0, 0); // front-end RF amp off
+      this.amp = false;
       return this;
     }
     vin(request, value, index, len) {
@@ -135,7 +136,17 @@
       const lna = Math.round((p * 40) / 8) * 8, vga = Math.round((p * 62) / 2) * 2;
       await this.vin(HR.SET_LNA_GAIN, 0, lna, 1);
       await this.vin(HR.SET_VGA_GAIN, 0, vga, 1);
-      this.gainText = "LNA " + lna + " · VGA " + vga + " dB";
+      this.lna = lna; this.vga = vga;
+      this.gainText = "LNA " + lna + " · VGA " + vga + " dB" + (this.amp ? " · AMP +14 dB" : "");
+    }
+    // Front-end RF amplifier (receive LNA, about +14 dB). Used on 1090/978 MHz where aircraft
+    // replies are weak, the same as dump1090 and the PortaPack ADS-B app; off everywhere else.
+    async setAmp(on) {
+      on = Boolean(on);
+      if (on === Boolean(this.amp)) return;
+      await this.vout(HR.AMP_ENABLE, on ? 1 : 0, 0);
+      this.amp = on;
+      if (this.gainText) this.gainText = "LNA " + this.lna + " · VGA " + this.vga + " dB" + (on ? " · AMP +14 dB" : "");
     }
     async setBiasT(on) { await this.vout(HR.ANTENNA_ENABLE, on ? 1 : 0, 0); this.biasT = Boolean(on); }
     async start(onData, onDrop) { await this.setTransceiverMode(MODE_RX); bulkLoop(this, 1, 262144, 4, onData, onDrop); }

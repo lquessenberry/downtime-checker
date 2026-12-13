@@ -19,7 +19,7 @@
  */
 (function (root) {
   "use strict";
-  const V = "20261127meshwb1";
+  const V = "20261213hr1";
   const D = () => root.GsaSdrDriver;
   const L = () => root.GsaSdrLayers;
 
@@ -351,7 +351,7 @@
     if (!opts.fromLayer) st.tunerHz = hz;
     if (dev) {
       try {
-        await serial(async () => { if (st.rate !== rate) await dev.setSampleRate(rate); await dev.setFrequency(center); });
+        await serial(async () => { if (st.rate !== rate) await dev.setSampleRate(rate); await dev.setFrequency(center); if (dev.setAmp) await dev.setAmp(band === "adsb" || band === "uat"); });
       } catch (e) { addLog("Tune failed: " + D().friendlyError(e, dev.kind)); }
     }
     st.rate = rate; st.center = center;
@@ -837,13 +837,23 @@
     buf.copyToChannel(m.pcm, 0);
     const src = ac.createBufferSource();
     src.buffer = buf; src.connect(ac.destination);
+    if (!st.audioSrcs) st.audioSrcs = new Set();
+    st.audioSrcs.add(src);
+    src.onended = () => { st.audioSrcs.delete(src); try { src.disconnect(); } catch (e) { /* gone */ } };
     const now = ac.currentTime;
     if (st.audioNext < now + 0.05 || st.audioNext > now + 0.6) st.audioNext = now + 0.12;
     src.start(st.audioNext);
     st.audioNext += buf.duration;
   }
+  function stopAudio() { // silence now: drop every queued buffer and park the AudioContext
+    if (st.audioSrcs) for (const src of st.audioSrcs) { try { src.onended = null; src.stop(); src.disconnect(); } catch (e) { /* already ended */ } }
+    if (st.audioSrcs) st.audioSrcs.clear();
+    st.audioNext = 0;
+    if (st.audio && st.audio.state === "running") st.audio.suspend().catch(() => {});
+  }
   function setMuted(on) {
     st.muted = on;
+    if (on) stopAudio();
     if (!on) { const ac = ensureAudio(); if (ac && ac.state === "suspended") ac.resume(); }
     config();
     renderTuner();
@@ -904,7 +914,20 @@
     showTab(tab || st.tab);
     renderWorkbench();
   }
-  function closeWorkbench() { st.wbOpen = false; st.scan = false; if (st.wb) st.wb.hidden = true; document.body.classList.remove("sdr-wb-open"); }
+  function closeWorkbench() {
+    const wasOpen = st.wbOpen;
+    st.wbOpen = false; st.scan = false; if (st.wb) st.wb.hidden = true; document.body.classList.remove("sdr-wb-open");
+    if (!wasOpen) return;
+    // Closing the Workbench ends what it was doing (audio, sweeps) but keeps the radio connected
+    // and hands it back to the map layers that are switched on (e.g. 1090 MHz for LOCAL ADS-B AIRCRAFT).
+    if (st.sweep && st.sweep.on) st.sweep.on = false;
+    if (!st.muted) setMuted(true); else stopAudio();
+    const focus = focusLayer();
+    if (st.dev && focus && (st.tuned !== focus.tune || st.mode !== focus.mode)) {
+      addLog("Workbench closed: radio back on " + focus.name + " (" + mhz(focus.tune) + " MHz)");
+      tune(focus.tune, { mode: focus.mode, fromLayer: true });
+    }
+  }
   function showTab(tab) {
     st.tab = tab;
     if (!st.wb) return;

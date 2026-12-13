@@ -339,23 +339,42 @@ function decodeModeS(bytes) {
 }
 
 // Preamble + PPM bit detector on magnitude at 2 MS/s.
-const adsb = { tail: new Float32Array(0), mag: new Float32Array(0) };
+// The radio's DC offset is removed first (a HackRF tuned straight onto 1090 MHz has a strong
+// DC spike that, added to weak replies, wipes out the pulse shape), and the trigger level is
+// taken from the noise floor (median power) rather than the block average, which busy skies
+// and strong nearby replies used to push above every other aircraft.
+const adsb = { tail: new Float32Array(0), mag: new Float32Array(0), dcI: 0, dcQ: 0, dcInit: false, pick: new Float32Array(0) };
+function adsbFloor(m, from, n) {
+  const step = n > 8192 ? Math.floor(n / 4096) : 1;
+  const cnt = Math.floor(n / step);
+  if (adsb.pick.length < cnt) adsb.pick = new Float32Array(cnt);
+  const a = adsb.pick.subarray(0, cnt);
+  for (let k = 0; k < cnt; k += 1) a[k] = m[from + k * step];
+  a.sort();
+  return a[cnt >> 1] / Math.LN2 + 1e-9; // median of exponential power -> mean noise power
+}
 function adsbBlock(iq, n) {
   const T = adsb.tail.length;
   const len = T + n;
   if (adsb.mag.length < len) adsb.mag = new Float32Array(Math.ceil(len * 1.25));
   const m = adsb.mag;
   m.set(adsb.tail, 0);
-  let sum = 0;
-  for (let i = 0; i < n; i += 1) { const r = iq[2 * i], q = iq[2 * i + 1]; const v = r * r + q * q; m[T + i] = v; sum += v; }
-  const floor = sum / n;
+  let si = 0, sq = 0;
+  for (let i = 0; i < n; i += 1) { si += iq[2 * i]; sq += iq[2 * i + 1]; }
+  if (n) {
+    if (!adsb.dcInit) { adsb.dcI = si / n; adsb.dcQ = sq / n; adsb.dcInit = true; }
+    else { adsb.dcI += (si / n - adsb.dcI) * 0.5; adsb.dcQ += (sq / n - adsb.dcQ) * 0.5; }
+  }
+  const dI = adsb.dcI, dQ = adsb.dcQ;
+  for (let i = 0; i < n; i += 1) { const r = iq[2 * i] - dI, q = iq[2 * i + 1] - dQ; m[T + i] = r * r + q * q; }
+  const floor = adsbFloor(m, T, n);
   const bytes = new Uint8Array(14);
   const end = len - 240;
   for (let i = 0; i < end; i += 1) {
     const m0 = m[i], m1 = m[i + 1], m2 = m[i + 2], m3 = m[i + 3], m7 = m[i + 7], m9 = m[i + 9];
     if (!(m0 > m1 && m1 < m2 && m2 > m3 && m3 < m0 && m[i + 4] < m0 && m[i + 5] < m0 && m[i + 6] < m0 && m7 > m[i + 8] && m[i + 8] < m9 && m9 > m[i + 6])) continue;
     const high = (m0 + m2 + m7 + m9) / 4;
-    if (high < floor * 6) continue;
+    if (high < floor * 3) continue;
     if (m[i + 4] > high / 2 || m[i + 5] > high / 2 || m[i + 11] > high / 2 || m[i + 12] > high / 2 || m[i + 13] > high / 2) continue;
     bytes.fill(0);
     for (let b = 0; b < 112; b += 1) {
@@ -917,7 +936,7 @@ self.onmessage = (ev) => {
   if (m.t === "config") {
     const retune = (m.rate != null && m.rate !== S.rate) || (m.center != null && m.center !== S.center) || (m.tuned != null && m.tuned !== S.tuned);
     for (const k of ["rate", "center", "tuned", "device", "mode", "audioOn", "squelch", "volume", "ref"]) if (m[k] !== undefined) S[k] = m[k];
-    if (retune || !P) { buildPipeline(); adsb.tail = new Float32Array(0); }
+    if (retune || !P) { buildPipeline(); adsb.tail = new Float32Array(0); adsb.dcInit = false; }
     return;
   }
   if (m.t === "cap") {
