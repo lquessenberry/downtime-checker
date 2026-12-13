@@ -101,6 +101,7 @@
       await this.setTransceiverMode(MODE_OFF);
       await this.setBiasT(false); // always off on connect
       await this.vout(HR.AMP_ENABLE, 0, 0); // front-end RF amp off
+      this.amp = false;
       return this;
     }
     vin(request, value, index, len) {
@@ -127,15 +128,36 @@
       await this.vout(HR.SAMPLE_RATE_SET, 0, 0, b.buffer);
       let bw = HR_FILTERS[0];
       for (const f of HR_FILTERS) if (f <= sps * 0.75) bw = f;
-      await this.vout(HR.BASEBAND_FILTER_BANDWIDTH_SET, bw & 0xffff, bw >>> 16);
+      this.bw = 0;
+      await this.setBaseband(bw);
       this.rate = sps;
+    }
+    async setBaseband(hz) { // MAX2837 baseband filter, nearest supported width at or below hz
+      let bw = HR_FILTERS[0];
+      for (const f of HR_FILTERS) if (f <= hz) bw = f;
+      if (bw === this.bw) return;
+      await this.vout(HR.BASEBAND_FILTER_BANDWIDTH_SET, bw & 0xffff, bw >>> 16);
+      this.bw = bw;
     }
     async setGain(pct) { // 0..100 -> LNA 0..40 dB (8 dB steps) + VGA 0..62 dB (2 dB steps)
       const p = Math.max(0, Math.min(100, pct)) / 100;
-      const lna = Math.round((p * 40) / 8) * 8, vga = Math.round((p * 62) / 2) * 2;
+      await this.setGainDb(Math.round((p * 40) / 8) * 8, Math.round((p * 62) / 2) * 2);
+    }
+    async setGainDb(lna, vga) { // LNA 0..40 dB in 8 dB steps, VGA 0..62 dB in 2 dB steps
+      lna = Math.max(0, Math.min(40, Math.round(lna / 8) * 8)); vga = Math.max(0, Math.min(62, Math.round(vga / 2) * 2));
       await this.vin(HR.SET_LNA_GAIN, 0, lna, 1);
       await this.vin(HR.SET_VGA_GAIN, 0, vga, 1);
-      this.gainText = "LNA " + lna + " · VGA " + vga + " dB";
+      this.lna = lna; this.vga = vga;
+      this.gainText = "LNA " + lna + " · VGA " + vga + " dB" + (this.amp ? " · AMP +14 dB" : "");
+    }
+    // Front-end RF amplifier (receive LNA, about +14 dB). Used on 1090/978 MHz where aircraft
+    // replies are weak, the same as dump1090 and the PortaPack ADS-B app; off everywhere else.
+    async setAmp(on) {
+      on = Boolean(on);
+      if (on === Boolean(this.amp)) return;
+      await this.vout(HR.AMP_ENABLE, on ? 1 : 0, 0);
+      this.amp = on;
+      if (this.gainText) this.gainText = "LNA " + this.lna + " · VGA " + this.vga + " dB" + (on ? " · AMP +14 dB" : "");
     }
     async setBiasT(on) { await this.vout(HR.ANTENNA_ENABLE, on ? 1 : 0, 0); this.biasT = Boolean(on); }
     async start(onData, onDrop) { await this.setTransceiverMode(MODE_RX); bulkLoop(this, 1, 262144, 4, onData, onDrop); }
