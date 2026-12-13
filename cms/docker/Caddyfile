@@ -7,13 +7,62 @@
 	}
 }
 
+(gs_app_proxy) {
+	reverse_proxy {env.GS_APP_UPSTREAM} {
+		header_up Cookie "(^|;\s*)S?SESS[0-9a-f]+=[^;]*" ""
+		header_up X-Forwarded-Host {host}
+		lb_try_duration 5s
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 30s
+		}
+	}
+}
+
 :{$PORT:8080} {
 	root * /app/web
 	encode zstd br gzip
 
-	# Liveness without PHP; /healthz.php checks the database too.
-	respond /healthz 200
+	# Liveness: /healthz.php checks the database too (Fly check). /healthz is
+	# the globe app's (proxied below), as on the app's own origin.
 
+	# ---- Single-origin front door (GS_APP_UPSTREAM set) -------------------
+	# The CMS owns /, marketing, tools, demos, wiki, personas, legal, pricing,
+	# /user/* and sign-in. The globe app (Fly app globalstatus-stage) is reached
+	# over Fly's private network: its HTML shell at /globe (globe-shell.php adds
+	# the back-to-site bar), its assets, /api/* (except the CMS export /api/v1/*),
+	# /cms/v1/*, /sw.js, the manifest and /healthz pass straight through, so
+	# ETag/304, Cache-Control and precompressed encodings stay the app's own.
+	# Drupal session cookies are never sent to the app.
+	@gsGlobeShell path /globe /globe/
+	handle @gsGlobeShell {
+		root * /app/docker/front
+		rewrite * /globe-shell.php
+		php
+	}
+	handle_path /gs-front/* {
+		root * /app/docker/front/assets
+		header Cache-Control "public, max-age=300"
+		file_server
+	}
+	@gsApp {
+		expression {env.GS_APP_UPSTREAM} != ""
+		path /healthz /sw.js /manifest.webmanifest /favicon.ico /favicon.png /favicon.svg /favicon-32.png /apple-touch-icon.png /icon-192.png /icon-512.png /layer-counts.json /ne-land-110m.json /start-satellite.mp4 /rag-search.html
+		path /api/* /cms/v1/* /assets/* /geo/* /icons/* /images/* /infra/* /layers-data/* /sims/* /sky/* /sounds/* /vendor/* /media/globalstatus-* /media/nuclear/*
+		not path /api/v1/*
+	}
+	# Root-level app scripts and styles (cesium.js, extra-layers.css, ...).
+	# Drupal never serves files at the web root, so these are always the app's.
+	@gsAppRoot {
+		expression {env.GS_APP_UPSTREAM} != ""
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsApp {
+		import gs_app_proxy
+	}
+	handle @gsAppRoot {
+		import gs_app_proxy
+	}
 	# Never serve code, config, dotfiles, installer/update scripts, or PHP from files.
 	@forbidden {
 		path /.* /*/.* *.yml *.twig *.module *.install *.inc *.theme *.profile *.engine *.po *.sql *.sh *.lock /composer.json

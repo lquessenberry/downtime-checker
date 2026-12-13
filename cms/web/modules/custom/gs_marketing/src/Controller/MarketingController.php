@@ -193,6 +193,10 @@ final class MarketingController extends ControllerBase {
         }
       }
     }
+    // Single-origin front door: the live globe is a public page of this site.
+    if (($globe = \Drupal\gs_marketing\Landing::globePath()) !== '') {
+      $add(Url::fromUserInput($globe));
+    }
     // Other modules (gs_tools) add their public pages here; entries above stay as they are.
     $this->moduleHandler()->alter('gs_marketing_sitemap', $urls);
     $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

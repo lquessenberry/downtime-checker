@@ -18,6 +18,10 @@ kill_timeout = '20s'
   DRUPAL_PRIVATE_PATH = '/data/private'
   DRUPAL_TRUSTED_HOSTS = '^globalstatus-cms-stage\.fly\.dev$'
   DRUPAL_RUN_UPDATES = '1'
+  # Single-origin front door (staging): the globe app over Fly's private network,
+  # linked from CMS CTAs/nav at /globe. Unset GS_APP_UPSTREAM to switch it off.
+  GS_APP_UPSTREAM = 'globalstatus-stage.internal:8080'
+  GS_GLOBE_PATH = '/globe'
   # Secrets set with `flyctl secrets set` (names only): DRUPAL_HASH_SALT, and DATABASE_URL if DB_DRIVER=pgsql.
 
 [http_service]

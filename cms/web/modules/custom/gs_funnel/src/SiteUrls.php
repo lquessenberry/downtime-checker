@@ -60,6 +60,11 @@ final class SiteUrls {
   }
 
   public function app(): string {
+    // Single-origin front door: the globe lives under this site (GS_GLOBE_PATH).
+    $path = trim((string) (getenv('GS_GLOBE_PATH') ?: ''));
+    if (preg_match('#^/[a-z0-9][a-z0-9/_-]*$#i', $path) && ($site = $this->site()) !== '') {
+      return $site . rtrim($path, '/');
+    }
     if ($this->modules->moduleExists('gs_marketing') && \Drupal::hasService('gs_marketing.landing')) {
       return rtrim((string) \Drupal::service('gs_marketing.landing')->appUrl(), '/');
     }

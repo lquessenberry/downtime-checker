@@ -292,7 +292,7 @@ final class DemoBuilder {
       '#first_poster' => $cfg['kind'] === 'tour' ? ($cfg['steps'][0]['poster'] ?? NULL) : NULL,
       '#cta' => $cta,
       '#landing' => $cfg['landing'],
-      '#app' => $this->landing->appUrl(),
+      '#app' => $this->landing->globeUrl(),
       '#related' => $this->related($slug),
       '#personas' => $personas,
       '#cache' => [

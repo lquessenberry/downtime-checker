@@ -53,6 +53,15 @@ final class AdsHooks {
     $legal = \Drupal::service('gs_ads.legal');
     $links = [];
     $labels = ['privacy' => t('Privacy'), 'terms' => t('Terms'), 'cookies' => t('Cookies'), 'about' => t('About'), 'contact' => t('Contact')];
+    // Single-origin front door: way into the globe and back home.
+    if (class_exists('\\Drupal\\gs_marketing\\Landing') && ($globe = \Drupal\gs_marketing\Landing::globePath()) !== '') {
+      $links[] = ['url' => Url::fromRoute('<front>')->toString(), 'label' => (string) t('Home'), 'key' => 'home'];
+      $links[] = ['url' => $globe, 'label' => (string) t('Live globe'), 'key' => 'globe'];
+      if (\Drupal::moduleHandler()->moduleExists('gs_billing')) {
+        $links[] = ['url' => Url::fromRoute('gs_billing.pricing')->toString(), 'label' => (string) t('Pricing'), 'key' => 'pricing'];
+      }
+      $links[] = ['url' => Url::fromRoute('user.login')->toString(), 'label' => (string) t('Sign in'), 'key' => 'signin'];
+    }
     foreach (Legal::PAGES as $p) {
       $links[] = ['url' => Url::fromRoute('gs_ads.page_' . $p)->toString(), 'label' => (string) $labels[$p], 'key' => $p];
     }

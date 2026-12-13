@@ -69,7 +69,7 @@ final class Landing {
       '#globe' => $globe,
       '#globe_origin' => $globe === '' ? '' : (string) preg_replace('#^(https?://[^/]+).*$#', '$1', $globe),
       '#zones' => $play ? $this->zones() : [],
-      '#app' => $this->appUrl(),
+      '#app' => $this->globeUrl(),
       '#plans' => $this->planCards($slug),
       '#play' => $play,
       '#play_url' => $play ? Url::fromRoute('gs_marketing.play')->toString() : '',
@@ -574,6 +574,23 @@ final class Landing {
       $url .= '#gs-shot=' . rawurlencode((string) json_encode($payload));
     }
     return $url;
+  }
+
+  /**
+   * Public link to the live globe for CTAs and nav. With GS_GLOBE_PATH set
+   * (single-origin front door, e.g. /globe) it is that same-origin path;
+   * otherwise the app's own URL. Embeds, preview and server fetches keep
+   * using appUrl().
+   */
+  public function globeUrl(): string {
+    $path = self::globePath();
+    return $path !== '' ? $path : $this->appUrl();
+  }
+
+  /** GS_GLOBE_PATH when it is a clean absolute path, else ''. */
+  public static function globePath(): string {
+    $path = trim((string) (getenv('GS_GLOBE_PATH') ?: ''));
+    return preg_match('#^/[a-z0-9][a-z0-9/_-]*$#i', $path) ? rtrim($path, '/') : '';
   }
 
   public function appUrl(): string {

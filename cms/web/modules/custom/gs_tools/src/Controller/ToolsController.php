@@ -58,7 +58,7 @@ final class ToolsController extends ControllerBase {
       '#intro' => (string) $cfg->get('index_intro'),
       '#groups' => $groups,
       '#ads' => $this->ads->slots('index'),
-      '#app' => \Drupal::service('gs_marketing.landing')->appUrl(),
+      '#app' => \Drupal::service('gs_marketing.landing')->globeUrl(),
     ];
     $this->decorate($build, $title, $desc, $self, FALSE, Schema::index(array_values(array_filter($all, static fn ($d) => !$d['noindex'])), (string) $cfg->get('index_title'), $desc, $self, $home), ['node_list:' . Tools::BUNDLE]);
     return $build;
