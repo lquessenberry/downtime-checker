@@ -15,7 +15,7 @@
  */
 (function (root) {
   "use strict";
-  const V = "20261128n";
+  const V = "20261213zz1";
   const COLOR = "#c084fc";
   const POLL_MS = 20000;
   const LAYERS = [
@@ -146,6 +146,50 @@
     };
   }
 
+  // Shared-feed aircraft use the same top-down aircraft icon as LIVE AIR TRAFFIC
+  // (heading-rotated, tinted the community purple) instead of a plain dot.
+  const AIRCRAFT_KINDS = { adsb: true, uat: true, acars: true };
+  let iconsRequested = false;
+  function requestIcons() {
+    if (iconsRequested || typeof root.gsEnsureAircraftIcons !== "function") return;
+    iconsRequested = true;
+    root.gsEnsureAircraftIcons().then(() => draw()).catch(() => { iconsRequested = false; });
+  }
+  function iconFor(p) {
+    if (!AIRCRAFT_KINDS[p.k] || typeof root.gsAircraftIcon !== "function") return null;
+    if (typeof root.gsAircraftIconsReady === "function" && !root.gsAircraftIconsReady()) { requestIcons(); return null; }
+    try { return root.gsAircraftIcon(p) || null; } catch (e) { return null; }
+  }
+  function markerFor(p, live, Cs) {
+    const image = iconFor(p);
+    if (image) {
+      return {
+        billboard: {
+          image,
+          color: Cs.Color.fromCssColorString(COLOR),
+          rotation: -Cs.Math.toRadians(Number(p.track) || 0),
+          width: 48,
+          height: 48,
+          sizeInMeters: false,
+          scale: 1,
+          disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          alignedAxis: Cs.Cartesian3.UNIT_Z,
+          verticalOrigin: Cs.VerticalOrigin.CENTER,
+          horizontalOrigin: Cs.HorizontalOrigin.CENTER,
+        },
+      };
+    }
+    return {
+      point: {
+        pixelSize: 10,
+        color: Cs.Color.fromCssColorString(COLOR),
+        outlineColor: Cs.Color.fromCssColorString("#0f172a"),
+        outlineWidth: 1,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+      },
+    };
+  }
+
   function ensureSource() {
     const viewer = st.viewerFn && st.viewerFn();
     const Cs = root.Cesium;
@@ -169,13 +213,7 @@
         const entity = src.entities.add({
           name: live.name,
           position: Cs.Cartesian3.fromDegrees(p.lon, p.lat, Number(p.altM) || 0),
-          point: {
-            pixelSize: 10,
-            color: Cs.Color.fromCssColorString(COLOR),
-            outlineColor: Cs.Color.fromCssColorString("#0f172a"),
-            outlineWidth: 1,
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          },
+          ...markerFor(p, live, Cs),
           label: {
             text: String(labelOf(p)).slice(0, 18),
             font: "11px sans-serif",
@@ -183,7 +221,7 @@
             outlineColor: Cs.Color.fromCssColorString("#0f172a"),
             outlineWidth: 3,
             style: Cs.LabelStyle.FILL_AND_OUTLINE,
-            pixelOffset: new Cs.Cartesian2(0, -14),
+            pixelOffset: new Cs.Cartesian2(0, iconFor(p) ? -32 : -14),
             disableDepthTestDistance: Number.POSITIVE_INFINITY,
           },
         });
