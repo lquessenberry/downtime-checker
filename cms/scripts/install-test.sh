@@ -63,6 +63,9 @@ echo "gs_demo enabled"
 # Tool pages: /tools, /tools/<name>, robots.txt, llms.txt, sitemap entries.
 $DRUSH en gs_tools -y >/dev/null 2>&1
 echo "gs_tools enabled"
+# Ads and legal pages: /privacy, /terms, /cookies, /about, /contact, /ads.txt (ads stay off).
+$DRUSH en gs_ads -y >/dev/null 2>&1
+echo "gs_ads enabled"
 # Anonymous read access for the public, read-only API.
 $DRUSH role:perm:add anonymous 'access content' >/dev/null 2>&1
 $DRUSH php:eval '

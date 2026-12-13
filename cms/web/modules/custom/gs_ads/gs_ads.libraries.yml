@@ -1,0 +1,7 @@
+ads:
+  css:
+    theme:
+      css/ads.css: {}
+adsense:
+  js:
+    js/slots.js: { attributes: { defer: true } }

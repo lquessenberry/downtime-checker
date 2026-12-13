@@ -1,0 +1,10 @@
+gs_ads.settings:
+  title: 'Ads, ads.txt and consent'
+  description: 'Ad gate (off by default), AdSense publisher id, slot ids, consent and sensitive-page exclusions.'
+  route_name: gs_ads.settings
+  parent: system.admin_config_system
+gs_ads.pages:
+  title: 'Legal and trust pages'
+  description: 'Edit /privacy, /terms, /cookies, /about and /contact.'
+  route_name: gs_ads.pages
+  parent: system.admin_config_system

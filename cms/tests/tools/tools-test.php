@@ -50,7 +50,8 @@ foreach ($allTools as $slug) {
   $ok("$slug open-in-globe CTA", str_contains($html, 'data-gs-tool-cta="open-globe"'));
   $ok("$slug has FAQ and how-to steps", str_contains($html, 'gs-tool__qa') && str_contains($html, 'gs-tool__steps'));
   $ok("$slug links a persona landing and a demo", str_contains($html, '/l/for-') && str_contains($html, '/demo/'));
-  $ok("$slug has three ad slot containers for visitors", substr_count($html, 'data-gs-ad-slot=') === 3);
+  // gs_ads gate: the nuclear page is a hard exclusion (no containers at all).
+  $ok("$slug has " . ($slug === 'nuclear-blast-radius' ? 'no' : 'three') . " ad slot containers for visitors", substr_count($html, 'data-gs-ad-slot=') === ($slug === 'nuclear-blast-radius' ? 0 : 3));
   $ok("$slug never uses the restricted research acronym", stripos($html, $restricted) === FALSE);
   $faq = array_values(array_filter($ld[0]['@graph'] ?? [], static fn ($g) => ($g['@type'] ?? '') === 'FAQPage'))[0] ?? [];
   $ok("$slug FAQ schema answers are on the page", $faq && count($faq['mainEntity']) >= 4);

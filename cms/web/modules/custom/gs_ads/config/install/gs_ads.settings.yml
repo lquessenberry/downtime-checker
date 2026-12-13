@@ -1,0 +1,77 @@
+ads_enabled: false
+publisher_id: 'pub-7810847213099722'
+consent_mode: none
+allow_history_demos: false
+slots:
+  top:
+    slot_id: ''
+    height: 100
+  middle:
+    slot_id: ''
+    height: 280
+  bottom:
+    slot_id: ''
+    height: 280
+allow_paths:
+  - /tools
+  - /tools/*
+  - /demo/*
+  - /wiki/*
+exclude_paths:
+  - /tools/nuclear-blast-radius
+  - /demo/nuclear
+  - /demo/nuclear-*
+  - /l
+  - /l/*
+  - /pricing
+  - /pricing/*
+  - /subscribe/*
+  - /user
+  - /user/*
+  - /admin
+  - /admin/*
+  - /privacy
+  - /terms
+  - /cookies
+  - /about
+  - /contact
+  - /app
+  - /app/*
+  - /globe
+  - /globe/*
+  - /embed/*
+sensitive_words:
+  - nuclear
+  - nuke
+  - nukes
+  - hiroshima
+  - nagasaki
+  - memorial
+  - atomic
+  - bomb
+  - missile
+  - missiles
+  - warhead
+  - militia
+  - firearm
+  - firearms
+  - weapon
+  - weapons
+  - crime
+  - surveillance
+  - alpr
+  - terror
+  - terrorism
+  - massacre
+  - genocide
+site_name: 'Global Status'
+contact_email: 'hello@globalstatus.app'
+contact_email_confirmed: false
+legal_entity_name: ''
+postal_address: ''
+todo:
+  - '[TODO: Lee] Confirm or replace the contact email hello@globalstatus.app (placeholder) and tick "confirmed".'
+  - '[TODO: Lee] Legal entity name that operates Global Status (blank = pages say "Global Status").'
+  - '[TODO: Lee] Business postal address, only if you want one published (blank = none shown).'
+  - '[TODO: Lee] Publish the Google certified CMP messages in AdSense Privacy & messaging, then set Consent to "Google certified CMP".'
+  - '[TODO: Lee] Create 2-3 display ad units in AdSense and paste their slot ids.'

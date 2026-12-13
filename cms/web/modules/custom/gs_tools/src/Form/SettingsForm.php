@@ -43,7 +43,7 @@ final class SettingsForm extends ConfigFormBase {
       '#default_value' => implode("\n", (array) $c->get('ai_crawlers')),
       '#description' => $this->t('One user-agent name per line. They are allowed on the public pages in robots.txt. Remove a name to stop naming it (the general rule for all crawlers still applies).'),
     ];
-    $form['ads_enabled'] = ['#type' => 'checkbox', '#title' => $this->t('Show ad slots'), '#default_value' => $c->get('ads_enabled'), '#description' => $this->t('Ad-free Members never see the slots. This only reveals the reserved containers; the ad network script is added separately.')];
+    $form['ads_enabled'] = ['#type' => 'checkbox', '#title' => $this->t('Show ad slots'), '#default_value' => $c->get('ads_enabled'), '#description' => $this->t('Legacy switch. With the gs_ads module on, ads are decided only at /admin/config/system/gs-ads (off by default) and this setting is ignored.')];
     $form['ad_client'] = ['#type' => 'textfield', '#title' => $this->t('Ad network publisher id'), '#default_value' => $c->get('ad_client'), '#maxlength' => 80];
     return parent::buildForm($form, $form_state);
   }

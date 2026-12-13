@@ -1,0 +1,9 @@
+services:
+  gs_ads.gate:
+    class: Drupal\gs_ads\AdsGate
+    arguments: ['@config.factory', '@current_user', '@request_stack', '@module_handler']
+  Drupal\gs_ads\AdsGate: '@gs_ads.gate'
+  gs_ads.legal:
+    class: Drupal\gs_ads\Legal
+    arguments: ['@config.factory', '@gs_support.markdown']
+  Drupal\gs_ads\Legal: '@gs_ads.legal'

@@ -1,0 +1,71 @@
+gs_ads.ads_txt:
+  path: '/ads.txt'
+  defaults:
+    _controller: '\Drupal\gs_ads\Controller\AdsController::adsTxt'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+gs_ads.page_privacy:
+  path: '/privacy'
+  defaults:
+    _controller: '\Drupal\gs_ads\Controller\AdsController::page'
+    _title_callback: '\Drupal\gs_ads\Controller\AdsController::pageTitle'
+    page: privacy
+  requirements:
+    _access: 'TRUE'
+  options:
+    _gs_admin_theme: landing
+gs_ads.page_terms:
+  path: '/terms'
+  defaults:
+    _controller: '\Drupal\gs_ads\Controller\AdsController::page'
+    _title_callback: '\Drupal\gs_ads\Controller\AdsController::pageTitle'
+    page: terms
+  requirements:
+    _access: 'TRUE'
+  options:
+    _gs_admin_theme: landing
+gs_ads.page_cookies:
+  path: '/cookies'
+  defaults:
+    _controller: '\Drupal\gs_ads\Controller\AdsController::page'
+    _title_callback: '\Drupal\gs_ads\Controller\AdsController::pageTitle'
+    page: cookies
+  requirements:
+    _access: 'TRUE'
+  options:
+    _gs_admin_theme: landing
+gs_ads.page_about:
+  path: '/about'
+  defaults:
+    _controller: '\Drupal\gs_ads\Controller\AdsController::page'
+    _title_callback: '\Drupal\gs_ads\Controller\AdsController::pageTitle'
+    page: about
+  requirements:
+    _access: 'TRUE'
+  options:
+    _gs_admin_theme: landing
+gs_ads.page_contact:
+  path: '/contact'
+  defaults:
+    _controller: '\Drupal\gs_ads\Controller\AdsController::page'
+    _title_callback: '\Drupal\gs_ads\Controller\AdsController::pageTitle'
+    page: contact
+  requirements:
+    _access: 'TRUE'
+  options:
+    _gs_admin_theme: landing
+gs_ads.settings:
+  path: '/admin/config/system/gs-ads'
+  defaults:
+    _form: '\Drupal\gs_ads\Form\SettingsForm'
+    _title: 'Ads, ads.txt and consent'
+  requirements:
+    _permission: 'administer site configuration'
+gs_ads.pages:
+  path: '/admin/config/system/gs-ads/pages'
+  defaults:
+    _form: '\Drupal\gs_ads\Form\PagesForm'
+    _title: 'Legal and trust pages'
+  requirements:
+    _permission: 'administer site configuration'

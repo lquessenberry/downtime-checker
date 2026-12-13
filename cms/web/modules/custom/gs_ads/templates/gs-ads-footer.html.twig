@@ -1,0 +1,7 @@
+{# Legal and trust links on every public page. #}
+<footer class="gs-legal-foot" role="contentinfo" data-gs-legal-footer>
+  <nav aria-label="{{ 'Legal'|t }}">
+    {% for l in links %}<a href="{{ l.url }}" data-gs-legal-link="{{ l.key }}">{{ l.label }}</a>{% endfor %}
+  </nav>
+  <p class="gs-legal-foot__line">{{ site }} &middot; {{ 'World dangers by the numbers. Free and open source first.'|t }}</p>
+</footer>

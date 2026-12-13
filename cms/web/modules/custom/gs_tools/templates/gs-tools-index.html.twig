@@ -20,7 +20,7 @@
     {% if intro %}<p class="gs-tool__lede">{{ intro }}</p>{% endif %}
   </header>
   {% if top %}
-    <aside class="gs-ad" id="{{ top.id }}" data-gs-ad-slot="top"{% if top.live %} data-gs-ad-client="{{ top.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+    <aside class="gs-ad{% if top.live %} gs-ad--live{% endif %}" id="{{ top.id }}" data-gs-ad-slot="top"{% if top.live %} data-gs-ad-client="{{ top.client }}" style="min-height: {{ top.height }}px"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}">{{ top.html }}</aside>
   {% endif %}
   {% for name, tools in groups %}
     <section class="gs-tool__group" aria-labelledby="gs-tools-g{{ loop.index }}">
@@ -38,7 +38,7 @@
     <p>{{ 'No tools are live yet.'|t }}</p>
   {% endfor %}
   {% if bottom %}
-    <aside class="gs-ad" id="{{ bottom.id }}" data-gs-ad-slot="bottom"{% if bottom.live %} data-gs-ad-client="{{ bottom.client }}"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}"></aside>
+    <aside class="gs-ad{% if bottom.live %} gs-ad--live{% endif %}" id="{{ bottom.id }}" data-gs-ad-slot="bottom"{% if bottom.live %} data-gs-ad-client="{{ bottom.client }}" style="min-height: {{ bottom.height }}px"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}">{{ bottom.html }}</aside>
   {% endif %}
   {% if app %}
     <footer class="gs-landing__foot">
