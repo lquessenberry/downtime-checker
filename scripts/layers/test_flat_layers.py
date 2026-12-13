@@ -45,7 +45,7 @@ class FlatLayersTest(unittest.TestCase):
         self.assertIn(".meters { display: none; gap: 18px; }", css)
         self.assertIn("body.grid-tester-active .meters { display: flex; }", css)
         self.assertIn('document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);', js)
-        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261211ci1")
+        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261212cv1")
 
     def test_boot_splash_switch_is_red_then_green(self):
         for name in ("index.html", "cesium.css"):
@@ -67,7 +67,7 @@ class FlatLayersTest(unittest.TestCase):
         # Later pushes bump the cache name again; any newer splash cache is fine.
         self.assertRegex(read("sw.js"), r'CACHE = "gs-splash-2026\d{4}[a-z]{2}\d"')
         html = read("index.html")
-        self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261211ci1")
+        self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261212cv1")
         for asset in ("extra-layers.css", "extra-layers.js"):
             self.assertRegex(html, re.escape("/" + asset) + r"\?v=20261211fl1")
         # welcome.js was bumped again later (Earthquake Simulator entry); any newer version is fine.
