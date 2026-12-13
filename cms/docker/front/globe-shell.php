@@ -116,7 +116,7 @@ $head_pos = stripos($body, '</head>');
 if ($inject !== '' && $head_pos !== FALSE) {
   $body = substr_replace($body, $inject, $head_pos, 0);
 }
-$tag = '<script src="/gs-front/globe-nav.js?v=' . GSF_VER . '" defer><\/script>';
+$tag = '<script src="/gs-front/globe-nav.js?v=' . GSF_VER . '" defer></script>';
 $pos = strripos($body, '</body>');
 $body = $pos === FALSE ? $body . $tag : substr_replace($body, $tag, $pos, 0);
 echo $body;
