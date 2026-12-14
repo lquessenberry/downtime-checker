@@ -1,0 +1,24 @@
+/* Global Status: Flat Earth view. FLAT button (flat-earth-boot.js) and the badge shown while flat. */
+.view-settings .mode-row #mode-flat { border-style: dashed; }
+.view-settings .mode-row #mode-flat.on { border-style: solid; }
+.view-settings .mode-row #mode-flat.loading { opacity: 0.6; cursor: progress; }
+#flat-earth-badge {
+  position: fixed;
+  left: 50%;
+  bottom: 56px;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 3px 8px;
+  border: 1px dashed #4b6475;
+  border-radius: 4px;
+  background: rgba(7, 11, 16, 0.82);
+  color: #9fd4e2;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+#flat-earth-badge[hidden] { display: none; }
+@media (max-width: 600px) {
+  #flat-earth-badge { top: 82px; bottom: auto; font-size: 10px; white-space: nowrap; }
+}

@@ -45,7 +45,7 @@ class FlatLayersTest(unittest.TestCase):
         self.assertIn(".meters { display: none; gap: 18px; }", css)
         self.assertIn("body.grid-tester-active .meters { display: flex; }", css)
         self.assertIn('document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);', js)
-        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261214gn2")
+        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261214fe2")
 
     def test_boot_splash_switch_is_red_then_green(self):
         for name in ("index.html", "cesium.css"):
