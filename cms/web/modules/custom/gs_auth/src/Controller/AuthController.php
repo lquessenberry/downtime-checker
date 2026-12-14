@@ -13,6 +13,7 @@ use Drupal\gs_auth\Packages;
 use Drupal\gs_auth\TokenIssuer;
 use Drupal\gs_billing\Billing;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,6 +22,8 @@ use Symfony\Component\HttpFoundation\Request;
  * Session token for the globe, the public key, and the /account page.
  */
 final class AuthController extends ControllerBase {
+
+  public const COOKIE = 'gs_at';
 
   public function __construct(
     private readonly TokenIssuer $tokens,
@@ -68,7 +71,15 @@ final class AuthController extends ControllerBase {
         'logout' => $account->isAuthenticated() ? Url::fromRoute('user.logout.confirm', [], ['query' => ['destination' => '/globe']])->toString() : NULL,
       ],
     ];
-    return new JsonResponse($data, 200, ['Cache-Control' => 'no-store, private', 'X-Robots-Tag' => 'noindex']);
+    $response = new JsonResponse($data, 200, ['Cache-Control' => 'no-store, private', 'X-Robots-Tag' => 'noindex']);
+    // The same token as an HttpOnly cookie, so the CMS can check locked layers' data URLs.
+    if ($issued) {
+      $response->headers->setCookie(Cookie::create(self::COOKIE, $issued['token'], $issued['exp'], '/', NULL, $request->isSecure() || $request->headers->get('X-Forwarded-Proto') === 'https', TRUE, FALSE, Cookie::SAMESITE_LAX));
+    }
+    elseif ($request->cookies->has(self::COOKIE)) {
+      $response->headers->clearCookie(self::COOKIE, '/');
+    }
+    return $response;
   }
 
   public function jwks(): JsonResponse {

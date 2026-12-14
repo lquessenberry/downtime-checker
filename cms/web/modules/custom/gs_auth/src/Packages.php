@@ -94,6 +94,46 @@ final class Packages {
   }
 
   /**
+   * App data URLs for locked layers (path prefixes, matched before the CMS proxies them).
+   *
+   * Caddy sends these paths through /gs-front/authz first. Layers whose data comes
+   * straight from a third party in the browser can only be locked in the globe's buttons.
+   */
+  public static function dataPaths(): array {
+    $atlas = [];
+    foreach (['body-worn-cameras', 'camera-registries', 'cell-site-simulators', 'drones', 'face-recognition', 'fusion-centers', 'gunshot-detection', 'investigative-platforms', 'predictive-policing', 'real-time-crime-centers'] as $f) {
+      $atlas['/layers-data/alpr/' . $f . '.json'] = 'atlas-' . $f;
+    }
+    return $atlas + [
+      '/layers-data/alpr/cameras.json' => 'alpr-cameras',
+      '/layers-data/alpr/agencies.json' => 'alpr-agencies',
+      '/layers-data/alpr/cctv-cameras.json' => 'cctv-cameras',
+      '/layers-data/emergency/emergency-sirens.json' => 'emergency-sirens',
+      '/layers-data/emergency/jails-prisons.json' => 'jails-prisons',
+      '/api/streams' => 'stream',
+      '/api/amfm' => 'amfm',
+      '/api/mesh' => 'mesh',
+      '/api/jamming' => 'jamming',
+      '/api/outages-uk' => 'ukout',
+      '/api/outages-ca' => 'caout',
+      '/api/outages-au' => 'auout',
+      '/api/community/feed' => 'community-*',
+    ];
+  }
+
+  /**
+   * Packages that unlock a data path, or [] when the path is open.
+   */
+  public static function packagesForPath(string $path): array {
+    foreach (self::dataPaths() as $prefix => $layer) {
+      if ($path === $prefix || str_starts_with($path, $prefix . '.') || str_starts_with($path, $prefix . '/') || str_starts_with($path, $prefix . '?')) {
+        return self::packagesFor($layer === 'community-*' ? 'community-feed' : $layer);
+      }
+    }
+    return [];
+  }
+
+  /**
    * Package keys that unlock a layer key.
    */
   public static function packagesFor(string $layer): array {

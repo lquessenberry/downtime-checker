@@ -43,6 +43,12 @@
 		rewrite * /globe-shell.php
 		php
 	}
+	# Locked layers' data URLs: Caddy asks authz.php (gs_at token, verified locally) first.
+	handle /gs-front/authz {
+		root * /app/docker/front
+		rewrite * /authz.php
+		php
+	}
 	handle_path /gs-front/* {
 		root * /app/docker/front/assets
 		header Cache-Control "public, max-age=300"
@@ -59,6 +65,17 @@
 	@gsAppRoot {
 		expression {env.GS_APP_UPSTREAM} != ""
 		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	@gsLocked {
+		expression {env.GS_APP_UPSTREAM} != ""
+		path /layers-data/alpr/* /layers-data/emergency/emergency-sirens.json* /layers-data/emergency/jails-prisons.json*
+		path /api/streams /api/streams/* /api/amfm /api/amfm/* /api/mesh /api/mesh/* /api/jamming /api/jamming/* /api/outages-uk* /api/outages-ca* /api/outages-au* /api/community/feed*
+	}
+	handle @gsLocked {
+		forward_auth 127.0.0.1:{$PORT:8080} {
+			uri /gs-front/authz
+		}
+		import gs_app_proxy
 	}
 	handle @gsApp {
 		import gs_app_proxy
