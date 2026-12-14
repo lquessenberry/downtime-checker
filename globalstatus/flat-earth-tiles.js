@@ -3266,7 +3266,9 @@
         },
       },
       renderState: discState(Cesium, context),
-      pass: Cesium.Pass.TRANSLUCENT,
+      // Global Status integration (Dec 14): draw the basemap in the opaque pass so overlay
+      // shapes in the translucent pass always land on top of it. Re-apply on the next drop.
+      pass: Cesium.Pass.OPAQUE,
       boundingVolume: sphere,
       modelMatrix: Cesium.Matrix4.clone(Cesium.Matrix4.IDENTITY),
       cull: false,

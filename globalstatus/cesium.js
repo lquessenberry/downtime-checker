@@ -683,6 +683,8 @@ async function startGlobe() {
     infoBox: false,
     selectionIndicator: false,
     baseLayer: new Cesium.ImageryLayer(imagery),
+    // Flat Earth test build only (?flat=1); undefined keeps Cesium's default projection.
+    mapProjection: window.GsaFlatEarth ? window.GsaFlatEarth.viewerProjection() : undefined,
     terrainProvider: new Cesium.EllipsoidTerrainProvider(),
     skyBox: false,
     orderIndependentTranslucency: false,

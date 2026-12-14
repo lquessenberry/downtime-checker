@@ -1846,9 +1846,21 @@
   <script src="/world-population.js?v=20261205t5"></script>
   <script src="/news-ticker.js?v=20261214gn2"></script>
   <script src="/measure.js?v=20261210sv1"></script>
-  <script src="/flat-earth-proj.js?v=20261214fe1"></script>
-  <script src="/flat-earth-geom.js?v=20261214fe1"></script>
-  <script src="/flat-earth-mode.js?v=20261214fe1"></script>
+  <script>
+    // Flat Earth test build: loads only with ?flat=1 (remembered) and is cleared by ?flat=0.
+    (function () {
+      var on = false;
+      try {
+        var q = new URLSearchParams(location.search).get("flat");
+        if (q === "0") localStorage.removeItem("gsFlatEarth");
+        on = q === "1" || (q !== "0" && localStorage.getItem("gsFlatEarth") === "1");
+      } catch (e) { on = false; }
+      if (!on) return;
+      ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js"].forEach(function (f) {
+        document.write('<script src="/' + f + '?v=20261214fe1"><' + '/script>');
+      });
+    })();
+  </script>
   <script src="/street.js?v=20261214ml1"></script>
   <script src="/cesium.js?v=20261214fe1"></script>
 </body>
