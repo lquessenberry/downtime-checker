@@ -129,7 +129,7 @@
   function densifyLine(lls, opts) {
     if (!lls.length) return [];
     var out = [{ lon: lls[0].lon, lat: lls[0].lat }];
-    for (var i = 1; i < lls.length; i++) out = out.concat(densifyEdge(lls[i - 1], lls[i], opts));
+    for (var i = 1; i < lls.length; i++) { var seg = densifyEdge(lls[i - 1], lls[i], opts); for (var j = 0; j < seg.length; j++) out.push(seg[j]); }
     return out;
   }
 

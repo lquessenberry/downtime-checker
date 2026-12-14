@@ -672,6 +672,20 @@
     }
   }
 
+  // Disc meshes, the Blue Marble texture, and in-flight tile requests belong
+  // to flat. Drop them on the way out. 3D, 2.5D, and 2D still morph as before.
+  // Entering flat does not allocate tiles; attach does that, and the previous
+  // GPU objects are already gone.
+  function releaseFlatTiles(viewer) {
+    var tiles = root.FlatEarthTiles;
+    if (!defined(tiles) || typeof tiles.destroy !== "function") {
+      return;
+    }
+    try {
+      tiles.destroy(viewer);
+    } catch (ignore) {}
+  }
+
   function setMode(viewer, mode) {
     var Cesium = resolveCesium();
     if (!isMode(mode)) {
@@ -718,6 +732,10 @@
       engageDiscGuard(viewer);
       syncDiscChrome(viewer);
       return;
+    }
+
+    if (ours && projection.flat === true) {
+      releaseFlatTiles(viewer);
     }
 
     // Restore the rectangular 2D limits before the position leaves the disc.

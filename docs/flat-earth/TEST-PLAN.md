@@ -1,17 +1,19 @@
 # Flat Earth view: test plan and checklist
 
-Branch `feat/flat-earth-m2`, draft PR. Nothing here is live: the feature loads only with the
-test flag, and the PR is not merged or deployed until Will says go.
+Branch `feat/flat-earth-m2` (PR #617). Live for every visitor from Dec 14 2026: the FLAT button
+shows in the VIEW panel, and the Flat Earth code (about 250 KB) loads only when FLAT is pressed.
 
 ## 0. What is being tested
 
 | Part | Files | Owner |
 | --- | --- | --- |
 | Projection, camera clamp, rim pick guard, heading lock, graticule and ice-wall chrome | `globalstatus/flat-earth.js` | basemap build (SuperGrok), source of truth |
-| Basemap tile disc (Web Mercator tiles warped onto the disc, Blue Marble overview, polar caps) | `globalstatus/flat-earth-tiles.js` | basemap build, **draft** (3.4 GPU cleanup and 4.1-4.3 still open) |
+| Basemap tile disc (Web Mercator tiles warped onto the disc, Blue Marble overview, polar caps) | `globalstatus/flat-earth-tiles.js` (+ marked "Global Status integration (Dec 14)" patches: opaque pass, local overview, painted north cap) | basemap build |
+| Blue Marble overview (CC0, 2048 px webp, about 240 KB) | `globalstatus/assets/flat-earth/blue-marble-2048.webp` | basemap build |
+| Always-loaded boot: FLAT button, lazy loader, kill switch, host projection | `globalstatus/flat-earth-boot.js` | Global Status |
 | Pure projection twin for tests and geometry | `globalstatus/flat-earth-proj.js` | Global Status |
 | Geometry: geodesic rings, densify, South-Pole split, rim clip, triangulation subdivision | `globalstatus/flat-earth-geom.js` | Global Status |
-| App integration: FLAT button, entity shapes on the disc, heading icons, extra pick guards, basemap hook, flag loader | `globalstatus/flat-earth-mode.js`, `flat-earth.css`, `index.html`, `cesium.js` (2 lines) | Global Status |
+| App integration: entity and raw-primitive shapes on the disc, DAY / NIGHT shade, image overlays, heading icons, pick guards, basemap hook | `globalstatus/flat-earth-mode.js`, `flat-earth.css`, `index.html`, `cesium.js` (2 lines) | Global Status |
 | Unit tests | `scripts/flat-earth/test_flat_earth.js` | Global Status |
 
 Contract (final, Dec 14 2026): spherical aeqd, R = 6378137 m, `x = R*c*sin(lon)`, `y = -R*c*cos(lon)`,
@@ -20,8 +22,9 @@ down, North America upper-left, no rotation, mode name `flat`.
 
 ## 1. How to turn it on and off
 
-- On: open `/?flat=1` once. The flag is remembered in localStorage `gsFlatEarth`.
-- Off: open `/?flat=0`.
+- FLAT is a normal VIEW button for everyone. Nothing Flat Earth loads until it is pressed
+  (flat-earth-boot.js loads flat-earth.js, flat-earth-tiles.js, flat-earth-proj.js, flat-earth-geom.js, flat-earth-mode.js in order).
+- Kill switch: open `/?flat=0` (remembered in localStorage `gsFlatEarthOff`): no button, nothing loads. `/?flat=1` clears it.
 - Plain disc instead of the tile basemap: add `&flattiles=0`.
 - Console helpers: `GsaFlatEarth.stats()`, `GsaFlatEarth.enter()`, `GsaFlatEarth.exit("3d")`,
   `GsaFlatEarth.setBasemap("satellite")`, `GsaFlatEarth.lonLatAt({x, y})`, `FlatEarth.frameDisc(GsaFlatEarth.viewer())`.
@@ -35,20 +38,22 @@ down, North America upper-left, no rotation, mode name `flat`.
 - [ ] Repo CI "Web, PHP and Python checks": `node --check` on every `globalstatus/*.js`, PHP lint,
       Python unit tests (`scripts/layers/test_flat_layers.py` pins the `cesium.js?v=` string), guardrails.
 - [ ] "Rust fmt, clippy, test" and "WebAssembly build and size budget" stay green (no Rust changes).
-- [ ] Playwright smoke at 1440x900 and 390x844 (script kept outside the repo, shots in `/workspace/fe2-shots/`).
+- [ ] Playwright smoke at 1440x900 and 390x844 (script kept outside the repo, shots kept outside the repo).
 
-## 3. Normal visitors (no flag): nothing changes
+## 3. Before FLAT is pressed: nothing changes
 
-- [ ] No `flat-earth*.js` request in the network panel; `window.FlatEarth`, `FlatEarthTiles`, `GsaFlatEarth` undefined.
-- [ ] VIEW panel shows only 3D / 2.5D / 2D; no FLAT button, no badge.
-- [ ] 3D, 2.5D (Columbus View, tilted) and 2D behave exactly as on the live site; the Viewer uses Cesium's default projection.
+- [ ] Only `flat-earth-boot.js` loads; `window.FlatEarth`, `FlatEarthTiles`, `GsaFlatEarth` undefined.
+- [ ] VIEW panel shows 3D / 2.5D / 2D / FLAT; no badge.
+- [ ] 3D, 2.5D (Columbus View, tilted) and 2D behave exactly as before; the Viewer's projection is a plain
+      `GeographicProjection` (same as Cesium's default) that FLAT upgrades in place when it loads.
 - [ ] Startup intro orbit, welcome picker, layer toggles, cards and search unchanged.
 
-## 4. Mode switching (flag on)
+## 4. Mode switching
 
-- [ ] FLAT button sits after 2D, dashed border, "FLAT EARTH · TEST BUILD" badge appears only in flat.
+- [ ] FLAT button sits after 2D; "FLAT EARTH · AZIMUTHAL EQUIDISTANT" badge appears only in flat.
 - [ ] 3D -> FLAT: whole disc framed, North Pole centred, Prime Meridian straight down, North America upper-left.
 - [ ] 2.5D -> FLAT and 2D -> FLAT land on the same framed disc (2D passes through an instant 3D).
+- [ ] Every exit passes through 3D over the spot that was in the middle (near the pole, 2.5D opens over North America).
 - [ ] FLAT -> 3D, FLAT -> 2.5D, FLAT -> 2D each end in the stock mode with the stock look; markers back at
       their normal places, globe imagery back, no leftover disc shapes, `GsaFlatEarth.stats().shapesTracked === 0`.
 - [ ] Pressing FLAT during the welcome intro orbit stops the orbit (camera is not dragged back to the city).
@@ -71,7 +76,7 @@ down, North America upper-left, no rotation, mode name `flat`.
 - [ ] Default basemap follows the MAP select when it is one of satellite / streets / night / osm / sentinel / marble; otherwise streets.
 - [ ] Changing MAP while flat swaps the tiles (`FlatEarthTiles.setBasemap`), no holes during the swap (ancestor or overview shows).
 - [ ] Blue Marble overview fills the disc before tiles arrive.
-- [ ] North cap above 85.05N and the Antarctica rim fill look complete. **Open: dark spot at the pole in the current draft.**
+- [ ] North cap above 85.05N and the Antarctica rim fill look complete (the cap is painted from the basemap's edge colours, no dark spot).
 - [ ] No more than 12 tile requests in flight; LRU stays under 384 images (watch memory on a phone for 5 minutes of panning).
 - [ ] Leaving flat requests no more tiles and draws no tile meshes.
 - [ ] Credits: Esri credit shown for Esri tiles; Blue Marble (NASA, public domain / CC0) noted.
@@ -97,15 +102,18 @@ Shapes (redrawn on the disc by flat-earth-mode.js):
 - [ ] Crime state and country polygons (US Crime Index, Violent, Property, Motor Vehicle Theft, Global Homicide,
       Global Organized Crime) fill the right shapes with their colours.
 - [ ] Outlines show where the layer asked for them.
-- [ ] Shapes that cannot be drawn yet are hidden in flat and come back after: corridors, walls, cylinders, boxes,
-      paths, models, 3D tiles, and raw Primitives (power lines, ALPR camera cones).
+- [ ] Corridors and walls draw as flat ribbons; models, boxes, cylinders, ellipsoids and planes draw as a dot.
+- [ ] Raw Primitives added after FLAT loaded (ALPR cones, sim fills, GroundPolylines) are mirrored on the disc;
+      power lines built before are re-read from their JSON and drawn with the same classes.
+- [ ] Still hidden in flat, back after: entity path trails, 3D tilesets (buildings), other raw Primitives built before
+      FLAT first loaded, tiled imagery overlays (radar, WMS).
 
 ## 8. Layers that need a follow-up
 
-- [ ] DAY / NIGHT: reuse `daynight` / `applyDayNight()` on the disc (not done yet; the stock globe is hidden in flat).
-- [ ] Power lines (GroundPolylinePrimitive) and ALPR cones (Primitive): hidden in flat; port to disc shapes.
-- [ ] Non-entity PolylineCollections are projected per vertex but not densified (long segments stay straight).
-- [ ] Dash and image materials on shapes fall back to a solid colour in flat.
+- [ ] DAY / NIGHT (and SKY) shade the night side of the disc from the real sun position, with a sun dot; refreshed each minute.
+- [ ] Single-image overlays (flood, storm surge, dam-break water) draw as a textured patch over their rectangle.
+- [ ] Other layers' PolylineCollections: segments over 150 km follow great circles while flat, restored after.
+- [ ] Dash, glow, arrow and outline line materials keep their look; other materials fall back to a solid colour.
 
 ## 9. Devices and screens
 
@@ -121,6 +129,6 @@ Shapes (redrawn on the disc by flat-earth-mode.js):
 - [ ] Integration change to the tile pass re-applied or adopted upstream.
 - [ ] Licence check of every adapted piece (Apache-2.0 Cesium PR 13471 and flat-cesium, Apache-2.0 WebWorldWind,
       MIT raster-reproject constant, CC0 Blue Marble); no GPL or unlicensed code.
-- [ ] Decide whether FLAT stays behind the flag or becomes a visible button.
+- [x] FLAT is a visible button, lazy-loaded, with `?flat=0` as the kill switch.
 - [ ] Bump `sw.js` CACHE and every changed `?v=` to a new unused string.
 - [ ] CI green on the three required checks, then the normal merge, deploy watch and live verification.

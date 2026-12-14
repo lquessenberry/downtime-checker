@@ -44,6 +44,14 @@
  * the live Aerial photo, Street map, and Earth at night services. There is
  * no basemap id named dark, and there is no AEQD endpoint to switch to.
  *
+ * destroy(viewer) ends that session. It removes the preRender listener,
+ * cancels in-flight Cesium tile requests, aborts the Blue Marble download,
+ * and destroys the tile meshes, the cap meshes, the overview texture, and
+ * the vertex buffers. A later attach builds a new set. FlatEarth.setMode
+ * calls destroy when the disc is left for 3D, 2.5D, or 2D. Those three
+ * modes are otherwise unchanged. The disc shader is one program on the
+ * context and is reused on the next visit.
+ *
  *   c = π/2 - lat
  *   x = R * c * sin(lon)
  *   y = -R * c * cos(lon)
@@ -89,6 +97,14 @@
   var CAP_LIFT = 0.5;
   var TILE_LIFT = 1;
   var ENCODE_STEP = 65536;
+  // Global Status integration (Dec 14): north cap colours. 64 samples around the 85.05N edge
+  // (one per 5.625 degrees of longitude from -180), averaged from the top pixel rows of
+  // each basemap's zoom-3 tiles on Dec 14 2026. The cap blends from these edge colours
+  // to their mean at the pole, so the disc centre matches the tiles instead of showing
+  // the dark Arctic ocean of the 2002 Blue Marble (the "dark spot").
+  var CAP_EDGE_COLORS = {"satellite":["1b5f6e","1b5d6d","1a5c6c","185a6a","195b6b","175969","175969","1a5c6c","195a69","155260","175260","1c5e6d","1e616f","1c606d","1b5e6e","1a5a6a","195b6b","1c6070","226977","276f7d","286d7c","246975","185563","125264","135566","195c6c","1f6473","1f6372","226776","032f3e","023f51","023b4e","094456","033041","084456","013749","003a4c","004052","004052","004052","004154","004255","004256","004254","004356","004457","004457","024457","014356","003c50","013f52","003f52","003a4e","003a4e","003a4e","003b4f","013d50","0d4c5c","1d616e","185a6a","09485a","0a495a","0e4a5c","155667"],"streets":["b4e3f6","bbe6f7","bae5f7","abe0f4","b2e3f5","a8dff4","a8dff4","b5e3f6","b7e4f6","b2e3f6","bbe6f7","bbe6f7","bbe6f7","bbe6f7","b1e2f5","b7e4f6","aee1f5","b8e5f6","bee7f7","caebfa","caebfa","c9ebf9","b4e3f6","a8dff4","a8dff4","afe1f5","bbe6f7","bbe6f7","c4e9f8","a0dbf3","99d9f2","99d9f2","9cdaf2","99d8f1","9cdaf2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","99d9f2","a2dcf3","bde7f7","b3e3f5","9bdaf2","99d9f2","9cdaf2","a8dff4"],"night":["0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52","0f1f52"],"osm":["aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df","aad3df"],"sentinel":["162542","172643","162542","162542","162541","152440","152441","162542","162541","152540","162542","182744","172744","172644","162542","162542","162542","162643","172846","172a4a","1a2a4b","192949","15233f","14243e","15253f","152540","172844","172745","172845","111e37","112038","121f38","132039","121e37","132039","111e37","112038","12203a","112037","122138","122138","122039","12203a","12203a","12203a","12203a","12203a","13213b","111f39","121f38","12203a","121f38","121e36","121e36","131f37","131f37","121f38","14223c","172643","14243f","12203a","13213b","13233d","14243f"],"marble":["020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514","020514"]};
+  var CAP_RADIUS = R * (Math.PI / 2 - MERCATOR_LATITUDE);
+  var CAP_CANVAS = 256;
   // CC0 Blue Marble azimuthal disc, resized from the 10800² master. WebP keeps
   // the transparent corners. JPG is the stand-in. The master is not decoded.
   var OVERVIEW_REMOTE =
@@ -841,7 +857,9 @@
     if (typeof mesh.isDestroyed === "function" && mesh.isDestroyed()) {
       return;
     }
-    mesh.destroy();
+    try {
+      mesh.destroy();
+    } catch (ignore) {}
   }
 
   function tileKey(z, x, y) {
@@ -1041,14 +1059,134 @@
     return defined(retry) && clockNow() < retry.nextTry;
   }
 
+  // ImageBitmap keeps a decoded copy beside the WebGL texture. close()
+  // drops that copy. HTMLImageElement has no close method.
+  function releaseBitmap(image) {
+    if (!defined(image) || typeof image.close !== "function") {
+      return;
+    }
+    try {
+      image.close();
+    } catch (ignore) {}
+  }
+
+  // UrlTemplateImageryProvider forwards the fourth requestImage argument to
+  // Resource. Holding that Cesium.Request is what makes cancel real: the
+  // promise returned by fetchImage has no cancel method in 1.128.
+  // throttle stays off so the provider still issues immediately. The cap
+  // of 12 is this module's, not the globe scheduler's.
+  function makeTileRequest() {
+    var Cesium = root.Cesium;
+    if (!defined(Cesium) || typeof Cesium.Request !== "function") {
+      return null;
+    }
+    var type = defined(Cesium.RequestType) ? Cesium.RequestType.IMAGERY : undefined;
+    try {
+      return new Cesium.Request({
+        throttle: false,
+        throttleByServer: false,
+        type: type,
+      });
+    } catch (ignore) {
+      return null;
+    }
+  }
+
+  // Cesium assigns Request.cancelFunction when the XHR actually opens, which
+  // can be a microtask after requestImage returns. A cancel that already
+  // happened has to abort that XHR at the moment the handle appears.
+  function armAbort(request) {
+    if (!defined(request) || request._flatArmed === true) {
+      return;
+    }
+    request._flatArmed = true;
+    var stored = request.cancelFunction;
+    function abortNow(fn) {
+      if (request.cancelled !== true || request._flatAborted === true || typeof fn !== "function") {
+        return;
+      }
+      request._flatAborted = true;
+      try {
+        fn();
+      } catch (ignore) {}
+    }
+    try {
+      Object.defineProperty(request, "cancelFunction", {
+        configurable: true,
+        enumerable: true,
+        get: function () {
+          return stored;
+        },
+        set: function (fn) {
+          stored = fn;
+          abortNow(fn);
+        },
+      });
+    } catch (ignore) {}
+  }
+
+  // Request.cancel only sets a flag. The scheduler aborts the XHR on its
+  // next update, which is the next frame while the globe is still drawing.
+  // Calling cancelFunction here aborts an XHR that already exists, and one
+  // scheduler update catches a request whose XHR starts a microtask later.
+  function abortRequest(request) {
+    if (!defined(request) || request.cancelled === true) {
+      if (defined(request) && request._flatAborted !== true && typeof request.cancelFunction === "function") {
+        request._flatAborted = true;
+        try {
+          request.cancelFunction();
+        } catch (ignore) {}
+      }
+      return;
+    }
+    if (typeof request.cancel === "function") {
+      try {
+        request.cancel();
+      } catch (ignore) {}
+    } else {
+      request.cancelled = true;
+    }
+    if (request._flatAborted !== true && typeof request.cancelFunction === "function") {
+      request._flatAborted = true;
+      try {
+        request.cancelFunction();
+      } catch (ignoreAbort) {}
+    }
+  }
+
+  var flushingCancels = false;
+
+  function flushCancelledRequests() {
+    if (flushingCancels) {
+      return;
+    }
+    var Cesium = root.Cesium;
+    var scheduler = defined(Cesium) ? Cesium.RequestScheduler : null;
+    if (!defined(scheduler) || typeof scheduler.update !== "function") {
+      return;
+    }
+    flushingCancels = true;
+    try {
+      scheduler.update();
+    } catch (ignore) {
+    } finally {
+      flushingCancels = false;
+    }
+  }
+
   function cancelPending(entry) {
-    var pending = entry && entry.pending;
+    if (!defined(entry)) {
+      return;
+    }
+    var request = entry.request;
+    entry.request = null;
+    abortRequest(request);
+    var pending = entry.pending;
+    entry.pending = null;
     if (defined(pending) && typeof pending.cancel === "function") {
       try {
         pending.cancel();
-      } catch (ignore) {
-        return;
-      }
+      } catch (ignore) {}
     }
   }
 
@@ -1056,10 +1194,17 @@
     session.images.forEach(function (entry) {
       cancelPending(entry);
     });
+    flushCancelledRequests();
   }
 
   function dropImages(session) {
     cancelImageLoads(session);
+    session.images.forEach(function (entry) {
+      releaseBitmap(entry.image);
+      entry.image = null;
+      entry.pending = null;
+      entry.request = null;
+    });
     session.images.clear();
     if (defined(session.retries)) {
       session.retries.clear();
@@ -1287,15 +1432,21 @@
     }
     var provider = session.provider;
     var generation = session.generation;
-    var entry = { state: "loading", image: null, pending: null };
+    var request = makeTileRequest();
+    armAbort(request);
+    var entry = { state: "loading", image: null, pending: null, request: request };
     session.images.delete(key);
     session.images.set(key, entry);
     session.inFlight += 1;
     var pending;
     try {
       // Provider fetches the Web Mercator bitmap. No canvas resample.
-      pending = provider.requestImage(x, y, z);
+      // The Request is the handle destroy uses to abort the XHR.
+      pending = defined(request)
+        ? provider.requestImage(x, y, z, request)
+        : provider.requestImage(x, y, z);
     } catch (error) {
+      cancelPending(entry);
       session.inFlight = Math.max(0, session.inFlight - 1);
       session.images.delete(key);
       rememberRetry(session, key, error, attempts + 1);
@@ -1304,6 +1455,7 @@
     if (!defined(pending)) {
       // Cesium returns undefined when its request scheduler declines.
       // That is not a failed tile. The next frame asks again.
+      cancelPending(entry);
       session.inFlight = Math.max(0, session.inFlight - 1);
       session.images.delete(key);
       return "throttled";
@@ -1336,11 +1488,15 @@
   }
 
   function settleImage(session, generation, key, entry, ok, image, error, attempts) {
-    if (session.generation !== generation) {
+    // A destroy or a basemap switch already retired this fetch. Drop the
+    // bitmap so it cannot become a texture on a later visit.
+    if (session.closed || session.generation !== generation) {
+      releaseBitmap(image);
       return;
     }
     if (session.images.get(key) !== entry) {
       session.inFlight = Math.max(0, session.inFlight - 1);
+      releaseBitmap(image);
       return;
     }
     session.inFlight = Math.max(0, session.inFlight - 1);
@@ -1739,12 +1895,15 @@
         overviewImage: null,
         overviewState: "empty",
         overviewTexture: null,
+        overviewRequest: null,
+        overviewToken: 0,
         textureToken: 0,
         underlay: null,
         northCap: null,
         southCap: null,
         capKey: "",
         closed: false,
+        destroying: false,
       };
       sessions.set(viewer, session);
       bindTick(session, viewer);
@@ -1802,23 +1961,76 @@
     return update(viewer);
   }
 
+  /**
+   * Release the disc's WebGL resources and pending fetches for this viewer.
+   * Primitives, tile textures, the Blue Marble overview texture, and vertex
+   * buffers are destroyed. In-flight tile requests are cancelled and the
+   * overview download is aborted. Safe to call twice. The next attach starts
+   * a new session, so a return to flat does not keep the previous GPU objects.
+   * The one shared disc shader stays on the context.
+   */
   function destroy(viewer) {
-    var session = sessions.get(viewer);
-    if (!defined(session)) {
+    if (!defined(viewer)) {
       return;
     }
+    var session;
+    try {
+      session = sessions.get(viewer);
+    } catch (ignore) {
+      return;
+    }
+    if (!defined(session) || session.destroying === true) {
+      return;
+    }
+    // closed stops a late onload from uploading. generation retires a fetch
+    // that ignores cancel. The listener is removed before any GPU object so
+    // this turn cannot rebuild what it is freeing.
+    session.destroying = true;
+    session.closed = true;
     session.generation += 1;
     if (typeof session.removeTick === "function") {
-      session.removeTick();
+      try {
+        session.removeTick();
+      } catch (ignoreTick) {}
     }
-    cancelImageLoads(session);
-    dropImages(session);
-    dropMeshes(session);
-    releaseOwnedProvider(session);
-    destroyDisc(session);
+    session.removeTick = null;
+    session.onTick = null;
+    try {
+      cancelImageLoads(session);
+    } catch (ignoreLoads) {}
+    try {
+      dropImages(session);
+    } catch (ignoreImages) {}
+    try {
+      dropMeshes(session);
+    } catch (ignoreMeshes) {}
+    try {
+      destroyDisc(session);
+    } catch (ignoreDisc) {}
+    try {
+      releaseOwnedProvider(session);
+    } catch (ignoreProvider) {}
+    var oldTiles = session.tiles;
+    if (Array.isArray(oldTiles)) {
+      var ti;
+      for (ti = 0; ti < oldTiles.length; ti++) {
+        var tile = oldTiles[ti];
+        if (!defined(tile)) {
+          continue;
+        }
+        tile.mesh = null;
+        tile.image = null;
+        tile.fallbackImage = null;
+      }
+      oldTiles.length = 0;
+    }
     session.tiles = [];
     session.view = emptySelection({ flat: false });
+    session.viewKey = "";
+    session.spec = null;
+    session.limits = null;
     session.provider = null;
+    session.ownsProvider = false;
     sessions.delete(viewer);
   }
 
@@ -2960,6 +3172,85 @@
     return { s: u, t: 1 - v };
   }
 
+  function capST(x, y) {
+    return { s: 0.5 + x / (2 * CAP_RADIUS), t: 0.5 + y / (2 * CAP_RADIUS) };
+  }
+
+  function pushCapVertex(dst, x, y) {
+    var st = capST(x, y);
+    var index = dst.positions.length / 3;
+    dst.positions.push(x, y, 0);
+    dst.sts.push(st.s, st.t);
+    dst.uvs.push(st.s, st.t);
+    return index;
+  }
+
+  // Global Status integration (Dec 14): paints the north cap texture for a basemap id, or null.
+  function paintNorthCap(id) {
+    var edge = CAP_EDGE_COLORS[id];
+    if (!edge || !root.document || typeof root.document.createElement !== "function") {
+      return null;
+    }
+    var canvas = root.document.createElement("canvas");
+    canvas.width = CAP_CANVAS;
+    canvas.height = CAP_CANVAS;
+    var g = canvas.getContext("2d");
+    if (!g) {
+      return null;
+    }
+    var n = edge.length;
+    var rgb = new Array(n);
+    var mean = [0, 0, 0];
+    var i;
+    var raw = new Array(n);
+    for (i = 0; i < n; i++) {
+      var v = parseInt(edge[i], 16);
+      raw[i] = [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+      mean[0] += raw[i][0] / n;
+      mean[1] += raw[i][1] / n;
+      mean[2] += raw[i][2] / n;
+    }
+    // Smooth around the ring (5 samples, about 28 degrees) so the cap shows no spokes.
+    for (i = 0; i < n; i++) {
+      var acc = [0, 0, 0];
+      var wsum = 0;
+      for (var d = -2; d <= 2; d++) {
+        var wd = 3 - Math.abs(d);
+        var q = raw[(((i + d) % n) + n) % n];
+        acc[0] += q[0] * wd;
+        acc[1] += q[1] * wd;
+        acc[2] += q[2] * wd;
+        wsum += wd;
+      }
+      rgb[i] = [acc[0] / wsum, acc[1] / wsum, acc[2] / wsum];
+    }
+    var data = g.createImageData(CAP_CANVAS, CAP_CANVAS);
+    var px = data.data;
+    for (var j = 0; j < CAP_CANVAS; j++) {
+      for (i = 0; i < CAP_CANVAS; i++) {
+        var x = ((i + 0.5) / CAP_CANVAS - 0.5) * 2;
+        var y = (0.5 - (j + 0.5) / CAP_CANVAS) * 2;
+        var r = Math.min(1, Math.sqrt(x * x + y * y));
+        var lon = Math.atan2(x, -y);
+        var f = ((lon + Math.PI) / (2 * Math.PI)) * n - 0.5;
+        var k0 = Math.floor(f);
+        var a = f - k0;
+        var c0 = rgb[((k0 % n) + n) % n];
+        var c1 = rgb[(((k0 + 1) % n) + n) % n];
+        // Uniform mean inside 40% of the cap radius, the edge colours at the 85.05N edge.
+        var rr = Math.max(0, Math.min(1, (r - 0.4) / 0.6));
+        var w = rr * rr * (3 - 2 * rr);
+        var o = (j * CAP_CANVAS + i) * 4;
+        for (var ch = 0; ch < 3; ch++) {
+          px[o + ch] = Math.round(mean[ch] * (1 - w) + (c0[ch] * (1 - a) + c1[ch] * a) * w);
+        }
+        px[o + 3] = 255;
+      }
+    }
+    g.putImageData(data, 0, 0);
+    return canvas;
+  }
+
   function pushOverviewVertex(dst, x, y) {
     var st = overviewST(x, y);
     var index = dst.positions.length / 3;
@@ -2987,17 +3278,18 @@
     }
   }
 
-  function buildRingMesh(longitudes, innerLat, outerLat, fan) {
+  function buildRingMesh(longitudes, innerLat, outerLat, fan, capTexture) {
     var dst = { positions: [], sts: [], uvs: [], indices: [] };
     var i;
+    var pushFan = capTexture ? pushCapVertex : pushOverviewVertex;
     if (fan) {
-      pushOverviewVertex(dst, 0, 0);
+      pushFan(dst, 0, 0);
       for (i = 0; i < longitudes.length; i++) {
         var ring = projectForward(longitudes[i], outerLat);
         if (!ring) {
           continue;
         }
-        pushOverviewVertex(dst, ring.x, ring.y);
+        pushFan(dst, ring.x, ring.y);
       }
       var count = dst.positions.length / 3;
       for (i = 1; i < count - 1; i++) {
@@ -3036,12 +3328,18 @@
     return packMesh(dst.positions, dst.sts, dst.uvs, dst.indices, null);
   }
 
-  function buildCapGeometry(tiles, kind) {
+  function buildCapGeometry(tiles, kind, capTexture) {
     if (kind === "underlay") {
       return buildRingMesh(uniformLongitudes(CAP_N), 0, -Math.PI / 2, true);
     }
     if (kind === "north") {
-      return buildRingMesh(capLongitudes(tiles, "north"), 0, MERCATOR_LATITUDE, true);
+      // TODO The north fan uses the full overview image, not the 512px center
+      // crop described in 01-reference-notes.md. The pole texel is the middle
+      // of Blue Marble (dark Arctic ocean) and goes soft when zoomed. A failed
+      // overview stays on the #0f172a slate from makeSlate.
+      // Global Status integration (Dec 14): with capTexture the fan samples the painted cap
+      // (paintNorthCap) instead of the overview; see CAP_EDGE_COLORS.
+      return buildRingMesh(capLongitudes(tiles, "north"), 0, MERCATOR_LATITUDE, true, capTexture);
     }
     if (kind === "south") {
       return buildRingMesh(capLongitudes(tiles, "south"), -MERCATOR_LATITUDE, -Math.PI / 2, false);
@@ -3144,7 +3442,9 @@
     if (typeof resource.isDestroyed === "function" && resource.isDestroyed()) {
       return;
     }
-    resource.destroy();
+    try {
+      resource.destroy();
+    } catch (ignore) {}
   }
 
   function removePrimitive(viewer, primitive) {
@@ -3266,8 +3566,8 @@
         },
       },
       renderState: discState(Cesium, context),
-      // Global Status integration (Dec 14): draw the basemap in the opaque pass so overlay
-      // shapes in the translucent pass always land on top of it. Re-apply on the next drop.
+      // Global Status integration (Dec 14): tile and cap meshes draw in the opaque pass so the app's
+      // translucent overlays (simulator rings, fills, night shade) always draw on top.
       pass: Cesium.Pass.OPAQUE,
       boundingVolume: sphere,
       modelMatrix: Cesium.Matrix4.clone(Cesium.Matrix4.IDENTITY),
@@ -3309,12 +3609,37 @@
       },
     };
     command.owner = record;
-    viewer.scene.primitives.add(record);
+    try {
+      viewer.scene.primitives.add(record);
+    } catch (addError) {
+      record.destroy();
+      throw addError;
+    }
     return record;
+  }
+
+  function abortOverview(session) {
+    session.overviewToken = (session.overviewToken || 0) + 1;
+    var img = session.overviewRequest;
+    session.overviewRequest = null;
+    if (!defined(img)) {
+      return;
+    }
+    img.onload = null;
+    img.onerror = null;
+    try {
+      // Stops the download and drops the decoded bitmap.
+      img.src = "";
+    } catch (ignore) {}
   }
 
   function overviewUrlList() {
     var list = [];
+    // Global Status integration (Dec 14): the overview is hosted on globalstatus.app
+    // (assets/flat-earth/blue-marble-2048.webp, CC0). No Wikimedia fetch at runtime.
+    if (typeof root.FlatEarthOverviewUrl === "string" && root.FlatEarthOverviewUrl.length > 0) {
+      return [root.FlatEarthOverviewUrl];
+    }
     if (typeof root.FlatEarthOverviewUrl === "string" && root.FlatEarthOverviewUrl.length > 0) {
       list.push(root.FlatEarthOverviewUrl);
     }
@@ -3330,7 +3655,6 @@
     }
     pushRelative("overview/blue-marble-2048.webp");
     pushRelative("overview/blue-marble-2048.jpg");
-    list.push(OVERVIEW_REMOTE);
     return list;
   }
 
@@ -3377,8 +3701,17 @@
     }
     var urls = overviewUrlList();
     var index = 0;
+    var token = session.overviewToken || 0;
+    function overviewLive() {
+      return (
+        !session.closed &&
+        !session.destroying &&
+        token === session.overviewToken &&
+        sessions.get(session.viewer) === session
+      );
+    }
     function next() {
-      if (session.closed || sessions.get(session.viewer) !== session) {
+      if (!overviewLive()) {
         return;
       }
       if (index >= urls.length) {
@@ -3387,10 +3720,14 @@
         return;
       }
       var img = new root.Image();
+      session.overviewRequest = img;
       img.crossOrigin = "anonymous";
       img.onload = function () {
-        if (session.closed || sessions.get(session.viewer) !== session) {
+        if (!overviewLive()) {
           return;
+        }
+        if (session.overviewRequest === img) {
+          session.overviewRequest = null;
         }
         if (!(img.width > 0) || !(img.height > 0)) {
           index += 1;
@@ -3404,6 +3741,9 @@
         requestRender(session);
       };
       img.onerror = function () {
+        if (!overviewLive()) {
+          return;
+        }
         index += 1;
         next();
       };
@@ -3413,7 +3753,7 @@
   }
 
   function discSignature(session) {
-    var parts = [String(session.textureToken)];
+    var parts = [String(session.textureToken), defined(session.spec) ? String(session.spec.id) : "-"];
     var tiles = session.tiles || [];
     var i;
     for (i = 0; i < tiles.length; i++) {
@@ -3446,8 +3786,19 @@
       session.overviewTexture = texture;
     }
     var tiles = session.tiles || [];
+    var capId = defined(session.spec) ? session.spec.id : null;
+    if (session.northCapId !== capId) {
+      destroyGl(session.northCapTexture);
+      session.northCapTexture = null;
+      session.northCapId = capId;
+      var capCanvas = paintNorthCap(capId);
+      if (defined(capCanvas)) {
+        session.northCapTexture = makeTexture(Cesium, viewer.scene.context, capCanvas);
+      }
+    }
+    var capTexture = session.northCapTexture || null;
     var underBuilt = buildCapGeometry(tiles, "underlay");
-    var northBuilt = buildCapGeometry(tiles, "north");
+    var northBuilt = buildCapGeometry(tiles, "north", !!capTexture);
     var southBuilt = buildCapGeometry(tiles, "south");
     if (!defined(underBuilt) || !defined(northBuilt) || !defined(southBuilt)) {
       return;
@@ -3457,7 +3808,7 @@
     var south = null;
     try {
       under = makeTexturedMesh(viewer, underBuilt, session.overviewImage, UNDERLAY_LIFT, false, texture);
-      north = makeTexturedMesh(viewer, northBuilt, session.overviewImage, CAP_LIFT, false, texture);
+      north = makeTexturedMesh(viewer, northBuilt, session.overviewImage, CAP_LIFT, false, capTexture || texture);
       south = makeTexturedMesh(viewer, southBuilt, session.overviewImage, CAP_LIFT, false, texture);
     } catch (meshError) {
       destroyMesh(under);
@@ -3511,8 +3862,14 @@
     session.southCap = null;
     session.capKey = "";
     releaseOverviewTexture(session);
+    destroyGl(session.northCapTexture);
+    session.northCapTexture = null;
+    session.northCapId = undefined;
+    abortOverview(session);
+    releaseBitmap(session.overviewImage);
     session.overviewImage = null;
     session.overviewState = "empty";
+    session.textureToken += 1;
   }
 
   // The cached mesh stores child UVs, 0..1 across that tile. Sampling an

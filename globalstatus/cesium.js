@@ -683,8 +683,8 @@ async function startGlobe() {
     infoBox: false,
     selectionIndicator: false,
     baseLayer: new Cesium.ImageryLayer(imagery),
-    // Flat Earth test build only (?flat=1); undefined keeps Cesium's default projection.
-    mapProjection: window.GsaFlatEarth ? window.GsaFlatEarth.viewerProjection() : undefined,
+    // Flat Earth: a plain GeographicProjection (same as the default) that FLAT upgrades when it loads.
+    mapProjection: window.GsaFlatBoot ? window.GsaFlatBoot.hostProjection() : undefined,
     terrainProvider: new Cesium.EllipsoidTerrainProvider(),
     skyBox: false,
     orderIndependentTranslucency: false,
@@ -934,8 +934,8 @@ async function startGlobe() {
   initGlobeLevelControls(viewer);
   if (window.GsaStreet) window.GsaStreet.attach(viewer);
   if (window.GsaMeasure) window.GsaMeasure.attach(viewer);
-  // Flat Earth view: test build, does nothing unless the ?flat=1 flag is set.
-  if (window.GsaFlatEarth) window.GsaFlatEarth.attach(viewer);
+  // Flat Earth view: adds the FLAT button; its code loads only when FLAT is pressed (?flat=0 turns it off).
+  if (window.GsaFlatBoot) window.GsaFlatBoot.attach(viewer, { dayNight: () => Boolean(state.layers.daynight || state.layers.sky) });
   dismissBootSplash();
   // Do not pin a hardcoded city. Place the location pin only after a fresh lookup.
   if (window.GsaSearch && window.GsaSearch.locateStartup) {

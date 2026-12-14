@@ -1,64 +1,68 @@
-/* Global Status: Flat Earth view mode, overlay and app integration (test build).
+/* Global Status: Flat Earth view mode, overlay and app integration.
  *
- * Loaded only when the test flag is on (see the loader in index.html):
- *   ?flat=1 once (remembered in localStorage "gsFlatEarth"), ?flat=0 to clear it.
- * Normal visitors never download this file, the FLAT button never appears, and
- * the Viewer keeps Cesium's default projection.
+ * Lazy: flat-earth-boot.js (always loaded, small) adds the FLAT button and loads this
+ * file, flat-earth.js, flat-earth-tiles.js, flat-earth-proj.js and flat-earth-geom.js only
+ * when FLAT is pressed. ?flat=0 is the kill switch (no button, nothing loads).
  *
- * Source of truth for projection, camera and picking: flat-earth.js (FlatEarth),
- * built alongside the basemap. This file never projects inside Cesium itself:
- *   - viewerProjection() hands FlatEarth.installProjection(Cesium) to the Viewer.
- *     It is geographic in 3D / 2.5D / 2D and the ESRI:102016 disc only in "flat".
- *   - FLAT runs FlatEarth.frameDisc(viewer) (mode "flat", camera clamp, rim pick guard,
- *     heading lock, touch pinch on the disc). Leaving uses FlatEarth.setMode().
- * What this file adds on top (items A, B, D of the split):
- *   A. Entity shapes (polylines, polygons, ellipse rings from the simulators, rectangles)
- *      are redrawn for the disc: densified, split over the South Pole, South-Pole
- *      polygons as rim + hole, triangulated on the disc and subdivided so Cesium's
- *      per-vertex projection draws them exactly. Simulator math is untouched; only the
- *      output geometry is redrawn. Built synchronously on the main thread because the
- *      1.128 geometry workers would project plate carree.
- *   B. Points, pins, ships and labels are placed by Cesium through the projection at
- *      their true lon/lat. Heading icons get rotation + longitude (parallel-scale
- *      corrected) while flat, so they point along their track on the disc.
- *   C. Extra guards on top of FlatEarth's: scene.pick / drillPick outside the rim return
- *      nothing, computeViewRectangle reports true lon/lat bounds of the view.
- *   D. FLAT button next to 3D / 2.5D / 2D, badge, basemap hook (setBasemap), and the
- *      FlatEarthTiles basemap when it loads; a plain dark disc otherwise.
- * Anything that cannot be projected yet (raw Primitives, models, 3D tiles, corridors,
- * walls, cylinders, boxes, paths) is hidden while flat and restored after.
+ * Source of truth for projection, camera and picking: flat-earth.js (FlatEarth), built
+ * alongside the basemap. The Viewer was built with the boot file's plain
+ * GeographicProjection; adopt() upgrades that same instance to FlatEarth's projection
+ * class (geographic in 3D / 2.5D / 2D, the spherical polar disc only in "flat"), because
+ * Cesium 1.128 keeps the constructor's projection for the life of the scene.
+ *
+ * What this file adds on top of FlatEarth:
+ *   A. Entity shapes (polylines, polygons, ellipses, rectangles, corridors, walls,
+ *      polyline volumes) redrawn for the disc: great-circle densified, split over the
+ *      South Pole, South-Pole polygons as rim + hole, triangulated on the disc and
+ *      subdivided so Cesium's per-vertex projection draws them exactly. Dashed, glowing,
+ *      arrow and outline line materials are kept. 3D models, boxes, cylinders and
+ *      ellipsoids become a flat dot. Simulator math is untouched; only output geometry
+ *      is redrawn, synchronously, because the 1.128 geometry workers project plate carree.
+ *   A2. Raw Primitives (power lines, ALPR camera cones, ...) are captured when they are
+ *      added and mirrored on the disc; the plate-carree originals are paused while flat.
+ *      Other layers' PolylineCollections are densified along great circles while flat.
+ *   B. Points, pins, ships and labels are placed by Cesium through the projection at their
+ *      true lon/lat. Heading icons get rotation + longitude (parallel-scale corrected).
+ *   C. Extra guards: scene.pick / drillPick outside the rim return nothing, and
+ *      computeViewRectangle reports true lon/lat bounds of the view.
+ *   D. FLAT button (from the boot file), badge, basemap hook (setBasemap), FlatEarthTiles
+ *      basemap (plain dark disc if it fails), DAY / NIGHT night shade on the disc.
+ * Still hidden while flat: entity path trails, 3D tiles, and any raw primitive that was
+ * built before FLAT loaded and cannot be rebuilt (see stats().hiddenPrimitives).
  *
  * Original code for this project.
  */
 (function () {
   "use strict";
   var P = window.GsaFlatProj, G = window.GsaFlatGeom;
-  var FLAG_KEY = "gsFlatEarth";
   var TICK_MS = 250;
+  var OVERVIEW_URL = "/assets/flat-earth/blue-marble-2048.webp?v=20261214fe2";
 
-  function readFlag() {
-    try {
-      var q = new URLSearchParams(location.search).get("flat");
-      if (q === "1") { localStorage.setItem(FLAG_KEY, "1"); return true; }
-      if (q === "0") { localStorage.removeItem(FLAG_KEY); return false; }
-      return localStorage.getItem(FLAG_KEY) === "1";
-    } catch (e) { return false; }
-  }
   function FE() { return window.FlatEarth; }
   function FT() { return window.FlatEarthTiles; }
 
   var S = {
-    viewer: null, C: null, active: false, busy: false, error: null,
-    rot: new Set(), recs: new Map(), hidden: [], layer: null, disc: null,
+    viewer: null, C: null, opts: {}, active: false, busy: false, error: null,
+    rot: new Set(), recs: new Map(), hidden: new Map(), layer: null, disc: null, night: null, nightKey: "",
     basemap: undefined, tiles: false, tilesError: null, timer: 0, saved: {},
-    stats: { shapes: 0, fills: 0, lines: 0, hiddenPrimitives: 0 }
+    dense: new Map(),
+    stats: { shapes: 0, fills: 0, lines: 0, dots: 0, mirrored: 0, hiddenPrimitives: 0, densified: 0, night: false }
   };
 
-  // ------------------------------------------------------------ Viewer projection
-  function viewerProjection() {
-    if (!readFlag() || !FE() || !window.Cesium) return undefined;
-    try { return FE().installProjection(window.Cesium); }
-    catch (e) { console.warn("Flat Earth projection not installed", e); S.error = String(e); return undefined; }
+  // ------------------------------------------------------------ projection
+  // Upgrade the Viewer's own GeographicProjection instance to FlatEarthProjection.
+  function adopt(viewer, host) {
+    var C = window.Cesium, proj = viewer.scene.mapProjection;
+    if (!proj) throw new Error("no map projection");
+    if (proj.isFlatEarthProjection === true) return proj;
+    if (host && proj !== host) throw new Error("the Viewer was not built with the Flat Earth host projection");
+    if (Object.getPrototypeOf(proj) !== C.GeographicProjection.prototype) throw new Error("the map projection is not geographic");
+    FE().installProjection(C);
+    var Proj = FE().Projection;
+    Object.setPrototypeOf(proj, Proj.prototype);
+    proj._flat = false; proj._mode = "3d";
+    FE().projection = proj;
+    return proj;
   }
 
   // ------------------------------------------------------------ B: heading icons
@@ -140,9 +144,11 @@
   }
 
   // ------------------------------------------------------------ A: shapes on the disc
-  var SHAPES = ["polyline", "polygon", "ellipse", "rectangle"];
-  var HIDE = ["corridor", "wall", "cylinder", "box", "model", "path", "ellipsoid", "plane", "polylineVolume"];
+  var SHAPES = ["polyline", "polygon", "ellipse", "rectangle", "corridor", "wall", "polylineVolume"];
+  var DOTS = ["model", "box", "cylinder", "ellipsoid", "plane"];
+  var HIDE = ["path"];
   var LIFT = 8; // metres: above the basemap tile meshes (they lift 0.25-1 m in SCENE2D)
+  var LINE_TYPES = { Color: 1, PolylineDash: 1, PolylineGlow: 1, PolylineArrow: 1, PolylineOutline: 1 };
 
   function val(p, t) { return p && typeof p.getValue === "function" ? p.getValue(t) : p; }
   function colorOf(mat, t, fallback) {
@@ -155,6 +161,23 @@
     if (v instanceof C.Color) return v;
     if (v && v.color instanceof C.Color) return v.color;
     return fallback;
+  }
+  // Line material for the disc: dashed, glow, arrow and outline lines keep their look.
+  function lineMaterial(mat, t, fallback) {
+    var C = S.C;
+    try {
+      if (mat && typeof mat.getType === "function") {
+        var type = mat.getType(t);
+        if (LINE_TYPES[type] && type !== "Color") {
+          var u = mat.getValue(t, {}) || {};
+          var clean = {};
+          Object.keys(u).forEach(function (k) { if (u[k] !== undefined) clean[k] = u[k]; });
+          return C.Material.fromType(type, clean);
+        }
+      }
+      if (mat instanceof C.Material) return mat;
+    } catch (e) { /* fall back to a solid colour */ }
+    return C.Material.fromType("Color", { color: colorOf(mat, t, fallback) });
   }
   function lonLatOf(carts) {
     var C = S.C, out = [];
@@ -170,19 +193,20 @@
     return out;
   }
 
-  // Disc polygon {outer, holes} (metres) -> one synchronous Primitive.
-  function fillPrimitive(res, color, id) {
+  // Disc polygon {outer, holes} (metres) -> one GeometryInstance on true positions.
+  function fillInstance(res, color, id) {
     var C = S.C;
+    if (!res || !res.outer || res.outer.length < 3) return null;
     var rings = [res.outer].concat(res.holes || []), flat = [], holeIdx = [];
     rings.forEach(function (r, k) {
       if (k > 0) holeIdx.push(flat.length);
       r.forEach(function (p) { flat.push(p); });
     });
-    if (res.outer.length < 3) return null;
     var tri = C.PolygonPipeline.triangulate(flat.map(function (p) { return new C.Cartesian2(p.x, p.y); }), holeIdx);
     if (!tri || !tri.length) return null;
-    var xs = flat.map(function (p) { return p.x; }), ys = flat.map(function (p) { return p.y; });
-    var diag = Math.hypot(Math.max.apply(null, xs) - Math.min.apply(null, xs), Math.max.apply(null, ys) - Math.min.apply(null, ys));
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    flat.forEach(function (p) { if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x; if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y; });
+    var diag = Math.hypot(maxX - minX, maxY - minY);
     var sub = G.subdivideTriangles(flat, tri, Math.min(400000, Math.max(20000, diag / 16)), 60000);
     var values = new Float64Array(sub.points.length * 3);
     for (var i = 0; i < sub.points.length; i++) {
@@ -197,43 +221,74 @@
       primitiveType: C.PrimitiveType.TRIANGLES,
       boundingSphere: C.BoundingSphere.fromVertices(values)
     });
+    S.stats.fills++;
+    return new C.GeometryInstance({ geometry: geometry, id: id, attributes: { color: C.ColorGeometryInstanceAttribute.fromColor(color) } });
+  }
+  // All fills of a group in one synchronous Primitive. No depth test: shapes always draw
+  // over the basemap tile meshes, in the order the layers added them.
+  function flushFills(group) {
+    var C = S.C;
+    if (!group.pending.length) return;
     var prim = new C.Primitive({
-      geometryInstances: new C.GeometryInstance({ geometry: geometry, id: id, attributes: { color: C.ColorGeometryInstanceAttribute.fromColor(color) } }),
-      // No depth test: shapes always draw over the basemap tile meshes (which carry their
-      // own small lifts in SCENE2D), in the order the layers added them.
-      appearance: new C.PerInstanceColorAppearance({ flat: true, translucent: color.alpha < 1, closed: false, renderState: { depthTest: { enabled: false }, depthMask: false } }),
+      geometryInstances: group.pending.map(function (x) { return x.inst; }),
+      appearance: new C.PerInstanceColorAppearance({ flat: true, translucent: true, closed: false, renderState: { depthTest: { enabled: false }, depthMask: false } }),
       asynchronous: false, compressVertices: false
     });
     prim.__gsFlatOwn = true;
-    S.stats.fills++;
-    return prim;
+    group.fills.add(prim);
+    group.pending = [];
   }
-  function addLine(group, points, color, width, id) {
+  function addFill(group, res, color, id) {
+    var inst = fillInstance(res, color, id);
+    if (inst) group.pending.push({ inst: inst, alpha: color.alpha });
+  }
+  function addLine(group, points, material, width, id) {
     if (points.length < 2) return;
-    var C = S.C;
-    group.lines.add({ positions: cartsOf(points), width: width || 2, material: C.Material.fromType("Color", { color: color }), id: id });
+    // Translucent pass: opaque lines would lose the depth tie with the basemap tile meshes.
+    material.translucent = true;
+    group.lines.add({ positions: cartsOf(points), width: width || 2, material: material, id: id });
     S.stats.lines++;
   }
+  function addLonLatLine(group, lls, material, width, id) {
+    if (lls.length < 2) return;
+    G.projectLine(lls, { tol: 1500 }).forEach(function (part) { addLine(group, part, material, width, id); });
+  }
+  function addDot(group, ll, color, id) {
+    var C = S.C;
+    if (!ll) return;
+    if (!group.points) { group.points = new C.PointPrimitiveCollection(); group.points.__gsFlatOwn = true; group.root.add(group.points); }
+    group.points.add({ position: C.Cartesian3.fromDegrees(ll.lon, Math.max(ll.lat, -90 + 5.7e-5), LIFT), pixelSize: 9, color: color,
+      outlineColor: C.Color.fromCssColorString("#0f172a"), outlineWidth: 1.5, disableDepthTestDistance: Number.POSITIVE_INFINITY, id: id });
+    S.stats.dots++;
+  }
 
-  function newGroup() {
-    var C = S.C, group = { fills: new C.PrimitiveCollection(), lines: new C.PolylineCollection() };
-    group.fills.__gsFlatOwn = true; group.lines.__gsFlatOwn = true;
-    S.layer.add(group.fills); S.layer.add(group.lines);
+  function newGroup(parent) {
+    var C = S.C, group = { root: new C.PrimitiveCollection(), fills: new C.PrimitiveCollection(), lines: new C.PolylineCollection(), points: null, pending: [] };
+    group.root.__gsFlatOwn = true; group.fills.__gsFlatOwn = true; group.lines.__gsFlatOwn = true;
+    group.root.add(group.fills); group.root.add(group.lines);
+    (parent || S.layer).add(group.root);
     return group;
   }
   function dropGroup(group) {
     if (!group) return;
-    try { S.layer.remove(group.fills); S.layer.remove(group.lines); } catch (e) { /* already gone */ }
+    try { S.layer.remove(group.root); } catch (e) { /* already gone */ }
   }
 
   // Inputs that decide an entity's disc geometry at time t, as a short string.
-  function signature(e, t) {
+  function signature(e, t, rec) {
     var parts = [];
-    function carts(a) { if (!a) return "-"; var s = a.length + ":"; var step = Math.max(1, Math.floor(a.length / 64)); for (var i = 0; i < a.length; i += step) s += a[i].x.toFixed(0) + "," + a[i].y.toFixed(0) + ";"; return s; }
-    if (e.polyline) parts.push("L" + carts(val(e.polyline.positions, t)) + val(e.polyline.show, t));
-    if (e.polygon) { var h = val(e.polygon.hierarchy, t); parts.push("P" + carts(h && (h.positions || h)) + ((h && h.holes) ? h.holes.length : 0) + val(e.polygon.show, t)); }
-    if (e.ellipse) { var p = val(e.position, t); parts.push("E" + (p ? p.x.toFixed(0) + "," + p.y.toFixed(0) : "-") + "|" + val(e.ellipse.semiMajorAxis, t) + "|" + val(e.ellipse.semiMinorAxis, t) + "|" + val(e.ellipse.rotation, t) + val(e.ellipse.show, t)); }
-    if (e.rectangle) { var r = val(e.rectangle.coordinates, t); parts.push("R" + (r ? [r.west, r.south, r.east, r.north].join(",") : "-") + val(e.rectangle.show, t)); }
+    function carts(a) { if (!a) return "-"; var s = a.length + ":"; var step = Math.max(1, Math.floor(a.length / 64)); for (var i = 0; i < a.length; i += step) s += a[i].x.toFixed(0) + "," + a[i].y.toFixed(0) + ";"; if (a.length) s += a[a.length - 1].x.toFixed(0); return s; }
+    function show(name) { return name in rec.original ? val(rec.original[name], t) : undefined; }
+    function pos() { var p = val(e.position, t); return p ? p.x.toFixed(0) + "," + p.y.toFixed(0) + "," + p.z.toFixed(0) : "-"; }
+    function mat(m) { var c = colorOf(m, t, null); return (m && typeof m.getType === "function" ? m.getType(t) : "") + (c ? c.toCssHexString() : ""); }
+    if (e.polyline) parts.push("L" + carts(val(e.polyline.positions, t)) + show("polyline") + val(e.polyline.width, t) + mat(e.polyline.material));
+    if (e.polygon) { var h = val(e.polygon.hierarchy, t); parts.push("P" + carts(h && (h.positions || h)) + ((h && h.holes) ? h.holes.length : 0) + show("polygon") + mat(e.polygon.material) + val(e.polygon.outline, t)); }
+    if (e.ellipse) parts.push("E" + pos() + "|" + val(e.ellipse.semiMajorAxis, t) + "|" + val(e.ellipse.semiMinorAxis, t) + "|" + val(e.ellipse.rotation, t) + show("ellipse") + mat(e.ellipse.material) + val(e.ellipse.outline, t));
+    if (e.rectangle) { var r = val(e.rectangle.coordinates, t); parts.push("R" + (r ? [r.west, r.south, r.east, r.north].join(",") : "-") + show("rectangle") + mat(e.rectangle.material)); }
+    if (e.corridor) parts.push("C" + carts(val(e.corridor.positions, t)) + show("corridor") + mat(e.corridor.material));
+    if (e.wall) parts.push("W" + carts(val(e.wall.positions, t)) + show("wall") + mat(e.wall.material));
+    if (e.polylineVolume) parts.push("V" + carts(val(e.polylineVolume.positions, t)) + show("polylineVolume") + mat(e.polylineVolume.material));
+    DOTS.forEach(function (k) { if (e[k]) parts.push(k + pos() + show(k)); });
     return parts.join("#");
   }
 
@@ -251,47 +306,56 @@
   function buildShapes(e, t, group, original) {
     var C = S.C, def = C.Color.fromCssColorString("#9fd4e2");
     function shown(k) { var v = val(original[k], t); return v === undefined ? true : !!v; }
-    function polyFill(res, g, k) {
+    function polyFill(res, g) {
       var fillOn = g.fill === undefined ? true : !!val(g.fill, t);
-      if (fillOn) { var prim = fillPrimitive(res, colorOf(g.material, t, def.withAlpha(0.4)), e); if (prim) group.fills.add(prim); }
+      if (fillOn) addFill(group, res, colorOf(g.material, t, def.withAlpha(0.4)), e);
       if (val(g.outline, t)) {
-        var oc = colorOf(g.outlineColor, t, C.Color.BLACK);
-        if (!res.southPole) addLine(group, res.outer.concat([res.outer[0]]), oc, 1.5, e);
-        (res.holes || []).forEach(function (h) { addLine(group, h.concat([h[0]]), oc, 1.5, e); });
+        var om = C.Material.fromType("Color", { color: colorOf(g.outlineColor, t, C.Color.BLACK) });
+        if (!res.southPole) addLine(group, res.outer.concat([res.outer[0]]), om, 1.5, e);
+        (res.holes || []).forEach(function (h) { addLine(group, h.concat([h[0]]), om, 1.5, e); });
       }
-      void k;
     }
     if (e.polyline && shown("polyline")) {
       var lls = lonLatOf(val(e.polyline.positions, t));
-      if (lls.length > 1) {
-        var w = val(e.polyline.width, t) || 2, lc = colorOf(e.polyline.material, t, def);
-        G.projectLine(lls, { tol: 1500 }).forEach(function (part) { addLine(group, part, lc, w, e); });
-      }
+      if (lls.length > 1) addLonLatLine(group, lls, lineMaterial(e.polyline.material, t, def), val(e.polyline.width, t) || 2, e);
     }
     if (e.polygon && shown("polygon")) {
       var h = val(e.polygon.hierarchy, t);
       var outer = lonLatOf(h && (h.positions || h));
       if (outer.length > 2) {
         var holes = ((h && h.holes) || []).map(function (x) { return lonLatOf(x.positions || x); }).filter(function (x) { return x.length > 2; });
-        polyFill(G.projectPolygon(outer, holes, { tol: 1500 }), e.polygon, "polygon");
+        polyFill(G.projectPolygon(outer, holes, { tol: 1500 }), e.polygon);
       }
     }
     if (e.ellipse && shown("ellipse")) {
       var c = lonLatOf([val(e.position, t)])[0], a = val(e.ellipse.semiMajorAxis, t), b = val(e.ellipse.semiMinorAxis, t);
-      if (c && a > 0) {
-        var res = G.projectCircle(c.lon, c.lat, a, { semiMinor: b > 0 ? b : a, rotation: C.Math.toDegrees(val(e.ellipse.rotation, t) || 0) });
-        polyFill(res, e.ellipse, "ellipse");
-      }
+      if (c && a > 0) polyFill(G.projectCircle(c.lon, c.lat, a, { semiMinor: b > 0 ? b : a, rotation: C.Math.toDegrees(val(e.ellipse.rotation, t) || 0) }), e.ellipse);
     }
     if (e.rectangle && shown("rectangle")) {
       var r = val(e.rectangle.coordinates, t);
-      if (r) polyFill(G.projectPolygon(rectRing(r), [], { tol: 1500 }), e.rectangle, "rectangle");
+      if (r) polyFill(G.projectPolygon(rectRing(r), [], { tol: 1500 }), e.rectangle);
     }
+    // Corridors, walls and polyline volumes: their centre line, in their colour.
+    ["corridor", "wall", "polylineVolume"].forEach(function (k) {
+      if (!e[k] || !shown(k)) return;
+      var pl = lonLatOf(val(e[k].positions, t));
+      var w = k === "corridor" ? 4 : 3;
+      if (pl.length > 1) addLonLatLine(group, pl, C.Material.fromType("Color", { color: colorOf(e[k].material, t, def).withAlpha(Math.max(0.6, colorOf(e[k].material, t, def).alpha)) }), w, e);
+    });
+    // 3D models and solids: a flat dot at the entity's position.
+    var dotDone = false;
+    DOTS.forEach(function (k) {
+      if (dotDone || !e[k] || !shown(k)) return;
+      var ll = lonLatOf([val(e.position, t)])[0];
+      var col = k === "model" ? (val(e.model.color, t) || def) : colorOf(e[k].material, t, def);
+      addDot(group, ll, col.withAlpha(1), e); dotDone = true;
+    });
+    flushFills(group);
   }
 
   function syncEntity(e, dsShow, t, seen) {
-    var hasShape = false, k;
-    for (k = 0; k < SHAPES.length; k++) if (e[SHAPES[k]]) { hasShape = true; break; }
+    var hasShape = false, k, all = SHAPES.concat(DOTS);
+    for (k = 0; k < all.length; k++) if (e[all[k]]) { hasShape = true; break; }
     var hasHidden = false;
     for (k = 0; k < HIDE.length; k++) if (e[HIDE[k]]) { hasHidden = true; break; }
     if (!hasShape && !hasHidden) return;
@@ -299,13 +363,13 @@
     var rec = S.recs.get(e);
     if (!rec) { rec = { original: {}, group: null, sig: null }; S.recs.set(e, rec); }
     // Hide the stock graphics (their geometry is built for plate carree) once each.
-    SHAPES.concat(HIDE).forEach(function (name) {
+    all.concat(HIDE).forEach(function (name) {
       var g = e[name];
       if (g && !(name in rec.original)) { rec.original[name] = g.show; g.show = false; }
     });
     if (!hasShape) return;
     var visible = dsShow && e.isShowing;
-    var sig = visible ? signature(withOriginalShow(e, rec), t) : "hidden";
+    var sig = visible ? signature(e, t, rec) : "hidden";
     if (sig === rec.sig) return;
     rec.sig = sig;
     dropGroup(rec.group); rec.group = null;
@@ -313,18 +377,6 @@
     rec.group = newGroup();
     try { buildShapes(e, t, rec.group, rec.original); S.stats.shapes++; }
     catch (err) { console.warn("Flat Earth shape", e.id, err); }
-  }
-  // signature() reads e.<shape>.show, which we set false; read the layer's own value.
-  function withOriginalShow(e, rec) {
-    var proxy = Object.create(e);
-    SHAPES.forEach(function (name) {
-      if (!e[name]) return;
-      var g = Object.create(e[name]);
-      Object.defineProperty(g, "show", { value: rec.original[name] });
-      Object.defineProperty(proxy, name, { value: g });
-    });
-    Object.defineProperty(proxy, "position", { value: e.position });
-    return proxy;
   }
 
   function restoreEntities() {
@@ -335,29 +387,356 @@
     S.recs.clear();
   }
 
-  // ------------------------------------------------------------ hide what cannot be projected
-  function stalePrimitive(p) {
+  // ------------------------------------------------------------ A2: raw primitives
+  // Captured when a layer adds them (geometry instances are released after the first
+  // build), then mirrored on the disc while flat. The plate-carree original is paused
+  // (its update() does nothing) while flat, so its own show flag keeps working and
+  // decides whether the mirror shows.
+  var CAP = new WeakMap();
+  var addHooked = false;
+  function isRaw(p) {
     var C = S.C;
     return p instanceof C.Primitive || (C.GroundPrimitive && p instanceof C.GroundPrimitive) ||
       (C.GroundPolylinePrimitive && p instanceof C.GroundPolylinePrimitive) ||
       (C.ClassificationPrimitive && p instanceof C.ClassificationPrimitive) ||
       (C.Model && p instanceof C.Model) || (C.Cesium3DTileset && p instanceof C.Cesium3DTileset);
   }
-  function hideStale(coll, depth, entityTree) {
+  function bytesColor(v) {
+    var C = S.C;
+    if (!v || v.length < 4) return null;
+    return C.Color.fromBytes(v[0], v[1], v[2], v[3]);
+  }
+  function captureRaw(p) {
+    var C = S.C, gi = p.geometryInstances;
+    if (!gi) return null;
+    var list = Array.isArray(gi) ? gi : [gi], out = [];
+    var app = p.appearance, appColor = null;
+    try { appColor = app && app.material && app.material.uniforms && app.material.uniforms.color; } catch (e) { appColor = null; }
+    for (var i = 0; i < list.length; i++) {
+      var inst = list[i], g = inst && inst.geometry;
+      if (!g) continue;
+      var col = bytesColor(inst.attributes && inst.attributes.color && inst.attributes.color.value) || (appColor instanceof C.Color ? appColor : null);
+      var it = { id: inst.id, color: col || C.Color.fromCssColorString("#9fd4e2") };
+      if (C.PolygonGeometry && g instanceof C.PolygonGeometry && g._polygonHierarchy) { it.kind = "polygon"; it.h = g._polygonHierarchy; }
+      else if (C.GroundPolylineGeometry && g instanceof C.GroundPolylineGeometry) { it.kind = "line"; it.pos = g._positions; it.width = g.width; }
+      else if (C.PolylineGeometry && g instanceof C.PolylineGeometry) { it.kind = "line"; it.pos = g._positions; it.width = g._width; }
+      else if (C.SimplePolylineGeometry && g instanceof C.SimplePolylineGeometry) { it.kind = "line"; it.pos = g._positions; it.width = 1.5; }
+      else if ((C.CorridorGeometry && g instanceof C.CorridorGeometry) || (C.WallGeometry && g instanceof C.WallGeometry)) { it.kind = "line"; it.pos = g._positions; it.width = 3; }
+      else if (C.CircleGeometry && g instanceof C.CircleGeometry && g._ellipseGeometry) { var ce = g._ellipseGeometry; it.kind = "ellipse"; it.c = ce._center; it.a = ce._semiMajorAxis; it.b = ce._semiMinorAxis; it.rot = ce._rotation; }
+      else if (C.EllipseGeometry && g instanceof C.EllipseGeometry) { it.kind = "ellipse"; it.c = g._center; it.a = g._semiMajorAxis; it.b = g._semiMinorAxis; it.rot = g._rotation; }
+      else if (C.RectangleGeometry && g instanceof C.RectangleGeometry && g._rectangle) { it.kind = "rect"; it.r = g._rectangle; }
+      else if (inst.modelMatrix && !C.Matrix4.equals(inst.modelMatrix, C.Matrix4.IDENTITY)) { it.kind = "dot"; it.c = C.Matrix4.getTranslation(inst.modelMatrix, new C.Cartesian3()); }
+      else continue;
+      out.push(it);
+    }
+    return out.length ? out : null;
+  }
+  function hookAdds() {
+    if (addHooked) return;
+    addHooked = true;
+    var C = S.C, proto = C.PrimitiveCollection.prototype, orig = proto.add;
+    proto.add = function (p) {
+      try {
+        var dsd = S.viewer && S.viewer.dataSourceDisplay;
+        if (dsd && (this === dsd._primitives || this === dsd._groundPrimitives)) return orig.apply(this, arguments);
+        if (p && !p.__gsFlatOwn && p.geometryInstances && !CAP.has(p) && (p instanceof C.Primitive || p instanceof C.GroundPrimitive || p instanceof C.GroundPolylinePrimitive)) {
+          var cap = captureRaw(p);
+          if (cap) CAP.set(p, cap);
+        }
+      } catch (e) { /* capture is best effort */ }
+      return orig.apply(this, arguments);
+    };
+  }
+  // Power lines built before FLAT loaded: rebuild their capture from the same saved
+  // file the layer fetched (browser cache), using the layer's class colours.
+  var POWER = [["#4fa3ff", 1.4], ["#35d08a", 1.6], ["#ffd24a", 2.0], ["#ff9a3c", 2.4], ["#ff4f4f", 2.8], ["#ff4fd8", 3.2], ["#b48cff", 2.8], ["#a7b0ba", 1.4]];
+  var powerJobs = new Map();
+  function powerFile(p) {
+    var ids = p._instanceIds || (p._primitive && p._primitive._instanceIds);
+    if (!ids || !ids.length) return null;
+    for (var i = 0; i < Math.min(ids.length, 8); i++) if (ids[i] && ids[i].__power) return ids[i].__power;
+    return null;
+  }
+  function recapturePower(p) {
+    var file = powerFile(p);
+    if (!file || powerJobs.has(p)) return;
+    var url = "/infra/power-lines/" + file + ".json";
+    try {
+      var hit = performance.getEntriesByType("resource").filter(function (r) { return r.name.indexOf(url) >= 0; }).pop();
+      if (hit) url = hit.name;
+    } catch (e) { /* use the bare path */ }
+    var job = fetch(url, { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (body) {
+      var C = S.C, q = Number(body.q) || 1000, out = [];
+      (body.lines || []).forEach(function (row, i) {
+        var cls = POWER[row[0]] ? row[0] : 7;
+        (Array.isArray(row[1]) ? row[1] : []).forEach(function (part) {
+          if (!Array.isArray(part) || part.length < 4) return;
+          var x = 0, y = 0, lls = [];
+          for (var k = 0; k < part.length; k += 2) { x += part[k]; y += part[k + 1]; lls.push({ lon: x / q, lat: y / q }); }
+          out.push({ kind: "lonlat", lls: lls, width: POWER[cls][1], color: C.Color.fromCssColorString(POWER[cls][0]), id: { __power: file, i: i } });
+        });
+      });
+      CAP.set(p, out);
+    }).catch(function (e) { console.warn("Flat Earth power lines", file, e); });
+    powerJobs.set(p, job);
+  }
+  function buildRaw(items, group) {
+    var C = S.C;
+    items.forEach(function (it) {
+      try {
+        var solid = C.Material.fromType("Color", { color: it.color });
+        if (it.kind === "lonlat") addLonLatLine(group, it.lls, solid, it.width, it.id);
+        else if (it.kind === "line") addLonLatLine(group, lonLatOf(it.pos), solid, it.width || 2, it.id);
+        else if (it.kind === "polygon") {
+          var outer = lonLatOf(it.h.positions || it.h);
+          var holes = (it.h.holes || []).map(function (x) { return lonLatOf(x.positions || x); }).filter(function (x) { return x.length > 2; });
+          if (outer.length > 2) addFill(group, G.projectPolygon(outer, holes, { tol: 1500 }), it.color, it.id);
+        } else if (it.kind === "ellipse") {
+          var c = lonLatOf([it.c])[0];
+          if (c && it.a > 0) addFill(group, G.projectCircle(c.lon, c.lat, it.a, { semiMinor: it.b > 0 ? it.b : it.a, rotation: C.Math.toDegrees(it.rot || 0) }), it.color, it.id);
+        } else if (it.kind === "rect") addFill(group, G.projectPolygon(rectRing(it.r), [], { tol: 1500 }), it.color, it.id);
+        else if (it.kind === "dot") addDot(group, lonLatOf([it.c])[0], it.color.withAlpha(1), it.id);
+      } catch (e) { /* skip one bad instance */ }
+    });
+    flushFills(group);
+  }
+  function modelDot(p) {
+    var C = S.C, m = p.modelMatrix;
+    if (!m) return null;
+    var c = C.Matrix4.getTranslation(m, new C.Cartesian3());
+    return C.Cartesian3.magnitude(c) > 1e6 ? [{ kind: "dot", c: c, color: C.Color.fromCssColorString("#9fd4e2"), id: p.id }] : null;
+  }
+  function pause(p) {
+    if (S.hidden.has(p)) return S.hidden.get(p);
+    var rec = { group: null, built: false };
+    p.update = function () {}; // own property: the prototype's update is back on exit
+    S.hidden.set(p, rec);
+    return rec;
+  }
+  function walkRaw(coll, depth, entityTree, visible) {
     var C = S.C, dsd = S.viewer.dataSourceDisplay;
-    if (!coll || depth > 10) return;
+    if (!coll || depth > 10 || (coll.isDestroyed && coll.isDestroyed())) return;
     for (var i = 0; i < coll.length; i++) {
       var p = coll.get(i);
       if (!p || p.__gsFlatOwn || p === S.layer) continue;
       var inEntities = entityTree || p === dsd._primitives || p === dsd._groundPrimitives;
-      if (p instanceof C.PrimitiveCollection) { hideStale(p, depth + 1, inEntities); continue; }
-      if (inEntities || !stalePrimitive(p) || p.__gsFlatHidden || !p.show) continue;
-      p.__gsFlatHidden = true; p.show = false; S.hidden.push(p); S.stats.hiddenPrimitives++;
+      if (p instanceof C.PrimitiveCollection) { walkRaw(p, depth + 1, inEntities, visible && p.show !== false); continue; }
+      if (inEntities || !isRaw(p)) continue;
+      var rec = pause(p);
+      if (!rec.built) {
+        var items = CAP.get(p) || ((C.Model && p instanceof C.Model) ? modelDot(p) : null);
+        if (!items && C.GroundPolylinePrimitive && p instanceof C.GroundPolylinePrimitive) recapturePower(p);
+        if (items) {
+          rec.group = newGroup(); rec.built = true;
+          buildRaw(items, rec.group);
+          S.stats.mirrored++;
+        }
+      }
+      if (rec.group) rec.group.root.show = visible && p.show !== false;
     }
   }
+  function rawName(p) {
+    var C = S.C;
+    if (C.Cesium3DTileset && p instanceof C.Cesium3DTileset) return "3D tiles";
+    if (C.Model && p instanceof C.Model) return "model";
+    if (C.GroundPolylinePrimitive && p instanceof C.GroundPolylinePrimitive) return "ground polyline (built before FLAT)";
+    if (C.GroundPrimitive && p instanceof C.GroundPrimitive) return "ground primitive (built before FLAT)";
+    if (C.ClassificationPrimitive && p instanceof C.ClassificationPrimitive) return "classification";
+    return "primitive (built before FLAT)";
+  }
   function restoreHidden() {
-    S.hidden.forEach(function (p) { try { if (!(p.isDestroyed && p.isDestroyed())) p.show = true; } catch (e) { /* gone */ } p.__gsFlatHidden = false; });
-    S.hidden = [];
+    S.hidden.forEach(function (rec, p) {
+      try { delete p.update; } catch (e) { /* gone */ }
+      dropGroup(rec.group);
+    });
+    S.hidden.clear();
+  }
+
+  // Other layers' PolylineCollections: Cesium projects each vertex, so long segments
+  // would cut straight across the disc. Densify them along great circles while flat.
+  function densifyCollections(coll, depth) {
+    var C = S.C;
+    if (!coll || depth > 10 || (coll.isDestroyed && coll.isDestroyed())) return;
+    for (var i = 0; i < coll.length; i++) {
+      var p = coll.get(i);
+      if (!p || p.__gsFlatOwn || p === S.layer) continue;
+      if (p instanceof C.PrimitiveCollection) { densifyCollections(p, depth + 1); continue; }
+      if (!(p instanceof C.PolylineCollection)) continue;
+      for (var k = 0; k < p.length; k++) densifyPolyline(p.get(k));
+    }
+  }
+  function posKey(a) {
+    if (!a || !a.length) return "";
+    var f = a[0], l = a[a.length - 1];
+    return a.length + ":" + f.x.toFixed(1) + "," + f.y.toFixed(1) + ":" + l.x.toFixed(1) + "," + l.z.toFixed(1);
+  }
+  function densifyPolyline(line) {
+    var C = S.C, pos = line.positions;
+    if (!pos || pos.length < 2) return;
+    var rec = S.dense.get(line), key = posKey(pos);
+    if (rec && rec.key === key) return;            // still our densified copy
+    var r0 = C.Cartesian3.magnitude(pos[0]);
+    if (r0 < 6.2e6 || r0 > 6.6e6) { S.dense.set(line, { key: key, orig: null }); return; } // sky or space lines
+    var long = false;
+    for (var i = 1; i < pos.length && !long; i++) if (C.Cartesian3.distance(pos[i - 1], pos[i]) > 150000) long = true;
+    if (!long) { S.dense.set(line, { key: key, orig: null }); return; }
+    var lls = [], hs = [];
+    for (var j = 0; j < pos.length; j++) {
+      var c = C.Cartographic.fromCartesian(pos[j]);
+      if (!c) return;
+      lls.push({ lon: C.Math.toDegrees(c.longitude), lat: C.Math.toDegrees(c.latitude) }); hs.push(c.height);
+    }
+    var dense = G.densifyLine(lls, { tol: 3000 });
+    if (dense.length <= pos.length) { S.dense.set(line, { key: key, orig: null }); return; }
+    var h = hs.reduce(function (a, b) { return a + b; }, 0) / hs.length;
+    var out = dense.map(function (ll) { return C.Cartesian3.fromDegrees(ll.lon, ll.lat, h); });
+    var orig = rec && rec.orig ? rec.orig : pos;
+    if (rec && rec.orig && rec.key !== key) orig = pos; // the layer wrote new positions
+    line.positions = out;
+    S.dense.set(line, { key: posKey(line.positions), orig: orig });
+    S.stats.densified++;
+  }
+  function restoreDense() {
+    S.dense.forEach(function (rec, line) {
+      try { if (rec.orig && posKey(line.positions) === rec.key) line.positions = rec.orig; } catch (e) { /* removed */ }
+    });
+    S.dense.clear();
+  }
+
+  // ------------------------------------------------------------ image overlays
+  // Single-image overlays on the globe (flood, storm surge and dam-break water from
+  // flood-grid.js) are imagery layers, which the hidden globe cannot show. Draw each one
+  // as a textured mesh over its rectangle on the disc.
+  var IMG = new Map();
+  function imageMesh(layer, provider, src) {
+    var C = S.C, r = provider.rectangle;
+    var span = Math.max(r.north - r.south, Math.abs((r.east < r.west ? r.east + 2 * Math.PI : r.east) - r.west));
+    var geometry = new C.RectangleGeometry({
+      rectangle: r, height: LIFT,
+      granularity: Math.max(span / 32, 1e-5),
+      vertexFormat: C.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat
+    });
+    var alpha = typeof layer.alpha === "number" ? layer.alpha : 1;
+    var prim = new C.Primitive({
+      geometryInstances: new C.GeometryInstance({ geometry: geometry }),
+      appearance: new C.MaterialAppearance({
+        material: C.Material.fromType("Image", { image: src, color: new C.Color(1, 1, 1, alpha) }),
+        materialSupport: C.MaterialAppearance.MaterialSupport.TEXTURED,
+        flat: true, translucent: true, faceForward: false, closed: false,
+        renderState: { depthTest: { enabled: false }, depthMask: false }
+      }),
+      asynchronous: false, compressVertices: false, allowPicking: false
+    });
+    prim.__gsFlatOwn = true;
+    return prim;
+  }
+  // Decode the overlay image first and keep the last mesh on screen until the new one
+  // is ready, so an animated overlay (a new provider each step) never flashes empty.
+  function loadOverlay(layer, rec, pr, key, src) {
+    var want = { pr: pr, key: key };
+    rec.want = want;
+    var done = function (img) {
+      if (rec.want !== want || !S.active || IMG.get(layer) !== rec) return;
+      rec.want = null;
+      var g = newGroup();
+      try { g.fills.add(imageMesh(layer, pr, img)); S.stats.images++; } catch (e) { console.warn("Flat Earth image overlay", e); }
+      if (rec.group) dropGroup(rec.group);
+      rec.group = g; rec.pr = pr; rec.key = key;
+      S.viewer.scene.requestRender();
+    };
+    if (typeof src !== "string") { done(src); return; }
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function () { done(img); };
+    img.onerror = function () { if (rec.want === want) rec.want = null; };
+    img.src = src;
+  }
+  function syncImagery() {
+    var C = S.C, L = S.viewer.imageryLayers, seen = new Set();
+    if (!C.SingleTileImageryProvider) return;
+    for (var i = 0; i < L.length; i++) {
+      var layer = L.get(i), pr = layer.imageryProvider;
+      if (!pr || !(pr instanceof C.SingleTileImageryProvider) || !layer.show || !pr.rectangle) continue;
+      // The URL (a data URL for flood-grid.js) loads as a material image; a decoded
+      // ImageBitmap would not.
+      var src = (pr._resource && pr._resource.url) || pr.url || (pr._image instanceof HTMLImageElement || pr._image instanceof HTMLCanvasElement ? pr._image : null);
+      if (!src) continue;
+      seen.add(layer);
+      var key = String(layer.alpha), rec = IMG.get(layer);
+      if (!rec) { rec = { pr: null, key: "", group: null, want: null }; IMG.set(layer, rec); }
+      if ((rec.pr === pr && rec.key === key) || (rec.want && rec.want.pr === pr && rec.want.key === key)) continue;
+      loadOverlay(layer, rec, pr, key, src);
+    }
+    IMG.forEach(function (rec, layer) { if (!seen.has(layer)) { if (rec.group) dropGroup(rec.group); IMG.delete(layer); } });
+  }
+  function restoreImagery() { IMG.forEach(function (rec) { if (rec.group) dropGroup(rec.group); }); IMG.clear(); }
+
+  // ------------------------------------------------------------ DAY / NIGHT on the disc
+  // Reuses the app's own DAY / NIGHT switch (cesium.js applyDayNight and the viewer
+  // clock it keeps on real time). The stock globe lighting cannot show while the globe
+  // is hidden, so the night side is shaded on the disc: per-vertex alpha from the sun's
+  // elevation, full night below -12 degrees, clear above 0. The sun's point is a dot.
+  function dayNightOn() { try { return !!(S.opts.dayNight && S.opts.dayNight()); } catch (e) { return false; } }
+  function sunDir(t) {
+    var C = S.C, p = C.Simon1994PlanetaryPositions.computeSunPositionInEarthInertialFrame(t, new C.Cartesian3());
+    var m = C.Transforms.computeIcrfToFixedMatrix(t, new C.Matrix3()) || C.Transforms.computeTemeToPseudoFixedMatrix(t, new C.Matrix3());
+    C.Matrix3.multiplyByVector(m, p, p);
+    return C.Cartesian3.normalize(p, p);
+  }
+  function buildNight(t) {
+    var C = S.C, s = sunDir(t), D = Math.PI / 180, STEP_LAT = 2, STEP_LON = 3;
+    var rows = [], lat;
+    for (lat = 90; lat >= -90; lat -= STEP_LAT) rows.push(lat);
+    var nr = rows.length, nc = 360 / STEP_LON + 1, n = nr * nc;
+    var pos = new Float64Array(n * 3), col = new Uint8Array(n * 4), idx = [];
+    var tmp = new C.Cartesian3();
+    for (var r = 0; r < nr; r++) {
+      var la = Math.max(rows[r], -90 + 5.7e-5);
+      for (var c = 0; c < nc; c++) {
+        var lo = -180 + c * STEP_LON, v = r * nc + c;
+        C.Cartesian3.fromDegrees(lo, la, LIFT, undefined, tmp);
+        pos[v * 3] = tmp.x; pos[v * 3 + 1] = tmp.y; pos[v * 3 + 2] = tmp.z;
+        var nx = Math.cos(la * D) * Math.cos(lo * D), ny = Math.cos(la * D) * Math.sin(lo * D), nz = Math.sin(la * D);
+        var elev = Math.asin(Math.max(-1, Math.min(1, nx * s.x + ny * s.y + nz * s.z))) / D;
+        var k = elev >= 0 ? 0 : Math.min(1, -elev / 12);
+        col[v * 4] = 3; col[v * 4 + 1] = 8; col[v * 4 + 2] = 22; col[v * 4 + 3] = Math.round(190 * k * k * (3 - 2 * k));
+      }
+    }
+    for (var rr = 0; rr < nr - 1; rr++) for (var cc = 0; cc < nc - 1; cc++) {
+      var a = rr * nc + cc, b = a + 1, d = a + nc, e2 = d + 1;
+      idx.push(a, d, b, b, d, e2);
+    }
+    var geometry = new C.Geometry({
+      attributes: {
+        position: new C.GeometryAttribute({ componentDatatype: C.ComponentDatatype.DOUBLE, componentsPerAttribute: 3, values: pos }),
+        color: new C.GeometryAttribute({ componentDatatype: C.ComponentDatatype.UNSIGNED_BYTE, componentsPerAttribute: 4, normalize: true, values: col })
+      },
+      indices: C.IndexDatatype.createTypedArray(n, idx),
+      primitiveType: C.PrimitiveType.TRIANGLES,
+      boundingSphere: C.BoundingSphere.fromVertices(pos)
+    });
+    var group = newGroup();
+    var prim = new C.Primitive({
+      geometryInstances: new C.GeometryInstance({ geometry: geometry }),
+      appearance: new C.PerInstanceColorAppearance({ flat: true, translucent: true, closed: false, renderState: { depthTest: { enabled: false }, depthMask: false } }),
+      asynchronous: false, compressVertices: false, allowPicking: false
+    });
+    prim.__gsFlatOwn = true;
+    group.fills.add(prim);
+    var sc = C.Cartographic.fromCartesian(C.Cartesian3.multiplyByScalar(s, 6378137, new C.Cartesian3()));
+    if (sc) addDot(group, { lon: C.Math.toDegrees(sc.longitude), lat: C.Math.toDegrees(sc.latitude) }, C.Color.fromCssColorString("#ffd24a"), { __flatSun: true });
+    if (group.points && group.points.length) { var sp = group.points.get(0); sp.pixelSize = 12; }
+    S.layer.lowerToBottom(group.root);
+    return group;
+  }
+  function syncNight() {
+    var on = dayNightOn(), t = S.viewer.clock.currentTime;
+    var key = on ? "on" + Math.floor(S.C.JulianDate.toDate(t).getTime() / 60000) : "off";
+    if (key === S.nightKey) return;
+    S.nightKey = key;
+    dropGroup(S.night); S.night = null; S.stats.night = false;
+    if (!on) return;
+    try { S.night = buildNight(t); S.stats.night = true; } catch (e) { console.warn("Flat Earth night", e); }
   }
 
   // ------------------------------------------------------------ basemap
@@ -379,15 +758,15 @@
       } catch (e) { S.tilesError = String(e && e.message || e); console.warn("Flat Earth basemap tiles failed; using the plain disc", e); }
     }
     if (!S.disc) {
-      var res = { outer: G.rimRing(720), holes: [] };
-      var prim = fillPrimitive(res, S.C.Color.fromCssColorString("#0f1b25"), undefined);
-      S.disc = prim;
-      if (prim) { S.layer.add(prim); S.layer.lowerToBottom(prim); }
+      var group = newGroup();
+      addFill(group, { outer: G.rimRing(720), holes: [] }, S.C.Color.fromCssColorString("#0f1b25"), undefined);
+      flushFills(group);
+      S.disc = group;
+      S.layer.lowerToBottom(group.root);
     }
   }
   function stopBasemap() {
-    if (S.disc) { try { S.layer.remove(S.disc); } catch (e) { /* gone */ } S.disc = null; }
-    // FlatEarthTiles keeps its session; it shows nothing outside flat mode.
+    if (S.disc) { dropGroup(S.disc); S.disc = null; }
   }
   // Hook for the basemap tile disc. source: a FlatEarthTiles basemap id ("streets",
   // "satellite", "night", ...), an XYZ {z}/{x}/{y} template, a Web Mercator Cesium
@@ -443,10 +822,25 @@
     try {
       var seen = eachEntity(syncEntity);
       S.recs.forEach(function (rec, e) { if (!seen.has(e)) { dropGroup(rec.group); S.recs.delete(e); } });
-      hideStale(S.viewer.scene.primitives, 0, false);
-      hideStale(S.viewer.scene.groundPrimitives, 0, false);
-      S.viewer.scene.requestRender();
+      var scene = S.viewer.scene;
+      walkRaw(scene.primitives, 0, false, true);
+      walkRaw(scene.groundPrimitives, 0, false, true);
+      // Raw primitives removed by their layer: drop their mirrors.
+      S.hidden.forEach(function (rec, p) {
+        if ((p.isDestroyed && p.isDestroyed()) || !inCollection(p)) { dropGroup(rec.group); S.hidden.delete(p); }
+      });
+      densifyCollections(scene.primitives, 0);
+      syncNight();
+      syncImagery();
+      S.stats.hiddenPrimitives = 0; S.stats.hiddenKinds = [];
+      S.hidden.forEach(function (rec, p) { if (!rec.built) { S.stats.hiddenPrimitives++; S.stats.hiddenKinds.push(rawName(p)); } });
+      scene.requestRender();
     } catch (e) { console.warn("Flat Earth sync", e); }
+  }
+  // Still in some PrimitiveCollection (Cesium records each owner in _external._composites).
+  function inCollection(p) {
+    var comp = p && p._external && p._external._composites;
+    return !comp || Object.keys(comp).length > 0;
   }
 
   function setButtons(on) {
@@ -465,7 +859,7 @@
     var v = S.viewer, C = S.C;
     if (!v || S.active || S.busy || !FE()) return false;
     var scene = v.scene, proj = scene.mapProjection;
-    if (!proj || proj.isFlatEarthProjection !== true) { console.warn("Flat Earth: Viewer was built without the FlatEarth projection"); return false; }
+    if (!proj || proj.isFlatEarthProjection !== true) { console.warn("Flat Earth: the map projection was not upgraded"); return false; }
     if (scene.mode === C.SceneMode.MORPHING) return false;
     S.busy = true;
     try {
@@ -474,9 +868,11 @@
       try { if (W && W.releaseCamera) W.releaseCamera(); else if (W && W.stopSpin) W.stopSpin(); } catch (e) { /* intro not running */ }
       // From 2D, pass through 3D first so every collection reprojects on the next frame.
       if (scene.mode === C.SceneMode.SCENE2D) scene.morphTo3D(0);
+      window.FlatEarthOverviewUrl = OVERVIEW_URL;
       FE().frameDisc(v);
       S.active = true;
-      S.stats = { shapes: 0, fills: 0, lines: 0, hiddenPrimitives: 0 };
+      S.stats = { shapes: 0, fills: 0, lines: 0, dots: 0, mirrored: 0, images: 0, hiddenPrimitives: 0, hiddenKinds: [], densified: 0, night: false };
+      S.nightKey = "";
       S.saved.globeShow = scene.globe.show;
       scene.globe.show = false; // the stock globe tiles are plate carree; the disc replaces them
       S.layer = scene.primitives.add(new C.PrimitiveCollection());
@@ -493,11 +889,15 @@
     return S.active;
   }
 
-  // target: "3d", "2.5d" or "2d". 2D goes through an instant Columbus View so the
-  // existing 2D button then runs exactly as it does today.
+  // target: "3d", "2.5d" or "2d". Every exit lands in 3D at once, over the place that
+  // was in the middle of the disc, so the existing 3D / 2.5D / 2D button handler then
+  // runs exactly as it does from 3D today.
   function exit(target) {
-    var v = S.viewer;
+    var v = S.viewer, C = S.C;
     if (!v || !S.active) return;
+    var cv = v.scene.canvas, f = v.camera.frustum;
+    var centre = lonLatAt(new C.Cartesian2(cv.clientWidth / 2, cv.clientHeight / 2));
+    var width = f && f.right !== undefined ? f.right - f.left : 2e7;
     S.busy = true;
     clearInterval(S.timer); S.timer = 0;
     S.active = false;
@@ -506,10 +906,23 @@
       restoreDepth();
       restoreEntities();
       restoreHidden();
+      restoreDense();
+      restoreImagery();
+      dropGroup(S.night); S.night = null; S.nightKey = "";
       stopBasemap();
       if (S.layer) { v.scene.primitives.remove(S.layer); S.layer = null; }
       v.scene.globe.show = S.saved.globeShow !== false;
-      FE().setMode(v, target === "3d" ? "3d" : "2.5d");
+      FE().setMode(v, "3d");
+      S.tiles = false; // FlatEarth.setMode released the tile session (FlatEarthTiles.destroy)
+      try { v.scene.completeMorph(); } catch (e) { /* not morphing */ }
+      // Columbus View then frames this spot at 45 degrees (cesium.js frameColumbusView),
+      // so keep it off the map's north edge and low enough for the map to fill the view.
+      var cv25 = target === "2.5d";
+      // Near the pole (the disc centre) Columbus View would sit on the map's edge.
+      if (cv25 && centre && Math.abs(centre.lat) > 60) centre = { lon: -98, lat: 39 };
+      var h = Math.max(3000, Math.min(cv25 ? 6e6 : 2.2e7, width * (cv25 ? 0.4 : 0.8)));
+      var latMax = cv25 ? 65 : 89;
+      if (centre) v.camera.setView({ destination: C.Cartesian3.fromDegrees(centre.lon, Math.max(-latMax, Math.min(latMax, centre.lat)), h) });
     } catch (e) { console.warn("Flat Earth exit", e); }
     finally { S.busy = false; }
     setButtons(false);
@@ -517,50 +930,51 @@
   }
 
   // ------------------------------------------------------------ D: UI
-  function addButton() {
-    var row = document.querySelector(".view-settings .mode-row") || document.querySelector(".mode-row");
-    if (!row || document.getElementById("mode-flat")) return;
-    var btn = document.createElement("button");
-    btn.type = "button"; btn.id = "mode-flat"; btn.className = "chip";
-    btn.setAttribute("aria-pressed", "false");
-    btn.title = "Flat Earth: north-polar azimuthal equidistant map (test build)";
-    btn.textContent = "FLAT";
-    btn.addEventListener("click", function () { if (!S.active) enter(); });
-    row.appendChild(btn);
+  function addUi() {
     // Leave flat mode before the existing 3D / 2.5D / 2D handlers run (capture phase).
     [["mode-3d", "3d"], ["mode-25d", "2.5d"], ["mode-2d", "2d"]].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
       if (el) el.addEventListener("click", function () { if (S.active) exit(pair[1]); }, true);
     });
-    var badge = document.createElement("div");
-    badge.id = "flat-earth-badge"; badge.hidden = true;
-    badge.textContent = "FLAT EARTH \u00b7 TEST BUILD";
-    document.body.appendChild(badge);
+    if (!document.getElementById("flat-earth-badge")) {
+      var badge = document.createElement("div");
+      badge.id = "flat-earth-badge"; badge.hidden = true;
+      badge.textContent = "FLAT EARTH \u00b7 AZIMUTHAL EQUIDISTANT";
+      document.body.appendChild(badge);
+    }
     var sel = document.getElementById("basemap");
     if (sel) sel.addEventListener("change", function () { if (S.active && S.tiles && (S.basemap === undefined || S.basemap === null)) startBasemap(); });
   }
 
-  function attach(viewer) {
-    if (!readFlag() || !viewer || S.viewer) return false;
+  // Called by flat-earth-boot.js once these files have loaded.
+  function attach(viewer, host, opts) {
+    if (!viewer) return false;
+    if (S.viewer) return S.viewer === viewer;
     try {
-      S.viewer = viewer; S.C = window.Cesium;
+      S.C = window.Cesium;
+      adopt(viewer, host);
+      S.viewer = viewer; S.opts = opts || {};
+      hookAdds();
       installGuards();
       viewer.scene.preRender.addEventListener(onPreRender);
       viewer.scene.morphStart.addEventListener(function () { if (S.active && !S.busy) exit("3d"); });
-      addButton();
+      addUi();
       return true;
-    } catch (e) { console.warn("Flat Earth attach failed", e); S.error = String(e && e.message || e); return false; }
+    } catch (e) { console.warn("Flat Earth attach failed", e); S.error = String(e && e.message || e); S.viewer = null; return false; }
   }
 
   window.GsaFlatEarth = {
-    attach: attach, viewerProjection: viewerProjection, enter: enter, exit: exit,
+    attach: attach, enter: enter, exit: exit,
     isActive: function () { return S.active; },
-    flagOn: readFlag, setBasemap: setBasemap, lonLatAt: lonLatAt,
+    isAttached: function () { return !!S.viewer; },
+    setBasemap: setBasemap, lonLatAt: lonLatAt,
     viewer: function () { return S.viewer; },
     stats: function () {
       return { active: S.active, error: S.error, tiles: S.tiles, tilesError: S.tilesError, shapesTracked: S.recs.size,
-        hiddenPrimitives: S.hidden.length, headingIcons: S.rot.size, built: Object.assign({}, S.stats) };
+        paused: S.hidden.size, hiddenPrimitives: S.stats.hiddenPrimitives, headingIcons: S.rot.size, night: !!S.night,
+        built: Object.assign({}, S.stats) };
     },
-    proj: P, geom: G
+    proj: P, geom: G,
+    _state: function () { return S; }
   };
 })();

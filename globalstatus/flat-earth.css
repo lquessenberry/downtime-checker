@@ -1,6 +1,7 @@
-/* Global Status: Flat Earth view (test build). Only used when the flat flag is on. */
+/* Global Status: Flat Earth view. FLAT button (flat-earth-boot.js) and the badge shown while flat. */
 .view-settings .mode-row #mode-flat { border-style: dashed; }
 .view-settings .mode-row #mode-flat.on { border-style: solid; }
+.view-settings .mode-row #mode-flat.loading { opacity: 0.6; cursor: progress; }
 #flat-earth-badge {
   position: fixed;
   left: 50%;
@@ -19,5 +20,5 @@
 }
 #flat-earth-badge[hidden] { display: none; }
 @media (max-width: 600px) {
-  #flat-earth-badge { bottom: 84px; font-size: 10px; }
+  #flat-earth-badge { top: 82px; bottom: auto; font-size: 10px; white-space: nowrap; }
 }
