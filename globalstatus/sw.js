@@ -1,5 +1,8 @@
 /* Splash-asset service worker. Cache-first for /media/globalstatus-*-v4* only.
-   Never intercepts API, PHP, data, HTML, or other site requests. */
+   Never intercepts API, PHP, data, HTML, or other site requests.
+   Also shows LOCAL NEWS web push notifications (local-news.js, web-push.php):
+   push -> showNotification; click -> focus the app and open the local news
+   panel (same-origin paths only, never an outside link). */
 var CACHE = "gs-splash-20261214zz3";
 var PRECACHE = [
   "/media/globalstatus-loading-v4-poster.jpg?v=20261128zi",
@@ -70,4 +73,62 @@ self.addEventListener("fetch", function (event) {
       });
     })
   );
+});
+
+// ---- LOCAL NEWS web push (docs/local-news-push.md) ----------------------------
+var LN_ICON = "/icon-192.png?v=20261126h";
+
+function lnSafePath(u) {
+  return typeof u === "string" && u.charAt(0) === "/" && u.charAt(1) !== "/" ? u : "/?localnews=1";
+}
+
+self.addEventListener("push", function (event) {
+  var d = {};
+  try {
+    d = event.data ? event.data.json() : {};
+  } catch (e) {
+    d = { body: event.data ? event.data.text() : "" };
+  }
+  var title = String(d.title || "Global Status: local news").slice(0, 120);
+  event.waitUntil(self.registration.showNotification(title, {
+    body: String(d.body || "").slice(0, 300),
+    tag: String(d.tag || "gs-local"),
+    renotify: Number(d.sev || 0) >= 3,
+    requireInteraction: Number(d.sev || 0) >= 4,
+    icon: LN_ICON,
+    badge: LN_ICON,
+    timestamp: d.ts ? Number(d.ts) * 1000 : Date.now(),
+    data: { url: lnSafePath(d.url) }
+  }));
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var url = lnSafePath(event.notification.data && event.notification.data.url);
+  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (new URL(c.url).origin === self.location.origin && "focus" in c) {
+        c.postMessage({ type: "gs-localnews-open", url: url });
+        return c.focus();
+      }
+    }
+    return self.clients.openWindow(url);
+  }));
+});
+
+// The push service rotated the subscription: re-subscribe and tell the server,
+// keeping the same coarse area and settings (it looks them up by the old endpoint).
+self.addEventListener("pushsubscriptionchange", function (event) {
+  var old = event.oldSubscription;
+  var opts = old && old.options ? old.options : null;
+  if (!opts || !opts.applicationServerKey) return;
+  event.waitUntil(self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: opts.applicationServerKey }).then(function (sub) {
+    return fetch("/api/push/subscribe", {
+      method: "POST",
+      credentials: "omit",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subscription: sub.toJSON(), replaces: old.endpoint, keepArea: true })
+    });
+  }).catch(function () {}));
 });

@@ -19,6 +19,8 @@ require $root . '/live-cams.php';
 require $root . '/alpr-lib.php';
 require $root . '/aviation-lib.php';
 require $root . '/gdelt-news.php';
+require $root . '/local-news.php';
+require $root . '/web-push.php';
 require $root . '/street.php';
 require $root . '/airport-wx.php';
 require $root . '/launches.php';
@@ -76,6 +78,13 @@ function gsa_http_routes()
         gsa_gn_route();
     }
     // LIVE CAMS (live-cams.php): public camera lists, cached, plus the snapshot helper.
+    // LOCAL NEWS (local-news.php) and web push (web-push.php). docs/local-news-push.md
+    if ($path === '/api/local-news' && $method === 'GET') {
+        gsa_ln_route_feed();
+    }
+    if (strncmp($path, '/api/push/', 10) === 0) {
+        gsa_wp_routes($path, $method);
+    }
     if (strncmp($path, '/api/live-cams/', 15) === 0) {
         gsa_lc_routes($path, $method);
     }

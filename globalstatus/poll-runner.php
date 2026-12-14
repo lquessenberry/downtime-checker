@@ -14,6 +14,7 @@
 //   php poll-runner.php delays [--force-delays]
 //   php poll-runner.php airquality [--force-aq]
 //   php poll-runner.php gdelt [--force-gdelt]
+//   php poll-runner.php localpush [--dry]      (LOCAL NEWS web push sender, docs/local-news-push.md)
 //   php poll-runner.php grid --slice=40     (test: first 40 sites only, never published)
 //   php poll-runner.php loop                (Fly: grid every 10 min, aircraft every 3 min within 480 adsb.lol requests a day)
 //
@@ -85,6 +86,7 @@ $skipDelays = false;
 $forceAq = false;
 $skipAq = false;
 $forceGdelt = false;
+$pushDry = false;
 foreach ($argv as $arg) {
     if (strpos($arg, '--slice=') === 0) {
         $slice = (int) substr($arg, 8);
@@ -142,6 +144,8 @@ foreach ($argv as $arg) {
         $GLOBALS['GSA_JAM_MOCK'] = substr($arg, 11);
     } elseif ($arg === '--solo') {
         $solo = true;
+    } elseif ($arg === '--dry') {
+        $pushDry = true;
     }
 }
 
@@ -599,6 +603,25 @@ if ($job === 'gdelt') {
     exit(runner_ok($info) ? 0 : 2);
 }
 
+// LOCAL NEWS web push: breaking items to opted-in browsers, by coarse area,
+// inside each browser's quiet hours and daily cap (web-push.php gsa_wp_run).
+// Skips quietly when no VAPID keys are set. GS_PUSH_DRY_RUN=1 or --dry logs only.
+if ($job === 'localpush') {
+    $t0 = microtime(true);
+    try {
+        $info = gsa_wp_run(array('dry' => $pushDry));
+    } catch (Throwable $e) {
+        $info = array('ok' => false, 'error' => $e->getMessage());
+    }
+    $info['ms'] = (int) round((microtime(true) - $t0) * 1000);
+    if (empty($info['dry'])) {
+        unset($info['log']);
+    }
+    gsa_poll_status_note('localpush', $info);
+    runner_print(array('localpush' => $info));
+    exit(runner_ok($info) ? 0 : 2);
+}
+
 if ($job === 'outages') {
     $info = runner_outages_regions();
     runner_print(array('outages' => $info));
@@ -660,6 +683,7 @@ function runner_http_jobs()
         'delays',
         'airquality',
         'gdelt',
+        'localpush',
     );
 }
 
@@ -760,7 +784,7 @@ if ($job === 'loop') {
 }
 
 if ($job !== 'grid') {
-    fwrite(STDERR, "Unknown job: $job (use grid, aircraft, jamming, space, outages, mesh, disease, animal, ioda, ripe, tfr, delays, airquality, gdelt, loop, or status)\n");
+    fwrite(STDERR, "Unknown job: $job (use grid, aircraft, jamming, space, outages, mesh, disease, animal, ioda, ripe, tfr, delays, airquality, gdelt, localpush, loop, or status)\n");
     exit(1);
 }
 

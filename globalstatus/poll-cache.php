@@ -135,6 +135,7 @@ function gsa_source_base_ttl($name)
         'disease' => 300,
         'animal' => 600,
         'gdelt' => 900,
+        'localpush' => 300,
         'space-nws' => 300,
         'space-hurricanes' => 900,
         'space-wildfires' => 10800,
