@@ -12,20 +12,21 @@ let passed = 0;
 function test(name, fn) { fn(); passed++; console.log("ok - " + name); }
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, (msg || "") + " expected " + b + " got " + a + " (tol " + tol + ")");
 
+// PROJ 9: +proj=aeqd +lat_0=90 +lon_0=0 +x_0=0 +y_0=0 +R=6378137 +units=m (spherical contract)
 const PROJ_REF = {
-  NorthPole: [0, 90, 0, 0],
-  Equator0: [0, 0, 0, -10001965.729312722],
-  Equator90E: [90, 0, 10001965.729312722, 0],
-  Chicago: [-87.6298, 41.8781, -5359279.614206332, -221828.12687832894],
-  London: [-0.1276, 51.5072, -9561.68291425427, -4293441.773615374],
-  Sydney: [151.2093, -33.8688, 6622674.555417423, 12051233.397737343],
-  Tokyo: [139.6917, 35.6895, 3914312.536913631, 4614243.6926996065],
-  SaoPaulo: [-46.6333, -23.5505, -9165301.391972914, -8657109.82902972],
-  McMurdo: [166.6667, -77.85, 4300295.891675359, 18144422.126347784],
-  Fiji180: [180, -17, 0, 11882272.887845643],
+  NorthPole: [0, 90, 0.0, 0.0],
+  Equator0: [0, 0, 0.0, -10018754.1714],
+  Equator90E: [90, 0, 10018754.1714, -0.0],
+  Chicago: [-87.6298, 41.8781, -5352322.4366, -221540.1595],
+  London: [-0.1276, 51.5072, -9542.8566, -4284988.269],
+  Sydney: [151.2093, -33.8688, 6640945.656, 12084481.1884],
+  Tokyo: [139.6917, 35.6895, 3911040.6892, 4610386.7951],
+  SaoPaulo: [-46.6333, -23.5505, -9189228.882, -8679710.6034],
+  McMurdo: [166.6667, -77.85, 4309041.5547, 18181323.076],
+  Fiji180: [180, -17, 0.0, 11911185.5149],
 };
 
-test("forward matches PROJ ESRI:102016 for known cities (<= 1 cm)", () => {
+test("forward matches PROJ spherical aeqd (R = 6378137) for known cities (<= 1 cm)", () => {
   for (const [k, [lon, lat, x, y]] of Object.entries(PROJ_REF)) {
     const p = P.forward(lon, lat);
     near(p.x, x, 0.01, k + " x"); near(p.y, y, 0.01, k + " y");
@@ -49,16 +50,18 @@ test("inverse(forward(p)) round trip over the globe (< 1e-8 deg)", () => {
 });
 
 test("pole and rim", () => {
-  near(P.POLE_ARC, 10001965.7293, 0.001, "pole arc");
-  near(P.RIM, 20003931.4586, 0.001, "rim");
+  near(P.RIM, Math.PI * 6378137, 1e-6, "rim");
   const s = P.forward(123, -90); near(Math.hypot(s.x, s.y), P.RIM, 1e-6, "90S is on the rim");
-  const n = P.inverse(0, 0); assert.strictEqual(n.lat, 90);
+  const n = P.inverse(0, 0); assert.strictEqual(n.lat, 90); assert.strictEqual(n.lon, 0);
   assert.strictEqual(P.inverse(P.RIM * 1.0001, 0), undefined, "outside the rim");
   assert.strictEqual(P.inverse(P.RIM * 0.8, P.RIM * 0.8), undefined, "outside the rim (diagonal)");
+  assert.ok(P.inverse(0, -P.RIM - 1e-7), "a micron past the rim is still the rim");
   assert.ok(P.insideRim(0, -P.RIM) && !P.insideRim(0, -P.RIM * 1.001));
-  const sc = P.toScene(0, -P.RIM); near(Math.abs(sc.lat) * 180 / Math.PI, 84.5, 0.2, "scene rim lat");
-  const back = P.sceneToLonLat(P.lonLatToScene(-87.63, 41.88).lon, P.lonLatToScene(-87.63, 41.88).lat);
-  near(back.lon, -87.63, 1e-9); near(back.lat, 41.88, 1e-9);
+  // -0 coerced: a point on the x axis is 90E / 90W, not 180.
+  near(P.inverse(1000, 0).lon, 90, 1e-12); near(P.inverse(-1000, -0).lon, -90, 1e-12);
+  assert.deepStrictEqual(P.projectForward(0, -Math.PI / 2 - 0.01), null);
+  const pf = P.projectForward(1, 0.5), fw = P.forward(1 * 180 / Math.PI, 0.5 * 180 / Math.PI);
+  near(pf.x, fw.x, 1e-6); near(pf.y, fw.y, 1e-6);
 });
 
 test("Vincenty direct: 1 degree of latitude at the equator", () => {
@@ -69,7 +72,9 @@ test("Vincenty direct: 1 degree of latitude at the equator", () => {
 test("geodesic ring around the North Pole is a true circle on the disc", () => {
   const r = 1500000, ring = G.geodesicRing(0, 90, r);
   assert.ok(ring.length >= 72);
-  for (const ll of ring) { const p = P.forward(ll.lon, ll.lat); near(Math.hypot(p.x, p.y), r, 0.05); }
+  // Disc radius is R * colatitude; the geodesic distance is ellipsoidal, so compare via latitude.
+  const lat0 = ring[0].lat; for (const ll of ring) near(ll.lat, lat0, 1e-6);
+  near(P.meridianArc(Math.PI / 2) - P.meridianArc(lat0 * Math.PI / 180), r, 0.01, "ring sits r metres from the pole");
 });
 
 test("geodesic ring around the South Pole becomes rim + hole", () => {
@@ -78,7 +83,7 @@ test("geodesic ring around the South Pole becomes rim + hole", () => {
   for (const p of c.outer) assert.ok(Math.hypot(p.x, p.y) <= P.RIM);
   const s = G.projectCircle(0, -90, 1000000);
   assert.ok(s.southPole);
-  for (const p of s.holes[0]) near(Math.hypot(p.x, p.y), P.RIM - 1000000, 1);
+  const r0 = Math.hypot(s.holes[0][0].x, s.holes[0][0].y); for (const p of s.holes[0]) near(Math.hypot(p.x, p.y), r0, 0.01);
   const small = G.projectCircle(-87.63, 41.88, 50000);
   assert.ok(!small.southPole && small.holes.length === 0);
 });
@@ -141,11 +146,65 @@ test("aircraft heading rotation on the disc", () => {
   const lon = -100, lat = 45, h = 60;
   const a = P.forward(lon, lat), b = P.forward(...Object.values(G.direct(lon, lat, h, 1000)));
   const bearing = (Math.atan2(b.x - a.x, b.y - a.y) * 180 / Math.PI + 360) % 360;
-  near(bearing, P.screenBearing(h, lon, lat), 0.05, "exact bearing with parallel scale");
+  near(bearing, P.screenBearing(h, lon, lat), 0.15, "exact bearing with parallel scale (ellipsoidal step vs spherical disc)");
   near(P.parallelScale(90), 1, 1e-12);
   assert.ok(P.parallelScale(0) > 1.5 && P.parallelScale(-60) > P.parallelScale(0));
   const rot = P.flatRotation(-h * Math.PI / 180, lon, lat);
-  near(((-rot * 180 / Math.PI) % 360 + 360) % 360, bearing, 0.05, "flatRotation with lat");
+  near(((-rot * 180 / Math.PI) % 360 + 360) % 360, bearing, 0.15, "flatRotation with lat");
+});
+
+test("triangle subdivision keeps area and bounds edges", () => {
+  const pts = [{ x: 0, y: 0 }, { x: 1e6, y: 0 }, { x: 0, y: 1e6 }];
+  const out = G.subdivideTriangles(pts, [0, 1, 2], 1e5);
+  let area = 0, maxEdge = 0;
+  for (let i = 0; i < out.indices.length; i += 3) {
+    const [a, b, c] = [out.points[out.indices[i]], out.points[out.indices[i + 1]], out.points[out.indices[i + 2]]];
+    area += Math.abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)) / 2;
+    maxEdge = Math.max(maxEdge, Math.hypot(a.x - b.x, a.y - b.y), Math.hypot(b.x - c.x, b.y - c.y), Math.hypot(c.x - a.x, c.y - a.y));
+  }
+  near(area, 5e11, 1); assert.ok(maxEdge <= 1e5 + 1e-6, "max edge " + maxEdge);
+  const ll = G.toLonLat(G.rimRing(8)); assert.strictEqual(ll.length, 8); assert.ok(ll.every((q) => q.lat > -90));
+});
+
+// Contract check against the basemap build's own files, when they are in the repo.
+const fs = require("fs"), path = require("path");
+const FE = path.join(__dirname, "../../globalstatus/flat-earth.js");
+const FT = path.join(__dirname, "../../globalstatus/flat-earth-tiles.js");
+if (fs.existsSync(FE)) test("matches FlatEarthProjection (flat-earth.js) to 1e-6 m and 1e-12 rad", () => {
+  // Minimal Cesium stand-in: only what installProjection and project/unproject touch.
+  function Cartesian3(x, y, z) { this.x = x || 0; this.y = y || 0; this.z = z || 0; }
+  function Cartographic(lo, la, h) { this.longitude = lo || 0; this.latitude = la || 0; this.height = h || 0; }
+  function GeographicProjection(e) { this._ellipsoid = e; this._semimajorAxis = 6378137; this._oneOverSemimajorAxis = 1 / 6378137; }
+  GeographicProjection.prototype.project = function (c, r) { r = r || new Cartesian3(); r.x = c.longitude * 6378137; r.y = c.latitude * 6378137; r.z = c.height; return r; };
+  GeographicProjection.prototype.unproject = function (c, r) { r = r || new Cartographic(); r.longitude = c.x / 6378137; r.latitude = c.y / 6378137; r.height = c.z; return r; };
+  Object.defineProperty(GeographicProjection.prototype, "ellipsoid", { get() { return this._ellipsoid; } });
+  const Cesium = { GeographicProjection, Cartesian3, Cartographic, Ellipsoid: { WGS84: { maximumRadius: 6378137, radii: new Cartesian3(6378137, 6378137, 6356752.314245) } }, DeveloperError: Error };
+  const g = { Cesium }; g.window = g;
+  new Function("window", "globalThis", fs.readFileSync(FE, "utf8"))(g, g);
+  const proj = g.FlatEarth.installProjection(Cesium);
+  proj._setMode("flat");
+  let worst = 0, worstA = 0;
+  for (let lat = -90; lat <= 90; lat += 4.5) for (let lon = -180; lon <= 180; lon += 7.5) {
+    const a = proj.project(new Cartographic(lon * Math.PI / 180, lat * Math.PI / 180, 0));
+    const b = P.forward(lon, lat);
+    worst = Math.max(worst, Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+    if (Math.abs(lat) < 89.9 && lat > -89.9) {
+      const u = proj.unproject(new Cartesian3(b.x, b.y, 0)), v = P.inverse(b.x, b.y);
+      worstA = Math.max(worstA, Math.abs(u.latitude - v.lat * Math.PI / 180), Math.abs(P.normLon((u.longitude - v.lon * Math.PI / 180) * 180 / Math.PI)) * Math.PI / 180);
+    }
+  }
+  assert.ok(worst < 1e-6, "project worst " + worst);
+  assert.ok(worstA < 1e-12, "unproject worst " + worstA);
+  assert.ok(proj.insideDisc(0, -P.RIM) && !proj.insideDisc(0, -P.RIM * 1.001));
+  if (fs.existsSync(FT)) {
+    const h = {}; h.window = h;
+    new Function("window", "globalThis", fs.readFileSync(FT, "utf8"))(h, h);
+    const T = h.FlatEarthTiles;
+    for (const [lon, lat] of [[-87.63, 41.88], [151.2, -33.87], [180, -17], [0, 90]]) {
+      const q = T.projectForward(lon * Math.PI / 180, lat * Math.PI / 180), w = P.forward(lon, lat);
+      near(q.x, w.x, 1e-6, "tiles x"); near(q.y, w.y, 1e-6, "tiles y");
+    }
+  }
 });
 
 console.log("\n" + passed + " tests passed");

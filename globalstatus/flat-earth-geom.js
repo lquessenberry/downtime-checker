@@ -69,11 +69,11 @@
     opts = opts || {};
     var minor = opts.semiMinor > 0 ? opts.semiMinor : radius;
     var rot = opts.rotation || 0;
-    var r = Math.min(Math.max(radius, 0), P.RIM * 0.9999);
+    var r = Math.min(Math.max(radius, 0), P.POLE_TO_POLE * 0.9999);
     var tol = opts.tol > 0 ? opts.tol : Math.max(5, Math.min(r * 0.0015, 2500));
     var n0 = Math.max(opts.minPoints || 72, 8), depthMax = opts.maxDepth || 7;
     function at(az) {
-      var ll = direct(lon, lat, az, ellipseRadius(r, Math.min(minor, P.RIM * 0.9999), rot, az));
+      var ll = direct(lon, lat, az, ellipseRadius(r, Math.min(minor, P.POLE_TO_POLE * 0.9999), rot, az));
       ll.az = az; ll.p = P.forward(ll.lon, ll.lat); return ll;
     }
     var out = [];
@@ -242,7 +242,49 @@
     return { outer: proj, holes: [], southPole: false, ring: ring };
   }
 
+  // Disc points back to true lon/lat (for Cesium, which projects them itself). Points
+  // on the rim are lifted 1e-6 rad off 90S so their longitude survives ECEF.
+  function toLonLat(points) {
+    var out = [];
+    for (var i = 0; i < points.length; i++) {
+      var ll = P.inverse(points[i].x, points[i].y);
+      if (!ll) continue;
+      if (ll.lat < -90 + 5.7e-5) ll.lat = -90 + 5.7e-5;
+      out.push(ll);
+    }
+    return out;
+  }
+
+  // Split triangles (indices into points {x,y}) until no edge is longer than maxEdge
+  // disc meters. Shared edges share their midpoint, so the mesh stays watertight.
+  function subdivideTriangles(points, indices, maxEdge, maxPoints) {
+    var pts = points.slice(), tris = Array.prototype.slice.call(indices), cap = maxPoints || 200000;
+    var mids = new Map(), max2 = maxEdge * maxEdge;
+    function mid(a, b) {
+      var key = a < b ? a + "," + b : b + "," + a;
+      var m = mids.get(key);
+      if (m === undefined) { m = pts.length; pts.push({ x: (pts[a].x + pts[b].x) / 2, y: (pts[a].y + pts[b].y) / 2 }); mids.set(key, m); }
+      return m;
+    }
+    for (var pass = 0; pass < 12; pass++) {
+      var next = [], split = false;
+      for (var i = 0; i < tris.length; i += 3) {
+        var a = tris[i], b = tris[i + 1], c = tris[i + 2];
+        var ab = dist2(pts[a], pts[b]), bc = dist2(pts[b], pts[c]), ca = dist2(pts[c], pts[a]);
+        if (pts.length < cap && (ab > max2 || bc > max2 || ca > max2)) {
+          var m1 = mid(a, b), m2 = mid(b, c), m3 = mid(c, a);
+          next.push(a, m1, m3, m1, b, m2, m3, m2, c, m1, m2, m3);
+          split = true;
+        } else next.push(a, b, c);
+      }
+      tris = next;
+      if (!split) break;
+    }
+    return { points: pts, indices: tris };
+  }
+
   return {
+    toLonLat: toLonLat, subdivideTriangles: subdivideTriangles,
     direct: direct, ellipseRadius: ellipseRadius, geodesicRing: geodesicRing,
     densifyEdge: densifyEdge, densifyLine: densifyLine, splitAntimeridian: splitAntimeridian,
     projectLine: projectLine, projectRing: projectRing, projectPolygon: projectPolygon,
