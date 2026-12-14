@@ -932,6 +932,8 @@ async function startGlobe() {
   initGlobeLevelControls(viewer);
   if (window.GsaStreet) window.GsaStreet.attach(viewer);
   if (window.GsaMeasure) window.GsaMeasure.attach(viewer);
+  // Flat Earth view: test build, does nothing unless the ?flat=1 flag is set.
+  if (window.GsaFlatEarth) window.GsaFlatEarth.attach(viewer);
   dismissBootSplash();
   // Do not pin a hardcoded city. Place the location pin only after a fresh lookup.
   if (window.GsaSearch && window.GsaSearch.locateStartup) {
