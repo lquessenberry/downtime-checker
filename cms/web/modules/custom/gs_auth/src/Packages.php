@@ -28,7 +28,7 @@ final class Packages {
         'plan' => 'pkg-radio',
         'personas' => 'Ham, SDR and mesh hobbyists, Meshtastic and MeshCore users',
         'free_with_signin' => FALSE,
-        'links' => ['PyrateRadio guides' => '/wiki/pyrateradio'],
+        'links' => ['PyrateRadio guides' => '/wiki/pyrateradio-home'],
         'locked' => ['stream', 'amfm', 'mesh', 'community-*', 'sdr-*', 'jamming', 'cp-superdarn-radars', 'cp-global-ionosonde-network'],
       ],
       'response' => [

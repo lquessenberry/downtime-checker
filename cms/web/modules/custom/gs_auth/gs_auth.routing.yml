@@ -22,7 +22,7 @@ gs_auth.account:
     _controller: '\Drupal\gs_auth\Controller\AuthController::account'
     _title: 'Your account'
   requirements:
-    _user_is_logged_in: 'TRUE'
+    _access: 'TRUE'
   options:
     no_cache: TRUE
     _gs_admin_theme: landing

@@ -14,6 +14,7 @@ use Drupal\gs_auth\TokenIssuer;
 use Drupal\gs_billing\Billing;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -64,7 +65,7 @@ final class AuthController extends ControllerBase {
         'login' => '/user/login?destination=/globe',
         'register' => '/user/register?destination=/globe',
         'account' => '/account',
-        'logout' => $account->isAuthenticated() ? Url::fromRoute('user.logout', [], ['query' => ['destination' => '/globe']])->toString() : NULL,
+        'logout' => $account->isAuthenticated() ? Url::fromRoute('user.logout.confirm', [], ['query' => ['destination' => '/globe']])->toString() : NULL,
       ],
     ];
     return new JsonResponse($data, 200, ['Cache-Control' => 'no-store, private', 'X-Robots-Tag' => 'noindex']);
@@ -76,8 +77,11 @@ final class AuthController extends ControllerBase {
     return new JsonResponse(['keys' => $jwk ? [$jwk] : []], 200, ['Cache-Control' => 'public, max-age=300']);
   }
 
-  public function account(): array {
+  public function account(): array|RedirectResponse {
     $account = $this->currentUser();
+    if ($account->isAnonymous()) {
+      return new RedirectResponse(Url::fromRoute('user.login', [], ['query' => ['destination' => '/account']])->toString());
+    }
     $owned = $this->entitlements->packages($account);
     $e = fn ($s) => Html::escape((string) $s);
     $h = '<div class="gs-portal gs-account">';
@@ -120,7 +124,7 @@ final class AuthController extends ControllerBase {
       }
       $h .= '</tbody></table>';
     }
-    $logout = Url::fromRoute('user.logout', [], ['query' => ['destination' => '/']])->toString();
+    $logout = Url::fromRoute('user.logout.confirm', [], ['query' => ['destination' => '/']])->toString();
     $h .= '<p><a href="/pricing">' . $this->t('Plans and packages') . '</a> · <a href="' . $e($logout) . '">' . $this->t('Sign out') . '</a></p></div>';
     return [
       '#markup' => $h,
