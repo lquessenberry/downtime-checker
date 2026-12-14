@@ -83,3 +83,7 @@ int8 + BM25 + geo and tier filters) and never writes answers. Every card cites i
 - Tests: `python3 -m unittest discover -s deploy/frankenphp/rag/tests`; Playwright in `rag/tests/e2e`
   (`GS_RAG_BASE=http://127.0.0.1:18080 npm test`, Playwright 1.56 for current Chrome).
 - Page: `/rag-search.html`.
+
+## Staging sync log
+
+What was synced or changed on staging, and why, with commits, releases and rollback targets: [docs/staging-sync-log.md](../../docs/staging-sync-log.md).
