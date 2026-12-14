@@ -1,8 +1,11 @@
-/* STREET VIEW additions (20261214ml1): capture date, sequence arrows, other photos at this spot. */
+/* STREET VIEW additions (20261214ml1, date moved to centre in 20261214ml2): capture date, sequence arrows, other photos at this spot. */
 .street-date {
   position: absolute;
   top: 12px;
-  left: 12px;
+  /* Centred: the search box and location buttons sit over the top-left of the map. */
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   margin: 0;
   padding: 6px 8px;
   color: #d7e6ea;
@@ -90,6 +93,5 @@
 }
 @media (min-width: 801px) {
   /* The docked first-launch panel covers the left of the map on desktop; keep the date and back arrow clear of it. */
-  body:has(#welcome.is-docked:not([hidden])) .street-prev,
-  body:has(#welcome.is-docked:not([hidden])) .street-date { left: calc(min(420px, 42vw) + 12px); }
+  body:has(#welcome.is-docked:not([hidden])) .street-prev { left: calc(min(420px, 42vw) + 12px); }
 }
