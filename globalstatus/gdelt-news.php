@@ -44,6 +44,16 @@ function gsa_gn_get($url, $timeout = 20)
     }
     $urls[] = preg_replace('#^https://#', 'http://', $url);
     foreach ($urls as $u) {
+        // FrankenPHP poller (poll-runner.php) defines GSA_GN_GAP: at least that
+        // many seconds between GDELT downloads, to stay gentle on their servers.
+        if (defined('GSA_GN_GAP') && GSA_GN_GAP > 0) {
+            static $gsaGnLast = 0.0;
+            $wait = $gsaGnLast + GSA_GN_GAP - microtime(true);
+            if ($wait > 0) {
+                usleep((int) ($wait * 1000000));
+            }
+            $gsaGnLast = microtime(true);
+        }
         $body = null;
         $code = 0;
         if (function_exists('curl_init')) {

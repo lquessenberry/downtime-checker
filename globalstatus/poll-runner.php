@@ -13,6 +13,7 @@
 //   php poll-runner.php tfr [--force-tfr]
 //   php poll-runner.php delays [--force-delays]
 //   php poll-runner.php airquality [--force-aq]
+//   php poll-runner.php gdelt [--force-gdelt]
 //   php poll-runner.php grid --slice=40     (test: first 40 sites only, never published)
 //   php poll-runner.php loop                (Fly: grid every 10 min, aircraft every 5 min)
 //
@@ -35,6 +36,10 @@
 // cache at least every 5 minutes (gsa_fd_refresh).
 // USA AIR QUALITY: the loop refreshes the EPA AirNow monitors and NOAA HMS
 // smoke plumes about every 15 minutes (gsa_aq_refresh); AirNow updates hourly.
+// LIVE GLOBAL NEWS: the loop refreshes the GDELT news cache (gdelt-news.php)
+// at most every 15 minutes, with at least GSA_GN_GAP seconds between GDELT
+// downloads, and publishes data/gdelt-news-cache.json (hashed snapshot).
+// Visitors read that file; the on-demand refresh in gsa_gn_route() is only a fallback.
 // Power outages: the loop refreshes the US, United Kingdom, Canada, and
 // Australia outage caches when they are at least 10 minutes old.
 
@@ -46,6 +51,10 @@ if (PHP_SAPI !== 'cli') {
 }
 
 define('GSA_RUNNER', true);
+// GDELT (gdelt-news.php): >= 5 s between downloads; a longer time budget so the
+// first 24 h back-fill finishes in a few 15-minute runs.
+define('GSA_GN_GAP', 5.0);
+define('GSA_GN_BUDGET', 60.0);
 
 $root = __DIR__;
 require $root . '/router.php';
@@ -74,6 +83,7 @@ $forceDelays = false;
 $skipDelays = false;
 $forceAq = false;
 $skipAq = false;
+$forceGdelt = false;
 foreach ($argv as $arg) {
     if (strpos($arg, '--slice=') === 0) {
         $slice = (int) substr($arg, 8);
@@ -101,6 +111,8 @@ foreach ($argv as $arg) {
         $GLOBALS['GSA_SPACE_MOCK_TSUNAMI'] = substr($arg, 15);
     } elseif (strpos($arg, '--mock-coops=') === 0) {
         $GLOBALS['GSA_SPACE_MOCK_COOPS'] = substr($arg, 13);
+    } elseif ($arg === '--force-gdelt') {
+        $forceGdelt = true;
     } elseif ($arg === '--force-aq') {
         $forceAq = true;
     } elseif ($arg === '--skip-aq') {
@@ -267,6 +279,55 @@ function runner_aq($force)
     if (empty($info['busy']) && empty($info['skipped'])) {
         gsa_poll_status_note('airquality', $info);
     }
+    return $info;
+}
+
+// LIVE GLOBAL NEWS (GDELT). Refreshes the gdelt-news.php cache when it is at
+// least GSA_GN_TTL (15 min) old, under the same refresh.lock visitors use,
+// then publishes it as a hashed snapshot for Caddy to serve with ETag/304.
+function runner_gdelt($force)
+{
+    global $dataDir;
+    $t0 = microtime(true);
+    try {
+        $dir = gsa_gn_dir();
+        $cached = gsa_gn_read_json($dir . '/news.json');
+        $fresh = $cached && isset($cached['updated']) && (time() - (int) $cached['updated']) < GSA_GN_TTL;
+        if ($force || !$fresh) {
+            $lock = @fopen($dir . '/refresh.lock', 'c');
+            if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) {
+                if ($lock) {
+                    fclose($lock);
+                }
+                return array('ok' => true, 'busy' => true);
+            }
+            try {
+                $payload = gsa_gn_refresh();
+            } finally {
+                flock($lock, LOCK_UN);
+                fclose($lock);
+            }
+            if (!empty($payload['items']) || !$cached) {
+                $cached = $payload;
+            }
+        }
+        if (!is_array($cached) || empty($cached['files'])) {
+            $info = array('ok' => false, 'error' => 'No GDELT files cached yet');
+        } else {
+            $put = gsa_snapshot_put($dataDir . '/gdelt-news-cache.json', $cached, 'gdelt');
+            $info = array(
+                'ok' => empty($put['error']),
+                'count' => (int) ($cached['count'] ?? 0),
+                'files' => (int) $cached['files'],
+                'changed' => !empty($put['changed']),
+                'error' => $put['error'] ?? null,
+            );
+        }
+    } catch (Throwable $e) {
+        $info = array('ok' => false, 'error' => $e->getMessage());
+    }
+    $info['ms'] = (int) round((microtime(true) - $t0) * 1000);
+    gsa_poll_status_note('gdelt', $info);
     return $info;
 }
 
@@ -504,6 +565,12 @@ if ($job === 'airquality') {
     exit(runner_ok($info) ? 0 : 2);
 }
 
+if ($job === 'gdelt') {
+    $info = runner_gdelt($forceGdelt);
+    runner_print(array('gdelt' => $info));
+    exit(runner_ok($info) ? 0 : 2);
+}
+
 if ($job === 'outages') {
     $info = runner_outages_regions();
     runner_print(array('outages' => $info));
@@ -564,6 +631,7 @@ function runner_http_jobs()
         'tfr',
         'delays',
         'airquality',
+        'gdelt',
     );
 }
 
@@ -653,7 +721,7 @@ if ($job === 'loop') {
 }
 
 if ($job !== 'grid') {
-    fwrite(STDERR, "Unknown job: $job (use grid, aircraft, jamming, space, outages, mesh, disease, animal, ioda, ripe, tfr, delays, airquality, loop, or status)\n");
+    fwrite(STDERR, "Unknown job: $job (use grid, aircraft, jamming, space, outages, mesh, disease, animal, ioda, ripe, tfr, delays, airquality, gdelt, loop, or status)\n");
     exit(1);
 }
 
