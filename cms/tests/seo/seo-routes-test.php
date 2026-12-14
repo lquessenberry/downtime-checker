@@ -72,7 +72,7 @@ foreach (['/admin/reports/gs-seo', '/admin/reports/gs-seo/keywords', '/admin/rep
   $res = $req($p);
   $ok("admin page $p renders", $res->getStatusCode() === 200, (string) $res->getStatusCode() . ' ' . mb_substr(strip_tags((string) $res->getContent()), 0, 300));
 }
-foreach (['dashboard', 'ranks', 'lists', 'keywords', 'audit-runs', 'links', 'domains', 'gap', 'ppc', 'serps', 'targets', 'sources'] as $op) {
+foreach (['dashboard', 'ranks', 'rank-history', 'lists', 'keywords', 'audit-runs', 'links', 'domains', 'gap', 'ppc', 'serps', 'targets', 'sources'] as $op) {
   $res = $req("/admin/gs/api/seo/$op" . ($op === 'ppc' ? '?list=test' : ''));
   $json = json_decode((string) $res->getContent(), TRUE);
   $ok("api $op is JSON", $res->getStatusCode() === 200 && is_array($json), (string) $res->getStatusCode() . ' ' . mb_substr((string) $res->getContent(), 0, 200));

@@ -187,6 +187,7 @@ final class SeoController extends ControllerBase {
       'dashboard' => $this->kit->dashboard((int) $q->get('days', 90)),
       'ranks' => $this->kit->ranks($q->get('keyword') ?: NULL, (int) $q->get('limit', 200)),
       'lists' => $this->kit->store()->lists(),
+      'rank-history' => $this->kit->store()->db()->query('SELECT day, SUM(clicks) clicks, SUM(impressions) impressions, SUM(position * impressions) / NULLIF(SUM(impressions), 0) position FROM {gs_seo_rank} WHERE keyword = :k AND engine = :e GROUP BY day ORDER BY day', [':k' => (string) $q->get('keyword', ''), ':e' => (string) $q->get('engine', 'google')])->fetchAll(\PDO::FETCH_ASSOC),
       'keywords' => $this->kit->store()->keywords($q->get('list') ?: NULL),
       'audit-runs' => $this->kit->auditRuns(20),
       'audit-pages' => $this->kit->auditPages((string) $q->get('run', ''), 500),
