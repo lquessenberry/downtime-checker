@@ -74,6 +74,9 @@ function gsa_http_routes()
     if ($path === '/api/street' && $method === 'GET') {
         gsa_street_near();
     }
+    if (strncmp($path, '/api/street/', 12) === 0 && $method === 'GET') {
+        gsa_street_routes($path);
+    }
     if ($path === '/api/aircraft' && $method === 'GET') {
         json_out(200, gsa_cf_merge_aircraft(gsa_aircraft_snapshot()));
     }
