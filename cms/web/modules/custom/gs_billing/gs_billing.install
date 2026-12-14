@@ -64,3 +64,11 @@ function gs_billing_update_11004(): string {
   }
   return (string) t('Payment method left as it was (@m).', ['@m' => $cfg->get('gateway') ?: 'test']);
 }
+
+/**
+ * Enable the QuietEarth staging stub (dark front at /quietearth; altnet ad placeholders only).
+ */
+function gs_billing_update_11005(): string {
+  \Drupal::service('module_installer')->install(['gs_quietearth']);
+  return (string) t('Enabled gs_quietearth.');
+}

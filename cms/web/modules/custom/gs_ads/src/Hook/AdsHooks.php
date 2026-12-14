@@ -88,6 +88,10 @@ final class AdsHooks {
     if ($this->isAdminRoute() || !$this->gate->scriptAllowed()) {
       return;
     }
+    // QuietEarth pages use the altnet provider only: AdSense never loads there.
+    if (\Drupal\gs_ads\Ads\AdProviders::isQuietEarthPath((string) \Drupal::request()->getPathInfo())) {
+      return;
+    }
     $client = 'ca-' . $this->gate->publisherId();
     $attachments['#attached']['html_head'][] = [[
       '#type' => 'html_tag',

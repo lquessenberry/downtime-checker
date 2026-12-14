@@ -26,3 +26,12 @@ gs_auth.account:
   options:
     no_cache: TRUE
     _gs_admin_theme: landing
+gs_auth.addon_drip:
+  path: '/admin/config/system/gs-addons/drip'
+  defaults:
+    _form: '\Drupal\gs_auth\Form\AddonDripForm'
+    _title: 'Subscriber add-on drip (dry run)'
+  requirements:
+    _permission: 'edit gs private billing'
+  options:
+    no_cache: TRUE

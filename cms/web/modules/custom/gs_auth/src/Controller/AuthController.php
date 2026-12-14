@@ -61,6 +61,8 @@ final class AuthController extends ControllerBase {
       'token' => $issued['token'] ?? NULL,
       'exp' => $issued['exp'] ?? NULL,
       'gating' => ['enforced' => Packages::gatingEnforced()],
+      // Subscriber add-ons are private: the key is absent for everyone else.
+      ...(\Drupal\gs_auth\Addons::isSubscriber($account) ? ['addons' => \Drupal\gs_auth\Addons::entitled($account)] : []),
       'packages' => self::catalog($owned),
       'links' => [
         'home' => '/',
@@ -112,7 +114,15 @@ final class AuthController extends ControllerBase {
       }
       $h .= '</li>';
     }
-    $h .= '</ul><h2>' . $this->t('Billing') . '</h2>';
+    $h .= '</ul>';
+    if (\Drupal\gs_auth\Addons::isSubscriber($account)) {
+      $h .= '<h2>' . $this->t('Your subscriber add-ons') . '</h2><ul class="gs-account__addons">';
+      foreach (\Drupal\gs_auth\Addons::all() as $key => $a) {
+        $h .= '<li data-addon="' . $e($key) . '"><strong>' . $e($a['label']) . '</strong>: ' . $e($a['teaser']) . '</li>';
+      }
+      $h .= '</ul>';
+    }
+    $h .= '<h2>' . $this->t('Billing') . '</h2>';
     $nodes = $this->entityTypeManager()->getStorage('node');
     $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')->condition('field_account', $account->id())->sort('changed', 'DESC')->range(0, 20)->execute();
     if (!$ids) {
