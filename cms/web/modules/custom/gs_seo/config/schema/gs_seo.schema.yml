@@ -1,0 +1,50 @@
+gs_seo.settings:
+  type: config_object
+  label: 'GS SEO settings'
+  mapping:
+    own_domains:
+      type: sequence
+      label: 'Our domains (hosts) to audit and track'
+      sequence:
+        type: string
+    competitors:
+      type: sequence
+      label: 'Competitor domains for content gap and authority'
+      sequence:
+        type: string
+    gsc_sites:
+      type: sequence
+      label: 'Search Console properties (sc-domain:example.com or https://example.com/)'
+      sequence:
+        type: string
+    bing_sites:
+      type: sequence
+      label: 'Bing Webmaster site URLs'
+      sequence:
+        type: string
+    cron_enabled:
+      type: boolean
+      label: 'Daily rank sync and metrics snapshot on cron'
+    first_party_analytics:
+      type: boolean
+      label: 'Cookieless first-party pageview counter'
+    crawl_delay:
+      type: float
+      label: 'Minimum seconds between requests to one host'
+    max_pages:
+      type: integer
+      label: 'Audit page cap per domain'
+    locale:
+      type: string
+      label: 'Language for suggestions'
+    country:
+      type: string
+      label: 'Country for suggestions'
+    autocomplete_engines:
+      type: sequence
+      label: 'Autocomplete engines'
+      sequence:
+        type: string
+    contact_url:
+      type: string
+      label: 'Contact URL in the crawler user agent'

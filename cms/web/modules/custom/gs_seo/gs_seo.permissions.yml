@@ -1,0 +1,4 @@
+administer gs seo:
+  title: 'Administer the Global Status SEO toolkit'
+  description: 'Use keyword research, audits, rank tracking, backlinks, PPC planning and the SEO dashboard. Admin only.'
+  restrict access: true

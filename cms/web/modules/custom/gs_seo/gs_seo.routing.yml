@@ -1,0 +1,109 @@
+gs_seo.dashboard:
+  path: '/admin/reports/gs-seo'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::dashboard'
+    _title: 'SEO dashboard'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.keywords:
+  path: '/admin/reports/gs-seo/keywords'
+  defaults:
+    _form: '\Drupal\gs_seo\Form\KeywordResearchForm'
+    _title: 'Keyword research and lists'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.ranks:
+  path: '/admin/reports/gs-seo/ranks'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::ranks'
+    _title: 'Rank tracking'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.audit:
+  path: '/admin/reports/gs-seo/audit'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::audit'
+    _title: 'Site audit'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.links:
+  path: '/admin/reports/gs-seo/links'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::links'
+    _title: 'Backlinks and GS Authority'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.gap:
+  path: '/admin/reports/gs-seo/gap'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::gap'
+    _title: 'Content gap'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.ppc:
+  path: '/admin/reports/gs-seo/ppc'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::ppc'
+    _title: 'PPC planner'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.serps:
+  path: '/admin/reports/gs-seo/serps'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::serps'
+    _title: 'SERP snapshots'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.sources:
+  path: '/admin/reports/gs-seo/sources'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::sources'
+    _title: 'Data sources and credentials'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.settings:
+  path: '/admin/config/search/gs-seo'
+  defaults:
+    _form: '\Drupal\gs_seo\Form\SettingsForm'
+    _title: 'GS SEO settings'
+  requirements:
+    _permission: 'administer gs seo'
+gs_seo.node_score:
+  path: '/node/{node}/seo'
+  defaults:
+    _form: '\Drupal\gs_seo\Form\NodeScoreForm'
+    _title: 'SEO score'
+  requirements:
+    _permission: 'administer gs seo'
+    node: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      node:
+        type: entity:node
+gs_seo.api:
+  path: '/admin/gs/api/seo/{op}'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::api'
+  methods: [GET]
+  requirements:
+    _permission: 'administer gs seo'
+    op: '[a-z-]+'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+gs_seo.api_post:
+  path: '/admin/gs/api/seo/{op}'
+  defaults:
+    _controller: '\Drupal\gs_seo\Controller\SeoController::apiPost'
+  methods: [POST]
+  requirements:
+    _permission: 'administer gs seo'
+    _csrf_request_header_token: 'TRUE'
+    _content_type_format: json
+    op: '[a-z-]+'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+route_callbacks:
+  - '\Drupal\gs_seo\Routing\IndexNowRoutes::routes'

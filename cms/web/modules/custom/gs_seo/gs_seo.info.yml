@@ -1,0 +1,9 @@
+name: 'Global Status SEO toolkit'
+type: module
+description: 'Admin-only SEO and PPC research: keyword research, lists, rank tracking, site audit, content scoring, backlinks and GS Authority, content gap, PPC planner, SERP snapshots and a measurement dashboard, all from free data sources. Drush gs:seo-* commands return JSON for bots.'
+package: 'Global Status'
+core_version_requirement: ^11
+configure: gs_seo.settings
+dependencies:
+  - drupal:node
+  - drupal:user

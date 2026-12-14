@@ -1,0 +1,24 @@
+services:
+  gs_seo.credentials:
+    class: Drupal\gs_seo\Credentials
+  gs_seo.fetcher:
+    class: Drupal\gs_seo\Http\Fetcher
+    arguments: ['@http_client', '@cache.default', '@config.factory']
+  gs_seo.google_auth:
+    class: Drupal\gs_seo\Http\GoogleAuth
+    arguments: ['@gs_seo.fetcher', '@gs_seo.credentials', '@cache.default']
+  gs_seo.sources:
+    class: Drupal\gs_seo\Source\Sources
+    arguments: ['@gs_seo.fetcher', '@gs_seo.google_auth', '@gs_seo.credentials', '@config.factory']
+  gs_seo.store:
+    class: Drupal\gs_seo\Store
+    arguments: ['@database', '@datetime.time']
+  gs_seo.toolkit:
+    class: Drupal\gs_seo\Toolkit
+    arguments: ['@gs_seo.sources', '@gs_seo.store', '@gs_seo.fetcher', '@config.factory', '@entity_type.manager', '@renderer', '@database', '@datetime.time']
+  Drupal\gs_seo\Toolkit: '@gs_seo.toolkit'
+  gs_seo.analytics_subscriber:
+    class: Drupal\gs_seo\EventSubscriber\FirstPartyAnalytics
+    arguments: ['@config.factory', '@database', '@router.admin_context']
+    tags:
+      - { name: event_subscriber }

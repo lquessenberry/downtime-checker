@@ -1,0 +1,10 @@
+gs_seo.dashboard:
+  title: 'SEO dashboard'
+  description: 'Rankings, clicks, Core Web Vitals, links and signups over time.'
+  route_name: gs_seo.dashboard
+  parent: system.admin_reports
+gs_seo.settings:
+  title: 'GS SEO'
+  description: 'Domains, competitors, Search Console properties, cron and crawler settings.'
+  route_name: gs_seo.settings
+  parent: system.admin_config_search

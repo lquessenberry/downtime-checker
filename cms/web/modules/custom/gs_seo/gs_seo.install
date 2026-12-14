@@ -1,0 +1,162 @@
+<?php
+
+/**
+ * @file
+ * Tables for the GS SEO toolkit. Everything is admin data; nothing here is public.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function gs_seo_schema(): array {
+  $id = ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE];
+  $str = static fn (int $len = 255, bool $null = FALSE) => ['type' => 'varchar', 'length' => $len, 'not null' => !$null, 'default' => $null ? NULL : ''];
+  $int = static fn () => ['type' => 'int', 'not null' => FALSE];
+  $num = static fn () => ['type' => 'float', 'size' => 'big', 'not null' => FALSE];
+  $blob = ['type' => 'text', 'size' => 'big', 'not null' => FALSE];
+  $ts = ['type' => 'int', 'not null' => TRUE, 'default' => 0];
+
+  $s['gs_seo_keyword'] = [
+    'description' => 'Researched keywords, grouped in named lists.',
+    'fields' => [
+      'id' => $id,
+      'list_name' => $str(64),
+      'keyword' => $str(190),
+      'seed' => $str(190),
+      'sources' => $str(255),
+      'intent' => $str(32),
+      'difficulty' => $int(),
+      'confidence' => $str(16),
+      'demand' => $num(),
+      'demand_source' => $str(64),
+      'gsc_clicks' => $int(),
+      'gsc_impressions' => $int(),
+      'gsc_position' => $num(),
+      'cpc_low' => $num(),
+      'cpc_high' => $num(),
+      'competition' => $str(16, TRUE),
+      'persona' => $str(64),
+      'data' => $blob,
+      'created' => $ts,
+      'changed' => $ts,
+    ],
+    'primary key' => ['id'],
+    'unique keys' => ['list_keyword' => ['list_name', 'keyword']],
+    'indexes' => ['keyword' => ['keyword']],
+  ];
+  $s['gs_seo_rank'] = [
+    'description' => 'Daily Search Console and Bing rows per query and page.',
+    'fields' => [
+      'id' => $id,
+      'day' => $str(10),
+      'engine' => $str(16),
+      'site' => $str(190),
+      'keyword' => $str(190),
+      'page' => $str(512),
+      'clicks' => $int(),
+      'impressions' => $int(),
+      'ctr' => $num(),
+      'position' => $num(),
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['day' => ['day'], 'keyword' => ['keyword'], 'site_day' => ['site', 'day']],
+  ];
+  $s['gs_seo_audit'] = [
+    'description' => 'Site audit pages and their issues per run.',
+    'fields' => [
+      'id' => $id,
+      'run_id' => $str(32),
+      'url' => $str(1024),
+      'status' => $int(),
+      'errors' => $int(),
+      'warnings' => $int(),
+      'issues' => $blob,
+      'data' => $blob,
+      'created' => $ts,
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['run' => ['run_id']],
+  ];
+  $s['gs_seo_link'] = [
+    'description' => 'Backlinks to our domains and competitors from free sources.',
+    'fields' => [
+      'id' => $id,
+      'target_domain' => $str(190),
+      'source_domain' => $str(190),
+      'source_url' => $str(1024),
+      'target_url' => $str(1024),
+      'origin' => $str(32),
+      'first_seen' => $ts,
+      'last_seen' => $ts,
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['target' => ['target_domain'], 'source' => ['source_domain']],
+  ];
+  $s['gs_seo_domain'] = [
+    'description' => 'Domain authority inputs and the GS Authority score.',
+    'fields' => [
+      'domain' => $str(190),
+      'referring_domains' => $int(),
+      'open_pagerank' => $num(),
+      'tranco_rank' => $int(),
+      'radar_rank' => $int(),
+      'cc_harmonic_rank' => $int(),
+      'first_seen_year' => $int(),
+      'score' => $int(),
+      'coverage' => $num(),
+      'data' => $blob,
+      'changed' => $ts,
+    ],
+    'primary key' => ['domain'],
+  ];
+  $s['gs_seo_serp'] = [
+    'description' => 'SERP snapshots from APIs or manual imports, never scraped.',
+    'fields' => [
+      'id' => $id,
+      'keyword' => $str(190),
+      'engine' => $str(32),
+      'source' => $str(64),
+      'results' => $blob,
+      'created' => $ts,
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['keyword' => ['keyword']],
+  ];
+  $s['gs_seo_target'] = [
+    'description' => 'Target keyword and last score per node.',
+    'fields' => [
+      'nid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+      'keyword' => $str(190),
+      'score' => $int(),
+      'checks' => $blob,
+      'changed' => $ts,
+    ],
+    'primary key' => ['nid'],
+  ];
+  $s['gs_seo_metric'] = [
+    'description' => 'Daily measurement time series for the dashboard.',
+    'fields' => [
+      'day' => $str(10),
+      'metric' => $str(64),
+      'dimension' => $str(190),
+      'value' => $num(),
+      'source' => $str(64),
+    ],
+    'primary key' => ['day', 'metric', 'dimension'],
+    'indexes' => ['metric' => ['metric', 'day']],
+  ];
+  $s['gs_seo_hits'] = [
+    'description' => 'Cookieless first-party pageviews per day, path and referrer host. No IPs, no IDs.',
+    'fields' => [
+      'day' => $str(10),
+      'path' => $str(190),
+      'ref_host' => $str(128),
+      'utm_source' => $str(64),
+      'hits' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['day', 'path', 'ref_host', 'utm_source'],
+  ];
+  return $s;
+}

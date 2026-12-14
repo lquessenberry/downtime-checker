@@ -1,0 +1,18 @@
+own_domains: {  }
+competitors: {  }
+gsc_sites: {  }
+bing_sites: {  }
+cron_enabled: false
+first_party_analytics: false
+crawl_delay: 1.0
+max_pages: 200
+locale: en
+country: us
+autocomplete_engines:
+  - google
+  - bing
+  - youtube
+  - duckduckgo
+  - wikipedia
+  - amazon
+contact_url: 'https://globalstatus.app'

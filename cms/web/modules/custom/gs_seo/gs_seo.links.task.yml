@@ -1,0 +1,41 @@
+gs_seo.dashboard_tab:
+  title: 'Dashboard'
+  route_name: gs_seo.dashboard
+  base_route: gs_seo.dashboard
+gs_seo.keywords_tab:
+  title: 'Keywords'
+  route_name: gs_seo.keywords
+  base_route: gs_seo.dashboard
+gs_seo.ranks_tab:
+  title: 'Ranks'
+  route_name: gs_seo.ranks
+  base_route: gs_seo.dashboard
+gs_seo.audit_tab:
+  title: 'Audit'
+  route_name: gs_seo.audit
+  base_route: gs_seo.dashboard
+gs_seo.links_tab:
+  title: 'Links'
+  route_name: gs_seo.links
+  base_route: gs_seo.dashboard
+gs_seo.gap_tab:
+  title: 'Gap'
+  route_name: gs_seo.gap
+  base_route: gs_seo.dashboard
+gs_seo.ppc_tab:
+  title: 'PPC'
+  route_name: gs_seo.ppc
+  base_route: gs_seo.dashboard
+gs_seo.serps_tab:
+  title: 'SERPs'
+  route_name: gs_seo.serps
+  base_route: gs_seo.dashboard
+gs_seo.sources_tab:
+  title: 'Sources'
+  route_name: gs_seo.sources
+  base_route: gs_seo.dashboard
+gs_seo.node_score_tab:
+  title: 'SEO'
+  route_name: gs_seo.node_score
+  base_route: entity.node.canonical
+  weight: 30
