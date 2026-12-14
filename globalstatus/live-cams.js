@@ -432,7 +432,7 @@
     // Picture first, then the record details.
     const pic = c.img
       ? `<div class="lc-media" data-lc-media><img class="lc-img" data-lc-img alt="${attr("Camera view: " + plain(c.name))}" src="${attr(snapUrl(c))}" decoding="async" referrerpolicy="no-referrer">` +
-        `<span class="lc-nopic" data-lc-nopic hidden>Picture not available right now</span><span class="lc-badge" data-lc-badge>SNAPSHOT · REFRESHES</span></div>` +
+        `<span class="lc-nopic" data-lc-nopic hidden>Picture not available right now</span><span class="lc-badge" data-lc-badge>SNAPSHOT · REFRESHES</span>${toolsHtml()}</div>` +
         `<span class="lc-status" data-lc-status></span>`
       : `<span class="lc-status" data-lc-status>${/^(Maryland|Missouri)$/.test(k.state) ? "This agency shares video only, so there is no still picture to show here." : "The agency's list has no still picture for this camera."}</span>`;
     return "<br>" + [
@@ -459,10 +459,10 @@
     const kind = hasVid ? c.vid.slice(0, c.vid.indexOf(":")) : "";
     if (hasVid) {
       mediaHtml += `<div class="lc-media" data-lc-media><video class="lc-video" data-lc-video muted playsinline autoplay ${kind === "mp4" ? "loop" : ""} ${c.img ? `poster="${attr(snapUrl(c))}"` : ""}></video>` +
-        `<span class="lc-badge" data-lc-badge>${kind === "mp4" ? "LATEST CLIP" : "LIVE VIDEO"}</span></div>`;
+        `<span class="lc-badge" data-lc-badge>${kind === "mp4" ? "LATEST CLIP" : "LIVE VIDEO"}</span>${toolsHtml()}</div>`;
     } else if (c.img) {
       mediaHtml += `<div class="lc-media" data-lc-media><img class="lc-img" data-lc-img alt="${attr("Camera view: " + plain(c.name))}" src="${attr(snapUrl(c))}" decoding="async">` +
-        `<span class="lc-badge" data-lc-badge>SNAPSHOT · REFRESHES</span></div>`;
+        `<span class="lc-badge" data-lc-badge>SNAPSHOT · REFRESHES</span>${toolsHtml()}</div>`;
     }
     if (views.length) {
       mediaHtml += `<div class="lc-views">` + [""].concat(views).map((v, i) =>
@@ -474,6 +474,130 @@
     return "<br>" + parts.join("");
   }
 
+
+  // EXPAND / FULL SCREEN controls on the camera picture (phone and desktop).
+  const LC_ICON = {
+    expand: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    shrink: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    full: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="8" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+    exit: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+  function toolsHtml() {
+    return '<span class="lc-tools">' +
+      '<button type="button" class="lc-tool" data-lc-expand aria-pressed="false" aria-label="Expand" title="Expand">' + LC_ICON.expand + "</button>" +
+      '<button type="button" class="lc-tool" data-lc-full aria-label="Full screen" title="Full screen">' + LC_ICON.full + "</button>" +
+      "</span>";
+  }
+  let expanded = false;
+  function cardBox() { return document.getElementById("selected"); }
+  function mediaBox() { return document.querySelector("#selected-body [data-lc-media]"); }
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function syncTools() {
+    const card = cardBox();
+    if (!card) return;
+    const mb = mediaBox();
+    const full = Boolean(mb && (fsElement() === mb || mb.classList.contains("lc-fill")));
+    for (const b of card.querySelectorAll("[data-lc-expand]")) {
+      b.setAttribute("aria-pressed", expanded ? "true" : "false");
+      b.setAttribute("aria-label", expanded ? "Shrink" : "Expand");
+      b.title = expanded ? "Shrink" : "Expand";
+      const keyE = expanded ? "shrink" : "expand";
+      if (b.getAttribute("data-lc-icon") !== keyE) { b.innerHTML = LC_ICON[keyE]; b.setAttribute("data-lc-icon", keyE); }
+    }
+    for (const b of card.querySelectorAll("[data-lc-full]")) {
+      b.setAttribute("aria-label", full ? "Exit full screen" : "Full screen");
+      b.title = full ? "Exit full screen" : "Full screen";
+      const keyF = full ? "exit" : "full";
+      if (b.getAttribute("data-lc-icon") !== keyF) { b.innerHTML = LC_ICON[keyF]; b.setAttribute("data-lc-icon", keyF); }
+    }
+  }
+  function setExpanded(on) {
+    expanded = Boolean(on);
+    const card = cardBox();
+    if (card) card.classList.toggle("lc-expanded", expanded);
+    syncTools();
+  }
+  // Keep the controls when a video falls back to a snapshot (the box contents are replaced).
+  function ensureTools() {
+    const mb = mediaBox();
+    if (mb && !mb.querySelector(".lc-tools")) mb.insertAdjacentHTML("beforeend", toolsHtml());
+    syncTools();
+  }
+  function leaveFill(mb) {
+    if (!mb) return;
+    mb.classList.remove("lc-fill");
+    const x = mb.querySelector(".lc-fill-close");
+    if (x) x.remove();
+  }
+  function exitFull() {
+    const mb = mediaBox();
+    if (mb && fsElement() === mb) {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) { try { const r = ex.call(document); if (r && r.catch) r.catch(() => {}); } catch (e) { /* ignore */ } }
+    }
+    const v = document.querySelector("#selected-body [data-lc-video]");
+    if (v && v.webkitDisplayingFullscreen && v.webkitExitFullscreen) { try { v.webkitExitFullscreen(); } catch (e) { /* ignore */ } }
+    if (mb && mb.classList.contains("lc-fill")) leaveFill(mb);
+    syncTools();
+  }
+  function enterFull() {
+    const mb = mediaBox();
+    if (!mb) return;
+    const video = mb.querySelector("video");
+    const req = mb.requestFullscreen || mb.webkitRequestFullscreen;
+    const fill = () => {
+      // iPhone Safari has no element fullscreen: video uses the native player, pictures fill the screen.
+      if (video && typeof video.webkitEnterFullscreen === "function") {
+        try { video.webkitEnterFullscreen(); return; } catch (e) { /* fall through */ }
+      }
+      mb.classList.add("lc-fill");
+      if (!mb.querySelector(".lc-fill-close")) {
+        mb.insertAdjacentHTML("beforeend", '<button type="button" class="lc-fill-close" data-lc-fill-close aria-label="Close full screen" title="Close full screen">×</button>');
+      }
+      syncTools();
+    };
+    if (req && document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false) {
+      try {
+        const r = req.call(mb);
+        if (r && r.catch) r.catch(fill);
+        return;
+      } catch (e) { /* fall through */ }
+    }
+    fill();
+  }
+  function toggleFull() {
+    const mb = mediaBox();
+    if (!mb) return;
+    if (fsElement() === mb || mb.classList.contains("lc-fill")) exitFull();
+    else enterFull();
+  }
+  function resetView() {
+    exitFull();
+    if (expanded) setExpanded(false);
+  }
+  function onToolsClick(e) {
+    const t = e.target && e.target.closest ? e.target.closest("[data-lc-expand], [data-lc-full], [data-lc-fill-close]") : null;
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (t.hasAttribute("data-lc-expand")) setExpanded(!expanded);
+    else if (t.hasAttribute("data-lc-fill-close")) exitFull();
+    else toggleFull();
+  }
+  function wireTools() {
+    const card = cardBox();
+    if (!card || wireTools.done) return;
+    wireTools.done = true;
+    card.addEventListener("click", onToolsClick);
+    document.addEventListener("fullscreenchange", syncTools);
+    document.addEventListener("webkitfullscreenchange", syncTools);
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const mb = mediaBox();
+      if (mb && mb.classList.contains("lc-fill")) exitFull();
+    }, true);
+  }
+
   function stopMedia() {
     if (!media) return;
     if (media.timer) clearInterval(media.timer);
@@ -482,6 +606,7 @@
     media = null;
   }
   function hideCard() {
+    resetView();
     stopMedia();
     const box = document.getElementById("selected");
     if (box) box.hidden = true;
@@ -505,6 +630,7 @@
 
   // Start the video or the snapshot refresh for the card that is open now.
   function mount() {
+    resetView();
     stopMedia();
     const c = shown;
     const body = document.getElementById("selected-body");
@@ -514,14 +640,17 @@
     const img = body.querySelector("[data-lc-img]");
     const video = body.querySelector("[data-lc-video]");
     media = { timer: 0, hls: null, video: video || null, view: "" };
+    wireTools();
+    ensureTools();
     const mine = media;
     const toSnapshot = (why) => {
       if (mine !== media) return;
       const box = body.querySelector("[data-lc-media]");
       if (!box || !c.img) { say(why + " No snapshot for this camera."); return; }
       if (mine.hls) { try { mine.hls.destroy(); } catch (e) { /* ignore */ } mine.hls = null; }
-      box.innerHTML = `<img class="lc-img" data-lc-img alt="${attr("Camera view: " + plain(c.name))}" src="${attr(snapUrl(c))}" decoding="async"><span class="lc-badge">SNAPSHOT · REFRESHES</span>`;
+      box.innerHTML = `<img class="lc-img" data-lc-img alt="${attr("Camera view: " + plain(c.name))}" src="${attr(snapUrl(c))}" decoding="async"><span class="lc-badge">SNAPSHOT · REFRESHES</span>${toolsHtml()}`;
       mine.video = null;
+      ensureTools();
       say(why);
       startSnapTimer(box.querySelector("[data-lc-img]"));
     };
@@ -600,8 +729,10 @@
     if (!box || watchCard.done) return;
     watchCard.done = true;
     new MutationObserver(() => {
+      const gone = media && shown && !document.querySelector("#selected-body [data-lc-media], #selected-body [data-lc-status]");
+      if ((box.hidden || gone) && (expanded || fsElement() || document.querySelector("#selected-body .lc-media.lc-fill"))) resetView();
       if (box.hidden && media) { stopMedia(); shown = null; }
-      else if (media && shown && !document.querySelector("#selected-body [data-lc-media], #selected-body [data-lc-status]")) { stopMedia(); shown = null; }
+      else if (gone) { stopMedia(); shown = null; }
     }).observe(box, { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true });
   }
 
