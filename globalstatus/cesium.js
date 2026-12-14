@@ -895,6 +895,10 @@ async function startGlobe() {
   if (window.GsaLiveCams) {
     try { window.GsaLiveCams.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Live Cams init failed", error); }
   }
+  // NEWS (gdelt-news.js): Live Global News from the GDELT Project, on by default.
+  if (window.GsaNews) {
+    try { window.GsaNews.init({ viewer: () => state.viewer }); } catch (error) { console.warn("News init failed", error); }
+  }
   // DISEASE and CHEMICAL & BIOLOGICAL WEAPONS simulators (hazard-sim.js).
   if (window.GsaHazardSim) {
     try { window.GsaHazardSim.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Simulators init failed", error); }
@@ -992,6 +996,13 @@ async function startGlobe() {
       if (viewer.selectedEntity) viewer.selectedEntity = undefined;
       closeMapPopups();
       showLive(paranormalHit);
+      return;
+    }
+    const newsHit = window.GsaNews && window.GsaNews.pick(click.position);
+    if (newsHit) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      if (!newsHit.cluster) closeMapPopups();
+      window.GsaNews.open(newsHit, showLive);
       return;
     }
     const camHit = window.GsaLiveCams && window.GsaLiveCams.pick(click.position);
@@ -3822,7 +3833,7 @@ function syncLayerGroups() {
   for (const group of document.querySelectorAll(".rail .layer-group")) {
     const el = group.querySelector(".layer-group-count");
     if (!el) continue;
-    const n = group.querySelectorAll('[data-layer-toggle][aria-pressed="true"], [data-xl-toggle][aria-pressed="true"], [data-sdr-toggle][aria-pressed="true"], [data-cf-toggle][aria-pressed="true"], [data-lc-toggle][aria-pressed="true"], [data-sim-toggle][aria-pressed="true"]').length;
+    const n = group.querySelectorAll('[data-layer-toggle][aria-pressed="true"], [data-xl-toggle][aria-pressed="true"], [data-sdr-toggle][aria-pressed="true"], [data-cf-toggle][aria-pressed="true"], [data-lc-toggle][aria-pressed="true"], [data-gn-toggle][aria-pressed="true"], [data-sim-toggle][aria-pressed="true"]').length;
     el.textContent = n ? `${n} ON` : "";
   }
 }
@@ -6843,6 +6854,9 @@ function liveHtml(item, opts = {}) {
   }
   else if (item.power && window.GsaPowerLines) {
     extra = window.GsaPowerLines.popupHtml(item, opts);
+  }
+  else if (item.gdeltnews && window.GsaNews) {
+    extra = window.GsaNews.popupHtml(item, opts);
   }
   else if (item.livecam && window.GsaLiveCams) {
     extra = window.GsaLiveCams.popupHtml(item, opts);

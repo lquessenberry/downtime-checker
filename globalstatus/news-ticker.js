@@ -1,119 +1,78 @@
-/* Bottom ticker. Headlines from several news feeds, refreshed every 5 minutes.
-   The feeds do not allow a browser fetch, so this uses the rss2json proxy.
-   Titles are inserted as text. A link is kept only when it is http or https.
-   The lines scroll the full width of the bar. This does not type them. */
+/* Bottom ticker. Shows only the Live Global News (GDELT) items from gdelt-news.js:
+   the newest ~3 h headlines with real page titles, or newer items if there are
+   too few. No outbound links: clicking an item flies the globe to its pin and
+   opens its card (and turns the layer on if it is off). Titles are plain text. */
 (function () {
-  var FEEDS = [
-    { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
-    { name: "BBC News", url: "https://feeds.bbci.co.uk/news/rss.xml" },
-    { name: "NPR", url: "https://feeds.npr.org/1001/rss.xml" },
-    { name: "Guardian", url: "https://www.theguardian.com/world/rss" },
-    { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
-    { name: "DW", url: "https://rss.dw.com/rdf/rss-en-all" },
-    { name: "France 24", url: "https://www.france24.com/en/rss" },
-    { name: "ABC", url: "https://abcnews.go.com/abcnews/internationalheadlines" },
-    { name: "UN News", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml" }
-  ];
   var track = document.getElementById("status-track");
   if (!track) return;
   track.dataset.news = "1";
   track.textContent = "Loading news...";
-
-  function safeLink(url) {
-    try {
-      var parsed = new URL(url);
-      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
-      return parsed.href;
-    } catch (error) {
-      return "";
-    }
-  }
-
-  function norm(title) {
-    return String(title || "").replace(/\s+/g, " ").trim().toLowerCase();
-  }
-
-  function mix(lists) {
-    var used = {};
-    var index = [];
-    var out = [];
-    var f;
-    for (f = 0; f < lists.length; f += 1) index.push(0);
-    var added = true;
-    while (added) {
-      added = false;
-      for (f = 0; f < lists.length; f += 1) {
-        var list = lists[f];
-        while (index[f] < list.items.length) {
-          var item = list.items[index[f]];
-          index[f] += 1;
-          var title = item && item.title ? String(item.title).trim() : "";
-          var href = item && item.link ? safeLink(item.link) : "";
-          var key = norm(title);
-          if (!title || !href || !key || used[key]) continue;
-          used[key] = true;
-          out.push({ title: list.name + " · " + title, link: href });
-          added = true;
-          break;
-        }
-      }
-    }
-    return out;
-  }
+  var SEV = { 1: "#fbbf24", 2: "#f97316", 3: "#ef4444" };
+  var lastKey = "";
 
   function restart(count) {
     track.style.animation = "none";
     void track.offsetWidth;
     track.style.animation = "";
-    // Another 40 percent slower. The last pace was max(100, count * 5).
     track.style.animationDuration = Math.round(Math.max(100, count * 5) * 5 / 3) + "s";
     track.style.paddingLeft = "";
   }
 
-  function showItems(items) {
-    var frag = document.createDocumentFragment();
-    var count = 0;
-    items.forEach(function (item) {
-      if (count) frag.appendChild(document.createTextNode(" • "));
-      var link = document.createElement("a");
-      link.href = item.link;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = item.title;
-      frag.appendChild(link);
-      count += 1;
-    });
-    if (!count) {
-      track.textContent = "News temporarily unavailable";
+  function choose(items) {
+    var now = Math.floor(Date.now() / 1000);
+    var day = items.filter(function (it) { return it.t >= now - 86400; });
+    day.sort(function (a, b) { return b.t - a.t; });
+    var recent = day.filter(function (it) { return it.recent && it.r; });
+    var out = recent.slice(0, 40);
+    if (out.length < 8) {
+      var have = {};
+      out.forEach(function (it) { have[it.id] = true; });
+      for (var i = 0; i < day.length && out.length < 20; i += 1) if (!have[day[i].id]) out.push(day[i]);
+      out.sort(function (a, b) { return b.t - a.t; });
+    }
+    return out;
+  }
+
+  function show(items) {
+    var list = choose(items || []);
+    if (!list.length) {
+      if (!lastKey) track.textContent = "News temporarily unavailable";
       return;
     }
-    track.replaceChildren(frag);
-    restart(count);
-  }
-
-  function loadFeed(feed) {
-    var rssUrl = encodeURIComponent(feed.url);
-    return fetch("https://api.rss2json.com/v1/api.json?rss_url=" + rssUrl)
-      .then(function (res) {
-        if (!res.ok) throw new Error("bad status");
-        return res.json();
-      })
-      .then(function (data) {
-        return { name: feed.name, items: data.items || [] };
-      })
-      .catch(function () {
-        return { name: feed.name, items: [] };
-      });
-  }
-
-  function loadNews() {
-    return Promise.all(FEEDS.map(loadFeed)).then(function (lists) {
-      var items = mix(lists);
-      if (!items.length) track.textContent = "News temporarily unavailable";
-      else showItems(items);
+    var key = list.map(function (it) { return it.id; }).join(",");
+    if (key === lastKey) return;
+    lastKey = key;
+    var frag = document.createDocumentFragment();
+    list.forEach(function (it, i) {
+      if (i) frag.appendChild(document.createTextNode(" • "));
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gn-tick";
+      b.setAttribute("data-gn-id", String(it.id));
+      b.title = "Show this news on the globe";
+      var dot = document.createElement("span");
+      dot.className = "gn-tick-sev";
+      dot.style.background = SEV[it.s] || SEV[1];
+      b.appendChild(dot);
+      b.appendChild(document.createTextNode((it.on ? it.on + " · " : "") + it.h));
+      frag.appendChild(b);
     });
+    track.replaceChildren(frag);
+    restart(list.length);
   }
 
-  loadNews();
-  setInterval(loadNews, 300000);
+  track.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("button.gn-tick");
+    if (!b) return;
+    ev.preventDefault();
+    if (window.GsaNews) window.GsaNews.showById(b.getAttribute("data-gn-id"));
+  });
+
+  function start() {
+    if (!window.GsaNews) { track.textContent = "News temporarily unavailable"; return; }
+    window.GsaNews.onUpdate(show);
+    window.GsaNews.load(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
