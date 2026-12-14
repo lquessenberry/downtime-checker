@@ -9,6 +9,8 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
 
 - `docs/DATA-AUDIT.md`: what the app stores, fetches and plots today, and the normalization problems.
 - `docs/DATA-MODEL.md`: the proposed entities, fields, ERD, modules and phased migration.
+- `docs/feature-catalog.md` + `docs/feature-catalog.csv`: proposed split of every app feature between GlobalStatus (AdSense) and QuietEarth, with per-row reasoning. PROPOSED, awaiting Lee's sign-off.
+- `docs/multisite-architecture.md`: proposed design for serving GlobalStatus.app and QuietEarth.us from one Drupal site with the Domain modules. PROPOSED, awaiting Lee's decisions.
 - `web/modules/custom/gs_core/`: the model as installable config, the analytics entity and seed migrations.
 - `scripts/build_seed.py`: reads the app's existing catalogs (read-only) and writes `gs_core/seed/*.json`.
 - `scripts/build_config.py`, `scripts/build_migrations.py`: generate the gs_core YAML from one spec.

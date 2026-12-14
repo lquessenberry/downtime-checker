@@ -15,3 +15,8 @@ QuietEarth is the codename for a darker twin brand. On staging it is a path on t
   - Admin page: `/admin/config/system/gs-addons/drip`. Its run button only shows in dry run.
   - Not on cron.
 - **Tests:** `drush php:script tests/quietearth/qe-test.php` (26 checks) and `tests/quietearth/qe-http.sh <base-url>`.
+
+## Related proposals (PROPOSED)
+
+- [feature-catalog.md](feature-catalog.md): proposed GlobalStatus vs QuietEarth split of every app feature.
+- [multisite-architecture.md](multisite-architecture.md): proposed design for serving both brands from one Drupal site.
