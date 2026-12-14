@@ -51,3 +51,16 @@ function gs_billing_update_11003(): string {
   \Drupal::service('module_installer')->install(['simple_oauth', 'gs_auth']);
   return (string) t('Enabled simple_oauth and gs_auth.');
 }
+
+/**
+ * Stripe stub: with no Stripe test key, new sign-ups use the stub checkout instead of the Test method.
+ */
+function gs_billing_update_11004(): string {
+  $gw = \Drupal\gs_billing\Gateway\StripeGateway::fromEnvironment();
+  $cfg = \Drupal::configFactory()->getEditable('gs_billing.settings');
+  if ($gw->isStub() && ($cfg->get('gateway') ?: 'test') === 'test') {
+    $cfg->set('gateway', 'stripe')->save();
+    return (string) t('Sign-ups now use the Stripe stub (test checkout, no real payment).');
+  }
+  return (string) t('Payment method left as it was (@m).', ['@m' => $cfg->get('gateway') ?: 'test']);
+}

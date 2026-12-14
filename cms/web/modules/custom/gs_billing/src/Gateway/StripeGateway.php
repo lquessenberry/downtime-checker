@@ -28,14 +28,45 @@ final class StripeGateway implements GatewayInterface {
     private readonly string $webhookSecret,
     private readonly ?ClientInterface $http = NULL,
     private mixed $transport = NULL,
+    private readonly bool $stub = FALSE,
   ) {}
 
   public static function fromEnvironment(?ClientInterface $http = NULL): self {
+    $secret = (string) (getenv('STRIPE_SECRET_KEY') ?: '');
+    $stub = self::stubWanted($secret, (string) (getenv('GS_STRIPE_STUB') ?: ''));
     return new self(
-      (string) (getenv('STRIPE_SECRET_KEY') ?: ''),
-      (string) (getenv('STRIPE_WEBHOOK_SECRET') ?: ''),
+      $secret,
+      $stub ? self::stubWebhookSecret() : (string) (getenv('STRIPE_WEBHOOK_SECRET') ?: ''),
       $http,
+      NULL,
+      $stub,
     );
+  }
+
+  /**
+   * The Stripe stub (local test checkout, no Stripe account) is on by default when
+   * there is no sk_test_ key. With a real test key it runs only when GS_STRIPE_STUB
+   * is "force". GS_STRIPE_STUB=0 (or false/no/off) turns it off. Never with sk_live_.
+   */
+  public static function stubWanted(string $secret, string $flag): bool {
+    $flag = strtolower(trim($flag));
+    if (str_starts_with($secret, 'sk_live_') || in_array($flag, ['0', 'false', 'no', 'off'], TRUE)) {
+      return FALSE;
+    }
+    $hasKey = str_starts_with($secret, 'sk_test_') && strlen($secret) >= 20;
+    return $hasKey ? $flag === 'force' : TRUE;
+  }
+
+  /**
+   * Per-site signing secret for stub webhook events (never a real Stripe secret).
+   */
+  public static function stubWebhookSecret(): string {
+    $salt = class_exists('\\Drupal\\Core\\Site\\Settings') ? (string) \Drupal\Core\Site\Settings::getHashSalt() : 'gs';
+    return 'whsec_stub_' . substr(hash('sha256', $salt . '|gs-stripe-stub'), 0, 32);
+  }
+
+  public function isStub(): bool {
+    return $this->stub;
   }
 
   public function isConfigured(): bool {
@@ -53,6 +84,9 @@ final class StripeGateway implements GatewayInterface {
   public function modeLabel(): string {
     if ($this->blockedLiveKey()) {
       return 'blocked';
+    }
+    if ($this->stub) {
+      return 'stub';
     }
     return $this->isConfigured() ? 'test' : 'disabled';
   }
@@ -84,6 +118,9 @@ final class StripeGateway implements GatewayInterface {
   public function createCheckoutSession(array $params): array {
     if ($this->blockedLiveKey()) {
       return ['error' => 'live_key_blocked'];
+    }
+    if ($this->stub) {
+      return \Drupal\gs_billing\StripeStub::create()->openSession($params);
     }
     if (!$this->isConfigured()) {
       return ['error' => 'not_configured'];

@@ -582,6 +582,12 @@ final class Billing {
       $sub->set('field_cancel_at_period_end', TRUE)->save();
       return 'cancel_at_period_end';
     }
+    // Plan switch (portal upgrade/downgrade): the price carries our plan machine name.
+    $planName = (string) ($obj['items']['data'][0]['price']['metadata']['gs_plan'] ?? $obj['metadata']['plan'] ?? '');
+    if ($planName !== '' && ($plan = $this->plan($planName)) && (int) $plan->id() !== (int) $sub->get('field_plan')->target_id) {
+      $sub->set('field_plan', $plan)->save();
+      return 'plan_changed';
+    }
     $status = (string) ($obj['status'] ?? '');
     if ($status === 'past_due' && $sub->get('field_sub_status')->value !== 'past_due') {
       $sub->set('field_sub_status', 'past_due')->save();

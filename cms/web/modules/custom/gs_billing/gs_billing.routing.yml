@@ -68,3 +68,36 @@ gs_billing.stripe_portal:
     token: '[a-f0-9]{32}'
   options:
     no_cache: TRUE
+
+gs_billing.stub_checkout:
+  path: '/billing/stub/checkout/{session}'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\StubCheckoutForm'
+    _title: 'TEST CHECKOUT, no real payment'
+  requirements:
+    _access: 'TRUE'
+    session: 'cs_test_stub_[a-f0-9]{24}'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing
+gs_billing.stub_portal:
+  path: '/billing/stub/portal/{nid}/{token}'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\StubPortalForm'
+    _title: 'TEST billing portal, no real payment'
+  requirements:
+    _access: 'TRUE'
+    nid: '\d+'
+    token: '[a-f0-9]{32}'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing
+gs_billing.stub_console:
+  path: '/admin/config/system/gs-billing/stub'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\StubConsoleForm'
+    _title: 'Stripe stub test console'
+  requirements:
+    _permission: 'edit gs private billing'
+  options:
+    no_cache: TRUE

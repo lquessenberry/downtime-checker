@@ -35,3 +35,4 @@
 /.editorconfig
 /.gitattributes# Next.js admin panels: static build copied in by admin-ui/scripts/install-into-drupal.mjs.
 /web/admin-ui/
+.stub-local/

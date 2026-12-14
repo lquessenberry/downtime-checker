@@ -62,6 +62,9 @@ final class StripeController extends ControllerBase {
     if ($token !== Billing::cancelToken($nid, $email)) {
       throw new NotFoundHttpException();
     }
+    if ($this->billing->stripeGateway()->isStub()) {
+      return new RedirectResponse(Url::fromRoute('gs_billing.stub_portal', ['nid' => $nid, 'token' => $token])->toString());
+    }
     $customer = StripeGateway::parseRef((string) $node->get('field_gateway_ref')->value)['customer'];
     $return = Url::fromRoute('gs_billing.pricing', [], ['absolute' => TRUE])->toString();
     $session = $this->billing->stripeGateway()->createPortalSession($customer, $return);
