@@ -43,7 +43,7 @@ Phase key: **Now** = build or set up in the first two weeks at $0; **Next** = ch
 | **OS desktop notifications (Notifications API with a tab open)** | $0 | Same permission as push. Shows a native OS toast while a tab or the service worker is alive. | Low | Medium for people who keep the globe on a second monitor (spotters, station TVs, NOC walls). | Both | Browser Notifications API | Now |
 | **PWA badge (Badging API)** | $0 | Silent, so no extra consent beyond the install. Never use the badge for promotions. | Low once the PWA is installable. | Low to medium: a quiet nudge for unread alerts in the bell inbox. | Both | Badging API (Chromium, and Safari on iOS 16.4+ Home Screen web apps) | Next |
 | **Browser extension badge and alerts (Chrome, Edge, Firefox)** | Chrome Web Store charges a one-time developer registration fee (historically $5; confirm in the dashboard). Firefox add-ons are free. | Store policies require a clear privacy policy and limited use of data. Keep location on device. | Medium: a small separate codebase and store review. | Medium for the few who install; a persistent toolbar badge is visible all day. | GlobalStatus | WebExtensions API | Later |
-| **Mesh messaging: on-site, user-to-user (coming soon; Will's feature)** | Not set. Whether it is free or part of a bundle is a proposal for Will and Lee. | Opt-in and off by default; the user turns it on. Location stays blurred and nothing is shared unless the user chooses to. Messages between users need moderation (report, block, rate limits) and no ads. Follow any legal duty that applies to hosting user content; keep no precise location. | Will builds the basic version first. Marketing adds nothing to the code. | Unknown until real use. It gives mesh and SDR users a reason to return while others are online. | GlobalStatus (sdr-mesh.app); QuietEarth a proposal for Lee and Will | Meshtastic and MeshCore are open source | Coming soon |
+| **Mesh messaging: on-site, user-to-user (coming soon; Will's feature; Meshtastic and MeshCore linked through MQTT bridges via the site)** | Not set. Whether it is free or part of a bundle is a proposal for Will and Lee. | Opt-in and off by default; the user turns it on. Location stays blurred and nothing is shared unless the user chooses to. Messages between users need moderation (report, block, rate limits) and no ads. Follow any legal duty that applies to hosting user content; keep no precise location. | Will builds the basic version first. Marketing adds nothing to the code. | Unknown until real use. It gives mesh and SDR users a reason to return while others are online. | GlobalStatus (sdr-mesh.app); QuietEarth a proposal for Lee and Will | Meshtastic and MeshCore are open source | Coming soon |
 
 ### Email
 
@@ -354,11 +354,13 @@ All targets are hypotheses until data exists. Track per channel: opt-in rate by 
 
 ## 10. Mesh messaging (coming soon, Will's feature)
 
-Source: Lee's description of Will's new feature, Dec 14, 2026. This is a marketing and engagement plan only. We do not touch feature code, and nothing here changes what Will builds. Will is building the basic version first.
+Source: Lee's description of Will's new feature, Dec 14, 2026, and his 1:34 PM CT clarification: it is Meshtastic and MeshCore, and MQTT and related technology will be used to build resilience within the userbase network. This is a marketing and engagement plan only. We do not touch feature code, and nothing here changes what Will builds. Will is building the basic version first.
 
 **What it is.** Today a user can plug in a mesh radio, or use an SDR, and see nearby mesh nodes on the map. Soon, users who turn the feature on will also be able to send and receive messages with other people who have it turned on and are connected to the site at the same time. It is completely optional. Location stays blurred, and nothing is shared unless the user chooses to. It lets people with mesh devices talk to each other through the website even when their radios are not close enough to reach each other directly.
 
-**It is an internet relay.** Messages travel through the website, not over the radio. Copy must never say or imply "off-grid", "no internet needed" or "RF-only", and must not claim encryption, privacy or range beyond "opt-in" and "location blurred".
+**The stack.** Meshtastic and MeshCore radios, linked through MQTT bridges via the site, so meshes that are far apart become one resilient user network. Messaging angle: "your mesh, linked to every other Global Status mesh".
+
+**It is an internet relay.** Messages travel through the website over MQTT, not only over the radio. Copy must never say or imply "off-grid", "no internet needed" or "RF-only", and must not claim encryption, privacy or range beyond "opt-in" and "location blurred".
 
 ### Where it sits
 
@@ -384,6 +386,13 @@ Source: Lee's description of Will's new feature, Dec 14, 2026. This is a marketi
 
 It is an on-site, user-to-user channel: the site's users talk to each other, and we do not send them anything. So it does not count toward push, email or SMS caps, and we never use it to deliver our own alerts, promotions or upsells. Possible uses, all proposals: a return visit when others are online; community presence in the radio and mesh groups; a "who is on" hint on the globe. Any notice about it, such as "someone sent you a message", would be a toast or bell item at most, opt-in, and never an email, SMS or push unless the user asks for it. The PyrateRadio guides stay linked in the radio and mesh sequences.
 
+### Honesty note: public channels and MQTT
+
+- On Meshtastic's default or public channels, the channel key is published, so anything sent there can be read by anyone. Once messages reach MQTT they can be relayed further. Copy must not imply privacy or encryption beyond what Will has built. Treat default-channel messages as public, and say only "location blurred" and "opt-in".
+- Meshtastic's own public MQTT etiquette, verified in the official docs on Dec 14, 2026: traffic from the public MQTT server is zero-hop, so directly connected nodes receive it but it does not spread further through the local mesh. On the default key, the public server limits location precision and only shares position packets with imprecise location data (10 to 16 bits).
+- Sources: https://meshtastic.org/docs/software/integrations/mqtt/ (Zero-Hop Policy and Location Precision Filtering) and https://meshtastic.org/docs/overview/encryption/ (the default primary channel uses the published key AQ==).
+- Whether our bridges follow the same etiquette is Will's design choice.
+
 ### Trust and safety basics for launch
 
 - Opt-in: off by default; the user turns it on and can turn it off.
@@ -393,7 +402,7 @@ It is an on-site, user-to-user channel: the site's users talk to each other, and
 - Block another user.
 - Rate limits on message rate and length, to limit spam and flooding.
 - No ads in messages or in the message view.
-- Terms and a privacy note that explain the internet relay plainly.
+- Terms and a privacy note that explain the internet relay plainly, and that default or public channels are effectively public.
 - No person-level data and no addresses in messages or profiles.
 
 ### Decisions for Lee and Will
