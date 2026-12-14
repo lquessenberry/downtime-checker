@@ -20,6 +20,8 @@ Written Dec 14, 2026 (CST) for **Will Casey** (GitHub `willlccasey`, will.c.case
 - **Waiting on Lee:** the category-to-domain split (Will wants it by Dec 15), the RadioReference data handoff, whether noglobe is the top priority, and the ad brand per domain.
 - The Dec 14 email to Will was sent by Lee at 11:17 AM.
 
+- **Gang territories (Dec 14, 11:43 AM CT):** Lee decided gang territories and similarly edgy crime, gang or surveillance tools go to QuietEarth only; classroom-safe aggregate crime statistics can stay on GlobalStatus. They stay county-level, never identify individuals or addresses, never target or segment by race, registry data is density only, and no AdSense on those pages. Reason: QuietEarth carries what AdSense won't touch, which keeps the AdSense side clean.
+
 ## What the project is
 
 **Global Status** is a live 3D globe (Cesium) of world dangers, hazards and infrastructure: 380 catalogued features (638 toggles) across layers, data plots, simulators, historic maps, novelty maps and tools. Production is https://globalstatus.app, still hosted on GoDaddy. A **Drupal 11 CMS** sits in front of it as the front door and back office: accounts, packages, gating, billing (Stripe, stubbed), mail (Resend, dry run), landing pages, wiki, tools and ads.

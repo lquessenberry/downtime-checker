@@ -516,18 +516,18 @@ Source: the Dec 13 to 14 Signal thread between Lee and Will. Will registered **g
 
 - **Owner:** Will's bots
 - **Depends on:** WH-15, WH-21
-- **What:** Will's Crime category: US crime index, violent, property, motor vehicle theft, global homicide, organized crime index, maritime piracy, city incidents, mass shootings, correctional facility and registry density, and gang territories. **Rules: county-level, never identify individuals, never target by race.** Registry data is **density only** (counts per county), never names or addresses. Gang territories is the sensitive one: stop and ask Lee before building it, and don't draw anything at street or neighborhood level. Free sources only, each credited; each layer gets a registry entry and a first-party cached data URL (poller snapshot, no browser calls to third parties). The catalog proposes crime and surveillance content for QuietEarth, so Will adds the layers and Lee decides their home (WH-45).
-- **Done when:** Each layer is listed in the WH-21 feature registry with source, licence and credit; data files are county-aggregated; a test fails if a record carries a name, address or race field; the 'gang territories' layer is not built until Lee says yes.
+- **What:** Will's Crime category: US crime index, violent, property, motor vehicle theft, global homicide, organized crime index, maritime piracy, city incidents, mass shootings, correctional facility and registry density, and gang territories. **Rules: county-level, never identify individuals, never target by race.** Registry data is **density only** (counts per county), never names or addresses. **Gang territories is approved to build (Lee, Dec 14, 11:43 AM CT: "We can move gang territories and other tools like that to quietearth"), on the QuietEarth brand only**, county-level, nothing drawn at street or neighborhood level. Similarly edgy crime, gang or surveillance tools in the Crime category also go to QuietEarth; the classroom-safe aggregate crime stats can stay on GlobalStatus. Constraints on every brand: county-level only, never identify individuals or addresses, never target or segment by race, registry data is density only, and no AdSense on those pages. Free sources only, each credited; each layer gets a registry entry and a first-party cached data URL (poller snapshot, no browser calls to third parties). Will adds the layers; packaging them into bundles and the exact QuietEarth list are Lee's call (WH-45).
+- **Done when:** Each layer is listed in the WH-21 feature registry with source, licence and credit; data files are county-aggregated; a test fails if a record carries a name, address or race field; gang territories and the other edgy Crime tools are flagged QuietEarth-only in the registry (no listing on GlobalStatus pages, sitemap or llms.txt), with no AdSense on their pages.
 - **Files and endpoints:** `globalstatus/extra-layers-registry.js`, `globalstatus/layers-data/`, `poll-runner.php`, `docs/DATA-SOURCES.md`
 - **Draft issue:** [issues/WH-44.md](issues/WH-44.md)
 
 ### WH-45
 
-**Package the Crime layers and choose their brand**
+**Package the Crime layers (brand for the edgy ones decided: QuietEarth)**
 
 - **Owner:** Lee
 - **Depends on:** WH-44
-- **What:** **Lee's lane.** Bundle the Crime layers into the persona packages like every other service (for example Response, Home, Roads), keep them county-level, and decide which brand markets them (the catalog leans QuietEarth for crime and surveillance content; AdSense policy risk is our reading, not an official review). Add the layer keys to `Packages.php` and the data URLs to `dataPaths()` and `@gsLocked`.
+- **What:** **Lee's lane.** Bundle the Crime layers into the persona packages like every other service (for example Response, Home, Roads), keep them county-level, **Brand decided (Lee, Dec 14, 11:43 AM CT):** gang territories and similarly edgy crime, gang or surveillance tools are marketed on the **QuietEarth brand only**; classroom-safe aggregate crime statistics can stay on GlobalStatus. Reasoning: QuietEarth carries what AdSense won't touch, which keeps the AdSense side clean. Constraints on every brand: county-level only, never identify individuals or addresses, never target or segment by race, registry data is density only, and no AdSense on those pages. Because QuietEarth has no domain yet (WH-50), these stay unlisted on GlobalStatus until the QuietEarth surface exists. Add the layer keys to `Packages.php` and the data URLs to `dataPaths()` and `@gsLocked`.
 - **Done when:** Every new Crime layer is in at least one package and its data URL is gated; catalog rows added with a proposed home; Will's existing layers stay in their packages unchanged.
 - **Files and endpoints:** `gs_auth/src/Packages.php`, `cms/docker/Caddyfile`, `cms/docs/feature-catalog.csv`
 
@@ -621,5 +621,5 @@ Source: the Dec 13 to 14 Signal thread between Lee and Will. Will registered **g
 | Ad brand and network per new domain (globalsims with the nuke sims; noglobe humor) | WH-49 |
 | QuietEarth domain (none yet) | WH-50 |
 | RadioReference data: where it is, may it be shared, how | WH-46, WH-27 |
-| Gang territories layer: build at all? | WH-44 |
+| ~~Gang territories layer: build at all?~~ **Decided Dec 14, 11:43 AM CT:** build it, on the QuietEarth brand only, with similarly edgy crime tools; classroom-safe aggregate crime stats can stay on GlobalStatus | WH-44, WH-45 |
 | GPS nearby feed with CarPlay push: go or no-go | WH-51 |
