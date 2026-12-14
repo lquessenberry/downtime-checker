@@ -85,6 +85,9 @@ final class SubscribeForm extends FormBase {
     }
     $form['email'] = ['#type' => 'email', '#title' => $this->t('Email'), '#required' => TRUE, '#maxlength' => 254,
       '#description' => $this->t('Receipts and the cancel link go here.')];
+    if ($this->currentUser()->isAuthenticated() && empty($form['email']['#default_value'])) {
+      $form['email']['#default_value'] = $this->currentUser()->getEmail();
+    }
     $form['name'] = ['#type' => 'textfield', '#title' => $this->t('Name'), '#maxlength' => 120];
     $form['coupon'] = ['#type' => 'textfield', '#title' => $this->t('Coupon code'), '#maxlength' => 64,
       '#default_value' => (string) $req->query->get('coupon', '')];
@@ -142,6 +145,8 @@ final class SubscribeForm extends FormBase {
       'coupon' => $form_state->get('coupon') ? $storage->load($form_state->get('coupon')) : NULL,
       'utm' => $utm,
       'referer' => $h !== '' ? 'https://' . $h . '/' : NULL,
+      // Link the payer to the signed-in Drupal account (gs_auth packages and roles).
+      'account' => $this->currentUser()->isAuthenticated() ? $this->currentUser()->id() : NULL,
     ]);
     $form_state->set('result', $r['result']);
     $form_state->set('subscription', $r['subscription']->id());

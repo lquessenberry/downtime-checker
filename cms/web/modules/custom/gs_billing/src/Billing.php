@@ -330,8 +330,31 @@ final class Billing {
         ->condition('field_machine_name', 'free')->range(0, 1)->execute();
       $tier = $free ? (int) reset($free) : NULL;
     }
+    $changed = FALSE;
     if ((int) $account->get('field_plan_tier')->target_id !== (int) $tier) {
-      $account->set('field_plan_tier', $tier)->save();
+      $account->set('field_plan_tier', $tier);
+      $changed = TRUE;
+    }
+    // Member and Partner roles follow the tier (gs_auth creates the roles).
+    $machine = $tier ? (string) ($this->etm->getStorage('taxonomy_term')->load($tier)?->get('field_machine_name')->value ?? '') : '';
+    $want = match ($machine) {
+      'partner' => ['gs_member', 'gs_partner'],
+      'member' => ['gs_member'],
+      default => [],
+    };
+    $roles = $this->etm->getStorage('user_role');
+    foreach (['gs_member', 'gs_partner'] as $rid) {
+      if (!$roles->load($rid) || !method_exists($account, 'hasRole')) {
+        continue;
+      }
+      $should = in_array($rid, $want, TRUE);
+      if ($account->hasRole($rid) !== $should) {
+        $should ? $account->addRole($rid) : $account->removeRole($rid);
+        $changed = TRUE;
+      }
+    }
+    if ($changed) {
+      $account->save();
     }
   }
 
@@ -411,6 +434,7 @@ final class Billing {
       'metadata' => [
         'subscription_nid' => (string) $sub->id(),
         'plan' => (string) $plan->get('field_machine_name')->value,
+        'drupal_uid' => (string) ($sub->get('field_account')->target_id ?? ''),
       ],
     ]);
     if (!empty($session['id'])) {
@@ -455,8 +479,11 @@ final class Billing {
     $stripe_sub = (string) ($obj['subscription'] ?? '');
     $session = (string) ($obj['id'] ?? '');
     $sub->set('field_gateway', 'stripe')
-      ->set('field_gateway_ref', StripeGateway::packRef($customer, $stripe_sub, $session))
-      ->save();
+      ->set('field_gateway_ref', StripeGateway::packRef($customer, $stripe_sub, $session));
+    if (!$sub->get('field_account')->target_id && ($uid = $this->payerAccount($obj))) {
+      $sub->set('field_account', $uid);
+    }
+    $sub->save();
     $invoice = $this->openInvoice($sub);
     if ($invoice && $invoice->get('field_invoice_status')->value !== 'paid') {
       if (!$this->paymentWithRef($session ?: $stripe_sub)) {
@@ -596,6 +623,27 @@ final class Billing {
         ->range(0, 1)->execute();
       if ($found) {
         return $this->nodes()->load(reset($found));
+      }
+    }
+    return NULL;
+  }
+
+  /**
+   * The Drupal account that paid a Stripe test Checkout: metadata uid, else the payer email.
+   *
+   * @param array<string, mixed> $obj
+   */
+  public function payerAccount(array $obj): ?int {
+    $meta = is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [];
+    $users = $this->etm->getStorage('user');
+    if (($uid = (int) ($meta['drupal_uid'] ?? 0)) > 0 && $users->load($uid)) {
+      return $uid;
+    }
+    $email = (string) ($obj['customer_details']['email'] ?? $obj['customer_email'] ?? '');
+    if ($email !== '') {
+      $found = $users->getQuery()->accessCheck(FALSE)->condition('mail', $email)->condition('status', 1)->range(0, 1)->execute();
+      if ($found) {
+        return (int) reset($found);
       }
     }
     return NULL;

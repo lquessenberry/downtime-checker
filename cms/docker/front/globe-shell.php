@@ -15,7 +15,7 @@
 
 declare(strict_types=1);
 
-const GSF_VER = '1';
+const GSF_VER = '2';
 
 $upstream = getenv('GS_APP_UPSTREAM') ?: 'globalstatus-stage.internal:8080';
 if (!preg_match('/^[A-Za-z0-9.\-]+(:\d+)?$|^\[[0-9a-fA-F:]+\](:\d+)?$/', $upstream)) {

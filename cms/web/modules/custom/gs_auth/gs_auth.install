@@ -1,0 +1,66 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for gs_auth.
+ */
+
+declare(strict_types=1);
+
+use Drupal\gs_auth\Packages;
+
+/**
+ * Implements hook_install().
+ */
+function gs_auth_install(): void {
+  $keys = \Drupal::service('gs_auth.keys');
+  if ($keys->ensure()) {
+    \Drupal::configFactory()->getEditable('simple_oauth.settings')
+      ->set('public_key', $keys->publicPath())
+      ->set('private_key', $keys->privatePath())
+      ->save();
+  }
+  else {
+    \Drupal::logger('gs_auth')->warning('Could not write the signing keys to @d.', ['@d' => $keys->dir()]);
+  }
+  _gs_auth_ensure_plans();
+  // Sign-up flows from the CMS. No verification mail: outgoing mail is dry-run on staging.
+  \Drupal::configFactory()->getEditable('user.settings')
+    ->set('register', 'visitors')
+    ->set('verify_mail', FALSE)
+    ->save();
+}
+
+/**
+ * Creates the TEST placeholder package plans once (by machine name).
+ */
+function _gs_auth_ensure_plans(): array {
+  $etm = \Drupal::entityTypeManager();
+  $nodes = $etm->getStorage('node');
+  $tid = function (string $m) use ($etm): ?int {
+    $ids = $etm->getStorage('taxonomy_term')->getQuery()->accessCheck(FALSE)->condition('vid', 'gs_plan_tier')->condition('field_machine_name', $m)->range(0, 1)->execute();
+    return $ids ? (int) reset($ids) : NULL;
+  };
+  $made = [];
+  foreach (Packages::plans() as $machine => $p) {
+    if ($nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_plan')->condition('field_machine_name', $machine)->range(0, 1)->execute()) {
+      continue;
+    }
+    $nodes->create([
+      'type' => 'gs_plan', 'uid' => 0, 'status' => 1,
+      'title' => $p['label'],
+      'field_machine_name' => $machine,
+      'field_price_cents' => $p['price_cents'],
+      'field_billing_interval' => 'month',
+      'field_trial_days' => 0,
+      'field_min_tier' => $tid($p['package'] === '*' ? 'member' : 'free'),
+      'field_weight' => $p['weight'],
+      'field_status' => 'active',
+      'field_features' => $p['features'],
+      'field_body_md' => $p['body'],
+      'field_notes' => 'TEST placeholder created by gs_auth. Price and name not final.',
+    ])->save();
+    $made[] = $machine;
+  }
+  return $made;
+}

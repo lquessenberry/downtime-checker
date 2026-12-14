@@ -11,6 +11,9 @@
 	reverse_proxy {env.GS_APP_UPSTREAM} {
 		header_up Cookie "(^|;\s*)S?SESS[0-9a-f]+=[^;]*" ""
 		header_up X-Forwarded-Host {host}
+		# The app trusts X-Forwarded-For only from private hops (this proxy over 6PN): pass the
+		# client IP Fly's edge gave the CMS, never a client-sent chain, so per-IP limits hold.
+		header_up X-Forwarded-For {http.request.header.Fly-Client-IP}
 		lb_try_duration 5s
 		transport http {
 			dial_timeout 3s

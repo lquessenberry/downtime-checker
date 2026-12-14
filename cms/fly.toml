@@ -22,6 +22,9 @@ kill_timeout = '20s'
   # linked from CMS CTAs/nav at /globe. Unset GS_APP_UPSTREAM to switch it off.
   GS_APP_UPSTREAM = 'globalstatus-stage.internal:8080'
   GS_GLOBE_PATH = '/globe'
+  # Layer packages: the one switch. '0' opens every layer again.
+  GS_GATING_ENFORCED = '1'
+  GS_AUTH_KEY_DIR = '/data/keys'
   # Secrets set with `flyctl secrets set` (names only): DRUPAL_HASH_SALT, and DATABASE_URL if DB_DRIVER=pgsql.
 
 [http_service]

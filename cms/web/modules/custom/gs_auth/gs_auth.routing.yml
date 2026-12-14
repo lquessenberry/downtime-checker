@@ -1,0 +1,28 @@
+gs_auth.session:
+  path: '/gs-auth/session'
+  defaults:
+    _controller: '\Drupal\gs_auth\Controller\AuthController::session'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_auth.jwks:
+  path: '/gs-auth/jwks.json'
+  defaults:
+    _controller: '\Drupal\gs_auth\Controller\AuthController::jwks'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_auth.account:
+  path: '/account'
+  defaults:
+    _controller: '\Drupal\gs_auth\Controller\AuthController::account'
+    _title: 'Your account'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing

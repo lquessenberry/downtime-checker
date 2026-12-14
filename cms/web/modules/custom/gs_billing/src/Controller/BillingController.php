@@ -40,7 +40,7 @@ final class BillingController extends ControllerBase {
     foreach ($plans as $plan) {
       $features = array_filter(array_map('trim', explode("\n", (string) $plan->get('field_features')->value)));
       $build['plan_' . $plan->id()] = [
-        '#type' => 'html_tag', '#tag' => 'section', '#attributes' => ['class' => ['gs-portal__plan'], 'aria-labelledby' => 'plan-' . $plan->id()],
+        '#type' => 'html_tag', '#tag' => 'section', '#attributes' => ['class' => ['gs-portal__plan'], 'aria-labelledby' => 'plan-' . $plan->id(), 'id' => 'plan-' . $plan->get('field_machine_name')->value],
         'h' => ['#type' => 'html_tag', '#tag' => 'h2', '#value' => Html::escape($plan->label()), '#attributes' => ['id' => 'plan-' . $plan->id()]],
         'price' => ['#markup' => '<p class="gs-portal__price">' . SubscribeForm::priceLine($plan) . '</p>'],
         'body' => ['#markup' => $plan->get('field_body_md')->isEmpty() ? '' : $this->markdown->toHtml((string) $plan->get('field_body_md')->value)],

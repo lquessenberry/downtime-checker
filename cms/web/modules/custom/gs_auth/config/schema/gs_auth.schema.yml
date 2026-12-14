@@ -1,0 +1,1 @@
+# gs_auth stores no config of its own; packages live in src/Packages.php.

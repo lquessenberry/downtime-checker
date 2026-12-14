@@ -43,3 +43,11 @@ function gs_billing_update_11002(): string {
   }
   return (string) t('Added @list. Import with: drush migrate:import --group=gs_billing (never --update).', ['@list' => implode(', ', $added) ?: 'nothing']);
 }
+
+/**
+ * Enable accounts and packages: simple_oauth and gs_auth (keys on the volume).
+ */
+function gs_billing_update_11003(): string {
+  \Drupal::service('module_installer')->install(['simple_oauth', 'gs_auth']);
+  return (string) t('Enabled simple_oauth and gs_auth.');
+}

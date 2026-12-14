@@ -1,0 +1,9 @@
+services:
+  gs_auth.keys:
+    class: Drupal\gs_auth\KeyStore
+  gs_auth.entitlements:
+    class: Drupal\gs_auth\Entitlements
+    arguments: ['@entity_type.manager']
+  gs_auth.tokens:
+    class: Drupal\gs_auth\TokenIssuer
+    arguments: ['@gs_auth.keys', '@gs_auth.entitlements', '@datetime.time']
