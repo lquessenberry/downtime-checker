@@ -33,6 +33,11 @@ final class ResendMailer {
     return (string) (getenv('RESEND_API_KEY') ?: '');
   }
 
+  public static function dryRunFromEnvironment(): bool {
+    $v = getenv('GS_RESEND_DRY_RUN');
+    return !in_array(strtolower(trim($v === FALSE ? '' : (string) $v)), ['0', 'false', 'no', 'off'], TRUE);
+  }
+
   public function isConfigured(): bool {
     $key = $this->apiKey !== '' ? $this->apiKey : self::apiKeyFromEnvironment();
     return str_starts_with($key, 're_') && strlen($key) >= 16;
@@ -68,6 +73,15 @@ final class ResendMailer {
         '@n' => count($recipients),
       ]);
       return ['status' => 'disabled', 'id' => '', 'error' => 'not_configured'];
+    }
+    // Same rule as gs_funnel's ResendConfig: dry run unless GS_RESEND_DRY_RUN is explicitly off.
+    // A test transport stub still runs so unit tests can see the payload.
+    if ($this->transport === NULL && self::dryRunFromEnvironment()) {
+      $this->logger->info('Mail not sent (GS_RESEND_DRY_RUN): @s to @n recipient(s).', [
+        '@s' => $subject,
+        '@n' => count($recipients),
+      ]);
+      return ['status' => 'disabled', 'id' => '', 'error' => 'dry_run'];
     }
     $payload = [
       'from' => $this->fromLine(),
