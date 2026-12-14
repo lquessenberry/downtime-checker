@@ -1,0 +1,18 @@
+[Unit]
+Description=Global Status Meshtastic bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gsa-mesh
+Group=gsa-mesh
+WorkingDirectory=/opt/gsa-mesh-bridge
+ExecStart=/opt/gsa-mesh-bridge/venv/bin/python /opt/gsa-mesh-bridge/mesh_bridge.py --config /etc/gsa-mesh/bridge.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,6 +1,10 @@
 /* Splash-asset service worker. Cache-first for /media/globalstatus-*-v4* only.
    Never intercepts API, PHP, data, HTML, or other site requests. */
+<<<<<<< HEAD
 var CACHE = "gs-splash-20261214fe2";
+=======
+var CACHE = "gs-splash-20261214ms1";
+>>>>>>> c6f2f9e (Global Status: GLOBAL CHAT tab in the Mesh Workbench (two-way web chat relay), radio bridge shipped dormant)
 var PRECACHE = [
   "/media/globalstatus-loading-v4-poster.jpg?v=20261128tw1",
   "/media/globalstatus-loading-v4-poster-1080.jpg?v=20261128tw1",
