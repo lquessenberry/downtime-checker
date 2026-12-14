@@ -1,0 +1,33 @@
+Stage 2 copies. Stage 1 files in /home/will/Desktop/mesh-stage1-output were not edited.
+
+mesh/relay.php  (copied from stage 1, then changed)
+  - Header now describes action=mesh and action=outbox.
+  - New limits: 200 bytes toward the mesh, mesh ingest 1s / 60 per hour per node, HMAC skew 120s.
+  - gsa_mesh_rate_decision takes a gap and an hourly cap. Defaults match stage 1.
+  - SQLite messages gain source, node, and radio, including an ALTER for an older file.
+  - gsa_mesh_public_row adds source (web or mesh), node, and radio.
+  - Poll selects those columns. Missing source is treated as web.
+  - gsa_mesh_prepare_web forces source=web, drops a client node id, and rejects radio text over 200 bytes with error meshsize.
+  - gsa_mesh_accept_mesh stores source=mesh, keeps the short nick and !xxxxxxxx id, drops lat/lon, and rate-limits per node.
+  - gsa_mesh_store_row writes the new fields. gsa_mesh_store_message still stores a website row with radio off.
+  - Secret is read from GSA_MESH_SECRET_FILE, outside the web root. The placeholder line is rejected.
+  - HMAC is sha256 of "<unix>.<signed>" in X-Gsa-Mesh-Ts and X-Gsa-Mesh-Hmac.
+  - action=mesh requires that HMAC over the raw body.
+  - action=outbox requires the HMAC over "outbox.<room>.<since>".
+  - Outbox returns radio-flagged website text only. No lat, lon, or mesh rows.
+  - since=0 on the outbox returns an empty list and the current high-water id, so a new bridge does not transmit history.
+
+mesh-chat.js  (copied from stage 1, then changed)
+  - Fourth switch, "Send to radio mesh", localStorage gs-mesh-chat-radio, off when the key is absent.
+  - The radio switch does not enable polling or posting by itself.
+  - A send includes "radio": true only when that switch is on, and refuses text over 200 UTF-8 bytes.
+  - Each line is tagged "via mesh" or "via web". A mesh line also shows the node id.
+  - Locations are still blurred for the website dots. The note says they are not sent to the radio.
+
+mesh-chat.css  (copied from stage 1, then changed)
+  - Message row has room for the via tag and the node id. Colors stay on the existing slate palette.
+
+tests/mesh-relay-test.php and tests/mesh-chat-test.js
+  - Stage 1 checks kept. Stage 2 checks added for source, HMAC, outbox, the 200 byte cap, and the radio switch.
+
+New files are listed in README-STAGE2.md and FINAL-SUMMARY.txt.
