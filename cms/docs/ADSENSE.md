@@ -1,5 +1,7 @@
 # AdSense readiness (gs_ads)
 
+> Per-domain ads (brands, verticals, Adsterra for QuietEarth, earnings report) are described in [ads-module.md](ads-module.md). Ads on a host now also need that host's domain entry to be enabled.
+
 Status: **built, ads OFF.** Nothing loads from Google while ads are off. No AdSense,
 CMP or other account was signed up for by this work.
 

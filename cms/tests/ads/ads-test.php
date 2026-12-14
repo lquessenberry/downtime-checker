@@ -136,6 +136,8 @@ $ok('eligible demo gets hidden gate-decided slots', substr_count($h, 'data-gs-ad
 
 // Each switch alone is not enough.
 $cfg->set('ads_enabled', TRUE)->set('consent_mode', 'google_cmp')->set('slots.top.slot_id', '1234567890')->save();
+// Per-domain layer: the localhost entry (brand globalstatus, network adsense) must be on too.
+\Drupal::configFactory()->getEditable('gs_ads.domains')->set('domains.globalstatus.enabled', TRUE)->save();
 $flush();
 [, $h] = $get('/tools/population-radius');
 $ok('config on but GS_ADS_ENABLED unset: no script', !$adScript($h));
@@ -177,6 +179,7 @@ $member->delete();
 // Back to defaults.
 putenv('GS_ADS_ENABLED');
 $cfg->set('ads_enabled', FALSE)->set('consent_mode', 'none')->set('slots.top.slot_id', '')->save();
+\Drupal::configFactory()->getEditable('gs_ads.domains')->set('domains.globalstatus.enabled', FALSE)->save();
 $flush();
 [, $h] = $get('/tools/population-radius');
 $ok('restored defaults: no script', !$adScript($h));

@@ -28,12 +28,15 @@ final class AdsController extends ControllerBase {
   }
 
   /**
-   * Always 200 text/plain. With a publisher id: the Google line. Without one:
+   * Always 200 text/plain, per domain (gs_ads.domains). A GlobalStatus domain
+   * gets the Google line plus its extra lines; a QuietEarth domain only its own
+   * lines and never google.com. A host with no entry keeps the old body.
+   * With a publisher id: the Google line. Without one:
    * a comment line, which ads.txt crawlers treat as "no authorized sellers".
    */
   public function adsTxt(): CacheableResponse {
     $r = new CacheableResponse($this->gate->adsTxt(), 200, ['Content-Type' => 'text/plain; charset=utf-8']);
-    $r->addCacheableDependency((new CacheableMetadata())->setCacheTags(['config:gs_ads.settings']));
+    $r->addCacheableDependency((new CacheableMetadata())->setCacheTags(['config:gs_ads.settings', 'config:gs_ads.domains'])->setCacheContexts(['url.site']));
     return $r;
   }
 

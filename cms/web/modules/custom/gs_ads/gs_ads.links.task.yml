@@ -6,3 +6,8 @@ gs_ads.pages_tab:
   title: 'Legal pages'
   route_name: gs_ads.pages
   base_route: gs_ads.settings
+gs_ads.domains_tab:
+  title: 'Domains'
+  route_name: gs_ads.domains
+  base_route: gs_ads.settings
+  weight: 5

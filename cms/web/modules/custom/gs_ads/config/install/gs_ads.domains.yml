@@ -1,0 +1,91 @@
+langcode: en
+# Per-domain ad config (one Drupal site, many domains). Every entry is OFF.
+# Brand and network for Will's Dec 14 domains are unassigned until Lee confirms.
+# QuietEarth has no domain yet; add one here (brand quietearth, network adsterra) when it does.
+verticals:
+  - general
+  - scanners
+  - radio
+  - weather
+  - history
+  - sims
+  - news
+  - sky
+  - roads
+  - response
+domains:
+  globalstatus:
+    label: 'GlobalStatus.app'
+    note: 'AdSense site under review. Publisher id comes from the Ads tab (pub-7810847213099722). Staging and local hosts share this entry.'
+    domain_id: ''
+    hosts:
+      - globalstatus.app
+      - www.globalstatus.app
+      - globalstatus-cms-stage.fly.dev
+      - localhost
+      - 127.0.0.1
+    brand: 'globalstatus'
+    vertical: general
+    network: adsense
+    enabled: false
+    publisher_id: ''
+    adsterra_domain_id: ''
+    slots:
+      top: { slot_id: '', height: 100, format: '', key: '', src: '', width: 0 }
+      middle: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+      bottom: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+    ads_txt: []
+  globalsims:
+    label: 'GlobalSims.app'
+    note: 'Will, Dec 14. Brand and network for Lee to confirm.'
+    domain_id: ''
+    hosts:
+      - globalsims.app
+      - www.globalsims.app
+    brand: ''
+    vertical: sims
+    network: none
+    enabled: false
+    publisher_id: ''
+    adsterra_domain_id: ''
+    slots:
+      top: { slot_id: '', height: 100, format: '', key: '', src: '', width: 0 }
+      middle: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+      bottom: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+    ads_txt: []
+  sdr_mesh:
+    label: 'SDR-Mesh.app'
+    note: 'Will, Dec 14. Brand and network for Lee to confirm.'
+    domain_id: ''
+    hosts:
+      - sdr-mesh.app
+      - www.sdr-mesh.app
+    brand: ''
+    vertical: radio
+    network: none
+    enabled: false
+    publisher_id: ''
+    adsterra_domain_id: ''
+    slots:
+      top: { slot_id: '', height: 100, format: '', key: '', src: '', width: 0 }
+      middle: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+      bottom: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+    ads_txt: []
+  noglobe:
+    label: 'NoGlobe.app'
+    note: 'Will, Dec 14 (the noglobe fork). Brand and network for Lee to confirm.'
+    domain_id: ''
+    hosts:
+      - noglobe.app
+      - www.noglobe.app
+    brand: ''
+    vertical: general
+    network: none
+    enabled: false
+    publisher_id: ''
+    adsterra_domain_id: ''
+    slots:
+      top: { slot_id: '', height: 100, format: '', key: '', src: '', width: 0 }
+      middle: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+      bottom: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+    ads_txt: []

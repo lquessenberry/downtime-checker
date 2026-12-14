@@ -83,3 +83,79 @@ gs_ads.pages:
           body:
             type: text
             label: 'Body (Markdown)'
+gs_ads.domains:
+  type: config_object
+  label: 'Global Status per-domain ad config'
+  mapping:
+    verticals:
+      type: sequence
+      label: 'Verticals'
+      sequence:
+        type: string
+    domains:
+      type: sequence
+      label: 'Domains'
+      sequence:
+        type: mapping
+        mapping:
+          label:
+            type: label
+            label: 'Label'
+          note:
+            type: string
+            label: 'Admin note'
+          domain_id:
+            type: string
+            label: 'Domain module record id'
+          hosts:
+            type: sequence
+            label: 'Host names'
+            sequence:
+              type: string
+          brand:
+            type: string
+            label: 'Brand (globalstatus, quietearth or empty = unassigned)'
+          vertical:
+            type: string
+            label: 'Vertical'
+          network:
+            type: string
+            label: 'Network (none, adsense, adsterra)'
+          enabled:
+            type: boolean
+            label: 'Ads enabled on this domain'
+          publisher_id:
+            type: string
+            label: 'AdSense publisher id'
+          adsterra_domain_id:
+            type: string
+            label: 'Adsterra site id (for stats)'
+          slots:
+            type: sequence
+            label: 'Slots'
+            sequence:
+              type: mapping
+              mapping:
+                slot_id:
+                  type: string
+                  label: 'AdSense slot id'
+                height:
+                  type: integer
+                  label: 'Height (px)'
+                format:
+                  type: string
+                  label: 'Adsterra format (banner or native)'
+                key:
+                  type: string
+                  label: 'Adsterra zone key'
+                src:
+                  type: string
+                  label: 'Adsterra invoke.js URL'
+                width:
+                  type: integer
+                  label: 'Width (px)'
+          ads_txt:
+            type: sequence
+            label: 'Extra ads.txt lines'
+            sequence:
+              type: string

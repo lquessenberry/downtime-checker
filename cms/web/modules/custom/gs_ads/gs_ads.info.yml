@@ -1,6 +1,6 @@
 name: 'Global Status ads and legal pages'
 type: module
-description: 'AdSense readiness: one ad gate (off by default) for every ad slot, /ads.txt, the legal and trust pages (/privacy, /terms, /cookies, /about, /contact) linked from a footer on every public page, and a consent hook for the certified CMP. Never loads an ad script while ads are off.'
+description: 'Ads for every domain from one site: one ad gate (off by default), per-domain brand, vertical and network (AdSense on GlobalStatus domains, Adsterra banner/native on QuietEarth domains), per-domain /ads.txt, the earnings report at /admin/reports/gs-ads, the legal and trust pages and a consent hook. Never loads an ad script while ads are off.'
 package: 'Global Status'
 core_version_requirement: ^11
 configure: gs_ads.settings

@@ -8,3 +8,8 @@ gs_ads.pages:
   description: 'Edit /privacy, /terms, /cookies, /about and /contact.'
   route_name: gs_ads.pages
   parent: system.admin_config_system
+gs_ads.report:
+  title: 'Ad earnings'
+  description: 'Revenue, impressions and eCPM per domain, vertical and network (Adsterra API, AdSense CSV import).'
+  route_name: gs_ads.report
+  parent: system.admin_reports

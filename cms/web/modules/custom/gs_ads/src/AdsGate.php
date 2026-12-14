@@ -26,6 +26,13 @@ use Symfony\Component\HttpFoundation\RequestStack;
  * live ad units, and the AdSense script only loads, when ALL of these hold:
  * ads_enabled in config, GS_ADS_ENABLED=1 in the environment, a valid
  * publisher id, a slot id, and the consent gate (certified CMP) is ready.
+ *
+ * Per-domain layer (gs_ads.domains, see docs/ads-module.md): the request's
+ * domain entry must exist, be enabled, and name the network; its brand must
+ * allow that network (AdSense only on globalstatus, Adsterra only on
+ * quietearth). The hard floor in AdRules (only /tools, /demo, /wiki; never
+ * globe, nuclear, memorial, landings, pricing, account, checkout; never paying
+ * members) applies on top of the editable lists and cannot be loosened.
  */
 final class AdsGate {
 
@@ -41,7 +48,37 @@ final class AdsGate {
     private readonly AccountInterface $current,
     private readonly RequestStack $requests,
     private readonly ModuleHandlerInterface $moduleHandler,
+    private readonly AdDomains $domains,
   ) {}
+
+  /** The domain entry for this request, or NULL (unknown host: no ads). */
+  public function domainEntry(): ?array {
+    return $this->domains->current();
+  }
+
+  /** The network this request may use: adsense, adsterra or none. */
+  public function network(?string $path = NULL): string {
+    $e = $this->domainEntry();
+    if ($e === NULL) {
+      return 'none';
+    }
+    $net = (string) ($e['network'] ?? 'none');
+    // Belt and braces: QuietEarth paths and brand never get AdSense.
+    if ($net === 'adsense' && Ads\AdProviders::isQuietEarthPath($path ?? $this->currentPath())) {
+      return 'none';
+    }
+    return AdRules::networkAllowed($e, $net) ? $net : 'none';
+  }
+
+  /** Publisher id for the AdSense line and slots: env, then domain entry, then global config. */
+  public function publisherFor(?array $entry): string {
+    $env = getenv(self::ENV_PUBLISHER);
+    if ($env !== FALSE && trim($env) !== '') {
+      return self::normalizePublisher($env);
+    }
+    $own = self::normalizePublisher((string) ($entry['publisher_id'] ?? ''));
+    return $own !== '' ? $own : $this->publisherId();
+  }
 
   public function settings(): ImmutableConfig {
     return $this->configFactory->get('gs_ads.settings');
@@ -55,15 +92,18 @@ final class AdsGate {
   }
 
   public static function normalizePublisher(string $raw): string {
-    $raw = strtolower(trim($raw));
-    if (str_starts_with($raw, 'ca-')) {
-      $raw = substr($raw, 3);
-    }
-    return preg_match('/^pub-\d{16}$/', $raw) ? $raw : '';
+    return AdRules::normalizePublisher($raw);
   }
 
   /** ads.txt body: the Google line when an id is set, else a harmless comment. */
   public function adsTxt(): string {
+    // A configured domain gets its own body (QuietEarth never lists google.com).
+    $entry = $this->domainEntry();
+    if ($entry !== NULL) {
+      $entry['publisher_id'] = ($entry['brand'] ?? '') === 'globalstatus' ? $this->publisherFor($entry) : '';
+      $body = AdRules::adsTxt($entry);
+      return ($entry['brand'] ?? '') === 'globalstatus' && str_starts_with($body, '#') ? self::ADS_TXT_PENDING . "\n" : $body;
+    }
     $pub = $this->publisherId();
     return $pub !== '' ? 'google.com, ' . $pub . ', DIRECT, ' . self::ADS_TXT_TAG . "\n" : self::ADS_TXT_PENDING . "\n";
   }
@@ -87,8 +127,25 @@ final class AdsGate {
   }
 
   public function isAdFree(?AccountInterface $account = NULL): bool {
-    // Reuses the paying-Member check gs_tools already uses to omit its slots.
-    return \Drupal::service('gs_tools.ads')->isAdFree($account ?? $this->current);
+    $account ??= $this->current;
+    if ($account->isAnonymous()) {
+      return FALSE;
+    }
+    // Paying roles (gs_member, gs_partner) never see ads.
+    if (AdRules::hasPaidRole($account->getRoles())) {
+      return TRUE;
+    }
+    // Any paid package (gs_auth entitlements, not counting free-with-sign-in).
+    if (\Drupal::hasService('gs_auth.entitlements') && class_exists('\Drupal\gs_auth\Packages')) {
+      $catalog = \Drupal\gs_auth\Packages::all();
+      foreach (\Drupal::service('gs_auth.entitlements')->packages($account) as $key) {
+        if (empty($catalog[$key]['free_with_signin'])) {
+          return TRUE;
+        }
+      }
+    }
+    // And the paying-Member plan tier check gs_tools already uses.
+    return \Drupal::service('gs_tools.ads')->isAdFree($account);
   }
 
   /**
@@ -102,6 +159,9 @@ final class AdsGate {
     $r = $this->requests->getCurrentRequest();
     if ($r && $r->query->get('embed') === '1') {
       return ['eligible' => FALSE, 'reason' => 'embedded view'];
+    }
+    if (($floor = AdRules::floorBlocks($path)) !== NULL) {
+      return ['eligible' => FALSE, 'reason' => $floor];
     }
     if (!self::matchesAny($path, (array) $cfg->get('allow_paths'))) {
       return ['eligible' => FALSE, 'reason' => 'not on the allowlist'];
@@ -125,7 +185,14 @@ final class AdsGate {
 
   /** TRUE only when the AdSense script may be added to this page. */
   public function scriptAllowed(?string $path = NULL): bool {
-    return $this->enabled() && $this->publisherId() !== '' && $this->decide($path)['eligible'] && $this->consentReady($path);
+    return $this->enabled() && $this->network($path) === 'adsense'
+      && $this->publisherFor($this->domainEntry()) !== ''
+      && $this->decide($path)['eligible'] && $this->consentReady($path);
+  }
+
+  /** TRUE only when Adsterra zones may render on this page (QuietEarth brand domains). */
+  public function adsterraAllowed(?string $path = NULL): bool {
+    return $this->enabled() && $this->network($path) === 'adsterra' && $this->decide($path)['eligible'];
   }
 
   /**
@@ -137,9 +204,26 @@ final class AdsGate {
     if (!$this->decide($path)['eligible']) {
       return [];
     }
+    $entry = $this->domainEntry();
+    if ($this->adsterraAllowed($path)) {
+      $out = [];
+      foreach (self::SLOTS as $name) {
+        $zone = (array) ($entry['slots'][$name] ?? []);
+        $html = AdRules::adsterraHtml($zone);
+        $height = max(50, min(600, (int) ($zone['height'] ?? 250)));
+        $out[] = ['id' => 'gs-ad-' . $page . '-' . $name, 'name' => $name, 'live' => $html !== '', 'client' => $html !== '' ? 'adsterra' : '', 'height' => $height, 'html' => $html !== '' ? Markup::create($html) : ''];
+      }
+      return $out;
+    }
     $script = $this->scriptAllowed($path);
-    $client = $script ? 'ca-' . $this->publisherId() : '';
+    $client = $script ? 'ca-' . $this->publisherFor($entry) : '';
+    // Domain slot ids win; the global slot ids are the fallback.
     $conf = (array) $this->settings()->get('slots');
+    foreach ((array) ($entry['slots'] ?? []) as $n => $sc) {
+      if (preg_replace('/\D/', '', (string) ($sc['slot_id'] ?? '')) !== '') {
+        $conf[$n] = ['slot_id' => $sc['slot_id'], 'height' => $sc['height'] ?? ($conf[$n]['height'] ?? 250)];
+      }
+    }
     $out = [];
     foreach (self::SLOTS as $name) {
       $slotId = preg_replace('/\D/', '', (string) ($conf[$name]['slot_id'] ?? ''));
@@ -156,24 +240,7 @@ final class AdsGate {
 
   /** Path glob match: "/x/*" matches below /x; anything else is exact. */
   public static function matchesAny(string $path, array $patterns): bool {
-    foreach ($patterns as $p) {
-      $p = '/' . trim(strtolower((string) $p), '/');
-      if (str_ends_with($p, '/*')) {
-        $base = substr($p, 0, -2);
-        if (str_starts_with($path, $base . '/')) {
-          return TRUE;
-        }
-      }
-      elseif (str_ends_with($p, '*')) {
-        if (str_starts_with($path, substr($p, 0, -1))) {
-          return TRUE;
-        }
-      }
-      elseif ($path === $p) {
-        return TRUE;
-      }
-    }
-    return FALSE;
+    return AdRules::matchesAny($path, $patterns);
   }
 
 }

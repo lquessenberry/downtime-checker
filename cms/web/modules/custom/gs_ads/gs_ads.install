@@ -30,3 +30,53 @@ function gs_ads_requirements(string $phase): array {
     'severity' => REQUIREMENT_INFO,
   ]];
 }
+
+/**
+ * Implements hook_schema().
+ */
+function gs_ads_schema(): array {
+  return ['gs_ads_stats' => _gs_ads_stats_schema()];
+}
+
+/**
+ * Ad earnings cache: one row per network, day, domain entry and placement.
+ */
+function _gs_ads_stats_schema(): array {
+  return [
+    'description' => 'Ad earnings per day, network and domain, as reported by the network (Adsterra API or an AdSense CSV). Never estimated.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'network' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE, 'default' => ''],
+      'day' => ['type' => 'varchar_ascii', 'length' => 10, 'not null' => TRUE, 'default' => ''],
+      'domain_key' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+      'vertical' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+      'placement' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE, 'default' => ''],
+      'impressions' => ['type' => 'int', 'size' => 'big', 'not null' => TRUE, 'default' => 0],
+      'clicks' => ['type' => 'int', 'size' => 'big', 'not null' => TRUE, 'default' => 0],
+      'revenue' => ['type' => 'numeric', 'precision' => 14, 'scale' => 6, 'not null' => TRUE, 'default' => 0],
+      'source' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE, 'default' => ''],
+      'updated' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['id'],
+    'unique keys' => ['row' => ['network', 'day', 'domain_key', 'placement']],
+    'indexes' => ['day' => ['day'], 'vertical' => ['vertical']],
+  ];
+}
+
+/**
+ * Per-domain ads (gs_ads.domains, all off), the earnings table and the new permissions' routes.
+ */
+function gs_ads_update_11001(): string {
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists('gs_ads_stats')) {
+    $schema->createTable('gs_ads_stats', _gs_ads_stats_schema());
+  }
+  $cf = \Drupal::configFactory();
+  if ($cf->get('gs_ads.domains')->isNew()) {
+    $file = \Drupal::service('extension.list.module')->getPath('gs_ads') . '/config/install/gs_ads.domains.yml';
+    $data = \Drupal\Component\Serialization\Yaml::decode((string) file_get_contents($file));
+    $cf->getEditable('gs_ads.domains')->setData($data)->save(TRUE);
+  }
+  \Drupal::service('router.builder')->setRebuildNeeded();
+  return 'gs_ads: per-domain config installed (every domain off) and gs_ads_stats created.';
+}

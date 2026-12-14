@@ -61,11 +61,47 @@ gs_ads.settings:
     _form: '\Drupal\gs_ads\Form\SettingsForm'
     _title: 'Ads, ads.txt and consent'
   requirements:
-    _permission: 'administer site configuration'
+    _permission: 'administer gs_ads+administer site configuration'
 gs_ads.pages:
   path: '/admin/config/system/gs-ads/pages'
   defaults:
     _form: '\Drupal\gs_ads\Form\PagesForm'
     _title: 'Legal and trust pages'
   requirements:
-    _permission: 'administer site configuration'
+    _permission: 'administer gs_ads+administer site configuration'
+gs_ads.domains:
+  path: '/admin/config/system/gs-ads/domains'
+  defaults:
+    _controller: '\Drupal\gs_ads\Controller\AdsAdminController::domains'
+    _title: 'Ad domains'
+  requirements:
+    _permission: 'administer gs_ads+administer site configuration'
+gs_ads.domain_add:
+  path: '/admin/config/system/gs-ads/domains/add'
+  defaults:
+    _form: '\Drupal\gs_ads\Form\DomainForm'
+    _title: 'Add ad domain'
+  requirements:
+    _permission: 'administer gs_ads+administer site configuration'
+gs_ads.domain_edit:
+  path: '/admin/config/system/gs-ads/domains/{id}'
+  defaults:
+    _form: '\Drupal\gs_ads\Form\DomainForm'
+    _title: 'Edit ad domain'
+  requirements:
+    _permission: 'administer gs_ads+administer site configuration'
+    id: '[a-z0-9_]+'
+gs_ads.report:
+  path: '/admin/reports/gs-ads'
+  defaults:
+    _controller: '\Drupal\gs_ads\Controller\AdsAdminController::report'
+    _title: 'Ad earnings'
+  requirements:
+    _permission: 'view gs_ads reports+administer gs_ads+administer site configuration'
+gs_ads.adsense_import:
+  path: '/admin/reports/gs-ads/import-adsense'
+  defaults:
+    _form: '\Drupal\gs_ads\Form\AdsenseImportForm'
+    _title: 'Import an AdSense report'
+  requirements:
+    _permission: 'administer gs_ads+administer site configuration'

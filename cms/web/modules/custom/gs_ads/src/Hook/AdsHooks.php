@@ -83,6 +83,8 @@ final class AdsHooks {
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {
     $attachments['#cache']['tags'][] = 'config:gs_ads.settings';
+    $attachments['#cache']['tags'][] = 'config:gs_ads.domains';
+    $attachments['#cache']['contexts'][] = 'url.site';
     $attachments['#cache']['contexts'][] = 'url.path';
     $attachments['#cache']['contexts'][] = 'user';
     if ($this->isAdminRoute() || !$this->gate->scriptAllowed()) {
@@ -115,8 +117,10 @@ final class AdsHooks {
   #[Hook('preprocess_page')]
   public function preprocessPage(array &$variables): void {
     $variables['#cache']['contexts'][] = 'url.path';
+    $variables['#cache']['contexts'][] = 'url.site';
     $variables['#cache']['contexts'][] = 'user';
     $variables['#cache']['tags'][] = 'config:gs_ads.settings';
+    $variables['#cache']['tags'][] = 'config:gs_ads.domains';
     $route = (string) $this->routeMatch->getRouteName();
     if (!isset(self::SLOT_ROUTES[$route]) || !isset($variables['page']['content'])) {
       return;
@@ -132,6 +136,19 @@ final class AdsHooks {
     ] + $variables['page']['content'] + [
       'gs_ads_bottom' => ['#theme' => 'gs_ads_slot', '#slot' => $byName['bottom'], '#weight' => 1000],
     ];
+  }
+
+  /**
+   * Pulls Adsterra stats every 6 hours when a token is set; otherwise a no-op.
+   */
+  #[Hook('cron')]
+  public function cron(): void {
+    try {
+      \Drupal::service('gs_ads.adsterra')->maybeSync();
+    }
+    catch (\Throwable $t) {
+      \Drupal::logger('gs_ads')->warning('Adsterra cron: @m', ['@m' => $t->getMessage()]);
+    }
   }
 
   /**

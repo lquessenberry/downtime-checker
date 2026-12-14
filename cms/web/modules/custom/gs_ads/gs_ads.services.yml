@@ -1,9 +1,24 @@
 services:
   gs_ads.gate:
     class: Drupal\gs_ads\AdsGate
-    arguments: ['@config.factory', '@current_user', '@request_stack', '@module_handler']
+    arguments: ['@config.factory', '@current_user', '@request_stack', '@module_handler', '@gs_ads.domains']
   Drupal\gs_ads\AdsGate: '@gs_ads.gate'
   gs_ads.legal:
     class: Drupal\gs_ads\Legal
     arguments: ['@config.factory', '@gs_support.markdown']
   Drupal\gs_ads\Legal: '@gs_ads.legal'
+  gs_ads.domains:
+    class: Drupal\gs_ads\AdDomains
+    arguments: ['@config.factory', '@request_stack', '@module_handler']
+  Drupal\gs_ads\AdDomains: '@gs_ads.domains'
+  gs_ads.stats:
+    class: Drupal\gs_ads\AdStats
+    arguments: ['@database']
+  Drupal\gs_ads\AdStats: '@gs_ads.stats'
+  logger.channel.gs_ads:
+    parent: logger.channel_base
+    arguments: ['gs_ads']
+  gs_ads.adsterra:
+    class: Drupal\gs_ads\Adsterra\AdsterraClient
+    arguments: ['@http_client', '@state', '@gs_ads.domains', '@gs_ads.stats', '@logger.channel.gs_ads']
+  Drupal\gs_ads\Adsterra\AdsterraClient: '@gs_ads.adsterra'

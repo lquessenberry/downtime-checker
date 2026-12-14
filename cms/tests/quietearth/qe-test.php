@@ -48,6 +48,10 @@ $envWas = getenv(\Drupal\gs_ads\AdsGate::ENV_ENABLED);
 putenv(\Drupal\gs_ads\AdsGate::ENV_ENABLED . '=1');
 // Worst case: ads on (config and env), consent ready, and even /quietearth on the allowlist.
 $cfg->set('ads_enabled', TRUE)->set('consent_mode', 'google_cmp')->set('allow_paths', array_merge((array) $was['allow_paths'], ['/quietearth', '/quietearth/*']))->save();
+// Per-domain layer (gs_ads.domains): the localhost entry must be on for the AdSense control check.
+$domCfg = \Drupal::configFactory()->getEditable('gs_ads.domains');
+$domWas = (bool) $domCfg->get('domains.globalstatus.enabled');
+$domCfg->set('domains.globalstatus.enabled', TRUE)->save();
 $page = (new QuietEarthController())->home()->getContent();
 $check('page has QuietEarth logo text', str_contains($page, 'Quiet<span>Earth</span>'));
 $check('page credits QuietEarth.us (inspiration only)', str_contains($page, 'QuietEarth.us') && str_contains($page, 'Inspiration only'));
@@ -69,6 +73,7 @@ $check('AdsHooks never attaches AdSense on /quietearth/*', !str_contains($attach
 putenv(\Drupal\gs_ads\AdsGate::ENV_ENABLED . ($envWas === FALSE ? '' : '=' . $envWas));
 foreach ($was as $k => $v) { $cfg->set($k, $v); }
 $cfg->save();
+$domCfg->set('domains.globalstatus.enabled', $domWas)->save();
 putenv('GS_ALTNET_ADS');
 $page = (new QuietEarthController())->home()->getContent();
 $check('page has no placeholders without flag', !str_contains($page, 'Ad (test placeholder)'));

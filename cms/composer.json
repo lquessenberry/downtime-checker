@@ -16,6 +16,7 @@
         "drupal/core-composer-scaffold": "^11.2",
         "drupal/core-project-message": "^11.2",
         "drupal/core-recommended": "^11.2",
+        "drupal/domain": "^3.0",
         "drupal/geofield": "^1.60",
         "drupal/jsonapi_extras": "^3.26",
         "drupal/migrate_plus": "^6.0",

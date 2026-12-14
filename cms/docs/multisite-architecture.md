@@ -129,6 +129,8 @@ Availability controls marketing, packaging and gating, not Will's code. The glob
 
 ## Ad isolation: four independent guards
 
+> **Built (Dec 14, 2026):** guards 1 and 3 now exist in gs_ads. Ads are chosen per domain entry (brand, vertical, network; unknown hosts get none), and one hard floor applies to both AdSense and Adsterra. ads.txt is served per domain. Guard 4 (per-host CSP) and the crawl test are still to do. See [ads-module.md](ads-module.md).
+
 Four guards, so one mistake cannot put AdSense on QuietEarth or QuietEarth content on an AdSense page.
 
 1. **Site context.** Ads are chosen by the active site, not by a path prefix. An unknown or unflagged host gets no ads, and each ad provider refuses to render unless the site names it.
