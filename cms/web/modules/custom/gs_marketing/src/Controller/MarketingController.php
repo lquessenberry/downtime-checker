@@ -282,6 +282,18 @@ final class MarketingController extends ControllerBase {
         $item->get('field_assignee')->entity?->getDisplayName() ?? '—',
       ];
     }
+    $qIds = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'gs_content_item')
+      ->condition('field_content_stage', 'review')->sort('field_publish_on')->range(0, 50)->execute();
+    $queue = [];
+    foreach ($storage->loadMultiple($qIds) as $item) {
+      $when = (string) $item->get('field_publish_on')->value;
+      $queue[] = [
+        $when !== '' ? gmdate('D j M H:i', strtotime($when . ' UTC')) . ' UTC' : '',
+        Link::fromTextAndUrl($item->label(), $item->toUrl('edit-form')),
+        (string) $item->get('field_content_channel')->value,
+        preg_match('/^brand: (\S+)/m', (string) $item->get('field_notes')->value, $m) ? $m[1] : '',
+      ];
+    }
     $head = [$this->t('Channel')];
     foreach (self::STEPS as $label) {
       $head[] = $this->t($label);
@@ -294,6 +306,9 @@ final class MarketingController extends ControllerBase {
       'calendar' => ['#type' => 'table', '#caption' => $this->t('Content calendar: overdue and next 14 days'),
         '#header' => [$this->t('When'), $this->t('Item'), $this->t('Channel'), $this->t('Stage'), $this->t('Owner')], '#rows' => $cal,
         '#empty' => $this->t('Nothing due in the next 14 days.')],
+      'queue' => ['#type' => 'table', '#caption' => $this->t('Approval queue: drafts waiting for review (move to Scheduled to approve; nothing is sent automatically)'),
+        '#header' => [$this->t('Slot'), $this->t('Item'), $this->t('Channel'), $this->t('Brand')], '#rows' => $queue,
+        '#empty' => $this->t('Nothing waiting for approval.')],
       '#cache' => ['max-age' => 0],
     ];
   }

@@ -3,3 +3,7 @@ services:
     class: Drupal\gs_marketing\Landing
     arguments: ['@gs_support.markdown', '@module_handler']
   Drupal\gs_marketing\Landing: '@gs_marketing.landing'
+  gs_marketing.autopilot:
+    class: Drupal\gs_marketing\Autopilot\Drafter
+    arguments: ['@entity_type.manager', '@datetime.time', '@state']
+  Drupal\gs_marketing\Autopilot\Drafter: '@gs_marketing.autopilot'
