@@ -361,6 +361,7 @@
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
   <link rel="stylesheet" href="/live-cams.css?v=20261213lf1" />
   <link rel="stylesheet" href="/gdelt-news.css?v=20261214gn2" />
+  <link rel="stylesheet" href="/crime.css?v=20261214cr1" />
   <link rel="stylesheet" href="/hazard-sim.css?v=20261212ud1" />
   <link rel="stylesheet" href="/sim-ui.css?v=20261204d1" />
   <link rel="stylesheet" href="/tornado-sim.css?v=20261211th1" />
@@ -1271,6 +1272,10 @@
         <button type="button" class="layer" data-layer-toggle="ccw" aria-pressed="false"><span class="layer-name"><span class="swatch ccw"></span> USA CONCEALED CARRY RECIPROCITY</span><span class="layer-meta"><em data-count="ccw">—</em><span class="switch" aria-hidden="true"></span></span></button>
         <p class="sw-note" data-ccw-note="ccw" hidden></p>
       </details>
+      <!-- CRIME (crime.js adds its layers through the extra-layers registry): FBI, UNODC, GI-TOC and NGA ASAM. -->
+      <details class="layer-group" id="group-crime" data-layer-group="crime">
+        <summary class="layer-group-head"><span>CRIME</span><em class="layer-group-count"></em></summary>
+      </details>
       <details class="layer-group gsx-new" id="group-history-archaeology" data-layer-group="history-archaeology">
         <summary class="layer-group-head"><span>HISTORY &amp; ARCHAEOLOGY</span><em class="layer-group-count"></em></summary>
       </details>
@@ -1821,9 +1826,10 @@
   <script src="/layer-counts.js?v=20261208sp1"></script>
   <script src="/map-link.js?v=20261208em1"></script>
   <script src="/source-cards.js?v=20261211dm1"></script>
-  <script src="/welcome.js?v=20261214gn2"></script>
+  <script src="/welcome.js?v=20261214cr1"></script>
   <script src="/extra-layers-registry.js?v=20261208sp1"></script>
   <script src="/mapillary-objects.js?v=20261214ml1"></script>
+  <script src="/crime.js?v=20261214cr1"></script>
   <script src="/extra-layers.js?v=20261211fl1"></script>
   <script src="/custom-packs-loader.js?v=20261127a"></script>
   <script src="/satellite-imagery-loader.js?v=20261207goes1"></script>
