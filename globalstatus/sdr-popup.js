@@ -902,7 +902,7 @@
   }
 
   // ------------------------------------------------------------------ workbench
-  const TABS = [["tuner", "TUNER & WATERFALL"], ["mesh", "MESH RADIO"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
+  const TABS = [["tuner", "TUNER & WATERFALL"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
   function buildWorkbench() {
     if (st.wb) return st.wb;
     const host = document.querySelector(".stage") || document.body;
@@ -930,6 +930,7 @@
       `<div class="gsr-row"><button type="button" class="gsr-btn" data-gsr="mute" aria-pressed="true">AUDIO MUTED</button><button type="button" class="gsr-btn" data-gsr="scan" aria-pressed="false">SCAN</button><span class="gsr-meter"><i data-gsr-meter></i></span><span class="gsr-level" data-gsr-level>—</span></div>` +
       `<p class="gsr-hint" data-gsr-bandhint></p></div>` +
       `<div class="gsr-pane" data-gsr-pane="mesh" hidden></div>` +
+      `<div class="gsr-pane" data-gsr-pane="gchat" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="spectrum" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="pagers" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="devices" hidden></div>` +
@@ -982,6 +983,7 @@
     renderWorkbenchHead();
     if (st.tab === "tuner") renderTuner();
     else if (st.tab === "mesh") renderMeshTab();
+    else if (st.tab === "gchat") { if (root.GsaMeshChat && root.GsaMeshChat.ensureTab) root.GsaMeshChat.ensureTab(); }
     else if (st.tab === "spectrum") renderSpectrumTab();
     else if (st.tab === "pagers") renderPagers();
     else if (st.tab === "devices") renderDevices();
@@ -995,7 +997,7 @@
   }
   function renderWorkbenchHead() {
     if (!st.wb) return;
-    const meshMode = st.tab === "mesh";
+    const meshMode = st.tab === "mesh" || st.tab === "gchat";
     const title = meshMode ? "MESH WORKBENCH" : "SDR WORKBENCH";
     const t = st.wb.querySelector("[data-gsr-wbtitle]");
     if (t && t.textContent !== title) t.textContent = title;
@@ -1989,6 +1991,7 @@
     const v = opts && opts.viewer;
     viewerFn = typeof v === "function" ? v : () => v;
     if (L()) L().init({ viewer: viewerFn });
+    if (root.GsaMeshChat && root.GsaMeshChat.install) { try { root.GsaMeshChat.install({ viewer: viewerFn }); } catch (e) { console.warn("Global chat init failed", e); } }
     buildRail();
     document.addEventListener("click", (e) => {
       if (!st.myDevices.on || !isForeignLayerClick(e.target)) return;

@@ -57,3 +57,8 @@ globalstatus/data/livecams-*
 globalstatus/data/cms/
 globalstatus/data/aircraft-path/
 globalstatus/data/launches*
+
+# GLOBAL CHAT runtime store (messages, hashed-IP rate stamps, salt). Never commit or upload.
+globalstatus/data/mesh-chat/
+globalstatus/mesh/data/*
+!globalstatus/mesh/data/.htaccess
