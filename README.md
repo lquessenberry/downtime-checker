@@ -117,6 +117,10 @@ Wiki index: [wiki/Home.md](wiki/Home.md).
 
 `bash install.sh` adds Downtime UI and Downtime Cesium launchers in `Desktop/Pentesting` when that folder already exists, and in the application menu. Node.js is required for both globes.
 
+## Handoff for Will and his bots
+
+Start at [docs/will-handoff/README.md](docs/will-handoff/README.md): who owns what, the rules, the phased plan (WH-01 onward), the tracker every PR updates, and Stripe setup.
+
 ## Working an issue
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Feature work is a **GitHub PR on this fork** into `feat/globalstatus-prod`. Do not STOR day-to-day edits to FTP.
