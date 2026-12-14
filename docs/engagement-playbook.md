@@ -43,6 +43,7 @@ Phase key: **Now** = build or set up in the first two weeks at $0; **Next** = ch
 | **OS desktop notifications (Notifications API with a tab open)** | $0 | Same permission as push. Shows a native OS toast while a tab or the service worker is alive. | Low | Medium for people who keep the globe on a second monitor (spotters, station TVs, NOC walls). | Both | Browser Notifications API | Now |
 | **PWA badge (Badging API)** | $0 | Silent, so no extra consent beyond the install. Never use the badge for promotions. | Low once the PWA is installable. | Low to medium: a quiet nudge for unread alerts in the bell inbox. | Both | Badging API (Chromium, and Safari on iOS 16.4+ Home Screen web apps) | Next |
 | **Browser extension badge and alerts (Chrome, Edge, Firefox)** | Chrome Web Store charges a one-time developer registration fee (historically $5; confirm in the dashboard). Firefox add-ons are free. | Store policies require a clear privacy policy and limited use of data. Keep location on device. | Medium: a small separate codebase and store review. | Medium for the few who install; a persistent toolbar badge is visible all day. | GlobalStatus | WebExtensions API | Later |
+| **Mesh messaging: on-site, user-to-user (coming soon; Will's feature)** | Not set. Whether it is free or part of a bundle is a proposal for Will and Lee. | Opt-in and off by default; the user turns it on. Location stays blurred and nothing is shared unless the user chooses to. Messages between users need moderation (report, block, rate limits) and no ads. Follow any legal duty that applies to hosting user content; keep no precise location. | Will builds the basic version first. Marketing adds nothing to the code. | Unknown until real use. It gives mesh and SDR users a reason to return while others are online. | GlobalStatus (sdr-mesh.app); QuietEarth a proposal for Lee and Will | Meshtastic and MeshCore are open source | Coming soon |
 
 ### Email
 
@@ -350,3 +351,55 @@ All targets are hypotheses until data exists. Track per channel: opt-in rate by 
 - Alexa Proactive Events: https://developer.amazon.com/en-US/docs/alexa/smapi/proactive-events-api.html
 - AT&T email-to-text shutdown: https://www.smscomparison.com/gateway/email-to-sms/att/
 - The FTC CAN-SPAM guide could not be fetched this run, so those terms are from the statute as we understand it; confirm before launch.
+
+## 10. Mesh messaging (coming soon, Will's feature)
+
+Source: Lee's description of Will's new feature, Dec 14, 2026. This is a marketing and engagement plan only. We do not touch feature code, and nothing here changes what Will builds. Will is building the basic version first.
+
+**What it is.** Today a user can plug in a mesh radio, or use an SDR, and see nearby mesh nodes on the map. Soon, users who turn the feature on will also be able to send and receive messages with other people who have it turned on and are connected to the site at the same time. It is completely optional. Location stays blurred, and nothing is shared unless the user chooses to. It lets people with mesh devices talk to each other through the website even when their radios are not close enough to reach each other directly.
+
+**It is an internet relay.** Messages travel through the website, not over the radio. Copy must never say or imply "off-grid", "no internet needed" or "RF-only", and must not claim encryption, privacy or range beyond "opt-in" and "location blurred".
+
+### Where it sits
+
+- **Business map:** next to the existing mesh node layers and the Radio, Mesh & SDR package (sdr-mesh.app is the proposed lead domain for radio and mesh). The catalog marks the local and community mesh node layers and the SDR Workbench Mesh Radio tool as GlobalStatus.
+- **Customer journey:** radio and mesh communities to the sdr-mesh.app landing to the free globe with mesh nodes, then the user chooses to turn on messaging and chats with connected users who also turned it on. Whether an account is needed is Will's design choice. It is not part of the subscriber private-feature reveal unless Will and Lee decide that.
+- **Brand:** GlobalStatus is the natural home. A QuietEarth home is possible, because the brand split is marketing and advertiser segmentation only, but that is Lee's and Will's call.
+- **Free or bundle:** not decided. Proposal for Will and Lee: the basic version is free and opt-in, so it draws mesh owners in. Later it could be named in the Radio, Mesh & SDR package, only if both agree. No price is proposed, and package gating and Will's landing pages stay as built.
+
+### Personas it fits
+
+| Persona | Wave | Why it fits |
+|---|---|---|
+| Marcus Hale, radio and mesh operator | 2 | Already uses SDR and mesh feeds; a natural first audience |
+| Priyanka Rao, Meshtastic enthusiast | 2 | Meshtastic users whose radios are not close enough to reach each other directly |
+| Jonah Pike, MeshCore enthusiast | 2 | Same communities as Meshtastic |
+| Walt Brennan, licensed ham operator | 2 | Club and net overlap; we never transmit on amateur bands |
+| Dana Reyes, prepared household | 1 | Preparedness interest; frame as a normal internet feature, never as emergency or off-grid communications |
+| Dale Hutchins, OTR trucker, and Andre Bell, fleet driver (CB folks) | 1 and 2 | Only if the feature is meant for general users; Lee can speak in a CB voice |
+| Morgan Ellis, volunteer first responder | 2 | Possible later; never present it as a dispatch or warning system |
+| Neighborhood, off-grid and CB folks | Not in the CSV | Nearby interest groups, reached through the same radio and preparedness communities |
+
+### As an engagement channel
+
+It is an on-site, user-to-user channel: the site's users talk to each other, and we do not send them anything. So it does not count toward push, email or SMS caps, and we never use it to deliver our own alerts, promotions or upsells. Possible uses, all proposals: a return visit when others are online; community presence in the radio and mesh groups; a "who is on" hint on the globe. Any notice about it, such as "someone sent you a message", would be a toast or bell item at most, opt-in, and never an email, SMS or push unless the user asks for it. The PyrateRadio guides stay linked in the radio and mesh sequences.
+
+### Trust and safety basics for launch
+
+- Opt-in: off by default; the user turns it on and can turn it off.
+- Blurred location on the public map; precise coordinates are never shown or shared.
+- Nothing shared unless the user chooses to.
+- Report a user or message, with a review path.
+- Block another user.
+- Rate limits on message rate and length, to limit spam and flooding.
+- No ads in messages or in the message view.
+- Terms and a privacy note that explain the internet relay plainly.
+- No person-level data and no addresses in messages or profiles.
+
+### Decisions for Lee and Will
+
+- Free, or named in the Radio, Mesh & SDR package.
+- GlobalStatus only, or also a QuietEarth home.
+- Whether messaging needs an account.
+- Who moderates reports and how quickly.
+- When to announce: the drafts in docs/announcements/mesh-messaging.md say "coming soon".
