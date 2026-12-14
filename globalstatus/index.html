@@ -355,6 +355,7 @@
        The live page loaded Cesium 1.128 from cesium.com. This copy uses vendor/cesium. -->
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
   <link rel="stylesheet" href="/cesium.css?v=20261212cv1" />
+  <link rel="stylesheet" href="/street-mapillary.css?v=20261214ml1" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261211fl1" />
   <link rel="stylesheet" href="/sdr-popup.css?v=20261213hr1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261128fix1" />
@@ -1318,6 +1319,11 @@
       <img id="street-view-flat" alt="" hidden>
       <p class="street-credit">© Mapillary</p>
       <p id="street-hint" class="street-hint" hidden>Drag to look around</p>
+      <p id="street-date" class="street-date" hidden></p>
+      <button type="button" id="street-prev" class="street-step street-prev" aria-label="Previous photo in this sequence" title="Previous photo" hidden>&#8249;</button>
+      <button type="button" id="street-next" class="street-step street-next" aria-label="Next photo in this sequence" title="Next photo" hidden>&#8250;</button>
+      <button type="button" id="street-alts" class="street-alts" aria-expanded="false" hidden>OTHER PHOTOS HERE</button>
+      <div id="street-alt-list" class="street-alt-list" role="list" hidden></div>
       <button type="button" id="street-view-close" class="street-close" aria-label="Close street view">×</button>
     </div>
     <p id="street-note" class="street-note" role="status" hidden></p>
@@ -1817,6 +1823,7 @@
   <script src="/source-cards.js?v=20261211dm1"></script>
   <script src="/welcome.js?v=20261214gn2"></script>
   <script src="/extra-layers-registry.js?v=20261208sp1"></script>
+  <script src="/mapillary-objects.js?v=20261214ml1"></script>
   <script src="/extra-layers.js?v=20261211fl1"></script>
   <script src="/custom-packs-loader.js?v=20261127a"></script>
   <script src="/satellite-imagery-loader.js?v=20261207goes1"></script>
@@ -1832,7 +1839,7 @@
   <script src="/world-population.js?v=20261205t5"></script>
   <script src="/news-ticker.js?v=20261214gn2"></script>
   <script src="/measure.js?v=20261210sv1"></script>
-  <script src="/street.js?v=20261210sv2"></script>
+  <script src="/street.js?v=20261214ml1"></script>
   <script src="/cesium.js?v=20261214gn2"></script>
 </body>
 </html>
