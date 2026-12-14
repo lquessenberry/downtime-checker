@@ -100,6 +100,22 @@ Per-row reasoning is the `reason` column of the CSV and the table at the end of 
 
 Proposed default: these stay unlisted on both brands until Lee picks. Crime, surveillance and ALPR features stay county-level, never identify individuals and are never targeted by race.
 
+## Decisions on new features (after the catalog)
+
+### Crime category, including gang territories (Lee, Dec 14, 2026, 11:43 AM CT)
+
+> **Decision (Dec 14):** gang territories and similarly edgy crime, gang or surveillance tools are QuietEarth add-ons; classroom-safe aggregate crime statistics can stay on GlobalStatus.
+
+Will's planned Crime category (about 11 to 12 layers, not built yet, so not among the 380 rows): US crime index, violent, property, motor vehicle theft, global homicide, organized crime index, maritime piracy, city incidents, mass shootings, correctional facility and registry density, and gang territories. Lee: "We can move gang territories and other tools like that to quietearth."
+
+| Feature | Proposed home | Constraints |
+| --- | --- | --- |
+| Gang territories | **QuietEarth add-on** | County-level only; no street or neighborhood shapes |
+| Similarly edgy crime, gang or surveillance tools | **QuietEarth add-on** | County-level only |
+| Classroom-safe aggregate crime statistics (for example US crime index, property, motor vehicle theft) | GlobalStatus (Lee: can stay) | County-level aggregates only |
+
+Constraints that apply to all of them: county-level only, never identify individuals or addresses, never target or segment by race, registry data is **density only** (counts per county, never names or addresses), and **no AdSense** on those pages. Reasoning: QuietEarth carries what AdSense won't touch, which keeps the AdSense side clean. QuietEarth has no domain yet, so the QuietEarth-only items stay unlisted on GlobalStatus until the QuietEarth surface exists. Whether each in-between Crime layer counts as "classroom-safe" or "edgy" is Lee's call when Will ships them.
+
 ## Findings from the code
 
 - **307 of 380 rows are in no CMS package**, including the Nuke Simulator and the Chemical & Biological Weapons Simulator (both proposed for QuietEarth), all live cams and all natural-hazard simulators. They are open today with no sign-in.
