@@ -22,6 +22,10 @@ Written Dec 14, 2026 (CST) for **Will Casey** (GitHub `willlccasey`, will.c.case
 
 - **Gang territories (Dec 14, 11:43 AM CT):** Lee decided gang territories and similarly edgy crime, gang or surveillance tools go to QuietEarth only; classroom-safe aggregate crime statistics can stay on GlobalStatus. They stay county-level, never identify individuals or addresses, never target or segment by race, registry data is density only, and no AdSense on those pages. Reason: QuietEarth carries what AdSense won't touch, which keeps the AdSense side clean.
 
+## SEO and PPC toolkit (for later)
+
+Branch `feat/gs-seo` adds `gs_seo`, an admin-only Drupal SEO and PPC toolkit built on free data sources, plus Next.js panels at `/admin-ui/seo/`. **When the time comes to start scoring our content for SEO and doing paid PPC keyword research, Will's bots follow [docs/seo-bot-playbook.md](../seo-bot-playbook.md) on `feat/gs-seo`** (copy: `/workspace/marketing/seo/seo-bot-playbook.md`). It covers start triggers, the weekly scoring loop, keyword research by persona and wave, PPC planning (no ad spend without Lee's written approval) and the hard rules. The feature parity matrix and free-source list are in [docs/seo-toolkit.md](../seo-toolkit.md) on the same branch.
+
 ## What the project is
 
 **Global Status** is a live 3D globe (Cesium) of world dangers, hazards and infrastructure: 380 catalogued features (638 toggles) across layers, data plots, simulators, historic maps, novelty maps and tools. Production is https://globalstatus.app, still hosted on GoDaddy. A **Drupal 11 CMS** sits in front of it as the front door and back office: accounts, packages, gating, billing (Stripe, stubbed), mail (Resend, dry run), landing pages, wiki, tools and ads.
