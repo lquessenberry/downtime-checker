@@ -98,6 +98,7 @@
     { id: "sdr", group: "group-sdr", sdr: true, title: "SDR & MESH", sub: "Plug in your SDR or mesh radio to see live signals on the map", icon: I.radio },
     { id: "community", group: "group-community", community: true, title: "COMMUNITY FEED", sub: "Live aircraft, ships, mesh and radio pins shared from users' devices", icon: I.feed },
     { id: "transportation", group: "group-transportation", title: "TRANSPORTATION", sub: "Live aircraft, aircraft emergencies, ships, airports, FAA TFRs, flight delays, and airport weather", view: VIEW_US, icon: I.plane },
+    { id: "news", group: "group-news", news: true, title: "NEWS", sub: "Live Global News: physical violence reported in the news over the last 24 hours (GDELT)", view: VIEW_WORLD, icon: I.feed },
     { id: "livecams", group: "group-livecams", livecams: true, title: "LIVE CAMS", sub: "Public road, city, border crossing and volcano cameras", view: VIEW_WORLD, icon: I.cam },
     { id: "space", group: "group-space", title: "SPACE", sub: "ISS, satellites, upcoming rocket launches, aurora, the day / night line, and the Sun, Moon and stars", view: VIEW_WORLD, icon: I.space },
     { id: "weather", group: "group-weather", title: "WEATHER", sub: "Global radar, US weather alerts and hurricanes", view: [-168, 5, -48, 74], icon: I.cloud },
@@ -194,7 +195,7 @@
   // First switch in every category: ALL plus the category name. It turns every
   // layer in that category on, or off when they are already all on. It is not a
   // map layer, so it uses data-cat-all instead of data-layer-toggle.
-  var CAT_MEMBER = "[data-layer-toggle], [data-xl-toggle], [data-sdr-toggle], [data-cf-toggle], [data-lc-toggle], [data-sim-toggle]";
+  var CAT_MEMBER = "[data-layer-toggle], [data-xl-toggle], [data-sdr-toggle], [data-cf-toggle], [data-lc-toggle], [data-gn-toggle], [data-sim-toggle]";
 
   function categoryMembers(group) {
     return group ? group.querySelectorAll(CAT_MEMBER) : [];
@@ -491,7 +492,7 @@
       var catName = strong ? strong.textContent.toLowerCase() : "";
       var drop = cats[i].querySelector(".welcome-drop");
       var hits = 0;
-      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc], [data-welcome-cat-all], [data-lc-allusa]");
+      var layers = cats[i].querySelectorAll("[data-welcome-layer], [data-welcome-soon], [data-welcome-hz], [data-welcome-xl], [data-welcome-sdr], [data-welcome-cf], [data-welcome-lc], [data-welcome-gn], [data-welcome-cat-all], [data-lc-allusa]");
       for (j = 0; j < layers.length; j += 1) {
         var sub = layers[j].closest(".welcome-xsub");
         var subName = (sub && sub.getAttribute("data-welcome-sub")) || layers[j].getAttribute("data-welcome-sub") || "";
@@ -588,7 +589,8 @@
       if (p.sdr) items += root.GsaSdr && root.GsaSdr.pickerHtml ? root.GsaSdr.pickerHtml() : "";
       if (p.community) items += root.GsaCommunity && root.GsaCommunity.pickerHtml ? root.GsaCommunity.pickerHtml() : "";
       if (p.livecams) items += root.GsaLiveCams && root.GsaLiveCams.pickerHtml ? root.GsaLiveCams.pickerHtml() : "";
-      return '<div class="welcome-cat' + (p.sdr ? " welcome-sdr-cat" : "") + (p.community ? " welcome-community-cat" : "") + (p.livecams ? " welcome-livecams-cat" : "") + '">' +
+      if (p.news) items += root.GsaNews && root.GsaNews.pickerHtml ? root.GsaNews.pickerHtml() : "";
+      return '<div class="welcome-cat' + (p.sdr ? " welcome-sdr-cat" : "") + (p.community ? " welcome-community-cat" : "") + (p.livecams ? " welcome-livecams-cat" : "") + (p.news ? " welcome-news-cat" : "") + '">' +
         '<button type="button" class="welcome-row is-category" data-welcome-toggle="' + p.id + '" aria-expanded="false">' +
         '<span class="welcome-icon">' + svg(p.icon) + "</span>" +
         '<span class="welcome-text"><strong>' + tTitle(p) + "</strong><em>" + tSub(p) + "</em></span>" +
@@ -671,6 +673,14 @@
         syncSwitches();
         return;
       }
+      var gnBtn = event.target.closest("[data-welcome-gn]");
+      if (gnBtn) {
+        stopSpin();
+        if (root.GsaNews) root.GsaNews.setActive(!root.GsaNews.isOn());
+        syncSwitches();
+        return;
+      }
+      if (event.target.closest("[data-gn-ui]")) return;
       var lcBtn = event.target.closest("[data-welcome-lc]");
       if (lcBtn) {
         stopSpin();
@@ -851,7 +861,7 @@
       "[data-welcome-layer][aria-pressed='true'], [data-welcome-xl][aria-pressed='true'], " +
       "[data-welcome-sdr][aria-pressed='true'], [data-welcome-cf][aria-pressed='true'], " +
       "[data-welcome-lc][aria-pressed='true'], [data-welcome-hz][aria-pressed='true'], " +
-      "[data-welcome-layer].on, [data-welcome-xl].on, [data-welcome-sdr].on, [data-welcome-cf].on, [data-welcome-lc].on, [data-welcome-hz].on"
+      "[data-welcome-layer].on, [data-welcome-xl].on, [data-welcome-sdr].on, [data-welcome-cf].on, [data-welcome-lc].on, [data-welcome-gn].on, [data-welcome-hz].on"
     ));
   }
   function syncCategoryIcons() {

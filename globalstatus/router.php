@@ -18,6 +18,7 @@ require $root . '/community-feed.php';
 require $root . '/live-cams.php';
 require $root . '/alpr-lib.php';
 require $root . '/aviation-lib.php';
+require $root . '/gdelt-news.php';
 require $root . '/street.php';
 require $root . '/airport-wx.php';
 require $root . '/launches.php';
@@ -69,6 +70,10 @@ function gsa_http_routes()
     }
     if ($path === '/api/community/feed' && $method === 'GET') {
         gsa_cf_feed();
+    }
+    // LIVE GLOBAL NEWS (gdelt-news.php): cached GDELT violence news for the News layer and the ticker.
+    if ($path === '/api/gdelt-news' && $method === 'GET') {
+        gsa_gn_route();
     }
     // LIVE CAMS (live-cams.php): public camera lists, cached, plus the snapshot helper.
     if (strncmp($path, '/api/live-cams/', 15) === 0) {

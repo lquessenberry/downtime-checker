@@ -220,6 +220,19 @@
 				php
 			}
 		}
+		# LIVE GLOBAL NEWS (GDELT): the poller publishes this snapshot about every
+		# 15 minutes. PHP (gsa_gn_route) is the fallback until the first run lands.
+		handle /api/gdelt-news {
+			route {
+				try_files /data/gdelt-news-cache.json /router.php
+				@json path *.json
+				header @json Cache-Control "public, max-age=60, stale-while-revalidate=600"
+				file_server @json {
+					precompressed zstd gzip
+				}
+				php
+			}
+		}
 		handle /api/poll-status {
 			route {
 				try_files /data/poll-status.json /router.php
@@ -276,7 +289,7 @@
 		header @alprdata Cache-Control "no-cache"
 		@emergencydata path /layers-data/emergency/emergency-sirens.json.gz
 		header @emergencydata Cache-Control "no-cache"
-		@shell path / /index.html /cesium.js /cesium.css /extra-layers.css /blast.js /quakes.js /sats.js /spaceweather.js /mushroom-cloud.js /effects-radius.js /land-mask.js /infra.js /firearms.js /ccw.js /militias.js /internet.js /tfr.js /delays.js /airquality.js /powerlines.js /paranormal.js /geocoder.js /nearby.js /welcome.js /gs-cms-preview.js /gs-cms-embed.js /gs-cms-loader.js /gs-licence-ack.js /extra-layers-registry.js /extra-layers.js /custom-packs-loader.js /satellite-imagery-loader.js /live-feeds-loader.js /alpr-cameras.js /speed-cameras.js /cctv-cameras.js /emergency-sirens.js /sdr-driver.js /sdr-dsp.worker.js /sdr-dsp2.js /sdr-layers.js /sdr-popup.js /sdr-popup.css /mesh-device.js /mesh-sim.js /community-layers.js /community-layers.css /blast-infra.js /cluster.js /us-population.js /world-population.js /live-cams.js /live-cams.css /hazard-sim.js /hazard-sim.css /sim-ui.js /sim-ui.css /nuke-picker.js /nuke-picker.css /sdr-sats.js /sw.js /manifest.webmanifest
+		@shell path / /index.html /cesium.js /cesium.css /extra-layers.css /blast.js /quakes.js /sats.js /spaceweather.js /mushroom-cloud.js /effects-radius.js /land-mask.js /infra.js /firearms.js /ccw.js /militias.js /internet.js /tfr.js /delays.js /airquality.js /powerlines.js /paranormal.js /geocoder.js /nearby.js /welcome.js /gs-cms-preview.js /gs-cms-embed.js /gs-cms-loader.js /gs-licence-ack.js /extra-layers-registry.js /extra-layers.js /custom-packs-loader.js /satellite-imagery-loader.js /live-feeds-loader.js /alpr-cameras.js /speed-cameras.js /cctv-cameras.js /emergency-sirens.js /sdr-driver.js /sdr-dsp.worker.js /sdr-dsp2.js /sdr-layers.js /sdr-popup.js /sdr-popup.css /mesh-device.js /mesh-sim.js /community-layers.js /community-layers.css /blast-infra.js /cluster.js /us-population.js /world-population.js /live-cams.js /live-cams.css /gdelt-news.js /gdelt-news.css /news-ticker.js /hazard-sim.js /hazard-sim.css /sim-ui.js /sim-ui.css /nuke-picker.js /nuke-picker.css /sdr-sats.js /sw.js /manifest.webmanifest
 		header @shell Cache-Control "no-cache"
 		# Framing (WOR-33): the page may only be framed by itself, except when the
 		# CMS frames it. Live preview is ?preview=1. Product landings are
