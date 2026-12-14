@@ -3,10 +3,10 @@
  * Physical-violence news events from the last 24 h, from the GDELT Project's
  * 15-minute event files. Our server (/api/gdelt-news, gdelt-news.php) fetches,
  * filters, merges and caches them, so browsers never contact GDELT. On by
- * default when the page opens; the switch turns it off and on like any other
- * layer (no layer switch is remembered between visits). Pins are colored by
- * severity (amber to red) and fade as they age, group into clusters when zoomed
- * out, and refresh every 15 minutes. A pin opens the shared info card with the
+ * off when the page opens (no layers are on by default); the switch turns it
+ * on and off like any other layer (no layer switch is remembered between
+ * visits). Pins are colored by severity (amber to red) and fade as they age,
+ * never group into clusters (like the other layers), and refresh every 15 minutes. A pin opens the shared info card with the
  * headline, outlet, place, time, event type and outlet count. Cards are plain
  * text: no links. Locations are computer-derived by GDELT and can be wrong.
  */
@@ -28,7 +28,6 @@
   let loadedAt = 0;
   let points = null;
   let labels = null;
-  let lastCell = null;
   let dirty = true;
   let attached = false;
   let pendingOpen = null;
@@ -143,26 +142,15 @@
     const age = Math.max(0, now() - t) / DAY; // 0 new .. 1 a day old
     return Math.max(0.3, 1 - 0.7 * Math.min(1, age));
   }
-  // News pins group into clusters while the camera is higher than 120 km, and
-  // split into single pins closer in. Other layers keep their own setting.
-  const UNCLUSTER_M = 120000;
-  const CLUSTER_PX = 64;
-  function cellSize(v) {
-    if (!v) return 0;
-    const h = v.camera.positionCartographic.height;
-    if (h < UNCLUSTER_M) return 0;
-    const canvas = v.scene.canvas;
-    const px = Math.max(240, Math.min(canvas.clientWidth || 800, canvas.clientHeight || 800));
-    const deg = (CLUSTER_PX * h * 1.15) / px / 111000;
-    return Math.pow(2, Math.round(Math.log2(Math.max(0.05, Math.min(deg, 32)))));
-  }
+  // No grouping: like every other layer, each news pin always shows on its own
+  // (GsaCluster.settings.unclusterM is Infinity). Pins on one spot are drawn on
+  // top of each other; a tap on them zooms in or opens the top pin's card.
   function draw() {
     const v = viewer();
     if (!v) return;
     ensurePrims();
     if (!points) return;
     const Cesium = C();
-    lastCell = cellSize(v);
     dirty = false;
     points.removeAll();
     labels.removeAll();
@@ -170,38 +158,13 @@
     let list = live();
     if (root.GsaNearby && typeof root.GsaNearby.keepsPin === "function") list = list.filter((it) => root.GsaNearby.keepsPin(KEY, it.lat, it.lon));
     const outline = Cesium.Color.fromCssColorString("#0b1218");
-    const white = Cesium.Color.fromCssColorString("#f1f5f9");
-    const groups = root.GsaCluster.group(list, lastCell);
-    for (const g of groups) {
-      if (g.n === 1) {
-        const it = g.first;
-        const a = alphaFor(it.t);
-        const col = Cesium.Color.fromCssColorString(SEV_COLOR[it.s] || SEV_COLOR[1]).withAlpha(a);
-        points.add({
-          position: Cesium.Cartesian3.fromDegrees(it.lon, it.lat, 0), color: col, pixelSize: it.s === 3 ? 11 : 9,
-          outlineColor: outline.withAlpha(a), outlineWidth: 1.5,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY, id: { gn: true, item: it },
-        });
-        continue;
-      }
-      let sev = 1;
-      let newest = 0;
-      for (const m of g.members) { if (m.s > sev) sev = m.s; if (m.t > newest) newest = m.t; }
-      const pos = Cesium.Cartesian3.fromDegrees(g.cx, g.cy, 0);
-      const size = Math.min(34, 15 + Math.log10(g.n) * 7);
-      const id = root.GsaCluster.tag(g, { gn: true });
+    for (const it of list) {
+      const a = alphaFor(it.t);
+      const col = Cesium.Color.fromCssColorString(SEV_COLOR[it.s] || SEV_COLOR[1]).withAlpha(a);
       points.add({
-        position: pos, color: Cesium.Color.fromCssColorString(SEV_COLOR[sev]).withAlpha(Math.max(0.55, alphaFor(newest)) * 0.9), pixelSize: size,
-        outlineColor: outline, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY, id,
-      });
-      labels.add({
-        position: pos,
-        text: g.n >= 1000 ? (g.n / 1000).toFixed(1) + "k" : String(g.n),
-        font: "600 11px ui-monospace, SFMono-Regular, Menlo, monospace",
-        fillColor: Cesium.Color.fromCssColorString("#0b1218"),
-        outlineColor: white, outlineWidth: 0, style: Cesium.LabelStyle.FILL,
-        horizontalOrigin: Cesium.HorizontalOrigin.CENTER, verticalOrigin: Cesium.VerticalOrigin.CENTER,
-        disableDepthTestDistance: Number.POSITIVE_INFINITY, id,
+        position: Cesium.Cartesian3.fromDegrees(it.lon, it.lat, 0), color: col, pixelSize: it.s === 3 ? 11 : 9,
+        outlineColor: outline.withAlpha(a), outlineWidth: 1.5,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY, id: { gn: true, item: it },
       });
     }
     cull();
@@ -240,7 +203,7 @@
     });
     v.camera.moveEnd.addEventListener(() => {
       if (!on) return;
-      if (dirty || cellSize(v) !== lastCell) draw();
+      if (dirty) draw();
     });
     root.addEventListener("gsa-scope-pins", () => { dirty = true; draw(); });
   }
@@ -331,9 +294,11 @@
     ctx = options;
     buildRail();
     attach();
-    // On by default every time the page opens.
-    setActive(true);
-    setInterval(() => { if (on) { load(true); dirty = true; draw(); } }, REFRESH_MS);
+    // Off by default every time the page opens. The data still loads, because the
+    // bottom ticker shows the headlines even while the layer is off.
+    setActive(false);
+    load(false);
+    setInterval(() => { load(true); if (on) { dirty = true; draw(); } }, REFRESH_MS);
     setInterval(() => { if (on) { dirty = true; draw(); render(); } }, 5 * 60 * 1000);
   }
 

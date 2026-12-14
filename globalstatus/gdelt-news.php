@@ -13,13 +13,137 @@
 // rows from the same article (same SOURCEURL) and stories about the same place
 // and event type within 6 hours. Headlines from the last ~3 h use the real page
 // title from the matching GKG file (<PAGE_TITLE> in V2EXTRASXML); older items use
-// a cleaned title made from the article URL.
+// a cleaned title made from the article URL. Headlines that do not look like
+// violence, conflict, crime or a disaster with casualties are dropped (gn2 filter).
 
 defined('GSA_GN_TTL') || define('GSA_GN_TTL', 900);
 defined('GSA_GN_KEEP') || define('GSA_GN_KEEP', 86400);
 defined('GSA_GN_TITLE_WINDOW') || define('GSA_GN_TITLE_WINDOW', 3 * 3600 + 900);
 defined('GSA_GN_MERGE_WINDOW') || define('GSA_GN_MERGE_WINDOW', 6 * 3600);
 defined('GSA_GN_BUDGET') || define('GSA_GN_BUDGET', 22.0); // seconds per refresh
+
+// Cache format version. Bump when the output changes shape or filtering, so a
+// news.json written by the previous code is rebuilt (or re-filtered) at once.
+defined('GSA_GN_FORMAT') || define('GSA_GN_FORMAT', 2);
+
+// Headline word filter (gn2): GDELT's event codes are noisy, so an item is shown
+// only when its headline looks like violence, conflict, crime or a disaster with
+// casualties. Applies to real page titles and to titles made from the URL, for
+// both the News layer and the ticker.
+//   1. A headline made by us from the event type ("Small arms fire reported in
+//      ...") is kept: it names a violence event and has no article words.
+//   2. Otherwise the headline must contain a word from the include list.
+//   3. Headlines with an exclude word (cyber, shutdown, movies, ...) are dropped,
+//      unless they also contain a strong word (killed, shooting, massacre, ...).
+function gsa_gn_include_words()
+{
+    return array(
+        'kill', 'kills', 'killed', 'killing', 'killer', 'killers', 'dead', 'deadly', 'death', 'deaths', 'dies',
+        'died', 'shoot', 'shoots', 'shooting', 'shootings', 'shot', 'shots', 'shooter', 'gunshot', 'gunfire',
+        'gunman', 'gunmen', 'gunned', 'attack', 'attacks', 'attacked', 'attacker', 'attackers', 'strike', 'strikes',
+        'struck', 'airstrike', 'airstrikes', 'shelling', 'shelled', 'shells', 'bomb', 'bombs', 'bombed', 'bombing',
+        'bombings', 'explosion', 'explosions', 'exploded', 'blast', 'blasts', 'ied', 'missile', 'missiles',
+        'rocket attack', 'drone attack', 'drone strike', 'clash', 'clashes', 'clashed', 'fighting', 'fight',
+        'fights', 'fought', 'battle', 'battles', 'troops', 'soldiers', 'militant', 'militants', 'insurgent',
+        'insurgents', 'insurgency', 'militia', 'rebel', 'rebels', 'stab', 'stabs', 'stabbed', 'stabbing', 'knife',
+        'machete', 'murder', 'murders', 'murdered', 'murderer', 'homicide', 'slain', 'slaying', 'massacre',
+        'massacres', 'slaughter', 'genocide', 'hostage', 'hostages', 'kidnap', 'kidnaps', 'kidnapped', 'kidnapping',
+        'abduct', 'abducted', 'abduction', 'abductions', 'captive', 'assault', 'assaults', 'assaulted', 'assaulting',
+        'beating', 'beaten', 'beat', 'bashed', 'punched', 'rape', 'raped', 'rapes', 'molest', 'molested',
+        'sexual abuse', 'raid', 'raids', 'raided', 'war', 'wars', 'warfare', 'wartime', 'invasion', 'invade',
+        'combat', 'terror', 'terrorism', 'terrorist', 'terrorists', 'casualties', 'casualty', 'casualities',
+        'wounded', 'injured', 'injures', 'injuries', 'riot', 'riots', 'rioting', 'unrest', 'violence', 'violent',
+        'bloodshed', 'bloody', 'brutal', 'ambush', 'ambushed', 'executed', 'execution', 'executions', 'martyred',
+        'body found', 'bodies', 'found dead', 'torture', 'tortured', 'shot dead', 'armed', 'gun', 'guns', 'sniper',
+        'artillery', 'shell', 'offensive', 'occupation', 'occupier', 'occupiers', 'crash kills', 'suicide bomb',
+        'car bomb', 'threat', 'threats', 'threatened', 'threaten', 'gang', 'gangs', 'bandits', 'bandit', 'thugs',
+        'thug', 'police shoot', 'officer involved', 'injuring', 'takes control', 'take control', 'assassinat',
+        'assassinated', 'wound', 'wounds', 'open fire', 'opened fire', 'opens fire', 'fires on', 'fired on',
+        'fire on', 'gunpoint', 'home invasion', 'carjack', 'carjacking', 'robbery', 'robberies', 'robbed',
+        'thrashes', 'thrashed', 'kicking', 'slapped', 'stoned', 'firearms', 'firearm', 'small arms', 'coup', 'arson'
+    );
+}
+
+function gsa_gn_strong_words()
+{
+    return array(
+        'kill', 'killed', 'kills', 'killing', 'dead', 'deadly', 'death', 'deaths', 'murder', 'murdered', 'shooting',
+        'shot', 'stabbed', 'stabbing', 'massacre', 'bombing', 'explosion', 'blast', 'gunmen', 'gunman', 'hostage',
+        'kidnapped', 'abducted', 'slain', 'wounded', 'injured', 'terror attack'
+    );
+}
+
+function gsa_gn_exclude_words()
+{
+    return array(
+        'dies aged', 'died aged', 'has died at', 'diana death', 'brutal new problem', 'battle sewage',
+        'extraction battle', 'addiction battle', 'cyber', 'cyberattack', 'cyberattacks', 'hacking', 'hacked',
+        'shutdown', 'budget fight', 'budget fights', 'court fight', 'legal battle', 'photographer', 'photo shoot',
+        'photoshoot', 'vitamin', 'movies', 'movie', 'film', 'films', 'netflix', 'trailer', 'series', 'sci fi',
+        'sci-fi', 'album', 'concert', 'grammy', 'box office', 'airport strike', 'teacher strike', 'labor strike',
+        'workers strike', 'strike action', 'obituar', 'shell be', 'time bomb', 'celebrity'
+    );
+}
+
+// Words matched as the start of a word (assassinat -> assassination, assassinated).
+function gsa_gn_stem_words()
+{
+    return array('assassinat', 'casualt', 'casualit', 'abduct', 'kidnap', 'massacre', 'stab', 'shoot', 'bomb');
+}
+
+function gsa_gn_word_rx($words)
+{
+    static $cache = array();
+    $key = implode('|', $words);
+    if (isset($cache[$key])) {
+        return $cache[$key];
+    }
+    $stems = gsa_gn_stem_words();
+    usort($words, function ($a, $b) { return strlen($b) <=> strlen($a); });
+    $parts = array();
+    foreach ($words as $w) {
+        $parts[] = preg_quote($w, '/') . (in_array($w, $stems, true) ? '' : '(?![a-z])');
+    }
+    $cache[$key] = '/(?<![a-z])(?:' . implode('|', $parts) . ')/i';
+    return $cache[$key];
+}
+
+function gsa_gn_generic_title($h)
+{
+    $labels = array_unique(array_values(gsa_gn_roots()));
+    $labels[] = 'Violence';
+    $rx = '/^(?:' . implode('|', array_map(function ($l) { return preg_quote($l, '/'); }, $labels)) . ') reported in /i';
+    return (bool) preg_match($rx, (string) $h);
+}
+
+function gsa_gn_headline_ok($h)
+{
+    $h = trim((string) $h);
+    if ($h === '') {
+        return false;
+    }
+    if (gsa_gn_generic_title($h)) {
+        return true;
+    }
+    if (!preg_match(gsa_gn_word_rx(gsa_gn_include_words()), $h)) {
+        return false;
+    }
+    if (preg_match(gsa_gn_word_rx(gsa_gn_exclude_words()), $h) && !preg_match(gsa_gn_word_rx(gsa_gn_strong_words()), $h)) {
+        return false;
+    }
+    return true;
+}
+
+function gsa_gn_filter_items($items)
+{
+    $out = array();
+    foreach ((array) $items as $it) {
+        if (is_array($it) && gsa_gn_headline_ok(isset($it['h']) ? $it['h'] : '')) {
+            $out[] = $it;
+        }
+    }
+    return $out;
+}
 
 function gsa_gn_dir()
 {
@@ -397,6 +521,7 @@ function gsa_gn_refresh()
     $items = gsa_gn_build($store, $latest);
     $payload = array(
         'ok' => true,
+        'v' => GSA_GN_FORMAT,
         'source' => 'GDELT Project',
         'updated' => $now,
         'latest' => $latest,
@@ -509,7 +634,7 @@ function gsa_gn_build($store, $latest)
         }
     }
     usort($out, function ($a, $b) { return $b['t'] <=> $a['t']; });
-    return $out;
+    return gsa_gn_filter_items($out);
 }
 
 function gsa_gn_route()
@@ -517,7 +642,9 @@ function gsa_gn_route()
     $dir = gsa_gn_dir();
     $outFile = $dir . '/news.json';
     $cached = gsa_gn_read_json($outFile);
-    $fresh = $cached && isset($cached['updated']) && (time() - (int) $cached['updated']) < GSA_GN_TTL;
+    // A cache written before the headline filter (no matching format version) is rebuilt now.
+    $oldFormat = $cached && (!isset($cached['v']) || (int) $cached['v'] !== GSA_GN_FORMAT);
+    $fresh = $cached && !$oldFormat && isset($cached['updated']) && (time() - (int) $cached['updated']) < GSA_GN_TTL;
     if (!$fresh) {
         $lock = @fopen($dir . '/refresh.lock', 'c');
         $got = $lock && flock($lock, LOCK_EX | LOCK_NB);
@@ -541,6 +668,11 @@ function gsa_gn_route()
                 }
             }
         }
+    }
+    if ($cached && (!isset($cached['v']) || (int) $cached['v'] !== GSA_GN_FORMAT) && isset($cached['items'])) {
+        // Rebuild did not happen (another request holds the lock, or GDELT failed): filter what we have.
+        $cached['items'] = gsa_gn_filter_items($cached['items']);
+        $cached['count'] = count($cached['items']);
     }
     if (!$cached) {
         json_out(503, array('ok' => false, 'error' => 'News is not available yet. Try again in a minute.'));

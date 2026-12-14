@@ -1,6 +1,7 @@
 /* Bottom ticker. Shows only the Live Global News (GDELT) items from gdelt-news.js:
    the newest ~3 h headlines with real page titles, or newer items if there are
-   too few. No outbound links: clicking an item flies the globe to its pin and
+   too few. Only the headline text is shown (no outlet or domain names); the
+   " • " separators between items stay. It loads even when the News layer is off. No outbound links: clicking an item flies the globe to its pin and
    opens its card (and turns the layer on if it is off). Titles are plain text. */
 (function () {
   var track = document.getElementById("status-track");
@@ -54,7 +55,7 @@
       dot.className = "gn-tick-sev";
       dot.style.background = SEV[it.s] || SEV[1];
       b.appendChild(dot);
-      b.appendChild(document.createTextNode((it.on ? it.on + " · " : "") + it.h));
+      b.appendChild(document.createTextNode(it.h));
       frag.appendChild(b);
     });
     track.replaceChildren(frag);
