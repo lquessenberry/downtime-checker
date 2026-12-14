@@ -6,11 +6,19 @@ Written Dec 14, 2026 (CST) for **Will Casey** (GitHub `willlccasey`, will.c.case
 |---|---|
 | [README.md](README.md) | This page: what the project is, who owns what, where everything lives |
 | [RULES.md](RULES.md) | Hard rules. A checklist every bot follows on every PR |
-| [PLAN.md](PLAN.md) | Phased plan, work items WH-01 to WH-35 with owners, dependencies and acceptance criteria |
+| [PLAN.md](PLAN.md) | Phased plan, work items WH-01 to WH-52 with owners, dependencies and acceptance criteria |
 | [TRACKER.md](TRACKER.md) | Status table. Update it in every PR |
-| [DOMAINS.md](DOMAINS.md) | Domains we know about and the DRAFT domain-to-category map |
+| [DOMAINS.md](DOMAINS.md) | Domains we know about and the PROPOSED domain-to-category map (Lee decides) |
 | [STRIPE-SETUP.md](STRIPE-SETUP.md) | Step-by-step Stripe setup, test mode first |
 | [issues/](issues/) | Draft GitHub issue bodies. **Not posted.** They go up only when Lee approves |
+
+## What changed Dec 14
+
+- **New domains from Will (Signal thread):** globalsims.app (simulators only), sdr-mesh.app (SDR and mesh feeds) and noglobe.app (flat-earth fork). QuietEarth still has no domain; quietearth.us is not ours. Proposed map: [DOMAINS.md](DOMAINS.md) (Lee decides).
+- **noglobe is a domain-scoped view in this codebase, not a hard fork.** It reuses every layer and data pipeline, uses the one `gs_auth` login, and runs on Fly in the `global-status` org with no new apps. DNS goes through Lee. See PLAN.md phase 9 (WH-36 to WH-52).
+- **Will's queue today:** the rest of Mapillary (WH-43), then the Crime category (WH-44), then flat earth (WH-36). Lee sets the order (WH-48).
+- **Waiting on Lee:** the category-to-domain split (Will wants it by Dec 15), the RadioReference data handoff, whether noglobe is the top priority, and the ad brand per domain.
+- The Dec 14 email to Will was sent by Lee at 11:17 AM.
 
 ## What the project is
 
@@ -111,5 +119,5 @@ No marketing copy from Will's bots. Never touch `.github/workflows`. No force-pu
 5. **Whose Stripe account** takes payments, and when to go live.
 6. **QuietEarth ad network** (Adsterra banner and native recommended, not signed up).
 7. **Mail**: sending domain(s), postal address, approval for real sends.
-8. **Domains**: the DRAFT map in [DOMAINS.md](DOMAINS.md), quietearth.us ownership, the name of Will's simulators domain.
+8. **Domains**: the PROPOSED map in [DOMAINS.md](DOMAINS.md) (globalstatus.app, globalsims.app, sdr-mesh.app, noglobe.app, QuietEarth with no domain yet), and the ad brand per domain.
 9. Fly org billing, and any new prod Fly app.

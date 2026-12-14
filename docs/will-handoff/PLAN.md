@@ -1,6 +1,6 @@
 # Will handoff plan
 
-Written Dec 14, 2026 (CST). 35 work items, WH-01 to WH-35. Status lives in [TRACKER.md](TRACKER.md); rules in [RULES.md](RULES.md).
+Written Dec 14, 2026 (CST). 52 work items, WH-01 to WH-52 (WH-36 to WH-52 added Dec 14 after the Signal thread with Will). Status lives in [TRACKER.md](TRACKER.md); rules in [RULES.md](RULES.md).
 
 **Owners**
 
@@ -21,7 +21,8 @@ Written Dec 14, 2026 (CST). 35 work items, WH-01 to WH-35. Status lives in [TRAC
 1. WH-04 (onboarding), then WH-15 (catalog keys). Most later items depend on WH-15.
 2. In parallel: WH-06 (GoDaddy inventory), WH-11 (domains), WH-18 (unwired endpoints), WH-25 (radio layer).
 3. Then: WH-16, WH-17, WH-21, WH-08, WH-22, WH-26.
-4. Blocked until Lee answers: WH-13, WH-19, WH-29.
+4. Dec 14 update, Will's own queue: WH-43 (Mapillary), WH-44 (Crime), then WH-36 (noglobe). Lee sets the final order in WH-48.
+5. Blocked until Lee answers: WH-13/WH-40, WH-19, WH-29, WH-36.
 
 ## Phase 0: Access and onboarding
 
@@ -408,6 +409,198 @@ Written Dec 14, 2026 (CST). 35 work items, WH-01 to WH-35. Status lives in [TRAC
 - **Done when:** Every merged PR has a matching TRACKER row update and a stated reason.
 - **Files and endpoints:** `docs/will-handoff/TRACKER.md`, `docs/staging-sync-log.md`
 
+## Phase 9: The noglobe fork and Will's new domains (added Dec 14)
+
+Source: the Dec 13 to 14 Signal thread between Lee and Will. Will registered **globalsims.app** (simulators only), **sdr-mesh.app** (SDR and mesh feeds) and **noglobe.app** (flat-earth fork, later possibly its own app). QuietEarth has no domain yet. Lee's rules: users never choose a platform, they land on the one that fits how they arrived, one landing page per domain; one CMS (the Drupal Domain-module design in `cms/docs/multisite-architecture.md`) manages all of it with one bank account; and "if globalstatus already has it, don't rewrite it."
+
+**Rules for Will's bots on every domain in this phase**
+
+1. **Reuse layers.** Every layer, pin, simulator and data file already in `globalstatus/` is served as it is. noglobe, globalsims and sdr-mesh show a **selection** of them; they don't copy them.
+2. **No duplicated data pipelines.** One poller (`poll-runner.php`), one set of snapshot files, one `/api/*` set, one feature registry (WH-21). A new domain never gets its own copy of a fetcher or data file.
+3. **Same codebase, domain-scoped view.** Prefer a host-switched view or build flag in this repo over a hard fork or a separate repo. If you think a separate repo is needed, stop and ask Lee.
+4. **One auth.** Sign-in, packages and gating come from the `gs_auth` JWT (`/gs-auth/session`) for every domain. No second login system or token format.
+5. **Layers stay gated by the CMS packages.** Will's layers stay in the packages as built; packaging is Lee's call.
+6. **Fly stays in the `global-status` org.** No new Fly apps, machines, volumes, IPs or RAM changes without Lee's yes. Host the new domains on the existing apps.
+7. **DNS goes through Lee.** Bots never change DNS, Cloudflare or registrar settings.
+8. **Landing pages, copy, SEO and ad choices belong to Lee's CMS.** Bots supply layer keys and the entry URL.
+9. Content rules still apply on every domain: no "OSINT" wording; NUKEMAP is inspiration only and never in titles or meta; no formulas published; Hiroshima and Nagasaki keep a memorial tone; PyrateRadio stays untouched; crime, surveillance and ALPR stay county-level, never identify individuals, never target by race.
+
+### WH-36
+
+**noglobe.app: domain-scoped flat-earth view in the same codebase**
+
+- **Owner:** Will's bots
+- **Depends on:** WH-12, WH-15, WH-21
+- **What:** Will's flat-earth fork. **Build it as a domain-scoped app/view of the existing codebase, not a hard fork and not a separate repo** (a separate repo means duplicated layers, data pipelines and fixes forever). A flat "FLAT EARTH VIEW" mode (a mesh draped over the current HD imagery) that reuses every existing layer, pin and star; **no layer rebuild**. The view is selected by host (`noglobe.app`) or a build flag, and falls back to the normal globe elsewhere. The existing 2D / 2.5D Columbus view switch is the closest thing in the code today (a Lee-to-decide catalog row); extend it rather than writing a second renderer. A 2.5D ground-level view is Will's later idea (backlog). Reuse rules in this phase's rules list below. If it turns out a separate repo is truly needed, stop and ask Lee first.
+- **Done when:** A staging URL (host-switched, no new Fly app) shows the flat view over the same imagery and layer data files as the globe; `git diff` shows no copied layer data or duplicated poller/pipeline code; the normal globe is unchanged on globalstatus.app; layer keys come from the WH-21 registry; no ads in the view.
+- **Files and endpoints:** `globalstatus/cesium.js` (view modes), `globalstatus/index.html`, `globalstatus/extra-layers-registry.js`, `globalstatus/router.php`, `deploy/frankenphp/Caddyfile` (host matching)
+- **Draft issue:** [issues/WH-36.md](issues/WH-36.md)
+
+### WH-37
+
+**noglobe: its own app id and PWA manifest**
+
+- **Owner:** Will's bots
+- **Depends on:** WH-36
+- **What:** noglobe gets its own installable identity so it doesn't collide with Global Status on a phone: its own `manifest.webmanifest` (name, short name, `id`, `start_url`, `scope`, icons), served only on its host, and a service-worker scope or cache name that doesn't share caches with the main app. The shared code is served by both; only the manifest, icons, title and cache-bust differ. Don't change the globalstatus.app manifest, `start_url` or share links (Lee's rule: they stay at `/`).
+- **Done when:** Installing from noglobe.app produces a separate app with its own name and icon; installing from globalstatus.app is unchanged; Lighthouse PWA check passes on both hosts.
+- **Files and endpoints:** `globalstatus/manifest.webmanifest` (and a host-specific copy), `globalstatus/sw.js`, icons
+- **Draft issue:** [issues/WH-37.md](issues/WH-37.md)
+
+### WH-38
+
+**noglobe: landing page, default layer set and CMS domain config**
+
+- **Owner:** Lee
+- **Depends on:** WH-14, WH-36
+- **What:** **Lee's lane.** One domain-specific landing page for noglobe.app (copy, SEO, robots, sitemap, llms.txt), registered as a Domain in the multisite CMS, with its own theme and its own default layer set and package/gating via the CMS. Will's bots supply only the default layer keys and the flat-view entry URL; the humor and marketing copy are Lee's. One landing page per domain; the visitor never picks a platform.
+- **Done when:** Per `cms/docs/multisite-architecture.md` migration steps 4 to 8, with noglobe.app as a third host; ads provider per Lee's WH-49 choice; crawl test passes.
+- **Files and endpoints:** `cms/` (`gs_ads`, `gs_auth`, Domain modules), `cms/docs/multisite-architecture.md`
+
+### WH-39
+
+**noglobe.app, globalsims.app and sdr-mesh.app: DNS and hostnames**
+
+- **Owner:** Lee decides
+- **Depends on:** WH-12
+- **What:** Will registered the three domains. **DNS goes through Lee** (Cloudflare, per the front-proxy plan), not through Will's bots. Adding hostnames or certificates to an existing Fly app is a Fly change and needs Lee's yes (the multisite doc's cost table says to check cert pricing). No new Fly apps, machines, volumes or IPs.
+- **Done when:** Lee approves; Lee points DNS; hostnames added to the existing apps in the `global-status` org; trusted hosts and CORS updated in the CMS (Lee's lane).
+- **Files and endpoints:** Cloudflare, Fly `global-status` org, `cms/docker/Caddyfile`, `DRUPAL_TRUSTED_HOSTS`
+
+### WH-40
+
+**globalsims.app: pull the simulator pages under one domain front**
+
+- **Owner:** Will's bots
+- **Depends on:** WH-12, WH-39
+- **What:** Will's "global Sims": one clean page with only the simulators on globalsims.app. Reuse the existing simulator code and data (`*-sim.js`, `*-history.js`, `sim-common.js`, `globalstatus/sims/`) by serving it host-scoped from the same codebase; don't copy it. The simulators stay marked illustrative, not predictions. Which simulators appear is the WH-47 decision. **The Nuke and Chemical & Biological Weapons simulators are the open question**: AdSense won't take them, so if they appear here the domain can't run AdSense (see DOMAINS.md). Hiroshima and Nagasaki history keeps a memorial tone. Copy and SEO are Lee's.
+- **Done when:** Staging host shows the agreed simulator set from the same files as GlobalStatus; no forked simulator code; no ads unless Lee's WH-49 choice says which network; no NUKEMAP in titles or meta; memorial wording untouched.
+- **Files and endpoints:** `globalstatus/*-sim.js`, `*-history.js`, `sim-common.js`, `globalstatus/sims/`, `globalstatus/index.html`
+- **Draft issue:** [issues/WH-40.md](issues/WH-40.md)
+
+### WH-41
+
+**sdr-mesh.app: design shared-feed logins and Pi nodes**
+
+- **Owner:** Will's bots
+- **Depends on:** WH-12, WH-15
+- **What:** Will's SDR and Meshtastic mesh domain, built from the existing SDR & MESH panel, `sdr-popup.js`, `community-layers.js` and `community-feed.php` (opt-in shared decodes). Will uses RocketGod mayhem-mobile (a WebUSB PWA plus a Kotlin Android app) as a client. His idea: Raspberry Pi nodes with cheap SDRs that stay logged in and share feeds, so they need logins. Write a short design: what a node sends, how often, what the server stores, rate limits, and how it reuses `community-feed.php`. **Keep the existing privacy line**: pagers, tire sensors, Bluetooth, meters, radio GPS units and audio are never shared or accepted. Which SDR decode tabs even appear is a Lee-to-decide catalog row (Pagers, Devices, Bluetooth, Voice & Ham). Don't build a second feed pipeline.
+- **Done when:** `docs/will-handoff/sdr-mesh-design.md` with the data flow, fields, limits, abuse handling and the list of things never accepted; Lee reviews before any build.
+- **Files and endpoints:** `globalstatus/community-feed.php`, `globalstatus/community-layers.js`, `globalstatus/sdr-popup.js`, `globalstatus/sdr-dsp2.js`, `globalstatus/router.php`
+- **Draft issue:** [issues/WH-41.md](issues/WH-41.md)
+
+### WH-42
+
+**Feed-share logins, single session and 2FA in gs_auth**
+
+- **Owner:** Lee
+- **Depends on:** WH-41
+- **What:** **Lee's lane.** One auth for every domain: the `gs_auth` JWT (`/gs-auth/session`, RS256, `pk` claim). Add: a **single active session** per normal member; **2FA**; and a separate **feed-share (node) credential** type for Pi nodes that is unlimited in number, can only submit feeds (never read paid layers) and is revocable. Will's bots supply the node protocol from WH-41 and review the globe side.
+- **Done when:** A node credential can post to the feed endpoint and nothing else; a member signing in on a second device ends the first session; 2FA enrolment works; tests added locally; no new auth system, no second token format.
+- **Files and endpoints:** `cms/web/modules/custom/gs_auth/`, `cms/docker/front/authz.php`
+
+### WH-43
+
+**Mapillary: finish the remaining street-level items**
+
+- **Owner:** Will's bots
+- **Depends on:** WH-04
+- **What:** Remaining Mapillary work: street-view coverage, step navigation, capture date and alternate photos, and street objects (surveillance cameras, poles, streetlights, hydrants, traffic lights, rail crossings, traffic signs). **Fix the known secret leak while you're there**: staging notes show a hardcoded Mapillary token in `globalstatus/street.php` (PR #555/#557), which is why Lee's sync routine's secret scan trips. Read it from the env var `MAPILLARY_ACCESS_TOKEN` (already a Fly secret on `globalstatus-stage`) and never commit a value. Surveillance-camera objects follow the Crime/surveillance rules: no identifying individuals, no targeting by race, county-level in any aggregate. Free sources only; credit Mapillary (CC BY-SA imagery) on the globe.
+- **Done when:** `street.php` reads the token from the environment, no token string in git (secret scan clean); each item above works on staging; credits shown; no per-person or per-plate data.
+- **Files and endpoints:** `globalstatus/street.php`, `globalstatus/cesium.js`, `docs/DATA-SOURCES.md`
+- **Draft issue:** [issues/WH-43.md](issues/WH-43.md)
+
+### WH-44
+
+**Crime category: about 11 to 12 layers, county-level**
+
+- **Owner:** Will's bots
+- **Depends on:** WH-15, WH-21
+- **What:** Will's Crime category: US crime index, violent, property, motor vehicle theft, global homicide, organized crime index, maritime piracy, city incidents, mass shootings, correctional facility and registry density, and gang territories. **Rules: county-level, never identify individuals, never target by race.** Registry data is **density only** (counts per county), never names or addresses. Gang territories is the sensitive one: stop and ask Lee before building it, and don't draw anything at street or neighborhood level. Free sources only, each credited; each layer gets a registry entry and a first-party cached data URL (poller snapshot, no browser calls to third parties). The catalog proposes crime and surveillance content for QuietEarth, so Will adds the layers and Lee decides their home (WH-45).
+- **Done when:** Each layer is listed in the WH-21 feature registry with source, licence and credit; data files are county-aggregated; a test fails if a record carries a name, address or race field; the 'gang territories' layer is not built until Lee says yes.
+- **Files and endpoints:** `globalstatus/extra-layers-registry.js`, `globalstatus/layers-data/`, `poll-runner.php`, `docs/DATA-SOURCES.md`
+- **Draft issue:** [issues/WH-44.md](issues/WH-44.md)
+
+### WH-45
+
+**Package the Crime layers and choose their brand**
+
+- **Owner:** Lee
+- **Depends on:** WH-44
+- **What:** **Lee's lane.** Bundle the Crime layers into the persona packages like every other service (for example Response, Home, Roads), keep them county-level, and decide which brand markets them (the catalog leans QuietEarth for crime and surveillance content; AdSense policy risk is our reading, not an official review). Add the layer keys to `Packages.php` and the data URLs to `dataPaths()` and `@gsLocked`.
+- **Done when:** Every new Crime layer is in at least one package and its data URL is gated; catalog rows added with a proposed home; Will's existing layers stay in their packages unchanged.
+- **Files and endpoints:** `gs_auth/src/Packages.php`, `cms/docker/Caddyfile`, `cms/docs/feature-catalog.csv`
+
+### WH-46
+
+**Locate the ripped RadioReference data and hand it over**
+
+- **Owner:** Lee decides
+- **Depends on:** WH-27
+- **What:** Will asked for the RadioReference frequency data Lee ripped, so he can build frequencies by IP or zip as a state and county layer (WH-25). **Lee locates the files and decides how to hand them over.** Check RadioReference's terms first (WH-27: they restrict redistributing the database); the Uniden HPDB path in WH-25 needs no RadioReference data at all. Don't commit the raw dump; the repo keeps only a derived overlay.
+- **Done when:** Lee says where the data is, whether it may be shared, and how (private transfer, never git). WH-25 notes which source each frequency came from and credits it.
+- **Files and endpoints:** `visualizer/lib/hpdb.mjs`, `docs/DATA-SOURCES.md`
+
+### WH-47
+
+**DECIDE: category-to-domain split (Will wants it by Dec 15)**
+
+- **Owner:** Lee decides
+- **Depends on:** none
+- **What:** Lee confirms or edits the PROPOSED map in DOMAINS.md: which catalog categories go on globalstatus.app, globalsims.app, sdr-mesh.app, noglobe.app and QuietEarth (no domain yet). Include the 26 Lee-to-decide rows that touch these domains (Disease simulator, the SDR decode tabs, 2D/2.5D view).
+- **Done when:** Lee's answer in TRACKER notes; DOMAINS.md PROPOSAL banner replaced; Will told by Dec 15.
+- **Files and endpoints:** `docs/will-handoff/DOMAINS.md`, `cms/docs/feature-catalog.csv`
+
+### WH-48
+
+**DECIDE: is noglobe the top priority?**
+
+- **Owner:** Lee decides
+- **Depends on:** none
+- **What:** Will's order today is Mapillary items (WH-43), Crime (WH-44), then flat earth (WH-36). He asked if anything outranks noglobe. Lee sets the order across WH-36, WH-40, WH-41, WH-43, WH-44.
+- **Done when:** Lee gives a ranked list; TRACKER reordered.
+- **Files and endpoints:** `docs/will-handoff/TRACKER.md`
+
+### WH-49
+
+**DECIDE: ad brand and network per new domain**
+
+- **Owner:** Lee decides
+- **Depends on:** WH-47, WH-33
+- **What:** For each of globalsims.app, sdr-mesh.app and noglobe.app: AdSense (only if everything on it is AdSense-safe) or the QuietEarth/Adsterra brand (not signed up). Open points: globalsims.app with the Nuke and Chem/Bio simulators; noglobe as flat-earth humor and novelty. Whatever is chosen, one domain gets one ad provider, and AdSense never loads on a QuietEarth-brand domain.
+- **Done when:** Lee's choice per domain recorded; `gs_ads` provider chosen by host, not path (multisite guard 1).
+- **Files and endpoints:** `cms/docs/multisite-architecture.md`, `gs_ads`
+
+### WH-50
+
+**DECIDE: QuietEarth domain (none yet)**
+
+- **Owner:** Lee decides
+- **Depends on:** none
+- **What:** QuietEarth has no domain. Pick one (or use one of Will's, or a path on a domain) and decide how to use the old site's search terms (as our own keywords; no copying). Replaces multisite decision 2.
+- **Done when:** Domain named and who registers it; DOMAINS.md updated.
+- **Files and endpoints:** `docs/will-handoff/DOMAINS.md`, `cms/docs/QUIETEARTH.md`
+
+### WH-51
+
+**BACKLOG: GPS-driven nearby news, wrecks and history feed with CarPlay push**
+
+- **Owner:** Lee decides
+- **Depends on:** WH-21
+- **What:** A location-driven feed of nearby news (GDELT), wrecks and history, with push notifications (CarPlay). Needs a native or PWA push path, location consent and a privacy review. Lee decides whether and when. The News layer already does ticker-to-location with no outbound clicks.
+- **Done when:** Lee says go or no-go; if go, a design doc first.
+- **Files and endpoints:** `globalstatus/gdelt-news.js`, `gdelt-news.php`
+
+### WH-52
+
+**Will: set nameservers and registrar access for the three new domains as Lee directs**
+
+- **Owner:** Will
+- **Depends on:** WH-39
+- **What:** Tell Lee which registrar holds globalsims.app, sdr-mesh.app and noglobe.app, and when Lee asks, point their nameservers at Cloudflare (or add Lee as a DNS manager). No records are changed by bots. Don't park the domains on a host that serves ads.
+- **Done when:** Registrar named in DOMAINS.md; Lee controls DNS for all three.
+- **Files and endpoints:** `docs/will-handoff/DOMAINS.md`
+
 ## Decisions waiting on Lee (bots don't guess these)
 
 | Decision | Blocks |
@@ -423,3 +616,10 @@ Written Dec 14, 2026 (CST). 35 work items, WH-01 to WH-35. Status lives in [TRAC
 | Fly org billing; any new Fly app for prod or sims | WH-02, WH-08, WH-10, WH-13 |
 | RadioReference use | WH-27 |
 | Posting the draft issues and creating labels | WH-05 |
+| Category-to-domain split for globalstatus.app, globalsims.app, sdr-mesh.app, noglobe.app, QuietEarth (**Will wants it by Dec 15**) | WH-47, WH-40, WH-36, WH-41 |
+| Is noglobe the top priority, and the order of noglobe, sims, SDR mesh, Mapillary and Crime | WH-48 |
+| Ad brand and network per new domain (globalsims with the nuke sims; noglobe humor) | WH-49 |
+| QuietEarth domain (none yet) | WH-50 |
+| RadioReference data: where it is, may it be shared, how | WH-46, WH-27 |
+| Gang territories layer: build at all? | WH-44 |
+| GPS nearby feed with CarPlay push: go or no-go | WH-51 |
