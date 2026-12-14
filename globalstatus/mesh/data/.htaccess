@@ -1,0 +1,8 @@
+# Keep the SQLite file, JSON store, and IP salt off the web.
+# This folder is storage only. relay.php reads it from disk.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

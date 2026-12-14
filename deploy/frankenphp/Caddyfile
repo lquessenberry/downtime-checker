@@ -26,6 +26,14 @@
 	}
 
 	route {
+		# GLOBAL CHAT relay (#619). Direct *.php stays blocked below, so run this
+		# one script here. Its store is under /data (denied) or mesh/data (denied).
+		handle /mesh/relay.php {
+			php
+		}
+		@meshdata path /mesh/data /mesh/data/*
+		respond @meshdata `{"error":"Not found"}` 404
+
 		# Never serve PHP source, runner data, dotfiles, or repo notes.
 		@blocked {
 			path *.php *.md *.sh /data /data/* /live-cams-les.json /live-cams-skyline.json
