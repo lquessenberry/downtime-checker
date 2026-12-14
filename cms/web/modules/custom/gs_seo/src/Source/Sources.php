@@ -256,20 +256,27 @@ class Sources {
     return array_keys($urls);
   }
 
+  /**
+   * Open PageRank (now run by Keywords Everywhere): bulk lookup, up to 100
+   * domains a call. Free keys: 30,000 domains a month, 60 requests a minute,
+   * and calls must come from the one IPv4 address set on the account.
+   */
   public function openPageRank(array $domains): array {
     $k = $this->credentials->get('GS_SEO_OPR_KEY');
     if ($k === NULL) {
       return ['error' => 'Open PageRank needs GS_SEO_OPR_KEY (free).'];
     }
-    $q = implode('&', array_map(static fn ($d) => 'domains[]=' . rawurlencode($d), array_slice($domains, 0, 100)));
-    $r = $this->fetcher->api('GET', 'https://openpagerank.com/api/v1.0/getPageRank?' . $q, ['headers' => ['API-OPR' => $k]], self::WEEK, 1.0);
+    $r = $this->fetcher->api('POST', 'https://openpagerank.keywordseverywhere.com/v1/domains/bulk', [
+      'headers' => ['Authorization' => "Bearer $k"],
+      'json' => ['domains' => array_values(array_slice($domains, 0, 100)), 'include_history' => FALSE],
+    ], self::WEEK, 1.1);
     $j = self::json($r);
     if (!is_array($j)) {
       return self::err($r, 'Open PageRank');
     }
     $out = [];
-    foreach ($j['response'] ?? [] as $row) {
-      $out[$row['domain']] = ['page_rank' => isset($row['page_rank_decimal']) ? (float) $row['page_rank_decimal'] : NULL, 'rank' => isset($row['rank']) ? (int) $row['rank'] : NULL];
+    foreach ($j['results'] ?? [] as $row) {
+      $out[(string) $row['domain']] = ['page_rank' => isset($row['open_page_rank']) ? (float) $row['open_page_rank'] : NULL, 'rank' => isset($row['rank']) ? (int) $row['rank'] : NULL];
     }
     return $out;
   }
@@ -405,12 +412,12 @@ class Sources {
       'crux' => ['ready' => $c->has('GS_SEO_GOOGLE_API_KEY'), 'cost' => 'free', 'quota' => '150 queries a minute', 'needs' => 'GS_SEO_GOOGLE_API_KEY'],
       'common_crawl_index' => ['ready' => TRUE, 'cost' => 'free, no key', 'quota' => 'be gentle: we wait 2 s between index calls'],
       'common_crawl_hostgraph' => ['ready' => TRUE, 'cost' => 'free download', 'note' => 'import a host-ranks file with drush gs:seo-cc-ranks-import'],
-      'open_pagerank' => ['ready' => $c->has('GS_SEO_OPR_KEY'), 'cost' => 'free key', 'quota' => '10,000 requests an hour, 100 domains each'],
+      'open_pagerank' => ['ready' => $c->has('GS_SEO_OPR_KEY'), 'cost' => 'free key', 'quota' => '30,000 domains a month, 60 requests a minute; free keys only work from the one IPv4 set on the account'],
       'tranco' => ['ready' => TRUE, 'cost' => 'free, no key', 'quota' => 'about 1 query a second'],
       'cloudflare_radar' => ['ready' => $c->has('GS_SEO_CF_RADAR_TOKEN'), 'cost' => 'free token', 'needs' => 'GS_SEO_CF_RADAR_TOKEN'],
       'wayback_cdx' => ['ready' => TRUE, 'cost' => 'free, no key'],
       'hacker_news' => ['ready' => TRUE, 'cost' => 'free, no key (Algolia)'],
-      'reddit' => ['ready' => $c->has('GS_SEO_REDDIT_CLIENT_ID', 'GS_SEO_REDDIT_CLIENT_SECRET'), 'cost' => 'free tier, 100 queries a minute; commercial use needs Reddit approval, so optional'],
+      'reddit' => ['ready' => FALSE, 'cost' => 'not available', 'note' => 'Rejected: Reddit stopped accepting new Data API access requests on Oct 31, 2026 and commercial use needs a contract. Code stays dormant for an existing approved app only.'],
       'google_trends' => ['ready' => TRUE, 'cost' => 'free', 'note' => 'no general public API; import CSV exports with drush gs:seo-trends-import'],
       'indexnow' => ['ready' => $c->has('GS_SEO_INDEXNOW_KEY'), 'cost' => 'free', 'note' => 'dry run unless --send'],
       'schema_validation' => ['ready' => TRUE, 'cost' => 'free, local'],

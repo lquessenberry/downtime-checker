@@ -18,7 +18,7 @@ final class Credentials {
     'GS_SEO_GA4_PROPERTY' => 'GA4 property ID (numbers only) for the Data API.',
     'GS_SEO_GOOGLE_API_KEY' => 'Google Cloud API key restricted to PageSpeed Insights API and Chrome UX Report API (free). PSI works without it at a low shared quota; CrUX needs it.',
     'GS_SEO_BING_KEY' => 'Bing Webmaster Tools API key (Settings > API access).',
-    'GS_SEO_OPR_KEY' => 'Open PageRank API key (free account at domcop.com/openpagerank).',
+    'GS_SEO_OPR_KEY' => 'Open PageRank API key (free account at keywordseverywhere.com/openpagerank; the free key is bound to one IPv4, so register the server egress IP).',
     'GS_SEO_CF_RADAR_TOKEN' => 'Cloudflare API token with the Radar read permission (free account).',
     'GS_SEO_INDEXNOW_KEY' => 'IndexNow key (any 8-128 hex chars you pick). gs_seo serves it at /{key}.txt when set.',
     'GS_SEO_ADS_DEVELOPER_TOKEN' => 'Optional. Google Ads API developer token, for Keyword Planner CPC and competition.',
@@ -27,7 +27,7 @@ final class Credentials {
     'GS_SEO_ADS_CLIENT_ID' => 'Optional. OAuth client ID for Google Ads.',
     'GS_SEO_ADS_CLIENT_SECRET' => 'Optional. OAuth client secret for Google Ads.',
     'GS_SEO_ADS_REFRESH_TOKEN' => 'Optional. OAuth refresh token for the Ads user.',
-    'GS_SEO_REDDIT_CLIENT_ID' => 'Optional. Reddit script app client ID (Data API free tier, non-commercial terms apply).',
+    'GS_SEO_REDDIT_CLIENT_ID' => 'Dormant. Only for an already-approved Reddit app (new access closed Oct 31, 2026).',
     'GS_SEO_REDDIT_CLIENT_SECRET' => 'Optional. Reddit script app secret.',
   ];
 
