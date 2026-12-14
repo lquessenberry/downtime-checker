@@ -1,0 +1,35 @@
+/* Global Status · CRIME category legend and card note. Own file so cesium.css stays unchanged. */
+.crime-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin: 0 10px 8px 30px;
+  color: #b8c7cf;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.crime-legend b {
+  flex-basis: 100%;
+  color: #d7e6ea;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.crime-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.crime-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 2px;
+}
+.crime-card-note { display: inline-block; color: #b8c7cf; font-size: 11px; line-height: 1.4; }
+.welcome.is-filtering .crime-legend { display: none; }
+/* Crime cards: steady width, each fact stacked as a small label over its value so nothing breaks mid-word. */
+#selected:has([data-crime-card]) { width: min(340px, calc(100vw - 24px)); }
+#selected .crime-facts { display: block; }
+#selected .crime-facts div { display: block; margin: 0 0 5px; }
+#selected .crime-facts dt { display: block; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+#selected .crime-facts dd { display: block; margin: 0; overflow-wrap: break-word; }
+@media (max-width: 800px) {
+  #selected:has([data-crime-card]) { width: min(320px, calc(100vw - 24px)); }
+}
