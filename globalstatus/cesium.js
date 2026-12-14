@@ -969,7 +969,7 @@ async function startGlobe() {
   if (window.GsaLiveCams) {
     try { window.GsaLiveCams.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Live Cams init failed", error); }
   }
-  // NEWS (gdelt-news.js): Live Global News from the GDELT Project, on by default.
+  // NEWS (gdelt-news.js): Live Global News from the GDELT Project, off by default.
   if (window.GsaNews) {
     try { window.GsaNews.init({ viewer: () => state.viewer }); } catch (error) { console.warn("News init failed", error); }
   }

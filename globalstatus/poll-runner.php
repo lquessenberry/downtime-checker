@@ -293,7 +293,11 @@ function runner_gdelt($force)
     try {
         $dir = gsa_gn_dir();
         $cached = gsa_gn_read_json($dir . '/news.json');
-        $fresh = $cached && isset($cached['updated']) && (time() - (int) $cached['updated']) < GSA_GN_TTL;
+        // A news.json from older gdelt-news.php code (format version mismatch, e.g.
+        // before the gn2 headline filter) is rebuilt at once. The rebuild reuses the
+        // stored GDELT rows, so it does not re-download the 24 h back-fill.
+        $oldFormat = $cached && defined('GSA_GN_FORMAT') && (!isset($cached['v']) || (int) $cached['v'] !== GSA_GN_FORMAT);
+        $fresh = $cached && !$oldFormat && isset($cached['updated']) && (time() - (int) $cached['updated']) < GSA_GN_TTL;
         if ($force || !$fresh) {
             $lock = @fopen($dir . '/refresh.lock', 'c');
             if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) {
@@ -311,6 +315,11 @@ function runner_gdelt($force)
             if (!empty($payload['items']) || !$cached) {
                 $cached = $payload;
             }
+        }
+        if ($oldFormat && is_array($cached) && isset($cached['items']) && (!isset($cached['v']) || (int) $cached['v'] !== GSA_GN_FORMAT) && function_exists('gsa_gn_filter_items')) {
+            // Rebuild failed: publish the old items through the current filter.
+            $cached['items'] = gsa_gn_filter_items($cached['items']);
+            $cached['count'] = count($cached['items']);
         }
         if (!is_array($cached) || empty($cached['files'])) {
             $info = array('ok' => false, 'error' => 'No GDELT files cached yet');
