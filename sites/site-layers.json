@@ -1,0 +1,16 @@
+{
+ "globalbiblehistory": [
+  {
+   "group": "history-archaeology",
+   "name": "Exodus Route: Traditional Sites",
+   "attrs": "data-xl-toggle=cp-exodus-route-traditional-sites data-xl-sub=Migration & Human History"
+  }
+ ],
+ "globalbigfootsightings": [
+  {
+   "group": "paranormal",
+   "name": "BIGFOOT SIGHTINGS",
+   "attrs": "data-layer-toggle=bigfoot"
+  }
+ ]
+}
