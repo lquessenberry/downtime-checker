@@ -17,7 +17,7 @@
  */
 (function () {
   "use strict";
-  var V = "20261215fm1";
+  var V = "20261215az1";
   var C = window.Cesium;
   var R = 6378137;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -92,7 +92,7 @@
   // ---------------------------------------------------------------- state
   var TESTS = {};      // key -> definition
   var ORDER = [];
-  var state = { active: null, ds: null, card: null, viewer: null, heldClock: false, click: null, cleanups: [] };
+  var state = { minimized: false, active: null, ds: null, card: null, viewer: null, heldClock: false, click: null, cleanups: [] };
 
   function flatActive() {
     try { return !!(window.GsaFlatEarth && window.GsaFlatEarth.isActive && window.GsaFlatEarth.isActive()); }
@@ -288,7 +288,23 @@
       if (k && window.GsaFlatLayers && window.GsaFlatLayers.turnedOff) window.GsaFlatLayers.turnedOff(k);
       stopTest();
     });
+    // Minimize (Will, Dec 15 2026): collapse the card to its one-line title bar. The
+    // test, its drawing and its controls keep their state. Tapping the bar expands it.
+    var min = el("button", "gs-fet-close gs-fet-min", "\u2013");
+    min.type = "button";
+    min.setAttribute("aria-label", "Minimize test card");
+    min.title = "Minimize: keep the test on and show a small bar";
+    min.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      setMinimized(true);
+    });
+    head.addEventListener("click", function (ev) {
+      if (!state.minimized) return;
+      if (ev.target.closest && ev.target.closest(".gs-fet-close")) return;
+      setMinimized(false);
+    });
     head.appendChild(title);
+    head.appendChild(min);
     head.appendChild(close);
     var sub = el("p", "gs-fet-sub");
     var controls = el("div", "gs-fet-controls");
@@ -303,6 +319,16 @@
     state.card = { root: card, title: title, sub: sub, controls: controls, rows: table, src: note };
     return state.card;
   }
+  function setMinimized(on) {
+    state.minimized = !!on;
+    if (!state.card) return;
+    var card = state.card.root;
+    card.classList.toggle("is-min", state.minimized);
+    card.setAttribute("aria-expanded", state.minimized ? "false" : "true");
+    if (state.minimized) { card.title = "Tap to expand"; card.setAttribute("role", "button"); }
+    else { card.removeAttribute("title"); card.setAttribute("role", "dialog"); }
+  }
+
   // rows: [{ label, globe, flat, observed }] or a single comparison with three columns.
   function renderCard(spec) {
     var c = buildCard();
@@ -401,6 +427,7 @@
     if (!T.keepSeasons && layerOn("seasons") && window.GsaMap && window.GsaMap.setLayer) window.GsaMap.setLayer("seasons", false, { fly: false });
     state.viewer = viewer();
     state.active = key;
+    setMinimized(false); // a newly turned-on test opens with the full card
     ensureCss();
     clearControls();
     try { T.start(api); } catch (e) { console.warn("Flat Earth test", key, e); }
