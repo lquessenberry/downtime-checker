@@ -29,6 +29,10 @@ OVERLAY = OUT
 
 # Not copied: the loading splash media and its service worker, local dev router, notes.
 TICKER_SITES = {"quietearth"}
+# globalbigfootsightings: no PARANORMAL category, the BIGFOOT SIGHTINGS row sits directly
+# in the LAYERS list, and it is ON when the site opens (Will, Dec 15 2026).
+FLAT_SITES = {"globalbigfootsightings"}
+DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT SIGHTINGS"]}
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
 
@@ -68,11 +72,11 @@ def build_index(site, groups):
     v = site["v"]
 
     # Loading splash: head scripts, then the splash markup before the header.
-    hs = page.find("  <!-- Phone numbers in cards")
     a = page.find("  <script>\n    // SPLASH_MODE picks")
-    if a < 0 or hs < 0 or a > hs:
+    if a < 0:
         raise SystemExit("splash head script not found")
-    page = page[:a] + page[hs:]
+    b = page.find("</script>", a) + len("</script>\n")
+    page = page[:a] + page[b:]
     a = page.find("  <script>\n    // After the viewport meta")
     if a >= 0:
         b = page.find("</script>", a) + len("</script>\n")
@@ -103,12 +107,15 @@ def build_index(site, groups):
         return m.group(0) if m.group(1) == 'href="/cesium.css' else '%s?v=%s"' % (m.group(1), v)
     page = re.sub(r'((?:href|src)="/[^"]+\.(?:js|css))\?v=[^"]+"', rev, page)
 
-    cfg = json.dumps({"groups": groups, "ticker": site["folder"] in TICKER_SITES}, ensure_ascii=False)
+    cfg = json.dumps({"groups": groups, "ticker": site["folder"] in TICKER_SITES,
+                           "flat": site["folder"] in FLAT_SITES, "defaultOn": DEFAULT_ON.get(site["folder"], [])}, ensure_ascii=False)
     inject = ('  <script>window.SITE_LAYERS = %s;</script>\n'
               '  <script src="/site-layers.js?v=%s"></script>\n'
               '  <link rel="stylesheet" href="/site-domain.css?v=%s" />\n' % (cfg, v, v))
     page = replace_once(page, "</body>", inject + "</body>", "body end")
-    if "boot-splash" in page or "SPLASH_MODE" in page:
+    if '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />' not in page:
+        raise SystemExit("viewport meta missing")
+    if "<div id=\"boot-splash\"" in page:
         raise SystemExit("splash still present")
     return page
 
