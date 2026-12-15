@@ -164,8 +164,38 @@
     if (Math.abs(ctl.maximumZoomDistance - lim) > 1) ctl.maximumZoomDistance = lim;
     if (ctl.minimumZoomDistance < 50) ctl.minimumZoomDistance = 50;
   }
+  // Entering FLAT from 2D passes through 3D in the same frame (morphTo3D(0), then the
+  // instant 2D morph), so billboard and point collections never see a mode change and
+  // keep the vertex positions they projected for the plate-carree 2D map: pins drew in
+  // the wrong place on the disc although their labels were right. On the first frame
+  // after enter, mark every billboard, point and label collection (shown or not) as stale so Cesium
+  // re-projects it through the disc projection.
+  function remodeMarkers(coll, depth) {
+    var C = S.C;
+    if (!coll || depth > 10 || (coll.isDestroyed && coll.isDestroyed())) return;
+    var stale = C.SceneMode.MORPHING;
+    if (coll instanceof C.BillboardCollection || coll instanceof C.PointPrimitiveCollection) { coll._mode = stale; return; }
+    // Labels draw through two inner billboard collections (glyphs and background box).
+    if (coll instanceof C.LabelCollection) {
+      if (coll._glyphBillboardCollection) coll._glyphBillboardCollection._mode = stale;
+      if (coll._backgroundBillboardCollection) coll._backgroundBillboardCollection._mode = stale;
+      return;
+    }
+    if (C.EntityCluster && coll instanceof C.EntityCluster) {
+      remodeMarkers(coll._billboardCollection, depth + 1); remodeMarkers(coll._pointCollection, depth + 1); remodeMarkers(coll._labelCollection, depth + 1);
+      return;
+    }
+    if (coll instanceof C.PrimitiveCollection || coll._primitives) for (var i = 0; i < coll.length; i++) remodeMarkers(coll.get(i), depth + 1);
+  }
+  function remodeAll() {
+    var v = S.viewer;
+    remodeMarkers(v.scene.primitives, 0);
+    remodeMarkers(v.dataSourceDisplay.defaultDataSource.clustering, 0);
+    for (var i = 0; i < v.dataSources.length; i++) remodeMarkers(v.dataSources.get(i).clustering, 0);
+  }
   function onPreRender() {
     if (!S.active) return;
+    if (S.remode > 0) { S.remode--; try { remodeAll(); } catch (e) { /* keep rendering */ } }
     try { clampZoom(); walkMarkers(S.viewer.scene.primitives, 0); syncControls(); } catch (e) { /* keep rendering */ }
   }
   function restoreRotations() {
@@ -647,7 +677,9 @@
     var span = Math.max(r.north - r.south, Math.abs((r.east < r.west ? r.east + 2 * Math.PI : r.east) - r.west));
     var geometry = new C.RectangleGeometry({
       rectangle: r, height: LIFT,
-      granularity: Math.max(span / 32, 1e-5),
+      // Each vertex is placed on the disc; the image is linear between them, so large
+      // overlays (whole-globe satellite layers) use steps of at most 1.5 degrees.
+      granularity: Math.max(Math.min(span / 32, 1.5 * Math.PI / 180), 1e-5),
       vertexFormat: C.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat
     });
     var alpha = typeof layer.alpha === "number" ? layer.alpha : 1;
@@ -667,7 +699,8 @@
   // Decode the overlay image first and keep the last mesh on screen until the new one
   // is ready, so an animated overlay (a new provider each step) never flashes empty.
   function loadOverlay(layer, rec, pr, key, src) {
-    var want = { pr: pr, key: key };
+    var real = pr._flatPr || pr; // tiled overlays pass their composite's rectangle
+    var want = { pr: real, key: key };
     rec.want = want;
     var done = function (img) {
       if (rec.want !== want || !S.active || IMG.get(layer) !== rec) return;
@@ -675,7 +708,7 @@
       var g = newGroup();
       try { g.fills.add(imageMesh(layer, pr, img)); S.stats.images++; } catch (e) { console.warn("Flat Earth image overlay", e); }
       if (rec.group) dropGroup(rec.group);
-      rec.group = g; rec.pr = pr; rec.key = key;
+      rec.group = g; rec.pr = real; rec.key = key;
       S.viewer.scene.requestRender();
     };
     if (typeof src !== "string") { done(src); return; }
@@ -685,11 +718,117 @@
     img.onerror = function () { if (rec.want === want) rec.want = null; };
     img.src = src;
   }
+  // Tiled overlays (NASA GIBS / WMTS, WMS, ArcGIS image, space weather, population)
+  // cannot draw on the hidden globe either. Build one plate-carree picture of the
+  // layer from its own tiles at a low level (about 2048 px across the globe, at most
+  // 128 tiles), warping Web Mercator rows to latitude, then draw it with imageMesh,
+  // which places every vertex on the disc. Rebuilt when the provider changes.
+  var COMP_W = 2048, COMP_MAX_TILES = 128;
+  function compositeImage(pr) {
+    var C = S.C, ts = pr.tilingScheme, rect = pr.rectangle;
+    if (!ts || !rect || typeof pr.requestImage !== "function") return Promise.reject(new Error("no tiling"));
+    var merc = ts instanceof C.WebMercatorTilingScheme;
+    var tw = pr.tileWidth || 256, th = pr.tileHeight || 256;
+    var level = Math.max(0, pr.minimumLevel || 0), maxL = typeof pr.maximumLevel === "number" ? pr.maximumLevel : 18;
+    var full = ts.rectangle, frac = Math.max(0.05, (rect.east - rect.west + (rect.east < rect.west ? 2 * Math.PI : 0)) / (full.east - full.west));
+    function tilesAt(l) {
+      // Sample just inside the corners, so an edge on a tile seam (-180) picks the tile
+      // inside the rectangle.
+      var e = 1e-7, ee = rect.east < rect.west ? rect.east + 2 * Math.PI : rect.east;
+      var nw = ts.positionToTileXY(C.Cartographic.fromRadians(rect.west + e, rect.north - e), l);
+      var se = ts.positionToTileXY(C.Cartographic.fromRadians(C.Math.negativePiToPi(ee - e), rect.south + e), l);
+      if (!nw || !se) return null;
+      var x1 = se.x >= nw.x ? se.x : se.x + ts.getNumberOfXTilesAtLevel(l);
+      return { x0: nw.x, x1: x1, y0: nw.y, y1: se.y, n: (x1 - nw.x + 1) * (se.y - nw.y + 1) };
+    }
+    while (level < maxL) {
+      var nx = ts.getNumberOfXTilesAtLevel(level + 1) * frac, t = tilesAt(level + 1);
+      if (!t || t.n > COMP_MAX_TILES || ts.getNumberOfXTilesAtLevel(level) * frac * tw >= COMP_W) break;
+      level++;
+      void nx;
+    }
+    var span = tilesAt(level);
+    if (!span) return Promise.reject(new Error("no tiles"));
+    var nX = ts.getNumberOfXTilesAtLevel(level);
+    var west = rect.west, east = rect.east < rect.west ? rect.east + 2 * Math.PI : rect.east;
+    var w = Math.max(64, Math.min(4096, Math.round((span.x1 - span.x0 + 1) * tw)));
+    var h = Math.max(32, Math.round(w * (rect.north - rect.south) / (east - west)));
+    var canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext("2d");
+    function lonToX(lon) { while (lon < west - 1e-5) lon += 2 * Math.PI; return (lon - west) / (east - west) * w; }
+    function latToY(lat) { return (rect.north - lat) / (rect.north - rect.south) * h; }
+    var jobs = [];
+    for (var y = span.y0; y <= span.y1; y++) for (var xx = span.x0; xx <= span.x1; xx++) jobs.push([xx % nX, y]);
+    function one(job, tries) {
+      // An unthrottled request, so the request scheduler never hands back nothing.
+      var p = pr.requestImage(job[0], job[1], level, C.Request ? new C.Request({ throttle: false, throttleByServer: false, type: C.RequestType ? C.RequestType.IMAGERY : undefined }) : undefined);
+      if (!p) return tries % 1000 > 200 ? Promise.resolve(void missed++) : new Promise(function (res) { setTimeout(res, 150); }).then(function () { return one(job, tries + 1); });
+      return Promise.resolve(p).then(function (img) {
+        if (!img) throw new Error("empty tile");
+        var tr = ts.tileXYToRectangle(job[0], job[1], level);
+        var x0 = lonToX(tr.west), x1 = x0 + (tr.east - tr.west) / (east - west) * w;
+        var iw = img.width || tw, ih = img.height || th;
+        // Cesium decodes imagery tiles as ImageBitmaps flipped for WebGL (flipY), so
+        // read those bottom-up.
+        var flip = typeof ImageBitmap !== "undefined" && img instanceof ImageBitmap;
+        if (!merc) {
+          var yA = latToY(tr.north), yB = latToY(tr.south);
+          if (!flip) { ctx.drawImage(img, x0, yA, x1 - x0, yB - yA); return; }
+          ctx.save(); ctx.translate(0, yA + yB); ctx.scale(1, -1);
+          ctx.drawImage(img, x0, yA, x1 - x0, yB - yA); ctx.restore(); return;
+        }
+        // Web Mercator: copy one output row at a time from its mercator source row.
+        var yN = Math.max(0, Math.floor(latToY(tr.north))), yS = Math.min(h, Math.ceil(latToY(tr.south)));
+        var mN = Math.log(Math.tan(Math.PI / 4 + tr.north / 2)), mS = Math.log(Math.tan(Math.PI / 4 + tr.south / 2));
+        for (var py = yN; py < yS; py++) {
+          var lat = rect.north - (py + 0.5) / h * (rect.north - rect.south);
+          if (lat > tr.north || lat < tr.south) continue;
+          var m = Math.log(Math.tan(Math.PI / 4 + lat / 2)), sy = Math.max(0, Math.min(ih - 1, Math.floor((mN - m) / (mN - mS) * ih)));
+          ctx.drawImage(img, 0, flip ? ih - 1 - sy : sy, iw, 1, x0, py, x1 - x0, 1);
+        }
+      }).catch(function () {
+        // Busy tile servers answer 429; try again a little later before leaving a gap.
+        if (tries >= 1000 + 3) { missed++; return; }
+        return new Promise(function (res) { setTimeout(res, 700 * (tries >= 1000 ? tries - 998 : 1)); })
+          .then(function () { return one(job, tries >= 1000 ? tries + 1 : 1000); });
+      });
+    }
+    var i = 0, running = [], missed = 0;
+    function next() { if (i >= jobs.length) return Promise.resolve(); var j = jobs[i++]; return one(j, 0).then(next); }
+    for (var k = 0; k < 6; k++) running.push(next());
+    return Promise.all(running).then(function () {
+      if (missed) console.warn("Flat Earth tiled overlay: " + missed + " of " + jobs.length + " tiles missing at level " + level);
+      return { canvas: canvas, rectangle: C.Rectangle.fromRadians(west, rect.south, Math.min(east, west + 2 * Math.PI), rect.north) };
+    });
+  }
+  function isBasemapLayer(L, layer) {
+    if (L.indexOf(layer) !== 0) return false;
+    var sel = document.getElementById("basemap");
+    return !(sel && /^(plain|none)$/.test(sel.value));
+  }
+  function syncTiledOverlay(layer, pr, seen) {
+    var C = S.C;
+    seen.add(layer);
+    var key = String(layer.alpha), rec = IMG.get(layer);
+    if (!rec) { rec = { pr: null, key: "", group: null, want: null }; IMG.set(layer, rec); }
+    if ((rec.pr === pr && rec.key === key) || (rec.want && rec.want.pr === pr && rec.want.key === key)) return;
+    if (rec.pr === pr && rec.canvas && rec.rect) { loadOverlay(layer, rec, { rectangle: rec.rect, _flatPr: pr }, key, rec.canvas); return; }
+    var want = { pr: pr, key: key };
+    rec.want = want;
+    compositeImage(pr).then(function (out) {
+      if (rec.want !== want || !S.active || IMG.get(layer) !== rec) return;
+      rec.want = null; rec.canvas = out.canvas; rec.rect = out.rectangle;
+      loadOverlay(layer, rec, { rectangle: out.rectangle, _flatPr: pr }, key, out.canvas);
+    }).catch(function (e) { if (rec.want === want) { rec.want = null; rec.pr = pr; rec.key = key; } console.warn("Flat Earth tiled overlay", e); });
+    void C;
+  }
   function syncImagery() {
     var C = S.C, L = S.viewer.imageryLayers, seen = new Set();
     if (!C.SingleTileImageryProvider) return;
     for (var i = 0; i < L.length; i++) {
       var layer = L.get(i), pr = layer.imageryProvider;
+      if (pr && layer.show && !(pr instanceof C.SingleTileImageryProvider) && pr.tilingScheme && !isBasemapLayer(L, layer)) { syncTiledOverlay(layer, pr, seen); continue; }
       if (!pr || !(pr instanceof C.SingleTileImageryProvider) || !layer.show || !pr.rectangle) continue;
       // The URL (a data URL for flood-grid.js) loads as a material image; a decoded
       // ImageBitmap would not.
@@ -969,6 +1108,7 @@
       // The rim edge always shows; the latitude / longitude grid is off unless GRID is on.
       try { FE().setGraticuleVisible(v, gridOn()); FE().setIceWallVisible(v, true); } catch (e) { /* optional chrome */ }
       tick();
+      S.remode = 2; // the next two frames (see remodeMarkers)
       S.timer = setInterval(tick, TICK_MS);
       setButtons(true);
       if (window.GsaFlatEarthSeasons) { try { window.GsaFlatEarthSeasons.attach(v); } catch (e) { console.warn("Flat Earth seasons", e); } }
