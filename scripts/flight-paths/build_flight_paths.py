@@ -127,6 +127,9 @@ CONTINENT = continent_map()
 
 FLAG_ONEWAY = 1
 FLAG_HUB = 2
+# bit 2: the "to" end (ib) is the busier airport by weekly departures.
+# Used by the layer to colour a route by its busier end's region.
+FLAG_IB_BUSIER = 4
 
 
 def haversine_km(lat1, lon1, lat2, lon2):
@@ -452,6 +455,10 @@ def merge_routes(rows, airports):
             flags |= FLAG_ONEWAY
         if ra < TOPS[0] and rb < TOPS[0]:
             flags |= FLAG_HUB
+        wa = ends[origin].get("weekly", 0) or 0
+        wb = ends[dest].get("weekly", 0) or 0
+        if wb > wa or (wb == wa and dest < origin):
+            flags |= FLAG_IB_BUSIER
         routes.append({
             "a": origin,
             "b": dest,
@@ -816,7 +823,7 @@ def make_meta(as_of, dropped, routes, unknown_cc, degenerate, of_skipped, with_a
             "segment": "u16 npts, i32 lon0, i32 lat0, then i16 dlon/dlat. dlon -32768 starts an i32,i32 extended delta",
             "mdeg": "degrees × 1000, rounded to 3 decimal degrees",
             "tier": "1 touches top 50 airports by weekly_departures, 2 top 100, 3 top 200, 4 top 500, 5 the rest",
-            "flags": "bit 0 one direction only, bit 1 both ends in the top 50",
+            "flags": "bit 0 one direction only, bit 1 both ends in the top 50, bit 2 the to end (ib) is busier by weekly_departures (tie: lower IATA)",
             "step_km": STEP_KM,
         },
         "counts": {

@@ -21,11 +21,43 @@
   const DATA = "/layers-data/flight-paths/routes.bin.gz?v=" + V;
   const CSS = "/flight-paths.css?v=" + V;
   const LINE = "#e7c27a";
-  const WIDTH = 1.2;
+  const WIDTH = 1.3;
   const HI_WIDTH = 2.2;
   const CARD_CREDIT = "Scheduled nonstop routes as of Nov 27, 2026. WhatFliesWhere, CC BY 4.0. Airlines (OpenFlights, 2014), Open Database License (ODbL).";
   const REGISTRY_CREDIT = "Scheduled routes: WhatFliesWhere, CC BY 4.0, as of Nov 27, 2026. Contains information from OpenFlights, ODbL 1.0. A saved copy; the browser never calls other sites.";
   const DESC = "Scheduled nonstop airline routes between airports. Lines only, separate from live air traffic. Zoomed out, only routes that touch the busiest airports are drawn.";
+
+  // Route colours by the region of the busier end (pack flag bit 2 marks ib as
+  // busier by weekly departures). Seven colours, chosen to stay apart for the
+  // common kinds of colour blindness and to read on dark imagery and slate UI.
+  const ALPHA = 0.6;
+  const PALETTE = {
+    NA: ["North America", "#4cc9f0"],
+    LA: ["Latin America", "#5fd068"],
+    EU: ["Europe", "#ffd166"],
+    AF: ["Africa", "#ff9f43"],
+    ME: ["Middle East & North Africa", "#f06bd0"],
+    AS: ["Asia", "#ff5c7a"],
+    OC: ["Oceania", "#a78bfa"],
+    OT: ["Other", "#c9d4da"],
+  };
+  const PALETTE_ORDER = ["NA", "LA", "EU", "AF", "ME", "AS", "OC"];
+  const MENA = new Set(("DZ BH EG IR IQ IL JO KW LB LY MA OM PS QA SA SY TN TR AE YE EH SD").split(" "));
+  const LATIN_NA = new Set(("MX GT BZ SV HN NI CR PA CU DO HT JM PR BS BB TT AG DM GD KN LC VC AW CW SX KY TC VG VI AI MS GP MQ BL MF BQ").split(" "));
+
+  function colorRegion(ap) {
+    if (!ap) return "OT";
+    if (MENA.has(ap.cc)) return "ME";
+    if (ap.cont === "SA") return "LA";
+    if (ap.cont === "NA") return LATIN_NA.has(ap.cc) ? "LA" : "NA";
+    if (ap.cont === "AF" || ap.cont === "EU" || ap.cont === "AS" || ap.cont === "OC") return ap.cont;
+    return "OT";
+  }
+
+  function routeColorKey(route) {
+    const idx = (route.flags & 4) ? route.ib : route.ia;
+    return colorRegion(pack.airports[idx]);
+  }
 
   const REGIONS = [
     ["", "All regions"],
@@ -315,7 +347,7 @@
     if (!state || !state.hiRec) return;
     const lines = state.hiRec.lines;
     for (let i = 0; i < lines.length; i += 1) {
-      lines[i].material = state.mat;
+      lines[i].material = state.hiRec.mat || state.mat;
       lines[i].width = WIDTH;
     }
     state.hiRec = null;
@@ -343,6 +375,7 @@
 
   function buildRoute(index, route) {
     const item = makeItem(route);
+    const mat = state.mats[routeColorKey(route)] || state.mat;
     const lines = [];
     const groups = positionsFor(route);
     for (let i = 0; i < groups.length; i += 1) {
@@ -350,12 +383,12 @@
       lines.push(state.coll.add({
         positions: groups[i],
         width: WIDTH,
-        material: state.mat,
+        material: mat,
         id: item,
         show: true,
       }));
     }
-    const rec = { lines: lines, item: item };
+    const rec = { lines: lines, item: item, mat: mat };
     state.built.set(index, rec);
     state.byItem.set(item, rec);
   }
@@ -439,6 +472,12 @@
     }
     html += "<button type=\"button\" class=\"fp-chip\" data-fp-hub aria-pressed=\"false\">Major hubs</button>";
     html += "<button type=\"button\" class=\"fp-chip fp-more\" data-fp-more aria-pressed=\"false\">More routes</button>";
+    html += "<span class=\"fp-key\" aria-label=\"Route colours by region of the busier airport\"><span class=\"fp-key-title\">Colour: busier end</span>";
+    for (let k = 0; k < PALETTE_ORDER.length; k += 1) {
+      const entry = PALETTE[PALETTE_ORDER[k]];
+      html += "<span class=\"fp-key-item\"><i class=\"fp-key-swatch\" style=\"background:" + entry[1] + "\" aria-hidden=\"true\"></i>" + entry[0] + "</span>";
+    }
+    html += "</span>";
     bar.innerHTML = html;
     bar.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); });
     bar.addEventListener("click", onBarClick);
@@ -616,7 +655,14 @@
     const coll = new Cesium.PolylineCollection();
     state = {
       coll: coll,
-      mat: Cesium.Material.fromType("Color", { color: Cesium.Color.fromCssColorString(LINE).withAlpha(0.42) }),
+      mat: Cesium.Material.fromType("Color", { color: Cesium.Color.fromCssColorString(LINE).withAlpha(ALPHA) }),
+      mats: (function () {
+        const out = {};
+        Object.keys(PALETTE).forEach(function (key) {
+          out[key] = Cesium.Material.fromType("Color", { color: Cesium.Color.fromCssColorString(PALETTE[key][1]).withAlpha(ALPHA) });
+        });
+        return out;
+      })(),
       hiMat: Cesium.Material.fromType("Color", { color: Cesium.Color.fromCssColorString("#f4e6c3").withAlpha(0.92) }),
       viewer: viewer,
       api: api,
@@ -689,6 +735,9 @@
     loader: loader,
     nearest: nearest,
     decode: decode,
+    colorRegion: colorRegion,
+    routeColorKey: function (route) { return pack ? routeColorKey(route) : null; },
+    palette: PALETTE,
     CARD_CREDIT: CARD_CREDIT,
   };
   if (root.GsaExtraLayers && root.GsaExtraLayers.register) {

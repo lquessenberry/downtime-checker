@@ -40,7 +40,7 @@
     "segment": "u16 npts, i32 lon0, i32 lat0, then i16 dlon/dlat. dlon -32768 starts an i32,i32 extended delta",
     "mdeg": "degrees × 1000, rounded to 3 decimal degrees",
     "tier": "1 touches top 50 airports by weekly_departures, 2 top 100, 3 top 200, 4 top 500, 5 the rest",
-    "flags": "bit 0 one direction only, bit 1 both ends in the top 50",
+    "flags": "bit 0 one direction only, bit 1 both ends in the top 50, bit 2 the to end (ib) is busier by weekly_departures (tie: lower IATA)",
     "step_km": 160.0
   },
   "counts": {
@@ -73,7 +73,7 @@
   },
   "bytes": {
     "routes_bin": 2032782,
-    "routes_bin_gz": 1460689,
+    "routes_bin_gz": 1466039,
     "under_1_5_mb": true
   }
 }

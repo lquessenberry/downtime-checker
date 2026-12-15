@@ -97,3 +97,35 @@ body:has(#selected:not([hidden])) .fp-bar {
     overflow: auto;
   }
 }
+
+/* Colour key: one swatch per region of the busier airport. */
+.fp-key {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid #243240;
+  color: #b8cbd2;
+  font-size: 10px;
+}
+
+.fp-key-title {
+  color: #9fb4c0;
+}
+
+.fp-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.fp-key-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
