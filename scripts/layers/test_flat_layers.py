@@ -73,11 +73,12 @@ class FlatLayersTest(unittest.TestCase):
 
     def test_versions_bumped(self):
         # Later pushes bump the cache name again; any newer splash cache is fine.
-        self.assertRegex(read("sw.js"), r'CACHE = "gs-splash-2026\d{4}[a-z]{2}\d"')
+        self.assertRegex(read("sw.js"), r'CACHE = "gs-splash-2026\d{4}[a-z]{2}\d+"')
         html = read("index.html")
         self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261214zz1")
-        for asset in ("extra-layers.css", "extra-layers.js"):
-            self.assertRegex(html, re.escape("/" + asset) + r"\?v=20261211fl1")
+        self.assertRegex(html, re.escape("/extra-layers.css") + r"\?v=2026\d{4}[a-z0-9]+")
+        # extra-layers.js was bumped again for GLOBAL AIRLINE ROUTES; staging re-versions cache-busts to 20261214zzN.
+        self.assertRegex(html, re.escape("/extra-layers.js") + r"\?v=2026\d{4}[a-z0-9]+")
         # welcome.js was bumped again later (Earthquake Simulator entry); any newer version is fine.
         self.assertRegex(html, re.escape("/welcome.js") + r"\?v=2026\d{4}[a-z0-9]+")
 
