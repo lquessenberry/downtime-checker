@@ -133,3 +133,69 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Site options (GS-189): flat = no category headers (the layer rows sit directly in the
+ * LAYERS list, no "ALL ..." row); defaultOn = layers switched on when the site opens. */
+(function () {
+  "use strict";
+  var CFG = window.SITE_LAYERS;
+  if (!CFG) return;
+  function norm(s) { return String(s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function railButtons() {
+    return Array.prototype.slice.call(document.querySelectorAll(".rail .layer-group button")).filter(function (b) {
+      for (var i = 0; i < b.attributes.length; i += 1) if (/^data-(layer|sim|xl|sdr|cf|lc|gn)-toggle$/.test(b.attributes[i].name)) return true;
+      return false;
+    });
+  }
+  function nameOf(b) {
+    var el = b.querySelector(".layer-name, .welcome-layer-name, .welcome-text strong");
+    return norm(el ? el.textContent : b.textContent);
+  }
+  function flatten() {
+    if (!CFG.flat) return;
+    document.documentElement.classList.add("site-flat-layers");
+    Array.prototype.slice.call(document.querySelectorAll(".rail .layer-group")).forEach(function (g) {
+      g.open = true;
+      var sum = g.querySelector("summary");
+      if (sum) sum.hidden = true;
+      Array.prototype.slice.call(g.querySelectorAll("[data-cat-all]")).forEach(function (b) { b.hidden = true; });
+    });
+    // Picker: open the category and drop its header, its description and its ALL row.
+    Array.prototype.slice.call(document.querySelectorAll("[data-welcome-list] .welcome-cat")).forEach(function (cat) {
+      var t = cat.querySelector("[data-welcome-toggle]");
+      var drop = cat.querySelector(".welcome-drop");
+      if (!t || !drop) return;
+      if (drop.hidden) { t.click(); }
+      t.hidden = true;
+      Array.prototype.slice.call(drop.querySelectorAll("[data-welcome-cat-all]")).forEach(function (b) { b.hidden = true; });
+    });
+  }
+  var tries = 0;
+  var done = false;
+  function defaultOn() {
+    if (done || !CFG.defaultOn || !CFG.defaultOn.length) return;
+    tries += 1;
+    var want = CFG.defaultOn.map(norm);
+    var btns = railButtons();
+    var on = 0;
+    want.forEach(function (n) {
+      var b = btns.filter(function (x) { return nameOf(x) === n; })[0];
+      if (!b) return;
+      if (b.getAttribute("aria-pressed") === "true") { on += 1; return; }
+      // Give the layer scripts time to bind their click handlers before the first try.
+      if (tries < 3) return;
+      b.click();
+      if (b.getAttribute("aria-pressed") === "true") on += 1;
+    });
+    if (on === want.length || tries > 80) done = true;
+  }
+  function run() { flatten(); defaultOn(); }
+  function start() {
+    run();
+    new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+    var n = 0;
+    var t = setInterval(function () { run(); if (++n > 80) clearInterval(t); }, 500);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
