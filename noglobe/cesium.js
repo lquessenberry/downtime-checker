@@ -642,7 +642,7 @@ function openGridFeed() {
 }
 
 async function startGlobe() {
-  let startupMap = "streets";
+  let startupMap = "satellite"; // No Globe opens on the Aerial photo (Esri World Imagery).
   let imagery;
   try {
     imagery = await imageryProvider(startupMap);
