@@ -17,7 +17,7 @@
  */
 (function () {
   "use strict";
-  var V = "20261215ft2";
+  var V = "20261215ft3";
   var C = window.Cesium;
   var R = 6378137;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -429,7 +429,7 @@
   }
 
   var api = {
-    draw: draw, render: renderCard, slider: addSlider, buttons: addButtons, text: addText,
+    draw: draw, ds: dataSource, render: renderCard, slider: addSlider, buttons: addButtons, text: addText,
     clearControls: clearControls, setClock: setClock, onTap: onTap,
     redraw: function () { clearDrawing(); },
     focus: focus,
