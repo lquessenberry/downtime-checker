@@ -110,7 +110,7 @@
     api.render({ title: "1943 AIR MAP OF THE WORLD", sub: "Red airline line tapped on the 1943 map." });
     var c = card();
     clearExtra();
-    c.querySelector(".gs-fet-rows").hidden = true;
+    c.querySelector(".gs-fet-rows").style.display = "none";
     var m = api.geom.globeDistance({ lon: L[7], lat: L[8] }, { lon: L[9], lat: L[10] });
     var box = document.createElement("div");
     box.className = "gs-airmap-line";
@@ -137,7 +137,7 @@
     api.render({ title: "1943 AIR MAP OF THE WORLD", sub: "The map's printed text panels and notes on its history." });
     var c = card();
     clearExtra();
-    c.querySelector(".gs-fet-rows").hidden = true;
+    c.querySelector(".gs-fet-rows").style.display = "none";
     var box = document.createElement("div");
     box.className = "gs-airmap-info";
     box.innerHTML = INFO_HTML;
@@ -158,7 +158,7 @@
     });
     var c = card();
     clearExtra();
-    if (c) c.querySelector(".gs-fet-rows").hidden = false;
+    if (c) c.querySelector(".gs-fet-rows").style.display = "";
     highlight(api);
   }
 
