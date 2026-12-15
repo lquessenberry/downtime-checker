@@ -1,2 +1,8 @@
 /* Domain sites (GS-189): copies of the Global Status app with a subset of layers. */
 [data-site-drop="1"] { display: none !important; }
+/* Flat layer list (globalbigfootsightings): no category header, no ALL row. */
+html.site-flat-layers .rail .layer-group > summary,
+html.site-flat-layers .rail .layer-group [data-cat-all],
+html.site-flat-layers [data-welcome-list] .welcome-cat > [data-welcome-toggle],
+html.site-flat-layers [data-welcome-list] [data-welcome-cat-all] { display: none !important; }
+html.site-flat-layers .rail .layer-group { border: 0; }
