@@ -18,7 +18,7 @@
  */
 (function () {
   "use strict";
-  var V = "20261214zz10";
+  var V = "20261214zz13";
   var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js", "flat-earth-seasons.js"];
   var OFF_KEY = "gsFlatEarthOff";
   var off = false;
@@ -132,10 +132,98 @@
     return true;
   }
 
+  // ------------------------------------------------------------ FLAT EARTH layer category
+  // Layers marked data-flat-only="<key>" in #group-flat-earth exist only on the Flat Earth
+  // disc. Turning one on from 3D, 2D or 2.5D loads and enters Flat Earth first, then turns
+  // the layer on. Leaving Flat Earth turns every flat-only layer off. ?flat=0 keeps the
+  // category hidden and nothing here runs.
+  var FLAT_GROUP = "group-flat-earth";
+  var flatLayers = {};   // key -> { on: fn, off: fn }
+  var pending = {};      // key -> true while Flat Earth is loading for it
+  var watching = false;
+
+  function flatOnlyKeys() {
+    var g = document.getElementById(FLAT_GROUP);
+    if (!g) return [];
+    return Array.prototype.map.call(g.querySelectorAll("[data-flat-only]"), function (b) { return b.getAttribute("data-flat-only"); });
+  }
+  function layerIsOn(key) {
+    var b = document.querySelector('[data-layer-toggle="' + key + '"]');
+    return !!(b && b.getAttribute("aria-pressed") === "true");
+  }
+  function setLayerSwitch(key, on) {
+    if (!window.GsaMap || !window.GsaMap.setLayer) return;
+    if (layerIsOn(key) !== !!on) window.GsaMap.setLayer(key, !!on, { fly: false });
+  }
+  function flatIsActive() {
+    try { return !!(window.GsaFlatEarth && window.GsaFlatEarth.isActive()); } catch (e) { return false; }
+  }
+  function applyFlatLayer(key, on) {
+    var L = flatLayers[key];
+    if (!L) return;
+    try { if (on) L.on(); else L.off(); } catch (e) { console.warn("Flat Earth layer", key, e); }
+  }
+  function watchFlatLayers() {
+    if (watching) return;
+    var g = document.getElementById(FLAT_GROUP);
+    if (!g || typeof MutationObserver !== "function") return;
+    watching = true;
+    var seen = {};
+    flatOnlyKeys().forEach(function (k) { seen[k] = layerIsOn(k); });
+    new MutationObserver(function () {
+      flatOnlyKeys().forEach(function (key) {
+        var on = layerIsOn(key);
+        if (on === seen[key]) return;
+        seen[key] = on;
+        if (!on) { pending[key] = false; applyFlatLayer(key, false); return; }
+        if (flatIsActive()) { applyFlatLayer(key, true); return; }
+        // Not in Flat Earth: switch to it first, then turn the layer on.
+        pending[key] = true;
+        load().then(function () {
+          var M = window.GsaFlatEarth;
+          if (!pending[key] || !layerIsOn(key)) return;
+          if (!M.isActive()) M.enter();
+          pending[key] = false;
+          if (M.isActive() && layerIsOn(key)) applyFlatLayer(key, true);
+          else setLayerSwitch(key, false);
+        }).catch(function () { pending[key] = false; setLayerSwitch(key, false); });
+      });
+    }).observe(g, { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
+  }
+  function flatLayersLeft() {
+    // Called when Flat Earth is left: flat-only layers turn off cleanly.
+    flatOnlyKeys().forEach(function (key) {
+      pending[key] = false;
+      if (layerIsOn(key)) setLayerSwitch(key, false);
+      applyFlatLayer(key, false);
+    });
+  }
+  function showFlatGroup() {
+    var g = document.getElementById(FLAT_GROUP);
+    if (g && !off) { g.hidden = false; watchFlatLayers(); }
+  }
+
+  window.GsaFlatLayers = {
+    // A flat-only layer registers how to turn itself on and off on the disc.
+    register: function (key, handlers) {
+      flatLayers[key] = handlers || {};
+      if (flatIsActive() && layerIsOn(key)) applyFlatLayer(key, true);
+    },
+    isOn: layerIsOn,
+    // The layer turned itself off (its own close button): sync the switch.
+    turnedOff: function (key) { pending[key] = false; setLayerSwitch(key, false); },
+    left: flatLayersLeft,
+    keys: flatOnlyKeys
+  };
+
+  // Runs while the page scripts load, before welcome.js builds the LAYERS picker.
+  showFlatGroup();
+
   window.GsaFlatBoot = {
     version: V, files: FILES.slice(),
     hostProjection: hostProjection, attach: attach, load: load,
     isOff: function () { return off; },
+    flatLayersLeft: flatLayersLeft,
     error: function () { return failed ? String(failed.message || failed) : null; }
   };
 })();

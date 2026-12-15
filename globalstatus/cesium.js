@@ -65,6 +65,8 @@ const state = {
     tsunami: { source: null, points: [] },
   },
   layers: {
+    // FLAT EARTH category (flat-earth-boot.js): flat-only layers, off by default.
+    seasons: false,
     outages: false,
     ukout: false,
     caout: false,
