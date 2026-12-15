@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  
+  
+  <!-- Phone numbers in cards stay plain text: no automatic tel: links on phones. -->
+  <meta name="format-detection" content="telephone=no, address=no, email=no" />
+  <title>{{SITE_TITLE}}</title>
+  <meta name="description" content="{{SITE_TITLE}}. {{SITE_DOMAIN}}" />
+  <link rel="icon" href="/favicon.png?v=20261126h" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261126h" />
+  <meta name="theme-color" content="#070b10" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="{{SITE_TITLE}}" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
+  <link rel="stylesheet" href="/cesium.css?v=sb20261215a" />
+  <link rel="stylesheet" href="/street-mapillary.css?v=sb20261215a" />
+  <link rel="stylesheet" href="/extra-layers.css?v=sb20261215a" />
+  <link rel="stylesheet" href="/layer-labels.css?v=sb20261215a" />
+  <link rel="stylesheet" href="/site.css?v=sb20261215a" />
+  <script>
+    window.CESIUM_BASE_URL = "/vendor/cesium/";
+  </script>
+  <script src="/vendor/cesium/Cesium.js"></script>
+  <script src="/cesium-ion-config.js?v=sb20261215a"></script>
+</head>
+<body>
+  <header class="hud-top">
+    <div class="brand">
+      <div class="pulse-dot" id="link-dot"></div>
+      <div>
+        <h1><span class="brand-line">{{SITE_TITLE}}</span></h1>
+        <p class="tag">CESIUM // 3D GLOBE</p>
+      </div>
+    </div>
+    <div class="meters">
+      <div class="meter"><span>CHECKED</span><strong id="stat-done">0</strong><em id="stat-total">/ 0</em></div>
+      <div class="meter up"><span>ONLINE</span><strong id="stat-up">0</strong></div>
+      <div class="meter down"><span>OFFLINE</span><strong id="stat-down">0</strong></div>
+      <div class="meter"><span>UPTIME</span><strong id="stat-pct">—</strong></div>
+    </div>
+    <button type="button" class="views-open" id="open-views" data-welcome-open aria-haspopup="dialog">QUICK VIEWS</button>
+    <button type="button" class="views-open" id="copy-link" aria-label="Copy map link">COPY LINK</button>
+    <div class="clock" id="clock">00:00:00Z</div>
+    <div class="mobile-nav">
+      <button type="button" id="open-menu" aria-label="Reset map" title="Reset map" aria-pressed="false"><svg class="icon-layers" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4.5V9h-4.5"/></svg></button>
+      <button type="button" id="open-categories" aria-label="Layers" title="Layers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.2" y="4.4" width="9.6" height="3.2" rx="1.05"/><rect x="5.6" y="10.4" width="12.8" height="3.2" rx="1.05"/><rect x="4" y="16.4" width="16" height="3.2" rx="1.05"/></svg></button>
+      <button type="button" id="open-list" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>
+      <button type="button" id="copy-link-mobile" aria-label="Copy map link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l1.9-1.9a5 5 0 0 0-7.1-7.1L10.8 5.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-1.9 1.9a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+      <button type="button" id="open-views-mobile" data-welcome-open aria-haspopup="dialog" aria-label="Quick views" title="Quick views"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4"/></svg></button>
+      <button type="button" id="reset-mobile" aria-label="Reset map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4.5V9h-4.5"/></svg></button>
+    </div>
+  </header>
+
+  <button type="button" id="panel-backdrop" class="panel-backdrop" hidden>Close</button>
+
+  <aside class="rail">
+    <button type="button" class="drawer-close" id="close-menu">CLOSE</button>
+    <button type="button" id="btn-stop" hidden>ABORT</button>
+    <label class="country-pick">
+      <span>COUNTRY GRID STATUS</span>
+      <select id="country"></select>
+      <select id="us-test" hidden></select>
+      <button type="button" id="btn-country">LOCK &amp; SCAN</button>
+    </label>
+    <div class="live-overlays">
+      <div class="rail-head"><span>LAYERS</span></div>
+      <p class="site-empty">No layers yet.</p>
+            <!-- SDR: your own USB radio (sdr-popup.js fills this). Directly under SIMULATORS. -->
+            <!-- LIVE CAMS (live-cams.js fills this): public road, city, border and volcano cameras. -->
+      <!-- NEWS (gdelt-news.js fills this): Live Global News from the GDELT Project. -->
+                                                                              <!-- CRIME (crime.js adds its layers through the extra-layers registry): FBI, UNODC, GI-TOC and NGA ASAM. -->
+                                                      <button type="button" id="btn-reset" class="reset-map">RESET MAP</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div id="cesium"></div>
+    <div id="street-stage" class="street-stage" hidden>
+      <canvas id="street-view-canvas"></canvas>
+      <img id="street-view-flat" alt="" hidden>
+      <p class="street-credit">© Mapillary</p>
+      <p id="street-hint" class="street-hint" hidden>Drag to look around</p>
+      <p id="street-date" class="street-date" hidden></p>
+      <button type="button" id="street-prev" class="street-step street-prev" aria-label="Previous photo in this sequence" title="Previous photo" hidden>&#8249;</button>
+      <button type="button" id="street-next" class="street-step street-next" aria-label="Next photo in this sequence" title="Next photo" hidden>&#8250;</button>
+      <button type="button" id="street-alts" class="street-alts" aria-expanded="false" hidden>OTHER PHOTOS HERE</button>
+      <div id="street-alt-list" class="street-alt-list" role="list" hidden></div>
+      <button type="button" id="street-view-close" class="street-close" aria-label="Close street view">×</button>
+    </div>
+    <p id="street-note" class="street-note" role="status" hidden></p>
+    <div id="effects-aim" class="effects-aim" hidden aria-hidden="true"></div>
+    <div id="effects-gz-label" class="effects-gz-label" hidden></div>
+    <div id="ccw-banner" class="ccw-banner" hidden></div>
+    <div id="welcome" class="welcome" role="dialog" aria-modal="false" aria-labelledby="welcome-title" hidden>
+      <div class="welcome-card" data-welcome-home>
+        <button type="button" class="welcome-close" data-welcome-close aria-label="Close">×</button>
+        <p class="welcome-kicker">{{SITE_TITLE_UPPER}} · {{SITE_DOMAIN_UPPER}}</p>
+        <h2 id="welcome-title">Layers</h2>
+        <p class="welcome-sub">No layers yet.</p>
+        <div class="welcome-list" data-welcome-list></div>
+        <label class="welcome-dismiss" hidden><input type="checkbox" data-welcome-dismiss /> Don’t show this again</label>
+      </div>
+      <div class="welcome-card" id="grid-tester" hidden>
+        <button type="button" class="welcome-close" data-welcome-close aria-label="Close">×</button>
+        <p class="welcome-kicker">GLOBAL STATUS · GRID TESTER</p>
+        <h2 id="grid-tester-title">Grid tester</h2>
+        <p class="welcome-sub">Choose a test. Closing this leaves the lines on the map.</p>
+        <div class="welcome-list" id="grid-tester-list"></div>
+      </div>
+    </div>
+    <div id="effects-hud" class="effects-hud" hidden>
+      <div class="effects-hud-head">
+        <button type="button" id="effects-sound" class="effects-sound" aria-pressed="true">Sound on</button>
+        <h2><svg class="nuke-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M 5.01 10.74 L 4.75 10.63 L 4.51 10.51 L 4.29 10.37 L 4.11 10.21 L 3.97 10.03 L 3.86 9.74 L 3.88 9.43 L 3.95 9.21 L 4.07 9.00 L 4.23 8.80 L 4.42 8.60 L 4.56 8.42 L 4.57 8.14 L 4.59 7.87 L 4.62 7.60 L 4.67 7.33 L 4.73 7.06 L 4.80 6.79 L 4.88 6.53 L 4.98 6.27 L 4.89 5.94 L 4.80 5.69 L 4.74 5.44 L 4.73 5.09 L 4.82 4.78 L 4.94 4.61 L 5.11 4.47 L 5.32 4.36 L 5.56 4.28 L 5.82 4.23 L 6.11 4.20 L 6.34 4.15 L 6.55 3.94 L 6.76 3.75 L 6.98 3.56 L 7.21 3.38 L 7.45 3.21 L 7.69 3.04 L 7.95 2.89 L 8.21 2.74 L 8.33 2.55 L 8.42 2.28 L 8.53 2.04 L 8.67 1.82 L 8.83 1.64 L 9.02 1.51 L 9.23 1.42 L 9.57 1.39 L 9.81 1.44 L 10.06 1.53 L 10.31 1.66 L 10.56 1.81 L 10.78 1.91 L 11.08 1.87 L 11.39 1.84 L 11.69 1.82 L 12.00 1.82 L 12.31 1.82 L 12.61 1.84 L 12.92 1.87 L 13.22 1.91 L 13.44 1.81 L 13.69 1.66 L 13.94 1.53 L 14.19 1.44 L 14.43 1.39 L 14.77 1.42 L 14.98 1.51 L 15.17 1.64 L 15.33 1.82 L 15.47 2.04 L 15.58 2.28 L 15.67 2.55 L 15.79 2.74 L 16.05 2.89 L 16.31 3.04 L 16.55 3.21 L 16.79 3.38 L 17.02 3.56 L 17.24 3.75 L 17.45 3.94 L 17.66 4.15 L 17.89 4.20 L 18.18 4.23 L 18.44 4.28 L 18.68 4.36 L 18.89 4.47 L 19.06 4.61 L 19.18 4.78 L 19.27 5.09 L 19.26 5.44 L 19.20 5.69 L 19.11 5.94 L 19.00 6.18 L 19.09 6.44 L 19.17 6.71 L 19.25 6.97 L 19.31 7.24 L 19.36 7.51 L 19.40 7.78 L 19.43 8.05 L 19.44 8.33 L 19.58 8.60 L 19.77 8.80 L 19.93 9.00 L 20.05 9.21 L 20.12 9.43 L 20.14 9.74 L 20.03 10.03 L 19.89 10.21 L 19.71 10.37 L 19.49 10.51 L 19.25 10.63 L 18.99 10.74 L 18.70 10.67 L 18.41 10.59 L 18.12 10.52 L 17.83 10.45 L 17.54 10.37 L 17.24 10.30 L 16.95 10.24 L 16.66 10.17 L 16.37 10.11 L 16.08 10.05 L 15.79 9.99 L 15.50 9.93 L 15.20 9.88 L 14.91 9.83 L 14.62 9.79 L 14.33 9.75 L 14.04 9.72 L 13.75 9.69 L 13.46 9.66 L 13.17 9.64 L 12.87 9.62 L 12.58 9.61 L 12.29 9.60 L 12.00 9.60 L 11.71 9.60 L 11.42 9.61 L 11.13 9.62 L 10.83 9.64 L 10.54 9.66 L 10.25 9.69 L 9.96 9.72 L 9.67 9.75 L 9.38 9.79 L 9.09 9.83 L 8.80 9.88 L 8.50 9.93 L 8.21 9.99 L 7.92 10.05 L 7.63 10.11 L 7.34 10.17 L 7.05 10.24 L 6.76 10.30 L 6.46 10.37 L 6.17 10.45 L 5.88 10.52 L 5.59 10.59 L 5.30 10.67 Z"/><path d="M11.08 9.75 V16.57"/><path d="M12.92 9.75 V16.57"/><path d="M 8.53 17.40 L 8.77 17.18 L 9.00 16.98 L 9.23 16.82 L 9.46 16.71 L 9.92 16.71 L 10.15 16.82 L 10.38 16.98 L 10.61 17.18 L 10.84 17.40 L 11.31 17.40 L 11.77 17.40 L 12.23 17.40 L 12.69 17.40 L 13.16 17.40 L 13.39 17.18 L 13.62 16.98 L 13.85 16.82 L 14.08 16.71 L 14.54 16.71 L 14.77 16.82 L 15.00 16.98 L 15.23 17.18 L 15.47 17.40"/><path d="M 4.46 19.90 L 4.67 19.64 L 4.89 19.41 L 5.10 19.23 L 5.32 19.11 L 5.75 19.11 L 5.97 19.23 L 6.18 19.41 L 6.40 19.64 L 6.61 19.90 L 7.04 19.90 L 7.47 19.90 L 7.91 19.90 L 8.34 19.90 L 8.77 19.90 L 8.98 19.64 L 9.20 19.41 L 9.41 19.23 L 9.63 19.11 L 10.06 19.11 L 10.28 19.23 L 10.49 19.41 L 10.71 19.64 L 10.92 19.90 L 11.35 19.90 L 11.78 19.90 L 12.22 19.90 L 12.65 19.90 L 13.08 19.90 L 13.29 19.64 L 13.51 19.41 L 13.72 19.23 L 13.94 19.11 L 14.37 19.11 L 14.59 19.23 L 14.80 19.41 L 15.02 19.64 L 15.23 19.90 L 15.66 19.90 L 16.09 19.90 L 16.53 19.90 L 16.96 19.90 L 17.39 19.90 L 17.60 19.64 L 17.82 19.41 L 18.03 19.23 L 18.25 19.11 L 18.68 19.11 L 18.90 19.23 L 19.11 19.41 L 19.33 19.64 L 19.54 19.90"/></svg> Nuke Simulator</h2>
+        <button type="button" id="effects-hud-close" class="pin-card-close" aria-label="Close">×</button>
+      </div>
+      <p class="effects-lede" id="effects-lede">Tap the globe to choose ground zero, then pick a weapon or type a yield and press Launch Nuke.</p>
+      <form id="effects-calc" autocomplete="off">
+        <div class="effects-span" id="nuke-picker-root">
+          <label>Custom weapon</label>
+          <select id="effects-weapon" class="nuke-select-hidden" aria-hidden="true" tabindex="-1">
+        <option value="">Choose a weapon…</option>
+        <option value="davy-crockett" data-amount="20" data-unit="0.001">&quot;Davy Crockett&quot; - smallest US bomb produced (20 t)</option>
+        <option value="crude-terrorist" data-amount="100" data-unit="0.001">Crude nuclear terrorist weapon (100 t)</option>
+        <option value="b61-mod3" data-amount="300" data-unit="0.001">B-61 Mod 3 (lowest kt currently in US arsenal) (300 t)</option>
+        <option value="nk-2006" data-amount="500" data-unit="0.001">North Korean weapon tested in 2006 (500 t)</option>
+        <option value="nk-2009" data-amount="6" data-unit="1">North Korean weapon tested in 2009 (6 kt)</option>
+        <option value="nk-2013" data-amount="10" data-unit="1">North Korean weapon tested in 2013 (10 kt)</option>
+        <option value="improvised-heu" data-amount="10" data-unit="1">Improvised HEU device - nuclear terrorism (10 kt)</option>
+        <option value="little-boy" data-amount="15" data-unit="1">&quot;Little Boy&quot; - Hiroshima bomb (15 kt)</option>
+        <option value="gadget" data-amount="20" data-unit="1">&quot;Gadget&quot; - Trinity test (20 kt)</option>
+        <option value="fat-man" data-amount="20" data-unit="1">&quot;Fat Man&quot; - Nagasaki bomb (20 kt)</option>
+        <option value="pakistan" data-amount="45" data-unit="1">Largest Pakistani weapon tested (45 kt)</option>
+        <option value="india" data-amount="60" data-unit="1">Largest Indian weapon tested (60 kt)</option>
+        <option value="w76" data-amount="100" data-unit="1">W-76 (common in US &amp; UK SLBM arsenal) (100 kt)</option>
+        <option value="nk-2017" data-amount="150" data-unit="1">North Korean weapon tested in 2017 (150 kt?)</option>
+        <option value="w80" data-amount="150" data-unit="1">W-80 (currently in US arsenal, cruise missile) (150 kt)</option>
+        <option value="w87" data-amount="300" data-unit="1">W-87 (currently in US arsenal, Minuteman III) (300 kt)</option>
+        <option value="tn8081" data-amount="300" data-unit="1">TN 80/81 (largest current French warhead) (300 kt)</option>
+        <option value="b61-mod7" data-amount="340" data-unit="1">B-61 Mod 7 (currently in US arsenal) (340 kt)</option>
+        <option value="w78" data-amount="350" data-unit="1">W-78 (currently in US arsenal, Minuteman III) (350 kt)</option>
+        <option value="w88" data-amount="455" data-unit="1">W-88 (Trident D5 warhead) (455 kt)</option>
+        <option value="ivy-king" data-amount="500" data-unit="1">&quot;Ivy King&quot; - largest pure fission weapon tested by USA (500 kt)</option>
+        <option value="topol" data-amount="800" data-unit="1">Topol (SS-25) (currently in Russian arsenal) (800 kt)</option>
+        <option value="w59" data-amount="1" data-unit="1000">W-59 (Minuteman I warhead) (1 Mt)</option>
+        <option value="b83" data-amount="1.2" data-unit="1000">B-83 (largest bomb in current US arsenal) (1.2 Mt)</option>
+        <option value="r12" data-amount="2.42" data-unit="1000">R-12 (SS-4) Soviet missile, Cuban missile crisis (2.42 Mt)</option>
+        <option value="df4" data-amount="3.3" data-unit="1000">Dong Feng-4, China&#39;s first deployed ICBM (3.3 Mt)</option>
+        <option value="w39" data-amount="4" data-unit="1000">W-39, US H-bomb, almost accidentally detonated in 1961 (4 Mt)</option>
+        <option value="df5" data-amount="5" data-unit="1000">Dong Feng-5, China&#39;s current ICBMs (5 Mt)</option>
+        <option value="w53" data-amount="9" data-unit="1000">W-53 (Titan II warhead, highest kt ICBM US deployed) (9 Mt)</option>
+        <option value="ivy-mike" data-amount="10.4" data-unit="1000">&quot;Ivy Mike&quot; - first H-bomb (10.4 Mt)</option>
+        <option value="castle-bravo" data-amount="15" data-unit="1000">&quot;Castle Bravo&quot; - largest US bomb tested (15 Mt)</option>
+        <option value="tsar-tested" data-amount="50" data-unit="1000">&quot;Tsar Bomba&quot; - largest USSR bomb tested (50 Mt)</option>
+        <option value="tsar-designed" data-amount="100" data-unit="1000">&quot;Tsar Bomba&quot; - largest USSR bomb designed (100 Mt)</option>
+      </select>
+        </div>
+        <div>
+          <label for="effects-yield">Yield</label>
+          <input id="effects-yield" type="number" min="0" step="any" value="15" inputmode="decimal">
+        </div>
+        <div>
+          <label for="effects-unit">Unit</label>
+          <select id="effects-unit">
+            <option value="0.001">tons</option>
+            <option value="1" selected>kilotons</option>
+            <option value="1000">megatons</option>
+          </select>
+        </div>
+        <div class="effects-span">
+          <label for="effects-burst">Burst</label>
+          <select id="effects-burst">
+            <option value="air" selected>Airburst, optimum height</option>
+            <option value="surface">Contact surface burst</option>
+          </select>
+        </div>
+        <div class="effects-span">
+          <label for="effects-go">Calculate</label>
+          <button id="effects-go" class="effects-go" type="submit">Launch Nuke</button>
+        </div>
+      </form>
+      <div class="presets" id="effects-presets">
+    <button type="button" class="chip" data-kt="1">1 kt</button>
+    <button type="button" class="chip" data-kt="15">15 kt</button>
+    <button type="button" class="chip" data-kt="20">20 kt</button>
+    <button type="button" class="chip" data-kt="100">100 kt</button>
+    <button type="button" class="chip" data-kt="300">300 kt</button>
+    <button type="button" class="chip" data-kt="1000">1 Mt</button>
+    <button type="button" class="chip" data-kt="10000">10 Mt</button>
+  </div>
+      <p class="effects-note" id="effects-note"></p>
+    </div>
+    <div id="effects-results" class="effects-results" hidden>
+      <div class="effects-results-head">
+        <h2 id="effects-results-title">Blast area</h2>
+        <button type="button" id="effects-close" aria-label="Close results">&times;</button>
+      </div>
+      <p class="effects-yield-line" id="effects-yield-line"></p>
+      <p class="effects-note" id="effects-popup-note"></p>
+      <table class="effects-table">
+        <thead>
+          <tr>
+            <th>Ring</th>
+            <th>What it means</th>
+            <th>Radius</th>
+          </tr>
+        </thead>
+        <tbody id="effects-rows"></tbody>
+      </table>
+      <div id="effects-impact" class="effects-impact"></div>
+      <footer class="effects-disc">
+        <p>Original calculator from public civil-defense reports. It is not NUKEMAP and it does not use that site’s code. Blast distances use the curve fits in Fletcher, Albright, Perret, Franklin, Bowen, and White, <em>Nuclear Bomb Effects Computer</em>, CEX-62.2, U.S. Atomic Energy Commission, 1963 (equations 2.5, 2.61, 2.78, 2.108, 2.110, 2.111, and 2.116). Fireball size and the crater radius use Glasstone and Dolan, <em>The Effects of Nuclear Weapons</em>, 1977, sections 2.127 and 6.09.</p>
+    <p>Checked against the published 1 megaton optimum airburst: about 2.8 km at 20 psi, 7.0 km at 5 psi, and 21.7 km at 1 psi. The fits are for roughly 1 kiloton to 20 megatons. Outside that, radii follow the cube-root law. Clear air, flat ground, no terrain, no casualties, and no fallout plume.</p>
+    <p>15 kilotons is about the yield of the Hiroshima bomb. That line is only a scale marker.</p>
+      </footer>
+    </div>
+    <div id="effects-ring-card" class="effects-ring-card" hidden>
+      <div class="effects-ring-card-head">
+        <h2><span class="effects-ring-swatch" id="effects-ring-swatch"></span><span id="effects-ring-name"></span></h2>
+        <button type="button" id="effects-ring-close" class="pin-card-close" aria-label="Close">×</button>
+      </div>
+      <div class="effects-ring-card-body">
+        <p class="effects-ring-meaning" id="effects-ring-meaning"></p>
+        <dl class="effects-ring-radius">
+          <div><dt>mi</dt><dd id="effects-ring-mi"></dd></div>
+          <div><dt>km</dt><dd id="effects-ring-km"></dd></div>
+          <div><dt>m</dt><dd id="effects-ring-m"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="effects-reopen" id="effects-reopen">
+      <button type="button" id="open-effects-hud" hidden aria-label="Open simulator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 5.01 10.74 L 4.75 10.63 L 4.51 10.51 L 4.29 10.37 L 4.11 10.21 L 3.97 10.03 L 3.86 9.74 L 3.88 9.43 L 3.95 9.21 L 4.07 9.00 L 4.23 8.80 L 4.42 8.60 L 4.56 8.42 L 4.57 8.14 L 4.59 7.87 L 4.62 7.60 L 4.67 7.33 L 4.73 7.06 L 4.80 6.79 L 4.88 6.53 L 4.98 6.27 L 4.89 5.94 L 4.80 5.69 L 4.74 5.44 L 4.73 5.09 L 4.82 4.78 L 4.94 4.61 L 5.11 4.47 L 5.32 4.36 L 5.56 4.28 L 5.82 4.23 L 6.11 4.20 L 6.34 4.15 L 6.55 3.94 L 6.76 3.75 L 6.98 3.56 L 7.21 3.38 L 7.45 3.21 L 7.69 3.04 L 7.95 2.89 L 8.21 2.74 L 8.33 2.55 L 8.42 2.28 L 8.53 2.04 L 8.67 1.82 L 8.83 1.64 L 9.02 1.51 L 9.23 1.42 L 9.57 1.39 L 9.81 1.44 L 10.06 1.53 L 10.31 1.66 L 10.56 1.81 L 10.78 1.91 L 11.08 1.87 L 11.39 1.84 L 11.69 1.82 L 12.00 1.82 L 12.31 1.82 L 12.61 1.84 L 12.92 1.87 L 13.22 1.91 L 13.44 1.81 L 13.69 1.66 L 13.94 1.53 L 14.19 1.44 L 14.43 1.39 L 14.77 1.42 L 14.98 1.51 L 15.17 1.64 L 15.33 1.82 L 15.47 2.04 L 15.58 2.28 L 15.67 2.55 L 15.79 2.74 L 16.05 2.89 L 16.31 3.04 L 16.55 3.21 L 16.79 3.38 L 17.02 3.56 L 17.24 3.75 L 17.45 3.94 L 17.66 4.15 L 17.89 4.20 L 18.18 4.23 L 18.44 4.28 L 18.68 4.36 L 18.89 4.47 L 19.06 4.61 L 19.18 4.78 L 19.27 5.09 L 19.26 5.44 L 19.20 5.69 L 19.11 5.94 L 19.00 6.18 L 19.09 6.44 L 19.17 6.71 L 19.25 6.97 L 19.31 7.24 L 19.36 7.51 L 19.40 7.78 L 19.43 8.05 L 19.44 8.33 L 19.58 8.60 L 19.77 8.80 L 19.93 9.00 L 20.05 9.21 L 20.12 9.43 L 20.14 9.74 L 20.03 10.03 L 19.89 10.21 L 19.71 10.37 L 19.49 10.51 L 19.25 10.63 L 18.99 10.74 L 18.70 10.67 L 18.41 10.59 L 18.12 10.52 L 17.83 10.45 L 17.54 10.37 L 17.24 10.30 L 16.95 10.24 L 16.66 10.17 L 16.37 10.11 L 16.08 10.05 L 15.79 9.99 L 15.50 9.93 L 15.20 9.88 L 14.91 9.83 L 14.62 9.79 L 14.33 9.75 L 14.04 9.72 L 13.75 9.69 L 13.46 9.66 L 13.17 9.64 L 12.87 9.62 L 12.58 9.61 L 12.29 9.60 L 12.00 9.60 L 11.71 9.60 L 11.42 9.61 L 11.13 9.62 L 10.83 9.64 L 10.54 9.66 L 10.25 9.69 L 9.96 9.72 L 9.67 9.75 L 9.38 9.79 L 9.09 9.83 L 8.80 9.88 L 8.50 9.93 L 8.21 9.99 L 7.92 10.05 L 7.63 10.11 L 7.34 10.17 L 7.05 10.24 L 6.76 10.30 L 6.46 10.37 L 6.17 10.45 L 5.88 10.52 L 5.59 10.59 L 5.30 10.67 Z"/><path d="M11.08 9.75 V16.57"/><path d="M12.92 9.75 V16.57"/><path d="M 8.53 17.40 L 8.77 17.18 L 9.00 16.98 L 9.23 16.82 L 9.46 16.71 L 9.92 16.71 L 10.15 16.82 L 10.38 16.98 L 10.61 17.18 L 10.84 17.40 L 11.31 17.40 L 11.77 17.40 L 12.23 17.40 L 12.69 17.40 L 13.16 17.40 L 13.39 17.18 L 13.62 16.98 L 13.85 16.82 L 14.08 16.71 L 14.54 16.71 L 14.77 16.82 L 15.00 16.98 L 15.23 17.18 L 15.47 17.40"/><path d="M 4.46 19.90 L 4.67 19.64 L 4.89 19.41 L 5.10 19.23 L 5.32 19.11 L 5.75 19.11 L 5.97 19.23 L 6.18 19.41 L 6.40 19.64 L 6.61 19.90 L 7.04 19.90 L 7.47 19.90 L 7.91 19.90 L 8.34 19.90 L 8.77 19.90 L 8.98 19.64 L 9.20 19.41 L 9.41 19.23 L 9.63 19.11 L 10.06 19.11 L 10.28 19.23 L 10.49 19.41 L 10.71 19.64 L 10.92 19.90 L 11.35 19.90 L 11.78 19.90 L 12.22 19.90 L 12.65 19.90 L 13.08 19.90 L 13.29 19.64 L 13.51 19.41 L 13.72 19.23 L 13.94 19.11 L 14.37 19.11 L 14.59 19.23 L 14.80 19.41 L 15.02 19.64 L 15.23 19.90 L 15.66 19.90 L 16.09 19.90 L 16.53 19.90 L 16.96 19.90 L 17.39 19.90 L 17.60 19.64 L 17.82 19.41 L 18.03 19.23 L 18.25 19.11 L 18.68 19.11 L 18.90 19.23 L 19.11 19.41 L 19.33 19.64 L 19.54 19.90"/></svg></button>
+      <button type="button" id="open-effects-results" hidden aria-label="Open blast area"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="8.6"/></svg></button>
+      <button type="button" id="open-grid-tester" hidden aria-label="Open grid tester"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.4" r="3.5"/><path d="M12 3.1v6.6M9.1 5.1h5.8M9.4 7.7h5.2M12 9.9v2M4.2 11.9h15.6M4.2 11.9v1.8M12 11.9v1.8M19.8 11.9v1.8M2.2 18.5h4.6M9.7 18.5h4.6M17.2 18.5h4.6"/><rect x="2.2" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="9.7" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="17.2" y="14.3" width="4.6" height="3.4" rx="0.7"/></svg></button>
+    </div>
+    <div class="stage-stack">
+      <aside id="outage-card" class="outage-card" data-map-popup hidden>
+        <button type="button" id="outage-close" aria-label="Close">×</button>
+        <h2 id="outage-title"></h2>
+        <p id="outage-body"></p>
+      </aside>
+      <aside id="hunger-card" class="outage-card" data-map-popup hidden>
+        <button type="button" id="hunger-close" aria-label="Close">×</button>
+        <h2 id="hunger-title"></h2>
+        <p id="hunger-body"></p>
+      </aside>
+      <aside id="conflict-card" class="conflict-card" data-map-popup hidden>
+      <div class="cc-photo-wrap">
+        <img id="cc-photo" alt="" hidden />
+        <button type="button" id="cc-close" aria-label="Close">×</button>
+      </div>
+      <h2 id="cc-title"></h2>
+      <dl class="cc-facts">
+        <div><dt>TYPE</dt><dd id="cc-type"></dd></div>
+        <div><dt>IMPACT ON U.S.</dt><dd id="cc-impact"></dd></div>
+        <div><dt>STATUS</dt><dd><span id="cc-status" class="cc-status"></span></dd></div>
+      </dl>
+      <p id="cc-desc"></p>
+      <a id="cc-more" class="cc-more" href="https://www.cfr.org/global-conflict-tracker" target="_blank" rel="noopener noreferrer">LEARN MORE</a>
+    </aside>
+      <aside id="aircraft-card" class="aircraft-card" data-map-popup hidden>
+      <div class="ac-top">
+        <div>
+          <strong id="ac-flight"></strong>
+          <div class="ac-hex">Hex: <span id="ac-hex"></span></div>
+        </div>
+        <button type="button" id="ac-close" class="pin-card-close" aria-label="Close">×</button>
+      </div>
+      <a id="ac-link" href="#" target="_blank" rel="noreferrer">adsb.lol</a>
+      <img id="ac-photo" alt="" hidden />
+      <p id="ac-credit" hidden></p>
+      <dl id="ac-facts"></dl>
+    </aside>
+    </div>
+    <div class="selected" id="selected" data-map-popup hidden>
+      <button type="button" id="selected-close" class="pin-card-close" aria-label="Close">×</button>
+      <div class="selected-body" id="selected-body"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    <p class="jam-credit" hidden><span class="jam-credit-track">GPS interference from <a href="https://gpsinterference.com/" target="_blank" rel="noreferrer">GPSInterference.com</a> (adsb.lol globe history, ODbL)</span></p>
+    <p class="air-credit" hidden><span class="air-credit-track">Aircraft from <a href="https://www.adsb.lol/docs/open-data/api" target="_blank" rel="noreferrer">adsb.lol</a> (ODbL 1.0)</span></p>
+    <p class="ship-credit" hidden><span class="ship-credit-track">Positions from <a href="https://openwaters.io/ais/#license" target="_blank" rel="noreferrer">Open Waters AIS</a></span></p>
+    <p class="sw-credit" hidden><span class="sw-credit-track"></span></p>
+    <p class="infra-credit" hidden><span class="infra-credit-track"></span></p>
+    <div class="view-settings is-closed" id="view-settings">
+      <div class="view-head">
+        <span>VIEW</span>
+        <button type="button" id="close-view">CLOSE</button>
+      </div>
+      <div class="mode-row" role="group" aria-label="Globe mode">
+        <button type="button" id="mode-3d" class="chip on" aria-pressed="true">3D</button>
+        <button type="button" id="mode-2d" class="chip" aria-pressed="false">2D</button>
+        <button type="button" id="mode-25d" class="chip" aria-pressed="false" title="Columbus View (2.5D tilted flat map)">2.5D</button>
+      </div>
+      <label>
+        <span>MAP</span>
+        <select id="basemap">
+          <option value="natural">Natural Earth II</option>
+          <option value="plain">Plain globe</option>
+          <option value="osm">OpenStreetMap</option>
+          <option value="streets">Street map</option>
+          <option value="satellite" selected>Aerial photo</option>
+          <option value="sentinel">Sentinel-2</option>
+          <option value="marble">Blue Marble</option>
+          <option value="night">Earth at night</option>
+        </select>
+      </label>
+      <label>
+        <span>TERRAIN</span>
+        <select id="terrain">
+          <option value="ellipsoid" selected>Simple (fastest)</option>
+          <option value="elevation">Elevation</option>
+          <option value="world">Cesium World Terrain</option>
+        </select>
+      </label>
+      <span>GRAPHICS</span>
+      <div class="mode-row graphics-row">
+        <button type="button" id="graphics-high" class="chip" aria-pressed="false" title="Cesium World Terrain, sun lighting, water, and the sharpest picture">ALL GRAPHICS</button>
+      </div>
+    </div>
+    <button type="button" id="open-view" class="view-reopen" aria-pressed="false" aria-label="View" title="View"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 19.6 6.2 12 10 4.4 6.2Z"/><path d="M12 7.6 19.6 11.4 12 15.2 4.4 11.4Z"/><path d="M12 12.8 19.6 16.6 12 20.4 4.4 16.6Z"/></svg></button>
+    <button type="button" id="earth-spin" class="earth-spin" aria-pressed="false" aria-label="Rotate Earth" title="Rotate Earth"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11.5" r="7.2"/><ellipse cx="12" cy="11.5" rx="3.3" ry="7.2"/><path d="M5.6 8.3c1.9.8 4.1 1.2 6.4 1.2s4.5-.4 6.4-1.2"/><path d="M3.2 13.8c2.2 2 5.4 3 8.8 3 3.2 0 6.1-.9 8.2-2.6"/><path d="M17.2 13.4l3.3.5-.6 3.2"/></svg></button>
+    <button type="button" id="earth-level" class="earth-level" aria-expanded="false" aria-controls="level-panel" aria-label="Orientation &amp; zoom" title="Orientation &amp; zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ec-ring" cx="12" cy="12" r="9.5"/><path class="ec-tick" d="M12 1.6v2.6"/><path class="ec-n" d="M12 5.2l2.6 6.8h-5.2z"/><path class="ec-s" d="M12 18.8l2.6-6.8h-5.2z"/><circle class="ec-hub" cx="12" cy="12" r="1.1"/></svg></button>
+    <button type="button" id="radius-scope" class="radius-scope" aria-haspopup="true" aria-expanded="false" aria-controls="scope-menu" aria-pressed="false" aria-label="Layer scope: entire map or radius around me" title="Layer scope: entire map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="2.6 2.4"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button>
+    <div class="traffic-dock">
+      <div class="traffic-switch" hidden role="group" aria-label="Which traffic filters">
+        <button type="button" class="on" data-traffic-pane="air" aria-pressed="true">AIR</button>
+        <button type="button" data-traffic-pane="ships" aria-pressed="false">MARITIME</button>
+      </div>
+      <div class="air-filters" id="air-filters" role="group" aria-label="Aircraft traffic">
+        <button type="button" class="on" data-air-filter="all" aria-pressed="true">ALL TRAFFIC</button>
+        <button type="button" data-air-filter="mil" aria-pressed="false">MILITARY ONLY</button>
+        <button type="button" data-air-filter="airliner" aria-pressed="false">AIRLINERS</button>
+        <button type="button" data-air-filter="heli" aria-pressed="false">HELICOPTERS</button>
+        <button type="button" data-air-filter="ground" aria-pressed="false">GROUND</button>
+      </div>
+      <div class="ship-filters" role="group" aria-label="Maritime traffic">
+        <button type="button" data-ship-filter="all" aria-pressed="false">ALL TRAFFIC</button>
+        <button type="button" class="on" data-ship-filter="underway" aria-pressed="true">UNDERWAY</button>
+        <button type="button" data-ship-filter="stopped" aria-pressed="false">STOPPED</button>
+        <button type="button" data-ship-filter="fast" aria-pressed="false">FAST</button>
+        <button type="button" data-ship-filter="cargo" aria-pressed="false">CARGO</button>
+        <button type="button" data-ship-filter="tanker" aria-pressed="false">TANKER</button>
+        <button type="button" data-ship-filter="passenger" aria-pressed="false">PASSENGER</button>
+        <button type="button" data-ship-filter="fishing" aria-pressed="false">FISHING</button>
+      </div>
+    </div>
+    <button type="button" id="air-filters-toggle" class="air-filters-toggle" hidden aria-expanded="false" aria-pressed="false" aria-controls="air-filters" aria-label="Aircraft options" title="Show aircraft options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5v2l7.5-2.3v3.6L8.5 20.3v1.2l3.5-.9 3.5.9v-1.2l-2-1.5v-3.6l7.5 2.3z"/></svg></button>
+    <button type="button" id="street-view" class="street-view" aria-pressed="false" aria-label="Street view" title="Street view"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2"/><path d="M12 7.2v4.4"/><path d="M8 10.2h8"/><path d="M12 11.6 9.4 19"/><path d="M12 11.6 14.6 19"/><path d="M6.5 20.2h11"/></svg></button>
+    <button type="button" id="measure-tape" class="measure-tape" aria-pressed="false" aria-label="Measure distance" title="Measure distance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="2"/><path d="M11 12h10"/><path d="M14.5 10.2v3.6"/><path d="M17.5 10.8v2.4"/><path d="M20.5 10.2v3.6"/></svg></button>
+    <div class="scope-menu" id="scope-menu" role="menu" aria-label="Layer scope" hidden>
+      <p class="scope-title">LAYER SCOPE</p>
+      <button type="button" role="menuitemradio" class="scope-opt" data-scope="entire" aria-checked="true"><b>Entire map</b><span>Layers show all of their pins across the map. This is the default.</span></button>
+      <button type="button" role="menuitemradio" class="scope-opt" data-scope="radius" aria-checked="false"><b>Radius around me</b><span id="scope-radius-sub">Pick 10 to 250 mi around your location. Layers you add stay inside the radius.</span></button>
+      <button type="button" class="scope-open" id="scope-open-panel" hidden>OPEN RADIUS PANEL</button>
+      <p class="scope-note" id="scope-note" role="status" hidden></p>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="gsg-ocean" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#3f6680"/><stop offset=".7" stop-color="#22394d"/><stop offset="1" stop-color="#0f1c27"/></radialGradient><radialGradient id="gsg-limb" cx="38%" cy="32%" r="72%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><symbol id="gs-globe" viewBox="-104 -104 208 208"><circle r="100" fill="url(#gsg-ocean)"/><g fill="none" stroke="#9fd4e2" stroke-opacity=".18" stroke-width="2"><ellipse rx="50" ry="100"/><path d="M0-100V100M-100 0H100"/></g><path d="M-99 -11 -99 14 -95 31 -89 46 -85 53 -82 57 -81 58 -81 59 -80 60 -84 53 -81 53 -83 42 -81 36 -82 32 -90 22 -94 14 -94 7 -97 -2 -98 -19 -99 -15 -98 -21 -99 -16zM-20 -96 -27 -95 -31 -93zM-12 -91 -22 -91 -23 -90 -13 -89zM-32 -90 -38 -85 -41 -84 -42 -85 -47 -79 -40 -82 -42 -80 -39 -81 -36 -84 -29 -88 -30 -89 -27 -90 -29 -90 -27 -90zM-8 -87 -14 -89 -20 -89 -24 -88 -25 -86 -41 -76 -45 -72 -45 -70 -36 -74 -23 -75 -24 -75 -23 -76 -22 -75 -21 -77 -17 -78 -11 -84 -8 -84 -11 -86 -8 -86zM-84 -54 -89 -45 -84 -54 -77 -61 -79 -58 -72 -63 -70 -63 -70 -62 -72 -60 -68 -60 -67 -62 -69 -61 -69 -63 -65 -66 -68 -67 -64 -68 -63 -65 -58 -66 -55 -72 -49 -77 -53 -76 -46 -83 -62 -75 -47 -87 -35 -88 -33 -89 -37 -88 -28 -92 -35 -91 -29 -94 -30 -94 -26 -95 -14 -99 6 -100 2 -100 0 -100 -1 -100 -1 -100 -4 -100 -6 -100 -7 -100 -8 -100 -22 -97 -36 -93 -48 -88 -60 -80 -71 -70 -76 -65 -79 -61 -80 -61 -81 -59zM-28 -69 -30 -68 -28 -66 -23 -67 -23 -69 -28 -71 -29 -70zM-65 -62 -66 -57 -63 -61 -63 -63 -60 -65zM-25 -53 -23 -50 -25 -50 -26 -48 -25 -47 -27 -45 -20 -46 -19 -48 -22 -53 -20 -56 -22 -56 -20 -57 -23 -56zM-29 -52 -31 -49 -30 -48 -28 -49 -25 -52 -26 -53zM-2 -80 -1 -79 1 -81 -2 -82zM18 -82 15 -79 16 -75 20 -74 18 -76zM-7 -20 -6 -23 -10 -23zM12 -99 22 -96 25 -93 31 -91 27 -90 29 -89 27 -87 24 -89 21 -88 25 -82 25 -81 28 -80 26 -79 27 -78 24 -79 31 -75 32 -72 22 -79 24 -76 28 -74 22 -74 24 -72 20 -72 18 -68 16 -70 15 -70 16 -67 15 -67 14 -65 12 -65 13 -64 9 -67 14 -67 13 -69 7 -70 5 -72 -0 -70 -7 -64 -12 -61 -13 -56 -11 -55 -9 -57 -7 -51 -4 -52 -1 -57 -2 -59 -2 -61 3 -66 4 -65 1 -62 1 -58 3 -57 8 -58 3 -56 4 -53 1 -54 1 -50 -0 -49 -9 -49 -10 -51 -9 -54 -11 -53 -12 -48 -16 -48 -21 -44 -24 -44 -24 -42 -27 -43 -25 -38 -26 -35 -36 -35 -39 -25 -36 -24 -35 -22 -30 -23 -27 -26 -25 -29 -22 -30 -21 -32 -17 -32 -14 -34 -6 -26 -5 -23 -4 -27 -2 -26 -9 -33 -8 -36 -1 -29 -1 -26 2 -21 4 -20 4 -21 6 -23 3 -26 5 -26 5 -27 6 -28 8 -26 12 -28 10 -30 13 -37 16 -37 15 -35 17 -34 20 -36 18 -37 22 -39 20 -36 27 -32 27 -31 24 -29 17 -30 12 -28 8 -25 11 -21 17 -20 22 -22 21 -12 18 -11 16 -12 13 -11 2 -14 0 -13 -1 -9 -14 -16 -12 -21 -26 -22 -31 -20 -35 -22 -41 -18 -43 -13 -48 -11 -54 -5 -56 -1 -57 7 -59 9 -58 14 -54 23 -47 30 -42 30 -37 32 -27 31 -24 34 -20 34 -18 36 -19 43 -14 50 -11 58 -14 65 -14 68 -9 73 -7 79 -3 84 -2 86 -1 86 8 85 15 82 19 79 20 77 24 74 24 69 33 63 34 61 34 56 32 49 35 44 46 31 50 21 51 17 41 21 38 20 39 18 32 14 28 9 27 4 25 2 19 -9 21 -6 22 -9 22 -7 37 11 39 18 47 14 55 7 58 2 59 -4 55 -6 53 -10 51 -5 48 -4 47 -7 47 -5 43 -9 41 -13 42 -14 49 -9 53 -11 55 -9 60 -10 65 -13 72 -7 74 -9 84 10 85 5 84 -5 87 -23 92 -14 93 -17 94 -16 99 2 96 -14 99 -10 98 -18 94 -28 92 -39 85 -53 74 -66 79 -61 77 -64 65 -76 51 -86 52 -84 38 -92 39 -92 32 -95 27 -96 31 -95 35 -94 32 -95 31 -95 29 -96 25 -97 20 -98zM99 6 97 1 96 2 99 13zM86 11 87 8 85 5 85 8zM46 58 40 62 39 67 37 70 37 73 39 74 42 71 49 59 48 55z" fill="#7fa894" stroke="#b9dccb" stroke-width="2" stroke-linejoin="round"/><circle r="100" fill="url(#gsg-limb)"/><circle r="100" fill="none" stroke="#9fd4e2" stroke-width="5"/></symbol></defs></svg>
+    <div class="level-panel" id="level-panel" role="dialog" aria-label="Reset orientation (north up, level)" hidden>
+      <button type="button" id="level-panel-close" aria-label="Close heading and tilt" title="Close heading and tilt">×</button>
+      <label class="level-row" for="level-heading">
+        <span>HEADING</span>
+        <input type="range" id="level-heading" min="0" max="360" step="1" value="0" aria-label="Heading, 0 to 360 degrees, north at 0" />
+        <output id="level-heading-val" for="level-heading">0° N</output>
+      </label>
+      <label class="level-row" for="level-tilt">
+        <span>TILT</span>
+        <input type="range" id="level-tilt" min="0" max="90" step="0.5" value="0" aria-label="Tilt, straight down to horizon" />
+        <output id="level-tilt-val" for="level-tilt">Down</output>
+      </label>
+      <div class="level-rotate">
+        <button type="button" id="level-ccw" class="level-tool" aria-label="Rotate counter-clockwise" title="Rotate counter-clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="26"><use href="#gs-globe" x="8" y="10" width="32" height="32"/><image class="gs-globe-live" x="8" y="10" width="32" height="32" href="" visibility="hidden"/></g><g transform="matrix(-1 0 0 1 48 0)"><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></g></svg></button>
+        <button type="button" id="level-cw" class="level-tool" aria-label="Rotate clockwise" title="Rotate clockwise"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="26"><use href="#gs-globe" x="8" y="10" width="32" height="32"/><image class="gs-globe-live" x="8" y="10" width="32" height="32" href="" visibility="hidden"/></g><path class="rg-arrow" d="M7 16A20 20 0 0 1 38 8"/><path class="rg-head" d="M45 7l-4 10-7-7z"/></svg></button>
+      </div>
+      <div class="level-lower">
+      <div class="level-pad" role="group" aria-label="Turn and tilt in 10 degree steps">
+        <span></span>
+        <button type="button" id="level-pan-n" class="level-tool level-pan-globe" aria-label="Tilt up 10 degrees" title="Tilt up 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 9l6-6 6 6"/></svg><span class="level-pan-deg" id="level-pan-n-deg">+10°</span></button>
+        <span></span>
+        <button type="button" id="level-pan-w" class="level-tool level-pan-globe" aria-label="Turn left 10 degrees" title="Turn left 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M9 18l-6 6 6 6"/></svg><span class="level-pan-deg" id="level-pan-w-deg">−10°</span></button>
+        <span class="level-pad-hub" aria-hidden="true"></span>
+        <button type="button" id="level-pan-e" class="level-tool level-pan-globe" aria-label="Turn right 10 degrees" title="Turn right 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M39 18l6 6-6 6"/></svg><span class="level-pan-deg" id="level-pan-e-deg">+10°</span></button>
+        <span></span>
+        <button type="button" id="level-pan-s" class="level-tool level-pan-globe" aria-label="Tilt down 10 degrees" title="Tilt down 10°"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="gs-globe-rot" data-cx="24" data-cy="24"><use href="#gs-globe" x="11" y="11" width="26" height="26"/><image class="gs-globe-live" x="11" y="11" width="26" height="26" href="" visibility="hidden"/></g><path class="rg-chev" d="M18 39l6 6 6-6"/></svg><span class="level-pan-deg" id="level-pan-s-deg">−10°</span></button>
+        <span></span>
+      </div>
+      <div class="level-zoom-col" role="group" aria-label="Zoom">
+        <button type="button" id="level-zoom-in" class="level-zoom-end" aria-label="Zoom in" title="Zoom in">IN <span aria-hidden="true">+</span></button>
+        <div class="level-zoom-track">
+          <input type="range" id="level-zoom-range" min="0" max="100" step="0.1" value="0" aria-orientation="vertical" aria-label="Zoom, out to the whole globe or in close" />
+        </div>
+        <button type="button" id="level-zoom-out" class="level-zoom-end" aria-label="Zoom out" title="Zoom out">OUT <span aria-hidden="true">−</span></button>
+      </div>
+      </div>
+      <button type="button" id="level-reset" class="level-reset" aria-label="Reset orientation (north up, level)" title="Reset orientation (north up, level)">Reset Orientation</button>
+    </div>
+    <button type="button" id="earth-zoom" class="earth-zoom" aria-expanded="false" aria-controls="zoom-slider" aria-label="Zoom controls" title="Zoom controls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25"/><path d="M15.2 15.2L20.3 20.3"/></svg></button>
+    <div class="zoom-slider" id="zoom-slider" hidden>
+      <button type="button" id="zoom-slider-close" aria-label="Close zoom slider" title="Close zoom slider">×</button>
+      <button type="button" id="zoom-slider-in" class="zoom-end" aria-label="Zoom all the way in" title="Zoom all the way in"><span>IN</span><span aria-hidden="true">+</span></button>
+      <div class="zoom-slider-track">
+        <input type="range" id="zoom-slider-range" min="0" max="100" step="0.1" value="0" aria-orientation="vertical" aria-label="Zoom level" />
+      </div>
+      <button type="button" id="zoom-slider-out" class="zoom-end" aria-label="Zoom all the way out" title="Zoom all the way out"><span>OUT</span><span aria-hidden="true">−</span></button>
+    </div>
+    <button type="button" id="open-grid-results" class="grid-results-open" hidden>VIEW GRID RESULTS</button>
+  </main>
+
+  <aside class="feed-col">
+    <button type="button" class="drawer-close" id="close-list">CLOSE</button>
+    <div class="rail-head">
+      <span id="feed-title">LIST</span>
+      <div class="toggles" id="feed-mode">
+        <button type="button" class="chip on" data-feed="outages">OUTAGES</button>
+        <button type="button" class="chip" data-feed="stream">SCANNERS</button>
+        <button type="button" class="chip" data-feed="conflicts">TRACKER</button>
+        <button type="button" class="chip" data-feed="hunger">HUNGER</button>
+        <button type="button" class="chip" data-feed="airemerg">EMERGENCIES</button>
+        <button type="button" class="chip" data-feed="aircraft">AIRCRAFT</button>
+      </div>
+    </div>
+    <div id="outages-pane">
+      <p class="layer-credit" id="outage-credit">US pins are counties from utilities that report to DOE/ORNL ODIN, not every US outage. poweroutage.us requires a key. massoutage.com, poweroutagetracker.com, and outagemap.org do not publish a public coordinate feed.</p>
+      <label class="sdr-filter-wrap">
+        <input id="outage-filter" type="search" placeholder="Place, region, or utility" autocomplete="off" />
+      </label>
+      <div class="feed" id="outage-list"></div>
+    </div>
+    <div id="stream-pane" hidden>
+      <p class="layer-credit">Live scanners from OpenMHz. A pin opens their player here.</p>
+      <label class="sdr-filter-wrap">
+        <input id="stream-filter" type="search" placeholder="System, city, or state" autocomplete="off" />
+      </label>
+      <div class="feed" id="stream-list"></div>
+    </div>
+    <div id="hunger-pane" hidden>
+      <p class="layer-credit" id="hunger-credit">Prevalence of undernourishment from the <a href="https://www.fao.org/interactive/hunger-map/en/" target="_blank" rel="noopener noreferrer">FAO Hunger Map</a>. Countries marked as no data are not pinned.</p>
+      <label class="sdr-filter-wrap">
+        <input id="hunger-filter" type="search" placeholder="Country or region" autocomplete="off" />
+      </label>
+      <div class="feed" id="hunger-list"></div>
+    </div>
+    <div id="conflicts-pane" hidden>
+      <p class="layer-credit" id="conflict-credit"></p>
+      <label class="sdr-filter-wrap">
+        <input id="conflict-filter" type="search" placeholder="Conflict, region, or status" autocomplete="off" />
+      </label>
+      <div class="feed" id="conflict-list"></div>
+    </div>
+    <div id="aircraft-pane" hidden>
+      <p class="layer-credit">Live aircraft from adsb.lol, ODbL 1.0. Wind is shown when the feed reports it. A row opens that aircraft.</p>
+      <label class="sdr-filter-wrap">
+        <input id="aircraft-filter" type="search" placeholder="Callsign, hex, or type" autocomplete="off" />
+      </label>
+      <div class="feed" id="aircraft-list"></div>
+    </div>
+    <div id="airemerg-pane" hidden>
+      <p class="layer-credit">Squawk 7500 is unlawful interference, 7600 is radio failure, and 7700 is a general emergency. Aircraft positions. adsb.lol, ODbL 1.0. This list is not an official alert.</p>
+      <label class="sdr-filter-wrap">
+        <input id="airemerg-filter" type="search" placeholder="Callsign, squawk, or hex" autocomplete="off" />
+      </label>
+      <div class="feed" id="airemerg-list"></div>
+    </div>
+    <div id="returns-pane" hidden>
+      <div class="rail-head sub">
+        <span>LIVE RETURNS</span>
+        <div class="toggles">
+          <button type="button" class="chip on" data-filter="all">ALL</button>
+          <button type="button" class="chip" data-filter="down">DOWN</button>
+          <button type="button" class="chip" data-filter="up">UP</button>
+        </div>
+      </div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </aside>
+
+  <footer class="hud-bot">
+    <div id="mobile-pick" class="mobile-pick" hidden></div>
+    <div class="legend">
+      <button type="button" class="layer" data-layer-toggle="outages" aria-pressed="false"><span class="swatch outage"></span> POWER OUTAGES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="ukout" aria-pressed="false"><span class="swatch outage"></span> UNITED KINGDOM POWER OUTAGES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="caout" aria-pressed="false"><span class="swatch outage"></span> CANADA POWER OUTAGES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="auout" aria-pressed="false"><span class="swatch outage"></span> AUSTRALIA POWER OUTAGES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="stream" aria-pressed="false"><span class="swatch stream"></span> SCANNERS <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="jamming" aria-pressed="false"><span class="swatch jam"></span> GLOBAL JAMMED GPS SIGNALS <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="aircraft" aria-pressed="false"><span class="swatch air"></span> LIVE AIR TRAFFIC <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="airemerg" aria-pressed="false"><span class="swatch airemerg"></span> AIRCRAFT EMERGENCIES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="ships" aria-pressed="false"><span class="swatch ais"></span> GLOBAL MARITIME TRAFFIC <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="conflicts" aria-pressed="false"><span class="swatch war"></span> GLOBAL CONFLICT TRACKER <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="hunger" aria-pressed="false"><span class="swatch hunger"></span> GLOBAL HUNGER <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="mesh" aria-pressed="false"><span class="swatch mesh"></span> GLOBAL MESH NODES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="disease" aria-pressed="false"><span class="swatch disease"></span> GLOBAL DISEASE OUTBREAK <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="animal" aria-pressed="false"><span class="swatch animal"></span> GLOBAL ANIMAL DISEASE OUTBREAK <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="amfm" aria-pressed="false"><span class="swatch amfm"></span> GLOBAL AM FM TOWERS <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="effects" aria-pressed="false"><svg class="nuke-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M 5.01 10.74 L 4.75 10.63 L 4.51 10.51 L 4.29 10.37 L 4.11 10.21 L 3.97 10.03 L 3.86 9.74 L 3.88 9.43 L 3.95 9.21 L 4.07 9.00 L 4.23 8.80 L 4.42 8.60 L 4.56 8.42 L 4.57 8.14 L 4.59 7.87 L 4.62 7.60 L 4.67 7.33 L 4.73 7.06 L 4.80 6.79 L 4.88 6.53 L 4.98 6.27 L 4.89 5.94 L 4.80 5.69 L 4.74 5.44 L 4.73 5.09 L 4.82 4.78 L 4.94 4.61 L 5.11 4.47 L 5.32 4.36 L 5.56 4.28 L 5.82 4.23 L 6.11 4.20 L 6.34 4.15 L 6.55 3.94 L 6.76 3.75 L 6.98 3.56 L 7.21 3.38 L 7.45 3.21 L 7.69 3.04 L 7.95 2.89 L 8.21 2.74 L 8.33 2.55 L 8.42 2.28 L 8.53 2.04 L 8.67 1.82 L 8.83 1.64 L 9.02 1.51 L 9.23 1.42 L 9.57 1.39 L 9.81 1.44 L 10.06 1.53 L 10.31 1.66 L 10.56 1.81 L 10.78 1.91 L 11.08 1.87 L 11.39 1.84 L 11.69 1.82 L 12.00 1.82 L 12.31 1.82 L 12.61 1.84 L 12.92 1.87 L 13.22 1.91 L 13.44 1.81 L 13.69 1.66 L 13.94 1.53 L 14.19 1.44 L 14.43 1.39 L 14.77 1.42 L 14.98 1.51 L 15.17 1.64 L 15.33 1.82 L 15.47 2.04 L 15.58 2.28 L 15.67 2.55 L 15.79 2.74 L 16.05 2.89 L 16.31 3.04 L 16.55 3.21 L 16.79 3.38 L 17.02 3.56 L 17.24 3.75 L 17.45 3.94 L 17.66 4.15 L 17.89 4.20 L 18.18 4.23 L 18.44 4.28 L 18.68 4.36 L 18.89 4.47 L 19.06 4.61 L 19.18 4.78 L 19.27 5.09 L 19.26 5.44 L 19.20 5.69 L 19.11 5.94 L 19.00 6.18 L 19.09 6.44 L 19.17 6.71 L 19.25 6.97 L 19.31 7.24 L 19.36 7.51 L 19.40 7.78 L 19.43 8.05 L 19.44 8.33 L 19.58 8.60 L 19.77 8.80 L 19.93 9.00 L 20.05 9.21 L 20.12 9.43 L 20.14 9.74 L 20.03 10.03 L 19.89 10.21 L 19.71 10.37 L 19.49 10.51 L 19.25 10.63 L 18.99 10.74 L 18.70 10.67 L 18.41 10.59 L 18.12 10.52 L 17.83 10.45 L 17.54 10.37 L 17.24 10.30 L 16.95 10.24 L 16.66 10.17 L 16.37 10.11 L 16.08 10.05 L 15.79 9.99 L 15.50 9.93 L 15.20 9.88 L 14.91 9.83 L 14.62 9.79 L 14.33 9.75 L 14.04 9.72 L 13.75 9.69 L 13.46 9.66 L 13.17 9.64 L 12.87 9.62 L 12.58 9.61 L 12.29 9.60 L 12.00 9.60 L 11.71 9.60 L 11.42 9.61 L 11.13 9.62 L 10.83 9.64 L 10.54 9.66 L 10.25 9.69 L 9.96 9.72 L 9.67 9.75 L 9.38 9.79 L 9.09 9.83 L 8.80 9.88 L 8.50 9.93 L 8.21 9.99 L 7.92 10.05 L 7.63 10.11 L 7.34 10.17 L 7.05 10.24 L 6.76 10.30 L 6.46 10.37 L 6.17 10.45 L 5.88 10.52 L 5.59 10.59 L 5.30 10.67 Z"/><path d="M11.08 9.75 V16.57"/><path d="M12.92 9.75 V16.57"/><path d="M 8.53 17.40 L 8.77 17.18 L 9.00 16.98 L 9.23 16.82 L 9.46 16.71 L 9.92 16.71 L 10.15 16.82 L 10.38 16.98 L 10.61 17.18 L 10.84 17.40 L 11.31 17.40 L 11.77 17.40 L 12.23 17.40 L 12.69 17.40 L 13.16 17.40 L 13.39 17.18 L 13.62 16.98 L 13.85 16.82 L 14.08 16.71 L 14.54 16.71 L 14.77 16.82 L 15.00 16.98 L 15.23 17.18 L 15.47 17.40"/><path d="M 4.46 19.90 L 4.67 19.64 L 4.89 19.41 L 5.10 19.23 L 5.32 19.11 L 5.75 19.11 L 5.97 19.23 L 6.18 19.41 L 6.40 19.64 L 6.61 19.90 L 7.04 19.90 L 7.47 19.90 L 7.91 19.90 L 8.34 19.90 L 8.77 19.90 L 8.98 19.64 L 9.20 19.41 L 9.41 19.23 L 9.63 19.11 L 10.06 19.11 L 10.28 19.23 L 10.49 19.41 L 10.71 19.64 L 10.92 19.90 L 11.35 19.90 L 11.78 19.90 L 12.22 19.90 L 12.65 19.90 L 13.08 19.90 L 13.29 19.64 L 13.51 19.41 L 13.72 19.23 L 13.94 19.11 L 14.37 19.11 L 14.59 19.23 L 14.80 19.41 L 15.02 19.64 L 15.23 19.90 L 15.66 19.90 L 16.09 19.90 L 16.53 19.90 L 16.96 19.90 L 17.39 19.90 L 17.60 19.64 L 17.82 19.41 L 18.03 19.23 L 18.25 19.11 L 18.68 19.11 L 18.90 19.23 L 19.11 19.41 L 19.33 19.64 L 19.54 19.90"/></svg> NUKE SIMULATOR <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="daynight" aria-pressed="false"><span class="swatch daynight"></span> DAY / NIGHT <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="sky" aria-pressed="false"><span class="swatch sky"></span> SUN MOON AND STARS <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="sats" aria-pressed="false"><span class="swatch sats"></span> SATELLITES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="quakes" aria-pressed="false"><span class="swatch quakes"></span> GLOBAL EARTHQUAKES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="uspop" aria-pressed="false"><span class="swatch uspop"></span> UNITED STATES <span class="switch" aria-hidden="true"></span></button>
+      <button type="button" class="layer" data-layer-toggle="worldpop" aria-pressed="false"><span class="swatch worldpop"></span> GLOBAL <span class="switch" aria-hidden="true"></span></button>
+    </div>
+    <div id="status-line"><span id="status-track"></span></div>
+  </footer>
+
+  <div id="sdr-listen" data-map-popup hidden>
+    <div class="sdr-bar">
+      <button type="button" id="sdr-back">BACK TO GLOBE</button>
+      <div class="sdr-heading">
+        <strong id="sdr-title"></strong>
+        <span id="sdr-meta"></span>
+      </div>
+      <a id="sdr-pop" href="#" target="_blank" rel="noopener noreferrer">OPEN IN WINDOW</a>
+    </div>
+    <iframe id="sdr-frame" title="Pinned page" referrerpolicy="no-referrer" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-pointer-lock"></iframe>
+    <div id="sdr-direct" class="sdr-direct" hidden>
+      <p>This radio has to open from your browser so the station sees your connection. The secure map cannot draw it inside the page.</p>
+      <a id="sdr-listen-now" class="sdr-listen-now" href="#" target="_blank" rel="noopener noreferrer">LISTEN</a>
+    </div>
+  </div>
+
+  <div id="grid-results" class="grid-results" hidden>
+    <div class="grid-results-bar">
+      <span>GRID RESULTS</span>
+      <button type="button" id="close-grid-results">CLOSE</button>
+    </div>
+    <div id="grid-results-body" class="grid-results-body"></div>
+  </div>
+
+
+  <script src="/geocoder.js?v=sb20261215a"></script>
+
+
+  <script src="/nearby.js?v=sb20261215a"></script>
+
+
+  <script src="/scope.js?v=sb20261215a"></script>
+
+
+  <script src="/map-link.js?v=sb20261215a"></script>
+
+
+  <script src="/welcome.js?v=sb20261215a"></script>
+  <script src="/measure.js?v=sb20261215a"></script>
+  <script src="/street.js?v=sb20261215a"></script>
+  <script src="/cesium.js?v=sb20261215a"></script>
+  <script src="/layer-sort.js?v=sb20261215a"></script>
+</body>
+</html>
