@@ -17,7 +17,7 @@
  */
 (function () {
   "use strict";
-  var V = "ng20261215d";
+  var V = "ng20261215e";
   var C = window.Cesium;
   var R = 6378137;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -92,7 +92,7 @@
   // ---------------------------------------------------------------- state
   var TESTS = {};      // key -> definition
   var ORDER = [];
-  var state = { minimized: false, active: null, ds: null, card: null, viewer: null, heldClock: false, click: null, cleanups: [] };
+  var state = { minimized: false, active: null, bg: [], ds: null, card: null, viewer: null, heldClock: false, click: null, cleanups: [] };
 
   function flatActive() {
     try { return !!(window.GsaFlatEarth && window.GsaFlatEarth.isActive && window.GsaFlatEarth.isActive()); }
@@ -285,6 +285,9 @@
     close.title = "Close test";
     close.addEventListener("click", function () {
       var k = state.active;
+      // Gleason 1892 and the 1943 Air Map: X only closes the card. The overlay and its
+      // toggle stay on; only switching the toggle off removes the overlay.
+      if (k === "fe-gleason" || k === "fe-airmap") { card.hidden = true; return; }
       if (k && window.GsaFlatLayers && window.GsaFlatLayers.turnedOff) window.GsaFlatLayers.turnedOff(k);
       stopTest();
     });
@@ -413,14 +416,45 @@
     var b = document.querySelector('[data-layer-toggle="' + key + '"]');
     return !!(b && b.getAttribute("aria-pressed") === "true");
   }
+  // Gleason 1892 and the 1943 Air Map are map overlays: another Flat Earth test can be
+  // turned on while one is showing, and the overlay stays until its own toggle is off.
+  var OVERLAYS = { "fe-gleason": true, "fe-airmap": true };
+  function isOverlay(k) { return !!(k && OVERLAYS[k]); }
+  function overlayOn(k) { return state.active === k || state.bg.indexOf(k) >= 0; }
   function startTest(key) {
     var T = TESTS[key];
     if (!T || !flatActive()) return;
     if (state.active === key) return;
+    if (state.bg.indexOf(key) >= 0) {
+      // The kept overlay is turned on again: it takes the card back.
+      state.bg.splice(state.bg.indexOf(key), 1);
+    }
     if (state.active) {
       var prev = state.active;
-      stopTest();
-      if (layerOn(prev) && window.GsaMap && window.GsaMap.setLayer) window.GsaMap.setLayer(prev, false, { fly: false });
+      if (isOverlay(prev) && !isOverlay(key) && layerOn(prev)) {
+        // Keep the overlay on the disc; only its card gives way to the new test.
+        state.active = null;
+        offTap();
+        state.bg.push(prev);
+        prev = null;
+      } else {
+        stopTest();
+      }
+      if (isOverlay(key)) {
+        // One map overlay at a time: the other overlay goes off.
+        state.bg.slice().forEach(function (k) {
+          state.bg.splice(state.bg.indexOf(k), 1);
+          try { if (TESTS[k] && TESTS[k].stop) TESTS[k].stop(api); } catch (e) { /* ignore */ }
+          if (layerOn(k) && window.GsaMap && window.GsaMap.setLayer) window.GsaMap.setLayer(k, false, { fly: false });
+        });
+      }
+      if (prev && layerOn(prev) && window.GsaMap && window.GsaMap.setLayer) window.GsaMap.setLayer(prev, false, { fly: false });
+    } else if (isOverlay(key)) {
+      state.bg.slice().forEach(function (k) {
+        state.bg.splice(state.bg.indexOf(k), 1);
+        try { if (TESTS[k] && TESTS[k].stop) TESTS[k].stop(api); } catch (e) { /* ignore */ }
+        if (layerOn(k) && window.GsaMap && window.GsaMap.setLayer) window.GsaMap.setLayer(k, false, { fly: false });
+      });
     }
     // Seasons keeps its own panel and clock; a test replaces it so the two panels
     // and clocks do not overlap.
@@ -450,7 +484,14 @@
     if (window.GsaFlatLayers && window.GsaFlatLayers.register) {
       window.GsaFlatLayers.register(key, {
         on: function () { startTest(key); },
-        off: function () { if (state.active === key) stopTest(); }
+        off: function () {
+          if (state.active === key) stopTest();
+          var bi = state.bg.indexOf(key);
+          if (bi >= 0) { // a kept overlay switched off: remove it, leave the active test alone
+            state.bg.splice(bi, 1);
+            try { if (TESTS[key].stop) TESTS[key].stop(api); } catch (e) { /* ignore */ }
+          }
+        }
       });
     }
   }
@@ -460,6 +501,13 @@
     clearControls: clearControls, setClock: setClock, onTap: onTap,
     redraw: function () { clearDrawing(); },
     focus: focus,
+    // Whole disc in view, centred (used by the Gleason and 1943 Air Map overlays).
+    frameDisc: function () {
+      var v = viewer();
+      if (!v || !flatActive()) return;
+      try { if (window.FlatEarth && window.FlatEarth.frameDisc) window.FlatEarth.frameDisc(v); } catch (e) { /* optional */ }
+      v.scene.requestRender();
+    },
     geom: { aeqd: aeqd, aeqdInv: aeqdInv, flatDistance: flatDistance, globeDistance: globeDistance, flatLine: flatLine },
     fmt: { km: fmtKm, mi: fmtMi, dist: fmtDist, deg: fmtDeg, lat: fmtLat },
     colors: COLORS
@@ -470,6 +518,9 @@
     register: register,
     api: api,
     active: function () { return state.active; },
+    // True while an overlay's toggle is on, even if another test has taken the card.
+    overlayWanted: function (k) { return overlayOn(k) || layerOn(k); },
+    kept: function () { return state.bg.slice(); },
     keys: function () { return ORDER.slice(); }
   };
 })();

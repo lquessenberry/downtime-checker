@@ -997,6 +997,33 @@
     }
     return seen;
   }
+  // Gleason 1892 / 1943 Air Map overlays are translucent meshes in S.layer, which sits
+  // above the pin, billboard, label and point collections, so at full opacity they hid
+  // other layers' pins and the search / location pin. While flat, keep those marker
+  // collections above S.layer (still below nothing else that matters: they end on top).
+  function markersAboveDisc() {
+    var C = S.C, P = S.viewer.scene.primitives;
+    if (!S.layer) return;
+    var li = -1, i, p;
+    for (i = 0; i < P.length; i++) if (P.get(i) === S.layer) { li = i; break; }
+    if (li < 0) return;
+    var isMarker = function (q) {
+      return !!q && !q.__gsFlatOwn && (q instanceof C.BillboardCollection || q instanceof C.LabelCollection || q instanceof C.PointPrimitiveCollection || q instanceof C.PrimitiveCollection);
+    };
+    // Wanted order, bottom to top: basemap tile meshes, S.layer (overlays), markers.
+    // Basemap tiles load later and are appended at the end, so check both sides.
+    var ok = true, mv = [];
+    for (i = 0; i < P.length; i++) {
+      p = P.get(i);
+      if (i === li) continue;
+      if (isMarker(p)) { mv.push(p); if (i < li) ok = false; }
+      else if (i > li) ok = false; // a basemap tile (or disc chrome) above the overlays
+    }
+    if (ok || !mv.length) return;
+    P.raiseToTop(S.layer);
+    for (i = 0; i < mv.length; i++) P.raiseToTop(mv[i]);
+  }
+
   function tick() {
     if (!S.active) return;
     try {
@@ -1012,6 +1039,7 @@
       densifyCollections(scene.primitives, 0);
       syncNight();
       syncImagery();
+      markersAboveDisc();
       S.stats.hiddenPrimitives = 0; S.stats.hiddenKinds = [];
       S.hidden.forEach(function (rec, p) { if (!rec.built) { S.stats.hiddenPrimitives++; S.stats.hiddenKinds.push(rawName(p)); } });
       scene.requestRender();
