@@ -18,22 +18,24 @@
   <meta name="apple-mobile-web-app-title" content="No Globe" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=ng20261215a" />
-  <link rel="stylesheet" href="/extra-layers.css?v=ng20261215a" />
-  <link rel="stylesheet" href="/flat-earth.css?v=ng20261215a" />
-  <link rel="stylesheet" href="/layer-labels.css?v=ng20261215a" />
-  <link rel="stylesheet" href="/noglobe.css?v=ng20261215a" />
+  <link rel="stylesheet" href="/cesium.css?v=ng20261215b" />
+  <link rel="stylesheet" href="/street-mapillary.css?v=ng20261215b" />
+  <link rel="stylesheet" href="/extra-layers.css?v=ng20261215b" />
+  <link rel="stylesheet" href="/flat-earth.css?v=ng20261215b" />
+  <link rel="stylesheet" href="/layer-labels.css?v=ng20261215b" />
+  <link rel="stylesheet" href="/noglobe.css?v=ng20261215b" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
   </script>
   <script src="/vendor/cesium/Cesium.js"></script>
+  <script src="/cesium-ion-config.js?v=ng20261215b"></script>
 </head>
 <body>
   <header class="hud-top">
     <div class="brand">
       <div class="pulse-dot" id="link-dot"></div>
       <div>
-        <h1><span class="brand-line">No Globe</span><span class="brand-app">noglobe.app</span></h1>
+        <h1><span class="brand-line">No Globe</span></h1>
         <p class="tag">CESIUM // FLAT EARTH MAP</p>
       </div>
     </div>
@@ -429,7 +431,7 @@
   <aside class="feed-col">
     <button type="button" class="drawer-close" id="close-list">CLOSE</button>
     <div class="rail-head">
-      <span id="feed-title">POWER OUTAGES</span>
+      <span id="feed-title">LIST</span>
       <div class="toggles" id="feed-mode">
         <button type="button" class="chip on" data-feed="outages">OUTAGES</button>
         <button type="button" class="chip" data-feed="stream">SCANNERS</button>
@@ -520,7 +522,7 @@
       <button type="button" class="layer" data-layer-toggle="uspop" aria-pressed="false"><span class="swatch uspop"></span> UNITED STATES <span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="layer" data-layer-toggle="worldpop" aria-pressed="false"><span class="swatch worldpop"></span> GLOBAL <span class="switch" aria-hidden="true"></span></button>
     </div>
-    <div id="status-line"><span id="status-track">noglobe.app</span></div>
+    <div id="status-line"><span id="status-track"></span></div>
   </footer>
 
   <div id="sdr-listen" data-map-popup hidden>
@@ -548,11 +550,24 @@
   </div>
 
 
-  <script src="/welcome.js?v=ng20261215a"></script>
-  <script src="/measure.js?v=ng20261215a"></script>
-  <script src="/flat-earth-boot.js?v=ng20261215a"></script>
-  <script src="/cesium.js?v=ng20261215a"></script>
-  <script src="/noglobe.js?v=ng20261215a"></script>
-  <script src="/layer-sort.js?v=ng20261215a"></script>
+  <script src="/geocoder.js?v=ng20261215b"></script>
+
+
+  <script src="/nearby.js?v=ng20261215b"></script>
+
+
+  <script src="/scope.js?v=ng20261215b"></script>
+
+
+  <script src="/map-link.js?v=ng20261215b"></script>
+
+
+  <script src="/welcome.js?v=ng20261215b"></script>
+  <script src="/measure.js?v=ng20261215b"></script>
+  <script src="/flat-earth-boot.js?v=ng20261215b"></script>
+  <script src="/street.js?v=ng20261215b"></script>
+  <script src="/cesium.js?v=ng20261215b"></script>
+  <script src="/noglobe.js?v=ng20261215b"></script>
+  <script src="/layer-sort.js?v=ng20261215b"></script>
 </body>
 </html>
