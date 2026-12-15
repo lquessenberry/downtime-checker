@@ -67,6 +67,11 @@ const state = {
   layers: {
     // FLAT EARTH category (flat-earth-boot.js): flat-only layers, off by default.
     seasons: false,
+    // FLAT EARTH TESTS (flat-earth-tests.js): flat-only layers, off by default.
+    "fe-eratosthenes": false,
+    "fe-bedford": false,
+    "fe-polaris": false,
+    "fe-south-flights": false,
     outages: false,
     ukout: false,
     caout: false,
@@ -4169,6 +4174,10 @@ function kickRender() {
 }
 
 const LAYER_LABEL = {
+  "fe-eratosthenes": "ERATOSTHENES SHADOWS",
+  "fe-bedford": "BEDFORD LEVEL",
+  "fe-polaris": "POLARIS ALTITUDE",
+  "fe-south-flights": "SOUTHERN FLIGHT TIMES",
   outages: "POWER OUTAGES",
   ukout: "UNITED KINGDOM POWER OUTAGES",
   caout: "CANADA POWER OUTAGES",
