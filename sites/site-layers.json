@@ -12,5 +12,858 @@
    "name": "BIGFOOT SIGHTINGS",
    "attrs": "data-layer-toggle=bigfoot"
   }
+ ],
+ "globalsims": [
+  {
+   "group": "simulators",
+   "name": "ASTEROID SIMULATOR",
+   "attrs": "data-sim-toggle=asteroid"
+  },
+  {
+   "group": "simulators",
+   "name": "CHEMICAL & BIOLOGICAL WEAPONS SIMULATOR",
+   "attrs": "data-sim-toggle=chembio"
+  },
+  {
+   "group": "simulators",
+   "name": "DAM BREAK",
+   "attrs": "data-sim-toggle=dambreak"
+  },
+  {
+   "group": "simulators",
+   "name": "DISEASE SIMULATOR",
+   "attrs": "data-sim-toggle=disease"
+  },
+  {
+   "group": "simulators",
+   "name": "EARTHQUAKE SIMULATOR",
+   "attrs": "data-sim-toggle=earthquake"
+  },
+  {
+   "group": "simulators",
+   "name": "FLOOD & SEA-LEVEL RISE",
+   "attrs": "data-sim-toggle=flood"
+  },
+  {
+   "group": "simulators",
+   "name": "HURRICANE SIMULATOR",
+   "attrs": "data-sim-toggle=hurricane"
+  },
+  {
+   "group": "simulators",
+   "name": "NUKE SIMULATOR",
+   "attrs": "data-layer-toggle=effects"
+  },
+  {
+   "group": "simulators",
+   "name": "TORNADO SIMULATOR",
+   "attrs": "data-sim-toggle=tornado"
+  },
+  {
+   "group": "simulators",
+   "name": "VOLCANO SIMULATOR",
+   "attrs": "data-sim-toggle=volcano"
+  },
+  {
+   "group": "simulators",
+   "name": "WILDFIRE SIMULATOR",
+   "attrs": "data-sim-toggle=wildfire"
+  }
+ ],
+ "globalwarhistory": [
+  {
+   "group": "history-archaeology",
+   "name": "American Civil War Part 1 (1861-1863)",
+   "attrs": "data-xl-toggle=cp-american-civil-war-part-1 data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "American Civil War Part 2 (1863-1865)",
+   "attrs": "data-xl-toggle=cp-american-civil-war-part-2 data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "American Revolution Battle Sites",
+   "attrs": "data-xl-toggle=cp-american-revolution-battle-sites data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Campaigns of Alexander the Great",
+   "attrs": "data-xl-toggle=cp-campaigns-of-alexander-the-great data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Eastern Front",
+   "attrs": "data-xl-toggle=eastfront data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Korean War",
+   "attrs": "data-xl-toggle=koreawar data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Napoleonic Wars",
+   "attrs": "data-xl-toggle=napoleonic data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Vietnam War",
+   "attrs": "data-xl-toggle=vietnamwar data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Western Front 1914-1918",
+   "attrs": "data-xl-toggle=westfront data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "WWII Battles: The Western Front (1939-1945)",
+   "attrs": "data-xl-toggle=cp-wwii-western-front-battles data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "conflict-military",
+   "name": "Fortress Russia: Air Defence and SAM Sites",
+   "attrs": "data-xl-toggle=cp-fortress-russia-air-defence data-xl-sub=Radar, Air Defense & Drones"
+  },
+  {
+   "group": "conflict-military",
+   "name": "GLOBAL CONFLICT TRACKER",
+   "attrs": "data-layer-toggle=conflicts"
+  },
+  {
+   "group": "conflict-military",
+   "name": "Global Five Eyes STONEGHOST Surveillance Network",
+   "attrs": "data-xl-toggle=cp-five-eyes-signals-network data-xl-sub=Radar, Air Defense & Drones"
+  },
+  {
+   "group": "conflict-military",
+   "name": "Global Lasers and Directed-Energy Weapons",
+   "attrs": "data-xl-toggle=cp-global-lasers-directed-energy data-xl-sub=Radar, Air Defense & Drones"
+  },
+  {
+   "group": "conflict-military",
+   "name": "GLOBAL MILITARY BASES",
+   "attrs": "data-layer-toggle=bases"
+  },
+  {
+   "group": "conflict-military",
+   "name": "Global Missile Defense Radars",
+   "attrs": "data-xl-toggle=cp-global-missile-defense-radars data-xl-sub=Radar, Air Defense & Drones"
+  },
+  {
+   "group": "conflict-military",
+   "name": "Global Surface-to-Air Missile Sites and Shootdowns",
+   "attrs": "data-xl-toggle=cp-global-sam-sites data-xl-sub=Radar, Air Defense & Drones"
+  },
+  {
+   "group": "conflict-military",
+   "name": "The Russian Woodpeckers (Duga Radars)",
+   "attrs": "data-xl-toggle=cp-russian-woodpecker-radars data-xl-sub=Radar, Air Defense & Drones"
+  },
+  {
+   "group": "conflict-military",
+   "name": "UAV Drone Strikes in Pakistan",
+   "attrs": "data-xl-toggle=cp-uav-drone-strikes-pakistan data-xl-sub=Radar, Air Defense & Drones"
+  },
+  {
+   "group": "conflict-military",
+   "name": "UAV Drones over the USA",
+   "attrs": "data-xl-toggle=cp-uav-drones-over-usa data-xl-sub=Radar, Air Defense & Drones"
+  },
+  {
+   "group": "transportation",
+   "name": "Malaysia Airlines MH17 Shot Down by SA-11 Buk (2014)",
+   "attrs": "data-xl-toggle=cp-mh17-shootdown-2014 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "environment-energy",
+   "name": "2017 North Korean Nuclear Test Mountain Collapse",
+   "attrs": "data-xl-toggle=cp-north-korea-2017-test-collapse data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "Global Nuclear Detonations and Test Sites",
+   "attrs": "data-xl-toggle=cp-global-nuclear-detonations data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "Global Nuclear Nightmares (Hibakusha)",
+   "attrs": "data-xl-toggle=cp-global-nuclear-nightmares-hibakusha data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "militias",
+   "name": "INACTIVE GROUPS",
+   "attrs": "data-layer-toggle=militiainactive"
+  },
+  {
+   "group": "militias",
+   "name": "LOCAL GROUPS",
+   "attrs": "data-layer-toggle=militialocal"
+  },
+  {
+   "group": "militias",
+   "name": "NATIONAL GROUPS",
+   "attrs": "data-layer-toggle=militianational"
+  },
+  {
+   "group": "militias",
+   "name": "STATEWIDE GROUPS",
+   "attrs": "data-layer-toggle=militiastate"
+  }
+ ],
+ "globalhistory": [
+  {
+   "group": "history-archaeology",
+   "name": "American Civil War Part 1 (1861-1863)",
+   "attrs": "data-xl-toggle=cp-american-civil-war-part-1 data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "American Civil War Part 2 (1863-1865)",
+   "attrs": "data-xl-toggle=cp-american-civil-war-part-2 data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "American Revolution Battle Sites",
+   "attrs": "data-xl-toggle=cp-american-revolution-battle-sites data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Amistad Slave Route and Revolt (1839-1842)",
+   "attrs": "data-xl-toggle=cp-amistad-slave-route-and-revolt data-xl-sub=Migration & Human History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Ancient Ruins of Africa",
+   "attrs": "data-xl-toggle=cp-ancient-ruins-of-africa data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Ancient Ruins of Asia",
+   "attrs": "data-xl-toggle=cp-ancient-ruins-of-asia data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Ancient Ruins of Europe",
+   "attrs": "data-xl-toggle=cp-ancient-ruins-of-europe data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Ancient Ruins of South and Central America",
+   "attrs": "data-xl-toggle=cp-ancient-ruins-of-south-and-central-america data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Campaigns of Alexander the Great",
+   "attrs": "data-xl-toggle=cp-campaigns-of-alexander-the-great data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Classic European Castles",
+   "attrs": "data-xl-toggle=cp-classic-european-castles data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Eastern Front",
+   "attrs": "data-xl-toggle=eastfront data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Exodus Route: Traditional Sites",
+   "attrs": "data-xl-toggle=cp-exodus-route-traditional-sites data-xl-sub=Migration & Human History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "First Successful Ascent of K2 (1954)",
+   "attrs": "data-xl-toggle=cp-k2-first-ascent-1954 data-xl-sub=Explorers & Expeditions"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Fossil Sites of Africa",
+   "attrs": "data-xl-toggle=cp-fossil-sites-africa data-xl-sub=Fossil Sites"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Fossil Sites of Antarctica, Australia, and Oceania",
+   "attrs": "data-xl-toggle=cp-fossil-sites-antarctica-australia-oceania data-xl-sub=Fossil Sites"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Fossil Sites of Asia",
+   "attrs": "data-xl-toggle=cp-fossil-sites-asia data-xl-sub=Fossil Sites"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Fossil Sites of Europe",
+   "attrs": "data-xl-toggle=cp-fossil-sites-europe data-xl-sub=Fossil Sites"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Fossil Sites of North and South America",
+   "attrs": "data-xl-toggle=cp-fossil-sites-americas data-xl-sub=Fossil Sites"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Ghost Towns of Asia",
+   "attrs": "data-xl-toggle=cp-ghost-towns-of-asia data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Ghost Towns of the United States",
+   "attrs": "data-xl-toggle=cp-ghost-towns-of-the-united-states data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Ancient Lost Cities",
+   "attrs": "data-xl-toggle=cp-global-ancient-lost-cities data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Ancient Pyramids",
+   "attrs": "data-xl-toggle=cp-global-ancient-pyramids data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Ancient Submerged Cities",
+   "attrs": "data-xl-toggle=cp-global-ancient-submerged-cities data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Cities of the Dead: Necropolises and Cemeteries",
+   "attrs": "data-xl-toggle=cp-global-cities-of-the-dead data-xl-sub=Cities of the Dead"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Fairs and Expositions (1851-2012)",
+   "attrs": "data-xl-toggle=cp-global-fairs-and-expositions data-xl-sub=Fairs & Olympics"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Historic Ships in Maritime Museums",
+   "attrs": "data-xl-toggle=cp-global-historic-museum-ships data-xl-sub=Shipwrecks & Maritime History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Megalithic & Stone Monuments",
+   "attrs": "data-xl-toggle=cp-global-megalithic-stone-monuments data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Rise and Fall of Civilizations Linked to Climate Change",
+   "attrs": "data-xl-toggle=cp-climate-and-civilization-collapse data-xl-sub=Migration & Human History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Ship Graveyards",
+   "attrs": "data-xl-toggle=cp-global-ship-graveyards data-xl-sub=Shipwrecks & Maritime History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Shipwrecks Visible by Satellite",
+   "attrs": "data-xl-toggle=cp-global-shipwrecks-visible-by-satellite data-xl-sub=Shipwrecks & Maritime History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Stages of Human Evolution",
+   "attrs": "data-xl-toggle=cp-stages-of-human-evolution data-xl-sub=Migration & Human History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Global Voyage of the Beagle: Charles Darwin (1831-1836)",
+   "attrs": "data-xl-toggle=cp-voyage-of-the-beagle data-xl-sub=Explorers & Expeditions"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Hillary's Mount Everest Climb (1953)",
+   "attrs": "data-xl-toggle=cp-hillary-everest-1953 data-xl-sub=Explorers & Expeditions"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Historical Ruins of the United States",
+   "attrs": "data-xl-toggle=cp-historical-ruins-of-the-united-states data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Isabella Bird's Yangtze River Exploration (1896)",
+   "attrs": "data-xl-toggle=cp-isabella-bird-yangtze-1896 data-xl-sub=Explorers & Expeditions"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Korean War",
+   "attrs": "data-xl-toggle=koreawar data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Lewis and Clark's Expedition (1804-1806)",
+   "attrs": "data-xl-toggle=cp-lewis-and-clark-expedition data-xl-sub=Explorers & Expeditions"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Mikael Strandberg's Yemen Expedition (2011-2012)",
+   "attrs": "data-xl-toggle=cp-strandberg-yemen-expedition-2012 data-xl-sub=Explorers & Expeditions"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Napoleonic Wars",
+   "attrs": "data-xl-toggle=napoleonic data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Native American Settlement in Alaska and Beringia",
+   "attrs": "data-xl-toggle=cp-native-american-settlement-alaska data-xl-sub=Migration & Human History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Shackleton's Trans-Antarctic Expedition (1914-1917)",
+   "attrs": "data-xl-toggle=cp-shackleton-endurance-expedition data-xl-sub=Explorers & Expeditions"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Sochi 2014 Winter Olympics Venues",
+   "attrs": "data-xl-toggle=cp-sochi-2014-olympics data-xl-sub=Fairs & Olympics"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Sunken Ships of the Atlantic Ocean",
+   "attrs": "data-xl-toggle=cp-sunken-ships-atlantic data-xl-sub=Shipwrecks & Maritime History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Sunken Ships of the Great Lakes",
+   "attrs": "data-xl-toggle=cp-sunken-ships-great-lakes data-xl-sub=Shipwrecks & Maritime History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Sunken Ships of the Indian Ocean and Red Sea",
+   "attrs": "data-xl-toggle=cp-sunken-ships-indian-ocean-red-sea data-xl-sub=Shipwrecks & Maritime History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Sunken Ships of the Mediterranean, North, Baltic, and Black Seas",
+   "attrs": "data-xl-toggle=cp-sunken-ships-med-north-baltic-black data-xl-sub=Shipwrecks & Maritime History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Sunken Ships of the Pacific Ocean",
+   "attrs": "data-xl-toggle=cp-sunken-ships-pacific data-xl-sub=Shipwrecks & Maritime History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "The Oregon, California and Mormon Trails",
+   "attrs": "data-xl-toggle=cp-oregon-california-mormon-trails data-xl-sub=Migration & Human History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "The Santa Fe Trail and El Camino Real",
+   "attrs": "data-xl-toggle=cp-santa-fe-trail-el-camino-real data-xl-sub=Migration & Human History"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Travels of Marco Polo (1271-1295)",
+   "attrs": "data-xl-toggle=cp-travels-of-marco-polo data-xl-sub=Explorers & Expeditions"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Vietnam War",
+   "attrs": "data-xl-toggle=vietnamwar data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "Western Front 1914-1918",
+   "attrs": "data-xl-toggle=westfront data-xl-sub=Battles"
+  },
+  {
+   "group": "history-archaeology",
+   "name": "WWII Battles: The Western Front (1939-1945)",
+   "attrs": "data-xl-toggle=cp-wwii-western-front-battles data-xl-sub=Battles, Wars & Conquerors"
+  },
+  {
+   "group": "transportation",
+   "name": "Commercial Propeller-Driven Airplane Crashes (1920-1960)",
+   "attrs": "data-xl-toggle=cp-aviation-crashes-1920-1960 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Global Commercial Aviation Crashes (1961-1970)",
+   "attrs": "data-xl-toggle=cp-aviation-crashes-1961-1970 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Global Commercial Aviation Crashes (1971-1980)",
+   "attrs": "data-xl-toggle=cp-aviation-crashes-1971-1980 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Global Commercial Aviation Crashes (1981-1990)",
+   "attrs": "data-xl-toggle=cp-aviation-crashes-1981-1990 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Global Commercial Aviation Crashes (1991-2000)",
+   "attrs": "data-xl-toggle=cp-aviation-crashes-1991-2000 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Global Commercial Aviation Crashes (2001-2010)",
+   "attrs": "data-xl-toggle=cp-aviation-crashes-2001-2010 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Global Commercial Aviation Crashes (2011-2013)",
+   "attrs": "data-xl-toggle=cp-aviation-crashes-2011-2013 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Global Great Train Wrecks (1930-1949)",
+   "attrs": "data-xl-toggle=cp-train-wrecks-1930-1949 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Global Plane Wrecks and Boneyards Seen by Satellite",
+   "attrs": "data-xl-toggle=cp-plane-wrecks-satellite data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Great Train Wrecks (1830-1930)",
+   "attrs": "data-xl-toggle=cp-train-wrecks-1830-1930 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Great Train Wrecks (2010-2014)",
+   "attrs": "data-xl-toggle=cp-train-wrecks-2010-2014 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "transportation",
+   "name": "Malaysia Airlines MH17 Shot Down by SA-11 Buk (2014)",
+   "attrs": "data-xl-toggle=cp-mh17-shootdown-2014 data-xl-sub=Historic Air & Rail Disasters"
+  },
+  {
+   "group": "environment-energy",
+   "name": "1979 Three Mile Island Meltdown",
+   "attrs": "data-xl-toggle=cp-three-mile-island-1979 data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "1986 Chernobyl Radioactive Fallout",
+   "attrs": "data-xl-toggle=cp-chernobyl-1986-fallout data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "1986 Chernobyl Reactor Meltdown",
+   "attrs": "data-xl-toggle=cp-chernobyl-1986-meltdown data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "2011 Fukushima Daiichi Radioactive Fallout",
+   "attrs": "data-xl-toggle=cp-fukushima-2011-fallout data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "2011 Fukushima Daiichi Reactor Meltdown",
+   "attrs": "data-xl-toggle=cp-fukushima-2011-meltdown data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "2014 Honeywell UF6 Processing Facility Radiation Release",
+   "attrs": "data-xl-toggle=cp-honeywell-uf6-2014 data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "2017 North Korean Nuclear Test Mountain Collapse",
+   "attrs": "data-xl-toggle=cp-north-korea-2017-test-collapse data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "2018 Westinghouse Columbia Uranium Leak",
+   "attrs": "data-xl-toggle=cp-westinghouse-columbia-2018-leak data-xl-sub=Nuclear Disasters & Tests"
+  },
+  {
+   "group": "environment-energy",
+   "name": "Global Environmental Disasters",
+   "attrs": "data-xl-toggle=cp-global-environmental-disasters data-xl-sub=Pollution & Toxic Sites"
+  },
+  {
+   "group": "environment-energy",
+   "name": "Global Worst Oil Spill Disasters",
+   "attrs": "data-xl-toggle=cp-global-worst-oil-spills data-xl-sub=Oil, Gas, Coal & Fracking"
+  },
+  {
+   "group": "health",
+   "name": "Global Candida auris Outbreaks",
+   "attrs": "data-xl-toggle=cp-candida-auris-outbreaks data-xl-sub=Historic Disease Outbreaks"
+  },
+  {
+   "group": "health",
+   "name": "Global SARS Outbreak (2002-2003)",
+   "attrs": "data-xl-toggle=cp-global-sars-outbreak data-xl-sub=Historic Disease Outbreaks"
+  },
+  {
+   "group": "health",
+   "name": "Mad Cow Disease (BSE) Outbreaks",
+   "attrs": "data-xl-toggle=cp-mad-cow-disease-outbreaks data-xl-sub=Historic Disease Outbreaks"
+  },
+  {
+   "group": "health",
+   "name": "Middle East Respiratory Syndrome (MERS) Outbreaks",
+   "attrs": "data-xl-toggle=cp-mers-outbreaks data-xl-sub=Historic Disease Outbreaks"
+  },
+  {
+   "group": "health",
+   "name": "Spread of Ebola Outbreaks (1976-2015)",
+   "attrs": "data-xl-toggle=cp-ebola-outbreaks-1976-2015 data-xl-sub=Historic Disease Outbreaks"
+  },
+  {
+   "group": "health",
+   "name": "U.S. Fungal Meningitis Outbreak (2012-2013)",
+   "attrs": "data-xl-toggle=cp-us-meningitis-outbreak-2012 data-xl-sub=Historic Disease Outbreaks"
+  },
+  {
+   "group": "health",
+   "name": "U.S. Measles Outbreaks (2012-2019)",
+   "attrs": "data-xl-toggle=cp-us-measles-outbreaks-2012-2019 data-xl-sub=Historic Disease Outbreaks"
+  },
+  {
+   "group": "government-infrastructure",
+   "name": "Effects of a No-Deal Brexit",
+   "attrs": "data-xl-toggle=cp-brexit-no-deal-effects data-xl-sub=Government, Borders & Society"
+  },
+  {
+   "group": "government-infrastructure",
+   "name": "Effects of the U.S. Government Shutdown (2018-2019)",
+   "attrs": "data-xl-toggle=cp-us-government-shutdown-2018-2019 data-xl-sub=Government, Borders & Society"
+  },
+  {
+   "group": "government-infrastructure",
+   "name": "History of Company Towns in the United States",
+   "attrs": "data-xl-toggle=cp-us-company-towns-history data-xl-sub=Government, Borders & Society"
+  },
+  {
+   "group": "government-infrastructure",
+   "name": "Places Affected by the 2013 U.S. Government Shutdown",
+   "attrs": "data-xl-toggle=cp-us-government-shutdown-2013 data-xl-sub=Government, Borders & Society"
+  },
+  {
+   "group": "government-infrastructure",
+   "name": "The Italian Renaissance",
+   "attrs": "data-xl-toggle=cp-italian-renaissance data-xl-sub=Government, Borders & Society"
+  },
+  {
+   "group": "government-infrastructure",
+   "name": "U.S. Violence in the Cause for a Purer Community",
+   "attrs": "data-xl-toggle=cp-us-violence-for-purer-community data-xl-sub=Government, Borders & Society"
+  },
+  {
+   "group": "earth-oceans",
+   "name": "Global History of Climate Change (2000-2012)",
+   "attrs": "data-xl-toggle=cp-global-climate-change-history-2000-2012 data-xl-sub=Climate, Biomes & Geology"
+  },
+  {
+   "group": "earth-oceans",
+   "name": "Global Origins of Darwin's The Origin of Species",
+   "attrs": "data-xl-toggle=cp-darwin-origin-of-species data-xl-sub=Climate, Biomes & Geology"
+  }
+ ],
+ "sdr-mesh": [
+  {
+   "group": "sdr",
+   "name": "AMATEUR SATELLITES (DOPPLER)",
+   "attrs": "data-sdr-toggle=sat"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL ACARS / VDL2",
+   "attrs": "data-sdr-toggle=acars"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL ADS-B AIRCRAFT",
+   "attrs": "data-sdr-toggle=adsb"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL AIS VESSELS",
+   "attrs": "data-sdr-toggle=ais"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL APRS STATIONS",
+   "attrs": "data-sdr-toggle=aprs"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL HD RADIO TOWERS",
+   "attrs": "data-sdr-toggle=hd"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL MESH NODES",
+   "attrs": "data-sdr-toggle=mesh"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL RADIO GPS UNITS",
+   "attrs": "data-sdr-toggle=dispatch"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL UAT AIRCRAFT",
+   "attrs": "data-sdr-toggle=uat"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL UTILITY METERS",
+   "attrs": "data-sdr-toggle=meter"
+  },
+  {
+   "group": "sdr",
+   "name": "LOCAL WEATHER BALLOONS",
+   "attrs": "data-sdr-toggle=sonde"
+  },
+  {
+   "group": "sdr",
+   "name": "LTE ALERT AREAS",
+   "attrs": "data-sdr-toggle=lte"
+  },
+  {
+   "group": "sdr",
+   "name": "RECEIVER RANGE / LIVE SIGNAL",
+   "attrs": "data-sdr-toggle=range"
+  },
+  {
+   "group": "community",
+   "name": "COMMUNITY ACARS / VDL2",
+   "attrs": "data-cf-toggle=acars"
+  },
+  {
+   "group": "community",
+   "name": "COMMUNITY ADS-B AIRCRAFT",
+   "attrs": "data-cf-toggle=adsb"
+  },
+  {
+   "group": "community",
+   "name": "COMMUNITY AIS VESSELS",
+   "attrs": "data-cf-toggle=ais"
+  },
+  {
+   "group": "community",
+   "name": "COMMUNITY APRS STATIONS",
+   "attrs": "data-cf-toggle=aprs"
+  },
+  {
+   "group": "community",
+   "name": "COMMUNITY HD RADIO TOWERS",
+   "attrs": "data-cf-toggle=hd"
+  },
+  {
+   "group": "community",
+   "name": "COMMUNITY MESH NODES",
+   "attrs": "data-cf-toggle=mesh"
+  },
+  {
+   "group": "community",
+   "name": "COMMUNITY UAT AIRCRAFT",
+   "attrs": "data-cf-toggle=uat"
+  },
+  {
+   "group": "community",
+   "name": "COMMUNITY WEATHER BALLOONS",
+   "attrs": "data-cf-toggle=sonde"
+  },
+  {
+   "group": "power-comms",
+   "name": "GLOBAL AM FM TOWERS",
+   "attrs": "data-layer-toggle=amfm"
+  },
+  {
+   "group": "power-comms",
+   "name": "Global ELF, VLF, and ULF Transmission Sites",
+   "attrs": "data-xl-toggle=cp-global-elf-vlf-transmitters data-xl-sub=Atmospheric Sensors & EMF Sites"
+  },
+  {
+   "group": "power-comms",
+   "name": "Global HAARP and Ionospheric Heaters",
+   "attrs": "data-xl-toggle=cp-global-haarp-ionospheric-heaters data-xl-sub=Atmospheric Sensors & EMF Sites"
+  },
+  {
+   "group": "power-comms",
+   "name": "Global Ionosonde (DIGISONDE) Network",
+   "attrs": "data-xl-toggle=cp-global-ionosonde-network data-xl-sub=Atmospheric Sensors & EMF Sites"
+  },
+  {
+   "group": "power-comms",
+   "name": "GLOBAL JAMMED GPS SIGNALS",
+   "attrs": "data-layer-toggle=jamming"
+  },
+  {
+   "group": "power-comms",
+   "name": "GLOBAL MESH NODES",
+   "attrs": "data-layer-toggle=mesh"
+  },
+  {
+   "group": "power-comms",
+   "name": "Global Middle Atmosphere, MST, MF, and Meteor Radars",
+   "attrs": "data-xl-toggle=cp-global-middle-atmosphere-radars data-xl-sub=Atmospheric Sensors & EMF Sites"
+  },
+  {
+   "group": "power-comms",
+   "name": "Global Submarine Telecommunication Cable Landings",
+   "attrs": "data-xl-toggle=cp-global-submarine-cable-landings data-xl-sub=Energy & Telecom Infrastructure"
+  },
+  {
+   "group": "power-comms",
+   "name": "Global Super Dual Auroral Radar Network (SuperDARN)",
+   "attrs": "data-xl-toggle=cp-superdarn-radars data-xl-sub=Atmospheric Sensors & EMF Sites"
+  },
+  {
+   "group": "power-comms",
+   "name": "High-Frequency Active Auroral Research Program (HAARP)",
+   "attrs": "data-xl-toggle=cp-haarp-gakona data-xl-sub=Atmospheric Sensors & EMF Sites"
+  },
+  {
+   "group": "power-comms",
+   "name": "SCANNERS",
+   "attrs": "data-layer-toggle=stream"
+  },
+  {
+   "group": "power-comms",
+   "name": "USA CELL TOWERS",
+   "attrs": "data-layer-toggle=celltowers"
+  },
+  {
+   "group": "space",
+   "name": "DORIS Orbit Determination System",
+   "attrs": "data-xl-toggle=cp-doris-system data-xl-sub=Space Centers & Radio Telescopes"
+  },
+  {
+   "group": "space",
+   "name": "Giant Metrewave Radio Telescope (GMRT)",
+   "attrs": "data-xl-toggle=cp-giant-metrewave-radio-telescope data-xl-sub=Space Centers & Radio Telescopes"
+  },
+  {
+   "group": "space",
+   "name": "Global Radio Telescopes and Space Communications",
+   "attrs": "data-xl-toggle=cp-global-radio-telescopes data-xl-sub=Space Centers & Radio Telescopes"
+  },
+  {
+   "group": "space",
+   "name": "The Expanded Very Large Array (EVLA)",
+   "attrs": "data-xl-toggle=cp-expanded-very-large-array data-xl-sub=Space Centers & Radio Telescopes"
+  },
+  {
+   "group": "space",
+   "name": "The Low-Frequency Array (LOFAR)",
+   "attrs": "data-xl-toggle=cp-low-frequency-array-lofar data-xl-sub=Space Centers & Radio Telescopes"
+  },
+  {
+   "group": "space",
+   "name": "Very Long Baseline Array (VLBA)",
+   "attrs": "data-xl-toggle=cp-very-long-baseline-array data-xl-sub=Space Centers & Radio Telescopes"
+  },
+  {
+   "group": "transportation",
+   "name": "US Flight Navigation Aids: VOR, NDB & DME (FAA)",
+   "attrs": "data-xl-toggle=faa-navaids data-xl-sub=FAA Airspace (Live)"
+  }
  ]
 }
