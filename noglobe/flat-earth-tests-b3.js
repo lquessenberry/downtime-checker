@@ -122,7 +122,7 @@
   });
 
   // ================================================================ GLEASON'S 1892 MAP
-  var gleason = { layer: null, alpha: 0.7 };
+  var gleason = { layer: null, alpha: 1 };
   function gleasonRemove() {
     var v = viewer();
     if (gleason.layer && v) { (Array.isArray(gleason.layer) ? gleason.layer : [gleason.layer]).forEach(function (l) { try { v.imageryLayers.remove(l, true); } catch (e) { /* gone */ } }); }
@@ -133,9 +133,9 @@
     if (!v || gleason.layer) return;
     // Two halves: one whole-globe single-tile overlay drew only the western half on the disc.
     Promise.all([
-      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-w.webp?v=ng20261215e", { rectangle: C.Rectangle.fromDegrees(-180, -89.9, 0, 90) }),
-      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-e1.webp?v=ng20261215e", { rectangle: C.Rectangle.fromDegrees(0, -89.9, 90, 90) }),
-      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-e2.webp?v=ng20261215e", { rectangle: C.Rectangle.fromDegrees(90, -89.9, 180, 90) })
+      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-w.webp?v=ng20261215f", { rectangle: C.Rectangle.fromDegrees(-180, -89.9, 0, 90) }),
+      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-e1.webp?v=ng20261215f", { rectangle: C.Rectangle.fromDegrees(0, -89.9, 90, 90) }),
+      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-e2.webp?v=ng20261215f", { rectangle: C.Rectangle.fromDegrees(90, -89.9, 180, 90) })
     ]).then(function (prs) {
       if (!window.GsaFlatEarthTests.overlayWanted("fe-gleason")) return;
       gleason.layer = prs.map(function (pr) {
