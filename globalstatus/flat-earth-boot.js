@@ -18,8 +18,8 @@
  */
 (function () {
   "use strict";
-  var V = "20261214zz14";
-  var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js", "flat-earth-seasons.js"];
+  var V = "20261215zz17";
+  var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js", "flat-earth-seasons.js", "flat-earth-tests.js", "flat-earth-tests-b1.js"];
   var OFF_KEY = "gsFlatEarthOff";
   var off = false;
   try {
@@ -137,15 +137,21 @@
   // disc. Turning one on from 3D, 2D or 2.5D loads and enters Flat Earth first, then turns
   // the layer on. Leaving Flat Earth turns every flat-only layer off. ?flat=0 keeps the
   // category hidden and nothing here runs.
-  var FLAT_GROUP = "group-flat-earth";
+  // Flat-only layers live in the FLAT EARTH category and in FLAT EARTH TESTS.
+  var FLAT_GROUPS = ["group-flat-earth", "group-flat-earth-tests"];
   var flatLayers = {};   // key -> { on: fn, off: fn }
   var pending = {};      // key -> true while Flat Earth is loading for it
   var watching = false;
 
+  function flatGroups() {
+    return FLAT_GROUPS.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  }
   function flatOnlyKeys() {
-    var g = document.getElementById(FLAT_GROUP);
-    if (!g) return [];
-    return Array.prototype.map.call(g.querySelectorAll("[data-flat-only]"), function (b) { return b.getAttribute("data-flat-only"); });
+    var keys = [];
+    flatGroups().forEach(function (g) {
+      Array.prototype.forEach.call(g.querySelectorAll("[data-flat-only]"), function (b) { keys.push(b.getAttribute("data-flat-only")); });
+    });
+    return keys;
   }
   function layerIsOn(key) {
     var b = document.querySelector('[data-layer-toggle="' + key + '"]');
@@ -165,8 +171,8 @@
   }
   function watchFlatLayers() {
     if (watching) return;
-    var g = document.getElementById(FLAT_GROUP);
-    if (!g || typeof MutationObserver !== "function") return;
+    var groups = flatGroups();
+    if (!groups.length || typeof MutationObserver !== "function") return;
     watching = true;
     var seen = {};
     flatOnlyKeys().forEach(function (k) { seen[k] = layerIsOn(k); });
@@ -188,7 +194,7 @@
           else setLayerSwitch(key, false);
         }).catch(function () { pending[key] = false; setLayerSwitch(key, false); });
       });
-    }).observe(g, { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
+    }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
   }
   function flatLayersLeft() {
     // Called when Flat Earth is left: flat-only layers turn off cleanly.
@@ -199,8 +205,8 @@
     });
   }
   function showFlatGroup() {
-    var g = document.getElementById(FLAT_GROUP);
-    if (g && !off) { g.hidden = false; watchFlatLayers(); }
+    var groups = flatGroups();
+    if (groups.length && !off) { groups.forEach(function (g) { g.hidden = false; }); watchFlatLayers(); }
   }
 
   window.GsaFlatLayers = {
