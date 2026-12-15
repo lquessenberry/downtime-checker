@@ -132,3 +132,17 @@ Shapes (redrawn on the disc by flat-earth-mode.js):
 - [x] FLAT is a visible button, lazy-loaded, with `?flat=0` as the kill switch.
 - [ ] Bump `sw.js` CACHE and every changed `?v=` to a new unused string.
 - [ ] CI green on the three required checks, then the normal merge, deploy watch and live verification.
+
+## Pins across view switches (Dec 14, 2026)
+
+- 2D, 2.5D and FLAT: every pin, label and point that was clamped to the ground is drawn with
+  heightReference NONE (cesium.js keepPinsOnMap, flat-earth-mode.js noClamp) and gets its
+  original setting back in 3D. Before this, clamped pins (the visitor location, search
+  pin and layer pins) were pulled far off their spot in 2D and 2.5D as well as on the disc.
+- Round trip: `python scripts/flat-earth/flat_pin_roundtrip.py <url> desktop|mobile <dir>`
+  (3D -> FLAT -> 3D -> FLAT -> 2D -> FLAT -> 2.5D -> FLAT, add pins and move the location
+  while FLAT, back to 3D). Every pin keeps one billboard and is within 1 px of its
+  projected coordinate at 1440x900 and 390x844.
+- Disc controls: drag pans, wheel and pinch zoom (back out to the whole disc), right-drag,
+  Ctrl-drag or a two-finger twist turns the disc; the compass resets north-up.
+- GRID (in the FLAT badge) turns the latitude/longitude lines on; they are off by default.
