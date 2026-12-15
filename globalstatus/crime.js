@@ -11,6 +11,8 @@
  *   U.S. Active Shooter Incidents FBI active shooter reports 2000-2025, one pin per incident (city center)
  *   Global Mass Shootings         Rockefeller Institute Global Mass Shooting Database, 99 incidents outside the U.S.
  *   U.S. Firearm Deaths           CDC firearm death rate by state, 2024 (state choropleth)
+ *   Global Prisons                OpenStreetMap amenity=prison, about 15,700 single-dot pins
+ *   U.S. Registered Sex Offenders NCMEC 2017 registry counts per 100,000 by state (state choropleth)
  *
  * Data is pre-processed into /layers-data/crime/ by scripts/crime/build_crime_layers.py.
  * Shapes come from /geo/us-states.json, /geo/countries.geojson and
@@ -24,7 +26,7 @@
   const REG = root.GSX_REGISTRY;
   if (!REG) return;
 
-  const V = "20261215zz21";
+  const V = "20261215zz22";
   const DATA = "/layers-data/crime/";
   const KIND = "crime";
 
@@ -69,6 +71,14 @@
     {
       key: "crime-firearm-deaths", name: "U.S. Firearm Deaths", order: 10, mode: "cdc", metric: "firearm", color: "#f97316",
       desc: "Firearm deaths per 100,000 people in 2024 by state, from the CDC: all firearm deaths, with the firearm homicide and firearm suicide rates on each card.",
+    },
+    {
+      key: "crime-prisons", name: "Global Prisons", order: 11, mode: "prison", color: "#a78bfa",
+      desc: "Prisons and jails around the world as mapped by volunteers on OpenStreetMap (about 15,700 sites). Each pin is one site; the card shows the name, operator and capacity where mapped. Community-mapped, so coverage is uneven between countries.",
+    },
+    {
+      key: "crime-sex-offenders", name: "U.S. Registered Sex Offenders", order: 12, mode: "reg", metric: "registry", color: "#f59e0b",
+      desc: "Registered sex offenders per 100,000 residents by state in 2017, from the National Center for Missing and Exploited Children (861,837 on the registries in all, 264 per 100,000). Registry rules differ by state, so rates compare registries, not offending.",
     },
   ];
   for (const L of LAYERS) {
@@ -130,6 +140,13 @@
       { max: 20, color: "#ef4444", label: "16–20" },
       { max: Infinity, color: "#7f1d1d", label: "20 and over" },
     ],
+    registry: [
+      { max: 150, color: "#fef9c3", label: "Under 150" },
+      { max: 225, color: "#fde047", label: "150–225" },
+      { max: 300, color: "#fb923c", label: "225–300" },
+      { max: 400, color: "#ef4444", label: "300–400" },
+      { max: Infinity, color: "#7f1d1d", label: "400 and over" },
+    ],
     criminality: [
       { max: 3, color: "#fef9c3", label: "Under 3" },
       { max: 4.5, color: "#fde047", label: "3–4.5" },
@@ -141,6 +158,7 @@
   function scaleFor(L) {
     if (L.mode === "us") return SCALES.ratio;
     if (L.mode === "cdc") return SCALES.firearm;
+    if (L.mode === "reg") return SCALES.registry;
     return L.metric === "homicide" ? SCALES.homicide : SCALES.criminality;
   }
   function bandColor(scale, v) {
@@ -155,12 +173,20 @@
       return '<div class="crime-legend" data-crime-legend="' + L.key + '"><span><i style="background:#22d3ee"></i>2020–2024</span>' +
         '<span><i style="background:#0e7490"></i>Before 2020</span></div>';
     }
+    if (L.mode === "prison") {
+      return '<div class="crime-legend" data-crime-legend="' + L.key + '"><span><i style="background:' + L.color + '"></i>One prison or jail</span></div>';
+    }
     if (L.mode === "fbi" || L.mode === "mass") {
       return '<div class="crime-legend" data-crime-legend="' + L.key + '"><span><i style="background:' + L.color + '"></i>' + (L.mode === "fbi" ? "One FBI active shooter incident" : "One mass shooting") + "</span></div>";
     }
     const scale = scaleFor(L);
     if (L.mode === "cdc") {
       return '<div class="crime-legend" data-crime-legend="' + L.key + '"><b>Firearm deaths per 100,000 people, 2024</b>' +
+        scale.map((b) => '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + "</span>").join("") +
+        '<span><i style="background:' + NO_DATA + '"></i>No data</span></div>';
+    }
+    if (L.mode === "reg") {
+      return '<div class="crime-legend" data-crime-legend="' + L.key + '"><b>Registered sex offenders per 100,000 people, 2017</b>' +
         scale.map((b) => '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + "</span>").join("") +
         '<span><i style="background:' + NO_DATA + '"></i>No data</span></div>';
     }
@@ -305,6 +331,28 @@
     return rows;
   }
 
+  function registryRows(L, data, shapes) {
+    const rows = [];
+    for (const [code, st] of Object.entries(data.states || {})) {
+      rows.push({
+        shape: shapes.states[code], value: st.rate == null ? null : st.rate, name: st.name,
+        card: { type: "registry", name: st.name, year: data.year, count: st.count, rate: st.rate, nat: data.national, territories: data.territories },
+      });
+    }
+    return rows;
+  }
+
+  function drawPrisons(L, s, api, data) {
+    const items = (data.rows || []).map((r, i) => ({
+      lat: r[0], lon: r[1], name: "",
+      crime: { type: "prison", name: r[2], operator: r[3], capacity: r[4], kind: r[5], i },
+      size: 5,
+    }));
+    const h = api.drawPins(L, s, items);
+    s.count = items.length;
+    return h;
+  }
+
   function countryRows(L, data, shapes) {
     const rows = [];
     const seen = new Set();
@@ -391,7 +439,14 @@
       if (L.mode === "mass") {
         return drawIncidents(L, s, api, await getJson(DATA + "mass-shootings.json?v=" + V));
       }
+      if (L.mode === "prison") {
+        return drawPrisons(L, s, api, await getGz(DATA + "prisons.json.gz?v=" + V));
+      }
       const shapes = await loadShapes();
+      if (L.mode === "reg") {
+        const reg = await getJson(DATA + "sex-offender-registry.json?v=" + V);
+        return drawShapes(L, s, api, shapes, registryRows(L, reg, shapes));
+      }
       if (L.mode === "cdc") {
         const cdc = await getJson(DATA + "firearm-deaths.json?v=" + V);
         return drawShapes(L, s, api, shapes, cdcRows(L, cdc, shapes));
@@ -490,6 +545,21 @@
         facts.push(["Data year", String(c.year)]);
         note = "Deaths by state of residence. Suicide is the larger part of firearm deaths in most states.";
         credit = "Source: CDC National Center for Injury Prevention and Control, Mapping Injury, Overdose, and Violence dashboard, based on NCHS National Vital Statistics System data (public domain).";
+      } else if (c.type === "prison") {
+        title = c.name || "Prison or jail";
+        if (c.operator) facts.push(["Operator", c.operator]);
+        if (c.kind) facts.push(["Operator type", c.kind.charAt(0).toUpperCase() + c.kind.slice(1)]);
+        if (c.capacity) facts.push(["Capacity", num(c.capacity)]);
+        facts.push(["Position", item.lat.toFixed(3) + ", " + item.lon.toFixed(3)]);
+        credit = "Source: OpenStreetMap contributors (ODbL), amenity=prison. Community-mapped: sites, names and capacities may be missing or out of date.";
+      } else if (c.type === "registry") {
+        title = c.name;
+        facts.push(["Registered sex offenders", num(c.count)]);
+        facts.push(["Per 100,000 residents", num(c.rate)]);
+        if (c.nat) facts.push(["U.S. rate", num(c.nat.rate) + " per 100,000"]);
+        facts.push(["Data year", String(c.year)]);
+        note = "Counts the people on the state registry at the time of the survey. States decide who must register and for how long, so a higher rate can reflect broader rules rather than more offending.";
+        credit = "Source: National Center for Missing and Exploited Children (NCMEC), Map of Registered Sex Offenders in the United States, prepared May 24, 2017, from state sex offender registries and U.S. Census Bureau population. Territories are not shown.";
       } else if (c.type === "fbi") {
         title = c.title;
         facts.push(["Date", longDate(c.date)]);
