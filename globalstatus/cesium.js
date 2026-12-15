@@ -7226,10 +7226,11 @@ function applyDayNight(on) {
     scene.skyBox.show = true;
     scene.sun.show = true;
     scene.moon.show = true;
-    viewer.clock.currentTime = Cesium.JulianDate.now();
+    if (!(window.GsaFlatEarthSeasons && window.GsaFlatEarthSeasons.holdingClock())) viewer.clock.currentTime = Cesium.JulianDate.now();
     syncGlobeLighting();
     if (!dayNightTimer) {
       dayNightTimer = setInterval(() => {
+        if (window.GsaFlatEarthSeasons && window.GsaFlatEarthSeasons.holdingClock()) return;
         if (state.viewer) state.viewer.clock.currentTime = Cesium.JulianDate.now();
       }, 15000);
     }

@@ -1,0 +1,152 @@
+/* Seasons timeline for the Flat Earth disc.
+   Lives inside .stage, above the Cesium credit. Do not add these rules to cesium.css. */
+
+.gs-seas-open,
+.gs-seas {
+  position: absolute;
+  z-index: 30;
+  left: 8px;
+  bottom: 64px;
+  box-sizing: border-box;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: #d7e6ea;
+}
+
+.gs-seas-open {
+  padding: 6px 10px;
+  background: rgba(7, 11, 16, 0.92);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 6px;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.gs-seas-open:hover,
+.gs-seas-btn:hover { border-color: #9fd4e2; }
+
+.gs-seas-open[hidden],
+.gs-seas[hidden] { display: none !important; }
+
+.gs-seas {
+  width: min(560px, calc(100% - 16px));
+  padding: 8px;
+  background: rgba(7, 11, 16, 0.92);
+  border: 1px solid rgba(120, 190, 210, 0.35);
+  border-radius: 8px;
+}
+
+.gs-seas-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.gs-seas-btn {
+  margin: 0;
+  padding: 4px 8px;
+  min-height: 28px;
+  background: rgba(8, 14, 20, 0.9);
+  border: 1px solid rgba(120, 190, 210, 0.35);
+  border-radius: 4px;
+  color: #d7e6ea;
+  font: 12px "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.gs-seas-btn.is-on {
+  color: #d7e6ea;
+  border-color: #12b76a;
+  background: rgba(18, 183, 106, 0.16);
+}
+
+.gs-seas-speed { min-width: 32px; }
+
+.gs-seas-date {
+  margin-left: auto;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: #d7e6ea;
+  white-space: nowrap;
+}
+
+.gs-seas-slider {
+  position: relative;
+  margin: 6px 0 4px;
+  height: 22px;
+}
+
+.gs-seas-ticks {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 16px;
+  height: 6px;
+  pointer-events: none;
+}
+
+.gs-seas-ticks i {
+  position: absolute;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  background: #9fd4e2;
+}
+
+.gs-seas input[type="range"] {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  accent-color: #9fd4e2;
+  background: transparent;
+}
+
+.gs-seas-cap,
+.gs-seas-note {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #9fd4e2;
+}
+
+.gs-seas-note { color: #7f97a1; }
+
+.gs-seas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #9fb4bd;
+}
+
+.gs-seas-legend span { display: inline-flex; align-items: center; gap: 4px; }
+
+.gs-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 1px;
+}
+
+.gs-swatch-day { background: #e6b325; height: 3px; }
+.gs-swatch-night { background: #24508f; height: 3px; }
+.gs-swatch-cancer { background: #e7c36a; }
+.gs-swatch-eq { background: #9fd4e2; }
+.gs-swatch-capri { background: #d7a07a; }
+.gs-swatch-arctic { background: #7eb6ff; }
+
+@media (max-width: 800px) {
+  .gs-seas-open,
+  .gs-seas {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+  .gs-seas { width: calc(100% - 16px); }
+  .gs-seas-date { margin-left: 0; }
+  .gs-seas-btn { min-height: 32px; font-size: 13px; }
+}
