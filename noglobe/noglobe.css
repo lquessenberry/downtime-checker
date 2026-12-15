@@ -1,0 +1,17 @@
+/* No Globe (noglobe.app): only the FLAT EARTH layers. Global Status chrome that has
+ * no data on this site is hidden here; nothing is removed from cesium.css. */
+.hud-top .meters,
+#open-views, #open-views-mobile, #copy-link, #copy-link-mobile, #open-list,
+.rail .country-pick, #btn-stop,
+.feed-col, #close-list,
+.hud-bot .legend, #mobile-pick,
+.traffic-dock, #radius-scope,
+.air-credit, .ship-credit, .sw-credit, .infra-credit,
+#grid-results, #sdr-listen { display: none !important; }
+.welcome-dismiss { display: none !important; }
+/* Layer counts come from Global Status data files; the flat earth layers have none. */
+.welcome-xl-count { display: none !important; }
+/* Cesium World Terrain and ALL GRAPHICS need a Cesium ion token, which this site does not use. */
+#terrain option[value="world"], #graphics-high { display: none !important; }
+/* Simulator styles are not on this site, so their hidden overlays stay hidden. */
+#effects-gz-label, #effects-aim, #effects-hud, #ccw-banner, .stage [hidden] { display: none !important; }
