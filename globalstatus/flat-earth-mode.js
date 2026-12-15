@@ -764,6 +764,13 @@
     return group;
   }
   function syncNight() {
+    // Seasons draws its own shade (Observed or Flat model) while it is on.
+    var SE = window.GsaFlatEarthSeasons;
+    if (SE && SE.drawingOwnNight && SE.drawingOwnNight()) {
+      if (S.night) { dropGroup(S.night); S.night = null; S.stats.night = false; }
+      S.nightKey = "seasons";
+      return;
+    }
     var on = dayNightOn(), t = S.viewer.clock.currentTime;
     var key = on ? "on" + Math.floor(S.C.JulianDate.toDate(t).getTime() / 60000) : "off";
     if (key === S.nightKey) return;
@@ -939,6 +946,7 @@
       tick();
       S.timer = setInterval(tick, TICK_MS);
       setButtons(true);
+      if (window.GsaFlatEarthSeasons) { try { window.GsaFlatEarthSeasons.attach(v); } catch (e) { console.warn("Flat Earth seasons", e); } }
       scene.requestRender();
     } catch (e) {
       console.warn("Flat Earth enter failed", e); S.error = String(e && e.message || e);
