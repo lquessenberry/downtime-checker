@@ -79,6 +79,17 @@
       }
     }
     for (const L of REG.layers) render(L.key);
+    // GLOBAL AIRLINE ROUTES sits directly under LIVE AIR TRAFFIC in TRANSPORTATION.
+    const transport = document.getElementById("group-transportation");
+    if (transport) {
+      const fpBtn = transport.querySelector('[data-xl-toggle="flight-paths"]');
+      const airBtn = transport.querySelector('[data-layer-toggle="aircraft"]');
+      if (fpBtn && airBtn) {
+        const note = fpBtn.nextElementSibling;
+        airBtn.insertAdjacentElement("afterend", fpBtn);
+        if (note && note.matches("[data-xl-note='flight-paths']")) fpBtn.insertAdjacentElement("afterend", note);
+      }
+    }
     const rail = document.querySelector(".rail .live-overlays");
     rail.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-xl-toggle]");
@@ -288,6 +299,12 @@
       let item = picked && picked.id;
       if (item && item._xl) item = item._xl; // GeoJSON entity
       if (item && item.xl && S(item.xlKey).on) return item;
+    }
+    // GLOBAL AIRLINE ROUTES: thin lines often miss drillPick, so fall back to the nearest line.
+    const fp = root.GsaFlightPaths;
+    if (fp && fp.nearest && S("flight-paths").on) {
+      const near = fp.nearest(position);
+      if (near && near.xl && S(near.xlKey).on) return near;
     }
     return null;
   }

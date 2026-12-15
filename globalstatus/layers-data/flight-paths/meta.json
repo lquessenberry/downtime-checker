@@ -1,0 +1,79 @@
+{
+  "layer": "GLOBAL AIRLINE ROUTES",
+  "key": "flight-paths",
+  "source": "WhatFliesWhere routes.csv and airports.csv",
+  "source_url": "https://www.kaggle.com/datasets/whatflieswhere/flight-routes-airport-pairs-with-coordinates",
+  "download_url": "https://www.kaggle.com/api/v1/datasets/download/whatflieswhere/flight-routes-airport-pairs-with-coordinates",
+  "version": "2026.11",
+  "as_of": "2026-11-27",
+  "doi": "10.5281/zenodo.24612968",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_text": "Credit: WhatFliesWhere. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ . Dataset: flight-routes-airport-pairs-with-coordinates, version 2026.11, as of 2026-11-27, DOI 10.5281/zenodo.24612968. Dataset page: https://www.kaggle.com/datasets/whatflieswhere/flight-routes-airport-pairs-with-coordinates . WhatFliesWhere asks for a credit and a link to https://whatflieswhere.com/data/routes . This file merges both directions of an airport pair into one line, ranks airports by weekly departures, and stores great-circle samples.",
+  "openflights": {
+    "included": true,
+    "label": "Airlines (OpenFlights, 2014)",
+    "url": "https://github.com/jpatokal/openflights",
+    "files": [
+      "routes.dat",
+      "airlines.dat",
+      "airports.dat"
+    ],
+    "routes_frozen": "2014-06",
+    "license": "ODbL 1.0",
+    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "contents_license": "DbCL 1.0",
+    "contents_license_url": "https://opendatacommons.org/licenses/dbcl/1.0/",
+    "license_text": "Contains information from OpenFlights, which is made available here under the Open Database License (ODbL): https://github.com/jpatokal/openflights — license https://opendatacommons.org/licenses/odbl/1-0/ . OpenFlights also places the database contents under the Database Contents License, https://opendatacommons.org/licenses/dbcl/1.0/ . Airline names are from the OpenFlights routes freeze (June 2014) and are labelled Airlines (OpenFlights, 2014). Because those names are included, this derived database is offered under the ODbL.",
+    "routes_with_a_name": 13110,
+    "rows_skipped": 480
+  },
+  "derived_license": "ODbL 1.0, because OpenFlights airline names are included. Route geometry and the airport table are from WhatFliesWhere (CC BY 4.0).",
+  "credit": "Scheduled routes: WhatFliesWhere, CC BY 4.0, as of Nov 27, 2026. Contains information from OpenFlights, ODbL 1.0. A saved copy; the browser never calls other sites.",
+  "card_credit": "Scheduled nonstop routes as of Nov 27, 2026. WhatFliesWhere, CC BY 4.0. Airlines (OpenFlights, 2014), Open Database License (ODbL).",
+  "schema": {
+    "v": 1,
+    "file": "routes.bin.gz (gzip of little-endian FPR1, see encode_binary)",
+    "magic": "FPR1",
+    "airports": "iata[3], u16+utf8 name, u16+utf8 city, cc[2], continent[2], i32 lat_mdeg, i32 lon_mdeg",
+    "routes": "u16 from, u16 to, u16 km, u8 tier, u8 flags, u8 extra_airlines, u8 nair, u16 airline indexes, u8 nseg, segments",
+    "segment": "u16 npts, i32 lon0, i32 lat0, then i16 dlon/dlat. dlon -32768 starts an i32,i32 extended delta",
+    "mdeg": "degrees × 1000, rounded to 3 decimal degrees",
+    "tier": "1 touches top 50 airports by weekly_departures, 2 top 100, 3 top 200, 4 top 500, 5 the rest",
+    "flags": "bit 0 one direction only, bit 1 both ends in the top 50",
+    "step_km": 160.0
+  },
+  "counts": {
+    "source_rows": 49090,
+    "dropped_bad": 0,
+    "dropped_same_airport": 0,
+    "dropped_degenerate": 0,
+    "airports_in_csv": 3095,
+    "airports_in_pack": 3087,
+    "routes": 25345,
+    "one_way": 1600,
+    "both_ways_hubs_top_50": 750,
+    "antimeridian_splits": 197,
+    "touching": {
+      "top_50": 7913,
+      "top_100": 12771,
+      "top_200": 18275,
+      "top_500": 23175,
+      "all": 25345
+    },
+    "by_tier": {
+      "1": 7913,
+      "2": 4858,
+      "3": 5504,
+      "4": 4900,
+      "5": 2170
+    },
+    "unknown_country_codes": [],
+    "airline_names": 486
+  },
+  "bytes": {
+    "routes_bin": 2032782,
+    "routes_bin_gz": 1460689,
+    "under_1_5_mb": true
+  }
+}

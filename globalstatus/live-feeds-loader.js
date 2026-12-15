@@ -502,5 +502,29 @@
     };
     root.GsaExtraLayers.register("spc-storms", stormStub);
 
+    // GLOBAL AIRLINE ROUTES (static pack): flight-paths.js is fetched on first toggle only.
+    let flightPathsScript = null;
+    function flightPathsModule() {
+      if (root.GsaFlightPaths) return Promise.resolve(root.GsaFlightPaths);
+      if (!flightPathsScript) {
+        flightPathsScript = new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = "/flight-paths.js?v=20261214fp1";
+          el.async = true;
+          el.onload = () => (root.GsaFlightPaths ? resolve(root.GsaFlightPaths) : reject(new Error("flight paths module missing")));
+          el.onerror = () => { flightPathsScript = null; reject(new Error("could not load the flight paths module")); };
+          document.head.appendChild(el);
+        });
+      }
+      return flightPathsScript;
+    }
+    const flightPathsStub = {
+      async add(L, s, api, token) { return (await flightPathsModule()).loader.add(L, s, api, token); },
+      remove(L, s, api) { if (root.GsaFlightPaths) root.GsaFlightPaths.loader.remove(L, s, api); },
+      popupHtml(item, opts, api) { return root.GsaFlightPaths ? root.GsaFlightPaths.loader.popupHtml(item, opts, api) : ""; },
+    };
+    root.GsaExtraLayers.register("flight-paths", flightPathsStub);
+
+
   }
 })(window);

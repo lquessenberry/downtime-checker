@@ -1,0 +1,99 @@
+/* GLOBAL AIRLINE ROUTES filters. Loaded only with the layer.
+   Dark slate, IBM Plex Mono, text #d7e6ea. The layer switch stays the
+   shared green; these chips do not reuse that green. */
+
+.fp-bar {
+  position: absolute;
+  z-index: 6;
+  left: 12px;
+  bottom: 36px;
+  max-width: min(440px, calc(100% - 24px));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 8px;
+  color: #d7e6ea;
+  background: rgba(11, 18, 24, 0.92);
+  border: 1px solid #243240;
+  border-radius: 6px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.fp-label {
+  flex: 1 1 100%;
+  letter-spacing: 0.04em;
+}
+
+.fp-zoom {
+  flex: 1 1 100%;
+  color: #9fb4c0;
+}
+
+.fp-chip {
+  margin: 0;
+  padding: 3px 7px;
+  color: #d7e6ea;
+  background: transparent;
+  border: 1px solid #3a4d5c;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fp-chip[aria-pressed="true"] {
+  background: #1a2c3a;
+  border-color: #7f97a1;
+}
+
+.fp-more[hidden] {
+  display: none;
+}
+
+.fp-bar[hidden] {
+  display: none;
+}
+
+/* The shared #selected card sits bottom-left on desktop and full screen on a phone,
+   so hide the filter bar while a card is open. */
+body:has(#selected:not([hidden])) .fp-bar {
+  display: none;
+}
+
+/* The shared facts grid is "auto 1fr", and "Airlines (OpenFlights, 2014)" is a
+   long label that squeezed the values into a sliver. Stack each label above its
+   value instead. */
+#selected .fp-facts,
+#selected .fp-facts div {
+  display: block;
+}
+
+#selected .fp-facts div {
+  margin: 0 0 6px;
+}
+
+.fp-facts,
+.fp-facts dt,
+.fp-facts dd {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: #d7e6ea;
+}
+
+#selected .fp-facts dt {
+  color: var(--dim);
+}
+
+@media (max-width: 700px) {
+  .fp-bar {
+    left: 8px;
+    right: 8px;
+    bottom: 90px;
+    max-width: none;
+    max-height: 34vh;
+    overflow: auto;
+  }
+}
