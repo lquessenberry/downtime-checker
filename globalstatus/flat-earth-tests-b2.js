@@ -192,8 +192,8 @@
     api.draw.pin(star.lon, lat, "OBSERVER " + api.fmt.lat(lat));
     // Globe: stars circle the nearer celestial pole. Flat model: one centre, the north pole.
     var north = lat >= 0;
-    api.draw.pin(star.lon, lat, "GLOBE: " + (north ? "COUNTERCLOCKWISE" : "CLOCKWISE"), { text: north ? "ccw" : "cw", dx: -120, dy: -26, left: true, bx: -86, by: 4, color: api.colors.globeLine });
-    api.draw.pin(star.lon, lat, "FLAT: COUNTERCLOCKWISE", { text: "ccw", dx: 120, dy: 26, right: true, bx: 86, by: -4, color: api.colors.flatLine });
+    api.draw.pin(star.lon, lat, "GLOBE", { text: north ? "ccw" : "cw", dx: -34, dy: -24, left: true, bx: -58, by: 4, color: api.colors.globeLine });
+    api.draw.pin(star.lon, lat, "FLAT", { text: "ccw", dx: 34, dy: -24, right: true, bx: 58, by: 4, color: api.colors.flatLine });
     // small circle of arrows around the observer: drawn as pins with arrow labels
     api.render({
       title: "STAR TRAILS",

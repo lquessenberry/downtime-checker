@@ -132,11 +132,18 @@
   }
   function clearDrawing() {
     var v = viewer();
-    if (!v) { if (state.ds) state.ds.entities.removeAll(); return; }
+    if (state.ds) state.ds.entities.removeAll();
+    if (!v) return;
+    // entities.removeAll() can leave removed label glyphs drawn in the tilted view
+    // (seen on phones: a Bedford label stayed on the disc during the next test).
+    // Drop the whole data source so its label collection is destroyed; the next
+    // drawing creates a fresh one.
     for (var i = v.dataSources.length - 1; i >= 0; i--) {
       var ds = v.dataSources.get(i);
-      if (ds && ds.name === "flat-earth-tests") ds.entities.removeAll();
+      if (ds && ds.name === "flat-earth-tests") v.dataSources.remove(ds, true);
     }
+    state.ds = null;
+    state.dsViewer = null;
   }
   // A round marker with a circular arrow, for rotation direction. ccw = true draws
   // counter-clockwise. Text is drawn by the canvas, no external image.
