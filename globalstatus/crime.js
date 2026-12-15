@@ -28,7 +28,7 @@
   const REG = root.GSX_REGISTRY;
   if (!REG) return;
 
-  const V = "20261215zz23";
+  const V = "20261215zz24";
   const DATA = "/layers-data/crime/";
   const KIND = "crime";
 
