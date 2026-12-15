@@ -77,8 +77,8 @@ class FlatLayersTest(unittest.TestCase):
         html = read("index.html")
         self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261212cv1")
         self.assertRegex(html, re.escape("/extra-layers.css") + r"\?v=20261211fl1")
-        # extra-layers.js was bumped again for GLOBAL AIRLINE ROUTES (20261214fp1).
-        self.assertRegex(html, re.escape("/extra-layers.js") + r"\?v=20261214fp1")
+        # extra-layers.js was bumped again for GLOBAL AIRLINE ROUTES (20261214fp2).
+        self.assertRegex(html, re.escape("/extra-layers.js") + r"\?v=20261214fp2")
         # welcome.js was bumped again later (Earthquake Simulator entry); any newer version is fine.
         self.assertRegex(html, re.escape("/welcome.js") + r"\?v=2026\d{4}[a-z0-9]+")
 
