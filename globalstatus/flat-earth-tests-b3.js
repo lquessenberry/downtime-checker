@@ -133,9 +133,9 @@
     if (!v || gleason.layer) return;
     // Two halves: one whole-globe single-tile overlay drew only the western half on the disc.
     Promise.all([
-      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-w.jpg?v=20261215ft3", { rectangle: C.Rectangle.fromDegrees(-180, -90, 0, 90) }),
-      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-e1.jpg?v=20261215ft3", { rectangle: C.Rectangle.fromDegrees(0, -90, 90, 90) }),
-      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-e2.jpg?v=20261215ft3", { rectangle: C.Rectangle.fromDegrees(90, -90, 180, 90) })
+      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-w.webp?v=20261215am1", { rectangle: C.Rectangle.fromDegrees(-180, -90, 0, 90) }),
+      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-e1.webp?v=20261215am1", { rectangle: C.Rectangle.fromDegrees(0, -90, 90, 90) }),
+      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-e2.webp?v=20261215am1", { rectangle: C.Rectangle.fromDegrees(90, -90, 180, 90) })
     ]).then(function (prs) {
       if (window.GsaFlatEarthTests.active() !== "fe-gleason") return;
       gleason.layer = prs.map(function (pr) {
