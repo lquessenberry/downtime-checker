@@ -374,7 +374,7 @@
   <link rel="stylesheet" href="/flood-sim.css?v=20261212ud2" />
   <link rel="stylesheet" href="/dambreak-sim.css?v=20261212ud2" />
   <link rel="stylesheet" href="/nuke-picker.css?v=20261212ud2" />
-  <link rel="stylesheet" href="/flat-earth.css?v=20261214fe4" />
+  <link rel="stylesheet" href="/flat-earth.css?v=20261214ss2" />
   <link rel="stylesheet" href="/layer-labels.css?v=20261214ly1" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
@@ -1149,6 +1149,11 @@
       <details class="layer-group" id="group-community" data-layer-group="community">
         <summary class="layer-group-head"><span>COMMUNITY FEED</span><em class="layer-group-count"></em></summary>
       </details>
+      <!-- FLAT EARTH (flat-earth-boot.js): layers drawn only on the Flat Earth disc. Shown unless ?flat=0. -->
+      <details class="layer-group" id="group-flat-earth" data-layer-group="flat-earth" hidden>
+        <summary class="layer-group-head"><span>FLAT EARTH</span><em class="layer-group-count"></em></summary>
+        <button type="button" class="layer" data-layer-toggle="seasons" data-flat-only="seasons" aria-pressed="false" title="Seasons on the Flat Earth disc: a year timeline with the daylight and darkness rings"><span class="layer-name"><span class="swatch seasons"></span> SEASONS</span><span class="layer-meta"><em data-count="seasons"></em><span class="switch" aria-hidden="true"></span></span></button>
+      </details>
       <details class="layer-group" id="group-transportation" data-layer-group="transportation">
         <summary class="layer-group-head"><span>TRANSPORTATION</span><em class="layer-group-count"></em></summary>
         <button type="button" class="layer" data-layer-toggle="aircraft" aria-pressed="false"><span class="layer-name"><span class="swatch air"></span> LIVE AIR TRAFFIC</span><span class="layer-meta"><em data-count="aircraft">—</em><span class="switch" aria-hidden="true"></span></span></button>
@@ -1829,7 +1834,7 @@
   <script src="/layer-counts.js?v=20261208sp1"></script>
   <script src="/map-link.js?v=20261208em1"></script>
   <script src="/source-cards.js?v=20261211dm1"></script>
-  <script src="/welcome.js?v=20261214cr1"></script>
+  <script src="/welcome.js?v=20261214ss2"></script>
   <script src="/extra-layers-registry.js?v=20261214fp2"></script>
   <script src="/mapillary-objects.js?v=20261214ml1"></script>
   <script src="/crime.js?v=20261214cr1"></script>
@@ -1849,8 +1854,8 @@
   <script src="/world-population.js?v=20261205t5"></script>
   <script src="/news-ticker.js?v=20261214gn2"></script>
   <script src="/measure.js?v=20261210sv1"></script>
-  <script src="/flat-earth-boot.js?v=20261214fe4"></script>
+  <script src="/flat-earth-boot.js?v=20261214ss2"></script>
   <script src="/street.js?v=20261214ml1"></script>
-  <script src="/cesium.js?v=20261214ss1"></script>
+  <script src="/cesium.js?v=20261214ss2"></script>
 </body>
 </html>

@@ -286,7 +286,8 @@
     held: false,
     lastDraw: 0,
     lastTs: 0,
-    dom: false
+    dom: false,
+    minimized: false
   };
 
   function flatActive() {
@@ -334,7 +335,7 @@
     var link = root.document.createElement("link");
     link.id = "gsa-seasons-css";
     link.rel = "stylesheet";
-    link.href = "/flat-earth-seasons.css?v=20261214ss1";
+    link.href = "/flat-earth-seasons.css?v=20261214ss2";
     root.document.head.appendChild(link);
   }
   function el(tag, cls, text) {
@@ -346,16 +347,15 @@
   function syncChrome() {
     if (!state.dom) return;
     var active = flatActive();
-    var open = state.openBtn;
     var panel = state.panel;
+    var pill = state.pill;
     if (!active) {
-      open.hidden = true;
       panel.hidden = true;
+      if (pill) pill.hidden = true;
       return;
     }
-    open.hidden = state.enabled;
-    panel.hidden = !state.enabled;
-    open.setAttribute("aria-pressed", state.enabled ? "true" : "false");
+    panel.hidden = !state.enabled || state.minimized;
+    if (pill) pill.hidden = !state.enabled || !state.minimized;
     var obs = state.panel.querySelector("[data-mode='observed']");
     var flat = state.panel.querySelector("[data-mode='flat']");
     obs.setAttribute("aria-pressed", state.mode === "observed" ? "true" : "false");
@@ -368,9 +368,16 @@
       speeds[i].classList.toggle("is-on", on);
       speeds[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
-    var play = state.panel.querySelector("[data-play]");
-    play.textContent = state.playing ? "Pause" : "Play";
-    play.setAttribute("aria-pressed", state.playing ? "true" : "false");
+    var plays = state.panel.querySelectorAll("[data-play]");
+    for (var j = 0; j < plays.length; j++) {
+      plays[j].textContent = state.playing ? "Pause" : "Play";
+      plays[j].setAttribute("aria-pressed", state.playing ? "true" : "false");
+    }
+    if (state.pillPlay) {
+      state.pillPlay.textContent = state.playing ? "\u275a\u275a" : "\u25b6";
+      state.pillPlay.setAttribute("aria-label", state.playing ? "Pause the Seasons playback" : "Play the Seasons playback");
+      state.pillPlay.setAttribute("aria-pressed", state.playing ? "true" : "false");
+    }
     var p = partsFromEpoch(state.epoch);
     var date = dateOfDoy(p.doy);
     var h = Math.floor(p.hour);
@@ -380,6 +387,7 @@
     var mm = (mi < 10 ? "0" : "") + mi;
     var label = date.slice(8) + " " + MONTHS[Number(date.slice(5, 7)) - 1] + " " + YEAR + "  " + hh + ":" + mm + " UTC";
     state.dateEl.textContent = label;
+    if (state.pillDate) state.pillDate.textContent = date.slice(8) + " " + MONTHS[Number(date.slice(5, 7)) - 1] + " " + YEAR;
     if (root.document.activeElement !== state.slider) state.slider.value = String(p.dayIndex);
     state.slider.setAttribute("aria-valuetext", label);
     var decl = declinationDeg(p.doy, p.hour);
@@ -388,18 +396,27 @@
   function buildDom() {
     if (state.dom || !root.document) return;
     var host = root.document.querySelector(".stage") || root.document.body;
-    var open = el("button", "gs-seas-open", "Seasons");
-    open.id = "gsa-seasons-open";
-    open.type = "button";
-    open.hidden = true;
-    open.setAttribute("aria-pressed", "false");
-    open.title = "Show the season timeline on the Flat Earth disc";
-    open.addEventListener("click", function () { api.enable(); });
     var panel = el("div", "gs-seas");
     panel.id = "gsa-seasons";
     panel.hidden = true;
     panel.setAttribute("role", "region");
     panel.setAttribute("aria-label", "Seasons");
+    var close = el("button", "gs-seas-close", "\u00d7");
+    close.id = "gsa-seasons-close";
+    close.type = "button";
+    close.setAttribute("aria-label", "Close the Seasons timeline");
+    close.title = "Close the Seasons timeline";
+    close.addEventListener("click", function () {
+      api.disable();
+    });
+    panel.appendChild(close);
+    var min = el("button", "gs-seas-close gs-seas-min", "\u2013");
+    min.id = "gsa-seasons-min";
+    min.type = "button";
+    min.setAttribute("aria-label", "Minimize the Seasons timeline");
+    min.title = "Minimize: keep playing and show a small bar";
+    min.addEventListener("click", function () { api.minimize(); });
+    panel.appendChild(min);
     var row1 = el("div", "gs-seas-row");
     var bObs = el("button", "gs-seas-btn", "Observed");
     bObs.type = "button";
@@ -476,13 +493,45 @@
     panel.appendChild(cap);
     panel.appendChild(legend);
     panel.appendChild(note);
-    host.appendChild(open);
+    // Minimized pill: date + play/pause. Tapping the date restores the full panel.
+    var pill = el("div", "gs-seas-pill");
+    pill.id = "gsa-seasons-pill";
+    pill.hidden = true;
+    pill.setAttribute("role", "region");
+    pill.setAttribute("aria-label", "Seasons (minimized)");
+    var pillPlay = el("button", "gs-seas-pill-play", "\u25b6");
+    pillPlay.type = "button";
+    pillPlay.addEventListener("click", function (ev) { ev.stopPropagation(); if (state.playing) api.pause(); else api.play(); });
+    var pillMain = el("button", "gs-seas-pill-main");
+    pillMain.type = "button";
+    pillMain.title = "Show the full Seasons timeline";
+    pillMain.setAttribute("aria-label", "Show the full Seasons timeline");
+    var pillDate = el("span", "gs-seas-pill-date", "");
+    var pillUp = el("span", "gs-seas-pill-up", "\u25b4");
+    pillUp.setAttribute("aria-hidden", "true");
+    pillMain.appendChild(pillDate);
+    pillMain.appendChild(pillUp);
+    pillMain.addEventListener("click", function () { api.restore(); });
+    var pillClose = el("button", "gs-seas-pill-close", "\u00d7");
+    pillClose.type = "button";
+    pillClose.setAttribute("aria-label", "Close the Seasons timeline");
+    pillClose.title = "Close the Seasons timeline";
+    pillClose.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      api.disable();
+    });
+    pill.appendChild(pillPlay);
+    pill.appendChild(pillMain);
+    pill.appendChild(pillClose);
     host.appendChild(panel);
-    state.openBtn = open;
+    host.appendChild(pill);
     state.panel = panel;
     state.dateEl = dateEl;
     state.slider = slider;
     state.capEl = cap;
+    state.pill = pill;
+    state.pillPlay = pillPlay;
+    state.pillDate = pillDate;
     state.dom = true;
   }
 
@@ -681,19 +730,37 @@
     },
     enable: function () {
       if (state.destroyed) return;
+      if (!flatActive()) return; // the SEASONS layer switch enters Flat Earth first
+      if (!state.enabled) state.minimized = false; // opening from closed shows the full panel
       state.enabled = true;
       api.attach(state.viewer);
       syncChrome();
       draw(true);
     },
     disable: function () {
+      var was = state.enabled;
       state.enabled = false;
+      state.minimized = false;
       state.playing = false;
       state.lastTs = 0;
       clearLayer();
       releaseClock();
       syncChrome();
+      // Closed from the panel (x, Hide, or the pill): the SEASONS layer switch turns off too.
+      if (was && root.GsaFlatLayers && root.GsaFlatLayers.turnedOff) root.GsaFlatLayers.turnedOff("seasons");
     },
+    // Minimize: collapse to the pill. Playback and the held clock keep running.
+    minimize: function () {
+      if (state.destroyed || !state.enabled) return;
+      state.minimized = true;
+      syncChrome();
+    },
+    restore: function () {
+      if (state.destroyed) return;
+      state.minimized = false;
+      syncChrome();
+    },
+    isMinimized: function () { return state.minimized; },
     setMode: function (mode) {
       if (mode !== "observed" && mode !== "flat") return;
       state.mode = mode;
@@ -755,11 +822,19 @@
       state.listening = false;
       clearLayer();
       releaseClock();
-      if (state.openBtn && state.openBtn.parentNode) state.openBtn.parentNode.removeChild(state.openBtn);
+      if (state.pill && state.pill.parentNode) state.pill.parentNode.removeChild(state.pill);
       if (state.panel && state.panel.parentNode) state.panel.parentNode.removeChild(state.panel);
       state.dom = false;
     }
   };
+
+  // The SEASONS row in the FLAT EARTH layer category turns the timeline on and off.
+  if (typeof window !== "undefined" && window.GsaFlatLayers && window.GsaFlatLayers.register) {
+    window.GsaFlatLayers.register("seasons", {
+      on: function () { api.enable(); },
+      off: function () { if (state.enabled) api.disable(); }
+    });
+  }
 
   if (typeof window !== "undefined" && window.document) {
     window.setTimeout(function () {

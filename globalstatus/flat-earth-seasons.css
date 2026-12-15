@@ -13,7 +13,12 @@
 }
 
 .gs-seas-open {
-  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   background: rgba(7, 11, 16, 0.92);
   border: 1px solid rgba(120, 190, 210, 0.4);
   border-radius: 6px;
@@ -29,13 +34,86 @@
 .gs-seas-open[hidden],
 .gs-seas[hidden] { display: none !important; }
 
+.gs-seas-open svg { display: block; }
+
+.gs-seas-open:focus-visible,
+.gs-seas-close:focus-visible,
+.gs-seas-btn:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 2px; }
+
 .gs-seas {
   width: min(560px, calc(100% - 16px));
-  padding: 8px;
+  padding: 8px 80px 8px 8px;
   background: rgba(7, 11, 16, 0.92);
   border: 1px solid rgba(120, 190, 210, 0.35);
   border-radius: 8px;
 }
+
+/* Close "x" in the panel's top-right corner. Same as Hide. */
+.gs-seas-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0 0 2px;
+  background: rgba(8, 14, 20, 0.9);
+  border: 1px solid rgba(120, 190, 210, 0.35);
+  border-radius: 4px;
+  color: #d7e6ea;
+  font: 20px/1 "IBM Plex Mono", ui-monospace, monospace;
+  cursor: pointer;
+}
+
+.gs-seas-close:hover { border-color: #9fd4e2; color: #ffffff; }
+
+/* Minimize "-" sits just left of the close "x". */
+.gs-seas-min { right: 40px; padding: 0 0 6px; }
+
+/* Minimized pill: bottom-left, same spot as the Seasons icon. */
+.gs-seas-pill {
+  position: absolute;
+  z-index: 30;
+  left: 8px;
+  bottom: 64px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: rgba(7, 11, 16, 0.92);
+  border: 1px solid rgba(120, 190, 210, 0.4);
+  border-radius: 18px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: #d7e6ea;
+}
+
+.gs-seas-pill[hidden] { display: none !important; }
+
+.gs-seas-pill button {
+  margin: 0;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
+  color: #d7e6ea;
+  font: 12px "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.gs-seas-pill button:hover { background: rgba(159, 212, 226, 0.12); }
+.gs-seas-pill button:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 1px; }
+.gs-seas-pill-play { color: #e6b325 !important; font-size: 13px !important; }
+.gs-seas-pill-main { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.gs-seas-pill-up { color: #9fd4e2; }
+.gs-seas-pill-close { font-size: 18px !important; padding: 0 0 2px !important; }
 
 .gs-seas-row {
   display: flex;
@@ -149,4 +227,10 @@
   .gs-seas { width: calc(100% - 16px); }
   .gs-seas-date { margin-left: 0; }
   .gs-seas-btn { min-height: 32px; font-size: 13px; }
+  .gs-seas-open { width: 40px; height: 40px; }
+  .gs-seas-close { width: 36px; height: 36px; top: 3px; right: 3px; }
+  .gs-seas { padding-right: 88px; }
+  .gs-seas-min { right: 43px; }
+  .gs-seas-pill { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .gs-seas-pill button { min-width: 36px; height: 36px; font-size: 13px; }
 }
