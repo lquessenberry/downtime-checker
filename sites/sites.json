@@ -1,9 +1,51 @@
 [
-  {"domain": "quietearth.app", "folder": "quietearth", "title": "Quiet Earth", "secret": "QUIETEARTH"},
-  {"domain": "globalhistory.app", "folder": "globalhistory", "title": "Global History", "secret": "GLOBALHISTORY"},
-  {"domain": "globalbiblehistory.app", "folder": "globalbiblehistory", "title": "Global Bible History", "secret": "GLOBALBIBLEHISTORY"},
-  {"domain": "globalwarhistory.app", "folder": "globalwarhistory", "title": "Global War History", "secret": "GLOBALWARHISTORY"},
-  {"domain": "globalbigfootsightings.app", "folder": "globalbigfootsightings", "title": "Global Bigfoot Sightings", "secret": "GLOBALBIGFOOTSIGHTINGS"},
-  {"domain": "globalsims.app", "folder": "globalsims", "title": "Global Sims", "secret": "GLOBALSIMS"},
-  {"domain": "sdr-mesh.app", "folder": "sdr-mesh", "title": "SDR Mesh", "secret": "SDR_MESH"}
+  {
+    "domain": "quietearth.app",
+    "folder": "quietearth",
+    "title": "Quiet Earth",
+    "secret": "QUIETEARTH",
+    "v": "qe20261215a"
+  },
+  {
+    "domain": "globalhistory.app",
+    "folder": "globalhistory",
+    "title": "Global History",
+    "secret": "GLOBALHISTORY",
+    "v": "gh20261215a"
+  },
+  {
+    "domain": "globalbiblehistory.app",
+    "folder": "globalbiblehistory",
+    "title": "Global Bible History",
+    "secret": "GLOBALBIBLEHISTORY",
+    "v": "bh20261215a"
+  },
+  {
+    "domain": "globalwarhistory.app",
+    "folder": "globalwarhistory",
+    "title": "Global War History",
+    "secret": "GLOBALWARHISTORY",
+    "v": "wh20261215a"
+  },
+  {
+    "domain": "globalbigfootsightings.app",
+    "folder": "globalbigfootsightings",
+    "title": "Global Bigfoot Sightings",
+    "secret": "GLOBALBIGFOOTSIGHTINGS",
+    "v": "bf20261215a"
+  },
+  {
+    "domain": "globalsims.app",
+    "folder": "globalsims",
+    "title": "Global Sims",
+    "secret": "GLOBALSIMS",
+    "v": "gsim20261215a"
+  },
+  {
+    "domain": "sdr-mesh.app",
+    "folder": "sdr-mesh",
+    "title": "SDR Mesh",
+    "secret": "SDR_MESH",
+    "v": "sm20261215a"
+  }
 ]
