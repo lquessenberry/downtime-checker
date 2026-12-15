@@ -67,6 +67,11 @@ const state = {
   layers: {
     // FLAT EARTH category (flat-earth-boot.js): flat-only layers, off by default.
     seasons: false,
+    // FLAT EARTH TESTS (flat-earth-tests.js): flat-only layers, off by default.
+    "fe-eratosthenes": false,
+    "fe-bedford": false,
+    "fe-polaris": false,
+    "fe-south-flights": false,
     outages: false,
     ukout: false,
     caout: false,
