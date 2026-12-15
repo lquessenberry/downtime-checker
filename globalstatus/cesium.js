@@ -7565,13 +7565,17 @@ function clearSatTrack() {
 
 // Same stroke as the grid-tester arcs. A ground polyline drops the glow, so
 // the desktop line rides the ellipsoid. Phones keep the solid color on the ground.
+// Selected satellite path: clear red, thicker than before, with a dark outline so it
+// reads on light map imagery and on the dark Flat Earth disc. Solid color on every
+// device (a glow washes the red out), so phones, desktop, 2D and the flat disc match.
 function satTrackStroke(color) {
-  const style = arcStyle(color);
+  const phone = phoneLayout();
   return {
-    width: style.width,
-    material: style.material,
-    depthFail: style.depthFail,
-    clamp: style.material === color,
+    width: phone ? 4 : 5,
+    outlineWidth: phone ? 1.5 : 2,
+    material: color,
+    depthFail: color,
+    clamp: true,
   };
 }
 
@@ -7587,7 +7591,8 @@ function showSatTrack(rec) {
   } catch (error) {
     return;
   }
-  const color = Cesium.Color.fromCssColorString("#9fd4e2").withAlpha(0.92);
+  const color = Cesium.Color.fromCssColorString("#ff3b3b").withAlpha(1);
+  const outline = Cesium.Color.fromCssColorString("#3a0000").withAlpha(0.9);
   for (const seg of segments) {
     if (!seg || seg.length < 2) continue;
     const positions = [];
@@ -7600,7 +7605,11 @@ function showSatTrack(rec) {
     const polyline = {
       positions,
       width: stroke.width,
-      material: stroke.material,
+      material: new Cesium.PolylineOutlineMaterialProperty({
+        color: stroke.material,
+        outlineColor: outline,
+        outlineWidth: stroke.outlineWidth,
+      }),
       depthFailMaterial: stroke.depthFail,
       arcType: Cesium.ArcType.GEODESIC,
     };
