@@ -2968,13 +2968,16 @@ function hookUi() {
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      closeMapPopups();
+      if (!keepSelectedSatellite()) closeMapPopups();
       setPanel("");
     }
   });
   document.getElementById("selected-close").addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
+    // A satellite stays selected after its card closes, so its ground path stays
+    // on the map (phone). Tapping it again reopens the card.
+    if (keepSelectedSatellite()) return;
     closeMapPopups();
     if (state.viewer && state.viewer.selectedEntity) state.viewer.selectedEntity = undefined;
   });
@@ -6658,9 +6661,36 @@ function isMapPin(entity) {
 
 // Pin cards use [data-map-popup]. A later layer closes on empty ground the same way
 // when its card has that attribute, or when it reuses one of the close functions below.
+// Closing a satellite's card (the x or Escape) only hides the card. The satellite stays
+// selected and its ground path stays drawn until empty ground, another object, or
+// turning the layer off clears the selection.
+function keepSelectedSatellite() {
+  const viewer = state.viewer;
+  const selected = viewer && viewer.selectedEntity;
+  const box = document.getElementById("selected");
+  if (!selected || !selected._live || selected._live.layer !== "sats") return false;
+  if (!state.layers.sats) return false;
+  if (!box || box.hidden) return false;
+  // Hide the card without rebuilding the ground path: a rebuilt clamped line can
+  // stay unpainted until the camera moves.
+  keepSatTrackOnClose = true;
+  try {
+    closeMapPopups();
+  } finally {
+    keepSatTrackOnClose = false;
+  }
+  if (!satTrackEntities.length) showSatTrack(selected._live);
+  if (viewer.scene && viewer.scene.requestRender) viewer.scene.requestRender();
+  return true;
+}
+
 function closeMapPopups() {
   const open = Array.from(document.querySelectorAll("[data-map-popup]")).some((popup) => !popup.hidden);
-  if (!open && !state.selected && !state.openKind && !state.streamOpenId) return;
+  if (!open && !state.selected && !state.openKind && !state.streamOpenId) {
+    const sel = state.viewer && state.viewer.selectedEntity;
+    if (!(sel && sel._live && sel._live.layer === "sats")) clearSatTrack();
+    return;
+  }
   state.streamOpenId = "";
   closeAircraft();
   closeConflict();
@@ -6674,8 +6704,13 @@ function closeMapPopups() {
   pendingUsPopClick = null;
   clearUsPopAnchorStyle();
   for (const popup of document.querySelectorAll("[data-map-popup]")) popup.hidden = true;
-  clearSatTrack();
+  // The card may already be closed while its satellite is still selected (phone):
+  // keep that path until the satellite is deselected.
+  const stillSelected = state.viewer && state.viewer.selectedEntity;
+  const satKept = Boolean(stillSelected && stillSelected._live && stillSelected._live.layer === "sats" && state.layers.sats);
+  if (!keepSatTrackOnClose && !satKept) clearSatTrack();
 }
+let keepSatTrackOnClose = false;
 
 // COMMUNITY LIVE SDR FEED (GS-58). Points shared from visitors' own radios, merged into
 // LIVE AIR TRAFFIC / GLOBAL MESH NODES by the server and GLOBAL MARITIME TRAFFIC here,
@@ -7460,7 +7495,8 @@ function tickSats() {
   if (countChanged) statusLive();
   const selected = state.viewer && state.viewer.selectedEntity;
   const box = document.getElementById("selected");
-  if (selected && selected._live && selected._live.layer === "sats" && box && !box.hidden) {
+  // Also while the card is closed but the satellite is still selected.
+  if (selected && selected._live && selected._live.layer === "sats" && box && (!box.hidden || satTrackNorad)) {
     const observer = satObserver();
     if (!(window.GsaSats && window.GsaSats.patchCard && window.GsaSats.patchCard(selected._live, observer))) showLive(selected._live);
     else showSatTrack(selected._live);
