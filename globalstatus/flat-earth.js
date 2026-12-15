@@ -506,7 +506,14 @@
     position.y = y * scale;
   }
 
+  // Global Status integration (Dec 14): the disc may be turned about the screen
+  // centre. camera._gsDiscHeading (radians, 0 = 0° longitude straight down) sets the
+  // in-plane up vector; tilt stays locked (direction always -Z).
   function lockDiscHeading(camera) {
+    var h = camera._gsDiscHeading;
+    h = typeof h === "number" && isFinite(h) ? h : 0;
+    var s = Math.sin(h);
+    var c = Math.cos(h);
     var direction = camera.direction;
     var up = camera.up;
     var right = camera.right;
@@ -514,11 +521,11 @@
       direction.z === -1 &&
       direction.x === 0 &&
       direction.y === 0 &&
-      up.y === 1 &&
-      up.x === 0 &&
+      up.x === -s &&
+      up.y === c &&
       up.z === 0 &&
-      right.x === 1 &&
-      right.y === 0 &&
+      right.x === c &&
+      right.y === s &&
       right.z === 0
     ) {
       return;
@@ -526,11 +533,11 @@
     direction.x = 0;
     direction.y = 0;
     direction.z = -1;
-    up.x = 0;
-    up.y = 1;
+    up.x = -s;
+    up.y = c;
     up.z = 0;
-    right.x = 1;
-    right.y = 0;
+    right.x = c;
+    right.y = s;
     right.z = 0;
   }
 
@@ -840,6 +847,7 @@
     camera.position.x = 0.0;
     camera.position.y = 0.0;
     camera.position.z = sentinel;
+    camera._gsDiscHeading = 0;
     lockDiscHeading(camera);
 
     var frustum = camera.frustum;
