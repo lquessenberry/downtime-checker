@@ -1,0 +1,76 @@
+/* Global Status · uniform layer labels (20261214ly1).
+   Every layer row in the LAYERS picker (#welcome) and the LAYERS rail uses the same
+   label style as the built-in rows such as FLIGHT DELAYS: IBM Plex Mono, 12px, weight 400,
+   letter-spacing 0.04em, uppercase, colour var(--text). Names are uppercased with CSS only;
+   the stored names are unchanged. Count badges and the description / credit notes under a
+   switched-on layer share one style too. Long names wrap inside the name column and never
+   run under the count or the switch. Loaded last so it wins over the per-category sheets. */
+
+/* Picker rows: one size on desktop and phones (extra / live cams / community rows were 11.5px or 12.5px). */
+#welcome .welcome-drop button:not(.welcome-sim-layer):not(.gs-src-open):not(.sub-all):not(.gsr-btn) {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+#welcome .welcome-drop button .welcome-layer-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+/* Count badges: same size, weight and colour on every row. */
+#welcome .welcome-drop button em,
+.rail .layer .layer-meta em {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+#welcome .welcome-drop button .switch,
+#welcome .welcome-drop button .layer-meta {
+  flex-shrink: 0;
+}
+
+/* LAYERS rail (same rows, rail size 11px). */
+.rail .layer .layer-name {
+  min-width: 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.rail .layer .layer-meta { flex: 0 0 auto; }
+
+/* Description and attribution under a switched-on layer: one style for built-in and extra layers. */
+.sw-note,
+.gsx-note {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.gsx-note .gsx-credit,
+.sw-note i {
+  color: var(--dim);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+#welcome .welcome-drop .gsx-note {
+  margin: 0 8px 6px 12px;
+  padding: 0 4px;
+}

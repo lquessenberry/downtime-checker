@@ -1,0 +1,124 @@
+name: Deploy new sites FTP
+
+# Seven new sites, each its own domain with its own FTP login:
+#   quietearth.app, globalhistory.app, globalbiblehistory.app, globalwarhistory.app,
+#   globalbigfootsightings.app, globalsims.app, sdr-mesh.app
+# They are built from the one shared base in site-base/ by sites/build.py (sites/sites.json
+# lists them). This never touches globalstatus.app or noglobe.app. A site whose
+# <SITE>_FTP_HOST, <SITE>_FTP_USER and <SITE>_FTP_PASSWORD secrets are not set is skipped.
+on:
+  push:
+    branches:
+      - feat/globalstatus-prod
+    paths:
+      - "site-base/**"
+      - "sites/**"
+      - ".github/workflows/deploy-sites-ftp.yml"
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Site folder to deploy (leave empty for all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-sites-ftp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Upload ${{ matrix.folder }} to ${{ matrix.domain }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { folder: quietearth, domain: quietearth.app, prefix: QUIETEARTH }
+          - { folder: globalhistory, domain: globalhistory.app, prefix: GLOBALHISTORY }
+          - { folder: globalbiblehistory, domain: globalbiblehistory.app, prefix: GLOBALBIBLEHISTORY }
+          - { folder: globalwarhistory, domain: globalwarhistory.app, prefix: GLOBALWARHISTORY }
+          - { folder: globalbigfootsightings, domain: globalbigfootsightings.app, prefix: GLOBALBIGFOOTSIGHTINGS }
+          - { folder: globalsims, domain: globalsims.app, prefix: GLOBALSIMS }
+          - { folder: sdr-mesh, domain: sdr-mesh.app, prefix: SDR_MESH }
+    env:
+      SITE_FTP_HOST: ${{ secrets[format('{0}_FTP_HOST', matrix.prefix)] }}
+      SITE_FTP_USER: ${{ secrets[format('{0}_FTP_USER', matrix.prefix)] }}
+      SITE_FTP_PASSWORD: ${{ secrets[format('{0}_FTP_PASSWORD', matrix.prefix)] }}
+      SITE_FOLDER: ${{ matrix.folder }}
+      ONLY_SITE: ${{ github.event.inputs.site }}
+    steps:
+      - name: Check site selection
+        id: pick
+        run: |
+          if [ -n "$ONLY_SITE" ] && [ "$ONLY_SITE" != "$SITE_FOLDER" ]; then
+            echo "selected=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping $SITE_FOLDER (only $ONLY_SITE was requested)."
+          else
+            echo "selected=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check secrets
+        id: secrets
+        if: steps.pick.outputs.selected == 'true'
+        run: |
+          if [ -z "$SITE_FTP_HOST" ] || [ -z "$SITE_FTP_USER" ] || [ -z "$SITE_FTP_PASSWORD" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::FTP secrets for $SITE_FOLDER are not set; skipping the upload."
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.secrets.outputs.present == 'true'
+        uses: actions/checkout@v4
+      - if: steps.secrets.outputs.present == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the site from site-base/
+        if: steps.secrets.outputs.present == 'true'
+        run: python3 sites/build.py "$SITE_FOLDER"
+      - name: Upload the site (passive FTP, login lands in the web root)
+        if: steps.secrets.outputs.present == 'true'
+        run: |
+          python3 - <<'PY'
+          import ftplib, os, time
+          host = os.environ["SITE_FTP_HOST"]; user = os.environ["SITE_FTP_USER"]; pw = os.environ["SITE_FTP_PASSWORD"]
+          root = os.path.join("sites", os.environ["SITE_FOLDER"])
+          def connect():
+              f = ftplib.FTP(); f.connect(host, 21, timeout=120); f.login(user, pw); f.set_pasv(True); return f
+          ftp = connect()
+          made = set()
+          def mkdirs(path):
+              parts = [p for p in path.split("/") if p]
+              cur = ""
+              for p in parts:
+                  cur += "/" + p
+                  if cur in made: continue
+                  try: ftp.mkd(cur)
+                  except ftplib.error_perm: pass
+                  made.add(cur)
+          n = 0
+          for dirpath, dirs, files in os.walk(root):
+              rel = os.path.relpath(dirpath, root).replace(os.sep, "/")
+              remote_dir = "/" if rel == "." else "/" + rel
+              if remote_dir != "/": mkdirs(remote_dir)
+              for name in sorted(files):
+                  local = os.path.join(dirpath, name)
+                  remote = (remote_dir.rstrip("/") + "/" + name)
+                  for attempt in range(4):
+                      try:
+                          with open(local, "rb") as fh: ftp.storbinary("STOR " + remote, fh)
+                          break
+                      except (ftplib.error_temp, OSError, EOFError):
+                          time.sleep(5 * (attempt + 1))
+                          try: ftp.close()
+                          except Exception: pass
+                          ftp = connect()
+                  else:
+                      raise SystemExit("upload failed: " + remote)
+                  n += 1
+          ftp.quit()
+          print("uploaded", n, "files")
+          PY
