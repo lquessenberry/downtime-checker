@@ -12,7 +12,7 @@
   var T = window.GsaFlatEarthTests;
   if (!T) return;
   var C = window.Cesium;
-  var V = "ng20261215d";
+  var V = "ng20261215e";
   var KEY = "fe-airmap";
   var WORLD = [{ lon: 0, lat: 0 }, { lon: 90, lat: 0 }, { lon: 180, lat: 0 }, { lon: -90, lat: 0 }, { lon: 0, lat: 80 }, { lon: 0, lat: -80 }];
   function viewer() { try { return window.GsaFlatEarth.viewer(); } catch (e) { return null; } }
@@ -58,11 +58,11 @@
     var v = viewer();
     if (!v || st.layer) return;
     Promise.all([
-      C.SingleTileImageryProvider.fromUrl("/images/air-map-1943-w.webp?v=" + V, { rectangle: C.Rectangle.fromDegrees(-180, -90, 0, 90) }),
-      C.SingleTileImageryProvider.fromUrl("/images/air-map-1943-e1.webp?v=" + V, { rectangle: C.Rectangle.fromDegrees(0, -90, 90, 90) }),
-      C.SingleTileImageryProvider.fromUrl("/images/air-map-1943-e2.webp?v=" + V, { rectangle: C.Rectangle.fromDegrees(90, -90, 180, 90) })
+      C.SingleTileImageryProvider.fromUrl("/images/air-map-1943-w.webp?v=" + V, { rectangle: C.Rectangle.fromDegrees(-180, -89.9, 0, 90) }),
+      C.SingleTileImageryProvider.fromUrl("/images/air-map-1943-e1.webp?v=" + V, { rectangle: C.Rectangle.fromDegrees(0, -89.9, 90, 90) }),
+      C.SingleTileImageryProvider.fromUrl("/images/air-map-1943-e2.webp?v=" + V, { rectangle: C.Rectangle.fromDegrees(90, -89.9, 180, 90) })
     ]).then(function (prs) {
-      if (window.GsaFlatEarthTests.active() !== KEY) return;
+      if (!window.GsaFlatEarthTests.overlayWanted(KEY)) return;
       st.layer = prs.map(function (pr) { var l = v.imageryLayers.addImageryProvider(pr); l.alpha = st.alpha; return l; });
       v.scene.requestRender();
     }).catch(function (e) { console.warn("1943 Air Map", e); });
@@ -182,7 +182,7 @@
       st.api = api;
       st.sel = -1;
       ensureStyle();
-      api.focus(WORLD, 1.05);
+      api.frameDisc();
       api.slider({ label: "MAP OPACITY", min: 0, max: 100, step: 5, value: Math.round(st.alpha * 100), format: function (v) { return v + "%"; },
         onInput: function (v) { st.alpha = v / 100; if (st.layer) { st.layer.forEach(function (l) { l.alpha = st.alpha; }); var vv = viewer(); if (vv) vv.scene.requestRender(); } } });
       api.buttons([
@@ -192,7 +192,7 @@
       add();
       showMain(api);
       api.onTap(function (ll) {
-        if (window.GsaFlatEarthTests.active() !== KEY) return;
+        if (!window.GsaFlatEarthTests.overlayWanted(KEY)) return;
         var i = nearest(api, ll);
         if (i >= 0) showLine(api, i);
       });
