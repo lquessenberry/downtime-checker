@@ -231,44 +231,104 @@ function gsa_cc_ckan_rows($c)
     return array($rows, null);
 }
 
+// Downloads the San Diego CSV straight to a temp file and keeps only the columns
+// used, and only rows from the last 30 days of the file, so memory stays small
+// (the file is about 29 MB and holding every row broke a 128 MB memory limit).
 function gsa_cc_sd_rows($c)
 {
     $year = (int) gmdate('Y');
-    $rows = array();
+    $keep = array('occured_on', 'pd_offense_category', 'block_addr', 'latitude', 'longitude');
     foreach (array($year, $year - 1) as $y) {
-        $body = gsa_cc_fetch('https://seshat.datasd.org/police_nibrs/pd_nibrs_' . $y . '_datasd.csv', 60);
-        if ($body === null) {
+        $tmp = @tempnam(sys_get_temp_dir(), 'gscc');
+        if ($tmp === false) {
+            return null;
+        }
+        $ok = false;
+        if (function_exists('curl_init')) {
+            $fp = @fopen($tmp, 'wb');
+            if ($fp) {
+                $ch = curl_init('https://seshat.datasd.org/police_nibrs/pd_nibrs_' . $y . '_datasd.csv');
+                curl_setopt_array($ch, array(
+                    CURLOPT_FILE => $fp,
+                    CURLOPT_FOLLOWLOCATION => true,
+                    CURLOPT_MAXREDIRS => 3,
+                    CURLOPT_CONNECTTIMEOUT => 6,
+                    CURLOPT_TIMEOUT => 90,
+                    CURLOPT_USERAGENT => 'GlobalStatusApp/1.0 (+https://globalstatus.app)',
+                ));
+                $done = curl_exec($ch);
+                $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+                curl_close($ch);
+                fclose($fp);
+                $ok = $done !== false && $code === 200 && filesize($tmp) > 1000;
+            }
+        }
+        if (!$ok) {
+            @unlink($tmp);
             continue;
         }
-        $fh = fopen('php://temp', 'r+');
-        fwrite($fh, $body);
-        rewind($fh);
+        $fh = fopen($tmp, 'r');
         $head = fgetcsv($fh, 0, ',', '"', '\\');
         if (!is_array($head)) {
             fclose($fh);
+            @unlink($tmp);
             continue;
         }
         $head[0] = preg_replace('/^\xEF\xBB\xBF/', '', $head[0]);
+        $idx = array();
+        foreach ($keep as $k) {
+            $i = array_search($k, $head, true);
+            if ($i === false) {
+                $idx = null;
+                break;
+            }
+            $idx[$k] = $i;
+        }
+        if ($idx === null) {
+            fclose($fh);
+            @unlink($tmp);
+            continue;
+        }
+        // Pass 1: newest date. Pass 2: rows within 30 days of it.
+        $newest = '';
         while (($line = fgetcsv($fh, 0, ',', '"', '\\')) !== false) {
-            if (count($line) === count($head)) {
-                $rows[] = array_combine($head, $line);
+            $d = substr((string) ($line[$idx['occured_on']] ?? ''), 0, 10);
+            if ($d > $newest) {
+                $newest = $d;
+            }
+        }
+        $rows = array();
+        if ($newest !== '') {
+            $since = gmdate('Y-m-d', strtotime($newest . ' UTC') - 30 * 86400);
+            rewind($fh);
+            fgetcsv($fh, 0, ',', '"', '\\');
+            while (($line = fgetcsv($fh, 0, ',', '"', '\\')) !== false) {
+                if (count($line) !== count($head)) {
+                    continue;
+                }
+                if (substr((string) $line[$idx['occured_on']], 0, 10) < $since) {
+                    continue;
+                }
+                $r = array();
+                foreach ($idx as $k => $i) {
+                    $r[$k] = $line[$i];
+                }
+                $rows[] = $r;
             }
         }
         fclose($fh);
-        if (count($rows) > 0) {
-            break;
+        @unlink($tmp);
+        if ($rows) {
+            $c2 = $c;
+            $c2['date'] = 'occured_on';
+            $c2['type'] = 'pd_offense_category';
+            $c2['place'] = 'block_addr';
+            $c2['lat'] = 'latitude';
+            $c2['lon'] = 'longitude';
+            return array($rows, $c2);
         }
     }
-    if (!$rows) {
-        return null;
-    }
-    $c2 = $c;
-    $c2['date'] = 'occured_on';
-    $c2['type'] = 'pd_offense_category';
-    $c2['place'] = 'block_addr';
-    $c2['lat'] = 'latitude';
-    $c2['lon'] = 'longitude';
-    return array($rows, $c2);
+    return null;
 }
 
 // Leaves out rows the portal lists that are not reported crimes (service calls,
