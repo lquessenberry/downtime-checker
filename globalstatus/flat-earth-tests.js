@@ -1,7 +1,7 @@
-/* Global Status: FLAT EARTH TESTS layers on the Flat Earth disc.
+/* Global Status: FLAT EARTH historical test layers on the Flat Earth disc.
  *
  * Lazy-loaded by flat-earth-boot.js with the other Flat Earth files. Nothing is drawn
- * until the user turns a test on in the FLAT EARTH TESTS layer category. Each test is a
+ * until the user turns a test on in the FLAT EARTH layer category. Each test is a
  * flat-only layer (data-flat-only): turning it on from 3D, 2D or 2.5D switches to Flat
  * Earth first. One test runs at a time.
  *
@@ -17,7 +17,7 @@
  */
 (function () {
   "use strict";
-  var V = "20261215ft3";
+  var V = "20261215fm1";
   var C = window.Cesium;
   var R = 6378137;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
