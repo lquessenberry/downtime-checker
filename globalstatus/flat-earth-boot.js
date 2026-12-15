@@ -3,7 +3,7 @@
  * The FLAT button sits next to 3D / 2.5D / 2D for every visitor. Nothing else of the
  * Flat Earth view loads until FLAT is pressed: then flat-earth.js (projection, camera,
  * pick guard), flat-earth-tiles.js (basemap disc), flat-earth-proj.js, flat-earth-geom.js
- * and flat-earth-mode.js (app integration) are fetched in order and FLAT turns on.
+ * flat-earth-mode.js (app integration) and flat-earth-seasons.js (seasons timeline, off until opened) are fetched in order and FLAT turns on.
  *
  * hostProjection() is handed to the Viewer as mapProjection. It is a plain Cesium
  * GeographicProjection, the same as Cesium's default, so 3D, 2.5D (Columbus View) and
@@ -19,7 +19,7 @@
 (function () {
   "use strict";
   var V = "20261214fe3";
-  var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js"];
+  var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js", "flat-earth-seasons.js"];
   var OFF_KEY = "gsFlatEarthOff";
   var off = false;
   try {
