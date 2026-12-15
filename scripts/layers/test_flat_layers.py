@@ -45,7 +45,7 @@ class FlatLayersTest(unittest.TestCase):
         self.assertIn(".meters { display: none; gap: 18px; }", css)
         self.assertIn("body.grid-tester-active .meters { display: flex; }", css)
         self.assertIn('document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);', js)
-        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261214ss2")
+        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261214st1")
 
     def test_boot_splash_switch_is_neutral_then_green(self):
         # Off switches on the boot splash are neutral slate (Will, Dec 14 2026), on is green.
