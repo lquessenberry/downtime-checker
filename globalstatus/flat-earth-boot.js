@@ -18,7 +18,7 @@
  */
 (function () {
   "use strict";
-  var V = "20261214zz13";
+  var V = "20261214zz14";
   var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js", "flat-earth-seasons.js"];
   var OFF_KEY = "gsFlatEarthOff";
   var off = false;
