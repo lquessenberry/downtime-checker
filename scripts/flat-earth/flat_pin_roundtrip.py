@@ -2,7 +2,7 @@
 
 Places pins in 3D (visitor location at Chicago, an address search, layer-style pins at
 Tokyo, Sydney, Cape Town and London), then switches 3D -> FLAT -> 3D -> FLAT -> 2D -> FLAT
--> 2.5D -> FLAT, moves the location to Miami and adds a Buenos Aires pin while FLAT, goes
+-> 2.5D -> FLAT -> 3D -> FLAT -> FLAT tilted (2.5D) -> straight down -> 2D -> FLAT tilted -> 3D -> FLAT, moves the location to Miami and adds a Buenos Aires pin while FLAT, goes
 back to 3D, and repeats with the MY AREA / MY EXACT LOCATION buttons. At every step it
 prints, per pin, how many billboards it has (1 = nothing lost or duplicated) and how far
 (px) the drawn pin is from its projected coordinate.
@@ -82,7 +82,10 @@ with sync_playwright() as p:
     pg.evaluate("() => GsaFlatEarth.viewer().camera.setView({ destination: Cesium.Cartesian3.fromDegrees(-40, 40, 18000000) })"); time.sleep(3)
     res = [pg.evaluate(CHECK, "3d-start")]
     pg.screenshot(path=f"{OUT}/pins-{NAME}-0-3d.png")
-    seq = [("mode-flat", "flat-1"), ("mode-3d", "3d-2"), ("mode-flat", "flat-2"), ("mode-2d", "2d-1"), ("mode-flat", "flat-3"), ("mode-25d", "25d-1"), ("mode-flat", "flat-4")]
+    seq = [("mode-flat", "flat-1"), ("mode-3d", "3d-2"), ("mode-flat", "flat-2"), ("mode-2d", "2d-1"), ("mode-flat", "flat-3"), ("mode-25d", "25d-1"), ("mode-flat", "flat-4"),
+           # Tilted disc (VIEW panel 2.5D beside FLAT EARTH): tilt, untilt, 2D, enter FLAT tilted, 3D.
+           ("mode-3d", "3d-3"), ("mode-flat", "flat-5"), ("mode-flat-tilt", "flat-tilt-1"), ("mode-flat-tilt", "flat-untilt-1"),
+           ("mode-2d", "2d-2"), ("mode-flat-tilt", "flat-tilt-2"), ("mode-3d", "3d-4"), ("mode-flat", "flat-6")]
     for i, (btn, tag) in enumerate(seq):
         pg.evaluate(f"() => document.getElementById('{btn}').click()"); time.sleep(6)
         if tag.startswith("3d"): pg.evaluate("() => GsaFlatEarth.viewer().camera.setView({ destination: Cesium.Cartesian3.fromDegrees(-40, 40, 18000000) })"); time.sleep(2)
