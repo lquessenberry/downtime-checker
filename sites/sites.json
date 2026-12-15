@@ -11,7 +11,7 @@
     "folder": "globalhistory",
     "title": "Global History",
     "secret": "GLOBALHISTORY",
-    "v": "gh20261215a"
+    "v": "gh20261215b"
   },
   {
     "domain": "globalbiblehistory.app",
@@ -25,7 +25,7 @@
     "folder": "globalwarhistory",
     "title": "Global War History",
     "secret": "GLOBALWARHISTORY",
-    "v": "wh20261215a"
+    "v": "wh20261215b"
   },
   {
     "domain": "globalbigfootsightings.app",
@@ -39,13 +39,13 @@
     "folder": "globalsims",
     "title": "Global Sims",
     "secret": "GLOBALSIMS",
-    "v": "gsim20261215a"
+    "v": "gsim20261215b"
   },
   {
     "domain": "sdr-mesh.app",
     "folder": "sdr-mesh",
     "title": "SDR Mesh",
     "secret": "SDR_MESH",
-    "v": "sm20261215a"
+    "v": "sm20261215b"
   }
 ]
