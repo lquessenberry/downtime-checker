@@ -61,7 +61,7 @@
 
 
   // Frame the disc on a set of lon/lat points (flat or tilted). Keeps the current tilt.
-  function focus(points, pad) {
+  function focus(points, pad, opts) {
     var v = viewer();
     if (!v || !flatActive() || !points || !points.length) return;
     var cam = v.scene.camera, f = cam.frustum;
@@ -81,7 +81,7 @@
     var tilt = 0;
     try { tilt = window.GsaFlatEarth.tilt() || 0; } catch (e) { tilt = 0; }
     if (tilt > 0.5) window.GsaFlatEarth.setTilt(0);
-    if (phone) cy -= halfH * 0.58; else cx += halfW * 0.32;
+    if (phone) cy -= halfH * (opts && opts.phoneShift != null ? opts.phoneShift : 0.58); else cx += halfW * 0.32;
     cam.position.x = cx;
     cam.position.y = cy;
     f.left = -halfW; f.right = halfW; f.bottom = -halfH; f.top = halfH;
@@ -138,6 +138,33 @@
       if (ds && ds.name === "flat-earth-tests") ds.entities.removeAll();
     }
   }
+  // A round marker with a circular arrow, for rotation direction. ccw = true draws
+  // counter-clockwise. Text is drawn by the canvas, no external image.
+  var arrowCache = {};
+  function arrowImage(kind, color) {
+    var key = kind + color;
+    if (arrowCache[key]) return arrowCache[key];
+    var size = 44, c = document.createElement("canvas");
+    c.width = size; c.height = size;
+    var g = c.getContext("2d"), m = size / 2, r = 15;
+    g.beginPath(); g.arc(m, m, m - 2, 0, Math.PI * 2);
+    g.fillStyle = "rgba(11,18,24,0.85)"; g.fill();
+    g.lineWidth = 2; g.strokeStyle = color; g.stroke();
+    var ccw = kind === "ccw";
+    var start = ccw ? Math.PI * 0.75 : Math.PI * 0.25;
+    var end = ccw ? Math.PI * 0.75 + Math.PI * 1.5 : Math.PI * 0.25 - Math.PI * 1.5;
+    g.beginPath(); g.arc(m, m, r, start, end, ccw);
+    g.lineWidth = 3; g.strokeStyle = color; g.stroke();
+    // arrow head at the end of the arc, tangent to it
+    var ex = m + r * Math.cos(end), ey = m + r * Math.sin(end);
+    var dir = end + (ccw ? -Math.PI / 2 : Math.PI / 2);
+    g.save(); g.translate(ex, ey); g.rotate(dir);
+    g.beginPath(); g.moveTo(6, 0); g.lineTo(-4, -5); g.lineTo(-4, 5); g.closePath();
+    g.fillStyle = color; g.fill(); g.restore();
+    arrowCache[key] = c.toDataURL();
+    return arrowCache[key];
+  }
+
   var COLORS = {
     pin: "#ffd166", pin2: "#7fd3ff", line: "#ffd166", flatLine: "#c792ea", globeLine: "#7fd3ff", mid: "#ff8a65"
   };
@@ -154,6 +181,12 @@
           outlineWidth: 2,
           disableDepthTestDistance: Number.POSITIVE_INFINITY
         },
+        billboard: opts.text ? {
+          image: arrowImage(opts.text, opts.color || COLORS.pin),
+          verticalOrigin: C.VerticalOrigin.CENTER,
+          pixelOffset: new C.Cartesian2(opts.bx != null ? opts.bx : (opts.dx || 0), opts.by != null ? opts.by : (opts.dy == null ? 0 : (opts.below ? opts.dy - 22 : opts.dy + 22))),
+          disableDepthTestDistance: Number.POSITIVE_INFINITY
+        } : undefined,
         label: text ? {
           text: text,
           font: "12px 'IBM Plex Mono', monospace",
@@ -164,6 +197,9 @@
           pixelOffset: new C.Cartesian2(opts.dx || 0, opts.dy == null ? -16 : opts.dy),
           verticalOrigin: opts.below ? C.VerticalOrigin.TOP : C.VerticalOrigin.BOTTOM,
           horizontalOrigin: opts.left ? C.HorizontalOrigin.RIGHT : (opts.right ? C.HorizontalOrigin.LEFT : C.HorizontalOrigin.CENTER),
+          showBackground: !!opts.text,
+          backgroundColor: C.Color.fromCssColorString("#0b1218").withAlpha(0.75),
+          backgroundPadding: new C.Cartesian2(5, 3),
           disableDepthTestDistance: Number.POSITIVE_INFINITY
         } : undefined
       });

@@ -48,7 +48,7 @@
     var beta = th - alpha;
     if (beta <= 0) return 0;
     var hLine = Re * (1 / Math.cos(beta) - 1);
-    return Math.max(0, hLine - 0) > ht ? hLine - ht : Math.max(0, hLine - ht) * 0 + Math.max(0, hLine - ht);
+    return Math.max(0, hLine - ht);
   }
   function horizonDistance(ho, k) {
     var Re = R / (1 - (k || 0));
@@ -96,7 +96,7 @@
   T.register("fe-chicago", {
     start: function (api) {
       chi.eye = 6; chi.k = 0;
-      api.focus([CH_OBS, CH_CITY], 2.6);
+      api.focus([CH_OBS, CH_CITY], window.innerWidth < 700 ? 3.4 : 2.6, { phoneShift: 0.32 });
       api.slider({ label: "OBSERVER EYE HEIGHT", min: 2, max: 300, step: 1, value: chi.eye, format: function (v) { return v + " ft"; },
         onInput: function (v) { chi.eye = v; chiRender(api); } });
       api.slider({ label: "REFRACTION k", min: 0, max: 0.5, step: 0.01, value: chi.k, format: function (v) { return v.toFixed(2); },
@@ -126,7 +126,7 @@
     // Latitudes where the sun stays up all day: lat <= -(90 - |decl|) in the south when decl < 0.
     var polar = decl < 0 ? -(90 - Math.abs(decl)) : null;
     api.redraw();
-    api.draw.pin(SPOLE.lon, SPOLE.lat, SPOLE.name);
+    api.draw.pin(SPOLE.lon, SPOLE.lat, SPOLE.name, { dy: -16 });
     if (polar != null) api.draw.parallel(polar, api.colors.pin2);
     var when = d.toUTCString().replace(":00 GMT", " UTC").replace(" GMT", " UTC");
     api.render({
@@ -190,8 +190,11 @@
     var lat = star.lat;
     api.redraw();
     api.draw.pin(star.lon, lat, "OBSERVER " + api.fmt.lat(lat));
-    // small circle of arrows around the observer: drawn as pins with arrow labels
+    // Globe: stars circle the nearer celestial pole. Flat model: one centre, the north pole.
     var north = lat >= 0;
+    api.draw.pin(star.lon, lat, "GLOBE: " + (north ? "COUNTERCLOCKWISE" : "CLOCKWISE"), { text: north ? "ccw" : "cw", dx: -120, dy: -26, left: true, bx: -86, by: 4, color: api.colors.globeLine });
+    api.draw.pin(star.lon, lat, "FLAT: COUNTERCLOCKWISE", { text: "ccw", dx: 120, dy: 26, right: true, bx: 86, by: -4, color: api.colors.flatLine });
+    // small circle of arrows around the observer: drawn as pins with arrow labels
     api.render({
       title: "STAR TRAILS",
       sub: "Tap the disc to move the observer. Long-exposure photos show stars circling the celestial poles.",
