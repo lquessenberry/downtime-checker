@@ -18,7 +18,7 @@
  */
 (function () {
   "use strict";
-  var V = "20261215zz20";
+  var V = "20261215zz25";
   var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js", "flat-earth-seasons.js", "flat-earth-tests.js", "flat-earth-tests-b1.js", "flat-earth-tests-b2.js", "flat-earth-tests-b3.js"];
   var OFF_KEY = "gsFlatEarthOff";
   var off = false;
@@ -137,8 +137,8 @@
   // disc. Turning one on from 3D, 2D or 2.5D loads and enters Flat Earth first, then turns
   // the layer on. Leaving Flat Earth turns every flat-only layer off. ?flat=0 keeps the
   // category hidden and nothing here runs.
-  // Flat-only layers live in the FLAT EARTH category and in FLAT EARTH TESTS.
-  var FLAT_GROUPS = ["group-flat-earth", "group-flat-earth-tests"];
+  // Flat-only layers, including the historical tests, live in the one FLAT EARTH category.
+  var FLAT_GROUPS = ["group-flat-earth"];
   var flatLayers = {};   // key -> { on: fn, off: fn }
   var pending = {};      // key -> true while Flat Earth is loading for it
   var watching = false;
