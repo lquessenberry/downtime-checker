@@ -13,6 +13,8 @@
  *   U.S. Firearm Deaths           CDC firearm death rate by state, 2024 (state choropleth)
  *   Global Prisons                OpenStreetMap amenity=prison, about 15,700 single-dot pins
  *   U.S. Registered Sex Offenders NCMEC 2017 registry counts per 100,000 by state (state choropleth)
+ *   City Crime Incidents          recent reported incidents in 15 cities, from each city's official open-data portal
+ *                                 (served by /api/city-crime, which caches each city for 6 hours)
  *
  * Data is pre-processed into /layers-data/crime/ by scripts/crime/build_crime_layers.py.
  * Shapes come from /geo/us-states.json, /geo/countries.geojson and
@@ -26,7 +28,7 @@
   const REG = root.GSX_REGISTRY;
   if (!REG) return;
 
-  const V = "20261215zz22";
+  const V = "20261215zz23";
   const DATA = "/layers-data/crime/";
   const KIND = "crime";
 
@@ -79,6 +81,10 @@
     {
       key: "crime-sex-offenders", name: "U.S. Registered Sex Offenders", order: 12, mode: "reg", metric: "registry", color: "#f59e0b",
       desc: "Registered sex offenders per 100,000 residents by state in 2017, from the National Center for Missing and Exploited Children (861,837 on the registries in all, 264 per 100,000). Registry rules differ by state, so rates compare registries, not offending.",
+    },
+    {
+      key: "crime-city-incidents", name: "City Crime Incidents", order: 13, mode: "city", color: "#f43f5e",
+      desc: "Recently reported crime incidents in 15 cities: New York City, Los Angeles, Chicago, Philadelphia, San Diego, Dallas, Fort Worth, Columbus, Charlotte, San Francisco, Seattle, Washington D.C., Detroit, Toronto and Montreal. Each pin is one incident from that city's official open-data portal, covering the latest two weeks the city has published (up to 3,000 per city). Cities publish on different schedules, so the dates differ.",
     },
   ];
   for (const L of LAYERS) {
@@ -173,8 +179,10 @@
       return '<div class="crime-legend" data-crime-legend="' + L.key + '"><span><i style="background:#22d3ee"></i>2020–2024</span>' +
         '<span><i style="background:#0e7490"></i>Before 2020</span></div>';
     }
+    if (L.mode === "city") {
+      return '<div class="crime-legend" data-crime-legend="' + L.key + '"><span><i style="background:' + L.color + '"></i>One reported incident</span></div>';
+    }
     if (L.mode === "prison") {
-      return '<div class="crime-legend" data-crime-legend="' + L.key + '"><span><i style="background:' + L.color + '"></i>One prison or jail</span></div>';
     }
     if (L.mode === "fbi" || L.mode === "mass") {
       return '<div class="crime-legend" data-crime-legend="' + L.key + '"><span><i style="background:' + L.color + '"></i>' + (L.mode === "fbi" ? "One FBI active shooter incident" : "One mass shooting") + "</span></div>";
@@ -342,6 +350,55 @@
     return rows;
   }
 
+  const CITY_IDS = ["nyc", "la", "chicago", "philadelphia", "sandiego", "dallas", "fortworth", "columbus", "charlotte", "sanfrancisco", "seattle", "dc", "detroit", "toronto", "montreal"];
+
+  async function drawCities(L, s, api) {
+    const results = new Array(CITY_IDS.length);
+    let next = 0;
+    async function worker() {
+      while (next < CITY_IDS.length) {
+        const i = next;
+        next += 1;
+        try {
+          const r = await fetch("/api/city-crime?city=" + CITY_IDS[i], { credentials: "omit" });
+          const d = r.ok ? await r.json() : null;
+          results[i] = d && d.ok ? d : null;
+        } catch (e) {
+          results[i] = null;
+        }
+      }
+    }
+    await Promise.all([worker(), worker(), worker()]);
+    const items = [];
+    let missing = 0;
+    results.forEach((d) => {
+      if (!d) { missing += 1; return; }
+      for (const r of d.items || []) {
+        items.push({
+          lat: r[0], lon: r[1], name: "",
+          crime: { type: "city", city: d.name, credit: d.credit, when: r[2], offense: r[3], place: r[4] },
+          size: 5,
+        });
+      }
+    });
+    if (!items.length) throw new Error("no city incidents available");
+    const h = api.drawPins(L, s, items);
+    s.count = items.length;
+    s.missingCities = missing;
+    return h;
+  }
+
+  function cityWhen(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?$/.exec(String(v || ""));
+    if (!m) return String(v || "");
+    let out = longDate(m[1] + "-" + m[2] + "-" + m[3]);
+    if (m[4] && !(m[4] === "00" && m[5] === "00")) {
+      const h = Number(m[4]);
+      out += ", " + ((h % 12) || 12) + ":" + m[5] + " " + (h < 12 ? "AM" : "PM") + " local time";
+    }
+    return out;
+  }
+
   function drawPrisons(L, s, api, data) {
     const items = (data.rows || []).map((r, i) => ({
       lat: r[0], lon: r[1], name: "",
@@ -438,6 +495,9 @@
       }
       if (L.mode === "mass") {
         return drawIncidents(L, s, api, await getJson(DATA + "mass-shootings.json?v=" + V));
+      }
+      if (L.mode === "city") {
+        return drawCities(L, s, api);
       }
       if (L.mode === "prison") {
         return drawPrisons(L, s, api, await getGz(DATA + "prisons.json.gz?v=" + V));
@@ -545,6 +605,13 @@
         facts.push(["Data year", String(c.year)]);
         note = "Deaths by state of residence. Suicide is the larger part of firearm deaths in most states.";
         credit = "Source: CDC National Center for Injury Prevention and Control, Mapping Injury, Overdose, and Violence dashboard, based on NCHS National Vital Statistics System data (public domain).";
+      } else if (c.type === "city") {
+        title = c.offense || "Reported incident";
+        facts.push(["City", c.city]);
+        facts.push(["When", cityWhen(c.when)]);
+        if (c.place) facts.push(["Place", c.place]);
+        note = "Reported incidents are not the same as convictions. Locations are approximate, usually a block or intersection.";
+        credit = "Source: " + c.credit + ".";
       } else if (c.type === "prison") {
         title = c.name || "Prison or jail";
         if (c.operator) facts.push(["Operator", c.operator]);
