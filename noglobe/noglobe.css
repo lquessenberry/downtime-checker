@@ -1,17 +1,16 @@
-/* No Globe (noglobe.app): only the FLAT EARTH layers. Global Status chrome that has
- * no data on this site is hidden here; nothing is removed from cesium.css. */
-.hud-top .meters,
-#open-views, #open-views-mobile, #copy-link, #copy-link-mobile, #open-list,
+/* No Globe (noglobe.app): the same chrome as globalstatus.app with only the FLAT EARTH
+ * layers. Parts that have no data on this site are hidden; nothing in cesium.css changes. */
 .rail .country-pick, #btn-stop,
-.feed-col, #close-list,
 .hud-bot .legend, #mobile-pick,
-.traffic-dock, #radius-scope,
+.traffic-dock,
 .air-credit, .ship-credit, .sw-credit, .infra-credit,
-#grid-results, #sdr-listen { display: none !important; }
+#grid-results, #sdr-listen,
+#feed-mode { display: none !important; }
 .welcome-dismiss { display: none !important; }
 /* Layer counts come from Global Status data files; the flat earth layers have none. */
 .welcome-xl-count { display: none !important; }
-/* Cesium World Terrain and ALL GRAPHICS need a Cesium ion token, which this site does not use. */
-#terrain option[value="world"], #graphics-high { display: none !important; }
 /* Simulator styles are not on this site, so their hidden overlays stay hidden. */
 #effects-gz-label, #effects-aim, #effects-hud, #ccw-banner, .stage [hidden] { display: none !important; }
+/* LIST: Global Status feeds (outages, scanners) have no data here. */
+#outage-credit, .feed-col .sdr-filter-wrap { display: none !important; }
+#outage-list:empty::after { content: "Nothing to list yet. Turn on a flat earth layer from LAYERS."; display: block; padding: 12px; color: var(--muted, #8aa0b4); font-size: 11px; letter-spacing: 0.04em; }
