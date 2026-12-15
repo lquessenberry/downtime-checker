@@ -508,37 +508,151 @@
 
   // Global Status integration (Dec 14): the disc may be turned about the screen
   // centre. camera._gsDiscHeading (radians, 0 = 0° longitude straight down) sets the
-  // in-plane up vector; tilt stays locked (direction always -Z).
+  // in-plane up vector. camera._gsDiscTilt (radians, 0 = straight down, the default)
+  // leans the orthographic view toward screen-up so the disc is seen at an angle like
+  // a tabletop (the 2.5D disc). The map itself stays on the z = 0 plane; only the
+  // camera basis changes, so every pin, line and tile keeps its true disc position.
+  var MAX_DISC_TILT = (60 * Math.PI) / 180;
+  function discTilt(camera) {
+    var t = camera._gsDiscTilt;
+    if (typeof t !== "number" || !isFinite(t) || t <= 0) {
+      return 0;
+    }
+    return Math.min(t, MAX_DISC_TILT);
+  }
   function lockDiscHeading(camera) {
     var h = camera._gsDiscHeading;
     h = typeof h === "number" && isFinite(h) ? h : 0;
     var s = Math.sin(h);
     var c = Math.cos(h);
+    var t = discTilt(camera);
+    var st = t === 0 ? 0 : Math.sin(t);
+    var ct = t === 0 ? 1 : Math.cos(t);
+    // Untilted: direction -Z, up (-s, c, 0). Tilted: both turn about right.
+    var dx = -s * st;
+    var dy = c * st;
+    var dz = -ct;
+    var ux = -s * ct;
+    var uy = c * ct;
+    var uz = st;
     var direction = camera.direction;
     var up = camera.up;
     var right = camera.right;
     if (
-      direction.z === -1 &&
-      direction.x === 0 &&
-      direction.y === 0 &&
-      up.x === -s &&
-      up.y === c &&
-      up.z === 0 &&
+      direction.z === dz &&
+      direction.x === dx &&
+      direction.y === dy &&
+      up.x === ux &&
+      up.y === uy &&
+      up.z === uz &&
       right.x === c &&
       right.y === s &&
       right.z === 0
     ) {
       return;
     }
-    direction.x = 0;
-    direction.y = 0;
-    direction.z = -1;
-    up.x = -s;
-    up.y = c;
-    up.z = 0;
+    direction.x = dx;
+    direction.y = dy;
+    direction.z = dz;
+    up.x = ux;
+    up.y = uy;
+    up.z = uz;
     right.x = c;
     right.y = s;
     right.z = 0;
+  }
+
+  // Map point (disc metres) where the orthographic ray from the near-plane offset
+  // (h along right, v along up) meets the z = 0 map plane. Straight down this is
+  // just position + h * right + v * up.
+  function groundPoint(camera, h, v) {
+    var p = camera.position;
+    var r = camera.right;
+    var u = camera.up;
+    var d = camera.direction;
+    var ox = p.x + r.x * h + u.x * v;
+    var oy = p.y + r.y * h + u.y * v;
+    var oz = p.z + r.z * h + u.z * v;
+    if (!(d.z < -1e-9) || (d.x === 0 && d.y === 0)) {
+      return { x: ox, y: oy };
+    }
+    var l = -oz / d.z;
+    return { x: ox + l * d.x, y: oy + l * d.y };
+  }
+
+  // Keep the point in the middle of the screen on the disc, then rebuild the basis
+  // (heading + tilt) and, when tilted, put the camera back along the view ray so the
+  // whole visible map sits in front of the near plane.
+  function placeDiscCamera(camera) {
+    var t = discTilt(camera);
+    var position = camera.position;
+    if (t === 0) {
+      if (camera._gsTiltWas) {
+        var c0 = groundPoint(camera, 0, 0);
+        position.x = c0.x;
+        position.y = c0.y;
+        position.z = R * 2.0;
+        camera._gsTiltWas = false;
+        assignMaxCoord(camera, RIM, RIM);
+      }
+      clampDiscCenter(position);
+      lockDiscHeading(camera);
+      return;
+    }
+    var centre = groundPoint(camera, 0, 0);
+    clampDiscCenter(centre);
+    lockDiscHeading(camera);
+    var l = tiltDistance(camera, t);
+    position.x = centre.x - camera.direction.x * l;
+    position.y = centre.y - camera.direction.y * l;
+    position.z = l * Math.cos(t);
+    if (!camera._gsTiltWas) {
+      // Camera.move clamps the camera itself to _maxCoord; tilted, the camera sits
+      // off the point it looks at, so widen that square (the centre is clamped above).
+      assignMaxCoord(camera, RIM * 16, RIM * 16);
+      camera._gsTiltWas = true;
+    }
+  }
+
+  // Distance along the view from the camera to the map point in the middle of the
+  // screen: just far enough that the bottom edge of the view is still in front.
+  function tiltDistance(camera, t) {
+    var f = camera.frustum;
+    var halfH = f && f.top !== undefined ? Math.max(Math.abs(f.top), Math.abs(f.bottom)) : RIM;
+    return halfH * Math.tan(t) * 1.05 + 1000;
+  }
+
+  // Lean the disc (radians, 0..60°) about the point in the middle of the screen.
+  function setDiscTilt(viewer, radians) {
+    var camera = viewer.scene.camera;
+    var t = typeof radians === "number" && isFinite(radians) ? Math.max(0, Math.min(MAX_DISC_TILT, radians)) : 0;
+    var centre = groundPoint(camera, 0, 0);
+    camera._gsDiscTilt = t;
+    var position = camera.position;
+    if (t === 0 && camera._gsTiltWas) {
+      position.x = centre.x;
+      position.y = centre.y;
+      position.z = R * 2.0;
+      camera._gsTiltWas = false;
+      assignMaxCoord(camera, RIM, RIM);
+      lockDiscHeading(camera);
+    } else if (t > 0) {
+      // Rebuild around the same centre.
+      lockDiscHeading(camera);
+      var l = tiltDistance(camera, t);
+      position.x = centre.x - camera.direction.x * l;
+      position.y = centre.y - camera.direction.y * l;
+      position.z = l * Math.cos(t);
+      if (!camera._gsTiltWas) {
+        assignMaxCoord(camera, RIM * 16, RIM * 16);
+        camera._gsTiltWas = true;
+      }
+    }
+    viewer.scene.requestRender();
+    return t;
+  }
+  function getDiscTilt(viewer) {
+    return discTilt(viewer.scene.camera);
   }
 
   function assignMaxCoord(target, x, y) {
@@ -548,6 +662,20 @@
   }
 
   function discMapPoint(camera, windowPosition) {
+    var canvas = camera._scene && camera._scene.canvas;
+    var frustum = camera.frustum;
+    if (defined(frustum) && defined(frustum.offCenterFrustum)) {
+      frustum = frustum.offCenterFrustum;
+    }
+    if (
+      defined(canvas) && canvas.clientWidth > 0 && canvas.clientHeight > 0 &&
+      defined(frustum) && isFinite(frustum.right) && isFinite(frustum.top)
+    ) {
+      // Same offsets as Camera.getPickRay (orthographic), followed to the map plane.
+      var x = ((2.0 / canvas.clientWidth) * windowPosition.x - 1.0) * (frustum.right - frustum.left) * 0.5;
+      var y = ((2.0 / canvas.clientHeight) * (canvas.clientHeight - windowPosition.y) - 1.0) * (frustum.top - frustum.bottom) * 0.5;
+      return groundPoint(camera, x, y);
+    }
     var ray = camera.getPickRay(windowPosition);
     if (!defined(ray) || !defined(ray.origin)) {
       return undefined;
@@ -593,10 +721,63 @@
     camera.update = function (mode) {
       var result = guard.cameraUpdate.apply(this, arguments);
       if (projection.flat && this._mode === SceneMode.SCENE2D) {
-        clampDiscCenter(this.position);
-        lockDiscHeading(this);
+        placeDiscCamera(this);
       }
       return result;
+    };
+
+    // Tilted disc: Scene's 2D render (and every pick render) slides the camera along
+    // Z to sit just before each frustum, which is only right when looking straight
+    // down. While tilted, turn that write into the same move along the view ray,
+    // open the depth range to the whole tilted view, and put the camera back after.
+    guard.ownExecute = Object.prototype.hasOwnProperty.call(scene, "updateAndExecuteCommands");
+    guard.execute = scene.updateAndExecuteCommands;
+    guard.nearToFar2D = scene.nearToFarDistance2D;
+    scene.updateAndExecuteCommands = function () {
+      var t = discTilt(camera);
+      if (!projection.flat || scene.mode !== SceneMode.SCENE2D || t === 0 || !camera._gsTiltWas) {
+        if (scene.nearToFarDistance2D !== guard.nearToFar2D) {
+          scene.nearToFarDistance2D = guard.nearToFar2D;
+        }
+        return guard.execute.apply(this, arguments);
+      }
+      var pos = camera.position;
+      var bx = pos.x;
+      var by = pos.y;
+      var bz = pos.z;
+      var d = camera.direction;
+      var dx = d.x;
+      var dy = d.y;
+      var dz = d.z;
+      var f = camera.frustum;
+      var halfH = Math.max(Math.abs(f.top), Math.abs(f.bottom));
+      var depth = (2 * halfH * Math.sin(t)) + bz / Math.cos(t) + RIM * 0.05;
+      scene.nearToFarDistance2D = depth;
+      f.near = 1.0;
+      f.far = depth;
+      var cur = bz;
+      Object.defineProperty(pos, "z", {
+        configurable: true,
+        enumerable: true,
+        get: function () {
+          return cur;
+        },
+        set: function (v) {
+          // Scene writes z = z0 - near + 1: move forward (near - 1) along the view.
+          var forward = bz - v;
+          pos.x = bx + dx * forward;
+          pos.y = by + dy * forward;
+          cur = bz + dz * forward;
+        },
+      });
+      try {
+        return guard.execute.apply(this, arguments);
+      } finally {
+        delete pos.z;
+        pos.x = bx;
+        pos.y = by;
+        pos.z = bz;
+      }
     };
 
     camera.pickEllipsoid = function (windowPosition, ellipsoid, result) {
@@ -615,11 +796,12 @@
       if (!defined(point) || outsideDisc(point.x, point.y)) {
         return undefined;
       }
-      var picked = guard.pickEllipsoid.apply(this, arguments);
+      // Tilted, the stock 2D pick reads the ray's near-plane origin, not the map.
+      var picked = discTilt(this) > 0 ? undefined : guard.pickEllipsoid.apply(this, arguments);
       // Interior misses stay misses (empty canvas, no ray). Only the outer
       // ring needs a fallback: latitude -π/2 can fall a ulp under the stock
       // `< -π/2` test, and that click is still on the disc.
-      if (defined(picked) || point.x * point.x + point.y * point.y < RIM * RIM) {
+      if (defined(picked) || (discTilt(this) === 0 && point.x * point.x + point.y * point.y < RIM * RIM)) {
         return picked;
       }
       var cartographic = projection.unproject({
@@ -656,6 +838,12 @@
     controller.enableTilt = guard.enableTilt;
     camera.update = guard.cameraUpdate;
     camera.pickEllipsoid = guard.pickEllipsoid;
+    if (guard.ownExecute) {
+      scene.updateAndExecuteCommands = guard.execute;
+    } else {
+      delete scene.updateAndExecuteCommands;
+    }
+    scene.nearToFarDistance2D = guard.nearToFar2D;
     discGuards.delete(viewer);
   }
 
@@ -848,6 +1036,11 @@
     camera.position.y = 0.0;
     camera.position.z = sentinel;
     camera._gsDiscHeading = 0;
+    camera._gsDiscTilt = 0;
+    if (camera._gsTiltWas) {
+      camera._gsTiltWas = false;
+      assignMaxCoord(camera, RIM, RIM);
+    }
     lockDiscHeading(camera);
 
     var frustum = camera.frustum;
@@ -1380,6 +1573,9 @@
     installProjection: installProjection,
     setMode: setMode,
     frameDisc: frameDisc,
+    setDiscTilt: setDiscTilt,
+    getDiscTilt: getDiscTilt,
+    MAX_DISC_TILT: MAX_DISC_TILT,
     screenToCartographic: screenToCartographic,
     setIceWallVisible: setIceWallVisible,
     setGraticuleVisible: setGraticuleVisible,

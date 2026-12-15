@@ -1693,6 +1693,16 @@
     var ry = defined(right) && isFiniteNumber(right.y) ? right.y : 0;
     var ux = defined(up) && isFiniteNumber(up.x) ? up.x : 0;
     var uy = defined(up) && isFiniteNumber(up.y) ? up.y : 1;
+    // Tilted disc (FlatEarth.setDiscTilt): follow each corner ray down to the map
+    // plane. Straight down the direction has no x / y and this adds nothing.
+    var pz = defined(position) && isFiniteNumber(position.z) ? position.z : 0;
+    var rz = defined(right) && isFiniteNumber(right.z) ? right.z : 0;
+    var uz = defined(up) && isFiniteNumber(up.z) ? up.z : 0;
+    var dir = camera.direction;
+    var dx = defined(dir) && isFiniteNumber(dir.x) ? dir.x : 0;
+    var dy = defined(dir) && isFiniteNumber(dir.y) ? dir.y : 0;
+    var dz = defined(dir) && isFiniteNumber(dir.z) ? dir.z : -1;
+    var tilted = dz < -1e-9 && (dx !== 0 || dy !== 0);
     var hs = [span.left, span.right];
     var vs = [span.bottom, span.top];
     var minX = Infinity;
@@ -1705,6 +1715,11 @@
       for (j = 0; j < 2; j++) {
         var x = px + hs[i] * rx + vs[j] * ux;
         var y = py + hs[i] * ry + vs[j] * uy;
+        if (tilted) {
+          var l = -(pz + hs[i] * rz + vs[j] * uz) / dz;
+          x += l * dx;
+          y += l * dy;
+        }
         if (x < minX) {
           minX = x;
         }
@@ -3468,6 +3483,38 @@
   // encoded per vertex. A float32 model matrix at the rim swims by about 2 m,
   // so the command does not use one. The GeometryInstance still carries the
   // tile-center relative positions for the shared API.
+  // Global Status integration (Dec 14): tilted disc (FlatEarth.setDiscTilt). Seen at an
+  // angle, one depth step covers metres, so the 0.25 / 0.5 / 1 m lifts would tie and
+  // flicker. While tilted the underlay and caps drop further below the tiles, in
+  // proportion to the depth the view spans; tiles stay at TILE_LIFT, under the app's
+  // overlays. Straight down nothing moves.
+  var TILT_SPREAD_MATRIX = null;
+  function tiltSpread(viewer, command, lift) {
+    var Cesium = root.Cesium;
+    var camera = viewer.scene.camera;
+    var t = camera._gsDiscTilt;
+    var k = 1;
+    if (typeof t === "number" && t > 0 && lift < TILE_LIFT) {
+      var f = camera.frustum;
+      var halfH = defined(f) && isFiniteNumber(f.top) ? Math.max(Math.abs(f.top), Math.abs(f.bottom)) : 2e7;
+      k = Math.max(1, 2 * halfH * Math.sin(t) * 1e-4);
+    }
+    var dz = (lift - TILE_LIFT) * (k - 1);
+    if (dz === 0) {
+      if (command.modelMatrix !== Cesium.Matrix4.IDENTITY && !Cesium.Matrix4.equals(command.modelMatrix, Cesium.Matrix4.IDENTITY)) {
+        command.modelMatrix = Cesium.Matrix4.clone(Cesium.Matrix4.IDENTITY);
+      }
+      return;
+    }
+    if (!TILT_SPREAD_MATRIX) {
+      TILT_SPREAD_MATRIX = new Cesium.Cartesian3();
+    }
+    TILT_SPREAD_MATRIX.x = dz;
+    TILT_SPREAD_MATRIX.y = 0;
+    TILT_SPREAD_MATRIX.z = 0;
+    command.modelMatrix = Cesium.Matrix4.fromTranslation(TILT_SPREAD_MATRIX, command.modelMatrix);
+  }
+
   function makeTexturedMesh(viewer, built, image, lift, ownsTexture, sharedTexture) {
     var Cesium = root.Cesium;
     var context = viewer.scene.context;
@@ -3590,6 +3637,7 @@
         if (!isFlatView(viewer)) {
           return;
         }
+        tiltSpread(viewer, command, lift);
         frameState.commandList.push(command);
       },
       isDestroyed: function () {
