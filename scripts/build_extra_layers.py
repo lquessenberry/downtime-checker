@@ -202,9 +202,14 @@ for cv, feed, nm in [
         url=USGS + feed + ".geojson", fmt="geojson", refresh=300, color="#f0a35e",
         fields=[["mag", "Magnitude"], ["place", "Place"], ["time", "Time", "ms"], ["depth", "Depth (km)"]], title="place")
 skip(3, "USGS - M2.5+ Earthquakes (Today)", "duplicate", "Same USGS 2.5_day feed as existing GLOBAL EARTHQUAKES", "GLOBAL EARTHQUAKES")
-add(3, "USGS - Tectonic Plate Boundaries", "usgs-plates", "Global Tectonic Plate Boundaries (USGS)", "natural-disasters",
-    "Plates & Volcanoes", "arcgis", "USGS (public domain)", "Plate boundary lines from the USGS map service.",
-    url="https://earthquake.usgs.gov/arcgis/rest/services/eq/map_plateboundaries/MapServer", show="")
+# The USGS map service (earthquake.usgs.gov/arcgis .../map_plateboundaries) stopped answering in Dec 2026;
+# the same boundaries come from the PB2002 feature service as lines, which also draw on the Flat Earth disc.
+add(3, "USGS - Tectonic Plate Boundaries", "usgs-plates", "Global Tectonic Plate Boundaries", "natural-disasters",
+    "Plates & Volcanoes", "lines",
+    "Peter Bird (2003), PB2002 plate boundary model, prepared by Hugo Ahlenius / Nordpil (Open Data Commons)",
+    "Plate boundary lines from the PB2002 model (241 boundaries).",
+    url="https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Tectonic_Plates_and_Boundaries/FeatureServer/0",
+    fmt="arcgis", stroke="#f0a35e", color="#f0a35e", lineFields=["Name", "Type"], lineLabels=["Boundary", "Type"])
 add(3, "Global Volcanoes (Holocene Period)", "gvp-holocene", "Global Volcanoes: Holocene Period", "natural-disasters",
     "Plates & Volcanoes", "points", "Smithsonian Global Volcanism Program, Volcanoes of the World (snapshot %s)" % TODAY,
     "Volcanoes with eruptions or unrest in roughly the last 12,000 years.", url="/layers-data/snapshots/gvp-holocene.json",
