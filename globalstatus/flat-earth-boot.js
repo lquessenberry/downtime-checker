@@ -18,8 +18,8 @@
  */
 (function () {
   "use strict";
-  var V = "20261215zz26";
-  var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js", "flat-earth-seasons.js", "flat-earth-tests.js", "flat-earth-tests-b1.js", "flat-earth-tests-b2.js", "flat-earth-tests-b3.js"];
+  var V = "20261215zz27";
+  var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js", "flat-earth-seasons.js", "flat-earth-tests.js", "flat-earth-tests-b1.js", "flat-earth-tests-b2.js", "flat-earth-tests-b3.js", "flat-earth-airmap.js"];
   var OFF_KEY = "gsFlatEarthOff";
   var off = false;
   try {
