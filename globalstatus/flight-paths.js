@@ -1,0 +1,746 @@
+/* Global Status · GLOBAL AIRLINE ROUTES (static)
+ *
+ * Scheduled nonstop routes, separate from LIVE AIR TRAFFIC. Off until toggled.
+ * The route file is fetched only inside add(). Lines are one PolylineCollection.
+ * PolylineCollection has no arcType GEODESIC, so the builder stored great-circle
+ * samples (about one point per 160 km). Antimeridian crossings are already split.
+ *
+ * Flat Earth: listen for "gs-flat-earth-change" and, when window.GsaFlatEarth
+ * is active, rebuild positions with GsaFlatEarth.project(lon, lat). See FLAT-EARTH.md.
+ *
+ * Draft. Cache string 20261214fp1 must be confirmed unused before any ship.
+ * Do not edit cesium.css or sky.js. This file does not touch state.layers.aircraft.
+ */
+(function (root) {
+  "use strict";
+
+  const KEY = "flight-paths";
+  const NAME = "GLOBAL AIRLINE ROUTES";
+  const KIND = "flight-paths";
+  const V = "20261214fp1";
+  const DATA = "/layers-data/flight-paths/routes.bin.gz?v=" + V;
+  const CSS = "/flight-paths.css?v=" + V;
+  const LINE = "#e7c27a";
+  const WIDTH = 1.3;
+  const HI_WIDTH = 2.2;
+  const CARD_CREDIT = "Scheduled nonstop routes as of Nov 27, 2026. WhatFliesWhere, CC BY 4.0. Airlines (OpenFlights, 2014), Open Database License (ODbL).";
+  const REGISTRY_CREDIT = "Scheduled routes: WhatFliesWhere, CC BY 4.0, as of Nov 27, 2026. Contains information from OpenFlights, ODbL 1.0. A saved copy; the browser never calls other sites.";
+  const DESC = "Scheduled nonstop airline routes between airports. Lines only, separate from live air traffic. Zoomed out, only routes that touch the busiest airports are drawn.";
+
+  // Route colours by the region of the busier end (pack flag bit 2 marks ib as
+  // busier by weekly departures). Seven colours, chosen to stay apart for the
+  // common kinds of colour blindness and to read on dark imagery and slate UI.
+  const ALPHA = 0.6;
+  const PALETTE = {
+    NA: ["North America", "#4cc9f0"],
+    LA: ["Latin America", "#5fd068"],
+    EU: ["Europe", "#ffd166"],
+    AF: ["Africa", "#ff9f43"],
+    ME: ["Middle East & North Africa", "#f06bd0"],
+    AS: ["Asia", "#ff5c7a"],
+    OC: ["Oceania", "#a78bfa"],
+    OT: ["Other", "#c9d4da"],
+  };
+  const PALETTE_ORDER = ["NA", "LA", "EU", "AF", "ME", "AS", "OC"];
+  const MENA = new Set(("DZ BH EG IR IQ IL JO KW LB LY MA OM PS QA SA SY TN TR AE YE EH SD").split(" "));
+  const LATIN_NA = new Set(("MX GT BZ SV HN NI CR PA CU DO HT JM PR BS BB TT AG DM GD KN LC VC AW CW SX KY TC VG VI AI MS GP MQ BL MF BQ").split(" "));
+
+  function colorRegion(ap) {
+    if (!ap) return "OT";
+    if (MENA.has(ap.cc)) return "ME";
+    if (ap.cont === "SA") return "LA";
+    if (ap.cont === "NA") return LATIN_NA.has(ap.cc) ? "LA" : "NA";
+    if (ap.cont === "AF" || ap.cont === "EU" || ap.cont === "AS" || ap.cont === "OC") return ap.cont;
+    return "OT";
+  }
+
+  function routeColorKey(route) {
+    const idx = (route.flags & 4) ? route.ib : route.ia;
+    return colorRegion(pack.airports[idx]);
+  }
+
+  const REGIONS = [
+    ["", "All regions"],
+    ["AF", "Africa"],
+    ["AS", "Asia"],
+    ["EU", "Europe"],
+    ["NA", "North America"],
+    ["SA", "South America"],
+    ["OC", "Oceania"],
+    ["AN", "Antarctica"],
+  ];
+
+  if (root.GSX_REGISTRY && Array.isArray(root.GSX_REGISTRY.layers)) {
+    if (!root.GSX_REGISTRY.layers.some(function (layer) { return layer.key === KEY; })) {
+      root.GSX_REGISTRY.layers.push({
+        key: KEY,
+        name: NAME,
+        group: "transportation",
+        sub: "",
+        kind: KIND,
+        color: LINE,
+        desc: DESC,
+        credit: REGISTRY_CREDIT,
+      });
+    }
+  }
+
+  let packPromise = null;
+  let pack = null;
+  let state = null;
+
+  function asBuffer(input) {
+    if (input instanceof ArrayBuffer) return input;
+    return input.buffer.slice(input.byteOffset, input.byteOffset + input.byteLength);
+  }
+
+  function textAt(bytes, start, length) {
+    return new TextDecoder("utf-8").decode(bytes.subarray(start, start + length));
+  }
+
+  // FPR1 little-endian. See scripts/flight-paths/build_flight_paths.py encode_binary.
+  function decode(input) {
+    const buffer = asBuffer(input);
+    const view = new DataView(buffer);
+    const bytes = new Uint8Array(buffer);
+    if (bytes.length < 15 || String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]) !== "FPR1") {
+      throw new Error("not a flight-paths pack");
+    }
+    let off = 4;
+    const version = view.getUint8(off); off += 1;
+    if (version !== 1) throw new Error("unsupported flight-paths pack");
+    const stepKm = view.getUint16(off, true); off += 2;
+    const nAirports = view.getUint16(off, true); off += 2;
+    const nAirlines = view.getUint16(off, true); off += 2;
+    const nRoutes = view.getUint32(off, true); off += 4;
+    const airports = new Array(nAirports);
+    for (let i = 0; i < nAirports; i += 1) {
+      const iata = String.fromCharCode(bytes[off], bytes[off + 1], bytes[off + 2]);
+      off += 3;
+      const nameLen = view.getUint16(off, true); off += 2;
+      const name = textAt(bytes, off, nameLen); off += nameLen;
+      const cityLen = view.getUint16(off, true); off += 2;
+      const city = textAt(bytes, off, cityLen); off += cityLen;
+      const cc = String.fromCharCode(bytes[off], bytes[off + 1]).trim();
+      const cont = String.fromCharCode(bytes[off + 2], bytes[off + 3]);
+      const lat = view.getInt32(off + 4, true) / 1000;
+      const lon = view.getInt32(off + 8, true) / 1000;
+      off += 12;
+      airports[i] = { iata: iata, name: name, city: city, cc: cc, cont: cont, lat: lat, lon: lon };
+    }
+    const airlines = new Array(nAirlines);
+    for (let i = 0; i < nAirlines; i += 1) {
+      const nameLen = view.getUint16(off, true); off += 2;
+      airlines[i] = textAt(bytes, off, nameLen);
+      off += nameLen;
+    }
+    const routes = new Array(nRoutes);
+    for (let r = 0; r < nRoutes; r += 1) {
+      const ia = view.getUint16(off, true);
+      const ib = view.getUint16(off + 2, true);
+      const km = view.getUint16(off + 4, true);
+      const tier = view.getUint8(off + 6);
+      const flags = view.getUint8(off + 7);
+      const extra = view.getUint8(off + 8);
+      const nAir = view.getUint8(off + 9);
+      off += 10;
+      const al = new Array(nAir);
+      for (let j = 0; j < nAir; j += 1) {
+        al[j] = view.getUint16(off, true);
+        off += 2;
+      }
+      const nSeg = view.getUint8(off); off += 1;
+      const segs = new Array(nSeg);
+      for (let s = 0; s < nSeg; s += 1) {
+        const npts = view.getUint16(off, true);
+        let lon = view.getInt32(off + 2, true);
+        let lat = view.getInt32(off + 6, true);
+        off += 10;
+        const flat = new Array(npts * 2);
+        flat[0] = lon / 1000;
+        flat[1] = lat / 1000;
+        for (let p = 1; p < npts; p += 1) {
+          let dx = view.getInt16(off, true);
+          let dy = view.getInt16(off + 2, true);
+          off += 4;
+          if (dx === -32768) {
+            dx = view.getInt32(off, true);
+            dy = view.getInt32(off + 4, true);
+            off += 8;
+          }
+          lon += dx;
+          lat += dy;
+          flat[p * 2] = lon / 1000;
+          flat[p * 2 + 1] = lat / 1000;
+        }
+        segs[s] = flat;
+      }
+      routes[r] = { ia: ia, ib: ib, km: km, tier: tier, flags: flags, extra: extra, al: al, segs: segs };
+    }
+    if (off !== buffer.byteLength) throw new Error("flight-paths pack has trailing bytes");
+    return { v: version, stepKm: stepKm, airports: airports, airlines: airlines, routes: routes };
+  }
+
+  function ungzip(buf) {
+    const u8 = new Uint8Array(buf);
+    const gzipped = u8.length > 2 && u8[0] === 0x1f && u8[1] === 0x8b;
+    if (!gzipped) return Promise.resolve(buf);
+    if (typeof root.DecompressionStream !== "function") {
+      return Promise.reject(new Error("this browser cannot unzip the route file"));
+    }
+    const stream = new Blob([buf]).stream().pipeThrough(new root.DecompressionStream("gzip"));
+    return new Response(stream).arrayBuffer();
+  }
+
+  function loadPack() {
+    if (pack) return Promise.resolve(pack);
+    if (!packPromise) {
+      packPromise = fetch(DATA).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.arrayBuffer();
+      }).then(ungzip).then(function (raw) {
+        pack = decode(raw);
+        return pack;
+      });
+      packPromise.catch(function () { packPromise = null; });
+    }
+    return packPromise;
+  }
+
+  function esc(api, value) {
+    if (api && api.esc) return api.esc(value);
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function placeLine(airport) {
+    const where = [airport.city, airport.cc].filter(Boolean).join(", ");
+    return where ? airport.name + " (" + where + ")" : airport.name;
+  }
+
+  function airlineLine(route) {
+    if (!route.al.length) return "Not in the 2014 list";
+    const names = route.al.map(function (ix) { return pack.airlines[ix]; });
+    let text = names.join(", ");
+    if (route.extra) text += ", and " + route.extra + " more";
+    return text;
+  }
+
+  function makeItem(route) {
+    const from = pack.airports[route.ia];
+    const to = pack.airports[route.ib];
+    const seg = route.segs[0];
+    const mid = Math.floor(seg.length / 4) * 2;
+    const miles = Math.round(route.km * 0.621371);
+    const direction = (route.flags & 1)
+      ? "One way, " + from.iata + " to " + to.iata
+      : "Both ways";
+    return {
+      xl: true,
+      xlKey: KEY,
+      layer: "xl:" + KEY,
+      kind: NAME,
+      name: from.iata + "\u2013" + to.iata,
+      lat: seg[mid + 1],
+      lon: seg[mid],
+      facts: [
+        ["From", placeLine(from)],
+        ["To", placeLine(to)],
+        ["Distance", route.km.toLocaleString("en-US") + " km (" + miles.toLocaleString("en-US") + " mi)"],
+        ["Direction", direction],
+        ["Airlines (OpenFlights, 2014)", airlineLine(route)],
+      ],
+    };
+  }
+
+  function popupHtml(item, opts, api) {
+    const rows = (item.facts || []).map(function (pair) {
+      return "<div><dt>" + esc(api, pair[0]) + "</dt><dd>" + esc(api, pair[1]) + "</dd></div>";
+    }).join("");
+    return "<br><dl class=\"nearby-facts gsx-facts fp-facts\">" + rows + "</dl>"
+      + "<span class=\"gsx-card-credit\">" + esc(api, CARD_CREDIT) + "</span>";
+  }
+
+  // Flat Earth on prod (PR #617) exposes GsaFlatEarth.isActive() and toggles the
+  // "gs-flat-earth" class on <html>. The disc API this draft expected
+  // (active / project / unproject / gs-flat-earth-change) is not there yet.
+  function flatActive() {
+    const flat = root.GsaFlatEarth;
+    if (flat && typeof flat.isActive === "function") {
+      try { if (flat.isActive()) return true; } catch (err) { /* fall through */ }
+    }
+    if (flat && typeof flat.active === "function") {
+      try { if (flat.active()) return true; } catch (err) { /* fall through */ }
+    }
+    try { return document.documentElement.classList.contains("gs-flat-earth"); } catch (err) { return false; }
+  }
+
+  function discOn() {
+    const flat = root.GsaFlatEarth;
+    return !!(flatActive() && flat && typeof flat.project === "function");
+  }
+
+  // Flat Earth is on but the disc API is missing: hide the routes instead of
+  // drawing globe positions that the disc would place wrongly.
+  function hiddenForFlat() {
+    return flatActive() && !discOn();
+  }
+
+  function positionsFor(route) {
+    const Cesium = root.Cesium;
+    const out = [];
+    const disc = discOn();
+    for (let s = 0; s < route.segs.length; s += 1) {
+      const seg = route.segs[s];
+      if (!disc) {
+        out.push(Cesium.Cartesian3.fromDegreesArray(seg));
+        continue;
+      }
+      let run = [];
+      for (let i = 0; i < seg.length; i += 2) {
+        const point = root.GsaFlatEarth.project(seg[i], seg[i + 1]);
+        if (!point) {
+          if (run.length >= 2) out.push(run);
+          run = [];
+        } else {
+          run.push(point);
+        }
+      }
+      if (run.length >= 2) out.push(run);
+    }
+    return out;
+  }
+
+  function cameraHeight() {
+    try { return state.viewer.camera.positionCartographic.height; } catch (err) { return 2e7; }
+  }
+
+  function phoneSized() {
+    try { return root.matchMedia("(max-width: 700px)").matches; } catch (err) { return false; }
+  }
+
+  function tierCapFor(height) {
+    let cap = 5;
+    if (height > 8e6) cap = 1;
+    else if (height > 3.5e6) cap = 2;
+    else if (height > 1.2e6) cap = 3;
+    else if (height > 4e5) cap = 4;
+    // Tier 2 is already 12,771 lines, past the phone budget. Stay on tier 1
+    // until the person turns on More routes.
+    if (phoneSized() && !state.more && cap > 1) cap = 1;
+    return cap;
+  }
+
+  function routeWanted(route, cap) {
+    if (route.tier > cap) return false;
+    if (state.hubs && (route.flags & 2) === 0) return false;
+    if (state.region) {
+      const from = pack.airports[route.ia];
+      const to = pack.airports[route.ib];
+      if (from.cont !== state.region && to.cont !== state.region) return false;
+    }
+    return true;
+  }
+
+  function clearHighlight() {
+    if (!state || !state.hiRec) return;
+    const lines = state.hiRec.lines;
+    for (let i = 0; i < lines.length; i += 1) {
+      lines[i].material = state.hiRec.mat || state.mat;
+      lines[i].width = WIDTH;
+    }
+    state.hiRec = null;
+  }
+
+  function highlight(item) {
+    if (!state) return;
+    if (state.hiRec && state.hiRec.item === item) return;
+    clearHighlight();
+    if (!item) return;
+    const found = state.byItem.get(item);
+    if (!found) return;
+    for (let i = 0; i < found.lines.length; i += 1) {
+      found.lines[i].material = state.hiMat;
+      found.lines[i].width = HI_WIDTH;
+    }
+    state.hiRec = found;
+    requestRender();
+  }
+
+  function requestRender() {
+    const scene = state && state.viewer && state.viewer.scene;
+    if (scene && scene.requestRender) scene.requestRender();
+  }
+
+  function buildRoute(index, route) {
+    const item = makeItem(route);
+    const mat = state.mats[routeColorKey(route)] || state.mat;
+    const lines = [];
+    const groups = positionsFor(route);
+    for (let i = 0; i < groups.length; i += 1) {
+      if (!groups[i] || groups[i].length < 2) continue;
+      lines.push(state.coll.add({
+        positions: groups[i],
+        width: WIDTH,
+        material: mat,
+        id: item,
+        show: true,
+      }));
+    }
+    const rec = { lines: lines, item: item, mat: mat };
+    state.built.set(index, rec);
+    state.byItem.set(item, rec);
+  }
+
+  function applyLod() {
+    const cap = tierCapFor(cameraHeight());
+    state.tierCap = cap;
+    const hideFlat = hiddenForFlat();
+    state.hiddenForFlat = hideFlat;
+    if (state.coll) state.coll.show = !hideFlat;
+    if (state.bar) state.bar.hidden = hideFlat;
+    const routes = pack.routes;
+    let shown = 0;
+    for (let i = 0; i < routes.length; i += 1) {
+      const route = routes[i];
+      const show = !hideFlat && routeWanted(route, cap);
+      let rec = state.built.get(i);
+      if (show && !rec) {
+        buildRoute(i, route);
+        rec = state.built.get(i);
+      }
+      if (!rec) continue;
+      for (let p = 0; p < rec.lines.length; p += 1) rec.lines[p].show = show;
+      if (show) shown += 1;
+    }
+    state.shown = shown;
+    if (state.hiRec) {
+      const still = state.hiRec.lines.some(function (line) { return line.show; });
+      if (!still) clearHighlight();
+    }
+  }
+
+  function tierPhrase(cap) {
+    if (cap <= 1) return "routes that touch the 50 busiest airports";
+    if (cap === 2) return "routes that touch the 100 busiest airports";
+    if (cap === 3) return "routes that touch the 200 busiest airports";
+    if (cap === 4) return "routes that touch the 500 busiest airports";
+    return "all saved routes";
+  }
+
+  function infoText() {
+    if (state.hiddenForFlat) return "Hidden while Flat Earth view is on.";
+    let text = "Showing " + tierPhrase(state.tierCap) + ".";
+    if (state.region) text += " Region filter is on.";
+    if (state.hubs) text += " Major hubs only.";
+    if (phoneSized() && !state.more) text += " On a phone, zoom stays on the busier routes until More routes is on.";
+    return text;
+  }
+
+  function publish() {
+    if (!state) return;
+    state.s.count = state.shown;
+    state.s.info = infoText();
+    if (state.api && state.api.render) state.api.render(state.L.key);
+    const zoom = state.bar && state.bar.querySelector("[data-fp-zoom]");
+    if (zoom) zoom.textContent = tierPhrase(state.tierCap);
+    requestRender();
+  }
+
+  function ensureCss() {
+    if (typeof document === "undefined" || document.getElementById("fp-css")) return;
+    const link = document.createElement("link");
+    link.id = "fp-css";
+    link.rel = "stylesheet";
+    link.href = CSS;
+    document.head.appendChild(link);
+  }
+
+  function mountBar() {
+    const host = state.viewer.container || document.getElementById("cesium");
+    if (!host) return;
+    const bar = document.createElement("div");
+    bar.className = "fp-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Airline route filters");
+    let html = "<span class=\"fp-label\">GLOBAL AIRLINE ROUTES</span><span class=\"fp-zoom\" data-fp-zoom></span>";
+    for (let i = 0; i < REGIONS.length; i += 1) {
+      const on = REGIONS[i][0] === "" ? "true" : "false";
+      html += "<button type=\"button\" class=\"fp-chip\" data-fp-region=\"" + REGIONS[i][0] + "\" aria-pressed=\"" + on + "\">"
+        + REGIONS[i][1] + "</button>";
+    }
+    html += "<button type=\"button\" class=\"fp-chip\" data-fp-hub aria-pressed=\"false\">Major hubs</button>";
+    html += "<button type=\"button\" class=\"fp-chip fp-more\" data-fp-more aria-pressed=\"false\">More routes</button>";
+    html += "<span class=\"fp-key\" aria-label=\"Route colours by region of the busier airport\"><span class=\"fp-key-title\">Colour: busier end</span>";
+    for (let k = 0; k < PALETTE_ORDER.length; k += 1) {
+      const entry = PALETTE[PALETTE_ORDER[k]];
+      html += "<span class=\"fp-key-item\"><i class=\"fp-key-swatch\" style=\"background:" + entry[1] + "\" aria-hidden=\"true\"></i>" + entry[0] + "</span>";
+    }
+    html += "</span>";
+    bar.innerHTML = html;
+    bar.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); });
+    bar.addEventListener("click", onBarClick);
+    host.appendChild(bar);
+    state.bar = bar;
+    const more = bar.querySelector("[data-fp-more]");
+    if (more) more.hidden = !phoneSized();
+  }
+
+  function onBarClick(ev) {
+    const region = ev.target.closest("[data-fp-region]");
+    const hub = ev.target.closest("[data-fp-hub]");
+    const more = ev.target.closest("[data-fp-more]");
+    if (!state) return;
+    if (region) {
+      state.region = region.getAttribute("data-fp-region") || "";
+      const chips = state.bar.querySelectorAll("[data-fp-region]");
+      for (let i = 0; i < chips.length; i += 1) {
+        chips[i].setAttribute("aria-pressed", chips[i] === region ? "true" : "false");
+      }
+    } else if (hub) {
+      state.hubs = !state.hubs;
+      hub.setAttribute("aria-pressed", state.hubs ? "true" : "false");
+    } else if (more) {
+      state.more = !state.more;
+      more.setAttribute("aria-pressed", state.more ? "true" : "false");
+    } else {
+      return;
+    }
+    applyLod();
+    publish();
+  }
+
+  function onCamera() {
+    if (!state) return;
+    const cap = tierCapFor(cameraHeight());
+    if (cap !== state.tierCap) {
+      applyLod();
+      publish();
+    }
+  }
+
+  function onFlatChange() {
+    if (!state || !pack) return;
+    const now = flatActive();
+    if (now === state.flatWas && !discOn()) return;
+    state.flatWas = now;
+    clearHighlight();
+    state.built.clear();
+    state.byItem.clear();
+    if (state.coll && state.coll.removeAll) state.coll.removeAll();
+    applyLod();
+    publish();
+  }
+
+  function canvasPoint(ev) {
+    const rect = state.viewer.scene.canvas.getBoundingClientRect();
+    return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+  }
+
+  function finePointer() {
+    try { return root.matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (err) { return false; }
+  }
+
+  function onPointerMove(ev) {
+    if (!state || !finePointer()) return;
+    if (cameraHeight() > 2e6) {
+      if (state.hiRec) { clearHighlight(); requestRender(); }
+      return;
+    }
+    const now = Date.now();
+    if (now - state.lastHover < 120) return;
+    state.lastHover = now;
+    highlight(nearest(canvasPoint(ev)));
+  }
+
+  function deltaLon(a, b) {
+    let d = Math.abs(a - b) % 360;
+    if (d > 180) d = 360 - d;
+    return d;
+  }
+
+  function nearBox(lat, lon, route, span) {
+    const from = pack.airports[route.ia];
+    const to = pack.airports[route.ib];
+    if (Math.abs(from.lat - lat) <= span && deltaLon(from.lon, lon) <= span) return true;
+    if (Math.abs(to.lat - lat) <= span && deltaLon(to.lon, lon) <= span) return true;
+    const seg = route.segs[0];
+    const mid = Math.floor(seg.length / 4) * 2;
+    return Math.abs(seg[mid + 1] - lat) <= span && deltaLon(seg[mid], lon) <= span;
+  }
+
+  function clickLatLon(position) {
+    const Cesium = root.Cesium;
+    const flat = root.GsaFlatEarth;
+    if (discOn() && flat && typeof flat.unproject === "function") {
+      const ll = flat.unproject(position);
+      if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lon)) return ll;
+    }
+    try {
+      const cart = state.viewer.camera.pickEllipsoid(position, Cesium.Ellipsoid.WGS84);
+      if (!cart) return null;
+      const c = Cesium.Cartographic.fromCartesian(cart);
+      return { lat: Cesium.Math.toDegrees(c.latitude), lon: Cesium.Math.toDegrees(c.longitude) };
+    } catch (err) {
+      return null;
+    }
+  }
+
+  // Thin lines miss drillPick. Test vertices of visible routes near the click.
+  function nearest(position) {
+    if (!state || !pack || !position || !root.Cesium) return null;
+    if (state.hiddenForFlat || hiddenForFlat()) return null;
+    const here = clickLatLon(position);
+    if (!here) return null;
+    const Cesium = root.Cesium;
+    const height = cameraHeight();
+    const span = height > 8e6 ? 25 : height > 3e6 ? 12 : height > 1e6 ? 5 : height > 3e5 ? 2 : 0.8;
+    const coarse = height > 3e6;
+    const ST = Cesium.SceneTransforms;
+    const toWin = ST.worldToWindowCoordinates || ST.wgs84ToWindowCoordinates;
+    const scene = state.viewer.scene;
+    let best = null;
+    let bestD = 14 * 14;
+    const routes = pack.routes;
+    for (let i = 0; i < routes.length; i += 1) {
+      const rec = state.built.get(i);
+      if (!rec || !rec.lines.length || !rec.lines[0].show) continue;
+      if (!nearBox(here.lat, here.lon, routes[i], span)) continue;
+      const segs = routes[i].segs;
+      for (let s = 0; s < segs.length; s += 1) {
+        const seg = segs[s];
+        // Zoomed out, the line is short on screen: the middle vertex is enough.
+        // Closer in, test every stored vertex (about one per 160 km).
+        const start = coarse ? Math.floor(seg.length / 4) * 2 : 0;
+        const step = coarse ? seg.length : 2;
+        for (let k = start; k < seg.length; k += step) {
+          const projected = toWin(scene, Cesium.Cartesian3.fromDegrees(seg[k], seg[k + 1], 0));
+          if (!projected) continue;
+          const dx = projected.x - position.x;
+          const dy = projected.y - position.y;
+          const dist = dx * dx + dy * dy;
+          if (dist < bestD) {
+            bestD = dist;
+            best = rec.item;
+          }
+        }
+      }
+    }
+    return best;
+  }
+
+  function unbind() {
+    if (!state) return;
+    if (state.flatWatch) { state.flatWatch.disconnect(); state.flatWatch = null; }
+    const camera = state.viewer && state.viewer.camera;
+    if (camera && state.onCamera) camera.changed.removeEventListener(state.onCamera);
+    const canvas = state.viewer && state.viewer.scene && state.viewer.scene.canvas;
+    if (canvas && state.onPointerMove) {
+      canvas.removeEventListener("pointermove", state.onPointerMove);
+      canvas.removeEventListener("pointerleave", state.onLeave);
+    }
+    if (state.onFlat) root.removeEventListener("gs-flat-earth-change", state.onFlat);
+    if (state.onResize) root.removeEventListener("resize", state.onResize);
+    if (state.bar) state.bar.remove();
+  }
+
+  async function add(L, s, api, token) {
+    const Cesium = root.Cesium;
+    const viewer = api.viewer();
+    if (!Cesium || !viewer) throw new Error("map is not ready");
+    ensureCss();
+    const loaded = await loadPack();
+    if (token !== s.token) return null;
+    const coll = new Cesium.PolylineCollection();
+    state = {
+      coll: coll,
+      mat: Cesium.Material.fromType("Color", { color: Cesium.Color.fromCssColorString(LINE).withAlpha(ALPHA) }),
+      mats: (function () {
+        const out = {};
+        Object.keys(PALETTE).forEach(function (key) {
+          out[key] = Cesium.Material.fromType("Color", { color: Cesium.Color.fromCssColorString(PALETTE[key][1]).withAlpha(ALPHA) });
+        });
+        return out;
+      })(),
+      hiMat: Cesium.Material.fromType("Color", { color: Cesium.Color.fromCssColorString("#f4e6c3").withAlpha(0.92) }),
+      viewer: viewer,
+      api: api,
+      L: L,
+      s: s,
+      built: new Map(),
+      byItem: new Map(),
+      tierCap: 0,
+      region: "",
+      hubs: false,
+      more: false,
+      hiRec: null,
+      bar: null,
+      shown: 0,
+      lastHover: 0,
+      onCamera: null,
+      onPointerMove: null,
+      onLeave: null,
+      onFlat: null,
+      onResize: null,
+    };
+    mountBar();
+    applyLod();
+    if (token !== s.token) {
+      unbind();
+      coll.destroy();
+      state = null;
+      return null;
+    }
+    viewer.scene.primitives.add(coll);
+    state.onCamera = onCamera;
+    viewer.camera.changed.addEventListener(state.onCamera);
+    state.onPointerMove = onPointerMove;
+    state.onLeave = function () { clearHighlight(); requestRender(); };
+    if (viewer.scene.canvas) {
+      viewer.scene.canvas.addEventListener("pointermove", state.onPointerMove);
+      viewer.scene.canvas.addEventListener("pointerleave", state.onLeave);
+    }
+    state.onFlat = onFlatChange;
+    state.flatWas = flatActive();
+    root.addEventListener("gs-flat-earth-change", state.onFlat);
+    if (typeof MutationObserver === "function") {
+      state.flatWatch = new MutationObserver(onFlatChange);
+      state.flatWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
+    state.onResize = function () {
+      const moreBtn = state && state.bar && state.bar.querySelector("[data-fp-more]");
+      if (moreBtn) moreBtn.hidden = !phoneSized();
+      if (!state) return;
+      applyLod();
+      publish();
+    };
+    root.addEventListener("resize", state.onResize);
+    publish();
+    return { coll: coll };
+  }
+
+  function remove(L, s, api) {
+    const viewer = api && api.viewer ? api.viewer() : null;
+    const coll = state && state.coll;
+    unbind();
+    state = null;
+    const v = viewer || null;
+    if (coll && v && !(v.isDestroyed && v.isDestroyed())) v.scene.primitives.remove(coll);
+  }
+
+  const loader = { add: add, remove: remove, popupHtml: popupHtml };
+  root.GsaFlightPaths = {
+    key: KEY,
+    loader: loader,
+    nearest: nearest,
+    decode: decode,
+    colorRegion: colorRegion,
+    routeColorKey: function (route) { return pack ? routeColorKey(route) : null; },
+    palette: PALETTE,
+    CARD_CREDIT: CARD_CREDIT,
+  };
+  if (root.GsaExtraLayers && root.GsaExtraLayers.register) {
+    root.GsaExtraLayers.register(KIND, loader);
+  }
+})(typeof window !== "undefined" ? window : globalThis);
