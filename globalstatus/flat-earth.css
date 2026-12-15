@@ -56,8 +56,10 @@
 .view-settings select { text-transform: none; min-height: 44px; }
 .view-settings #close-view { padding: 6px 12px; }
 .view-settings .mode-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.view-settings .mode-row.flat-row,
 .view-settings .mode-row.graphics-row { grid-template-columns: minmax(0, 1fr); }
+/* FLAT EARTH over columns 1-2, the tilted-disc 2.5D in column 3 (under 2.5D). */
+.view-settings .mode-row.flat-row #mode-flat { grid-column: 1 / span 2; }
+.view-settings #mode-flat-tilt.loading { opacity: 0.6; cursor: progress; }
 .view-settings .mode-row .chip { width: 100%; min-height: 44px; margin: 0; padding: 4px 6px; }
 .view-settings .mode-row .chip.on,
 .view-settings .mode-row .chip[aria-pressed="true"] { border-color: #9fd4e2; background: #23384a; color: #9fd4e2; }

@@ -894,6 +894,7 @@
     var badge = document.getElementById("flat-earth-badge");
     if (badge) badge.hidden = !on;
     syncGridButton();
+    syncTiltButton();
     document.documentElement.classList.toggle("gs-flat-earth", on);
   }
 
@@ -911,6 +912,30 @@
     try { if (on) localStorage.setItem("gsFlatGrid", "1"); else localStorage.removeItem("gsFlatGrid"); } catch (e) { /* private mode */ }
     if (S.active && S.viewer) { try { FE().setGraticuleVisible(S.viewer, !!on); } catch (e) { /* optional chrome */ } S.viewer.scene.requestRender(); }
     syncGridButton();
+  }
+
+  // 2.5D: lean the disc like a tabletop (FlatEarth.setDiscTilt). Off by default and
+  // not remembered: FLAT always opens straight down. The VIEW panel's 2.5D button
+  // beside FLAT EARTH (flat-earth-boot.js) toggles TILT_DEG; the LEVEL panel's tilt
+  // slider sets any angle up to 60 degrees. Only one of the two buttons shows as on.
+  var TILT_DEG = 50;
+  function tiltDeg() { try { return S.viewer && FE() && FE().getDiscTilt ? FE().getDiscTilt(S.viewer) * 180 / Math.PI : 0; } catch (e) { return 0; } }
+  function syncTiltButton() {
+    var tilted = S.active && tiltDeg() > 0.5;
+    [["mode-flat", S.active && !tilted], ["mode-flat-tilt", tilted]].forEach(function (pair) {
+      var b = document.getElementById(pair[0]);
+      if (!b) return;
+      b.classList.toggle("on", pair[1]);
+      b.setAttribute("aria-pressed", pair[1] ? "true" : "false");
+    });
+  }
+  function setTilt(deg) {
+    if (!S.viewer || !FE() || !FE().setDiscTilt) return 0;
+    var d = S.active ? Math.max(0, Math.min(60, Number(deg) || 0)) : 0;
+    FE().setDiscTilt(S.viewer, d * Math.PI / 180);
+    syncTiltButton();
+    S.viewer.scene.requestRender();
+    return d;
   }
 
   function enter() {
@@ -964,6 +989,7 @@
     var centre = lonLatAt(new C.Cartesian2(cv.clientWidth / 2, cv.clientHeight / 2));
     var width = f && f.right !== undefined ? f.right - f.left : 2e7;
     S.busy = true;
+    try { if (FE().setDiscTilt) FE().setDiscTilt(v, 0); } catch (e) { /* straight down already */ }
     clearInterval(S.timer); S.timer = 0;
     S.active = false;
     try {
@@ -1005,7 +1031,8 @@
   // Turning: right-drag or Ctrl-drag on desktop, two-finger twist on touch, and the
   // rotate / pan / zoom / reset buttons and sliders of the app's LEVEL and ZOOM panels,
   // which drive the 3D globe camera and would otherwise do nothing (or misplace it) here.
-  // Tilt stays locked: the disc is a flat orthographic map.
+  // Tilt: the badge's 2.5D button or the LEVEL tilt slider (0 to 60 degrees); the
+  // reset and compass buttons put the disc back north-up and straight down.
   var MIN_W = 300; // metres across at the closest zoom
   function turnBy(rad) {
     var cam = S.viewer.camera;
@@ -1039,10 +1066,12 @@
     cam.position.y += (cam.right.y * ux + cam.up.y * uy) * d;
     S.viewer.scene.requestRender();
   }
-  function resetDisc() { FE().frameDisc(S.viewer); S.viewer.scene.requestRender(); }
+  function resetDisc() { FE().frameDisc(S.viewer); syncTiltButton(); S.viewer.scene.requestRender(); }
+  // Whole disc again, keeping any 2.5D lean (reset untilts).
+  function zoomOutDisc() { var t = tiltDeg(); FE().frameDisc(S.viewer); if (t > 0.5) setTilt(t); else syncTiltButton(); S.viewer.scene.requestRender(); }
   var CONTROL_IDS = {
     "zoom-slider-in": function () { setWidth(MIN_W); },
-    "zoom-slider-out": function () { resetDisc(); },
+    "zoom-slider-out": function () { zoomOutDisc(); },
     "level-zoom-in": function () { var f = S.viewer.camera.frustum; setWidth((f.right - f.left) / 2); },
     "level-zoom-out": function () { var f = S.viewer.camera.frustum; setWidth((f.right - f.left) * 2); },
     "level-ccw": function () { turnBy(-Math.PI / 12); },
@@ -1068,7 +1097,7 @@
     if (ev.type === "input" || ev.type === "change") {
       if (id === "zoom-slider-range" || id === "level-zoom-range") { ev.stopImmediatePropagation(); setWidth(sliderToWidth(el.value)); }
       else if (id === "level-heading") { ev.stopImmediatePropagation(); S.viewer.camera._gsDiscHeading = C2PI(-Number(el.value) * Math.PI / 180); S.viewer.scene.requestRender(); }
-      else if (id === "level-tilt") { ev.stopImmediatePropagation(); el.value = "0"; }
+      else if (id === "level-tilt") { ev.stopImmediatePropagation(); el.value = String(setTilt(el.value)); }
     }
   }
   var lastSync = 0;
@@ -1085,6 +1114,10 @@
     if (hEl && document.activeElement !== hEl && hEl.value !== String(deg % 360)) hEl.value = String(deg % 360);
     var needle = document.getElementById("level-needle");
     if (needle) needle.setAttribute("transform", "rotate(" + (deg % 360) + " 32 32)");
+    var tEl = document.getElementById("level-tilt"), td = String(Math.round(tiltDeg() * 2) / 2);
+    if (tEl && document.activeElement !== tEl && tEl.value !== td) tEl.value = td;
+    var tVal = document.getElementById("level-tilt-val");
+    if (tVal) tVal.value = tiltDeg() > 0.5 ? Math.round(tiltDeg()) + "\u00b0" : "Down";
   }
   // Pointer turning: the angle of the pointer about the screen centre.
   var turn = null;
@@ -1177,6 +1210,8 @@
     proj: P, geom: G,
     setGrid: setGrid,
     gridOn: gridOn,
+    setTilt: setTilt,
+    tilt: tiltDeg,
     _state: function () { return S; }
   };
 })();
