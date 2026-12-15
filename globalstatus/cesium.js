@@ -72,6 +72,10 @@ const state = {
     "fe-bedford": false,
     "fe-polaris": false,
     "fe-south-flights": false,
+    "fe-chicago": false,
+    "fe-antarctic": false,
+    "fe-foucault": false,
+    "fe-stars": false,
     outages: false,
     ukout: false,
     caout: false,
@@ -4088,6 +4092,10 @@ function setLayer(layer, on, options) {
 }
 
 const LAYER_LABEL = {
+  "fe-chicago": "CHICAGO SKYLINE FROM MICHIGAN",
+  "fe-antarctic": "24-HOUR ANTARCTIC SUN",
+  "fe-foucault": "FOUCAULT PENDULUM",
+  "fe-stars": "STAR TRAILS",
   "fe-eratosthenes": "ERATOSTHENES SHADOWS",
   "fe-bedford": "BEDFORD LEVEL",
   "fe-polaris": "POLARIS ALTITUDE",

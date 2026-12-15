@@ -17,7 +17,7 @@
  */
 (function () {
   "use strict";
-  var V = "20261215ft1";
+  var V = "20261215ft2";
   var C = window.Cesium;
   var R = 6378137;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -211,9 +211,11 @@
   };
 
   // ---------------------------------------------------------------- clock
-  function setClock(date) {
+  function setClock(date, unlessSeasons) {
     var v = viewer();
     if (!v || !date) return;
+    var S = window.GsaFlatEarthSeasons;
+    if (unlessSeasons && S && S.isEnabled && S.isEnabled()) return;
     try { v.clock.currentTime = C.JulianDate.fromDate(date); v.clock.shouldAnimate = false; state.heldClock = true; } catch (e) { /* viewer gone */ }
   }
   function releaseClock() {
@@ -353,7 +355,7 @@
     }
     // Seasons keeps its own panel and clock; a test replaces it so the two panels
     // and clocks do not overlap.
-    if (layerOn("seasons") && window.GsaMap && window.GsaMap.setLayer) window.GsaMap.setLayer("seasons", false, { fly: false });
+    if (!T.keepSeasons && layerOn("seasons") && window.GsaMap && window.GsaMap.setLayer) window.GsaMap.setLayer("seasons", false, { fly: false });
     state.viewer = viewer();
     state.active = key;
     ensureCss();
