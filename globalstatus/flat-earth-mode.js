@@ -1022,7 +1022,73 @@
     } catch (e) { console.warn("Flat Earth exit", e); }
     finally { S.busy = false; }
     setButtons(false);
+    stopDiscSpin();
+    // Flat-only layers (FLAT EARTH category) turn off when Flat Earth is left.
+    try { if (window.GsaFlatLayers && window.GsaFlatLayers.left) window.GsaFlatLayers.left(); } catch (e) { /* optional */ }
     v.scene.requestRender();
+  }
+
+  // ------------------------------------------------------------ D0b: auto-spin on the disc
+  // The right-column Rotate Earth button (earth-spin) turns the globe in 3D. On the Flat
+  // Earth disc it turns the disc counter-clockwise as seen from above instead. The disc is
+  // drawn by turning the camera basis (camera._gsDiscHeading), so every pin, line and tile
+  // stays on its true disc position while it turns. Pressing the button again stops it, and
+  // so does touching, dragging or zooming the disc, or leaving Flat Earth.
+  var SPIN_DEG_PER_SEC = 6; // one turn a minute, like the globe from far out
+  var spin = { on: false, frame: 0, last: 0, wired: false };
+  function paintSpinButton() {
+    var btn = document.getElementById("earth-spin");
+    if (!btn || !S.active) return;
+    btn.setAttribute("aria-pressed", spin.on ? "true" : "false");
+    btn.setAttribute("aria-label", spin.on ? "Stop rotating the Flat Earth disc" : "Rotate the Flat Earth disc counter-clockwise");
+    btn.title = spin.on ? "Stop rotating the Flat Earth disc" : "Rotate the Flat Earth disc counter-clockwise";
+  }
+  function discSpinStep(now) {
+    if (!spin.on) return;
+    if (!S.active) { stopDiscSpin(); return; }
+    if (spin.last) {
+      var dt = Math.min(0.1, (now - spin.last) / 1000);
+      // Increasing _gsDiscHeading turns the camera up counter-clockwise, so the map turns
+      // clockwise on screen. Decreasing it turns the disc counter-clockwise.
+      turnBy(-SPIN_DEG_PER_SEC * Math.PI / 180 * dt);
+    }
+    spin.last = now;
+    spin.frame = requestAnimationFrame(discSpinStep);
+  }
+  function startDiscSpin() {
+    if (spin.on || !S.active) return;
+    spin.on = true;
+    spin.last = 0;
+    spin.frame = requestAnimationFrame(discSpinStep);
+    paintSpinButton();
+  }
+  function stopDiscSpin() {
+    if (spin.frame) cancelAnimationFrame(spin.frame);
+    spin.frame = 0;
+    spin.last = 0;
+    if (!spin.on) return;
+    spin.on = false;
+    var btn = document.getElementById("earth-spin");
+    if (btn) { btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", "Rotate Earth"); btn.title = "Rotate Earth"; }
+  }
+  function onSpinClick(ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest("#earth-spin") : null;
+    if (!t) return;
+    if (!S.active) { if (spin.on) stopDiscSpin(); return; }
+    ev.stopImmediatePropagation();
+    ev.preventDefault();
+    if (spin.on) stopDiscSpin(); else startDiscSpin();
+  }
+  function wireDiscSpin() {
+    if (spin.wired) return;
+    spin.wired = true;
+    document.addEventListener("click", onSpinClick, true);
+    var cv = S.viewer && S.viewer.scene && S.viewer.scene.canvas;
+    if (cv) {
+      ["pointerdown", "mousedown", "touchstart", "wheel"].forEach(function (type) {
+        cv.addEventListener(type, function () { if (spin.on) stopDiscSpin(); }, { capture: true, passive: true });
+      });
+    }
   }
 
   // ------------------------------------------------------------ D: UI
@@ -1156,6 +1222,7 @@
 
   function addUi() {
     addTurning();
+    wireDiscSpin();
     // Leave flat mode before the existing 3D / 2.5D / 2D handlers run (capture phase).
     [["mode-3d", "3d"], ["mode-25d", "2.5d"], ["mode-2d", "2d"]].forEach(function (pair) {
       var el = document.getElementById(pair[0]);

@@ -85,3 +85,6 @@ html[data-splash="video-v4"] #boot-layers .bl-switch { background: #243038; box-
 html[data-splash="video-v4"] #boot-layers .bl-switch::after { background: #9aa7b2; }
 html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch { background: #12b76a; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); }
 html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch::after { background: #fff; }
+
+/* FLAT EARTH layer category: SEASONS swatch (gold sun dot). */
+.swatch.seasons { background: #e6b325; border-radius: 50%; }
