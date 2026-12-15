@@ -1,0 +1,89 @@
+name: Deploy noglobe.app FTP
+
+# noglobe.app is its own site (the flat earth map). It never touches globalstatus.app:
+# this uploads only noglobe/ with its own FTP login. Until Lee adds the secrets
+# NOGLOBE_FTP_HOST, NOGLOBE_FTP_USER and NOGLOBE_FTP_PASSWORD the job skips cleanly.
+on:
+  push:
+    branches:
+      - feat/globalstatus-prod
+    paths:
+      - "noglobe/**"
+      - ".github/workflows/deploy-noglobe-ftp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-noglobe-ftp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Upload noglobe/ to noglobe.app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NOGLOBE_FTP_HOST: ${{ secrets.NOGLOBE_FTP_HOST }}
+      NOGLOBE_FTP_USER: ${{ secrets.NOGLOBE_FTP_USER }}
+      NOGLOBE_FTP_PASSWORD: ${{ secrets.NOGLOBE_FTP_PASSWORD }}
+    steps:
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$NOGLOBE_FTP_HOST" ] || [ -z "$NOGLOBE_FTP_USER" ] || [ -z "$NOGLOBE_FTP_PASSWORD" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::NOGLOBE_FTP_* secrets are not set; skipping the noglobe.app upload."
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.secrets.outputs.present == 'true'
+        uses: actions/checkout@v4
+      - if: steps.secrets.outputs.present == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Upload noglobe/ (passive FTP, login lands in the web root)
+        if: steps.secrets.outputs.present == 'true'
+        run: |
+          python3 - <<'PY'
+          import ftplib, os, time
+          host = os.environ["NOGLOBE_FTP_HOST"]; user = os.environ["NOGLOBE_FTP_USER"]; pw = os.environ["NOGLOBE_FTP_PASSWORD"]
+          root = "noglobe"
+          def connect():
+              f = ftplib.FTP(); f.connect(host, 21, timeout=120); f.login(user, pw); f.set_pasv(True); return f
+          ftp = connect()
+          made = set()
+          def mkdirs(path):
+              parts = [p for p in path.split("/") if p]
+              cur = ""
+              for p in parts:
+                  cur += "/" + p
+                  if cur in made: continue
+                  try: ftp.mkd(cur)
+                  except ftplib.error_perm: pass
+                  made.add(cur)
+          n = 0
+          for dirpath, dirs, files in os.walk(root):
+              rel = os.path.relpath(dirpath, root).replace(os.sep, "/")
+              remote_dir = "/" if rel == "." else "/" + rel
+              if remote_dir != "/": mkdirs(remote_dir)
+              for name in sorted(files):
+                  local = os.path.join(dirpath, name)
+                  remote = (remote_dir.rstrip("/") + "/" + name)
+                  for attempt in range(4):
+                      try:
+                          with open(local, "rb") as fh: ftp.storbinary("STOR " + remote, fh)
+                          break
+                      except (ftplib.error_temp, OSError, EOFError):
+                          time.sleep(5 * (attempt + 1))
+                          try: ftp.close()
+                          except Exception: pass
+                          ftp = connect()
+                  else:
+                      raise SystemExit("upload failed: " + remote)
+                  n += 1
+          ftp.quit()
+          print("uploaded", n, "files")
+          PY
