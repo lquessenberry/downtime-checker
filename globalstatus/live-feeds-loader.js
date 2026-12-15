@@ -178,7 +178,9 @@
     async add(L, s, api, token) {
       const Cesium = root.Cesium;
       const v = api.viewer();
-      const feats = await arcAll(L.url, Object.assign({}, L, { outFields: "IDENT,TYPE_CODE" }), token, s, "&maxAllowableOffset=0.01&geometryPrecision=3", 12);
+      // Name and type fields: FAA ATS routes by default; a layer can name its own (plate boundaries).
+      const lf = L.lineFields || ["IDENT", "TYPE_CODE"], ll = L.lineLabels || ["Route", "Type"];
+      const feats = await arcAll(L.url, Object.assign({}, L, { outFields: lf.join(",") }), token, s, "&maxAllowableOffset=0.01&geometryPrecision=3", 12);
       if (!feats) return null;
       const coll = new Cesium.PolylineCollection();
       const mat = Cesium.Material.fromType("Color", { color: Cesium.Color.fromCssColorString(L.stroke || "#9cc0e6").withAlpha(0.55) });
@@ -188,8 +190,8 @@
         if (!g) continue;
         const parts = g.type === "LineString" ? [g.coordinates] : g.type === "MultiLineString" ? g.coordinates : [];
         const p = f.properties || {};
-        const item = { xl: true, xlKey: L.key, layer: "xl:" + L.key, kind: L.name, name: api.plain(p.IDENT || "Route"),
-          facts: [["Route", api.plain(p.IDENT)], ["Type", api.plain(p.TYPE_CODE)]].filter((x) => x[1]) };
+        const item = { xl: true, xlKey: L.key, layer: "xl:" + L.key, kind: L.name, name: api.plain(p[lf[0]] || ll[0]),
+          facts: [[ll[0], api.plain(p[lf[0]])], [ll[1], api.plain(p[lf[1]])]].filter((x) => x[1]) };
         for (const part of parts) {
           if (part.length < 2) continue;
           const flat = [];
