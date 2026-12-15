@@ -53,6 +53,6 @@
 .swatch.fe-test { background: #c792ea; border-radius: 50%; }
 
 @media (max-width: 700px) {
-  .gs-fet { left: 8px; right: 8px; bottom: 76px; width: auto; max-height: 46%; font-size: 10.5px; }
+  .gs-fet { left: 8px; right: 8px; bottom: 76px; width: auto; max-height: 40%; font-size: 10.5px; }
   .gs-fet-row { grid-template-columns: 0.9fr 1fr 1.1fr 1.1fr; gap: 4px; }
 }

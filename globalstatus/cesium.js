@@ -4088,6 +4088,10 @@ function setLayer(layer, on, options) {
 }
 
 const LAYER_LABEL = {
+  "fe-eratosthenes": "ERATOSTHENES SHADOWS",
+  "fe-bedford": "BEDFORD LEVEL",
+  "fe-polaris": "POLARIS ALTITUDE",
+  "fe-south-flights": "SOUTHERN FLIGHT TIMES",
   outages: "POWER OUTAGES",
   ukout: "UNITED KINGDOM POWER OUTAGES",
   caout: "CANADA POWER OUTAGES",

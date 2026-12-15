@@ -59,6 +59,36 @@
   function fmtDeg(d, n) { return d.toFixed(n == null ? 1 : n) + "\u00b0"; }
   function fmtLat(lat) { return Math.abs(lat).toFixed(2) + "\u00b0" + (lat >= 0 ? "N" : "S"); }
 
+
+  // Frame the disc on a set of lon/lat points (flat or tilted). Keeps the current tilt.
+  function focus(points, pad) {
+    var v = viewer();
+    if (!v || !flatActive() || !points || !points.length) return;
+    var cam = v.scene.camera, f = cam.frustum;
+    if (!f || f.right === undefined) return;
+    var xs = [], ys = [];
+    points.forEach(function (p) { var q = aeqd(p.lon, p.lat); xs.push(q.x); ys.push(q.y); });
+    var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
+    var miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+    var cx = (minx + maxx) / 2, cy = (miny + maxy) / 2;
+    var canvas = v.scene.canvas;
+    var w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+    var aspect = w / h;
+    var phone = w < 700;
+    // Leave room for the card: right side on desktop, lower part on phones.
+    var span = Math.max(maxx - minx, (maxy - miny) * aspect, 60000) * (pad || 1.8);
+    var halfW = span / 2, halfH = halfW / aspect;
+    var tilt = 0;
+    try { tilt = window.GsaFlatEarth.tilt() || 0; } catch (e) { tilt = 0; }
+    if (tilt > 0.5) window.GsaFlatEarth.setTilt(0);
+    if (phone) cy -= halfH * 0.58; else cx += halfW * 0.32;
+    cam.position.x = cx;
+    cam.position.y = cy;
+    f.left = -halfW; f.right = halfW; f.bottom = -halfH; f.top = halfH;
+    if (tilt > 0.5) window.GsaFlatEarth.setTilt(tilt);
+    v.scene.requestRender();
+  }
+
   // ---------------------------------------------------------------- state
   var TESTS = {};      // key -> definition
   var ORDER = [];
@@ -124,7 +154,8 @@
           outlineWidth: 3,
           style: C.LabelStyle.FILL_AND_OUTLINE,
           pixelOffset: new C.Cartesian2(opts.dx || 0, opts.dy == null ? -16 : opts.dy),
-          verticalOrigin: C.VerticalOrigin.BOTTOM,
+          verticalOrigin: opts.below ? C.VerticalOrigin.TOP : C.VerticalOrigin.BOTTOM,
+          horizontalOrigin: opts.left ? C.HorizontalOrigin.RIGHT : (opts.right ? C.HorizontalOrigin.LEFT : C.HorizontalOrigin.CENTER),
           disableDepthTestDistance: Number.POSITIVE_INFINITY
         } : undefined
       });
@@ -345,6 +376,7 @@
     draw: draw, render: renderCard, slider: addSlider, buttons: addButtons, text: addText,
     clearControls: clearControls, setClock: setClock, onTap: onTap,
     redraw: function () { clearDrawing(); },
+    focus: focus,
     geom: { aeqd: aeqd, aeqdInv: aeqdInv, flatDistance: flatDistance, globeDistance: globeDistance, flatLine: flatLine },
     fmt: { km: fmtKm, mi: fmtMi, dist: fmtDist, deg: fmtDeg, lat: fmtLat },
     colors: COLORS

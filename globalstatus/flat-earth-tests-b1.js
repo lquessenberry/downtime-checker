@@ -70,7 +70,7 @@
     // difference at the second city: H = d / tan(z2 - z1).
     var hMatch = diffGlobe > 0.01 ? dist / Math.tan(diffGlobe * D2R) : null;
     api.redraw();
-    api.draw.pin(SYENE.lon, SYENE.lat, SYENE.name);
+    api.draw.pin(SYENE.lon, SYENE.lat, SYENE.name, { dy: -16 });
     api.draw.pin(ALEX.lon, ALEX.lat, ALEX.name, { color: api.colors.pin2 });
     api.draw.pin(p2.lon, p2.lat, "SECOND CITY " + api.fmt.lat(era.lat2), { color: api.colors.mid, dy: 18 });
     api.draw.globeLine([SYENE, p2], api.colors.line, 2.5, true);
@@ -91,6 +91,7 @@
   T.register("fe-eratosthenes", {
     start: function (api) {
       era.lat2 = ALEX.lat;
+      api.focus([SYENE, ALEX, { lon: SYENE.lon, lat: 40 }], (v => v)(window.innerWidth < 700 ? 2.3 : 1.5));
       api.setClock(new Date(Date.UTC(2026, 5, 21, 12, 0, 0) - Math.round(SYENE.lon * 4) * 60000));
       api.slider({
         label: "SECOND CITY", min: 24.5, max: 60, step: 0.1, value: era.lat2,
@@ -103,7 +104,7 @@
 
   // ================================================================ BEDFORD LEVEL
   var BED_SW = { lon: 0.163351, lat: 52.451824, name: "WELCHES DAM" };
-  var BED_NE = { lon: 0.2509, lat: 52.5196, name: "WELNEY (OLD BEDFORD BRIDGE)" };
+  var BED_NE = { lon: 0.2509, lat: 52.5196, name: "WELNEY BRIDGE" };
   var MILE = 1609.344, INCH = 0.0254, FOOT = 0.3048;
   // Globe: height of the line of sight above the water at distance x from the observer,
   // when the sight grazes nothing: computed from the tangent geometry on a sphere.
@@ -141,8 +142,8 @@
     var len = api.geom.globeDistance(BED_SW, BED_NE);
     var rows = [], sub;
     api.redraw();
-    api.draw.pin(BED_SW.lon, BED_SW.lat, BED_SW.name, { dx: -8 });
-    api.draw.pin(BED_NE.lon, BED_NE.lat, BED_NE.name, { dx: 8 });
+    api.draw.pin(BED_SW.lon, BED_SW.lat, BED_SW.name, { left: true, dx: -10, dy: 0 });
+    api.draw.pin(BED_NE.lon, BED_NE.lat, BED_NE.name, { right: true, dx: 10, dy: 0 });
     api.draw.globeLine([BED_SW, BED_NE], api.colors.line, 3);
     if (bed.mode === "1838") {
       var ho = 8 * INCH, ht = 3 * FOOT;
@@ -175,6 +176,7 @@
   T.register("fe-bedford", {
     start: function (api) {
       bed.mode = "1838";
+    api.focus([BED_SW, BED_NE], 2.2);
       var btns = api.buttons([
         { label: "ROWBOTHAM 1838", on: true, onClick: function () { bed.mode = "1838"; sync(); bedRender(api); } },
         { label: "WALLACE 1870", on: false, onClick: function () { bed.mode = "1870"; sync(); bedRender(api); } }
@@ -218,6 +220,7 @@
   T.register("fe-polaris", {
     start: function (api) {
       pol.lon = -90; pol.lat = 45;
+      api.focus([{ lon: 0, lat: 90 }, { lon: 0, lat: -20 }, { lon: 180, lat: -20 }, { lon: 90, lat: -20 }, { lon: -90, lat: -20 }], 1.1);
       api.text("Tap anywhere on the disc to place the observer.");
       api.onTap(function (ll) { pol.lon = ll.lon; pol.lat = ll.lat; polRender(api); });
       polRender(api);
@@ -271,6 +274,7 @@
   T.register("fe-south-flights", {
     start: function (api) {
       flt.i = 0;
+      api.focus(Object.keys(AP).map(function (k) { return AP[k]; }), 1.35);
       var btns = api.buttons(ROUTES.map(function (r, i) {
         return { label: r.a + "\u2013" + r.b, on: i === 0, onClick: function () {
           flt.i = i;
