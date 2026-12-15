@@ -1,4 +1,4 @@
-/* Global Status: FLAT EARTH TESTS, batch 3.
+/* Global Status: FLAT EARTH historical tests, batch 3.
  * Uses the shared card from flat-earth-tests.js. Tests here:
  *   fe-spotlights  SUN AND MOON SPOTLIGHTS
  *   fe-gleason     GLEASON'S 1892 MAP

@@ -1,4 +1,4 @@
-/* Global Status: FLAT EARTH TESTS, batch 1.
+/* Global Status: FLAT EARTH historical tests, batch 1.
  * Shared card comes from flat-earth-tests.js. Tests here:
  *   fe-eratosthenes  ERATOSTHENES SHADOWS
  *   fe-bedford       BEDFORD LEVEL

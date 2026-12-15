@@ -1,4 +1,4 @@
-/* Global Status: FLAT EARTH TESTS, batch 2.
+/* Global Status: FLAT EARTH historical tests, batch 2.
  * Uses the shared card from flat-earth-tests.js. Tests here:
  *   fe-chicago   CHICAGO SKYLINE FROM MICHIGAN
  *   fe-antarctic 24-HOUR ANTARCTIC SUN
