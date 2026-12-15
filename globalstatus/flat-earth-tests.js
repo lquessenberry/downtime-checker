@@ -122,13 +122,21 @@
   function dataSource() {
     var v = viewer();
     if (!v) return null;
-    if (state.ds && v.dataSources.contains(state.ds)) return state.ds;
+    // dataSources.add resolves on a later frame, so do not test contains() here:
+    // reuse the one source for the life of the page.
+    if (state.ds && state.dsViewer === v) return state.ds;
     state.ds = new C.CustomDataSource("flat-earth-tests");
+    state.dsViewer = v;
     v.dataSources.add(state.ds);
     return state.ds;
   }
   function clearDrawing() {
-    if (state.ds) state.ds.entities.removeAll();
+    var v = viewer();
+    if (!v) { if (state.ds) state.ds.entities.removeAll(); return; }
+    for (var i = v.dataSources.length - 1; i >= 0; i--) {
+      var ds = v.dataSources.get(i);
+      if (ds && ds.name === "flat-earth-tests") ds.entities.removeAll();
+    }
   }
   var COLORS = {
     pin: "#ffd166", pin2: "#7fd3ff", line: "#ffd166", flatLine: "#c792ea", globeLine: "#7fd3ff", mid: "#ff8a65"
@@ -343,6 +351,9 @@
       stopTest();
       if (layerOn(prev) && window.GsaMap && window.GsaMap.setLayer) window.GsaMap.setLayer(prev, false, { fly: false });
     }
+    // Seasons keeps its own panel and clock; a test replaces it so the two panels
+    // and clocks do not overlap.
+    if (layerOn("seasons") && window.GsaMap && window.GsaMap.setLayer) window.GsaMap.setLayer("seasons", false, { fly: false });
     state.viewer = viewer();
     state.active = key;
     ensureCss();
