@@ -47,11 +47,19 @@ class FlatLayersTest(unittest.TestCase):
         self.assertIn('document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);', js)
         self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261214zz1")
 
-    def test_boot_splash_switch_is_red_then_green(self):
+    def test_boot_splash_switch_is_neutral_then_green(self):
+        # Off switches on the boot splash are neutral slate (Will, Dec 14 2026), on is green.
+        self.assertRegex(read("index.html"), r"#boot-layers \.bl-switch \{[^}]*background: #243038")
+        self.assertNotRegex(read("index.html"), r"#boot-layers \.bl-switch \{[^}]*background: #d92d20")
+        self.assertIn('#boot-layers .bl-switch { background: #243038;', read("flat-earth.css"))
         for name in ("index.html", "cesium.css"):
-            text = read(name)
-            self.assertRegex(text, r"#boot-layers \.bl-switch \{[^}]*background: #d92d20")
-            self.assertRegex(text, r"#boot-layers \.bl-row\.on \.bl-switch \{ background: #12b76a; \}")
+            self.assertRegex(read(name), r"#boot-layers \.bl-row\.on \.bl-switch \{ background: #12b76a; \}")
+
+    def test_pins_unclamped_off_the_3d_globe(self):
+        js = read("cesium.js")
+        self.assertIn("viewer.scene.preRender.addEventListener(keepPinsOnMap);", js)
+        self.assertIn("o.heightReference = Cesium.HeightReference.NONE;", js)
+        self.assertIn("PIN_CLAMP.forEach((hr, o) =>", js)
 
     def test_desktop_header_uses_icon_buttons(self):
         html = read("index.html")

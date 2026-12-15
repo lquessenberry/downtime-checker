@@ -76,6 +76,7 @@
     if (id && id.billboard && id.billboard.rotation !== undefined && id.billboard.rotation !== null) return true;
     return rot !== 0 || !S.C.Cartesian3.equals(axis, S.C.Cartesian3.ZERO);
   }
+  function discHeading() { var h = S.viewer && S.viewer.camera._gsDiscHeading; return typeof h === "number" && isFinite(h) ? h : 0; }
   function fixBillboard(b) {
     var C = S.C, st = ROT.get(b), rot = b.rotation, axis = b.alignedAxis;
     if (!st) {
@@ -88,11 +89,14 @@
     }
     var pos = b.position;
     if (!pos) return;
-    if (!C.Cartesian3.equals(pos, st.pos) || rot !== st.applied) {
+    var hd = discHeading();
+    if (!C.Cartesian3.equals(pos, st.pos) || rot !== st.applied || st.hd !== hd) {
       C.Cartesian3.clone(pos, st.pos);
       var c = C.Cartographic.fromCartesian(pos);
       if (!c) return;
-      st.applied = P.flatRotation(st.rot, C.Math.toDegrees(c.longitude), C.Math.toDegrees(c.latitude));
+      st.hd = hd;
+      // The disc turned by hd (camera up rotated counter-clockwise) turns the map clockwise on screen.
+      st.applied = P.flatRotation(st.rot, C.Math.toDegrees(c.longitude), C.Math.toDegrees(c.latitude)) - hd;
     }
     if (b.rotation !== st.applied) b.rotation = st.applied;
     if (!C.Cartesian3.equals(b.alignedAxis, C.Cartesian3.ZERO)) b.alignedAxis = C.Cartesian3.ZERO;
@@ -109,8 +113,8 @@
     var C = S.C;
     if (!coll || depth > 10 || coll.show === false || (coll.isDestroyed && coll.isDestroyed()) || coll === S.layer) return;
     var i;
-    if (coll instanceof C.BillboardCollection) { for (i = 0; i < coll.length; i++) { var b = coll.get(i); fixBillboard(b); noDepth(b); } return; }
-    if (coll instanceof C.PointPrimitiveCollection || coll instanceof C.LabelCollection) { for (i = 0; i < coll.length; i++) noDepth(coll.get(i)); return; }
+    if (coll instanceof C.BillboardCollection) { for (i = 0; i < coll.length; i++) { var b = coll.get(i); fixBillboard(b); noDepth(b); noClamp(b); } return; }
+    if (coll instanceof C.PointPrimitiveCollection || coll instanceof C.LabelCollection) { for (i = 0; i < coll.length; i++) { var q = coll.get(i); noDepth(q); noClamp(q); } return; }
     // Entity markers live in each data source's EntityCluster, not in a PrimitiveCollection.
     if (C.EntityCluster && coll instanceof C.EntityCluster) {
       walkMarkers(coll._billboardCollection, depth + 1); walkMarkers(coll._pointCollection, depth + 1); walkMarkers(coll._labelCollection, depth + 1);
@@ -121,6 +125,29 @@
   function restoreDepth() {
     DEPTH.forEach(function (v, o) { try { o.disableDepthTestDistance = v; } catch (e) { /* destroyed */ } });
     DEPTH.clear();
+    HREF.forEach(function (v, o) { try { o.heightReference = v; } catch (e) { /* destroyed */ } });
+    HREF.clear();
+  }
+  // Markers clamped to the ground (heightReference CLAMP_TO_GROUND / RELATIVE_TO_GROUND)
+  // take their place from the hidden plate-carree globe tiles, not the disc, so a pin
+  // lands far from its spot (the visitor's own location pin sat in the ocean). While
+  // flat every marker sits on the map plane: heightReference NONE, restored on exit.
+  var HREF = new Map();
+  function noClamp(o) {
+    var C = S.C, hr = o.heightReference;
+    if (hr === undefined || hr === null) return;
+    if (C.Property && typeof hr.getValue === "function") {
+      var val = hr.getValue(S.viewer.clock.currentTime);
+      if (val === undefined || val === C.HeightReference.NONE) return;
+    } else if (hr === C.HeightReference.NONE) return;
+    if (!HREF.has(o)) HREF.set(o, hr);
+    o.heightReference = C.HeightReference.NONE;
+  }
+  function unclampEntity(e) {
+    if (e.billboard) noClamp(e.billboard);
+    if (e.label) noClamp(e.label);
+    if (e.point) noClamp(e.point);
+    if (e.model) noClamp(e.model);
   }
   // Zoom-out limit: the whole disc plus a margin, on wide and tall screens alike.
   function clampZoom() {
@@ -129,10 +156,17 @@
     var aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
     var maxW = 2.5 * P.RIM * Math.max(1, aspect), w = f.right - f.left;
     if (w > maxW) { var k = maxW / w; f.left *= k; f.right *= k; f.top *= k; f.bottom *= k; }
+    // In 2D the wheel and pinch zoom stop at maximumZoomDistance, measured as the larger
+    // frustum side. cesium.js sets it for the 3D globe (about 18,000 km), which held the
+    // disc far inside the whole-disc view after any zoom in. While flat it is the
+    // whole-disc limit above (restored on exit).
+    var ctl = S.viewer.scene.screenSpaceCameraController, lim = Math.max(maxW, maxW / Math.max(aspect, 1e-3));
+    if (Math.abs(ctl.maximumZoomDistance - lim) > 1) ctl.maximumZoomDistance = lim;
+    if (ctl.minimumZoomDistance < 50) ctl.minimumZoomDistance = 50;
   }
   function onPreRender() {
     if (!S.active) return;
-    try { clampZoom(); walkMarkers(S.viewer.scene.primitives, 0); } catch (e) { /* keep rendering */ }
+    try { clampZoom(); walkMarkers(S.viewer.scene.primitives, 0); syncControls(); } catch (e) { /* keep rendering */ }
   }
   function restoreRotations() {
     S.rot.forEach(function (b) {
@@ -820,7 +854,7 @@
   function tick() {
     if (!S.active) return;
     try {
-      var seen = eachEntity(syncEntity);
+      var seen = eachEntity(function (e, dsShow, t, seenSet) { unclampEntity(e); syncEntity(e, dsShow, t, seenSet); });
       S.recs.forEach(function (rec, e) { if (!seen.has(e)) { dropGroup(rec.group); S.recs.delete(e); } });
       var scene = S.viewer.scene;
       walkRaw(scene.primitives, 0, false, true);
@@ -852,7 +886,24 @@
     });
     var badge = document.getElementById("flat-earth-badge");
     if (badge) badge.hidden = !on;
+    syncGridButton();
     document.documentElement.classList.toggle("gs-flat-earth", on);
+  }
+
+  // GRID: the latitude rings and meridians with degree labels. Off by default; the choice
+  // is kept in this browser (localStorage gsFlatGrid = "1" when on).
+  function gridOn() { try { return localStorage.getItem("gsFlatGrid") === "1"; } catch (e) { return false; } }
+  function syncGridButton() {
+    var b = document.getElementById("flat-grid");
+    if (!b) return;
+    var on = gridOn();
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function setGrid(on) {
+    try { if (on) localStorage.setItem("gsFlatGrid", "1"); else localStorage.removeItem("gsFlatGrid"); } catch (e) { /* private mode */ }
+    if (S.active && S.viewer) { try { FE().setGraticuleVisible(S.viewer, !!on); } catch (e) { /* optional chrome */ } S.viewer.scene.requestRender(); }
+    syncGridButton();
   }
 
   function enter() {
@@ -874,11 +925,17 @@
       S.stats = { shapes: 0, fills: 0, lines: 0, dots: 0, mirrored: 0, images: 0, hiddenPrimitives: 0, hiddenKinds: [], densified: 0, night: false };
       S.nightKey = "";
       S.saved.globeShow = scene.globe.show;
+      S.saved.maxZoom = scene.screenSpaceCameraController.maximumZoomDistance;
+      S.saved.zoomTypes = scene.screenSpaceCameraController.zoomEventTypes;
+      // Right-drag turns the disc here (it zooms on the stock 2D map).
+      scene.screenSpaceCameraController.zoomEventTypes = [C.CameraEventType.WHEEL, C.CameraEventType.PINCH];
+      S.saved.minZoom = scene.screenSpaceCameraController.minimumZoomDistance;
       scene.globe.show = false; // the stock globe tiles are plate carree; the disc replaces them
       S.layer = scene.primitives.add(new C.PrimitiveCollection());
       S.layer.__gsFlatOwn = true;
       startBasemap();
-      try { FE().setGraticuleVisible(v, true); FE().setIceWallVisible(v, true); } catch (e) { /* optional chrome */ }
+      // The rim edge always shows; the latitude / longitude grid is off unless GRID is on.
+      try { FE().setGraticuleVisible(v, gridOn()); FE().setIceWallVisible(v, true); } catch (e) { /* optional chrome */ }
       tick();
       S.timer = setInterval(tick, TICK_MS);
       setButtons(true);
@@ -912,6 +969,11 @@
       stopBasemap();
       if (S.layer) { v.scene.primitives.remove(S.layer); S.layer = null; }
       v.scene.globe.show = S.saved.globeShow !== false;
+      var ctl = v.scene.screenSpaceCameraController;
+      if (typeof S.saved.maxZoom === "number") ctl.maximumZoomDistance = S.saved.maxZoom;
+      if (typeof S.saved.minZoom === "number") ctl.minimumZoomDistance = S.saved.minZoom;
+      if (S.saved.zoomTypes) ctl.zoomEventTypes = S.saved.zoomTypes;
+      v.camera._gsDiscHeading = 0;
       FE().setMode(v, "3d");
       S.tiles = false; // FlatEarth.setMode released the tile session (FlatEarthTiles.destroy)
       try { v.scene.completeMorph(); } catch (e) { /* not morphing */ }
@@ -930,7 +992,129 @@
   }
 
   // ------------------------------------------------------------ D: UI
+  // ------------------------------------------------------------ D0: moving the disc
+  // Drag pans (Cesium's 2D translate). Wheel and pinch zoom (Cesium, limited by clampZoom).
+  // Turning: right-drag or Ctrl-drag on desktop, two-finger twist on touch, and the
+  // rotate / pan / zoom / reset buttons and sliders of the app's LEVEL and ZOOM panels,
+  // which drive the 3D globe camera and would otherwise do nothing (or misplace it) here.
+  // Tilt stays locked: the disc is a flat orthographic map.
+  var MIN_W = 300; // metres across at the closest zoom
+  function turnBy(rad) {
+    var cam = S.viewer.camera;
+    cam._gsDiscHeading = C2PI(discHeading() + rad);
+    S.viewer.scene.requestRender();
+  }
+  function C2PI(a) { var t = 2 * Math.PI; a %= t; return a < 0 ? a + t : a; }
+  function fullWidth() {
+    var cv = S.viewer.scene.canvas, aspect = cv.clientWidth / Math.max(1, cv.clientHeight);
+    return 2 * P.RIM * 1.04 * Math.max(1, aspect);
+  }
+  function setWidth(w) {
+    var f = S.viewer.camera.frustum;
+    if (!f || f.right === undefined) return;
+    w = Math.max(MIN_W, Math.min(fullWidth() * 1.2, w));
+    var k = w / (f.right - f.left);
+    f.left *= k; f.right *= k; f.top *= k; f.bottom *= k;
+    S.viewer.scene.requestRender();
+  }
+  function widthToSlider(w) {
+    var a = Math.log(fullWidth()), b = Math.log(MIN_W);
+    return Math.max(0, Math.min(100, (Math.log(Math.max(MIN_W, w)) - a) / (b - a) * 100));
+  }
+  function sliderToWidth(v) {
+    var a = Math.log(fullWidth()), b = Math.log(MIN_W), t = Math.max(0, Math.min(100, Number(v))) / 100;
+    return Math.exp(a + t * (b - a));
+  }
+  function panScreen(ux, uy) {
+    var cam = S.viewer.camera, f = cam.frustum, d = (f.top - f.bottom) * 0.25;
+    cam.position.x += (cam.right.x * ux + cam.up.x * uy) * d;
+    cam.position.y += (cam.right.y * ux + cam.up.y * uy) * d;
+    S.viewer.scene.requestRender();
+  }
+  function resetDisc() { FE().frameDisc(S.viewer); S.viewer.scene.requestRender(); }
+  var CONTROL_IDS = {
+    "zoom-slider-in": function () { setWidth(MIN_W); },
+    "zoom-slider-out": function () { resetDisc(); },
+    "level-zoom-in": function () { var f = S.viewer.camera.frustum; setWidth((f.right - f.left) / 2); },
+    "level-zoom-out": function () { var f = S.viewer.camera.frustum; setWidth((f.right - f.left) * 2); },
+    "level-ccw": function () { turnBy(-Math.PI / 12); },
+    "level-cw": function () { turnBy(Math.PI / 12); },
+    "level-pan-n": function () { panScreen(0, 1); },
+    "level-pan-s": function () { panScreen(0, -1); },
+    "level-pan-e": function () { panScreen(1, 0); },
+    "level-pan-w": function () { panScreen(-1, 0); },
+    "level-reset": function () { resetDisc(); },
+    "level-compass": function () { resetDisc(); }
+  };
+  function controlTarget(ev) {
+    var el = ev.target;
+    for (var i = 0; el && i < 6; i++, el = el.parentElement) if (el.id && (CONTROL_IDS[el.id] || el.id === "zoom-slider-range" || el.id === "level-zoom-range" || el.id === "level-heading" || el.id === "level-tilt")) return el;
+    return null;
+  }
+  function onControl(ev) {
+    if (!S.active) return;
+    var el = controlTarget(ev);
+    if (!el) return;
+    var id = el.id;
+    if (ev.type === "click" && CONTROL_IDS[id]) { ev.stopImmediatePropagation(); ev.preventDefault(); try { CONTROL_IDS[id](); } catch (e) { console.warn("Flat Earth control", e); } return; }
+    if (ev.type === "input" || ev.type === "change") {
+      if (id === "zoom-slider-range" || id === "level-zoom-range") { ev.stopImmediatePropagation(); setWidth(sliderToWidth(el.value)); }
+      else if (id === "level-heading") { ev.stopImmediatePropagation(); S.viewer.camera._gsDiscHeading = C2PI(-Number(el.value) * Math.PI / 180); S.viewer.scene.requestRender(); }
+      else if (id === "level-tilt") { ev.stopImmediatePropagation(); el.value = "0"; }
+    }
+  }
+  var lastSync = 0;
+  function syncControls() {
+    var now = Date.now();
+    if (now - lastSync < 200) return;
+    lastSync = now;
+    var f = S.viewer.camera.frustum;
+    if (!f || f.right === undefined) return;
+    var val = String(Math.round(widthToSlider(f.right - f.left) * 10) / 10);
+    ["zoom-slider-range", "level-zoom-range"].forEach(function (id) { var el = document.getElementById(id); if (el && document.activeElement !== el && el.value !== val) el.value = val; });
+    var deg = Math.round((360 - discHeading() * 180 / Math.PI) % 360);
+    var hEl = document.getElementById("level-heading");
+    if (hEl && document.activeElement !== hEl && hEl.value !== String(deg % 360)) hEl.value = String(deg % 360);
+    var needle = document.getElementById("level-needle");
+    if (needle) needle.setAttribute("transform", "rotate(" + (deg % 360) + " 32 32)");
+  }
+  // Pointer turning: the angle of the pointer about the screen centre.
+  var turn = null;
+  function screenAngle(x, y) {
+    var r = S.viewer.scene.canvas.getBoundingClientRect();
+    return Math.atan2(y - (r.top + r.height / 2), x - (r.left + r.width / 2));
+  }
+  function addTurning() {
+    var C = S.C, v = S.viewer, cv = v.scene.canvas, ctl = v.scene.screenSpaceCameraController;
+    cv.addEventListener("pointerdown", function (ev) {
+      if (!S.active || ev.pointerType === "touch") return;
+      if (ev.button === 2 || (ev.button === 0 && (ev.ctrlKey || ev.metaKey))) turn = { id: ev.pointerId, a: screenAngle(ev.clientX, ev.clientY) };
+    }, true);
+    window.addEventListener("pointermove", function (ev) {
+      if (!turn || ev.pointerId !== turn.id || !S.active) return;
+      var a = screenAngle(ev.clientX, ev.clientY), d = a - turn.a;
+      if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+      turn.a = a; turnBy(d);
+    }, true);
+    window.addEventListener("pointerup", function (ev) { if (turn && ev.pointerId === turn.id) turn = null; }, true);
+    cv.addEventListener("contextmenu", function (ev) { if (S.active) ev.preventDefault(); });
+    var twist = null;
+    function fingers(ev) { var t = ev.touches; return Math.atan2(t[1].clientY - t[0].clientY, t[1].clientX - t[0].clientX); }
+    cv.addEventListener("touchstart", function (ev) { twist = S.active && ev.touches.length === 2 ? fingers(ev) : null; }, { passive: true, capture: true });
+    cv.addEventListener("touchmove", function (ev) {
+      if (!S.active || ev.touches.length !== 2 || twist === null) return;
+      var a = fingers(ev), d = a - twist;
+      if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+      twist = a;
+      if (Math.abs(d) < 0.3) turnBy(d);
+    }, { passive: true, capture: true });
+    cv.addEventListener("touchend", function (ev) { if (ev.touches.length !== 2) twist = null; }, { passive: true, capture: true });
+    void C; void ctl;
+    ["click", "input", "change"].forEach(function (type) { document.addEventListener(type, onControl, true); });
+  }
+
   function addUi() {
+    addTurning();
     // Leave flat mode before the existing 3D / 2.5D / 2D handlers run (capture phase).
     [["mode-3d", "3d"], ["mode-25d", "2.5d"], ["mode-2d", "2d"]].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
@@ -939,7 +1123,15 @@
     if (!document.getElementById("flat-earth-badge")) {
       var badge = document.createElement("div");
       badge.id = "flat-earth-badge"; badge.hidden = true;
-      badge.textContent = "FLAT EARTH \u00b7 AZIMUTHAL EQUIDISTANT";
+      var txt = document.createElement("span");
+      txt.textContent = "FLAT EARTH \u00b7 AZIMUTHAL EQUIDISTANT";
+      badge.appendChild(txt);
+      var grid = document.createElement("button");
+      grid.type = "button"; grid.id = "flat-grid"; grid.textContent = "GRID";
+      grid.title = "Show or hide the latitude and longitude grid";
+      grid.setAttribute("aria-pressed", "false");
+      grid.addEventListener("click", function (ev) { ev.stopPropagation(); setGrid(!gridOn()); });
+      badge.appendChild(grid);
       document.body.appendChild(badge);
     }
     var sel = document.getElementById("basemap");
@@ -975,6 +1167,8 @@
         built: Object.assign({}, S.stats) };
     },
     proj: P, geom: G,
+    setGrid: setGrid,
+    gridOn: gridOn,
     _state: function () { return S; }
   };
 })();
