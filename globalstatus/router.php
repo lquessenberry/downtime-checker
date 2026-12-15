@@ -20,6 +20,7 @@ require $root . '/gdelt-news.php';
 require $root . '/street.php';
 require $root . '/airport-wx.php';
 require $root . '/launches.php';
+require $root . '/city-crime.php';
 
 // Web requests only. poll-runner.php (cron) loads this file for its functions.
 if (!defined('GSA_RUNNER')) {
@@ -122,6 +123,10 @@ function gsa_http_routes()
     // TRANSPORTATION > GLOBAL AIRPORT WEATHER: NOAA METAR and TAF for the box on screen.
     if ($path === '/api/airport-weather' && $method === 'GET') {
         json_out(200, gsa_awx_query($_GET));
+    }
+    // CRIME > CITY CRIME INCIDENTS: official city open-data portals, cached 6 hours per city.
+    if ($path === '/api/city-crime' && $method === 'GET') {
+        json_out(200, gsa_city_crime($_GET));
     }
     // SPACE > GLOBAL UPCOMING LAUNCHES: The Space Devs Launch Library 2.3.0, cached 30 minutes.
     if ($path === '/api/launches' && $method === 'GET') {
