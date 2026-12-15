@@ -56,3 +56,28 @@
   .gs-fet { left: 8px; right: 8px; bottom: 76px; width: auto; max-height: 40%; font-size: 10.5px; }
   .gs-fet-row { grid-template-columns: 0.9fr 1fr 1.1fr 1.1fr; gap: 4px; }
 }
+
+/* Minimize "-" sits just left of the close "x" (same as the Seasons panel). */
+.gs-fet-head { padding-right: 70px; }
+.gs-fet-min { right: 38px; padding: 0 0 6px; }
+/* Minimized: a small one-line title bar. The test stays on. Tap the bar to expand. */
+.gs-fet.is-min {
+  width: auto;
+  max-width: min(520px, calc(100% - 16px));
+  max-height: none;
+  overflow: hidden;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+.gs-fet.is-min .gs-fet-head { min-height: 30px; }
+.gs-fet.is-min .gs-fet-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gs-fet.is-min .gs-fet-sub,
+.gs-fet.is-min .gs-fet-controls,
+.gs-fet.is-min .gs-fet-rows,
+.gs-fet.is-min .gs-fet-src,
+.gs-fet.is-min .gs-fet-min { display: none !important; }
+.gs-fet.is-min .gs-fet-head { padding-right: 36px; }
+
+@media (max-width: 700px) {
+  .gs-fet.is-min { left: auto; right: 8px; bottom: 76px; max-width: calc(100% - 16px); }
+}

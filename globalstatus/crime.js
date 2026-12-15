@@ -668,7 +668,8 @@
   if (root.GsaExtraLayers) registerLoader();
   else document.addEventListener("DOMContentLoaded", registerLoader);
 
-  // Keep the seven layers in plan order (the extra-layers sidebar sorts names A to Z).
+  // Layer order inside CRIME is alphabetical by displayed name (layer-sort.js, Will Dec 15 2026).
+  // The old plan-order reorder is off so it does not fight the alphabetical sort.
   // Only touches the DOM when the order is actually wrong, so the observers below settle.
   const ORDER = LAYERS.map((L) => L.key);
   const isBlock = (n) => n && n.matches && (n.matches(".gsx-note") || n.matches(".crime-legend"));
@@ -691,6 +692,7 @@
     marker.remove();
   }
   function reorder() {
+    if (root.GsaLayerSort) return;
     const g = document.getElementById("group-crime");
     if (g) reorderGroup(g);
     for (const d of document.querySelectorAll(".welcome-drop")) reorderGroup(d);
