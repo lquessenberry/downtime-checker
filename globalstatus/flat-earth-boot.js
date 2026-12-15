@@ -18,7 +18,7 @@
  */
 (function () {
   "use strict";
-  var V = "20261214fe2";
+  var V = "20261214fe3";
   var FILES = ["flat-earth.js", "flat-earth-tiles.js", "flat-earth-proj.js", "flat-earth-geom.js", "flat-earth-mode.js"];
   var OFF_KEY = "gsFlatEarthOff";
   var off = false;
@@ -85,9 +85,13 @@
     btn.type = "button"; btn.id = "mode-flat"; btn.className = "chip";
     btn.setAttribute("aria-pressed", "false");
     btn.title = "Flat Earth: north-polar azimuthal equidistant map (North Pole in the centre, 90\u00b0S at the rim)";
-    btn.textContent = "FLAT";
+    btn.textContent = "FLAT EARTH";
     btn.addEventListener("click", onClick);
-    row.appendChild(btn);
+    // Its own full-width row under 3D | 2D | 2.5D.
+    var flatRow = document.createElement("div");
+    flatRow.className = "mode-row flat-row";
+    flatRow.appendChild(btn);
+    row.parentNode.insertBefore(flatRow, row.nextSibling);
   }
 
   // cesium.js calls this once the Viewer exists. options.dayNight() says whether the

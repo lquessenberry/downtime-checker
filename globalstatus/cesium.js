@@ -810,6 +810,7 @@ async function startGlobe() {
     if (viewer.scene.mode === Cesium.SceneMode.COLUMBUS_VIEW) frameColumbusView(viewer);
   });
   viewer.scene.preRender.addEventListener(placeCreditBehindGlobe);
+  viewer.scene.preRender.addEventListener(keepPinsOnMap);
   viewer.camera.moveEnd.addEventListener(() => {
     if (state.layers.ships) scheduleShips();
   });
@@ -6194,6 +6195,60 @@ async function pollLiveFeeds() {
   statusLive();
 }
 
+// 2D and 2.5D: a pin clamped to the ground (heightReference CLAMP_TO_GROUND or
+// RELATIVE_TO_GROUND) is placed from the 3D surface, so on the flat map it is drawn far
+// from its spot (the visitor's Chicago pin sat in the Atlantic, a Tokyo pin in Africa).
+// Off the 3D globe every pin, label and point sits on the map itself (heightReference
+// NONE); the original setting comes back on returning to 3D. Flat Earth does the same
+// for the disc. Checked twice a second and on every mode change, so pins added later
+// are covered too.
+const PIN_CLAMP = new Map();
+let pinClampAt = 0;
+let pinClampMode = null;
+let pinClampCount = -1;
+function pinUnclamp(o, t) {
+  if (!o) return;
+  const hr = o.heightReference;
+  if (hr === undefined || hr === null) return;
+  const val = typeof hr.getValue === "function" ? hr.getValue(t) : hr;
+  if (val === undefined || val === Cesium.HeightReference.NONE) return;
+  if (!PIN_CLAMP.has(o)) PIN_CLAMP.set(o, hr);
+  o.heightReference = Cesium.HeightReference.NONE;
+}
+function pinUnclampPrimitives(coll, depth) {
+  if (!coll || depth > 6) return;
+  if (coll instanceof Cesium.BillboardCollection || coll instanceof Cesium.LabelCollection || coll instanceof Cesium.PointPrimitiveCollection) {
+    for (let i = 0; i < coll.length; i++) pinUnclamp(coll.get(i));
+    return;
+  }
+  if (coll instanceof Cesium.PrimitiveCollection) for (let i = 0; i < coll.length; i++) pinUnclampPrimitives(coll.get(i), depth + 1);
+}
+function keepPinsOnMap(scene) {
+  const mode = scene.mode;
+  if (mode === Cesium.SceneMode.MORPHING) return;
+  if (mode === Cesium.SceneMode.SCENE3D) {
+    if (PIN_CLAMP.size) {
+      PIN_CLAMP.forEach((hr, o) => { try { o.heightReference = hr; } catch (e) { /* destroyed */ } });
+      PIN_CLAMP.clear();
+    }
+    pinClampMode = mode;
+    pinClampCount = -1;
+    return;
+  }
+  const v = state.viewer, t = v.clock.currentTime;
+  // A pin added since the last pass (location, search, a layer) is fixed on its first frame.
+  let count = v.entities.values.length;
+  for (let i = 0; i < v.dataSources.length; i++) count += v.dataSources.get(i).entities.values.length;
+  const now = performance.now();
+  if (mode === pinClampMode && count === pinClampCount && now - pinClampAt < 500) return;
+  pinClampMode = mode;
+  pinClampAt = now;
+  pinClampCount = count;
+  const fix = (e) => { pinUnclamp(e.billboard, t); pinUnclamp(e.label, t); pinUnclamp(e.point, t); pinUnclamp(e.model, t); };
+  v.entities.values.forEach(fix);
+  for (let i = 0; i < v.dataSources.length; i++) v.dataSources.get(i).entities.values.forEach(fix);
+  pinUnclampPrimitives(scene.primitives, 0);
+}
 function keepFlatMapIntact() {
   const viewer = state.viewer;
   if (!viewer || viewer.scene.mode !== Cesium.SceneMode.SCENE2D) return;
