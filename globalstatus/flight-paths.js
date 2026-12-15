@@ -5,10 +5,14 @@
  * PolylineCollection has no arcType GEODESIC, so the builder stored great-circle
  * samples (about one point per 160 km). Antimeridian crossings are already split.
  *
- * Flat Earth: listen for "gs-flat-earth-change" and, when window.GsaFlatEarth
- * is active, rebuild positions with GsaFlatEarth.project(lon, lat). See FLAT-EARTH.md.
+ * Flat Earth: on the disc (Cesium 2D scene with the north-polar azimuthal
+ * equidistant projection) each stored great-circle segment is densified along the
+ * great circle with GsaFlatEarth.geom.densifyLine and split where it crosses the
+ * South Pole seam (geom.projectLine), so the lines curve with the projection and
+ * never jump across the disc. Positions stay lon/lat Cartesian3; Cesium projects
+ * each vertex onto the disc (flat or tilted). Rebuilds on the <html> class change.
  *
- * Draft. Cache string 20261214fp1 must be confirmed unused before any ship.
+ * Cache string 20261214fp2.
  * Do not edit cesium.css or sky.js. This file does not touch state.layers.aircraft.
  */
 (function (root) {
@@ -17,7 +21,7 @@
   const KEY = "flight-paths";
   const NAME = "GLOBAL AIRLINE ROUTES";
   const KIND = "flight-paths";
-  const V = "20261214fp1";
+  const V = "20261214fp2";
   const DATA = "/layers-data/flight-paths/routes.bin.gz?v=" + V;
   const CSS = "/flight-paths.css?v=" + V;
   const LINE = "#e7c27a";
@@ -262,9 +266,8 @@
       + "<span class=\"gsx-card-credit\">" + esc(api, CARD_CREDIT) + "</span>";
   }
 
-  // Flat Earth on prod (PR #617) exposes GsaFlatEarth.isActive() and toggles the
-  // "gs-flat-earth" class on <html>. The disc API this draft expected
-  // (active / project / unproject / gs-flat-earth-change) is not there yet.
+  // Flat Earth exposes GsaFlatEarth.isActive() and toggles the "gs-flat-earth"
+  // class on <html>; a MutationObserver on that class calls onFlatChange.
   function flatActive() {
     const flat = root.GsaFlatEarth;
     if (flat && typeof flat.isActive === "function") {
@@ -276,40 +279,68 @@
     try { return document.documentElement.classList.contains("gs-flat-earth"); } catch (err) { return false; }
   }
 
-  function discOn() {
-    const flat = root.GsaFlatEarth;
-    return !!(flatActive() && flat && typeof flat.project === "function");
-  }
-
-  // Flat Earth is on but the disc API is missing: hide the routes instead of
-  // drawing globe positions that the disc would place wrongly.
-  function hiddenForFlat() {
-    return flatActive() && !discOn();
-  }
-
-  function positionsFor(route) {
-    const Cesium = root.Cesium;
+  // Flat Earth disc: densify each stored segment along its great circle in the
+  // spherical AEQD projection and split it at the South Pole seam. Returns groups
+  // of lon/lat Cartesian3 (Cesium projects them onto the disc, tilted or not).
+  function flatGroups(route, Cesium) {
+    // Height above the disc: the flat basemap tile meshes sit about 1 m above the
+    // map plane, so lines at height 0 would be hidden under them (flat-earth-mode
+    // lifts its own lines 8 m for the same reason).
+    // (The 2.5D tilt spreads depth, but tiles stay under the app overlays, so the
+    // same lift holds when the disc is tilted.)
+    const H = 8;
+    const toCarts = function (flatLL) {
+      const out = [];
+      for (let i = 0; i < flatLL.length; i += 2) out.push(Cesium.Cartesian3.fromDegrees(flatLL[i], flatLL[i + 1], H));
+      return out;
+    };
+    const G = root.GsaFlatEarth && root.GsaFlatEarth.geom;
+    const P = root.GsaFlatEarth && root.GsaFlatEarth.proj;
     const out = [];
-    const disc = discOn();
     for (let s = 0; s < route.segs.length; s += 1) {
       const seg = route.segs[s];
-      if (!disc) {
-        out.push(Cesium.Cartesian3.fromDegreesArray(seg));
+      if (!G || !P || typeof G.densifyLine !== "function") {
+        out.push(toCarts(seg));
         continue;
       }
+      const lls = [];
+      for (let i = 0; i < seg.length; i += 2) lls.push({ lon: seg[i], lat: seg[i + 1] });
+      let dense;
+      try { dense = G.densifyLine(lls, { tol: 2500, maxStepDeg: 1.5 }); } catch (err) { dense = lls; }
       let run = [];
-      for (let i = 0; i < seg.length; i += 2) {
-        const point = root.GsaFlatEarth.project(seg[i], seg[i + 1]);
-        if (!point) {
-          if (run.length >= 2) out.push(run);
+      let prev = null;
+      for (let k = 0; k < dense.length; k += 1) {
+        const ll = dense[k];
+        if (ll.lat <= -89.9999) {
+          if (run.length >= 4) out.push(toCarts(run));
           run = [];
-        } else {
-          run.push(point);
+          prev = null;
+          continue;
         }
+        if (prev) {
+          const a = P.forward(prev.lon, prev.lat);
+          const b = P.forward(ll.lon, ll.lat);
+          const jump = Math.hypot(b.x - a.x, b.y - a.y) > P.RIM * 0.5;
+          let dLon = Math.abs(ll.lon - prev.lon) % 360;
+          if (dLon > 180) dLon = 360 - dLon;
+          const seam = ll.lat < -80 && prev.lat < -80 && dLon > 90;
+          if (jump || seam) {
+            if (run.length >= 4) out.push(toCarts(run));
+            run = [];
+          }
+        }
+        run.push(ll.lon, ll.lat);
+        prev = ll;
       }
-      if (run.length >= 2) out.push(run);
+      if (run.length >= 4) out.push(toCarts(run));
     }
     return out;
+  }
+
+  function positionsFor(route, flat) {
+    const Cesium = root.Cesium;
+    if (flat) return flatGroups(route, Cesium);
+    return route.segs.map(function (seg) { return Cesium.Cartesian3.fromDegreesArray(seg); });
   }
 
   function cameraHeight() {
@@ -373,11 +404,12 @@
     if (scene && scene.requestRender) scene.requestRender();
   }
 
-  function buildRoute(index, route) {
+  function buildRoute(index, route, flat) {
     const item = makeItem(route);
     const mat = state.mats[routeColorKey(route)] || state.mat;
     const lines = [];
-    const groups = positionsFor(route);
+    const groups = positionsFor(route, flat);
+    if (flat) state.flatPts += groups.reduce(function (n, g) { return n + g.length; }, 0);
     for (let i = 0; i < groups.length; i += 1) {
       if (!groups[i] || groups[i].length < 2) continue;
       lines.push(state.coll.add({
@@ -393,21 +425,52 @@
     state.byItem.set(item, rec);
   }
 
+  // On the disc the flat basemap tile records are scene primitives added after
+  // this layer and are drawn in order, so they would paint over the routes.
+  // Keep the route collection last while flat; put it back where it was on exit.
+  function orderForFlat(flat) {
+    const prims = state.viewer && state.viewer.scene && state.viewer.scene.primitives;
+    const coll = state.coll;
+    if (!prims || !coll || !prims.contains || !prims.contains(coll)) return;
+    try {
+      if (flat) {
+        if (state.orderIndex == null) {
+          for (let i = 0; i < prims.length; i += 1) if (prims.get(i) === coll) { state.orderIndex = i; break; }
+        }
+        if (prims.get(prims.length - 1) !== coll) prims.raiseToTop(coll);
+      } else if (state.orderIndex != null) {
+        let cur = -1;
+        for (let i = 0; i < prims.length; i += 1) if (prims.get(i) === coll) { cur = i; break; }
+        for (let guard = 0; cur > state.orderIndex && guard < 5000; guard += 1) { prims.lower(coll); cur -= 1; }
+        state.orderIndex = null;
+      }
+    } catch (err) { /* order is cosmetic */ }
+  }
+
   function applyLod() {
     const cap = tierCapFor(cameraHeight());
     state.tierCap = cap;
-    const hideFlat = hiddenForFlat();
-    state.hiddenForFlat = hideFlat;
-    if (state.coll) state.coll.show = !hideFlat;
-    if (state.bar) state.bar.hidden = hideFlat;
+    // Flat Earth: routes are drawn on the disc too (densified and seam-split).
+    const flat = flatActive();
+    if (flat !== !!state.flatBuilt) {
+      state.flatBuilt = flat;
+      clearHighlight();
+      state.built.clear();
+      state.byItem.clear();
+      state.flatPts = 0;
+      if (state.coll && state.coll.removeAll) state.coll.removeAll();
+    }
+    if (state.coll) state.coll.show = true;
+    if (state.bar) state.bar.hidden = false;
+    orderForFlat(flat);
     const routes = pack.routes;
     let shown = 0;
     for (let i = 0; i < routes.length; i += 1) {
       const route = routes[i];
-      const show = !hideFlat && routeWanted(route, cap);
+      const show = routeWanted(route, cap);
       let rec = state.built.get(i);
       if (show && !rec) {
-        buildRoute(i, route);
+        buildRoute(i, route, flat);
         rec = state.built.get(i);
       }
       if (!rec) continue;
@@ -430,7 +493,6 @@
   }
 
   function infoText() {
-    if (state.hiddenForFlat) return "Hidden while Flat Earth view is on.";
     let text = "Showing " + tierPhrase(state.tierCap) + ".";
     if (state.region) text += " Region filter is on.";
     if (state.hubs) text += " Major hubs only.";
@@ -511,6 +573,14 @@
     publish();
   }
 
+  function onPreRender() {
+    if (!state || !state.flatBuilt) return;
+    const now = Date.now();
+    if (now - (state.lastOrder || 0) < 250) return;
+    state.lastOrder = now;
+    orderForFlat(true);
+  }
+
   function onCamera() {
     if (!state) return;
     const cap = tierCapFor(cameraHeight());
@@ -523,12 +593,8 @@
   function onFlatChange() {
     if (!state || !pack) return;
     const now = flatActive();
-    if (now === state.flatWas && !discOn()) return;
+    if (now === state.flatWas) return;
     state.flatWas = now;
-    clearHighlight();
-    state.built.clear();
-    state.byItem.clear();
-    if (state.coll && state.coll.removeAll) state.coll.removeAll();
     applyLod();
     publish();
   }
@@ -573,9 +639,11 @@
   function clickLatLon(position) {
     const Cesium = root.Cesium;
     const flat = root.GsaFlatEarth;
-    if (discOn() && flat && typeof flat.unproject === "function") {
-      const ll = flat.unproject(position);
-      if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lon)) return ll;
+    if (flatActive() && flat && typeof flat.lonLatAt === "function") {
+      try {
+        const ll = flat.lonLatAt(position);
+        if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lon)) return ll;
+      } catch (err) { /* fall through */ }
     }
     try {
       const cart = state.viewer.camera.pickEllipsoid(position, Cesium.Ellipsoid.WGS84);
@@ -590,7 +658,6 @@
   // Thin lines miss drillPick. Test vertices of visible routes near the click.
   function nearest(position) {
     if (!state || !pack || !position || !root.Cesium) return null;
-    if (state.hiddenForFlat || hiddenForFlat()) return null;
     const here = clickLatLon(position);
     if (!here) return null;
     const Cesium = root.Cesium;
@@ -635,6 +702,7 @@
     if (state.flatWatch) { state.flatWatch.disconnect(); state.flatWatch = null; }
     const camera = state.viewer && state.viewer.camera;
     if (camera && state.onCamera) camera.changed.removeEventListener(state.onCamera);
+    if (state.onPreRender && state.viewer) state.viewer.scene.preRender.removeEventListener(state.onPreRender);
     const canvas = state.viewer && state.viewer.scene && state.viewer.scene.canvas;
     if (canvas && state.onPointerMove) {
       canvas.removeEventListener("pointermove", state.onPointerMove);
@@ -695,6 +763,8 @@
     viewer.scene.primitives.add(coll);
     state.onCamera = onCamera;
     viewer.camera.changed.addEventListener(state.onCamera);
+    state.onPreRender = onPreRender;
+    viewer.scene.preRender.addEventListener(state.onPreRender);
     state.onPointerMove = onPointerMove;
     state.onLeave = function () { clearHighlight(); requestRender(); };
     if (viewer.scene.canvas) {

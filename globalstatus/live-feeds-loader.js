@@ -509,7 +509,7 @@
       if (!flightPathsScript) {
         flightPathsScript = new Promise((resolve, reject) => {
           const el = document.createElement("script");
-          el.src = "/flight-paths.js?v=20261214fp1";
+          el.src = "/flight-paths.js?v=20261214fp2";
           el.async = true;
           el.onload = () => (root.GsaFlightPaths ? resolve(root.GsaFlightPaths) : reject(new Error("flight paths module missing")));
           el.onerror = () => { flightPathsScript = null; reject(new Error("could not load the flight paths module")); };
