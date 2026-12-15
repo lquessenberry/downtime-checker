@@ -8,6 +8,9 @@
  *   Global Homicide Rates         UNODC, country choropleth
  *   Global Organized Crime Index  GI-TOC 2025, country choropleth
  *   Maritime Piracy               NGA ASAM archive, single-dot pins, never clustered
+ *   U.S. Active Shooter Incidents FBI active shooter reports 2000-2025, one pin per incident (city center)
+ *   Global Mass Shootings         Rockefeller Institute Global Mass Shooting Database, 99 incidents outside the U.S.
+ *   U.S. Firearm Deaths           CDC firearm death rate by state, 2024 (state choropleth)
  *
  * Data is pre-processed into /layers-data/crime/ by scripts/crime/build_crime_layers.py.
  * Shapes come from /geo/us-states.json, /geo/countries.geojson and
@@ -21,7 +24,7 @@
   const REG = root.GSX_REGISTRY;
   if (!REG) return;
 
-  const V = "20261214cr1";
+  const V = "20261215zz21";
   const DATA = "/layers-data/crime/";
   const KIND = "crime";
 
@@ -54,6 +57,18 @@
     {
       key: "crime-piracy", name: "Maritime Piracy", order: 7, mode: "piracy", color: "#22d3ee",
       desc: "Reported piracy, armed robbery and other anti-shipping incidents at sea, 1978 to June 2024, from the NGA Anti-Shipping Activity Messages archive. Each incident is its own dot.",
+    },
+    {
+      key: "crime-active-shooter", name: "U.S. Active Shooter Incidents", order: 8, mode: "fbi", color: "#fb7185",
+      desc: "Every shooting the FBI has designated an active shooter incident in the U.S., 2000 to 2025 (590 incidents). An active shooter is someone actively engaged in killing or attempting to kill people in a populated area. Each pin sits at the center of the city where it happened.",
+    },
+    {
+      key: "crime-mass-shootings", name: "Global Mass Shootings", order: 9, mode: "mass", color: "#f472b6",
+      desc: "Public mass shootings outside the U.S., 2000 to 2025 (99 incidents in 30 countries), from the Rockefeller Institute of Government's Global Mass Shooting Database. A mass shooting here is at least four people killed, not counting the shooter, in a public place within 24 hours.",
+    },
+    {
+      key: "crime-firearm-deaths", name: "U.S. Firearm Deaths", order: 10, mode: "cdc", metric: "firearm", color: "#f97316",
+      desc: "Firearm deaths per 100,000 people in 2024 by state, from the CDC: all firearm deaths, with the firearm homicide and firearm suicide rates on each card.",
     },
   ];
   for (const L of LAYERS) {
@@ -108,6 +123,13 @@
       { max: 15, color: "#ef4444", label: "7–15" },
       { max: Infinity, color: "#7f1d1d", label: "15 and over" },
     ],
+    firearm: [
+      { max: 8, color: "#fef9c3", label: "Under 8" },
+      { max: 12, color: "#fde047", label: "8–12" },
+      { max: 16, color: "#fb923c", label: "12–16" },
+      { max: 20, color: "#ef4444", label: "16–20" },
+      { max: Infinity, color: "#7f1d1d", label: "20 and over" },
+    ],
     criminality: [
       { max: 3, color: "#fef9c3", label: "Under 3" },
       { max: 4.5, color: "#fde047", label: "3–4.5" },
@@ -118,6 +140,7 @@
   };
   function scaleFor(L) {
     if (L.mode === "us") return SCALES.ratio;
+    if (L.mode === "cdc") return SCALES.firearm;
     return L.metric === "homicide" ? SCALES.homicide : SCALES.criminality;
   }
   function bandColor(scale, v) {
@@ -132,7 +155,15 @@
       return '<div class="crime-legend" data-crime-legend="' + L.key + '"><span><i style="background:#22d3ee"></i>2020–2024</span>' +
         '<span><i style="background:#0e7490"></i>Before 2020</span></div>';
     }
+    if (L.mode === "fbi" || L.mode === "mass") {
+      return '<div class="crime-legend" data-crime-legend="' + L.key + '"><span><i style="background:' + L.color + '"></i>' + (L.mode === "fbi" ? "One FBI active shooter incident" : "One mass shooting") + "</span></div>";
+    }
     const scale = scaleFor(L);
+    if (L.mode === "cdc") {
+      return '<div class="crime-legend" data-crime-legend="' + L.key + '"><b>Firearm deaths per 100,000 people, 2024</b>' +
+        scale.map((b) => '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + "</span>").join("") +
+        '<span><i style="background:' + NO_DATA + '"></i>No data</span></div>';
+    }
     const title = L.mode === "us" ? "Compared with the U.S. rate" : L.metric === "homicide" ? "Homicides per 100,000 people" : "Criminality score (1–10)";
     return '<div class="crime-legend" data-crime-legend="' + L.key + '"><b>' + esc(title) + "</b>" +
       scale.map((b) => '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + "</span>").join("") +
@@ -260,6 +291,20 @@
     return rows;
   }
 
+  function cdcRows(L, data, shapes) {
+    const rows = [];
+    const nat = data.national || {};
+    for (const [code, st] of Object.entries(data.states || {})) {
+      const shape = shapes.states[code];
+      const all = st.all || {};
+      rows.push({
+        shape, value: all.rate == null ? null : all.rate, name: st.name,
+        card: { type: "firearm", name: st.name, year: data.year, all, homicide: st.homicide || {}, suicide: st.suicide || {}, nat },
+      });
+    }
+    return rows;
+  }
+
   function countryRows(L, data, shapes) {
     const rows = [];
     const seen = new Set();
@@ -305,6 +350,33 @@
     return h;
   }
 
+  // ------------------------------------------------------------------ incident pins (FBI, Rockefeller)
+  function drawIncidents(L, s, api, data) {
+    let items;
+    if (L.mode === "fbi") {
+      items = data.items.map((r, i) => ({
+        lat: r[0], lon: r[1], name: "",
+        crime: { type: "fbi", date: r[2], title: r[3], city: r[4], st: r[5], cat: r[6], text: r[7], i },
+        size: 6,
+      }));
+    } else {
+      items = data.items.map((r, i) => ({
+        lat: r[0], lon: r[1], name: "",
+        crime: { type: "mass", date: r[2], country: r[3], city: r[4], place: r[5], cat: r[6], killed: r[7], wounded: r[8], weapons: r[9], i },
+        size: 7,
+      }));
+    }
+    const h = api.drawPins(L, s, items);
+    s.count = items.length;
+    return h;
+  }
+  function longDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return String(iso || "");
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    return months[Number(m[2]) - 1] + " " + Number(m[3]) + ", " + m[1];
+  }
+
   // ------------------------------------------------------------------ loader
   const loader = {
     async add(L0, s, api) {
@@ -313,7 +385,17 @@
         const data = await getGz(DATA + "piracy.json.gz?v=" + V);
         return drawPiracy(L, s, api, data);
       }
+      if (L.mode === "fbi") {
+        return drawIncidents(L, s, api, await getJson(DATA + "active-shooter.json?v=" + V));
+      }
+      if (L.mode === "mass") {
+        return drawIncidents(L, s, api, await getJson(DATA + "mass-shootings.json?v=" + V));
+      }
       const shapes = await loadShapes();
+      if (L.mode === "cdc") {
+        const cdc = await getJson(DATA + "firearm-deaths.json?v=" + V);
+        return drawShapes(L, s, api, shapes, cdcRows(L, cdc, shapes));
+      }
       if (L.mode === "us") {
         const us = await getJson(DATA + "us-crime.json?v=" + V);
         return drawShapes(L, s, api, shapes, usRows(L, us, shapes));
@@ -396,6 +478,34 @@
           facts.push(["Data year", String(c.year)]);
           credit = "Source: Global Organized Crime Index 2025, Global Initiative Against Transnational Organized Crime (GI-TOC). Higher criminality means more organized crime; higher resilience means a stronger response.";
         }
+      } else if (c.type === "firearm") {
+        title = c.name;
+        const all = c.all || {}, hom = c.homicide || {}, sui = c.suicide || {}, nat = c.nat || {};
+        const r1 = (o) => (o && o.rate != null ? num(o.rate, 1) + " per 100,000" : "No data");
+        facts.push(["Firearm death rate", r1(all)]);
+        if (all.count != null) facts.push(["Firearm deaths", num(all.count)]);
+        if (nat.all) facts.push(["U.S. rate", num(nat.all.rate, 1) + " per 100,000"]);
+        facts.push(["Firearm homicides", r1(hom) + (hom.count != null ? " (" + num(hom.count) + " deaths)" : "")]);
+        facts.push(["Firearm suicides", r1(sui) + (sui.count != null ? " (" + num(sui.count) + " deaths)" : "")]);
+        facts.push(["Data year", String(c.year)]);
+        note = "Deaths by state of residence. Suicide is the larger part of firearm deaths in most states.";
+        credit = "Source: CDC National Center for Injury Prevention and Control, Mapping Injury, Overdose, and Violence dashboard, based on NCHS National Vital Statistics System data (public domain).";
+      } else if (c.type === "fbi") {
+        title = c.title;
+        facts.push(["Date", longDate(c.date)]);
+        facts.push(["Place", c.city + ", " + c.st]);
+        if (c.cat) facts.push(["Location type", c.cat]);
+        note = c.text;
+        credit = "Source: FBI active shooter incident reports, 2000 to 2025 (public domain). The pin is the city center, not the exact spot.";
+      } else if (c.type === "mass") {
+        title = c.place || c.city;
+        facts.push(["Date", longDate(c.date)]);
+        facts.push(["Place", (c.city ? c.city + ", " : "") + c.country]);
+        if (c.cat) facts.push(["Location type", c.cat]);
+        facts.push(["Killed", num(c.killed)]);
+        facts.push(["Wounded", num(c.wounded)]);
+        if (c.weapons && c.weapons.length) facts.push(["Firearms", c.weapons.join(", ")]);
+        credit = "Source: Global Mass Shooting Database, Rockefeller Institute of Government (Dr. Jason R. Silva), 2000 to 2025. Mass shooting: at least four people killed, not counting the offender, in a public place within 24 hours.";
       } else if (c.type === "piracy") {
         title = c.kind || "Anti-shipping incident";
         facts.push(["Date", c.date]);
