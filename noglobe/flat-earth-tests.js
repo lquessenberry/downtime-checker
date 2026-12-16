@@ -17,7 +17,7 @@
  */
 (function () {
   "use strict";
-  var V = "ng20261215k";
+  var V = "ng20261216l";
   var C = window.Cesium;
   var R = 6378137;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -350,8 +350,57 @@
       row.appendChild(el("span", "gs-fet-obs", r.observed == null ? "\u2014" : r.observed));
       c.rows.appendChild(row);
     });
-    c.src.textContent = spec.sources ? "Sources: " + spec.sources : "";
+    c.src.textContent = "";
+    if (spec.sources) linkify(c.src, "Sources: " + spec.sources, spec.links);
     c.root.hidden = false;
+  }
+  // Clickable sources (Will, Dec 16 2026): known source names in the "Sources:" line become
+  // links that open in a new tab. A test can add its own [text, url] pairs with spec.links.
+  var SOURCE_LINKS = [
+    ["Wikipedia, Eratosthenes", "https://en.wikipedia.org/wiki/Eratosthenes"],
+    ["Wikipedia (Aswan, Alexandria)", "https://en.wikipedia.org/wiki/Aswan"],
+    ["NOAA solar calculator", "https://gml.noaa.gov/grad/solcalc/"],
+    ["Wikipedia, Bedford Level experiment", "https://en.wikipedia.org/wiki/Bedford_Level_experiment"],
+    ["OpenStreetMap (ODbL)", "https://www.openstreetmap.org/copyright"],
+    ["Wikipedia, Polaris", "https://en.wikipedia.org/wiki/Polaris"],
+    ["flightconnections.com", "https://www.flightconnections.com/"],
+    ["WhatFliesWhere", "https://whatflieswhere.com/data/routes"],
+    ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+    ["ABC57, Mirage of Chicago skyline seen from Michigan shoreline", "https://www.abc57.com/news/mirage-of-chicago-skyline-seen-from-michigan-shoreline"],
+    ["Wikipedia, Willis Tower", "https://en.wikipedia.org/wiki/Willis_Tower"],
+    ["Grand Mere State Park", "https://en.wikipedia.org/wiki/Grand_Mere_State_Park"],
+    ["Wikipedia, Amundsen-Scott South Pole Station", "https://en.wikipedia.org/wiki/Amundsen%E2%80%93Scott_South_Pole_Station"],
+    ["Wikipedia, Foucault pendulum", "https://en.wikipedia.org/wiki/Foucault_pendulum"],
+    ["Wikipedia, Star trail", "https://en.wikipedia.org/wiki/Star_trail"],
+    ["CesiumJS Simon 1994 planetary positions", "https://cesium.com/learn/cesiumjs/ref-doc/Simon1994PlanetaryPositions.html"],
+    ["Wikipedia, Daytime", "https://en.wikipedia.org/wiki/Daytime"],
+    ["Terminator (solar)", "https://en.wikipedia.org/wiki/Terminator_(solar)"],
+    ["Gleason's New Standard Map of the World, 1892", "https://ark.digitalcommonwealth.org/ark:/50959/7h149v85z"],
+    ["Norman B. Leventhal Map & Education Center", "https://www.leventhalmap.org/"],
+    ["Natural Earth country boundaries", "https://www.naturalearthdata.com/"],
+    ["Wikipedia, Commonwealth Trans-Antarctic Expedition", "https://en.wikipedia.org/wiki/Commonwealth_Trans-Antarctic_Expedition"],
+    ["GeoNames cities15000", "https://www.geonames.org/"]
+  ];
+  function linkify(node, text, extra) {
+    var list = (extra || []).concat(SOURCE_LINKS);
+    var hits = [];
+    list.forEach(function (p) {
+      var i = text.indexOf(p[0]);
+      if (i < 0) return;
+      var j = i + p[0].length;
+      if (hits.some(function (h) { return i < h.j && j > h.i; })) return;
+      hits.push({ i: i, j: j, u: p[1] });
+    });
+    hits.sort(function (a, b) { return a.i - b.i; });
+    var at = 0;
+    hits.forEach(function (h) {
+      if (h.i > at) node.appendChild(document.createTextNode(text.slice(at, h.i)));
+      var a = el("a", "gs-fet-link", text.slice(h.i, h.j));
+      a.href = h.u; a.target = "_blank"; a.rel = "noopener noreferrer";
+      node.appendChild(a);
+      at = h.j;
+    });
+    if (at < text.length) node.appendChild(document.createTextNode(text.slice(at)));
   }
   function controls() { return buildCard().controls; }
   function clearControls() { var c = buildCard().controls; c.textContent = ""; c.hidden = true; }
@@ -387,6 +436,95 @@
     });
     c.appendChild(wrap);
     return btns;
+  }
+  // A labelled <select>. items: [{ value, label }].
+  function addSelect(opts) {
+    var c = controls(); c.hidden = false;
+    var wrap = el("label", "gs-fet-field");
+    wrap.appendChild(el("span", "gs-fet-slider-label", opts.label));
+    var s = document.createElement("select");
+    s.className = "gs-fet-input";
+    opts.items.forEach(function (it) {
+      var o = document.createElement("option"); o.value = String(it.value); o.textContent = it.label; s.appendChild(o);
+    });
+    if (opts.value != null) s.value = String(opts.value);
+    s.addEventListener("change", function () { opts.onChange(s.value); });
+    wrap.appendChild(s);
+    c.appendChild(wrap);
+    return s;
+  }
+  // A labelled <input> (date, number or text).
+  function addInput(opts) {
+    var c = controls(); c.hidden = false;
+    var wrap = el("label", "gs-fet-field");
+    wrap.appendChild(el("span", "gs-fet-slider-label", opts.label));
+    var i = document.createElement("input");
+    i.className = "gs-fet-input";
+    i.type = opts.type || "text";
+    if (opts.placeholder) i.placeholder = opts.placeholder;
+    if (opts.value != null) i.value = String(opts.value);
+    Object.keys(opts.attrs || {}).forEach(function (k) { i.setAttribute(k, opts.attrs[k]); });
+    i.addEventListener(opts.live ? "input" : "change", function () { opts.onChange(i.value); });
+    wrap.appendChild(i);
+    c.appendChild(wrap);
+    return i;
+  }
+  // A search box with a short list of matches. opts.find(query) returns [{ label, item }].
+  function addSearch(opts) {
+    var c = controls(); c.hidden = false;
+    var wrap = el("div", "gs-fet-field gs-fet-search");
+    wrap.appendChild(el("span", "gs-fet-slider-label", opts.label));
+    var box = el("div", "gs-fet-search-box");
+    var i = document.createElement("input");
+    i.className = "gs-fet-input"; i.type = "search"; i.autocomplete = "off"; i.spellcheck = false;
+    i.placeholder = opts.placeholder || "Type to search";
+    i.setAttribute("aria-label", opts.label);
+    if (opts.value) i.value = opts.value;
+    var list = el("div", "gs-fet-search-list"); list.hidden = true;
+    function pick(m) { i.value = m.label; list.hidden = true; opts.onPick(m.item); }
+    i.addEventListener("input", function () {
+      var q = i.value.trim();
+      list.textContent = "";
+      var ms = q.length >= 2 ? opts.find(q).slice(0, 8) : [];
+      ms.forEach(function (m) {
+        var b = el("button", "gs-fet-search-item", m.label); b.type = "button";
+        b.addEventListener("mousedown", function (ev) { ev.preventDefault(); pick(m); });
+        b.addEventListener("click", function () { pick(m); });
+        list.appendChild(b);
+      });
+      list.hidden = !ms.length;
+    });
+    i.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { var f = list.querySelector("button"); if (f) { ev.preventDefault(); f.click(); } }
+      if (ev.key === "Escape") list.hidden = true;
+    });
+    i.addEventListener("blur", function () { setTimeout(function () { list.hidden = true; }, 150); });
+    box.appendChild(i); box.appendChild(list);
+    wrap.appendChild(box);
+    c.appendChild(wrap);
+    return { input: i, set: function (t) { i.value = t; } };
+  }
+  // A drawing canvas inside the card, sized to the card width. Returns { canvas, ctx, w, h, fit }.
+  function addCanvas(height) {
+    var c = controls(); c.hidden = false;
+    var cv = document.createElement("canvas");
+    cv.className = "gs-fet-canvas";
+    c.appendChild(cv);
+    var out = { canvas: cv, ctx: cv.getContext("2d"), w: 0, h: height };
+    out.fit = function () {
+      var w = Math.max(200, Math.round(cv.clientWidth || c.clientWidth || 480));
+      var h = window.innerWidth < 700 ? Math.round(height * 0.8) : height;
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        cv.style.height = h + "px";
+      }
+      out.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      out.w = w; out.h = h;
+      return out;
+    };
+    out.fit();
+    return out;
   }
   function addText(text) {
     var c = controls(); c.hidden = false;
@@ -496,8 +634,34 @@
     }
   }
 
+  // GeoNames cities (geo/world-cities.json), loaded once and shared by the tests that pick cities.
+  var citiesPromise = null;
+  function loadCities() {
+    if (!citiesPromise) {
+      citiesPromise = fetch("/geo/world-cities.json").then(function (r) { return r.json(); }).then(function (j) {
+        return (j.rows || []).map(function (r) { return { lat: r[0], lon: r[1], name: r[2], cc: r[3], admin: r[4] || "" }; });
+      });
+      citiesPromise.catch(function () { citiesPromise = null; });
+    }
+    return citiesPromise;
+  }
+  function fold(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  // Best matches for a typed name: whole-name and prefix matches first, then shorter names.
+  function matchByName(list, q, nameOf) {
+    var f = fold(q), out = [];
+    for (var i = 0; i < list.length && out.length < 400; i++) {
+      var n = fold(nameOf(list[i]));
+      var at = n.indexOf(f);
+      if (at < 0) continue;
+      out.push({ s: (n === f ? 0 : at === 0 ? 1 : 2) * 1000 + n.length, x: list[i] });
+    }
+    out.sort(function (a, b) { return a.s - b.s; });
+    return out.map(function (o) { return o.x; });
+  }
   var api = {
+    loadCities: loadCities, matchByName: matchByName,
     draw: draw, ds: dataSource, render: renderCard, slider: addSlider, buttons: addButtons, text: addText,
+    select: addSelect, input: addInput, search: addSearch, canvas: addCanvas, linkify: linkify,
     clearControls: clearControls, setClock: setClock, onTap: onTap,
     redraw: function () { clearDrawing(); },
     focus: focus,

@@ -83,6 +83,11 @@ const state = {
     "fe-airmap": false,
     "fe-rim": false,
     "fe-ruler": false,
+    // noglobe.app hands-on tests (flat-earth-tests-b4.js), off by default.
+    "fe-sightline": false,
+    "fe-eclipse": false,
+    "fe-gyro": false,
+    "fe-balloon": false,
     // MESSAGE BOARD (board.js): everyone's topic pins, off by default.
     board: false,
     outages: false,
@@ -4073,6 +4078,10 @@ const LAYER_LABEL = {
   "fe-airmap": "1943 AIR MAP OF THE WORLD",
   "fe-rim": "ANTARCTIC RIM",
   "fe-ruler": "DISTANCE RULER",
+  "fe-sightline": "LINE OF SIGHT OVER WATER",
+  "fe-eclipse": "LUNAR ECLIPSE",
+  "fe-gyro": "GYROSCOPE",
+  "fe-balloon": "BALLOONS & GPS",
   "flight-paths": "GLOBAL AIRLINE ROUTES",
   board: "MESSAGE BOARD",
   "fe-eratosthenes": "ERATOSTHENES SHADOWS",

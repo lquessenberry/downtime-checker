@@ -205,59 +205,177 @@
   });
 
   // ================================================================ DISTANCE RULER
-  var ruler = { cities: null, picks: [], loading: false };
+  // CITIES: tap two places (nearest GeoNames city). AIRPORTS (Will, Dec 16 2026): any two airports
+  // from the saved GLOBAL AIRLINE ROUTES pack (WhatFliesWhere, CC BY 4.0), by search or tap, with a
+  // scheduled flight time and the average speed each distance would need. The saved pack has no
+  // flight times, so a time is filled in only where this site has a sourced one (the scheduled
+  // nonstop times used by SOUTHERN FLIGHT TIMES, flightconnections.com, Dec 2026); otherwise the
+  // visitor types the time from any airline timetable.
+  var KNOWN_TIMES = {
+    "SCL-SYD": [["SYD", "SCL", "12 h 50 min"], ["SCL", "SYD", "15 h 00 min"]],
+    "JNB-PER": [["JNB", "PER", "9 h 40 min"], ["PER", "JNB", "11 h 10 min"]],
+    "AKL-SCL": [["SCL", "AKL", "12 h 35 min"]],
+    "AKL-EZE": [["EZE", "AKL", "14 h 40 min"]],
+    "JNB-SYD": [["JNB", "SYD", "11 h 55 min"]],
+    "MEL-SCL": [["SCL", "MEL", "14 h 20 min"]]
+  };
+  var ruler = { cities: null, picks: [], mode: "cities", pack: null, ap: [null, null], time: null, timeSrc: "", routeKm: null, boxes: null, timeInput: null };
   function loadCities(done) {
     if (ruler.cities) { done(); return; }
-    if (ruler.loading) return;
-    ruler.loading = true;
-    fetch("/geo/world-cities.json").then(function (r) { return r.json(); }).then(function (j) {
-      ruler.cities = (j.rows || []).map(function (r) { return { lat: r[0], lon: r[1], name: r[2], cc: r[3] }; });
-      ruler.loading = false;
-      done();
-    }).catch(function () { ruler.loading = false; ruler.cities = []; done(); });
+    api0.loadCities().then(function (list) { ruler.cities = list; done(); }).catch(function () { ruler.cities = []; done(); });
   }
-  function nearestCity(ll) {
+  function nearestOf(list, ll) {
     var best = null, bd = Infinity;
-    (ruler.cities || []).forEach(function (c) {
+    (list || []).forEach(function (c) {
       var d = api0.geom.globeDistance(c, ll);
       if (d < bd) { bd = d; best = c; }
     });
     return best;
   }
+  function loadAirports() {
+    if (ruler.pack) return Promise.resolve(ruler.pack);
+    var FP = window.GsaFlightPaths;
+    if (!FP || !FP.loadPack) return Promise.reject(new Error("airports not available"));
+    return FP.loadPack().then(function (pack) {
+      var idx = {};
+      pack.airports.forEach(function (a, i) { idx[a.iata] = i; });
+      var routes = {};
+      pack.routes.forEach(function (r) {
+        var a = pack.airports[r.ia].iata, b = pack.airports[r.ib].iata;
+        routes[a < b ? a + "-" + b : b + "-" + a] = r.km;
+      });
+      ruler.pack = { airports: pack.airports, routes: routes };
+      return ruler.pack;
+    });
+  }
+  function parseTime(s) {
+    var m = /^\s*(\d{1,2})\s*(?:h|:|\s)\s*(\d{1,2})?\s*(?:m|min)?\s*$/i.exec(s || "");
+    if (!m) { var only = /^\s*(\d+(?:\.\d+)?)\s*h?\s*$/i.exec(s || ""); return only ? Number(only[1]) : null; }
+    return Number(m[1]) + (m[2] ? Number(m[2]) / 60 : 0);
+  }
+  function apLabel(a) { return a.iata + " \u2013 " + (a.city || a.name) + (a.cc ? ", " + a.cc : ""); }
+  function setAirport(i, a) {
+    ruler.ap[i] = a;
+    if (ruler.boxes) ruler.boxes[i].set(apLabel(a));
+    knownTime();
+  }
+  function knownTime() {
+    var A = ruler.ap[0], B = ruler.ap[1];
+    ruler.time = null; ruler.timeSrc = "";
+    if (!A || !B) return;
+    var key = A.iata < B.iata ? A.iata + "-" + B.iata : B.iata + "-" + A.iata;
+    var list = KNOWN_TIMES[key];
+    if (list) {
+      var hit = list.filter(function (x) { return x[0] === A.iata && x[1] === B.iata; })[0] || list[0];
+      ruler.time = parseTime(hit[2].replace(" h ", "h").replace(" min", ""));
+      ruler.timeSrc = hit[0] + " to " + hit[1] + " " + hit[2] + " (flightconnections.com, Dec 2026)";
+      if (ruler.timeInput) ruler.timeInput.value = hit[2].replace(" h ", "h ").replace(" min", "m");
+    } else if (ruler.timeInput) {
+      ruler.timeInput.value = "";
+    }
+  }
   function rulerRender(api) {
     api.redraw();
-    ruler.picks.forEach(function (c) { api.draw.pin(c.lon, c.lat, c.name.toUpperCase()); });
     var rows = [];
+    if (ruler.mode === "airports") {
+      var A = ruler.ap[0], B = ruler.ap[1];
+      ruler.ap.forEach(function (a) { if (a) api.draw.pin(a.lon, a.lat, a.iata + " " + (a.city || "").toUpperCase()); });
+      if (A && B) {
+        api.draw.globeLine([A, B], api.colors.globeLine, 2.5);
+        api.draw.flatLine(A, B, api.colors.flatLine, 2.5, true);
+        var g = api.geom.globeDistance(A, B), f = api.geom.flatDistance(A, B);
+        var key = A.iata < B.iata ? A.iata + "-" + B.iata : B.iata + "-" + A.iata;
+        var km = ruler.pack && ruler.pack.routes[key];
+        var t = ruler.time;
+        rows.push({ label: A.iata + " to " + B.iata, globe: api.fmt.dist(g), flat: api.fmt.dist(f), observed: km ? "Scheduled nonstop route, listed at " + km.toLocaleString("en-US") + " km (WhatFliesWhere)" : "No nonstop route in the saved schedule" });
+        rows.push({ label: "Flat distance vs globe", globe: "\u2014", flat: g > 0 ? (f / g).toFixed(2) + "\u00d7 the globe distance" : "\u2014", observed: "\u2014" });
+        rows.push({ label: "Scheduled flight time", globe: "\u2014", flat: "\u2014", observed: t ? (ruler.timeSrc || "As typed: " + Math.floor(t) + " h " + String(Math.round((t % 1) * 60)).padStart(2, "0") + " min") : "Type the time from a timetable above" });
+        rows.push({ label: "Average speed that time needs", globe: t ? Math.round(g / 1000 / t).toLocaleString("en-US") + " km/h (" + Math.round(g / 1609.344 / t).toLocaleString("en-US") + " mph)" : "\u2014", flat: t ? Math.round(f / 1000 / t).toLocaleString("en-US") + " km/h (" + Math.round(f / 1609.344 / t).toLocaleString("en-US") + " mph)" : "\u2014", observed: "Airliners cruise at about Mach 0.78\u20130.85, roughly 830\u2013900 km/h (Wikipedia, Cruise)" });
+      }
+      api.render({
+        title: "DISTANCE RULER",
+        sub: "AIRPORTS: search two airports or tap near them on the disc. Blue line: globe great circle. Purple dashed line: straight line on the flat disc. The flight time includes taxi, climb and descent.",
+        rows: rows.length ? rows : [{ label: "Airports picked", globe: String(ruler.ap.filter(Boolean).length), flat: String(ruler.ap.filter(Boolean).length), observed: "\u2014" }],
+        sources: "Airports and routes: WhatFliesWhere schedule, Nov 27, 2026 (CC BY 4.0). Flight times: flightconnections.com route pages (Dec 2026) or typed by you. Wikipedia, Cruise (aeronautics).",
+        links: [["Wikipedia, Cruise (aeronautics)", "https://en.wikipedia.org/wiki/Cruise_(aeronautics)"]]
+      });
+      return;
+    }
+    ruler.picks.forEach(function (c) { api.draw.pin(c.lon, c.lat, c.name.toUpperCase()); });
     if (ruler.picks.length === 2) {
       var a = ruler.picks[0], b = ruler.picks[1];
       api.draw.globeLine([a, b], api.colors.globeLine, 2.5);
       api.draw.flatLine(a, b, api.colors.flatLine, 2.5, true);
-      var g = api.geom.globeDistance(a, b), f = api.geom.flatDistance(a, b);
-      rows.push({ label: a.name + " to " + b.name, globe: api.fmt.dist(g), flat: api.fmt.dist(f), observed: "\u2014" });
-      rows.push({ label: "Flat distance vs globe", globe: "\u2014", flat: g > 0 ? (f / g).toFixed(2) + "\u00d7 the globe distance" : "\u2014", observed: "\u2014" });
+      var gg = api.geom.globeDistance(a, b), ff = api.geom.flatDistance(a, b);
+      rows.push({ label: a.name + " to " + b.name, globe: api.fmt.dist(gg), flat: api.fmt.dist(ff), observed: "\u2014" });
+      rows.push({ label: "Flat distance vs globe", globe: "\u2014", flat: gg > 0 ? (ff / gg).toFixed(2) + "\u00d7 the globe distance" : "\u2014", observed: "\u2014" });
     }
     api.render({
       title: "DISTANCE RULER",
-      sub: "Tap the disc twice. Each tap picks the nearest city. Blue line: globe great circle. Purple dashed line: straight line on the flat disc." + (ruler.picks.length === 1 ? " One city picked." : ""),
+      sub: "CITIES: tap the disc twice. Each tap picks the nearest city. Blue line: globe great circle. Purple dashed line: straight line on the flat disc." + (ruler.picks.length === 1 ? " One city picked." : ""),
       rows: rows.length ? rows : [{ label: "Cities picked", globe: String(ruler.picks.length), flat: String(ruler.picks.length), observed: "\u2014" }],
       sources: "City positions: GeoNames cities15000 (CC BY 4.0)."
     });
   }
   T.register("fe-ruler", {
     start: function (api) {
-      ruler.picks = [];
+      ruler.picks = []; ruler.mode = "cities"; ruler.ap = [null, null]; ruler.time = null; ruler.timeSrc = ""; ruler.next = 0;
       api.focus(WORLD, 1.05);
+      var airportRows = [];
+      var modes = api.buttons([
+        { label: "CITIES", on: true, onClick: function () { setMode("cities"); } },
+        { label: "AIRPORTS + FLIGHT TIME", on: false, onClick: function () { setMode("airports"); } }
+      ]);
+      function find(q) {
+        if (!ruler.pack) return [];
+        var Q = q.trim().toUpperCase();
+        var exact = ruler.pack.airports.filter(function (a) { return a.iata === Q; });
+        var byName = api.matchByName(ruler.pack.airports, q, function (a) { return (a.city || "") + " " + a.name; });
+        return exact.concat(byName.filter(function (a) { return a.iata !== Q; })).map(function (a) { return { label: apLabel(a) + " (" + a.name + ")", item: a }; });
+      }
+      ruler.boxes = [
+        api.search({ label: "FROM", placeholder: "Airport code or city", find: find, onPick: function (a) { setAirport(0, a); rulerRender(api); } }),
+        api.search({ label: "TO", placeholder: "Airport code or city", find: find, onPick: function (a) { setAirport(1, a); rulerRender(api); } })
+      ];
+      ruler.timeInput = api.input({ label: "SCHEDULED TIME", placeholder: "e.g. 12h 50m", live: true, onChange: function (v) {
+        ruler.time = parseTime(v.replace(/m(in)?\s*$/i, "").replace(/h\s*/i, ":")); ruler.timeSrc = ""; rulerRender(api);
+      } });
+      airportRows = [ruler.boxes[0].input.closest(".gs-fet-field"), ruler.boxes[1].input.closest(".gs-fet-field"), ruler.timeInput.closest(".gs-fet-field")];
+      function setMode(m) {
+        ruler.mode = m;
+        modes.forEach(function (b, j) { var on = (j === 0) === (m === "cities"); b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+        airportRows.forEach(function (r) { r.hidden = m !== "airports"; });
+        if (m === "airports") {
+          loadAirports().then(function (pack) {
+            if (!ruler.ap[0]) {
+              var by = {}; pack.airports.forEach(function (a) { by[a.iata] = a; });
+              if (by.SYD && by.SCL) { setAirport(0, by.SYD); setAirport(1, by.SCL); }
+            }
+            if (active() === "fe-ruler") rulerRender(api);
+          }).catch(function () { /* the card says no airports are picked */ });
+        }
+        rulerRender(api);
+      }
       api.onTap(function (ll) {
+        if (ruler.mode === "airports") {
+          if (!ruler.pack) return;
+          var a = nearestOf(ruler.pack.airports, ll);
+          if (!a) return;
+          setAirport(ruler.next, a); ruler.next = 1 - ruler.next;
+          rulerRender(api);
+          return;
+        }
         loadCities(function () {
-          var c = nearestCity(ll);
+          var c = nearestOf(ruler.cities, ll);
           if (!c) return;
           if (ruler.picks.length >= 2) ruler.picks = [];
           ruler.picks.push(c);
           rulerRender(api);
         });
       });
-      loadCities(function () { if (window.GsaFlatEarthTests.active() === "fe-ruler") rulerRender(api); });
-      rulerRender(api);
+      loadCities(function () { if (active() === "fe-ruler") rulerRender(api); });
+      setMode("cities");
     }
   });
+  function active() { return window.GsaFlatEarthTests.active(); }
 })();

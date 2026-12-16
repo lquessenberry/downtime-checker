@@ -898,6 +898,8 @@
     loader: loader,
     nearest: nearest,
     decode: decode,
+    // DISTANCE RULER airports (noglobe.app): the same saved pack, loaded once.
+    loadPack: loadPack,
     colorRegion: colorRegion,
     routeColorKey: function (route) { return pack ? routeColorKey(route) : null; },
     palette: PALETTE,
