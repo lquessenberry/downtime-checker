@@ -551,6 +551,26 @@
     } catch (e) { /* ignore */ }
     return false;
   }
+  // Screen-space hit test on the pin icons (26 x 30, anchored at the bottom centre).
+  // Backs up scene.drillPick, which can come back empty right after another layer's pick.
+  function pinAtScreen(pos) {
+    var v = viewer();
+    var bc = S.ds && S.ds._entityCluster && S.ds._entityCluster._billboardCollection;
+    if (!v || !bc || !S.ds.show) return null;
+    var best = null, bestD = 1e9;
+    for (var i = 0; i < bc.length; i++) {
+      var b = bc.get(i);
+      if (!b.show || !b.id || !b.id._ngb) continue;
+      var p;
+      try { p = b.computeScreenSpacePosition(v.scene); } catch (e) { continue; }
+      if (!p) continue;
+      var dx = pos.x - p.x, dy = pos.y - p.y;
+      if (dx < -15 || dx > 15 || dy < -32 || dy > 3) continue;
+      var d = Math.abs(dx) + Math.abs(dy + 15);
+      if (d < bestD) { bestD = d; best = b.id._ngb; }
+    }
+    return best;
+  }
   function bindClicks() {
     var v = viewer();
     if (!v || S.handler) return;
@@ -558,11 +578,13 @@
     S.handler.setInputAction(function (click) {
       if (!S.layerOn) return;
       var picks = [];
-      try { picks = v.scene.drillPick(click.position, 10) || []; } catch (e) { picks = []; }
+      try { picks = v.scene.drillPick(click.position, 10) || []; S.lastPick = "pick:" + picks.length; } catch (e) { picks = []; S.lastPick = "err:" + (e && e.message); }
       for (var i = 0; i < picks.length; i++) {
         var id = picks[i] && picks[i].id;
         if (id && id._ngb) { hideSpot(); openCard(id._ngb); return; }
       }
+      var hit = pinAtScreen(click.position);
+      if (hit) { S.lastPick += " screen"; hideSpot(); openCard(hit); return; }
       if (otherToolBusy()) return;
       for (var j = 0; j < picks.length; j++) {
         var o = picks[j] && picks[j].id;
@@ -759,6 +781,7 @@
   window.GsaBoard = {
     open: openBoard, close: closeBoard, openTopic: function (id) { openBoard({ topic: id }); },
     pins: function () { return S.pins.slice(); }, layerOn: function () { return S.layerOn; },
+    status: function () { return { handler: !!S.handler, layerOn: S.layerOn, pins: S.pins.length, card: !!(el.card && !el.card.hidden), lastPick: S.lastPick || null, same: !!(S.handler && viewer() && S.handler._element === viewer().scene.canvas), dead: !!(S.handler && S.handler.isDestroyed()), act: !!(S.handler && S.handler.getInputAction(C.ScreenSpaceEventType.LEFT_CLICK)) }; },
     openPin: function (id) { var p = S.pins.filter(function (x) { return x.id === id; })[0]; if (p) openCard(p); return !!p; },
     flyTo: function (id) { var p = S.pins.filter(function (x) { return x.id === id; })[0]; if (p) flyToTopic(p, true); return !!p; }
   };
