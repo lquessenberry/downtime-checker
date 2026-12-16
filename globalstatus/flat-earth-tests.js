@@ -74,14 +74,13 @@
     var canvas = v.scene.canvas;
     var w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
     var aspect = w / h;
-    var phone = w < 700;
-    // Leave room for the card: right side on desktop, lower part on phones.
+    // Dec 16, 2026 (Will): opening a layer must not move the map to make room for its card.
+    // The card floats over the map and can be dragged, so the view stays centred on the points.
     var span = Math.max(maxx - minx, (maxy - miny) * aspect, 60000) * (pad || 1.8);
     var halfW = span / 2, halfH = halfW / aspect;
     var tilt = 0;
     try { tilt = window.GsaFlatEarth.tilt() || 0; } catch (e) { tilt = 0; }
     if (tilt > 0.5) window.GsaFlatEarth.setTilt(0);
-    if (phone) cy -= halfH * (opts && opts.phoneShift != null ? opts.phoneShift : 0.58); else cx += halfW * 0.32;
     cam.position.x = cx;
     cam.position.y = cy;
     f.left = -halfW; f.right = halfW; f.bottom = -halfH; f.top = halfH;
