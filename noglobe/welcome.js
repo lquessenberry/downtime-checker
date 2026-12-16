@@ -521,6 +521,46 @@
     if (out) out.textContent = total ? total + (total === 1 ? " match" : " matches") : "No matches";
   }
 
+
+  // Flat earth layers without the FLAT EARTH category (Will, Dec 16 2026). The rows keep the
+  // same attributes as before (data-welcome-layer / data-welcome-cat-all), so the switches,
+  // the ALL FLAT EARTH master switch and the search behave exactly as before.
+  var FE_ICONS = {
+    "seasons": '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 7.5c2.5 0 4 1.2 4 2.5" stroke-linecap="round"/>',
+    "fe-antarctic": '<circle cx="12" cy="9" r="3.4"/><path d="M12 2.6v1.6M5.4 9H3.8M20.2 9h-1.6M7.3 4.3l1.1 1.1M16.7 4.3l-1.1 1.1" stroke-linecap="round"/><path d="M3 15.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1M3 19.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1" stroke-linecap="round"/>',
+    "fe-airmap": '<path d="M12 2.8c-1 0-1.6 1-1.6 2.4v3.2L3 12.6v2l7.4-2.2v4.3l-2.3 1.6v1.5l3.9-1.1 3.9 1.1v-1.5l-2.3-1.6v-4.3l7.4 2.2v-2l-7.4-4.2V5.2c0-1.4-.6-2.4-1.6-2.4z" stroke-linejoin="round"/>',
+    "fe-rim": '<circle cx="12" cy="12" r="9"/><path d="M6.5 14.5c1.5-2 3-1 4.5-2.5s2-3.5 4-3" stroke-linecap="round"/><path d="M8 9.5l1 1M14.5 15l1 1" stroke-linecap="round"/><circle cx="15.5" cy="8" r="1"/>',
+    "fe-bedford": '<path d="M3 14h18M3 17.5h18" stroke-linecap="round"/><path d="M7 6v8M12 6v8M17 6v8" stroke-linecap="round"/><path d="M5 6h14" stroke-linecap="round"/>',
+    "fe-chicago": '<path d="M3 20h18" stroke-linecap="round"/><path d="M4.5 20v-7h3v7M9 20V6h3.5v14M14 20V9h3v11M18.5 20v-5H21v5"/><path d="M10.75 3.2V6"/>',
+    "fe-ruler": '<path d="M3.5 15.5 15.5 3.5l5 5-12 12z" stroke-linejoin="round"/><path d="M7 12l1.8 1.8M9.5 9.5l2.6 2.6M12 7l1.8 1.8M14.5 4.5l2.6 2.6" stroke-linecap="round"/>',
+    "fe-eratosthenes": '<circle cx="6" cy="6" r="2.4"/><path d="M3 20h18" stroke-linecap="round"/><path d="M9 20V9M17 20v-7" stroke-linecap="round"/><path d="M9 9 4.2 4.2M17 13 9.5 5.5" stroke-dasharray="1.5 1.5"/><path d="M9 16.5h3.5" stroke-linecap="round"/>',
+    "fe-foucault": '<path d="M4 4h16" stroke-linecap="round"/><path d="M12 4 8.5 15.5"/><circle cx="8" cy="17.3" r="2"/><path d="M13.5 19.5c2.5 1 5.5.5 7-1.5" stroke-linecap="round"/><path d="M20.5 18v-2.2h-2.2" stroke-linecap="round"/>',
+    "fe-gleason": '<path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11"/><circle cx="12" cy="9.5" r="3"/><path d="M9 9.5h6M12 6.5v6"/>',
+    "fe-polaris": '<path d="M12 2.8l1.9 5.3 5.3 1.9-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.9z" stroke-linejoin="round"/><path d="M4 21h16" stroke-linecap="round"/><path d="M8 21a4 4 0 0 1 2.6-3.7"/>',
+    "fe-south-flights": '<path d="M3 11.5 21 4l-4.5 16-4-6.5z" stroke-linejoin="round"/><path d="M12.5 13.5 21 4"/>',
+    "fe-stars": '<circle cx="12" cy="12" r="2"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5M12 18.5A6.5 6.5 0 0 1 5.5 12" stroke-linecap="round"/><path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5M12 21.5A9.5 9.5 0 0 1 2.5 12" stroke-linecap="round"/>',
+    "fe-spotlights": '<circle cx="8" cy="9" r="3"/><path d="M8 3.2v1.4M2.2 9h1.4M3.9 4.9l1 1M12.1 4.9l-1 1" stroke-linecap="round"/><path d="M20.5 12.5a4.5 4.5 0 1 1-4.8-6.3 3.6 3.6 0 0 0 4.8 6.3z" stroke-linejoin="round"/><path d="M5 14.5 3.5 21M11 14.5l1.5 6.5M15 17.5 13.5 21M20 17.5l1 3.5" stroke-linecap="round" stroke-dasharray="1.5 1.5"/>'
+  };
+  var FE_ALL_ICON = '<path d="M12 3.2 3.5 7.5 12 11.8l8.5-4.3z" stroke-linejoin="round"/><path d="M3.5 12 12 16.3 20.5 12" stroke-linejoin="round"/><path d="M3.5 16.5 12 20.8l8.5-4.3" stroke-linejoin="round"/>';
+  var FE_DEFAULT_ICON = '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5S14.5 18.1 12 20.5C9.5 18.1 8.2 15.2 8.2 12S9.5 5.9 12 3.5z"/>';
+  function feRow(attrs, icon, name, sub, title) {
+    return '<button type="button" class="welcome-row welcome-sim-layer ng-fe-row" data-welcome-preset="flat-earth" ' + attrs + ' aria-pressed="false"' +
+      (title ? ' title="' + escText(title) + '"' : "") + ">" +
+      '<span class="welcome-icon">' + svg(icon) + "</span>" +
+      '<span class="welcome-text"><strong>' + escText(name) + "</strong>" + (sub ? "<em>" + escText(sub) + "</em>" : "") + "</span>" +
+      '<span class="switch" aria-hidden="true"></span></button>';
+  }
+  function flatEarthRows() {
+    var p = PRESETS.filter(function (x) { return x.id === "flat-earth"; })[0];
+    if (!p || !p.group || !document.getElementById(p.group)) return "";
+    var html = feRow('data-welcome-cat-all="' + escText(p.group) + '"', FE_ALL_ICON, "ALL FLAT EARTH",
+      "Turns every flat earth layer on or off", "Turns every layer in this category on or off");
+    layerChoices(p).forEach(function (item) {
+      html += feRow('data-welcome-layer="' + escText(item.key) + '"', FE_ICONS[item.key] || FE_DEFAULT_ICON, item.name, item.title, item.title);
+    });
+    return '<div class="welcome-cat"><div class="welcome-drop">' + html + "</div></div>";
+  }
+
   function build() {
     if (box) return box;
     box = document.getElementById("welcome");
@@ -617,14 +657,9 @@
       '<span class="welcome-icon">' + svg('<path d="M4 5.5h16v10H10l-4.5 3.8V15.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>') + "</span>" +
       '<span class="welcome-text"><strong>MESSAGE BOARD</strong><em>Discussion pins from everyone. Tap the map to start a topic at that spot.</em></span>' +
       '<span class="switch" aria-hidden="true"></span></button></div>' +
-      '<p class="welcome-section">FLAT EARTH LAYERS</p><div class="welcome-cats">' +
-      cats.filter(function (p) { return p.id === "flat-earth"; }).map(cat).join("") + "</div>";
-    var feToggle = list.querySelector('[data-welcome-toggle="flat-earth"]');
-    if (feToggle) {
-      feToggle.setAttribute("aria-expanded", "true");
-      var feDrop = feToggle.parentNode.querySelector(".welcome-drop");
-      if (feDrop) feDrop.hidden = false;
-    }
+      // No categories (Will, Dec 16 2026): the flat earth layers are one flat list,
+      // each row styled like the MESSAGE BOARD row (icon tile, name, description, switch).
+      '<div class="welcome-cats ng-fe-flat">' + flatEarthRows() + "</div>";
     list.addEventListener("click", function (event) {
       // A tap that stopped the dive must not land on a row of the picker that opened
       // under the same finger, so rows ignore clicks for a moment after opening.
