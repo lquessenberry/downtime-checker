@@ -847,6 +847,8 @@
     var rows = box.querySelectorAll(".welcome-row[data-welcome-preset]");
     for (var r = 0; r < rows.length; r += 1) {
       if (!rows[r].querySelector(".switch")) continue;
+      // MESSAGE BOARD is a single-layer row, already mirrored above; it is not a preset.
+      if (rows[r].hasAttribute("data-welcome-layer")) continue;
       if (rows[r].hasAttribute("data-welcome-soon") || rows[r].hasAttribute("data-welcome-hz")) continue;
       var preset = PRESETS.filter(function (p) { return p.id === rows[r].dataset.welcomePreset; })[0];
       var keys = preset ? presetLayers(preset) : [];
