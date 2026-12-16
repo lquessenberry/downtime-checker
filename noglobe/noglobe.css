@@ -14,3 +14,50 @@
 /* LIST: Global Status feeds (outages, scanners) have no data here. */
 #outage-credit, .feed-col .sdr-filter-wrap { display: none !important; }
 #outage-list:empty::after { content: "Nothing to list yet. Turn on a flat earth layer from LAYERS."; display: block; padding: 12px; color: var(--muted, #8aa0b4); font-size: 11px; letter-spacing: 0.04em; }
+
+/* Dec 15, 2026: the NOGLOBE.APP disc logo replaces the "No Globe" title and its dot. */
+.brand .pulse-dot[hidden] { display: none !important; }
+.brand .brand-logo-h { display: flex; align-items: center; margin: 0; line-height: 0; }
+.brand .brand-logo { display: block; width: auto; height: 56px; }
+.brand .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 800px) {
+  .brand .brand-logo { height: 44px; }
+  .hud-top .brand { align-self: center; }
+}
+
+/* The "FLAT EARTH · AZIMUTHAL EQUIDISTANT" label is removed; only the GRID button stays,
+   centered above the phone search (magnifying glass) button on the right. */
+#flat-earth-badge > span { display: none !important; }
+#flat-earth-badge {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  gap: 0;
+}
+@media (max-width: 800px) {
+  /* Search button: right 8px, 40px wide, top 108px. */
+  #flat-earth-badge {
+    left: auto;
+    right: 8px;
+    top: 82px;
+    bottom: auto;
+    width: 40px;
+    transform: none;
+    justify-content: center;
+    overflow: visible;
+  }
+}
+@media (min-width: 801px) {
+  /* Desktop search box is on the left; the right-side magnifier-style button is the
+     bottom-right zoom, which desktop hides. Keep GRID on the right, above the
+     bottom-right control column, clear of the MESSAGE BOARD button. */
+  #flat-earth-badge {
+    left: auto;
+    right: 12px;
+    bottom: 94px;
+    width: 40px;
+    justify-content: center;
+    overflow: visible;
+    transform: none;
+  }
+}
