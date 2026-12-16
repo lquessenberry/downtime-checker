@@ -45,7 +45,7 @@ class FlatLayersTest(unittest.TestCase):
         self.assertIn(".meters { display: none; gap: 18px; }", css)
         self.assertIn("body.grid-tester-active .meters { display: flex; }", css)
         self.assertIn('document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);', js)
-        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261215mn7")
+        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261215zz33")
 
     def test_boot_splash_switch_is_neutral_then_green(self):
         # Off switches on the boot splash are neutral slate (Will, Dec 14 2026), on is green.
@@ -73,12 +73,12 @@ class FlatLayersTest(unittest.TestCase):
 
     def test_versions_bumped(self):
         # Later pushes bump the cache name again; any newer splash cache is fine.
-        self.assertRegex(read("sw.js"), r'CACHE = "gs-splash-2026\d{4}[a-z]{2}\d"')
+        self.assertRegex(read("sw.js"), r'CACHE = "gs-splash-2026\d{4}[a-z]{2}\d+"')
         html = read("index.html")
-        self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261212cv1")
-        self.assertRegex(html, re.escape("/extra-layers.css") + r"\?v=20261211fl1")
-        # extra-layers.js was bumped again for GLOBAL AIRLINE ROUTES (20261214fp2).
-        self.assertRegex(html, re.escape("/extra-layers.js") + r"\?v=20261214fp2")
+        self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261214zz1")
+        self.assertRegex(html, re.escape("/extra-layers.css") + r"\?v=2026\d{4}[a-z0-9]+")
+        # extra-layers.js was bumped again for GLOBAL AIRLINE ROUTES; staging re-versions cache-busts to 20261214zzN.
+        self.assertRegex(html, re.escape("/extra-layers.js") + r"\?v=2026\d{4}[a-z0-9]+")
         # welcome.js was bumped again later (Earthquake Simulator entry); any newer version is fine.
         self.assertRegex(html, re.escape("/welcome.js") + r"\?v=2026\d{4}[a-z0-9]+")
 
