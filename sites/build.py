@@ -157,6 +157,14 @@ def build_layers(site, layers):
     if os.path.isdir(dest):
         shutil.rmtree(dest)
     shutil.copytree(SRC, dest, ignore=ignore)
+    # The domain sites keep their welcome.js exactly as before the ALL FLAT EARTH
+    # master switch was removed from globalstatus.app (Will, Dec 16 2026).
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('      // No ALL FLAT EARTH master switch (Will, Dec 16 2026).\n      if (g.id === "group-flat-earth") continue;\n',
+         '', "keep rail category switch"),
+        ('      // No ALL FLAT EARTH master switch (Will, Dec 16 2026).\n      items = (p.id === "flat-earth" ? "" : allPickerButton(p)) + items;\n',
+         '      items = allPickerButton(p) + items;\n', "keep picker category switch"),
+    ])
     groups = {}
     for row in layers[folder]:
         groups.setdefault(row["group"], []).append(row["name"])
