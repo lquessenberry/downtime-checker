@@ -16,7 +16,7 @@
  * module registers itself as the flat-only layer "flight-paths" (GsaFlatLayers) and puts a
  * tapped route's details in the shared #selected card itself.
  *
- * Cache string ng20261216g (from Global Status 20261214fp2).
+ * Cache string ng20261216j (from Global Status 20261214fp2).
  * Do not edit cesium.css or sky.js. This file does not touch state.layers.aircraft.
  */
 (function (root) {
@@ -25,7 +25,7 @@
   const KEY = "flight-paths";
   const NAME = "GLOBAL AIRLINE ROUTES";
   const KIND = "flight-paths";
-  const V = "ng20261216g";
+  const V = "ng20261216j";
   const DATA = "/layers-data/flight-paths/routes.bin.gz?v=" + V;
   const CSS = "/flight-paths.css?v=" + V;
   const LINE = "#e7c27a";

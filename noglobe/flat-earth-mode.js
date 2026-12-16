@@ -1533,6 +1533,59 @@
     if (sel) sel.addEventListener("change", function () { if (S.active && S.tiles && (S.basemap === undefined || S.basemap === null)) startBasemap(); });
   }
 
+  // Desktop double-click on a pin (Will, Dec 16 2026). Cesium's default LEFT_DOUBLE_CLICK sets
+  // viewer.trackedEntity, which puts the 2D camera in the pin's reference frame: the disc turns,
+  // and on a wide desktop the wheel cannot zoom back out to the whole disc (at 3440x1440 it
+  // stopped about 3M m wide on a blank view), so zooming felt stuck. On a desktop (fine pointer)
+  // a double-click on a pin now flies to the pin the way picking a search result does, with the
+  // camera kept in the map frame and never left following the pin. Touch screens and phone-width
+  // screens keep Cesium's default.
+  function releaseTracking(v) {
+    try {
+      if (v.trackedEntity) v.trackedEntity = undefined;
+      var C = S.C;
+      if (C && C.Matrix4 && !C.Matrix4.equals(v.camera.transform, C.Matrix4.IDENTITY)) v.camera.lookAtTransform(C.Matrix4.IDENTITY);
+    } catch (e) { /* camera stays as it is */ }
+  }
+  // Desktop: a mouse (fine pointer) on a screen wider than the phone layout (800 px).
+  function desktopPointer() {
+    try {
+      if (coarsePointer()) return false;
+      return !(window.matchMedia && window.matchMedia("(max-width: 800px)").matches);
+    } catch (e) { return false; }
+  }
+  function pinAt(v, pos) {
+    var C = S.C, hits = [];
+    try { hits = v.scene.drillPick(pos, 12, 7, 7) || []; } catch (e) { hits = []; }
+    for (var i = 0; i < hits.length; i++) {
+      var h = hits[i];
+      var id = h && (h.id !== undefined ? h.id : (h.primitive && h.primitive.id));
+      if (id && id instanceof C.Entity && id.position && C.defined(id.position.getValue(v.clock.currentTime))) return id;
+    }
+    return null;
+  }
+  function onDesktopDoubleClick(click) {
+    var v = S.viewer;
+    if (!v || !S.active) { if (S.dblDefault) S.dblDefault(click); return; }
+    if (!desktopPointer()) { if (S.dblDefault) S.dblDefault(click); return; }
+    var ent = pinAt(v, click.position);
+    releaseTracking(v);
+    if (!ent) return;
+    try { v.selectedEntity = ent; } catch (e) { /* selection is optional */ }
+    try {
+      var p = v.flyTo(ent, { duration: 0.8 });
+      var done = function () { releaseTracking(v); v.scene.requestRender(); };
+      if (p && typeof p.then === "function") p.then(done, done); else done();
+    } catch (e) { releaseTracking(v); }
+  }
+  function installDoubleClick(viewer) {
+    var C = S.C;
+    if (!C || !viewer.screenSpaceEventHandler) return;
+    var type = C.ScreenSpaceEventType.LEFT_DOUBLE_CLICK;
+    S.dblDefault = viewer.screenSpaceEventHandler.getInputAction(type) || null;
+    viewer.screenSpaceEventHandler.setInputAction(onDesktopDoubleClick, type);
+  }
+
   // Called by flat-earth-boot.js once these files have loaded.
   function attach(viewer, host, opts) {
     if (!viewer) return false;
@@ -1543,6 +1596,7 @@
       S.viewer = viewer; S.opts = opts || {};
       hookAdds();
       installGuards();
+      installDoubleClick(viewer);
       viewer.scene.preRender.addEventListener(onPreRender);
       viewer.scene.morphStart.addEventListener(function () { if (S.active && !S.busy) exit("3d"); });
       addUi();
