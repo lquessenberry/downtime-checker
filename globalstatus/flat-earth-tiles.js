@@ -1838,10 +1838,29 @@
       publish(session, selection);
       session.viewKey = signature;
     }
-    pumpImages(session);
-    syncMeshes(session, viewer, session.tiles, true);
-    syncDiscFill(session, true);
+    // Global Status integration (Dec 15): while a full-disc opaque map overlay (Gleason
+    // 1892, 1943 Air Map) is on, the basemap is hidden and not fetched, so no tile of any
+    // level can show through the overlay at any zoom.
+    var shown = !session.hidden;
+    if (shown) pumpImages(session);
+    syncMeshes(session, viewer, session.tiles, shown);
+    syncDiscFill(session, shown);
     return session.view;
+  }
+
+  function setHidden(viewer, hidden) {
+    var session = sessions.get(viewer);
+    if (!defined(session)) return false;
+    hidden = !!hidden;
+    if (session.hidden === hidden) return true;
+    session.hidden = hidden;
+    session.viewKey = "";
+    if (hidden) {
+      session.meshes.forEach(function (mesh) { if (defined(mesh) && typeof mesh.show !== "undefined") mesh.show = false; });
+      syncDiscFill(session, false);
+    }
+    requestRender(session);
+    return true;
   }
 
   function bindTick(session, viewer) {
@@ -4033,6 +4052,7 @@
     MAX_MESH_CACHE: MAX_MESH_CACHE,
     attach: attach,
     setBasemap: setBasemap,
+    setHidden: setHidden,
     destroy: destroy,
     update: update,
     visibleTiles: visibleTiles,
