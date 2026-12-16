@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          for f in globalstatus/*.php scripts/*.php; do php -l "$f"; done
+          for f in globalstatus/*.php scripts/*.php noglobe/*.php; do php -l "$f"; done
       - name: Python unit tests
         run: |
           set -euo pipefail
