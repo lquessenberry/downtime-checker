@@ -61,3 +61,65 @@
     transform: none;
   }
 }
+
+/* Dec 16, 2026 (Will): no FLAT EARTH category. The flat earth layers are a flat list of rows
+   styled like the MESSAGE BOARD row. Rows inside .welcome-drop do not get the .welcome-row
+   frame, so give them the same frame, icon tile and text as the MESSAGE BOARD row. */
+#welcome .ng-fe-flat { grid-template-columns: 1fr; }
+#welcome .welcome-drop button.ng-fe-row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 10px;
+  text-align: left;
+  letter-spacing: 0;
+  color: var(--text);
+  background: #101820;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+#welcome .welcome-drop button.ng-fe-row:hover,
+#welcome .welcome-drop button.ng-fe-row:focus-visible { outline: none; border-color: #9fd4e2; background: #163044; }
+#welcome .welcome-drop button.ng-fe-row .welcome-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; color: var(--dim);
+  background: rgba(120, 190, 210, 0.08); border: 1px solid var(--line); border-radius: 8px;
+}
+#welcome .welcome-drop button.ng-fe-row:hover .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row:focus-visible .welcome-icon { color: var(--text); }
+#welcome .welcome-drop button.ng-fe-row .welcome-icon svg { width: 24px; height: 24px; display: block; }
+#welcome .welcome-drop button.ng-fe-row .welcome-text { display: grid; gap: 3px; min-width: 0; text-align: left; }
+#welcome .welcome-drop button.ng-fe-row .welcome-text strong {
+  color: var(--text); font-size: 12.5px; letter-spacing: 0.1em;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#welcome .welcome-drop button.ng-fe-row .welcome-text em {
+  color: var(--dim); font-size: 11.5px; font-style: normal; line-height: 1.35; letter-spacing: 0;
+}
+/* Icon tile turns the MESSAGE BOARD green while the layer is on; gray when off. */
+#welcome .welcome-drop button.ng-fe-row.on .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row[aria-pressed="true"] .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row.on:hover .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row[aria-pressed="true"]:hover .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row.on:focus-visible .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row[aria-pressed="true"]:focus-visible .welcome-icon {
+  color: #fff;
+  background: #12b76a;
+  border-color: #0a5c38;
+}
+@media (min-width: 801px) {
+  #welcome .welcome-drop button.ng-fe-row { min-height: 48px; padding: 6px 10px; }
+  #welcome .welcome-drop button.ng-fe-row .welcome-text em { line-height: 1.25; }
+}
+@media (max-width: 800px) {
+  #welcome .welcome-drop button.ng-fe-row { min-height: 56px; padding: 9px 10px; gap: 10px; grid-template-columns: 32px 1fr auto; }
+  #welcome .welcome-drop button.ng-fe-row .welcome-icon { width: 32px; height: 32px; }
+}
+/* Drop buttons keep their count labels on one line (#welcome .welcome-drop button em);
+   the new rows' descriptions wrap like the MESSAGE BOARD description instead. */
+#welcome .welcome-drop button.ng-fe-row .welcome-text em,
+#welcome .welcome-drop button.ng-fe-row .welcome-text strong { white-space: normal; overflow-wrap: break-word; }
+#welcome .welcome-drop button.ng-fe-row .welcome-text { overflow: hidden; }
