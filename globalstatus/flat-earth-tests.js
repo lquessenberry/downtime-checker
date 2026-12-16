@@ -17,7 +17,7 @@
  */
 (function () {
   "use strict";
-  var V = "20261215mn3";
+  var V = "20261215mn4";
   var C = window.Cesium;
   var R = 6378137;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;

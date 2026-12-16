@@ -143,7 +143,7 @@
   function gleasonAdd(api) {
     var v = viewer();
     if (!v || gleason.layer) return;
-    Promise.all(mapTiles("gleason-1892-hd", [2, 3, 4, 5, 6, 7], "20261215mn3")).then(function (prs) {
+    Promise.all(mapTiles("gleason-1892-hd", [2, 3, 4, 5, 6, 7], "20261215mn4")).then(function (prs) {
       if (!window.GsaFlatEarthTests.overlayWanted("fe-gleason")) return;
       gleason.layer = prs.map(function (pr) {
         var l = v.imageryLayers.addImageryProvider(pr);

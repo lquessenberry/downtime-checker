@@ -12,7 +12,7 @@
   var T = window.GsaFlatEarthTests;
   if (!T) return;
   var C = window.Cesium;
-  var V = "ng20261215g";
+  var V = "ng20261215h";
   var KEY = "fe-airmap";
   var WORLD = [{ lon: 0, lat: 0 }, { lon: 90, lat: 0 }, { lon: 180, lat: 0 }, { lon: -90, lat: 0 }, { lon: 0, lat: 80 }, { lon: 0, lat: -80 }];
   function viewer() { try { return window.GsaFlatEarth.viewer(); } catch (e) { return null; } }
