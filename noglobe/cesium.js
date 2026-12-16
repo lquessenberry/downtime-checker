@@ -81,6 +81,8 @@ const state = {
     "fe-airmap": false,
     "fe-rim": false,
     "fe-ruler": false,
+    // MESSAGE BOARD (board.js): everyone's topic pins, off by default.
+    board: false,
     outages: false,
     ukout: false,
     caout: false,
@@ -4069,6 +4071,7 @@ const LAYER_LABEL = {
   "fe-airmap": "1943 AIR MAP OF THE WORLD",
   "fe-rim": "ANTARCTIC RIM",
   "fe-ruler": "DISTANCE RULER",
+  board: "MESSAGE BOARD",
   "fe-eratosthenes": "ERATOSTHENES SHADOWS",
   "fe-bedford": "BEDFORD LEVEL",
   "fe-polaris": "POLARIS ALTITUDE",
