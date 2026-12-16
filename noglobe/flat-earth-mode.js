@@ -683,10 +683,11 @@
       vertexFormat: C.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat
     });
     var alpha = typeof layer.alpha === "number" ? layer.alpha : 1;
+    var tex = layer._gsOpaqueMap ? mapTexture(src) : null;
     var prim = new C.Primitive({
       geometryInstances: new C.GeometryInstance({ geometry: geometry }),
       appearance: new C.MaterialAppearance({
-        material: C.Material.fromType("Image", { image: src, color: new C.Color(1, 1, 1, alpha) }),
+        material: C.Material.fromType("Image", { image: tex || src, color: new C.Color(1, 1, 1, alpha) }),
         materialSupport: C.MaterialAppearance.MaterialSupport.TEXTURED,
         flat: true, translucent: true, faceForward: false, closed: false,
         renderState: { depthTest: { enabled: false }, depthMask: false }
@@ -695,6 +696,48 @@
     });
     prim.__gsFlatOwn = true;
     return prim;
+  }
+  // Full-disc printed maps (Gleason 1892, 1943 Air Map) mark their layers _gsOpaqueMap.
+  // Their textures get mipmaps and anisotropic filtering, so text stays crisp when
+  // zoomed out and the tiles stay sharp when zoomed in (the stock Image material
+  // samples without mipmaps). The material owns and destroys the texture.
+  function mapTexture(src) {
+    var C = S.C, ctx = S.viewer && S.viewer.scene && S.viewer.scene.context;
+    try {
+      if (!ctx || !C.Texture || !C.Sampler || !C.Texture.prototype.generateMipmap) return null;
+      if (!(src instanceof HTMLImageElement || src instanceof HTMLCanvasElement)) return null;
+      var w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
+      var pot = (w & (w - 1)) === 0 && (h & (h - 1)) === 0, mip = !!ctx.webgl2 || pot;
+      var tex = new C.Texture({ context: ctx, source: src });
+      if (mip) tex.generateMipmap(C.MipmapHint ? C.MipmapHint.NICEST : undefined);
+      tex.sampler = new C.Sampler({
+        wrapS: C.TextureWrap.CLAMP_TO_EDGE, wrapT: C.TextureWrap.CLAMP_TO_EDGE,
+        minificationFilter: mip ? C.TextureMinificationFilter.LINEAR_MIPMAP_LINEAR : C.TextureMinificationFilter.LINEAR,
+        magnificationFilter: C.TextureMagnificationFilter.LINEAR,
+        maximumAnisotropy: Math.min(8, ctx.maximumTextureFilterAnisotropy || 1)
+      });
+      S.stats.mapTextures = (S.stats.mapTextures || 0) + 1;
+      return tex;
+    } catch (e) { console.warn("Flat Earth map texture", e); return null; }
+  }
+  // While a full-disc map is on at full opacity: hide the basemap (nothing can bleed
+  // through at any zoom) and render at up to 2x device pixels so the map stays sharp
+  // on phones (cesium.js tuneQuality renders plain basemaps at 1x there).
+  function syncOpaqueMap(on) {
+    var v = S.viewer;
+    if (!v || on === !!S.mapOn) return;
+    S.mapOn = on;
+    try { if (FT() && FT().setHidden) FT().setHidden(v, on); } catch (e) { /* no tiles session */ }
+    var dpr = window.devicePixelRatio || 1;
+    if (on) {
+      S.mapRes = { before: v.resolutionScale };
+      var want = Math.min(dpr, 2) / dpr;
+      if (want > v.resolutionScale) { v.resolutionScale = want; S.mapRes.set = want; }
+    } else if (S.mapRes) {
+      if (S.mapRes.set !== undefined && v.resolutionScale === S.mapRes.set) v.resolutionScale = S.mapRes.before;
+      S.mapRes = null;
+    }
+    v.scene.requestRender();
   }
   // Decode the overlay image first and keep the last mesh on screen until the new one
   // is ready, so an animated overlay (a new provider each step) never flashes empty.
@@ -824,8 +867,10 @@
     void C;
   }
   function syncImagery() {
-    var C = S.C, L = S.viewer.imageryLayers, seen = new Set();
+    var C = S.C, L = S.viewer.imageryLayers, seen = new Set(), mapOn = false;
     if (!C.SingleTileImageryProvider) return;
+    for (var m = 0; m < L.length; m++) { var ml = L.get(m); if (ml._gsOpaqueMap && ml.show && ml.alpha >= 0.999) mapOn = true; }
+    syncOpaqueMap(mapOn);
     for (var i = 0; i < L.length; i++) {
       var layer = L.get(i), pr = layer.imageryProvider;
       if (pr && layer.show && !(pr instanceof C.SingleTileImageryProvider) && pr.tilingScheme && !isBasemapLayer(L, layer)) { syncTiledOverlay(layer, pr, seen); continue; }
@@ -842,7 +887,7 @@
     }
     IMG.forEach(function (rec, layer) { if (!seen.has(layer)) { if (rec.group) dropGroup(rec.group); IMG.delete(layer); } });
   }
-  function restoreImagery() { IMG.forEach(function (rec) { if (rec.group) dropGroup(rec.group); }); IMG.clear(); }
+  function restoreImagery() { IMG.forEach(function (rec) { if (rec.group) dropGroup(rec.group); }); IMG.clear(); syncOpaqueMap(false); }
 
   // ------------------------------------------------------------ DAY / NIGHT on the disc
   // Reuses the app's own DAY / NIGHT switch (cesium.js applyDayNight and the viewer

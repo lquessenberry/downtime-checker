@@ -128,19 +128,27 @@
     if (gleason.layer && v) { (Array.isArray(gleason.layer) ? gleason.layer : [gleason.layer]).forEach(function (l) { try { v.imageryLayers.remove(l, true); } catch (e) { /* gone */ } }); }
     gleason.layer = null;
   }
+  var mapTiles = function (prefix, nt, ver) {
+    // Hi-res printed map in latitude bands of 30 degrees; each band is split into tiles whose
+    // width follows the band's circumference on the disc, so the map has about the same
+    // sharpness everywhere (7 to 12 km per pixel where the map is printed) and no texture is wider than 2048 px.
+    var out = [];
+    nt.forEach(function (n, b) {
+      var top = 90 - 30 * b, bot = Math.max(60 - 30 * b, -89.9);
+      for (var t = 0; t < n; t++) out.push(C.SingleTileImageryProvider.fromUrl("/images/" + prefix + "-b" + b + "-" + t + ".webp?v=" + ver,
+        { rectangle: C.Rectangle.fromDegrees(-180 + 360 * t / n, bot, -180 + 360 * (t + 1) / n, top) }));
+    });
+    return out;
+  };
   function gleasonAdd(api) {
     var v = viewer();
     if (!v || gleason.layer) return;
-    // Two halves: one whole-globe single-tile overlay drew only the western half on the disc.
-    Promise.all([
-      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-w.webp?v=ng20261215f", { rectangle: C.Rectangle.fromDegrees(-180, -89.9, 0, 90) }),
-      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-e1.webp?v=ng20261215f", { rectangle: C.Rectangle.fromDegrees(0, -89.9, 90, 90) }),
-      C.SingleTileImageryProvider.fromUrl("/images/gleason-1892-clean-e2.webp?v=ng20261215f", { rectangle: C.Rectangle.fromDegrees(90, -89.9, 180, 90) })
-    ]).then(function (prs) {
+    Promise.all(mapTiles("gleason-1892-hd", [2, 3, 4, 5, 6, 7], "ng20261215g")).then(function (prs) {
       if (!window.GsaFlatEarthTests.overlayWanted("fe-gleason")) return;
       gleason.layer = prs.map(function (pr) {
         var l = v.imageryLayers.addImageryProvider(pr);
         l.alpha = gleason.alpha;
+        l._gsOpaqueMap = true;
         return l;
       });
       v.scene.requestRender();
