@@ -4,7 +4,7 @@
  * equidistant projection, with a pale ring from the printed map edge (near 20 S) to the disc rim.
  * Same card as the other Flat Earth tests: opacity slider, minimize, close.
  * ABOUT THIS MAP shows the map's four printed text panels and the history notes. The panels are
- * cut out of the warped overlay; always-on title labels open each one as an unwarped crop of the scan.
+ * cut out of the overlay; their titles are printed into the map and a tap on one opens the panel.
  * Tap a red airline line: the card shows Point A, Point B, the 1943 printed miles and
  * today's great-circle distance in miles and km.
  */
@@ -13,7 +13,7 @@
   var T = window.GsaFlatEarthTests;
   if (!T) return;
   var C = window.Cesium;
-  var V = "ng20261215i";
+  var V = "ng20261215k";
   var KEY = "fe-airmap";
   var WORLD = [{ lon: 0, lat: 0 }, { lon: 90, lat: 0 }, { lon: 180, lat: 0 }, { lon: -90, lat: 0 }, { lon: 0, lat: 80 }, { lon: 0, lat: -80 }];
   function viewer() { try { return window.GsaFlatEarth.viewer(); } catch (e) { return null; } }
@@ -51,63 +51,51 @@
   var st = { layer: null, alpha: 1, sel: -1, api: null };
 
   // ---------------------------------------------------------------- printed text panels
-  // The map's four printed text panels sit in the sheet corners, outside the round world. They are
-  // cut out of the warped overlay (filled with map/ocean) and shown instead as their printed titles
-  // (straight, screen-aligned labels) at the panel's place on the disc; tapping a title opens the panel as an unwarped crop of the scan.
+  // The map's four printed text panels sit in the sheet corners. They are cut out of the overlay
+  // (filled with the sheet's ocean) and each panel's title is printed into the map tiles instead,
+  // straight in the disc plane, in the map's ink (bake_titles.py). An invisible tap area over each
+  // printed title opens the panel as an unwarped crop of the scan.
+  // cx, cy, hw, hh: title box on the disc in km (x east = sin lon, y = -cos lon, lon 0 down).
   var BOXES = [
-    { id: "tl", title: "Global War Strategy Map", lon: 150.16, lat: -71.37, w: 1235, h: 1477 },
-    { id: "tr", title: "Explanation of Projection", lon: 29.24, lat: -71.77, w: 1239, h: 1477 },
-    { id: "bl", title: "Airline Distances", lon: -150.67, lat: -71.58, w: 1240, h: 1470 },
-    { id: "br", title: "Air Map of the World", lon: -29.82, lat: -71.74, w: 1248, h: 1475 }
+    { id: "tl", title: "Global War Strategy Map", w: 1235, h: 1477, cx: 8110.5, cy: 14138.9, hw: 4112.2, hh: 228.8 },
+    { id: "tr", title: "Explanation of Projection", w: 1239, h: 1477, cx: 7962.0, cy: -14223.1, hw: 4303.5, hh: 300.8 },
+    { id: "bl", title: "Airline Distances", w: 1240, h: 1470, cx: -7984.4, cy: 14210.6, hw: 2805.0, hh: 228.8 },
+    { id: "br", title: "Air Map of the World", w: 1248, h: 1475, cx: -8105.6, cy: -14141.7, hw: 3436.5, hh: 228.8 }
   ];
-  var titleIcons = {};
-  // The panel's printed title as a straight, screen-aligned label in the map's own title style
-  // (bold condensed serif, dark ink, thin paper halo so it reads over the print).
-  function titleIcon(b) {
-    if (titleIcons[b.id]) return titleIcons[b.id];
-    var s = 3, fs = 17, sx = 0.8, text = b.title.toUpperCase();
-    var font = "700 " + fs + "px 'Bodoni 72', 'Didot', 'Century Schoolbook', 'Times New Roman', Georgia, serif";
-    var m = document.createElement("canvas").getContext("2d"); m.font = font;
-    var tw = Math.ceil(m.measureText(text).width * sx) + 10, th = fs + 10;
-    var c = document.createElement("canvas"); c.width = tw * s; c.height = th * s;
-    var g = c.getContext("2d"); g.scale(s, s);
-    g.font = font; g.textBaseline = "middle"; g.textAlign = "center";
-    g.save(); g.translate(tw / 2, th / 2 + 0.5); g.scale(sx, 1);
-    g.lineJoin = "round"; g.lineWidth = 3.2; g.strokeStyle = "rgba(246,236,210,0.92)"; g.strokeText(text, 0, 0);
-    g.fillStyle = "#1f150c"; g.fillText(text, 0, 0);
-    g.restore();
-    titleIcons[b.id] = { url: c.toDataURL("image/png"), w: tw, h: th };
-    return titleIcons[b.id];
+  var RKM = 6378.137;
+  function discKm(ll) {
+    var c = (90 - ll.lat) * Math.PI / 180 * RKM, a = ll.lon * Math.PI / 180;
+    return { x: c * Math.sin(a), y: -c * Math.cos(a) };
+  }
+  function titleAt(v, win) {
+    var F = window.GsaFlatEarth;
+    if (!F || !F.lonLatAt) return null;
+    var ll = F.lonLatAt(win);
+    if (!ll) return null;
+    var p = discKm(ll), pad = 150;
+    // at least about 14 screen pixels of slack around the printed letters
+    var ll2 = F.lonLatAt(new C.Cartesian2(win.x + 14, win.y));
+    if (ll2) { var q = discKm(ll2); pad = Math.max(pad, Math.hypot(q.x - p.x, q.y - p.y)); }
+    for (var i = 0; i < BOXES.length; i++) {
+      var b = BOXES[i];
+      if (Math.abs(p.x - b.cx) <= b.hw + pad && Math.abs(p.y - b.cy) <= b.hh + pad) return b.id;
+    }
+    return null;
   }
   function addPins(v) {
-    if (st.pins || !v) return;
-    st.pins = BOXES.map(function (b) {
-      var ic = titleIcon(b);
-      return v.entities.add({
-        id: "gs-airmap-box-" + b.id,
-        position: C.Cartesian3.fromDegrees(b.lon, b.lat),
-        billboard: { image: ic.url, width: ic.w, height: ic.h, verticalOrigin: C.VerticalOrigin.CENTER, horizontalOrigin: C.HorizontalOrigin.CENTER,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY }
-      });
-    });
-    // A plain DOM click on the map canvas (mouse click or finger tap), then a Cesium pick.
+    if (st.pinClick || !v) return;
+    // A plain DOM click on the map canvas (mouse click or finger tap) over a printed title.
     var cv = v.scene.canvas;
     st.pinClick = function (ev) {
       var r = cv.getBoundingClientRect();
-      var p = v.scene.pick(new C.Cartesian2(ev.clientX - r.left, ev.clientY - r.top)), id = p && p.id && p.id.id;
-      if (typeof id === "string" && id.indexOf("gs-airmap-box-") === 0) {
-        st.pinTap = Date.now();
-        openBox(id.slice(14));
-      }
+      var id = titleAt(v, new C.Cartesian2(ev.clientX - r.left, ev.clientY - r.top));
+      if (id) { st.pinTap = Date.now(); openBox(id); }
     };
     cv.addEventListener("click", st.pinClick);
-    v.scene.requestRender();
   }
   function removePins(v) {
     if (st.pinClick && v) { v.scene.canvas.removeEventListener("click", st.pinClick); }
     st.pinClick = null;
-    if (st.pins && v) st.pins.forEach(function (e) { v.entities.remove(e); });
-    st.pins = null;
     closeBox();
   }
   function closeBox() { var d = document.getElementById("gs-airmap-box"); if (d) d.remove(); }
