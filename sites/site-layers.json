@@ -11,6 +11,11 @@
    "group": "paranormal",
    "name": "BIGFOOT SIGHTINGS",
    "attrs": "data-layer-toggle=bigfoot"
+  },
+  {
+   "group": "paranormal",
+   "name": "MESSAGE BOARD",
+   "attrs": "data-layer-toggle=board"
   }
  ],
  "globalsims": [
