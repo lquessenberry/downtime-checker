@@ -1,5 +1,5 @@
 <?php
-// No Globe (noglobe.app): the only backend is street view (street.php, Mapillary).
+// No Globe (noglobe.app): street view (street.php, Mapillary) and the message board (board.php).
 // Everything else on this site is static.
 
 function json_out($code, $payload)
@@ -12,9 +12,13 @@ function json_out($code, $payload)
 }
 
 require __DIR__ . '/street.php';
+require __DIR__ . '/board.php';
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+if (strncmp($path, '/api/board/', 11) === 0) {
+    ngb_route($path, $method);
+}
 if ($path === '/api/street' && $method === 'GET') {
     gsa_street_near();
 }
