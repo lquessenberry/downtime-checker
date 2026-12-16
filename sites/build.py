@@ -221,9 +221,9 @@ def add_board(site, dest):
          '    <img class="site-logo" src="/site-logo.png?v=%s" alt="Global Bigfoot Sightings" width="199" height="384" />\n' % v, "clock"),
         ("</head>", "  <style>\n"
          "    .hud-top #clock { display: none !important; }\n"
-         "    /* Header logo: the full t-shirt-and-cap Bigfoot, no circle (Will, Dec 16 2026). Desktop: 72 px tall\n       (was a 54 px disc), nudged down so the cap clears the top edge and the feet sit just under the bar. */\n    .hud-top .site-logo { position: relative; z-index: 1; flex: 0 0 auto; display: block; width: auto; height: 72px; margin: -4px 6px -4px 0; transform: translateY(5px); }\n"
+         "    /* Header logo: the full t-shirt-and-cap Bigfoot, no circle (Will, Dec 16 2026). Desktop: 72 px tall\n       (was a 54 px disc). Now 62 px, centred, so the whole figure stays inside the 64 px bar\n       and never hangs onto the map (Will, Dec 16 2026). Phone: 72 px, lifted 12 px, also kept inside the header. */\n    .hud-top .site-logo { position: relative; z-index: 1; flex: 0 0 auto; display: block; width: auto; height: 62px; margin: 0 6px 0 0; transform: none; }\n"
          "    @media (max-width: 800px) {\n"
-         "      .hud-top .site-logo { order: 4; margin: -22px 0 -22px auto; width: auto; height: 86px; transform: none; pointer-events: auto; }\n"
+         "      .hud-top .site-logo { order: 4; margin: -14px 0 -14px auto; width: auto; height: 72px; transform: translateY(-12px); pointer-events: auto; }\n"
          "    }\n"
          "  </style>\n</head>", "logo css"),
         ('<span id="status-track">Loading news...</span>', '<span id="status-track"></span>', "status track"),
