@@ -224,7 +224,7 @@ def add_board(site, dest):
         ('    <div class="brand">\n',
          '    <div class="brand">\n'
          '      <img class="site-logo" src="/site-logo.png?v=%s" alt="Global Bigfoot Sightings" width="199" height="384" />\n' % v, "brand logo"),
-        ('<span class="brand-line">Global Bigfoot Sightings</span>', '<span class="brand-line">GLOBALBIGFOOTSIGHTINGS.APP</span>', "brand title"),
+        ('<span class="brand-line">Global Bigfoot Sightings</span>', '<span class="brand-line">GLOBALBIGFOOTSIGHTINGS.APP</span><span class="bf-phone-title">BIGFOOT <span class="bf-w2">SIGHTINGS</span></span>', "brand title"),
         ("</head>", "  <style>\n"
          "    .hud-top #clock { display: none !important; }\n"
          "    /* Header (Will, Dec 16 2026, 11:37 AM CT): same layout as noglobe.app. No status dot, no\n"
@@ -235,14 +235,23 @@ def add_board(site, dest):
          "    .hud-top .brand { gap: 8px; min-width: 0; }\n"
          "    .hud-top .site-logo { position: relative; z-index: 1; flex: 0 0 auto; display: block; width: auto; height: 62px; margin: 0; transform: none; }\n"
          "    .hud-top .brand h1 { white-space: nowrap; }\n"
+         "    .bf-phone-title { display: none; }\n"
          "    @media (max-width: 800px) {\n"
-         "      /* Phone: the header is see-through over the map, so give it the same solid dark bar as desktop.\n"
-         "         Logo 56 px on the title row, top-left; the domain text beside it, shrunk to fit, never wrapped. */\n"
-         "      .hud-top { background: rgba(8, 14, 20, 0.96) !important; border-bottom: 1px solid rgba(120, 190, 210, 0.18); }\n"
-         "      .hud-top .brand { flex: 1 1 100%; order: 0; gap: 8px; align-items: center; }\n"
+         "      /* Phone (Will, Dec 16 2026, 12:22 PM CT): only the text BIGFOOT SIGHTINGS, no logo, no domain,\n"
+         "         on the same single row as the buttons. The header keeps its original see-through look and height. */\n"
+         "      .hud-top .site-logo { display: none !important; }\n"
+         "      .hud-top .brand { flex: 1 1 auto; min-width: 0; gap: 0; }\n"
          "      .hud-top .brand > div { min-width: 0; }\n"
-         "      .hud-top .site-logo { order: 0; align-self: center; margin: 0; width: auto; height: 56px; transform: none; pointer-events: auto; }\n"
-         "      .hud-top .brand h1 { font-size: clamp(10px, 3.6vw, 14px); letter-spacing: 0; }\n"
+         "      .hud-top .brand-line { display: none; }\n"
+         "      .hud-top .bf-phone-title { display: block; }\n"
+         "      .hud-top .brand h1 { font-size: 14px; line-height: 1.15; letter-spacing: 0; white-space: nowrap; }\n"
+         "      .hud-top .mobile-nav { margin-left: auto; }\n"
+         "    }\n"
+         "    @media (max-width: 380px) {\n"
+         "      /* Narrow phones: stack BIGFOOT / SIGHTINGS so the text stays clear of the buttons. */\n"
+         "      .hud-top .bf-phone-title { white-space: normal; }\n"
+         "      .hud-top .bf-phone-title .bf-w2::before { content: \"\\A\"; white-space: pre; }\n"
+         "      .hud-top .brand h1 { font-size: 14px; }\n"
          "    }\n"
          "  </style>\n</head>", "logo css"),
         ('<span id="status-track">Loading news...</span>', '<span id="status-track"></span>', "status track"),
