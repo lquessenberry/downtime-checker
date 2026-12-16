@@ -73,6 +73,7 @@
                   <!-- FLAT EARTH (flat-earth-boot.js): layers drawn only on the Flat Earth disc, including the historical tests (flat-earth-tests.js). Shown unless ?flat=0. -->
       <details class="layer-group" id="group-flat-earth" data-layer-group="flat-earth" open>
         <summary class="layer-group-head"><span>FLAT EARTH</span><em class="layer-group-count"></em></summary>
+        <button type="button" class="layer" data-layer-toggle="flight-paths" data-flat-only="flight-paths" aria-pressed="false" title="Scheduled nonstop airline routes between airports, drawn on the flat earth disc. Lines only. Zoomed out, only routes that touch the busiest airports are drawn."><span class="layer-name"><span class="swatch flight-paths"></span> GLOBAL AIRLINE ROUTES</span><span class="layer-meta"><em data-count="flight-paths"></em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="seasons" data-flat-only="seasons" aria-pressed="false" title="Seasons on the Flat Earth disc: a year timeline with the daylight and darkness rings"><span class="layer-name"><span class="swatch seasons"></span> SEASONS</span><span class="layer-meta"><em data-count="seasons"></em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="fe-eratosthenes" data-flat-only="fe-eratosthenes" aria-pressed="false" title="Eratosthenes shadows: Sun angles at Syene and a second city at noon on the June solstice"><span class="layer-name"><span class="swatch fe-test"></span> ERATOSTHENES SHADOWS</span><span class="layer-meta"><em data-count="fe-eratosthenes"></em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="fe-bedford" data-flat-only="fe-bedford" aria-pressed="false" title="Bedford Level: Rowbotham 1838 and Wallace 1870 on the 6-mile Old Bedford River"><span class="layer-name"><span class="swatch fe-test"></span> BEDFORD LEVEL</span><span class="layer-meta"><em data-count="fe-bedford"></em><span class="switch" aria-hidden="true"></span></span></button>
@@ -565,13 +566,15 @@
   <script src="/map-link.js?v=ng20261216i"></script>
 
 
-  <script src="/welcome.js?v=ng20261216i"></script>
+  <script src="/welcome.js?v=ng20261216j"></script>
   <script src="/measure.js?v=ng20261216i"></script>
   <script src="/flat-earth-boot.js?v=ng20261216i"></script>
   <script src="/street.js?v=ng20261216i"></script>
-  <script src="/cesium.js?v=ng20261216i"></script>
+  <script src="/cesium.js?v=ng20261216j"></script>
   <script src="/noglobe.js?v=ng20261216i"></script>
   <script src="/board.js?v=ng20261216i"></script>
+  <!-- GLOBAL AIRLINE ROUTES (flight-paths.js): copied from Global Status; registers the flat-only layer. -->
+  <script src="/flight-paths.js?v=ng20261216j"></script>
   <script src="/layer-sort.js?v=ng20261216i"></script>
 </body>
 </html>
