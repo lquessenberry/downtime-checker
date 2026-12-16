@@ -199,6 +199,12 @@ def add_board(site, dest):
         ("/board-admin.js?v={{V}}", "/board-admin.js?v=" + v, "admin js"),
     ])
     patch_file(os.path.join(dest, "board.js"), [("/board-pin.png?v={{V}}", "/board-pin.png?v=" + v, "message pin")])
+    # No GRID TESTER card in the layers picker (Will, Dec 16 2026): its row is left out of the picker list.
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    var gridRow = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
+         '    var gridRow = \'\'; // globalbigfootsightings: GRID TESTER card removed (sites/build.py)\n    var gridRowUnused = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
+         "grid tester row"),
+    ])
     row = ('        <button type="button" class="layer" data-layer-toggle="board" aria-pressed="false" '
            'title="Message board pins from everyone; tap the map to start a topic at that spot">'
            '<span class="layer-name"><span class="swatch board"></span> MESSAGE BOARD</span>'
