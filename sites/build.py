@@ -249,7 +249,9 @@ def add_board(site, dest):
         ('  bigfoot: "BIGFOOT SIGHTINGS",\n', '  bigfoot: "BIGFOOT SIGHTINGS",\n  board: "MESSAGE BOARD",\n', "layer label"),
         ("window.GsaMap = {\n", "window.GsaMap = {\n  // MESSAGE BOARD (board.js) draws its pins on this viewer.\n  viewer: () => state.viewer,\n", "map viewer"),
     ])
-    # BIGFOOT SIGHTINGS pins: the Bigfoot figure, 18 px tall (16 px from continent height, up to 25 px close in).
+    # BIGFOOT SIGHTINGS pins: the Bigfoot figure, 18 px tall at its base size, scaled by camera height (figScaleNow):
+    # about 16 px from continent height, growing steadily as the camera comes down (about 28 px at 250 km, 36 px at
+    # 50 km, 44 px at 10 km) and capped at 48 px closer in, so the icons never shrink as you zoom in (Will, Dec 16 2026).
     # One per report. Translucent pass only, so they sort with the MESSAGE BOARD pins (board.js), which draw on top.
     patch_file(os.path.join(dest, "paranormal.js"), [
         ("    const coll = new Cesium.PointPrimitiveCollection();\n",
@@ -259,7 +261,6 @@ def add_board(site, dest):
         ("    const Cesium = root.Cesium;\n    coll.add({\n",
          "    const Cesium = root.Cesium;\n"
          '    if (key === "bigfoot") {\n'
-         "      if (!style.figScale) style.figScale = new Cesium.NearFarScalar(1.5e5, 1.4, 6.0e6, 0.9);\n"
          "      coll.add({\n"
          "        position: Cesium.Cartesian3.fromDegrees(item.lon, item.lat, 0),\n"
          '        image: "/bigfoot-pin.png?v=' + v + '",\n'
@@ -267,12 +268,50 @@ def add_board(site, dest):
          "        height: 18,\n"
          "        verticalOrigin: Cesium.VerticalOrigin.BOTTOM,\n"
          "        disableDepthTestDistance: Number.POSITIVE_INFINITY,\n"
-         "        scaleByDistance: style.figScale,\n"
+         "        scale: figScaleNow(),\n"
          "        id: item,\n"
          "      });\n"
          "      return;\n"
          "    }\n"
          "    coll.add({\n", "add point"),
+        ("  function addPoint(key, item) {\n",
+         "  // Sighting figure size by camera height (metres), log-interpolated between these stops.\n"
+         "  // Small far out, bigger the closer you zoom, never smaller; capped close in.\n"
+         "  const FIG_STOPS = [[1500, 48], [10000, 44], [50000, 36], [250000, 28], [1000000, 24], [6000000, 16.2]];\n"
+         "  const FIG_BASE = 18;\n"
+         "  let figScaleApplied = -1;\n"
+         "  function figHeightPx(h) {\n"
+         "    const S = FIG_STOPS;\n"
+         "    if (!(h > S[0][0])) return S[0][1];\n"
+         "    for (let i = 1; i < S.length; i += 1) {\n"
+         "      if (h <= S[i][0]) {\n"
+         "        const t = (Math.log(h) - Math.log(S[i - 1][0])) / (Math.log(S[i][0]) - Math.log(S[i - 1][0]));\n"
+         "        return S[i - 1][1] + (S[i][1] - S[i - 1][1]) * t;\n"
+         "      }\n"
+         "    }\n"
+         "    return S[S.length - 1][1];\n"
+         "  }\n"
+         "  function figScaleNow() {\n"
+         "    const v = viewer();\n"
+         "    const h = v && v.camera && v.camera.positionCartographic ? v.camera.positionCartographic.height : 6e6;\n"
+         "    return figHeightPx(h) / FIG_BASE;\n"
+         "  }\n"
+         "  // Runs every frame: when the zoom changed, rescale every sighting figure (the pick area follows the scale).\n"
+         "  function figRescale() {\n"
+         "    const coll = collections.bigfoot;\n"
+         "    if (!coll || !shown(\"bigfoot\")) return;\n"
+         "    const sc = figScaleNow();\n"
+         "    if (Math.abs(sc - figScaleApplied) < 0.002) return;\n"
+         "    figScaleApplied = sc;\n"
+         "    for (let i = 0, n = coll.length; i < n; i += 1) coll.get(i).scale = sc;\n"
+         "  }\n"
+         "\n"
+         "  function addPoint(key, item) {\n",
+         "fig helpers"),
+        ("    if (v && v.scene && v.scene.preRender) v.scene.preRender.addEventListener(cull);\n",
+         "    if (v && v.scene && v.scene.preRender) v.scene.preRender.addEventListener(cull);\n"
+         "    if (v && v.scene && v.scene.preRender) v.scene.preRender.addEventListener(figRescale);\n",
+         "fig rescale"),
         ("    const hits = v.scene.drillPick(position, 8, 11, 11) || [];\n",
          "    const hits = v.scene.drillPick(position, 8, 11, 11) || [];\n"
          "    // A MESSAGE BOARD pin on top wins the tap (board.js opens its card).\n"
