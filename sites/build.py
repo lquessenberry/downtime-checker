@@ -33,6 +33,12 @@ TICKER_SITES = {"quietearth"}
 # in the LAYERS list, and it is ON when the site opens (Will, Dec 15 2026).
 FLAT_SITES = {"globalbigfootsightings"}
 DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT SIGHTINGS"]}
+# globalbigfootsightings only (Will, Dec 16 2026): the noglobe.app MESSAGE BOARD (files in
+# sites/bigfoot-board/, data in /home/<user>/bigfoot-board/ outside the web root, never noglobe-board/)
+# and BIGFOOT SIGHTINGS pins drawn as the Bigfoot figure instead of round dots.
+BOARD_SITES = {"globalbigfootsightings"}
+BOARD_DIR = os.path.join(OUT, "bigfoot-board")
+BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
 
@@ -107,7 +113,7 @@ def build_index(site, groups):
         return m.group(0) if m.group(1) == 'href="/cesium.css' else '%s?v=%s"' % (m.group(1), v)
     page = re.sub(r'((?:href|src)="/[^"]+\.(?:js|css))\?v=[^"]+"', rev, page)
 
-    cfg = json.dumps({"groups": groups, "ticker": site["folder"] in TICKER_SITES,
+    cfg = json.dumps({"groups": groups, "ticker": site["folder"] in TICKER_SITES or site["folder"] in BOARD_SITES,
                            "flat": site["folder"] in FLAT_SITES, "defaultOn": DEFAULT_ON.get(site["folder"], [])}, ensure_ascii=False)
     inject = ('  <script>window.SITE_LAYERS = %s;</script>\n'
               '  <script src="/site-layers.js?v=%s"></script>\n'
@@ -168,8 +174,105 @@ def build_layers(site, layers):
     }
     with open(os.path.join(dest, "manifest.webmanifest"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=2)
+    if folder in BOARD_SITES:
+        add_board(site, dest)
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")
+
+
+def patch_file(path, edits):
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    for old, new, what in edits:
+        text = replace_once(text, old, new, what)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def add_board(site, dest):
+    """MESSAGE BOARD and Bigfoot-figure sighting pins, for BOARD_SITES only (globalstatus/ is untouched)."""
+    v = site["v"]
+    for name in BOARD_FILES:
+        shutil.copyfile(os.path.join(BOARD_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "board-admin.html"), [
+        ("/board.css?v={{V}}", "/board.css?v=" + v, "admin css"),
+        ("/board-admin.js?v={{V}}", "/board-admin.js?v=" + v, "admin js"),
+    ])
+    patch_file(os.path.join(dest, "board.js"), [("/board-pin.png?v={{V}}", "/board-pin.png?v=" + v, "message pin")])
+    row = ('        <button type="button" class="layer" data-layer-toggle="board" aria-pressed="false" '
+           'title="Message board pins from everyone; tap the map to start a topic at that spot">'
+           '<span class="layer-name"><span class="swatch board"></span> MESSAGE BOARD</span>'
+           '<span class="layer-meta"><em data-count="board"></em><span class="switch" aria-hidden="true"></span></span></button>\n')
+    note = '        <p class="sw-note" data-paranormal-note="bigfoot" hidden></p>\n'
+    ticker = '  <script src="/news-ticker.js?v=%s"></script>\n' % v
+    patch_file(os.path.join(dest, "index.html"), [
+        ("</head>", '  <link rel="stylesheet" href="/board.css?v=%s" />\n</head>' % v, "head end"),
+        (note, note + row, "bigfoot note"),
+        # Header: the site logo replaces the UTC clock (Will, Dec 16 2026). The clock element stays, hidden,
+        # because cesium.js updates it every second.
+        ('    <div class="clock" id="clock">00:00:00Z</div>\n',
+         '    <div class="clock" id="clock" hidden>00:00:00Z</div>\n'
+         '    <img class="site-logo" src="/site-logo.png?v=%s" alt="Global Bigfoot Sightings" width="192" height="192" />\n' % v, "clock"),
+        ("</head>", "  <style>\n"
+         "    .hud-top #clock { display: none !important; }\n"
+         "    .hud-top .site-logo { flex: 0 0 auto; display: block; width: 54px; height: 54px; border-radius: 50%; margin: -2px 0; }\n"
+         "    @media (max-width: 800px) {\n"
+         "      .hud-top .site-logo { order: 4; margin: -14px 0 -14px auto; width: 68px; height: 68px; pointer-events: auto; }\n"
+         "    }\n"
+         "  </style>\n</head>", "logo css"),
+        ('<span id="status-track">Loading news...</span>', '<span id="status-track"></span>', "status track"),
+        (ticker, "", "news ticker"),
+        ("  <script>window.SITE_LAYERS", '  <script src="/board.js?v=%s"></script>\n  <script>window.SITE_LAYERS' % v, "board script"),
+    ])
+    patch_file(os.path.join(dest, "router.php"), [
+        ("    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';\n\n",
+         "    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';\n\n"
+         "    // MESSAGE BOARD (board.php; added by sites/build.py for this site only).\n"
+         "    if (strncmp($path, '/api/board/', 11) === 0) {\n"
+         "        require_once $root . '/board.php';\n"
+         "        ngb_route($path, $method);\n"
+         "    }\n", "router board route"),
+    ])
+    patch_file(os.path.join(dest, ".htaccess"), [
+        ("  RewriteRule ^api(?:/|$) router.php [L,QSA]\n",
+         "  RewriteRule ^board(-seed)?\\.php$ - [F,L]\n  RewriteRule ^api(?:/|$) router.php [L,QSA]\n", "htaccess api"),
+    ])
+    patch_file(os.path.join(dest, "cesium.js"), [
+        ("    bigfoot: false,\n",
+         "    bigfoot: false,\n    // MESSAGE BOARD (board.js): everyone's topic pins, off by default.\n    board: false,\n", "layer state"),
+        ('  bigfoot: "BIGFOOT SIGHTINGS",\n', '  bigfoot: "BIGFOOT SIGHTINGS",\n  board: "MESSAGE BOARD",\n', "layer label"),
+        ("window.GsaMap = {\n", "window.GsaMap = {\n  // MESSAGE BOARD (board.js) draws its pins on this viewer.\n  viewer: () => state.viewer,\n", "map viewer"),
+    ])
+    # BIGFOOT SIGHTINGS pins: the Bigfoot figure, 18 px tall (16 px from continent height, up to 25 px close in).
+    # One per report. Translucent pass only, so they sort with the MESSAGE BOARD pins (board.js), which draw on top.
+    patch_file(os.path.join(dest, "paranormal.js"), [
+        ("    const coll = new Cesium.PointPrimitiveCollection();\n",
+         '    const coll = key === "bigfoot" ? new Cesium.BillboardCollection({ blendOption: Cesium.BlendOption.TRANSLUCENT }) : new Cesium.PointPrimitiveCollection();\n', "collection"),
+        ("    v.scene.primitives.add(coll);\n",
+         '    v.scene.primitives.add(coll);\n    if (key === "bigfoot") v.scene.primitives.lowerToBottom(coll);\n', "lower"),
+        ("    const Cesium = root.Cesium;\n    coll.add({\n",
+         "    const Cesium = root.Cesium;\n"
+         '    if (key === "bigfoot") {\n'
+         "      if (!style.figScale) style.figScale = new Cesium.NearFarScalar(1.5e5, 1.4, 6.0e6, 0.9);\n"
+         "      coll.add({\n"
+         "        position: Cesium.Cartesian3.fromDegrees(item.lon, item.lat, 0),\n"
+         '        image: "/bigfoot-pin.png?v=' + v + '",\n'
+         "        width: 10,\n"
+         "        height: 18,\n"
+         "        verticalOrigin: Cesium.VerticalOrigin.BOTTOM,\n"
+         "        disableDepthTestDistance: Number.POSITIVE_INFINITY,\n"
+         "        scaleByDistance: style.figScale,\n"
+         "        id: item,\n"
+         "      });\n"
+         "      return;\n"
+         "    }\n"
+         "    coll.add({\n", "add point"),
+        ("    const hits = v.scene.drillPick(position, 8, 11, 11) || [];\n",
+         "    const hits = v.scene.drillPick(position, 8, 11, 11) || [];\n"
+         "    // A MESSAGE BOARD pin on top wins the tap (board.js opens its card).\n"
+         "    if (hits.some((h) => h && h.id && h.id._ngb) || (root.GsaBoard && root.GsaBoard.hit && root.GsaBoard.hit(position))) return null;\n",
+         "board pin wins"),
+    ])
 
 
 def main(argv):
