@@ -113,8 +113,9 @@
     var C = S.C;
     if (!coll || depth > 10 || coll.show === false || (coll.isDestroyed && coll.isDestroyed()) || coll === S.layer) return;
     var i;
-    if (coll instanceof C.BillboardCollection) { for (i = 0; i < coll.length; i++) { var b = coll.get(i); fixBillboard(b); noDepth(b); noClamp(b); } return; }
-    if (coll instanceof C.PointPrimitiveCollection || coll instanceof C.LabelCollection) { for (i = 0; i < coll.length; i++) { var q = coll.get(i); noDepth(q); noClamp(q); } return; }
+    if (coll instanceof C.BillboardCollection) { for (i = 0; i < coll.length; i++) { var b = coll.get(i); fixBillboard(b); noDepth(b); noClamp(b); zoomScale(b, false); } return; }
+    if (coll instanceof C.PointPrimitiveCollection) { for (i = 0; i < coll.length; i++) { var q = coll.get(i); noDepth(q); noClamp(q); zoomScale(q, true); } return; }
+    if (coll instanceof C.LabelCollection) { for (i = 0; i < coll.length; i++) { var l = coll.get(i); noDepth(l); noClamp(l); } return; }
     // Entity markers live in each data source's EntityCluster, not in a PrimitiveCollection.
     if (C.EntityCluster && coll instanceof C.EntityCluster) {
       walkMarkers(coll._billboardCollection, depth + 1); walkMarkers(coll._pointCollection, depth + 1); walkMarkers(coll._labelCollection, depth + 1);
@@ -122,6 +123,58 @@
     }
     if (coll instanceof C.PrimitiveCollection) for (var j = 0; j < coll.length; j++) walkMarkers(coll.get(j), depth + 1);
   }
+  // Pin size by zoom (Will, Dec 16 2026): every pin, billboard and point marker on the flat
+  // earth disc keeps its normal size at the whole-disc view and grows steadily as you zoom in,
+  // never shrinks, up to 2.6x close in. The flat view is Cesium 2D, so the zoom is read from
+  // the view width (frustum right - left) against the whole-disc width (fullWidth), not from
+  // camera height. Each marker's own size is kept as its base; on exit the base is restored.
+  // zoom = whole-disc width / view width: 1 at the whole disc, larger closer in.
+  var ZOOM_STOPS = [[1, 1], [4, 1.2], [16, 1.45], [64, 1.7], [256, 1.95], [1024, 2.2], [4096, 2.45], [16384, 2.6]];
+  var ZS = new Map();
+  var zoomFactorApplied = 1;
+  function zoomFactor() {
+    var f = S.viewer.camera.frustum;
+    if (!f || f.right === undefined) return 1;
+    var w = f.right - f.left;
+    if (!(w > 0)) return 1;
+    var z = fullWidth() / w, T = ZOOM_STOPS;
+    if (!(z > T[0][0])) return T[0][1];
+    for (var i = 1; i < T.length; i++) {
+      if (z <= T[i][0]) {
+        var t = (Math.log(z) - Math.log(T[i - 1][0])) / (Math.log(T[i][0]) - Math.log(T[i - 1][0]));
+        return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * t;
+      }
+    }
+    return T[T.length - 1][1];
+  }
+  function zoomScale(o, isPoint) {
+    var k = zoomFactorApplied, st = ZS.get(o), cur;
+    if (isPoint) {
+      cur = o.pixelSize;
+      if (!st) { st = { base: cur, applied: NaN, ow: o.outlineWidth }; ZS.set(o, st); }
+      else if (cur !== st.applied) st.base = cur;
+      if (typeof st.base !== "number" || !(st.base > 0)) return;
+      st.applied = st.base * k;
+      if (cur !== st.applied) o.pixelSize = st.applied;
+      if (typeof st.ow === "number" && st.ow > 0) { var ow = st.ow * Math.sqrt(k); if (o.outlineWidth !== ow) o.outlineWidth = ow; }
+    } else {
+      cur = o.scale;
+      if (!st) { st = { base: typeof cur === "number" ? cur : 1, applied: NaN }; ZS.set(o, st); }
+      else if (cur !== st.applied) st.base = cur;
+      st.applied = st.base * k;
+      if (cur !== st.applied) o.scale = st.applied;
+    }
+  }
+  function restoreZoomScale() {
+    ZS.forEach(function (st, o) {
+      try {
+        if ("ow" in st) { if (o.pixelSize === st.applied) o.pixelSize = st.base; o.outlineWidth = st.ow; }
+        else if (o.scale === st.applied) o.scale = st.base;
+      } catch (e) { /* destroyed */ }
+    });
+    ZS.clear();
+  }
+
   function restoreDepth() {
     DEPTH.forEach(function (v, o) { try { o.disableDepthTestDistance = v; } catch (e) { /* destroyed */ } });
     DEPTH.clear();
@@ -211,7 +264,7 @@
   function onPreRender() {
     if (!S.active) return;
     if (S.remode > 0) { S.remode--; try { remodeAll(); } catch (e) { /* keep rendering */ } }
-    try { clampZoom(); walkMarkers(S.viewer.scene.primitives, 0); syncControls(); } catch (e) { /* keep rendering */ }
+    try { clampZoom(); zoomFactorApplied = zoomFactor(); walkMarkers(S.viewer.scene.primitives, 0); syncControls(); } catch (e) { /* keep rendering */ }
   }
   function restoreRotations() {
     S.rot.forEach(function (b) {
@@ -1227,6 +1280,7 @@
     try {
       restoreRotations();
       restoreDepth();
+      restoreZoomScale();
       restoreEntities();
       restoreHidden();
       restoreDense();
