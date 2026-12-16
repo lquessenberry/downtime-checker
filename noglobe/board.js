@@ -466,7 +466,7 @@
   // 26 x 30) so the wider double bubble is not cut off; the bubble is the same height as the
   // old drawn pin and its tail ends where the old tail ended. Bottom-centre anchor unchanged.
   function pinImage(starter) {
-    return "/icons/board-pin.png?v=ng20261216c";
+    return "/icons/board-pin.png?v=ng20261216d";
   }
   var IMG = { starter: null, user: null };
   function ensureDs() {
