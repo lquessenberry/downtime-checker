@@ -27,10 +27,12 @@ def src(site, name):
 class OverlayRoundTests(unittest.TestCase):
     def test_overlay_tiles_avoid_south_pole_vertex(self):
         # Hi-res banded tiles (mn3): 6 bands of 30 degrees; the last band stops at -89.9.
+        # (mn5) neighbouring tiles overlap by 0.15 degrees so no hairline seam shows.
         for site in SITES:
             for name, prefix in (("flat-earth-tests-b3.js", "gleason-1892-hd"), ("flat-earth-airmap.js", "air-map-1943-hd")):
                 text = src(site, name)
-                self.assertIn("bot = Math.max(60 - 30 * b, -89.9);", text, (site, name))
+                self.assertIn("bot = b < 5 ? 60 - 30 * b - OV : -89.9;", text, (site, name))
+                self.assertIn("var OV = 0.15", text, (site, name))
                 m = re.search(r'mapTiles\("' + re.escape(prefix) + r'", \[([\d, ]+)\]', text)
                 self.assertIsNotNone(m, (site, name))
                 nt = [int(x) for x in m.group(1).split(",")]
@@ -95,6 +97,20 @@ class OtherLayersTests(unittest.TestCase):
         for site in SITES:
             self.assertIn('overlayWanted("fe-gleason")', src(site, "flat-earth-tests-b3.js"), site)
             self.assertEqual(src(site, "flat-earth-airmap.js").count("overlayWanted(KEY)"), 2, site)
+
+
+class AirMapTitles(unittest.TestCase):
+    """mn5: the printed text panels are cut out of the Air Map overlay and shown as straight
+    title labels; tapping one opens an unwarped crop of the scan (no outbound links)."""
+    def test_titles(self):
+        for site in ("globalstatus", "noglobe"):
+            text = src(site, "flat-earth-airmap.js")
+            for t in ("Global War Strategy Map", "Explanation of Projection", "Airline Distances", "Air Map of the World"):
+                self.assertIn(t, text, site)
+            for b in ("tl", "tr", "bl", "br"):
+                self.assertTrue(os.path.exists(os.path.join(ROOT, site, "images", "air-map-1943-box-%s.webp" % b)), (site, b))
+            self.assertIn("openBox(", text, site)
+            self.assertNotIn("href=", text.split("function openBox")[1].split("function ")[0], site)
 
 
 if __name__ == "__main__":
