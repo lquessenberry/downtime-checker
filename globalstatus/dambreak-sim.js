@@ -1269,8 +1269,7 @@
     // At least about 30 km across, plus a margin.
     var padLat = Math.max(0.14, (n - s) * 0.35), padLon = Math.max(0.14 / Math.max(0.2, Math.cos(lat * Math.PI / 180)), (e - w) * 0.35);
     n += padLat; s -= padLat; e += padLon; w -= padLon;
-    // Leave room for the panel: below on a phone, to the right on a desktop.
-    if (isPhone()) s -= (n - s) * 0.9; else e += (e - w) * 0.55;
+    // Dec 16, 2026 (Will): panels float over the map and can be dragged, so the view is not shifted to make room.
     try {
       v.camera.flyTo({ destination: C.Rectangle.fromDegrees(w, Math.max(-89, s), e, Math.min(89, n)), duration: 2.4, complete: done, cancel: done });
     } catch (err) { done(); }

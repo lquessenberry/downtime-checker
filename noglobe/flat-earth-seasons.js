@@ -335,7 +335,7 @@
     var link = root.document.createElement("link");
     link.id = "gsa-seasons-css";
     link.rel = "stylesheet";
-    link.href = "/flat-earth-seasons.css?v=20261214ss2";
+    link.href = "/flat-earth-seasons.css?v=ng20261216o";
     root.document.head.appendChild(link);
   }
   function el(tag, cls, text) {
