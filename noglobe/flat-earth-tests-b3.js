@@ -134,16 +134,17 @@
     // sharpness everywhere (7 to 12 km per pixel where the map is printed) and no texture is wider than 2048 px.
     var out = [];
     nt.forEach(function (n, b) {
-      var top = 90 - 30 * b, bot = Math.max(60 - 30 * b, -89.9);
+      // neighbouring tiles overlap by OV degrees on inner edges (the images include it), so no hairline seams
+      var OV = 0.15, top = 90 - 30 * b + (b > 0 ? OV : 0), bot = b < 5 ? 60 - 30 * b - OV : -89.9;
       for (var t = 0; t < n; t++) out.push(C.SingleTileImageryProvider.fromUrl("/images/" + prefix + "-b" + b + "-" + t + ".webp?v=" + ver,
-        { rectangle: C.Rectangle.fromDegrees(-180 + 360 * t / n, bot, -180 + 360 * (t + 1) / n, top) }));
+        { rectangle: C.Rectangle.fromDegrees(-180 + 360 * t / n - (t > 0 ? OV : 0), bot, -180 + 360 * (t + 1) / n + (t < n - 1 ? OV : 0), top) }));
     });
     return out;
   };
   function gleasonAdd(api) {
     var v = viewer();
     if (!v || gleason.layer) return;
-    Promise.all(mapTiles("gleason-1892-hd", [2, 3, 4, 5, 6, 7], "ng20261215h")).then(function (prs) {
+    Promise.all(mapTiles("gleason-1892-hd", [2, 3, 5, 6, 5, 6], "ng20261215i")).then(function (prs) {
       if (!window.GsaFlatEarthTests.overlayWanted("fe-gleason")) return;
       gleason.layer = prs.map(function (pr) {
         var l = v.imageryLayers.addImageryProvider(pr);
