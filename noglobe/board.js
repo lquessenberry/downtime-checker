@@ -461,12 +461,12 @@
   }
 
   // ---------------------------------------------------------------- MESSAGE BOARD layer
+  // Will, Dec 16 2026: flat earth speech-bubble pin (icons/board-pin.png, transparent outside
+  // the bubbles) for starter and user topics alike. The picture sits in a 30 x 30 frame (was
+  // 26 x 30) so the wider double bubble is not cut off; the bubble is the same height as the
+  // old drawn pin and its tail ends where the old tail ended. Bottom-centre anchor unchanged.
   function pinImage(starter) {
-    var fill = starter ? "#59c3c3" : "#ffb347";
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="34" viewBox="0 0 30 34">' +
-      '<path d="M3 3h24v19H13l-6 7v-7H3z" fill="' + fill + '" stroke="#0b1116" stroke-width="2" stroke-linejoin="round"/>' +
-      '<path d="M8 9.5h14M8 14.5h9" stroke="#0b1116" stroke-width="2" stroke-linecap="round"/></svg>';
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    return "/icons/board-pin.png?v=ng20261216b";
   }
   var IMG = { starter: null, user: null };
   function ensureDs() {
@@ -489,7 +489,7 @@
         id: "ngb-pin-" + p.id,
         position: C.Cartesian3.fromDegrees(p.lon, p.lat),
         billboard: {
-          image: p.starter ? IMG.starter : IMG.user, width: 26, height: 30,
+          image: p.starter ? IMG.starter : IMG.user, width: 30, height: 30,
           verticalOrigin: C.VerticalOrigin.BOTTOM, disableDepthTestDistance: depthOff()
         }
       });
