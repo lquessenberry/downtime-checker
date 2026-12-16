@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Static checks for the Gleason 1892 / 1943 Air Map overlays on globalstatus/ and noglobe/.
 
-1. Round overlays: the three tiles of each overlay stop at south -89.9, so Cesium does not
-   add the single south-pole vertex that collapsed the disc into a diamond.
+1. Round overlays: the hi-res band tiles of each overlay stop at south -89.9, so Cesium does not
+   add the single south-pole vertex that collapsed the disc into a diamond; while a map is on
+   at full opacity the basemap is hidden (no bleed-through when zoomed).
 2. Card X: on these two cards X only hides the card; the overlay and its toggle stay on.
 3. Pins on top: while flat, the marker collections are kept above the overlay collection
    (S.layer), and S.layer stays above the basemap tile meshes.
@@ -25,16 +26,30 @@ def src(site, name):
 
 class OverlayRoundTests(unittest.TestCase):
     def test_overlay_tiles_avoid_south_pole_vertex(self):
+        # Hi-res banded tiles (mn3): 6 bands of 30 degrees; the last band stops at -89.9.
         for site in SITES:
-            for name, img in (("flat-earth-tests-b3.js", "gleason-1892-clean"), ("flat-earth-airmap.js", "air-map-1943")):
+            for name, prefix in (("flat-earth-tests-b3.js", "gleason-1892-hd"), ("flat-earth-airmap.js", "air-map-1943-hd")):
                 text = src(site, name)
-                pat = re.escape(img) + r'-\w+\.webp.*?fromDegrees\(([^)]*)\)'
-                rects = re.findall(pat, text)
-                self.assertEqual(len(rects), 3, (site, name))
-                for r in rects:
-                    south = float(r.split(",")[1])
-                    self.assertGreater(south, -90.0, (site, name, r))
-                    self.assertLessEqual(south, -89.5, (site, name, r))
+                self.assertIn("bot = Math.max(60 - 30 * b, -89.9);", text, (site, name))
+                m = re.search(r'mapTiles\("' + re.escape(prefix) + r'", \[([\d, ]+)\]', text)
+                self.assertIsNotNone(m, (site, name))
+                nt = [int(x) for x in m.group(1).split(",")]
+                self.assertEqual(len(nt), 6, (site, name))
+                for b, n in enumerate(nt):
+                    for t in range(n):
+                        f = os.path.join(ROOT, site, "images", "%s-b%d-%d.webp" % (prefix, b, t))
+                        self.assertTrue(os.path.exists(f), f)
+                self.assertIn("l._gsOpaqueMap = true", text, (site, name))
+
+    def test_opaque_map_hides_basemap_and_mipmaps(self):
+        for site in SITES:
+            mode = src(site, "flat-earth-mode.js")
+            self.assertIn("FT().setHidden(v, on)", mode, site)
+            self.assertIn("generateMipmap", mode, site)
+            self.assertIn("syncOpaqueMap(false); }", mode, site)
+            tiles = src(site, "flat-earth-tiles.js")
+            self.assertIn("setHidden: setHidden,", tiles, site)
+            self.assertIn("if (shown) pumpImages(session);", tiles, site)
 
     def test_overlays_frame_whole_disc(self):
         for site in SITES:
