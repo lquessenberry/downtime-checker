@@ -445,6 +445,8 @@
     var phone = window.matchMedia("(max-width: 800px)").matches;
     b.classList.toggle("is-phone", phone);
     b.hidden = false;
+    // Same stacking as the street view button, so open panels (LAYERS, cards) cover both.
+    b.style.zIndex = cs.zIndex && cs.zIndex !== "auto" ? cs.zIndex : "";
     b.style.height = r.height + "px";
     if (phone) {
       b.style.width = r.width + "px";
@@ -662,7 +664,7 @@
     $(".ngb-join", c).addEventListener("click", function () {
       var id = S.card && S.card.id;
       closeCard();
-      if (id) openBoard({ topic: id });
+      if (id) openBoard({ topic: id, skipName: true });
     });
   }
   function openCard(pin) {
@@ -753,7 +755,7 @@
       a.addEventListener("click", function (ev) {
         ev.preventDefault();
         if (t.lat != null) flyToTopic(t, true);
-        else openBoard({ topic: t.id });
+        else openBoard({ topic: t.id, skipName: true });
       });
       track.appendChild(a);
     });
@@ -779,7 +781,7 @@
     });
   }
   window.GsaBoard = {
-    open: openBoard, close: closeBoard, openTopic: function (id) { openBoard({ topic: id }); },
+    open: openBoard, close: closeBoard, openTopic: function (id) { openBoard({ topic: id, skipName: true }); },
     pins: function () { return S.pins.slice(); }, layerOn: function () { return S.layerOn; },
     status: function () { return { handler: !!S.handler, layerOn: S.layerOn, pins: S.pins.length, card: !!(el.card && !el.card.hidden), lastPick: S.lastPick || null, same: !!(S.handler && viewer() && S.handler._element === viewer().scene.canvas), dead: !!(S.handler && S.handler.isDestroyed()), act: !!(S.handler && S.handler.getInputAction(C.ScreenSpaceEventType.LEFT_CLICK)) }; },
     openPin: function (id) { var p = S.pins.filter(function (x) { return x.id === id; })[0]; if (p) openCard(p); return !!p; },
