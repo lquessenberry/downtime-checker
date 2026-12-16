@@ -15,13 +15,19 @@
 #outage-credit, .feed-col .sdr-filter-wrap { display: none !important; }
 #outage-list:empty::after { content: "Nothing to list yet. Turn on a flat earth layer from LAYERS."; display: block; padding: 12px; color: var(--muted, #8aa0b4); font-size: 11px; letter-spacing: 0.04em; }
 
-/* Dec 15, 2026: the NOGLOBE.APP disc logo replaces the "No Globe" title and its dot. */
+/* Dec 15, 2026: the NOGLOBE.APP disc logo replaces the "No Globe" title and its dot.
+   Dec 16, 2026: the flat earth disc (no text) sits in the top-left corner with NOGLOBE.APP
+   as text to its right, in the header title style, centred with the disc. */
 .brand .pulse-dot[hidden] { display: none !important; }
-.brand .brand-logo-h { display: flex; align-items: center; margin: 0; line-height: 0; }
+.brand .brand-logo-h { display: flex; align-items: center; gap: 10px; margin: 0; line-height: 1.15; }
+.brand .brand-logo-h .brand-line { white-space: nowrap; }
 .brand .brand-logo { display: block; width: auto; height: 56px; }
 .brand .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 800px) {
   .brand .brand-logo { height: 44px; }
+  .brand .brand-logo-h { gap: 7px; }
+  /* Five 40px icon buttons start at x 164; keep the text clear of them. */
+  .brand .brand-logo-h .brand-line { font-size: 12px; letter-spacing: 0; }
   .hud-top .brand { align-self: center; }
 }
 

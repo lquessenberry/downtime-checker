@@ -217,13 +217,32 @@ def add_board(site, dest):
         # Header: the site logo replaces the UTC clock (Will, Dec 16 2026). The clock element stays, hidden,
         # because cesium.js updates it every second.
         ('    <div class="clock" id="clock">00:00:00Z</div>\n',
-         '    <div class="clock" id="clock" hidden>00:00:00Z</div>\n'
-         '    <img class="site-logo" src="/site-logo.png?v=%s" alt="Global Bigfoot Sightings" width="199" height="384" />\n' % v, "clock"),
+         '    <div class="clock" id="clock" hidden>00:00:00Z</div>\n', "clock"),
+        # Header (Will, Dec 16 2026, 11:37 AM CT): same layout as noglobe.app. The Bigfoot logo moves to the
+        # top-left corner, the round status dot and the CESIUM // 3D GLOBE subtitle are hidden (the dot stays in
+        # the page because cesium.js sets its class), and GLOBALBIGFOOTSIGHTINGS.APP replaces the title.
+        ('    <div class="brand">\n',
+         '    <div class="brand">\n'
+         '      <img class="site-logo" src="/site-logo.png?v=%s" alt="Global Bigfoot Sightings" width="199" height="384" />\n' % v, "brand logo"),
+        ('<span class="brand-line">Global Bigfoot Sightings</span>', '<span class="brand-line">GLOBALBIGFOOTSIGHTINGS.APP</span>', "brand title"),
         ("</head>", "  <style>\n"
          "    .hud-top #clock { display: none !important; }\n"
-         "    /* Header logo: the full t-shirt-and-cap Bigfoot, no circle (Will, Dec 16 2026). Desktop: 72 px tall\n       (was a 54 px disc). Now 62 px, centred, so the whole figure stays inside the 64 px bar\n       and never hangs onto the map (Will, Dec 16 2026). Phone: 72 px, lifted 12 px, also kept inside the header. */\n    .hud-top .site-logo { position: relative; z-index: 1; flex: 0 0 auto; display: block; width: auto; height: 62px; margin: 0 6px 0 0; transform: none; }\n"
+         "    /* Header (Will, Dec 16 2026, 11:37 AM CT): same layout as noglobe.app. No status dot, no\n"
+         "       CESIUM // 3D GLOBE subtitle. The full Bigfoot logo (no circle, gap under the right arm black)\n"
+         "       sits in the top-left corner inside the dark header bar, with GLOBALBIGFOOTSIGHTINGS.APP to its\n"
+         "       right in the title font, vertically centred with the logo. Desktop: 62 px tall in the 64 px bar. */\n"
+         "    .hud-top .brand .pulse-dot, .hud-top .brand .tag { display: none !important; }\n"
+         "    .hud-top .brand { gap: 8px; min-width: 0; }\n"
+         "    .hud-top .site-logo { position: relative; z-index: 1; flex: 0 0 auto; display: block; width: auto; height: 62px; margin: 0; transform: none; }\n"
+         "    .hud-top .brand h1 { white-space: nowrap; }\n"
          "    @media (max-width: 800px) {\n"
-         "      .hud-top .site-logo { order: 4; margin: -14px 0 -14px auto; width: auto; height: 72px; transform: translateY(-12px); pointer-events: auto; }\n"
+         "      /* Phone: the header is see-through over the map, so give it the same solid dark bar as desktop.\n"
+         "         Logo 56 px on the title row, top-left; the domain text beside it, shrunk to fit, never wrapped. */\n"
+         "      .hud-top { background: rgba(8, 14, 20, 0.96) !important; border-bottom: 1px solid rgba(120, 190, 210, 0.18); }\n"
+         "      .hud-top .brand { flex: 1 1 100%; order: 0; gap: 8px; align-items: center; }\n"
+         "      .hud-top .brand > div { min-width: 0; }\n"
+         "      .hud-top .site-logo { order: 0; align-self: center; margin: 0; width: auto; height: 56px; transform: none; pointer-events: auto; }\n"
+         "      .hud-top .brand h1 { font-size: clamp(10px, 3.6vw, 14px); letter-spacing: 0; }\n"
          "    }\n"
          "  </style>\n</head>", "logo css"),
         ('<span id="status-track">Loading news...</span>', '<span id="status-track"></span>', "status track"),
