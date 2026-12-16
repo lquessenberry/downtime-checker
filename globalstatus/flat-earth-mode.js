@@ -679,7 +679,10 @@
       rectangle: r, height: LIFT,
       // Each vertex is placed on the disc; the image is linear between them, so large
       // overlays (whole-globe satellite layers) use steps of at most 1.5 degrees.
-      granularity: Math.max(Math.min(span / 32, 1.5 * Math.PI / 180), 1e-5),
+      // Full-disc map tiles share one granularity that divides every tile width (360/n
+      // for n up to 8 divides 360/840), so neighbouring tiles put their edge vertices at
+      // the same points and no hairline crack opens along a band edge.
+      granularity: layer._gsOpaqueMap ? (360 / 840) * 1.0001 * Math.PI / 180 : Math.max(Math.min(span / 32, 1.5 * Math.PI / 180), 1e-5),
       vertexFormat: C.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat
     });
     var alpha = typeof layer.alpha === "number" ? layer.alpha : 1;
