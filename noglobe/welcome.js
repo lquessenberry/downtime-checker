@@ -528,6 +528,7 @@
   var FE_ICONS = {
     "seasons": '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 7.5c2.5 0 4 1.2 4 2.5" stroke-linecap="round"/>',
     "fe-antarctic": '<circle cx="12" cy="9" r="3.4"/><path d="M12 2.6v1.6M5.4 9H3.8M20.2 9h-1.6M7.3 4.3l1.1 1.1M16.7 4.3l-1.1 1.1" stroke-linecap="round"/><path d="M3 15.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1M3 19.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1" stroke-linecap="round"/>',
+    "flight-paths": '<circle cx="4.5" cy="18.5" r="1.8"/><circle cx="19.5" cy="5.5" r="1.8"/><path d="M6 17C8 9.5 12 6.5 17.8 6.2" stroke-dasharray="2 1.6" stroke-linecap="round"/><path d="M5.5 8.5c3 .5 5 2 6.5 4.5 1.3 2.2 3.5 3.6 6.5 4" stroke-linecap="round"/>',
     "fe-airmap": '<path d="M12 2.8c-1 0-1.6 1-1.6 2.4v3.2L3 12.6v2l7.4-2.2v4.3l-2.3 1.6v1.5l3.9-1.1 3.9 1.1v-1.5l-2.3-1.6v-4.3l7.4 2.2v-2l-7.4-4.2V5.2c0-1.4-.6-2.4-1.6-2.4z" stroke-linejoin="round"/>',
     "fe-rim": '<circle cx="12" cy="12" r="9"/><path d="M6.5 14.5c1.5-2 3-1 4.5-2.5s2-3.5 4-3" stroke-linecap="round"/><path d="M8 9.5l1 1M14.5 15l1 1" stroke-linecap="round"/><circle cx="15.5" cy="8" r="1"/>',
     "fe-bedford": '<path d="M3 14h18M3 17.5h18" stroke-linecap="round"/><path d="M7 6v8M12 6v8M17 6v8" stroke-linecap="round"/><path d="M5 6h14" stroke-linecap="round"/>',

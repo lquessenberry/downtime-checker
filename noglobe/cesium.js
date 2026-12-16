@@ -67,6 +67,8 @@ const state = {
   layers: {
     // FLAT EARTH category (flat-earth-boot.js): flat-only layers, off by default.
     seasons: false,
+    // GLOBAL AIRLINE ROUTES (flight-paths.js): flat-only layer, off by default.
+    "flight-paths": false,
     // FLAT EARTH historical tests (flat-earth-tests.js): flat-only layers, off by default.
     "fe-eratosthenes": false,
     "fe-bedford": false,
@@ -4071,6 +4073,7 @@ const LAYER_LABEL = {
   "fe-airmap": "1943 AIR MAP OF THE WORLD",
   "fe-rim": "ANTARCTIC RIM",
   "fe-ruler": "DISTANCE RULER",
+  "flight-paths": "GLOBAL AIRLINE ROUTES",
   board: "MESSAGE BOARD",
   "fe-eratosthenes": "ERATOSTHENES SHADOWS",
   "fe-bedford": "BEDFORD LEVEL",

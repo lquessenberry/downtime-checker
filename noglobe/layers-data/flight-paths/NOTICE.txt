@@ -1,0 +1,7 @@
+GLOBAL AIRLINE ROUTES — saved copy for globalstatus.app (also used by noglobe.app)
+
+Credit: WhatFliesWhere. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ . Dataset: flight-routes-airport-pairs-with-coordinates, version 2026.11, as of 2026-11-27, DOI 10.5281/zenodo.24612968. Dataset page: https://www.kaggle.com/datasets/whatflieswhere/flight-routes-airport-pairs-with-coordinates . WhatFliesWhere asks for a credit and a link to https://whatflieswhere.com/data/routes . This file merges both directions of an airport pair into one line, ranks airports by weekly departures, and stores great-circle samples.
+
+Contains information from OpenFlights, which is made available here under the Open Database License (ODbL): https://github.com/jpatokal/openflights — license https://opendatacommons.org/licenses/odbl/1-0/ . OpenFlights also places the database contents under the Database Contents License, https://opendatacommons.org/licenses/dbcl/1.0/ . Airline names are from the OpenFlights routes freeze (June 2014) and are labelled Airlines (OpenFlights, 2014). Because those names are included, this derived database is offered under the ODbL.
+
+Card text (no links): Scheduled nonstop routes as of Nov 27, 2026. WhatFliesWhere, CC BY 4.0. Airlines (OpenFlights, 2014), Open Database License (ODbL).
