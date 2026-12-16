@@ -159,3 +159,16 @@ html.ngb-board-open, html.ngb-board-open body { overflow: hidden; }
   .ngb-spotcard { bottom: 92px; }
   .ngb-toolbar .ngb-primary { flex: 0 0 auto; }
 }
+
+/* MESSAGE BOARD row icon tile turns the same green as the other layer icons while the layer is on
+   (Will, Dec 16 2026: uniform with the other layers, like Global Status). Off = default slate tile. */
+#welcome .welcome-row[data-welcome-layer="board"].on .welcome-icon,
+#welcome .welcome-row[data-welcome-layer="board"][aria-pressed="true"] .welcome-icon,
+#welcome .welcome-row[data-welcome-layer="board"].on:hover .welcome-icon,
+#welcome .welcome-row[data-welcome-layer="board"][aria-pressed="true"]:hover .welcome-icon,
+#welcome .welcome-row[data-welcome-layer="board"].on:focus-visible .welcome-icon,
+#welcome .welcome-row[data-welcome-layer="board"][aria-pressed="true"]:focus-visible .welcome-icon {
+  color: #fff;
+  background: #12b76a;
+  border-color: #0a5c38;
+}
