@@ -18,18 +18,18 @@
   <meta name="apple-mobile-web-app-title" content="No Globe" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css" />
-  <link rel="stylesheet" href="/cesium.css?v=ng20261216i" />
-  <link rel="stylesheet" href="/street-mapillary.css?v=ng20261216i" />
-  <link rel="stylesheet" href="/extra-layers.css?v=ng20261216i" />
-  <link rel="stylesheet" href="/flat-earth.css?v=ng20261216i" />
-  <link rel="stylesheet" href="/layer-labels.css?v=ng20261216i" />
-  <link rel="stylesheet" href="/noglobe.css?v=ng20261216i" />
-  <link rel="stylesheet" href="/board.css?v=ng20261216i" />
+  <link rel="stylesheet" href="/cesium.css?v=ng20261216l" />
+  <link rel="stylesheet" href="/street-mapillary.css?v=ng20261216l" />
+  <link rel="stylesheet" href="/extra-layers.css?v=ng20261216l" />
+  <link rel="stylesheet" href="/flat-earth.css?v=ng20261216l" />
+  <link rel="stylesheet" href="/layer-labels.css?v=ng20261216l" />
+  <link rel="stylesheet" href="/noglobe.css?v=ng20261216l" />
+  <link rel="stylesheet" href="/board.css?v=ng20261216l" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
   </script>
   <script src="/vendor/cesium/Cesium.js"></script>
-  <script src="/cesium-ion-config.js?v=ng20261216i"></script>
+  <script src="/cesium-ion-config.js?v=ng20261216l"></script>
 </head>
 <body>
   <header class="hud-top">
@@ -45,12 +45,14 @@
     </div>
     <button type="button" class="views-open" id="open-views" data-welcome-open aria-haspopup="dialog">QUICK VIEWS</button>
     <button type="button" class="views-open" id="copy-link" aria-label="Copy map link">COPY LINK</button>
+    <button type="button" class="views-open" id="open-resources" data-ng-resources aria-haspopup="dialog">RESOURCES &amp; ABOUT</button>
     <div class="clock" id="clock">00:00:00Z</div>
     <div class="mobile-nav">
       <button type="button" id="open-menu" aria-label="Reset map" title="Reset map" aria-pressed="false"><svg class="icon-layers" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4.5V9h-4.5"/></svg></button>
       <button type="button" id="open-categories" aria-label="Layers" title="Layers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.2" y="4.4" width="9.6" height="3.2" rx="1.05"/><rect x="5.6" y="10.4" width="12.8" height="3.2" rx="1.05"/><rect x="4" y="16.4" width="16" height="3.2" rx="1.05"/></svg></button>
       <button type="button" id="open-list" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>
       <button type="button" id="copy-link-mobile" aria-label="Copy map link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l1.9-1.9a5 5 0 0 0-7.1-7.1L10.8 5.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-1.9 1.9a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+      <button type="button" id="open-resources-mobile" data-ng-resources aria-haspopup="dialog" aria-label="Resources and about" title="Resources and about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg></button>
       <button type="button" id="open-views-mobile" data-welcome-open aria-haspopup="dialog" aria-label="Quick views" title="Quick views"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4"/></svg></button>
       <button type="button" id="reset-mobile" aria-label="Reset map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4.5V9h-4.5"/></svg></button>
     </div>
@@ -75,7 +77,7 @@
         <summary class="layer-group-head"><span>FLAT EARTH</span><em class="layer-group-count"></em></summary>
         <button type="button" class="layer" data-layer-toggle="flight-paths" data-flat-only="flight-paths" aria-pressed="false" title="Scheduled nonstop airline routes between airports, drawn on the flat earth disc. Lines only. Zoomed out, only routes that touch the busiest airports are drawn."><span class="layer-name"><span class="swatch flight-paths"></span> GLOBAL AIRLINE ROUTES</span><span class="layer-meta"><em data-count="flight-paths"></em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="seasons" data-flat-only="seasons" aria-pressed="false" title="Seasons on the Flat Earth disc: a year timeline with the daylight and darkness rings"><span class="layer-name"><span class="swatch seasons"></span> SEASONS</span><span class="layer-meta"><em data-count="seasons"></em><span class="switch" aria-hidden="true"></span></span></button>
-        <button type="button" class="layer" data-layer-toggle="fe-eratosthenes" data-flat-only="fe-eratosthenes" aria-pressed="false" title="Eratosthenes shadows: Sun angles at Syene and a second city at noon on the June solstice"><span class="layer-name"><span class="swatch fe-test"></span> ERATOSTHENES SHADOWS</span><span class="layer-meta"><em data-count="fe-eratosthenes"></em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-layer-toggle="fe-eratosthenes" data-flat-only="fe-eratosthenes" aria-pressed="false" title="Eratosthenes shadows: noon Sun angles and stick shadows in any two cities on any date"><span class="layer-name"><span class="swatch fe-test"></span> ERATOSTHENES SHADOWS</span><span class="layer-meta"><em data-count="fe-eratosthenes"></em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="fe-bedford" data-flat-only="fe-bedford" aria-pressed="false" title="Bedford Level: Rowbotham 1838 and Wallace 1870 on the 6-mile Old Bedford River"><span class="layer-name"><span class="swatch fe-test"></span> BEDFORD LEVEL</span><span class="layer-meta"><em data-count="fe-bedford"></em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="fe-polaris" data-flat-only="fe-polaris" aria-pressed="false" title="Polaris altitude at a tapped latitude, and where it drops below the horizon"><span class="layer-name"><span class="swatch fe-test"></span> POLARIS ALTITUDE</span><span class="layer-meta"><em data-count="fe-polaris"></em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="fe-south-flights" data-flat-only="fe-south-flights" aria-pressed="false" title="Southern flight times: scheduled nonstop routes and distances on the globe and the flat disc"><span class="layer-name"><span class="swatch fe-test"></span> SOUTHERN FLIGHT TIMES</span><span class="layer-meta"><em data-count="fe-south-flights"></em><span class="switch" aria-hidden="true"></span></span></button>
@@ -87,7 +89,11 @@
         <button type="button" class="layer" data-layer-toggle="fe-gleason" data-flat-only="fe-gleason" aria-pressed="false" title="Gleason's 1892 flat map of the world laid over the disc"><span class="layer-name"><span class="swatch fe-test"></span> GLEASON'S 1892 MAP</span><span class="layer-meta"><em data-count="fe-gleason"></em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="fe-airmap" data-flat-only="fe-airmap" aria-pressed="false" title="1943 Air Map of the World laid over the disc; tap a red airline line for its distances"><span class="layer-name"><span class="swatch fe-test"></span> 1943 AIR MAP OF THE WORLD</span><span class="layer-meta"><em data-count="fe-airmap"></em><span class="switch" aria-hidden="true"></span></span></button>
         <button type="button" class="layer" data-layer-toggle="fe-rim" data-flat-only="fe-rim" aria-pressed="false" title="Antarctic rim: the Antarctic coast and ice edge as the outer ring of the disc"><span class="layer-name"><span class="swatch fe-test"></span> ANTARCTIC RIM</span><span class="layer-meta"><em data-count="fe-rim"></em><span class="switch" aria-hidden="true"></span></span></button>
-        <button type="button" class="layer" data-layer-toggle="fe-ruler" data-flat-only="fe-ruler" aria-pressed="false" title="Distance ruler: tap two cities for the globe and flat-disc distances"><span class="layer-name"><span class="swatch fe-test"></span> DISTANCE RULER</span><span class="layer-meta"><em data-count="fe-ruler"></em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-layer-toggle="fe-ruler" data-flat-only="fe-ruler" aria-pressed="false" title="Distance ruler: two cities, or any two airports with the scheduled flight time and the speed each distance needs"><span class="layer-name"><span class="swatch fe-test"></span> DISTANCE RULER</span><span class="layer-meta"><em data-count="fe-ruler"></em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-layer-toggle="fe-sightline" data-flat-only="fe-sightline" aria-pressed="false" title="Line of sight over water: a light or laser and a target across water, a ship sailing away, heights and refraction"><span class="layer-name"><span class="swatch fe-test"></span> LINE OF SIGHT OVER WATER</span><span class="layer-meta"><em data-count="fe-sightline"></em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-layer-toggle="fe-eclipse" data-flat-only="fe-eclipse" aria-pressed="false" title="Lunar eclipse: NASA's 2021-2030 eclipses, the Moon running through Earth's shadow, and where each was visible"><span class="layer-name"><span class="swatch fe-test"></span> LUNAR ECLIPSE</span><span class="layer-meta"><em data-count="fe-eclipse"></em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-layer-toggle="fe-gyro" data-flat-only="fe-gyro" aria-pressed="false" title="Gyroscope: a running gyroscope with a time-speed control, drift at a picked latitude"><span class="layer-name"><span class="swatch fe-test"></span> GYROSCOPE</span><span class="layer-meta"><em data-count="fe-gyro"></em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer" data-layer-toggle="fe-balloon" data-flat-only="fe-balloon" aria-pressed="false" title="Balloons and GPS: balloon altitude, horizon distance, dip and the horizon's bend in a camera; GPS satellite coverage"><span class="layer-name"><span class="swatch fe-test"></span> BALLOONS &amp; GPS</span><span class="layer-meta"><em data-count="fe-balloon"></em><span class="switch" aria-hidden="true"></span></span></button>
       </details>
       <details class="layer-group" id="group-board" data-layer-group="board" open>
         <summary class="layer-group-head"><span>MESSAGE BOARD</span><em class="layer-group-count"></em></summary>
@@ -554,27 +560,28 @@
   </div>
 
 
-  <script src="/geocoder.js?v=ng20261216i"></script>
+  <script src="/geocoder.js?v=ng20261216l"></script>
 
 
-  <script src="/nearby.js?v=ng20261216i"></script>
+  <script src="/nearby.js?v=ng20261216l"></script>
 
 
-  <script src="/scope.js?v=ng20261216i"></script>
+  <script src="/scope.js?v=ng20261216l"></script>
 
 
-  <script src="/map-link.js?v=ng20261216i"></script>
+  <script src="/map-link.js?v=ng20261216l"></script>
 
 
-  <script src="/welcome.js?v=ng20261216k"></script>
-  <script src="/measure.js?v=ng20261216i"></script>
-  <script src="/flat-earth-boot.js?v=ng20261216i"></script>
-  <script src="/street.js?v=ng20261216i"></script>
-  <script src="/cesium.js?v=ng20261216j"></script>
-  <script src="/noglobe.js?v=ng20261216i"></script>
-  <script src="/board.js?v=ng20261216i"></script>
+  <script src="/welcome.js?v=ng20261216l"></script>
+  <script src="/measure.js?v=ng20261216l"></script>
+  <script src="/flat-earth-boot.js?v=ng20261216l"></script>
+  <script src="/street.js?v=ng20261216l"></script>
+  <script src="/cesium.js?v=ng20261216l"></script>
+  <script src="/noglobe.js?v=ng20261216l"></script>
+  <script src="/board.js?v=ng20261216l"></script>
   <!-- GLOBAL AIRLINE ROUTES (flight-paths.js): copied from Global Status; registers the flat-only layer. -->
-  <script src="/flight-paths.js?v=ng20261216j"></script>
-  <script src="/layer-sort.js?v=ng20261216i"></script>
+  <script src="/flight-paths.js?v=ng20261216l"></script>
+  <script src="/layer-sort.js?v=ng20261216l"></script>
+  <script src="/resources.js?v=ng20261216l"></script>
 </body>
 </html>
