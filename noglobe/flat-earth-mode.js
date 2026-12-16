@@ -163,6 +163,21 @@
     var ctl = S.viewer.scene.screenSpaceCameraController, lim = Math.max(maxW, maxW / Math.max(aspect, 1e-3));
     if (Math.abs(ctl.maximumZoomDistance - lim) > 1) ctl.maximumZoomDistance = lim;
     if (ctl.minimumZoomDistance < 50) ctl.minimumZoomDistance = 50;
+    // Desktop wheel zoom-out (Will, Dec 16 2026). Cesium's 2D zoom also caps the view width at
+    // camera._maxCoord.x (the disc radius) times camera.maximumZoomFactor (1.5), so the widest
+    // wheel view was 3 disc radii across. On a landscape screen that is shorter than the disc,
+    // so the rim was cut off top and bottom (worse on a widescreen) and the wheel could never
+    // get back to the whole disc the page opens on. Raise the factor so the wheel stops at the
+    // same whole-disc view as the zoom slider OUT end (fullWidth). Phones are left as they were
+    // (portrait screens use the height cap, and touch screens keep the stock factor).
+    var base = typeof S.zoomFactor0 === "number" ? S.zoomFactor0 : 1.5, want = base;
+    if (aspect > 1 && !coarsePointer() && cam._maxCoord && cam._maxCoord.x > 0) {
+      want = Math.max(base, fullWidth() / 2 / cam._maxCoord.x);
+    }
+    if (cam.maximumZoomFactor !== want) cam.maximumZoomFactor = want;
+  }
+  function coarsePointer() {
+    try { return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch (e) { return false; }
   }
   // Entering FLAT from 2D passes through 3D in the same frame (morphTo3D(0), then the
   // instant 2D morph), so billboard and point collections never see a mode change and
@@ -1177,6 +1192,7 @@
       // Right-drag turns the disc here (it zooms on the stock 2D map).
       scene.screenSpaceCameraController.zoomEventTypes = [C.CameraEventType.WHEEL, C.CameraEventType.PINCH];
       S.saved.minZoom = scene.screenSpaceCameraController.minimumZoomDistance;
+      S.zoomFactor0 = typeof v.camera.maximumZoomFactor === "number" ? v.camera.maximumZoomFactor : 1.5;
       scene.globe.show = false; // the stock globe tiles are plate carree; the disc replaces them
       S.layer = scene.primitives.add(new C.PrimitiveCollection());
       S.layer.__gsFlatOwn = true;
@@ -1223,6 +1239,7 @@
       if (typeof S.saved.maxZoom === "number") ctl.maximumZoomDistance = S.saved.maxZoom;
       if (typeof S.saved.minZoom === "number") ctl.minimumZoomDistance = S.saved.minZoom;
       if (S.saved.zoomTypes) ctl.zoomEventTypes = S.saved.zoomTypes;
+      if (typeof S.zoomFactor0 === "number") v.camera.maximumZoomFactor = S.zoomFactor0;
       v.camera._gsDiscHeading = 0;
       FE().setMode(v, "3d");
       S.tiles = false; // FlatEarth.setMode released the tile session (FlatEarthTiles.destroy)
