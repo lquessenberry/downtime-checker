@@ -611,6 +611,12 @@
       }).join("") + "</div>";
     // No Globe: only the FLAT EARTH category, opened. No regions, simulators or grid tester.
     list.innerHTML = filter +
+      // MESSAGE BOARD (board.js): one switch for everyone's topic pins.
+      '<p class="welcome-section">MESSAGE BOARD</p><div class="welcome-cats">' +
+      '<button type="button" class="welcome-row welcome-sim-layer" data-welcome-preset="board" data-welcome-layer="board" aria-pressed="false">' +
+      '<span class="welcome-icon">' + svg('<path d="M4 5.5h16v10H10l-4.5 3.8V15.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>') + "</span>" +
+      '<span class="welcome-text"><strong>MESSAGE BOARD</strong><em>Discussion pins from everyone. Tap the map to start a topic at that spot.</em></span>' +
+      '<span class="switch" aria-hidden="true"></span></button></div>' +
       '<p class="welcome-section">FLAT EARTH LAYERS</p><div class="welcome-cats">' +
       cats.filter(function (p) { return p.id === "flat-earth"; }).map(cat).join("") + "</div>";
     var feToggle = list.querySelector('[data-welcome-toggle="flat-earth"]');
