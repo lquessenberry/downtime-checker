@@ -157,6 +157,9 @@ def build_layers(site, layers):
     if os.path.isdir(dest):
         shutil.rmtree(dest)
     shutil.copytree(SRC, dest, ignore=ignore)
+    # Bigfoot sighting stories (GS-213) ship only with the Bigfoot site.
+    if folder not in BOARD_SITES:
+        shutil.rmtree(os.path.join(dest, "layers-data", "bigfoot-stories"), ignore_errors=True)
     # The domain sites keep their welcome.js exactly as before the ALL FLAT EARTH
     # master switch was removed from globalstatus.app (Will, Dec 16 2026).
     patch_file(os.path.join(dest, "welcome.js"), [

@@ -16,6 +16,19 @@
   const SIZE = 18;
   const UFO_PAGE = "https://theuapatlas.com/api/export?format=json&from=2020&to=2026&limit=10000&offset=";
   const BIGFOOT_PAGE = "https://services6.arcgis.com/8EDwePodEaNuHsLR/arcgis/rest/services/Bigfoot_Sightings_Cumulative_Final/FeatureServer/0/query?where=1%3D1&outFields=Join_%2CField3%2CType%2CComments&returnGeometry=true&orderByFields=FID&f=geojson&resultRecordCount=2000&resultOffset=";
+  // Sighting stories (GS-213): our own short write-ups of each report, shipped as static files on
+  // this site. index.json (place, class, has-story per pin ID) loads with the pins; the story text
+  // loads in small chunks only when a card opens. Bump STORY_V whenever the files change.
+  const STORY_V = "bs20261217a";
+  const STORY_BASE = "/layers-data/bigfoot-stories/";
+  const STORY_CHUNK = 100;
+  const storyChunks = {};
+  let storyIndex = null;
+  const CLASS_TEXT = {
+    A: "Class A: a clear sighting",
+    B: "Class B: heard, or seen unclearly",
+    C: "Class C: a second-hand report",
+  };
   const META = {
     ufo: {
       label: "UFO SIGHTINGS",
@@ -207,8 +220,28 @@
     return items;
   }
 
+  async function loadBigfootIndex() {
+    if (storyIndex) return storyIndex;
+    try {
+      const body = await getJson(STORY_BASE + "index.json?v=" + STORY_V);
+      storyIndex = body && body.pins ? body : { places: [], pins: {} };
+    } catch (error) {
+      storyIndex = { places: [], pins: {} };
+    }
+    return storyIndex;
+  }
+
+  function bigfootType(value) {
+    const text = titleCase(value);
+    if (!text || /^no defined type$/i.test(text)) return "Report";
+    if (/^track sign$/i.test(text)) return "Tracks or sign";
+    if (/^audible$/i.test(text)) return "Sounds heard";
+    return text;
+  }
+
   async function loadBigfoot(token) {
     const items = [];
+    const indexReady = loadBigfootIndex();
     let offset = 0;
     for (let page = 0; page < 12; page += 1) {
       const body = await getJson(BIGFOOT_PAGE + offset);
@@ -221,17 +254,19 @@
         const lon = Number(coords && coords[0]);
         const lat = Number(coords && coords[1]);
         if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
-        const kind = titleCase(props.Type) || "Report";
+        const kind = bigfootType(props.Type);
         const note = plain(props.Comments).slice(0, 280);
         items.push({
           paranormal: true,
           layer: "bigfoot",
           kind: META.bigfoot.kind,
           name: kind,
+          typeText: kind,
           lat: lat,
           lon: lon,
           when: whenText(props.Field3),
           place: plain(props.Join_),
+          bfId: plain(props.Join_),
           note: note,
           credit: "BigfootMap.com public sightings layer.",
         });
@@ -239,7 +274,95 @@
       offset += features.length;
       if (features.length < 2000) break;
     }
+    if (token !== st.bigfoot.token) return null;
+    const index = await indexReady;
+    if (token !== st.bigfoot.token) return null;
+    for (const item of items) {
+      const row = index.pins[item.bfId];
+      if (!row) continue;
+      const where = index.places[row[0]] || "";
+      if (where) {
+        item.name = item.typeText + " · " + where;
+        item.where = where;
+      }
+      item.cls = row[1] || "";
+      item.hasStory = Boolean(row[2]);
+      item.when = row[3] || "";
+    }
     return items;
+  }
+
+  function storyChunkId(bfId) {
+    const n = parseInt(String(bfId || "").replace(/\D+/g, ""), 10);
+    return Number.isFinite(n) ? Math.floor(n / STORY_CHUNK) : -1;
+  }
+
+  function fillStory(bfId) {
+    const chunk = storyChunks[storyChunkId(bfId)];
+    if (!chunk || chunk.loading) return;
+    for (const el of document.querySelectorAll("[data-bf-story]")) {
+      if (el.getAttribute("data-bf-story") !== bfId) continue;
+      const row = chunk.data && chunk.data[bfId];
+      if (row && row[0]) {
+        el.textContent = row[0];
+        const credit = el.parentNode && el.parentNode.querySelector("[data-bf-credit]");
+        if (credit && row[1]) credit.textContent = "Source: " + row[1];
+      } else {
+        el.textContent = "The story for this report could not be loaded.";
+      }
+    }
+  }
+
+  function loadStory(bfId) {
+    const id = storyChunkId(bfId);
+    if (id < 0) return;
+    if (storyChunks[id]) {
+      if (!storyChunks[id].loading) later(() => fillStory(bfId));
+      else storyChunks[id].waiting.push(bfId);
+      return;
+    }
+    const entry = { loading: true, data: null, waiting: [bfId] };
+    storyChunks[id] = entry;
+    let failed = false;
+    getJson(STORY_BASE + "s" + id + ".json?v=" + STORY_V).then((body) => {
+      entry.data = body || {};
+    }).catch(() => {
+      entry.data = {};
+      failed = true;
+    }).finally(() => {
+      entry.loading = false;
+      for (const waiting of entry.waiting) fillStory(waiting);
+      // A failed chunk is fetched again the next time a card from it opens.
+      if (failed) delete storyChunks[id];
+    });
+  }
+
+  function storyText(bfId) {
+    const chunk = storyChunks[storyChunkId(bfId)];
+    const row = chunk && !chunk.loading && chunk.data ? chunk.data[bfId] : null;
+    return row || null;
+  }
+
+  // BIGFOOT SIGHTINGS card: readable title (type + county, state) is the headline (item.name);
+  // date, class, the story (fetched on open), a source credit line, and the pin ID kept small.
+  function bigfootHtml(item, opts) {
+    const small = (text) => '<span style="font-size:0.85em;opacity:0.75">' + esc(text) + "</span>";
+    const parts = [];
+    parts.push(esc("Date: " + (item.when || "unknown")));
+    if (item.cls && CLASS_TEXT[item.cls]) parts.push(esc(CLASS_TEXT[item.cls]));
+    let html = parts.map((line) => "<br>" + line).join("");
+    const list = Boolean(opts && opts.list);
+    if (item.hasStory && !list) {
+      const row = storyText(item.bfId);
+      const text = row && row[0] ? row[0] : "Loading the story…";
+      html += '<div class="bf-story" data-bf-story="' + esc(item.bfId) + '" style="margin:8px 0 6px;line-height:1.45;white-space:normal">' + esc(text) + "</div>";
+      html += '<div data-bf-credit style="font-size:0.85em;opacity:0.75">' + esc(row && row[1] ? "Source: " + row[1] : "Source: loading…") + "</div>";
+      if (!row) loadStory(item.bfId);
+    } else if (item.note) {
+      html += "<br>" + esc(item.note);
+    }
+    html += "<br>" + small("Location approximate · Pin " + (item.bfId || "") + " · " + item.credit);
+    return html;
   }
 
   function hidePopup(key) {
@@ -295,6 +418,7 @@
 
   function popupHtml(item, opts) {
     if (!(opts && opts.list)) lastShown = item;
+    if (item.layer === "bigfoot") return bigfootHtml(item, opts);
     const lines = [];
     if (item.when) lines.push(item.when);
     if (item.shape) lines.push("Shape: " + item.shape);
