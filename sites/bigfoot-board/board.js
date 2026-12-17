@@ -623,7 +623,7 @@
       for (var j = 0; j < picks.length; j++) {
         var o = picks[j] && picks[j].id;
         if (o instanceof C.Entity && !o._ngbTemp && (o.billboard || o.point || o.label)) return; // another layer's pin
-        if (o && o.paranormal) return; // a BIGFOOT SIGHTINGS pin (paranormal.js opens its card)
+        if (o && (o.paranormal || o.cryptid)) return; // a BIGFOOT SIGHTINGS or world creature pin (paranormal.js / cryptids.js opens its card)
       }
       var ll = lonLatAt(click.position);
       if (!ll) return;
@@ -800,7 +800,7 @@
   }
 
   // ---------------------------------------------------------------- layer row icons
-  // LAYERS picker rows for BIGFOOT SIGHTINGS and MESSAGE BOARD get an icon tile that turns green
+  // LAYERS picker rows for BIGFOOT SIGHTINGS, MESSAGE BOARD and the world creature layers get an icon tile that turns green
   // while the layer is on and slate when it is off, like the Global Status layer icons (Will, Dec 16 2026).
   var ROW_ICONS = {
     "bigfoot sightings": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 21.5c-2.8 0-3.9-2.6-3.4-5.8.5-3.3 1.7-6.2 4.1-6.2 2.3 0 3 2.7 2.7 5.6-.3 3.4-.9 6.4-3.4 6.4z"/><circle cx="7.4" cy="6.8" r="1.3"/><circle cx="10.3" cy="5" r="1.4"/><circle cx="13.3" cy="5.7" r="1.2"/><circle cx="15.4" cy="7.8" r="1"/><circle cx="16.4" cy="10.4" r=".8"/></svg>',
@@ -816,6 +816,8 @@
       var b = rows[i];
       if (b.querySelector(".bf-row-icon")) continue;
       var svg = ROW_ICONS[rowName(b)];
+      // World creature layers (cryptids.js): the same Bigfoot icon tile (Will, Dec 16 2026).
+      if (!svg && /^cr[a-z]+$/.test(b.getAttribute("data-welcome-layer") || "")) svg = ROW_ICONS["bigfoot sightings"];
       if (!svg) continue;
       var ic = make("span", "welcome-icon bf-row-icon");
       ic.innerHTML = svg;
