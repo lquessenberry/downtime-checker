@@ -257,8 +257,80 @@
     }
   }
 
+  // LAYERS list icons (Will, Dec 16 2026, 10:01 PM CT): every creature row shows the Bigfoot figure
+  // in that creature's colour while the layer is off, and turns green while it is on.
+  const ROW_SEL = ".rail [data-layer-toggle], #welcome [data-welcome-layer]";
+  function decorateRows() {
+    const rows = document.querySelectorAll(ROW_SEL);
+    for (let i = 0; i < rows.length; i += 1) {
+      const b = rows[i];
+      const key = b.getAttribute("data-layer-toggle") || b.getAttribute("data-welcome-layer") || "";
+      if (KEYS.indexOf(key) < 0 || b.querySelector(".cr-row-icon")) continue;
+      const ic = document.createElement("span");
+      ic.className = "cr-row-icon " + key;
+      ic.setAttribute("aria-hidden", "true");
+      const tile = b.querySelector(".bf-row-icon");
+      if (tile) {
+        // globalbigfootsightings.app picker: the figure sits inside the existing icon tile.
+        tile.textContent = "";
+        tile.classList.add("cr-tile");
+        tile.appendChild(ic);
+        continue;
+      }
+      const sw = b.querySelector(".swatch");
+      if (sw) { sw.replaceWith(ic); continue; }
+      const name = b.querySelector(".layer-name, .welcome-layer-name");
+      if (name) name.insertBefore(ic, name.firstChild);
+      else b.insertBefore(ic, b.firstChild);
+    }
+  }
+  let decoQueued = false;
+  function watchRows() {
+    decorateRows();
+    if (typeof MutationObserver !== "function") return;
+    new MutationObserver(() => {
+      if (decoQueued) return;
+      decoQueued = true;
+      (root.requestAnimationFrame || root.setTimeout)(() => { decoQueued = false; decorateRows(); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Draggable creature cards (GS-212): cesium.js re-places the shared #selected card on
+  // every frame (placeUsPopCard -> clearUsPopAnchorStyle) and clears its inline
+  // left/top/right/bottom unless it is the US population card. That wiped the position
+  // drag-popups.js had just set, so the card never moved. While the card has been moved
+  // by the visitor (gsa-dragged / gsa-dragging), put the dragged inline position back
+  // whenever something clears it. Only runs on sites that load this file
+  // (globalstatus.app and globalbigfootsightings.app).
+  const DRAG_PROPS = ["position", "left", "top", "right", "bottom", "margin", "width", "transform"];
+  let dragSnap = null;
+  let dragSnapClass = "";
+  function guardDraggedCard() {
+    const box = document.getElementById("selected");
+    if (!box || box._crDragGuard) return;
+    box._crDragGuard = true;
+    const dragged = () => box.classList.contains("gsa-dragged") || box.classList.contains("gsa-dragging");
+    const check = () => {
+      if (box.hidden || !dragged()) { dragSnap = null; dragSnapClass = ""; return; }
+      const st = box.style;
+      if (st.getPropertyValue("left") || st.getPropertyValue("top")) {
+        dragSnap = DRAG_PROPS.map((n) => [n, st.getPropertyValue(n), st.getPropertyPriority(n)]);
+        dragSnapClass = box.className;
+        return;
+      }
+      // Content replaced (another pin opened): let the new card start in its normal spot.
+      if (!dragSnap || box.className !== dragSnapClass) { dragSnap = null; return; }
+      for (const [n, v, prio] of dragSnap) if (v) st.setProperty(n, v, prio);
+    };
+    new MutationObserver(check).observe(box, { attributes: true, attributeFilter: ["style", "class", "hidden"] });
+    const body = document.getElementById("selected-body");
+    if (body) new MutationObserver(check).observe(body, { childList: true, subtree: true, characterData: true });
+  }
+
   function init(options) {
     ctx = options;
+    guardDraggedCard();
+    watchRows();
     initAt = root.performance && root.performance.now ? root.performance.now() : Date.now();
     const v = viewer();
     if (v && v.scene && v.scene.preRender) v.scene.preRender.addEventListener(frame);
