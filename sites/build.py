@@ -44,8 +44,13 @@ BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-ad
 CRYPTID_SITES = {"globalbigfootsightings"}
 # globalbigfootsightings only (Will, Dec 16 2026, 9:19-9:27 PM CT): opening splash from his video (no sound);
 # the text from his "Do You Believe?" image fades in over the end of the video (sites/bigfoot-splash/).
-SPLASH_SITES = {"globalbigfootsightings"}
-SPLASH_DIR = os.path.join(OUT, "bigfoot-splash")
+# globalsims only (Will, Dec 17 2026, 7:08 AM CT): opening splash from his video (no sound), no text
+# overlay because the video has its own title (sites/sims-splash/).
+SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash"}
+SPLASH_NOTE = {
+    "globalbigfootsightings": 'Opening splash (Will\'s video, text from his "Do You Believe?" image fading in at the end, no sound)',
+    "globalsims": "Opening splash (Will\'s video, no sound)",
+}
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
 
@@ -295,15 +300,16 @@ def drop_feed_panel(dest):
 def add_splash(site, dest):
     """Opening video splash, for SPLASH_SITES only (globalstatus/ and the other sites are untouched)."""
     v = site["v"]
+    splash_dir = os.path.join(OUT, SPLASH_SITES[site["folder"]])
     out = os.path.join(dest, "assets", "splash")
     os.makedirs(out, exist_ok=True)
-    for name in sorted(os.listdir(os.path.join(SPLASH_DIR, "assets", "splash"))):
-        shutil.copyfile(os.path.join(SPLASH_DIR, "assets", "splash", name), os.path.join(out, name))
-    shutil.copyfile(os.path.join(SPLASH_DIR, "splash.js"), os.path.join(dest, "splash.js"))
+    for name in sorted(os.listdir(os.path.join(splash_dir, "assets", "splash"))):
+        shutil.copyfile(os.path.join(splash_dir, "assets", "splash", name), os.path.join(out, name))
+    shutil.copyfile(os.path.join(splash_dir, "splash.js"), os.path.join(dest, "splash.js"))
     page_path = os.path.join(dest, "index.html")
     with open(page_path, encoding="utf-8") as fh:
         page = fh.read()
-    tag = ('<body>\n  <!-- Opening splash (Will\'s video, text from his "Do You Believe?" image fading in at the end, no sound); '
+    tag = ('<body>\n  <!-- ' + SPLASH_NOTE[site["folder"]] + '; '
            'splash.js shows it once per session and never blocks the site. -->\n'
            '  <script src="/splash.js?v=%s"></script>\n' % v)
     page = replace_once(page, "<body>\n", tag, "body start")
