@@ -193,6 +193,8 @@ def build_layers(site, layers):
         drop_cryptids(dest)
     if folder in BOARD_SITES:
         add_board(site, dest)
+    if folder in BOARD_SITES:
+        drop_feed_panel(dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -254,6 +256,41 @@ def drop_cryptids(dest):
                         '<span class="swatch bigfoot"></span> BIGFOOT SIGHTINGS</span>', "keep old bigfoot label")])
     patch_file(os.path.join(dest, "cesium.js"), [('  bigfoot: "BIGFOOT",\n', '  bigfoot: "BIGFOOT SIGHTINGS",\n', "keep old bigfoot label js")])
     patch_file(os.path.join(dest, "paranormal.js"), [('      kind: "BIGFOOT",\n', '      kind: "BIGFOOT SIGHTINGS",\n', "keep old bigfoot card")])
+
+def drop_feed_panel(dest):
+    """globalbigfootsightings only (Will, Dec 16 2026, 10:54 PM CT): no live-feed panel (POWER OUTAGES /
+    SCANNERS / TRACKER / HUNGER / EMERGENCIES / AIRCRAFT list) and no LIST button that opens it, on desktop
+    or phone. The hidden LIVE RETURNS pane stays in an empty, never-opened .feed-col for the grid code.
+    The bottom Bigfoot ticker is untouched. globalstatus/ and the other sites are not changed."""
+    path = os.path.join(dest, "index.html")
+    page = open(path, encoding="utf-8").read()
+    a = page.find('  <aside class="feed-col">\n')
+    b = page.find("\n  </aside>\n", a)
+    if a < 0 or b < 0 or page.count('<aside class="feed-col">') != 1:
+        raise SystemExit("feed panel not found")
+    block = page[a:b]
+    r0 = block.find('    <div id="returns-pane" hidden>\n')
+    if r0 < 0:
+        raise SystemExit("returns pane not found in feed panel")
+    page = page[:a] + '  <aside class="feed-col" hidden>\n' + block[r0:] + page[b:]
+    btn = ('      <button type="button" id="open-list" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true">'
+           '<path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>\n')
+    page = replace_once(page, btn, "", "list button")
+    open(path, "w", encoding="utf-8").write(page)
+    # cesium.js wires the removed panel's controls directly; guard those lines for this site only,
+    # and do not load the panel's feeds (outages, hunger, scanners, tracker) at start.
+    patch_file(os.path.join(dest, "cesium.js"), [
+        ('  feed.classList.toggle("is-open", openList);', '  if (feed) feed.classList.toggle("is-open", openList);', "panel feed guard"),
+        ('  document.getElementById("close-list").addEventListener(', '  (document.getElementById("close-list") || document.createElement("button")).addEventListener(', "close-list guard"),
+        ('  document.getElementById("open-list").addEventListener("click", () => {\n    const open = document.querySelector(".feed-col").classList.contains("is-open");',
+         '  (document.getElementById("open-list") || document.createElement("button")).addEventListener("click", () => {\n    const open = Boolean(document.querySelector(".feed-col")) && document.querySelector(".feed-col").classList.contains("is-open");', "open-list guard"),
+        ('  document.getElementById("outage-filter").addEventListener(', '  (document.getElementById("outage-filter") || document.createElement("input")).addEventListener(', "outage filter guard"),
+        ('  document.getElementById("hunger-filter").addEventListener(', '  (document.getElementById("hunger-filter") || document.createElement("input")).addEventListener(', "hunger filter guard"),
+        ('  document.getElementById("stream-filter").addEventListener(', '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
+        ('  document.getElementById("conflict-filter").addEventListener(', '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
+        ('      loadOutages(),\n      loadHunger(),\n      loadStreams(),\n      loadConflicts(),\n', '', "startup feed loads"),
+    ])
+
 
 def add_splash(site, dest):
     """Opening video splash, for SPLASH_SITES only (globalstatus/ and the other sites are untouched)."""
