@@ -127,3 +127,74 @@
   else watchWelcome();
   window.addEventListener("resize", function () { setTimeout(reframeIfWhole, 150); });
 })();
+
+/* Dec 17, 2026 (Will, GS-217): wheel and pinch zoom stretched the flat disc instead of
+ * zooming it. To sit the disc right of the docked LAYERS list (Dec 16 layout), the view is
+ * moved sideways by shifting the 2D frustum left/right, so left is no longer -right.
+ * Cesium's 2D zoom (Camera.zoomIn / zoomOut) assumes a centred frustum: it shrinks left and
+ * right by the same amount but rebuilds top/bottom from the new right alone, so the height
+ * changed faster than the width and the disc stretched; once right crossed 0 it could jump
+ * to the closest zoom. (Desktop wheel, and pinch on landscape phones/tablets wider than
+ * 800px where the list docks.) While the flat view is off-centre, centre the frustum for
+ * Cesium's own zoom, then put the same sideways offset back in proportion to the new width,
+ * so Cesium's zoom step and limits are kept and the disc stays round.
+ */
+(function () {
+  "use strict";
+  var tries = 0;
+  function isFlat2D(cam) {
+    try {
+      var M = window.GsaFlatEarth;
+      return !!(M && M.isActive && M.isActive() && window.Cesium && cam._mode === Cesium.SceneMode.SCENE2D &&
+        cam.frustum && cam.frustum.right !== undefined && cam.frustum instanceof Cesium.OrthographicOffCenterFrustum);
+    } catch (e) { return false; }
+  }
+  function wrapZoom(cam, name) {
+    var orig = cam[name];
+    if (typeof orig !== "function" || orig._ngZoom) return;
+    var wrapped = function () {
+      var f = cam.frustum;
+      if (!isFlat2D(cam)) return orig.apply(this, arguments);
+      var cx = (f.left + f.right) / 2, cy = (f.top + f.bottom) / 2;
+      var w0 = f.right - f.left;
+      if ((cx === 0 && cy === 0) || !(w0 > 0)) return orig.apply(this, arguments);
+      f.left -= cx; f.right -= cx; f.top -= cy; f.bottom -= cy;
+      var out = orig.apply(this, arguments);
+      var w1 = f.right - f.left;
+      var k = w1 > 0 ? w1 / w0 : 1;
+      var dx = cx * k, dy = cy * k;
+      f.left += dx; f.right += dx; f.top += dy; f.bottom += dy;
+      return out;
+    };
+    wrapped._ngZoom = true;
+    cam[name] = wrapped;
+  }
+  // Safety net: keep the view's width/height ratio equal to the canvas ratio.
+  function fixAspect(scene) {
+    try {
+      var cam = scene.camera;
+      if (!isFlat2D(cam)) return;
+      var f = cam.frustum;
+      var w = f.right - f.left, h = f.top - f.bottom;
+      if (!(w > 0) || !(h > 0)) return;
+      var canvas = scene.canvas, cw = canvas.clientWidth, ch = canvas.clientHeight;
+      if (!(cw > 0) || !(ch > 0)) return;
+      var want = cw / ch;
+      if (Math.abs(w / h - want) <= want * 1e-6) return;
+      var nh = w / want, mid = (f.top + f.bottom) / 2;
+      f.top = mid + nh / 2;
+      f.bottom = mid - nh / 2;
+    } catch (e) { /* leave the view as it is */ }
+  }
+  function hook() {
+    var M = window.GsaFlatEarth;
+    var v = M && M.viewer && M.viewer();
+    if (!v || !v.scene) { if (++tries < 600) setTimeout(hook, 100); return; }
+    wrapZoom(v.scene.camera, "zoomIn");
+    wrapZoom(v.scene.camera, "zoomOut");
+    v.scene.preRender.addEventListener(function () { fixAspect(v.scene); });
+    v.scene.requestRender();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook);
+  else hook();
+})();
