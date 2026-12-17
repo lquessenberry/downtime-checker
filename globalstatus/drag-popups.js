@@ -10,7 +10,7 @@
   var SELECTOR = [
     ".gs-fet", "#gsa-seasons", "#gs-airmap-box", ".fp-card", ".fp-detail",
     "[data-map-popup]", ".selected", ".level-panel", ".view-settings", ".scope-menu",
-    ".ngb-pincard", ".ng-res-box", ".traffic-dock"
+    ".ngb-pincard", ".ngb-spotcard", ".ng-res-box", ".traffic-dock"
   ].join(",");
   var EXCLUDE = ".welcome, .welcome-card, .rail, .feed-col, #ng-splash, #boot-splash, .stage, body, html";
   var INTERACTIVE = "button, a, input, select, textarea, label, summary, option, [role=button], [role=slider], [role=tab], [contenteditable=true], video, audio";
@@ -172,7 +172,7 @@
     });
     var st = document.createElement("style");
     st.id = "gsa-drag-popups-css";
-    st.textContent = ".gs-fet-head,.gs-fet .gs-fet-title,.gs-seas,.ngb-pc-head,.gs-amb-head,.ac-top,.view-head,[data-map-popup] h2{touch-action:none}" +
+    st.textContent = ".gs-fet-head,.gs-fet .gs-fet-title,.gs-seas,.ngb-pc-head,.ngb-spotcard,.gs-amb-head,.ac-top,.view-head,[data-map-popup] h2{touch-action:none}" +
       ".gsa-dragging{user-select:none!important;-webkit-user-select:none!important;transition:none!important}";
     document.head.appendChild(st);
     schedule();
