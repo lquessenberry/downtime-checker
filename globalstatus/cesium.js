@@ -4182,7 +4182,7 @@ const LAYER_LABEL = {
   militialocal: "LOCAL GROUPS",
   militiainactive: "INACTIVE GROUPS",
   ufo: "UFO SIGHTINGS",
-  bigfoot: "BIGFOOT SIGHTINGS",
+  bigfoot: "BIGFOOT",
   uspop: "UNITED STATES",
   worldpop: "GLOBAL",
 };

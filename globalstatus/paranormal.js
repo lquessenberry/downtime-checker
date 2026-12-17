@@ -25,7 +25,7 @@
     },
     bigfoot: {
       label: "BIGFOOT SIGHTINGS",
-      kind: "BIGFOOT SIGHTINGS",
+      kind: "BIGFOOT",
       color: "#c4a574",
       credit: "Sightings from the public BigfootMap.com layer. A pin is a report, not a confirmed animal.",
     },

@@ -803,7 +803,7 @@
   // LAYERS picker rows for BIGFOOT SIGHTINGS, MESSAGE BOARD and the world creature layers get an icon tile that turns green
   // while the layer is on and slate when it is off, like the Global Status layer icons (Will, Dec 16 2026).
   var ROW_ICONS = {
-    "bigfoot sightings": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 21.5c-2.8 0-3.9-2.6-3.4-5.8.5-3.3 1.7-6.2 4.1-6.2 2.3 0 3 2.7 2.7 5.6-.3 3.4-.9 6.4-3.4 6.4z"/><circle cx="7.4" cy="6.8" r="1.3"/><circle cx="10.3" cy="5" r="1.4"/><circle cx="13.3" cy="5.7" r="1.2"/><circle cx="15.4" cy="7.8" r="1"/><circle cx="16.4" cy="10.4" r=".8"/></svg>',
+    "bigfoot": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 21.5c-2.8 0-3.9-2.6-3.4-5.8.5-3.3 1.7-6.2 4.1-6.2 2.3 0 3 2.7 2.7 5.6-.3 3.4-.9 6.4-3.4 6.4z"/><circle cx="7.4" cy="6.8" r="1.3"/><circle cx="10.3" cy="5" r="1.4"/><circle cx="13.3" cy="5.7" r="1.2"/><circle cx="15.4" cy="7.8" r="1"/><circle cx="16.4" cy="10.4" r=".8"/></svg>',
     "message board": ICON_BUBBLE
   };
   function rowName(b) {

@@ -32,7 +32,7 @@ TICKER_SITES = {"quietearth"}
 # globalbigfootsightings: no PARANORMAL category, the BIGFOOT SIGHTINGS row sits directly
 # in the LAYERS list, and it is ON when the site opens (Will, Dec 15 2026).
 FLAT_SITES = {"globalbigfootsightings"}
-DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT SIGHTINGS"]}
+DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT"]}
 # globalbigfootsightings only (Will, Dec 16 2026): the noglobe.app MESSAGE BOARD (files in
 # sites/bigfoot-board/, data in /home/<user>/bigfoot-board/ outside the web root, never noglobe-board/)
 # and BIGFOOT SIGHTINGS pins drawn as the Bigfoot figure instead of round dots.
@@ -248,6 +248,13 @@ def drop_cryptids(dest):
         raise SystemExit("cryptid code left in cesium.js")
     with open(os.path.join(dest, "cesium.js"), "w", encoding="utf-8") as fh:
         fh.write(js2)
+    # The BIGFOOT SIGHTINGS -> BIGFOOT rename (Will, Dec 16 2026, 9:58 PM CT) is only for
+    # globalstatus.app and globalbigfootsightings.app; the other sites keep the old label text.
+    patch_file(index, [('<span class="swatch bigfoot"></span> BIGFOOT</span>',
+                        '<span class="swatch bigfoot"></span> BIGFOOT SIGHTINGS</span>', "keep old bigfoot label")])
+    patch_file(os.path.join(dest, "cesium.js"), [('  bigfoot: "BIGFOOT",\n', '  bigfoot: "BIGFOOT SIGHTINGS",\n', "keep old bigfoot label js")])
+    patch_file(os.path.join(dest, "paranormal.js"), [('      kind: "BIGFOOT",\n', '      kind: "BIGFOOT SIGHTINGS",\n', "keep old bigfoot card")])
+
 def add_splash(site, dest):
     """Opening video splash, for SPLASH_SITES only (globalstatus/ and the other sites are untouched)."""
     v = site["v"]
@@ -352,7 +359,7 @@ def add_board(site, dest):
     patch_file(os.path.join(dest, "cesium.js"), [
         ("    bigfoot: false,\n",
          "    bigfoot: false,\n    // MESSAGE BOARD (board.js): everyone's topic pins, off by default.\n    board: false,\n", "layer state"),
-        ('  bigfoot: "BIGFOOT SIGHTINGS",\n', '  bigfoot: "BIGFOOT SIGHTINGS",\n  board: "MESSAGE BOARD",\n', "layer label"),
+        ('  bigfoot: "BIGFOOT",\n', '  bigfoot: "BIGFOOT",\n  board: "MESSAGE BOARD",\n', "layer label"),
         ("window.GsaMap = {\n", "window.GsaMap = {\n  // MESSAGE BOARD (board.js) draws its pins on this viewer.\n  viewer: () => state.viewer,\n", "map viewer"),
     ])
     # BIGFOOT SIGHTINGS pins: the Bigfoot figure, 18 px tall at its base size, scaled by camera height (figScaleNow):
