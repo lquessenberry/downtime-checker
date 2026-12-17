@@ -148,7 +148,22 @@
     setTimeout(function () { d.card.removeEventListener("click", swallow, true); }, 350);
   }
   document.addEventListener("pointerup", end, true);
-  document.addEventListener("pointercancel", end, true);
+  // Touch: on a phone the pin card is full screen. The first move turns it into a smaller
+  // floating card, and that layout change makes Chrome cancel the pointer, so the card stopped
+  // after a few pixels. Keep following the finger with touch events until the finger lifts.
+  document.addEventListener("pointercancel", function (ev) {
+    if (!drag || ev.pointerId !== drag.id || !drag.moved || drag.touch) { end(ev); return; }
+    drag.touch = true;
+  }, true);
+  document.addEventListener("touchmove", function (ev) {
+    if (!drag || !drag.touch || ev.touches.length !== 1) return;
+    var t = ev.touches[0];
+    place(drag.card, drag.l0 + (t.clientX - drag.x0), drag.t0 + (t.clientY - drag.y0));
+    if (ev.cancelable) ev.preventDefault();
+  }, { capture: true, passive: false });
+  function touchEnd() { if (drag && drag.touch) end(null); }
+  document.addEventListener("touchend", touchEnd, true);
+  document.addEventListener("touchcancel", touchEnd, true);
 
   function restoreAll() {
     if (!Object.keys(saved).length) return;
