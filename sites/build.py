@@ -42,6 +42,10 @@ BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-ad
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
 # Every other site is built without them, byte for byte as before (drop_cryptids).
 CRYPTID_SITES = {"globalbigfootsightings"}
+# globalbigfootsightings only (Will, Dec 16 2026, 9:19-9:27 PM CT): opening splash from his video (no sound);
+# the text from his "Do You Believe?" image fades in over the end of the video (sites/bigfoot-splash/).
+SPLASH_SITES = {"globalbigfootsightings"}
+SPLASH_DIR = os.path.join(OUT, "bigfoot-splash")
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
 
@@ -189,6 +193,8 @@ def build_layers(site, layers):
         drop_cryptids(dest)
     if folder in BOARD_SITES:
         add_board(site, dest)
+    if folder in SPLASH_SITES:
+        add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")
 
@@ -242,6 +248,23 @@ def drop_cryptids(dest):
         raise SystemExit("cryptid code left in cesium.js")
     with open(os.path.join(dest, "cesium.js"), "w", encoding="utf-8") as fh:
         fh.write(js2)
+def add_splash(site, dest):
+    """Opening video splash, for SPLASH_SITES only (globalstatus/ and the other sites are untouched)."""
+    v = site["v"]
+    out = os.path.join(dest, "assets", "splash")
+    os.makedirs(out, exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(SPLASH_DIR, "assets", "splash"))):
+        shutil.copyfile(os.path.join(SPLASH_DIR, "assets", "splash", name), os.path.join(out, name))
+    shutil.copyfile(os.path.join(SPLASH_DIR, "splash.js"), os.path.join(dest, "splash.js"))
+    page_path = os.path.join(dest, "index.html")
+    with open(page_path, encoding="utf-8") as fh:
+        page = fh.read()
+    tag = ('<body>\n  <!-- Opening splash (Will\'s video, text from his "Do You Believe?" image fading in at the end, no sound); '
+           'splash.js shows it once per session and never blocks the site. -->\n'
+           '  <script src="/splash.js?v=%s"></script>\n' % v)
+    page = replace_once(page, "<body>\n", tag, "body start")
+    with open(page_path, "w", encoding="utf-8") as fh:
+        fh.write(page)
 
 
 def add_board(site, dest):
