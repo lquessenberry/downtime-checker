@@ -799,6 +799,38 @@
     });
   }
 
+  // ---------------------------------------------------------------- MESSAGE BOARD at the top of the layers list
+  // Will, Dec 16 2026, 10:30 PM CT: on globalbigfootsightings.app only, the MESSAGE BOARD layer sits at the
+  // very top of the layers list, above every group, on desktop and phone. The rows are moved (not copied), so
+  // their switches, counts and icon tiles keep working. board.js is only built into this site.
+  function boardToTop() {
+    var pick = document.querySelector('[data-welcome-list] [data-welcome-layer="board"]');
+    var list = document.querySelector("[data-welcome-list]");
+    if (pick && list) {
+      var cats = pick.closest(".welcome-cats") || list.querySelector(".welcome-cats:not(.welcome-sdr)");
+      if (cats && cats.parentElement === list) {
+        var top = list.querySelector(":scope > .bf-board-top");
+        if (!top) { top = make("div", "bf-board-top"); }
+        if (top.nextElementSibling !== cats || top.parentElement !== list) list.insertBefore(top, cats);
+        if (pick.parentElement !== top) top.appendChild(pick);
+      }
+    }
+    var railBtn = document.querySelector('.rail [data-layer-toggle="board"]');
+    var group = railBtn && railBtn.closest("details.layer-group");
+    if (railBtn && group && group.parentElement) {
+      if (railBtn.parentElement !== group.parentElement || railBtn.nextElementSibling !== group) group.parentElement.insertBefore(railBtn, group);
+    } else if (railBtn) {
+      var g0 = railBtn.parentElement && railBtn.parentElement.querySelector(":scope > details.layer-group");
+      if (g0 && railBtn.nextElementSibling !== g0) g0.parentElement.insertBefore(railBtn, g0);
+    }
+  }
+  var topQueued = false;
+  function queueBoardToTop() {
+    if (topQueued) return;
+    topQueued = true;
+    requestAnimationFrame(function () { topQueued = false; boardToTop(); });
+  }
+
   // ---------------------------------------------------------------- layer row icons
   // LAYERS picker rows for BIGFOOT SIGHTINGS, MESSAGE BOARD and the world creature layers get an icon tile that turns green
   // while the layer is on and slate when it is off, like the Global Status layer icons (Will, Dec 16 2026).
@@ -811,7 +843,7 @@
     return String((n ? n.textContent : b.textContent) || "").replace(/[\s\d,\u2014-]+$/, "").replace(/\s+/g, " ").trim().toLowerCase();
   }
   function decorateRows() {
-    var rows = document.querySelectorAll("[data-welcome-list] .welcome-drop button, [data-welcome-list] .welcome-row[data-welcome-layer]");
+    var rows = document.querySelectorAll("[data-welcome-list] .welcome-drop button, [data-welcome-list] .bf-board-top button, [data-welcome-list] .welcome-row[data-welcome-layer]");
     for (var i = 0; i < rows.length; i++) {
       var b = rows[i];
       if (b.querySelector(".bf-row-icon")) continue;
@@ -835,6 +867,8 @@
   // ---------------------------------------------------------------- start
   function start() {
     decorateRows();
+    boardToTop();
+    if (typeof MutationObserver === "function") new MutationObserver(queueBoardToTop).observe(document.body, { childList: true, subtree: true });
     if (typeof MutationObserver === "function") new MutationObserver(queueDecorate).observe(document.body, { childList: true, subtree: true });
     buildButton();
     var sw = layerSwitch();

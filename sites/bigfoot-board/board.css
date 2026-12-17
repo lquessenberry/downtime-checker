@@ -169,3 +169,17 @@ html.ngb-board-open, html.ngb-board-open body { overflow: hidden; }
 .welcome-drop button[aria-pressed="true"] .bf-row-icon,
 .welcome-row.on .bf-row-icon,
 .welcome-row[aria-pressed="true"] .bf-row-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
+
+/* MESSAGE BOARD at the very top of the LAYERS list, above every group (Will, Dec 16 2026, 10:30 PM CT). */
+.welcome-list > .bf-board-top { display: block; margin: 0 0 6px; }
+.rail > .live-overlays > .layer[data-layer-toggle="board"], .rail > .layer[data-layer-toggle="board"] { margin-bottom: 6px; }
+.bf-board-top button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; min-height: 36px; padding: 6px 10px; color: var(--text); background: #101820; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; letter-spacing: 0.04em; cursor: pointer; }
+.bf-board-top button .welcome-layer-name { flex: 1 1 auto; min-width: 0; }
+.bf-board-top button:hover, .bf-board-top button:focus-visible { border-color: #9fd4e2; outline: none; }
+.bf-board-top button .welcome-xl-count { font-style: normal; opacity: 0.75; }
+.bf-board-top button.on .bf-row-icon,
+.bf-board-top button[aria-pressed="true"] .bf-row-icon { color: #fff; background: #12b76a; border-color: #0a5c38; }
+.bf-board-top .switch { background: #d92d20; }
+.bf-board-top .switch::after { background: #fff; }
+.bf-board-top button.on .switch, .bf-board-top button[aria-pressed="true"] .switch { background: #12b76a; }
+.bf-board-top button.on .switch::after, .bf-board-top button[aria-pressed="true"] .switch::after { left: 16px; background: #fff; }
