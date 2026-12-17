@@ -3587,7 +3587,8 @@ function fillSelected(html) {
   const body = document.getElementById("selected-body");
   if (!box) return;
   hideSimulatorPanels();
-  if (!html || html.indexOf("data-worldpop-card") === -1) {
+  // A card the visitor dragged (drag-popups.js) keeps its spot when its content changes.
+  if ((!html || html.indexOf("data-worldpop-card") === -1) && !box.classList.contains("gsa-dragged")) {
     box.style.left = "";
     box.style.top = "";
     box.style.right = "";
@@ -6855,6 +6856,8 @@ let pendingUsPopClick = null;
 function clearUsPopAnchorStyle() {
   const box = document.getElementById("selected");
   if (!box) return;
+  // Runs on every frame (placeUsPopCard). Leave a card the visitor dragged where they put it.
+  if (box.classList.contains("gsa-dragged")) return;
   box.style.left = "";
   box.style.top = "";
   box.style.right = "";
