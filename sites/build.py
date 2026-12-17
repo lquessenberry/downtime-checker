@@ -39,6 +39,9 @@ DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT SIGHTINGS"]}
 BOARD_SITES = {"globalbigfootsightings"}
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
+# WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
+# Every other site is built without them, byte for byte as before (drop_cryptids).
+CRYPTID_SITES = {"globalbigfootsightings"}
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
 
@@ -182,6 +185,8 @@ def build_layers(site, layers):
     }
     with open(os.path.join(dest, "manifest.webmanifest"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=2)
+    if folder not in CRYPTID_SITES:
+        drop_cryptids(dest)
     if folder in BOARD_SITES:
         add_board(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -195,6 +200,48 @@ def patch_file(path, edits):
         text = replace_once(text, old, new, what)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
+
+
+def drop_cryptids(dest):
+    """Remove the WORLD CRYPTIDS layers (cryptids.js) from a site that does not carry them."""
+    shutil.rmtree(os.path.join(dest, "cryptid-pins"))
+    for name in ("cryptids.js", "cryptids.css", "cryptids-world.json"):
+        os.remove(os.path.join(dest, name))
+    index = os.path.join(dest, "index.html")
+    with open(index, encoding="utf-8") as fh:
+        page = fh.read()
+    page, n = re.subn(r'        <button type="button" class="layer" data-layer-toggle="cr[a-z]+"[^\n]*\n'
+                      r'        <p class="sw-note" data-cryptid-note="cr[a-z]+" hidden></p>\n', "", page)
+    if n < 1:
+        raise SystemExit("cryptid rows not found")
+    page, n1 = re.subn(r'  <script src="/cryptids\.js\?v=[^"]+"><\/script>\n', "", page)
+    page, n2 = re.subn(r'  <link rel="stylesheet" href="/cryptids\.css\?v=[^"]+" />\n', "", page)
+    if n1 != 1 or n2 != 1:
+        raise SystemExit("cryptid script/css tags not found")
+    with open(index, "w", encoding="utf-8") as fh:
+        fh.write(page)
+    patch_file(os.path.join(dest, "cesium.js"), [
+        ("// WORLD CRYPTIDS (cryptids.js): one static pin layer per Bigfoot-like creature, all off at start.\n", "", "cryptid keys comment"),
+        ("for (const key of CRYPTID_KEYS) state.layers[key] = false;\n", "", "cryptid state"),
+        ("  if (window.GsaCryptids) {\n    window.GsaCryptids.init({ viewer: () => state.viewer, setCount, fly: (rect) => flyOverview(rect) });\n  }\n", "", "cryptid init"),
+        ("    const cryptidHit = window.GsaCryptids && window.GsaCryptids.pick(click.position);\n"
+         "    if (cryptidHit) {\n      if (viewer.selectedEntity) viewer.selectedEntity = undefined;\n"
+         "      closeMapPopups();\n      showLive(cryptidHit);\n      return;\n    }\n", "", "cryptid click"),
+        ("  if (CRYPTID_KEYS.includes(layer) && window.GsaCryptids) {\n    window.GsaCryptids.setActive(layer, state.layers[layer]);\n  }\n", "", "cryptid setLayer"),
+        ("  else if (item.cryptid && window.GsaCryptids) {\n    extra = window.GsaCryptids.popupHtml(item, opts);\n  }\n", "", "cryptid card"),
+        ("// WORLD CRYPTIDS (cryptids.js): names come from their rows in the LAYERS list.\nfunction cryptidLabel(key) {\n"
+         "  const el = document.querySelector('[data-layer-toggle=\"' + key + '\"] .layer-name');\n"
+         "  return el ? el.textContent.replace(/\\s+/g, \" \").trim() : key;\n}\n", "", "cryptid label"),
+        ('"militiainactive", "ufo", "bigfoot", ...CRYPTID_KEYS];', '"militiainactive", "ufo", "bigfoot"];', "cryptid order"),
+        (' || (CRYPTID_KEYS.includes(key) ? cryptidLabel(key) : key)).join(', ' || key).join(', "cryptid mobile label"),
+    ])
+    with open(os.path.join(dest, "cesium.js"), encoding="utf-8") as fh:
+        js = fh.read()
+    js2 = re.sub(r'const CRYPTID_KEYS = \[[^\]]*\];\n', "", js, count=1)
+    if js2 == js or "CRYPTID" in js2 or "Cryptid" in js2:
+        raise SystemExit("cryptid code left in cesium.js")
+    with open(os.path.join(dest, "cesium.js"), "w", encoding="utf-8") as fh:
+        fh.write(js2)
 
 
 def add_board(site, dest):

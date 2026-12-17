@@ -1,0 +1,32 @@
+/* WORLD CRYPTIDS (cryptids.js, GS-212): layer swatches in each creature's pin colour, and the pin card. */
+.swatch.cryptid.crbigfoot { background: #9a6a3a; }
+.swatch.cryptid.crskunkape { background: #a3492b; }
+.swatch.cryptid.crfouke { background: #262626; }
+.swatch.cryptid.crgrassman { background: #7a5634; }
+.swatch.cryptid.crmomo { background: #b8864b; }
+.swatch.cryptid.crwoodbooger { background: #4a3424; }
+.swatch.cryptid.crurayuli { background: #3a4250; }
+.swatch.cryptid.cryeti { background: #c0703c; }
+.swatch.cryptid.cryeren { background: #8e2f22; }
+.swatch.cryptid.crorangpendek { background: #5b4331; }
+.swatch.cryptid.crhibagon { background: #4b3a2e; }
+.swatch.cryptid.cralmas { background: #5e2318; }
+.swatch.cryptid.cralmasty { background: #6c5a4e; }
+.swatch.cryptid.crchuchunya { background: #2e3238; }
+.swatch.cryptid.crnguoirung { background: #c46a4a; }
+.swatch.cryptid.crbarmanu { background: #8a6a48; }
+.swatch.cryptid.crmandeburung { background: #3a2c24; }
+.swatch.cryptid.crnittaewo { background: #a0523d; }
+.swatch.cryptid.cryowie { background: #6f4426; }
+.swatch.cryptid.crmaero { background: #353d2c; }
+.swatch.cryptid.crmapinguari { background: #9b4a2c; }
+.swatch.cryptid.crsisimite { background: #2a2420; }
+.swatch.cryptid.crgreyman { background: #9aa0a6; }
+.swatch.cryptid.cragogwe { background: #c8643a; }
+.swatch.cryptid.crnandibear { background: #d6a23c; }
+#selected .cr-card { display: block; margin-top: 6px; }
+#selected .cr-card > span { display: block; }
+#selected .cr-where { font-weight: 600; }
+#selected .cr-when { opacity: 0.85; }
+#selected .cr-story { margin: 8px 0; line-height: 1.5; white-space: normal; }
+#selected .cr-src, #selected .cr-prec { font-size: 11px; opacity: 0.75; }
