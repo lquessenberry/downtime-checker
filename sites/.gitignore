@@ -1,3 +1,4 @@
 # Built site folders (sites/build.py output); only sites.json, build.py and this file are committed.
 /*/
 !/bigfoot-board/
+!/bigfoot-splash/
