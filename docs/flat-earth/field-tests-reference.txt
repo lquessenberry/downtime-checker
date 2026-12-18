@@ -1,0 +1,546 @@
+FLAT EARTH
+Reference for the Cesium disc map
+Written Sunday, December 14, 2026
+
+This file is a research note. It does not change the Flat Earth View program that is already running, and it does not change https://globalstatus.app. Nothing in here is built yet.
+
+The map this note is written for is the polar disc in the Flat Earth View work: North Pole at the center, distances measured from that center, Antarctica drawn as the outer ring, Cesium 1.128, FLAT as an extra view beside 3D, 2.5D, and 2D. Each test below should be able to run twice on that map, once on the disc and once on the globe, with the same observer, the same target, and the same clock. The picture should show the prediction. The note under the picture should say what was actually recorded when people ran the test in the field.
+
+Read the labels this way.
+- CLAIM is what flat-earth writers say the test means.
+- SETUP is how the test is done.
+- RECORDED is what the people who ran it wrote down.
+- ON THE MAP is how to show both predictions in Cesium.
+A line from the Bible is included even when it may be a figure of speech. Those lines are marked FIGURE.
+
+
+1. HOW A CURVATURE TEST WORKS
+
+On a sphere the size of the Earth, mean radius about 6,371 km (3,959 miles), the surface falls away from a straight tangent. A useful approximation for the drop below the tangent is 8 inches times the distance in miles, squared. One mile is about 8 inches. Two miles is about 32 inches. Three miles is about 6 feet. Six miles is about 24 feet. That number is the drop of the land below a tangent drawn at the start. It is not yet the amount hidden from a person who is already standing up. Eye height, target height, and the bend of light in air all change what the eye sees.
+
+Surveyors use a standard atmosphere in which refraction gives back about one seventh of that geometric drop. Warm air over cold water can bend light the other way and lift a distant target into view. That is a superior mirage. Cold air over warm water can hide a target that geometry says should be visible. A fair test records the air temperature at more than one height, puts the line of sight several meters above the water, and puts a middle marker on the line so a bulge cannot hide inside a single end-to-end look.
+
+The disc prediction is simple. Equal heights stay on one straight line. A telescope changes size, not which part of a boat you can see. A laser set at the same height as two holes hits both holes.
+
+The globe prediction is also simple. The middle of a long level line is higher than the chord that joins the ends. A hull goes out of sight before the mast. Raising the camera, or raising the light, brings it back. Zooming does not bring back a part that is below the horizon, unless refraction is lifting it.
+
+
+2. BEDFORD LEVEL
+
+Where. The Old Bedford River on the Bedford Level in the Cambridgeshire Fens, England. A straight, slow drainage canal, about 6 miles with no locks, from Welney Bridge toward the Old Bedford Bridge.
+
+1838, Samuel Birley Rowbotham, writing as Parallax.
+SETUP. He stood in the river with a telescope 8 inches above the water and watched a boat with a flag 3 feet above the water row 6 miles to Welney Bridge.
+CLAIM. On a globe the top of the mast should have been about 11 feet below his line of sight. He said the boat stayed in view the whole way, so the water was flat.
+RECORDED. That is his report. The sight line was inches above the water, which is where refraction and a temperature inversion do the most. He published Zetetic Astronomy and, in 1865, Earth Not a Globe. He treated the 8-inches-per-mile-squared rule as the thing he had defeated.
+
+1870, John Hampden and Alfred Russel Wallace.
+SETUP. Hampden wagered 500 pounds that a repeat would show flat water. Wallace was a surveyor. He raised the whole sight line to 13 feet 3 inches above the water to get out of the worst refraction. He put a marked pole in the middle of the 6 miles. Telescope, middle mark, and a black band on the far bridge were set at the same height above the water.
+RECORDED. Both the middle discs and the far band were seen, and the middle mark sat above the line from the telescope to the far band. That is the bulge. The referee, John Henry Walsh of The Field, awarded the bet to Wallace. Hampden refused the result, accused Wallace of cheating, and was later jailed for libel and for threats. A court also voided the wager itself and Wallace had to return the stake. The geometry of the sighting was not what the court voided.
+The sagitta, the height of the middle of a 6 mile chord, is about 6 feet for this size of Earth. Wallace's middle mark standing proud of the end line is the same shape.
+
+1901, Henry Yule Oldham.
+SETUP. Three poles at equal height above the water, viewed with a theodolite.
+RECORDED. The middle pole was about 6 feet higher than the poles at the ends. That matches the 6 mile sagitta.
+
+1904, Lady Elizabeth Anne Blount.
+SETUP. A white sheet at the far end, its bottom edge near the water. Edgar Clifton of Dallmeyer's studio photographed it from Welney with the camera 2 feet above the water and a telephoto lens.
+RECORDED. The sheet appeared in the photograph. She published it as proof the canal was flat. A camera 2 feet above the water is back in the layer where a temperature inversion can lift a target 6 miles away. The same years, other observers on canals, including Clement Stretton on the Ashby Canal, measured a dip of about 8 inches in the first mile.
+
+1896, the same kind of test used for the opposite conclusion. Ulysses Grant Morrow, on the Old Illinois Drainage Canal, saw an 18 inch target at 5 miles and concluded the Earth was concave, hollow, because his sponsors, the Koreshan Unity, expected a bowl. Critics put that result on refraction as well. One optical setup, three conclusions, which is why the middle marker and the air temperature matter.
+
+ON THE MAP.
+- Preset "Bedford". A 6 mile straight ditch. Three stakes. Heights editable. Default 13 feet 3 inches, with a second preset at 8 inches and a third at 2 feet.
+- Toggle DISC / GLOBE.
+- Toggle refraction: off, standard one-seventh, or a temperature inversion strong enough to cancel the curve (about 0.11 Celsius degrees warmer per meter of height).
+- Draw the ray from the eye through the middle stake to the far stake. On the globe with refraction off, the middle stake stands above the ray by about 6 feet over 6 miles. On the disc, all three heads are on the ray. With a strong inversion, the globe ray bends down and the far sheet at 2 feet becomes visible, which is the Blount setup.
+- A readout: geometric drop, refraction lift, and what the eye sees. Do not hide the drop inside a single yes/no.
+
+
+3. THE LASER AND THE BOARDS
+
+This is the field test in the 2018 documentary Behind the Curve, associated with Jeran Campanella, and the older "three boards with holes" that flat-earth groups still describe.
+
+SETUP in the film. Boards stood at the same height above a long straight stretch of water, on the order of a few miles, with a hole at about 17 feet. A lamp at the far end was held at that same 17 feet. They had first tried a powerful laser, around 3,000 milliwatts. Its beam spread too wide to be a point at that distance, so the lamp replaced it.
+CLAIM. If the light at 17 feet is seen through the hole at 17 feet, the surface is flat. If the lamp has to be lifted to about 23 feet before it appears, the surface is curved.
+RECORDED. Across repeated tries the lamp at waist height, 17 feet, was not clearly seen through the middle hole. When the person holding it lifted it overhead, the light appeared, and it went away again when he lowered it. Campanella's on-camera word was "interesting." The film's own sketch of 23 feet was high for a globe of this size at those distances. A cleaner figure for that layout is a lift of a few feet, on the order of 2 to 3 feet, not 6. The direction of the result matched the curve: the light on the chord was hidden until it was raised.
+
+The older board version is the same geometry with no lamp. Three panels, holes at one height above the water, lined up with a level. On a disc you can see through all three. On a globe the middle hole is above the chord, or the far hole has dropped below the line through the first two, depending on which way you sight. Spirit levels follow the local level, which on a globe is a new tangent every time you move. They do not draw one straight line across miles.
+
+ON THE MAP.
+- Preset "Boards". Three panels. Default holes at 17 feet. Distances editable, starting at 0, 1.5 miles, and 3 miles.
+- A lamp the user can drag up and down. The hole lights only when the ray passes through it.
+- DISC: the lamp at 17 feet lights the holes. GLOBE, refraction off: the lamp must be raised. Turn standard refraction on and the needed lift shrinks. Turn a strong inversion on and the disc-like result comes back. The slider is the point of the tool. It shows why a single low sight line cannot settle the question, and why a middle board can.
+
+
+4. THE RING LASER
+
+A ring laser gyroscope sends light both ways around a closed path. If the ring is turning, one direction has a slightly longer trip than the other. The beat between them is the rotation rate. The effect is the Sagnac effect. A good ring laser is built to ignore vibration and to report a steady drift. It does not need to see the sky.
+
+The globe prediction. The Earth turns 360 degrees in one sidereal day, 23 hours 56 minutes, which is 15.04 degrees per hour. A gyro whose sensitive axis is parallel to the Earth's axis reads about 15 degrees per hour anywhere. A gyro standing upright reads 15.04 times the sine of the latitude. At the pole the upright gyro reads the full 15. At the equator it reads about 0, because the axis is lying on its side relative to the local vertical. The reading does not care about a few thousand feet of elevation in any way a field unit would notice.
+
+The disc prediction used by the people who bought the gyro. A stationary flat Earth reads 0 in every orientation and at every height.
+
+RECORDED in Behind the Curve. Bob Knodel of Globebusters bought a ring laser, and he said on camera that the price was $20,000. When it was turned on it showed a drift of 15 degrees per hour. He said they were taken aback, that it was a problem, and that they were not willing to accept it as the motion of the Earth. He said that dumping the result after spending that money would be bad. The film records that search for another explanation.
+
+His later account. In talks after the film he said the 15 degree figure was real, that a strict reading is the sine of the latitude times 15 rather than 15 at every site, and that the producers cut the explanation he wanted. He also said a fiber gyro at Pikes Peak, about 14,125 feet, and a second site near 4,000 feet differed by about 1.3 to 1.4 degrees per hour, and he took that difference as proof the instrument was reading an aether drift rather than the Earth. The globe model does not predict a difference of that size from height alone. A real difference that large would be an instrument, a setup, or a local motion problem to be checked, not a prediction of either model. The film result that is not in dispute in his own words is the drift near 15 degrees per hour.
+
+An older laboratory version. In 1925 Michelson, Gale, and Pearson ran a very large ring interferometer at Clearing, Illinois, and measured the Earth's rotation as a fringe shift. That experiment is the ancestor of the ring laser test. It is the same question: does the ground turn under a closed light path?
+
+ON THE MAP.
+- A pin instrument, not a drawing of a machine. At the camera's latitude, show two numbers.
+- DISC: 0.00 degrees per hour.
+- GLOBE, axis parallel to the pole: 15.04.
+- GLOBE, upright instrument: 15.04 times sin(latitude).
+- A height slider that does nothing to the globe number, and a note of Knodel's reported 1.3 to 1.4 degree elevation gap so the user can see that this gap is his report, not the globe formula.
+- Preset pins at a mid-latitude town, the equator, and the pole, so the sine rule is visible.
+
+
+5. THE FINAL EXPERIMENT
+
+What it tested. On the usual flat-earth disc, Antarctica is an ice ring around the rim, and the Sun is a local light circling above the disc. In that model the Sun rises and sets everywhere, including on the rim. It cannot stay up for 24 hours over a camp on that ring. On a globe tilted about 23.4 degrees, the south polar region faces the Sun through the December solstice, and from far enough south the Sun does not set.
+
+SETUP. Will Duffy, a pastor in Colorado, spent about three years inviting flat-earth and globe-earth channels to Union Glacier Camp in West Antarctica, near 79.8 degrees south, about 700 miles from the South Pole. The trip ran December 14 to 17, 2024. People flew from Chile. The camp is a private seasonal camp, not a closed military gate. They livestreamed for several days. Cost was on the order of $35,000 a person. Duffy has said he paid for some of the seats.
+
+RECORDED. The Sun stayed above the horizon through the night. The flat-earth participants who went said so. Jeran Campanella said he had been sure there was no 24 hour Sun, that he had been wrong, and later told The Denver Post he was stepping away from the flat-earth community. Austin Whitsitt agreed the 24 hour Sun was real and said he was still open to some flat model that could fit it. Much of the audience that did not go rejected the footage as a dome, a green screen, or a false Sun. One sermon described a counterfeit fireball. Duffy's own summary was that the community could not agree on which extra story to use.
+
+The Antarctic Treaty of 1959 does not ban tourists, flights, or summer camps. It bans military activity and sets rules for science and for claims. Union Glacier is visited by guided trips in the southern summer. The treaty is not a wall around a hidden rim.
+
+ON THE MAP.
+- Preset pin at Union Glacier, December 14 to 17, 2024, clock running in local time.
+- GLOBE with the real tilt: the Sun's altitude stays positive for the whole day. Draw the track.
+- DISC with a local Sun circling over the equator, height editable, default the common community figure of about 3,000 miles: the Sun sets. Draw that track too.
+- A third toggle, "custom disc Sun", so someone can try to invent a path that stays up at the rim for 24 hours. Show what that path does at Santiago, Cape Town, and Sydney on the same day. A Sun that stays up on the rim all day is high and visible for places that, on that date, have an ordinary night. The tool is there so the repair can be looked at, not hidden.
+- Ice wall on or off. The Bible dome in section 11 does not include an ice wall unless this toggle is on. The ice wall is a modern flat-earth addition. It is not a King James phrase.
+
+
+6. CLASSIC CURVATURE TESTS
+
+Eratosthenes, about 240 BC.
+SETUP. At Syene, near today's Aswan, the noon Sun at the summer solstice lit the bottom of a well. The Sun was overhead. At Alexandria, north of Syene, a stick at that same hour cast a shadow of about 7.2 degrees. The distance between the cities was measured in stadia.
+HOW IT WORKS. If the Sun is far away, its rays are parallel. Two sticks on a curved Earth then point different directions relative to those rays, and the angle is the angle of the arc between the sticks. Circumference is the distance times 360 divided by that angle. His result was in the right neighborhood of the size we measure now. The exact stadium length is debated, so the pride is the method, not a modern digit.
+CLAIM against it. If the Sun is a local light a few thousand miles up, the rays are not parallel, and two sticks on a flat disc also get different shadow angles. The test then measures the height of the Sun instead of the curve of the Earth.
+ON THE MAP. Two sticks, Syene and Alexandria, June solstice, noon. GLOBE with a far Sun: one stick has no shadow, the other about 7.2 degrees. DISC with a Sun whose height the user can drag: both sticks have shadows, and the angle gives a height. Show that height. Then turn on a third stick far to the east, the same latitude as Alexandria. On the globe, at the same universal noon, the eastern stick is not at its local noon. On a small local Sun over Syene, the eastern stick's shadow points in a way the user can check against a real solstice shadow from a city at that longitude. One pair of sticks cannot separate the two models. Three sticks, and the clock, can.
+
+Ships and the horizon.
+SETUP. Watch a ship go out. Note whether the hull disappears before the mast. Then look with a telescope. Then climb, or look from a higher deck.
+CLAIM. The ship only shrinks with perspective. The hull is too small to see, and a telescope brings it back. The horizon stays at eye level, which is said to fit a flat plane.
+RECORDED PATTERN. On a clear day with a calm standard atmosphere, the hull goes first and the mast last. A telescope makes the remaining mast sharper. It does not restore a hull that has gone behind the curve. Raising the eye does. Refraction can delay the disappearance or, in a mirage, lift a ship that is geometrically below the horizon. Perspective is real: things shrink. It does not by itself hide the bottom while leaving the top.
+The "horizon at eye level" claim fails once there is an independent level. From a plane or a balloon, a horizon that stays pinned to the middle of your eye is not what a theodolite shows. The dip of the horizon grows with height. A phone held level is a poor theodolite.
+ON THE MAP. A boat the user sails away from the pin. DISC: hull and mast shrink together, and a zoom button restores both. GLOBE: the hull crosses the horizon first. Zoom restores sharpness only. A "climb" slider brings the hull back. A refraction slider can restore it without climbing, and the readout says so.
+
+Lake Pontchartrain and the line of towers.
+SETUP. A straight line of equal transmission towers stands in Lake Pontchartrain, Louisiana, for miles. A telephoto camera looks along the line from near the water.
+RECORDED. Photographs taken along that row, widely circulated from 2017 and 2018 by a photographer known as Soundly, show the tops stepping down toward the water and the bases of the farther towers hidden, on a line that matches a curve of this Earth's size. The towers are the same structure repeated, so perspective alone would shrink them without hiding the feet first.
+ON THE MAP. A row of equal pylons on a long straight. Toggle DISC / GLOBE. On the disc the feet stay in the same proportion as the tops. On the globe the feet go first. This is the boards test with many boards.
+
+Lunar eclipse.
+SETUP. In a lunar eclipse the Earth is between the Sun and the Moon, and the Earth's shadow falls on the Moon.
+RECORDED. The edge of that shadow is round. Aristotle already used this. A disc can cast a round shadow if it is always face-on to the Sun, and only then. A disc that tipped, or a Sun that is local and small, would change the shadow's shape from one eclipse to the next. The shadow stays round, and it is larger than the Moon, in eclipse after eclipse.
+ON THE MAP. A shadow-cone tool. GLOBE: the cone on the Moon's path is round every time. DISC, face-on: round once. DISC, Sun off to the side: the shadow becomes an oval. The user drags the Sun.
+
+Stars and latitude.
+SETUP. Measure the altitude of Polaris above the northern horizon. Travel south and measure it again.
+RECORDED. The altitude of Polaris is about equal to the observer's north latitude. It drops as you go south, and it is gone in the deep southern hemisphere. Southern observers instead see stars circling a south celestial pole, empty of any bright pole star, in the opposite sense of the northern trails.
+CLAIM. Polaris is the center of the disc's sky, so its height changes as you move on the disc. Southern star circles are explained with a second motion, or denied, or blamed on the lens.
+ON THE MAP. Star-trail overlay for the current pin. GLOBE: northern trails circle the north celestial pole, southern trails circle the south celestial pole, and both poles sit on the globe's axis. DISC: northern trails can be made to circle the center. Southern trails then need a second center that is not on the disc. Show the missing center rather than inventing one. A toggle may add a made-up southern pivot so the user can see the extra machinery.
+
+Horizon dip from height.
+The angle by which the horizon sits below eye level is about the square root of (2 times height over radius), in radians, before refraction. At 10 km, a cruising airliner, the geometric dip is a bit over 3 degrees. That is obvious with a theodolite or a water level in the window, and it is easy to miss with the eye alone.
+ON THE MAP. From the camera height, draw the geometric horizon dip for the globe and 0 for the disc. Put a level line across the view.
+
+The 8 inch rule, stated so it can be used without fooling anyone.
+Drop below the tangent, in inches, is about 8 times miles squared. Hidden amount from an eye already at height h is a different formula. Ignoring h is the usual misuse. Ignoring the one-seventh refraction is the next. The map's curvature readout should show drop, hidden amount, and refraction as three numbers, never one.
+
+
+7. FLAT EARTH FLIGHT PATTERNS
+
+The map people use is the north-polar azimuthal equidistant picture. Alexander Gleason published a version of it in the 1890s and argued for a flat Earth. The same picture is also an ordinary globe projection. The United Nations emblem uses it, centered on the North Pole, so that no single country sits in the middle. A projection is a way to flatten a globe onto paper. It is not, by itself, a report that the ground is flat. On this projection the meridian scale is true and the east-west scale grows as you leave the North Pole. The equator on the drawing is already much too long. Near the rim, east-west distances are wildly too long. The South Pole is not a point. It is the entire rim. That is why the modern model turns the rim into an ice wall and says there is no south pole.
+
+On a globe, a long flight follows a great circle, the shortest path. Between Europe or North America and East Asia that path goes near the Arctic. It does not cross Antarctica, because Antarctica is not on the way. Between two southern cities the great circle stays in the south and, for the routes people actually fly, it does not run over the Antarctic ice cap either. Sydney to Santiago crosses the South Pacific well north of the ice. Perth to Johannesburg crosses the Indian Ocean. There are no diversion airports on the interior ice, so airlines do not draw a route that cannot divert.
+
+Published nonstop flying matches the globe lengths at ordinary jet speeds, about 900 km/h, a little under, a little over. It does not match straight lines on the equidistant disc.
+
+Approximate comparisons, globe great-circle against a straight line on the north-polar disc. These are the standard teaching figures, rounded.
+
+- Sydney to Santiago. Globe about 11,340 km. Disc straight line about 25,660 km. About 2.3 times. Qantas has flown this nonstop in about 12 and a half hours. At that time the globe distance is a normal jet speed. The disc straight line would need about twice the speed of sound, which an airliner does not do.
+- Auckland to Santiago. Globe about 9,650 km. Disc about 23,390 km. About 2.4 times. LATAM has flown it nonstop.
+- Perth to Johannesburg. Globe about 8,310 km. Disc about 18,340 km. About 2.2 times. Qantas and South African Airways have flown it nonstop.
+- Sydney to Johannesburg. Globe about 11,020 km. Disc about 23,440 km. About 2.1 times.
+- Johannesburg to Sao Paulo. Globe about 7,440 km. Disc about 15,480 km. About 2.1 times.
+- A northern control, London to New York, or Perth to London. The two models nearly agree, within about 10 percent on Perth to London (disc about 15,920 km, globe about 14,510 km). The test is not "every flight is wrong on a disc." The miss grows as both cities move south.
+
+CLAIM. The southern flights are fake, or the wind carries the plane, or the disc map is only a drawing and the southern distances are not real, or the globe distances are the lie. A jet stream of a few hundred km/h cannot turn a 12 hour subsonic flight into a 25,000 km flight. Giving up the southern scale gives up the equidistant disc as a true map.
+
+There is a second pattern. On the globe, the shortest southern path looks like a curve bending toward the pole when you plot it on a Mercator wall map, and it looks like a different curve, bent the other way, when you plot it on the equidistant disc. People post one of those drawings and call the curve proof that pilots are avoiding the ice wall. The curve is what a straight great circle does when the paper is flat.
+
+ON THE MAP.
+- Two airport pins. Draw the globe great circle and the disc straight line.
+- Print both distances, the airborne time the user types, and the speed each distance would require.
+- Presets for the five southern routes above and for London to New York.
+- A "show on Mercator" button so the same great circle can be seen bending on three pictures at once. One route, three drawings, no change in the path.
+- Do not add a fake no-fly band unless the ice-wall toggle is on. With the toggle on, shade the rim and show that the real southern great circles do not cross it.
+
+
+8. THE FISH EYE LENS
+
+Asked twice, so it is its own section.
+
+What a lens does. A camera maps angles in front of it onto a flat sensor. There is more than one map.
+
+Rectilinear. A straight line in the world stays straight on the sensor, including a straight line that misses the center of the frame. The price of a very wide rectilinear lens is stretch near the corners. Wide rectilinear lenses exist. A curved horizon in a rectilinear frame is not barrel distortion. It is curved in the scene, or it is the horizon dip of a sphere seen from height.
+
+Fish eye. Designed to see a huge field, often 180 degrees on the diagonal or more. The usual mapping bends straight lines that do not pass through the center. Lines through the center stay straight. That last fact is the one that matters. It is true of barrel distortion, pincushion distortion, and a fish eye. A line through the optical center is the diagnostic.
+
+So the rules a person can apply to a still frame are these.
+- If the horizon crosses the center of the frame and looks straight, the horizon in the scene is straight, whatever the lens.
+- If the horizon crosses the center and still looks curved, the horizon in the scene is curved. The lens did not invent a bend on a line through the center.
+- If the horizon is near the top or the bottom of a fish-eye frame, a straight world-line will look bent, and the bend flips as the line crosses the center. Clips that show the horizon "going flat" and then "going round" as the balloon tumbles are often this, the same lens looking at different parts of the frame.
+- A fish eye can also flatten a real curve, when the curve of the horizon and the bend of the lens fight each other. Defishing a frame that was already rectilinear will bend a real curve the other way and can be used, in good faith or not, to manufacture a flat horizon. Know which lens took the frame before running a defish slider.
+
+Why those lenses are on balloons and on the ISS. A wide view shows more of the ground, the curvature is easier to see, and a fish eye gets that view in a small camera. GoPro-style cameras are the common hobby balloon camera. Some ISS cupola shots are fish eye. Some are not. NASA's labeled full-disc frames from far away, Apollo 17 and DSCOVR, are not GoPro clips of a flat plane.
+
+High balloons. From 30 km the geometric horizon dip and the curve are real and modest. A wide lens makes them obvious. A narrow lens can make the same horizon look almost straight because you are seeing a short piece of a large circle. Both can be honest. The center-crossing test tells them apart.
+
+ON THE MAP.
+- A second window, "lens", looking at the same scene as the main camera.
+- Modes: rectilinear, fish eye. Field of view as a slider.
+- A crosshair locked to the optical center, and a straight reference line the user can drag up and down.
+- Readout: "horizon crosses center" or "horizon is high in the frame". Only the first is allowed to count.
+- One button, "defish", that is labeled with the lens it assumes. If the user defishes a rectilinear globe view, the horizon bends the wrong way, and the label says that is the slider, not the ground.
+- Preset cameras: balloon at 30 km, airliner at 10 km, ISS at 400 km, standing at the shore. Same land. Four heights. Two lenses.
+
+
+9. NASA PICTURES AND THE SIZE OF THE CONTINENTS
+
+CLAIM. NASA's pictures of Earth do not agree. Africa, South America, and North America change size from one "Blue Marble" to the next, so the pictures are drawings, and the continents are being resized by hand.
+
+What the pictures actually are. They are not one camera reused from one place.
+
+- December 7, 1972. Apollo 17, frame AS17-148-22727, the famous Blue Marble. One photograph, shot on the way to the Moon, from tens of thousands of kilometers. The whole disc is in one frame. Africa is in the center, Antarctica is at the bottom, and the lighting is a single Sun. This one is a single photo, not a mosaic.
+- 2002 Blue Marble, and the later next-generation mosaics. Built from many low-orbit swaths, especially Terra and MODIS, taken over days, with clouds picked out so the ground shows. A computer then paints those swaths on a globe and renders a view from far away. NASA has described these as composites. They are maps made of photographs, then drawn as if one camera had stood far off. Comparing a 2002 render to the 1972 photograph as if both were the same kind of click is the main source of the "sizes changed" posts.
+- 2012 Black Marble. City lights. Also a composite, from night passes. Not a single exposure.
+- 2015 and after. DSCOVR sits near the Sun-Earth L1 point, about 1.5 million km sunward, and the EPIC camera takes the sunlit face many times a day. The field of view is 0.62 degrees. The Earth subtends about 0.45 to 0.53 degrees from there, so the disc changes its pixel size a little across the year as the orbit wobbles. This is a real full-disc camera. Continents rotate into view and out. A continent near the edge is foreshortened. The same Africa at the center of the disc and near the limb is not the same shape on the sensor, because it is a globe face, not a sticker.
+- Close cameras. The ISS is near 400 km. Suomi NPP is near 830 km. From there the camera sees a cap of the Earth, not the far side. If you print that cap as a circle on the page, a continent fills a much larger share of the circle than it does in an Apollo or DSCOVR frame. Getting closer does not enlarge a globe like a poster. It hides the far side, so the near side occupies the whole picture. A wide lens at that height also bends the limb. People put the close frame next to the far frame, scale both discs to the same printed circle, and conclude the continents grew.
+- Geostationary weather satellites, GOES and Himawari, sit over one longitude and always see the same hemisphere. The disc is round. Land near the edge of that disc is compressed. Land under the satellite is not. A loop from Himawari is a poor place to measure the "true" width of a continent at the limb.
+- Projections. A classroom Mercator makes Greenland look the size of Africa. Africa is about 14 times larger. An equirectangular plate stretches the poles. An azimuthal disc stretches the south. None of those are photographs. Mixing a Mercator map, a 2002 composite, a 1972 photo, and an ISS window into one slideshow will show a dozen sizes for one continent.
+
+What would stay still if the land itself were changing. Nothing in the flight logs, the coastlines used by ships, or the distances in section 7. The coasts do not jump between Monday and Thursday. The picture changes because the camera's distance, the lens, the lighting, the clouds, the part of the globe that faces the lens, and the choice of projection change.
+
+ON THE MAP.
+- One land mask, never swapped.
+- Altitude slider from 400 km through 36,000 km (geostationary) to 1.5 million km.
+- At each stop, print the fraction of the visible disc that is Africa, with the disc defined as the part of the globe the camera can see.
+- Projection buttons: orthographic (the globe look), Mercator, equirectangular, azimuthal equidistant. The land mask stays. The printed size changes. That is the demonstration.
+- A label on each preset: SINGLE FRAME or COMPOSITE. The 1972 and DSCOVR presets are single frames. The 2002 preset is a composite and should say so in the corner, the way a honest caption does.
+- Fisheye toggle from section 8, so a close wide shot can be compared with a far rectilinear shot without pretending they are the same instrument.
+
+
+10. THE KING JAMES BIBLE
+
+The verses below are the ones flat-earth readers use, plus the ones a globe reader answers with, plus the firmament passages. The King James Version is public domain. Quotes are from it. Many of these lines are poetry, prophecy, or the language of appearance. They are listed anyway. A line marked FIGURE is one that ordinary Bible reading has long taken as an image even when a flat-earth reader takes it as a part.
+
+The King James Bible does not call the Earth a globe, a sphere, or a ball. The word "ball" occurs in Isaiah 22:18, "He will surely violently turn and toss thee like a ball into a large country." The Hebrew word there is dur, and the subject is a man being thrown, not the Earth. Isaiah 40:22 uses a different word, chug, translated "circle": "It is he that sitteth upon the circle of the earth, and the inhabitants thereof are as grasshoppers; that stretcheth out the heavens as a curtain, and spreadeth them out as a tent to dwell in." Chug is a circle, a circuit, or a vault. It is not the word dur. Flat-earth readers say a circle is a disc, and a disc is not a ball. Many other readers say the line is a picture of the round horizon under God, who is so high that people look like grasshoppers, and that the parallel line is a tent, not a diagram. Both readings are older than this file. The text as printed says circle. It does not say globe.
+
+10.1 The Sun is told to stop. The Earth is not.
+
+Joshua 10:12-13. "Sun, stand thou still upon Gibeon; and thou, Moon, in the valley of Ajalon. And the sun stood still, and the moon stayed, until the people had avenged themselves upon their enemies. Is not this written in the book of Jasher? So the sun stood still in the midst of heaven, and hasted not to go down about a whole day."
+The command is spoken to the Sun and the Moon. The report is that the Sun stood still in the midst of heaven and did not go down. The passage does not say the Earth paused a rotation.
+
+Habakkuk 3:11. "The sun and moon stood still in their habitation." FIGURE of a battle poem, and the same picture: the lights stand still in a habitation.
+
+Ecclesiastes 1:5. "The sun also ariseth, and the sun goeth down, and hasteth to his place where he arose." The Sun moves to a place.
+
+Psalm 19:4-6. "In them hath he set a tabernacle for the sun, which is as a bridegroom coming out of his chamber, and rejoiceth as a strong man to run a race. His going forth is from the end of the heaven, and his circuit unto the ends of it." A path, a circuit, from end to end of heaven. FIGURE in the sense that the bridegroom is an image. The motion described is the Sun's.
+
+Isaiah 38:7-8 and 2 Kings 20:9-11, the sundial of Ahaz. The sign given to Hezekiah is the shadow going back ten degrees on the dial. "So the sun returned ten degrees, by which degrees it was gone down." The thing that moves in the sentence is the Sun and its shadow. The sentences do not say the Earth spun backward.
+
+A moving-Earth reader treats all of these as appearance, the way people still say "the Sun rose" without taking a vote on Copernicus. That reading should be available on the map as a caption. The literal tool below should still do what the sentences say: stop the Sun, and move the Sun back ten degrees.
+
+10.2 The Earth is established and is not moved.
+
+Psalm 93:1. "The world also is stablished, that it cannot be moved."
+Psalm 96:10. "The world also shall be established that it shall not be moved."
+1 Chronicles 16:30. "The world also shall be stable, that it be not moved."
+Psalm 104:5. "Who laid the foundations of the earth, that it should not be removed for ever."
+Flat-earth and geocentric readers take "cannot be moved" as physics: the ground does not translate and does not spin. Many commentaries take the same Hebrew phrase, when it is used of a person or a kingdom, as "will not be overthrown", and they read the psalms as saying God's order stands. Psalm 16:8, "I shall not be moved", is the same kind of phrase about a man. The file records the words and both readings. FIGURE is a fair mark on the "overthrown" reading. The stationary reading is the one the map toggle uses.
+
+10.3 Circle, compass, ends, corners, pillars.
+
+Isaiah 40:22. Circle of the earth. Quoted above. God sits above it and stretches the heavens like a curtain and a tent.
+Proverbs 8:27. "When he prepared the heavens, I was there: when he set a compass upon the face of the depth." A compass is a circle drawn with a compass. Job 26:10, "He hath compassed the waters with bounds, until the day and night come to an end."
+Job 38:4-6. "Where wast thou when I laid the foundations of the earth?... Who hath laid the measures thereof... or who hath stretched the line upon it? Whereupon are the foundations thereof fastened? or who laid the corner stone thereof?" Foundations, a measuring line, a corner stone.
+1 Samuel 2:8. "For the pillars of the earth are the LORD's, and he hath set the world upon them."
+Psalm 75:3. "The earth and all the inhabitants thereof are dissolved: I bear up the pillars of it." FIGURE if the pillars are the order that keeps a society from collapsing. Literal if the ground has pillars.
+Job 9:6. "Which shaketh the earth out of her place, and the pillars thereof tremble."
+Isaiah 11:12 and Revelation 7:1. Four corners of the earth. Revelation 7:1, "four angels standing on the four corners of the earth, holding the four winds." Revelation 20:8, "the four quarters of the earth." Corners here can mean directions. A disc model draws them as four points on the rim anyway.
+Daniel 4:10-11. A tree in the midst of the earth, the height great, "and the sight thereof to the end of all the earth."
+Matthew 4:8. "The devil taketh him up into an exceeding high mountain, and sheweth him all the kingdoms of the world." A high place from which the whole of the kingdoms is visible. On a globe, no mountain has that sight line. On a disc under a near dome, a high enough point sees the disc. Readers who do not take the passage as a literal sight line treat the showing as a vision. FIGURE is a fair mark. It is in the list because the literal sight line is part of the asked-for picture.
+Job 26:7. "He stretcheth out the north over the empty place, and hangeth the earth upon nothing." This is the line globe readers quote against pillars. It is in the same Bible as 1 Samuel 2:8. A complete list does not drop it. One reading: the north sky is empty and the Earth is unsupported in space. Another: "the north" is stretched over emptiness and the phrase "upon nothing" says no rival god holds the world up. The map should be able to draw pillars and, on a second toggle, hang the disc in an empty volume with nothing under it.
+
+10.4 Lights placed in the firmament, not a spinning ground.
+
+Genesis 1:14-17. God makes lights in the firmament of the heaven, for signs, seasons, days, and years, "and God set them in the firmament of the heaven to give light upon the earth." The greater light rules the day, the lesser light rules the night, and he made the stars also.
+Psalm 104:19. "He appointed the moon for seasons: the sun knoweth his going down."
+Deuteronomy 4:19 warns against worshipping the Sun, Moon, and stars, "which the LORD thy God hath divided unto all nations under the whole heaven."
+
+Luke 17:34-36 is the answer-text on the other side. At the coming of the Son of Man, in one night, two are in a bed, two are grinding, two are in a field. Readers take that as day and night happening at once in different places, which a globe supplies automatically and a single local Sun can also supply if some of the disc is in its light and some is outside it. It is not, by itself, a verse that says "sphere."
+
+
+11. THE FIRMAMENT, AND THE WORLD IF THE BIBLE IS DRAWN ALONE
+
+The Hebrew word translated firmament in Genesis 1 is raqia. The verb it belongs to means to beat, stamp, or spread by hammering, the way metal is beaten into a sheet. The Greek Old Testament used stereoma, something firm. The Latin used firmamentum, a support. That is the path into the English word firmament. Readers divide on whether the writers meant a solid vault or an expanse that has been spread out. Job 37:18 is the verse the solid reading leans on: "Hast thou with him spread out the sky, which is strong, and as a molten looking glass?" A molten looking glass is a cast metal mirror. Exodus 24:10, under God's feet, "a paved work of a sapphire stone, and as it were the body of heaven in his clearness." Ezekiel 1:22, a firmament "as the colour of the terrible crystal, stretched forth over their heads above." Ezekiel 1:26, above that firmament, a throne, and a figure on the throne. Isaiah 66:1, "The heaven is my throne, and the earth is my footstool." Psalm 104:2, "who stretchest out the heavens like a curtain." Amos 9:6, "It is he that buildeth his stories in the heaven, and hath founded his troop in the earth." Psalm 150:1, "the firmament of his power."
+
+Waters above. Genesis 1:6-8. "Let there be a firmament in the midst of the waters, and let it divide the waters from the waters." God divides the waters under the firmament from the waters above the firmament, and calls the firmament Heaven. Psalm 148:4, "Praise him, ye heavens of heavens, and ye waters that be above the heavens." Genesis 7:11, at the flood, "the windows of heaven were opened." Genesis 8:2 closes them. One reading: the waters above were a real store, and the flood used them. Another: the windows of heaven are a way to say the rain came. Some readers keep the waters above in place after the flood. Some empty them in Genesis 7. The map should offer both, because the text is used both ways.
+
+If nothing is added from Greek astronomy, from NASA, or from modern flat-earth books, and the King James lines are drawn as a stage, the world looks like this.
+
+- The dry land is called Earth. The seas are the waters that were gathered into one place. Genesis 1:9-10. The gathered-into-one-place line is why some drawings put one connected ocean and one connected land. The text does not give a mileage.
+- The land is laid out with foundations, a measuring line, and a corner stone. Pillars can be drawn under it. Job 26:7 can replace the pillars with empty space if that toggle is on.
+- The outer bound of the waters is a circle, a compass set on the face of the deep. Isaiah's circle and Proverbs' compass. Four corners, or four quarters, sit on that bound. The bound is a rim of the disc, not a second pole.
+- Over it is a vault, the firmament, called Heaven. It is drawn strong, like hammered metal or crystal, with the color of sapphire and of terrible crystal in the visions. It is stretched like a curtain or a tent. God is above it, on a throne, and the Earth is the footstool under the vault.
+- Waters sit above the vault. They can be a sea on the outside of the dome, or a store that the windows pour from.
+- The Sun, Moon, and stars are lights set in the firmament. They move. The Sun has a circuit from one end of heaven to the other, a tabernacle it comes out of, a going down it knows. The Moon is appointed for seasons. The stars are in the same firmament. None of these lines say the ground turns under fixed lights.
+- Joshua's day is the Sun and the Moon stopping in the midst of heaven for about a whole day. Hezekiah's sign is the Sun's shadow returning ten degrees.
+- Birds fly in the open firmament of heaven. Genesis 1:20. The vault is the ceiling of the region where things fly, not a low ceiling a person can touch on a hill. The text does not give the height.
+- The deep is below. Jonah's prayer speaks from the belly of hell, the deep. Foundations can tremble. This is the underside of the stage, not a ball of magma required by the text.
+- There is no ice wall in these verses. There is no Antarctic treaty, no local Sun at 3,000 miles, and no 32 mile diameter. Those numbers and that wall come from nineteenth and twentieth century flat-earth books. Keep them on their own toggles so a Bible stage and a modern disc can be compared.
+- There is no sentence that says "the Earth is a globe", and no sentence that uses the ball-word dur for the Earth. There is "circle." There is also "hangeth the earth upon nothing", which a solid-pillar model has to leave visible on the page.
+
+What this stage does not decide. It does not give the radius, the thickness of the vault, or the height of the Sun. Anyone who types a number there is adding something. The map should mark added numbers in a different color from the words that are actually in the text.
+
+ON THE MAP. A layer named "Bible stage", off by default.
+- Disc of land and sea inside a circular compass.
+- Vault mesh over it, crystal, with a sea above the vault that can be hidden.
+- Sun and Moon as lamps on the inside of the vault, on the circuit of Psalm 19. A button, "Joshua", holds them still. A button, "Ahaz", steps the Sun back ten degrees on a dial drawn on the ground.
+- Stars fixed in the vault, not on a celestial sphere around a globe, unless the user turns the globe sky back on.
+- Four corners marked. Pillars under the disc, with a second button that removes them and labels the view with Job 26:7.
+- Throne place above the vault, no figure drawn. The verse says a likeness. Do not invent a portrait.
+- A caption that can be switched: LITERAL STAGE, or FIGURE (tent, pillars, and corners as images). The geometry on screen can stay while the caption changes, so the user can see what is being treated as allegory.
+- This layer is a picture of texts. It is not a claim that the running research queue has adopted it, and it is not a change to the live site.
+
+
+12. THE CHURCH AND THE GLOBE
+
+The story people think they remember. The Church taught that the Earth was flat. Columbus was brave because the bishops said he would sail off the edge. Galileo was crushed for saying the Earth was a ball. Science then won, and the Church admitted the globe.
+
+The record is different, and the difference is the point of this section.
+
+Educated people in the Greek world had taken the Earth as a sphere since the classical era. Aristotle gave reasons. Eratosthenes measured it. That knowledge did not disappear when Europe became Christian. Historians of science, including Stephen Jay Gould, David Lindberg, Ronald Numbers, and Jeffrey Burton Russell, have said plainly that there was no age of flat-earth darkness among scholars. Russell's wording is that, with very few exceptions, no educated person in the Western tradition from the third century BC onward believed the Earth was flat. Lindberg and Numbers noted that hardly a medieval Christian scholar failed to acknowledge the sphere, and that many knew a circumference.
+
+The exceptions are real, and they should be named so the story is not cleaned up.
+- Lactantius, early fourth century, ridiculed the idea of a round Earth and of people hanging upside down on the other side.
+- Severian of Gabala and a few others in the Syrian tradition spoke of a flat Earth under a vault.
+- Cosmas Indicopleustes, sixth century, in Christian Topography, drew the Earth as a flat rectangle modeled on the tabernacle, longer east to west, with a vaulted heaven. Photius, a later reader, treated that view as strange. Cosmas was not the teacher of the Middle Ages. His book was little copied. He is famous now because nineteenth century writers needed a medieval flat-earther and he is the one with pictures.
+
+Against those names, the ordinary teaching is the sphere.
+- Bede, the Northumbrian monk, in the eighth century, in his book on reckoning time, said the Earth is round, and round like a ball in every direction, not round like a shield. A shield is the flat circle. Bede is rejecting that.
+- Medieval textbooks, including Sacrobosco's Sphere, taught a sphere and its circumference.
+- Thomas Aquinas received the sphere as the ordinary account of the world.
+- Dante's cosmos is spheres. Jerusalem is on a globe, not on a disc.
+- Copernicus argued to people who already granted a globe. His fight was about whether the globe moves.
+
+Columbus. The scholars who objected to his plan objected to the distance. He used a small Earth and a short Asia, so he thought Japan and the Indies lay a manageable sail to the west. They were right that his distance was too small. The Americas happened to be in the way. The scene of a council waving a flat-earth Bible at him comes from Washington Irving's 1828 biography, a literary book. Later historians have called that council scene an invention. The "sail off the edge" story is Irving's kind of story.
+
+How the false story spread.
+- William Whewell, in 1837, pointed at Lactantius and Cosmas as examples of flat-earth belief, which made two exceptions look like an era.
+- Antoine-Jean Letronne, in the 1830s, wrote as if Cosmas represented medieval opinion.
+- John William Draper, History of the Conflict between Religion and Science, 1874, said the Church's tradition forbade any figure of the Earth but the flat one revealed in Scripture. That sentence is the myth stated as history.
+- Andrew Dickson White, The Warfare of Science with Theology in Christendom, 1896, enlarged the same picture. White was arguing that dogma fights science. A flat-earth Church was useful to the argument. It was not a finding from the medieval textbooks.
+- The myth was at full strength from about 1870 to 1920, which is also when evolution fights were hot. "Flat earther" became an insult in that period. The insult outlived the history it was based on.
+
+What the Church actually fought was the moving Earth, not the ball.
+
+Ptolemy's system, the one the universities taught, is a globe that stays still while the Sun, Moon, planets, and stars travel around it. It already has the curvature, the round eclipse shadow, and Eratosthenes. It is not a flat Earth. Objecting to Copernicus is possible only after you have granted the globe.
+
+- Copernicus published On the Revolutions of the Heavenly Spheres in 1543. The book was read. It was not banned at once.
+- In 1616 the Congregation of the Index required Copernicus to be corrected, on the judgment that a Sun-centered, moving-Earth system was contrary to Scripture as then read, including Joshua's stopped Sun. The subject was the motion, and the reading of those verses.
+- Galileo's case in 1633 was the same subject. He had been told in 1616 not to hold or defend the motion of the Earth as a fact. His Dialogue was judged to have done so. He recanted the motion of the Earth and lived under house arrest. The sentence does not say he was condemned for calling the Earth a ball. He and his judges were arguing about a globe.
+- A Table Talk remark attributed to Martin Luther mocks the astronomer who would reverse the whole science of astronomy, and it appeals to Joshua. Protestants had no Index and no Galileo trial. The remark, if Luther's, is still about a moving Earth, not a flat one. Many Protestant teachers went on using a globe the whole time.
+
+How that changed.
+- The ban was on a model of motion. As the measurements accumulated, the prohibition was relaxed in practice long before it was relaxed on paper.
+- In 1757 the Index dropped the general prohibition on books that taught the motion of the Earth.
+- In 1835 Galileo's Dialogue and Copernicus's book were dropped from the Index.
+- In 1992 Pope John Paul II addressed the Galileo case and said the judges of that time had been wrong in the way they handled it. The addresses around 1979 and 1992 are the modern Catholic close of the affair.
+- None of those steps was the Church "finally admitting a globe." The globe had been the classroom Earth for centuries. The step was admitting that the globe moves, and that Joshua and the psalms had been used past their meaning when they were used to forbid that motion.
+
+A flat-earth reader can still say the medieval scholars were wrong and the King James sentences should have been taken literally the whole time. That is a theological argument. It is not the historical claim that the Church spent the Middle Ages hunting people for believing in a ball. The Church's real astronomical trial was about whether the ball stands still.
+
+
+13. A DICTIONARY OF THE WORDS
+
+These are the terms used in flat-earth talks and books. The short definition is the community's meaning. Where the ordinary scientific meaning differs, the second sentence says so.
+
+Aether, or aetheric wind. A medium some writers put in the sky to explain a gyro drift they do not want to call rotation. Nineteenth century physics had an aether as the carrier of light. The Michelson-Morley experiment is why that version was dropped. The flat-earth aether is a later reuse of the word.
+
+Allegory. A reading in which a Bible line is a figure. This file still lists the line. See section 10.
+
+Angular size. How big something looks, as an angle, not a mileage. A small near Sun can look the same size as a large far Sun. Any Sun-height number on the map has to be paired with an angular size or it is free.
+
+Antarctic Treaty. The 1959 agreement that sets aside Antarctica for peace and science and freezes territorial claims. In flat-earth use, a claimed ban on going to the rim in summer so nobody can see the 24 hour Sun or the ice wall. The treaty is not that ban. See section 5.
+
+Azimuthal equidistant. A map that keeps true distance and true direction from one center point. Centered on the North Pole, it becomes the common flat-earth world picture. As a globe projection it stretches east-west distances away from the center. See section 7.
+
+Ball. The word dur in Isaiah 22:18, used of a man tossed like a ball. Not the word in Isaiah 40:22.
+
+Barrel distortion. A lens bend that bows straight lines outward, stronger far from the center. Lines through the center stay straight. See section 8.
+
+Bedford Level. The canal tests in section 2.
+
+Bible cosmology, or biblical cosmology. A reading that builds the world from the firmament, the waters above, the circle, the pillars, and the moving Sun. Section 11 is that drawing, with the allegory switch left in the user's hand.
+
+Blue Marble. Either the single Apollo 17 photograph of 1972 or one of the later computer composites. The dictionary point is that the name covers both, and they are not the same kind of picture. See section 9.
+
+Bulge. The middle of a long level line standing above the chord of the ends. What Wallace's middle mark and Oldham's middle pole showed.
+
+Chord. A straight line from one point on a curve to another. The sight line in the boards test.
+
+Circle of the earth. Isaiah 40:22, Hebrew chug. Circle, circuit, or vault. Not the word "globe" and not the word dur.
+
+Circuit. Psalm 19. The Sun's path from one end of heaven to the other.
+
+Close Sun, or local Sun, or spotlight Sun. A Sun a few thousand miles up that lights a patch of the disc and moves in a circle over it. A common community height is about 3,000 miles, and a common diameter is about 32 miles. Those numbers are not in the Bible. They are model settings. The map should treat them as sliders.
+
+Composite. A picture assembled from many photographs. The 2002 Blue Marble is one. A composite can be honest and still be the wrong thing to compare with a single frame.
+
+Compass. Proverbs 8:27 and Job 26:10. A circle drawn on the deep. In the stage of section 11, the rim.
+
+Concave Earth, or Koreshan. The hollow model Morrow was trying to support in 1896. The opposite of a globe and not the same as a flat disc. Included so an old canal test is not filed under the wrong model.
+
+Corners. The four corners of the earth in Isaiah and Revelation. Directions, or four points on the rim, depending on the reading.
+
+Curvature. The falling away of a surface from a tangent. See section 1 for the 8 inch rule and the ways it is misused.
+
+Declination, in Rowbotham's use. The drop of the surface. Not the sky coordinate of the same name, which is a different word.
+
+Defish. A software slider that assumes a fish-eye photo and tries to bend it back to rectilinear. Used on a photo that was already rectilinear, it invents a bend. See section 8.
+
+Density and buoyancy. The pair some speakers offer instead of gravity. Heavy things "fall" because they are denser than air. This does not by itself give a direction called down on a disc, and it does not replace a measured weight. Listed because the videos use it.
+
+Dip of the horizon. The angle by which the horizon sits below a true level line. It grows with the square root of height on a globe and stays near zero on a disc, refraction aside.
+
+Dome. The modern word for the firmament when it is drawn as a solid vault. Some models put the whole disc under a dome and stop the sky there. Some add a second dome. The Bible word is firmament. See section 11.
+
+Drop. How far the surface has fallen below a starting tangent. Not the same number as the amount hidden from an elevated eye.
+
+Electromagnetic accelerator. A phrase some speakers use for a force that sticks things to the disc. It is not a specified device. If it is put on the map it needs a number and a direction, or it is only a label.
+
+Ends of the earth. A Bible phrase for the farthest places, and in the disc reading the rim.
+
+EPIC. The camera on DSCOVR, far sunward of Earth, which photographs the whole sunlit face several times a day. A real full-disc camera, not a mosaic. See section 9.
+
+Firmament. Genesis 1, the thing God made to divide waters from waters, which he called Heaven. Hebrew raqia. See section 11.
+
+Fish eye. A very wide lens that bends straight lines except through the center of the frame. See section 8.
+
+Flerfer. A joke spelling of flat-earther, used by critics. Not a word the map needs on a button.
+
+Foundations. Job 38 and Psalm 104. The base the Earth is said to be laid on.
+
+Four quarters. Revelation 20:8. With the four corners, the rim marks of the Bible stage.
+
+Geocentric. The Earth is the center and does not move. Ptolemy's version is a globe that does not move. It is not a flat Earth. Mixing the two words hides the thing the Galileo case was about.
+
+Gleason's map. Alexander Gleason's north-polar azimuthal map, 1890s, offered by him in support of a flat Earth. The drawing matches a standard projection. See section 7.
+
+Globe. In this file, the spherical Earth of measured radius about 6,371 km, rotating once a sidereal day, tilted about 23.4 degrees. The word the King James Bible does not use for the Earth.
+
+Globehead. An insult in some videos. This file says "globe model" and "globe reading."
+
+Great circle. The shortest path between two points on a sphere. What long flights approximate. On a flat map the same path can look curved. See section 7.
+
+Green screen. The charge that a photograph was staged. It was said of The Final Experiment after the travelers reported a 24 hour Sun. A charge is not a measurement. The map shows the predicted Sun instead.
+
+Hidden amount. How much of a distant object is below the horizon after eye height is taken into account. The number the 8 inch rule is often mistaken for.
+
+Horizon at eye level. The claim that the horizon always rises to meet the eye, as on an endless plane. A level instrument from a height is the test. See horizon dip.
+
+Ice wall. The Antarctic rim in the modern disc model, high enough that the ocean does not run off, and in some tellings guarded so nobody crosses it. Not a King James phrase. Its own toggle.
+
+Jet stream. A fast high wind, sometimes offered to close the gap between a short flight time and a long disc distance. The wind is real and is not large enough to double the speed of a subsonic airliner for twelve hours.
+
+Joshua's long day. Joshua 10. The Sun and the Moon stop. See section 10.1.
+
+Level. In these talks, "water always finds its level", meaning a flat plane. In surveying, a level surface follows the gravity surface, which on a globe is curved, and a spirit level shows the local tangent.
+
+Looming. Refraction lifting a distant object into view. The reason a low camera can see a far sheet over water that geometry puts below the horizon.
+
+Mercator. A sea chart that keeps angles and stretches high latitudes. Greenland looks enormous. Not a photograph of a changed continent.
+
+Midnight sun. The Sun staying up through the local night. It happens inside the Arctic and Antarctic circles in the right season. On the tilted globe it is geometry. On the usual disc it does not happen at the rim. See section 5.
+
+Molten looking glass. Job 37:18. The sky compared to a cast metal mirror. The verse the solid-vault reading uses.
+
+Mosaic. Same practical meaning as composite in this file. Many images joined.
+
+NASA CGI. The charge that a space image is a drawing. Some public images are composites and should be labeled. Some are single frames. Section 9 separates them. "CGI" as a single label for all of them erases that difference.
+
+Operation Highjump. The 1946-47 U.S. Navy Antarctic expedition. In flat-earth telling, a failed assault on the ice wall. In the Navy's record, a large cold-weather exercise and mapping trip. The dictionary notes the two uses. The map does not need a battle layer.
+
+Parallax. Rowbotham's pen name.
+
+Perspective. The true rule that distant things look smaller. In flat-earth use, also the explanation of why a hull disappears. Perspective shrinks. It does not hide the bottom and spare the top. See section 6.
+
+Pillars. 1 Samuel 2:8, Psalm 75:3, Job 9:6. Supports under the Earth. Toggle, because Job 26:7 is in the same book list.
+
+Polaris. The north star. Its altitude above the horizon is about the observer's latitude. On the disc it sits over the center. On the globe it sits on the axis.
+
+Raqia. The Hebrew word behind "firmament." From the verb for beating or spreading metal. See section 11.
+
+Rectilinear. A lens that keeps straight lines straight, including lines that miss the center. The control lens in the fish-eye test.
+
+Refraction. Light bending as it passes through air of changing density. Standard surveying refraction, a strong inversion, and no refraction should be three positions of one slider on every optical test in this file.
+
+Rhumb line. A path of constant compass bearing. Straight on a Mercator chart. Not the shortest path on a globe, and not the disc straight line either.
+
+Ring laser gyroscope. The instrument in section 4. Reads rotation rate by the Sagnac effect.
+
+Sagnac effect. The time difference between light sent both ways around a turning loop. The physical effect the ring laser uses.
+
+Sagitta. The height of an arc above its chord. About 6 feet for a 6 mile chord on this Earth. Oldham's result.
+
+Sidereal day. 23 hours 56 minutes. One turn relative to the stars. 15.04 degrees per hour. The gyro number.
+
+Sine of latitude. The factor that turns 15.04 degrees per hour into the reading of an upright gyro. Full at the pole, zero at the equator.
+
+South celestial pole. The point southern stars circle. Opposite the north celestial pole on a globe. On a disc there is no place to put it unless a second machine is added. See section 6.
+
+Stereoma. The Greek word used for the firmament. It means something solid. Part of why the English is "firmament" and not "sky" only.
+
+Sundial of Ahaz. Isaiah 38 and 2 Kings 20. The shadow returns ten degrees. The sentence moves the Sun.
+
+Temperature inversion. Air getting warmer as you go up, over a short height. It can bend a sight line down and make a curved canal look flat, or a flat one look concave. The reason the Bedford arguments never died.
+
+Theodolite. A surveying telescope that measures angles against a level. Wallace and Oldham used one. A camera on a tripod is not automatically a theodolite.
+
+Universal acceleration. A model in which the disc accelerates upward at 1 g, so people feel weight without gravity. It is a different model from density-and-buoyancy, and the videos sometimes mix them. Constant proper acceleration has consequences for the gyro and for light that the map should not invent numbers for unless those numbers are written next to the toggle.
+
+UN flag. An azimuthal equidistant world map inside olive branches. Flat-earth use treats it as a confession. The UN's use is a projection chosen so the emblem has no country at its center.
+
+Vanishing point. The perspective point where parallel lines meet in a drawing. Real, and not a substitute for a horizon that hides hulls.
+
+Vault. The firmament drawn solid. See dome and raqia.
+
+Waters above. Genesis 1:7 and Psalm 148:4. A sea or store above the firmament. Its own toggle, including a version that empties at the flood.
+
+Windows of heaven. Genesis 7:11. The floodgates in the vault. FIGURE or literal on the same switch as the rest of the stage.
+
+Zetetic, zeteticism. Rowbotham's word for his method: trust the senses and the level, doubt the globe. The name of his book, Zetetic Astronomy. On the map it is only a historical label. The tools themselves should show both predictions, which is stricter than trusting one glance along a canal.
+
+
+14. WHAT TO BUILD ON THE MAP, IN ORDER
+
+The running research queue is already writing the disc, the camera, and the tiles. These tools sit on top of that work later. They are not a change to its prompts.
+
+1. A single experiment panel with DISC and GLOBE, and a refraction slider with three honest positions: none, standard one-seventh, strong inversion.
+2. Bedford preset and Boards preset, because they are the same geometry and they teach the slider.
+3. Ship and pylon row, because they teach hull-first against perspective, and the zoom button has to be honest.
+4. Lens window, rectilinear and fish eye, center crosshair required before a horizon is allowed to count.
+5. Flight pair, five southern presets and one northern control, both distances and both speeds.
+6. Sun tool: Eratosthenes sticks, Union Glacier on the December 2024 dates, and the Bible-stage lamps with Joshua and Ahaz as buttons.
+7. Gyro readout at the pin: 0 on the disc, 15.04 times the sine of latitude when the instrument stands upright on the globe.
+8. Picture tool: one land mask, altitude slider, projection buttons, SINGLE FRAME or COMPOSITE printed in the corner.
+9. Bible stage layer, off by default, with pillars, waters above, and the ice wall on separate switches, and a LITERAL / FIGURE caption.
+
+Every tool prints the prediction of the model that is switched on. None of them should be labeled "proof" by the software. The recorded results live in this file. The map's job is to let a person see what each model said would happen, at the same place, at the same time, through the same lens.
