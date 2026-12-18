@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / "globalstatus"
-DEFAULT_HOST = "107.180.116.144"
+DEFAULT_HOST = "97.74.200.39"
 DEFAULT_USER = "globalstatus@globalstatus.app"
 DEFAULT_PORT = 21
 SKIP_NAMES = {".", "..", ".ftpquota"}
