@@ -76,13 +76,18 @@
     g.fillText(text, x, y);
   }
 
-  // Globe: part of a target of height ht hidden behind the water, observer ho, distance len, refraction k.
+  // Globe: part of a target hidden behind the water, observer ho, distance len, refraction k.
+  // Dec 21, 2026 fix: this is the height of the horizon sight line above the water at the target,
+  // Re * (1 / cos(beta) - 1). It is not reduced by the target height ht; callers cap it at ht
+  // (Math.min(hid, ht)) and treat hid >= ht as fully hidden. With ht = 0 it is the lowest target
+  // height that is seen. Before, ht was subtracted here, so nothing was hidden until about the
+  // distance where the top of the target goes.
   function hiddenGlobe(len, ho, ht, k) {
     var Re = R / (1 - (k || 0));
     var alpha = Math.acos(Re / (Re + ho));
     var beta = len / Re - alpha;
     if (beta <= 0) return 0;
-    return Math.max(0, Re * (1 / Math.cos(beta) - 1) - ht);
+    return Math.max(0, Re * (1 / Math.cos(beta) - 1));
   }
   function horizonDist(ho, k) { var Re = R / (1 - (k || 0)); return Re * Math.acos(Re / (Re + ho)); }
   function dipDeg(ho, k) { var Re = R / (1 - (k || 0)); return Math.acos(Re / (Re + ho)) * R2D; }
@@ -90,7 +95,7 @@
   // ================================================================ LINE OF SIGHT OVER WATER: card look (Dec 21, 2026)
   // Visual upgrade only: Will's ocean photo behind the views and his schooner photo as the ship.
   // Every calculation, control and value is the same as before.
-  var LOS_V = "ng20261221b";
+  var LOS_V = "ng20261221c";
   // Te Vega (later Deva), schooner built 1930: main mast + topmast 41.3 m (135 ft 6 in) from the waterline.
   function losNum(m) { return (Math.round(m * 10) / 10).toString(); }
   function losHm(m) { var ft = m / FOOT; return losNum(m) + " m (" + (Math.abs(ft - 135.5) < 0.05 ? "135 ft 6 in" : Math.round(ft) + " ft") + ")"; }
