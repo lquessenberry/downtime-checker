@@ -131,7 +131,7 @@
     var when = d.toUTCString().replace(":00 GMT", " UTC").replace(" GMT", " UTC");
     api.render({
       title: "24-HOUR ANTARCTIC SUN",
-      sub: "Follows the map clock. Turn on SEASONS to play the year; this card updates with it. Clock: " + when + ".",
+      sub: "Follows the map clock. Press PLAY to run through the year; this card updates with it. Clock: " + when + ".",
       rows: [
         { label: "Sun altitude at the South Pole", globe: api.fmt.deg(alt) + (alt > 0 ? " (above the horizon)" : " (below the horizon)"), flat: "Depends on the sun's height and path over the disc", observed: "Six months of continuous daylight at the South Pole, highest at the December solstice" },
         { label: "Sun declination", globe: api.fmt.deg(decl), flat: "\u2014", observed: "\u2014" },
@@ -147,6 +147,7 @@
       // If Seasons is off, set the clock to the December solstice so the test starts in context.
       var S = window.GsaFlatEarthSeasons;
       if (!(S && S.isEnabled && S.isEnabled())) api.setClock(new Date(Date.UTC(2026, 11, 21, 12, 0, 0)), true);
+      api.yearControls("fe-antarctic");
       antRender(api);
       ant.timer = setInterval(function () { if (window.GsaFlatEarthTests.active() === "fe-antarctic") antRender(api); }, 1000);
     },

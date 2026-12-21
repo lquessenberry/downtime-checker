@@ -310,10 +310,12 @@
     return new Date(Date.UTC(YEAR, Number(date.slice(5, 7)) - 1, Number(date.slice(8, 10)), h, mi, sec));
   }
   function holdingClock() {
-    return !state.destroyed && state.enabled && flatActive();
+    if (!state.destroyed && state.enabled && flatActive()) return true;
+    // A test card's own year PLAY (Seasons off) also holds the map clock.
+    try { var T = root.GsaFlatEarthTests; return !!(T && T.holdingClock && T.holdingClock()); } catch (e) { return false; }
   }
   function drawingOwnNight() {
-    return holdingClock();
+    return !state.destroyed && state.enabled && flatActive();
   }
   function holdClock() {
     var v = viewerOf();
@@ -811,6 +813,8 @@
     holdingClock: holdingClock,
     drawingOwnNight: drawingOwnNight,
     isEnabled: function () { return state.enabled; },
+    isPlaying: function () { return !!state.playing; },
+    getSpeed: function () { return state.speed; },
     destroy: function () {
       state.destroyed = true;
       state.enabled = false;
