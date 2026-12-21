@@ -14,6 +14,7 @@
   "use strict";
   var collator = new Intl.Collator("en", { sensitivity: "base", numeric: true, ignorePunctuation: false });
 
+  var PINNED_TOP = ["fe-sightline", "fe-stars"];
   function isButton(n) { return n.nodeType === 1 && n.tagName === "BUTTON"; }
   function isMaster(n) {
     return isButton(n) && (n.hasAttribute("data-cat-all") || n.hasAttribute("data-welcome-cat-all"));
@@ -59,7 +60,18 @@
     moved.forEach(function (m) {
       if (belongsTo(m, last.btn)) last.nodes.push(m); else keepTail.push(m);
     });
+    // noglobe.app (Will, Dec 21 2026): upgraded tests go to the top of the list, in this
+    // order; every other layer keeps the alphabetical order below them.
+    function pinRank(u) {
+      var k = u.btn.getAttribute("data-layer-toggle") || u.btn.getAttribute("data-welcome-layer") || "";
+      return PINNED_TOP.indexOf(k);
+    }
     var sorted = units.slice().sort(function (a, b) {
+      var pa = pinRank(a), pb = pinRank(b);
+      if (pa >= 0 || pb >= 0) {
+        if (pa >= 0 && pb >= 0) return pa - pb;
+        return pa >= 0 ? -1 : 1;
+      }
       var c = collator.compare(layerName(a.btn), layerName(b.btn));
       return c !== 0 ? c : a.idx - b.idx;
     });

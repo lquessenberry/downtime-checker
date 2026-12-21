@@ -191,3 +191,24 @@
 .gs-fet.is-min .los-more { display: none !important; }
 .gs-fet-los .los-dims { font-size: 10.5px; color: #8fa2ac; margin-top: -2px; }
 @media (max-width: 700px) { .gs-fet-los .los-dims { font-size: 9.5px; } }
+
+/* STAR TRAILS card look (noglobe.app, Dec 21 2026): two simulated long-exposure sky views,
+   tiles, observed note, restyled exposure slider and a folding numbers table. It reuses the
+   LINE OF SIGHT OVER WATER card style (.gs-fet-los) and only applies while this card is open. */
+.gs-fet-stars .st-sky { display: block; width: 100%; height: 270px; background: #03060b; }
+.gs-fet-stars .st-tiles .los-v { font-size: 16px; }
+.gs-fet-stars .los-tile:nth-child(1) .los-v { color: #ffd166; }
+.gs-fet-stars .los-tile:nth-child(2) .los-v { color: #7fd3ff; }
+.gs-fet-stars .los-tile:nth-child(3) .los-v { color: #d3b3f0; }
+.gs-fet-stars .st-obs { display: flex; gap: 10px; align-items: baseline; padding: 7px 10px; border: 1px solid #4a3f1c; border-left: 3px solid #ffd166; border-radius: 10px; background: #14120a; }
+.gs-fet-stars .st-obs-k { flex: 0 0 auto; font-size: 10px; font-weight: bold; letter-spacing: 1px; color: #ffd166; }
+.gs-fet-stars .st-obs-t { font-size: 11.5px; color: #f0dca0; }
+@media (max-width: 700px) {
+  .gs-fet-stars .st-sky { height: 176px; }
+  .gs-fet-stars .st-tiles { flex-wrap: wrap; }
+  .gs-fet-stars .st-tiles .los-tile { flex: 1 1 30%; }
+  .gs-fet-stars .st-tiles .los-v { font-size: 13px; }
+  .gs-fet-stars .st-obs { gap: 6px; padding: 5px 7px; }
+  .gs-fet-stars .st-obs-k { font-size: 9px; }
+  .gs-fet-stars .st-obs-t { font-size: 10px; }
+}
