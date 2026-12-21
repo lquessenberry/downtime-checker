@@ -185,7 +185,260 @@
   });
 
   // ================================================================ STAR TRAILS
-  var star = { lon: -90, lat: 45 };
+  // Card look upgrade (noglobe.app, Dec 21 2026): two simulated long-exposure sky views
+  // (globe model, flat model), number tiles, an exposure slider and a folding numbers table,
+  // in the same style as the LINE OF SIGHT OVER WATER card. The table rows are unchanged.
+  //
+  // Sky views are fisheye views of the whole sky above the observer, zenith in the middle,
+  // horizon on the circle, north at the top. Each star is turned around the celestial pole it
+  // circles, by the angle the exposure covers (360 degrees per sidereal day, 23 h 56 min 4 s).
+  // Globe: stars circle the nearer celestial pole, which stands |latitude| above the horizon
+  // toward that pole; near the equator both poles sit low on opposite horizons, and stars in
+  // each half of the sky circle their own pole. Flat model: one centre, the north celestial
+  // pole. The card gives no height for that pole in the flat model, so it is drawn at the
+  // zenith (straight above the centre of the disc), and the view says so.
+  var star = { lon: -90, lat: 45, hours: 3 };
+  var SIDEREAL_DAY_H = 23 + 56 / 60 + 4 / 3600;
+  var starUi = null, starSeed = null, starFold = null;
+
+  function stMk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function stCanvas(parent, cls) {
+    var cv = stMk("canvas", cls);
+    parent.appendChild(cv);
+    var o = { canvas: cv, ctx: cv.getContext("2d"), w: 0, h: 0 };
+    o.fit = function () {
+      var rc = cv.getBoundingClientRect();
+      var w = Math.max(60, Math.round(rc.width || cv.clientWidth || parent.clientWidth || 240));
+      var h = Math.max(40, Math.round(rc.height || cv.clientHeight || 200));
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      o.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      o.w = w; o.h = h;
+      return o;
+    };
+    return o;
+  }
+  function stRand(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  // Fixed star field on the celestial sphere (equatorial frame: z toward the north celestial pole).
+  function stStars() {
+    if (starSeed) return starSeed;
+    var rnd = stRand(20261221), out = [];
+    var cols = ["#ffffff", "#dce8ff", "#fff4dc", "#ffe6c2", "#cfe0ff", "#ffffff", "#ffd9b0"];
+    for (var i = 0; i < 900; i++) {
+      var z = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - z * z);
+      var mag = Math.pow(rnd(), 2.6);
+      out.push({ v: [r * Math.cos(a), r * Math.sin(a), z], b: 0.3 + 0.7 * mag, s: 0.5 + 1.3 * mag, c: cols[Math.floor(rnd() * cols.length)], m: rnd() });
+    }
+    starSeed = out;
+    return starSeed;
+  }
+  function stCross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function stDot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function stRot(v, k, t) {
+    var c = Math.cos(t), s = Math.sin(t), kv = stCross(k, v), d = stDot(k, v);
+    return [v[0] * c + kv[0] * s + k[0] * d * (1 - c), v[1] * c + kv[1] * s + k[1] * d * (1 - c), v[2] * c + kv[2] * s + k[2] * d * (1 - c)];
+  }
+  function stLabel(g, text, x, y, color, size, align) {
+    g.font = "bold " + size + "px 'IBM Plex Mono', monospace";
+    g.textAlign = align || "left"; g.textBaseline = "middle";
+    var w = g.measureText(text).width;
+    var lx = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+    g.fillStyle = "rgba(3,6,12,0.66)";
+    g.beginPath();
+    if (g.roundRect) g.roundRect(lx - 4, y - size / 2 - 3, w + 8, size + 6, 4); else g.rect(lx - 4, y - size / 2 - 3, w + 8, size + 6);
+    g.fill();
+    g.fillStyle = color; g.fillText(text, x, y + 0.5);
+  }
+  // Equatorial vector -> observer's horizon frame at latitude lat: [east, north, up].
+  function stHorizon(v, lat) {
+    var p = lat * D2R, s = Math.sin(p), c = Math.cos(p);
+    return [-v[1], v[2] * c - v[0] * s, v[2] * s + v[0] * c];
+  }
+  var ST_N = [0, 0, 1], ST_S = [0, 0, -1];
+
+  // opts: { lat, hours, flat, poles: [{ axis, ccw, half }] }  half: "n" | "s" | null
+  function stSky(o, opts) {
+    o.fit();
+    var g = o.ctx, W = o.w, H = o.h;
+    var lat = opts.skyLat != null ? opts.skyLat : opts.lat;
+    var cx = W / 2, cy = H / 2 + 2, R = Math.min(W, H) / 2 - (W < 200 ? 12 : 16);
+    // backdrop
+    g.fillStyle = "#03060b"; g.fillRect(0, 0, W, H);
+    g.save();
+    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.clip();
+    var sky = g.createRadialGradient(cx, cy, R * 0.05, cx, cy, R);
+    sky.addColorStop(0, "#0a1530"); sky.addColorStop(0.6, "#07102a"); sky.addColorStop(0.9, "#0b1a36"); sky.addColorStop(1, "#14294a");
+    g.fillStyle = sky; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    // faint milky band
+    g.save(); g.translate(cx, cy); g.rotate(-0.6);
+    var mw = g.createLinearGradient(0, -R * 0.35, 0, R * 0.35);
+    mw.addColorStop(0, "rgba(150,170,220,0)"); mw.addColorStop(0.5, "rgba(160,180,230,0.07)"); mw.addColorStop(1, "rgba(150,170,220,0)");
+    g.fillStyle = mw; g.fillRect(-R, -R * 0.35, 2 * R, R * 0.7);
+    g.restore();
+
+    function proj(h) {
+      var alt = Math.asin(Math.max(-1, Math.min(1, h[2])));
+      var rr = (Math.PI / 2 - alt) / (Math.PI / 2) * R;
+      var az = Math.atan2(h[0], h[1]); // from north toward east
+      return [cx + rr * Math.sin(az), cy - rr * Math.cos(az), alt];
+    }
+    var sweep = opts.hours / SIDEREAL_DAY_H * 2 * Math.PI;
+    var steps = Math.max(2, Math.ceil(sweep / (2 * Math.PI) * 160));
+    g.lineCap = "round";
+    stStars().forEach(function (st) {
+      var pole = opts.poles[0];
+      if (opts.poles.length > 1) pole = st.v[2] >= 0 ? opts.poles[0] : opts.poles[1];
+      // start each trail at a fixed hour angle offset so the picture is steady
+      var base = stRot(st.v, pole.axis, st.m * 2 * Math.PI);
+      var sign = pole.ccw ? 1 : -1;
+      var pts = [];
+      for (var k = 0; k <= steps; k++) {
+        var v = stRot(base, pole.axis, sign * sweep * k / steps);
+        var q = proj(stHorizon(v, lat));
+        pts.push(q[2] >= -0.002 ? q : null);
+      }
+      var vis = pts.some(function (q) { return !!q; });
+      if (!vis) return;
+      // Glow is a wider faint stroke under the trail. Canvas shadowBlur is not used: with the
+      // circular clip it corrupted the drawing in some browsers (missing trails, block artefacts).
+      var path = new Path2D();
+      var pen = false;
+      for (var j = 0; j < pts.length; j++) {
+        var q = pts[j];
+        if (!q) { pen = false; continue; }
+        if (!pen) { path.moveTo(q[0], q[1]); pen = true; } else path.lineTo(q[0], q[1]);
+      }
+      var lw = st.s * (W < 200 ? 0.8 : 1);
+      g.shadowBlur = 0;
+      g.strokeStyle = st.c;
+      if (st.b > 0.55) { g.globalAlpha = 0.10 + 0.14 * st.b; g.lineWidth = lw * 3.2; g.stroke(path); }
+      g.globalAlpha = 0.22 + 0.72 * st.b;
+      g.lineWidth = lw;
+      g.stroke(path);
+      g.beginPath();
+      var head = pts[pts.length - 1];
+      if (head) { g.globalAlpha = 0.55 + 0.45 * st.b; g.fillStyle = st.c; g.beginPath(); g.arc(head[0], head[1], st.s * 0.7, 0, Math.PI * 2); g.fill(); }
+    });
+    g.shadowBlur = 0; g.globalAlpha = 1;
+    // horizon glow
+    var hg = g.createRadialGradient(cx, cy, R * 0.82, cx, cy, R);
+    hg.addColorStop(0, "rgba(70,110,170,0)"); hg.addColorStop(1, "rgba(80,120,180,0.22)");
+    g.fillStyle = hg; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    g.restore();
+
+    // horizon ring and compass points
+    g.strokeStyle = "rgba(150,190,220,0.55)"; g.lineWidth = 1.2;
+    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+    var fs = W < 200 ? 8 : 10;
+    g.font = "bold " + fs + "px 'IBM Plex Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+    [["N", 0, -1], ["E", 1, 0], ["S", 0, 1], ["W", -1, 0]].forEach(function (d) {
+      g.fillStyle = d[0] === "N" ? "#ffd166" : "#9fb3bd";
+      g.fillText(d[0], cx + d[1] * (R + (W < 200 ? 6 : 8)), cy + d[2] * (R + (W < 200 ? 6 : 8)));
+    });
+
+    // poles and direction arrows
+    opts.poles.forEach(function (pl) {
+      var q = proj(stHorizon(pl.axis, lat));
+      if (q[2] < -0.01) return;
+      g.fillStyle = "#ffd166"; 
+      g.beginPath(); g.arc(q[0], q[1], 2.6, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+      g.strokeStyle = "rgba(255,209,102,0.9)"; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(q[0] - 7, q[1]); g.lineTo(q[0] - 3, q[1]); g.moveTo(q[0] + 3, q[1]); g.lineTo(q[0] + 7, q[1]);
+      g.moveTo(q[0], q[1] - 7); g.lineTo(q[0], q[1] - 3); g.moveTo(q[0], q[1] + 3); g.lineTo(q[0], q[1] + 7); g.stroke();
+      // direction arrow on a ring around the pole (kept inside the sky circle)
+      var rr = Math.max(14, Math.min(R * 0.26, R - Math.hypot(q[0] - cx, q[1] - cy) - 4));
+      var col = pl.color;
+      var a0 = pl.ccw ? Math.PI * 0.3 : Math.PI * 0.7, a1 = pl.ccw ? -Math.PI * 0.35 : Math.PI * 1.35;
+      g.strokeStyle = col; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(q[0], q[1], rr, a0, a1, pl.ccw); g.stroke();
+      // arrow head at a1, tangent in the direction of travel
+      var ex = q[0] + rr * Math.cos(a1), ey = q[1] + rr * Math.sin(a1);
+      var tang = a1 + (pl.ccw ? -Math.PI / 2 : Math.PI / 2);
+      g.fillStyle = col;
+      g.beginPath();
+      g.moveTo(ex + 7 * Math.cos(tang), ey + 7 * Math.sin(tang));
+      g.lineTo(ex + 4.5 * Math.cos(tang + 2.6), ey + 4.5 * Math.sin(tang + 2.6));
+      g.lineTo(ex + 4.5 * Math.cos(tang - 2.6), ey + 4.5 * Math.sin(tang - 2.6));
+      g.closePath(); g.fill();
+      var lx = q[0], ly = q[1] + (q[1] - cy > 0 ? -12 : 13);
+      stLabel(g, pl.name, lx, ly, "#ffd166", fs - 1, "center");
+    });
+    // caption at the bottom of the panel
+    if (opts.caption) stLabel(g, opts.caption, 5, H - (fs / 2 + 5), "#c5d0d6", fs - 1, "left");
+    stLabel(g, stHours(opts.hours), W - 5, fs / 2 + 5, "#c5d0d6", fs - 1, "right");
+  }
+
+  function stBuild() {
+    var card = document.getElementById("gsa-fe-test-card");
+    if (!card) return;
+    card.classList.add("gs-fet-los", "gs-fet-stars");
+    var controls = card.querySelector(".gs-fet-controls");
+    var ui = {};
+    var views = stMk("div", "los-views st-views");
+    [["g", "GLOBE MODEL \u00b7 SKY"], ["f", "FLAT MODEL \u00b7 SKY"]].forEach(function (p) {
+      var pan = stMk("div", "los-panel los-" + p[0]);
+      pan.appendChild(stMk("div", "los-pt", p[1]));
+      ui[p[0]] = stCanvas(pan, "st-sky");
+      views.appendChild(pan);
+    });
+    var tiles = stMk("div", "los-tiles st-tiles");
+    [["obs", "OBSERVER"], ["gc", "CENTRE, GLOBE MODEL"], ["fc", "CENTRE, FLAT MODEL"]].forEach(function (p) {
+      var t = stMk("div", "los-tile st-tile");
+      t.appendChild(stMk("div", "los-k", p[1]));
+      ui["t_" + p[0]] = stMk("div", "los-v");
+      ui["s_" + p[0]] = stMk("div", "los-s");
+      t.appendChild(ui["t_" + p[0]]); t.appendChild(ui["s_" + p[0]]);
+      tiles.appendChild(t);
+    });
+    var obs = stMk("div", "st-obs");
+    obs.appendChild(stMk("span", "st-obs-k", "OBSERVED"));
+    ui.obs = stMk("span", "st-obs-t");
+    obs.appendChild(ui.obs);
+    var first = controls.firstChild;
+    controls.insertBefore(views, first);
+    controls.insertBefore(tiles, first);
+    controls.insertBefore(obs, first);
+    starUi = ui;
+    var rows = card.querySelector(".gs-fet-rows");
+    if (rows && !(rows.parentNode && rows.parentNode.classList && rows.parentNode.classList.contains("los-more"))) {
+      var d = stMk("details", "los-more"); d.open = false;
+      d.appendChild(stMk("summary", "", "Show all numbers"));
+      rows.parentNode.insertBefore(d, rows);
+      d.appendChild(rows);
+      starFold = d;
+    }
+  }
+  function stTeardown() {
+    var card = document.getElementById("gsa-fe-test-card");
+    if (starFold && starFold.parentNode) {
+      var rows = starFold.querySelector(".gs-fet-rows");
+      if (rows) starFold.parentNode.insertBefore(rows, starFold);
+      starFold.parentNode.removeChild(starFold);
+    }
+    starFold = null; starUi = null;
+    if (card) card.classList.remove("gs-fet-los", "gs-fet-stars");
+  }
+  function stHours(h) { var H = Math.floor(h), M = Math.round((h - H) * 60); if (M === 60) { H++; M = 0; } return H + " h" + (M ? " " + M + " min" : ""); }
+
+  function stDraw(api) {
+    var ui = starUi; if (!ui) return;
+    var lat = star.lat, north = lat >= 0;
+    var nearEq = Math.abs(lat) < 10;
+    var GC = "rgba(127,211,255,0.95)", FC = "rgba(211,179,240,0.95)";
+    var poles = nearEq
+      ? [{ axis: ST_N, ccw: true, name: "N POLE", color: GC }, { axis: ST_S, ccw: false, name: "S POLE", color: GC }]
+      : [{ axis: north ? ST_N : ST_S, ccw: north, name: north ? "N POLE" : "S POLE", color: GC }];
+    stSky(ui.g, { lat: lat, hours: star.hours, poles: poles, caption: nearEq ? "BOTH POLES LOW" : "ZENITH IN MIDDLE" });
+    stSky(ui.f, { lat: lat, hours: star.hours, poles: [{ axis: ST_N, ccw: true, name: "N POLE", color: FC }], skyLat: 90, caption: "ONE CENTRE" });
+    ui.t_obs.textContent = api.fmt.lat(lat);
+    ui.s_obs.textContent = "exposure " + stHours(star.hours);
+    ui.t_gc.textContent = north ? "North pole" : "South pole";
+    ui.s_gc.textContent = api.fmt.deg(Math.abs(lat)) + " above the " + (north ? "northern" : "southern") + " horizon, " + (north ? "counterclockwise" : "clockwise");
+    ui.t_fc.textContent = "North pole";
+    ui.s_fc.textContent = "above the centre of the disc, one direction";
+    ui.obs.textContent = "Northern photos circle Polaris (counterclockwise); southern photos circle the south celestial pole (clockwise).";
+  }
+
   function starRender(api) {
     var lat = star.lat;
     api.redraw();
@@ -194,7 +447,6 @@
     var north = lat >= 0;
     api.draw.pin(star.lon, lat, "GLOBE", { text: north ? "ccw" : "cw", dx: -34, dy: -24, left: true, bx: -58, by: 4, color: api.colors.globeLine });
     api.draw.pin(star.lon, lat, "FLAT", { text: "ccw", dx: 34, dy: -24, right: true, bx: 58, by: 4, color: api.colors.flatLine });
-    // small circle of arrows around the observer: drawn as pins with arrow labels
     api.render({
       title: "STAR TRAILS",
       sub: "Tap the disc to move the observer. Long-exposure photos show stars circling the celestial poles.",
@@ -205,14 +457,26 @@
       ],
       sources: "Wikipedia, Star trail; Wikipedia, Foucault pendulum (sense of rotation in each hemisphere)."
     });
+    stDraw(api);
   }
+
   T.register("fe-stars", {
     start: function (api) {
-      star.lon = -90; star.lat = 45;
+      star.lon = -90; star.lat = 45; star.hours = 3;
       api.focus([{ lon: 0, lat: 90 }, { lon: 0, lat: -60 }, { lon: 180, lat: -60 }, { lon: 90, lat: -60 }, { lon: -90, lat: -60 }], 1.1);
+      api.slider({ label: "EXPOSURE", min: 0.25, max: 12, step: 0.25, value: star.hours, format: stHours, onInput: function (v) { star.hours = v; starRender(api); } });
+      stBuild();
+      var card = document.getElementById("gsa-fe-test-card");
+      var sl = card && card.querySelector(".gs-fet-slider");
+      if (sl && starUi) sl.parentNode.insertBefore(sl, starUi.obsBox);
       api.text("Tap anywhere on the disc to place the observer.");
       api.onTap(function (ll) { star.lon = ll.lon; star.lat = ll.lat; starRender(api); });
+      star.onResize = function () { if (window.GsaFlatEarthTests.active() === "fe-stars") starRender(api); };
+      window.addEventListener("resize", star.onResize);
       starRender(api);
-    }
+      // The card stylesheet loads on first use; redraw once layout has settled.
+      [60, 400, 1200].forEach(function (ms) { setTimeout(function () { if (window.GsaFlatEarthTests.active() === "fe-stars") starRender(api); }, ms); });
+    },
+    stop: function () { if (star.onResize) window.removeEventListener("resize", star.onResize); star.onResize = null; stTeardown(); }
   });
 })();
