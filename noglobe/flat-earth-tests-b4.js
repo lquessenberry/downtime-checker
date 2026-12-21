@@ -90,7 +90,10 @@
   // ================================================================ LINE OF SIGHT OVER WATER: card look (Dec 21, 2026)
   // Visual upgrade only: Will's ocean photo behind the views and his schooner photo as the ship.
   // Every calculation, control and value is the same as before.
-  var LOS_V = "ng20261221a";
+  var LOS_V = "ng20261221b";
+  // Te Vega (later Deva), schooner built 1930: main mast + topmast 41.3 m (135 ft 6 in) from the waterline.
+  function losNum(m) { return (Math.round(m * 10) / 10).toString(); }
+  function losHm(m) { var ft = m / FOOT; return losNum(m) + " m (" + (Math.abs(ft - 135.5) < 0.05 ? "135 ft 6 in" : Math.round(ft) + " ft") + ")"; }
   var LOS_OCEAN_HZ = 0.5149; // horizon line in the ocean photo, fraction of its height
   var losImg = { ocean: null, ship: null };
   function losLoadImages() {
@@ -245,7 +248,7 @@
       g.fillStyle = "#c5d0d6"; g.textAlign = "left";
       g.fillText("EYE " + (ho < 10 ? ho.toFixed(1) : ho.toFixed(0)) + " m", Lx + 8, H - 6);
       g.textAlign = "right";
-      g.fillText("SHIP " + (ht < 10 ? ht.toFixed(1) : ht.toFixed(0)) + " m", Lx + hw - 8, H - 6);
+      g.fillText("SHIP " + losNum(ht) + " m", Lx + hw - 8, H - 6);
     });
     g.strokeStyle = "#23323c"; g.lineWidth = 1; g.beginPath(); g.moveTo(hw, 4); g.lineTo(hw, H - 4); g.stroke();
   }
@@ -280,7 +283,9 @@
     controls.insertBefore(views, old);
     controls.insertBefore(side, old);
     controls.insertBefore(tiles, old);
-    ui.views = views; ui.sideBox = side; ui.tiles = tiles;
+    var dims = losMk("div", "los-dims", "Te Vega (built 1930): length overall 47 m (154 ft), beam 8.6 m (28 ft), main mast 41.3 m (135 ft 6 in), foremast 35.6 m (116 ft 9 in).");
+    controls.insertBefore(dims, tiles.nextSibling);
+    ui.views = views; ui.sideBox = side; ui.tiles = tiles; ui.dims = dims;
     sl.ui = ui;
     // "Show all numbers": the table folds away
     var rows = card.querySelector(".gs-fet-rows");
@@ -304,7 +309,7 @@
   }
   function losMode(ship) {
     var ui = sl.ui; if (!ui) return;
-    ui.views.hidden = !ship; ui.sideBox.hidden = !ship; ui.tiles.hidden = !ship;
+    ui.views.hidden = !ship; ui.sideBox.hidden = !ship; ui.tiles.hidden = !ship; if (ui.dims) ui.dims.hidden = !ship;
     if (sl.cv && sl.cv.canvas) sl.cv.canvas.hidden = ship;
   }
   function losTiles(hid) {
@@ -323,7 +328,7 @@
   // ================================================================ LINE OF SIGHT OVER WATER
   var BED_A = { lon: 0.163351, lat: 52.451824 }, BED_B = { lon: 0.2509, lat: 52.5196 };
   var sl = { mode: "light", a: null, b: null, ho: 0.2032, ht: 0.9144, k: 0, preset: "bedford", next: 0,
-    shipD: 3000, shipH: 25, timer: null, cv: null, sliders: {}, mid: 0, hh: 0 };
+    shipD: 3000, shipH: 41.3, timer: null, cv: null, sliders: {}, mid: 0, hh: 0 };
   // Board-and-hole test: eye at 0, a board with a hole at mid * L, the light at L. The light
   // shows through the hole only when it sits on the straight line from the eye through the hole.
   // Height above the water that line has at the light (parabolic drop x^2 / 2Re; short ranges).
@@ -431,7 +436,7 @@
       api.draw.pin(ship.lon, ship.lat, "SHIP", { right: true, dx: 10, dy: 0, color: api.colors.pin2 });
       api.draw.globeLine([sl.a, ship], api.colors.line, 2.5);
       var hid = hiddenGlobe(sl.shipD, sl.ho, sl.shipH, k);
-      sub = "A ship " + m2(sl.shipH) + " tall sails away. Press SAIL or drag the distance. The telescope zoom keeps the ship the same size.";
+      sub = "The schooner Te Vega, " + losHm(sl.shipH) + " to the main mast top, sails away. Press SAIL or drag the distance. The telescope zoom keeps the ship the same size.";
       rows.push({ label: "Distance", globe: dist1(sl.shipD), flat: dist1(sl.shipD), observed: "\u2014" });
       rows.push({ label: "Horizon for the observer", globe: dist1(horizonDist(sl.ho, k)), flat: "No curvature horizon; haze limits the view", observed: "\u2014" });
       rows.push({ label: "Ship hidden from the bottom up", globe: hid > 0 ? m2(Math.min(hid, sl.shipH)) + " of " + m2(sl.shipH) : "Nothing hidden yet", flat: "Nothing hidden; the ship only looks smaller", observed: "Ships are seen to go hull first, bottom up; refraction changes how far" });
@@ -473,7 +478,7 @@
   T.register("fe-sightline", {
     start: function (api) {
       sl.a = BED_A; sl.b = BED_B; sl.mode = "light"; sl.preset = "bedford"; sl.ho = 8 * 0.0254; sl.ht = 3 * FOOT; sl.k = 0; sl.next = 0;
-      sl.shipD = 3000; sl.shipH = 25;
+      sl.shipD = 3000; sl.shipH = 41.3;
       api.focus([BED_A, BED_B], 2.2);
       var modes = api.buttons([
         { label: "LIGHT / LASER TEST", on: true, onClick: function () { setMode("light"); } },
@@ -492,7 +497,7 @@
       s.hh = api.slider({ label: "HOLE HEIGHT", min: 0, max: 60, step: 0.05, value: 0, format: function (v) { return m2(v); }, onInput: function (v) { sl.hh = v; custom(); slRender(api); } });
       s.k = api.slider({ label: "REFRACTION k", min: 0, max: 0.25, step: 0.01, value: 0, format: function (v) { return v.toFixed(2); }, onInput: function (v) { sl.k = v; slRender(api); } });
       s.d = api.slider({ label: "SHIP DISTANCE", min: 500, max: 40000, step: 100, value: sl.shipD, format: function (v) { return (v / 1000).toFixed(1) + " km"; }, onInput: function (v) { sl.shipD = v; slRender(api); } });
-      s.sh = api.slider({ label: "SHIP HEIGHT", min: 5, max: 60, step: 1, value: sl.shipH, format: function (v) { return v + " m"; }, onInput: function (v) { sl.shipH = v; slRender(api); } });
+      s.sh = api.slider({ label: "SHIP HEIGHT", min: 5, max: 60, step: 0.1, value: sl.shipH, format: function (v) { return (Math.round(v * 10) / 10) + " m"; }, onInput: function (v) { sl.shipH = v; slRender(api); } });
       var sail = api.buttons([{ label: "SAIL", on: false, onClick: function (b) {
         if (sl.timer) { slStopSail(); b.textContent = "SAIL"; b.classList.remove("is-on"); return; }
         if (sl.shipD >= 39900) setSlider(s.d, 500);

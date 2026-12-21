@@ -189,3 +189,5 @@
   .gs-fet-los .los-pt { font-size: 8px; }
 }
 .gs-fet.is-min .los-more { display: none !important; }
+.gs-fet-los .los-dims { font-size: 10.5px; color: #8fa2ac; margin-top: -2px; }
+@media (max-width: 700px) { .gs-fet-los .los-dims { font-size: 9.5px; } }
