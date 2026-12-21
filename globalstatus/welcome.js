@@ -391,6 +391,8 @@
     for (i = 0; i < groups.length; i += 1) {
       var g = groups[i];
       if (g.id === "group-simulators") continue;
+      // No ALL FLAT EARTH master switch (Will, Dec 16 2026).
+      if (g.id === "group-flat-earth") continue;
       if (g.querySelector("[data-cat-all]")) continue;
       var span = g.querySelector(".layer-group-head span");
       var title = span ? span.textContent.replace(/\s+/g, " ").trim() : "LAYERS";
@@ -579,7 +581,8 @@
           return row;
         }).join("");
       }
-      items = allPickerButton(p) + items;
+      // No ALL FLAT EARTH master switch (Will, Dec 16 2026).
+      items = (p.id === "flat-earth" ? "" : allPickerButton(p)) + items;
       items += xlChoices(p);
       if (p.sdr) items += root.GsaSdr && root.GsaSdr.pickerHtml ? root.GsaSdr.pickerHtml() : "";
       if (p.community) items += root.GsaCommunity && root.GsaCommunity.pickerHtml ? root.GsaCommunity.pickerHtml() : "";

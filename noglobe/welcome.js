@@ -391,6 +391,8 @@
     for (i = 0; i < groups.length; i += 1) {
       var g = groups[i];
       if (g.id === "group-simulators") continue;
+      // No ALL FLAT EARTH master switch (Will, Dec 16 2026).
+      if (g.id === "group-flat-earth") continue;
       if (g.querySelector("[data-cat-all]")) continue;
       var span = g.querySelector(".layer-group-head span");
       var title = span ? span.textContent.replace(/\s+/g, " ").trim() : "LAYERS";
@@ -528,11 +530,16 @@
   var FE_ICONS = {
     "seasons": '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 7.5c2.5 0 4 1.2 4 2.5" stroke-linecap="round"/>',
     "fe-antarctic": '<circle cx="12" cy="9" r="3.4"/><path d="M12 2.6v1.6M5.4 9H3.8M20.2 9h-1.6M7.3 4.3l1.1 1.1M16.7 4.3l-1.1 1.1" stroke-linecap="round"/><path d="M3 15.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1M3 19.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1" stroke-linecap="round"/>',
+    "flight-paths": '<circle cx="4.5" cy="18.5" r="1.8"/><circle cx="19.5" cy="5.5" r="1.8"/><path d="M6 17C8 9.5 12 6.5 17.8 6.2" stroke-dasharray="2 1.6" stroke-linecap="round"/><path d="M5.5 8.5c3 .5 5 2 6.5 4.5 1.3 2.2 3.5 3.6 6.5 4" stroke-linecap="round"/>',
     "fe-airmap": '<path d="M12 2.8c-1 0-1.6 1-1.6 2.4v3.2L3 12.6v2l7.4-2.2v4.3l-2.3 1.6v1.5l3.9-1.1 3.9 1.1v-1.5l-2.3-1.6v-4.3l7.4 2.2v-2l-7.4-4.2V5.2c0-1.4-.6-2.4-1.6-2.4z" stroke-linejoin="round"/>',
     "fe-rim": '<circle cx="12" cy="12" r="9"/><path d="M6.5 14.5c1.5-2 3-1 4.5-2.5s2-3.5 4-3" stroke-linecap="round"/><path d="M8 9.5l1 1M14.5 15l1 1" stroke-linecap="round"/><circle cx="15.5" cy="8" r="1"/>',
     "fe-bedford": '<path d="M3 14h18M3 17.5h18" stroke-linecap="round"/><path d="M7 6v8M12 6v8M17 6v8" stroke-linecap="round"/><path d="M5 6h14" stroke-linecap="round"/>',
     "fe-chicago": '<path d="M3 20h18" stroke-linecap="round"/><path d="M4.5 20v-7h3v7M9 20V6h3.5v14M14 20V9h3v11M18.5 20v-5H21v5"/><path d="M10.75 3.2V6"/>',
     "fe-ruler": '<path d="M3.5 15.5 15.5 3.5l5 5-12 12z" stroke-linejoin="round"/><path d="M7 12l1.8 1.8M9.5 9.5l2.6 2.6M12 7l1.8 1.8M14.5 4.5l2.6 2.6" stroke-linecap="round"/>',
+    "fe-sightline": '<path d="M2.5 17c1.6 0 1.6 1 3.2 1s1.6-1 3.2-1 1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.2 1 1.6-1 3.1-1" stroke-linecap="round"/><path d="M4 15V7M20 15v-5" stroke-linecap="round"/><path d="M4 7.5 20 10.5" stroke-dasharray="2 1.6" stroke-linecap="round"/><circle cx="4" cy="7" r="1.4"/>',
+    "fe-eclipse": '<circle cx="9" cy="12" r="6.5"/><path d="M14.6 6.6a6.5 6.5 0 0 1 0 10.8" /><circle cx="17" cy="12" r="4" stroke-dasharray="1.6 1.4"/>',
+    "fe-gyro": '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.2"/><path d="M12 2v20" stroke-linecap="round"/><path d="M17.5 4.5l1.6 1.6-2.2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    "fe-balloon": '<path d="M12 2.8a5.2 5.2 0 0 1 5.2 5.2c0 3.4-3.2 6.2-5.2 7.4-2-1.2-5.2-4-5.2-7.4A5.2 5.2 0 0 1 12 2.8z" stroke-linejoin="round"/><path d="M10.6 15.6 11 17.5h2l.4-1.9M11.2 17.5h1.6v1.8h-1.6z" stroke-linejoin="round"/><path d="M2.5 21.2c3-1.4 6.2-2 9.5-2s6.5.6 9.5 2" stroke-linecap="round"/>',
     "fe-eratosthenes": '<circle cx="6" cy="6" r="2.4"/><path d="M3 20h18" stroke-linecap="round"/><path d="M9 20V9M17 20v-7" stroke-linecap="round"/><path d="M9 9 4.2 4.2M17 13 9.5 5.5" stroke-dasharray="1.5 1.5"/><path d="M9 16.5h3.5" stroke-linecap="round"/>',
     "fe-foucault": '<path d="M4 4h16" stroke-linecap="round"/><path d="M12 4 8.5 15.5"/><circle cx="8" cy="17.3" r="2"/><path d="M13.5 19.5c2.5 1 5.5.5 7-1.5" stroke-linecap="round"/><path d="M20.5 18v-2.2h-2.2" stroke-linecap="round"/>',
     "fe-gleason": '<path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11"/><circle cx="12" cy="9.5" r="3"/><path d="M9 9.5h6M12 6.5v6"/>',
@@ -541,7 +548,6 @@
     "fe-stars": '<circle cx="12" cy="12" r="2"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5M12 18.5A6.5 6.5 0 0 1 5.5 12" stroke-linecap="round"/><path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5M12 21.5A9.5 9.5 0 0 1 2.5 12" stroke-linecap="round"/>',
     "fe-spotlights": '<circle cx="8" cy="9" r="3"/><path d="M8 3.2v1.4M2.2 9h1.4M3.9 4.9l1 1M12.1 4.9l-1 1" stroke-linecap="round"/><path d="M20.5 12.5a4.5 4.5 0 1 1-4.8-6.3 3.6 3.6 0 0 0 4.8 6.3z" stroke-linejoin="round"/><path d="M5 14.5 3.5 21M11 14.5l1.5 6.5M15 17.5 13.5 21M20 17.5l1 3.5" stroke-linecap="round" stroke-dasharray="1.5 1.5"/>'
   };
-  var FE_ALL_ICON = '<path d="M12 3.2 3.5 7.5 12 11.8l8.5-4.3z" stroke-linejoin="round"/><path d="M3.5 12 12 16.3 20.5 12" stroke-linejoin="round"/><path d="M3.5 16.5 12 20.8l8.5-4.3" stroke-linejoin="round"/>';
   var FE_DEFAULT_ICON = '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5S14.5 18.1 12 20.5C9.5 18.1 8.2 15.2 8.2 12S9.5 5.9 12 3.5z"/>';
   function feRow(attrs, icon, name, sub, title) {
     return '<button type="button" class="welcome-row welcome-sim-layer ng-fe-row" data-welcome-preset="flat-earth" ' + attrs + ' aria-pressed="false"' +
@@ -553,8 +559,8 @@
   function flatEarthRows() {
     var p = PRESETS.filter(function (x) { return x.id === "flat-earth"; })[0];
     if (!p || !p.group || !document.getElementById(p.group)) return "";
-    var html = feRow('data-welcome-cat-all="' + escText(p.group) + '"', FE_ALL_ICON, "ALL FLAT EARTH",
-      "Turns every flat earth layer on or off", "Turns every layer in this category on or off");
+    // No ALL FLAT EARTH master switch (Will, Dec 16 2026).
+    var html = "";
     layerChoices(p).forEach(function (item) {
       html += feRow('data-welcome-layer="' + escText(item.key) + '"', FE_ICONS[item.key] || FE_DEFAULT_ICON, item.name, item.title, item.title);
     });
@@ -619,7 +625,8 @@
           return row;
         }).join("");
       }
-      items = allPickerButton(p) + items;
+      // No ALL FLAT EARTH master switch (Will, Dec 16 2026).
+      items = (p.id === "flat-earth" ? "" : allPickerButton(p)) + items;
       items += xlChoices(p);
       if (p.sdr) items += root.GsaSdr && root.GsaSdr.pickerHtml ? root.GsaSdr.pickerHtml() : "";
       if (p.community) items += root.GsaCommunity && root.GsaCommunity.pickerHtml ? root.GsaCommunity.pickerHtml() : "";
