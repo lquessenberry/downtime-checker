@@ -52,52 +52,121 @@
   function doyOf(m, d) { return Math.round((Date.UTC(2026, m - 1, d) - Date.UTC(2026, 0, 1)) / 86400000) + 1; }
 
   // ================================================================ ERATOSTHENES
-  var SYENE = { lon: 32.89972, lat: 24.08889, name: "SYENE (ASWAN)" };
-  var ALEX = { lon: 29.89250, lat: 31.19750, name: "ALEXANDRIA" };
-  var era = { lat2: ALEX.lat };
-  function meridianPoint(lat) { return { lon: SYENE.lon, lat: lat }; }
-
+  // Any two cities and any date (Will, Dec 16 2026). Default: Syene and Alexandria, June solstice.
+  // Each city is taken at its own local solar noon (the Sun on its meridian), as in the original
+  // measurement. Globe: noon Sun angle from straight up = |latitude - declination|.
+  // Flat model with a nearby Sun at height H above the point under the Sun: angle = atan(d / H),
+  // d = distance on the disc from the city to the point under the Sun on the city's meridian.
+  var SYENE = { lon: 32.89972, lat: 24.08889, name: "Syene (Aswan)", cc: "EG" };
+  var ALEX = { lon: 29.89250, lat: 31.19750, name: "Alexandria", cc: "EG" };
+  var era = { a: SYENE, b: ALEX, date: "2026-06-21", pick: 1 };
+  function eraDoy(iso) { var p = iso.split("-").map(Number); return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(p[0], 0, 1)) / 86400000) + 1; }
+  // UTC hour (from 0 h on the date; can be below 0 or above 24) when the Sun is on the city's meridian.
+  function noonUtcHour(c, iso) {
+    var doy = eraDoy(iso), h = 12 - c.lon / 15;
+    for (var i = 0; i < 4; i++) {
+      var dl = ((subsolarLon(doy, h) - c.lon + 540) % 360) - 180;
+      h += dl / 15;
+    }
+    return h;
+  }
+  function eraCity(c) {
+    var h = noonUtcHour(c, era.date), decl = declinationDeg(eraDoy(era.date), h);
+    var z = c.lat - decl; // signed: positive = Sun to the south, shadow points north
+    return { decl: decl, z: z, zen: Math.abs(z), d: Math.abs(z) * D2R * R, hour: h };
+  }
+  // Nearby-Sun heights H (m) where the flat angle difference equals the globe difference.
+  function flatHeights(dA, dB, diff) {
+    function f(H) { return Math.abs(Math.atan(dB / H) - Math.atan(dA / H)) * R2D - diff; }
+    var out = [], prev = null, ph = 0;
+    for (var e = 4.5; e <= 10; e += 0.02) {
+      var H = Math.pow(10, e), v = f(H);
+      if (prev != null && (prev < 0) !== (v < 0)) {
+        var lo = ph, hi = H;
+        for (var i = 0; i < 50; i++) { var mid = Math.sqrt(lo * hi); if ((f(mid) < 0) === (prev < 0)) lo = mid; else hi = mid; }
+        out.push(Math.sqrt(lo * hi));
+      }
+      prev = v; ph = H;
+    }
+    return out;
+  }
+  function cityLabel(c) { return c.name + (c.cc ? ", " + c.cc : ""); }
+  function shadowText(z) { var t = Math.tan(Math.abs(z) * D2R); return Math.abs(z) < 0.05 ? "No shadow" : (t > 50 ? "Very long" : t.toFixed(3) + " m") + (Math.abs(z) < 0.05 ? "" : z > 0 ? ", pointing north" : ", pointing south"); }
   function eraRender(api) {
-    var doy = doyOf(6, 21);
-    var decl = declinationDeg(doy, 12);
-    var p2 = meridianPoint(era.lat2);
-    var dist = api.geom.globeDistance(SYENE, p2); // due north along the meridian = flat distance too
-    // Sun altitude at local noon: 90 - |lat - declination|. Zenith angle = 90 - altitude.
-    var z1 = Math.abs(SYENE.lat - decl), z2 = Math.abs(era.lat2 - decl);
-    var diffGlobe = z2 - z1;
-    var eratAngle = 7.2;
-    // Nearby-sun flat model: sun straight above Syene. Height that gives the globe's angle
-    // difference at the second city: H = d / tan(z2 - z1).
-    var hMatch = diffGlobe > 0.01 ? dist / Math.tan(diffGlobe * D2R) : null;
+    var A = eraCity(era.a), B = eraCity(era.b);
+    var diff = Math.abs(B.z - A.z);
+    var ns = Math.abs(era.b.lat - era.a.lat) * D2R * R;
+    var gd = api.geom.globeDistance(era.a, era.b), fd = api.geom.flatDistance(era.a, era.b);
+    var Hs = diff > 0.01 ? flatHeights(A.d, B.d, diff) : [];
+    var H = Hs.length ? Hs[Hs.length - 1] : null;
+    var zAf = H ? Math.atan(A.d / H) * R2D : null, zBf = H ? Math.atan(B.d / H) * R2D : null;
+    var p = era.date.split("-").map(Number);
+    var classic = Math.abs(era.a.lat - SYENE.lat) < 0.3 && Math.abs(era.a.lon - SYENE.lon) < 0.5 && Math.abs(era.b.lat - ALEX.lat) < 0.3 && Math.abs(era.b.lon - ALEX.lon) < 0.5 && p[1] === 6 && p[2] >= 20 && p[2] <= 22;
     api.redraw();
-    api.draw.pin(SYENE.lon, SYENE.lat, SYENE.name, { dy: -16 });
-    api.draw.pin(ALEX.lon, ALEX.lat, ALEX.name, { color: api.colors.pin2 });
-    api.draw.pin(p2.lon, p2.lat, "SECOND CITY " + api.fmt.lat(era.lat2), { color: api.colors.mid, dy: 18 });
-    api.draw.globeLine([SYENE, p2], api.colors.line, 2.5, true);
-    var nearAlex = Math.abs(era.lat2 - ALEX.lat) < 0.3;
+    api.draw.pin(era.a.lon, era.a.lat, cityLabel(era.a).toUpperCase(), { dy: -16 });
+    api.draw.pin(era.b.lon, era.b.lat, cityLabel(era.b).toUpperCase(), { color: api.colors.pin2, dy: 18, below: true });
+    api.draw.pin(era.a.lon, A.decl, "SUN OVERHEAD AT NOON", { color: api.colors.mid, size: 9, dy: 18, below: true });
+    api.draw.globeLine([era.a, era.b], api.colors.line, 2.5, true);
+    var mo = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][p[1] - 1];
     api.render({
       title: "ERATOSTHENES SHADOWS",
-      sub: "Noon on the June solstice (Jun 21, 2026 sun). Syene and a second city due north of it on the same meridian.",
+      sub: "Local noon on " + mo + " " + p[2] + ", " + p[0] + " in each city (Sun declination " + api.fmt.deg(A.decl, 2) + "). Pick any two cities and any date; tapping the map changes the second city.",
       rows: [
-        { label: "Sun angle from straight up, Syene", globe: api.fmt.deg(z1), flat: api.fmt.deg(z1) + " (sun above Syene)", observed: "No shadow (Cleomedes)" },
-        { label: "Sun angle from straight up, second city", globe: api.fmt.deg(z2), flat: "Depends on sun height", observed: nearAlex ? "About 7.2\u00b0 at Alexandria" : "\u2014" },
-        { label: "Difference", globe: api.fmt.deg(diffGlobe), flat: "0\u00b0 if the sun is very far; otherwise depends on sun height", observed: nearAlex ? "About 7.2\u00b0 (1/50 of a circle)" : "\u2014" },
-        { label: "Distance Syene to second city", globe: api.fmt.dist(dist), flat: api.fmt.dist(dist) + " (same, due north)", observed: nearAlex ? "About 5,000 stadia" : "\u2014" },
-        { label: "Nearby-sun height that matches the globe", globe: "\u2014", flat: hMatch ? api.fmt.dist(hMatch) + " above Syene" : "\u2014", observed: "\u2014" }
+        { label: "Noon Sun angle from straight up, " + era.a.name, globe: api.fmt.deg(A.zen, 2), flat: zAf != null ? api.fmt.deg(zAf, 2) + " (nearby Sun below)" : "Depends on Sun height", observed: classic ? "No shadow at Syene (Cleomedes)" : "\u2014" },
+        { label: "Noon Sun angle from straight up, " + era.b.name, globe: api.fmt.deg(B.zen, 2), flat: zBf != null ? api.fmt.deg(zBf, 2) + " (nearby Sun below)" : "Depends on Sun height", observed: classic ? "About 7.2\u00b0 at Alexandria" : "\u2014" },
+        { label: "Difference", globe: api.fmt.deg(diff, 2), flat: "0\u00b0 if the Sun is very far; otherwise depends on Sun height", observed: classic ? "About 7.2\u00b0 (1/50 of a circle)" : "\u2014" },
+        { label: "Shadow of a 1 m stick", globe: era.a.name + ": " + shadowText(A.z) + "; " + era.b.name + ": " + shadowText(B.z), flat: zAf != null ? era.a.name + ": " + shadowText(zAf * (A.z < 0 ? -1 : 1)) + "; " + era.b.name + ": " + shadowText(zBf * (B.z < 0 ? -1 : 1)) : "\u2014", observed: "\u2014" },
+        { label: "Distance between the cities", globe: api.fmt.dist(gd) + " (north\u2013south part " + api.fmt.dist(ns) + ")", flat: api.fmt.dist(fd), observed: classic ? "About 5,000 stadia" : "\u2014" },
+        { label: "Circumference from these angles (Eratosthenes' method)", globe: diff > 0.05 ? api.fmt.dist(ns * 360 / diff) : "Angles too close", flat: "Not defined (no circumference)", observed: classic ? "About 250,000 stadia" : "\u2014" },
+        { label: "Nearby-Sun height that matches the globe angles", globe: "\u2014", flat: H ? api.fmt.dist(H) + (Hs.length > 1 ? " (also " + Hs.slice(0, -1).map(function (h) { return api.fmt.km(h); }).join(", ") + ")" : "") : diff > 0.01 ? "No single height matches" : "\u2014", observed: "\u2014" }
       ],
-      sources: "Wikipedia, Eratosthenes (Cleomedes account); city coordinates from Wikipedia (Aswan, Alexandria). Sun declination: NOAA solar calculator series."
+      sources: "Wikipedia, Eratosthenes (Cleomedes account); city positions: GeoNames cities15000 (CC BY 4.0); Syene and Alexandria from Wikipedia (Aswan, Alexandria). Sun declination: NOAA solar calculator series."
     });
   }
   T.register("fe-eratosthenes", {
     start: function (api) {
-      era.lat2 = ALEX.lat;
-      api.focus([SYENE, ALEX, { lon: SYENE.lon, lat: 40 }], (v => v)(window.innerWidth < 700 ? 2.3 : 1.5));
-      api.setClock(new Date(Date.UTC(2026, 5, 21, 12, 0, 0) - Math.round(SYENE.lon * 4) * 60000));
-      api.slider({
-        label: "SECOND CITY", min: 24.5, max: 60, step: 0.1, value: era.lat2,
-        format: function (v) { return v.toFixed(1) + "\u00b0N"; },
-        onInput: function (v) { era.lat2 = v; eraRender(api); }
+      era.a = SYENE; era.b = ALEX; era.date = "2026-06-21";
+      api.focus([SYENE, ALEX, { lon: SYENE.lon, lat: 40 }, { lon: SYENE.lon, lat: 10 }], window.innerWidth < 700 ? 2.3 : 1.5);
+      var cities = null;
+      api.loadCities().then(function (list) { cities = list; }).catch(function () { cities = []; });
+      function find(q) {
+        if (!cities) return [];
+        return api.matchByName(cities, q, function (c) { return c.name; }).map(function (c) {
+          return { label: c.name + ", " + c.cc + (c.admin ? " (" + c.admin + ")" : "") + " " + api.fmt.lat(c.lat), item: c };
+        });
+      }
+      function pickCity(which, c) {
+        era[which] = { lon: c.lon, lat: c.lat, name: c.name, cc: c.cc };
+        clock();
+        api.focus([era.a, era.b, { lon: era.a.lon, lat: eraCity(era.a).decl }], window.innerWidth < 700 ? 2.3 : 1.6);
+        eraRender(api);
+      }
+      function clock() {
+        var p = era.date.split("-").map(Number), h = noonUtcHour(era.a, era.date);
+        api.setClock(new Date(Date.UTC(p[0], p[1] - 1, p[2], 0, 0, 0) + h * 3600000));
+      }
+      var sa = api.search({ label: "FIRST CITY", value: cityLabel(SYENE), find: find, onPick: function (c) { pickCity("a", c); } });
+      var sb = api.search({ label: "SECOND CITY", value: cityLabel(ALEX), find: find, onPick: function (c) { pickCity("b", c); } });
+      api.input({ label: "DATE", type: "date", value: era.date, attrs: { min: "1900-01-01", max: "2100-12-31" }, onChange: function (v) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+        era.date = v; clock(); eraRender(api);
+      } });
+      api.buttons([{ label: "SYENE + ALEXANDRIA, JUNE SOLSTICE", on: false, onClick: function () {
+        era.a = SYENE; era.b = ALEX; sa.set(cityLabel(SYENE)); sb.set(cityLabel(ALEX));
+        var inp = sb.input.closest(".gs-fet-controls").querySelector('input[type="date"]');
+        if (inp) inp.value = "2026-06-21";
+        era.date = "2026-06-21"; clock(); eraRender(api);
+      } }]);
+      api.onTap(function (ll) {
+        if (!cities || !cities.length) return;
+        var best = null, bd = Infinity;
+        cities.forEach(function (c) { var d = api.geom.globeDistance(c, ll); if (d < bd) { bd = d; best = c; } });
+        if (!best) return;
+        sb.set(best.name + ", " + best.cc);
+        era.b = { lon: best.lon, lat: best.lat, name: best.name, cc: best.cc };
+        eraRender(api);
       });
+      clock();
       eraRender(api);
     }
   });

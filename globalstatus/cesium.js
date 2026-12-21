@@ -240,6 +240,9 @@ const DAMS_KEYS = ["dams"];
 const AIRQUALITY_KEYS = ["airquality"];
 const POWERLINES_KEYS = ["powerlines"];
 const PARANORMAL_KEYS = ["ufo", "bigfoot"];
+// WORLD CRYPTIDS (cryptids.js): one static pin layer per Bigfoot-like creature, all off at start.
+const CRYPTID_KEYS = ["crbigfoot", "crskunkape", "crfouke", "crgrassman", "crmomo", "crwoodbooger", "crurayuli", "cryeti", "cryeren", "crorangpendek", "crhibagon", "cralmas", "cralmasty", "crchuchunya", "crnguoirung", "crbarmanu", "crmandeburung", "crnittaewo", "cryowie", "crmaero", "crmapinguari", "crsisimite", "crgreyman", "cragogwe", "crnandibear"];
+for (const key of CRYPTID_KEYS) state.layers[key] = false;
 const USPOP_KEYS = ["uspop"];
 
 const COLORS = {
@@ -973,6 +976,9 @@ async function startGlobe() {
       statusLive: () => statusLive(),
     });
   }
+  if (window.GsaCryptids) {
+    window.GsaCryptids.init({ viewer: () => state.viewer, setCount, fly: (rect) => flyOverview(rect) });
+  }
   // EXTRA LAYERS (extra-layers.js): ClimateViewer-equivalent packs, NASA GIBS, live feeds.
   if (window.GsaExtraLayers) {
     window.GsaExtraLayers.init({ viewer: () => state.viewer });
@@ -1091,6 +1097,13 @@ async function startGlobe() {
       if (viewer.selectedEntity) viewer.selectedEntity = undefined;
       closeMapPopups();
       showLive(paranormalHit);
+      return;
+    }
+    const cryptidHit = window.GsaCryptids && window.GsaCryptids.pick(click.position);
+    if (cryptidHit) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      closeMapPopups();
+      showLive(cryptidHit);
       return;
     }
     const newsHit = window.GsaNews && window.GsaNews.pick(click.position);
@@ -3650,7 +3663,8 @@ function fillSelected(html) {
   const body = document.getElementById("selected-body");
   if (!box) return;
   hideSimulatorPanels();
-  if (!html || html.indexOf("data-worldpop-card") === -1) {
+  // A card the visitor dragged (drag-popups.js) keeps its spot when its content changes.
+  if ((!html || html.indexOf("data-worldpop-card") === -1) && !box.classList.contains("gsa-dragged")) {
     box.style.left = "";
     box.style.top = "";
     box.style.right = "";
@@ -4145,6 +4159,9 @@ function setLayer(layer, on, options) {
   if (PARANORMAL_KEYS.includes(layer) && window.GsaParanormal) {
     window.GsaParanormal.setActive(layer, state.layers[layer]);
   }
+  if (CRYPTID_KEYS.includes(layer) && window.GsaCryptids) {
+    window.GsaCryptids.setActive(layer, state.layers[layer]);
+  }
   if ((layer === "quakes" || layer === "sats") && window.GsaSpaceWeather && window.GsaSpaceWeather.renderGroupCount) {
     window.GsaSpaceWeather.renderGroupCount();
   }
@@ -4252,10 +4269,15 @@ const LAYER_LABEL = {
   militialocal: "LOCAL GROUPS",
   militiainactive: "INACTIVE GROUPS",
   ufo: "UFO SIGHTINGS",
-  bigfoot: "BIGFOOT SIGHTINGS",
+  bigfoot: "BIGFOOT",
   uspop: "UNITED STATES",
   worldpop: "GLOBAL",
 };
+// WORLD CRYPTIDS (cryptids.js): names come from their rows in the LAYERS list.
+function cryptidLabel(key) {
+  const el = document.querySelector('[data-layer-toggle="' + key + '"] .layer-name');
+  return el ? el.textContent.replace(/\s+/g, " ").trim() : key;
+}
 
 function setupLegendScroll() {
   // Phone bottom bar: the layer dots scroll sideways. Fade an edge only when
@@ -4275,7 +4297,7 @@ function setupLegendScroll() {
 function syncMobilePick(just) {
   const line = document.getElementById("mobile-pick");
   if (!line) return;
-  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "airemerg", "ships", "tfr", "delays", "airportwx", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "sky", "iss", "sats", "launches", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot"];
+  const order = ["outages", "ukout", "caout", "auout", "inetusa", "inetglobal", "stream", "jamming", "aircraft", "airemerg", "ships", "tfr", "delays", "airportwx", "conflicts", "hunger", "mesh", "disease", "animal", "airquality", "amfm", "effects", "daynight", "sky", "iss", "sats", "launches", "volcanoes", "disasters", "quakes", "radar", "nwsalerts", "rivers", "coastal", "aurora", "tsunami", "hurricanes", "wildfires", "airports", "bases", "celltowers", "powerlines", "powerplants", "police", "sheriff", "fire", "hospitals", "gunsusa", "gunsworld", "ccw", "uspop", "militianational", "militiastate", "militialocal", "militiainactive", "ufo", "bigfoot", ...CRYPTID_KEYS];
   const on = order.filter((key) => layerShown(key));
   if (just && layerShown(just)) {
     const rest = on.filter((key) => key !== just);
@@ -4288,7 +4310,7 @@ function syncMobilePick(just) {
     return;
   }
   line.hidden = false;
-  line.textContent = on.map((key) => LAYER_LABEL[key] || key).join(" · ");
+  line.textContent = on.map((key) => LAYER_LABEL[key] || (CRYPTID_KEYS.includes(key) ? cryptidLabel(key) : key)).join(" · ");
 }
 
 // Screen disk of the 3D globe, in canvas pixels. Credit text uses it as a mask
@@ -6949,6 +6971,8 @@ let pendingUsPopClick = null;
 function clearUsPopAnchorStyle() {
   const box = document.getElementById("selected");
   if (!box) return;
+  // Runs on every frame (placeUsPopCard). Leave a card the visitor dragged where they put it.
+  if (box.classList.contains("gsa-dragged")) return;
   box.style.left = "";
   box.style.top = "";
   box.style.right = "";
@@ -7107,6 +7131,9 @@ function liveHtml(item, opts = {}) {
   }
   else if (item.sky && window.GsaSky) {
     extra = window.GsaSky.popupHtml(item, opts);
+  }
+  else if (item.cryptid && window.GsaCryptids) {
+    extra = window.GsaCryptids.popupHtml(item, opts);
   }
   else if (item.paranormal && window.GsaParanormal) {
     extra = window.GsaParanormal.popupHtml(item, opts);

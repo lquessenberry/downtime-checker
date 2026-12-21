@@ -113,8 +113,9 @@
     var C = S.C;
     if (!coll || depth > 10 || coll.show === false || (coll.isDestroyed && coll.isDestroyed()) || coll === S.layer) return;
     var i;
-    if (coll instanceof C.BillboardCollection) { for (i = 0; i < coll.length; i++) { var b = coll.get(i); fixBillboard(b); noDepth(b); noClamp(b); } return; }
-    if (coll instanceof C.PointPrimitiveCollection || coll instanceof C.LabelCollection) { for (i = 0; i < coll.length; i++) { var q = coll.get(i); noDepth(q); noClamp(q); } return; }
+    if (coll instanceof C.BillboardCollection) { for (i = 0; i < coll.length; i++) { var b = coll.get(i); fixBillboard(b); noDepth(b); noClamp(b); zoomScale(b, false); } return; }
+    if (coll instanceof C.PointPrimitiveCollection) { for (i = 0; i < coll.length; i++) { var q = coll.get(i); noDepth(q); noClamp(q); zoomScale(q, true); } return; }
+    if (coll instanceof C.LabelCollection) { for (i = 0; i < coll.length; i++) { var l = coll.get(i); noDepth(l); noClamp(l); } return; }
     // Entity markers live in each data source's EntityCluster, not in a PrimitiveCollection.
     if (C.EntityCluster && coll instanceof C.EntityCluster) {
       walkMarkers(coll._billboardCollection, depth + 1); walkMarkers(coll._pointCollection, depth + 1); walkMarkers(coll._labelCollection, depth + 1);
@@ -122,6 +123,58 @@
     }
     if (coll instanceof C.PrimitiveCollection) for (var j = 0; j < coll.length; j++) walkMarkers(coll.get(j), depth + 1);
   }
+  // Pin size by zoom (Will, Dec 16 2026): every pin, billboard and point marker on the flat
+  // earth disc keeps its normal size at the whole-disc view and grows steadily as you zoom in,
+  // never shrinks, up to 2.6x close in. The flat view is Cesium 2D, so the zoom is read from
+  // the view width (frustum right - left) against the whole-disc width (fullWidth), not from
+  // camera height. Each marker's own size is kept as its base; on exit the base is restored.
+  // zoom = whole-disc width / view width: 1 at the whole disc, larger closer in.
+  var ZOOM_STOPS = [[1, 1], [4, 1.2], [16, 1.45], [64, 1.7], [256, 1.95], [1024, 2.2], [4096, 2.45], [16384, 2.6]];
+  var ZS = new Map();
+  var zoomFactorApplied = 1;
+  function zoomFactor() {
+    var f = S.viewer.camera.frustum;
+    if (!f || f.right === undefined) return 1;
+    var w = f.right - f.left;
+    if (!(w > 0)) return 1;
+    var z = fullWidth() / w, T = ZOOM_STOPS;
+    if (!(z > T[0][0])) return T[0][1];
+    for (var i = 1; i < T.length; i++) {
+      if (z <= T[i][0]) {
+        var t = (Math.log(z) - Math.log(T[i - 1][0])) / (Math.log(T[i][0]) - Math.log(T[i - 1][0]));
+        return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * t;
+      }
+    }
+    return T[T.length - 1][1];
+  }
+  function zoomScale(o, isPoint) {
+    var k = zoomFactorApplied, st = ZS.get(o), cur;
+    if (isPoint) {
+      cur = o.pixelSize;
+      if (!st) { st = { base: cur, applied: NaN, ow: o.outlineWidth }; ZS.set(o, st); }
+      else if (cur !== st.applied) st.base = cur;
+      if (typeof st.base !== "number" || !(st.base > 0)) return;
+      st.applied = st.base * k;
+      if (cur !== st.applied) o.pixelSize = st.applied;
+      if (typeof st.ow === "number" && st.ow > 0) { var ow = st.ow * Math.sqrt(k); if (o.outlineWidth !== ow) o.outlineWidth = ow; }
+    } else {
+      cur = o.scale;
+      if (!st) { st = { base: typeof cur === "number" ? cur : 1, applied: NaN }; ZS.set(o, st); }
+      else if (cur !== st.applied) st.base = cur;
+      st.applied = st.base * k;
+      if (cur !== st.applied) o.scale = st.applied;
+    }
+  }
+  function restoreZoomScale() {
+    ZS.forEach(function (st, o) {
+      try {
+        if ("ow" in st) { if (o.pixelSize === st.applied) o.pixelSize = st.base; o.outlineWidth = st.ow; }
+        else if (o.scale === st.applied) o.scale = st.base;
+      } catch (e) { /* destroyed */ }
+    });
+    ZS.clear();
+  }
+
   function restoreDepth() {
     DEPTH.forEach(function (v, o) { try { o.disableDepthTestDistance = v; } catch (e) { /* destroyed */ } });
     DEPTH.clear();
@@ -211,7 +264,7 @@
   function onPreRender() {
     if (!S.active) return;
     if (S.remode > 0) { S.remode--; try { remodeAll(); } catch (e) { /* keep rendering */ } }
-    try { clampZoom(); walkMarkers(S.viewer.scene.primitives, 0); syncControls(); } catch (e) { /* keep rendering */ }
+    try { clampZoom(); zoomFactorApplied = zoomFactor(); walkMarkers(S.viewer.scene.primitives, 0); syncControls(); } catch (e) { /* keep rendering */ }
   }
   function restoreRotations() {
     S.rot.forEach(function (b) {
@@ -1227,6 +1280,7 @@
     try {
       restoreRotations();
       restoreDepth();
+      restoreZoomScale();
       restoreEntities();
       restoreHidden();
       restoreDense();
@@ -1479,6 +1533,59 @@
     if (sel) sel.addEventListener("change", function () { if (S.active && S.tiles && (S.basemap === undefined || S.basemap === null)) startBasemap(); });
   }
 
+  // Desktop double-click on a pin (Will, Dec 16 2026). Cesium's default LEFT_DOUBLE_CLICK sets
+  // viewer.trackedEntity, which puts the 2D camera in the pin's reference frame: the disc turns,
+  // and on a wide desktop the wheel cannot zoom back out to the whole disc (at 3440x1440 it
+  // stopped about 3M m wide on a blank view), so zooming felt stuck. On a desktop (fine pointer)
+  // a double-click on a pin now flies to the pin the way picking a search result does, with the
+  // camera kept in the map frame and never left following the pin. Touch screens and phone-width
+  // screens keep Cesium's default.
+  function releaseTracking(v) {
+    try {
+      if (v.trackedEntity) v.trackedEntity = undefined;
+      var C = S.C;
+      if (C && C.Matrix4 && !C.Matrix4.equals(v.camera.transform, C.Matrix4.IDENTITY)) v.camera.lookAtTransform(C.Matrix4.IDENTITY);
+    } catch (e) { /* camera stays as it is */ }
+  }
+  // Desktop: a mouse (fine pointer) on a screen wider than the phone layout (800 px).
+  function desktopPointer() {
+    try {
+      if (coarsePointer()) return false;
+      return !(window.matchMedia && window.matchMedia("(max-width: 800px)").matches);
+    } catch (e) { return false; }
+  }
+  function pinAt(v, pos) {
+    var C = S.C, hits = [];
+    try { hits = v.scene.drillPick(pos, 12, 7, 7) || []; } catch (e) { hits = []; }
+    for (var i = 0; i < hits.length; i++) {
+      var h = hits[i];
+      var id = h && (h.id !== undefined ? h.id : (h.primitive && h.primitive.id));
+      if (id && id instanceof C.Entity && id.position && C.defined(id.position.getValue(v.clock.currentTime))) return id;
+    }
+    return null;
+  }
+  function onDesktopDoubleClick(click) {
+    var v = S.viewer;
+    if (!v || !S.active) { if (S.dblDefault) S.dblDefault(click); return; }
+    if (!desktopPointer()) { if (S.dblDefault) S.dblDefault(click); return; }
+    var ent = pinAt(v, click.position);
+    releaseTracking(v);
+    if (!ent) return;
+    try { v.selectedEntity = ent; } catch (e) { /* selection is optional */ }
+    try {
+      var p = v.flyTo(ent, { duration: 0.8 });
+      var done = function () { releaseTracking(v); v.scene.requestRender(); };
+      if (p && typeof p.then === "function") p.then(done, done); else done();
+    } catch (e) { releaseTracking(v); }
+  }
+  function installDoubleClick(viewer) {
+    var C = S.C;
+    if (!C || !viewer.screenSpaceEventHandler) return;
+    var type = C.ScreenSpaceEventType.LEFT_DOUBLE_CLICK;
+    S.dblDefault = viewer.screenSpaceEventHandler.getInputAction(type) || null;
+    viewer.screenSpaceEventHandler.setInputAction(onDesktopDoubleClick, type);
+  }
+
   // Called by flat-earth-boot.js once these files have loaded.
   function attach(viewer, host, opts) {
     if (!viewer) return false;
@@ -1489,6 +1596,7 @@
       S.viewer = viewer; S.opts = opts || {};
       hookAdds();
       installGuards();
+      installDoubleClick(viewer);
       viewer.scene.preRender.addEventListener(onPreRender);
       viewer.scene.morphStart.addEventListener(function () { if (S.active && !S.busy) exit("3d"); });
       addUi();
