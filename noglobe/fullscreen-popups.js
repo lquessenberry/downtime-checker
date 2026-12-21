@@ -47,12 +47,31 @@
     return /^[\u2212\u2013\u2014_-]$/.test(t) && b.tagName === "BUTTON";
   }
 
+  function innerBox(back, btn) {
+    var e = btn.parentElement;
+    while (e && e !== back) {
+      var r = e.getBoundingClientRect();
+      if (r.width < window.innerWidth - 2 || r.height < window.innerHeight - 2) {
+        if (e.parentElement === back || getComputedStyle(e).position !== "static" || /(^|[-_\s])(card|panel|popup|box)(\s|$)|-box\b/.test(cls(e))) return e;
+      }
+      e = e.parentElement;
+    }
+    return null;
+  }
   function cardOf(btn) {
     var p = btn.parentElement, fallback = null;
     while (p && p !== document.body && p !== document.documentElement) {
       if (p.matches(SKIP_CARD)) return null;
+      // Cards laid out inside .stage-stack (aircraft, outages, hunger, conflicts) are position: relative;
+      // each one is its own popup, not the stack around it.
+      if (p.parentElement && p.parentElement.classList && p.parentElement.classList.contains("stage-stack")) return p;
       var cs = getComputedStyle(p);
-      if (cs.position === "fixed" || cs.position === "absolute") return p;
+      if (cs.position === "fixed" || cs.position === "absolute") {
+        // A full-screen backdrop (Resources & About) is not the card: use the box inside it.
+        var pr = p.getBoundingClientRect();
+        if (pr.width >= window.innerWidth - 2 && pr.height >= window.innerHeight - 2 && p !== fallback && innerBox(p, btn)) return innerBox(p, btn);
+        return p;
+      }
       if (!fallback && (p.getAttribute("role") === "dialog" || /(^|[-_\s])(card|panel|popup|box)(\s|$)|-card\b|-panel\b|-box\b/.test(cls(p)))) fallback = p;
       p = p.parentElement;
     }
