@@ -9,13 +9,138 @@
  "globalbigfootsightings": [
   {
    "group": "paranormal",
-   "name": "BIGFOOT SIGHTINGS",
+   "name": "BIGFOOT",
    "attrs": "data-layer-toggle=bigfoot"
   },
   {
    "group": "paranormal",
    "name": "MESSAGE BOARD",
    "attrs": "data-layer-toggle=board"
+  },
+  {
+   "group": "paranormal",
+   "name": "FAMOUS BIGFOOT ENCOUNTERS",
+   "attrs": "data-layer-toggle=crbigfoot"
+  },
+  {
+   "group": "paranormal",
+   "name": "SKUNK APE (FLORIDA)",
+   "attrs": "data-layer-toggle=crskunkape"
+  },
+  {
+   "group": "paranormal",
+   "name": "FOUKE MONSTER (ARKANSAS)",
+   "attrs": "data-layer-toggle=crfouke"
+  },
+  {
+   "group": "paranormal",
+   "name": "GRASSMAN (OHIO)",
+   "attrs": "data-layer-toggle=crgrassman"
+  },
+  {
+   "group": "paranormal",
+   "name": "MOMO (MISSOURI)",
+   "attrs": "data-layer-toggle=crmomo"
+  },
+  {
+   "group": "paranormal",
+   "name": "WOODBOOGER (VIRGINIA)",
+   "attrs": "data-layer-toggle=crwoodbooger"
+  },
+  {
+   "group": "paranormal",
+   "name": "URAYULI (ALASKA)",
+   "attrs": "data-layer-toggle=crurayuli"
+  },
+  {
+   "group": "paranormal",
+   "name": "YETI (HIMALAYAS)",
+   "attrs": "data-layer-toggle=cryeti"
+  },
+  {
+   "group": "paranormal",
+   "name": "YEREN (CHINA)",
+   "attrs": "data-layer-toggle=cryeren"
+  },
+  {
+   "group": "paranormal",
+   "name": "ORANG PENDEK (SUMATRA)",
+   "attrs": "data-layer-toggle=crorangpendek"
+  },
+  {
+   "group": "paranormal",
+   "name": "HIBAGON (JAPAN)",
+   "attrs": "data-layer-toggle=crhibagon"
+  },
+  {
+   "group": "paranormal",
+   "name": "ALMAS (MONGOLIA & CENTRAL ASIA)",
+   "attrs": "data-layer-toggle=cralmas"
+  },
+  {
+   "group": "paranormal",
+   "name": "ALMASTY (CAUCASUS)",
+   "attrs": "data-layer-toggle=cralmasty"
+  },
+  {
+   "group": "paranormal",
+   "name": "CHUCHUNYA (SIBERIA)",
+   "attrs": "data-layer-toggle=crchuchunya"
+  },
+  {
+   "group": "paranormal",
+   "name": "NGUOI RUNG (VIETNAM)",
+   "attrs": "data-layer-toggle=crnguoirung"
+  },
+  {
+   "group": "paranormal",
+   "name": "BARMANU (PAKISTAN)",
+   "attrs": "data-layer-toggle=crbarmanu"
+  },
+  {
+   "group": "paranormal",
+   "name": "MANDE BURUNG (INDIA)",
+   "attrs": "data-layer-toggle=crmandeburung"
+  },
+  {
+   "group": "paranormal",
+   "name": "NITTAEWO (SRI LANKA)",
+   "attrs": "data-layer-toggle=crnittaewo"
+  },
+  {
+   "group": "paranormal",
+   "name": "YOWIE (AUSTRALIA)",
+   "attrs": "data-layer-toggle=cryowie"
+  },
+  {
+   "group": "paranormal",
+   "name": "MAERO (NEW ZEALAND)",
+   "attrs": "data-layer-toggle=crmaero"
+  },
+  {
+   "group": "paranormal",
+   "name": "MAPINGUARI (AMAZON)",
+   "attrs": "data-layer-toggle=crmapinguari"
+  },
+  {
+   "group": "paranormal",
+   "name": "SISIMITE (CENTRAL AMERICA)",
+   "attrs": "data-layer-toggle=crsisimite"
+  },
+  {
+   "group": "paranormal",
+   "name": "BIG GREY MAN (SCOTLAND)",
+   "attrs": "data-layer-toggle=crgreyman"
+  },
+  {
+   "group": "paranormal",
+   "name": "AGOGWE (EAST AFRICA)",
+   "attrs": "data-layer-toggle=cragogwe"
+  },
+  {
+   "group": "paranormal",
+   "name": "NANDI BEAR (EAST AFRICA)",
+   "attrs": "data-layer-toggle=crnandibear"
   }
  ],
  "globalsims": [

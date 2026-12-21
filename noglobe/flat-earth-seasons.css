@@ -234,3 +234,15 @@
   .gs-seas-pill { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   .gs-seas-pill button { min-width: 36px; height: 36px; font-size: 13px; }
 }
+
+/* noglobe.app, Dec 16, 2026 (Will): the SEASONS panel opened bottom-left, over the docked
+ * LAYERS list. Desktop: bottom centre of the map area right of the list
+ * (list width min(420px, 42vw)). Phones: unchanged. */
+@media (min-width: 801px) {
+  .gs-seas {
+    left: calc(min(420px, 42vw) + (100% - min(420px, 42vw)) / 2);
+    right: auto;
+    transform: translateX(-50%);
+    max-width: calc(100% - min(420px, 42vw) - 16px);
+  }
+}

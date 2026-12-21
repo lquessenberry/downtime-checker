@@ -1,0 +1,93 @@
+/* WORLD CRYPTIDS (cryptids.js, GS-212): layer swatches in each creature's pin colour, and the pin card. */
+.swatch.cryptid.crbigfoot { background: #9a6a3a; }
+.swatch.cryptid.crskunkape { background: #a3492b; }
+.swatch.cryptid.crfouke { background: #262626; }
+.swatch.cryptid.crgrassman { background: #7a5634; }
+.swatch.cryptid.crmomo { background: #b8864b; }
+.swatch.cryptid.crwoodbooger { background: #4a3424; }
+.swatch.cryptid.crurayuli { background: #3a4250; }
+.swatch.cryptid.cryeti { background: #c0703c; }
+.swatch.cryptid.cryeren { background: #8e2f22; }
+.swatch.cryptid.crorangpendek { background: #5b4331; }
+.swatch.cryptid.crhibagon { background: #4b3a2e; }
+.swatch.cryptid.cralmas { background: #5e2318; }
+.swatch.cryptid.cralmasty { background: #6c5a4e; }
+.swatch.cryptid.crchuchunya { background: #2e3238; }
+.swatch.cryptid.crnguoirung { background: #c46a4a; }
+.swatch.cryptid.crbarmanu { background: #8a6a48; }
+.swatch.cryptid.crmandeburung { background: #3a2c24; }
+.swatch.cryptid.crnittaewo { background: #a0523d; }
+.swatch.cryptid.cryowie { background: #6f4426; }
+.swatch.cryptid.crmaero { background: #353d2c; }
+.swatch.cryptid.crmapinguari { background: #9b4a2c; }
+.swatch.cryptid.crsisimite { background: #2a2420; }
+.swatch.cryptid.crgreyman { background: #9aa0a6; }
+.swatch.cryptid.cragogwe { background: #c8643a; }
+.swatch.cryptid.crnandibear { background: #d6a23c; }
+#selected .cr-card { display: block; margin-top: 6px; }
+#selected .cr-card > span { display: block; }
+#selected .cr-where { font-weight: 600; }
+#selected .cr-when { opacity: 0.85; }
+#selected .cr-story { margin: 8px 0; line-height: 1.5; white-space: normal; }
+#selected .cr-src, #selected .cr-prec { font-size: 11px; opacity: 0.75; }
+
+/* LAYERS list: creature rows show the Bigfoot figure in the creature's colour when off, green when on. */
+.cr-row-icon { display: inline-block; flex: 0 0 auto; width: 13px; height: 23px; margin-right: 7px; vertical-align: -6px;
+  background-color: #c4a574; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.rail .layer .cr-row-icon { width: 11px; height: 20px; vertical-align: -5px; }
+#welcome .cr-row-icon { width: 15px; height: 27px; vertical-align: middle; margin-right: 0; }
+.bf-row-icon.cr-tile { display: flex; align-items: center; justify-content: center; }
+.bf-row-icon.cr-tile .cr-row-icon { margin: 0; width: 14px; height: 25px; }
+.welcome-drop button.on .bf-row-icon.cr-tile .cr-row-icon,
+.welcome-drop button[aria-pressed="true"] .bf-row-icon.cr-tile .cr-row-icon,
+.welcome-row.on .bf-row-icon.cr-tile .cr-row-icon, .welcome-row[aria-pressed="true"] .bf-row-icon.cr-tile .cr-row-icon { background: #fff; }
+.cr-row-icon.crbigfoot { --cr-fig: url("/cryptid-pins/crbigfoot.png?v=cr20261216b"); background: url("/cryptid-pins/crbigfoot.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crbigfoot, button[aria-pressed="true"] .cr-row-icon.crbigfoot { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crskunkape { --cr-fig: url("/cryptid-pins/crskunkape.png?v=cr20261216b"); background: url("/cryptid-pins/crskunkape.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crskunkape, button[aria-pressed="true"] .cr-row-icon.crskunkape { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crfouke { --cr-fig: url("/cryptid-pins/crfouke.png?v=cr20261216b"); background: url("/cryptid-pins/crfouke.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crfouke, button[aria-pressed="true"] .cr-row-icon.crfouke { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crgrassman { --cr-fig: url("/cryptid-pins/crgrassman.png?v=cr20261216b"); background: url("/cryptid-pins/crgrassman.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crgrassman, button[aria-pressed="true"] .cr-row-icon.crgrassman { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crmomo { --cr-fig: url("/cryptid-pins/crmomo.png?v=cr20261216b"); background: url("/cryptid-pins/crmomo.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crmomo, button[aria-pressed="true"] .cr-row-icon.crmomo { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crwoodbooger { --cr-fig: url("/cryptid-pins/crwoodbooger.png?v=cr20261216b"); background: url("/cryptid-pins/crwoodbooger.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crwoodbooger, button[aria-pressed="true"] .cr-row-icon.crwoodbooger { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crurayuli { --cr-fig: url("/cryptid-pins/crurayuli.png?v=cr20261216b"); background: url("/cryptid-pins/crurayuli.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crurayuli, button[aria-pressed="true"] .cr-row-icon.crurayuli { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.cryeti { --cr-fig: url("/cryptid-pins/cryeti.png?v=cr20261216b"); background: url("/cryptid-pins/cryeti.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.cryeti, button[aria-pressed="true"] .cr-row-icon.cryeti { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.cryeren { --cr-fig: url("/cryptid-pins/cryeren.png?v=cr20261216b"); background: url("/cryptid-pins/cryeren.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.cryeren, button[aria-pressed="true"] .cr-row-icon.cryeren { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crorangpendek { --cr-fig: url("/cryptid-pins/crorangpendek.png?v=cr20261216b"); background: url("/cryptid-pins/crorangpendek.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crorangpendek, button[aria-pressed="true"] .cr-row-icon.crorangpendek { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crhibagon { --cr-fig: url("/cryptid-pins/crhibagon.png?v=cr20261216b"); background: url("/cryptid-pins/crhibagon.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crhibagon, button[aria-pressed="true"] .cr-row-icon.crhibagon { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.cralmas { --cr-fig: url("/cryptid-pins/cralmas.png?v=cr20261216b"); background: url("/cryptid-pins/cralmas.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.cralmas, button[aria-pressed="true"] .cr-row-icon.cralmas { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.cralmasty { --cr-fig: url("/cryptid-pins/cralmasty.png?v=cr20261216b"); background: url("/cryptid-pins/cralmasty.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.cralmasty, button[aria-pressed="true"] .cr-row-icon.cralmasty { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crchuchunya { --cr-fig: url("/cryptid-pins/crchuchunya.png?v=cr20261216b"); background: url("/cryptid-pins/crchuchunya.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crchuchunya, button[aria-pressed="true"] .cr-row-icon.crchuchunya { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crnguoirung { --cr-fig: url("/cryptid-pins/crnguoirung.png?v=cr20261216b"); background: url("/cryptid-pins/crnguoirung.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crnguoirung, button[aria-pressed="true"] .cr-row-icon.crnguoirung { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crbarmanu { --cr-fig: url("/cryptid-pins/crbarmanu.png?v=cr20261216b"); background: url("/cryptid-pins/crbarmanu.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crbarmanu, button[aria-pressed="true"] .cr-row-icon.crbarmanu { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crmandeburung { --cr-fig: url("/cryptid-pins/crmandeburung.png?v=cr20261216b"); background: url("/cryptid-pins/crmandeburung.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crmandeburung, button[aria-pressed="true"] .cr-row-icon.crmandeburung { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crnittaewo { --cr-fig: url("/cryptid-pins/crnittaewo.png?v=cr20261216b"); background: url("/cryptid-pins/crnittaewo.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crnittaewo, button[aria-pressed="true"] .cr-row-icon.crnittaewo { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.cryowie { --cr-fig: url("/cryptid-pins/cryowie.png?v=cr20261216b"); background: url("/cryptid-pins/cryowie.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.cryowie, button[aria-pressed="true"] .cr-row-icon.cryowie { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crmaero { --cr-fig: url("/cryptid-pins/crmaero.png?v=cr20261216b"); background: url("/cryptid-pins/crmaero.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crmaero, button[aria-pressed="true"] .cr-row-icon.crmaero { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crmapinguari { --cr-fig: url("/cryptid-pins/crmapinguari.png?v=cr20261216b"); background: url("/cryptid-pins/crmapinguari.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crmapinguari, button[aria-pressed="true"] .cr-row-icon.crmapinguari { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crsisimite { --cr-fig: url("/cryptid-pins/crsisimite.png?v=cr20261216b"); background: url("/cryptid-pins/crsisimite.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crsisimite, button[aria-pressed="true"] .cr-row-icon.crsisimite { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crgreyman { --cr-fig: url("/cryptid-pins/crgreyman.png?v=cr20261216b"); background: url("/cryptid-pins/crgreyman.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crgreyman, button[aria-pressed="true"] .cr-row-icon.crgreyman { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.cragogwe { --cr-fig: url("/cryptid-pins/cragogwe.png?v=cr20261216b"); background: url("/cryptid-pins/cragogwe.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.cragogwe, button[aria-pressed="true"] .cr-row-icon.cragogwe { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+.cr-row-icon.crnandibear { --cr-fig: url("/cryptid-pins/crnandibear.png?v=cr20261216b"); background: url("/cryptid-pins/crnandibear.png?v=cr20261216b") center / contain no-repeat; }
+button.on .cr-row-icon.crnandibear, button[aria-pressed="true"] .cr-row-icon.crnandibear { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }

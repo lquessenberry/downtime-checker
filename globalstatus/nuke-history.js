@@ -143,8 +143,7 @@
     var r = h.sim.viewKm, lat = h.site[0], lon = h.site[1];
     var dLat = r / 111.2, dLon = r / (111.2 * Math.cos(lat * Math.PI / 180));
     var w = lon - dLon, e = lon + dLon, s = lat - dLat, n = lat + dLat;
-    // Leave room for the panel: below on a phone, to the right on a desktop.
-    if (isPhone()) s -= (n - s) * 0.9; else e += (e - w) * 0.6;
+    // Dec 16, 2026 (Will): panels float over the map and can be dragged, so the view is not shifted to make room.
     try {
       if (!Cz.Matrix4.equals(v.camera.transform, Cz.Matrix4.IDENTITY)) v.camera.lookAtTransform(Cz.Matrix4.IDENTITY);
       v.camera.flyTo({ destination: Cz.Rectangle.fromDegrees(w, s, e, n), duration: 2.2, complete: done, cancel: done });

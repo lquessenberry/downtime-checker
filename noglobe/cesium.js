@@ -67,6 +67,8 @@ const state = {
   layers: {
     // FLAT EARTH category (flat-earth-boot.js): flat-only layers, off by default.
     seasons: false,
+    // GLOBAL AIRLINE ROUTES (flight-paths.js): flat-only layer, off by default.
+    "flight-paths": false,
     // FLAT EARTH historical tests (flat-earth-tests.js): flat-only layers, off by default.
     "fe-eratosthenes": false,
     "fe-bedford": false,
@@ -81,6 +83,11 @@ const state = {
     "fe-airmap": false,
     "fe-rim": false,
     "fe-ruler": false,
+    // noglobe.app hands-on tests (flat-earth-tests-b4.js), off by default.
+    "fe-sightline": false,
+    "fe-eclipse": false,
+    "fe-gyro": false,
+    "fe-balloon": false,
     // MESSAGE BOARD (board.js): everyone's topic pins, off by default.
     board: false,
     outages: false,
@@ -621,7 +628,7 @@ function setPanel(which) {
   const openMenu = which === "menu";
   const openList = which === "list";
   rail.classList.toggle("is-open", openMenu);
-  feed.classList.toggle("is-open", openList);
+  if (feed) feed.classList.toggle("is-open", openList); // LIST panel removed on noglobe.app
   // The results list sits beside the categories. Do not dim them.
   backdrop.hidden = !openMenu;
   const menuBtn = document.getElementById("open-menu");
@@ -2867,7 +2874,8 @@ function hookUi() {
     startScan("country", country);
   });
   document.getElementById("sdr-back").addEventListener("click", closePin);
-  document.getElementById("outage-filter").addEventListener("input", renderOutageList);
+  const renderOutageListEl = document.getElementById("outage-filter");
+  if (renderOutageListEl) renderOutageListEl.addEventListener("input", renderOutageList);
   const emergFilter = document.getElementById("airemerg-filter");
   if (emergFilter) emergFilter.addEventListener("input", renderEmergencyList);
   const aircraftFilter = document.getElementById("aircraft-filter");
@@ -2880,10 +2888,13 @@ function hookUi() {
     });
   }
   document.getElementById("outage-close").addEventListener("click", hideOutageCard);
-  document.getElementById("hunger-filter").addEventListener("input", renderHungerList);
+  const renderHungerListEl = document.getElementById("hunger-filter");
+  if (renderHungerListEl) renderHungerListEl.addEventListener("input", renderHungerList);
   document.getElementById("hunger-close").addEventListener("click", hideHungerCard);
-  document.getElementById("stream-filter").addEventListener("input", renderStreamList);
-  document.getElementById("conflict-filter").addEventListener("input", renderConflictList);
+  const renderStreamListEl = document.getElementById("stream-filter");
+  if (renderStreamListEl) renderStreamListEl.addEventListener("input", renderStreamList);
+  const renderConflictListEl = document.getElementById("conflict-filter");
+  if (renderConflictListEl) renderConflictListEl.addEventListener("input", renderConflictList);
   document.getElementById("cc-close").addEventListener("click", closeConflict);
   document.getElementById("cc-photo").addEventListener("error", () => {
     document.getElementById("cc-photo").hidden = true;
@@ -2927,7 +2938,8 @@ function hookUi() {
     graphicsButton.addEventListener("click", () => setAllGraphics(!graphicsHigh));
   }
   document.getElementById("close-menu").addEventListener("click", () => setPanel(""));
-  document.getElementById("close-list").addEventListener("click", () => setPanel(""));
+  const closeList = document.getElementById("close-list");
+  if (closeList) closeList.addEventListener("click", () => setPanel(""));
   document.getElementById("open-menu").addEventListener("click", resetMap);
   document.getElementById("open-categories").addEventListener("click", () => {
     setPanel("");
@@ -2945,8 +2957,10 @@ function hookUi() {
     }
     window.GsaWelcome.open({ spin: false, dock: dock });
   });
-  document.getElementById("open-list").addEventListener("click", () => {
-    const open = document.querySelector(".feed-col").classList.contains("is-open");
+  const openListBtn = document.getElementById("open-list");
+  if (openListBtn) openListBtn.addEventListener("click", () => {
+    const col = document.querySelector(".feed-col");
+    const open = !!col && col.classList.contains("is-open");
     setPanel(open ? "" : "list");
   });
   document.getElementById("panel-backdrop").addEventListener("click", () => setPanel(""));
@@ -3486,12 +3500,14 @@ function visibleResults() {
 function prependFeed(result) {
   if (state.filter !== "all" && result.status !== state.filter) return;
   const feed = document.getElementById("feed");
+  if (!feed) return;
   feed.prepend(rowEl(result));
   while (feed.children.length > 400) feed.lastChild.remove();
 }
 
 function renderFeed() {
   const feed = document.getElementById("feed");
+  if (!feed) return;
   feed.innerHTML = "";
   const items = visibleResults().slice().reverse().slice(0, 400);
   for (const result of items) feed.append(rowEl(result));
@@ -3604,17 +3620,21 @@ function setFeedMode(mode) {
     button.classList.toggle("on", button.dataset.feed === state.feedMode);
   }
   const title = document.getElementById("feed-title");
+  if (title) {
   if (state.feedMode === "outages") title.textContent = `POWER OUTAGES ${outageListPoints().length}`;
   else if (state.feedMode === "airemerg") title.textContent = `AIRCRAFT EMERGENCIES ${emergencyPoints().length}`;
   else if (state.feedMode === "aircraft") {
     title.textContent = `LIVE AIRCRAFT ${aircraftListPoints().length}`;
-    renderAircraftList();
-    if (!(state.aircraftFeed || []).length) pollAircraft().catch((error) => statusLive(error.message || String(error)));
   }
   else if (state.feedMode === "hunger") title.textContent = `GLOBAL HUNGER ${state.hungerPoints.length}`;
   else if (state.feedMode === "stream") title.textContent = `SCANNERS ${state.streamPoints.length}`;
   else if (state.feedMode === "conflicts") title.textContent = `CONFLICT TRACKER ${state.conflicts.length}`;
   else title.textContent = "LIVE RETURNS";
+  }
+  if (state.feedMode === "aircraft") {
+    renderAircraftList();
+    if (!(state.aircraftFeed || []).length) pollAircraft().catch((error) => statusLive(error.message || String(error)));
+  }
   syncCheckedNote();
 }
 
@@ -3772,7 +3792,8 @@ function placeReturnsPane(open) {
     pane.hidden = false;
     return;
   }
-  document.querySelector(".feed-col").append(pane);
+  const feedCol = document.querySelector(".feed-col");
+  if (feedCol) feedCol.append(pane);
   pane.hidden = state.feedMode !== "returns";
 }
 
@@ -4071,6 +4092,11 @@ const LAYER_LABEL = {
   "fe-airmap": "1943 AIR MAP OF THE WORLD",
   "fe-rim": "ANTARCTIC RIM",
   "fe-ruler": "DISTANCE RULER",
+  "fe-sightline": "LINE OF SIGHT OVER WATER",
+  "fe-eclipse": "LUNAR ECLIPSE",
+  "fe-gyro": "GYROSCOPE",
+  "fe-balloon": "BALLOONS & GPS",
+  "flight-paths": "GLOBAL AIRLINE ROUTES",
   board: "MESSAGE BOARD",
   "fe-eratosthenes": "ERATOSTHENES SHADOWS",
   "fe-bedford": "BEDFORD LEVEL",
@@ -4489,7 +4515,7 @@ function placeMarkers(source, layer, items, color) {
 function renderOutageList() {
   const list = document.getElementById("outage-list");
   if (!list) return;
-  const query = (document.getElementById("outage-filter").value || "").trim().toLowerCase();
+  const query = ((document.getElementById("outage-filter") || {}).value || "").trim().toLowerCase();
   const points = outageListPoints()
     .filter((point) => {
       if (!query) return true;
@@ -4511,7 +4537,7 @@ function renderOutageList() {
     list.append(row);
   }
   if (state.feedMode === "outages") {
-    document.getElementById("feed-title").textContent = `POWER OUTAGES ${points.length}`;
+    if (document.getElementById("feed-title")) document.getElementById("feed-title").textContent = `POWER OUTAGES ${points.length}`;
   }
 }
 
@@ -4646,7 +4672,7 @@ function placeHungerMarkers() {
 function renderHungerList() {
   const list = document.getElementById("hunger-list");
   if (!list) return;
-  const query = (document.getElementById("hunger-filter").value || "").trim().toLowerCase();
+  const query = ((document.getElementById("hunger-filter") || {}).value || "").trim().toLowerCase();
   const points = state.hungerPoints
     .filter((point) => {
       if (!query) return true;
@@ -4666,7 +4692,7 @@ function renderHungerList() {
     list.append(row);
   }
   if (state.feedMode === "hunger") {
-    document.getElementById("feed-title").textContent = `GLOBAL HUNGER ${points.length}`;
+    if (document.getElementById("feed-title")) document.getElementById("feed-title").textContent = `GLOBAL HUNGER ${points.length}`;
   }
 }
 
@@ -4731,7 +4757,7 @@ function openHunger(point, options = {}) {
 function renderConflictList() {
   const list = document.getElementById("conflict-list");
   if (!list) return;
-  const query = (document.getElementById("conflict-filter").value || "").trim().toLowerCase();
+  const query = ((document.getElementById("conflict-filter") || {}).value || "").trim().toLowerCase();
   const conflicts = state.conflicts.filter((conflict) => {
     if (!query) return true;
     return `${conflict.name} ${conflict.region} ${conflict.status} ${conflict.types} ${conflict.description}`.toLowerCase().includes(query);
@@ -4751,7 +4777,7 @@ function renderConflictList() {
     list.append(row);
   }
   if (state.feedMode === "conflicts") {
-    document.getElementById("feed-title").textContent = `CONFLICT TRACKER ${conflicts.length}`;
+    if (document.getElementById("feed-title")) document.getElementById("feed-title").textContent = `CONFLICT TRACKER ${conflicts.length}`;
   }
 }
 
@@ -5051,7 +5077,7 @@ function placeStreamPins(points) {
 function renderStreamList() {
   const list = document.getElementById("stream-list");
   if (!list) return;
-  const query = (document.getElementById("stream-filter").value || "").trim().toLowerCase();
+  const query = ((document.getElementById("stream-filter") || {}).value || "").trim().toLowerCase();
   const sites = state.streamPoints
     .filter((site) => {
       if (!query) return true;
@@ -5073,7 +5099,7 @@ function renderStreamList() {
     list.append(row);
   }
   if (state.feedMode === "stream") {
-    document.getElementById("feed-title").textContent = `SCANNERS ${state.streamPoints.length}`;
+    if (document.getElementById("feed-title")) document.getElementById("feed-title").textContent = `SCANNERS ${state.streamPoints.length}`;
   }
 }
 

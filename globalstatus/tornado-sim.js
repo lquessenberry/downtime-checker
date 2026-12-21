@@ -1162,9 +1162,9 @@
     run.pts.forEach(function (p) { w = Math.min(w, p.lon); e = Math.max(e, p.lon); s = Math.min(s, p.lat); n = Math.max(n, p.lat); });
     var padLat = Math.max(0.12, (n - s) * 0.35), padLon = Math.max(0.12 / Math.max(0.2, Math.cos(run.lat * Math.PI / 180)), (e - w) * 0.35);
     // Phones: the panel covers the lower half, so leave extra room below.
-    var extraS = isPhone() ? (n - s + padLat * 2) * 0.9 : 0;
+    var extraS = 0; // Dec 16, 2026 (Will): no shift to make room for the panel; panels can be dragged.
     // Desktop: the panel docks on the right, so leave extra room on the east side.
-    var extraE = !isPhone() ? (e - w + padLon * 2) * 0.6 : 0;
+    var extraE = 0;
     try {
       v.camera.flyTo({ destination: C.Rectangle.fromDegrees(w - padLon, s - padLat - extraS, e + padLon + extraE, n + padLat), duration: 1.2 });
     } catch (err) {}

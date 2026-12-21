@@ -32,13 +32,25 @@ TICKER_SITES = {"quietearth"}
 # globalbigfootsightings: no PARANORMAL category, the BIGFOOT SIGHTINGS row sits directly
 # in the LAYERS list, and it is ON when the site opens (Will, Dec 15 2026).
 FLAT_SITES = {"globalbigfootsightings"}
-DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT SIGHTINGS"]}
+DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT"]}
 # globalbigfootsightings only (Will, Dec 16 2026): the noglobe.app MESSAGE BOARD (files in
 # sites/bigfoot-board/, data in /home/<user>/bigfoot-board/ outside the web root, never noglobe-board/)
 # and BIGFOOT SIGHTINGS pins drawn as the Bigfoot figure instead of round dots.
 BOARD_SITES = {"globalbigfootsightings"}
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
+# WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
+# Every other site is built without them, byte for byte as before (drop_cryptids).
+CRYPTID_SITES = {"globalbigfootsightings"}
+# globalbigfootsightings only (Will, Dec 16 2026, 9:19-9:27 PM CT): opening splash from his video (no sound);
+# the text from his "Do You Believe?" image fades in over the end of the video (sites/bigfoot-splash/).
+# globalsims only (Will, Dec 17 2026, 7:08 AM CT): opening splash from his video (no sound), no text
+# overlay because the video has its own title (sites/sims-splash/).
+SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash"}
+SPLASH_NOTE = {
+    "globalbigfootsightings": 'Opening splash (Will\'s video, text from his "Do You Believe?" image fading in at the end, no sound)',
+    "globalsims": "Opening splash (Will\'s video, no sound)",
+}
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
 
@@ -157,6 +169,14 @@ def build_layers(site, layers):
     if os.path.isdir(dest):
         shutil.rmtree(dest)
     shutil.copytree(SRC, dest, ignore=ignore)
+    # The domain sites keep their welcome.js exactly as before the ALL FLAT EARTH
+    # master switch was removed from globalstatus.app (Will, Dec 16 2026).
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('      // No ALL FLAT EARTH master switch (Will, Dec 16 2026).\n      if (g.id === "group-flat-earth") continue;\n',
+         '', "keep rail category switch"),
+        ('      // No ALL FLAT EARTH master switch (Will, Dec 16 2026).\n      items = (p.id === "flat-earth" ? "" : allPickerButton(p)) + items;\n',
+         '      items = allPickerButton(p) + items;\n', "keep picker category switch"),
+    ])
     groups = {}
     for row in layers[folder]:
         groups.setdefault(row["group"], []).append(row["name"])
@@ -174,8 +194,14 @@ def build_layers(site, layers):
     }
     with open(os.path.join(dest, "manifest.webmanifest"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=2)
+    if folder not in CRYPTID_SITES:
+        drop_cryptids(dest)
     if folder in BOARD_SITES:
         add_board(site, dest)
+    if folder in BOARD_SITES:
+        drop_feed_panel(dest)
+    if folder in SPLASH_SITES:
+        add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")
 
@@ -187,6 +213,108 @@ def patch_file(path, edits):
         text = replace_once(text, old, new, what)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
+
+
+def drop_cryptids(dest):
+    """Remove the WORLD CRYPTIDS layers (cryptids.js) from a site that does not carry them."""
+    shutil.rmtree(os.path.join(dest, "cryptid-pins"))
+    for name in ("cryptids.js", "cryptids.css", "cryptids-world.json"):
+        os.remove(os.path.join(dest, name))
+    index = os.path.join(dest, "index.html")
+    with open(index, encoding="utf-8") as fh:
+        page = fh.read()
+    page, n = re.subn(r'        <button type="button" class="layer" data-layer-toggle="cr[a-z]+"[^\n]*\n'
+                      r'        <p class="sw-note" data-cryptid-note="cr[a-z]+" hidden></p>\n', "", page)
+    if n < 1:
+        raise SystemExit("cryptid rows not found")
+    page, n1 = re.subn(r'  <script src="/cryptids\.js\?v=[^"]+"><\/script>\n', "", page)
+    page, n2 = re.subn(r'  <link rel="stylesheet" href="/cryptids\.css\?v=[^"]+" />\n', "", page)
+    if n1 != 1 or n2 != 1:
+        raise SystemExit("cryptid script/css tags not found")
+    with open(index, "w", encoding="utf-8") as fh:
+        fh.write(page)
+    patch_file(os.path.join(dest, "cesium.js"), [
+        ("// WORLD CRYPTIDS (cryptids.js): one static pin layer per Bigfoot-like creature, all off at start.\n", "", "cryptid keys comment"),
+        ("for (const key of CRYPTID_KEYS) state.layers[key] = false;\n", "", "cryptid state"),
+        ("  if (window.GsaCryptids) {\n    window.GsaCryptids.init({ viewer: () => state.viewer, setCount, fly: (rect) => flyOverview(rect) });\n  }\n", "", "cryptid init"),
+        ("    const cryptidHit = window.GsaCryptids && window.GsaCryptids.pick(click.position);\n"
+         "    if (cryptidHit) {\n      if (viewer.selectedEntity) viewer.selectedEntity = undefined;\n"
+         "      closeMapPopups();\n      showLive(cryptidHit);\n      return;\n    }\n", "", "cryptid click"),
+        ("  if (CRYPTID_KEYS.includes(layer) && window.GsaCryptids) {\n    window.GsaCryptids.setActive(layer, state.layers[layer]);\n  }\n", "", "cryptid setLayer"),
+        ("  else if (item.cryptid && window.GsaCryptids) {\n    extra = window.GsaCryptids.popupHtml(item, opts);\n  }\n", "", "cryptid card"),
+        ("// WORLD CRYPTIDS (cryptids.js): names come from their rows in the LAYERS list.\nfunction cryptidLabel(key) {\n"
+         "  const el = document.querySelector('[data-layer-toggle=\"' + key + '\"] .layer-name');\n"
+         "  return el ? el.textContent.replace(/\\s+/g, \" \").trim() : key;\n}\n", "", "cryptid label"),
+        ('"militiainactive", "ufo", "bigfoot", ...CRYPTID_KEYS];', '"militiainactive", "ufo", "bigfoot"];', "cryptid order"),
+        (' || (CRYPTID_KEYS.includes(key) ? cryptidLabel(key) : key)).join(', ' || key).join(', "cryptid mobile label"),
+    ])
+    with open(os.path.join(dest, "cesium.js"), encoding="utf-8") as fh:
+        js = fh.read()
+    js2 = re.sub(r'const CRYPTID_KEYS = \[[^\]]*\];\n', "", js, count=1)
+    if js2 == js or "CRYPTID" in js2 or "Cryptid" in js2:
+        raise SystemExit("cryptid code left in cesium.js")
+    with open(os.path.join(dest, "cesium.js"), "w", encoding="utf-8") as fh:
+        fh.write(js2)
+    # The BIGFOOT SIGHTINGS -> BIGFOOT rename (Will, Dec 16 2026, 9:58 PM CT) is only for
+    # globalstatus.app and globalbigfootsightings.app; the other sites keep the old label text.
+    patch_file(index, [('<span class="swatch bigfoot"></span> BIGFOOT</span>',
+                        '<span class="swatch bigfoot"></span> BIGFOOT SIGHTINGS</span>', "keep old bigfoot label")])
+    patch_file(os.path.join(dest, "cesium.js"), [('  bigfoot: "BIGFOOT",\n', '  bigfoot: "BIGFOOT SIGHTINGS",\n', "keep old bigfoot label js")])
+    patch_file(os.path.join(dest, "paranormal.js"), [('      kind: "BIGFOOT",\n', '      kind: "BIGFOOT SIGHTINGS",\n', "keep old bigfoot card")])
+
+def drop_feed_panel(dest):
+    """globalbigfootsightings only (Will, Dec 16 2026, 10:54 PM CT): no live-feed panel (POWER OUTAGES /
+    SCANNERS / TRACKER / HUNGER / EMERGENCIES / AIRCRAFT list) and no LIST button that opens it, on desktop
+    or phone. The hidden LIVE RETURNS pane stays in an empty, never-opened .feed-col for the grid code.
+    The bottom Bigfoot ticker is untouched. globalstatus/ and the other sites are not changed."""
+    path = os.path.join(dest, "index.html")
+    page = open(path, encoding="utf-8").read()
+    a = page.find('  <aside class="feed-col">\n')
+    b = page.find("\n  </aside>\n", a)
+    if a < 0 or b < 0 or page.count('<aside class="feed-col">') != 1:
+        raise SystemExit("feed panel not found")
+    block = page[a:b]
+    r0 = block.find('    <div id="returns-pane" hidden>\n')
+    if r0 < 0:
+        raise SystemExit("returns pane not found in feed panel")
+    page = page[:a] + '  <aside class="feed-col" hidden>\n' + block[r0:] + page[b:]
+    btn = ('      <button type="button" id="open-list" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true">'
+           '<path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>\n')
+    page = replace_once(page, btn, "", "list button")
+    open(path, "w", encoding="utf-8").write(page)
+    # cesium.js wires the removed panel's controls directly; guard those lines for this site only,
+    # and do not load the panel's feeds (outages, hunger, scanners, tracker) at start.
+    patch_file(os.path.join(dest, "cesium.js"), [
+        ('  feed.classList.toggle("is-open", openList);', '  if (feed) feed.classList.toggle("is-open", openList);', "panel feed guard"),
+        ('  document.getElementById("close-list").addEventListener(', '  (document.getElementById("close-list") || document.createElement("button")).addEventListener(', "close-list guard"),
+        ('  document.getElementById("open-list").addEventListener("click", () => {\n    const open = document.querySelector(".feed-col").classList.contains("is-open");',
+         '  (document.getElementById("open-list") || document.createElement("button")).addEventListener("click", () => {\n    const open = Boolean(document.querySelector(".feed-col")) && document.querySelector(".feed-col").classList.contains("is-open");', "open-list guard"),
+        ('  document.getElementById("outage-filter").addEventListener(', '  (document.getElementById("outage-filter") || document.createElement("input")).addEventListener(', "outage filter guard"),
+        ('  document.getElementById("hunger-filter").addEventListener(', '  (document.getElementById("hunger-filter") || document.createElement("input")).addEventListener(', "hunger filter guard"),
+        ('  document.getElementById("stream-filter").addEventListener(', '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
+        ('  document.getElementById("conflict-filter").addEventListener(', '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
+        ('      loadOutages(),\n      loadHunger(),\n      loadStreams(),\n      loadConflicts(),\n', '', "startup feed loads"),
+    ])
+
+
+def add_splash(site, dest):
+    """Opening video splash, for SPLASH_SITES only (globalstatus/ and the other sites are untouched)."""
+    v = site["v"]
+    splash_dir = os.path.join(OUT, SPLASH_SITES[site["folder"]])
+    out = os.path.join(dest, "assets", "splash")
+    os.makedirs(out, exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(splash_dir, "assets", "splash"))):
+        shutil.copyfile(os.path.join(splash_dir, "assets", "splash", name), os.path.join(out, name))
+    shutil.copyfile(os.path.join(splash_dir, "splash.js"), os.path.join(dest, "splash.js"))
+    page_path = os.path.join(dest, "index.html")
+    with open(page_path, encoding="utf-8") as fh:
+        page = fh.read()
+    tag = ('<body>\n  <!-- ' + SPLASH_NOTE[site["folder"]] + '; '
+           'splash.js shows it once per session and never blocks the site. -->\n'
+           '  <script src="/splash.js?v=%s"></script>\n' % v)
+    page = replace_once(page, "<body>\n", tag, "body start")
+    with open(page_path, "w", encoding="utf-8") as fh:
+        fh.write(page)
 
 
 def add_board(site, dest):
@@ -224,7 +352,7 @@ def add_board(site, dest):
         ('    <div class="brand">\n',
          '    <div class="brand">\n'
          '      <img class="site-logo" src="/site-logo.png?v=%s" alt="Global Bigfoot Sightings" width="199" height="384" />\n' % v, "brand logo"),
-        ('<span class="brand-line">Global Bigfoot Sightings</span>', '<span class="brand-line">GLOBALBIGFOOTSIGHTINGS.APP</span>', "brand title"),
+        ('<span class="brand-line">Global Bigfoot Sightings</span>', '<span class="brand-line">GLOBALBIGFOOTSIGHTINGS.APP</span><span class="bf-phone-title">BIGFOOT <span class="bf-w2">SIGHTINGS</span></span>', "brand title"),
         ("</head>", "  <style>\n"
          "    .hud-top #clock { display: none !important; }\n"
          "    /* Header (Will, Dec 16 2026, 11:37 AM CT): same layout as noglobe.app. No status dot, no\n"
@@ -235,14 +363,23 @@ def add_board(site, dest):
          "    .hud-top .brand { gap: 8px; min-width: 0; }\n"
          "    .hud-top .site-logo { position: relative; z-index: 1; flex: 0 0 auto; display: block; width: auto; height: 62px; margin: 0; transform: none; }\n"
          "    .hud-top .brand h1 { white-space: nowrap; }\n"
+         "    .bf-phone-title { display: none; }\n"
          "    @media (max-width: 800px) {\n"
-         "      /* Phone: the header is see-through over the map, so give it the same solid dark bar as desktop.\n"
-         "         Logo 56 px on the title row, top-left; the domain text beside it, shrunk to fit, never wrapped. */\n"
-         "      .hud-top { background: rgba(8, 14, 20, 0.96) !important; border-bottom: 1px solid rgba(120, 190, 210, 0.18); }\n"
-         "      .hud-top .brand { flex: 1 1 100%; order: 0; gap: 8px; align-items: center; }\n"
+         "      /* Phone (Will, Dec 16 2026, 12:22 PM CT): only the text BIGFOOT SIGHTINGS, no logo, no domain,\n"
+         "         on the same single row as the buttons. The header keeps its original see-through look and height. */\n"
+         "      .hud-top .site-logo { display: none !important; }\n"
+         "      .hud-top .brand { flex: 1 1 auto; min-width: 0; gap: 0; }\n"
          "      .hud-top .brand > div { min-width: 0; }\n"
-         "      .hud-top .site-logo { order: 0; align-self: center; margin: 0; width: auto; height: 56px; transform: none; pointer-events: auto; }\n"
-         "      .hud-top .brand h1 { font-size: clamp(10px, 3.6vw, 14px); letter-spacing: 0; }\n"
+         "      .hud-top .brand-line { display: none; }\n"
+         "      .hud-top .bf-phone-title { display: block; }\n"
+         "      .hud-top .brand h1 { font-size: 14px; line-height: 1.15; letter-spacing: 0; white-space: nowrap; }\n"
+         "      .hud-top .mobile-nav { margin-left: auto; }\n"
+         "    }\n"
+         "    @media (max-width: 380px) {\n"
+         "      /* Narrow phones: stack BIGFOOT / SIGHTINGS so the text stays clear of the buttons. */\n"
+         "      .hud-top .bf-phone-title { white-space: normal; }\n"
+         "      .hud-top .bf-phone-title .bf-w2::before { content: \"\\A\"; white-space: pre; }\n"
+         "      .hud-top .brand h1 { font-size: 14px; }\n"
          "    }\n"
          "  </style>\n</head>", "logo css"),
         ('<span id="status-track">Loading news...</span>', '<span id="status-track"></span>', "status track"),
@@ -265,7 +402,7 @@ def add_board(site, dest):
     patch_file(os.path.join(dest, "cesium.js"), [
         ("    bigfoot: false,\n",
          "    bigfoot: false,\n    // MESSAGE BOARD (board.js): everyone's topic pins, off by default.\n    board: false,\n", "layer state"),
-        ('  bigfoot: "BIGFOOT SIGHTINGS",\n', '  bigfoot: "BIGFOOT SIGHTINGS",\n  board: "MESSAGE BOARD",\n', "layer label"),
+        ('  bigfoot: "BIGFOOT",\n', '  bigfoot: "BIGFOOT",\n  board: "MESSAGE BOARD",\n', "layer label"),
         ("window.GsaMap = {\n", "window.GsaMap = {\n  // MESSAGE BOARD (board.js) draws its pins on this viewer.\n  viewer: () => state.viewer,\n", "map viewer"),
     ])
     # BIGFOOT SIGHTINGS pins: the Bigfoot figure, 18 px tall at its base size, scaled by camera height (figScaleNow):

@@ -30,7 +30,7 @@
 .gs-fet-close:hover { border-color: #9fd4e2; color: #fff; }
 .gs-fet-sub { margin: 4px 0 6px; color: #9fb3bb; font-size: 11px; }
 .gs-fet-controls { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 6px; }
-.gs-fet-controls[hidden] { display: none !important; }
+.gs-fet-controls[hidden], .gs-fet-controls [hidden] { display: none !important; }
 .gs-fet-slider { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.04em; }
 .gs-fet-slider input { width: 100%; accent-color: #e6b325; }
 .gs-fet-slider-value { color: #ffd166; min-width: 64px; text-align: right; }
@@ -81,3 +81,111 @@
 @media (max-width: 700px) {
   .gs-fet.is-min { left: auto; right: 8px; bottom: 76px; max-width: calc(100% - 16px); }
 }
+
+/* Fields, search, canvas and source links (noglobe.app additions, Dec 16 2026). */
+.gs-fet-field { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.04em; }
+.gs-fet-input {
+  box-sizing: border-box; width: 100%; min-height: 26px; margin: 0; padding: 3px 6px;
+  background: rgba(8, 14, 20, 0.95); border: 1px solid rgba(120, 190, 210, 0.35); border-radius: 4px;
+  color: #f2f7f8; font: 11px "IBM Plex Mono", ui-monospace, monospace; color-scheme: dark;
+}
+.gs-fet-input:focus { outline: none; border-color: #9fd4e2; }
+.gs-fet-search-box { position: relative; }
+.gs-fet-search-list {
+  position: absolute; z-index: 3; left: 0; right: 0; top: 100%; margin-top: 2px;
+  display: flex; flex-direction: column; max-height: 190px; overflow-y: auto;
+  background: rgba(7, 11, 16, 0.98); border: 1px solid rgba(120, 190, 210, 0.35); border-radius: 4px;
+}
+.gs-fet-search-list[hidden] { display: none !important; }
+.gs-fet-search-item {
+  margin: 0; padding: 5px 7px; text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(120, 190, 210, 0.12);
+  color: #d7e6ea; font: 11px "IBM Plex Mono", ui-monospace, monospace; cursor: pointer;
+}
+.gs-fet-search-item:hover, .gs-fet-search-item:focus { background: rgba(18, 183, 106, 0.18); color: #fff; }
+.gs-fet-canvas { display: block; width: 100%; border: 1px solid rgba(120, 190, 210, 0.2); border-radius: 4px; background: #05090d; }
+.gs-fet-link { color: #9fd4e2; text-decoration: underline; text-underline-offset: 2px; }
+.gs-fet-link:hover { color: #ffffff; }
+
+/* LINE OF SIGHT OVER WATER card look (noglobe.app, Dec 21 2026): telescope panels with the ocean
+   and schooner photos, side view, tiles, restyled sliders and a folding numbers table.
+   Only applies while this card is open (.gs-fet-los). */
+.gs-fet.gs-fet-los { width: min(620px, calc(100% - 16px)); padding: 0 0 10px; background: #0a0f14; border-color: #2a3a44; border-radius: 14px; }
+.gs-fet-los .gs-fet-head { padding: 10px 76px 10px 16px; background: linear-gradient(#14202a, #0d151c); border-bottom: 1px solid #23323c; min-height: 44px; box-sizing: border-box; }
+.gs-fet-los .gs-fet-title { font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #f1f5f7; }
+.gs-fet-los .gs-fet-close { top: 8px; right: 10px; width: 28px; height: 28px; border-radius: 7px; border-color: #3a4c58; font-size: 18px; }
+.gs-fet-los .gs-fet-min { right: 44px; }
+.gs-fet-los .gs-fet-sub { margin: 8px 16px 2px; color: #93a6b0; font-size: 12px; }
+.gs-fet-los .gs-fet-controls { margin: 4px 0 6px; gap: 6px; }
+.gs-fet-los .gs-fet-controls > * { margin-left: 16px; margin-right: 16px; }
+.gs-fet-los .gs-fet-btns { gap: 8px; }
+.gs-fet-los .gs-fet-btn { padding: 6px 12px; border-radius: 8px; border-color: #3a4c58; color: #b9c6cd; font-size: 12px; }
+.gs-fet-los .gs-fet-btn.is-on { background: #1d3a2a; border-color: #12b76a; color: #7ef0b0; }
+.gs-fet-los .los-views { display: flex; gap: 10px; }
+.gs-fet-los .los-panel { flex: 1 1 0; min-width: 0; border-radius: 10px; overflow: hidden; border: 2px solid; background: #05090d; }
+.gs-fet-los .los-g { border-color: #3aa6c9; }
+.gs-fet-los .los-f { border-color: #9b6fd1; }
+.gs-fet-los .los-pt { padding: 5px 8px; font-size: 12px; font-weight: bold; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gs-fet-los .los-g .los-pt { background: #0f2b38; color: #7fd3ff; }
+.gs-fet-los .los-f .los-pt { background: #261a36; color: #d3b3f0; }
+.gs-fet-los .los-tele { display: block; width: 100%; height: 200px; }
+.gs-fet-los .los-side { border: 1px solid #23323c; border-radius: 10px; background: #070c10; overflow: hidden; }
+.gs-fet-los .los-st { padding: 5px 10px 2px; font-size: 11px; color: #93a6b0; letter-spacing: 1px; }
+.gs-fet-los .los-sidecv { display: block; width: 100%; height: 140px; }
+.gs-fet-los .los-tiles { display: flex; gap: 8px; }
+.gs-fet-los .los-tile { flex: 1 1 0; min-width: 0; background: #0f171d; border: 1px solid #23323c; border-radius: 10px; padding: 7px 9px; }
+.gs-fet-los .los-k { font-size: 10px; color: #8fa2ac; letter-spacing: 0.5px; }
+.gs-fet-los .los-v { font-size: 17px; margin-top: 3px; color: #f1f5f7; }
+.gs-fet-los .los-s { font-size: 10px; color: #8fa2ac; margin-top: 2px; }
+.gs-fet-los .gs-fet-canvas { border-radius: 10px; border-color: #2a4a5c; }
+.gs-fet-los .gs-fet-slider { grid-template-columns: 150px 1fr 110px; gap: 10px; font-size: 12px; padding: 2px 0; }
+.gs-fet-los .gs-fet-slider-label { color: #c5d0d6; }
+.gs-fet-los .gs-fet-slider input[type=range] {
+  -webkit-appearance: none; appearance: none; height: 18px; margin: 0; background: transparent; cursor: pointer;
+}
+.gs-fet-los .gs-fet-slider input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #1c2830; }
+.gs-fet-los .gs-fet-slider input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%;
+  background: #ffd166; border: 2px solid #0a0f14; box-sizing: border-box;
+}
+.gs-fet-los .gs-fet-slider input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #1c2830; }
+.gs-fet-los .gs-fet-slider input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #ffd166; border: 2px solid #0a0f14; }
+.gs-fet-los .gs-fet-slider-value { color: #ffd166; }
+.gs-fet-los .los-more { margin: 6px 16px 0; border-top: 1px solid #23323c; padding-top: 6px; }
+.gs-fet-los .los-more > summary { font-size: 12px; color: #9fd4e2; cursor: pointer; }
+.gs-fet-los .gs-fet-rows { border-top: 0; margin-top: 4px; }
+.gs-fet-los .gs-fet-row-head span:nth-child(2) { color: #7fd3ff; }
+.gs-fet-los .gs-fet-row-head span:nth-child(3) { color: #d3b3f0; }
+.gs-fet-los .gs-fet-row-head span:nth-child(4) { color: #ffd166; }
+.gs-fet-los .gs-fet-globe { color: #7fd3ff; }
+.gs-fet-los .gs-fet-src { margin: 6px 16px 0; font-size: 10.5px; color: #8fa2ac; }
+.gs-fet-los.gs-fet.is-min { padding: 4px 6px; }
+.gs-fet-los.is-min .gs-fet-head { padding: 0 36px 0 6px; min-height: 30px; background: none; border-bottom: 0; }
+
+@media (max-width: 700px) {
+  .gs-fet.gs-fet-los { left: 8px; right: 8px; width: auto; max-height: 62%; }
+  .gs-fet-los .gs-fet-controls > * { margin-left: 8px; margin-right: 8px; }
+  .gs-fet-los .gs-fet-head { padding-left: 10px; }
+  .gs-fet-los .gs-fet-title { font-size: 13px; letter-spacing: 1px; }
+  .gs-fet-los .gs-fet-sub { margin-left: 8px; margin-right: 8px; font-size: 11px; }
+  .gs-fet-los .los-views { gap: 6px; }
+  .gs-fet-los .los-pt { font-size: 9.5px; padding: 4px 5px; letter-spacing: 0.3px; }
+  .gs-fet-los .los-tele { height: 140px; }
+  .gs-fet-los .los-sidecv { height: 110px; }
+  .gs-fet-los .los-tiles { gap: 5px; }
+  .gs-fet-los .los-tile { padding: 5px 6px; }
+  .gs-fet-los .los-k, .gs-fet-los .los-s { font-size: 8.5px; }
+  .gs-fet-los .los-v { font-size: 14px; }
+  .gs-fet-los .gs-fet-slider { grid-template-columns: 104px 1fr 84px; gap: 6px; font-size: 10.5px; }
+  .gs-fet-los .los-more { margin-left: 8px; margin-right: 8px; }
+  .gs-fet-los .gs-fet-src { margin-left: 8px; margin-right: 8px; }
+}
+/* the drawing canvas is width:100%; keep it inside the side margins */
+.gs-fet-los .gs-fet-controls > canvas.gs-fet-canvas { width: calc(100% - 32px); box-sizing: border-box; }
+@media (max-width: 700px) { .gs-fet-los .gs-fet-controls > canvas.gs-fet-canvas { width: calc(100% - 16px); } }
+@media (max-width: 700px) {
+  .gs-fet-los .los-pt { font-size: 8.5px; letter-spacing: 0; padding: 4px 4px; white-space: normal; line-height: 1.25; }
+}
+@media (max-width: 380px) {
+  .gs-fet-los .los-pt { font-size: 8px; }
+}
+.gs-fet.is-min .los-more { display: none !important; }

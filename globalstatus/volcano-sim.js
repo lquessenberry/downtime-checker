@@ -840,8 +840,7 @@
     if (!v || !C) { done(); return; }
     var r = histViewKm(h), lon = h.site[1], lat = h.site[0];
     var n = dest(lon, lat, 0, r).lat, s = dest(lon, lat, 180, r).lat, e = dest(lon, lat, 90, r).lon, w = dest(lon, lat, 270, r).lon;
-    // Leave room for the panel: below on a phone, to the right on a desktop.
-    if (isPhone()) s -= (n - s) * 0.9; else e += (e - w) * 0.55;
+    // Dec 16, 2026 (Will): panels float over the map and can be dragged, so the view is not shifted to make room.
     try {
       v.camera.flyTo({ destination: C.Rectangle.fromDegrees(w, Math.max(-89, s), e, Math.min(89, n)), duration: 2.4, complete: done, cancel: done });
     } catch (err) { done(); }
