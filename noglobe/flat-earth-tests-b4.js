@@ -87,6 +87,239 @@
   function horizonDist(ho, k) { var Re = R / (1 - (k || 0)); return Re * Math.acos(Re / (Re + ho)); }
   function dipDeg(ho, k) { var Re = R / (1 - (k || 0)); return Math.acos(Re / (Re + ho)) * R2D; }
 
+  // ================================================================ LINE OF SIGHT OVER WATER: card look (Dec 21, 2026)
+  // Visual upgrade only: Will's ocean photo behind the views and his schooner photo as the ship.
+  // Every calculation, control and value is the same as before.
+  var LOS_V = "ng20261221a";
+  var LOS_OCEAN_HZ = 0.5149; // horizon line in the ocean photo, fraction of its height
+  var losImg = { ocean: null, ship: null };
+  function losLoadImages() {
+    if (losImg.ocean || typeof Image === "undefined") return;
+    [["ocean", "/images/los-ocean.webp"], ["ship", "/images/los-schooner.webp"]].forEach(function (p) {
+      var im = new Image();
+      im.onload = function () { if (active("fe-sightline")) slDraw(); };
+      im.src = p[1] + "?v=" + LOS_V;
+      losImg[p[0]] = im;
+    });
+  }
+  function losReady(im) { return !!(im && im.complete && im.naturalWidth > 0); }
+  function losMk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function losCanvas(parent, cls) {
+    var cv = losMk("canvas", cls);
+    parent.appendChild(cv);
+    var o = { canvas: cv, ctx: cv.getContext("2d"), w: 0, h: 0 };
+    o.fit = function () {
+      var w = Math.max(60, Math.round(cv.clientWidth || parent.clientWidth || 240));
+      var h = Math.max(40, Math.round(cv.clientHeight || 160));
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      o.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      o.w = w; o.h = h;
+      return o;
+    };
+    return o;
+  }
+  // Ocean photo covering the box x,y,w,h with its horizon line at y + hz.
+  function losOcean(g, x, y, w, h, hz) {
+    var im = losImg.ocean;
+    if (!losReady(im)) {
+      g.fillStyle = "#8fc0dc"; g.fillRect(x, y, w, hz);
+      g.fillStyle = "#1f6f96"; g.fillRect(x, y + hz, w, h - hz);
+      return;
+    }
+    var iw = im.naturalWidth, ih = im.naturalHeight, f = LOS_OCEAN_HZ;
+    var s = Math.max(w / iw, hz / (f * ih), (h - hz) / ((1 - f) * ih));
+    var dw = iw * s, dh = ih * s;
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+    g.drawImage(im, x + (w - dw) / 2, y + hz - f * dh, dw, dh);
+    g.restore();
+  }
+  function losBadge(g, x, y, w, h) {
+    g.fillStyle = "rgba(5,12,18,0.74)";
+    g.beginPath();
+    if (g.roundRect) g.roundRect(x, y, w, h, 4); else g.rect(x, y, w, h);
+    g.fill();
+  }
+  // One telescope panel. globe = true: the ship sinks by the computed hidden amount and is cut at the waterline.
+  function losTele(o, globe, hid, ht, L) {
+    o.fit();
+    var g = o.ctx, W = o.w, H = o.h;
+    var hz = Math.round(H * 0.60);
+    g.clearRect(0, 0, W, H);
+    losOcean(g, 0, 0, W, H, hz);
+    var im = losImg.ship;
+    var shipH = hz * 0.84, shipW = shipH;
+    if (losReady(im)) shipW = shipH * im.naturalWidth / im.naturalHeight;
+    var maxW = W * 0.84;
+    if (shipW > maxW) { shipW = maxW; shipH = losReady(im) ? shipW * im.naturalHeight / im.naturalWidth : shipW; }
+    var drop = globe && ht > 0 ? Math.min(hid, ht) / ht * shipH : 0;
+    var sx = W / 2 - shipW / 2, sy = hz - shipH + drop;
+    if (losReady(im)) {
+      // faint reflection on the water (visible part only)
+      g.save(); g.beginPath(); g.rect(0, hz, W, H - hz); g.clip();
+      g.globalAlpha = 0.22; g.translate(0, hz); g.scale(1, -0.6); g.translate(0, -hz);
+      g.beginPath(); g.rect(0, 0, W, hz); g.clip();
+      g.drawImage(im, sx, sy, shipW, shipH);
+      g.restore();
+      // the ship, cut at the waterline: what sinks below it is hidden by the water
+      g.save(); g.beginPath(); g.rect(0, 0, W, hz + 1); g.clip();
+      g.drawImage(im, sx, sy, shipW, shipH);
+      g.restore();
+    }
+    // telescope vignette
+    var v = g.createRadialGradient(W / 2, H / 2, H * 0.5, W / 2, H / 2, H * 0.95);
+    v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.38)");
+    g.fillStyle = v; g.fillRect(0, 0, W, H);
+    var fs = W < 190 ? 9 : 11;
+    // ZOOM badge
+    g.font = "bold " + (fs - 1) + "px 'IBM Plex Mono', monospace"; g.textAlign = "left"; g.textBaseline = "middle";
+    var zt = "ZOOM 1x", zw = g.measureText(zt).width + 10;
+    losBadge(g, W - zw - 6, 6, zw, fs + 7);
+    g.fillStyle = "#c5d0d6"; g.fillText(zt, W - zw - 1, 6 + (fs + 7) / 2 + 0.5);
+    // hidden badge
+    var pct = globe ? Math.min(100, Math.round(100 * Math.min(hid, ht) / ht)) : 0;
+    var l1 = pct >= 100 ? "GONE BELOW THE HORIZON" : pct + "% HIDDEN";
+    var l2 = (L / 1000).toFixed(1) + " km (" + (L / MILE).toFixed(1) + " mi)";
+    g.font = "bold " + fs + "px 'IBM Plex Mono', monospace";
+    var bw = Math.max(g.measureText(l1).width, g.measureText(l2).width) + 12;
+    var bh = fs * 2 + 12;
+    losBadge(g, 6, H - bh - 6, bw, bh);
+    g.fillStyle = pct >= 100 ? "#ff5c5c" : pct > 0 ? "#ffd166" : "#3ddc84";
+    g.fillText(l1, 12, H - bh - 6 + fs / 2 + 5);
+    g.font = (fs - 1) + "px 'IBM Plex Mono', monospace"; g.fillStyle = "#c5d0d6";
+    g.fillText(l2, 12, H - 6 - fs / 2 - 4);
+  }
+  // Side view: GLOBE half (water bulge, dashed sight line) and FLAT half (level water).
+  function losSide(o, hid, ht, L, ho) {
+    o.fit();
+    var g = o.ctx, W = o.w, H = o.h, hw = W / 2;
+    g.clearRect(0, 0, W, H);
+    var small = hw < 230;
+    [0, 1].forEach(function (p) {
+      var globe = p === 0, Lx = p * hw;
+      var x0 = Lx + (small ? 22 : 34), x1 = Lx + hw - (small ? 26 : 40);
+      var base = H - (small ? 22 : 26);
+      g.fillStyle = globe ? "rgba(20,50,70,0.35)" : "rgba(45,30,65,0.35)";
+      g.fillRect(Lx + 4, 4, hw - 8, H - 8);
+      g.font = "bold " + (small ? 9 : 11) + "px 'IBM Plex Mono', monospace"; g.textAlign = "left"; g.textBaseline = "top";
+      g.fillStyle = globe ? "#7fd3ff" : "#d3b3f0";
+      g.fillText(globe ? "GLOBE" : "FLAT", Lx + 10, 9);
+      var bulge = globe ? Math.min(38, (base - 50) * 0.62) : 0;
+      function surf(x) { var f = (x - x0) / (x1 - x0); return bulge * 4 * f * (1 - f); }
+      g.fillStyle = "rgba(40,110,150,0.75)";
+      g.beginPath(); g.moveTo(x0 - 6, base + 12);
+      for (var x = x0 - 6; x <= x1 + 8; x += 3) g.lineTo(x, base - surf(x));
+      g.lineTo(x1 + 8, base + 12); g.closePath(); g.fill();
+      g.strokeStyle = "#7fb3d5"; g.lineWidth = 1;
+      g.beginPath(); for (var x2 = x0 - 6; x2 <= x1 + 8; x2 += 3) { var y2 = base - surf(x2); if (x2 === x0 - 6) g.moveTo(x2, y2); else g.lineTo(x2, y2); } g.stroke();
+      // observer eye
+      var ey = base - 8;
+      g.fillStyle = "#ffd166"; g.beginPath(); g.arc(x0, ey, 4, 0, Math.PI * 2); g.fill();
+      // ship: the schooner photo, sunk by the hidden share in the globe half
+      var im = losImg.ship;
+      var sH = Math.min(base - 30, small ? 44 : 58), sW = sH * (losReady(im) ? im.naturalWidth / im.naturalHeight : 1.15);
+      var sb = base - surf(x1);
+      var sink = globe && ht > 0 ? Math.min(hid, ht) / ht * sH : 0;
+      if (losReady(im)) {
+        g.save(); g.beginPath(); g.rect(Lx, 0, hw, sb + 1); g.clip();
+        g.drawImage(im, x1 - sW / 2, sb - sH + sink + 1, sW, sH);
+        g.restore();
+        // redraw the water over the sunk part so the hull disappears into it
+        if (sink > 0) {
+          // water over the sunk part, following the water surface, kept above the labels
+          g.save(); g.beginPath(); g.rect(Lx + 4, 0, hw - 8, Math.min(H - 18, sb + sink + 2) ); g.clip();
+          g.fillStyle = "rgba(40,110,150,0.95)";
+          g.beginPath(); g.moveTo(x0 - 6, sb);
+          for (var x3 = x0 - 6; x3 <= x1 + 8; x3 += 3) g.lineTo(x3, base - surf(x3));
+          g.lineTo(x1 + 8, H); g.lineTo(x0 - 6, H); g.closePath(); g.fill();
+          g.restore();
+        }
+      }
+      // sight line from the eye toward the top of the ship
+      var topY = sb - sH + sink + sH * 0.04;
+      g.strokeStyle = "rgba(255,209,102,0.9)"; g.setLineDash([5, 4]); g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(x0, ey); g.lineTo(x1, topY); g.stroke(); g.setLineDash([]);
+      g.font = (small ? 8 : 10) + "px 'IBM Plex Mono', monospace"; g.textBaseline = "alphabetic";
+      if (globe) { g.fillStyle = "#ffd166"; g.textAlign = "center"; g.fillText("water bulge", Lx + hw / 2, base - bulge - 7); }
+      else { g.fillStyle = "#d3b3f0"; g.textAlign = "center"; g.fillText("level water", Lx + hw / 2, base - 7); }
+      g.fillStyle = "#c5d0d6"; g.textAlign = "left";
+      g.fillText("EYE " + (ho < 10 ? ho.toFixed(1) : ho.toFixed(0)) + " m", Lx + 8, H - 6);
+      g.textAlign = "right";
+      g.fillText("SHIP " + (ht < 10 ? ht.toFixed(1) : ht.toFixed(0)) + " m", Lx + hw - 8, H - 6);
+    });
+    g.strokeStyle = "#23323c"; g.lineWidth = 1; g.beginPath(); g.moveTo(hw, 4); g.lineTo(hw, H - 4); g.stroke();
+  }
+  function losBuild() {
+    var card = document.getElementById("gsa-fe-test-card");
+    if (!card) return;
+    card.classList.add("gs-fet-los");
+    losLoadImages();
+    var controls = card.querySelector(".gs-fet-controls");
+    var ui = {};
+    var views = losMk("div", "los-views");
+    [["g", "GLOBE MODEL \u00b7 TELESCOPE VIEW"], ["f", "FLAT MODEL \u00b7 TELESCOPE VIEW"]].forEach(function (p) {
+      var pan = losMk("div", "los-panel los-" + p[0]);
+      pan.appendChild(losMk("div", "los-pt", p[1]));
+      ui[p[0]] = losCanvas(pan, "los-tele");
+      views.appendChild(pan);
+    });
+    var side = losMk("div", "los-side");
+    side.appendChild(losMk("div", "los-st", "SIDE VIEW \u00b7 CURVE DRAWN EXAGGERATED SO IT CAN BE SEEN"));
+    ui.side = losCanvas(side, "los-sidecv");
+    var tiles = losMk("div", "los-tiles");
+    [["dist", "DISTANCE"], ["hor", "HORIZON, GLOBE"], ["hid", "SHIP HIDDEN, GLOBE"]].forEach(function (p) {
+      var t = losMk("div", "los-tile");
+      t.appendChild(losMk("div", "los-k", p[1]));
+      ui["t_" + p[0]] = losMk("div", "los-v");
+      ui["s_" + p[0]] = losMk("div", "los-s");
+      t.appendChild(ui["t_" + p[0]]); t.appendChild(ui["s_" + p[0]]);
+      tiles.appendChild(t);
+    });
+    // place the new panels right after the preset buttons (before the old canvas)
+    var old = sl.cv && sl.cv.canvas;
+    controls.insertBefore(views, old);
+    controls.insertBefore(side, old);
+    controls.insertBefore(tiles, old);
+    ui.views = views; ui.sideBox = side; ui.tiles = tiles;
+    sl.ui = ui;
+    // "Show all numbers": the table folds away
+    var rows = card.querySelector(".gs-fet-rows");
+    if (rows && !(rows.parentNode && rows.parentNode.classList && rows.parentNode.classList.contains("los-more"))) {
+      var d = losMk("details", "los-more"); d.open = true;
+      d.appendChild(losMk("summary", "", "Show all numbers"));
+      rows.parentNode.insertBefore(d, rows);
+      d.appendChild(rows);
+      sl.more = d;
+    }
+  }
+  function losTeardown() {
+    var card = document.getElementById("gsa-fe-test-card");
+    if (sl.more && sl.more.parentNode) {
+      var rows = sl.more.querySelector(".gs-fet-rows");
+      if (rows) sl.more.parentNode.insertBefore(rows, sl.more);
+      sl.more.parentNode.removeChild(sl.more);
+    }
+    sl.more = null; sl.ui = null;
+    if (card) card.classList.remove("gs-fet-los");
+  }
+  function losMode(ship) {
+    var ui = sl.ui; if (!ui) return;
+    ui.views.hidden = !ship; ui.sideBox.hidden = !ship; ui.tiles.hidden = !ship;
+    if (sl.cv && sl.cv.canvas) sl.cv.canvas.hidden = ship;
+  }
+  function losTiles(hid) {
+    var ui = sl.ui; if (!ui) return;
+    var d = sl.shipD, k = sl.k;
+    ui.t_dist.textContent = (d / 1000).toFixed(1) + " km";
+    ui.s_dist.textContent = (d / MILE).toFixed(1) + " mi";
+    var hz = horizonDist(sl.ho, k);
+    ui.t_hor.textContent = (hz / 1000).toFixed(1) + " km";
+    ui.s_hor.textContent = "flat: no curvature horizon";
+    var pct = Math.min(100, Math.round(100 * Math.min(hid, sl.shipH) / sl.shipH));
+    ui.t_hid.textContent = pct + "%";
+    ui.t_hid.style.color = pct >= 100 ? "#ff5c5c" : pct > 0 ? "#ffd166" : "#3ddc84";
+    ui.s_hid.textContent = "flat: 0%";
+  }
   // ================================================================ LINE OF SIGHT OVER WATER
   var BED_A = { lon: 0.163351, lat: 52.451824 }, BED_B = { lon: 0.2509, lat: 52.5196 };
   var sl = { mode: "light", a: null, b: null, ho: 0.2032, ht: 0.9144, k: 0, preset: "bedford", next: 0,
@@ -110,7 +343,13 @@
     var ho = sl.ho, ht = sl.mode === "ship" ? sl.shipH : sl.ht;
     var hid = hiddenGlobe(L, ho, ht, k);
     var half = H / 2;
-    if (sl.mode === "ship") { shipViews(g, W, H, hid, ht, L); return; }
+    if (sl.mode === "ship") {
+      if (sl.ui) { losTele(sl.ui.g, true, hid, ht, L); losTele(sl.ui.f, false, hid, ht, L); losSide(sl.ui.side, hid, ht, L, ho); }
+      return;
+    }
+    // Light / laser mode: Will's ocean photo behind the same side profiles (drawing unchanged).
+    losOcean(g, 0, 0, W, H, Math.round(H * 0.55));
+    g.fillStyle = "rgba(5, 12, 20, 0.42)"; g.fillRect(0, 0, W, H);
     [0, 1].forEach(function (p) {
       var top = p * half, globe = p === 0;
       var x0 = 18, x1 = W - 18, base = top + half - 14;
@@ -227,6 +466,7 @@
       sources: "Wikipedia, Horizon; Wikipedia, Bedford Level experiment; Newsweek, Behind the Curve ending (Feb 25, 2019); flatearth.ws, curvature analysis of Jeran Campanella's experiment. Refraction modelled as an effective radius R/(1-k).",
       links: [["flatearth.ws, curvature analysis of Jeran Campanella's experiment", "https://flatearth.ws/curvature-analysis-jeran-campanellas-experiment-featured-in-behind-the-curve"], ["Wikipedia, Horizon", "https://en.wikipedia.org/wiki/Horizon"], ["Newsweek, Behind the Curve ending (Feb 25, 2019)", "https://www.newsweek.com/behind-curve-netflix-ending-light-experiment-mark-sargent-documentary-movie-1343362"]]
     });
+    if (sl.mode === "ship") losTiles(hiddenGlobe(sl.shipD, sl.ho, sl.shipH, k));
     slDraw();
   }
   function slStopSail() { if (sl.timer) clearInterval(sl.timer); sl.timer = null; }
@@ -244,6 +484,7 @@
         { label: "BEHIND THE CURVE LIGHT TEST (17 FT, HOLE AT 1.5 MI, 3 MI)", on: false, onClick: function () { preset("light"); } }
       ]);
       sl.cv = api.canvas(150);
+      losBuild();
       var s = sl.sliders;
       s.ho = api.slider({ label: "LIGHT / EYE HEIGHT", min: 0, max: 60, step: 0.05, value: sl.ho, format: function (v) { return m2(v); }, onInput: function (v) { sl.ho = v; custom(); slRender(api); } });
       s.ht = api.slider({ label: "TARGET HEIGHT", min: 0, max: 100, step: 0.05, value: sl.ht, format: function (v) { return m2(v); }, onInput: function (v) { sl.ht = v; custom(); slRender(api); } });
@@ -270,6 +511,7 @@
         var ship = m === "ship";
         presets[0].parentNode.hidden = ship;
         row(s.ht).hidden = ship; row(s.mid).hidden = ship; row(s.hh).hidden = ship || !(sl.mid > 0); row(s.d).hidden = !ship; row(s.sh).hidden = !ship; sail.parentNode.hidden = !ship;
+        losMode(ship);
         slRender(api);
       }
       function custom() { if (sl.lock) return; sl.preset = "custom"; pressOnly(presets, -1); }
@@ -291,7 +533,7 @@
       window.addEventListener("resize", sl.onResize);
       setMode("light");
     },
-    stop: function () { slStopSail(); if (sl.onResize) window.removeEventListener("resize", sl.onResize); sl.cv = null; }
+    stop: function () { slStopSail(); if (sl.onResize) window.removeEventListener("resize", sl.onResize); sl.cv = null; losTeardown(); }
   });
 
   // ================================================================ GYROSCOPE
