@@ -100,7 +100,7 @@
     var sep = api.geom.globeDistance(sun, moon);
     api.render({
       title: "SUN AND MOON SPOTLIGHTS",
-      sub: "Follows the map clock. Turn on SEASONS to play the year. Clock: " + utcText(d) + ". Dashed line: day/night line.",
+      sub: "Follows the map clock. Press PLAY to run through the year. Clock: " + utcText(d) + ". Dashed line: day/night line.",
       rows: [
         { label: "Sun directly overhead at", globe: llText(sun) + " (subsolar point)", flat: "Spotlight above this point on the disc", observed: "It is local noon on the meridian under the Sun" },
         { label: "Moon directly overhead at", globe: llText(moon), flat: "Second spotlight above this point on the disc", observed: "\u2014" },
@@ -115,6 +115,7 @@
     start: function (api) {
       spot.last = "";
       api.focus(WORLD, 1.05);
+      api.yearControls("fe-spotlights");
       spotRender(api);
       spot.timer = setInterval(function () { if (window.GsaFlatEarthTests.active() === "fe-spotlights") spotRender(api); }, 1000);
     },

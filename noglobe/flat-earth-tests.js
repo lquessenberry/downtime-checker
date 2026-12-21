@@ -17,7 +17,7 @@
  */
 (function () {
   "use strict";
-  var V = "ng20261221d";
+  var V = "ng20261221s";
   var C = window.Cesium;
   var R = 6378137;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -265,6 +265,162 @@
     state.heldClock = false;
     var v = viewer();
     if (v) { try { v.clock.currentTime = C.JulianDate.now(); } catch (e) { /* viewer gone */ } }
+  }
+
+  // ---------------------------------------------------------------- year playback on a test card
+  // Dec 21, 2026 (Will): 24-HOUR ANTARCTIC SUN and SUN AND MOON SPOTLIGHTS get their own
+  // PLAY button, date slider and speed choice, so the year can run without turning on SEASONS.
+  // The clock moves at the Seasons pace (1 day per second at speed 1). If SEASONS is on,
+  // Seasons holds the clock, so the card drives the Seasons clock instead of fighting it.
+  var year = { owner: null, playing: false, speed: 1, raf: null, lastTs: 0, viaSeasons: false, ui: null, dragging: false };
+  var YEAR_DAY_MS = 86400000;
+  function seasonsApi() { return window.GsaFlatEarthSeasons || null; }
+  function seasonsOn() { var S = seasonsApi(); return !!(S && S.isEnabled && S.isEnabled()); }
+  function seasonsPlaying() { var S = seasonsApi(); return !!(seasonsOn() && S.isPlaying && S.isPlaying()); }
+  function yearClockDate() {
+    var v = viewer();
+    try { return C.JulianDate.toDate(v.clock.currentTime); } catch (e) { return new Date(); }
+  }
+  function yearDoy(d) {
+    return Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 1)) / YEAR_DAY_MS) + 1;
+  }
+  function yearSetClock(d) {
+    var v = viewer();
+    if (!v || !d) return;
+    if (seasonsOn()) { var S = seasonsApi(); if (S.setDate) { try { S.setDate(d); } catch (e) { /* ignore */ } } return; }
+    try { v.clock.currentTime = C.JulianDate.fromDate(d); v.clock.shouldAnimate = false; state.heldClock = true; } catch (e) { /* viewer gone */ }
+    if (v.scene.requestRender) v.scene.requestRender();
+  }
+  function yearAdvance(days) {
+    var d = yearClockDate();
+    var y = d.getUTCFullYear();
+    var start = Date.UTC(y, 0, 1), span = Date.UTC(y + 1, 0, 1) - start;
+    var t = d.getTime() + days * YEAR_DAY_MS;
+    t = start + (((t - start) % span) + span) % span;
+    yearSetClock(new Date(t));
+  }
+  function yearIsPlaying() {
+    if (!year.owner) return false;
+    if (seasonsOn()) return seasonsPlaying();
+    return year.playing;
+  }
+  function yearSyncUi() {
+    var ui = year.ui;
+    if (!ui) return;
+    var playing = yearIsPlaying();
+    ui.play.textContent = playing ? "\u275a\u275a PAUSE" : "\u25b6 PLAY";
+    ui.play.setAttribute("aria-pressed", playing ? "true" : "false");
+    ui.play.setAttribute("aria-label", playing ? "Pause the year playback" : "Play through the year");
+    ui.play.classList.toggle("is-on", playing);
+    var S = seasonsApi();
+    var spd = seasonsOn() && S && S.getSpeed ? S.getSpeed() : year.speed;
+    ui.speeds.forEach(function (b) {
+      var on = Number(b.getAttribute("data-year-speed")) === spd;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (!year.dragging) {
+      var d = yearClockDate();
+      var doy = Math.min(365, yearDoy(d));
+      if (ui.slider.value !== String(doy)) ui.slider.value = String(doy);
+      ui.out.textContent = d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).toUpperCase() + " " +
+        String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0");
+    }
+  }
+  function yearTick(ts) {
+    year.raf = null;
+    if (!year.owner || state.active !== year.owner) { yearStop(); return; }
+    if (seasonsOn()) {
+      // Seasons took over the clock: stop our own advance and let Seasons run it.
+      year.playing = false;
+      year.lastTs = 0;
+    } else if (year.playing) {
+      if (!year.lastTs) year.lastTs = ts;
+      var dt = Math.min(1, (ts - year.lastTs) / 1000);
+      year.lastTs = ts;
+      if (dt > 0) yearAdvance(year.speed * dt);
+    }
+    yearSyncUi();
+    year.raf = requestAnimationFrame(yearTick);
+  }
+  function yearLoop() { if (year.raf == null) year.raf = requestAnimationFrame(yearTick); }
+  function yearPlay() {
+    if (!year.owner) return;
+    var S = seasonsApi();
+    if (seasonsOn()) {
+      if (S && S.play) { try { S.play(); } catch (e) { /* ignore */ } }
+      year.viaSeasons = true;
+    } else {
+      year.playing = true;
+      year.lastTs = 0;
+      state.heldClock = true;
+    }
+    yearLoop();
+    yearSyncUi();
+  }
+  function yearPause() {
+    year.playing = false;
+    year.lastTs = 0;
+    var S = seasonsApi();
+    if (seasonsOn() && S && S.pause && seasonsPlaying()) { try { S.pause(); } catch (e) { /* ignore */ } }
+    year.viaSeasons = false;
+    yearSyncUi();
+  }
+  function yearStop() {
+    if (year.raf != null) { try { cancelAnimationFrame(year.raf); } catch (e) { /* ignore */ } year.raf = null; }
+    var S = seasonsApi();
+    // Playback the card started on an already-on SEASONS layer stops with the card.
+    if (year.viaSeasons && seasonsOn() && S && S.pause && seasonsPlaying()) { try { S.pause(); } catch (e) { /* ignore */ } }
+    year.owner = null; year.playing = false; year.lastTs = 0; year.viaSeasons = false; year.ui = null; year.dragging = false;
+  }
+  function addYearControls(owner) {
+    yearStop();
+    year.owner = owner;
+    var c = controls(); c.hidden = false;
+    var row = el("div", "gs-fet-btns gs-fet-year-btns");
+    var play = el("button", "gs-fet-btn gs-fet-year-play", "\u25b6 PLAY");
+    play.type = "button";
+    play.addEventListener("click", function () { if (yearIsPlaying()) yearPause(); else yearPlay(); });
+    row.appendChild(play);
+    var speeds = [1, 7, 30].map(function (n) {
+      var b = el("button", "gs-fet-btn gs-fet-year-speed", n + "\u00d7");
+      b.type = "button";
+      b.setAttribute("data-year-speed", String(n));
+      b.title = n + (n === 1 ? " day per second" : " days per second");
+      b.setAttribute("aria-label", b.title);
+      b.addEventListener("click", function () {
+        year.speed = n;
+        var S = seasonsApi();
+        if (seasonsOn() && S && S.setSpeed) { try { S.setSpeed(n); } catch (e) { /* ignore */ } }
+        yearSyncUi();
+      });
+      row.appendChild(b);
+      return b;
+    });
+    c.appendChild(row);
+    var wrap = el("label", "gs-fet-slider gs-fet-year-slider");
+    wrap.appendChild(el("span", "gs-fet-slider-label", "DATE"));
+    var slider = document.createElement("input");
+    slider.type = "range"; slider.min = "1"; slider.max = "365"; slider.step = "1";
+    slider.setAttribute("aria-label", "Date from 1 Jan to 31 Dec");
+    var out = el("output", "gs-fet-slider-value", "");
+    slider.addEventListener("pointerdown", function () { year.dragging = true; });
+    slider.addEventListener("pointerup", function () { year.dragging = false; yearSyncUi(); });
+    slider.addEventListener("pointercancel", function () { year.dragging = false; yearSyncUi(); });
+    slider.addEventListener("input", function () {
+      var doy = Number(slider.value);
+      var d = yearClockDate();
+      var y = d.getUTCFullYear();
+      var nd = new Date(Date.UTC(y, 0, 1) + (doy - 1) * YEAR_DAY_MS + (d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds()) * 1000);
+      yearSetClock(nd);
+      out.textContent = nd.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).toUpperCase() + " " +
+        String(nd.getUTCHours()).padStart(2, "0") + ":" + String(nd.getUTCMinutes()).padStart(2, "0");
+    });
+    wrap.appendChild(slider); wrap.appendChild(out);
+    c.appendChild(wrap);
+    year.ui = { play: play, speeds: speeds, slider: slider, out: out };
+    yearLoop();
+    yearSyncUi();
   }
 
   // ---------------------------------------------------------------- shared test card
@@ -606,6 +762,7 @@
   function stopTest() {
     var key = state.active;
     if (!key) return;
+    yearStop();
     state.active = null;
     var T = TESTS[key];
     try { if (T && T.stop) T.stop(api); } catch (e) { /* ignore */ }
@@ -660,6 +817,7 @@
   var api = {
     loadCities: loadCities, matchByName: matchByName,
     draw: draw, ds: dataSource, render: renderCard, slider: addSlider, buttons: addButtons, text: addText,
+    yearControls: addYearControls,
     select: addSelect, input: addInput, search: addSearch, canvas: addCanvas, linkify: linkify,
     clearControls: clearControls, setClock: setClock, onTap: onTap,
     redraw: function () { clearDrawing(); },
@@ -681,6 +839,9 @@
     register: register,
     api: api,
     active: function () { return state.active; },
+    // True while a test card's own year playback is moving the map clock (Seasons off).
+    holdingClock: function () { return !!(year.owner && year.playing && !seasonsOn()); },
+    yearPlaying: function () { return yearIsPlaying(); },
     // True while an overlay's toggle is on, even if another test has taken the card.
     overlayWanted: function (k) { return overlayOn(k) || layerOn(k); },
     kept: function () { return state.bg.slice(); },
