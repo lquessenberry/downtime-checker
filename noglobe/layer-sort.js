@@ -14,7 +14,7 @@
   "use strict";
   var collator = new Intl.Collator("en", { sensitivity: "base", numeric: true, ignorePunctuation: false });
 
-  var PINNED_TOP = ["fe-sightline", "fe-stars"];
+  var PINNED_TOP = ["fe-sightline", "fe-stars", "fe-chicago"];
   function isButton(n) { return n.nodeType === 1 && n.tagName === "BUTTON"; }
   function isMaster(n) {
     return isButton(n) && (n.hasAttribute("data-cat-all") || n.hasAttribute("data-welcome-cat-all"));

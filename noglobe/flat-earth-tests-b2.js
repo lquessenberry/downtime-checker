@@ -37,19 +37,6 @@
   }
   function doyOfDate(d) { return Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000) + 1; }
 
-  // Globe: how much of a target of height ht is hidden, for an observer ho above the water,
-  // at surface distance len (sphere R). Standard refraction is not included.
-  function hiddenGlobe(len, ho, ht, k) {
-    // Effective-radius refraction: rays bend, modelled by R / (1 - k). k = 0: no refraction.
-    var Re = R / (1 - (k || 0));
-    var Ro = Re + ho;
-    var th = len / Re;
-    var alpha = Math.acos(Re / Ro);
-    var beta = th - alpha;
-    if (beta <= 0) return 0;
-    var hLine = Re * (1 / Math.cos(beta) - 1);
-    return Math.max(0, hLine - ht);
-  }
   function horizonDistance(ho, k) {
     var Re = R / (1 - (k || 0));
     return Re * Math.acos(Re / (Re + ho));
@@ -57,34 +44,367 @@
   function ft(m) { return (m / FOOT).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " ft"; }
 
   // ================================================================ CHICAGO SKYLINE
+  // Card look upgrade (noglobe.app, Dec 21 2026): two view panels across Lake Michigan
+  // (globe model, flat model) using Will's skyline photo, a side view of the lake, number
+  // tiles, the same eye height and refraction sliders, and a folding numbers table, in the
+  // same style as the LINE OF SIGHT OVER WATER card.
+  //
+  // Photo: Will's clearer "Cooler and less humid" photo (bottom of his two-photo image),
+  // cropped below its label, scaled up 3x with Lanczos. Scale: the roof of Willis Tower
+  // (1,451 ft, 442 m) is at source row 312.5 and the lake waterline at row 425, so
+  // 112.5 source px = 1,451 ft. The skyline is sunk by the horizon sight line height at
+  // Chicago (the corrected LINE OF SIGHT drop) on that scale, and cut at the waterline.
+  // Optional "HOT, HAZY AIR" photo: the hazy "Hot and humid" photo, aligned to the clear one.
   var CH_OBS = { lon: -86.54417, lat: 42.00806, name: "GRAND MERE STATE PARK" };
   var CH_CITY = { lon: -87.6358, lat: 41.8789, name: "CHICAGO (WILLIS TOWER)" };
   var WILLIS = 1451 * FOOT;
-  var chi = { eye: 6, k: 0 };
+  var WILLIS_TIP = 1729 * FOOT; // highest antenna tip, 1,729 ft (Wikipedia, Willis Tower)
+  var chi = { eye: 6, k: 0, hazy: false };
+  var CHI_V = "ng20261221t";
+  // Fractions of each photo's height. roofY / waterY are source rows.
+  var CHI_PHOTOS = {
+    clear: { src: "/images/chicago-skyline-clear.webp", w: 577, h: 239, y0: 292, roofY: 312.5, waterY: 425, sx: 1, dx: 0 },
+    // hazy photo: rows are in the original two-photo image; matched to the clear photo by
+    // aligning Willis Tower, the Hancock and the waterline (scale 0.95).
+    hazy: { src: "/images/chicago-skyline-hazy.webp", w: 577, h: 219, y0: 35, waterY: 141.5, sx: 0.95, dx: -2 }
+  };
+  var chiImg = { clear: null, hazy: null };
+  var chiUi = null, chiFold = null;
+
+  function chiMk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function chiCanvas(parent, cls) {
+    var cv = chiMk("canvas", cls);
+    parent.appendChild(cv);
+    var o = { canvas: cv, ctx: cv.getContext("2d"), w: 0, h: 0 };
+    o.fit = function () {
+      var rc = cv.getBoundingClientRect();
+      var w = Math.max(60, Math.round(rc.width || cv.clientWidth || parent.clientWidth || 240));
+      var h = Math.max(40, Math.round(rc.height || cv.clientHeight || 160));
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      o.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      o.w = w; o.h = h;
+      return o;
+    };
+    return o;
+  }
+  function chiLoadImages() {
+    if (chiImg.clear || typeof Image === "undefined") return;
+    ["clear", "hazy"].forEach(function (key) {
+      var im = new Image();
+      im.onload = function () { if (window.GsaFlatEarthTests.active() === "fe-chicago") chiDraw(); };
+      im.src = CHI_PHOTOS[key].src + "?v=" + CHI_V;
+      chiImg[key] = im;
+    });
+  }
+  function chiReady(im) { return !!(im && im.complete && im.naturalWidth > 0); }
+  function chiFt(m) { return Math.round(m / FOOT).toLocaleString("en-US") + " ft"; }
+
+  // Height of the horizon sight line above the water at Chicago (the corrected drop).
+  function chiDrop(len, ho, k) { return hiddenGlobeTop(len, ho, k); }
+
+  var chiSkyCache = {};
+  function chiSky(im, key) {
+    if (chiSkyCache[key]) return chiSkyCache[key];
+    var c = "#c5c4c8";
+    try {
+      var t = document.createElement("canvas"); t.width = im.naturalWidth; t.height = 4;
+      var tg = t.getContext("2d"); tg.drawImage(im, 0, 0);
+      var d = tg.getImageData(0, 0, t.width, 4).data, r = 0, gg = 0, b = 0, n = 0;
+      for (var i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; }
+      c = "rgb(" + Math.round(r / n) + "," + Math.round(gg / n) + "," + Math.round(b / n) + ")";
+    } catch (e) { /* keep fallback */ }
+    chiSkyCache[key] = c;
+    return c;
+  }
+  function chiBadge(g, x, y, w, h) {
+    g.fillStyle = "rgba(5,12,18,0.74)";
+    g.beginPath();
+    if (g.roundRect) g.roundRect(x, y, w, h, 4); else g.rect(x, y, w, h);
+    g.fill();
+  }
+
+  // One view panel. globe = true: the skyline is sunk by the sight line height and cut at the waterline.
+  function chiView(o, globe, drop, len, k) {
+    o.fit();
+    var g = o.ctx, W = o.w, H = o.h;
+    var hz = Math.round(H * 0.66);
+    g.clearRect(0, 0, W, H);
+    var key = chi.hazy && chiReady(chiImg.hazy) ? "hazy" : "clear";
+    var P = CHI_PHOTOS[key], im = chiImg[key];
+    var clearP = CHI_PHOTOS.clear;
+    // photo pixels -> panel pixels: photo width fills the panel
+    var s = W / P.w;
+    var wlFrac = (P.waterY - P.y0) / P.h;
+    var top = hz - wlFrac * P.h * s;
+    // panel px per foot of height, from the clear photo scale (hazy photo matched to it)
+    var clearScale = W / clearP.w;
+    var pxPerFt = ((clearP.waterY - clearP.roofY) * clearScale) / 1451;
+    var sink = globe ? (drop / FOOT) * pxPerFt : 0;
+    var dx = 0, dw = W;
+    if (key === "hazy") {
+      // line the hazy photo up with the clear one
+      var sc = P.sx;
+      dw = W * sc; dx = (W - dw) / 2 + P.dx * clearScale;
+      s = dw / P.w;
+      top = hz - wlFrac * P.h * s;
+    }
+    var dh = P.h * s;
+    if (!chiReady(im)) {
+      g.fillStyle = "#c9c9cf"; g.fillRect(0, 0, W, hz);
+      g.fillStyle = "#2c3a5a"; g.fillRect(0, hz, W, H - hz);
+    } else {
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+      // sky fill above the photo if it does not reach the top
+      if (top > 0) { g.fillStyle = key === "hazy" ? "#d6d9e4" : "#c5c4c8"; g.fillRect(0, 0, W, top + 1); }
+      // sky and skyline, sunk by the hidden amount, cut at the waterline
+      g.save(); g.beginPath(); g.rect(0, 0, W, hz + 0.5); g.clip();
+      if (key === "hazy" && (dx > 0 || dx + dw < W)) { g.fillStyle = "#d6d9e4"; g.fillRect(0, 0, W, hz + 1); }
+      g.drawImage(im, dx, top + sink, dw, dh);
+      if (top + sink > 0) {
+        // fill above the shifted photo with its sky colour (a stretched strip made streaks)
+        g.fillStyle = chiSky(im, key);
+        g.fillRect(dx > 0 ? 0 : dx, 0, Math.max(W, dw), top + sink + 1);
+      }
+      g.restore();
+      // the lake in front, from the photo, unshifted
+      g.save(); g.beginPath(); g.rect(0, hz, W, H - hz); g.clip();
+      if (key === "hazy" && (dx > 0 || dx + dw < W)) { g.fillStyle = "#5d6b86"; g.fillRect(0, hz, W, H - hz); }
+      g.drawImage(im, dx, top, dw, dh);
+      if (top + dh < H) {
+        var strip = Math.max(2, Math.round(im.naturalHeight * 0.04));
+        g.drawImage(im, 0, im.naturalHeight - strip, im.naturalWidth, strip, dx, top + dh - 1, dw, H - (top + dh) + 2);
+      }
+      g.restore();
+    }
+    var fs = W < 190 ? 9 : 11;
+    // photo badge
+    g.font = "bold " + (fs - 1) + "px 'IBM Plex Mono', monospace"; g.textAlign = "left"; g.textBaseline = "middle";
+    var zt = key === "hazy" ? "HOT, HAZY AIR" : "PHOTO";
+    var zw = g.measureText(zt).width + 10;
+    chiBadge(g, W - zw - 6, 6, zw, fs + 7);
+    g.fillStyle = "#c5d0d6"; g.fillText(zt, W - zw - 1, 6 + (fs + 7) / 2 + 0.5);
+    // hidden badge
+    var hid = globe ? Math.min(drop, WILLIS) : 0;
+    var pct = Math.min(100, Math.round(100 * hid / WILLIS));
+    var l1 = pct >= 100 ? "ALL HIDDEN" : pct + "% HIDDEN";
+    var l2 = globe ? chiFt(hid) + " of " + chiFt(WILLIS) : "full skyline";
+    g.font = "bold " + fs + "px 'IBM Plex Mono', monospace";
+    var bw = Math.max(g.measureText(l1).width, g.measureText(l2).width) + 12;
+    var bh = fs * 2 + 12;
+    chiBadge(g, 6, H - bh - 6, bw, bh);
+    g.fillStyle = pct >= 100 ? "#ff5c5c" : pct > 0 ? "#ffd166" : "#3ddc84";
+    g.fillText(l1, 12, H - bh - 6 + fs / 2 + 5);
+    g.font = (fs - 1) + "px 'IBM Plex Mono', monospace"; g.fillStyle = "#c5d0d6";
+    g.fillText(l2, 12, H - 6 - fs / 2 - 4);
+  }
+
+  // Small Willis Tower silhouette, base at (cx, base), roof `roofH` px above the base.
+  function chiTower(g, cx, base, roofH, color) {
+    var w = roofH * 0.17;
+    g.fillStyle = color;
+    g.fillRect(cx - w * 1.5, base - roofH * 0.36, w * 3, roofH * 0.36);
+    g.fillRect(cx - w * 1.05, base - roofH * 0.68, w * 2.1, roofH * 0.68);
+    g.fillRect(cx - w * 0.62, base - roofH, w * 1.24, roofH);
+    g.strokeStyle = color; g.lineWidth = Math.max(1, roofH * 0.012);
+    g.beginPath();
+    g.moveTo(cx - w * 0.28, base - roofH); g.lineTo(cx - w * 0.28, base - roofH * (1729 / 1451));
+    g.moveTo(cx + w * 0.28, base - roofH); g.lineTo(cx + w * 0.28, base - roofH * (1729 / 1451));
+    g.stroke();
+  }
+
+  // Side view: GLOBE half (water bulge drawn exaggerated, sight line) and FLAT half (level water).
+  function chiSide(o, drop, ho, k) {
+    o.fit();
+    var g = o.ctx, W = o.w, H = o.h, hw = W / 2;
+    g.clearRect(0, 0, W, H);
+    var small = hw < 230;
+    [0, 1].forEach(function (p) {
+      var globe = p === 0, Lx = p * hw;
+      var x0 = Lx + (small ? 24 : 38), x1 = Lx + hw - (small ? 30 : 46);
+      var base = H - (small ? 24 : 28);
+      g.fillStyle = globe ? "rgba(20,50,70,0.35)" : "rgba(45,30,65,0.35)";
+      g.fillRect(Lx + 4, 4, hw - 8, H - 8);
+      g.font = "bold " + (small ? 9 : 11) + "px 'IBM Plex Mono', monospace"; g.textAlign = "left"; g.textBaseline = "top";
+      g.fillStyle = globe ? "#7fd3ff" : "#d3b3f0";
+      g.fillText(globe ? "GLOBE" : "FLAT", Lx + 10, 9);
+      var dropFt = drop / FOOT;
+      // leave room above the roof for the sight line where it passes the tower (up to ~2,000 ft)
+      var roofH = Math.min((base - (small ? 40 : 46)) / 1.45, small ? 52 : 70);
+      var ppf = roofH / 1451; // px per ft, heights drawn to scale
+      var bulge = globe ? Math.min(34, (base - 56) * 0.55) : 0;
+      function surf(x) { var f = (x - x0) / (x1 - x0); return bulge * 4 * f * (1 - f); }
+      // observer eye height, to the same scale (at least visible)
+      var eyeH = Math.max(3, chi.eye * ppf);
+      var ey = base - surf(x0) - eyeH;
+      // water
+      g.fillStyle = "rgba(40,110,150,0.75)";
+      g.beginPath(); g.moveTo(x0 - 8, base + 14);
+      for (var x = x0 - 8; x <= x1 + 12; x += 3) g.lineTo(x, base - surf(x));
+      g.lineTo(x1 + 12, base + 14); g.closePath(); g.fill();
+      g.strokeStyle = "#7fb3d5"; g.lineWidth = 1;
+      g.beginPath(); for (var x2 = x0 - 8; x2 <= x1 + 12; x2 += 3) { var y2 = base - surf(x2); if (x2 === x0 - 8) g.moveTo(x2, y2); else g.lineTo(x2, y2); } g.stroke();
+      // shore at the observer
+      g.fillStyle = "#8a7a55"; g.fillRect(x0 - 8, base - 1, 8, 15);
+      // tower
+      var tb = base - surf(x1);
+      chiTower(g, x1, tb, roofH, globe ? "#9fb4c4" : "#c9b6e4");
+      if (globe && drop > 0) {
+        // hidden part: below the horizon sight line, shaded
+        var hidH = Math.min(dropFt, WILLIS_TIP / FOOT) * ppf;
+        g.save();
+        g.beginPath(); g.rect(Lx + 4, tb - hidH, hw - 8, hidH + 1); g.clip();
+        chiTower(g, x1, tb, roofH, "rgba(255,92,92,0.55)");
+        g.restore();
+        // horizon sight line level at the tower
+        var ly = tb - dropFt * ppf;
+        if (ly > 14) {
+          g.strokeStyle = "rgba(255,92,92,0.9)"; g.setLineDash([3, 3]); g.lineWidth = 1;
+          g.beginPath(); g.moveTo(x1 - roofH * 0.45, ly); g.lineTo(x1 + roofH * 0.42, ly); g.stroke(); g.setLineDash([]);
+        }
+      }
+      // sight line from the eye: straight on the flat model; on the globe it follows the
+      // horizon line, drawn bent when refraction k > 0 (light bends toward the water).
+      g.strokeStyle = "rgba(255,209,102,0.9)"; g.setLineDash([5, 4]); g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(x0, ey);
+      if (!globe) {
+        g.lineTo(x1, tb - Math.min(WILLIS, 6 * FOOT) * ppf);
+      } else {
+        var endY = Math.max(6, tb - dropFt * ppf);
+        var tx = x0 + (x1 - x0) * 0.45, ty = base - bulge - 1; // grazes the bulge
+        if (k > 0) {
+          var bend = Math.min(10, k * 22);
+          g.quadraticCurveTo((x0 + tx) / 2, (ey + ty) / 2 + bend, tx, ty);
+          g.quadraticCurveTo((tx + x1) / 2, (ty + endY) / 2 + bend, x1, endY);
+        } else {
+          g.lineTo(tx, ty); g.lineTo(x1, endY);
+        }
+      }
+      g.stroke(); g.setLineDash([]);
+      // observer eye
+      g.strokeStyle = "#8a7a55"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0, base - surf(x0)); g.lineTo(x0, ey); g.stroke();
+      g.fillStyle = "#ffd166"; g.beginPath(); g.arc(x0, ey, 3.5, 0, Math.PI * 2); g.fill();
+      g.font = (small ? 8 : 10) + "px 'IBM Plex Mono', monospace"; g.textBaseline = "alphabetic";
+      if (globe) { g.fillStyle = "#ffd166"; g.textAlign = "center"; g.fillText("water bulge (exaggerated)", Lx + hw / 2, base - bulge - 7); }
+      else { g.fillStyle = "#d3b3f0"; g.textAlign = "center"; g.fillText("level water", Lx + hw / 2, base - 8); }
+      if (globe && k > 0) { g.fillStyle = "#ffd166"; g.textAlign = "center"; g.fillText("bent by refraction k=" + k.toFixed(2), Lx + hw / 2, small ? 22 : 24); }
+      g.fillStyle = "#c5d0d6"; g.textAlign = "left";
+      g.fillText(small ? "EYE " + chi.eye + " ft" : "MICHIGAN, EYE " + chi.eye + " ft", Lx + 8, H - 6);
+      g.textAlign = "right";
+      g.fillText(small ? "WILLIS 1,451 ft" : "WILLIS TOWER 1,451 ft", Lx + hw - 8, H - 6);
+    });
+    g.strokeStyle = "#23323c"; g.lineWidth = 1; g.beginPath(); g.moveTo(hw, 4); g.lineTo(hw, H - 4); g.stroke();
+  }
+
+  function chiBuild() {
+    var card = document.getElementById("gsa-fe-test-card");
+    if (!card) return;
+    card.classList.add("gs-fet-los", "gs-fet-chicago");
+    chiLoadImages();
+    var controls = card.querySelector(".gs-fet-controls");
+    var ui = {};
+    var btns = chiMk("div", "gs-fet-btns chi-photos");
+    [["clear", "CLEARER PHOTO"], ["hazy", "HOT, HAZY AIR (PHOTO ONLY)"]].forEach(function (p) {
+      var b = chiMk("button", "gs-fet-btn" + ((p[0] === "hazy") === chi.hazy ? " is-on" : ""), p[1]);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        chi.hazy = p[0] === "hazy";
+        Array.prototype.forEach.call(btns.children, function (c, i) { c.classList.toggle("is-on", (i === 1) === chi.hazy); });
+        chiDraw();
+      });
+      btns.appendChild(b);
+    });
+    var views = chiMk("div", "los-views chi-views");
+    [["g", "GLOBE MODEL \u00b7 LAKE VIEW"], ["f", "FLAT MODEL \u00b7 LAKE VIEW"]].forEach(function (p) {
+      var pan = chiMk("div", "los-panel los-" + p[0]);
+      pan.appendChild(chiMk("div", "los-pt", p[1]));
+      ui[p[0]] = chiCanvas(pan, "chi-view");
+      views.appendChild(pan);
+    });
+    var side = chiMk("div", "los-side");
+    side.appendChild(chiMk("div", "los-st", "SIDE VIEW \u00b7 CURVE DRAWN EXAGGERATED SO IT CAN BE SEEN"));
+    ui.side = chiCanvas(side, "los-sidecv chi-sidecv");
+    var tiles = chiMk("div", "los-tiles chi-tiles");
+    [["dist", "DISTANCE"], ["hor", "HORIZON, GLOBE"], ["hid", "WILLIS TOWER HIDDEN, GLOBE"]].forEach(function (p) {
+      var t = chiMk("div", "los-tile");
+      t.appendChild(chiMk("div", "los-k", p[1]));
+      ui["t_" + p[0]] = chiMk("div", "los-v");
+      ui["s_" + p[0]] = chiMk("div", "los-s");
+      t.appendChild(ui["t_" + p[0]]); t.appendChild(ui["s_" + p[0]]);
+      tiles.appendChild(t);
+    });
+    var note = chiMk("div", "los-dims chi-note", "Skyline photo: Will's clearer \"Cooler and less humid\" photo. Scale: Willis Tower roof (1,451 ft) to the lake waterline. \"Hot, hazy air\" swaps in the hazy photo only; it does not change the refraction setting.");
+    var first = controls.firstChild;
+    controls.insertBefore(btns, first);
+    controls.insertBefore(views, first);
+    controls.insertBefore(side, first);
+    controls.insertBefore(tiles, first);
+    controls.insertBefore(note, first);
+    chiUi = ui;
+    var rows = card.querySelector(".gs-fet-rows");
+    if (rows && !(rows.parentNode && rows.parentNode.classList && rows.parentNode.classList.contains("los-more"))) {
+      var d = chiMk("details", "los-more"); d.open = false;
+      d.appendChild(chiMk("summary", "", "Show all numbers"));
+      rows.parentNode.insertBefore(d, rows);
+      d.appendChild(rows);
+      chiFold = d;
+    }
+  }
+  function chiTeardown() {
+    var card = document.getElementById("gsa-fe-test-card");
+    if (chiFold && chiFold.parentNode) {
+      var rows = chiFold.querySelector(".gs-fet-rows");
+      if (rows) chiFold.parentNode.insertBefore(rows, chiFold);
+      chiFold.parentNode.removeChild(chiFold);
+    }
+    chiFold = null; chiUi = null; chi.last = null;
+    if (card) card.classList.remove("gs-fet-los", "gs-fet-chicago");
+  }
+  function chiDraw() {
+    var ui = chiUi, L = chi.last; if (!ui || !L) return;
+    chiView(ui.g, true, L.drop, L.len, L.k);
+    chiView(ui.f, false, L.drop, L.len, L.k);
+    chiSide(ui.side, L.drop, L.ho, L.k);
+    ui.t_dist.textContent = (L.len / 1000).toFixed(0) + " km";
+    ui.s_dist.textContent = (L.len / 1609.344).toFixed(0) + " mi, Grand Mere to Willis Tower";
+    ui.t_hor.textContent = (L.hor / 1000).toFixed(0) + " km";
+    ui.s_hor.textContent = "flat: no curvature horizon";
+    var hid = Math.min(L.drop, WILLIS);
+    var pct = Math.min(100, Math.round(100 * hid / WILLIS));
+    ui.t_hid.textContent = pct + "%";
+    ui.t_hid.style.color = pct >= 100 ? "#ff5c5c" : pct > 0 ? "#ffd166" : "#3ddc84";
+    ui.s_hid.textContent = chiFt(hid) + " of " + chiFt(WILLIS) + " \u00b7 flat: 0%";
+  }
+
   function chiRender(api) {
     var len = api.geom.globeDistance(CH_OBS, CH_CITY);
     var flat = api.geom.flatDistance(CH_OBS, CH_CITY);
     var ho = chi.eye * FOOT;
     var k = chi.k;
-    var hid = hiddenGlobe(len, ho, WILLIS, k);
-    var hidStd = hiddenGlobe(len, ho, WILLIS, 0.13);
-    var topAbove = WILLIS - hiddenGlobeTop(len, ho, k);
+    var drop = chiDrop(len, ho, k);
+    var dropStd = chiDrop(len, ho, 0.13);
+    var hid = Math.min(drop, WILLIS);
+    var hidStd = Math.min(dropStd, WILLIS);
+    var topAbove = WILLIS - drop;
+    chi.last = { len: len, drop: drop, ho: ho, k: k, hor: horizonDistance(ho, k) };
     api.redraw();
     api.draw.pin(CH_OBS.lon, CH_OBS.lat, CH_OBS.name, { left: true, dx: -10, dy: 0 });
     api.draw.pin(CH_CITY.lon, CH_CITY.lat, CH_CITY.name, { right: true, dx: 10, dy: 0, color: api.colors.pin2 });
     api.draw.globeLine([CH_OBS, CH_CITY], api.colors.globeLine, 2.5);
+    function hidText(h) { return h > 0 ? chiFt(h) + " of " + chiFt(WILLIS) + (h >= WILLIS ? " (all of it)" : "") : "None"; }
     api.render({
       title: "CHICAGO SKYLINE FROM MICHIGAN",
       sub: "Joshua Nowicki photographed the skyline from Grand Mere State Park, Stevensville, Michigan, on the night of Apr 28, 2015. Willis Tower is 1,451 ft (442 m) tall.",
       rows: [
         { label: "Distance across the lake", globe: api.fmt.dist(len), flat: api.fmt.dist(flat), observed: "Almost 60 miles (ABC57)" },
         { label: "Horizon distance for the observer", globe: api.fmt.dist(horizonDistance(ho, k)), flat: "No horizon from curvature", observed: "\u2014" },
-        { label: "Willis Tower hidden by curvature", globe: hid > 0 ? ft(hid) + " of " + ft(WILLIS) : "None", flat: "None (flat water)", observed: "The skyline was photographed" },
-        { label: "Top of Willis Tower vs horizon", globe: (topAbove >= 0 ? ft(topAbove) + " above" : ft(-topAbove) + " below") + (k ? " (refraction k=" + k.toFixed(2) + ")" : " (no refraction)"), flat: "Visible", observed: "News report: a superior mirage; the skyline is below the horizon from there" },
-        { label: "Standard refraction (k=0.13)", globe: hidStd > 0 ? ft(hidStd) + " hidden" : "None hidden", flat: "\u2014", observed: "\u2014" }
+        { label: "Willis Tower hidden by curvature", globe: hidText(hid), flat: "None (flat water)", observed: "The skyline was photographed" },
+        { label: "Top of Willis Tower vs horizon", globe: (topAbove >= 0 ? chiFt(topAbove) + " above" : chiFt(-topAbove) + " below") + (k ? " (refraction k=" + k.toFixed(2) + ")" : " (no refraction)"), flat: "Visible", observed: "News report: a superior mirage; the skyline is below the horizon from there" },
+        { label: "Standard refraction (k=0.13)", globe: hidStd > 0 ? chiFt(hidStd) + " hidden" + (hidStd >= WILLIS ? " (all of it)" : "") : "None hidden", flat: "\u2014", observed: "\u2014" }
       ],
       sources: "ABC57, Mirage of Chicago skyline seen from Michigan shoreline (Apr 29, 2015); Wikipedia, Willis Tower and Grand Mere State Park."
     });
+    chiDraw();
   }
   // Height of the sight line that grazes the horizon, above the water, at the target.
   function hiddenGlobeTop(len, ho, k) {
@@ -95,14 +415,20 @@
   }
   T.register("fe-chicago", {
     start: function (api) {
-      chi.eye = 6; chi.k = 0;
+      chi.eye = 6; chi.k = 0; chi.hazy = false;
       api.focus([CH_OBS, CH_CITY], window.innerWidth < 700 ? 3.4 : 2.6, { phoneShift: 0.32 });
+      chiBuild();
       api.slider({ label: "OBSERVER EYE HEIGHT", min: 2, max: 300, step: 1, value: chi.eye, format: function (v) { return v + " ft"; },
         onInput: function (v) { chi.eye = v; chiRender(api); } });
       api.slider({ label: "REFRACTION k", min: 0, max: 0.5, step: 0.01, value: chi.k, format: function (v) { return v.toFixed(2); },
         onInput: function (v) { chi.k = v; chiRender(api); } });
+      chi.onResize = function () { if (window.GsaFlatEarthTests.active() === "fe-chicago") chiDraw(); };
+      window.addEventListener("resize", chi.onResize);
       chiRender(api);
-    }
+      // The card stylesheet loads on first use; redraw once layout has settled.
+      [60, 400, 1200].forEach(function (ms) { setTimeout(function () { if (window.GsaFlatEarthTests.active() === "fe-chicago") chiDraw(); }, ms); });
+    },
+    stop: function () { if (chi.onResize) window.removeEventListener("resize", chi.onResize); chi.onResize = null; chiTeardown(); }
   });
 
   // ================================================================ 24-HOUR ANTARCTIC SUN
