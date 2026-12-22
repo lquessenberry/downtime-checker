@@ -19,7 +19,7 @@
   // Sighting stories (GS-213): our own short write-ups of each report, shipped as static files on
   // this site. index.json (place, class, has-story per pin ID) loads with the pins; the story text
   // loads in small chunks only when a card opens. Bump STORY_V whenever the files change.
-  const STORY_V = "bs20261217a";
+  const STORY_V = "bs20261221a";
   const STORY_BASE = "/layers-data/bigfoot-stories/";
   const STORY_CHUNK = 100;
   const storyChunks = {};
