@@ -10,7 +10,7 @@
   var SELECTOR = [
     ".gs-fet", "#gsa-seasons", "#gs-airmap-box", ".fp-card", ".fp-detail",
     "[data-map-popup]", ".selected", ".level-panel", ".view-settings", ".scope-menu",
-    ".ngb-pincard", ".ngb-spotcard", ".ng-res-box", ".traffic-dock"
+    ".ngb-pincard", ".ngb-spotcard", ".ng-res-box", ".traffic-dock", ".gsr-wb"
   ].join(",");
   var EXCLUDE = ".welcome, .welcome-card, .rail, .feed-col, #ng-splash, #boot-splash, .stage, body, html";
   var INTERACTIVE = "button, a, input, select, textarea, label, summary, option, [role=button], [role=slider], [role=tab], [contenteditable=true], video, audio";
