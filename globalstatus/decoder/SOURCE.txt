@@ -1,0 +1,27 @@
+SDR Decoder (/decoder/) — Source & Legal Notices
+=================================================
+
+Attribution (GPL-3.0-or-later + Section 7 Additional Terms):
+  Based on OnAir by Kristijonas Adomaitis - https://on-air.dev
+  OnAir contributors: https://github.com/adswill/OnAir-SDR/blob/main/CONTRIBUTORS.md
+
+Corresponding Source:
+  Upstream repository: https://github.com/adswill/OnAir-SDR
+  Build: OnAir SDR 5.x browser WebAssembly build (dect2.js / dect2.wasm, build id bff95ae6d08f)
+  Wrapper source (index.html, sw.js, manifest.webmanifest, .htaccess):
+    Maintained by SDR Mesh / Global Status (https://github.com/lquessenberry/downtime-checker)
+
+Modifications in this hosted wrapper:
+  - dect2.wasm is stored gzip-compressed (dect2.wasm.gz) and unpacked in the browser via
+    DecompressionStream("gzip") to fit repository and hosting file-size limits.
+  - sw.js is scoped strictly to /decoder/ so it does not intercept the parent map site.
+  - index.html adds a same-origin BroadcastChannel ("gsa-sdr-decoder") presence signal
+    for the SDR Workbench on the map tab.
+  - OnAir logos and icon files are omitted to respect TRADEMARKS.md (the OnAir name and
+    logo are copyright Kristijonas Adomaitis and are not licensed under the GPL).
+
+Included license & notice files in this folder:
+  - LICENSE.txt           (GNU General Public License v3.0)
+  - ADDITIONAL-TERMS.txt  (GPL v3 Section 7 attribution terms)
+  - NOTICE.txt            (OnAir provenance & attribution notice)
+  - THIRD_PARTY.txt       (Third-party component licenses and credits)

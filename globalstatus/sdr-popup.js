@@ -78,6 +78,7 @@
     portapackSerial: false, step: 12500, fftRow: null, wfFloor: -95, stats: { workers: 0, usbCalls: 0, audioCtx: 0 },
     lastCardId: "", support: null, sim: false, queue: Promise.resolve(),
     share: { on: false, armed: false, timer: 0, busy: false, sent: 0, lastAt: 0, lastCount: 0, note: "", wait: 0 },
+    decoder: { open: false, ready: false, lastAt: 0, note: "" },
     mesh: { dev: null, sess: null, connecting: false, choosing: false, message: "", msgKind: "", info: {}, lora: null, channels: [], messages: [], nodes: new Map(), myId: "", sim: null, ready: false, otaSkipped: 0, filter: "", chat: { to: "ch:0", text: "", sending: false } },
     myDevices: { on: false, saved: null },
   };
@@ -139,6 +140,7 @@
       `<button type="button" class="gsr-btn" data-sdr-act="mesh-tab">MESH RADIO</button>` +
       `<button type="button" class="gsr-btn gsr-wide" data-sdr-act="workbench">OPEN SDR WORKBENCH</button>` +
       `<button type="button" class="gsr-btn gsr-wide" data-sdr-act="mesh-workbench">OPEN MESH WORKBENCH</button>` +
+      `<button type="button" class="gsr-btn gsr-wide gsr-dec-btn" data-sdr-act="decoder">ONAIR DECODER (NEW TAB)</button>` +
       `<button type="button" class="gsr-btn gsr-wide gsr-share" data-sdr-act="share" aria-pressed="false">SHARE LIVE FEED: OFF</button>` +
       `</div>` +
       `<p class="gsr-bar-note gsr-share-note" data-sdr-sharenote>${esc(SHARE_OFF_NOTE)}</p>` +
@@ -902,7 +904,7 @@
   }
 
   // ------------------------------------------------------------------ workbench
-  const TABS = [["tuner", "TUNER & WATERFALL"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
+  const TABS = [["tuner", "TUNER & WATERFALL"], ["share", "SHARE FEEDS"], ["decoder", "ONAIR DECODER"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
   function buildWorkbench() {
     if (st.wb) return st.wb;
     const host = document.querySelector(".stage") || document.body;
@@ -929,6 +931,8 @@
       `<label><span>GAIN <b data-gsr-gv></b></span><input type="range" min="0" max="100" step="1" data-gsr-gain></label></div>` +
       `<div class="gsr-row"><button type="button" class="gsr-btn" data-gsr="mute" aria-pressed="true">AUDIO MUTED</button><button type="button" class="gsr-btn" data-gsr="scan" aria-pressed="false">SCAN</button><span class="gsr-meter"><i data-gsr-meter></i></span><span class="gsr-level" data-gsr-level>—</span></div>` +
       `<p class="gsr-hint" data-gsr-bandhint></p></div>` +
+      `<div class="gsr-pane" data-gsr-pane="share" hidden></div>` +
+      `<div class="gsr-pane" data-gsr-pane="decoder" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="mesh" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="gchat" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="spectrum" hidden></div>` +
@@ -982,6 +986,8 @@
     if (!st.wb || !st.wbOpen) return;
     renderWorkbenchHead();
     if (st.tab === "tuner") renderTuner();
+    else if (st.tab === "share") renderShareTab();
+    else if (st.tab === "decoder") renderDecoderTab();
     else if (st.tab === "mesh") renderMeshTab();
     else if (st.tab === "gchat") { if (root.GsaMeshChat && root.GsaMeshChat.ensureTab) root.GsaMeshChat.ensureTab(); }
     else if (st.tab === "spectrum") renderSpectrumTab();
@@ -1138,6 +1144,9 @@
     else if (a === "tune-pager") tune(929.6125e6, { mode: "NFM" });
     else if (a === "tune-ism") tune(433.92e6, { mode: "AM" });
     else if (a === "tune-315") tune(315e6, { mode: "AM" });
+    else if (a === "open-decoder") openDecoderTab();
+    else if (a === "share-toggle") { shareClick(); renderShareTab(); }
+    else if (a === "connect-sdr") connectClick();
   }
   function onWbInput(e) {
     const t = e.target;
@@ -1344,6 +1353,93 @@
       `<div class="gsr-list">${tv ? tableHtml(["CH", "PILOT MHZ", "PILOT", "PLATEAU", "LAST"], tv) : `<p class="gsr-empty">Scan to find ATSC TV stations by their pilot tone.</p>`}</div>` +
       `<p class="gsr-hint">EOT/HOT is decoded (BCH checked). LTE carriers are found by their primary sync signal, and alerts are read from broadcast frames. TV stations are found by their pilot, not demodulated. Receive only.</p>`;
   }
+  // ------------------------------------------------------------------ SHARE FEEDS tab (map feed sharing)
+  function renderShareTab() {
+    if (!st.wb || !st.wbOpen || st.tab !== "share") return;
+    const pane = st.wb.querySelector('[data-gsr-pane="share"]');
+    const sh = st.share;
+    const btnLabel = sh.on ? "SHARE LIVE FEED: ON" : sh.armed ? "CONFIRM SHARE LIVE FEED" : "SHARE LIVE FEED: OFF";
+    const btnCls = "gsr-btn gsr-wide gsr-share" + (sh.on ? " is-on" : sh.armed ? " gsr-warn" : "");
+    const rows = SHARE_KINDS.map((k) => {
+      const layer = BYKEY[k];
+      const count = visibleTargets(k).filter((t) => Number.isFinite(t.lat) && Number.isFinite(t.lon)).length;
+      const on = Boolean(st.layers[k]);
+      return "<tr><td>" + esc(layer ? layer.name : k.toUpperCase()) + "</td><td>" + (on ? "ON" : "OFF") + "</td><td>" + count + "</td></tr>";
+    }).join("");
+    pane.innerHTML =
+      '<div class="gsr-dec-card">' +
+      '<div class="gsr-dec-head"><strong>SHARE LIVE FEEDS TO MAP</strong><span class="gsr-dec-pill' + (sh.on ? " is-live" : "") + '">' + (sh.on ? "SHARING LIVE" : "OFF") + "</span></div>" +
+      '<p class="gsr-hint">' + esc(shareNote()) + "</p>" +
+      '<div class="gsr-row">' +
+      '<button type="button" class="' + btnCls + '" data-gsr="share-toggle" aria-pressed="' + (sh.on ? "true" : "false") + '">' + esc(btnLabel) + "</button>" +
+      (!st.dev ? '<button type="button" class="gsr-btn gsr-primary" data-gsr="connect-sdr">CONNECT SDR</button>' : "") +
+      "</div>" +
+      '<table class="gsr-table gsr-share-tbl"><thead><tr><th>Shareable Layer</th><th>Layer</th><th>Live Pins</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+      '<p class="gsr-hint">Your receiver stays on this map tab so decoded aircraft (ADS-B / UAT), ships (AIS), mesh nodes, APRS, weather balloons, ACARS and HD Radio towers appear on the Cesium globe and can be shared to COMMUNITY FEED. Your location is blurred to ~25 km.</p>' +
+      "</div>";
+  }
+
+  // ------------------------------------------------------------------ ONAIR DECODER tab (self-hosted /decoder/ in a new tab)
+  let decoderBc = null;
+  function initDecoderChannel() {
+    if (decoderBc || typeof BroadcastChannel === "undefined") return;
+    try {
+      decoderBc = new BroadcastChannel("gsa-sdr-decoder");
+      decoderBc.onmessage = (ev) => {
+        const d = ev && ev.data;
+        if (!d || d.type !== "decoder-status") return;
+        st.decoder.open = Boolean(d.open);
+        st.decoder.ready = Boolean(d.ready);
+        st.decoder.lastAt = Date.now();
+        if (!st.decoder.open) st.decoder.note = "OnAir Decoder tab closed. Tap Connect SDR here when you want to resume map layers or Share Live Feed.";
+        renderDecoderTab();
+      };
+      decoderBc.postMessage({ type: "ping" });
+    } catch (e) {}
+  }
+
+  function openDecoderTab() {
+    initDecoderChannel();
+    const hadRadio = st.dev ? st.dev.name : "";
+    if (st.dev) {
+      addLog("Released " + hadRadio + " for OnAir Decoder tab");
+      disconnect(true);
+    }
+    const w = root.open("/decoder/", "gsa-onair-decoder");
+    if (w) {
+      try { w.focus(); } catch (e) {}
+      st.decoder.open = true;
+      st.decoder.note = hadRadio
+        ? "Released " + hadRadio + ' and opened OnAir Decoder in a new tab. Your Cesium map stays open here. In OnAir, click "Add USB radio" and pick your SDR.'
+        : 'Opened OnAir Decoder in a new tab. Your Cesium map stays open here. In OnAir, click "Add USB radio" and pick your SDR.';
+    } else {
+      st.decoder.note = "Your browser blocked the new tab. Use the direct link below to open /decoder/ in a new tab.";
+    }
+    renderDecoderTab();
+  }
+
+  function renderDecoderTab() {
+    if (!st.wb || !st.wbOpen || st.tab !== "decoder") return;
+    initDecoderChannel();
+    const pane = st.wb.querySelector('[data-gsr-pane="decoder"]');
+    const open = st.decoder.open;
+    const statusLabel = open ? (st.decoder.ready ? "DECODER TAB RUNNING" : "DECODER TAB OPEN") : "READY TO LAUNCH";
+    pane.innerHTML =
+      '<div class="gsr-dec-card">' +
+      '<div class="gsr-dec-head"><strong>ONAIR SDR DECODER (412 MODES)</strong><span class="gsr-dec-pill' + (open ? " is-live" : "") + '">' + statusLabel + "</span></div>" +
+      '<p class="gsr-hint">Opens the full browser-side OnAir SDR receiver in a new tab on your computer (ATSC &amp; DVB digital TV, DMR/P25/TETRA scanners, DECT, weather satellites, pagers, ADS-B, AIS, ham modes and more) over WebUSB in Chrome or Edge. <strong>This Cesium map tab stays open.</strong></p>' +
+      '<div class="gsr-row">' +
+      '<button type="button" class="gsr-btn gsr-primary gsr-wide" data-gsr="open-decoder">' + (st.dev ? "RELEASE RADIO &amp; OPEN ONAIR DECODER" : "OPEN ONAIR DECODER (NEW TAB)") + "</button>" +
+      "</div>" +
+      (st.decoder.note ? '<p class="gsr-dec-note">' + esc(st.decoder.note) + "</p>" : "") +
+      '<p class="gsr-hint">Direct link: <a class="gsr-dec-link" href="/decoder/" target="_blank" rel="noopener">/decoder/</a></p>' +
+      '<div class="gsr-dec-howto">' +
+      "<strong>Sharing live feeds to the map</strong>" +
+      '<p class="gsr-hint">One USB radio can be claimed by one browser tab at a time. To put your live aircraft, ships, mesh nodes, APRS or weather balloons on this map and share them via COMMUNITY FEED, close or stop the OnAir Decoder tab, tap <strong>CONNECT SDR</strong> here, and switch on <strong>SHARE LIVE FEED</strong> in the <strong>SHARE FEEDS</strong> tab.</p>' +
+      "</div>" +
+      '<p class="gsr-dec-credit">Based on OnAir by Kristijonas Adomaitis &mdash; <a class="gsr-dec-link" href="https://on-air.dev" target="_blank" rel="noopener">on-air.dev</a> &middot; <a class="gsr-dec-link" href="https://github.com/adswill/OnAir-SDR/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener">OnAir contributors</a> &middot; GPL-3.0-or-later &middot; <a class="gsr-dec-link" href="/decoder/SOURCE.txt" target="_blank" rel="noopener">Source &amp; Notices</a></p>' +
+      "</div>";
+  }
   function renderLog() {
     const pane = st.wb && st.wb.querySelector('[data-gsr-pane="log"]');
     if (!pane || st.tab !== "log") return;
@@ -1482,7 +1578,7 @@
   }
   function shareClick() {
     const sh = st.share;
-    if (sh.on) { sh.on = false; sh.note = ""; clearInterval(sh.timer); sh.timer = 0; addLog("Stopped sharing the live feed"); render(); return; }
+    if (sh.on) { sh.on = false; sh.note = ""; clearInterval(sh.timer); sh.timer = 0; addLog("Stopped sharing the live feed"); render(); renderShareTab(); return; }
     if (!sh.armed) { sh.armed = true; render(); clearTimeout(sh.armTimer); sh.armTimer = setTimeout(() => { sh.armed = false; render(); }, 10000); return; }
     sh.armed = false; sh.on = true; sh.note = "";
     addLog("Sharing the live feed with Global Status (public geo targets only)");
@@ -1975,6 +2071,7 @@
       else if (a === "mesh-ble") meshConnect("ble");
       else if (a === "mesh-tab") openWorkbench("mesh");
       else if (a === "mesh-workbench") { if (st.wbOpen && st.tab === "mesh") closeWorkbench(); else openWorkbench("mesh"); }
+      else if (a === "decoder") { openWorkbench("decoder"); openDecoderTab(); }
       else if (a === "mesh-send") meshSend();
       else if (a === "mydev") myDevicesClick();
       else if (a === "workbench") { if (st.wbOpen) closeWorkbench(); else openWorkbench(); }
