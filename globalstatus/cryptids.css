@@ -91,3 +91,11 @@ button.on .cr-row-icon.crgreyman, button[aria-pressed="true"] .cr-row-icon.crgre
 button.on .cr-row-icon.cragogwe, button[aria-pressed="true"] .cr-row-icon.cragogwe { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
 .cr-row-icon.crnandibear { --cr-fig: url("/cryptid-pins/crnandibear.png?v=cr20261216b"); background: url("/cryptid-pins/crnandibear.png?v=cr20261216b") center / contain no-repeat; }
 button.on .cr-row-icon.crnandibear, button[aria-pressed="true"] .cr-row-icon.crnandibear { background: #12b76a; -webkit-mask: var(--cr-fig) center / contain no-repeat; mask: var(--cr-fig) center / contain no-repeat; }
+
+/* globalstatus.app LAYERS list: footprint icon tile on the BIGFOOT row (cryptids.js decorateBigfootRow),
+   same look as globalbigfootsightings.app: slate while off, green with a white footprint while on.
+   30px tile inside the row's 36px minimum height, so the row height does not change. */
+#welcome .bf-row-icon.gs-bf-tile { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 30px; height: 30px; box-sizing: border-box; }
+#welcome .bf-row-icon.gs-bf-tile svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#welcome button.on .bf-row-icon.gs-bf-tile,
+#welcome button[aria-pressed="true"] .bf-row-icon.gs-bf-tile { color: #fff; background: #12b76a; border-color: #0a5c38; }
