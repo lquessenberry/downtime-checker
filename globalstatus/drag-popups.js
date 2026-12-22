@@ -106,6 +106,7 @@
   function restore(card) {
     var p = saved[keyFor(card)];
     if (!p || !visible(card)) return;
+    if (card.classList.contains("gsa-popup-fs")) return; // full screen owns the position
     if (card._gsaDragPlaced === p.stamp) return;
     card._gsaDragPlaced = p.stamp;
     place(card, p.left, p.top);
@@ -116,6 +117,7 @@
     if (ev.pointerType === "mouse" && ev.button !== 0) return;
     var card = cardOf(ev.target);
     if (!card || !visible(card)) return;
+    if (card.classList.contains("gsa-popup-fs")) return; // no dragging while full screen
     if (!onTitleBar(card, ev.target, ev.clientY)) return;
     var r = card.getBoundingClientRect();
     drag = { card: card, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, l0: r.left, t0: r.top, moved: false };

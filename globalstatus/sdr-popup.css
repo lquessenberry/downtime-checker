@@ -371,3 +371,27 @@
 .gsr-sb-acts { display: inline-flex; gap: 4px; margin-left: auto; }
 .gsr-sb-acts .gsr-btn { width: auto; }
 .gsr-btn.gsr-sb-x, .gsr-wb .gsr-btn.gsr-sb-x { font-size: 14px; line-height: 1; padding: 2px 8px; }
+
+/* GS-230: Minimize / Full screen / Close in the SDR & Mesh Workbench title bar (desktop + phones). */
+.gsr-wb .gsr-wb-title { order: 0; }
+.gsr-wb .gsr-wb-min { order: 1; position: static; flex: 0 0 auto; width: 34px; height: 34px; min-width: 34px; padding: 0; font: inherit; font-size: 20px; line-height: 1; color: #cbd5e1; background: #162130; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 4px; cursor: pointer; touch-action: manipulation; }
+.gsr-wb .gsr-wb-head .gsa-fs-btn { order: 2; flex: 0 0 auto; margin: 0 !important; }
+.gsr-wb .gsr-wb-close { order: 3; }
+.gsr-wb .gsr-wb-min:hover, .gsr-wb .gsr-wb-min:focus-visible { border-color: #38bdf8; color: #e2e8f0; outline: none; }
+.gsr-wb .gsr-wb-head { gap: 6px; }
+/* Minimized: only the title bar stays, docked at the bottom; state is kept. */
+.gsr-wb.is-min { height: auto !important; max-height: none !important; min-height: 0 !important; bottom: 76px; top: auto !important; overflow: visible; }
+.gsr-wb.is-min .gsr-tabs, .gsr-wb.is-min .gsr-wb-body { display: none !important; }
+.gsr-wb.is-min .gsr-wb-head { border-bottom: 0; }
+.gsr-wb.gsa-popup-fs { display: flex !important; flex-direction: column !important; }
+.gsr-wb.gsa-popup-fs .gsr-wb-body { flex: 1 1 auto; }
+@media (min-width: 801px) {
+  .gsr-wb.is-min { width: min(460px, calc(100% - 24px)); }
+}
+@media (max-width: 800px) {
+  .gsr-wb .gsr-wb-min { width: 40px; height: 40px; min-width: 40px; }
+  /* Taller sheet on phones so WORLD FREQS ZIP / location search and the decoder are on screen. */
+  .gsr-wb { max-height: 90vh; max-height: 90dvh; height: 90vh; height: 90dvh; }
+  .gsr-wb.is-min { bottom: 0; padding-bottom: env(safe-area-inset-bottom); height: auto !important; }
+  .gsr-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

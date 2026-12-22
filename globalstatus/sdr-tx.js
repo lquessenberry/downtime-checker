@@ -156,6 +156,9 @@
     const p = pane(); if (!p) return;
     const running = Boolean(tx.session || tx.preview);
     const k = radioKind();
+    // The TRANSMIT pane is only built once that tab was opened; closing the Workbench before then
+    // must not throw (it used to raise "Cannot set properties of null").
+    if (!p.querySelector('[data-tx-act="tx"]')) return;
     const txBtn = p.querySelector('[data-tx-act="tx"]');
     txBtn.disabled = !tx.safe || k !== "hackrf" || running;
     txBtn.title = !tx.safe ? "Tick the safety acknowledgement first" : k !== "hackrf" ? "Connect a HackRF to transmit" : "";
