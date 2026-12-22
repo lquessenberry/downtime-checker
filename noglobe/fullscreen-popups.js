@@ -218,7 +218,9 @@
       // elements in the title strip that reach into the new button's space from the left
       var inStrip = r.top < br.bottom && r.bottom > br.top;
       if (!inStrip) continue;
-      if (r.right > br.left + 1 && r.left < br.left && r.right <= ar.right + 2) {
+      // Content boxes (the shared #selected ship card body) run under the close
+      // button too and already keep a right padding for it, so they also count.
+      if (r.right > br.left + 1 && r.left < br.left && (r.right <= ar.right + 2 || ((e.contains(anchor) || (anchor.parentNode && anchor.parentNode.contains(e) && e !== anchor.parentNode)) && !/^(BUTTON|A|INPUT|SELECT)$/.test(e.tagName)))) {
         var pcs = getComputedStyle(e);
         if (e.children.length || /^(H1|H2|H3|H4|SPAN|DIV|P|STRONG|HEADER)$/.test(e.tagName)) {
           if (prev.indexOf(e) < 0) e._gsaPad0 = parseFloat(pcs.paddingRight) || 0;
