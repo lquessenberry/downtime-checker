@@ -3,7 +3,7 @@
 // Based on OnAir by Kristijonas Adomaitis - https://on-air.dev
 // OnAir contributors: https://github.com/adswill/OnAir-SDR/blob/main/CONTRIBUTORS.md
 
-const BUILD = "bff95ae6d08f-gz1";
+const BUILD = "bff95ae6d08f-gz2";
 const CACHE = `gsa-onair-decoder-${BUILD}`;
 const BASE = "/decoder/";
 const SHELL = [
@@ -50,6 +50,7 @@ async function cacheFirst(event) {
 }
 
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE).then((cache) =>
       cache.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))

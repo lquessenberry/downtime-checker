@@ -17,6 +17,9 @@ Modifications in this hosted wrapper:
   - sw.js is scoped strictly to /decoder/ so it does not intercept the parent map site.
   - index.html adds a same-origin BroadcastChannel ("gsa-sdr-decoder") presence signal
     for the SDR Workbench on the map tab.
+  - index.html seeds default first-run modal flags in IDBFS (/onair/config/settings.conf)
+    to avoid the OnAir v5.0 stray-modal click-capture bug (#590/#829) and adds a native
+    DOM WebUSB quick-connect button when no USB radio is authorized on the current origin.
   - OnAir logos and icon files are omitted to respect TRADEMARKS.md (the OnAir name and
     logo are copyright Kristijonas Adomaitis and are not licensed under the GPL).
 
