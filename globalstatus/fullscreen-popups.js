@@ -219,6 +219,7 @@
       var e = all[i];
       if (e === b || b.contains(e) || e.classList.contains(BTN)) continue;
       if (e.tagName === "CANVAS" || e.tagName === "IMG" || e.tagName === "svg") continue;
+      if (e.closest && e.closest(".gsr-wb-body, .gsr-sb-host, .gsr-scope, .gsr-log")) continue;
       var r = e.getBoundingClientRect();
       if (r.width <= 0 || r.height <= 0) continue;
       // elements in the title strip that reach into the new button's space from the left
@@ -276,6 +277,7 @@
     var cr = card.getBoundingClientRect();
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
+      if (b.closest && b.closest(".gsr-wb-body, .gsr-sb-host, .gsr-scope, .gsr-log")) continue;
       var r = b.getBoundingClientRect();
       var nearTop = r.height > 0 && r.top - cr.top < 70;
       if (isClose(b) && (!cl || nearTop)) { if (!cl) cl = b; }
@@ -388,15 +390,26 @@
     if (isMin(t) || isClose(t)) setTimeout(function () { if (fsCard && (fsCard.hidden || !shown(fsCard) || fsCard.classList.contains("is-min"))) exitFs(); }, 0);
   }, true);
 
-  var pending = false, again = false;
+  var pending = false, again = false, scanning = false;
+  function ignoredMutationTarget(n) {
+    if (!n) return true;
+    var el = n.nodeType === 1 ? n : n.parentElement;
+    if (!el) return true;
+    if (el.classList && el.classList.contains(BTN)) return true;
+    if (el.closest && el.closest(".gsr-wb-body, .gsr-sb-host, .gsr-scope, .gsr-log, [data-gsr-meter], [data-gsr-level], ." + BTN)) return true;
+    return false;
+  }
   function schedule(force) {
+    if (scanning) return;
     if (pending) { again = true; return; }
     pending = true;
     setTimeout(function () {
       pending = false;
+      scanning = true;
       try { scan(); } catch (e) { if (window.console) console.warn("fullscreen popups", e); }
+      finally { scanning = false; }
       if (again) { again = false; schedule(); }
-    }, force ? 0 : 80);
+    }, force ? 0 : 120);
   }
   function start() {
     var st = document.createElement("style");
@@ -415,7 +428,12 @@
       "." + FS + " > *{max-width:none}"
     ].join("");
     document.head.appendChild(st);
-    new MutationObserver(function () { schedule(); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
+    new MutationObserver(function (records) {
+      if (scanning) return;
+      for (var i = 0; i < records.length; i++) {
+        if (!ignoredMutationTarget(records[i].target)) { schedule(); return; }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
     window.addEventListener("resize", function () { schedule(); setTimeout(function () { if (fsCard) applyFsInline(fsCard); }, 30); });
     schedule(true);
   }

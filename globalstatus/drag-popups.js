@@ -179,7 +179,15 @@
     setTimeout(function () { pending = false; restoreAll(); }, 60);
   }
   function start() {
-    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
+    new MutationObserver(function (records) {
+      if (!Object.keys(saved).length) return;
+      for (var i = 0; i < records.length; i++) {
+        var t = records[i].target;
+        var el = t && (t.nodeType === 1 ? t : t.parentElement);
+        if (el && el.closest && el.closest(".gsr-wb-body, .gsr-sb-host, .gsr-scope, .gsr-log, [data-gsr-meter], [data-gsr-level]")) continue;
+        schedule(); return;
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
     window.addEventListener("resize", function () {
       var list = document.querySelectorAll(".gsa-dragged");
       for (var i = 0; i < list.length; i++) {

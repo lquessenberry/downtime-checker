@@ -402,9 +402,14 @@
   // while there overrides LNA/VGA; every other band goes back to the slider gain, amp off.
   async function hackrfBandProfile(dev, band, rate) {
     const air = band === "adsb" || band === "uat";
-    if (dev.setBaseband) { let bw = 1750000; for (const f of [1750000, 2500000, 3500000, 5000000, 5500000, 6000000, 7000000, 8000000, 9000000, 10000000]) if (f <= rate * 0.75) bw = f; await dev.setBaseband(air ? 2500000 : bw); }
+    if (dev.setBaseband) {
+      let bw = 1750000;
+      for (const f of [1750000, 2500000, 3500000, 5000000, 5500000, 6000000, 7000000, 8000000, 9000000, 10000000]) if (f <= rate * 0.75) bw = f;
+      const targetBw = air ? 2500000 : bw;
+      if (dev._lastBw !== targetBw) { await dev.setBaseband(targetBw); dev._lastBw = targetBw; }
+    }
     if (dev.setGainDb) { if (air && !st.airGainTouched) await dev.setGainDb(32, 32); else if (dev.airGain) await dev.setGain(st.gain); dev.airGain = air && !st.airGainTouched; }
-    if (dev.setAmp) await dev.setAmp(air);
+    if (dev.setAmp && dev._lastAmp !== air) { await dev.setAmp(air); dev._lastAmp = air; }
   }
   function focusLayer() {
     for (let i = st.order.length - 1; i >= 0; i -= 1) { const l = BYKEY[st.order[i]]; if (l && l.tune && st.layers[l.key] && !(l.key === "mesh" && st.mesh.dev)) return l; }
@@ -906,7 +911,7 @@
   }
 
   // ------------------------------------------------------------------ workbench
-  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "WORLD FREQS"], ["share", "SHARE FEEDS"], ["decoder", "ONAIR DECODER"], ["tx", "TRANSMIT"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
+  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "SEARCH"], ["share", "SHARE FEEDS"], ["decoder", "ONAIR DECODER"], ["tx", "TRANSMIT"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
   function buildWorkbench() {
     if (st.wb) return st.wb;
     const host = document.querySelector(".stage") || document.body;
@@ -1073,7 +1078,7 @@
     const scan = w.querySelector('[data-gsr="scan"]');
     scan.setAttribute("aria-pressed", st.scan ? "true" : "false");
     scan.textContent = st.scan ? "SCANNING…" : "SCAN";
-    for (const b of w.querySelectorAll('[data-gsr-pane="tuner"] button, [data-gsr-pane="tuner"] input, [data-gsr-pane="tuner"] select')) b.disabled = !st.dev && !b.matches("[data-gsr-preset], [data-gsr-mode], [data-gsr-freq], [data-gsr-step], [data-gsr=up], [data-gsr=down], [data-sb-host] *");
+    for (const b of w.querySelectorAll('[data-gsr-pane="tuner"] button, [data-gsr-pane="tuner"] input, [data-gsr-pane="tuner"] select')) { if (b.closest("[data-sb-host]")) continue; const dis = !st.dev && !b.matches("[data-gsr-preset], [data-gsr-mode], [data-gsr-freq], [data-gsr-step], [data-gsr=up], [data-gsr=down]"); if (b.disabled !== dis) b.disabled = dis; }
     w.querySelector("[data-gsr-scopemsg]").hidden = Boolean(st.dev);
     const band = bandOf(st.tuned);
     const hints = { adsb: "1090 MHz: aircraft appear on LOCAL ADS-B AIRCRAFT. Audio is not useful here.", ais: "Marine AIS: vessels appear on LOCAL AIS VESSELS.", aprs: "2 m APRS: stations appear on LOCAL APRS STATIONS.", sonde: "Radiosondes: balloons appear on LOCAL WEATHER BALLOONS with a predicted landing.", pager: "Pager band: POCSAG messages appear in the Pagers tab.", tpms: "ISM band: tire pressure sensors appear in the Devices tab.", fm: "FM broadcast: use WFM and turn audio on. HD Radio stations appear on LOCAL HD RADIO TOWERS.", uat: "978 MHz UAT: aircraft, FIS-B ground stations and airport weather appear on LOCAL UAT AIRCRAFT.", mesh: "LoRa ISM: Meshtastic and MeshCore nodes appear on LOCAL MESH NODES; LoRaWAN headers go to Devices.", meter: "900 MHz ISM: ERT utility meters appear on LOCAL UTILITY METERS and in Devices.", acars: "VHF airband ACARS: messages appear in Log, aircraft on LOCAL ACARS / VDL2.", vdl2: "VDL Mode 2: ground stations and aircraft appear on LOCAL ACARS / VDL2.", sat: "Satellite downlinks: use the Voice & Ham tab to follow a pass with Doppler.", ft8: "FT8 / JS8 dial: spots appear in Voice & Ham and on LOCAL APRS STATIONS. Use USB.", train: "Rail telemetry: end- and head-of-train units appear in Trains · Cell · TV.", voice: "Voice channel: pick NFM or AM, set squelch and turn audio on.", zwave: "Z-Wave: home network frames appear in Devices.", ble: "Bluetooth LE advertising: devices appear in the Bluetooth tab (HackRF only).", lte: "LTE downlink: carriers and wireless alerts appear in Trains · Cell · TV.", atsc: "ATSC TV: stations are found by their pilot in Trains · Cell · TV.", dispatch: "Land mobile radio: DMR/P25/NXDN/TETRA location reports appear on LOCAL RADIO GPS UNITS.", other: "Listening only. Pick a mode and turn audio on." };
@@ -1101,9 +1106,12 @@
     }
     return out;
   })();
-  let wfImg = null;
+  let wfImg = null, lastSpecMs = 0, lastMeterMs = 0, lastScaleKey = "", lastLvlText = "", lastMeterPct = -1;
   function drawSpectrum(m) {
     if (!st.wb || !st.wbOpen || st.tab !== "tuner") return;
+    const nowMs = performance.now ? performance.now() : Date.now();
+    if (nowMs - lastSpecMs < 50) return;
+    lastSpecMs = nowMs;
     const db = m.db, n = db.length;
     let sorted = Array.from(db).sort((a, b) => a - b);
     const floor = sorted[Math.floor(n * 0.3)];
@@ -1136,10 +1144,16 @@
       px[x * 4] = CMAP[c]; px[x * 4 + 1] = CMAP[c + 1]; px[x * 4 + 2] = CMAP[c + 2]; px[x * 4 + 3] = 255;
     }
     wc.putImageData(wfImg, 0, 0);
-    const lvl = st.wb.querySelector("[data-gsr-level]"), meter = st.wb.querySelector("[data-gsr-meter]");
-    if (lvl) lvl.textContent = Number.isFinite(st.level) ? st.level.toFixed(0) + " dBFS" : "—";
-    if (meter) meter.style.width = Math.max(0, Math.min(100, ((st.level + 100) / 100) * 100)) + "%";
-    drawScale();
+    if (nowMs - lastMeterMs >= 100) {
+      lastMeterMs = nowMs;
+      const lvl = st.wb.querySelector("[data-gsr-level]"), meter = st.wb.querySelector("[data-gsr-meter]");
+      const txt = Number.isFinite(st.level) ? st.level.toFixed(0) + " dBFS" : "—";
+      if (lvl && txt !== lastLvlText) { lastLvlText = txt; lvl.textContent = txt; }
+      const pct = Math.max(0, Math.min(100, Math.round(((st.level + 100) / 100) * 100)));
+      if (meter && pct !== lastMeterPct) { lastMeterPct = pct; meter.style.transform = "scaleX(" + (pct / 100).toFixed(3) + ")"; }
+    }
+    const sk = st.center + "|" + st.rate + "|" + st.tuned;
+    if (sk !== lastScaleKey) { lastScaleKey = sk; drawScale(); }
   }
   function onScopeClick(e) {
     if (!st.dev || !st.rate) return;

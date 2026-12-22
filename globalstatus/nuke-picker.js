@@ -330,6 +330,7 @@
   }
 
   function start() {
+    if (root.SITE_LAYERS && root.SITE_LAYERS.groups && !root.SITE_LAYERS.groups.simulators) return;
     bind();
     fetch(DATA_URL, { cache: "no-cache" }).then(function (res) {
       if (!res.ok) throw new Error("Could not load weapon list");

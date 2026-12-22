@@ -302,33 +302,39 @@ async function boot() {
     // debugging a live pass.
     tickClock();
     setInterval(syncCheckedNote, 30000);
-    Promise.allSettled([
-      loadOutages(),
-      loadHunger(),
-      loadStreams(),
-      loadConflicts(),
-      pollLiveFeeds(),
-    ]).then((results) => {
+    const _sg = window.SITE_LAYERS && window.SITE_LAYERS.groups;
+    const _hasGrp = (g) => !_sg || Boolean(_sg[g]);
+    const bootTasks = [];
+    if (_hasGrp("power-comms")) bootTasks.push(loadOutages());
+    if (_hasGrp("health")) bootTasks.push(loadHunger());
+    if (_hasGrp("livecams")) bootTasks.push(loadStreams());
+    if (_hasGrp("conflict-military")) bootTasks.push(loadConflicts());
+    if (!_sg || _hasGrp("emergency") || _hasGrp("natural-disasters") || _hasGrp("floods-water") || _hasGrp("weather") || _hasGrp("space")) bootTasks.push(pollLiveFeeds());
+    Promise.allSettled(bootTasks).then((results) => {
       const failed = results.find((result) => result.status === "rejected");
       if (failed) statusLive(failed.reason?.message || String(failed.reason));
       else statusLive();
     });
-    setInterval(() => {
-      if (!document.hidden) pollAircraft().catch((error) => statusLive(error.message || String(error)));
-    }, 45000);
-    setInterval(() => {
-      if (!document.hidden) pollJamming().catch((error) => statusLive(error.message || String(error)));
-    }, 60000);
-    setInterval(tickAircraft, 1000);
-    setInterval(() => {
-      if (document.hidden) return;
-      loadOutages().catch((error) => statusLive(error.message || String(error)));
+    if (_hasGrp("transportation") || _hasGrp("conflict-military")) {
+      setInterval(() => {
+        if (!document.hidden) pollAircraft().catch((error) => statusLive(error.message || String(error)));
+      }, 45000);
+      setInterval(() => {
+        if (!document.hidden) pollJamming().catch((error) => statusLive(error.message || String(error)));
+      }, 60000);
+      setInterval(tickAircraft, 1000);
+    }
+    if (_hasGrp("power-comms")) {
+      setInterval(() => {
+        if (document.hidden) return;
+        loadOutages().catch((error) => statusLive(error.message || String(error)));
       for (const key of ["ukout", "caout", "auout"]) {
         if (state.regionOut[key].meta) {
           loadRegionOutages(key).catch((error) => statusLive(error.message || String(error)));
         }
       }
     }, 600000);
+    }
   } catch (error) {
     const log = document.getElementById("boot-log");
     if (log && !log.querySelector("[data-boot-error]")) {
