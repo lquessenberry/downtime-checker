@@ -258,3 +258,39 @@
 .gsr-share-tbl th, .gsr-share-tbl td { padding: 4px 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); text-align: left; }
 .gsr-share-tbl th { color: #94a3b8; font-weight: 600; }
 .gsr-btn.gsr-dec-btn, .welcome-drop .gsr-bar .gsr-btn.gsr-dec-btn { border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; background: rgba(14, 165, 233, 0.14); }
+
+/* ZIP FREQS tab (GS-225): local scanner frequencies by ZIP code */
+.gsr-freq-form { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 6px; align-items: end; }
+.gsr-freq-zip { display: grid; gap: 3px; min-width: 0; }
+.gsr-freq-zip span { color: #94a3b8; font-size: 10px; letter-spacing: 0.1em; }
+.gsr-freq-zip .gsr-input { font-size: 16px; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.gsr-freq-form .gsr-btn { min-height: 36px; }
+.gsr-freq-opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.gsr-freq-opts select { width: auto; }
+.gsr-freq-q { flex: 1 1 100%; }
+.gsr-freq-cats { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); margin-top: 8px; }
+.gsr-freq-status { margin: 8px 0 4px; }
+.gsr-freq-results { display: grid; gap: 6px; }
+.gsr-freq-row { display: grid; gap: 3px; padding: 7px 9px; background: #0f1722; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 5px; min-width: 0; }
+.gsr-freq-row.is-trunk { border-left: 3px solid rgba(56, 189, 248, 0.55); }
+.gsr-freq-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+.gsr-freq-mhz { color: #e2e8f0; font-size: 15px; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+.gsr-freq-mhz::after { content: " MHz"; font-size: 10px; color: #94a3b8; font-weight: 500; }
+.gsr-freq-mode, .gsr-freq-tone { font-size: 10px; letter-spacing: 0.06em; color: #cbd5e1; padding: 1px 6px; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 99px; }
+.gsr-freq-tone { color: #94a3b8; }
+.gsr-freq-dist { margin-left: auto; font-size: 10.5px; color: #94a3b8; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gsr-freq-desc { color: #cbd5e1; font-size: 11.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.gsr-freq-muted { color: #94a3b8; }
+.gsr-freq-foot { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.gsr-freq-cat { flex: 1 1 auto; min-width: 0; color: #94a3b8; font-size: 10px; letter-spacing: 0.06em; overflow-wrap: anywhere; }
+.gsr-freq-tgbtn { justify-self: start; margin-top: 2px; padding: 2px 0; font: inherit; font-size: 10px; letter-spacing: 0.08em; color: #38bdf8; background: none; border: 0; cursor: pointer; }
+.gsr-freq-tgs { margin: 2px 0 0; padding: 4px 6px 4px 8px; list-style: none; max-height: 220px; overflow-y: auto; background: #0b1117; border-radius: 4px; font-size: 10.5px; color: #cbd5e1; }
+.gsr-freq-tgs li { padding: 1px 0; overflow-wrap: anywhere; }
+.gsr-freq-tgs b { color: #e2e8f0; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.gsr-freq-tgs em { color: #94a3b8; font-style: normal; }
+.gsr-freq-credit { margin: 10px 0 0; font-size: 10px; line-height: 1.4; color: #94a3b8; }
+@media (max-width: 800px) {
+  .gsr-freq-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .gsr-freq-zip { grid-column: 1 / -1; }
+  .gsr-freq-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
