@@ -41,6 +41,19 @@
     background: #161b22; color: #d7dce2; font-size: 13px; box-shadow: 0 2px 10px #0008; }
   #update button { font: inherit; padding: 4px 10px; border: 0; border-radius: 4px;
     background: #4fa3ff; color: #0d0f12; cursor: pointer; }
+  #usb-bar { position: fixed; right: 14px; bottom: 38px; z-index: 5; display: none;
+    align-items: center; gap: 8px; padding: 7px 11px; border-radius: 8px;
+    background: rgba(16, 22, 30, 0.94); border: 1px solid rgba(79, 163, 255, 0.45);
+    color: #e6edf3; font-size: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55); }
+  #usb-bar.ok { border-color: rgba(63, 185, 80, 0.65); }
+  #usb-connect { font: inherit; font-weight: 600; padding: 5px 11px; border: 0; border-radius: 5px;
+    background: #2f81f7; color: #fff; cursor: pointer; white-space: nowrap; }
+  #usb-connect:hover { background: #388bfd; }
+  #usb-msg { color: #9aa4b1; font-size: 12px; max-width: 260px; }
+  #usb-bar.ok #usb-msg { color: #7ee787; }
+  #usb-close { font: inherit; padding: 2px 7px; border: 0; border-radius: 4px;
+    background: transparent; color: #8b96a5; cursor: pointer; font-size: 15px; line-height: 1; }
+  #usb-close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
 </style>
 </head>
 <body>
@@ -67,16 +80,41 @@
   <button type="button" id="update-reload">Reload</button>
 </div>
 
+<div id="usb-bar" role="region" aria-label="USB radio authorization">
+  <button type="button" id="usb-connect">Connect USB Radio (HackRF / RTL-SDR)</button>
+  <span id="usb-msg"></span>
+  <button type="button" id="usb-close" title="Hide" aria-label="Hide">&times;</button>
+</div>
+
 <script>
-// Service worker (strictly scoped to /decoder/), update banner, storage persistence, and map-tab presence signal.
+// Service worker (strictly scoped to /decoder/), update banner, storage persistence, WebUSB helper, and map-tab presence signal.
 (function () {
   "use strict";
   var updateEl = document.getElementById("update");
   var reloadBtn = document.getElementById("update-reload");
+  var usbBar = document.getElementById("usb-bar");
+  var usbConnectBtn = document.getElementById("usb-connect");
+  var usbMsg = document.getElementById("usb-msg");
+  var usbCloseBtn = document.getElementById("usb-close");
   var reloading = false;
   var persistAsked = false;
   var ready = false;
   var bc = null;
+
+  var FALLBACK_USB_FILTERS = [
+    { vendorId: 0x1d50, productId: 0x6089 }, // HackRF One / Pro
+    { vendorId: 0x1d50, productId: 0x604b }, // HackRF Jawbreaker
+    { vendorId: 0x1d50, productId: 0xcc15 }, // HackRF rad1o
+    { vendorId: 0x0bda, productId: 0x2832 }, // RTL-SDR
+    { vendorId: 0x0bda, productId: 0x2838 }, // RTL-SDR
+    { vendorId: 0x1d50, productId: 0x60a1 }, // Airspy R2 / Mini
+    { vendorId: 0x03eb, productId: 0x800c }, // Airspy HF+
+    { vendorId: 0x2cf0, productId: 0x5246 }, // bladeRF
+    { vendorId: 0x2cf0, productId: 0x5250 }, // bladeRF 2.0
+    { vendorId: 0x1d50, productId: 0x6108 }, // LimeSDR-USB
+    { vendorId: 0x0403, productId: 0x601f }, // LimeSDR Mini
+    { vendorId: 0x1df7, productId: 0x2500 }  // SDRplay RSP1 / Mirics
+  ];
 
   function notifyMap(open) {
     try {
@@ -96,9 +134,64 @@
     }
   } catch (e) {}
 
+  function triggerOnAirRescan() {
+    try {
+      if (window.Module && window.Module.onairUsb) {
+        window.Module.onairUsb.granted = (window.Module.onairUsb.granted || 0) + 1;
+        window.Module.onairUsb.state = 0;
+      }
+    } catch (e) {}
+  }
+
+  function initWebUsbHelper() {
+    if (!("usb" in navigator) || !navigator.usb || typeof navigator.usb.getDevices !== "function") return;
+    usbCloseBtn.addEventListener("click", function () {
+      usbBar.style.display = "none";
+    });
+    usbConnectBtn.addEventListener("click", function () {
+      var filters = (window.Module && window.Module.onairUsb && Array.isArray(window.Module.onairUsb.filters) && window.Module.onairUsb.filters.length)
+        ? window.Module.onairUsb.filters
+        : FALLBACK_USB_FILTERS;
+      usbMsg.textContent = "Choose your radio in the browser prompt...";
+      usbBar.classList.remove("ok");
+      navigator.usb.requestDevice({ filters: filters }).then(function (dev) {
+        triggerOnAirRescan();
+        var name = (dev && (dev.productName || dev.manufacturerName)) || "USB radio";
+        usbBar.classList.add("ok");
+        usbConnectBtn.style.display = "none";
+        usbMsg.textContent = "Authorized: " + name + " — pick it in the Radio menu";
+        setTimeout(function () { usbBar.style.display = "none"; }, 6000);
+      }, function (err) {
+        if (err && err.name === "NotFoundError") {
+          usbMsg.textContent = "";
+        } else {
+          usbMsg.textContent = (err && err.message) ? err.message : "Could not open USB chooser";
+        }
+      });
+    });
+
+    // If a previously authorized USB radio is plugged in while the tab is open, trigger a worker rescan.
+    try {
+      navigator.usb.addEventListener("connect", function () {
+        triggerOnAirRescan();
+        usbBar.style.display = "none";
+      });
+    } catch (e) {}
+
+    // Only show the quick-connect pill when this origin has no authorized USB radios yet.
+    navigator.usb.getDevices().then(function (devs) {
+      if (!devs || devs.length === 0) {
+        usbBar.style.display = "flex";
+      } else {
+        triggerOnAirRescan();
+      }
+    }).catch(function () {});
+  }
+
   window.onairAppReady = function () {
     ready = true;
     notifyMap(true);
+    initWebUsbHelper();
     if (persistAsked) return;
     persistAsked = true;
     if (navigator.storage && navigator.storage.persist) {
@@ -138,6 +231,7 @@
 (function () {
   "use strict";
   var BUILD = "bff95ae6d08f";
+  var MODAL_FIX_KEY = "gsa_decoder_modal_fix_v1";
   var canvas = document.getElementById("canvas");
   var loader = document.getElementById("loader");
   var statusEl = document.getElementById("status");
@@ -149,6 +243,7 @@
   var errLog = document.getElementById("error-log");
   var logLines = [];
   var failed = false;
+  var mainThreadUsbNoted = false;
 
   function setStatus(text) { statusEl.textContent = text || ""; }
   function setBar(frac) {
@@ -186,6 +281,89 @@
     return null;
   }
 
+  // Workaround for OnAir v5.0 (#590/#829): competing first-run tour/wizard/map modals can leave a stray
+  // ImGui modal capturing clicks while hover still responds. Pre-seed or one-time migrate /onair/config/settings.conf
+  // in IDBFS before startup so the workspace opens immediately clickable (users can still open Help > Guided tour anytime).
+  function ensureCleanFirstRunSettings() {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof indexedDB === "undefined") { resolve(); return; }
+        var alreadyMigrated = false;
+        try { alreadyMigrated = localStorage.getItem(MODAL_FIX_KEY) === "1"; } catch (e) {}
+        if (alreadyMigrated) { resolve(); return; }
+
+        var req = indexedDB.open("/onair", 21);
+        req.onupgradeneeded = function (ev) {
+          var db = ev.target.result;
+          var fileStore = db.objectStoreNames.contains("FILE_DATA")
+            ? ev.target.transaction.objectStore("FILE_DATA")
+            : db.createObjectStore("FILE_DATA");
+          if (!fileStore.indexNames.contains("timestamp")) {
+            fileStore.createIndex("timestamp", "timestamp", { unique: false });
+          }
+        };
+        req.onerror = function () { resolve(); };
+        req.onsuccess = function () {
+          var db = req.result;
+          try {
+            var tx = db.transaction("FILE_DATA", "readwrite");
+            var store = tx.objectStore("FILE_DATA");
+            var getReq = store.get("/onair/config/settings.conf");
+            getReq.onsuccess = function () {
+              var existing = getReq.result;
+              var text = "";
+              if (existing && existing.contents) {
+                try { text = new TextDecoder("utf-8").decode(existing.contents); } catch (e) { text = ""; }
+              }
+              var map = Object.create(null);
+              var order = [];
+              var lines = text ? text.split(/\r?\n/) : [];
+              for (var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                if (!line) continue;
+                var eq = line.indexOf("=");
+                if (eq > 0) {
+                  var k = line.slice(0, eq);
+                  if (!(k in map)) order.push(k);
+                  map[k] = line.slice(eq + 1);
+                }
+              }
+              var defaults = [
+                ["settingsFormat", "2"],
+                ["wizardDone", "1"],
+                ["listenWizardHide", "1"],
+                ["mapDeclined", "1"],
+                ["mapDeclinedVersion", "5.0"]
+              ];
+              for (var j = 0; j < defaults.length; j++) {
+                var dk = defaults[j][0];
+                var dv = defaults[j][1];
+                if (!(dk in map)) order.push(dk);
+                map[dk] = dv;
+              }
+              var out = order.map(function (k) { return k + "=" + map[k]; }).join("\n") + "\n";
+              var now = new Date();
+              var enc = new TextEncoder().encode(out);
+              store.put({ timestamp: now, mode: 16877 }, "/onair/config");
+              store.put({ timestamp: now, mode: 33188, contents: enc }, "/onair/config/settings.conf");
+            };
+            tx.oncomplete = function () {
+              db.close();
+              try { localStorage.setItem(MODAL_FIX_KEY, "1"); } catch (e) {}
+              resolve();
+            };
+            tx.onerror = function () { db.close(); resolve(); };
+          } catch (e) {
+            try { db.close(); } catch (e2) {}
+            resolve();
+          }
+        };
+      } catch (e) {
+        resolve();
+      }
+    });
+  }
+
   canvas.addEventListener("pointerdown", function () { canvas.focus(); });
   document.addEventListener("pointerdown", function () { window.onairUserGesture && window.onairUserGesture(); }, true);
   document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
@@ -211,9 +389,20 @@
       if (left > 0) { setStatus("Loading data..."); setBar(null); }
     },
     printErr: function (text) {
-      logLines.push(String(text));
+      var s = String(text);
+      logLines.push(s);
       if (logLines.length > 200) logLines.shift();
-      console.error(text);
+      // OnAir's browser build intentionally returns LIBUSB_ERROR_NOT_SUPPORTED on the main thread
+      // (app/web/usb_web.cpp __wrap_libusb_init) and runs the real WebUSB scan on a worker thread.
+      if (s.indexOf("Starting libusb for the HackRF failed (LIBUSB_ERROR_NOT_SUPPORTED)") !== -1 ||
+          s.indexOf("error: looking for USB radios") !== -1) {
+        if (!mainThreadUsbNoted) {
+          mainThreadUsbNoted = true;
+          console.info("[decoder] Main-thread libusb probe skipped (expected in browser); WebUSB device scan runs on worker thread.");
+        }
+        return;
+      }
+      console.error(s);
     },
     onAbort: function (what) {
       logLines.push("abort: " + what);
@@ -230,30 +419,33 @@
       var url = new URL("dect2.wasm.gz?v=" + BUILD, document.baseURI).href;
       setStatus("Downloading decoder...");
       setBar(0);
-      fetch(url).then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status + " for dect2.wasm.gz");
-        var total = Number(res.headers.get("content-length")) || 0;
-        if (!res.body || !res.body.getReader) return res.blob();
-        var reader = res.body.getReader();
-        var chunks = [];
-        var got = 0;
-        if (!total) setBar(null);
-        function pump() {
-          return reader.read().then(function (r) {
-            if (r.done) return;
-            chunks.push(r.value);
-            got += r.value.length;
-            var mb = (got / 1048576).toFixed(1);
-            setStatus("Downloading decoder... " + mb + (total ? " of " + (total / 1048576).toFixed(1) + " MB" : " MB"));
-            if (total) setBar(got / total);
-            return pump();
-          });
-        }
-        return pump().then(function () { return new Blob(chunks); });
-      }).then(function (blob) {
+      Promise.all([
+        ensureCleanFirstRunSettings(),
+        fetch(url).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status + " for dect2.wasm.gz");
+          var total = Number(res.headers.get("content-length")) || 0;
+          if (!res.body || !res.body.getReader) return res.blob();
+          var reader = res.body.getReader();
+          var chunks = [];
+          var got = 0;
+          if (!total) setBar(null);
+          function pump() {
+            return reader.read().then(function (r) {
+              if (r.done) return;
+              chunks.push(r.value);
+              got += r.value.length;
+              var mb = (got / 1048576).toFixed(1);
+              setStatus("Downloading decoder... " + mb + (total ? " of " + (total / 1048576).toFixed(1) + " MB" : " MB"));
+              if (total) setBar(got / total);
+              return pump();
+            });
+          }
+          return pump().then(function () { return new Blob(chunks); });
+        })
+      ]).then(function (pair) {
         setStatus("Unpacking WebAssembly...");
         setBar(null);
-        return decompressGzip(blob);
+        return decompressGzip(pair[1]);
       }).then(function (bytes) {
         setStatus("Starting decoder...");
         setBar(null);
