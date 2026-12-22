@@ -309,7 +309,6 @@ def drop_feed_panel(dest):
         ('  document.getElementById("hunger-filter").addEventListener(', '  (document.getElementById("hunger-filter") || document.createElement("input")).addEventListener(', "hunger filter guard"),
         ('  document.getElementById("stream-filter").addEventListener(', '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
         ('  document.getElementById("conflict-filter").addEventListener(', '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
-        ('      loadOutages(),\n      loadHunger(),\n      loadStreams(),\n      loadConflicts(),\n', '', "startup feed loads"),
     ])
 
 
