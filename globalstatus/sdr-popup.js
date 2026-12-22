@@ -918,6 +918,7 @@
     wb.hidden = true;
     wb.innerHTML =
       `<header class="gsr-wb-head"><div class="gsr-wb-title"><strong data-gsr-wbtitle>SDR WORKBENCH</strong><span data-gsr-head></span></div>` +
+      `<button type="button" class="gsr-wb-min" data-gsr="min" aria-label="Minimize SDR Workbench" title="Minimize" aria-expanded="true">−</button>` +
       `<button type="button" class="pin-card-close gsr-wb-close" data-gsr="close" aria-label="Close SDR Workbench" title="Close">×</button></header>` +
       `<nav class="gsr-tabs" role="tablist">${TABS.map(([id, label]) => `<button type="button" role="tab" data-gsr-tab="${id}" aria-selected="false">${label}<em data-gsr-badge="${id}"></em></button>`).join("")}</nav>` +
       `<div class="gsr-wb-body">` +
@@ -957,8 +958,30 @@
     for (const c of wb.querySelectorAll("[data-gsr-spec], [data-gsr-wf]")) c.addEventListener("click", onScopeClick);
     return wb;
   }
+  // Minimize (Will, Dec 22 2026): collapse the SDR / Mesh Workbench to its title bar, keeping
+  // the tab, tuning and everything else; the same button (now +) restores it.
+  function setWorkbenchMin(on) {
+    const wb = st.wb; if (!wb) return;
+    on = Boolean(on);
+    if (on && wb.classList.contains("gsa-popup-fs")) {
+      const fs = wb.querySelector(".gsa-fs-btn");
+      if (fs) fs.click(); else if (root.GsaFullscreenPopups) root.GsaFullscreenPopups.exit();
+    }
+    wb.classList.toggle("is-min", on);
+    const b = wb.querySelector(".gsr-wb-min");
+    if (b) {
+      b.textContent = on ? "+" : "−";
+      b.setAttribute("aria-expanded", on ? "false" : "true");
+      b.title = on ? "Restore" : "Minimize";
+    }
+    document.body.classList.toggle("sdr-wb-min", on && st.wbOpen);
+    renderWorkbenchHead();
+    setTimeout(() => { try { window.dispatchEvent(new Event("resize")); } catch (e) { /* ignore */ } }, 60);
+  }
+  function toggleWorkbenchMin() { if (st.wb) setWorkbenchMin(!st.wb.classList.contains("is-min")); }
   function openWorkbench(tab) {
     const wb = buildWorkbench();
+    if (st.wbOpen && wb.classList.contains("is-min")) setWorkbenchMin(false);
     st.wbOpen = true; wb.hidden = false;
     document.body.classList.add("sdr-wb-open");
     if (root.GsaWelcome && root.GsaWelcome.stopSpin) root.GsaWelcome.stopSpin();
@@ -967,7 +990,7 @@
   }
   function closeWorkbench() {
     const wasOpen = st.wbOpen;
-    st.wbOpen = false; st.scan = false; if (st.wb) st.wb.hidden = true; document.body.classList.remove("sdr-wb-open");
+    st.wbOpen = false; st.scan = false; if (st.wb) { st.wb.hidden = true; setWorkbenchMin(false); } document.body.classList.remove("sdr-wb-open");
     if (!wasOpen) return;
     if (root.GsaSdrTx && root.GsaSdrTx.stopAll) root.GsaSdrTx.stopAll("SDR Workbench closed");
     if (root.GsaScanBank && root.GsaScanBank.stop) root.GsaScanBank.stop("Scan stopped (SDR Workbench closed).");
@@ -1022,6 +1045,12 @@
     if (close) {
       close.setAttribute("aria-label", meshMode ? "Close Mesh Workbench" : "Close SDR Workbench");
       close.setAttribute("title", "Close");
+    }
+    const minB = st.wb.querySelector(".gsr-wb-min");
+    if (minB) {
+      const isMin = st.wb.classList.contains("is-min");
+      const nm = meshMode ? "Mesh Workbench" : "SDR Workbench";
+      minB.setAttribute("aria-label", (isMin ? "Restore " : "Minimize ") + nm);
     }
     const h = st.wb.querySelector("[data-gsr-head]");
     const text = (st.dev ? `${st.dev.name} · ${mhz(st.tuned)} MHz ${st.mode}` : "No SDR connected") + (st.mesh.dev ? ` · Mesh: ${st.mesh.dev.name}` : "");
@@ -1141,6 +1170,7 @@
     if (!act) return;
     const a = act.dataset.gsr;
     if (a === "close") closeWorkbench();
+    else if (a === "min") toggleWorkbenchMin();
     else if (a === "up" || a === "down") tune(st.tuned + (a === "up" ? 1 : -1) * st.step);
     else if (a === "mute") setMuted(!st.muted);
     else if (a === "scan") { st.scan = !st.scan; st.scanList = null; st.scanGroup = null; if (st.scan) scanStep(true); renderTuner(); }
@@ -2697,11 +2727,11 @@
       else if (a === "mesh-usb") meshConnect("serial");
       else if (a === "mesh-ble") meshConnect("ble");
       else if (a === "mesh-tab") openWorkbench("mesh");
-      else if (a === "mesh-workbench") { if (st.wbOpen && st.tab === "mesh") closeWorkbench(); else openWorkbench("mesh"); }
+      else if (a === "mesh-workbench") { if (st.wbOpen && st.tab === "mesh" && !(st.wb && st.wb.classList.contains("is-min"))) closeWorkbench(); else openWorkbench("mesh"); }
       else if (a === "decoder") { openWorkbench("decoder"); openDecoderTab(); }
       else if (a === "mesh-send") meshSend();
       else if (a === "mydev") myDevicesClick();
-      else if (a === "workbench") { if (st.wbOpen) closeWorkbench(); else openWorkbench(); }
+      else if (a === "workbench") { if (st.wbOpen && !(st.wb && st.wb.classList.contains("is-min"))) closeWorkbench(); else openWorkbench(); }
       return;
     }
     const sw = t.closest("[data-sdr-toggle], [data-welcome-sdr]");

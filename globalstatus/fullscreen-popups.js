@@ -42,6 +42,8 @@
     var t = (b.textContent || "").trim();
     var lab = ((b.getAttribute("aria-label") || "") + " " + (b.title || "")).trim();
     var c = cls(b);
+    // SDR Workbench tune down / up steps show a minus sign but are not minimize buttons.
+    if (b.classList.contains("gsr-step") || b.hasAttribute("data-gsr-step")) return false;
     if (/minimi[sz]e|collapse/i.test(lab)) return true;
     if (/-min\b/.test(c) || /(^|\s)min(\s|$)/.test(c)) return true;
     return /^[\u2212\u2013\u2014_-]$/.test(t) && b.tagName === "BUTTON";
@@ -52,6 +54,7 @@
     while (e && e !== back) {
       var r = e.getBoundingClientRect();
       if (r.width < window.innerWidth - 2 || r.height < window.innerHeight - 2) {
+        if (e.classList && e.classList.contains("gsr-wb-head")) { e = e.parentElement; continue; }
         if (e.parentElement === back || getComputedStyle(e).position !== "static" || /(^|[-_\s])(card|panel|popup|box)(\s|$)|-box\b/.test(cls(e))) return e;
       }
       e = e.parentElement;
@@ -62,6 +65,9 @@
     var p = btn.parentElement, fallback = null;
     while (p && p !== document.body && p !== document.documentElement) {
       if (p.matches(SKIP_CARD)) return null;
+      // The SDR / Mesh Workbench title bar is never a popup of its own (it could be picked as the
+      // inner box while the dragged Workbench goes full screen, adding a duplicate full screen button).
+      if (p.classList && p.classList.contains("gsr-wb-head")) { p = p.parentElement; continue; }
       // Cards laid out inside .stage-stack (aircraft, outages, hunger, conflicts) are position: relative;
       // each one is its own popup, not the stack around it.
       if (p.parentElement && p.parentElement.classList && p.parentElement.classList.contains("stage-stack")) return p;
