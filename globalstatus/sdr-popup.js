@@ -230,6 +230,7 @@
     else if (live) sum = `${mhz(st.tuned)} MHz · ${(st.rate / 1e6).toFixed(2)} MS/s · ${st.dev.gainText || "gain " + st.gain + "%"}${st.dev.biasT ? " · BIAS-T ON" : ""}`;
     else sum = "Plug a HackRF, PortaPack or RTL-SDR into this device, then connect.";
     setText("[data-sdr-summary]", sum);
+    if (st.wbOpen && st.tab === "tx" && root.GsaSdrTx) root.GsaSdrTx.render(); // refresh the radio note when a radio connects / disconnects
     for (const b of document.querySelectorAll('[data-sdr-act="connect"]')) {
       b.disabled = !sup.ok || st.connecting;
       b.textContent = st.portapackSerial ? "SWITCH PORTAPACK" : live ? "DISCONNECT" : "CONNECT SDR";
@@ -357,6 +358,7 @@
   function onSamples(buf) { if (st.worker) st.worker.postMessage({ t: "iq", buf, fmt: st.dev ? st.dev.fmt : "s8" }, [buf]); }
   function onDrop(n, err) { if (st.worker) st.worker.postMessage({ t: "drop", n }); if (err) { addLog("USB stream stopped: " + D().friendlyError(err)); disconnect(true); } }
   async function disconnect(silent) {
+    if (root.GsaSdrTx && root.GsaSdrTx.stopAll) root.GsaSdrTx.stopAll("radio disconnected");
     const d = st.dev;
     st.dev = null; st.connecting = false; st.scan = false; st.biasArmed = false;
     if (st.worker) st.worker.postMessage({ t: "sim", on: false });
@@ -904,7 +906,7 @@
   }
 
   // ------------------------------------------------------------------ workbench
-  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "ZIP FREQS"], ["share", "SHARE FEEDS"], ["decoder", "ONAIR DECODER"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
+  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "ZIP FREQS"], ["share", "SHARE FEEDS"], ["decoder", "ONAIR DECODER"], ["tx", "TRANSMIT"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
   function buildWorkbench() {
     if (st.wb) return st.wb;
     const host = document.querySelector(".stage") || document.body;
@@ -934,6 +936,7 @@
       `<div class="gsr-pane" data-gsr-pane="freqs" hidden></div>
       <div class="gsr-pane" data-gsr-pane="share" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="decoder" hidden></div>` +
+      `<div class="gsr-pane" data-gsr-pane="tx" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="mesh" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="gchat" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="spectrum" hidden></div>` +
@@ -966,6 +969,7 @@
     const wasOpen = st.wbOpen;
     st.wbOpen = false; st.scan = false; if (st.wb) st.wb.hidden = true; document.body.classList.remove("sdr-wb-open");
     if (!wasOpen) return;
+    if (root.GsaSdrTx && root.GsaSdrTx.stopAll) root.GsaSdrTx.stopAll("SDR Workbench closed");
     // Closing the Workbench ends what it was doing (audio, sweeps) but keeps the radio connected
     // and hands it back to the map layers that are switched on (e.g. 1090 MHz for LOCAL ADS-B AIRCRAFT).
     if (st.sweep && st.sweep.on) st.sweep.on = false;
@@ -977,6 +981,7 @@
     }
   }
   function showTab(tab) {
+    if (st.tab === "tx" && tab !== "tx" && root.GsaSdrTx && root.GsaSdrTx.leave) root.GsaSdrTx.leave();
     st.tab = tab;
     if (!st.wb) return;
     for (const b of st.wb.querySelectorAll("[data-gsr-tab]")) b.setAttribute("aria-selected", b.dataset.gsrTab === tab ? "true" : "false");
@@ -990,6 +995,7 @@
     else if (st.tab === "freqs") renderFreqs();
     else if (st.tab === "share") renderShareTab();
     else if (st.tab === "decoder") renderDecoderTab();
+    else if (st.tab === "tx") { if (root.GsaSdrTx) root.GsaSdrTx.render(); }
     else if (st.tab === "mesh") renderMeshTab();
     else if (st.tab === "gchat") { if (root.GsaMeshChat && root.GsaMeshChat.ensureTab) root.GsaMeshChat.ensureTab(); }
     else if (st.tab === "spectrum") renderSpectrumTab();
@@ -2365,6 +2371,33 @@
       return new Promise((resolve) => { testWaiters[id] = resolve; st.worker.postMessage({ t: "decode", id, frame }); setTimeout(() => { if (testWaiters[id]) { delete testWaiters[id]; resolve({ error: "timeout" }); } }, frame && frame.type === "selftest" ? 25000 : 6000); });
     };
   }
+
+  // Host hooks for the TRANSMIT tab (sdr-tx.js): pause receive while the HackRF transmits,
+  // then put it back on the frequency / sample rate it was receiving.
+  let txSaved = null;
+  root.GsaSdrTxHost = {
+    workbench: () => st.wb,
+    device: () => st.dev,
+    log: (t) => addLog(t),
+    pauseRx: async () => {
+      const dev = st.dev; if (!dev) return;
+      txSaved = { rate: st.rate, center: st.center };
+      st.scan = false; if (st.sweep && st.sweep.on) st.sweep.on = false;
+      await serial(async () => { try { await dev.stop(); } catch (e) { /* */ } });
+    },
+    resumeRx: async (dev) => {
+      if (!dev || st.dev !== dev) { txSaved = null; return; }
+      const saved = txSaved; txSaved = null;
+      await serial(async () => {
+        try {
+          if (saved && saved.rate) { await dev.setSampleRate(saved.rate); await dev.setFrequency(saved.center); }
+          await dev.start((buf) => onSamples(buf), (n, err) => onDrop(n, err));
+          if (dev.sim && st.worker) st.worker.postMessage({ t: "sim", on: true, rx: receiver() });
+        } catch (e) { addLog("Receive restart after TX failed: " + D().friendlyError(e, dev.kind)); }
+      });
+      config();
+    },
+  };
 
   root.GsaSdr = { init, pick, popupHtml, clearAll, pickerHtml, railHtml, render, isOn: (k) => Boolean(st.layers[k]), openWorkbench, closeWorkbench, bandOf, get myDevicesOnly() { return Boolean(st.myDevices.on); } };
 })(window);
