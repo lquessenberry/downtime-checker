@@ -259,7 +259,14 @@
 .gsr-share-tbl th { color: #94a3b8; font-weight: 600; }
 .gsr-btn.gsr-dec-btn, .welcome-drop .gsr-bar .gsr-btn.gsr-dec-btn { border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; background: rgba(14, 165, 233, 0.14); }
 
-/* ZIP FREQS tab (GS-225): local scanner frequencies by ZIP code */
+/* WORLD FREQS tab (GS-225 / GS-227): cascading Country -> State/Region -> County/Location + ZIP/Postal */
+.gsr-freq-geo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.gsr-freq-geo label { display: grid; gap: 3px; min-width: 0; }
+.gsr-freq-geo span { color: #94a3b8; font-size: 9.5px; letter-spacing: 0.1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gsr-freq-geo select { width: 100%; min-width: 0; font-size: 12px; }
+.gsr-freq-or { display: flex; align-items: center; gap: 8px; margin: 2px 0 6px; color: #64748b; font-size: 9.5px; letter-spacing: 0.12em; }
+.gsr-freq-or::before, .gsr-freq-or::after { content: ""; flex: 1; height: 1px; background: rgba(148, 163, 184, 0.2); }
+
 .gsr-freq-form { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 6px; align-items: end; }
 .gsr-freq-zip { display: grid; gap: 3px; min-width: 0; }
 .gsr-freq-zip span { color: #94a3b8; font-size: 10px; letter-spacing: 0.1em; }
@@ -290,6 +297,8 @@
 .gsr-freq-tgs em { color: #94a3b8; font-style: normal; }
 .gsr-freq-credit { margin: 10px 0 0; font-size: 10px; line-height: 1.4; color: #94a3b8; }
 @media (max-width: 800px) {
+  .gsr-freq-geo { grid-template-columns: 1fr; }
+  .gsr-freq-geo select { font-size: 15px; }
   .gsr-freq-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .gsr-freq-zip { grid-column: 1 / -1; }
   .gsr-freq-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
