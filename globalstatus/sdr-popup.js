@@ -906,7 +906,7 @@
   }
 
   // ------------------------------------------------------------------ workbench
-  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "ZIP FREQS"], ["share", "SHARE FEEDS"], ["decoder", "ONAIR DECODER"], ["tx", "TRANSMIT"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
+  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "WORLD FREQS"], ["share", "SHARE FEEDS"], ["decoder", "ONAIR DECODER"], ["tx", "TRANSMIT"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
   function buildWorkbench() {
     if (st.wb) return st.wb;
     const host = document.querySelector(".stage") || document.body;
@@ -1364,23 +1364,38 @@
       `<div class="gsr-list">${tv ? tableHtml(["CH", "PILOT MHZ", "PILOT", "PLATEAU", "LAST"], tv) : `<p class="gsr-empty">Scan to find ATSC TV stations by their pilot tone.</p>`}</div>` +
       `<p class="gsr-hint">EOT/HOT is decoded (BCH checked). LTE carriers are found by their primary sync signal, and alerts are read from broadcast frames. TV stations are found by their pilot, not demodulated. Receive only.</p>`;
   }
-  // ------------------------------------------------------------------ ZIP FREQS tab (GS-225)
-  // Local scanner frequencies by US ZIP code, from the Uniden MasterHpdb scanner database
-  // (layers-data/sdr-freqs/<STATE>.json, one file per state) with GeoNames postal-code
-  // coordinates (layers-data/sdr-freqs/zipN.json). Works with or without a radio connected.
+  // ------------------------------------------------------------------ WORLD FREQS tab (GS-225 / GS-227)
+  // Worldwide & local scanner frequencies: cascading Country -> State/Region -> County/Location
+  // dropdowns plus US ZIP, Canadian postal code, and GPS search. Merges Uniden MasterHPDB (US),
+  // FAA NASR aviation/ATC, ISED Canada TAFL & TB-8, and OurAirports (237 countries).
   const FREQ_BASE = "/layers-data/sdr-freqs/";
-  const FREQ_V = "zf1";
-  const FREQ_CATS = [["police", "POLICE"], ["fire", "FIRE"], ["ems", "EMS"], ["works", "PUBLIC WORKS"], ["air", "AVIATION"], ["rail", "RAIL"], ["ham", "HAM"], ["wx", "WEATHER"], ["trunk", "TRUNKED"], ["other", "OTHER"]];
+  const FREQ_V = "zf2";
+  const FREQ_CATS = [["air", "AVIATION"], ["police", "POLICE"], ["fire", "FIRE"], ["ems", "EMS"], ["works", "PUBLIC WORKS"], ["rail", "RAIL"], ["ham", "HAM"], ["wx", "WEATHER"], ["trunk", "TRUNKED"], ["other", "OTHER"]];
   const FREQ_SVC_CAT = { 1: "multi", 2: "police", 3: "fire", 4: "ems", 6: "multi", 7: "police", 8: "fire", 9: "ems", 14: "works", 22: "multi", 23: "police", 24: "fire", 25: "ems" };
   const FREQ_CAT_LABEL = { police: "Police", fire: "Fire", ems: "EMS", multi: "Public safety", works: "Public works", air: "Aviation", rail: "Rail", ham: "Ham", wx: "Weather", trunk: "Trunked", other: "Other" };
-  const fq = { zip: "", radius: 25, cat: "all", q: "", status: "", busy: false, place: null, rows: [], shown: 150, files: new Map(), built: false, tgOpen: new Set(), sort: "dist" };
-  function freqCat(svc, text) {
+  const CA_FSA_PROV = { A: "NL", B: "NS", C: "PE", E: "NB", G: "QC", H: "QC", J: "QC", K: "ON", L: "ON", M: "ON", N: "ON", P: "ON", R: "MB", S: "SK", T: "AB", V: "BC", X: "NT", Y: "YT" };
+  const fq = {
+    idx: null, idxBusy: false,
+    cc: "US", reg: "", loc: "", locs: [],
+    mode: "browse", zip: "", radius: 25, cat: "all", q: "",
+    status: "", busy: false, place: null, browseLabel: "",
+    rows: [], all: null, shown: 150, files: new Map(),
+    built: false, tgOpen: new Set(), sort: "dist",
+    countryDirty: false, regionDirty: false, locDirty: false,
+  };
+  function freqCat(svc, text, mhz) {
     const t = String(text || "").toLowerCase();
-    if (/\b(noaa|nws|weather)\b/.test(t)) return "wx";
-    if (/\b(railroad|railway|rail|bnsf|amtrak|csx)\b|union pacific|norfolk southern/.test(t)) return "rail";
+    const f = Number(mhz) || 0;
+    if ((f >= 162.4 && f <= 162.55) || /\b(noaa|nws|weather|wx)\b/.test(t)) return "wx";
+    if ((f >= 108 && f <= 137) || /\b(airport|unicom|ctaf|atis|awos|asos|rcag|fss|twr|apch|dep|gnd|lcl\/p|cd\/p|aviation|aircraft|approach|airfield|helipad|heliport|aero|flight following|air to ground|air-to-ground|tower|clearance|ctr|radar)\b/.test(t)) return "air";
+    if (/\b(railroad|railway|rail|bnsf|amtrak|csx|metrolinx|cn rail|cp rail|via rail)\b|union pacific|norfolk southern/.test(t)) return "rail";
     if (/\b(ham|amateur|ares|races)\b/.test(t)) return "ham";
-    if (/\b(airport|unicom|ctaf|atis|aviation|aircraft|approach|air to ground|air-to-ground|flight following)\b/.test(t)) return "air";
-    return FREQ_SVC_CAT[svc] || "other";
+    if (FREQ_SVC_CAT[svc]) return FREQ_SVC_CAT[svc];
+    if (/\b(police|sheriff|rcmp|opp|patrol|law enforcement|constabulary|gendarmerie)\b/.test(t)) return "police";
+    if (/\b(fire|fd|vfd|rescue)\b/.test(t)) return "fire";
+    if (/\b(ems|ambulance|paramedic|medical|hospital|medevac)\b/.test(t)) return "ems";
+    if (/\b(hydro|utility|public works|transit|highway|roads|municipal|city of|town of|county of|water|electric|power)\b/.test(t)) return "works";
+    return "other";
   }
   function freqMiles(a, b, c, d) {
     const R = 3958.8, p1 = a * Math.PI / 180, p2 = c * Math.PI / 180;
@@ -1401,8 +1416,32 @@
     return "PL " + t;
   }
   function freqFmt(m) { return Number(m).toFixed(4).replace(/0$/, ""); }
-  function freqCollect(data, place, radius, out, nat) {
-    const lat = place[1], lon = place[2];
+  function freqNum(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function freqCountryObj(cc) {
+    if (!fq.idx) return null;
+    return fq.idx.countries.find((c) => c[0] === cc) || null;
+  }
+  function freqRegionObj(cc, reg) {
+    const co = freqCountryObj(cc);
+    if (!co) return null;
+    return co[3].find((r) => r[0] === reg) || null;
+  }
+  async function freqLoadIndex() {
+    if (fq.idx || fq.idxBusy) return;
+    fq.idxBusy = true;
+    try {
+      fq.idx = await freqFile("index.json");
+      fq.countryDirty = true;
+      fq.regionDirty = true;
+      fq.locDirty = true;
+    } catch (e) {
+      fq.status = "Could not load country index. You can still enter a US ZIP code.";
+    }
+    fq.idxBusy = false;
+    renderFreqs();
+  }
+  // Collect US state data (MasterHPDB c/t + merged FAA archive a) by coordinate radius
+  function freqCollectUsRadius(data, lat, lon, radius, out, nat) {
     for (const g of data.c || []) {
       const d = nat ? 0 : freqMiles(lat, lon, g[0], g[1]);
       const range = Number(g[2]) || 0;
@@ -1411,13 +1450,13 @@
       for (const f of g[6] || []) {
         const desc = f[4] || "";
         const trunkIn = f[1] === "AUTO";
-        let mode = trunkIn ? "NFM" : f[1];
+        const mode = trunkIn ? "NFM" : f[1];
         let label = trunkIn ? "TRUNK" : f[1];
         if (!trunkIn && /p25/i.test(desc + " " + gname)) label = "P25";
         else if (/\bdmr\b/i.test(desc)) label = label + " · DMR";
         else if (/nxdn/i.test(desc)) label = label + " · NXDN";
-        const cat = trunkIn ? "trunk" : freqCat(f[3], desc + " " + gname);
-        out.push({ mhz: f[0], mode, label, tone: freqTone(f[2]), agency: gname || sys, sys: sys && sys !== gname ? sys : "", cty, desc: desc || (trunkIn ? "Trunked system channel" : ""), dist: d, cat, trunk: trunkIn, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM" });
+        const cat = trunkIn ? "trunk" : freqCat(f[3], desc + " " + gname, f[0]);
+        out.push({ mhz: f[0], mode, label, tone: freqTone(f[2]), agency: gname || sys, sys: sys && sys !== gname ? sys : "", cty, loc: cty ? cty + " County" : gname, desc: desc || (trunkIn ? "Trunked system channel" : ""), dist: d, cat, trunk: trunkIn, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM" });
       }
     }
     for (const s of data.t || []) {
@@ -1426,41 +1465,305 @@
       if (!nat && d > radius && d > range) continue;
       const tgs = (data.g && data.g[String(s[6])]) || [];
       const cats = new Set();
-      for (const tg of tgs) cats.add(freqCat(tg[2], tg[1]));
+      for (const tg of tgs) cats.add(freqCat(tg[2], tg[1], 0));
       for (const m of s[7] || []) {
-        out.push({ mhz: m, mode: "NFM", label: s[5] || "TRUNK", tone: "", agency: s[4] || "", sys: "", cty: "", desc: "Trunked site: " + (s[3] || ""), dist: d, cat: "trunk", trunk: true, nat: Boolean(nat), tune: "NFM", tgs, cats, sysId: s[6] });
+        out.push({ mhz: m, mode: "NFM", label: s[5] || "TRUNK", tone: "", agency: s[4] || "", sys: "", cty: "", loc: s[3] || "", desc: "Trunked site: " + (s[3] || ""), dist: d, cat: "trunk", trunk: true, nat: Boolean(nat), tune: "NFM", tgs, cats, sysId: s[6] });
+      }
+    }
+    for (const a of data.a || []) {
+      const hasCoord = a[0] != null && a[1] != null;
+      let d = null;
+      if (nat) d = 0;
+      else if (hasCoord) {
+        d = freqMiles(lat, lon, a[0], a[1]);
+        if (d > radius) continue;
+      } else continue;
+      const city = a[2] || "", cty = a[3] || "";
+      for (const f of a[4] || []) {
+        const mode = f[1] || "AM";
+        const desc = f[2] || "";
+        const cat = freqCat(0, desc, f[0]);
+        out.push({ mhz: f[0], mode, label: mode, tone: "", agency: city, sys: "", cty, loc: city, desc, dist: d, cat, trunk: false, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM" });
       }
     }
   }
-  async function freqLookupZip(zip) {
-    zip = String(zip || "").trim();
-    if (!/^\d{5}$/.test(zip)) { fq.status = "Enter a 5-digit US ZIP code."; fq.rows = []; fq.place = null; renderFreqs(); return; }
-    fq.zip = zip; fq.busy = true; fq.status = "Loading frequencies for " + zip + "…"; fq.shown = 150; fq.tgOpen.clear();
+  // Collect US state data by dropdown selection (all in state, or specific county/city)
+  function freqCollectUsBrowse(data, locFilter, out, nat) {
+    let cLat = null, cLon = null, isCityOnly = false, targetName = locFilter || "";
+    if (locFilter && locFilter.startsWith("city:")) {
+      isCityOnly = true;
+      targetName = locFilter.slice(5);
+    } else if (locFilter) {
+      const cent = (data.cty || []).find((x) => x[0] === locFilter);
+      if (cent && cent[1] != null && cent[2] != null) { cLat = cent[1]; cLon = cent[2]; }
+    }
+    const maxR = 25;
+    for (const g of data.c || []) {
+      if (isCityOnly) continue;
+      const gname = g[3] || "", sys = g[4] || "", cty = g[5] || "";
+      let d = null;
+      if (locFilter && !nat) {
+        if (cty === targetName) {
+          d = (cLat != null && g[0] != null) ? freqMiles(cLat, cLon, g[0], g[1]) : 0;
+        } else if (!cty && cLat != null && g[0] != null) {
+          const dd = freqMiles(cLat, cLon, g[0], g[1]);
+          const range = Number(g[2]) || 0;
+          if (dd > maxR && dd > range) continue;
+          d = dd;
+        } else continue;
+      }
+      for (const f of g[6] || []) {
+        const desc = f[4] || "";
+        const trunkIn = f[1] === "AUTO";
+        const mode = trunkIn ? "NFM" : f[1];
+        let label = trunkIn ? "TRUNK" : f[1];
+        if (!trunkIn && /p25/i.test(desc + " " + gname)) label = "P25";
+        else if (/\bdmr\b/i.test(desc)) label = label + " · DMR";
+        else if (/nxdn/i.test(desc)) label = label + " · NXDN";
+        const cat = trunkIn ? "trunk" : freqCat(f[3], desc + " " + gname, f[0]);
+        out.push({ mhz: f[0], mode, label, tone: freqTone(f[2]), agency: gname || sys, sys: sys && sys !== gname ? sys : "", cty, loc: cty ? cty + " County" : gname, desc: desc || (trunkIn ? "Trunked system channel" : ""), dist: nat ? 0 : d, cat, trunk: trunkIn, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM" });
+      }
+    }
+    for (const s of data.t || []) {
+      if (isCityOnly) continue;
+      let d = null;
+      if (locFilter && !nat) {
+        if (cLat == null || s[0] == null) continue;
+        const dd = freqMiles(cLat, cLon, s[0], s[1]);
+        const range = Number(s[2]) || 0;
+        if (dd > maxR && dd > range) continue;
+        d = dd;
+      }
+      const tgs = (data.g && data.g[String(s[6])]) || [];
+      const cats = new Set();
+      for (const tg of tgs) cats.add(freqCat(tg[2], tg[1], 0));
+      for (const m of s[7] || []) {
+        out.push({ mhz: m, mode: "NFM", label: s[5] || "TRUNK", tone: "", agency: s[4] || "", sys: "", cty: "", loc: s[3] || "", desc: "Trunked site: " + (s[3] || ""), dist: nat ? 0 : d, cat: "trunk", trunk: true, nat: Boolean(nat), tune: "NFM", tgs, cats, sysId: s[6] });
+      }
+    }
+    for (const a of data.a || []) {
+      const city = a[2] || "", cty = a[3] || "";
+      let d = null;
+      if (locFilter && !nat) {
+        if (isCityOnly) {
+          if (city !== targetName) continue;
+        } else if (cty === targetName) {
+          d = (cLat != null && a[0] != null) ? freqMiles(cLat, cLon, a[0], a[1]) : 0;
+        } else if (cLat != null && a[0] != null) {
+          const dd = freqMiles(cLat, cLon, a[0], a[1]);
+          if (dd > maxR) continue;
+          d = dd;
+        } else continue;
+      }
+      for (const f of a[4] || []) {
+        const mode = f[1] || "AM";
+        const desc = f[2] || "";
+        const cat = freqCat(0, desc, f[0]);
+        out.push({ mhz: f[0], mode, label: mode, tone: "", agency: city, sys: "", cty, loc: city, desc, dist: nat ? 0 : d, cat, trunk: false, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM" });
+      }
+    }
+  }
+  function freqCollectCanada(data, locFilter, postalFilter, out, nat) {
+    const stbl = data.s || [];
+    const pf = postalFilter ? postalFilter.toUpperCase().replace(/\s+/g, "") : "";
+    for (const entry of data.l || []) {
+      const locName = entry[0] || "";
+      const pcs = entry[1] || [];
+      if (locFilter && locName !== locFilter) continue;
+      if (pf) {
+        const ok = pcs.some((p) => {
+          const np = p.toUpperCase().replace(/\s+/g, "");
+          return pf.length >= 6 ? np === pf : np.startsWith(pf);
+        });
+        if (!ok) continue;
+      }
+      for (const f of entry[2] || []) {
+        const mhz = f[0];
+        const mode = f[1] === 1 ? "AM" : "NFM";
+        const desc = typeof f[2] === "number" ? (stbl[f[2]] || "") : (f[2] || "");
+        const cat = freqCat(0, desc, mhz);
+        out.push({ mhz, mode, label: mode, tone: "", agency: locName, sys: "", cty: "", loc: locName, desc, dist: null, cat, trunk: false, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM" });
+      }
+    }
+  }
+  function freqCollectWorld(bundle, cc, regKey, locFilter, out) {
+    const cObj = bundle && bundle.c && bundle.c[cc];
+    if (!cObj) return;
+    const regNames = regKey === "__ALL__" ? Object.keys(cObj) : [regKey];
+    for (const rn of regNames) {
+      const locs = cObj[rn] || [];
+      for (const entry of locs) {
+        const locName = entry[0] || rn;
+        if (locFilter && locName !== locFilter) continue;
+        for (const f of entry[1] || []) {
+          const mhz = f[0];
+          const mode = f[1] === 1 ? "AM" : "NFM";
+          const desc = f[2] || "";
+          const cat = freqCat(0, desc, mhz);
+          out.push({ mhz, mode, label: mode, tone: "", agency: locName, sys: regKey === "__ALL__" && rn !== locName ? rn : "", cty: "", loc: locName, desc, dist: null, cat, trunk: false, nat: false, tune: mode === "AM" ? "AM" : "NFM" });
+        }
+      }
+    }
+  }
+  async function freqBrowseLoad(keepLoc) {
+    const co = freqCountryObj(fq.cc);
+    if (!co) return;
+    if (!fq.reg) {
+      fq.locs = []; fq.loc = ""; fq.locDirty = true; fq.all = null; fq.rows = []; fq.place = null;
+      fq.status = "Choose a " + (fq.cc === "US" ? "state" : fq.cc === "CA" ? "province" : "region") + " above, or enter a ZIP / postal code.";
+      renderFreqs(); return;
+    }
+    fq.mode = "browse";
+    fq.place = null;
+    fq.busy = true;
+    fq.shown = 150;
+    fq.tgOpen.clear();
+    const ro = fq.reg === "__ALL__" ? null : freqRegionObj(fq.cc, fq.reg);
+    const regLabel = ro ? ro[1] : ("All of " + co[1]);
+    fq.status = "Loading frequencies for " + regLabel + "…";
     renderFreqs();
     try {
-      const zt = await freqFile("zip" + zip[0] + ".json");
-      const place = zt.zips && zt.zips[zip];
-      if (!place) { fq.status = "ZIP " + zip + " was not found. Check the ZIP code and try again."; fq.rows = []; fq.place = null; fq.all = null; fq.busy = false; renderFreqs(); return; }
-      const states = [place[0]];
-      const nb = place[5] || "";
-      for (let i = 0; i + 1 < nb.length; i += 2) states.push(nb.slice(i, i + 2));
-      const loaded = await Promise.all(states.map((s) => freqFile(s + ".json").catch(() => null)));
-      const nat = await freqFile("US.json").catch(() => null);
       const out = [];
-      loaded.forEach((d) => { if (d) freqCollect(d, place, fq.radius, out, false); });
-      if (nat) freqCollect(nat, place, fq.radius, out, true);
-      fq.place = place;
+      const locOpts = [];
+      if (fq.cc === "US") {
+        const data = await freqFile(ro[2] + ".json");
+        const nat = fq.reg !== "US" ? await freqFile("US.json").catch(() => null) : null;
+        // Build County / Location options
+        for (const c of data.cty || []) locOpts.push({ val: c[0], label: c[0] + " County" });
+        const ungeoCities = new Set();
+        for (const a of data.a || []) { if (!a[3] && a[2]) ungeoCities.add(a[2]); }
+        for (const city of Array.from(ungeoCities).sort()) locOpts.push({ val: "city:" + city, label: city + " (Aviation)" });
+        if (!keepLoc || !locOpts.some((x) => x.val === fq.loc)) fq.loc = "";
+        fq.locs = locOpts;
+        fq.locDirty = true;
+        freqCollectUsBrowse(data, fq.loc, out, fq.reg === "US");
+        if (nat) freqCollectUsBrowse(nat, "", out, true);
+        const locLabel = fq.loc ? (fq.loc.startsWith("city:") ? fq.loc.slice(5) : fq.loc + " County") : "";
+        fq.browseLabel = (locLabel ? locLabel + ", " : "") + regLabel + ", US";
+      } else if (fq.cc === "CA") {
+        const data = await freqFile(ro[2] + ".json");
+        const nat = fq.reg !== "NAT" ? await freqFile("CA_NAT.json").catch(() => null) : null;
+        for (const entry of data.l || []) locOpts.push({ val: entry[0], label: entry[0] + " (" + freqNum((entry[2] || []).length) + ")" });
+        if (!keepLoc || !locOpts.some((x) => x.val === fq.loc)) fq.loc = "";
+        fq.locs = locOpts;
+        fq.locDirty = true;
+        freqCollectCanada(data, fq.loc, "", out, fq.reg === "NAT");
+        if (nat && !fq.loc) freqCollectCanada(nat, "", "", out, true);
+        fq.browseLabel = (fq.loc ? fq.loc + ", " : "") + regLabel + ", Canada";
+      } else {
+        const fkey = ro ? ro[2] : co[3][0][2];
+        const bundle = await freqFile(fkey + ".json");
+        const cObj = (bundle && bundle.c && bundle.c[fq.cc]) || {};
+        const regNames = fq.reg === "__ALL__" ? Object.keys(cObj) : [fq.reg];
+        const locMap = new Map();
+        for (const rn of regNames) {
+          for (const entry of cObj[rn] || []) {
+            locMap.set(entry[0], (locMap.get(entry[0]) || 0) + (entry[1] || []).length);
+          }
+        }
+        for (const name of Array.from(locMap.keys()).sort((a, b) => a.localeCompare(b))) {
+          locOpts.push({ val: name, label: name + " (" + locMap.get(name) + ")" });
+        }
+        if (!keepLoc || !locOpts.some((x) => x.val === fq.loc)) fq.loc = "";
+        fq.locs = locOpts;
+        fq.locDirty = true;
+        freqCollectWorld(bundle, fq.cc, fq.reg, fq.loc, out);
+        fq.browseLabel = (fq.loc ? fq.loc + ", " : "") + (fq.reg === "__ALL__" ? co[1] : regLabel + ", " + co[1]);
+      }
       fq.all = out;
       fq.busy = false;
       freqApply();
       fq.scrollNext = true;
     } catch (e) {
-      fq.busy = false; fq.status = "Could not load the frequency data. Check your connection and try again.";
+      fq.busy = false;
+      fq.status = "Could not load frequencies for " + regLabel + ". Check your connection and try again.";
     }
     renderFreqs();
   }
+  async function freqLookupZip(raw) {
+    const q = String(raw || "").trim().toUpperCase();
+    // 1. US 5-digit ZIP
+    if (/^\d{5}$/.test(q)) {
+      fq.mode = "zip"; fq.zip = q; fq.busy = true; fq.status = "Loading frequencies for " + q + "…"; fq.shown = 150; fq.tgOpen.clear();
+      renderFreqs();
+      try {
+        const zt = await freqFile("zip" + q[0] + ".json");
+        const place = zt.zips && zt.zips[q];
+        if (!place) { fq.status = "ZIP " + q + " was not found. Check the ZIP code or choose Country → State → County above."; fq.rows = []; fq.place = null; fq.all = null; fq.busy = false; renderFreqs(); return; }
+        const states = [place[0]];
+        const nb = place[5] || "";
+        for (let i = 0; i + 1 < nb.length; i += 2) states.push(nb.slice(i, i + 2));
+        const loaded = await Promise.all(states.map((s) => freqFile(s + ".json").catch(() => null)));
+        const nat = await freqFile("US.json").catch(() => null);
+        const out = [];
+        loaded.forEach((d) => { if (d) freqCollectUsRadius(d, place[1], place[2], fq.radius, out, false); });
+        if (nat) freqCollectUsRadius(nat, place[1], place[2], fq.radius, out, true);
+        // Sync dropdowns to matched US state & county
+        if (fq.idx) {
+          fq.cc = "US"; fq.reg = place[0]; fq.loc = place[4] || "";
+          fq.countryDirty = true; fq.regionDirty = true;
+          const mainState = loaded[0];
+          const locOpts = [];
+          if (mainState) {
+            for (const c of mainState.cty || []) locOpts.push({ val: c[0], label: c[0] + " County" });
+          }
+          fq.locs = locOpts; fq.locDirty = true;
+        }
+        fq.place = place;
+        fq.all = out;
+        fq.busy = false;
+        freqApply();
+        fq.scrollNext = true;
+      } catch (e) {
+        fq.busy = false; fq.status = "Could not load the frequency data. Check your connection and try again.";
+      }
+      renderFreqs();
+      return;
+    }
+    // 2. Canadian Postal Code (A1A 1A1, A1A1A1, or 3-char FSA A1A)
+    const caMatch = q.match(/^([A-CEGHJ-NPR-TVXY]\d[A-CEGHJ-NPR-TV-Z])(?:\s*(\d[A-CEGHJ-NPR-TV-Z]\d))?$/);
+    if (caMatch) {
+      const fsa = caMatch[1];
+      const full = caMatch[2] ? fsa + " " + caMatch[2] : fsa;
+      const prov = CA_FSA_PROV[fsa[0]];
+      if (!prov) { fq.status = "Unknown Canadian postal prefix " + fsa + "."; renderFreqs(); return; }
+      fq.mode = "postal"; fq.zip = full; fq.busy = true; fq.status = "Loading Canadian frequencies for " + full + "…"; fq.shown = 150; fq.tgOpen.clear();
+      renderFreqs();
+      try {
+        const provs = prov === "NT" ? ["NT", "NU"] : [prov];
+        const loaded = await Promise.all(provs.map((p) => freqFile("CA_" + p + ".json").catch(() => null)));
+        let out = [];
+        let matchedLabel = full;
+        loaded.forEach((d) => { if (d) freqCollectCanada(d, "", full, out, false); });
+        if (!out.length && caMatch[2]) {
+          // Fall back to 3-char FSA prefix
+          loaded.forEach((d) => { if (d) freqCollectCanada(d, "", fsa, out, false); });
+          if (out.length) matchedLabel = fsa + " area";
+        }
+        const mainData = loaded.find(Boolean);
+        if (fq.idx && mainData) {
+          fq.cc = "CA"; fq.reg = prov; fq.loc = "";
+          fq.countryDirty = true; fq.regionDirty = true;
+          fq.locs = (mainData.l || []).map((e) => ({ val: e[0], label: e[0] + " (" + freqNum((e[2] || []).length) + ")" }));
+          fq.locDirty = true;
+        }
+        fq.place = null;
+        fq.browseLabel = matchedLabel + ", Canada";
+        fq.all = out;
+        fq.busy = false;
+        freqApply();
+        fq.scrollNext = true;
+      } catch (e) {
+        fq.busy = false; fq.status = "Could not load Canadian frequency data.";
+      }
+      renderFreqs();
+      return;
+    }
+    fq.status = "Enter a 5-digit US ZIP (e.g. 72401) or Canadian postal code (e.g. M5G 0A8), or use the Country → Location dropdowns above.";
+    renderFreqs();
+  }
   function freqApply() {
-    if (!fq.place || !fq.all) return;
+    if (!fq.all) return;
     const q = fq.q.trim().toLowerCase();
     let rows = fq.all.filter((r) => {
       if (fq.cat !== "all") {
@@ -1468,37 +1771,43 @@
         else if (r.trunk && r.cats) { if (!r.cats.has(fq.cat) && !(fq.cat === "other" && !r.cats.size)) return false; }
         else if (r.cat !== fq.cat && !(["police", "fire", "ems"].includes(fq.cat) && r.cat === "multi")) return false;
       }
-      if (q && !(String(r.mhz).includes(q) || (r.agency + " " + r.desc + " " + r.sys + " " + r.cty).toLowerCase().includes(q))) return false;
+      if (q && !(String(r.mhz).includes(q) || (r.agency + " " + r.desc + " " + r.sys + " " + r.cty + " " + (r.loc || "")).toLowerCase().includes(q))) return false;
       return true;
     });
-    rows.sort((a, b) => (a.nat - b.nat) || (a.dist - b.dist) || (a.mhz - b.mhz));
+    const distOf = (r) => (r.dist == null ? 1e9 : r.dist);
+    rows.sort((a, b) => (a.nat - b.nat) || (distOf(a) - distOf(b)) || String(a.loc || "").localeCompare(String(b.loc || "")) || (a.mhz - b.mhz));
     const seen = new Set();
     rows = rows.filter((r) => { const k = r.mhz + "|" + r.desc + "|" + r.agency; if (seen.has(k)) return false; seen.add(k); return true; });
     if (fq.sort === "freq") rows.sort((a, b) => (a.nat - b.nat) || (a.mhz - b.mhz));
+    else if (fq.sort === "loc") rows.sort((a, b) => (a.nat - b.nat) || String(a.loc || a.agency || "").localeCompare(String(b.loc || b.agency || "")) || (a.mhz - b.mhz));
     fq.rows = rows;
-    const p = fq.place;
-    fq.status = rows.length + " frequenc" + (rows.length === 1 ? "y" : "ies") + " for " + fq.zip + " · " + p[3] + ", " + p[0] + (p[4] ? " (" + p[4] + " County)" : "") + " · within " + fq.radius + " mi";
+    if (fq.mode === "zip" && fq.place) {
+      const p = fq.place;
+      fq.status = freqNum(rows.length) + " frequenc" + (rows.length === 1 ? "y" : "ies") + " for " + fq.zip + " · " + p[3] + ", " + p[0] + (p[4] ? " (" + p[4] + " County)" : "") + " · within " + fq.radius + " mi";
+    } else {
+      fq.status = freqNum(rows.length) + " frequenc" + (rows.length === 1 ? "y" : "ies") + " for " + (fq.browseLabel || "selection");
+    }
   }
   async function freqRelook() {
-    if (fq.zip && fq.place) await freqLookupZip(fq.zip);
+    if (fq.mode === "zip" && fq.zip && fq.place) await freqLookupZip(fq.zip);
   }
   function freqUseLocation() {
     const known = receiver();
     const done = async (lat, lon) => {
-      fq.status = "Finding the nearest ZIP code…"; renderFreqs();
+      fq.status = "Finding the nearest US ZIP code…"; renderFreqs();
       try {
         const parts = await Promise.all("0123456789".split("").map((n) => freqFile("zip" + n + ".json")));
         let best = null, bd = Infinity;
         for (const p of parts) for (const [z, v] of Object.entries(p.zips || {})) { const d = freqMiles(lat, lon, v[1], v[2]); if (d < bd) { bd = d; best = z; } }
-        if (!best) throw new Error("no zip");
+        if (!best || bd > 150) { fq.status = "Your location appears outside the US ZIP database. Pick your Country and Region from the dropdowns above."; renderFreqs(); return; }
         const inp = st.wb && st.wb.querySelector("[data-freq-zip]"); if (inp) inp.value = best;
         await freqLookupZip(best);
       } catch (e) { fq.status = "Could not look up your location."; renderFreqs(); }
     };
     if (known) { done(known.lat, known.lon); return; }
-    if (!navigator.geolocation) { fq.status = "Location is not available in this browser. Type a ZIP code instead."; renderFreqs(); return; }
+    if (!navigator.geolocation) { fq.status = "Location is not available in this browser. Pick a Country/Location or enter a ZIP code."; renderFreqs(); return; }
     fq.status = "Waiting for location permission…"; renderFreqs();
-    navigator.geolocation.getCurrentPosition((pos) => done(pos.coords.latitude, pos.coords.longitude), () => { fq.status = "Location was not shared. Type a ZIP code instead."; renderFreqs(); }, { timeout: 15000, maximumAge: 600000 });
+    navigator.geolocation.getCurrentPosition((pos) => done(pos.coords.latitude, pos.coords.longitude), () => { fq.status = "Location was not shared. Pick a Country/Location or enter a ZIP code."; renderFreqs(); }, { timeout: 15000, maximumAge: 600000 });
   }
   function freqCopy(text, btn) {
     const ok = () => { if (btn) { const old = btn.textContent; btn.textContent = "COPIED"; setTimeout(() => { btn.textContent = old; }, 1200); } };
@@ -1509,7 +1818,7 @@
     try { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); ok(); } catch (e) { /* ignore */ }
   }
   function freqRowHtml(r, i) {
-    const dist = r.nat ? "Nationwide" : (r.dist < 10 ? r.dist.toFixed(1) : Math.round(r.dist)) + " mi";
+    const rightTag = r.nat ? "Nationwide" : (r.dist != null ? ((r.dist < 10 ? r.dist.toFixed(1) : Math.round(r.dist)) + " mi") : (r.loc || ""));
     const catLabel = FREQ_CAT_LABEL[r.cat] || "";
     const meta = [r.desc, r.agency && r.desc !== r.agency ? r.agency : "", r.sys].filter(Boolean).map(esc).join(" · ");
     let tg = "";
@@ -1520,10 +1829,56 @@
       if (open) tg += '<ul class="gsr-freq-tgs">' + r.tgs.slice(0, 400).map((t) => "<li><b>" + esc(t[0]) + "</b> " + esc(t[1]) + (t[3] ? " <em>(digital)</em>" : "") + "</li>").join("") + (r.tgs.length > 400 ? "<li>… " + (r.tgs.length - 400) + " more</li>" : "") + "</ul>";
     }
     return '<div class="gsr-freq-row' + (r.trunk ? " is-trunk" : "") + '" data-freq-row="' + i + '">' +
-      '<div class="gsr-freq-main"><b class="gsr-freq-mhz">' + esc(freqFmt(r.mhz)) + '</b><span class="gsr-freq-mode">' + esc(r.label) + "</span>" + (r.tone ? '<span class="gsr-freq-tone">' + esc(r.tone) + "</span>" : "") + '<span class="gsr-freq-dist">' + esc(dist) + "</span></div>" +
+      '<div class="gsr-freq-main"><b class="gsr-freq-mhz">' + esc(freqFmt(r.mhz)) + '</b><span class="gsr-freq-mode">' + esc(r.label) + "</span>" + (r.tone ? '<span class="gsr-freq-tone">' + esc(r.tone) + "</span>" : "") + (rightTag ? '<span class="gsr-freq-dist">' + esc(rightTag) + "</span>" : "") + "</div>" +
       '<div class="gsr-freq-desc">' + (meta || '<span class="gsr-freq-muted">No description</span>') + "</div>" +
       '<div class="gsr-freq-foot"><span class="gsr-freq-cat">' + esc(catLabel) + (r.cty ? " · " + esc(r.cty) + " County" : "") + "</span>" +
       '<button type="button" class="gsr-btn gsr-xs" data-freq-tune="' + i + '">TUNE</button><button type="button" class="gsr-btn gsr-xs" data-freq-copy="' + i + '">COPY</button></div>' + tg + "</div>";
+  }
+  function freqSyncDropdowns(pane) {
+    if (!fq.idx) return;
+    const cSel = pane.querySelector("[data-freq-country]");
+    const rSel = pane.querySelector("[data-freq-region]");
+    const lSel = pane.querySelector("[data-freq-loc-sel]");
+    const rLbl = pane.querySelector("[data-freq-region-lbl]");
+    const lLbl = pane.querySelector("[data-freq-loc-lbl]");
+    if (fq.countryDirty && cSel) {
+      cSel.innerHTML = fq.idx.countries.map((c) => '<option value="' + esc(c[0]) + '">' + esc(c[1]) + " (" + freqNum(c[2]) + ")</option>").join("");
+      cSel.value = fq.cc;
+      fq.countryDirty = false;
+    }
+    const co = freqCountryObj(fq.cc);
+    if (rLbl) rLbl.textContent = fq.cc === "US" ? "STATE" : fq.cc === "CA" ? "PROVINCE" : "REGION";
+    if (lLbl) lLbl.textContent = fq.cc === "US" ? "COUNTY / LOCATION" : "CITY / LOCATION";
+    if (fq.regionDirty && rSel && co) {
+      const regs = co[3] || [];
+      let html = "";
+      if (fq.cc === "US" || fq.cc === "CA") {
+        html = '<option value="">— Select ' + (fq.cc === "US" ? "State" : "Province") + " —</option>" +
+          regs.map((r) => '<option value="' + esc(r[0]) + '">' + esc(r[1]) + " (" + freqNum(r[3]) + ")</option>").join("");
+      } else if (regs.length === 1) {
+        html = '<option value="' + esc(regs[0][0]) + '">' + esc(regs[0][1]) + " (" + freqNum(regs[0][3]) + ")</option>";
+      } else {
+        html = '<option value="__ALL__">All in ' + esc(co[1]) + " (" + freqNum(co[2]) + ")</option>" +
+          regs.map((r) => '<option value="' + esc(r[0]) + '">' + esc(r[1]) + " (" + freqNum(r[3]) + ")</option>").join("");
+      }
+      rSel.innerHTML = html;
+      rSel.value = fq.reg;
+      fq.regionDirty = false;
+    }
+    if (fq.locDirty && lSel) {
+      if (!fq.reg || !fq.locs.length) {
+        lSel.innerHTML = '<option value="">— ' + (fq.reg ? "All Locations" : "Choose " + (fq.cc === "US" ? "State" : fq.cc === "CA" ? "Province" : "Region") + " first") + " —</option>";
+        lSel.disabled = !fq.reg;
+      } else {
+        const ro = fq.reg === "__ALL__" ? null : freqRegionObj(fq.cc, fq.reg);
+        const allLbl = ro ? ("All in " + ro[1]) : ("All in " + (co ? co[1] : ""));
+        lSel.innerHTML = '<option value="">' + esc(allLbl) + "</option>" +
+          fq.locs.map((o) => '<option value="' + esc(o.val) + '">' + esc(o.label) + "</option>").join("");
+        lSel.value = fq.loc;
+        lSel.disabled = false;
+      }
+      fq.locDirty = false;
+    }
   }
   function renderFreqs() {
     if (!st.wb) return;
@@ -1531,27 +1886,37 @@
     if (!pane) return;
     if (!fq.built) {
       pane.innerHTML =
+        '<div class="gsr-freq-geo">' +
+        '<label><span>COUNTRY</span><select class="gsr-input" data-freq-country aria-label="Country"><option value="US">Loading countries…</option></select></label>' +
+        '<label><span data-freq-region-lbl>STATE</span><select class="gsr-input" data-freq-region aria-label="State or region"><option value="">— Select State —</option></select></label>' +
+        '<label><span data-freq-loc-lbl>COUNTY / LOCATION</span><select class="gsr-input" data-freq-loc-sel aria-label="County or location" disabled><option value="">— Choose State first —</option></select></label>' +
+        "</div>" +
+        '<div class="gsr-freq-or">OR SEARCH BY ZIP / POSTAL CODE</div>' +
         '<form class="gsr-freq-form" data-freq-form autocomplete="off">' +
-        '<label class="gsr-freq-zip"><span>ZIP CODE</span><input class="gsr-input" data-freq-zip inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="e.g. 72401" aria-label="US ZIP code"></label>' +
+        '<label class="gsr-freq-zip"><span>ZIP / POSTAL CODE</span><input class="gsr-input" data-freq-zip maxlength="10" placeholder="US ZIP (72401) or CA (M5G)" aria-label="US ZIP or Canadian postal code"></label>' +
         '<button type="submit" class="gsr-btn gsr-primary gsr-freq-find">FIND</button>' +
         '<button type="button" class="gsr-btn gsr-freq-loc" data-freq-loc>USE MY LOCATION</button></form>' +
-        '<div class="gsr-freq-opts"><label class="gsr-mini">RADIUS <select class="gsr-input" data-freq-radius aria-label="Search radius">' + [10, 25, 50, 100].map((n) => '<option value="' + n + '"' + (n === fq.radius ? " selected" : "") + ">" + n + " mi</option>").join("") + "</select></label>" +
-        '<label class="gsr-mini">SORT <select class="gsr-input" data-freq-sort aria-label="Sort"><option value="dist">NEAREST</option><option value="freq">FREQUENCY</option></select></label>' +
-        '<input class="gsr-input gsr-freq-q" data-freq-q type="search" placeholder="Filter by name or MHz" aria-label="Filter results"></div>' +
+        '<div class="gsr-freq-opts"><label class="gsr-mini" data-freq-radius-wrap>RADIUS <select class="gsr-input" data-freq-radius aria-label="Search radius">' + [10, 25, 50, 100].map((n) => '<option value="' + n + '"' + (n === fq.radius ? " selected" : "") + ">" + n + " mi</option>").join("") + "</select></label>" +
+        '<label class="gsr-mini">SORT <select class="gsr-input" data-freq-sort aria-label="Sort"><option value="dist">NEAREST</option><option value="freq">FREQUENCY</option><option value="loc">LOCATION</option></select></label>' +
+        '<input class="gsr-input gsr-freq-q" data-freq-q type="search" placeholder="Filter by name, airport, city, or MHz" aria-label="Filter results"></div>' +
         '<div class="gsr-chips gsr-freq-cats" data-freq-cats><button type="button" class="gsr-chip on" data-freq-cat="all">ALL</button>' + FREQ_CATS.map(([id, l]) => '<button type="button" class="gsr-chip" data-freq-cat="' + id + '">' + l + "</button>").join("") + "</div>" +
         '<p class="gsr-hint gsr-freq-status" data-freq-status></p><div class="gsr-freq-results" data-freq-results></div>' +
-        '<p class="gsr-freq-credit">Scanner frequencies: Uniden MasterHPDB (updated Dec 20, 2026). ZIP locations: <a class="gsr-dec-link" href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). TUNE sets this Workbench tuner. COPY copies the frequency in MHz for pasting into the OnAir Decoder tab.</p>';
+        '<p class="gsr-freq-credit">Sources: Uniden MasterHPDB (US public safety), FAA NASR (US aviation/ATC), ISED Canada TAFL &amp; TB-8, OurAirports (237 countries), and <a class="gsr-dec-link" href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). TUNE sets this Workbench tuner. COPY copies MHz for OnAir Decoder.</p>';
       fq.built = true;
       pane.querySelector("[data-freq-form]").addEventListener("submit", (e) => { e.preventDefault(); freqLookupZip(pane.querySelector("[data-freq-zip]").value); });
+      freqLoadIndex();
     }
+    freqSyncDropdowns(pane);
+    const radWrap = pane.querySelector("[data-freq-radius-wrap]");
+    if (radWrap) radWrap.style.opacity = fq.mode === "zip" ? "1" : "0.55";
     const stat = pane.querySelector("[data-freq-status]");
-    stat.textContent = fq.status || "Type a US ZIP code to see local police, fire, EMS, public works and trunked system frequencies. No radio needed to browse.";
+    stat.textContent = fq.status || "Pick a Country → State/Region → County/Location above, or type a US ZIP / Canadian postal code. No radio needed to browse.";
     for (const b of pane.querySelectorAll("[data-freq-cat]")) b.classList.toggle("on", b.dataset.freqCat === fq.cat);
     const res = pane.querySelector("[data-freq-results]");
     if (fq.busy) { res.innerHTML = ""; return; }
-    if (!fq.rows.length) { res.innerHTML = fq.place ? '<p class="gsr-empty">No frequencies match these filters. Try a bigger radius or ALL.</p>' : ""; return; }
+    if (!fq.rows.length) { res.innerHTML = fq.all ? '<p class="gsr-empty">No frequencies match these filters. Try ALL categories or a different location.</p>' : ""; return; }
     const list = fq.rows.slice(0, fq.shown);
-    res.innerHTML = list.map((r, i) => freqRowHtml(r, i)).join("") + (fq.rows.length > fq.shown ? '<button type="button" class="gsr-btn gsr-wide" data-freq-more>SHOW MORE (' + (fq.rows.length - fq.shown) + " left)</button>" : "");
+    res.innerHTML = list.map((r, i) => freqRowHtml(r, i)).join("") + (fq.rows.length > fq.shown ? '<button type="button" class="gsr-btn gsr-wide" data-freq-more>SHOW MORE (' + freqNum(fq.rows.length - fq.shown) + " left)</button>" : "");
     if (fq.scrollNext) { fq.scrollNext = false; setTimeout(() => { const s2 = pane.querySelector("[data-freq-status]"); if (s2 && s2.scrollIntoView && root.matchMedia && root.matchMedia("(max-width: 800px)").matches) s2.scrollIntoView({ block: "start", behavior: "smooth" }); }, 30); }
   }
   function onFreqClick(t) {
@@ -1570,6 +1935,37 @@
     return false;
   }
   function onFreqChange(t) {
+    if (t.matches("[data-freq-country]")) {
+      fq.cc = t.value;
+      fq.zip = ""; const zi = st.wb && st.wb.querySelector("[data-freq-zip]"); if (zi) zi.value = "";
+      fq.loc = ""; fq.locs = []; fq.all = null; fq.rows = []; fq.place = null;
+      const co = freqCountryObj(fq.cc);
+      const regs = (co && co[3]) || [];
+      if (fq.cc === "US" || fq.cc === "CA") {
+        fq.reg = "";
+      } else if (regs.length === 1) {
+        fq.reg = regs[0][0];
+      } else {
+        fq.reg = "__ALL__";
+      }
+      fq.regionDirty = true; fq.locDirty = true;
+      if (fq.reg) freqBrowseLoad(false);
+      else { fq.status = "Choose a " + (fq.cc === "US" ? "state" : "province") + " above, or enter a " + (fq.cc === "US" ? "ZIP" : "postal") + " code."; renderFreqs(); }
+      return true;
+    }
+    if (t.matches("[data-freq-region]")) {
+      fq.reg = t.value;
+      fq.zip = ""; const zi = st.wb && st.wb.querySelector("[data-freq-zip]"); if (zi) zi.value = "";
+      fq.loc = "";
+      fq.locDirty = true;
+      freqBrowseLoad(false);
+      return true;
+    }
+    if (t.matches("[data-freq-loc-sel]")) {
+      fq.loc = t.value;
+      freqBrowseLoad(true);
+      return true;
+    }
     if (t.matches("[data-freq-radius]")) { fq.radius = Number(t.value) || 25; freqRelook(); return true; }
     if (t.matches("[data-freq-sort]")) { fq.sort = t.value; freqApply(); renderFreqs(); return true; }
     return false;
