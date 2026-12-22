@@ -6370,7 +6370,46 @@ async function loadAmfm() {
   }
 }
 
+// A live layer refresh (ships reload when the camera settles, also after the
+// resize that full screen sends) removes every pin and draws it again. If the open
+// card's pin is one of them, keep the selection on the new copy so the card stays open.
+function livePinKey(live) {
+  if (!live) return "";
+  const id = live.mmsi || live.hex || live.id || live.name || "";
+  return id ? `${live.layer}|${id}` : "";
+}
+
 function placeLiveLayer(key, points) {
+  const layer = state.live[key];
+  if (!layer?.source) return;
+  const viewer = state.viewer;
+  const selected = viewer && viewer.selectedEntity;
+  const keepKey = selected && selected._live && selected._live.layer === key && layer.source.entities.contains(selected)
+    ? livePinKey(selected._live) : "";
+  if (!keepKey) {
+    placeLiveLayerBody(key, points);
+    return;
+  }
+  pinOpenLock += 1;
+  try {
+    placeLiveLayerBody(key, points);
+    let again = null;
+    for (const entity of layer.source.entities.values) {
+      if (entity._live && livePinKey(entity._live) === keepKey) { again = entity; break; }
+    }
+    if (again) {
+      if (viewer.selectedEntity !== again) viewer.selectedEntity = again;
+    }
+  } finally {
+    pinOpenLock -= 1;
+  }
+  if (!viewer.selectedEntity) {
+    // The pin is gone from the refreshed list: close its card as before.
+    closeMapPopups();
+  }
+}
+
+function placeLiveLayerBody(key, points) {
   const layer = state.live[key];
   if (!layer?.source) return;
   layer.source.entities.removeAll();
