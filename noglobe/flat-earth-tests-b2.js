@@ -60,13 +60,13 @@
   var WILLIS = 1451 * FOOT;
   var WILLIS_TIP = 1729 * FOOT; // highest antenna tip, 1,729 ft (Wikipedia, Willis Tower)
   var chi = { eye: 6, k: 0, hazy: false };
-  var CHI_V = "ng20261221t";
+  var CHI_V = "ng20261221u";
   // Fractions of each photo's height. roofY / waterY are source rows.
   var CHI_PHOTOS = {
-    clear: { src: "/images/chicago-skyline-clear.webp", w: 577, h: 239, y0: 292, roofY: 312.5, waterY: 425, sx: 1, dx: 0 },
-    // hazy photo: rows are in the original two-photo image; matched to the clear photo by
-    // aligning Willis Tower, the Hancock and the waterline (scale 0.95).
-    hazy: { src: "/images/chicago-skyline-hazy.webp", w: 577, h: 219, y0: 35, waterY: 141.5, sx: 0.95, dx: -2 }
+    clear: { src: "/images/chicago-skyline-clear.webp", w: 1280, h: 720, y0: 0, roofY: 309, waterY: 398.5, sx: 1, dx: 0 },
+    // hazy rendering: matched to the clear one by aligning Willis Tower (x 265 -> 390),
+    // the right-hand tall tower (x 1021 -> 909) and the waterline (scale 0.686).
+    hazy: { src: "/images/chicago-skyline-hazy.webp", w: 1280, h: 720, y0: 0, waterY: 420.5, sx: 0.686, dx: 11 }
   };
   var chiImg = { clear: null, hazy: null };
   var chiUi = null, chiFold = null;
@@ -124,6 +124,65 @@
     g.fill();
   }
 
+  // Side gaps beside the narrowed hazy rendering: for each row, the average colour of a
+  // narrow strip at its left / right edge, so the sky and lake carry on to the panel edge
+  // without streaks.
+  var chiEdgeCache = null;
+  function chiEdges(im) {
+    if (chiEdgeCache) return chiEdgeCache;
+    try {
+      var iw = im.naturalWidth, ih = im.naturalHeight, sw = 24;
+      var t = document.createElement("canvas"); t.width = iw; t.height = ih;
+      var tg = t.getContext("2d"); tg.drawImage(im, 0, 0);
+      var d = tg.getImageData(0, 0, iw, ih).data;
+      var left = [], right = [];
+      for (var y = 0; y < ih; y++) {
+        var lr = 0, lg = 0, lb = 0, rr = 0, rg = 0, rb = 0;
+        for (var x = 0; x < sw; x++) {
+          var i = (y * iw + x) * 4, j = (y * iw + iw - 1 - x) * 4;
+          lr += d[i]; lg += d[i + 1]; lb += d[i + 2];
+          rr += d[j]; rg += d[j + 1]; rb += d[j + 2];
+        }
+        left.push([lr / sw, lg / sw, lb / sw]);
+        right.push([rr / sw, rg / sw, rb / sw]);
+      }
+      // smooth down the rows so waves do not turn into horizontal bands at the sides
+      function smooth(arr) {
+        var out = [], rad = 14;
+        for (var y = 0; y < ih; y++) {
+          var s0 = 0, s1 = 0, s2 = 0, n = 0;
+          for (var yy = Math.max(0, y - rad); yy <= Math.min(ih - 1, y + rad); yy++) { s0 += arr[yy][0]; s1 += arr[yy][1]; s2 += arr[yy][2]; n++; }
+          out.push("rgb(" + Math.round(s0 / n) + "," + Math.round(s1 / n) + "," + Math.round(s2 / n) + ")");
+        }
+        return out;
+      }
+      chiEdgeCache = { left: smooth(left), right: smooth(right) };
+    } catch (e) { return null; }
+    return chiEdgeCache;
+  }
+  function chiSideFill(g, im, dx, dw, W, top, dh, y0, y1) {
+    var E = chiEdges(im);
+    if (!E) return;
+    var ih = im.naturalHeight, n = ih;
+    var ya = Math.max(y0, top), yb = Math.min(y1, top + dh);
+    // rows above the image top and below its bottom use the first / last row colour
+    if (top > y0) {
+      if (dx > 0) { g.fillStyle = E.left[0]; g.fillRect(0, y0, dx + 1, top - y0 + 1); }
+      if (dx + dw < W) { g.fillStyle = E.right[0]; g.fillRect(dx + dw - 1, y0, W - (dx + dw) + 1, top - y0 + 1); }
+    }
+    if (top + dh < y1) {
+      if (dx > 0) { g.fillStyle = E.left[n - 1]; g.fillRect(0, top + dh - 1, dx + 1, y1 - (top + dh) + 1); }
+      if (dx + dw < W) { g.fillStyle = E.right[n - 1]; g.fillRect(dx + dw - 1, top + dh - 1, W - (dx + dw) + 1, y1 - (top + dh) + 1); }
+    }
+    for (var y = Math.floor(ya); y < yb; y += 1) {
+      var r0 = Math.max(0, Math.min(n - 1, Math.floor((y - top) / dh * ih)));
+      var r1 = Math.max(0, Math.min(n - 1, Math.floor((y + 1 - top) / dh * ih)));
+      var hgt = Math.min(yb, y + 1) - y + 0.5;
+      if (dx > 0) { g.fillStyle = E.left[Math.round((r0 + r1) / 2)]; g.fillRect(0, y, dx + 1, hgt); }
+      if (dx + dw < W) { g.fillStyle = E.right[Math.round((r0 + r1) / 2)]; g.fillRect(dx + dw - 1, y, W - (dx + dw) + 1, hgt); }
+    }
+  }
+
   // One view panel. globe = true: the skyline is sunk by the sight line height and cut at the waterline.
   function chiView(o, globe, drop, len, k) {
     o.fit();
@@ -159,7 +218,7 @@
       if (top > 0) { g.fillStyle = key === "hazy" ? "#d6d9e4" : "#c5c4c8"; g.fillRect(0, 0, W, top + 1); }
       // sky and skyline, sunk by the hidden amount, cut at the waterline
       g.save(); g.beginPath(); g.rect(0, 0, W, hz + 0.5); g.clip();
-      if (key === "hazy" && (dx > 0 || dx + dw < W)) { g.fillStyle = "#d6d9e4"; g.fillRect(0, 0, W, hz + 1); }
+      if (key === "hazy" && (dx > 0 || dx + dw < W)) chiSideFill(g, im, dx, dw, W, top + sink, dh, 0, hz + 1);
       g.drawImage(im, dx, top + sink, dw, dh);
       if (top + sink > 0) {
         // fill above the shifted photo with its sky colour (a stretched strip made streaks)
@@ -169,7 +228,7 @@
       g.restore();
       // the lake in front, from the photo, unshifted
       g.save(); g.beginPath(); g.rect(0, hz, W, H - hz); g.clip();
-      if (key === "hazy" && (dx > 0 || dx + dw < W)) { g.fillStyle = "#5d6b86"; g.fillRect(0, hz, W, H - hz); }
+      if (key === "hazy" && (dx > 0 || dx + dw < W)) chiSideFill(g, im, dx, dw, W, top, dh, hz, H);
       g.drawImage(im, dx, top, dw, dh);
       if (top + dh < H) {
         var strip = Math.max(2, Math.round(im.naturalHeight * 0.04));
@@ -178,10 +237,9 @@
       g.restore();
     }
     var fs = W < 190 ? 9 : 11;
-    // photo badge
+    // ZOOM badge, same as the LINE OF SIGHT OVER WATER telescope views (Will, Dec 21 2026)
     g.font = "bold " + (fs - 1) + "px 'IBM Plex Mono', monospace"; g.textAlign = "left"; g.textBaseline = "middle";
-    var zt = key === "hazy" ? "HOT, HAZY AIR" : "PHOTO";
-    var zw = g.measureText(zt).width + 10;
+    var zt = "ZOOM 1x", zw = g.measureText(zt).width + 10;
     chiBadge(g, W - zw - 6, 6, zw, fs + 7);
     g.fillStyle = "#c5d0d6"; g.fillText(zt, W - zw - 1, 6 + (fs + 7) / 2 + 0.5);
     // hidden badge
@@ -304,7 +362,7 @@
     var controls = card.querySelector(".gs-fet-controls");
     var ui = {};
     var btns = chiMk("div", "gs-fet-btns chi-photos");
-    [["clear", "CLEARER PHOTO"], ["hazy", "HOT, HAZY AIR (PHOTO ONLY)"]].forEach(function (p) {
+    [["clear", "CLEAR VIEW"], ["hazy", "HOT, HAZY AIR"]].forEach(function (p) {
       var b = chiMk("button", "gs-fet-btn" + ((p[0] === "hazy") === chi.hazy ? " is-on" : ""), p[1]);
       b.type = "button";
       b.addEventListener("click", function () {
@@ -333,7 +391,7 @@
       t.appendChild(ui["t_" + p[0]]); t.appendChild(ui["s_" + p[0]]);
       tiles.appendChild(t);
     });
-    var note = chiMk("div", "los-dims chi-note", "Skyline photo: Will's clearer \"Cooler and less humid\" photo. Scale: Willis Tower roof (1,451 ft) to the lake waterline. \"Hot, hazy air\" swaps in the hazy photo only; it does not change the refraction setting.");
+    var note = chiMk("div", "los-dims chi-note", "Skyline: a realistic rendering of the Chicago skyline seen from across Lake Michigan. Scale: Willis Tower roof (1,451 ft) to the lake waterline. \"Hot, hazy air\" swaps in the hazy rendering only; it does not change the refraction setting.");
     var first = controls.firstChild;
     controls.insertBefore(btns, first);
     controls.insertBefore(views, first);
@@ -394,11 +452,11 @@
     function hidText(h) { return h > 0 ? chiFt(h) + " of " + chiFt(WILLIS) + (h >= WILLIS ? " (all of it)" : "") : "None"; }
     api.render({
       title: "CHICAGO SKYLINE FROM MICHIGAN",
-      sub: "Joshua Nowicki photographed the skyline from Grand Mere State Park, Stevensville, Michigan, on the night of Apr 28, 2015. Willis Tower is 1,451 ft (442 m) tall.",
+      sub: "A realistic rendering of the Chicago skyline seen from across Lake Michigan, from Grand Mere State Park, Stevensville, Michigan. Willis Tower is 1,451 ft (442 m) tall.",
       rows: [
         { label: "Distance across the lake", globe: api.fmt.dist(len), flat: api.fmt.dist(flat), observed: "Almost 60 miles (ABC57)" },
         { label: "Horizon distance for the observer", globe: api.fmt.dist(horizonDistance(ho, k)), flat: "No horizon from curvature", observed: "\u2014" },
-        { label: "Willis Tower hidden by curvature", globe: hidText(hid), flat: "None (flat water)", observed: "The skyline was photographed" },
+        { label: "Willis Tower hidden by curvature", globe: hidText(hid), flat: "None (flat water)", observed: "The skyline has been seen from Michigan" },
         { label: "Top of Willis Tower vs horizon", globe: (topAbove >= 0 ? chiFt(topAbove) + " above" : chiFt(-topAbove) + " below") + (k ? " (refraction k=" + k.toFixed(2) + ")" : " (no refraction)"), flat: "Visible", observed: "News report: a superior mirage; the skyline is below the horizon from there" },
         { label: "Standard refraction (k=0.13)", globe: hidStd > 0 ? chiFt(hidStd) + " hidden" + (hidStd >= WILLIS ? " (all of it)" : "") : "None hidden", flat: "\u2014", observed: "\u2014" }
       ],
