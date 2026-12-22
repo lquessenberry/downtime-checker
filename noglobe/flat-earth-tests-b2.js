@@ -60,13 +60,13 @@
   var WILLIS = 1451 * FOOT;
   var WILLIS_TIP = 1729 * FOOT; // highest antenna tip, 1,729 ft (Wikipedia, Willis Tower)
   var chi = { eye: 6, k: 0, hazy: false };
-  var CHI_V = "ng20261221u";
+  var CHI_V = "ng20261221v";
   // Fractions of each photo's height. roofY / waterY are source rows.
   var CHI_PHOTOS = {
     clear: { src: "/images/chicago-skyline-clear.webp", w: 1280, h: 720, y0: 0, roofY: 309, waterY: 398.5, sx: 1, dx: 0 },
-    // hazy rendering: matched to the clear one by aligning Willis Tower (x 265 -> 390),
-    // the right-hand tall tower (x 1021 -> 909) and the waterline (scale 0.686).
-    hazy: { src: "/images/chicago-skyline-hazy.webp", w: 1280, h: 720, y0: 0, waterY: 420.5, sx: 0.686, dx: 11 }
+    // hazy rendering: same framing as the clear one (Willis Tower roof top about row
+    // 309-311, waterline about row 399), so it is drawn full width with no side fill.
+    hazy: { src: "/images/chicago-skyline-hazy.webp", w: 1280, h: 720, y0: 0, waterY: 398.5, sx: 1, dx: 0 }
   };
   var chiImg = { clear: null, hazy: null };
   var chiUi = null, chiFold = null;
@@ -124,65 +124,6 @@
     g.fill();
   }
 
-  // Side gaps beside the narrowed hazy rendering: for each row, the average colour of a
-  // narrow strip at its left / right edge, so the sky and lake carry on to the panel edge
-  // without streaks.
-  var chiEdgeCache = null;
-  function chiEdges(im) {
-    if (chiEdgeCache) return chiEdgeCache;
-    try {
-      var iw = im.naturalWidth, ih = im.naturalHeight, sw = 24;
-      var t = document.createElement("canvas"); t.width = iw; t.height = ih;
-      var tg = t.getContext("2d"); tg.drawImage(im, 0, 0);
-      var d = tg.getImageData(0, 0, iw, ih).data;
-      var left = [], right = [];
-      for (var y = 0; y < ih; y++) {
-        var lr = 0, lg = 0, lb = 0, rr = 0, rg = 0, rb = 0;
-        for (var x = 0; x < sw; x++) {
-          var i = (y * iw + x) * 4, j = (y * iw + iw - 1 - x) * 4;
-          lr += d[i]; lg += d[i + 1]; lb += d[i + 2];
-          rr += d[j]; rg += d[j + 1]; rb += d[j + 2];
-        }
-        left.push([lr / sw, lg / sw, lb / sw]);
-        right.push([rr / sw, rg / sw, rb / sw]);
-      }
-      // smooth down the rows so waves do not turn into horizontal bands at the sides
-      function smooth(arr) {
-        var out = [], rad = 14;
-        for (var y = 0; y < ih; y++) {
-          var s0 = 0, s1 = 0, s2 = 0, n = 0;
-          for (var yy = Math.max(0, y - rad); yy <= Math.min(ih - 1, y + rad); yy++) { s0 += arr[yy][0]; s1 += arr[yy][1]; s2 += arr[yy][2]; n++; }
-          out.push("rgb(" + Math.round(s0 / n) + "," + Math.round(s1 / n) + "," + Math.round(s2 / n) + ")");
-        }
-        return out;
-      }
-      chiEdgeCache = { left: smooth(left), right: smooth(right) };
-    } catch (e) { return null; }
-    return chiEdgeCache;
-  }
-  function chiSideFill(g, im, dx, dw, W, top, dh, y0, y1) {
-    var E = chiEdges(im);
-    if (!E) return;
-    var ih = im.naturalHeight, n = ih;
-    var ya = Math.max(y0, top), yb = Math.min(y1, top + dh);
-    // rows above the image top and below its bottom use the first / last row colour
-    if (top > y0) {
-      if (dx > 0) { g.fillStyle = E.left[0]; g.fillRect(0, y0, dx + 1, top - y0 + 1); }
-      if (dx + dw < W) { g.fillStyle = E.right[0]; g.fillRect(dx + dw - 1, y0, W - (dx + dw) + 1, top - y0 + 1); }
-    }
-    if (top + dh < y1) {
-      if (dx > 0) { g.fillStyle = E.left[n - 1]; g.fillRect(0, top + dh - 1, dx + 1, y1 - (top + dh) + 1); }
-      if (dx + dw < W) { g.fillStyle = E.right[n - 1]; g.fillRect(dx + dw - 1, top + dh - 1, W - (dx + dw) + 1, y1 - (top + dh) + 1); }
-    }
-    for (var y = Math.floor(ya); y < yb; y += 1) {
-      var r0 = Math.max(0, Math.min(n - 1, Math.floor((y - top) / dh * ih)));
-      var r1 = Math.max(0, Math.min(n - 1, Math.floor((y + 1 - top) / dh * ih)));
-      var hgt = Math.min(yb, y + 1) - y + 0.5;
-      if (dx > 0) { g.fillStyle = E.left[Math.round((r0 + r1) / 2)]; g.fillRect(0, y, dx + 1, hgt); }
-      if (dx + dw < W) { g.fillStyle = E.right[Math.round((r0 + r1) / 2)]; g.fillRect(dx + dw - 1, y, W - (dx + dw) + 1, hgt); }
-    }
-  }
-
   // One view panel. globe = true: the skyline is sunk by the sight line height and cut at the waterline.
   function chiView(o, globe, drop, len, k) {
     o.fit();
@@ -218,7 +159,6 @@
       if (top > 0) { g.fillStyle = key === "hazy" ? "#d6d9e4" : "#c5c4c8"; g.fillRect(0, 0, W, top + 1); }
       // sky and skyline, sunk by the hidden amount, cut at the waterline
       g.save(); g.beginPath(); g.rect(0, 0, W, hz + 0.5); g.clip();
-      if (key === "hazy" && (dx > 0 || dx + dw < W)) chiSideFill(g, im, dx, dw, W, top + sink, dh, 0, hz + 1);
       g.drawImage(im, dx, top + sink, dw, dh);
       if (top + sink > 0) {
         // fill above the shifted photo with its sky colour (a stretched strip made streaks)
@@ -228,7 +168,6 @@
       g.restore();
       // the lake in front, from the photo, unshifted
       g.save(); g.beginPath(); g.rect(0, hz, W, H - hz); g.clip();
-      if (key === "hazy" && (dx > 0 || dx + dw < W)) chiSideFill(g, im, dx, dw, W, top, dh, hz, H);
       g.drawImage(im, dx, top, dw, dh);
       if (top + dh < H) {
         var strip = Math.max(2, Math.round(im.naturalHeight * 0.04));
