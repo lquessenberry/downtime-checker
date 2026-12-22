@@ -1,6 +1,6 @@
 /* sdr-mesh.app opening splash (GS-228).
- * Will's approved sdr-mesh-splash-v3 video (18.3 s, with its orchestral soundtrack).
- * Autoplay starts MUTED so browsers allow it; the SOUND button turns the soundtrack on.
+ * Will's approved sdr-mesh-splash-v3 video (18.3 s, silent: the audio track was removed at
+ * Will's request, Dec 22 2026). It plays muted, with no sound and no sound toggle.
  * The SKIP button or Esc ends it, and it fades into the site when the video finishes.
  * Shown once per browser session; ?splash=1 forces it, ?splash=0 turns it off.
  * If autoplay is blocked or the video fails, the end image is shown for about 2.5 s instead.
@@ -34,10 +34,8 @@
     "#sm-splash img{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}" +
     "#sm-splash img.sm-splash-show{opacity:1}" +
     "#sm-splash .sm-splash-skip{" + btn + "right:max(16px,env(safe-area-inset-right))}" +
-    "#sm-splash .sm-splash-sound{" + btn + "left:max(16px,env(safe-area-inset-left));border-color:rgba(90,220,140,.75)}" +
-    "#sm-splash .sm-splash-skip:hover,#sm-splash .sm-splash-skip:focus-visible," +
-    "#sm-splash .sm-splash-sound:hover,#sm-splash .sm-splash-sound:focus-visible{background:#1a232b;border-color:#d8e0e4;outline:none}" +
-    "@media (max-width:600px){#sm-splash .sm-splash-skip,#sm-splash .sm-splash-sound{font-size:12px;padding:10px 13px}}";
+    "#sm-splash .sm-splash-skip:hover,#sm-splash .sm-splash-skip:focus-visible{background:#1a232b;border-color:#d8e0e4;outline:none}" +
+    "@media (max-width:600px){#sm-splash .sm-splash-skip{font-size:12px;padding:10px 13px}}";
   var st = document.createElement("style");
   st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
@@ -65,15 +63,8 @@
   skip.className = "sm-splash-skip";
   skip.id = "sm-splash-skip";
   skip.textContent = "SKIP \u203a";
-  var sound = document.createElement("button");
-  sound.type = "button";
-  sound.className = "sm-splash-sound";
-  sound.id = "sm-splash-sound";
-  sound.setAttribute("aria-pressed", "false");
-  sound.textContent = "\ud83d\udd07 UNMUTE / SOUND";
   box.appendChild(v);
   box.appendChild(img);
-  box.appendChild(sound);
   box.appendChild(skip);
 
   function mount() {
@@ -105,21 +96,12 @@
     fellBack = true;
     mount();
     try { v.pause(); } catch (e) { /* ok */ }
-    sound.style.display = "none";
     img.classList.add("sm-splash-show");
     later(fadeOut, 2500);
   }
   function onKey(e) { if (e.key === "Escape") { e.preventDefault(); fadeOut(); } }
   document.addEventListener("keydown", onKey, true);
   skip.addEventListener("click", function (e) { e.stopPropagation(); fadeOut(); });
-  sound.addEventListener("click", function (e) {
-    e.stopPropagation();
-    var on = v.muted;
-    v.muted = !on;
-    if (on) { v.volume = 1; try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (er) { /* ok */ } }
-    sound.setAttribute("aria-pressed", on ? "true" : "false");
-    sound.textContent = on ? "\ud83d\udd0a SOUND ON" : "\ud83d\udd07 UNMUTE / SOUND";
-  });
   v.addEventListener("ended", fadeOut);
   v.addEventListener("error", function (e) { if (e.target !== v) return; if (!started) showImage(); else fadeOut(); }, true);
   var started = false;
