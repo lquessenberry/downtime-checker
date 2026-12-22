@@ -1,4 +1,4 @@
-/* SDR Workbench · Scan Bank (GS-229).
+/* SDR Workbench · Scan Bank (GS-229 / GS-232 perf).
  *
  * Adds one-click "+ SCAN" buttons to every WORLD FREQS result row and "ADD ALL TO SCAN" /
  * "SCAN BANK (N)" to the results bar. Saved channels live in localStorage and show in a
@@ -15,7 +15,7 @@
   const PANES = ["freqs", "tuner", "spectrum"];
   const TUNER_MODES = ["WFM", "NFM", "AM", "USB", "LSB"];
 
-  const sb = { items: [], dwell: 1, scanning: false, idx: -1, timer: 0, holdStart: 0, holding: false, note: "", loaded: false, open: {} };
+  const sb = { items: [], dwell: 1, scanning: false, idx: -1, timer: 0, runId: 0, holdStart: 0, holding: false, note: "", loaded: false, listVer: 0, open: {} };
 
   const host = () => root.GsaSdrScanHost || null;
   const wb = () => { const h = host(); return h ? h.workbench() : document.getElementById("sdr-workbench"); };
@@ -33,6 +33,7 @@
       if (!raw) return;
       const d = JSON.parse(raw);
       const seen = new Set();
+      sb.items = [];
       for (const it of (d && Array.isArray(d.items) ? d.items : [])) {
         const mhz = Number(it && it.mhz);
         if (!Number.isFinite(mhz) || mhz <= 0) continue;
@@ -43,6 +44,7 @@
         sb.items.push(c);
       }
       if (d && DWELLS.includes(Number(d.dwell))) sb.dwell = Number(d.dwell);
+      sb.listVer += 1;
     } catch (e) { /* corrupt or blocked storage: start empty */ }
   }
   function save() {
@@ -56,15 +58,19 @@
   }
   function findIdx(c) { const k = keyOf(c); return sb.items.findIndex((x) => keyOf(x) === k); }
   function has(r) { load(); return findIdx(fromRow(r)) >= 0; }
-  function add(r) {
+  function add(r, skipSave) {
     load();
     const c = fromRow(r);
     if (!Number.isFinite(c.mhz) || c.mhz <= 0 || findIdx(c) >= 0) return false;
-    sb.items.push(c); save(); return true;
+    sb.items.push(c);
+    sb.listVer += 1;
+    if (!skipSave) save();
+    return true;
   }
   function removeAt(i) {
     if (i < 0 || i >= sb.items.length) return;
     sb.items.splice(i, 1);
+    sb.listVer += 1;
     if (sb.scanning) {
       if (!sb.items.length) stop("Scan Bank is empty.");
       else if (i < sb.idx) sb.idx -= 1;
@@ -81,8 +87,17 @@
   function addAll(rows) {
     load();
     const list = (rows || []).slice(0, BULK_CAP);
+    const seen = new Set(sb.items.map(keyOf));
     let added = 0, dup = 0;
-    for (const r of list) { if (add(r)) added += 1; else dup += 1; }
+    for (const r of list) {
+      const c = fromRow(r);
+      const k = keyOf(c);
+      if (!Number.isFinite(c.mhz) || c.mhz <= 0 || seen.has(k)) { dup += 1; continue; }
+      seen.add(k);
+      sb.items.push(c);
+      added += 1;
+    }
+    if (added) { sb.listVer += 1; save(); }
     let note = "Added " + plural(added, "frequency").replace("frequencys", "frequencies") + " to Scan Bank";
     if (dup) note += " (" + dup + " already saved)";
     if ((rows || []).length > BULK_CAP) note += " · first " + BULK_CAP + " of " + rows.length + " shown results; narrow the filters or add the rest by row";
@@ -98,42 +113,49 @@
   }
   function tuneChan(c) {
     const h = host();
-    if (h && h.tune) h.tune(Math.round(c.mhz * 1e6), c.tune);
+    if (!h || !h.tune) return Promise.resolve();
+    try { return Promise.resolve(h.tune(Math.round(c.mhz * 1e6), c.tune)).catch(() => {}); }
+    catch (e) { return Promise.resolve(); }
   }
-  function step() {
+  async function step(runId) {
     clearTimeout(sb.timer);
-    if (!sb.scanning) return;
+    if (!sb.scanning || runId !== sb.runId) return;
     if (!sb.items.length) { stop("Scan Bank is empty."); return; }
     const h = host();
     const now = Date.now();
     if (sb.holding) {
       const active = h && h.signalActive && h.signalActive();
-      if (active && now - sb.holdStart < HOLD_MAX_MS) { sb.timer = setTimeout(step, 500); return; }
+      if (active && now - sb.holdStart < HOLD_MAX_MS) { sb.timer = setTimeout(() => step(runId), 500); return; }
       sb.holding = false;
     } else if (h && h.signalActive && h.signalActive() && sb.idx >= 0) {
-      sb.holding = true; sb.holdStart = now; renderAll(); sb.timer = setTimeout(step, 500); return;
+      sb.holding = true; sb.holdStart = now; updateLiveUI(); sb.timer = setTimeout(() => step(runId), 500); return;
     }
     sb.idx = (sb.idx + 1) % sb.items.length;
-    tuneChan(sb.items[sb.idx]);
-    renderAll();
-    sb.timer = setTimeout(step, Math.round(sb.dwell * 1000));
+    updateLiveUI();
+    await tuneChan(sb.items[sb.idx]);
+    if (!sb.scanning || runId !== sb.runId) return;
+    sb.timer = setTimeout(() => step(runId), Math.round(sb.dwell * 1000));
   }
   function start() {
     load();
     if (!sb.items.length) { sb.note = "Scan Bank is empty. Add frequencies with + SCAN in WORLD FREQS."; renderAll(); return; }
     const h = host();
     if (h && h.stopOtherScans) h.stopOtherScans();
+    clearTimeout(sb.timer);
+    sb.runId += 1;
     sb.scanning = true; sb.idx = -1; sb.holding = false;
     sb.note = "";
     if (h && h.log) h.log("Scan Bank: scanning " + plural(sb.items.length, "channel") + " at " + sb.dwell + " s each");
-    step();
+    renderAll();
+    step(sb.runId);
   }
   function stop(note) {
     clearTimeout(sb.timer);
+    sb.runId += 1;
     const was = sb.scanning;
     sb.scanning = false; sb.holding = false;
     if (was && note) sb.note = note;
-    renderAll();
+    updateLiveUI();
   }
 
   // ------------------------------------------------------------------ rendering
@@ -168,7 +190,7 @@
       '<h4 class="gsr-h gsr-sb-h">SCAN BANK <em data-sb-count>(' + n + ")</em></h4>" +
       '<div class="gsr-sb-banner' + (sb.scanning ? " is-on" : "") + '" data-sb-banner role="status" aria-live="polite"' + (sb.scanning ? "" : " hidden") + ">" + esc(bannerText()) + "</div>" +
       '<div class="gsr-row gsr-wrap gsr-sb-ctl">' +
-      '<button type="button" class="gsr-btn gsr-xs ' + (sb.scanning ? "gsr-warn" : "gsr-primary") + '" data-sb-act="' + (sb.scanning ? "stop" : "start") + '"' + (!n && !sb.scanning ? " disabled" : "") + ">" + (sb.scanning ? "STOP SCAN" : "START SCAN") + "</button>" +
+      '<button type="button" class="gsr-btn gsr-xs ' + (sb.scanning ? "gsr-warn" : "gsr-primary") + '" data-sb-toggle data-sb-act="' + (sb.scanning ? "stop" : "start") + '"' + (!n && !sb.scanning ? " disabled" : "") + ">" + (sb.scanning ? "STOP SCAN" : "START SCAN") + "</button>" +
       '<label class="gsr-mini gsr-sb-dwell">DWELL <select class="gsr-input" data-sb-dwell aria-label="Seconds per channel">' + DWELLS.map((d) => '<option value="' + d + '"' + (d === sb.dwell ? " selected" : "") + ">" + d.toFixed(1) + " s</option>").join("") + "</select></label>" +
       '<button type="button" class="gsr-btn gsr-xs" data-sb-act="prev"' + (n ? "" : " disabled") + ">◀ PREV</button>" +
       '<button type="button" class="gsr-btn gsr-xs" data-sb-act="next"' + (n ? "" : " disabled") + ">NEXT ▶</button>" +
@@ -176,7 +198,7 @@
       '<a class="gsr-btn gsr-xs gsr-sb-link" href="/decoder/" target="_blank" rel="noopener" data-sb-act="onair">OPEN ONAIR</a>' +
       '<button type="button" class="gsr-btn gsr-xs" data-sb-act="clear"' + (n ? "" : " disabled") + ">CLEAR ALL</button>" +
       "</div>" +
-      (!sb.scanning && sb.note ? '<p class="gsr-hint gsr-sb-note2" data-sb-note2>' + esc(sb.note) + "</p>" : "") +
+      '<p class="gsr-hint gsr-sb-note2" data-sb-note2' + (!sb.scanning && sb.note ? "" : " hidden") + ">" + esc(!sb.scanning ? sb.note : "") + "</p>" +
       list +
       '<p class="gsr-hint">START SCAN steps the Workbench tuner through these channels at the chosen dwell. With an SDR connected it also retunes the radio and holds on a channel above the squelch. COPY LIST copies "MHz  Mode  Description" lines to paste into OnAir (/decoder/).</p>' +
       "</section>";
@@ -190,22 +212,77 @@
       if (!pane) continue;
       if (p === "freqs" && !pane.querySelector("[data-freq-results]")) continue; // not built yet
       let h = pane.querySelector(':scope > [data-sb-host]');
-      if (!h) { h = document.createElement("div"); h.className = "gsr-sb-host"; h.dataset.sbHost = p; pane.appendChild(h); h.dataset.sig = ""; }
+      if (!h) { h = document.createElement("div"); h.className = "gsr-sb-host"; h.dataset.sbHost = p; pane.appendChild(h); h._listVer = -1; h._curIdx = -1; }
       else if (h !== pane.lastElementChild && p !== "freqs") pane.appendChild(h);
       out.push(h);
     }
     return out;
   }
+  // Fast O(1) in-place update for scan ticks — never rebuilds innerHTML or resets scroll.
+  function updateLiveUI(hosts) {
+    hosts = hosts || ensureHosts();
+    const cur = sb.scanning ? sb.idx : -1;
+    const bText = bannerText();
+    const showNote = !sb.scanning && Boolean(sb.note);
+    const n = sb.items.length;
+    for (const h of hosts) {
+      if (h._listVer !== sb.listVer || !h.firstElementChild) {
+        h.innerHTML = panelHtml();
+        h._listVer = sb.listVer;
+        h._curIdx = cur;
+        h._listEl = h.querySelector("[data-sb-list]");
+        h._bannerEl = h.querySelector("[data-sb-banner]");
+        h._toggleEl = h.querySelector("[data-sb-toggle]");
+        h._noteEl = h.querySelector("[data-sb-note2]");
+        h._dwellEl = h.querySelector("[data-sb-dwell]");
+        continue;
+      }
+      const bn = h._bannerEl;
+      if (bn) {
+        if (bn.hidden === sb.scanning) bn.hidden = !sb.scanning;
+        bn.classList.toggle("is-on", sb.scanning);
+        if (bn.textContent !== bText) bn.textContent = bText;
+      }
+      const tg = h._toggleEl;
+      if (tg) {
+        const wantAct = sb.scanning ? "stop" : "start";
+        if (tg.dataset.sbAct !== wantAct) {
+          tg.dataset.sbAct = wantAct;
+          tg.classList.toggle("gsr-warn", sb.scanning);
+          tg.classList.toggle("gsr-primary", !sb.scanning);
+          tg.textContent = sb.scanning ? "STOP SCAN" : "START SCAN";
+        }
+        const wantDis = !n && !sb.scanning;
+        if (tg.disabled !== wantDis) tg.disabled = wantDis;
+      }
+      const nt = h._noteEl;
+      if (nt) {
+        if (nt.hidden === showNote) nt.hidden = !showNote;
+        const txt = showNote ? sb.note : "";
+        if (nt.textContent !== txt) nt.textContent = txt;
+      }
+      const dw = h._dwellEl;
+      if (dw && Number(dw.value) !== sb.dwell) dw.value = String(sb.dwell);
+      if (h._curIdx !== cur) {
+        const listEl = h._listEl;
+        if (listEl) {
+          if (h._curIdx >= 0 && listEl.children[h._curIdx]) listEl.children[h._curIdx].classList.remove("is-cur");
+          if (cur >= 0 && listEl.children[cur]) listEl.children[cur].classList.add("is-cur");
+        }
+        h._curIdx = cur;
+      }
+    }
+  }
   function renderAll() {
     load();
     const hosts = ensureHosts();
-    const sig = JSON.stringify([sb.items, sb.dwell, sb.scanning, sb.idx, sb.holding, sb.note]);
-    for (const h of hosts) {
-      if (h.dataset.sig !== sig) { h.innerHTML = panelHtml(); h.dataset.sig = sig; }
-    }
+    updateLiveUI(hosts);
     const w = wb();
     if (!w) return;
-    for (const b of w.querySelectorAll("[data-sb-open-count], .gsr-sb-open")) b.textContent = "SCAN BANK (" + sb.items.length + ")";
+    const label = "SCAN BANK (" + sb.items.length + ")";
+    for (const b of w.querySelectorAll("[data-sb-open-count], .gsr-sb-open")) {
+      if (b.textContent !== label) b.textContent = label;
+    }
   }
   function refreshRowButtons() {
     const w = wb();
@@ -260,7 +337,7 @@
     sb.idx = sb.idx < 0 ? (dir > 0 ? 0 : sb.items.length - 1) : (sb.idx + dir + sb.items.length) % sb.items.length;
     tuneChan(sb.items[sb.idx]);
     sb.note = "Tuned " + (sb.idx + 1) + "/" + sb.items.length + " · " + chanText(sb.items[sb.idx]);
-    changed();
+    updateLiveUI();
   }
 
   // Returns true when the click was handled.
@@ -276,7 +353,7 @@
     const rm = t.closest("[data-sb-rm]");
     if (rm) { removeAt(Number(rm.dataset.sbRm)); sb.note = "Removed 1 channel · " + plural(sb.items.length, "channel") + " left."; changed(); return true; }
     const tn = t.closest("[data-sb-tune]");
-    if (tn) { const i = Number(tn.dataset.sbTune); const c = sb.items[i]; if (c) { if (sb.scanning) stop(); sb.idx = i; tuneChan(c); sb.note = "Tuned " + chanText(c); changed(); } return true; }
+    if (tn) { const i = Number(tn.dataset.sbTune); const c = sb.items[i]; if (c) { if (sb.scanning) stop(); sb.idx = i; tuneChan(c); sb.note = "Tuned " + chanText(c); updateLiveUI(); } return true; }
     const act = t.closest("[data-sb-act]");
     if (!act) return false;
     const a = act.dataset.sbAct;
@@ -288,14 +365,14 @@
     if (a === "prev") { manualStep(-1); return true; }
     if (a === "next") { manualStep(1); return true; }
     if (a === "copy") { copyText(listText(), act); return true; }
-    if (a === "clear") { stop(); sb.items = []; sb.idx = -1; save(); sb.note = "Scan Bank cleared."; changed(); return true; }
+    if (a === "clear") { stop(); sb.items = []; sb.idx = -1; sb.listVer += 1; save(); sb.note = "Scan Bank cleared."; changed(); return true; }
     return true;
   }
   function onChange(t) {
     if (!t || !t.matches || !t.matches("[data-sb-dwell]")) return false;
     const d = Number(t.value);
     if (DWELLS.includes(d)) { sb.dwell = d; save(); }
-    changed();
+    updateLiveUI();
     return true;
   }
 

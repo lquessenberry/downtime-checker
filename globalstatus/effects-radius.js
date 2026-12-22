@@ -1777,6 +1777,8 @@ function formatYield(kt) {
       detonate(job);
       return job;
     }
+    preloadGif();
+    getSound("blast");
     var alarm = getSound("alarm");
     // Already failed to load (for example a 404): do not wait for it.
     if (!alarm || alarm.error || alarm.networkState === 3) {
@@ -1963,9 +1965,7 @@ function formatYield(kt) {
       chip.addEventListener("click", function () { setMuted(!isMuted()); });
       updateSoundChip();
     }
-    getSound("alarm");
-    getSound("blast");
-    preloadGif();
+    // Lazy-loaded on first launch so initial page load doesn't eagerly download 750 KB of nuke audio/GIF.
     document.addEventListener("keydown", function (event) {
       if (event.key !== "Escape" && event.key !== "Esc") return;
       if (launch) {
