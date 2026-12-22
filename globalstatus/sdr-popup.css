@@ -339,3 +339,35 @@
 @media (max-width: 800px) {
   .gsr-tx-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Scan Bank (GS-229) */
+.gsr-freq-foot { flex-wrap: wrap; }
+.gsr-btn.gsr-sb-add.is-in, .gsr-wb .gsr-btn.gsr-sb-add.is-in { border-color: #22c55e; color: #bbf7d0; background: rgba(34, 197, 94, 0.18); }
+.gsr-sb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 8px; min-width: 0; }
+.gsr-sb-bar .gsr-btn { width: auto; }
+.gsr-btn.gsr-sb-bulk, .gsr-wb .gsr-btn.gsr-sb-bulk { border-color: rgba(34, 197, 94, 0.6); color: #bbf7d0; background: rgba(34, 197, 94, 0.1); }
+.gsr-btn.gsr-sb-open, .gsr-wb .gsr-btn.gsr-sb-open { border-color: rgba(56, 189, 248, 0.6); color: #bae6fd; }
+.gsr-sb-note { flex: 1 1 100%; font-size: 10.5px; color: #86efac; line-height: 1.35; overflow-wrap: anywhere; }
+.gsr-sb-host { margin-top: 14px; min-width: 0; }
+.gsr-sb { border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 6px; padding: 8px 10px 10px; background: rgba(15, 23, 34, 0.75); min-width: 0; transition: box-shadow 0.3s; }
+.gsr-sb.is-flash { box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.7); }
+.gsr-sb-h { margin-top: 0; }
+.gsr-sb-h em { font-style: normal; color: #86efac; }
+.gsr-sb-banner { margin: 4px 0 8px; padding: 6px 8px; border-radius: 4px; font-size: 11.5px; line-height: 1.4; color: #dcfce7; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.45); overflow-wrap: anywhere; }
+.gsr-sb-banner.is-on::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: gsr-sb-pulse 1s infinite; vertical-align: middle; }
+@keyframes gsr-sb-pulse { 50% { opacity: 0.3; } }
+.gsr-sb-ctl { gap: 6px; align-items: center; flex-wrap: wrap; }
+.gsr-sb-ctl .gsr-btn { width: auto; }
+.gsr-sb-dwell { display: inline-flex; align-items: center; gap: 4px; }
+.gsr-sb-dwell select { width: auto; }
+.gsr-sb-link { text-decoration: none; }
+.gsr-sb-note2 { color: #86efac; }
+.gsr-sb-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; max-height: 320px; overflow-y: auto; }
+.gsr-sb-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 5px 7px; background: #0b1117; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 4px; min-width: 0; }
+.gsr-sb-item.is-cur { border-color: #22c55e; background: rgba(34, 197, 94, 0.12); }
+.gsr-sb-mhz { color: #e2e8f0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.gsr-sb-mhz::after { content: " MHz"; font-size: 9.5px; color: #94a3b8; font-weight: 500; }
+.gsr-sb-desc { flex: 1 1 140px; min-width: 0; font-size: 11px; color: #cbd5e1; overflow-wrap: anywhere; }
+.gsr-sb-acts { display: inline-flex; gap: 4px; margin-left: auto; }
+.gsr-sb-acts .gsr-btn { width: auto; }
+.gsr-btn.gsr-sb-x, .gsr-wb .gsr-btn.gsr-sb-x { font-size: 14px; line-height: 1; padding: 2px 8px; }
