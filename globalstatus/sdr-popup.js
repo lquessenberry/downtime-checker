@@ -904,7 +904,7 @@
   }
 
   // ------------------------------------------------------------------ workbench
-  const TABS = [["tuner", "TUNER & WATERFALL"], ["share", "SHARE FEEDS"], ["decoder", "ONAIR DECODER"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
+  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "ZIP FREQS"], ["share", "SHARE FEEDS"], ["decoder", "ONAIR DECODER"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
   function buildWorkbench() {
     if (st.wb) return st.wb;
     const host = document.querySelector(".stage") || document.body;
@@ -931,7 +931,8 @@
       `<label><span>GAIN <b data-gsr-gv></b></span><input type="range" min="0" max="100" step="1" data-gsr-gain></label></div>` +
       `<div class="gsr-row"><button type="button" class="gsr-btn" data-gsr="mute" aria-pressed="true">AUDIO MUTED</button><button type="button" class="gsr-btn" data-gsr="scan" aria-pressed="false">SCAN</button><span class="gsr-meter"><i data-gsr-meter></i></span><span class="gsr-level" data-gsr-level>—</span></div>` +
       `<p class="gsr-hint" data-gsr-bandhint></p></div>` +
-      `<div class="gsr-pane" data-gsr-pane="share" hidden></div>` +
+      `<div class="gsr-pane" data-gsr-pane="freqs" hidden></div>
+      <div class="gsr-pane" data-gsr-pane="share" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="decoder" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="mesh" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="gchat" hidden></div>` +
@@ -986,6 +987,7 @@
     if (!st.wb || !st.wbOpen) return;
     renderWorkbenchHead();
     if (st.tab === "tuner") renderTuner();
+    else if (st.tab === "freqs") renderFreqs();
     else if (st.tab === "share") renderShareTab();
     else if (st.tab === "decoder") renderDecoderTab();
     else if (st.tab === "mesh") renderMeshTab();
@@ -1111,6 +1113,7 @@
   }
   function onWbClick(e) {
     const t = e.target;
+    if (st.tab === "freqs" && t.closest('[data-gsr-pane="freqs"]') && onFreqClick(t)) return;
     const tab = t.closest("[data-gsr-tab]");
     if (tab) { showTab(tab.dataset.gsrTab); return; }
     const pre = t.closest("[data-gsr-preset]");
@@ -1154,6 +1157,7 @@
     else if (t.matches("[data-gsr-gain]")) { st.gain = Number(t.value); if (st.dev && st.dev.airGain) { st.airGainTouched = true; st.dev.airGain = false; } st.wb.querySelector("[data-gsr-gv]").textContent = st.gain + "%"; clearTimeout(st.gainTimer); st.gainTimer = setTimeout(applyGain, 120); }
     else if (t.matches("[data-gsr-pagerfilter]")) { st.pagerFilter = t.value; renderPagers(true); }
     else if (t.matches("[data-mesh-chat-text]")) { st.mesh.chat.text = t.value; meshChatMeta(); }
+    else if (t.matches("[data-freq-q]")) { fq.q = t.value; fq.shown = 150; freqApply(); renderFreqs(); }
   }
   async function applyGain() { if (st.dev) { await serial(() => st.dev.setGain(st.gain)).catch(() => {}); renderTuner(); render(); } }
   function onWbChange(e) {
@@ -1161,6 +1165,7 @@
     if (t.matches("[data-gsr-freq]")) { const v = parseFloat(String(t.value).replace(",", ".")); if (Number.isFinite(v) && v > 0) tune(Math.round(v * 1e6)); else renderTuner(); }
     else if (t.matches("[data-gsr-step]")) st.step = Number(t.value);
     else if (t.matches("[data-mesh-chat-to]")) st.mesh.chat.to = t.value;
+    else if (st.tab === "freqs") onFreqChange(t);
   }
   // SCAN: step through the presets (not 1090), holding while the signal is above squelch.
   function scanStep(first) {
@@ -1352,6 +1357,216 @@
       `<div class="gsr-row gsr-wrap"><button type="button" class="gsr-btn" data-gsr="tv-scan" aria-pressed="${st.scan && st.scanGroup === "tv" ? "true" : "false"}" ${dis}>${st.scan && st.scanGroup === "tv" ? "STOP TV SCAN" : "SCAN UHF TV 14-36"}</button></div>` +
       `<div class="gsr-list">${tv ? tableHtml(["CH", "PILOT MHZ", "PILOT", "PLATEAU", "LAST"], tv) : `<p class="gsr-empty">Scan to find ATSC TV stations by their pilot tone.</p>`}</div>` +
       `<p class="gsr-hint">EOT/HOT is decoded (BCH checked). LTE carriers are found by their primary sync signal, and alerts are read from broadcast frames. TV stations are found by their pilot, not demodulated. Receive only.</p>`;
+  }
+  // ------------------------------------------------------------------ ZIP FREQS tab (GS-225)
+  // Local scanner frequencies by US ZIP code, from the Uniden MasterHpdb scanner database
+  // (layers-data/sdr-freqs/<STATE>.json, one file per state) with GeoNames postal-code
+  // coordinates (layers-data/sdr-freqs/zipN.json). Works with or without a radio connected.
+  const FREQ_BASE = "/layers-data/sdr-freqs/";
+  const FREQ_V = "zf1";
+  const FREQ_CATS = [["police", "POLICE"], ["fire", "FIRE"], ["ems", "EMS"], ["works", "PUBLIC WORKS"], ["air", "AVIATION"], ["rail", "RAIL"], ["ham", "HAM"], ["wx", "WEATHER"], ["trunk", "TRUNKED"], ["other", "OTHER"]];
+  const FREQ_SVC_CAT = { 1: "multi", 2: "police", 3: "fire", 4: "ems", 6: "multi", 7: "police", 8: "fire", 9: "ems", 14: "works", 22: "multi", 23: "police", 24: "fire", 25: "ems" };
+  const FREQ_CAT_LABEL = { police: "Police", fire: "Fire", ems: "EMS", multi: "Public safety", works: "Public works", air: "Aviation", rail: "Rail", ham: "Ham", wx: "Weather", trunk: "Trunked", other: "Other" };
+  const fq = { zip: "", radius: 25, cat: "all", q: "", status: "", busy: false, place: null, rows: [], shown: 150, files: new Map(), built: false, tgOpen: new Set(), sort: "dist" };
+  function freqCat(svc, text) {
+    const t = String(text || "").toLowerCase();
+    if (/\b(noaa|nws|weather)\b/.test(t)) return "wx";
+    if (/\b(railroad|railway|rail|bnsf|amtrak|csx)\b|union pacific|norfolk southern/.test(t)) return "rail";
+    if (/\b(ham|amateur|ares|races)\b/.test(t)) return "ham";
+    if (/\b(airport|unicom|ctaf|atis|aviation|aircraft|approach|air to ground|air-to-ground|flight following)\b/.test(t)) return "air";
+    return FREQ_SVC_CAT[svc] || "other";
+  }
+  function freqMiles(a, b, c, d) {
+    const R = 3958.8, p1 = a * Math.PI / 180, p2 = c * Math.PI / 180;
+    const dp = p2 - p1, dl = (d - b) * Math.PI / 180;
+    const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function freqFile(name) {
+    if (!fq.files.has(name)) {
+      fq.files.set(name, fetch(FREQ_BASE + name + "?v=" + FREQ_V, { cache: "force-cache" }).then((r) => { if (!r.ok) throw new Error(name + " " + r.status); return r.json(); }).catch((e) => { fq.files.delete(name); throw e; }));
+    }
+    return fq.files.get(name);
+  }
+  function freqTone(t) {
+    if (!t) return "";
+    if (/^NAC /.test(t)) return t;
+    if (/^D/.test(t)) return "DPL " + t.slice(1);
+    return "PL " + t;
+  }
+  function freqFmt(m) { return Number(m).toFixed(4).replace(/0$/, ""); }
+  function freqCollect(data, place, radius, out, nat) {
+    const lat = place[1], lon = place[2];
+    for (const g of data.c || []) {
+      const d = nat ? 0 : freqMiles(lat, lon, g[0], g[1]);
+      const range = Number(g[2]) || 0;
+      if (!nat && d > radius && d > range) continue;
+      const gname = g[3] || "", sys = g[4] || "", cty = g[5] || "";
+      for (const f of g[6] || []) {
+        const desc = f[4] || "";
+        const trunkIn = f[1] === "AUTO";
+        let mode = trunkIn ? "NFM" : f[1];
+        let label = trunkIn ? "TRUNK" : f[1];
+        if (!trunkIn && /p25/i.test(desc + " " + gname)) label = "P25";
+        else if (/\bdmr\b/i.test(desc)) label = label + " · DMR";
+        else if (/nxdn/i.test(desc)) label = label + " · NXDN";
+        const cat = trunkIn ? "trunk" : freqCat(f[3], desc + " " + gname);
+        out.push({ mhz: f[0], mode, label, tone: freqTone(f[2]), agency: gname || sys, sys: sys && sys !== gname ? sys : "", cty, desc: desc || (trunkIn ? "Trunked system channel" : ""), dist: d, cat, trunk: trunkIn, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM" });
+      }
+    }
+    for (const s of data.t || []) {
+      const d = nat ? 0 : freqMiles(lat, lon, s[0], s[1]);
+      const range = Number(s[2]) || 0;
+      if (!nat && d > radius && d > range) continue;
+      const tgs = (data.g && data.g[String(s[6])]) || [];
+      const cats = new Set();
+      for (const tg of tgs) cats.add(freqCat(tg[2], tg[1]));
+      for (const m of s[7] || []) {
+        out.push({ mhz: m, mode: "NFM", label: s[5] || "TRUNK", tone: "", agency: s[4] || "", sys: "", cty: "", desc: "Trunked site: " + (s[3] || ""), dist: d, cat: "trunk", trunk: true, nat: Boolean(nat), tune: "NFM", tgs, cats, sysId: s[6] });
+      }
+    }
+  }
+  async function freqLookupZip(zip) {
+    zip = String(zip || "").trim();
+    if (!/^\d{5}$/.test(zip)) { fq.status = "Enter a 5-digit US ZIP code."; fq.rows = []; fq.place = null; renderFreqs(); return; }
+    fq.zip = zip; fq.busy = true; fq.status = "Loading frequencies for " + zip + "…"; fq.shown = 150; fq.tgOpen.clear();
+    renderFreqs();
+    try {
+      const zt = await freqFile("zip" + zip[0] + ".json");
+      const place = zt.zips && zt.zips[zip];
+      if (!place) { fq.status = "ZIP " + zip + " was not found. Check the ZIP code and try again."; fq.rows = []; fq.place = null; fq.all = null; fq.busy = false; renderFreqs(); return; }
+      const states = [place[0]];
+      const nb = place[5] || "";
+      for (let i = 0; i + 1 < nb.length; i += 2) states.push(nb.slice(i, i + 2));
+      const loaded = await Promise.all(states.map((s) => freqFile(s + ".json").catch(() => null)));
+      const nat = await freqFile("US.json").catch(() => null);
+      const out = [];
+      loaded.forEach((d) => { if (d) freqCollect(d, place, fq.radius, out, false); });
+      if (nat) freqCollect(nat, place, fq.radius, out, true);
+      fq.place = place;
+      fq.all = out;
+      fq.busy = false;
+      freqApply();
+      fq.scrollNext = true;
+    } catch (e) {
+      fq.busy = false; fq.status = "Could not load the frequency data. Check your connection and try again.";
+    }
+    renderFreqs();
+  }
+  function freqApply() {
+    if (!fq.place || !fq.all) return;
+    const q = fq.q.trim().toLowerCase();
+    let rows = fq.all.filter((r) => {
+      if (fq.cat !== "all") {
+        if (fq.cat === "trunk") { if (!r.trunk) return false; }
+        else if (r.trunk && r.cats) { if (!r.cats.has(fq.cat) && !(fq.cat === "other" && !r.cats.size)) return false; }
+        else if (r.cat !== fq.cat && !(["police", "fire", "ems"].includes(fq.cat) && r.cat === "multi")) return false;
+      }
+      if (q && !(String(r.mhz).includes(q) || (r.agency + " " + r.desc + " " + r.sys + " " + r.cty).toLowerCase().includes(q))) return false;
+      return true;
+    });
+    rows.sort((a, b) => (a.nat - b.nat) || (a.dist - b.dist) || (a.mhz - b.mhz));
+    const seen = new Set();
+    rows = rows.filter((r) => { const k = r.mhz + "|" + r.desc + "|" + r.agency; if (seen.has(k)) return false; seen.add(k); return true; });
+    if (fq.sort === "freq") rows.sort((a, b) => (a.nat - b.nat) || (a.mhz - b.mhz));
+    fq.rows = rows;
+    const p = fq.place;
+    fq.status = rows.length + " frequenc" + (rows.length === 1 ? "y" : "ies") + " for " + fq.zip + " · " + p[3] + ", " + p[0] + (p[4] ? " (" + p[4] + " County)" : "") + " · within " + fq.radius + " mi";
+  }
+  async function freqRelook() {
+    if (fq.zip && fq.place) await freqLookupZip(fq.zip);
+  }
+  function freqUseLocation() {
+    const known = receiver();
+    const done = async (lat, lon) => {
+      fq.status = "Finding the nearest ZIP code…"; renderFreqs();
+      try {
+        const parts = await Promise.all("0123456789".split("").map((n) => freqFile("zip" + n + ".json")));
+        let best = null, bd = Infinity;
+        for (const p of parts) for (const [z, v] of Object.entries(p.zips || {})) { const d = freqMiles(lat, lon, v[1], v[2]); if (d < bd) { bd = d; best = z; } }
+        if (!best) throw new Error("no zip");
+        const inp = st.wb && st.wb.querySelector("[data-freq-zip]"); if (inp) inp.value = best;
+        await freqLookupZip(best);
+      } catch (e) { fq.status = "Could not look up your location."; renderFreqs(); }
+    };
+    if (known) { done(known.lat, known.lon); return; }
+    if (!navigator.geolocation) { fq.status = "Location is not available in this browser. Type a ZIP code instead."; renderFreqs(); return; }
+    fq.status = "Waiting for location permission…"; renderFreqs();
+    navigator.geolocation.getCurrentPosition((pos) => done(pos.coords.latitude, pos.coords.longitude), () => { fq.status = "Location was not shared. Type a ZIP code instead."; renderFreqs(); }, { timeout: 15000, maximumAge: 600000 });
+  }
+  function freqCopy(text, btn) {
+    const ok = () => { if (btn) { const old = btn.textContent; btn.textContent = "COPIED"; setTimeout(() => { btn.textContent = old; }, 1200); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, () => freqCopyFallback(text, ok));
+    else freqCopyFallback(text, ok);
+  }
+  function freqCopyFallback(text, ok) {
+    try { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); ok(); } catch (e) { /* ignore */ }
+  }
+  function freqRowHtml(r, i) {
+    const dist = r.nat ? "Nationwide" : (r.dist < 10 ? r.dist.toFixed(1) : Math.round(r.dist)) + " mi";
+    const catLabel = FREQ_CAT_LABEL[r.cat] || "";
+    const meta = [r.desc, r.agency && r.desc !== r.agency ? r.agency : "", r.sys].filter(Boolean).map(esc).join(" · ");
+    let tg = "";
+    if (r.tgs && r.tgs.length) {
+      const key = String(r.sysId) + "|" + r.mhz;
+      const open = fq.tgOpen.has(key);
+      tg = '<button type="button" class="gsr-freq-tgbtn" data-freq-tg="' + esc(key) + '" aria-expanded="' + open + '">' + (open ? "HIDE" : "SHOW") + " " + r.tgs.length + " TALKGROUPS</button>";
+      if (open) tg += '<ul class="gsr-freq-tgs">' + r.tgs.slice(0, 400).map((t) => "<li><b>" + esc(t[0]) + "</b> " + esc(t[1]) + (t[3] ? " <em>(digital)</em>" : "") + "</li>").join("") + (r.tgs.length > 400 ? "<li>… " + (r.tgs.length - 400) + " more</li>" : "") + "</ul>";
+    }
+    return '<div class="gsr-freq-row' + (r.trunk ? " is-trunk" : "") + '" data-freq-row="' + i + '">' +
+      '<div class="gsr-freq-main"><b class="gsr-freq-mhz">' + esc(freqFmt(r.mhz)) + '</b><span class="gsr-freq-mode">' + esc(r.label) + "</span>" + (r.tone ? '<span class="gsr-freq-tone">' + esc(r.tone) + "</span>" : "") + '<span class="gsr-freq-dist">' + esc(dist) + "</span></div>" +
+      '<div class="gsr-freq-desc">' + (meta || '<span class="gsr-freq-muted">No description</span>') + "</div>" +
+      '<div class="gsr-freq-foot"><span class="gsr-freq-cat">' + esc(catLabel) + (r.cty ? " · " + esc(r.cty) + " County" : "") + "</span>" +
+      '<button type="button" class="gsr-btn gsr-xs" data-freq-tune="' + i + '">TUNE</button><button type="button" class="gsr-btn gsr-xs" data-freq-copy="' + i + '">COPY</button></div>' + tg + "</div>";
+  }
+  function renderFreqs() {
+    if (!st.wb) return;
+    const pane = st.wb.querySelector('[data-gsr-pane="freqs"]');
+    if (!pane) return;
+    if (!fq.built) {
+      pane.innerHTML =
+        '<form class="gsr-freq-form" data-freq-form autocomplete="off">' +
+        '<label class="gsr-freq-zip"><span>ZIP CODE</span><input class="gsr-input" data-freq-zip inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="e.g. 72401" aria-label="US ZIP code"></label>' +
+        '<button type="submit" class="gsr-btn gsr-primary gsr-freq-find">FIND</button>' +
+        '<button type="button" class="gsr-btn gsr-freq-loc" data-freq-loc>USE MY LOCATION</button></form>' +
+        '<div class="gsr-freq-opts"><label class="gsr-mini">RADIUS <select class="gsr-input" data-freq-radius aria-label="Search radius">' + [10, 25, 50, 100].map((n) => '<option value="' + n + '"' + (n === fq.radius ? " selected" : "") + ">" + n + " mi</option>").join("") + "</select></label>" +
+        '<label class="gsr-mini">SORT <select class="gsr-input" data-freq-sort aria-label="Sort"><option value="dist">NEAREST</option><option value="freq">FREQUENCY</option></select></label>' +
+        '<input class="gsr-input gsr-freq-q" data-freq-q type="search" placeholder="Filter by name or MHz" aria-label="Filter results"></div>' +
+        '<div class="gsr-chips gsr-freq-cats" data-freq-cats><button type="button" class="gsr-chip on" data-freq-cat="all">ALL</button>' + FREQ_CATS.map(([id, l]) => '<button type="button" class="gsr-chip" data-freq-cat="' + id + '">' + l + "</button>").join("") + "</div>" +
+        '<p class="gsr-hint gsr-freq-status" data-freq-status></p><div class="gsr-freq-results" data-freq-results></div>' +
+        '<p class="gsr-freq-credit">Scanner frequencies: Uniden MasterHPDB (updated Dec 20, 2026). ZIP locations: <a class="gsr-dec-link" href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). TUNE sets this Workbench tuner. COPY copies the frequency in MHz for pasting into the OnAir Decoder tab.</p>';
+      fq.built = true;
+      pane.querySelector("[data-freq-form]").addEventListener("submit", (e) => { e.preventDefault(); freqLookupZip(pane.querySelector("[data-freq-zip]").value); });
+    }
+    const stat = pane.querySelector("[data-freq-status]");
+    stat.textContent = fq.status || "Type a US ZIP code to see local police, fire, EMS, public works and trunked system frequencies. No radio needed to browse.";
+    for (const b of pane.querySelectorAll("[data-freq-cat]")) b.classList.toggle("on", b.dataset.freqCat === fq.cat);
+    const res = pane.querySelector("[data-freq-results]");
+    if (fq.busy) { res.innerHTML = ""; return; }
+    if (!fq.rows.length) { res.innerHTML = fq.place ? '<p class="gsr-empty">No frequencies match these filters. Try a bigger radius or ALL.</p>' : ""; return; }
+    const list = fq.rows.slice(0, fq.shown);
+    res.innerHTML = list.map((r, i) => freqRowHtml(r, i)).join("") + (fq.rows.length > fq.shown ? '<button type="button" class="gsr-btn gsr-wide" data-freq-more>SHOW MORE (' + (fq.rows.length - fq.shown) + " left)</button>" : "");
+    if (fq.scrollNext) { fq.scrollNext = false; setTimeout(() => { const s2 = pane.querySelector("[data-freq-status]"); if (s2 && s2.scrollIntoView && root.matchMedia && root.matchMedia("(max-width: 800px)").matches) s2.scrollIntoView({ block: "start", behavior: "smooth" }); }, 30); }
+  }
+  function onFreqClick(t) {
+    const loc = t.closest("[data-freq-loc]"); if (loc) { freqUseLocation(); return true; }
+    const cat = t.closest("[data-freq-cat]"); if (cat) { fq.cat = cat.dataset.freqCat; fq.shown = 150; freqApply(); renderFreqs(); return true; }
+    const more = t.closest("[data-freq-more]"); if (more) { fq.shown += 150; renderFreqs(); return true; }
+    const tg = t.closest("[data-freq-tg]"); if (tg) { const k = tg.dataset.freqTg; if (fq.tgOpen.has(k)) fq.tgOpen.delete(k); else fq.tgOpen.add(k); renderFreqs(); return true; }
+    const tn = t.closest("[data-freq-tune]");
+    if (tn) {
+      const r = fq.rows[Number(tn.dataset.freqTune)];
+      if (r) { st.scan = false; tune(Math.round(r.mhz * 1e6), { mode: r.tune }); fq.status = "Tuned " + freqFmt(r.mhz) + " MHz " + r.tune + (st.dev ? "" : " (connect an SDR to listen)") + " · " + (r.desc || r.agency); renderFreqs(); renderWorkbenchHead(); }
+      return true;
+    }
+    const cp = t.closest("[data-freq-copy]");
+    if (cp) { const r = fq.rows[Number(cp.dataset.freqCopy)]; if (r) freqCopy(freqFmt(r.mhz), cp); return true; }
+    return false;
+  }
+  function onFreqChange(t) {
+    if (t.matches("[data-freq-radius]")) { fq.radius = Number(t.value) || 25; freqRelook(); return true; }
+    if (t.matches("[data-freq-sort]")) { fq.sort = t.value; freqApply(); renderFreqs(); return true; }
+    return false;
   }
   // ------------------------------------------------------------------ SHARE FEEDS tab (map feed sharing)
   function renderShareTab() {

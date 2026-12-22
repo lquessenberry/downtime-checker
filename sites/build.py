@@ -39,6 +39,8 @@ DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT"]}
 BOARD_SITES = {"globalbigfootsightings"}
 # Self-hosted OnAir-SDR browser decoder (globalstatus/decoder/): only on globalstatus.app staging and sdr-mesh.app.
 DECODER_SITES = {"sdr-mesh"}
+# ZIP FREQS lookup data (globalstatus/layers-data/sdr-freqs/): only on globalstatus.app staging and sdr-mesh.app.
+FREQ_SITES = {"sdr-mesh"}
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -176,6 +178,9 @@ def build_layers(site, layers):
         shutil.rmtree(os.path.join(dest, "layers-data", "bigfoot-stories"), ignore_errors=True)
     if folder not in DECODER_SITES:
         shutil.rmtree(os.path.join(dest, "decoder"), ignore_errors=True)
+    # ZIP FREQS scanner data (GS-225) ships only with globalstatus.app staging and sdr-mesh.app.
+    if folder not in FREQ_SITES:
+        shutil.rmtree(os.path.join(dest, "layers-data", "sdr-freqs"), ignore_errors=True)
     # The domain sites keep their welcome.js exactly as before the ALL FLAT EARTH
     # master switch was removed from globalstatus.app (Will, Dec 16 2026).
     patch_file(os.path.join(dest, "welcome.js"), [
