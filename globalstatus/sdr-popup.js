@@ -970,6 +970,7 @@
     st.wbOpen = false; st.scan = false; if (st.wb) st.wb.hidden = true; document.body.classList.remove("sdr-wb-open");
     if (!wasOpen) return;
     if (root.GsaSdrTx && root.GsaSdrTx.stopAll) root.GsaSdrTx.stopAll("SDR Workbench closed");
+    if (root.GsaScanBank && root.GsaScanBank.stop) root.GsaScanBank.stop("Scan stopped (SDR Workbench closed).");
     // Closing the Workbench ends what it was doing (audio, sweeps) but keeps the radio connected
     // and hands it back to the map layers that are switched on (e.g. 1090 MHz for LOCAL ADS-B AIRCRAFT).
     if (st.sweep && st.sweep.on) st.sweep.on = false;
@@ -1006,6 +1007,7 @@
     else if (st.tab === "trains") renderTrains();
     else if (st.tab === "capture") renderCapture();
     else renderLog();
+    if (root.GsaScanBank) root.GsaScanBank.render();
     badge("pagers", st.pagers.length); badge("devices", st.devices.length); badge("ble", st.ble.length); badge("trains", st.trains.length + st.alerts.length);
     const tb = st.wb.querySelector('[data-gsr-tab="' + st.tab + '"]'); if (tb && tb.scrollIntoView && st.lastTabShown !== st.tab) { st.lastTabShown = st.tab; tb.scrollIntoView({ block: "nearest", inline: "nearest" }); }
   }
@@ -1042,7 +1044,7 @@
     const scan = w.querySelector('[data-gsr="scan"]');
     scan.setAttribute("aria-pressed", st.scan ? "true" : "false");
     scan.textContent = st.scan ? "SCANNING…" : "SCAN";
-    for (const b of w.querySelectorAll('[data-gsr-pane="tuner"] button, [data-gsr-pane="tuner"] input, [data-gsr-pane="tuner"] select')) b.disabled = !st.dev && !b.matches("[data-gsr-preset], [data-gsr-mode], [data-gsr-freq], [data-gsr-step], [data-gsr=up], [data-gsr=down]");
+    for (const b of w.querySelectorAll('[data-gsr-pane="tuner"] button, [data-gsr-pane="tuner"] input, [data-gsr-pane="tuner"] select')) b.disabled = !st.dev && !b.matches("[data-gsr-preset], [data-gsr-mode], [data-gsr-freq], [data-gsr-step], [data-gsr=up], [data-gsr=down], [data-sb-host] *");
     w.querySelector("[data-gsr-scopemsg]").hidden = Boolean(st.dev);
     const band = bandOf(st.tuned);
     const hints = { adsb: "1090 MHz: aircraft appear on LOCAL ADS-B AIRCRAFT. Audio is not useful here.", ais: "Marine AIS: vessels appear on LOCAL AIS VESSELS.", aprs: "2 m APRS: stations appear on LOCAL APRS STATIONS.", sonde: "Radiosondes: balloons appear on LOCAL WEATHER BALLOONS with a predicted landing.", pager: "Pager band: POCSAG messages appear in the Pagers tab.", tpms: "ISM band: tire pressure sensors appear in the Devices tab.", fm: "FM broadcast: use WFM and turn audio on. HD Radio stations appear on LOCAL HD RADIO TOWERS.", uat: "978 MHz UAT: aircraft, FIS-B ground stations and airport weather appear on LOCAL UAT AIRCRAFT.", mesh: "LoRa ISM: Meshtastic and MeshCore nodes appear on LOCAL MESH NODES; LoRaWAN headers go to Devices.", meter: "900 MHz ISM: ERT utility meters appear on LOCAL UTILITY METERS and in Devices.", acars: "VHF airband ACARS: messages appear in Log, aircraft on LOCAL ACARS / VDL2.", vdl2: "VDL Mode 2: ground stations and aircraft appear on LOCAL ACARS / VDL2.", sat: "Satellite downlinks: use the Voice & Ham tab to follow a pass with Doppler.", ft8: "FT8 / JS8 dial: spots appear in Voice & Ham and on LOCAL APRS STATIONS. Use USB.", train: "Rail telemetry: end- and head-of-train units appear in Trains · Cell · TV.", voice: "Voice channel: pick NFM or AM, set squelch and turn audio on.", zwave: "Z-Wave: home network frames appear in Devices.", ble: "Bluetooth LE advertising: devices appear in the Bluetooth tab (HackRF only).", lte: "LTE downlink: carriers and wireless alerts appear in Trains · Cell · TV.", atsc: "ATSC TV: stations are found by their pilot in Trains · Cell · TV.", dispatch: "Land mobile radio: DMR/P25/NXDN/TETRA location reports appear on LOCAL RADIO GPS UNITS.", other: "Listening only. Pick a mode and turn audio on." };
@@ -1119,6 +1121,7 @@
   }
   function onWbClick(e) {
     const t = e.target;
+    if (root.GsaScanBank && t.closest("[data-sb-act], [data-sb-rm], [data-sb-tune], [data-freq-scan]") && root.GsaScanBank.onClick(t)) return;
     if (st.tab === "freqs" && t.closest('[data-gsr-pane="freqs"]') && onFreqClick(t)) return;
     const tab = t.closest("[data-gsr-tab]");
     if (tab) { showTab(tab.dataset.gsrTab); return; }
@@ -1171,6 +1174,7 @@
     if (t.matches("[data-gsr-freq]")) { const v = parseFloat(String(t.value).replace(",", ".")); if (Number.isFinite(v) && v > 0) tune(Math.round(v * 1e6)); else renderTuner(); }
     else if (t.matches("[data-gsr-step]")) st.step = Number(t.value);
     else if (t.matches("[data-mesh-chat-to]")) st.mesh.chat.to = t.value;
+    else if (root.GsaScanBank && root.GsaScanBank.onChange(t)) return;
     else if (st.tab === "freqs") onFreqChange(t);
   }
   // SCAN: step through the presets (not 1090), holding while the signal is above squelch.
@@ -1832,7 +1836,7 @@
       '<div class="gsr-freq-main"><b class="gsr-freq-mhz">' + esc(freqFmt(r.mhz)) + '</b><span class="gsr-freq-mode">' + esc(r.label) + "</span>" + (r.tone ? '<span class="gsr-freq-tone">' + esc(r.tone) + "</span>" : "") + (rightTag ? '<span class="gsr-freq-dist">' + esc(rightTag) + "</span>" : "") + "</div>" +
       '<div class="gsr-freq-desc">' + (meta || '<span class="gsr-freq-muted">No description</span>') + "</div>" +
       '<div class="gsr-freq-foot"><span class="gsr-freq-cat">' + esc(catLabel) + (r.cty ? " · " + esc(r.cty) + " County" : "") + "</span>" +
-      '<button type="button" class="gsr-btn gsr-xs" data-freq-tune="' + i + '">TUNE</button><button type="button" class="gsr-btn gsr-xs" data-freq-copy="' + i + '">COPY</button></div>' + tg + "</div>";
+      '<button type="button" class="gsr-btn gsr-xs" data-freq-tune="' + i + '">TUNE</button><button type="button" class="gsr-btn gsr-xs" data-freq-copy="' + i + '">COPY</button>' + (root.GsaScanBank ? root.GsaScanBank.rowBtnHtml(r, i) : '') + '</div>' + tg + "</div>";
   }
   function freqSyncDropdowns(pane) {
     if (!fq.idx) return;
@@ -1900,7 +1904,7 @@
         '<label class="gsr-mini">SORT <select class="gsr-input" data-freq-sort aria-label="Sort"><option value="dist">NEAREST</option><option value="freq">FREQUENCY</option><option value="loc">LOCATION</option></select></label>' +
         '<input class="gsr-input gsr-freq-q" data-freq-q type="search" placeholder="Filter by name, airport, city, or MHz" aria-label="Filter results"></div>' +
         '<div class="gsr-chips gsr-freq-cats" data-freq-cats><button type="button" class="gsr-chip on" data-freq-cat="all">ALL</button>' + FREQ_CATS.map(([id, l]) => '<button type="button" class="gsr-chip" data-freq-cat="' + id + '">' + l + "</button>").join("") + "</div>" +
-        '<p class="gsr-hint gsr-freq-status" data-freq-status></p><div class="gsr-freq-results" data-freq-results></div>' +
+        '<p class="gsr-hint gsr-freq-status" data-freq-status></p><div data-sb-barhost></div><div class="gsr-freq-results" data-freq-results></div>' +
         '<p class="gsr-freq-credit">Sources: Uniden MasterHPDB (US public safety), FAA NASR (US aviation/ATC), ISED Canada TAFL &amp; TB-8, OurAirports (237 countries), and <a class="gsr-dec-link" href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). TUNE sets this Workbench tuner. COPY copies MHz for OnAir Decoder.</p>';
       fq.built = true;
       pane.querySelector("[data-freq-form]").addEventListener("submit", (e) => { e.preventDefault(); freqLookupZip(pane.querySelector("[data-freq-zip]").value); });
@@ -1913,6 +1917,12 @@
     stat.textContent = fq.status || "Pick a Country → State/Region → County/Location above, or type a US ZIP / Canadian postal code. No radio needed to browse.";
     for (const b of pane.querySelectorAll("[data-freq-cat]")) b.classList.toggle("on", b.dataset.freqCat === fq.cat);
     const res = pane.querySelector("[data-freq-results]");
+    const sbh = pane.querySelector("[data-sb-barhost]");
+    if (sbh && root.GsaScanBank) {
+      const sbn = root.GsaScanBank.state().count;
+      sbh.innerHTML = (!fq.busy && fq.rows.length) ? root.GsaScanBank.resultsBarHtml(fq.rows.length) : (sbn ? '<div class="gsr-sb-bar" data-sb-bar><button type="button" class="gsr-btn gsr-xs gsr-sb-open" data-sb-act="open">SCAN BANK (' + sbn + ")</button></div>" : "");
+    }
+    if (root.GsaScanBank) setTimeout(() => root.GsaScanBank.render(), 0);
     if (fq.busy) { res.innerHTML = ""; return; }
     if (!fq.rows.length) { res.innerHTML = fq.all ? '<p class="gsr-empty">No frequencies match these filters. Try ALL categories or a different location.</p>' : ""; return; }
     const list = fq.rows.slice(0, fq.shown);
@@ -2793,6 +2803,20 @@
       });
       config();
     },
+  };
+
+  // Host hooks for the Scan Bank (sdr-scanbank.js, GS-229).
+  root.GsaSdrScanHost = {
+    workbench: () => st.wb,
+    tab: () => st.tab,
+    showTab: (t) => showTab(t),
+    tune: (hz, mode) => { st.scan = false; return tune(hz, { mode: mode || undefined, quiet: true }); },
+    hasDevice: () => Boolean(st.dev),
+    signalActive: () => Boolean(st.dev) && st.squelch > -100 && st.level > st.squelch,
+    stopOtherScans: () => { if (st.scan) { st.scan = false; clearTimeout(st.scanTimer); } },
+    freqRows: () => fq.rows,
+    tuned: () => ({ hz: st.tuned, mode: st.mode }),
+    log: (t) => addLog(t),
   };
 
   root.GsaSdr = { init, pick, popupHtml, clearAll, pickerHtml, railHtml, render, isOn: (k) => Boolean(st.layers[k]), openWorkbench, closeWorkbench, bandOf, get myDevicesOnly() { return Boolean(st.myDevices.on); } };
