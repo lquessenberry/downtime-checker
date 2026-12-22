@@ -50,10 +50,14 @@ CRYPTID_SITES = {"globalbigfootsightings"}
 # the text from his "Do You Believe?" image fades in over the end of the video (sites/bigfoot-splash/).
 # globalsims only (Will, Dec 17 2026, 7:08 AM CT): opening splash from his video (no sound), no text
 # overlay because the video has its own title (sites/sims-splash/).
-SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash"}
+# sdr-mesh only (Will, Dec 22 2026): opening splash from the approved sdr-mesh-splash-v3 video
+# (with sound: autoplays muted, SOUND button unmutes; sites/sdrmesh-splash/). The same MP4 is also
+# copied to the site root as /sdr-mesh-splash.mp4 so it can be downloaded directly.
+SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash", "sdr-mesh": "sdrmesh-splash"}
 SPLASH_NOTE = {
     "globalbigfootsightings": 'Opening splash (Will\'s video, text from his "Do You Believe?" image fading in at the end, no sound)',
     "globalsims": "Opening splash (Will\'s video, no sound)",
+    "sdr-mesh": "Opening splash (approved sdr-mesh-splash-v3 video, starts muted, SOUND and SKIP buttons)",
 }
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
@@ -318,6 +322,9 @@ def add_splash(site, dest):
     for name in sorted(os.listdir(os.path.join(splash_dir, "assets", "splash"))):
         shutil.copyfile(os.path.join(splash_dir, "assets", "splash", name), os.path.join(out, name))
     shutil.copyfile(os.path.join(splash_dir, "splash.js"), os.path.join(dest, "splash.js"))
+    if site["folder"] == "sdr-mesh":
+        shutil.copyfile(os.path.join(splash_dir, "assets", "splash", "sdr-mesh-splash.mp4"),
+                        os.path.join(dest, "sdr-mesh-splash.mp4"))
     page_path = os.path.join(dest, "index.html")
     with open(page_path, encoding="utf-8") as fh:
         page = fh.read()
