@@ -41,6 +41,9 @@ BOARD_SITES = {"globalbigfootsightings"}
 DECODER_SITES = {"sdr-mesh"}
 # ZIP FREQS lookup data (globalstatus/layers-data/sdr-freqs/): only on globalstatus.app staging and sdr-mesh.app.
 FREQ_SITES = {"sdr-mesh"}
+# sdr-mesh only (Will, Dec 22 2026): no right-side POWER OUTAGES / SCANNERS / TRACKER / HUNGER /
+# EMERGENCIES / AIRCRAFT drawer and no LIST button (drop_sdr_feed_panel).
+SDR_FEED_DROP_SITES = {"sdr-mesh"}
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -216,6 +219,8 @@ def build_layers(site, layers):
         add_board(site, dest)
     if folder in BOARD_SITES:
         drop_feed_panel(dest)
+    if folder in SDR_FEED_DROP_SITES:
+        drop_sdr_feed_panel(dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -309,6 +314,56 @@ def drop_feed_panel(dest):
         ('  document.getElementById("hunger-filter").addEventListener(', '  (document.getElementById("hunger-filter") || document.createElement("input")).addEventListener(', "hunger filter guard"),
         ('  document.getElementById("stream-filter").addEventListener(', '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
         ('  document.getElementById("conflict-filter").addEventListener(', '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
+    ])
+
+
+def drop_sdr_feed_panel(dest):
+    """sdr-mesh only (Will, Dec 22 2026, 5:02 PM CT): no right-side live-feed drawer (POWER OUTAGES /
+    SCANNERS / TRACKER / HUNGER / EMERGENCIES / AIRCRAFT list) and no LIST button that opens it, on desktop
+    or phone. The CLOSE button and the LIVE RETURNS pane stay in .feed-col so GRID TESTER results still
+    open there. The drawer-only startup/background fetches (power outages incl. the 10-minute refresh,
+    hunger, conflict tracker, and the aircraft feed behind the AIRCRAFT / EMERGENCIES tabs) are not
+    loaded. /api/streams is loaded at start: the SCANNERS map layer on sdr-mesh.app is drawn from it. /api/feeds stays: it is the GLOBAL JAMMED GPS SIGNALS layer. globalstatus/ and the other sites
+    are not changed."""
+    path = os.path.join(dest, "index.html")
+    page = open(path, encoding="utf-8").read()
+    a = page.find('  <aside class="feed-col">\n')
+    b = page.find("\n  </aside>\n", a)
+    if a < 0 or b < 0 or page.count('<aside class="feed-col">') != 1:
+        raise SystemExit("feed panel not found")
+    block = page[a:b]
+    r0 = block.find('    <div id="returns-pane" hidden>\n')
+    close_btn = '    <button type="button" class="drawer-close" id="close-list">CLOSE</button>\n'
+    if r0 < 0 or close_btn not in block or 'id="feed-title"' not in block:
+        raise SystemExit("returns pane / close button not found in feed panel")
+    # Keep an (invisible) #feed-title: setFeedMode writes to it, e.g. when a SCANNERS pin is clicked.
+    keep = ('  <aside class="feed-col">\n' + close_btn
+            + '    <span id="feed-title" hidden>LIVE RETURNS</span>\n' + block[r0:])
+    page = page[:a] + keep + page[b:]
+    btn = ('      <button type="button" id="open-list" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true">'
+           '<path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>\n')
+    page = replace_once(page, btn, "", "list button")
+    open(path, "w", encoding="utf-8").write(page)
+    patch_file(os.path.join(dest, "cesium.js"), [
+        ('  document.getElementById("open-list").addEventListener("click", () => {\n    const open = document.querySelector(".feed-col").classList.contains("is-open");',
+         '  (document.getElementById("open-list") || document.createElement("button")).addEventListener("click", () => {\n    const open = Boolean(document.querySelector(".feed-col")) && document.querySelector(".feed-col").classList.contains("is-open");', "open-list guard"),
+        ('  document.getElementById("outage-filter").addEventListener(', '  (document.getElementById("outage-filter") || document.createElement("input")).addEventListener(', "outage filter guard"),
+        ('  document.getElementById("hunger-filter").addEventListener(', '  (document.getElementById("hunger-filter") || document.createElement("input")).addEventListener(', "hunger filter guard"),
+        ('  document.getElementById("stream-filter").addEventListener(', '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
+        ('  document.getElementById("conflict-filter").addEventListener(', '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
+        # GS-232 gates the boot loads by SITE_LAYERS group: sdr-mesh keeps power-comms (so outages +
+        # the 10-minute outage refresh ran), space (so pollLiveFeeds = jamming + aircraft ran) and
+        # transportation (so the 45 s aircraft refresh ran). None of those layers is on sdr-mesh.app.
+        ('    if (_hasGrp("power-comms")) bootTasks.push(loadOutages());\n', '', "startup outages load"),
+        ('    if (!_sg || _hasGrp("emergency") || _hasGrp("natural-disasters") || _hasGrp("floods-water") || _hasGrp("weather") || _hasGrp("space")) bootTasks.push(pollLiveFeeds());\n',
+         '    if (!_sg || _hasGrp("emergency") || _hasGrp("natural-disasters") || _hasGrp("floods-water") || _hasGrp("weather") || _hasGrp("space")) bootTasks.push(pollJamming());\n', "startup aircraft load"),
+        ('      setInterval(() => {\n        if (!document.hidden) pollAircraft().catch((error) => statusLive(error.message || String(error)));\n      }, 45000);\n',
+         '', "aircraft refresh for drawer tabs"),
+        ('        loadOutages().catch((error) => statusLive(error.message || String(error)));\n', '', "outage refresh"),
+        # SCANNERS is a kept map layer on sdr-mesh.app and /api/streams is only loaded at boot (GS-232
+        # tied that to the livecams group, which sdr-mesh does not have), so load it here.
+        ('    if (_hasGrp("livecams")) bootTasks.push(loadStreams());\n',
+         '    bootTasks.push(loadStreams()); // sdr-mesh: SCANNERS map layer pins (sites/build.py)\n', "scanners layer load"),
     ])
 
 
