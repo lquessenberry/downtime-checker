@@ -11,6 +11,8 @@ Options -Indexes
   RewriteRule ^live-cams-les\.json$ - [F,L]
   # Removed Skyline catalog: the FTP deploy does not delete old files, so keep it blocked.
   RewriteRule ^live-cams-skyline\.json$ - [F,L]
+  # Removed standalone OnAir /decoder/ page (replaced by built-in SDR Workbench decoders, GS-238).
+  RewriteRule ^decoder(?:/|$) / [R=301,L]
   RewriteRule ^api(?:/|$) router.php [L,QSA]
 </IfModule>
 
@@ -35,7 +37,7 @@ AddType application/manifest+json .webmanifest
     Header set Cache-Control "public, max-age=86400"
   </IfModule>
 </FilesMatch>
-<FilesMatch "^(Cesium\.js|widgets\.css)$">
+<FilesMatch "^(Cesium\.js|widgets\.css|sdr-mayhem-worker\.js)$">
   <IfModule mod_headers.c>
     Header set Cache-Control "public, max-age=604800"
   </IfModule>

@@ -1,9 +1,0 @@
-{
-  "name": "SDR Decoder (Based on OnAir)",
-  "short_name": "SDR Decoder",
-  "start_url": "/decoder/",
-  "scope": "/decoder/",
-  "display": "standalone",
-  "background_color": "#0d0f12",
-  "theme_color": "#0d0f12"
-}
