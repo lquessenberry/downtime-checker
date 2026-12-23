@@ -902,11 +902,24 @@
     st.audioNext = 0;
     if (st.audio && st.audio.state === "running") st.audio.suspend().catch(() => {});
   }
+  // GS-237: the original AUDIO MUTED button (TUNER & WATERFALL) and the new one in the
+  // SDR Workbench title bar share the same audio state and always show the same label.
+  function syncMuteButtons() {
+    const label = st.muted ? "AUDIO MUTED" : "AUDIO ON";
+    for (const m of document.querySelectorAll('#sdr-workbench [data-gsr="mute"]')) {
+      m.setAttribute("aria-pressed", st.muted ? "true" : "false");
+      if (m.textContent !== label) m.textContent = label;
+      m.classList.toggle("is-audio-on", !st.muted);
+      m.title = st.muted ? "Unmute audio" : "Mute audio";
+      if (m.classList.contains("gsr-wb-mute")) { const dis = !st.dev; if (m.disabled !== dis) m.disabled = dis; }
+    }
+  }
   function setMuted(on) {
     st.muted = on;
     if (on) stopAudio();
     if (!on) { const ac = ensureAudio(); if (ac && ac.state === "suspended") ac.resume(); }
     config();
+    syncMuteButtons();
     renderTuner();
   }
 
@@ -926,6 +939,7 @@
     wb.hidden = true;
     wb.innerHTML =
       `<header class="gsr-wb-head"><div class="gsr-wb-title"><strong data-gsr-wbtitle>SDR WORKBENCH</strong><span data-gsr-head></span></div>` +
+      `<button type="button" class="gsr-btn gsr-wb-mute" data-gsr="mute" aria-pressed="true" title="Unmute / mute audio">AUDIO MUTED</button>` +
       `<button type="button" class="gsr-wb-min" data-gsr="min" aria-label="Minimize SDR Workbench" title="Minimize" aria-expanded="true">−</button>` +
       `<button type="button" class="pin-card-close gsr-wb-close" data-gsr="close" aria-label="Close SDR Workbench" title="Close">×</button></header>` +
       `<nav class="gsr-tabs" role="tablist">${TABS.map(([id, label]) => `<button type="button" role="tab" data-gsr-tab="${id}" aria-selected="false">${label}<em data-gsr-badge="${id}"></em></button>`).join("")}</nav>` +
@@ -942,8 +956,7 @@
       `<label><span>GAIN <b data-gsr-gv></b></span><input type="range" min="0" max="100" step="1" data-gsr-gain></label></div>` +
       `<div class="gsr-row"><button type="button" class="gsr-btn" data-gsr="mute" aria-pressed="true">AUDIO MUTED</button><button type="button" class="gsr-btn" data-gsr="scan" aria-pressed="false">SCAN</button><span class="gsr-meter"><i data-gsr-meter></i></span><span class="gsr-level" data-gsr-level>—</span></div>` +
       `<p class="gsr-hint" data-gsr-bandhint></p></div>` +
-      `<div class="gsr-pane" data-gsr-pane="freqs" hidden></div>
-      <div class="gsr-pane" data-gsr-pane="share" hidden></div>` +
+      `<div class="gsr-pane" data-gsr-pane="share" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="decoder" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="tx" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="mesh" hidden></div>` +
@@ -976,6 +989,7 @@
       if (fs) fs.click(); else if (root.GsaFullscreenPopups) root.GsaFullscreenPopups.exit();
     }
     wb.classList.toggle("is-min", on);
+    if (on) { wb.style.removeProperty("height"); wb.style.removeProperty("max-height"); wb._gsrFitH = false; } else schedulePopupFit();
     const b = wb.querySelector(".gsr-wb-min");
     if (b) {
       b.textContent = on ? "+" : "−";
@@ -1014,8 +1028,9 @@
   }
   function showTab(tab) {
     if (st.tab === "tx" && tab !== "tx" && root.GsaSdrTx && root.GsaSdrTx.leave) root.GsaSdrTx.leave();
-    st.tab = tab;
+    if (tab === "freqs") { tab = (st.tab && st.tab !== "freqs") ? st.tab : "tuner"; openFreqPopup(); } // GS-237: SEARCH is its own popup
     if (!st.wb) return;
+    st.tab = tab;
     for (const b of st.wb.querySelectorAll("[data-gsr-tab]")) b.setAttribute("aria-selected", b.dataset.gsrTab === tab ? "true" : "false");
     for (const p of st.wb.querySelectorAll("[data-gsr-pane]")) p.hidden = p.dataset.gsrPane !== tab;
     renderWorkbench();
@@ -1024,7 +1039,6 @@
     if (!st.wb || !st.wbOpen) return;
     renderWorkbenchHead();
     if (st.tab === "tuner") renderTuner();
-    else if (st.tab === "freqs") renderFreqs();
     else if (st.tab === "share") renderShareTab();
     else if (st.tab === "decoder") renderDecoderTab();
     else if (st.tab === "tx") { if (root.GsaSdrTx) root.GsaSdrTx.render(); }
@@ -1075,13 +1089,12 @@
     sq.value = st.squelch; g.value = st.gain;
     w.querySelector("[data-gsr-sqv]").textContent = st.squelch <= -100 ? "OPEN" : st.squelch + " dB";
     w.querySelector("[data-gsr-gv]").textContent = st.dev && st.dev.gainText ? st.dev.gainText : st.gain + "%";
-    const mute = w.querySelector('[data-gsr="mute"]');
-    mute.setAttribute("aria-pressed", st.muted ? "true" : "false");
-    mute.textContent = st.muted ? "AUDIO MUTED" : "AUDIO ON";
+    syncMuteButtons();
     const scan = w.querySelector('[data-gsr="scan"]');
     scan.setAttribute("aria-pressed", st.scan ? "true" : "false");
     scan.textContent = st.scan ? "SCANNING…" : "SCAN";
     for (const b of w.querySelectorAll('[data-gsr-pane="tuner"] button, [data-gsr-pane="tuner"] input, [data-gsr-pane="tuner"] select')) { if (b.closest("[data-sb-host]")) continue; const dis = !st.dev && !b.matches("[data-gsr-preset], [data-gsr-mode], [data-gsr-freq], [data-gsr-step], [data-gsr=up], [data-gsr=down]"); if (b.disabled !== dis) b.disabled = dis; }
+    syncMuteButtons();
     w.querySelector("[data-gsr-scopemsg]").hidden = Boolean(st.dev);
     const band = bandOf(st.tuned);
     const hints = { adsb: "1090 MHz: aircraft appear on LOCAL ADS-B AIRCRAFT. Audio is not useful here.", ais: "Marine AIS: vessels appear on LOCAL AIS VESSELS.", aprs: "2 m APRS: stations appear on LOCAL APRS STATIONS.", sonde: "Radiosondes: balloons appear on LOCAL WEATHER BALLOONS with a predicted landing.", pager: "Pager band: POCSAG messages appear in the Pagers tab.", tpms: "ISM band: tire pressure sensors appear in the Devices tab.", fm: "FM broadcast: use WFM and turn audio on. HD Radio stations appear on LOCAL HD RADIO TOWERS.", uat: "978 MHz UAT: aircraft, FIS-B ground stations and airport weather appear on LOCAL UAT AIRCRAFT.", mesh: "LoRa ISM: Meshtastic and MeshCore nodes appear on LOCAL MESH NODES; LoRaWAN headers go to Devices.", meter: "900 MHz ISM: ERT utility meters appear on LOCAL UTILITY METERS and in Devices.", acars: "VHF airband ACARS: messages appear in Log, aircraft on LOCAL ACARS / VDL2.", vdl2: "VDL Mode 2: ground stations and aircraft appear on LOCAL ACARS / VDL2.", sat: "Satellite downlinks: use the Voice & Ham tab to follow a pass with Doppler.", ft8: "FT8 / JS8 dial: spots appear in Voice & Ham and on LOCAL APRS STATIONS. Use USB.", train: "Rail telemetry: end- and head-of-train units appear in Trains · Cell · TV.", voice: "Voice channel: pick NFM or AM, set squelch and turn audio on.", zwave: "Z-Wave: home network frames appear in Devices.", ble: "Bluetooth LE advertising: devices appear in the Bluetooth tab (HackRF only).", lte: "LTE downlink: carriers and wireless alerts appear in Trains · Cell · TV.", atsc: "ATSC TV: stations are found by their pilot in Trains · Cell · TV.", dispatch: "Land mobile radio: DMR/P25/NXDN/TETRA location reports appear on LOCAL RADIO GPS UNITS.", other: "Listening only. Pick a mode and turn audio on." };
@@ -1168,9 +1181,9 @@
   function onWbClick(e) {
     const t = e.target;
     if (root.GsaScanBank && t.closest("[data-sb-act], [data-sb-rm], [data-sb-tune], [data-freq-scan]") && root.GsaScanBank.onClick(t)) return;
-    if (st.tab === "freqs" && t.closest('[data-gsr-pane="freqs"]') && onFreqClick(t)) return;
+    if (t.closest('[data-gsr-pane="freqs"]') && onFreqClick(t)) return;
     const tab = t.closest("[data-gsr-tab]");
-    if (tab) { showTab(tab.dataset.gsrTab); return; }
+    if (tab) { if (tab.dataset.gsrTab === "freqs") { toggleFreqPopup(); return; } showTab(tab.dataset.gsrTab); return; }
     const pre = t.closest("[data-gsr-preset]");
     if (pre) { const p = PRESETS.find((x) => x.id === pre.dataset.gsrPreset); st.scan = false; if (p) tune(p.hz, { mode: p.mode }); return; }
     const th = t.closest("[data-gsr-tunehz]");
@@ -1222,7 +1235,7 @@
     else if (t.matches("[data-gsr-step]")) st.step = Number(t.value);
     else if (t.matches("[data-mesh-chat-to]")) st.mesh.chat.to = t.value;
     else if (root.GsaScanBank && root.GsaScanBank.onChange(t)) return;
-    else if (st.tab === "freqs") onFreqChange(t);
+    else if (t.closest('[data-gsr-pane="freqs"]')) onFreqChange(t);
   }
   // SCAN: step through the presets (not 1090), holding while the signal is above squelch.
   function scanStep(first) {
@@ -1851,7 +1864,7 @@
         let best = null, bd = Infinity;
         for (const p of parts) for (const [z, v] of Object.entries(p.zips || {})) { const d = freqMiles(lat, lon, v[1], v[2]); if (d < bd) { bd = d; best = z; } }
         if (!best || bd > 150) { fq.status = "Your location appears outside the US ZIP database. Pick your Country and Region from the dropdowns above."; renderFreqs(); return; }
-        const inp = st.wb && st.wb.querySelector("[data-freq-zip]"); if (inp) inp.value = best;
+        const inp = freqPaneEl() && freqPaneEl().querySelector("[data-freq-zip]"); if (inp) inp.value = best;
         await freqLookupZip(best);
       } catch (e) { fq.status = "Could not look up your location."; renderFreqs(); }
     };
@@ -1931,9 +1944,157 @@
       fq.locDirty = false;
     }
   }
+  // GS-237: keep a dragged / moved SDR Workbench or Frequency Search popup fully on screen, so its
+  // bottom (and the controls there) is never pushed below the window edge.
+  function keepPopupOnScreen(el) {
+    if (!el || el.hidden || !el.classList.contains("gsa-dragged") || el.classList.contains("gsa-popup-fs") || el.classList.contains("is-min")) return;
+    const vh = window.innerHeight, vw = window.innerWidth;
+    let r = el.getBoundingClientRect();
+    if (r.height <= 0) return;
+    const fitted = el.style.getPropertyPriority("height") === "important" && el._gsrFitH;
+    // Measure the natural (stylesheet) height from the current top.
+    if (fitted) { el.style.removeProperty("height"); el.style.removeProperty("max-height"); r = el.getBoundingClientRect(); }
+    const top = Math.max(4, r.top);
+    const avail = Math.floor(vh - 4 - top);
+    if (r.top + r.height > vh - 4 && avail >= 220) {
+      el.style.setProperty("height", avail + "px", "important");
+      el.style.setProperty("max-height", avail + "px", "important");
+      el._gsrFitH = true;
+    } else {
+      el._gsrFitH = false;
+      if (r.top + r.height > vh - 4) {
+        const newTop = Math.max(4, vh - 4 - r.height);
+        const cur = parseFloat(el.style.top) || 0;
+        el.style.setProperty("top", Math.round(cur + (newTop - r.top)) + "px", "important");
+      }
+    }
+    const r2 = el.getBoundingClientRect();
+    if (r2.left < 0 || r2.right > vw) {
+      const left = Math.max(4, Math.min(r2.left, vw - r2.width - 4));
+      const cur = parseFloat(el.style.left) || 0;
+      el.style.setProperty("left", Math.round(cur + (left - r2.left)) + "px", "important");
+    }
+  }
+  let fitTimer = 0;
+  function schedulePopupFit() {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(() => { keepPopupOnScreen(st.wb); keepPopupOnScreen(freqPop); }, 80);
+  }
+  document.addEventListener("pointerup", schedulePopupFit, true);
+  document.addEventListener("touchend", schedulePopupFit, true);
+  window.addEventListener("resize", schedulePopupFit);
+
+  // ---- GS-237 (Will, Dec 23 2026): FREQUENCY SEARCH is its own popup beside SDR Workbench.
+  let freqPop = null;
+  let freqZ = 70;
+  function freqPaneEl() {
+    const pop = buildFreqPopup();
+    return pop ? pop.querySelector('[data-gsr-pane="freqs"]') : null;
+  }
+  function freqPopupOpen() { return Boolean(freqPop && !freqPop.hidden); }
+  function bringFreqPopupFront() { if (freqPop) { freqZ += 1; freqPop.style.setProperty("z-index", String(freqZ), "important"); } }
+  function buildFreqPopup() {
+    if (freqPop) return freqPop;
+    const host = document.querySelector(".stage") || document.body;
+    const pop = document.createElement("section");
+    pop.className = "gsr-wb gsr-freq-popup";
+    pop.id = "sdr-freq-search-popup";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", "Frequency Search");
+    pop.hidden = true;
+    pop.innerHTML =
+      `<header class="gsr-wb-head"><div class="gsr-wb-title"><strong>FREQUENCY SEARCH</strong><span>ZIP, country or region · TUNE sets the SDR Workbench</span></div>` +
+      `<button type="button" class="gsr-wb-min" data-freq-pop="min" aria-label="Minimize Frequency Search" title="Minimize" aria-expanded="true">−</button>` +
+      `<button type="button" class="pin-card-close gsr-wb-close" data-freq-pop="close" aria-label="Close Frequency Search" title="Close">×</button></header>` +
+      `<div class="gsr-wb-body"><div class="gsr-pane" data-gsr-pane="freqs"></div></div>`;
+    host.appendChild(pop);
+    freqPop = pop;
+    pop.addEventListener("click", (e) => {
+      const t = e.target;
+      const pb = t.closest("[data-freq-pop]");
+      if (pb) { if (pb.dataset.freqPop === "min") setFreqPopupMin(!pop.classList.contains("is-min")); else closeFreqPopup(); return; }
+      if (root.GsaScanBank && t.closest("[data-sb-act], [data-sb-rm], [data-sb-tune], [data-freq-scan]") && root.GsaScanBank.onClick(t)) return;
+      if (t.closest('[data-gsr-pane="freqs"]')) onFreqClick(t);
+    });
+    pop.addEventListener("input", onWbInput);
+    pop.addEventListener("change", onWbChange);
+    pop.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeFreqPopup(); } });
+    pop.addEventListener("pointerdown", () => bringFreqPopupFront(), true);
+    // Clicking the minimized title bar restores it.
+    pop.querySelector(".gsr-wb-head").addEventListener("click", (e) => {
+      if (pop.classList.contains("is-min") && !e.target.closest("button")) setFreqPopupMin(false);
+    });
+    return pop;
+  }
+  function setFreqPopupMin(on) {
+    const pop = buildFreqPopup();
+    on = Boolean(on);
+    if (on && pop.classList.contains("gsa-popup-fs")) {
+      const fs = pop.querySelector(".gsa-fs-btn");
+      if (fs) fs.click(); else if (root.GsaFullscreenPopups) root.GsaFullscreenPopups.exit();
+    }
+    pop.classList.toggle("is-min", on);
+    if (on) { pop.style.removeProperty("height"); pop.style.removeProperty("max-height"); pop._gsrFitH = false; } else schedulePopupFit();
+    const b = pop.querySelector(".gsr-wb-min");
+    if (b) { b.textContent = on ? "+" : "−"; b.setAttribute("aria-expanded", on ? "false" : "true"); b.title = on ? "Restore" : "Minimize"; b.setAttribute("aria-label", (on ? "Restore" : "Minimize") + " Frequency Search"); }
+    setTimeout(() => { try { window.dispatchEvent(new Event("resize")); } catch (e) { /* ignore */ } }, 60);
+  }
+  function syncFreqTab() {
+    if (!st.wb) return;
+    const b = st.wb.querySelector('[data-gsr-tab="freqs"]');
+    if (!b) return;
+    const open = freqPopupOpen();
+    b.classList.toggle("is-open", open);
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.setAttribute("aria-haspopup", "dialog");
+  }
+  function placeFreqPopupDefault() {
+    const pop = freqPop;
+    if (!pop || pop.classList.contains("gsa-dragged") || pop.classList.contains("gsa-popup-fs")) return;
+    if (root.matchMedia && root.matchMedia("(max-width: 800px)").matches) return;
+    // Desktop: sit just left of SDR Workbench when there is room, otherwise at the left edge.
+    const w = pop.offsetWidth || 460;
+    let left = 12;
+    if (st.wb && !st.wb.hidden) {
+      const wr = st.wb.getBoundingClientRect();
+      if (wr.left - 12 - w >= 12) left = wr.left - 12 - w;
+    }
+    const stage = pop.offsetParent;
+    const sr = stage ? stage.getBoundingClientRect() : { left: 0 };
+    pop.style.left = Math.round(left - (pop.style.position === "fixed" ? 0 : sr.left)) + "px";
+    pop.style.right = "auto";
+  }
+  function openFreqPopup() {
+    buildWorkbench();
+    const pop = buildFreqPopup();
+    pop.hidden = false;
+    if (pop.classList.contains("is-min")) setFreqPopupMin(false);
+    schedulePopupFit();
+    placeFreqPopupDefault();
+    bringFreqPopupFront();
+    renderFreqs();
+    if (root.GsaScanBank) root.GsaScanBank.render();
+    syncFreqTab();
+  }
+  function closeFreqPopup() {
+    if (!freqPop) return;
+    if (freqPop.classList.contains("gsa-popup-fs")) {
+      const fs = freqPop.querySelector(".gsa-fs-btn");
+      if (fs) fs.click(); else if (root.GsaFullscreenPopups) root.GsaFullscreenPopups.exit();
+    }
+    freqPop.hidden = true;
+    freqPop.classList.remove("is-min");
+    syncFreqTab();
+  }
+  function toggleFreqPopup() {
+    if (!freqPopupOpen()) { openFreqPopup(); return; }
+    if (freqPop.classList.contains("is-min")) { setFreqPopupMin(false); bringFreqPopupFront(); return; }
+    closeFreqPopup();
+  }
+
   function renderFreqs() {
     if (!st.wb) return;
-    const pane = st.wb.querySelector('[data-gsr-pane="freqs"]');
+    const pane = freqPaneEl();
     if (!pane) return;
     if (!fq.built) {
       pane.innerHTML =
@@ -1994,7 +2155,7 @@
   function onFreqChange(t) {
     if (t.matches("[data-freq-country]")) {
       fq.cc = t.value;
-      fq.zip = ""; const zi = st.wb && st.wb.querySelector("[data-freq-zip]"); if (zi) zi.value = "";
+      fq.zip = ""; const zi = freqPaneEl() && freqPaneEl().querySelector("[data-freq-zip]"); if (zi) zi.value = "";
       fq.loc = ""; fq.locs = []; fq.all = null; fq.rows = []; fq.place = null;
       const co = freqCountryObj(fq.cc);
       const regs = (co && co[3]) || [];
@@ -2012,7 +2173,7 @@
     }
     if (t.matches("[data-freq-region]")) {
       fq.reg = t.value;
-      fq.zip = ""; const zi = st.wb && st.wb.querySelector("[data-freq-zip]"); if (zi) zi.value = "";
+      fq.zip = ""; const zi = freqPaneEl() && freqPaneEl().querySelector("[data-freq-zip]"); if (zi) zi.value = "";
       fq.loc = "";
       fq.locDirty = true;
       freqBrowseLoad(false);

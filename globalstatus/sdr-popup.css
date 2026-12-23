@@ -398,3 +398,40 @@
   .gsr-wb.is-min { bottom: 0; padding-bottom: env(safe-area-inset-bottom); height: auto !important; }
   .gsr-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---- GS-237 (Will, Dec 23 2026): second AUDIO MUTED / AUDIO ON button in the SDR Workbench title bar ---- */
+.gsr-wb .gsr-wb-head .gsr-wb-mute { order: 0; flex: 0 0 auto; width: auto; min-height: 34px; padding: 4px 9px; font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; }
+.gsr-wb .gsr-wb-mute.is-audio-on { border-color: #22c55e; color: #bbf7d0; background: rgba(34, 197, 94, 0.18); }
+.gsr-wb .gsr-wb-title { order: 0; }
+@media (max-width: 800px) {
+  .gsr-wb .gsr-wb-head .gsr-wb-mute { min-height: 40px; padding: 4px 8px; }
+}
+@media (max-width: 380px) {
+  .gsr-wb .gsr-wb-head .gsr-wb-mute { font-size: 9px; padding: 4px 6px; }
+}
+
+/* ---- GS-237: FREQUENCY SEARCH as its own draggable popup beside SDR Workbench ---- */
+.gsr-tabs button.is-open { color: #e2e8f0; border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+#sdr-freq-search-popup.gsr-freq-popup { z-index: 26; }
+#sdr-freq-search-popup .gsr-wb-body { padding-bottom: 20px; }
+#sdr-freq-search-popup.gsa-popup-fs { display: flex !important; flex-direction: column !important; }
+#sdr-freq-search-popup.gsa-popup-fs .gsr-wb-body { flex: 1 1 auto; }
+@media (min-width: 801px) {
+  /* Default spot: left side of the stage; JS moves it next to SDR Workbench when there is room. */
+  #sdr-freq-search-popup.gsr-freq-popup { right: auto; left: 12px; }
+}
+@media (max-width: 800px) {
+  #sdr-freq-search-popup.gsr-freq-popup { z-index: 64; }
+  /* Leave the SDR Workbench title bar visible above the Frequency Search sheet. */
+  #sdr-freq-search-popup.gsr-freq-popup { max-height: 86vh; max-height: 86dvh; height: 86vh; height: 86dvh; }
+  #sdr-freq-search-popup.gsr-freq-popup.is-min { height: auto !important; }
+}
+/* GS-237: a dragged popup switches to position: fixed with bottom: auto, so without a set height it
+   grew to fit all its content (e.g. hundreds of frequency rows) and ran off the bottom of the
+   screen, where its lower controls could not be reached. Keep the normal height and scroll inside. */
+@media (min-width: 801px) {
+  .gsr-wb.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: calc(100vh - 88px) !important; height: calc(100dvh - 88px) !important; max-height: calc(100vh - 8px) !important; max-height: calc(100dvh - 8px) !important; }
+}
+@media (max-width: 800px) {
+  .gsr-wb.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: 86vh !important; height: 86dvh !important; max-height: calc(100vh - 8px) !important; max-height: calc(100dvh - 8px) !important; }
+}
