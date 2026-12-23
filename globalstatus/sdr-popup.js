@@ -355,10 +355,14 @@
     } catch (e) { addLog("Start failed: " + D().friendlyError(e, drv.kind)); setMessage(D().friendlyError(e, drv.kind), "error"); await disconnect(true); return; }
     render();
   }
-  function onSamples(buf) { if (st.worker) st.worker.postMessage({ t: "iq", buf, fmt: st.dev ? st.dev.fmt : "s8" }, [buf]); }
+  function onSamples(buf) {
+    if (root.GsaSdrMayhem && root.GsaSdrMayhem.isActive()) root.GsaSdrMayhem.onSamples(buf, st.dev ? st.dev.fmt : "s8");
+    if (st.worker) st.worker.postMessage({ t: "iq", buf, fmt: st.dev ? st.dev.fmt : "s8" }, [buf]);
+  }
   function onDrop(n, err) { if (st.worker) st.worker.postMessage({ t: "drop", n }); if (err) { addLog("USB stream stopped: " + D().friendlyError(err)); disconnect(true); } }
   async function disconnect(silent) {
     if (root.GsaSdrTx && root.GsaSdrTx.stopAll) root.GsaSdrTx.stopAll("radio disconnected");
+    if (root.GsaSdrMayhem && root.GsaSdrMayhem.onRadioDisconnect) root.GsaSdrMayhem.onRadioDisconnect();
     const d = st.dev;
     st.dev = null; st.connecting = false; st.scan = false; st.biasArmed = false;
     if (st.worker) st.worker.postMessage({ t: "sim", on: false });
@@ -377,7 +381,7 @@
     if (band === "ble" && dev && !isHackrf()) { addLog("Bluetooth LE needs a HackRF (2.4 GHz); this radio stops at " + mhz(dev.maxHz) + " MHz."); setMessage("Requires HackRF (2.4 GHz) for Bluetooth LE."); renderWorkbench(); return; }
     const rtl = Boolean(dev) && !isHackrf();
     const plan = { adsb: [2.0e6, 0], uat: [2083334, 0], mesh: [2.0e6, 300e3], ble: [4.0e6, 1e6], lte: [rtl ? 1.92e6 : 3.84e6, 0] }[band] || [2.4e6, 300e3];
-    const rate = plan[0], center = hz - plan[1];
+    const rate = opts.rate || plan[0], center = opts.center != null ? opts.center : (hz - plan[1]);
     if (opts.mode) st.mode = opts.mode;
     const prevBand = bandOf(st.tuned);
     st.tuned = hz;
@@ -919,15 +923,14 @@
     if (on) stopAudio();
     if (!on) { const ac = ensureAudio(); if (ac && ac.state === "suspended") ac.resume(); }
     config();
+    if (root.GsaSdrMayhem && root.GsaSdrMayhem.onMuteChange) root.GsaSdrMayhem.onMuteChange(st.muted);
     syncMuteButtons();
     renderTuner();
   }
 
   // ------------------------------------------------------------------ workbench
-  // GS-234 (Will, Dec 22 2026): the ONAIR DECODER is only on sdr-mesh.app; globalstatus.app does not need it.
-  // sites/build.py stamps <html data-onair-decoder="1"> into the sdr-mesh.app build only.
-  const ONAIR_ON = (() => { try { return document.documentElement.getAttribute("data-onair-decoder") === "1"; } catch (e) { return false; } })();
-  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "SEARCH"], ["share", "SHARE FEEDS"]].concat(ONAIR_ON ? [["decoder", "ONAIR DECODER"]] : [], [ ["tx", "TRANSMIT"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]]);
+  // GS-238: Built-in client-side Mayhem Mobile decoders (TRUNKED & TV & SATS) replace the old /decoder/ page.
+  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "SEARCH"], ["trunked", "TRUNKED"], ["tvsats", "TV & SATS"], ["share", "SHARE FEEDS"], ["tx", "TRANSMIT"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
   function buildWorkbench() {
     if (st.wb) return st.wb;
     const host = document.querySelector(".stage") || document.body;
@@ -956,8 +959,9 @@
       `<label><span>GAIN <b data-gsr-gv></b></span><input type="range" min="0" max="100" step="1" data-gsr-gain></label></div>` +
       `<div class="gsr-row"><button type="button" class="gsr-btn" data-gsr="mute" aria-pressed="true">AUDIO MUTED</button><button type="button" class="gsr-btn" data-gsr="scan" aria-pressed="false">SCAN</button><span class="gsr-meter"><i data-gsr-meter></i></span><span class="gsr-level" data-gsr-level>—</span></div>` +
       `<p class="gsr-hint" data-gsr-bandhint></p></div>` +
+      `<div class="gsr-pane" data-gsr-pane="trunked" hidden></div>` +
+      `<div class="gsr-pane" data-gsr-pane="tvsats" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="share" hidden></div>` +
-      `<div class="gsr-pane" data-gsr-pane="decoder" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="tx" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="mesh" hidden></div>` +
       `<div class="gsr-pane" data-gsr-pane="gchat" hidden></div>` +
@@ -977,6 +981,7 @@
     wb.addEventListener("change", onWbChange);
     wb.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeWorkbench(); } });
     for (const c of wb.querySelectorAll("[data-gsr-spec], [data-gsr-wf]")) c.addEventListener("click", onScopeClick);
+    if (root.GsaSdrMayhem && root.GsaSdrMayhem.attach) root.GsaSdrMayhem.attach(wb);
     return wb;
   }
   // Minimize (Will, Dec 22 2026): collapse the SDR / Mesh Workbench to its title bar, keeping
@@ -1007,6 +1012,7 @@
     st.wbOpen = true; wb.hidden = false;
     document.body.classList.add("sdr-wb-open");
     if (root.GsaWelcome && root.GsaWelcome.stopSpin) root.GsaWelcome.stopSpin();
+    if (root.GsaSdrMayhem && root.GsaSdrMayhem.prefetch) root.GsaSdrMayhem.prefetch();
     showTab(tab || st.tab);
     renderWorkbench();
   }
@@ -1039,8 +1045,9 @@
     if (!st.wb || !st.wbOpen) return;
     renderWorkbenchHead();
     if (st.tab === "tuner") renderTuner();
+    else if (st.tab === "trunked") { if (root.GsaSdrMayhem) root.GsaSdrMayhem.renderTrunked(); }
+    else if (st.tab === "tvsats") { if (root.GsaSdrMayhem) root.GsaSdrMayhem.renderTvSats(); }
     else if (st.tab === "share") renderShareTab();
-    else if (st.tab === "decoder") renderDecoderTab();
     else if (st.tab === "tx") { if (root.GsaSdrTx) root.GsaSdrTx.render(); }
     else if (st.tab === "mesh") renderMeshTab();
     else if (st.tab === "gchat") { if (root.GsaMeshChat && root.GsaMeshChat.ensureTab) root.GsaMeshChat.ensureTab(); }
@@ -1201,7 +1208,6 @@
     const a = act.dataset.gsr;
     if (a === "close") closeWorkbench();
     else if (a === "min") toggleWorkbenchMin();
-    else if (a === "open-decoder") { if (ONAIR_ON) openDecoderHere(); }
     else if (a === "up" || a === "down") tune(st.tuned + (a === "up" ? 1 : -1) * st.step);
     else if (a === "mute") setMuted(!st.muted);
     else if (a === "scan") { st.scan = !st.scan; st.scanList = null; st.scanGroup = null; if (st.scan) scanStep(true); renderTuner(); }
@@ -1896,7 +1902,7 @@
       '<div class="gsr-freq-main"><b class="gsr-freq-mhz">' + esc(freqFmt(r.mhz)) + '</b><span class="gsr-freq-mode">' + esc(r.label) + "</span>" + (r.tone ? '<span class="gsr-freq-tone">' + esc(r.tone) + "</span>" : "") + (rightTag ? '<span class="gsr-freq-dist">' + esc(rightTag) + "</span>" : "") + "</div>" +
       '<div class="gsr-freq-desc">' + (meta || '<span class="gsr-freq-muted">No description</span>') + "</div>" +
       '<div class="gsr-freq-foot"><span class="gsr-freq-cat">' + esc(catLabel) + (r.cty ? " · " + esc(r.cty) + " County" : "") + "</span>" +
-      '<button type="button" class="gsr-btn gsr-xs" data-freq-tune="' + i + '">TUNE</button><button type="button" class="gsr-btn gsr-xs" data-freq-copy="' + i + '">COPY</button>' + (root.GsaScanBank ? root.GsaScanBank.rowBtnHtml(r, i) : '') + '</div>' + tg + "</div>";
+      '<button type="button" class="gsr-btn gsr-xs" data-freq-tune="' + i + '">TUNE</button>' + (r.trunk ? '<button type="button" class="gsr-btn gsr-xs gsr-primary" data-freq-trunk="' + i + '">TRUNK</button>' : '') + '<button type="button" class="gsr-btn gsr-xs" data-freq-copy="' + i + '">COPY</button>' + (root.GsaScanBank ? root.GsaScanBank.rowBtnHtml(r, i) : '') + '</div>' + tg + "</div>";
   }
   function freqSyncDropdowns(pane) {
     if (!fq.idx) return;
@@ -2148,6 +2154,15 @@
       if (r) { st.scan = false; tune(Math.round(r.mhz * 1e6), { mode: r.tune }); fq.status = "Tuned " + freqFmt(r.mhz) + " MHz " + r.tune + (st.dev ? "" : " (connect an SDR to listen)") + " · " + (r.desc || r.agency); renderFreqs(); renderWorkbenchHead(); }
       return true;
     }
+    const tr = t.closest("[data-freq-trunk]");
+    if (tr) {
+      const r = fq.rows[Number(tr.dataset.freqTrunk)];
+      if (r && root.GsaSdrMayhem && root.GsaSdrMayhem.openTrunked) {
+        st.scan = false;
+        root.GsaSdrMayhem.openTrunked({ hz: Math.round(r.mhz * 1e6), label: r.sys || r.desc || r.agency, mode: r.label, tgs: r.tgs || [] });
+      }
+      return true;
+    }
     const cp = t.closest("[data-freq-copy]");
     if (cp) { const r = fq.rows[Number(cp.dataset.freqCopy)]; if (r) freqCopy(freqFmt(r.mhz), cp); return true; }
     return false;
@@ -2214,37 +2229,6 @@
       "</div>";
   }
 
-  // ------------------------------------------------------------------ ONAIR DECODER tab (sdr-mesh.app only, GS-234)
-  // Will, Dec 22 2026: "take the new tab off the on air decoder tab." Nothing here opens a new tab any more.
-  // /decoder/ cannot be embedded in this page: it needs a cross-origin isolated document (COOP/COEP), and an
-  // iframe inside the map page is not isolated ("This page needs a secure isolated tab"). So the button opens
-  // the decoder in THIS tab (same window); the browser Back button returns to the map.
-  function openDecoderHere() {
-    const hadRadio = st.dev ? st.dev.name : "";
-    if (st.dev) {
-      addLog("Released " + hadRadio + " for the OnAir Decoder");
-      disconnect(true);
-    }
-    root.location.assign("/decoder/");
-  }
-  function renderDecoderTab() {
-    if (!ONAIR_ON || !st.wb || !st.wbOpen || st.tab !== "decoder") return;
-    const pane = st.wb.querySelector('[data-gsr-pane="decoder"]');
-    if (!pane) return;
-    pane.innerHTML =
-      '<div class="gsr-dec-card">' +
-      '<div class="gsr-dec-head"><strong>ONAIR SDR DECODER (412 MODES)</strong></div>' +
-      '<p class="gsr-hint">The full browser-side OnAir SDR receiver (ATSC &amp; DVB digital TV, DMR/P25/TETRA scanners, DECT, weather satellites, pagers, ADS-B, AIS, ham modes and more) over WebUSB in Chrome or Edge. It opens in this same tab; use your browser\'s Back button to return to the map.</p>' +
-      '<div class="gsr-row">' +
-      '<button type="button" class="gsr-btn gsr-primary gsr-wide" data-gsr="open-decoder">' + (st.dev ? "RELEASE RADIO &amp; OPEN ONAIR DECODER" : "OPEN ONAIR DECODER") + "</button>" +
-      "</div>" +
-      '<div class="gsr-dec-howto">' +
-      "<strong>Sharing live feeds to the map</strong>" +
-      '<p class="gsr-hint">One USB radio can be claimed by one browser tab at a time. To put your live aircraft, ships, mesh nodes, APRS or weather balloons on this map and share them via COMMUNITY FEED, come back here, tap <strong>CONNECT SDR</strong>, and switch on <strong>SHARE LIVE FEED</strong> in the <strong>SHARE FEEDS</strong> tab.</p>' +
-      "</div>" +
-      '<p class="gsr-dec-credit">Based on OnAir by Kristijonas Adomaitis &mdash; <a class="gsr-dec-link" href="https://on-air.dev" target="_blank" rel="noopener">on-air.dev</a> &middot; <a class="gsr-dec-link" href="https://github.com/adswill/OnAir-SDR/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener">OnAir contributors</a> &middot; GPL-3.0-or-later &middot; <a class="gsr-dec-link" href="/decoder/SOURCE.txt" target="_blank" rel="noopener">Source &amp; Notices</a></p>' +
-      "</div>";
-  }
   function renderLog() {
     const pane = st.wb && st.wb.querySelector('[data-gsr-pane="log"]');
     if (!pane || st.tab !== "log") return;
@@ -2994,6 +2978,18 @@
     stopOtherScans: () => { if (st.scan) { st.scan = false; clearTimeout(st.scanTimer); } },
     freqRows: () => fq.rows,
     tuned: () => ({ hz: st.tuned, mode: st.mode }),
+    log: (t) => addLog(t),
+  };
+  root.GsaSdrMayhemHost = {
+    workbench: () => st.wb,
+    showTab: (t) => showTab(t),
+    tune: (hz, opts) => { st.scan = false; return tune(hz, opts || { quiet: true }); },
+    hasDevice: () => Boolean(st.dev),
+    isHackrf: () => isHackrf(),
+    isMuted: () => Boolean(st.muted),
+    toggleMute: () => setMuted(!st.muted),
+    radioInfo: () => ({ rate: st.rate || 2.4e6, center: st.center || 0, tuned: st.tuned || 0 }),
+    playAudio: (pcm, rate) => playAudio({ pcm, rate, open: true }),
     log: (t) => addLog(t),
   };
 

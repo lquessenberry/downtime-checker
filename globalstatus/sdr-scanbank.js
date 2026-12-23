@@ -8,8 +8,6 @@
  */
 (function (root) {
   "use strict";
-  // GS-234: OPEN ONAIR only where the ONAIR DECODER exists (sdr-mesh.app build stamped by sites/build.py).
-  function onairOn() { try { return document.documentElement.getAttribute("data-onair-decoder") === "1"; } catch (e) { return false; } }
   const KEY = "gsrScanBankV1";
   const BULK_CAP = 100;
   const DWELLS = [0.5, 1, 2, 3, 5];
@@ -202,12 +200,11 @@
       '<button type="button" class="gsr-btn gsr-xs" data-sb-act="prev"' + (n ? "" : " disabled") + ">◀ PREV</button>" +
       '<button type="button" class="gsr-btn gsr-xs" data-sb-act="next"' + (n ? "" : " disabled") + ">NEXT ▶</button>" +
       '<button type="button" class="gsr-btn gsr-xs" data-sb-act="copy"' + (n ? "" : " disabled") + ">COPY LIST</button>" +
-      (onairOn() ? '<button type="button" class="gsr-btn gsr-xs gsr-sb-link" data-sb-act="onair">OPEN ONAIR</button>' : "") +
       '<button type="button" class="gsr-btn gsr-xs" data-sb-act="clear"' + (n ? "" : " disabled") + ">CLEAR ALL</button>" +
       "</div>" +
       '<p class="gsr-hint gsr-sb-note2" data-sb-note2' + (!sb.scanning && sb.note ? "" : " hidden") + ">" + esc(!sb.scanning ? sb.note : "") + "</p>" +
       list +
-      '<p class="gsr-hint">START SCAN steps the Workbench tuner through these channels at the chosen dwell. With an SDR connected it also retunes the radio and holds on a channel above the squelch. COPY LIST copies "MHz  Mode  Description" lines to paste into OnAir (/decoder/).</p>' +
+      '<p class="gsr-hint">START SCAN steps the Workbench tuner through these channels at the chosen dwell. With an SDR connected it also retunes the radio and holds on a channel above the squelch. COPY LIST copies "MHz  Mode  Description" lines to your clipboard.</p>' +
       "</section>";
   }
   function ensureHosts() {
@@ -366,7 +363,6 @@
     const act = t.closest("[data-sb-act]");
     if (!act) return false;
     const a = act.dataset.sbAct;
-    if (a === "onair") { const h = host(); if (onairOn() && h && h.showTab) h.showTab("decoder"); return true; } // GS-234: switch to the embedded ONAIR DECODER tab (no new tab)
     if (a === "add-all") { const rows = (host() && host().freqRows && host().freqRows()) || []; addAll(rows); changed(); return true; }
     if (a === "open") { openPanel(); return true; }
     if (a === "start") { start(); return true; }
