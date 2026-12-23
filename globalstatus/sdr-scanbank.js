@@ -21,6 +21,11 @@
 
   const host = () => root.GsaSdrScanHost || null;
   const wb = () => { const h = host(); return h ? h.workbench() : document.getElementById("sdr-workbench"); };
+  // GS-237: FREQUENCY SEARCH (the "freqs" pane) now lives in its own popup beside the Workbench.
+  const freqPop = () => document.getElementById("sdr-freq-search-popup");
+  const scope = () => [wb(), freqPop()].filter(Boolean);
+  const paneFor = (p) => { for (const root of (p === "freqs" ? [freqPop(), wb()] : [wb()])) { const pane = root && root.querySelector('[data-gsr-pane="' + p + '"]'); if (pane) return pane; } return null; };
+  const all = (sel) => scope().flatMap((r) => Array.from(r.querySelectorAll(sel)));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (m) => Number(m).toFixed(4).replace(/0$/, "");
   const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
@@ -210,7 +215,7 @@
     if (!w) return [];
     const out = [];
     for (const p of PANES) {
-      const pane = w.querySelector('[data-gsr-pane="' + p + '"]');
+      const pane = paneFor(p);
       if (!pane) continue;
       if (p === "freqs" && !pane.querySelector("[data-freq-results]")) continue; // not built yet
       let h = pane.querySelector(':scope > [data-sb-host]');
@@ -282,7 +287,7 @@
     const w = wb();
     if (!w) return;
     const label = "SCAN BANK (" + sb.items.length + ")";
-    for (const b of w.querySelectorAll("[data-sb-open-count], .gsr-sb-open")) {
+    for (const b of all("[data-sb-open-count], .gsr-sb-open")) {
       if (b.textContent !== label) b.textContent = label;
     }
   }
@@ -290,7 +295,7 @@
     const w = wb();
     if (!w) return;
     const rows = (host() && host().freqRows && host().freqRows()) || [];
-    for (const b of w.querySelectorAll("[data-freq-scan]")) {
+    for (const b of all("[data-freq-scan]")) {
       const r = rows[Number(b.dataset.freqScan)];
       if (!r) continue;
       const on = has(r);
@@ -299,7 +304,7 @@
       b.textContent = on ? "IN SCAN ✓" : "+ SCAN";
       b.title = on ? "Remove from Scan Bank" : "Add to Scan Bank";
     }
-    const bar = w.querySelector("[data-sb-bar]");
+    const bar = all("[data-sb-bar]")[0];
     if (bar) {
       const note = bar.querySelector("[data-sb-note]");
       if (sb.note && !note) bar.insertAdjacentHTML("beforeend", '<span class="gsr-sb-note" data-sb-note></span>');
@@ -315,10 +320,12 @@
     const h = host();
     renderAll();
     let tab = h && h.tab ? h.tab() : "";
-    if (!PANES.includes(tab)) { if (h && h.showTab) h.showTab("tuner"); tab = "tuner"; }
+    const fp = freqPop();
+    if (fp && !fp.hidden && !fp.classList.contains("is-min") && paneFor("freqs") && paneFor("freqs").querySelector("[data-sb-panel]")) tab = "freqs";
+    else if (!PANES.includes(tab) || tab === "freqs") { if (h && h.showTab) h.showTab("tuner"); tab = "tuner"; }
     renderAll();
     setTimeout(() => {
-      const pane = w.querySelector('[data-gsr-pane="' + tab + '"]');
+      const pane = paneFor(tab);
       const p = pane && pane.querySelector("[data-sb-panel]");
       if (p && p.scrollIntoView) p.scrollIntoView({ block: "start", behavior: "smooth" });
       if (p) { p.classList.add("is-flash"); setTimeout(() => p.classList.remove("is-flash"), 1400); }
