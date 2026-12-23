@@ -7,6 +7,7 @@
   var FREQ_V = "zf2";
   var SB_KEY = "gsrScanBankV1";
   var PENDING_KEY = "gsaDecoderPendingMemoriesV1";
+  var PICKS_KEY = "gsaDecoderZipPicksV1"; // GS-236: per-row picked channels (Scan Queue)
   var FREQ_SVC_CAT = { 1: "multi", 2: "police", 3: "fire", 4: "ems", 6: "multi", 7: "police", 8: "fire", 9: "ems", 14: "works", 22: "multi", 23: "police", 24: "fire", 25: "ems" };
   var CAT_LABEL = { police: "Police", fire: "Fire", ems: "EMS", multi: "Public safety", works: "Public works", air: "Aviation", rail: "Rail", ham: "Ham", marine: "Marine", wx: "Weather", trunk: "Trunked", other: "Other" };
   var CA_FSA_PROV = { A: "NL", B: "NS", C: "PE", E: "NB", G: "QC", H: "QC", J: "QC", K: "ON", L: "ON", M: "ON", N: "ON", P: "ON", R: "MB", S: "SK", T: "AB", V: "BC", X: "NT", Y: "YT" };
@@ -495,17 +496,17 @@
       seen.add(k); d.items.push(c); added++;
     });
     try { localStorage.setItem(SB_KEY, JSON.stringify({ v: 1, dwell: d.dwell || 1, items: d.items })); } catch (e) { note("Browser storage is blocked, so Scan Bank could not be saved."); return; }
-    note("Saved " + added + " to SDR Workbench Scan Bank" + (dup ? " (" + dup + " already there)" : "") + " · Scan Bank now has " + d.items.length + " channels. Open SDR Workbench → SCAN BANK on the map tab to scan them.");
+    note("Saved " + added + (rows === PICKS ? " selected" : "") + " to SDR Workbench Scan Bank" + (dup ? " (" + dup + " already there)" : "") + " · Scan Bank now has " + d.items.length + " channels. Open SDR Workbench → SCAN BANK on the map tab to scan them.");
   }
 
   // OnAir memories: /onair/data/memories.json in the IDBFS store. OnAir keeps its memory bank in memory once
   // loaded and saves it on every change and on exit, so the merge happens on the NEXT page load, before OnAir
   // starts (see applyPendingMemories below).
-  function queueOnAir(rows) {
+  function queueOnAir(rows, replace, what) {
     if (!rows.length) return;
     var pend = memoriesJson(rows);
     try {
-      var prev = JSON.parse(localStorage.getItem(PENDING_KEY) || "null");
+      var prev = replace ? null : JSON.parse(localStorage.getItem(PENDING_KEY) || "null");
       if (prev && Array.isArray(prev.memories)) {
         var have = new Set(prev.memories.map(function (m) { return m.freqHz + "|" + m.mode; }));
         pend.memories.forEach(function (m) { var k = m.freqHz + "|" + m.mode; if (!have.has(k)) { have.add(k); prev.memories.push(m); } });
@@ -514,8 +515,74 @@
       localStorage.setItem(PENDING_KEY, JSON.stringify(pend));
     } catch (e) { note("Browser storage is blocked, so the list could not be queued for OnAir. Use EXPORT ONAIR JSON instead."); return; }
     var n = pend.memories.length;
-    noteEl().innerHTML = "<b>" + n + " frequenc" + (n === 1 ? "y" : "ies") + " queued for OnAir Memory.</b> Reload this page to add them to OnAir's Memory (Receive → Memory). " +
+    noteEl().innerHTML = "<b>" + n + " " + (what ? what + " " : "") + "frequenc" + (n === 1 ? "y" : "ies") + " queued for OnAir Memory.</b> Reload this page to add them to OnAir's Memory (Receive → Memory). " +
       '<button type="button" class="dz-btn dz-primary" data-dz-reload>RELOAD NOW</button> <button type="button" class="dz-btn" data-dz-cancelq>CANCEL</button>';
+  }
+
+  // ------------------------------------------------------------------ GS-236: per-row picks (Scan Queue)
+  function pickKey(r) { return Number(r.mhz).toFixed(4) + "|" + String(r.desc || "") + "|" + String(r.agency || ""); }
+  var PICKS = [];
+  var PICKSET = new Set();
+  function picksLoad() {
+    try { var d = JSON.parse(localStorage.getItem(PICKS_KEY) || "null"); PICKS = d && Array.isArray(d.items) ? d.items.filter(function (x) { return x && Number(x.mhz) > 0; }) : []; } catch (e) { PICKS = []; }
+    PICKSET = new Set(PICKS.map(pickKey));
+  }
+  function picksSave() { try { localStorage.setItem(PICKS_KEY, JSON.stringify({ v: 1, items: PICKS })); } catch (e) { note("Browser storage is blocked, so the Scan Queue could not be saved."); } }
+  function addBtnHtml(r, i) {
+    var on = PICKSET.has(pickKey(r));
+    return '<button type="button" class="dz-btn dz-xs dz-add' + (on ? " added" : "") + '" data-dz-add="' + i + '" aria-pressed="' + on + '" title="' + (on ? "Remove from Scan Queue" : "Add to Scan Queue") + '">' + (on ? "\u2713 ADDED" : "+ ADD") + "</button>";
+  }
+  function syncRowButtons() {
+    if (!panel) return;
+    var bs = panel.querySelectorAll("[data-dz-add]");
+    for (var j = 0; j < bs.length; j++) {
+      var r = S.rows[Number(bs[j].getAttribute("data-dz-add"))];
+      if (!r) continue;
+      var on = PICKSET.has(pickKey(r));
+      bs[j].classList.toggle("added", on);
+      bs[j].setAttribute("aria-pressed", String(on));
+      bs[j].title = on ? "Remove from Scan Queue" : "Add to Scan Queue";
+      var txt = on ? "\u2713 ADDED" : "+ ADD";
+      if (bs[j].textContent !== txt) bs[j].textContent = txt;
+    }
+  }
+  function badgeOf(r) { return r.trunk ? (r.label && r.label !== "TRUNK" ? r.label : "TRUNKED") : (r.label || r.mode || ""); }
+  function renderQueue() {
+    if (!panel) return;
+    var q = panel.querySelector("#dz-queue");
+    if (!q) return;
+    var n = PICKS.length;
+    q.classList.toggle("empty", !n);
+    q.querySelector("#dz-qtitle").textContent = "SCAN QUEUE (" + n + ")";
+    q.querySelector("[data-dz-qload]").textContent = "LOAD SELECTED INTO ONAIR (" + n + ")";
+    var list = q.querySelector("#dz-qlist");
+    list.innerHTML = n ? PICKS.map(function (r, i) {
+      var d = rowDesc(r);
+      return '<div class="dz-qitem"><b class="dz-mhz">' + esc(fmt(r.mhz)) + '</b><span class="dz-badge' + (r.trunk ? " trunk" : "") + '">' + esc(badgeOf(r)) + "</span>" +
+        '<span class="dz-qdesc" title="' + esc(d) + '">' + (d ? esc(d) : '<span class="dz-muted">No description</span>') + (r.from ? '<span class="dz-cat"> · ' + esc(r.from) + "</span>" : "") + "</span>" +
+        '<button type="button" class="dz-qx" data-dz-qrm="' + i + '" title="Remove" aria-label="Remove from Scan Queue">&times;</button></div>';
+    }).join("") : '<p class="dz-qempty">Tap <b>+ ADD</b> on any frequency to pick it for scanning.</p>';
+  }
+  function togglePick(i) {
+    var r = S.rows[i];
+    if (!r) return;
+    var k = pickKey(r);
+    if (PICKSET.has(k)) { PICKS = PICKS.filter(function (x) { return pickKey(x) !== k; }); PICKSET.delete(k); }
+    else {
+      PICKS.push({ mhz: Number(r.mhz), mode: r.mode, label: r.label, tone: r.tone, agency: r.agency, sys: r.sys, cty: r.cty, loc: r.loc, desc: r.desc, cat: r.cat, trunk: !!r.trunk, tune: r.tune, from: S.mode === "zip" && S.zip ? S.zip : (S.label || "") });
+      PICKSET.add(k);
+    }
+    picksSave(); syncRowButtons(); renderQueue();
+  }
+  function removePick(i) {
+    if (i < 0 || i >= PICKS.length) return;
+    PICKSET.delete(pickKey(PICKS[i])); PICKS.splice(i, 1);
+    picksSave(); syncRowButtons(); renderQueue();
+  }
+  function clearPicks() {
+    PICKS = []; PICKSET = new Set();
+    picksSave(); syncRowButtons(); renderQueue();
+    note("Scan Queue cleared.");
   }
 
   // ------------------------------------------------------------------ UI
@@ -562,12 +629,18 @@
       '<div class="dz-pills" id="dz-pills">' + PILLS.map(function (p) { return '<button type="button" class="dz-pill' + (p[0] === "all" ? " on" : "") + '" data-dz-pill="' + p[0] + '">' + p[1] + "</button>"; }).join("") + "</div>" +
       '<div class="dz-actions" id="dz-actions">' +
       '<button type="button" class="dz-btn" data-dz-copyall>COPY ALL</button>' +
-      '<button type="button" class="dz-btn" data-dz-onair title="Adds the filtered list to OnAir\'s Memory (Receive → Memory) on the next reload">LOAD INTO ONAIR MEMORY</button>' +
+      '<button type="button" class="dz-btn" data-dz-onair title="Adds every filtered frequency to OnAir\'s Memory (Receive → Memory) on the next reload">LOAD ALL FILTERED</button>' +
       '<button type="button" class="dz-btn" data-dz-sb title="Saves to the SDR Workbench Scan Bank shared on sdr-mesh.app">SAVE TO SCAN BANK</button>' +
       '<button type="button" class="dz-btn" data-dz-csv>EXPORT CSV</button>' +
       '<button type="button" class="dz-btn" data-dz-ojson title="OnAir memories JSON: import it in OnAir with Receive → Memory → Import">EXPORT ONAIR JSON</button>' +
       '<button type="button" class="dz-btn" data-dz-ocsv title="OnAir memories CSV: import it in OnAir with Receive → Memory → Import">EXPORT ONAIR CSV</button>' +
       "</div>" +
+      '<section class="dz-queue empty" id="dz-queue" aria-label="Scan Queue">' +
+      '<div class="dz-qhead"><button type="button" class="dz-qtitle" id="dz-qtitle" data-dz-qtoggle aria-expanded="true" title="Show or hide the Scan Queue">SCAN QUEUE (0)</button>' +
+      '<span class="dz-qacts"><button type="button" class="dz-btn dz-xs dz-primary" data-dz-qload title="Adds only the picked channels to OnAir\'s Memory on the next reload">LOAD SELECTED INTO ONAIR (0)</button>' +
+      '<button type="button" class="dz-btn dz-xs" data-dz-qsb title="Saves the picked channels to the SDR Workbench Scan Bank">SAVE SELECTED TO SCAN BANK</button>' +
+      '<button type="button" class="dz-btn dz-xs" data-dz-qclear title="Remove all picks">CLEAR</button></span></div>' +
+      '<div class="dz-qlist" id="dz-qlist"></div></section>' +
       '<p class="dz-status" id="dz-status"></p>' +
       '<p class="dz-note" id="dz-note" role="status"></p>' +
       '<div class="dz-results" id="dz-results"></div>' +
@@ -575,6 +648,7 @@
       "</div>";
     document.body.appendChild(panel);
     noteBox = panel.querySelector("#dz-note");
+    picksLoad(); renderQueue();
 
     // Keep pointer / keyboard events inside the panel from reaching OnAir's canvas handlers.
     ["pointerdown", "pointerup", "mousedown", "mouseup", "click", "dblclick", "wheel", "touchstart", "touchend", "keydown", "keyup", "keypress", "contextmenu"].forEach(function (ev) {
@@ -614,6 +688,14 @@
     if (pill) { S.pill = pill.getAttribute("data-dz-pill"); S.shown = PAGE; apply(); render(); return; }
     var more = t.closest("[data-dz-more]");
     if (more) { S.shown += PAGE; renderResults(); return; }
+    var ad = t.closest("[data-dz-add]");
+    if (ad) { togglePick(Number(ad.getAttribute("data-dz-add"))); return; }
+    var qrm = t.closest("[data-dz-qrm]");
+    if (qrm) { removePick(Number(qrm.getAttribute("data-dz-qrm"))); return; }
+    if (t.closest("[data-dz-qclear]")) { clearPicks(); return; }
+    if (t.closest("[data-dz-qtoggle]")) { var qq = panel.querySelector("#dz-queue"); var col = !qq.classList.contains("collapsed"); qq.classList.toggle("collapsed", col); t.closest("[data-dz-qtoggle]").setAttribute("aria-expanded", String(!col)); return; }
+    if (t.closest("[data-dz-qload]")) { if (!PICKS.length) { note("Pick some frequencies with + ADD first."); return; } queueOnAir(PICKS.slice(), true, "selected"); return; }
+    if (t.closest("[data-dz-qsb]")) { if (!PICKS.length) { note("Pick some frequencies with + ADD first."); return; } saveToScanBank(PICKS); return; }
     var cp = t.closest("[data-dz-copy]");
     if (cp) { var r = S.rows[Number(cp.getAttribute("data-dz-copy"))]; if (r) copyText(fmt(r.mhz), cp); return; }
     var tg = t.closest("[data-dz-tg]");
@@ -679,7 +761,8 @@
     return '<div class="dz-row' + (r.trunk ? " is-trunk" : "") + '">' +
       '<div class="dz-main"><b class="dz-mhz">' + esc(fmt(r.mhz)) + '</b><span class="dz-badge' + (r.trunk ? " trunk" : "") + '">' + esc(badge) + "</span>" +
       (r.tone ? '<span class="dz-tone">' + esc(r.tone) + "</span>" : "") + (right ? '<span class="dz-dist">' + esc(right) + "</span>" : "") +
-      '<button type="button" class="dz-btn dz-xs dz-copy" data-dz-copy="' + i + '">COPY</button></div>' +
+      '<button type="button" class="dz-btn dz-xs dz-copy" data-dz-copy="' + i + '">COPY</button>' +
+      addBtnHtml(r, i) + "</div>" +
       '<div class="dz-desc">' + (meta || '<span class="dz-muted">No description</span>') + '<span class="dz-cat"> · ' + esc(r.trunk ? "Trunked" : (CAT_LABEL[r.cat] || "")) + (r.cty ? " · " + esc(r.cty) + " County" : "") + "</span></div>" + tg + "</div>";
   }
   function renderResults() {
@@ -701,5 +784,5 @@
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
-  window.GsaDecoderZipSearch = { state: S, lookup: lookup, open: openPanel };
+  window.GsaDecoderZipSearch = { state: S, lookup: lookup, open: openPanel, picks: function () { return PICKS.slice(); } };
 })();
