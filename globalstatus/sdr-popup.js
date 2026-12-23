@@ -29,6 +29,7 @@
     { key: "aprs", name: "LOCAL APRS STATIONS", tune: 144.39e6, mode: "NFM", ttl: 60 * 60e3, sw: "#fbbf24", bands: ["aprs", "ft8"], desc: "2 m APRS packet positions (144.390 MHz; 144.800 MHz in Europe) plus FT8 / JS8 grid spots when tuned to an FT8 or JS8 frequency" },
     { key: "sonde", name: "LOCAL WEATHER BALLOONS", tune: 403.0e6, mode: "NFM", ttl: 30 * 60e3, sw: "#f0abfc", desc: "Radiosondes (RS41 and DFM) on 400-406 MHz with temperature, humidity and predicted landing" },
     { key: "mesh", name: "LOCAL MESH NODES", tune: 906.875e6, mode: "NFM", ttl: 2 * 3600e3, sw: "#c4b5fd", desc: "Meshtastic, MeshCore and LoRa nodes your antenna hears (906.875 / 915 / 868 MHz presets)" },
+    { key: "sitemesh", name: "SITE MESH RADIOS", ttl: 3 * 60e3, sw: "#12b76a", desc: "Live mesh radios connected on this site and the over-the-air nodes they hear (3-min TTL)" },
     { key: "uat", name: "LOCAL UAT AIRCRAFT", tune: 978e6, mode: "AM", ttl: 120e3, sw: "#7dd3fc", desc: "978 MHz UAT aircraft plus FIS-B ground towers and airport weather" },
     { key: "acars", name: "LOCAL ACARS / VDL2", tune: 131.55e6, mode: "AM", ttl: 30 * 60e3, sw: "#fda4af", bands: ["acars", "vdl2"], desc: "Aircraft ACARS (131.550 MHz) and VDL2 (136.975 MHz): positions, ground stations and messages" },
     { key: "dispatch", name: "LOCAL RADIO GPS UNITS", tune: 460.0e6, mode: "NFM", ttl: 30 * 60e3, sw: "#fb923c", desc: "GPS reports from P25, DMR, NXDN and TETRA radios (location data only)" },
@@ -80,6 +81,8 @@
     share: { on: false, armed: false, timer: 0, busy: false, sent: 0, lastAt: 0, lastCount: 0, note: "", wait: 0 },
     decoder: { open: false, ready: false, lastAt: 0, note: "" },
     mesh: { dev: null, sess: null, connecting: false, choosing: false, message: "", msgKind: "", info: {}, lora: null, channels: [], messages: [], nodes: new Map(), myId: "", sim: null, ready: false, otaSkipped: 0, filter: "", chat: { to: "ch:0", text: "", sending: false } },
+    siteMesh: { presenceTimer: 0, peersTimer: 0, siteGeo: null, siteGeoWatch: 0, peers: [], gatewayId: "gw-" + Math.random().toString(36).slice(2, 10), lastLocSource: "", lastPresenceAt: 0 },
+    bridge: { seenIds: new Map(), seenPkts: new Map(), seenHashes: new Map(), lastTxAt: 0, txQueue: [], txTimer: 0, wired: false, txCount: 0, rxCount: 0 },
     myDevices: { on: false, saved: null },
   };
 
@@ -206,6 +209,7 @@
     const l = BYKEY[key];
     if (!l) return false;
     if (key === "sat") return Boolean(st.layers.sat);
+    if (key === "sitemesh") return Boolean(st.layers.sitemesh);
     if (key === "mesh" && st.mesh.dev) return true; // the mesh radio is the mesh source
     if (!st.dev || !l.tune) return false;
     return (l.bands || [bandOf(l.tune)]).includes(bandOf(st.tuned));
@@ -214,6 +218,7 @@
     if (!st.layers[key]) return "—";
     if (key === "range") return receiver() ? "ON" : "TAP MAP";
     if (key === "sat") return st.satInfo ? String(visibleTargets("sat").filter((t) => t.visible).length || visibleTargets("sat").length) : "LOADING";
+    if (key === "sitemesh") return String(visibleTargets("sitemesh").length);
     if (key === "mesh" && st.mesh.dev) return String(visibleTargets("mesh").length);
     if (!st.dev) return "NO RADIO";
     if (!isLive(key)) return "PAUSED";
@@ -436,6 +441,7 @@
     }
     L().show(key, on);
     if (key === "sat") { if (on) startSats(); else stopSats(); hideCardFor(key); render(); return; }
+    if (key === "sitemesh") { if (on) startSiteMeshPeers(); else stopSiteMeshPeers(); hideCardFor(key); render(); return; }
     if (on) { redraw(key); if (key === "mesh") meshFeedAll(); if (st.dev && !(key === "mesh" && st.mesh.dev)) tune(l.tune, { mode: l.mode, fromLayer: true }); }
     else {
       L().clear(key); st.targets[key].clear();
@@ -840,6 +846,7 @@
     if (kind === "ais") return src + rows([["MMSI", t.mmsi], ["Name", t.shipName], ["Call sign", t.callsign], ["Class", t.cls], ["Ship type", t.shiptype != null ? shipType(t.shiptype) : ""], ["Speed", Number.isFinite(t.sog) ? t.sog.toFixed(1) + " kn" : ""], ["Course", Number.isFinite(t.cog) ? Math.round(t.cog) + "°" : ""], ["Heading", Number.isFinite(t.heading) ? t.heading + "°" : ""], ["Destination", t.dest], ["Channel", t.channel ? "AIS " + t.channel : ""], ["Range", rangeText(t)], ["Messages", t.packets], ["Last heard", ago(t.seen)]]);
     if (kind === "aprs") return src + rows([["Call sign", t.call], ["Station", APRS_SYMBOLS[t.symbol] || (t.symbol ? "Symbol " + t.symbol : "")], ["Comment", t.comment || t.status], ["Format", t.format], ["Speed", Number.isFinite(t.speedKn) ? t.speedKn + " kn" : ""], ["Path", t.digis], ["Range", rangeText(t)], ["Packets", t.packets], ["Last heard", ago(t.seen)]]);
     if (kind === "sonde") return src + rows([["Serial", t.serial], ["Type", t.type || "RS41"], ["Temperature", Number.isFinite(t.tempC) ? t.tempC.toFixed(1) + " °C" : t.ptu === "calibrating" ? "calibrating…" : ""], ["Humidity", Number.isFinite(t.rh) ? t.rh + " %" : ""], ["Altitude", Number.isFinite(t.alt) ? Math.round(t.alt).toLocaleString() + " m" : ""], ["Climb", Number.isFinite(t.vU) ? t.vU.toFixed(1) + " m/s" : ""], ["Wind", Number.isFinite(t.vE) ? Math.hypot(t.vE, t.vN).toFixed(1) + " m/s" : ""], ["Satellites", t.sats], ["Frame", t.frame], ["Predicted burst", t.burst ? t.burst.lat.toFixed(3) + ", " + t.burst.lon.toFixed(3) : ""], ["Predicted landing", t.landing ? t.landing.lat.toFixed(3) + ", " + t.landing.lon.toFixed(3) + (t.landMin ? " in about " + t.landMin + " min" : "") : ""], ["Range", rangeText(t)], ["Last heard", ago(t.seen)]]) + `<p class="gsr-src">Landing is a simple estimate from the last measured climb rate and wind.</p>`;
+    if (kind === "sitemesh") return siteMeshCardHtml(item, t);
     if (kind === "mesh" && t.src === "device") return meshCardHtml(item, t);
     if (kind === "mesh") return src + rows([["Node", t.nodeId], ["Long name", t.longName], ["Short name", t.shortName], ["Protocol", t.proto], ["Packet", t.portName], ["Hardware", t.hw || t.nodeType], ["Hops", t.hops], ["SNR", Number.isFinite(t.snr) ? t.snr + " dB" : ""], ["Signal", Number.isFinite(t.rssi) ? t.rssi + " dBFS" : ""], ["LoRa", t.sf ? "SF" + t.sf + " · " + t.bw / 1e3 + " kHz" + (t.preset ? " · " + t.preset : "") : ""], ["Encrypted", t.encrypted === true ? "yes (private channel)" : t.encrypted === false ? "no (default key)" : ""], ["Altitude", Number.isFinite(t.alt) && t.alt ? t.alt + " m" : ""], ["Range", rangeText(t)], ["Packets", t.packets], ["Last heard", ago(t.seen)]]);
     if (kind === "uat" && t.uatKind === "tower") return src + rows([["Type", "FIS-B ground station"], ["Position", t.lat.toFixed(3) + ", " + t.lon.toFixed(3)], ["Time slot", t.slot], ["Products heard", t.products], ["Range", rangeText(t)], ["Last heard", ago(t.seen)]]);
@@ -2547,14 +2554,21 @@
     // the mesh radio replaces SDR over-the-air mesh pins
     for (const [id, t] of st.targets.mesh) if (t.src !== "device") { st.targets.mesh.delete(id); if (L()) L().removeItem("mesh", id); }
     if (!st.layers.mesh) setLayer("mesh", true); else meshFeedAll();
+    if (!st.layers.sitemesh) setLayer("sitemesh", true); else fetchSiteMeshPeers();
+    startSiteMeshPresence();
+    wireMeshBridge();
+    if (root.GsaMeshChat && root.GsaMeshChat.setRadioConnected) root.GsaMeshChat.setRadioConnected(true, st.mesh.dev);
     if (st.dev && bandOf(st.tuned) === "mesh") { const next = focusLayer(); if (next) tune(next.tune, { mode: next.mode, fromLayer: true }); }
-    addLog(`Mesh radio connected: ${st.mesh.dev.name} (${st.mesh.dev.proto}). It is now the mesh source${st.dev ? "; the SDR keeps the other bands" : ""}.`);
+    addLog(`Mesh radio connected: ${st.mesh.dev.name} (${st.mesh.dev.proto}). Live map presence & site↔radio bridge active${st.dev ? "; the SDR keeps the other bands" : ""}.`);
     render();
   }
   function onMeshClosed(reason) {
     const m = st.mesh;
     if (!m.dev && !m.connecting) return;
     const had = Boolean(m.dev);
+    const oldNodeId = m.myId || (m.info && m.info.nodeId) || "";
+    stopSiteMeshPresence(oldNodeId);
+    if (root.GsaMeshChat && root.GsaMeshChat.setRadioConnected) root.GsaMeshChat.setRadioConnected(false);
     m.dev = null; m.sess = null; m.sim = null;
     for (const [id, t] of st.targets.mesh) if (t.src === "device") { st.targets.mesh.delete(id); if (L()) L().removeItem("mesh", id); }
     hideCardFor("mesh");
@@ -2623,13 +2637,13 @@
         if (e.telemetry && e.telemetry.device) { const d = e.telemetry.device; Object.assign(patch, { battery: d.battery, voltage: d.voltage, chUtil: d.chUtil, airUtilTx: d.airUtilTx, uptime: d.uptime }); }
         if (e.telemetry && e.telemetry.env) { const v = e.telemetry.env; Object.assign(patch, { tempC: v.tempC, rh: v.rh, pressure: v.pressure }); }
         meshNode(e.fromId, patch);
-        if (e.port === 1 && e.text) meshMessage({ ch: e.broadcast ? chName(e.channel) : "Direct", dm: !e.broadcast, fromId: e.fromId, from: nodeName(e.fromId), snr: e.snr, hops: e.hops, text: e.text });
+        if (e.port === 1 && e.text) { meshMessage({ ch: e.broadcast ? chName(e.channel) : "Direct", dm: !e.broadcast, fromId: e.fromId, from: nodeName(e.fromId), snr: e.snr, hops: e.hops, text: e.text }); if (e.broadcast) bridgeLoraToWeb({ fromId: e.fromId, from: nodeName(e.fromId), text: e.text, pktId: e.id || e.packetId || "", dm: false }); }
         if (e.port === 5 && e.requestId) meshChatResult(e.requestId, e.routing ? "failed" : "delivered", e.routingName || (e.routing ? "Failed" : "Delivered"));
         break;
       }
-      case "configComplete": m.ready = true; addLog(`Mesh radio: ${m.nodes.size} nodes, ${m.channels.length} channels loaded`); break;
+      case "configComplete": m.ready = true; addLog(`Mesh radio: ${m.nodes.size} nodes, ${m.channels.length} channels loaded`); postSiteMeshPresence(); break;
       case "rebooted": addLog("Mesh radio restarted"); break;
-      case "mcSelf": m.myId = e.id; Object.assign(m.info, { nodeId: e.id, name: e.name, kind: e.kind, freq: e.freqMHz ? e.freqMHz.toFixed(3) + " MHz" : "", lora: e.sf ? `SF${e.sf} · ${e.bwKHz} kHz · CR 4/${e.cr}` : "" }); meshNode(e.id, { own: true, longName: e.name, nodeKind: e.kind, proto: "MeshCore", pubkey: e.pubkey, lat: e.lat, lon: e.lon, heardAt: now }); break;
+      case "mcSelf": m.myId = e.id; Object.assign(m.info, { nodeId: e.id, name: e.name, kind: e.kind, freq: e.freqMHz ? e.freqMHz.toFixed(3) + " MHz" : "", lora: e.sf ? `SF${e.sf} · ${e.bwKHz} kHz · CR 4/${e.cr}` : "" }); meshNode(e.id, { own: true, longName: e.name, nodeKind: e.kind, proto: "MeshCore", pubkey: e.pubkey, lat: e.lat, lon: e.lon, heardAt: now }); postSiteMeshPresence(); break;
       case "mcDeviceInfo": Object.assign(m.info, { hw: e.model, firmware: e.version || (e.fwVer ? "v" + e.fwVer : "") }); break;
       case "mcContact": meshNode(e.id, { longName: e.name, nodeKind: e.kind, role: e.kind, proto: "MeshCore", pubkey: e.pubkey, lat: e.lat, lon: e.lon, hops: e.hops, heardAt: secsToMs(e.lastAdvert) || (e.push ? now : undefined) }); break;
       case "mcChannel": m.channels = m.channels.filter((c) => c.index !== e.index); if (e.name) { m.channels.push({ index: e.index, name: plain(e.name), role: e.index === 0 ? "Primary" : "Secondary" }); m.channels.sort((a, b) => a.index - b.index); } break;
@@ -2639,6 +2653,7 @@
         else { const mm = /^([^:]{1,32}):\s*([\s\S]*)$/.exec(text); if (mm) { from = mm[1]; text = mm[2]; } }
         if (fromId) meshNode(fromId, { heardAt: now, snr: e.snr, pubkeyPrefix: e.fromPrefix });
         meshMessage({ ch: e.dm ? "Direct" : chName(e.channel), dm: e.dm, fromId, from: from || "Unknown", snr: e.snr, hops: e.hops, text });
+        if (!e.dm && text) bridgeLoraToWeb({ fromId: fromId || ("mc-" + (from || "node")), from: from || "MeshCore", text, pktId: "", dm: false });
         break;
       }
       case "mcSent": meshChatByAck(e.ack, "sent", "Sent, waiting for delivery", e.timeoutMs); break;
@@ -2655,6 +2670,361 @@
     return src + rows([["Node", t.nodeId], ["Long name", t.longName], ["Short name", t.shortName], ["Protocol", t.proto], ["Type", t.nodeKind && t.nodeKind !== t.role ? t.nodeKind : ""], ["Role", t.role], ["Hardware", t.hw], ["Battery", Number.isFinite(t.battery) ? (t.battery > 100 ? "external power" : t.battery + " %") : ""], ["Voltage", Number.isFinite(t.voltage) && t.voltage ? t.voltage.toFixed(2) + " V" : ""], ["Channel use", Number.isFinite(t.chUtil) ? t.chUtil.toFixed(1) + " %" : ""], ["Airtime (TX)", Number.isFinite(t.airUtilTx) ? t.airUtilTx.toFixed(1) + " %" : ""], ["Temperature", Number.isFinite(t.tempC) ? t.tempC.toFixed(1) + " °C" : ""], ["Humidity", Number.isFinite(t.rh) ? Math.round(t.rh) + " %" : ""], ["Pressure", Number.isFinite(t.pressure) ? t.pressure.toFixed(1) + " hPa" : ""], ["Altitude", Number.isFinite(t.alt) && t.alt ? t.alt + " m" : ""], ["Position", Number.isFinite(t.precisionBits) && t.precisionBits > 0 && t.precisionBits < 32 ? "approximate (shared at reduced precision)" : ""], ["Hops away", t.hops], ["SNR", Number.isFinite(t.snr) && !t.own ? t.snr + " dB" : ""], ["Signal", Number.isFinite(t.rssi) && t.rssi && !t.own ? t.rssi + " dBm" : ""], ["Last packet", t.lastPort], ["Heard via", t.viaMqtt ? "internet (MQTT), not over the air" : ""], ["Range", rangeText(t)], ["Last heard", t.own ? "now (connected)" : agoLong(t.heardAt)]]);
   }
 
+  // ------------------------------------------------------------------ SITE MESH RADIOS (shared map) + Two-Way Site <-> LoRa Radio Bridge
+  const SITE_MESH_POLL_MS = 20000;
+  const BRIDGE_SEEN_TTL = 10 * 60e3;
+  const BRIDGE_TX_GAP_MS = 5000;
+
+  function validGeo(lat, lon) {
+    return typeof lat === "number" && typeof lon === "number" && Number.isFinite(lat) && Number.isFinite(lon) &&
+      lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 && !(Math.abs(lat) < 0.0001 && Math.abs(lon) < 0.0001);
+  }
+
+  function requestSiteGeo() {
+    const sm = st.siteMesh;
+    const geo = root.navigator && root.navigator.geolocation;
+    if (!geo || sm.siteGeoWatch) return;
+    const onPos = (pos) => {
+      const c = pos && pos.coords;
+      if (!c || !validGeo(c.latitude, c.longitude)) return;
+      const had = Boolean(sm.siteGeo);
+      sm.siteGeo = { lat: c.latitude, lon: c.longitude, at: Date.now() };
+      if (!had && st.mesh.dev) postSiteMeshPresence();
+    };
+    try {
+      geo.getCurrentPosition(onPos, () => {}, { enableHighAccuracy: false, maximumAge: 60000, timeout: 10000 });
+      sm.siteGeoWatch = geo.watchPosition(onPos, () => {}, { enableHighAccuracy: false, maximumAge: 60000, timeout: 15000 });
+    } catch (e) { /* geolocation unavailable */ }
+  }
+
+  function stopSiteGeo() {
+    const sm = st.siteMesh;
+    if (sm.siteGeoWatch && root.navigator && root.navigator.geolocation) {
+      try { root.navigator.geolocation.clearWatch(sm.siteGeoWatch); } catch (e) { /* */ }
+    }
+    sm.siteGeoWatch = 0;
+  }
+
+  function ownMeshPosition() {
+    const own = st.mesh.myId ? st.mesh.nodes.get(st.mesh.myId) : null;
+    if (own && validGeo(own.lat, own.lon)) {
+      return { lat: own.lat, lon: own.lon, locSource: "radio-gps" };
+    }
+    if (st.siteMesh.siteGeo && validGeo(st.siteMesh.siteGeo.lat, st.siteMesh.siteGeo.lon)) {
+      return { lat: st.siteMesh.siteGeo.lat, lon: st.siteMesh.siteGeo.lon, locSource: "site-geo" };
+    }
+    return null;
+  }
+
+  function collectOtaNeighbors() {
+    const out = [];
+    const now = Date.now();
+    for (const n of st.mesh.nodes.values()) {
+      if (!n || n.id === st.mesh.myId || n.own) continue;
+      if (n.viaMqtt) continue; // exclude MQTT-heard nodes
+      if (!validGeo(n.lat, n.lon)) continue;
+      if (n.heardAt && now - n.heardAt > MESH_NODE_TTL) continue;
+      const item = { nodeId: n.id, shortName: n.shortName || "", longName: n.longName || "", lat: n.lat, lon: n.lon };
+      if (Number.isFinite(n.snr)) item.snr = n.snr;
+      if (Number.isFinite(n.rssi)) item.rssi = n.rssi;
+      if (Number.isFinite(n.hops)) item.hops = n.hops;
+      out.push(item);
+      if (out.length >= 64) break;
+    }
+    return out;
+  }
+
+  async function postSiteMeshPresence(opts) {
+    const sm = st.siteMesh;
+    if (opts && opts.offline) {
+      const nid = opts.nodeId || st.mesh.myId;
+      if (!nid) return null;
+      try {
+        await fetch("/mesh/relay.php?action=presence", {
+          method: "POST", credentials: "omit", cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nodeId: nid, offline: true }),
+        });
+      } catch (e) { /* ignore */ }
+      return null;
+    }
+    if (!st.mesh.dev) return null;
+    const nodeId = st.mesh.myId || (st.mesh.info && st.mesh.info.nodeId) || ("site-" + sm.gatewayId);
+    const pos = ownMeshPosition();
+    if (!pos) return null;
+    const own = st.mesh.myId ? st.mesh.nodes.get(st.mesh.myId) : null;
+    const payload = {
+      nodeId,
+      shortName: (own && own.shortName) || "",
+      longName: (own && own.longName) || (st.mesh.info && st.mesh.info.name) || (st.mesh.dev && st.mesh.dev.name) || nodeId,
+      protocol: st.mesh.dev.proto === "MeshCore" ? "meshcore" : "meshtastic",
+      lat: pos.lat,
+      lon: pos.lon,
+      locSource: pos.locSource,
+      neighbors: collectOtaNeighbors(),
+    };
+    sm.lastLocSource = pos.locSource;
+    try {
+      const r = await fetch("/mesh/relay.php?action=presence", {
+        method: "POST", credentials: "omit", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j && j.ok) {
+        sm.lastPresenceAt = Date.now();
+        if (st.layers.sitemesh) fetchSiteMeshPeers();
+      }
+      return j;
+    } catch (e) { return null; }
+  }
+
+  function startSiteMeshPresence() {
+    const sm = st.siteMesh;
+    requestSiteGeo();
+    if (sm.presenceTimer) clearInterval(sm.presenceTimer);
+    setTimeout(() => { if (st.mesh.dev) postSiteMeshPresence(); }, 1500);
+    sm.presenceTimer = setInterval(() => { if (st.mesh.dev) postSiteMeshPresence(); }, SITE_MESH_POLL_MS);
+  }
+
+  function stopSiteMeshPresence(oldNodeId) {
+    const sm = st.siteMesh;
+    if (sm.presenceTimer) { clearInterval(sm.presenceTimer); sm.presenceTimer = 0; }
+    stopSiteGeo();
+    if (oldNodeId) postSiteMeshPresence({ offline: true, nodeId: oldNodeId });
+  }
+
+  async function fetchSiteMeshPeers() {
+    if (!st.layers.sitemesh) return [];
+    try {
+      const r = await fetch("/mesh/relay.php?action=peers", { method: "GET", credentials: "omit", cache: "no-store" });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j || !Array.isArray(j.peers)) return [];
+      st.siteMesh.peers = j.peers;
+      applySiteMeshPeers(j.peers);
+      return j.peers;
+    } catch (e) { return []; }
+  }
+
+  function applySiteMeshPeers(peers) {
+    if (!st.layers.sitemesh) return;
+    const keepIds = new Set();
+    const peerIds = new Set();
+    for (const p of peers) {
+      if (!p || !p.nodeId || !validGeo(p.lat, p.lon)) continue;
+      peerIds.add(p.nodeId);
+      const id = "peer-" + p.nodeId;
+      keepIds.add(id);
+      const t = touch("sitemesh", id, { nodeId: p.nodeId });
+      t.isPeer = true;
+      t.own = Boolean(st.mesh.myId && p.nodeId === st.mesh.myId);
+      t.nodeId = p.nodeId;
+      t.shortName = p.shortName || "";
+      t.longName = p.longName || "";
+      t.proto = p.protocol === "meshcore" ? "MeshCore" : "Meshtastic";
+      t.locSource = p.locSource === "site-geo" ? "site-geo" : "radio-gps";
+      t.updatedAt = p.updatedAt ? p.updatedAt * 1000 : Date.now();
+      t.neighborCount = Array.isArray(p.neighbors) ? p.neighbors.length : 0;
+      t.lat = p.lat; t.lon = p.lon;
+      t.ttl = 3 * 60e3;
+      t.icon = "sitemesh";
+      t.name = p.longName || p.shortName || p.nodeId;
+      t.label = (t.own ? "★ " : "") + (p.shortName || p.longName || p.nodeId);
+    }
+    for (const p of peers) {
+      if (!p || !Array.isArray(p.neighbors)) continue;
+      const viaName = p.shortName || p.longName || p.nodeId;
+      for (const nb of p.neighbors) {
+        if (!nb || !nb.nodeId || peerIds.has(nb.nodeId) || !validGeo(nb.lat, nb.lon)) continue;
+        const id = "nbr-" + nb.nodeId;
+        keepIds.add(id);
+        const t = touch("sitemesh", id, { nodeId: nb.nodeId });
+        t.isPeer = false;
+        t.nodeId = nb.nodeId;
+        t.shortName = nb.shortName || "";
+        t.longName = nb.longName || "";
+        t.proto = p.protocol === "meshcore" ? "MeshCore" : "Meshtastic";
+        t.heardVia = viaName;
+        t.snr = nb.snr; t.rssi = nb.rssi; t.hops = nb.hops;
+        t.updatedAt = p.updatedAt ? p.updatedAt * 1000 : Date.now();
+        t.lat = nb.lat; t.lon = nb.lon;
+        t.ttl = 3 * 60e3;
+        t.icon = "sitemesh_nbr";
+        t.name = nb.longName || nb.shortName || nb.nodeId;
+        t.label = nb.shortName || nb.longName || nb.nodeId;
+      }
+    }
+    for (const id of Array.from(st.targets.sitemesh.keys())) {
+      if (!keepIds.has(id)) {
+        st.targets.sitemesh.delete(id);
+        if (L()) L().removeItem("sitemesh", id);
+      }
+    }
+    scheduleDraw("sitemesh");
+    render();
+  }
+
+  function startSiteMeshPeers() {
+    const sm = st.siteMesh;
+    if (sm.peersTimer) clearInterval(sm.peersTimer);
+    fetchSiteMeshPeers();
+    sm.peersTimer = setInterval(fetchSiteMeshPeers, SITE_MESH_POLL_MS);
+  }
+
+  function stopSiteMeshPeers() {
+    const sm = st.siteMesh;
+    if (sm.peersTimer) { clearInterval(sm.peersTimer); sm.peersTimer = 0; }
+    st.targets.sitemesh.clear();
+    if (L()) L().clear("sitemesh");
+  }
+
+  function siteMeshCardHtml(item, t) {
+    const src = '<span data-sdr-card="' + esc(item.id) + '" hidden></span><p class="gsr-src">' +
+      (t.isPeer ? (t.own ? "Your connected site mesh radio" : "Connected site mesh radio") : ("Over-the-air neighbor heard by " + esc(t.heardVia || "site radio"))) + "</p>";
+    const locLabel = t.isPeer ? (t.locSource === "site-geo" ? "Site geolocation (no radio GPS)" : "Exact radio GPS") : "Radio GPS (over the air)";
+    return src + rows([
+      ["Node", t.nodeId],
+      ["Long name", t.longName],
+      ["Short name", t.shortName],
+      ["Protocol", t.proto],
+      ["Position", locLabel],
+      ["Heard via", t.isPeer ? "" : t.heardVia],
+      ["OTA neighbors", t.isPeer && t.neighborCount ? String(t.neighborCount) : ""],
+      ["Hops", Number.isFinite(t.hops) ? String(t.hops) : ""],
+      ["SNR", Number.isFinite(t.snr) ? t.snr + " dB" : ""],
+      ["Signal", Number.isFinite(t.rssi) && t.rssi ? t.rssi + " dBm" : ""],
+      ["Last seen", agoLong(t.updatedAt)],
+    ]);
+  }
+
+  // Two-Way Site <-> LoRa Radio Bridge helpers
+  function bridgePruneSeen() {
+    const b = st.bridge, cutoff = Date.now() - BRIDGE_SEEN_TTL;
+    for (const [k, ts] of b.seenIds) if (ts < cutoff) b.seenIds.delete(k);
+    for (const [k, ts] of b.seenPkts) if (ts < cutoff) b.seenPkts.delete(k);
+    for (const [k, ts] of b.seenHashes) if (ts < cutoff) b.seenHashes.delete(k);
+  }
+  function bridgeNorm(text) {
+    return String(text || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function bridgeHashKey(sender, text) {
+    return bridgeNorm(sender) + "|" + bridgeNorm(text);
+  }
+  function bridgeMarkSeen({ relayId, pktId, sender, text }) {
+    bridgePruneSeen();
+    const now = Date.now(), b = st.bridge;
+    if (relayId != null && relayId !== "") b.seenIds.set(String(relayId), now);
+    if (pktId != null && pktId !== "" && String(pktId) !== "0") b.seenPkts.set(String(pktId), now);
+    if (text) b.seenHashes.set(bridgeHashKey(sender || "", text), now);
+  }
+  function bridgeIsSeen({ relayId, pktId, sender, text }) {
+    bridgePruneSeen();
+    const b = st.bridge;
+    if (relayId != null && relayId !== "" && b.seenIds.has(String(relayId))) return true;
+    if (pktId != null && pktId !== "" && String(pktId) !== "0" && b.seenPkts.has(String(pktId))) return true;
+    if (text && b.seenHashes.has(bridgeHashKey(sender || "", text))) return true;
+    return false;
+  }
+  function bridgeCapUtf8(str, maxBytes) {
+    const enc = new TextEncoder();
+    if (enc.encode(str).length <= maxBytes) return str;
+    let out = "";
+    for (const ch of str) {
+      if (enc.encode(out + ch).length > maxBytes) break;
+      out += ch;
+    }
+    return out;
+  }
+  function wireMeshBridge() {
+    if (st.bridge.wired) return;
+    if (root.GsaMeshChat && root.GsaMeshChat.onWebMessage) {
+      st.bridge.wired = true;
+      root.GsaMeshChat.onWebMessage((room, msg) => { bridgeWebToLora(room, msg); });
+    }
+  }
+
+  async function bridgeWebToLora(room, msg) {
+    const m = st.mesh;
+    if (!m.dev || !m.sess || !root.GsaMeshChat || !root.GsaMeshChat.isBridgeActive()) return;
+    if (!msg || msg.source === "mesh" || !msg.text) return;
+    if (bridgeIsSeen({ relayId: msg.id, sender: msg.nick, text: msg.text })) return;
+    bridgeMarkSeen({ relayId: msg.id, sender: msg.nick, text: msg.text });
+    try {
+      const r = await fetch("/mesh/relay.php?action=claim", {
+        method: "POST", credentials: "omit", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ room: room || "global", messageId: msg.id, gatewayId: st.siteMesh.gatewayId }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j || !j.claimed) return;
+    } catch (e) { return; }
+
+    const cap = Math.min(200, meshMax());
+    const formatted = bridgeCapUtf8("[" + (msg.nick || "web") + "@web] " + msg.text, cap);
+    bridgeMarkSeen({ sender: "web", text: formatted });
+    st.bridge.txQueue.push({ text: formatted, nick: msg.nick || "web", relayId: msg.id });
+    drainBridgeTx();
+  }
+
+  function drainBridgeTx() {
+    const b = st.bridge;
+    if (b.txTimer || !b.txQueue.length || !st.mesh.dev || !st.mesh.sess) return;
+    const waitMs = Math.max(0, BRIDGE_TX_GAP_MS - (Date.now() - b.lastTxAt));
+    const run = async () => {
+      b.txTimer = 0;
+      if (!b.txQueue.length || !st.mesh.dev || !st.mesh.sess) return;
+      const item = b.txQueue.shift();
+      b.lastTxAt = Date.now();
+      try {
+        const isMc = st.mesh.dev.proto === "MeshCore";
+        const hopLimit = (st.mesh.lora && Number.isFinite(st.mesh.lora.hopLimit) && st.mesh.lora.hopLimit > 0) ? st.mesh.lora.hopLimit : 3;
+        const res = isMc
+          ? await st.mesh.sess.sendText({ dm: false, channel: 0, text: item.text })
+          : await st.mesh.sess.sendText({ to: 0xffffffff, channel: 0, text: item.text, hopLimit, wantAck: false });
+        if (res && res.id) bridgeMarkSeen({ pktId: res.id });
+        b.txCount += 1;
+        meshMessage({ ch: chName(0), dm: false, fromId: st.mesh.myId, from: "You (web bridge)", outgoing: true, status: "sent", statusText: "Bridged from site chat", text: item.text });
+        addLog("Mesh bridge TX (hop " + (isMc ? "flood" : hopLimit) + "): " + item.text.slice(0, 60));
+      } catch (e) {
+        addLog("Mesh bridge TX failed: " + (e && e.message ? e.message : "error"));
+      }
+      if (b.txQueue.length) drainBridgeTx();
+    };
+    if (waitMs > 0) b.txTimer = setTimeout(run, waitMs);
+    else run();
+  }
+
+  async function bridgeLoraToWeb(ev) {
+    const m = st.mesh;
+    if (!ev || ev.dm || !ev.text) return;
+    if (!m.dev || !root.GsaMeshChat || !root.GsaMeshChat.isBridgeActive()) return;
+    if (ev.fromId && m.myId && ev.fromId === m.myId) return; // skip own echo
+    const text = plain(ev.text);
+    if (!text || /^\[[^\]]+@web\]/i.test(text)) return; // skip web-originated bridged text
+    const sender = ev.from || ev.fromId || "mesh";
+    if (bridgeIsSeen({ pktId: ev.pktId, sender, text })) return;
+    bridgeMarkSeen({ pktId: ev.pktId, sender, text });
+    const room = root.GsaMeshChat.getRoom ? root.GsaMeshChat.getRoom() : "global";
+    try {
+      const r = await fetch("/mesh/relay.php?action=gateway", {
+        method: "POST", credentials: "omit", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          room,
+          nick: sender,
+          text,
+          nodeId: ev.fromId || "mesh-node",
+          packetId: ev.pktId ? String(ev.pktId) : "",
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j && j.ok && !j.duplicate && j.message) {
+        bridgeMarkSeen({ relayId: j.message.id, sender: j.message.nick, text: j.message.text });
+        st.bridge.rxCount += 1;
+        if (root.GsaMeshChat.injectMessage) root.GsaMeshChat.injectMessage(j.message);
+      }
+    } catch (e) { /* network hiccup */ }
+  }
   function meshMax() { return st.mesh.sess && st.mesh.sess.maxText ? st.mesh.sess.maxText() : 233; }
   function utf8len(t) { return new TextEncoder().encode(t || "").length; }
   function meshChatDraft() {
@@ -2989,6 +3359,12 @@
       disconnectMesh: () => meshDisconnect(),
       mesh: () => ({ dev: st.mesh.dev, myId: st.mesh.myId, nodes: st.mesh.nodes.size, onMap: visibleTargets("mesh").filter((t) => t.src === "device").length, sdrMeshOnMap: visibleTargets("mesh").filter((t) => t.src === "sdr").length, messages: st.mesh.messages.map((x) => ({ ch: x.ch, from: x.from, text: x.text, outgoing: !!x.outgoing, status: x.status || "", statusText: x.statusText || "", pktId: x.pktId })), channels: st.mesh.channels, info: st.mesh.info, lora: st.mesh.lora, otaSkipped: st.mesh.otaSkipped, source: meshSourceText(), meshLive: isLive("mesh"), tuned: st.tuned, simSent: root.__gsMeshSimState ? root.__gsMeshSimState.sent : null, chat: { to: st.mesh.chat.to, text: st.mesh.chat.text, sending: st.mesh.chat.sending, hasUi: Boolean(st.wb && st.wb.querySelector("[data-mesh-chat]")), max: meshMax(), sendDisabled: Boolean(st.wb && st.wb.querySelector("[data-sdr-act=mesh-send]") && st.wb.querySelector("[data-sdr-act=mesh-send]").disabled) } }),
       sendMeshChat: (to, text) => meshSend(to, text),
+      siteMesh: () => ({ peers: st.siteMesh.peers, onMap: visibleTargets("sitemesh").length, locSource: st.siteMesh.lastLocSource, gatewayId: st.siteMesh.gatewayId, siteGeo: st.siteMesh.siteGeo }),
+      bridge: () => ({ wired: st.bridge.wired, txCount: st.bridge.txCount, rxCount: st.bridge.rxCount, queueLen: st.bridge.txQueue.length }),
+      postPresenceNow: () => postSiteMeshPresence(),
+      fetchPeersNow: () => fetchSiteMeshPeers(),
+      injectSiteGeo: (lat, lon) => { st.siteMesh.siteGeo = { lat, lon, at: Date.now() }; },
+      triggerMeshEvent: (ev) => onMeshEvent(ev),
       injectSdrMesh: (m) => onMesh(m),
       setReceiver: (lat, lon, name) => setReceiver({ lat, lon, name: name || "Receiver pin" }),
       tune: (mhzValue, mode) => tune(Math.round(mhzValue * 1e6), { mode }),
