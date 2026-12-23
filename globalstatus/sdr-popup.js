@@ -140,7 +140,6 @@
       `<button type="button" class="gsr-btn" data-sdr-act="mesh-tab">MESH RADIO</button>` +
       `<button type="button" class="gsr-btn gsr-wide" data-sdr-act="workbench">OPEN SDR WORKBENCH</button>` +
       `<button type="button" class="gsr-btn gsr-wide" data-sdr-act="mesh-workbench">OPEN MESH WORKBENCH</button>` +
-      (ONAIR_ON ? `<button type="button" class="gsr-btn gsr-wide gsr-dec-btn" data-sdr-act="decoder">ONAIR DECODER</button>` : "") +
       `<button type="button" class="gsr-btn gsr-wide gsr-share" data-sdr-act="share" aria-pressed="false">SHARE LIVE FEED: OFF</button>` +
       `</div>` +
       `<p class="gsr-bar-note gsr-share-note" data-sdr-sharenote>${esc(SHARE_OFF_NOTE)}</p>` +
@@ -2860,7 +2859,6 @@
       else if (a === "mesh-ble") meshConnect("ble");
       else if (a === "mesh-tab") openWorkbench("mesh");
       else if (a === "mesh-workbench") { if (st.wbOpen && st.tab === "mesh" && !(st.wb && st.wb.classList.contains("is-min"))) closeWorkbench(); else openWorkbench("mesh"); }
-      else if (a === "decoder") { if (ONAIR_ON) openWorkbench("decoder"); }
       else if (a === "mesh-send") meshSend();
       else if (a === "mydev") myDevicesClick();
       else if (a === "workbench") { if (st.wbOpen && !(st.wb && st.wb.classList.contains("is-min"))) closeWorkbench(); else openWorkbench(); }
