@@ -3,7 +3,7 @@
 // Based on OnAir by Kristijonas Adomaitis - https://on-air.dev
 // OnAir contributors: https://github.com/adswill/OnAir-SDR/blob/main/CONTRIBUTORS.md
 
-const BUILD = "bff95ae6d08f-gz4";
+const BUILD = "bff95ae6d08f-gz5";
 const CACHE = `gsa-onair-decoder-${BUILD}`;
 const BASE = "/decoder/";
 const SHELL = [
@@ -11,7 +11,7 @@ const SHELL = [
   `${BASE}dect2.js?v=bff95ae6d08f`,
   `${BASE}dect2.wasm.gz?v=bff95ae6d08f`,
   `${BASE}manifest.webmanifest`,
-  `${BASE}zip-search.js?v=gz4`,
+  `${BASE}zip-search.js?v=gz5`,
 ];
 const SHELL_PATHS = new Set(SHELL.map((u) => u.split("?")[0]));
 
