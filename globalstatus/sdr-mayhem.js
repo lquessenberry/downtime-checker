@@ -69,6 +69,14 @@
     trunkHz: 851.0125e6,
     trunkProto: "AUTO",
     trunkSysLabel: "",
+    // GS-241: site info from the Frequency Search TRUNK row
+    trunkSite: null, // { proto, site, system, sysId, ccs:[hz], inputMhz }
+    trunkCcIdx: 0,
+    trunkStartedAt: 0,
+    trunkAltTimer: 0,
+    trunkAltNote: "",
+    trunkBuffersAtStart: 0,
+    trunkNotice: "",
     trunkRunning: false,
     trunkSnap: null,
     trunkVu: { key: "", db: -90 },
@@ -146,6 +154,7 @@
         st.cacheState = "cached"; // HTTP cache still handles Worker load
       }
       renderAll();
+      warmWorker().catch(() => {});
       return true;
     };
     return doFetch();
@@ -158,6 +167,8 @@
     w.onmessage = (e) => onWorkerMsg(e.data || {});
     w.onerror = (err) => {
       const msg = (err && err.message) || "Worker error";
+      st.workerError = msg;
+      updateHeaderPill();
       const h = host();
       if (h && h.log) h.log("Mayhem decoder: " + msg);
     };
@@ -191,6 +202,30 @@
 
   function isActive() {
     return st.activeMode !== "idle" && Boolean(st.worker);
+  }
+
+  // GS-241: tell the host when decoder mode changes so it silences / restores the analog demod.
+  let lastActiveNotified = false;
+  function notifyModeChange() {
+    const a = isActive();
+    if (a === lastActiveNotified) return;
+    lastActiveNotified = a;
+    const h = host();
+    if (h && h.decoderModeChanged) h.decoderModeChanged(a);
+  }
+
+  function updateHeaderPill() {
+    const el = document.querySelector("#sdr-workbench [data-gsr-decpill]");
+    if (!el) return;
+    let text = "", cls = "gsr-dec-pill gsr-wb-decpill";
+    if (st.workerError) { text = "DECODER ERROR"; }
+    else if (isActive()) { text = "DECODER LIVE · " + (st.activeMode === "trunked" ? "TRUNKED" : st.activeMode === "atsc" ? "DIGITAL TV" : "SATELLITE"); cls += " is-live"; }
+    else if (st.workerReady) { text = "DECODER READY (LOCAL CACHE)"; cls += " is-cached"; }
+    else if (st.cacheState === "caching" || st.cacheState === "cached") { text = "LOADING DECODER…"; }
+    el.hidden = !text;
+    if (el.textContent !== text) el.textContent = text;
+    if (el.className !== cls) el.className = cls;
+    el.title = "Built-in decoders (Trunked, Digital TV, Satellites) run on this device from the browser cache. Nothing is installed or sent to a server.";
   }
 
   function onSamples(buf, fmt) {
@@ -230,6 +265,7 @@
         break;
       case "audio": {
         const h = host();
+        st.audioFrames = (st.audioFrames || 0) + 1;
         if (h && h.playAudio && m.pcm) h.playAudio(m.pcm, m.rate || 48000);
         break;
       }
@@ -307,20 +343,33 @@
   }
 
   // ------------------------------------------------------------------ Trunked (Dispatch) Actions
-  async function startTrunked() {
+  async function startTrunked(opts) {
+    opts = opts || {};
     stopAtscScan();
+    clearTimeout(st.trunkAltTimer);
     st.atscRunning = false;
     st.satRunning = false;
     st.trunkRunning = true;
     st.activeMode = "trunked";
+    st.trunkNotice = "";
     const h = host();
     const hasDev = h && h.hasDevice && h.hasDevice();
+    if (!hasDev) {
+      st.trunkRunning = false;
+      st.activeMode = "idle";
+      st.trunkNotice = "No SDR connected yet. Connect a HackRF or RTL-SDR, then press START DISPATCH.";
+      notifyModeChange();
+      renderAll();
+      return;
+    }
     const isHr = h && h.isHackrf && h.isHackrf();
     const rate = isHr ? 4.0e6 : 2.4e6;
     const center = st.trunkHz - 250e3; // offset 250 kHz off DC spike
-    if (hasDev && h.tune) {
+    if (h.tune) {
       await h.tune(st.trunkHz, { rate, center, mode: "NFM", quiet: true });
     }
+    // GS-241: starting the trunked decoder turns decoded voice on (the analog NFM demod stays muted meanwhile).
+    if (opts.unmute && h.setMuted && h.isMuted && h.isMuted()) h.setMuted(false);
     const muted = h && h.isMuted ? h.isMuted() : true;
     ensureWorker();
     postWorker({
@@ -331,16 +380,47 @@
       audioOn: !muted,
       prefs: buildTrunkPrefs(),
     });
+    st.trunkStartedAt = Date.now();
+    st.trunkBuffersAtStart = st.buffers;
     if (h && h.log) h.log("Trunked Dispatch started at " + fmtMhz(st.trunkHz) + " MHz (" + st.trunkProto + ")");
+    scheduleAltCcCheck();
     renderAll();
   }
 
+  // GS-241: if the chosen control channel never locks, step to the site's alternate control channels.
+  function trunkLocked() {
+    const snap = st.trunkSnap;
+    const systems = (snap && snap.systems) || [];
+    return systems.length > 0;
+  }
+  function scheduleAltCcCheck() {
+    clearTimeout(st.trunkAltTimer);
+    const site = st.trunkSite;
+    if (!site || !Array.isArray(site.ccs) || site.ccs.length < 2) return;
+    st.trunkAltTimer = setTimeout(() => {
+      if (!st.trunkRunning || trunkLocked()) return;
+      const list = site.ccs;
+      if (st.trunkCcIdx >= list.length - 1 || st.trunkCcIdx >= 5) {
+        st.trunkAltNote = "No control-channel lock on " + list.slice(0, st.trunkCcIdx + 1).map(fmtMhz).join(", ") + " MHz. Check antenna/gain, or pick a control channel below.";
+        renderTrunked();
+        return;
+      }
+      st.trunkCcIdx += 1;
+      const next = list[st.trunkCcIdx];
+      st.trunkAltNote = "No lock on previous control channel · trying alternate " + fmtMhz(next) + " MHz";
+      st.trunkHz = next;
+      startTrunked({ unmute: false });
+    }, 12000);
+  }
+
   function stopTrunked() {
+    clearTimeout(st.trunkAltTimer);
     st.trunkRunning = false;
     if (st.activeMode === "trunked") {
       st.activeMode = "idle";
       if (st.worker) postWorker({ type: "mode", mode: "idle" });
     }
+    notifyModeChange();
     renderAll();
   }
 
@@ -352,8 +432,13 @@
     opts = opts || {};
     if (Number.isFinite(opts.hz) && opts.hz > 0) st.trunkHz = opts.hz;
     if (opts.label) st.trunkSysLabel = String(opts.label);
-    if (opts.mode) {
-      const u = String(opts.mode).toUpperCase();
+    if (opts.fromSearch) st.tgNames = {};
+    const ccs = Array.isArray(opts.ccs) ? opts.ccs.filter((c) => Number.isFinite(c) && c > 0) : [];
+    st.trunkSite = (ccs.length || opts.sysId != null || opts.site || opts.proto) ? { proto: opts.proto || "", site: opts.site || "", system: opts.system || "", sysId: opts.sysId, ccs, inputMhz: opts.inputMhz || null } : null;
+    st.trunkCcIdx = Math.max(0, ccs.indexOf(st.trunkHz));
+    st.trunkAltNote = "";
+    if (opts.proto || opts.mode) {
+      const u = String(opts.proto || opts.mode).toUpperCase();
       if (/P25/.test(u)) st.trunkProto = "P25";
       else if (/DMR|MOTOTRBO|CAP/.test(u)) st.trunkProto = "DMR";
       else if (/NXDN/.test(u)) st.trunkProto = "NXDN";
@@ -373,10 +458,19 @@
     if (h && h.showTab) h.showTab("trunked");
     prefetch();
     if (h && h.hasDevice && h.hasDevice()) {
-      startTrunked();
+      startTrunked({ unmute: true });
     } else {
+      st.trunkNotice = "Tuned TRUNKED to " + fmtMhz(st.trunkHz) + " MHz. No SDR connected yet: connect a HackRF or RTL-SDR, then press START DISPATCH.";
       renderTrunked();
     }
+  }
+
+  function pickControlChannel(hz) {
+    if (!Number.isFinite(hz) || hz <= 0) return;
+    st.trunkHz = hz;
+    if (st.trunkSite) st.trunkCcIdx = Math.max(0, st.trunkSite.ccs.indexOf(hz));
+    st.trunkAltNote = "";
+    startTrunked({ unmute: true });
   }
 
   // ------------------------------------------------------------------ ATSC Digital TV Actions
@@ -815,6 +909,11 @@
     const activeCall = calls.find((c) => c.active) || calls[0] || null;
     const encSkipped = calls.filter((c) => c.enc).length;
 
+    const site = st.trunkSite;
+    const ccHtml = site && site.ccs && site.ccs.length
+      ? '<div class="gsr-mayhem-ccs" data-mayhem-ccs><span class="gsr-hint">CONTROL CHANNELS:</span> ' + site.ccs.slice(0, 24).map((c, i) =>
+          '<button type="button" class="gsr-btn gsr-xs' + (Math.abs(c - st.trunkHz) < 600 ? " is-on gsr-primary" : "") + '" data-mayhem="trunk-cc" data-hz="' + c + '" title="' + (i === 0 ? "Primary control channel" : "Alternate control channel") + '">' + (i === 0 ? "CC " : "ALT ") + esc(fmtMhz(c)) + "</button>").join(" ") + "</div>"
+      : "";
     const protoOpts = TRUNK_PROTOS.map(([v, lbl]) =>
       '<option value="' + esc(v) + '"' + (st.trunkProto === v ? " selected" : "") + ">" + esc(lbl) + "</option>"
     ).join("");
@@ -842,7 +941,10 @@
     pane.innerHTML =
       '<div class="gsr-dec-card">' +
         '<div class="gsr-dec-head"><strong>TRUNKED RADIO (DISPATCH)</strong>' + statusPillHtml(st.trunkRunning) + "</div>" +
-        (st.trunkSysLabel ? '<div class="gsr-mayhem-syslbl">Selected: <b>' + esc(st.trunkSysLabel) + "</b>" + (Object.keys(st.tgNames).length ? " · " + Object.keys(st.tgNames).length + " talkgroup names loaded" : "") + "</div>" : "") +
+        (st.trunkSysLabel ? '<div class="gsr-mayhem-syslbl">Selected: <b>' + esc(st.trunkSysLabel) + "</b>" + (site && site.proto ? " · " + esc(site.proto) : "") + (site && site.sysId != null && site.sysId !== "" ? " · Site ID " + esc(site.sysId) : "") + (Object.keys(st.tgNames).length ? " · " + Object.keys(st.tgNames).length + " talkgroup names loaded" : "") + (site && site.inputMhz ? " · " + esc(Number(site.inputMhz).toFixed(4)) + " is the repeater input; listening on the downlink " + esc(fmtMhz(st.trunkHz)) + " MHz" : "") + "</div>" : "") +
+        (ccHtml) +
+        (st.trunkNotice ? '<div class="gsr-mayhem-notice" data-mayhem-notice>' + esc(st.trunkNotice) + "</div>" : "") +
+        (st.trunkAltNote ? '<div class="gsr-mayhem-notice">' + esc(st.trunkAltNote) + "</div>" : "") +
         '<div class="gsr-mayhem-form">' +
           '<label class="gsr-field"><span>CONTROL CHANNEL (MHz)</span><input type="text" class="gsr-inp" data-mayhem-in="trunk-hz" value="' + esc(fmtMhz(st.trunkHz)) + '" inputmode="decimal" /></label>' +
           '<label class="gsr-field"><span>SYSTEM</span><select class="gsr-inp" data-mayhem-in="trunk-proto">' + protoOpts + "</select></label>" +
@@ -1005,6 +1107,8 @@
   }
 
   function renderAll() {
+    notifyModeChange();
+    updateHeaderPill();
     renderTrunked();
     renderTvSats();
     renderTvPopup();
@@ -1024,7 +1128,9 @@
     if (!btn) return;
     const act = btn.dataset.mayhem;
     if (act === "trunk-toggle") {
-      if (st.trunkRunning) stopTrunked(); else startTrunked();
+      if (st.trunkRunning) stopTrunked(); else startTrunked({ unmute: true });
+    } else if (act === "trunk-cc") {
+      pickControlChannel(Math.round(Number(btn.dataset.hz)));
     } else if (act === "trunk-clear") {
       st.trunkLog = [];
       st.trunkSnap = null;
@@ -1093,7 +1199,11 @@
     const k = inp.dataset.mayhemIn;
     if (k === "trunk-hz") {
       const v = parseFloat(inp.value);
-      if (Number.isFinite(v) && v > 0.1 && v < 6000) st.trunkHz = Math.round(v * 1e6);
+      if (Number.isFinite(v) && v > 0.1 && v < 6000) {
+        st.trunkHz = Math.round(v * 1e6);
+        if (st.trunkSite && !st.trunkSite.ccs.includes(st.trunkHz)) { st.trunkSite = null; st.trunkAltNote = ""; }
+        if (st.trunkRunning) startTrunked({ unmute: false });
+      }
     } else if (k === "trunk-proto") {
       st.trunkProto = inp.value || "AUTO";
     } else if (k === "atsc-ch") {

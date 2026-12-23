@@ -2,7 +2,7 @@
 """Build the domain sites as copies of the Global Status app (GS-189).
 
 globalstatus/ is the staging area and is only READ here.
-GS-239: rebuilt every site with fresh ?v= strings after the leftover OnAir reference fix in sdr-popup.js. Each site is a copy of
+GS-241: rebuilt every site with fresh ?v= strings for the trunked decoder audio fix (raw NFM muted while TRUNKED runs, header decoder-ready pill). Each site is a copy of
 globalstatus/ with:
   * its own name stamped in (title, brand, picker kicker, manifest),
   * the Global Status loading splash removed (like noglobe.app and the base sites),
