@@ -16,6 +16,16 @@
   const TUNER_MODES = ["WFM", "NFM", "AM", "USB", "LSB"];
 
   const sb = { items: [], dwell: 1, scanning: false, idx: -1, timer: 0, runId: 0, holdStart: 0, holding: false, note: "", loaded: false, listVer: 0, open: {} };
+  // GS-243: mixed analog + trunked scanning
+  const TRUNK_DWELL_MS = 1900;      // dwell on a trunked control channel to catch voice grants
+  const TRUNK_HANG_MS = 1500;       // keep holding this long after trunked voice drops (so replies aren't cut)
+  const TRUNK_POLL_MS = 250;
+  const TRUNK_HOLD_MAX_MS = 120000; // safety cap on one trunked hold
+  sb.trunkOn = false;        // this Scan Bank started the trunked decoder (manual tune or scan)
+  sb.trunkScan = false;      // ...and it was started by the scan loop
+  sb.phase = "";             // trunk-dwell | trunk-hold | trunk-hang
+  sb.lastVoice = 0; sb.voiceTg = "";
+  const isTrunk = (c) => Boolean(c && c.trunked);
 
   const host = () => root.GsaSdrScanHost || null;
   const wb = () => { const h = host(); return h ? h.workbench() : document.getElementById("sdr-workbench"); };
@@ -28,7 +38,31 @@
   const fmt = (m) => Number(m).toFixed(4).replace(/0$/, "");
   const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
 
-  function keyOf(c) { return Number(c.mhz).toFixed(4) + "|" + String(c.mode || "").toUpperCase(); }
+  function keyOf(c) { return Number(c.mhz).toFixed(4) + "|" + String(c.mode || "").toUpperCase() + (c.trunked ? "|T" : ""); }
+  function cleanTrunkOpts(o) {
+    if (!o || typeof o !== "object") return null;
+    const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+    return {
+      hz: num(o.hz) || 0, label: String(o.label || ""), mode: String(o.mode || ""), proto: String(o.proto || ""), fromSearch: true,
+      tgs: Array.isArray(o.tgs) ? o.tgs.slice(0, 600) : [],
+      sysId: o.sysId == null ? undefined : o.sysId, site: String(o.site || ""), system: String(o.system || ""),
+      ccs: Array.isArray(o.ccs) ? o.ccs.map(Number).filter((c) => c > 0) : [],
+      inputMhz: num(o.inputMhz),
+    };
+  }
+  function trunkProtoOf(c) {
+    const o = (c && c.trunkOpts) || {};
+    const u = String(o.proto || o.mode || (c && c.mode) || "").toUpperCase();
+    if (/P25/.test(u)) return "P25";
+    if (/DMR|MOTOTRBO/.test(u)) return "DMR";
+    if (/NXDN/.test(u)) return "NXDN";
+    if (/TETRA/.test(u)) return "TETRA";
+    if (/EDACS/.test(u)) return "EDACS";
+    if (/LTR/.test(u)) return "LTR";
+    if (/SMART|TYPE II|MOTO/.test(u)) return "MOTOROLA";
+    return "TRUNK";
+  }
+  function trunkHzOf(c) { const o = c && c.trunkOpts; return o && o.hz > 0 ? o.hz : Math.round(Number(c.mhz) * 1e6); }
 
   function load() {
     if (sb.loaded) return;
@@ -43,6 +77,7 @@
         const mhz = Number(it && it.mhz);
         if (!Number.isFinite(mhz) || mhz <= 0) continue;
         const c = { mhz, mode: String(it.mode || "NFM"), tune: TUNER_MODES.includes(it.tune) ? it.tune : "NFM", label: String(it.label || ""), desc: String(it.desc || ""), agency: String(it.agency || ""), tone: String(it.tone || ""), category: String(it.category || "") };
+        if (it.trunked) { c.trunked = true; const to = cleanTrunkOpts(it.trunkOpts); if (to) c.trunkOpts = to; }
         const k = keyOf(c);
         if (seen.has(k)) continue;
         seen.add(k);
@@ -59,7 +94,17 @@
   // Frequency-lookup row -> Scan Bank channel
   function fromRow(r) {
     const mode = String(r.label || r.mode || r.tune || "NFM");
-    return { mhz: Number(r.mhz), mode, tune: TUNER_MODES.includes(r.tune) ? r.tune : "NFM", label: mode, desc: String(r.desc || ""), agency: String(r.agency || ""), tone: String(r.tone || ""), category: String(r.cat || "") };
+    const c = { mhz: Number(r.mhz), mode, tune: TUNER_MODES.includes(r.tune) ? r.tune : "NFM", label: mode, desc: String(r.desc || ""), agency: String(r.agency || ""), tone: String(r.tone || ""), category: String(r.cat || "") };
+    // GS-243: keep trunked metadata (protocol, site, control channels) with the saved entry.
+    if (r && r.trunk) {
+      c.trunked = true;
+      const h = host();
+      let o = null;
+      try { o = h && h.trunkOptsForRow ? h.trunkOptsForRow(r) : null; } catch (e) { o = null; }
+      if (!o) o = { hz: Math.round(Number(r.dlMhz || r.mhz) * 1e6), proto: r.proto || "", site: r.site || "", system: r.system || r.agency || "", sysId: r.sysId, ccs: (r.ccs || []).map((x) => Math.round(Number(x) * 1e6)), tgs: r.tgs || [] };
+      c.trunkOpts = cleanTrunkOpts(o);
+    }
+    return c;
   }
   function findIdx(c) { const k = keyOf(c); return sb.items.findIndex((x) => keyOf(x) === k); }
   function has(r) { load(); return findIdx(fromRow(r)) >= 0; }
@@ -122,24 +167,79 @@
     try { return Promise.resolve(h.tune(Math.round(c.mhz * 1e6), c.tune)).catch(() => {}); }
     catch (e) { return Promise.resolve(); }
   }
+  function stopTrunkIfOurs() {
+    const h = host();
+    if (sb.trunkOn && h && h.stopTrunked) { try { h.stopTrunked(); } catch (e) { /* */ } }
+    sb.trunkOn = false; sb.trunkScan = false;
+  }
+  // GS-243: tune one Scan Bank entry. Trunked entries start the trunked decoder in the background
+  // (current tab stays put); analog entries stop a Scan-Bank-started trunked decoder first.
+  function tuneEntry(c, fromScan) {
+    const h = host();
+    if (isTrunk(c) && h && h.openTrunked) {
+      const o = Object.assign({}, c.trunkOpts || {}, { hz: trunkHzOf(c) });
+      try { h.openTrunked(o); } catch (e) { /* */ }
+      sb.trunkOn = true; sb.trunkScan = Boolean(fromScan);
+      return Promise.resolve();
+    }
+    if (sb.trunkOn || (h && h.trunkRunning && h.trunkRunning())) {
+      if (h && h.stopTrunked) { try { h.stopTrunked(); } catch (e) { /* */ } }
+      sb.trunkOn = false; sb.trunkScan = false;
+    }
+    return tuneChan(c);
+  }
+  function trunkVoice() {
+    const h = host();
+    const a = h && h.trunkActivity ? h.trunkActivity() : null;
+    if (a && a.voice && a.tg) sb.voiceTg = a.tg;
+    return a;
+  }
+  function advanceLater(runId, ms) { sb.timer = setTimeout(() => step(runId), ms); }
   async function step(runId) {
     clearTimeout(sb.timer);
     if (!sb.scanning || runId !== sb.runId) return;
     if (!sb.items.length) { stop("Scan Bank is empty."); return; }
     const h = host();
     const now = Date.now();
-    if (sb.holding) {
-      const active = h && h.signalActive && h.signalActive();
-      if (active && now - sb.holdStart < HOLD_MAX_MS) { sb.timer = setTimeout(() => step(runId), 500); return; }
+    const cur = sb.idx >= 0 ? sb.items[sb.idx] : null;
+    if (cur && isTrunk(cur) && sb.trunkOn) {
+      // Trunked entry: hold while a voice call is active, plus a short hang after it drops.
+      const a = trunkVoice();
+      const voice = Boolean(a && a.voice);
+      if (voice) {
+        if (!sb.holding) { sb.holding = true; sb.holdStart = now; }
+        sb.lastVoice = now; sb.phase = "trunk-hold";
+        updateLiveUI();
+        if (now - sb.holdStart < TRUNK_HOLD_MAX_MS) { advanceLater(runId, TRUNK_POLL_MS); return; }
+      } else if (sb.holding) {
+        if (now - sb.lastVoice < TRUNK_HANG_MS && now - sb.holdStart < TRUNK_HOLD_MAX_MS) { sb.phase = "trunk-hang"; updateLiveUI(); advanceLater(runId, TRUNK_POLL_MS); return; }
+      }
       sb.holding = false;
-    } else if (h && h.signalActive && h.signalActive() && sb.idx >= 0) {
-      sb.holding = true; sb.holdStart = now; updateLiveUI(); sb.timer = setTimeout(() => step(runId), 500); return;
+      if (sb.trunkDwell && Date.now() < sb.dwellEnd) { advanceLater(runId, TRUNK_POLL_MS); return; }
+      sb.trunkDwell = false;
+    } else if (sb.holding) {
+      const active = h && h.signalActive && h.signalActive();
+      if (active && now - sb.holdStart < HOLD_MAX_MS) { advanceLater(runId, 500); return; }
+      sb.holding = false;
+    } else if (cur && !isTrunk(cur) && h && h.signalActive && h.signalActive()) {
+      sb.holding = true; sb.holdStart = now; updateLiveUI(); advanceLater(runId, 500); return;
     }
     sb.idx = (sb.idx + 1) % sb.items.length;
+    const next = sb.items[sb.idx];
+    sb.phase = isTrunk(next) ? "trunk-dwell" : "";
+    sb.voiceTg = "";
     updateLiveUI();
-    await tuneChan(sb.items[sb.idx]);
+    await tuneEntry(next, true);
     if (!sb.scanning || runId !== sb.runId) return;
-    sb.timer = setTimeout(() => step(runId), Math.round(sb.dwell * 1000));
+    if (isTrunk(next)) {
+      // Poll through the trunked dwell so a voice grant is caught as soon as it appears.
+      sb.dwellEnd = Date.now() + TRUNK_DWELL_MS;
+      advanceLater(runId, TRUNK_POLL_MS);
+      sb.trunkDwell = true;
+      return;
+    }
+    sb.trunkDwell = false;
+    advanceLater(runId, Math.round(sb.dwell * 1000));
   }
   function start() {
     load();
@@ -148,7 +248,7 @@
     if (h && h.stopOtherScans) h.stopOtherScans();
     clearTimeout(sb.timer);
     sb.runId += 1;
-    sb.scanning = true; sb.idx = -1; sb.holding = false;
+    sb.scanning = true; sb.idx = -1; sb.holding = false; sb.trunkDwell = false; sb.phase = "";
     sb.note = "";
     if (h && h.log) h.log("Scan Bank: scanning " + plural(sb.items.length, "channel") + " at " + sb.dwell + " s each");
     renderAll();
@@ -158,7 +258,9 @@
     clearTimeout(sb.timer);
     sb.runId += 1;
     const was = sb.scanning;
-    sb.scanning = false; sb.holding = false;
+    sb.scanning = false; sb.holding = false; sb.trunkDwell = false; sb.phase = "";
+    // GS-243: stopping the scan while on a trunked entry stops the decoder the scan started (no stray audio).
+    if (was && sb.trunkScan) stopTrunkIfOurs();
     if (was && note) sb.note = note;
     updateLiveUI();
   }
@@ -180,14 +282,24 @@
     if (!sb.scanning || sb.idx < 0 || !sb.items[sb.idx]) return sb.scanning ? "SCANNING…" : "";
     const h = host();
     const dev = h && h.hasDevice && h.hasDevice();
-    return "SCANNING " + (sb.idx + 1) + "/" + sb.items.length + " · " + chanText(sb.items[sb.idx]) + (sb.holding ? " · HOLDING ON SIGNAL" : "") + (dev ? "" : " · no SDR connected (stepping the tuner)");
+    const c = sb.items[sb.idx];
+    const pos = (sb.idx + 1) + "/" + sb.items.length;
+    if (isTrunk(c)) {
+      const proto = trunkProtoOf(c);
+      const mhz = fmt(trunkHzOf(c) / 1e6);
+      let t;
+      if (sb.holding) t = "SCANNING " + pos + " · HOLDING VOICE" + (sb.voiceTg ? " · TG " + sb.voiceTg : "") + " · " + proto + " · " + mhz + " MHz" + (sb.phase === "trunk-hang" ? " · hang" : "");
+      else t = "SCANNING " + pos + " · SCANNING TRUNKED · " + proto + " · " + mhz + " MHz";
+      return t + (dev ? "" : " · no SDR connected (stepping the tuner)");
+    }
+    return "SCANNING " + pos + " · " + chanText(c) + (sb.holding ? " · HOLDING ON SIGNAL" : "") + (dev ? "" : " · no SDR connected (stepping the tuner)");
   }
   function panelHtml() {
     const n = sb.items.length;
     const cur = sb.scanning ? sb.idx : -1;
     const list = n ? '<ol class="gsr-sb-list" data-sb-list>' + sb.items.map((c, i) =>
       '<li class="gsr-sb-item' + (i === cur ? " is-cur" : "") + '" data-sb-item="' + i + '">' +
-      '<b class="gsr-sb-mhz">' + esc(fmt(c.mhz)) + '</b><span class="gsr-freq-mode">' + esc(c.mode) + "</span>" + (c.tone ? '<span class="gsr-freq-tone">' + esc(c.tone) + "</span>" : "") +
+      '<b class="gsr-sb-mhz">' + esc(fmt(c.mhz)) + '</b><span class="gsr-freq-mode">' + esc(c.mode) + "</span>" + (c.trunked ? '<span class="gsr-sb-trunk" title="Trunked system: scanning runs the trunked decoder on its control channel">TRUNK · ' + esc(trunkProtoOf(c)) + "</span>" : "") + (c.tone ? '<span class="gsr-freq-tone">' + esc(c.tone) + "</span>" : "") +
       '<span class="gsr-sb-desc">' + esc([c.desc, c.agency && c.agency !== c.desc ? c.agency : ""].filter(Boolean).join(" · ") || "No description") + "</span>" +
       '<span class="gsr-sb-acts"><button type="button" class="gsr-btn gsr-xs" data-sb-tune="' + i + '">TUNE</button><button type="button" class="gsr-btn gsr-xs gsr-sb-x" data-sb-rm="' + i + '" aria-label="Remove ' + esc(fmt(c.mhz)) + ' MHz from Scan Bank" title="Remove">×</button></span></li>').join("") + "</ol>"
       : '<p class="gsr-empty">No channels saved yet. In WORLD FREQS, tap + SCAN on a frequency or ADD ALL TO SCAN.</p>';
@@ -341,7 +453,7 @@
     if (!sb.items.length) return;
     if (sb.scanning) stop();
     sb.idx = sb.idx < 0 ? (dir > 0 ? 0 : sb.items.length - 1) : (sb.idx + dir + sb.items.length) % sb.items.length;
-    tuneChan(sb.items[sb.idx]);
+    tuneEntry(sb.items[sb.idx], false);
     sb.note = "Tuned " + (sb.idx + 1) + "/" + sb.items.length + " · " + chanText(sb.items[sb.idx]);
     updateLiveUI();
   }
@@ -359,7 +471,7 @@
     const rm = t.closest("[data-sb-rm]");
     if (rm) { removeAt(Number(rm.dataset.sbRm)); sb.note = "Removed 1 channel · " + plural(sb.items.length, "channel") + " left."; changed(); return true; }
     const tn = t.closest("[data-sb-tune]");
-    if (tn) { const i = Number(tn.dataset.sbTune); const c = sb.items[i]; if (c) { if (sb.scanning) stop(); sb.idx = i; tuneChan(c); sb.note = "Tuned " + chanText(c); updateLiveUI(); } return true; }
+    if (tn) { const i = Number(tn.dataset.sbTune); const c = sb.items[i]; if (c) { if (sb.scanning) stop(); sb.idx = i; tuneEntry(c, false); sb.note = (isTrunk(c) ? "Trunked decoder on " : "Tuned ") + chanText(c); updateLiveUI(); } return true; }
     const act = t.closest("[data-sb-act]");
     if (!act) return false;
     const a = act.dataset.sbAct;
@@ -370,7 +482,7 @@
     if (a === "prev") { manualStep(-1); return true; }
     if (a === "next") { manualStep(1); return true; }
     if (a === "copy") { copyText(listText(), act); return true; }
-    if (a === "clear") { stop(); sb.items = []; sb.idx = -1; sb.listVer += 1; save(); sb.note = "Scan Bank cleared."; changed(); return true; }
+    if (a === "clear") { stop(); stopTrunkIfOurs(); sb.items = []; sb.idx = -1; sb.listVer += 1; save(); sb.note = "Scan Bank cleared."; changed(); return true; }
     return true;
   }
   function onChange(t) {
@@ -387,6 +499,7 @@
   root.GsaScanBank = {
     render: renderAll, onClick, onChange, rowBtnHtml, resultsBarHtml, open: openPanel,
     stop: (why) => { if (sb.scanning) stop(why || ""); },
+    trunkDwellMs: TRUNK_DWELL_MS, trunkHangMs: TRUNK_HANG_MS,
     state: () => { load(); return { count: sb.items.length, scanning: sb.scanning, idx: sb.idx, dwell: sb.dwell, holding: sb.holding, note: sb.note, items: sb.items.map((c) => Object.assign({}, c)) }; },
     listText,
   };
