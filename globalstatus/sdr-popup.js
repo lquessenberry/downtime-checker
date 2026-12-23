@@ -295,7 +295,7 @@
   function config(extra) {
     if (!st.worker) return;
     const rx = receiver();
-    st.worker.postMessage(Object.assign({ t: "config", rate: st.rate, center: st.center, tuned: st.tuned, device: st.dev ? st.dev.kind : "", mode: st.mode, audioOn: !st.muted, squelch: st.squelch, volume: 0.8, ref: rx ? { lat: rx.lat, lon: rx.lon } : null }, extra || {}));
+    st.worker.postMessage(Object.assign({ t: "config", rate: st.rate, center: st.center, tuned: st.tuned, device: st.dev ? st.dev.kind : "", mode: st.mode, audioOn: !st.muted && !decoderHoldsAudio(), squelch: st.squelch, volume: 0.8, ref: rx ? { lat: rx.lat, lon: rx.lon } : null }, extra || {}));
   }
   function setMessage(text, kind) { st.message = text || ""; st.msgKind = kind || ""; render(); }
 
@@ -884,8 +884,15 @@
     st.audioNext = 0;
     return st.audio;
   }
+  // GS-241: while a built-in decoder (TRUNKED / TV & SATS) runs, the analog NFM/AM/WFM demod stays silent
+  // so raw digital control-channel bursts (clicking) never reach the speakers; only decoded audio plays.
+  function decoderHoldsAudio() {
+    return Boolean(root.GsaSdrMayhem && root.GsaSdrMayhem.isActive && root.GsaSdrMayhem.isActive());
+  }
+  function decoderModeChanged() { config(); }
   function playAudio(m) {
     if (st.muted || !st.audio || !m.open) return;
+    if (!m.decoded && decoderHoldsAudio()) return;
     const ac = st.audio;
     const buf = ac.createBuffer(1, m.pcm.length, m.rate);
     buf.copyToChannel(m.pcm, 0);
@@ -940,7 +947,7 @@
     wb.setAttribute("aria-label", "SDR Workbench");
     wb.hidden = true;
     wb.innerHTML =
-      `<header class="gsr-wb-head"><div class="gsr-wb-title"><strong data-gsr-wbtitle>SDR WORKBENCH</strong><span data-gsr-head></span></div>` +
+      `<header class="gsr-wb-head"><div class="gsr-wb-title"><strong data-gsr-wbtitle>SDR WORKBENCH</strong><span data-gsr-head></span><span class="gsr-dec-pill gsr-wb-decpill" data-gsr-decpill hidden></span></div>` +
       `<button type="button" class="gsr-btn gsr-wb-mute" data-gsr="mute" aria-pressed="true" title="Unmute / mute audio">AUDIO MUTED</button>` +
       `<button type="button" class="gsr-wb-min" data-gsr="min" aria-label="Minimize SDR Workbench" title="Minimize" aria-expanded="true">−</button>` +
       `<button type="button" class="pin-card-close gsr-wb-close" data-gsr="close" aria-label="Close SDR Workbench" title="Close">×</button></header>` +
@@ -1525,7 +1532,7 @@
         else if (/\bdmr\b/i.test(desc)) label = label + " · DMR";
         else if (/nxdn/i.test(desc)) label = label + " · NXDN";
         const cat = trunkIn ? "trunk" : freqCat(f[3], desc + " " + gname, f[0]);
-        out.push({ mhz: f[0], mode, label, tone: freqTone(f[2]), agency: gname || sys, sys: sys && sys !== gname ? sys : "", cty, loc: cty ? cty + " County" : gname, desc: desc || (trunkIn ? "Trunked system channel" : ""), dist: d, cat, trunk: trunkIn, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM" });
+        out.push({ mhz: f[0], mode, label, tone: freqTone(f[2]), agency: gname || sys, sys: sys && sys !== gname ? sys : "", cty, loc: cty ? cty + " County" : gname, desc: desc || (trunkIn ? "Trunked system channel" : ""), dist: d, cat, trunk: trunkIn, trunkIn: trunkIn, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM", lat: g[0], lon: g[1], system: sys || gname });
       }
     }
     for (const s of data.t || []) {
@@ -1536,7 +1543,7 @@
       const cats = new Set();
       for (const tg of tgs) cats.add(freqCat(tg[2], tg[1], 0));
       for (const m of s[7] || []) {
-        out.push({ mhz: m, mode: "NFM", label: s[5] || "TRUNK", tone: "", agency: s[4] || "", sys: "", cty: "", loc: s[3] || "", desc: "Trunked site: " + (s[3] || ""), dist: d, cat: "trunk", trunk: true, nat: Boolean(nat), tune: "NFM", tgs, cats, sysId: s[6] });
+        out.push({ mhz: m, mode: "NFM", label: s[5] || "TRUNK", tone: "", agency: s[4] || "", sys: "", cty: "", loc: s[3] || "", desc: "Trunked site: " + (s[3] || ""), dist: d, cat: "trunk", trunk: true, nat: Boolean(nat), tune: "NFM", tgs, cats, sysId: s[6], proto: s[5] || "", site: s[3] || "", system: s[4] || "", ccs: (s[7] || []).slice(), lat: s[0], lon: s[1] });
       }
     }
     for (const a of data.a || []) {
@@ -1590,7 +1597,7 @@
         else if (/\bdmr\b/i.test(desc)) label = label + " · DMR";
         else if (/nxdn/i.test(desc)) label = label + " · NXDN";
         const cat = trunkIn ? "trunk" : freqCat(f[3], desc + " " + gname, f[0]);
-        out.push({ mhz: f[0], mode, label, tone: freqTone(f[2]), agency: gname || sys, sys: sys && sys !== gname ? sys : "", cty, loc: cty ? cty + " County" : gname, desc: desc || (trunkIn ? "Trunked system channel" : ""), dist: nat ? 0 : d, cat, trunk: trunkIn, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM" });
+        out.push({ mhz: f[0], mode, label, tone: freqTone(f[2]), agency: gname || sys, sys: sys && sys !== gname ? sys : "", cty, loc: cty ? cty + " County" : gname, desc: desc || (trunkIn ? "Trunked system channel" : ""), dist: nat ? 0 : d, cat, trunk: trunkIn, trunkIn: trunkIn, nat: Boolean(nat), tune: mode === "AM" ? "AM" : "NFM", lat: g[0], lon: g[1], system: sys || gname });
       }
     }
     for (const s of data.t || []) {
@@ -1607,7 +1614,7 @@
       const cats = new Set();
       for (const tg of tgs) cats.add(freqCat(tg[2], tg[1], 0));
       for (const m of s[7] || []) {
-        out.push({ mhz: m, mode: "NFM", label: s[5] || "TRUNK", tone: "", agency: s[4] || "", sys: "", cty: "", loc: s[3] || "", desc: "Trunked site: " + (s[3] || ""), dist: nat ? 0 : d, cat: "trunk", trunk: true, nat: Boolean(nat), tune: "NFM", tgs, cats, sysId: s[6] });
+        out.push({ mhz: m, mode: "NFM", label: s[5] || "TRUNK", tone: "", agency: s[4] || "", sys: "", cty: "", loc: s[3] || "", desc: "Trunked site: " + (s[3] || ""), dist: nat ? 0 : d, cat: "trunk", trunk: true, nat: Boolean(nat), tune: "NFM", tgs, cats, sysId: s[6], proto: s[5] || "", site: s[3] || "", system: s[4] || "", ccs: (s[7] || []).slice(), lat: s[0], lon: s[1] });
       }
     }
     for (const a of data.a || []) {
@@ -1739,6 +1746,7 @@
         freqCollectWorld(bundle, fq.cc, fq.reg, fq.loc, out);
         fq.browseLabel = (fq.loc ? fq.loc + ", " : "") + (fq.reg === "__ALL__" ? co[1] : regLabel + ", " + co[1]);
       }
+      freqLinkTrunkSites(out);
       fq.all = out;
       fq.busy = false;
       freqApply();
@@ -1779,7 +1787,8 @@
           fq.locs = locOpts; fq.locDirty = true;
         }
         fq.place = place;
-        fq.all = out;
+        freqLinkTrunkSites(out);
+      fq.all = out;
         fq.busy = false;
         freqApply();
         fq.scrollNext = true;
@@ -1818,7 +1827,8 @@
         }
         fq.place = null;
         fq.browseLabel = matchedLabel + ", Canada";
-        fq.all = out;
+        freqLinkTrunkSites(out);
+      fq.all = out;
         fq.busy = false;
         freqApply();
         fq.scrollNext = true;
@@ -1830,6 +1840,65 @@
     }
     fq.status = "Enter a 5-digit US ZIP (e.g. 72401) or Canadian postal code (e.g. M5G 0A8), or use the Country → Location dropdowns above.";
     renderFreqs();
+  }
+
+  // GS-241: trunked rows carry the site's protocol (P25 / Motorola / EDACS / LTR), site name + system ID and the
+  // site's control-channel list. "AUTO" rows are repeater INPUTS; link them to the matching site so TRUNK tunes
+  // the downlink control channel instead of the input.
+  function trunkDownlinkGuess(mhz) {
+    if (mhz >= 806 && mhz < 825) return mhz + 45;
+    if (mhz >= 896 && mhz < 902) return mhz + 39;
+    if (mhz >= 380 && mhz < 400) return mhz + 10;
+    if (mhz >= 450 && mhz < 460) return mhz + 5;
+    return mhz;
+  }
+  function freqLinkTrunkSites(out) {
+    const sites = out.filter((r) => r.trunk && Array.isArray(r.ccs) && r.ccs.length);
+    if (!sites.length) return;
+    const bySys = new Map();
+    for (const s of sites) {
+      const k = String(s.system || s.agency || "");
+      if (!bySys.has(k)) bySys.set(k, []);
+      const arr = bySys.get(k);
+      if (!arr.some((x) => x.sysId === s.sysId && x.site === s.site && x.lat === s.lat && x.lon === s.lon)) arr.push(s);
+    }
+    for (const r of out) {
+      if (!r.trunkIn || r.siteLinked) continue;
+      const cands = bySys.get(String(r.system || "")) || [];
+      if (!cands.length) continue;
+      let best = null, bd = Infinity;
+      for (const c of cands) {
+        const d = (c.lat != null && r.lat != null) ? Math.hypot(c.lat - r.lat, c.lon - r.lon) : 1e9;
+        if (d < bd) { bd = d; best = c; }
+      }
+      if (!best || bd > 0.01) continue;
+      r.siteLinked = true;
+      r.proto = best.proto; r.site = best.site; r.sysId = best.sysId; r.ccs = best.ccs.slice();
+      if (!r.tgs && best.tgs) { r.tgs = best.tgs; r.cats = best.cats; }
+      const guess = trunkDownlinkGuess(r.mhz);
+      const hit = r.ccs.find((c) => Math.abs(c - guess) < 0.0006 || Math.abs(c - r.mhz) < 0.0006);
+      r.dlMhz = hit != null ? hit : r.ccs[0];
+      if (best.proto) r.label = "TRUNK · " + best.proto;
+    }
+  }
+  function trunkOptsForRow(r) {
+    const ccs = (Array.isArray(r.ccs) ? r.ccs : []).map((c) => Math.round(Number(c) * 1e6)).filter((c) => c > 0);
+    const mhz = r.trunkIn && r.dlMhz ? r.dlMhz : r.mhz;
+    const names = [];
+    if (r.system || r.agency) names.push(r.system || r.agency);
+    if (r.site && r.site !== names[0]) names.push(r.site);
+    return {
+      hz: Math.round(mhz * 1e6),
+      label: names.join(" · ") || r.sys || r.desc || r.agency,
+      mode: r.proto || r.label,
+      proto: r.proto || "", fromSearch: true,
+      tgs: r.tgs || [],
+      sysId: r.sysId,
+      site: r.site || "",
+      system: r.system || r.agency || "",
+      ccs,
+      inputMhz: r.trunkIn && r.dlMhz && Math.abs(r.dlMhz - r.mhz) > 0.0006 ? r.mhz : null,
+    };
   }
   function freqApply() {
     if (!fq.all) return;
@@ -2158,7 +2227,7 @@
       const r = fq.rows[Number(tr.dataset.freqTrunk)];
       if (r && root.GsaSdrMayhem && root.GsaSdrMayhem.openTrunked) {
         st.scan = false;
-        root.GsaSdrMayhem.openTrunked({ hz: Math.round(r.mhz * 1e6), label: r.sys || r.desc || r.agency, mode: r.label, tgs: r.tgs || [] });
+        root.GsaSdrMayhem.openTrunked(trunkOptsForRow(r));
       }
       return true;
     }
@@ -2902,6 +2971,7 @@
     root.__gsSdrTest = {
       connectSim: async (profile) => { if (st.dev) await disconnect(true); await useDevice(new (D().SimDevice)(profile || "hackrf")); return st.dev.name; },
       disconnect: () => disconnect(),
+      feedIq: (buf) => onSamples(buf), // GS-241 QA: push a synthetic IQ buffer through the same path as USB samples
       connectMeshSim: async (proto, lat, lon) => {
         await loadScript("/mesh-device.js?v=" + V); await loadScript("/mesh-sim.js?v=" + V);
         const rx = receiver();
@@ -2987,7 +3057,9 @@
     isMuted: () => Boolean(st.muted),
     toggleMute: () => setMuted(!st.muted),
     radioInfo: () => ({ rate: st.rate || 2.4e6, center: st.center || 0, tuned: st.tuned || 0 }),
-    playAudio: (pcm, rate) => playAudio({ pcm, rate, open: true }),
+    playAudio: (pcm, rate) => playAudio({ pcm, rate, open: true, decoded: true }),
+    decoderModeChanged,
+    setMuted: (on) => setMuted(Boolean(on)),
     log: (t) => addLog(t),
   };
 
