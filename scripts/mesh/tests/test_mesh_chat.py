@@ -31,6 +31,12 @@ class MeshChatTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("all passed", out)
 
+    @unittest.skipUnless(shutil.which("php"), "php not installed")
+    def test_map_and_bridge_relay(self):
+        code, out = run(["php", str(HERE / "mesh-map-bridge-test.php")])
+        self.assertEqual(code, 0, out)
+        self.assertIn("all passed", out)
+
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_chat_helpers(self):
         code, out = run(["node", str(HERE / "mesh-chat-test.js")])
@@ -55,12 +61,14 @@ class MeshChatTest(unittest.TestCase):
         self.assertFalse((SITE / "mesh-mqtt.js").exists())
         self.assertFalse(any(SITE.rglob("mesh_bridge.py")))
         js = (SITE / "mesh-chat.js").read_text(encoding="utf-8")
-        self.assertIn("var RADIO_ENABLED = false;", js)
-        self.assertIn("radio bridge not connected", js)
+        self.assertIn("Bridge site chat ↔ my mesh radio", js)
+        self.assertIn("BRIDGING TO MESH RADIO", js)
+        self.assertIn("CONNECT MESH RADIO TO BRIDGE", js)
         self.assertNotIn("World", js)
         popup = (SITE / "sdr-popup.js").read_text(encoding="utf-8")
         self.assertIn('["gchat", "GLOBAL CHAT"]', popup)
         self.assertIn("SHARE LIVE FEED: OFF", popup)
+        self.assertIn("SITE MESH RADIOS", popup)
 
     def test_runtime_data_never_tracked(self):
         code, out = run(["git", "ls-files", "globalstatus/data/mesh-chat", "globalstatus/mesh/data"])
