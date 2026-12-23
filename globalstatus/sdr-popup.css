@@ -398,4 +398,91 @@
   .gsr-wb { max-height: 90vh; max-height: 90dvh; height: 90vh; height: 90dvh; }
   .gsr-wb.is-min { bottom: 0; padding-bottom: env(safe-area-inset-bottom); height: auto !important; }
   .gsr-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---- GS-237 (Will, Dec 23 2026): second AUDIO MUTED / AUDIO ON button in the SDR Workbench title bar ---- */
+.gsr-wb .gsr-wb-head .gsr-wb-mute { order: 0; flex: 0 0 auto; width: auto; min-height: 34px; padding: 4px 9px; font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; }
+.gsr-wb .gsr-wb-mute.is-audio-on { border-color: #22c55e; color: #bbf7d0; background: rgba(34, 197, 94, 0.18); }
+.gsr-wb .gsr-wb-title { order: 0; }
+@media (max-width: 800px) {
+  .gsr-wb .gsr-wb-head .gsr-wb-mute { min-height: 40px; padding: 4px 8px; }
+}
+@media (max-width: 380px) {
+  .gsr-wb .gsr-wb-head .gsr-wb-mute { font-size: 9px; padding: 4px 6px; }
+}
+
+/* ---- GS-237: FREQUENCY SEARCH as its own draggable popup beside SDR Workbench ---- */
+.gsr-tabs button.is-open { color: #e2e8f0; border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+#sdr-freq-search-popup.gsr-freq-popup { z-index: 26; }
+#sdr-freq-search-popup .gsr-wb-body { padding-bottom: 20px; }
+#sdr-freq-search-popup.gsa-popup-fs { display: flex !important; flex-direction: column !important; }
+#sdr-freq-search-popup.gsa-popup-fs .gsr-wb-body { flex: 1 1 auto; }
+@media (min-width: 801px) {
+  /* Default spot: left side of the stage; JS moves it next to SDR Workbench when there is room. */
+  #sdr-freq-search-popup.gsr-freq-popup { right: auto; left: 12px; }
+}
+@media (max-width: 800px) {
+  #sdr-freq-search-popup.gsr-freq-popup { z-index: 64; }
+  /* Leave the SDR Workbench title bar visible above the Frequency Search sheet. */
+  #sdr-freq-search-popup.gsr-freq-popup { max-height: 86vh; max-height: 86dvh; height: 86vh; height: 86dvh; }
+  #sdr-freq-search-popup.gsr-freq-popup.is-min { height: auto !important; }
+}
+/* GS-237: a dragged popup switches to position: fixed with bottom: auto, so without a set height it
+   grew to fit all its content (e.g. hundreds of frequency rows) and ran off the bottom of the
+   screen, where its lower controls could not be reached. Keep the normal height and scroll inside. */
+@media (min-width: 801px) {
+  .gsr-wb.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: calc(100vh - 88px) !important; height: calc(100dvh - 88px) !important; max-height: calc(100vh - 8px) !important; max-height: calc(100dvh - 8px) !important; }
+}
+@media (max-width: 800px) {
+  .gsr-wb.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: 86vh !important; height: 86dvh !important; max-height: calc(100vh - 8px) !important; max-height: calc(100dvh - 8px) !important; }
+}
+
+/* GS-238: Mayhem Mobile client-side decoders (TRUNKED, DIGITAL TV, SATELLITES) */
+.gsr-dec-pill.is-cached { border-color: rgba(46, 204, 113, 0.55); color: #7ef2a8; background: rgba(46, 204, 113, 0.14); }
+.gsr-mayhem-syslbl { font-size: 11px; color: #9ec5ff; margin: 4px 0 6px; }
+.gsr-mayhem-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 6px 0 8px; }
+.gsr-field { display: flex; flex-direction: column; gap: 3px; font-size: 10px; letter-spacing: 0.05em; color: rgba(215, 232, 255, 0.72); }
+.gsr-inp { background: rgba(8, 14, 24, 0.85); color: #e6f0ff; border: 1px solid rgba(110, 175, 255, 0.28); border-radius: 4px; padding: 5px 7px; font: 12px/1.2 inherit; }
+.gsr-mayhem-banner { margin: 8px 0; padding: 7px 9px; border-radius: 5px; background: rgba(12, 22, 36, 0.75); border: 1px solid rgba(110, 175, 255, 0.22); font-size: 11px; color: #d8e9ff; }
+.gsr-vu-track { margin-top: 5px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.gsr-vu-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2ecc71, #f1c40f 75%, #e74c3c); transition: width 80ms linear; }
+.gsr-mayhem-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+.gsr-mayhem-chip { font-size: 10px; padding: 3px 6px; border-radius: 4px; background: rgba(40, 90, 160, 0.24); border: 1px solid rgba(110, 175, 255, 0.28); color: #cde2ff; }
+.gsr-mayhem-tblwrap { max-height: 220px; overflow: auto; margin-top: 6px; border: 1px solid rgba(110, 175, 255, 0.18); border-radius: 4px; }
+.gsr-mayhem-tblwrap tr.is-live { background: rgba(46, 204, 113, 0.14); }
+.gsr-mayhem-tblwrap tr.is-enc { opacity: 0.65; }
+.gsr-enc-tag { display: inline-block; font-size: 9px; padding: 1px 4px; border-radius: 3px; background: rgba(231, 76, 60, 0.25); color: #ff9c92; }
+.gsr-sub { font-size: 10px; color: rgba(200, 224, 255, 0.72); }
+.gsr-subtabs { display: flex; gap: 6px; margin: 6px 0 8px; flex-wrap: wrap; }
+.gsr-scan-prog { position: relative; margin: 6px 0 8px; padding: 5px 8px; border-radius: 4px; background: rgba(12, 22, 36, 0.85); border: 1px solid rgba(110, 175, 255, 0.25); overflow: hidden; font-size: 11px; color: #dcecff; }
+.gsr-scan-bar { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(46, 204, 113, 0.25); pointer-events: none; transition: width 200ms linear; }
+.gsr-scan-prog span { position: relative; z-index: 1; }
+.gsr-tv-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #04070d; border: 1px solid rgba(110, 175, 255, 0.28); border-radius: 6px; overflow: hidden; margin: 8px 0; display: flex; align-items: center; justify-content: center; }
+.gsr-tv-stage.is-tv-fs, .gsr-tv-stage:fullscreen { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; aspect-ratio: auto !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; border: 0 !important; background: #000 !important; }
+.gsr-tv-canvas { width: 100%; height: 100%; object-fit: contain; display: block; background: #04070d; }
+.gsr-tv-osd { position: absolute; left: 8px; top: 8px; right: 8px; padding: 4px 8px; border-radius: 4px; background: rgba(4, 9, 18, 0.72); color: #e2f0ff; font-size: 11px; pointer-events: none; }
+.gsr-tv-fsbar { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; z-index: 2; }
+.gsr-tv-subs { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+.gsr-dec-subhead { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: #b8d8ff; }
+.gsr-tv-found { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow: auto; }
+.gsr-tv-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 9px; border-radius: 5px; background: rgba(12, 22, 36, 0.7); border: 1px solid rgba(110, 175, 255, 0.2); }
+.gsr-tv-card.is-live { border-color: rgba(46, 204, 113, 0.65); background: rgba(46, 204, 113, 0.12); }
+.gsr-tv-card-main { display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
+.gsr-tv-card-main span { font-size: 10px; color: rgba(200, 224, 255, 0.7); }
+.gsr-tv-card-sub, .gsr-tv-card-epg { width: 100%; font-size: 10px; color: #9ec5ff; }
+.gsr-tvpop { width: min(640px, calc(100vw - 24px)); left: 16px; top: 68px; right: auto; height: auto; max-height: calc(100vh - 84px); z-index: 48; }
+.gsr-tvpop-body { padding: 10px; overflow: auto; }
+.gsr-tv-sub { font-size: 10px; color: rgba(190, 220, 255, 0.75); margin-left: 8px; }
+.gsr-sat-presets { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; }
+.gsr-sat-stage { width: 100%; max-height: 280px; overflow: auto; background: #060b12; border: 1px solid rgba(110, 175, 255, 0.25); border-radius: 6px; margin: 8px 0; }
+.gsr-sat-canvas { width: 100%; height: auto; display: block; }
+.gsr-sat-log { list-style: none; margin: 6px 0 0; padding: 6px 8px; max-height: 130px; overflow: auto; background: rgba(6, 12, 22, 0.8); border: 1px solid rgba(110, 175, 255, 0.18); border-radius: 4px; font-size: 10px; color: #cde2ff; }
+.gsr-sat-log li { padding: 2px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+
+/* GS-241: decoder readiness pill in the SDR Workbench header + trunked site control channels */
+.gsr-wb-decpill { margin-left: 8px; white-space: nowrap; vertical-align: middle; }
+.gsr-wb-decpill[hidden] { display: none; }
+.gsr-mayhem-ccs { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0; }
+.gsr-mayhem-notice { margin: 6px 0; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(250, 204, 21, 0.45); background: rgba(250, 204, 21, 0.10); color: #fde68a; font-size: 12px; }
+
 .layer[data-sdr-toggle][aria-pressed="true"] .swatch { background: #12b76a !important; }
