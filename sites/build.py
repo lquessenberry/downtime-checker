@@ -39,6 +39,9 @@ DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT"]}
 BOARD_SITES = {"globalbigfootsightings"}
 # Self-hosted OnAir-SDR browser decoder (globalstatus/decoder/): only on globalstatus.app staging and sdr-mesh.app.
 DECODER_SITES = {"sdr-mesh"}
+# GS-234 (Will, Dec 22 2026): the ONAIR DECODER tab / buttons show only on sdr-mesh.app (stamp_onair_decoder);
+# globalstatus.app (globalstatus/ itself) has no ONAIR DECODER.
+ONAIR_TAB_SITES = {"sdr-mesh"}
 # ZIP FREQS lookup data (globalstatus/layers-data/sdr-freqs/): only on globalstatus.app staging and sdr-mesh.app.
 FREQ_SITES = {"sdr-mesh"}
 # sdr-mesh only (Will, Dec 22 2026): no right-side POWER OUTAGES / SCANNERS / TRACKER / HUNGER /
@@ -201,6 +204,8 @@ def build_layers(site, layers):
         groups.setdefault(row["group"], []).append(row["name"])
     with open(os.path.join(dest, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(build_index(site, groups))
+    if folder in ONAIR_TAB_SITES:
+        stamp_onair_decoder(dest)
     for name in ("site-layers.js", "site-domain.css"):
         shutil.copyfile(os.path.join(OVERLAY, "site-filter.js" if name == "site-layers.js" else name), os.path.join(dest, name))
     manifest = {
@@ -315,6 +320,15 @@ def drop_feed_panel(dest):
         ('  document.getElementById("stream-filter").addEventListener(', '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
         ('  document.getElementById("conflict-filter").addEventListener(', '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
     ])
+
+
+def stamp_onair_decoder(dest):
+    """GS-234: mark the sdr-mesh.app page so sdr-popup.js / sdr-scanbank.js show the ONAIR DECODER
+    (opened in the same tab, no new tab). globalstatus.app is not stamped, so it shows none."""
+    path = os.path.join(dest, "index.html")
+    page = open(path, encoding="utf-8").read()
+    page = replace_once(page, '<html lang="en">', '<html lang="en" data-onair-decoder="1">', "onair decoder stamp")
+    open(path, "w", encoding="utf-8").write(page)
 
 
 def drop_sdr_feed_panel(dest):

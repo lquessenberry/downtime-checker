@@ -41,7 +41,7 @@
     background: #161b22; color: #d7dce2; font-size: 13px; box-shadow: 0 2px 10px #0008; }
   #update button { font: inherit; padding: 4px 10px; border: 0; border-radius: 4px;
     background: #4fa3ff; color: #0d0f12; cursor: pointer; }
-  #usb-bar { position: fixed; right: 14px; bottom: 38px; z-index: 5; display: none;
+  #usb-bar { position: fixed; right: 14px; bottom: 38px; z-index: 2147483000; display: none;
     align-items: center; gap: 8px; padding: 7px 11px; border-radius: 8px;
     background: rgba(16, 22, 30, 0.94); border: 1px solid rgba(79, 163, 255, 0.45);
     color: #e6edf3; font-size: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55); }
@@ -51,6 +51,9 @@
   #usb-connect:hover { background: #388bfd; }
   #usb-msg { color: #9aa4b1; font-size: 12px; max-width: 260px; }
   #usb-bar.ok #usb-msg { color: #7ee787; }
+  #usb-bar.err { border-color: rgba(248, 81, 73, 0.75); }
+  #usb-bar.err #usb-msg { color: #ffa198; max-width: 420px; }
+  @media (max-width: 600px) { #usb-bar { right: 8px; left: 8px; bottom: 34px; flex-wrap: wrap; justify-content: center; } }
   #usb-close { font: inherit; padding: 2px 7px; border: 0; border-radius: 4px;
     background: transparent; color: #8b96a5; cursor: pointer; font-size: 15px; line-height: 1; }
   #usb-close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
@@ -134,6 +137,10 @@
     }
   } catch (e) {}
 
+  // GS-234: OnAir's own WebUSB flow (dect2.js js_request) increments Module.onairUsb.granted after the browser
+  // chooser; OnAir polls that counter every frame (webusb::button in the Source panel) and re-lists radios.
+  // It never opens the device on the main thread, so this helper never calls open()/claimInterface() itself
+  // except for the short diagnostic probe below, which always releases and closes before OnAir rescans.
   function triggerOnAirRescan() {
     try {
       if (window.Module && window.Module.onairUsb) {
@@ -142,49 +149,102 @@
       }
     } catch (e) {}
   }
+  function usbBarShow() {
+    usbBar.style.display = "flex";
+    usbConnectBtn.style.display = "";
+  }
+  function usbBarState(kind, text) {
+    usbBar.classList.toggle("ok", kind === "ok");
+    usbBar.classList.toggle("err", kind === "err");
+    usbMsg.textContent = text || "";
+    usbBarShow();
+  }
+  var CLAIM_HINT = "Unable to claim interface \u2014 close other SDR tabs or unbind Linux hackrf kernel driver";
+  // Short diagnostic: open + claimInterface(0), then release + close straight away, so OnAir's worker can claim it.
+  function probeUsbDevice(dev) {
+    if (!dev || typeof dev.open !== "function") return Promise.resolve({ ok: true, skipped: true });
+    var opened = false, claimed = false;
+    var done = function (res) {
+      var chain = Promise.resolve();
+      if (claimed) chain = chain.then(function () { return dev.releaseInterface(0); }).catch(function () {});
+      if (opened) chain = chain.then(function () { return dev.close(); }).catch(function () {});
+      return chain.then(function () { return res; });
+    };
+    return Promise.resolve().then(function () {
+      if (dev.opened) return null; // someone (OnAir) already holds it open: do not touch it
+      return dev.open().then(function () { opened = true; });
+    }).then(function () {
+      if (!opened) return { ok: true, skipped: true };
+      return dev.claimInterface(0).then(function () { claimed = true; return { ok: true }; });
+    }).then(done, function (err) {
+      return done({ ok: false, name: (err && err.name) || "Error", message: (err && err.message) || String(err) });
+    });
+  }
+  function describeProbeFailure(res) {
+    var detail = res.name + (res.message ? ": " + res.message : "");
+    if (res.name === "SecurityError" || res.name === "NetworkError" || /claim/i.test(res.message || "")) {
+      return CLAIM_HINT + " (" + detail + ")";
+    }
+    return "USB radio could not be opened \u2014 " + detail + ". Close other SDR tabs, replug the radio and try again.";
+  }
+  function afterPaired(dev) {
+    var name = (dev && (dev.productName || dev.manufacturerName)) || "USB radio";
+    usbBarState("", "Paired: " + name + " \u2014 checking USB access\u2026");
+    return probeUsbDevice(dev).then(function (res) {
+      triggerOnAirRescan();
+      if (!res.ok) {
+        usbBarState("err", describeProbeFailure(res));
+        return;
+      }
+      usbBarState("ok", "Paired: " + name + " \u2014 added to OnAir's radio list. Pick it under Source if it is not selected.");
+    });
+  }
+
+  // Watch OnAir's log for USB open/claim failures and show the plain-language reason in the USB bar.
+  window.gsaDecoderUsbLog = function (s) {
+    s = String(s || "");
+    var usbFail = /HackRF: cannot open it|cannot open the radio|Claiming the HackRF USB interface failed|claim interface:|LIBUSB_ERROR_ACCESS|LIBUSB_ERROR_BUSY|Unable to claim interface|could not claim/i.test(s);
+    if (!usbFail) return;
+    if (!("usb" in navigator) || !navigator.usb) return;
+    usbBarState("err", CLAIM_HINT + " (" + s.replace(/\s+/g, " ").slice(0, 140) + ")");
+  };
 
   function initWebUsbHelper() {
     if (!("usb" in navigator) || !navigator.usb || typeof navigator.usb.getDevices !== "function") return;
+    if (usbBar.getAttribute("data-usb-ready") === "1") { usbBarShow(); return; }
+    usbBar.setAttribute("data-usb-ready", "1");
     usbCloseBtn.addEventListener("click", function () {
+      // Hide for now only; the button comes back on the next page load.
       usbBar.style.display = "none";
     });
     usbConnectBtn.addEventListener("click", function () {
       var filters = (window.Module && window.Module.onairUsb && Array.isArray(window.Module.onairUsb.filters) && window.Module.onairUsb.filters.length)
         ? window.Module.onairUsb.filters
         : FALLBACK_USB_FILTERS;
-      usbMsg.textContent = "Choose your radio in the browser prompt...";
-      usbBar.classList.remove("ok");
+      usbBarState("", "Choose your radio in the browser prompt\u2026");
       navigator.usb.requestDevice({ filters: filters }).then(function (dev) {
-        triggerOnAirRescan();
-        var name = (dev && (dev.productName || dev.manufacturerName)) || "USB radio";
-        usbBar.classList.add("ok");
-        usbConnectBtn.style.display = "none";
-        usbMsg.textContent = "Authorized: " + name + " — pick it in the Radio menu";
-        setTimeout(function () { usbBar.style.display = "none"; }, 6000);
+        return afterPaired(dev);
       }, function (err) {
         if (err && err.name === "NotFoundError") {
-          usbMsg.textContent = "";
+          usbBarState("", "");
         } else {
-          usbMsg.textContent = (err && err.message) ? err.message : "Could not open USB chooser";
+          usbBarState("err", (err && err.message) ? err.message : "Could not open USB chooser");
         }
       });
     });
 
-    // If a previously authorized USB radio is plugged in while the tab is open, trigger a worker rescan.
+    // A previously authorized radio plugged in while the tab is open: let OnAir rescan, keep the button visible.
     try {
-      navigator.usb.addEventListener("connect", function () {
-        triggerOnAirRescan();
-        usbBar.style.display = "none";
-      });
+      navigator.usb.addEventListener("connect", function () { triggerOnAirRescan(); usbBarShow(); });
+      navigator.usb.addEventListener("disconnect", function () { usbBarShow(); });
     } catch (e) {}
 
-    // Only show the quick-connect pill when this origin has no authorized USB radios yet.
+    // GS-234: always show the quick-connect button while WebUSB is available, even when a radio was paired
+    // before (it used to stay hidden once navigator.usb.getDevices() returned a paired radio, which is why it
+    // vanished on desktop Chrome after the first pairing). The user needs it to reconnect or re-pair.
+    usbBarShow();
     navigator.usb.getDevices().then(function (devs) {
-      if (!devs || devs.length === 0) {
-        usbBar.style.display = "flex";
-      } else {
-        triggerOnAirRescan();
-      }
+      if (devs && devs.length) triggerOnAirRescan();
     }).catch(function () {});
   }
 
@@ -403,6 +463,8 @@
         return;
       }
       console.error(s);
+      // GS-234: surface OnAir's own USB open / claim failures (e.g. the Linux hackrf kernel driver holding the radio).
+      try { window.gsaDecoderUsbLog && window.gsaDecoderUsbLog(s); } catch (e) {}
     },
     onAbort: function (what) {
       logLines.push("abort: " + what);

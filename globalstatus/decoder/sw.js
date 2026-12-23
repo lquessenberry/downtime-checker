@@ -3,7 +3,7 @@
 // Based on OnAir by Kristijonas Adomaitis - https://on-air.dev
 // OnAir contributors: https://github.com/adswill/OnAir-SDR/blob/main/CONTRIBUTORS.md
 
-const BUILD = "bff95ae6d08f-gz2";
+const BUILD = "bff95ae6d08f-gz3";
 const CACHE = `gsa-onair-decoder-${BUILD}`;
 const BASE = "/decoder/";
 const SHELL = [
