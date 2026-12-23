@@ -80,6 +80,10 @@
     trunkRunning: false,
     trunkSnap: null,
     trunkVu: { key: "", db: -90 },
+    trunkVuAt: 0,
+    // GS-243: last decoded trunked voice audio frame (for mixed Scan Bank hold)
+    trunkAudioAt: 0,
+    trunkAudioCount: 0,
     trunkHold: "",
     trunkSkip: new Set(),
     tgNames: {}, // "tgId" -> "Agency / Talkgroup Name"
@@ -266,11 +270,13 @@
       case "audio": {
         const h = host();
         st.audioFrames = (st.audioFrames || 0) + 1;
+        if (st.activeMode === "trunked") { st.trunkAudioAt = Date.now(); st.trunkAudioCount += 1; }
         if (h && h.playAudio && m.pcm) h.playAudio(m.pcm, m.rate || 48000);
         break;
       }
       case "fleetVu":
         st.trunkVu = { key: m.key || "", db: Number.isFinite(m.db) ? m.db : -90 };
+        st.trunkVuAt = Date.now();
         updateTrunkVuDom();
         break;
       case "fleet":
@@ -424,6 +430,29 @@
     renderAll();
   }
 
+  // GS-243: live voice activity for mixed analog + trunked Scan Bank scanning.
+  const VOICE_RECENT_MS = 700;
+  function trunkActivity() {
+    const now = Date.now();
+    const snap = st.trunkSnap;
+    const calls = (snap && snap.calls) || [];
+    const act = calls.find((c) => c && c.active && !c.enc) || null;
+    const audioRecent = st.trunkAudioAt > 0 && now - st.trunkAudioAt < VOICE_RECENT_MS;
+    const vuRecent = Boolean(st.trunkVu && st.trunkVu.key) && st.trunkVu.db > -45 && now - st.trunkVuAt < VOICE_RECENT_MS;
+    const voice = st.trunkRunning && (Boolean(act) || audioRecent || vuRecent);
+    let c = act;
+    if (!c && snap && snap.playing) c = calls.find((x) => x && x.key === snap.playing) || null;
+    if (!c && st.trunkVu && st.trunkVu.key) c = calls.find((x) => x && x.key === st.trunkVu.key) || null;
+    const tg = c && c.tg != null ? String(c.tg) : "";
+    return {
+      running: Boolean(st.trunkRunning), activeMode: st.activeMode,
+      voice: Boolean(voice), callActive: Boolean(act), audioRecent, vuRecent,
+      tg, tgName: tg ? (st.tgNames[tg] || (c && c.tgLabel) || "") : "",
+      locked: trunkLocked(), proto: st.trunkProto, hz: st.trunkHz,
+      audioCount: st.trunkAudioCount,
+    };
+  }
+
   function buildTrunkPrefs() {
     return { mute: Array.from(st.trunkSkip), hold: st.trunkHold || "", prio: [] };
   }
@@ -455,7 +484,8 @@
       }
     }
     const h = host();
-    if (h && h.showTab) h.showTab("trunked");
+    // GS-243: Scan Bank mixed scanning starts the decoder in the background without leaving the user's tab.
+    if (!(opts.background) && h && h.showTab) h.showTab("trunked");
     prefetch();
     if (h && h.hasDevice && h.hasDevice()) {
       startTrunked({ unmute: true });
@@ -922,7 +952,7 @@
       ? systems.slice(0, 6).map((s) =>
           '<span class="gsr-mayhem-chip"><b>' + esc(s.proto || "SYS") + "</b> " + esc(s.label || ("ID " + s.sysId)) + (s.trunk ? " · " + esc(s.trunk) : "") + " · " + (s.grants || 0) + " grants</span>"
         ).join("")
-      : '<span class="gsr-hint">' + (st.trunkRunning ? (hasDev ? "Listening for P25 / DMR / NXDN / TETRA / Smartnet control channel…" : "Connect a HackRF or RTL-SDR to feed live IQ into the decoder.") : "Enter a control channel or click TRUNK on any trunked row in Frequency Search.") + "</span>";
+      : '<span class="gsr-hint">' + (st.trunkRunning ? (hasDev ? "Listening for P25 / DMR / NXDN / TETRA / Smartnet control channel…" : "Connect a HackRF or RTL-SDR to feed live IQ into the decoder.") : "Enter a control channel or click TUNE on any trunked row in Frequency Search.") + "</span>";
 
     const logRows = st.trunkLog.length
       ? st.trunkLog.slice(0, 40).map((r) => {
@@ -1233,6 +1263,10 @@
     renderTrunked,
     renderTvSats,
     openTrunked,
+    stopTrunked,
+    trunkActivity,
+    trunkRunning: () => Boolean(st.trunkRunning),
+    activeTrunked: () => st.activeMode === "trunked",
     openTvPopup,
     isActive,
     onSamples,

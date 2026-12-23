@@ -374,6 +374,7 @@
 .gsr-sb-acts { display: inline-flex; gap: 4px; margin-left: auto; }
 .gsr-sb-acts .gsr-btn { width: auto; }
 .gsr-btn.gsr-sb-x, .gsr-wb .gsr-btn.gsr-sb-x { font-size: 14px; line-height: 1; padding: 2px 8px; }
+.gsr-sb-trunk { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.6); background: rgba(56, 189, 248, 0.12); white-space: nowrap; }
 
 /* GS-230: Minimize / Full screen / Close in the SDR & Mesh Workbench title bar (desktop + phones). */
 .gsr-wb .gsr-wb-title { order: 0; }

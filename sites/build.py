@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the domain sites as copies of the Global Status app (GS-189).
-
+GS-243: rebuilt every site with fresh ?v= strings for mixed analog + trunked Scan Bank and auto-trunked TUNE (the row TRUNK button was removed). Each site is a copy of
 globalstatus/ is the staging area and is only READ here.
 GS-241: rebuilt every site with fresh ?v= strings for the trunked decoder audio fix (raw NFM muted while TRUNKED runs, header decoder-ready pill). Each site is a copy of
 globalstatus/ with:

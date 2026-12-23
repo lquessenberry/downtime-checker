@@ -1970,7 +1970,7 @@
       '<div class="gsr-freq-main"><b class="gsr-freq-mhz">' + esc(freqFmt(r.mhz)) + '</b><span class="gsr-freq-mode">' + esc(r.label) + "</span>" + (r.tone ? '<span class="gsr-freq-tone">' + esc(r.tone) + "</span>" : "") + (rightTag ? '<span class="gsr-freq-dist">' + esc(rightTag) + "</span>" : "") + "</div>" +
       '<div class="gsr-freq-desc">' + (meta || '<span class="gsr-freq-muted">No description</span>') + "</div>" +
       '<div class="gsr-freq-foot"><span class="gsr-freq-cat">' + esc(catLabel) + (r.cty ? " · " + esc(r.cty) + " County" : "") + "</span>" +
-      '<button type="button" class="gsr-btn gsr-xs" data-freq-tune="' + i + '">TUNE</button>' + (r.trunk ? '<button type="button" class="gsr-btn gsr-xs gsr-primary" data-freq-trunk="' + i + '">TRUNK</button>' : '') + '<button type="button" class="gsr-btn gsr-xs" data-freq-copy="' + i + '">COPY</button>' + (root.GsaScanBank ? root.GsaScanBank.rowBtnHtml(r, i) : '') + '</div>' + tg + "</div>";
+      '<button type="button" class="gsr-btn gsr-xs" data-freq-tune="' + i + '">TUNE</button>' + '<button type="button" class="gsr-btn gsr-xs" data-freq-copy="' + i + '">COPY</button>' + (root.GsaScanBank ? root.GsaScanBank.rowBtnHtml(r, i) : '') + '</div>' + tg + "</div>";
   }
   function freqSyncDropdowns(pane) {
     if (!fq.idx) return;
@@ -2219,15 +2219,21 @@
     const tn = t.closest("[data-freq-tune]");
     if (tn) {
       const r = fq.rows[Number(tn.dataset.freqTune)];
-      if (r) { st.scan = false; tune(Math.round(r.mhz * 1e6), { mode: r.tune }); fq.status = "Tuned " + freqFmt(r.mhz) + " MHz " + r.tune + (st.dev ? "" : " (connect an SDR to listen)") + " · " + (r.desc || r.agency); renderFreqs(); renderWorkbenchHead(); }
-      return true;
-    }
-    const tr = t.closest("[data-freq-trunk]");
-    if (tr) {
-      const r = fq.rows[Number(tr.dataset.freqTrunk)];
-      if (r && root.GsaSdrMayhem && root.GsaSdrMayhem.openTrunked) {
+      if (r) {
         st.scan = false;
-        root.GsaSdrMayhem.openTrunked(trunkOptsForRow(r));
+        const M = root.GsaSdrMayhem;
+        if (r.trunk && M && M.openTrunked) {
+          // GS-243: TUNE on a trunked row starts the built-in trunked decoder (same as TRUNK).
+          M.openTrunked(trunkOptsForRow(r));
+          const o = trunkOptsForRow(r);
+          fq.status = "Trunked decoder on " + freqFmt(o.hz / 1e6) + " MHz" + (o.proto ? " " + o.proto : "") + (st.dev ? "" : " (connect an SDR to listen)") + " · " + (r.desc || r.agency);
+        } else {
+          // GS-243: TUNE on an analog row stops a running trunked decoder so analog audio comes back.
+          if (M && M.trunkRunning && M.trunkRunning() && M.stopTrunked) M.stopTrunked();
+          tune(Math.round(r.mhz * 1e6), { mode: r.tune });
+          fq.status = "Tuned " + freqFmt(r.mhz) + " MHz " + r.tune + (st.dev ? "" : " (connect an SDR to listen)") + " · " + (r.desc || r.agency);
+        }
+        renderFreqs(); renderWorkbenchHead();
       }
       return true;
     }
@@ -3046,6 +3052,12 @@
     stopOtherScans: () => { if (st.scan) { st.scan = false; clearTimeout(st.scanTimer); } },
     freqRows: () => fq.rows,
     tuned: () => ({ hz: st.tuned, mode: st.mode }),
+    // GS-243: mixed analog + trunked Scan Bank
+    trunkOptsForRow: (r) => (r && r.trunk ? trunkOptsForRow(r) : null),
+    openTrunked: (o) => { const M = root.GsaSdrMayhem; if (M && M.openTrunked) M.openTrunked(Object.assign({}, o || {}, { background: true })); },
+    stopTrunked: () => { const M = root.GsaSdrMayhem; if (M && M.stopTrunked && M.activeTrunked && M.activeTrunked()) M.stopTrunked(); },
+    trunkRunning: () => { const M = root.GsaSdrMayhem; return Boolean(M && M.trunkRunning && M.trunkRunning()); },
+    trunkActivity: () => { const M = root.GsaSdrMayhem; return M && M.trunkActivity ? M.trunkActivity() : null; },
     log: (t) => addLog(t),
   };
   root.GsaSdrMayhemHost = {

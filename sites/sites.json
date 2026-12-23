@@ -4,48 +4,48 @@
     "folder": "quietearth",
     "title": "Quiet Earth",
     "secret": "QUIETEARTH",
-    "v": "qe20261216d-241"
+    "v": "qe20261216d-243"
   },
   {
     "domain": "globalhistory.app",
     "folder": "globalhistory",
     "title": "Global History",
     "secret": "GLOBALHISTORY",
-    "v": "gh20261216d-241"
+    "v": "gh20261216d-243"
   },
   {
     "domain": "globalbiblehistory.app",
     "folder": "globalbiblehistory",
     "title": "Global Bible History",
     "secret": "GLOBALBIBLEHISTORY",
-    "v": "bh20261216d-241"
+    "v": "bh20261216d-243"
   },
   {
     "domain": "globalwarhistory.app",
     "folder": "globalwarhistory",
     "title": "Global War History",
     "secret": "GLOBALWARHISTORY",
-    "v": "wh20261216d-241"
+    "v": "wh20261216d-243"
   },
   {
     "domain": "globalbigfootsightings.app",
     "folder": "globalbigfootsightings",
     "title": "Global Bigfoot Sightings",
     "secret": "GLOBALBIGFOOTSIGHTINGS",
-    "v": "bf20261221s2-241"
+    "v": "bf20261221s2-243"
   },
   {
     "domain": "globalsims.app",
     "folder": "globalsims",
     "title": "Global Sims",
     "secret": "GLOBALSIMS",
-    "v": "gsim20261217a-241"
+    "v": "gsim20261217a-243"
   },
   {
     "domain": "sdr-mesh.app",
     "folder": "sdr-mesh",
     "title": "SDR Mesh",
     "secret": "SDR_MESH",
-    "v": "sm20261222j-241"
+    "v": "sm20261222j-243"
   }
 ]
