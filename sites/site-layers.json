@@ -832,6 +832,11 @@
   },
   {
    "group": "sdr",
+   "name": "SITE MESH RADIOS",
+   "attrs": "data-sdr-toggle=sitemesh"
+  },
+  {
+   "group": "sdr",
    "name": "LOCAL RADIO GPS UNITS",
    "attrs": "data-sdr-toggle=dispatch"
   },

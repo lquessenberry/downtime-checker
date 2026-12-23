@@ -45,6 +45,14 @@ const GSA_MESH_BLUR_DEG = 0.25;
 const GSA_MESH_SECRET_PLACEHOLDER = 'REPLACE_WITH_LONG_RANDOM_SECRET';
 const GSA_MESH_TOTAL_CAP = 5000;
 const GSA_MESH_ROOM_LIMIT = 200;
+const GSA_MESH_PRESENCE_TTL = 180;
+const GSA_MESH_PRESENCE_CAP = 500;
+const GSA_MESH_NEIGHBORS_CAP = 64;
+const GSA_MESH_PRESENCE_GAP = 1;
+const GSA_MESH_PRESENCE_HOUR = 360;
+const GSA_MESH_CLAIM_TTL = 600;
+const GSA_MESH_DEDUP_TTL = 600;
+const GSA_MESH_TEXT_DEDUP_TTL = 60;
 
 function gsa_mesh_data_dir(): string
 {
@@ -426,6 +434,18 @@ function gsa_mesh_blank_store($decoded): array
     }
     if (!isset($decoded['rates']) || !is_array($decoded['rates'])) {
         $decoded['rates'] = array();
+    }
+    if (!isset($decoded['peers']) || !is_array($decoded['peers'])) {
+        $decoded['peers'] = array();
+    }
+    if (!isset($decoded['claims']) || !is_array($decoded['claims'])) {
+        $decoded['claims'] = array();
+    }
+    if (!isset($decoded['dedup']) || !is_array($decoded['dedup'])) {
+        $decoded['dedup'] = array();
+    }
+    if (!isset($decoded['peerRates']) || !is_array($decoded['peerRates'])) {
+        $decoded['peerRates'] = array();
     }
     return $decoded;
 }
@@ -937,6 +957,368 @@ function gsa_mesh_read_input(): array
     return $data;
 }
 
+
+function gsa_mesh_valid_peer_id(string $id): bool
+{
+    return preg_match('/^[!A-Za-z0-9_.:-]{1,40}$/', $id) === 1;
+}
+
+/**
+ * Exact GPS coordinate validation (no blurring). Rejects non-numeric, out-of-range,
+ * and uninitialized (0, 0) fixes.
+ *
+ * @param mixed $lat
+ * @param mixed $lon
+ * @return array{lat: float, lon: float}|null
+ */
+function gsa_mesh_valid_coord($lat, $lon): ?array
+{
+    if (!is_numeric($lat) || !is_numeric($lon)) {
+        return null;
+    }
+    $la = (float) $lat;
+    $lo = (float) $lon;
+    if (!is_finite($la) || !is_finite($lo)) {
+        return null;
+    }
+    if ($la < -90.0 || $la > 90.0 || $lo < -180.0 || $lo > 180.0) {
+        return null;
+    }
+    if (abs($la) < 0.0001 && abs($lo) < 0.0001) {
+        return null;
+    }
+    return array('lat' => round($la, 6), 'lon' => round($lo, 6));
+}
+
+function gsa_mesh_clean_label($value, int $maxLen): string
+{
+    $s = gsa_mesh_clean_text((string) ($value ?? ''));
+    if (function_exists('mb_substr')) {
+        return mb_substr($s, 0, $maxLen, 'UTF-8');
+    }
+    return substr($s, 0, $maxLen);
+}
+
+function gsa_mesh_sanitize_nick(string $raw, string $fallback = ''): string
+{
+    $clean = preg_replace('/[^A-Za-z0-9_-]+/', '_', trim($raw));
+    $clean = is_string($clean) ? trim($clean, '_') : '';
+    if (strlen($clean) > 24) {
+        $clean = substr($clean, 0, 24);
+    }
+    if (gsa_mesh_valid_nick($clean)) {
+        return $clean;
+    }
+    $fb = preg_replace('/[^A-Za-z0-9_-]+/', '', trim($fallback));
+    $fb = is_string($fb) ? substr($fb, 0, 20) : '';
+    if (strlen($fb) >= 2 && gsa_mesh_valid_nick($fb)) {
+        return $fb;
+    }
+    return 'mesh_' . substr(hash('sha256', $raw . $fallback), 0, 6);
+}
+
+function gsa_mesh_prune_ephemeral(array &$data, int $now): void
+{
+    if (isset($data['peers']) && is_array($data['peers'])) {
+        foreach ($data['peers'] as $id => $peer) {
+            $ts = is_array($peer) ? (int) ($peer['updatedAt'] ?? 0) : 0;
+            if ($now - $ts > GSA_MESH_PRESENCE_TTL) {
+                unset($data['peers'][$id]);
+            }
+        }
+        if (count($data['peers']) > GSA_MESH_PRESENCE_CAP) {
+            uasort($data['peers'], function ($a, $b) {
+                return ((int) ($b['updatedAt'] ?? 0)) <=> ((int) ($a['updatedAt'] ?? 0));
+            });
+            $data['peers'] = array_slice($data['peers'], 0, GSA_MESH_PRESENCE_CAP, true);
+        }
+    }
+    if (isset($data['claims']) && is_array($data['claims'])) {
+        foreach ($data['claims'] as $key => $claim) {
+            $ts = is_array($claim) ? (int) ($claim['ts'] ?? 0) : 0;
+            if ($now - $ts > GSA_MESH_CLAIM_TTL) {
+                unset($data['claims'][$key]);
+            }
+        }
+    }
+    if (isset($data['dedup']) && is_array($data['dedup'])) {
+        foreach ($data['dedup'] as $key => $exp) {
+            if ((int) $exp < $now) {
+                unset($data['dedup'][$key]);
+            }
+        }
+    }
+    if (isset($data['peerRates']) && is_array($data['peerRates'])) {
+        foreach ($data['peerRates'] as $key => $stamps) {
+            $fresh = array();
+            if (is_array($stamps)) {
+                foreach ($stamps as $s) {
+                    if ($now - (int) $s < 3600) {
+                        $fresh[] = (int) $s;
+                    }
+                }
+            }
+            if ($fresh === array()) {
+                unset($data['peerRates'][$key]);
+            } else {
+                $data['peerRates'][$key] = $fresh;
+            }
+        }
+    }
+}
+
+/**
+ * Store or remove live presence for a connected site mesh radio and its over-the-air neighbors.
+ *
+ * @param array<string, mixed> $input
+ * @return array<string, mixed>
+ */
+function gsa_mesh_accept_presence(array $input, string $ip, int $now, bool $rateLimit = true): array
+{
+    $nodeId = trim((string) ($input['nodeId'] ?? ''));
+    if (!gsa_mesh_valid_peer_id($nodeId)) {
+        return array('ok' => false, 'status' => 400, 'error' => 'node');
+    }
+    $offline = !empty($input['offline']);
+    if ($offline) {
+        return gsa_mesh_with_json(function (array $data) use ($nodeId, $now): array {
+            gsa_mesh_prune_ephemeral($data, $now);
+            unset($data['peers'][$nodeId]);
+            return array($data, array('ok' => true, 'removed' => true, 'nodeId' => $nodeId, 'count' => count($data['peers'])));
+        });
+    }
+    $coord = gsa_mesh_valid_coord($input['lat'] ?? null, $input['lon'] ?? null);
+    if ($coord === null) {
+        return array('ok' => false, 'status' => 400, 'error' => 'location');
+    }
+    $protoRaw = strtolower(trim((string) ($input['protocol'] ?? 'meshtastic')));
+    $protocol = $protoRaw === 'meshcore' ? 'meshcore' : 'meshtastic';
+    $locRaw = strtolower(trim((string) ($input['locSource'] ?? 'radio-gps')));
+    $locSource = $locRaw === 'site-geo' ? 'site-geo' : 'radio-gps';
+    $shortName = gsa_mesh_clean_label($input['shortName'] ?? '', 16);
+    $longName = gsa_mesh_clean_label($input['longName'] ?? '', 48);
+
+    $neighbors = array();
+    if (isset($input['neighbors']) && is_array($input['neighbors'])) {
+        foreach ($input['neighbors'] as $nb) {
+            if (!is_array($nb)) {
+                continue;
+            }
+            if (!empty($nb['viaMqtt'])) {
+                continue;
+            }
+            $nbId = trim((string) ($nb['nodeId'] ?? ''));
+            if (!gsa_mesh_valid_peer_id($nbId) || $nbId === $nodeId) {
+                continue;
+            }
+            $nbCoord = gsa_mesh_valid_coord($nb['lat'] ?? null, $nb['lon'] ?? null);
+            if ($nbCoord === null) {
+                continue;
+            }
+            $item = array(
+                'nodeId' => $nbId,
+                'shortName' => gsa_mesh_clean_label($nb['shortName'] ?? '', 16),
+                'longName' => gsa_mesh_clean_label($nb['longName'] ?? '', 48),
+                'lat' => $nbCoord['lat'],
+                'lon' => $nbCoord['lon'],
+            );
+            if (isset($nb['snr']) && is_numeric($nb['snr']) && is_finite((float) $nb['snr'])) {
+                $item['snr'] = round((float) $nb['snr'], 2);
+            }
+            if (isset($nb['rssi']) && is_numeric($nb['rssi']) && is_finite((float) $nb['rssi'])) {
+                $item['rssi'] = (int) round((float) $nb['rssi']);
+            }
+            if (isset($nb['hops']) && is_numeric($nb['hops']) && (int) $nb['hops'] >= 0 && (int) $nb['hops'] <= 15) {
+                $item['hops'] = (int) $nb['hops'];
+            }
+            $neighbors[] = $item;
+            if (count($neighbors) >= GSA_MESH_NEIGHBORS_CAP) {
+                break;
+            }
+        }
+    }
+
+    $ipHash = gsa_mesh_ip_hash($ip);
+    return gsa_mesh_with_json(function (array $data) use ($nodeId, $shortName, $longName, $protocol, $coord, $locSource, $neighbors, $ipHash, $now, $rateLimit): array {
+        gsa_mesh_prune_ephemeral($data, $now);
+        if ($rateLimit) {
+            $rateKey = $ipHash . ':' . $nodeId;
+            $stamps = $data['peerRates'][$rateKey] ?? array();
+            $decision = gsa_mesh_rate_decision($stamps, $now, GSA_MESH_PRESENCE_GAP, GSA_MESH_PRESENCE_HOUR);
+            if (!$decision['ok']) {
+                return array($data, array('ok' => false, 'status' => 429, 'error' => 'rate', 'retrySec' => $decision['retrySec']));
+            }
+            $stamps[] = $now;
+            $data['peerRates'][$rateKey] = $stamps;
+        }
+        $data['peers'][$nodeId] = array(
+            'nodeId' => $nodeId,
+            'shortName' => $shortName,
+            'longName' => $longName,
+            'protocol' => $protocol,
+            'lat' => $coord['lat'],
+            'lon' => $coord['lon'],
+            'locSource' => $locSource,
+            'updatedAt' => $now,
+            'neighbors' => $neighbors,
+        );
+        gsa_mesh_prune_ephemeral($data, $now);
+        return array($data, array(
+            'ok' => true,
+            'nodeId' => $nodeId,
+            'updatedAt' => $now,
+            'count' => count($data['peers']),
+        ));
+    });
+}
+
+/**
+ * List all live site mesh radios (auto-pruning entries older than GSA_MESH_PRESENCE_TTL).
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function gsa_mesh_list_peers(int $now): array
+{
+    return gsa_mesh_with_json(function (array $data) use ($now): array {
+        gsa_mesh_prune_ephemeral($data, $now);
+        $list = array();
+        foreach ($data['peers'] as $peer) {
+            if (!is_array($peer)) {
+                continue;
+            }
+            $list[] = array(
+                'nodeId' => (string) ($peer['nodeId'] ?? ''),
+                'shortName' => (string) ($peer['shortName'] ?? ''),
+                'longName' => (string) ($peer['longName'] ?? ''),
+                'protocol' => (string) ($peer['protocol'] ?? 'meshtastic'),
+                'lat' => (float) ($peer['lat'] ?? 0),
+                'lon' => (float) ($peer['lon'] ?? 0),
+                'locSource' => (string) ($peer['locSource'] ?? 'radio-gps'),
+                'updatedAt' => (int) ($peer['updatedAt'] ?? 0),
+                'neighbors' => is_array($peer['neighbors'] ?? null) ? $peer['neighbors'] : array(),
+            );
+        }
+        return array($data, $list);
+    });
+}
+
+/**
+ * Atomic gateway lease/claim so only one browser gateway transmits a given web message over LoRa.
+ *
+ * @param array<string, mixed> $input
+ * @return array<string, mixed>
+ */
+function gsa_mesh_claim_message(array $input, int $now): array
+{
+    $room = trim((string) ($input['room'] ?? ''));
+    if (!gsa_mesh_valid_room($room)) {
+        return array('ok' => false, 'status' => 400, 'error' => 'room');
+    }
+    $messageId = isset($input['messageId']) ? (int) $input['messageId'] : 0;
+    if ($messageId <= 0) {
+        return array('ok' => false, 'status' => 400, 'error' => 'messageId');
+    }
+    $gatewayId = trim((string) ($input['gatewayId'] ?? ''));
+    if (preg_match('/^[!A-Za-z0-9_.:-]{1,64}$/', $gatewayId) !== 1) {
+        return array('ok' => false, 'status' => 400, 'error' => 'gatewayId');
+    }
+    $claimKey = $room . ':' . $messageId;
+    return gsa_mesh_with_json(function (array $data) use ($claimKey, $gatewayId, $now): array {
+        gsa_mesh_prune_ephemeral($data, $now);
+        if (isset($data['claims'][$claimKey]) && is_array($data['claims'][$claimKey])) {
+            $owner = (string) ($data['claims'][$claimKey]['gatewayId'] ?? '');
+            return array($data, array(
+                'ok' => true,
+                'claimed' => false,
+                'owner' => $owner,
+                'already' => ($owner === $gatewayId),
+            ));
+        }
+        $data['claims'][$claimKey] = array('gatewayId' => $gatewayId, 'ts' => $now);
+        return array($data, array(
+            'ok' => true,
+            'claimed' => true,
+            'owner' => $gatewayId,
+        ));
+    });
+}
+
+/**
+ * Browser-gateway LoRa -> Site message ingestion with server-side deduplication.
+ *
+ * @param array<string, mixed> $input
+ * @return array<string, mixed>
+ */
+function gsa_mesh_accept_gateway(array $input, string $ip, int $now, bool $rateLimit = true): array
+{
+    $room = trim((string) ($input['room'] ?? ''));
+    if (!gsa_mesh_valid_room($room)) {
+        return array('ok' => false, 'status' => 400, 'error' => 'room');
+    }
+    $nodeId = trim((string) ($input['nodeId'] ?? ''));
+    if (!gsa_mesh_valid_peer_id($nodeId)) {
+        return array('ok' => false, 'status' => 400, 'error' => 'node');
+    }
+    $text = gsa_mesh_clean_text((string) ($input['text'] ?? ''));
+    $len = gsa_mesh_text_length($text);
+    if ($len < 1 || $len > GSA_MESH_MAX_TEXT) {
+        return array('ok' => false, 'status' => 400, 'error' => 'text');
+    }
+    $nick = gsa_mesh_sanitize_nick((string) ($input['nick'] ?? ''), $nodeId);
+    $packetIdRaw = isset($input['packetId']) ? trim((string) $input['packetId']) : '';
+    if (strlen($packetIdRaw) > 48) {
+        $packetIdRaw = substr($packetIdRaw, 0, 48);
+    }
+
+    $dedupKeys = array();
+    if ($packetIdRaw !== '' && $packetIdRaw !== '0') {
+        $dedupKeys['pkt:' . $room . ':' . $nodeId . ':' . $packetIdRaw] = $now + GSA_MESH_DEDUP_TTL;
+        if (ctype_digit($packetIdRaw) && (int) $packetIdRaw > 0) {
+            $dedupKeys['pktid:' . $room . ':' . $packetIdRaw] = $now + GSA_MESH_DEDUP_TTL;
+        }
+    }
+    $textKey = 'txt:' . $room . ':' . strtolower($nick) . ':' . hash('sha256', strtolower($text));
+    $dedupKeys[$textKey] = $now + GSA_MESH_TEXT_DEDUP_TTL;
+
+    $isDup = gsa_mesh_with_json(function (array $data) use ($dedupKeys, $now): array {
+        gsa_mesh_prune_ephemeral($data, $now);
+        foreach ($dedupKeys as $k => $exp) {
+            if (isset($data['dedup'][$k]) && (int) $data['dedup'][$k] >= $now) {
+                return array($data, true);
+            }
+        }
+        foreach ($dedupKeys as $k => $exp) {
+            $data['dedup'][$k] = $exp;
+        }
+        return array($data, false);
+    });
+
+    if ($isDup) {
+        return array('ok' => true, 'duplicate' => true);
+    }
+
+    $row = array(
+        'room' => $room,
+        'nick' => $nick,
+        'body' => $text,
+        'lat' => null,
+        'lon' => null,
+        'ts' => $now,
+        'source' => 'mesh',
+        'node' => $nodeId,
+        'radio' => 0,
+    );
+    $stored = gsa_mesh_store_row($row, $ip, $now, $rateLimit, GSA_MESH_MESH_GAP, GSA_MESH_MESH_HOUR);
+    if (empty($stored['ok'])) {
+        return $stored;
+    }
+    return array(
+        'ok' => true,
+        'duplicate' => false,
+        'message' => $stored['message'],
+    );
+}
+
 function gsa_mesh_handle(): void
 {
     if (!gsa_mesh_origin_ok()) {
@@ -1024,6 +1406,57 @@ function gsa_mesh_handle(): void
         $box['ok'] = true;
         $box['room'] = $room;
         gsa_mesh_json(200, $box);
+    }
+    if ($action === 'presence') {
+        if ($method !== 'POST') {
+            gsa_mesh_fail(405, 'method');
+        }
+        $input = gsa_mesh_read_input();
+        $result = gsa_mesh_accept_presence($input, gsa_mesh_client_ip(), time());
+        if (empty($result['ok'])) {
+            gsa_mesh_fail((int) $result['status'], (string) $result['error'], (int) ($result['retrySec'] ?? 0));
+        }
+        gsa_mesh_json(200, $result);
+    }
+    if ($action === 'peers') {
+        if ($method !== 'GET') {
+            gsa_mesh_fail(405, 'method');
+        }
+        $now = time();
+        $peers = gsa_mesh_list_peers($now);
+        gsa_mesh_json(200, array(
+            'ok' => true,
+            'ttl' => GSA_MESH_PRESENCE_TTL,
+            'updatedAt' => $now,
+            'peers' => $peers,
+        ));
+    }
+    if ($action === 'claim') {
+        if ($method !== 'POST') {
+            gsa_mesh_fail(405, 'method');
+        }
+        $input = gsa_mesh_read_input();
+        $result = gsa_mesh_claim_message($input, time());
+        if (empty($result['ok'])) {
+            gsa_mesh_fail((int) $result['status'], (string) $result['error']);
+        }
+        gsa_mesh_json(200, $result);
+    }
+    if ($action === 'gateway') {
+        if ($method !== 'POST') {
+            gsa_mesh_fail(405, 'method');
+        }
+        $input = gsa_mesh_read_input();
+        $result = gsa_mesh_accept_gateway($input, gsa_mesh_client_ip(), time());
+        if (empty($result['ok'])) {
+            gsa_mesh_fail((int) $result['status'], (string) $result['error'], (int) ($result['retrySec'] ?? 0));
+        }
+        $resp = array('ok' => true, 'duplicate' => !empty($result['duplicate']));
+        if (!empty($result['message'])) {
+            $resp['id'] = $result['message']['id'];
+            $resp['message'] = $result['message'];
+        }
+        gsa_mesh_json(200, $resp);
     }
     if ($action === 'status') {
         gsa_mesh_json(200, array('ok' => true, 'radio' => gsa_mesh_bridge_enabled()));
