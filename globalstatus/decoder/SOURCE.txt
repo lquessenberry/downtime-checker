@@ -20,6 +20,8 @@ Modifications in this hosted wrapper:
   - index.html seeds default first-run modal flags in IDBFS (/onair/config/settings.conf)
     to avoid the OnAir v5.0 stray-modal click-capture bug (#590/#829) and adds a native
     DOM WebUSB quick-connect button when no USB radio is authorized on the current origin.
+    Since GS-234 the Connect USB Radio button stays visible even after a radio was paired,
+    and shows the USB claim error if another tab or the Linux hackrf kernel driver holds the radio.
   - OnAir logos and icon files are omitted to respect TRADEMARKS.md (the OnAir name and
     logo are copyright Kristijonas Adomaitis and are not licensed under the GPL).
 
