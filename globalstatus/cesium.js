@@ -943,6 +943,9 @@ async function startGlobe() {
   if (window.GsaMapLink && window.GsaMapLink.hasView()) window.GsaMapLink.applyCamera(viewer);
   // First launch view picker (welcome.js): turns on preset layers and flies the camera.
   if (window.GsaWelcome) {
+    // GS-239: a failure in the Welcome/Layers picker must never stop the rest of
+    // startGlobe() or boot()'s hookUi() from wiring the Layers and header buttons.
+    try {
     window.GsaWelcome.init({
       viewer: () => state.viewer,
       setLayer,
@@ -953,6 +956,7 @@ async function startGlobe() {
       syncGridTester: syncGridTesterButton,
       syncLayers: syncLayersButton,
     });
+    } catch (error) { console.warn("Welcome/Layers init failed", error); }
   }
   if (window.GsaMapLink) {
     window.GsaMapLink.arm(viewer);

@@ -584,7 +584,10 @@
       // No ALL FLAT EARTH master switch (Will, Dec 16 2026).
       items = (p.id === "flat-earth" ? "" : allPickerButton(p)) + items;
       items += xlChoices(p);
-      if (p.sdr) items += root.GsaSdr && root.GsaSdr.pickerHtml ? root.GsaSdr.pickerHtml() : "";
+      // GS-239: a broken SDR module must never stop the Layers list from being built.
+      if (p.sdr && root.GsaSdr && root.GsaSdr.pickerHtml) {
+        try { items += root.GsaSdr.pickerHtml() || ""; } catch (sdrErr) { console.warn("SDR picker failed", sdrErr); }
+      }
       if (p.community) items += root.GsaCommunity && root.GsaCommunity.pickerHtml ? root.GsaCommunity.pickerHtml() : "";
       if (p.livecams) items += root.GsaLiveCams && root.GsaLiveCams.pickerHtml ? root.GsaLiveCams.pickerHtml() : "";
       if (p.news) items += root.GsaNews && root.GsaNews.pickerHtml ? root.GsaNews.pickerHtml() : "";

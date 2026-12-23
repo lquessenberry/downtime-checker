@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the domain sites as copies of the Global Status app (GS-189).
 
-globalstatus/ is the staging area and is only READ here. Each site is a copy of
+globalstatus/ is the staging area and is only READ here.
+GS-239: rebuilt every site with fresh ?v= strings after the leftover OnAir reference fix in sdr-popup.js. Each site is a copy of
 globalstatus/ with:
   * its own name stamped in (title, brand, picker kicker, manifest),
   * the Global Status loading splash removed (like noglobe.app and the base sites),
