@@ -57,6 +57,72 @@
   #usb-close { font: inherit; padding: 2px 7px; border: 0; border-radius: 4px;
     background: transparent; color: #8b96a5; cursor: pointer; font-size: 15px; line-height: 1; }
   #usb-close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+  /* GS-235: SEARCH FREQS (ZIP) button in the USB bar + slide-out frequency search panel. */
+  #dz-open { font: inherit; font-weight: 600; padding: 5px 11px; border: 1px solid rgba(126, 231, 135, 0.55); border-radius: 5px;
+    background: #1f6f3a; color: #fff; cursor: pointer; white-space: nowrap; }
+  #dz-open:hover { background: #268544; }
+  #dz-open[aria-expanded="true"] { background: #2ea043; }
+  #dz-panel { position: fixed; top: 34px; right: 10px; bottom: 86px; width: min(470px, calc(100vw - 20px)); z-index: 2147483001;
+    display: flex; flex-direction: column; background: #0f141b; color: #e6edf3; border: 1px solid rgba(79, 163, 255, 0.45);
+    border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65); backdrop-filter: none; -webkit-backdrop-filter: none;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  #dz-panel[hidden] { display: none !important; }
+  #dz-panel.dz-full { top: 0; right: 0; bottom: 0; left: 0; width: auto; border-radius: 0; }
+  #dz-panel.dz-minned { bottom: auto; height: auto; }
+  #dz-panel.dz-minned .dz-body { display: none; }
+  .dz-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 12px;
+    background: #161d27; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex: 0 0 auto; }
+  .dz-title { font-weight: 700; letter-spacing: 0.04em; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dz-win { display: flex; gap: 4px; flex: 0 0 auto; }
+  .dz-wbtn { width: 28px; height: 24px; font: inherit; font-size: 15px; line-height: 1; border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px; background: #1f2833; color: #d7dce2; cursor: pointer; }
+  .dz-wbtn:hover { background: #2b3746; color: #fff; }
+  .dz-body { display: flex; flex-direction: column; gap: 7px; padding: 9px 10px; min-height: 0; flex: 1 1 auto; }
+  .dz-form, .dz-geo, .dz-opts, .dz-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; flex: 0 0 auto; }
+  .dz-input { font: inherit; padding: 5px 7px; border-radius: 5px; border: 1px solid #30363d; background: #0b0f14; color: #e6edf3; min-width: 0; }
+  .dz-q { flex: 1 1 180px; }
+  .dz-filter { flex: 1 1 160px; }
+  .dz-geo select { flex: 1 1 120px; max-width: 100%; }
+  .dz-mini { font-size: 11px; color: #9aa4b1; display: flex; gap: 4px; align-items: center; }
+  .dz-btn { font: inherit; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 5px; border: 1px solid #30363d;
+    background: #21262d; color: #e6edf3; cursor: pointer; white-space: nowrap; }
+  .dz-btn:hover { background: #30363d; }
+  .dz-btn.dz-primary { background: #2f81f7; border-color: #2f81f7; color: #fff; }
+  .dz-btn.dz-xs { padding: 2px 7px; font-size: 11px; }
+  .dz-wide { width: 100%; margin-top: 6px; }
+  .dz-actions.dz-disabled .dz-btn { opacity: 0.55; }
+  .dz-pills { display: flex; gap: 5px; flex-wrap: wrap; flex: 0 0 auto; }
+  .dz-pill { font: inherit; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; border: 1px solid #30363d;
+    background: #161b22; color: #c9d1d9; cursor: pointer; }
+  .dz-pill.on { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  .dz-status { margin: 0; color: #9aa4b1; font-size: 12px; flex: 0 0 auto; }
+  .dz-note { margin: 0; color: #7ee787; font-size: 12px; flex: 0 0 auto; }
+  .dz-note:empty { display: none; }
+  .dz-note .dz-btn { margin-left: 6px; }
+  .dz-results { overflow-y: auto; overscroll-behavior: contain; min-height: 0; flex: 1 1 auto; -webkit-overflow-scrolling: touch; }
+  .dz-row { padding: 6px 7px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .dz-row.is-trunk { background: rgba(210, 153, 34, 0.07); }
+  .dz-main { display: flex; align-items: center; gap: 7px; }
+  .dz-mhz { font-variant-numeric: tabular-nums; font-size: 14px; color: #fff; }
+  .dz-badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: #21262d; color: #c9d1d9; }
+  .dz-badge.trunk { background: #6e4b0a; color: #ffd479; }
+  .dz-tone { font-size: 11px; color: #9aa4b1; }
+  .dz-dist { margin-left: auto; font-size: 11px; color: #8b96a5; }
+  .dz-copy { margin-left: 4px; }
+  .dz-desc { color: #c9d1d9; font-size: 12px; margin-top: 2px; }
+  .dz-cat { color: #8b96a5; }
+  .dz-muted { color: #6f7a88; }
+  .dz-tgbtn { font: inherit; font-size: 11px; margin-top: 3px; padding: 1px 6px; border-radius: 4px; border: 1px solid #30363d; background: transparent; color: #7cc0ff; cursor: pointer; }
+  .dz-tgs { margin: 4px 0 0; padding-left: 18px; font-size: 11.5px; color: #c9d1d9; max-height: 220px; overflow-y: auto; }
+  .dz-empty { color: #8b96a5; padding: 10px 4px; }
+  .dz-credit { margin: 0; color: #6f7a88; font-size: 10.5px; flex: 0 0 auto; }
+  @media (max-width: 600px) {
+    #dz-panel { top: 30px; right: 4px; left: 4px; bottom: 92px; width: auto; }
+    #dz-panel.dz-full { top: 0; right: 0; left: 0; bottom: 0; }
+    #dz-panel.dz-minned { bottom: auto; }
+    #usb-bar.dz-has-search { bottom: 30px; }
+  }
 </style>
 </head>
 <body>
@@ -215,7 +281,14 @@
     usbBar.setAttribute("data-usb-ready", "1");
     usbCloseBtn.addEventListener("click", function () {
       // Hide for now only; the button comes back on the next page load.
-      usbBar.style.display = "none";
+      // GS-235: keep the SEARCH FREQS (ZIP) button visible when the USB part is hidden.
+      if (document.getElementById("dz-open")) {
+        usbConnectBtn.style.display = "none";
+        usbMsg.style.display = "none";
+        usbCloseBtn.style.display = "none";
+      } else {
+        usbBar.style.display = "none";
+      }
     });
     usbConnectBtn.addEventListener("click", function () {
       var filters = (window.Module && window.Module.onairUsb && Array.isArray(window.Module.onairUsb.filters) && window.Module.onairUsb.filters.length)
@@ -478,6 +551,13 @@
     },
     instantiateWasm: function (imports, receiveInstance) {
       if (failed) return {};
+      if (window.gsaDecoderPendingMerge) {
+        var go = function () { window.Module.instantiateWasm(imports, receiveInstance); };
+        var t = setTimeout(go, 4000);
+        window.gsaDecoderPendingMerge.then(function () { clearTimeout(t); go(); }, function () { clearTimeout(t); go(); });
+        window.gsaDecoderPendingMerge = null;
+        return {};
+      }
       var url = new URL("dect2.wasm.gz?v=" + BUILD, document.baseURI).href;
       setStatus("Downloading decoder...");
       setBar(0);
@@ -523,6 +603,69 @@
   };
 })();
 </script>
+<script>
+// GS-235: add frequencies queued by the SEARCH FREQS (ZIP) panel to OnAir's Memory file
+// (/onair/data/memories.json in the IDBFS browser store) BEFORE OnAir starts, so OnAir loads them
+// with this page. Runs only when something is queued; never touches existing memories otherwise.
+(function () {
+  "use strict";
+  var KEY = "gsaDecoderPendingMemoriesV1";
+  var pend = null;
+  try { pend = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { pend = null; }
+  if (!pend || !Array.isArray(pend.memories) || !pend.memories.length || typeof indexedDB === "undefined") return;
+  window.gsaDecoderPendingMerge = new Promise(function (resolve) {
+    var finish = function (msg) { try { if (msg && msg.ok) localStorage.removeItem(KEY); } catch (e) {} window.gsaDecoderPendingResult = msg; resolve(msg); };
+    try {
+      var req = indexedDB.open("/onair", 21);
+      req.onupgradeneeded = function (ev) {
+        var db = ev.target.result;
+        var st = db.objectStoreNames.contains("FILE_DATA") ? ev.target.transaction.objectStore("FILE_DATA") : db.createObjectStore("FILE_DATA");
+        if (!st.indexNames.contains("timestamp")) st.createIndex("timestamp", "timestamp", { unique: false });
+      };
+      req.onerror = function () { finish({ ok: false, error: "open failed" }); };
+      req.onsuccess = function () {
+        var db = req.result;
+        try {
+          var tx = db.transaction("FILE_DATA", "readwrite");
+          var store = tx.objectStore("FILE_DATA");
+          var g = store.get("/onair/data/memories.json");
+          var result = { ok: true, added: 0, dup: 0 };
+          g.onsuccess = function () {
+            var bank = { format: "onair-memories", version: 1, memories: [] };
+            var ex = g.result;
+            if (ex && ex.contents) {
+              try {
+                var parsed = JSON.parse(new TextDecoder("utf-8").decode(ex.contents));
+                if (Array.isArray(parsed)) bank.memories = parsed;
+                else if (parsed && Array.isArray(parsed.memories)) bank = parsed;
+                else { result.ok = false; result.error = "unknown memories format"; return; }
+              } catch (e) { result.ok = false; result.error = "memories.json unreadable"; return; }
+            }
+            var have = {};
+            bank.memories.forEach(function (m) { if (m && m.freqHz) have[String(m.freqHz) + "|" + String(m.mode || "")] = 1; });
+            pend.memories.forEach(function (m) {
+              if (!m || !m.freqHz) return;
+              var k = String(m.freqHz) + "|" + String(m.mode || "");
+              if (have[k]) { result.dup++; return; }
+              have[k] = 1; bank.memories.push(m); result.added++;
+            });
+            if (bank.memories.length > 10000) bank.memories = bank.memories.slice(0, 10000);
+            var now = new Date();
+            if (result.added && result.ok) {
+              store.put({ timestamp: now, mode: 16877 }, "/onair/data");
+              store.put({ timestamp: now, mode: 33206, contents: new TextEncoder().encode(JSON.stringify(bank, null, 1)) }, "/onair/data/memories.json");
+            }
+            result.total = bank.memories.length;
+          };
+          tx.oncomplete = function () { db.close(); finish(result); };
+          tx.onerror = function () { db.close(); finish({ ok: false, error: "write failed" }); };
+        } catch (e) { try { db.close(); } catch (e2) {} finish({ ok: false, error: String(e) }); }
+      };
+    } catch (e) { finish({ ok: false, error: String(e) }); }
+  });
+})();
+</script>
+<script defer src="zip-search.js?v=gz4"></script>
 <script async type="text/javascript" src="dect2.js?v=bff95ae6d08f"></script>
 </body>
 </html>

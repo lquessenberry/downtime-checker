@@ -22,6 +22,10 @@ Modifications in this hosted wrapper:
     DOM WebUSB quick-connect button when no USB radio is authorized on the current origin.
     Since GS-234 the Connect USB Radio button stays visible even after a radio was paired,
     and shows the USB claim error if another tab or the Linux hackrf kernel driver holds the radio.
+  - GS-235: index.html and zip-search.js add a SEARCH FREQS (ZIP) button beside Connect USB Radio and a
+    ZIP / location frequency search panel (same /layers-data/sdr-freqs/ data as SDR Workbench SEARCH), with
+    COPY, SAVE TO SCAN BANK (shared gsrScanBankV1) and OnAir Memory loading: queued lists are merged into
+    /onair/data/memories.json in the IDBFS store before OnAir starts on the next page load.
   - OnAir logos and icon files are omitted to respect TRADEMARKS.md (the OnAir name and
     logo are copyright Kristijonas Adomaitis and are not licensed under the GPL).
 
