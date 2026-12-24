@@ -541,6 +541,7 @@
   }
 
   function onToggle(which) {
+    if (which === "mqtt") { if (root.GsaSdr && root.GsaSdr.setMqttFeed) { var cur = Boolean(root.GsaSdr.mqttState && root.GsaSdr.mqttState().on); root.GsaSdr.setMqttFeed(!cur); } return; }
     if (which === "send") prefs.send = !prefs.send;
     if (which === "recv") prefs.recv = !prefs.recv;
     if (which === "area") prefs.area = !prefs.area;
@@ -615,6 +616,13 @@
     toggles.appendChild(recv);
     toggles.appendChild(area);
     toggles.appendChild(radio);
+    var mqttOn = Boolean(root.GsaSdr && root.GsaSdr.mqttState && root.GsaSdr.mqttState().on);
+    var mqtt = toggle("mqtt", "Include Public MQTT Mesh Feed", mqttOn);
+    var mqttSub = el("small", "gs-mesh-chat-toggle-sub", "Opt-in public Meshtastic MQTT pins (off by default)");
+    mqtt.querySelector(".gs-mesh-chat-toggle-label").appendChild(mqttSub);
+    mqtt.setAttribute("data-mesh-chat-mqtt", "");
+    toggles.appendChild(mqtt);
+    root.addEventListener("gs:mqtt-feed", function (ev) { var on = Boolean(ev && ev.detail && ev.detail.on); mqtt.setAttribute("aria-pressed", on ? "true" : "false"); });
 
     var log = el("div", "gs-mesh-chat-log");
     log.setAttribute("role", "log");

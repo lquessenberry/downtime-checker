@@ -556,3 +556,25 @@
 .gsr-sb-banks { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(148, 163, 184, 0.2); gap: 5px; align-items: center; }
 .gsr-sb-bname { max-width: 145px; font-size: 11px; padding: 3px 6px; }
 #sdr-fpv-popout.is-fullscreen { left: 8px !important; top: 8px !important; width: calc(100vw - 16px) !important; height: calc(100vh - 16px) !important; max-width: none !important; z-index: 9999; }
+
+/* ---- GS-249: Remote SDR bridge panel, Public MQTT badge, Mesh Telemetry Sparklines ---- */
+.gsr-remote-card { border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 8px; background: rgba(15, 23, 42, 0.72); padding: 10px 12px; margin-bottom: 12px; }
+.gsr-remote-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.gsr-remote-head .gsr-h { margin: 0; }
+.gsr-remote-status { font: 600 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.35); color: #94a3b8; background: rgba(15, 23, 42, 0.8); }
+.gsr-remote-status.is-live { border-color: #22c55e; color: #bbf7d0; background: rgba(34, 197, 94, 0.16); }
+.gsr-remote-status.is-busy { border-color: #f59e0b; color: #fde68a; background: rgba(245, 158, 11, 0.16); }
+.gsr-remote-grid { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 8px; margin-bottom: 8px; }
+.gsr-remote-field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #94a3b8; }
+.gsr-remote-actions { gap: 8px; }
+.gsr-mqtt-cnt { font-style: normal; color: #67e8f9; font-weight: 600; }
+.gsr-spark-cell { min-width: 90px; }
+.gsr-spark-inline { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; margin-top: 2px; }
+.gsr-spark { display: block; overflow: visible; }
+.gsr-spark-meta { font: 500 9px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #94a3b8; white-space: nowrap; }
+.gsr-card-sparks { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.18); }
+.gsr-card-spark { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 6px; padding: 6px 8px; }
+.gsr-card-spark-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 4px; }
+.gsr-card-spark-head b { color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.gsr-card-spark-foot { display: flex; justify-content: space-between; font: 500 9px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: #94a3b8; margin-top: 3px; }
+@media (max-width: 640px) { .gsr-remote-grid { grid-template-columns: 1fr; } }

@@ -515,9 +515,17 @@
     async close() { this.running = false; }
   }
 
+  async function connectRemote(url, opts) {
+    const Cls = (root.GsaSdrRemote && root.GsaSdrRemote.RemoteRtlTcpDriver) || root.GsaSdrDriver.RemoteRtlTcpDriver;
+    if (!Cls) throw new Error("Remote SDR bridge module is not loaded.");
+    const drv = new Cls(url, opts);
+    await drv.open();
+    return drv;
+  }
+
   root.GsaSdrDriver = {
     support, request, granted, openDevice, waitForHackrf, kindOf, friendlyError,
-    portapackSwitchUsb, portapackSwitchSerial, SimDevice,
+    portapackSwitchUsb, portapackSwitchSerial, SimDevice, connectRemote,
     FILTERS, MODE_RX, MODE_OFF, MODE_TX,
   };
 })(window);

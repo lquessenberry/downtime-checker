@@ -71,7 +71,7 @@
     dev: null, connecting: false, worker: null, audio: null, audioNext: 0,
     tuned: 100.1e6, tunerHz: 100.1e6, center: 0, rate: 0, mode: "WFM", gain: 62, squelch: -60, muted: true, scan: false,
     layers: Object.fromEntries(LAYERS.map((l) => [l.key, false])), order: [],
-    targets: Object.fromEntries(MAPKEYS.map((k) => [k, new Map()])),
+    targets: Object.assign(Object.fromEntries(MAPKEYS.map((k) => [k, new Map()])), { mqtt: new Map() }),
     ble: [], trains: [], cells: [], alerts: [], acarsMsgs: [], bursts: [], act: [], actFloor: -100, atsc: {}, hdSide: null,
     sweep: null, zspan: [], satTrack: null, satInfo: null, airports: null, airportsLoading: false,
     pagers: [], devices: [], log: [], health: null, cap: { on: false, bytes: 0, secs: 0 }, level: -120,
@@ -84,6 +84,8 @@
     siteMesh: { presenceTimer: 0, peersTimer: 0, siteGeo: null, siteGeoWatch: 0, peers: [], gatewayId: "gw-" + Math.random().toString(36).slice(2, 10), lastLocSource: "", lastPresenceAt: 0 },
     bridge: { offline: [], seenIds: new Map(), seenPkts: new Map(), seenHashes: new Map(), lastTxAt: 0, txQueue: [], txTimer: 0, wired: false, txCount: 0, rxCount: 0 },
     myDevices: { on: false, saved: null },
+    remote: { connecting: false, error: "", url: "", rate: 2048000 },
+    mqtt: { on: false, loading: false, timer: 0, nodes: [], total: 0, source: "", error: "", lastAt: 0 },
   };
 
   const SHARE_OFF_NOTE = "Off. Turn on to share the aircraft, ships, mesh nodes, APRS stations, weather balloons, ACARS positions and HD Radio towers your radio decodes live with everyone on the site (COMMUNITY FEED and the matching regular layers). Pagers, tire sensors, Bluetooth, meters, radio GPS units, mesh messages and audio are never shared. Your receiver location is blurred to about 25 km.";
@@ -186,7 +188,7 @@
         `<span class="switch" aria-hidden="true"></span></button>`;
       return button;
     }).join("");
-    return barHtml("picker") + myDevHtml("picker") + rows + ADSB_STAT_HTML +
+    return barHtml("picker") + myDevHtml("picker") + mqttLayerHtml("picker") + rows + ADSB_STAT_HTML +
       `<p class="gsr-note" data-sdr-ui data-sdr-bandnote>One radio hears one band at a time. The layer you switch on last is tuned; the others keep their pins and show PAUSED.</p>` +
       `<p class="gsr-note gsr-compare" data-sdr-ui>Keep LIVE AIR TRAFFIC, GLOBAL MARITIME TRAFFIC and GLOBAL MESH NODES on as well to compare what the internet reports with what your own antenna hears.</p>`;
   }
@@ -195,7 +197,7 @@
       `<button type="button" class="layer gsr-rail-layer" data-sdr-toggle="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
       `<span class="layer-name"><span class="swatch" style="background:${l.sw}"></span> ${esc(l.name)}</span>` +
       `<span class="layer-meta"><em data-sdr-count="${l.key}">—</em><span class="switch" aria-hidden="true"></span></span></button>`).join("");
-    return barHtml("rail") + myDevHtml("rail") + rows + ADSB_STAT_HTML + `<p class="sw-note gsr-note" data-sdr-ui data-sdr-bandnote></p>`;
+    return barHtml("rail") + myDevHtml("rail") + mqttLayerHtml("rail") + rows + ADSB_STAT_HTML + `<p class="sw-note gsr-note" data-sdr-ui data-sdr-bandnote></p>`;
   }
   function buildRail() {
     const g = document.getElementById("group-sdr");
@@ -272,6 +274,7 @@
     setText("[data-sdr-bandnote]", bandNote());
     renderAdsbStat();
     renderMyDevices();
+    renderMqttControls();
     renderMeshBar();
     if (root.gsSyncLayerGroups) root.gsSyncLayerGroups();
     if (root.GsaWelcome && root.GsaWelcome.syncCategoryIcons) root.GsaWelcome.syncCategoryIcons();
@@ -893,6 +896,7 @@
     if (kind === "ais") return src + rows([["MMSI", t.mmsi], ["Name", t.shipName], ["Call sign", t.callsign], ["Class", t.cls], ["Ship type", t.shiptype != null ? shipType(t.shiptype) : ""], ["Speed", Number.isFinite(t.sog) ? t.sog.toFixed(1) + " kn" : ""], ["Course", Number.isFinite(t.cog) ? Math.round(t.cog) + "°" : ""], ["Heading", Number.isFinite(t.heading) ? t.heading + "°" : ""], ["Destination", t.dest], ["Channel", t.channel ? "AIS " + t.channel : ""], ["Range", rangeText(t)], ["Messages", t.packets], ["Last heard", ago(t.seen)]]);
     if (kind === "aprs") return src + rows([["Call sign", t.call], ["Station", APRS_SYMBOLS[t.symbol] || (t.symbol ? "Symbol " + t.symbol : "")], ["Comment", t.comment || t.status], ["Format", t.format], ["Speed", Number.isFinite(t.speedKn) ? t.speedKn + " kn" : ""], ["Path", t.digis], ["Range", rangeText(t)], ["Packets", t.packets], ["Last heard", ago(t.seen)]]);
     if (kind === "sonde") return src + rows([["Serial", t.serial], ["Type", t.type || "RS41"], ["Temperature", Number.isFinite(t.tempC) ? t.tempC.toFixed(1) + " °C" : t.ptu === "calibrating" ? "calibrating…" : ""], ["Humidity", Number.isFinite(t.rh) ? t.rh + " %" : ""], ["Altitude", Number.isFinite(t.alt) ? Math.round(t.alt).toLocaleString() + " m" : ""], ["Climb", Number.isFinite(t.vU) ? t.vU.toFixed(1) + " m/s" : ""], ["Wind", Number.isFinite(t.vE) ? Math.hypot(t.vE, t.vN).toFixed(1) + " m/s" : ""], ["Satellites", t.sats], ["Frame", t.frame], ["Predicted burst", t.burst ? t.burst.lat.toFixed(3) + ", " + t.burst.lon.toFixed(3) : ""], ["Predicted landing", t.landing ? t.landing.lat.toFixed(3) + ", " + t.landing.lon.toFixed(3) + (t.landMin ? " in about " + t.landMin + " min" : "") : ""], ["Range", rangeText(t)], ["Last heard", ago(t.seen)]]) + `<p class="gsr-src">Landing is a simple estimate from the last measured climb rate and wind.</p>`;
+    if (kind === "mqtt") return mqttCardHtml(item, t);
     if (kind === "sitemesh") return siteMeshCardHtml(item, t);
     if (kind === "mesh" && t.src === "device") return meshCardHtml(item, t);
     if (kind === "mesh") return src + rows([["Node", t.nodeId], ["Long name", t.longName], ["Short name", t.shortName], ["Protocol", t.proto], ["Packet", t.portName], ["Hardware", t.hw || t.nodeType], ["Hops", t.hops], ["SNR", Number.isFinite(t.snr) ? t.snr + " dB" : ""], ["Signal", Number.isFinite(t.rssi) ? t.rssi + " dBFS" : ""], ["LoRa", t.sf ? "SF" + t.sf + " · " + t.bw / 1e3 + " kHz" + (t.preset ? " · " + t.preset : "") : ""], ["Encrypted", t.encrypted === true ? "yes (private channel)" : t.encrypted === false ? "no (default key)" : ""], ["Altitude", Number.isFinite(t.alt) && t.alt ? t.alt + " m" : ""], ["Range", rangeText(t)], ["Packets", t.packets], ["Last heard", ago(t.seen)]]);
@@ -1302,6 +1306,7 @@
     else if (t.matches("[data-gsr-pagerfilter]")) { st.pagerFilter = t.value; renderPagers(true); }
     else if (t.matches("[data-mesh-chat-text]")) { st.mesh.chat.text = t.value; meshChatMeta(); }
     else if (t.matches("[data-freq-q]")) { fq.q = t.value; fq.shown = 150; freqApply(); renderFreqs(); }
+    else if (t.matches("[data-remote-sdr-url]")) { st.remote.url = t.value; if (root.GsaSdrRemote) root.GsaSdrRemote.saveUrl(t.value); }
   }
   async function applyGain() { if (st.dev) { await serial(() => st.dev.setGain(st.gain)).catch(() => {}); renderTuner(); render(); } }
   function onWbChange(e) {
@@ -1311,6 +1316,9 @@
     else if (t.matches("[data-mesh-chat-to]")) st.mesh.chat.to = t.value;
     else if (t.matches("[data-mesh-channel]")) { st.mesh.chat.channel = parseInt(t.value, 10) || 0; st.mesh.channel = st.mesh.chat.channel; }
     else if (t.matches("[data-mesh-hop-lines]")) setHopLinesOn(t.checked);
+    else if (t.matches("[data-mesh-mqtt-feed]")) setMqttFeed(t.checked);
+    else if (t.matches("[data-remote-sdr-url]")) { st.remote.url = t.value.trim(); if (root.GsaSdrRemote) root.GsaSdrRemote.saveUrl(st.remote.url); }
+    else if (t.matches("[data-remote-sdr-rate]")) { const r = Number(t.value) || 2048000; st.remote.rate = r; if (root.GsaSdrRemote) root.GsaSdrRemote.saveRate(r); if (st.dev && st.dev.remote) serial(() => st.dev.setSampleRate(r)).catch(() => {}); }
     else if (root.GsaScanBank && root.GsaScanBank.onChange(t)) return;
     else if (root.GsaSdrExtras && root.GsaSdrExtras.onChange(t)) return;
     else if (t.closest('[data-gsr-pane="freqs"]')) onFreqChange(t);
@@ -1468,7 +1476,8 @@
     const pane = st.wb && st.wb.querySelector('[data-gsr-pane="devices"]');
     if (!pane || st.tab !== "devices") return;
     const body = st.devices.slice(0, 150).map((d) => `<tr><td>${esc(d.kind)}</td><td>${esc(d.id || "—")}</td><td>${esc(d.fmt || "")}</td><td class="gsr-msg">${esc(devReading(d))}</td><td>${esc(Number.isFinite(d.rssi) ? d.rssi + " dB" : "")}</td><td>${esc(d.count)}</td><td>${esc(d.last)}</td></tr>`).join("");
-    pane.innerHTML = `<div class="gsr-row gsr-wrap"><button type="button" class="gsr-btn" data-gsr="tune-ism">TUNE 433.92</button><button type="button" class="gsr-btn" data-gsr="tune-315">TUNE 315</button><button type="button" class="gsr-btn" data-gsr-tunehz="915000000" data-gsr-tmode="NFM">METERS 915</button><button type="button" class="gsr-btn" data-gsr-tunehz="908420000" data-gsr-tmode="NFM">Z-WAVE 908.42</button><button type="button" class="gsr-btn" data-gsr="devices-clear">CLEAR</button></div>` +
+    const remoteHtml = root.GsaSdrRemote ? root.GsaSdrRemote.renderPanel({ dev: st.dev, remoteConnecting: st.remote.connecting, remoteError: st.remote.error, remoteUrl: st.remote.url || root.GsaSdrRemote.savedUrl(), remoteRate: st.remote.rate || root.GsaSdrRemote.savedRate() }) : "";
+    pane.innerHTML = remoteHtml + `<div class="gsr-row gsr-wrap"><button type="button" class="gsr-btn" data-gsr="tune-ism">TUNE 433.92</button><button type="button" class="gsr-btn" data-gsr="tune-315">TUNE 315</button><button type="button" class="gsr-btn" data-gsr-tunehz="915000000" data-gsr-tmode="NFM">METERS 915</button><button type="button" class="gsr-btn" data-gsr-tunehz="908420000" data-gsr-tmode="NFM">Z-WAVE 908.42</button><button type="button" class="gsr-btn" data-gsr="devices-clear">CLEAR</button></div>` +
       `<div class="gsr-list">${st.devices.length ? tableHtml(["TYPE", "ID", "FORMAT", "READING", "SIGNAL", "SEEN", "LAST"], body) : `<p class="gsr-empty">${["tpms", "meter", "zwave"].includes(bandOf(st.tuned)) ? "Listening for sensors on " + mhz(st.tuned) + " MHz…" : "Tune 315 MHz (North America) or 433.92 MHz (Europe and Asia) for tire sensors, remotes and weather stations; 915 MHz for utility meters."}</p>`}</div>` +
       `<p class="gsr-hint">Decodes tire pressure sensors (two common formats, CRC checked), EV1527 key fobs and remotes, WH2-style weather sensors, ERT SCM utility meters, Z-Wave and LoRaWAN headers. Anything else appears as an unknown OOK burst in the Spectrum tab.</p>`;
   }
@@ -2621,6 +2630,7 @@
       const sess = await root.GsaMeshDevice.connect(kind, { event: onMeshEvent, log: addLog, closed: onMeshClosed }, simOpts);
       m.sess = sess;
       m.sim = simOpts ? simOpts.sim || true : null;
+      if (kind === "sim") setTimeout(() => meshSeedSimHistory(), 180);
       m.dev = { name: plain(sess.name).slice(0, 40) || "Mesh radio", proto: sess.proto === "meshcore" ? "MeshCore" : "Meshtastic", transport: sess.transport };
       m.message = "";
       meshBecameSource();
@@ -2675,6 +2685,7 @@
     if (!n) { n = { id }; st.mesh.nodes.set(id, n); if (st.mesh.nodes.size > 1500) st.mesh.nodes.delete(st.mesh.nodes.keys().next().value); }
     for (const k of Object.keys(patch)) { const v = patch[k]; if (v !== undefined && v !== null && v !== "" && !(typeof v === "number" && !Number.isFinite(v))) n[k] = typeof v === "string" ? plain(v).slice(0, k === "pubkey" || k === "pubkeyPrefix" ? 64 : 60) : v; }
     if (id === st.mesh.myId) n.own = true;
+    meshHistRecord(id, n);
     meshPush(n);
     return n;
   }
@@ -2763,7 +2774,7 @@
   function meshCardHtml(item, t) {
     const d = st.mesh.dev;
     const src = `<span data-sdr-card="${esc(item.id)}" hidden></span><p class="gsr-src">${t.own ? "Your own mesh radio" : "From your mesh radio"}${d ? " · " + esc(d.name) + " · " + esc(d.proto) : ""}</p>`;
-    return src + rows([["Node", t.nodeId], ["Long name", t.longName], ["Short name", t.shortName], ["Protocol", t.proto], ["Type", t.nodeKind && t.nodeKind !== t.role ? t.nodeKind : ""], ["Role", t.role], ["Hardware", t.hw], ["Battery", Number.isFinite(t.battery) ? (t.battery > 100 ? "external power" : t.battery + " %") : ""], ["Voltage", Number.isFinite(t.voltage) && t.voltage ? t.voltage.toFixed(2) + " V" : ""], ["Channel use", Number.isFinite(t.chUtil) ? t.chUtil.toFixed(1) + " %" : ""], ["Airtime (TX)", Number.isFinite(t.airUtilTx) ? t.airUtilTx.toFixed(1) + " %" : ""], ["Temperature", Number.isFinite(t.tempC) ? t.tempC.toFixed(1) + " °C" : ""], ["Humidity", Number.isFinite(t.rh) ? Math.round(t.rh) + " %" : ""], ["Pressure", Number.isFinite(t.pressure) ? t.pressure.toFixed(1) + " hPa" : ""], ["Altitude", Number.isFinite(t.alt) && t.alt ? t.alt + " m" : ""], ["Position", Number.isFinite(t.precisionBits) && t.precisionBits > 0 && t.precisionBits < 32 ? "approximate (shared at reduced precision)" : ""], ["Hops away", t.hops], ["SNR", Number.isFinite(t.snr) && !t.own ? t.snr + " dB" : ""], ["Signal", Number.isFinite(t.rssi) && t.rssi && !t.own ? t.rssi + " dBm" : ""], ["Last packet", t.lastPort], ["Heard via", t.viaMqtt ? "internet (MQTT), not over the air" : ""], ["Range", rangeText(t)], ["Last heard", t.own ? "now (connected)" : agoLong(t.heardAt)]]);
+    return src + rows([["Node", t.nodeId], ["Long name", t.longName], ["Short name", t.shortName], ["Protocol", t.proto], ["Type", t.nodeKind && t.nodeKind !== t.role ? t.nodeKind : ""], ["Role", t.role], ["Hardware", t.hw], ["Battery", Number.isFinite(t.battery) ? (t.battery > 100 ? "external power" : t.battery + " %") : ""], ["Voltage", Number.isFinite(t.voltage) && t.voltage ? t.voltage.toFixed(2) + " V" : ""], ["Channel use", Number.isFinite(t.chUtil) ? t.chUtil.toFixed(1) + " %" : ""], ["Airtime (TX)", Number.isFinite(t.airUtilTx) ? t.airUtilTx.toFixed(1) + " %" : ""], ["Temperature", Number.isFinite(t.tempC) ? t.tempC.toFixed(1) + " °C" : ""], ["Humidity", Number.isFinite(t.rh) ? Math.round(t.rh) + " %" : ""], ["Pressure", Number.isFinite(t.pressure) ? t.pressure.toFixed(1) + " hPa" : ""], ["Altitude", Number.isFinite(t.alt) && t.alt ? t.alt + " m" : ""], ["Position", Number.isFinite(t.precisionBits) && t.precisionBits > 0 && t.precisionBits < 32 ? "approximate (shared at reduced precision)" : ""], ["Hops away", t.hops], ["SNR", Number.isFinite(t.snr) && !t.own ? t.snr + " dB" : ""], ["Signal", Number.isFinite(t.rssi) && t.rssi && !t.own ? t.rssi + " dBm" : ""], ["Last packet", t.lastPort], ["Heard via", t.viaMqtt ? "internet (MQTT), not over the air" : ""], ["Range", rangeText(t)], ["Last heard", t.own ? "now (connected)" : agoLong(t.heardAt)]]) + meshCardSparklinesHtml(t.nodeId || item.id);
   }
 
   // ------------------------------------------------------------------ SITE MESH RADIOS (shared map) + Two-Way Site <-> LoRa Radio Bridge
@@ -3004,7 +3015,7 @@
       ["Channel use", Number.isFinite(t.chUtil) ? t.chUtil.toFixed(1) + " %" : ""],
       ["Air util TX", Number.isFinite(t.airUtilTx) ? t.airUtilTx.toFixed(1) + " %" : ""],
       ["Last seen", agoLong(t.updatedAt)],
-    ]);
+    ]) + meshCardSparklinesHtml(t.nodeId || item.id);
   }
 
   // Two-Way Site <-> LoRa Radio Bridge helpers
@@ -3569,6 +3580,8 @@
     if (!d) {
       html += `<p class="gsr-empty">${st.dev ? "Mesh nodes are coming from your SDR over the air (LOCAL MESH NODES). Chat is only available when a mesh radio is connected. Connect a Meshtastic or MeshCore radio to read its node list, channels and messages, and to send a text." : "Connect a Meshtastic or MeshCore radio by USB cable or Bluetooth to see its nodes on the map, read its messages, and send a text on a channel or as a direct message."}</p>`;
       html += `<p class="gsr-hint">Works in Chrome, Edge and Opera on a computer (USB or Bluetooth) and Chrome on Android (Bluetooth). Safari, Firefox and iPhone / iPad browsers can't connect to radios.</p>`;
+      html += '<div class="gsr-row gsr-mesh-tools"><label class="gsr-check"><input type="checkbox" data-mesh-mqtt-feed ' + (st.mqtt.on ? "checked" : "") + '> Include Public MQTT Mesh Feed' + (st.mqtt.on ? ' <em class="gsr-mqtt-cnt">(' + (st.mqtt.loading ? "loading…" : st.mqtt.nodes.length) + ')</em>' : "") + '</label></div>';
+      if (st.mqtt.error) html += '<p class="gsr-hint">' + esc(st.mqtt.error) + '</p>';
       html += offlineNoteHtml();
       if (m.messages.length) html += meshMessagesHtml(m);
       pane.innerHTML = html;
@@ -3597,9 +3610,9 @@
       const ping = m.pings.get(n.id);
       const acts = n.own ? "" : (canDm ? `<button type="button" class="gsr-btn gsr-mini" data-sdr-act="mesh-dm" data-node="${esc(n.id)}" title="Direct message this node">DM</button>` : "") +
         ` <button type="button" class="gsr-btn gsr-mini" data-sdr-act="mesh-ping" data-node="${esc(n.id)}" title="Ping / range test this node">PING</button>`;
-      return `<tr data-mesh-node="${esc(n.id)}"><td>${esc((n.own ? "★ " : "") + (n.longName || n.shortName || n.id))}<br><small>${esc(n.id)}</small></td><td>${esc(batteryText(n.battery))}</td><td>${esc(Number.isFinite(n.voltage) && n.voltage ? n.voltage.toFixed(2) + " V" : "")}</td><td>${esc(Number.isFinite(n.chUtil) ? n.chUtil.toFixed(1) + "%" : "")}</td><td>${esc(Number.isFinite(n.airUtilTx) ? n.airUtilTx.toFixed(1) + "%" : "")}</td><td>${esc(signalText(n))}</td><td>${esc(n.hops != null ? n.hops : "")}</td><td>${esc(n.own ? "now" : agoLong(n.heardAt))}</td><td class="gsr-mesh-acts">${acts}${ping && ping.text ? `<br><small class="gsr-mesh-ping" data-mesh-ping-result="${esc(n.id)}">${esc(ping.text)}</small>` : ""}</td></tr>`;
+      return `<tr data-mesh-node="${esc(n.id)}"><td>${esc((n.own ? "★ " : "") + (n.longName || n.shortName || n.id))}<br><small>${esc(n.id)}</small></td><td class="gsr-spark-cell"><div>${esc(batteryText(n.battery))}</div>${meshInlineSparkHtml(n.id, "battery")}</td><td>${esc(Number.isFinite(n.voltage) && n.voltage ? n.voltage.toFixed(2) + " V" : "")}</td><td>${esc(Number.isFinite(n.chUtil) ? n.chUtil.toFixed(1) + "%" : "")}</td><td>${esc(Number.isFinite(n.airUtilTx) ? n.airUtilTx.toFixed(1) + "%" : "")}</td><td class="gsr-spark-cell"><div>${esc(signalText(n))}</div>${meshInlineSparkHtml(n.id, "snr")}</td><td>${esc(n.hops != null ? n.hops : "")}</td><td>${esc(n.own ? "now" : agoLong(n.heardAt))}</td><td class="gsr-mesh-acts">${acts}${ping && ping.text ? `<br><small class="gsr-mesh-ping" data-mesh-ping-result="${esc(n.id)}">${esc(ping.text)}</small>` : ""}</td></tr>`;
     }).join("");
-    html += `<div class="gsr-row gsr-mesh-tools"><label class="gsr-check"><input type="checkbox" data-mesh-hop-lines ${m.hopLines !== false ? "checked" : ""}> Show hop lines</label><button type="button" class="gsr-btn gsr-mini" data-sdr-act="mesh-ping-all">PING MESH</button>${m.pingAll ? `<span class="gsr-hint" data-mesh-ping-all>${esc(m.pingAll)}</span>` : ""}</div>`;
+    html += `<div class="gsr-row gsr-mesh-tools"><label class="gsr-check"><input type="checkbox" data-mesh-hop-lines ${m.hopLines !== false ? "checked" : ""}> Show hop lines</label><label class="gsr-check"><input type="checkbox" data-mesh-mqtt-feed ${st.mqtt.on ? "checked" : ""}> Include Public MQTT Mesh Feed${st.mqtt.on ? " <em class=\"gsr-mqtt-cnt\">(" + (st.mqtt.loading ? "loading…" : st.mqtt.nodes.length) + ")</em>" : ""}</label><button type="button" class="gsr-btn gsr-mini" data-sdr-act="mesh-ping-all">PING MESH</button>${m.pingAll ? `<span class="gsr-hint" data-mesh-ping-all>${esc(m.pingAll)}</span>` : ""}</div>`;
     html += `<h4 class="gsr-h">NODES <em>${m.nodes.size}</em></h4><div class="gsr-list gsr-mesh-nodes">${tableHtml(["NAME", "BATTERY", "VOLTAGE", "CH UTIL", "AIR UTIL TX", "SNR / RSSI", "HOPS", "HEARD", "ACTIONS"], nb)}</div>`;
     html += `<p class="gsr-hint">Settings, position and reboot are never written to the radio. With SHARE LIVE FEED on, only node positions heard over the air in the last 15 minutes are shared (never message text, never your own node or anything within 2 km of it).</p>`;
     const top = pane.scrollTop;
@@ -3621,6 +3634,330 @@
     }
   }
 
+
+  // ------------------------------------------------------------------ GS-249: Remote SDR (rtl_tcp / WS), Public MQTT Mesh Feed, Telemetry Sparklines
+  const MQTT_KEY = "gs-mesh-mqtt-on";
+  const MQTT_POLL_MS = 120000;
+  const HIST_KEY = "gs-mesh-telemetry-hist-v1";
+  const HIST_MAX_PTS = 48;
+  const HIST_MAX_NODES = 80;
+  const meshHist = new Map();
+
+  function meshHistLoad() {
+    try {
+      const raw = localStorage.getItem(HIST_KEY);
+      if (!raw) return;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object") return;
+      for (const k of Object.keys(obj)) {
+        if (Array.isArray(obj[k])) meshHist.set(k, obj[k].slice(-HIST_MAX_PTS));
+      }
+    } catch (e) {}
+  }
+  let histSaveTimer = 0;
+  function meshHistSave() {
+    if (histSaveTimer) return;
+    histSaveTimer = setTimeout(() => {
+      histSaveTimer = 0;
+      try {
+        const out = {};
+        const entries = Array.from(meshHist.entries()).slice(-HIST_MAX_NODES);
+        for (const [k, v] of entries) out[k] = v.slice(-HIST_MAX_PTS);
+        localStorage.setItem(HIST_KEY, JSON.stringify(out));
+      } catch (e) {}
+    }, 600);
+  }
+  meshHistLoad();
+
+  function meshHistRecord(nodeId, sample, tsOverride) {
+    if (!nodeId || !sample) return;
+    const bat = Number.isFinite(sample.battery) && sample.battery >= 0 && sample.battery <= 101 ? Math.min(100, sample.battery) : null;
+    const snr = Number.isFinite(sample.snr) ? Number(sample.snr.toFixed(1)) : null;
+    const rssi = Number.isFinite(sample.rssi) && sample.rssi !== 0 ? Math.round(sample.rssi) : null;
+    const volt = Number.isFinite(sample.voltage) && sample.voltage > 0 ? Number(sample.voltage.toFixed(2)) : null;
+    const chUtil = Number.isFinite(sample.chUtil) ? Number(sample.chUtil.toFixed(1)) : null;
+    const airUtilTx = Number.isFinite(sample.airUtilTx) ? Number(sample.airUtilTx.toFixed(2)) : null;
+    if (bat === null && snr === null && rssi === null && volt === null && chUtil === null && airUtilTx === null) return;
+    const t = tsOverride || Date.now();
+    let arr = meshHist.get(nodeId);
+    if (!arr) { arr = []; meshHist.set(nodeId, arr); }
+    const last = arr.length ? arr[arr.length - 1] : null;
+    if (last && Math.abs(t - last.t) < 5000 && last.battery === bat && last.snr === snr && last.rssi === rssi && last.voltage === volt) return;
+    arr.push({ t, battery: bat, voltage: volt, snr, rssi, chUtil, airUtilTx });
+    if (arr.length > HIST_MAX_PTS) arr.splice(0, arr.length - HIST_MAX_PTS);
+    meshHistSave();
+  }
+
+  function meshSeedSimHistory() {
+    if (!st.mesh.sim || !st.mesh.nodes.size) return;
+    const now = Date.now();
+    let idx = 0;
+    for (const [id, n] of st.mesh.nodes) {
+      const existing = meshHist.get(id);
+      if (existing && existing.length >= 6) { idx += 1; continue; }
+      const baseBat = Number.isFinite(n.battery) ? Math.min(100, n.battery) : (78 - (idx % 4) * 9);
+      const baseSnr = Number.isFinite(n.snr) ? n.snr : (6.5 - (idx % 5) * 2.1);
+      const baseVolt = Number.isFinite(n.voltage) && n.voltage > 0 ? n.voltage : Number((3.65 + (baseBat / 100) * 0.52).toFixed(2));
+      const pts = [];
+      for (let i = 9; i >= 0; i -= 1) {
+        const wave = Math.sin((i + idx) * 0.9);
+        const bat = Math.max(5, Math.min(100, Math.round(baseBat + i * 0.6 + wave * 1.5)));
+        const snr = Number((baseSnr + wave * 1.8 - (i % 3 === 0 ? 0.6 : 0)).toFixed(1));
+        const rssi = Math.round(-98 + snr * 1.8);
+        pts.push({ t: now - i * 15 * 60e3, battery: bat, voltage: Number((baseVolt + i * 0.01).toFixed(2)), snr, rssi, chUtil: Number.isFinite(n.chUtil) ? n.chUtil : 4.2, airUtilTx: Number.isFinite(n.airUtilTx) ? n.airUtilTx : 1.1 });
+      }
+      meshHist.set(id, pts);
+      idx += 1;
+    }
+    meshHistSave();
+    if (st.wbOpen && st.tab === "mesh") renderMeshTab();
+  }
+
+  function meshSparklineSvg(values, opts) {
+    const clean = (values || []).filter((v) => typeof v === "number" && Number.isFinite(v));
+    if (clean.length < 2) return null;
+    const o = opts || {};
+    const w = o.width || 96, h = o.height || 24, pad = 2.5;
+    const min = Math.min(...clean), max = Math.max(...clean);
+    const cur = clean[clean.length - 1];
+    const span = max - min;
+    const lo = span < 0.01 ? min - 1 : min;
+    const hi = span < 0.01 ? max + 1 : max;
+    const pts = clean.map((v, i) => {
+      const x = pad + (i / (clean.length - 1)) * (w - pad * 2);
+      const y = pad + (1 - (v - lo) / (hi - lo)) * (h - pad * 2);
+      return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+    });
+    const poly = pts.map((pt) => pt[0] + "," + pt[1]).join(" ");
+    const area = pts[0][0] + "," + (h - pad) + " " + poly + " " + pts[pts.length - 1][0] + "," + (h - pad);
+    const last = pts[pts.length - 1];
+    let stroke = o.color || "#38bdf8";
+    if (o.kind === "battery") stroke = cur >= 50 ? "#22c55e" : cur >= 20 ? "#f59e0b" : "#ef4444";
+    else if (o.kind === "snr") stroke = cur >= 5 ? "#22c55e" : cur >= -5 ? "#38bdf8" : "#f59e0b";
+    const fmt = (v) => o.kind === "battery" ? Math.round(v) + "%" : (v > 0 ? "+" : "") + v.toFixed(1) + " dB";
+    const svg = '<svg class="gsr-spark" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc((o.label || "History") + ": min " + fmt(min) + ", max " + fmt(max) + ", current " + fmt(cur)) + '">' +
+      '<polygon points="' + area + '" fill="' + stroke + '" fill-opacity="0.16" />' +
+      '<polyline points="' + poly + '" fill="none" stroke="' + stroke + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="2.2" fill="' + stroke + '" /></svg>';
+    return { svg, min, max, cur, count: clean.length, minText: fmt(min), maxText: fmt(max), curText: fmt(cur) };
+  }
+
+  function meshInlineSparkHtml(nodeId, field) {
+    const arr = meshHist.get(nodeId) || [];
+    const vals = arr.map((p) => p[field]).filter((v) => typeof v === "number" && Number.isFinite(v));
+    const sp = meshSparklineSvg(vals, { width: 78, height: 20, kind: field, label: field === "battery" ? "Battery %" : "SNR dB" });
+    if (!sp) return "";
+    return '<div class="gsr-spark-inline" data-mesh-spark="' + esc(field) + '" title="' + esc("Min " + sp.minText + " · Max " + sp.maxText + " · Cur " + sp.curText + " (" + sp.count + " pts)") + '">' + sp.svg + '<span class="gsr-spark-meta">' + esc(sp.minText) + '–' + esc(sp.maxText) + ' · ' + sp.count + 'p</span></div>';
+  }
+
+  function meshCardSparklinesHtml(nodeId) {
+    const arr = meshHist.get(nodeId) || [];
+    const batVals = arr.map((p) => p.battery).filter((v) => typeof v === "number" && Number.isFinite(v));
+    const snrVals = arr.map((p) => p.snr).filter((v) => typeof v === "number" && Number.isFinite(v));
+    const bat = meshSparklineSvg(batVals, { width: 168, height: 34, kind: "battery", label: "Battery % history" });
+    const snr = meshSparklineSvg(snrVals, { width: 168, height: 34, kind: "snr", label: "SNR history" });
+    if (!bat && !snr) return "";
+    const block = (title, sp, kind) => sp
+      ? '<div class="gsr-card-spark" data-card-spark="' + kind + '"><div class="gsr-card-spark-head"><span>' + title + '</span><b>' + esc(sp.curText) + '</b></div>' + sp.svg + '<div class="gsr-card-spark-foot"><span>min ' + esc(sp.minText) + '</span><span>max ' + esc(sp.maxText) + '</span><span>' + sp.count + ' pts</span></div></div>'
+      : "";
+    return '<div class="gsr-card-sparks">' + block("BATTERY % HISTORY", bat, "battery") + block("SNR (dB) HISTORY", snr, "snr") + '</div>';
+  }
+
+  // ---- Remote SDR (rtl_tcp / WebSocket bridge)
+  async function remoteConnectClick() {
+    if (st.remote.connecting) return;
+    if (st.dev && st.dev.remote) { await disconnect(); renderDevices(); return; }
+    if (st.dev) { await disconnect(true); }
+    const R = root.GsaSdrRemote;
+    if (!R) { st.remote.error = "Remote SDR bridge module is not loaded."; renderDevices(); return; }
+    const urlInput = st.wb && st.wb.querySelector("[data-remote-sdr-url]");
+    const rateInput = st.wb && st.wb.querySelector("[data-remote-sdr-rate]");
+    const url = (urlInput ? urlInput.value : st.remote.url || R.savedUrl()).trim();
+    const rate = Number(rateInput ? rateInput.value : st.remote.rate || R.savedRate()) || 2048000;
+    st.remote.url = url;
+    st.remote.rate = rate;
+    R.saveUrl(url);
+    R.saveRate(rate);
+    st.remote.connecting = true;
+    st.remote.error = "";
+    renderDevices();
+    try {
+      const drv = await D().connectRemote(url, {
+        rate,
+        onStatus: () => {
+          const el = st.wb && st.wb.querySelector("[data-remote-sdr-status]");
+          if (el && st.dev && st.dev.remote) {
+            el.textContent = st.dev.statusSummary();
+            el.classList.add("is-live");
+            el.classList.remove("is-busy");
+          }
+        },
+      });
+      st.remote.connecting = false;
+      st.rate = rate;
+      await useDevice(drv);
+      renderDevices();
+    } catch (e) {
+      st.remote.connecting = false;
+      st.remote.error = e && e.message ? e.message : "Could not connect to Remote SDR.";
+      addLog("Remote SDR failed: " + st.remote.error);
+      renderDevices();
+    }
+  }
+  function remoteDownloadClick() {
+    if (!root.GsaSdrRemote) return;
+    root.GsaSdrRemote.downloadBridgeScript();
+    addLog("Downloaded rtl_tcp_ws_bridge.py");
+  }
+
+  // ---- Optional Public MQTT Mesh Feed (Opt-In, OFF by default)
+  function mqttLayerHtml(where) {
+    const title = "Opt-in public Meshtastic MQTT internet feed (distinct cyan MQTT badges, OFF by default)";
+    if (where === "picker") {
+      return '<button type="button" class="welcome-xl gsr-layer" data-sdr-ui data-sdr-act="mqtt-toggle" aria-pressed="false" title="' + title + '">' +
+        '<span class="welcome-layer-name">PUBLIC MQTT MESH FEED</span><em class="welcome-xl-count" data-sdr-mqtt-count>OFF</em>' +
+        '<span class="switch" aria-hidden="true"></span></button>';
+    }
+    return '<button type="button" class="layer gsr-rail-layer" data-sdr-ui data-sdr-act="mqtt-toggle" aria-pressed="false" title="' + title + '">' +
+      '<span class="layer-name"><span class="swatch" style="background:#22d3ee"></span> PUBLIC MQTT MESH FEED</span>' +
+      '<span class="layer-meta"><em data-sdr-mqtt-count>OFF</em><span class="switch" aria-hidden="true"></span></span></button>';
+  }
+
+  function renderMqttControls() {
+    const on = st.mqtt.on;
+    for (const b of document.querySelectorAll('[data-sdr-act="mqtt-toggle"]')) {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("on", on);
+    }
+    const label = !on ? "OFF" : st.mqtt.loading ? "…" : String(st.mqtt.nodes.length);
+    setText("[data-sdr-mqtt-count]", label);
+    for (const cb of document.querySelectorAll("[data-mesh-mqtt-feed]")) {
+      if (cb.checked !== on) cb.checked = on;
+    }
+  }
+
+  function mqttViewportQuery() {
+    const v = viewerFn && viewerFn();
+    const qs = new URLSearchParams({ limit: "250" });
+    try {
+      const rect = v && v.camera && v.camera.computeViewRectangle ? v.camera.computeViewRectangle() : null;
+      const Cs = root.Cesium;
+      if (rect && Cs && Cs.Math) {
+        const minLat = Cs.Math.toDegrees(rect.south);
+        const maxLat = Cs.Math.toDegrees(rect.north);
+        const minLon = Cs.Math.toDegrees(rect.west);
+        const maxLon = Cs.Math.toDegrees(rect.east);
+        const latSpan = maxLat - minLat;
+        if (Number.isFinite(latSpan) && latSpan > 0.5 && latSpan < 110) {
+          qs.set("minLat", minLat.toFixed(3));
+          qs.set("maxLat", maxLat.toFixed(3));
+          qs.set("minLon", minLon.toFixed(3));
+          qs.set("maxLon", maxLon.toFixed(3));
+        }
+      }
+    } catch (e) {}
+    return "/api/mesh-mqtt.php?" + qs.toString();
+  }
+
+  async function fetchMqttFeed() {
+    if (!st.mqtt.on) return;
+    st.mqtt.loading = true;
+    st.mqtt.error = "";
+    renderMqttControls();
+    try {
+      const res = await fetch(mqttViewportQuery(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (!st.mqtt.on) return;
+      if (!data || !data.ok || !Array.isArray(data.nodes)) {
+        throw new Error((data && data.error) || "Public MQTT feed unavailable.");
+      }
+      st.mqtt.nodes = data.nodes;
+      st.mqtt.total = data.totalAvailable || data.nodes.length;
+      st.mqtt.source = data.source || "Public Meshtastic MQTT";
+      st.mqtt.lastAt = Date.now();
+      st.mqtt.loading = false;
+      st.targets.mqtt.clear();
+      if (L()) L().clear("mqtt");
+      for (const n of data.nodes) {
+        if (!Number.isFinite(n.lat) || !Number.isFinite(n.lon)) continue;
+        const id = "mqtt:" + n.id;
+        const item = {
+          id,
+          nodeId: n.id,
+          lat: n.lat,
+          lon: n.lon,
+          longName: n.longName || "",
+          shortName: n.shortName || "",
+          hw: n.hw || "",
+          role: n.role || "",
+          alt: n.alt,
+          battery: n.battery,
+          voltage: n.voltage,
+          chUtil: n.chUtil,
+          airUtilTx: n.airUtilTx,
+          topic: n.topic || "",
+          heardAt: n.lastHeard ? n.lastHeard * 1000 : 0,
+          source: st.mqtt.source,
+          icon: "mqtt",
+          name: n.longName || n.shortName || n.id,
+          label: "MQTT · " + (n.shortName || n.longName || n.id),
+        };
+        st.targets.mqtt.set(id, item);
+        if (L()) L().upsert("mqtt", item);
+      }
+      if (L()) L().show("mqtt", st.mqtt.on && !st.myDevices.on);
+      addLog("Public MQTT Mesh: " + data.nodes.length + " nodes loaded (" + st.mqtt.source + ")");
+    } catch (e) {
+      st.mqtt.loading = false;
+      st.mqtt.error = "Public MQTT Mesh feed error: " + (e && e.message ? e.message : "unreachable");
+      addLog(st.mqtt.error);
+    }
+    renderMqttControls();
+    if (st.wbOpen && st.tab === "mesh") renderMeshTab();
+  }
+
+  function setMqttFeed(on) {
+    const next = Boolean(on);
+    st.mqtt.on = next;
+    try { localStorage.setItem(MQTT_KEY, next ? "1" : "0"); } catch (e) {}
+    clearInterval(st.mqtt.timer);
+    st.mqtt.timer = 0;
+    if (!next) {
+      st.mqtt.loading = false;
+      st.mqtt.error = "";
+      st.mqtt.nodes = [];
+      st.targets.mqtt.clear();
+      if (L()) { L().clear("mqtt"); L().show("mqtt", false); }
+    } else {
+      if (L()) L().show("mqtt", !st.myDevices.on);
+      fetchMqttFeed();
+      st.mqtt.timer = setInterval(fetchMqttFeed, MQTT_POLL_MS);
+    }
+    renderMqttControls();
+    if (st.wbOpen && st.tab === "mesh") renderMeshTab();
+    try { root.dispatchEvent(new CustomEvent("gs:mqtt-feed", { detail: { on: next, count: st.mqtt.nodes.length } })); } catch (e) {}
+    return next;
+  }
+
+  function mqttCardHtml(item, t) {
+    const src = '<span data-sdr-card="' + esc(item.id) + '" hidden></span><p class="gsr-src">Public Meshtastic MQTT feed · internet (not local RF)</p>';
+    return src + rows([
+      ["Node", t.nodeId],
+      ["Long name", t.longName],
+      ["Short name", t.shortName],
+      ["Hardware", t.hw],
+      ["Role", t.role],
+      ["Battery", Number.isFinite(t.battery) ? (t.battery > 100 ? "external power" : t.battery + " %") : ""],
+      ["Voltage", Number.isFinite(t.voltage) && t.voltage ? t.voltage.toFixed(2) + " V" : ""],
+      ["Channel use", Number.isFinite(t.chUtil) ? t.chUtil.toFixed(1) + " %" : ""],
+      ["Airtime (TX)", Number.isFinite(t.airUtilTx) ? t.airUtilTx.toFixed(2) + " %" : ""],
+      ["Altitude", Number.isFinite(t.alt) && t.alt ? t.alt + " m" : ""],
+      ["MQTT topic", t.topic],
+      ["Last heard", t.heardAt ? agoLong(t.heardAt) : ""],
+      ["Feed", t.source || "meshmap.net"],
+    ]);
+  }
 
   function myDevHtml(where) {
     const title = "Show only what your own plugged-in SDR or mesh radio picks up";
@@ -3664,6 +4001,7 @@
       st.myDevices.on = false;
       st.myDevices.saved = null;
       document.body.classList.remove("gs-mydev-on");
+      if (st.mqtt.on && L()) L().show("mqtt", true);
       const map = root.GsaMap;
       if (map && map.setScanVisible) map.setScanVisible(saved.scan);
       if (map && map.setLayer) for (const k of saved.layers) map.setLayer(k, true, { fly: false, force: true });
@@ -3692,6 +4030,7 @@
     }
     st.myDevices.saved = saved;
     st.myDevices.on = true;
+    if (L()) L().show("mqtt", false);
     document.body.classList.add("gs-mydev-on");
     if (map && map.closeGridIfOpen) map.closeGridIfOpen();
     if (saved.scan && map && map.setScanVisible) map.setScanVisible(false);
@@ -3742,6 +4081,9 @@
       else if (a === "mesh-ping") meshPing(act.dataset.node);
       else if (a === "mesh-ping-all") meshPingAll();
       else if (a === "mydev") myDevicesClick();
+      else if (a === "mqtt-toggle") setMqttFeed(!st.mqtt.on);
+      else if (a === "remote-connect") remoteConnectClick();
+      else if (a === "remote-download") remoteDownloadClick();
       else if (a === "workbench") { if (st.wbOpen && !(st.wb && st.wb.classList.contains("is-min"))) closeWorkbench(); else openWorkbench(); }
       return;
     }
@@ -3915,5 +4257,9 @@
     log: (t) => addLog(t),
   };
 
-  root.GsaSdr = { init, pick, popupHtml, clearAll, pickerHtml, railHtml, render, isOn: (k) => Boolean(st.layers[k]), openWorkbench, closeWorkbench, bandOf, get myDevicesOnly() { return Boolean(st.myDevices.on); } };
+  root.GsaSdr = {
+    setMqttFeed, mqttState: () => ({ on: st.mqtt.on, loading: st.mqtt.loading, count: st.mqtt.nodes.length, source: st.mqtt.source, error: st.mqtt.error }),
+    connectRemote: async (url, opts) => { const drv = await D().connectRemote(url, opts); await useDevice(drv); renderDevices(); return drv; },
+    meshHistory: (id) => (id ? (meshHist.get(id) || []).slice() : Object.fromEntries(meshHist.entries())),
+    sparklineSvg: meshSparklineSvg, init, pick, popupHtml, clearAll, pickerHtml, railHtml, render, isOn: (k) => Boolean(st.layers[k]), openWorkbench, closeWorkbench, bandOf, get myDevicesOnly() { return Boolean(st.myDevices.on); } };
 })(window);
