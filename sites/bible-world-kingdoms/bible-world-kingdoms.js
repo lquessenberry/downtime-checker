@@ -7,7 +7,7 @@
   "use strict";
 
   var KIND = "bible-world-kingdoms";
-  var DATA_VERSION = "bh20261224h-257";
+  var DATA_VERSION = "bh20261224i-257";
   var BASE_ALPHA = 0.30;
 
   var LAYERS = [
@@ -144,22 +144,29 @@
   var highlighted = null;
   var viewerRef = null;
 
-  var REG = (root.GSA_EXTRA_LAYERS = root.GSA_EXTRA_LAYERS || []);
+  var REG = root.GSX_REGISTRY;
+  var COUNTS = {"bt-wk-era-0":21,"bt-wk-era-1":33,"bt-wk-era-2":41,"bt-wk-era-3":42,"bt-wk-era-4":46,"bt-wk-era-5":57,"bt-wk-jesus":56,"bt-wk-era-6":60};
   LAYERS.forEach(function (def) {
     byLayer[def.key] = def;
     byCat[def.group] = def.key;
     allKeys.push(def.key);
-    REG.push({
-      key: def.key,
-      group: def.group,
-      name: def.name,
-      sub: def.sub,
-      color: def.color,
-      kind: KIND,
-      desc: def.desc,
-      credit: "Historical Basemaps (simplified world snapshot)"
-    });
   });
+  if (REG && REG.layers) {
+    LAYERS.forEach(function (def) {
+      if (REG.layers.some(function (x) { return x.key === def.key; })) return;
+      REG.layers.push({
+        key: def.key,
+        name: def.name,
+        group: def.group,
+        sub: def.sub,
+        kind: KIND,
+        color: def.color,
+        count: COUNTS[def.key] || 0,
+        desc: def.desc,
+        credit: "Historical Basemaps (simplified world snapshot)"
+      });
+    });
+  }
 
   function esc(s) {
     return String(s == null ? "" : s)
