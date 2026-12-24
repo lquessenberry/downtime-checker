@@ -57,6 +57,9 @@ BIBLE_FOOTSTEPS_DIR = os.path.join(OUT, "bible-footsteps")
 # remaining Old and New Testament map layers (sites/bible-eras/). globalstatus/ and every other site are untouched.
 BIBLE_ERAS_SITES = {"globalbiblehistory"}
 BIBLE_ERAS_DIR = os.path.join(OUT, "bible-eras")
+# globalbiblehistory only (Will, Dec 24 2026, GS-253): Bible Timeline chronological player.
+BIBLE_TIMELINE_SITES = {"globalbiblehistory"}
+BIBLE_TIMELINE_DIR = os.path.join(OUT, "bible-timeline")
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -238,6 +241,8 @@ def build_layers(site, layers):
         add_bible_footsteps(site, dest)
     if folder in BIBLE_ERAS_SITES:
         add_bible_eras(site, dest)
+    if folder in BIBLE_TIMELINE_SITES:
+        add_bible_timeline(site, dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -493,6 +498,27 @@ def add_bible_eras(site, dest):
     text = text[:b] + '    { id: "bible-era-6", group: "group-bible-era-6", title: "AD 30 \u2013 AD 100 \u00b7 Early Church & Revelation", sub: "Peter and the apostles, Paul\'s missionary journeys, the seven churches of Revelation", ' + col + text[b:]
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
+
+
+def add_bible_timeline(site, dest):
+    """Bible Timeline chronological player layer, globalbiblehistory only (sites/bible-timeline/).
+    Loads after bible-eras.js and before extra-layers.js, adding the Bible Timeline category right
+    above the six dated Biblical era categories. No links anywhere."""
+    v = site["v"]
+    for name in ("bible-timeline.js", "bible-timeline.css"):
+        shutil.copyfile(os.path.join(BIBLE_TIMELINE_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible timeline script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-timeline.css?v=%s" />\n</head>' % v, "bible timeline css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-era-1", group: "group-bible-era-1",',
+         '    { id: "bible-timeline", group: "group-bible-timeline", title: "Bible Timeline", sub: "Play all dated Biblical pins in chronological order from oldest to newest", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+         '    { id: "bible-era-1", group: "group-bible-era-1",',
+         "bible timeline category"),
+    ])
 
 
 def add_splash(site, dest):
