@@ -9,6 +9,8 @@
 (function (root) {
   "use strict";
   const KEY = "gsrScanBankV1";
+  const BANKS_KEY = "gsrScanBanksNamedV1";
+  const PRI_CHECK_MS = 2500;
   const BULK_CAP = 100;
   const DWELLS = [0.5, 1, 2, 3, 5];
   const HOLD_MAX_MS = 30000;
@@ -25,6 +27,8 @@
   sb.trunkScan = false;      // ...and it was started by the scan loop
   sb.phase = "";             // trunk-dwell | trunk-hold | trunk-hang
   sb.lastVoice = 0; sb.voiceTg = "";
+  sb.lastPriCheck = 0;
+  sb.activeBankName = "";
   const isTrunk = (c) => Boolean(c && c.trunked);
 
   const host = () => root.GsaSdrScanHost || null;
@@ -76,7 +80,7 @@
       for (const it of (d && Array.isArray(d.items) ? d.items : [])) {
         const mhz = Number(it && it.mhz);
         if (!Number.isFinite(mhz) || mhz <= 0) continue;
-        const c = { mhz, mode: String(it.mode || "NFM"), tune: TUNER_MODES.includes(it.tune) ? it.tune : "NFM", label: String(it.label || ""), desc: String(it.desc || ""), agency: String(it.agency || ""), tone: String(it.tone || ""), category: String(it.category || "") };
+        const c = { mhz, mode: String(it.mode || "NFM"), tune: TUNER_MODES.includes(it.tune) ? it.tune : "NFM", label: String(it.label || ""), desc: String(it.desc || ""), agency: String(it.agency || ""), tone: String(it.tone || ""), category: String(it.category || ""), priority: Boolean(it.priority) };
         if (it.trunked) { c.trunked = true; const to = cleanTrunkOpts(it.trunkOpts); if (to) c.trunkOpts = to; }
         const k = keyOf(c);
         if (seen.has(k)) continue;
@@ -90,6 +94,129 @@
   function save() {
     try { if (root.localStorage) root.localStorage.setItem(KEY, JSON.stringify({ v: 1, dwell: sb.dwell, items: sb.items })); } catch (e) { /* private mode */ }
   }
+
+  function loadNamedBanks() {
+    try {
+      const raw = root.localStorage && root.localStorage.getItem(BANKS_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch (e) { return {}; }
+  }
+  function saveNamedBanks(map) {
+    try { if (root.localStorage) root.localStorage.setItem(BANKS_KEY, JSON.stringify(map)); } catch (e) { /* ignore */ }
+  }
+  function csvCell(v) {
+    const str = String(v == null ? "" : v);
+    return /[",\r\n]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str;
+  }
+  function exportCsv(items) {
+    const head = "mhz,mode,tune,desc,agency,tone,priority,trunked";
+    const rows = (items || []).map((c) => [
+      Number(c.mhz).toFixed(4), c.mode || "NFM", c.tune || "NFM",
+      c.desc || "", c.agency || "", c.tone || "", c.priority ? "1" : "0", c.trunked ? "1" : "0",
+    ].map(csvCell).join(","));
+    return head + "\n" + rows.join("\n") + (rows.length ? "\n" : "");
+  }
+  function parseCsvLine(line) {
+    const out = [];
+    let cur = "", inQ = false;
+    for (let i = 0; i < line.length; i += 1) {
+      const ch = line[i];
+      if (inQ) {
+        if (ch === '"' && line[i + 1] === '"') { cur += '"'; i += 1; }
+        else if (ch === '"') inQ = false;
+        else cur += ch;
+      } else {
+        if (ch === '"') inQ = true;
+        else if (ch === ",") { out.push(cur); cur = ""; }
+        else cur += ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+  function parseCsv(text) {
+    const lines = String(text || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) return [];
+    const first = parseCsvLine(lines[0]).map((x) => x.trim().toLowerCase());
+    const hasHead = first.includes("mhz") || first.includes("frequency") || first.includes("freq");
+    const start = hasHead ? 1 : 0;
+    const col = (name, fb) => { const idx = first.indexOf(name); return idx >= 0 ? idx : fb; };
+    const iMhz = hasHead ? (first.indexOf("mhz") >= 0 ? first.indexOf("mhz") : (first.indexOf("frequency") >= 0 ? first.indexOf("frequency") : col("freq", 0))) : 0;
+    const iMode = hasHead ? col("mode", 1) : 1;
+    const iTune = hasHead ? col("tune", -1) : -1;
+    const iDesc = hasHead ? (first.indexOf("desc") >= 0 ? first.indexOf("desc") : col("description", 2)) : 2;
+    const iAgency = hasHead ? col("agency", 3) : 3;
+    const iTone = hasHead ? col("tone", 4) : 4;
+    const iPri = hasHead ? col("priority", -1) : -1;
+    const iTrunk = hasHead ? col("trunked", -1) : -1;
+    const items = [];
+    for (let r = start; r < lines.length; r += 1) {
+      const cols = parseCsvLine(lines[r]);
+      const mhz = parseFloat(cols[iMhz]);
+      if (!Number.isFinite(mhz) || mhz <= 0) continue;
+      const mode = String((cols[iMode] || "NFM")).trim().toUpperCase();
+      const tuneRaw = iTune >= 0 ? String(cols[iTune] || "").trim().toUpperCase() : mode;
+      const tune = TUNER_MODES.includes(tuneRaw) ? tuneRaw : "NFM";
+      const item = {
+        mhz, mode, tune, label: mode,
+        desc: String(cols[iDesc] || "").trim(),
+        agency: String(cols[iAgency] || "").trim(),
+        tone: String(cols[iTone] || "").trim(),
+        category: "",
+        priority: iPri >= 0 && /^(1|true|yes|pri)$/i.test(String(cols[iPri] || "").trim()),
+      };
+      if (iTrunk >= 0 && /^(1|true|yes)$/i.test(String(cols[iTrunk] || "").trim())) item.trunked = true;
+      items.push(item);
+    }
+    return items;
+  }
+  function exportJson(items) {
+    return JSON.stringify({ v: 1, exportedAt: new Date().toISOString(), dwell: sb.dwell, items: items || [] }, null, 2);
+  }
+  function parseImport(text) {
+    const t = String(text || "").trim();
+    if (!t) return [];
+    if (t.startsWith("{") || t.startsWith("[")) {
+      const parsed = JSON.parse(t);
+      const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : []);
+      return arr.filter((x) => x && Number.isFinite(Number(x.mhz)) && Number(x.mhz) > 0).map((it) => {
+        const c = {
+          mhz: Number(it.mhz), mode: String(it.mode || "NFM"),
+          tune: TUNER_MODES.includes(it.tune) ? it.tune : "NFM",
+          label: String(it.label || it.mode || "NFM"), desc: String(it.desc || ""),
+          agency: String(it.agency || ""), tone: String(it.tone || ""),
+          category: String(it.category || ""), priority: Boolean(it.priority),
+        };
+        if (it.trunked) { c.trunked = true; const to = cleanTrunkOpts(it.trunkOpts); if (to) c.trunkOpts = to; }
+        return c;
+      });
+    }
+    return parseCsv(t);
+  }
+  function downloadText(filename, text, mime) {
+    const blob = new Blob([text], { type: mime || "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename; a.style.display = "none";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  function priorityIdx() { return sb.items.findIndex((c) => c && c.priority); }
+  function shouldCheckPriority(now, lastCheck, curIdx, priIdx, intervalMs) {
+    return priIdx >= 0 && curIdx !== priIdx && (now - (lastCheck || 0)) >= (intervalMs || PRI_CHECK_MS);
+  }
+  function togglePriority(i) {
+    if (i < 0 || i >= sb.items.length) return;
+    const was = Boolean(sb.items[i].priority);
+    for (let k = 0; k < sb.items.length; k += 1) sb.items[k].priority = false;
+    sb.items[i].priority = !was;
+    sb.listVer += 1;
+    save();
+    sb.note = sb.items[i].priority ? ("Priority channel set: " + fmt(sb.items[i].mhz) + " MHz") : "Priority channel cleared.";
+  }
+
 
   // Frequency-lookup row -> Scan Bank channel
   function fromRow(r) {
@@ -161,8 +288,20 @@
     const who = [c.desc, c.agency && c.agency !== c.desc ? c.agency : ""].filter(Boolean).join(" · ");
     return fmt(c.mhz) + " MHz " + c.mode + (who ? " · " + who : "");
   }
+  function normalizeToneForWorker(tone) {
+    const t = String(tone || "").trim().toUpperCase();
+    if (!t || t === "CSQ" || t === "OFF") return "off";
+    const pl = /(\d{2,3}\.\d)/.exec(t);
+    if (pl) return pl[1];
+    const dcs = /(D\d{3})/.exec(t);
+    if (dcs) return dcs[1];
+    return "off";
+  }
   function tuneChan(c) {
     const h = host();
+    if (root.GsaSdrExtras && root.GsaSdrExtras.setCtcssFromBank) {
+      try { root.GsaSdrExtras.setCtcssFromBank(normalizeToneForWorker(c && c.tone)); } catch (e) { /* */ }
+    }
     if (!h || !h.tune) return Promise.resolve();
     try { return Promise.resolve(h.tune(Math.round(c.mhz * 1e6), c.tune)).catch(() => {}); }
     catch (e) { return Promise.resolve(); }
@@ -202,6 +341,22 @@
     const h = host();
     const now = Date.now();
     const cur = sb.idx >= 0 ? sb.items[sb.idx] : null;
+    // GS-246: Priority Channel check every ~2.5s (even while holding on another channel)
+    const priI = priorityIdx();
+    if (shouldCheckPriority(now, sb.lastPriCheck, sb.idx, priI, PRI_CHECK_MS) && h && h.hasDevice && h.hasDevice()) {
+      sb.lastPriCheck = now;
+      const priChan = sb.items[priI];
+      if (priChan && !isTrunk(priChan)) {
+        await tuneChan(priChan);
+        await new Promise((res) => setTimeout(res, 180));
+        if (!sb.scanning || runId !== sb.runId) return;
+        if (h.signalActive && h.signalActive()) {
+          sb.idx = priI; sb.holding = true; sb.holdStart = Date.now(); sb.phase = "";
+          updateLiveUI(); advanceLater(runId, 500); return;
+        }
+        if (cur) await tuneEntry(cur, true);
+      }
+    }
     if (cur && isTrunk(cur) && sb.trunkOn) {
       // Trunked entry: hold while a voice call is active, plus a short hang after it drops.
       const a = trunkVoice();
@@ -301,8 +456,22 @@
       '<li class="gsr-sb-item' + (i === cur ? " is-cur" : "") + '" data-sb-item="' + i + '">' +
       '<b class="gsr-sb-mhz">' + esc(fmt(c.mhz)) + '</b><span class="gsr-freq-mode">' + esc(c.mode) + "</span>" + (c.trunked ? '<span class="gsr-sb-trunk" title="Trunked system: scanning runs the trunked decoder on its control channel">TRUNK · ' + esc(trunkProtoOf(c)) + "</span>" : "") + (c.tone ? '<span class="gsr-freq-tone">' + esc(c.tone) + "</span>" : "") +
       '<span class="gsr-sb-desc">' + esc([c.desc, c.agency && c.agency !== c.desc ? c.agency : ""].filter(Boolean).join(" · ") || "No description") + "</span>" +
-      '<span class="gsr-sb-acts"><button type="button" class="gsr-btn gsr-xs" data-sb-tune="' + i + '">TUNE</button><button type="button" class="gsr-btn gsr-xs gsr-sb-x" data-sb-rm="' + i + '" aria-label="Remove ' + esc(fmt(c.mhz)) + ' MHz from Scan Bank" title="Remove">×</button></span></li>').join("") + "</ol>"
+      '<span class="gsr-sb-acts"><button type="button" class="gsr-btn gsr-xs gsr-sb-pri' + (c.priority ? " is-pri" : "") + '" data-sb-pri="' + i + '" aria-pressed="' + (c.priority ? "true" : "false") + '" title="Priority channel (checked every 2.5s while scanning)">' + (c.priority ? "★ PRI" : "☆ PRI") + '</button><button type="button" class="gsr-btn gsr-xs" data-sb-tune="' + i + '">TUNE</button><button type="button" class="gsr-btn gsr-xs gsr-sb-x" data-sb-rm="' + i + '" aria-label="Remove ' + esc(fmt(c.mhz)) + ' MHz from Scan Bank" title="Remove">×</button></span></li>').join("") + "</ol>"
       : '<p class="gsr-empty">No channels saved yet. In WORLD FREQS, tap + SCAN on a frequency or ADD ALL TO SCAN.</p>';
+    const banks = loadNamedBanks();
+    const bankNames = Object.keys(banks).sort();
+    const bankOpts = '<option value="">Saved Banks (' + bankNames.length + ')</option>' + bankNames.map((bn) => '<option value="' + esc(bn) + '"' + (bn === sb.activeBankName ? " selected" : "") + '>' + esc(bn) + ' (' + ((banks[bn] && banks[bn].length) || 0) + ')</option>').join("");
+    const banksBar = '<div class="gsr-row gsr-wrap gsr-sb-banks">' +
+      '<select class="gsr-input gsr-xs-sel" data-sb-bank-sel aria-label="Saved scan banks">' + bankOpts + '</select>' +
+      '<button type="button" class="gsr-btn gsr-xs" data-sb-act="bank-load"' + (bankNames.length ? "" : " disabled") + '>LOAD</button>' +
+      '<button type="button" class="gsr-btn gsr-xs" data-sb-act="bank-del"' + (bankNames.length ? "" : " disabled") + '>DEL</button>' +
+      '<input class="gsr-input gsr-sb-bname" data-sb-bank-name placeholder="Bank name (e.g. Home)" value="' + esc(sb.activeBankName) + '" maxlength="32" aria-label="New scan bank name">' +
+      '<button type="button" class="gsr-btn gsr-xs" data-sb-act="bank-save"' + (n ? "" : " disabled") + '>SAVE BANK</button>' +
+      '<button type="button" class="gsr-btn gsr-xs" data-sb-act="exp-json"' + (n ? "" : " disabled") + '>EXPORT JSON</button>' +
+      '<button type="button" class="gsr-btn gsr-xs" data-sb-act="exp-csv"' + (n ? "" : " disabled") + '>EXPORT CSV</button>' +
+      '<button type="button" class="gsr-btn gsr-xs" data-sb-act="imp-file">IMPORT CSV/JSON</button>' +
+      '<input type="file" data-sb-import-input accept=".json,.csv,text/csv,application/json" hidden>' +
+      '</div>';
     return '<section class="gsr-sb" data-sb-panel aria-label="Scan Bank">' +
       '<h4 class="gsr-h gsr-sb-h">SCAN BANK <em data-sb-count>(' + n + ")</em></h4>" +
       '<div class="gsr-sb-banner' + (sb.scanning ? " is-on" : "") + '" data-sb-banner role="status" aria-live="polite"' + (sb.scanning ? "" : " hidden") + ">" + esc(bannerText()) + "</div>" +
@@ -314,6 +483,7 @@
       '<button type="button" class="gsr-btn gsr-xs" data-sb-act="copy"' + (n ? "" : " disabled") + ">COPY LIST</button>" +
       '<button type="button" class="gsr-btn gsr-xs" data-sb-act="clear"' + (n ? "" : " disabled") + ">CLEAR ALL</button>" +
       "</div>" +
+      banksBar +
       '<p class="gsr-hint gsr-sb-note2" data-sb-note2' + (!sb.scanning && sb.note ? "" : " hidden") + ">" + esc(!sb.scanning ? sb.note : "") + "</p>" +
       list +
       '<p class="gsr-hint">START SCAN steps the Workbench tuner through these channels at the chosen dwell. With an SDR connected it also retunes the radio and holds on a channel above the squelch. COPY LIST copies "MHz  Mode  Description" lines to your clipboard.</p>' +
@@ -468,6 +638,8 @@
       if (r) { toggle(r); changed(); }
       return true;
     }
+    const pri = t.closest("[data-sb-pri]");
+    if (pri) { togglePriority(Number(pri.dataset.sbPri)); changed(); return true; }
     const rm = t.closest("[data-sb-rm]");
     if (rm) { removeAt(Number(rm.dataset.sbRm)); sb.note = "Removed 1 channel · " + plural(sb.items.length, "channel") + " left."; changed(); return true; }
     const tn = t.closest("[data-sb-tune]");
@@ -483,10 +655,78 @@
     if (a === "next") { manualStep(1); return true; }
     if (a === "copy") { copyText(listText(), act); return true; }
     if (a === "clear") { stop(); stopTrunkIfOurs(); sb.items = []; sb.idx = -1; sb.listVer += 1; save(); sb.note = "Scan Bank cleared."; changed(); return true; }
+    if (a === "bank-save") {
+      const panel = act.closest("[data-sb-panel]");
+      const inp = panel && panel.querySelector("[data-sb-bank-name]");
+      const name = String((inp && inp.value) || "").trim() || ("Bank " + (Object.keys(loadNamedBanks()).length + 1));
+      const banks = loadNamedBanks();
+      banks[name] = sb.items.map((c) => Object.assign({}, c));
+      saveNamedBanks(banks);
+      sb.activeBankName = name;
+      sb.listVer += 1;
+      sb.note = "Saved bank \"" + name + "\" (" + plural(sb.items.length, "channel") + ").";
+      changed(); return true;
+    }
+    if (a === "bank-load") {
+      const panel = act.closest("[data-sb-panel]");
+      const sel = panel && panel.querySelector("[data-sb-bank-sel]");
+      const name = sel && sel.value;
+      const banks = loadNamedBanks();
+      if (name && Array.isArray(banks[name])) {
+        stop(); stopTrunkIfOurs();
+        sb.items = banks[name].map((c) => Object.assign({}, c));
+        sb.idx = -1; sb.activeBankName = name; sb.listVer += 1; save();
+        sb.note = "Loaded bank \"" + name + "\" (" + plural(sb.items.length, "channel") + ").";
+        changed();
+      }
+      return true;
+    }
+    if (a === "bank-del") {
+      const panel = act.closest("[data-sb-panel]");
+      const sel = panel && panel.querySelector("[data-sb-bank-sel]");
+      const name = sel && sel.value;
+      const banks = loadNamedBanks();
+      if (name && banks[name]) {
+        delete banks[name]; saveNamedBanks(banks);
+        if (sb.activeBankName === name) sb.activeBankName = "";
+        sb.listVer += 1; sb.note = "Deleted saved bank \"" + name + "\".";
+        changed();
+      }
+      return true;
+    }
+    if (a === "exp-json") { downloadText("sdr-scanbank.json", exportJson(sb.items), "application/json"); sb.note = "Exported " + plural(sb.items.length, "channel") + " to sdr-scanbank.json."; updateLiveUI(); return true; }
+    if (a === "exp-csv") { downloadText("sdr-scanbank.csv", exportCsv(sb.items), "text/csv"); sb.note = "Exported " + plural(sb.items.length, "channel") + " to sdr-scanbank.csv."; updateLiveUI(); return true; }
+    if (a === "imp-file") {
+      const panel = act.closest("[data-sb-panel]");
+      const fi = panel && panel.querySelector("[data-sb-import-input]");
+      if (fi) { fi.value = ""; fi.click(); }
+      return true;
+    }
     return true;
   }
   function onChange(t) {
-    if (!t || !t.matches || !t.matches("[data-sb-dwell]")) return false;
+    if (!t || !t.matches) return false;
+    if (t.matches("[data-sb-import-input]")) {
+      const file = t.files && t.files[0];
+      if (!file) return true;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = parseImport(String(reader.result || ""));
+          if (!imported.length) { sb.note = "No valid channels found in file."; updateLiveUI(); return; }
+          const seen = new Set(sb.items.map(keyOf));
+          let added = 0;
+          for (const c of imported) { const k = keyOf(c); if (!seen.has(k)) { seen.add(k); sb.items.push(c); added += 1; } }
+          sb.listVer += 1; save();
+          sb.note = "Imported " + plural(added, "channel") + " from " + file.name + ".";
+          changed();
+        } catch (e) { sb.note = "Import failed: invalid CSV/JSON file."; updateLiveUI(); }
+      };
+      reader.readAsText(file);
+      return true;
+    }
+    if (t.matches("[data-sb-bank-sel]")) { sb.activeBankName = t.value || ""; return true; }
+    if (!t.matches("[data-sb-dwell]")) return false;
     const d = Number(t.value);
     if (DWELLS.includes(d)) { sb.dwell = d; save(); }
     updateLiveUI();
@@ -502,6 +742,8 @@
     trunkDwellMs: TRUNK_DWELL_MS, trunkHangMs: TRUNK_HANG_MS,
     state: () => { load(); return { count: sb.items.length, scanning: sb.scanning, idx: sb.idx, dwell: sb.dwell, holding: sb.holding, note: sb.note, items: sb.items.map((c) => Object.assign({}, c)) }; },
     listText,
+    lib: { exportCsv, parseCsv, exportJson, parseImport, shouldCheckPriority, normalizeToneForWorker },
   };
-  load();
-})(window);
+  if (typeof module !== "undefined" && module.exports) module.exports = root.GsaScanBank;
+  if (typeof window !== "undefined") load();
+})(typeof window !== "undefined" ? window : globalThis);

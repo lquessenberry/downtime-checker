@@ -19,7 +19,7 @@
  */
 (function (root) {
   "use strict";
-  const V = "20261213hr1";
+  const V = "20261223sdr246";
   const D = () => root.GsaSdrDriver;
   const L = () => root.GsaSdrLayers;
 
@@ -300,7 +300,7 @@
   function config(extra) {
     if (!st.worker) return;
     const rx = receiver();
-    st.worker.postMessage(Object.assign({ t: "config", rate: st.rate, center: st.center, tuned: st.tuned, device: st.dev ? st.dev.kind : "", mode: st.mode, audioOn: !st.muted && !decoderHoldsAudio(), squelch: st.squelch, volume: 0.8, ref: rx ? { lat: rx.lat, lon: rx.lon } : null }, extra || {}));
+    st.worker.postMessage(Object.assign({ t: "config", rate: st.rate, center: st.center, tuned: st.tuned, device: st.dev ? st.dev.kind : "", mode: st.mode, audioOn: !st.muted && !decoderHoldsAudio(), squelch: st.squelch, ctcss: st.ctcss || "off", volume: 0.8, ref: rx ? { lat: rx.lat, lon: rx.lon } : null }, extra || {}));
   }
   function setMessage(text, kind) { st.message = text || ""; st.msgKind = kind || ""; render(); }
 
@@ -361,12 +361,14 @@
   }
   function onSamples(buf) {
     if (root.GsaSdrMayhem && root.GsaSdrMayhem.isActive()) root.GsaSdrMayhem.onSamples(buf, st.dev ? st.dev.fmt : "s8");
+    if (root.GsaSdrExtras && root.GsaSdrExtras.isAnalogVideoActive()) root.GsaSdrExtras.onVideoSamples(buf, st.dev ? st.dev.fmt : "s8", st.rate);
     if (st.worker) st.worker.postMessage({ t: "iq", buf, fmt: st.dev ? st.dev.fmt : "s8" }, [buf]);
   }
   function onDrop(n, err) { if (st.worker) st.worker.postMessage({ t: "drop", n }); if (err) { addLog("USB stream stopped: " + D().friendlyError(err)); disconnect(true); } }
   async function disconnect(silent) {
     if (root.GsaSdrTx && root.GsaSdrTx.stopAll) root.GsaSdrTx.stopAll("radio disconnected");
     if (root.GsaSdrMayhem && root.GsaSdrMayhem.onRadioDisconnect) root.GsaSdrMayhem.onRadioDisconnect();
+    if (root.GsaSdrExtras && root.GsaSdrExtras.onRadioDisconnect) root.GsaSdrExtras.onRadioDisconnect();
     const d = st.dev;
     st.dev = null; st.connecting = false; st.scan = false; st.biasArmed = false;
     if (st.worker) st.worker.postMessage({ t: "sim", on: false });
@@ -542,7 +544,9 @@
   function onWorker(m) {
     switch (m.t) {
       case "fft": st.fftRow = m.db; drawSpectrum(m); onSweepFft(m); break;
-      case "level": st.level = m.db; pushZspan(m.db); break;
+      case "level": st.level = m.db; pushZspan(m.db); if (root.GsaSdrExtras) root.GsaSdrExtras.onLevel(m.db); break;
+      case "tone": if (root.GsaSdrExtras) root.GsaSdrExtras.onTone(m); break;
+      case "rds": if (root.GsaSdrExtras) root.GsaSdrExtras.onRds(m); break;
       case "audio": playAudio(m); break;
       case "adsb": onAdsb(m.msg); break;
       case "ais": onAis(m.msg); break;
@@ -940,6 +944,9 @@
   }
   function decoderModeChanged() { config(); }
   function playAudio(m) {
+    if (m && m.open && m.pcm && root.GsaSdrExtras && root.GsaSdrExtras.onAudio) {
+      if (m.decoded || !decoderHoldsAudio()) root.GsaSdrExtras.onAudio(m, { hz: st.tuned, mode: st.mode, tg: m.tg || "" });
+    }
     if (st.muted || !st.audio || !m.open) return;
     if (!m.decoded && decoderHoldsAudio()) return;
     const ac = st.audio;
@@ -985,7 +992,7 @@
 
   // ------------------------------------------------------------------ workbench
   // GS-238: Built-in client-side Mayhem Mobile decoders (TRUNKED & TV & SATS) replace the old /decoder/ page.
-  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "SEARCH"], ["trunked", "TRUNKED"], ["tvsats", "TV & SATS"], ["share", "SHARE FEEDS"], ["tx", "TRANSMIT"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL · TV"], ["capture", "CAPTURE"], ["log", "LOG"]];
+  const TABS = [["tuner", "TUNER & WATERFALL"], ["freqs", "SEARCH"], ["trunked", "TRUNKED"], ["tvsats", "TV & SATS"], ["share", "SHARE FEEDS"], ["tx", "TRANSMIT"], ["mesh", "MESH RADIO"], ["gchat", "GLOBAL CHAT"], ["spectrum", "SPECTRUM & SEARCH"], ["pagers", "PAGERS"], ["devices", "DEVICES"], ["ble", "BLUETOOTH"], ["voice", "VOICE & HAM"], ["trains", "TRAINS · CELL"], ["capture", "CAPTURE"], ["log", "LOG"]];
   function buildWorkbench() {
     if (st.wb) return st.wb;
     const host = document.querySelector(".stage") || document.body;
@@ -1157,11 +1164,12 @@
     const scan = w.querySelector('[data-gsr="scan"]');
     scan.setAttribute("aria-pressed", st.scan ? "true" : "false");
     scan.textContent = st.scan ? "SCANNING…" : "SCAN";
-    for (const b of w.querySelectorAll('[data-gsr-pane="tuner"] button, [data-gsr-pane="tuner"] input, [data-gsr-pane="tuner"] select')) { if (b.closest("[data-sb-host]")) continue; const dis = !st.dev && !b.matches("[data-gsr-preset], [data-gsr-mode], [data-gsr-freq], [data-gsr-step], [data-gsr=up], [data-gsr=down], [data-gsr-rxamp]"); if (b.disabled !== dis) b.disabled = dis; }
+    for (const b of w.querySelectorAll('[data-gsr-pane="tuner"] button, [data-gsr-pane="tuner"] input, [data-gsr-pane="tuner"] select')) { if (b.closest("[data-sb-host], [data-gsr-tuner-extras]")) continue; const dis = !st.dev && !b.matches("[data-gsr-preset], [data-gsr-mode], [data-gsr-freq], [data-gsr-step], [data-gsr=up], [data-gsr=down], [data-gsr-rxamp]"); if (b.disabled !== dis) b.disabled = dis; }
     syncMuteButtons();
     w.querySelector("[data-gsr-scopemsg]").hidden = Boolean(st.dev);
+    if (root.GsaSdrExtras) root.GsaSdrExtras.renderIn("tuner");
     const band = bandOf(st.tuned);
-    const hints = { adsb: "1090 MHz: aircraft appear on LOCAL ADS-B AIRCRAFT. Audio is not useful here.", ais: "Marine AIS: vessels appear on LOCAL AIS VESSELS.", aprs: "2 m APRS: stations appear on LOCAL APRS STATIONS.", sonde: "Radiosondes: balloons appear on LOCAL WEATHER BALLOONS with a predicted landing.", pager: "Pager band: POCSAG messages appear in the Pagers tab.", tpms: "ISM band: tire pressure sensors appear in the Devices tab.", fm: "FM broadcast: use WFM and turn audio on. HD Radio stations appear on LOCAL HD RADIO TOWERS.", uat: "978 MHz UAT: aircraft, FIS-B ground stations and airport weather appear on LOCAL UAT AIRCRAFT.", mesh: "LoRa ISM: Meshtastic and MeshCore nodes appear on LOCAL MESH NODES; LoRaWAN headers go to Devices.", meter: "900 MHz ISM: ERT utility meters appear on LOCAL UTILITY METERS and in Devices.", acars: "VHF airband ACARS: messages appear in Log, aircraft on LOCAL ACARS / VDL2.", vdl2: "VDL Mode 2: ground stations and aircraft appear on LOCAL ACARS / VDL2.", sat: "Satellite downlinks: use the Voice & Ham tab to follow a pass with Doppler.", ft8: "FT8 / JS8 dial: spots appear in Voice & Ham and on LOCAL APRS STATIONS. Use USB.", train: "Rail telemetry: end- and head-of-train units appear in Trains · Cell · TV.", voice: "Voice channel: pick NFM or AM, set squelch and turn audio on.", zwave: "Z-Wave: home network frames appear in Devices.", ble: "Bluetooth LE advertising: devices appear in the Bluetooth tab (HackRF only).", lte: "LTE downlink: carriers and wireless alerts appear in Trains · Cell · TV.", atsc: "ATSC TV: stations are found by their pilot in Trains · Cell · TV.", dispatch: "Land mobile radio: DMR/P25/NXDN/TETRA location reports appear on LOCAL RADIO GPS UNITS.", other: "Listening only. Pick a mode and turn audio on." };
+    const hints = { adsb: "1090 MHz: aircraft appear on LOCAL ADS-B AIRCRAFT. Audio is not useful here.", ais: "Marine AIS: vessels appear on LOCAL AIS VESSELS.", aprs: "2 m APRS: stations appear on LOCAL APRS STATIONS.", sonde: "Radiosondes: balloons appear on LOCAL WEATHER BALLOONS with a predicted landing.", pager: "Pager band: POCSAG messages appear in the Pagers tab.", tpms: "ISM band: tire pressure sensors appear in the Devices tab.", fm: "FM broadcast: use WFM and turn audio on. HD Radio stations appear on LOCAL HD RADIO TOWERS.", uat: "978 MHz UAT: aircraft, FIS-B ground stations and airport weather appear on LOCAL UAT AIRCRAFT.", mesh: "LoRa ISM: Meshtastic and MeshCore nodes appear on LOCAL MESH NODES; LoRaWAN headers go to Devices.", meter: "900 MHz ISM: ERT utility meters appear on LOCAL UTILITY METERS and in Devices.", acars: "VHF airband ACARS: messages appear in Log, aircraft on LOCAL ACARS / VDL2.", vdl2: "VDL Mode 2: ground stations and aircraft appear on LOCAL ACARS / VDL2.", sat: "Satellite downlinks: use the Voice & Ham tab to follow a pass with Doppler.", ft8: "FT8 / JS8 dial: spots appear in Voice & Ham and on LOCAL APRS STATIONS. Use USB.", train: "Rail telemetry: end- and head-of-train units appear in Trains · Cell.", voice: "Voice channel: pick NFM or AM, set squelch and turn audio on.", zwave: "Z-Wave: home network frames appear in Devices.", ble: "Bluetooth LE advertising: devices appear in the Bluetooth tab (HackRF only).", lte: "LTE downlink: carriers and wireless alerts appear in Trains · Cell.", atsc: "ATSC TV: scan and watch channels in the TV & SATS tab.", dispatch: "Land mobile radio: DMR/P25/NXDN/TETRA location reports appear on LOCAL RADIO GPS UNITS.", other: "Listening only. Pick a mode and turn audio on." };
     w.querySelector("[data-gsr-bandhint]").textContent = hints[band] || hints.other;
     drawScale();
   }
@@ -1244,7 +1252,8 @@
   }
   function onWbClick(e) {
     const t = e.target;
-    if (root.GsaScanBank && t.closest("[data-sb-act], [data-sb-rm], [data-sb-tune], [data-freq-scan]") && root.GsaScanBank.onClick(t)) return;
+    if (root.GsaScanBank && t.closest("[data-sb-act], [data-sb-rm], [data-sb-tune], [data-sb-pri], [data-freq-scan]") && root.GsaScanBank.onClick(t)) return;
+    if (root.GsaSdrExtras && root.GsaSdrExtras.onClick(t)) return;
     if (t.closest('[data-gsr-pane="freqs"]') && onFreqClick(t)) return;
     const tab = t.closest("[data-gsr-tab]");
     if (tab) { if (tab.dataset.gsrTab === "freqs") { toggleFreqPopup(); return; } showTab(tab.dataset.gsrTab); return; }
@@ -1300,6 +1309,7 @@
     else if (t.matches("[data-gsr-step]")) st.step = Number(t.value);
     else if (t.matches("[data-mesh-chat-to]")) st.mesh.chat.to = t.value;
     else if (root.GsaScanBank && root.GsaScanBank.onChange(t)) return;
+    else if (root.GsaSdrExtras && root.GsaSdrExtras.onChange(t)) return;
     else if (t.closest('[data-gsr-pane="freqs"]')) onFreqChange(t);
   }
   // SCAN: step through the presets (not 1090), holding while the signal is above squelch.
@@ -1324,7 +1334,10 @@
       const n = m.db.length, lo = m.center - m.rate / 2, keep = 0.8;
       for (let i = Math.floor(n * (1 - keep) / 2); i < Math.ceil(n * (1 + keep) / 2); i += 1) {
         const f = lo + (i / n) * m.rate, b = Math.floor(((f - sw.lo) / (sw.hi - sw.lo)) * sw.bins.length);
-        if (b >= 0 && b < sw.bins.length) sw.bins[b] = Math.max(sw.bins[b] * 0.6 + m.db[i] * 0.4, sw.peak ? sw.bins[b] : -200);
+        if (b >= 0 && b < sw.bins.length) {
+          sw.bins[b] = sw.bins[b] < -119 ? m.db[i] : (sw.bins[b] * 0.55 + m.db[i] * 0.45);
+          if (sw.peakBins) sw.peakBins[b] = Math.max(sw.peakBins[b], m.db[i]);
+        }
       }
       const step = m.rate * keep;
       let next = sw.cur + step;
@@ -1343,7 +1356,7 @@
     const lo = Math.max(st.dev.minHz, loMHz * 1e6), hi = Math.min(st.dev.maxHz, hiMHz * 1e6);
     if (!(hi > lo)) return;
     st.scan = false;
-    st.sweep = { on: true, lo, hi, bins: new Float32Array(512).fill(-120), cur: 0, rows: 0, passes: 0, peak: st.sweep ? st.sweep.peak : false };
+    st.sweep = { on: true, lo, hi, bins: new Float32Array(512).fill(-120), peakBins: new Float32Array(512).fill(-120), cur: 0, rows: 0, passes: 0, peak: st.sweep ? st.sweep.peak : true };
     sweepTune(lo + st.rate * 0.4);
     addLog(`Looking Glass sweep ${mhz(lo)}-${mhz(hi)} MHz`);
     renderSpectrumTab();
@@ -1361,6 +1374,11 @@
     g.beginPath();
     for (let i = 0; i < b.length; i += 1) { const x = (i / (b.length - 1)) * W, y = H - Math.max(0, Math.min(1, (b[i] - mn + 3) / span)) * H; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
     g.strokeStyle = "#38bdf8"; g.lineWidth = 1.5; g.stroke();
+    if (sw.peak && sw.peakBins) {
+      g.beginPath();
+      for (let i = 0; i < sw.peakBins.length; i += 1) { const x = (i / (sw.peakBins.length - 1)) * W, y = H - Math.max(0, Math.min(1, (sw.peakBins[i] - mn + 3) / span)) * H; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+      g.strokeStyle = "rgba(250, 204, 21, 0.78)"; g.lineWidth = 1.25; g.stroke();
+    }
     if (sw.on) { const x = ((sw.cur - sw.lo) / (sw.hi - sw.lo)) * W; g.strokeStyle = "#fbbf24"; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
     const lab = st.wb.querySelector("[data-gsr-sweepscale]");
     if (lab) lab.innerHTML = `<span>${mhz(sw.lo)}</span><span>${sw.on ? "sweeping · pass " + (sw.passes + 1) : "stopped"}</span><span>${mhz(sw.hi)}</span>`;
@@ -1395,16 +1413,31 @@
     const sw = st.sweep, on = Boolean(sw && sw.on), dis = st.dev ? "" : "disabled";
     if (!pane.querySelector("[data-gsr-sweep]")) {
       pane.innerHTML =
-        `<h4 class="gsr-h">LOOKING GLASS SWEEP</h4>` +
-        `<div class="gsr-row gsr-wrap"><label class="gsr-mini">FROM <input class="gsr-input gsr-num" data-gsr-swlo value="88" inputmode="decimal" aria-label="Sweep start MHz"></label><label class="gsr-mini">TO <input class="gsr-input gsr-num" data-gsr-swhi value="108" inputmode="decimal" aria-label="Sweep end MHz"></label><span class="gsr-mini">MHz</span>` +
-        `<button type="button" class="gsr-btn" data-gsr="sweep" ${dis}></button><button type="button" class="gsr-btn" data-gsr="sweep-peak" aria-pressed="false">PEAK HOLD</button></div>` +
-        `<div class="gsr-chips">${[["FM", 88, 108], ["Air", 118, 137], ["2 m", 144, 148], ["Marine", 156, 163], ["70 cm", 420, 450], ["UHF TV", 470, 608], ["ISM 900", 902, 928], ["LTE 700", 729, 756]].map(([l, a, b]) => `<button type="button" class="gsr-chip" data-gsr-swpre="${a},${b}" ${dis}>${l}</button>`).join("")}</div>` +
-        `<div class="gsr-scope gsr-scope-sm"><canvas data-gsr-sweep width="1024" height="120" aria-label="Wideband sweep"></canvas><div class="gsr-scale" data-gsr-sweepscale></div></div>` +
+        `<h4 class="gsr-h">WIDEBAND HACKRF SWEEP (1 MHz–6 GHz)</h4>` +
+        `<div class="gsr-row gsr-wrap"><label class="gsr-mini">FROM <input class="gsr-input gsr-num" data-gsr-swlo value="136" inputmode="decimal" aria-label="Sweep start MHz"></label><label class="gsr-mini">TO <input class="gsr-input gsr-num" data-gsr-swhi value="174" inputmode="decimal" aria-label="Sweep end MHz"></label><span class="gsr-mini">MHz</span>` +
+        `<button type="button" class="gsr-btn" data-gsr="sweep" ${dis}></button><button type="button" class="gsr-btn" data-gsr="sweep-peak" aria-pressed="true">PEAK HOLD</button></div>` +
+        `<div class="gsr-chips">${[["FM 88-108", 88, 108], ["Air 108-137", 108, 137], ["VHF 136-174", 136, 174], ["UHF 400-512", 400, 512], ["700/800 PS 760-870", 760, 870], ["900 ISM 902-928", 902, 928], ["2.4 GHz", 2400, 2500], ["5.8 GHz FPV", 5645, 5945]].map(([l, a, b]) => `<button type="button" class="gsr-chip" data-gsr-swpre="${a},${b}" ${dis}>${l}</button>`).join("")}</div>` +
+        `<div class="gsr-scope gsr-scope-sm"><canvas data-gsr-sweep width="1024" height="130" style="cursor:crosshair" title="Click any spike to tune straight to that frequency" aria-label="Wideband sweep — click any spike to tune"></canvas><div class="gsr-scale" data-gsr-sweepscale></div></div>` +
         `<h4 class="gsr-h">ZERO-SPAN (SIGNAL LEVEL OVER TIME)</h4>` +
         `<div class="gsr-scope gsr-scope-sm"><canvas data-gsr-zspan width="1024" height="80" aria-label="Zero span level"></canvas></div>` +
         `<h4 class="gsr-h">SEARCH: ACTIVE CHANNELS</h4><div class="gsr-list" data-gsr-act></div>` +
         `<h4 class="gsr-h">BURSTS TO BITS (OOK / ISM)</h4><div class="gsr-list" data-gsr-bursts></div>` +
         `<p class="gsr-hint">Sweep steps the radio across the range and stitches the spectrum together (receive only). Search lists the strongest carriers in the current window; tap TUNE to listen.</p>`;
+    }
+    const swCan = pane.querySelector("[data-gsr-sweep]");
+    if (swCan && !swCan._gsrClickBound) {
+      swCan._gsrClickBound = true;
+      swCan.addEventListener("click", (ev) => {
+        const sw2 = st.sweep;
+        if (!sw2 || !(sw2.hi > sw2.lo)) return;
+        const r = swCan.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
+        const targetHz = Math.round(sw2.lo + frac * (sw2.hi - sw2.lo));
+        if (sw2.on) stopSweep();
+        tune(targetHz);
+        addLog("Sweep spike tuned: " + mhz(targetHz) + " MHz");
+        showTab("tuner");
+      });
     }
     const b = pane.querySelector('[data-gsr="sweep"]');
     b.textContent = on ? "STOP SWEEP" : "START SWEEP"; b.disabled = !st.dev; b.classList.toggle("gsr-warn", on);
@@ -1470,6 +1503,7 @@
       `<p class="gsr-hint">PROWL steps through a group and holds on any channel above the squelch (set squelch on the Tuner tab). HF bands need a HackRF or an upconverter.</p>` +
       `<h4 class="gsr-h">SATELLITE PASSES</h4><div class="gsr-list">${satHtml}</div>` +
       `<h4 class="gsr-h">FT8 / JS8 SPOTS</h4><div class="gsr-list">${spots.length ? tableHtml(["CALL", "MODE", "GRID", "SNR", "MESSAGE", "LAST"], spots.map((t) => `<tr><td>${esc(t.call)}</td><td>${esc(t.mode)}</td><td>${esc(t.grid)}</td><td>${esc(Number.isFinite(t.snr) ? t.snr : "")}</td><td class="gsr-msg">${esc(t.ftText)}</td><td>${esc(ago(t.seen))}</td></tr>`).join("")) : `<p class="gsr-empty">Tune an FT8 or JS8 dial frequency to collect spots. Spots with a grid square appear on LOCAL APRS STATIONS.</p>`}</div>`;
+    if (root.GsaSdrExtras) root.GsaSdrExtras.renderIn("voice");
   }
   const ATSC_CH = Array.from({ length: 23 }, (_, i) => [14 + i, 470e6 + i * 6e6 + 309441]);
   function renderTrains() {
@@ -1488,10 +1522,7 @@
       `<div class="gsr-row gsr-wrap"><button type="button" class="gsr-btn" data-gsr-tunehz="751000000" ${dis}>BAND 13 · 751</button><button type="button" class="gsr-btn" data-gsr-tunehz="739000000" ${dis}>BAND 12 · 739</button><button type="button" class="gsr-btn" data-gsr-tunehz="634500000" ${dis}>BAND 71 · 634.5</button><button type="button" class="gsr-btn" data-gsr-tunehz="881500000" ${dis}>BAND 5 · 881.5</button></div>` +
       `<div class="gsr-list">${cells ? tableHtml(["MHZ", "PSS ID", "MATCH", "SEEN", "LAST"], cells) : `<p class="gsr-empty">No LTE carriers found yet.</p>`}</div>` +
       `<div class="gsr-log">${alerts || '<p class="gsr-empty">No wireless emergency alerts heard. Alerts with an area appear on LTE ALERT AREAS.</p>'}</div>` +
-      `<h4 class="gsr-h">TV: ATSC CHANNELS</h4>` +
-      `<div class="gsr-row gsr-wrap"><button type="button" class="gsr-btn" data-gsr="tv-scan" aria-pressed="${st.scan && st.scanGroup === "tv" ? "true" : "false"}" ${dis}>${st.scan && st.scanGroup === "tv" ? "STOP TV SCAN" : "SCAN UHF TV 14-36"}</button></div>` +
-      `<div class="gsr-list">${tv ? tableHtml(["CH", "PILOT MHZ", "PILOT", "PLATEAU", "LAST"], tv) : `<p class="gsr-empty">Scan to find ATSC TV stations by their pilot tone.</p>`}</div>` +
-      `<p class="gsr-hint">EOT/HOT is decoded (BCH checked). LTE carriers are found by their primary sync signal, and alerts are read from broadcast frames. TV stations are found by their pilot, not demodulated. Receive only.</p>`;
+      `<p class="gsr-hint">EOT/HOT is decoded (BCH checked). LTE carriers are found by their primary sync signal, and alerts are read from broadcast frames. Digital TV (ATSC) now lives in the TV &amp; SATS tab. Receive only.</p>`;
   }
   // ------------------------------------------------------------------ WORLD FREQS tab (GS-225 / GS-227)
   // Worldwide & local scanner frequencies: cascading Country -> State/Region -> County/Location
@@ -2390,6 +2421,7 @@
       `<button type="button" class="gsr-btn" data-gsr="cap-save" ${c.bytes && !c.on ? "" : "disabled"}>SAVE .C8</button></div>` +
       `<dl class="nearby-facts gsr-facts"><dt>Status</dt><dd>${c.on ? "Recording" : c.bytes ? "Stopped, ready to save" : "Idle"}</dd><dt>Size</dt><dd>${(c.bytes / 1048576).toFixed(1)} MB of 256 MB</dd><dt>Length</dt><dd>${(c.secs || 0).toFixed(1)} s</dd><dt>Center</dt><dd>${st.dev ? mhz(st.center) + " MHz" : "—"}</dd><dt>Sample rate</dt><dd>${st.rate ? (st.rate / 1e6).toFixed(2) + " MS/s" : "—"}</dd></dl>` +
       `<p class="gsr-hint">Records raw IQ as signed 8-bit (.c8) in this browser's memory, then saves it to your device. Nothing is uploaded. Open it later in SDR software (for example as a HackRF capture).</p>`;
+    if (root.GsaSdrExtras) root.GsaSdrExtras.renderIn("capture");
   }
   function saveCapture(m) {
     if (!m.bytes) return;
@@ -3499,9 +3531,22 @@
     setGainPct: (p) => setGainPct(p),
     setAtscAmp: (on) => setAtscAmp(on),
     ampInfo: () => ({ supported: Boolean(st.dev && st.dev.kind === "hackrf" && st.dev.setAmp), on: st.dev && st.dev.kind === "hackrf" && !txBusy() ? Boolean(st.dev.amp) : st.rxAmp !== false, pref: st.rxAmp !== false, atscBand: atscBandNow(), bw: st.dev && st.dev.bw ? st.dev.bw : 0 }),
-    playAudio: (pcm, rate) => playAudio({ pcm, rate, open: true, decoded: true }),
+    playAudio: (pcm, rate, tg) => playAudio({ pcm, rate, open: true, decoded: true, tg: tg || "" }),
     decoderModeChanged,
     setMuted: (on) => setMuted(Boolean(on)),
+    log: (t) => addLog(t),
+  };
+
+  root.GsaSdrExtrasHost = {
+    workbench: () => st.wb,
+    showTab: (t) => showTab(t),
+    tune: (hz, mode) => { st.scan = false; return tune(hz, { mode: mode || undefined, quiet: true }); },
+    hasDevice: () => Boolean(st.dev),
+    isHackrf: () => isHackrf(),
+    radioInfo: () => ({ rate: st.rate || 2.4e6, center: st.center || 0, tuned: st.tuned || 0, mode: st.mode }),
+    setCtcss: (mode) => { st.ctcss = mode || "off"; config(); },
+    getCtcss: () => st.ctcss || "off",
+    receiver: () => receiver(),
     log: (t) => addLog(t),
   };
 
