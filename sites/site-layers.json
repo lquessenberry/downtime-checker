@@ -1,14 +1,69 @@
 {
   "globalbiblehistory": [
     {
-      "group": "history-archaeology",
+      "group": "bible-era-1",
+      "name": "Patriarchs (Abraham, Isaac, Jacob & Joseph)",
+      "attrs": "data-xl-toggle=be-patriarchs data-xl-sub=Patriarchs & Egypt"
+    },
+    {
+      "group": "bible-era-2",
       "name": "Exodus Route: Traditional Sites",
-      "attrs": "data-xl-toggle=cp-exodus-route-traditional-sites data-xl-sub=Migration & Human History"
+      "attrs": "data-xl-toggle=cp-exodus-route-traditional-sites data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
+      "name": "Joshua's Campaigns & 12 Spies",
+      "attrs": "data-xl-toggle=be-joshua data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
+      "name": "Twelve Tribes & Cities of Refuge",
+      "attrs": "data-xl-toggle=be-tribes data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
+      "name": "Judges (Gideon, Deborah, Ehud, Jephthah, Samson)",
+      "attrs": "data-xl-toggle=be-judges data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
+      "name": "Ruth & Samuel",
+      "attrs": "data-xl-toggle=be-ruth-samuel data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-3",
+      "name": "Kings Saul, David & Solomon",
+      "attrs": "data-xl-toggle=be-kings data-xl-sub=United Kingdom"
+    },
+    {
+      "group": "bible-era-4",
+      "name": "Elijah, Elisha & Prophets",
+      "attrs": "data-xl-toggle=be-prophets data-xl-sub=Divided Kingdom & Exile"
+    },
+    {
+      "group": "bible-era-4",
+      "name": "Divided Kingdom & Exiles",
+      "attrs": "data-xl-toggle=be-exile data-xl-sub=Divided Kingdom & Exile"
     },
     {
       "group": "biblical-footsteps",
       "name": "Jesus",
       "attrs": "data-xl-toggle=bf-jesus data-xl-sub=Biblical Footsteps"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "Peter & Early Apostles",
+      "attrs": "data-xl-toggle=be-apostles data-xl-sub=Early Church & Revelation"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "Paul's Missionary Journeys",
+      "attrs": "data-xl-toggle=be-paul data-xl-sub=Early Church & Revelation"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "7 Churches of Revelation",
+      "attrs": "data-xl-toggle=be-churches data-xl-sub=Early Church & Revelation"
     }
   ],
   "globalbigfootsightings": [

@@ -53,6 +53,10 @@ BIBLE_CLEAN_SITES = {"globalbiblehistory"}
 # layer (sites/bible-footsteps/). globalstatus/ and every other site are untouched.
 BIBLE_FOOTSTEPS_SITES = {"globalbiblehistory"}
 BIBLE_FOOTSTEPS_DIR = os.path.join(OUT, "bible-footsteps")
+# globalbiblehistory only (Will, Dec 24 2026, 9:59 AM CT): dated Biblical era categories with the
+# remaining Old and New Testament map layers (sites/bible-eras/). globalstatus/ and every other site are untouched.
+BIBLE_ERAS_SITES = {"globalbiblehistory"}
+BIBLE_ERAS_DIR = os.path.join(OUT, "bible-eras")
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -232,6 +236,8 @@ def build_layers(site, layers):
         drop_bible_grid_and_feed(dest)
     if folder in BIBLE_FOOTSTEPS_SITES:
         add_bible_footsteps(site, dest)
+    if folder in BIBLE_ERAS_SITES:
+        add_bible_eras(site, dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -450,6 +456,43 @@ def add_bible_footsteps(site, dest):
          '    { id: "history", group: "group-history-archaeology",',
          "biblical footsteps category"),
     ])
+
+
+def add_bible_eras(site, dest):
+    """Dated Biblical era categories and layers, globalbiblehistory only (sites/bible-eras/). The script
+    loads after biblical-footsteps.js and before extra-layers.js, moves the Exodus layer into the
+    1500-1050 BC category, and puts the six date categories in chronological order in the Layers menu.
+    No links anywhere."""
+    v = site["v"]
+    for name in ("bible-eras.js", "bible-eras.css"):
+        shutil.copyfile(os.path.join(BIBLE_ERAS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-eras.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible eras script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-eras.css?v=%s" />\n</head>' % v, "bible eras css"),
+    ])
+    col = 'view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "biblical-footsteps", group: "group-biblical-footsteps",',
+         '    { id: "bible-era-1", group: "group-bible-era-1", title: "2100\u20131500 BC \u00b7 Patriarchs & Egypt", sub: "Abraham, Isaac, Jacob and Joseph, c. 2100\u20131500 BC", ' + col +
+         '    { id: "bible-era-2", group: "group-bible-era-2", title: "1500\u20131050 BC \u00b7 Exodus, Conquest & Judges", sub: "The Exodus, Joshua\'s conquest, the twelve tribes, the Judges, Ruth and Samuel", ' + col +
+         '    { id: "bible-era-3", group: "group-bible-era-3", title: "1050\u2013930 BC \u00b7 United Kingdom", sub: "Kings Saul, David and Solomon", ' + col +
+         '    { id: "bible-era-4", group: "group-bible-era-4", title: "930\u2013586 BC \u00b7 Divided Kingdom & Exile", sub: "Elijah and Elisha, the divided kingdom, Assyrian and Babylonian invasions", ' + col +
+         '    { id: "biblical-footsteps", group: "group-biblical-footsteps",',
+         "bible era categories before Jesus"),
+    ])
+    # Early Church category right after the Life of Jesus category.
+    path = os.path.join(dest, "welcome.js")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    a = text.find('    { id: "biblical-footsteps", group: "group-biblical-footsteps",')
+    b = text.find("\n", a) + 1
+    if a < 0 or b <= 0:
+        raise SystemExit("missing Life of Jesus category")
+    text = text[:b] + '    { id: "bible-era-6", group: "group-bible-era-6", title: "AD 30 \u2013 AD 100 \u00b7 Early Church & Revelation", sub: "Peter and the apostles, Paul\'s missionary journeys, the seven churches of Revelation", ' + col + text[b:]
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
 
 
 def add_splash(site, dest):
