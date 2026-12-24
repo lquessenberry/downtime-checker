@@ -271,7 +271,8 @@
         const h = host();
         st.audioFrames = (st.audioFrames || 0) + 1;
         if (st.activeMode === "trunked") { st.trunkAudioAt = Date.now(); st.trunkAudioCount += 1; }
-        if (h && h.playAudio && m.pcm) h.playAudio(m.pcm, m.rate || 48000);
+        const activeTg = st.activeMode === "trunked" && st.trunkSnap && st.trunkSnap.active ? (st.trunkSnap.active.tg || st.trunkSnap.active.id || "") : "";
+        if (h && h.playAudio && m.pcm) h.playAudio(m.pcm, m.rate || 48000, activeTg ? String(activeTg) : "");
         break;
       }
       case "fleetVu":
@@ -577,25 +578,29 @@
     }
   }
 
-  function startAtscScan() {
-    if (st.atscScanning) { stopAtscScan(); return; }
+  function startAtscScan(priorityChs) {
+    if (st.atscScanning) { stopAtscScan(); if (!Array.isArray(priorityChs) || !priorityChs.length) return; }
+    const priSet = new Set((Array.isArray(priorityChs) ? priorityChs : []).map(Number).filter((x) => x >= 2 && x <= 36));
+    const scanOrder = priSet.size
+      ? ATSC_CHANNELS.filter((c) => priSet.has(c.ch)).concat(ATSC_CHANNELS.filter((c) => !priSet.has(c.ch)))
+      : ATSC_CHANNELS;
     st.atscScanning = true;
     st.atscScanIdx = -1;
     st.atscScanRunId += 1;
     const runId = st.atscScanRunId;
-    st.atscScanNote = "Starting US ATSC scan (RF Ch 2–36)…";
+    st.atscScanNote = priSet.size ? "Scanning " + priSet.size + " local tower channel(s) first, then RF Ch 2–36…" : "Starting US ATSC scan (RF Ch 2–36)…";
     ensureWorker();
     const step = async () => {
       if (!st.atscScanning || st.atscScanRunId !== runId) return;
       st.atscScanIdx += 1;
-      if (st.atscScanIdx >= ATSC_CHANNELS.length) {
+      if (st.atscScanIdx >= scanOrder.length) {
         st.atscScanning = false;
         st.atscScanNote = "Scan complete · " + st.atscFound.length + " channel" + (st.atscFound.length === 1 ? "" : "s") + " found.";
         renderAll();
         return;
       }
-      const c = ATSC_CHANNELS[st.atscScanIdx];
-      st.atscScanNote = "Scanning RF Ch " + c.ch + " (" + (c.center / 1e6).toFixed(1) + " MHz · " + c.band + ") · " + (st.atscScanIdx + 1) + "/" + ATSC_CHANNELS.length;
+      const c = scanOrder[st.atscScanIdx];
+      st.atscScanNote = "Scanning RF Ch " + c.ch + " (" + (c.center / 1e6).toFixed(1) + " MHz · " + c.band + ") · " + (st.atscScanIdx + 1) + "/" + scanOrder.length;
       await tuneAtscChannel(c.ch, true);
       if (!st.atscScanning || st.atscScanRunId !== runId) return;
       const h = host();
@@ -1247,7 +1252,10 @@
         subBtns +
         '<div class="gsr-dec-subhead"><span>FOUND CHANNELS (' + st.atscFound.length + ')</span>' + (st.atscFound.length ? '<button type="button" class="gsr-btn gsr-xs" data-mayhem="tv-clear-found">CLEAR SAVED</button>' : "") + "</div>" +
         foundHtml +
+        '<div data-gsr-local-tv></div>' +
         '<p class="gsr-hint">Full 6 MHz ATSC 8-VSB demodulation, PSIP guide, and live MPEG-2 I-frame pictures require HackRF (8 MS/s). ' + (hasDev && !isHr ? "RTL-SDR (2.4 MS/s) detects ATSC pilot carriers." : "Frames refresh automatically in the browser worker as MPEG-2 intra-pictures arrive.") + "</p>";
+    } else if (st.tvSatSub === "fpv") {
+      body = '<div data-gsr-fpv-pane></div>';
     } else {
       const presetsHtml = SAT_PRESETS.map((p) =>
         '<button type="button" class="gsr-btn gsr-xs' + (st.satPreset === p.id ? " gsr-primary" : "") + '" data-mayhem="sat-preset" data-id="' + esc(p.id) + '">' + esc(p.name) + " · " + esc(p.mode.toUpperCase()) + "</button>"
@@ -1286,12 +1294,14 @@
         '<div class="gsr-subtabs">' +
           '<button type="button" class="gsr-btn gsr-xs' + (st.tvSatSub === "tv" ? " gsr-primary" : "") + '" data-mayhem="sub-tv">DIGITAL TV (ATSC)</button>' +
           '<button type="button" class="gsr-btn gsr-xs' + (st.tvSatSub === "sat" ? " gsr-primary" : "") + '" data-mayhem="sub-sat">SATELLITES (APT · LRPT · SSTV)</button>' +
+          '<button type="button" class="gsr-btn gsr-xs' + (st.tvSatSub === "fpv" ? " gsr-primary" : "") + '" data-mayhem="sub-fpv">ANALOG VIDEO / FPV</button>' +
         "</div>" +
         body +
       "</div>";
 
     if (st.tvSatSub === "tv" && st.atscLastStill) drawAtscStill(st.atscLastStill);
-    if (st.tvSatSub === "tv") updateAtscMetersDom();
+    if (st.tvSatSub === "tv") { updateAtscMetersDom(); if (root.GsaSdrExtras) root.GsaSdrExtras.renderLocalTvHelper(pane.querySelector("[data-gsr-local-tv]")); }
+    if (st.tvSatSub === "fpv" && root.GsaSdrExtras) root.GsaSdrExtras.renderFpvPane(pane.querySelector("[data-gsr-fpv-pane]"));
     if (st.tvSatSub === "sat") blitSatToDom();
   }
 
@@ -1375,6 +1385,9 @@
       renderTvSats();
     } else if (act === "sub-sat") {
       st.tvSatSub = "sat";
+      renderTvSats();
+    } else if (act === "sub-fpv") {
+      st.tvSatSub = "fpv";
       renderTvSats();
     } else if (act === "tv-toggle") {
       if (st.atscRunning && !st.atscScanning) stopAtsc();
@@ -1487,6 +1500,9 @@
     trunkRunning: () => Boolean(st.trunkRunning),
     activeTrunked: () => st.activeMode === "trunked",
     openTvPopup,
+    startAtscScan,
+    tuneAtscChannel,
+    stopAll: () => { if (st.trunkRunning) stopTrunked(); if (st.atscScanning) stopAtscScan(); if (st.atscRunning) stopAtsc(); if (st.satRunning) stopSat(); },
     isActive,
     onSamples,
     onMuteChange,
