@@ -68,6 +68,13 @@ function gsa_http_routes()
     if ($path === '/api/gdelt-news' && $method === 'GET') {
         gsa_gn_route();
     }
+    // LIVE RF FEEDS & TERRAIN ELEVATION (api/rf-feeds.php, GS-248)
+    if (($path === '/api/rf-feeds.php' || $path === '/api/rf-feeds') && $method === 'GET') {
+        if (!defined('GSA_RF_FEEDS_INCLUDED')) define('GSA_RF_FEEDS_INCLUDED', true);
+        require_once $root . '/api/rf-feeds.php';
+        gsa_rf_feeds_handle();
+        exit;
+    }
     // LIVE CAMS (live-cams.php): public camera lists, cached, plus the snapshot helper.
     if (strncmp($path, '/api/live-cams/', 15) === 0) {
         gsa_lc_routes($path, $method);
