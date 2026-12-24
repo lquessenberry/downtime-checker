@@ -617,6 +617,177 @@
     ]
   });
 
+  // ================================================================== GS-254 NEW LAYERS
+  // Four added layers (Will, Dec 24 2026): Sodom & Gomorrah and Shur & Havilah (Patriarchs & Egypt),
+  // Ancient Jerusalem 3D City Layout (Life of Jesus), and Peoples Present at Pentecost (Early Church).
+  L({
+    key: "be-sodom", name: "Sodom, Gomorrah & Cities of the Plain", group: "bible-era-1", color: "#ff7f50",
+    desc: "The cities of the plain destroyed in the days of Abraham and Lot. Pins mark the main proposed northern Dead Sea site (Tall el-Hammam), the main proposed southern Dead Sea sites (Bab edh-Dhra and Numeira), Zoar where Lot took refuge, and Hebron where Abraham pleaded for the cities. A route line traces Lot's flight from Sodom to Zoar. Each pin card gives the approximate date, the historical and archaeological notes, and the Scripture references.",
+    credit: "The location of Sodom is debated; both the northern and southern Dead Sea proposals are shown. Date follows the traditional chronology of Genesis.",
+    pins: [
+      P("Tall el-Hammam (northern proposal)", 31.8400, 35.6740, "Northeast of the Dead Sea, Jordan Valley (Jordan)", [
+        E(-2067, -2067, "c. 2067 BC", "A large Bronze Age city on the plain northeast of the Dead Sea. Many researchers who place the cities of the plain north of the Dead Sea identify this site with Sodom, pointing to its size, its sudden fiery destruction, and the centuries it lay abandoned afterward.", "Genesis 13:10-12; Genesis 19:24-28"),
+        E(-2067, -2067, "c. 2067 BC", "From the hills between Bethel and Ai, Lot looked out over the plain of the Jordan, well watered like the garden of the LORD, and chose it for himself.", "Genesis 13:10-11")]),
+      P("Bab edh-Dhra (southern proposal)", 31.2530, 35.5210, "Southeast shore of the Dead Sea (Jordan)", [
+        E(-2067, -2067, "c. 2067 BC", "A fortified Early Bronze Age town east of the southern Dead Sea. The older and more common view places Sodom in this southern region, noting the town's destruction by fire and the nearby bitumen and salt of the Dead Sea basin.", "Genesis 14:2-3, 10; Genesis 19:24-25")]),
+      P("Numeira (southern proposal)", 31.1380, 35.5230, "Southeast of the Dead Sea (Jordan)", [
+        E(-2067, -2067, "c. 2067 BC", "A smaller Early Bronze Age settlement south of Bab edh-Dhra that was also burned and abandoned. Supporters of the southern view often link it with Gomorrah, one of the cities destroyed with Sodom.", "Genesis 19:24-25, 28-29; Deuteronomy 29:23")]),
+      P("Zoar", 31.0500, 35.4900, "South end of the Dead Sea (near modern Safi, Jordan)", [
+        E(-2067, -2067, "c. 2067 BC", "The small city Lot asked to flee to, saying it was near. It was spared for his sake, and its name means small. Lot reached Zoar as the sun rose over the land.", "Genesis 19:18-23"),
+        E(-2067, -2067, "c. 2067 BC", "Later, afraid to stay in Zoar, Lot went up into the hills and lived in a cave with his two daughters.", "Genesis 19:30")]),
+      P("Hebron (Abraham intercedes)", 31.5242, 35.1107, "Hill country of Judah, by the oaks of Mamre", [
+        E(-2067, -2067, "c. 2067 BC", "The LORD told Abraham that the outcry against Sodom and Gomorrah was great. Abraham stood before the LORD and pleaded for the city, asking whether the Judge of all the earth would sweep away the righteous with the wicked, down to ten righteous people.", "Genesis 18:16-33"),
+        E(-2067, -2067, "c. 2067 BC", "Early the next morning Abraham returned to the place where he had stood and saw dense smoke rising from the land of the plain like smoke from a furnace.", "Genesis 19:27-28")]),
+      P("Valley of Siddim (battle of the kings)", 31.1900, 35.4700, "Dead Sea region", [
+        E(-2085, -2085, "c. 2085 BC", "Four eastern kings led by Chedorlaomer defeated the kings of Sodom, Gomorrah and three neighboring cities in the Valley of Siddim and carried off Lot and his goods. Abram pursued them and rescued Lot.", "Genesis 14:1-16")]),
+      P("Lot's flight from Sodom", 31.2100, 35.5600, "Hills east of the Dead Sea", [
+        E(-2067, -2067, "c. 2067 BC", "As dawn broke, the two angels urged Lot to hurry, took him, his wife and his two daughters by the hand, and led them out of the city. They told him to flee to the hills and not look back. Lot's wife looked back and became a pillar of salt.", "Genesis 19:15-17, 26")])
+    ],
+    routes: [
+      { name: "Lot's flight: southern Sodom proposal to Zoar", color: "#ff7f50", stops: ["Bab edh-Dhra (southern proposal)", "Lot's flight from Sodom", "Zoar"] },
+      { name: "Lot's flight: northern Sodom proposal to Zoar", color: "#ffd166", stops: ["Tall el-Hammam (northern proposal)", "Zoar"] },
+      { name: "Abraham looks on from Hebron", color: "#9fd48a", stops: ["Hebron (Abraham intercedes)", "Bab edh-Dhra (southern proposal)"] }
+    ]
+  });
+
+  L({
+    key: "be-shur-havilah", name: "Shur & Havilah", group: "bible-era-1", color: "#c2b280",
+    desc: "Two wilderness regions that mark the edges of the lands of the patriarchs and early Israel. The Wilderness of Shur lies on the border between Egypt and the Negev; Havilah lies farther east and south toward Arabia and marks the far end of Ishmaelite and Amalekite territory. Pins mark Beer-lahai-roi where the angel met Hagar, Abraham near Gerar and Shur, Israel entering the Wilderness of Shur after crossing the Red Sea, and the land from Havilah to Shur where Saul struck the Amalekites. Each pin card gives the approximate date, what happened there, and the Scripture references.",
+    credit: "The exact extent of Shur and Havilah is uncertain; pins show the regions generally proposed. Dates follow the traditional chronology.",
+    pins: [
+      P("Beer-lahai-roi (Hagar and the angel)", 30.7200, 34.4500, "Between Kadesh and Bered, Negev wilderness", [
+        E(-2080, -2080, "c. 2080 BC", "Hagar fled from Sarai into the wilderness, and the angel of the LORD found her by a spring on the way to Shur. He told her to return and promised that her son Ishmael would have descendants too many to count. She named the LORD the God who sees her, and the well was called Beer-lahai-roi.", "Genesis 16:6-14"),
+        E(-2026, -2006, "c. 2026–2006 BC", "Isaac lived near Beer-lahai-roi, and it was here that Rebekah first saw him walking in the field as she arrived from Haran.", "Genesis 24:62; Genesis 25:11")]),
+      P("Gerar", 31.3800, 34.6060, "Western Negev, near the edge of the Wilderness of Shur", [
+        E(-2066, -2066, "c. 2066 BC", "After the destruction of Sodom, Abraham traveled toward the Negev and lived between Kadesh and Shur, staying for a time in Gerar, where Abimelech was king.", "Genesis 20:1-2"),
+        E(-2026, -2006, "c. 2026–2006 BC", "During a famine Isaac settled in Gerar, and the LORD blessed him so that he became very wealthy, until the Philistines envied him.", "Genesis 26:1-14")]),
+      P("Wilderness of Shur", 30.6500, 33.3500, "Northwest Sinai, on the road toward Egypt", [
+        E(-2080, -2080, "c. 2080 BC", "The angel found Hagar by the spring on the way to Shur, the wilderness lying between Canaan and Egypt.", "Genesis 16:7"),
+        E(-1446, -1446, "c. 1446 BC", "After crossing the Red Sea, the Israelites went into the Wilderness of Shur and traveled three days without finding water.", "Exodus 15:22")]),
+      P("Marah", 30.2000, 33.0500, "Wilderness of Shur, Sinai", [
+        E(-1446, -1446, "c. 1446 BC", "At Marah the people found water but could not drink it because it was bitter. When they grumbled, Moses cried out to the LORD, who showed him a piece of wood; he threw it into the water and it became sweet.", "Exodus 15:23-26")]),
+      P("Havilah", 27.5000, 40.0000, "Northern Arabian Peninsula", [
+        E(-2080, -1800, "c. 2080–1800 BC", "Havilah is named among the lands watered by the rivers flowing from Eden, a land known for fine gold, aromatic resin and onyx.", "Genesis 2:11-12"),
+        E(-1900, -1800, "c. 1900–1800 BC", "Ishmael's descendants settled from Havilah to Shur, near the border of Egypt, on the way toward Assyria.", "Genesis 25:18")]),
+      P("Amalekite territory (Saul's campaign)", 30.3000, 34.9000, "Negev and northern Sinai wilderness", [
+        E(-1025, -1025, "c. 1025 BC", "Samuel sent Saul to carry out judgment on the Amalekites. Saul gathered the army at Telaim and attacked Amalek from Havilah all the way to Shur, east of Egypt.", "1 Samuel 15:1-7")]),
+      P("Telaim", 31.2200, 35.0200, "Southern Judah / Negev", [
+        E(-1025, -1025, "c. 1025 BC", "Saul summoned the fighting men and counted them at Telaim: two hundred thousand foot soldiers and ten thousand men of Judah.", "1 Samuel 15:4")])
+    ],
+    routes: [
+      { name: "Hagar on the way to Shur", color: "#ffd166", stops: ["Hebron-area", "Beer-lahai-roi (Hagar and the angel)", "Wilderness of Shur"], via: { "Hebron-area": [31.5242, 35.1107] } },
+      { name: "Israel after the Red Sea: Shur to Marah", color: "#7fd1ff", stops: ["Wilderness of Shur", "Marah"] },
+      { name: "Ishmaelite land and Saul's campaign: Havilah to Shur", color: "#c2b280", stops: ["Havilah", "Amalekite territory (Saul's campaign)", "Wilderness of Shur"] }
+    ]
+  });
+
+  L({
+    key: "be-jerusalem-3d", name: "Ancient Jerusalem 3D City Layout", group: "biblical-footsteps", color: "#f6d365",
+    flyMinRange: 6000,
+    desc: "Historical landmarks of ancient Jerusalem laid over the 3D terrain, with a subtle outline of the Old City walls. Pins mark the Temple Mount and Herod's Temple, the City of David, the Antonia Fortress, the Pools of Siloam and Bethesda, the Garden of Gethsemane, Golgotha, the Upper Room on Mount Zion, the Kidron Valley and the Mount of Olives. Each pin card gives the landmark's historical dates, its key Old Testament and Gospel events, and the Scripture references. Tilt the globe to see the landmarks on the terrain.",
+    credit: "Landmark positions follow the generally accepted locations in Jerusalem; some identifications, such as Golgotha and the Upper Room, are traditional.",
+    pins: [
+      P("Temple Mount (Herod's Temple)", 31.7780, 35.2354, "Jerusalem, eastern hill", [
+        E(-960, -960, "c. 960 BC", "Solomon built the first Temple on Mount Moriah, where the LORD had appeared to David at the threshing floor of Araunah.", "2 Chronicles 3:1; 1 Kings 6:1, 37-38"),
+        E(-586, -586, "586 BC", "Nebuchadnezzar's army burned the Temple and broke down the walls of Jerusalem.", "2 Kings 25:8-10"),
+        E(-20, -20, "c. 20 BC", "Herod the Great began rebuilding and greatly enlarging the Temple and its platform, a work still going on in Jesus' day.", "John 2:20"),
+        E(-5, -5, "c. 5 BC", "The angel Gabriel appeared to the priest Zechariah at the altar of incense and announced the birth of John.", "Luke 1:5-20"),
+        E(30, 33, "c. AD 30–33", "Jesus taught in the Temple courts, drove out the money changers, and foretold that not one stone of the Temple would be left on another.", "Luke 19:47; John 2:14-16; Matthew 24:1-2")]),
+      P("City of David", 31.7735, 35.2353, "Jerusalem, ridge south of the Temple Mount", [
+        E(-1003, -1003, "c. 1003 BC", "David captured the fortress of Zion from the Jebusites and made it his city, calling it the City of David.", "2 Samuel 5:6-9"),
+        E(-701, -701, "c. 701 BC", "Hezekiah built a pool and a tunnel to bring the water of the Gihon spring inside the city when Assyria threatened Jerusalem.", "2 Kings 20:20; 2 Chronicles 32:30"),
+        E(-5, -5, "c. 5 BC", "The angel announced to the shepherds that a Savior, Christ the Lord, had been born in the city of David.", "Luke 2:8-11")]),
+      P("Antonia Fortress", 31.7808, 35.2340, "Jerusalem, northwest corner of the Temple Mount", [
+        E(-37, -4, "c. 37–4 BC", "Herod the Great built the fortress at the northwest corner of the Temple Mount and named it Antonia after Mark Antony. Roman troops were stationed there.", "Acts 21:31-35"),
+        E(57, 57, "c. AD 57", "Roman soldiers carried Paul up the steps of the barracks to rescue him from the crowd, and from the steps he asked to speak to the people.", "Acts 21:34-40")]),
+      P("Pool of Siloam", 31.7705, 35.2350, "Jerusalem, southern end of the City of David", [
+        E(-701, -701, "c. 701 BC", "The pool received water from the Gihon spring through Hezekiah's tunnel.", "2 Kings 20:20; Isaiah 22:11"),
+        E(30, 33, "c. AD 30–33", "Jesus put mud on the eyes of a man born blind and told him to wash in the Pool of Siloam. He went, washed, and came back seeing.", "John 9:1-11")]),
+      P("Pool of Bethesda", 31.7814, 35.2362, "Jerusalem, north of the Temple Mount", [
+        E(30, 33, "c. AD 30–33", "Beside the pool with five colonnades, where many sick people lay, Jesus told a man who had been disabled for thirty-eight years to get up, pick up his mat and walk, and the man was healed at once.", "John 5:1-9")]),
+      P("Garden of Gethsemane", 31.7794, 35.2397, "Jerusalem, foot of the Mount of Olives", [
+        E(33, 33, "c. AD 33", "After the Last Supper Jesus went with his disciples to Gethsemane, an olive grove across the Kidron Valley, and prayed in agony while his disciples slept. Judas arrived with a crowd and betrayed him with a kiss.", "Matthew 26:36-50; John 18:1-3")]),
+      P("Golgotha (Calvary)", 31.7784, 35.2296, "Jerusalem, outside the city wall (traditional site)", [
+        E(33, 33, "c. AD 33", "Jesus was led to the place called Golgotha, which means Place of the Skull, and crucified there between two criminals.", "Matthew 27:33-35; John 19:17-18"),
+        E(33, 33, "c. AD 33", "Near the place of crucifixion was a garden with a new tomb, where Joseph of Arimathea and Nicodemus laid Jesus' body.", "John 19:41-42")]),
+      P("Upper Room (Mount Zion)", 31.7717, 35.2290, "Jerusalem, southwestern hill (traditional site)", [
+        E(33, 33, "c. AD 33", "Jesus sent Peter and John to prepare the Passover in a large upper room, and there he shared the Last Supper with the twelve and instituted the Lord's Supper.", "Luke 22:7-20"),
+        E(33, 33, "c. AD 33", "After the ascension the apostles stayed in an upstairs room, devoting themselves to prayer, and on the day of Pentecost they were all together in one place.", "Acts 1:13-14; Acts 2:1-4")]),
+      P("Kidron Valley", 31.7745, 35.2382, "Jerusalem, between the city and the Mount of Olives", [
+        E(-970, -970, "c. 970 BC", "David crossed the Kidron Valley weeping as he fled from Absalom.", "2 Samuel 15:23"),
+        E(-620, -620, "c. 620 BC", "King Josiah burned the Asherah pole from the Temple in the Kidron Valley during his reforms.", "2 Kings 23:6"),
+        E(33, 33, "c. AD 33", "After the Last Supper Jesus crossed the Kidron Valley with his disciples to the garden on the other side.", "John 18:1")]),
+      P("Mount of Olives", 31.7780, 35.2445, "Jerusalem, east of the Kidron Valley", [
+        E(30, 33, "c. AD 30–33", "Jesus often went out to the Mount of Olives and taught his disciples there about the end of the age.", "Luke 21:37; Matthew 24:3"),
+        E(33, 33, "c. AD 33", "Jesus rode into Jerusalem from the Mount of Olives as the crowds spread their cloaks on the road, and later he wept over the city.", "Luke 19:29-41"),
+        E(33, 33, "c. AD 33", "After his resurrection Jesus led his disciples out to the vicinity of Bethany on the Mount of Olives and was taken up into heaven.", "Luke 24:50-51; Acts 1:9-12")])
+    ],
+    routes: [
+      { name: "Old City walls of Jerusalem (outline)", color: "#f6d365", loop: true,
+        stops: ["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8", "w9", "w10", "w11", "w12"],
+        via: { w1: [31.78340, 35.22980], w2: [31.78330, 35.23380], w3: [31.78130, 35.23720], w4: [31.77940, 35.23820],
+          w5: [31.77690, 35.23740], w6: [31.77470, 35.23680], w7: [31.77270, 35.23430], w8: [31.77160, 35.23190],
+          w9: [31.77220, 35.22930], w10: [31.77430, 35.22730], w11: [31.77680, 35.22750], w12: [31.78050, 35.22860] } }
+    ]
+  });
+
+  L({
+    key: "be-pentecost", name: "Peoples Present at Pentecost (Acts 2)", group: "bible-era-6", color: "#ff9f43",
+    desc: "The nations and regions named in Acts 2:9-11, whose Jewish pilgrims and converts were in Jerusalem for Pentecost and heard the apostles speaking in their own languages. Pins mark all fifteen: Parthia, Media, Elam, Mesopotamia, Judea, Cappadocia, Pontus, Asia, Phrygia, Pamphylia, Egypt, Libya near Cyrene, Rome, Crete and Arabia, plus Jerusalem where they had gathered. Route lines run from each homeland to Jerusalem. Each pin card gives the date, who came from there, and the Scripture reference.",
+    credit: "Pentecost is dated to AD 30 or AD 33 depending on the year of the crucifixion. Pins mark a representative place within each ancient region.",
+    pins: [
+      P("Parthia", 36.4000, 59.0000, "Parthian Empire, northeast Iran", [
+        E(30, 33, "AD 30 / 33", "Parthians, from the empire east of Mesopotamia, were among the devout Jews in Jerusalem who heard the apostles declaring the wonders of God in their own language.", "Acts 2:5, 9-11")]),
+      P("Media", 34.8000, 48.5100, "Media, western Iran (Ecbatana)", [
+        E(30, 33, "AD 30 / 33", "Medes, from the highlands of western Iran, were in the crowd at Pentecost and heard the Galilean disciples speaking in their own tongue.", "Acts 2:7-9")]),
+      P("Elam", 32.1900, 48.2600, "Elam, southwest Iran (Susa)", [
+        E(30, 33, "AD 30 / 33", "Elamites, from the land around Susa east of the Tigris, were among those amazed to hear their own language spoken by the apostles.", "Acts 2:7-9")]),
+      P("Mesopotamia", 32.5400, 44.4200, "Between the Tigris and Euphrates (Babylon)", [
+        E(30, 33, "AD 30 / 33", "Residents of Mesopotamia, where many Jewish families had lived since the Babylonian exile, were in Jerusalem for the feast and heard the message in their own language.", "Acts 2:5, 9")]),
+      P("Judea", 31.7050, 35.2030, "Judea (shown near Bethlehem)", [
+        E(30, 33, "AD 30 / 33", "Residents of Judea were listed among the peoples who heard the wonders of God in their own language.", "Acts 2:9-11")]),
+      P("Cappadocia", 38.7200, 35.4900, "Central Asia Minor (Caesarea Mazaca)", [
+        E(30, 33, "AD 30 / 33", "People from Cappadocia, the highland region of central Asia Minor, were in Jerusalem and heard the apostles speak in their own language.", "Acts 2:9")]),
+      P("Pontus", 41.2900, 36.3300, "Southern Black Sea coast (Amisus)", [
+        E(30, 33, "AD 30 / 33", "People from Pontus, along the southern shore of the Black Sea, were among the devout Jews gathered in Jerusalem at Pentecost.", "Acts 2:5, 9")]),
+      P("Asia", 37.9410, 27.3410, "Roman province of Asia, western Asia Minor (Ephesus)", [
+        E(30, 33, "AD 30 / 33", "People from Asia, the Roman province in western Asia Minor with Ephesus as its leading city, were present and heard the message in their own tongue.", "Acts 2:9")]),
+      P("Phrygia", 38.7500, 30.5500, "Central-western Asia Minor", [
+        E(30, 33, "AD 30 / 33", "People from Phrygia, inland in western Asia Minor, were among the crowd that heard the apostles in their own language.", "Acts 2:9-10")]),
+      P("Pamphylia", 36.9600, 30.8500, "Southern coast of Asia Minor (Perga)", [
+        E(30, 33, "AD 30 / 33", "People from Pamphylia, on the southern coast of Asia Minor, were in Jerusalem for Pentecost and heard the wonders of God.", "Acts 2:10-11")]),
+      P("Egypt", 31.2000, 29.9200, "Nile Delta and Alexandria", [
+        E(30, 33, "AD 30 / 33", "People from Egypt, where a large Jewish community lived in Alexandria, were among those who heard the apostles in their own language.", "Acts 2:10")]),
+      P("Libya near Cyrene", 32.8200, 21.8600, "Cyrenaica, North Africa (Cyrene)", [
+        E(30, 33, "AD 30 / 33", "People from the parts of Libya near Cyrene, in North Africa west of Egypt, were in Jerusalem and heard the message in their own tongue.", "Acts 2:10")]),
+      P("Rome", 41.8900, 12.4900, "Italy", [
+        E(30, 33, "AD 30 / 33", "Visitors from Rome, both Jews and converts to Judaism, were in Jerusalem and heard the apostles declaring the wonders of God.", "Acts 2:10-11")]),
+      P("Crete", 35.3000, 25.1600, "Island of Crete", [
+        E(30, 33, "AD 30 / 33", "Cretans, from the island of Crete in the Mediterranean, were named among those who heard the apostles in their own language.", "Acts 2:11")]),
+      P("Arabia", 30.3300, 35.4400, "Nabataean Arabia (Petra)", [
+        E(30, 33, "AD 30 / 33", "Arabs, from the Nabataean kingdom southeast of Judea, were among those who heard the apostles declaring the wonders of God in their own language.", "Acts 2:11")]),
+      P("Jerusalem (Pentecost gathering)", 31.7767, 35.2345, "Judea", [
+        E(30, 33, "AD 30 / 33", "Devout Jews from every nation under heaven were staying in Jerusalem for Pentecost. When the Holy Spirit came, the apostles began to speak in other tongues, and the crowd was amazed that each one heard them in his own native language. Peter preached, and about three thousand people were baptized that day.", "Acts 2:1-12, 14, 41")])
+    ],
+    routes: [
+      { name: "Parthia to Jerusalem", color: "#ff9f43", stops: ["Parthia", "Jerusalem (Pentecost gathering)"] },
+      { name: "Media to Jerusalem", color: "#ff9f43", stops: ["Media", "Jerusalem (Pentecost gathering)"] },
+      { name: "Elam to Jerusalem", color: "#ff9f43", stops: ["Elam", "Jerusalem (Pentecost gathering)"] },
+      { name: "Mesopotamia to Jerusalem", color: "#ff9f43", stops: ["Mesopotamia", "Jerusalem (Pentecost gathering)"] },
+      { name: "Judea to Jerusalem", color: "#ffb86b", stops: ["Judea", "Jerusalem (Pentecost gathering)"] },
+      { name: "Cappadocia to Jerusalem", color: "#ff9f43", stops: ["Cappadocia", "Jerusalem (Pentecost gathering)"] },
+      { name: "Pontus to Jerusalem", color: "#ff9f43", stops: ["Pontus", "Jerusalem (Pentecost gathering)"] },
+      { name: "Asia to Jerusalem", color: "#ff9f43", stops: ["Asia", "Jerusalem (Pentecost gathering)"] },
+      { name: "Phrygia to Jerusalem", color: "#ff9f43", stops: ["Phrygia", "Jerusalem (Pentecost gathering)"] },
+      { name: "Pamphylia to Jerusalem", color: "#ff9f43", stops: ["Pamphylia", "Jerusalem (Pentecost gathering)"] },
+      { name: "Egypt to Jerusalem", color: "#ff9f43", stops: ["Egypt", "Jerusalem (Pentecost gathering)"] },
+      { name: "Libya near Cyrene to Jerusalem", color: "#ff9f43", stops: ["Libya near Cyrene", "Jerusalem (Pentecost gathering)"] },
+      { name: "Rome to Jerusalem", color: "#ff9f43", stops: ["Rome", "Jerusalem (Pentecost gathering)"] },
+      { name: "Crete to Jerusalem", color: "#ff9f43", stops: ["Crete", "Jerusalem (Pentecost gathering)"] },
+      { name: "Arabia to Jerusalem", color: "#ffb86b", stops: ["Arabia", "Jerusalem (Pentecost gathering)"] }
+    ]
+  });
+
   // ================================================================== engine
   var KIND = "bible-eras";
   var ALL_LAYERS = LAYERS.slice();
@@ -755,7 +926,12 @@
       }
       if (!pts.length) return;
       var sphere = Cesium.BoundingSphere.fromPoints(pts);
-      var range = Math.max(sphere.radius * 2.8, 950000);
+      var minRange = 950000;
+      for (var q = 0; q < items.length; q += 1) {
+        var fd = byLayer[items[q].beLayer];
+        if (fd && fd.flyMinRange) minRange = fd.flyMinRange;
+      }
+      var range = Math.max(sphere.radius * 2.8, minRange);
       viewer.camera.cancelFlight();
       viewer.camera.flyToBoundingSphere(sphere, {
         duration: 1.1,

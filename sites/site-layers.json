@@ -12,6 +12,16 @@
     },
     {
       "group": "bible-era-1",
+      "name": "Sodom, Gomorrah & Cities of the Plain",
+      "attrs": "data-xl-toggle=be-sodom data-xl-sub=Patriarchs & Egypt"
+    },
+    {
+      "group": "bible-era-1",
+      "name": "Shur & Havilah",
+      "attrs": "data-xl-toggle=be-shur-havilah data-xl-sub=Patriarchs & Egypt"
+    },
+    {
+      "group": "bible-era-1",
       "name": "Timeline: Patriarchs & Egypt",
       "attrs": "data-xl-toggle=bt-era-1 data-xl-sub=Patriarchs & Egypt"
     },
@@ -77,6 +87,11 @@
     },
     {
       "group": "biblical-footsteps",
+      "name": "Ancient Jerusalem 3D City Layout",
+      "attrs": "data-xl-toggle=be-jerusalem-3d data-xl-sub=Biblical Footsteps"
+    },
+    {
+      "group": "biblical-footsteps",
       "name": "Timeline: Life of Jesus",
       "attrs": "data-xl-toggle=bt-jesus data-xl-sub=Biblical Footsteps"
     },
@@ -94,6 +109,11 @@
       "group": "bible-era-6",
       "name": "7 Churches of Revelation",
       "attrs": "data-xl-toggle=be-churches data-xl-sub=Early Church & Revelation"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "Peoples Present at Pentecost (Acts 2)",
+      "attrs": "data-xl-toggle=be-pentecost data-xl-sub=Early Church & Revelation"
     },
     {
       "group": "bible-era-6",
