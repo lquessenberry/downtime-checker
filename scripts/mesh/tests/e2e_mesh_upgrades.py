@@ -47,7 +47,7 @@ def run():
                     gone = page.evaluate("""() => { const b = [...document.querySelectorAll('button, a')].find(x => /^\s*SKIP/i.test(x.textContent || '') && x.offsetParent !== null); if (b) { b.click(); return false; } return !document.querySelector('.sdrmesh-splash, #splash-overlay'); }""")
                     page.wait_for_timeout(700)
                     if gone: break
-                page.evaluate("""() => { for (const s of document.querySelectorAll('#splash-overlay, .sdrmesh-splash, [data-splash]')) s.remove(); }""")
+                page.evaluate("""() => { for (const s of document.querySelectorAll('#splash-overlay, .sdrmesh-splash')) s.remove(); }""")
                 page.wait_for_function("() => window.__gsSdrTest && window.GsaMeshChat", timeout=15000)
                 tag = f"{SITE}-{label}"
 
