@@ -80,9 +80,9 @@
     lastCardId: "", support: null, sim: false, queue: Promise.resolve(),
     share: { on: false, armed: false, timer: 0, busy: false, sent: 0, lastAt: 0, lastCount: 0, note: "", wait: 0 },
     decoder: { open: false, ready: false, lastAt: 0, note: "" },
-    mesh: { dev: null, sess: null, connecting: false, choosing: false, message: "", msgKind: "", info: {}, lora: null, channels: [], messages: [], nodes: new Map(), myId: "", sim: null, ready: false, otaSkipped: 0, filter: "", chat: { to: "ch:0", text: "", sending: false } },
+    mesh: { dev: null, sess: null, connecting: false, choosing: false, message: "", msgKind: "", info: {}, lora: null, channels: [], messages: [], nodes: new Map(), myId: "", sim: null, ready: false, otaSkipped: 0, filter: "", chat: { to: "broadcast", channel: 0, text: "", sending: false }, channel: 0, hopLines: true, pings: new Map(), pingAll: "", offline: [], offlineFlushing: false, hadRadio: false, offlineDropped: 0 },
     siteMesh: { presenceTimer: 0, peersTimer: 0, siteGeo: null, siteGeoWatch: 0, peers: [], gatewayId: "gw-" + Math.random().toString(36).slice(2, 10), lastLocSource: "", lastPresenceAt: 0 },
-    bridge: { seenIds: new Map(), seenPkts: new Map(), seenHashes: new Map(), lastTxAt: 0, txQueue: [], txTimer: 0, wired: false, txCount: 0, rxCount: 0 },
+    bridge: { offline: [], seenIds: new Map(), seenPkts: new Map(), seenHashes: new Map(), lastTxAt: 0, txQueue: [], txTimer: 0, wired: false, txCount: 0, rxCount: 0 },
     myDevices: { on: false, saved: null },
   };
 
@@ -485,8 +485,8 @@
     }
     L().show(key, on);
     if (key === "sat") { if (on) startSats(); else stopSats(); hideCardFor(key); render(); return; }
-    if (key === "sitemesh") { if (on) startSiteMeshPeers(); else stopSiteMeshPeers(); hideCardFor(key); render(); return; }
-    if (on) { redraw(key); if (key === "mesh") meshFeedAll(); if (st.dev && !(key === "mesh" && st.mesh.dev)) tune(l.tune, { mode: l.mode, fromLayer: true }); }
+    if (key === "sitemesh") { if (on) startSiteMeshPeers(); else stopSiteMeshPeers(); drawHopLines(); hideCardFor(key); render(); return; }
+    if (on) { redraw(key); if (key === "mesh") { meshFeedAll(); drawHopLines(); } if (st.dev && !(key === "mesh" && st.mesh.dev)) tune(l.tune, { mode: l.mode, fromLayer: true }); }
     else {
       L().clear(key); st.targets[key].clear();
       const next = focusLayer();
@@ -886,6 +886,7 @@
   function rangeText(t) { const rx = receiver(); return rx && Number.isFinite(t.lat) ? Math.round(L().distanceKm(rx, t)) + " km from receiver" : ""; }
   function popupHtml(item) {
     const kind = item && item.sdrKind;
+    if (item && item.hopLine) return hopLineCardHtml(item);
     const t = kind && st.targets[kind] && st.targets[kind].get(item.id) ? st.targets[kind].get(item.id) : item;
     const src = `<span data-sdr-card="${esc(item.id)}" hidden></span><p class="gsr-src">Heard by your own SDR${st.dev ? " · " + esc(st.dev.name) : ""} · ${esc(isLive(kind) ? "live" : "paused, last known")}</p>`;
     if (kind === "adsb") return src + rows([["ICAO", t.icao], ["Callsign", t.callsign], ["Altitude", Number.isFinite(t.alt) ? Math.round(t.alt).toLocaleString() + " ft" : ""], ["Ground speed", Number.isFinite(t.speed) ? Math.round(t.speed) + " kt" : ""], ["Heading", Number.isFinite(t.heading) ? Math.round(t.heading) + "°" : ""], ["Vertical rate", Number.isFinite(t.vrate) ? t.vrate + " ft/min" : ""], ["Position", t.cpr ? "CPR " + t.cpr : ""], ["Signal", Number.isFinite(t.rssi) ? t.rssi + " dBFS" : ""], ["Range", rangeText(t)], ["Messages", t.packets], ["Last heard", ago(t.seen)]]);
@@ -1308,6 +1309,8 @@
     if (t.matches("[data-gsr-freq]")) { const v = parseFloat(String(t.value).replace(",", ".")); if (Number.isFinite(v) && v > 0) tune(Math.round(v * 1e6)); else renderTuner(); }
     else if (t.matches("[data-gsr-step]")) st.step = Number(t.value);
     else if (t.matches("[data-mesh-chat-to]")) st.mesh.chat.to = t.value;
+    else if (t.matches("[data-mesh-channel]")) { st.mesh.chat.channel = parseInt(t.value, 10) || 0; st.mesh.channel = st.mesh.chat.channel; }
+    else if (t.matches("[data-mesh-hop-lines]")) setHopLinesOn(t.checked);
     else if (root.GsaScanBank && root.GsaScanBank.onChange(t)) return;
     else if (root.GsaSdrExtras && root.GsaSdrExtras.onChange(t)) return;
     else if (t.closest('[data-gsr-pane="freqs"]')) onFreqChange(t);
@@ -2602,18 +2605,19 @@
     if (m.dev) { meshDisconnect(); return; }
     const sup = meshSupport();
     if (!sup.ok) { meshMsg(sup.reason, "error"); return; }
-    if (sup.serial && sup.ble) { m.choosing = !m.choosing; m.message = ""; render(); if (m.choosing) loadScript("/mesh-device.js?v=" + V).catch(() => {}); return; }
+    if (sup.serial && sup.ble) { m.choosing = !m.choosing; m.message = ""; render(); if (m.choosing) loadScript("/mesh-device.js?v=" + V + "m247").catch(() => {}); return; }
     meshConnect(sup.serial ? "serial" : "ble");
   }
   async function meshConnect(kind, simOpts) {
     const m = st.mesh;
     if (m.connecting || m.dev) return;
     m.choosing = false; m.connecting = true;
-    m.nodes = new Map(); m.messages = []; m.channels = []; m.info = {}; m.lora = null; m.myId = ""; m.ready = false; m.otaSkipped = 0;
-    m.chat = { to: "ch:0", text: "", sending: false };
+    const keepMsgs = m.hadRadio && !m.dev ? m.messages : [];
+    m.nodes = new Map(); m.messages = keepMsgs; m.pings = new Map(); m.channels = []; m.info = {}; m.lora = null; m.myId = ""; m.ready = false; m.otaSkipped = 0;
+    m.chat = { to: "broadcast", channel: Number.isFinite(m.channel) ? m.channel : 0, text: "", sending: false };
     meshMsg(kind === "ble" ? "Pick your radio in the Bluetooth list. Meshtastic default PIN is 123456 if it asks." : kind === "serial" ? "Pick your radio's USB port in the list." : "");
     try {
-      await loadScript("/mesh-device.js?v=" + V);
+      await loadScript("/mesh-device.js?v=" + V + "m247");
       const sess = await root.GsaMeshDevice.connect(kind, { event: onMeshEvent, log: addLog, closed: onMeshClosed }, simOpts);
       m.sess = sess;
       m.sim = simOpts ? simOpts.sim || true : null;
@@ -2629,12 +2633,15 @@
   }
   function meshDisconnect() { if (st.mesh.sess) st.mesh.sess.close(""); }
   function meshBecameSource() {
+    const m = st.mesh;
     // the mesh radio replaces SDR over-the-air mesh pins
     for (const [id, t] of st.targets.mesh) if (t.src !== "device") { st.targets.mesh.delete(id); if (L()) L().removeItem("mesh", id); }
     if (!st.layers.mesh) setLayer("mesh", true); else meshFeedAll();
     if (!st.layers.sitemesh) setLayer("sitemesh", true); else fetchSiteMeshPeers();
     startSiteMeshPresence();
     wireMeshBridge();
+    m.hadRadio = true;
+    if (offlineCount() || (st.bridge.offlineQ && st.bridge.offlineQ.size())) setTimeout(() => { flushOfflineQueue(); flushBridgeOffline(); }, 2500);
     if (root.GsaMeshChat && root.GsaMeshChat.setRadioConnected) root.GsaMeshChat.setRadioConnected(true, st.mesh.dev);
     if (st.dev && bandOf(st.tuned) === "mesh") { const next = focusLayer(); if (next) tune(next.tune, { mode: next.mode, fromLayer: true }); }
     addLog(`Mesh radio connected: ${st.mesh.dev.name} (${st.mesh.dev.proto}). Live map presence & site↔radio bridge active${st.dev ? "; the SDR keeps the other bands" : ""}.`);
@@ -2649,7 +2656,10 @@
     if (root.GsaMeshChat && root.GsaMeshChat.setRadioConnected) root.GsaMeshChat.setRadioConnected(false);
     m.dev = null; m.sess = null; m.sim = null;
     for (const [id, t] of st.targets.mesh) if (t.src === "device") { st.targets.mesh.delete(id); if (L()) L().removeItem("mesh", id); }
+    if (L() && L().clearHopLines) L().clearHopLines("mesh");
     hideCardFor("mesh");
+    for (const row of m.messages) if (row.outgoing && row.status === "sending") { row.status = "queued"; row.statusText = "Queued"; }
+    if (st.bridge.txQueue.length) bridgeHoldOffline();
     if (had) {
       addLog("Mesh radio disconnected" + (reason ? ": " + reason : ""));
       m.message = reason ? "Mesh radio disconnected. " + plain(reason) : ""; m.msgKind = reason ? "error" : "";
@@ -2663,7 +2673,7 @@
     if (!id) return null;
     let n = st.mesh.nodes.get(id);
     if (!n) { n = { id }; st.mesh.nodes.set(id, n); if (st.mesh.nodes.size > 1500) st.mesh.nodes.delete(st.mesh.nodes.keys().next().value); }
-    for (const k of Object.keys(patch)) { const v = patch[k]; if (v !== undefined && v !== null && v !== "" && !(typeof v === "number" && !Number.isFinite(v))) n[k] = typeof v === "string" ? plain(v).slice(0, 60) : v; }
+    for (const k of Object.keys(patch)) { const v = patch[k]; if (v !== undefined && v !== null && v !== "" && !(typeof v === "number" && !Number.isFinite(v))) n[k] = typeof v === "string" ? plain(v).slice(0, k === "pubkey" || k === "pubkeyPrefix" ? 64 : 60) : v; }
     if (id === st.mesh.myId) n.own = true;
     meshPush(n);
     return n;
@@ -2677,10 +2687,13 @@
     t.src = "device"; t.icon = "mesh"; t.nodeId = n.id;
     t.ttl = Math.max(5000, MESH_NODE_TTL - age);
     t.lat = n.lat; t.lon = n.lon; pushTrack(t, 40);
+    scheduleHopDraw();
     t.name = n.longName || n.shortName || n.id;
     t.label = (n.own ? "★ " : "") + (n.shortName || n.longName || n.id);
     scheduleDraw("mesh");
   }
+  let hopDrawTimer = 0;
+  function scheduleHopDraw() { if (hopDrawTimer) return; hopDrawTimer = setTimeout(() => { hopDrawTimer = 0; drawHopLines(); }, 400); }
   function meshFeedAll() { if (st.mesh.dev) for (const n of st.mesh.nodes.values()) meshPush(n); }
   const secsToMs = (s) => (s && s > 1.5e9 ? Math.min(Date.now(), s * 1000) : undefined);
   function meshMessage(msg) {
@@ -2715,8 +2728,12 @@
         if (e.telemetry && e.telemetry.device) { const d = e.telemetry.device; Object.assign(patch, { battery: d.battery, voltage: d.voltage, chUtil: d.chUtil, airUtilTx: d.airUtilTx, uptime: d.uptime }); }
         if (e.telemetry && e.telemetry.env) { const v = e.telemetry.env; Object.assign(patch, { tempC: v.tempC, rh: v.rh, pressure: v.pressure }); }
         meshNode(e.fromId, patch);
-        if (e.port === 1 && e.text) { meshMessage({ ch: e.broadcast ? chName(e.channel) : "Direct", dm: !e.broadcast, fromId: e.fromId, from: nodeName(e.fromId), snr: e.snr, hops: e.hops, text: e.text }); if (e.broadcast) bridgeLoraToWeb({ fromId: e.fromId, from: nodeName(e.fromId), text: e.text, pktId: e.id || e.packetId || "", dm: false }); }
-        if (e.port === 5 && e.requestId) meshChatResult(e.requestId, e.routing ? "failed" : "delivered", e.routingName || (e.routing ? "Failed" : "Delivered"));
+        if (e.port === 1 && e.text) { meshMessage({ ch: e.broadcast ? chName(e.channel) : "DM from " + nodeName(e.fromId), dm: !e.broadcast, fromId: e.fromId, from: nodeName(e.fromId), snr: e.snr, hops: e.hops, text: e.text }); if (e.broadcast && (e.to == null || e.to === 0xffffffff)) bridgeLoraToWeb({ fromId: e.fromId, from: nodeName(e.fromId), text: e.text, pktId: e.id || e.packetId || "", dm: false }); }
+        if (e.port === 5 && e.requestId) {
+          meshChatResult(e.requestId, e.routing ? "failed" : "delivered", e.routing ? "No ACK \u00b7 " + (e.routingName || "Failed") : "ACK");
+          meshPingRouting(e);
+        }
+        if (e.port === 70 && e.requestId) meshPingReply(e);
         break;
       }
       case "configComplete": m.ready = true; addLog(`Mesh radio: ${m.nodes.size} nodes, ${m.channels.length} channels loaded`); postSiteMeshPresence(); break;
@@ -2730,12 +2747,13 @@
         if (e.dm) { fromId = e.fromId; from = nodeName(fromId); }
         else { const mm = /^([^:]{1,32}):\s*([\s\S]*)$/.exec(text); if (mm) { from = mm[1]; text = mm[2]; } }
         if (fromId) meshNode(fromId, { heardAt: now, snr: e.snr, pubkeyPrefix: e.fromPrefix });
-        meshMessage({ ch: e.dm ? "Direct" : chName(e.channel), dm: e.dm, fromId, from: from || "Unknown", snr: e.snr, hops: e.hops, text });
+        meshMessage({ ch: e.dm ? "DM from " + (from || fromId || "node") : chName(e.channel), dm: e.dm, fromId, from: from || "Unknown", snr: e.snr, hops: e.hops, text });
         if (!e.dm && text) bridgeLoraToWeb({ fromId: fromId || ("mc-" + (from || "node")), from: from || "MeshCore", text, pktId: "", dm: false });
         break;
       }
       case "mcSent": meshChatByAck(e.ack, "sent", "Sent, waiting for delivery", e.timeoutMs); break;
-      case "mcAck": meshChatByAck(e.ack, "delivered", "Delivered"); break;
+      case "mcAck": meshChatByAck(e.ack, "delivered", "ACK"); break;
+      case "mcStatus": meshPingMcStatus(e); break;
       case "mcError": meshChatFailPending("The radio did not accept this message"); break;
       default: break;
     }
@@ -2805,7 +2823,8 @@
       const item = { nodeId: n.id, shortName: n.shortName || "", longName: n.longName || "", lat: n.lat, lon: n.lon };
       if (Number.isFinite(n.snr)) item.snr = n.snr;
       if (Number.isFinite(n.rssi)) item.rssi = n.rssi;
-      if (Number.isFinite(n.hops)) item.hops = n.hops;
+      if (Number.isFinite(n.hops)) { item.hops = n.hops; item.hopsAway = n.hops; }
+      for (const k of ["battery", "voltage", "chUtil", "airUtilTx"]) if (Number.isFinite(n[k])) item[k] = n[k];
       out.push(item);
       if (out.length >= 64) break;
     }
@@ -2841,6 +2860,11 @@
       locSource: pos.locSource,
       neighbors: collectOtaNeighbors(),
     };
+    if (own) {
+      const tele = {};
+      for (const k of ["battery", "voltage", "chUtil", "airUtilTx", "uptime"]) if (Number.isFinite(own[k])) tele[k] = own[k];
+      if (Object.keys(tele).length) payload.telemetry = tele;
+    }
     sm.lastLocSource = pos.locSource;
     try {
       const r = await fetch("/mesh/relay.php?action=presence", {
@@ -2903,6 +2927,8 @@
       t.locSource = p.locSource === "site-geo" ? "site-geo" : "radio-gps";
       t.updatedAt = p.updatedAt ? p.updatedAt * 1000 : Date.now();
       t.neighborCount = Array.isArray(p.neighbors) ? p.neighbors.length : 0;
+      const pt = p.telemetry && typeof p.telemetry === "object" ? p.telemetry : {};
+      for (const k of ["battery", "voltage", "chUtil", "airUtilTx", "uptime"]) t[k] = Number.isFinite(pt[k]) ? pt[k] : undefined;
       t.lat = p.lat; t.lon = p.lon;
       t.ttl = 3 * 60e3;
       t.icon = "sitemesh";
@@ -2923,7 +2949,8 @@
         t.longName = nb.longName || "";
         t.proto = p.protocol === "meshcore" ? "MeshCore" : "Meshtastic";
         t.heardVia = viaName;
-        t.snr = nb.snr; t.rssi = nb.rssi; t.hops = nb.hops;
+        t.snr = nb.snr; t.rssi = nb.rssi; t.hops = nb.hops != null ? nb.hops : nb.hopsAway;
+        for (const k of ["battery", "voltage", "chUtil", "airUtilTx"]) t[k] = Number.isFinite(nb[k]) ? nb[k] : undefined;
         t.updatedAt = p.updatedAt ? p.updatedAt * 1000 : Date.now();
         t.lat = nb.lat; t.lon = nb.lon;
         t.ttl = 3 * 60e3;
@@ -2939,6 +2966,7 @@
       }
     }
     scheduleDraw("sitemesh");
+    drawHopLines();
     render();
   }
 
@@ -2953,7 +2981,7 @@
     const sm = st.siteMesh;
     if (sm.peersTimer) { clearInterval(sm.peersTimer); sm.peersTimer = 0; }
     st.targets.sitemesh.clear();
-    if (L()) L().clear("sitemesh");
+    if (L()) { L().clear("sitemesh"); if (L().clearHopLines) L().clearHopLines("sitemesh"); }
   }
 
   function siteMeshCardHtml(item, t) {
@@ -2971,6 +2999,10 @@
       ["Hops", Number.isFinite(t.hops) ? String(t.hops) : ""],
       ["SNR", Number.isFinite(t.snr) ? t.snr + " dB" : ""],
       ["Signal", Number.isFinite(t.rssi) && t.rssi ? t.rssi + " dBm" : ""],
+      ["Battery", batteryText(t.battery)],
+      ["Voltage", Number.isFinite(t.voltage) && t.voltage ? t.voltage.toFixed(2) + " V" : ""],
+      ["Channel use", Number.isFinite(t.chUtil) ? t.chUtil.toFixed(1) + " %" : ""],
+      ["Air util TX", Number.isFinite(t.airUtilTx) ? t.airUtilTx.toFixed(1) + " %" : ""],
       ["Last seen", agoLong(t.updatedAt)],
     ]);
   }
@@ -3046,7 +3078,8 @@
 
   function drainBridgeTx() {
     const b = st.bridge;
-    if (b.txTimer || !b.txQueue.length || !st.mesh.dev || !st.mesh.sess) return;
+    if (b.txTimer || !b.txQueue.length) return;
+    if (!st.mesh.dev || !st.mesh.sess) { bridgeHoldOffline(); return; }
     const waitMs = Math.max(0, BRIDGE_TX_GAP_MS - (Date.now() - b.lastTxAt));
     const run = async () => {
       b.txTimer = 0;
@@ -3064,7 +3097,11 @@
         meshMessage({ ch: chName(0), dm: false, fromId: st.mesh.myId, from: "You (web bridge)", outgoing: true, status: "sent", statusText: "Bridged from site chat", text: item.text });
         addLog("Mesh bridge TX (hop " + (isMc ? "flood" : hopLimit) + "): " + item.text.slice(0, 60));
       } catch (e) {
-        addLog("Mesh bridge TX failed: " + (e && e.message ? e.message : "error"));
+        const why = String((e && e.message) || e || "");
+        if (why === "NOT_CONNECTED" || !st.mesh.dev) {
+          bridgeOfflineQueue().push(item);
+          addLog("Mesh bridge TX queued until the radio reconnects: " + item.text.slice(0, 60));
+        } else addLog("Mesh bridge TX failed: " + why);
       }
       if (b.txQueue.length) drainBridgeTx();
     };
@@ -3072,9 +3109,31 @@
     else run();
   }
 
+  // GS-247: bridge messages held while the USB/Bluetooth radio is disconnected (max 20, 5 min).
+  function bridgeOfflineQueue() {
+    const b = st.bridge;
+    if (!b.offlineQ) {
+      if (root.GsaMeshChat && root.GsaMeshChat.createOfflineQueue) b.offlineQ = root.GsaMeshChat.createOfflineQueue({ cap: 20, ttlMs: 5 * 60e3 });
+      else { const items = []; b.offlineQ = { push: (x) => { items.push(Object.assign({ queuedAt: Date.now() }, x)); while (items.length > 20) items.shift(); return { size: items.length }; }, drain: () => items.splice(0), size: () => items.length }; }
+    }
+    return b.offlineQ;
+  }
+  function bridgeHoldOffline() {
+    const b = st.bridge, q = bridgeOfflineQueue();
+    while (b.txQueue.length) q.push(b.txQueue.shift());
+  }
+  function flushBridgeOffline() {
+    const b = st.bridge;
+    if (!b.offlineQ || !b.offlineQ.size() || !st.mesh.dev || !st.mesh.sess) return;
+    const held = b.offlineQ.drain();
+    b.txQueue = held.concat(b.txQueue);
+    setTimeout(drainBridgeTx, OFFLINE_GAP_MS);
+  }
+
   async function bridgeLoraToWeb(ev) {
     const m = st.mesh;
     if (!ev || ev.dm || !ev.text) return;
+    if (ev.broadcast === false) return; // GS-247: direct messages never go to public GLOBAL CHAT
     if (!m.dev || !root.GsaMeshChat || !root.GsaMeshChat.isBridgeActive()) return;
     if (ev.fromId && m.myId && ev.fromId === m.myId) return; // skip own echo
     const text = plain(ev.text);
@@ -3111,34 +3170,52 @@
     const tx = st.wb.querySelector("[data-mesh-chat-text]");
     if (to) st.mesh.chat.to = to.value;
     if (tx) st.mesh.chat.text = tx.value;
+    const chs = st.wb.querySelector("[data-mesh-channel]");
+    if (chs) { st.mesh.chat.channel = parseInt(chs.value, 10) || 0; st.mesh.channel = st.mesh.chat.channel; }
   }
+  // GS-247: "To" is either "broadcast" (all radios on the selected channel) or "dm:<nodeId>".
+  // Older QA calls may still pass "ch:N", which selects that channel and broadcasts.
   function parseChatDest(value) {
     const m = st.mesh;
-    const raw = String(value || "ch:0");
+    let raw = String(value || "broadcast");
     if (raw.slice(0, 3) === "ch:") {
       const ch = parseInt(raw.slice(3), 10) || 0;
-      return { kind: "channel", channel: ch, to: 0xffffffff, wantAck: false, label: chName(ch) };
+      m.chat.channel = ch; m.channel = ch;
+      raw = "broadcast";
+    }
+    const chan = Number.isFinite(m.chat.channel) ? m.chat.channel : (m.channel || 0);
+    if (raw === "broadcast" || raw === "all") {
+      return { kind: "channel", channel: chan, to: 0xffffffff, wantAck: true, label: chName(chan) };
     }
     const id = raw.replace(/^dm:/, "");
     const n = m.nodes.get(id);
     if (m.dev && m.dev.proto === "MeshCore") {
       const hex = (n && (n.pubkey || n.pubkeyPrefix)) || "";
       if (!hex || String(hex).length < 12) throw new Error("NO_DEST");
-      return { kind: "dm", to: String(hex), label: nodeName(id) || id, id, wantAck: true };
+      return { kind: "dm", to: String(hex), label: "DM \u2192 " + (nodeName(id) || id), id, wantAck: true };
     }
     const num = parseInt((id[0] === "!" ? id.slice(1) : id), 16);
     if (!Number.isFinite(num)) throw new Error("NO_DEST");
-    return { kind: "dm", to: num, channel: 0, wantAck: true, label: nodeName(id) || id, id };
+    return { kind: "dm", to: num, channel: 0, wantAck: true, label: "DM \u2192 " + (nodeName(id) || id), id };
+  }
+  function meshChannelList() {
+    const m = st.mesh;
+    if (m.channels.length) return m.channels;
+    const preset = m.lora && m.lora.preset ? m.lora.preset : "";
+    const out = [];
+    for (let i = 0; i < 8; i += 1) out.push({ index: i, name: i === 0 ? "Primary" + (preset ? " (" + preset.replace(/\s+/g, "") + ")" : " (default)") : "Channel " + i, role: i === 0 ? "Primary" : "" });
+    return out;
+  }
+  function meshChannelOptions() {
+    return meshChannelList().map((c) => `<option value="${c.index}">Ch ${c.index} · ${esc(c.name || (c.index === 0 ? "Primary" : "Channel " + c.index))}</option>`).join("");
   }
   function meshChatOptions() {
     const m = st.mesh;
-    const chans = (m.channels.length ? m.channels : [{ index: 0, name: "Primary (default)" }]);
-    const ch = chans.map((c) => `<option value="ch:${c.index}">Channel: ${esc(c.name || (c.index === 0 ? "Primary" : "Channel " + c.index))}</option>`).join("");
     const dms = Array.from(m.nodes.values())
       .filter((n) => !n.own && (m.dev.proto !== "MeshCore" || ((n.pubkey || n.pubkeyPrefix || "").length >= 12)))
       .sort((a, b) => String(a.longName || a.id).localeCompare(String(b.longName || b.id)))
       .map((n) => `<option value="dm:${esc(n.id)}">${esc((n.longName || n.shortName || n.id) + " · " + n.id)}</option>`).join("");
-    return ch + (dms ? `<optgroup label="Direct message">${dms}</optgroup>` : "");
+    return `<option value="broadcast">Broadcast (All)</option>` + (dms ? `<optgroup label="Direct message (DM)">${dms}</optgroup>` : "");
   }
   function meshChatMeta() {
     if (!st.wb) return;
@@ -3152,7 +3229,7 @@
     const msg = st.mesh.messages.find((x) => x.outgoing && x.pktId === pktId);
     if (!msg) return;
     if (msg.timer) clearTimeout(msg.timer);
-    msg.status = status; msg.statusText = text;
+    msg.status = status; msg.statusText = text; msg.awaitAck = false;
     if (st.wbOpen && st.tab === "mesh") renderMeshTab();
   }
   function meshChatByAck(ack, status, text, timeoutMs) {
@@ -3163,7 +3240,7 @@
     msg.status = status; msg.statusText = text;
     if (status === "sent") {
       const ms = Math.min(60000, Math.max(8000, timeoutMs || 8000));
-      msg.timer = setTimeout(() => { if (msg.status === "sent") { msg.status = "failed"; msg.statusText = "Timed out"; if (st.wbOpen && st.tab === "mesh") renderMeshTab(); } }, ms);
+      msg.timer = setTimeout(() => { if (msg.status === "sent") { msg.status = "noack"; msg.statusText = "No ACK"; msg.awaitAck = false; if (st.wbOpen && st.tab === "mesh") renderMeshTab(); } }, ms);
     }
     if (st.wbOpen && st.tab === "mesh") renderMeshTab();
   }
@@ -3174,9 +3251,95 @@
     msg.status = "failed"; msg.statusText = text;
     if (st.wbOpen && st.tab === "mesh") renderMeshTab();
   }
+  // ------------------------------------------------------------ GS-247 offline reconnect queue
+  const OFFLINE_CAP = 20, OFFLINE_TTL_MS = 5 * 60e3, OFFLINE_GAP_MS = 5000;
+  function offlineQueue() {
+    const m = st.mesh;
+    if (!m.offlineQ && root.GsaMeshChat && root.GsaMeshChat.createOfflineQueue) m.offlineQ = root.GsaMeshChat.createOfflineQueue({ cap: OFFLINE_CAP, ttlMs: OFFLINE_TTL_MS });
+    if (!m.offlineQ) {
+      const items = [];
+      m.offlineQ = { push: (x) => { items.push(Object.assign({ queuedAt: Date.now() }, x)); let d = null; while (items.length > OFFLINE_CAP) d = items.shift(); return { size: items.length, dropped: d }; }, drain: () => items.splice(0), size: () => items.length };
+    }
+    return m.offlineQ;
+  }
+  function offlineCount() { return st.mesh.offlineQ ? st.mesh.offlineQ.size() : 0; }
+  function offlineNoteHtml() {
+    const n = offlineCount();
+    return n ? `<p class="gsr-hint gsr-mesh-queued" data-mesh-offline>Queued (${n}) — will send on reconnect</p>` : "";
+  }
+  function queueOfflineMessage(dest, text, row) {
+    const q = offlineQueue();
+    row.status = "queued"; row.statusText = "Queued"; row.awaitAck = false;
+    const r = q.push({ dest, text, row });
+    if (r && r.dropped && r.dropped.row) { r.dropped.row.status = "failed"; r.dropped.row.statusText = "Dropped (queue full)"; }
+  }
+  async function flushOfflineQueue() {
+    const m = st.mesh;
+    if (m.offlineFlushing || !m.dev || !m.sess || !m.offlineQ || !m.offlineQ.size()) return;
+    m.offlineFlushing = true;
+    const items = m.offlineQ.drain();
+    try {
+      for (let i = 0; i < items.length; i += 1) {
+        const it = items[i];
+        if (!st.mesh.dev || !st.mesh.sess) { for (let k = i; k < items.length; k += 1) offlineQueue().push(items[k]); break; }
+        it.row.status = "sending";
+        await transmitMeshRow(it.row, it.dest, it.text, true);
+        if (st.wbOpen && st.tab === "mesh") renderMeshTab();
+        if (i < items.length - 1) await new Promise((res) => setTimeout(res, OFFLINE_GAP_MS));
+      }
+    } finally { m.offlineFlushing = false; }
+    if (st.wbOpen && st.tab === "mesh") renderMeshTab();
+  }
+  async function transmitMeshRow(row, dest, text, fromQueue) {
+    const m = st.mesh;
+    if (!m.dev || !m.sess) { queueOfflineMessage(dest, text, row); return false; }
+    row.status = "sending"; row.statusText = "Sending\u2026";
+    try {
+      const hop = m.lora && m.lora.hopLimit != null ? m.lora.hopLimit : 3;
+      const result = await m.sess.sendText({ to: dest.to, channel: dest.channel || 0, text, hopLimit: hop, wantAck: dest.wantAck, dm: dest.kind === "dm" });
+      if (result.proto === "meshtastic") {
+        row.pktId = result.id;
+        row.status = "sent"; row.awaitAck = true; row.statusText = "Sent, waiting for ACK";
+        if (row.timer) clearTimeout(row.timer);
+        row.timer = setTimeout(() => { if (row.status === "sent" && row.awaitAck) { row.status = "noack"; row.statusText = "No ACK"; row.awaitAck = false; if (st.wbOpen && st.tab === "mesh") renderMeshTab(); } }, dest.kind === "dm" ? 30000 : 20000);
+      } else {
+        const ev = result.ev;
+        if (!ev || ev.type === "mcError") { row.status = "failed"; row.statusText = "The radio did not accept this message"; }
+        else if (ev.type === "mcSent") {
+          row.ackCode = ev.ack; row.status = "sent"; row.awaitAck = true; row.statusText = "Sent, waiting for delivery";
+          const ms = Math.min(60000, Math.max(8000, ev.timeoutMs || 8000));
+          row.timer = setTimeout(() => { if (row.status === "sent") { row.status = "noack"; row.statusText = "No ACK"; row.awaitAck = false; if (st.wbOpen && st.tab === "mesh") renderMeshTab(); } }, ms);
+        }
+        else { row.status = "sent"; row.awaitAck = false; row.statusText = "Sent"; }
+      }
+      return true;
+    } catch (e) {
+      const why = String((e && e.message) || e || "");
+      if (why === "NOT_CONNECTED" || !st.mesh.dev || (m.sess && m.sess.open === false)) { queueOfflineMessage(dest, text, row); return false; }
+      row.status = "failed";
+      row.statusText = why === "TOO_LONG" ? "Too long for this radio" : "Could not send";
+      return false;
+    }
+  }
   async function meshSend(to, textArg) {
     const m = st.mesh;
-    if (!m.dev || !m.sess || m.chat.sending) return { ok: false, reason: "busy" };
+    if (m.chat.sending) return { ok: false, reason: "busy" };
+    if (!m.dev || !m.sess) {
+      if (!m.hadRadio) return { ok: false, reason: "not_connected" };
+      meshChatDraft();
+      if (to != null) m.chat.to = to;
+      if (textArg != null) m.chat.text = textArg;
+      const text = String(m.chat.text || "");
+      if (!text.trim()) return { ok: false, reason: "empty" };
+      let dest;
+      try { dest = parseChatDest(m.chat.to); } catch (e) { return { ok: false, reason: "no_dest" }; }
+      const row = { outgoing: true, at: Date.now(), t: nowTime(), ch: dest.label, dm: dest.kind === "dm", toId: dest.id || "", from: "You", text: plain(text).slice(0, 400), status: "queued", statusText: "Queued" };
+      m.messages.unshift(row);
+      queueOfflineMessage(dest, text, row);
+      m.chat.text = "";
+      if (st.wbOpen && st.tab === "mesh") renderMeshTab();
+      return { ok: true, status: "queued", statusText: "Queued" };
+    }
     meshChatDraft();
     if (to != null) m.chat.to = to;
     if (textArg != null) m.chat.text = textArg;
@@ -3188,34 +3351,211 @@
     try { dest = parseChatDest(m.chat.to); }
     catch (e) { return { ok: false, reason: "no_dest" }; }
     m.chat.sending = true;
-    const row = { outgoing: true, at: Date.now(), t: nowTime(), ch: dest.label, dm: dest.kind === "dm", from: "You", text: plain(text).slice(0, 400), status: "sending", statusText: "Sending…" };
+    const row = { outgoing: true, at: Date.now(), t: nowTime(), ch: dest.label, dm: dest.kind === "dm", toId: dest.id || "", from: "You", text: plain(text).slice(0, 400), status: "sending", statusText: "Sending\u2026" };
     m.messages.unshift(row);
     if (m.messages.length > 300) m.messages.length = 300;
     renderMeshTab();
-    try {
-      const hop = m.lora && m.lora.hopLimit != null ? m.lora.hopLimit : 3;
-      const result = await m.sess.sendText({ to: dest.to, channel: dest.channel || 0, text, hopLimit: hop, wantAck: dest.wantAck, dm: dest.kind === "dm" });
-      if (result.proto === "meshtastic") {
-        row.pktId = result.id;
-        if (dest.wantAck) {
-          row.status = "sent"; row.statusText = "Sent, waiting for delivery";
-          row.timer = setTimeout(() => { if (row.status === "sent") { row.status = "failed"; row.statusText = "Timed out"; if (st.wbOpen && st.tab === "mesh") renderMeshTab(); } }, 30000);
-        } else { row.status = "sent"; row.statusText = "Sent"; }
-      } else {
-        const ev = result.ev;
-        if (!ev || ev.type === "mcError") { row.status = "failed"; row.statusText = "The radio did not accept this message"; }
-        else if (ev.type === "mcSent") { row.ackCode = ev.ack; row.status = "sent"; row.statusText = "Sent, waiting for delivery"; }
-        else { row.status = "sent"; row.statusText = "Sent"; }
-      }
-      m.chat.text = "";
-    } catch (e) {
-      const why = String((e && e.message) || e || "");
-      row.status = "failed";
-      row.statusText = why === "TOO_LONG" ? "Too long for this radio" : why === "NOT_CONNECTED" ? "Mesh radio disconnected" : "Could not send";
-    }
+    await transmitMeshRow(row, dest, text, false);
+    if (row.status !== "failed") m.chat.text = "";
     m.chat.sending = false;
     if (st.wbOpen && st.tab === "mesh") renderMeshTab();
     return { ok: row.status !== "failed", status: row.status, statusText: row.statusText };
+  }
+  function batteryText(b) { return Number.isFinite(b) ? (b > 100 ? "external power" : b + " %") : ""; }
+  function signalText(n) {
+    if (!n || n.own) return "";
+    const out = [];
+    if (Number.isFinite(n.snr)) out.push((n.snr > 0 ? "+" : "") + n.snr + " dB");
+    if (Number.isFinite(n.rssi) && n.rssi !== 0) out.push(n.rssi + " dBm");
+    return out.join(" / ");
+  }
+  function meshBadgeHtml(x) {
+    if (!x.outgoing || !x.status) return x.statusText ? " <em>" + esc(x.statusText) + "</em>" : "";
+    const b = root.GsaMeshChat && root.GsaMeshChat.ackBadge ? root.GsaMeshChat.ackBadge(x) : { text: x.statusText || "", cls: "" };
+    return b.text ? ` <span class="gsr-mesh-ack ${esc(b.cls)}" data-mesh-ack="${esc(b.key)}">${esc(b.text)}</span>` : "";
+  }
+  function meshMessagesHtml(m) {
+    const msgs = m.messages.slice(0, 100).map((x) => {
+      const dest = x.outgoing && x.dm && !/^DM /.test(x.ch || "") ? "DM \u2192 " + x.ch : x.ch;
+      const badge = x.dm ? ` <span class="gsr-mesh-dm">DM</span>` : "";
+      return `<tr class="${x.outgoing ? "is-out" : ""}${x.dm ? " is-dm" : ""}"><td>${esc(x.t)}</td><td>${esc(dest)}${badge}</td><td>${esc(x.outgoing ? "You" : (x.from || x.fromId || ""))}</td><td class="gsr-msg">${esc(x.text)}${meshBadgeHtml(x)}</td></tr>`;
+    }).join("");
+    return `<h4 class="gsr-h">MESSAGES <em>${m.messages.length}</em></h4>` + (msgs ? `<div class="gsr-list" data-mesh-msglist>${tableHtml(["TIME", "TO / CHANNEL", "FROM", "MESSAGE"], msgs)}</div>` : `<p class="gsr-empty">No messages since connecting. New channel and direct messages your radio receives appear here. Messages you send show up with a delivery status.</p>`);
+  }
+
+
+  // ------------------------------------------------------------ GS-247 hop lines, ping / range test
+  function hopName(n, fallback) { return (n && (n.shortName || n.longName)) || fallback || (n && n.id) || "?"; }
+  function localHopLinks() {
+    const m = st.mesh, out = [];
+    if (!m.dev) return out;
+    const own = m.myId ? m.nodes.get(m.myId) : null;
+    const pos = ownMeshPosition();
+    if (!pos) return out;
+    const aName = hopName(own, (m.info && (m.info.name || m.info.nodeId)) || "My radio");
+    const now = Date.now();
+    for (const n of m.nodes.values()) {
+      if (!n || n.own || n.id === m.myId || n.viaMqtt || !validGeo(n.lat, n.lon)) continue;
+      if (n.heardAt && now - n.heardAt > MESH_NODE_TTL) continue;
+      const ln = { id: "lhop-" + n.id, aName, bName: hopName(n, n.id), aLat: pos.lat, aLon: pos.lon, bLat: n.lat, bLon: n.lon, hops: n.hops };
+      if (Number.isFinite(n.snr)) ln.snr = n.snr;
+      if (Number.isFinite(n.rssi) && n.rssi) ln.rssi = n.rssi;
+      out.push(ln);
+    }
+    return out;
+  }
+  function drawHopLines() {
+    const Lr = L();
+    if (!Lr || !Lr.setHopLines) return;
+    const on = st.mesh.hopLines !== false;
+    if (Lr.setHopLinesVisible) Lr.setHopLinesVisible(on);
+    if (!on) return;
+    if (st.layers.sitemesh) {
+      const links = root.GsaMeshChat && root.GsaMeshChat.hopLinksFromPeers ? root.GsaMeshChat.hopLinksFromPeers(st.siteMesh.peers) : [];
+      Lr.setHopLines("sitemesh", links);
+    } else if (Lr.clearHopLines) Lr.clearHopLines("sitemesh");
+    if (st.layers.mesh && st.mesh.dev) Lr.setHopLines("mesh", localHopLinks());
+    else if (Lr.clearHopLines) Lr.clearHopLines("mesh");
+  }
+  function setHopLinesOn(on) {
+    st.mesh.hopLines = Boolean(on);
+    try { localStorage.setItem("gs-mesh-hop-lines", on ? "1" : "0"); } catch (e) { /* ignore */ }
+    drawHopLines();
+    if (st.wbOpen && st.tab === "mesh") renderMeshTab();
+  }
+  try { if (localStorage.getItem("gs-mesh-hop-lines") === "0") st.mesh.hopLines = false; } catch (e) { /* ignore */ }
+
+  function hopDistText(a, b) {
+    if (!L() || !validGeo(a.lat, a.lon) || !validGeo(b.lat, b.lon)) return "";
+    const km = L().distanceKm(a, b);
+    return km < 10 ? km.toFixed(1) + " km" : Math.round(km) + " km";
+  }
+  function pingRecord(id) {
+    let p = st.mesh.pings.get(id);
+    if (!p) { p = { id, text: "" }; st.mesh.pings.set(id, p); }
+    return p;
+  }
+  function pingRefresh() { if (st.wbOpen && st.tab === "mesh") renderMeshTab(); }
+  async function meshPing(id) {
+    const m = st.mesh;
+    if (!id) return null;
+    const p = pingRecord(id);
+    if (!m.dev || !m.sess) { p.text = "Connect a mesh radio to ping"; pingRefresh(); return p; }
+    if (p.pending) return p;
+    const n = m.nodes.get(id) || {};
+    const name = n.longName || n.shortName || id;
+    p.pending = true; p.text = "Pinging " + name + "\u2026"; p.sentAt = Date.now(); p.name = name;
+    pingRefresh();
+    try {
+      if (m.dev.proto === "MeshCore") {
+        const key = n.pubkey || "";
+        if (String(key).length < 64) throw new Error("NO_DEST");
+        p.prefix = String(key).slice(0, 12);
+        await m.sess.sendStatusReq(key);
+        p.sentAt = Date.now();
+      } else {
+        const num = parseInt(id[0] === "!" ? id.slice(1) : id, 16);
+        if (!Number.isFinite(num)) throw new Error("NO_DEST");
+        const hop = m.lora && m.lora.hopLimit != null ? m.lora.hopLimit : 3;
+        const res = await m.sess.sendTrace({ to: num, hopLimit: hop });
+        p.pktId = res.id; p.sentAt = Date.now();
+      }
+      clearTimeout(p.timer);
+      p.timer = setTimeout(() => { if (p.pending) { p.pending = false; p.text = "No reply from " + name + " (timed out after 30 s)"; pingRefresh(); pingAllNext(); } }, 30000);
+    } catch (e) {
+      p.pending = false;
+      const why = String((e && e.message) || e || "");
+      p.text = why === "NOT_CONNECTED" ? "Mesh radio disconnected" : why === "NO_DEST" ? "No address for " + name : "Ping failed";
+      pingRefresh();
+    }
+    return p;
+  }
+  function pingFinish(p, parts) {
+    p.pending = false;
+    clearTimeout(p.timer);
+    p.text = parts.filter(Boolean).join(" \u00b7 ");
+    p.at = Date.now();
+    pingRefresh();
+    pingAllNext();
+  }
+  function meshPingReply(e) {
+    const m = st.mesh;
+    let p = null;
+    for (const x of m.pings.values()) if (x.pending && x.pktId === e.requestId) { p = x; break; }
+    if (!p) return;
+    const ms = Math.max(0, Date.now() - p.sentAt);
+    const tr = e.trace || {};
+    const back = Array.isArray(tr.routeBack) ? tr.routeBack.length : 0;
+    const towards = Array.isArray(tr.route) ? tr.route.length : 0;
+    const hops = Math.max(back, towards) + 1;
+    let snr = null;
+    const sb = (tr.snrBack || []).filter((x) => typeof x === "number");
+    if (sb.length) snr = sb[sb.length - 1];
+    else if (Number.isFinite(e.snr)) snr = e.snr;
+    const n = m.nodes.get(p.id);
+    if (n && Number.isFinite(e.rssi) && e.rssi) n.rssi = e.rssi;
+    const own = ownMeshPosition();
+    const dist = n && own ? hopDistText(own, n) : "";
+    pingFinish(p, ["Pong from " + p.name, ms + " ms", snr != null ? "SNR " + (snr > 0 ? "+" : "") + snr + " dB" : "", Number.isFinite(e.rssi) && e.rssi ? "RSSI " + e.rssi + " dBm" : "", hops + (hops === 1 ? " hop" : " hops"), dist]);
+  }
+  function meshPingRouting(e) {
+    if (!e.routing) return; // ACK from the mesh itself is not the traceroute reply
+    for (const p of st.mesh.pings.values()) if (p.pending && p.pktId === e.requestId) { pingFinish(p, ["No reply from " + p.name, e.routingName || "Failed"]); }
+  }
+  function meshPingMcStatus(e) {
+    const m = st.mesh;
+    let p = null;
+    for (const x of m.pings.values()) if (x.pending && x.prefix && e.fromPrefix && (x.prefix.slice(0, 8) === e.fromPrefix.slice(0, 8))) { p = x; break; }
+    if (!p) return;
+    const ms = Math.max(0, Date.now() - p.sentAt);
+    const n = m.nodes.get(p.id);
+    if (n) { if (Number.isFinite(e.voltage)) n.voltage = e.voltage; if (Number.isFinite(e.rssi)) n.rssi = e.rssi; if (n) meshPush(n); }
+    const own = ownMeshPosition();
+    const dist = n && own ? hopDistText(own, n) : "";
+    const hops = n && Number.isFinite(n.hops) ? n.hops + 1 : null;
+    pingFinish(p, ["Pong from " + p.name, ms + " ms", Number.isFinite(e.rssi) ? "RSSI " + e.rssi + " dBm" : "", hops ? hops + (hops === 1 ? " hop" : " hops") : "", Number.isFinite(e.voltage) ? e.voltage.toFixed(2) + " V" : "", dist]);
+  }
+  async function meshPingAll() {
+    const m = st.mesh;
+    if (!m.dev) { m.pingAll = "Connect a mesh radio to ping"; pingRefresh(); return; }
+    const ids = Array.from(m.nodes.values()).filter((n) => !n.own && n.id !== m.myId && (m.dev.proto !== "MeshCore" || String(n.pubkey || "").length >= 64))
+      .sort((a, b) => (b.heardAt || 0) - (a.heardAt || 0)).slice(0, 5).map((n) => n.id);
+    if (!ids.length) { m.pingAll = "No nodes heard yet"; pingRefresh(); return; }
+    m.pingQueue = ids;
+    m.pingAll = "Pinging " + ids.length + (ids.length === 1 ? " node\u2026" : " nodes\u2026");
+    pingRefresh();
+    pingAllNext(true);
+  }
+  function pingAllNext(first) {
+    const m = st.mesh;
+    if (!m.pingQueue) return;
+    if (!first && m.pingBusy) m.pingBusy = false;
+    if (m.pingBusy) return;
+    const id = m.pingQueue.shift();
+    if (!id) { m.pingQueue = null; m.pingAll = "Range test finished"; pingRefresh(); setTimeout(() => { if (m.pingAll === "Range test finished") { m.pingAll = ""; pingRefresh(); } }, 8000); return; }
+    m.pingBusy = true;
+    meshPing(id).then(() => { const p = m.pings.get(id); if (p && !p.pending) { m.pingBusy = false; setTimeout(() => pingAllNext(true), 1500); } });
+  }
+  function meshDmPick(id) {
+    if (!id) return;
+    meshChatDraft();
+    st.mesh.chat.to = "dm:" + id;
+    const toSel = st.wb && st.wb.querySelector("[data-mesh-chat-to]");
+    if (toSel && [...toSel.options].some((o) => o.value === st.mesh.chat.to)) toSel.value = st.mesh.chat.to;
+    if (st.wbOpen && st.tab === "mesh") renderMeshTab();
+    const sel = st.wb && st.wb.querySelector("[data-mesh-chat-text]");
+    if (sel && sel.focus) sel.focus();
+  }
+  function hopLineCardHtml(item) {
+    const q = { strong: "strong", medium: "medium", weak: "weak", unknown: "unknown (no SNR / RSSI reported)" }[item.quality] || "";
+    return `<span data-sdr-card="${esc(item.id)}" hidden></span><p class="gsr-src">Mesh hop / signal line \u00b7 ${esc(item.sdrKind === "sitemesh" ? "SITE MESH RADIOS" : "LOCAL MESH NODES")}</p>` + rows([
+      ["Link", (item.aName || "?") + " \u2194 " + (item.bName || "?")],
+      ["SNR", Number.isFinite(item.snr) ? (item.snr > 0 ? "+" : "") + item.snr + " dB" : ""],
+      ["RSSI", Number.isFinite(item.rssi) && item.rssi ? item.rssi + " dBm" : ""],
+      ["Hops", Number.isFinite(item.hops) ? String(item.hops) : ""],
+      ["Distance", Number.isFinite(item.distanceKm) ? (item.distanceKm < 10 ? item.distanceKm.toFixed(1) : Math.round(item.distanceKm)) + " km" : ""],
+      ["Link quality", q],
+    ]);
   }
 
   function renderMeshTab() {
@@ -3229,6 +3569,8 @@
     if (!d) {
       html += `<p class="gsr-empty">${st.dev ? "Mesh nodes are coming from your SDR over the air (LOCAL MESH NODES). Chat is only available when a mesh radio is connected. Connect a Meshtastic or MeshCore radio to read its node list, channels and messages, and to send a text." : "Connect a Meshtastic or MeshCore radio by USB cable or Bluetooth to see its nodes on the map, read its messages, and send a text on a channel or as a direct message."}</p>`;
       html += `<p class="gsr-hint">Works in Chrome, Edge and Opera on a computer (USB or Bluetooth) and Chrome on Android (Bluetooth). Safari, Firefox and iPhone / iPad browsers can't connect to radios.</p>`;
+      html += offlineNoteHtml();
+      if (m.messages.length) html += meshMessagesHtml(m);
       pane.innerHTML = html;
       return;
     }
@@ -3242,22 +3584,35 @@
     meshChatDraft();
     if (!m.channels.length && m.chat.to === "ch:0") { /* default stays primary */ }
     html += `<h4 class="gsr-h">SEND A MESSAGE</h4><div class="gsr-chat" data-mesh-chat>` +
-      `<label class="gsr-chat-to">To<select class="gsr-input" data-mesh-chat-to aria-label="Send to a channel or a node">${meshChatOptions()}</select></label>` +
+      `<div class="gsr-row gsr-mesh-dest"><label class="gsr-chat-to">Channel<select class="gsr-input" data-mesh-channel aria-label="LoRa channel for outgoing messages">${meshChannelOptions()}</select></label>` +
+      `<label class="gsr-chat-to">To<select class="gsr-input" data-mesh-chat-to aria-label="Broadcast to all or direct message one node">${meshChatOptions()}</select></label></div>` +
       `<textarea class="gsr-input gsr-chat-text" data-mesh-chat-text rows="3" spellcheck="false" aria-label="Message text" placeholder="Type a message, then tap SEND."></textarea>` +
       `<div class="gsr-row"><span class="gsr-hint" data-mesh-chat-count></span><button type="button" class="gsr-btn gsr-primary" data-sdr-act="mesh-send">SEND</button></div>` +
       `<p class="gsr-hint">Messages go out through your mesh radio only when you tap SEND. They stay on this device and are never shared. Nothing is sent automatically, and radio settings are never changed.</p></div>`;
-    const msgs = m.messages.slice(0, 100).map((x) => `<tr class="${x.outgoing ? "is-out" : ""}"><td>${esc(x.t)}</td><td>${esc(x.ch)}</td><td>${esc(x.outgoing ? "You" : (x.from || x.fromId || ""))}</td><td class="gsr-msg">${esc(x.text)}${x.statusText ? ` <em>${esc(x.statusText)}</em>` : ""}</td></tr>`).join("");
-    html += `<h4 class="gsr-h">MESSAGES <em>${m.messages.length}</em></h4>` + (msgs ? `<div class="gsr-list" data-mesh-msglist>${tableHtml(["TIME", "TO / CHANNEL", "FROM", "MESSAGE"], msgs)}</div>` : `<p class="gsr-empty">No messages since connecting. New channel and direct messages your radio receives appear here. Messages you send show up with a delivery status.</p>`);
+    html += offlineNoteHtml();
+    html += meshMessagesHtml(m);
     const list = Array.from(m.nodes.values()).sort((a, b) => (b.own ? 1 : 0) - (a.own ? 1 : 0) || (b.heardAt || 0) - (a.heardAt || 0)).slice(0, 150);
-    const nb = list.map((n) => `<tr><td>${esc((n.own ? "★ " : "") + (n.longName || n.shortName || n.id))}</td><td>${esc(n.id)}</td><td>${esc(n.hw || n.nodeKind || "")}</td><td>${esc(Number.isFinite(n.battery) ? (n.battery > 100 ? "ext" : n.battery + "%") : "")}</td><td>${esc(Number.isFinite(n.lat) ? "yes" : "no")}</td><td>${esc(n.hops != null ? n.hops : "")}</td><td>${esc(n.own ? "now" : agoLong(n.heardAt))}</td></tr>`).join("");
-    html += `<h4 class="gsr-h">NODES <em>${m.nodes.size}</em></h4><div class="gsr-list">${tableHtml(["NAME", "ID", "HARDWARE", "BATTERY", "ON MAP", "HOPS", "HEARD"], nb)}</div>`;
+    const nb = list.map((n) => {
+      const canDm = !n.own && (m.dev.proto !== "MeshCore" || ((n.pubkey || n.pubkeyPrefix || "").length >= 12));
+      const ping = m.pings.get(n.id);
+      const acts = n.own ? "" : (canDm ? `<button type="button" class="gsr-btn gsr-mini" data-sdr-act="mesh-dm" data-node="${esc(n.id)}" title="Direct message this node">DM</button>` : "") +
+        ` <button type="button" class="gsr-btn gsr-mini" data-sdr-act="mesh-ping" data-node="${esc(n.id)}" title="Ping / range test this node">PING</button>`;
+      return `<tr data-mesh-node="${esc(n.id)}"><td>${esc((n.own ? "★ " : "") + (n.longName || n.shortName || n.id))}<br><small>${esc(n.id)}</small></td><td>${esc(batteryText(n.battery))}</td><td>${esc(Number.isFinite(n.voltage) && n.voltage ? n.voltage.toFixed(2) + " V" : "")}</td><td>${esc(Number.isFinite(n.chUtil) ? n.chUtil.toFixed(1) + "%" : "")}</td><td>${esc(Number.isFinite(n.airUtilTx) ? n.airUtilTx.toFixed(1) + "%" : "")}</td><td>${esc(signalText(n))}</td><td>${esc(n.hops != null ? n.hops : "")}</td><td>${esc(n.own ? "now" : agoLong(n.heardAt))}</td><td class="gsr-mesh-acts">${acts}${ping && ping.text ? `<br><small class="gsr-mesh-ping" data-mesh-ping-result="${esc(n.id)}">${esc(ping.text)}</small>` : ""}</td></tr>`;
+    }).join("");
+    html += `<div class="gsr-row gsr-mesh-tools"><label class="gsr-check"><input type="checkbox" data-mesh-hop-lines ${m.hopLines !== false ? "checked" : ""}> Show hop lines</label><button type="button" class="gsr-btn gsr-mini" data-sdr-act="mesh-ping-all">PING MESH</button>${m.pingAll ? `<span class="gsr-hint" data-mesh-ping-all>${esc(m.pingAll)}</span>` : ""}</div>`;
+    html += `<h4 class="gsr-h">NODES <em>${m.nodes.size}</em></h4><div class="gsr-list gsr-mesh-nodes">${tableHtml(["NAME", "BATTERY", "VOLTAGE", "CH UTIL", "AIR UTIL TX", "SNR / RSSI", "HOPS", "HEARD", "ACTIONS"], nb)}</div>`;
     html += `<p class="gsr-hint">Settings, position and reboot are never written to the radio. With SHARE LIVE FEED on, only node positions heard over the air in the last 15 minutes are shared (never message text, never your own node or anything within 2 km of it).</p>`;
     const top = pane.scrollTop;
     pane.innerHTML = html;
     pane.scrollTop = top;
     const to = pane.querySelector("[data-mesh-chat-to]");
     const tx = pane.querySelector("[data-mesh-chat-text]");
-    if (to) { const ok = [...to.options].some((o) => o.value === m.chat.to); to.value = ok ? m.chat.to : (to.options[0] ? to.options[0].value : "ch:0"); m.chat.to = to.value; }
+    if (to) {
+      if (String(m.chat.to || "").slice(0, 3) === "ch:") { m.chat.channel = parseInt(String(m.chat.to).slice(3), 10) || 0; m.chat.to = "broadcast"; }
+      const ok = [...to.options].some((o) => o.value === m.chat.to); to.value = ok ? m.chat.to : "broadcast"; m.chat.to = to.value;
+    }
+    const chSel = pane.querySelector("[data-mesh-channel]");
+    if (chSel) { const want = String(Number.isFinite(m.chat.channel) ? m.chat.channel : 0); if ([...chSel.options].some((o) => o.value === want)) chSel.value = want; }
     if (tx) tx.value = m.chat.text || "";
     meshChatMeta();
     if (caret) {
@@ -3383,6 +3738,9 @@
       else if (a === "mesh-tab") openWorkbench("mesh");
       else if (a === "mesh-workbench") { if (st.wbOpen && st.tab === "mesh" && !(st.wb && st.wb.classList.contains("is-min"))) closeWorkbench(); else openWorkbench("mesh"); }
       else if (a === "mesh-send") meshSend();
+      else if (a === "mesh-dm") meshDmPick(act.dataset.node);
+      else if (a === "mesh-ping") meshPing(act.dataset.node);
+      else if (a === "mesh-ping-all") meshPingAll();
       else if (a === "mydev") myDevicesClick();
       else if (a === "workbench") { if (st.wbOpen && !(st.wb && st.wb.classList.contains("is-min"))) closeWorkbench(); else openWorkbench(); }
       return;
@@ -3427,7 +3785,7 @@
       disconnect: () => disconnect(),
       feedIq: (buf) => onSamples(buf), // GS-241 QA: push a synthetic IQ buffer through the same path as USB samples
       connectMeshSim: async (proto, lat, lon) => {
-        await loadScript("/mesh-device.js?v=" + V); await loadScript("/mesh-sim.js?v=" + V);
+        await loadScript("/mesh-device.js?v=" + V + "m247"); await loadScript("/mesh-sim.js?v=" + V);
         const rx = receiver();
         const sim = root.GsaMeshSim[proto === "meshcore" ? "meshcore" : "meshtastic"]({ lat: Number.isFinite(lat) ? lat : rx ? rx.lat : 29.76, lon: Number.isFinite(lon) ? lon : rx ? rx.lon : -95.37 });
         root.__gsMeshSimState = sim;
@@ -3439,6 +3797,13 @@
       sendMeshChat: (to, text) => meshSend(to, text),
       siteMesh: () => ({ peers: st.siteMesh.peers, onMap: visibleTargets("sitemesh").length, locSource: st.siteMesh.lastLocSource, gatewayId: st.siteMesh.gatewayId, siteGeo: st.siteMesh.siteGeo }),
       bridge: () => ({ wired: st.bridge.wired, txCount: st.bridge.txCount, rxCount: st.bridge.rxCount, queueLen: st.bridge.txQueue.length }),
+      hopLines: () => ({ on: st.mesh.hopLines !== false, sitemesh: L() && L().hopLineList ? L().hopLineList("sitemesh") : [], mesh: L() && L().hopLineList ? L().hopLineList("mesh") : [] }),
+      setHopLines: (on) => setHopLinesOn(on),
+      ping: (id) => meshPing(id),
+      pingAll: () => meshPingAll(),
+      pings: () => Array.from(st.mesh.pings.values()).map((p) => ({ id: p.id, text: p.text, pending: !!p.pending })),
+      offline: () => ({ queued: offlineCount(), bridgeQueued: st.bridge.offlineQ ? st.bridge.offlineQ.size() : 0, note: offlineNoteHtml() }),
+      flushOffline: () => flushOfflineQueue(),
       postPresenceNow: () => postSiteMeshPresence(),
       fetchPeersNow: () => fetchSiteMeshPeers(),
       injectSiteGeo: (lat, lon) => { st.siteMesh.siteGeo = { lat, lon, at: Date.now() }; },

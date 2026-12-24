@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the domain sites as copies of the Global Status app (GS-189).
+GS-247: rebuilt every site with fresh ?v= strings for mesh hop/signal lines on the globe, LoRa channel switcher + direct messages, node telemetry + Ping / Range Test, delivery ACK badges and offline reconnect queue.
 GS-245: rebuilt every site with fresh ?v= strings for Digital TV (ATSC) HackRF 8 MHz filter + RF amp, live signal meter, and independent Pop-Out TV window beside SDR Workbench.
 GS-244: rebuilt every site with fresh ?v= strings for SITE MESH RADIOS shared map (with site-geo fallback) and two-way Site <-> LoRa Radio Bridge.
 GS-243: rebuilt every site with fresh ?v= strings for mixed analog + trunked Scan Bank and auto-trunked TUNE (the row TRUNK button was removed). Each site is a copy of

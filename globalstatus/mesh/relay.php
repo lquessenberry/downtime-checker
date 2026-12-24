@@ -1068,6 +1068,36 @@ function gsa_mesh_prune_ephemeral(array &$data, int $now): void
 }
 
 /**
+ * GS-247: optional node telemetry (battery %, voltage, channel / air utilization, uptime).
+ * Only finite, in-range numbers are kept.
+ *
+ * @param array<string, mixed> $src
+ * @return array<string, float|int>
+ */
+function gsa_mesh_clean_telemetry(array $src): array
+{
+    $out = array();
+    $ranges = array(
+        'battery' => array(0, 101, true),
+        'voltage' => array(0, 60, false),
+        'chUtil' => array(0, 100, false),
+        'airUtilTx' => array(0, 100, false),
+        'uptime' => array(0, 4294967295, true),
+    );
+    foreach ($ranges as $key => $rule) {
+        if (!isset($src[$key]) || !is_numeric($src[$key])) {
+            continue;
+        }
+        $v = (float) $src[$key];
+        if (!is_finite($v) || $v < $rule[0] || $v > $rule[1]) {
+            continue;
+        }
+        $out[$key] = $rule[2] ? (int) round($v) : round($v, 2);
+    }
+    return $out;
+}
+
+/**
  * Store or remove live presence for a connected site mesh radio and its over-the-air neighbors.
  *
  * @param array<string, mixed> $input
@@ -1128,8 +1158,13 @@ function gsa_mesh_accept_presence(array $input, string $ip, int $now, bool $rate
             if (isset($nb['rssi']) && is_numeric($nb['rssi']) && is_finite((float) $nb['rssi'])) {
                 $item['rssi'] = (int) round((float) $nb['rssi']);
             }
-            if (isset($nb['hops']) && is_numeric($nb['hops']) && (int) $nb['hops'] >= 0 && (int) $nb['hops'] <= 15) {
-                $item['hops'] = (int) $nb['hops'];
+            $hopsRaw = $nb['hopsAway'] ?? ($nb['hops'] ?? null);
+            if ($hopsRaw !== null && is_numeric($hopsRaw) && (int) $hopsRaw >= 0 && (int) $hopsRaw <= 15) {
+                $item['hops'] = (int) $hopsRaw;
+                $item['hopsAway'] = (int) $hopsRaw;
+            }
+            foreach (gsa_mesh_clean_telemetry($nb) as $tk => $tv) {
+                $item[$tk] = $tv;
             }
             $neighbors[] = $item;
             if (count($neighbors) >= GSA_MESH_NEIGHBORS_CAP) {
@@ -1138,8 +1173,9 @@ function gsa_mesh_accept_presence(array $input, string $ip, int $now, bool $rate
         }
     }
 
+    $telemetry = gsa_mesh_clean_telemetry(isset($input['telemetry']) && is_array($input['telemetry']) ? $input['telemetry'] : $input);
     $ipHash = gsa_mesh_ip_hash($ip);
-    return gsa_mesh_with_json(function (array $data) use ($nodeId, $shortName, $longName, $protocol, $coord, $locSource, $neighbors, $ipHash, $now, $rateLimit): array {
+    return gsa_mesh_with_json(function (array $data) use ($nodeId, $shortName, $longName, $protocol, $coord, $locSource, $neighbors, $telemetry, $ipHash, $now, $rateLimit): array {
         gsa_mesh_prune_ephemeral($data, $now);
         if ($rateLimit) {
             $rateKey = $ipHash . ':' . $nodeId;
@@ -1161,6 +1197,7 @@ function gsa_mesh_accept_presence(array $input, string $ip, int $now, bool $rate
             'locSource' => $locSource,
             'updatedAt' => $now,
             'neighbors' => $neighbors,
+            'telemetry' => $telemetry,
         );
         gsa_mesh_prune_ephemeral($data, $now);
         return array($data, array(
@@ -1196,6 +1233,7 @@ function gsa_mesh_list_peers(int $now): array
                 'locSource' => (string) ($peer['locSource'] ?? 'radio-gps'),
                 'updatedAt' => (int) ($peer['updatedAt'] ?? 0),
                 'neighbors' => is_array($peer['neighbors'] ?? null) ? $peer['neighbors'] : array(),
+                'telemetry' => is_array($peer['telemetry'] ?? null) ? $peer['telemetry'] : array(),
             );
         }
         return array($data, $list);

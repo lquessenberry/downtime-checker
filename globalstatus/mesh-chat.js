@@ -813,6 +813,138 @@
     return currentRoom() || prefs.room || "global";
   }
 
+  // ------------------------------------------------------------------ GS-247 mesh upgrades (pure helpers)
+  // Hop / signal line colours, delivery badges, offline reconnect queue and DM isolation.
+  var HOP_LINE_COLORS = { strong: "#12b76a", medium: "#f59e0b", weak: "#f87171", unknown: "#38bdf8" };
+  function linkQuality(snr, rssi) {
+    var s = typeof snr === "number" && isFinite(snr) ? snr : null;
+    var r = typeof rssi === "number" && isFinite(rssi) && rssi !== 0 ? rssi : null;
+    var level = "unknown";
+    if (s != null) level = s >= 5 ? "strong" : s >= -5 ? "medium" : "weak";
+    else if (r != null) level = r >= -95 ? "strong" : r >= -115 ? "medium" : "weak";
+    return { level: level, color: HOP_LINE_COLORS[level], dashed: level === "unknown" };
+  }
+
+  // Presence payload for /mesh/relay.php?action=presence: the reporting radio plus every
+  // heard over-the-air neighbour with coordinates (when known), snr, rssi and hopsAway.
+  function presencePayload(radio, neighbors) {
+    radio = radio || {};
+    var out = {
+      nodeId: String(radio.nodeId || ""),
+      shortName: String(radio.shortName || ""),
+      longName: String(radio.longName || ""),
+      protocol: radio.protocol === "meshcore" ? "meshcore" : "meshtastic",
+      lat: radio.lat,
+      lon: radio.lon,
+      locSource: radio.locSource === "site-geo" ? "site-geo" : "radio-gps",
+      neighbors: []
+    };
+    var tele = {};
+    ["battery", "voltage", "chUtil", "airUtilTx", "uptime"].forEach(function (k) {
+      if (typeof radio[k] === "number" && isFinite(radio[k])) tele[k] = radio[k];
+    });
+    if (Object.keys(tele).length) out.telemetry = tele;
+    (neighbors || []).forEach(function (n) {
+      if (!n || !n.nodeId || n.nodeId === out.nodeId || n.viaMqtt) return;
+      var item = { nodeId: String(n.nodeId), shortName: String(n.shortName || ""), longName: String(n.longName || "") };
+      if (typeof n.lat === "number" && typeof n.lon === "number" && isFinite(n.lat) && isFinite(n.lon)) { item.lat = n.lat; item.lon = n.lon; }
+      if (typeof n.snr === "number" && isFinite(n.snr)) item.snr = n.snr;
+      if (typeof n.rssi === "number" && isFinite(n.rssi)) item.rssi = n.rssi;
+      var hops = typeof n.hopsAway === "number" ? n.hopsAway : n.hops;
+      if (typeof hops === "number" && isFinite(hops)) { item.hops = hops; item.hopsAway = hops; }
+      ["battery", "voltage", "chUtil", "airUtilTx"].forEach(function (k) {
+        if (typeof n[k] === "number" && isFinite(n[k])) item[k] = n[k];
+      });
+      out.neighbors.push(item);
+    });
+    return out;
+  }
+
+  // Hop lines from the peers list: each site radio -> each neighbour it hears, and one line
+  // between two connected site radios when either reports hearing the other over LoRa.
+  function hopLinksFromPeers(peers) {
+    var byId = {}, links = [], seen = {};
+    (peers || []).forEach(function (p) { if (p && p.nodeId) byId[p.nodeId] = p; });
+    function ok(lat, lon) { return typeof lat === "number" && typeof lon === "number" && isFinite(lat) && isFinite(lon) && !(Math.abs(lat) < 1e-4 && Math.abs(lon) < 1e-4); }
+    function nm(x) { return (x && (x.shortName || x.longName || x.nodeId)) || "?"; }
+    (peers || []).forEach(function (p) {
+      if (!p || !p.nodeId || !ok(p.lat, p.lon) || !Array.isArray(p.neighbors)) return;
+      p.neighbors.forEach(function (nb) {
+        if (!nb || !nb.nodeId || nb.nodeId === p.nodeId) return;
+        var other = byId[nb.nodeId];
+        var lat = other && ok(other.lat, other.lon) ? other.lat : nb.lat;
+        var lon = other && ok(other.lat, other.lon) ? other.lon : nb.lon;
+        if (!ok(lat, lon)) return;
+        var key = [p.nodeId, nb.nodeId].sort().join("|");
+        if (seen[key]) {
+          // keep the better-known signal if the reverse direction reports one
+          var ex = seen[key];
+          if (ex.snr == null && typeof nb.snr === "number") ex.snr = nb.snr;
+          if (ex.rssi == null && typeof nb.rssi === "number") ex.rssi = nb.rssi;
+          return;
+        }
+        var ln = {
+          id: "hop-" + key, aId: p.nodeId, bId: nb.nodeId,
+          aName: nm(p), bName: other ? nm(other) : nm(nb),
+          aLat: p.lat, aLon: p.lon, bLat: lat, bLon: lon,
+          peerToPeer: Boolean(other), hops: typeof nb.hopsAway === "number" ? nb.hopsAway : nb.hops
+        };
+        if (typeof nb.snr === "number" && isFinite(nb.snr)) ln.snr = nb.snr;
+        if (typeof nb.rssi === "number" && isFinite(nb.rssi)) ln.rssi = nb.rssi;
+        seen[key] = ln;
+        links.push(ln);
+      });
+    });
+    return links;
+  }
+
+  // Delivery status badge for an outbound LoRa message.
+  // queued -> sent -> ack (green) | noack / failed (amber/red)
+  function ackBadge(msg) {
+    var stt = msg && msg.status;
+    if (stt === "queued") return { key: "queued", text: "Queued", cls: "is-queued" };
+    if (stt === "sending") return { key: "sending", text: "Sending\u2026", cls: "is-sending" };
+    if (stt === "delivered" || stt === "ack") return { key: "ack", text: "\u2713 ACK", cls: "is-ack" };
+    if (stt === "noack") return { key: "noack", text: "\u26a0 No ACK", cls: "is-noack" };
+    if (stt === "failed") return { key: "failed", text: "\u26a0 " + ((msg && msg.statusText) || "Failed"), cls: "is-failed" };
+    if (stt === "sent") {
+      if (msg && msg.awaitAck) return { key: "sent", text: "Sent \u00b7 waiting for ACK", cls: "is-sent" };
+      return { key: "sent", text: "Sent", cls: "is-sent" };
+    }
+    return { key: "", text: (msg && msg.statusText) || "", cls: "" };
+  }
+
+  // In-memory offline reconnect queue: capped (20) with a 5-minute expiry.
+  function createOfflineQueue(opts) {
+    opts = opts || {};
+    var cap = opts.cap || 20, ttl = opts.ttlMs || 5 * 60e3;
+    var now = opts.now || function () { return Date.now(); };
+    var items = [];
+    function prune() { var cut = now() - ttl; items = items.filter(function (x) { return x.queuedAt >= cut; }); }
+    return {
+      push: function (item) {
+        prune();
+        var rec = Object.assign({}, item, { queuedAt: now() });
+        items.push(rec);
+        var dropped = null;
+        while (items.length > cap) dropped = items.shift();
+        return { size: items.length, dropped: dropped };
+      },
+      drain: function () { prune(); var out = items; items = []; return out; },
+      size: function () { prune(); return items.length; },
+      list: function () { prune(); return items.slice(); },
+      clear: function () { items = []; }
+    };
+  }
+
+  // Direct (unicast) LoRa messages must never be posted into public GLOBAL CHAT.
+  function isPublicBridgeable(ev) {
+    if (!ev || ev.dm) return false;
+    if (ev.broadcast === false) return false;
+    if (ev.to != null && ev.to !== 0xffffffff) return false;
+    return !!ev.text;
+  }
+
   var api = {
     cleanText: cleanText,
     validNick: validNick,
@@ -829,7 +961,13 @@
     isBridgeActive: isBridgeActive,
     getRoom: getRoom,
     onWebMessage: onWebMessage,
-    injectMessage: injectMessage
+    injectMessage: injectMessage,
+    linkQuality: linkQuality,
+    presencePayload: presencePayload,
+    hopLinksFromPeers: hopLinksFromPeers,
+    ackBadge: ackBadge,
+    createOfflineQueue: createOfflineQueue,
+    isPublicBridgeable: isPublicBridgeable
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -841,7 +979,13 @@
       allowNetwork: allowNetwork,
       wantsRadio: wantsRadio,
       utf8Bytes: utf8Bytes,
-      viaLabel: viaLabel
+      viaLabel: viaLabel,
+      linkQuality: linkQuality,
+      presencePayload: presencePayload,
+      hopLinksFromPeers: hopLinksFromPeers,
+      ackBadge: ackBadge,
+      createOfflineQueue: createOfflineQueue,
+      isPublicBridgeable: isPublicBridgeable
     };
   }
   root.GsaMeshChat = api;

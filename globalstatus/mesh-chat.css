@@ -194,3 +194,20 @@
 .gs-mesh-chat-toggle-sub.is-paused {
   color: #fbbf24;
 }
+
+/* GS-247: delivery badges, DM badges, hop-line toggle, node actions */
+.gsr-mesh-ack { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 600; border: 1px solid #64748b; color: #cbd5e1; white-space: nowrap; }
+.gsr-mesh-ack.is-ack { border-color: #12b76a; color: #6ee7b7; background: rgba(18, 183, 106, 0.16); }
+.gsr-mesh-ack.is-noack, .gsr-mesh-ack.is-failed { border-color: #f59e0b; color: #fcd34d; background: rgba(245, 158, 11, 0.14); }
+.gsr-mesh-ack.is-queued { border-color: #38bdf8; color: #7dd3fc; background: rgba(56, 189, 248, 0.12); }
+.gsr-mesh-dm { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; border: 1px solid #c4b5fd; color: #ddd6fe; }
+.gsr-mesh-queued { color: #7dd3fc; font-weight: 600; }
+.gsr-mesh-dest { flex-wrap: wrap; gap: 8px; }
+.gsr-mesh-dest label { flex: 1 1 180px; }
+.gsr-mesh-tools { flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0 2px; }
+.gsr-mesh-tools .gsr-check { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #d7e6ea; cursor: pointer; user-select: none; }
+.gsr-btn.gsr-mini { min-height: 24px; padding: 2px 8px; font-size: 10px; }
+.gsr-mesh-acts { white-space: nowrap; }
+.gsr-mesh-ping { color: #6ee7b7; }
+.gsr-mesh-nodes td small { color: #94a3b8; font-size: 10px; }
+tr.is-dm td:nth-child(2) { color: #ddd6fe; }

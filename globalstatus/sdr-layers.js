@@ -173,6 +173,7 @@
     const s = sets[kind];
     if (!s) return;
     s.bb.removeAll(); s.labels.removeAll(); s.lines.removeAll(); s.items.clear();
+    if (s.hop) s.hop.clear();
     request();
   }
   function show(kind, on) {
@@ -180,6 +181,7 @@
     if (!s) return;
     s.on = Boolean(on);
     s.lines.show = s.bb.show = s.labels.show = s.on;
+    if (s.hop) for (const rec of s.hop.values()) rec.line.show = s.on;
     dirty = true;
     request();
   }
@@ -239,6 +241,148 @@
     }
   }
 
+  // ------------------------------------------------------------------ GS-247 mesh hop / signal lines
+  // links: [{ id, aLat, aLon, bLat, bLon, aName, bName, snr, rssi, hops, ... }]
+  // Strong: SNR >= 5 dB or RSSI >= -95 dBm (green). Medium: SNR -5..5 dB or RSSI -115..-95 dBm (amber).
+  // Weak: SNR < -5 dB or RSSI < -115 dBm (red). Unknown SNR/RSSI: cyan dashed.
+  const HOP_COLORS = { strong: "#12b76a", medium: "#f59e0b", weak: "#f87171", unknown: "#38bdf8" };
+  let hopLinesOn = true;
+  function linkQuality(snr, rssi) {
+    const s = typeof snr === "number" && Number.isFinite(snr) ? snr : null;
+    const r = typeof rssi === "number" && Number.isFinite(rssi) && rssi !== 0 ? rssi : null;
+    let level = "unknown";
+    if (s != null) level = s >= 5 ? "strong" : s >= -5 ? "medium" : "weak";
+    else if (r != null) level = r >= -95 ? "strong" : r >= -115 ? "medium" : "weak";
+    return { level, color: HOP_COLORS[level], dashed: level === "unknown" };
+  }
+  function hopTip(ln, km) {
+    const parts = [String(ln.aName || "?") + " \u2194 " + String(ln.bName || "?")];
+    const sig = [];
+    if (typeof ln.snr === "number" && Number.isFinite(ln.snr)) sig.push("SNR " + (ln.snr > 0 ? "+" : "") + ln.snr + " dB");
+    if (typeof ln.rssi === "number" && Number.isFinite(ln.rssi) && ln.rssi !== 0) sig.push("RSSI " + ln.rssi + " dBm");
+    parts.push(sig.length ? sig.join(" / ") : "SNR unknown");
+    if (typeof ln.hops === "number" && Number.isFinite(ln.hops)) parts.push(ln.hops + (ln.hops === 1 ? " hop" : " hops"));
+    if (Number.isFinite(km)) parts.push(km < 10 ? km.toFixed(1) + " km" : Math.round(km) + " km");
+    return parts.join(" \u00b7 ");
+  }
+  function setHopLines(kind, links) {
+    const s = set(kind);
+    if (!s) return 0;
+    const Cs = C();
+    if (!s.hop) s.hop = new Map();
+    const keep = new Set();
+    if (hopLinesOn) {
+      for (const ln of links || []) {
+        if (!ln || !ln.id || ![ln.aLat, ln.aLon, ln.bLat, ln.bLon].every((x) => typeof x === "number" && Number.isFinite(x))) continue;
+        keep.add(ln.id);
+        const q = linkQuality(ln.snr, ln.rssi);
+        const km = distanceKm({ lat: ln.aLat, lon: ln.aLon }, { lat: ln.bLat, lon: ln.bLon });
+        const item = Object.assign({}, ln, {
+          sdr: true, sdrKind: kind, hopLine: true, quality: q.level, color: q.color, distanceKm: km,
+          lat: (ln.aLat + ln.bLat) / 2, lon: (ln.aLon + ln.bLon) / 2,
+          name: String(ln.aName || "?") + " \u2194 " + String(ln.bName || "?"),
+        });
+        item.tip = hopTip(ln, km);
+        item.kind = "MESH HOP LINE";
+        const positions = [pos(ln.aLon, ln.aLat, 0), pos(ln.bLon, ln.bLat, 0)];
+        const mat = q.dashed
+          ? Cs.Material.fromType("PolylineDash", { color: color(q.color, 0.72), dashLength: 14 })
+          : Cs.Material.fromType("Color", { color: color(q.color, 0.95) });
+        let rec = s.hop.get(ln.id);
+        if (!rec) {
+          rec = { line: s.lines.add({ positions, width: q.dashed ? 5 : 6, material: mat, id: item }) };
+          s.hop.set(ln.id, rec);
+        } else {
+          rec.line.positions = positions;
+          rec.line.material = mat;
+          rec.line.width = q.dashed ? 5 : 6;
+          rec.line.id = item;
+        }
+        rec.item = item;
+      }
+    }
+    for (const [id, rec] of Array.from(s.hop)) if (!keep.has(id)) { s.lines.remove(rec.line); s.hop.delete(id); }
+    for (const rec of s.hop.values()) rec.line.show = s.on;
+    dirty = true;
+    request();
+    return s.hop.size;
+  }
+  function clearHopLines(kind) {
+    const s = sets[kind];
+    if (!s || !s.hop) return;
+    for (const rec of s.hop.values()) s.lines.remove(rec.line);
+    s.hop.clear();
+    request();
+  }
+  function setHopLinesVisible(on) {
+    hopLinesOn = Boolean(on);
+    if (!hopLinesOn) { clearHopLines("sitemesh"); clearHopLines("mesh"); }
+    return hopLinesOn;
+  }
+  function hopLineList(kind) {
+    const s = sets[kind];
+    if (!s || !s.hop) return [];
+    return Array.from(s.hop.values()).map((rec) => ({ id: rec.item.id, a: rec.item.aName, b: rec.item.bName, snr: rec.item.snr, rssi: rec.item.rssi, hops: rec.item.hops, quality: rec.item.quality, color: rec.item.color, km: rec.item.distanceKm, tip: rec.item.tip, show: rec.line.show }));
+  }
+  // Screen-space distance from a window position to a hop line segment (px).
+  function hopLineNear(position, maxPx) {
+    const v = viewer();
+    if (!v || !hopLinesOn) return null;
+    const Cs = C();
+    const ST = Cs.SceneTransforms; const toWin = ST.worldToWindowCoordinates || ST.wgs84ToWindowCoordinates;
+    let best = null, bestD = maxPx || 7;
+    for (const kind of ["sitemesh", "mesh"]) {
+      const s = sets[kind];
+      if (!s || !s.on || !s.hop) continue;
+      for (const rec of s.hop.values()) {
+        const it = rec.item;
+        const a = toWin(v.scene, pos(it.aLon, it.aLat, 0)), b = toWin(v.scene, pos(it.bLon, it.bLat, 0));
+        if (!a || !b) continue;
+        const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+        let t = len2 ? ((position.x - a.x) * dx + (position.y - a.y) * dy) / len2 : 0;
+        t = Math.max(0, Math.min(1, t));
+        const d = Math.hypot(position.x - (a.x + t * dx), position.y - (a.y + t * dy));
+        if (d <= bestD) { bestD = d; best = it; }
+      }
+    }
+    return best;
+  }
+  let hopTipEl = null, hopHoverWired = false;
+  function showHopTip(text, x, y) {
+    const doc = root.document;
+    if (!doc) return;
+    if (!hopTipEl) {
+      hopTipEl = doc.createElement("div");
+      hopTipEl.className = "gsr-hop-tip";
+      hopTipEl.setAttribute("role", "tooltip");
+      hopTipEl.style.cssText = "position:fixed;z-index:100000;pointer-events:none;display:none;max-width:320px;padding:5px 9px;border-radius:5px;background:rgba(11,17,23,0.94);border:1px solid #38bdf8;color:#e2e8f0;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 4px 14px rgba(0,0,0,0.5);user-select:none";
+      doc.body.appendChild(hopTipEl);
+    }
+    if (!text) { hopTipEl.style.display = "none"; return; }
+    hopTipEl.textContent = text;
+    hopTipEl.style.display = "block";
+    const w = hopTipEl.offsetWidth || 200;
+    hopTipEl.style.left = Math.max(4, Math.min((root.innerWidth || 1200) - w - 6, x + 14)) + "px";
+    hopTipEl.style.top = Math.max(4, y - 30) + "px";
+  }
+  function wireHopHover() {
+    const v = viewer();
+    if (hopHoverWired || !v || !v.scene || !v.scene.canvas || !root.document) return;
+    hopHoverWired = true;
+    const canvas = v.scene.canvas;
+    let last = 0;
+    canvas.addEventListener("mousemove", (e) => {
+      const now = Date.now();
+      if (now - last < 60) return;
+      last = now;
+      if (!hopLinesOn) { showHopTip(""); return; }
+      const rect = canvas.getBoundingClientRect();
+      const hit = hopLineNear({ x: e.clientX - rect.left, y: e.clientY - rect.top }, 7);
+      if (hit) showHopTip(hit.tip, e.clientX, e.clientY); else showHopTip("");
+    });
+    canvas.addEventListener("mouseleave", () => showHopTip(""));
+  }
+
   function pick(position) {
     const v = viewer();
     if (!v || !Object.values(sets).some((s) => s.on && s.items.size)) return null;
@@ -248,6 +392,7 @@
       const item = hit && hit.id;
       if (item && item.sdr && sets[item.sdrKind] && sets[item.sdrKind].on) return item;
     }
+    if (position) { const ln = hopLineNear(position, 8); if (ln) return ln; } // GS-247: hop line click
     return null;
   }
 
@@ -276,7 +421,8 @@
     viewerFn = typeof v0 === "function" ? v0 : () => v0;
     const v = viewer();
     if (v && v.scene) v.scene.preRender.addEventListener(cull);
+    wireHopHover();
   }
 
-  root.GsaSdrLayers = { KINDS, init, upsert, removeItem, clear, show, setRange, pick, distanceKm, destination, screenOf, frame, count: (k) => (sets[k] ? sets[k].items.size : 0) };
+  root.GsaSdrLayers = { KINDS, init, linkQuality, setHopLines, clearHopLines, setHopLinesVisible, hopLineList, hopLinesOn: () => hopLinesOn, hopLineNear, upsert, removeItem, clear, show, setRange, pick, distanceKm, destination, screenOf, frame, count: (k) => (sets[k] ? sets[k].items.size : 0) };
 })(window);
