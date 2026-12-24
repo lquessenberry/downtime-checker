@@ -49,7 +49,7 @@
       sub: "Chronological Player",
       kind: KIND,
       color: "#12b76a",
-      count: 229,
+      count: 269,
       desc: "Play every dated Biblical pin across all six eras in chronological order from oldest to newest, with Play/Pause, Last/Next, speed slider, seconds per pin, category pin cleanup, and a Start-from date selector.",
       credit: "Dates are approximate and follow traditional Biblical chronology."
     });
@@ -563,7 +563,7 @@
       '<div class="btl-head">' +
         '<div class="btl-head-left">' +
           '<span class="btl-title">Bible Timeline</span>' +
-          '<span class="btl-step-pill" data-btl-step>1 / 229</span>' +
+          '<span class="btl-step-pill" data-btl-step>1 / 269</span>' +
         '</div>' +
         '<div class="btl-head-actions">' +
           '<button type="button" class="btl-min" aria-label="Minimize" title="Minimize">−</button>' +
