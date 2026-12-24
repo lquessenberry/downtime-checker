@@ -1,0 +1,7 @@
+/* globalbiblehistory.app only (GS-251): BIBLICAL FOOTSTEPS · JESUS pin cards. */
+#selected .bf-kicker { display: inline-block; color: #f2c14e; font-size: 0.8em; letter-spacing: 0.08em; }
+#selected .bf-date-main { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 6px; background: rgba(242, 193, 78, 0.16); border: 1px solid rgba(242, 193, 78, 0.45); color: #f6d27a; font-weight: 700; }
+#selected .bf-event { display: block; margin-top: 8px; padding: 6px 8px; border-left: 3px solid #f2c14e; background: rgba(255, 255, 255, 0.03); }
+#selected .bf-date { display: block; color: #f6d27a; font-weight: 700; }
+#selected .bf-text { display: block; margin-top: 2px; color: var(--text); }
+#selected .bf-ref { display: block; margin-top: 2px; color: #b8cbd2; font-style: italic; }

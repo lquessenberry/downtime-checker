@@ -4,6 +4,11 @@
       "group": "history-archaeology",
       "name": "Exodus Route: Traditional Sites",
       "attrs": "data-xl-toggle=cp-exodus-route-traditional-sites data-xl-sub=Migration & Human History"
+    },
+    {
+      "group": "biblical-footsteps",
+      "name": "Jesus",
+      "attrs": "data-xl-toggle=bf-jesus data-xl-sub=Biblical Footsteps"
     }
   ],
   "globalbigfootsightings": [

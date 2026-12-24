@@ -49,6 +49,10 @@ SDR_FEED_DROP_SITES = {"sdr-mesh"}
 # globalbiblehistory only (Will, Dec 24 2026 9:25 AM CT): no GRID TESTER card and no right-side
 # live-feed drawer (POWER OUTAGES / SCANNERS / TRACKER / HUNGER / EMERGENCIES / AIRCRAFT) or its LIST button.
 BIBLE_CLEAN_SITES = {"globalbiblehistory"}
+# globalbiblehistory only (Will, Dec 24 2026, 9:37 AM CT): BIBLICAL FOOTSTEPS category with the JESUS
+# layer (sites/bible-footsteps/). globalstatus/ and every other site are untouched.
+BIBLE_FOOTSTEPS_SITES = {"globalbiblehistory"}
+BIBLE_FOOTSTEPS_DIR = os.path.join(OUT, "bible-footsteps")
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -226,6 +230,8 @@ def build_layers(site, layers):
         drop_sdr_feed_panel(dest)
     if folder in BIBLE_CLEAN_SITES:
         drop_bible_grid_and_feed(dest)
+    if folder in BIBLE_FOOTSTEPS_SITES:
+        add_bible_footsteps(site, dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -422,6 +428,27 @@ def drop_bible_grid_and_feed(dest):
         ('    var gridRow = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
          '    var gridRow = \'\'; // globalbiblehistory: GRID TESTER card removed\n    var gridRowUnused = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
          "grid tester row"),
+    ])
+
+
+def add_bible_footsteps(site, dest):
+    """BIBLICAL FOOTSTEPS -> JESUS layer, globalbiblehistory only (sites/bible-footsteps/). The script
+    adds the category and layer to the extra-layers registry before extra-layers.js builds the
+    sidebar; welcome.js gets the category in its Layers menu list. No links anywhere."""
+    v = site["v"]
+    for name in ("biblical-footsteps.js", "biblical-footsteps.css"):
+        shutil.copyfile(os.path.join(BIBLE_FOOTSTEPS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/biblical-footsteps.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "biblical footsteps script"),
+        ("</head>", '  <link rel="stylesheet" href="/biblical-footsteps.css?v=%s" />\n</head>' % v, "biblical footsteps css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "history", group: "group-history-archaeology",',
+         '    { id: "biblical-footsteps", group: "group-biblical-footsteps", title: "5 BC – AD 33 · Life of Jesus", sub: "Places from the life and ministry of Jesus, with historical dates and Scripture", view: [34.0, 29.8, 36.2, 33.6], icon: I.column },\n'
+         '    { id: "history", group: "group-history-archaeology",',
+         "biblical footsteps category"),
     ])
 
 
