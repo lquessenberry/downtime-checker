@@ -242,8 +242,16 @@
   function buildTerrTimeline() {
     if (terrTimeline && terrTimeline.length) return terrTimeline;
     var BT = root.GsaBibleTerritories;
-    if (!BT || !BT.getEntries) return [];
-    terrTimeline = BT.getEntries();
+    var BW = root.GsaBibleWorldKingdoms;
+    var list = [];
+    if (state.includeWorldKingdoms && BW && BW.getEra0TimelineEntries) {
+      list = list.concat(BW.getEra0TimelineEntries());
+    }
+    if (BT && BT.getEntries) {
+      list = list.concat(BT.getEntries());
+    }
+    list.forEach(function (e, i) { e.index = i; });
+    terrTimeline = list;
     return terrTimeline;
   }
 
@@ -265,8 +273,10 @@
     secondsPerPin: 8,
     speed: 1.0,
     removePrevCat: false,
+    includeWorldKingdoms: Boolean(root.GsaBibleWorldKingdoms),
     activeCatId: null,
     activeTerrLayerKey: null,
+    activeWorldLayerKey: null,
     activeTimelineKey: null,
     switchingTimeline: false,
     dwellStartMs: 0,
@@ -316,6 +326,21 @@
       root.GsaBibleTerritories.flyToTerritory(entry.layerKey, entry.terrId);
       return;
     }
+    if (entry.entryKind === "world-kingdom" && root.GsaBibleWorldKingdoms) {
+      if (root.GsaBibleWorldKingdoms.dataCache && root.GsaBibleWorldKingdoms.dataCache[entry.layerKey]) {
+        root.GsaBibleWorldKingdoms.flyToKingdom(entry.layerKey, entry.kingdomId);
+        return;
+      }
+      try {
+        v.camera.cancelFlight();
+        v.camera.flyTo({
+          destination: root.Cesium.Cartesian3.fromDegrees(entry.lon, entry.lat, 3400000),
+          duration: 0.9
+        });
+        if (v.scene && v.scene.requestRender) v.scene.requestRender();
+      } catch (e) {}
+      return;
+    }
     if (!Number.isFinite(entry.lat) || !Number.isFinite(entry.lon)) return;
     try {
       v.camera.cancelFlight();
@@ -354,19 +379,51 @@
     state.activeTerrLayerKey = targetKey;
   }
 
+  function syncWorldKingdomOverlayForCat(catId) {
+    var BW = root.GsaBibleWorldKingdoms;
+    if (!BW || !BW.byCat) return;
+    var targetKey = state.includeWorldKingdoms ? (BW.byCat[catId] || null) : null;
+    if (state.activeWorldLayerKey && state.activeWorldLayerKey !== targetKey) {
+      setLayerQuiet(state.activeWorldLayerKey, false);
+    }
+    if (targetKey) {
+      setLayerQuiet(targetKey, true);
+    }
+    state.activeWorldLayerKey = targetKey;
+  }
+
   function syncLayersForEntry(entry) {
     var X = root.GsaExtraLayers;
     var BT = root.GsaBibleTerritories;
+    var BW = root.GsaBibleWorldKingdoms;
     if (!X || !entry) return;
 
     if (state.mode === "territories") {
-      // Turn off previous era's territory layer as we move to a new territory layer
+      state.activeCatId = entry.catId;
+      if (entry.entryKind === "world-kingdom") {
+        if (state.activeTerrLayerKey) {
+          setLayerQuiet(state.activeTerrLayerKey, false);
+          state.activeTerrLayerKey = null;
+        }
+        if (BT && BT.clearHighlight) BT.clearHighlight();
+        syncWorldKingdomOverlayForCat(entry.catId);
+        if (BW && BW.highlight && entry.kingdomId) {
+          BW.highlight(entry.layerKey, entry.kingdomId);
+          setTimeout(function () {
+            if (state.open && state.mode === "territories") {
+              BW.highlight(entry.layerKey, entry.kingdomId);
+            }
+          }, 350);
+        }
+        return;
+      }
+      if (BW && BW.clearHighlight) BW.clearHighlight();
       if (state.activeTerrLayerKey && state.activeTerrLayerKey !== entry.layerKey) {
         setLayerQuiet(state.activeTerrLayerKey, false);
       }
       setLayerQuiet(entry.layerKey, true);
       state.activeTerrLayerKey = entry.layerKey;
-      state.activeCatId = entry.catId;
+      syncWorldKingdomOverlayForCat(entry.catId);
       if (BT && BT.highlight && entry.terrId) {
         BT.highlight(entry.layerKey, entry.terrId);
       }
@@ -387,6 +444,7 @@
 
     if (state.mode === "both") {
       syncTerritoryOverlayForCat(entry.catId);
+      syncWorldKingdomOverlayForCat(entry.catId);
     }
   }
 
@@ -405,7 +463,7 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
-    var unit = state.mode === "territories" ? "territory" : "pin";
+    var unit = state.mode === "territories" ? "step" : "pin";
     if (ui.secondsLabel) ui.secondsLabel.textContent = "Seconds / " + unit;
   }
 
@@ -414,7 +472,7 @@
     var total = list.length;
     var entry = list[state.index] || null;
     var effSec = (effectiveDwellMs() / 1000).toFixed(1);
-    var unit = state.mode === "territories" ? "territory" : "pin";
+    var unit = state.mode === "territories" ? "step" : "pin";
 
     renderModeButtons();
 
@@ -460,7 +518,7 @@
     }
 
     if (ui.speedVal) ui.speedVal.textContent = state.speed.toFixed(2).replace(/\.00$/, ".0") + "x";
-    if (ui.dwellNote) ui.dwellNote.textContent = effSec + "s / " + unit;
+    if (ui.dwellNote) ui.dwellNote.textContent = effSec + "s/" + unit;
     if (!state.playing && ui.dwellFill) ui.dwellFill.style.width = "0%";
   }
 
@@ -558,13 +616,22 @@
     var prevCatId = prevEntry ? prevEntry.catId : state.activeCatId;
     var prevYear = prevEntry ? prevEntry.yearStart : -2100;
 
-    // If switching to Pins only, turn off any territory layer managed by the timeline
-    if (newMode === "pins" && state.activeTerrLayerKey) {
-      setLayerQuiet(state.activeTerrLayerKey, false);
-      state.activeTerrLayerKey = null;
+    // If switching to Pins only, turn off any territory & world kingdom layer managed by the timeline
+    if (newMode === "pins") {
+      if (state.activeTerrLayerKey) {
+        setLayerQuiet(state.activeTerrLayerKey, false);
+        state.activeTerrLayerKey = null;
+      }
+      if (state.activeWorldLayerKey) {
+        setLayerQuiet(state.activeWorldLayerKey, false);
+        state.activeWorldLayerKey = null;
+      }
     }
     if (root.GsaBibleTerritories && root.GsaBibleTerritories.clearHighlight && newMode !== "territories") {
       root.GsaBibleTerritories.clearHighlight();
+    }
+    if (root.GsaBibleWorldKingdoms && root.GsaBibleWorldKingdoms.clearHighlight && newMode !== "territories") {
+      root.GsaBibleWorldKingdoms.clearHighlight();
     }
 
     state.mode = newMode;
@@ -595,6 +662,37 @@
       if (state.playing) startTimerLoop();
     } else {
       renderStatus();
+    }
+  }
+
+  function setIncludeWorldKingdoms(on) {
+    var next = Boolean(on);
+    if (next === state.includeWorldKingdoms) return;
+    state.includeWorldKingdoms = next;
+    if (ui.worldKingdoms) ui.worldKingdoms.checked = next;
+    terrTimeline = null;
+    if (!next) {
+      if (state.activeWorldLayerKey) {
+        setLayerQuiet(state.activeWorldLayerKey, false);
+        state.activeWorldLayerKey = null;
+      }
+      if (root.GsaBibleWorldKingdoms && root.GsaBibleWorldKingdoms.clearHighlight) {
+        root.GsaBibleWorldKingdoms.clearHighlight();
+      }
+    }
+    if (state.mode === "territories") {
+      var list = activeList();
+      populateStartFrom();
+      if (state.index >= list.length) state.index = 0;
+      if (state.open && list.length) {
+        goToIndex(state.index, { pause: !state.playing });
+        if (state.playing) startTimerLoop();
+      } else {
+        renderStatus();
+      }
+    } else if (state.mode === "both" && state.open && next) {
+      var cur = activeList()[state.index];
+      if (cur) syncWorldKingdomOverlayForCat(cur.catId);
     }
   }
 
@@ -749,10 +847,16 @@
           '<label class="btl-label" for="btl-start-from">Start from</label>' +
           '<select id="btl-start-from" class="btl-select" data-btl-start-from aria-label="Start from date or era"></select>' +
         '</div>' +
-        '<label class="btl-setting-row">' +
-          '<input type="checkbox" data-btl-remove-prev />' +
-          '<span class="btl-setting-text">Remove previous category pins</span>' +
-        '</label>' +
+        '<div class="btl-settings-pair">' +
+          '<label class="btl-setting-row">' +
+            '<input type="checkbox" data-btl-world-kingdoms ' + (state.includeWorldKingdoms ? 'checked ' : '') + '/>' +
+            '<span class="btl-setting-text">Include World Kingdoms (global borders)</span>' +
+          '</label>' +
+          '<label class="btl-setting-row">' +
+            '<input type="checkbox" data-btl-remove-prev />' +
+            '<span class="btl-setting-text">Remove previous category pins</span>' +
+          '</label>' +
+        '</div>' +
       '</div>';
 
     document.body.appendChild(el);
@@ -775,6 +879,7 @@
     ui.secondsLabel = el.querySelector("[data-btl-seconds-label]");
     ui.dwellNote = el.querySelector("[data-btl-dwell-note]");
     ui.startFrom = el.querySelector("[data-btl-start-from]");
+    ui.worldKingdoms = el.querySelector("[data-btl-world-kingdoms]");
     ui.removePrev = el.querySelector("[data-btl-remove-prev]");
     ui.minBtn = el.querySelector(".btl-min");
     ui.closeBtn = el.querySelector(".btl-close");
@@ -810,6 +915,12 @@
     });
 
     ui.startFrom.addEventListener("change", handleStartFromChange);
+
+    if (ui.worldKingdoms) {
+      ui.worldKingdoms.addEventListener("change", function () {
+        setIncludeWorldKingdoms(Boolean(ui.worldKingdoms.checked));
+      });
+    }
 
     ui.removePrev.addEventListener("change", function () {
       state.removePrevCat = Boolean(ui.removePrev.checked);
@@ -900,6 +1011,13 @@
     pausePlayback();
     state.open = false;
     state.activeTimelineKey = null;
+    if (state.activeWorldLayerKey) {
+      setLayerQuiet(state.activeWorldLayerKey, false);
+      state.activeWorldLayerKey = null;
+    }
+    if (root.GsaBibleWorldKingdoms && root.GsaBibleWorldKingdoms.clearHighlight) {
+      root.GsaBibleWorldKingdoms.clearHighlight();
+    }
     if (ui.root) {
       if (ui.root.classList.contains("gsa-popup-fs")) {
         var fsBtn = ui.root.querySelector(".gsa-fs-btn");
@@ -964,6 +1082,8 @@
         open: state.open,
         playing: state.playing,
         mode: state.mode,
+        includeWorldKingdoms: state.includeWorldKingdoms,
+        activeWorldLayerKey: state.activeWorldLayerKey,
         index: state.index,
         total: list.length,
         secondsPerPin: state.secondsPerPin,
@@ -976,6 +1096,7 @@
       };
     },
     setMode: setMode,
+    setIncludeWorldKingdoms: setIncludeWorldKingdoms,
     play: startPlayback,
     pause: pausePlayback,
     prev: stepPrev,

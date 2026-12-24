@@ -60,6 +60,9 @@ BIBLE_ERAS_DIR = os.path.join(OUT, "bible-eras")
 # globalbiblehistory only (Will, Dec 24 2026, GS-256): Biblical territory polygon overlays.
 BIBLE_TERRITORIES_SITES = {"globalbiblehistory"}
 BIBLE_TERRITORIES_DIR = os.path.join(OUT, "bible-territories")
+# globalbiblehistory only (Will, Dec 24 2026, GS-257): Whole-world ancient kingdoms polygon overlays.
+BIBLE_WORLD_KINGDOMS_SITES = {"globalbiblehistory"}
+BIBLE_WORLD_KINGDOMS_DIR = os.path.join(OUT, "bible-world-kingdoms")
 # globalbiblehistory only (Will, Dec 24 2026, GS-253): Bible Timeline chronological player.
 BIBLE_TIMELINE_SITES = {"globalbiblehistory"}
 BIBLE_TIMELINE_DIR = os.path.join(OUT, "bible-timeline")
@@ -246,6 +249,8 @@ def build_layers(site, layers):
         add_bible_eras(site, dest)
     if folder in BIBLE_TERRITORIES_SITES:
         add_bible_territories(site, dest)
+    if folder in BIBLE_WORLD_KINGDOMS_SITES:
+        add_bible_world_kingdoms(site, dest)
     if folder in BIBLE_TIMELINE_SITES:
         add_bible_timeline(site, dest)
     if folder in SPLASH_SITES:
@@ -521,6 +526,26 @@ def add_bible_territories(site, dest):
         ("</head>", '  <link rel="stylesheet" href="/bible-territories.css?v=%s" />\n</head>' % v, "bible territories css"),
     ])
 
+
+
+def add_bible_world_kingdoms(site, dest):
+    """Whole-world ancient kingdom territory polygon layers, globalbiblehistory only
+    (sites/bible-world-kingdoms/). Loads after bible-territories.js and before bible-timeline.js
+    so the timeline can drape shifting whole-world borders beneath Biblical territories. No links."""
+    v = site["v"]
+    for name in ("bible-world-kingdoms.js", "bible-world-kingdoms.css"):
+        shutil.copyfile(os.path.join(BIBLE_WORLD_KINGDOMS_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_WORLD_KINGDOMS_DIR, "data")
+    data_dst = os.path.join(dest, "bible-world-kingdoms", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-world-kingdoms.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible world kingdoms script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-world-kingdoms.css?v=%s" />\n</head>' % v, "bible world kingdoms css"),
+    ])
 
 def add_bible_timeline(site, dest):
     """Bible Timeline chronological player layer, globalbiblehistory only (sites/bible-timeline/).

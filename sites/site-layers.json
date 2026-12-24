@@ -17,6 +17,11 @@
     },
     {
       "group": "bible-era-0",
+      "name": "World Kingdoms: c. 4000–2100 BC",
+      "attrs": "data-xl-toggle=bt-wk-era-0 data-xl-sub=Creation, Flood & Babel"
+    },
+    {
+      "group": "bible-era-0",
       "name": "Timeline: Creation, Flood & Babel",
       "attrs": "data-xl-toggle=bt-era-0 data-xl-sub=Creation, Flood & Babel"
     },
@@ -39,6 +44,11 @@
       "group": "bible-era-1",
       "name": "Territories: Canaanite Nations & Patriarchal Lands",
       "attrs": "data-xl-toggle=bt-terr-patriarchs data-xl-sub=Patriarchs & Egypt"
+    },
+    {
+      "group": "bible-era-1",
+      "name": "World Kingdoms: 2100–1500 BC",
+      "attrs": "data-xl-toggle=bt-wk-era-1 data-xl-sub=Patriarchs & Egypt"
     },
     {
       "group": "bible-era-1",
@@ -82,6 +92,11 @@
     },
     {
       "group": "bible-era-2",
+      "name": "World Kingdoms: 1500–1050 BC",
+      "attrs": "data-xl-toggle=bt-wk-era-2 data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
       "name": "Timeline: Exodus, Conquest & Judges",
       "attrs": "data-xl-toggle=bt-era-2 data-xl-sub=Exodus, Conquest & Judges"
     },
@@ -107,6 +122,11 @@
     },
     {
       "group": "bible-era-3",
+      "name": "World Kingdoms: 1050–930 BC",
+      "attrs": "data-xl-toggle=bt-wk-era-3 data-xl-sub=United Kingdom"
+    },
+    {
+      "group": "bible-era-3",
       "name": "Timeline: United Kingdom",
       "attrs": "data-xl-toggle=bt-era-3 data-xl-sub=United Kingdom"
     },
@@ -124,6 +144,11 @@
       "group": "bible-era-4",
       "name": "Territories: Divided Kingdom & Empires",
       "attrs": "data-xl-toggle=bt-terr-divided data-xl-sub=Divided Kingdom & Exile"
+    },
+    {
+      "group": "bible-era-4",
+      "name": "World Kingdoms: 930–586 BC",
+      "attrs": "data-xl-toggle=bt-wk-era-4 data-xl-sub=Divided Kingdom & Exile"
     },
     {
       "group": "bible-era-4",
@@ -152,6 +177,11 @@
     },
     {
       "group": "bible-era-5",
+      "name": "World Kingdoms: 586–5 BC",
+      "attrs": "data-xl-toggle=bt-wk-era-5 data-xl-sub=Return, Empires & Maccabees"
+    },
+    {
+      "group": "bible-era-5",
       "name": "Timeline: Return, Empires & Maccabees",
       "attrs": "data-xl-toggle=bt-era-5 data-xl-sub=Return, Empires & Maccabees"
     },
@@ -174,6 +204,11 @@
       "group": "biblical-footsteps",
       "name": "Territories: Israel in the Time of Jesus",
       "attrs": "data-xl-toggle=bt-terr-jesus data-xl-sub=Biblical Footsteps"
+    },
+    {
+      "group": "biblical-footsteps",
+      "name": "World Kingdoms: 5 BC – AD 33",
+      "attrs": "data-xl-toggle=bt-wk-jesus data-xl-sub=Life of Jesus"
     },
     {
       "group": "biblical-footsteps",
@@ -209,6 +244,11 @@
       "group": "bible-era-6",
       "name": "Territories: Roman Provinces in Acts & Revelation",
       "attrs": "data-xl-toggle=bt-terr-roman data-xl-sub=Early Church & Revelation"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "World Kingdoms: AD 30 – AD 100",
+      "attrs": "data-xl-toggle=bt-wk-era-6 data-xl-sub=Early Church & Revelation"
     },
     {
       "group": "bible-era-6",
