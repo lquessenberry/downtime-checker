@@ -37,6 +37,11 @@
     },
     {
       "group": "bible-era-1",
+      "name": "Territories: Canaanite Nations & Patriarchal Lands",
+      "attrs": "data-xl-toggle=bt-terr-patriarchs data-xl-sub=Patriarchs & Egypt"
+    },
+    {
+      "group": "bible-era-1",
       "name": "Timeline: Patriarchs & Egypt",
       "attrs": "data-xl-toggle=bt-era-1 data-xl-sub=Patriarchs & Egypt"
     },
@@ -72,6 +77,11 @@
     },
     {
       "group": "bible-era-2",
+      "name": "Territories: 12 Tribes of Israel & Neighbors",
+      "attrs": "data-xl-toggle=bt-terr-tribes data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
       "name": "Timeline: Exodus, Conquest & Judges",
       "attrs": "data-xl-toggle=bt-era-2 data-xl-sub=Exodus, Conquest & Judges"
     },
@@ -92,6 +102,11 @@
     },
     {
       "group": "bible-era-3",
+      "name": "Territories: United Kingdom & Neighbors",
+      "attrs": "data-xl-toggle=bt-terr-united data-xl-sub=United Kingdom"
+    },
+    {
+      "group": "bible-era-3",
       "name": "Timeline: United Kingdom",
       "attrs": "data-xl-toggle=bt-era-3 data-xl-sub=United Kingdom"
     },
@@ -104,6 +119,11 @@
       "group": "bible-era-4",
       "name": "Divided Kingdom & Exiles",
       "attrs": "data-xl-toggle=be-exile data-xl-sub=Divided Kingdom & Exile"
+    },
+    {
+      "group": "bible-era-4",
+      "name": "Territories: Divided Kingdom & Empires",
+      "attrs": "data-xl-toggle=bt-terr-divided data-xl-sub=Divided Kingdom & Exile"
     },
     {
       "group": "bible-era-4",
@@ -127,6 +147,11 @@
     },
     {
       "group": "bible-era-5",
+      "name": "Territories: Persian, Greek & Hasmonean Lands",
+      "attrs": "data-xl-toggle=bt-terr-empires data-xl-sub=Return, Empires & Maccabees"
+    },
+    {
+      "group": "bible-era-5",
       "name": "Timeline: Return, Empires & Maccabees",
       "attrs": "data-xl-toggle=bt-era-5 data-xl-sub=Return, Empires & Maccabees"
     },
@@ -144,6 +169,11 @@
       "group": "biblical-footsteps",
       "name": "Ancient Jerusalem 3D City Layout",
       "attrs": "data-xl-toggle=be-jerusalem-3d data-xl-sub=Biblical Footsteps"
+    },
+    {
+      "group": "biblical-footsteps",
+      "name": "Territories: Israel in the Time of Jesus",
+      "attrs": "data-xl-toggle=bt-terr-jesus data-xl-sub=Biblical Footsteps"
     },
     {
       "group": "biblical-footsteps",
@@ -174,6 +204,11 @@
       "group": "bible-era-6",
       "name": "Where Books of the Bible Were Written",
       "attrs": "data-xl-toggle=be-bible-books data-xl-sub=Early Church & Revelation"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "Territories: Roman Provinces in Acts & Revelation",
+      "attrs": "data-xl-toggle=bt-terr-roman data-xl-sub=Early Church & Revelation"
     },
     {
       "group": "bible-era-6",

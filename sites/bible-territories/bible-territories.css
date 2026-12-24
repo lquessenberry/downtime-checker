@@ -1,0 +1,50 @@
+/* globalbiblehistory.app only (GS-256): Biblical territory polygon overlays & cards. */
+#selected .bterr-kicker { color: #f2c14e; }
+#selected .bterr-swatch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+#selected .bterr-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  vertical-align: middle;
+  flex: 0 0 auto;
+}
+#selected .bterr-people {
+  color: #b7d3e0;
+  font-size: 0.94em;
+  font-weight: 600;
+}
+#selected .bterr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+#selected .bterr-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #d6e2e8;
+  font-size: 0.86em;
+  line-height: 1.35;
+}
+#selected .bterr-legend-item i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  flex: 0 0 auto;
+}
+#selected .bterr-legend-item.is-active {
+  color: #ffffff;
+  font-weight: 700;
+}

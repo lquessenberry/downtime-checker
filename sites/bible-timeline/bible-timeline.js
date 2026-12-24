@@ -1,7 +1,10 @@
-/* globalbiblehistory.app only (GS-253, Will Dec 24 2026): Bible Timeline layer and
- * per-category timeline layers with chronological player popup. Plays every dated pin across
- * all 6 Biblical era categories (13 layers) from oldest to newest, turning on each pin's layer,
- * flying the globe to the site, and opening its dated pin card. Plain text only: zero outbound links.
+/* globalbiblehistory.app only (GS-253 / GS-256, Will Dec 24 2026): Bible Timeline layer and
+ * per-category timeline layers with chronological player popup. Supports three playback modes:
+ *   - Pins: plays dated Biblical pins chronologically
+ *   - Territories: plays dated Biblical territory polygon overlays chronologically
+ *   - Both: plays dated pins chronologically while automatically shifting each era's territory
+ *     polygon overlay on the 3D globe
+ * Plain text only: zero outbound links.
  */
 (function (root) {
   "use strict";
@@ -51,13 +54,13 @@
       sub: "Chronological Player",
       kind: KIND,
       color: "#12b76a",
-      count: 269,
-      desc: "Play every dated Biblical pin across all eight eras in chronological order from oldest to newest, with Play/Pause, Last/Next, speed slider, seconds per pin, category pin cleanup, and a Start-from date selector.",
+      count: 393,
+      desc: "Play dated Biblical pins, territory polygon overlays, or both together across all eight eras in chronological order from oldest to newest.",
       credit: "Dates are approximate and follow traditional Biblical chronology."
     });
   }
 
-  // Register per-category timeline layers under each of the 6 chronological date categories.
+  // Register per-category timeline layers under each chronological date category.
   CAT_TIMELINES.forEach(function (ct) {
     if (REG.layers.some(function (l) { return l.key === ct.key; })) return;
     REG.layers.push({
@@ -68,18 +71,19 @@
       kind: KIND,
       color: "#12b76a",
       count: 0,
-      desc: "Start the Bible Timeline player at " + ct.sub + " and play through the dated pins in chronological order.",
+      desc: "Start the Bible Timeline player at " + ct.sub + " and play Pins, Territories, or Both in chronological order.",
       credit: "Dates are approximate and follow traditional Biblical chronology."
     });
   });
 
-  // ------------------------------------------------------------------ unified pin index
-  var timeline = null;
+  // ------------------------------------------------------------------ unified pin & territory indexes
+  var pinTimeline = null;
+  var terrTimeline = null;
   var catsList = [];
   var layersByCat = {};
 
-  function buildTimeline() {
-    if (timeline && timeline.length) return timeline;
+  function buildPinTimeline() {
+    if (pinTimeline && pinTimeline.length) return pinTimeline;
     var eras = root.GsaBibleEras;
     var bf = root.GsaBiblicalFootsteps;
     var cats = (eras && eras.cats) ? eras.cats.slice() : [];
@@ -97,7 +101,7 @@
     var entries = [];
     var layerSeq = 0;
 
-    // 1) All 12 layers from bible-eras.js (including cp-exodus-route-traditional-sites)
+    // 1) All layers from bible-eras.js (including cp-exodus-route-traditional-sites)
     var eraLayers = [];
     if (eras) {
       if (Array.isArray(eras.allLayers) && eras.allLayers.length) {
@@ -137,6 +141,7 @@
           size: 11
         };
         entries.push({
+          entryKind: "pin",
           layerKey: def.key,
           layerName: def.name,
           layerColor: def.color || "#f2c14e",
@@ -157,7 +162,7 @@
       });
     });
 
-    // 2) Life of Jesus layer from biblical-footsteps.js (bf-jesus, 37 pins)
+    // 2) Life of Jesus layer from biblical-footsteps.js (bf-jesus)
     if (bf && Array.isArray(bf.places)) {
       var bfOrd = layerSeq++;
       var bfKey = bf.key || "bf-jesus";
@@ -191,12 +196,13 @@
           size: 11
         };
         entries.push({
+          entryKind: "pin",
           layerKey: bfKey,
           layerName: bfName,
           layerColor: bf.color || "#f2c14e",
           catId: bfGroup,
           catLabel: catLabelMap[bfGroup] || "5 BC – AD 33 · Life of Jesus",
-          catOrder: catOrder[bfGroup] != null ? catOrder[bfGroup] : 4,
+          catOrder: catOrder[bfGroup] != null ? catOrder[bfGroup] : 6,
           layerOrder: bfOrd,
           pinOrder: pIdx,
           name: p[0],
@@ -220,7 +226,7 @@
         (a.pinOrder - b.pinOrder);
     });
     entries.forEach(function (e, i) { e.index = i; });
-    timeline = entries;
+    pinTimeline = entries;
 
     // Populate accurate pin counts on the registry layers
     var countsByCat = {};
@@ -230,22 +236,37 @@
       else if (catByTimelineKey[l.key]) l.count = countsByCat[catByTimelineKey[l.key]] || 0;
     });
 
-    return timeline;
+    return pinTimeline;
+  }
+
+  function buildTerrTimeline() {
+    if (terrTimeline && terrTimeline.length) return terrTimeline;
+    var BT = root.GsaBibleTerritories;
+    if (!BT || !BT.getEntries) return [];
+    terrTimeline = BT.getEntries();
+    return terrTimeline;
+  }
+
+  function activeList() {
+    if (state.mode === "territories") return buildTerrTimeline();
+    return buildPinTimeline();
   }
 
   // Initialize pin counts immediately so sidebar badges show real counts even before turning on.
-  buildTimeline();
+  buildPinTimeline();
 
   // ------------------------------------------------------------------ state & timing
   var state = {
     open: false,
     playing: false,
     minimized: false,
+    mode: root.GsaBibleTerritories ? "both" : "pins", // "pins" | "territories" | "both"
     index: 0,
     secondsPerPin: 8,
     speed: 1.0,
     removePrevCat: false,
     activeCatId: null,
+    activeTerrLayerKey: null,
     activeTimelineKey: null,
     switchingTimeline: false,
     dwellStartMs: 0,
@@ -271,7 +292,7 @@
     if (h > 0) document.documentElement.style.setProperty("--btl-mob-h", h + "px");
   }
 
-  function showPinCard(entry) {
+  function showEntryCard(entry) {
     var box = document.getElementById("selected");
     var body = document.getElementById("selected-body");
     if (!box || !entry) return;
@@ -288,9 +309,13 @@
     box.hidden = false;
   }
 
-  function flyToPin(entry) {
+  function flyToEntry(entry) {
     var v = state.viewer;
     if (!v || v.isDestroyed() || !root.Cesium || !entry) return;
+    if (entry.entryKind === "territory" && root.GsaBibleTerritories && root.GsaBibleTerritories.flyToTerritory) {
+      root.GsaBibleTerritories.flyToTerritory(entry.layerKey, entry.terrId);
+      return;
+    }
     if (!Number.isFinite(entry.lat) || !Number.isFinite(entry.lon)) return;
     try {
       v.camera.cancelFlight();
@@ -303,9 +328,52 @@
     } catch (e) { /* camera fly errors must not break playback */ }
   }
 
+  function setLayerQuiet(key, on) {
+    var X = root.GsaExtraLayers;
+    if (!X || !key) return;
+    var currentlyOn = Boolean(X.isOn && X.isOn(key));
+    if (currentlyOn === Boolean(on)) return;
+    root.__gsaTimelineStepping = true;
+    try {
+      X.setActive(key, Boolean(on));
+    } finally {
+      setTimeout(function () { root.__gsaTimelineStepping = false; }, 120);
+    }
+  }
+
+  function syncTerritoryOverlayForCat(catId) {
+    var BT = root.GsaBibleTerritories;
+    if (!BT || !BT.byCat) return;
+    var targetKey = BT.byCat[catId] || null;
+    if (state.activeTerrLayerKey && state.activeTerrLayerKey !== targetKey) {
+      setLayerQuiet(state.activeTerrLayerKey, false);
+    }
+    if (targetKey) {
+      setLayerQuiet(targetKey, true);
+    }
+    state.activeTerrLayerKey = targetKey;
+  }
+
   function syncLayersForEntry(entry) {
     var X = root.GsaExtraLayers;
+    var BT = root.GsaBibleTerritories;
     if (!X || !entry) return;
+
+    if (state.mode === "territories") {
+      // Turn off previous era's territory layer as we move to a new territory layer
+      if (state.activeTerrLayerKey && state.activeTerrLayerKey !== entry.layerKey) {
+        setLayerQuiet(state.activeTerrLayerKey, false);
+      }
+      setLayerQuiet(entry.layerKey, true);
+      state.activeTerrLayerKey = entry.layerKey;
+      state.activeCatId = entry.catId;
+      if (BT && BT.highlight && entry.terrId) {
+        BT.highlight(entry.layerKey, entry.terrId);
+      }
+      return;
+    }
+
+    // Pins or Both mode: manage pin layers
     if (state.removePrevCat && state.activeCatId && state.activeCatId !== entry.catId) {
       var prevKeys = layersByCat[state.activeCatId] || [];
       prevKeys.forEach(function (k) {
@@ -315,13 +383,10 @@
       });
     }
     state.activeCatId = entry.catId;
-    if (!X.isOn || !X.isOn(entry.layerKey)) {
-      root.__gsaTimelineStepping = true;
-      try {
-        X.setActive(entry.layerKey, true);
-      } finally {
-        setTimeout(function () { root.__gsaTimelineStepping = false; }, 120);
-      }
+    setLayerQuiet(entry.layerKey, true);
+
+    if (state.mode === "both") {
+      syncTerritoryOverlayForCat(entry.catId);
     }
   }
 
@@ -332,11 +397,26 @@
     }
   }
 
+  function renderModeButtons() {
+    if (!ui.modeBtns) return;
+    ui.modeBtns.forEach(function (btn) {
+      var m = btn.getAttribute("data-btl-mode");
+      var active = m === state.mode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    var unit = state.mode === "territories" ? "territory" : "pin";
+    if (ui.secondsLabel) ui.secondsLabel.textContent = "Seconds / " + unit;
+  }
+
   function renderStatus() {
-    var list = buildTimeline();
+    var list = activeList();
     var total = list.length;
     var entry = list[state.index] || null;
     var effSec = (effectiveDwellMs() / 1000).toFixed(1);
+    var unit = state.mode === "territories" ? "territory" : "pin";
+
+    renderModeButtons();
 
     if (ui.stepPill) ui.stepPill.textContent = total ? (state.index + 1) + " / " + total : "0 / 0";
     if (ui.dateBadge) ui.dateBadge.textContent = entry ? entry.dateLabel : "—";
@@ -348,7 +428,7 @@
         ui.statusTag.textContent = "Playing";
         ui.statusTag.classList.add("is-playing");
       } else if (total > 0 && state.index >= total - 1) {
-        ui.statusTag.textContent = "Finished";
+        ui.statusTag.textContent = "Complete";
         ui.statusTag.classList.remove("is-playing");
       } else {
         ui.statusTag.textContent = "Paused";
@@ -358,7 +438,7 @@
 
     if (ui.scrub) {
       ui.scrub.max = String(Math.max(0, total - 1));
-      ui.scrub.value = String(state.index);
+      ui.scrub.value = String(Math.min(state.index, Math.max(0, total - 1)));
     }
     if (ui.prevBtn) ui.prevBtn.disabled = state.index <= 0;
     if (ui.nextBtn) ui.nextBtn.disabled = state.index >= total - 1;
@@ -380,20 +460,20 @@
     }
 
     if (ui.speedVal) ui.speedVal.textContent = state.speed.toFixed(2).replace(/\.00$/, ".0") + "x";
-    if (ui.dwellNote) ui.dwellNote.textContent = effSec + "s / pin";
+    if (ui.dwellNote) ui.dwellNote.textContent = effSec + "s / " + unit;
     if (!state.playing && ui.dwellFill) ui.dwellFill.style.width = "0%";
   }
 
   function goToIndex(idx, opts) {
-    var list = buildTimeline();
+    var list = activeList();
     if (!list.length) return;
     var clamped = Math.max(0, Math.min(list.length - 1, idx));
     state.index = clamped;
     var entry = list[clamped];
 
     syncLayersForEntry(entry);
-    showPinCard(entry);
-    flyToPin(entry);
+    showEntryCard(entry);
+    flyToEntry(entry);
 
     state.dwellStartMs = Date.now();
     state.dwellElapsedMs = 0;
@@ -417,7 +497,7 @@
       var pct = Math.min(100, Math.max(0, (elapsed / totalMs) * 100));
       if (ui.dwellFill) ui.dwellFill.style.width = pct.toFixed(1) + "%";
       if (elapsed >= totalMs) {
-        var list = buildTimeline();
+        var list = activeList();
         if (state.index < list.length - 1) {
           goToIndex(state.index + 1);
         } else {
@@ -428,7 +508,7 @@
   }
 
   function startPlayback() {
-    var list = buildTimeline();
+    var list = activeList();
     if (!list.length) return;
     if (state.index >= list.length - 1) {
       state.index = 0;
@@ -436,8 +516,8 @@
     } else {
       var entry = list[state.index];
       syncLayersForEntry(entry);
-      showPinCard(entry);
-      flyToPin(entry);
+      showEntryCard(entry);
+      flyToEntry(entry);
     }
     state.playing = true;
     startTimerLoop();
@@ -456,22 +536,72 @@
   }
 
   function stepNext() {
-    var list = buildTimeline();
+    var list = activeList();
     pausePlayback();
     if (state.index < list.length - 1) goToIndex(state.index + 1, { pause: true });
   }
 
-  function firstIndexForCategory(cId) {
-    var list = buildTimeline();
+  function firstIndexForCategory(cId, listOverride) {
+    var list = listOverride || activeList();
     for (var i = 0; i < list.length; i += 1) {
       if (list[i].catId === cId) return i;
     }
     return 0;
   }
 
+  function setMode(newMode) {
+    if (newMode !== "pins" && newMode !== "territories" && newMode !== "both") return;
+    if (newMode === state.mode) return;
+
+    var prevList = activeList();
+    var prevEntry = prevList[state.index] || null;
+    var prevCatId = prevEntry ? prevEntry.catId : state.activeCatId;
+    var prevYear = prevEntry ? prevEntry.yearStart : -2100;
+
+    // If switching to Pins only, turn off any territory layer managed by the timeline
+    if (newMode === "pins" && state.activeTerrLayerKey) {
+      setLayerQuiet(state.activeTerrLayerKey, false);
+      state.activeTerrLayerKey = null;
+    }
+    if (root.GsaBibleTerritories && root.GsaBibleTerritories.clearHighlight && newMode !== "territories") {
+      root.GsaBibleTerritories.clearHighlight();
+    }
+
+    state.mode = newMode;
+    var nextList = activeList();
+    populateStartFrom();
+
+    // Find closest matching entry in the new mode (prefer same era, then closest year)
+    var targetIdx = 0;
+    if (prevCatId && nextList.length) {
+      var catIdx = -1;
+      for (var i = 0; i < nextList.length; i += 1) {
+        if (nextList[i].catId === prevCatId) { catIdx = i; break; }
+      }
+      if (catIdx >= 0) {
+        targetIdx = catIdx;
+      } else {
+        var bestDiff = Infinity;
+        for (var j = 0; j < nextList.length; j += 1) {
+          var d = Math.abs(nextList[j].yearStart - prevYear);
+          if (d < bestDiff) { bestDiff = d; targetIdx = j; }
+        }
+      }
+    }
+
+    state.index = targetIdx;
+    if (state.open && nextList.length) {
+      goToIndex(targetIdx, { pause: !state.playing });
+      if (state.playing) startTimerLoop();
+    } else {
+      renderStatus();
+    }
+  }
+
   function populateStartFrom() {
     if (!ui.startFrom) return;
-    var list = buildTimeline();
+    var list = activeList();
+    var unitPlural = state.mode === "territories" ? "territories" : "pins";
     ui.startFrom.innerHTML = "";
 
     var opt0 = document.createElement("option");
@@ -493,7 +623,7 @@
       if (firstIdx >= 0) {
         var o = document.createElement("option");
         o.value = "cat:" + c.id;
-        o.textContent = c.label + " (" + count + " pins)";
+        o.textContent = c.label + " (" + count + " " + unitPlural + ")";
         gCat.appendChild(o);
       }
     });
@@ -505,18 +635,14 @@
       { y: -2091, label: "c. 2091 BC · Call of Abraham" },
       { y: -1900, label: "c. 1900 BC · Jacob & Joseph" },
       { y: -1446, label: "c. 1446 BC · The Exodus" },
-      { y: -1406, label: "c. 1406 BC · Joshua & Conquest" },
-      { y: -1200, label: "c. 1200 BC · The Judges" },
-      { y: -1050, label: "c. 1050 BC · Samuel & King Saul" },
-      { y: -1000, label: "c. 1000 BC · King David & Solomon" },
+      { y: -1400, label: "c. 1400 BC · 12 Tribes & Conquest" },
+      { y: -1050, label: "c. 1050 BC · United Kingdom" },
       { y: -930, label: "c. 930 BC · Divided Kingdom" },
-      { y: -870, label: "c. 870 BC · Elijah & Elisha" },
       { y: -722, label: "c. 722 BC · Assyrian Exile" },
       { y: -586, label: "c. 586 BC · Babylonian Exile" },
-      { y: -6, label: "c. 6 BC · Birth of Jesus" },
-      { y: 27, label: "c. AD 27 · Ministry of Jesus" },
-      { y: 30, label: "AD 30 / 33 · Crucifixion & Pentecost" },
-      { y: 46, label: "c. AD 46 · Paul's Missionary Journeys" },
+      { y: -539, label: "c. 539 BC · Persian Return" },
+      { y: -6, label: "c. 6 BC · Life of Jesus" },
+      { y: 30, label: "AD 30 · Early Church & Roman Provinces" },
       { y: 95, label: "c. AD 95 · 7 Churches of Revelation" }
     ];
     milestones.forEach(function (m) {
@@ -536,16 +662,16 @@
 
   function handleStartFromChange() {
     var val = ui.startFrom ? ui.startFrom.value : "idx:0";
-    var list = buildTimeline();
+    var list = activeList();
     var targetIdx = 0;
     if (val.indexOf("idx:") === 0) {
       targetIdx = parseInt(val.slice(4), 10) || 0;
     } else if (val.indexOf("cat:") === 0) {
-      targetIdx = firstIndexForCategory(val.slice(4));
+      targetIdx = firstIndexForCategory(val.slice(4), list);
     } else if (val.indexOf("year:") === 0) {
-      var yr = parseInt(val.slice(5), 10);
-      for (var j = 0; j < list.length; j += 1) {
-        if (list[j].yearStart >= yr) { targetIdx = j; break; }
+      var y = parseInt(val.slice(5), 10);
+      for (var i = 0; i < list.length; i += 1) {
+        if (list[i].yearStart >= y) { targetIdx = i; break; }
       }
     }
     goToIndex(targetIdx);
@@ -565,7 +691,7 @@
       '<div class="btl-head">' +
         '<div class="btl-head-left">' +
           '<span class="btl-title">Bible Timeline</span>' +
-          '<span class="btl-step-pill" data-btl-step>1 / 269</span>' +
+          '<span class="btl-step-pill" data-btl-step>1 / 393</span>' +
         '</div>' +
         '<div class="btl-head-actions">' +
           '<button type="button" class="btl-min" aria-label="Minimize" title="Minimize">−</button>' +
@@ -573,22 +699,27 @@
         '</div>' +
       '</div>' +
       '<div class="btl-body">' +
+        '<div class="btl-mode-bar" role="group" aria-label="Timeline playback mode">' +
+          '<button type="button" class="btl-mode-btn" data-btl-mode="pins" aria-pressed="false">Pins</button>' +
+          '<button type="button" class="btl-mode-btn" data-btl-mode="territories" aria-pressed="false">Territories</button>' +
+          '<button type="button" class="btl-mode-btn is-active" data-btl-mode="both" aria-pressed="true">Both</button>' +
+        '</div>' +
         '<div class="btl-now">' +
           '<div class="btl-now-top">' +
-            '<span class="btl-date-badge" data-btl-date>c. 2091 BC</span>' +
+            '<span class="btl-date-badge" data-btl-date>c. 4000 BC</span>' +
             '<span class="btl-status-tag" data-btl-status>Paused</span>' +
           '</div>' +
-          '<div class="btl-place" data-btl-place>Ur of the Chaldeans</div>' +
+          '<div class="btl-place" data-btl-place>Garden of Eden</div>' +
           '<div class="btl-meta" data-btl-meta></div>' +
         '</div>' +
         '<div class="btl-scrub-wrap">' +
-          '<input type="range" class="btl-scrub" data-btl-scrub min="0" max="228" step="1" value="0" aria-label="Timeline position" />' +
+          '<input type="range" class="btl-scrub" data-btl-scrub min="0" max="392" step="1" value="0" aria-label="Timeline position" />' +
           '<div class="btl-dwell-track"><div class="btl-dwell-fill" data-btl-dwell></div></div>' +
         '</div>' +
         '<div class="btl-transport">' +
-          '<button type="button" class="btl-btn" data-btl-prev aria-label="Previous pin">‹ Last</button>' +
+          '<button type="button" class="btl-btn" data-btl-prev aria-label="Previous step">‹ Last</button>' +
           '<button type="button" class="btl-btn btl-btn-play" data-btl-play aria-label="Play timeline">Play</button>' +
-          '<button type="button" class="btl-btn" data-btl-next aria-label="Next pin">Next ›</button>' +
+          '<button type="button" class="btl-btn" data-btl-next aria-label="Next step">Next ›</button>' +
         '</div>' +
         '<div class="btl-controls-grid">' +
           '<div class="btl-field">' +
@@ -600,10 +731,10 @@
           '</div>' +
           '<div class="btl-field">' +
             '<div class="btl-field-head">' +
-              '<label class="btl-label" for="btl-seconds">Seconds / pin</label>' +
+              '<label class="btl-label" for="btl-seconds" data-btl-seconds-label>Seconds / pin</label>' +
               '<span class="btl-dwell-note" data-btl-dwell-note>8.0s / pin</span>' +
             '</div>' +
-            '<select id="btl-seconds" class="btl-select" data-btl-seconds aria-label="Seconds per pin">' +
+            '<select id="btl-seconds" class="btl-select" data-btl-seconds aria-label="Seconds per step">' +
               '<option value="3">3 seconds</option>' +
               '<option value="5">5 seconds</option>' +
               '<option value="8" selected>8 seconds</option>' +
@@ -627,6 +758,7 @@
     document.body.appendChild(el);
 
     ui.root = el;
+    ui.modeBtns = Array.prototype.slice.call(el.querySelectorAll("[data-btl-mode]"));
     ui.stepPill = el.querySelector("[data-btl-step]");
     ui.dateBadge = el.querySelector("[data-btl-date]");
     ui.statusTag = el.querySelector("[data-btl-status]");
@@ -640,6 +772,7 @@
     ui.speed = el.querySelector("[data-btl-speed]");
     ui.speedVal = el.querySelector("[data-btl-speed-val]");
     ui.seconds = el.querySelector("[data-btl-seconds]");
+    ui.secondsLabel = el.querySelector("[data-btl-seconds-label]");
     ui.dwellNote = el.querySelector("[data-btl-dwell-note]");
     ui.startFrom = el.querySelector("[data-btl-start-from]");
     ui.removePrev = el.querySelector("[data-btl-remove-prev]");
@@ -647,6 +780,12 @@
     ui.closeBtn = el.querySelector(".btl-close");
 
     populateStartFrom();
+
+    ui.modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setMode(btn.getAttribute("data-btl-mode"));
+      });
+    });
 
     ui.playBtn.addEventListener("click", function () {
       if (state.playing) pausePlayback();
@@ -706,9 +845,9 @@
 
   function openPopupForLayer(layerKey, viewer) {
     state.viewer = viewer || state.viewer;
-    var list = buildTimeline();
+    var list = activeList();
     var el = ensurePopup();
-    if (ui.startFrom && ui.startFrom.options.length === 0) populateStartFrom();
+    populateStartFrom();
 
     // Turn off any other active timeline toggle without closing the popup
     var X = root.GsaExtraLayers;
@@ -738,8 +877,12 @@
 
     var catId = catByTimelineKey[layerKey] || null;
     if (catId) {
-      state.index = firstIndexForCategory(catId);
-      if (ui.startFrom) ui.startFrom.value = "cat:" + catId;
+      state.index = firstIndexForCategory(catId, list);
+      if (ui.startFrom) {
+        var optVal = "cat:" + catId;
+        var hasOpt = Array.prototype.some.call(ui.startFrom.options, function (o) { return o.value === optVal; });
+        ui.startFrom.value = hasOpt ? optVal : "idx:0";
+      }
     } else {
       state.index = 0;
       if (ui.startFrom) ui.startFrom.value = "idx:0";
@@ -771,7 +914,7 @@
   // ------------------------------------------------------------------ extra-layers loader
   var loader = {
     add: function (L, s, api) {
-      var list = buildTimeline();
+      var list = buildPinTimeline();
       var catId = catByTimelineKey[L.key] || null;
       var cnt = catId ? list.filter(function (e) { return e.catId === catId; }).length : list.length;
       L.count = cnt;
@@ -812,21 +955,27 @@
     key: KEY,
     group: GROUP,
     catTimelines: CAT_TIMELINES,
-    getEntries: buildTimeline,
+    getEntries: activeList,
+    getPinEntries: buildPinTimeline,
+    getTerritoryEntries: buildTerrTimeline,
     getState: function () {
+      var list = activeList();
       return {
         open: state.open,
         playing: state.playing,
+        mode: state.mode,
         index: state.index,
-        total: buildTimeline().length,
+        total: list.length,
         secondsPerPin: state.secondsPerPin,
         speed: state.speed,
         effectiveDwellMs: effectiveDwellMs(),
         removePrevCat: state.removePrevCat,
         activeCatId: state.activeCatId,
+        activeTerrLayerKey: state.activeTerrLayerKey,
         activeTimelineKey: state.activeTimelineKey
       };
     },
+    setMode: setMode,
     play: startPlayback,
     pause: pausePlayback,
     prev: stepPrev,
