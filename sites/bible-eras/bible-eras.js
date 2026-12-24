@@ -619,6 +619,7 @@
 
   // ================================================================== engine
   var KIND = "bible-eras";
+  var ALL_LAYERS = LAYERS.slice();
   var byLayer = {};
   LAYERS.forEach(function (l) { byLayer[l.key] = l; });
 
@@ -741,6 +742,29 @@
     return viewerRef;
   }
 
+  function flyToPins(viewer, items) {
+    if (!viewer || viewer.isDestroyed() || !root.Cesium || !items || !items.length) return;
+    if (root.__gsaTimelineStepping) return;
+    try {
+      var Cesium = root.Cesium;
+      var pts = [];
+      for (var i = 0; i < items.length; i += 1) {
+        if (Number.isFinite(items[i].lat) && Number.isFinite(items[i].lon)) {
+          pts.push(Cesium.Cartesian3.fromDegrees(items[i].lon, items[i].lat, 0));
+        }
+      }
+      if (!pts.length) return;
+      var sphere = Cesium.BoundingSphere.fromPoints(pts);
+      var range = Math.max(sphere.radius * 2.8, 950000);
+      viewer.camera.cancelFlight();
+      viewer.camera.flyToBoundingSphere(sphere, {
+        duration: 1.1,
+        offset: new Cesium.HeadingPitchRange(0, -Math.PI / 2, range)
+      });
+      if (viewer.scene && viewer.scene.requestRender) viewer.scene.requestRender();
+    } catch (e) {}
+  }
+
   var loader = {
     add: function (Lr, s, api) {
       var def = byLayer[Lr.key];
@@ -752,6 +776,7 @@
       var h = api.drawPins(Lr, s, items);
       drawRoutes(def);
       s.beRoutes = def.routes || [];
+      flyToPins(viewerRef, items);
       return h;
     },
     remove: function (Lr, s, api) { removeRoutes(Lr.key); api.removePins(Lr); },
@@ -824,5 +849,5 @@
   else watchMenu();
   root.addEventListener("load", watchMenu);
 
-  root.GsaBibleEras = { layers: LAYERS, cats: CATS, routes: routeHandles, order: orderMenuDom };
+  root.GsaBibleEras = { layers: LAYERS, allLayers: ALL_LAYERS, byLayer: byLayer, cats: CATS, routes: routeHandles, order: orderMenuDom, popupHtml: loader.popupHtml };
 })(window);

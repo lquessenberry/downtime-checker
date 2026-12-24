@@ -1,9 +1,19 @@
 {
   "globalbiblehistory": [
     {
+      "group": "bible-timeline",
+      "name": "Bible Timeline",
+      "attrs": "data-xl-toggle=bt-timeline data-xl-sub=Chronological Player"
+    },
+    {
       "group": "bible-era-1",
       "name": "Patriarchs (Abraham, Isaac, Jacob & Joseph)",
       "attrs": "data-xl-toggle=be-patriarchs data-xl-sub=Patriarchs & Egypt"
+    },
+    {
+      "group": "bible-era-1",
+      "name": "Timeline: Patriarchs & Egypt",
+      "attrs": "data-xl-toggle=bt-era-1 data-xl-sub=Patriarchs & Egypt"
     },
     {
       "group": "bible-era-2",
@@ -31,9 +41,19 @@
       "attrs": "data-xl-toggle=be-ruth-samuel data-xl-sub=Exodus, Conquest & Judges"
     },
     {
+      "group": "bible-era-2",
+      "name": "Timeline: Exodus, Conquest & Judges",
+      "attrs": "data-xl-toggle=bt-era-2 data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
       "group": "bible-era-3",
       "name": "Kings Saul, David & Solomon",
       "attrs": "data-xl-toggle=be-kings data-xl-sub=United Kingdom"
+    },
+    {
+      "group": "bible-era-3",
+      "name": "Timeline: United Kingdom",
+      "attrs": "data-xl-toggle=bt-era-3 data-xl-sub=United Kingdom"
     },
     {
       "group": "bible-era-4",
@@ -46,9 +66,19 @@
       "attrs": "data-xl-toggle=be-exile data-xl-sub=Divided Kingdom & Exile"
     },
     {
+      "group": "bible-era-4",
+      "name": "Timeline: Divided Kingdom & Exile",
+      "attrs": "data-xl-toggle=bt-era-4 data-xl-sub=Divided Kingdom & Exile"
+    },
+    {
       "group": "biblical-footsteps",
       "name": "Jesus",
       "attrs": "data-xl-toggle=bf-jesus data-xl-sub=Biblical Footsteps"
+    },
+    {
+      "group": "biblical-footsteps",
+      "name": "Timeline: Life of Jesus",
+      "attrs": "data-xl-toggle=bt-jesus data-xl-sub=Biblical Footsteps"
     },
     {
       "group": "bible-era-6",
@@ -64,6 +94,11 @@
       "group": "bible-era-6",
       "name": "7 Churches of Revelation",
       "attrs": "data-xl-toggle=be-churches data-xl-sub=Early Church & Revelation"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "Timeline: Early Church & Revelation",
+      "attrs": "data-xl-toggle=bt-era-6 data-xl-sub=Early Church & Revelation"
     }
   ],
   "globalbigfootsightings": [

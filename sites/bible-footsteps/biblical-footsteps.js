@@ -152,6 +152,29 @@
     });
   }
 
+  function flyToPins(viewer, items) {
+    if (!viewer || viewer.isDestroyed() || !root.Cesium || !items || !items.length) return;
+    if (root.__gsaTimelineStepping) return;
+    try {
+      var Cesium = root.Cesium;
+      var pts = [];
+      for (var i = 0; i < items.length; i += 1) {
+        if (Number.isFinite(items[i].lat) && Number.isFinite(items[i].lon)) {
+          pts.push(Cesium.Cartesian3.fromDegrees(items[i].lon, items[i].lat, 0));
+        }
+      }
+      if (!pts.length) return;
+      var sphere = Cesium.BoundingSphere.fromPoints(pts);
+      var range = Math.max(sphere.radius * 2.8, 700000);
+      viewer.camera.cancelFlight();
+      viewer.camera.flyToBoundingSphere(sphere, {
+        duration: 1.1,
+        offset: new Cesium.HeadingPitchRange(0, -Math.PI / 2, range)
+      });
+      if (viewer.scene && viewer.scene.requestRender) viewer.scene.requestRender();
+    } catch (e) {}
+  }
+
   var loader = {
     add: function (L, s, api) {
       var items = PLACES.map(function (p) {
@@ -160,7 +183,9 @@
         return { lat: m.lat, lon: m.lon, name: p[0], region: m.region, events: ev,
           yearStart: m.yearStart, yearEnd: m.yearEnd, dateLabel: spanLabel(ev), bf: true, size: 11 };
       });
-      return api.drawPins(L, s, items);
+      var h = api.drawPins(L, s, items);
+      flyToPins(api.viewer(), items);
+      return h;
     },
     remove: function (L, s, api) { api.removePins(L); },
     popupHtml: function (item) {
@@ -195,5 +220,5 @@
   var poll = setInterval(function () { register(); if (registered || ++tries > 400) clearInterval(poll); }, 25);
   document.addEventListener("DOMContentLoaded", register);
 
-  root.GsaBiblicalFootsteps = { places: PLACES, key: KEY };
+  root.GsaBiblicalFootsteps = { places: PLACES, key: KEY, group: GROUP, name: "Jesus", color: "#f2c14e", eventsOf: eventsOf, spanLabel: spanLabel, popupHtml: loader.popupHtml };
 })(window);
