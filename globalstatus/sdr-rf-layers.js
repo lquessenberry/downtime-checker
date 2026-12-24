@@ -881,18 +881,68 @@
       var hits = v.scene.drillPick(position, 8, 9, 9) || [];
       for (var i = 0; i < hits.length; i++) {
         var id = hits[i] && hits[i].id;
-        if (id && id.rf) return id;
+        if (id && id.rf) return stampRfItem(id, hits[i] && hits[i].primitive);
       }
     } catch (e) {}
     return null;
   }
 
+  // GS-248 fix: give the picked RF item the kind / name / lat / lon that the shared #selected card
+  // header in cesium.js liveHtml() prints (otherwise it shows "NaN, NaN").
+  function stampRfItem(item, primitive) {
+    if (!item || !item.rf) return item;
+    var d = item.data || {};
+    var lat = NaN, lon = NaN;
+    try {
+      var Cs = C();
+      if (primitive && primitive.position && Cs) {
+        var c = Cs.Cartographic.fromCartesian(primitive.position);
+        lat = Cs.Math.toDegrees(c.latitude);
+        lon = Cs.Math.toDegrees(c.longitude);
+      }
+    } catch (e) { /* fall back to the data below */ }
+    if (item.rfKind === "repeater") {
+      item.kind = "HAM REPEATER";
+      item.name = String(d.callsign || "Repeater") + (Number.isFinite(Number(d.freqMhz)) ? " · " + Number(d.freqMhz).toFixed(4) + " MHz" : "");
+      if (!Number.isFinite(lat)) { lat = Number(d.lat); lon = Number(d.lon); }
+    } else if (item.rfKind === "hfspot") {
+      item.kind = "HF DIGITAL SPOT";
+      item.name = String(d.txCall || "Spot") + (d.rxCall ? " → " + d.rxCall : "");
+      if (!Number.isFinite(lat)) {
+        if (typeof d.txLat === "number") { lat = d.txLat; lon = d.txLon; }
+        else if (typeof d.rxLat === "number") { lat = d.rxLat; lon = d.rxLon; }
+      }
+    } else if (item.rfKind === "covtx") {
+      item.kind = "RF COVERAGE";
+      item.name = "Line-of-Sight origin";
+      var o = d.origin || {};
+      if (!Number.isFinite(lat)) { lat = Number(o.lat); lon = Number(o.lon); }
+    }
+    item.lat = Number.isFinite(lat) ? lat : 0;
+    item.lon = Number.isFinite(lon) ? lon : 0;
+    return item;
+  }
+
+  function num(v, digits) {
+    var n = Number(v);
+    return Number.isFinite(n) ? n.toFixed(digits) : "—";
+  }
+
+  // GS-248 fix: returns an HTML string for the shared card body (it used to return
+  // {kicker, title, body}, which liveHtml() printed as "[object Object]").
   function rfPopupHtml(item) {
+    var card = rfCardParts(item);
+    if (!card) return "";
+    return '<p class="rf-pop-kicker" style="margin:6px 0 2px;font-size:11px;letter-spacing:.06em;color:#7dd3fc">' + card.kicker + "</p>" +
+      '<div class="rf-pop-title" style="margin:0 0 6px;font-weight:700;color:#f8fafc">' + card.title + "</div>" + card.body;
+  }
+
+  function rfCardParts(item) {
     if (!item || !item.rf) return null;
     if (item.rfKind === "hfspot") {
       var s = item.data;
-      var freqMhz = (s.freqKhz / 1000).toFixed(4);
-      var freqHz = Math.round(s.freqKhz * 1000);
+      var freqMhz = num(Number(s.freqKhz) / 1000, 4);
+      var freqHz = Math.round(Number(s.freqKhz) * 1000) || 0;
       var distStr = s.distKm ? s.distKm + " km (" + Math.round(s.distKm * 0.621371) + " mi)" : "—";
       var snrStr = s.snr != null ? (s.snr > 0 ? "+" : "") + s.snr + " dB" : "—";
       return {
@@ -919,15 +969,15 @@
       var repJson = esc(JSON.stringify(r));
       return {
         kicker: "HAM REPEATER · " + esc(r.band) + " · " + esc(r.mode),
-        title: esc(r.callsign) + " · " + r.freqMhz.toFixed(4) + " MHz",
+        title: esc(r.callsign) + " · " + num(r.freqMhz, 4) + " MHz",
         body:
           "<div class=\"meta-grid\">" +
-          "<div><span>Output Freq</span><strong>" + r.freqMhz.toFixed(4) + " MHz</strong></div>" +
+          "<div><span>Output Freq</span><strong>" + num(r.freqMhz, 4) + " MHz</strong></div>" +
           "<div><span>Input Offset</span><strong>" + esc(offStr) + "</strong></div>" +
           "<div><span>CTCSS / Tone</span><strong>" + esc(r.tone || "None") + "</strong></div>" +
           "<div><span>Mode</span><strong>" + esc(r.mode) + " (" + esc(r.band) + ")</strong></div>" +
           "<div><span>Location</span><strong>" + esc(r.city || "—") + "</strong></div>" +
-          "<div><span>Distance</span><strong>" + r.distKm + " km (" + (r.distKm * 0.621371).toFixed(1) + " mi)</strong></div>" +
+          "<div><span>Distance</span><strong>" + (Number.isFinite(Number(r.distKm)) && r.distKm != null ? r.distKm + " km (" + (Number(r.distKm) * 0.621371).toFixed(1) + " mi)" : "—") + "</strong></div>" +
           "</div>" +
           (r.description ? "<p style=\"margin:6px 0 0;font-size:12px;color:#cbd5e1\">" + esc(r.description) + "</p>" : "") +
           "<div class=\"rf-pop-actions\">" +
@@ -1020,7 +1070,7 @@
 
     var origPopupHtml = sdr.popupHtml;
     sdr.popupHtml = function (item) {
-      if (item && item.rf) return rfPopupHtml(item);
+      if (item && item.rf) { if (!Number.isFinite(item.lat) || !Number.isFinite(item.lon) || !item.kind) stampRfItem(item, null); return rfPopupHtml(item); }
       return origPopupHtml ? origPopupHtml.apply(this, arguments) : null;
     };
   }

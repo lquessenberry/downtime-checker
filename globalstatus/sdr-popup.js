@@ -188,7 +188,7 @@
         `<span class="switch" aria-hidden="true"></span></button>`;
       return button;
     }).join("");
-    return barHtml("picker") + myDevHtml("picker") + mqttLayerHtml("picker") + rows + ADSB_STAT_HTML +
+    return barHtml("picker") + myDevHtml("picker") + mqttLayerHtml("picker") + rows + rfLayersHtml("picker") + ADSB_STAT_HTML +
       `<p class="gsr-note" data-sdr-ui data-sdr-bandnote>One radio hears one band at a time. The layer you switch on last is tuned; the others keep their pins and show PAUSED.</p>` +
       `<p class="gsr-note gsr-compare" data-sdr-ui>Keep LIVE AIR TRAFFIC, GLOBAL MARITIME TRAFFIC and GLOBAL MESH NODES on as well to compare what the internet reports with what your own antenna hears.</p>`;
   }
@@ -3810,6 +3810,26 @@
     addLog("Downloaded rtl_tcp_ws_bridge.py");
   }
 
+  // GS-248 fix: HF Digital Spots, Ham Repeaters and RF Coverage / Line of Sight rows in the visible
+  // #welcome LAYERS menu (they already exist in the hidden sidebar #group-sdr). sdr-rf-layers.js owns
+  // the clicks ([data-rf-layer], capture phase) and keeps aria-pressed / .on in sync.
+  function rfLayersHtml(where) {
+    if (where !== "picker") return "";
+    const rows = [
+      ["hfspots", "HF DIGITAL SPOTS (FT8/WSPR/CW)", "Live global HF digital propagation arcs and spots (FT8, WSPR, CW via WSPR.live, DXSummit, POTA)"],
+      ["repeaters", "HAM REPEATERS (VHF/UHF)", "Live local and regional amateur radio repeaters (VHF/UHF FM, DMR, D-Star, Fusion) with one-click SDR tune and Scan Bank"],
+      ["rfcov", "RF COVERAGE / LINE OF SIGHT", "Terrain-aware RF Line-of-Sight & Fresnel coverage polygon using live Open-Meteo DEM elevations"]
+    ];
+    return rows.map(([key, name, title]) => {
+      let on = false;
+      try { const r = root.GsaRfLayers && root.GsaRfLayers.state; if (r) on = key === "hfspots" ? r.hf.on : key === "repeaters" ? r.rep.on : r.cov.on; } catch (e) { on = false; }
+      // data-welcome-sdr makes the row part of the welcome search and the category green-icon check.
+      return '<button type="button" class="welcome-xl gsr-layer gsr-rf-layer' + (on ? " on" : "") + '" data-welcome-sdr="rf-' + key + '" data-rf-layer="' + key + '" aria-pressed="' + (on ? "true" : "false") + '" title="' + esc(title) + '">' +
+        '<span class="welcome-layer-name">' + esc(name) + '</span><em class="welcome-xl-count" data-rf-count="' + key + '">—</em>' +
+        '<span class="switch" aria-hidden="true"></span></button>';
+    }).join("");
+  }
+
   // ---- Optional Public MQTT Mesh Feed (Opt-In, OFF by default)
   function mqttLayerHtml(where) {
     const title = "Opt-in public Meshtastic MQTT internet feed (distinct cyan MQTT badges, OFF by default)";
@@ -4088,6 +4108,7 @@
       return;
     }
     const sw = t.closest("[data-sdr-toggle], [data-welcome-sdr]");
+    if (sw && sw.hasAttribute("data-rf-layer")) return; // GS-248 RF rows: sdr-rf-layers.js handles them
     if (sw) { e.preventDefault(); const key = sw.dataset.sdrToggle || sw.dataset.welcomeSdr; setLayer(key, !st.layers[key]); }
   }
   let viewerFn = null;
