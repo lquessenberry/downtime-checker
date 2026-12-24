@@ -486,3 +486,40 @@
 .gsr-mayhem-notice { margin: 6px 0; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(250, 204, 21, 0.45); background: rgba(250, 204, 21, 0.10); color: #fde68a; font-size: 12px; }
 
 .layer[data-sdr-toggle][aria-pressed="true"] .swatch { background: #12b76a !important; }
+
+/* GS-245: Pop-Out TV is its own floating window on <body>, sized to its content, placed beside
+   SDR Workbench so the TUNER & WATERFALL view stays visible. */
+#sdr-tv-popup.gsr-tvpop { position: fixed; bottom: auto; right: auto; height: auto !important; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); z-index: 66; }
+#sdr-tv-popup.gsr-tvpop.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: auto !important; max-height: calc(100vh - 16px) !important; max-height: calc(100dvh - 16px) !important; }
+#sdr-tv-popup.gsr-tvpop.gsa-popup-fs { height: 100vh !important; height: 100dvh !important; max-height: none !important; }
+#sdr-tv-popup .gsr-wb-head, #sdr-tv-popup .gsr-wb-head * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#sdr-tv-popup .gsr-wb-head { cursor: move; touch-action: none; }
+#sdr-tv-popup .gsr-tvpop-body { flex: 0 1 auto; min-height: 0; }
+#sdr-tv-popup.gsr-tvpop.gsa-popup-fs .gsr-tvpop-body { flex: 1 1 auto; }
+#sdr-tv-popup.is-min .gsr-tvpop-body { display: none !important; }
+@media (max-width: 800px) {
+  #sdr-tv-popup.gsr-tvpop { top: 6px; left: 6px; right: 6px; bottom: auto; width: auto; max-height: 62vh; max-height: 62dvh; }
+  #sdr-tv-popup.gsr-tvpop.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { max-height: 62vh !important; max-height: 62dvh !important; }
+}
+/* GS-245: live ATSC signal meter + RF amp / gain controls on the TV tab and Pop-Out TV */
+.gsr-tv-meter { margin: 6px 0; padding: 7px 9px; border-radius: 5px; background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(110, 175, 255, 0.25); font-size: 10.5px; color: #cfe3ff; }
+.gsr-tv-meter-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; letter-spacing: 0.05em; }
+.gsr-tv-meter-top span { font-weight: 700; color: #9ec5ff; }
+.gsr-tv-meter-top b { font-weight: 600; text-align: right; color: #dcecff; }
+.gsr-tv-meter.is-pilot .gsr-tv-meter-top b { color: #ffd166; }
+.gsr-tv-meter.is-video .gsr-tv-meter-top b { color: #7ef2a8; }
+.gsr-tv-sigbar { position: relative; height: 9px; margin: 5px 0 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.gsr-tv-sigbar i { display: block; height: 100%; width: 0; border-radius: 5px; background: linear-gradient(90deg, #e74c3c, #f1c40f 55%, #2ecc71); transition: width 180ms linear; }
+.gsr-tv-sigbar .gsr-tv-sigmark { position: absolute; top: 0; bottom: 0; left: 60%; width: 2px; background: rgba(255, 255, 255, 0.75); }
+.gsr-tv-meter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 8px; }
+.gsr-tv-meter-grid span { color: rgba(190, 220, 255, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gsr-tv-meter-grid b { color: #e6f0ff; font-weight: 600; margin-left: 3px; }
+.gsr-tv-rx { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
+.gsr-tv-rx .gsr-tv-amp.is-on { border-color: rgba(46, 204, 113, 0.7); color: #7ef2a8; background: rgba(46, 204, 113, 0.14); }
+.gsr-tv-gain { display: flex; align-items: center; gap: 6px; flex: 1 1 160px; font-size: 10px; letter-spacing: 0.05em; color: rgba(215, 232, 255, 0.78); }
+.gsr-tv-gain input[type=range] { flex: 1 1 auto; min-width: 80px; accent-color: #38bdf8; }
+.gsr-tv-gain b { color: #e6f0ff; font-weight: 600; }
+.gsr-tv-scan { margin: 4px 0 0; font-size: 10.5px; color: #9ec5ff; }
+@media (max-width: 480px) { .gsr-tv-meter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gsr-wb .gsr-rxamp { align-self: end; white-space: nowrap; min-height: 30px; }
+.gsr-wb .gsr-rxamp.is-on { border-color: rgba(46, 204, 113, 0.7); color: #7ef2a8; background: rgba(46, 204, 113, 0.14); }

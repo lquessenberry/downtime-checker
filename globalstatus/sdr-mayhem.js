@@ -509,7 +509,7 @@
   }
 
   async function tuneAtscChannel(ch, keepScan) {
-    if (!keepScan) stopAtscScan();
+    if (!keepScan) { stopAtscScan(); st.atscScanNote = ""; }
     const c = atscChannelObj(ch);
     st.atscCh = c.ch;
     st.trunkRunning = false;
@@ -618,9 +618,128 @@
   }
 
   function stopAtscScan() {
+    // GS-245: a stopped scan never leaves "Scanning RF Ch 34 ... 33/35" stuck on the TV tab.
+    if (st.atscScanning) st.atscScanNote = "";
     st.atscScanning = false;
     clearTimeout(st.atscScanTimer);
     st.atscScanTimer = 0;
+  }
+
+  // ------------------------------------------------------------------ GS-245: live ATSC signal telemetry
+  function atscSignalNow() {
+    const snap = st.atscSnap;
+    if (!snap || !st.atscRunning) return null;
+    const row = (snap.stations || []).find((x) => x && x.ch === st.atscCh) || null;
+    const here = snap.here && snap.here.ch === st.atscCh ? snap.here : null;
+    if (!row && !here) return { ch: st.atscCh, pilotOk: false, none: true };
+    const out = Object.assign({}, row || {}, here || {});
+    if (row) {
+      out.rs = row.rs; out.packets = row.packets; out.badPackets = row.badPackets;
+      out.subs = row.subs; out.tvName = row.tvName || out.tvName;
+      if (!Number.isFinite(out.snrDb) && Number.isFinite(row.snrDb)) out.snrDb = row.snrDb;
+      if (!Number.isFinite(out.sliceSnrDb) && Number.isFinite(row.sliceSnrDb)) out.sliceSnrDb = row.sliceSnrDb;
+      if (here) out.pilotOk = here.pilotOk;
+    }
+    out.capability = snap.capability;
+    return out;
+  }
+  function dbTxt(v, signed) {
+    if (!Number.isFinite(v)) return "—";
+    return (signed && v > 0 ? "+" : "") + v.toFixed(1) + " dB";
+  }
+  function atscStatusText() {
+    const c = atscChannelObj(st.atscCh);
+    if (!st.atscRunning) return "Pick a channel or click SCAN CHANNELS to watch Digital TV";
+    const sig = atscSignalNow();
+    if (!sig || sig.none) return "Tuning RF Ch " + c.ch + " (" + (c.center / 1e6).toFixed(1) + " MHz)…";
+    const name = sig.tvName ? " · " + sig.tvName : "";
+    if (Number.isFinite(sig.snrDb) && (sig.sync || sig.syncMs > 0)) return "RF Ch " + c.ch + name + " · SNR " + sig.snrDb.toFixed(1) + " dB";
+    if (sig.pilotOk) return "RF Ch " + c.ch + name + " · Pilot Locked";
+    return "RF Ch " + c.ch + name + " · Searching 8-VSB pilot…";
+  }
+  function atscMeterHtml() {
+    const sig = atscSignalNow();
+    const h = host();
+    const hasDev = Boolean(h && h.hasDevice && h.hasDevice());
+    let pilot = NaN, top = NaN, snr = NaN, level = 0, state = "idle", note = "";
+    if (!st.atscRunning) { note = hasDev ? "TV stopped" : "Connect your SDR to receive TV"; }
+    else if (!sig || sig.none) { state = "search"; note = "Waiting for samples…"; }
+    else {
+      pilot = sig.pilotDb; top = sig.topDb;
+      snr = Number.isFinite(sig.snrDb) ? sig.snrDb : sig.sliceSnrDb;
+      if (Number.isFinite(snr) && snr >= 15) state = "video";
+      else if (sig.pilotOk) state = "pilot";
+      else state = "search";
+      if (Number.isFinite(snr)) level = Math.max(0, Math.min(100, (snr / 25) * 100));
+      else if (sig.pilotOk && Number.isFinite(pilot)) level = Math.max(0, Math.min(100, (pilot / 20) * 100));
+      else if (Number.isFinite(top)) level = Math.max(0, Math.min(100, (top / 20) * 100));
+      if (sig.capability === "pilot") note = "Pilot detect only (video needs HackRF 8 MS/s)";
+      else if (state === "video") note = "Strong enough for video";
+      else if (state === "pilot") note = "Pilot locked · video needs ~15 dB SNR";
+      else note = "Aim antenna / raise gain · video needs ~15 dB SNR";
+    }
+    const rs = sig && sig.rs ? sig.rs : null;
+    const rsTxt = rs ? (rs.ok || 0) + " ok · " + (rs.corrected || 0) + " fixed · " + (rs.failed || 0) + " bad" : "—";
+    const pkTxt = sig && Number.isFinite(sig.packets) ? String(sig.packets) + (sig.badPackets ? " (" + sig.badPackets + " bad)" : "") : "—";
+    return '<div class="gsr-tv-meter is-' + state + '" data-tv-meter>' +
+      '<div class="gsr-tv-meter-top"><span>SIGNAL · RF Ch ' + st.atscCh + '</span><b data-tv-meter-note>' + esc(note) + "</b></div>" +
+      '<div class="gsr-tv-sigbar" role="meter" aria-label="ATSC signal strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(level) + '"><i style="width:' + level.toFixed(0) + '%"></i><em class="gsr-tv-sigmark" title="~15 dB SNR needed for video"></em></div>' +
+      '<div class="gsr-tv-meter-grid">' +
+        "<span>PILOT <b>" + (sig && sig.pilotOk ? dbTxt(pilot, true) : "—") + "</b></span>" +
+        "<span>CHANNEL <b>" + dbTxt(top, true) + "</b></span>" +
+        "<span>8-VSB SNR <b>" + dbTxt(snr, false) + "</b></span>" +
+        "<span>SYNC <b>" + (sig && (sig.sync || sig.syncMs > 0) ? "YES" : "NO") + "</b></span>" +
+        "<span>RS <b>" + esc(rsTxt) + "</b></span>" +
+        "<span>PACKETS <b>" + esc(pkTxt) + "</b></span>" +
+      "</div></div>";
+  }
+  function atscRxControlsHtml() {
+    const h = host();
+    const amp = h && h.ampInfo ? h.ampInfo() : { supported: false, on: false, pref: true };
+    const g = h && h.gainInfo ? h.gainInfo() : { pct: 62, text: "" };
+    const isHr = Boolean(h && h.isHackrf && h.isHackrf());
+    const hasDev = Boolean(h && h.hasDevice && h.hasDevice());
+    const ampOn = Boolean(amp.pref);
+    return '<div class="gsr-tv-rx" data-tv-rx>' +
+      '<button type="button" class="gsr-btn gsr-xs gsr-tv-amp' + (ampOn ? " is-on" : "") + '" data-mayhem="tv-amp" aria-pressed="' + (ampOn ? "true" : "false") + '" title="HackRF +14 dB RF amplifier (on by default for Digital TV)"' + (hasDev && !isHr ? " disabled" : "") + ">RF AMP: " + (ampOn ? "ON" : "OFF") + "</button>" +
+      '<label class="gsr-tv-gain"><span>GAIN <b data-tv-gainv>' + esc(g.text || g.pct + "%") + '</b></span><input type="range" min="0" max="100" step="1" value="' + g.pct + '" data-tv-gain aria-label="Receiver gain"></label>' +
+      '<button type="button" class="gsr-btn gsr-xs" data-mayhem="tv-waterfall" title="Show the live spectrum and waterfall in SDR Workbench">SHOW WATERFALL</button>' +
+    "</div>";
+  }
+  function updateAtscMetersDom() {
+    const html = atscMeterHtml();
+    for (const el of Array.from(document.querySelectorAll("[data-tv-meter]"))) {
+      if (el.closest("#sdr-tv-popup") && st.tvPop && st.tvPop.hidden) continue;
+      el.outerHTML = html;
+    }
+    const h = host();
+    const g = h && h.gainInfo ? h.gainInfo() : null;
+    const amp = h && h.ampInfo ? h.ampInfo() : null;
+    const isHr = Boolean(h && h.isHackrf && h.isHackrf());
+    const hasDev = Boolean(h && h.hasDevice && h.hasDevice());
+    for (const rx of document.querySelectorAll("[data-tv-rx]")) {
+      const sl = rx.querySelector("[data-tv-gain]");
+      if (g && sl && document.activeElement !== sl) sl.value = String(g.pct);
+      const gv = rx.querySelector("[data-tv-gainv]");
+      if (g && gv) gv.textContent = g.text || g.pct + "%";
+      const ab = rx.querySelector('[data-mayhem="tv-amp"]');
+      if (ab && amp) {
+        const on = Boolean(amp.pref);
+        ab.textContent = "RF AMP: " + (on ? "ON" : "OFF");
+        ab.setAttribute("aria-pressed", on ? "true" : "false");
+        ab.classList.toggle("is-on", on);
+        ab.disabled = hasDev && !isHr;
+      }
+    }
+  }
+  function showWaterfallFromTv() {
+    const h = host();
+    if (h && h.openWorkbenchTab) h.openWorkbenchTab("tuner");
+    else if (h && h.showTab) h.showTab("tuner");
+    const wb = document.getElementById("sdr-workbench");
+    if (!st.tvPop || st.tvPop.hidden) openTvPopup();
+    const pop = st.tvPop;
+    if (wb && pop && window.innerWidth > 800 && !pop.classList.contains("gsa-dragged")) placeTvPopupBeside(wb);
   }
 
   function drawAtscStill(m) {
@@ -666,11 +785,16 @@
             '<button type="button" class="gsr-btn gsr-xs" data-mayhem="tv-scan-btn">SCAN CHANNELS</button>' +
           '</div>' +
         '</div>' +
+        '<div data-tvpop-meter>' + atscMeterHtml() + '</div>' +
+        atscRxControlsHtml() +
         '<div class="gsr-tv-subs" data-tvpop-subs></div>' +
+        '<div class="gsr-tv-scan" data-tvpop-scan hidden></div>' +
       '</div>';
-    (document.querySelector(".stage") || document.body).appendChild(pop);
+    // GS-245: a real floating window on <body>, not inside the stage / SDR Workbench box.
+    document.body.appendChild(pop);
     st.tvPop = pop;
     pop.addEventListener("click", onClick);
+    pop.addEventListener("input", onTvGainInput);
     pop.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeTvPopup(); } });
     pop.querySelector(".gsr-wb-head").addEventListener("click", (e) => {
       if (pop.classList.contains("is-min") && !e.target.closest("button")) setTvPopupMin(false);
@@ -681,10 +805,56 @@
     return pop;
   }
 
+  // GS-245: put Pop-Out TV beside SDR Workbench (left of it when there is room, else right),
+  // so it never covers the TUNER & WATERFALL view. Skipped once the user has dragged it.
+  function placeTvPopupBeside(wb) {
+    const pop = st.tvPop;
+    if (!pop || pop.classList.contains("gsa-popup-fs")) return;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    pop.style.setProperty("position", "fixed", "important");
+    pop.style.setProperty("right", "auto", "important");
+    pop.style.setProperty("bottom", "auto", "important");
+    if (vw <= 800) {
+      pop.style.setProperty("left", "6px", "important");
+      pop.style.setProperty("top", "6px", "important");
+      pop.style.setProperty("width", (vw - 12) + "px", "important");
+      return;
+    }
+    const gap = 12;
+    let wbr = wb && !wb.hidden ? wb.getBoundingClientRect() : null;
+    const want = Math.min(600, vw - 24);
+    pop.style.removeProperty("width");
+    let left = gap, top = wbr ? Math.max(gap, wbr.top) : 64;
+    if (wbr) {
+      const spaceLeft = wbr.left - gap * 2;
+      const spaceRight = vw - wbr.right - gap * 2;
+      if (spaceLeft >= 380) {
+        const w = Math.min(want, spaceLeft);
+        pop.style.setProperty("width", Math.round(w) + "px", "important");
+        left = wbr.left - gap - w;
+      } else if (spaceRight >= 380) {
+        const w = Math.min(want, spaceRight);
+        pop.style.setProperty("width", Math.round(w) + "px", "important");
+        left = wbr.right + gap;
+      } else {
+        pop.style.setProperty("width", Math.round(want) + "px", "important");
+        left = gap;
+      }
+    } else {
+      pop.style.setProperty("width", Math.round(want) + "px", "important");
+      left = Math.max(gap, (vw - want) / 2 - 120);
+    }
+    const ph = pop.getBoundingClientRect().height || 420;
+    if (top + ph > vh - gap) top = Math.max(gap, vh - gap - ph);
+    pop.style.setProperty("left", Math.round(Math.max(gap, left)) + "px", "important");
+    pop.style.setProperty("top", Math.round(top) + "px", "important");
+  }
+
   function openTvPopup() {
     const pop = buildTvPopup();
     pop.hidden = false;
     pop.classList.remove("is-min");
+    if (!pop.classList.contains("gsa-dragged")) placeTvPopupBeside(document.getElementById("sdr-workbench"));
     renderTvPopup();
     if (st.atscLastStill) drawAtscStill(st.atscLastStill);
   }
@@ -1037,9 +1207,19 @@
           }).join("") + "</div>"
         : '<div class="gsr-empty">No saved Digital TV channels yet. Click SCAN CHANNELS (2–36) to scan your area.</div>';
 
-      const osdText = curStation
-        ? ("RF Ch " + curStation.ch + (curStation.tvName ? " · " + curStation.tvName : "") + (Number.isFinite(curStation.snrDb) ? " · SNR " + curStation.snrDb.toFixed(1) + " dB" : curStation.pilotOk ? " · Pilot Locked" : " · Searching 8-VSB pilot…"))
-        : (st.atscRunning ? "Tuning RF Ch " + st.atscCh + " (" + (atscChannelObj(st.atscCh).center / 1e6).toFixed(1) + " MHz)…" : "Pick a channel or click SCAN CHANNELS to watch Digital TV");
+      const sigNow = atscSignalNow();
+      const osdText = !st.atscRunning && !curStation
+        ? "Pick a channel or click SCAN CHANNELS to watch Digital TV"
+        : (st.atscRunning ? atscStatusText() : ("RF Ch " + curStation.ch + (curStation.tvName ? " · " + curStation.tvName : "")));
+      void sigNow;
+      // GS-245: don't rebuild the pane (and drop the drag) while the TV gain slider is being moved.
+      const act = document.activeElement;
+      if (pane.querySelector("[data-tv-meter]") && act && act.matches && act.matches("[data-tv-gain]") && pane.contains(act)) {
+        const osdEl = pane.querySelector(".gsr-tv-osd");
+        if (osdEl) osdEl.textContent = osdText;
+        updateAtscMetersDom();
+        return;
+      }
 
       body =
         '<div class="gsr-mayhem-form">' +
@@ -1062,6 +1242,8 @@
             '<button type="button" class="gsr-btn gsr-xs" data-mayhem="tv-popout">POP OUT</button>' +
           "</div>" +
         "</div>" +
+        atscMeterHtml() +
+        atscRxControlsHtml() +
         subBtns +
         '<div class="gsr-dec-subhead"><span>FOUND CHANNELS (' + st.atscFound.length + ')</span>' + (st.atscFound.length ? '<button type="button" class="gsr-btn gsr-xs" data-mayhem="tv-clear-found">CLEAR SAVED</button>' : "") + "</div>" +
         foundHtml +
@@ -1109,6 +1291,7 @@
       "</div>";
 
     if (st.tvSatSub === "tv" && st.atscLastStill) drawAtscStill(st.atscLastStill);
+    if (st.tvSatSub === "tv") updateAtscMetersDom();
     if (st.tvSatSub === "sat") blitSatToDom();
   }
 
@@ -1118,13 +1301,23 @@
     const sub = st.tvPop.querySelector("[data-tvpop-sub]");
     const osd = st.tvPop.querySelector("[data-tvpop-osd]");
     const subsEl = st.tvPop.querySelector("[data-tvpop-subs]");
-    const curStation = st.atscSnap && (st.atscSnap.stations || []).find((s) => s.ch === st.atscCh);
+    const sig = atscSignalNow();
+    const curStation = sig && !sig.none ? sig : (st.atscSnap && (st.atscSnap.stations || []).find((s) => s.ch === st.atscCh)) || null;
     if (sub) sub.textContent = "ATSC · RF Ch " + c.ch + " (" + (c.center / 1e6).toFixed(1) + " MHz)";
     if (osd) {
-      osd.textContent = curStation
-        ? ("RF Ch " + curStation.ch + (curStation.tvName ? " · " + curStation.tvName : "") + (Number.isFinite(curStation.snrDb) ? " · SNR " + curStation.snrDb.toFixed(1) + " dB" : curStation.pilotOk ? " · Pilot Locked" : " · Searching…"))
-        : (st.atscRunning ? "Tuning RF Ch " + c.ch + "…" : "Click SCAN CHANNELS or select a channel in TV & SATS");
+      osd.textContent = st.atscRunning ? atscStatusText() : "Click SCAN CHANNELS or select a channel in TV & SATS";
     }
+    // GS-245: window buttons in SDR Workbench order: minimize, full screen, close.
+    const acts = st.tvPop.querySelector(".gsr-wb-acts");
+    const fsB = acts && acts.querySelector(".gsa-fs-btn"), minB = acts && acts.querySelector(".gsr-wb-min"), closeB = acts && acts.querySelector(".gsr-wb-close");
+    if (fsB && minB && closeB && !(minB.nextElementSibling === fsB && fsB.nextElementSibling === closeB)) {
+      acts.insertBefore(minB, fsB);
+      acts.insertBefore(fsB, closeB);
+    }
+    const mh = st.tvPop.querySelector("[data-tvpop-meter]");
+    if (mh && mh.innerHTML !== atscMeterHtml()) mh.innerHTML = atscMeterHtml();
+    const sc = st.tvPop.querySelector("[data-tvpop-scan]");
+    if (sc) { sc.hidden = !(st.atscScanning && st.atscScanNote); sc.textContent = st.atscScanning ? st.atscScanNote : ""; }
     if (subsEl) {
       const curSubs = (curStation && curStation.subs) || (st.atscFound.find((x) => x.ch === st.atscCh)?.subs) || [];
       subsEl.innerHTML = curSubs.map((x) => {
@@ -1134,6 +1327,7 @@
     }
     syncTvMuteButtons();
     syncTvFsButtons();
+    updateAtscMetersDom();
   }
 
   function renderAll() {
@@ -1197,6 +1391,15 @@
       renderTvPopup();
     } else if (act === "tv-popout") {
       openTvPopup();
+    } else if (act === "tv-waterfall") {
+      showWaterfallFromTv();
+    } else if (act === "tv-amp") {
+      const h = host();
+      const amp = h && h.ampInfo ? h.ampInfo() : { on: false, pref: true };
+      const isHr = Boolean(h && h.isHackrf && h.isHackrf());
+      const cur = Boolean(amp.pref);
+      if (h && h.setAtscAmp) Promise.resolve(h.setAtscAmp(!cur)).then(() => updateAtscMetersDom());
+      updateAtscMetersDom();
     } else if (act === "tv-fs") {
       toggleTvFullscreen(btn);
     } else if (act === "tv-clear-found") {
@@ -1238,8 +1441,9 @@
       st.trunkProto = inp.value || "AUTO";
     } else if (k === "atsc-ch") {
       st.atscCh = Number(inp.value) || 8;
-      if (st.atscRunning && !st.atscScanning) tuneAtscChannel(st.atscCh, false);
-      else renderTvSats();
+      if (st.atscScanning) tuneAtscChannel(st.atscCh, false); // GS-245: picking a channel ends the scan
+      else if (st.atscRunning) tuneAtscChannel(st.atscCh, false);
+      else { st.atscScanNote = ""; renderTvSats(); renderTvPopup(); }
     } else if (k === "sat-hz") {
       const v = parseFloat(inp.value);
       if (Number.isFinite(v) && v > 1 && v < 6000) st.satHz = Math.round(v * 1e6);
@@ -1254,6 +1458,21 @@
     wbEl._gsrMayhemBound = true;
     wbEl.addEventListener("click", onClick);
     wbEl.addEventListener("change", onChange);
+    wbEl.addEventListener("input", onTvGainInput);
+  }
+
+  // GS-245: TV tab / Pop-Out TV gain slider drives the same gain as TUNER & WATERFALL.
+  function onTvGainInput(e) {
+    const t = e.target;
+    if (!t || !t.matches || !t.matches("[data-tv-gain]")) return;
+    const h = host();
+    if (h && h.setGainPct) h.setGainPct(Number(t.value));
+    const g = h && h.gainInfo ? h.gainInfo() : null;
+    for (const sl of document.querySelectorAll("[data-tv-gain]")) {
+      if (sl !== t) sl.value = t.value;
+      const gv = sl.parentElement && sl.parentElement.querySelector("[data-tv-gainv]");
+      if (gv) gv.textContent = g && g.text ? g.text : t.value + "%";
+    }
   }
 
   root.GsaSdrMayhem = {
