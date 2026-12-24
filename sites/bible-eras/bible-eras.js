@@ -14,10 +14,12 @@
   if (!REG || !REG.layers) return;
 
   var CATS = [
+    { id: "bible-era-0", label: "c. 4000–2100 BC · Creation, Flood & Babel", sub: "Creation, Eden, early rivers, Noah's Flood, Babel and the Table of Nations" },
     { id: "bible-era-1", label: "2100–1500 BC · Patriarchs & Egypt", sub: "Abraham, Isaac, Jacob and Joseph, c. 2100–1500 BC" },
     { id: "bible-era-2", label: "1500–1050 BC · Exodus, Conquest & Judges", sub: "The Exodus, Joshua's conquest, the twelve tribes, the Judges, Ruth and Samuel" },
     { id: "bible-era-3", label: "1050–930 BC · United Kingdom", sub: "Kings Saul, David and Solomon" },
     { id: "bible-era-4", label: "930–586 BC · Divided Kingdom & Exile", sub: "Elijah and Elisha, the divided kingdom, Assyrian and Babylonian invasions" },
+    { id: "bible-era-5", label: "586–5 BC · Return, Empires & Maccabees", sub: "Return from Exile (Ezra, Nehemiah & Esther), Biblical World Empires, Maccabees and Israel under Herod" },
     { id: "biblical-footsteps", label: "5 BC – AD 33 · Life of Jesus", sub: "Places from the life and ministry of Jesus, with historical dates and Scripture" },
     { id: "bible-era-6", label: "AD 30 – AD 100 · Early Church & Revelation", sub: "Peter and the apostles, Paul's missionary journeys, the seven churches of Revelation" }
   ];
@@ -519,6 +521,8 @@
         E(57, 57, "c. AD 57", "Paul arrives in Jerusalem with the collection for the poor. He is seized in the Temple and rescued by Roman soldiers.", "Acts 21:17-36")]),
       P("Damascus", 33.5130, 36.2920, "Syria", [
         E(34, 35, "c. AD 34", "Near Damascus a light from heaven flashes around Saul and the risen Jesus speaks to him. Blinded, he is led into the city, healed and baptized by Ananias, and begins preaching that Jesus is the Son of God.", "Acts 9:1-22")]),
+      P("Arabia (Nabataea)", 30.3285, 35.4444, "Arabia (modern Jordan)", [
+        E(35, 37, "c. AD 35–37", "After his conversion near Damascus, Paul withdraws into Arabia before returning to Damascus and later going up to Jerusalem to visit Cephas (Peter).", "Galatians 1:17-18; Acts 9:23-26")]),
       P("Tarsus", 36.9167, 34.8950, "Cilicia (modern Turkey)", [
         E(37, 44, "c. AD 37–44", "When Hellenists in Jerusalem try to kill Saul, the believers send him home to Tarsus. Barnabas later brings him from Tarsus to Antioch.", "Acts 9:28-30; Acts 11:25-26")]),
       P("Antioch (Syria)", 36.2000, 36.1600, "Syria", [
@@ -584,7 +588,7 @@
         E(60, 62, "c. AD 60–62", "Believers come out to meet Paul on the road to Rome. He lives two years under guard in his own rented house, welcoming all who come and teaching about Jesus.", "Acts 28:14-31")])
     ],
     routes: [
-      { name: "Saul persecutes the believers", color: "#dddddd", stops: ["Jerusalem", "Damascus"] },
+      { name: "Conversion & early years (Damascus, Arabia, Tarsus)", color: "#a8dadc", stops: ["Jerusalem", "Damascus", "Arabia (Nabataea)", "Damascus", "Jerusalem", "Tarsus", "Antioch (Syria)"] },
       { name: "1st missionary journey (AD 46–48)", color: "#ffd166", stops: ["Antioch (Syria)", "Seleucia", "Salamis (Cyprus)", "Paphos (Cyprus)", "Perga", "Pisidian Antioch", "Iconium", "Lystra", "Derbe", "Lystra", "Iconium", "Pisidian Antioch", "Perga", "Attalia", "Antioch (Syria)"] },
       { name: "2nd missionary journey (AD 49–52)", color: "#7fd1ff", stops: ["Antioch (Syria)", "Tarsus", "Derbe", "Lystra", "Troas", "Philippi", "Thessalonica", "Berea", "Athens", "Corinth", "Ephesus", "Caesarea", "Jerusalem", "Antioch (Syria)"] },
       { name: "3rd missionary journey (AD 53–57)", color: "#b5e07a", stops: ["Antioch (Syria)", "Ephesus", "Troas", "Philippi", "Corinth", "Philippi", "Troas", "Miletus", "Tyre", "Caesarea", "Jerusalem"] },
@@ -785,6 +789,369 @@
       { name: "Rome to Jerusalem", color: "#ff9f43", stops: ["Rome", "Jerusalem (Pentecost gathering)"] },
       { name: "Crete to Jerusalem", color: "#ff9f43", stops: ["Crete", "Jerusalem (Pentecost gathering)"] },
       { name: "Arabia to Jerusalem", color: "#ffb86b", stops: ["Arabia", "Jerusalem (Pentecost gathering)"] }
+    ]
+  });
+
+  // ================================================================== GS-255 EXPANDED ERAS & STANDALONE LAYERS
+  // Earliest era (c. 4000–2100 BC), bridge era (586–5 BC), and five standalone layers.
+  // All summaries are original and plain text only (zero outbound links). Every pin has numeric dates.
+
+  L({
+    key: "be-creation-eden", name: "Creation, Eden & Early Rivers", group: "bible-era-0", color: "#4ecdc4",
+    desc: "Early Genesis geography showing the traditional Mesopotamian region of the Garden of Eden, the Tigris and Euphrates rivers, the traditional basins associated with the Pishon and Gihon, and the Land of Nod east of Eden. Each pin carries an approximate traditional date and Scripture references.",
+    credit: "Locations of Eden, Pishon, Gihon, and Nod are traditional proposals based on Genesis 2–4; dates follow traditional biblical chronology.",
+    pins: [
+      P("Garden of Eden (traditional region)", 31.0000, 47.4400, "Lower Mesopotamia (near Tigris–Euphrates confluence)", [
+        E(-4000, -4000, "c. 4000 BC", "God plants a garden in Eden in the east and places Adam and Eve there to tend and keep it. After they eat from the forbidden tree, they are sent out of the garden.", "Genesis 2:8-15; Genesis 3:1-24")]),
+      P("Tigris River (Hiddekel)", 33.3150, 44.3660, "Mesopotamia (modern Iraq)", [
+        E(-4000, -4000, "c. 4000 BC", "Named in Genesis as the third river flowing from Eden, running east of Assyria. Later Daniel receives a vision beside the banks of the great river Tigris.", "Genesis 2:14; Daniel 10:4")]),
+      P("Euphrates River", 32.5360, 44.4210, "Mesopotamia (modern Iraq & Syria)", [
+        E(-4000, -4000, "c. 4000 BC", "Named in Genesis as the fourth river associated with Eden, and later set as the northeastern boundary of the land promised to Abraham's descendants.", "Genesis 2:14; Genesis 15:18; Deuteronomy 1:7")]),
+      P("Havilah & Pishon Region (traditional)", 29.5000, 45.5000, "Northern Arabia / dry river basin", [
+        E(-4000, -4000, "c. 4000 BC", "Genesis describes the Pishon river winding through the whole land of Havilah, a region noted for gold, aromatic resin, and onyx stone.", "Genesis 2:11-12")]),
+      P("Cush & Gihon Region (traditional)", 31.3200, 48.6700, "Eastern Mesopotamian / Khuzestan basin", [
+        E(-4000, -4000, "c. 4000 BC", "Genesis names the Gihon as the second river flowing from Eden, winding through the land of Cush.", "Genesis 2:13")]),
+      P("Land of Nod (East of Eden)", 32.0000, 49.0000, "East of Eden (traditional)", [
+        E(-3870, -3800, "c. 3870 BC", "After killing his brother Abel, Cain leaves the LORD's presence and settles in the Land of Nod, meaning wandering, east of Eden.", "Genesis 4:1-16")]),
+      P("City of Enoch & Early Generations", 31.8000, 49.5000, "Land of Nod (traditional)", [
+        E(-3800, -3000, "c. 3800–3000 BC", "Cain builds the first city named in Scripture and calls it Enoch after his son. Through Seth's line, people begin calling on the name of the LORD, and Enoch walks faithfully with God.", "Genesis 4:17-26; Genesis 5:1-32")])
+    ],
+    routes: [
+      { name: "Tigris river corridor", color: "#4ecdc4", stops: ["Tigris River (Hiddekel)", "Garden of Eden (traditional region)"] },
+      { name: "Euphrates river corridor", color: "#80ed99", stops: ["Euphrates River", "Garden of Eden (traditional region)"] },
+      { name: "Cain's exile east of Eden", color: "#f4a261", stops: ["Garden of Eden (traditional region)", "Land of Nod (East of Eden)", "City of Enoch & Early Generations"] }
+    ]
+  });
+
+  L({
+    key: "be-flood-babel", name: "Noah's Flood, Babel & Table of Nations", group: "bible-era-0", color: "#5fa8d3",
+    desc: "From the Mountains of Ararat where Noah's ark came to rest, to the Plain of Shinar and the Tower of Babel, and the post-Flood Table of Nations tracing the dispersion of the descendants of Shem, Ham, and Japheth across the ancient world. Route lines radiate from Ararat and Babel.",
+    credit: "Dates are approximate and follow the traditional chronology of Genesis 8–11.",
+    pins: [
+      P("Mountains of Ararat", 39.7024, 44.2991, "Eastern Anatolia (modern Turkey)", [
+        E(-2348, -2348, "c. 2348 BC", "As the waters of the great Flood recede, Noah's ark comes to rest on the mountains of Ararat. Noah builds an altar, and God sets the rainbow in the clouds as the sign of His covenant.", "Genesis 8:1-22; Genesis 9:1-17")]),
+      P("Plain of Shinar & Tower of Babel", 32.5363, 44.4208, "Southern Mesopotamia (modern Iraq)", [
+        E(-2242, -2200, "c. 2242–2200 BC", "Humanity settles on a plain in Shinar and builds a city and a tower reaching to the heavens. The LORD confuses their language and scatters them across the whole earth.", "Genesis 10:10; Genesis 11:1-9")]),
+      P("Asshur (Assyria — Shem)", 35.4567, 43.2606, "Northern Mesopotamia (modern Iraq)", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Settled by descendants of Shem along the upper Tigris, where early cities including Nineveh and Asshur are founded.", "Genesis 10:11, 22")]),
+      P("Elam (Shem)", 32.1890, 48.2430, "Southwestern Iran", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Elam, firstborn son of Shem listed in the Table of Nations, settles the plains and highlands east of the lower Tigris.", "Genesis 10:22; Genesis 14:1")]),
+      P("Aram (Syria — Shem)", 33.5130, 36.2920, "Syria", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Descendants of Shem's son Aram settle the region of Syria and upper Mesopotamia, giving rise to the Aramean peoples.", "Genesis 10:22-23")]),
+      P("Canaan (Ham)", 31.7767, 35.2345, "Levant", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Descendants of Ham's son Canaan settle the coastal plain and hill country stretching from Sidon down toward Gaza and the Dead Sea.", "Genesis 10:6, 15-19")]),
+      P("Mizraim (Egypt — Ham)", 30.0444, 31.2357, "Nile Valley (Egypt)", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Mizraim, son of Ham, is the Hebrew name for Egypt, settled along the fertile Nile delta and valley.", "Genesis 10:6, 13-14")]),
+      P("Cush (Upper Nile — Ham)", 16.9380, 33.7490, "Nubia / Upper Nile (modern Sudan)", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Cush, eldest son of Ham, is associated with the lands south of Egypt along the upper Nile.", "Genesis 10:6-8")]),
+      P("Gomer & Tubal (Anatolia — Japheth)", 39.9334, 32.8597, "Central Anatolia (modern Turkey)", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Descendants of Japheth's sons Gomer and Tubal settle north and west of Ararat across Anatolia and the Black Sea coastlands.", "Genesis 10:2-3; Ezekiel 38:2-6")]),
+      P("Madai (Media — Japheth)", 34.7990, 48.5150, "Northwestern Iran", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Madai, son of Japheth, settles the Iranian plateau east of the Zagros Mountains, becoming the forefather of the Medes.", "Genesis 10:2")]),
+      P("Javan (Greece — Japheth)", 37.9838, 23.7275, "Aegean & Greece", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Javan, son of Japheth, settles the Ionian coastlands and Aegean islands, the biblical name for Greece.", "Genesis 10:2, 4-5")]),
+      P("Tarshish (Western Mediterranean — Japheth)", 36.5271, -6.2886, "Far western Mediterranean (traditional Spain)", [
+        E(-2200, -2150, "c. 2200–2150 BC", "Listed among the coastland peoples descended from Javan, Tarshish represents the far western edge of the known maritime world.", "Genesis 10:4; Jonah 1:3")])
+    ],
+    routes: [
+      { name: "Ararat to Shinar (Babel)", color: "#ffffff", stops: ["Mountains of Ararat", "Asshur (Assyria — Shem)", "Plain of Shinar & Tower of Babel"] },
+      { name: "Shem's descendants (Elam, Asshur, Aram)", color: "#ffd166", stops: ["Elam (Shem)", "Plain of Shinar & Tower of Babel", "Asshur (Assyria — Shem)", "Aram (Syria — Shem)"] },
+      { name: "Ham's descendants (Canaan, Egypt, Cush)", color: "#ff7f50", stops: ["Plain of Shinar & Tower of Babel", "Canaan (Ham)", "Mizraim (Egypt — Ham)", "Cush (Upper Nile — Ham)"] },
+      { name: "Japheth's descendants (Anatolia, Greece, Tarshish)", color: "#5fa8d3", stops: ["Madai (Media — Japheth)", "Mountains of Ararat", "Gomer & Tubal (Anatolia — Japheth)", "Javan (Greece — Japheth)", "Tarshish (Western Mediterranean — Japheth)"] }
+    ]
+  });
+
+  L({
+    key: "be-return-exile", name: "Return from Exile (Ezra, Nehemiah & Esther)", group: "bible-era-5", color: "#f4a261",
+    desc: "The Persian-era return of Jewish exiles to Judea after Cyrus's decree in 538 BC, the preservation of the Jewish people in Susa under Queen Esther, Ezra's teaching mission, and Nehemiah's rebuilding of Jerusalem's walls. Route lines trace the return journeys from Babylon and Susa.",
+    credit: "Dates follow the reigns of Persian kings Cyrus, Darius I, Xerxes (Ahasuerus), and Artaxerxes I.",
+    pins: [
+      P("Babylon (Cyrus's Decree)", 32.5363, 44.4208, "Babylonia (modern Iraq)", [
+        E(-538, -538, "538 BC", "In his first year as ruler over Babylon, King Cyrus issues a decree allowing Jewish exiles to return to Jerusalem and rebuild the Temple of the LORD.", "Ezra 1:1-11; 2 Chronicles 36:22-23"),
+        E(-458, -458, "458 BC", "Ezra the scribe receives a letter from King Artaxerxes and gathers a second wave of exiles to return to Jerusalem and teach the Law.", "Ezra 7:1-10")]),
+      P("Ahava Canal", 33.6400, 42.8200, "Euphrates valley, Babylonia", [
+        E(-458, -458, "458 BC", "Ezra assembles the returning exiles by the canal flowing toward Ahava, proclaims a fast, and prays for God's protection on the long journey to Jerusalem.", "Ezra 8:15-31")]),
+      P("Ecbatana (Achmetha)", 34.7990, 48.5150, "Media (modern Iran)", [
+        E(-520, -520, "c. 520 BC", "When local officials challenge the rebuilding of the Temple, King Darius searches the royal archives and finds Cyrus's original scroll in the fortress of Ecbatana, confirming the decree.", "Ezra 6:1-12")]),
+      P("Susa (Shushan — Esther & Nehemiah)", 32.1890, 48.2430, "Persia (modern Iran)", [
+        E(-483, -473, "c. 483–473 BC", "In the winter citadel of Susa, Esther becomes queen to King Xerxes. At Mordecai's urging she risks her life to foil Haman's plot, delivering the Jewish people across the empire and establishing Purim.", "Esther 1:1-2; Esther 4:14; Esther 8-9"),
+        E(-445, -444, "445–444 BC", "Serving as cupbearer to King Artaxerxes in Susa, Nehemiah hears that Jerusalem's walls lie in ruins, prays, and receives royal permission and letters to go rebuild the city.", "Nehemiah 1:1-2:8")]),
+      P("Carchemish (Euphrates Crossing)", 36.8300, 38.0150, "Upper Euphrates", [
+        E(-537, -444, "c. 537–444 BC", "Returning caravans under Zerubbabel, Ezra, and Nehemiah follow the Fertile Crescent north along the Euphrates before turning southwest toward Syria and Judea.", "Ezra 1:11; Ezra 8:31; Nehemiah 2:7-9")]),
+      P("Damascus (Province Beyond the River)", 33.5130, 36.2920, "Syria", [
+        E(-444, -444, "444 BC", "Nehemiah travels with a royal cavalry escort and delivers King Artaxerxes's letters to the governors of the province Beyond the River.", "Nehemiah 2:7-9")]),
+      P("Samaria (Opposition to Rebuilding)", 32.2760, 35.1950, "Samaria", [
+        E(-536, -444, "c. 536–444 BC", "Adversaries in Samaria and neighboring districts, later led by Sanballat and Tobiah, oppose the rebuilding of both the Temple and Jerusalem's walls.", "Ezra 4:1-24; Nehemiah 4:1-8")]),
+      P("Jerusalem (Rebuilt Temple & Walls)", 31.7767, 35.2345, "Yehud / Judea", [
+        E(-537, -516, "537–516 BC", "Zerubbabel and Jeshua rebuild the altar and lay the Temple foundation. Encouraged by the prophets Haggai and Zechariah, the Second Temple is completed and dedicated in 516 BC.", "Ezra 3:1-13; Ezra 6:14-18; Haggai 1-2; Zechariah 1-8"),
+        E(-458, -458, "458 BC", "Ezra arrives in Jerusalem, leads the people in confession, and restores public instruction in the Law of Moses.", "Ezra 7:8-10; Ezra 9-10"),
+        E(-444, -444, "444 BC", "Nehemiah inspects the broken walls by night and organizes the families to rebuild Jerusalem's walls in fifty-two days, followed by Ezra's public reading of the Law.", "Nehemiah 2:11-6:16; Nehemiah 8:1-12")])
+    ],
+    routes: [
+      { name: "Zerubbabel & Ezra return from Babylon", color: "#f4a261", stops: ["Babylon (Cyrus's Decree)", "Ahava Canal", "Carchemish (Euphrates Crossing)", "Damascus (Province Beyond the River)", "Jerusalem (Rebuilt Temple & Walls)"] },
+      { name: "Nehemiah's journey from Susa", color: "#e9c46a", stops: ["Susa (Shushan — Esther & Nehemiah)", "Babylon (Cyrus's Decree)", "Carchemish (Euphrates Crossing)", "Damascus (Province Beyond the River)", "Jerusalem (Rebuilt Temple & Walls)"] }
+    ]
+  });
+
+  L({
+    key: "be-world-empires", name: "Biblical World Empires", group: "bible-era-5", color: "#e76f51",
+    desc: "Key capitals and strategic centers of the five great empires that shaped Old and New Testament history: Neo-Assyrian, Neo-Babylonian, Medo-Persian, Greek (Alexander the Great), and Roman. Route lines trace Alexander's eastward campaign and Roman expansion into Judea.",
+    credit: "Dates reflect the major biblical periods of each empire from the eighth century BC to the early first century AD.",
+    pins: [
+      P("Assur (Assyrian Heartland)", 35.4567, 43.2606, "Assyria (modern Iraq)", [
+        E(-745, -612, "c. 745–612 BC", "Ancient religious capital of the Neo-Assyrian Empire, whose kings Tiglath-Pileser III, Shalmaneser V, and Sargon II conquered the northern kingdom of Israel.", "2 Kings 15:19-29; Isaiah 10:5-12")]),
+      P("Nineveh (Neo-Assyrian Capital)", 36.3590, 43.1530, "Assyria (modern Iraq)", [
+        E(-722, -612, "722–612 BC", "Great royal capital of Sennacherib and the Neo-Assyrian Empire, to which Jonah earlier preached and whose fall in 612 BC was foretold by Nahum and Zephaniah.", "2 Kings 17:6; 2 Kings 19:36; Nahum 1-3")]),
+      P("Babylon (Neo-Babylonian Capital)", 32.5363, 44.4208, "Babylonia (modern Iraq)", [
+        E(-605, -539, "605–539 BC", "Capital of Nebuchadnezzar's Neo-Babylonian Empire, represented by the head of gold in Daniel's vision. Babylon destroyed Jerusalem in 586 BC and fell to Persia in 539 BC.", "Daniel 2:37-38; Daniel 4:30; Daniel 5:30-31")]),
+      P("Susa (Persian Winter Capital)", 32.1890, 48.2430, "Persia (modern Iran)", [
+        E(-539, -330, "539–330 BC", "Administrative winter capital of the Medo-Persian Empire, the setting for the Book of Esther, Nehemiah's service, and Daniel's vision of the ram and goat.", "Daniel 8:2, 20; Esther 1:2; Nehemiah 1:1")]),
+      P("Persepolis (Persian Ceremonial Capital)", 29.9352, 52.8916, "Persia (modern Iran)", [
+        E(-518, -330, "518–330 BC", "Grand ceremonial capital built by Darius I and Xerxes at the heart of the Persian Empire, which ruled from India to Cush until conquered by Alexander the Great.", "Daniel 2:39; Esther 1:1; Ezra 1:1-4")]),
+      P("Pella (Macedonia — Alexander's Capital)", 40.7600, 22.5260, "Macedonia (modern Greece)", [
+        E(-336, -323, "336–323 BC", "Royal seat of Macedonia from which Alexander the Great launched the Greek conquest of the Persian Empire, fulfilling Daniel's prophecy of the swift goat from the west.", "Daniel 8:5-8, 21; Daniel 11:3-4")]),
+      P("Issus (Alexander Defeats Persia)", 36.8380, 36.1650, "Cilicia (modern Turkey)", [
+        E(-333, -333, "333 BC", "Alexander defeats King Darius III of Persia at the Battle of Issus, opening Syria, Phoenicia, Judea, and Egypt to Greek rule.", "Daniel 8:5-7")]),
+      P("Tyre (Alexander's Siege)", 33.2705, 35.1966, "Phoenicia (modern Lebanon)", [
+        E(-332, -332, "332 BC", "Alexander builds a stone causeway from the mainland ruins of Old Tyre to capture the island fortress after a seven-month siege.", "Ezekiel 26:3-14; Zechariah 9:3-4")]),
+      P("Alexandria (Ptolemaic Center & Septuagint)", 31.2001, 29.9187, "Egypt", [
+        E(-331, -250, "c. 331–250 BC", "Founded by Alexander the Great in 331 BC, Alexandria becomes the capital of Ptolemaic Egypt and home to a large Jewish community where the Hebrew Scriptures are translated into Greek (the Septuagint).", "Daniel 11:4-5; Acts 18:24")]),
+      P("Gaugamela (Fall of Persia)", 36.3600, 43.2500, "Northern Mesopotamia (modern Iraq)", [
+        E(-331, -331, "331 BC", "Alexander's decisive victory over Darius III near ancient Nineveh brings the Persian Empire to an end and spreads Greek language and culture across the Near East.", "Daniel 8:5-8, 20-21")]),
+      P("Antioch on the Orontes (Seleucid & Roman East)", 36.2000, 36.1600, "Syria", [
+        E(-300, -64, "c. 300–64 BC", "Founded by Seleucus I, Antioch serves as the western capital of the Seleucid Empire and later as the third-largest city of the Roman Empire and a launchpad for the early church.", "Daniel 11:6-31; Acts 11:19-26")]),
+      P("Rome (Roman Empire Capital)", 41.9028, 12.4964, "Italy", [
+        E(-63, 14, "63 BC – AD 14", "Capital of the Roman Republic and Empire. Pompey brings Judea under Roman control in 63 BC, and Caesar Augustus issues the census decree at the time of Jesus's birth.", "Daniel 2:40; Daniel 7:7; Luke 2:1; Acts 28:16")]),
+      P("Caesarea Maritima (Roman Seat in Judea)", 32.5000, 34.8900, "Judean coast", [
+        E(-22, 14, "c. 22 BC – AD 14", "Deep-water harbor city built by Herod the Great in honor of Augustus, serving as the administrative headquarters of the Roman governors of Judea.", "Luke 3:1; Acts 23:23-33; Acts 25:1-12")])
+    ],
+    routes: [
+      { name: "Alexander the Great's campaign (334–330 BC)", color: "#ffd166", stops: ["Pella (Macedonia — Alexander's Capital)", "Issus (Alexander Defeats Persia)", "Tyre (Alexander's Siege)", "Alexandria (Ptolemaic Center & Septuagint)", "Gaugamela (Fall of Persia)", "Babylon (Neo-Babylonian Capital)", "Susa (Persian Winter Capital)", "Persepolis (Persian Ceremonial Capital)"] },
+      { name: "Roman expansion into the eastern Mediterranean", color: "#e76f51", stops: ["Rome (Roman Empire Capital)", "Antioch on the Orontes (Seleucid & Roman East)", "Caesarea Maritima (Roman Seat in Judea)"] }
+    ]
+  });
+
+  L({
+    key: "be-maccabees-herod", name: "Maccabees & Israel under Herod the Great", group: "bible-era-5", color: "#9b5de5",
+    desc: "The intertestamental bridge between the Old and New Testaments: the Maccabean revolt against Seleucid oppression, the rededication of the Jerusalem Temple (Hanukkah), the Qumran community, and the fortresses, cities, and tetrarchies of Herod the Great.",
+    credit: "Dates reflect the Maccabean uprising (167–164 BC) and the reign of Herod the Great (37–4 BC).",
+    pins: [
+      P("Modi'in (Maccabean Revolt Begins)", 31.9077, 34.9960, "Judean foothills", [
+        E(-167, -167, "167 BC", "When Seleucid king Antiochus IV Epiphanes outlaws Jewish worship and defiles the Temple, the priest Mattathias and his sons ignite the Maccabean revolt at Modi'in.", "Daniel 11:31-35")]),
+      P("Beth-horon (Judas Maccabeus Victory)", 31.8760, 35.1150, "Ascent northwest of Jerusalem", [
+        E(-166, -166, "166 BC", "Judas Maccabeus ambushes and defeats a larger Seleucid army on the steep mountain pass of Beth-horon.", "Daniel 11:32-34")]),
+      P("Emmaus (Maccabean Victory)", 31.8390, 34.9890, "Shephelah", [
+        E(-165, -165, "165 BC", "Judas Maccabeus outmaneuvers the Seleucid commanders near Emmaus, clearing the road to liberate Jerusalem.", "Daniel 11:32-34")]),
+      P("Jerusalem Temple (Rededication & Herod's Expansion)", 31.7781, 35.2354, "Jerusalem", [
+        E(-164, -164, "164 BC", "Judas Maccabeus cleanses and rededicates the Temple on 25 Kislev, instituting the Feast of Dedication (Hanukkah), which Jesus later attends in winter.", "John 10:22; Daniel 8:14; Daniel 11:31"),
+        E(-20, -4, "20–4 BC", "Herod the Great launches a massive renovation of the Temple Mount and sanctuary, creating the grand complex standing during the ministry of Jesus.", "John 2:20; Mark 13:1")]),
+      P("Qumran (Dead Sea Scrolls Community)", 31.7414, 35.4590, "Northwest shore of the Dead Sea", [
+        E(-150, -4, "c. 150–4 BC", "A desert scribal community settles near the Dead Sea and copies Hebrew biblical scrolls, preserving ancient manuscripts of Isaiah and other Old Testament books.", "Isaiah 40:3; Luke 1:80")]),
+      P("Masada (Herod's Desert Fortress)", 31.3156, 35.3536, "Judean wilderness overlooking the Dead Sea", [
+        E(-37, -31, "c. 37–31 BC", "Herod fortifies this sheer desert plateau with palaces, storerooms, and cisterns as a refuge against rivals.", "Matthew 2:1-3")]),
+      P("Sebaste (Herod's Rebuilt Samaria)", 32.2760, 35.1950, "Samaria", [
+        E(-27, -25, "c. 27–25 BC", "Herod rebuilds ancient Samaria as a Greco-Roman city named Sebaste in honor of Emperor Augustus.", "Acts 8:5")]),
+      P("Herodium (Herod's Fortress & Tomb)", 31.6658, 35.2417, "Hill south of Bethlehem", [
+        E(-23, -4, "23–4 BC", "Herod constructs a fortified palace atop an artificially heightened hill overlooking Bethlehem, where he is buried after his death in 4 BC.", "Matthew 2:1-19")]),
+      P("Caesarea Maritima (Herod's Harbor City)", 32.5000, 34.8900, "Mediterranean coast", [
+        E(-22, -10, "22–10 BC", "Herod builds a monumental artificial port and Roman-style city on the coast, linking Judea to Mediterranean trade and imperial administration.", "Acts 10:1; Acts 12:19-23")]),
+      P("Jericho (Herod's Winter Palace)", 31.8530, 35.4420, "Jordan Valley", [
+        E(-30, -4, "c. 30–4 BC", "Herod maintains opulent winter palaces in the warm oasis of Jericho and dies here shortly after the birth of Jesus.", "Matthew 2:19; Luke 19:1")]),
+      P("Caesarea Philippi (Tetrarchy of Philip)", 33.2480, 35.6940, "Foot of Mount Hermon", [
+        E(-4, -4, "4 BC", "After Herod's death his kingdom is divided among his sons: Archelaus in Judea, Herod Antipas in Galilee and Perea, and Philip in the northeast around Caesarea Philippi.", "Matthew 2:22; Luke 3:1; Matthew 16:13")])
+    ],
+    routes: [
+      { name: "Maccabean advance to Jerusalem (167–164 BC)", color: "#c77dff", stops: ["Modi'in (Maccabean Revolt Begins)", "Beth-horon (Judas Maccabeus Victory)", "Emmaus (Maccabean Victory)", "Jerusalem Temple (Rededication & Herod's Expansion)"] }
+    ]
+  });
+
+  L({
+    key: "be-bible-books", name: "Where Books of the Bible Were Written", group: "bible-era-6", color: "#00bbf9",
+    desc: "Key locations across the ancient world where Old and New Testament books were written—from Sinai and Jerusalem to Babylon, Susa, Corinth, Ephesus, Rome, and the island of Patmos. Each pin gives approximate composition dates and Scripture references.",
+    credit: "Composition places and dates follow traditional biblical scholarship and internal evidence from Scripture.",
+    pins: [
+      P("Mount Sinai & Plains of Moab (Pentateuch)", 28.5392, 33.9750, "Sinai Peninsula & Moab", [
+        E(-1446, -1406, "c. 1446–1406 BC", "Moses writes the five books of the Law—Genesis, Exodus, Leviticus, Numbers, and Deuteronomy—during the wilderness journey from Mount Sinai to the plains of Moab.", "Exodus 24:4; Deuteronomy 31:9, 24")]),
+      P("Jerusalem (Psalms, Proverbs, Isaiah & James)", 31.7767, 35.2345, "Judea", [
+        E(-1000, -700, "c. 1000–700 BC", "David, Solomon, and prophets such as Isaiah compose many Psalms, Proverbs, Ecclesiastes, Song of Songs, and prophetic scrolls in Jerusalem.", "Psalm 72:20; Proverbs 1:1; Isaiah 1:1"),
+        E(45, 49, "c. AD 45–49", "James, the brother of Jesus and leader of the Jerusalem church, writes the Epistle of James to Jewish believers scattered among the nations.", "James 1:1; Acts 15:13")]),
+      P("Anathoth & Egypt (Jeremiah & Lamentations)", 31.8140, 35.2630, "Benjamin near Jerusalem", [
+        E(-627, -585, "c. 627–585 BC", "Jeremiah dictates his prophecies to his scribe Baruch in Judah and composes Lamentations after Jerusalem falls, before continuing his ministry in Egypt.", "Jeremiah 1:1; Jeremiah 36:1-4; Lamentations 1:1")]),
+      P("Babylon & Kebar Canal (Ezekiel & Daniel)", 32.5363, 44.4208, "Babylonia (modern Iraq)", [
+        E(-593, -536, "c. 593–536 BC", "During the Babylonian exile, Ezekiel records his visions beside the Kebar River and Daniel writes his prophecies at the royal courts of Babylon.", "Ezekiel 1:1-3; Daniel 7:1; Daniel 10:1")]),
+      P("Susa (Book of Esther)", 32.1890, 48.2430, "Persia (modern Iran)", [
+        E(-470, -460, "c. 470–460 BC", "The account of Esther, Mordecai, and the deliverance of the Jewish people in Persia is recorded with detailed knowledge of the royal palace at Susa.", "Esther 1:1-2; Esther 9:20-32")]),
+      P("Antioch of Syria (Galatians & Gospel of Matthew)", 36.2000, 36.1600, "Syria", [
+        E(48, 60, "c. AD 48–60", "Paul likely writes Galatians from Antioch before the Jerusalem Council, and early tradition associates Antioch with the circulation of the Gospel of Matthew.", "Galatians 1:1-2; Acts 11:26; Matthew 1:1")]),
+      P("Corinth (1 & 2 Thessalonians, Romans)", 37.9060, 22.8800, "Achaia (Greece)", [
+        E(51, 57, "c. AD 51–57", "During his eighteen-month stay in Corinth Paul writes 1 and 2 Thessalonians, and on his later visit he dictates the Epistle to the Romans with Phoebe of Cenchreae carrying the letter.", "1 Thessalonians 1:1; Romans 16:1, 23")]),
+      P("Ephesus (1 Corinthians, Gospel & Letters of John)", 37.9410, 27.3410, "Asia (modern Turkey)", [
+        E(55, 55, "c. AD 55", "While ministering in Ephesus for nearly three years, Paul writes 1 Corinthians to address divisions and questions in the church at Corinth.", "1 Corinthians 16:8; Acts 19:8-10"),
+        E(85, 95, "c. AD 85–95", "Early church writers report that the apostle John settled in Ephesus in his later years, where his Gospel and three letters (1, 2, and 3 John) were written.", "John 20:31; 1 John 1:1-4")]),
+      P("Philippi / Macedonia (2 Corinthians & 1 Timothy)", 41.0130, 24.2860, "Macedonia (Greece)", [
+        E(55, 64, "c. AD 55–64", "Traveling through Macedonia after leaving Ephesus, Paul writes 2 Corinthians after meeting Titus, and later sends 1 Timothy to guide the church in Ephesus.", "2 Corinthians 2:13; 2 Corinthians 7:5; 1 Timothy 1:3")]),
+      P("Caesarea Maritima (Luke's Research)", 32.5000, 34.8900, "Judean coast", [
+        E(58, 60, "c. AD 58–60", "While Paul is held in custody at Caesarea for two years, Luke has opportunity to interview eyewitnesses in Judea and Galilee for his Gospel and the Book of Acts.", "Luke 1:1-4; Acts 24:27")]),
+      P("Rome (Prison Epistles, Mark, Acts & 1–2 Peter)", 41.9028, 12.4964, "Italy", [
+        E(60, 67, "c. AD 60–67", "During his Roman imprisonments Paul writes Ephesians, Philippians, Colossians, Philemon, and 2 Timothy. Luke completes Acts, Mark records Peter's preaching, and Peter writes from Rome (called Babylon).", "Ephesians 3:1; Philippians 1:13; 2 Timothy 1:17; 1 Peter 5:13; Acts 28:30-31")]),
+      P("Island of Patmos (Book of Revelation)", 37.3167, 26.5500, "Aegean Sea (Greece)", [
+        E(95, 95, "c. AD 95", "Exiled to the rocky island of Patmos because of the word of God and the testimony of Jesus, the apostle John receives and writes the visions of the Book of Revelation.", "Revelation 1:9-11")])
+    ]
+  });
+
+  L({
+    key: "be-burial-sites", name: "Biblical Burial Sites & Tombs", group: "bible-era-3", color: "#adb5bd",
+    desc: "Notable burial places and tombs recorded across the Old and New Testaments, from the Cave of Machpelah in Hebron and Rachel's Tomb near Bethlehem to the tombs of Moses, Joseph, Samuel, King David, and the empty tomb of Jesus in Jerusalem.",
+    credit: "Dates reflect the earliest recorded biblical burial at each site according to traditional chronology.",
+    pins: [
+      P("Cave of Machpelah (Hebron)", 31.5247, 35.1107, "Hebron, Judea", [
+        E(-2029, -1859, "c. 2029–1859 BC", "Abraham purchases the cave and field of Machpelah from Ephron the Hittite as a family burial place. Sarah, Abraham, Isaac, Rebekah, Leah, and Jacob are buried here.", "Genesis 23:17-20; Genesis 25:9; Genesis 49:29-32; Genesis 50:13")]),
+      P("Rachel's Tomb (near Bethlehem)", 31.7190, 35.2020, "Road to Ephrath / Bethlehem", [
+        E(-1900, -1900, "c. 1900 BC", "Rachel dies giving birth to Benjamin on the road to Ephrath (Bethlehem), and Jacob sets up a pillar over her tomb.", "Genesis 35:19-20; Genesis 48:7; 1 Samuel 10:2")]),
+      P("Mount Hor (Aaron's Burial)", 30.3175, 35.4070, "Border of Edom (Jordan)", [
+        E(-1407, -1407, "c. 1407 BC", "In the fortieth year after the Exodus, Aaron ascends Mount Hor with Moses and Eleazar, passes on the high priestly garments, and dies there.", "Numbers 20:22-29; Numbers 33:38-39")]),
+      P("Mount Nebo (Moses's Burial)", 31.7683, 35.7253, "Moab (Jordan)", [
+        E(-1406, -1406, "c. 1406 BC", "After viewing the Promised Land from Mount Nebo, Moses dies in Moab and the LORD buries him in a valley opposite Beth-peor; no one knows his grave to this day.", "Deuteronomy 34:1-6")]),
+      P("Joseph's Tomb (Shechem)", 32.2136, 35.2848, "Shechem, hill country of Ephraim", [
+        E(-1390, -1390, "c. 1390 BC", "Fulfilling the oath Joseph made his brothers swear in Egypt, Israel carries Joseph's bones through the wilderness and buries them at Shechem on the plot Jacob bought.", "Genesis 50:24-25; Exodus 13:19; Joshua 24:32")]),
+      P("Timnath-serah (Joshua's Tomb)", 32.1160, 35.1580, "Hill country of Ephraim", [
+        E(-1380, -1380, "c. 1380 BC", "Joshua dies at age 110 and is buried in the land of his inheritance at Timnath-serah, north of Mount Gaash.", "Joshua 24:29-30; Judges 2:8-9")]),
+      P("Ramah (Samuel's Burial)", 31.8390, 35.2220, "Benjamin", [
+        E(-1015, -1015, "c. 1015 BC", "All Israel assembles to mourn the prophet Samuel, and they bury him at his home in Ramah.", "1 Samuel 25:1; 1 Samuel 28:3")]),
+      P("Jabesh-gilead & Zela (Saul & Jonathan)", 32.4000, 35.6300, "Gilead & Benjamin", [
+        E(-1010, -1010, "c. 1010 BC", "Valiant men of Jabesh-gilead recover the bodies of Saul and his sons from Beth-shan and bury their bones under the tamarisk tree; David later transfers them to the tomb of Kish at Zela.", "1 Samuel 31:11-13; 2 Samuel 21:12-14")]),
+      P("City of David (Tomb of David & Kings of Judah)", 31.7730, 35.2360, "Jerusalem", [
+        E(-970, -586, "c. 970–586 BC", "King David, Solomon, and most of the kings of Judah are buried in the royal tombs of the City of David. On Pentecost Peter notes that David's tomb remained known in Jerusalem.", "1 Kings 2:10; 1 Kings 11:43; Acts 2:29")]),
+      P("Samaria (Tombs of the Kings of Israel)", 32.2760, 35.1950, "Northern Kingdom of Israel", [
+        E(-874, -722, "c. 874–722 BC", "After King Omri establishes Samaria as the northern capital, Omri, Ahab, Jehu, and subsequent kings of Israel are buried there.", "1 Kings 16:28; 1 Kings 22:37; 2 Kings 13:13")]),
+      P("Bethany (Tomb of Lazarus)", 31.7717, 35.2614, "Eastern slope of Mount of Olives", [
+        E(30, 33, "AD 30 / 33", "Lazarus is laid in a rock-cut cave tomb sealed with a stone for four days until Jesus calls him forth alive.", "John 11:17-44")]),
+      P("Jerusalem (Joseph of Arimathea's Tomb)", 31.7785, 35.2296, "Outside ancient Jerusalem near Golgotha", [
+        E(30, 33, "AD 30 / 33", "Joseph of Arimathea places the body of Jesus in his own new rock-cut tomb in a garden near Golgotha. On the third day the stone is rolled away and the tomb is found empty.", "Matthew 27:57-60; Matthew 28:1-6; John 19:41-42")])
+    ]
+  });
+
+  L({
+    key: "be-highways-geo", name: "The King's Highway & Biblical Mountains / Rivers", group: "bible-era-2", color: "#52b788",
+    desc: "The two great international trade roads of the biblical world—the King's Highway east of the Jordan and the coastal Via Maris—together with major biblical mountains and rivers. Each geographic feature is dated to its earliest major biblical event.",
+    credit: "Dates reflect the earliest notable biblical event connected to each landmark or route.",
+    pins: [
+      P("Mount Ararat", 39.7024, 44.2991, "Eastern Anatolia (modern Turkey)", [
+        E(-2348, -2348, "c. 2348 BC", "Volcanic massif in eastern Anatolia where the ark of Noah came to rest as the Flood subsided.", "Genesis 8:4")]),
+      P("Euphrates River", 35.9500, 39.0100, "Mesopotamia & Syria", [
+        E(-2091, -2091, "c. 2091 BC", "The great river of Mesopotamia crossed by Abraham on his journey from Ur and Haran, and frequently named as the northeastern border of the promised land.", "Genesis 2:14; Genesis 15:18; Joshua 1:4")]),
+      P("Tigris River", 36.3500, 43.1500, "Mesopotamia (modern Iraq)", [
+        E(-2091, -2091, "c. 2091 BC", "Major river flowing past Nineveh and Asshur, named in Genesis and later the setting of Daniel's final vision.", "Genesis 2:14; Daniel 10:4")]),
+      P("Nile River", 30.0444, 31.2357, "Egypt", [
+        E(-1885, -1446, "c. 1885–1446 BC", "Lifeblood of Egypt where Pharaoh dreams of the seven years of plenty and famine, baby Moses is placed in a basket among the reeds, and the first plague turns the waters to blood.", "Genesis 41:1; Exodus 2:3-5; Exodus 7:17-21")]),
+      P("Mount Sinai (Horeb)", 28.5392, 33.9750, "Sinai Peninsula", [
+        E(-1446, -1446, "c. 1446 BC", "The mountain of God where Moses sees the burning bush, Israel receives the Ten Commandments and covenant, and centuries later Elijah hears God's gentle whisper.", "Exodus 3:1; Exodus 19:16-20; 1 Kings 19:8-13")]),
+      P("Ezion-geber / Gulf of Aqaba (King's Highway South)", 29.5577, 34.9519, "Red Sea / Edom", [
+        E(-1407, -1407, "c. 1407 BC", "Southern terminus of the King's Highway on the Gulf of Aqaba, passed by Israel during the wilderness wanderings and later used as King Solomon's Red Sea port.", "Numbers 33:35; Deuteronomy 2:8; 1 Kings 9:26")]),
+      P("Bozrah & Edom (King's Highway)", 30.7360, 35.6060, "Edom (modern Jordan)", [
+        E(-1407, -1407, "c. 1407 BC", "Highland corridor of Edom along the King's Highway. Moses requests peaceful passage along the highway, but the king of Edom refuses.", "Numbers 20:14-21; Isaiah 63:1")]),
+      P("Dibon & Moab (King's Highway)", 31.5010, 35.7810, "Moab (modern Jordan)", [
+        E(-1406, -1406, "c. 1406 BC", "Plateau of Moab crossed by the King's Highway. Israel again asks King Sihon of the Amorites for passage along the highway before entering the plains of Moab.", "Numbers 21:21-24, 30")]),
+      P("Rabbah of Ammon (King's Highway)", 31.9539, 35.9349, "Ammon (modern Amman, Jordan)", [
+        E(-1406, -1000, "c. 1406–1000 BC", "Major highland city on the King's Highway, capital of the Ammonites and later besieged by Joab and King David.", "Deuteronomy 3:11; 2 Samuel 12:26-31")]),
+      P("Damascus (King's Highway & Via Maris Junction)", 33.5130, 36.2920, "Syria", [
+        E(-1406, -850, "c. 1406–850 BC", "Northern hub where the King's Highway and the Via Maris converge, linking Egypt and Canaan to Mesopotamia and Arabia.", "Genesis 14:15; 2 Kings 5:12")]),
+      P("Gaza (Via Maris Coastal Road)", 31.5017, 34.4668, "Mediterranean coast", [
+        E(-1446, -1000, "c. 1446–1000 BC", "Gateway of the Via Maris (Way of the Sea) entering Canaan from Egypt—the direct coastal route God led Israel around during the Exodus.", "Exodus 13:17; Judges 16:1")]),
+      P("Megiddo (Via Maris Pass)", 32.5850, 35.1840, "Jezreel Valley", [
+        E(-1400, -609, "c. 1400–609 BC", "Fortified chariot city guarding the strategic Aruna pass on the Via Maris between the coastal plain and the Jezreel Valley.", "Joshua 12:21; 1 Kings 9:15; 2 Kings 23:29")]),
+      P("Hazor (Via Maris North)", 33.0169, 35.5681, "Upper Galilee", [
+        E(-1400, -1400, "c. 1400 BC", "Northern stronghold guarding the Via Maris route toward Damascus, captured by Joshua and later fortified by Solomon.", "Joshua 11:10-13; 1 Kings 9:15")]),
+      P("Mount Nebo", 31.7683, 35.7253, "Moab (Jordan)", [
+        E(-1406, -1406, "c. 1406 BC", "Ridge of Pisgah overlooking the Jordan Valley and Jericho, from which the LORD shows Moses the entire Promised Land.", "Deuteronomy 34:1-5")]),
+      P("Jordan River", 32.1500, 35.5500, "Jordan Rift Valley", [
+        E(-1406, -1406, "c. 1406 BC", "Israel's signature river flowing from Mount Hermon through the Sea of Galilee to the Dead Sea—parted for Joshua and Elijah, site of Naaman's healing and Jesus's baptism.", "Joshua 3:14-17; 2 Kings 5:14; Matthew 3:13-17")]),
+      P("Mount Hermon", 33.4162, 35.8570, "Anti-Lebanon range", [
+        E(-1406, -1406, "c. 1406 BC", "Snow-capped northern landmark marking the northern limit of Israel's territory and praised in the Psalms for its refreshing dew.", "Deuteronomy 3:8-9; Psalm 133:3")]),
+      P("Mount Tabor", 32.6870, 35.3900, "Lower Galilee", [
+        E(-1200, -1200, "c. 1200 BC", "Prominent dome-shaped mountain in the Jezreel Valley where Deborah and Barak muster ten thousand troops before defeating Sisera.", "Judges 4:6, 14; Psalm 89:12")]),
+      P("Mount of Olives", 31.7780, 35.2450, "East of Jerusalem", [
+        E(-980, -980, "c. 980 BC", "Ridge overlooking Jerusalem across the Kidron Valley, ascended weeping by King David during Absalom's rebellion and later the site of Jesus's Olivet Discourse, Gethsemane, and Ascension.", "2 Samuel 15:30; Zechariah 14:4; Luke 22:39; Acts 1:9-12")]),
+      P("Mount Carmel", 32.7350, 35.0430, "Coastal ridge of Israel", [
+        E(-855, -850, "c. 855–850 BC", "Forested headland overlooking the Mediterranean where Elijah challenges the prophets of Baal and fire falls from heaven.", "1 Kings 18:19-40; Song of Solomon 7:5")])
+    ],
+    routes: [
+      { name: "The King's Highway", color: "#ffd166", stops: ["Nile River", "Mount Sinai (Horeb)", "Ezion-geber / Gulf of Aqaba (King's Highway South)", "Bozrah & Edom (King's Highway)", "Dibon & Moab (King's Highway)", "Rabbah of Ammon (King's Highway)", "Damascus (King's Highway & Via Maris Junction)"] },
+      { name: "Via Maris (Way of the Sea)", color: "#52b788", stops: ["Nile River", "Gaza (Via Maris Coastal Road)", "Megiddo (Via Maris Pass)", "Hazor (Via Maris North)", "Damascus (King's Highway & Via Maris Junction)"] }
+    ]
+  });
+
+  L({
+    key: "be-battles-philistines", name: "Biblical Battles & Philistine Wars", group: "bible-era-3", color: "#ef476f",
+    desc: "Major Old Testament battlefields from the first recorded battle in Genesis 14 through the conquest, the Judges, the Philistine Pentapolis wars of Saul and Jonathan, and King David's victories over Goliath, the Philistines, and the Arameans.",
+    credit: "Dates are approximate and follow traditional Old Testament chronology.",
+    pins: [
+      P("Vale of Siddim (Battle of the Nine Kings)", 31.1500, 35.4200, "Dead Sea valley", [
+        E(-2070, -2070, "c. 2070 BC", "The first battle recorded in the Bible: four eastern kings defeat five cities of the plain and capture Lot, prompting Abram to pursue them north to Dan and rescue Lot.", "Genesis 14:1-16")]),
+      P("Jericho & Ai (Conquest Battles)", 31.8710, 35.4440, "Jordan Valley & central highlands", [
+        E(-1406, -1405, "c. 1406–1405 BC", "Jericho's walls fall after Israel marches around the city for seven days, and Joshua then takes Ai by ambush to open the central hill country.", "Joshua 6:1-21; Joshua 8:1-29")]),
+      P("Gibeon & Valley of Aijalon", 31.8490, 35.1850, "Benjamin", [
+        E(-1405, -1405, "c. 1405 BC", "Joshua marches all night from Gilgal to defend Gibeon against five Amorite kings, and the sun stands still over Gibeon and the moon over the Valley of Aijalon.", "Joshua 10:1-14")]),
+      P("Megiddo & Kishon River", 32.5850, 35.1840, "Jezreel Valley", [
+        E(-1200, -1200, "c. 1200 BC", "Deborah and Barak rout Sisera's nine hundred iron chariots as a sudden cloudburst floods the Kishon River near Megiddo.", "Judges 4:12-16; Judges 5:19-21")]),
+      P("Aphek & Ebenezer (Capture of the Ark)", 32.1060, 34.9300, "Sharon plain border", [
+        E(-1080, -1080, "c. 1080 BC", "Philistines encamp at Aphek and defeat Israel at Ebenezer, capturing the Ark of the Covenant; later Samuel leads Israel to victory nearby and sets up the stone Ebenezer.", "1 Samuel 4:1-11; 1 Samuel 7:7-12")]),
+      P("Michmash (Jonathan's Raid)", 31.8760, 35.2750, "Hill country of Benjamin", [
+        E(-1040, -1040, "c. 1040 BC", "Jonathan and his armor-bearer climb the rocky crags of Bozez and Seneh to attack a Philistine garrison, triggering panic and a sweeping victory for Saul's army.", "1 Samuel 13:16-14:23")]),
+      P("Valley of Elah (David & Goliath)", 31.6900, 34.9500, "Shephelah between Socoh and Azekah", [
+        E(-1024, -1024, "c. 1024 BC", "Young David steps into the valley with a sling and five smooth stones, defeats the Philistine champion Goliath of Gath, and sends the Philistine army fleeing.", "1 Samuel 17:1-54")]),
+      P("Mount Gilboa (Death of Saul & Jonathan)", 32.5000, 35.4170, "Overlooking Jezreel Valley", [
+        E(-1010, -1010, "c. 1010 BC", "Philistine forces break Israel's line on Mount Gilboa. Jonathan and his brothers fall in battle, and wounded King Saul dies on the mountain.", "1 Samuel 31:1-10; 2 Samuel 1:17-27")]),
+      P("Valley of Rephaim (David Defeats Philistines)", 31.7550, 35.2050, "Southwest of Jerusalem", [
+        E(-1003, -1000, "c. 1003–1000 BC", "After David is anointed king over all Israel, the Philistines march twice into the Valley of Rephaim and are decisively defeated by David.", "2 Samuel 5:17-25")]),
+      P("Ekron (Philistine City)", 31.7780, 34.8510, "Philistine Pentapolis", [
+        E(-1080, -1000, "c. 1080–1000 BC", "Northernmost of the five Philistine royal cities, struck with plague while holding the captured Ark and pursued to its gates after Goliath's fall.", "1 Samuel 5:10; 1 Samuel 17:52")]),
+      P("Gath (Philistine Royal City)", 31.7000, 34.8470, "Philistine Pentapolis", [
+        E(-1024, -990, "c. 1024–990 BC", "Hometown of Goliath and stronghold of King Achish, where David once sought refuge before later subduing Gath and its surrounding towns.", "1 Samuel 17:4; 1 Samuel 27:2-6; 1 Chronicles 18:1")]),
+      P("Ashdod (Philistine City)", 31.7570, 34.6570, "Philistine Pentapolis", [
+        E(-1080, -1000, "c. 1080–1000 BC", "Major Philistine center where the captured Ark was placed in the temple of Dagon, causing the idol to fall broken before the Ark.", "1 Samuel 5:1-7; 2 Chronicles 26:6")]),
+      P("Ashkelon (Philistine Coastal City)", 31.6650, 34.5470, "Philistine Pentapolis", [
+        E(-1100, -1000, "c. 1100–1000 BC", "Fortified Philistine seaport mentioned in Samson's exploits and in David's lament over Saul and Jonathan.", "Judges 14:19; 2 Samuel 1:20")]),
+      P("Gaza (Philistine Stronghold)", 31.5017, 34.4668, "Philistine Pentapolis", [
+        E(-1075, -1000, "c. 1075–1000 BC", "Southernmost of the five Philistine cities, where Samson carried off the city gates and later brought down the temple of Dagon.", "Judges 16:1-3, 21-30; 1 Samuel 6:17")]),
+      P("Zobah & Damascus (David's Aramean Victories)", 33.5130, 36.2920, "Aram / Syria", [
+        E(-995, -970, "c. 995–970 BC", "King David defeats King Hadadezer of Zobah and the Arameans of Damascus, stationing garrisons in Aram and securing Israel's northern frontier.", "2 Samuel 8:3-6; 2 Samuel 10:15-19")])
+    ],
+    routes: [
+      { name: "Philistine Pentapolis (five royal cities)", color: "#ef476f", stops: ["Ekron (Philistine City)", "Gath (Philistine Royal City)", "Ashdod (Philistine City)", "Ashkelon (Philistine Coastal City)", "Gaza (Philistine Stronghold)"] }
+    ]
+  });
+
+  L({
+    key: "be-miracles-jesus", name: "Miracles of Jesus", group: "biblical-footsteps", color: "#ffd166",
+    desc: "Dated locations of major miracles performed by Jesus across Galilee, Phoenicia, the Decapolis, and Judea—from turning water into wine at Cana and feeding the five thousand to raising Lazarus at Bethany and the Resurrection in Jerusalem.",
+    credit: "Dates are approximate and follow the traditional chronology of the four Gospels.",
+    pins: [
+      P("Cana of Galilee (Water into Wine & Official's Son)", 32.7470, 35.3390, "Galilee", [
+        E(27, 27, "c. AD 27", "At a wedding in Cana, Jesus performs his first sign by turning six stone jars of water into fine wine.", "John 2:1-11"),
+        E(27, 28, "c. AD 27–28", "Returning to Cana, Jesus heals the dying son of a royal official in Capernaum with a spoken word from afar.", "John 4:46-54")]),
+      P("Capernaum (Paralytic & Centurion's Servant)", 32.8803, 35.5750, "Northwest shore of Sea of Galilee", [
+        E(28, 28, "c. AD 28", "Jesus heals Peter's mother-in-law, forgives and heals a paralyzed man lowered through a roof, and heals a Roman centurion's servant at a distance.", "Mark 1:29-34; Mark 2:1-12; Matthew 8:5-13")]),
+      P("Nain (Raising the Widow's Son)", 32.6310, 35.3490, "Lower Galilee", [
+        E(28, 28, "c. AD 28", "Meeting a funeral procession at the town gate of Nain, Jesus has compassion on a grieving widow and raises her only son back to life.", "Luke 7:11-17")]),
+      P("Sea of Galilee (Calming the Storm & Walking on Water)", 32.8230, 35.5830, "Galilee", [
+        E(28, 29, "c. AD 28–29", "Jesus rebukes a violent squall on the lake until it becomes completely calm, and later walks across the stormy water to his disciples' boat.", "Mark 4:35-41; Matthew 14:22-33")]),
+      P("Gadara / Gerasa (Casting Out Legion)", 32.8290, 35.6500, "Eastern shore of Sea of Galilee", [
+        E(28, 28, "c. AD 28", "On the eastern shore of the lake, Jesus frees a tormented man possessed by a legion of unclean spirits and sends him home to tell what God has done.", "Mark 5:1-20; Luke 8:26-39")]),
+      P("Bethsaida (Feeding the 5,000 & Healing a Blind Man)", 32.9090, 35.6300, "Northeast shore of Sea of Galilee", [
+        E(29, 29, "c. AD 29", "Near Bethsaida Jesus multiplies five barley loaves and two fish to feed five thousand men plus women and children, and later restores sight to a blind man.", "Luke 9:10-17; John 6:1-14; Mark 8:22-26")]),
+      P("Region of Tyre & Sidon (Canaanite Woman's Daughter)", 33.2705, 35.1966, "Phoenicia", [
+        E(29, 29, "c. AD 29", "Praising the persistent faith of a Syrophoenician mother, Jesus heals her demon-oppressed daughter from a distance.", "Matthew 15:21-28; Mark 7:24-30")]),
+      P("Mount of Transfiguration (Hermon / Tabor)", 33.4162, 35.8570, "Northern Galilee / Hermon region", [
+        E(29, 29, "c. AD 29", "On a high mountain before Peter, James, and John, Jesus is transfigured in radiant glory alongside Moses and Elijah, and the Father's voice speaks from the cloud.", "Matthew 17:1-9; Mark 9:2-10; Luke 9:28-36")]),
+      P("Pool of Siloam, Jerusalem (Man Born Blind)", 31.7706, 35.2350, "Jerusalem", [
+        E(29, 30, "c. AD 29–30", "Jesus anoints the eyes of a man blind from birth and sends him to wash in the Pool of Siloam, and he returns seeing clearly.", "John 9:1-41")]),
+      P("Jericho (Healing Blind Bartimaeus)", 31.8560, 35.4600, "Jordan Valley", [
+        E(30, 33, "AD 30 / 33", "On his final journey toward Jerusalem, Jesus stops at the cry of blind Bartimaeus outside Jericho and restores his sight.", "Mark 10:46-52; Luke 18:35-43")]),
+      P("Bethany (Raising of Lazarus)", 31.7717, 35.2614, "East of Jerusalem", [
+        E(30, 33, "AD 30 / 33", "Declaring himself the resurrection and the life, Jesus calls Lazarus out of his tomb four days after his death.", "John 11:1-44")]),
+      P("Empty Tomb, Jerusalem (The Resurrection)", 31.7785, 35.2296, "Jerusalem", [
+        E(30, 33, "AD 30 / 33", "On the third day after his crucifixion, Jesus rises bodily from the dead and appears to Mary Magdalene, the women, and his disciples.", "Matthew 28:1-10; Luke 24:1-12; John 20:1-18")])
     ]
   });
 

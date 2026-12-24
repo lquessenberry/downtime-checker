@@ -6,6 +6,21 @@
       "attrs": "data-xl-toggle=bt-timeline data-xl-sub=Chronological Player"
     },
     {
+      "group": "bible-era-0",
+      "name": "Creation, Eden & Early Rivers",
+      "attrs": "data-xl-toggle=be-creation-eden data-xl-sub=Creation, Flood & Babel"
+    },
+    {
+      "group": "bible-era-0",
+      "name": "Noah's Flood, Babel & Table of Nations",
+      "attrs": "data-xl-toggle=be-flood-babel data-xl-sub=Creation, Flood & Babel"
+    },
+    {
+      "group": "bible-era-0",
+      "name": "Timeline: Creation, Flood & Babel",
+      "attrs": "data-xl-toggle=bt-era-0 data-xl-sub=Creation, Flood & Babel"
+    },
+    {
       "group": "bible-era-1",
       "name": "Patriarchs (Abraham, Isaac, Jacob & Joseph)",
       "attrs": "data-xl-toggle=be-patriarchs data-xl-sub=Patriarchs & Egypt"
@@ -52,6 +67,11 @@
     },
     {
       "group": "bible-era-2",
+      "name": "The King's Highway & Biblical Mountains / Rivers",
+      "attrs": "data-xl-toggle=be-highways-geo data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
       "name": "Timeline: Exodus, Conquest & Judges",
       "attrs": "data-xl-toggle=bt-era-2 data-xl-sub=Exodus, Conquest & Judges"
     },
@@ -59,6 +79,16 @@
       "group": "bible-era-3",
       "name": "Kings Saul, David & Solomon",
       "attrs": "data-xl-toggle=be-kings data-xl-sub=United Kingdom"
+    },
+    {
+      "group": "bible-era-3",
+      "name": "Biblical Battles & Philistine Wars",
+      "attrs": "data-xl-toggle=be-battles-philistines data-xl-sub=United Kingdom"
+    },
+    {
+      "group": "bible-era-3",
+      "name": "Biblical Burial Sites & Tombs",
+      "attrs": "data-xl-toggle=be-burial-sites data-xl-sub=United Kingdom"
     },
     {
       "group": "bible-era-3",
@@ -81,9 +111,34 @@
       "attrs": "data-xl-toggle=bt-era-4 data-xl-sub=Divided Kingdom & Exile"
     },
     {
+      "group": "bible-era-5",
+      "name": "Return from Exile (Ezra, Nehemiah & Esther)",
+      "attrs": "data-xl-toggle=be-return-exile data-xl-sub=Return, Empires & Maccabees"
+    },
+    {
+      "group": "bible-era-5",
+      "name": "Biblical World Empires",
+      "attrs": "data-xl-toggle=be-world-empires data-xl-sub=Return, Empires & Maccabees"
+    },
+    {
+      "group": "bible-era-5",
+      "name": "Maccabees & Israel under Herod the Great",
+      "attrs": "data-xl-toggle=be-maccabees-herod data-xl-sub=Return, Empires & Maccabees"
+    },
+    {
+      "group": "bible-era-5",
+      "name": "Timeline: Return, Empires & Maccabees",
+      "attrs": "data-xl-toggle=bt-era-5 data-xl-sub=Return, Empires & Maccabees"
+    },
+    {
       "group": "biblical-footsteps",
       "name": "Jesus",
       "attrs": "data-xl-toggle=bf-jesus data-xl-sub=Biblical Footsteps"
+    },
+    {
+      "group": "biblical-footsteps",
+      "name": "Miracles of Jesus",
+      "attrs": "data-xl-toggle=be-miracles-jesus data-xl-sub=Biblical Footsteps"
     },
     {
       "group": "biblical-footsteps",
@@ -114,6 +169,11 @@
       "group": "bible-era-6",
       "name": "Peoples Present at Pentecost (Acts 2)",
       "attrs": "data-xl-toggle=be-pentecost data-xl-sub=Early Church & Revelation"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "Where Books of the Bible Were Written",
+      "attrs": "data-xl-toggle=be-bible-books data-xl-sub=Early Church & Revelation"
     },
     {
       "group": "bible-era-6",

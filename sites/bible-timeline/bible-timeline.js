@@ -13,10 +13,12 @@
   var KIND = "bible-timeline";
 
   var CAT_TIMELINES = [
+    { key: "bt-era-0", group: "bible-era-0", name: "Timeline: Creation, Flood & Babel", sub: "Creation, Flood & Babel" },
     { key: "bt-era-1", group: "bible-era-1", name: "Timeline: Patriarchs & Egypt", sub: "Patriarchs & Egypt" },
     { key: "bt-era-2", group: "bible-era-2", name: "Timeline: Exodus, Conquest & Judges", sub: "Exodus, Conquest & Judges" },
     { key: "bt-era-3", group: "bible-era-3", name: "Timeline: United Kingdom", sub: "United Kingdom" },
     { key: "bt-era-4", group: "bible-era-4", name: "Timeline: Divided Kingdom & Exile", sub: "Divided Kingdom & Exile" },
+    { key: "bt-era-5", group: "bible-era-5", name: "Timeline: Return, Empires & Maccabees", sub: "Return, Empires & Maccabees" },
     { key: "bt-jesus", group: "biblical-footsteps", name: "Timeline: Life of Jesus", sub: "Biblical Footsteps" },
     { key: "bt-era-6", group: "bible-era-6", name: "Timeline: Early Church & Revelation", sub: "Early Church & Revelation" }
   ];
@@ -50,7 +52,7 @@
       kind: KIND,
       color: "#12b76a",
       count: 269,
-      desc: "Play every dated Biblical pin across all six eras in chronological order from oldest to newest, with Play/Pause, Last/Next, speed slider, seconds per pin, category pin cleanup, and a Start-from date selector.",
+      desc: "Play every dated Biblical pin across all eight eras in chronological order from oldest to newest, with Play/Pause, Last/Next, speed slider, seconds per pin, category pin cleanup, and a Start-from date selector.",
       credit: "Dates are approximate and follow traditional Biblical chronology."
     });
   }

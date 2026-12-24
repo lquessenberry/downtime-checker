@@ -480,10 +480,12 @@ def add_bible_eras(site, dest):
     col = 'view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "biblical-footsteps", group: "group-biblical-footsteps",',
+         '    { id: "bible-era-0", group: "group-bible-era-0", title: "c. 4000\u20132100 BC \u00b7 Creation, Flood & Babel", sub: "Creation, Eden, early rivers, Noah\'s Flood, Babel and the Table of Nations", ' + col +
          '    { id: "bible-era-1", group: "group-bible-era-1", title: "2100\u20131500 BC \u00b7 Patriarchs & Egypt", sub: "Abraham, Isaac, Jacob and Joseph, c. 2100\u20131500 BC", ' + col +
          '    { id: "bible-era-2", group: "group-bible-era-2", title: "1500\u20131050 BC \u00b7 Exodus, Conquest & Judges", sub: "The Exodus, Joshua\'s conquest, the twelve tribes, the Judges, Ruth and Samuel", ' + col +
          '    { id: "bible-era-3", group: "group-bible-era-3", title: "1050\u2013930 BC \u00b7 United Kingdom", sub: "Kings Saul, David and Solomon", ' + col +
          '    { id: "bible-era-4", group: "group-bible-era-4", title: "930\u2013586 BC \u00b7 Divided Kingdom & Exile", sub: "Elijah and Elisha, the divided kingdom, Assyrian and Babylonian invasions", ' + col +
+         '    { id: "bible-era-5", group: "group-bible-era-5", title: "586\u20135 BC \u00b7 Return, Empires & Maccabees", sub: "Return from Exile (Ezra, Nehemiah & Esther), Biblical World Empires, Maccabees and Israel under Herod", ' + col +
          '    { id: "biblical-footsteps", group: "group-biblical-footsteps",',
          "bible era categories before Jesus"),
     ])
@@ -514,9 +516,9 @@ def add_bible_timeline(site, dest):
         ("</head>", '  <link rel="stylesheet" href="/bible-timeline.css?v=%s" />\n</head>' % v, "bible timeline css"),
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
-        ('    { id: "bible-era-1", group: "group-bible-era-1",',
+        ('    { id: "bible-era-0", group: "group-bible-era-0",',
          '    { id: "bible-timeline", group: "group-bible-timeline", title: "Bible Timeline", sub: "Play all dated Biblical pins in chronological order from oldest to newest", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
-         '    { id: "bible-era-1", group: "group-bible-era-1",',
+         '    { id: "bible-era-0", group: "group-bible-era-0",',
          "bible timeline category"),
     ])
 

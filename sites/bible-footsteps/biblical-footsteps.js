@@ -25,6 +25,10 @@
   // Every pin and every event carries yearStart, yearEnd (negative = BC, positive = AD, no year 0)
   // and dateLabel, for a future Timeline Player.
   var PLACES = [
+    ["Ein Karem (Hill Country of Judea)", { lat: 31.7667, lon: 35.1628, region: "Judea", yearStart: -6, yearEnd: -5 }, [
+      { yearStart: -6, yearEnd: -5, dateLabel: "c. 6–4 BC", event: "After the angel Gabriel announces Jesus's birth, Mary journeys from Nazareth into the hill country of Judea to visit Elizabeth and Zechariah and sings the Magnificat.", scripture: "Luke 1:39-56" } ]],
+    ["East (Journey of the Magi)", { lat: 32.5363, lon: 44.4208, region: "Babylonia / Persia (the East)", yearStart: -6, yearEnd: -4 }, [
+      { yearStart: -6, yearEnd: -4, dateLabel: "c. 6–4 BC", event: "Wise men (Magi) from the East see Jesus's star, travel to Jerusalem asking for the newborn King of the Jews, and follow the star to Bethlehem with gifts of gold, frankincense, and myrrh before returning home by another route.", scripture: "Matthew 2:1-12" } ]],
     ["Bethlehem", { lat: 31.70539, lon: 35.20989, region: "Judea", yearStart: -6, yearEnd: -4 }, [
       { yearStart: -6, yearEnd: -4, dateLabel: "c. 6–4 BC", event: "Jesus is born in Bethlehem, the town of David, during the census under Caesar Augustus. Shepherds come to see him, and later wise men from the east arrive with gifts.", scripture: "Luke 2:1-20; Matthew 2:1-12; Micah 5:2" } ]],
     ["Egypt", { lat: 30.10809, lon: 31.33822, region: "Egypt", yearStart: -5, yearEnd: -4 }, [
