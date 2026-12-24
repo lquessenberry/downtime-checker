@@ -57,6 +57,9 @@ BIBLE_FOOTSTEPS_DIR = os.path.join(OUT, "bible-footsteps")
 # remaining Old and New Testament map layers (sites/bible-eras/). globalstatus/ and every other site are untouched.
 BIBLE_ERAS_SITES = {"globalbiblehistory"}
 BIBLE_ERAS_DIR = os.path.join(OUT, "bible-eras")
+# globalbiblehistory only (Will, Dec 24 2026, GS-256): Biblical territory polygon overlays.
+BIBLE_TERRITORIES_SITES = {"globalbiblehistory"}
+BIBLE_TERRITORIES_DIR = os.path.join(OUT, "bible-territories")
 # globalbiblehistory only (Will, Dec 24 2026, GS-253): Bible Timeline chronological player.
 BIBLE_TIMELINE_SITES = {"globalbiblehistory"}
 BIBLE_TIMELINE_DIR = os.path.join(OUT, "bible-timeline")
@@ -241,6 +244,8 @@ def build_layers(site, layers):
         add_bible_footsteps(site, dest)
     if folder in BIBLE_ERAS_SITES:
         add_bible_eras(site, dest)
+    if folder in BIBLE_TERRITORIES_SITES:
+        add_bible_territories(site, dest)
     if folder in BIBLE_TIMELINE_SITES:
         add_bible_timeline(site, dest)
     if folder in SPLASH_SITES:
@@ -500,6 +505,21 @@ def add_bible_eras(site, dest):
     text = text[:b] + '    { id: "bible-era-6", group: "group-bible-era-6", title: "AD 30 \u2013 AD 100 \u00b7 Early Church & Revelation", sub: "Peter and the apostles, Paul\'s missionary journeys, the seven churches of Revelation", ' + col + text[b:]
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
+
+
+def add_bible_territories(site, dest):
+    """Color-coded 3D globe Biblical territory polygon layers, globalbiblehistory only
+    (sites/bible-territories/). Loads after bible-eras.js and before bible-timeline.js and
+    extra-layers.js so the timeline can play Pins, Territories, or Both. No links anywhere."""
+    v = site["v"]
+    for name in ("bible-territories.js", "bible-territories.css"):
+        shutil.copyfile(os.path.join(BIBLE_TERRITORIES_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-territories.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible territories script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-territories.css?v=%s" />\n</head>' % v, "bible territories css"),
+    ])
 
 
 def add_bible_timeline(site, dest):
