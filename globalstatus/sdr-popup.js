@@ -410,14 +410,56 @@
   // while there overrides LNA/VGA; every other band goes back to the slider gain, amp off.
   async function hackrfBandProfile(dev, band, rate) {
     const air = band === "adsb" || band === "uat";
+    // GS-245: ATSC TV is 6 MHz wide with its pilot 2.69 MHz below center. The default
+    // <= 0.75 x rate rule picked the 6 MHz baseband filter at 8 MS/s, which rolls off right at
+    // the pilot, so ATSC gets the 8 MHz filter (10 MHz at 10 MS/s) and the +14 dB RF amp on
+    // (the TV tab's RF AMP button can turn the amp off near a strong tower).
+    const atsc = band === "atsc";
     if (dev.setBaseband) {
       let bw = 1750000;
       for (const f of [1750000, 2500000, 3500000, 5000000, 5500000, 6000000, 7000000, 8000000, 9000000, 10000000]) if (f <= rate * 0.75) bw = f;
-      const targetBw = air ? 2500000 : bw;
+      let targetBw = air ? 2500000 : bw;
+      if (atsc) targetBw = rate >= 9.5e6 ? 10000000 : 8000000;
       if (dev._lastBw !== targetBw) { await dev.setBaseband(targetBw); dev._lastBw = targetBw; }
     }
     if (dev.setGainDb) { if (air && !st.airGainTouched) await dev.setGainDb(32, 32); else if (dev.airGain) await dev.setGain(st.gain); dev.airGain = air && !st.airGainTouched; }
-    if (dev.setAmp && dev._lastAmp !== air) { await dev.setAmp(air); dev._lastAmp = air; }
+    // GS-245 (Will, 6:29 PM CT): the +14 dB RX RF amp is ON by default for every receive band
+    // (trunked, analog, FM, ATSC, ADS-B, ...). It only follows the shared RF AMP toggle, so
+    // changing bands or frequencies never silently turns it off.
+    const wantAmp = st.rxAmp !== false;
+    if (dev.setAmp && (dev._lastAmp !== wantAmp || Boolean(dev.amp) !== wantAmp)) { await dev.setAmp(wantAmp); dev._lastAmp = wantAmp; }
+  }
+  // GS-245: live RF amp / gain control for the Digital TV tab and Pop-Out TV.
+  function atscBandNow() { return Boolean(st.dev) && bandOf(st.tuned) === "atsc"; }
+  async function setAtscAmp(on) {
+    st.rxAmp = Boolean(on);
+    st.atscAmp = st.rxAmp;
+    const dev = st.dev;
+    if (dev && dev.kind === "hackrf" && dev.setAmp && !txBusy()) {
+      try { await serial(async () => { await dev.setAmp(st.rxAmp); dev._lastAmp = st.rxAmp; }); } catch (e) { addLog("RF amp switch failed: " + D().friendlyError(e, dev.kind)); }
+      renderTuner();
+    }
+    syncRxAmpButtons();
+    if (root.GsaSdrMayhem && root.GsaSdrMayhem.renderTvSats) { try { root.GsaSdrMayhem.renderTvSats(); } catch (e) { /* */ } }
+    return st.rxAmp;
+  }
+  function txBusy() { try { return Boolean(root.GsaSdrTx && root.GsaSdrTx.state && root.GsaSdrTx.state().transmitting); } catch (e) { return false; } }
+  function syncRxAmpButtons() {
+    if (!st.wb) return;
+    const on = st.rxAmp !== false;
+    for (const b of st.wb.querySelectorAll("[data-gsr-rxamp]")) {
+      b.textContent = "RF AMP: " + (on ? "ON" : "OFF");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("is-on", on);
+      b.disabled = Boolean(st.dev) && !isHackrf();
+    }
+  }
+  function setGainPct(pct) {
+    pct = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    st.gain = pct;
+    if (st.dev && st.dev.airGain) { st.airGainTouched = true; st.dev.airGain = false; }
+    if (st.wb) { const g = st.wb.querySelector("[data-gsr-gain]"); if (g) g.value = String(pct); const gv = st.wb.querySelector("[data-gsr-gv]"); if (gv) gv.textContent = st.gain + "%"; }
+    clearTimeout(st.gainTimer); st.gainTimer = setTimeout(applyGain, 120);
   }
   function focusLayer() {
     for (let i = st.order.length - 1; i >= 0; i -= 1) { const l = BYKEY[st.order[i]]; if (l && l.tune && st.layers[l.key] && !(l.key === "mesh" && st.mesh.dev)) return l; }
@@ -969,7 +1011,8 @@
       `<div class="gsr-chips" data-gsr-presets>${PRESETS.map((p) => `<button type="button" class="gsr-chip" data-gsr-preset="${p.id}">${esc(p.label)}</button>`).join("")}</div>` +
       `<div class="gsr-seg" data-gsr-modes>${MODES.map((m) => `<button type="button" data-gsr-mode="${m}" aria-pressed="false">${m}</button>`).join("")}</div>` +
       `<div class="gsr-sliders"><label><span>SQUELCH <b data-gsr-sqv></b></span><input type="range" min="-100" max="0" step="1" data-gsr-sq></label>` +
-      `<label><span>GAIN <b data-gsr-gv></b></span><input type="range" min="0" max="100" step="1" data-gsr-gain></label></div>` +
+      `<label><span>GAIN <b data-gsr-gv></b></span><input type="range" min="0" max="100" step="1" data-gsr-gain></label>` +
+      `<button type="button" class="gsr-btn gsr-rxamp" data-gsr-rxamp aria-pressed="true" title="HackRF +14 dB receive RF amplifier. On by default for every band; turn it off near very strong transmitters.">RF AMP: ON</button></div>` +
       `<div class="gsr-row"><button type="button" class="gsr-btn" data-gsr="mute" aria-pressed="true">AUDIO MUTED</button><button type="button" class="gsr-btn" data-gsr="scan" aria-pressed="false">SCAN</button><span class="gsr-meter"><i data-gsr-meter></i></span><span class="gsr-level" data-gsr-level>—</span></div>` +
       `<p class="gsr-hint" data-gsr-bandhint></p></div>` +
       `<div class="gsr-pane" data-gsr-pane="trunked" hidden></div>` +
@@ -1105,6 +1148,7 @@
     if (document.activeElement !== f) f.value = mhz(st.tuned);
     for (const b of w.querySelectorAll("[data-gsr-mode]")) b.setAttribute("aria-pressed", b.dataset.gsrMode === st.mode ? "true" : "false");
     for (const b of w.querySelectorAll("[data-gsr-preset]")) { const p = PRESETS.find((x) => x.id === b.dataset.gsrPreset); b.classList.toggle("on", Boolean(p) && Math.abs(p.hz - st.tuned) < 1); }
+    syncRxAmpButtons();
     const sq = w.querySelector("[data-gsr-sq]"), g = w.querySelector("[data-gsr-gain]");
     sq.value = st.squelch; g.value = st.gain;
     w.querySelector("[data-gsr-sqv]").textContent = st.squelch <= -100 ? "OPEN" : st.squelch + " dB";
@@ -1113,7 +1157,7 @@
     const scan = w.querySelector('[data-gsr="scan"]');
     scan.setAttribute("aria-pressed", st.scan ? "true" : "false");
     scan.textContent = st.scan ? "SCANNING…" : "SCAN";
-    for (const b of w.querySelectorAll('[data-gsr-pane="tuner"] button, [data-gsr-pane="tuner"] input, [data-gsr-pane="tuner"] select')) { if (b.closest("[data-sb-host]")) continue; const dis = !st.dev && !b.matches("[data-gsr-preset], [data-gsr-mode], [data-gsr-freq], [data-gsr-step], [data-gsr=up], [data-gsr=down]"); if (b.disabled !== dis) b.disabled = dis; }
+    for (const b of w.querySelectorAll('[data-gsr-pane="tuner"] button, [data-gsr-pane="tuner"] input, [data-gsr-pane="tuner"] select')) { if (b.closest("[data-sb-host]")) continue; const dis = !st.dev && !b.matches("[data-gsr-preset], [data-gsr-mode], [data-gsr-freq], [data-gsr-step], [data-gsr=up], [data-gsr=down], [data-gsr-rxamp]"); if (b.disabled !== dis) b.disabled = dis; }
     syncMuteButtons();
     w.querySelector("[data-gsr-scopemsg]").hidden = Boolean(st.dev);
     const band = bandOf(st.tuned);
@@ -1216,6 +1260,8 @@
     if (swp) { const [a2, b2] = swp.dataset.gsrSwpre.split(",").map(Number); const w = st.wb; w.querySelector("[data-gsr-swlo]").value = a2; w.querySelector("[data-gsr-swhi]").value = b2; startSweep(a2, b2); return; }
     const md = t.closest("[data-gsr-mode]");
     if (md) { st.mode = md.dataset.gsrMode; config(); renderTuner(); renderWorkbenchHead(); return; }
+    const rxAmpBtn = t.closest("[data-gsr-rxamp]");
+    if (rxAmpBtn) { setAtscAmp(st.rxAmp === false); return; }
     const act = t.closest("[data-gsr]");
     if (!act) return;
     const a = act.dataset.gsr;
@@ -3369,7 +3415,7 @@
       setReceiver: (lat, lon, name) => setReceiver({ lat, lon, name: name || "Receiver pin" }),
       tune: (mhzValue, mode) => tune(Math.round(mhzValue * 1e6), { mode }),
       setLayer, openWorkbench, closeWorkbench, showTab, setMuted,
-      state: () => ({ connected: Boolean(st.dev), name: st.dev ? st.dev.name : "", tuned: st.tuned, center: st.center, rate: st.rate, mode: st.mode, layers: Object.assign({}, st.layers), counts: Object.fromEntries(Object.keys(st.targets).map((k) => [k, st.targets[k].size])), pagers: st.pagers.length, devices: st.devices.length, ble: st.ble.length, trains: st.trains.length, cells: st.cells.length, alerts: st.alerts.length, acars: st.acarsMsgs.length, bursts: st.bursts.length, act: st.act.length, atsc: Object.keys(st.atsc).length, hdSide: st.hdSide, sats: st.targets.sat.size, satSource: st.satInfo && st.satInfo.source, sweep: st.sweep ? { on: st.sweep.on, passes: st.sweep.passes } : null, zspan: st.zspan.length, tab: st.tab, liveKm: st.liveKm || 0, stats: Object.assign({}, st.stats), health: st.health }),
+      state: () => ({ rxAmp: st.rxAmp !== false, devAmp: st.dev ? Boolean(st.dev.amp) : null, devBw: st.dev ? st.dev.bw || 0 : 0, connected: Boolean(st.dev), name: st.dev ? st.dev.name : "", tuned: st.tuned, center: st.center, rate: st.rate, mode: st.mode, layers: Object.assign({}, st.layers), counts: Object.fromEntries(Object.keys(st.targets).map((k) => [k, st.targets[k].size])), pagers: st.pagers.length, devices: st.devices.length, ble: st.ble.length, trains: st.trains.length, cells: st.cells.length, alerts: st.alerts.length, acars: st.acarsMsgs.length, bursts: st.bursts.length, act: st.act.length, atsc: Object.keys(st.atsc).length, hdSide: st.hdSide, sats: st.targets.sat.size, satSource: st.satInfo && st.satInfo.source, sweep: st.sweep ? { on: st.sweep.on, passes: st.sweep.passes } : null, zspan: st.zspan.length, tab: st.tab, liveKm: st.liveKm || 0, stats: Object.assign({}, st.stats), health: st.health }),
       targets: (k) => Array.from((st.targets[k] || new Map()).values()).map((t) => ({ id: t.id, name: t.name, lat: t.lat, lon: t.lon, alt: t.alt, landing: t.landing || null })),
       pagers: () => st.pagers.map((p) => ({ capcode: p.capcode, text: p.text, baud: p.baud })),
       devices: () => st.devices.map((d) => ({ kind: d.kind, fmt: d.fmt, id: d.id, kpa: d.kpa, tempC: d.tempC, humidity: d.humidity, detail: d.detail })),
@@ -3410,6 +3456,8 @@
         try {
           if (saved && saved.rate) { await dev.setSampleRate(saved.rate); await dev.setFrequency(saved.center); }
           await dev.start((buf) => onSamples(buf), (n, err) => onDrop(n, err));
+          // GS-245: TX end turns the amp off; put the receive RF amp back to the shared setting.
+          if (dev.kind === "hackrf" && dev.setAmp) { const want = st.rxAmp !== false; await dev.setAmp(want); dev._lastAmp = want; }
           if (dev.sim && st.worker) st.worker.postMessage({ t: "sim", on: true, rx: receiver() });
         } catch (e) { addLog("Receive restart after TX failed: " + D().friendlyError(e, dev.kind)); }
       });
@@ -3445,6 +3493,12 @@
     isMuted: () => Boolean(st.muted),
     toggleMute: () => setMuted(!st.muted),
     radioInfo: () => ({ rate: st.rate || 2.4e6, center: st.center || 0, tuned: st.tuned || 0 }),
+    // GS-245: Digital TV signal controls + waterfall jump.
+    openWorkbenchTab: (t) => openWorkbench(t || "tuner"),
+    gainInfo: () => ({ pct: st.gain, text: st.dev && st.dev.gainText ? st.dev.gainText : st.gain + "%" }),
+    setGainPct: (p) => setGainPct(p),
+    setAtscAmp: (on) => setAtscAmp(on),
+    ampInfo: () => ({ supported: Boolean(st.dev && st.dev.kind === "hackrf" && st.dev.setAmp), on: st.dev && st.dev.kind === "hackrf" && !txBusy() ? Boolean(st.dev.amp) : st.rxAmp !== false, pref: st.rxAmp !== false, atscBand: atscBandNow(), bw: st.dev && st.dev.bw ? st.dev.bw : 0 }),
     playAudio: (pcm, rate) => playAudio({ pcm, rate, open: true, decoded: true }),
     decoderModeChanged,
     setMuted: (on) => setMuted(Boolean(on)),
