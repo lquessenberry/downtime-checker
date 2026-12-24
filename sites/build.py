@@ -46,6 +46,9 @@ FREQ_SITES = {"sdr-mesh"}
 # sdr-mesh only (Will, Dec 22 2026): no right-side POWER OUTAGES / SCANNERS / TRACKER / HUNGER /
 # EMERGENCIES / AIRCRAFT drawer and no LIST button (drop_sdr_feed_panel).
 SDR_FEED_DROP_SITES = {"sdr-mesh"}
+# globalbiblehistory only (Will, Dec 24 2026 9:25 AM CT): no GRID TESTER card and no right-side
+# live-feed drawer (POWER OUTAGES / SCANNERS / TRACKER / HUNGER / EMERGENCIES / AIRCRAFT) or its LIST button.
+BIBLE_CLEAN_SITES = {"globalbiblehistory"}
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -221,6 +224,8 @@ def build_layers(site, layers):
         drop_feed_panel(dest)
     if folder in SDR_FEED_DROP_SITES:
         drop_sdr_feed_panel(dest)
+    if folder in BIBLE_CLEAN_SITES:
+        drop_bible_grid_and_feed(dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -364,6 +369,59 @@ def drop_sdr_feed_panel(dest):
         # tied that to the livecams group, which sdr-mesh does not have), so load it here.
         ('    if (_hasGrp("livecams")) bootTasks.push(loadStreams());\n',
          '    bootTasks.push(loadStreams()); // sdr-mesh: SCANNERS map layer pins (sites/build.py)\n', "scanners layer load"),
+    ])
+
+
+def drop_bible_grid_and_feed(dest):
+    """globalbiblehistory only (Will, Dec 24 2026 9:25 AM CT): remove the GRID TESTER card from the
+    Layers menu, and remove the right-side live-feed drawer (POWER OUTAGES / SCANNERS / TRACKER /
+    HUNGER / EMERGENCIES / AIRCRAFT) together with its LIST button, on desktop and phone. The drawer
+    markup is dropped entirely (nothing on this site opens it once GRID TESTER is gone); cesium.js
+    references to the removed controls are guarded. Other sites are not changed."""
+    path = os.path.join(dest, "index.html")
+    page = open(path, encoding="utf-8").read()
+    a = page.find('  <aside class="feed-col">\n')
+    b = page.find("\n  </aside>\n", a)
+    if a < 0 or b < 0 or page.count('<aside class="feed-col">') != 1:
+        raise SystemExit("feed panel not found")
+    block = page[a:b]
+    r0 = block.find('    <div id="returns-pane" hidden>\n')
+    if r0 < 0:
+        raise SystemExit("returns pane not found in feed panel")
+    # Keep an invisible, never-opened .feed-col holding the hidden LIVE RETURNS pane (the grid code
+    # writes into #feed) plus a hidden #feed-title (setFeedMode writes to it), like bigfoot.
+    page = page[:a] + ('  <aside class="feed-col" hidden>\n    <span id="feed-title" hidden>LIVE RETURNS</span>\n'
+                       + block[r0:]) + page[b:]
+    btn = ('      <button type="button" id="open-list" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true">'
+           '<path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>\n')
+    page = replace_once(page, btn, "", "list button")
+    open(path, "w", encoding="utf-8").write(page)
+    patch_file(os.path.join(dest, "cesium.js"), [
+        ('  feed.classList.toggle("is-open", openList);',
+         '  if (feed) feed.classList.toggle("is-open", openList);', "panel feed guard"),
+        ('  document.getElementById("close-list").addEventListener(',
+         '  (document.getElementById("close-list") || document.createElement("button")).addEventListener(', "close-list guard"),
+        ('  document.getElementById("open-list").addEventListener("click", () => {\n    const open = document.querySelector(".feed-col").classList.contains("is-open");',
+         '  (document.getElementById("open-list") || document.createElement("button")).addEventListener("click", () => {\n    const open = Boolean(document.querySelector(".feed-col")) && document.querySelector(".feed-col").classList.contains("is-open");', "open-list guard"),
+        ('  document.getElementById("outage-filter").addEventListener(',
+         '  (document.getElementById("outage-filter") || document.createElement("input")).addEventListener(', "outage filter guard"),
+        ('  document.getElementById("hunger-filter").addEventListener(',
+         '  (document.getElementById("hunger-filter") || document.createElement("input")).addEventListener(', "hunger filter guard"),
+        ('  document.getElementById("stream-filter").addEventListener(',
+         '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
+        ('  document.getElementById("conflict-filter").addEventListener(',
+         '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
+        ('  document.querySelector(".feed-col").append(pane);',
+         '  (document.querySelector(".feed-col") || document.body).append(pane);', "returns pane guard"),
+        ('  document.getElementById("open-grid-results").addEventListener(',
+         '  (document.getElementById("open-grid-results") || document.createElement("button")).addEventListener(', "grid results guard"),
+        ('  document.getElementById("close-grid-results").addEventListener(',
+         '  (document.getElementById("close-grid-results") || document.createElement("button")).addEventListener(', "grid results close guard"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    var gridRow = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
+         '    var gridRow = \'\'; // globalbiblehistory: GRID TESTER card removed\n    var gridRowUnused = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
+         "grid tester row"),
     ])
 
 
