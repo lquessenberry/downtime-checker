@@ -541,6 +541,13 @@
           '<button type="button" class="br3-btn br3-kjv-prev" title="Previous Chapter">&lsaquo; Prev</button>' +
           '<button type="button" class="br3-btn br3-kjv-next" title="Next Chapter">Next &rsaquo;</button>' +
           '<button type="button" class="br3-btn br3-btn-primary br3-kjv-map">Map Places in This Chapter</button>' +
+          '<button type="button" class="br3-btn br3-kjv-speak" title="Read chapter aloud">Read Aloud</button>' +
+          '<button type="button" class="br3-btn br3-kjv-speak-stop" title="Stop narration">Stop</button>' +
+          '<select class="br3-kjv-rate" aria-label="Read Aloud Speed">' +
+            '<option value="0.85">0.85&times;</option>' +
+            '<option value="1.0" selected>1.0&times;</option>' +
+            '<option value="1.2">1.2&times;</option>' +
+          '</select>' +
         '</div>' +
         '<div class="br3-kjv-toolbar">' +
           '<input type="search" class="br3-kjv-search" placeholder="Search all 31,102 KJV verses (e.g., shepherd, Damascus, faith)..." aria-label="Search KJV Bible" />' +
@@ -556,6 +563,13 @@
       var prevBtn = panel.body.querySelector(".br3-kjv-prev");
       var nextBtn = panel.body.querySelector(".br3-kjv-next");
       var mapBtn = panel.body.querySelector(".br3-kjv-map");
+      var speakBtn = panel.body.querySelector(".br3-kjv-speak");
+      var speakStopBtn = panel.body.querySelector(".br3-kjv-speak-stop");
+      var rateSel = panel.body.querySelector(".br3-kjv-rate");
+      function stopKjvSpeech() {
+        if (root.GBH_SPEAK && root.GBH_SPEAK.stop) root.GBH_SPEAK.stop();
+        if (speakBtn) speakBtn.textContent = "Read Aloud";
+      }
       var searchInp = panel.body.querySelector(".br3-kjv-search");
       var findBtn = panel.body.querySelector(".br3-kjv-find");
       var clearBtn = panel.body.querySelector(".br3-kjv-clear");
@@ -578,6 +592,7 @@
       }
 
       function renderChapter() {
+        stopKjvSpeech();
         clearBtn.style.display = "none";
         bookSel.value = String(curBook);
         populateChapters();
@@ -720,6 +735,25 @@
       findBtn.addEventListener("click", runSearch);
       searchInp.addEventListener("keydown", function (e) { if (e.key === "Enter") runSearch(); });
       clearBtn.addEventListener("click", function () { searchInp.value = ""; renderChapter(); });
+      if (speakBtn) {
+        speakBtn.addEventListener("click", function () {
+          if (!root.GBH_SPEAK || !root.GBH_SPEAK.supported()) return;
+          var stNow = root.GBH_SPEAK.state();
+          if (stNow.speaking) { root.GBH_SPEAK.togglePause(); return; }
+          var bName = books[curBook][0];
+          var verses = books[curBook][2][curCh - 1] || [];
+          var text = bName + " chapter " + curCh + ". " + verses.join(" ");
+          var rate = parseFloat(rateSel.value) || 1.0;
+          root.GBH_SPEAK.speak(text, rate, function (s) {
+            if (!s.speaking) speakBtn.textContent = "Read Aloud";
+            else if (s.paused) speakBtn.textContent = "Resume";
+            else speakBtn.textContent = "Pause";
+          });
+        });
+      }
+      if (speakStopBtn) speakStopBtn.addEventListener("click", stopKjvSpeech);
+      var kjvCloseX = panel.root.querySelector(".br3-close");
+      if (kjvCloseX) kjvCloseX.addEventListener("click", stopKjvSpeech);
       contentEl.addEventListener("click", function (ev) {
         var btn = ev.target && ev.target.closest && ev.target.closest(".br3-kjv-hit-btn");
         if (!btn) return;
@@ -1586,6 +1620,7 @@
   function removeLayer(Lr, s, api) {
     var key = Lr.key;
     if (key === "btl-kjv-reader" || key === "btl-map-builder" || key === "btl-weights-feasts") {
+      if (key === "btl-kjv-reader" && root.GBH_SPEAK && root.GBH_SPEAK.stop) root.GBH_SPEAK.stop();
       hidePanel(key);
       return;
     }
