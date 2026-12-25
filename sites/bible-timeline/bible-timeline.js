@@ -16,19 +16,19 @@
   var KIND = "bible-timeline";
 
   var CAT_TIMELINES = [
-    { key: "bt-era-0", group: "bible-era-0", name: "Timeline: Creation, Flood & Babel", sub: "Creation, Flood & Babel" },
-    { key: "bt-era-1", group: "bible-era-1", name: "Timeline: Patriarchs & Egypt", sub: "Patriarchs & Egypt" },
-    { key: "bt-era-2", group: "bible-era-2", name: "Timeline: Exodus, Conquest & Judges", sub: "Exodus, Conquest & Judges" },
-    { key: "bt-era-3", group: "bible-era-3", name: "Timeline: United Kingdom", sub: "United Kingdom" },
-    { key: "bt-era-4", group: "bible-era-4", name: "Timeline: Divided Kingdom & Exile", sub: "Divided Kingdom & Exile" },
-    { key: "bt-era-5", group: "bible-era-5", name: "Timeline: Return, Empires & Maccabees", sub: "Return, Empires & Maccabees" },
-    { key: "bt-jesus", group: "biblical-footsteps", name: "Timeline: Life of Jesus", sub: "Biblical Footsteps" },
-    { key: "bt-era-6", group: "bible-era-6", name: "Timeline: Early Church & Revelation", sub: "Early Church & Revelation" }
+    { key: "bt-era-0", group: GROUP, targetGroup: "bible-era-0", name: "Play Timeline: Creation, Flood & Babel", sub: "Creation, Flood & Babel" },
+    { key: "bt-era-1", group: GROUP, targetGroup: "bible-era-1", name: "Play Timeline: Patriarchs & Egypt", sub: "Patriarchs & Egypt" },
+    { key: "bt-era-2", group: GROUP, targetGroup: "bible-era-2", name: "Play Timeline: Exodus, Conquest & Judges", sub: "Exodus, Conquest & Judges" },
+    { key: "bt-era-3", group: GROUP, targetGroup: "bible-era-3", name: "Play Timeline: United Kingdom", sub: "United Kingdom" },
+    { key: "bt-era-4", group: GROUP, targetGroup: "bible-era-4", name: "Play Timeline: Divided Kingdom & Exile", sub: "Divided Kingdom & Exile" },
+    { key: "bt-era-5", group: GROUP, targetGroup: "bible-era-5", name: "Play Timeline: Return, Empires & Maccabees", sub: "Return, Empires & Maccabees" },
+    { key: "bt-jesus", group: GROUP, targetGroup: "biblical-footsteps", name: "Play Timeline: Life of Jesus", sub: "Biblical Footsteps" },
+    { key: "bt-era-6", group: GROUP, targetGroup: "bible-era-6", name: "Play Timeline: Early Church & Revelation", sub: "Early Church & Revelation" }
   ];
 
   var ALL_TIMELINE_KEYS = [KEY].concat(CAT_TIMELINES.map(function (c) { return c.key; }));
   var catByTimelineKey = {};
-  CAT_TIMELINES.forEach(function (c) { catByTimelineKey[c.key] = c.group; });
+  CAT_TIMELINES.forEach(function (c) { catByTimelineKey[c.key] = c.targetGroup; });
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
@@ -49,7 +49,7 @@
   if (!REG.layers.some(function (l) { return l.key === KEY; })) {
     REG.layers.unshift({
       key: KEY,
-      name: "Bible Timeline",
+      name: "Play Full Bible Timeline",
       group: GROUP,
       sub: "Chronological Player",
       kind: KIND,
@@ -60,7 +60,8 @@
     });
   }
 
-  // Register per-category timeline layers under each chronological date category.
+  // Register per-era timeline layers inside the dedicated Bible Timeline category (GS-258),
+  // so era categories hold only map, territory and world-kingdom layers.
   CAT_TIMELINES.forEach(function (ct) {
     if (REG.layers.some(function (l) { return l.key === ct.key; })) return;
     REG.layers.push({
@@ -1047,6 +1048,29 @@
       }
     }
   };
+
+  // GS-258: the ALL switch of the Bible Timeline category must not start nine timelines.
+  // Turning it on starts only Play Full Bible Timeline; when a timeline is already
+  // playing, it turns the timeline off. Individual Play Timeline layers are unchanged.
+  function isTimelineCatAll(btn) {
+    if (!btn) return false;
+    var id = btn.getAttribute("data-cat-all") || btn.getAttribute("data-welcome-cat-all");
+    return id === "group-" + GROUP;
+  }
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest && ev.target.closest("[data-cat-all], [data-welcome-cat-all]");
+    if (!isTimelineCatAll(btn)) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    var X = root.GsaExtraLayers;
+    if (!X || !X.setActive) return;
+    var anyOn = ALL_TIMELINE_KEYS.some(function (k) { return X.isOn && X.isOn(k); });
+    if (anyOn) {
+      ALL_TIMELINE_KEYS.forEach(function (k) { if (X.isOn && X.isOn(k)) X.setActive(k, false); });
+    } else {
+      X.setActive(KEY, true);
+    }
+  }, true);
 
   var registered = false;
   function register() {
