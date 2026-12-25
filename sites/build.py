@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Build the domain sites as copies of the Global Status app (GS-189).
-
-globalstatus/ is the staging area and is only READ here. Each site is a copy of
+GS-247: rebuilt every site with fresh ?v= strings for mesh hop/signal lines on the globe, LoRa channel switcher + direct messages, node telemetry + Ping / Range Test, delivery ACK badges and offline reconnect queue.
+GS-245: rebuilt every site with fresh ?v= strings for Digital TV (ATSC) HackRF 8 MHz filter + RF amp, live signal meter, and independent Pop-Out TV window beside SDR Workbench.
+GS-244: rebuilt every site with fresh ?v= strings for SITE MESH RADIOS shared map (with site-geo fallback) and two-way Site <-> LoRa Radio Bridge.
+GS-243: rebuilt every site with fresh ?v= strings for mixed analog + trunked Scan Bank and auto-trunked TUNE (the row TRUNK button was removed). Each site is a copy of
+globalstatus/ is the staging area and is only READ here.
+GS-241: rebuilt every site with fresh ?v= strings for the trunked decoder audio fix (raw NFM muted while TRUNKED runs, header decoder-ready pill). Each site is a copy of
 globalstatus/ with:
   * its own name stamped in (title, brand, picker kicker, manifest),
   * the Global Status loading splash removed (like noglobe.app and the base sites),
@@ -37,6 +41,61 @@ DEFAULT_ON = {"globalbigfootsightings": ["BIGFOOT"]}
 # sites/bigfoot-board/, data in /home/<user>/bigfoot-board/ outside the web root, never noglobe-board/)
 # and BIGFOOT SIGHTINGS pins drawn as the Bigfoot figure instead of round dots.
 BOARD_SITES = {"globalbigfootsightings"}
+# ZIP FREQS lookup data (globalstatus/layers-data/sdr-freqs/): only on globalstatus.app staging and sdr-mesh.app.
+FREQ_SITES = {"sdr-mesh"}
+# sdr-mesh only (Will, Dec 22 2026): no right-side POWER OUTAGES / SCANNERS / TRACKER / HUNGER /
+# EMERGENCIES / AIRCRAFT drawer and no LIST button (drop_sdr_feed_panel).
+SDR_FEED_DROP_SITES = {"sdr-mesh"}
+# globalbiblehistory only (Will, Dec 24 2026 9:25 AM CT): no GRID TESTER card and no right-side
+# live-feed drawer (POWER OUTAGES / SCANNERS / TRACKER / HUNGER / EMERGENCIES / AIRCRAFT) or its LIST button.
+BIBLE_CLEAN_SITES = {"globalbiblehistory"}
+# globalbiblehistory only (Will, Dec 24 2026, 9:37 AM CT): BIBLICAL FOOTSTEPS category with the JESUS
+# layer (sites/bible-footsteps/). globalstatus/ and every other site are untouched.
+BIBLE_FOOTSTEPS_SITES = {"globalbiblehistory"}
+BIBLE_FOOTSTEPS_DIR = os.path.join(OUT, "bible-footsteps")
+# globalbiblehistory only (Will, Dec 24 2026, 9:59 AM CT): dated Biblical era categories with the
+# remaining Old and New Testament map layers (sites/bible-eras/). globalstatus/ and every other site are untouched.
+BIBLE_ERAS_SITES = {"globalbiblehistory"}
+BIBLE_ERAS_DIR = os.path.join(OUT, "bible-eras")
+# globalbiblehistory only (Will, Dec 24 2026, GS-256): Biblical territory polygon overlays.
+BIBLE_TERRITORIES_SITES = {"globalbiblehistory"}
+BIBLE_TERRITORIES_DIR = os.path.join(OUT, "bible-territories")
+# globalbiblehistory only (Will, Dec 24 2026, GS-257): Whole-world ancient kingdoms polygon overlays.
+BIBLE_WORLD_KINGDOMS_SITES = {"globalbiblehistory"}
+BIBLE_WORLD_KINGDOMS_DIR = os.path.join(OUT, "bible-world-kingdoms")
+# globalbiblehistory only (Will, Dec 24 2026, GS-253): Bible Timeline chronological player.
+BIBLE_TIMELINE_SITES = {"globalbiblehistory"}
+BIBLE_TIMELINE_DIR = os.path.join(OUT, "bible-timeline")
+# globalbiblehistory only (Will, Dec 24 2026, GS-260): OpenBible dated gazetteer, Book & Chapter Explorer, Event-Type layers, Journeys, Roads, Waters & Covenant Boundaries.
+BIBLE_ATLAS_SITES = {"globalbiblehistory"}
+BIBLE_ATLAS_DIR = os.path.join(OUT, "bible-atlas")
+# globalbiblehistory only (Will, Dec 24 2026, GS-261): Interactive Bible Study Tools & Timelines (Release 2).
+BIBLE_TOOLS_SITES = {"globalbiblehistory"}
+BIBLE_TOOLS_DIR = os.path.join(OUT, "bible-tools")
+# globalbiblehistory only (Will, Dec 24 2026, GS-262): Archaeology, Languages, Early Church, KJV Reader, Map Builder & Weights/Feasts (Release 3).
+BIBLE_RELEASE3_SITES = {"globalbiblehistory"}
+BIBLE_RELEASE3_DIR = os.path.join(OUT, "bible-release3")
+# globalbiblehistory only (Will, Dec 24 2026, GS-263): Release 4 — 3D Biblical Architecture,
+# Scripture Cross-Reference Arcs, Prophecy Fulfillment Fly-Between, Ancient Sky View, Geography Quiz & Climate.
+BIBLE_RELEASE4_SITES = {"globalbiblehistory"}
+BIBLE_RELEASE4_DIR = os.path.join(OUT, "bible-release4")
+# globalbiblehistory only (Will, Dec 25 2026, GS-265): Release 5 — Prophecy category
+# (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+# Animated Biblical Battles & Bonus Atlas.
+BIBLE_RELEASE5_SITES = {"globalbiblehistory"}
+BIBLE_RELEASE5_DIR = os.path.join(OUT, "bible-release5")
+
+# Site-specific welcome modal descriptions (Will, Dec 24 2026):
+# "Nuke Simulator" ONLY appears on globalstatus.app and globalsims.app.
+WELCOME_SUBS = {
+    "globalbiblehistory": "Explore 4,000 years of Biblical history on an interactive 3D globe — dated sites, ancient kingdoms, 3D landmarks, archaeology, timelines, and built-in study tools. Pick a Biblical region below or open any category.",
+    "globalsims": "Start with a region or pick a simulator below to run nuclear, disease, chemical, weather, or disaster simulations on the 3D globe.",
+    "globalhistory": "Explore world history on an interactive 3D globe — ancient empires, historical sites, and timelines. Pick a region below or open any category.",
+    "globalwarhistory": "Explore military and war history on an interactive 3D globe — historic battles, conflicts, and timelines. Pick a region below or open any category.",
+    "globalbigfootsightings": "Explore reported Bigfoot sightings and the community message board on an interactive 3D globe. Pick a region below or open a layer.",
+    "quietearth": "Monitor natural Earth activity on an interactive 3D globe — earthquakes, volcanoes, weather, and geophysical layers. Pick a region below or open any category.",
+    "sdr-mesh": "Explore live SDR radio receivers, LoRa mesh nodes, and RF signals on an interactive 3D globe. Pick a region below or open any category.",
+}
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -46,10 +105,14 @@ CRYPTID_SITES = {"globalbigfootsightings"}
 # the text from his "Do You Believe?" image fades in over the end of the video (sites/bigfoot-splash/).
 # globalsims only (Will, Dec 17 2026, 7:08 AM CT): opening splash from his video (no sound), no text
 # overlay because the video has its own title (sites/sims-splash/).
-SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash"}
+# sdr-mesh only (Will, Dec 22 2026): opening splash from the approved sdr-mesh-splash-v3 video
+# (silent, no audio track; SKIP button; sites/sdrmesh-splash/). The same MP4 is also
+# copied to the site root as /sdr-mesh-splash.mp4 so it can be downloaded directly.
+SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash", "sdr-mesh": "sdrmesh-splash"}
 SPLASH_NOTE = {
     "globalbigfootsightings": 'Opening splash (Will\'s video, text from his "Do You Believe?" image fading in at the end, no sound)',
     "globalsims": "Opening splash (Will\'s video, no sound)",
+    "sdr-mesh": "Opening splash (approved sdr-mesh-splash-v3 video, silent, SKIP button)",
 }
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
@@ -114,6 +177,14 @@ def build_index(site, groups):
                         '<p class="tag">CESIUM // 3D GLOBE</p>', "tag")
     page = replace_once(page, '<p class="welcome-kicker">GLOBAL STATUS · FIRST LAUNCH</p>',
                         '<p class="welcome-kicker">%s · %s</p>' % (title.upper(), domain.upper()), "kicker")
+    wsub = WELCOME_SUBS.get(site["folder"])
+    if wsub:
+        page = replace_once(
+            page,
+            '<p class="welcome-sub">Start with a region or the Nuke Simulator, or open a category and choose one layer.</p>',
+            '<p class="welcome-sub">%s</p>' % html.escape(wsub),
+            "welcome sub",
+        )
     page = page.replace('  <link rel="manifest" href="/manifest.webmanifest" />\n', '')
 
     # The Flat Earth category is not on these sites.
@@ -172,6 +243,9 @@ def build_layers(site, layers):
     # Bigfoot sighting stories (GS-213) ship only with the Bigfoot site.
     if folder not in BOARD_SITES:
         shutil.rmtree(os.path.join(dest, "layers-data", "bigfoot-stories"), ignore_errors=True)
+    # ZIP FREQS scanner data (GS-225) ships only with globalstatus.app staging and sdr-mesh.app.
+    if folder not in FREQ_SITES:
+        shutil.rmtree(os.path.join(dest, "layers-data", "sdr-freqs"), ignore_errors=True)
     # The domain sites keep their welcome.js exactly as before the ALL FLAT EARTH
     # master switch was removed from globalstatus.app (Will, Dec 16 2026).
     patch_file(os.path.join(dest, "welcome.js"), [
@@ -203,6 +277,36 @@ def build_layers(site, layers):
         add_board(site, dest)
     if folder in BOARD_SITES:
         drop_feed_panel(dest)
+    if folder in SDR_FEED_DROP_SITES:
+        drop_sdr_feed_panel(dest)
+    if folder in BIBLE_CLEAN_SITES:
+        drop_bible_grid_and_feed(dest)
+    if folder in BIBLE_FOOTSTEPS_SITES:
+        add_bible_footsteps(site, dest)
+    if folder in BIBLE_ERAS_SITES:
+        add_bible_eras(site, dest)
+    if folder in BIBLE_TERRITORIES_SITES:
+        add_bible_territories(site, dest)
+    if folder in BIBLE_WORLD_KINGDOMS_SITES:
+        add_bible_world_kingdoms(site, dest)
+    if folder in BIBLE_TIMELINE_SITES:
+        add_bible_timeline(site, dest)
+    if folder in BIBLE_ATLAS_SITES:
+        add_bible_atlas(site, dest)
+    if folder in BIBLE_TOOLS_SITES:
+        add_bible_tools(site, dest)
+    if folder in BIBLE_RELEASE3_SITES:
+        add_bible_release3(site, dest)
+    if folder in BIBLE_RELEASE4_SITES:
+        add_bible_release4(site, dest)
+    if folder in BIBLE_RELEASE5_SITES:
+        add_bible_release5(site, dest)
+    # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
+    drop_grid_tester(dest)
+    if folder == "globalsims":
+        customize_sims_welcome(dest)
+    if folder == "globalbiblehistory":
+        customize_bible_regions(dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -296,7 +400,414 @@ def drop_feed_panel(dest):
         ('  document.getElementById("hunger-filter").addEventListener(', '  (document.getElementById("hunger-filter") || document.createElement("input")).addEventListener(', "hunger filter guard"),
         ('  document.getElementById("stream-filter").addEventListener(', '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
         ('  document.getElementById("conflict-filter").addEventListener(', '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
-        ('      loadOutages(),\n      loadHunger(),\n      loadStreams(),\n      loadConflicts(),\n', '', "startup feed loads"),
+    ])
+
+
+def drop_sdr_feed_panel(dest):
+    """sdr-mesh only (Will, Dec 22 2026, 5:02 PM CT): no right-side live-feed drawer (POWER OUTAGES /
+    SCANNERS / TRACKER / HUNGER / EMERGENCIES / AIRCRAFT list) and no LIST button that opens it, on desktop
+    or phone. The CLOSE button and the LIVE RETURNS pane stay in .feed-col so GRID TESTER results still
+    open there. The drawer-only startup/background fetches (power outages incl. the 10-minute refresh,
+    hunger, conflict tracker, and the aircraft feed behind the AIRCRAFT / EMERGENCIES tabs) are not
+    loaded. /api/streams is loaded at start: the SCANNERS map layer on sdr-mesh.app is drawn from it. /api/feeds stays: it is the GLOBAL JAMMED GPS SIGNALS layer. globalstatus/ and the other sites
+    are not changed."""
+    path = os.path.join(dest, "index.html")
+    page = open(path, encoding="utf-8").read()
+    a = page.find('  <aside class="feed-col">\n')
+    b = page.find("\n  </aside>\n", a)
+    if a < 0 or b < 0 or page.count('<aside class="feed-col">') != 1:
+        raise SystemExit("feed panel not found")
+    block = page[a:b]
+    r0 = block.find('    <div id="returns-pane" hidden>\n')
+    close_btn = '    <button type="button" class="drawer-close" id="close-list">CLOSE</button>\n'
+    if r0 < 0 or close_btn not in block or 'id="feed-title"' not in block:
+        raise SystemExit("returns pane / close button not found in feed panel")
+    # Keep an (invisible) #feed-title: setFeedMode writes to it, e.g. when a SCANNERS pin is clicked.
+    keep = ('  <aside class="feed-col">\n' + close_btn
+            + '    <span id="feed-title" hidden>LIVE RETURNS</span>\n' + block[r0:])
+    page = page[:a] + keep + page[b:]
+    btn = ('      <button type="button" id="open-list" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true">'
+           '<path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>\n')
+    page = replace_once(page, btn, "", "list button")
+    open(path, "w", encoding="utf-8").write(page)
+    patch_file(os.path.join(dest, "cesium.js"), [
+        ('  document.getElementById("open-list").addEventListener("click", () => {\n    const open = document.querySelector(".feed-col").classList.contains("is-open");',
+         '  (document.getElementById("open-list") || document.createElement("button")).addEventListener("click", () => {\n    const open = Boolean(document.querySelector(".feed-col")) && document.querySelector(".feed-col").classList.contains("is-open");', "open-list guard"),
+        ('  document.getElementById("outage-filter").addEventListener(', '  (document.getElementById("outage-filter") || document.createElement("input")).addEventListener(', "outage filter guard"),
+        ('  document.getElementById("hunger-filter").addEventListener(', '  (document.getElementById("hunger-filter") || document.createElement("input")).addEventListener(', "hunger filter guard"),
+        ('  document.getElementById("stream-filter").addEventListener(', '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
+        ('  document.getElementById("conflict-filter").addEventListener(', '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
+        # GS-232 gates the boot loads by SITE_LAYERS group: sdr-mesh keeps power-comms (so outages +
+        # the 10-minute outage refresh ran), space (so pollLiveFeeds = jamming + aircraft ran) and
+        # transportation (so the 45 s aircraft refresh ran). None of those layers is on sdr-mesh.app.
+        ('    if (_hasGrp("power-comms")) bootTasks.push(loadOutages());\n', '', "startup outages load"),
+        ('    if (!_sg || _hasGrp("emergency") || _hasGrp("natural-disasters") || _hasGrp("floods-water") || _hasGrp("weather") || _hasGrp("space")) bootTasks.push(pollLiveFeeds());\n',
+         '    if (!_sg || _hasGrp("emergency") || _hasGrp("natural-disasters") || _hasGrp("floods-water") || _hasGrp("weather") || _hasGrp("space")) bootTasks.push(pollJamming());\n', "startup aircraft load"),
+        ('      setInterval(() => {\n        if (!document.hidden) pollAircraft().catch((error) => statusLive(error.message || String(error)));\n      }, 45000);\n',
+         '', "aircraft refresh for drawer tabs"),
+        ('        loadOutages().catch((error) => statusLive(error.message || String(error)));\n', '', "outage refresh"),
+        # SCANNERS is a kept map layer on sdr-mesh.app and /api/streams is only loaded at boot (GS-232
+        # tied that to the livecams group, which sdr-mesh does not have), so load it here.
+        ('    if (_hasGrp("livecams")) bootTasks.push(loadStreams());\n',
+         '    bootTasks.push(loadStreams()); // sdr-mesh: SCANNERS map layer pins (sites/build.py)\n', "scanners layer load"),
+    ])
+
+
+def drop_bible_grid_and_feed(dest):
+    """globalbiblehistory only (Will, Dec 24 2026 9:25 AM CT): remove the GRID TESTER card from the
+    Layers menu, and remove the right-side live-feed drawer (POWER OUTAGES / SCANNERS / TRACKER /
+    HUNGER / EMERGENCIES / AIRCRAFT) together with its LIST button, on desktop and phone. The drawer
+    markup is dropped entirely (nothing on this site opens it once GRID TESTER is gone); cesium.js
+    references to the removed controls are guarded. Other sites are not changed."""
+    path = os.path.join(dest, "index.html")
+    page = open(path, encoding="utf-8").read()
+    a = page.find('  <aside class="feed-col">\n')
+    b = page.find("\n  </aside>\n", a)
+    if a < 0 or b < 0 or page.count('<aside class="feed-col">') != 1:
+        raise SystemExit("feed panel not found")
+    block = page[a:b]
+    r0 = block.find('    <div id="returns-pane" hidden>\n')
+    if r0 < 0:
+        raise SystemExit("returns pane not found in feed panel")
+    # Keep an invisible, never-opened .feed-col holding the hidden LIVE RETURNS pane (the grid code
+    # writes into #feed) plus a hidden #feed-title (setFeedMode writes to it), like bigfoot.
+    page = page[:a] + ('  <aside class="feed-col" hidden>\n    <span id="feed-title" hidden>LIVE RETURNS</span>\n'
+                       + block[r0:]) + page[b:]
+    btn = ('      <button type="button" id="open-list" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true">'
+           '<path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>\n')
+    page = replace_once(page, btn, "", "list button")
+    open(path, "w", encoding="utf-8").write(page)
+    patch_file(os.path.join(dest, "cesium.js"), [
+        ('  feed.classList.toggle("is-open", openList);',
+         '  if (feed) feed.classList.toggle("is-open", openList);', "panel feed guard"),
+        ('  document.getElementById("close-list").addEventListener(',
+         '  (document.getElementById("close-list") || document.createElement("button")).addEventListener(', "close-list guard"),
+        ('  document.getElementById("open-list").addEventListener("click", () => {\n    const open = document.querySelector(".feed-col").classList.contains("is-open");',
+         '  (document.getElementById("open-list") || document.createElement("button")).addEventListener("click", () => {\n    const open = Boolean(document.querySelector(".feed-col")) && document.querySelector(".feed-col").classList.contains("is-open");', "open-list guard"),
+        ('  document.getElementById("outage-filter").addEventListener(',
+         '  (document.getElementById("outage-filter") || document.createElement("input")).addEventListener(', "outage filter guard"),
+        ('  document.getElementById("hunger-filter").addEventListener(',
+         '  (document.getElementById("hunger-filter") || document.createElement("input")).addEventListener(', "hunger filter guard"),
+        ('  document.getElementById("stream-filter").addEventListener(',
+         '  (document.getElementById("stream-filter") || document.createElement("input")).addEventListener(', "stream filter guard"),
+        ('  document.getElementById("conflict-filter").addEventListener(',
+         '  (document.getElementById("conflict-filter") || document.createElement("input")).addEventListener(', "conflict filter guard"),
+        ('  document.querySelector(".feed-col").append(pane);',
+         '  (document.querySelector(".feed-col") || document.body).append(pane);', "returns pane guard"),
+        ('  document.getElementById("open-grid-results").addEventListener(',
+         '  (document.getElementById("open-grid-results") || document.createElement("button")).addEventListener(', "grid results guard"),
+        ('  document.getElementById("close-grid-results").addEventListener(',
+         '  (document.getElementById("close-grid-results") || document.createElement("button")).addEventListener(', "grid results close guard"),
+    ])
+    # GRID TESTER row removal is handled globally for all satellite sites by drop_grid_tester(dest).
+
+
+def add_bible_footsteps(site, dest):
+    """BIBLICAL FOOTSTEPS -> JESUS layer, globalbiblehistory only (sites/bible-footsteps/). The script
+    adds the category and layer to the extra-layers registry before extra-layers.js builds the
+    sidebar; welcome.js gets the category in its Layers menu list. No links anywhere."""
+    v = site["v"]
+    for name in ("biblical-footsteps.js", "biblical-footsteps.css"):
+        shutil.copyfile(os.path.join(BIBLE_FOOTSTEPS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/biblical-footsteps.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "biblical footsteps script"),
+        ("</head>", '  <link rel="stylesheet" href="/biblical-footsteps.css?v=%s" />\n</head>' % v, "biblical footsteps css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "history", group: "group-history-archaeology",',
+         '    { id: "biblical-footsteps", group: "group-biblical-footsteps", title: "5 BC – AD 33 · Life of Jesus", sub: "Places from the life and ministry of Jesus, with historical dates and Scripture", view: [34.0, 29.8, 36.2, 33.6], icon: I.column },\n'
+         '    { id: "history", group: "group-history-archaeology",',
+         "biblical footsteps category"),
+    ])
+
+
+def add_bible_eras(site, dest):
+    """Dated Biblical era categories and layers, globalbiblehistory only (sites/bible-eras/). The script
+    loads after biblical-footsteps.js and before extra-layers.js, moves the Exodus layer into the
+    1500-1050 BC category, and puts the six date categories in chronological order in the Layers menu.
+    No links anywhere."""
+    v = site["v"]
+    for name in ("bible-eras.js", "bible-eras.css"):
+        shutil.copyfile(os.path.join(BIBLE_ERAS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-eras.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible eras script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-eras.css?v=%s" />\n</head>' % v, "bible eras css"),
+    ])
+    col = 'view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "biblical-footsteps", group: "group-biblical-footsteps",',
+         '    { id: "bible-era-0", group: "group-bible-era-0", title: "c. 4000\u20132100 BC \u00b7 Creation, Flood & Babel", sub: "Creation, Eden, early rivers, Noah\'s Flood, Babel and the Table of Nations", ' + col +
+         '    { id: "bible-era-1", group: "group-bible-era-1", title: "2100\u20131500 BC \u00b7 Patriarchs & Egypt", sub: "Abraham, Isaac, Jacob and Joseph, c. 2100\u20131500 BC", ' + col +
+         '    { id: "bible-era-2", group: "group-bible-era-2", title: "1500\u20131050 BC \u00b7 Exodus, Conquest & Judges", sub: "The Exodus, Joshua\'s conquest, the twelve tribes, the Judges, Ruth and Samuel", ' + col +
+         '    { id: "bible-era-3", group: "group-bible-era-3", title: "1050\u2013930 BC \u00b7 United Kingdom", sub: "Kings Saul, David and Solomon", ' + col +
+         '    { id: "bible-era-4", group: "group-bible-era-4", title: "930\u2013586 BC \u00b7 Divided Kingdom & Exile", sub: "Elijah and Elisha, the divided kingdom, Assyrian and Babylonian invasions", ' + col +
+         '    { id: "bible-era-5", group: "group-bible-era-5", title: "586\u20135 BC \u00b7 Return, Empires & Maccabees", sub: "Return from Exile (Ezra, Nehemiah & Esther), Biblical World Empires, Maccabees and Israel under Herod", ' + col +
+         '    { id: "biblical-footsteps", group: "group-biblical-footsteps",',
+         "bible era categories before Jesus"),
+    ])
+    # Early Church category right after the Life of Jesus category.
+    path = os.path.join(dest, "welcome.js")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    a = text.find('    { id: "biblical-footsteps", group: "group-biblical-footsteps",')
+    b = text.find("\n", a) + 1
+    if a < 0 or b <= 0:
+        raise SystemExit("missing Life of Jesus category")
+    text = text[:b] + '    { id: "bible-era-6", group: "group-bible-era-6", title: "AD 30 \u2013 AD 100 \u00b7 Early Church & Revelation", sub: "Peter and the apostles, Paul\'s missionary journeys, the seven churches of Revelation", ' + col + text[b:]
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def add_bible_territories(site, dest):
+    """Color-coded 3D globe Biblical territory polygon layers, globalbiblehistory only
+    (sites/bible-territories/). Loads after bible-eras.js and before bible-timeline.js and
+    extra-layers.js so the timeline can play Pins, Territories, or Both. No links anywhere."""
+    v = site["v"]
+    for name in ("bible-territories.js", "bible-territories.css"):
+        shutil.copyfile(os.path.join(BIBLE_TERRITORIES_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-territories.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible territories script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-territories.css?v=%s" />\n</head>' % v, "bible territories css"),
+    ])
+
+
+
+def add_bible_world_kingdoms(site, dest):
+    """Whole-world ancient kingdom territory polygon layers, globalbiblehistory only
+    (sites/bible-world-kingdoms/). Loads after bible-territories.js and before bible-timeline.js
+    so the timeline can drape shifting whole-world borders beneath Biblical territories. No links."""
+    v = site["v"]
+    for name in ("bible-world-kingdoms.js", "bible-world-kingdoms.css"):
+        shutil.copyfile(os.path.join(BIBLE_WORLD_KINGDOMS_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_WORLD_KINGDOMS_DIR, "data")
+    data_dst = os.path.join(dest, "bible-world-kingdoms", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-world-kingdoms.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible world kingdoms script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-world-kingdoms.css?v=%s" />\n</head>' % v, "bible world kingdoms css"),
+    ])
+
+def add_bible_timeline(site, dest):
+    """Bible Timeline chronological player layer, globalbiblehistory only (sites/bible-timeline/).
+    Loads after bible-eras.js and before extra-layers.js, adding the Bible Timeline category right
+    above the six dated Biblical era categories. No links anywhere."""
+    v = site["v"]
+    for name in ("bible-timeline.js", "bible-timeline.css"):
+        shutil.copyfile(os.path.join(BIBLE_TIMELINE_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible timeline script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-timeline.css?v=%s" />\n</head>' % v, "bible timeline css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-era-0", group: "group-bible-era-0",',
+         '    { id: "bible-timeline", group: "group-bible-timeline", title: "Bible Timeline", sub: "Play all dated Biblical pins in chronological order from oldest to newest", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+         '    { id: "bible-era-0", group: "group-bible-era-0",',
+         "bible timeline category"),
+    ])
+
+
+
+def add_bible_atlas(site, dest):
+    """OpenBible dated gazetteer, Book & Chapter Explorer, Event-Type layers, Journeys, Roads,
+    Waters, and Promised Land Covenant Boundaries — globalbiblehistory only (sites/bible-atlas/).
+    Loads after bible-timeline.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-atlas.js", "bible-atlas.css"):
+        shutil.copyfile(os.path.join(BIBLE_ATLAS_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_ATLAS_DIR, "data")
+    data_dst = os.path.join(dest, "bible-atlas", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-atlas.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible atlas script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-atlas.css?v=%s" />\n</head>' % v, "bible atlas css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-era-0", group: "group-bible-era-0",',
+         '    { id: "bible-geography", group: "group-bible-geography", title: "Bible Atlas \u00b7 Gazetteer, Roads, Waters & Borders", sub: "1,335 dated Bible places with confidence scores, Book & Chapter Explorer, ancient roads, rivers & covenant boundaries", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+         '    { id: "bible-events", group: "group-bible-events", title: "Biblical Events by Type", sub: "Dated Parables, Covenants, Prophecies, Visions & Dreams, Divine Judgments, OT Miracles & Expanded Battles", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+         '    { id: "bible-era-0", group: "group-bible-era-0",',
+         "bible atlas categories"),
+    ])
+
+
+def add_bible_tools(site, dest):
+    """Interactive Bible Study Tools & Timelines (Release 2) — globalbiblehistory only (sites/bible-tools/).
+    Loads after bible-atlas.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-tools.js", "bible-tools.css"):
+        shutil.copyfile(os.path.join(BIBLE_TOOLS_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_TOOLS_DIR, "data")
+    data_dst = os.path.join(dest, "bible-tools", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-tools.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible tools script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-tools.css?v=%s" />\n</head>' % v, "bible tools css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-geography", group: "group-bible-geography",',
+         '    { id: "bible-study-tools", group: "group-bible-study-tools", title: "Bible Study Tools & Timelines", sub: "Kings & Prophets synchronism, Parallel Bible & World History timeline, Genealogy & Lifespans, Distance & Elevation, Smart Search & Guided Stories", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+         '    { id: "bible-geography", group: "group-bible-geography",',
+         "bible study tools category"),
+    ])
+
+
+def add_bible_release3(site, dest):
+    """Archaeology, Languages, Early Church, KJV Reader, Map Builder & Weights/Feasts (Release 3) — globalbiblehistory only.
+    Loads after bible-tools.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-release3.js", "bible-release3.css"):
+        shutil.copyfile(os.path.join(BIBLE_RELEASE3_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_RELEASE3_DIR, "data")
+    data_dst = os.path.join(dest, "bible-release3", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-release3.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible release3 script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-release3.css?v=%s" />\n</head>' % v, "bible release3 css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-geography", group: "group-bible-geography",',
+         '    { id: "bible-archaeology", group: "group-bible-archaeology", title: "Archaeology, Languages & Church History", sub: "30 Biblical archaeology finds, Table of Nations (Gen 10), Hebrew/Aramaic/Greek, Natural Events, Early Church Councils & Manuscripts", view: [28.0, 25.0, 46.0, 42.0], icon: I.column },\n'
+         '    { id: "bible-geography", group: "group-bible-geography",',
+         "bible archaeology category"),
+    ])
+
+
+def drop_grid_tester(dest):
+    """Remove GRID TESTER card from welcome modal on ALL satellite sites (Will, Dec 24 2026).
+    Grid Tester belongs ONLY on globalstatus.app."""
+    wpath = os.path.join(dest, "welcome.js")
+    text = open(wpath, encoding="utf-8").read()
+    target = '    var gridRow = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +'
+    if target in text:
+        patch_file(wpath, [
+            (target,
+             '    var gridRow = \'\'; // satellite site: GRID TESTER belongs only on globalstatus.app\n    var gridRowUnused = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
+             "drop grid tester row"),
+        ])
+    elif 'data-welcome-grid="1"' in text:
+        # Handle sites (like globalbigfootsightings) that already prepend/wrap gridRow
+        text2 = text.replace('list.innerHTML = regions + simRow + sdrRow + communityRow + gridRow + filter',
+                             'list.innerHTML = regions + simRow + sdrRow + communityRow + filter')
+        if text2 == text:
+            raise SystemExit("gridRow still present in %s" % wpath)
+        open(wpath, "w", encoding="utf-8").write(text2)
+
+
+def customize_sims_welcome(dest):
+    """globalsims.app only (Will, Dec 24 2026): change Search all layers -> Search all simulators."""
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('placeholder="Search all layers" aria-label="Search all layers"',
+         'placeholder="Search all simulators" aria-label="Search all simulators"',
+         "sims search placeholder"),
+    ])
+
+
+def customize_bible_regions(dest):
+    """globalbiblehistory.app only (Will, Dec 24 2026): replace modern REGIONS with Biblical Regions."""
+    old_regions = (
+        '  var REGIONS = [\n'
+        '    { id: "global", name: "Global", rect: VIEW_WORLD },\n'
+        '    { id: "americas", name: "Americas", rect: [-170, -56, -30, 75] },\n'
+        '    { id: "europe", name: "Europe", rect: [-25, 34, 45, 72] },\n'
+        '    { id: "mena", name: "MENA", rect: [-18, 12, 63, 43] },\n'
+        '    { id: "asia", name: "Asia", rect: [60, -12, 155, 75] },\n'
+        '    { id: "africa", name: "Africa", rect: [-20, -36, 52, 38] },\n'
+        '    { id: "oceania", name: "Oceania", rect: [110, -48, 180, 5] },\n'
+        '    { id: "latin-america", name: "Latin America", rect: [-118, -56, -34, 33] },\n'
+        '  ];'
+    )
+    new_regions = (
+        '  var REGIONS = [\n'
+        '    { id: "biblical-world", name: "Biblical World", rect: [10.0, 22.0, 50.0, 44.0] },\n'
+        '    { id: "holy-land", name: "Holy Land / Israel", rect: [33.8, 29.4, 36.4, 33.6] },\n'
+        '    { id: "jerusalem-judea", name: "Jerusalem & Judea", rect: [34.6, 31.3, 35.6, 32.1] },\n'
+        '    { id: "galilee", name: "Galilee", rect: [35.0, 32.4, 35.9, 33.3] },\n'
+        '    { id: "egypt-sinai", name: "Egypt & Sinai", rect: [29.0, 25.0, 35.5, 31.8] },\n'
+        '    { id: "mesopotamia", name: "Mesopotamia & Babylon", rect: [38.0, 29.5, 48.5, 37.8] },\n'
+        '    { id: "asia-minor", name: "Asia Minor", rect: [26.0, 36.0, 37.0, 41.8] },\n'
+        '    { id: "greece-rome", name: "Greece & Rome", rect: [11.0, 35.5, 26.5, 43.0] },\n'
+        '  ];'
+    )
+    patch_file(os.path.join(dest, "welcome.js"), [
+        (old_regions, new_regions, "biblical regions list"),
+        ('<p class="welcome-section">REGIONS</p><div class="welcome-regions" role="group" aria-label="Map regions">',
+         '<p class="welcome-section">BIBLICAL REGIONS</p><div class="welcome-regions" role="group" aria-label="Biblical regions">',
+         "biblical regions heading"),
+    ])
+
+
+def add_bible_release4(site, dest):
+    """3D Biblical Architecture, Cross-Reference Arcs, Prophecy Fly-Between, Ancient Sky View,
+    Bible Geography Quiz & Climate/Seasons (Release 4) — globalbiblehistory only.
+    Loads after bible-release3.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-release4.js", "bible-release4.css"):
+        shutil.copyfile(os.path.join(BIBLE_RELEASE4_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_RELEASE4_DIR, "data")
+    data_dst = os.path.join(dest, "bible-release4", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-release4.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible release4 script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-release4.css?v=%s" />\n</head>' % v, "bible release4 css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('sub: "30 Biblical archaeology finds, Table of Nations (Gen 10), Hebrew/Aramaic/Greek, Natural Events, Early Church Councils & Manuscripts"',
+         'sub: "3D Temples & Tabernacle, 30 Archaeology Finds, Table of Nations, Languages, Natural Events, Climate/Seasons & Early Church"',
+         "bible archaeology sub update"),
+    ])
+
+
+def add_bible_release5(site, dest):
+    """Prophecy (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+    Animated Biblical Battles & Bonus Atlas (Release 5) — globalbiblehistory only.
+    Loads after bible-release4.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-release5.js", "bible-release5.css"):
+        shutil.copyfile(os.path.join(BIBLE_RELEASE5_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_RELEASE5_DIR, "data")
+    data_dst = os.path.join(dest, "bible-release5", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-release5.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible release5 script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-release5.css?v=%s" />\n</head>' % v, "bible release5 css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-study-tools", group: "group-bible-study-tools",',
+         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Nebuchadnezzar\'s Kingdoms (Babylon \u2192 Papal Rome) with expanding colored territories & Scripture pins, plus Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
+         '    { id: "bible-study-tools", group: "group-bible-study-tools",',
+         "bible prophecy welcome category"),
     ])
 
 
@@ -309,6 +820,9 @@ def add_splash(site, dest):
     for name in sorted(os.listdir(os.path.join(splash_dir, "assets", "splash"))):
         shutil.copyfile(os.path.join(splash_dir, "assets", "splash", name), os.path.join(out, name))
     shutil.copyfile(os.path.join(splash_dir, "splash.js"), os.path.join(dest, "splash.js"))
+    if site["folder"] == "sdr-mesh":
+        shutil.copyfile(os.path.join(splash_dir, "assets", "splash", "sdr-mesh-splash.mp4"),
+                        os.path.join(dest, "sdr-mesh-splash.mp4"))
     page_path = os.path.join(dest, "index.html")
     with open(page_path, encoding="utf-8") as fh:
         page = fh.read()

@@ -21,6 +21,7 @@ require $root . '/street.php';
 require $root . '/airport-wx.php';
 require $root . '/launches.php';
 require $root . '/city-crime.php';
+require $root . '/api/mesh-mqtt.php';
 
 // Web requests only. poll-runner.php (cron) loads this file for its functions.
 if (!defined('GSA_RUNNER')) {
@@ -70,9 +71,20 @@ function gsa_http_routes()
     if ($path === '/api/community/feed' && $method === 'GET') {
         gsa_cf_feed();
     }
+    // PUBLIC MESHTASTIC MQTT MESH FEED (opt-in only, api/mesh-mqtt.php).
+    if (($path === '/api/mesh-mqtt' || $path === '/api/mesh-mqtt.php') && $method === 'GET') {
+        gsa_mesh_mqtt_route();
+    }
     // LIVE GLOBAL NEWS (gdelt-news.php): cached GDELT violence news for the News layer and the ticker.
     if ($path === '/api/gdelt-news' && $method === 'GET') {
         gsa_gn_route();
+    }
+    // LIVE RF FEEDS & TERRAIN ELEVATION (api/rf-feeds.php, GS-248)
+    if (($path === '/api/rf-feeds.php' || $path === '/api/rf-feeds') && $method === 'GET') {
+        if (!defined('GSA_RF_FEEDS_INCLUDED')) define('GSA_RF_FEEDS_INCLUDED', true);
+        require_once $root . '/api/rf-feeds.php';
+        gsa_rf_feeds_handle();
+        exit;
     }
     // LIVE CAMS (live-cams.php): public camera lists, cached, plus the snapshot helper.
     if (strncmp($path, '/api/live-cams/', 15) === 0) {

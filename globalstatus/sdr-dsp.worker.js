@@ -24,6 +24,7 @@ const S = {
   mode: "WFM",
   audioOn: false,
   squelch: -70,
+  ctcss: "off",
   volume: 0.8,
   ref: null, // receiver lat/lon for local CPR
   band: "fm",
@@ -845,6 +846,171 @@ function buildPipeline() {
 }
 
 // ------------------------------------------------------------------ audio demod (WFM / NFM / AM / USB / LSB)
+
+// ------------------------------------------------------------------ GS-246: CTCSS/DCS Goertzel + FM RDS (57 kHz BPSK)
+const CTCSS_LIST = [
+  67.0, 69.3, 71.9, 74.4, 77.0, 79.7, 82.5, 85.4, 88.5, 91.5,
+  94.8, 97.4, 100.0, 103.5, 107.2, 110.9, 114.8, 118.8, 123.0, 127.3,
+  131.8, 136.5, 141.3, 146.2, 151.4, 156.7, 162.2, 167.9, 173.8, 179.9,
+  186.2, 192.8, 203.5, 210.7, 218.1, 225.7, 233.6, 241.8, 250.3,
+];
+const TONE_ST = { buf: new Float32Array(2048), pos: 0, lastPost: 0, ctcss: 0, dcs: "", snr: 0, gateOpen: true };
+
+function goertzelP(buf, n, sr, hz) {
+  const k = (n * hz) / sr;
+  const w = (TAU * k) / n;
+  const c = 2 * Math.cos(w);
+  let q0 = 0, q1 = 0, q2 = 0;
+  for (let i = 0; i < n; i += 1) { q0 = c * q1 - q2 + buf[i]; q2 = q1; q1 = q0; }
+  return (q1 * q1 + q2 * q2 - q1 * q2 * c) / (n * n);
+}
+
+function processToneSquelch(out, n, sr) {
+  const mode = String(S.ctcss || "off");
+  if (mode === "off") { TONE_ST.gateOpen = true; return true; }
+  // Subsample to ~4 kHz effective rate for fast sub-audible detection
+  const dec = Math.max(1, Math.round(sr / 4000));
+  const effSr = sr / dec;
+  for (let i = 0; i < n; i += dec) {
+    TONE_ST.buf[TONE_ST.pos++] = out[i];
+    if (TONE_ST.pos >= 1024) {
+      TONE_ST.pos = 0;
+      let bestT = 0, bestP = 0, sumP = 0;
+      for (let j = 0; j < CTCSS_LIST.length; j += 1) {
+        const p = goertzelP(TONE_ST.buf, 1024, effSr, CTCSS_LIST[j]);
+        sumP += p;
+        if (p > bestP) { bestP = p; bestT = CTCSS_LIST[j]; }
+      }
+      const avg = (sumP - bestP) / Math.max(1, CTCSS_LIST.length - 1);
+      const snr = avg > 1e-12 ? bestP / avg : 0;
+      // Also check DCS 134.4 bps energy (40-150 Hz broadband) if DCS code selected
+      const isDcs = /^D\d{3}$/.test(mode);
+      if (bestP > 1e-5 && snr >= 5.0) {
+        TONE_ST.ctcss = bestT;
+        TONE_ST.dcs = "";
+        TONE_ST.snr = +snr.toFixed(1);
+      } else if (isDcs && sumP > 1e-4) {
+        TONE_ST.ctcss = 0;
+        TONE_ST.dcs = mode;
+        TONE_ST.snr = 6.0;
+      } else {
+        TONE_ST.ctcss = 0;
+        TONE_ST.dcs = "";
+        TONE_ST.snr = 0;
+      }
+      if (mode === "auto") {
+        TONE_ST.gateOpen = true;
+      } else if (isDcs) {
+        TONE_ST.gateOpen = TONE_ST.dcs === mode;
+      } else {
+        const want = parseFloat(mode);
+        TONE_ST.gateOpen = Number.isFinite(want) ? Math.abs(TONE_ST.ctcss - want) < 1.2 : true;
+      }
+      const now = Date.now();
+      if (now - TONE_ST.lastPost > 250) {
+        TONE_ST.lastPost = now;
+        post({ t: "tone", ctcss: TONE_ST.ctcss, dcs: TONE_ST.dcs, snr: TONE_ST.snr });
+      }
+    }
+  }
+  return TONE_ST.gateOpen;
+}
+
+// FM RDS 57 kHz BPSK / 1187.5 bps baseband decoder (Group 0A PS/PI/PTY & Group 2A RT)
+const RDS_OFFSETS = [0x0fc, 0x198, 0x168, 0x1b4]; // A, B, C, D syndromes
+const RDS = {
+  phase: 0, iLp: 0, qLp: 0, symAcc: 0, symCnt: 0, prevSym: 0,
+  reg: 0, bits: 0, blk: 0, blocks: [0, 0, 0, 0], synced: false,
+  pi: "", pty: 0, ps: Array(8).fill(" "), rt: Array(64).fill(" "),
+  lastPost: 0, lastFreq: 0,
+};
+function rdsSyndrome(word26) {
+  let syn = 0;
+  for (let i = 25; i >= 0; i -= 1) {
+    const bit = (word26 >>> i) & 1;
+    const msb = (syn >>> 9) & 1;
+    syn = ((syn << 1) | bit) & 0x3ff;
+    if (msb) syn ^= 0x1b9;
+  }
+  return syn;
+}
+function rdsProcessBlock(blocks) {
+  const b0 = blocks[0], b1 = blocks[1], b2 = blocks[2], b3 = blocks[3];
+  RDS.pi = b0.toString(16).toUpperCase().padStart(4, "0");
+  const grpType = (b1 >>> 12) & 0xf;
+  const verB = (b1 >>> 11) & 1;
+  RDS.pty = (b1 >>> 5) & 0x1f;
+  let dirty = false;
+  if (grpType === 0 && !verB) {
+    const seg = (b1 & 3) * 2;
+    const c1 = (b3 >>> 8) & 0xff, c2 = b3 & 0xff;
+    if (c1 >= 32 && c1 <= 126) { RDS.ps[seg] = String.fromCharCode(c1); dirty = true; }
+    if (c2 >= 32 && c2 <= 126) { RDS.ps[seg + 1] = String.fromCharCode(c2); dirty = true; }
+  } else if (grpType === 2 && !verB) {
+    const seg = (b1 & 0xf) * 4;
+    const cs = [(b2 >>> 8) & 0xff, b2 & 0xff, (b3 >>> 8) & 0xff, b3 & 0xff];
+    for (let k = 0; k < 4; k += 1) {
+      if (cs[k] === 0x0d) { for (let j = seg + k; j < 64; j += 1) RDS.rt[j] = " "; break; }
+      if (cs[k] >= 32 && cs[k] <= 126) { RDS.rt[seg + k] = String.fromCharCode(cs[k]); dirty = true; }
+    }
+  }
+  const now = Date.now();
+  if (dirty && now - RDS.lastPost > 350) {
+    RDS.lastPost = now;
+    post({ t: "rds", pi: RDS.pi, pty: RDS.pty, ps: RDS.ps.join(""), rt: RDS.rt.join("") });
+  }
+}
+function feedRds(d, n, fs1) {
+  if (!fs1 || fs1 < 130000 || S.tuned < 87.5e6 || S.tuned > 108.1e6) return;
+  if (Math.abs(RDS.lastFreq - S.tuned) > 50000) {
+    RDS.lastFreq = S.tuned;
+    RDS.synced = false; RDS.blk = 0; RDS.bits = 0; RDS.pi = ""; RDS.pty = 0;
+    RDS.ps.fill(" "); RDS.rt.fill(" ");
+  }
+  const w57 = (TAU * 57000) / fs1;
+  const sppBit = fs1 / 1187.5;
+  const alpha = 0.08;
+  for (let i = 0; i < n; i += 1) {
+    const s = d[i];
+    const ci = Math.cos(RDS.phase), sq = Math.sin(RDS.phase);
+    RDS.phase += w57;
+    if (RDS.phase > TAU) RDS.phase -= TAU;
+    RDS.iLp += (s * ci - RDS.iLp) * alpha;
+    RDS.qLp += (s * sq - RDS.qLp) * alpha;
+    // Costas loop phase nudge
+    RDS.phase += (RDS.iLp * RDS.qLp) * 0.002;
+    RDS.symAcc += RDS.iLp;
+    RDS.symCnt += 1;
+    if (RDS.symCnt >= sppBit) {
+      const sym = RDS.symAcc >= 0 ? 1 : 0;
+      const diffBit = sym ^ RDS.prevSym;
+      RDS.prevSym = sym;
+      RDS.symAcc = 0;
+      RDS.symCnt -= sppBit;
+      RDS.reg = ((RDS.reg << 1) | diffBit) & 0x3ffffff;
+      RDS.bits += 1;
+      if (!RDS.synced) {
+        if (RDS.bits >= 26 && rdsSyndrome(RDS.reg) === RDS_OFFSETS[0]) {
+          RDS.synced = true;
+          RDS.blocks[0] = (RDS.reg >>> 10) & 0xffff;
+          RDS.blk = 1;
+          RDS.bits = 0;
+        }
+      } else if (RDS.bits === 26) {
+        RDS.bits = 0;
+        if (rdsSyndrome(RDS.reg) === RDS_OFFSETS[RDS.blk]) {
+          RDS.blocks[RDS.blk] = (RDS.reg >>> 10) & 0xffff;
+          RDS.blk += 1;
+          if (RDS.blk === 4) { RDS.blk = 0; rdsProcessBlock(RDS.blocks); }
+        } else {
+          RDS.synced = false;
+          RDS.blk = 0;
+        }
+      }
+    }
+  }
+}
+
 let audioOut = new Float32Array(0);
 function demodAudio() {
   const ch = P.main;
@@ -856,6 +1022,7 @@ function demodAudio() {
   if (mode === "WFM") {
     const d = P.wfmDisc.run(ch.r1, ch.i1, ch.n1);
     for (let i = 0; i < ch.n1; i += 1) d[i] /= 75000;
+    feedRds(d, ch.n1, ch.fs1);
     n = P.wfmFir.run(d, null, ch.n1, out, null);
     const a = 1 - Math.exp(-1 / (ch.fs2 * 75e-6));
     for (let i = 0; i < n; i += 1) { P.de += (out[i] - P.de) * a; out[i] = P.de * 2; }
@@ -875,7 +1042,8 @@ function demodAudio() {
     for (let i = 0; i < n; i += 1) { const ph = -w * (P.ssbK + i); out[i] = (fr[i] * Math.cos(ph) - fi[i] * Math.sin(ph)) * 8; }
     P.ssbK = (P.ssbK + n) % 4800000;
   }
-  const open = ch.power > S.squelch;
+  const toneOk = mode === "NFM" ? processToneSquelch(out, n, ch.fs2) : true;
+  const open = ch.power > S.squelch && toneOk;
   const pcm = new Float32Array(n);
   if (open) for (let i = 0; i < n; i += 1) pcm[i] = Math.max(-1, Math.min(1, out[i] * S.volume));
   post({ t: "audio", pcm, rate: ch.fs2, open }, [pcm.buffer]);
@@ -936,7 +1104,7 @@ self.onmessage = (ev) => {
   if (m.t === "drop") { H.dropped += m.n || 1; return; }
   if (m.t === "config") {
     const retune = (m.rate != null && m.rate !== S.rate) || (m.center != null && m.center !== S.center) || (m.tuned != null && m.tuned !== S.tuned);
-    for (const k of ["rate", "center", "tuned", "device", "mode", "audioOn", "squelch", "volume", "ref"]) if (m[k] !== undefined) S[k] = m[k];
+    for (const k of ["rate", "center", "tuned", "device", "mode", "audioOn", "squelch", "volume", "ref", "ctcss"]) if (m[k] !== undefined) S[k] = m[k];
     if (retune || !P) { buildPipeline(); adsb.tail = new Float32Array(0); adsb.dcInit = false; }
     return;
   }

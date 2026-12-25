@@ -6,3 +6,6 @@ html.site-flat-layers .rail .layer-group [data-cat-all],
 html.site-flat-layers [data-welcome-list] .welcome-cat > [data-welcome-toggle],
 html.site-flat-layers [data-welcome-list] [data-welcome-cat-all] { display: none !important; }
 html.site-flat-layers .rail .layer-group { border: 0; }
+
+/* Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026). */
+#open-grid-tester, #grid-tester { display: none !important; }

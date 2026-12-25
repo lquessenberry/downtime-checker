@@ -284,14 +284,34 @@
       else b.insertBefore(ic, b.firstChild);
     }
   }
+
+  // globalstatus.app LAYERS list (Dec 21 2026): the BIGFOOT row gets the same footprint icon tile
+  // that globalbigfootsightings.app shows (sites/bigfoot-board/board.js), slate while off and green
+  // while on. Only where the row has no icon tile yet, so globalbigfootsightings.app is unchanged.
+  const BF_FOOT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 21.5c-2.8 0-3.9-2.6-3.4-5.8.5-3.3 1.7-6.2 4.1-6.2 2.3 0 3 2.7 2.7 5.6-.3 3.4-.9 6.4-3.4 6.4z"/><circle cx="7.4" cy="6.8" r="1.3"/><circle cx="10.3" cy="5" r="1.4"/><circle cx="13.3" cy="5.7" r="1.2"/><circle cx="15.4" cy="7.8" r="1"/><circle cx="16.4" cy="10.4" r=".8"/></svg>';
+  function decorateBigfootRow() {
+    if (document.documentElement.classList.contains("site-flat-layers") || document.querySelector(".bf-row-icon:not(.gs-bf-tile)")) return;
+    const rows = document.querySelectorAll('#welcome [data-welcome-layer="bigfoot"]');
+    for (let i = 0; i < rows.length; i += 1) {
+      const b = rows[i];
+      if (b.querySelector(".bf-row-icon")) continue;
+      const ic = document.createElement("span");
+      ic.className = "welcome-icon bf-row-icon gs-bf-tile";
+      ic.setAttribute("aria-hidden", "true");
+      ic.innerHTML = BF_FOOT_SVG;
+      b.insertBefore(ic, b.firstChild);
+      b.classList.add("bf-has-icon");
+    }
+  }
   let decoQueued = false;
   function watchRows() {
     decorateRows();
+    decorateBigfootRow();
     if (typeof MutationObserver !== "function") return;
     new MutationObserver(() => {
       if (decoQueued) return;
       decoQueued = true;
-      (root.requestAnimationFrame || root.setTimeout)(() => { decoQueued = false; decorateRows(); });
+      (root.requestAnimationFrame || root.setTimeout)(() => { decoQueued = false; decorateRows(); decorateBigfootRow(); });
     }).observe(document.body, { childList: true, subtree: true });
   }
 

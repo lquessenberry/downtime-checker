@@ -10,7 +10,7 @@
   var SELECTOR = [
     ".gs-fet", "#gsa-seasons", "#gs-airmap-box", ".fp-card", ".fp-detail",
     "[data-map-popup]", ".selected", ".level-panel", ".view-settings", ".scope-menu",
-    ".ngb-pincard", ".ngb-spotcard", ".ng-res-box", ".traffic-dock"
+    ".ngb-pincard", ".ngb-spotcard", ".ng-res-box", ".traffic-dock", ".gsr-wb"
   ].join(",");
   var EXCLUDE = ".welcome, .welcome-card, .rail, .feed-col, #ng-splash, #boot-splash, .stage, body, html";
   var INTERACTIVE = "button, a, input, select, textarea, label, summary, option, [role=button], [role=slider], [role=tab], [contenteditable=true], video, audio";
@@ -106,6 +106,7 @@
   function restore(card) {
     var p = saved[keyFor(card)];
     if (!p || !visible(card)) return;
+    if (card.classList.contains("gsa-popup-fs")) return; // full screen owns the position
     if (card._gsaDragPlaced === p.stamp) return;
     card._gsaDragPlaced = p.stamp;
     place(card, p.left, p.top);
@@ -116,6 +117,7 @@
     if (ev.pointerType === "mouse" && ev.button !== 0) return;
     var card = cardOf(ev.target);
     if (!card || !visible(card)) return;
+    if (card.classList.contains("gsa-popup-fs")) return; // no dragging while full screen
     if (!onTitleBar(card, ev.target, ev.clientY)) return;
     var r = card.getBoundingClientRect();
     drag = { card: card, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, l0: r.left, t0: r.top, moved: false };
@@ -177,7 +179,15 @@
     setTimeout(function () { pending = false; restoreAll(); }, 60);
   }
   function start() {
-    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
+    new MutationObserver(function (records) {
+      if (!Object.keys(saved).length) return;
+      for (var i = 0; i < records.length; i++) {
+        var t = records[i].target;
+        var el = t && (t.nodeType === 1 ? t : t.parentElement);
+        if (el && el.closest && el.closest(".gsr-wb-body, .gsr-sb-host, .gsr-scope, .gsr-log, [data-gsr-meter], [data-gsr-level]")) continue;
+        schedule(); return;
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
     window.addEventListener("resize", function () {
       var list = document.querySelectorAll(".gsa-dragged");
       for (var i = 0; i < list.length; i++) {

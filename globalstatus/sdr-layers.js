@@ -21,6 +21,8 @@
     sonde: { label: "LOCAL WEATHER BALLOONS", color: "#f0abfc" },
     range: { label: "RECEIVER RANGE / LIVE SIGNAL", color: "#38bdf8" },
     mesh: { label: "LOCAL MESH NODES", color: "#c4b5fd" },
+    sitemesh: { label: "SITE MESH RADIOS", color: "#12b76a" },
+    mqtt: { label: "PUBLIC MQTT MESH", color: "#22d3ee" },
     uat: { label: "LOCAL UAT AIRCRAFT", color: "#7dd3fc" },
     acars: { label: "LOCAL ACARS / VDL2", color: "#fda4af" },
     dispatch: { label: "LOCAL RADIO GPS UNITS", color: "#fb923c" },
@@ -40,6 +42,9 @@
     landing: svg('<circle cx="16" cy="16" r="10.5" fill="rgba(11,17,23,0.6)" stroke="#f0abfc" stroke-width="2"/><path d="M11 11l10 10M21 11 11 21" stroke="#f0abfc" stroke-width="2.4" stroke-linecap="round"/>'),
     burst: svg('<circle cx="16" cy="16" r="5" fill="none" stroke="#f0abfc" stroke-width="2"/><path d="M16 4v5M16 23v5M4 16h5M23 16h5M7.5 7.5l3.5 3.5M21 21l3.5 3.5M24.5 7.5 21 11M11 21l-3.5 3.5" stroke="#f0abfc" stroke-width="1.8" stroke-linecap="round"/>'),
     mesh: svg('<path d="M16 3.5 26.8 9.75v12.5L16 28.5 5.2 22.25V9.75z" fill="#c4b5fd" stroke="' + OUT + '" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16" cy="17" r="3.2" fill="' + OUT + '"/><path d="M10.5 13q5.5-4 11 0" fill="none" stroke="' + OUT + '" stroke-width="1.4" stroke-linecap="round"/>'),
+    sitemesh: svg('<path d="M16 3 27.2 9.5v13L16 29 4.8 22.5v-13z" fill="#12b76a" stroke="' + OUT + '" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="17.5" r="3.4" fill="#ecfdf5"/><path d="M10 13q6-4.5 12 0M7.5 10.2q8.5-6.2 17 0" fill="none" stroke="#ecfdf5" stroke-width="1.4" stroke-linecap="round"/>'),
+    sitemesh_nbr: svg('<path d="M16 4.5 25.5 10v11L16 26.5 6.5 21V10z" fill="#34d399" stroke="' + OUT + '" stroke-width="1.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.8" fill="' + OUT + '"/>'),
+    mqtt: svg('<path d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9z" fill="#0e7490" fill-opacity="0.9" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/><rect x="5" y="11" width="22" height="10" rx="2.5" fill="#083344" stroke="#67e8f9" stroke-width="1"/><text x="16" y="18.2" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="6.4" font-weight="700" fill="#a5f3fc">MQTT</text>'),
     uat: svg('<path d="M16 3 17.6 12.3 27.5 17.4v2.1L17.6 16.7l-.4 7.6 3.3 2.7v1.7L16 27.6l-4.5 1.1v-1.7l3.3-2.7-.4-7.6L4.5 19.5v-2.1l9.9-5.1z" fill="#7dd3fc" stroke="' + OUT + '" stroke-width="1.4" stroke-linejoin="round"/>'),
     tower: svg('<path d="M16 9 22 28h-3l-3-10-3 10h-3z" fill="#7dd3fc" stroke="' + OUT + '" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 9.5q6-5 12 0M7 6q9-7.5 18 0" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/>'),
     metar: svg('<rect x="5" y="5" width="22" height="22" rx="5" fill="#0b1117" stroke="#7dd3fc" stroke-width="2"/><path d="M10 20q0-4 4-4 1-4 5-3 4 .5 4 4.5 2.5.5 2.5 2.5H10z" fill="#e2e8f0"/>'),
@@ -170,6 +175,7 @@
     const s = sets[kind];
     if (!s) return;
     s.bb.removeAll(); s.labels.removeAll(); s.lines.removeAll(); s.items.clear();
+    if (s.hop) s.hop.clear();
     request();
   }
   function show(kind, on) {
@@ -177,6 +183,7 @@
     if (!s) return;
     s.on = Boolean(on);
     s.lines.show = s.bb.show = s.labels.show = s.on;
+    if (s.hop) for (const rec of s.hop.values()) rec.line.show = s.on;
     dirty = true;
     request();
   }
@@ -236,6 +243,148 @@
     }
   }
 
+  // ------------------------------------------------------------------ GS-247 mesh hop / signal lines
+  // links: [{ id, aLat, aLon, bLat, bLon, aName, bName, snr, rssi, hops, ... }]
+  // Strong: SNR >= 5 dB or RSSI >= -95 dBm (green). Medium: SNR -5..5 dB or RSSI -115..-95 dBm (amber).
+  // Weak: SNR < -5 dB or RSSI < -115 dBm (red). Unknown SNR/RSSI: cyan dashed.
+  const HOP_COLORS = { strong: "#12b76a", medium: "#f59e0b", weak: "#f87171", unknown: "#38bdf8" };
+  let hopLinesOn = true;
+  function linkQuality(snr, rssi) {
+    const s = typeof snr === "number" && Number.isFinite(snr) ? snr : null;
+    const r = typeof rssi === "number" && Number.isFinite(rssi) && rssi !== 0 ? rssi : null;
+    let level = "unknown";
+    if (s != null) level = s >= 5 ? "strong" : s >= -5 ? "medium" : "weak";
+    else if (r != null) level = r >= -95 ? "strong" : r >= -115 ? "medium" : "weak";
+    return { level, color: HOP_COLORS[level], dashed: level === "unknown" };
+  }
+  function hopTip(ln, km) {
+    const parts = [String(ln.aName || "?") + " \u2194 " + String(ln.bName || "?")];
+    const sig = [];
+    if (typeof ln.snr === "number" && Number.isFinite(ln.snr)) sig.push("SNR " + (ln.snr > 0 ? "+" : "") + ln.snr + " dB");
+    if (typeof ln.rssi === "number" && Number.isFinite(ln.rssi) && ln.rssi !== 0) sig.push("RSSI " + ln.rssi + " dBm");
+    parts.push(sig.length ? sig.join(" / ") : "SNR unknown");
+    if (typeof ln.hops === "number" && Number.isFinite(ln.hops)) parts.push(ln.hops + (ln.hops === 1 ? " hop" : " hops"));
+    if (Number.isFinite(km)) parts.push(km < 10 ? km.toFixed(1) + " km" : Math.round(km) + " km");
+    return parts.join(" \u00b7 ");
+  }
+  function setHopLines(kind, links) {
+    const s = set(kind);
+    if (!s) return 0;
+    const Cs = C();
+    if (!s.hop) s.hop = new Map();
+    const keep = new Set();
+    if (hopLinesOn) {
+      for (const ln of links || []) {
+        if (!ln || !ln.id || ![ln.aLat, ln.aLon, ln.bLat, ln.bLon].every((x) => typeof x === "number" && Number.isFinite(x))) continue;
+        keep.add(ln.id);
+        const q = linkQuality(ln.snr, ln.rssi);
+        const km = distanceKm({ lat: ln.aLat, lon: ln.aLon }, { lat: ln.bLat, lon: ln.bLon });
+        const item = Object.assign({}, ln, {
+          sdr: true, sdrKind: kind, hopLine: true, quality: q.level, color: q.color, distanceKm: km,
+          lat: (ln.aLat + ln.bLat) / 2, lon: (ln.aLon + ln.bLon) / 2,
+          name: String(ln.aName || "?") + " \u2194 " + String(ln.bName || "?"),
+        });
+        item.tip = hopTip(ln, km);
+        item.kind = "MESH HOP LINE";
+        const positions = [pos(ln.aLon, ln.aLat, 0), pos(ln.bLon, ln.bLat, 0)];
+        const mat = q.dashed
+          ? Cs.Material.fromType("PolylineDash", { color: color(q.color, 0.72), dashLength: 14 })
+          : Cs.Material.fromType("Color", { color: color(q.color, 0.95) });
+        let rec = s.hop.get(ln.id);
+        if (!rec) {
+          rec = { line: s.lines.add({ positions, width: q.dashed ? 5 : 6, material: mat, id: item }) };
+          s.hop.set(ln.id, rec);
+        } else {
+          rec.line.positions = positions;
+          rec.line.material = mat;
+          rec.line.width = q.dashed ? 5 : 6;
+          rec.line.id = item;
+        }
+        rec.item = item;
+      }
+    }
+    for (const [id, rec] of Array.from(s.hop)) if (!keep.has(id)) { s.lines.remove(rec.line); s.hop.delete(id); }
+    for (const rec of s.hop.values()) rec.line.show = s.on;
+    dirty = true;
+    request();
+    return s.hop.size;
+  }
+  function clearHopLines(kind) {
+    const s = sets[kind];
+    if (!s || !s.hop) return;
+    for (const rec of s.hop.values()) s.lines.remove(rec.line);
+    s.hop.clear();
+    request();
+  }
+  function setHopLinesVisible(on) {
+    hopLinesOn = Boolean(on);
+    if (!hopLinesOn) { clearHopLines("sitemesh"); clearHopLines("mesh"); }
+    return hopLinesOn;
+  }
+  function hopLineList(kind) {
+    const s = sets[kind];
+    if (!s || !s.hop) return [];
+    return Array.from(s.hop.values()).map((rec) => ({ id: rec.item.id, a: rec.item.aName, b: rec.item.bName, snr: rec.item.snr, rssi: rec.item.rssi, hops: rec.item.hops, quality: rec.item.quality, color: rec.item.color, km: rec.item.distanceKm, tip: rec.item.tip, show: rec.line.show }));
+  }
+  // Screen-space distance from a window position to a hop line segment (px).
+  function hopLineNear(position, maxPx) {
+    const v = viewer();
+    if (!v || !hopLinesOn) return null;
+    const Cs = C();
+    const ST = Cs.SceneTransforms; const toWin = ST.worldToWindowCoordinates || ST.wgs84ToWindowCoordinates;
+    let best = null, bestD = maxPx || 7;
+    for (const kind of ["sitemesh", "mesh"]) {
+      const s = sets[kind];
+      if (!s || !s.on || !s.hop) continue;
+      for (const rec of s.hop.values()) {
+        const it = rec.item;
+        const a = toWin(v.scene, pos(it.aLon, it.aLat, 0)), b = toWin(v.scene, pos(it.bLon, it.bLat, 0));
+        if (!a || !b) continue;
+        const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+        let t = len2 ? ((position.x - a.x) * dx + (position.y - a.y) * dy) / len2 : 0;
+        t = Math.max(0, Math.min(1, t));
+        const d = Math.hypot(position.x - (a.x + t * dx), position.y - (a.y + t * dy));
+        if (d <= bestD) { bestD = d; best = it; }
+      }
+    }
+    return best;
+  }
+  let hopTipEl = null, hopHoverWired = false;
+  function showHopTip(text, x, y) {
+    const doc = root.document;
+    if (!doc) return;
+    if (!hopTipEl) {
+      hopTipEl = doc.createElement("div");
+      hopTipEl.className = "gsr-hop-tip";
+      hopTipEl.setAttribute("role", "tooltip");
+      hopTipEl.style.cssText = "position:fixed;z-index:100000;pointer-events:none;display:none;max-width:320px;padding:5px 9px;border-radius:5px;background:rgba(11,17,23,0.94);border:1px solid #38bdf8;color:#e2e8f0;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 4px 14px rgba(0,0,0,0.5);user-select:none";
+      doc.body.appendChild(hopTipEl);
+    }
+    if (!text) { hopTipEl.style.display = "none"; return; }
+    hopTipEl.textContent = text;
+    hopTipEl.style.display = "block";
+    const w = hopTipEl.offsetWidth || 200;
+    hopTipEl.style.left = Math.max(4, Math.min((root.innerWidth || 1200) - w - 6, x + 14)) + "px";
+    hopTipEl.style.top = Math.max(4, y - 30) + "px";
+  }
+  function wireHopHover() {
+    const v = viewer();
+    if (hopHoverWired || !v || !v.scene || !v.scene.canvas || !root.document) return;
+    hopHoverWired = true;
+    const canvas = v.scene.canvas;
+    let last = 0;
+    canvas.addEventListener("mousemove", (e) => {
+      const now = Date.now();
+      if (now - last < 60) return;
+      last = now;
+      if (!hopLinesOn) { showHopTip(""); return; }
+      const rect = canvas.getBoundingClientRect();
+      const hit = hopLineNear({ x: e.clientX - rect.left, y: e.clientY - rect.top }, 7);
+      if (hit) showHopTip(hit.tip, e.clientX, e.clientY); else showHopTip("");
+    });
+    canvas.addEventListener("mouseleave", () => showHopTip(""));
+  }
+
   function pick(position) {
     const v = viewer();
     if (!v || !Object.values(sets).some((s) => s.on && s.items.size)) return null;
@@ -245,6 +394,7 @@
       const item = hit && hit.id;
       if (item && item.sdr && sets[item.sdrKind] && sets[item.sdrKind].on) return item;
     }
+    if (position) { const ln = hopLineNear(position, 8); if (ln) return ln; } // GS-247: hop line click
     return null;
   }
 
@@ -273,7 +423,8 @@
     viewerFn = typeof v0 === "function" ? v0 : () => v0;
     const v = viewer();
     if (v && v.scene) v.scene.preRender.addEventListener(cull);
+    wireHopHover();
   }
 
-  root.GsaSdrLayers = { KINDS, init, upsert, removeItem, clear, show, setRange, pick, distanceKm, destination, screenOf, frame, count: (k) => (sets[k] ? sets[k].items.size : 0) };
+  root.GsaSdrLayers = { KINDS, init, linkQuality, setHopLines, clearHopLines, setHopLinesVisible, hopLineList, hopLinesOn: () => hopLinesOn, hopLineNear, upsert, removeItem, clear, show, setRange, pick, distanceKm, destination, screenOf, frame, count: (k) => (sets[k] ? sets[k].items.size : 0) };
 })(window);

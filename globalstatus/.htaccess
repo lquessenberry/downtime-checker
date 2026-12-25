@@ -11,6 +11,8 @@ Options -Indexes
   RewriteRule ^live-cams-les\.json$ - [F,L]
   # Removed Skyline catalog: the FTP deploy does not delete old files, so keep it blocked.
   RewriteRule ^live-cams-skyline\.json$ - [F,L]
+  # Removed standalone OnAir /decoder/ page (replaced by built-in SDR Workbench decoders, GS-238).
+  RewriteRule ^decoder(?:/|$) / [R=301,L]
   RewriteRule ^api(?:/|$) router.php [L,QSA]
 </IfModule>
 
@@ -28,7 +30,20 @@ AddType application/manifest+json .webmanifest
   </IfModule>
 </FilesMatch>
 
-<FilesMatch "^(router\.php|index\.html|cesium\.(js|css)|sw\.js|manifest\.webmanifest)$">
+# Versioned JS/CSS (?v=...) and static vendor libs (e.g. Cesium.js) can be cached safely
+# because index.html is no-store and always stamps a fresh ?v= on every deploy.
+<FilesMatch "\.(js|css)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=86400"
+  </IfModule>
+</FilesMatch>
+<FilesMatch "^(Cesium\.js|widgets\.css|sdr-mayhem-worker\.js)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=604800"
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(router\.php|index\.html|sw\.js|manifest\.webmanifest)$">
   <IfModule mod_headers.c>
     Header set Cache-Control "no-store"
   </IfModule>
