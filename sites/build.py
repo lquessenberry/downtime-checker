@@ -69,6 +69,9 @@ BIBLE_TIMELINE_DIR = os.path.join(OUT, "bible-timeline")
 # globalbiblehistory only (Will, Dec 24 2026, GS-260): OpenBible dated gazetteer, Book & Chapter Explorer, Event-Type layers, Journeys, Roads, Waters & Covenant Boundaries.
 BIBLE_ATLAS_SITES = {"globalbiblehistory"}
 BIBLE_ATLAS_DIR = os.path.join(OUT, "bible-atlas")
+# globalbiblehistory only (Will, Dec 24 2026, GS-261): Interactive Bible Study Tools & Timelines (Release 2).
+BIBLE_TOOLS_SITES = {"globalbiblehistory"}
+BIBLE_TOOLS_DIR = os.path.join(OUT, "bible-tools")
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -258,6 +261,8 @@ def build_layers(site, layers):
         add_bible_timeline(site, dest)
     if folder in BIBLE_ATLAS_SITES:
         add_bible_atlas(site, dest)
+    if folder in BIBLE_TOOLS_SITES:
+        add_bible_tools(site, dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -598,6 +603,31 @@ def add_bible_atlas(site, dest):
          '    { id: "bible-events", group: "group-bible-events", title: "Biblical Events by Type", sub: "Dated Parables, Covenants, Prophecies, Visions & Dreams, Divine Judgments, OT Miracles & Expanded Battles", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
          '    { id: "bible-era-0", group: "group-bible-era-0",',
          "bible atlas categories"),
+    ])
+
+
+def add_bible_tools(site, dest):
+    """Interactive Bible Study Tools & Timelines (Release 2) — globalbiblehistory only (sites/bible-tools/).
+    Loads after bible-atlas.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-tools.js", "bible-tools.css"):
+        shutil.copyfile(os.path.join(BIBLE_TOOLS_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_TOOLS_DIR, "data")
+    data_dst = os.path.join(dest, "bible-tools", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-tools.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible tools script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-tools.css?v=%s" />\n</head>' % v, "bible tools css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-geography", group: "group-bible-geography",',
+         '    { id: "bible-study-tools", group: "group-bible-study-tools", title: "Bible Study Tools & Timelines", sub: "Kings & Prophets synchronism, Parallel Bible & World History timeline, Genealogy & Lifespans, Distance & Elevation, Smart Search & Guided Stories", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+         '    { id: "bible-geography", group: "group-bible-geography",',
+         "bible study tools category"),
     ])
 
 

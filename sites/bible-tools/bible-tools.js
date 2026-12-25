@@ -1,0 +1,1628 @@
+/* Global Bible History — Release 2: Bible Study Tools & Timelines
+ * Scope: globalbiblehistory.app ONLY. ZERO outbound links anywhere.
+ * Every pin, event, reign, and tour stop is explicitly dated.
+ * Every floating panel has Minimize (-), Full Screen (⛶), Close (×), and title-bar drag (desktop & mobile).
+ * Play Timeline layers remain strictly separate — opening any tool never auto-starts the timeline.
+ */
+(function (root) {
+  "use strict";
+
+  var KIND = "bible-tools";
+  var REG = root.GSX_REGISTRY || (root.GSX_REGISTRY = { layers: [], newGroups: [] });
+
+  var CAT_ID = "bible-study-tools";
+  if (!REG.newGroups.some(function (g) { return g.id === CAT_ID; })) {
+    REG.newGroups.push({ id: CAT_ID, label: "Bible Study Tools & Timelines" });
+  }
+
+  var LAYER_DEFS = [
+    { key: "btl-kings-prophets", name: "Kings & Prophets Synchronism", group: CAT_ID, sub: "Study Tools & Timelines", color: "#22c55e",
+      desc: "Side-by-side Israel & Judah kings (1050–586 BC) with dynasties, co-regencies, Did Right/Did Evil ratings, and aligned prophets." },
+    { key: "btl-parallel-timeline", name: "Parallel Bible & World History Timeline", group: CAT_ID, sub: "Study Tools & Timelines", color: "#38bdf8",
+      desc: "Synchronized 4-track timeline (4004 BC – AD 100) comparing Biblical Eras, Reigns, Bible Books Written, and World Empires." },
+    { key: "btl-genealogy", name: "Genealogy & Lifespan Overlap Bars", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
+      desc: "Family trees (Matthew vs. Luke, 12 Tribes, House of David, Herodians), BFS Connection Finder across 2,500+ Biblical people, and scaled Genesis 5 & 11 lifespan overlap bars." },
+    { key: "btl-distance", name: "Distance & Travel-Time Calculator", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f59e0b",
+      desc: "Measure geodesic and ancient road distances between any Biblical places or globe clicks with On Foot, Donkey/Caravan, Mounted, and Ship travel times." },
+    { key: "btl-elevation", name: "3D Elevation Cross-Section Profile", group: CAT_ID, sub: "Study Tools & Timelines", color: "#10b981",
+      desc: "Interactive terrain cross-section between Biblical landmarks (Jericho → Jerusalem, Med Sea → Dead Sea, Mt. Hermon → Galilee, or custom globe clicks)." },
+    { key: "btl-smart-search", name: "Smart Search (Verse, Topic, Modern & 30 km)", group: CAT_ID, sub: "Study Tools & Timelines", color: "#06b6d4",
+      desc: "Search 1,335 Biblical places, modern site names (Tell Balata), 8,742 verse mentions, and topics with Nearby Biblical Places within 30 km." },
+    { key: "btl-guided-stories", name: "Guided Study & Kids Story Mode", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f43f5e",
+      desc: "Step-by-step interactive 3D tours: Kids 'Start at the Beginning' (20 stops), Life of Jesus (12 sessions), Footsteps of Paul, and Where God Dwells." }
+  ];
+
+  var defByKey = {};
+  LAYER_DEFS.forEach(function (d) {
+    defByKey[d.key] = d;
+    if (!REG.layers.some(function (x) { return x.key === d.key; })) {
+      REG.layers.push({ key: d.key, kind: KIND, name: d.name, group: d.group, sub: d.sub, color: d.color, desc: d.desc });
+    }
+  });
+
+  var viewerRef = null;
+  var jsonCache = {};
+  var panels = {};
+  var toolEntities = {};
+  var globeClickMode = null; // { toolKey, onPick(lat, lon) }
+  var globeClickHandler = null;
+  var topZ = 1220;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtYear(y) {
+    y = Math.round(Number(y) || 0);
+    if (y < 0) return Math.abs(y) + " BC";
+    if (y === 0) return "1 BC";
+    return "AD " + y;
+  }
+
+  function fetchJson(url) {
+    if (jsonCache[url]) return jsonCache[url];
+    jsonCache[url] = fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("Failed to load " + url + " (" + r.status + ")");
+      return r.json();
+    });
+    return jsonCache[url];
+  }
+
+  function clearToolEntities(key) {
+    var list = toolEntities[key];
+    if (list && viewerRef && viewerRef.entities) {
+      list.forEach(function (e) {
+        try { viewerRef.entities.remove(e); } catch (_) {}
+      });
+    }
+    toolEntities[key] = [];
+  }
+
+  function addToolEntity(key, spec) {
+    if (!viewerRef || !viewerRef.entities) return null;
+    if (!toolEntities[key]) toolEntities[key] = [];
+    var ent = viewerRef.entities.add(spec);
+    toolEntities[key].push(ent);
+    return ent;
+  }
+
+  function flyTo(lat, lon, height) {
+    if (!viewerRef || !root.Cesium) return;
+    try {
+      viewerRef.camera.flyTo({
+        destination: root.Cesium.Cartesian3.fromDegrees(lon, lat, height || 180000),
+        duration: 1.1
+      });
+    } catch (_) {}
+  }
+
+  function flyToBounds(points, minHeight) {
+    if (!viewerRef || !root.Cesium || !points || !points.length) return;
+    if (points.length === 1) {
+      flyTo(points[0].lat, points[0].lon, minHeight || 200000);
+      return;
+    }
+    var minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
+    points.forEach(function (p) {
+      if (p.lat < minLat) minLat = p.lat;
+      if (p.lat > maxLat) maxLat = p.lat;
+      if (p.lon < minLon) minLon = p.lon;
+      if (p.lon > maxLon) maxLon = p.lon;
+    });
+    var cLat = (minLat + maxLat) / 2;
+    var cLon = (minLon + maxLon) / 2;
+    var span = Math.max(maxLat - minLat, maxLon - minLon);
+    var h = Math.max(minHeight || 160000, span * 165000);
+    flyTo(cLat, cLon, Math.min(h, 5500000));
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    var R = 6371.0088;
+    var toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad;
+    var dLon = (lon2 - lon1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function ensureGlobeClickHandler() {
+    if (globeClickHandler || !viewerRef || !root.Cesium) return;
+    var Cesium = root.Cesium;
+    globeClickHandler = new Cesium.ScreenSpaceEventHandler(viewerRef.scene.canvas);
+    globeClickHandler.setInputAction(function (movement) {
+      if (!globeClickMode) return;
+      var cart = viewerRef.camera.pickEllipsoid(movement.position, viewerRef.scene.globe.ellipsoid);
+      if (!cart) return;
+      var c = Cesium.Cartographic.fromCartesian(cart);
+      var lat = Cesium.Math.toDegrees(c.latitude);
+      var lon = Cesium.Math.toDegrees(c.longitude);
+      globeClickMode.onPick(lat, lon);
+    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+  }
+
+  function setGlobePickMode(toolKey, onPick) {
+    ensureGlobeClickHandler();
+    if (!toolKey || !onPick) {
+      globeClickMode = null;
+      if (viewerRef && viewerRef.canvas) viewerRef.canvas.style.cursor = "";
+      return;
+    }
+    globeClickMode = { toolKey: toolKey, onPick: onPick };
+    if (viewerRef && viewerRef.canvas) viewerRef.canvas.style.cursor = "crosshair";
+  }
+
+  /* =========================================================================
+   * Shared Draggable, Minimizable, Full-Screenable, Closable Panel Factory
+   * ========================================================================= */
+  function makeDraggable(panel, handle) {
+    var dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    function start(ev) {
+      if (ev.target && ev.target.closest && ev.target.closest("button, input, select")) return;
+      if (panel.classList.contains("is-full")) return;
+      var pt = ev.touches ? ev.touches[0] : ev;
+      dragging = true;
+      panel.style.zIndex = String(++topZ);
+      var rect = panel.getBoundingClientRect();
+      sx = pt.clientX;
+      sy = pt.clientY;
+      ox = rect.left;
+      oy = rect.top;
+      panel.style.right = "auto";
+      panel.style.bottom = "auto";
+      panel.style.left = ox + "px";
+      panel.style.top = oy + "px";
+      ev.preventDefault();
+    }
+    function move(ev) {
+      if (!dragging) return;
+      var pt = ev.touches ? ev.touches[0] : ev;
+      var nx = Math.max(4, Math.min(window.innerWidth - 90, ox + (pt.clientX - sx)));
+      var ny = Math.max(4, Math.min(window.innerHeight - 44, oy + (pt.clientY - sy)));
+      panel.style.left = nx + "px";
+      panel.style.top = ny + "px";
+    }
+    function end() { dragging = false; }
+    handle.addEventListener("mousedown", start);
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", end);
+    handle.addEventListener("touchstart", start, { passive: false });
+    window.addEventListener("touchmove", move, { passive: true });
+    window.addEventListener("touchend", end);
+  }
+
+  function createPanel(key, title, opts) {
+    if (panels[key]) {
+      panels[key].root.classList.remove("is-hidden");
+      panels[key].root.style.zIndex = String(++topZ);
+      return panels[key];
+    }
+    opts = opts || {};
+    var el = document.createElement("div");
+    el.id = "btl-panel-" + key;
+    el.className = "btl-panel" + (opts.wide ? " btl-wide" : "");
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", title);
+    el.style.zIndex = String(++topZ);
+    el.innerHTML =
+      '<div class="btl-head">' +
+        '<span class="btl-title">' + esc(title) + '</span>' +
+        '<span class="btl-actions">' +
+          '<button type="button" class="btl-btn-icon btl-min" title="Minimize" aria-label="Minimize">&minus;</button>' +
+          '<button type="button" class="btl-btn-icon btl-fs" title="Full Screen" aria-label="Full Screen">&#x26F6;</button>' +
+          '<button type="button" class="btl-btn-icon btl-close" title="Close" aria-label="Close">&times;</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="btl-body"></div>';
+    document.body.appendChild(el);
+
+    var head = el.querySelector(".btl-head");
+    var body = el.querySelector(".btl-body");
+    var minBtn = el.querySelector(".btl-min");
+    var fsBtn = el.querySelector(".btl-fs");
+    var closeBtn = el.querySelector(".btl-close");
+    var st = { minimized: false, fullscreen: false };
+
+    el.addEventListener("mousedown", function () { el.style.zIndex = String(++topZ); });
+    makeDraggable(el, head);
+
+    minBtn.addEventListener("click", function () {
+      st.minimized = !st.minimized;
+      if (st.minimized && st.fullscreen) {
+        st.fullscreen = false;
+        el.classList.remove("is-full");
+      }
+      el.classList.toggle("is-min", st.minimized);
+      minBtn.innerHTML = st.minimized ? "+" : "&minus;";
+      minBtn.title = st.minimized ? "Restore" : "Minimize";
+    });
+
+    fsBtn.addEventListener("click", function () {
+      st.fullscreen = !st.fullscreen;
+      if (st.fullscreen && st.minimized) {
+        st.minimized = false;
+        el.classList.remove("is-min");
+        minBtn.innerHTML = "&minus;";
+      }
+      el.classList.toggle("is-full", st.fullscreen);
+      fsBtn.title = st.fullscreen ? "Exit Full Screen" : "Full Screen";
+    });
+
+    closeBtn.addEventListener("click", function () {
+      if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) {
+        root.GsaExtraLayers.setActive(key, false);
+      } else {
+        hidePanel(key);
+      }
+    });
+
+    var p = { root: el, head: head, body: body, state: st };
+    panels[key] = p;
+    return p;
+  }
+
+  function hidePanel(key) {
+    if (panels[key]) panels[key].root.classList.add("is-hidden");
+    clearToolEntities(key);
+    if (globeClickMode && globeClickMode.toolKey === key) setGlobePickMode(null, null);
+  }
+
+  /* =========================================================================
+   * TOOL 1: Kings & Prophets Side-by-Side Synchronism (1050–586 BC)
+   * ========================================================================= */
+  var kpTimer = null;
+  function openKingsProphets() {
+    var key = "btl-kings-prophets";
+    var p = createPanel(key, "Kings & Prophets Synchronism (1050–586 BC)", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading Kings &amp; Prophets synchronism...</div>';
+
+    return fetchJson("/bible-tools/data/kings-prophets.json").then(function (data) {
+      p.inited = true;
+      var curYear = -860; // Elijah & Ahab / Jehoshaphat highlight on open
+
+      p.body.innerHTML =
+        '<div class="btl-kp-bar">' +
+          '<button type="button" class="btl-btn is-green btl-kp-play">Play</button>' +
+          '<input type="range" class="btl-kp-slider" min="-1050" max="-586" step="1" value="' + curYear + '" aria-label="Select Year BC" />' +
+          '<span class="btl-kp-year">' + fmtYear(curYear) + '</span>' +
+        '</div>' +
+        '<div class="btl-card btl-kp-active-box"></div>' +
+        '<div class="btl-kp-grid">' +
+          '<div><div class="btl-kp-col-title">Northern Kingdom: Israel (19 Kings · 931–722 BC)</div><div class="btl-kp-list btl-kp-israel"></div></div>' +
+          '<div><div class="btl-kp-col-title">Southern Kingdom: Judah (20 Rulers · 931–586 BC)</div><div class="btl-kp-list btl-kp-judah"></div></div>' +
+        '</div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+
+      var playBtn = p.body.querySelector(".btl-kp-play");
+      var slider = p.body.querySelector(".btl-kp-slider");
+      var yearEl = p.body.querySelector(".btl-kp-year");
+      var activeBox = p.body.querySelector(".btl-kp-active-box");
+      var isrEl = p.body.querySelector(".btl-kp-israel");
+      var judEl = p.body.querySelector(".btl-kp-judah");
+
+      function ratingClass(r) {
+        if (r === "Did Right") return "btl-badge-right";
+        if (r === "Did Evil") return "btl-badge-evil";
+        return "btl-badge-mixed";
+      }
+
+      function highlightCapitals(caps, shouldFly) {
+        clearToolEntities(key);
+        if (!viewerRef || !root.Cesium) return;
+        var Cesium = root.Cesium;
+        var pts = [];
+        Object.keys(caps).forEach(function (cname) {
+          var ll = data.capitals[cname];
+          if (!ll) return;
+          pts.push({ lat: ll[0], lon: ll[1] });
+          addToolEntity(key, {
+            position: Cesium.Cartesian3.fromDegrees(ll[1], ll[0]),
+            point: {
+              pixelSize: 13,
+              color: Cesium.Color.fromCssColorString(caps[cname].color || "#22c55e"),
+              outlineColor: Cesium.Color.WHITE,
+              outlineWidth: 2
+            },
+            label: {
+              text: cname + " (" + caps[cname].label + ")",
+              font: "bold 12px sans-serif",
+              fillColor: Cesium.Color.WHITE,
+              outlineColor: Cesium.Color.BLACK,
+              outlineWidth: 3,
+              style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+              pixelOffset: new Cesium.Cartesian2(0, -16)
+            }
+          });
+        });
+        if (shouldFly && pts.length) flyToBounds(pts, 280000);
+      }
+
+      function renderYear(y, shouldFly) {
+        curYear = y;
+        slider.value = String(y);
+        yearEl.textContent = fmtYear(y);
+
+        var actUnited = data.united.filter(function (k) { return y >= k.ys && y <= k.ye; });
+        var actIsr = data.israel.filter(function (k) { return y >= k.ys && y <= k.ye; });
+        var actJud = data.judah.filter(function (k) { return y >= k.ys && y <= k.ye; });
+        var actPro = data.prophets.filter(function (pr) { return y >= pr.ys && y <= pr.ye; });
+
+        var caps = {};
+        var html = '<div style="font-size:12px;font-weight:700;color:#f8fafc;margin-bottom:5px;">Active at ' + esc(fmtYear(y)) + '</div>';
+        if (actUnited.length) {
+          actUnited.forEach(function (k) {
+            caps[k.capital] = { color: "#f59e0b", label: k.name + " · " + k.dateLabel };
+            html += '<div class="btl-meta"><strong>United Monarchy:</strong> ' + esc(k.name) + ' (' + esc(k.dateLabel) + ') <span class="btl-badge ' + ratingClass(k.rating) + '">' + esc(k.rating) + '</span> · ' + esc(k.dynasty) + '</div>';
+          });
+        } else {
+          html += '<div class="btl-meta"><strong>Israel:</strong> ' + (actIsr.length ? actIsr.map(function (k) {
+            caps[k.capital] = { color: "#ef4444", label: k.name + " · " + k.dateLabel };
+            return esc(k.name) + ' (' + esc(k.dateLabel) + ') <span class="btl-badge ' + ratingClass(k.rating) + '">' + esc(k.rating) + '</span>';
+          }).join(" / ") : (y > -722 ? "Exiled to Assyria (722 BC)" : "—")) + '</div>';
+          html += '<div class="btl-meta" style="margin-top:3px;"><strong>Judah:</strong> ' + (actJud.length ? actJud.map(function (k) {
+            caps[k.capital] = { color: "#38bdf8", label: k.name + " · " + k.dateLabel };
+            return esc(k.name) + ' (' + esc(k.dateLabel) + ') <span class="btl-badge ' + ratingClass(k.rating) + '">' + esc(k.rating) + '</span>';
+          }).join(" / ") : "—") + '</div>';
+        }
+        if (actPro.length) {
+          html += '<div class="btl-kp-prophets" style="margin-top:6px;">' + actPro.map(function (pr) {
+            if (!caps[pr.capital]) caps[pr.capital] = { color: "#a855f7", label: "Prophet " + pr.name + " · " + pr.dateLabel };
+            return '<span class="btl-badge btl-badge-prophet" title="' + esc(pr.note + " (" + pr.ref + ")") + '">Prophet ' + esc(pr.name) + ' (' + esc(pr.dateLabel) + ')</span>';
+          }).join("") + '</div>';
+        }
+        activeBox.innerHTML = html;
+
+        function renderCol(list, el, accent) {
+          el.innerHTML = list.map(function (k) {
+            var active = y >= k.ys && y <= k.ye;
+            return '<button type="button" class="btl-card btl-card-btn' + (active ? " is-highlight" : "") + '" data-ys="' + k.ys + '" data-cap="' + esc(k.capital) + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;">' +
+                '<strong style="font-size:12.5px;color:' + (active ? "#86efac" : "#f8fafc") + ';">' + esc(k.name) + '</strong>' +
+                '<span class="btl-badge ' + ratingClass(k.rating) + '">' + esc(k.rating) + '</span>' +
+              '</div>' +
+              '<div class="btl-meta">' + esc(k.dateLabel) + ' · ' + esc(k.dynasty) + ' · Capital: ' + esc(k.capital) + '</div>' +
+              (k.coreg ? '<div class="btl-meta" style="color:#fcd34d;">Co-regency / Rival: ' + esc(k.coreg) + '</div>' : '') +
+              '<div class="btl-note">' + esc(k.note) + '</div>' +
+              '<div class="btl-ref">' + esc(k.ref) + '</div>' +
+            '</button>';
+          }).join("");
+          el.querySelectorAll("button").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var ny = parseInt(btn.getAttribute("data-ys"), 10);
+              var cap = btn.getAttribute("data-cap");
+              renderYear(ny, false);
+              var ll = data.capitals[cap];
+              if (ll) flyTo(ll[0], ll[1], 160000);
+            });
+          });
+        }
+
+        renderCol(data.united.concat(data.israel), isrEl, "#ef4444");
+        renderCol(data.judah, judEl, "#38bdf8");
+        highlightCapitals(caps, shouldFly);
+      }
+
+      slider.addEventListener("input", function () {
+        renderYear(parseInt(slider.value, 10), false);
+      });
+
+      playBtn.addEventListener("click", function () {
+        if (kpTimer) {
+          clearInterval(kpTimer);
+          kpTimer = null;
+          playBtn.textContent = "Play";
+          return;
+        }
+        playBtn.textContent = "Pause";
+        kpTimer = setInterval(function () {
+          var next = curYear + 5;
+          if (next > -586) next = -1050;
+          renderYear(next, false);
+        }, 650);
+      });
+
+      renderYear(curYear, true);
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 2: Parallel Bible + World History Multi-Track Timeline (4004 BC – AD 100)
+   * ========================================================================= */
+  function openParallelTimeline() {
+    var key = "btl-parallel-timeline";
+    var p = createPanel(key, "Parallel Bible & World History Timeline (4004 BC – AD 100)", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading multi-track timeline...</div>';
+
+    return fetchJson("/bible-tools/data/parallel-timeline.json").then(function (data) {
+      p.inited = true;
+      var zoom = 2;
+      var badgeFilter = "all";
+
+      p.body.innerHTML =
+        '<div class="btl-row" style="justify-content:space-between;">' +
+          '<div class="btl-row">' +
+            '<button type="button" class="btl-tab is-active" data-bf="all">All Dates</button>' +
+            '<button type="button" class="btl-tab" data-bf="Timeline Chronology">Timeline Chronology</button>' +
+            '<button type="button" class="btl-tab" data-bf="Historical Estimate">Historical Estimate</button>' +
+            '<button type="button" class="btl-tab" data-bf="Debated">Debated</button>' +
+          '</div>' +
+          '<div class="btl-row">' +
+            '<button type="button" class="btl-btn is-muted btl-pt-z" data-z="1">1×</button>' +
+            '<button type="button" class="btl-btn is-active btl-pt-z" data-z="2">2×</button>' +
+            '<button type="button" class="btl-btn is-muted btl-pt-z" data-z="4">4×</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="btl-pt-wrap"></div>' +
+        '<div class="btl-card btl-pt-detail"><div class="btl-meta">Click any timeline bar to fly the 3D globe to its region and view dated details.</div></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+
+      var wrap = p.body.querySelector(".btl-pt-wrap");
+      var detail = p.body.querySelector(".btl-pt-detail");
+
+      function badgeCls(b) {
+        if (b === "Timeline Chronology") return "btl-badge-chron";
+        if (b === "Debated") return "btl-badge-debated";
+        return "btl-badge-est";
+      }
+
+      var trackMeta = [
+        { id: "eras", label: "Biblical Eras & Key Events", color: "#2563eb" },
+        { id: "reigns", label: "Reigns, Judges & Rulers", color: "#16a34a" },
+        { id: "books", label: "Bible Books Written", color: "#9333ea" },
+        { id: "world", label: "World Empires & History", color: "#d97706" }
+      ];
+
+      function selectItem(it, col) {
+        detail.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<strong style="font-size:13px;color:#f8fafc;">' + esc(it.name) + '</strong>' +
+            '<span class="btl-badge ' + badgeCls(it.badge) + '">' + esc(it.badge) + '</span>' +
+          '</div>' +
+          '<div class="btl-meta">' + esc(it.dl) + ' · ' + esc(it.region) + '</div>' +
+          '<div class="btl-note">' + esc(it.summary) + '</div>' +
+          (it.ref ? '<div class="btl-ref">Scripture: ' + esc(it.ref) + '</div>' : '');
+
+        clearToolEntities(key);
+        if (viewerRef && root.Cesium && typeof it.lat === "number") {
+          var Cesium = root.Cesium;
+          addToolEntity(key, {
+            position: Cesium.Cartesian3.fromDegrees(it.lon, it.lat),
+            point: { pixelSize: 13, color: Cesium.Color.fromCssColorString(col), outlineColor: Cesium.Color.WHITE, outlineWidth: 2 },
+            label: {
+              text: it.name + " (" + it.dl + ")",
+              font: "bold 12px sans-serif",
+              fillColor: Cesium.Color.WHITE,
+              outlineColor: Cesium.Color.BLACK,
+              outlineWidth: 3,
+              style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+              pixelOffset: new Cesium.Cartesian2(0, -16)
+            }
+          });
+          flyTo(it.lat, it.lon, 1100000);
+        }
+      }
+
+      function render() {
+        var minY = data.minYear, maxY = data.maxYear;
+        var span = maxY - minY;
+        var widthPx = Math.round(920 * zoom);
+        function xOf(y) { return Math.max(0, Math.min(widthPx - 6, ((y - minY) / span) * widthPx)); }
+
+        var ticks = [-4000, -3500, -3000, -2500, -2000, -1500, -1000, -500, 0, 100];
+        var html = '<div style="width:' + widthPx + 'px;">';
+        html += '<div class="btl-pt-axis">' + ticks.map(function (t) {
+          return '<span class="btl-pt-tick" style="left:' + xOf(t) + 'px;">' + esc(t === 0 ? "1 BC/AD" : fmtYear(t)) + '</span>';
+        }).join("") + '</div>';
+
+        var clickMap = [];
+        trackMeta.forEach(function (tm) {
+          var items = (data.tracks[tm.id] || []).filter(function (it) {
+            return badgeFilter === "all" || it.badge === badgeFilter;
+          });
+          // Simple greedy row packing so bars don't overlap visually
+          var rowEnds = [];
+          var placed = items.map(function (it) {
+            var left = xOf(it.ys);
+            var w = Math.max(92, xOf(it.ye) - left);
+            var row = 0;
+            while (rowEnds[row] && rowEnds[row] > left - 4) row++;
+            rowEnds[row] = left + w;
+            return { it: it, left: left, w: w, row: row };
+          });
+          var laneH = Math.max(30, rowEnds.length * 28 + 4);
+          html += '<div class="btl-pt-track"><div class="btl-pt-track-label">' + esc(tm.label) + ' (' + items.length + ')</div>';
+          html += '<div class="btl-pt-lane" style="height:' + laneH + 'px;">';
+          placed.forEach(function (pl) {
+            var idx = clickMap.length;
+            clickMap.push({ it: pl.it, col: tm.color });
+            html += '<button type="button" class="btl-pt-bar" data-idx="' + idx + '" style="left:' + pl.left + 'px;top:' + (pl.row * 28 + 2) + 'px;width:' + pl.w + 'px;background:' + tm.color + ';" title="' + esc(pl.it.name + " · " + pl.it.dl + " · " + pl.it.badge) + '">' + esc(pl.it.name) + ' (' + esc(pl.it.dl) + ')</button>';
+          });
+          html += '</div></div>';
+        });
+        html += '</div>';
+        wrap.innerHTML = html;
+
+        wrap.querySelectorAll(".btl-pt-bar").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var rec = clickMap[parseInt(btn.getAttribute("data-idx"), 10)];
+            if (rec) selectItem(rec.it, rec.col);
+          });
+        });
+      }
+
+      p.body.querySelectorAll("[data-bf]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          badgeFilter = b.getAttribute("data-bf");
+          p.body.querySelectorAll("[data-bf]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+          render();
+        });
+      });
+      p.body.querySelectorAll(".btl-pt-z").forEach(function (b) {
+        b.addEventListener("click", function () {
+          zoom = parseInt(b.getAttribute("data-z"), 10) || 2;
+          p.body.querySelectorAll(".btl-pt-z").forEach(function (x) {
+            x.classList.toggle("is-active", x === b);
+            x.classList.toggle("is-muted", x !== b);
+          });
+          render();
+        });
+      });
+
+      render();
+      // Scroll to ~1500 BC–AD 100 where density is richest
+      wrap.scrollLeft = Math.round(wrap.scrollWidth * 0.45);
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 3: Genealogy & Lifespan Overlap Bars
+   * ========================================================================= */
+  function openGenealogy() {
+    var key = "btl-genealogy";
+    var p = createPanel(key, "Genealogy & Lifespan Overlap Bars", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading 2,500+ Biblical people &amp; lifespans...</div>';
+
+    return fetchJson("/bible-tools/data/genealogy.json").then(function (data) {
+      p.inited = true;
+      var activeTab = "trees";
+      var activeLineage = data.lineages[0].id;
+
+      // Build name index for fast lookup
+      var people = data.people; // [id, dispName, altNames, sex, desc]
+      var edges = data.edges;   // [[toIdx, relType, ref], ...]
+      var byId = {};
+      people.forEach(function (pr, i) { byId[pr[0]] = i; });
+
+      function findPersonIdx(query) {
+        var q = String(query || "").trim().toLowerCase();
+        if (!q) return -1;
+        if (byId[query] !== undefined) return byId[query];
+        for (var i = 0; i < people.length; i++) {
+          if (people[i][1].toLowerCase() === q) return i;
+        }
+        for (var j = 0; j < people.length; j++) {
+          var alts = people[j][2] || [];
+          for (var k = 0; k < alts.length; k++) {
+            if (alts[k].toLowerCase() === q) return j;
+          }
+        }
+        for (var m = 0; m < people.length; m++) {
+          if (people[m][1].toLowerCase().indexOf(q) === 0) return m;
+        }
+        for (var n = 0; n < people.length; n++) {
+          if (people[n][1].toLowerCase().indexOf(q) !== -1) return n;
+        }
+        return -1;
+      }
+
+      function bfsPath(srcIdx, dstIdx) {
+        if (srcIdx < 0 || dstIdx < 0) return null;
+        if (srcIdx === dstIdx) return [{ idx: srcIdx, rel: null, ref: "" }];
+        var q = [srcIdx];
+        var prev = {};
+        prev[srcIdx] = null;
+        var head = 0;
+        while (head < q.length) {
+          var cur = q[head++];
+          var elist = edges[cur] || [];
+          for (var i = 0; i < elist.length; i++) {
+            var nxt = elist[i][0];
+            if (prev[nxt] !== undefined) continue;
+            prev[nxt] = { from: cur, rel: elist[i][1], ref: elist[i][2] };
+            if (nxt === dstIdx) {
+              var chain = [];
+              var node = dstIdx;
+              while (node !== null) {
+                var info = prev[node];
+                chain.push({ idx: node, rel: info ? info.rel : null, ref: info ? info.ref : "" });
+                node = info ? info.from : null;
+              }
+              return chain.reverse();
+            }
+            q.push(nxt);
+          }
+        }
+        return null;
+      }
+
+      var topNames = ["Adam", "Eve", "Noah", "Shem", "Abraham", "Sarah", "Isaac", "Jacob (Israel)", "Joseph (Son of Jacob)", "Judah", "Moses", "Aaron", "Ruth", "Boaz", "King Saul", "King David", "King Solomon", "Hezekiah", "Josiah", "Esther", "Mary (Mother of Jesus)", "Joseph (Husband of Mary)", "John the Baptist", "Jesus of Nazareth", "Peter", "Paul", "Herod the Great"];
+      var datalistHtml = '<datalist id="btl-gen-names">' + topNames.map(function (n) { return '<option value="' + esc(n) + '">'; }).join("") + '</datalist>';
+
+      p.body.innerHTML =
+        datalistHtml +
+        '<div class="btl-tabs">' +
+          '<button type="button" class="btl-tab is-active" data-gtab="trees">Family Trees &amp; Connection Finder</button>' +
+          '<button type="button" class="btl-tab" data-gtab="lifespans">Scaled Lifespan Overlap Bars (Gen 5 &amp; 11)</button>' +
+        '</div>' +
+        '<div class="btl-gen-pane-trees"></div>' +
+        '<div class="btl-gen-pane-life" style="display:none;"></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+
+      var treesPane = p.body.querySelector(".btl-gen-pane-trees");
+      var lifePane = p.body.querySelector(".btl-gen-pane-life");
+
+      function renderTrees() {
+        var lin = data.lineages.find(function (l) { return l.id === activeLineage; }) || data.lineages[0];
+        treesPane.innerHTML =
+          '<div class="btl-card" style="margin-bottom:8px;">' +
+            '<div style="font-size:12px;font-weight:700;color:#86efac;margin-bottom:5px;">Find Shortest Biblical Connection (BFS across ' + people.length.toLocaleString() + ' people)</div>' +
+            '<div class="btl-row">' +
+              '<input type="text" class="btl-input btl-gen-from" list="btl-gen-names" value="Ruth" placeholder="From person (e.g. Adam, Ruth)..." aria-label="From person" />' +
+              '<span style="color:#94a3b8;font-weight:700;">&rarr;</span>' +
+              '<input type="text" class="btl-input btl-gen-to" list="btl-gen-names" value="Jesus of Nazareth" placeholder="To person (e.g. David, Jesus)..." aria-label="To person" />' +
+              '<button type="button" class="btl-btn is-green btl-gen-go">Find Path</button>' +
+            '</div>' +
+            '<div class="btl-row" style="margin-top:6px;">' +
+              '<button type="button" class="btl-btn is-muted btl-gen-pre" data-a="Adam" data-b="Jesus of Nazareth">Adam &rarr; Jesus</button>' +
+              '<button type="button" class="btl-btn is-muted btl-gen-pre" data-a="Ruth" data-b="King David">Ruth &rarr; David</button>' +
+              '<button type="button" class="btl-btn is-muted btl-gen-pre" data-a="Abraham" data-b="Paul">Abraham &rarr; Paul</button>' +
+              '<button type="button" class="btl-btn is-muted btl-gen-pre" data-a="Moses" data-b="Aaron">Moses &rarr; Aaron</button>' +
+            '</div>' +
+            '<div class="btl-gen-result" style="margin-top:7px;"></div>' +
+          '</div>' +
+          '<div class="btl-row" style="margin-bottom:6px;">' +
+            '<select class="btl-select btl-gen-lin-sel" aria-label="Select Key Lineage">' +
+              data.lineages.map(function (l) {
+                return '<option value="' + esc(l.id) + '"' + (l.id === lin.id ? " selected" : "") + '>' + esc(l.title) + ' (' + esc(l.dateLabel) + ')</option>';
+              }).join("") +
+            '</select>' +
+          '</div>' +
+          '<div class="btl-card">' +
+            '<div style="font-size:12.5px;font-weight:700;color:#f8fafc;">' + esc(lin.title) + ' <span class="btl-badge btl-badge-chron">' + esc(lin.dateLabel) + '</span></div>' +
+            '<div class="btl-note">' + esc(lin.summary) + '</div>' +
+            '<div class="btl-ref">' + esc(lin.ref) + '</div>' +
+            lin.branches.map(function (br) {
+              return '<div style="margin-top:8px;">' +
+                '<div style="font-size:11px;font-weight:700;color:#93c5fd;text-transform:uppercase;margin-bottom:4px;">' + esc(br.label) + '</div>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:5px;">' +
+                  br.nodes.map(function (nd) {
+                    return '<div class="btl-gen-node" title="' + esc(nd.note) + '">' + esc(nd.name) + '<div style="font-size:10px;font-weight:500;color:#94a3b8;">' + esc(nd.date) + '</div></div>';
+                  }).join("") +
+                '</div>' +
+              '</div>';
+            }).join("") +
+          '</div>';
+
+        var fromInp = treesPane.querySelector(".btl-gen-from");
+        var toInp = treesPane.querySelector(".btl-gen-to");
+        var resEl = treesPane.querySelector(".btl-gen-result");
+
+        function runFind() {
+          var i1 = findPersonIdx(fromInp.value);
+          var i2 = findPersonIdx(toInp.value);
+          if (i1 < 0 || i2 < 0) {
+            resEl.innerHTML = '<div class="btl-meta" style="color:#fca5a5;">Could not find ' + esc(i1 < 0 ? fromInp.value : toInp.value) + '. Try Adam, Abraham, Ruth, King David, Mary (Mother of Jesus), Jesus of Nazareth, or Paul.</div>';
+            return;
+          }
+          var chain = bfsPath(i1, i2);
+          if (!chain) {
+            resEl.innerHTML = '<div class="btl-meta" style="color:#fcd34d;">No direct family/scriptural edge chain found between ' + esc(people[i1][1]) + ' and ' + esc(people[i2][1]) + '.</div>';
+            return;
+          }
+          var html = '<div class="btl-meta" style="margin-bottom:4px;color:#86efac;">Shortest path: <strong>' + (chain.length - 1) + ' step' + (chain.length - 1 === 1 ? "" : "s") + '</strong></div><div class="btl-gen-chain">';
+          chain.forEach(function (step, idx) {
+            if (idx > 0) {
+              html += '<span class="btl-gen-edge">&rarr; ' + esc(step.rel) + (step.ref ? ' (' + esc(step.ref) + ')' : '') + ' &rarr;</span>';
+            }
+            html += '<span class="btl-gen-node">' + esc(people[step.idx][1]) + '</span>';
+          });
+          html += '</div>';
+          resEl.innerHTML = html;
+        }
+
+        treesPane.querySelector(".btl-gen-go").addEventListener("click", runFind);
+        treesPane.querySelectorAll(".btl-gen-pre").forEach(function (b) {
+          b.addEventListener("click", function () {
+            fromInp.value = b.getAttribute("data-a");
+            toInp.value = b.getAttribute("data-b");
+            runFind();
+          });
+        });
+        treesPane.querySelector(".btl-gen-lin-sel").addEventListener("change", function (ev) {
+          activeLineage = ev.target.value;
+          renderTrees();
+        });
+        runFind();
+      }
+
+      function renderLifespans() {
+        var maxAM = 2300;
+        var floodPct = ((data.floodAM / maxAM) * 100).toFixed(2);
+        var html =
+          '<div class="btl-meta" style="margin-bottom:5px;">Scaled Genesis 5 &amp; 11 Patriarchs (Anno Mundi 0–2255 · c. 4004–1749 BC). Blue line = <strong>The Flood (AM ' + data.floodAM + ' / c. ' + data.floodBC + ' BC)</strong>. Click any bar to see who overlapped.</div>' +
+          '<div class="btl-life-wrap">';
+        data.lifespans.forEach(function (lf, idx) {
+          var leftPct = ((lf.birthAM / maxAM) * 100).toFixed(2);
+          var widthPct = Math.max(1.5, ((lf.lifespan / maxAM) * 100)).toFixed(2);
+          var barCol = lf.birthAM < data.floodAM && lf.deathAM > data.floodAM ? "#38bdf8" : (lf.birthAM < data.floodAM ? "#22c55e" : "#f59e0b");
+          html +=
+            '<div class="btl-life-row" data-lidx="' + idx + '" title="' + esc(lf.name + ": " + lf.lifespan + " yrs · " + lf.dateLabel) + '">' +
+              '<span style="font-weight:700;color:#f8fafc;">' + esc(lf.name) + '</span>' +
+              '<div class="btl-life-track">' +
+                '<div class="btl-life-bar" style="left:' + leftPct + '%;width:' + widthPct + '%;background:' + barCol + ';"></div>' +
+                '<div class="btl-life-flood" style="left:' + floodPct + '%;"></div>' +
+              '</div>' +
+              '<span style="text-align:right;color:#94a3b8;">' + lf.lifespan + 'y</span>' +
+            '</div>';
+        });
+        html += '</div><div class="btl-card btl-life-detail" style="margin-top:7px;"></div>';
+        lifePane.innerHTML = html;
+
+        var det = lifePane.querySelector(".btl-life-detail");
+        function showOverlap(idx) {
+          var lf = data.lifespans[idx];
+          var ov = data.lifespans.filter(function (o) {
+            return o.name !== lf.name && o.birthAM <= lf.deathAM && o.deathAM >= lf.birthAM;
+          }).map(function (o) {
+            var yrs = Math.min(lf.deathAM, o.deathAM) - Math.max(lf.birthAM, o.birthAM);
+            return o.name + " (" + yrs + " yrs)";
+          });
+          det.innerHTML =
+            '<div style="font-size:12.5px;font-weight:700;color:#f8fafc;">' + esc(lf.name) + ' — ' + lf.lifespan + ' years <span class="btl-badge btl-badge-chron">' + esc(lf.dateLabel) + '</span></div>' +
+            '<div class="btl-note">' + esc(lf.note) + ' (' + esc(lf.ref) + ')</div>' +
+            '<div class="btl-meta" style="margin-top:4px;"><strong>Lived at the same time as (' + ov.length + '):</strong> ' + esc(ov.join(", ")) + '</div>';
+        }
+        lifePane.querySelectorAll(".btl-life-row").forEach(function (row) {
+          row.addEventListener("click", function () {
+            showOverlap(parseInt(row.getAttribute("data-lidx"), 10));
+          });
+        });
+        showOverlap(9); // Highlight Noah by default
+      }
+
+      p.body.querySelectorAll("[data-gtab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeTab = btn.getAttribute("data-gtab");
+          p.body.querySelectorAll("[data-gtab]").forEach(function (x) { x.classList.toggle("is-active", x === btn); });
+          treesPane.style.display = activeTab === "trees" ? "" : "none";
+          lifePane.style.display = activeTab === "lifespans" ? "" : "none";
+        });
+      });
+
+      renderTrees();
+      renderLifespans();
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 4: Distance & Travel-Time Calculator
+   * ========================================================================= */
+  function openDistanceCalc() {
+    var key = "btl-distance";
+    var p = createPanel(key, "Distance & Travel-Time Calculator");
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading 1,335 Biblical places...</div>';
+
+    return fetchJson("/bible-atlas/data/gazetteer.json").then(function (gaz) {
+      p.inited = true;
+      var places = gaz.places || [];
+      var waypoints = [
+        { name: "Nazareth", lat: 32.702, lon: 35.298, dl: "c. 6 BC – AD 30" },
+        { name: "Bethlehem", lat: 31.7054, lon: 35.2024, dl: "c. 1130 BC – AD 5" }
+      ];
+      var picking = false;
+
+      var dlOpts = places.slice(0, 400).map(function (pl) { return '<option value="' + esc(pl.n) + '">'; }).join("");
+      p.body.innerHTML =
+        '<datalist id="btl-dist-places">' + dlOpts + '</datalist>' +
+        '<div class="btl-row">' +
+          '<input type="text" class="btl-input btl-dist-add-inp" list="btl-dist-places" placeholder="Add Biblical place (e.g. Jerusalem, Jericho, Damascus)..." aria-label="Add Biblical place" />' +
+          '<button type="button" class="btl-btn is-green btl-dist-add-btn">Add Stop</button>' +
+        '</div>' +
+        '<div class="btl-row">' +
+          '<button type="button" class="btl-btn btl-dist-pick">Pick on Globe</button>' +
+          '<button type="button" class="btl-btn is-muted btl-dist-pre" data-r="naz-beth">Nazareth &rarr; Bethlehem</button>' +
+          '<button type="button" class="btl-btn is-muted btl-dist-pre" data-r="jer-dam">Jerusalem &rarr; Damascus</button>' +
+          '<button type="button" class="btl-btn is-muted btl-dist-clear">Clear</button>' +
+        '</div>' +
+        '<div class="btl-card btl-dist-stops"></div>' +
+        '<div class="btl-dist-grid btl-dist-stats"></div>' +
+        '<div class="btl-credit">Data: OpenBible.info Geocoding (CC BY 4.0) · Ancient road factor 1.22×</div>';
+
+      var inp = p.body.querySelector(".btl-dist-add-inp");
+      var pickBtn = p.body.querySelector(".btl-dist-pick");
+      var stopsEl = p.body.querySelector(".btl-dist-stops");
+      var statsEl = p.body.querySelector(".btl-dist-stats");
+
+      function renderRoute(shouldFly) {
+        clearToolEntities(key);
+        var totalKm = 0;
+        var flat = [];
+        for (var i = 0; i < waypoints.length; i++) {
+          flat.push(waypoints[i].lon, waypoints[i].lat);
+          if (i > 0) {
+            totalKm += haversineKm(waypoints[i - 1].lat, waypoints[i - 1].lon, waypoints[i].lat, waypoints[i].lon);
+          }
+        }
+        var totalMi = totalKm * 0.621371;
+        var roadKm = totalKm * 1.22;
+        var roadMi = totalMi * 1.22;
+
+        if (viewerRef && root.Cesium && waypoints.length) {
+          var Cesium = root.Cesium;
+          if (flat.length >= 4) {
+            addToolEntity(key, {
+              polyline: {
+                positions: Cesium.Cartesian3.fromDegreesArray(flat),
+                width: 4,
+                clampToGround: true,
+                material: Cesium.Color.fromCssColorString("#f59e0b").withAlpha(0.95)
+              }
+            });
+          }
+          waypoints.forEach(function (w, idx) {
+            addToolEntity(key, {
+              position: Cesium.Cartesian3.fromDegrees(w.lon, w.lat),
+              point: { pixelSize: 11, color: Cesium.Color.fromCssColorString("#22c55e"), outlineColor: Cesium.Color.WHITE, outlineWidth: 2 },
+              label: {
+                text: (idx + 1) + ". " + w.name,
+                font: "bold 12px sans-serif",
+                fillColor: Cesium.Color.WHITE,
+                outlineColor: Cesium.Color.BLACK,
+                outlineWidth: 3,
+                style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+                pixelOffset: new Cesium.Cartesian2(0, -15)
+              }
+            });
+          });
+          if (shouldFly) flyToBounds(waypoints, 180000);
+        }
+
+        stopsEl.innerHTML = waypoints.length
+          ? '<div style="font-size:11.5px;font-weight:700;color:#93c5fd;margin-bottom:4px;">Route Waypoints (' + waypoints.length + ')</div>' +
+            waypoints.map(function (w, idx) {
+              return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:2px 0;">' +
+                '<span><strong>' + (idx + 1) + '. ' + esc(w.name) + '</strong> <span style="color:#94a3b8;">(' + w.lat.toFixed(3) + ', ' + w.lon.toFixed(3) + (w.dl ? ' · ' + esc(w.dl) : '') + ')</span></span>' +
+                '<button type="button" class="btl-btn is-muted" style="padding:2px 6px;font-size:10.5px;" data-rm="' + idx + '">&times;</button>' +
+              '</div>';
+            }).join("")
+          : '<div class="btl-meta">Add 2+ Biblical places or click "Pick on Globe" to measure distance &amp; travel time.</div>';
+
+        stopsEl.querySelectorAll("[data-rm]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            waypoints.splice(parseInt(b.getAttribute("data-rm"), 10), 1);
+            renderRoute(false);
+          });
+        });
+
+        function days(mi, rate) {
+          if (mi <= 0) return "0 days";
+          var d = mi / rate;
+          return d < 1 ? (d * 10).toFixed(1) + " hrs" : d.toFixed(1) + " days";
+        }
+
+        statsEl.innerHTML =
+          '<div class="btl-stat-box"><div class="btl-stat-label">Straight-Line Distance</div><div class="btl-stat-val">' + totalMi.toFixed(1) + ' mi</div><div class="btl-stat-sub">' + totalKm.toFixed(1) + ' km (geodesic)</div></div>' +
+          '<div class="btl-stat-box"><div class="btl-stat-label">Est. Ancient Road</div><div class="btl-stat-val">' + roadMi.toFixed(1) + ' mi</div><div class="btl-stat-sub">' + roadKm.toFixed(1) + ' km (1.22× terrain)</div></div>' +
+          '<div class="btl-stat-box"><div class="btl-stat-label">On Foot (~18 mi/day)</div><div class="btl-stat-val">' + days(roadMi, 18) + '</div><div class="btl-stat-sub">Pilgrim / traveler pace</div></div>' +
+          '<div class="btl-stat-box"><div class="btl-stat-label">Donkey / Caravan (~14 mi/day)</div><div class="btl-stat-val">' + days(roadMi, 14) + '</div><div class="btl-stat-sub">Family / pack caravan</div></div>' +
+          '<div class="btl-stat-box"><div class="btl-stat-label">Mounted / Chariot (~35 mi/day)</div><div class="btl-stat-val">' + days(roadMi, 35) + '</div><div class="btl-stat-sub">Royal courier / cavalry</div></div>' +
+          '<div class="btl-stat-box"><div class="btl-stat-label">Ancient Ship (~75 mi/day)</div><div class="btl-stat-val">' + days(totalMi, 75) + '</div><div class="btl-stat-sub">Mediterranean sailing avg</div></div>';
+      }
+
+      p.body.querySelector(".btl-dist-add-btn").addEventListener("click", function () {
+        var q = (inp.value || "").trim().toLowerCase();
+        if (!q) return;
+        var hit = places.find(function (pl) { return pl.n.toLowerCase() === q; }) ||
+                  places.find(function (pl) { return (pl.mn || "").toLowerCase() === q; }) ||
+                  places.find(function (pl) { return pl.n.toLowerCase().indexOf(q) !== -1; });
+        if (!hit) return;
+        waypoints.push({ name: hit.n, lat: hit.la, lon: hit.lo, dl: hit.dl || "" });
+        inp.value = "";
+        renderRoute(true);
+      });
+
+      pickBtn.addEventListener("click", function () {
+        picking = !picking;
+        pickBtn.classList.toggle("is-active", picking);
+        pickBtn.textContent = picking ? "Picking on Globe (Click Map)..." : "Pick on Globe";
+        if (picking) {
+          setGlobePickMode(key, function (lat, lon) {
+            waypoints.push({ name: "Globe Pt " + (waypoints.length + 1), lat: lat, lon: lon, dl: "Custom point" });
+            renderRoute(false);
+          });
+        } else {
+          setGlobePickMode(null, null);
+        }
+      });
+
+      p.body.querySelectorAll(".btl-dist-pre").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var r = b.getAttribute("data-r");
+          if (r === "naz-beth") {
+            waypoints = [
+              { name: "Nazareth", lat: 32.702, lon: 35.298, dl: "c. 6 BC – AD 30" },
+              { name: "Bethlehem", lat: 31.7054, lon: 35.2024, dl: "c. 1130 BC – AD 5" }
+            ];
+          } else {
+            waypoints = [
+              { name: "Jerusalem", lat: 31.7767, lon: 35.2345, dl: "c. 1000 BC – AD 70" },
+              { name: "Damascus", lat: 33.5138, lon: 36.2765, dl: "c. 2000 BC – AD 37" }
+            ];
+          }
+          renderRoute(true);
+        });
+      });
+
+      p.body.querySelector(".btl-dist-clear").addEventListener("click", function () {
+        waypoints = [];
+        renderRoute(false);
+      });
+
+      renderRoute(true);
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 5: 3D Elevation Cross-Section Profile
+   * ========================================================================= */
+  // Anchored real-world Levant/Biblical elevations (meters above/below sea level)
+  var ELEV_ANCHORS = [
+    { name: "Dead Sea", lat: 31.50, lon: 35.48, m: -430 },
+    { name: "Dead Sea North", lat: 31.74, lon: 35.50, m: -430 },
+    { name: "Jericho", lat: 31.871, lon: 35.444, m: -258 },
+    { name: "Jordan Valley Mid", lat: 32.25, lon: 35.55, m: -310 },
+    { name: "Beth-shan Valley", lat: 32.50, lon: 35.50, m: -120 },
+    { name: "Sea of Galilee", lat: 32.82, lon: 35.58, m: -214 },
+    { name: "Capernaum", lat: 32.88, lon: 35.575, m: -205 },
+    { name: "Hula Valley", lat: 33.10, lon: 35.61, m: 70 },
+    { name: "Dan", lat: 33.249, lon: 35.652, m: 200 },
+    { name: "Mount Hermon", lat: 33.416, lon: 35.857, m: 2814 },
+    { name: "Mount Hermon Slope", lat: 33.33, lon: 35.75, m: 1350 },
+    { name: "Jerusalem", lat: 31.7767, lon: 35.2345, m: 754 },
+    { name: "Mount of Olives", lat: 31.7788, lon: 35.2452, m: 826 },
+    { name: "Ma'ale Adumim Pass", lat: 31.815, lon: 35.33, m: 320 },
+    { name: "Bethlehem", lat: 31.7054, lon: 35.2024, m: 775 },
+    { name: "Hebron", lat: 31.5326, lon: 35.0998, m: 930 },
+    { name: "Beersheba", lat: 31.252, lon: 34.791, m: 280 },
+    { name: "Bethel", lat: 31.9306, lon: 35.2219, m: 880 },
+    { name: "Shiloh", lat: 32.0556, lon: 35.2897, m: 715 },
+    { name: "Shechem / Mt. Gerizim", lat: 32.2139, lon: 35.2819, m: 680 },
+    { name: "Samaria", lat: 32.2764, lon: 35.1956, m: 430 },
+    { name: "Jezreel Valley", lat: 32.60, lon: 35.25, m: 65 },
+    { name: "Nazareth", lat: 32.702, lon: 35.298, m: 347 },
+    { name: "Mount Tabor", lat: 32.687, lon: 35.390, m: 575 },
+    { name: "Mount Carmel", lat: 32.74, lon: 35.03, m: 546 },
+    { name: "Safed / Upper Galilee", lat: 32.965, lon: 35.496, m: 850 },
+    { name: "Caesarea Maritima", lat: 32.500, lon: 34.890, m: 5 },
+    { name: "Joppa / Med Coast", lat: 32.054, lon: 34.752, m: 12 },
+    { name: "Mediterranean Coast (Ashdod)", lat: 31.80, lon: 34.64, m: 0 },
+    { name: "Mediterranean Sea", lat: 31.78, lon: 34.45, m: 0 },
+    { name: "Shephelah Foothills", lat: 31.75, lon: 34.96, m: 290 },
+    { name: "Latrun / Emmaus", lat: 31.838, lon: 34.980, m: 260 },
+    { name: "Mount Nebo", lat: 31.768, lon: 35.725, m: 817 },
+    { name: "Amman (Rabbah)", lat: 31.954, lon: 35.934, m: 800 },
+    { name: "Damascus", lat: 33.513, lon: 36.276, m: 680 },
+    { name: "Mount Sinai", lat: 28.539, lon: 33.975, m: 2285 }
+  ];
+
+  function estimateElevationM(lat, lon) {
+    // Mediterranean Sea check west of Levant coastline
+    if (lon < 34.62 && lat > 31.2 && lat < 33.5) return 0;
+    var num = 0, den = 0;
+    for (var i = 0; i < ELEV_ANCHORS.length; i++) {
+      var a = ELEV_ANCHORS[i];
+      var d = haversineKm(lat, lon, a.lat, a.lon);
+      if (d < 0.8) return a.m;
+      var w = 1 / Math.pow(d, 2.35);
+      num += w * a.m;
+      den += w;
+    }
+    return Math.round(den > 0 ? num / den : 120);
+  }
+
+  var ELEV_PRESETS = [
+    { id: "jericho-jerusalem", name: "Jericho to Jerusalem", dateLabel: "Luke 10:30 · c. AD 29",
+      pts: [{ name: "Jericho (-258 m)", lat: 31.871, lon: 35.444 }, { name: "Ma'ale Adumim", lat: 31.815, lon: 35.33 }, { name: "Mount of Olives", lat: 31.7788, lon: 35.2452 }, { name: "Jerusalem (+754 m)", lat: 31.7767, lon: 35.2345 }] },
+    { id: "med-deadsea", name: "Mediterranean Sea to Dead Sea", dateLabel: "Cross-Section of Judea",
+      pts: [{ name: "Mediterranean (0 m)", lat: 31.78, lon: 34.63 }, { name: "Shephelah", lat: 31.76, lon: 34.96 }, { name: "Jerusalem (+754 m)", lat: 31.7767, lon: 35.2345 }, { name: "Dead Sea (-430 m)", lat: 31.74, lon: 35.50 }] },
+    { id: "nazareth-jerusalem", name: "Nazareth to Jerusalem", dateLabel: "Luke 2:41 · Pilgrim Route",
+      pts: [{ name: "Nazareth (+347 m)", lat: 32.702, lon: 35.298 }, { name: "Jezreel Valley", lat: 32.60, lon: 35.25 }, { name: "Shechem", lat: 32.2139, lon: 35.2819 }, { name: "Bethel", lat: 31.9306, lon: 35.2219 }, { name: "Jerusalem (+754 m)", lat: 31.7767, lon: 35.2345 }] },
+    { id: "hermon-galilee", name: "Mount Hermon to Sea of Galilee", dateLabel: "Jordan River Headwaters",
+      pts: [{ name: "Mt. Hermon (+2,814 m)", lat: 33.416, lon: 35.857 }, { name: "Dan", lat: 33.249, lon: 35.652 }, { name: "Hula Valley", lat: 33.10, lon: 35.61 }, { name: "Sea of Galilee (-214 m)", lat: 32.82, lon: 35.58 }] },
+    { id: "caesarea-jerusalem", name: "Caesarea to Jerusalem", dateLabel: "Acts 21:8–15 · c. AD 57",
+      pts: [{ name: "Caesarea (+5 m)", lat: 32.500, lon: 34.890 }, { name: "Joppa Plain", lat: 32.054, lon: 34.80 }, { name: "Emmaus Pass", lat: 31.838, lon: 34.980 }, { name: "Jerusalem (+754 m)", lat: 31.7767, lon: 35.2345 }] }
+  ];
+
+  function openElevationProfile() {
+    var key = "btl-elevation";
+    var p = createPanel(key, "3D Elevation Cross-Section Profile", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.inited = true;
+
+    var customPts = [];
+    var picking = false;
+    var hoverEntity = null;
+
+    p.body.innerHTML =
+      '<div class="btl-row">' +
+        '<select class="btl-select btl-elev-sel" aria-label="Select Biblical Elevation Preset">' +
+          ELEV_PRESETS.map(function (pr) { return '<option value="' + esc(pr.id) + '">' + esc(pr.name) + ' (' + esc(pr.dateLabel) + ')</option>'; }).join("") +
+        '</select>' +
+        '<button type="button" class="btl-btn btl-elev-pick">Click 2+ Points on Globe</button>' +
+      '</div>' +
+      '<div class="btl-elev-svg-wrap"><svg class="btl-elev-svg" viewBox="0 0 620 195" preserveAspectRatio="none"></svg></div>' +
+      '<div class="btl-meta btl-elev-hover">Hover over the chart to track elevation along the 3D globe path.</div>' +
+      '<div class="btl-dist-grid btl-elev-stats"></div>' +
+      '<div class="btl-credit">Levant &amp; Biblical Terrain Elevation Model (Dead Sea −430 m to Mt. Hermon +2,814 m)</div>';
+
+    var sel = p.body.querySelector(".btl-elev-sel");
+    var pickBtn = p.body.querySelector(".btl-elev-pick");
+    var svg = p.body.querySelector(".btl-elev-svg");
+    var hoverEl = p.body.querySelector(".btl-elev-hover");
+    var statsEl = p.body.querySelector(".btl-elev-stats");
+
+    function samplePath(pts) {
+      var samples = [];
+      var totalKm = 0;
+      var stepsPerSeg = Math.max(12, Math.floor(60 / Math.max(1, pts.length - 1)));
+      for (var s = 0; s < pts.length - 1; s++) {
+        var a = pts[s], b = pts[s + 1];
+        var segKm = haversineKm(a.lat, a.lon, b.lat, b.lon);
+        for (var k = 0; k <= stepsPerSeg; k++) {
+          if (s > 0 && k === 0) continue;
+          var t = k / stepsPerSeg;
+          var lat = a.lat + (b.lat - a.lat) * t;
+          var lon = a.lon + (b.lon - a.lon) * t;
+          var distKm = totalKm + segKm * t;
+          samples.push({ lat: lat, lon: lon, distKm: distKm, elevM: estimateElevationM(lat, lon) });
+        }
+        totalKm += segKm;
+      }
+      return { samples: samples, totalKm: totalKm };
+    }
+
+    function renderProfile(pts, labelTitle, shouldFly) {
+      if (!pts || pts.length < 2) return;
+      clearToolEntities(key);
+      hoverEntity = null;
+      var prof = samplePath(pts);
+      var samples = prof.samples;
+      var totalKm = prof.totalKm;
+      var totalMi = totalKm * 0.621371;
+
+      var minM = Infinity, maxM = -Infinity, ascent = 0, descent = 0;
+      samples.forEach(function (sp, idx) {
+        if (sp.elevM < minM) minM = sp.elevM;
+        if (sp.elevM > maxM) maxM = sp.elevM;
+        if (idx > 0) {
+          var diff = sp.elevM - samples[idx - 1].elevM;
+          if (diff > 0) ascent += diff; else descent += Math.abs(diff);
+        }
+      });
+
+      // Draw 3D globe line & endpoints
+      if (viewerRef && root.Cesium) {
+        var Cesium = root.Cesium;
+        var flat = [];
+        pts.forEach(function (pt) { flat.push(pt.lon, pt.lat); });
+        addToolEntity(key, {
+          polyline: {
+            positions: Cesium.Cartesian3.fromDegreesArray(flat),
+            width: 4,
+            clampToGround: true,
+            material: Cesium.Color.fromCssColorString("#10b981").withAlpha(0.95)
+          }
+        });
+        [pts[0], pts[pts.length - 1]].forEach(function (ep, idx) {
+          addToolEntity(key, {
+            position: Cesium.Cartesian3.fromDegrees(ep.lon, ep.lat),
+            point: { pixelSize: 11, color: Cesium.Color.fromCssColorString(idx === 0 ? "#38bdf8" : "#22c55e"), outlineColor: Cesium.Color.WHITE, outlineWidth: 2 },
+            label: {
+              text: ep.name || (idx === 0 ? "Start" : "End"),
+              font: "bold 12px sans-serif",
+              fillColor: Cesium.Color.WHITE,
+              outlineColor: Cesium.Color.BLACK,
+              outlineWidth: 3,
+              style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+              pixelOffset: new Cesium.Cartesian2(0, -15)
+            }
+          });
+        });
+        if (shouldFly) flyToBounds(pts, 120000);
+      }
+
+      // Render SVG Cross-Section
+      var W = 620, H = 195, padL = 48, padR = 14, padT = 16, padB = 26;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var lo = Math.min(minM, 0) - 80;
+      var hi = Math.max(maxM, 100) + 80;
+      function xOf(dkm) { return padL + (dkm / Math.max(0.01, totalKm)) * plotW; }
+      function yOf(m) { return padT + (1 - (m - lo) / (hi - lo)) * plotH; }
+
+      var polyPts = samples.map(function (sp) { return xOf(sp.distKm).toFixed(1) + "," + yOf(sp.elevM).toFixed(1); });
+      var areaPath = "M " + xOf(0).toFixed(1) + "," + (padT + plotH) + " L " + polyPts.join(" L ") + " L " + xOf(totalKm).toFixed(1) + "," + (padT + plotH) + " Z";
+      var linePath = "M " + polyPts.join(" L ");
+      var seaY = yOf(0).toFixed(1);
+
+      svg.innerHTML =
+        '<defs><linearGradient id="btlElevGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#10b981" stop-opacity="0.55"/>' +
+          '<stop offset="100%" stop-color="#0f172a" stop-opacity="0.1"/>' +
+        '</linearGradient></defs>' +
+        '<line x1="' + padL + '" y1="' + seaY + '" x2="' + (W - padR) + '" y2="' + seaY + '" stroke="#38bdf8" stroke-dasharray="5,4" stroke-width="1.3"/>' +
+        '<text x="' + (padL + 4) + '" y="' + (parseFloat(seaY) - 4) + '" fill="#7dd3fc" font-size="10">Sea Level (0 m / 0 ft)</text>' +
+        '<path d="' + areaPath + '" fill="url(#btlElevGrad)"/>' +
+        '<path d="' + linePath + '" fill="none" stroke="#34d399" stroke-width="2.5"/>' +
+        '<text x="4" y="' + (padT + 8) + '" fill="#cbd5e1" font-size="10">' + Math.round(maxM) + ' m</text>' +
+        '<text x="4" y="' + (padT + plotH) + '" fill="#cbd5e1" font-size="10">' + Math.round(minM) + ' m</text>' +
+        '<text x="' + padL + '" y="' + (H - 6) + '" fill="#94a3b8" font-size="10">' + esc(pts[0].name || "Start") + '</text>' +
+        '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#94a3b8" font-size="10">' + esc(pts[pts.length - 1].name || "End") + ' (' + totalMi.toFixed(1) + ' mi)</text>' +
+        '<circle class="btl-elev-dot" cx="-10" cy="-10" r="5" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>';
+
+      var dot = svg.querySelector(".btl-elev-dot");
+      svg.onmousemove = function (ev) {
+        var rect = svg.getBoundingClientRect();
+        var relX = ((ev.clientX - rect.left) / rect.width) * W;
+        var ratio = Math.max(0, Math.min(1, (relX - padL) / plotW));
+        var idx = Math.min(samples.length - 1, Math.round(ratio * (samples.length - 1)));
+        var sp = samples[idx];
+        dot.setAttribute("cx", xOf(sp.distKm).toFixed(1));
+        dot.setAttribute("cy", yOf(sp.elevM).toFixed(1));
+        var ft = Math.round(sp.elevM * 3.28084);
+        hoverEl.innerHTML = '<strong>' + esc(labelTitle) + ':</strong> ' + (sp.distKm * 0.621371).toFixed(1) + ' mi (' + sp.distKm.toFixed(1) + ' km) · Elevation: <strong style="color:#34d399;">' + sp.elevM + ' m (' + ft + ' ft)</strong>';
+        if (viewerRef && root.Cesium) {
+          var Cesium = root.Cesium;
+          var pos = Cesium.Cartesian3.fromDegrees(sp.lon, sp.lat);
+          if (!hoverEntity) {
+            hoverEntity = addToolEntity(key, {
+              position: pos,
+              point: { pixelSize: 13, color: Cesium.Color.GOLD, outlineColor: Cesium.Color.BLACK, outlineWidth: 2 }
+            });
+          } else {
+            hoverEntity.position = pos;
+          }
+        }
+      };
+
+      statsEl.innerHTML =
+        '<div class="btl-stat-box"><div class="btl-stat-label">Total Distance</div><div class="btl-stat-val">' + totalMi.toFixed(1) + ' mi</div><div class="btl-stat-sub">' + totalKm.toFixed(1) + ' km</div></div>' +
+        '<div class="btl-stat-box"><div class="btl-stat-label">Elevation Range</div><div class="btl-stat-val">' + minM + ' m to ' + maxM + ' m</div><div class="btl-stat-sub">' + Math.round(minM * 3.28084) + ' ft to ' + Math.round(maxM * 3.28084) + ' ft</div></div>' +
+        '<div class="btl-stat-box"><div class="btl-stat-label">Total Ascent</div><div class="btl-stat-val">+' + Math.round(ascent) + ' m</div><div class="btl-stat-sub">+' + Math.round(ascent * 3.28084) + ' ft climb</div></div>' +
+        '<div class="btl-stat-box"><div class="btl-stat-label">Total Descent</div><div class="btl-stat-val">−' + Math.round(descent) + ' m</div><div class="btl-stat-sub">−' + Math.round(descent * 3.28084) + ' ft drop</div></div>';
+    }
+
+    sel.addEventListener("change", function () {
+      var pr = ELEV_PRESETS.find(function (x) { return x.id === sel.value; }) || ELEV_PRESETS[0];
+      renderProfile(pr.pts, pr.name, true);
+    });
+
+    pickBtn.addEventListener("click", function () {
+      picking = !picking;
+      pickBtn.classList.toggle("is-active", picking);
+      pickBtn.textContent = picking ? "Click 2+ Points on Globe (Active)..." : "Click 2+ Points on Globe";
+      if (picking) {
+        customPts = [];
+        setGlobePickMode(key, function (lat, lon) {
+          customPts.push({ name: "Pt " + (customPts.length + 1), lat: lat, lon: lon });
+          if (customPts.length >= 2) renderProfile(customPts, "Custom Globe Profile", false);
+        });
+      } else {
+        setGlobePickMode(null, null);
+      }
+    });
+
+    renderProfile(ELEV_PRESETS[0].pts, ELEV_PRESETS[0].name, true);
+    return Promise.resolve();
+  }
+
+  /* =========================================================================
+   * TOOL 6: Smart Search (Verse, Topic, Ancient/Modern Names & Nearby 30 km)
+   * ========================================================================= */
+  function openSmartSearch() {
+    var key = "btl-smart-search";
+    var p = createPanel(key, "Smart Search · Verse, Topic, Modern & 30 km", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Indexing 1,335 places, 8,742 verses &amp; events...</div>';
+
+    return Promise.all([
+      fetchJson("/bible-atlas/data/gazetteer.json"),
+      fetchJson("/bible-atlas/data/events.json"),
+      fetchJson("/bible-atlas/data/journeys.json")
+    ]).then(function (all) {
+      p.inited = true;
+      var gaz = all[0];
+      var evData = all[1];
+      var jrnData = all[2];
+      var books = gaz.books || [];
+      var places = gaz.places || [];
+
+      function expandVerse(vr) {
+        var parts = String(vr).split(":");
+        var b = books[parseInt(parts[0], 10)];
+        return (b ? b[1] : "Book") + " " + parts[1] + ":" + parts[2];
+      }
+
+      // Build unified search index
+      var records = [];
+      places.forEach(function (pl) {
+        var vList = (pl.v || []).map(expandVerse);
+        records.push({
+          kind: "Place",
+          name: pl.n,
+          modern: pl.mn || "",
+          alts: pl.an || [],
+          lat: pl.la,
+          lon: pl.lo,
+          conf: pl.c || "Known",
+          score: pl.s || 0,
+          dl: pl.dl || "Biblical Era",
+          type: pl.t || "site",
+          verses: vList,
+          vc: pl.vc || vList.length,
+          search: (pl.n + " " + (pl.mn || "") + " " + (pl.an || []).join(" ") + " " + (pl.t || "") + " " + vList.slice(0, 40).join(" ")).toLowerCase()
+        });
+      });
+
+      Object.keys(evData.layers || {}).forEach(function (lk) {
+        var lay = evData.layers[lk];
+        (lay.pins || []).forEach(function (pin) {
+          records.push({
+            kind: "Event",
+            name: pin.name,
+            modern: pin.place || "",
+            alts: [],
+            lat: pin.lat,
+            lon: pin.lon,
+            conf: "Known",
+            dl: pin.dateLabel || "Biblical Era",
+            type: lay.name || "Biblical Event",
+            ref: pin.ref || "",
+            desc: pin.desc || "",
+            verses: pin.ref ? [pin.ref] : [],
+            vc: 1,
+            search: (pin.name + " " + (pin.place || "") + " " + (pin.ref || "") + " " + (pin.desc || "") + " " + (lay.name || "")).toLowerCase()
+          });
+        });
+      });
+
+      Object.keys(jrnData.journeys || {}).forEach(function (jk) {
+        var j = jrnData.journeys[jk];
+        (j.stops || []).forEach(function (st) {
+          records.push({
+            kind: "Journey Stop",
+            name: st.name,
+            modern: j.name || "",
+            alts: [],
+            lat: st.lat,
+            lon: st.lon,
+            conf: "Known",
+            dl: st.dateLabel || "Biblical Era",
+            type: j.name || "Journey",
+            ref: st.ref || "",
+            desc: st.desc || "",
+            verses: st.ref ? [st.ref] : [],
+            vc: 1,
+            search: (st.name + " " + (st.ref || "") + " " + (st.desc || "") + " " + (j.name || "")).toLowerCase()
+          });
+        });
+      });
+
+      p.body.innerHTML =
+        '<div class="btl-row">' +
+          '<input type="search" class="btl-input btl-ss-inp" placeholder="Search place, modern name (Tell Balata), verse (Acts 17), or topic (covenant, parable)..." aria-label="Smart Bible Search" />' +
+        '</div>' +
+        '<div class="btl-row">' +
+          '<button type="button" class="btl-btn is-muted btl-ss-chip" data-q="Tell Balata">Tell Balata (Shechem)</button>' +
+          '<button type="button" class="btl-btn is-muted btl-ss-chip" data-q="Acts 17">Acts 17</button>' +
+          '<button type="button" class="btl-btn is-muted btl-ss-chip" data-q="John 4">John 4</button>' +
+          '<button type="button" class="btl-btn is-muted btl-ss-chip" data-q="covenant">covenant</button>' +
+          '<button type="button" class="btl-btn is-muted btl-ss-chip" data-q="parable">parable</button>' +
+        '</div>' +
+        '<div class="btl-meta btl-ss-count"></div>' +
+        '<div class="btl-scroll-list btl-ss-results"></div>' +
+        '<div class="btl-card btl-ss-selected" style="display:none;"></div>' +
+        '<div class="btl-credit">Data: OpenBible.info Geocoding (CC BY 4.0) · Theographic (CC BY-SA 4.0) · BibleData (CC BY 4.0)</div>';
+
+      var inp = p.body.querySelector(".btl-ss-inp");
+      var countEl = p.body.querySelector(".btl-ss-count");
+      var resEl = p.body.querySelector(".btl-ss-results");
+      var selEl = p.body.querySelector(".btl-ss-selected");
+
+      function confBadge(c) {
+        if (c === "Known") return "btl-badge-known";
+        if (c === "Probable") return "btl-badge-probable";
+        return "btl-badge-debated";
+      }
+
+      function selectRecord(rec) {
+        clearToolEntities(key);
+        if (viewerRef && root.Cesium) {
+          var Cesium = root.Cesium;
+          addToolEntity(key, {
+            position: Cesium.Cartesian3.fromDegrees(rec.lon, rec.lat),
+            point: { pixelSize: 14, color: Cesium.Color.fromCssColorString("#06b6d4"), outlineColor: Cesium.Color.WHITE, outlineWidth: 2 },
+            label: {
+              text: rec.name + " (" + rec.dl + ")",
+              font: "bold 12px sans-serif",
+              fillColor: Cesium.Color.WHITE,
+              outlineColor: Cesium.Color.BLACK,
+              outlineWidth: 3,
+              style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+              pixelOffset: new Cesium.Cartesian2(0, -16)
+            }
+          });
+          flyTo(rec.lat, rec.lon, 110000);
+        }
+
+        // Compute Nearby Biblical Places within 30 km
+        var nearby = [];
+        places.forEach(function (pl) {
+          if (pl.n === rec.name && Math.abs(pl.la - rec.lat) < 0.001) return;
+          var d = haversineKm(rec.lat, rec.lon, pl.la, pl.lo);
+          if (d <= 30) nearby.push({ pl: pl, km: d });
+        });
+        nearby.sort(function (a, b) { return a.km - b.km; });
+
+        selEl.style.display = "";
+        selEl.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<strong style="font-size:13px;color:#f8fafc;">' + esc(rec.name) + '</strong>' +
+            '<span class="btl-badge ' + confBadge(rec.conf) + '">' + esc(rec.conf) + (rec.score ? " · " + rec.score : "") + '</span>' +
+          '</div>' +
+          '<div class="btl-meta">' + esc(rec.dl) + ' · ' + esc(rec.kind) + ' (' + esc(rec.type) + ')' + (rec.modern ? ' · <strong>Modern:</strong> ' + esc(rec.modern) : '') + '</div>' +
+          (rec.alts && rec.alts.length ? '<div class="btl-meta"><strong>Alternate Spellings:</strong> ' + esc(rec.alts.join(", ")) + '</div>' : '') +
+          (rec.desc ? '<div class="btl-note">' + esc(rec.desc) + '</div>' : '') +
+          (rec.verses && rec.verses.length ? '<div class="btl-ref">Scripture (' + rec.vc + '): ' + esc(rec.verses.slice(0, 8).join(", ")) + (rec.vc > 8 ? " (+" + (rec.vc - 8) + " more)" : "") + '</div>' : '') +
+          '<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.2);">' +
+            '<div style="font-size:11.5px;font-weight:700;color:#86efac;margin-bottom:4px;">Nearby Biblical Places (within 30 km · ' + nearby.length + ' found)</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:5px;max-height:92px;overflow-y:auto;">' +
+              (nearby.length ? nearby.slice(0, 20).map(function (nb, idx) {
+                return '<button type="button" class="btl-btn is-muted btl-ss-nb" data-nb="' + idx + '" style="font-size:11px;padding:3px 7px;">' + esc(nb.pl.n) + ' · ' + nb.km.toFixed(1) + ' km (' + (nb.km * 0.621371).toFixed(1) + ' mi)</button>';
+              }).join("") : '<span class="btl-meta">No other cataloged Biblical places within 30 km.</span>') +
+            '</div>' +
+          '</div>';
+
+        selEl.querySelectorAll(".btl-ss-nb").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var nb = nearby[parseInt(b.getAttribute("data-nb"), 10)];
+            if (!nb) return;
+            var hit = records.find(function (r) { return r.kind === "Place" && r.name === nb.pl.n; });
+            if (hit) selectRecord(hit);
+          });
+        });
+      }
+
+      function runSearch() {
+        var q = (inp.value || "").trim().toLowerCase();
+        var hits = q ? records.filter(function (r) { return r.search.indexOf(q) !== -1; }) : records.slice(0, 25);
+        countEl.textContent = hits.length + " matching result" + (hits.length === 1 ? "" : "s") + (q ? ' for "' + inp.value.trim() + '"' : " (showing top 25 of " + records.length + ")");
+        resEl.innerHTML = hits.slice(0, 40).map(function (r, idx) {
+          return '<button type="button" class="btl-card btl-card-btn btl-ss-hit" data-h="' + idx + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+              '<strong style="font-size:12.5px;color:#f8fafc;">' + esc(r.name) + '</strong>' +
+              '<span class="btl-badge ' + confBadge(r.conf) + '">' + esc(r.kind) + ' · ' + esc(r.conf) + '</span>' +
+            '</div>' +
+            '<div class="btl-meta">' + esc(r.dl) + (r.modern ? ' · Modern: ' + esc(r.modern) : '') + '</div>' +
+            (r.verses && r.verses.length ? '<div class="btl-ref">' + esc(r.verses.slice(0, 4).join(", ")) + '</div>' : '') +
+          '</button>';
+        }).join("");
+        resEl.querySelectorAll(".btl-ss-hit").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectRecord(hits[parseInt(btn.getAttribute("data-h"), 10)]);
+          });
+        });
+      }
+
+      inp.addEventListener("input", runSearch);
+      p.body.querySelectorAll(".btl-ss-chip").forEach(function (b) {
+        b.addEventListener("click", function () {
+          inp.value = b.getAttribute("data-q");
+          runSearch();
+        });
+      });
+
+      runSearch();
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 7: Guided Study & Kids Story Mode
+   * ========================================================================= */
+  var gsTimer = null;
+  function openGuidedStories() {
+    var key = "btl-guided-stories";
+    var p = createPanel(key, "Guided Study & Kids Story Mode");
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading interactive Bible tours...</div>';
+
+    return fetchJson("/bible-tools/data/guided-stories.json").then(function (data) {
+      p.inited = true;
+      var tourIdx = 0;
+      var stopIdx = 0;
+
+      p.body.innerHTML =
+        '<div class="btl-row">' +
+          '<select class="btl-select btl-gs-sel" aria-label="Select Guided Study or Kids Path">' +
+            data.tours.map(function (t, i) { return '<option value="' + i + '">' + esc(t.title) + '</option>'; }).join("") +
+          '</select>' +
+        '</div>' +
+        '<div class="btl-progress"><div class="btl-progress-fill btl-gs-bar" style="width:5%;"></div></div>' +
+        '<div class="btl-card btl-gs-card"></div>' +
+        '<div class="btl-row" style="justify-content:space-between;">' +
+          '<button type="button" class="btl-btn is-muted btl-gs-prev">&larr; Previous</button>' +
+          '<button type="button" class="btl-btn is-green btl-gs-play">Auto-Play</button>' +
+          '<button type="button" class="btl-btn btl-gs-next">Next &rarr;</button>' +
+        '</div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+
+      var sel = p.body.querySelector(".btl-gs-sel");
+      var bar = p.body.querySelector(".btl-gs-bar");
+      var card = p.body.querySelector(".btl-gs-card");
+      var prevBtn = p.body.querySelector(".btl-gs-prev");
+      var playBtn = p.body.querySelector(".btl-gs-play");
+      var nextBtn = p.body.querySelector(".btl-gs-next");
+
+      function stopAuto() {
+        if (gsTimer) { clearInterval(gsTimer); gsTimer = null; }
+        playBtn.textContent = "Auto-Play";
+      }
+
+      function renderStop(shouldFly) {
+        var tour = data.tours[tourIdx];
+        var stops = tour.stops;
+        var st = stops[stopIdx];
+        var pct = Math.round(((stopIdx + 1) / stops.length) * 100);
+        bar.style.width = pct + "%";
+
+        card.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<span class="btl-badge btl-badge-known">' + esc(tour.badge) + ' · Stop ' + (stopIdx + 1) + ' / ' + stops.length + '</span>' +
+            '<span class="btl-badge btl-badge-chron">' + esc(st.dateLabel) + '</span>' +
+          '</div>' +
+          '<div style="font-size:14px;font-weight:800;color:#f8fafc;margin-top:6px;">' + esc(st.name) + '</div>' +
+          '<div class="btl-meta">' + esc(st.place) + '</div>' +
+          '<div class="btl-note" style="font-size:12.5px;color:#e2e8f0;margin-top:6px;">' + esc(st.story) + '</div>' +
+          '<div class="btl-ref" style="margin-top:6px;">Scripture: ' + esc(st.ref) + '</div>';
+
+        clearToolEntities(key);
+        if (viewerRef && root.Cesium) {
+          var Cesium = root.Cesium;
+          var flat = [];
+          stops.forEach(function (x) { flat.push(x.lon, x.lat); });
+          if (flat.length >= 4) {
+            addToolEntity(key, {
+              polyline: {
+                positions: Cesium.Cartesian3.fromDegreesArray(flat),
+                width: 3,
+                clampToGround: true,
+                material: Cesium.Color.fromCssColorString(tour.color || "#22c55e").withAlpha(0.75)
+              }
+            });
+          }
+          stops.forEach(function (x, i) {
+            var isCur = i === stopIdx;
+            addToolEntity(key, {
+              position: Cesium.Cartesian3.fromDegrees(x.lon, x.lat),
+              point: {
+                pixelSize: isCur ? 15 : 8,
+                color: Cesium.Color.fromCssColorString(isCur ? "#fbbf24" : (tour.color || "#22c55e")),
+                outlineColor: Cesium.Color.WHITE,
+                outlineWidth: isCur ? 3 : 1
+              },
+              label: isCur ? {
+                text: x.name + " (" + x.dateLabel + ")",
+                font: "bold 12px sans-serif",
+                fillColor: Cesium.Color.WHITE,
+                outlineColor: Cesium.Color.BLACK,
+                outlineWidth: 3,
+                style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+                pixelOffset: new Cesium.Cartesian2(0, -18)
+              } : undefined
+            });
+          });
+          if (shouldFly) flyTo(st.lat, st.lon, 260000);
+        }
+      }
+
+      sel.addEventListener("change", function () {
+        stopAuto();
+        tourIdx = parseInt(sel.value, 10) || 0;
+        stopIdx = 0;
+        renderStop(true);
+      });
+      prevBtn.addEventListener("click", function () {
+        var len = data.tours[tourIdx].stops.length;
+        stopIdx = (stopIdx - 1 + len) % len;
+        renderStop(true);
+      });
+      nextBtn.addEventListener("click", function () {
+        var len = data.tours[tourIdx].stops.length;
+        stopIdx = (stopIdx + 1) % len;
+        renderStop(true);
+      });
+      playBtn.addEventListener("click", function () {
+        if (gsTimer) { stopAuto(); return; }
+        playBtn.textContent = "Pause";
+        gsTimer = setInterval(function () {
+          var len = data.tours[tourIdx].stops.length;
+          stopIdx = (stopIdx + 1) % len;
+          renderStop(true);
+        }, 4200);
+      });
+
+      renderStop(true);
+    });
+  }
+
+  /* =========================================================================
+   * ExtraLayers Loader Integration
+   * ========================================================================= */
+  function addLayer(Lr, s, api) {
+    viewerRef = (api && api.viewer) || root.viewer || viewerRef;
+    var key = Lr.key;
+    var prom;
+    if (key === "btl-kings-prophets") prom = openKingsProphets();
+    else if (key === "btl-parallel-timeline") prom = openParallelTimeline();
+    else if (key === "btl-genealogy") prom = openGenealogy();
+    else if (key === "btl-distance") prom = openDistanceCalc();
+    else if (key === "btl-elevation") prom = openElevationProfile();
+    else if (key === "btl-smart-search") prom = openSmartSearch();
+    else if (key === "btl-guided-stories") prom = openGuidedStories();
+    else prom = Promise.resolve();
+
+    return prom.then(function () {
+      return { toolKey: key, count: 1 };
+    });
+  }
+
+  function removeLayer(Lr) {
+    var key = Lr.key;
+    if (key === "btl-kings-prophets" && kpTimer) { clearInterval(kpTimer); kpTimer = null; }
+    if (key === "btl-guided-stories" && gsTimer) { clearInterval(gsTimer); gsTimer = null; }
+    hidePanel(key);
+  }
+
+  var loader = { add: addLayer, remove: removeLayer };
+  var registered = false;
+  function register() {
+    if (registered || !root.GsaExtraLayers || !root.GsaExtraLayers.register) return;
+    root.GsaExtraLayers.register(KIND, loader);
+    registered = true;
+  }
+  register();
+  var tries = 0;
+  var poll = setInterval(function () {
+    register();
+    if (registered || ++tries > 400) clearInterval(poll);
+  }, 25);
+  document.addEventListener("DOMContentLoaded", register);
+
+  root.GsaBibleTools = {
+    kind: KIND,
+    layers: LAYER_DEFS,
+    open: function (key) {
+      if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) {
+        root.GsaExtraLayers.setActive(key, true);
+      }
+    }
+  };
+})(window);
