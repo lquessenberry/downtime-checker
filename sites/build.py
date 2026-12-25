@@ -108,11 +108,12 @@ CRYPTID_SITES = {"globalbigfootsightings"}
 # sdr-mesh only (Will, Dec 22 2026): opening splash from the approved sdr-mesh-splash-v3 video
 # (silent, no audio track; SKIP button; sites/sdrmesh-splash/). The same MP4 is also
 # copied to the site root as /sdr-mesh-splash.mp4 so it can be downloaded directly.
-SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash", "sdr-mesh": "sdrmesh-splash"}
+SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash", "sdr-mesh": "sdrmesh-splash", "globalbiblehistory": "bible-splash"}
 SPLASH_NOTE = {
     "globalbigfootsightings": 'Opening splash (Will\'s video, text from his "Do You Believe?" image fading in at the end, no sound)',
     "globalsims": "Opening splash (Will\'s video, no sound)",
     "sdr-mesh": "Opening splash (approved sdr-mesh-splash-v3 video, silent, SKIP button)",
+    "globalbiblehistory": "Opening splash (Will's Global Bible History video, Sound toggle + SKIP button)",
 }
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
