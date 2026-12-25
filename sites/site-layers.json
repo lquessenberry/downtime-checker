@@ -254,6 +254,91 @@
       "group": "bible-era-6",
       "name": "World Kingdoms: AD 30 – AD 100",
       "attrs": "data-xl-toggle=bt-wk-era-6 data-xl-sub=Early Church & Revelation"
+    },
+    {
+      "group": "bible-geography",
+      "name": "All Bible Places (1,335 · Confidence)",
+      "attrs": "data-xl-toggle=ba-gazetteer data-xl-sub=Bible Atlas"
+    },
+    {
+      "group": "bible-geography",
+      "name": "Book & Chapter Map Explorer",
+      "attrs": "data-xl-toggle=ba-book-explorer data-xl-sub=Bible Atlas"
+    },
+    {
+      "group": "bible-geography",
+      "name": "Ancient OT/NT & Roman Roads",
+      "attrs": "data-xl-toggle=ba-roads data-xl-sub=Bible Atlas"
+    },
+    {
+      "group": "bible-geography",
+      "name": "Biblical Rivers, Seas & Waters",
+      "attrs": "data-xl-toggle=ba-waters data-xl-sub=Bible Atlas"
+    },
+    {
+      "group": "bible-geography",
+      "name": "Promised Land Covenant Boundaries",
+      "attrs": "data-xl-toggle=ba-land-bounds data-xl-sub=Bible Atlas"
+    },
+    {
+      "group": "bible-events",
+      "name": "Parables of Jesus",
+      "attrs": "data-xl-toggle=ba-ev-parables data-xl-sub=Events by Type"
+    },
+    {
+      "group": "bible-events",
+      "name": "Biblical Covenants",
+      "attrs": "data-xl-toggle=ba-ev-covenants data-xl-sub=Events by Type"
+    },
+    {
+      "group": "bible-events",
+      "name": "Major Prophecies",
+      "attrs": "data-xl-toggle=ba-ev-prophecies data-xl-sub=Events by Type"
+    },
+    {
+      "group": "bible-events",
+      "name": "Visions & Dreams",
+      "attrs": "data-xl-toggle=ba-ev-visions data-xl-sub=Events by Type"
+    },
+    {
+      "group": "bible-events",
+      "name": "Divine Judgments",
+      "attrs": "data-xl-toggle=ba-ev-judgments data-xl-sub=Events by Type"
+    },
+    {
+      "group": "bible-events",
+      "name": "OT Miracles & Expanded Biblical Battles",
+      "attrs": "data-xl-toggle=ba-ev-miracles-battles data-xl-sub=Events by Type"
+    },
+    {
+      "group": "bible-era-1",
+      "name": "Jacob's Flight & Return (c. 1929–1909 BC)",
+      "attrs": "data-xl-toggle=ba-jrn-jacob data-xl-sub=Patriarchs & Egypt"
+    },
+    {
+      "group": "bible-era-2",
+      "name": "42 Wilderness Stations (Numbers 33)",
+      "attrs": "data-xl-toggle=ba-jrn-stations42 data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
+      "name": "Samson & the Philistines (c. 1075–1055 BC)",
+      "attrs": "data-xl-toggle=ba-jrn-samson data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-3",
+      "name": "David Fleeing Saul (c. 1020–1010 BC)",
+      "attrs": "data-xl-toggle=ba-jrn-david-saul data-xl-sub=United Kingdom"
+    },
+    {
+      "group": "biblical-footsteps",
+      "name": "Gospel Harmony: 12 Phases of Jesus' Life",
+      "attrs": "data-xl-toggle=ba-jrn-gospel-harmony data-xl-sub=Life of Jesus"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "Peter's Ministry Journeys (c. AD 30–64)",
+      "attrs": "data-xl-toggle=ba-jrn-peter data-xl-sub=Early Church & Revelation"
     }
   ],
   "globalbigfootsightings": [
