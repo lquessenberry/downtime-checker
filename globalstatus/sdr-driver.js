@@ -84,8 +84,8 @@
   }
 
   // ------------------------------------------------------------------ HackRF
-  const HR = { SET_TRANSCEIVER_MODE: 1, SAMPLE_RATE_SET: 6, BASEBAND_FILTER_BANDWIDTH_SET: 7, BOARD_ID_READ: 14, VERSION_STRING_READ: 15, SET_FREQ: 16, AMP_ENABLE: 17, SET_LNA_GAIN: 19, SET_VGA_GAIN: 20, ANTENNA_ENABLE: 23 };
-  const MODE_OFF = 0, MODE_RX = 1;
+  const HR = { SET_TRANSCEIVER_MODE: 1, SAMPLE_RATE_SET: 6, BASEBAND_FILTER_BANDWIDTH_SET: 7, BOARD_ID_READ: 14, VERSION_STRING_READ: 15, SET_FREQ: 16, AMP_ENABLE: 17, SET_LNA_GAIN: 19, SET_VGA_GAIN: 20, SET_TXVGA_GAIN: 21, ANTENNA_ENABLE: 23 };
+  const MODE_OFF = 0, MODE_RX = 1, MODE_TX = 2;
   const HR_FILTERS = [1750000, 2500000, 3500000, 5000000, 5500000, 6000000, 7000000, 8000000, 9000000, 10000000, 12000000, 14000000, 15000000, 20000000, 24000000, 28000000];
 
   class HackRF {
@@ -111,8 +111,17 @@
       return this.dev.controlTransferOut({ requestType: "vendor", recipient: "device", request, value, index }, data).then((r) => { if (r.status !== "ok") throw new Error("HackRF request " + request + " " + r.status); });
     }
     setTransceiverMode(mode) {
-      if (mode !== MODE_OFF && mode !== MODE_RX) throw new Error("Global Status is receive only");
+      // RX / OFF always allowed. TX (2) only while the SDR Workbench TRANSMIT tab has an
+      // authorised session open (HackRF.txAllowed, set by sdr-tx.js after the safety check).
+      if (mode === MODE_TX) { if (!this.txAllowed) throw new Error("Transmit is not authorised"); }
+      else if (mode !== MODE_OFF && mode !== MODE_RX) throw new Error("Unknown transceiver mode");
       return this.vout(HR.SET_TRANSCEIVER_MODE, mode, 0);
+    }
+    // TX VGA gain 0..47 dB (HackRF vendor request 21, gain in the index, read back).
+    async setTxVgaGain(db) {
+      db = Math.max(0, Math.min(47, Math.round(db)));
+      await this.vin(HR.SET_TXVGA_GAIN, 0, db, 1);
+      this.txvga = db;
     }
     async setFrequency(hz) {
       hz = Math.round(Math.max(this.minHz, Math.min(this.maxHz, hz)));
@@ -506,9 +515,17 @@
     async close() { this.running = false; }
   }
 
+  async function connectRemote(url, opts) {
+    const Cls = (root.GsaSdrRemote && root.GsaSdrRemote.RemoteRtlTcpDriver) || root.GsaSdrDriver.RemoteRtlTcpDriver;
+    if (!Cls) throw new Error("Remote SDR bridge module is not loaded.");
+    const drv = new Cls(url, opts);
+    await drv.open();
+    return drv;
+  }
+
   root.GsaSdrDriver = {
     support, request, granted, openDevice, waitForHackrf, kindOf, friendlyError,
-    portapackSwitchUsb, portapackSwitchSerial, SimDevice,
-    FILTERS, MODE_RX, MODE_OFF,
+    portapackSwitchUsb, portapackSwitchSerial, SimDevice, connectRemote,
+    FILTERS, MODE_RX, MODE_OFF, MODE_TX,
   };
 })(window);

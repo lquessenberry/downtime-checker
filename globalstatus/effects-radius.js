@@ -1777,6 +1777,8 @@ function formatYield(kt) {
       detonate(job);
       return job;
     }
+    preloadGif();
+    getSound("blast");
     var alarm = getSound("alarm");
     // Already failed to load (for example a 404): do not wait for it.
     if (!alarm || alarm.error || alarm.networkState === 3) {

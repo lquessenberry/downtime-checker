@@ -1,0 +1,1884 @@
+{
+  "credit": "Curated Historicist Prophetic Map Data (Daniel 2, 7, 8, 11 & Revelation 1–3, 13; KJV)",
+  "stages": [
+    {
+      "id": "babylon-core",
+      "index": 0,
+      "era": "Babylon (Stage 1)",
+      "title": "Neo-Babylonian Core Kingdom",
+      "dateLabel": "606–586 BC",
+      "yearStart": -606,
+      "yearEnd": -586,
+      "statue": "Head of Gold (Dan 2:32, 37–38)",
+      "beast": "Winged Lion (Dan 7:4)",
+      "color": "#eab308",
+      "scripture": "Daniel 2:37-38; Daniel 7:4; 2 Kings 24:1",
+      "summary": "Nebuchadnezzar II establishes Babylon's golden supremacy over Mesopotamia and takes the first Judean captives (including Daniel) in 606/605 BC.",
+      "camera": {
+        "lat": 33,
+        "lon": 41.5,
+        "height": 3200000
+      },
+      "territories": [
+        {
+          "id": "bab-core",
+          "name": "Babylon — Core Empire (606–586 BC)",
+          "shortName": "BABYLON\n(606–586 BC)",
+          "color": "#eab308",
+          "alpha": 0.36,
+          "center": [
+            33.2,
+            43.2
+          ],
+          "coords": [
+            [
+              39,
+              36.8
+            ],
+            [
+              43.5,
+              37.2
+            ],
+            [
+              46.8,
+              34.8
+            ],
+            [
+              48.4,
+              30.4
+            ],
+            [
+              46,
+              29.5
+            ],
+            [
+              42.2,
+              30.8
+            ],
+            [
+              39.2,
+              33.5
+            ],
+            [
+              38.2,
+              35.6
+            ]
+          ],
+          "dateLabel": "606–586 BC",
+          "scripture": "Daniel 2:37-38",
+          "desc": "Heartland of the Head of Gold along the Euphrates and Tigris rivers, centered on Babylon."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Babylon (Capital — Head of Gold)",
+          "lat": 32.5364,
+          "lon": 44.4208,
+          "dateLabel": "606–539 BC",
+          "color": "#facc15",
+          "scripture": "Daniel 2:37-38; Daniel 4:30",
+          "desc": "Royal capital of Nebuchadnezzar II where Daniel interpreted the great metallic image."
+        },
+        {
+          "name": "Carchemish (Babylonian Victory)",
+          "lat": 36.83,
+          "lon": 38.015,
+          "dateLabel": "605 BC",
+          "color": "#eab308",
+          "scripture": "Jeremiah 46:2",
+          "desc": "Nebuchadnezzar defeats Pharaoh Necho II, securing Babylonian dominance over the Near East."
+        }
+      ]
+    },
+    {
+      "id": "babylon-peak",
+      "index": 1,
+      "era": "Babylon (Stage 2 — Expanded)",
+      "title": "Babylon Peak Expansion (Levant & Judah)",
+      "dateLabel": "586–539 BC",
+      "yearStart": -586,
+      "yearEnd": -539,
+      "statue": "Head of Gold (Dan 2:32, 38)",
+      "beast": "Winged Lion — Plucked Wings (Dan 7:4)",
+      "color": "#f59e0b",
+      "scripture": "Daniel 2:38; 2 Kings 25:8-11; Daniel 7:4",
+      "summary": "Babylon expands westward across Syria, Phoenicia, Judah (destroying Jerusalem in 586 BC), and down to the border of Egypt — shifting from gold to deep imperial amber.",
+      "camera": {
+        "lat": 32.5,
+        "lon": 39.5,
+        "height": 3600000
+      },
+      "territories": [
+        {
+          "id": "bab-peak",
+          "name": "Babylon — Peak Expansion (586–539 BC)",
+          "shortName": "BABYLON PEAK\n(586–539 BC)",
+          "color": "#f59e0b",
+          "alpha": 0.38,
+          "center": [
+            33,
+            40.5
+          ],
+          "coords": [
+            [
+              34.2,
+              31.2
+            ],
+            [
+              34.8,
+              33.2
+            ],
+            [
+              35.8,
+              36.2
+            ],
+            [
+              38.5,
+              37.8
+            ],
+            [
+              43.8,
+              37.6
+            ],
+            [
+              47.5,
+              34.8
+            ],
+            [
+              48.8,
+              30.2
+            ],
+            [
+              45.8,
+              28.8
+            ],
+            [
+              40.5,
+              29.5
+            ],
+            [
+              36.2,
+              29.6
+            ],
+            [
+              33.8,
+              30.5
+            ]
+          ],
+          "dateLabel": "586–539 BC",
+          "scripture": "Daniel 2:38; 2 Kings 25:8-11",
+          "desc": "Expanded Neo-Babylonian Empire controlling the entire Fertile Crescent from the Persian Gulf to the border of Egypt."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Babylon (Peak Empire)",
+          "lat": 32.5364,
+          "lon": 44.4208,
+          "dateLabel": "586–539 BC",
+          "color": "#f59e0b",
+          "scripture": "Daniel 4:30; Daniel 5:30",
+          "desc": "Babylon at its zenith until Belshazzar's feast and the fall of the city in 539 BC."
+        },
+        {
+          "name": "Jerusalem (Fall & Exile)",
+          "lat": 31.7767,
+          "lon": 35.2345,
+          "dateLabel": "586 BC",
+          "color": "#fbbf24",
+          "scripture": "2 Kings 25:8-11; Daniel 1:1-2",
+          "desc": "Solomon's Temple destroyed by Nebuchadnezzar; Judah carried captive to Babylon."
+        },
+        {
+          "name": "Tyre (13-Year Siege)",
+          "lat": 33.2705,
+          "lon": 35.2038,
+          "dateLabel": "585–572 BC",
+          "color": "#f59e0b",
+          "scripture": "Ezekiel 26:7-14",
+          "desc": "Nebuchadnezzar besieges Phoenician Tyre on the Mediterranean coast."
+        }
+      ]
+    },
+    {
+      "id": "medo-persia-core",
+      "index": 2,
+      "era": "Medo-Persia (Stage 1)",
+      "title": "Medo-Persian Coalition (Bear Raised on One Side)",
+      "dateLabel": "539–525 BC",
+      "yearStart": -539,
+      "yearEnd": -525,
+      "statue": "Breast & Arms of Silver (Dan 2:32, 39)",
+      "beast": "Bear Raised on One Side (Dan 7:5; 8:3, 20)",
+      "color": "#94a3b8",
+      "scripture": "Daniel 2:39; Daniel 5:28-31; Daniel 7:5; Daniel 8:20",
+      "summary": "Cyrus the Great unites Persia and Media (Persia rising higher — the bear raised on one side) and conquers Babylon in 539 BC, issuing the decree for Israel's return.",
+      "camera": {
+        "lat": 33,
+        "lon": 48,
+        "height": 4800000
+      },
+      "territories": [
+        {
+          "id": "mp-core",
+          "name": "Medo-Persia — Core Empire (539–525 BC)",
+          "shortName": "MEDO-PERSIA\n(539–525 BC)",
+          "color": "#94a3b8",
+          "alpha": 0.35,
+          "center": [
+            33.5,
+            48.5
+          ],
+          "coords": [
+            [
+              35.5,
+              31.5
+            ],
+            [
+              36,
+              36.8
+            ],
+            [
+              41.5,
+              39.5
+            ],
+            [
+              48.5,
+              38.8
+            ],
+            [
+              56,
+              36.5
+            ],
+            [
+              60.5,
+              32
+            ],
+            [
+              57,
+              26.5
+            ],
+            [
+              50,
+              27.5
+            ],
+            [
+              46,
+              29.5
+            ],
+            [
+              39,
+              30
+            ]
+          ],
+          "dateLabel": "539–525 BC",
+          "scripture": "Daniel 5:28-31; Ezra 1:1-4",
+          "desc": "Silver Chest & Arms: Medes and Persians ruling from Ecbatana, Susa, and Persepolis after taking Babylon."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Susa / Shushan (Persian Capital)",
+          "lat": 32.189,
+          "lon": 48.2436,
+          "dateLabel": "539–331 BC",
+          "color": "#cbd5e1",
+          "scripture": "Daniel 8:2; Esther 1:2; Nehemiah 1:1",
+          "desc": "Winter palace of the Persian kings where Daniel saw the Ram & Goat vision and Esther became queen."
+        },
+        {
+          "name": "Ecbatana (Median Capital)",
+          "lat": 34.7989,
+          "lon": 48.515,
+          "dateLabel": "550–331 BC",
+          "color": "#94a3b8",
+          "scripture": "Ezra 6:2",
+          "desc": "Ancient Median capital where Cyrus's decree to rebuild the Temple was found."
+        },
+        {
+          "name": "Persepolis (Ceremonial Capital)",
+          "lat": 29.9352,
+          "lon": 52.8916,
+          "dateLabel": "518–331 BC",
+          "color": "#cbd5e1",
+          "scripture": "Daniel 8:20",
+          "desc": "Heart of the Persian half of the two-horned Ram."
+        }
+      ]
+    },
+    {
+      "id": "medo-persia-ribs",
+      "index": 3,
+      "era": "Medo-Persia (Stage 2 — 3 Ribs)",
+      "title": "Medo-Persia Peak + The 3 Ribs (Babylon, Lydia, Egypt)",
+      "dateLabel": "525–331 BC",
+      "yearStart": -525,
+      "yearEnd": -331,
+      "statue": "Breast & Arms of Silver (Dan 2:32, 39)",
+      "beast": "Bear with 3 Ribs in Its Mouth (Dan 7:5)",
+      "color": "#cbd5e1",
+      "scripture": "Daniel 7:5; Daniel 8:3-4, 20; Esther 1:1",
+      "summary": "Medo-Persia expands from India to Ethiopia (127 provinces, Esther 1:1), devouring the 3 Ribs of Daniel 7:5: Lydia (547 BC), Babylon (539 BC), and Egypt (525 BC).",
+      "camera": {
+        "lat": 32.5,
+        "lon": 43,
+        "height": 5600000
+      },
+      "territories": [
+        {
+          "id": "mp-peak",
+          "name": "Medo-Persian Empire — Peak (525–331 BC)",
+          "shortName": "MEDO-PERSIA PEAK\n(127 Provinces)",
+          "color": "#cbd5e1",
+          "alpha": 0.28,
+          "center": [
+            33.5,
+            50
+          ],
+          "coords": [
+            [
+              26.2,
+              39.8
+            ],
+            [
+              30,
+              41.5
+            ],
+            [
+              41.5,
+              41.2
+            ],
+            [
+              52,
+              39.5
+            ],
+            [
+              65.5,
+              38
+            ],
+            [
+              68,
+              30
+            ],
+            [
+              62,
+              25.2
+            ],
+            [
+              52,
+              26
+            ],
+            [
+              46,
+              29.5
+            ],
+            [
+              36.5,
+              29.5
+            ],
+            [
+              32.8,
+              24
+            ],
+            [
+              29,
+              24.2
+            ],
+            [
+              28.5,
+              31.2
+            ],
+            [
+              34.5,
+              32.5
+            ],
+            [
+              35.8,
+              36.5
+            ],
+            [
+              27,
+              36.8
+            ]
+          ],
+          "dateLabel": "525–331 BC",
+          "scripture": "Esther 1:1; Daniel 8:4",
+          "desc": "Achaemenid Empire stretching from Thrace and Egypt to the Indus River."
+        },
+        {
+          "id": "rib-lydia",
+          "name": "Rib #1: Kingdom of Lydia (547 BC)",
+          "shortName": "RIB 1: LYDIA\n(547 BC)",
+          "color": "#38bdf8",
+          "alpha": 0.48,
+          "center": [
+            38.6,
+            28.8
+          ],
+          "coords": [
+            [
+              26.2,
+              39.8
+            ],
+            [
+              31.5,
+              40.4
+            ],
+            [
+              32.5,
+              37.4
+            ],
+            [
+              27.2,
+              36.8
+            ],
+            [
+              26.1,
+              38.5
+            ]
+          ],
+          "dateLabel": "547 BC",
+          "scripture": "Daniel 7:5",
+          "desc": "First of the 3 ribs in the Bear's mouth: Sardis and Lydia conquered by Cyrus the Great in 547 BC."
+        },
+        {
+          "id": "rib-babylon",
+          "name": "Rib #2: Kingdom of Babylon (539 BC)",
+          "shortName": "RIB 2: BABYLON\n(539 BC)",
+          "color": "#f59e0b",
+          "alpha": 0.48,
+          "center": [
+            33,
+            43.2
+          ],
+          "coords": [
+            [
+              39,
+              36.5
+            ],
+            [
+              45.5,
+              36.5
+            ],
+            [
+              47.8,
+              30.5
+            ],
+            [
+              42.5,
+              30.5
+            ],
+            [
+              39,
+              33.5
+            ]
+          ],
+          "dateLabel": "539 BC",
+          "scripture": "Daniel 5:30-31; Daniel 7:5",
+          "desc": "Second of the 3 ribs: Babylon falls to Cyrus and Darius the Mede on the night of Belshazzar's feast."
+        },
+        {
+          "id": "rib-egypt",
+          "name": "Rib #3: Kingdom of Egypt (525 BC)",
+          "shortName": "RIB 3: EGYPT\n(525 BC)",
+          "color": "#10b981",
+          "alpha": 0.48,
+          "center": [
+            28.2,
+            31
+          ],
+          "coords": [
+            [
+              28.8,
+              31.2
+            ],
+            [
+              32.8,
+              31.2
+            ],
+            [
+              33.2,
+              24.2
+            ],
+            [
+              29.2,
+              24.2
+            ],
+            [
+              28.5,
+              28.5
+            ]
+          ],
+          "dateLabel": "525 BC",
+          "scripture": "Daniel 7:5",
+          "desc": "Third of the 3 ribs: Cambyses II conquers Egypt after the Battle of Pelusium in 525 BC."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Sardis — Rib #1 (Lydia Conquered)",
+          "lat": 38.4883,
+          "lon": 28.0403,
+          "dateLabel": "547 BC",
+          "color": "#38bdf8",
+          "scripture": "Daniel 7:5",
+          "desc": "King Croesus of Lydia defeated by Cyrus."
+        },
+        {
+          "name": "Babylon — Rib #2 (Fall of Babylon)",
+          "lat": 32.5364,
+          "lon": 44.4208,
+          "dateLabel": "539 BC",
+          "color": "#f59e0b",
+          "scripture": "Daniel 5:30-31; Daniel 7:5",
+          "desc": "Euphrates diverted; Babylon captured in a single night."
+        },
+        {
+          "name": "Memphis — Rib #3 (Egypt Conquered)",
+          "lat": 29.8447,
+          "lon": 31.2508,
+          "dateLabel": "525 BC",
+          "color": "#10b981",
+          "scripture": "Daniel 7:5",
+          "desc": "Egypt absorbed into the Persian Empire under Cambyses II."
+        }
+      ]
+    },
+    {
+      "id": "greece-alexander",
+      "index": 4,
+      "era": "Greece (Stage 1 — Alexander)",
+      "title": "Macedonian Empire — Alexander's Swift Conquest",
+      "dateLabel": "331–323 BC",
+      "yearStart": -331,
+      "yearEnd": -323,
+      "statue": "Belly & Thighs of Brass (Dan 2:32, 39)",
+      "beast": "4-Winged Leopard / He-Goat Notable Horn (Dan 7:6; 8:5-8, 21)",
+      "color": "#d97706",
+      "scripture": "Daniel 2:39; Daniel 7:6; Daniel 8:5-8, 21",
+      "summary": "Alexander the Great (the notable horn of the swift he-goat) shatters Persia at Gaugamela (331 BC) and conquers from Greece to India in under a decade.",
+      "camera": {
+        "lat": 35,
+        "lon": 40,
+        "height": 6000000
+      },
+      "territories": [
+        {
+          "id": "greece-alex",
+          "name": "Empire of Alexander the Great (331–323 BC)",
+          "shortName": "GREECE — ALEXANDER\n(331–323 BC)",
+          "color": "#d97706",
+          "alpha": 0.34,
+          "center": [
+            35.5,
+            42
+          ],
+          "coords": [
+            [
+              20,
+              41.8
+            ],
+            [
+              26.5,
+              42.5
+            ],
+            [
+              36,
+              41.8
+            ],
+            [
+              48,
+              40
+            ],
+            [
+              66,
+              40.5
+            ],
+            [
+              72.5,
+              33.5
+            ],
+            [
+              68,
+              25.5
+            ],
+            [
+              56,
+              25.8
+            ],
+            [
+              47.5,
+              29.5
+            ],
+            [
+              36,
+              29.5
+            ],
+            [
+              32.5,
+              24.5
+            ],
+            [
+              28.5,
+              25
+            ],
+            [
+              28.5,
+              31.4
+            ],
+            [
+              34.5,
+              32.5
+            ],
+            [
+              35.6,
+              36.4
+            ],
+            [
+              26,
+              36.5
+            ],
+            [
+              22,
+              36.8
+            ],
+            [
+              19.8,
+              39.5
+            ]
+          ],
+          "dateLabel": "331–323 BC",
+          "scripture": "Daniel 8:5-8, 21",
+          "desc": "Brass Belly & Thighs: Alexander's lightning empire uniting Greece, Egypt, Mesopotamia, Persia, and the Indus valley."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Pella (Macedon — Origin of the He-Goat)",
+          "lat": 40.76,
+          "lon": 22.525,
+          "dateLabel": "336–323 BC",
+          "color": "#fbbf24",
+          "scripture": "Daniel 8:5, 21",
+          "desc": "Capital of Macedon from which Alexander marched swiftly from the west."
+        },
+        {
+          "name": "Gaugamela / Arbela (Decisive Victory)",
+          "lat": 36.36,
+          "lon": 43.25,
+          "dateLabel": "331 BC",
+          "color": "#d97706",
+          "scripture": "Daniel 8:7",
+          "desc": "Alexander decisively defeats Darius III, ending the Medo-Persian Empire."
+        },
+        {
+          "name": "Alexandria (Founded by Alexander)",
+          "lat": 31.2001,
+          "lon": 29.9187,
+          "dateLabel": "331 BC",
+          "color": "#f59e0b",
+          "scripture": "Daniel 11:3-4",
+          "desc": "Hellenistic capital in Egypt where the Greek Septuagint (LXX) was later translated."
+        },
+        {
+          "name": "Babylon (Death of Alexander)",
+          "lat": 32.5364,
+          "lon": 44.4208,
+          "dateLabel": "323 BC",
+          "color": "#ef4444",
+          "scripture": "Daniel 8:8; Daniel 11:4",
+          "desc": "The great horn is broken at the height of his strength; his kingdom is divided toward the four winds."
+        }
+      ]
+    },
+    {
+      "id": "greece-diadochi",
+      "index": 5,
+      "era": "Greece (Stage 2 — 4 Divisions)",
+      "title": "The 4 Greek Diadochi Kingdoms (4 Heads / 4 Horns)",
+      "dateLabel": "301–168 BC",
+      "yearStart": -301,
+      "yearEnd": -168,
+      "statue": "Belly & Thighs of Brass (Dan 2:39)",
+      "beast": "4-Headed Leopard / 4 Horns (Dan 7:6; 8:8, 22; 11:4-6)",
+      "color": "#f97316",
+      "scripture": "Daniel 7:6; Daniel 8:8, 22; Daniel 11:4-6",
+      "summary": "After the Battle of Ipsus (301 BC), Alexander's empire splits into 4 distinct kingdoms ruled by his generals: Cassander, Lysimachus, Ptolemy (King of the South), and Seleucus (King of the North).",
+      "camera": {
+        "lat": 35,
+        "lon": 36,
+        "height": 5400000
+      },
+      "territories": [
+        {
+          "id": "dia-cassander",
+          "name": "Cassander — Macedon & Greece (301–168 BC)",
+          "shortName": "CASSANDER\n(Macedon & Greece)",
+          "color": "#f97316",
+          "alpha": 0.42,
+          "center": [
+            39.6,
+            22
+          ],
+          "coords": [
+            [
+              19.5,
+              41.8
+            ],
+            [
+              23.8,
+              42
+            ],
+            [
+              24.5,
+              38
+            ],
+            [
+              22.5,
+              36.4
+            ],
+            [
+              20.5,
+              37.8
+            ]
+          ],
+          "dateLabel": "301–168 BC",
+          "scripture": "Daniel 8:8, 22",
+          "desc": "Western Greek division covering Macedonia and mainland Greece until Rome's victory at Pydna (168 BC)."
+        },
+        {
+          "id": "dia-lysimachus",
+          "name": "Lysimachus — Thrace & Asia Minor (301–281 BC)",
+          "shortName": "LYSIMACHUS\n(Thrace & Asia Minor)",
+          "color": "#eab308",
+          "alpha": 0.42,
+          "center": [
+            39.5,
+            29.8
+          ],
+          "coords": [
+            [
+              23.8,
+              42.2
+            ],
+            [
+              28.5,
+              42.6
+            ],
+            [
+              35.2,
+              41.2
+            ],
+            [
+              34.5,
+              37
+            ],
+            [
+              26.8,
+              36.8
+            ],
+            [
+              24.5,
+              40.5
+            ]
+          ],
+          "dateLabel": "301–281 BC",
+          "scripture": "Daniel 8:8, 22",
+          "desc": "Northern division spanning Thrace, the Hellespont, and western/northern Asia Minor."
+        },
+        {
+          "id": "dia-ptolemy",
+          "name": "Ptolemy — Egypt & Judea (King of the South)",
+          "shortName": "PTOLEMY\n(King of the South)",
+          "color": "#22c55e",
+          "alpha": 0.42,
+          "center": [
+            28.8,
+            31.8
+          ],
+          "coords": [
+            [
+              28.5,
+              31.4
+            ],
+            [
+              34.5,
+              33.2
+            ],
+            [
+              36,
+              32.5
+            ],
+            [
+              35.5,
+              29.5
+            ],
+            [
+              33.2,
+              24.2
+            ],
+            [
+              29,
+              24.2
+            ]
+          ],
+          "dateLabel": "301–30 BC",
+          "scripture": "Daniel 11:5-6",
+          "desc": "Southern Hellenistic kingdom centered in Alexandria, Egypt; held Judea until 198 BC."
+        },
+        {
+          "id": "dia-seleucus",
+          "name": "Seleucus — Syria, Babylon & East (King of the North)",
+          "shortName": "SELEUCUS\n(King of the North)",
+          "color": "#38bdf8",
+          "alpha": 0.38,
+          "center": [
+            34.5,
+            45.5
+          ],
+          "coords": [
+            [
+              35.2,
+              37
+            ],
+            [
+              42.5,
+              39.5
+            ],
+            [
+              58,
+              38
+            ],
+            [
+              63,
+              31
+            ],
+            [
+              55,
+              26
+            ],
+            [
+              47.5,
+              29.5
+            ],
+            [
+              39.5,
+              30.2
+            ],
+            [
+              36,
+              32.8
+            ],
+            [
+              35.5,
+              36.2
+            ]
+          ],
+          "dateLabel": "301–64 BC",
+          "scripture": "Daniel 11:6-16",
+          "desc": "Largest Greek division stretching from Antioch in Syria across Mesopotamia and Persia."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Thessalonica (Cassander)",
+          "lat": 40.6401,
+          "lon": 22.9444,
+          "dateLabel": "301–168 BC",
+          "color": "#f97316",
+          "scripture": "Daniel 8:22",
+          "desc": "Named by Cassander after his wife, Alexander's half-sister."
+        },
+        {
+          "name": "Pergamum / Thrace (Lysimachus)",
+          "lat": 39.1214,
+          "lon": 27.18,
+          "dateLabel": "301–281 BC",
+          "color": "#eab308",
+          "scripture": "Daniel 8:22",
+          "desc": "Treasury stronghold of Lysimachus in Asia Minor."
+        },
+        {
+          "name": "Alexandria (Ptolemy — King of the South)",
+          "lat": 31.2001,
+          "lon": 29.9187,
+          "dateLabel": "301–30 BC",
+          "color": "#22c55e",
+          "scripture": "Daniel 11:5",
+          "desc": "Seat of the Ptolemaic dynasty in Egypt."
+        },
+        {
+          "name": "Antioch (Seleucus — King of the North)",
+          "lat": 36.2021,
+          "lon": 36.1606,
+          "dateLabel": "300–64 BC",
+          "color": "#38bdf8",
+          "scripture": "Daniel 11:6-16",
+          "desc": "Western capital of the Seleucid Empire."
+        }
+      ]
+    },
+    {
+      "id": "rome-imperial",
+      "index": 6,
+      "era": "Rome (Stage 1 & 2 — Iron Monarchy)",
+      "title": "Roman Republic to Peak Imperial Rome",
+      "dateLabel": "168 BC–AD 476",
+      "yearStart": -168,
+      "yearEnd": 476,
+      "statue": "Legs of Iron (Dan 2:33, 40)",
+      "beast": "Dreadful & Terrible 10-Horned Beast (Dan 7:7)",
+      "color": "#dc2626",
+      "scripture": "Daniel 2:40; Daniel 7:7, 23; Luke 2:1",
+      "summary": "Iron monarchy of Rome crushes Macedon at Pydna (168 BC), conquers Judea (63 BC), rules during the life and crucifixion of Christ, and reaches its peak across the Mediterranean by AD 117.",
+      "camera": {
+        "lat": 41,
+        "lon": 16,
+        "height": 6200000
+      },
+      "territories": [
+        {
+          "id": "rome-west",
+          "name": "Western Roman Empire (168 BC–AD 476)",
+          "shortName": "WESTERN ROME\n(Iron Leg)",
+          "color": "#dc2626",
+          "alpha": 0.34,
+          "center": [
+            43.5,
+            6
+          ],
+          "coords": [
+            [
+              -9.2,
+              37
+            ],
+            [
+              -8.8,
+              43.5
+            ],
+            [
+              -4,
+              55
+            ],
+            [
+              2.5,
+              51.5
+            ],
+            [
+              9.5,
+              48.5
+            ],
+            [
+              17,
+              47.5
+            ],
+            [
+              18.5,
+              40
+            ],
+            [
+              15,
+              37.2
+            ],
+            [
+              10.5,
+              33.5
+            ],
+            [
+              -5.5,
+              35.5
+            ]
+          ],
+          "dateLabel": "168 BC–AD 476",
+          "scripture": "Daniel 2:40; Daniel 7:7",
+          "desc": "Western half of the Iron Monarchy (Britain, Gaul, Spain, Italy, North Africa) until its division in AD 476."
+        },
+        {
+          "id": "rome-east",
+          "name": "Eastern Roman Empire (168 BC–AD 476+)",
+          "shortName": "EASTERN ROME\n(Iron Leg)",
+          "color": "#ef4444",
+          "alpha": 0.3,
+          "center": [
+            37.5,
+            29.5
+          ],
+          "coords": [
+            [
+              18.5,
+              45.5
+            ],
+            [
+              29,
+              44.5
+            ],
+            [
+              41,
+              41.5
+            ],
+            [
+              40,
+              35.5
+            ],
+            [
+              36,
+              30
+            ],
+            [
+              32.5,
+              24.5
+            ],
+            [
+              25,
+              31.2
+            ],
+            [
+              18.5,
+              32.5
+            ],
+            [
+              18.5,
+              40
+            ]
+          ],
+          "dateLabel": "168 BC–AD 476",
+          "scripture": "Luke 2:1; Daniel 2:40",
+          "desc": "Eastern Roman provinces spanning Greece, Asia Minor, Syria, Judea, and Egypt."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Rome (Capital of the Iron Monarchy)",
+          "lat": 41.9028,
+          "lon": 12.4964,
+          "dateLabel": "168 BC–AD 476",
+          "color": "#ef4444",
+          "scripture": "Daniel 2:40; Acts 28:16",
+          "desc": "Capital of the fourth world empire; Paul preached here in AD 60–62."
+        },
+        {
+          "name": "Pydna (Rome Defeats Greece)",
+          "lat": 40.395,
+          "lon": 22.615,
+          "dateLabel": "168 BC",
+          "color": "#dc2626",
+          "scripture": "Daniel 2:40; Daniel 7:7",
+          "desc": "Rome defeats Perseus of Macedon, ending Greek world dominion."
+        },
+        {
+          "name": "Jerusalem (Under Roman Rule)",
+          "lat": 31.7767,
+          "lon": 35.2345,
+          "dateLabel": "63 BC–AD 70",
+          "color": "#f87171",
+          "scripture": "Luke 2:1; John 19:15; Luke 21:20",
+          "desc": "Christ crucified under Roman Governor Pontius Pilate; Temple destroyed by Titus in AD 70."
+        },
+        {
+          "name": "Constantinople (Eastern Capital)",
+          "lat": 41.0082,
+          "lon": 28.9784,
+          "dateLabel": "AD 330",
+          "color": "#ef4444",
+          "scripture": "Daniel 2:33",
+          "desc": "Constantine transfers the imperial capital east, foreshadowing the two legs of iron."
+        }
+      ]
+    },
+    {
+      "id": "ten-divisions-plucked",
+      "index": 7,
+      "era": "10 Divided Kingdoms & 3 Plucked Up",
+      "title": "10 Kingdoms of Western Rome & 3 Plucked-Up Arian Kingdoms",
+      "dateLabel": "AD 476–538",
+      "yearStart": 476,
+      "yearEnd": 538,
+      "statue": "Feet & 10 Toes of Iron & Clay (Dan 2:41–43)",
+      "beast": "10 Horns — 3 Plucked Up by the Roots (Dan 7:7–8, 20, 24)",
+      "color": "#f43f5e",
+      "scripture": "Daniel 2:41-43; Daniel 7:7-8, 20, 24",
+      "summary": "Western Rome fractures into 10 Germanic kingdoms by AD 476 (7 enduring European nations + 3 Arian kingdoms plucked up before the Little Horn: Heruli AD 493, Vandals AD 534, Ostrogoths AD 538).",
+      "camera": {
+        "lat": 44.5,
+        "lon": 6.5,
+        "height": 4700000
+      },
+      "territories": [
+        {
+          "id": "k-anglosaxons",
+          "name": "1. Anglo-Saxons (England)",
+          "shortName": "ANGLO-SAXONS\n(England)",
+          "color": "#38bdf8",
+          "alpha": 0.42,
+          "center": [
+            52.4,
+            -1.5
+          ],
+          "coords": [
+            [
+              -5.2,
+              50.2
+            ],
+            [
+              -3.2,
+              54.8
+            ],
+            [
+              1.6,
+              53.2
+            ],
+            [
+              1.4,
+              51
+            ],
+            [
+              -2.5,
+              50.4
+            ]
+          ],
+          "dateLabel": "AD 449–476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Germanic tribes settling Britain — forebears of England."
+        },
+        {
+          "id": "k-franks",
+          "name": "2. Franks (France)",
+          "shortName": "FRANKS\n(France)",
+          "color": "#3b82f6",
+          "alpha": 0.42,
+          "center": [
+            47.5,
+            2.2
+          ],
+          "coords": [
+            [
+              -2,
+              48.8
+            ],
+            [
+              3.5,
+              50.8
+            ],
+            [
+              6.2,
+              48.8
+            ],
+            [
+              4.2,
+              45.2
+            ],
+            [
+              -1.2,
+              45.6
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Salic and Ripuarian Franks under Clovis — forebears of France."
+        },
+        {
+          "id": "k-alemanni",
+          "name": "3. Alemanni (Germany)",
+          "shortName": "ALEMANNI\n(Germany)",
+          "color": "#22c55e",
+          "alpha": 0.42,
+          "center": [
+            48.8,
+            9.5
+          ],
+          "coords": [
+            [
+              6.5,
+              50.5
+            ],
+            [
+              11.8,
+              51.2
+            ],
+            [
+              12.5,
+              47.8
+            ],
+            [
+              7.6,
+              47.6
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Confederation along the Upper Rhine — forebears of Germany."
+        },
+        {
+          "id": "k-burgundians",
+          "name": "4. Burgundians (Switzerland)",
+          "shortName": "BURGUNDIANS\n(Switzerland)",
+          "color": "#14b8a6",
+          "alpha": 0.46,
+          "center": [
+            46.6,
+            6.8
+          ],
+          "coords": [
+            [
+              4.8,
+              47.6
+            ],
+            [
+              8.8,
+              47.6
+            ],
+            [
+              8.5,
+              45.6
+            ],
+            [
+              4.8,
+              45.6
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Kingdom of the Rhône valley and Alps — forebears of Switzerland."
+        },
+        {
+          "id": "k-suevi",
+          "name": "5. Suevi (Portugal)",
+          "shortName": "SUEVI\n(Portugal)",
+          "color": "#a855f7",
+          "alpha": 0.44,
+          "center": [
+            41.2,
+            -7.8
+          ],
+          "coords": [
+            [
+              -9.2,
+              43.2
+            ],
+            [
+              -6.2,
+              43.2
+            ],
+            [
+              -6.5,
+              38.8
+            ],
+            [
+              -9.2,
+              38.8
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Northwestern Iberian kingdom — forebears of Portugal."
+        },
+        {
+          "id": "k-visigoths",
+          "name": "6. Visigoths (Spain)",
+          "shortName": "VISIGOTHS\n(Spain)",
+          "color": "#eab308",
+          "alpha": 0.42,
+          "center": [
+            40.2,
+            -3.5
+          ],
+          "coords": [
+            [
+              -6.2,
+              43
+            ],
+            [
+              2.5,
+              42.5
+            ],
+            [
+              -0.5,
+              37.2
+            ],
+            [
+              -6.2,
+              36.8
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Iberian Visigothic kingdom — forebears of Spain."
+        },
+        {
+          "id": "k-lombards",
+          "name": "7. Lombards (Northern Italy)",
+          "shortName": "LOMBARDS\n(N. Italy)",
+          "color": "#ec4899",
+          "alpha": 0.44,
+          "center": [
+            45.4,
+            10.6
+          ],
+          "coords": [
+            [
+              7.5,
+              46
+            ],
+            [
+              13.5,
+              46.2
+            ],
+            [
+              12.8,
+              44
+            ],
+            [
+              8.2,
+              44.2
+            ]
+          ],
+          "dateLabel": "AD 476–568+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Settled Northern Italy (Lombardy) — forebears of modern Italy."
+        },
+        {
+          "id": "plucked-heruli",
+          "name": "PLUCKED UP #1: Heruli (AD 493)",
+          "shortName": "✕ HERULI\n(Plucked Up AD 493)",
+          "color": "#ff3b5c",
+          "alpha": 0.56,
+          "plucked": true,
+          "fallYear": 493,
+          "center": [
+            44.2,
+            12.2
+          ],
+          "coords": [
+            [
+              10.5,
+              45.2
+            ],
+            [
+              13.8,
+              45
+            ],
+            [
+              13.8,
+              43
+            ],
+            [
+              11.2,
+              43
+            ]
+          ],
+          "dateLabel": "Plucked Up AD 493",
+          "scripture": "Daniel 7:8, 20, 24",
+          "desc": "1st of the 3 plucked-up Arian kingdoms: Odoacer's rule in Italy overthrown by Theodoric at Ravenna in AD 493."
+        },
+        {
+          "id": "plucked-vandals",
+          "name": "PLUCKED UP #2: Vandals (AD 534)",
+          "shortName": "✕ VANDALS\n(Plucked Up AD 534)",
+          "color": "#ff5722",
+          "alpha": 0.56,
+          "plucked": true,
+          "fallYear": 534,
+          "center": [
+            36.2,
+            9
+          ],
+          "coords": [
+            [
+              2,
+              36.8
+            ],
+            [
+              11.2,
+              37.2
+            ],
+            [
+              11,
+              33.5
+            ],
+            [
+              2.5,
+              33.8
+            ]
+          ],
+          "dateLabel": "Plucked Up AD 534",
+          "scripture": "Daniel 7:8, 20, 24",
+          "desc": "2nd of the 3 plucked-up Arian kingdoms: Vandal Kingdom of Carthage crushed by Emperor Justinian's general Belisarius in AD 534."
+        },
+        {
+          "id": "plucked-ostrogoths",
+          "name": "PLUCKED UP #3: Ostrogoths (AD 538)",
+          "shortName": "✕ OSTROGOTHS\n(Plucked Up AD 538)",
+          "color": "#f97316",
+          "alpha": 0.56,
+          "plucked": true,
+          "fallYear": 538,
+          "center": [
+            41.8,
+            13.8
+          ],
+          "coords": [
+            [
+              11,
+              43.5
+            ],
+            [
+              15.5,
+              43
+            ],
+            [
+              17.8,
+              40
+            ],
+            [
+              15.6,
+              37.8
+            ],
+            [
+              12.5,
+              41
+            ]
+          ],
+          "dateLabel": "Plucked Up AD 538",
+          "scripture": "Daniel 7:8, 20, 24",
+          "desc": "3rd of the 3 plucked-up Arian kingdoms: Ostrogoths driven from Rome in March AD 538, clearing the way for Justinian's AD 533/538 decree."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Ravenna — Heruli Plucked Up (#1)",
+          "lat": 44.4184,
+          "lon": 12.2035,
+          "dateLabel": "AD 493",
+          "color": "#ff3b5c",
+          "scripture": "Daniel 7:8, 24",
+          "desc": "First of the 3 Arian horns uprooted when Odoacer fell at Ravenna."
+        },
+        {
+          "name": "Carthage — Vandals Plucked Up (#2)",
+          "lat": 36.8528,
+          "lon": 10.3233,
+          "dateLabel": "AD 534",
+          "color": "#ff5722",
+          "scripture": "Daniel 7:8, 24",
+          "desc": "Second of the 3 Arian horns uprooted by Belisarius."
+        },
+        {
+          "name": "Rome — Ostrogoths Driven Out (#3)",
+          "lat": 41.9028,
+          "lon": 12.4964,
+          "dateLabel": "AD 538",
+          "color": "#f97316",
+          "scripture": "Daniel 7:8, 20, 24",
+          "desc": "Third of the 3 Arian horns uprooted from Rome in March AD 538."
+        }
+      ]
+    },
+    {
+      "id": "papal-rome",
+      "index": 8,
+      "era": "Papal Rome (Little Horn)",
+      "title": "Papal Rome — Little Horn Supremacy (AD 538–1798)",
+      "dateLabel": "AD 538–1798",
+      "yearStart": 538,
+      "yearEnd": 1798,
+      "statue": "Iron Mixed with Clay (Dan 2:41–43)",
+      "beast": "Little Horn — 1,260 Years (Dan 7:8, 24–25; Rev 13:5)",
+      "color": "#9333ea",
+      "scripture": "Daniel 7:8, 24-25; Revelation 13:5-7",
+      "summary": "After the 3rd Arian kingdom (Ostrogoths) is uprooted in AD 538, Papal Rome rises among the remaining kingdoms of Western Europe for 1,260 prophetic years (42 months / time, times & half a time) until Berthier captures Pope Pius VI in AD 1798.",
+      "camera": {
+        "lat": 44.5,
+        "lon": 8.5,
+        "height": 4600000
+      },
+      "territories": [
+        {
+          "id": "papal-influence",
+          "name": "Western Christendom — Papal Supremacy (AD 538–1798)",
+          "shortName": "PAPAL ROME INFLUENCE\n(AD 538–1798 · 1,260 Yrs)",
+          "color": "#9333ea",
+          "alpha": 0.3,
+          "center": [
+            46.5,
+            7.5
+          ],
+          "coords": [
+            [
+              -8.5,
+              37
+            ],
+            [
+              -8.5,
+              43.5
+            ],
+            [
+              -4.5,
+              54.5
+            ],
+            [
+              2.5,
+              52
+            ],
+            [
+              14.5,
+              53.5
+            ],
+            [
+              18.5,
+              47
+            ],
+            [
+              17.5,
+              40
+            ],
+            [
+              12.5,
+              41
+            ],
+            [
+              5,
+              43.2
+            ],
+            [
+              -5.5,
+              36.2
+            ]
+          ],
+          "dateLabel": "AD 538–1798",
+          "scripture": "Daniel 7:24-25; Revelation 13:5",
+          "desc": "Ecclesiastical and political supremacy across the divided kingdoms of Western Europe from AD 538 to AD 1798."
+        },
+        {
+          "id": "papal-states",
+          "name": "Papal States — Temporal Domain (Rome & Central Italy)",
+          "shortName": "PAPAL STATES\n(Rome · Little Horn)",
+          "color": "#c084fc",
+          "alpha": 0.58,
+          "center": [
+            42.6,
+            12.6
+          ],
+          "coords": [
+            [
+              11.4,
+              44.4
+            ],
+            [
+              13.9,
+              44
+            ],
+            [
+              13.8,
+              41.4
+            ],
+            [
+              11.8,
+              41.6
+            ],
+            [
+              11.2,
+              43.2
+            ]
+          ],
+          "dateLabel": "AD 538–1798",
+          "scripture": "Daniel 7:8, 25",
+          "desc": "Temporal seat of the Papacy in Rome and central Italy."
+        },
+        {
+          "id": "plucked-heruli-faded",
+          "name": "Heruli (Uprooted AD 493)",
+          "shortName": "Heruli (Fallen 493)",
+          "color": "#64748b",
+          "alpha": 0.12,
+          "plucked": true,
+          "faded": true,
+          "center": [
+            44.8,
+            12.8
+          ],
+          "coords": [
+            [
+              11.5,
+              45.4
+            ],
+            [
+              13.8,
+              45.2
+            ],
+            [
+              13.8,
+              44.2
+            ],
+            [
+              11.6,
+              44.4
+            ]
+          ],
+          "dateLabel": "Fallen AD 493",
+          "scripture": "Daniel 7:8",
+          "desc": "Already plucked up before AD 538."
+        },
+        {
+          "id": "plucked-vandals-faded",
+          "name": "Vandals (Uprooted AD 534)",
+          "shortName": "Vandals (Fallen 534)",
+          "color": "#64748b",
+          "alpha": 0.12,
+          "plucked": true,
+          "faded": true,
+          "center": [
+            36.2,
+            9
+          ],
+          "coords": [
+            [
+              2.5,
+              36.8
+            ],
+            [
+              11,
+              37
+            ],
+            [
+              10.8,
+              33.8
+            ],
+            [
+              2.8,
+              34
+            ]
+          ],
+          "dateLabel": "Fallen AD 534",
+          "scripture": "Daniel 7:8",
+          "desc": "Already plucked up before AD 538."
+        },
+        {
+          "id": "plucked-ostrogoths-faded",
+          "name": "Ostrogoths (Uprooted AD 538)",
+          "shortName": "Ostrogoths (Fallen 538)",
+          "color": "#64748b",
+          "alpha": 0.12,
+          "plucked": true,
+          "faded": true,
+          "center": [
+            40.2,
+            16
+          ],
+          "coords": [
+            [
+              14,
+              41.5
+            ],
+            [
+              17.8,
+              40.2
+            ],
+            [
+              16,
+              38
+            ],
+            [
+              14,
+              40
+            ]
+          ],
+          "dateLabel": "Fallen AD 538",
+          "scripture": "Daniel 7:8",
+          "desc": "Uprooted in AD 538, inaugurating Papal Rome's 1,260-year era."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Rome — Papal Supremacy Begins (AD 538)",
+          "lat": 41.9022,
+          "lon": 12.4539,
+          "dateLabel": "AD 538–1798",
+          "color": "#c084fc",
+          "scripture": "Daniel 7:8, 25; Revelation 13:5",
+          "desc": "Beginning of the 1,260-year prophetic period after the 3rd Arian kingdom was uprooted; ended in Feb AD 1798."
+        },
+        {
+          "name": "Worms & Wittenberg (Reformation Witness)",
+          "lat": 51.8661,
+          "lon": 12.6497,
+          "dateLabel": "AD 1517–1521",
+          "color": "#38bdf8",
+          "scripture": "Revelation 14:6-7",
+          "desc": "Protestant Reformers recover the historicist reading of Daniel and Revelation."
+        },
+        {
+          "name": "Rome — End of 1,260 Years (AD 1798)",
+          "lat": 41.8902,
+          "lon": 12.4922,
+          "dateLabel": "AD 1798",
+          "color": "#f43f5e",
+          "scripture": "Revelation 13:3, 10",
+          "desc": "French General Berthier enters Rome in February 1798 and takes Pope Pius VI captive."
+        }
+      ]
+    }
+  ],
+  "symbolChart": [
+    {
+      "kingdom": "Babylon",
+      "dates": "606–539 BC",
+      "dan2": "Head of Gold (2:32, 37–38)",
+      "dan7": "Winged Lion (7:4)",
+      "dan8": "— (already falling)",
+      "color": "#eab308",
+      "ref": "Daniel 2:37-38"
+    },
+    {
+      "kingdom": "Medo-Persia",
+      "dates": "539–331 BC",
+      "dan2": "Breast & Arms of Silver (2:32, 39)",
+      "dan7": "Bear Raised on 1 Side + 3 Ribs (7:5)",
+      "dan8": "2-Horned Ram (8:3, 20)",
+      "color": "#cbd5e1",
+      "ref": "Daniel 7:5"
+    },
+    {
+      "kingdom": "Greece + 4 Diadochi",
+      "dates": "331–168 BC",
+      "dan2": "Belly & Thighs of Brass (2:32, 39)",
+      "dan7": "4-Winged, 4-Headed Leopard (7:6)",
+      "dan8": "He-Goat → 4 Horns (8:5–8, 21–22)",
+      "color": "#f97316",
+      "ref": "Daniel 8:21-22"
+    },
+    {
+      "kingdom": "Pagan / Imperial Rome",
+      "dates": "168 BC–AD 476",
+      "dan2": "Legs of Iron (2:33, 40)",
+      "dan7": "Dreadful 10-Horned Beast (7:7)",
+      "dan8": "Exceeding Great Horn (8:9)",
+      "color": "#dc2626",
+      "ref": "Daniel 2:40"
+    },
+    {
+      "kingdom": "10 Divided Kingdoms + 3 Plucked Up",
+      "dates": "AD 476–538",
+      "dan2": "Feet & 10 Toes of Iron & Clay (2:41–43)",
+      "dan7": "10 Horns; 3 Plucked Up: Heruli (493), Vandals (534), Ostrogoths (538) (7:7–8, 24)",
+      "dan8": "—",
+      "color": "#ff5722",
+      "ref": "Daniel 7:8"
+    },
+    {
+      "kingdom": "Papal Rome (Little Horn)",
+      "dates": "AD 538–1798",
+      "dan2": "Iron & Clay Mixture (2:43)",
+      "dan7": "Little Horn — 1,260 Years (7:8, 24–25)",
+      "dan8": "Little Horn Casting Down Truth (8:10–12)",
+      "color": "#9333ea",
+      "ref": "Daniel 7:25"
+    },
+    {
+      "kingdom": "Kingdom of God (Stone)",
+      "dates": "Eternal",
+      "dan2": "Stone Cut Without Hands (2:34–35, 44)",
+      "dan7": "Saints Possess the Kingdom (7:27)",
+      "dan8": "Sanctuary Cleansed (8:14)",
+      "color": "#22c55e",
+      "ref": "Daniel 2:44"
+    }
+  ],
+  "sevenChurchesEras": [
+    {
+      "name": "Patmos (Vision Received)",
+      "era": "Exile of John",
+      "dates": "c. AD 95",
+      "lat": 37.31,
+      "lon": 26.548,
+      "color": "#f8fafc",
+      "radiusKm": 35,
+      "ref": "Revelation 1:9-11",
+      "meaning": "Island of Patmos",
+      "summary": "Apostle John exiled to Patmos receives the Revelation of Jesus Christ for the seven churches of Asia."
+    },
+    {
+      "name": "1. Ephesus",
+      "era": "Apostolic Church",
+      "dates": "AD 31–100",
+      "lat": 37.9497,
+      "lon": 27.3639,
+      "color": "#22c55e",
+      "radiusKm": 55,
+      "ref": "Revelation 2:1-7",
+      "meaning": "Desirable",
+      "summary": "Pure apostolic doctrine and missionary zeal, though warned against leaving its first love."
+    },
+    {
+      "name": "2. Smyrna",
+      "era": "Persecuted Church",
+      "dates": "AD 100–313",
+      "lat": 38.4192,
+      "lon": 27.1287,
+      "color": "#ef4444",
+      "radiusKm": 55,
+      "ref": "Revelation 2:8-11",
+      "meaning": "Myrrh (Sweet Savour)",
+      "summary": "Ten imperial persecutions ending with Diocletian's 10-year edict (AD 303–313); no rebuke given."
+    },
+    {
+      "name": "3. Pergamos",
+      "era": "Compromising Church",
+      "dates": "AD 313–538",
+      "lat": 39.1214,
+      "lon": 27.18,
+      "color": "#f59e0b",
+      "radiusKm": 55,
+      "ref": "Revelation 2:12-17",
+      "meaning": "Exaltation / Elevation",
+      "summary": "Church legalized and elevated under Constantine; pagan customs gradually enter Christian worship."
+    },
+    {
+      "name": "4. Thyatira",
+      "era": "Medieval / Papal Era",
+      "dates": "AD 538–1565",
+      "lat": 38.9185,
+      "lon": 27.8388,
+      "color": "#9333ea",
+      "radiusKm": 55,
+      "ref": "Revelation 2:18-29",
+      "meaning": "Sweet Savour of Labour",
+      "summary": "Longest church era spanning the Middle Ages, Waldensian witness, and early Reformation."
+    },
+    {
+      "name": "5. Sardis",
+      "era": "Reformation & Post-Reformation",
+      "dates": "AD 1565–1750",
+      "lat": 38.4883,
+      "lon": 28.0403,
+      "color": "#38bdf8",
+      "radiusKm": 55,
+      "ref": "Revelation 3:1-6",
+      "meaning": "That Which Remains",
+      "summary": "Reformation churches called to strengthen the things that remain and stay watchful."
+    },
+    {
+      "name": "6. Philadelphia",
+      "era": "Great Awakening & Missionary Era",
+      "dates": "AD 1750–1844",
+      "lat": 38.35,
+      "lon": 28.5167,
+      "color": "#10b981",
+      "radiusKm": 55,
+      "ref": "Revelation 3:7-13",
+      "meaning": "Brotherly Love",
+      "summary": "Global Bible societies, revivals, and prophetic awakening; open door set before the faithful."
+    },
+    {
+      "name": "7. Laodicea",
+      "era": "Last-Day Church",
+      "dates": "AD 1844–Present",
+      "lat": 37.8364,
+      "lon": 29.1086,
+      "color": "#eab308",
+      "radiusKm": 55,
+      "ref": "Revelation 3:14-22",
+      "meaning": "Judging of the People",
+      "summary": "Call to buy gold tried in the fire, white raiment, and eyesalve; Christ stands at the door and knocks."
+    }
+  ]
+}

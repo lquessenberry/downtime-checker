@@ -1,0 +1,366 @@
+/* Global Status / SDR Mesh — HF Digital Spots, Ham Repeaters & Terrain RF Coverage (GS-248) */
+
+/* Standing rule: every layer icon in the layers list turns green when toggled ON */
+.layer[data-rf-layer][aria-pressed="true"] .swatch,
+.layer[data-rf-layer].on .swatch {
+  background: #12b76a !important;
+  box-shadow: 0 0 8px rgba(18, 183, 106, 0.7);
+}
+.layer[data-rf-layer][aria-pressed="true"] .layer-mark,
+.layer[data-rf-layer].on .layer-mark {
+  color: #12b76a !important;
+  stroke: #12b76a !important;
+}
+.layer[data-rf-layer][aria-pressed="true"] .switch,
+.layer[data-rf-layer].on .switch {
+  background: #12b76a !important;
+}
+
+/* Floating compact filter bars (HF Spots & Ham Repeaters) */
+.rf-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  z-index: 920;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(11, 17, 23, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  color: #e6edf3;
+  font: 12px/1.35 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+.rf-bar[hidden] { display: none !important; }
+.rf-bar.rf-bar-rep { bottom: 68px; border-color: rgba(251, 191, 36, 0.4); }
+.rf-bar-title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #7dd3fc;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rf-bar-rep .rf-bar-title { color: #fcd34d; }
+.rf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #12b76a;
+  display: inline-block;
+}
+.rf-pills {
+  display: inline-flex;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px;
+  border-radius: 7px;
+}
+.rf-pill {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #9fb3c8;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.rf-pill:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.rf-pill[aria-pressed="true"] {
+  background: #12b76a;
+  color: #06130c;
+}
+.rf-select {
+  background: rgba(18, 28, 38, 0.95);
+  color: #e6edf3;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.rf-btn {
+  appearance: none;
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rf-btn:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
+.rf-btn.rf-btn-go {
+  background: #12b76a;
+  color: #04130a;
+  border-color: #12b76a;
+}
+.rf-btn.rf-btn-go:hover { background: #16d17a; }
+.rf-btn.rf-btn-warn {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.45);
+}
+.rf-btn.rf-btn-active {
+  background: #f59e0b;
+  color: #140d02;
+  border-color: #f59e0b;
+}
+.rf-meta {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+.rf-close-x {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1;
+  padding: 2px 5px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.rf-close-x:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.rf-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #cbd5e1;
+}
+.rf-leg-item { display: inline-flex; align-items: center; gap: 3px; }
+.rf-leg-sw { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+/* Draggable Terrain-Aware RF Coverage / LOS Popup (with Full-Screen, Minimize, Close) */
+#rf-cov-popup {
+  position: fixed;
+  top: 76px;
+  right: 18px;
+  width: 356px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 96px);
+  z-index: 960;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: rgba(11, 17, 23, 0.95);
+  border: 1px solid rgba(18, 183, 106, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  color: #e6edf3;
+  font: 12px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  overflow: hidden;
+}
+#rf-cov-popup[hidden] { display: none !important; }
+#rf-cov-popup.is-min .rf-cov-body { display: none; }
+#rf-cov-popup.is-min { width: 290px; max-height: none; }
+#rf-cov-popup.is-fullscreen {
+  top: 8px !important;
+  left: 8px !important;
+  right: 8px !important;
+  bottom: 8px !important;
+  width: calc(100vw - 16px) !important;
+  max-width: none !important;
+  max-height: calc(100vh - 16px) !important;
+  z-index: 9998;
+}
+.rf-cov-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  background: linear-gradient(90deg, rgba(18, 183, 106, 0.2), rgba(56, 189, 248, 0.1));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  cursor: move;
+  user-select: none;
+}
+.rf-cov-title {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rf-cov-winbtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.rf-winbtn {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.rf-winbtn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.rf-cov-body {
+  padding: 11px 12px 13px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rf-cov-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rf-cov-row-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rf-cov-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.rf-cov-input {
+  background: rgba(15, 23, 34, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+  color: #f1f5f9;
+  padding: 5px 8px;
+  font-size: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.rf-cov-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+.rf-preset {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.rf-preset:hover { border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+.rf-preset[aria-pressed="true"] {
+  background: rgba(18, 183, 106, 0.22);
+  border-color: #12b76a;
+  color: #a7f3d0;
+}
+.rf-cov-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  padding: 8px;
+}
+.rf-stat { display: flex; flex-direction: column; gap: 1px; }
+.rf-stat span { font-size: 10px; color: #94a3b8; text-transform: uppercase; }
+.rf-stat strong { font-size: 13px; color: #f8fafc; font-variant-numeric: tabular-nums; }
+.rf-cov-status {
+  font-size: 11px;
+  color: #93c5fd;
+  min-height: 16px;
+}
+.rf-cov-status.is-err { color: #fca5a5; }
+.rf-cov-status.is-ok { color: #6ee7b7; }
+
+/* Popup action buttons inside shared #selected card */
+.rf-pop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.rf-pop-btn {
+  appearance: none;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.18);
+  color: #e0f2fe;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rf-pop-btn:hover { background: rgba(56, 189, 248, 0.32); color: #fff; }
+.rf-pop-btn.rf-pop-scan {
+  border-color: rgba(18, 183, 106, 0.55);
+  background: rgba(18, 183, 106, 0.2);
+  color: #a7f3d0;
+}
+.rf-pop-btn.rf-pop-scan:hover { background: rgba(18, 183, 106, 0.35); color: #fff; }
+
+/* Mobile responsiveness (390x844 etc.) */
+@media (max-width: 720px) {
+  .rf-bar {
+    left: 8px;
+    right: 8px;
+    transform: none;
+    max-width: none;
+    bottom: 10px;
+    padding: 7px 9px;
+    gap: 5px;
+  }
+  .rf-bar.rf-bar-rep { bottom: 64px; }
+  .rf-legend { display: none; }
+  #rf-cov-popup {
+    top: auto;
+    bottom: 10px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: none;
+    max-height: 76vh;
+  }
+}
+
+/* GS-248 fix: RF pin info cards (Ham Repeater / HF Digital Spot / RF Coverage origin) */
+#selected .meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin: 4px 0 2px;
+}
+#selected .meta-grid > div { display: flex; flex-direction: column; min-width: 0; }
+#selected .meta-grid > div > span { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: #94a3b8; }
+#selected .meta-grid > div > strong { font-size: 12.5px; color: #f1f5f9; overflow-wrap: anywhere; }

@@ -357,8 +357,9 @@
   <link rel="stylesheet" href="/cesium.css?v=20261214zz13" />
   <link rel="stylesheet" href="/street-mapillary.css?v=20261214zz13" />
   <link rel="stylesheet" href="/extra-layers.css?v=20261214zz13" />
-  <link rel="stylesheet" href="/sdr-popup.css?v=20261214zz13" />
-  <link rel="stylesheet" href="/mesh-chat.css?v=20261214zz13" />
+  <link rel="stylesheet" href="/sdr-popup.css?v=20261225zz1" />
+  <link rel="stylesheet" href="/sdr-rf-layers.css?v=20261225zz1" />
+  <link rel="stylesheet" href="/mesh-chat.css?v=20261225zz1" />
   <link rel="stylesheet" href="/community-layers.css?v=20261214zz13" />
   <link rel="stylesheet" href="/live-cams.css?v=20261214zz13" />
   <link rel="stylesheet" href="/gdelt-news.css?v=20261214zz13" />
@@ -375,7 +376,7 @@
   <link rel="stylesheet" href="/dambreak-sim.css?v=20261214zz13" />
   <link rel="stylesheet" href="/nuke-picker.css?v=20261214zz13" />
   <link rel="stylesheet" href="/flat-earth.css?v=20261214zz13" />
-  <link rel="stylesheet" href="/cryptids.css?v=cr20261216b" />
+  <link rel="stylesheet" href="/cryptids.css?v=20261225zz1" />
   <link rel="stylesheet" href="/layer-labels.css?v=20261214zz13" />
   <script>
     window.CESIUM_BASE_URL = "/vendor/cesium/";
@@ -1146,6 +1147,9 @@
       <!-- SDR: your own USB radio (sdr-popup.js fills this). Directly under SIMULATORS. -->
       <details class="layer-group" id="group-sdr" data-layer-group="sdr">
         <summary class="layer-group-head"><span>SDR &amp; MESH</span><em class="layer-group-count"></em></summary>
+        <button type="button" class="layer gsr-rail-layer" data-sdr-toggle="hfspots" data-rf-layer="hfspots" aria-pressed="false" title="Live global HF digital propagation arcs and spots (FT8, WSPR, CW via WSPR.live, DXSummit, POTA)"><span class="layer-name"><span class="swatch" style="background:#fbbf24"></span> HF DIGITAL SPOTS (FT8/WSPR/CW)</span><span class="layer-meta"><em data-rf-count="hfspots">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer gsr-rail-layer" data-sdr-toggle="repeaters" data-rf-layer="repeaters" aria-pressed="false" title="Live local and regional amateur radio repeaters (VHF/UHF FM, DMR, D-Star, Fusion) with one-click SDR tune and Scan Bank"><span class="layer-name"><span class="swatch" style="background:#38bdf8"></span> HAM REPEATERS (VHF/UHF)</span><span class="layer-meta"><em data-rf-count="repeaters">—</em><span class="switch" aria-hidden="true"></span></span></button>
+        <button type="button" class="layer gsr-rail-layer" data-sdr-toggle="rfcov" data-rf-layer="rfcov" aria-pressed="false" title="Terrain-aware RF Line-of-Sight &amp; Fresnel coverage polygon using live Open-Meteo DEM elevations"><span class="layer-name"><span class="swatch" style="background:#12b76a"></span> RF COVERAGE / LINE OF SIGHT</span><span class="layer-meta"><em data-rf-count="rfcov">—</em><span class="switch" aria-hidden="true"></span></span></button>
       </details>
       <details class="layer-group" id="group-community" data-layer-group="community">
         <summary class="layer-group-head"><span>COMMUNITY FEED</span><em class="layer-group-count"></em></summary>
@@ -1858,8 +1862,8 @@
   <script src="/blast-infra.js?v=20261214zz13"></script>
   <script src="/sim-ui.js?v=20261214zz13"></script>
   <script src="/nuke-blast-fx.js?v=20261214zz13"></script>
-  <script src="/effects-radius.js?v=20261214zz13"></script>
-  <script src="/nuke-picker.js?v=20261212nd1"></script>
+  <script src="/effects-radius.js?v=20261225zz1"></script>
+  <script src="/nuke-picker.js?v=20261225zz1"></script>
   <script src="/land-mask.js?v=20261214zz13"></script>
   <script src="/tornado-history.js?v=20261214zz13"></script>
   <script src="/tornado-sim.js?v=20261221zz1"></script>
@@ -1886,8 +1890,8 @@
   <script src="/hazard-sim.js?v=20261214zz13"></script>
   <script src="/quakes.js"></script>
   <script src="/sats.js?v=20261214zz13"></script>
-  <script src="/spaceweather.js?v=20261214zz13"></script>
-  <script src="/infra.js?v=20261214zz13"></script>
+  <script src="/spaceweather.js?v=20261225zz1"></script>
+  <script src="/infra.js?v=20261225zz1"></script>
   <script src="/firearms.js?v=20261214zz13"></script>
   <script src="/ccw.js?v=20261214zz13"></script>
   <script src="/militias.js?v=20261214zz13"></script>
@@ -1900,15 +1904,15 @@
   <script src="/airquality.js?v=20261214zz13"></script>
   <script src="/powerlines.js?v=20261214zz13"></script>
   <script src="/paranormal.js?v=20261221zz2"></script>
-  <script src="/cryptids.js?v=cr20261216c"></script>
+  <script src="/cryptids.js?v=20261225zz1"></script>
   <script src="/sky.js?v=20261214zz13"></script>
   <script src="/geocoder.js?v=20261214zz13"></script>
   <script src="/nearby.js?v=20261214zz13"></script>
   <script src="/scope.js?v=20261214zz13"></script>
-  <script src="/layer-counts.js?v=20261214zz13"></script>
+  <script src="/layer-counts.js?v=20261225zz1"></script>
   <script src="/map-link.js?v=20261214zz13"></script>
   <script src="/source-cards.js?v=20261214zz13"></script>
-  <script src="/welcome.js?v=20261221zz1"></script>
+  <script src="/welcome.js?v=20261225zz1"></script>
   <!-- CMS catalogs (static export). Stage only: the poller mirrors the CMS
        staging export onto this app's volume (/cms/v1/, gsa_cms_mirror), so the
        globe never waits on the CMS waking. Missing mirror or empty content =
@@ -1923,30 +1927,36 @@
   <script src="/gs-licence-ack.js?v=20261202lic1"></script>
   <script src="/extra-layers-registry.js?v=20261214zz15"></script>
   <script src="/mapillary-objects.js?v=20261214zz13"></script>
-  <script src="/crime.js?v=20261215zz33"></script>
+  <script src="/crime.js?v=20261225zz1"></script>
   <script src="/shipwrecks-registry.js?v=20261205sw1"></script>
   <script src="/extra-layers.js?v=20261214zz13"></script>
   <script src="/custom-packs-loader.js?v=20261214zz13"></script>
   <script src="/satellite-imagery-loader.js?v=20261214zz13"></script>
-  <script src="/live-feeds-loader.js?v=20261214zz15"></script>
-  <script src="/sdr-driver.js?v=20261214zz13"></script>
-  <script src="/sdr-layers.js?v=20261214zz13"></script>
-  <script src="/sdr-popup.js?v=20261214zz13"></script>
-  <script src="/mesh-chat.js?v=20261214zz13"></script>
-  <script src="/community-layers.js?v=20261214zz13"></script>
+  <script src="/live-feeds-loader.js?v=20261225zz1"></script>
+  <script src="/sdr-driver.js?v=20261225zz1"></script>
+  <script src="/sdr-remote-bridge.js?v=20261225zz1"></script>
+  <script src="/sdr-layers.js?v=20261225zz1"></script>
+  <script src="/sdr-popup.js?v=20261225zz1"></script>
+  <script src="/sdr-mayhem.js?v=20261225zz1"></script>
+  <script src="/sdr-workbench-extras.js?v=20261225zz1"></script>
+  <script src="/sdr-tx.js?v=20261225zz1"></script>
+  <script src="/sdr-scanbank.js?v=20261225zz1"></script>
+  <script src="/sdr-rf-layers.js?v=20261225zz1"></script>
+  <script src="/mesh-chat.js?v=20261225zz1"></script>
+  <script src="/community-layers.js?v=20261225zz1"></script>
   <script src="/cluster.js?v=20261214zz13"></script>
   <script src="/shipwrecks.js?v=20261205sw1"></script>
-  <script src="/live-cams.js?v=20261214zz13"></script>
-  <script src="/gdelt-news.js?v=20261214zz13"></script>
+  <script src="/live-cams.js?v=20261225zz1"></script>
+  <script src="/gdelt-news.js?v=20261225zz1"></script>
   <script src="/us-population.js?v=20261214zz13"></script>
   <script src="/world-population.js?v=20261214zz13"></script>
   <script src="/news-ticker.js?v=20261214zz13"></script>
   <script src="/measure.js?v=20261214zz13"></script>
-  <script src="/flat-earth-boot.js?v=20261221zz3"></script>
+  <script src="/flat-earth-boot.js?v=20261225zz1"></script>
   <script src="/street.js?v=20261214zz13"></script>
-  <script src="/cesium.js?v=20261221zz2"></script>
+  <script src="/cesium.js?v=20261225zz1"></script>
   <script src="/layer-sort.js?v=20261215zz33"></script>
-  <script src="/drag-popups.js?v=20261216dp4"></script>
-  <script src="/fullscreen-popups.js?v=20261221fs3"></script>
+  <script src="/drag-popups.js?v=20261225zz1"></script>
+  <script src="/fullscreen-popups.js?v=20261225zz1"></script>
 </body>
 </html>

@@ -123,12 +123,28 @@
     busy = true;
     try { pruneRail(); prunePicker(); hideEmptyPickerCats(); pruneTicker(); } finally { busy = false; }
   }
+  var pruneTimer = 0;
+  function schedulePrune() {
+    if (pruneTimer) return;
+    pruneTimer = setTimeout(function () { pruneTimer = 0; prune(); }, 50);
+  }
   function start() {
     prune();
-    new MutationObserver(function () { prune(); }).observe(document.body, { childList: true, subtree: true });
-    document.addEventListener("click", function () { setTimeout(prune, 0); setTimeout(prune, 300); }, true);
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var t = records[i].target;
+        var el = t && (t.nodeType === 1 ? t : t.parentElement);
+        if (!el || (el.closest && el.closest("#sdr-workbench, .gsr-wb, .gsr-sb-host"))) continue;
+        if (el === document.body || (el.closest && el.closest(".rail, [data-welcome-list], #status-line"))) { schedulePrune(); return; }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("click", function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target : null;
+      if (el && el.closest("#sdr-workbench, .gsr-wb")) return;
+      setTimeout(prune, 0); setTimeout(prune, 300);
+    }, true);
     var n = 0;
-    var t = setInterval(function () { prune(); if (++n > 60) clearInterval(t); }, 500);
+    var t = setInterval(function () { prune(); if (++n > 20) clearInterval(t); }, 500);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

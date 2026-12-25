@@ -102,6 +102,7 @@
     return items.filter((it) => it.t >= cut);
   }
   function load(force) {
+    if (!force && root.SITE_LAYERS && root.SITE_LAYERS.groups && !root.SITE_LAYERS.groups.news && !root.SITE_LAYERS.ticker) return Promise.resolve(items);
     if (loading) return Promise.resolve(items);
     if (!force && loadedAt && Date.now() - loadedAt < REFRESH_MS) return Promise.resolve(items);
     loading = true;

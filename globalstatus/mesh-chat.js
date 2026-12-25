@@ -20,8 +20,12 @@
   "use strict";
 
   var POLL_MS = 4000;
-  // Flip only after the off-site radio bridge and the relay secret are set up.
-  var RADIO_ENABLED = false;
+  // Browser LoRa radio bridge (active whenever a Meshtastic or MeshCore radio is connected).
+  var radioConnected = false;
+  var radioInfo = null;
+  var bridgeHighWater = 0;
+  var bridgeInitialized = false;
+  var webMessageHandlers = [];
   var GRID = 0.25;
   var MAX_TEXT = 280;
   var MAX_MESH_BYTES = 200;
@@ -96,6 +100,22 @@
     return !!(prefs && prefs.radio);
   }
 
+  function isBridgeActive() {
+    return !!(radioConnected && prefs.radio);
+  }
+
+  function bridgeSubText() {
+    if (!radioConnected) return "CONNECT MESH RADIO TO BRIDGE";
+    return prefs.radio ? "BRIDGING TO MESH RADIO" : "BRIDGE PAUSED";
+  }
+
+  function notifyWebMessage(room, msg) {
+    if (!msg || msg.source === "mesh") return;
+    for (var i = 0; i < webMessageHandlers.length; i += 1) {
+      try { webMessageHandlers[i](room, msg); } catch (e) { /* ignore handler errors */ }
+    }
+  }
+
   function utf8Bytes(text) {
     var s = String(text || "");
     var bytes = 0;
@@ -143,7 +163,8 @@
     prefs.send = storageGet(KEY.send) === "1";
     prefs.recv = storageGet(KEY.recv) === "1";
     prefs.area = storageGet(KEY.area) === "1";
-    prefs.radio = RADIO_ENABLED && storageGet(KEY.radio) === "1";
+    var savedRadio = storageGet(KEY.radio);
+    prefs.radio = savedRadio === "1" ? true : (savedRadio === "0" ? false : radioConnected);
     var nick = storageGet(KEY.nick);
     var room = storageGet(KEY.room);
     prefs.nick = validNick(nick) ? nick : "";
@@ -192,8 +213,9 @@
   }
 
   function wantsPoll() {
-    if (!prefs.recv) return false;
     if (root.document && root.document.hidden) return false;
+    if (isBridgeActive()) return true;
+    if (!prefs.recv) return false;
     if (!chatVisible()) return false;
     return true;
   }
@@ -240,8 +262,11 @@
       stamp.textContent = isNaN(when.getTime()) ? "" : when.toLocaleTimeString();
       row.appendChild(stamp);
       row.appendChild(el("b", "gs-mesh-chat-nick", message.nick || ""));
-      row.appendChild(el("span", "gs-mesh-chat-via", viaLabel(message)));
-      row.appendChild(el("span", "gs-mesh-chat-node", message.source === "mesh" && message.node ? String(message.node) : ""));
+      var viaEl = el("span", "gs-mesh-chat-via" + (message.source === "mesh" ? " is-mesh" : ""), viaLabel(message));
+      row.appendChild(viaEl);
+      if (message.source === "mesh" && message.node) {
+        row.appendChild(el("span", "gs-mesh-chat-node", String(message.node)));
+      }
       row.appendChild(el("p", "gs-mesh-chat-text", message.text || ""));
       if (typeof message.lat === "number" && typeof message.lon === "number") {
         row.appendChild(el("span", "gs-mesh-chat-area", "area " + message.lat.toFixed(2) + ", " + message.lon.toFixed(2)));
@@ -256,19 +281,29 @@
     ui.send.setAttribute("aria-pressed", prefs.send ? "true" : "false");
     ui.recv.setAttribute("aria-pressed", prefs.recv ? "true" : "false");
     ui.area.setAttribute("aria-pressed", prefs.area ? "true" : "false");
-    ui.radio.setAttribute("aria-pressed", prefs.radio ? "true" : "false");
+    ui.radio.setAttribute("aria-pressed", (radioConnected && prefs.radio) ? "true" : "false");
+    ui.radio.disabled = !radioConnected;
+    ui.radio.setAttribute("aria-disabled", radioConnected ? "false" : "true");
+    ui.radio.classList.toggle("is-disabled", !radioConnected);
+    ui.radio.title = radioConnected ? "Bridge messages between site chat and your connected mesh radio" : "Connect a Meshtastic or MeshCore radio in the MESH RADIO tab to bridge";
+    if (ui.radioSub) {
+      ui.radioSub.textContent = bridgeSubText();
+      ui.radioSub.classList.toggle("is-live", radioConnected && prefs.radio);
+      ui.radioSub.classList.toggle("is-paused", radioConnected && !prefs.radio);
+    }
     ui.form.querySelector("[data-gs-mesh-send]").disabled = !prefs.send;
     var clean = cleanText(ui.draft.value);
     ui.count.textContent = clean.length + "/" + MAX_TEXT;
     renderLog();
-    if (!allowNetwork(prefs)) {
+    if (isBridgeActive()) {
+      var rName = radioInfo && radioInfo.name ? " (" + radioInfo.name + ")" : "";
+      setStatus("Bridging site chat ↔ your mesh radio" + rName + ". New web messages transmit over LoRa and over-the-air channel texts appear here.");
+    } else if (!allowNetwork(prefs)) {
       setStatus("Off. No messages are sent or requested.");
     } else if (!prefs.recv) {
       setStatus("Share is on, receive is off. Your messages are sent, but you will not see other people's.");
     } else if (!prefs.send) {
       setStatus("Share is off. You can read the room, and nothing you type is sent.");
-    } else if (prefs.radio) {
-      setStatus("On. Share also queues text for the radio mesh. Locations stay on the website.");
     } else {
       setStatus("On. New messages are checked every few seconds while this tab is open.");
     }
@@ -299,8 +334,26 @@
       .then(function (out) {
         var list = out.body && out.body.messages;
         if (out.response.ok && Array.isArray(list)) {
+          var firstLoad = !bridgeInitialized && since === 0;
           var i;
-          for (i = 0; i < list.length; i += 1) upsert(list[i]);
+          var fresh = [];
+          for (i = 0; i < list.length; i += 1) {
+            var item = list[i];
+            var isNew = item && typeof item.id === "number" && !seen[item.id];
+            upsert(item);
+            if (isNew) fresh.push(item);
+          }
+          if (firstLoad) {
+            bridgeHighWater = since;
+            bridgeInitialized = true;
+          } else if (isBridgeActive()) {
+            for (i = 0; i < fresh.length; i += 1) {
+              if (fresh[i].id > bridgeHighWater) {
+                bridgeHighWater = fresh[i].id;
+                if (fresh[i].source !== "mesh") notifyWebMessage(room, fresh[i]);
+              }
+            }
+          }
           renderLog();
           syncDots();
         } else if (out.response.status !== 429) {
@@ -334,15 +387,14 @@
       setStatus("Write 1 to 280 characters. Links and HTML are removed.", "warn");
       return;
     }
-    if (prefs.radio && utf8Bytes(text) > MAX_MESH_BYTES) {
-      setStatus("Radio mesh keeps messages to 200 bytes. Shorten this one.", "warn");
-      return;
+    if (isBridgeActive() && utf8Bytes(text) > MAX_MESH_BYTES) {
+      setStatus("Note: messages over 200 bytes are trimmed when bridged to LoRa.", "warn");
     }
     prefs.nick = nick;
     prefs.room = room;
     savePrefs();
     var body = { room: room, nick: nick, text: text };
-    if (RADIO_ENABLED && prefs.radio) body.radio = true;
+    // Local browser LoRa bridge forwards directly via connected radio; no server HMAC radio flag needed.
     if (prefs.area && fix) {
       body.lat = fix.lat;
       body.lon = fix.lon;
@@ -368,10 +420,13 @@
           return;
         }
         upsert(out.body.message);
+        if (out.body.message.id > bridgeHighWater) bridgeHighWater = out.body.message.id;
+        bridgeInitialized = true;
+        if (isBridgeActive()) notifyWebMessage(room, out.body.message);
         ui.draft.value = "";
         paint();
         syncDots();
-        setStatus("Sent.");
+        setStatus(isBridgeActive() ? "Sent to site chat & queued for mesh radio." : "Sent.");
       })
       .catch(function () {
         setStatus("Can't reach Global Status right now.", "warn");
@@ -486,19 +541,24 @@
   }
 
   function onToggle(which) {
+    if (which === "mqtt") { if (root.GsaSdr && root.GsaSdr.setMqttFeed) { var cur = Boolean(root.GsaSdr.mqttState && root.GsaSdr.mqttState().on); root.GsaSdr.setMqttFeed(!cur); } return; }
     if (which === "send") prefs.send = !prefs.send;
     if (which === "recv") prefs.recv = !prefs.recv;
     if (which === "area") prefs.area = !prefs.area;
     if (which === "radio") {
-      if (!RADIO_ENABLED) return;
+      if (!radioConnected) return;
       prefs.radio = !prefs.radio;
+      if (prefs.radio) {
+        bridgeHighWater = since;
+        bridgeInitialized = since > 0;
+      }
     }
     prefs.nick = currentNick() || prefs.nick;
     prefs.room = currentRoom() || prefs.room;
     savePrefs();
     paint();
-    if (!allowNetwork(prefs)) stopPoll();
-    else if (prefs.recv) schedulePoll(300);
+    if (!wantsPoll()) stopPoll();
+    else schedulePoll(300);
     if (which === "area") watchArea();
     else syncDots();
   }
@@ -546,18 +606,23 @@
     var send = toggle("send", "Share messages", prefs.send);
     var recv = toggle("recv", "Receive messages", prefs.recv);
     var area = toggle("area", "Show my area", prefs.area);
-    var radio = toggle("radio", "Send to radio mesh", prefs.radio);
-    if (!RADIO_ENABLED) {
-      radio.disabled = true;
-      radio.setAttribute("aria-disabled", "true");
-      radio.title = "Radio bridge not connected";
-      radio.classList.add("is-disabled");
-      radio.querySelector(".gs-mesh-chat-toggle-label").appendChild(el("small", "gs-mesh-chat-toggle-sub", "radio bridge not connected"));
-    }
+    var radio = toggle("radio", "Bridge site chat ↔ my mesh radio", radioConnected && prefs.radio);
+    var radioSub = el("small", "gs-mesh-chat-toggle-sub", bridgeSubText());
+    radio.querySelector(".gs-mesh-chat-toggle-label").appendChild(radioSub);
+    radio.disabled = !radioConnected;
+    radio.setAttribute("aria-disabled", radioConnected ? "false" : "true");
+    radio.classList.toggle("is-disabled", !radioConnected);
     toggles.appendChild(send);
     toggles.appendChild(recv);
     toggles.appendChild(area);
     toggles.appendChild(radio);
+    var mqttOn = Boolean(root.GsaSdr && root.GsaSdr.mqttState && root.GsaSdr.mqttState().on);
+    var mqtt = toggle("mqtt", "Include Public MQTT Mesh Feed", mqttOn);
+    var mqttSub = el("small", "gs-mesh-chat-toggle-sub", "Opt-in public Meshtastic MQTT pins (off by default)");
+    mqtt.querySelector(".gs-mesh-chat-toggle-label").appendChild(mqttSub);
+    mqtt.setAttribute("data-mesh-chat-mqtt", "");
+    toggles.appendChild(mqtt);
+    root.addEventListener("gs:mqtt-feed", function (ev) { var on = Boolean(ev && ev.detail && ev.detail.on); mqtt.setAttribute("aria-pressed", on ? "true" : "false"); });
 
     var log = el("div", "gs-mesh-chat-log");
     log.setAttribute("role", "log");
@@ -600,7 +665,7 @@
     rootEl.appendChild(status);
     rootEl.appendChild(note);
 
-    ui = { root: rootEl, room: room, nick: nick, send: send, recv: recv, area: area, radio: radio, log: log, form: form, draft: draft, count: count, status: status };
+    ui = { root: rootEl, room: room, nick: nick, send: send, recv: recv, area: area, radio: radio, radioSub: radioSub, log: log, form: form, draft: draft, count: count, status: status };
     room.addEventListener("change", function () {
       var next = currentRoom();
       if (!next) return;
@@ -609,9 +674,11 @@
         messages = [];
         seen = {};
         since = 0;
+        bridgeHighWater = 0;
+        bridgeInitialized = false;
         savePrefs();
         paint();
-        if (prefs.recv) schedulePoll(300);
+        if (wantsPoll()) schedulePoll(300);
       }
     });
     return rootEl;
@@ -719,6 +786,173 @@
     root.document.addEventListener("visibilitychange", onVisibility);
   }
 
+  function setRadioConnected(connected, info) {
+    radioConnected = Boolean(connected);
+    radioInfo = radioConnected ? (info || null) : null;
+    if (radioConnected) {
+      var saved = storageGet(KEY.radio);
+      // Auto-on when a mesh radio connects unless user explicitly paused it ("0")
+      prefs.radio = saved !== "0";
+      bridgeHighWater = since;
+      bridgeInitialized = since > 0;
+    } else {
+      prefs.radio = false;
+    }
+    paint();
+    if (wantsPoll()) schedulePoll(300);
+    else stopPoll();
+  }
+
+  function onWebMessage(fn) {
+    if (typeof fn === "function" && webMessageHandlers.indexOf(fn) === -1) {
+      webMessageHandlers.push(fn);
+    }
+  }
+
+  function injectMessage(msg) {
+    if (!msg || typeof msg.id !== "number") return;
+    upsert(msg);
+    if (msg.id > bridgeHighWater) bridgeHighWater = msg.id;
+    renderLog();
+    syncDots();
+  }
+
+  function getRoom() {
+    return currentRoom() || prefs.room || "global";
+  }
+
+  // ------------------------------------------------------------------ GS-247 mesh upgrades (pure helpers)
+  // Hop / signal line colours, delivery badges, offline reconnect queue and DM isolation.
+  var HOP_LINE_COLORS = { strong: "#12b76a", medium: "#f59e0b", weak: "#f87171", unknown: "#38bdf8" };
+  function linkQuality(snr, rssi) {
+    var s = typeof snr === "number" && isFinite(snr) ? snr : null;
+    var r = typeof rssi === "number" && isFinite(rssi) && rssi !== 0 ? rssi : null;
+    var level = "unknown";
+    if (s != null) level = s >= 5 ? "strong" : s >= -5 ? "medium" : "weak";
+    else if (r != null) level = r >= -95 ? "strong" : r >= -115 ? "medium" : "weak";
+    return { level: level, color: HOP_LINE_COLORS[level], dashed: level === "unknown" };
+  }
+
+  // Presence payload for /mesh/relay.php?action=presence: the reporting radio plus every
+  // heard over-the-air neighbour with coordinates (when known), snr, rssi and hopsAway.
+  function presencePayload(radio, neighbors) {
+    radio = radio || {};
+    var out = {
+      nodeId: String(radio.nodeId || ""),
+      shortName: String(radio.shortName || ""),
+      longName: String(radio.longName || ""),
+      protocol: radio.protocol === "meshcore" ? "meshcore" : "meshtastic",
+      lat: radio.lat,
+      lon: radio.lon,
+      locSource: radio.locSource === "site-geo" ? "site-geo" : "radio-gps",
+      neighbors: []
+    };
+    var tele = {};
+    ["battery", "voltage", "chUtil", "airUtilTx", "uptime"].forEach(function (k) {
+      if (typeof radio[k] === "number" && isFinite(radio[k])) tele[k] = radio[k];
+    });
+    if (Object.keys(tele).length) out.telemetry = tele;
+    (neighbors || []).forEach(function (n) {
+      if (!n || !n.nodeId || n.nodeId === out.nodeId || n.viaMqtt) return;
+      var item = { nodeId: String(n.nodeId), shortName: String(n.shortName || ""), longName: String(n.longName || "") };
+      if (typeof n.lat === "number" && typeof n.lon === "number" && isFinite(n.lat) && isFinite(n.lon)) { item.lat = n.lat; item.lon = n.lon; }
+      if (typeof n.snr === "number" && isFinite(n.snr)) item.snr = n.snr;
+      if (typeof n.rssi === "number" && isFinite(n.rssi)) item.rssi = n.rssi;
+      var hops = typeof n.hopsAway === "number" ? n.hopsAway : n.hops;
+      if (typeof hops === "number" && isFinite(hops)) { item.hops = hops; item.hopsAway = hops; }
+      ["battery", "voltage", "chUtil", "airUtilTx"].forEach(function (k) {
+        if (typeof n[k] === "number" && isFinite(n[k])) item[k] = n[k];
+      });
+      out.neighbors.push(item);
+    });
+    return out;
+  }
+
+  // Hop lines from the peers list: each site radio -> each neighbour it hears, and one line
+  // between two connected site radios when either reports hearing the other over LoRa.
+  function hopLinksFromPeers(peers) {
+    var byId = {}, links = [], seen = {};
+    (peers || []).forEach(function (p) { if (p && p.nodeId) byId[p.nodeId] = p; });
+    function ok(lat, lon) { return typeof lat === "number" && typeof lon === "number" && isFinite(lat) && isFinite(lon) && !(Math.abs(lat) < 1e-4 && Math.abs(lon) < 1e-4); }
+    function nm(x) { return (x && (x.shortName || x.longName || x.nodeId)) || "?"; }
+    (peers || []).forEach(function (p) {
+      if (!p || !p.nodeId || !ok(p.lat, p.lon) || !Array.isArray(p.neighbors)) return;
+      p.neighbors.forEach(function (nb) {
+        if (!nb || !nb.nodeId || nb.nodeId === p.nodeId) return;
+        var other = byId[nb.nodeId];
+        var lat = other && ok(other.lat, other.lon) ? other.lat : nb.lat;
+        var lon = other && ok(other.lat, other.lon) ? other.lon : nb.lon;
+        if (!ok(lat, lon)) return;
+        var key = [p.nodeId, nb.nodeId].sort().join("|");
+        if (seen[key]) {
+          // keep the better-known signal if the reverse direction reports one
+          var ex = seen[key];
+          if (ex.snr == null && typeof nb.snr === "number") ex.snr = nb.snr;
+          if (ex.rssi == null && typeof nb.rssi === "number") ex.rssi = nb.rssi;
+          return;
+        }
+        var ln = {
+          id: "hop-" + key, aId: p.nodeId, bId: nb.nodeId,
+          aName: nm(p), bName: other ? nm(other) : nm(nb),
+          aLat: p.lat, aLon: p.lon, bLat: lat, bLon: lon,
+          peerToPeer: Boolean(other), hops: typeof nb.hopsAway === "number" ? nb.hopsAway : nb.hops
+        };
+        if (typeof nb.snr === "number" && isFinite(nb.snr)) ln.snr = nb.snr;
+        if (typeof nb.rssi === "number" && isFinite(nb.rssi)) ln.rssi = nb.rssi;
+        seen[key] = ln;
+        links.push(ln);
+      });
+    });
+    return links;
+  }
+
+  // Delivery status badge for an outbound LoRa message.
+  // queued -> sent -> ack (green) | noack / failed (amber/red)
+  function ackBadge(msg) {
+    var stt = msg && msg.status;
+    if (stt === "queued") return { key: "queued", text: "Queued", cls: "is-queued" };
+    if (stt === "sending") return { key: "sending", text: "Sending\u2026", cls: "is-sending" };
+    if (stt === "delivered" || stt === "ack") return { key: "ack", text: "\u2713 ACK", cls: "is-ack" };
+    if (stt === "noack") return { key: "noack", text: "\u26a0 No ACK", cls: "is-noack" };
+    if (stt === "failed") return { key: "failed", text: "\u26a0 " + ((msg && msg.statusText) || "Failed"), cls: "is-failed" };
+    if (stt === "sent") {
+      if (msg && msg.awaitAck) return { key: "sent", text: "Sent \u00b7 waiting for ACK", cls: "is-sent" };
+      return { key: "sent", text: "Sent", cls: "is-sent" };
+    }
+    return { key: "", text: (msg && msg.statusText) || "", cls: "" };
+  }
+
+  // In-memory offline reconnect queue: capped (20) with a 5-minute expiry.
+  function createOfflineQueue(opts) {
+    opts = opts || {};
+    var cap = opts.cap || 20, ttl = opts.ttlMs || 5 * 60e3;
+    var now = opts.now || function () { return Date.now(); };
+    var items = [];
+    function prune() { var cut = now() - ttl; items = items.filter(function (x) { return x.queuedAt >= cut; }); }
+    return {
+      push: function (item) {
+        prune();
+        var rec = Object.assign({}, item, { queuedAt: now() });
+        items.push(rec);
+        var dropped = null;
+        while (items.length > cap) dropped = items.shift();
+        return { size: items.length, dropped: dropped };
+      },
+      drain: function () { prune(); var out = items; items = []; return out; },
+      size: function () { prune(); return items.length; },
+      list: function () { prune(); return items.slice(); },
+      clear: function () { items = []; }
+    };
+  }
+
+  // Direct (unicast) LoRa messages must never be posted into public GLOBAL CHAT.
+  function isPublicBridgeable(ev) {
+    if (!ev || ev.dm) return false;
+    if (ev.broadcast === false) return false;
+    if (ev.to != null && ev.to !== 0xffffffff) return false;
+    return !!ev.text;
+  }
+
   var api = {
     cleanText: cleanText,
     validNick: validNick,
@@ -730,7 +964,18 @@
     viaLabel: viaLabel,
     loadPrefs: loadPrefs,
     install: install,
-    ensureTab: ensureTab
+    ensureTab: ensureTab,
+    setRadioConnected: setRadioConnected,
+    isBridgeActive: isBridgeActive,
+    getRoom: getRoom,
+    onWebMessage: onWebMessage,
+    injectMessage: injectMessage,
+    linkQuality: linkQuality,
+    presencePayload: presencePayload,
+    hopLinksFromPeers: hopLinksFromPeers,
+    ackBadge: ackBadge,
+    createOfflineQueue: createOfflineQueue,
+    isPublicBridgeable: isPublicBridgeable
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -742,7 +987,13 @@
       allowNetwork: allowNetwork,
       wantsRadio: wantsRadio,
       utf8Bytes: utf8Bytes,
-      viaLabel: viaLabel
+      viaLabel: viaLabel,
+      linkQuality: linkQuality,
+      presencePayload: presencePayload,
+      hopLinksFromPeers: hopLinksFromPeers,
+      ackBadge: ackBadge,
+      createOfflineQueue: createOfflineQueue,
+      isPublicBridgeable: isPublicBridgeable
     };
   }
   root.GsaMeshChat = api;

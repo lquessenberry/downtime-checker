@@ -54,7 +54,7 @@ assert.ok(db.includes("if (alpha <= 0) { b.show = false; px0 = 0; continue; }"))
 assert.ok(/st\.hudClosed = false;\s*\/\/[^\n]*\n\s*loadSheet\(FX\.fall\); loadSheet\(FX\.blast\);\s*bindDrag\(\);/.test(as));
 
 // Cache busting.
-assert.ok(html.includes('<script src="/nuke-blast-fx.js?v=20261211nk2"><\/script>\n  <script src="/effects-radius.js?v=20261211nk2"><\/script>'));
+assert.ok(html.includes('<script src="/nuke-blast-fx.js?v=20261211nk2"><\/script>\n  <script src="/effects-radius.js?v=20261222sp1"><\/script>'));
 assert.ok(/\/asteroid-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(html));
 assert.ok(/\/dambreak-sim\.js\?v=2026\d{4}[a-z0-9]+"/.test(html));
 assert.ok(/var CACHE = "gs-splash-\d{8}[a-z]{2}\d";/.test(sw));
