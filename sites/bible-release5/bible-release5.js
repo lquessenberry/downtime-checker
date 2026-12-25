@@ -1438,8 +1438,11 @@
     );
   }
 
-  function build70WeeksSvg(milestones, activeIdx) {
-    // Matches the classic 70-weeks arc diagram with explicit day-for-a-year math + AD 66–70 epilogue
+  function build70WeeksSvg(milestones, activeIdx, prevIdx) {
+    // Matches the classic 70-weeks arc diagram with explicit day-for-a-year math + AD 66–70 epilogue.
+    // GS-270: the chart animates live with the map pins. Arcs/symbols stay dim until the timeline
+    // reaches their end milestone, then light up and draw in; a gold progress rail runs 457 BC -> active step.
+    if (typeof prevIdx !== "number") prevIdx = activeIdx;
     var nodes = [
       { idx: 0, x: 56,  date: "457 BC",   line1: "Artaxerxes", line2: "Decree (Susa)", col: "#f59e0b" },
       { idx: 1, x: 138, date: "408 BC",   line1: "City & Temple", line2: "Restored", col: "#38bdf8" },
@@ -1450,48 +1453,75 @@
       { idx: 6, x: 682, date: "AD 70",    line1: "Titus Destroys", line2: "Temple", col: "#f97316", epilogue: true }
     ];
     var yAxis = 152;
+    // A piece that lights up at step "at": dim before, lit after; draws in when it is newly reached.
+    function part(at, inner, extra) {
+      var lit = activeIdx >= at;
+      var drawing = lit && prevIdx < at && prevIdx !== activeIdx;
+      return '<g class="br5-70w-part ' + (lit ? "is-lit" : "is-dim") + (drawing ? " is-drawing" : "") + (extra ? " " + extra : "") + '">' + inner + '</g>';
+    }
+    function arc(d, stroke, w, dash) {
+      return '<path class="br5-70w-arc" pathLength="1" d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + w + '"' + (dash ? ' data-dash="' + dash + '"' : "") + '/>';
+    }
+    var prevX = nodes[Math.max(0, Math.min(6, prevIdx))].x;
+    var activeX = nodes[Math.max(0, Math.min(6, activeIdx))].x;
     var svg =
       '<div class="br5-70w-svg-wrap">' +
       '<svg class="br5-70w-svg" viewBox="0 0 740 245" role="img" aria-label="Daniel 9 70 Weeks Prophecy Timeline: 457 BC to AD 34 plus AD 66 to 70 epilogue">' +
       /* Overarching Red Arc: 490 yrs (70 weeks) 457 BC -> AD 34 */
-      '<path d="M 56 152 A 226 118 0 0 1 508 152" fill="none" stroke="#ef4444" stroke-width="3.2"/>' +
-      '<text x="282" y="22" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="800">490 yrs (70 weeks = 490 prophetic days)</text>' +
-      '<text x="282" y="36" text-anchor="middle" fill="#94a3b8" font-size="10">457 BC + AD 34 − 1 (no year zero) = 490 literal years · Num 14:34; Ezek 4:6</text>' +
+      part(4,
+        arc("M 56 152 A 226 118 0 0 1 508 152", "#ef4444", "3.2") +
+        '<text x="282" y="22" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="800">490 yrs (70 weeks = 490 prophetic days)</text>' +
+        '<text x="282" y="36" text-anchor="middle" fill="#94a3b8" font-size="10">457 BC + AD 34 − 1 (no year zero) = 490 literal years · Num 14:34; Ezek 4:6</text>') +
       /* Blue Left Arc: 483 yrs (69 weeks) 457 BC -> AD 27 */
-      '<path d="M 56 152 A 150 68 0 0 1 356 152" fill="none" stroke="#38bdf8" stroke-width="2.8"/>' +
-      '<text x="206" y="75" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">483 yrs (69 weeks)</text>' +
+      part(2,
+        arc("M 56 152 A 150 68 0 0 1 356 152", "#38bdf8", "2.8") +
+        '<text x="206" y="75" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">483 yrs (69 weeks)</text>') +
       /* Sub-brackets: 7 wks (49 yrs) + 62 wks (434 yrs) */
-      '<path d="M 56 152 A 41 24 0 0 1 138 152" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-dasharray="4 2"/>' +
-      '<text x="97" y="122" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="700">7 wks (49 yrs)</text>' +
-      '<path d="M 138 152 A 109 36 0 0 1 356 152" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="4 2"/>' +
-      '<text x="247" y="110" text-anchor="middle" fill="#bfdbfe" font-size="10" font-weight="700">62 wks (434 yrs)</text>' +
+      part(1,
+        arc("M 56 152 A 41 24 0 0 1 138 152", "#0ea5e9", "1.8", "4 2") +
+        '<text x="97" y="122" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="700">7 wks (49 yrs)</text>') +
+      part(2,
+        arc("M 138 152 A 109 36 0 0 1 356 152", "#60a5fa", "1.8", "4 2") +
+        '<text x="247" y="110" text-anchor="middle" fill="#bfdbfe" font-size="10" font-weight="700">62 wks (434 yrs)</text>') +
       /* Blue Right Arc: 7 yrs (1 week) AD 27 -> AD 34 */
-      '<path d="M 356 152 A 76 54 0 0 1 508 152" fill="none" stroke="#60a5fa" stroke-width="2.8"/>' +
-      '<text x="432" y="90" text-anchor="middle" fill="#93c5fd" font-size="11.5" font-weight="800">7 yrs (1 week)</text>' +
+      part(4,
+        arc("M 356 152 A 76 54 0 0 1 508 152", "#60a5fa", "2.8") +
+        '<text x="432" y="90" text-anchor="middle" fill="#93c5fd" font-size="11.5" font-weight="800">7 yrs (1 week)</text>') +
       /* Two 3.5-year half-week sub-arcs */
-      '<path d="M 356 152 A 38 22 0 0 1 432 152" fill="none" stroke="#a855f7" stroke-width="2"/>' +
-      '<path d="M 432 152 A 38 22 0 0 1 508 152" fill="none" stroke="#a855f7" stroke-width="2"/>' +
-      '<text x="394" y="170" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">3½ yrs</text>' +
-      '<text x="470" y="170" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">3½ yrs</text>' +
+      part(3,
+        arc("M 356 152 A 38 22 0 0 1 432 152", "#a855f7", "2") +
+        '<text x="394" y="170" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">3½ yrs</text>') +
+      part(4,
+        arc("M 432 152 A 38 22 0 0 1 508 152", "#a855f7", "2") +
+        '<text x="470" y="170" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">3½ yrs</text>') +
       /* Crisp Cross at AD 31 (Midst of the 70th Week) */
-      '<g stroke="#fde047" stroke-width="3.4" stroke-linecap="round">' +
-        '<line x1="432" y1="103" x2="432" y2="152"/>' +
-        '<line x1="418" y1="117" x2="446" y2="117"/>' +
-      '</g>' +
-      /* Main Timeline Bar (457 BC -> AD 34) + Dashed Epilogue Continuation (AD 34 -> AD 70) */
-      '<line x1="28" y1="' + yAxis + '" x2="516" y2="' + yAxis + '" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>' +
-      '<line x1="516" y1="' + yAxis + '" x2="704" y2="' + yAxis + '" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 4"/>' +
-      '<text x="642" y="132" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">AD 66–70 Epilogue</text>';
+      part(3,
+        '<g stroke="#fde047" stroke-width="3.4" stroke-linecap="round">' +
+          '<line x1="432" y1="103" x2="432" y2="152"/>' +
+          '<line x1="418" y1="117" x2="446" y2="117"/>' +
+        '</g>', "br5-70w-cross") +
+      /* Main Timeline Bar: dim ghost rail + lit gold progress rail (457 BC -> active step) */
+      '<line class="br5-70w-ghost" x1="28" y1="' + yAxis + '" x2="704" y2="' + yAxis + '" stroke="rgba(255,255,255,0.16)" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<line class="br5-70w-progress" x1="56" y1="' + yAxis + '" x2="682" y2="' + yAxis + '" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round" pathLength="1"' +
+        ' data-from="' + ((prevX - 56) / 626).toFixed(4) + '" data-to="' + ((activeX - 56) / 626).toFixed(4) + '"/>' +
+      /* Dashed Epilogue Continuation (AD 34 -> AD 70) */
+      '<line x1="516" y1="' + yAxis + '" x2="704" y2="' + yAxis + '" stroke="rgba(255,255,255,0.16)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+      part(5, '<line x1="516" y1="' + yAxis + '" x2="604" y2="' + yAxis + '" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 4"/>') +
+      part(6, '<line x1="604" y1="' + yAxis + '" x2="704" y2="' + yAxis + '" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 4"/>') +
+      part(5, '<text x="642" y="132" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">AD 66–70 Epilogue</text>');
 
     nodes.forEach(function (n) {
       var isActive = n.idx === activeIdx;
+      var state = isActive ? " is-active" : (n.idx < activeIdx ? " is-reached" : " is-future");
       var tickBottom = n.cross ? 196 : 182;
       var labelY = n.cross ? 210 : 197;
       svg +=
-        '<g class="br5-70w-node' + (isActive ? ' is-active' : '') + '" data-d70-idx="' + n.idx + '">' +
+        '<g class="br5-70w-node' + state + '" data-d70-idx="' + n.idx + '">' +
           '<line x1="' + n.x + '" y1="138" x2="' + n.x + '" y2="' + tickBottom + '" stroke="' + (isActive ? '#fde047' : n.col) + '" stroke-width="' + (isActive ? 3 : 2.2) + '"/>' +
+          (isActive ? '<circle class="br5-70w-halo" cx="' + n.x + '" cy="' + yAxis + '" r="9" fill="none" stroke="#fde047" stroke-width="2.2"/>' +
+            '<circle class="br5-70w-ring" cx="' + n.x + '" cy="' + yAxis + '" r="11" fill="none" stroke="#fde047" stroke-width="1.6" stroke-opacity="0.9"/>' : '') +
           '<circle class="node-dot" cx="' + n.x + '" cy="' + yAxis + '" r="' + (isActive ? 7.5 : 5.5) + '" fill="' + n.col + '" stroke="' + (isActive ? '#fde047' : '#ffffff') + '" stroke-width="2"/>' +
-          '<text x="' + n.x + '" y="' + labelY + '" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">' + esc(n.date) + '</text>' +
+          '<text x="' + n.x + '" y="' + labelY + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : '#f8fafc') + '" font-size="11" font-weight="800">' + esc(n.date) + '</text>' +
           '<text x="' + n.x + '" y="' + (labelY + 13) + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : '#fca5a5') + '" font-size="9.5" font-weight="700">' + esc(n.line1) + '</text>' +
           '<text x="' + n.x + '" y="' + (labelY + 24) + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : '#fca5a5') + '" font-size="9.5" font-weight="700">' + esc(n.line2) + '</text>' +
         '</g>';
@@ -1501,12 +1531,50 @@
     return svg;
   }
 
+  // GS-270: run the progress-rail and arc draw-in transitions right after the chart is put in the DOM.
+  function animate70WeeksSvg(host) {
+    var svg = host && host.querySelector(".br5-70w-svg");
+    if (!svg) return;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* old browser */ }
+    var rail = svg.querySelector(".br5-70w-progress");
+    var draws = [];
+    if (rail) {
+      var from = parseFloat(rail.getAttribute("data-from")) || 0;
+      var to = parseFloat(rail.getAttribute("data-to")) || 0;
+      rail.style.strokeDasharray = "1 1";
+      rail.style.strokeDashoffset = String(1 - (reduce ? to : from));
+      draws.push(function () { rail.style.strokeDashoffset = String(1 - to); });
+    }
+    svg.querySelectorAll(".br5-70w-part").forEach(function (g) {
+      var drawing = g.classList.contains("is-drawing") && !reduce;
+      g.querySelectorAll(".br5-70w-arc").forEach(function (pth) {
+        var dash = pth.getAttribute("data-dash");
+        if (dash) {
+          // Dashed sub-brackets keep their dash pattern; they fade in with the group instead.
+          pth.setAttribute("stroke-dasharray", dash);
+          return;
+        }
+        pth.style.strokeDasharray = "1 1";
+        pth.style.strokeDashoffset = drawing ? "1" : "0";
+        if (drawing) draws.push(function () { pth.style.strokeDashoffset = "0"; });
+      });
+    });
+    if (!draws.length) return;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        draws.forEach(function (fn) { fn(); });
+      });
+    });
+  }
+
   function openDaniel70Weeks() {
     var key = "bp-daniel-70-weeks";
     var p = createPanel(key, "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", { wide: true });
     return fetchJson("/bible-release5/data/daniel-70-weeks.json").then(function (data) {
       var activeTab = "timeline";
       var activeIdx = 0;
+      var prevIdx = 0; // GS-270: where the chart progress rail animates from
 
       function renderGlobe() {
         clearEntities(key);
@@ -1543,7 +1611,9 @@
       }
 
       function focusMilestone(idx, doFly) {
-        activeIdx = Math.max(0, Math.min(data.milestones.length - 1, idx));
+        var nextIdx = Math.max(0, Math.min(data.milestones.length - 1, idx));
+        if (nextIdx !== activeIdx) prevIdx = activeIdx;
+        activeIdx = nextIdx;
         renderGlobe();
         renderUi();
         if (doFly) {
@@ -1585,7 +1655,7 @@
             '</div>';
 
           // Interactive SVG Timeline Chart
-          html += build70WeeksSvg(data.milestones, activeIdx);
+          html += build70WeeksSvg(data.milestones, activeIdx, prevIdx);
 
           // Prev / Play / Next Stepper + Overview button
           html +=
@@ -1667,6 +1737,8 @@
 
         html += '<div class="br5-note">' + esc(data.credit) + '</div>';
         p.body.innerHTML = html;
+        if (activeTab === "timeline") animate70WeeksSvg(p.body);
+        prevIdx = activeIdx;
 
         // Wire tabs
         p.body.querySelectorAll("[data-tab]").forEach(function (btn) {
