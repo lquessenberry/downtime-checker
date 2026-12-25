@@ -310,3 +310,9 @@
   .br5-70w-math-grid { grid-template-columns: 1fr; }
   .br5-compare-grid { grid-template-columns: 1fr; }
 }
+
+.br5-body > * { flex-shrink: 0; }
+.br5-70w-svg-wrap { flex-shrink: 0; min-height: 215px; }
+.br5-70w-svg { height: auto; aspect-ratio: 740 / 245; }
+.br5-sky-scene-wrap { flex-shrink: 0; }
+.br5-sky-scene-svg { width: 100%; height: auto; aspect-ratio: 720 / 210; }
