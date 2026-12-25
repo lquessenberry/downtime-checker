@@ -131,7 +131,11 @@ if [ -z "${FLY_API_TOKEN:-}" ]; then
 fi
 
 # Every started machine gets the same files; stopped machines are reported, not started.
-fly machine list -a "$APP" --json > "$WORK/machines.json"
+FLY_BIN="$(command -v flyctl || command -v fly || true)"
+if [ -z "$FLY_BIN" ]; then
+  echo "::error::Neither flyctl nor fly is on PATH"; exit 127
+fi
+"$FLY_BIN" machine list -a "$APP" --json > "$WORK/machines.json"
 mapfile -t STARTED < <(python3 -c 'import json,sys; [print(m["id"]) for m in json.load(open(sys.argv[1])) if m.get("state")=="started"]' "$WORK/machines.json")
 mapfile -t OTHER < <(python3 -c 'import json,sys; [print(m["id"]+" "+str(m.get("state"))) for m in json.load(open(sys.argv[1])) if m.get("state")!="started" and m.get("state")!="destroyed"]' "$WORK/machines.json")
 if [ "${#STARTED[@]}" -eq 0 ]; then
@@ -143,7 +147,7 @@ fi
 
 for M in "${STARTED[@]}"; do
   echo "== $APP machine $M"
-  fly ssh sftp put -a "$APP" --machine "$M" "$TGZ" "/tmp/$TAG.tgz" --quiet
-  fly ssh sftp put -a "$APP" --machine "$M" "$WORK/$TAG.sh" "/tmp/$TAG.sh" --quiet
-  fly ssh console -a "$APP" --machine "$M" --quiet -C "sh /tmp/$TAG.sh $TAG"
+  "$FLY_BIN" ssh sftp put -a "$APP" --machine "$M" "$TGZ" "/tmp/$TAG.tgz" --quiet
+  "$FLY_BIN" ssh sftp put -a "$APP" --machine "$M" "$WORK/$TAG.sh" "/tmp/$TAG.sh" --quiet
+  "$FLY_BIN" ssh console -a "$APP" --machine "$M" --quiet -C "sh /tmp/$TAG.sh $TAG"
 done
