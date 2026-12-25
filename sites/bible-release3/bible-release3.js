@@ -88,30 +88,53 @@
     return jsonCache[url];
   }
 
+  function resolveViewer(api) {
+    if (api && typeof api.viewer === "function") {
+      var v = api.viewer();
+      if (v) return v;
+    } else if (api && api.viewer && typeof api.viewer.isDestroyed === "function") {
+      return api.viewer;
+    }
+    if (viewerRef && typeof viewerRef.isDestroyed === "function") return viewerRef;
+    if (root.viewer && typeof root.viewer.isDestroyed === "function") return root.viewer;
+    return null;
+  }
+
+  function getViewer() {
+    var v = resolveViewer(null);
+    if (v && !v.isDestroyed()) return v;
+    return null;
+  }
+
   function clearExtraEntities(key) {
     var h = extraHandles[key];
-    if (h && h.entities && viewerRef && viewerRef.entities) {
+    var v = getViewer();
+    if (h && h.entities && v && v.entities) {
       h.entities.forEach(function (e) {
-        try { viewerRef.entities.remove(e); } catch (_) {}
+        try { v.entities.remove(e); } catch (_) {}
       });
+      if (v.scene && v.scene.requestRender) v.scene.requestRender();
     }
     delete extraHandles[key];
   }
 
   function clearToolEntities(key) {
     var list = toolEntities[key];
-    if (list && viewerRef && viewerRef.entities) {
+    var v = getViewer();
+    if (list && v && v.entities) {
       list.forEach(function (e) {
-        try { viewerRef.entities.remove(e); } catch (_) {}
+        try { v.entities.remove(e); } catch (_) {}
       });
+      if (v.scene && v.scene.requestRender) v.scene.requestRender();
     }
     toolEntities[key] = [];
   }
 
   function addToolEntity(key, spec) {
-    if (!viewerRef || !viewerRef.entities) return null;
+    var v = getViewer();
+    if (!v || !v.entities) return null;
     if (!toolEntities[key]) toolEntities[key] = [];
-    var ent = viewerRef.entities.add(spec);
+    var ent = v.entities.add(spec);
     toolEntities[key].push(ent);
     return ent;
   }
@@ -129,7 +152,7 @@
   }
 
   function flyToPoints(pts, minRange) {
-    var v = viewerRef;
+    var v = getViewer();
     var Cesium = root.Cesium;
     if (!v || v.isDestroyed() || !Cesium || !pts || !pts.length || root.__gsaTimelineStepping) return;
     try {
@@ -153,23 +176,26 @@
   }
 
   function flyToSingle(lat, lon, height) {
-    if (!viewerRef || !root.Cesium) return;
+    var v = getViewer();
+    if (!v || !root.Cesium) return;
     try {
-      viewerRef.camera.flyTo({
+      v.camera.flyTo({
         destination: root.Cesium.Cartesian3.fromDegrees(lon, lat, height || 220000),
         duration: 1.0
       });
-      if (viewerRef.scene && viewerRef.scene.requestRender) viewerRef.scene.requestRender();
+      if (v.scene && v.scene.requestRender) v.scene.requestRender();
     } catch (_) {}
   }
 
   function ensureGlobePickHandler() {
-    if (globeHandler || !viewerRef || !root.Cesium) return;
+    var v = getViewer();
+    if (globeHandler || !v || !root.Cesium) return;
     var Cesium = root.Cesium;
-    globeHandler = new Cesium.ScreenSpaceEventHandler(viewerRef.scene.canvas);
+    globeHandler = new Cesium.ScreenSpaceEventHandler(v.scene.canvas);
     globeHandler.setInputAction(function (movement) {
-      if (!globePick) return;
-      var cart = viewerRef.camera.pickEllipsoid(movement.position, viewerRef.scene.globe.ellipsoid);
+      var cv = getViewer();
+      if (!globePick || !cv) return;
+      var cart = cv.camera.pickEllipsoid(movement.position, cv.scene.globe.ellipsoid);
       if (!cart) return;
       var c = Cesium.Cartographic.fromCartesian(cart);
       var lat = Cesium.Math.toDegrees(c.latitude);
@@ -180,13 +206,14 @@
 
   function setGlobePick(toolKey, onPick) {
     ensureGlobePickHandler();
+    var v = getViewer();
     if (!toolKey || !onPick) {
       globePick = null;
-      if (viewerRef && viewerRef.canvas) viewerRef.canvas.style.cursor = "";
+      if (v && v.canvas) v.canvas.style.cursor = "";
       return;
     }
     globePick = { toolKey: toolKey, onPick: onPick };
-    if (viewerRef && viewerRef.canvas) viewerRef.canvas.style.cursor = "crosshair";
+    if (v && v.canvas) v.canvas.style.cursor = "crosshair";
   }
 
   /* =========================================================================
@@ -953,16 +980,17 @@
       }
 
       function exportSnapshotPng() {
-        if (!viewerRef || !viewerRef.scene) {
+        var v = getViewer();
+        if (!v || !v.scene) {
           mbStatus.textContent = "Globe viewer is not ready yet.";
           return;
         }
         mbStatus.textContent = "Rendering captioned PNG snapshot...";
         var titleText = (mbTitle.value || "Global Bible History Study Map").trim();
-        var removePost = viewerRef.scene.postRender.addEventListener(function () {
+        var removePost = v.scene.postRender.addEventListener(function () {
           removePost();
           try {
-            var src = viewerRef.scene.canvas;
+            var src = v.scene.canvas;
             var w = src.width || 1280;
             var h = src.height || 720;
             var bannerH = 68;
@@ -1013,7 +1041,7 @@
             mbStatus.textContent = "Snapshot export error: " + (err && err.message ? err.message : err);
           }
         });
-        viewerRef.render();
+        v.render();
       }
 
       tabs.forEach(function (t) {
@@ -1365,7 +1393,7 @@
   }
 
   function addLayer(Lr, s, api) {
-    viewerRef = (api && api.viewer) || root.viewer || viewerRef;
+    viewerRef = resolveViewer(api);
     var Cesium = root.Cesium;
     var key = Lr.key;
 
@@ -1402,7 +1430,7 @@
             var flat = [];
             ring.forEach(function (pt) { flat.push(pt[1], pt[0]); });
             if (flat.length >= 6) {
-              ents.push(viewerRef.entities.add({
+              ents.push((getViewer() || viewerRef).entities.add({
                 polygon: {
                   hierarchy: Cesium.Cartesian3.fromDegreesArray(flat),
                   material: col.withAlpha(0.22),
@@ -1411,7 +1439,7 @@
                   classificationType: Cesium.ClassificationType.BOTH
                 }
               }));
-              ents.push(viewerRef.entities.add({
+              ents.push((getViewer() || viewerRef).entities.add({
                 polyline: {
                   positions: Cesium.Cartesian3.fromDegreesArray(flat),
                   width: 2.5,
@@ -1453,7 +1481,7 @@
             var flat = [];
             ring.forEach(function (pt) { flat.push(pt[1], pt[0]); });
             if (flat.length >= 6) {
-              ents.push(viewerRef.entities.add({
+              ents.push((getViewer() || viewerRef).entities.add({
                 polygon: {
                   hierarchy: Cesium.Cartesian3.fromDegreesArray(flat),
                   material: col.withAlpha(0.2),
@@ -1462,7 +1490,7 @@
                   classificationType: Cesium.ClassificationType.BOTH
                 }
               }));
-              ents.push(viewerRef.entities.add({
+              ents.push((getViewer() || viewerRef).entities.add({
                 polyline: {
                   positions: Cesium.Cartesian3.fromDegreesArray(flat),
                   width: 2.5,
