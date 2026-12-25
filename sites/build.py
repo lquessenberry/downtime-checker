@@ -66,6 +66,9 @@ BIBLE_WORLD_KINGDOMS_DIR = os.path.join(OUT, "bible-world-kingdoms")
 # globalbiblehistory only (Will, Dec 24 2026, GS-253): Bible Timeline chronological player.
 BIBLE_TIMELINE_SITES = {"globalbiblehistory"}
 BIBLE_TIMELINE_DIR = os.path.join(OUT, "bible-timeline")
+# globalbiblehistory only (Will, Dec 24 2026, GS-260): OpenBible dated gazetteer, Book & Chapter Explorer, Event-Type layers, Journeys, Roads, Waters & Covenant Boundaries.
+BIBLE_ATLAS_SITES = {"globalbiblehistory"}
+BIBLE_ATLAS_DIR = os.path.join(OUT, "bible-atlas")
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -253,6 +256,8 @@ def build_layers(site, layers):
         add_bible_world_kingdoms(site, dest)
     if folder in BIBLE_TIMELINE_SITES:
         add_bible_timeline(site, dest)
+    if folder in BIBLE_ATLAS_SITES:
+        add_bible_atlas(site, dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -565,6 +570,34 @@ def add_bible_timeline(site, dest):
          '    { id: "bible-timeline", group: "group-bible-timeline", title: "Bible Timeline", sub: "Play all dated Biblical pins in chronological order from oldest to newest", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
          '    { id: "bible-era-0", group: "group-bible-era-0",',
          "bible timeline category"),
+    ])
+
+
+
+def add_bible_atlas(site, dest):
+    """OpenBible dated gazetteer, Book & Chapter Explorer, Event-Type layers, Journeys, Roads,
+    Waters, and Promised Land Covenant Boundaries — globalbiblehistory only (sites/bible-atlas/).
+    Loads after bible-timeline.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-atlas.js", "bible-atlas.css"):
+        shutil.copyfile(os.path.join(BIBLE_ATLAS_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_ATLAS_DIR, "data")
+    data_dst = os.path.join(dest, "bible-atlas", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-atlas.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible atlas script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-atlas.css?v=%s" />\n</head>' % v, "bible atlas css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-era-0", group: "group-bible-era-0",',
+         '    { id: "bible-geography", group: "group-bible-geography", title: "Bible Atlas \u00b7 Gazetteer, Roads, Waters & Borders", sub: "1,335 dated Bible places with confidence scores, Book & Chapter Explorer, ancient roads, rivers & covenant boundaries", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+         '    { id: "bible-events", group: "group-bible-events", title: "Biblical Events by Type", sub: "Dated Parables, Covenants, Prophecies, Visions & Dreams, Divine Judgments, OT Miracles & Expanded Battles", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+         '    { id: "bible-era-0", group: "group-bible-era-0",',
+         "bible atlas categories"),
     ])
 
 
