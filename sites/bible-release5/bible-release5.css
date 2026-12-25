@@ -316,3 +316,25 @@
 .br5-70w-svg { height: auto; aspect-ratio: 740 / 245; }
 .br5-sky-scene-wrap { flex-shrink: 0; }
 .br5-sky-scene-svg { width: 100%; height: auto; aspect-ratio: 720 / 210; }
+
+/* GS-270: Daniel's 70 Weeks chart animates live with the timeline steps */
+.br5-70w-part { transition: opacity 0.7s ease; }
+.br5-70w-part.is-dim { opacity: 0.18; }
+.br5-70w-part.is-lit { opacity: 1; }
+.br5-70w-arc { transition: stroke-dashoffset 0.9s ease; }
+.br5-70w-progress { transition: stroke-dashoffset 0.9s ease; filter: drop-shadow(0 0 4px rgba(253, 230, 138, 0.75)); }
+.br5-70w-node { transition: opacity 0.45s ease; }
+.br5-70w-node.is-future { opacity: 0.32; }
+.br5-70w-node.is-future:hover { opacity: 0.7; }
+.br5-70w-node.is-reached { opacity: 1; }
+.br5-70w-node.is-active circle.node-dot { stroke: #fde047; stroke-width: 3; filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.95)); }
+.br5-70w-halo { transform-box: fill-box; transform-origin: center; animation: br5-70w-pulse 1.6s ease-out infinite; pointer-events: none; }
+.br5-70w-ring { pointer-events: none; filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.8)); }
+@keyframes br5-70w-pulse {
+  0% { transform: scale(0.8); opacity: 0.95; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .br5-70w-part, .br5-70w-arc, .br5-70w-progress, .br5-70w-node { transition: none; }
+  .br5-70w-halo { animation: none; opacity: 0.6; }
+}
