@@ -57,7 +57,7 @@
     },
     {
       "group": "bible-era-0",
-      "name": "World Kingdoms: c. 4000\u20132100 BC",
+      "name": "World Kingdoms: c. 4000–2100 BC",
       "attrs": "data-xl-toggle=bt-wk-era-0 data-xl-sub=Creation, Flood & Babel"
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "group": "bible-era-1",
-      "name": "World Kingdoms: 2100\u20131500 BC",
+      "name": "World Kingdoms: 2100–1500 BC",
       "attrs": "data-xl-toggle=bt-wk-era-1 data-xl-sub=Patriarchs & Egypt"
     },
     {
@@ -122,7 +122,7 @@
     },
     {
       "group": "bible-era-2",
-      "name": "World Kingdoms: 1500\u20131050 BC",
+      "name": "World Kingdoms: 1500–1050 BC",
       "attrs": "data-xl-toggle=bt-wk-era-2 data-xl-sub=Exodus, Conquest & Judges"
     },
     {
@@ -147,7 +147,7 @@
     },
     {
       "group": "bible-era-3",
-      "name": "World Kingdoms: 1050\u2013930 BC",
+      "name": "World Kingdoms: 1050–930 BC",
       "attrs": "data-xl-toggle=bt-wk-era-3 data-xl-sub=United Kingdom"
     },
     {
@@ -167,7 +167,7 @@
     },
     {
       "group": "bible-era-4",
-      "name": "World Kingdoms: 930\u2013586 BC",
+      "name": "World Kingdoms: 930–586 BC",
       "attrs": "data-xl-toggle=bt-wk-era-4 data-xl-sub=Divided Kingdom & Exile"
     },
     {
@@ -192,7 +192,7 @@
     },
     {
       "group": "bible-era-5",
-      "name": "World Kingdoms: 586\u20135 BC",
+      "name": "World Kingdoms: 586–5 BC",
       "attrs": "data-xl-toggle=bt-wk-era-5 data-xl-sub=Return, Empires & Maccabees"
     },
     {
@@ -217,7 +217,7 @@
     },
     {
       "group": "biblical-footsteps",
-      "name": "World Kingdoms: 5 BC \u2013 AD 33",
+      "name": "World Kingdoms: 5 BC – AD 33",
       "attrs": "data-xl-toggle=bt-wk-jesus data-xl-sub=Life of Jesus"
     },
     {
@@ -252,12 +252,12 @@
     },
     {
       "group": "bible-era-6",
-      "name": "World Kingdoms: AD 30 \u2013 AD 100",
+      "name": "World Kingdoms: AD 30 – AD 100",
       "attrs": "data-xl-toggle=bt-wk-era-6 data-xl-sub=Early Church & Revelation"
     },
     {
       "group": "bible-geography",
-      "name": "All Bible Places (1,335 \u00b7 Confidence)",
+      "name": "All Bible Places (1,335 · Confidence)",
       "attrs": "data-xl-toggle=ba-gazetteer data-xl-sub=Bible Atlas"
     },
     {
@@ -312,7 +312,7 @@
     },
     {
       "group": "bible-era-1",
-      "name": "Jacob's Flight & Return (c. 1929\u20131909 BC)",
+      "name": "Jacob's Flight & Return (c. 1929–1909 BC)",
       "attrs": "data-xl-toggle=ba-jrn-jacob data-xl-sub=Patriarchs & Egypt"
     },
     {
@@ -322,12 +322,12 @@
     },
     {
       "group": "bible-era-2",
-      "name": "Samson & the Philistines (c. 1075\u20131055 BC)",
+      "name": "Samson & the Philistines (c. 1075–1055 BC)",
       "attrs": "data-xl-toggle=ba-jrn-samson data-xl-sub=Exodus, Conquest & Judges"
     },
     {
       "group": "bible-era-3",
-      "name": "David Fleeing Saul (c. 1020\u20131010 BC)",
+      "name": "David Fleeing Saul (c. 1020–1010 BC)",
       "attrs": "data-xl-toggle=ba-jrn-david-saul data-xl-sub=United Kingdom"
     },
     {
@@ -337,7 +337,7 @@
     },
     {
       "group": "bible-era-6",
-      "name": "Peter's Ministry Journeys (c. AD 30\u201364)",
+      "name": "Peter's Ministry Journeys (c. AD 30–64)",
       "attrs": "data-xl-toggle=ba-jrn-peter data-xl-sub=Early Church & Revelation"
     },
     {
@@ -374,6 +374,51 @@
       "group": "bible-study-tools",
       "name": "Guided Study & Kids Story Mode",
       "attrs": "data-xl-toggle=btl-guided-stories data-xl-sub=Study Tools & Timelines"
+    },
+    {
+      "group": "bible-archaeology",
+      "name": "Archaeological Discoveries & Inscriptions (30)",
+      "attrs": "data-xl-toggle=ba-archaeology data-xl-sub=Archaeology & History"
+    },
+    {
+      "group": "bible-archaeology",
+      "name": "Table of Nations (Genesis 10)",
+      "attrs": "data-xl-toggle=ba-table-of-nations data-xl-sub=Archaeology & History"
+    },
+    {
+      "group": "bible-archaeology",
+      "name": "Biblical Languages (Hebrew, Aramaic, Greek)",
+      "attrs": "data-xl-toggle=ba-languages data-xl-sub=Archaeology & History"
+    },
+    {
+      "group": "bible-archaeology",
+      "name": "Earthquakes, Eclipses, Plagues & Famines",
+      "attrs": "data-xl-toggle=ba-natural-events data-xl-sub=Archaeology & History"
+    },
+    {
+      "group": "bible-archaeology",
+      "name": "Early Church, Councils & Fathers (AD 100–500)",
+      "attrs": "data-xl-toggle=ba-early-church data-xl-sub=Archaeology & History"
+    },
+    {
+      "group": "bible-archaeology",
+      "name": "Bible Manuscript Discoveries",
+      "attrs": "data-xl-toggle=ba-manuscripts data-xl-sub=Archaeology & History"
+    },
+    {
+      "group": "bible-study-tools",
+      "name": "KJV Bible Reader (Built-in, Offline)",
+      "attrs": "data-xl-toggle=btl-kjv-reader data-xl-sub=Study Tools & Timelines"
+    },
+    {
+      "group": "bible-study-tools",
+      "name": "Custom Study / Sermon Map Builder & Text Mapper",
+      "attrs": "data-xl-toggle=btl-map-builder data-xl-sub=Study Tools & Timelines"
+    },
+    {
+      "group": "bible-study-tools",
+      "name": "Weights, Measures, Coins & Hebrew Feasts",
+      "attrs": "data-xl-toggle=btl-weights-feasts data-xl-sub=Study Tools & Timelines"
     }
   ],
   "globalbigfootsightings": [
@@ -1389,447 +1434,447 @@
   "quietearth": [
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Precipitation Estimate (Day)",
+      "name": "Global AIRS Aqua · Precipitation Estimate (Day)",
       "attrs": "data-xl-toggle=gibs-airs-precipitation-day data-xl-sub=NASA Satellite: Precipitation"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Precipitation Estimate (Night)",
+      "name": "Global AIRS Aqua · Precipitation Estimate (Night)",
       "attrs": "data-xl-toggle=gibs-airs-precipitation-night data-xl-sub=NASA Satellite: Precipitation"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Relative Humidity (500 hPa, Day)",
+      "name": "Global AIRS Aqua · Relative Humidity (500 hPa, Day)",
       "attrs": "data-xl-toggle=gibs-airs-l2-relativehumidity-500hpa-day data-xl-sub=NASA Satellite: Relative Humidity"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Relative Humidity (500 hPa, Night)",
+      "name": "Global AIRS Aqua · Relative Humidity (500 hPa, Night)",
       "attrs": "data-xl-toggle=gibs-airs-l2-relativehumidity-500hpa-night data-xl-sub=NASA Satellite: Relative Humidity"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Relative Humidity (700 hPa, Day)",
+      "name": "Global AIRS Aqua · Relative Humidity (700 hPa, Day)",
       "attrs": "data-xl-toggle=gibs-airs-l2-relativehumidity-700hpa-day data-xl-sub=NASA Satellite: Relative Humidity"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Relative Humidity (700 hPa, Night)",
+      "name": "Global AIRS Aqua · Relative Humidity (700 hPa, Night)",
       "attrs": "data-xl-toggle=gibs-airs-l2-relativehumidity-700hpa-night data-xl-sub=NASA Satellite: Relative Humidity"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Relative Humidity (850 hPa, Day)",
+      "name": "Global AIRS Aqua · Relative Humidity (850 hPa, Day)",
       "attrs": "data-xl-toggle=gibs-airs-l2-relativehumidity-850hpa-day data-xl-sub=NASA Satellite: Relative Humidity"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Relative Humidity (850 hPa, Night)",
+      "name": "Global AIRS Aqua · Relative Humidity (850 hPa, Night)",
       "attrs": "data-xl-toggle=gibs-airs-l2-relativehumidity-850hpa-night data-xl-sub=NASA Satellite: Relative Humidity"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Temperature (500 hPa, Day)",
+      "name": "Global AIRS Aqua · Temperature (500 hPa, Day)",
       "attrs": "data-xl-toggle=gibs-airs-l2-temperature-500hpa-day data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Temperature (500 hPa, Night)",
+      "name": "Global AIRS Aqua · Temperature (500 hPa, Night)",
       "attrs": "data-xl-toggle=gibs-airs-l2-temperature-500hpa-night data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Temperature (700 hPa, Day)",
+      "name": "Global AIRS Aqua · Temperature (700 hPa, Day)",
       "attrs": "data-xl-toggle=gibs-airs-l2-temperature-700hpa-day data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Temperature (700 hPa, Night)",
+      "name": "Global AIRS Aqua · Temperature (700 hPa, Night)",
       "attrs": "data-xl-toggle=gibs-airs-l2-temperature-700hpa-night data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Temperature (850 hPa, Day)",
+      "name": "Global AIRS Aqua · Temperature (850 hPa, Day)",
       "attrs": "data-xl-toggle=gibs-airs-l2-temperature-850hpa-day data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global AIRS Aqua \u00b7 Temperature (850 hPa, Night)",
+      "name": "Global AIRS Aqua · Temperature (850 hPa, Night)",
       "attrs": "data-xl-toggle=gibs-airs-l2-temperature-850hpa-night data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Columnar Cloud Liquid Water (Day)",
+      "name": "Global AMSR2 GCOM-W1 · Columnar Cloud Liquid Water (Day)",
       "attrs": "data-xl-toggle=gibs-amsru2-cloud-liquid-water-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Columnar Cloud Liquid Water (Night)",
+      "name": "Global AMSR2 GCOM-W1 · Columnar Cloud Liquid Water (Night)",
       "attrs": "data-xl-toggle=gibs-amsru2-cloud-liquid-water-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Columnar Water Vapor (Day)",
+      "name": "Global AMSR2 GCOM-W1 · Columnar Water Vapor (Day)",
       "attrs": "data-xl-toggle=gibs-amsru2-columnar-water-vapor-day data-xl-sub=NASA Satellite: Water Vapor"
     },
     {
       "group": "weather",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Columnar Water Vapor (Night)",
+      "name": "Global AMSR2 GCOM-W1 · Columnar Water Vapor (Night)",
       "attrs": "data-xl-toggle=gibs-amsru2-columnar-water-vapor-night data-xl-sub=NASA Satellite: Water Vapor"
     },
     {
       "group": "weather",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Snow Water Equivalent",
+      "name": "Global AMSR2 GCOM-W1 · Snow Water Equivalent",
       "attrs": "data-xl-toggle=gibs-amsru2-snow-water-equivalent-daily data-xl-sub=NASA Satellite: Snow"
     },
     {
       "group": "weather",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Surface Precipitation Rate (Day)",
+      "name": "Global AMSR2 GCOM-W1 · Surface Precipitation Rate (Day)",
       "attrs": "data-xl-toggle=gibs-amsru2-surface-precipitation-day data-xl-sub=NASA Satellite: Precipitation"
     },
     {
       "group": "weather",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Surface Precipitation Rate (Night)",
+      "name": "Global AMSR2 GCOM-W1 · Surface Precipitation Rate (Night)",
       "attrs": "data-xl-toggle=gibs-amsru2-surface-precipitation-night data-xl-sub=NASA Satellite: Precipitation"
     },
     {
       "group": "weather",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Wind Speed (Day)",
+      "name": "Global AMSR2 GCOM-W1 · Wind Speed (Day)",
       "attrs": "data-xl-toggle=gibs-amsrue-ocean-wind-speed-day data-xl-sub=NASA Satellite: Ocean Wind Speed"
     },
     {
       "group": "weather",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Wind Speed (Night)",
+      "name": "Global AMSR2 GCOM-W1 · Wind Speed (Night)",
       "attrs": "data-xl-toggle=gibs-amsrue-ocean-wind-speed-night data-xl-sub=NASA Satellite: Ocean Wind Speed"
     },
     {
       "group": "weather",
-      "name": "Global GPM GMI \u00b7 Brightness Temperature (Ascending)",
+      "name": "Global GPM GMI · Brightness Temperature (Ascending)",
       "attrs": "data-xl-toggle=gibs-gmi-brightness-temp-asc data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global GPM GMI \u00b7 Rain Rate (Ascending)",
+      "name": "Global GPM GMI · Rain Rate (Ascending)",
       "attrs": "data-xl-toggle=gibs-gmi-precipitation-rate-asc data-xl-sub=NASA Satellite: Precipitation"
     },
     {
       "group": "weather",
-      "name": "Global GPM GMI \u00b7 Rain Rate (Descending)",
+      "name": "Global GPM GMI · Rain Rate (Descending)",
       "attrs": "data-xl-toggle=gibs-gmi-precipitation-rate-dsc data-xl-sub=NASA Satellite: Precipitation"
     },
     {
       "group": "weather",
-      "name": "Global MLS Aura \u00b7 Temperature at 46 hPa (Day)",
+      "name": "Global MLS Aura · Temperature at 46 hPa (Day)",
       "attrs": "data-xl-toggle=gibs-mls-temperature-46hpa-day data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MLS Aura \u00b7 Temperature at 46 hPa (Night)",
+      "name": "Global MLS Aura · Temperature at 46 hPa (Night)",
       "attrs": "data-xl-toggle=gibs-mls-temperature-46hpa-night data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MLS Aura \u00b7 Water Vapor (H2O) at 46 hPa (Day)",
+      "name": "Global MLS Aura · Water Vapor (H2O) at 46 hPa (Day)",
       "attrs": "data-xl-toggle=gibs-mls-h2o-46hpa-day data-xl-sub=NASA Satellite: Water Vapor"
     },
     {
       "group": "weather",
-      "name": "Global MLS Aura \u00b7 Water Vapor (H2O) at 46 hPa (Night)",
+      "name": "Global MLS Aura · Water Vapor (H2O) at 46 hPa (Night)",
       "attrs": "data-xl-toggle=gibs-mls-h2o-46hpa-night data-xl-sub=NASA Satellite: Water Vapor"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Brightness Temperature (Band 31, day)",
+      "name": "Global MODIS Aqua · Brightness Temperature (Band 31, day)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-brightness-temp-band31-day data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Brightness Temperature (Band 31, night)",
+      "name": "Global MODIS Aqua · Brightness Temperature (Band 31, night)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-brightness-temp-band31-night data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Effective Radius",
+      "name": "Global MODIS Aqua · Cloud Effective Radius",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-effective-radius data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Effective Radius (3.7 micron PCL)",
+      "name": "Global MODIS Aqua · Cloud Effective Radius (3.7 micron PCL)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-effective-radius-37-pcl data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Effective Radius (3.7 micron)",
+      "name": "Global MODIS Aqua · Cloud Effective Radius (3.7 micron)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-effective-radius-37 data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Effective Radius (PCL)",
+      "name": "Global MODIS Aqua · Cloud Effective Radius (PCL)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-effective-radius-pcl data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Fraction (Day)",
+      "name": "Global MODIS Aqua · Cloud Fraction (Day)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-fraction-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Fraction (Night)",
+      "name": "Global MODIS Aqua · Cloud Fraction (Night)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-fraction-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Multi Layer Flag",
+      "name": "Global MODIS Aqua · Cloud Multi Layer Flag",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-multi-layer-flag data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Optical Thickness",
+      "name": "Global MODIS Aqua · Cloud Optical Thickness",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-optical-thickness-16 data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Optical Thickness (PCL)",
+      "name": "Global MODIS Aqua · Cloud Optical Thickness (PCL)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-optical-thickness-pcl data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Phase Infrared (Day)",
+      "name": "Global MODIS Aqua · Cloud Phase Infrared (Day)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-phase-infrared-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Phase Infrared (Night)",
+      "name": "Global MODIS Aqua · Cloud Phase Infrared (Night)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-phase-infrared-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Phase Optical Properties",
+      "name": "Global MODIS Aqua · Cloud Phase Optical Properties",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-phase-optical-properties data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Top Height (Day)",
+      "name": "Global MODIS Aqua · Cloud Top Height (Day)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-top-height-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Top Height (Night)",
+      "name": "Global MODIS Aqua · Cloud Top Height (Night)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-top-height-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Top Pressure (day)",
+      "name": "Global MODIS Aqua · Cloud Top Pressure (day)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-top-pressure-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Top Pressure (night)",
+      "name": "Global MODIS Aqua · Cloud Top Pressure (night)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-top-pressure-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Top Temperature (day)",
+      "name": "Global MODIS Aqua · Cloud Top Temperature (day)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-top-temp-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Top Temperature (night)",
+      "name": "Global MODIS Aqua · Cloud Top Temperature (night)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-top-temp-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Water Path",
+      "name": "Global MODIS Aqua · Cloud Water Path",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-water-path data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Cloud Water Path (PCL)",
+      "name": "Global MODIS Aqua · Cloud Water Path (PCL)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-cloud-water-path-pcl data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Ice Surface Temperature (Day)",
+      "name": "Global MODIS Aqua · Ice Surface Temperature (Day)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-ice-surface-temp-day data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Ice Surface Temperature (Night)",
+      "name": "Global MODIS Aqua · Ice Surface Temperature (Night)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-ice-surface-temp-night data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Land Surface Temperature (Day)",
+      "name": "Global MODIS Aqua · Land Surface Temperature (Day)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-land-surface-temp-day data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Land Surface Temperature (Night)",
+      "name": "Global MODIS Aqua · Land Surface Temperature (Night)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-land-surface-temp-night-tes data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Snow Cover (Normalized Difference Snow Index)",
+      "name": "Global MODIS Aqua · Snow Cover (Normalized Difference Snow Index)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-ndsi-snow-cover data-xl-sub=NASA Satellite: Snow"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Water Vapor (Day)",
+      "name": "Global MODIS Aqua · Water Vapor (Day)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-water-vapor-5km-day data-xl-sub=NASA Satellite: Water Vapor"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Aqua \u00b7 Water Vapor (Night)",
+      "name": "Global MODIS Aqua · Water Vapor (Night)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-water-vapor-5km-night data-xl-sub=NASA Satellite: Water Vapor"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Brightness Temperature (Band 31, day)",
+      "name": "Global MODIS Terra · Brightness Temperature (Band 31, day)",
       "attrs": "data-xl-toggle=gibs-modis-terra-brightness-temp-band31-day data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Brightness Temperature (Band 31, night)",
+      "name": "Global MODIS Terra · Brightness Temperature (Band 31, night)",
       "attrs": "data-xl-toggle=gibs-modis-terra-brightness-temp-band31-night data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Effective Radius",
+      "name": "Global MODIS Terra · Cloud Effective Radius",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-effective-radius data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Effective Radius (3.7 micron PCL)",
+      "name": "Global MODIS Terra · Cloud Effective Radius (3.7 micron PCL)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-effective-radius-37-pcl data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Effective Radius (3.7 micron)",
+      "name": "Global MODIS Terra · Cloud Effective Radius (3.7 micron)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-effective-radius-37 data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Effective Radius (PCL)",
+      "name": "Global MODIS Terra · Cloud Effective Radius (PCL)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-effective-radius-pcl data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Fraction (Day)",
+      "name": "Global MODIS Terra · Cloud Fraction (Day)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-fraction-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Fraction (Night)",
+      "name": "Global MODIS Terra · Cloud Fraction (Night)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-fraction-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Multi Layer Flag",
+      "name": "Global MODIS Terra · Cloud Multi Layer Flag",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-multi-layer-flag data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Optical Thickness",
+      "name": "Global MODIS Terra · Cloud Optical Thickness",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-optical-thickness-16 data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Optical Thickness (PCL)",
+      "name": "Global MODIS Terra · Cloud Optical Thickness (PCL)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-optical-thickness-pcl data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Phase Infrared (Day)",
+      "name": "Global MODIS Terra · Cloud Phase Infrared (Day)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-phase-infrared-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Phase Infrared (Night)",
+      "name": "Global MODIS Terra · Cloud Phase Infrared (Night)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-phase-infrared-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Phase Optical Properties",
+      "name": "Global MODIS Terra · Cloud Phase Optical Properties",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-phase-optical-properties data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Top Height (Day)",
+      "name": "Global MODIS Terra · Cloud Top Height (Day)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-top-height-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Top Height (Night)",
+      "name": "Global MODIS Terra · Cloud Top Height (Night)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-top-height-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Top Pressure (day)",
+      "name": "Global MODIS Terra · Cloud Top Pressure (day)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-top-pressure-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Top Pressure (night)",
+      "name": "Global MODIS Terra · Cloud Top Pressure (night)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-top-pressure-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Top Temperature (day)",
+      "name": "Global MODIS Terra · Cloud Top Temperature (day)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-top-temp-day data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Top Temperature (night)",
+      "name": "Global MODIS Terra · Cloud Top Temperature (night)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-top-temp-night data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Water Path",
+      "name": "Global MODIS Terra · Cloud Water Path",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-water-path data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Cloud Water Path (PCL)",
+      "name": "Global MODIS Terra · Cloud Water Path (PCL)",
       "attrs": "data-xl-toggle=gibs-modis-terra-cloud-water-path-pcl data-xl-sub=NASA Satellite: Clouds"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Ice Surface Temperature (Day)",
+      "name": "Global MODIS Terra · Ice Surface Temperature (Day)",
       "attrs": "data-xl-toggle=gibs-modis-terra-ice-surface-temp-day data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Ice Surface Temperature (Night)",
+      "name": "Global MODIS Terra · Ice Surface Temperature (Night)",
       "attrs": "data-xl-toggle=gibs-modis-terra-ice-surface-temp-night data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Land Surface Temperature (Day)",
+      "name": "Global MODIS Terra · Land Surface Temperature (Day)",
       "attrs": "data-xl-toggle=gibs-modis-terra-land-surface-temp-day data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Land Surface Temperature (Night)",
+      "name": "Global MODIS Terra · Land Surface Temperature (Night)",
       "attrs": "data-xl-toggle=gibs-modis-terra-land-surface-temp-night data-xl-sub=NASA Satellite: Temperature"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Snow Cover (Normalized Difference Snow Index)",
+      "name": "Global MODIS Terra · Snow Cover (Normalized Difference Snow Index)",
       "attrs": "data-xl-toggle=gibs-modis-terra-ndsi-snow-cover data-xl-sub=NASA Satellite: Snow"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Water Vapor (Day)",
+      "name": "Global MODIS Terra · Water Vapor (Day)",
       "attrs": "data-xl-toggle=gibs-modis-terra-water-vapor-5km-day data-xl-sub=NASA Satellite: Water Vapor"
     },
     {
       "group": "weather",
-      "name": "Global MODIS Terra \u00b7 Water Vapor (Night)",
+      "name": "Global MODIS Terra · Water Vapor (Night)",
       "attrs": "data-xl-toggle=gibs-modis-terra-water-vapor-5km-night data-xl-sub=NASA Satellite: Water Vapor"
     },
     {
       "group": "weather",
-      "name": "Global OMI Aura \u00b7 Cloud Pressure",
+      "name": "Global OMI Aura · Cloud Pressure",
       "attrs": "data-xl-toggle=gibs-omi-cloud-pressure data-xl-sub=NASA Satellite: Clouds"
     },
     {
@@ -1859,137 +1904,137 @@
     },
     {
       "group": "weather",
-      "name": "Global SMAP Model Value-Added \u00b7 Snow Mass (L4, 12z-3z Average)",
+      "name": "Global SMAP Model Value-Added · Snow Mass (L4, 12z-3z Average)",
       "attrs": "data-xl-toggle=gibs-smap-l4-snow-mass data-xl-sub=NASA Satellite: Snow"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature (L1, Passive Enhanced, Aft, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive Enhanced, Aft, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-aft-h data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature (L1, Passive Enhanced, Aft, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive Enhanced, Aft, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-aft-v data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature (L1, Passive Enhanced, Fore, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive Enhanced, Fore, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-fore-h data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature (L1, Passive Enhanced, Fore, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive Enhanced, Fore, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-fore-v data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature (L1, Passive, Aft, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive, Aft, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-aft-h data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature (L1, Passive, Aft, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive, Aft, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-aft-v data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature (L1, Passive, Fore, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive, Fore, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-fore-h data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature (L1, Passive, Fore, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive, Fore, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-fore-v data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Aft, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Aft, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-aft-h-qa data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Aft, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Aft, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-aft-v-qa data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Fore, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Fore, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-fore-h-qa data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Fore, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Fore, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-fore-v-qa data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature QA (L1, Passive, Aft, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive, Aft, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-aft-h-qa data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature QA (L1, Passive, Aft, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive, Aft, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-aft-v-qa data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature QA (L1, Passive, Fore, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive, Fore, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-fore-h-qa data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature QA (L1, Passive, Fore, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive, Fore, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-fore-v-qa data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Aft, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Aft, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-aft-h-rfi data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Aft, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Aft, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-aft-v-rfi data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Fore, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Fore, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-fore-h-rfi data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Fore, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Fore, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-enhanced-brightness-temp-fore-v-rfi data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature RFI (L1, Passive, Aft, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive, Aft, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-aft-h-rfi data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature RFI (L1, Passive, Aft, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive, Aft, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-aft-v-rfi data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature RFI (L1, Passive, Fore, H Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive, Fore, H Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-fore-h-rfi data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global SMAP Radiometer \u00b7 Uncorrected Brightness Temperature RFI (L1, Passive, Fore, V Polarization)",
+      "name": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive, Fore, V Polarization)",
       "attrs": "data-xl-toggle=gibs-smap-l1-passive-brightness-temp-fore-v-rfi data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global VIIRS SNPP \u00b7 Brightness Temperature (Band I5, day)",
+      "name": "Global VIIRS SNPP · Brightness Temperature (Band I5, day)",
       "attrs": "data-xl-toggle=gibs-viirs-snpp-brightness-temp-bandi5-day data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
       "group": "weather",
-      "name": "Global VIIRS SNPP \u00b7 Brightness Temperature (Band I5, night)",
+      "name": "Global VIIRS SNPP · Brightness Temperature (Band I5, night)",
       "attrs": "data-xl-toggle=gibs-viirs-snpp-brightness-temp-bandi5-night data-xl-sub=NASA Satellite: Brightness Temperature"
     },
     {
@@ -2034,82 +2079,82 @@
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Airmass",
+      "name": "Meteosat 0° Airmass",
       "attrs": "data-xl-toggle=eum-fes-rgb-airmass data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Blended Precipitation Rate (EUMETSAT H SAF)",
+      "name": "Meteosat 0° Blended Precipitation Rate (EUMETSAT H SAF)",
       "attrs": "data-xl-toggle=eum-h60b data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Cloud Mask",
+      "name": "Meteosat 0° Cloud Mask",
       "attrs": "data-xl-toggle=eum-fes-clm data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Cloud Top Height",
+      "name": "Meteosat 0° Cloud Top Height",
       "attrs": "data-xl-toggle=eum-fes-cth data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Convection",
+      "name": "Meteosat 0° Convection",
       "attrs": "data-xl-toggle=eum-fes-rgb-convection data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Day Microphysics",
+      "name": "Meteosat 0° Day Microphysics",
       "attrs": "data-xl-toggle=eum-fes-rgb-microphysics data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Dust",
+      "name": "Meteosat 0° Dust",
       "attrs": "data-xl-toggle=eum-fes-rgb-dust data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 European HRV (E-View)",
+      "name": "Meteosat 0° European HRV (E-View)",
       "attrs": "data-xl-toggle=eum-fes-rgb-eview data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Fog & Low Clouds",
+      "name": "Meteosat 0° Fog & Low Clouds",
       "attrs": "data-xl-toggle=eum-fes-rgb-fog data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Infrared 3.9 \u00b5m",
+      "name": "Meteosat 0° Infrared 3.9 µm",
       "attrs": "data-xl-toggle=eum-fes-ir039 data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Infrared 10.8 \u00b5m",
+      "name": "Meteosat 0° Infrared 10.8 µm",
       "attrs": "data-xl-toggle=eum-fes-ir108 data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Natural Color",
+      "name": "Meteosat 0° Natural Color",
       "attrs": "data-xl-toggle=eum-fes-rgb-natural data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Snow",
+      "name": "Meteosat 0° Snow",
       "attrs": "data-xl-toggle=eum-fes-rgb-snow data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Visible 0.6 \u00b5m",
+      "name": "Meteosat 0° Visible 0.6 µm",
       "attrs": "data-xl-toggle=eum-fes-vis006 data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Volcanic Ash",
+      "name": "Meteosat 0° Volcanic Ash",
       "attrs": "data-xl-toggle=eum-fes-rgb-ash data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat 0\u00b0 Water Vapor 6.2 \u00b5m",
+      "name": "Meteosat 0° Water Vapor 6.2 µm",
       "attrs": "data-xl-toggle=eum-fes-wv062 data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
@@ -2154,12 +2199,12 @@
     },
     {
       "group": "weather",
-      "name": "Meteosat Indian Ocean Infrared 3.9 \u00b5m",
+      "name": "Meteosat Indian Ocean Infrared 3.9 µm",
       "attrs": "data-xl-toggle=eum-iodc-ir039 data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
       "group": "weather",
-      "name": "Meteosat Indian Ocean Infrared 10.8 \u00b5m",
+      "name": "Meteosat Indian Ocean Infrared 10.8 µm",
       "attrs": "data-xl-toggle=eum-iodc-ir108 data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
@@ -2179,7 +2224,7 @@
     },
     {
       "group": "weather",
-      "name": "Meteosat Indian Ocean Visible 0.6 \u00b5m",
+      "name": "Meteosat Indian Ocean Visible 0.6 µm",
       "attrs": "data-xl-toggle=eum-iodc-vis006 data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
@@ -2189,7 +2234,7 @@
     },
     {
       "group": "weather",
-      "name": "Meteosat Indian Ocean Water Vapor 6.2 \u00b5m",
+      "name": "Meteosat Indian Ocean Water Vapor 6.2 µm",
       "attrs": "data-xl-toggle=eum-iodc-wv062 data-xl-sub=EUMETSAT Meteosat (CC BY 4.0)"
     },
     {
@@ -2344,47 +2389,47 @@
     },
     {
       "group": "floods-water",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Brightness Temperature for Sea Ice 89H Ghz",
+      "name": "Global AMSR2 GCOM-W1 · Brightness Temperature for Sea Ice 89H Ghz",
       "attrs": "data-xl-toggle=gibs-amsru2-sea-ice-brightness-temp-6km-89h data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Brightness Temperature for Sea Ice 89V Ghz",
+      "name": "Global AMSR2 GCOM-W1 · Brightness Temperature for Sea Ice 89V Ghz",
       "attrs": "data-xl-toggle=gibs-amsru2-sea-ice-brightness-temp-6km-89v data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Sea Ice Concentration 12 km",
+      "name": "Global AMSR2 GCOM-W1 · Sea Ice Concentration 12 km",
       "attrs": "data-xl-toggle=gibs-amsru2-sea-ice-concentration-12km data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Sea Ice Concentration 25 km",
+      "name": "Global AMSR2 GCOM-W1 · Sea Ice Concentration 25 km",
       "attrs": "data-xl-toggle=gibs-amsru2-sea-ice-concentration-25km data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Soil Moisture (Normalized Polarization Difference, Day)",
+      "name": "Global AMSR2 GCOM-W1 · Soil Moisture (Normalized Polarization Difference, Day)",
       "attrs": "data-xl-toggle=gibs-amsrue-soil-moisture-npd-day data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Soil Moisture (Normalized Polarization Difference, Night)",
+      "name": "Global AMSR2 GCOM-W1 · Soil Moisture (Normalized Polarization Difference, Night)",
       "attrs": "data-xl-toggle=gibs-amsrue-soil-moisture-npd-night data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Soil Moisture (Single Channel Algorithm, Day)",
+      "name": "Global AMSR2 GCOM-W1 · Soil Moisture (Single Channel Algorithm, Day)",
       "attrs": "data-xl-toggle=gibs-amsrue-soil-moisture-sca-day data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global AMSR2 GCOM-W1 \u00b7 Soil Moisture (Single Channel Algorithm, Night)",
+      "name": "Global AMSR2 GCOM-W1 · Soil Moisture (Single Channel Algorithm, Night)",
       "attrs": "data-xl-toggle=gibs-amsrue-soil-moisture-sca-night data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global GHRSST \u00b7 Sea Surface Temperature (L4 MUR)",
+      "name": "Global GHRSST · Sea Surface Temperature (L4 MUR)",
       "attrs": "data-xl-toggle=gibs-ghrsst-l4-mur-sea-surface-temperature data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
@@ -2394,82 +2439,82 @@
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Aqua \u00b7 Chlorophyll A",
+      "name": "Global MODIS Aqua · Chlorophyll A",
       "attrs": "data-xl-toggle=gibs-modis-aqua-l2-chlorophyll-a data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Aqua \u00b7 Sea Ice",
+      "name": "Global MODIS Aqua · Sea Ice",
       "attrs": "data-xl-toggle=gibs-modis-aqua-sea-ice data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Aqua \u00b7 Sea Surface Temperature (L3, Day, Thermal, 4km)",
+      "name": "Global MODIS Aqua · Sea Surface Temperature (L3, Day, Thermal, 4km)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-l3-sst-thermal-4km-day-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Aqua \u00b7 Sea Surface Temperature (L3, Day, Thermal, 9km)",
+      "name": "Global MODIS Aqua · Sea Surface Temperature (L3, Day, Thermal, 9km)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-l3-sst-thermal-9km-day-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Aqua \u00b7 Sea Surface Temperature (L3, Night, Mid Infrared, 4km)",
+      "name": "Global MODIS Aqua · Sea Surface Temperature (L3, Night, Mid Infrared, 4km)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-l3-sst-midir-4km-night-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Aqua \u00b7 Sea Surface Temperature (L3, Night, Mid Infrared, 9km)",
+      "name": "Global MODIS Aqua · Sea Surface Temperature (L3, Night, Mid Infrared, 9km)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-l3-sst-midir-9km-night-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Aqua \u00b7 Sea Surface Temperature (L3, Night, Thermal, 4km)",
+      "name": "Global MODIS Aqua · Sea Surface Temperature (L3, Night, Thermal, 4km)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-l3-sst-thermal-4km-night-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Aqua \u00b7 Sea Surface Temperature (L3, Night, Thermal, 9km)",
+      "name": "Global MODIS Aqua · Sea Surface Temperature (L3, Night, Thermal, 9km)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-l3-sst-thermal-9km-night-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Terra \u00b7 Chlorophyll A",
+      "name": "Global MODIS Terra · Chlorophyll A",
       "attrs": "data-xl-toggle=gibs-modis-terra-l2-chlorophyll-a data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Terra \u00b7 Sea Ice",
+      "name": "Global MODIS Terra · Sea Ice",
       "attrs": "data-xl-toggle=gibs-modis-terra-sea-ice data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Terra \u00b7 Sea Surface Temperature (L3, Day, Thermal, 4km)",
+      "name": "Global MODIS Terra · Sea Surface Temperature (L3, Day, Thermal, 4km)",
       "attrs": "data-xl-toggle=gibs-modis-terra-l3-sst-thermal-4km-day-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Terra \u00b7 Sea Surface Temperature (L3, Day, Thermal, 9km)",
+      "name": "Global MODIS Terra · Sea Surface Temperature (L3, Day, Thermal, 9km)",
       "attrs": "data-xl-toggle=gibs-modis-terra-l3-sst-thermal-9km-day-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Terra \u00b7 Sea Surface Temperature (L3, Night, Mid Infrared, 4km)",
+      "name": "Global MODIS Terra · Sea Surface Temperature (L3, Night, Mid Infrared, 4km)",
       "attrs": "data-xl-toggle=gibs-modis-terra-l3-sst-midir-4km-night-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Terra \u00b7 Sea Surface Temperature (L3, Night, Mid Infrared, 9km)",
+      "name": "Global MODIS Terra · Sea Surface Temperature (L3, Night, Mid Infrared, 9km)",
       "attrs": "data-xl-toggle=gibs-modis-terra-l3-sst-midir-9km-night-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Terra \u00b7 Sea Surface Temperature (L3, Night, Thermal, 4km)",
+      "name": "Global MODIS Terra · Sea Surface Temperature (L3, Night, Thermal, 4km)",
       "attrs": "data-xl-toggle=gibs-modis-terra-l3-sst-thermal-4km-night-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
       "group": "floods-water",
-      "name": "Global MODIS Terra \u00b7 Sea Surface Temperature (L3, Night, Thermal, 9km)",
+      "name": "Global MODIS Terra · Sea Surface Temperature (L3, Night, Thermal, 9km)",
       "attrs": "data-xl-toggle=gibs-modis-terra-l3-sst-thermal-9km-night-daily data-xl-sub=NASA Satellite: Ocean & Sea Ice"
     },
     {
@@ -2484,107 +2529,107 @@
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Model Value-Added \u00b7 Root Zone Soil Moisture (L4 12z Instantaneous)",
+      "name": "Global SMAP Model Value-Added · Root Zone Soil Moisture (L4 12z Instantaneous)",
       "attrs": "data-xl-toggle=gibs-smap-l4-analyzed-root-zone-soil-moisture data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Model Value-Added \u00b7 Root Zone Soil Moisture Uncertainty (L4 12z Instantaneous)",
+      "name": "Global SMAP Model Value-Added · Root Zone Soil Moisture Uncertainty (L4 12z Instantaneous)",
       "attrs": "data-xl-toggle=gibs-smap-l4-uncertainty-analyzed-root-zone-soil-moisture data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Model Value-Added \u00b7 Surface Soil Moisture (L4, 12z Instantaneous)",
+      "name": "Global SMAP Model Value-Added · Surface Soil Moisture (L4, 12z Instantaneous)",
       "attrs": "data-xl-toggle=gibs-smap-l4-analyzed-surface-soil-moisture data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Model Value-Added \u00b7 Surface Soil Moisture Uncertainty (L4, 12z Instantaneous)",
+      "name": "Global SMAP Model Value-Added · Surface Soil Moisture Uncertainty (L4, 12z Instantaneous)",
       "attrs": "data-xl-toggle=gibs-smap-l4-uncertainty-analyzed-surface-soil-moisture data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Model Value-Added \u00b7 Surface Soil Temperature (L4, 12z Instantaneous)",
+      "name": "Global SMAP Model Value-Added · Surface Soil Temperature (L4, 12z Instantaneous)",
       "attrs": "data-xl-toggle=gibs-smap-l4-soil-temperature-layer-1 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 9 km (L2, Passive, Day, Dual Channel Algorithm)",
+      "name": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Day, Dual Channel Algorithm)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-enhanced-day-soil-moisture-option3 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 9 km (L2, Passive, Day, Single Channel Algorithm, H-pol)",
+      "name": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Day, Single Channel Algorithm, H-pol)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-enhanced-day-soil-moisture-option1 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 9 km (L2, Passive, Day, Single Channel Algorithm, V-pol)",
+      "name": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Day, Single Channel Algorithm, V-pol)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-enhanced-day-soil-moisture-option2 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 9 km (L2, Passive, Night, Dual Channel Algorithm)",
+      "name": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Night, Dual Channel Algorithm)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-enhanced-night-soil-moisture-option3 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 9 km (L2, Passive, Night, Single Channel Algorithm, H-pol)",
+      "name": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Night, Single Channel Algorithm, H-pol)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-enhanced-night-soil-moisture-option1 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 9 km (L2, Passive, Night, Single Channel Algorithm, V-pol)",
+      "name": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Night, Single Channel Algorithm, V-pol)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-enhanced-night-soil-moisture-option2 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 9 km (L3, Passive, Day)",
+      "name": "Global SMAP Radiometer · Soil Moisture 9 km (L3, Passive, Day)",
       "attrs": "data-xl-toggle=gibs-smap-l3-passive-enhanced-day-soil-moisture data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 9 km (L3, Passive, Night)",
+      "name": "Global SMAP Radiometer · Soil Moisture 9 km (L3, Passive, Night)",
       "attrs": "data-xl-toggle=gibs-smap-l3-passive-enhanced-night-soil-moisture data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 36 km (L2, Passive, Day, Dual Channel Algorithm)",
+      "name": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Day, Dual Channel Algorithm)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-day-soil-moisture-option3 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 36 km (L2, Passive, Day, Single Channel Algorithm, H-pol)",
+      "name": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Day, Single Channel Algorithm, H-pol)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-day-soil-moisture-option1 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 36 km (L2, Passive, Day, Single Channel Algorithm, V-pol)",
+      "name": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Day, Single Channel Algorithm, V-pol)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-day-soil-moisture-option2 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 36 km (L2, Passive, Night, Dual Channel Algorithm)",
+      "name": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Night, Dual Channel Algorithm)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-night-soil-moisture-option3 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 36 km (L2, Passive, Night, Single Channel Algorithm, H-pol)",
+      "name": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Night, Single Channel Algorithm, H-pol)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-night-soil-moisture-option1 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 36 km (L2, Passive, Night, Single Channel Algorithm, V-pol)",
+      "name": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Night, Single Channel Algorithm, V-pol)",
       "attrs": "data-xl-toggle=gibs-smap-l2-passive-night-soil-moisture-option2 data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 36 km (L3, Passive, Day)",
+      "name": "Global SMAP Radiometer · Soil Moisture 36 km (L3, Passive, Day)",
       "attrs": "data-xl-toggle=gibs-smap-l3-passive-day-soil-moisture data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
       "group": "floods-water",
-      "name": "Global SMAP Radiometer \u00b7 Soil Moisture 36 km (L3, Passive, Night)",
+      "name": "Global SMAP Radiometer · Soil Moisture 36 km (L3, Passive, Night)",
       "attrs": "data-xl-toggle=gibs-smap-l3-passive-night-soil-moisture data-xl-sub=NASA Satellite: Soil Moisture"
     },
     {
@@ -2714,77 +2759,77 @@
     },
     {
       "group": "space",
-      "name": "Global MODIS Aqua \u00b7 Corrected Reflectance (Bands 7-2-1)",
+      "name": "Global MODIS Aqua · Corrected Reflectance (Bands 7-2-1)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-correctedreflectance-bands721 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Aqua \u00b7 Corrected Reflectance (True Color)",
+      "name": "Global MODIS Aqua · Corrected Reflectance (True Color)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-correctedreflectance-truecolor data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Aqua \u00b7 Surface Reflectance (Bands 1-2-1)",
+      "name": "Global MODIS Aqua · Surface Reflectance (Bands 1-2-1)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-surfacereflectance-bands121 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Aqua \u00b7 Surface Reflectance (Bands 7-2-1)",
+      "name": "Global MODIS Aqua · Surface Reflectance (Bands 7-2-1)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-surfacereflectance-bands721 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Aqua \u00b7 Surface Reflectance (True Color, Bands 1-4-3)",
+      "name": "Global MODIS Aqua · Surface Reflectance (True Color, Bands 1-4-3)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-surfacereflectance-bands143 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Terra \u00b7 Corrected Reflectance (Bands 3-6-7)",
+      "name": "Global MODIS Terra · Corrected Reflectance (Bands 3-6-7)",
       "attrs": "data-xl-toggle=gibs-modis-terra-correctedreflectance-bands367 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Terra \u00b7 Corrected Reflectance (Bands 7-2-1)",
+      "name": "Global MODIS Terra · Corrected Reflectance (Bands 7-2-1)",
       "attrs": "data-xl-toggle=gibs-modis-terra-correctedreflectance-bands721 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Terra \u00b7 Corrected Reflectance (True Color)",
+      "name": "Global MODIS Terra · Corrected Reflectance (True Color)",
       "attrs": "data-xl-toggle=gibs-modis-terra-correctedreflectance-truecolor data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Terra \u00b7 Surface Reflectance (Bands 1-2-1)",
+      "name": "Global MODIS Terra · Surface Reflectance (Bands 1-2-1)",
       "attrs": "data-xl-toggle=gibs-modis-terra-surfacereflectance-bands121 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Terra \u00b7 Surface Reflectance (Bands 7-2-1)",
+      "name": "Global MODIS Terra · Surface Reflectance (Bands 7-2-1)",
       "attrs": "data-xl-toggle=gibs-modis-terra-surfacereflectance-bands721 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global MODIS Terra \u00b7 Surface Reflectance (True Color, Bands 1-4-3)",
+      "name": "Global MODIS Terra · Surface Reflectance (True Color, Bands 1-4-3)",
       "attrs": "data-xl-toggle=gibs-modis-terra-surfacereflectance-bands143 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global VIIRS Suomi NPP \u00b7 Corrected Reflectance (Bands M3-I3-M11)",
+      "name": "Global VIIRS Suomi NPP · Corrected Reflectance (Bands M3-I3-M11)",
       "attrs": "data-xl-toggle=gibs-viirs-snpp-correctedreflectance-bandsm3-i3-m11 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global VIIRS Suomi NPP \u00b7 Corrected Reflectance (Bands M11-I2-I1)",
+      "name": "Global VIIRS Suomi NPP · Corrected Reflectance (Bands M11-I2-I1)",
       "attrs": "data-xl-toggle=gibs-viirs-snpp-correctedreflectance-bandsm11-i2-i1 data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global VIIRS Suomi NPP \u00b7 Corrected Reflectance (True Color)",
+      "name": "Global VIIRS Suomi NPP · Corrected Reflectance (True Color)",
       "attrs": "data-xl-toggle=gibs-viirs-snpp-correctedreflectance-truecolor data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
       "group": "space",
-      "name": "Global VIIRS Suomi NPP \u00b7 Nighttime Imagery (Day/Night Band, Enhanced Near Constant Contrast)",
+      "name": "Global VIIRS Suomi NPP · Nighttime Imagery (Day/Night Band, Enhanced Near Constant Contrast)",
       "attrs": "data-xl-toggle=gibs-viirs-snpp-daynightband-encc data-xl-sub=NASA Satellite: True Color & Night Imagery"
     },
     {
@@ -2814,12 +2859,12 @@
     },
     {
       "group": "health",
-      "name": "Global AIRS Aqua \u00b7 Sulfur Dioxide (SO2) Index (Day)",
+      "name": "Global AIRS Aqua · Sulfur Dioxide (SO2) Index (Day)",
       "attrs": "data-xl-toggle=gibs-airs-prata-so2-index-day data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global AIRS Aqua \u00b7 Sulfur Dioxide (SO2) Index (Night)",
+      "name": "Global AIRS Aqua · Sulfur Dioxide (SO2) Index (Night)",
       "attrs": "data-xl-toggle=gibs-airs-prata-so2-index-night data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
@@ -2834,197 +2879,197 @@
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Carbon Monoxide (CO) at 215 hPa (Day)",
+      "name": "Global MLS Aura · Carbon Monoxide (CO) at 215 hPa (Day)",
       "attrs": "data-xl-toggle=gibs-mls-co-215hpa-day data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Carbon Monoxide (CO) at 215 hPa (Night)",
+      "name": "Global MLS Aura · Carbon Monoxide (CO) at 215 hPa (Night)",
       "attrs": "data-xl-toggle=gibs-mls-co-215hpa-night data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Nitric Acid (HNO3) at 46 hPa (Day)",
+      "name": "Global MLS Aura · Nitric Acid (HNO3) at 46 hPa (Day)",
       "attrs": "data-xl-toggle=gibs-mls-hno3-46hpa-day data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Nitric Acid (HNO3) at 46 hPa (Night)",
+      "name": "Global MLS Aura · Nitric Acid (HNO3) at 46 hPa (Night)",
       "attrs": "data-xl-toggle=gibs-mls-hno3-46hpa-night data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Nitrous Oxide (N2O) at 46 hPa (Day)",
+      "name": "Global MLS Aura · Nitrous Oxide (N2O) at 46 hPa (Day)",
       "attrs": "data-xl-toggle=gibs-mls-n2o-46hpa-day data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Nitrous Oxide (N2O) at 46 hPa (Night)",
+      "name": "Global MLS Aura · Nitrous Oxide (N2O) at 46 hPa (Night)",
       "attrs": "data-xl-toggle=gibs-mls-n2o-46hpa-night data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Ozone (O3) at 46 hPa (Day)",
+      "name": "Global MLS Aura · Ozone (O3) at 46 hPa (Day)",
       "attrs": "data-xl-toggle=gibs-mls-o3-46hpa-day data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Ozone (O3) at 46 hPa (Night)",
+      "name": "Global MLS Aura · Ozone (O3) at 46 hPa (Night)",
       "attrs": "data-xl-toggle=gibs-mls-o3-46hpa-night data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Sulfur Dioxide (SO2) at 147 hPa (Day)",
+      "name": "Global MLS Aura · Sulfur Dioxide (SO2) at 147 hPa (Day)",
       "attrs": "data-xl-toggle=gibs-mls-so2-147hpa-day data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MLS Aura \u00b7 Sulfur Dioxide (SO2) at 147 hPa (Night)",
+      "name": "Global MLS Aura · Sulfur Dioxide (SO2) at 147 hPa (Night)",
       "attrs": "data-xl-toggle=gibs-mls-so2-147hpa-night data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MODIS Aqua \u00b7 Aerosol Optical Depth",
+      "name": "Global MODIS Aqua · Aerosol Optical Depth",
       "attrs": "data-xl-toggle=gibs-modis-aqua-aerosol data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Aqua \u00b7 Aerosol Optical Depth (3km, Land and Ocean)",
+      "name": "Global MODIS Aqua · Aerosol Optical Depth (3km, Land and Ocean)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-aerosol-optical-depth-3km data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Aqua \u00b7 Dark Target Aerosol Angstrom Exponent (Ocean)",
+      "name": "Global MODIS Aqua · Dark Target Aerosol Angstrom Exponent (Ocean)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-angstrom-exponent-ocean data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Aqua \u00b7 Deep Blue Aerosol Angstrom Exponent (Land)",
+      "name": "Global MODIS Aqua · Deep Blue Aerosol Angstrom Exponent (Land)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-angstrom-exponent-land data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Aqua \u00b7 Deep Blue Aerosol Optical Depth (Land)",
+      "name": "Global MODIS Aqua · Deep Blue Aerosol Optical Depth (Land)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-aod-deep-blue-land data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Aqua \u00b7 Merged Dark Target/Deep Blue (DT/DB) Aerosol Optical Depth (Land and Ocean)",
+      "name": "Global MODIS Aqua · Merged Dark Target/Deep Blue (DT/DB) Aerosol Optical Depth (Land and Ocean)",
       "attrs": "data-xl-toggle=gibs-modis-aqua-aod-deep-blue-combined data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Terra \u00b7 Aerosol Optical Depth",
+      "name": "Global MODIS Terra · Aerosol Optical Depth",
       "attrs": "data-xl-toggle=gibs-modis-terra-aerosol data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Terra \u00b7 Aerosol Optical Depth 3 km (3km, Land and Ocean)",
+      "name": "Global MODIS Terra · Aerosol Optical Depth 3 km (3km, Land and Ocean)",
       "attrs": "data-xl-toggle=gibs-modis-terra-aerosol-optical-depth-3km data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Terra \u00b7 Dark Target Aerosol Angstrom Exponent (Ocean)",
+      "name": "Global MODIS Terra · Dark Target Aerosol Angstrom Exponent (Ocean)",
       "attrs": "data-xl-toggle=gibs-modis-terra-angstrom-exponent-ocean data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Terra \u00b7 Deep Blue Aerosol Angstrom Exponent (Land)",
+      "name": "Global MODIS Terra · Deep Blue Aerosol Angstrom Exponent (Land)",
       "attrs": "data-xl-toggle=gibs-modis-terra-angstrom-exponent-land data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Terra \u00b7 Deep Blue Aerosol Optical Depth (Land)",
+      "name": "Global MODIS Terra · Deep Blue Aerosol Optical Depth (Land)",
       "attrs": "data-xl-toggle=gibs-modis-terra-aod-deep-blue-land data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Terra \u00b7 Merged Dark Target/Deep Blue (DT/DB) Aerosol Optical Depth (Land and Ocean)",
+      "name": "Global MODIS Terra · Merged Dark Target/Deep Blue (DT/DB) Aerosol Optical Depth (Land and Ocean)",
       "attrs": "data-xl-toggle=gibs-modis-terra-aod-deep-blue-combined data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MODIS Terra & Aqua \u00b7 Combined Value-Added Aerosol Optical Depth",
+      "name": "Global MODIS Terra & Aqua · Combined Value-Added Aerosol Optical Depth",
       "attrs": "data-xl-toggle=gibs-modis-combined-value-added-aod data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global MOPITT Terra \u00b7 Carbon Monoxide (Daily, Day, Total Column)",
+      "name": "Global MOPITT Terra · Carbon Monoxide (Daily, Day, Total Column)",
       "attrs": "data-xl-toggle=gibs-mopitt-co-daily-total-column-day data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MOPITT Terra \u00b7 Carbon Monoxide (Daily, Night, Surface Mixing Ratio)",
+      "name": "Global MOPITT Terra · Carbon Monoxide (Daily, Night, Surface Mixing Ratio)",
       "attrs": "data-xl-toggle=gibs-mopitt-co-daily-surface-mixing-ratio-night data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MOPITT Terra \u00b7 Carbon Monoxide (Daily, Night, Total Column)",
+      "name": "Global MOPITT Terra · Carbon Monoxide (Daily, Night, Total Column)",
       "attrs": "data-xl-toggle=gibs-mopitt-co-daily-total-column-night data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global MOPITT Terra \u00b7 Carbon Monoxide (L2, Day/Night, Total Column)",
+      "name": "Global MOPITT Terra · Carbon Monoxide (L2, Day/Night, Total Column)",
       "attrs": "data-xl-toggle=gibs-mopitt-co-daily-total-column-l2 data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global OMI Aura \u00b7 Aerosol Index",
+      "name": "Global OMI Aura · Aerosol Index",
       "attrs": "data-xl-toggle=gibs-omi-aerosol-index data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global OMI Aura \u00b7 Aerosol Optical Depth (Extinction, Near-UV, 388.0 nm)",
+      "name": "Global OMI Aura · Aerosol Optical Depth (Extinction, Near-UV, 388.0 nm)",
       "attrs": "data-xl-toggle=gibs-omi-absorbing-aerosol-optical-thickness-mw-388 data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global OMI Aura \u00b7 Sulfur Dioxide (Lower Troposphere)",
+      "name": "Global OMI Aura · Sulfur Dioxide (Lower Troposphere)",
       "attrs": "data-xl-toggle=gibs-omi-so2-lower-troposphere data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global OMI Aura \u00b7 Sulfur Dioxide (Middle Troposphere)",
+      "name": "Global OMI Aura · Sulfur Dioxide (Middle Troposphere)",
       "attrs": "data-xl-toggle=gibs-omi-so2-middle-troposphere data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global OMI Aura \u00b7 Sulfur Dioxide (Planetary Boundary Layer)",
+      "name": "Global OMI Aura · Sulfur Dioxide (Planetary Boundary Layer)",
       "attrs": "data-xl-toggle=gibs-omi-so2-planetary-boundary-layer data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global OMI Aura \u00b7 Sulfur Dioxide (Upper Troposphere and Stratosphere)",
+      "name": "Global OMI Aura · Sulfur Dioxide (Upper Troposphere and Stratosphere)",
       "attrs": "data-xl-toggle=gibs-omi-so2-upper-troposphere-and-stratosphere data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global OMPS Suomi NPP \u00b7 Aerosol Index",
+      "name": "Global OMPS Suomi NPP · Aerosol Index",
       "attrs": "data-xl-toggle=gibs-omps-aerosol-index data-xl-sub=NASA Satellite: Aerosols"
     },
     {
       "group": "health",
-      "name": "Global OMPS Suomi NPP \u00b7 Ozone",
+      "name": "Global OMPS Suomi NPP · Ozone",
       "attrs": "data-xl-toggle=gibs-omps-ozone-total-column data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global OMPS Suomi NPP \u00b7 Sulfur Dioxide (Lower Troposphere)",
+      "name": "Global OMPS Suomi NPP · Sulfur Dioxide (Lower Troposphere)",
       "attrs": "data-xl-toggle=gibs-omps-so2-lower-troposphere data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global OMPS Suomi NPP \u00b7 Sulfur Dioxide (Middle Troposphere)",
+      "name": "Global OMPS Suomi NPP · Sulfur Dioxide (Middle Troposphere)",
       "attrs": "data-xl-toggle=gibs-omps-so2-middle-troposphere data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global OMPS Suomi NPP \u00b7 Sulfur Dioxide (Planetary Boundary Layer)",
+      "name": "Global OMPS Suomi NPP · Sulfur Dioxide (Planetary Boundary Layer)",
       "attrs": "data-xl-toggle=gibs-omps-so2-planetary-boundary-layer data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {
       "group": "health",
-      "name": "Global OMPS Suomi NPP \u00b7 Sulfur Dioxide (Upper Troposphere and Stratosphere)",
+      "name": "Global OMPS Suomi NPP · Sulfur Dioxide (Upper Troposphere and Stratosphere)",
       "attrs": "data-xl-toggle=gibs-omps-so2-upper-troposphere-and-stratosphere data-xl-sub=NASA Satellite: Atmospheric Gases"
     },
     {

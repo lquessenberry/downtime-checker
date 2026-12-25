@@ -72,6 +72,9 @@ BIBLE_ATLAS_DIR = os.path.join(OUT, "bible-atlas")
 # globalbiblehistory only (Will, Dec 24 2026, GS-261): Interactive Bible Study Tools & Timelines (Release 2).
 BIBLE_TOOLS_SITES = {"globalbiblehistory"}
 BIBLE_TOOLS_DIR = os.path.join(OUT, "bible-tools")
+# globalbiblehistory only (Will, Dec 24 2026, GS-262): Archaeology, Languages, Early Church, KJV Reader, Map Builder & Weights/Feasts (Release 3).
+BIBLE_RELEASE3_SITES = {"globalbiblehistory"}
+BIBLE_RELEASE3_DIR = os.path.join(OUT, "bible-release3")
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -263,6 +266,8 @@ def build_layers(site, layers):
         add_bible_atlas(site, dest)
     if folder in BIBLE_TOOLS_SITES:
         add_bible_tools(site, dest)
+    if folder in BIBLE_RELEASE3_SITES:
+        add_bible_release3(site, dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -628,6 +633,31 @@ def add_bible_tools(site, dest):
          '    { id: "bible-study-tools", group: "group-bible-study-tools", title: "Bible Study Tools & Timelines", sub: "Kings & Prophets synchronism, Parallel Bible & World History timeline, Genealogy & Lifespans, Distance & Elevation, Smart Search & Guided Stories", view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
          '    { id: "bible-geography", group: "group-bible-geography",',
          "bible study tools category"),
+    ])
+
+
+def add_bible_release3(site, dest):
+    """Archaeology, Languages, Early Church, KJV Reader, Map Builder & Weights/Feasts (Release 3) — globalbiblehistory only.
+    Loads after bible-tools.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-release3.js", "bible-release3.css"):
+        shutil.copyfile(os.path.join(BIBLE_RELEASE3_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_RELEASE3_DIR, "data")
+    data_dst = os.path.join(dest, "bible-release3", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-release3.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible release3 script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-release3.css?v=%s" />\n</head>' % v, "bible release3 css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-geography", group: "group-bible-geography",',
+         '    { id: "bible-archaeology", group: "group-bible-archaeology", title: "Archaeology, Languages & Church History", sub: "30 Biblical archaeology finds, Table of Nations (Gen 10), Hebrew/Aramaic/Greek, Natural Events, Early Church Councils & Manuscripts", view: [28.0, 25.0, 46.0, 42.0], icon: I.column },\n'
+         '    { id: "bible-geography", group: "group-bible-geography",',
+         "bible archaeology category"),
     ])
 
 
