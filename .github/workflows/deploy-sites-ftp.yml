@@ -6,14 +6,8 @@ name: Deploy new sites FTP
 # They are built from the one shared base in site-base/ by sites/build.py (sites/sites.json
 # lists them). This never touches globalstatus.app or noglobe.app. A site whose
 # <SITE>_FTP_HOST, <SITE>_FTP_USER and <SITE>_FTP_PASSWORD secrets are not set is skipped.
+# Manual fallback only. Automatic deploys now go to Fly.io via deploy-fly.yml.
 on:
-  push:
-    branches:
-      - feat/globalstatus-prod
-    paths:
-      - "site-base/**"
-      - "sites/**"
-      - ".github/workflows/deploy-sites-ftp.yml"
   workflow_dispatch:
     inputs:
       site:
