@@ -1,0 +1,406 @@
+{
+  "credit": "Competing Exodus Routes & Proposed Mount Sinai / Red Sea Locations (c. 1446 BC; KJV)",
+  "routes": [
+    {
+      "id": "traditional",
+      "name": "Traditional Southern Route (Jabal Musa)",
+      "shortName": "Traditional (Jabal Musa)",
+      "dateLabel": "c. 1446 BC",
+      "color": "#22c55e",
+      "scripture": "Exodus 12:37; 14:2; 15:22-27; 19:1-2",
+      "summary": "Classic 4th-century Christian tradition crossing the northern Gulf of Suez and heading south down the western Sinai coast to Jabal Musa (St. Catherine's).",
+      "points": [
+        [
+          31.82,
+          30.8
+        ],
+        [
+          31.95,
+          30.55
+        ],
+        [
+          32.55,
+          29.96
+        ],
+        [
+          32.92,
+          29.38
+        ],
+        [
+          33.15,
+          28.92
+        ],
+        [
+          33.65,
+          28.68
+        ],
+        [
+          33.975,
+          28.539
+        ]
+      ]
+    },
+    {
+      "id": "biblemapper-11day",
+      "name": "BibleMapper / 11-Day Route (Deut 1:2 → Gebel Khashm et-Tarif)",
+      "shortName": "11-Day Route (Khashm et-Tarif)",
+      "dateLabel": "c. 1446 BC (~60 Days to Sinai)",
+      "color": "#f59e0b",
+      "scripture": "Deuteronomy 1:2; Exodus 13:18; 16:1; 19:1",
+      "summary": "Follows the Suez lakes/marshes eastward across the Sinai plateau to Gebel Khashm et-Tarif — 89 miles (~11 days at ~7.6 mi/day) from Kadesh-barnea (Tall al-Quderat), matching Deuteronomy 1:2.",
+      "points": [
+        [
+          31.82,
+          30.8
+        ],
+        [
+          32.02,
+          30.55
+        ],
+        [
+          32.33,
+          30.35
+        ],
+        [
+          32.68,
+          30.15
+        ],
+        [
+          33.25,
+          30.05
+        ],
+        [
+          33.85,
+          29.88
+        ],
+        [
+          34.5,
+          29.68
+        ],
+        [
+          34.66,
+          29.66
+        ]
+      ]
+    },
+    {
+      "id": "northern",
+      "name": "Northern Route (Lake Sirbonis / Bardawil)",
+      "shortName": "Northern (Lake Sirbonis)",
+      "dateLabel": "c. 1446 BC",
+      "color": "#38bdf8",
+      "scripture": "Exodus 13:17; 14:2",
+      "summary": "Tracks the northern coastal sandbar along Lake Sirbonis (Bardawil) before turning south toward Kadesh-barnea and northern Sinai peaks.",
+      "points": [
+        [
+          31.82,
+          30.8
+        ],
+        [
+          32.35,
+          30.98
+        ],
+        [
+          32.95,
+          31.16
+        ],
+        [
+          33.55,
+          31.12
+        ],
+        [
+          34.1,
+          30.78
+        ],
+        [
+          34.42,
+          30.65
+        ]
+      ]
+    },
+    {
+      "id": "central",
+      "name": "Central Sinai Route (Bitter Lakes → Central Plateau)",
+      "shortName": "Central (Bitter Lakes)",
+      "dateLabel": "c. 1446 BC",
+      "color": "#a855f7",
+      "scripture": "Exodus 14:2; 15:22; Numbers 33:5-15",
+      "summary": "Crosses the Bitter Lakes / Lake Timsah reed-sea corridor and follows the ancient Darb el-Hajj caravan trail across central Sinai.",
+      "points": [
+        [
+          31.82,
+          30.8
+        ],
+        [
+          32.28,
+          30.55
+        ],
+        [
+          32.42,
+          30.32
+        ],
+        [
+          32.85,
+          30.15
+        ],
+        [
+          33.48,
+          29.92
+        ],
+        [
+          33.95,
+          29.75
+        ],
+        [
+          34.35,
+          29.55
+        ]
+      ]
+    },
+    {
+      "id": "midian-saudi",
+      "name": "Midian / Saudi Route (Gulf of Aqaba → Jabal al-Lawz)",
+      "shortName": "Midian / Saudi (Jabal al-Lawz)",
+      "dateLabel": "c. 1446 BC",
+      "color": "#f43f5e",
+      "scripture": "Galatians 4:25; Exodus 3:1; 14:21-22",
+      "summary": "Crosses the Sinai peninsula to Nuweiba on the Gulf of Aqaba, crosses into ancient Midian (NW Arabia / Saudi Arabia), and approaches Jabal al-Lawz.",
+      "points": [
+        [
+          31.82,
+          30.8
+        ],
+        [
+          32.48,
+          30.05
+        ],
+        [
+          33.3,
+          29.7
+        ],
+        [
+          34.15,
+          29.25
+        ],
+        [
+          34.66,
+          29.03
+        ],
+        [
+          34.86,
+          28.98
+        ],
+        [
+          35.3,
+          28.65
+        ]
+      ]
+    }
+  ],
+  "postSinaiRoute": {
+    "name": "Post-Sinai Wilderness Phase (Mount Sinai → Kadesh-barnea → Abel-shittim)",
+    "dateLabel": "c. 1445–1406 BC",
+    "color": "#10b981",
+    "scripture": "Deuteronomy 1:2, 19; Numbers 20:1, 22; 21:4; 33:16-49",
+    "summary": "From Sinai via the Way of Mount Seir (11 days) to Kadesh-barnea (Tall al-Quderat), Hormah, disputed Mount Hor, compassing Edom via Ezion-geber, and north through Moab to Abel-shittim.",
+    "points": [
+      [
+        34.66,
+        29.66
+      ],
+      [
+        34.55,
+        30.18
+      ],
+      [
+        34.42,
+        30.65
+      ],
+      [
+        34.88,
+        31.18
+      ],
+      [
+        35.42,
+        30.32
+      ],
+      [
+        35,
+        29.55
+      ],
+      [
+        35.62,
+        30.25
+      ],
+      [
+        35.72,
+        31.18
+      ],
+      [
+        35.65,
+        31.85
+      ]
+    ]
+  },
+  "sinaiCandidates": [
+    {
+      "name": "Jabal Musa (Traditional Sinai)",
+      "lat": 28.5392,
+      "lon": 33.975,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Exodus 19:1-2",
+      "reason": "Oldest Christian pilgrimage tradition (4th c. AD, St. Catherine's Monastery), though ~180 mi from Kadesh-barnea."
+    },
+    {
+      "name": "Gebel Khashm et-Tarif (11-Day Candidate)",
+      "lat": 29.66,
+      "lon": 34.66,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Deuteronomy 1:2",
+      "reason": "89 miles (11 days' march) from Kadesh-barnea; sits along the Way of Mount Seir with wide camping plains."
+    },
+    {
+      "name": "Jabal al-Lawz (Midian / Arabia)",
+      "lat": 28.654,
+      "lon": 35.305,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Galatians 4:25; Exodus 3:1",
+      "reason": "Proposed based on Paul's 'Mount Sinai in Arabia' and Moses' years in Midian; requires Gulf of Aqaba crossing."
+    },
+    {
+      "name": "Har Karkom (Negev)",
+      "lat": 30.289,
+      "lon": 34.745,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Exodus 19:2",
+      "reason": "Archaeological rock-art plateau in the southern Negev proposed by Emmanuel Anati."
+    },
+    {
+      "name": "Jebel Sin Bishar (Western Sinai)",
+      "lat": 29.67,
+      "lon": 32.96,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Exodus 19:1; Numbers 33:15",
+      "reason": "Closer to the Gulf of Suez and Marah/Elim oasis springs; proposed by Menashe Har-El."
+    },
+    {
+      "name": "Jebel Serbal (Wadi Feiran)",
+      "lat": 28.646,
+      "lon": 33.652,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Exodus 17:1; 19:2",
+      "reason": "Early 3rd–4th century candidate towering above the fertile Wadi Feiran (often linked with Rephidim)."
+    },
+    {
+      "name": "Ras es Safsafeh (Plain of er-Raha)",
+      "lat": 28.555,
+      "lon": 33.962,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Exodus 19:17-20",
+      "reason": "Northern peak of the Jabal Musa massif directly overlooking the broad Plain of er-Raha where Israel could assemble."
+    }
+  ],
+  "redSeaCandidates": [
+    {
+      "name": "Lake Sirbonis / Bardawil",
+      "lat": 31.15,
+      "lon": 33.15,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Exodus 14:2",
+      "reason": "Northern lagoon candidate for Yam Suph ('Sea of Reeds')."
+    },
+    {
+      "name": "Bitter Lakes / Lake Timsah",
+      "lat": 30.33,
+      "lon": 32.38,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Exodus 13:18; 14:21",
+      "reason": "Shallow reed-fringed lakes along the Isthmus of Suez susceptible to strong east-wind setdown."
+    },
+    {
+      "name": "Gulf of Suez (Northern Arm)",
+      "lat": 29.93,
+      "lon": 32.56,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "Exodus 14:21-29",
+      "reason": "Traditional Red Sea crossing arm directly south of Succoth and Etham."
+    },
+    {
+      "name": "Gulf of Aqaba (Nuweiba)",
+      "lat": 29.03,
+      "lon": 34.67,
+      "dateLabel": "c. 1446 BC",
+      "disputed": true,
+      "ref": "1 Kings 9:26; Exodus 14:22",
+      "reason": "Eastern arm of the Red Sea explicitly called Yam Suph in 1 Kings 9:26; paired with Midian/Jabal al-Lawz."
+    }
+  ],
+  "dayByDayStrip": [
+    {
+      "day": "Day 1 (Abib 14)",
+      "dateLabel": "c. 1446 BC",
+      "event": "Passover Lamb Slain in Goshen",
+      "ref": "Exodus 12:6",
+      "lat": 30.8,
+      "lon": 31.82
+    },
+    {
+      "day": "Day 2 (Abib 15)",
+      "dateLabel": "c. 1446 BC",
+      "event": "Departure from Rameses with a High Hand",
+      "ref": "Numbers 33:3",
+      "lat": 30.8,
+      "lon": 31.82
+    },
+    {
+      "day": "Days 3–7",
+      "dateLabel": "c. 1446 BC",
+      "event": "Succoth → Etham → Pi-hahiroth & Red Sea Crossing",
+      "ref": "Exodus 14:21-22",
+      "lat": 30.33,
+      "lon": 32.38
+    },
+    {
+      "day": "Day 31 (Month 2, Day 15)",
+      "dateLabel": "c. 1446 BC",
+      "event": "Wilderness of Sin — Quail & Manna Begin",
+      "ref": "Exodus 16:1",
+      "lat": 29.4,
+      "lon": 33.15
+    },
+    {
+      "day": "Days 35–44",
+      "dateLabel": "c. 1446 BC",
+      "event": "Rephidim — Water from Rock & Battle with Amalek",
+      "ref": "Exodus 17:1-13",
+      "lat": 29.55,
+      "lon": 34.1
+    },
+    {
+      "day": "Day 45–60 (Month 3)",
+      "dateLabel": "c. 1446 BC",
+      "event": "Arrival at Mount Sinai & Giving of the Law",
+      "ref": "Exodus 19:1",
+      "lat": 29.66,
+      "lon": 34.66
+    },
+    {
+      "day": "Year 2 (11 Days from Horeb)",
+      "dateLabel": "c. 1445 BC",
+      "event": "Way of Mount Seir to Kadesh-barnea",
+      "ref": "Deuteronomy 1:2",
+      "lat": 30.65,
+      "lon": 34.42
+    }
+  ]
+}

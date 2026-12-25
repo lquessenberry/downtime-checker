@@ -79,6 +79,11 @@ BIBLE_RELEASE3_DIR = os.path.join(OUT, "bible-release3")
 # Scripture Cross-Reference Arcs, Prophecy Fulfillment Fly-Between, Ancient Sky View, Geography Quiz & Climate.
 BIBLE_RELEASE4_SITES = {"globalbiblehistory"}
 BIBLE_RELEASE4_DIR = os.path.join(OUT, "bible-release4")
+# globalbiblehistory only (Will, Dec 25 2026, GS-265): Release 5 — Prophecy category
+# (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+# Animated Biblical Battles & Bonus Atlas.
+BIBLE_RELEASE5_SITES = {"globalbiblehistory"}
+BIBLE_RELEASE5_DIR = os.path.join(OUT, "bible-release5")
 
 # Site-specific welcome modal descriptions (Will, Dec 24 2026):
 # "Nuke Simulator" ONLY appears on globalstatus.app and globalsims.app.
@@ -294,6 +299,8 @@ def build_layers(site, layers):
         add_bible_release3(site, dest)
     if folder in BIBLE_RELEASE4_SITES:
         add_bible_release4(site, dest)
+    if folder in BIBLE_RELEASE5_SITES:
+        add_bible_release5(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -775,6 +782,32 @@ def add_bible_release4(site, dest):
         ('sub: "30 Biblical archaeology finds, Table of Nations (Gen 10), Hebrew/Aramaic/Greek, Natural Events, Early Church Councils & Manuscripts"',
          'sub: "3D Temples & Tabernacle, 30 Archaeology Finds, Table of Nations, Languages, Natural Events, Climate/Seasons & Early Church"',
          "bible archaeology sub update"),
+    ])
+
+
+def add_bible_release5(site, dest):
+    """Prophecy (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+    Animated Biblical Battles & Bonus Atlas (Release 5) — globalbiblehistory only.
+    Loads after bible-release4.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-release5.js", "bible-release5.css"):
+        shutil.copyfile(os.path.join(BIBLE_RELEASE5_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_RELEASE5_DIR, "data")
+    data_dst = os.path.join(dest, "bible-release5", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-release5.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible release5 script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-release5.css?v=%s" />\n</head>' % v, "bible release5 css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-study-tools", group: "group-bible-study-tools",',
+         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Nebuchadnezzar\'s Kingdoms (Babylon \u2192 Papal Rome) with expanding colored territories & Scripture pins, plus Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
+         '    { id: "bible-study-tools", group: "group-bible-study-tools",',
+         "bible prophecy welcome category"),
     ])
 
 
