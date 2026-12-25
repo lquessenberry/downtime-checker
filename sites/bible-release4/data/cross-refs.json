@@ -1,0 +1,1102 @@
+{
+  "credit": "Curated 66-Book Scripture Cross-References (OT <-> NT · Built-in KJV Reader)",
+  "books": [
+    [
+      "Genesis",
+      "Gen",
+      "OT",
+      "Pentateuch"
+    ],
+    [
+      "Exodus",
+      "Exod",
+      "OT",
+      "Pentateuch"
+    ],
+    [
+      "Leviticus",
+      "Lev",
+      "OT",
+      "Pentateuch"
+    ],
+    [
+      "Numbers",
+      "Num",
+      "OT",
+      "Pentateuch"
+    ],
+    [
+      "Deuteronomy",
+      "Deut",
+      "OT",
+      "Pentateuch"
+    ],
+    [
+      "Joshua",
+      "Josh",
+      "OT",
+      "History"
+    ],
+    [
+      "Judges",
+      "Judg",
+      "OT",
+      "History"
+    ],
+    [
+      "Ruth",
+      "Ruth",
+      "OT",
+      "History"
+    ],
+    [
+      "1 Samuel",
+      "1Sam",
+      "OT",
+      "History"
+    ],
+    [
+      "2 Samuel",
+      "2Sam",
+      "OT",
+      "History"
+    ],
+    [
+      "1 Kings",
+      "1Kgs",
+      "OT",
+      "History"
+    ],
+    [
+      "2 Kings",
+      "2Kgs",
+      "OT",
+      "History"
+    ],
+    [
+      "1 Chronicles",
+      "1Chr",
+      "OT",
+      "History"
+    ],
+    [
+      "2 Chronicles",
+      "2Chr",
+      "OT",
+      "History"
+    ],
+    [
+      "Ezra",
+      "Ezra",
+      "OT",
+      "History"
+    ],
+    [
+      "Nehemiah",
+      "Neh",
+      "OT",
+      "History"
+    ],
+    [
+      "Esther",
+      "Esth",
+      "OT",
+      "History"
+    ],
+    [
+      "Job",
+      "Job",
+      "OT",
+      "Poetry"
+    ],
+    [
+      "Psalms",
+      "Ps",
+      "OT",
+      "Poetry"
+    ],
+    [
+      "Proverbs",
+      "Prov",
+      "OT",
+      "Poetry"
+    ],
+    [
+      "Ecclesiastes",
+      "Eccl",
+      "OT",
+      "Poetry"
+    ],
+    [
+      "Song of Solomon",
+      "Song",
+      "OT",
+      "Poetry"
+    ],
+    [
+      "Isaiah",
+      "Isa",
+      "OT",
+      "Major Prophets"
+    ],
+    [
+      "Jeremiah",
+      "Jer",
+      "OT",
+      "Major Prophets"
+    ],
+    [
+      "Lamentations",
+      "Lam",
+      "OT",
+      "Major Prophets"
+    ],
+    [
+      "Ezekiel",
+      "Ezek",
+      "OT",
+      "Major Prophets"
+    ],
+    [
+      "Daniel",
+      "Dan",
+      "OT",
+      "Major Prophets"
+    ],
+    [
+      "Hosea",
+      "Hos",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Joel",
+      "Joel",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Amos",
+      "Amos",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Obadiah",
+      "Obad",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Jonah",
+      "Jonah",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Micah",
+      "Mic",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Nahum",
+      "Nah",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Habakkuk",
+      "Hab",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Zephaniah",
+      "Zeph",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Haggai",
+      "Hag",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Zechariah",
+      "Zech",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Malachi",
+      "Mal",
+      "OT",
+      "Minor Prophets"
+    ],
+    [
+      "Matthew",
+      "Matt",
+      "NT",
+      "Gospels"
+    ],
+    [
+      "Mark",
+      "Mark",
+      "NT",
+      "Gospels"
+    ],
+    [
+      "Luke",
+      "Luke",
+      "NT",
+      "Gospels"
+    ],
+    [
+      "John",
+      "John",
+      "NT",
+      "Gospels"
+    ],
+    [
+      "Acts",
+      "Acts",
+      "NT",
+      "Acts"
+    ],
+    [
+      "Romans",
+      "Rom",
+      "NT",
+      "Paul"
+    ],
+    [
+      "1 Corinthians",
+      "1Cor",
+      "NT",
+      "Paul"
+    ],
+    [
+      "2 Corinthians",
+      "2Cor",
+      "NT",
+      "Paul"
+    ],
+    [
+      "Galatians",
+      "Gal",
+      "NT",
+      "Paul"
+    ],
+    [
+      "Ephesians",
+      "Eph",
+      "NT",
+      "Paul"
+    ],
+    [
+      "Philippians",
+      "Phil",
+      "NT",
+      "Paul"
+    ],
+    [
+      "Colossians",
+      "Col",
+      "NT",
+      "Paul"
+    ],
+    [
+      "1 Thessalonians",
+      "1Thess",
+      "NT",
+      "Paul"
+    ],
+    [
+      "2 Thessalonians",
+      "2Thess",
+      "NT",
+      "Paul"
+    ],
+    [
+      "1 Timothy",
+      "1Tim",
+      "NT",
+      "Paul"
+    ],
+    [
+      "2 Timothy",
+      "2Tim",
+      "NT",
+      "Paul"
+    ],
+    [
+      "Titus",
+      "Titus",
+      "NT",
+      "Paul"
+    ],
+    [
+      "Philemon",
+      "Phlm",
+      "NT",
+      "Paul"
+    ],
+    [
+      "Hebrews",
+      "Heb",
+      "NT",
+      "General"
+    ],
+    [
+      "James",
+      "Jas",
+      "NT",
+      "General"
+    ],
+    [
+      "1 Peter",
+      "1Pet",
+      "NT",
+      "General"
+    ],
+    [
+      "2 Peter",
+      "2Pet",
+      "NT",
+      "General"
+    ],
+    [
+      "1 John",
+      "1John",
+      "NT",
+      "General"
+    ],
+    [
+      "2 John",
+      "2John",
+      "NT",
+      "General"
+    ],
+    [
+      "3 John",
+      "3John",
+      "NT",
+      "General"
+    ],
+    [
+      "Jude",
+      "Jude",
+      "NT",
+      "General"
+    ],
+    [
+      "Revelation",
+      "Rev",
+      "NT",
+      "Revelation"
+    ]
+  ],
+  "themes": [
+    "All Themes",
+    "Messianic",
+    "Covenants",
+    "Exodus Echoes",
+    "Prophets -> Gospels",
+    "Psalms -> NT",
+    "Creation -> New Creation"
+  ],
+  "arcs": [
+    {
+      "from": 0,
+      "to": 42,
+      "fromRef": "Genesis 1:1",
+      "toRef": "John 1:1",
+      "theme": "Creation -> New Creation",
+      "dateLabel": "Creation / AD 85",
+      "title": "In the Beginning — The Word",
+      "note": "John opens his Gospel intentionally echoing Genesis 1:1 to reveal Christ as the eternal Creator."
+    },
+    {
+      "from": 0,
+      "to": 65,
+      "fromRef": "Genesis 2:9",
+      "toRef": "Revelation 22:2",
+      "theme": "Creation -> New Creation",
+      "dateLabel": "Eden / AD 95",
+      "title": "The Tree of Life Restored",
+      "note": "The Tree of Life guarded in Eden reappears beside the river of life in the New Jerusalem."
+    },
+    {
+      "from": 0,
+      "to": 65,
+      "fromRef": "Genesis 3:15",
+      "toRef": "Revelation 12:9",
+      "theme": "Messianic",
+      "dateLabel": "Eden / AD 95",
+      "title": "Seed of the Woman vs. the Ancient Serpent",
+      "note": "The Protoevangelium promise of victory over the serpent reaches its climax in Revelation."
+    },
+    {
+      "from": 0,
+      "to": 44,
+      "fromRef": "Genesis 3:15",
+      "toRef": "Romans 16:20",
+      "theme": "Messianic",
+      "dateLabel": "Eden / AD 57",
+      "title": "Crushing Satan Underfoot",
+      "note": "Paul echoes Genesis 3:15 in promising God will soon crush Satan under the church's feet."
+    },
+    {
+      "from": 0,
+      "to": 44,
+      "fromRef": "Genesis 15:6",
+      "toRef": "Romans 4:3",
+      "theme": "Covenants",
+      "dateLabel": "c. 2066 BC / AD 57",
+      "title": "Abraham Believed God — Counted as Righteousness",
+      "note": "Paul cites Genesis 15:6 as the cornerstone of justification by faith."
+    },
+    {
+      "from": 0,
+      "to": 47,
+      "fromRef": "Genesis 12:3",
+      "toRef": "Galatians 3:8",
+      "theme": "Covenants",
+      "dateLabel": "c. 2091 BC / AD 49",
+      "title": "All Nations Blessed in Abraham",
+      "note": "The Abrahamic covenant blessing to all nations is fulfilled through Christ."
+    },
+    {
+      "from": 0,
+      "to": 57,
+      "fromRef": "Genesis 14:18",
+      "toRef": "Hebrews 7:1",
+      "theme": "Messianic",
+      "dateLabel": "c. 2080 BC / AD 65",
+      "title": "Melchizedek King of Salem",
+      "note": "Hebrews interprets Melchizedek as the royal-priestly type of Christ's eternal priesthood."
+    },
+    {
+      "from": 0,
+      "to": 57,
+      "fromRef": "Genesis 22:2",
+      "toRef": "Hebrews 11:17",
+      "theme": "Covenants",
+      "dateLabel": "c. 2050 BC / AD 65",
+      "title": "Binding of Isaac on Mount Moriah",
+      "note": "Abraham's faith in God's power to raise the dead foreshadows the sacrifice of the beloved Son."
+    },
+    {
+      "from": 0,
+      "to": 42,
+      "fromRef": "Genesis 28:12",
+      "toRef": "John 1:51",
+      "theme": "Messianic",
+      "dateLabel": "c. 1929 BC / AD 27",
+      "title": "Jacob's Ladder — Angels Ascending on the Son of Man",
+      "note": "Jesus identifies himself as the living bridge between heaven and earth seen by Jacob at Bethel."
+    },
+    {
+      "from": 0,
+      "to": 65,
+      "fromRef": "Genesis 49:9",
+      "toRef": "Revelation 5:5",
+      "theme": "Messianic",
+      "dateLabel": "c. 1859 BC / AD 95",
+      "title": "The Lion of the Tribe of Judah",
+      "note": "Jacob's royal blessing on Judah identifies the conquering Messianic King in Revelation."
+    },
+    {
+      "from": 1,
+      "to": 42,
+      "fromRef": "Exodus 3:14",
+      "toRef": "John 8:58",
+      "theme": "Exodus Echoes",
+      "dateLabel": "c. 1446 BC / AD 32",
+      "title": "I AM THAT I AM — Before Abraham Was, I AM",
+      "note": "Jesus claims the divine covenant name revealed to Moses at the burning bush."
+    },
+    {
+      "from": 1,
+      "to": 45,
+      "fromRef": "Exodus 12:21",
+      "toRef": "1 Corinthians 5:7",
+      "theme": "Exodus Echoes",
+      "dateLabel": "c. 1446 BC / AD 55",
+      "title": "Christ Our Passover Lamb",
+      "note": "Paul identifies Christ as the true Passover Lamb sacrificed to deliver God's people."
+    },
+    {
+      "from": 1,
+      "to": 42,
+      "fromRef": "Exodus 12:46",
+      "toRef": "John 19:36",
+      "theme": "Exodus Echoes",
+      "dateLabel": "c. 1446 BC / AD 33",
+      "title": "Not a Bone of Him Shall Be Broken",
+      "note": "The Passover lamb ordinance is fulfilled at the crucifixion of Jesus."
+    },
+    {
+      "from": 1,
+      "to": 42,
+      "fromRef": "Exodus 16:4",
+      "toRef": "John 6:31",
+      "theme": "Exodus Echoes",
+      "dateLabel": "c. 1446 BC / AD 29",
+      "title": "Manna in the Wilderness — Bread of Life",
+      "note": "Jesus declares himself the true bread from heaven surpassing the wilderness manna."
+    },
+    {
+      "from": 1,
+      "to": 45,
+      "fromRef": "Exodus 17:6",
+      "toRef": "1 Corinthians 10:4",
+      "theme": "Exodus Echoes",
+      "dateLabel": "c. 1446 BC / AD 55",
+      "title": "Water from the Rock — That Rock Was Christ",
+      "note": "Paul links the life-giving rock struck at Horeb directly to Christ."
+    },
+    {
+      "from": 1,
+      "to": 59,
+      "fromRef": "Exodus 19:6",
+      "toRef": "1 Peter 2:9",
+      "theme": "Covenants",
+      "dateLabel": "c. 1446 BC / AD 63",
+      "title": "A Royal Priesthood & Holy Nation",
+      "note": "Sinai's covenant calling to Israel is applied by Peter to the redeemed people of God."
+    },
+    {
+      "from": 1,
+      "to": 57,
+      "fromRef": "Exodus 24:8",
+      "toRef": "Hebrews 9:20",
+      "theme": "Covenants",
+      "dateLabel": "c. 1446 BC / AD 65",
+      "title": "Blood of the Covenant",
+      "note": "The ratification of the Sinai covenant points to Christ's New Covenant blood."
+    },
+    {
+      "from": 1,
+      "to": 42,
+      "fromRef": "Exodus 25:8",
+      "toRef": "John 1:14",
+      "theme": "Exodus Echoes",
+      "dateLabel": "c. 1446 BC / AD 85",
+      "title": "The Word Tabernacled Among Us",
+      "note": "God dwelling in the Tabernacle is fulfilled as the Word becomes flesh and dwells among humanity."
+    },
+    {
+      "from": 2,
+      "to": 57,
+      "fromRef": "Leviticus 16:15",
+      "toRef": "Hebrews 9:12",
+      "theme": "Covenants",
+      "dateLabel": "c. 1445 BC / AD 65",
+      "title": "Day of Atonement — Once for All Entry",
+      "note": "Christ enters the heavenly Most Holy Place once for all by his own blood."
+    },
+    {
+      "from": 2,
+      "to": 39,
+      "fromRef": "Leviticus 19:18",
+      "toRef": "Matthew 22:39",
+      "theme": "Covenants",
+      "dateLabel": "c. 1445 BC / AD 33",
+      "title": "Love Thy Neighbor as Thyself",
+      "note": "Jesus elevates Leviticus 19:18 alongside Deuteronomy 6:5 as the two greatest commandments."
+    },
+    {
+      "from": 3,
+      "to": 42,
+      "fromRef": "Numbers 21:9",
+      "toRef": "John 3:14",
+      "theme": "Exodus Echoes",
+      "dateLabel": "c. 1407 BC / AD 28",
+      "title": "Bronze Serpent Lifted Up",
+      "note": "As Moses lifted up the serpent in the wilderness, so the Son of Man must be lifted up."
+    },
+    {
+      "from": 3,
+      "to": 39,
+      "fromRef": "Numbers 24:17",
+      "toRef": "Matthew 2:2",
+      "theme": "Messianic",
+      "dateLabel": "c. 1407 BC / c. 5 BC",
+      "title": "A Star Out of Jacob",
+      "note": "Balaam's oracle of a rising star and scepter from Israel echoes in the Magi's quest."
+    },
+    {
+      "from": 4,
+      "to": 39,
+      "fromRef": "Deuteronomy 6:5",
+      "toRef": "Matthew 22:37",
+      "theme": "Covenants",
+      "dateLabel": "c. 1406 BC / AD 33",
+      "title": "The Shema — Greatest Commandment",
+      "note": "Jesus cites Deuteronomy 6:5 as the first and greatest commandment."
+    },
+    {
+      "from": 4,
+      "to": 39,
+      "fromRef": "Deuteronomy 8:3",
+      "toRef": "Matthew 4:4",
+      "theme": "Exodus Echoes",
+      "dateLabel": "c. 1406 BC / AD 27",
+      "title": "Man Shall Not Live by Bread Alone",
+      "note": "Jesus answers temptation in the wilderness using Israel's wilderness lessons in Deuteronomy."
+    },
+    {
+      "from": 4,
+      "to": 43,
+      "fromRef": "Deuteronomy 18:15",
+      "toRef": "Acts 3:22",
+      "theme": "Messianic",
+      "dateLabel": "c. 1406 BC / AD 33",
+      "title": "A Prophet Like Moses",
+      "note": "Peter preaches in Solomon's Portico that Jesus is the promised Prophet like Moses."
+    },
+    {
+      "from": 9,
+      "to": 41,
+      "fromRef": "2 Samuel 7:12",
+      "toRef": "Luke 1:32",
+      "theme": "Covenants",
+      "dateLabel": "c. 1000 BC / c. 5 BC",
+      "title": "The Davidic Covenant — Eternal Throne",
+      "note": "Gabriel announces to Mary that Jesus will inherit the eternal throne of his father David."
+    },
+    {
+      "from": 18,
+      "to": 43,
+      "fromRef": "Psalm 2:7",
+      "toRef": "Acts 13:33",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 47",
+      "title": "Thou Art My Son — Royal Coronation",
+      "note": "Paul quotes Psalm 2:7 in Pisidian Antioch regarding Christ's resurrection and enthronement."
+    },
+    {
+      "from": 18,
+      "to": 57,
+      "fromRef": "Psalm 8:4",
+      "toRef": "Hebrews 2:6",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 65",
+      "title": "Crowned With Glory and Honor",
+      "note": "Hebrews applies Psalm 8's dominion of the Son of Man to the exalted Jesus."
+    },
+    {
+      "from": 18,
+      "to": 43,
+      "fromRef": "Psalm 16:10",
+      "toRef": "Acts 2:27",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 33",
+      "title": "Not Left in Sheol — Resurrection",
+      "note": "Peter cites David's psalm at Pentecost as prophecy of Christ's resurrection."
+    },
+    {
+      "from": 18,
+      "to": 39,
+      "fromRef": "Psalm 22:1",
+      "toRef": "Matthew 27:46",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 33",
+      "title": "My God, My God, Why Hast Thou Forsaken Me?",
+      "note": "Jesus prays the opening cry of Psalm 22 from the cross."
+    },
+    {
+      "from": 18,
+      "to": 42,
+      "fromRef": "Psalm 22:18",
+      "toRef": "John 19:24",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 33",
+      "title": "Casting Lots for His Vesture",
+      "note": "Roman soldiers dividing Jesus' garments fulfill Psalm 22:18 word for word."
+    },
+    {
+      "from": 18,
+      "to": 42,
+      "fromRef": "Psalm 23:1",
+      "toRef": "John 10:11",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 32",
+      "title": "The LORD Is My Shepherd — The Good Shepherd",
+      "note": "Jesus fulfills the Shepherd Psalm by laying down his life for the sheep."
+    },
+    {
+      "from": 18,
+      "to": 41,
+      "fromRef": "Psalm 31:5",
+      "toRef": "Luke 23:46",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 33",
+      "title": "Into Thy Hands I Commend My Spirit",
+      "note": "Jesus' final words on the cross echo David's prayer of trust in Psalm 31:5."
+    },
+    {
+      "from": 18,
+      "to": 57,
+      "fromRef": "Psalm 40:6",
+      "toRef": "Hebrews 10:5",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 65",
+      "title": "Lo, I Come to Do Thy Will",
+      "note": "Hebrews places Psalm 40 on Christ's lips upon entering the world."
+    },
+    {
+      "from": 18,
+      "to": 57,
+      "fromRef": "Psalm 45:6",
+      "toRef": "Hebrews 1:8",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 970 BC / AD 65",
+      "title": "Thy Throne, O God, Is Forever",
+      "note": "Hebrews cites the royal wedding psalm to proclaim the deity of the Son."
+    },
+    {
+      "from": 18,
+      "to": 48,
+      "fromRef": "Psalm 68:18",
+      "toRef": "Ephesians 4:8",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 61",
+      "title": "Ascended on High & Gave Gifts",
+      "note": "Paul applies the victory ascent of Psalm 68 to Christ pouring out spiritual gifts."
+    },
+    {
+      "from": 18,
+      "to": 42,
+      "fromRef": "Psalm 69:9",
+      "toRef": "John 2:17",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 28",
+      "title": "Zeal of Thine House Hath Eaten Me Up",
+      "note": "The disciples recall Psalm 69:9 when Jesus cleanses the Temple."
+    },
+    {
+      "from": 18,
+      "to": 57,
+      "fromRef": "Psalm 95:7",
+      "toRef": "Hebrews 3:7",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 65",
+      "title": "Today If Ye Will Hear His Voice",
+      "note": "Hebrews urges believers to enter God's promised rest, warning against wilderness unbelief."
+    },
+    {
+      "from": 18,
+      "to": 39,
+      "fromRef": "Psalm 110:1",
+      "toRef": "Matthew 22:44",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 33",
+      "title": "The LORD Said Unto My Lord",
+      "note": "The most frequently quoted OT verse in the NT, proving Messiah is both David's son and Lord."
+    },
+    {
+      "from": 18,
+      "to": 57,
+      "fromRef": "Psalm 110:4",
+      "toRef": "Hebrews 5:6",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 1000 BC / AD 65",
+      "title": "A Priest Forever After the Order of Melchizedek",
+      "note": "Establishes Christ's eternal royal-priestly ministry."
+    },
+    {
+      "from": 18,
+      "to": 39,
+      "fromRef": "Psalm 118:22",
+      "toRef": "Matthew 21:42",
+      "theme": "Psalms -> NT",
+      "dateLabel": "c. 515 BC / AD 33",
+      "title": "The Stone the Builders Rejected",
+      "note": "Jesus quotes Psalm 118:22 to declare himself the chief cornerstone."
+    },
+    {
+      "from": 22,
+      "to": 39,
+      "fromRef": "Isaiah 7:14",
+      "toRef": "Matthew 1:23",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 734 BC / c. 5 BC",
+      "title": "Immanuel — God With Us",
+      "note": "Matthew cites Isaiah's sign of the virgin birth and the name Immanuel."
+    },
+    {
+      "from": 22,
+      "to": 39,
+      "fromRef": "Isaiah 9:1",
+      "toRef": "Matthew 4:15",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 732 BC / AD 28",
+      "title": "Galilee of the Gentiles Saw a Great Light",
+      "note": "Jesus settling in Capernaum fulfills Isaiah's dawn of light in Zebulun and Naphtali."
+    },
+    {
+      "from": 22,
+      "to": 44,
+      "fromRef": "Isaiah 11:1",
+      "toRef": "Romans 15:12",
+      "theme": "Messianic",
+      "dateLabel": "c. 720 BC / AD 57",
+      "title": "Root of Jesse — Hope of the Nations",
+      "note": "Paul quotes Isaiah 11 to show Gentiles trusting in the Davidic Messiah."
+    },
+    {
+      "from": 22,
+      "to": 40,
+      "fromRef": "Isaiah 40:3",
+      "toRef": "Mark 1:3",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 700 BC / AD 27",
+      "title": "Voice Crying in the Wilderness",
+      "note": "John the Baptist prepares the way of the Lord in the Jordan wilderness."
+    },
+    {
+      "from": 22,
+      "to": 39,
+      "fromRef": "Isaiah 42:1",
+      "toRef": "Matthew 12:18",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 700 BC / AD 29",
+      "title": "Behold My Servant — Gentle Healer",
+      "note": "Matthew quotes the first Servant Song to describe Jesus' quiet, compassionate ministry."
+    },
+    {
+      "from": 22,
+      "to": 49,
+      "fromRef": "Isaiah 45:23",
+      "toRef": "Philippians 2:10",
+      "theme": "Messianic",
+      "dateLabel": "c. 700 BC / AD 61",
+      "title": "Every Knee Shall Bow",
+      "note": "Paul applies Yahweh's universal homage in Isaiah 45 directly to the exalted Jesus."
+    },
+    {
+      "from": 22,
+      "to": 43,
+      "fromRef": "Isaiah 49:6",
+      "toRef": "Acts 13:47",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 700 BC / AD 47",
+      "title": "A Light to the Gentiles",
+      "note": "Paul and Barnabas cite Isaiah 49:6 as their mission mandate to the nations."
+    },
+    {
+      "from": 22,
+      "to": 44,
+      "fromRef": "Isaiah 52:7",
+      "toRef": "Romans 10:15",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 700 BC / AD 57",
+      "title": "Beautiful Feet Bringing Good Tidings",
+      "note": "Paul celebrates the proclamation of the gospel using Isaiah's herald of peace."
+    },
+    {
+      "from": 22,
+      "to": 43,
+      "fromRef": "Isaiah 53:7",
+      "toRef": "Acts 8:32",
+      "theme": "Messianic",
+      "dateLabel": "c. 700 BC / AD 35",
+      "title": "Led as a Lamb to the Slaughter",
+      "note": "Philip explains Isaiah 53 to the Ethiopian official on the Gaza road, preaching Jesus."
+    },
+    {
+      "from": 22,
+      "to": 59,
+      "fromRef": "Isaiah 53:5",
+      "toRef": "1 Peter 2:24",
+      "theme": "Messianic",
+      "dateLabel": "c. 700 BC / AD 63",
+      "title": "By His Stripes Ye Were Healed",
+      "note": "Peter applies the Suffering Servant's substitutionary wounds to Christ on the cross."
+    },
+    {
+      "from": 22,
+      "to": 41,
+      "fromRef": "Isaiah 61:1",
+      "toRef": "Luke 4:18",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 700 BC / AD 28",
+      "title": "The Spirit of the Lord Is Upon Me",
+      "note": "Jesus reads Isaiah 61 in the Nazareth synagogue and declares, 'This day is this scripture fulfilled.'"
+    },
+    {
+      "from": 22,
+      "to": 65,
+      "fromRef": "Isaiah 65:17",
+      "toRef": "Revelation 21:1",
+      "theme": "Creation -> New Creation",
+      "dateLabel": "c. 700 BC / AD 95",
+      "title": "New Heavens and a New Earth",
+      "note": "Isaiah's promise of cosmic renewal becomes the climactic vision of Revelation 21."
+    },
+    {
+      "from": 23,
+      "to": 57,
+      "fromRef": "Jeremiah 31:31",
+      "toRef": "Hebrews 8:8",
+      "theme": "Covenants",
+      "dateLabel": "c. 590 BC / AD 65",
+      "title": "The New Covenant",
+      "note": "The longest OT quotation in the NT, fulfilled in Christ's blood and Spirit-written law."
+    },
+    {
+      "from": 25,
+      "to": 42,
+      "fromRef": "Ezekiel 34:23",
+      "toRef": "John 10:14",
+      "theme": "Messianic",
+      "dateLabel": "c. 585 BC / AD 32",
+      "title": "One Shepherd Over His Flock",
+      "note": "God's promise to shepherd Israel through his servant David is fulfilled in Jesus."
+    },
+    {
+      "from": 25,
+      "to": 65,
+      "fromRef": "Ezekiel 47:1",
+      "toRef": "Revelation 22:1",
+      "theme": "Creation -> New Creation",
+      "dateLabel": "c. 573 BC / AD 95",
+      "title": "River of Life Flowing from the Throne",
+      "note": "Ezekiel's temple river bringing healing expands into the crystal river of Revelation 22."
+    },
+    {
+      "from": 26,
+      "to": 40,
+      "fromRef": "Daniel 7:13",
+      "toRef": "Mark 14:62",
+      "theme": "Messianic",
+      "dateLabel": "c. 553 BC / AD 33",
+      "title": "Son of Man Coming on the Clouds",
+      "note": "Jesus cites Daniel 7:13 at his trial, identifying himself as the heavenly Son of Man."
+    },
+    {
+      "from": 27,
+      "to": 39,
+      "fromRef": "Hosea 11:1",
+      "toRef": "Matthew 2:15",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 740 BC / c. 4 BC",
+      "title": "Out of Egypt Have I Called My Son",
+      "note": "Jesus retraces Israel's exodus history as the faithful Son of God."
+    },
+    {
+      "from": 28,
+      "to": 43,
+      "fromRef": "Joel 2:28",
+      "toRef": "Acts 2:17",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 835 BC / AD 33",
+      "title": "I Will Pour Out My Spirit Upon All Flesh",
+      "note": "Peter explains the miracle of Pentecost as the fulfillment of Joel's prophecy."
+    },
+    {
+      "from": 29,
+      "to": 43,
+      "fromRef": "Amos 9:11",
+      "toRef": "Acts 15:16",
+      "theme": "Covenants",
+      "dateLabel": "c. 760 BC / AD 49",
+      "title": "Rebuilding the Tabernacle of David",
+      "note": "James cites Amos 9 at the Jerusalem Council to affirm Gentile inclusion."
+    },
+    {
+      "from": 31,
+      "to": 39,
+      "fromRef": "Jonah 1:17",
+      "toRef": "Matthew 12:40",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 760 BC / AD 29",
+      "title": "Sign of the Prophet Jonah",
+      "note": "Three days and three nights in the belly of the fish foreshadow Christ's burial and resurrection."
+    },
+    {
+      "from": 32,
+      "to": 39,
+      "fromRef": "Micah 5:2",
+      "toRef": "Matthew 2:6",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 700 BC / c. 5 BC",
+      "title": "Bethlehem Ephrathah — Ruler of Israel",
+      "note": "Chief priests and scribes point Herod and the Magi straight to Micah's Bethlehem prophecy."
+    },
+    {
+      "from": 34,
+      "to": 44,
+      "fromRef": "Habakkuk 2:4",
+      "toRef": "Romans 1:17",
+      "theme": "Covenants",
+      "dateLabel": "c. 607 BC / AD 57",
+      "title": "The Just Shall Live by Faith",
+      "note": "Habakkuk's watchtower oracle becomes the thesis statement of Romans and Galatians."
+    },
+    {
+      "from": 37,
+      "to": 39,
+      "fromRef": "Zechariah 9:9",
+      "toRef": "Matthew 21:5",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 518 BC / AD 33",
+      "title": "Behold Thy King Cometh Riding Upon an Ass",
+      "note": "Jesus intentionally fulfills Zechariah 9:9 on Palm Sunday."
+    },
+    {
+      "from": 37,
+      "to": 39,
+      "fromRef": "Zechariah 11:12",
+      "toRef": "Matthew 26:15",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 518 BC / AD 33",
+      "title": "Thirty Pieces of Silver",
+      "note": "The wages weighed for the rejected shepherd match Judas's betrayal price."
+    },
+    {
+      "from": 37,
+      "to": 42,
+      "fromRef": "Zechariah 12:10",
+      "toRef": "John 19:37",
+      "theme": "Messianic",
+      "dateLabel": "c. 518 BC / AD 33",
+      "title": "They Shall Look on Him Whom They Pierced",
+      "note": "John cites Zechariah 12:10 when the Roman spear pierces Jesus' side."
+    },
+    {
+      "from": 37,
+      "to": 39,
+      "fromRef": "Zechariah 13:7",
+      "toRef": "Matthew 26:31",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 518 BC / AD 33",
+      "title": "Smite the Shepherd, Sheep Scattered",
+      "note": "Jesus quotes Zechariah 13:7 on the night of his arrest in Gethsemane."
+    },
+    {
+      "from": 38,
+      "to": 40,
+      "fromRef": "Malachi 3:1",
+      "toRef": "Mark 1:2",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 430 BC / AD 27",
+      "title": "Behold, I Send My Messenger",
+      "note": "Mark opens his Gospel linking Malachi's messenger directly to John the Baptist."
+    },
+    {
+      "from": 38,
+      "to": 41,
+      "fromRef": "Malachi 4:5",
+      "toRef": "Luke 1:17",
+      "theme": "Prophets -> Gospels",
+      "dateLabel": "c. 430 BC / c. 5 BC",
+      "title": "Spirit and Power of Elijah",
+      "note": "Gabriel tells Zechariah that John will minister in the spirit and power of Elijah."
+    }
+  ]
+}

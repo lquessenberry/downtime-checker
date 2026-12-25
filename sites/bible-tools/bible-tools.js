@@ -1472,6 +1472,16 @@
           '<button type="button" class="btl-btn is-green btl-gs-play">Auto-Play</button>' +
           '<button type="button" class="btl-btn btl-gs-next">Next &rarr;</button>' +
         '</div>' +
+        '<div class="br4-tts-bar" style="margin-top:6px;">' +
+          '<button type="button" class="btl-btn is-green btl-gs-speak">Read Aloud</button>' +
+          '<button type="button" class="btl-btn is-muted btl-gs-speak-stop">Stop Voice</button>' +
+          '<select class="btl-select btl-gs-rate" style="width:auto;" aria-label="Narration Speed">' +
+            '<option value="0.85">0.85&times; Slow</option>' +
+            '<option value="1.0" selected>1.0&times; Normal</option>' +
+            '<option value="1.2">1.2&times; Brisk</option>' +
+          '</select>' +
+          '<span class="btl-meta btl-gs-tts-status" style="margin:0;">Voice ready</span>' +
+        '</div>' +
         '<div class="btl-credit">' + esc(data.credit) + '</div>';
 
       var sel = p.body.querySelector(".btl-gs-sel");
@@ -1480,6 +1490,15 @@
       var prevBtn = p.body.querySelector(".btl-gs-prev");
       var playBtn = p.body.querySelector(".btl-gs-play");
       var nextBtn = p.body.querySelector(".btl-gs-next");
+      var speakBtn = p.body.querySelector(".btl-gs-speak");
+      var speakStopBtn = p.body.querySelector(".btl-gs-speak-stop");
+      var rateSel = p.body.querySelector(".btl-gs-rate");
+      var ttsStatus = p.body.querySelector(".btl-gs-tts-status");
+      function stopNarration() {
+        if (root.GBH_SPEAK && root.GBH_SPEAK.stop) root.GBH_SPEAK.stop();
+        if (speakBtn) speakBtn.textContent = "Read Aloud";
+        if (ttsStatus) ttsStatus.textContent = "Voice ready";
+      }
 
       function stopAuto() {
         if (gsTimer) { clearInterval(gsTimer); gsTimer = null; }
@@ -1543,8 +1562,35 @@
         }
       }
 
+      if (speakBtn) {
+        speakBtn.addEventListener("click", function () {
+          if (!root.GBH_SPEAK || !root.GBH_SPEAK.supported()) {
+            ttsStatus.textContent = "Speech not supported in this browser";
+            return;
+          }
+          var stNow = root.GBH_SPEAK.state();
+          if (stNow.speaking) {
+            root.GBH_SPEAK.togglePause();
+            return;
+          }
+          var tour = data.tours[tourIdx];
+          var st = tour.stops[stopIdx];
+          var text = st.name + ". " + st.dateLabel + ". " + st.place + ". " + st.story;
+          var rate = parseFloat(rateSel.value) || 1.0;
+          root.GBH_SPEAK.speak(text, rate, function (s) {
+            if (!s.speaking) { speakBtn.textContent = "Read Aloud"; ttsStatus.textContent = "Voice ready"; }
+            else if (s.paused) { speakBtn.textContent = "Resume Voice"; ttsStatus.textContent = "Paused"; }
+            else { speakBtn.textContent = "Pause Voice"; ttsStatus.textContent = "Reading (" + rate + "x)..."; }
+          });
+        });
+      }
+      if (speakStopBtn) speakStopBtn.addEventListener("click", stopNarration);
+      var closeX = p.root.querySelector(".btl-close");
+      if (closeX) closeX.addEventListener("click", stopNarration);
+
       sel.addEventListener("change", function () {
         stopAuto();
+        stopNarration();
         tourIdx = parseInt(sel.value, 10) || 0;
         stopIdx = 0;
         renderStop(true);
@@ -1597,7 +1643,7 @@
   function removeLayer(Lr) {
     var key = Lr.key;
     if (key === "btl-kings-prophets" && kpTimer) { clearInterval(kpTimer); kpTimer = null; }
-    if (key === "btl-guided-stories" && gsTimer) { clearInterval(gsTimer); gsTimer = null; }
+    if (key === "btl-guided-stories") { if (gsTimer) { clearInterval(gsTimer); gsTimer = null; } if (root.GBH_SPEAK && root.GBH_SPEAK.stop) root.GBH_SPEAK.stop(); }
     hidePanel(key);
   }
 

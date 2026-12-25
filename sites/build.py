@@ -75,6 +75,22 @@ BIBLE_TOOLS_DIR = os.path.join(OUT, "bible-tools")
 # globalbiblehistory only (Will, Dec 24 2026, GS-262): Archaeology, Languages, Early Church, KJV Reader, Map Builder & Weights/Feasts (Release 3).
 BIBLE_RELEASE3_SITES = {"globalbiblehistory"}
 BIBLE_RELEASE3_DIR = os.path.join(OUT, "bible-release3")
+# globalbiblehistory only (Will, Dec 24 2026, GS-263): Release 4 — 3D Biblical Architecture,
+# Scripture Cross-Reference Arcs, Prophecy Fulfillment Fly-Between, Ancient Sky View, Geography Quiz & Climate.
+BIBLE_RELEASE4_SITES = {"globalbiblehistory"}
+BIBLE_RELEASE4_DIR = os.path.join(OUT, "bible-release4")
+
+# Site-specific welcome modal descriptions (Will, Dec 24 2026):
+# "Nuke Simulator" ONLY appears on globalstatus.app and globalsims.app.
+WELCOME_SUBS = {
+    "globalbiblehistory": "Explore 4,000 years of Biblical history on an interactive 3D globe — dated sites, ancient kingdoms, 3D landmarks, archaeology, timelines, and built-in study tools. Pick a Biblical region below or open any category.",
+    "globalsims": "Start with a region or pick a simulator below to run nuclear, disease, chemical, weather, or disaster simulations on the 3D globe.",
+    "globalhistory": "Explore world history on an interactive 3D globe — ancient empires, historical sites, and timelines. Pick a region below or open any category.",
+    "globalwarhistory": "Explore military and war history on an interactive 3D globe — historic battles, conflicts, and timelines. Pick a region below or open any category.",
+    "globalbigfootsightings": "Explore reported Bigfoot sightings and the community message board on an interactive 3D globe. Pick a region below or open a layer.",
+    "quietearth": "Monitor natural Earth activity on an interactive 3D globe — earthquakes, volcanoes, weather, and geophysical layers. Pick a region below or open any category.",
+    "sdr-mesh": "Explore live SDR radio receivers, LoRa mesh nodes, and RF signals on an interactive 3D globe. Pick a region below or open any category.",
+}
 BOARD_DIR = os.path.join(OUT, "bigfoot-board")
 BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-admin.html", "board-admin.js", "bigfoot-pin.png", "board-pin.png", "site-logo.png")
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
@@ -156,6 +172,14 @@ def build_index(site, groups):
                         '<p class="tag">CESIUM // 3D GLOBE</p>', "tag")
     page = replace_once(page, '<p class="welcome-kicker">GLOBAL STATUS · FIRST LAUNCH</p>',
                         '<p class="welcome-kicker">%s · %s</p>' % (title.upper(), domain.upper()), "kicker")
+    wsub = WELCOME_SUBS.get(site["folder"])
+    if wsub:
+        page = replace_once(
+            page,
+            '<p class="welcome-sub">Start with a region or the Nuke Simulator, or open a category and choose one layer.</p>',
+            '<p class="welcome-sub">%s</p>' % html.escape(wsub),
+            "welcome sub",
+        )
     page = page.replace('  <link rel="manifest" href="/manifest.webmanifest" />\n', '')
 
     # The Flat Earth category is not on these sites.
@@ -268,6 +292,14 @@ def build_layers(site, layers):
         add_bible_tools(site, dest)
     if folder in BIBLE_RELEASE3_SITES:
         add_bible_release3(site, dest)
+    if folder in BIBLE_RELEASE4_SITES:
+        add_bible_release4(site, dest)
+    # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
+    drop_grid_tester(dest)
+    if folder == "globalsims":
+        customize_sims_welcome(dest)
+    if folder == "globalbiblehistory":
+        customize_bible_regions(dest)
     if folder in SPLASH_SITES:
         add_splash(site, dest)
     n = sum(len(v) for v in groups.values())
@@ -460,11 +492,7 @@ def drop_bible_grid_and_feed(dest):
         ('  document.getElementById("close-grid-results").addEventListener(',
          '  (document.getElementById("close-grid-results") || document.createElement("button")).addEventListener(', "grid results close guard"),
     ])
-    patch_file(os.path.join(dest, "welcome.js"), [
-        ('    var gridRow = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
-         '    var gridRow = \'\'; // globalbiblehistory: GRID TESTER card removed\n    var gridRowUnused = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
-         "grid tester row"),
-    ])
+    # GRID TESTER row removal is handled globally for all satellite sites by drop_grid_tester(dest).
 
 
 def add_bible_footsteps(site, dest):
@@ -658,6 +686,95 @@ def add_bible_release3(site, dest):
          '    { id: "bible-archaeology", group: "group-bible-archaeology", title: "Archaeology, Languages & Church History", sub: "30 Biblical archaeology finds, Table of Nations (Gen 10), Hebrew/Aramaic/Greek, Natural Events, Early Church Councils & Manuscripts", view: [28.0, 25.0, 46.0, 42.0], icon: I.column },\n'
          '    { id: "bible-geography", group: "group-bible-geography",',
          "bible archaeology category"),
+    ])
+
+
+def drop_grid_tester(dest):
+    """Remove GRID TESTER card from welcome modal on ALL satellite sites (Will, Dec 24 2026).
+    Grid Tester belongs ONLY on globalstatus.app."""
+    wpath = os.path.join(dest, "welcome.js")
+    text = open(wpath, encoding="utf-8").read()
+    target = '    var gridRow = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +'
+    if target in text:
+        patch_file(wpath, [
+            (target,
+             '    var gridRow = \'\'; // satellite site: GRID TESTER belongs only on globalstatus.app\n    var gridRowUnused = \'<button type="button" class="welcome-row" data-welcome-grid="1">\' +',
+             "drop grid tester row"),
+        ])
+    elif 'data-welcome-grid="1"' in text:
+        # Handle sites (like globalbigfootsightings) that already prepend/wrap gridRow
+        text2 = text.replace('list.innerHTML = regions + simRow + sdrRow + communityRow + gridRow + filter',
+                             'list.innerHTML = regions + simRow + sdrRow + communityRow + filter')
+        if text2 == text:
+            raise SystemExit("gridRow still present in %s" % wpath)
+        open(wpath, "w", encoding="utf-8").write(text2)
+
+
+def customize_sims_welcome(dest):
+    """globalsims.app only (Will, Dec 24 2026): change Search all layers -> Search all simulators."""
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('placeholder="Search all layers" aria-label="Search all layers"',
+         'placeholder="Search all simulators" aria-label="Search all simulators"',
+         "sims search placeholder"),
+    ])
+
+
+def customize_bible_regions(dest):
+    """globalbiblehistory.app only (Will, Dec 24 2026): replace modern REGIONS with Biblical Regions."""
+    old_regions = (
+        '  var REGIONS = [\n'
+        '    { id: "global", name: "Global", rect: VIEW_WORLD },\n'
+        '    { id: "americas", name: "Americas", rect: [-170, -56, -30, 75] },\n'
+        '    { id: "europe", name: "Europe", rect: [-25, 34, 45, 72] },\n'
+        '    { id: "mena", name: "MENA", rect: [-18, 12, 63, 43] },\n'
+        '    { id: "asia", name: "Asia", rect: [60, -12, 155, 75] },\n'
+        '    { id: "africa", name: "Africa", rect: [-20, -36, 52, 38] },\n'
+        '    { id: "oceania", name: "Oceania", rect: [110, -48, 180, 5] },\n'
+        '    { id: "latin-america", name: "Latin America", rect: [-118, -56, -34, 33] },\n'
+        '  ];'
+    )
+    new_regions = (
+        '  var REGIONS = [\n'
+        '    { id: "biblical-world", name: "Biblical World", rect: [10.0, 22.0, 50.0, 44.0] },\n'
+        '    { id: "holy-land", name: "Holy Land / Israel", rect: [33.8, 29.4, 36.4, 33.6] },\n'
+        '    { id: "jerusalem-judea", name: "Jerusalem & Judea", rect: [34.6, 31.3, 35.6, 32.1] },\n'
+        '    { id: "galilee", name: "Galilee", rect: [35.0, 32.4, 35.9, 33.3] },\n'
+        '    { id: "egypt-sinai", name: "Egypt & Sinai", rect: [29.0, 25.0, 35.5, 31.8] },\n'
+        '    { id: "mesopotamia", name: "Mesopotamia & Babylon", rect: [38.0, 29.5, 48.5, 37.8] },\n'
+        '    { id: "asia-minor", name: "Asia Minor", rect: [26.0, 36.0, 37.0, 41.8] },\n'
+        '    { id: "greece-rome", name: "Greece & Rome", rect: [11.0, 35.5, 26.5, 43.0] },\n'
+        '  ];'
+    )
+    patch_file(os.path.join(dest, "welcome.js"), [
+        (old_regions, new_regions, "biblical regions list"),
+        ('<p class="welcome-section">REGIONS</p><div class="welcome-regions" role="group" aria-label="Map regions">',
+         '<p class="welcome-section">BIBLICAL REGIONS</p><div class="welcome-regions" role="group" aria-label="Biblical regions">',
+         "biblical regions heading"),
+    ])
+
+
+def add_bible_release4(site, dest):
+    """3D Biblical Architecture, Cross-Reference Arcs, Prophecy Fly-Between, Ancient Sky View,
+    Bible Geography Quiz & Climate/Seasons (Release 4) — globalbiblehistory only.
+    Loads after bible-release3.js and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-release4.js", "bible-release4.css"):
+        shutil.copyfile(os.path.join(BIBLE_RELEASE4_DIR, name), os.path.join(dest, name))
+    data_src = os.path.join(BIBLE_RELEASE4_DIR, "data")
+    data_dst = os.path.join(dest, "bible-release4", "data")
+    if os.path.isdir(data_dst):
+        shutil.rmtree(data_dst)
+    shutil.copytree(data_src, data_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-release4.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible release4 script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-release4.css?v=%s" />\n</head>' % v, "bible release4 css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('sub: "30 Biblical archaeology finds, Table of Nations (Gen 10), Hebrew/Aramaic/Greek, Natural Events, Early Church Councils & Manuscripts"',
+         'sub: "3D Temples & Tabernacle, 30 Archaeology Finds, Table of Nations, Languages, Natural Events, Climate/Seasons & Early Church"',
+         "bible archaeology sub update"),
     ])
 
 
