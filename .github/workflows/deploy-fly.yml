@@ -1,0 +1,78 @@
+name: Deploy to Fly
+
+# Deploys the Fly apps defined in this repo.
+# Requires FLY_API_TOKEN secret (from `fly tokens create deploy`).
+# Does not touch GoDaddy FTP. Does not deploy gsa-agile-cycle by default.
+#
+# Apps:
+#   - downtime-globe      (fly.toml)         — Node Cesium staging
+#   - globalstatus-stage  (fly.gsa.toml)     — PHP GSA staging
+
+on:
+  push:
+    branches:
+      - feat/globalstatus-prod
+      - main
+    paths:
+      - "globalstatus/**"
+      - "visualizer/**"
+      - "Dockerfile*"
+      - "fly*.toml"
+      - "nginx.gsa.conf"
+      - "scripts/gsa-*"
+      - ".github/workflows/deploy-fly.yml"
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "Which app to deploy (downtime-globe, globalstatus-stage, or both)"
+        required: false
+        default: "both"
+        type: choice
+        options:
+          - both
+          - downtime-globe
+          - globalstatus-stage
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-fly
+  cancel-in-progress: false
+
+jobs:
+  deploy-downtime-globe:
+    name: Deploy downtime-globe
+    if: github.event_name == 'push' || github.event.inputs.app == 'both' || github.event.inputs.app == 'downtime-globe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy downtime-globe
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "::error::FLY_API_TOKEN secret is not set. Run: fly tokens create deploy -x 999999h"
+            exit 1
+          fi
+          flyctl deploy --config fly.toml --ha=false --remote-only
+
+  deploy-globalstatus-stage:
+    name: Deploy globalstatus-stage
+    if: github.event_name == 'push' || github.event.inputs.app == 'both' || github.event.inputs.app == 'globalstatus-stage'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy globalstatus-stage
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "::error::FLY_API_TOKEN secret is not set. Run: fly tokens create deploy -x 999999h"
+            exit 1
+          fi
+          flyctl deploy --config fly.gsa.toml --ha=false --remote-only
