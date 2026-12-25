@@ -1,0 +1,113 @@
+name: Deploy Fly apps
+
+# One Fly app per domain. Parameters live in deploy/fly/apps.json.
+# A push deploys only the apps whose files changed, so a Bible merge does not
+# restart the globe. FTP workflows stay until DNS moves. This does not add
+# certificates and does not change DNS. Cathedral Baptist is not an app.
+on:
+  push:
+    branches:
+      - feat/globalstatus-prod
+    paths:
+      - "globalstatus/**"
+      - "noglobe/**"
+      - "site-base/**"
+      - "sites/**"
+      - "deploy/fly/**"
+      - ".github/workflows/deploy-fly.yml"
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "App id from deploy/fly/apps.json, or all"
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Choose apps
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      apps: ${{ steps.out.outputs.apps }}
+      count: ${{ steps.out.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Select the apps this change belongs to
+        id: out
+        env:
+          EVENT: ${{ github.event_name }}
+          ONLY: ${{ github.event.inputs.app }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          python3 deploy/fly/plan.py selftest
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            json=$(python3 deploy/fly/plan.py select --app "$ONLY")
+          else
+            if [ -n "${BEFORE}" ] && [ "${BEFORE}" != "0000000000000000000000000000000000000000" ]; then
+              git diff --name-only "$BEFORE" HEAD > /tmp/changed.txt
+            else
+              git show --name-only --pretty=format: HEAD > /tmp/changed.txt
+            fi
+            # A change to this workflow or the image does not deploy every site.
+            grep -v -E '^(deploy/fly/|\.github/workflows/deploy-fly\.yml$)' /tmp/changed.txt > /tmp/sites.txt || true
+            json=$(python3 deploy/fly/plan.py select --changed-file /tmp/sites.txt)
+          fi
+          count=$(python3 -c 'import json,sys; print(len(json.load(sys.stdin)))' <<<"$json")
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "apps=$json" >> "$GITHUB_OUTPUT"
+          echo "Selected $count app(s)"
+
+  deploy:
+    name: Deploy ${{ matrix.app.fly_app }}
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: fly-${{ matrix.app.fly_app }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.plan.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Build and stage this site only
+        env:
+          BUILD: ${{ matrix.app.build }}
+          FOLDER: ${{ matrix.app.folder }}
+          ROOT: ${{ matrix.app.root }}
+          APP_ID: ${{ matrix.app.id }}
+        run: |
+          set -euo pipefail
+          if [ "$BUILD" = "true" ]; then
+            python3 sites/build.py "$FOLDER"
+          fi
+          rm -rf deploy/fly/html
+          mkdir -p deploy/fly/html
+          cp -a "$ROOT"/. deploy/fly/html/
+          python3 deploy/fly/plan.py toml --id "$APP_ID" --out deploy/fly/fly.toml
+      - name: Deploy this app to Fly
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          FLY_APP: ${{ matrix.app.fly_app }}
+        run: |
+          set -euo pipefail
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "::error::FLY_API_TOKEN is not set on this repository."
+            exit 1
+          fi
+          if ! fly status -a "$FLY_APP" >/dev/null 2>&1; then
+            fly apps create "$FLY_APP" --org global-status
+          fi
+          fly deploy --remote-only --ha=false --config deploy/fly/fly.toml
