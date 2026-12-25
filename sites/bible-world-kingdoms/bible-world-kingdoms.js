@@ -7,7 +7,7 @@
   "use strict";
 
   var KIND = "bible-world-kingdoms";
-  var DATA_VERSION = "bh20261224i-257";
+  var DATA_VERSION = "bh20261224j-258";
   var BASE_ALPHA = 0.30;
 
   var LAYERS = [
