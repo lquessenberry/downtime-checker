@@ -1,12 +1,8 @@
 name: Deploy to Fly
 
-# Deploys the Fly apps defined in this repo.
-# Requires FLY_API_TOKEN secret (from `fly tokens create deploy`).
-# Does not touch GoDaddy FTP. Does not deploy gsa-agile-cycle by default.
-#
-# Apps:
-#   - downtime-globe      (fly.toml)         — Node Cesium staging
-#   - globalstatus-stage  (fly.gsa.toml)     — PHP GSA staging
+# On every push to the watched branches, build changed sites and deploy
+# each to its matching gsapp-* Fly app. Requires FLY_API_TOKEN secret.
+# Does not touch GoDaddy FTP.
 
 on:
   push:
@@ -14,24 +10,19 @@ on:
       - feat/globalstatus-prod
       - main
     paths:
+      - "site-base/**"
+      - "sites/**"
       - "globalstatus/**"
-      - "visualizer/**"
+      - "noglobe/**"
       - "Dockerfile*"
       - "fly*.toml"
-      - "nginx.gsa.conf"
-      - "scripts/gsa-*"
       - ".github/workflows/deploy-fly.yml"
   workflow_dispatch:
     inputs:
-      app:
-        description: "Which app to deploy (downtime-globe, globalstatus-stage, or both)"
+      site:
+        description: "Folder to deploy (empty = all)"
         required: false
-        default: "both"
-        type: choice
-        options:
-          - both
-          - downtime-globe
-          - globalstatus-stage
+        default: ""
 
 permissions:
   contents: read
@@ -41,38 +32,71 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy-downtime-globe:
-    name: Deploy downtime-globe
-    if: github.event_name == 'push' || github.event.inputs.app == 'both' || github.event.inputs.app == 'downtime-globe'
+  deploy:
+    name: Deploy ${{ matrix.folder }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { folder: globalstatus, app: gsapp-globalstatus, domain: globalstatus.app }
+          - { folder: sdr-mesh, app: gsapp-sdrmesh, domain: sdr-mesh.app }
+          - { folder: noglobe, app: gsapp-noglobe, domain: noglobe.app }
+          - { folder: quietearth, app: gsapp-quietearth, domain: quietearth.app }
+          - { folder: globalsims, app: gsapp-sims, domain: globalsims.app }
+          - { folder: globalhistory, app: gsapp-history, domain: globalhistory.app }
+          - { folder: globalbiblehistory, app: gsapp-bible, domain: globalbiblehistory.app }
+          - { folder: globalwarhistory, app: gsapp-war, domain: globalwarhistory.app }
+          - { folder: globalbigfootsightings, app: gsapp-bigfoot, domain: globalbigfootsightings.app }
+    env:
+      SITE_FOLDER: ${{ matrix.folder }}
+      FLY_APP: ${{ matrix.app }}
+      ONLY_SITE: ${{ github.event.inputs.site }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: superfly/flyctl-actions/setup-flyctl@master
-      - name: Deploy downtime-globe
-        env:
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      - name: Skip if not selected
+        id: pick
         run: |
-          if [ -z "$FLY_API_TOKEN" ]; then
-            echo "::error::FLY_API_TOKEN secret is not set. Run: fly tokens create deploy -x 999999h"
-            exit 1
+          if [ -n "$ONLY_SITE" ] && [ "$ONLY_SITE" != "$SITE_FOLDER" ]; then
+            echo "selected=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "selected=true" >> "$GITHUB_OUTPUT"
           fi
-          flyctl deploy --config fly.toml --ha=false --remote-only
 
-  deploy-globalstatus-stage:
-    name: Deploy globalstatus-stage
-    if: github.event_name == 'push' || github.event.inputs.app == 'both' || github.event.inputs.app == 'globalstatus-stage'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: superfly/flyctl-actions/setup-flyctl@master
-      - name: Deploy globalstatus-stage
+      - if: steps.pick.outputs.selected == 'true'
+        uses: actions/checkout@v4
+
+      - if: steps.pick.outputs.selected == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build site
+        if: steps.pick.outputs.selected == 'true'
+        run: |
+          if [ -f sites/build.py ]; then
+            python3 sites/build.py "$SITE_FOLDER" || true
+          fi
+
+      - if: steps.pick.outputs.selected == 'true'
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Deploy to Fly
+        if: steps.pick.outputs.selected == 'true'
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
         run: |
           if [ -z "$FLY_API_TOKEN" ]; then
-            echo "::error::FLY_API_TOKEN secret is not set. Run: fly tokens create deploy -x 999999h"
+            echo "::error::FLY_API_TOKEN secret is not set."
+            echo "Create one with: fly tokens create deploy -x 999999h"
             exit 1
           fi
-          flyctl deploy --config fly.gsa.toml --ha=false --remote-only
+          # Deploy using the app name. If a per-site fly.toml exists, use it.
+          if [ -f "fly.${SITE_FOLDER}.toml" ]; then
+            flyctl deploy --config "fly.${SITE_FOLDER}.toml" --ha=false --remote-only
+          elif [ -f "sites/${SITE_FOLDER}/fly.toml" ]; then
+            flyctl deploy --config "sites/${SITE_FOLDER}/fly.toml" --ha=false --remote-only
+          else
+            flyctl deploy --app "$FLY_APP" --ha=false --remote-only
+          fi
+          echo "Deployed $SITE_FOLDER to $FLY_APP"
