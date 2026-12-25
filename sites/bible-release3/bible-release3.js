@@ -417,8 +417,10 @@
 
   function parseVerseRef(refStr) {
     if (!refStr) return null;
-    VERSE_REGEX.lastIndex = 0;
-    var m = VERSE_REGEX.exec(String(refStr));
+    // Use a private copy: resetting the shared VERSE_REGEX.lastIndex here made the
+    // Text Mapper's while (VERSE_REGEX.exec(...)) loop restart forever and froze the page.
+    var re = new RegExp(VERSE_REGEX.source, VERSE_REGEX.flags);
+    var m = re.exec(String(refStr));
     if (!m) return null;
     var key = m[1].toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
     var bIdx = ALIAS_MAP[key];
