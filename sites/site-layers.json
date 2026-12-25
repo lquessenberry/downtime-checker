@@ -427,6 +427,11 @@
     },
     {
       "group": "bible-prophecy",
+      "name": "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)",
+      "attrs": "data-xl-toggle=bp-daniel-70-weeks data-xl-sub=Daniel 9:24–27 · Matthew 24 & Josephus"
+    },
+    {
+      "group": "bible-prophecy",
       "name": "Revelation: 7 Churches by Prophetic Era",
       "attrs": "data-xl-toggle=bp-rev-seven-eras data-xl-sub=Revelation 1–3 · AD 31–Present"
     },

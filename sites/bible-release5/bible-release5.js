@@ -23,6 +23,8 @@
   var LAYER_DEFS = [
     { key: "bp-nebuchadnezzar-kingdoms", name: "Nebuchadnezzar's Kingdoms (Babylon → Papal Rome)", group: PROPHECY_GROUP, sub: "Daniel 2, 7, 8 & 11", color: "#eab308",
       desc: "Colored expanding territories with Scripture pins: Babylon, Medo-Persia (+ 3 ribs), Greece (+ 4 Diadochi), Rome, 10 Divided Kingdoms, 3 Plucked-Up Kingdoms (Heruli, Vandals, Ostrogoths), and Papal Rome (AD 538–1798)." },
+    { key: "bp-daniel-70-weeks", name: "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", group: PROPHECY_GROUP, sub: "Daniel 9:24–27 · Matthew 24 & Josephus", color: "#ef4444",
+      desc: "Day-for-a-year 490-year timeline (457 BC Artaxerxes decree in Susa → AD 27 Jesus baptized → AD 31 Cross & New Covenant → AD 34 Stephen stoned → AD 66–70 Flight to Pella & Titus), with heavenly signs artwork & Matthew 24 vs. Josephus comparison." },
     { key: "bp-rev-seven-eras", name: "Revelation: 7 Churches by Prophetic Era", group: PROPHECY_GROUP, sub: "Revelation 1–3 · AD 31–Present", color: "#a855f7",
       desc: "All 7 Churches of Asia Minor & Patmos mapped with colored church-history era rings (AD 31 to Present), dates, and clickable KJV Scripture." },
     { key: "bp-age-babylon-persia", name: "Daniel's Kingdoms: Babylon & Medo-Persia (606–331 BC)", group: "bible-era-4", sub: "Prophetic Empires", color: "#f59e0b",
@@ -1295,6 +1297,440 @@
     drawer.insertBefore(btn, drawer.firstChild);
   }
 
+
+  /* =========================================================================
+   * 1B. DANIEL'S 70 WEEKS (457 BC–AD 34 & AD 70) + MATTHEW 24 vs. JOSEPHUS
+   * ========================================================================= */
+  function buildHeavenlySignsSvg(compact) {
+    var h = compact ? 150 : 210;
+    return (
+      '<div class="br5-sky-scene-wrap">' +
+      '<svg class="br5-sky-scene-svg" viewBox="0 0 720 ' + h + '" role="img" aria-label="Sign of the Lord: Angels and heavenly chariots fighting in the sky over Jerusalem, sword-shaped star, 3 AM Temple light, and believers fleeing to Pella">' +
+      '<defs>' +
+        '<linearGradient id="d70-sky" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#040714"/>' +
+          '<stop offset="48%" stop-color="#171233"/>' +
+          '<stop offset="82%" stop-color="#3b1829"/>' +
+          '<stop offset="100%" stop-color="#1e0f17"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="d70-glory" cx="50%" cy="32%" r="45%">' +
+          '<stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>' +
+          '<stop offset="55%" stop-color="#f59e0b" stop-opacity="0.16"/>' +
+          '<stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<radialGradient id="d70-temple-glow" cx="50%" cy="100%" r="55%">' +
+          '<stop offset="0%" stop-color="#fef08a" stop-opacity="0.72"/>' +
+          '<stop offset="45%" stop-color="#f97316" stop-opacity="0.32"/>' +
+          '<stop offset="100%" stop-color="#f97316" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="d70-sword" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#ffffff"/>' +
+          '<stop offset="45%" stop-color="#fde047"/>' +
+          '<stop offset="100%" stop-color="#fb923c" stop-opacity="0.15"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<rect x="0" y="0" width="720" height="' + h + '" fill="url(#d70-sky)"/>' +
+      '<rect x="0" y="0" width="720" height="' + h + '" fill="url(#d70-glory)"/>' +
+      /* Stars */
+      '<g fill="#fef9c3" opacity="0.75">' +
+        '<circle cx="42" cy="22" r="1.2"/><circle cx="115" cy="14" r="1.5"/><circle cx="198" cy="28" r="1.1"/>' +
+        '<circle cx="290" cy="16" r="1.3"/><circle cx="445" cy="19" r="1.4"/><circle cx="535" cy="14" r="1.2"/>' +
+        '<circle cx="615" cy="26" r="1.5"/><circle cx="685" cy="18" r="1.2"/>' +
+      '</g>' +
+      /* Dramatic Twilight Clouds */
+      '<g opacity="0.52">' +
+        '<ellipse cx="145" cy="' + (h * 0.42) + '" rx="125" ry="26" fill="#2e1d4a"/>' +
+        '<ellipse cx="360" cy="' + (h * 0.36) + '" rx="170" ry="30" fill="#3f214f"/>' +
+        '<ellipse cx="585" cy="' + (h * 0.44) + '" rx="130" ry="25" fill="#2e1d4a"/>' +
+      '</g>' +
+      /* Sword-Shaped Star / Comet Hanging Over Jerusalem (Wars 6.5.3) */
+      '<g transform="translate(360, 12)">' +
+        '<polygon points="0,0 -4,14 -1.5,58 0,68 1.5,58 4,14" fill="url(#d70-sword)"/>' +
+        '<rect x="-12" y="13" width="24" height="3.2" rx="1.5" fill="#fef08a"/>' +
+        '<circle cx="0" cy="14.5" r="5" fill="#ffffff" opacity="0.9"/>' +
+        '<circle cx="0" cy="14.5" r="12" fill="#fde047" opacity="0.28"/>' +
+        '<text x="18" y="17" fill="#fde68a" font-size="9.5" font-weight="700">Sword-Shaped Star (1 Yr)</text>' +
+      '</g>' +
+      /* Left Heavenly Host: Winged Angels & Fiery Chariot Charging Right */
+      '<g transform="translate(76, ' + (compact ? 26 : 44) + ')">' +
+        /* Radiant Motion Trails */
+        '<path d="M-30,38 Q40,30 128,36" stroke="#fde047" stroke-width="2" stroke-opacity="0.45" fill="none"/>' +
+        '<path d="M-15,48 Q55,44 138,44" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.4" fill="none"/>' +
+        /* Angel 1 (Left Winged Warrior with Flaming Sword) */
+        '<g transform="translate(55, 8)">' +
+          '<path d="M12,18 C-10,-2 -28,2 -22,20 C-10,16 0,20 10,24 Z" fill="#fef08a" opacity="0.88"/>' +
+          '<path d="M16,18 C2,-6 -12,-8 -14,10 C-2,12 6,16 14,22 Z" fill="#ffffff" opacity="0.72"/>' +
+          '<circle cx="18" cy="12" r="5" fill="#fef9c3"/>' +
+          '<path d="M14,18 L24,18 L28,38 L10,38 Z" fill="#f59e0b"/>' +
+          '<line x1="25" y1="22" x2="54" y2="8" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>' +
+          '<line x1="25" y1="22" x2="54" y2="8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>' +
+        '</g>' +
+        /* Angel 2 + Chariot of Fire */
+        '<g transform="translate(128, 18)">' +
+          '<path d="M8,16 C-12,-4 -26,2 -18,18 C-8,14 0,18 8,22 Z" fill="#fde68a" opacity="0.85"/>' +
+          '<circle cx="14" cy="10" r="4.5" fill="#ffffff"/>' +
+          '<path d="M8,16 L22,16 L25,30 L5,30 Z" fill="#eab308"/>' +
+          '<path d="M2,28 L34,24 L42,35 L0,35 Z" fill="#fb923c" stroke="#fef08a" stroke-width="1.2"/>' +
+          '<circle cx="10" cy="36" r="6" fill="none" stroke="#fde047" stroke-width="2"/>' +
+          '<circle cx="30" cy="36" r="6" fill="none" stroke="#fde047" stroke-width="2"/>' +
+          /* Winged Steed Silhouette */
+          '<path d="M40,32 Q54,18 68,24 Q74,28 66,35 L52,36 Z" fill="#fef08a" opacity="0.88"/>' +
+          '<line x1="22" y1="18" x2="58" y2="12" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>' +
+        '</g>' +
+      '</g>' +
+      /* Center Radiant Flash (Clash of Heavenly Armies in the Clouds) */
+      '<g transform="translate(360, ' + (compact ? 62 : 90) + ')">' +
+        '<circle cx="0" cy="0" r="22" fill="#fde047" opacity="0.22"/>' +
+        '<circle cx="0" cy="0" r="9" fill="#ffffff" opacity="0.72"/>' +
+        '<path d="M-24,0 L24,0 M0,-20 L0,20 M-15,-14 L15,14 M-15,14 L15,-14" stroke="#fef08a" stroke-width="1.6" opacity="0.85"/>' +
+      '</g>' +
+      /* Right Heavenly Host: Armed Battalions & Winged Angels Meeting in the Clouds */
+      '<g transform="translate(465, ' + (compact ? 26 : 44) + ')">' +
+        '<path d="M175,38 Q105,30 15,36" stroke="#fb923c" stroke-width="2" stroke-opacity="0.48" fill="none"/>' +
+        /* Angel 3 (Right Winged Warrior Facing Left) */
+        '<g transform="translate(102, 8)">' +
+          '<path d="M14,18 C36,-2 54,2 48,20 C36,16 26,20 16,24 Z" fill="#fef08a" opacity="0.88"/>' +
+          '<path d="M10,18 C24,-6 38,-8 40,10 C28,12 20,16 12,22 Z" fill="#ffffff" opacity="0.72"/>' +
+          '<circle cx="8" cy="12" r="5" fill="#fef9c3"/>' +
+          '<path d="M2,18 L12,18 L16,38 L-2,38 Z" fill="#f97316"/>' +
+          '<line x1="2" y1="22" x2="-28" y2="8" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>' +
+          '<line x1="2" y1="22" x2="-28" y2="8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>' +
+        '</g>' +
+        /* Chariot 2 Facing Left */
+        '<g transform="translate(14, 18)">' +
+          '<path d="M58,16 C78,-4 92,2 84,18 C74,14 66,18 58,22 Z" fill="#fde68a" opacity="0.85"/>' +
+          '<circle cx="52" cy="10" r="4.5" fill="#ffffff"/>' +
+          '<path d="M44,16 L58,16 L60,30 L40,30 Z" fill="#f59e0b"/>' +
+          '<path d="M32,24 L64,28 L66,35 L24,35 Z" fill="#ef4444" stroke="#fde047" stroke-width="1.2"/>' +
+          '<circle cx="36" cy="36" r="6" fill="none" stroke="#fde047" stroke-width="2"/>' +
+          '<circle cx="56" cy="36" r="6" fill="none" stroke="#fde047" stroke-width="2"/>' +
+          '<path d="M26,32 Q12,18 -2,24 Q-8,28 0,35 L14,36 Z" fill="#fef08a" opacity="0.88"/>' +
+          '<line x1="44" y1="18" x2="8" y2="12" stroke="#fca5a5" stroke-width="2.2" stroke-linecap="round"/>' +
+        '</g>' +
+      '</g>' +
+      /* 3 AM Radiant Light Around Herod's Temple + City Silhouette */
+      '<ellipse cx="360" cy="' + h + '" rx="175" ry="62" fill="url(#d70-temple-glow)"/>' +
+      /* Distant Mountains of Pella (Right Horizon) */
+      '<path d="M510,' + h + ' L570,' + (h - 34) + ' L620,' + (h - 22) + ' L675,' + (h - 42) + ' L720,' + (h - 24) + ' L720,' + h + ' Z" fill="#0f2922" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1"/>' +
+      '<text x="615" y="' + (h - 46) + '" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="700">Mountains of Pella (Saved)</text>' +
+      /* Escape Arrow from Jerusalem to Pella */
+      '<path d="M446,' + (h - 16) + ' Q512,' + (h - 32) + ' 575,' + (h - 22) + '" stroke="#22c55e" stroke-width="2" stroke-dasharray="5 3" fill="none"/>' +
+      /* Jerusalem Walls & Herod's Temple Silhouette (Center) */
+      '<g transform="translate(238, ' + (h - 52) + ')">' +
+        '<rect x="0" y="30" width="244" height="22" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.4"/>' +
+        /* Outer Portico Colonnades */
+        '<rect x="24" y="20" width="196" height="12" fill="#1e293b" stroke="#fbbf24" stroke-opacity="0.5"/>' +
+        /* Inner Sanctuary & Golden Porch */
+        '<rect x="88" y="2" width="68" height="28" fill="#1e1b2e" stroke="#fde047" stroke-width="1.4"/>' +
+        '<polygon points="84,2 122,-10 160,2" fill="#f59e0b" opacity="0.85"/>' +
+        /* Open Eastern Bronze Gate (Glowing) */
+        '<rect x="115" y="14" width="14" height="16" fill="#fef08a"/>' +
+        '<text x="122" y="45" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="800">HEROD\u2019S TEMPLE · 3 AM LIGHT &amp; OPEN BRONZE GATE</text>' +
+      '</g>' +
+      /* Caption Tag Left */
+      '<text x="12" y="18" fill="#e2e8f0" font-size="10.5" font-weight="800">SIGN OF THE LORD IN THE SKY (MATTHEW 24:30 · JOSEPHUS, WARS 6.5.3)</text>' +
+      '<text x="12" y="31" fill="#fde68a" font-size="9.5">Angels, chariots &amp; armed battalions seen fighting among the clouds over Jerusalem</text>' +
+      '</svg>' +
+      '<div class="br5-sky-scene-cap">' +
+        '<b>Eyewitness Heavenly Signs (AD 66–70):</b> Sword-shaped comet over Jerusalem for 1 year · 3 AM light shining around the altar · 20-man eastern bronze gate opening on its own · Chariots &amp; armored hosts fighting in the clouds across the whole country · Believers heeding <b>Matthew 24:15–16</b> and fleeing east to the mountains of Pella.' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function build70WeeksSvg(milestones, activeIdx) {
+    // Matches the classic 70-weeks arc diagram with explicit day-for-a-year math + AD 66–70 epilogue
+    var nodes = [
+      { idx: 0, x: 56,  date: "457 BC",   line1: "Artaxerxes", line2: "Decree (Susa)", col: "#f59e0b" },
+      { idx: 1, x: 138, date: "408 BC",   line1: "City & Temple", line2: "Restored", col: "#38bdf8" },
+      { idx: 2, x: 356, date: "AD 27",    line1: "Jesus",      line2: "Baptized", col: "#3b82f6" },
+      { idx: 3, x: 432, date: "AD 31",    line1: "Jesus",      line2: "Crucified", col: "#ef4444", cross: true },
+      { idx: 4, x: 508, date: "AD 34",    line1: "Stephen",    line2: "Stoned", col: "#a855f7" },
+      { idx: 5, x: 604, date: "AD 66–67", line1: "Flight to",  line2: "Pella", col: "#22c55e", epilogue: true },
+      { idx: 6, x: 682, date: "AD 70",    line1: "Titus Destroys", line2: "Temple", col: "#f97316", epilogue: true }
+    ];
+    var yAxis = 152;
+    var svg =
+      '<div class="br5-70w-svg-wrap">' +
+      '<svg class="br5-70w-svg" viewBox="0 0 740 245" role="img" aria-label="Daniel 9 70 Weeks Prophecy Timeline: 457 BC to AD 34 plus AD 66 to 70 epilogue">' +
+      /* Overarching Red Arc: 490 yrs (70 weeks) 457 BC -> AD 34 */
+      '<path d="M 56 152 A 226 118 0 0 1 508 152" fill="none" stroke="#ef4444" stroke-width="3.2"/>' +
+      '<text x="282" y="22" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="800">490 yrs (70 weeks = 490 prophetic days)</text>' +
+      '<text x="282" y="36" text-anchor="middle" fill="#94a3b8" font-size="10">457 BC + AD 34 − 1 (no year zero) = 490 literal years · Num 14:34; Ezek 4:6</text>' +
+      /* Blue Left Arc: 483 yrs (69 weeks) 457 BC -> AD 27 */
+      '<path d="M 56 152 A 150 68 0 0 1 356 152" fill="none" stroke="#38bdf8" stroke-width="2.8"/>' +
+      '<text x="206" y="75" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">483 yrs (69 weeks)</text>' +
+      /* Sub-brackets: 7 wks (49 yrs) + 62 wks (434 yrs) */
+      '<path d="M 56 152 A 41 24 0 0 1 138 152" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-dasharray="4 2"/>' +
+      '<text x="97" y="122" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="700">7 wks (49 yrs)</text>' +
+      '<path d="M 138 152 A 109 36 0 0 1 356 152" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="4 2"/>' +
+      '<text x="247" y="110" text-anchor="middle" fill="#bfdbfe" font-size="10" font-weight="700">62 wks (434 yrs)</text>' +
+      /* Blue Right Arc: 7 yrs (1 week) AD 27 -> AD 34 */
+      '<path d="M 356 152 A 76 54 0 0 1 508 152" fill="none" stroke="#60a5fa" stroke-width="2.8"/>' +
+      '<text x="432" y="90" text-anchor="middle" fill="#93c5fd" font-size="11.5" font-weight="800">7 yrs (1 week)</text>' +
+      /* Two 3.5-year half-week sub-arcs */
+      '<path d="M 356 152 A 38 22 0 0 1 432 152" fill="none" stroke="#a855f7" stroke-width="2"/>' +
+      '<path d="M 432 152 A 38 22 0 0 1 508 152" fill="none" stroke="#a855f7" stroke-width="2"/>' +
+      '<text x="394" y="170" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">3½ yrs</text>' +
+      '<text x="470" y="170" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">3½ yrs</text>' +
+      /* Crisp Cross at AD 31 (Midst of the 70th Week) */
+      '<g stroke="#fde047" stroke-width="3.4" stroke-linecap="round">' +
+        '<line x1="432" y1="103" x2="432" y2="152"/>' +
+        '<line x1="418" y1="117" x2="446" y2="117"/>' +
+      '</g>' +
+      /* Main Timeline Bar (457 BC -> AD 34) + Dashed Epilogue Continuation (AD 34 -> AD 70) */
+      '<line x1="28" y1="' + yAxis + '" x2="516" y2="' + yAxis + '" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<line x1="516" y1="' + yAxis + '" x2="704" y2="' + yAxis + '" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+      '<text x="642" y="132" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">AD 66–70 Epilogue</text>';
+
+    nodes.forEach(function (n) {
+      var isActive = n.idx === activeIdx;
+      var tickBottom = n.cross ? 196 : 182;
+      var labelY = n.cross ? 210 : 197;
+      svg +=
+        '<g class="br5-70w-node' + (isActive ? ' is-active' : '') + '" data-d70-idx="' + n.idx + '">' +
+          '<line x1="' + n.x + '" y1="138" x2="' + n.x + '" y2="' + tickBottom + '" stroke="' + (isActive ? '#fde047' : n.col) + '" stroke-width="' + (isActive ? 3 : 2.2) + '"/>' +
+          '<circle class="node-dot" cx="' + n.x + '" cy="' + yAxis + '" r="' + (isActive ? 7.5 : 5.5) + '" fill="' + n.col + '" stroke="' + (isActive ? '#fde047' : '#ffffff') + '" stroke-width="2"/>' +
+          '<text x="' + n.x + '" y="' + labelY + '" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">' + esc(n.date) + '</text>' +
+          '<text x="' + n.x + '" y="' + (labelY + 13) + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : '#fca5a5') + '" font-size="9.5" font-weight="700">' + esc(n.line1) + '</text>' +
+          '<text x="' + n.x + '" y="' + (labelY + 24) + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : '#fca5a5') + '" font-size="9.5" font-weight="700">' + esc(n.line2) + '</text>' +
+        '</g>';
+    });
+
+    svg += '</svg></div>';
+    return svg;
+  }
+
+  function openDaniel70Weeks() {
+    var key = "bp-daniel-70-weeks";
+    var p = createPanel(key, "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", { wide: true });
+    return fetchJson("/bible-release5/data/daniel-70-weeks.json").then(function (data) {
+      var activeTab = "timeline";
+      var activeIdx = 0;
+
+      function renderGlobe() {
+        clearEntities(key);
+        var Cesium = root.Cesium;
+        if (!Cesium) return;
+        // Draw glowing geodesic connecting routes (Susa -> Jerusalem, Jerusalem -> Pella, Jordan -> Jerusalem)
+        (data.routes || []).forEach(function (rt) {
+          var flat = [];
+          rt.points.forEach(function (pt) { flat.push(pt[0], pt[1]); });
+          var col = Cesium.Color.fromCssColorString(rt.color || "#f59e0b");
+          addEntity(key, {
+            name: rt.name,
+            polyline: {
+              positions: Cesium.Cartesian3.fromDegreesArray(flat),
+              width: rt.width || 3.2,
+              material: new Cesium.PolylineGlowMaterialProperty({ glowPower: 0.24, color: col }),
+              clampToGround: true
+            },
+            description: "<div style='font-family:sans-serif;line-height:1.45'><b>" + esc(rt.name) + "</b> (" + esc(rt.dateLabel) + ")<br/>" + esc(rt.desc) + "</div>"
+          });
+        });
+        // Draw all 7 dated pins
+        (data.milestones || []).forEach(function (m, idx) {
+          drawPin(key, {
+            name: m.step + ". " + m.shortLabel,
+            dateLabel: m.dateLabel,
+            lat: m.lat,
+            lon: m.lon,
+            color: m.color,
+            scripture: (m.refs || []).join("; "),
+            desc: m.mathBadge + " — " + m.summary
+          }, idx === activeIdx ? 15 : 11);
+        });
+      }
+
+      function focusMilestone(idx, doFly) {
+        activeIdx = Math.max(0, Math.min(data.milestones.length - 1, idx));
+        renderGlobe();
+        renderUi();
+        if (doFly) {
+          var m = data.milestones[activeIdx];
+          if (m) flyTo(m.lat, m.lon, m.height || 750000, 1.05);
+        }
+      }
+
+      function renderUi() {
+        var m = data.milestones[activeIdx] || data.milestones[0];
+        var rule = data.prophecyRule || {};
+        var html =
+          '<div class="br5-tabs">' +
+            '<button type="button" class="br5-btn ' + (activeTab === "timeline" ? "is-primary" : "") + '" data-tab="timeline">70 Weeks Timeline &amp; Globe Pins</button>' +
+            '<button type="button" class="br5-btn ' + (activeTab === "compare" ? "is-primary" : "") + '" data-tab="compare">Matthew 24 vs. Josephus (' + data.comparisons.length + ')</button>' +
+          '</div>';
+
+        if (activeTab === "timeline") {
+          // Day-for-a-year Prophecy Math strip
+          html +=
+            '<div class="br5-70w-math-banner">' +
+              '<div class="br5-row" style="justify-content:space-between;">' +
+                '<strong style="color:#fde047;">' + esc(rule.title) + '</strong>' +
+                '<div class="br5-row">' +
+                  (rule.refs || []).map(function (r) {
+                    return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">' + esc(r) + '</button>';
+                  }).join("") +
+                '</div>' +
+              '</div>' +
+              '<div class="br5-note" style="color:#e2e8f0;margin-top:3px;">' + esc(rule.formula) + '</div>' +
+              '<div class="br5-70w-math-grid">' +
+                (rule.breakdown || []).map(function (b) {
+                  return '<div class="br5-70w-math-pill" style="border-left-color:' + esc(b.color) + ';">' +
+                    '<strong style="color:#f8fafc;">' + esc(b.label) + ':</strong> <span style="color:#cbd5e1;">' + esc(b.calc) + '</span>' +
+                    '<div style="color:#94a3b8;font-size:10.5px;">' + esc(b.span) + '</div>' +
+                  '</div>';
+                }).join("") +
+              '</div>' +
+            '</div>';
+
+          // Interactive SVG Timeline Chart
+          html += build70WeeksSvg(data.milestones, activeIdx);
+
+          // Prev / Play / Next Stepper + Overview button
+          html +=
+            '<div class="br5-row">' +
+              '<button type="button" class="br5-btn" data-act="prev">&#9664; Prev</button>' +
+              '<button type="button" class="br5-btn is-green" data-act="play">' + (timers[key] ? "&#9208; Pause Tour" : "&#9654; Play 70 Weeks") + '</button>' +
+              '<button type="button" class="br5-btn" data-act="next">Next &#9654;</button>' +
+              '<button type="button" class="br5-btn" data-act="overview">View Susa → Pella</button>' +
+              '<span class="br5-badge is-amber">Step ' + (activeIdx + 1) + ' / ' + data.milestones.length + '</span>' +
+            '</div>';
+
+          // Selected Milestone Detail Card
+          html +=
+            '<div class="br5-card" style="border-color:' + esc(m.color) + ';">' +
+              '<div class="br5-row" style="justify-content:space-between;">' +
+                '<strong style="color:#f8fafc;font-size:13.5px;">' + esc(m.dateLabel + " — " + m.name) + '</strong>' +
+                '<span class="br5-badge is-amber">' + esc(m.mathBadge) + '</span>' +
+              '</div>' +
+              '<div class="br5-note" style="color:#fde68a;margin-top:4px;"><b>Prophecy Math:</b> ' + esc(m.mathFormula) + '</div>' +
+              '<div class="br5-note" style="color:#94a3b8;margin-top:2px;"><b>Location:</b> ' + esc(m.place) + '</div>' +
+              '<p style="margin:6px 0 6px;color:#e2e8f0;line-height:1.45;">' + esc(m.summary) + '</p>' +
+              (m.extraNote ? '<div style="padding:7px 9px;border-radius:7px;background:rgba(30,41,59,0.85);border-left:3px solid ' + esc(m.color) + ';color:#cbd5e1;font-size:12px;line-height:1.45;margin-bottom:6px;">' + esc(m.extraNote) + '</div>' : '') +
+              '<div class="br5-row">' +
+                (m.refs || []).map(function (r) {
+                  return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">&#128214; ' + esc(r) + '</button>';
+                }).join("") +
+              '</div>' +
+            '</div>';
+
+          // Compact Heavenly Signs artwork banner when viewing AD 66–70 milestones
+          if (activeIdx >= 5) {
+            html += buildHeavenlySignsSvg(true);
+          }
+
+          // All 7 Dated Milestone Cards List
+          html += '<div class="br5-list">' + data.milestones.map(function (item, idx) {
+            return '<div class="br5-item ' + (idx === activeIdx ? 'is-selected' : '') + '" data-pick="' + idx + '">' +
+              '<div class="br5-row" style="justify-content:space-between;">' +
+                '<div><span class="br5-swatch" style="background:' + esc(item.color) + ';margin-right:6px;"></span><strong>' + esc(item.dateLabel + " · " + item.shortLabel) + '</strong></div>' +
+                '<span class="br5-badge">' + esc(item.mathBadge) + '</span>' +
+              '</div>' +
+              '<div class="br5-note">' + esc(item.place) + ' · ' + esc((item.refs || []).slice(0, 3).join(", ")) + '</div>' +
+            '</div>';
+          }).join("") + '</div>';
+        } else {
+          // Tab 2: Matthew 24 vs. Josephus Side-by-Side Comparison + Dramatic Heavenly Signs Artwork
+          html += buildHeavenlySignsSvg(false);
+          html +=
+            '<div class="br5-card" style="border-color:rgba(56,189,248,0.4);">' +
+              '<strong style="color:#7dd3fc;">How Matthew 24 Describes the AD 70 Destruction of the Temple</strong>' +
+              '<div class="br5-note" style="color:#cbd5e1;margin-top:4px;">When the disciples pointed to the Temple buildings, Jesus answered them directly in <b>Matthew 24</b>. Compare Jesus\u2019s exact KJV words (left) directly beside Jewish historian <b>Flavius Josephus\u2019s eyewitness account</b> in <i>Wars of the Jews</i> (right). Click any Scripture button to read it in the built-in offline KJV Bible Reader.</div>' +
+            '</div>';
+
+          html += data.comparisons.map(function (c) {
+            return '<div class="br5-compare-card">' +
+              '<div class="br5-row" style="justify-content:space-between;">' +
+                '<strong style="color:#f8fafc;font-size:13px;">' + esc(c.topic) + '</strong>' +
+                '<span class="br5-badge is-amber">' + esc(c.badge) + '</span>' +
+              '</div>' +
+              '<div class="br5-compare-grid">' +
+                '<div class="br5-col-scripture">' +
+                  '<div class="br5-col-label" style="color:#7dd3fc;">What Matthew 24 Said (KJV)</div>' +
+                  '<p class="br5-quote">“' + esc(c.matthewQuote) + '”</p>' +
+                  '<div class="br5-row">' +
+                    (c.refs || []).map(function (r) {
+                      return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">&#128214; ' + esc(r) + '</button>';
+                    }).join("") +
+                  '</div>' +
+                '</div>' +
+                '<div class="br5-col-josephus">' +
+                  '<div class="br5-col-label" style="color:#fcd34d;">Josephus\u2019s Matching Eyewitness Account</div>' +
+                  '<div style="color:#e2e8f0;font-size:12px;line-height:1.45;margin-bottom:5px;">' + esc(c.josephusText) + '</div>' +
+                  '<div style="color:#fde68a;font-size:11px;font-weight:700;">' + esc(c.josephusCitation) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+        }
+
+        html += '<div class="br5-note">' + esc(data.credit) + '</div>';
+        p.body.innerHTML = html;
+
+        // Wire tabs
+        p.body.querySelectorAll("[data-tab]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeTab = btn.getAttribute("data-tab");
+            renderUi();
+          });
+        });
+        // Wire KJV Reader buttons
+        p.body.querySelectorAll("[data-ref]").forEach(function (btn) {
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            openVerse(btn.getAttribute("data-ref"));
+          });
+        });
+        // Wire SVG milestone clicks
+        p.body.querySelectorAll("[data-d70-idx]").forEach(function (node) {
+          node.addEventListener("click", function () {
+            stopTimer(key);
+            focusMilestone(parseInt(node.getAttribute("data-d70-idx"), 10), true);
+          });
+        });
+        // Wire list item clicks
+        p.body.querySelectorAll("[data-pick]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            stopTimer(key);
+            focusMilestone(parseInt(el.getAttribute("data-pick"), 10), true);
+          });
+        });
+        // Wire Prev / Play / Next / Overview
+        p.body.querySelectorAll("[data-act]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var act = btn.getAttribute("data-act");
+            if (act === "prev") {
+              stopTimer(key);
+              focusMilestone((activeIdx + data.milestones.length - 1) % data.milestones.length, true);
+            } else if (act === "next") {
+              stopTimer(key);
+              focusMilestone((activeIdx + 1) % data.milestones.length, true);
+            } else if (act === "overview") {
+              stopTimer(key);
+              flyTo(32.1, 41.6, 2600000, 1.15);
+            } else if (act === "play") {
+              if (timers[key]) {
+                stopTimer(key);
+                renderUi();
+              } else {
+                timers[key] = setInterval(function () {
+                  focusMilestone((activeIdx + 1) % data.milestones.length, true);
+                }, 4200);
+                renderUi();
+              }
+            }
+          });
+        });
+      }
+
+      renderGlobe();
+      renderUi();
+      flyTo(32.1, 41.6, 2600000, 1.15);
+      return { count: data.milestones.length + (data.routes ? data.routes.length : 0) };
+    });
+  }
+
   /* =========================================================================
    * Extra-Layers Loader & Registration ({ add, remove } interface)
    * ========================================================================= */
@@ -1305,6 +1741,8 @@
     var prom;
     if (key === "bp-nebuchadnezzar-kingdoms") {
       prom = openProphecyKingdoms(key, "Nebuchadnezzar's Kingdoms (Babylon → Papal Rome)", [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    } else if (key === "bp-daniel-70-weeks") {
+      prom = openDaniel70Weeks();
     } else if (key === "bp-age-babylon-persia") {
       prom = openProphecyKingdoms(key, "Daniel's Kingdoms: Babylon & Medo-Persia (606–331 BC)", [0, 1, 2, 3]);
     } else if (key === "bp-age-greece-diadochi") {
