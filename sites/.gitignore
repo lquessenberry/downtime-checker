@@ -21,3 +21,5 @@
 !bible-release4/**
 !bible-release5/
 !bible-release5/**
+!/bible-splash/
+!/bible-splash/**
