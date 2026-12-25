@@ -495,13 +495,20 @@
    * TOOL 1: Built-in Public-Domain KJV Bible Reader (btl-kjv-reader)
    * ========================================================================= */
   var kjvUi = null;
+  var pendingKjvRef = null;
+  var kjvLoading = null;
 
   function openKjvAtRef(refStr) {
-    var parsed = parseVerseRef(refStr);
+    pendingKjvRef = parseVerseRef(refStr);
     if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) {
       root.GsaExtraLayers.setActive("btl-kjv-reader", true);
     }
-    openKjvReader(parsed);
+    if (kjvUi && kjvUi.ready && pendingKjvRef) {
+      createPanel("btl-kjv-reader", "KJV Bible Reader (Public Domain · Offline)", { wide: true });
+      kjvUi.goTo(pendingKjvRef.bookIdx, pendingKjvRef.chapter, pendingKjvRef.vStart, pendingKjvRef.vEnd);
+    } else if (!kjvLoading) {
+      openKjvReader(pendingKjvRef);
+    }
   }
 
   root.GBH_OPEN_VERSE = openKjvAtRef;
@@ -509,19 +516,23 @@
   function openKjvReader(initialRef) {
     var key = "btl-kjv-reader";
     var panel = createPanel(key, "KJV Bible Reader (Public Domain · Offline)", { wide: true });
+    if (initialRef) pendingKjvRef = initialRef;
 
     if (kjvUi && kjvUi.ready) {
-      if (initialRef) kjvUi.goTo(initialRef.bookIdx, initialRef.chapter, initialRef.vStart, initialRef.vEnd);
+      if (pendingKjvRef) kjvUi.goTo(pendingKjvRef.bookIdx, pendingKjvRef.chapter, pendingKjvRef.vStart, pendingKjvRef.vEnd);
       return Promise.resolve();
     }
+    if (kjvLoading) return kjvLoading;
 
     panel.body.innerHTML = '<div class="btl-loading">Loading KJV Bible (66 books, 31,102 verses)...</div>';
-    return fetchJson("/bible-release3/data/kjv.json").then(function (kjv) {
+    kjvLoading = fetchJson("/bible-release3/data/kjv.json").then(function (kjv) {
+      kjvLoading = null;
+      var ref = pendingKjvRef;
       var books = kjv.books || [];
-      var curBook = (initialRef && initialRef.bookIdx != null) ? initialRef.bookIdx : 0;
-      var curCh = (initialRef && initialRef.chapter) ? initialRef.chapter : 1;
-      var hlStart = (initialRef && initialRef.vStart) ? initialRef.vStart : 0;
-      var hlEnd = (initialRef && initialRef.vEnd) ? initialRef.vEnd : 0;
+      var curBook = (ref && ref.bookIdx != null) ? ref.bookIdx : 0;
+      var curCh = (ref && ref.chapter) ? ref.chapter : 1;
+      var hlStart = (ref && ref.vStart) ? ref.vStart : 0;
+      var hlEnd = (ref && ref.vEnd) ? ref.vEnd : 0;
 
       panel.body.innerHTML =
         '<div class="br3-kjv-toolbar">' +
@@ -732,6 +743,7 @@
 
       renderChapter();
     });
+    return kjvLoading;
   }
 
   /* =========================================================================
