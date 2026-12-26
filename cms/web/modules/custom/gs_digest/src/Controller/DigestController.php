@@ -212,14 +212,14 @@ final class DigestController extends ControllerBase {
       }
       $globeLinks = [];
       foreach ($e['globe_links'] as $gl) {
-        $uri = (string) ($gl['uri'] ?? '');
+        $uri = DomainRegistry::withDirectMapParams((string) ($gl['uri'] ?? ''));
         if ($uri === '') {
           continue;
         }
         $stageUrl = '';
         if (str_contains($uri, '://globalstatus.app/')) {
           $q = parse_url($uri, PHP_URL_QUERY);
-          $stageUrl = '/globe' . ($q ? ('?' . $q) : '');
+          $stageUrl = DomainRegistry::withDirectMapParams('/globe' . ($q ? ('?' . $q) : ''));
         }
         $globeLinks[] = [
           'title' => (string) ($gl['title'] ?: 'Open on map'),
@@ -362,14 +362,14 @@ final class DigestController extends ControllerBase {
     }
     $globeLinks = [];
     foreach ($page['globe_links'] as $gl) {
-      $uri = (string) ($gl['uri'] ?? '');
+      $uri = DomainRegistry::withDirectMapParams((string) ($gl['uri'] ?? ''));
       if ($uri === '') {
         continue;
       }
       $stageUrl = '';
       if (str_contains($uri, '://globalstatus.app/')) {
         $q = parse_url($uri, PHP_URL_QUERY);
-        $stageUrl = '/globe' . ($q ? ('?' . $q) : '');
+        $stageUrl = DomainRegistry::withDirectMapParams('/globe' . ($q ? ('?' . $q) : ''));
       }
       $globeLinks[] = [
         'title' => (string) ($gl['title'] ?: 'Open on map'),
