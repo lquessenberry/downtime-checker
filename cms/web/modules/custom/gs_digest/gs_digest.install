@@ -334,7 +334,7 @@ function gs_digest_ensure_wiki_reference_schema(): string {
   $refFields = [
     ['field_wiki_page', 'entity_reference', 'Wiki page', 1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_wiki_page' => 'gs_wiki_page']]]],
     ['field_wiki_slug', 'string', 'Wiki slug', 1, ['max_length' => 191]],
-    ['field_app_domain', 'string', 'App domain', 1, ['max_length' => 128]],
+    ['field_app_domain', 'entity_reference', 'App domain', 1, ['target_type' => 'taxonomy_term'], ['handler_settings' => ['target_bundles' => ['gs_app_domain' => 'gs_app_domain']]]],
     ['field_globe_url', 'link', 'App /globe URL', 1, [], ['link_type' => 16, 'title' => 1]],
     ['field_capture_url', 'string', 'Capture URL (embed=1)', 1, ['max_length' => 1024]],
     ['field_capture_key', 'string', 'Capture dedupe key', 1, ['max_length' => 64]],
@@ -361,4 +361,106 @@ function gs_digest_ensure_wiki_reference_schema(): string {
   }
   gs_digest_ensure_form_display('gs_wiki_reference', array_column($refFields, 0));
   return 'gs_wiki_reference schema ensured (' . (count($created) ? implode(', ', $created) : 'already current') . ').';
+}
+
+
+/**
+ * Backfill gs_wiki_reference.field_app_domain term refs and unpublish duplicates.
+ */
+function gs_digest_update_11003(): string {
+  if (!DomainRegistry::isControlPlane()) {
+    return 'Skipped gs_wiki_reference backfill on brand multisite (reads control plane).';
+  }
+  $etm = \Drupal::entityTypeManager();
+  $domainTids = [];
+  foreach ($etm->getStorage('taxonomy_term')->loadByProperties(['vid' => 'gs_app_domain']) as $t) {
+    $host = strtolower(trim((string) $t->get('field_domain_host')->value));
+    if ($host !== '') {
+      $domainTids[$host] = (int) $t->id();
+    }
+  }
+  $nodeStorage = $etm->getStorage('node');
+  $nids = $nodeStorage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'gs_wiki_reference')
+    ->sort('nid', 'ASC')
+    ->execute();
+  if (!$nids) {
+    return 'No gs_wiki_reference nodes found.';
+  }
+
+  $backfilled = 0;
+  $groups = [];
+  foreach (array_chunk($nids, 100) as $chunk) {
+    foreach ($nodeStorage->loadMultiple($chunk) as $node) {
+      $globeUrl = trim((string) ($node->get('field_globe_url')->uri ?? ''));
+      $host = strtolower((string) parse_url($globeUrl, PHP_URL_HOST));
+      $expectedTid = $host !== '' ? ($domainTids[$host] ?? NULL) : NULL;
+      $curTid = (int) ($node->get('field_app_domain')->target_id ?? 0);
+      if ($expectedTid !== NULL && $curTid !== $expectedTid) {
+        $node->set('field_app_domain', ['target_id' => $expectedTid]);
+        $node->save();
+        $backfilled++;
+      }
+      if (!$node->isPublished()) {
+        continue;
+      }
+      $slug = trim((string) ($node->get('field_wiki_slug')->value ?? ''));
+      $captureKey = trim((string) ($node->get('field_capture_key')->value ?? ''));
+      $dedupKey = $slug . '|' . ($captureKey !== '' ? ('k:' . $captureKey) : ('u:' . $globeUrl));
+      $locked = $node->hasField('field_editorial_locked') && (bool) $node->get('field_editorial_locked')->value;
+      $fid = (int) ($node->get('field_screenshot')->target_id ?? 0);
+      $status = trim((string) ($node->get('field_capture_status')->value ?? ''));
+      $capturedAt = (int) ($node->get('field_captured_at')->value ?? 0);
+      $groups[$dedupKey][] = [
+        'nid' => (int) $node->id(),
+        'locked' => $locked,
+        'has_shot' => ($fid > 0 && $status === 'captured'),
+        'has_fid' => ($fid > 0),
+        'captured_at' => $capturedAt,
+      ];
+    }
+  }
+
+  $unpublished = 0;
+  foreach ($groups as $items) {
+    if (count($items) <= 1) {
+      continue;
+    }
+    usort($items, static function (array $a, array $b): int {
+      if ($a['locked'] !== $b['locked']) {
+        return $b['locked'] <=> $a['locked'];
+      }
+      if ($a['has_shot'] !== $b['has_shot']) {
+        return $b['has_shot'] <=> $a['has_shot'];
+      }
+      if ($a['has_fid'] !== $b['has_fid']) {
+        return $b['has_fid'] <=> $a['has_fid'];
+      }
+      if ($a['captured_at'] !== $b['captured_at']) {
+        return $b['captured_at'] <=> $a['captured_at'];
+      }
+      return $a['nid'] <=> $b['nid'];
+    });
+    // Keep the first (canonical) node published; unpublish remaining unlocked duplicates.
+    array_shift($items);
+    foreach ($items as $dup) {
+      if ($dup['locked']) {
+        continue;
+      }
+      $dupNode = $nodeStorage->load($dup['nid']);
+      if ($dupNode && $dupNode->isPublished()) {
+        $dupNode->setUnpublished();
+        $dupNode->save();
+        $unpublished++;
+      }
+    }
+  }
+
+  return sprintf(
+    'gs_wiki_reference backfill complete: scanned=%d backfilled_domain=%d unpublished_duplicates=%d.',
+    count($nids),
+    $backfilled,
+    $unpublished,
+  );
 }

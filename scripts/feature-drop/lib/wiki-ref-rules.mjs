@@ -194,12 +194,34 @@ export function resolveWikiReference({ slug, title = '', uri = '', domain = '', 
   } catch {
     return null;
   }
-  const appDomain = (domain || parsed.hostname || '').toLowerCase();
+  let appDomain = (domain || parsed.hostname || '').toLowerCase();
   const params = new URLSearchParams(parsed.search);
   let changed = false;
   let reason = '';
   let captureMode = 'url';
   let toggleKey = '';
+
+  // 0. Rewrite misrouted cross-domain references to the app that actually renders them.
+  const mappedKey = BUILTIN_BY_SLUG[s];
+  if (mappedKey && mappedKey.startsWith('cr') && appDomain === 'globalstatus.app') {
+    appDomain = 'globalbigfootsightings.app';
+    params.set('on', mappedKey);
+    changed = true;
+    reason = 'redirect_cryptid_to_bigfoot_app';
+  } else if (s === 'flat-earth-azimuthal-view' && appDomain === 'globalstatus.app' && params.get('flat') === '1') {
+    appDomain = 'noglobe.app';
+    changed = true;
+    reason = 'redirect_flat_earth_to_noglobe';
+  } else if (s === 'bigfoot-sightings' && appDomain === 'globalbiblehistory.app') {
+    appDomain = 'globalbigfootsightings.app';
+    params.set('on', 'bigfoot');
+    changed = true;
+    reason = 'redirect_bigfoot_from_bible_app';
+  } else if ((s === 'exodus-route-traditional-sites' || s === 'exodus-routes') && appDomain === 'globalbigfootsightings.app') {
+    appDomain = 'globalbiblehistory.app';
+    changed = true;
+    reason = 'redirect_exodus_from_bigfoot_app';
+  }
 
   // 1. Fix Bigfoot Sightings wrongly pointing at Exodus route.
   const onRaw = params.get('on') || '';
@@ -276,7 +298,7 @@ export function resolveWikiReference({ slug, title = '', uri = '', domain = '', 
     }
   }
   for (const [k, v] of params.entries()) {
-    if (!ordered.has(k) && k !== 'embed') ordered.set(k, v);
+    if (!ordered.has(k) && k !== 'embed' && k !== 'splash' && k !== 'welcome') ordered.set(k, v);
   }
 
   const fmtQs = (sp) => [...sp.entries()].map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v).replace(/%3A/gi, ':').replace(/%2C/gi, ',')).join('&');

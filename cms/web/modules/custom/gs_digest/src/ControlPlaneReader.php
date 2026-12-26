@@ -509,7 +509,7 @@ final class ControlPlaneReader {
       $sql = "SELECT n.nid,
           gu.field_globe_url_uri globe_url,
           gu.field_globe_url_title globe_title,
-          ad.field_app_domain_value app_domain,
+          dh.field_domain_host_value app_domain,
           lt.field_link_title_value link_title,
           cs.field_capture_status_value capture_status,
           cm.field_capture_mode_value capture_mode,
@@ -523,6 +523,7 @@ final class ControlPlaneReader {
         LEFT JOIN node__field_wiki_slug ws ON ws.entity_id = n.nid
         LEFT JOIN node__field_globe_url gu ON gu.entity_id = n.nid
         LEFT JOIN node__field_app_domain ad ON ad.entity_id = n.nid
+        LEFT JOIN taxonomy_term__field_domain_host dh ON dh.entity_id = ad.field_app_domain_target_id
         LEFT JOIN node__field_link_title lt ON lt.entity_id = n.nid
         LEFT JOIN node__field_capture_status cs ON cs.entity_id = n.nid
         LEFT JOIN node__field_capture_mode cm ON cm.entity_id = n.nid
@@ -538,6 +539,11 @@ final class ControlPlaneReader {
       $st->execute([':nid' => $nid, ':slug' => $slug]);
       $rows = $st->fetchAll();
       foreach ($rows as &$r) {
+        $dom = strtolower(trim((string) ($r['app_domain'] ?? '')));
+        if ($dom === '') {
+          $dom = strtolower((string) parse_url((string) ($r['globe_url'] ?? ''), PHP_URL_HOST));
+        }
+        $r['app_domain'] = $dom;
         $uri = (string) ($r['screenshot_uri'] ?? '');
         $r['screenshot_url'] = str_starts_with($uri, 'public://')
           ? ('/sites/default/files/' . substr($uri, strlen('public://')))
@@ -545,7 +551,12 @@ final class ControlPlaneReader {
       }
       return $rows;
     }
-    catch (\Throwable) {
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_digest')->error('fetchWikiReferences failed for nid=@nid slug=@slug: @msg', [
+        '@nid' => $nid,
+        '@slug' => $slug,
+        '@msg' => $e->getMessage(),
+      ]);
       return [];
     }
   }

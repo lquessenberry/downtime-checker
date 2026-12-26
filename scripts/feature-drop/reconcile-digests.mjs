@@ -139,11 +139,15 @@ async function main() {
         ], { stdio: 'inherit', env: { ...process.env, FEATURE_DROP_INGEST_SECRET: secret } });
         // Apply any URL fixes (including bare links and Bigfoot Sightings -> on=bigfoot) before capturing.
         const manifestObj = JSON.parse(fs.readFileSync(manifestOut, 'utf8'));
-        const urlFixes = [];
-        for (const c of (manifestObj.captures || [])) {
-          for (const r of (c.references || [])) {
-            if (r.changed && r.original_url !== r.globe_url && r.space === 'app_reference') {
-              urlFixes.push({ slug: r.wiki_slug, old_url: r.original_url, new_url: r.globe_url, title: r.link_title });
+        const urlFixes = Array.isArray(manifestObj.url_fixes)
+          ? manifestObj.url_fixes.map((f) => ({ slug: f.slug, old_url: f.old_url, new_url: f.new_url, title: f.title }))
+          : [];
+        if (!urlFixes.length) {
+          for (const c of (manifestObj.captures || [])) {
+            for (const r of (c.references || [])) {
+              if (r.changed && r.original_url !== r.globe_url && r.space === 'app_reference') {
+                urlFixes.push({ slug: r.wiki_slug, old_url: r.original_url, new_url: r.globe_url, title: r.link_title });
+              }
             }
           }
         }

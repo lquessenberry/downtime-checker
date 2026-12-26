@@ -16,6 +16,13 @@ use Drupal\Core\File\FileSystemInterface;
  */
 final class WikiReferenceStore {
 
+  /**
+   * Cached map of lowercase domain host => gs_app_domain term ID.
+   *
+   * @var array<string, int>|null
+   */
+  private ?array $domainTids = NULL;
+
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly FileSystemInterface $fileSystem,
@@ -54,23 +61,31 @@ final class WikiReferenceStore {
     $wikiNid = $wikiNode ? (int) $wikiNode->id() : NULL;
     $wikiTitle = $wikiNode ? $wikiNode->label() : $slug;
 
+    $domainTid = $this->domainTid($domain);
+
     $existing = NULL;
     if ($captureKey !== '') {
-      $matches = $storage->loadByProperties([
-        'type' => 'gs_wiki_reference',
-        'field_wiki_slug' => $slug,
-        'field_app_domain' => $domain,
-        'field_capture_key' => $captureKey,
-      ]);
-      $existing = $matches ? reset($matches) : NULL;
+      $ids = $storage->getQuery()
+        ->accessCheck(FALSE)
+        ->condition('type', 'gs_wiki_reference')
+        ->condition('status', 1)
+        ->condition('field_wiki_slug', $slug)
+        ->condition('field_capture_key', $captureKey)
+        ->sort('nid', 'ASC')
+        ->range(0, 1)
+        ->execute();
+      if ($ids) {
+        $existing = $storage->load(reset($ids));
+      }
     }
     if (!$existing) {
       $ids = $storage->getQuery()
         ->accessCheck(FALSE)
         ->condition('type', 'gs_wiki_reference')
+        ->condition('status', 1)
         ->condition('field_wiki_slug', $slug)
-        ->condition('field_app_domain', $domain)
         ->condition('field_globe_url.uri', $globeUrl)
+        ->sort('nid', 'ASC')
         ->range(0, 1)
         ->execute();
       if ($ids) {
@@ -96,7 +111,16 @@ final class WikiReferenceStore {
       $node->set('field_wiki_page', $wikiNid);
     }
     $node->set('field_wiki_slug', mb_substr($slug, 0, 191));
-    $node->set('field_app_domain', mb_substr($domain, 0, 128));
+    if ($domainTid !== NULL) {
+      $node->set('field_app_domain', ['target_id' => $domainTid]);
+    }
+    else {
+      $node->set('field_app_domain', NULL);
+      \Drupal::logger('gs_digest')->warning('Unknown gs_app_domain host @host for wiki ref @slug', [
+        '@host' => $domain,
+        '@slug' => $slug,
+      ]);
+    }
     $node->set('field_globe_url', ['uri' => $globeUrl, 'title' => mb_substr($linkTitle, 0, 255)]);
     $node->set('field_link_title', mb_substr($linkTitle, 0, 255));
     if ($captureUrl !== '') {
@@ -140,6 +164,23 @@ final class WikiReferenceStore {
       'app_domain' => $domain,
       'globe_url' => $globeUrl,
     ];
+  }
+
+  /**
+   * Resolve a lowercase domain host to its gs_app_domain taxonomy term ID.
+   */
+  public function domainTid(string $domain): ?int {
+    if ($this->domainTids === NULL) {
+      $this->domainTids = [];
+      foreach ($this->entityTypeManager->getStorage('taxonomy_term')->loadByProperties(['vid' => 'gs_app_domain']) as $t) {
+        $host = strtolower(trim((string) $t->get('field_domain_host')->value));
+        if ($host !== '') {
+          $this->domainTids[$host] = (int) $t->id();
+        }
+      }
+    }
+    $key = strtolower(trim($domain));
+    return $key !== '' ? ($this->domainTids[$key] ?? NULL) : NULL;
   }
 
   /**

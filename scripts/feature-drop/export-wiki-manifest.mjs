@@ -67,6 +67,7 @@ async function main() {
     : await fetchFromCms(args.cmsUrl, args.secretFile);
 
   const captures = new Map();
+  const urlFixes = [];
   let totalRefs = 0;
   let fixedUrls = 0;
   let pyrateradioRefs = 0;
@@ -99,8 +100,12 @@ async function main() {
         linkTitle: gl.title,
       });
       if (!resolved) return;
-      totalRefs++;
-      if (resolved.changed) fixedUrls++;
+      if (resolved.changed) {
+        fixedUrls++;
+        if (resolved.original_url !== resolved.globe_url && page.space === 'app_reference') {
+          urlFixes.push({ slug: resolved.wiki_slug, old_url: resolved.original_url, new_url: resolved.globe_url, title: resolved.link_title, reason: resolved.reason });
+        }
+      }
       const refItem = {
         nid: page.nid,
         wiki_slug: resolved.wiki_slug,
@@ -129,7 +134,11 @@ async function main() {
           references: [],
         });
       }
-      captures.get(resolved.capture_key).references.push(refItem);
+      const capRefs = captures.get(resolved.capture_key).references;
+      if (!capRefs.some((x) => x.wiki_slug === refItem.wiki_slug)) {
+        capRefs.push(refItem);
+        totalRefs++;
+      }
     });
   }
 
@@ -145,6 +154,7 @@ async function main() {
       fixed_urls: fixedUrls,
       unique_captures: captures.size,
     },
+    url_fixes: urlFixes,
     skipped_no_link: skippedNoLink,
     captures: [...captures.values()],
   };
