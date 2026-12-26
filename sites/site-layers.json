@@ -564,6 +564,26 @@
       "group": "bible-era-6",
       "name": "Rome, Paul & Nero's Persecution (AD 33–68)",
       "attrs": "data-xl-toggle=bgr-rome-paul-nero data-xl-sub=Early Church & Revelation"
+    },
+    {
+      "group": "bible-era-7",
+      "name": "Early Church, Fathers & Councils (AD 100–600)",
+      "attrs": "data-xl-toggle=bch-early-church-councils data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-7",
+      "name": "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)",
+      "attrs": "data-xl-toggle=bch-medieval-pre-reformers data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-7",
+      "name": "Reformation, Awakenings & Global Missions (AD 1500–1900)",
+      "attrs": "data-xl-toggle=bch-reformation-missions data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-7",
+      "name": "Modern Church, Bible Translation & Israel (AD 1900–Present)",
+      "attrs": "data-xl-toggle=bch-modern-church data-xl-sub=Church History"
     }
   ],
   "globalbigfootsightings": [
