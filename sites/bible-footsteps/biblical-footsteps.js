@@ -203,6 +203,13 @@
           '<span class="bf-text">' + esc(e.event) + "</span>" +
           '<span class="bf-ref">Scripture: ' + esc(e.scripture) + "</span></span>");
       });
+      if (item.name === "Bethlehem") {
+        out.push('<span class="bf-alt-note" data-year-start="-3" data-year-end="-3"><span class="bf-alt-title">Alternative Chronology Note (September 11, 3 BC / Tishri 1 — Feast of Trumpets)</span>' +
+          '<span class="bf-text">The traditional view above places the birth of Jesus in c. 6–4 BC, before the death of Herod the Great in 4 BC. A minority chronology proposed by Ernest L. Martin and supported in various forms by Michael Heiser and Andrew Steinmann places the birth on September 11, 3 BC, Tishri 1, the Feast of Trumpets.</span>' +
+          '<span class="bf-text"><b>Astronomical alignment (Sept 11, 3 BC):</b> proponents point to the sky on Tishri 1: the sun in Virgo (the virgin), a crescent moon at Virgo’s feet, and a Jupiter–Regulus conjunction in Leo (the lion, the tribe of Judah). They compare this with Revelation 12:1–5, the woman “clothed with the sun, and the moon under her feet,” who brings forth a man child.</span>' +
+          '<span class="bf-text"><b>Fit with Daniel’s 70 Weeks:</b> counting from Artaxerxes I’s decree in 457 BC to the baptism in the fall of AD 27 gives 483 years (69 weeks). A birth on Tishri 1, 3 BC makes Jesus 29, turning 30, at his baptism, matching Luke 3:23 (“about thirty years of age”). A September birth also fits shepherds staying in the fields at night (Luke 2:8).</span>' +
+          '<span class="bf-text"><b>Scholarly debates:</b> most scholars date the death of Herod the Great to 4 BC, which would place a 3 BC birth after Herod’s death; the minority view dates Herod’s death to early 1 BC. Many interpreters also read Revelation 12 symbolically, with the woman as Israel (or God’s people) echoing Joseph’s dream of the sun, moon and eleven stars in Genesis 37:9, rather than as a literal sky sign of the nativity.</span></span>');
+      }
       out.push('<span class="gsx-card-credit">Dates are approximate and follow the traditional chronology of the Gospels.</span>');
       return out.map(function (x) { return "<br>" + x; }).join("");
     }

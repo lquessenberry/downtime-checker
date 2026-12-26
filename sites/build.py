@@ -312,6 +312,7 @@ def build_layers(site, layers):
         add_bible_fall_jerusalem(site, dest)
         add_bible_egypt_judges(site, dest)
         add_bible_genesis_context(site, dest)
+        add_bible_empires_context(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -899,6 +900,24 @@ def add_bible_genesis_context(site, dest):
          '  <script src="/bible-genesis-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible genesis context script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-genesis-context.css?v=%s" />\n</head>' % v, "bible genesis context css"),
+    ])
+
+BIBLE_EMPIRES_CONTEXT_DIR = os.path.join(OUT, "bible-empires-context")
+
+
+def add_bible_empires_context(site, dest):
+    """Bruce Gore Step 3 (GS-279), globalbiblehistory only: Assyrian Empire & Fall of Samaria and Babylonian Exile &
+    Fall of Jerusalem (930-586 BC Divided Kingdom & Exile), and Persian Empire, Cyrus & Return from Exile
+    (586-5 BC Return, Empires & Maccabees). Loads after bible-genesis-context and before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-empires-context.js", "bible-empires-context.css"):
+        shutil.copyfile(os.path.join(BIBLE_EMPIRES_CONTEXT_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-empires-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible empires context script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-empires-context.css?v=%s" />\n</head>' % v, "bible empires context css"),
     ])
 
 def add_splash(site, dest):
