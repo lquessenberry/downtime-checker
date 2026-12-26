@@ -240,6 +240,241 @@
     { id: "ring-titus", stage: "siege", lat: 31.7767, lon: 35.2345, r: 1900, date: "April–Aug AD 70", label: "Titus's siege ring & embankments (April–Aug AD 70)" }
   ];
 
+  // ------------------------------------------------------------------ GS-289: Olivet Discourse fulfillment comparison
+  // Matthew 24 · Mark 13 · Luke 21 — Scripture vs. AD 30–70 History. Zero outbound links.
+  var OLIVET_BTN_LABEL = "Matt 24 · Mark 13 · Luke 21: Scripture vs. History";
+  var OLIVET_ROWS = [
+    {
+      topic: "Temple Completely Leveled (“Not One Stone”)",
+      refs: "Matt 24:1–2; Mark 13:1–2; Luke 21:5–6",
+      quote: "“There shall not be left here one stone upon another, that shall not be thrown down.” (Matt 24:2)",
+      hist: "On 9 Av (August) AD 70, Titus's Roman legions burned Herod's Temple and pried apart every stone to scrape out melted gold, leaving the platform leveled.",
+      josephus: "Josephus watched the fire and wrote that the Temple “was now on fire every where,” and that Titus afterward ordered the whole city and the Temple “to be dug up to the foundations,” leaving only three towers and part of the western wall standing.",
+      wit: "Josephus, Wars 6.4.5–7; 7.1.1"
+    },
+    {
+      topic: "False Christs & False Prophets",
+      refs: "Matt 24:5, 11, 24; Mark 13:6, 22; Luke 21:8",
+      quote: "“Many shall come in my name, saying, I am Christ; and shall deceive many.” (Matt 24:5) · “Many false prophets shall rise, and shall deceive many.” (Matt 24:11)",
+      hist: "Theudas, the Egyptian rebel (Acts 21:38), Simon Magus (Acts 8:9–10), and false prophets inside the besieged Temple promising miraculous deliverance.",
+      josephus: "Josephus records a false prophet who told the people in the burning Temple to go up to the Temple court, where “they should receive miraculous signs of their deliverance”; about six thousand perished there in the flames.",
+      wit: "Josephus, Antiquities 20.5.1, 8.6; Wars 6.5.2; Acts 8:9–10; 21:38"
+    },
+    {
+      topic: "Wars, Rumors of Wars & Civil Upheaval",
+      refs: "Matt 24:6–7; Mark 13:7–8; Luke 21:9–10",
+      quote: "“Ye shall hear of wars and rumours of wars: see that ye be not troubled… but the end is not yet.” (Matt 24:6)",
+      hist: "The First Jewish–Roman War (AD 66–70), brutal civil war among Zealot factions inside Jerusalem, and Rome's violent Year of the Four Emperors (AD 68–69: Galba, Otho, Vitellius, Vespasian).",
+      josephus: "Josephus describes Jerusalem torn apart by rival factions who fought each other even while Rome was at the gates, and who burned the city's stored grain, bringing on the famine.",
+      wit: "Josephus, Wars 4–5; Tacitus, Histories 1.2"
+    },
+    {
+      topic: "Famines, Pestilences & Earthquakes",
+      refs: "Matt 24:7; Mark 13:8; Luke 21:11",
+      quote: "“There shall be famines, and pestilences, and earthquakes, in divers places.” (Matt 24:7)",
+      hist: "Empire-wide famine under Claudius (Acts 11:28), devastating siege famine and plague in Jerusalem, and major earthquakes in Crete, Rome, Phrygia/Laodicea, Pompeii (AD 62), and Judea.",
+      josephus: "Josephus, an eyewitness, describes the famine in such detail that people searched the sewers for food, and tells of Mary of Bethezuba, who killed and ate her own infant son (cf. Deut 28:53–57).",
+      wit: "Josephus, Wars 5.10.2–3; 6.3.4; Tacitus, Annals 12.43, 14.27; Acts 11:28"
+    },
+    {
+      topic: "“Sign of the Son of Man” & Heavenly Armies — Fearful Sights & Great Signs from Heaven",
+      refs: "Matt 24:30; Luke 21:11, 25–27",
+      quote: "“And fearful sights and great signs shall there be from heaven.” (Luke 21:11) · “And then shall appear the sign of the Son of man in heaven: and then shall all the tribes of the earth mourn, and they shall see the Son of man coming in the clouds of heaven with power and great glory.” (Matt 24:30; cf. Luke 21:25–27)",
+      hist: "Before the Temple fell, a sword-shaped star stood over Jerusalem and a comet continued for a year. Before sunset, chariots and armored troops were seen fighting among the clouds and surrounding the cities over Judea. At midnight a great light shone around the altar and the Temple. The massive bronze Eastern Gate of the inner Temple opened by itself, and at Pentecost the priests heard a great voice saying, “Let us remove hence” — departing the Temple.",
+      josephus: "The Jewish War 6.5.3 records these wonders in detail: a star resembling a sword stood over the city and a comet lasted a year; at the feast a light shone so brightly around the altar and the Temple that it seemed bright day; the eastern gate of the inner court, made of brass and so heavy that twenty men could barely shut it, opened of its own accord about the sixth hour of the night; before sunset chariots and troops in armor were seen running about among the clouds and surrounding the cities; and at Pentecost the priests heard a great voice saying, “Let us remove hence.” Tacitus independently corroborates this in Histories 5.13: armies were seen clashing in the sky, the Temple doors suddenly flew open, and a voice greater than human was heard saying the gods were departing.",
+      wit: "Josephus, The Jewish War 6.5.3; Tacitus, Histories 5.13"
+    },
+    {
+      topic: "Persecution Before Synagogues, Kings & Governors",
+      refs: "Matt 24:9; Mark 13:9–13; Luke 21:12–17",
+      quote: "“They shall lay their hands on you, and persecute you, delivering you up to the synagogues, and into prisons, being brought before kings and rulers for my name's sake.” (Luke 21:12)",
+      hist: "Apostles flogged in synagogues, James executed by Herod Agrippa (Acts 12:2), Paul tried before Gallio, Felix, Festus, Agrippa, and Nero, and Nero's AD 64 persecution in Rome.",
+      josephus: "Josephus records that the high priest Ananus had James, “the brother of Jesus, who was called Christ,” and others stoned in Jerusalem (c. AD 62).",
+      wit: "Acts 5:40; 12:2; 18–26; Tacitus, Annals 15.44; Josephus, Antiquities 20.9.1"
+    },
+    {
+      topic: "Gospel Preached in All the Roman World (Oikoumene)",
+      refs: "Matt 24:14; Mark 13:10",
+      quote: "“And this gospel of the kingdom shall be preached in all the world for a witness unto all nations; and then shall the end come.” (Matt 24:14)",
+      hist: "Before AD 70, Paul explicitly testified that the Gospel had already been proclaimed to “every creature which is under heaven” and “in all the world.”",
+      note: "The “end” that followed was the end of the Temple age in AD 70, not the end of the physical world.",
+      wit: "Colossians 1:6, 23; Romans 1:8; 10:18; 16:26"
+    },
+    {
+      topic: "Jerusalem Surrounded by Armies — Flight to the Mountains",
+      refs: "Matt 24:15–20; Mark 13:14–18; Luke 21:20–22",
+      quote: "“When ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh. Then let them which are in Judaea flee to the mountains.” (Luke 21:20–21)",
+      hist: "In November AD 66, Roman general Cestius Gallus surrounded Jerusalem and then inexplicably withdrew; remembering Jesus's warning, Jerusalem's Christians fled across the Jordan to Pella and survived.",
+      josephus: "Josephus writes that Cestius, “without any just occasion in the world,” suddenly withdrew from the siege, and that afterward “many of the most eminent of the Jewish people swam away from the city, as from a ship when it was going to sink.”",
+      wit: "Eusebius, Church History 3.5.3; Josephus, Wars 2.19.4–7"
+    },
+    {
+      topic: "Great Tribulation, Days of Vengeance & Captivity",
+      refs: "Matt 24:21; Mark 13:19; Luke 21:22–24",
+      quote: "“For then shall be great tribulation, such as was not since the beginning of the world to this time, no, nor ever shall be.” (Matt 24:21) · “They shall fall by the edge of the sword, and shall be led away captive into all nations.” (Luke 21:24)",
+      hist: "During Titus's siege, 1,100,000 perished by sword, famine, and fire, 97,000 were marched into slavery across the empire, and Jerusalem was trampled by Gentiles.",
+      josephus: "Josephus calls the city's suffering unmatched: “no other city ever suffered such miseries, nor did any age ever breed a generation more fruitful in wickedness.” He gives the totals of 1,100,000 dead and 97,000 captives.",
+      wit: "Josephus, Wars 5.10.5; 6.9.3"
+    },
+    {
+      topic: "“This Generation Shall Not Pass”",
+      refs: "Matt 24:34; Mark 13:30; Luke 21:32",
+      quote: "“Verily I say unto you, This generation shall not pass, till all these things be fulfilled.” (Matt 24:34)",
+      hist: "Jesus spoke the Olivet Discourse in AD 30; the Temple fell in AD 70 — exactly 40 years, matching the biblical span of one generation.",
+      note: "The disciples asked about the Temple buildings in front of them (Matt 24:1–3), and Jesus answered about those very buildings within their own generation.",
+      wit: "Numbers 32:13; Hebrews 3:9–10; Josephus, Wars 6.4"
+    }
+  ];
+
+  function olivetButtonHtml(extraClass) {
+    return '<button type="button" class="fj-olivet-btn' + (extraClass ? " " + extraClass : "") + '" data-fj-olivet-open="1" title="Olivet Discourse: Destruction of the Temple (AD 70), Not a Future Tribulation">&#128220; ' + esc(OLIVET_BTN_LABEL) + '</button>';
+  }
+
+  function olivetHtml() {
+    var out = [];
+    out.push('<div class="fjo-content">');
+    out.push('<div class="fjo-banner">');
+    out.push('<div class="fjo-banner-title">Olivet Discourse: Destruction of the Temple (AD 70), Not a Future Tribulation</div>');
+    out.push('<p>Jesus spoke Matthew 24, Mark 13, and Luke 21 directly in answer to the disciples admiring Herod&rsquo;s Temple (<b>Matt 24:1&ndash;3; Mark 13:1&ndash;4; Luke 21:5&ndash;7</b>). He explicitly sealed the timeframe: <q>This generation shall not pass, till all these things be fulfilled</q> (<b>Matt 24:34; Mark 13:30; Luke 21:32</b>). Spoken in <b>AD 30</b> and fulfilled in <b>AD 70</b> &mdash; <b>40 years</b>, one biblical generation.</p>');
+    out.push('<p class="fjo-parallel"><b>Key Gospel parallel:</b> <b>Luke 21:20</b> explicitly defines <b>Matthew 24:15 / Mark 13:14&rsquo;s</b> &ldquo;abomination of desolation&rdquo; as <q>when ye shall see Jerusalem compassed with armies</q> &mdash; the Roman legions surrounding Jerusalem in AD 66&ndash;70.</p>');
+    out.push('<p class="fjo-gore"><b>Bruce Gore &mdash; Apocalypse in Space and Time:</b> Gore reads the Olivet Discourse and Revelation together in their first-century setting. The disciples&rsquo; question was about the Temple they were looking at, and Jesus answered that it would fall within that generation &mdash; fulfilled when Rome destroyed Jerusalem and the Temple in AD 70, not in a distant future tribulation.</p>');
+    out.push('</div>');
+    out.push('<div class="fjo-table-wrap"><table class="fjo-table"><thead><tr><th>Prophecy Topic</th><th>&#128220; Scripture (Matt 24 · Mark 13 · Luke 21)</th><th>&#127963; What Actually Happened (AD 30&ndash;70 + Eyewitnesses)</th></tr></thead><tbody>');
+    OLIVET_ROWS.forEach(function (r, i) {
+      out.push('<tr>' +
+        '<td class="fjo-topic" data-label="Prophecy Topic"><span class="fjo-num">' + (i + 1) + '</span>' + esc(r.topic) + '</td>' +
+        '<td class="fjo-scripture" data-label="Scripture (Matt 24 · Mark 13 · Luke 21)"><div class="fjo-refs">' + esc(r.refs) + '</div><div class="fjo-quote">' + esc(r.quote) + '</div></td>' +
+        '<td class="fjo-history" data-label="What Actually Happened (AD 30–70 + Eyewitnesses)"><div>' + esc(r.hist) + '</div>' +
+          (r.josephus ? '<div class="fjo-josephus"><b>Eyewitness account:</b> ' + esc(r.josephus) + '</div>' : "") +
+          (r.note ? '<div class="fjo-josephus fjo-context"><b>Context:</b> ' + esc(r.note) + '</div>' : "") +
+          '<div class="fjo-wit"><b>Witnesses:</b> ' + esc(r.wit) + '</div></td>' +
+        '</tr>');
+    });
+    out.push('</tbody></table></div>');
+    out.push('<div class="fjo-foot">Josephus, a Jewish commander who surrendered to Rome and witnessed the siege, recorded these events in <i>The Jewish War</i> and <i>The Antiquities of the Jews</i>. Framing follows Bruce Gore&rsquo;s <i>Apocalypse in Space and Time</i> and his lectures on the Fall of Jerusalem.</div>');
+    out.push('</div>');
+    return out.join("");
+  }
+
+  var olivetPanel = null;
+  var olivetZ = 2700;
+  var olivetSources = {};
+
+  function makeOlivetDraggable(panel, handle) {
+    var dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    handle.addEventListener("pointerdown", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest("button, input, select, label, a")) return;
+      if (panel.classList.contains("is-full")) return;
+      dragging = true;
+      panel.classList.add("is-dragged");
+      panel.style.zIndex = String(++olivetZ);
+      var rect = panel.getBoundingClientRect();
+      sx = ev.clientX; sy = ev.clientY; ox = rect.left; oy = rect.top;
+      panel.style.right = "auto"; panel.style.bottom = "auto";
+      panel.style.left = ox + "px"; panel.style.top = oy + "px";
+      if (handle.setPointerCapture) { try { handle.setPointerCapture(ev.pointerId); } catch (_) {} }
+      ev.preventDefault();
+    });
+    handle.addEventListener("pointermove", function (ev) {
+      if (!dragging) return;
+      panel.style.left = Math.max(4, Math.min(window.innerWidth - 80, ox + (ev.clientX - sx))) + "px";
+      panel.style.top = Math.max(4, Math.min(window.innerHeight - 44, oy + (ev.clientY - sy))) + "px";
+    });
+    function end() { dragging = false; }
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+  }
+
+  function setMinState(panel, min) {
+    panel.classList.toggle("is-min", min);
+    var b = panel.querySelector(".fjo-min");
+    if (b) {
+      b.innerHTML = min ? "+" : "&minus;";
+      b.title = min ? "Restore" : "Minimize";
+      b.setAttribute("aria-label", min ? "Restore" : "Minimize");
+    }
+  }
+
+  function openOlivet() {
+    if (!olivetPanel) {
+      var el = document.createElement("section");
+      el.className = "fjo-panel";
+      el.id = "fjo-panel";
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-label", "Olivet Discourse Fulfillment Comparison");
+      el.innerHTML =
+        '<header class="fjo-head">' +
+          '<div class="fjo-title">Olivet Discourse Fulfillment Comparison (Matthew 24 · Mark 13 · Luke 21 &mdash; Scripture vs. AD 30&ndash;70 History)</div>' +
+          '<div class="fjo-ctrls">' +
+            '<button type="button" class="fjo-icon-btn fjo-min" title="Minimize" aria-label="Minimize">&minus;</button>' +
+            '<button type="button" class="fjo-icon-btn fjo-full" title="Full Screen" aria-label="Full Screen">&#x26F6;</button>' +
+            '<button type="button" class="fjo-icon-btn fjo-close" title="Close" aria-label="Close">&times;</button>' +
+          '</div>' +
+        '</header>' +
+        '<div class="fjo-body">' + olivetHtml() + '</div>';
+      document.body.appendChild(el);
+      makeOlivetDraggable(el, el.querySelector(".fjo-head"));
+      el.addEventListener("mousedown", function () { el.style.zIndex = String(++olivetZ); });
+      el.querySelector(".fjo-min").addEventListener("click", function () {
+        el.classList.remove("is-full");
+        setMinState(el, !el.classList.contains("is-min"));
+      });
+      el.querySelector(".fjo-full").addEventListener("click", function () {
+        setMinState(el, false);
+        el.classList.toggle("is-full");
+      });
+      el.querySelector(".fjo-close").addEventListener("click", function () { closeOlivet(); });
+      olivetPanel = el;
+    }
+    olivetPanel.classList.remove("is-hidden");
+    setMinState(olivetPanel, false);
+    olivetPanel.style.zIndex = String(++olivetZ);
+    var body = olivetPanel.querySelector(".fjo-body");
+    if (body) body.scrollTop = 0;
+    syncLaunch();
+  }
+
+  function closeOlivet() {
+    if (!olivetPanel) return;
+    olivetPanel.classList.add("is-hidden");
+    olivetPanel.classList.remove("is-full");
+    setMinState(olivetPanel, false);
+    syncLaunch();
+  }
+
+  function anyOlivetSource() { return Object.keys(olivetSources).some(function (k) { return olivetSources[k]; }); }
+
+  function syncLaunch() {
+    var btn = document.getElementById("fj-olivet-launch");
+    var show = anyOlivetSource() && (!olivetPanel || olivetPanel.classList.contains("is-hidden"));
+    if (!show) { if (btn) btn.hidden = true; return; }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "fj-olivet-launch";
+      btn.className = "fj-olivet-btn fj-olivet-launch";
+      btn.setAttribute("data-fj-olivet-open", "1");
+      btn.innerHTML = "&#128220; " + esc(OLIVET_BTN_LABEL);
+      btn.title = "Olivet Discourse: Destruction of the Temple (AD 70), Not a Future Tribulation";
+      document.body.appendChild(btn);
+    }
+    btn.hidden = false;
+  }
+
+  function setOlivetSource(key, on) {
+    olivetSources[key] = !!on;
+    if (!anyOlivetSource()) closeOlivet();
+    syncLaunch();
+  }
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-fj-olivet-open]") : null;
+    if (!b) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    openOlivet();
+  });
+
   // ------------------------------------------------------------------ card HTML
   function cardHtml(p, opts) {
     opts = opts || {};
@@ -248,6 +483,7 @@
     out.push('<div class="fj-top"><span class="fj-step">Stage ' + p.n + ' of ' + PINS.length + '</span><span class="fj-date">' + esc(p.date) + '</span></div>');
     if (p.highlight && opts.badge !== false) out.push('<div class="fj-highlight-badge">&#9733; Highlight: ' + esc(p.highlight) + '</div>');
     out.push('<div class="fj-place">' + esc(p.place) + '</div>');
+    out.push('<div class="fj-olivet-row">' + olivetButtonHtml() + '</div>');
     if (p.dating) {
       out.push('<div class="fj-dating"><div class="fj-dating-title">Dating of Revelation — two views: Nero (c. AD 65–66) vs. Domitian (c. AD 95–96)</div><div class="fj-dating-grid">' +
         p.dating.map(function (d) { return '<div class="fj-dating-box"><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>'; }).join("") + '</div></div>');
@@ -456,6 +692,7 @@
       ROUTES.forEach(function (r) { drawRoute(Lr.key, r); });
       SIEGE_RINGS.forEach(function (r) { drawRing(Lr.key, r); });
       s.count = PINS.length;
+      setOlivetSource(Lr.key, true);
       flyOverview();
       var v = viewer();
       if (v && v.scene.requestRender) v.scene.requestRender();
@@ -463,6 +700,7 @@
     },
     remove: function (Lr, s, api) {
       delete activeKeys[Lr.key];
+      setOlivetSource(Lr.key, false);
       clearKey(Lr.key);
       if (api && api.removePins) { try { api.removePins(Lr); } catch (_) {} }
       var v = viewer();
@@ -486,6 +724,7 @@
   root.GsaBibleFallJerusalem = {
     pins: PINS, routes: ROUTES, rings: SIEGE_RINGS, pinById: pinById,
     cardHtml: cardHtml, slicePath: slicePath, routeColors: ROUTE_COLORS, mapKeys: MAP_KEYS,
-    credit: CREDIT, esc: esc, openPin: openPin
+    credit: CREDIT, esc: esc, openPin: openPin,
+    openOlivet: openOlivet, closeOlivet: closeOlivet, setOlivetSource: setOlivetSource, olivetButtonHtml: olivetButtonHtml, olivetRows: OLIVET_ROWS
   };
 })(window);
