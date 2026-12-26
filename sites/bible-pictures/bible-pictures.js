@@ -397,6 +397,93 @@
     return galleryHtml(items);
   }
 
+  // GS-315: pictures were appended at the END of pin popups and Play Timeline readouts,
+  // below long text (and below the tall Revelation 12 sky panel), so they sat under the
+  // visible fold and nobody saw them. Move each picture block up so it shows right away:
+  //  - pin detail popup (#selected-body): right after the pin title line
+  //  - Play Timeline readouts / other panels: first thing in the block that holds it.
+  function topBlocks(container) {
+    var out = [];
+    var kids = container.children;
+    for (var i = 0; i < kids.length; i += 1) {
+      var k = kids[i];
+      if (k.classList && (k.classList.contains("bsp-gallery") ||
+          (k.classList.contains("bsp-card") && !(k.parentElement && k.parentElement.classList.contains("bsp-gallery-grid"))))) {
+        out.push(k);
+      }
+    }
+    return out;
+  }
+
+  function placeInSelectedBody(body) {
+    var blocks = topBlocks(body);
+    if (!blocks.length) return;
+    // Title line = everything before the first <br>.
+    var anchorNode = null;
+    for (var i = 0; i < body.childNodes.length; i += 1) {
+      if (body.childNodes[i].nodeName === "BR") { anchorNode = body.childNodes[i]; break; }
+    }
+    var ref = anchorNode ? anchorNode.nextSibling : body.firstChild;
+    blocks.forEach(function (blk) {
+      if (blk === ref) { ref = blk.nextSibling; return; }
+      // already directly after the title (skipping <br>s)?
+      body.insertBefore(blk, ref);
+      ref = blk.nextSibling;
+    });
+  }
+
+  function placeInContainer(container) {
+    if (!container || container.nodeType !== 1) return;
+    if (container.id === "selected-body") { placeInSelectedBody(container); return; }
+    var blocks = topBlocks(container);
+    if (!blocks.length) return;
+    var first = container.firstElementChild;
+    blocks.forEach(function (blk) {
+      if (blk === first) { first = blk.nextElementSibling; return; }
+      container.insertBefore(blk, first);
+    });
+  }
+
+  function placeAll(scope) {
+    var rootEl = scope && scope.querySelectorAll ? scope : document;
+    var found = rootEl.querySelectorAll(".bsp-card, .bsp-gallery");
+    var parents = [];
+    for (var i = 0; i < found.length; i += 1) {
+      var el = found[i];
+      if (el.closest("#bsp-lightbox")) continue;
+      var holder = el.classList.contains("bsp-card") ? (el.closest(".bsp-gallery") || el) : el;
+      var par = holder.parentElement;
+      if (par && parents.indexOf(par) < 0) parents.push(par);
+    }
+    if (scope && scope.nodeType === 1 && (scope.classList.contains("bsp-card") || scope.classList.contains("bsp-gallery"))) {
+      var h2 = scope.classList.contains("bsp-card") ? (scope.closest(".bsp-gallery") || scope) : scope;
+      if (h2.parentElement && parents.indexOf(h2.parentElement) < 0) parents.push(h2.parentElement);
+    }
+    parents.forEach(placeInContainer);
+  }
+
+  var placeQueued = false;
+  function queuePlace() {
+    if (placeQueued) return;
+    placeQueued = true;
+    setTimeout(function () { placeQueued = false; try { placeAll(document); } catch (e) { /* never break popups */ } }, 0);
+  }
+
+  function startPlacer() {
+    if (typeof MutationObserver === "undefined" || !document.body) return;
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i += 1) {
+        var m = muts[i];
+        if (m.target && m.target.closest && m.target.closest(".bsp-card, .bsp-gallery, #bsp-lightbox")) continue;
+        if (m.addedNodes && m.addedNodes.length) { queuePlace(); return; }
+        if (m.type === "characterData") { queuePlace(); return; }
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    queuePlace();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startPlacer);
+  else startPlacer();
+
   root.GsaBibleScenePicHtml = picHtml;
   root.GsaBibleScenesHtml = scenesHtml;
   root.GsaBibleSceneGalleryHtml = galleryHtml;
