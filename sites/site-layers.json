@@ -51,6 +51,11 @@
       "attrs": "data-xl-toggle=bt-era-6 data-xl-sub=Early Church & Revelation"
     },
     {
+      "group": "bible-timeline",
+      "name": "Play Timeline: Fall of Jerusalem (AD 64–70)",
+      "attrs": "data-xl-toggle=fj-play-fall-jerusalem data-xl-sub=Fall of Jerusalem & First Jewish–Roman War"
+    },
+    {
       "group": "bible-era-0",
       "name": "Creation, Eden & Early Rivers",
       "attrs": "data-xl-toggle=be-creation-eden data-xl-sub=Creation, Flood & Babel"
@@ -266,6 +271,11 @@
       "attrs": "data-xl-toggle=bt-wk-era-6 data-xl-sub=Early Church & Revelation"
     },
     {
+      "group": "bible-era-6",
+      "name": "Fall of Jerusalem & First Jewish–Roman War (AD 64–70)",
+      "attrs": "data-xl-toggle=fj-era6-fall-jerusalem data-xl-sub=Early Church & Revelation"
+    },
+    {
       "group": "bible-geography",
       "name": "All Bible Places (1,335 · Confidence)",
       "attrs": "data-xl-toggle=ba-gazetteer data-xl-sub=Bible Atlas"
@@ -449,6 +459,11 @@
       "group": "bible-prophecy",
       "name": "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)",
       "attrs": "data-xl-toggle=bp-daniel-70-weeks data-xl-sub=Daniel 9:24–27 · Matthew 24 & Josephus"
+    },
+    {
+      "group": "bible-prophecy",
+      "name": "Fall of Jerusalem & First Jewish–Roman War (AD 64–70)",
+      "attrs": "data-xl-toggle=fj-prophecy-fall-jerusalem data-xl-sub=Matthew 24, Luke 21 & Revelation · AD 64–81"
     },
     {
       "group": "bible-prophecy",

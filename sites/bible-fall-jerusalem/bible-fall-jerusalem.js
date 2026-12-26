@@ -1,0 +1,491 @@
+/* globalbiblehistory.app only — Fall of Jerusalem & First Jewish–Roman War (AD 64–70) (GS-275).
+ * Dedicated dated map layer. Every pin card pairs "What Scripture Said" with
+ * "What Happened (Historical Fulfillment)" drawn from Bruce Gore's lectures
+ * "37. The Fall of Jerusalem and the Apocalypse" and "1. Historical Setting of the Book of Revelation",
+ * with the historical witnesses named (Josephus, Tacitus, Eusebius, Suetonius, Arch of Titus).
+ * Crimson arrows = Roman military advances; emerald arrows = Christian evacuation;
+ * amber arrows = Jewish refugees flooding into Jerusalem. Zero outbound links.
+ */
+(function (root) {
+  "use strict";
+  var REG = root.GSX_REGISTRY || (root.GSX_REGISTRY = { layers: [], newGroups: [] });
+  if (!REG.layers) return;
+  if (!REG.newGroups) REG.newGroups = [];
+
+  var KIND = "bible-fall-jerusalem";
+  var MAP_KEYS = ["fj-fall-jerusalem", "fj-prophecy-fall-jerusalem", "fj-era6-fall-jerusalem"];
+
+  var LAYER_DEFS = [
+    {
+      key: "fj-prophecy-fall-jerusalem",
+      name: "Fall of Jerusalem & First Jewish–Roman War (AD 64–70)",
+      group: "bible-prophecy",
+      sub: "Matthew 24, Luke 21 & Revelation · AD 64–81",
+      color: "#ef4444"
+    },
+    {
+      key: "fj-era6-fall-jerusalem",
+      name: "Fall of Jerusalem & First Jewish–Roman War (AD 64–70)",
+      group: "bible-era-6",
+      sub: "Early Church & Revelation",
+      color: "#ef4444"
+    }
+  ];
+  var DESC = "Dated pins from Nero's persecution (July AD 64) to the Arch of Titus (AD 71–81). Every pin pairs What Scripture Said with What Happened (Historical Fulfillment) from Bruce Gore's lectures, naming Josephus, Tacitus, Eusebius and the Arch of Titus. Crimson Roman advances, emerald Christian escape routes, amber refugee inflow.";
+  var CREDIT = "Sources: Bruce Gore lectures; Josephus, Wars of the Jews; Tacitus, Histories; Eusebius, Church History 3.5.3. Zero outbound links.";
+
+  LAYER_DEFS.forEach(function (def) {
+    if (REG.layers.some(function (x) { return x.key === def.key; })) return;
+    REG.layers.push({ key: def.key, name: def.name, group: def.group, sub: def.sub, kind: KIND, color: def.color, count: 15, desc: DESC, credit: CREDIT });
+  });
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // ------------------------------------------------------------------ pins (chronological)
+  var PINS = [
+    {
+      id: "rome-fire", n: 1, short: "Rome — Great Fire & Nero's Persecution", lat: 41.8902, lon: 12.4922, labelOffset: [-16, -30], labelH: "RIGHT", labelV: "BOTTOM", color: "#ef4444",
+      name: "Rome — Great Fire & Nero's Persecution", date: "July AD 64",
+      place: "Rome, Italy · Circus of Nero & the Palatine",
+      sRef: "Revelation 6:9–11; 17:9–10; 2:10",
+      sQuote: "“I saw under the altar the souls of them that were slain for the word of God… and it was said unto them, that they should rest yet for a little season.” (Rev 6:9–11) · “Five are fallen, and one is, and the other is not yet come.” (Rev 17:10)",
+      sNote: "The fifth seal shows martyrs under the altar; Revelation 17 counts the Caesars, with Nero the sixth (“one is”).",
+      hText: "In July AD 64 the Great Fire destroyed about a third of Rome. Nero blamed the Christians, and in the summer of AD 64 an imperial persecution began that continued for about seven years. Nero (AD 54–68) was the sixth Caesar. Peter and Paul were executed in Rome in AD 66–67, and Christian leaders across the empire were imprisoned or exiled.",
+      witnesses: "Tacitus, Annals 15.44; Suetonius, Nero 16 & 38; Bruce Gore, “Historical Setting of the Book of Revelation”"
+    },
+    {
+      id: "patmos", n: 2, short: "Patmos — John's Exile & Apocalypse", lat: 37.3095, lon: 26.5475, color: "#a78bfa",
+      name: "Island of Patmos — John's Exile & the Apocalypse", date: "c. AD 65",
+      place: "Patmos, Aegean Sea · Roman prison island",
+      sRef: "Revelation 1:1, 9",
+      sQuote: "“The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass.” (Rev 1:1) · “I John… was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.” (Rev 1:9)",
+      sNote: "John writes from exile “for the word of God,” about things that “must shortly come to pass.”",
+      hText: "Patmos was a Roman prison island, “something like Alcatraz.” John was exiled there around the same time Peter and Paul were executed (AD 66–67), under the persecution Nero launched. Gore dates Revelation to about AD 65, written under Nero's persecution and describing the convulsion of both Jerusalem and Rome.",
+      witnesses: "Bruce Gore, “Historical Setting of the Book of Revelation”",
+      dating: [
+        ["Early date · c. AD 65 (Nero)", "Gore's working view, held by a robust body of scholars on internal and external evidence: Revelation was written under Nero's persecution, just before the Jewish War of AD 66–70."],
+        ["Late date · c. AD 95 (Domitian)", "Based largely on a somewhat ambiguous statement by Irenaeus (2nd century, Against Heresies), placing Revelation under a brief, severe persecution by Domitian."]
+      ]
+    },
+    {
+      id: "caesarea", n: 3, short: "Caesarea — Spark of Revolt", lat: 32.5000, lon: 34.8910, color: "#f97316",
+      name: "Caesarea Maritima — Spark of Revolt & Corrupt Procurators", date: "AD 64–66",
+      place: "Caesarea Maritima · Roman provincial capital of Judea",
+      sRef: "Matthew 24:6–7; Mark 13:7–8",
+      sQuote: "“And ye shall hear of wars and rumours of wars: see that ye be not troubled: for all these things must come to pass, but the end is not yet. For nation shall rise against nation, and kingdom against kingdom.” (Matt 24:6–7)",
+      sNote: "Jesus warned of rising wars and upheaval before the end of the Temple age.",
+      hText: "A string of corrupt Roman procurators (governors) pushed the Jewish people toward hostility with Rome, and Judea was deeply polarized between moderates and the militant Zealots. Gessius Florus, procurator AD 64–66, drove Israel to the boiling point. In the fall of AD 66 a few incidents in Caesarea spread to Jerusalem, and open revolt broke out.",
+      witnesses: "Josephus, Wars 2.14; Tacitus, Histories 5.9–10; Bruce Gore, “The Fall of Jerusalem and the Apocalypse”"
+    },
+    {
+      id: "florus", n: 4, short: "Temple Treasury — Florus's Raid", lat: 31.7775, lon: 35.2345, labelOffset: [-120, -70], labelH: "RIGHT", labelV: "BOTTOM", color: "#ef4444",
+      name: "Jerusalem Temple Treasury — Florus's Raid & 3,600 Slain", date: "May AD 66",
+      place: "Temple Mount, Jerusalem",
+      sRef: "Matthew 23:37–38; Luke 21:22; Matthew 24:15",
+      sQuote: "“Behold, your house is left unto you desolate.” (Matt 23:38) · “For these be the days of vengeance, that all things which are written may be fulfilled.” (Luke 21:22)",
+      sNote: "The Temple itself became the scene of sacrilege and bloodshed as the “days of vengeance” drew near.",
+      hText: "Florus plundered the Temple treasury, taking money from it, and in AD 66 gratuitously killed about 3,600 peaceful Jewish citizens, a reign of terror. His actions gave the Zealots growing support. The Jewish people drove the Roman garrison out of Jerusalem, and Herod Agrippa II, the seventh and last of the Herods, and Bernice were forced to flee to Rome, where they lived out their days.",
+      witnesses: "Tacitus (the Temple plunder, noted by Gore as coming from the Roman historian); Josephus, Wars 2.14–15; Bruce Gore"
+    },
+    {
+      id: "cestius", n: 5, short: "★ Jerusalem Surrounded — Cestius Gallus", lat: 31.7700, lon: 35.2230, labelOffset: [-130, -10], labelH: "RIGHT", labelV: "CENTER", color: "#dc2626", highlight: "Jerusalem Surrounded",
+      name: "Jerusalem Surrounded — Cestius Gallus's 6-Day Siege & Mysterious Withdrawal", date: "Oct–Nov AD 66",
+      place: "Jerusalem · Roman siege lines around the city",
+      sRef: "Luke 21:20–21; Matthew 24:15–16",
+      sQuote: "“And when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh. Then let them which are in Judaea flee to the mountains; and let them which are in the midst of it depart out.” (Luke 21:20–21)",
+      sNote: "Jesus gave the sign: Jerusalem surrounded by armies. Matthew 24:15–16 adds, “When ye therefore shall see the abomination of desolation… flee into the mountains.”",
+      hText: "Cestius Gallus, the Roman governor of Syria, marched south and put Jerusalem under siege. He had the city locked up tight and looked ready to starve it out. Then, after 6 days, for reasons that remain a historical mystery, he withdrew and his forces left with him. The Zealots took the withdrawal as divine intervention.",
+      witnesses: "Josephus, Wars 2.19; Eusebius, Church History 3.5.3; Bruce Gore"
+    },
+    {
+      id: "beth-horon", n: 6, short: "Beth-Horon — Defeat of Cestius", lat: 31.8760, lon: 35.1170, color: "#b91c1c",
+      name: "Beth-Horon — Zealot Ambush & Defeat of Cestius Gallus", date: "November AD 66",
+      place: "Pass of Beth-Horon, northwest of Jerusalem",
+      sRef: "Matthew 24:6, 15–16; Luke 21:20–22",
+      sQuote: "“Ye shall hear of wars and rumours of wars… but the end is not yet.” (Matt 24:6) · “Then let them which be in Judaea flee into the mountains.” (Matt 24:16)",
+      sNote: "The Zealot victory convinced Jerusalem that God would fight for Israel; the Christians read the same events as the warning to flee.",
+      hText: "The Zealots mustered forces, chased the retreating Romans, and won a conspicuous victory at the Battle of Beth-Horon, leaving several thousand Roman bodies in the pass. The moderates in Jerusalem were fully discredited and the militant Zealots took control, locking the city into revolt. This pause, while the Zealots pursued Gallus, opened the window for the Christians to escape.",
+      witnesses: "Josephus, Wars 2.19.8–9; Bruce Gore"
+    },
+    {
+      id: "escape", n: 7, short: "★ Christians Leaving Before Rome Returned", lat: 31.7860, lon: 35.2470, labelOffset: [130, 30], labelH: "LEFT", labelV: "CENTER", color: "#22c55e", highlight: "Christians Leaving Before Rome Returned",
+      name: "Christians Leaving Before Rome Returned — Flight from Jerusalem", date: "Nov AD 66 – AD 67",
+      place: "Jerusalem → Pella (Transjordan), Judean Wilderness & Idumea, Antioch (Syria), Egypt",
+      sRef: "Luke 21:20–21; Matthew 24:16–20; Revelation 18:4; Luke 23:28–30",
+      sQuote: "“When ye shall see Jerusalem compassed with armies… then let them which are in Judaea flee to the mountains.” (Luke 21:20–21) · “Pray ye that your flight be not in the winter, neither on the sabbath day.” (Matt 24:20) · “Come out of her, my people, that ye be not partakers of her sins.” (Rev 18:4)",
+      sNote: "Jesus told His followers to flee the moment they saw Jerusalem surrounded. The command seemed impossible until the besieging army unexpectedly left.",
+      hText: "The Christians in Jerusalem remembered Jesus' words from the Olivet Discourse. They saw Jerusalem surrounded by armies, and then, for no apparent reason, the armies left. Every last one of them left town before Rome returned under Vespasian and Titus. Many went north toward Syria and Antioch, most went south into the Judean Wilderness and Idumea, some went into Egypt, and the church settled at Pella across the Jordan. At the same time, thousands of Jewish refugees fled into Jerusalem, believing it would be safe. The Christians escaped the horrific savagery unleashed on Jerusalem over the next several years.",
+      witnesses: "Eusebius, Church History 3.5.3; Bruce Gore (both lectures)"
+    },
+    {
+      id: "signs", n: 8, short: "★ Sign of the Son of Man in the Sky", lat: 31.7805, lon: 35.2420, labelOffset: [130, -20], labelH: "LEFT", labelV: "CENTER", color: "#facc15", highlight: "Sign of the Son of Man in the Sky",
+      name: "Heavenly Signs & the Sign of the Son of Man in the Sky", date: "AD 66 – spring AD 70",
+      place: "Sky over Jerusalem & Herod's Temple",
+      sRef: "Matthew 24:29–30; Luke 21:11, 25–27",
+      sQuote: "“And there shall be… fearful sights and great signs shall there be from heaven.” (Luke 21:11) · “And there shall be signs in the sun, and in the moon, and in the stars… And then shall appear the sign of the Son of man in heaven: and then shall all the tribes of the earth mourn, and they shall see the Son of man coming in the clouds of heaven with power and great glory.” (Luke 21:25–27; cf. Matt 24:29–30)",
+      sNote: "Jesus foretold fearful sights and great signs from heaven, and the sign of the Son of man appearing in heaven.",
+      hText: "Josephus and Tacitus both record wonders seen over Jerusalem before its fall: a star resembling a sword stood over the city and a comet continued for a year; at Passover a great light shone around the altar and the Temple at night so that it seemed bright day; the massive brass eastern gate of the inner Temple, which took twenty men to shut, opened of its own accord; before sunset, chariots and armed troops were seen running through the clouds around the cities; and at Pentecost the priests heard a voice in the Temple saying, “Let us remove hence.” Tacitus likewise records armies seen battling in the sky.",
+      witnesses: "Josephus, Wars of the Jews 6.5.3; Tacitus, Histories 5.13"
+    },
+    {
+      id: "galilee", n: 9, short: "Galilee — Vespasian's 60,000 Troops", lat: 32.8200, lon: 35.5900, color: "#ef4444",
+      name: "Galilee & Sea of Galilee — Vespasian's 60,000-Troop Campaign", date: "AD 67–68",
+      place: "Galilee, Sea of Galilee & the Jordan River",
+      sRef: "Revelation 8:8–9; 6:4; Luke 21:23–24",
+      sQuote: "“And the second angel sounded, and as it were a great mountain burning with fire was cast into the sea: and the third part of the sea became blood; And the third part of the creatures which were in the sea… died.” (Rev 8:8–9) · “There shall be… great distress in the land, and wrath upon this people.” (Luke 21:23)",
+      sNote: "Revelation's images of blood in the waters match the eyewitness descriptions of the Galilee slaughter.",
+      hText: "Nero summoned Vespasian, the most competent general in the Roman world, who mustered about 60,000 elite, disciplined troops. Starting in Galilee in AD 67, he worked systematically south toward Jerusalem, crushing each town in a scorched-earth bloodbath. Josephus describes bloated bodies floating on the Sea of Galilee and blood flowing down the Jordan River. Thousands of Jewish people fled ahead of him into Jerusalem, which became bloated and overpopulated.",
+      witnesses: "Josephus, Wars 3.10.9 (Sea of Galilee); Bruce Gore"
+    },
+    {
+      id: "wars-rumors", n: 10, short: "★ Rome — Wars & Rumors of Wars", lat: 41.9020, lon: 12.4790, labelOffset: [0, -58], labelH: "CENTER", labelV: "BOTTOM", color: "#f97316", highlight: "Wars & Rumors of Wars",
+      name: "Rome — Wars & Rumors of Wars: Year of Four Emperors", date: "June AD 68 – Dec AD 69",
+      place: "Rome, Italy · imperial capital",
+      sRef: "Matthew 24:6–7; Mark 13:7–8; Luke 21:9–10; Revelation 6:3–4; 17:10",
+      sQuote: "“And ye shall hear of wars and rumours of wars… For nation shall rise against nation, and kingdom against kingdom.” (Matt 24:6–7) · “The other is not yet come; and when he cometh, he must continue a short space.” (Rev 17:10)",
+      sNote: "Jesus said wars and rumors of wars would come, but “the end is not yet.”",
+      hText: "Nero was forced to commit suicide in AD 68, interrupting Vespasian's campaign. Then came the Year of Four Emperors: Galba (less than two months, assassinated), Otho (Jan 15 – Apr 16, AD 69), Vitellius (April – December AD 69), and Vespasian, who became emperor on December 22, AD 69. Rome was convulsing just as Jerusalem was. Tacitus acknowledged that he did not think Rome would survive. As Jesus said, there were wars and rumors of wars, a tumultuous time of upheaval.",
+      witnesses: "Tacitus, Histories 1.2; Suetonius; Bruce Gore"
+    },
+    {
+      id: "siege", n: 11, short: "Jerusalem — Titus's 5-Month Siege", lat: 31.7720, lon: 35.2290, labelOffset: [-130, 40], labelH: "RIGHT", labelV: "CENTER", color: "#dc2626",
+      name: "Jerusalem Walls — Titus's 5-Month Siege Begins", date: "April AD 70",
+      place: "Jerusalem · Titus's siege ring & embankments",
+      sRef: "Luke 19:43–44; Revelation 9:5, 10",
+      sQuote: "“For the days shall come upon thee, that thine enemies shall cast a trench about thee, and compass thee round, and keep thee in on every side.” (Luke 19:43) · “Their torment was as the torment of a scorpion… and their power was to hurt men five months.” (Rev 9:5, 10)",
+      sNote: "Jesus foretold Jerusalem compassed on every side with siege works; Revelation highlights a five-month period.",
+      hText: "Vespasian left his son Titus to finish the war, but took the best troops with him to Rome, so Titus hired mercenaries. Titus laid siege to Jerusalem in April AD 70, the second time the city was completely besieged. Jerusalem fell only five months later, a period Revelation makes prominent mention of.",
+      witnesses: "Josephus, Wars 5.1–2; Bruce Gore"
+    },
+    {
+      id: "famine", n: 12, short: "★ Famine & Worst Tribulation", lat: 31.7660, lon: 35.2380, labelOffset: [0, 80], labelH: "CENTER", labelV: "TOP", color: "#991b1b", highlight: "Worst Tribulation Ever & Famine",
+      name: "Famine, the Worst Tribulation Ever & Siege Cannibalism", date: "April – August AD 70",
+      place: "Inside the besieged walls of Jerusalem",
+      sRef: "Matthew 24:7, 21; Deuteronomy 28:53–57; Luke 23:28–30; Revelation 6:5–8",
+      sQuote: "“There shall be famines, and pestilences, and earthquakes, in divers places.” (Matt 24:7) · “For then shall be great tribulation, such as was not since the beginning of the world to this time, no, nor ever shall be.” (Matt 24:21) · “Thou shalt eat the fruit of thine own body, the flesh of thy sons and of thy daughters… in the siege.” (Deut 28:53) · “Daughters of Jerusalem, weep not for me, but weep for yourselves, and for your children.” (Luke 23:28)",
+      sNote: "Jesus foretold famine and a tribulation greater than any before or after; Moses foretold parents eating their own children in the siege.",
+      hText: "Jerusalem was heavily provisioned and could have survived a siege for several years. But during the internal civil war the Zealot factions burned the stored food to force a violent response, turning years of provisions into a crisis overnight. The famine became unspeakable, with well-documented cannibalism, including parents eating their children. Josephus, an eyewitness, gives an extensive account, including Mary of Bethezuba, and calls Jerusalem's suffering unmatched. Josephus counts about 1.1 million dead and 97,000 taken captive.",
+      witnesses: "Josephus, Wars 5.1.4 (food burned), 5.10 & 6.3.4 (Mary of Bethezuba), 6.9.3 (death toll); Bruce Gore"
+    },
+    {
+      id: "temple", n: 13, short: "Herod's Temple Burned", lat: 31.7786, lon: 35.2362, labelOffset: [120, -70], labelH: "LEFT", labelV: "BOTTOM", color: "#f59e0b",
+      name: "Herod's Temple — Walls Breached & Temple Burned", date: "August AD 70",
+      place: "Temple Mount, Jerusalem",
+      sRef: "Matthew 24:1–2; Luke 19:44; Luke 21:6; Daniel 9:26; Matthew 23:38",
+      sQuote: "“See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down.” (Matt 24:2) · “And shall lay thee even with the ground, and thy children within thee.” (Luke 19:44) · “The people of the prince that shall come shall destroy the city and the sanctuary.” (Dan 9:26)",
+      sNote: "Jesus foretold that not one stone of the Temple would be left upon another.",
+      hText: "In August AD 70 the walls were breached. The mercenaries with Titus went wild looting, burning and pillaging, and Herod's Temple was set on fire and fully destroyed, fulfilling Jesus' words that not one stone would be left upon another and “your house is left unto you desolate.” Titus was very upset; he had wanted to preserve the Temple as one of the most magnificent structures of the ancient world. It was the paradigm-changing moment when the Old Covenant era and temple-centric worship came to a definitive end, and the Temple has never been rebuilt.",
+      witnesses: "Josephus, Wars 6.4; Bruce Gore"
+    },
+    {
+      id: "captives", n: 14, short: "Led Away Captive", lat: 31.7050, lon: 35.2030, color: "#fbbf24",
+      name: "Led Away Captive — Survivors Enslaved & Scattered", date: "September AD 70",
+      place: "Judea → slave markets, Egypt, arenas & Rome",
+      sRef: "Luke 21:24; Deuteronomy 28:64, 68",
+      sQuote: "“And they shall fall by the edge of the sword, and shall be led away captive into all nations: and Jerusalem shall be trodden down of the Gentiles.” (Luke 21:24)",
+      sNote: "Jesus foretold the survivors being led away captive into all nations.",
+      hText: "After the city fell in late August AD 70, the survivors were sorted: those fit for labor were enslaved, many sent to the mines of Egypt or to die in arenas, and the finest youths were reserved for Titus's triumph in Rome. Josephus counts 97,000 captives. Jerusalem was left trodden down and occupied by the Romans.",
+      witnesses: "Josephus, Wars 6.9.2–3; Luke 21:24"
+    },
+    {
+      id: "arch", n: 15, short: "Rome — Arch of Titus", lat: 41.8905, lon: 12.4885, labelOffset: [0, 30], labelH: "CENTER", labelV: "TOP", color: "#f3c969",
+      name: "Rome — Arch of Titus & Spoils of the Temple", date: "AD 71 triumph · Arch dedicated c. AD 81",
+      place: "Via Sacra, Roman Forum, Rome",
+      sRef: "Luke 21:24; Revelation 18:9–19; Daniel 9:26",
+      sQuote: "“Jerusalem shall be trodden down of the Gentiles, until the times of the Gentiles be fulfilled.” (Luke 21:24) · “The kings of the earth… shall bewail her, and lament for her, when they shall see the smoke of her burning.” (Rev 18:9)",
+      sNote: "The Temple's treasures were carried off to Rome, where they are still carved in stone.",
+      hText: "Titus celebrated his triumph in AD 71. The Arch of Titus, built for his triumph, still shows the artifacts taken from the Temple: the seven-branched lampstand (menorah) and the table of showbread. Other artifacts were taken to Rome and many were melted down. Tacitus tells us Titus did not view this as a great victory; he felt the catastrophe was so horrific that it must have been the judgment of the Jewish God.",
+      witnesses: "Arch of Titus (Rome); Tacitus; Josephus, Wars 7.5; Bruce Gore"
+    }
+  ];
+  var pinById = {};
+  PINS.forEach(function (p) { pinById[p.id] = p; });
+
+  // ------------------------------------------------------------------ routes
+  // kind: roman (crimson), christian (emerald), refugee (amber)
+  var ROUTES = [
+    { id: "cestius-advance", kind: "roman", stage: "cestius", date: "Oct AD 66", label: "Cestius Gallus: Antioch → Jerusalem (Oct AD 66)",
+      path: [[36.20, 36.16], [35.30, 35.95], [34.60, 35.60], [33.90, 35.50], [32.92, 35.08], [32.50, 34.89], [32.05, 34.95], [31.90, 35.05], [31.80, 35.18]] },
+    { id: "cestius-retreat", kind: "roman", stage: "beth-horon", date: "Nov AD 66", label: "Roman retreat: Jerusalem → Beth-Horon (Nov AD 66)",
+      path: [[31.79, 35.21], [31.83, 35.17], [31.876, 35.117], [31.95, 35.05]] },
+    { id: "vespasian", kind: "roman", stage: "galilee", date: "AD 67–68", label: "Vespasian: 60,000 troops sweep south from Galilee (AD 67–68)",
+      path: [[33.27, 35.20], [32.95, 35.30], [32.88, 35.50], [32.80, 35.59], [32.70, 35.57], [32.45, 35.45], [32.28, 35.20], [32.10, 35.25]] },
+    { id: "titus", kind: "roman", stage: "siege", date: "April AD 70", label: "Titus: advance & siege of Jerusalem (April AD 70)",
+      path: [[32.50, 34.89], [32.20, 34.95], [31.95, 35.05], [31.83, 35.15], [31.79, 35.20]] },
+    { id: "spoils", kind: "roman", stage: "arch", date: "AD 70–71", label: "Temple spoils: Jerusalem → Caesarea → Rome (AD 70–71)", sea: true,
+      path: [[31.778, 35.235], [32.05, 34.95], [32.50, 34.89], [33.50, 32.50], [35.00, 27.00], [36.50, 22.00], [37.50, 15.50], [41.89, 12.49]] },
+    { id: "esc-pella", kind: "christian", stage: "escape", date: "Nov AD 66", label: "Christians → Pella, Transjordan (Nov AD 66)",
+      path: [[31.778, 35.235], [31.95, 35.45], [32.20, 35.55], [32.45, 35.615]] },
+    { id: "esc-idumea", kind: "christian", stage: "escape", date: "Nov AD 66", label: "Christians → Judean Wilderness & Idumea (Nov AD 66)",
+      path: [[31.778, 35.235], [31.70, 35.30], [31.60, 35.25], [31.52, 35.11]] },
+    { id: "esc-antioch", kind: "christian", stage: "escape", date: "Nov AD 66 – AD 67", label: "Christians → Antioch, Syria (Nov AD 66 – AD 67)",
+      path: [[31.778, 35.235], [32.28, 35.19], [32.80, 35.00], [33.27, 35.20], [34.60, 35.60], [35.30, 35.95], [36.20, 36.16]] },
+    { id: "esc-egypt", kind: "christian", stage: "escape", date: "Nov AD 66 – AD 67", label: "Christians → Egypt (Nov AD 66 – AD 67)",
+      path: [[31.778, 35.235], [31.53, 34.85], [31.28, 34.25], [31.05, 33.40], [31.04, 32.30], [31.20, 29.92]] },
+    { id: "ref-galilee", kind: "refugee", stage: "galilee", date: "AD 67", label: "Jewish refugees: Galilee → Jerusalem (AD 67)",
+      path: [[32.90, 35.40], [32.60, 35.35], [32.28, 35.25], [32.00, 35.27], [31.80, 35.24]] },
+    { id: "ref-judea", kind: "refugee", stage: "galilee", date: "AD 67–68", label: "Jewish refugees: Judean towns → Jerusalem (AD 67–68)",
+      path: [[31.53, 35.10], [31.62, 35.15], [31.70, 35.20], [31.76, 35.23]] },
+    { id: "ref-coast", kind: "refugee", stage: "galilee", date: "AD 67–68", label: "Jewish refugees: coastal plain → Jerusalem (AD 67–68)",
+      path: [[31.95, 34.80], [31.87, 35.00], [31.80, 35.15], [31.775, 35.22]] }
+  ];
+  var ROUTE_COLORS = { roman: "#ef4444", christian: "#22c55e", refugee: "#f59e0b" };
+
+  var SIEGE_RINGS = [
+    { id: "ring-cestius", stage: "cestius", lat: 31.7767, lon: 35.2345, r: 1500, date: "Oct–Nov AD 66", label: "Jerusalem compassed with armies · Cestius Gallus (Oct–Nov AD 66)" },
+    { id: "ring-titus", stage: "siege", lat: 31.7767, lon: 35.2345, r: 1900, date: "April–Aug AD 70", label: "Titus's siege ring & embankments (April–Aug AD 70)" }
+  ];
+
+  // ------------------------------------------------------------------ card HTML
+  function cardHtml(p, opts) {
+    opts = opts || {};
+    var out = [];
+    out.push('<div class="fj-card' + (p.highlight ? " is-highlight" : "") + '">');
+    out.push('<div class="fj-top"><span class="fj-step">Stage ' + p.n + ' of ' + PINS.length + '</span><span class="fj-date">' + esc(p.date) + '</span></div>');
+    if (p.highlight && opts.badge !== false) out.push('<div class="fj-highlight-badge">&#9733; Highlight: ' + esc(p.highlight) + '</div>');
+    out.push('<div class="fj-place">' + esc(p.place) + '</div>');
+    out.push('<div class="fj-compare">');
+    out.push('<div class="fj-box fj-scripture"><div class="fj-box-title">&#128220; What Scripture Said</div><div class="fj-ref">' + esc(p.sRef) + '</div><div class="fj-quote">' + esc(p.sQuote) + '</div>' + (p.sNote ? '<div class="fj-note">' + esc(p.sNote) + '</div>' : "") + '</div>');
+    out.push('<div class="fj-box fj-history"><div class="fj-box-title">&#127963; What Happened (Historical Fulfillment)</div><div class="fj-hdate">' + esc(p.date) + '</div><div class="fj-htext">' + esc(p.hText) + '</div><div class="fj-wit"><b>Witnesses:</b> ' + esc(p.witnesses) + '</div></div>');
+    out.push('</div>');
+    if (p.dating) {
+      out.push('<div class="fj-dating"><div class="fj-dating-title">Dating of Revelation — two views</div><div class="fj-dating-grid">' +
+        p.dating.map(function (d) { return '<div class="fj-dating-box"><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>'; }).join("") + '</div></div>');
+    }
+    if (opts.nav !== false) {
+      out.push('<div class="fj-nav">' + PINS.map(function (q) {
+        return '<button type="button" class="fj-nav-btn' + (q.id === p.id ? " is-current" : "") + (q.highlight ? " is-hl" : "") + '" data-fj-jump="' + q.id + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
+      }).join("") + '</div>');
+    }
+    out.push('<div class="fj-legend"><span><i style="background:#ef4444"></i>Roman advances</span><span><i style="background:#22c55e"></i>Christian escape routes</span><span><i style="background:#f59e0b"></i>Refugees into Jerusalem</span></div>');
+    out.push('<span class="fj-credit">' + esc(CREDIT) + '</span>');
+    out.push('</div>');
+    return out.join("");
+  }
+
+
+  function ensureMinButton() {
+    var card = document.getElementById("selected");
+    if (!card || card.querySelector(".fj-pin-min")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "fj-pin-min";
+    b.title = "Minimize";
+    b.setAttribute("aria-label", "Minimize");
+    b.innerHTML = "&minus;";
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var min = card.classList.toggle("fj-pin-minimized");
+      b.innerHTML = min ? "+" : "&minus;";
+      b.title = min ? "Restore" : "Minimize";
+      b.setAttribute("aria-label", min ? "Restore" : "Minimize");
+    });
+    var fs = card.querySelector(".gsa-fs-btn");
+    var close = card.querySelector("#selected-close");
+    if (fs) card.insertBefore(b, fs);
+    else if (close) card.insertBefore(b, close);
+    else card.appendChild(b);
+  }
+
+  // ------------------------------------------------------------------ map layer
+  var viewerRef = null;
+  var entsByKey = {};
+  var activeKeys = {};
+
+  function viewer() {
+    if (viewerRef && !viewerRef.isDestroyed()) return viewerRef;
+    if (root.viewer && typeof root.viewer.isDestroyed === "function") return root.viewer;
+    return null;
+  }
+
+  function addEnt(key, opts) {
+    var v = viewer();
+    if (!v || !root.Cesium) return null;
+    var e = v.entities.add(opts);
+    (entsByKey[key] = entsByKey[key] || []).push(e);
+    return e;
+  }
+
+  function drawPin(key, p) {
+    var Cesium = root.Cesium;
+    var item = { lat: p.lat, lon: p.lon, name: p.name + " · " + p.date, fjId: p.id, xlKey: key, xl: true, layer: "xl:" + key, kind: "Fall of Jerusalem & First Jewish–Roman War (AD 64–70)" };
+    var col = Cesium.Color.fromCssColorString(p.color);
+    var e = addEnt(key, {
+      name: item.name,
+      position: Cesium.Cartesian3.fromDegrees(p.lon, p.lat),
+      point: { pixelSize: p.highlight ? 16 : 12, color: col, outlineColor: p.highlight ? Cesium.Color.fromCssColorString("#fde68a") : Cesium.Color.WHITE, outlineWidth: p.highlight ? 3 : 2, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      label: {
+        text: p.n + ". " + (p.short || p.name) + " (" + p.date + ")",
+        font: (p.highlight ? "bold 12px" : "600 11px") + " system-ui, sans-serif",
+        fillColor: p.highlight ? Cesium.Color.fromCssColorString("#fde68a") : Cesium.Color.WHITE,
+        outlineColor: Cesium.Color.BLACK, outlineWidth: 3, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 1.3e6),
+        pixelOffset: new Cesium.Cartesian2(p.labelOffset ? p.labelOffset[0] : 0, p.labelOffset ? p.labelOffset[1] : -18),
+        horizontalOrigin: Cesium.HorizontalOrigin[p.labelH || "CENTER"],
+        verticalOrigin: Cesium.VerticalOrigin[p.labelV || "BOTTOM"],
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        scaleByDistance: new Cesium.NearFarScalar(2.0e5, 1.0, 6.0e6, 0.7)
+      }
+    });
+    if (e) e._xl = item;
+    var numE = addEnt(key, {
+      position: Cesium.Cartesian3.fromDegrees(p.lon, p.lat),
+      label: { text: String(p.n), font: "bold 12px system-ui, sans-serif", fillColor: Cesium.Color.WHITE, outlineColor: Cesium.Color.BLACK, outlineWidth: 3, style: Cesium.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new Cesium.Cartesian2(0, -12), verticalOrigin: Cesium.VerticalOrigin.BOTTOM, disableDepthTestDistance: Number.POSITIVE_INFINITY, distanceDisplayCondition: new Cesium.DistanceDisplayCondition(1.3e6, 4.0e7) }
+    });
+
+    if (e && e.label) e._xlLabel = true;
+    return item;
+  }
+
+  function drawRoute(key, r, upTo) {
+    var Cesium = root.Cesium;
+    var pts = r.path;
+    if (upTo != null && upTo < 1) pts = slicePath(r.path, upTo);
+    if (pts.length < 2) return;
+    var flat = [];
+    pts.forEach(function (pt) { flat.push(pt[1], pt[0]); });
+    var col = Cesium.Color.fromCssColorString(ROUTE_COLORS[r.kind]).withAlpha(0.92);
+    addEnt(key, {
+      name: r.label,
+      polyline: {
+        positions: Cesium.Cartesian3.fromDegreesArray(flat),
+        width: r.kind === "roman" ? 7 : 6,
+        clampToGround: true,
+        material: r.sea ? new Cesium.PolylineDashMaterialProperty({ color: col, dashLength: 16 }) : new Cesium.PolylineArrowMaterialProperty(col)
+      }
+    });
+  }
+
+  function slicePath(path, f) {
+    // return path up to fraction f of its total length
+    var seg = [], total = 0, i;
+    for (i = 1; i < path.length; i++) { var d = dist(path[i - 1], path[i]); seg.push(d); total += d; }
+    var target = total * Math.max(0, Math.min(1, f));
+    var out = [path[0]], acc = 0;
+    for (i = 1; i < path.length; i++) {
+      if (acc + seg[i - 1] <= target) { out.push(path[i]); acc += seg[i - 1]; }
+      else {
+        var k = seg[i - 1] ? (target - acc) / seg[i - 1] : 0;
+        out.push([path[i - 1][0] + (path[i][0] - path[i - 1][0]) * k, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * k]);
+        break;
+      }
+    }
+    return out;
+  }
+  function dist(a, b) { var dy = a[0] - b[0], dx = (a[1] - b[1]) * Math.cos(a[0] * Math.PI / 180); return Math.sqrt(dx * dx + dy * dy); }
+
+  function drawRing(key, ring) {
+    var Cesium = root.Cesium;
+    addEnt(key, {
+      name: ring.label,
+      position: Cesium.Cartesian3.fromDegrees(ring.lon, ring.lat),
+      ellipse: {
+        semiMajorAxis: ring.r, semiMinorAxis: ring.r,
+        material: Cesium.Color.fromCssColorString("#ef4444").withAlpha(0.12),
+        outline: true, outlineColor: Cesium.Color.fromCssColorString("#ef4444"), outlineWidth: 3, height: 0
+      }
+    });
+  }
+
+  function clearKey(key) {
+    var list = entsByKey[key] || [];
+    var v = viewer();
+    list.forEach(function (e) { if (v) { try { v.entities.remove(e); } catch (_) {} } });
+    delete entsByKey[key];
+  }
+
+  function flyOverview() {
+    var v = viewer();
+    if (!v || !root.Cesium || root.__gsaTimelineStepping) return;
+    try {
+      v.camera.cancelFlight();
+      v.camera.flyTo({
+        destination: root.Cesium.Cartesian3.fromDegrees(25.0, 33.6, 3600000),
+        orientation: { heading: 0, pitch: root.Cesium.Math.toRadians(-88), roll: 0 },
+        duration: 1.4
+      });
+    } catch (_) {}
+  }
+
+  function openPin(id) {
+    var p = pinById[id];
+    if (!p) return;
+    var card = document.getElementById("selected");
+    var body = document.getElementById("selected-body");
+    if (card && body) {
+      ensureMinButton();
+      card.classList.remove("fj-pin-minimized");
+      body.innerHTML = "<strong>" + esc(p.name) + " · " + esc(p.date) + "</strong>" + cardHtml(p);
+      card.hidden = false;
+      card.classList.add("is-open");
+    }
+    var v = viewer();
+    if (v && root.Cesium) {
+      var jerusalem = p.lon > 34 && p.lon < 36 && p.lat > 31 && p.lat < 32.2;
+      v.camera.flyTo({
+        destination: root.Cesium.Cartesian3.fromDegrees(p.lon + (jerusalem ? 0.004 : 0), p.lat - (jerusalem ? 0.004 : 0.3), jerusalem ? 9000 : 500000),
+        orientation: { heading: 0, pitch: root.Cesium.Math.toRadians(-88), roll: 0 },
+        duration: 0.9
+      });
+    }
+  }
+
+  var clicksBound = false;
+  function bindClicks() {
+    if (clicksBound) return;
+    clicksBound = true;
+    document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("[data-fj-jump]") : null;
+      if (!b) return;
+      ev.preventDefault();
+      openPin(b.getAttribute("data-fj-jump"));
+    });
+  }
+
+  var loader = {
+    add: function (Lr, s, api) {
+      viewerRef = api && typeof api.viewer === "function" ? api.viewer() : root.viewer;
+      bindClicks();
+      activeKeys[Lr.key] = true;
+      clearKey(Lr.key);
+      PINS.forEach(function (p) { drawPin(Lr.key, p); });
+      ROUTES.forEach(function (r) { drawRoute(Lr.key, r); });
+      SIEGE_RINGS.forEach(function (r) { drawRing(Lr.key, r); });
+      s.count = PINS.length;
+      flyOverview();
+      var v = viewer();
+      if (v && v.scene.requestRender) v.scene.requestRender();
+      return { fj: true, count: PINS.length };
+    },
+    remove: function (Lr, s, api) {
+      delete activeKeys[Lr.key];
+      clearKey(Lr.key);
+      if (api && api.removePins) { try { api.removePins(Lr); } catch (_) {} }
+      var v = viewer();
+      if (v && v.scene.requestRender) v.scene.requestRender();
+    },
+    popupHtml: function (item) {
+      var p = pinById[item.fjId];
+      return p ? cardHtml(p) : "";
+    }
+  };
+
+  var registered = false;
+  function register() {
+    if (registered || !root.GsaExtraLayers || !root.GsaExtraLayers.register) return;
+    root.GsaExtraLayers.register(KIND, loader);
+    registered = true;
+  }
+  register();
+  document.addEventListener("DOMContentLoaded", register);
+
+  root.GsaBibleFallJerusalem = {
+    pins: PINS, routes: ROUTES, rings: SIEGE_RINGS, pinById: pinById,
+    cardHtml: cardHtml, slicePath: slicePath, routeColors: ROUTE_COLORS, mapKeys: MAP_KEYS,
+    credit: CREDIT, esc: esc, openPin: openPin
+  };
+})(window);
