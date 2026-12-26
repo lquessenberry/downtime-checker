@@ -23,6 +23,8 @@ function parseArgs(argv) {
     shas: [],
     fetch: false,
     skipCron: false,
+    skipScreenshots: false,
+    screenshotLimit: 25,
     dryRun: false,
     json: false,
   };
@@ -38,6 +40,8 @@ function parseArgs(argv) {
     else if (a === '--batch-size') o.batchSize = Number(argv[++i]);
     else if (a === '--fetch') o.fetch = true;
     else if (a === '--skip-cron') o.skipCron = true;
+    else if (a === '--skip-screenshots') o.skipScreenshots = true;
+    else if (a === '--screenshot-limit') o.screenshotLimit = Number(argv[++i]) || 25;
     else if (a === '--dry-run') o.dryRun = true;
     else if (a === '--json') o.json = true;
   }
@@ -122,6 +126,30 @@ async function main() {
     }
     if (!args.skipCron) {
       summary.cron = await signedPost(cmsUrl + '/api/digest/cron', secret, { source: 'reconcile-digests.mjs' });
+    }
+    if (!args.skipScreenshots) {
+      try {
+        const scriptDir = new URL('.', import.meta.url).pathname;
+        const manifestOut = '/tmp/gs-wiki-manifest-' + Date.now() + '.json';
+        execFileSync('node', [
+          scriptDir + 'export-wiki-manifest.mjs',
+          '--cms-url', cmsUrl,
+          '--secret-file', secretFile,
+          '--out', manifestOut,
+        ], { stdio: 'inherit', env: { ...process.env, FEATURE_DROP_INGEST_SECRET: secret } });
+        const capOut = execFileSync('node', [
+          scriptDir + 'capture-wiki-screenshots.mjs',
+          '--manifest', manifestOut,
+          '--cms-url', cmsUrl,
+          '--secret-file', secretFile,
+          '--retry-failed',
+          '--concurrency', '1',
+          '--limit', String(args.screenshotLimit || 25),
+        ], { encoding: 'utf8', env: { ...process.env, FEATURE_DROP_INGEST_SECRET: secret } });
+        summary.screenshots = capOut.trim().split(/\r?\n/).slice(-3);
+      } catch (e) {
+        summary.screenshots_error = String(e.message || e).slice(0, 300);
+      }
     }
   }
 

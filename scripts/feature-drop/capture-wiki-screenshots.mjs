@@ -48,7 +48,7 @@ function parseArgs(argv) {
     retryFailed: false,
     force: false,
     cmsUrl: '',
-    secretFile: '/data/private/feature-drop-ingest.secret',
+    secretFile: process.env.FEATURE_DROP_INGEST_SECRET_FILE || '/workspace/feature-drop-signals/.ingest-secret',
     uploadOnly: false,
     uploadDelayMs: 600,
     waitMs: 9000,
@@ -219,15 +219,58 @@ async function captureOne(browser, entry, args) {
     await page.waitForTimeout(3500);
 
     const urlObj = new URL(entry.capture_url);
+    const hasCoords = urlObj.searchParams.has('lat') && urlObj.searchParams.has('lon');
+    const isFlat = urlObj.searchParams.get('flat') === '1';
     const onParam = urlObj.searchParams.get('on') || '';
     const requestedLayers = onParam ? onParam.split(',').map((x) => x.trim()).filter(Boolean) : [];
     const extraKeys = requestedLayers.filter((k) => k.startsWith('x:')).map((k) => k.slice(2));
     const builtinKeys = requestedLayers.filter((k) => !k.includes(':'));
 
-    const diag = await page.evaluate(async ({ extraKeys, builtinKeys, captureMode, toggleKey }) => {
+    const diag = await page.evaluate(async ({ extraKeys, builtinKeys, captureMode, toggleKey, hasCoords, isFlat }) => {
       const notes = [];
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const X = window.GsaExtraLayers;
+
+      // Close first-launch "Choose your first view" drawer if open (unless sim/sdr needs panel).
+      if (captureMode !== 'sim_toggle' && captureMode !== 'sdr_toggle') {
+        const closeBtns = [...document.querySelectorAll('button[aria-label*="Close" i], .first-view-close, .drawer-close')];
+        for (const b of closeBtns) {
+          const rect = b.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0 && rect.left < 420 && rect.top < 200) {
+            b.click();
+            notes.push('close_first_launch');
+            await sleep(250);
+            break;
+          }
+        }
+        // Fallback: click the × button next to "Choose your first view" heading.
+        if (!notes.includes('close_first_launch')) {
+          const hdr = [...document.querySelectorAll('h1,h2,h3,div,span')].find((el) => /choose your first view/i.test((el.textContent || '').trim()) && (el.textContent || '').length < 40);
+          if (hdr) {
+            const p = hdr.closest('section,aside,div');
+            const xBtn = p && [...p.querySelectorAll('button')].find((b) => /^×|✕|x$/i.test((b.textContent || '').trim()));
+            if (xBtn) { xBtn.click(); notes.push('close_first_launch_x'); await sleep(250); }
+          }
+        }
+      }
+
+      // If no explicit lat/lon camera is requested (and not flat map), zoom out to a clean global view.
+      if (!hasCoords && !isFlat) {
+        const globalBtn = [...document.querySelectorAll('button')].find((b) => (b.textContent || '').trim() === 'Global');
+        if (globalBtn && globalBtn.getBoundingClientRect().width > 0) {
+          globalBtn.click();
+          notes.push('clicked_global');
+          await sleep(600);
+        } else {
+          try {
+            const viewer = window.GsaLiveCams && typeof window.GsaLiveCams.viewer === 'function' ? window.GsaLiveCams.viewer() : null;
+            if (viewer && window.Cesium) {
+              viewer.camera.setView({ destination: window.Cesium.Cartesian3.fromDegrees(-25, 22, 18500000) });
+              notes.push('zoomed_global_cam');
+            }
+          } catch {}
+        }
+      }
 
       if (extraKeys.length && X && typeof X.setOn === 'function') {
         for (const k of extraKeys) {
@@ -293,7 +336,7 @@ async function captureOne(browser, entry, args) {
         notes,
         title: document.title,
       };
-    }, { extraKeys, builtinKeys, captureMode: entry.capture_mode, toggleKey: entry.toggle_key || '' });
+    }, { extraKeys, builtinKeys, captureMode: entry.capture_mode, toggleKey: entry.toggle_key || '', hasCoords, isFlat });
 
     await page.waitForTimeout(args.waitMs);
 
