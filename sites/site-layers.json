@@ -599,6 +599,11 @@
       "group": "bible-era-7",
       "name": "Modern Church, Bible Translation & Israel (AD 1900–Present)",
       "attrs": "data-xl-toggle=bch-modern-church data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-7",
+      "name": "Women of God Who Shaped History (AD 326–1940)",
+      "attrs": "data-xl-toggle=bwg-women-of-god data-xl-sub=Church History"
     }
   ],
   "globalbigfootsightings": [

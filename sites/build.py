@@ -317,6 +317,7 @@ def build_layers(site, layers):
         add_bible_church_history(site, dest)
         add_bible_revelation_context(site, dest)
         add_bible_american_missions(site, dest)
+        add_bible_women_of_god(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -1007,6 +1008,24 @@ def add_bible_american_missions(site, dest):
          '  <script src="/bible-american-missions.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible american missions script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-american-missions.css?v=%s" />\n</head>' % v, "bible american missions css"),
+    ])
+
+
+BIBLE_WOMEN_OF_GOD_DIR = os.path.join(OUT, "bible-women-of-god")
+
+
+def add_bible_women_of_god(site, dest):
+    """Bruce Gore list Item 4 (GS-290), globalbiblehistory only: Women of God Who Shaped History (AD 326-1940),
+    12 dated pins following Bruce Gore's 12-part series, under AD 100 - Present Church History (bible-era-7).
+    Loads after bible-revelation-context and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-women-of-god.js", "bible-women-of-god.css"):
+        shutil.copyfile(os.path.join(BIBLE_WOMEN_OF_GOD_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-women-of-god.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible women of god script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-women-of-god.css?v=%s" />\n</head>' % v, "bible women of god css"),
     ])
 
 
