@@ -55,12 +55,43 @@
       var r = e.getBoundingClientRect();
       if (r.width < window.innerWidth - 2 || r.height < window.innerHeight - 2) {
         if (e.classList && e.classList.contains("gsr-wb-head")) { e = e.parentElement; continue; }
+        if (isTitleBar(e)) { e = e.parentElement; continue; }
         if (e.parentElement === back || getComputedStyle(e).position !== "static" || /(^|[-_\s])(card|panel|popup|box)(\s|$)|-box\b/.test(cls(e))) return e;
       }
       e = e.parentElement;
     }
     return null;
   }
+  // A popup that goes full screen by itself (Bible panels use .is-full) fills the window, so it looked
+  // like a full-screen backdrop and its own title bar was picked as an "inner box", which added a
+  // second injected full screen button next to the first one.
+  function isTitleBar(e) {
+    if (!e) return false;
+    if (e.tagName === "HEADER") return true;
+    return /(^|[-_\s])(head|header|titlebar|title-bar|ctrls|controls|actions)(\s|$)/.test(cls(e));
+  }
+  function isNativeFs(b) {
+    if (!b || b.classList.contains(BTN)) return false;
+    var lab = ((b.getAttribute("aria-label") || "") + " " + (b.title || "")).trim();
+    var c = cls(b);
+    if (/^(close|exit|leave)\b/i.test(lab) && !/^exit full/i.test(lab)) return false;
+    if (/full[\s-]*screen/i.test(lab)) return true;
+    return /(^|[-_\s])(full|fs)$/.test(c) || /-fs-btn$/.test(c);
+  }
+  function hasNativeFs(card) {
+    var list = card.querySelectorAll("button, [role=button]");
+    var cr = card.getBoundingClientRect();
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (!isNativeFs(b)) continue;
+      var host = cardOf(b);
+      if (host !== card && !(host && card.contains(host))) continue;
+      var r = b.getBoundingClientRect();
+      if (r.height > 0 && r.top - cr.top < 70) return true;
+    }
+    return false;
+  }
+
   function cardOf(btn) {
     var p = btn.parentElement, fallback = null;
     while (p && p !== document.body && p !== document.documentElement) {
@@ -272,6 +303,17 @@
   }
 
   function setup(card, close) {
+    // The popup already has its own full screen button in the title bar: keep exactly that one.
+    if (hasNativeFs(card)) {
+      var own = card._gsaFsBtn;
+      if (own) { if (own.parentNode) own.parentNode.removeChild(own); card._gsaFsBtn = null; }
+      var extra = card.querySelectorAll(":scope > * ." + BTN + ", :scope > ." + BTN);
+      for (var x = 0; x < extra.length; x++) {
+        var xb = extra[x];
+        if (xb._gsaCard === card || (xb._gsaCard && card.contains(xb._gsaCard))) xb.remove();
+      }
+      return;
+    }
     var btns = buttonsIn(card);
     var min = null, cl = null;
     var cr = card.getBoundingClientRect();
