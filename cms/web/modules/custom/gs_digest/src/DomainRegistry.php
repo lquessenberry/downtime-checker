@@ -208,6 +208,8 @@ final class DomainRegistry {
         $params['on'] = implode(',', array_unique($clean));
       }
     }
+    $params['splash'] = '0';
+    $params['welcome'] = '0';
     $qs = [];
     foreach ($params as $k => $v) {
       $qs[] = $k . '=' . $v;
@@ -233,6 +235,84 @@ final class DomainRegistry {
       'precision' => $precision,
       'label' => $label ?: ('Open on ' . $meta['label'] . ($meta['map_mode'] === 'flat_map' ? ' (flat map)' : ' globe')),
     ];
+  }
+
+  /**
+   * Ensure a globe/map URL carries splash=0&welcome=0 without duplicating params.
+   *
+   * Rewrites relative /globe links and known 9-domain root or /globe links;
+   * leaves unrelated URLs untouched and keeps raw values like on=x:a,x:b intact.
+   */
+  public static function withDirectMapParams(string $uri): string {
+    $uri = trim($uri);
+    if ($uri === '') {
+      return '';
+    }
+    $fragment = '';
+    $hashPos = strpos($uri, '#');
+    if ($hashPos !== FALSE) {
+      $fragment = substr($uri, $hashPos);
+      $uri = substr($uri, 0, $hashPos);
+    }
+    $query = '';
+    $qPos = strpos($uri, '?');
+    if ($qPos !== FALSE) {
+      $query = substr($uri, $qPos + 1);
+      $uri = substr($uri, 0, $qPos);
+    }
+
+    $isGlobe = FALSE;
+    if (preg_match('#^/globe/?$#i', $uri)) {
+      $isGlobe = TRUE;
+    }
+    elseif (preg_match('#^https://([a-z0-9-]+\.app)(?:/(?:globe/?)?)?$#i', $uri, $m)) {
+      $dom = strtolower($m[1]);
+      if (self::isValidDomain($dom)) {
+        $uri = 'https://' . $dom . '/globe';
+        $isGlobe = TRUE;
+      }
+    }
+    if (!$isGlobe) {
+      return $uri . ($query !== '' ? ('?' . $query) : '') . $fragment;
+    }
+
+    $parts = [];
+    $hasSplash = FALSE;
+    $hasWelcome = FALSE;
+    if ($query !== '') {
+      foreach (explode('&', $query) as $pair) {
+        if ($pair === '') {
+          continue;
+        }
+        $eq = strpos($pair, '=');
+        $key = strtolower($eq === FALSE ? $pair : substr($pair, 0, $eq));
+        $val = $eq === FALSE ? '' : substr($pair, $eq + 1);
+        if ($key === 'splash') {
+          if ($hasSplash) {
+            continue;
+          }
+          $hasSplash = TRUE;
+          $parts[] = ($val === '') ? 'splash=0' : $pair;
+          continue;
+        }
+        if ($key === 'welcome') {
+          if ($hasWelcome) {
+            continue;
+          }
+          $hasWelcome = TRUE;
+          $parts[] = ($val === '') ? 'welcome=0' : $pair;
+          continue;
+        }
+        $parts[] = $pair;
+      }
+    }
+    if (!$hasSplash) {
+      $parts[] = 'splash=0';
+    }
+    if (!$hasWelcome) {
+      $parts[] = 'welcome=0';
+    }
+    return $uri . '?' . implode('&', $parts) . $fragment;
   }
 
   public static function precisionLabel(string $precision): string {
