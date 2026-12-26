@@ -40,3 +40,25 @@
 }
 #selected.bch-pin-minimized .selected-body { display: none !important; }
 #selected.bch-pin-minimized { max-height: 48px !important; min-height: 48px; }
+
+/* GS-282 (globalbiblehistory.app only): the pin card (#selected, z-index 25) opened BEHIND the
+ * docked Layers panel (#welcome.is-docked, z-index 40 on desktop). Put the card above the panel
+ * (42: above the panel's 40, below the Bible Timeline player at 45) and, on desktop while the
+ * docked panel is open, move it to the right of the panel (panel width min(420px, 42vw)).
+ * No !important on left, so a dragged card (inline !important left/top) and full screen
+ * (inline !important inset) keep their own positions. */
+@media (min-width: 801px) {
+  #selected:not([hidden]) {
+    z-index: 42;
+  }
+  body:has(#welcome.is-docked:not([hidden])) #selected:not(.gsa-popup-fs):not(.gsa-dragged) {
+    left: calc(min(420px, 42vw) + 12px);
+    max-width: min(360px, calc(100vw - min(420px, 42vw) - 24px));
+  }
+}
+@media (max-width: 800px) {
+  /* Phone: the pin card is full screen; keep it above the Layers popup. */
+  #selected:not([hidden]) {
+    z-index: 50;
+  }
+}
