@@ -370,9 +370,9 @@
           '<div class="bgt-dwell-track"><div class="bgt-dwell" id="bgt-dwell"></div></div>' +
           '<div class="bgt-marks">' +
             '<span style="left:0%">Sept 11, 3 BC</span>' +
-            '<span style="left:12%">AD 27</span>' +
-            '<span style="left:42%">AD 28–30</span>' +
-            '<span style="left:67%">Passion AD 31</span>' +
+            '<span style="left:28%">AD 27</span>' +
+            '<span style="left:50%">AD 28–30</span>' +
+            '<span style="left:74%">Passion AD 31</span>' +
             '<span style="left:100%">Ascension</span>' +
           '</div>' +
         '</div>' +
