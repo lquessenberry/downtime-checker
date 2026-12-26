@@ -1,0 +1,13 @@
+<article{{ attributes.addClass('gs-digest__entry') }}>
+  <div class="gs-digest__meta">
+    {% if node.field_entry_kind.value %}<span class="gs-badge">{{ node.field_entry_kind.value|replace({'_': ' '})|capitalize }}</span>{% endif %}
+    {% if node.field_source_pr.value %}<span>PR #{{ node.field_source_pr.value }}</span>{% endif %}
+    {% if node.field_source_commit.value %}<code>{{ node.field_source_commit.value|slice(0, 8) }}</code>{% endif %}
+  </div>
+  {% if page %}
+    <h1 class="gs-digest__title">{{ label }}</h1>
+  {% else %}
+    <h3><a href="{{ url }}">{{ label }}</a></h3>
+  {% endif %}
+  <div class="gs-digest__prose">{{ content }}</div>
+</article>

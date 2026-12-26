@@ -6,6 +6,7 @@ namespace Drupal\gs_digest\Controller;
 
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Render\Markup;
 use Drupal\gs_digest\ControlPlaneReader;
 use Drupal\gs_digest\DomainRegistry;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -14,6 +15,9 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Domain-aware /news daily digests and cross-linked /wiki reference portal.
+ *
+ * Returns structured #theme render arrays so the active domain's Twig theme
+ * controls all presentation.
  */
 final class DigestController extends ControllerBase {
 
@@ -23,32 +27,56 @@ final class DigestController extends ControllerBase {
     return new static($container->get('gs_digest.reader'));
   }
 
+  private function previewParam(Request $request): string {
+    $q = strtolower(trim((string) $request->query->get('brand_preview', '')));
+    $host = strtolower(trim($request->getHost()));
+    if ($q !== '' && in_array($host, ['globalstatus-cms-stage.fly.dev', 'localhost', '127.0.0.1'], TRUE) && DomainRegistry::isValidDomain($q)) {
+      return $q;
+    }
+    return '';
+  }
+
+  private function withPreview(string $url, string $preview): string {
+    if ($preview === '' || str_starts_with($url, 'http://') || str_starts_with($url, 'https://')) {
+      return $url;
+    }
+    return $url . (str_contains($url, '?') ? '&' : '?') . 'brand_preview=' . rawurlencode($preview);
+  }
+
+  private function brandLabel(string $domain, array $meta): string {
+    if ($domain === 'quietearth.app') {
+      return 'QuietEarth';
+    }
+    return (string) ($meta['label'] ?? $domain);
+  }
+
   public function newsIndex(Request $request): array {
     $hostDomain = DomainRegistry::domainFromHost($request->getHost());
+    $preview = $this->previewParam($request);
     $isControl = DomainRegistry::isControlPlane() && $hostDomain === NULL;
     if ($hostDomain !== NULL) {
-      return $this->renderNewsDomain($hostDomain, FALSE);
+      return $this->renderNewsDomain($hostDomain, FALSE, '');
     }
     $qDomain = strtolower(trim((string) $request->query->get('domain', '')));
     if ($qDomain !== '' && DomainRegistry::isValidDomain($qDomain)) {
-      return $this->renderNewsDomain($qDomain, $isControl);
+      return $this->renderNewsDomain($qDomain, $isControl, $preview);
     }
-    return $this->renderNewsOverview($isControl);
+    return $this->renderNewsOverview($isControl, $preview);
   }
 
-  public function newsDomain(string $domain): array {
+  public function newsDomain(string $domain, Request $request): array {
     if (!DomainRegistry::isValidDomain($domain)) {
       throw new NotFoundHttpException();
     }
-    return $this->renderNewsDomain($domain, DomainRegistry::isControlPlane());
+    return $this->renderNewsDomain($domain, DomainRegistry::isControlPlane(), $this->previewParam($request));
   }
 
   public function newsDomainTitle(string $domain): string {
     $meta = DomainRegistry::info($domain);
-    return $meta ? ($meta['label'] . ' News') : 'News';
+    return $meta ? ($this->brandLabel($domain, $meta) . ' News') : 'News';
   }
 
-  public function newsDigest(string $domain, string $date): array {
+  public function newsDigest(string $domain, string $date, Request $request): array {
     if (!DomainRegistry::isValidDomain($domain)) {
       throw new NotFoundHttpException();
     }
@@ -56,7 +84,7 @@ final class DigestController extends ControllerBase {
     if (!$digest) {
       throw new NotFoundHttpException();
     }
-    return $this->renderDigestPage($digest, DomainRegistry::isControlPlane());
+    return $this->renderDigestPage($digest, $this->previewParam($request));
   }
 
   public function newsDigestTitle(string $domain, string $date): string {
@@ -64,12 +92,12 @@ final class DigestController extends ControllerBase {
     return $digest ? (string) $digest['title'] : 'News digest';
   }
 
-  public function newsDigestBySlug(string $slug): array {
+  public function newsDigestBySlug(string $slug, Request $request): array {
     $digest = $this->reader->loadDigest(NULL, NULL, $slug);
     if (!$digest) {
       throw new NotFoundHttpException();
     }
-    return $this->renderDigestPage($digest, DomainRegistry::isControlPlane());
+    return $this->renderDigestPage($digest, $this->previewParam($request));
   }
 
   public function newsDigestSlugTitle(string $slug): string {
@@ -79,6 +107,7 @@ final class DigestController extends ControllerBase {
 
   public function wikiIndex(Request $request): array {
     $hostDomain = DomainRegistry::domainFromHost($request->getHost());
+    $preview = $this->previewParam($request);
     $isControl = DomainRegistry::isControlPlane() && $hostDomain === NULL;
     $qDomain = strtolower(trim((string) $request->query->get('domain', '')));
     $activeDomain = $hostDomain ?? (DomainRegistry::isValidDomain($qDomain) ? $qDomain : NULL);
@@ -87,7 +116,7 @@ final class DigestController extends ControllerBase {
       $typeFilter = NULL;
     }
     $search = trim((string) $request->query->get('q', ''));
-    return $this->renderWikiIndex($activeDomain, $typeFilter, $search !== '' ? $search : NULL, $isControl);
+    return $this->renderWikiIndex($activeDomain, $typeFilter, $search !== '' ? $search : NULL, $isControl, $preview);
   }
 
   public function wikiDomain(string $domain, Request $request): array {
@@ -99,20 +128,20 @@ final class DigestController extends ControllerBase {
       $typeFilter = NULL;
     }
     $search = trim((string) $request->query->get('q', ''));
-    return $this->renderWikiIndex($domain, $typeFilter, $search !== '' ? $search : NULL, DomainRegistry::isControlPlane());
+    return $this->renderWikiIndex($domain, $typeFilter, $search !== '' ? $search : NULL, DomainRegistry::isControlPlane(), $this->previewParam($request));
   }
 
   public function wikiDomainTitle(string $domain): string {
     $meta = DomainRegistry::info($domain);
-    return $meta ? ($meta['label'] . ' Wiki') : 'Wiki';
+    return $meta ? ($this->brandLabel($domain, $meta) . ' Wiki') : 'Wiki';
   }
 
-  public function wikiPage(string $slug): array {
+  public function wikiPage(string $slug, Request $request): array {
     $page = $this->reader->loadWikiPage($slug);
     if (!$page) {
       throw new NotFoundHttpException();
     }
-    return $this->renderWikiPage($page, DomainRegistry::isControlPlane());
+    return $this->renderWikiPage($page, $this->previewParam($request));
   }
 
   public function wikiPageTitle(string $slug): string {
@@ -120,223 +149,329 @@ final class DigestController extends ControllerBase {
     return $page ? (string) $page['title'] : 'Wiki page';
   }
 
-  private function renderNewsOverview(bool $showSwitcher): array {
+  private function renderNewsOverview(bool $showSwitcher, string $preview): array {
     $counts = $this->reader->digestCountsByDomain();
     $recent = $this->reader->listDigests(NULL, 60);
-    $tabs = $showSwitcher ? $this->renderDomainTabs(NULL, $counts, '/news') : '';
-    $cards = '';
-    foreach ($recent as $d) { $cards .= $this->digestCardHtml($d); }
-    if ($cards === '') { $cards = '<div class="gs-digest__empty">No daily digests have been ingested yet.</div>'; }
-    $domainGrid = '';
+    $domains = [];
     foreach (DomainRegistry::DOMAINS as $dom => $meta) {
-      $c = $counts[$dom] ?? 0;
-      $mode = $meta['map_mode'] === 'flat_map' ? 'Flat map' : '3D Globe';
-      $domainGrid .= sprintf('<a class="gs-digest__card" href="/news/%s"><div class="gs-digest__meta"><span class="gs-badge gs-badge--domain">%s</span><span>%s</span></div><strong>%s</strong><div class="gs-digest__meta"><span>%d daily digest%s</span></div></a>', Html::escape($dom), Html::escape($dom), Html::escape($mode), Html::escape($meta['label']), $c, $c === 1 ? '' : 's');
+      $domains[] = [
+        'domain' => $dom,
+        'label' => $this->brandLabel($dom, $meta),
+        'map_mode_label' => $meta['map_mode'] === 'flat_map' ? 'Flat map' : '3D Globe',
+        'count' => (int) ($counts[$dom] ?? 0),
+        'url' => $this->withPreview('/news/' . $dom, $preview),
+      ];
     }
-    $html = '<div class="gs-digest"><header class="gs-digest__header"><p class="gs-digest__eyebrow">Daily Digests &middot; Staging Backlog (No Email Sent)</p><h1 class="gs-digest__title">App News &amp; Daily Digests</h1><p class="gs-digest__lede">One cohesive daily briefing per domain (America/Chicago calendar day), combining each day&rsquo;s updates into fielded Drupal entities cross-linked to <code>/wiki</code> and verified map deep links.</p></header>' . $tabs . '<section class="gs-digest__section"><h2>All 9 App Domains</h2><div class="gs-digest__grid">' . $domainGrid . '</div></section><section class="gs-digest__section"><h2>Recent Daily Digests</h2><div class="gs-digest__grid">' . $cards . '</div></section></div>';
-    return $this->renderBuild($html, ['node_list:gs_news_digest', 'node_list:gs_digest_entry']);
+    return $this->themedBuild([
+      '#theme' => 'gs_digest_news_overview',
+      '#show_switcher' => $showSwitcher,
+      '#tabs' => $showSwitcher ? $this->buildTabs(NULL, $counts, '/news', NULL, $preview) : [],
+      '#domains' => $domains,
+      '#digests' => array_map(fn ($d) => $this->digestCardData($d, $preview), $recent),
+    ], ['node_list:gs_news_digest', 'node_list:gs_digest_entry']);
   }
 
-  private function renderNewsDomain(string $domain, bool $showSwitcher): array {
-    $meta = DomainRegistry::info($domain);
+  private function renderNewsDomain(string $domain, bool $showSwitcher, string $preview): array {
+    $meta = DomainRegistry::info($domain) ?? [];
+    $label = $this->brandLabel($domain, $meta);
     $counts = $this->reader->digestCountsByDomain();
     $digests = $this->reader->listDigests($domain, 200);
-    $tabs = $showSwitcher ? $this->renderDomainTabs($domain, $counts, '/news') : '';
     $baseLink = DomainRegistry::buildGlobeLink($domain);
-    $cards = '';
-    foreach ($digests as $d) { $cards .= $this->digestCardHtml($d); }
-    if ($cards === '') { $cards = '<div class="gs-digest__empty">No daily digests recorded for ' . Html::escape($meta['label'] ?? $domain) . ' yet. Days with no updates do not generate empty digests.</div>'; }
-    $wikiLink = $showSwitcher ? ('/wiki/domain/' . $domain) : '/wiki';
-    $mapAction = sprintf('<a class="gs-pill-link gs-pill-link--globe" href="%s" target="_blank" rel="noopener">Open %s%s &nearr;</a>', Html::escape($baseLink['url']), Html::escape($meta['label'] ?? $domain), $meta['map_mode'] === 'flat_map' ? ' (flat map)' : '');
-    if ($baseLink['staging_url'] !== NULL) { $mapAction .= sprintf(' <a class="gs-pill-link gs-pill-link--stage" href="%s">Open staging /globe &rarr;</a>', Html::escape($baseLink['staging_url'])); }
-    $html = '<div class="gs-digest"><header class="gs-digest__header"><p class="gs-digest__eyebrow">' . Html::escape($domain) . ' &middot; Daily Digest Backlog</p><h1 class="gs-digest__title">' . Html::escape($meta['label'] ?? $domain) . ' News</h1><p class="gs-digest__lede">' . Html::escape($meta['tagline'] ?? '') . ' Showing ' . count($digests) . ' daily digest' . (count($digests) === 1 ? '' : 's') . ' (days without updates are omitted).</p><div class="gs-digest__pills">' . $mapAction . ' <a class="gs-pill-link" href="' . Html::escape($wikiLink) . '">' . Html::escape($meta['short'] ?? $domain) . ' Wiki &rarr;</a></div></header>' . $tabs . '<div class="gs-digest__grid">' . $cards . '</div></div>';
-    return $this->renderBuild($html, ['node_list:gs_news_digest', 'node_list:gs_digest_entry']);
+    $wikiLink = $this->withPreview($showSwitcher ? ('/wiki/domain/' . $domain) : '/wiki', $preview);
+    return $this->themedBuild([
+      '#theme' => 'gs_digest_news_domain',
+      '#domain' => $domain,
+      '#label' => $label,
+      '#short_label' => (string) ($meta['short'] ?? $label),
+      '#tagline' => (string) ($meta['tagline'] ?? ''),
+      '#map_url' => (string) ($baseLink['url'] ?? ''),
+      '#map_label' => 'Open ' . $label . (($meta['map_mode'] ?? '') === 'flat_map' ? ' (flat map)' : ''),
+      '#staging_globe_url' => (string) ($baseLink['staging_url'] ?? ''),
+      '#wiki_url' => $wikiLink,
+      '#show_switcher' => $showSwitcher,
+      '#tabs' => $showSwitcher ? $this->buildTabs($domain, $counts, '/news', NULL, $preview) : [],
+      '#digests' => array_map(fn ($d) => $this->digestCardData($d, $preview), $digests),
+    ], ['node_list:gs_news_digest', 'node_list:gs_digest_entry']);
   }
 
-  private function renderDigestPage(array $digest, bool $showSwitcher): array {
+  private function renderDigestPage(array $digest, string $preview): array {
     $domain = (string) $digest['domain'];
     $date = (string) $digest['digest_date'];
-    $meta = DomainRegistry::info($domain);
-    $label = $meta['label'] ?? $domain;
-    $dateLabel = DomainRegistry::formatDateLabel($date);
-    $entriesHtml = '';
+    $meta = DomainRegistry::info($domain) ?? [];
+    $label = $this->brandLabel($domain, $meta);
+    $entries = [];
     foreach ($digest['entries'] as $e) {
       $kind = (string) ($e['kind'] ?? 'content_update');
-      $kindLabel = ucwords(str_replace('_', ' ', $kind));
-      $metaRow = '<span class="gs-badge gs-badge--kind-' . Html::escape($kind) . '">' . Html::escape($kindLabel) . '</span>';
-      if (!empty($e['pr'])) { $metaRow .= ' <span>PR #' . (int) $e['pr'] . '</span>'; }
-      if (!empty($e['sha'])) { $metaRow .= ' <code>' . Html::escape(substr((string) $e['sha'], 0, 8)) . '</code>'; }
-      if (!empty($e['source_uri'])) { $metaRow .= ' <a href="' . Html::escape((string) $e['source_uri']) . '" target="_blank" rel="noopener">Source &nearr;</a>'; }
-      if (!empty($e['locked'])) { $metaRow .= ' <span class="gs-badge gs-badge--locked">Locked</span>'; }
-      $noteHtml = !empty($e['framing_note']) ? '<div class="gs-digest__note"><strong>Editorial framing:</strong> ' . Html::escape((string) $e['framing_note']) . '</div>' : '';
-      $pills = '';
+      $wikiLinks = [];
       foreach ($e['wiki_entries'] as $w) {
-        $tBadge = !empty($w['entry_type_label']) ? (' &middot; ' . Html::escape((string) $w['entry_type_label'])) : '';
-        $pills .= '<a class="gs-pill-link" href="/wiki/' . Html::escape((string) $w['slug']) . '">' . Html::escape((string) $w['title']) . '<span style="opacity:.65;font-size:.72rem">' . $tBadge . '</span></a>';
+        $wikiLinks[] = [
+          'title' => (string) $w['title'],
+          'url' => $this->withPreview('/wiki/' . $w['slug'], $preview),
+          'entry_type_label' => (string) ($w['entry_type_label'] ?? ''),
+        ];
       }
+      $globeLinks = [];
       foreach ($e['globe_links'] as $gl) {
         $uri = (string) ($gl['uri'] ?? '');
-        if ($uri === '') { continue; }
-        $pills .= '<a class="gs-pill-link gs-pill-link--globe" href="' . Html::escape($uri) . '" target="_blank" rel="noopener">' . Html::escape((string) ($gl['title'] ?: 'Open on map')) . ' &nearr;</a>';
+        if ($uri === '') {
+          continue;
+        }
+        $stageUrl = '';
         if (str_contains($uri, '://globalstatus.app/')) {
           $q = parse_url($uri, PHP_URL_QUERY);
-          $stagePath = '/globe' . ($q ? ('?' . $q) : '');
-          $pills .= '<a class="gs-pill-link gs-pill-link--stage" href="' . Html::escape($stagePath) . '">Staging /globe &rarr;</a>';
+          $stageUrl = '/globe' . ($q ? ('?' . $q) : '');
         }
+        $globeLinks[] = [
+          'title' => (string) ($gl['title'] ?: 'Open on map'),
+          'uri' => $uri,
+          'stage_url' => $stageUrl,
+        ];
       }
-      $entriesHtml .= '<article class="gs-digest__entry"><div class="gs-digest__meta">' . $metaRow . '</div><h3>' . Html::escape((string) $e['title']) . '</h3><p>' . nl2br(Html::escape((string) ($e['summary'] ?? ''))) . '</p>' . $noteHtml . ($pills !== '' ? '<div class="gs-digest__pills">' . $pills . '</div>' : '') . '</article>';
+      $entries[] = [
+        'kind' => $kind,
+        'kind_label' => ucwords(str_replace('_', ' ', $kind)),
+        'pr' => !empty($e['pr']) ? (int) $e['pr'] : 0,
+        'sha' => !empty($e['sha']) ? substr((string) $e['sha'], 0, 8) : '',
+        'source_uri' => (string) ($e['source_uri'] ?? ''),
+        'locked' => !empty($e['locked']),
+        'title' => (string) ($e['title'] ?? ''),
+        'summary' => (string) ($e['summary'] ?? ''),
+        'framing_note' => (string) ($e['framing_note'] ?? ''),
+        'wiki_entries' => $wikiLinks,
+        'globe_links' => $globeLinks,
+      ];
     }
-    $wikiPills = '';
-    foreach ($digest['wiki_entries'] as $w) { $wikiPills .= '<a class="gs-pill-link" href="/wiki/' . Html::escape((string) $w['slug']) . '">' . Html::escape((string) $w['title']) . '</a>'; }
-    $layerPills = '';
-    foreach ($digest['layers'] as $l) { $layerPills .= '<span class="gs-badge">' . Html::escape((string) $l['title']) . '</span>'; }
-    foreach ($digest['pins'] as $p) { $layerPills .= '<span class="gs-badge">Pin: ' . Html::escape((string) $p['title']) . '</span>'; }
-    $editorialHtml = !empty($digest['editorial_notes']) ? '<div class="gs-digest__note"><strong>Editorial notes:</strong> ' . nl2br(Html::escape((string) $digest['editorial_notes'])) . '</div>' : '';
-    $draftNote = !empty($digest['content_items']) ? '<div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Related draft(s)</span>' . count($digest['content_items']) . ' unpublished review item(s)</div>' : '';
+    $wikiEntries = [];
+    foreach ($digest['wiki_entries'] as $w) {
+      $wikiEntries[] = ['title' => (string) $w['title'], 'url' => $this->withPreview('/wiki/' . $w['slug'], $preview)];
+    }
+    $refs = [];
+    foreach ($digest['layers'] as $l) {
+      $refs[] = (string) $l['title'];
+    }
+    foreach ($digest['pins'] as $p) {
+      $refs[] = 'Pin: ' . (string) $p['title'];
+    }
     $stateLabel = ($digest['pub_state'] ?? '') === 'staging_backlog' ? 'Staging backlog (no email sent)' : ucfirst((string) ($digest['pub_state'] ?? 'draft'));
-    $navHtml = '<nav class="gs-digest__nav">';
-    $navHtml .= !empty($digest['neighbors']['prev']) ? '<a href="/news/' . Html::escape($domain) . '/' . Html::escape((string) $digest['neighbors']['prev']['d']) . '">&larr; ' . Html::escape(DomainRegistry::formatDateLabel((string) $digest['neighbors']['prev']['d'])) . '</a>' : '<span></span>';
-    $navHtml .= '<a href="/news/' . Html::escape($domain) . '">All ' . Html::escape($label) . ' digests</a>';
-    $navHtml .= !empty($digest['neighbors']['next']) ? '<a href="/news/' . Html::escape($domain) . '/' . Html::escape((string) $digest['neighbors']['next']['d']) . '">' . Html::escape(DomainRegistry::formatDateLabel((string) $digest['neighbors']['next']['d'])) . ' &rarr;</a>' : '<span></span>';
-    $navHtml .= '</nav>';
-    $html = '<div class="gs-digest"><header class="gs-digest__header"><p class="gs-digest__eyebrow"><a href="/news/' . Html::escape($domain) . '">' . Html::escape($domain) . '</a> &middot; ' . Html::escape($dateLabel) . ' (CT)</p><h1 class="gs-digest__title">' . Html::escape((string) $digest['title']) . '</h1><p class="gs-digest__lede">' . Html::escape((string) ($digest['deck'] ?? '')) . '</p></header>'
-      . '<div class="gs-digest__kv"><div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Domain</span>' . Html::escape($label) . '</div><div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Updates bundled</span>' . count($digest['entries']) . '</div><div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Wiki entries</span>' . count($digest['wiki_entries']) . '</div><div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Status</span><span class="gs-badge gs-badge--state">' . Html::escape($stateLabel) . '</span></div>' . $draftNote . '</div>'
-      . $editorialHtml
-      . '<section class="gs-digest__section"><h2>What Changed Today</h2><div class="gs-digest__list">' . $entriesHtml . '</div></section>'
-      . ($wikiPills !== '' ? '<section class="gs-digest__section"><h2>Referenced Wiki Entries</h2><div class="gs-digest__pills">' . $wikiPills . '</div></section>' : '')
-      . ($layerPills !== '' ? '<section class="gs-digest__section"><h2>Matched CMS Layers &amp; Pins</h2><div class="gs-digest__pills">' . $layerPills . '</div></section>' : '')
-      . $navHtml . '</div>';
-    return $this->renderBuild($html, ['node:' . $digest['nid'], 'node_list:gs_news_digest', 'node_list:gs_wiki_page']);
+    $prev = $digest['neighbors']['prev'] ?? NULL;
+    $next = $digest['neighbors']['next'] ?? NULL;
+    return $this->themedBuild([
+      '#theme' => 'gs_digest_news_page',
+      '#domain' => $domain,
+      '#label' => $label,
+      '#date_label' => DomainRegistry::formatDateLabel($date),
+      '#title' => (string) $digest['title'],
+      '#deck' => (string) ($digest['deck'] ?? ''),
+      '#state_label' => $stateLabel,
+      '#draft_count' => !empty($digest['content_items']) ? count($digest['content_items']) : 0,
+      '#editorial_notes' => (string) ($digest['editorial_notes'] ?? ''),
+      '#entries' => $entries,
+      '#wiki_entries' => $wikiEntries,
+      '#refs' => $refs,
+      '#domain_news_url' => $this->withPreview('/news/' . $domain, $preview),
+      '#prev_url' => $prev ? $this->withPreview('/news/' . $domain . '/' . $prev['d'], $preview) : '',
+      '#prev_label' => $prev ? DomainRegistry::formatDateLabel((string) $prev['d']) : '',
+      '#next_url' => $next ? $this->withPreview('/news/' . $domain . '/' . $next['d'], $preview) : '',
+      '#next_label' => $next ? DomainRegistry::formatDateLabel((string) $next['d']) : '',
+    ], ['node:' . $digest['nid'], 'node_list:gs_news_digest', 'node_list:gs_wiki_page']);
   }
 
-  private function renderWikiIndex(?string $activeDomain, ?string $typeFilter, ?string $search, bool $showSwitcher): array {
+  private function renderWikiIndex(?string $activeDomain, ?string $typeFilter, ?string $search, bool $showSwitcher, string $preview): array {
     $wCounts = $this->reader->wikiCountsByDomain();
     $appEntries = $this->reader->listWikiPages($activeDomain, 'app_reference', $search, $typeFilter, 500);
     $showShared = $activeDomain === NULL || in_array($activeDomain, ['globalstatus.app', 'quietearth.app'], TRUE);
-    $pyrate = $showShared && !$typeFilter ? $this->reader->listWikiPages(NULL, 'pyrateradio', $search, NULL, 100) : [];
-    $ops = $showShared && !$typeFilter && $this->currentUser()->hasPermission('access administration pages') ? $this->reader->listWikiPages(NULL, 'operations', $search, NULL, 100) : [];
-    $tabs = $showSwitcher ? $this->renderDomainTabs($activeDomain, $wCounts, '/wiki/domain', '/wiki') : '';
-    $baseAction = $activeDomain && $showSwitcher ? ('/wiki/domain/' . $activeDomain) : '/wiki';
-    $typeChips = '<div class="gs-digest__pills" style="margin:.4rem 0 1rem"><a class="gs-digest__tab ' . ($typeFilter === NULL ? 'gs-digest__tab--active' : '') . '" href="' . Html::escape($baseAction) . '">All types</a>';
+    $pyrateRows = $showShared && !$typeFilter ? $this->reader->listWikiPages(NULL, 'pyrateradio', $search, NULL, 100) : [];
+    $opsRows = $showShared && !$typeFilter && $this->currentUser()->hasPermission('access administration pages') ? $this->reader->listWikiPages(NULL, 'operations', $search, NULL, 100) : [];
+    $baseAction = $activeDomain ? ('/wiki/domain/' . $activeDomain) : '/wiki';
+    $typeChips = [[
+      'label' => 'All types',
+      'url' => $this->withPreview($baseAction, $preview),
+      'active' => $typeFilter === NULL,
+    ]];
     foreach (DomainRegistry::ENTRY_TYPES as $slug => $label) {
-      $active = $typeFilter === $slug ? 'gs-digest__tab--active' : '';
-      $typeChips .= '<a class="gs-digest__tab ' . $active . '" href="' . Html::escape($baseAction . '?type=' . $slug) . '">' . Html::escape($label) . '</a>';
+      $typeChips[] = [
+        'label' => $label,
+        'url' => $this->withPreview($baseAction . '?type=' . $slug, $preview),
+        'active' => $typeFilter === $slug,
+      ];
     }
-    $typeChips .= '</div>';
-    $form = '<form class="gs-digest__filter-form" method="get" action="' . Html::escape($baseAction) . '">' . ($typeFilter ? '<input type="hidden" name="type" value="' . Html::escape($typeFilter) . '">' : '') . '<input type="search" name="q" value="' . Html::escape((string) ($search ?? '')) . '" placeholder="Search wiki people, places, layers, actions..."><button type="submit">Filter</button></form>';
     $grouped = [];
-    foreach ($appEntries as $row) { $g = (string) ($row['entry_type_label'] ?: 'Reference'); $grouped[$g][] = $row; }
+    foreach ($appEntries as $row) {
+      $g = (string) ($row['entry_type_label'] ?: 'Reference');
+      $grouped[$g][] = [
+        'title' => (string) $row['title'],
+        'url' => $this->withPreview('/wiki/' . $row['slug'], $preview),
+        'locked' => !empty($row['locked']),
+      ];
+    }
     ksort($grouped);
-    $appHtml = '';
-    if (!$grouped) {
-      $appHtml = '<div class="gs-digest__empty">No app-reference wiki entries matched this filter.</div>';
-    } else {
-      foreach ($grouped as $groupLabel => $rows) {
-        $items = '';
-        foreach ($rows as $r) {
-          $items .= '<a class="gs-digest__card" href="/wiki/' . Html::escape((string) $r['slug']) . '"><div class="gs-digest__meta"><span class="gs-badge gs-badge--type">' . Html::escape($groupLabel) . '</span>' . (!empty($r['locked']) ? '<span class="gs-badge gs-badge--locked">Locked</span>' : '') . '</div><strong>' . Html::escape((string) $r['title']) . '</strong></a>';
-        }
-        $appHtml .= '<section class="gs-digest__section"><h2>' . Html::escape($groupLabel) . ' (' . count($rows) . ')</h2><div class="gs-digest__grid">' . $items . '</div></section>';
-      }
+    $groups = [];
+    foreach ($grouped as $gLabel => $items) {
+      $groups[] = ['label' => $gLabel, 'items' => $items];
     }
-    $sharedHtml = '';
-    if ($pyrate) {
-      $items = '';
-      foreach ($pyrate as $r) { $items .= '<a class="gs-digest__card" href="/wiki/' . Html::escape((string) $r['slug']) . '"><div class="gs-digest__meta"><span class="gs-badge">PyrateRadio</span></div><strong>' . Html::escape((string) $r['title']) . '</strong></a>'; }
-      $sharedHtml .= '<section class="gs-digest__section"><h2>PyrateRadio (analog radio reference)</h2><div class="gs-digest__grid">' . $items . '</div></section>';
-    }
-    if ($ops) {
-      $items = '';
-      foreach ($ops as $r) { $items .= '<a class="gs-digest__card" href="/wiki/' . Html::escape((string) $r['slug']) . '"><div class="gs-digest__meta"><span class="gs-badge">Operations</span></div><strong>' . Html::escape((string) $r['title']) . '</strong></a>'; }
-      $sharedHtml .= '<section class="gs-digest__section"><h2>Operations (how we run it)</h2><div class="gs-digest__grid">' . $items . '</div></section>';
-    }
-    $title = $activeDomain ? ((DomainRegistry::info($activeDomain)['label'] ?? $activeDomain) . ' Wiki') : 'Wiki';
+    $pyrate = array_map(fn ($r) => ['title' => (string) $r['title'], 'url' => $this->withPreview('/wiki/' . $r['slug'], $preview)], $pyrateRows);
+    $ops = array_map(fn ($r) => ['title' => (string) $r['title'], 'url' => $this->withPreview('/wiki/' . $r['slug'], $preview)], $opsRows);
+    $meta = $activeDomain ? (DomainRegistry::info($activeDomain) ?? []) : [];
+    $title = $activeDomain ? ($this->brandLabel($activeDomain, $meta) . ' Wiki') : 'Wiki';
     $eyebrow = $activeDomain ? ($activeDomain . ' · Reference Wiki') : 'Reference Wiki · Cross-linked to /news & /globe';
-    $html = '<div class="gs-wiki-v2"><header class="gs-digest__header"><p class="gs-digest__eyebrow">' . Html::escape($eyebrow) . '</p><h1 class="gs-digest__title">' . Html::escape($title) . '</h1><p class="gs-digest__lede">Fielded wiki entries for people, organizations, objects, concepts, actions, events, and places referenced across app updates — plus the PyrateRadio analog radio reference.</p></header>' . $tabs . $form . $typeChips . $appHtml . $sharedHtml . '</div>';
-    return $this->renderBuild($html, ['node_list:gs_wiki_page']);
+    return $this->themedBuild([
+      '#theme' => 'gs_digest_wiki_index',
+      '#eyebrow' => $eyebrow,
+      '#title' => $title,
+      '#show_switcher' => $showSwitcher,
+      '#tabs' => $showSwitcher ? $this->buildTabs($activeDomain, $wCounts, '/wiki/domain', '/wiki', $preview) : [],
+      '#form_action' => $baseAction,
+      '#type_filter' => (string) ($typeFilter ?? ''),
+      '#preview_domain' => $preview,
+      '#search' => (string) ($search ?? ''),
+      '#type_chips' => $typeChips,
+      '#groups' => $groups,
+      '#pyrate' => $pyrate,
+      '#ops' => $ops,
+    ], ['node_list:gs_wiki_page']);
   }
 
-  private function renderWikiPage(array $page, bool $showSwitcher): array {
+  private function renderWikiPage(array $page, string $preview): array {
     $space = (string) ($page['space'] ?? '');
-    $bodyHtml = $this->renderMarkdown((string) ($page['body_md'] ?? ''));
-    $metaBadges = '';
-    if (!empty($page['entry_type_label'])) { $metaBadges .= '<span class="gs-badge gs-badge--type">' . Html::escape((string) $page['entry_type_label']) . '</span> '; }
-    elseif ($space === 'pyrateradio') { $metaBadges .= '<span class="gs-badge">PyrateRadio</span> '; }
-    elseif ($space === 'operations') { $metaBadges .= '<span class="gs-badge">Operations</span> '; }
-    foreach ($page['domains'] as $d) { $metaBadges .= '<a class="gs-badge gs-badge--domain" href="/wiki/domain/' . Html::escape($d) . '">' . Html::escape($d) . '</a> '; }
-    if (!empty($page['locked'])) { $metaBadges .= '<span class="gs-badge gs-badge--locked">Editorially locked</span>'; }
-    $globeHtml = '';
+    $domains = [];
+    foreach ($page['domains'] as $d) {
+      $domains[] = ['label' => $d, 'url' => $this->withPreview('/wiki/domain/' . $d, $preview)];
+    }
+    $globeLinks = [];
     foreach ($page['globe_links'] as $gl) {
       $uri = (string) ($gl['uri'] ?? '');
-      if ($uri === '') { continue; }
-      $globeHtml .= '<a class="gs-pill-link gs-pill-link--globe" href="' . Html::escape($uri) . '" target="_blank" rel="noopener">' . Html::escape((string) ($gl['title'] ?: 'Open on map')) . ' &nearr;</a> ';
+      if ($uri === '') {
+        continue;
+      }
+      $stageUrl = '';
       if (str_contains($uri, '://globalstatus.app/')) {
         $q = parse_url($uri, PHP_URL_QUERY);
-        $stagePath = '/globe' . ($q ? ('?' . $q) : '');
-        $globeHtml .= '<a class="gs-pill-link gs-pill-link--stage" href="' . Html::escape($stagePath) . '">Staging /globe &rarr;</a> ';
+        $stageUrl = '/globe' . ($q ? ('?' . $q) : '');
       }
+      $globeLinks[] = [
+        'title' => (string) ($gl['title'] ?: 'Open on map'),
+        'uri' => $uri,
+        'stage_url' => $stageUrl,
+      ];
     }
-    $precisionHtml = !empty($page['link_precision']) ? '<p class="gs-digest__precision">Deep-link precision: ' . Html::escape(DomainRegistry::precisionLabel((string) $page['link_precision'])) . '</p>' : '';
-    $framingHtml = !empty($page['framing_note']) ? '<div class="gs-digest__note"><strong>Editorial framing:</strong> ' . Html::escape((string) $page['framing_note']) . '</div>' : '';
-    $digestHtml = '';
+    $refs = [];
+    foreach ($page['layers'] as $l) {
+      $refs[] = 'Layer: ' . (string) $l['title'];
+    }
+    foreach ($page['pins'] as $p) {
+      $refs[] = 'Pin: ' . (string) $p['title'];
+    }
+    $digests = [];
     foreach ($page['news_digests'] as $d) {
-      $digestHtml .= '<a class="gs-digest__card" href="/news/' . Html::escape((string) $d['domain']) . '/' . Html::escape((string) $d['digest_date']) . '"><div class="gs-digest__meta"><span class="gs-badge gs-badge--domain">' . Html::escape((string) $d['domain']) . '</span><span>' . Html::escape(DomainRegistry::formatDateLabel((string) $d['digest_date'])) . '</span></div><strong>' . Html::escape((string) $d['title']) . '</strong></a>';
+      $digests[] = [
+        'domain' => (string) $d['domain'],
+        'date_label' => DomainRegistry::formatDateLabel((string) $d['digest_date']),
+        'title' => (string) $d['title'],
+        'url' => $this->withPreview('/news/' . $d['domain'] . '/' . $d['digest_date'], $preview),
+      ];
     }
-    $refsHtml = '';
-    foreach ($page['layers'] as $l) { $refsHtml .= '<span class="gs-badge">Layer: ' . Html::escape((string) $l['title']) . '</span> '; }
-    foreach ($page['pins'] as $p) { $refsHtml .= '<span class="gs-badge">Pin: ' . Html::escape((string) $p['title']) . '</span> '; }
-    $commitsHtml = '';
-    if (!empty($page['source_commits'])) {
-      $commitsHtml = '<section class="gs-digest__section"><h2>Source Updates</h2><div class="gs-digest__pills">';
-      foreach ($page['source_commits'] as $c) { $commitsHtml .= '<code class="gs-badge">' . Html::escape((string) $c) . '</code>'; }
-      $commitsHtml .= '</div></section>';
-    }
-    $sourceLink = !empty($page['source_uri']) ? '<p class="gs-digest__precision">Original source: <a href="' . Html::escape((string) $page['source_uri']) . '" target="_blank" rel="noopener">' . Html::escape((string) $page['source_uri']) . '</a></p>' : '';
-    $coordsHtml = ($page['lat'] !== NULL && $page['lon'] !== NULL) ? '<p class="gs-digest__precision">Coordinates: ' . number_format((float) $page['lat'], 4) . ', ' . number_format((float) $page['lon'], 4) . '</p>' : '';
+    $coords = ($page['lat'] !== NULL && $page['lon'] !== NULL)
+      ? (number_format((float) $page['lat'], 4) . ', ' . number_format((float) $page['lon'], 4))
+      : '';
     $spaceLabel = $space === 'app_reference' ? 'App reference' : ($space === 'pyrateradio' ? 'PyrateRadio' : 'Operations');
-    $html = '<div class="gs-wiki-v2"><header class="gs-digest__header"><p class="gs-digest__eyebrow"><a href="/wiki">Wiki</a> &middot; ' . Html::escape($spaceLabel) . '</p><h1 class="gs-digest__title">' . Html::escape((string) $page['title']) . '</h1><div class="gs-digest__pills">' . $metaBadges . '</div></header>'
-      . $framingHtml
-      . ($globeHtml !== '' ? '<section class="gs-digest__section"><h2>Open on the Map</h2><div class="gs-digest__pills">' . $globeHtml . '</div>' . $precisionHtml . $coordsHtml . '</section>' : '')
-      . '<section class="gs-digest__section">' . $bodyHtml . $sourceLink . '</section>'
-      . ($refsHtml !== '' ? '<section class="gs-digest__section"><h2>Linked CMS Layers &amp; Pins</h2><div class="gs-digest__pills">' . $refsHtml . '</div></section>' : '')
-      . ($digestHtml !== '' ? '<section class="gs-digest__section"><h2>Referenced in News Digests</h2><div class="gs-digest__grid">' . $digestHtml . '</div></section>' : '')
-      . $commitsHtml
-      . '<nav class="gs-digest__nav"><a href="/wiki">&larr; All wiki pages</a><a href="/news">Daily news digests &rarr;</a></nav></div>';
-    return $this->renderBuild($html, ['node:' . $page['nid'], 'node_list:gs_wiki_page', 'node_list:gs_news_digest']);
+    return $this->themedBuild([
+      '#theme' => 'gs_digest_wiki_page',
+      '#title' => (string) $page['title'],
+      '#space_label' => $spaceLabel,
+      '#entry_type_label' => (string) ($page['entry_type_label'] ?? ''),
+      '#domains' => $domains,
+      '#locked' => !empty($page['locked']),
+      '#framing_note' => (string) ($page['framing_note'] ?? ''),
+      '#globe_links' => $globeLinks,
+      '#precision_label' => !empty($page['link_precision']) ? DomainRegistry::precisionLabel((string) $page['link_precision']) : '',
+      '#coords' => $coords,
+      '#body_html' => Markup::create($this->renderMarkdown((string) ($page['body_md'] ?? ''))),
+      '#source_uri' => (string) ($page['source_uri'] ?? ''),
+      '#refs' => $refs,
+      '#news_digests' => $digests,
+      '#source_commits' => array_map('strval', $page['source_commits'] ?? []),
+      '#wiki_index_url' => $this->withPreview('/wiki', $preview),
+      '#news_index_url' => $this->withPreview('/news', $preview),
+    ], ['node:' . $page['nid'], 'node_list:gs_wiki_page', 'node_list:gs_news_digest']);
   }
 
-  private function digestCardHtml(array $d): string {
-    $dateLabel = DomainRegistry::formatDateLabel((string) ($d['digest_date'] ?? ''));
-    $n = (int) ($d['update_count'] ?? 1);
-    return sprintf('<a class="gs-digest__card" href="/news/%s/%s"><div class="gs-digest__meta"><span class="gs-badge gs-badge--domain">%s</span><span>%s</span>%s</div><strong>%s</strong><p style="margin:0;color:#4b5563;font-size:.88rem">%s</p><div class="gs-digest__meta"><span>%d update%s</span></div></a>', Html::escape((string) $d['domain']), Html::escape((string) $d['digest_date']), Html::escape((string) $d['domain']), Html::escape($dateLabel), !empty($d['locked']) ? '<span class="gs-badge gs-badge--locked">Locked</span>' : '', Html::escape((string) $d['title']), Html::escape(mb_substr((string) ($d['deck'] ?? ''), 0, 180)), $n, $n === 1 ? '' : 's');
+  private function digestCardData(array $d, string $preview): array {
+    $dom = (string) $d['domain'];
+    $date = (string) $d['digest_date'];
+    return [
+      'domain' => $dom,
+      'date_label' => DomainRegistry::formatDateLabel($date),
+      'locked' => !empty($d['locked']),
+      'title' => (string) $d['title'],
+      'deck_short' => mb_substr((string) ($d['deck'] ?? ''), 0, 180),
+      'update_count' => (int) ($d['update_count'] ?? 1),
+      'url' => $this->withPreview('/news/' . $dom . '/' . $date, $preview),
+    ];
   }
 
-  private function renderDomainTabs(?string $active, array $counts, string $prefix, ?string $allHref = NULL): string {
-    $allUrl = $allHref ?? $prefix;
-    $total = array_sum($counts);
-    $html = '<nav class="gs-digest__tabs" aria-label="Filter by app domain">';
-    $html .= sprintf('<a class="gs-digest__tab %s" href="%s">All <span class="gs-digest__tab-count">%d</span></a>', $active === NULL ? 'gs-digest__tab--active' : '', Html::escape($allUrl), $total);
+  private function buildTabs(?string $active, array $counts, string $prefix, ?string $allHref, string $preview): array {
+    $tabs = [[
+      'label' => 'All',
+      'count' => array_sum($counts),
+      'url' => $this->withPreview($allHref ?? $prefix, $preview),
+      'active' => $active === NULL,
+    ]];
     foreach (DomainRegistry::DOMAINS as $dom => $meta) {
-      $c = $counts[$dom] ?? 0;
-      $html .= sprintf('<a class="gs-digest__tab %s" href="%s/%s">%s <span class="gs-digest__tab-count">%d</span></a>', $active === $dom ? 'gs-digest__tab--active' : '', Html::escape($prefix), Html::escape($dom), Html::escape($meta['short']), $c);
+      $tabs[] = [
+        'label' => (string) ($meta['short'] ?? $dom),
+        'count' => (int) ($counts[$dom] ?? 0),
+        'url' => $this->withPreview($prefix . '/' . $dom, $preview),
+        'active' => $active === $dom,
+      ];
     }
-    return $html . '</nav>';
+    return $tabs;
   }
 
   private function renderMarkdown(string $md): string {
     if (\Drupal::hasService('gs_support.markdown')) {
-      try { return (string) \Drupal::service('gs_support.markdown')->toHtml($md); } catch (\Throwable) {}
+      try {
+        return (string) \Drupal::service('gs_support.markdown')->toHtml($md);
+      }
+      catch (\Throwable) {}
     }
     $lines = preg_split('/\r?\n/', $md) ?: [];
-    $out = ''; $inList = FALSE;
+    $out = '';
+    $inList = FALSE;
     foreach ($lines as $line) {
       $t = trim($line);
-      if ($t === '') { if ($inList) { $out .= '</ul>'; $inList = FALSE; } continue; }
-      if (preg_match('/^(#{1,3})\s+(.+)$/', $t, $m)) { if ($inList) { $out .= '</ul>'; $inList = FALSE; } $lvl = min(4, strlen($m[1]) + 1); $out .= "<h$lvl>" . $this->inlineMd($m[2]) . "</h$lvl>"; }
-      elseif (preg_match('/^[-*]\s+(.+)$/', $t, $m)) { if (!$inList) { $out .= '<ul>'; $inList = TRUE; } $out .= '<li>' . $this->inlineMd($m[1]) . '</li>'; }
-      else { if ($inList) { $out .= '</ul>'; $inList = FALSE; } $out .= '<p>' . $this->inlineMd($t) . '</p>'; }
+      if ($t === '') {
+        if ($inList) {
+          $out .= '</ul>';
+          $inList = FALSE;
+        }
+        continue;
+      }
+      if (preg_match('/^(#{1,3})\s+(.+)$/', $t, $m)) {
+        if ($inList) {
+          $out .= '</ul>';
+          $inList = FALSE;
+        }
+        $lvl = min(4, strlen($m[1]) + 1);
+        $out .= "<h$lvl>" . $this->inlineMd($m[2]) . "</h$lvl>";
+      }
+      elseif (preg_match('/^[-*]\s+(.+)$/', $t, $m)) {
+        if (!$inList) {
+          $out .= '<ul>';
+          $inList = TRUE;
+        }
+        $out .= '<li>' . $this->inlineMd($m[1]) . '</li>';
+      }
+      else {
+        if ($inList) {
+          $out .= '</ul>';
+          $inList = FALSE;
+        }
+        $out .= '<p>' . $this->inlineMd($t) . '</p>';
+      }
     }
-    if ($inList) { $out .= '</ul>'; }
+    if ($inList) {
+      $out .= '</ul>';
+    }
     return $out;
   }
 
@@ -348,8 +483,15 @@ final class DigestController extends ControllerBase {
     return $esc;
   }
 
-  private function renderBuild(string $html, array $tags): array {
-    return ['#type' => 'inline_template', '#template' => '{{ content|raw }}', '#context' => ['content' => $html], '#attached' => ['library' => ['gs_digest/digest'], 'http_header' => [['X-Robots-Tag', 'noindex']]], '#cache' => ['tags' => $tags, 'contexts' => ['url.site', 'url.query_args', 'user.permissions'], 'max-age' => 300]];
+  private function themedBuild(array $build, array $tags): array {
+    $build['#attached']['library'][] = 'gs_digest/digest';
+    $build['#attached']['http_header'][] = ['X-Robots-Tag', 'noindex'];
+    $build['#cache'] = [
+      'tags' => $tags,
+      'contexts' => ['url.site', 'theme', 'url.query_args', 'user.permissions'],
+      'max-age' => 300,
+    ];
+    return $build;
   }
 
 }

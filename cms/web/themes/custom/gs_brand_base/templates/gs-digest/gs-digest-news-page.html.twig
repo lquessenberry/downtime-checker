@@ -1,0 +1,84 @@
+<div class="gs-digest">
+  <header class="gs-digest__header">
+    <p class="gs-digest__eyebrow"><a href="{{ domain_news_url }}">{{ domain }}</a> &middot; {{ date_label }} (CT)</p>
+    <h1 class="gs-digest__title">{{ title }}</h1>
+    {% if deck %}<p class="gs-digest__lede">{{ deck }}</p>{% endif %}
+  </header>
+
+  <div class="gs-digest__kv">
+    <div class="gs-digest__kv-item"><span class="gs-digest__kv-label">{{ 'Domain'|t }}</span>{{ label }}</div>
+    <div class="gs-digest__kv-item"><span class="gs-digest__kv-label">{{ 'Updates bundled'|t }}</span>{{ entries|length }}</div>
+    <div class="gs-digest__kv-item"><span class="gs-digest__kv-label">{{ 'Wiki entries'|t }}</span>{{ wiki_entries|length }}</div>
+    <div class="gs-digest__kv-item"><span class="gs-digest__kv-label">{{ 'Status'|t }}</span><span class="gs-badge gs-badge--state">{{ state_label }}</span></div>
+    {% if draft_count > 0 %}
+      <div class="gs-digest__kv-item"><span class="gs-digest__kv-label">{{ 'Related draft(s)'|t }}</span>{{ draft_count }} {{ 'unpublished review item(s)'|t }}</div>
+    {% endif %}
+  </div>
+
+  {% if editorial_notes %}
+    <div class="gs-digest__note"><strong>{{ 'Editorial notes:'|t }}</strong> {{ editorial_notes|nl2br }}</div>
+  {% endif %}
+
+  <section class="gs-digest__section">
+    <h2>{{ 'What Changed Today'|t }}</h2>
+    <div class="gs-digest__list">
+      {% for e in entries %}
+        <article class="gs-digest__entry">
+          <div class="gs-digest__meta">
+            <span class="gs-badge gs-badge--kind-{{ e.kind }}">{{ e.kind_label }}</span>
+            {% if e.pr %}<span>PR #{{ e.pr }}</span>{% endif %}
+            {% if e.sha %}<code>{{ e.sha }}</code>{% endif %}
+            {% if e.source_uri %}<a href="{{ e.source_uri }}" target="_blank" rel="noopener">{{ 'Source'|t }} &nearr;</a>{% endif %}
+            {% if e.locked %}<span class="gs-badge gs-badge--locked">{{ 'Locked'|t }}</span>{% endif %}
+          </div>
+          <h3>{{ e.title }}</h3>
+          {% if e.summary %}<p>{{ e.summary|nl2br }}</p>{% endif %}
+          {% if e.framing_note %}
+            <div class="gs-digest__note"><strong>{{ 'Editorial framing:'|t }}</strong> {{ e.framing_note }}</div>
+          {% endif %}
+          {% if e.wiki_entries or e.globe_links %}
+            <div class="gs-digest__pills">
+              {% for w in e.wiki_entries %}
+                <a class="gs-pill-link" href="{{ w.url }}">{{ w.title }}{% if w.entry_type_label %} &middot; {{ w.entry_type_label }}{% endif %}</a>
+              {% endfor %}
+              {% for gl in e.globe_links %}
+                <a class="gs-pill-link gs-pill-link--globe" href="{{ gl.uri }}" target="_blank" rel="noopener">{{ gl.title }} &nearr;</a>
+                {% if gl.stage_url %}
+                  <a class="gs-pill-link gs-pill-link--stage" href="{{ gl.stage_url }}">{{ 'Staging /globe'|t }} &rarr;</a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if wiki_entries %}
+    <section class="gs-digest__section">
+      <h2>{{ 'Referenced Wiki Entries'|t }}</h2>
+      <div class="gs-digest__pills">
+        {% for w in wiki_entries %}
+          <a class="gs-pill-link" href="{{ w.url }}">{{ w.title }}</a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if refs %}
+    <section class="gs-digest__section">
+      <h2>{{ 'Matched CMS Layers & Pins'|t }}</h2>
+      <div class="gs-digest__pills">
+        {% for ref in refs %}
+          <span class="gs-badge">{{ ref }}</span>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <nav class="gs-digest__nav" aria-label="{{ 'Digest navigation'|t }}">
+    {% if prev_url %}<a href="{{ prev_url }}">&larr; {{ prev_label }}</a>{% else %}<span></span>{% endif %}
+    <a href="{{ domain_news_url }}">{{ 'All @label digests'|t({'@label': label}) }}</a>
+    {% if next_url %}<a href="{{ next_url }}">{{ next_label }} &rarr;</a>{% else %}<span></span>{% endif %}
+  </nav>
+</div>

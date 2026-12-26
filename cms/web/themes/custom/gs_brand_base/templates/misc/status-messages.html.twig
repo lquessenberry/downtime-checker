@@ -1,0 +1,7 @@
+{% for type, messages in message_list %}
+  <div class="gsb-messages" role="{{ type == 'error' ? 'alert' : 'status' }}" aria-label="{{ status_headings[type] }}">
+    {% for message in messages %}
+      <div class="gsb-msg gsb-msg--{{ type }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endfor %}

@@ -1,0 +1,95 @@
+<?php
+
+/**
+ * @file
+ * Twig theme hooks for domain daily news digests (/news) and wiki (/wiki).
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function gs_digest_theme(): array {
+  return [
+    'gs_digest_news_overview' => [
+      'variables' => [
+        'show_switcher' => FALSE,
+        'tabs' => [],
+        'domains' => [],
+        'digests' => [],
+      ],
+    ],
+    'gs_digest_news_domain' => [
+      'variables' => [
+        'domain' => '',
+        'label' => '',
+        'short_label' => '',
+        'tagline' => '',
+        'map_url' => '',
+        'map_label' => '',
+        'staging_globe_url' => '',
+        'wiki_url' => '/wiki',
+        'show_switcher' => FALSE,
+        'tabs' => [],
+        'digests' => [],
+      ],
+    ],
+    'gs_digest_news_page' => [
+      'variables' => [
+        'domain' => '',
+        'label' => '',
+        'date_label' => '',
+        'title' => '',
+        'deck' => '',
+        'state_label' => '',
+        'draft_count' => 0,
+        'editorial_notes' => '',
+        'entries' => [],
+        'wiki_entries' => [],
+        'refs' => [],
+        'domain_news_url' => '/news',
+        'prev_url' => '',
+        'prev_label' => '',
+        'next_url' => '',
+        'next_label' => '',
+      ],
+    ],
+    'gs_digest_wiki_index' => [
+      'variables' => [
+        'eyebrow' => '',
+        'title' => '',
+        'show_switcher' => FALSE,
+        'tabs' => [],
+        'form_action' => '/wiki',
+        'type_filter' => '',
+        'preview_domain' => '',
+        'search' => '',
+        'type_chips' => [],
+        'groups' => [],
+        'pyrate' => [],
+        'ops' => [],
+      ],
+    ],
+    'gs_digest_wiki_page' => [
+      'variables' => [
+        'title' => '',
+        'space_label' => '',
+        'entry_type_label' => '',
+        'domains' => [],
+        'locked' => FALSE,
+        'framing_note' => '',
+        'globe_links' => [],
+        'precision_label' => '',
+        'coords' => '',
+        'body_html' => '',
+        'source_uri' => '',
+        'refs' => [],
+        'news_digests' => [],
+        'source_commits' => [],
+        'wiki_index_url' => '/wiki',
+        'news_index_url' => '/news',
+      ],
+    ],
+  ];
+}

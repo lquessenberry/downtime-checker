@@ -1,0 +1,27 @@
+/**
+ * No Globe (noglobe.app) brand tokens — extended directly from https://noglobe.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="noglobe.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #09090B;
+  --gs-card-bg: #0c0d11;
+  --gs-card-hover: #14161b;
+  --primary: #FEF9C3;
+  --accent: #A3E635;
+  --accent-line: #A3E635;
+  --text: #FEF9C3;
+  --muted: #A1A1AA;
+  --glass: rgba(9, 9, 11, 0.5);
+  --glow: rgba(163, 230, 53, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #A3E635;
+  --gs-btn-text: #0B1120;
+  --gs-btn-live-text: #0B1120;
+}

@@ -1,0 +1,67 @@
+{% if brand.is_preview %}
+  <div class="gsb-preview-bar" role="region" aria-label="{{ 'Brand theme preview'|t }}">
+    <div class="gsb-preview-bar__left">
+      <span class="gsb-preview-bar__tag">{{ 'Staging preview'|t }}</span>
+      <span>{{ 'Viewing @label (@domain) theme'|t({'@label': brand.label, '@domain': brand.domain}) }}</span>
+    </div>
+    <div class="gsb-preview-bar__right">
+      <select data-gsb-preview-select aria-label="{{ 'Switch brand theme'|t }}">
+        {% for item in brand.preview_domains %}
+          <option value="{{ item.domain }}"{% if item.domain == brand.domain %} selected{% endif %}>{{ item.label }} ({{ item.domain }})</option>
+        {% endfor %}
+      </select>
+      <a href="/_theme-preview">{{ 'All 9 themes'|t }}</a>
+      <a href="{{ brand.preview_exit_url }}">{{ 'Exit preview'|t }}</a>
+    </div>
+  </div>
+{% endif %}
+
+<header class="gsb-header">
+  <div class="nav">
+    <a class="brand" href="{{ brand.home_url|default('/') }}">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"/>
+        <path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      </svg>
+      <span>{{ brand.label }}</span>
+    </a>
+    <nav class="links" aria-label="{{ 'Primary'|t }}">
+      {% for link in brand.nav_links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="nav-actions">
+      <a class="open" href="{{ brand.map_url }}">{{ brand.map_cta }}</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="gsb-main gsb-auth-wrap">
+  <section class="gsb-auth-card" aria-label="{{ 'Account access'|t }}">
+    <a class="gsb-auth-card__brand" href="{{ brand.home_url|default('/') }}">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"/>
+        <path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      </svg>
+      <span>{{ brand.label }}</span>
+    </a>
+    {{ page.highlighted }}
+    {{ page.content }}
+    <div class="gsb-auth-card__links">
+      <a href="{{ brand.home_url|default('/') }}">&larr; {{ brand.label }}</a>
+      <a href="{{ brand.map_url }}">{{ brand.map_cta }} &rarr;</a>
+    </div>
+  </section>
+</main>
+
+<footer class="brand-foot">
+  <div class="wrap">
+    <ul class="foot-links">
+      {% for link in brand.footer_links %}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</footer>

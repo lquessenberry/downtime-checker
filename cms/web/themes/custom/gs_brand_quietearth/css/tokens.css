@@ -1,0 +1,27 @@
+/**
+ * QuietEarth (quietearth.app) brand tokens — extended directly from https://quietearth.app/
+ * No AdSense or advertising libraries are loaded by this theme.
+ */
+:root,
+[data-gs-brand="quietearth.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #0A0A0A;
+  --gs-card-bg: #0d100e;
+  --gs-card-hover: #141916;
+  --primary: #22C55E;
+  --accent: #D97706;
+  --accent-line: #D97706;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(10, 10, 10, 0.5);
+  --glow: rgba(34, 197, 94, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #D97706;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}

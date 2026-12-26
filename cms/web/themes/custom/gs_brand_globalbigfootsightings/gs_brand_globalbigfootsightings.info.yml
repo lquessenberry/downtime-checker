@@ -1,0 +1,21 @@
+name: 'Global Bigfoot Sightings'
+type: theme
+description: 'Global Bigfoot Sightings brand subtheme (cream/blaze orange over forest green) matching globalbigfootsightings.app landing tokens.'
+package: 'Global Status Brands'
+core_version_requirement: ^11
+base theme: gs_brand_base
+logo: favicon.svg
+libraries:
+  - gs_brand_globalbigfootsightings/tokens
+regions:
+  header: 'Header'
+  breadcrumb: 'Breadcrumb'
+  highlighted: 'Messages'
+  help: 'Help'
+  content: 'Content'
+  footer: 'Footer'
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'
+regions_hidden:
+  - page_top
+  - page_bottom
