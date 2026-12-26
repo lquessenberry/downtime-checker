@@ -308,6 +308,8 @@ def build_layers(site, layers):
         add_bible_release5(site, dest)
     if folder in BIBLE_MIGRATIONS_SITES:
         add_bible_migrations(site, dest)
+    if folder == "globalbiblehistory":
+        add_bible_fall_jerusalem(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -841,6 +843,23 @@ def add_bible_migrations(site, dest):
          '    { id: "bible-migrations", group: "group-bible-migrations", title: "Tribe Migrations & Heraldry", sub: "12 Tribes Assyrian Exile (740\u2013722 BC) & Mediterranean routes with side-by-side Tribal & Country Coats of Arms", view: [-15.0, 28.0, 48.0, 65.0], icon: I.column },\n'
          '    { id: "bible-prophecy", group: "group-bible-prophecy",',
          "bible migrations welcome category"),
+    ])
+
+
+BIBLE_FALL_JERUSALEM_DIR = os.path.join(OUT, "bible-fall-jerusalem")
+
+
+def add_bible_fall_jerusalem(site, dest):
+    """Fall of Jerusalem & First Jewish-Roman War (AD 64-70) map layer + Play Timeline (GS-275),
+    globalbiblehistory only. Loads after bible-migrations and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-fall-jerusalem.js", "bible-fall-jerusalem.css", "bible-fall-jerusalem-timeline.js", "bible-fall-jerusalem-timeline.css"):
+        shutil.copyfile(os.path.join(BIBLE_FALL_JERUSALEM_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-fall-jerusalem.js?v=%s"></script>\n  <script src="/bible-fall-jerusalem-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v),
+         "bible fall jerusalem script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-fall-jerusalem.css?v=%s" />\n  <link rel="stylesheet" href="/bible-fall-jerusalem-timeline.css?v=%s" />\n</head>' % (v, v), "bible fall jerusalem css"),
     ])
 
 
