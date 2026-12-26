@@ -171,3 +171,152 @@
 #selected.is-fullscreen .bm-heraldry-img-wrap, #selected.popup-fs .bm-heraldry-img-wrap, #selected-card.is-fullscreen .bm-heraldry-img-wrap {
   height: 220px;
 }
+
+/* Biblical Traits -> Country Match comparison table */
+.bm-traits-box {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: rgba(243, 201, 105, 0.07);
+  border: 1px solid rgba(243, 201, 105, 0.28);
+}
+.bm-traits-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(243, 201, 105, 0.22);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #f3c969;
+}
+.bm-trait-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11.5px;
+  line-height: 1.38;
+}
+.bm-trait-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.bm-trait-bib {
+  color: #f4e7c6;
+}
+.bm-trait-match {
+  color: #c5e8d4;
+}
+
+/* Historical Document & Artifact popup styling */
+.bm-doc-banner {
+  margin: 8px 0 10px;
+  padding: 8px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), rgba(14, 20, 34, 0.94));
+  border: 1px solid rgba(243, 201, 105, 0.42);
+  text-align: center;
+}
+.bm-doc-banner img {
+  max-width: 100%;
+  height: auto;
+  max-height: 165px;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto 6px;
+}
+.bm-doc-cap {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f5de9b;
+}
+.bm-nav-group-label {
+  display: block;
+  width: 100%;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a9b8cf;
+  margin: 4px 0 2px;
+}
+.bm-nav-btn.is-doc {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(58, 42, 16, 0.72);
+  color: #fde68a;
+}
+.bm-nav-btn.is-doc:hover {
+  background: rgba(245, 158, 11, 0.3);
+  border-color: #fbbf24;
+  color: #fff;
+}
+.bm-nav-btn.is-doc.is-current {
+  background: rgba(83, 209, 122, 0.25);
+  border-color: #53d17a;
+  color: #e8fff0;
+}
+#selected.is-fullscreen .bm-doc-banner img,
+#selected.popup-fs .bm-doc-banner img {
+  max-height: 240px;
+}
+
+/* Place-Name Trail box */
+.bm-places-box {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: rgba(34, 211, 238, 0.07);
+  border: 1px solid rgba(34, 211, 238, 0.30);
+}
+.bm-places-title {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #67e8f9;
+  margin-bottom: 5px;
+}
+.bm-places-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.bm-place-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  color: #cffafe;
+}
+.bm-places-note {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #d5e6f2;
+}
+.bm-nav-btn.is-dan {
+  border-color: rgba(34, 211, 238, 0.42);
+  background: rgba(14, 48, 66, 0.72);
+  color: #a5f3fc;
+}
+.bm-nav-btn.is-dan:hover {
+  background: rgba(34, 211, 238, 0.25);
+  border-color: #22d3ee;
+  color: #fff;
+}
+.bm-nav-btn.is-dan.is-current {
+  background: rgba(83, 209, 122, 0.25);
+  border-color: #53d17a;
+  color: #e8fff0;
+}
