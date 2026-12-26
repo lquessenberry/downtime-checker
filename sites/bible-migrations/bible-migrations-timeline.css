@@ -1,0 +1,116 @@
+/* globalbiblehistory.app only — Play Tribe Migrations Timeline panel & battle card (GS-273). Zero outbound links. */
+.bmt-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 64px;
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100vh - 150px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 15, 24, 0.96);
+  color: #e2e8f0;
+  border: 1px solid rgba(243, 201, 105, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(12px);
+  z-index: 2400;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+}
+.bmt-panel.bmt-card {
+  left: auto;
+  right: 16px;
+  bottom: auto;
+  top: 80px;
+  width: min(420px, calc(100vw - 24px));
+}
+.bmt-panel.is-hidden { display: none !important; }
+.bmt-panel.is-min { max-height: none; height: auto !important; }
+.bmt-panel.is-min .bmt-body { display: none !important; }
+.bmt-panel.is-full {
+  left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: 100vw !important; max-width: 100vw !important; height: 100vh !important; max-height: 100vh !important;
+  border-radius: 0 !important; z-index: 2600 !important;
+}
+.bmt-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; cursor: move; touch-action: none; user-select: none;
+  background: linear-gradient(90deg, rgba(243, 201, 105, 0.18), rgba(15, 23, 42, 0.4));
+  border-bottom: 1px solid rgba(243, 201, 105, 0.25);
+}
+.bmt-title { font-weight: 700; color: #fde68a; font-size: 14px; }
+.bmt-ctrls { display: flex; gap: 4px; }
+.bmt-icon-btn {
+  width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(30, 41, 59, 0.9); color: #e2e8f0; font-size: 16px; line-height: 1; cursor: pointer;
+}
+.bmt-icon-btn:hover { background: rgba(51, 65, 85, 0.95); }
+.bmt-body { padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.bmt-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bmt-lbl { color: #cbd5e1; font-weight: 600; }
+.bmt-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; flex: none; background: #f3c969; }
+.bmt-select {
+  flex: 1; min-width: 0; background: #0f172a; color: #f8fafc; border: 1px solid rgba(243, 201, 105, 0.5);
+  border-radius: 6px; padding: 6px 8px; font-size: 13px;
+}
+.bmt-select.bmt-speed { flex: none; width: 72px; }
+.bmt-btn {
+  border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.95); color: #f1f5f9;
+  border-radius: 6px; padding: 6px 12px; cursor: pointer; font-weight: 600;
+}
+.bmt-btn.bmt-play { background: #15803d; border-color: #22c55e; }
+.bmt-summary { display: flex; gap: 10px; align-items: center; background: rgba(30, 41, 59, 0.55); border-radius: 8px; padding: 6px 8px; }
+.bmt-sum-text { line-height: 1.35; }
+.bmt-heraldry { display: flex; align-items: center; gap: 4px; flex: none; }
+.bmt-heraldry figure { margin: 0; text-align: center; width: 62px; }
+.bmt-heraldry img { width: 56px; height: 64px; object-fit: contain; background: rgba(255,255,255,0.06); border-radius: 6px; }
+.bmt-heraldry figcaption { font-size: 10px; color: #cbd5e1; line-height: 1.1; }
+.bmt-arrow { font-size: 20px; }
+.bmt-scrub-wrap { padding: 2px 4px 0; }
+.bmt-scrub { width: 100%; accent-color: #f3c969; }
+.bmt-marks { position: relative; height: 16px; font-size: 10px; color: #94a3b8; }
+.bmt-marks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.bmt-marks span:first-child { transform: none; }
+.bmt-marks span:last-child { transform: translateX(-100%); }
+.bmt-era { background: rgba(15, 23, 42, 0.8); border-left: 3px solid #f3c969; border-radius: 6px; padding: 6px 8px; }
+.bmt-era-date { font-weight: 700; color: #fde68a; }
+.bmt-era-title { font-weight: 600; margin-top: 2px; }
+.bmt-era-text { color: #cbd5e1; margin-top: 2px; line-height: 1.35; }
+.bmt-toggles label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.bmt-sec-title { font-weight: 700; color: #fde68a; margin-bottom: 4px; }
+.bmt-battles, .bmt-legend { background: rgba(30, 41, 59, 0.45); border-radius: 8px; padding: 6px 8px; }
+.bmt-opponents { line-height: 1.35; margin-bottom: 4px; }
+.bmt-muted { color: #94a3b8; }
+.bmt-blist { list-style: none; margin: 0; padding: 0; max-height: 150px; overflow-y: auto; }
+.bmt-bitem { padding: 4px 6px; border-radius: 6px; cursor: pointer; opacity: 0.55; line-height: 1.3; }
+.bmt-bitem.is-reached { opacity: 1; }
+.bmt-bitem.is-active { background: rgba(243, 201, 105, 0.18); outline: 1px solid rgba(243, 201, 105, 0.6); }
+.bmt-bitem:hover { background: rgba(148, 163, 184, 0.15); }
+.bmt-bdate { color: #fde68a; font-weight: 600; }
+.bmt-bopp { color: #cbd5e1; font-size: 12px; }
+.bmt-legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; max-height: 140px; overflow-y: auto; }
+.bmt-leg { display: flex; align-items: center; gap: 6px; background: none; border: 0; color: #e2e8f0; text-align: left; cursor: pointer; padding: 2px; font-size: 12px; }
+.bmt-leg:hover { color: #fff; }
+.bmt-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.7); flex: none; vertical-align: middle; }
+.bmt-leg-single { display: flex; align-items: center; gap: 6px; }
+.bmt-battle-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.bmt-battle-icon { width: 44px; height: 44px; }
+.bmt-battle-name { font-weight: 700; font-size: 15px; color: #fde68a; }
+.bmt-battle-date { color: #cbd5e1; }
+.bmt-battle-card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; }
+.bmt-battle-card dt { color: #94a3b8; font-weight: 600; }
+.bmt-battle-card dd { margin: 0; line-height: 1.35; }
+@media (max-width: 640px) {
+  .bmt-panel { left: 6px; right: 6px; bottom: 56px; width: auto; max-height: 52vh; }
+  .bmt-panel.bmt-card { top: 60px; bottom: auto; max-height: 70vh; }
+  .bmt-legend-grid { grid-template-columns: 1fr; }
+  .bmt-heraldry figure { width: 52px; }
+  .bmt-heraldry img { width: 46px; height: 54px; }
+}
+
+.bmt-panel .gsa-fs-btn { display: none !important; }
+
+.bmt-panel .gsa-fs-btn { display: none !important; }
+
+.bmt-panel .gsa-fs-btn { display: none !important; }
