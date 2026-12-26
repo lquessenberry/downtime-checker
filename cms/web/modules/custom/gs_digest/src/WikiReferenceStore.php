@@ -105,7 +105,8 @@ final class WikiReferenceStore {
       $node->set('field_editorial_locked', FALSE);
     }
 
-    $linkTitle = trim((string) ($ref['link_title'] ?? ('Open on ' . $domain)));
+    $globeUrl = DomainRegistry::withDirectMapParams($globeUrl);
+    $linkTitle = DomainRegistry::fixLinkTitleDomain($globeUrl, trim((string) ($ref['link_title'] ?? ('Open on ' . $domain))));
     $node->setTitle(mb_substr($wikiTitle . ' — ' . $domain, 0, 250));
     if ($wikiNid !== NULL) {
       $node->set('field_wiki_page', $wikiNid);
