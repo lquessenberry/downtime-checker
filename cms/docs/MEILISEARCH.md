@@ -41,7 +41,8 @@ Every document includes `id`, `drupal_nid`, `type`, `domains`, `primary_domain`,
   - `drush gs-search:verify`
 
 ## How to Search
-- **JSON API:** `GET /api/gs-search?q=<query>&domain=<domain>&type=<bundle>&layer=<layer>&lat=<lat>&lon=<lon>&radius_km=<km>&limit=20`
+- **JSON API:** `GET /api/gs-search?q=<query>&domain=<domain>&type=<bundle>&layer=<layer>&lat=<lat>&lon=<lon>&radius_km=<km>&sort=distance&limit=20`
+- **Viewport search (`_geoBoundingBox`):** pass either `&bbox=west,south,east,north` or `&north=<lat>&south=<lat>&east=<lon>&west=<lon>`. Antimeridian (date line) crossings (`west > east`) automatically split into a grouped `OR` across `[west, 180]` and `[-180, east]` while keeping access/published filters ANDed across both halves. Existing `_geo`, `lat`/`lon`, and `_geoRadius` queries remain intact, and no Meilisearch keys are exposed to the browser.
 - **Site pages index:** add `&index=site_pages&page_kind=landing|methodology|start`
 - **Admin status dashboard:** `/admin/config/search/gs-search` (requires `view gs_search status` permission)
 - **Stats API:** `GET /api/gs-search/stats` (requires `view gs_search status` permission)

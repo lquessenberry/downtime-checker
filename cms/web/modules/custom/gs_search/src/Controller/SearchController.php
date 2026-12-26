@@ -15,6 +15,10 @@ use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Search API and staff status dashboard for Meilisearch.
+ *
+ * All queries are routed server-side through Drupal so Meilisearch stays
+ * private on Fly 6PN and access/sensitivity filters are always enforced.
+ * No Meilisearch keys are ever returned to the browser.
  */
 final class SearchController extends ControllerBase {
 
@@ -43,7 +47,7 @@ final class SearchController extends ControllerBase {
       ? SearchIndexer::INDEX_SITE_PAGES
       : SearchIndexer::INDEX_CONTENT;
 
-    $filters = $this->accessFilter->buildFilter([
+    $reqParams = [
       'domain' => $request->query->get('domain'),
       'type' => $request->query->get('type'),
       'layer' => $request->query->get('layer'),
@@ -51,9 +55,16 @@ final class SearchController extends ControllerBase {
       'lat' => $request->query->get('lat'),
       'lon' => $request->query->get('lon'),
       'radius_km' => $request->query->get('radius_km'),
-    ]);
+      'bbox' => $request->query->get('bbox'),
+      'north' => $request->query->get('north'),
+      'south' => $request->query->get('south'),
+      'east' => $request->query->get('east'),
+      'west' => $request->query->get('west'),
+    ];
 
-    $res = $this->client->search($index, [
+    $filters = $this->accessFilter->buildFilter($reqParams);
+
+    $payload = [
       'q' => $q,
       'limit' => $limit,
       'offset' => $offset,
@@ -61,12 +72,21 @@ final class SearchController extends ControllerBase {
       'attributesToCrop' => ['summary:160', 'body:220'],
       'attributesToHighlight' => ['title', 'summary', 'scripture_ref'],
       'facets' => ['domains', 'type', 'layer'],
-    ]);
+    ];
+
+    // Optional geo sort when radius center is provided (keeps default relevance
+    // ranking otherwise).
+    if (isset($reqParams['lat'], $reqParams['lon']) && is_numeric($reqParams['lat']) && is_numeric($reqParams['lon']) && $request->query->get('sort') === 'distance') {
+      $payload['sort'] = [sprintf('_geoPoint(%F, %F):asc', (float) $reqParams['lat'], (float) $reqParams['lon'])];
+    }
+
+    $res = $this->client->search($index, $payload);
 
     if (!$res['ok']) {
       return new JsonResponse(['error' => 'Search query failed.'], 502);
     }
-    return new JsonResponse([
+
+    $response = new JsonResponse([
       'query' => $q,
       'index' => $index,
       'hits' => $res['data']['hits'] ?? [],
@@ -74,7 +94,10 @@ final class SearchController extends ControllerBase {
       'processingTimeMs' => $res['data']['processingTimeMs'] ?? 0,
       'facets' => $res['data']['facetDistribution'] ?? [],
       'tiers_applied' => $this->accessFilter->allowedTiers(),
+      'bbox_applied' => $this->accessFilter->buildBoundingBoxFilter($reqParams) !== NULL,
     ]);
+    $response->headers->set('Cache-Control', 'private, no-store');
+    return $response;
   }
 
   public function stats(): JsonResponse {
