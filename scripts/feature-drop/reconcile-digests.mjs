@@ -137,6 +137,20 @@ async function main() {
           '--secret-file', secretFile,
           '--out', manifestOut,
         ], { stdio: 'inherit', env: { ...process.env, FEATURE_DROP_INGEST_SECRET: secret } });
+        // Apply any URL fixes (including bare links and Bigfoot Sightings -> on=bigfoot) before capturing.
+        const manifestObj = JSON.parse(fs.readFileSync(manifestOut, 'utf8'));
+        const urlFixes = [];
+        for (const c of (manifestObj.captures || [])) {
+          for (const r of (c.references || [])) {
+            if (r.changed && r.original_url !== r.globe_url && r.space === 'app_reference') {
+              urlFixes.push({ slug: r.wiki_slug, old_url: r.original_url, new_url: r.globe_url, title: r.link_title });
+            }
+          }
+        }
+        summary.url_fixes_found = urlFixes.length;
+        for (let i = 0; i < urlFixes.length; i += 20) {
+          await signedPost(cmsUrl + '/api/digest/references/sync', secret, { url_fixes: urlFixes.slice(i, i + 20) });
+        }
         const capOut = execFileSync('node', [
           scriptDir + 'capture-wiki-screenshots.mjs',
           '--manifest', manifestOut,

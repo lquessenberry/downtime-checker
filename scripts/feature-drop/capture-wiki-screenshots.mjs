@@ -461,14 +461,16 @@ async function main() {
   if (args.onlyDomain) {
     targets = targets.filter((t) => t.app_domain === args.onlyDomain);
   }
-  if (args.offset > 0) targets = targets.slice(args.offset);
-  if (args.limit > 0) targets = targets.slice(0, args.limit);
+  // Apply offset/limit here only for --upload-only; for capture mode apply after filtering already-captured items.
 
   if (args.uploadOnly) {
     if (!args.cmsUrl) throw new Error('--upload-only requires --cms-url');
     const secret = (process.env.FEATURE_DROP_INGEST_SECRET || fs.readFileSync(args.secretFile, 'utf8')).trim();
     let uploaded = 0, failed = 0, skipped = 0;
-    for (const entry of targets) {
+    let upTargets = targets;
+    if (args.offset > 0) upTargets = upTargets.slice(args.offset);
+    if (args.limit > 0) upTargets = upTargets.slice(0, args.limit);
+    for (const entry of upTargets) {
       const webpPath = path.join(args.outDir, entry.capture_key + '.webp');
       const r = prev.get(entry.capture_key);
       if (fs.existsSync(webpPath)) {
@@ -504,6 +506,12 @@ async function main() {
     return true;
   });
 
+  const todoAll = todo;
+  let todoSlice = todoAll;
+  if (args.offset > 0) todoSlice = todoSlice.slice(args.offset);
+  if (args.limit > 0) todoSlice = todoSlice.slice(0, args.limit);
+  todo.length = 0;
+  todo.push(...todoSlice);
   if (!todo.length) {
     console.log(JSON.stringify({ ok: true, todo: 0, already_captured: targets.length }));
     return;
