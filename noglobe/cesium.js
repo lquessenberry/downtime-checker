@@ -516,7 +516,7 @@ async function setAllGraphics(on) {
   const token = ++graphicsToken;
   if (on) {
     if (state.terrain !== "world") terrainBeforeHigh = state.terrain || "ellipsoid";
-    basemapBeforeHigh = state.basemap || "streets";
+    basemapBeforeHigh = state.basemap || "satellite";
     graphicsHigh = true;
     syncGraphicsButton();
     tuneQuality(state.basemap || "natural");

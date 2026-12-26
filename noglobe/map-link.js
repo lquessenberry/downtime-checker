@@ -5,19 +5,28 @@
      hd, pt     heading and pitch in degrees, only when the view is not straight down
      on         comma-separated layers that are on
                 bare key = map layer, x: = extra layer, c: = live cams, f: = community feed
+     sim        simulator to open (allowlisted passive simulators only)
+     sdr        comma-separated passive RF map layers (hfspots, repeaters, rfcov)
+     pin        optional pin name to open inside an enabled extra layer
    splash= and welcome= stay in the URL. A visit with no lat/lon/z is unchanged.
-   SDR stays out of the link so opening one never starts a radio. */
+   SDR hardware radio stays out of the link so opening one never starts a radio. */
 (function (root) {
   "use strict";
 
   var KEY = /^[a-z0-9][a-z0-9_-]{0,80}$/i;
-  var RAW = { lat: 1, lon: 1, z: 1, hd: 1, pt: 1, on: 1 };
+  var RAW = { lat: 1, lon: 1, z: 1, hd: 1, pt: 1, on: 1, sim: 1, sdr: 1 };
+  var ALLOWED_SIMS = {
+    disease: 1, chembio: 1, tornado: 1, asteroid: 1, volcano: 1,
+    wildfire: 1, hurricane: 1, flood: 1, dambreak: 1, earthquake: 1,
+  };
+  var ALLOWED_SDR_RF = { hfspots: 1, repeaters: 1, rfcov: 1 };
   var viewer = null;
   var armed = false;
   var applying = false;
   var allowWrite = false;
   var timer = 0;
   var copyTimer = 0;
+  var deepTimer = 0;
 
   function params() {
     try { return new URLSearchParams(root.location.search); }
@@ -229,45 +238,153 @@
     return true;
   }
 
+  function applyDeepFeatures(spec) {
+    var q = params();
+    var wantSim = String(q.get("sim") || "").trim().toLowerCase();
+    if (!ALLOWED_SIMS[wantSim]) wantSim = "";
+    var wantSdr = String(q.get("sdr") || "").split(",").map(function (s) {
+      return s.trim().toLowerCase();
+    }).filter(function (s) { return Boolean(ALLOWED_SDR_RF[s]); });
+    var wantPin = String(q.get("pin") || "").trim();
+    var pendingExtra = spec && spec.extra ? spec.extra.slice() : [];
+    if (!wantSim && !wantSdr.length && !wantPin && !pendingExtra.length) return;
+
+    var doneSim = !wantSim;
+    var doneSdr = {};
+    var donePin = !wantPin;
+    var tries = 0;
+    var maxTries = 60; // up to ~18s for late-registered layers & async packs
+
+    function tick() {
+      tries += 1;
+      var remainingExtra = [];
+      if (pendingExtra.length && root.GsaExtraLayers && root.GsaExtraLayers.setActive) {
+        for (var i = 0; i < pendingExtra.length; i += 1) {
+          var ek = pendingExtra[i];
+          if (root.GsaExtraLayers.isOn(ek)) continue;
+          // Retry late-registered extra layers (e.g. Bible History dynamic layers).
+          var hasReg = Boolean(root.GsaExtraLayers.registry && root.GsaExtraLayers.registry.layers &&
+            root.GsaExtraLayers.registry.layers.some(function (l) { return l.key === ek; }));
+          if (hasReg || (root.GsaExtraLayers.state && Object.prototype.hasOwnProperty.call(root.GsaExtraLayers.state, ek))) {
+            applying = true;
+            try { root.GsaExtraLayers.setActive(ek, true); } finally { applying = false; }
+          } else {
+            remainingExtra.push(ek);
+          }
+        }
+        pendingExtra = remainingExtra;
+      }
+
+      if (!doneSim) {
+        var simBtn = document.querySelector('[data-sim-toggle="' + wantSim + '"]');
+        if (simBtn) {
+          if (simBtn.getAttribute("aria-pressed") !== "true") simBtn.click();
+          doneSim = true;
+          var hostSim = document.getElementById("cesium");
+          if (hostSim) hostSim.dataset.mapLinkSim = wantSim;
+        }
+      }
+
+      var sdrLeft = false;
+      for (var j = 0; j < wantSdr.length; j += 1) {
+        var sk = wantSdr[j];
+        if (doneSdr[sk]) continue;
+        var sdrBtn = document.querySelector('[data-sdr-toggle="' + sk + '"], [data-rf-layer="' + sk + '"]');
+        if (sdrBtn) {
+          if (sdrBtn.getAttribute("aria-pressed") !== "true") sdrBtn.click();
+          doneSdr[sk] = true;
+          var hostSdr = document.getElementById("cesium");
+          if (hostSdr) hostSdr.dataset.mapLinkSdr = wantSdr.join(",");
+        } else {
+          sdrLeft = true;
+        }
+      }
+
+      if (!donePin && root.GsaExtraLayers && root.GsaExtraLayers.findPin && root.GsaMap && root.GsaMap.showCard) {
+        var found = root.GsaExtraLayers.findPin(wantPin, spec ? spec.extra : []);
+        if (found) {
+          donePin = true;
+          if (!hasView(q) && viewer && root.Cesium && Number.isFinite(found.lat) && Number.isFinite(found.lon)) {
+            if (root.GsaWelcome && root.GsaWelcome.releaseCamera) root.GsaWelcome.releaseCamera();
+            viewer.camera.setView({
+              destination: root.Cesium.Cartesian3.fromDegrees(found.lon, found.lat, 450000),
+              orientation: { heading: 0, pitch: root.Cesium.Math.toRadians(-90), roll: 0 },
+            });
+          }
+          try {
+            // showCard takes card HTML, not the pin object.
+            var pinEsc = (root.GsaExtraLayers && root.GsaExtraLayers.esc) || function (s) {
+              return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+              });
+            };
+            var pinExtra = "";
+            try { pinExtra = (root.GsaExtraLayers.popupHtml && root.GsaExtraLayers.popupHtml(found)) || ""; } catch (e2) {}
+            var pinHtml = "<b>" + pinEsc(found.kind || "") + "</b> " + pinEsc(found.name || wantPin);
+            if (Number.isFinite(found.lat) && Number.isFinite(found.lon)) {
+              pinHtml += "<br>" + Number(found.lat).toFixed(2) + ", " + Number(found.lon).toFixed(2);
+            }
+            root.GsaMap.showCard(pinHtml + pinExtra);
+          } catch (e) {}
+          var hostPin = document.getElementById("cesium");
+          if (hostPin) hostPin.dataset.mapLinkPin = found.name || wantPin;
+        }
+      }
+
+      var more = !doneSim || sdrLeft || !donePin || pendingExtra.length > 0;
+      if (more && tries < maxTries) {
+        deepTimer = root.setTimeout(tick, 300);
+      }
+    }
+
+    root.clearTimeout(deepTimer);
+    deepTimer = root.setTimeout(tick, 150);
+  }
+
   function applyLayers() {
     var q = params();
-    if (!q.has("on")) return false;
-    var spec = splitOn(q.get("on"));
-    applying = true;
-    try {
-      var built = wantSet(spec.built);
-      if (root.GsaMap && root.GsaMap.layerKeys && root.GsaMap.setLayer) {
-        root.GsaMap.layerKeys().forEach(function (key) {
-          var on = Boolean(built[key]);
-          if (Boolean(root.GsaMap.isOn(key)) !== on) root.GsaMap.setLayer(key, on, { fly: false, quiet: true });
-        });
+    var hasOn = q.has("on");
+    var hasDeep = Boolean(q.get("sim") || q.get("sdr") || q.get("pin"));
+    if (!hasOn && !hasDeep) return false;
+    var spec = hasOn ? splitOn(q.get("on")) : { built: [], extra: [], cams: [], feed: [] };
+    if (hasOn) {
+      applying = true;
+      try {
+        var built = wantSet(spec.built);
+        if (root.GsaMap && root.GsaMap.layerKeys && root.GsaMap.setLayer) {
+          root.GsaMap.layerKeys().forEach(function (key) {
+            var on = Boolean(built[key]);
+            if (Boolean(root.GsaMap.isOn(key)) !== on) root.GsaMap.setLayer(key, on, { fly: false, quiet: true });
+          });
+        }
+        if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) {
+          var extra = wantSet(spec.extra);
+          Object.keys(root.GsaExtraLayers.state || {}).forEach(function (key) {
+            if (root.GsaExtraLayers.isOn(key) && !extra[key]) root.GsaExtraLayers.setActive(key, false);
+          });
+          spec.extra.forEach(function (key) {
+            if (!root.GsaExtraLayers.isOn(key)) root.GsaExtraLayers.setActive(key, true);
+          });
+        }
+        if (root.GsaLiveCams && root.GsaLiveCams.LAYERS && root.GsaLiveCams.setActive) {
+          var cams = wantSet(spec.cams);
+          root.GsaLiveCams.LAYERS.forEach(function (layer) {
+            var on = Boolean(cams[layer.key]);
+            if (root.GsaLiveCams.isOn(layer.key) !== on) root.GsaLiveCams.setActive(layer.key, on);
+          });
+        }
+        if (root.GsaCommunity && root.GsaCommunity.keys && root.GsaCommunity.setLayer) {
+          var feed = wantSet(spec.feed);
+          root.GsaCommunity.keys.forEach(function (key) {
+            var on = Boolean(feed[key]);
+            if (root.GsaCommunity.isOn(key) !== on) root.GsaCommunity.setLayer(key, on);
+          });
+        }
+      } finally {
+        applying = false;
       }
-      if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) {
-        var extra = wantSet(spec.extra);
-        Object.keys(root.GsaExtraLayers.state || {}).forEach(function (key) {
-          if (root.GsaExtraLayers.isOn(key) && !extra[key]) root.GsaExtraLayers.setActive(key, false);
-        });
-        spec.extra.forEach(function (key) {
-          if (!root.GsaExtraLayers.isOn(key)) root.GsaExtraLayers.setActive(key, true);
-        });
-      }
-      if (root.GsaLiveCams && root.GsaLiveCams.LAYERS && root.GsaLiveCams.setActive) {
-        var cams = wantSet(spec.cams);
-        root.GsaLiveCams.LAYERS.forEach(function (layer) {
-          var on = Boolean(cams[layer.key]);
-          if (root.GsaLiveCams.isOn(layer.key) !== on) root.GsaLiveCams.setActive(layer.key, on);
-        });
-      }
-      if (root.GsaCommunity && root.GsaCommunity.keys && root.GsaCommunity.setLayer) {
-        var feed = wantSet(spec.feed);
-        root.GsaCommunity.keys.forEach(function (key) {
-          var on = Boolean(feed[key]);
-          if (Boolean(root.GsaCommunity.isOn(key)) !== on) root.GsaCommunity.setLayer(key, on);
-        });
-      }
-    } finally {
-      applying = false;
     }
+    applyDeepFeatures(spec);
     return true;
   }
 
