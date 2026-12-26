@@ -311,7 +311,21 @@
               orientation: { heading: 0, pitch: root.Cesium.Math.toRadians(-90), roll: 0 },
             });
           }
-          try { root.GsaMap.showCard(found); } catch (e) {}
+          try {
+            // showCard takes card HTML, not the pin object.
+            var pinEsc = (root.GsaExtraLayers && root.GsaExtraLayers.esc) || function (s) {
+              return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+              });
+            };
+            var pinExtra = "";
+            try { pinExtra = (root.GsaExtraLayers.popupHtml && root.GsaExtraLayers.popupHtml(found)) || ""; } catch (e2) {}
+            var pinHtml = "<b>" + pinEsc(found.kind || "") + "</b> " + pinEsc(found.name || wantPin);
+            if (Number.isFinite(found.lat) && Number.isFinite(found.lon)) {
+              pinHtml += "<br>" + Number(found.lat).toFixed(2) + ", " + Number(found.lon).toFixed(2);
+            }
+            root.GsaMap.showCard(pinHtml + pinExtra);
+          } catch (e) {}
           var hostPin = document.getElementById("cesium");
           if (hostPin) hostPin.dataset.mapLinkPin = found.name || wantPin;
         }
