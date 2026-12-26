@@ -228,6 +228,18 @@
     }
     if (p.place) out.push('<div class="bla-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    if (root.GsaBibleScenePicHtml && p.id === "sinai") {
+      // GS-306: Will's original Batch 2 illustration (copyright-free).
+      out.push(root.GsaBibleScenePicHtml({ src: "mount-sinai-ten-commandments.jpg", title: "Mount Sinai \u00b7 The Ten Commandments & the Beginning of Biblical Law",
+        ref: "Exodus 19:16\u201320; 20:1\u201317; 31:18",
+        caption: "At Sinai the LORD descended in fire and gave Moses the Ten Commandments, written with the finger of God \u2014 the foundation of the biblical law that later shaped Western and American law." }));
+    }
+    if (root.GsaBibleScenePicHtml && p.id === "runnymede") {
+      // GS-306: Will's original Batch 2 illustration (copyright-free).
+      out.push(root.GsaBibleScenePicHtml({ src: "magna-carta-runnymede.jpg", title: "Magna Carta Sealed at Runnymede, June 15, 1215",
+        ref: "Magna Carta (1215), clauses 1 & 39",
+        caption: "King John sealed Magna Carta at Runnymede beside the Thames, with Archbishop Stephen Langton mediating. It affirmed that the king is under the law \u2014 a principle rooted in the biblical higher law given at Sinai." }));
+    }
     if (!p.type) {
       out.push('<div class="bla-nav">' + list.map(function (q) {
         return '<button type="button" class="bla-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bla-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
