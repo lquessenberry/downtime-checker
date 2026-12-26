@@ -1,0 +1,42 @@
+/* globalbiblehistory.app only — Bruce Gore Step 5 (GS-281): Church History Step 5 cards. Zero outbound links. */
+.bch-card { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.4; container-type: inline-size; }
+.bch-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bch-step { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+.bch-date { display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(243, 201, 105, 0.14); border: 1px solid rgba(243, 201, 105, 0.45); color: #fae19e; font-size: 11.5px; font-weight: 700; }
+.bch-place { color: #cbd5e1; font-style: italic; }
+/* Normal-width pin popups read as one clean column; side-by-side only when the card is wide (full screen / wide panels). */
+.bch-compare { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.bch-box { border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; }
+.bch-box-title { font-weight: 800; font-size: 12.5px; }
+.bch-scripture { background: rgba(120, 83, 14, 0.28); border: 1px solid rgba(243, 201, 105, 0.6); border-left: 4px solid #f3c969; }
+.bch-scripture .bch-box-title { color: #fde68a; }
+.bch-history { background: rgba(6, 78, 59, 0.32); border: 1px solid rgba(52, 211, 153, 0.55); border-left: 4px solid #34d399; }
+.bch-history .bch-box-title { color: #6ee7b7; }
+.bch-ref, .bch-hdate { font-weight: 700; color: #f8fafc; font-size: 11.5px; }
+.bch-quote { color: #fef3c7; }
+.bch-note { color: #e2e8f0; font-size: 11.5px; opacity: 0.9; }
+.bch-htext { color: #ecfdf5; }
+.bch-wit { color: #cbd5e1; font-size: 11px; }
+.bch-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.bch-nav-btn { min-width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.9); color: #e2e8f0; cursor: pointer; font-size: 11px; font-weight: 700; }
+.bch-nav-btn.is-current { background: #f3c969; color: #111827; }
+.bch-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #cbd5e1; }
+.bch-legend i { display: inline-block; margin-right: 4px; vertical-align: middle; }
+.bch-legend .bch-swatch { width: 12px; height: 12px; border-radius: 3px; opacity: 0.85; }
+.bch-legend .bch-line { width: 18px; height: 4px; border-radius: 2px; }
+.bch-credit { color: #94a3b8; font-size: 10.5px; }
+@container (min-width: 680px) {
+  .bch-compare { grid-template-columns: 1fr 1fr; }
+}
+#selected.gsa-popup-fs .bch-compare { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .bch-compare { grid-template-columns: 1fr; }
+}
+#selected.bch-pin-open { position: absolute; }
+#selected .bch-pin-min {
+  position: absolute; top: 6px; right: 84px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#selected.bch-pin-minimized .selected-body { display: none !important; }
+#selected.bch-pin-minimized { max-height: 48px !important; min-height: 48px; }
