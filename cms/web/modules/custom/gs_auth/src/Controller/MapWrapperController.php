@@ -254,7 +254,7 @@ final class MapWrapperController extends ControllerBase {
       ->accessCheck(FALSE)
       ->condition('type', 'gs_wiki_page')
       ->condition('status', 1)
-      ->condition('field_slug', $slug)
+      ->condition('field_machine_name', $slug)
       ->range(0, 1)
       ->execute();
     if ($ids) {
