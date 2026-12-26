@@ -105,20 +105,8 @@ BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-ad
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
 # Every other site is built without them, byte for byte as before (drop_cryptids).
 CRYPTID_SITES = {"globalbigfootsightings"}
-# globalbigfootsightings only (Will, Dec 16 2026, 9:19-9:27 PM CT): opening splash from his video (no sound);
-# the text from his "Do You Believe?" image fades in over the end of the video (sites/bigfoot-splash/).
-# globalsims only (Will, Dec 17 2026, 7:08 AM CT): opening splash from his video (no sound), no text
-# overlay because the video has its own title (sites/sims-splash/).
-# sdr-mesh only (Will, Dec 22 2026): opening splash from the approved sdr-mesh-splash-v3 video
-# (silent, no audio track; SKIP button; sites/sdrmesh-splash/). The same MP4 is also
-# copied to the site root as /sdr-mesh-splash.mp4 so it can be downloaded directly.
-SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash", "sdr-mesh": "sdrmesh-splash", "globalbiblehistory": "bible-splash"}
-SPLASH_NOTE = {
-    "globalbigfootsightings": 'Opening splash (Will\'s video, text from his "Do You Believe?" image fading in at the end, no sound)',
-    "globalsims": "Opening splash (Will\'s video, no sound)",
-    "sdr-mesh": "Opening splash (approved sdr-mesh-splash-v3 video, silent, SKIP button)",
-    "globalbiblehistory": "Opening splash (Will's Global Bible History video, Sound toggle + SKIP button)",
-}
+# GS-314 (Will, Dec 26 2026): the opening splash videos (bigfoot, sims, sdr-mesh, bible) are removed;
+# every site now opens straight into the globe from its landing page.
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
 
@@ -159,19 +147,26 @@ def build_index(site, groups):
 
     # Loading splash: head scripts, then the splash markup before the header.
     a = page.find("  <script>\n    // SPLASH_MODE picks")
-    if a < 0:
-        raise SystemExit("splash head script not found")
-    b = page.find("</script>", a) + len("</script>\n")
-    page = page[:a] + page[b:]
+    if a >= 0:
+        b = page.find("</script>", a) + len("</script>\n")
+        page = page[:a] + page[b:]
     a = page.find("  <script>\n    // After the viewport meta")
     if a >= 0:
         b = page.find("</script>", a) + len("</script>\n")
         page = page[:a] + page[b:]
     a = page.find('  <div id="boot-splash"')
     b = page.find('  <header class="hud-top">')
-    if a < 0 or b < 0 or a > b:
-        raise SystemExit("splash markup not found")
-    page = page[:a] + page[b:]
+    if b < 0:
+        raise SystemExit("header markup not found")
+    if a >= 0:
+        if a > b:
+            raise SystemExit("splash markup after header")
+        page = page[:a] + page[b:]
+    # Inline splash CSS (GS-314: the loading splash is gone from every site).
+    a = page.find("  <style>\n    /* Splash: html[data-splash]")
+    if a >= 0:
+        b = page.find("  </style>\n", a) + len("  </style>\n")
+        page = page[:a] + page[b:]
 
     page = replace_once(page, "<title>Global Status App</title>", "<title>%s</title>" % title, "title")
     page = replace_once(page, '<meta name="apple-mobile-web-app-title" content="Global Status" />',
@@ -334,8 +329,7 @@ def build_layers(site, layers):
         customize_sims_welcome(dest)
     if folder == "globalbiblehistory":
         customize_bible_regions(dest)
-    if folder in SPLASH_SITES:
-        add_splash(site, dest)
+    # GS-314 (Will, Dec 26 2026): no opening splash screen; every site opens straight into the globe.
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")
 
@@ -1222,29 +1216,6 @@ def add_bible_job(site, dest):
          "bible job script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-job.css?v=%s" />\n</head>' % v, "bible job css"),
     ])
-
-
-def add_splash(site, dest):
-    """Opening video splash, for SPLASH_SITES only (globalstatus/ and the other sites are untouched)."""
-    v = site["v"]
-    splash_dir = os.path.join(OUT, SPLASH_SITES[site["folder"]])
-    out = os.path.join(dest, "assets", "splash")
-    os.makedirs(out, exist_ok=True)
-    for name in sorted(os.listdir(os.path.join(splash_dir, "assets", "splash"))):
-        shutil.copyfile(os.path.join(splash_dir, "assets", "splash", name), os.path.join(out, name))
-    shutil.copyfile(os.path.join(splash_dir, "splash.js"), os.path.join(dest, "splash.js"))
-    if site["folder"] == "sdr-mesh":
-        shutil.copyfile(os.path.join(splash_dir, "assets", "splash", "sdr-mesh-splash.mp4"),
-                        os.path.join(dest, "sdr-mesh-splash.mp4"))
-    page_path = os.path.join(dest, "index.html")
-    with open(page_path, encoding="utf-8") as fh:
-        page = fh.read()
-    tag = ('<body>\n  <!-- ' + SPLASH_NOTE[site["folder"]] + '; '
-           'splash.js shows it once per session and never blocks the site. -->\n'
-           '  <script src="/splash.js?v=%s"></script>\n' % v)
-    page = replace_once(page, "<body>\n", tag, "body start")
-    with open(page_path, "w", encoding="utf-8") as fh:
-        fh.write(page)
 
 
 def add_board(site, dest):
