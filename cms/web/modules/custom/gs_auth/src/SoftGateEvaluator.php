@@ -95,7 +95,7 @@ final class SoftGateEvaluator {
     if ($raw === '' || strlen($raw) > 2048) {
       return NULL;
     }
-    if (preg_match('/[\x00-\x1f\x7f\\]/', $raw)) {
+    if (str_contains($raw, "\\") || preg_match('/[\x00-\x1f\x7f]/', $raw)) {
       return NULL;
     }
     // Block protocol-relative URLs (//evil.example).
@@ -242,7 +242,7 @@ final class SoftGateEvaluator {
    */
   public static function safeCtaUrl(string $raw): string {
     $raw = trim($raw);
-    if ($raw === '' || preg_match('/[\x00-\x1f\x7f\\]/', $raw)) {
+    if ($raw === '' || str_contains($raw, "\\") || preg_match('/[\x00-\x1f\x7f]/', $raw)) {
       return '';
     }
     if (str_starts_with($raw, '/') && !str_starts_with($raw, '//')) {
