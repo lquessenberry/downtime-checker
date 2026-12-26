@@ -1,0 +1,173 @@
+/* globalbiblehistory.app only — Tribe Migrations & Heraldry layer */
+.bm-kicker {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f3c969;
+  margin-bottom: 4px;
+}
+.bm-date-badge {
+  display: inline-block;
+  margin: 4px 0 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(243, 201, 105, 0.14);
+  border: 1px solid rgba(243, 201, 105, 0.42);
+  color: #fae19e;
+  font-size: 11px;
+  font-weight: 600;
+}
+.bm-heraldry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0 10px;
+}
+.bm-heraldry-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 8px 9px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.11), rgba(14, 20, 34, 0.92));
+  border: 1px solid rgba(230, 195, 106, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.bm-heraldry-role {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #d4b060;
+  margin-bottom: 6px;
+}
+.bm-heraldry-img-wrap {
+  width: 100%;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.bm-heraldry-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+.bm-heraldry-cap {
+  font-size: 11px;
+  font-weight: 600;
+  color: #eef3fa;
+  line-height: 1.25;
+}
+.bm-heraldry-sub {
+  font-size: 10px;
+  color: #a9b8cf;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+.bm-section {
+  display: block;
+  margin: 7px 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid #d4a438;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #dfe7f2;
+}
+.bm-section-title {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #f3c969;
+  margin-bottom: 3px;
+}
+.bm-scripture {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-style: italic;
+  color: #b7c8e0;
+}
+.bm-symbols-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 8px;
+}
+.bm-sym-pill {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(83, 209, 122, 0.12);
+  border: 1px solid rgba(83, 209, 122, 0.35);
+  color: #b7f0c8;
+  font-weight: 600;
+}
+.bm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 10.5px;
+  color: #c7d4e6;
+}
+.bm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.bm-legend-item i {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+.bm-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 4px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.bm-nav-btn {
+  appearance: none;
+  border: 1px solid rgba(230, 195, 106, 0.32);
+  background: rgba(20, 28, 44, 0.85);
+  color: #dbe6f5;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.bm-nav-btn:hover {
+  background: rgba(243, 201, 105, 0.2);
+  border-color: #f3c969;
+  color: #fff;
+}
+.bm-nav-btn.is-current {
+  background: rgba(83, 209, 122, 0.22);
+  border-color: #53d17a;
+  color: #e8fff0;
+}
+/* Larger side-by-side shields when popup is in Full Screen mode */
+.pin-card.is-fullscreen .bm-heraldry-img-wrap,
+.selected-card.is-fullscreen .bm-heraldry-img-wrap,
+#selected-card.is-fullscreen .bm-heraldry-img-wrap {
+  height: 220px;
+}

@@ -84,6 +84,10 @@ BIBLE_RELEASE4_DIR = os.path.join(OUT, "bible-release4")
 # Animated Biblical Battles & Bonus Atlas.
 BIBLE_RELEASE5_SITES = {"globalbiblehistory"}
 BIBLE_RELEASE5_DIR = os.path.join(OUT, "bible-release5")
+# globalbiblehistory only (Will, Dec 25 2026, GS-272): Tribe Migrations & Heraldry layer
+# (13 tribal houses with side-by-side Tribal Heraldry & Country Coats of Arms, plus placement in 930-586 BC Exile).
+BIBLE_MIGRATIONS_SITES = {"globalbiblehistory"}
+BIBLE_MIGRATIONS_DIR = os.path.join(OUT, "bible-migrations")
 
 # Site-specific welcome modal descriptions (Will, Dec 24 2026):
 # "Nuke Simulator" ONLY appears on globalstatus.app and globalsims.app.
@@ -302,6 +306,8 @@ def build_layers(site, layers):
         add_bible_release4(site, dest)
     if folder in BIBLE_RELEASE5_SITES:
         add_bible_release5(site, dest)
+    if folder in BIBLE_MIGRATIONS_SITES:
+        add_bible_migrations(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -809,6 +815,32 @@ def add_bible_release5(site, dest):
          '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Nebuchadnezzar\'s Kingdoms (Babylon \u2192 Papal Rome) with expanding colored territories & Scripture pins, plus Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
          '    { id: "bible-study-tools", group: "group-bible-study-tools",',
          "bible prophecy welcome category"),
+    ])
+
+
+def add_bible_migrations(site, dest):
+    """Tribe Migrations & Heraldry layer (all 13 tribal houses with side-by-side Tribal Heraldry
+    & Country Coats of Arms, plus placement in 930-586 BC Divided Kingdom & Exile) — globalbiblehistory only.
+    Loads after bible-release5.js and before extra-layers.js. All images hosted locally; zero outbound links."""
+    v = site["v"]
+    for name in ("bible-migrations.js", "bible-migrations.css"):
+        shutil.copyfile(os.path.join(BIBLE_MIGRATIONS_DIR, name), os.path.join(dest, name))
+    img_src = os.path.join(BIBLE_MIGRATIONS_DIR, "img")
+    img_dst = os.path.join(dest, "bible-migrations", "img")
+    if os.path.isdir(img_dst):
+        shutil.rmtree(img_dst)
+    shutil.copytree(img_src, img_dst)
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-migrations.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible migrations script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-migrations.css?v=%s" />\n</head>' % v, "bible migrations css"),
+    ])
+    patch_file(os.path.join(dest, "welcome.js"), [
+        ('    { id: "bible-prophecy", group: "group-bible-prophecy",',
+         '    { id: "bible-migrations", group: "group-bible-migrations", title: "Tribe Migrations & Heraldry", sub: "12 Tribes Assyrian Exile (740\u2013722 BC) & Mediterranean routes with side-by-side Tribal & Country Coats of Arms", view: [-15.0, 28.0, 48.0, 65.0], icon: I.column },\n'
+         '    { id: "bible-prophecy", group: "group-bible-prophecy",',
+         "bible migrations welcome category"),
     ])
 
 
