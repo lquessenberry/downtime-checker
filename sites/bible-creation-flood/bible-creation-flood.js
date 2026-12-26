@@ -392,6 +392,12 @@
     out.push('<div class="bcf-wit">Reference: ' + esc(p.witnesses) + '</div>');
     out.push('</div>');
     out.push('</div>');
+    if (p.id === "mount-ararat" && root.GsaBibleScenePicHtml) {
+      // GS-302: Will's original illustration (copyright-free).
+      out.push(root.GsaBibleScenePicHtml({ src: "noahs-ark-ararat.jpg", title: "Noah's Ark Rests on the Mountains of Ararat",
+        ref: "Genesis 8:4; 9:13",
+        caption: "\"And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.\" (Gen 8:4) After the Flood, God set His bow in the cloud as the token of His covenant." }));
+    }
     out.push('<div>' + chartButtonHtml("") + '</div>');
     out.push('<div class="bcf-nav">' + FLOOD_PINS.map(function (q) {
       return '<button type="button" class="bcf-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bcf-jump="' + esc(K_FLOOD + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
