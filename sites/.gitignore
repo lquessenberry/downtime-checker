@@ -1,9 +1,6 @@
 # Built site folders (sites/build.py output); only sites.json, build.py and this file are committed.
 /*/
 !/bigfoot-board/
-!/bigfoot-splash/
-!/sims-splash/
-!/sdrmesh-splash/
 !/bible-footsteps/
 !/bible-eras/
 !/bible-timeline/
@@ -21,8 +18,6 @@
 !bible-release4/**
 !bible-release5/
 !bible-release5/**
-!/bible-splash/
-!/bible-splash/**
 !bible-migrations/
 !bible-migrations/**
 !bible-fall-jerusalem/
