@@ -461,3 +461,43 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* GS-283: Church History era bands (AD 100 – Present) on the Parallel Bible & World History Timeline. */
+.btl-pt-bands {
+  position: relative;
+  height: 22px;
+  margin: 0 0 6px;
+}
+.btl-pt-band {
+  position: absolute;
+  top: 0;
+  height: 20px;
+  line-height: 20px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0b1220;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.9;
+}
+.btl-pt-jump { border-color: rgba(56, 189, 248, 0.55); }
+.btl-pt-band-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  color: #cbd5e1;
+}
+.btl-pt-band-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
