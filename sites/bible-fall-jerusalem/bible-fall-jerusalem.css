@@ -209,3 +209,38 @@
 @media (max-width: 800px) {
   #selected:not([hidden])::before { height: calc(54px + env(safe-area-inset-top, 0px)); border-radius: 0; }
 }
+
+/* GS-297: callout boxes on Fall of Jerusalem cards and in the Olivet Discourse panel. */
+.fj-x { border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.45; }
+.fj-x-title { font-weight: 900; font-size: 13px; line-height: 1.3; }
+.fj-sign { background: rgba(22, 101, 52, 0.38); border: 2px solid #4ade80; border-left: 6px solid #22c55e; color: #ecfdf5; }
+.fj-sign .fj-x-title { color: #bbf7d0; font-size: 14px; }
+.fj-people, .fj-civil { background: rgba(120, 83, 14, 0.26); border: 1px solid rgba(250, 204, 21, 0.7); border-left: 6px solid #facc15; color: #fef9c3; }
+.fj-people .fj-x-title, .fj-civil .fj-x-title { color: #fef08a; }
+.fj-emperors { background: rgba(124, 45, 18, 0.3); border: 1px solid rgba(251, 146, 60, 0.7); border-left: 6px solid #fb923c; color: #ffedd5; }
+.fj-emperors .fj-x-title { color: #fed7aa; }
+.fj-x-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.fj-x-item { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 7px; background: rgba(15, 23, 42, 0.45); }
+.fj-x-item b { color: #fff7d6; }
+.fj-x-note { font-size: 12px; }
+.fj-sky { background: rgba(30, 27, 75, 0.55); border: 2px solid #fde047; border-left: 6px solid #facc15; color: #f8fafc; }
+.fj-sky .fj-x-title { color: #fef08a; font-size: 14px; }
+.fj-sky-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.fj-sky-col { display: flex; flex-direction: column; gap: 5px; border-radius: 8px; padding: 8px 9px; }
+.fj-sky-scripture { background: rgba(120, 83, 14, 0.35); border: 1px solid rgba(243, 201, 105, 0.7); }
+.fj-sky-scripture > b { color: #fde68a; }
+.fj-sky-history { background: rgba(6, 78, 59, 0.38); border: 1px solid rgba(52, 211, 153, 0.65); }
+.fj-sky-history > b { color: #6ee7b7; }
+.fj-sky-item { display: flex; flex-direction: column; gap: 1px; }
+.fj-sky-item b { color: #d1fae5; }
+.fj-sky-tacitus { margin-top: 3px; padding: 5px 7px; border-radius: 6px; background: rgba(15, 23, 42, 0.5); border-left: 3px solid #a78bfa; }
+.fj-antonia { background: rgba(69, 26, 3, 0.42); border: 2px solid #f3c969; border-left: 6px solid #f59e0b; color: #fef3c7; }
+.fj-antonia .fj-x-title { color: #fde68a; font-size: 14px; }
+.fj-ant-quote { padding: 6px 8px; border-radius: 7px; background: rgba(15, 23, 42, 0.45); }
+.fj-ant-note { padding: 6px 8px; border-radius: 7px; background: rgba(127, 29, 29, 0.32); border: 1px solid rgba(248, 113, 113, 0.55); }
+.fjo-sign { margin-bottom: 6px; padding: 7px 9px; border-radius: 7px; background: rgba(22, 101, 52, 0.42); border: 2px solid #4ade80; color: #ecfdf5; font-weight: 700; }
+.fjo-history .fj-x { margin-top: 7px; }
+.fjo-panel .fj-sky-grid { grid-template-columns: 1fr 1fr; }
+.fjo-sky-row td { background: rgba(250, 204, 21, 0.08); }
+@media (max-width: 800px) { .fj-x-grid, .fj-sky-grid { grid-template-columns: 1fr; } }
+#selected.gsa-popup-fs .fj-x-grid, #selected.gsa-popup-fs .fj-sky-grid, .fjo-panel.is-full .fj-sky-grid { grid-template-columns: 1fr 1fr; }
