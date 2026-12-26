@@ -317,6 +317,7 @@ def build_layers(site, layers):
         add_bible_church_history(site, dest)
         add_bible_revelation_context(site, dest)
         add_bible_american_missions(site, dest)
+        add_bible_law_america(site, dest)
         add_bible_women_of_god(site, dest)
         add_bible_rev12_sky(site, dest)
         add_bible_creation_flood(site, dest)
@@ -1033,6 +1034,24 @@ def add_bible_women_of_god(site, dest):
          "bible women of god script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-women-of-god.css?v=%s" />\n</head>' % v, "bible women of god css"),
     ])
+
+BIBLE_LAW_AMERICA_DIR = os.path.join(OUT, "bible-law-america")
+
+
+def add_bible_law_america(site, dest):
+    """Bruce Gore "Law and Legal Theory in America" (GS-299), globalbiblehistory only: Law & Legal Theory in America
+    (c. 1446 BC-Present), 17 dated pins from Sinai to Washington, D.C. with lineage arcs, under AD 100 - Present
+    Church History (bible-era-7). Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-law-america.js", "bible-law-america.css"):
+        shutil.copyfile(os.path.join(BIBLE_LAW_AMERICA_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-law-america.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible law america script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-law-america.css?v=%s" />\n</head>' % v, "bible law america css"),
+    ])
+
 
 BIBLE_REV12_SKY_DIR = os.path.join(OUT, "bible-rev12-sky")
 
