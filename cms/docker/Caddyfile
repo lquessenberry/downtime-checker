@@ -59,6 +59,8 @@
 		path /healthz /sw.js /manifest.webmanifest /favicon.ico /favicon.png /favicon.svg /favicon-32.png /apple-touch-icon.png /icon-192.png /icon-512.png /layer-counts.json /ne-land-110m.json /start-satellite.mp4 /rag-search.html
 		path /api/* /cms/v1/* /assets/* /geo/* /icons/* /images/* /infra/* /layers-data/* /sims/* /sky/* /sounds/* /vendor/* /media/globalstatus-* /media/nuclear/*
 		not path /api/v1/*
+		# CMS feature-drop endpoints (gs_feature_drops) are Drupal's, not the globe app's.
+		not path /api/feature-drops /api/feature-drops/*
 	}
 	# Root-level app scripts and styles (cesium.js, extra-layers.css, ...).
 	# Drupal never serves files at the web root, so these are always the app's.
