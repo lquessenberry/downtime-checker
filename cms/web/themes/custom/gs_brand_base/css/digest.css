@@ -291,8 +291,8 @@ a.gs-badge:hover { border-color: var(--accent-line); color: var(--text); }
 /* Clickable wiki map screenshot reference cards */
 .gs-wiki-refs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 1.25rem;
   margin-top: .75rem;
 }
 .gs-wiki-ref-card {
@@ -315,8 +315,7 @@ a.gs-badge:hover { border-color: var(--accent-line); color: var(--text); }
 .gs-wiki-ref-card__img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
   background: #05070d;
 }
 .gs-wiki-ref-card__placeholder {
@@ -332,15 +331,15 @@ a.gs-badge:hover { border-color: var(--accent-line); color: var(--text); }
   display: flex;
   flex-direction: column;
   gap: .35rem;
-  padding: .75rem .9rem;
+  padding: .85rem 1rem;
 }
 .gs-wiki-ref-card__title {
   color: var(--text, #f1f5f9);
-  font-size: .95rem;
+  font-size: 1rem;
   line-height: 1.3;
 }
 .gs-wiki-ref-card__aux {
-  padding: 0 .9rem .75rem;
+  padding: 0 1rem .85rem;
 }
 @media (max-width: 640px) {
   .gs-wiki-refs { grid-template-columns: 1fr; }
