@@ -5,6 +5,9 @@ services:
   gs_digest.reader:
     class: Drupal\gs_digest\ControlPlaneReader
     arguments: ['@entity_type.manager', '@database', '@module_handler', '@request_stack']
+  gs_digest.cron:
+    class: Drupal\gs_digest\DigestCronService
+    arguments: ['@database', '@entity_type.manager', '@gs_digest.store', '@queue', '@state', '@datetime.time']
   gs_digest.route_subscriber:
     class: Drupal\gs_digest\Routing\DigestRouteSubscriber
     tags:

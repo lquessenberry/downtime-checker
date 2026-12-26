@@ -133,7 +133,7 @@ final class DigestController extends ControllerBase {
       $mode = $meta['map_mode'] === 'flat_map' ? 'Flat map' : '3D Globe';
       $domainGrid .= sprintf('<a class="gs-digest__card" href="/news/%s"><div class="gs-digest__meta"><span class="gs-badge gs-badge--domain">%s</span><span>%s</span></div><strong>%s</strong><div class="gs-digest__meta"><span>%d daily digest%s</span></div></a>', Html::escape($dom), Html::escape($dom), Html::escape($mode), Html::escape($meta['label']), $c, $c === 1 ? '' : 's');
     }
-    $html = '<div class="gs-digest"><header class="gs-digest__header"><p class="gs-digest__eyebrow">Daily Digests &middot; Staging Backlog (No Email Sent)</p><h1 class="gs-digest__title">App News &amp; Daily Digests</h1><p class="gs-digest__lede">One cohesive daily briefing per domain (America/Chicago calendar day), combining each day&rsquo;s updates into fielded Drupal entities cross-linked to <code>/wiki</code> and verified map deep links.</p></header>' . $tabs . '<section class="gs-digest__section"><h2>All 9 App Domains</h2><div class="gs-digest__grid">' . $domainGrid . '</div></section><section class="gs-digest__section"><h2>Recent Daily Digests</h2><div class="gs-digest__grid">' . $cards . '</div></section></div>';
+    $html = '<div class="gs-digest"><header class="gs-digest__header"><p class="gs-digest__eyebrow">Daily Digests · Staging Backlog (No Email Sent)</p><h2 class="gs-digest__title">App News &amp; Daily Digests</h2><p class="gs-digest__lede">One cohesive daily briefing per domain (America/Chicago calendar day), combining each day&rsquo;s updates into fielded Drupal entities cross-linked to <code>/wiki</code> and verified map deep links.</p></header>' . $tabs . '<section class="gs-digest__section"><h2>All 9 App Domains</h2><div class="gs-digest__grid">' . $domainGrid . '</div></section><section class="gs-digest__section"><h2>Recent Daily Digests</h2><div class="gs-digest__grid">' . $cards . '</div></section></div>';
     return $this->renderBuild($html, ['node_list:gs_news_digest', 'node_list:gs_digest_entry']);
   }
 
@@ -147,9 +147,9 @@ final class DigestController extends ControllerBase {
     foreach ($digests as $d) { $cards .= $this->digestCardHtml($d); }
     if ($cards === '') { $cards = '<div class="gs-digest__empty">No daily digests recorded for ' . Html::escape($meta['label'] ?? $domain) . ' yet. Days with no updates do not generate empty digests.</div>'; }
     $wikiLink = $showSwitcher ? ('/wiki/domain/' . $domain) : '/wiki';
-    $mapAction = sprintf('<a class="gs-pill-link gs-pill-link--globe" href="%s" target="_blank" rel="noopener">Open %s%s &nearr;</a>', Html::escape($baseLink['url']), Html::escape($meta['label'] ?? $domain), $meta['map_mode'] === 'flat_map' ? ' (flat map)' : '');
-    if ($baseLink['staging_url'] !== NULL) { $mapAction .= sprintf(' <a class="gs-pill-link gs-pill-link--stage" href="%s">Open staging /globe &rarr;</a>', Html::escape($baseLink['staging_url'])); }
-    $html = '<div class="gs-digest"><header class="gs-digest__header"><p class="gs-digest__eyebrow">' . Html::escape($domain) . ' &middot; Daily Digest Backlog</p><h1 class="gs-digest__title">' . Html::escape($meta['label'] ?? $domain) . ' News</h1><p class="gs-digest__lede">' . Html::escape($meta['tagline'] ?? '') . ' Showing ' . count($digests) . ' daily digest' . (count($digests) === 1 ? '' : 's') . ' (days without updates are omitted).</p><div class="gs-digest__pills">' . $mapAction . ' <a class="gs-pill-link" href="' . Html::escape($wikiLink) . '">' . Html::escape($meta['short'] ?? $domain) . ' Wiki &rarr;</a></div></header>' . $tabs . '<div class="gs-digest__grid">' . $cards . '</div></div>';
+    $mapAction = sprintf('<a class="gs-pill-link gs-pill-link--globe" href="%s" target="_blank" rel="noopener">Open %s%s ↗</a>', Html::escape($baseLink['url']), Html::escape($meta['label'] ?? $domain), $meta['map_mode'] === 'flat_map' ? ' (flat map)' : '');
+    if ($baseLink['staging_url'] !== NULL) { $mapAction .= sprintf(' <a class="gs-pill-link gs-pill-link--stage" href="%s">Open staging /globe →</a>', Html::escape($baseLink['staging_url'])); }
+    $html = '<div class="gs-digest"><header class="gs-digest__header"><p class="gs-digest__eyebrow">' . Html::escape($domain) . ' · Daily Digest Backlog</p><h2 class="gs-digest__title">' . Html::escape($meta['label'] ?? $domain) . ' News</h2><p class="gs-digest__lede">' . Html::escape($meta['tagline'] ?? '') . ' Showing ' . count($digests) . ' daily digest' . (count($digests) === 1 ? '' : 's') . ' (days without updates are omitted).</p><div class="gs-digest__pills">' . $mapAction . ' <a class="gs-pill-link" href="' . Html::escape($wikiLink) . '">' . Html::escape($meta['short'] ?? $domain) . ' Wiki →</a></div></header>' . $tabs . '<div class="gs-digest__grid">' . $cards . '</div></div>';
     return $this->renderBuild($html, ['node_list:gs_news_digest', 'node_list:gs_digest_entry']);
   }
 
@@ -166,22 +166,22 @@ final class DigestController extends ControllerBase {
       $metaRow = '<span class="gs-badge gs-badge--kind-' . Html::escape($kind) . '">' . Html::escape($kindLabel) . '</span>';
       if (!empty($e['pr'])) { $metaRow .= ' <span>PR #' . (int) $e['pr'] . '</span>'; }
       if (!empty($e['sha'])) { $metaRow .= ' <code>' . Html::escape(substr((string) $e['sha'], 0, 8)) . '</code>'; }
-      if (!empty($e['source_uri'])) { $metaRow .= ' <a href="' . Html::escape((string) $e['source_uri']) . '" target="_blank" rel="noopener">Source &nearr;</a>'; }
+      if (!empty($e['source_uri'])) { $metaRow .= ' <a href="' . Html::escape((string) $e['source_uri']) . '" target="_blank" rel="noopener">Source ↗</a>'; }
       if (!empty($e['locked'])) { $metaRow .= ' <span class="gs-badge gs-badge--locked">Locked</span>'; }
       $noteHtml = !empty($e['framing_note']) ? '<div class="gs-digest__note"><strong>Editorial framing:</strong> ' . Html::escape((string) $e['framing_note']) . '</div>' : '';
       $pills = '';
       foreach ($e['wiki_entries'] as $w) {
-        $tBadge = !empty($w['entry_type_label']) ? (' &middot; ' . Html::escape((string) $w['entry_type_label'])) : '';
+        $tBadge = !empty($w['entry_type_label']) ? (' · ' . Html::escape((string) $w['entry_type_label'])) : '';
         $pills .= '<a class="gs-pill-link" href="/wiki/' . Html::escape((string) $w['slug']) . '">' . Html::escape((string) $w['title']) . '<span style="opacity:.65;font-size:.72rem">' . $tBadge . '</span></a>';
       }
       foreach ($e['globe_links'] as $gl) {
         $uri = (string) ($gl['uri'] ?? '');
         if ($uri === '') { continue; }
-        $pills .= '<a class="gs-pill-link gs-pill-link--globe" href="' . Html::escape($uri) . '" target="_blank" rel="noopener">' . Html::escape((string) ($gl['title'] ?: 'Open on map')) . ' &nearr;</a>';
+        $pills .= '<a class="gs-pill-link gs-pill-link--globe" href="' . Html::escape($uri) . '" target="_blank" rel="noopener">' . Html::escape((string) ($gl['title'] ?: 'Open on map')) . ' ↗</a>';
         if (str_contains($uri, '://globalstatus.app/')) {
           $q = parse_url($uri, PHP_URL_QUERY);
           $stagePath = '/globe' . ($q ? ('?' . $q) : '');
-          $pills .= '<a class="gs-pill-link gs-pill-link--stage" href="' . Html::escape($stagePath) . '">Staging /globe &rarr;</a>';
+          $pills .= '<a class="gs-pill-link gs-pill-link--stage" href="' . Html::escape($stagePath) . '">Staging /globe →</a>';
         }
       }
       $entriesHtml .= '<article class="gs-digest__entry"><div class="gs-digest__meta">' . $metaRow . '</div><h3>' . Html::escape((string) $e['title']) . '</h3><p>' . nl2br(Html::escape((string) ($e['summary'] ?? ''))) . '</p>' . $noteHtml . ($pills !== '' ? '<div class="gs-digest__pills">' . $pills . '</div>' : '') . '</article>';
@@ -193,13 +193,13 @@ final class DigestController extends ControllerBase {
     foreach ($digest['pins'] as $p) { $layerPills .= '<span class="gs-badge">Pin: ' . Html::escape((string) $p['title']) . '</span>'; }
     $editorialHtml = !empty($digest['editorial_notes']) ? '<div class="gs-digest__note"><strong>Editorial notes:</strong> ' . nl2br(Html::escape((string) $digest['editorial_notes'])) . '</div>' : '';
     $draftNote = !empty($digest['content_items']) ? '<div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Related draft(s)</span>' . count($digest['content_items']) . ' unpublished review item(s)</div>' : '';
-    $stateLabel = ($digest['pub_state'] ?? '') === 'staging_backlog' ? 'Staging backlog (no email sent)' : ucfirst((string) ($digest['pub_state'] ?? 'draft'));
+    $stateLabel = match ((string) ($digest['pub_state'] ?? 'draft')) { 'finalized' => 'Finalized (staging, no email sent)', 'staging_backlog' => 'Staging backlog (no email sent)', default => ucfirst((string) ($digest['pub_state'] ?? 'draft')) };
     $navHtml = '<nav class="gs-digest__nav">';
-    $navHtml .= !empty($digest['neighbors']['prev']) ? '<a href="/news/' . Html::escape($domain) . '/' . Html::escape((string) $digest['neighbors']['prev']['d']) . '">&larr; ' . Html::escape(DomainRegistry::formatDateLabel((string) $digest['neighbors']['prev']['d'])) . '</a>' : '<span></span>';
+    $navHtml .= !empty($digest['neighbors']['prev']) ? '<a href="/news/' . Html::escape($domain) . '/' . Html::escape((string) $digest['neighbors']['prev']['d']) . '">← ' . Html::escape(DomainRegistry::formatDateLabel((string) $digest['neighbors']['prev']['d'])) . '</a>' : '<span></span>';
     $navHtml .= '<a href="/news/' . Html::escape($domain) . '">All ' . Html::escape($label) . ' digests</a>';
-    $navHtml .= !empty($digest['neighbors']['next']) ? '<a href="/news/' . Html::escape($domain) . '/' . Html::escape((string) $digest['neighbors']['next']['d']) . '">' . Html::escape(DomainRegistry::formatDateLabel((string) $digest['neighbors']['next']['d'])) . ' &rarr;</a>' : '<span></span>';
+    $navHtml .= !empty($digest['neighbors']['next']) ? '<a href="/news/' . Html::escape($domain) . '/' . Html::escape((string) $digest['neighbors']['next']['d']) . '">' . Html::escape(DomainRegistry::formatDateLabel((string) $digest['neighbors']['next']['d'])) . ' →</a>' : '<span></span>';
     $navHtml .= '</nav>';
-    $html = '<div class="gs-digest"><header class="gs-digest__header"><p class="gs-digest__eyebrow"><a href="/news/' . Html::escape($domain) . '">' . Html::escape($domain) . '</a> &middot; ' . Html::escape($dateLabel) . ' (CT)</p><h1 class="gs-digest__title">' . Html::escape((string) $digest['title']) . '</h1><p class="gs-digest__lede">' . Html::escape((string) ($digest['deck'] ?? '')) . '</p></header>'
+    $html = '<div class="gs-digest"><header class="gs-digest__header"><p class="gs-digest__eyebrow"><a href="/news/' . Html::escape($domain) . '">' . Html::escape($domain) . '</a> · ' . Html::escape($dateLabel) . ' (CT)</p><h2 class="gs-digest__title">' . Html::escape((string) $digest['title']) . '</h2><p class="gs-digest__lede">' . Html::escape((string) ($digest['deck'] ?? '')) . '</p></header>'
       . '<div class="gs-digest__kv"><div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Domain</span>' . Html::escape($label) . '</div><div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Updates bundled</span>' . count($digest['entries']) . '</div><div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Wiki entries</span>' . count($digest['wiki_entries']) . '</div><div class="gs-digest__kv-item"><span class="gs-digest__kv-label">Status</span><span class="gs-badge gs-badge--state">' . Html::escape($stateLabel) . '</span></div>' . $draftNote . '</div>'
       . $editorialHtml
       . '<section class="gs-digest__section"><h2>What Changed Today</h2><div class="gs-digest__list">' . $entriesHtml . '</div></section>'
@@ -252,7 +252,7 @@ final class DigestController extends ControllerBase {
     }
     $title = $activeDomain ? ((DomainRegistry::info($activeDomain)['label'] ?? $activeDomain) . ' Wiki') : 'Wiki';
     $eyebrow = $activeDomain ? ($activeDomain . ' · Reference Wiki') : 'Reference Wiki · Cross-linked to /news & /globe';
-    $html = '<div class="gs-wiki-v2"><header class="gs-digest__header"><p class="gs-digest__eyebrow">' . Html::escape($eyebrow) . '</p><h1 class="gs-digest__title">' . Html::escape($title) . '</h1><p class="gs-digest__lede">Fielded wiki entries for people, organizations, objects, concepts, actions, events, and places referenced across app updates — plus the PyrateRadio analog radio reference.</p></header>' . $tabs . $form . $typeChips . $appHtml . $sharedHtml . '</div>';
+    $html = '<div class="gs-wiki-v2"><header class="gs-digest__header"><p class="gs-digest__eyebrow">' . Html::escape($eyebrow) . '</p><h2 class="gs-digest__title">' . Html::escape($title) . '</h2><p class="gs-digest__lede">Fielded wiki entries for people, organizations, objects, concepts, actions, events, and places referenced across app updates — plus the PyrateRadio analog radio reference.</p></header>' . $tabs . $form . $typeChips . $appHtml . $sharedHtml . '</div>';
     return $this->renderBuild($html, ['node_list:gs_wiki_page']);
   }
 
@@ -269,11 +269,11 @@ final class DigestController extends ControllerBase {
     foreach ($page['globe_links'] as $gl) {
       $uri = (string) ($gl['uri'] ?? '');
       if ($uri === '') { continue; }
-      $globeHtml .= '<a class="gs-pill-link gs-pill-link--globe" href="' . Html::escape($uri) . '" target="_blank" rel="noopener">' . Html::escape((string) ($gl['title'] ?: 'Open on map')) . ' &nearr;</a> ';
+      $globeHtml .= '<a class="gs-pill-link gs-pill-link--globe" href="' . Html::escape($uri) . '" target="_blank" rel="noopener">' . Html::escape((string) ($gl['title'] ?: 'Open on map')) . ' ↗</a> ';
       if (str_contains($uri, '://globalstatus.app/')) {
         $q = parse_url($uri, PHP_URL_QUERY);
         $stagePath = '/globe' . ($q ? ('?' . $q) : '');
-        $globeHtml .= '<a class="gs-pill-link gs-pill-link--stage" href="' . Html::escape($stagePath) . '">Staging /globe &rarr;</a> ';
+        $globeHtml .= '<a class="gs-pill-link gs-pill-link--stage" href="' . Html::escape($stagePath) . '">Staging /globe →</a> ';
       }
     }
     $precisionHtml = !empty($page['link_precision']) ? '<p class="gs-digest__precision">Deep-link precision: ' . Html::escape(DomainRegistry::precisionLabel((string) $page['link_precision'])) . '</p>' : '';
@@ -294,14 +294,14 @@ final class DigestController extends ControllerBase {
     $sourceLink = !empty($page['source_uri']) ? '<p class="gs-digest__precision">Original source: <a href="' . Html::escape((string) $page['source_uri']) . '" target="_blank" rel="noopener">' . Html::escape((string) $page['source_uri']) . '</a></p>' : '';
     $coordsHtml = ($page['lat'] !== NULL && $page['lon'] !== NULL) ? '<p class="gs-digest__precision">Coordinates: ' . number_format((float) $page['lat'], 4) . ', ' . number_format((float) $page['lon'], 4) . '</p>' : '';
     $spaceLabel = $space === 'app_reference' ? 'App reference' : ($space === 'pyrateradio' ? 'PyrateRadio' : 'Operations');
-    $html = '<div class="gs-wiki-v2"><header class="gs-digest__header"><p class="gs-digest__eyebrow"><a href="/wiki">Wiki</a> &middot; ' . Html::escape($spaceLabel) . '</p><h1 class="gs-digest__title">' . Html::escape((string) $page['title']) . '</h1><div class="gs-digest__pills">' . $metaBadges . '</div></header>'
+    $html = '<div class="gs-wiki-v2"><header class="gs-digest__header"><p class="gs-digest__eyebrow"><a href="/wiki">Wiki</a> · ' . Html::escape($spaceLabel) . '</p><h2 class="gs-digest__title">' . Html::escape((string) $page['title']) . '</h1><div class="gs-digest__pills">' . $metaBadges . '</div></header>'
       . $framingHtml
       . ($globeHtml !== '' ? '<section class="gs-digest__section"><h2>Open on the Map</h2><div class="gs-digest__pills">' . $globeHtml . '</div>' . $precisionHtml . $coordsHtml . '</section>' : '')
       . '<section class="gs-digest__section">' . $bodyHtml . $sourceLink . '</section>'
       . ($refsHtml !== '' ? '<section class="gs-digest__section"><h2>Linked CMS Layers &amp; Pins</h2><div class="gs-digest__pills">' . $refsHtml . '</div></section>' : '')
       . ($digestHtml !== '' ? '<section class="gs-digest__section"><h2>Referenced in News Digests</h2><div class="gs-digest__grid">' . $digestHtml . '</div></section>' : '')
       . $commitsHtml
-      . '<nav class="gs-digest__nav"><a href="/wiki">&larr; All wiki pages</a><a href="/news">Daily news digests &rarr;</a></nav></div>';
+      . '<nav class="gs-digest__nav"><a href="/wiki">← All wiki pages</a><a href="/news">Daily news digests →</a></nav></div>';
     return $this->renderBuild($html, ['node:' . $page['nid'], 'node_list:gs_wiki_page', 'node_list:gs_news_digest']);
   }
 
