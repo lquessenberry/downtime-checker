@@ -1,0 +1,87 @@
+/* globalbiblehistory.app only — Divided Kingdom Writing Prophets (930–586 BC) (GS-304) cards. Zero outbound links. */
+.bwp-card { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.4; container-type: inline-size; }
+.bwp-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bwp-step { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+.bwp-date { display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(243, 201, 105, 0.14); border: 1px solid rgba(243, 201, 105, 0.45); color: #fae19e; font-size: 11.5px; font-weight: 700; }
+.bwp-place { color: #cbd5e1; font-style: italic; }
+/* Normal-width pin popups read as one clean column; side-by-side only when the card is wide (full screen / wide panels). */
+.bwp-compare { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.bwp-box { border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; }
+.bwp-box-title { font-weight: 800; font-size: 12.5px; }
+.bwp-scripture { background: rgba(120, 83, 14, 0.28); border: 1px solid rgba(243, 201, 105, 0.6); border-left: 4px solid #f3c969; }
+.bwp-scripture .bwp-box-title { color: #fde68a; }
+.bwp-history { background: rgba(6, 78, 59, 0.32); border: 1px solid rgba(52, 211, 153, 0.55); border-left: 4px solid #34d399; }
+.bwp-history .bwp-box-title { color: #6ee7b7; }
+.bwp-ref, .bwp-hdate { font-weight: 700; color: #f8fafc; font-size: 11.5px; }
+.bwp-quote { color: #fef3c7; }
+.bwp-note { color: #e2e8f0; font-size: 11.5px; opacity: 0.9; }
+.bwp-htext { color: #ecfdf5; }
+.bwp-wit { color: #cbd5e1; font-size: 11px; }
+.bwp-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.bwp-nav-btn { min-width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.9); color: #e2e8f0; cursor: pointer; font-size: 11px; font-weight: 700; }
+.bwp-nav-btn.is-current { background: #f3c969; color: #111827; }
+.bwp-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #cbd5e1; }
+.bwp-legend i { display: inline-block; margin-right: 4px; vertical-align: middle; }
+.bwp-legend .bwp-swatch { width: 12px; height: 12px; border-radius: 3px; opacity: 0.85; }
+.bwp-legend .bwp-line { width: 18px; height: 4px; border-radius: 2px; }
+.bwp-credit { color: #94a3b8; font-size: 10.5px; }
+@container (min-width: 680px) {
+  .bwp-compare { grid-template-columns: 1fr 1fr; }
+}
+#selected.gsa-popup-fs .bwp-compare { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .bwp-compare { grid-template-columns: 1fr; }
+}
+#selected.bwp-pin-open { position: absolute; }
+#selected .bwp-pin-min {
+  position: absolute; top: 6px; right: 84px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#selected.bwp-pin-minimized .selected-body { display: none !important; }
+#selected.bwp-pin-minimized { max-height: 48px !important; min-height: 48px; }
+/* GS-300: the minimized bar keeps a usable width so its restore, full-screen and close buttons stay reachable. */
+#selected.bwp-pin-minimized { width: min(360px, calc(100vw - 24px)); min-width: min(280px, calc(100vw - 24px)); }
+
+/* GS-300: fill the pin card width beside the docked Layers panel. */
+.bwp-card { width: 100%; box-sizing: border-box; }
+
+/* GS-300: keep the card text clear of the corner buttons only in the title strip; let the body use the full card width. */
+/* GS-300: keep the title clear of the full-screen, minimize and close buttons; the body below uses the full width. */
+#selected.bwp-pin-open #selected-body { padding-right: 12px; }
+#selected.bwp-pin-open #selected-body > b,
+#selected.bwp-pin-open #selected-body > strong { display: block; padding-right: 118px; }
+#selected.bwp-pin-open #selected-body > strong { display: block; }
+
+
+/* GS-300: archaeology and Psalms / Wisdom boxes. */
+.bwp-arch { background: rgba(120, 53, 15, 0.32); border: 1px solid rgba(251, 146, 60, 0.55); border-left: 4px solid #fb923c; }
+.bwp-arch .bwp-box-title { color: #fdba74; }
+.bwp-atext { color: #fff7ed; }
+.bwp-wisdom { background: rgba(76, 29, 149, 0.30); border: 1px solid rgba(167, 139, 250, 0.55); border-left: 4px solid #a78bfa; }
+.bwp-wisdom .bwp-box-title { color: #c4b5fd; }
+.bwp-wtext { color: #f5f3ff; }
+.bwp-card .gbh-vlink { font: inherit; }
+
+/* GS-300: Daniel & New Testament connection and legacy boxes. */
+.bwp-nt { background: rgba(76, 29, 149, 0.30); border: 1px solid rgba(167, 139, 250, 0.55); border-left: 4px solid #a78bfa; }
+.bwp-nt .bwp-box-title { color: #c4b5fd; }
+.bwp-ntext { color: #f5f3ff; }
+.bwp-legacy { background: rgba(12, 74, 110, 0.32); border: 1px solid rgba(56, 189, 248, 0.55); border-left: 4px solid #38bdf8; }
+.bwp-legacy .bwp-box-title { color: #7dd3fc; }
+.bwp-ltext { color: #f0f9ff; }
+.bwp-card, .bwp-card * { max-width: 100%; overflow-wrap: anywhere; }
+.bwp-nav-btn { max-width: none; }
+
+/* GS-304: Prev / Next chronological study buttons for full-screen Bible study mode. */
+.bwp-stepnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.bwp-step-btn { flex: 1 1 120px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(243, 201, 105, 0.55); background: rgba(30, 41, 59, 0.92); color: #fde68a; font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center; }
+.bwp-step-btn:hover:not(:disabled) { background: rgba(120, 83, 14, 0.55); }
+.bwp-step-btn:disabled { opacity: 0.4; cursor: default; }
+.bwp-step-pos { font-size: 11px; font-weight: 700; color: #cbd5e1; white-space: nowrap; }
+.bwp-kings { background: rgba(30, 58, 138, 0.30); border: 1px solid rgba(96, 165, 250, 0.55); border-left: 4px solid #60a5fa; }
+.bwp-kings .bwp-box-title { color: #93c5fd; }
+.bwp-ktext { color: #eff6ff; }
+.bwp-kings dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; }
+.bwp-kings dt { font-weight: 700; color: #bfdbfe; }
+.bwp-kings dd { margin: 0; }
