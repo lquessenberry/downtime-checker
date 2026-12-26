@@ -126,6 +126,11 @@
       "attrs": "data-xl-toggle=bej-joseph-hyksos data-xl-sub=Patriarchs & Egypt"
     },
     {
+      "group": "bible-era-1",
+      "name": "Book of Job & Land of Uz (c. 2100–1900 BC)",
+      "attrs": "data-xl-toggle=bjb-job-uz data-xl-sub=Patriarchs & Egypt"
+    },
+    {
       "group": "bible-era-2",
       "name": "Exodus Route: Traditional Sites",
       "attrs": "data-xl-toggle=cp-exodus-route-traditional-sites data-xl-sub=Exodus, Conquest & Judges"
