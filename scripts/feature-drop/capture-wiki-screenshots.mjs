@@ -44,7 +44,9 @@ function parseArgs(argv) {
     limit: 0,
     offset: 0,
     onlyKeys: '',
+    onlyKeysFile: '',
     onlyDomain: '',
+    archiveDir: '',
     retryFailed: false,
     force: false,
     cmsUrl: '',
@@ -64,7 +66,9 @@ function parseArgs(argv) {
     else if (a === '--limit') out.limit = Number(argv[++i]) || 0;
     else if (a === '--offset') out.offset = Number(argv[++i]) || 0;
     else if (a === '--only-keys') out.onlyKeys = argv[++i] || '';
+    else if (a === '--only-keys-file') out.onlyKeysFile = argv[++i] || '';
     else if (a === '--only-domain') out.onlyDomain = (argv[++i] || '').toLowerCase();
+    else if (a === '--archive-dir') out.archiveDir = argv[++i] || '';
     else if (a === '--retry-failed') out.retryFailed = true;
     else if (a === '--force') out.force = true;
     else if (a === '--cms-url') out.cmsUrl = (argv[++i] || '').replace(/\/$/, '');
@@ -184,12 +188,17 @@ async function captureOne(browser, entry, args) {
       deviceScaleFactor: 1,
       ignoreHTTPSErrors: false,
     });
+    // Suppress GeoIP auto-lookup so no visitor approximate-location pin appears in wiki screenshots.
+    await ctx.route(/https?:\/\/(ipwho\.is|get\.geojs\.io|ipapi\.co|ipinfo\.io)(\/|$)/i, (route) => route.abort());
     const page = await ctx.newPage();
     page.on('console', (m) => {
       if (m.type() === 'error') errors.push(m.text().slice(0, 220));
     });
 
-    await page.goto(entry.capture_url, { waitUntil: 'domcontentloaded', timeout: args.timeoutMs });
+    const navUrl = new URL(entry.capture_url);
+    if (!navUrl.searchParams.has('splash')) navUrl.searchParams.set('splash', '0');
+    if (!navUrl.searchParams.has('welcome')) navUrl.searchParams.set('welcome', '0');
+    await page.goto(navUrl.toString(), { waitUntil: 'domcontentloaded', timeout: args.timeoutMs });
 
     await page.waitForTimeout(2500);
     await page.keyboard.press('Escape').catch(() => {});
@@ -320,15 +329,24 @@ async function captureOne(browser, entry, args) {
       }
 
       try {
-        const viewer = window.GsaLiveCams && typeof window.GsaLiveCams.viewer === 'function'
-          ? window.GsaLiveCams.viewer()
-          : null;
-        if (viewer && window.GsaMapLink && typeof window.GsaMapLink.applyCamera === 'function') {
-          window.GsaMapLink.applyCamera(viewer);
-          notes.push('restored_camera');
+        if (window.GsaOrigin && typeof window.GsaOrigin.clear === 'function') {
+          window.GsaOrigin.clear();
+          notes.push('cleared_origin');
         }
-      } catch (e) {
-        notes.push('camera_restore_err');
+      } catch {}
+
+      if (hasCoords) {
+        try {
+          const viewer = window.GsaLiveCams && typeof window.GsaLiveCams.viewer === 'function'
+            ? window.GsaLiveCams.viewer()
+            : null;
+          if (viewer && window.GsaMapLink && typeof window.GsaMapLink.applyCamera === 'function') {
+            window.GsaMapLink.applyCamera(viewer);
+            notes.push('restored_camera');
+          }
+        } catch (e) {
+          notes.push('camera_restore_err');
+        }
       }
 
       return {
@@ -340,16 +358,23 @@ async function captureOne(browser, entry, args) {
 
     await page.waitForTimeout(args.waitMs);
 
-    await page.evaluate(() => {
+    await page.evaluate(({ hasCoords, isFlat }) => {
+      try {
+        if (window.GsaOrigin && typeof window.GsaOrigin.clear === 'function') {
+          window.GsaOrigin.clear();
+        }
+      } catch {}
       try {
         const viewer = window.GsaLiveCams && typeof window.GsaLiveCams.viewer === 'function'
           ? window.GsaLiveCams.viewer()
           : null;
-        if (viewer && window.GsaMapLink && typeof window.GsaMapLink.applyCamera === 'function') {
+        if (viewer && hasCoords && window.GsaMapLink && typeof window.GsaMapLink.applyCamera === 'function') {
           window.GsaMapLink.applyCamera(viewer);
+        } else if (viewer && !hasCoords && !isFlat && window.Cesium) {
+          viewer.camera.setView({ destination: window.Cesium.Cartesian3.fromDegrees(-25, 22, 18500000) });
         }
       } catch {}
-    }).catch(() => {});
+    }, { hasCoords, isFlat }).catch(() => {});
     await page.waitForTimeout(1200);
 
     if (errors.some((e) => /no loader for this layer type/i.test(e)) && extraKeys.length) {
@@ -368,6 +393,12 @@ async function captureOne(browser, entry, args) {
     }
 
     await page.screenshot({ path: pngPath, type: 'png', timeout: 30000 });
+    if (fs.existsSync(webpPath)) {
+      const archDir = args.archiveDir || (args.outDir.replace(/\/$/, '') + '-old');
+      fs.mkdirSync(archDir, { recursive: true });
+      const ts = new Date().toISOString().replace(/[:.]/g, '-');
+      fs.renameSync(webpPath, path.join(archDir, entry.capture_key + '-' + ts + '.webp'));
+    }
     const meta = pngToWebpAndCheck(pngPath, webpPath, args.webpQuality);
     try { fs.unlinkSync(pngPath); } catch {}
 
@@ -417,6 +448,12 @@ async function main() {
 
   const prev = loadPreviousResults(args.results);
   let targets = (manifest.captures || []).slice();
+  if (args.onlyKeysFile && fs.existsSync(args.onlyKeysFile)) {
+    const raw = fs.readFileSync(args.onlyKeysFile, 'utf8').trim();
+    const list = raw.startsWith('[') ? JSON.parse(raw) : raw.split(/[\r\n,]+/);
+    const set = new Set(list.map((s) => String(s).trim()).filter(Boolean));
+    targets = targets.filter((t) => set.has(t.capture_key));
+  }
   if (args.onlyKeys) {
     const set = new Set(args.onlyKeys.split(',').map((s) => s.trim()).filter(Boolean));
     targets = targets.filter((t) => set.has(t.capture_key));
