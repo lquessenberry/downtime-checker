@@ -406,7 +406,7 @@
       id: "doc-arbroath",
       kindTag: "doc",
       shortName: "Declaration of Arbroath",
-      name: "Declaration of Arbroath (April 6, 1320 AD)",
+      name: "Declaration of Arbroath · Arbroath Abbey, Scotland (April 6, 1320)",
       lat: 56.5625, lon: -2.5825,
       region: "Arbroath Abbey, Angus, Scotland",
       dateLabel: "April 6, 1320 AD (Reign of King Robert the Bruce)",
@@ -1127,6 +1127,7 @@
   function bindGlobalClicks() {
     if (clickHandlerBound) return;
     clickHandlerBound = true;
+    bindArbroath();
     document.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest("[data-bm-jump]") : null;
       if (!btn) return;
@@ -1153,6 +1154,234 @@
     h.push('<span class="bm-cov-note">Presented as Biblical covenant teaching and neutral, verifiable census and survey trends, focused on spiritual faithfulness and repentance — not on any people group.</span>');
     h.push('</div>');
     return h.join("");
+  }
+
+
+  // GS-303: Declaration of Arbroath (April 6, 1320) — full text with six gold-highlighted
+  // passages and their KJV scripture notes. globalbiblehistory.app only. Zero outbound links.
+  var ARB_BADGES = ["\u2460", "\u2461", "\u2462", "\u2463", "\u2464", "\u2465"];
+  var ARB_HIGHLIGHTS = [
+    {
+      n: 1,
+      title: "Greater Scythia \u2192 Pillars of Hercules \u2192 Spain",
+      text: "They journeyed from Greater Scythia by way of the Tyrrhenian Sea and the Pillars of Hercules, and dwelt for a long course of time in Spain among the most savage tribes, but nowhere could they be subdued by any race, however barbarous.",
+      note: "The Declaration opens its history of the Scots with the medieval Scottish chronicle tradition: a journey from Greater Scythia (the lands north of the Black Sea and the Caucasus), by way of the Tyrrhenian Sea and the Pillars of Hercules (the Strait of Gibraltar), with a long stay in Spain, before reaching Scotland. The Assyrian exile carried the northern kingdom of Israel into the region of the Medes, the gateway toward the Caucasus and the Scythian steppe, and the New Testament names the Scythian among the peoples of its world.",
+      verses: [
+        ["2 Kings 17:6", "In the ninth year of Hoshea the king of Assyria took Samaria, and carried Israel away into Assyria, and placed them in Halah and in Habor by the river of Gozan, and in the cities of the Medes."],
+        ["Amos 9:9", "For, lo, I will command, and I will sift the house of Israel among all nations, like as corn is sifted in a sieve, yet shall not the least grain fall upon the earth."],
+        ["Colossians 3:11", "Where there is neither Greek nor Jew, circumcision nor uncircumcision, Barbarian, Scythian, bond nor free: but Christ is all, and in all."]
+      ]
+    },
+    {
+      n: 2,
+      title: "Dated from Israel Crossing the Red Sea \u2192 Home in the West",
+      text: "Thence they came, twelve hundred years after the people of Israel crossed the Red Sea, to their home in the west where they still live today.",
+      note: "The Scottish nobles dated their nation's arrival in its western home from Israel's crossing of the Red Sea, choosing that event as the anchor of their own national chronology. Scripture speaks of the isles of the sea, and of people coming from the north and from the west, and of Israel scattered among the nations.",
+      verses: [
+        ["Exodus 14:21\u201322", "And Moses stretched out his hand over the sea; and the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land, and the waters were divided. And the children of Israel went into the midst of the sea upon the dry ground: and the waters were a wall unto them on their right hand, and on their left."],
+        ["Exodus 14:29", "But the children of Israel walked upon dry land in the midst of the sea; and the waters were a wall unto them on their right hand, and on their left."],
+        ["Isaiah 24:15", "Wherefore glorify ye the LORD in the fires, even the name of the LORD God of Israel in the isles of the sea."],
+        ["Isaiah 49:1", "Listen, O isles, unto me; and hearken, ye people, from far; The LORD hath called me from the womb; from the bowels of my mother hath he made mention of my name."],
+        ["Isaiah 49:12", "Behold, these shall come from far: and, lo, these from the north and from the west; and these from the land of Sinim."],
+        ["Jeremiah 31:10", "Hear the word of the LORD, O ye nations, and declare it in the isles afar off, and say, He that scattered Israel will gather him, and keep him, as a shepherd doth his flock."]
+      ]
+    },
+    {
+      n: 3,
+      title: "113 Kings of Unbroken Royal Stock",
+      text: "In their kingdom there have reigned one hundred and thirteen kings of their own royal stock, the line unbroken by a single foreigner.",
+      note: "The Declaration stresses an unbroken line of 113 kings of the Scots' own royal stock. This is set beside the scripture promises of a continuing sceptre and throne: the sceptre not departing from Judah, and David's house and throne established.",
+      verses: [
+        ["Genesis 49:10", "The sceptre shall not depart from Judah, nor a lawgiver from between his feet, until Shiloh come; and unto him shall the gathering of the people be."],
+        ["2 Samuel 7:16", "And thine house and thy kingdom shall be established for ever before thee: thy throne shall be established for ever."],
+        ["Jeremiah 33:17", "For thus saith the LORD; David shall never want a man to sit upon the throne of the house of Israel;"]
+      ]
+    },
+    {
+      n: 4,
+      title: "Called Almost First, in the Uttermost Parts of the Earth (Saint Andrew)",
+      text: "our Lord Jesus Christ, after His Passion and Resurrection, called them, even though settled in the uttermost parts of the earth, almost the first to His most holy faith. Nor would He have them confirmed in that faith by merely anyone but by the first of His Apostles \u2014 by calling, though second or third in rank \u2014 the most gentle Saint Andrew, the Blessed Peter's brother, and desired him to keep them under his protection as their patron forever.",
+      note: "The Declaration says Christ called the Scots, settled in the uttermost parts of the earth, almost the first to the faith, through Saint Andrew, the brother of Peter. The wording is set beside Christ's words about the lost sheep of the house of Israel, the commission to the uttermost part of the earth, and the letters addressed to the scattered tribes.",
+      verses: [
+        ["Matthew 10:6", "But go rather to the lost sheep of the house of Israel."],
+        ["Matthew 15:24", "But he answered and said, I am not sent but unto the lost sheep of the house of Israel."],
+        ["Acts 1:8", "But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth."],
+        ["James 1:1", "James, a servant of God and of the Lord Jesus Christ, to the twelve tribes which are scattered abroad, greeting."],
+        ["1 Peter 1:1", "Peter, an apostle of Jesus Christ, to the strangers scattered throughout Pontus, Galatia, Cappadocia, Asia, and Bithynia,"]
+      ]
+    },
+    {
+      n: 5,
+      title: "\u201cHis People and His Heritage\u201d \u2014 Another Maccabaeus or Joshua",
+      text: "He, that his people and his heritage might be delivered out of the hands of our enemies, met toil and fatigue, hunger and peril, like another Maccabaeus or Joshua and bore them cheerfully.",
+      note: "Describing King Robert the Bruce, the Declaration uses the covenant phrase \u201chis people and his heritage\u201d and compares him to Maccabaeus and Joshua, leaders who delivered their people. Scripture uses \u201cmy people and my heritage\u201d of Israel, and Joshua led Israel into its inheritance.",
+      verses: [
+        ["Psalm 28:9", "Save thy people, and bless thine inheritance: feed them also, and lift them up for ever."],
+        ["Deuteronomy 9:29", "Yet they are thy people and thine inheritance, which thou broughtest out by thy mighty power and by thy stretched out arm."],
+        ["Joel 3:2", "I will also gather all nations, and will bring them down into the valley of Jehoshaphat, and will plead with them there for my people and for my heritage Israel, whom they have scattered among the nations, and parted my land."],
+        ["Joshua 1:6", "Be strong and of a good courage: for unto this people shalt thou divide for an inheritance the land, which I sware unto their fathers to give them."],
+        ["1 Maccabees 3\u20134", "Judas, called Maccabaeus, led the defence of the covenant people and the cleansing and rededication of the Temple (the books of the Maccabees are part of the Apocrypha printed with the 1611 King James Bible)."]
+      ]
+    },
+    {
+      n: 6,
+      title: "No Distinction of Jew and Greek, Scotsman or Englishman",
+      text: "there is neither weighing nor distinction of Jew and Greek, Scotsman or Englishman,",
+      note: "Appealing to the Pope, the barons echo the apostolic wording that there is no distinction of Jew and Greek, and extend it to Scotsman or Englishman.",
+      verses: [
+        ["Galatians 3:28", "There is neither Jew nor Greek, there is neither bond nor free, there is neither male nor female: for ye are all one in Christ Jesus."],
+        ["Romans 10:12", "For there is no difference between the Jew and the Greek: for the same Lord over all is rich unto all that call upon him."],
+        ["Colossians 3:11", "Where there is neither Greek nor Jew, circumcision nor uncircumcision, Barbarian, Scythian, bond nor free: but Christ is all, and in all."]
+      ]
+    }
+  ];
+
+  var ARB_PARAS = [
+    ["salute", "To the most Holy Father and Lord in Christ, the Lord John, by divine providence Supreme Pontiff of the Holy Roman and Universal Church, his humble and devout sons Duncan, Earl of Fife, Thomas Randolph, Earl of Moray, Lord of Man and of Annandale, Patrick Dunbar, Earl of March, Malise, Earl of Strathearn, Malcolm, Earl of Lennox, William, Earl of Ross, Magnus, Earl of Caithness and Orkney, and William, Earl of Sutherland; Walter, Steward of Scotland, William Soules, Butler of Scotland, James, Lord of Douglas, Roger Mowbray, David, Lord of Brechin, David Graham, Ingram Umfraville, John Menteith, guardian of the earldom of Menteith, Alexander Fraser, Gilbert Hay, Constable of Scotland, Robert Keith, Marischal of Scotland, Henry St Clair, John Graham, David Lindsay, William Oliphant, Patrick Graham, John Fenton, William Abernethy, David Wemyss, William Mushet, Fergus of Ardrossan, Eustace Maxwell, William Ramsay, William Mowat, Alan Murray, Donald Campbell, John Cameron, Reginald Cheyne, Alexander Seton, Andrew Leslie, and Alexander Straiton, and the other barons and freeholders and the whole community of the realm of Scotland send all manner of filial reverence, with devout kisses of his blessed feet."],
+    ["p", "Most Holy Father and Lord, we know and from the chronicles and books of the ancients we find that among other famous nations our own, the Scots, has been graced with widespread renown. {{1}} {{2}} The Britons they first drove out, the Picts they utterly destroyed, and, even though very often assailed by the Norwegians, the Danes and the English, they took possession of that home with many victories and untold efforts; and, as the historians of old time bear witness, they have held it free of all bondage ever since. {{3}} The high qualities and deserts of these people, were they not otherwise manifest, gain glory enough from this: that the King of kings and Lord of lords, {{4}}"],
+    ["p", "The Most Holy Fathers your predecessors gave careful heed to these things and bestowed many favours and numerous privileges on this same kingdom and people, as being the special charge of the Blessed Peter's brother. Thus our nation under their protection did indeed live in freedom and peace up to the time when that mighty prince the King of the English, Edward, the father of the one who reigns today, when our kingdom had no head and our people harboured no malice or treachery and were then unused to wars or invasions, came in the guise of a friend and ally to harass them as an enemy. The deeds of cruelty, massacre, violence, pillage, arson, imprisoning prelates, burning down monasteries, robbing and killing monks and nuns, and yet other outrages without number which he committed against our people, sparing neither age nor sex, religion nor rank, no one could describe nor fully imagine unless he had seen them with his own eyes."],
+    ["p", "But from these countless evils we have been set free, by the help of Him Who though He afflicts yet heals and restores, by our most tireless Prince, King and Lord, the Lord Robert. {{5}} Him, too, divine providence, his right of succession according to our laws and customs which we shall maintain to the death, and the due consent and assent of us all have made our Prince and King. To him, as to the man by whom salvation has been wrought unto our people, we are bound both by law and by his merits that our freedom may be still maintained, and by him, come what may, we mean to stand. Yet if he should give up what he has begun, and agree to make us or our kingdom subject to the King of England or the English, we should exert ourselves at once to drive him out as our enemy and a subverter of his own rights and ours, and make some other man who was well able to defend us our King; for, as long as but a hundred of us remain alive, never will we on any conditions be brought under English rule. It is in truth not for glory, nor riches, nor honours that we are fighting, but for freedom \u2014 for that alone, which no honest man gives up but with life itself."],
+    ["p", "Therefore it is, Reverend Father and Lord, that we beseech your Holiness with our most earnest prayers and suppliant hearts, inasmuch as you will in your sincerity and goodness consider all this, that, since with Him Whose vice-gerent on earth you are {{6}} you will look with the eyes of a father on the troubles and privation brought by the English upon us and upon the Church of God. May it please you to admonish and exhort the King of the English, who ought to be satisfied with what belongs to him since England used once to be enough for seven kings or more, to leave us Scots in peace, who live in this poor little Scotland, beyond which there is no dwelling-place at all, and covet nothing but our own. We are sincerely willing to do anything for him, having regard to our condition, that we can, to win peace for ourselves. This truly concerns you, Holy Father, since you see the savagery of the heathen raging against the Christians, as the sins of Christians have indeed deserved, and the frontiers of Christendom being pressed inward every day; and how much it will tarnish your Holiness's memory if (which God forbid) the Church suffers eclipse or scandal in any branch of it during your time, you must perceive. Then rouse the Christian princes who for false reasons pretend that they cannot go to help of the Holy Land because of wars they have on hand with their neighbours. The real reason that prevents them is that in making war on their smaller neighbours they find quicker profit and weaker resistance. But how cheerfully our Lord the King and we too would go there if the King of the English would leave us in peace, He from Whom nothing is hidden well knows; and we profess and declare it to you as the Vicar of Christ and to all Christendom. But if your Holiness puts too much faith in the tales the English tell and will not give sincere belief to all this, nor refrain from favouring them to our prejudice, then the slaughter of bodies, the perdition of souls, and all the other misfortunes that will follow, inflicted by them on us and by us on them, will, we believe, be surely laid by the Most High to your charge."],
+    ["p", "To conclude, we are and shall ever be, as far as duty calls us, ready to do your will in all things, as obedient sons to you as His Vicar; and to Him as the Supreme King and Judge we commit the maintenance of our cause, casting our cares upon Him and firmly trusting that He will inspire us with courage and bring our enemies to nought. May the Most High preserve you to his Holy Church in holiness and health and grant you length of days."],
+    ["sign", "Given at the monastery of Arbroath in Scotland on the sixth day of the month of April in the year of grace thirteen hundred and twenty and the fifteenth year of the reign of our King aforesaid."],
+    ["sign", "Endorsed: Letter directed to our Lord the Supreme Pontiff by the community of Scotland."]
+  ];
+
+  function arbNoteHtml(h, inline) {
+    var b = ARB_BADGES[h.n - 1];
+    var out = ['<div class="bm-arb-note' + (inline ? " bm-arb-inline" : "") + '" data-arb-note="' + h.n + '">'];
+    out.push('<span class="bm-arb-note-title"><span class="bm-arb-badge">' + b + '</span> ' + esc(h.title) + '</span>');
+    out.push('<span class="bm-arb-quote">\u201c' + esc(h.text) + '\u201d</span>');
+    out.push('<span class="bm-arb-sub">KJV Bible Scripture Proofs</span>');
+    h.verses.forEach(function (v) {
+      out.push('<span class="bm-arb-verse"><span class="bm-arb-ref">' + esc(v[0]) + '</span> <span class="bm-arb-vtext">\u201c' + esc(v[1]) + '\u201d</span></span>');
+    });
+    out.push('<span class="bm-arb-sub">Historical Note</span><span class="bm-arb-hist">' + esc(h.note) + '</span>');
+    out.push('</div>');
+    return out.join("");
+  }
+
+  function arbMarkHtml(n) {
+    var h = ARB_HIGHLIGHTS[n - 1];
+    return '<mark class="bm-arb-hl" data-arb-hl="' + n + '" id="bm-arb-hl-' + n + '" role="button" tabindex="0" title="Show KJV scripture proofs for passage ' + n + '">' +
+      '<span class="bm-arb-badge">' + ARB_BADGES[n - 1] + '</span> ' + esc(h.text) + '</mark>';
+  }
+
+  function arbroathHtml(doc, navHtml, lk) {
+    var out = [];
+    out.push('<span class="bm-kicker">HISTORICAL DOCUMENT &amp; ARTIFACT \u00b7 TRIBE MIGRATIONS</span>');
+    out.push('<span class="gsx-card-region">' + esc(doc.region) + '</span>');
+    out.push('<span class="bm-date-badge">' + esc(doc.dateLabel) + '</span>');
+    out.push('<div class="bm-doc-banner"><img src="' + IMG_BASE + esc(doc.img) + '" alt="' + esc(doc.imgCap) + '" loading="eager" /><span class="bm-doc-cap">' + esc(doc.imgCap) + '</span></div>');
+    out.push('<div class="bm-section"><span class="bm-section-title">Historical Record</span>' + esc(doc.summary) + '</div>');
+
+    // Key highlights summary / interactive filter
+    var f = ['<div class="bm-arb" data-arb-root="1">'];
+    f.push('<div class="bm-arb-filter"><span class="bm-section-title">Key Highlights Summary \u00b7 Interactive Filter</span>');
+    f.push('<span class="bm-arb-help">Tap a gold badge \u2460\u2013\u2465, or tap any gold highlighted passage in the full text below, to spotlight that passage and see its KJV scripture proofs and historical note.</span>');
+    f.push('<div class="bm-arb-badges">');
+    ARB_HIGHLIGHTS.forEach(function (h) {
+      f.push('<button type="button" class="bm-arb-chip" data-arb-go="' + h.n + '" aria-pressed="false"><span class="bm-arb-badge">' + ARB_BADGES[h.n - 1] + '</span> ' + esc(h.title) + '</button>');
+    });
+    f.push('</div>');
+    f.push('<div class="bm-arb-tools"><button type="button" class="bm-arb-all" data-arb-all="1" aria-pressed="false">Show All Scripture Notes</button><button type="button" class="bm-arb-clear" data-arb-clear="1">Clear Spotlight</button></div>');
+    f.push('<div class="bm-arb-callout" data-arb-callout="1"><span class="bm-arb-callout-empty">No passage selected yet. Choose a badge above to see its KJV scripture proofs here.</span></div>');
+    f.push('</div>');
+
+    f.push('<div class="bm-arb-doc"><div class="bm-arb-doc-head">The Declaration of Arbroath \u00b7 April 6, 1320</div>');
+    ARB_PARAS.forEach(function (p) {
+      var html = esc(p[1]).replace(/\{\{(\d)\}\}/g, function (m, d) { return arbMarkHtml(parseInt(d, 10)); });
+      // inline note placed after the paragraph that contains the highlight(s)
+      var ns = [];
+      p[1].replace(/\{\{(\d)\}\}/g, function (m, d) { ns.push(parseInt(d, 10)); return m; });
+      f.push('<p class="bm-arb-p bm-arb-' + p[0] + '">' + html + '</p>');
+      ns.forEach(function (n) { f.push(arbNoteHtml(ARB_HIGHLIGHTS[n - 1], true)); });
+    });
+    f.push('</div>');
+    f.push('<div class="bm-arb-allnotes" data-arb-allnotes="1"><span class="bm-section-title">All Six Highlighted Passages \u00b7 KJV Scripture Proofs</span>');
+    ARB_HIGHLIGHTS.forEach(function (h) { f.push(arbNoteHtml(h, false)); });
+    f.push('</div>');
+    f.push('<div class="bm-arb-xref"><span class="bm-section-title">Nearby in Scotland</span>The Stone of Scone (Stone of Destiny), linked in medieval chronicle tradition with Jacob\u2019s pillar stone at Bethel, is shown at Scone, Perthshire. <button type="button" class="bm-nav-btn is-doc" data-bm-jump="doc-scone" data-bm-layer="' + esc(lk) + '">Open Stone of Scone</button></div>');
+    f.push('</div>');
+    out.push(f.join(""));
+
+    out.push('<div class="bm-section"><span class="bm-section-title">Migration &amp; Heraldic Connection</span>' + esc(doc.significance) + '<span class="bm-scripture">Source: ' + esc(doc.scripture) + '</span></div>');
+    out.push('<div class="bm-section"><span class="bm-section-title">Chronology</span>' + esc(doc.timeline) + '</div>');
+    out.push(navHtml);
+    out.push('<span class="gsx-card-credit">Full English text of the Declaration of Arbroath (April 6, 1320), with highlighted passages and KJV scripture notes. Local artwork; zero outbound links.</span>');
+    return out.join("");
+  }
+
+  function arbRoots(el) {
+    var rootEl = el.closest(".bm-arb");
+    return rootEl ? [rootEl] : [];
+  }
+
+  function arbSelect(rootEl, n, jump) {
+    rootEl.querySelectorAll("[data-arb-hl]").forEach(function (m) { m.classList.toggle("is-spot", m.getAttribute("data-arb-hl") === String(n)); });
+    rootEl.querySelectorAll("[data-arb-go]").forEach(function (b) {
+      var on = b.getAttribute("data-arb-go") === String(n);
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    rootEl.querySelectorAll(".bm-arb-inline").forEach(function (x) { x.classList.toggle("is-open", x.getAttribute("data-arb-note") === String(n)); });
+    var call = rootEl.querySelector("[data-arb-callout]");
+    if (call && n) call.innerHTML = arbNoteHtml(ARB_HIGHLIGHTS[n - 1], false);
+    if (jump) {
+      var mk = rootEl.querySelector('[data-arb-hl="' + n + '"]');
+      if (mk && mk.scrollIntoView) mk.scrollIntoView({ block: "center", behavior: "smooth" });
+    } else if (call && call.scrollIntoView) {
+      call.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  function arbClear(rootEl) {
+    rootEl.querySelectorAll(".is-spot").forEach(function (m) { m.classList.remove("is-spot"); });
+    rootEl.querySelectorAll("[data-arb-go]").forEach(function (b) { b.classList.remove("is-active"); b.setAttribute("aria-pressed", "false"); });
+    rootEl.querySelectorAll(".bm-arb-inline").forEach(function (x) { x.classList.remove("is-open"); });
+    var call = rootEl.querySelector("[data-arb-callout]");
+    if (call) call.innerHTML = '<span class="bm-arb-callout-empty">No passage selected yet. Choose a badge above to see its KJV scripture proofs here.</span>';
+  }
+
+  var arbBound = false;
+  function bindArbroath() {
+    if (arbBound) return;
+    arbBound = true;
+    document.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var go = t.closest("[data-arb-go]");
+      var hl = t.closest("[data-arb-hl]");
+      var all = t.closest("[data-arb-all]");
+      var clr = t.closest("[data-arb-clear]");
+      var hit = go || hl || all || clr;
+      if (!hit) return;
+      var roots = arbRoots(hit);
+      if (!roots.length) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      var r = roots[0];
+      if (go) arbSelect(r, parseInt(go.getAttribute("data-arb-go"), 10), true);
+      else if (hl) arbSelect(r, parseInt(hl.getAttribute("data-arb-hl"), 10), false);
+      else if (clr) arbClear(r);
+      else if (all) {
+        var on = !r.classList.contains("bm-arb-showall");
+        r.classList.toggle("bm-arb-showall", on);
+        all.setAttribute("aria-pressed", on ? "true" : "false");
+        all.textContent = on ? "Hide All Scripture Notes" : "Show All Scripture Notes";
+      }
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var hl = t.closest("[data-arb-hl]");
+      if (!hl) return;
+      var roots = arbRoots(hl);
+      if (!roots.length) return;
+      ev.preventDefault();
+      arbSelect(roots[0], parseInt(hl.getAttribute("data-arb-hl"), 10), false);
+    });
   }
 
   var loader = {
@@ -1253,6 +1482,7 @@
 
       var doc = docById[item.bmId];
       if (doc) {
+        if (doc.id === "doc-arbroath") return arbroathHtml(doc, renderNavBar(doc.id), lk);
         var dout = [];
         dout.push('<span class="bm-kicker">HISTORICAL DOCUMENT &amp; ARTIFACT \u00b7 TRIBE MIGRATIONS</span>');
         dout.push('<span class="gsx-card-region">' + esc(doc.region) + '</span>');
