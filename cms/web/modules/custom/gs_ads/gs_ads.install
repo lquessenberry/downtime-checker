@@ -80,3 +80,45 @@ function gs_ads_update_11001(): string {
   \Drupal::service('router.builder')->setRebuildNeeded();
   return 'gs_ads: per-domain config installed (every domain off) and gs_ads_stats created.';
 }
+
+/**
+ * Piece 1 business-plan wiring: register all 9 live domains in the brand registry.
+ *
+ * Adds any missing seed entries (quietearth, globalhistory, globalbiblehistory,
+ * globalwarhistory, globalbigfootsightings) and assigns the planned brand to
+ * globalsims/sdr_mesh (globalstatus) and noglobe (quietearth, proposed) only while
+ * they are still unassigned. Never enables ads: every "enabled" flag is left as is,
+ * and new entries arrive off.
+ */
+function gs_ads_update_11002(): string {
+  $cf = \Drupal::configFactory();
+  $file = \Drupal::service('extension.list.module')->getPath('gs_ads') . '/config/install/gs_ads.domains.yml';
+  $seed = \Drupal\Component\Serialization\Yaml::decode((string) file_get_contents($file));
+  $cfg = $cf->getEditable('gs_ads.domains');
+  if ($cfg->isNew()) {
+    $cfg->setData($seed)->save(TRUE);
+    return 'gs_ads: 9-domain brand registry installed from seed (every domain off).';
+  }
+  $domains = (array) ($cfg->get('domains') ?? []);
+  $added = [];
+  $assigned = [];
+  foreach ((array) ($seed['domains'] ?? []) as $id => $entry) {
+    if (!isset($domains[$id])) {
+      $entry['enabled'] = FALSE;
+      $domains[$id] = $entry;
+      $added[] = $id;
+      continue;
+    }
+    if (in_array($id, ['globalsims', 'sdr_mesh', 'noglobe'], TRUE) && (string) ($domains[$id]['brand'] ?? '') === '') {
+      $domains[$id]['brand'] = $entry['brand'];
+      if ((string) ($domains[$id]['network'] ?? 'none') === 'none') {
+        $domains[$id]['network'] = $entry['network'];
+      }
+      $domains[$id]['note'] = $entry['note'];
+      $assigned[] = $id . '=' . $entry['brand'];
+    }
+  }
+  $cfg->set('domains', $domains)->save();
+  \Drupal::service('router.builder')->setRebuildNeeded();
+  return sprintf('gs_ads: brand registry updated; added [%s], assigned [%s]; no ad switch changed.', implode(', ', $added), implode(', ', $assigned));
+}

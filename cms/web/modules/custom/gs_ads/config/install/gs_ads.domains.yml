@@ -1,7 +1,13 @@
 langcode: en
-# Per-domain ad config (one Drupal site, many domains). Every entry is OFF.
-# Brand and network for Will's Dec 14 domains are unassigned until Lee confirms.
-# QuietEarth has no domain yet; add one here (brand quietearth, network adsterra) when it does.
+# Per-domain brand registry and ad config (one Drupal site, many domains). Every entry is OFF.
+# Piece 1 of wiring the business plan (Dec 25, 2026): all 9 live domains are registered.
+# GlobalStatus brand (AdSense-eligible only when ads are eventually turned on):
+#   globalstatus.app, sdr-mesh.app, globalsims.app, globalhistory.app,
+#   globalbiblehistory.app, globalwarhistory.app, globalbigfootsightings.app
+# QuietEarth brand (Adsterra banner/native only; AdSense hard-blocked in code):
+#   quietearth.app, noglobe.app (noglobe.app is the PROPOSED QuietEarth brand from the
+#   marketing plan; Lee can flip it to globalstatus in the Domains admin form).
+# Brand decides the allowed network; "enabled: false" everywhere means no ads load.
 verticals:
   - general
   - scanners
@@ -37,14 +43,14 @@ domains:
     ads_txt: []
   globalsims:
     label: 'GlobalSims.app'
-    note: 'Will, Dec 14. Brand and network for Lee to confirm.'
+    note: 'GlobalStatus brand (marketing plan: sims and sdr-mesh are GlobalStatus). Ads off.'
     domain_id: ''
     hosts:
       - globalsims.app
       - www.globalsims.app
-    brand: ''
+    brand: 'globalstatus'
     vertical: sims
-    network: none
+    network: adsense
     enabled: false
     publisher_id: ''
     adsterra_domain_id: ''
@@ -55,14 +61,14 @@ domains:
     ads_txt: []
   sdr_mesh:
     label: 'SDR-Mesh.app'
-    note: 'Will, Dec 14. Brand and network for Lee to confirm.'
+    note: 'GlobalStatus brand (marketing plan: sims and sdr-mesh are GlobalStatus). Ads off.'
     domain_id: ''
     hosts:
       - sdr-mesh.app
       - www.sdr-mesh.app
-    brand: ''
+    brand: 'globalstatus'
     vertical: radio
-    network: none
+    network: adsense
     enabled: false
     publisher_id: ''
     adsterra_domain_id: ''
@@ -73,14 +79,104 @@ domains:
     ads_txt: []
   noglobe:
     label: 'NoGlobe.app'
-    note: 'Will, Dec 14 (the noglobe fork). Brand and network for Lee to confirm.'
+    note: 'PROPOSED QuietEarth brand (marketing plan WH-49); Lee can flip it to globalstatus. Ads off.'
     domain_id: ''
     hosts:
       - noglobe.app
       - www.noglobe.app
-    brand: ''
+    brand: 'quietearth'
     vertical: general
-    network: none
+    network: adsterra
+    enabled: false
+    publisher_id: ''
+    adsterra_domain_id: ''
+    slots:
+      top: { slot_id: '', height: 100, format: '', key: '', src: '', width: 0 }
+      middle: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+      bottom: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+    ads_txt: []
+  quietearth:
+    label: 'QuietEarth.app'
+    note: 'QuietEarth brand: Adsterra banner/native only, AdSense hard-blocked in code. Ads off.'
+    domain_id: ''
+    hosts:
+      - quietearth.app
+      - www.quietearth.app
+    brand: 'quietearth'
+    vertical: news
+    network: adsterra
+    enabled: false
+    publisher_id: ''
+    adsterra_domain_id: ''
+    slots:
+      top: { slot_id: '', height: 100, format: '', key: '', src: '', width: 0 }
+      middle: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+      bottom: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+    ads_txt: []
+  globalhistory:
+    label: 'GlobalHistory.app'
+    note: 'GlobalStatus brand. Ads off.'
+    domain_id: ''
+    hosts:
+      - globalhistory.app
+      - www.globalhistory.app
+    brand: 'globalstatus'
+    vertical: history
+    network: adsense
+    enabled: false
+    publisher_id: ''
+    adsterra_domain_id: ''
+    slots:
+      top: { slot_id: '', height: 100, format: '', key: '', src: '', width: 0 }
+      middle: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+      bottom: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+    ads_txt: []
+  globalbiblehistory:
+    label: 'GlobalBibleHistory.app'
+    note: 'GlobalStatus brand. Ads off.'
+    domain_id: ''
+    hosts:
+      - globalbiblehistory.app
+      - www.globalbiblehistory.app
+    brand: 'globalstatus'
+    vertical: history
+    network: adsense
+    enabled: false
+    publisher_id: ''
+    adsterra_domain_id: ''
+    slots:
+      top: { slot_id: '', height: 100, format: '', key: '', src: '', width: 0 }
+      middle: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+      bottom: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+    ads_txt: []
+  globalwarhistory:
+    label: 'GlobalWarHistory.app'
+    note: 'GlobalStatus brand. Ads off.'
+    domain_id: ''
+    hosts:
+      - globalwarhistory.app
+      - www.globalwarhistory.app
+    brand: 'globalstatus'
+    vertical: history
+    network: adsense
+    enabled: false
+    publisher_id: ''
+    adsterra_domain_id: ''
+    slots:
+      top: { slot_id: '', height: 100, format: '', key: '', src: '', width: 0 }
+      middle: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+      bottom: { slot_id: '', height: 280, format: '', key: '', src: '', width: 0 }
+    ads_txt: []
+  globalbigfootsightings:
+    label: 'GlobalBigfootSightings.app'
+    note: 'GlobalStatus brand. Ads off.'
+    domain_id: ''
+    hosts:
+      - globalbigfootsightings.app
+      - www.globalbigfootsightings.app
+    brand: 'globalstatus'
+    vertical: general
+    network: adsense
     enabled: false
     publisher_id: ''
     adsterra_domain_id: ''

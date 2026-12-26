@@ -61,11 +61,17 @@ putenv('GS_ADSTERRA_API_TOKEN');
 
 // Seed.
 $d = (array) $dom->get('domains');
-$ok('seed has globalstatus, globalsims, sdr_mesh, noglobe', array_keys($d) === ['globalstatus', 'globalsims', 'sdr_mesh', 'noglobe']);
+$ok('seed registers all 9 live domains', array_keys($d) === ['globalstatus', 'globalsims', 'sdr_mesh', 'noglobe', 'quietearth', 'globalhistory', 'globalbiblehistory', 'globalwarhistory', 'globalbigfootsightings'], implode(',', array_keys($d)));
 $ok('every seeded domain is off', !array_filter(array_column($d, 'enabled')));
 $ok('globalstatus.app is globalstatus/adsense', $d['globalstatus']['brand'] === 'globalstatus' && $d['globalstatus']['network'] === 'adsense');
-$ok('Will\'s new domains are unassigned with no network', $d['globalsims']['brand'] === '' && $d['sdr_mesh']['network'] === 'none' && $d['noglobe']['brand'] === '');
-$ok('no quietearth domain seeded (none exists yet)', !in_array('quietearth', array_column($d, 'brand'), TRUE));
+$gsBrand = ['globalstatus', 'sdr_mesh', 'globalsims', 'globalhistory', 'globalbiblehistory', 'globalwarhistory', 'globalbigfootsightings'];
+$ok('7 GlobalStatus-brand domains are globalstatus/adsense', !array_filter($gsBrand, static fn ($id) => ($d[$id]['brand'] ?? '') !== 'globalstatus' || ($d[$id]['network'] ?? '') !== 'adsense'));
+$ok('quietearth.app and noglobe.app are quietearth/adsterra (noglobe proposed)', $d['quietearth']['brand'] === 'quietearth' && $d['quietearth']['network'] === 'adsterra' && $d['noglobe']['brand'] === 'quietearth' && $d['noglobe']['network'] === 'adsterra');
+$ok('QuietEarth-brand entries carry no AdSense publisher id', $d['quietearth']['publisher_id'] === '' && $d['noglobe']['publisher_id'] === '');
+$hosts = [];
+foreach ($d as $e) { foreach ((array) $e['hosts'] as $h) { $hosts[] = $h; } }
+$nine = ['globalstatus.app', 'sdr-mesh.app', 'globalsims.app', 'globalhistory.app', 'globalbiblehistory.app', 'globalwarhistory.app', 'globalbigfootsightings.app', 'quietearth.app', 'noglobe.app'];
+$ok('every live domain host resolves to exactly one entry', !array_diff($nine, $hosts) && count(array_intersect($hosts, $nine)) === 9, implode(',', $hosts));
 foreach ($d as $id => $e) {
   $ok("seed entry $id validates", \Drupal\gs_ads\AdRules::validateDomain($e, $id) === [], implode(' ', \Drupal\gs_ads\AdRules::validateDomain($e, $id)));
 }
@@ -90,7 +96,13 @@ $dom->set('domains.globalstatus.enabled', TRUE)
 $ok('globalstatus host, all on: AdSense script on /tools', $adsense($h));
 $ok('globalstatus host: no Adsterra code', !$adsterra($h));
 [, $h] = $get('/tools', 'noglobe.app');
-$ok('unassigned noglobe.app: no ads at all', !$adsense($h) && !$adsterra($h));
+$ok('noglobe.app (quietearth brand, off): no ads at all', !$adsense($h) && !$adsterra($h));
+[, $h] = $get('/tools', 'quietearth.app');
+$ok('quietearth.app (off): no ads at all', !$adsense($h) && !$adsterra($h));
+foreach (['globalsims.app', 'sdr-mesh.app', 'globalhistory.app', 'globalbiblehistory.app', 'globalwarhistory.app', 'globalbigfootsightings.app'] as $gh) {
+  [, $h] = $get('/tools', $gh);
+  $ok("$gh (globalstatus brand, off): no ads at all", !$adsense($h) && !$adsterra($h));
+}
 [, $h] = $get('/tools', 'unknown.example');
 $ok('unknown host: no ads at all', !$adsense($h) && !$adsterra($h));
 [, $h] = $get('/tools', 'qe.test');
@@ -144,7 +156,9 @@ $ok('ads.txt globalstatus host: Google line', $c === 200 && $t === "google.com, 
 [, $t] = $get('/ads.txt', 'qe.test');
 $ok('ads.txt quietearth host: own lines, never google.com', str_contains($t, 'adsterra.com, 999, DIRECT') && !str_contains($t, 'google.com'), $t);
 [, $t] = $get('/ads.txt', 'noglobe.app');
-$ok('ads.txt unassigned domain: comment only', str_starts_with($t, '#') && !str_contains($t, 'google.com'), $t);
+$ok('ads.txt noglobe.app (quietearth brand): comment only, never google.com', str_starts_with($t, '#') && !str_contains($t, 'google.com'), $t);
+[, $t] = $get('/ads.txt', 'quietearth.app');
+$ok('ads.txt quietearth.app: never google.com', !str_contains($t, 'google.com'), $t);
 
 // Form validation refuses the wrong network.
 $fs = (new FormState())->setValues(['id' => 'badqe', 'label' => 'Bad', 'hosts' => 'bad.test', 'brand' => 'quietearth', 'vertical' => 'news', 'network' => 'adsense', 'enabled' => 1, 'slots' => []]);
