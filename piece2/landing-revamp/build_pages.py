@@ -212,7 +212,7 @@ PAGES["sdr-mesh.app"] = dict(
     section("layers", f"{len(sdr)} layers", "Local receivers, community feeds, and the radio sky.",
       "SDR Mesh puts what radios hear on the map: your own receiver, community feeds, power and communications sites, and the telescopes listening to the sky.",
       cards([
-        ("Local SDR receivers", ["Local ADS-B and UAT aircraft", "Local AIS vessels", "Local APRS stations", "Local ACARS / VDL2", "Local weather balloons", "Local HD radio towers", "Local utility meters", "Receiver range / live signal", "RF coverage / line of sight"]),
+        ("Local SDR receivers", ["Local ADS-B and UAT aircraft", "Local AIS vessels", "Local APRS stations", "Local ACARS / VDL2", "Local weather balloons", "Local HD radio towers", "Local utility meters", "Local radio GPS units", "Receiver range / live signal", "RF coverage / line of sight"]),
         ("Heard on the bands", ["HF digital spots (FT8/WSPR/CW)", "Ham repeaters (VHF/UHF)", "Amateur satellites (Doppler)", "Scanners"]),
         ("Community feeds", ["Community ADS-B, UAT, AIS, APRS", "Community ACARS / VDL2", "Community weather balloons", "Community HD radio towers", "Community mesh nodes"]),
         ("Power and comms", ["Global AM FM towers", "USA cell towers", "Global jammed GPS signals", "ELF, VLF, and ULF transmission sites", "HAARP and ionospheric heaters", "Ionosonde network", "Submarine cable landings"]),
@@ -223,12 +223,12 @@ PAGES["sdr-mesh.app"] = dict(
       "Mesh traffic is mapped where nodes report it, and the radio guides sit beside the receiver tools.",
       [
         {"img": "visuals/story-sdr-connect.jpg", "alt": "Two hands joining a radio connector.", "pos": "center",
-         "step": "The receiver", "h": "Plug in a radio.", "p": "An RTL-SDR or HackRF on your desk feeds the SDR waterfall, and what it hears lands where it was heard."},
-        {"step": "Mesh relay", "h": "Meshtastic, MeshCore, and the public MQTT mesh feed.", "p": "Local, site, community, and global mesh nodes are on the map. The mesh chat can include the public MQTT mesh feed, which travels over the internet."},
+         "step": "The receiver", "h": "Plug in a radio.", "p": "An RTL-SDR, HackRF, or PortaPack on your desk feeds the SDR waterfall, and what it hears lands where it was heard. It receives only."},
+        {"step": "Mesh relay", "h": "Meshtastic, MeshCore, and the public MQTT mesh feed.", "p": "Pair a Meshtastic or MeshCore node over USB or Bluetooth to see the local mesh nodes it hears, with hops and SNR. Community mesh nodes reported by public networks sit beside them. The mesh chat can include the public MQTT mesh feed, which travels over the internet."},
         {"step": "PyrateRadio", "h": "PyrateRadio guides.", "p": "The PyrateRadio guides cover frequencies and radio practice, linked from the radio and mesh tools."},
       ]),
     faq([
-      ("What do I do first?", "Plug in a radio or a mesh node. What it hears shows up on the map."),
+      ("What can I plug in?", "An RTL-SDR, a HackRF, or a PortaPack for the waterfall. A Meshtastic or MeshCore node connects over USB or Bluetooth."),
       ("Does the MQTT mesh feed work without internet?", "No. The public MQTT mesh feed is carried over the internet."),
       ("Is there a trial?", "No trial on this site yet. Request a preview on this page. The address stays in the browser. No mail is sent, and no account is created."),
     ]),
@@ -237,8 +237,8 @@ PAGES["sdr-mesh.app"] = dict(
 
 # ---------------- No Globe ----------------
 PAGES["noglobe.app"] = dict(
-  nav=[("#layers", "The tests"), ("#board", "Message board"), ("#more", "More layers")],
-  foot=[("#layers", "The tests"), ("#board", "Message board"), ("#more", "More layers")],
+  nav=[("#layers", "The tests"), ("#board", "Message board"), ("#faq", "Questions")],
+  foot=[("#layers", "The tests"), ("#board", "Message board"), ("#faq", "Questions")],
   main=[
     section("layers", "19 flat-earth tests", "Run each test on The Flat Earth, then compare it with the real globe.",
       "Airline routes and seasons draw on The Flat Earth, and seventeen more tests check shadows, stars, sightlines, and old maps.",
@@ -251,15 +251,12 @@ PAGES["noglobe.app"] = dict(
         {"img": "visuals/story-ng-globe.jpg", "alt": "The real globe in the No Globe splash, with the question Is it a globe.", "pos": "center",
          "step": "Side by side", "h": "The Flat Earth beside the real globe.", "p": "Each test draws on The Flat Earth and sets the result next to the real globe."},
       ]),
-    section("more", "More layers", "Live feeds and sky layers on the same map.",
-      "About 22 other layers sit beside the tests.",
-      chips(["Power outages (US, UK, Canada, Australia)", "Scanners", "Global jammed GPS signals", "Live air traffic", "Aircraft emergencies", "Global maritime traffic", "Global conflict tracker", "Global hunger", "Global mesh nodes", "Disease outbreaks", "Animal disease outbreaks", "Global AM FM towers", "Nuke simulator", "Day / night", "Sun, Moon and stars", "Satellites", "Global earthquakes", "Population: United States", "Population: global"])),
     faq([
       ("What is this?", "The Flat Earth, drawn beside the real globe, with 19 tests you can run."),
       ("Is there a message board?", "Yes. Board pins sit on the map, and you can tap the map to start a topic."),
       ("How does the trial start?", "Use the email form at the top of this page. No card on this step."),
     ]),
-    funnel("Test the Flat Earth", "Nineteen tests, the message board, and the live layers.", "Test the Flat Earth", TRIAL_ALT),
+    funnel("Test the Flat Earth", "Nineteen tests and the message board on one map.", "Test the Flat Earth", TRIAL_ALT),
   ])
 
 # ---------------- Global History ----------------
@@ -298,25 +295,27 @@ PAGES["globalhistory.app"] = dict(
 
 # ---------------- Bible ----------------
 bh = LAYERS["globalbiblehistory"]
+BH_COUNT = 106  # live panel count on Dec 25, 2026 (prod site-layers after PR #767 and #768); the saved prod-e74dc463 copy still lists 100
 PAGES["globalbiblehistory.app"] = dict(
-  nav=[("#layers", "The 100 layers"), ("#timeline", "Timeline"), ("#study", "Study tools")],
-  foot=[("#layers", "The 100 layers"), ("#timeline", "Timeline"), ("#study", "Study tools")],
+  nav=[("#layers", f"The {BH_COUNT} layers"), ("#timeline", "Timeline"), ("#study", "Study tools")],
+  foot=[("#layers", f"The {BH_COUNT} layers"), ("#timeline", "Timeline"), ("#study", "Study tools")],
   main=[
     beat_section("timeline", "Timeline", "Press play, from creation to the early church.",
       "The splash video opens the atlas. Then the chronological player moves pins in date order, and each era can be played on its own.",
       [
         {"img": "visuals/hero-globalbiblehistory.jpg", "alt": "A blank scroll under a sunburst, on a dark stone surface.", "pos": "72% center",
-         "step": "Play the timeline", "h": "Ten timeline players.", "p": "Play the full Bible timeline, or one era: Creation, Flood and Babel; Patriarchs and Egypt; Exodus, Conquest and Judges; the United Kingdom; the Divided Kingdom and Exile; Tribe Migrations and Heraldry; Return, Empires and Maccabees; the Life of Jesus; and the Early Church and Revelation."},
-        {"step": "Tribe Migrations and Heraldry", "h": "Follow the tribes after the exile.", "p": "The Tribe Migrations and Heraldry layer and its timeline player trace the tribes from the 740–722 BC exile, with heraldry for each tribe."},
+         "step": "Play the timeline", "h": "Eleven timeline players.", "p": "Play the full Bible timeline, or one era: Creation, Flood and Babel; Patriarchs and Egypt; Exodus, Conquest and Judges; the United Kingdom; the Divided Kingdom and Exile; Tribe Migrations and Heraldry; Return, Empires and Maccabees; the Life of Jesus; the Early Church and Revelation; and the Fall of Jerusalem (AD 64–70)."},
+        {"step": "Fall of Jerusalem", "h": "Fall of Jerusalem & First Jewish–Roman War (AD 64–70).", "p": "The Fall of Jerusalem layer follows the First Jewish–Roman War from AD 64 to the fall of the city in AD 70, with its own timeline player and a prophecy entry."},
+        {"step": "Tribe Migrations and Heraldry", "h": "Follow the tribes after the exile.", "p": "The Tribe Migrations and Heraldry layer and its timeline player trace the tribes from the 740–722 BC exile, with heraldry for each tribe. Ancient DNA and Historical Sources pins sit on the Tribe Migrations and Heraldry layers, tying each stop to published genetic studies and historical sources."},
         {"step": "Daniel's 70 Weeks", "h": "An animated chart of Daniel 9.", "p": "Daniel 9:24–27 is drawn as a live-animated chart, beside Daniel 2, 7, 8 and 11 and the prophetic empires."},
       ]),
-    section("layers", f"{len(bh)} layers", "Eras, routes, territories, and kingdoms.",
+    section("layers", f"{BH_COUNT} layers", "Eras, routes, territories, and kingdoms.",
       "Each era carries its places, routes, territories, and the world kingdoms of that time.",
       cards([
-        ("Creation to the Patriarchs", "Creation, Eden and early rivers; Noah's flood, Babel and the table of nations; Abraham, Isaac, Jacob and Joseph; Sodom and Gomorrah; Jacob's flight and return."),
-        ("Exodus, Conquest, and Judges", "The Exodus route and competing routes, the 42 wilderness stations, Joshua's campaigns, the twelve tribes and cities of refuge, tribal allotments, and Samson."),
+        ("Creation to the Patriarchs", "Creation, Eden and early rivers; Noah's flood, Babel and the table of nations; Abraham, Isaac, Jacob and Joseph; Joseph and the Hyksos pharaohs; Sodom and Gomorrah; Jacob's flight and return."),
+        ("Exodus, Conquest, and Judges", "Israel's slavery and the 18th Dynasty Exodus, the Exodus route and competing routes, the 42 wilderness stations, Joshua's campaigns, the twelve tribes and cities of refuge, tribal allotments, Egypt, the Hittites and the Judges world, and Samson."),
         ("Kingdoms, prophets, and exile", "Saul, David and Solomon, biblical battles, burial sites, Elijah and Elisha, the divided kingdom, and the exile routes."),
-        ("Return, Jesus, and the early church", "Ezra and Nehemiah, the Maccabees, Herod, Jesus and his miracles, ancient Jerusalem in 3D, Paul's journeys, the seven churches, and Pentecost."),
+        ("Return, Jesus, and the early church", "Ezra and Nehemiah, the Maccabees, Herod, Jesus and his miracles, ancient Jerusalem in 3D, Paul's journeys, the seven churches, Pentecost, and the Fall of Jerusalem and First Jewish–Roman War (AD 64–70)."),
         ("Bible atlas and events", "All Bible places with confidence, the book and chapter map explorer, ancient roads, rivers and seas, covenant boundaries, parables, covenants, prophecies, and visions."),
         ("Archaeology and history", "Archaeology and history layers set the text beside the record of the ancient world."),
       ])),
@@ -325,7 +324,7 @@ PAGES["globalbiblehistory.app"] = dict(
       chips(["Kings & Prophets Synchronism", "Parallel Bible & World History Timeline", "Genealogy & Lifespan Overlap Bars", "Distance & Travel-Time Calculator", "3D Elevation Cross-Section Profile", "Smart Search", "Guided Study & Kids Story Mode", "KJV Bible Reader (Built-in, Offline)", "Custom Study / Sermon Map Builder", "Weights, Measures, Coins & Hebrew Feasts"])),
     faq([
       ("What do I do first?", "Watch the splash, then press play. The pins move in date order, and you can pause."),
-      ("How many layers are there?", f"{len(bh)} biblical history layers, including the timeline players and study tools."),
+      ("How many layers are there?", f"{BH_COUNT} biblical history layers, including the timeline players and study tools."),
       ("Is there a trial?", "No trial on this site yet. Request a preview on this page. The address stays in the browser. No mail is sent, and no account is created."),
     ]),
     funnel("Open the atlas", "Routes, territories, kingdoms, and the timeline, on one map.", "Open the atlas", PREVIEW_ALT),
@@ -425,7 +424,28 @@ def polish(domain, s):
         s = s.replace("<p>Illustrative recovery models. Memorials stay a neutral record.</p>", "<p>Illustrative recovery models.</p>")
     if domain == "globalwarhistory.app":
         s = s.replace("They stay a record. A members-only conflict layer waits until you join.", "They stay a record.")
+    if domain == "sdr-mesh.app":
+        # Carry over the hero and metadata from the landing placed on gsapp-sdrmesh at 8:50 PM CT.
+        for old, new in SDR_LIVE_HERO:
+            assert old in s, old
+            s = s.replace(old, new)
     return s
+
+SDR_LIVE_HERO = [
+    ("<title>SDR Mesh | Meshtastic, MeshCore, Repeaters</title>", "<title>SDR Mesh | Waterfall, Mesh, Repeaters</title>"),
+    ('content="Meshtastic, MeshCore, ham repeaters, and LoRa, heard together on one map."',
+     'content="Plug in an RTL-SDR, HackRF, or PortaPack and watch the waterfall. Or pair a Meshtastic or MeshCore node. Repeaters and HF spots are already on the map."'),
+    ('"description": "Meshtastic, MeshCore, ham repeaters, and LoRa, heard together on one map."',
+     '"description": "Plug in an RTL-SDR, HackRF, or PortaPack and watch the waterfall. Or pair a Meshtastic or MeshCore node. Repeaters and HF spots are already on the map."'),
+    ('<meta name="keywords" content="SDR, mesh network, radio, ham radio, nodes, signal map">',
+     '<meta name="keywords" content="SDR, RTL-SDR, HackRF, PortaPack, waterfall, Meshtastic, MeshCore, LoRa, ham repeater, FT8, WSPR, CW">'),
+    ("<span>Meshtastic.</span><span>MeshCore.</span><span class=\"accent\">On your map.</span>",
+     "<span>Your SDR.</span><span>Your mesh.</span><span class=\"accent\">One map.</span>"),
+    ('<p class="sub">Ham repeaters, LoRa, and a node on your desk, heard in one place.</p>',
+     '<p class="sub">Plug in an RTL-SDR, a HackRF, or a PortaPack and watch the waterfall. Or pair a Meshtastic or MeshCore node and see who it hears.</p>'),
+    ('<p class="foot-line">Meshtastic, MeshCore, ham repeaters, and LoRa.</p>',
+     '<p class="foot-line">Your SDR waterfall and your Meshtastic or MeshCore node, on one map.</p>'),
+]
 
 # ---------------- Methodology & Data Sources pages ----------------
 METH = {
@@ -441,7 +461,7 @@ METH = {
    lede="No Globe draws The Flat Earth and the real globe side by side, and runs each test on both.",
    groups=[
      ("The tests", ["The 19 tests use published geometry: airline routes, seasons, shadows, star and pole altitudes, sightlines over water, and historic maps such as Gleason's 1892 map and the 1943 Air Map of the World.", "Each test is drawn on The Flat Earth and set next to the same test on the globe, so the comparison is visible rather than asserted."]),
-     ("Maps and layers", ["Coastlines and borders come from public-domain map data.", "The live layers beside the tests (air traffic, ships, outages, earthquakes, satellites, and the sky) use the same public feeds as the rest of the Global Apps family."]),
+     ("Maps", ["Coastlines and borders come from public-domain map data, drawn on The Flat Earth and on the real globe."]),
      ("Community", ["Message board pins are posted by visitors and are shown as community content."]),
    ],
    notes=["Historic maps are shown as published, for study and comparison."]),
@@ -456,9 +476,9 @@ METH = {
  "sdr-mesh.app": dict(
    lede="SDR Mesh maps what radios hear: your own receiver, community feeds, communications sites, and the telescopes listening to the sky.",
    groups=[
-     ("Your receiver", ["An RTL-SDR or HackRF connected to your own computer feeds the SDR waterfall. Local ADS-B, UAT, AIS, APRS, ACARS, weather balloon, and utility meter signals are decoded on your side."]),
+     ("Your receiver", ["An RTL-SDR, HackRF, or PortaPack connected to your own computer feeds the SDR waterfall. Local ADS-B, UAT, AIS, APRS, ACARS, weather balloon, and utility meter signals are decoded on your side."]),
      ("Community feeds", ["Community ADS-B, UAT, AIS, APRS, ACARS, weather balloon, HD radio, and mesh node reports come from public community networks.", "HF digital spots (FT8, WSPR, CW), ham repeaters, and amateur satellites come from public spotting and repeater directories."]),
-     ("Sites, navigation, and the sky", ["AM/FM towers, cell towers, ELF/VLF/ULF sites, ionosondes, submarine cable landings, and radio telescopes come from public and published lists.", "US flight navigation aids (VOR, NDB, DME) come from FAA data.", "Mesh traffic is mapped where Meshtastic and MeshCore nodes report it, including the public MQTT mesh feed. The PyrateRadio guides cover the radio side."]),
+     ("Sites, navigation, and the sky", ["AM/FM towers, cell towers, ELF/VLF/ULF sites, ionosondes, submarine cable landings, and radio telescopes come from public and published lists.", "US flight navigation aids (VOR, NDB, DME) come from FAA data.", "Mesh traffic is mapped from the local mesh nodes a paired Meshtastic or MeshCore node hears and from community mesh nodes reported by public networks, including the public MQTT mesh feed, which is carried over the internet. The PyrateRadio guides cover the radio side."]),
    ],
    notes=["Reception depends on your antenna, location, and the reporting network, so coverage is never complete."]),
  "globalsims.app": dict(
@@ -466,7 +486,6 @@ METH = {
    groups=[
      ("How the models work", ["Each simulator takes the inputs you set (place, size, path, or magnitude) and draws the reach of the effect with published, simplified formulas.", "Terrain, coastlines, and borders come from public-domain map data, and cities and population from public datasets, so the footprint can be read against real places."]),
      ("The eleven simulators", ["Hurricane, tornado, wildfire, earthquake, volcano, flood and sea-level rise, dam break, asteroid, nuclear, disease, and chemical and biological weapons."]),
-     ("Background layers", ["Reference layers such as historic events and public hazard records are drawn from published public sources."]),
    ],
    notes=["Every simulator is a schematic model built for learning. It shows roughly where an effect reaches and what sits inside it, and it is not a substitute for official guidance."]),
  "globalhistory.app": dict(
@@ -483,6 +502,7 @@ METH = {
      ("Places", ["Bible places are compiled from published gazetteers and atlases, and each place carries a confidence level where identification is debated.", "Archaeological discoveries, inscriptions, and manuscript discoveries follow published excavation reports."]),
      ("Routes, territories, and kingdoms", ["Routes, tribal territories, and world kingdoms are drawn from the text and from published historical atlases. Competing proposals, such as the Exodus routes, are shown side by side."]),
      ("Text and study tools", ["The built-in KJV Bible reader uses the public-domain King James Version.", "Timelines, genealogies, and prophecy charts follow the dates given in the text and in published chronologies."]),
+     ("Recent additions", ["Fall of Jerusalem & First Jewish–Roman War (AD 64–70), with its own timeline player.", "Joseph & the Hyksos Pharaohs, Israel's Slavery & the 18th Dynasty Exodus, and Egypt, Hittites & the Judges World.", "Ancient DNA & Historical Sources pins on the Tribe Migrations and Heraldry layers, drawn from published genetic studies and historical sources."]),
    ],
    notes=["Where scholars propose different sites or dates, the atlas shows the proposals rather than settling them."]),
  "globalwarhistory.app": dict(
