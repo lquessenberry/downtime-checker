@@ -381,6 +381,11 @@
       "attrs": "data-xl-toggle=ba-jrn-gospel-harmony data-xl-sub=Life of Jesus"
     },
     {
+      "group": "biblical-footsteps",
+      "name": "Herod the Great & Roman Judea (63 BC – AD 33)",
+      "attrs": "data-xl-toggle=bgr-herod-roman-judea data-xl-sub=Life of Jesus"
+    },
+    {
       "group": "bible-era-6",
       "name": "Peter's Ministry Journeys (c. AD 30–64)",
       "attrs": "data-xl-toggle=ba-jrn-peter data-xl-sub=Early Church & Revelation"
@@ -506,6 +511,11 @@
       "attrs": "data-xl-toggle=bp-age-greece-diadochi data-xl-sub=Prophetic Empires"
     },
     {
+      "group": "bible-era-5",
+      "name": "Alexander, Septuagint & Intertestamental Judea (336–63 BC)",
+      "attrs": "data-xl-toggle=bgr-alexander-intertestamental data-xl-sub=Return, Empires & Maccabees"
+    },
+    {
       "group": "bible-era-6",
       "name": "Daniel's Kingdoms: Rome, 10 Divisions & Papal Rome (168 BC–AD 1798)",
       "attrs": "data-xl-toggle=bp-age-rome-divided data-xl-sub=Prophetic Empires"
@@ -549,6 +559,11 @@
       "group": "bible-era-6",
       "name": "Roman Legions & Imperial Garrisons (AD 6–70)",
       "attrs": "data-xl-toggle=bp-roman-legions data-xl-sub=Roman Judea"
+    },
+    {
+      "group": "bible-era-6",
+      "name": "Rome, Paul & Nero's Persecution (AD 33–68)",
+      "attrs": "data-xl-toggle=bgr-rome-paul-nero data-xl-sub=Early Church & Revelation"
     }
   ],
   "globalbigfootsightings": [
