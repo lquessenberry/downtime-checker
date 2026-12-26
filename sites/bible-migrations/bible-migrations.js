@@ -51,7 +51,9 @@
       scripture: "Genesis 30:14; Genesis 49:3–4; 1 Chronicles 5:1; Deuteronomy 33:6",
       migration: "Deported early in the Assyrian campaigns east of the Jordan (c. 740–732 BC; 1 Chronicles 5:26), the traditional migration corridor traces Reubenite exiles north through Assyria and the Caucasus into Western Europe and Gaul (modern France).",
       heraldryNote: "Traditional tribal charts pair Reuben with the mandrake flower and blue-and-white wavy waters. In European heraldry, the stylized three-petaled flower appears across early Frankish and French royal arms (the fleur-de-lis) from Charlemagne onward, while wavy bars and human supporters appear on historic regional arms.",
-      path: [ [31.78, 35.78], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [48.2, 11.5], [48.8566, 2.3522] ]
+      path: [ [31.78, 35.78], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [48.2, 11.5], [48.8566, 2.3522] ],
+      traits: [{"biblical":"Firstborn dignity & early strength (Gen 49:3)","match":"Early Frankish imperial prominence in Western Europe under Charlemagne (AD 800)"},{"biblical":"'Unstable as water, thou shalt not excel' (Gen 49:4)","match":"Sweeping imperial heights followed by abrupt political and dynastic turnovers (Revolutions & Napoleon)"},{"biblical":"Mandrake blossom & water wave imagery (Gen 30:14)","match":"Royal fleur-de-lis arms of France and classic wavy river emblems"}],
+      placeNames: {"places":["Gaul / France","Rhône Valley","Auvergne-Rhône-Alpes"],"note":"Migration and heraldic traditions connect Reuben's western overland route with Frankish Gaul and historic French regions such as the Rhône corridor and Capetian royal heartlands."}
     },
     {
       id: "simeon",
@@ -76,7 +78,9 @@
       scripture: "Genesis 34:25–30; Genesis 49:5–7; Joshua 19:1–9",
       migration: "Dispersed both via Mediterranean maritime trade routes and alongside neighboring tribes after the 8th-century BC upheavals, Simeon is traditionally linked with Iberian settlements in Spain, Portugal, and Gibraltar, as well as pockets scattered across Western Europe.",
       heraldryNote: "Simeon's traditional emblems are the sword and the walled city gate or towers of Shechem. The triple-towered castle became the defining heraldic charge of Castile, Spain, Portugal, and Gibraltar, while swords appear combined with lions and eagles across scattered European shields.",
-      path: [ [31.25, 34.79], WP.crete, WP.sicily, [39.5, 3.0], [40.4168, -3.7038] ]
+      path: [ [31.25, 34.79], WP.crete, WP.sicily, [39.5, 3.0], [40.4168, -3.7038] ],
+      traits: [{"biblical":"'Divided in Jacob and scattered in Israel' (Gen 49:7)","match":"Dispersed pockets across Western Europe alongside major Iberian roots"},{"biblical":"Walled cities allotted within Judah (Josh 19:1–9)","match":"Golden three-towered castle emblem of Castile, Spain, Portugal & Gibraltar"},{"biblical":"Sword emblem from Shechem (Gen 49:5)","match":"Swords paired with towers, lions & eagles across Iberian and European heraldry"}],
+      placeNames: {"places":["Iberia (Spain & Portugal)","Ebro River","Hibernia (Ireland)","Castile"],"note":"Traditional toponymic notes link Iberia, the Ebro River, and ancient Hibernia (Ireland) to the Hebrew patriarch Eber, alongside Simeon's walled-city castle motif in Castile and Gibraltar."}
     },
     {
       id: "levi",
@@ -101,7 +105,9 @@
       scripture: "Exodus 28:15–21; Numbers 35:1–8; Deuteronomy 33:8–11",
       migration: "Because Levites lived among every tribe, migration traditions place Levitical priestly families traveling alongside the northern and maritime migrations across Western Europe, with Britain serving as a later western refuge before the Christian era.",
       heraldryNote: "Levi's emblem is the High Priest's golden breastplate set with twelve gemstones representing the twelve tribes. Rather than a single royal state shield, Levitical symbolism appears in ecclesiastical, monastic, and Celtic heritage traditions across Britain and Western Europe.",
-      path: [ [31.77, 35.23], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [49.0, 4.0], [52.1307, -3.7837] ]
+      path: [ [31.77, 35.23], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [49.0, 4.0], [52.1307, -3.7837] ],
+      traits: [{"biblical":"Priests & teachers stationed across all tribes (Deut 33:8–10)","match":"Pan-European priestly and scholarly heritage with ancient Britain as a western refuge"},{"biblical":"No single territorial state allotment (Josh 13:14)","match":"Ecclesiastical, monastic & collegiate emblems rather than one royal state shield"},{"biblical":"Priestly breastplate of 12 tribal stones (Ex 28:15–21)","match":"Sacred stone, cross, and ecclesiastical motifs across Celtic Britain & Ireland"}],
+      placeNames: {"places":["Celtic Britain","Wales & Western Europe","Monastic Centers"],"note":"Dispersed across Western Europe and Britain in priestly and scholarly communities rather than a single named territory."}
     },
     {
       id: "judah",
@@ -126,7 +132,9 @@
       scripture: "Genesis 38:27–30; Genesis 49:8–10; 1 Samuel 16:23; Deuteronomy 33:7",
       migration: "Historical migration traditions trace early Zerah-Judah maritime voyages through the Mediterranean to Iberia and Ireland, alongside later post-586 BC royal traditions connecting Ireland, Scotland (Stone of Destiny), and England.",
       heraldryNote: "Traditional tribal color charts show Judah's Lion on azure blue, while royal European heraldry pairs the golden and red lions rampant with King David's golden harp (Ireland) and the Red Hand of Ulster—united together on the Royal Coat of Arms of the United Kingdom.",
-      path: [ [31.53, 35.10], WP.crete, WP.sicily, WP.gibraltar, WP.biscay, [53.3498, -6.2603] ]
+      path: [ [31.53, 35.10], WP.crete, WP.sicily, WP.gibraltar, WP.biscay, [53.3498, -6.2603] ],
+      traits: [{"biblical":"'The scepter shall not depart' & Lion's whelp (Gen 49:9–10)","match":"Royal lion heraldry & scepter regalia across England, Scotland, Ireland & Europe"},{"biblical":"David's harp (Perez) & scarlet-thread hand (Zerah)","match":"Golden Harp of Ireland, Red Lion of Scotland & Red Hand of Ulster united on UK Royal Arms"},{"biblical":"Covenant royal coronation tradition","match":"Historic coronation rites & Stone of Destiny (Ireland → Scotland → England)"}],
+      placeNames: {"places":["Jutland (Jutes)","Tara (Ireland)","Scone (Scotland)"],"note":"Historical migration chronicles compare the name of Jutland and the ancient Jutes with Judah, alongside medieval royal traditions linking early Judean sea-routes to Tara in Ireland and Scone in Scotland."}
     },
     {
       id: "dan",
@@ -151,7 +159,9 @@
       scripture: "Genesis 49:16–18; Judges 5:17; Judges 18:29; Deuteronomy 33:22",
       migration: "Known as seafarers ('why did Dan remain in ships?') and for naming settlements after their ancestor Dan, migration traditions trace Danite routes both along Black Sea rivers (Don, Dnieper, Danube) and by sea to Denmark ('Dan's March') and Scandinavia.",
       heraldryNote: "Dan's tribal emblems include the serpent, the scales of justice, the eagle, and the lion's whelp. The historic Coat of Arms of Denmark features three blue lions passant with hearts, while eagles and dragon-serpent motifs (such as the wyvern) spread widely across northern European heraldry.",
-      path: [ [33.25, 35.65], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [52.0, 14.0], [55.6761, 12.5683] ]
+      path: [ [33.25, 35.65], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [52.0, 14.0], [55.6761, 12.5683] ],
+      traits: [{"biblical":"'Dan shall judge his people' & 'remain in ships' (Judg 5:17)","match":"Seafaring Danish maritime heritage & historic Nordic legal assemblies (Things)"},{"biblical":"Naming settlements after patriarch Dan (Judg 18:29)","match":"River & regional place-names along the Black Sea–Danube route to Denmark ('Dan's March')"},{"biblical":"Serpent, scales, eagle & lion's whelp (Deut 33:22)","match":"Three lions passant on Denmark's arms plus northern European eagle & wyvern motifs"}],
+      placeNames: {"places":["Don River","Dnieper River","Dniester River","Danube River","Danzig (Gdańsk)","Denmark (Danmark)","Donegal / Tuatha Dé Danann"],"note":"Judges 18:29 records Dan's distinctive habit of naming newly settled places 'after the name of Dan their father.' Traditional toponymic studies trace a continuous chain of Dan-root river and region names from the Black Sea steppe (Don, Dnieper, Dniester) along the Danube to the Baltic (Danzig), Denmark ('Dan's Mark'), and Ireland (Donegal & the legendary Tuatha Dé Danann)."}
     },
     {
       id: "naphtali",
@@ -176,7 +186,9 @@
       scripture: "Genesis 49:21; Deuteronomy 33:23; 2 Kings 15:29",
       migration: "Taken captive early during Tiglath-Pileser III's 732 BC Galilee campaign, Naphtali's migration path follows the overland Assyrian-to-Caucasus corridor into Central, Western, and Northern Europe.",
       heraldryNote: "The hind, gazelle, or leaping stag is Naphtali's signature emblem. Across Europe, stags and stag antlers became one of the most recognizable charges and shield supporters in regional heraldry—exemplified by historic Swabian/Württemberg arms and countless European family crests.",
-      path: [ [33.00, 35.50], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [48.7758, 9.1829] ]
+      path: [ [33.00, 35.50], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [48.7758, 9.1829] ],
+      traits: [{"biblical":"'A hind let loose: he giveth goodly words' (Gen 49:21)","match":"Mobile European settlement traditions and celebrated poetic & literary heritage"},{"biblical":"'Satisfied with favour' in fertile highlands (Deut 33:23)","match":"Prosperous upland regions across Central, Western & Northern Europe"},{"biblical":"Hind, gazelle & leaping stag emblem","match":"Iconic stag and antler charges across European regional arms (such as Württemberg) & family crests"}],
+      placeNames: {"places":["Württemberg (Stag Antlers)","Hertford ('Hart Ford')","Northern & Western Europe"],"note":"European place-names and regional shields preserving stag/hart symbolism echo Naphtali's 'hind let loose' emblem."}
     },
     {
       id: "gad",
@@ -201,7 +213,9 @@
       scripture: "Genesis 49:19; Deuteronomy 33:20–21; 1 Chronicles 5:26",
       migration: "Deported from Gilead east of the Jordan in the initial 740–732 BC Assyrian campaigns, Gad's overland trail leads north through the Caucasus passes onto the Eastern European steppe toward Lithuania and western Russia.",
       heraldryNote: "Gad's name means 'troop,' traditionally represented by an encampment tent or an armed horseman. The charging armored rider is the centerpiece of the national Coat of Arms of Lithuania (the Vytis) as well as the historic mounted rider emblem of Moscow and Russia.",
-      path: [ [32.15, 35.75], WP.nineveh, WP.caucasus, WP.blackSeaN, [50.45, 30.52], [54.6872, 25.2797] ]
+      path: [ [32.15, 35.75], WP.nineveh, WP.caucasus, WP.blackSeaN, [50.45, 30.52], [54.6872, 25.2797] ],
+      traits: [{"biblical":"'A troop shall overcome him, but he shall overcome at last' (Gen 49:19)","match":"Eastern European frontier states enduring repeated invasions yet rebounding in strength"},{"biblical":"Enlarging borders at the head of Israel's forces (Deut 33:20–21)","match":"Vast territorial expansion across the Baltic and Eastern European plains"},{"biblical":"Armed mounted rider & encampment tent","match":"Charging armored knight on horseback (Lithuania's Vytis & Moscow/Russia's rider emblem)"}],
+      placeNames: {"places":["Getae / Goths Corridor","Lithuania","Eastern European Steppe"],"note":"Historical migration traditions compare Gad's overland trail north of the Black Sea with the ancient Getae and Gothic corridors leading into Lithuania and western Russia."}
     },
     {
       id: "asher",
@@ -226,7 +240,9 @@
       scripture: "Genesis 49:20; Deuteronomy 33:24–25; Joshua 19:24–31",
       migration: "Bordering the ancient Phoenician ports of Tyre and Sidon, Asherite sea-traders are linked in migration traditions with Mediterranean maritime voyages to Carthage, the mineral ports of Iberia, Britain/Ireland, and onward to northern European and Nordic coasts.",
       heraldryNote: "Asher's symbols are the abundant olive tree and the royal golden goblet or bread of kings. Royal crowns, goblets, and maritime abundance motifs recur across Iberian, British, and Nordic coats of arms.",
-      path: [ [33.10, 35.15], WP.tyre, WP.crete, WP.sicily, WP.gibraltar, WP.biscay, [52.2, -7.1], [59.3293, 18.0686] ]
+      path: [ [33.10, 35.15], WP.tyre, WP.crete, WP.sicily, WP.gibraltar, WP.biscay, [52.2, -7.1], [59.3293, 18.0686] ],
+      traits: [{"biblical":"'His bread shall be fat; yield royal dainties' (Gen 49:20)","match":"Wealthy maritime trade ports supplying royal courts across Western & Northern Europe"},{"biblical":"'Dip his foot in oil; shoes of iron and brass' (Deut 33:24–25)","match":"Ancient Mediterranean mineral trade linking Tyre/Sidon with Iberian iron, British tin & Nordic coasts"},{"biblical":"Olive tree & golden royal goblet","match":"Maritime trade emblems, royal crowns & chalice motifs across Iberian, British & Nordic arms"}],
+      placeNames: {"places":["Tyre & Sidon","Carthage","Iberian Ports","Waterford (Ireland)","Sweden / Dalarna"],"note":"Bordering the ancient Phoenician ports of Tyre and Sidon, Asherite trade routes are traditionally linked with western maritime ports across Iberia, Ireland (Waterford), Britain, and Scandinavia."}
     },
     {
       id: "issachar",
@@ -251,7 +267,9 @@
       scripture: "Genesis 49:14–15; Deuteronomy 33:18; 1 Chronicles 12:32",
       migration: "Carried into Assyrian exile with the fall of Samaria (722 BC), Issachar's overland migration path crosses the Caucasus and Black Sea steppe into the fertile heartland of Central Europe between Western Europe and the East.",
       heraldryNote: "Traditional charts assign Issachar the donkey (patient strength between two burdens) alongside the sun and moon (reckoning of the times). Donkey crests appear in historic German and Polish family heraldry, while the central European heartland sits squarely between western and eastern powers.",
-      path: [ [32.55, 35.35], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [52.5200, 13.4050] ]
+      path: [ [32.55, 35.35], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [52.5200, 13.4050] ],
+      traits: [{"biblical":"'Strong ass couching down between two burdens' (Gen 49:14)","match":"Central European heartland (Germany & Poland) positioned between Western Europe & the East"},{"biblical":"'Saw that rest was good, and the land pleasant' (Gen 49:15)","match":"Fertile agricultural and industrial heartland of Central Europe"},{"biblical":"'Understanding of the times' — sun & moon (1 Chr 12:32)","match":"Renowned Central European astronomical & scientific traditions alongside historic donkey crests"}],
+      placeNames: {"places":["Central European Heartland","Germany","Poland"],"note":"Located between Western Europe and Eastern powers, matching Genesis 49:14 ('couching down between two burdens')."}
     },
     {
       id: "zebulun",
@@ -276,7 +294,9 @@
       scripture: "Genesis 49:13; Deuteronomy 33:18–19",
       migration: "Following the 722 BC Assyrian exile, migration traditions trace Zebulun's overland route through the Caucasus and northern European river basins to the low-lying North Sea coast of the Netherlands (Holland & Friesland).",
       heraldryNote: "Zebulun's hallmark emblem is the sailing ship and safe harbor. Holland's historic maritime cities, reclaimed coastal lands, and Rotterdam—one of the world's great harbors—pair directly with historic Dutch ship crests and the Coat of Arms of Holland.",
-      path: [ [32.72, 35.22], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [52.3676, 4.9041] ]
+      path: [ [32.72, 35.22], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [52.3676, 4.9041] ],
+      traits: [{"biblical":"'Dwell at the haven of the sea; haven of ships' (Gen 49:13)","match":"Maritime Dutch Republic and Rotterdam—one of the world's busiest shipping harbors"},{"biblical":"'Abundance of the seas & treasures hid in sand' (Deut 33:19)","match":"Over a third of Holland reclaimed from the North Sea via dikes & maritime commerce"},{"biblical":"Sailing ship & harbor waves","match":"Historic Dutch Republic ship crests and the maritime Coat of Arms of Holland"}],
+      placeNames: {"places":["Holland","Zeeland ('Sea-Land')","Rotterdam","Friesland"],"note":"Reflecting Genesis 49:13 ('a haven of ships'), Zebulun's maritime place-name associations center on the low-lying North Sea provinces of Holland, Zeeland, Friesland, and the port of Rotterdam."}
     },
     {
       id: "ephraim",
@@ -301,7 +321,9 @@
       scripture: "Genesis 48:14–20; Deuteronomy 33:13–17",
       migration: "As the leading tribe of the northern Kingdom of Israel (Samaria, fell 722 BC), Ephraim's traditional migration path moves from Assyria over the Caucasus and across northern Europe to the British Isles.",
       heraldryNote: "Ephraim led Israel's western camp under the bull banner and carries the horn/unicorn motif from Deuteronomy 33:17. In British heraldry, the crowned Unicorn stands opposite the Lion of Judah as royal supporter of the United Kingdom, alongside Britain's traditional John Bull emblem.",
-      path: [ [32.22, 35.26], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [51.5074, -0.1278] ]
+      path: [ [32.22, 35.26], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [51.5074, -0.1278] ],
+      traits: [{"biblical":"Promised 'a multitude (company) of nations' (Gen 48:19)","match":"The British Commonwealth and historic global family of nations"},{"biblical":"'Horns like the horns of unicorns' & bull banner (Deut 33:17)","match":"Crowned Unicorn royal supporter on British Coat of Arms & traditional John Bull emblem"},{"biblical":"Firstborn birthright portion over Joseph's house (1 Chr 5:1–2)","match":"Global maritime, industrial & diplomatic prominence following earlier continental empires"}],
+      placeNames: {"places":["England (Angles)","East Anglia","British Isles"],"note":"Traditional heraldic studies note the Anglo-Saxon tribal name Angles (linked in those traditions to bull/horn symbolism) across England and the wider British Isles."}
     },
     {
       id: "manasseh",
@@ -326,7 +348,9 @@
       scripture: "Genesis 48:14–19; Genesis 49:22–26; Deuteronomy 33:17",
       migration: "Deported from Bashan and Samaria (740–722 BC), migration traditions trace Manasseh alongside Ephraim across Europe to the British Isles and onward across the Atlantic to North America.",
       heraldryNote: "Manasseh's traditional symbols are the bundle of arrows/bow (Joseph's strength) and the diagonal cross (Jacob's crossed arms). Adopted in 1782, the Great Seal of the United States prominently features an eagle clutching a bundle of thirteen arrows in one talon and an olive branch in the other.",
-      path: [ [32.60, 35.80], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [51.5, -0.1], [46.0, -35.0], [38.9072, -77.0369] ]
+      path: [ [32.60, 35.80], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [51.5, -0.1], [46.0, -35.0], [38.9072, -77.0369] ],
+      traits: [{"biblical":"Promised to become 'a single great nation' (Gen 48:19)","match":"Rise of the United States as a single vast, prosperous nation following the British Empire"},{"biblical":"'His bow abode in strength' — bundle of arrows (Gen 49:24)","match":"Great Seal of the United States (1782) showing the eagle clutching 13 arrows & an olive branch"},{"biblical":"Jacob's crossed-arms blessing (Gen 48:14)","match":"Diagonal saltire cross heritage carried from early Anglo-Saxon & British flags to North America"}],
+      placeNames: {"places":["Mercia (Saltire Heritage)","Thirteen Colonies","United States"],"note":"Traces the diagonal cross heritage from ancient Mercia and Britain across the Atlantic to the thirteen founding states and the United States."}
     },
     {
       id: "benjamin",
@@ -351,12 +375,155 @@
       scripture: "Genesis 49:27; Deuteronomy 33:12; 1 Kings 11:36",
       migration: "Remaining with Judah as a 'light' in Jerusalem before later dispersions, migration traditions trace Benjaminite branches northward through Europe into Scandinavia and Norway.",
       heraldryNote: "The wolf is Benjamin's traditional heraldic charge. Alongside Norway's historic royal coat of arms, wolf motifs appear prominently in Norwegian regional and family heraldry and historic Nordic emblems.",
-      path: [ [31.86, 35.22], WP.nineveh, WP.caucasus, WP.blackSeaN, [53.5, 19.0], [59.9139, 10.7522] ]
+      path: [ [31.86, 35.22], WP.nineveh, WP.caucasus, WP.blackSeaN, [53.5, 19.0], [59.9139, 10.7522] ],
+      traits: [{"biblical":"'Benjamin shall ravin as a wolf... divide the spoil' (Gen 49:27)","match":"Bold Nordic seafaring and frontier heritage along Norway's fjords and North Sea coast"},{"biblical":"'Beloved of the LORD shall dwell in safety' (Deut 33:12)","match":"Enduring northern kingdom with a distinct, resilient national identity"},{"biblical":"Fierce prowling wolf emblem","match":"Norwegian royal heraldry and traditional wolf motifs in Oslo & Nordic regional arms"}],
+      placeNames: {"places":["Norway","Oslo (Wolf Motif)","North Sea Fjords"],"note":"Nordic regional traditions pair Benjamin's wolf emblem with Norway and historic wolf heraldry in Oslo and Scandinavia."}
     }
   ];
 
   var byId = {};
   TRIBES.forEach(function (t) { byId[t.id] = t; });
+
+  var DOCS = [
+    {
+      id: "doc-spartans",
+      kindTag: "doc",
+      shortName: "Letter of the Spartans",
+      name: "Letter of the Spartans (1 Maccabees 12:1\u201323)",
+      lat: 37.0755, lon: 22.4303,
+      region: "Sparta (Lacedaemon), Peloponnese, Greece",
+      dateLabel: "c. 300\u2013145 BC (King Areus & Jonathan Maccabeus)",
+      yearStart: -300, yearEnd: -145,
+      color: "#fbbf24",
+      img: "doc-spartans.svg",
+      imgCap: "Diplomatic Correspondence between Sparta & Jerusalem (1 Maccabees 12)",
+      summary: "Recorded in 1 Maccabees 12:1\u201323 (and renewed in 14:20\u201323), High Priest Jonathan Maccabeus sent envoys to Sparta citing an earlier letter from King Areus I of Sparta (reigned 309\u2013265 BC) to High Priest Onias in Jerusalem. Areus wrote that ancient Spartan records testified that the Spartans (Lacedaemonians) and the Judeans were brethren descended from Abraham.",
+      significance: "One of the earliest surviving ancient diplomatic texts explicitly linking a Greek/European city-state to the Abrahamic family in eastern Mediterranean archives, also echoed by the first-century historian Josephus (Antiquities 12.4.10).",
+      scripture: "1 Maccabees 12:1\u201323; 1 Maccabees 14:20\u201323; Josephus, Antiquities 12.225\u2013227",
+      timeline: "c. 300 BC (King Areus I writes to Onias) \u2192 c. 145 BC (Jonathan Maccabeus renews alliance) \u2192 c. 142 BC (Spartans reply to Simon on bronze tablets)"
+    },
+    {
+      id: "doc-arbroath",
+      kindTag: "doc",
+      shortName: "Declaration of Arbroath",
+      name: "Declaration of Arbroath (April 6, 1320 AD)",
+      lat: 56.5625, lon: -2.5825,
+      region: "Arbroath Abbey, Angus, Scotland",
+      dateLabel: "April 6, 1320 AD (Reign of King Robert the Bruce)",
+      yearStart: 1320, yearEnd: 1320,
+      color: "#fbbf24",
+      img: "doc-arbroath.svg",
+      imgCap: "Scottish Barons' Letter to Pope John XXII (April 6, 1320 AD)",
+      summary: "Sealed by Scottish barons and nobles at Arbroath Abbey on April 6, 1320 AD and sent to Pope John XXII, the Declaration of Arbroath asserted Scotland's sovereignty and independence from English rule. Its opening historical preamble recounts the medieval Scottish chronicle that their ancestors journeyed from Greater Scythia (north of the Black Sea & Caucasus) across the Tyrrhenian Sea and Pillars of Hercules, dwelling long in Spain before settling in Scotland.",
+      significance: "Preserves the famous medieval Scottish migration tradition tracing a route from Scythia through the Mediterranean and Iberia to the British Isles—paralleling the overland Scythian/Caucasus and Mediterranean corridors shown on this map.",
+      scripture: "Medieval Scottish Chronicle (National Records of Scotland, SP13/7)",
+      timeline: "1314 AD (Battle of Bannockburn) \u2192 April 6, 1320 AD (Sealed at Arbroath Abbey) \u2192 1328 AD (Treaty of Edinburgh\u2013Northampton recognizes Scottish independence)"
+    },
+    {
+      id: "doc-scone",
+      kindTag: "doc",
+      shortName: "Stone of Scone",
+      name: "Stone of Scone / Stone of Destiny (c. 843 AD \u2192 2024)",
+      lat: 56.4228, lon: -3.4375,
+      region: "Scone Abbey & Perth Museum, Perthshire, Scotland",
+      dateLabel: "c. 843 AD \u2192 1296 \u2192 1996 \u2192 2024 AD",
+      yearStart: 843, yearEnd: 2024,
+      color: "#fbbf24",
+      img: "doc-scone.svg",
+      imgCap: "Coronation Stone of Scottish & British Monarchs (Scone \u2192 Westminster \u2192 Perth)",
+      summary: "The oblong block of red sandstone used for centuries in the crowning of Scottish monarchs at Scone Abbey and later built into the Coronation Chair at Westminster Abbey for British monarchs. Medieval Irish and Scottish chronicles traditionally identified the stone (Lia F\u00e1il / Stone of Destiny) with Jacob's Pillar Stone at Bethel (Genesis 28:18\u201322), carried by sea to Ireland (Hill of Tara) and onward to Scotland.",
+      significance: "Links royal coronation custom directly across Ireland, Scotland, and England—the same three crowns united on the modern British Royal Coat of Arms alongside the Lion and Harp.",
+      scripture: "Genesis 28:18\u201322; 2 Kings 11:14 (Standing by the Pillar at Coronation)",
+      timeline: "c. 843 AD (Kenneth MacAlpin at Scone) \u2192 1296 AD (Taken to Westminster Abbey by Edward I) \u2192 1996 AD (Returned to Edinburgh Castle) \u2192 2024 AD (Displayed at Perth Museum; used in 2023 Coronation)"
+    }
+  ];
+
+  var DAN_TRAIL_PINS = [
+    {
+      id: "dan-don",
+      kindTag: "dan-trail",
+      shortName: "Don River",
+      name: "Dan Trail: Don River (Tanais)",
+      lat: 47.2220, lon: 39.7203,
+      region: "Sea of Azov / North Caucasus Steppe",
+      dateLabel: "c. 700\u2013500 BC (Post-Assyrian Steppe Corridor)",
+      yearStart: -700, yearEnd: -500,
+      color: "#22d3ee",
+      summary: "First major river north of the Caucasus Mountains along the overland corridor from Assyria. Traditional Danite toponymy notes the Don (ancient Tanais) as the easternmost major European waterway carrying the Dan/Don river-name root.",
+      scripture: "Judges 18:29 (Naming territories after Dan); Genesis 49:17 ('A serpent by the way')"
+    },
+    {
+      id: "dan-dnieper",
+      kindTag: "dan-trail",
+      shortName: "Dnieper River",
+      name: "Dan Trail: Dnieper River (Danapris)",
+      lat: 47.8388, lon: 35.1396,
+      region: "Northern Black Sea Steppe (Ukraine)",
+      dateLabel: "c. 700\u2013500 BC (Black Sea River Corridor)",
+      yearStart: -700, yearEnd: -500,
+      color: "#22d3ee",
+      summary: "Known in late antiquity as the Danapris, the Dnieper is the second great Black Sea river moving westward from the Caucasus—frequently cited in traditional Danite migration charts as part of the 'Dan' river-name chain across Scythia.",
+      scripture: "Judges 18:29; Joshua 19:47"
+    },
+    {
+      id: "dan-dniester",
+      kindTag: "dan-trail",
+      shortName: "Dniester River",
+      name: "Dan Trail: Dniester River (Danastris)",
+      lat: 46.4800, lon: 30.2500,
+      region: "Northwestern Black Sea Basin",
+      dateLabel: "c. 700\u2013500 BC (Black Sea River Corridor)",
+      yearStart: -700, yearEnd: -500,
+      color: "#22d3ee",
+      summary: "Known historically as the Danastris, the Dniester sits directly between the Dnieper and the Danube, forming the third consecutive Dan-root river along the northern Black Sea migration corridor into Central Europe.",
+      scripture: "Judges 18:29; Genesis 49:16\u201317"
+    },
+    {
+      id: "dan-danube",
+      kindTag: "dan-trail",
+      shortName: "Danube River",
+      name: "Dan Trail: Danube River (Danubius)",
+      lat: 47.4979, lon: 19.0402,
+      region: "Central Europe (Danube Basin)",
+      dateLabel: "c. 600\u2013400 BC (Central European Corridor)",
+      yearStart: -600, yearEnd: -400,
+      color: "#22d3ee",
+      summary: "Europe's great east-to-west highway from the Black Sea into the heart of Germany and Central Europe. Traditional migration studies highlight the Danube (Danubius / Donau) as the central artery linking the Black Sea steppe to Northern Europe.",
+      scripture: "Judges 18:29; Deuteronomy 33:22"
+    },
+    {
+      id: "dan-danzig",
+      kindTag: "dan-trail",
+      shortName: "Danzig (Gda\u0144sk)",
+      name: "Dan Trail: Danzig / Gda\u0144sk (Baltic Coast)",
+      lat: 54.3520, lon: 18.6466,
+      region: "Baltic Sea Coast (Northern Corridor to Denmark)",
+      dateLabel: "c. 500 BC\u2013Medieval Baltic Trade Era",
+      yearStart: -500, yearEnd: 1200,
+      color: "#22d3ee",
+      summary: "Historic Baltic seaport at the mouth of the Vistula along the northern route from Central Europe toward Jutland and Denmark—often noted in Danite place-name lists alongside Denmark ('Dan's Mark').",
+      scripture: "Judges 5:17 ('Why did Dan remain in ships?')"
+    },
+    {
+      id: "dan-donegal",
+      kindTag: "dan-trail",
+      shortName: "Donegal (Ireland)",
+      name: "Dan Trail: Donegal & Tuatha D\u00e9 Danann (Ireland)",
+      lat: 54.6542, lon: -8.1105,
+      region: "Northwestern Ireland (Donegal / Ulster)",
+      dateLabel: "c. 600 BC\u2013Medieval Irish Chronicles",
+      yearStart: -600, yearEnd: 1100,
+      color: "#22d3ee",
+      summary: "Irish medieval chronicles recount the arrival of the seafaring Tuatha D\u00e9 Danann, while northern Irish place-names such as Donegal, Dingle, and the River Bann/Dan are frequently cited in traditional Danite sea-route studies connecting Denmark and the Mediterranean to Ireland.",
+      scripture: "Judges 5:17; Judges 18:29"
+    }
+  ];
+
+  var docById = {};
+  DOCS.forEach(function (d) { docById[d.id] = d; });
+  var danPinById = {};
+  DAN_TRAIL_PINS.forEach(function (dp) { danPinById[dp.id] = dp; });
+
 
   // Register dedicated category AND also add layer in the proper time-period category (bible-era-4: 930-586 BC)
   var CAT_ID = "bible-migrations";
@@ -394,7 +561,7 @@
       sub: def.sub,
       kind: KIND,
       color: def.color,
-      count: TRIBES.length,
+      count: TRIBES.length + DOCS.length + DAN_TRAIL_PINS.length,
       desc: def.desc,
       credit: def.credit
     });
@@ -437,6 +604,21 @@
       ent._bmLayerKey = layerKey;
       entities.push(ent);
     });
+
+    // Dedicated Dan Place-Name Trail sea branch: Denmark -> Donegal (Ireland)
+    var danSeaEnt = viewerRef.entities.add({
+      name: "Dan Place-Name Trail: Denmark \u2192 Donegal (Ireland)",
+      polyline: {
+        positions: Cesium.Cartesian3.fromDegreesArray([18.6466, 54.3520, 12.5683, 55.6761, 4.0, 57.5, -4.5, 56.8, -8.1105, 54.6542]),
+        width: 3.5,
+        clampToGround: true,
+        material: new Cesium.PolylineDashMaterialProperty({
+          color: Cesium.Color.fromCssColorString("#22d3ee").withAlpha(0.88),
+          dashLength: 14
+        })
+      }
+    });
+    entities.push(danSeaEnt);
 
     routeHandles[layerKey] = entities;
     if (viewerRef.scene && viewerRef.scene.requestRender) viewerRef.scene.requestRender();
@@ -528,6 +710,22 @@
           color: t.color
         };
       });
+      DOCS.forEach(function (d) {
+        items.push({
+          lat: d.lat, lon: d.lon, name: d.name, region: d.region,
+          dateLabel: d.dateLabel, yearStart: d.yearStart, yearEnd: d.yearEnd,
+          bmId: d.id, bmKind: "doc", bmLayer: Lr.key, xlKey: Lr.key,
+          size: 14, color: d.color
+        });
+      });
+      DAN_TRAIL_PINS.forEach(function (dp) {
+        items.push({
+          lat: dp.lat, lon: dp.lon, name: dp.name, region: dp.region,
+          dateLabel: dp.dateLabel, yearStart: dp.yearStart, yearEnd: dp.yearEnd,
+          bmId: dp.id, bmKind: "dan-trail", bmLayer: Lr.key, xlKey: Lr.key,
+          size: 10, color: dp.color
+        });
+      });
       activeItemsByKey[Lr.key] = items;
       var h = api.drawPins(Lr, s, items);
       drawMigrationRoutes(Lr.key);
@@ -540,8 +738,76 @@
       api.removePins(Lr);
     },
     popupHtml: function (item) {
-      var t = byId[item.bmId] || TRIBES[0];
       var lk = item.bmLayer || item.xlKey || "bm-tribes-heraldry";
+      function renderNavBar(currentId) {
+        return '<div class="bm-nav-bar" aria-label="Jump to tribes, historical documents, or Dan trail">' +
+          '<span class="bm-nav-group-label">13 Tribal Houses</span>' +
+          TRIBES.map(function (tr) {
+            var cls = tr.id === currentId ? "bm-nav-btn is-current" : "bm-nav-btn";
+            return '<button type="button" class="' + cls + '" data-bm-jump="' + esc(tr.id) + '" data-bm-layer="' + esc(lk) + '">' + esc(tr.tribe) + '</button>';
+          }).join("") +
+          '<span class="bm-nav-group-label">Historical Documents &amp; Artifacts</span>' +
+          DOCS.map(function (dc) {
+            var cls = dc.id === currentId ? "bm-nav-btn is-doc is-current" : "bm-nav-btn is-doc";
+            return '<button type="button" class="' + cls + '" data-bm-jump="' + esc(dc.id) + '" data-bm-layer="' + esc(lk) + '">' + esc(dc.shortName) + '</button>';
+          }).join("") +
+          '<span class="bm-nav-group-label">Dan Place-Name Trail</span>' +
+          DAN_TRAIL_PINS.map(function (dp) {
+            var cls = dp.id === currentId ? "bm-nav-btn is-dan is-current" : "bm-nav-btn is-dan";
+            return '<button type="button" class="' + cls + '" data-bm-jump="' + esc(dp.id) + '" data-bm-layer="' + esc(lk) + '">' + esc(dp.shortName) + '</button>';
+          }).join("") +
+        '</div>';
+      }
+
+      var doc = docById[item.bmId];
+      if (doc) {
+        var dout = [];
+        dout.push('<span class="bm-kicker">HISTORICAL DOCUMENT &amp; ARTIFACT \u00b7 TRIBE MIGRATIONS</span>');
+        dout.push('<span class="gsx-card-region">' + esc(doc.region) + '</span>');
+        dout.push('<span class="bm-date-badge">' + esc(doc.dateLabel) + '</span>');
+        dout.push(
+          '<div class="bm-doc-banner">' +
+            '<img src="' + IMG_BASE + esc(doc.img) + '" alt="' + esc(doc.imgCap) + '" loading="eager" />' +
+            '<span class="bm-doc-cap">' + esc(doc.imgCap) + '</span>' +
+          '</div>'
+        );
+        dout.push('<div class="bm-section"><span class="bm-section-title">Historical Record</span>' + esc(doc.summary) + '</div>');
+        dout.push('<div class="bm-section"><span class="bm-section-title">Migration &amp; Heraldic Connection</span>' + esc(doc.significance) + '<span class="bm-scripture">Source / Scripture: ' + esc(doc.scripture) + '</span></div>');
+        dout.push('<div class="bm-section"><span class="bm-section-title">Chronology</span>' + esc(doc.timeline) + '</div>');
+        dout.push(renderNavBar(doc.id));
+        dout.push('<span class="gsx-card-credit">Dated historical landmark &amp; chronicle overview. Local artwork; zero outbound links.</span>');
+        return dout.join("");
+      }
+
+      var danPin = danPinById[item.bmId];
+      if (danPin) {
+        var pout = [];
+        pout.push('<span class="bm-kicker">DAN PLACE-NAME TRAIL \u00b7 TOPONYMY LANDMARK</span>');
+        pout.push('<span class="gsx-card-region">' + esc(danPin.region) + '</span>');
+        pout.push('<span class="bm-date-badge">' + esc(danPin.dateLabel) + '</span>');
+        pout.push(
+          '<div class="bm-heraldry-grid">' +
+            '<div class="bm-heraldry-card">' +
+              '<span class="bm-heraldry-role">Tribe of Dan</span>' +
+              '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + 'tribe-dan.svg" alt="Tribe of Dan" loading="eager" /></div>' +
+              '<span class="bm-heraldry-cap">Tribe of Dan</span>' +
+              '<span class="bm-heraldry-sub">Serpent, scales &amp; eagle</span>' +
+            '</div>' +
+            '<div class="bm-heraldry-card">' +
+              '<span class="bm-heraldry-role">Destination Arms</span>' +
+              '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + 'country-denmark.png" alt="Coat of Arms of Denmark" loading="eager" /></div>' +
+              '<span class="bm-heraldry-cap">Denmark (Danmark)</span>' +
+              '<span class="bm-heraldry-sub">Don \u2192 Dnieper \u2192 Dniester \u2192 Danube \u2192 Denmark \u2192 Donegal</span>' +
+            '</div>' +
+          '</div>'
+        );
+        pout.push('<div class="bm-section"><span class="bm-section-title">Place-Name Trail Note</span>' + esc(danPin.summary) + '<span class="bm-scripture">Scripture: ' + esc(danPin.scripture) + '</span></div>');
+        pout.push(renderNavBar(danPin.id));
+        pout.push('<span class="gsx-card-credit">Traditional Danite toponymy landmark. Local artwork; zero outbound links.</span>');
+        return pout.join("");
+      }
+
+      var t = byId[item.bmId] || TRIBES[0];
       var out = [];
       out.push('<span class="bm-kicker">TRIBE MIGRATIONS &amp; HERALDRY · ' + esc(t.tribe.toUpperCase()) + ' → ' + esc(t.country.toUpperCase()) + '</span>');
       out.push('<span class="gsx-card-region">' + esc(t.region) + '</span>');
@@ -569,6 +835,31 @@
       out.push('<div class="bm-symbols-row">' + t.symbols.map(function (sym) {
         return '<span class="bm-sym-pill">' + esc(sym) + '</span>';
       }).join("") + '</div>');
+
+      // Biblical Traits -> Country Match
+      if (t.traits && t.traits.length) {
+        out.push(
+          '<div class="bm-traits-box">' +
+            '<div class="bm-traits-head"><span>Biblical Traits (Gen 49 / Deut 33)</span><span>Country / Regional Match (' + esc(t.country) + ')</span></div>' +
+            t.traits.map(function (pair) {
+              return '<div class="bm-trait-row"><span class="bm-trait-bib">' + esc(pair.biblical) + '</span><span class="bm-trait-match">' + esc(pair.match) + '</span></div>';
+            }).join("") +
+          '</div>'
+        );
+      }
+
+      // Place-Name Trail
+      if (t.placeNames && t.placeNames.places && t.placeNames.places.length) {
+        out.push(
+          '<div class="bm-places-box">' +
+            '<span class="bm-places-title">Place-Name Trail &amp; Regional Toponymy</span>' +
+            '<div class="bm-places-list">' +
+              t.placeNames.places.map(function (pl) { return '<span class="bm-place-chip">' + esc(pl) + '</span>'; }).join("") +
+            '</div>' +
+            '<span class="bm-places-note">' + esc(t.placeNames.note) + '</span>' +
+          '</div>'
+        );
+      }
 
       // Migration corridor
       out.push(
@@ -603,15 +894,7 @@
         '</div>'
       );
 
-      // Quick tribe switcher bar
-      out.push(
-        '<div class="bm-nav-bar" aria-label="Jump to another tribe">' +
-          TRIBES.map(function (tr) {
-            var cls = tr.id === t.id ? "bm-nav-btn is-current" : "bm-nav-btn";
-            return '<button type="button" class="' + cls + '" data-bm-jump="' + esc(tr.id) + '" data-bm-layer="' + esc(lk) + '">' + esc(tr.tribe) + '</button>';
-          }).join("") +
-        '</div>'
-      );
+      out.push(renderNavBar(t.id));
 
       out.push('<span class="gsx-card-credit">Traditional migration &amp; heraldry overview. Dates approximate; local artwork, zero outbound links.</span>');
       return out.join("");
@@ -626,7 +909,11 @@
 
   root.GsaBibleMigrations = {
     tribes: TRIBES,
+    docs: DOCS,
+    danTrailPins: DAN_TRAIL_PINS,
     byId: byId,
+    docById: docById,
+    danPinById: danPinById,
     openTribe: openTribeById,
     popupHtml: loader.popupHtml
   };
