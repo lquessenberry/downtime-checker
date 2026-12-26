@@ -267,6 +267,23 @@
     return out.join("");
   }
 
+  // GS-302: Will's original Batch 1 illustrations (copyright-free), via the shared Bible Scene Pictures helper.
+  function scenePicHtml(p) {
+    var one = root.GsaBibleScenePicHtml;
+    if (!one || !p) return "";
+    if (p.id === "elah-goliath") {
+      return one({ src: "david-goliath-elah.jpg", title: "David & Goliath in the Valley of Elah",
+        ref: "1 Samuel 17:40\u201350",
+        caption: "Young shepherd David took his sling and a stone from the brook and struck down the Philistine champion Goliath, while the armies of Israel and the Philistines watched from the hillsides." });
+    }
+    if (p.id === "solomons-temple") {
+      return one({ src: "solomons-temple-jerusalem.jpg", title: "Solomon's Temple on Mount Moriah, Jerusalem",
+        ref: "1 Kings 6\u20138; 2 Chronicles 7:1\u20133",
+        caption: "Solomon built the First Temple with its two bronze pillars and the bronze Sea in the courtyard; at its dedication the glory of the LORD filled the house." });
+    }
+    return "";
+  }
+
   function cardHtml(p) {
     var k = p.layerKey;
     var list = PINS[k];
@@ -278,6 +295,7 @@
     }
     if (p.place) out.push('<div class="bld-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    out.push(scenePicHtml(p));
     if (!p.type) {
       out.push('<div class="bld-nav">' + list.map(function (q) {
         return '<button type="button" class="bld-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bld-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
