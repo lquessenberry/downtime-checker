@@ -322,6 +322,7 @@ def build_layers(site, layers):
         add_bible_creation_flood(site, dest)
         add_bible_gospels(site, dest)
         add_bible_life_of_david(site, dest)
+        add_bible_silent_years(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -1101,6 +1102,24 @@ def add_bible_life_of_david(site, dest):
          '  <script src="/bible-life-of-david.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible life of david script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-life-of-david.css?v=%s" />\n</head>' % v, "bible life of david css"),
+    ])
+
+
+BIBLE_SILENT_YEARS_DIR = os.path.join(OUT, "bible-silent-years")
+
+
+def add_bible_silent_years(site, dest):
+    """400 Silent Years / Intertestamental Period (c. 430-5 BC) (GS-300), globalbiblehistory only:
+    16 dated pins from Malachi (c. 430 BC) to the Pax Romana before the Birth of Jesus (Sept 11, 3 BC),
+    under 586-5 BC Return, Empires & Maccabees (bible-era-5). Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-silent-years.js", "bible-silent-years.css"):
+        shutil.copyfile(os.path.join(BIBLE_SILENT_YEARS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-silent-years.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible silent years script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-silent-years.css?v=%s" />\n</head>' % v, "bible silent years css"),
     ])
 
 

@@ -546,6 +546,11 @@
       "attrs": "data-xl-toggle=bgr-alexander-intertestamental data-xl-sub=Return, Empires & Maccabees"
     },
     {
+      "group": "bible-era-5",
+      "name": "400 Silent Years / Intertestamental Period (c. 430–5 BC)",
+      "attrs": "data-xl-toggle=bsy-silent-years data-xl-sub=Return, Empires & Maccabees"
+    },
+    {
       "group": "bible-era-6",
       "name": "Daniel's Kingdoms: Rome, 10 Divisions & Papal Rome (168 BC–AD 1798)",
       "attrs": "data-xl-toggle=bp-age-rome-divided data-xl-sub=Prophetic Empires"
