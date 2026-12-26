@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\gs_digest;
 
+use Drupal\Component\Utility\Unicode;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
@@ -44,6 +45,13 @@ final class ControlPlaneReader {
       $opts[\PDO::SQLITE_ATTR_OPEN_FLAGS] = \PDO::SQLITE_OPEN_READONLY;
     }
     $pdo = new \PDO('sqlite:' . $path, NULL, NULL, $opts);
+    // Match Drupal's SQLite driver so COLLATE NOCASE_UTF8 columns work on raw PDO.
+    if (method_exists($pdo, 'createCollation')) {
+      $pdo->createCollation('NOCASE_UTF8', [Unicode::class, 'strcasecmp']);
+    }
+    elseif (method_exists($pdo, 'sqliteCreateCollation')) {
+      $pdo->sqliteCreateCollation('NOCASE_UTF8', [Unicode::class, 'strcasecmp']);
+    }
     $this->roPdo = $pdo;
     return $pdo;
   }
@@ -53,7 +61,8 @@ final class ControlPlaneReader {
       $stmt = $this->pdo()->query("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='node_field_data'");
       return ((int) $stmt->fetchColumn()) > 0;
     }
-    catch (\Throwable) {
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_digest')->warning('Control plane check failed: @msg', ['@msg' => $e->getMessage()]);
       return FALSE;
     }
   }
@@ -76,7 +85,8 @@ final class ControlPlaneReader {
         }
       }
     }
-    catch (\Throwable) {
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_digest')->warning('Control plane query failed: @msg', ['@msg' => $e->getMessage()]);
     }
     return $out;
   }
@@ -100,7 +110,8 @@ final class ControlPlaneReader {
         }
       }
     }
-    catch (\Throwable) {
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_digest')->warning('Control plane query failed: @msg', ['@msg' => $e->getMessage()]);
     }
     return $out;
   }
@@ -140,7 +151,8 @@ final class ControlPlaneReader {
       $st->execute($params);
       return $st->fetchAll();
     }
-    catch (\Throwable) {
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_digest')->warning('Control plane query failed: @msg', ['@msg' => $e->getMessage()]);
       return [];
     }
   }
@@ -306,7 +318,8 @@ final class ControlPlaneReader {
       $st->execute($params);
       return $st->fetchAll();
     }
-    catch (\Throwable) {
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_digest')->warning('Control plane query failed: @msg', ['@msg' => $e->getMessage()]);
       return [];
     }
   }
@@ -415,7 +428,8 @@ final class ControlPlaneReader {
         $out['by_entry_type'][$r['label']] = (int) $r['c'];
       }
     }
-    catch (\Throwable) {
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_digest')->warning('Control plane query failed: @msg', ['@msg' => $e->getMessage()]);
     }
     return $out;
   }
