@@ -1,0 +1,100 @@
+/* globalbiblehistory.app only — Chronological Previous / Next Timeline switcher (GS-305). */
+.gs305-tl-nav {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 2px 0;
+  padding: 7px 8px 8px;
+  border: 1px solid rgba(242, 193, 78, 0.38);
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(242, 193, 78, 0.10), rgba(9, 14, 21, 0.55));
+  color: #f3e6c4;
+  font-size: 12px;
+  line-height: 1.25;
+  flex: 0 0 auto;
+}
+.gs305-tl-nav-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  min-width: 0;
+}
+.gs305-tl-nav-label {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  color: #f2c14e;
+  white-space: nowrap;
+}
+.gs305-tl-nav-pos {
+  color: #d6c69a;
+  font-size: 11px;
+  text-align: right;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gs305-tl-nav-end {
+  margin: 0 0 6px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: rgba(242, 193, 78, 0.16);
+  color: #fde68a;
+  font-weight: 600;
+  font-size: 11.5px;
+}
+.gs305-tl-nav-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+.gs305-tl-btn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(242, 193, 78, 0.55);
+  background: rgba(28, 24, 14, 0.92);
+  color: #f8ecc8;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  touch-action: manipulation;
+}
+.gs305-tl-next { justify-content: flex-end; text-align: right; }
+.gs305-tl-btn svg { width: 20px; height: 20px; flex: 0 0 20px; color: #f2c14e; }
+.gs305-tl-txt { display: flex; flex-direction: column; min-width: 0; }
+.gs305-tl-txt small { font-size: 10px; color: #d6c69a; text-transform: uppercase; letter-spacing: 0.03em; }
+.gs305-tl-txt b { font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.gs305-tl-btn:hover:not(:disabled) { background: rgba(64, 52, 22, 0.95); border-color: #f2c14e; }
+.gs305-tl-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 1px; }
+.gs305-tl-btn:disabled { opacity: 0.45; cursor: default; }
+.gs305-tl-btn.is-cta {
+  background: linear-gradient(180deg, #f2c14e, #c9972b);
+  border-color: #fde68a;
+  color: #1a1406;
+  box-shadow: 0 0 0 2px rgba(242, 193, 78, 0.35), 0 0 14px rgba(242, 193, 78, 0.45);
+  animation: gs305-pulse 1.6s ease-in-out infinite;
+}
+.gs305-tl-btn.is-cta svg, .gs305-tl-btn.is-cta small { color: #1a1406; }
+.gs305-tl-nav.is-last-stage, .gs305-tl-nav.is-first-stage { border-color: rgba(242, 193, 78, 0.8); }
+@keyframes gs305-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(242, 193, 78, 0.35), 0 0 10px rgba(242, 193, 78, 0.35); }
+  50% { box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.55), 0 0 18px rgba(242, 193, 78, 0.65); }
+}
+@media (prefers-reduced-motion: reduce) { .gs305-tl-btn.is-cta { animation: none; } }
+@media (max-width: 420px) {
+  .gs305-tl-nav-row { grid-template-columns: minmax(0, 1fr); }
+  .gs305-tl-next { justify-content: flex-start; text-align: left; flex-direction: row-reverse; }
+  .gs305-tl-btn { min-height: 38px; }
+}
+/* Full-screen timeline popups: keep the bar readable and centered. */
+.gsa-popup-fs .gs305-tl-nav, .is-full .gs305-tl-nav { max-width: 760px; }
