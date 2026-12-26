@@ -338,3 +338,18 @@
   .br5-70w-part, .br5-70w-arc, .br5-70w-progress, .br5-70w-node { transition: none; }
   .br5-70w-halo { animation: none; opacity: 0.6; }
 }
+
+/* GS-285: Daniel 9:27 — Jesus confirms the covenant at the start of His ministry (AD 27), cut off 3½ years later */
+.br5-70w-covenant {
+  margin: 6px 0;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(147, 197, 253, 0.55);
+  border-left: 4px solid #fde047;
+  color: #f1f5f9;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.br5-70w-covenant.is-compact { font-size: 11.5px; margin: 5px 0 1px; }
+.br5-70w-covenant.is-chart { margin: 6px 2px 2px; }
