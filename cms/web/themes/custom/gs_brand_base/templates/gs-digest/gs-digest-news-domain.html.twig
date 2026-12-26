@@ -1,16 +1,16 @@
 <div class="gs-digest">
   <header class="gs-digest__header">
-    <p class="gs-digest__eyebrow">{{ domain }} &middot; {{ 'Daily Digest Backlog'|t }}</p>
+    <p class="gs-digest__eyebrow">{{ domain }} · {{ 'Daily Digest'|t }}</p>
     <h1 class="gs-digest__title">{{ label }} <span class="accent">{{ 'News'|t }}</span></h1>
-    <p class="gs-digest__lede">{{ tagline }} {{ 'Showing @count daily digest(s) (days without updates are omitted).'|t({'@count': digests|length}) }}</p>
+    <p class="gs-digest__lede">{{ tagline }}</p>
     <div class="gs-digest__pills">
       {% if map_url %}
-        <a class="gs-pill-link gs-pill-link--globe" href="{{ map_url }}" target="_blank" rel="noopener">{{ map_label }} &nearr;</a>
+        <a class="gs-pill-link gs-pill-link--globe" href="{{ map_url }}" target="_blank" rel="noopener">{{ map_label }} ↗</a>
       {% endif %}
       {% if staging_globe_url %}
-        <a class="gs-pill-link gs-pill-link--stage" href="{{ staging_globe_url }}">{{ 'Open staging /globe'|t }} &rarr;</a>
+        <a class="gs-pill-link gs-pill-link--stage" href="{{ staging_globe_url }}">{{ 'Open staging /globe'|t }} →</a>
       {% endif %}
-      <a class="gs-pill-link" href="{{ wiki_url }}">{{ short_label }} {{ 'Wiki'|t }} &rarr;</a>
+      <a class="gs-pill-link" href="{{ wiki_url }}">{{ 'Browse @short Wiki'|t({'@short': short_label}) }} →</a>
     </div>
   </header>
 
@@ -29,19 +29,15 @@
       {% for d in digests %}
         <a class="gs-digest__card" href="{{ d.url }}">
           <div class="gs-digest__meta">
-            <span class="gs-badge gs-badge--domain">{{ d.domain }}</span>
             <span>{{ d.date_label }}</span>
-            {% if d.locked %}<span class="gs-badge gs-badge--locked">{{ 'Locked'|t }}</span>{% endif %}
+            <span>{{ d.update_count }} {{ d.update_count == 1 ? 'update'|t : 'updates'|t }}</span>
           </div>
           <strong>{{ d.title }}</strong>
           {% if d.deck_short %}<p class="gs-digest__card-deck">{{ d.deck_short }}</p>{% endif %}
-          <div class="gs-digest__meta">
-            <span>{{ d.update_count }} {{ d.update_count == 1 ? 'update'|t : 'updates'|t }}</span>
-          </div>
         </a>
       {% endfor %}
     </div>
   {% else %}
-    <div class="gs-digest__empty">{{ 'No daily digests recorded for @label yet. Days with no updates do not generate empty digests.'|t({'@label': label}) }}</div>
+    <div class="gs-digest__empty">{{ 'No daily digests recorded for @label yet.'|t({'@label': label}) }}</div>
   {% endif %}
 </div>

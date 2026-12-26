@@ -2,7 +2,7 @@
   <header class="gs-digest__header">
     <p class="gs-digest__eyebrow">{{ eyebrow }}</p>
     <h1 class="gs-digest__title">{{ title }}</h1>
-    <p class="gs-digest__lede">{{ 'Fielded wiki entries for people, organizations, objects, concepts, actions, events, and places referenced across app updates — plus the PyrateRadio analog radio reference.'|t }}</p>
+    <p class="gs-digest__lede">{{ 'Reference entries for people, organizations, places, events, and map layers across every app — plus the PyrateRadio analog radio reference.'|t }}</p>
   </header>
 
   {% if show_switcher and tabs %}
@@ -18,7 +18,7 @@
   <form class="gs-digest__filter-form" method="get" action="{{ form_action }}">
     {% if type_filter %}<input type="hidden" name="type" value="{{ type_filter }}">{% endif %}
     {% if preview_domain %}<input type="hidden" name="brand_preview" value="{{ preview_domain }}">{% endif %}
-    <input type="search" name="q" value="{{ search }}" placeholder="{{ 'Search wiki people, places, layers, actions...'|t }}">
+    <input type="search" name="q" value="{{ search }}" placeholder="{{ 'Search wiki people, places, layers, events...'|t }}">
     <button type="submit">{{ 'Filter'|t }}</button>
   </form>
 
@@ -37,7 +37,6 @@
             <a class="gs-digest__card" href="{{ r.url }}">
               <div class="gs-digest__meta">
                 <span class="gs-badge gs-badge--type">{{ group.label }}</span>
-                {% if r.locked %}<span class="gs-badge gs-badge--locked">{{ 'Locked'|t }}</span>{% endif %}
               </div>
               <strong>{{ r.title }}</strong>
             </a>
@@ -46,7 +45,7 @@
       </section>
     {% endfor %}
   {% else %}
-    <div class="gs-digest__empty">{{ 'No app-reference wiki entries matched this filter.'|t }}</div>
+    <div class="gs-digest__empty">{{ 'No reference entries matched this filter.'|t }}</div>
   {% endif %}
 
   {% if pyrate %}

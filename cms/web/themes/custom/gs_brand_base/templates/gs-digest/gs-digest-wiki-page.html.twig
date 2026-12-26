@@ -1,55 +1,37 @@
 <div class="gs-wiki-v2">
   <header class="gs-digest__header">
-    <p class="gs-digest__eyebrow"><a href="{{ wiki_index_url }}">{{ 'Wiki'|t }}</a> &middot; {{ space_label }}</p>
+    <p class="gs-digest__eyebrow"><a href="{{ wiki_index_url }}">{{ 'Wiki'|t }}</a> · {{ space_label }}</p>
     <h1 class="gs-digest__title">{{ title }}</h1>
     <div class="gs-digest__pills">
       {% if entry_type_label %}<span class="gs-badge gs-badge--type">{{ entry_type_label }}</span>{% endif %}
       {% for d in domains %}
         <a class="gs-badge gs-badge--domain" href="{{ d.url }}">{{ d.label }}</a>
       {% endfor %}
-      {% if locked %}<span class="gs-badge gs-badge--locked">{{ 'Editorially locked'|t }}</span>{% endif %}
     </div>
   </header>
 
-  {% if framing_note %}
-    <div class="gs-digest__note"><strong>{{ 'Editorial framing:'|t }}</strong> {{ framing_note }}</div>
-  {% endif %}
+  <section class="gs-digest__section gs-digest__prose">
+    {{ body_html }}
+  </section>
 
   {% if globe_links %}
     <section class="gs-digest__section">
       <h2>{{ 'Open on the Map'|t }}</h2>
       <div class="gs-digest__pills">
         {% for gl in globe_links %}
-          <a class="gs-pill-link gs-pill-link--globe" href="{{ gl.uri }}" target="_blank" rel="noopener">{{ gl.title }} &nearr;</a>
+          <a class="gs-pill-link gs-pill-link--globe" href="{{ gl.uri }}" target="_blank" rel="noopener">{{ gl.title }} ↗</a>
           {% if gl.stage_url %}
-            <a class="gs-pill-link gs-pill-link--stage" href="{{ gl.stage_url }}">{{ 'Staging /globe'|t }} &rarr;</a>
+            <a class="gs-pill-link gs-pill-link--stage" href="{{ gl.stage_url }}">{{ 'Staging /globe'|t }} →</a>
           {% endif %}
         {% endfor %}
       </div>
-      {% if precision_label %}<p class="gs-digest__precision">{{ 'Deep-link precision:'|t }} {{ precision_label }}</p>{% endif %}
-      {% if coords %}<p class="gs-digest__precision">{{ 'Coordinates:'|t }} {{ coords }}</p>{% endif %}
-    </section>
-  {% endif %}
-
-  <section class="gs-digest__section gs-digest__prose">
-    {{ body_html }}
-    {% if source_uri %}
-      <p class="gs-digest__precision">{{ 'Original source:'|t }} <a href="{{ source_uri }}" target="_blank" rel="noopener">{{ source_uri }}</a></p>
-    {% endif %}
-  </section>
-
-  {% if refs %}
-    <section class="gs-digest__section">
-      <h2>{{ 'Linked CMS Layers & Pins'|t }}</h2>
-      <div class="gs-digest__pills">
-        {% for ref in refs %}<span class="gs-badge">{{ ref }}</span>{% endfor %}
-      </div>
+      {% if coords %}<p class="gs-digest__precision">{{ coords }}</p>{% endif %}
     </section>
   {% endif %}
 
   {% if news_digests %}
     <section class="gs-digest__section">
-      <h2>{{ 'Referenced in News Digests'|t }}</h2>
+      <h2>{{ 'Mentioned in Daily Digests'|t }}</h2>
       <div class="gs-digest__grid">
         {% for d in news_digests %}
           <a class="gs-digest__card" href="{{ d.url }}">
@@ -64,17 +46,8 @@
     </section>
   {% endif %}
 
-  {% if source_commits %}
-    <section class="gs-digest__section">
-      <h2>{{ 'Source Updates'|t }}</h2>
-      <div class="gs-digest__pills">
-        {% for c in source_commits %}<code class="gs-badge">{{ c }}</code>{% endfor %}
-      </div>
-    </section>
-  {% endif %}
-
   <nav class="gs-digest__nav">
-    <a href="{{ wiki_index_url }}">&larr; {{ 'All wiki pages'|t }}</a>
-    <a href="{{ news_index_url }}">{{ 'Daily news digests'|t }} &rarr;</a>
+    <a href="{{ wiki_index_url }}">← {{ 'All wiki pages'|t }}</a>
+    <a href="{{ news_index_url }}">{{ 'Daily news digests'|t }} →</a>
   </nav>
 </div>

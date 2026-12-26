@@ -8,6 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { APPS, QE_TOPICS, scrub, blocked, lint } from './guardrails.mjs';
 import { commitInfo, siteLayerDelta, registryDelta, sitesJsonBumps } from './classify.mjs';
+import { lookupAppWikiBody, cleanHumanTitle, lookupCuratedDigestCopy, lookupCuratedEntryCopy } from './app-knowledge.mjs';
 
 const GITHUB_BASE = 'https://github.com/lquessenberry/downtime-checker';
 const CT_FMT = new Intl.DateTimeFormat('en-CA', {
@@ -400,7 +401,7 @@ function loadPackCatalog(repo, ref = 'origin/feat/globalstatus-prod') {
 function formatPackLayerBody(entry, sourceRef, dateStr, framing) {
   const parts = [];
   const label = entry.sub || entry.group || 'curated map dataset';
-  parts.push(`${entry.name} is ${/^[aeiou]/i.test(label) ? 'an' : 'a'} ${label} layer containing ${entry.count} mapped item${entry.count === 1 ? '' : 's'}, introduced in ${sourceRef} (${dateStr}).`);
+  parts.push(`${entry.name} is ${/^[aeiou]/i.test(label) ? 'an' : 'a'} ${label} layer featuring ${entry.count} mapped item${entry.count === 1 ? '' : 's'}.`);
   if (entry.samples && entry.samples.length) {
     const sampleLines = entry.samples.slice(0, 3).map((s) => {
       const bits = [s.name];
@@ -412,7 +413,6 @@ function formatPackLayerBody(entry, sourceRef, dateStr, framing) {
     });
     parts.push('Sample entries from the dataset:\n' + sampleLines.join('\n'));
   }
-  if (framing) parts.push(framing);
   return scrub(parts.join('\n\n'));
 }
 
@@ -429,15 +429,9 @@ function buildRichEntityBody(label, entryType, title, bodyLead, sourceRef, domai
     reference: 'reference topic',
   }[entryType] || entryType;
   const appText = domainLabels.length ? domainLabels.join(', ') : 'Global Status';
-  const parts = [`${label} (${typePhrase}) appears in ${appText}, updated in "${title}" (${sourceRef}).`];
+  const parts = [`${label} is a ${typePhrase} featured in ${appText}, referenced in "${title}."`];
   if (pc) {
-    parts.push(`Centered near ${pc[0].toFixed(3)}°, ${pc[1].toFixed(3)}° for map navigation. Open the linked /globe view to inspect the corresponding region and active layer.`);
-  }
-  if (bodyLead && bodyLead.length > 25 && !/merge pull request/i.test(bodyLead)) {
-    parts.push(`Update context: ${bodyLead.slice(0, 280)}`);
-  }
-  if (framing) {
-    parts.push(framing);
+    parts.push(`Mapped near ${Math.abs(pc[0]).toFixed(2)}° ${pc[0] >= 0 ? 'N' : 'S'}, ${Math.abs(pc[1]).toFixed(2)}° ${pc[1] >= 0 ? 'E' : 'W'}. Use the map link above to open the corresponding region.`);
   }
   return scrub(parts.join('\n\n'));
 }
@@ -470,7 +464,7 @@ function splitPr197Items(repo, info) {
           : dom === 'quietearth.app'
             ? `Import ${domLayers.length} hazard, infrastructure, and global monitoring layers`
             : `Import ${domLayers.length} biblical geography reference layer`;
-    const summary = scrub(`Brings ${domLayers.length} curated map layer${domLayers.length === 1 ? '' : 's'} from the 471-layer staging import (${srcRef}) to ${brandLabel}. Categories include ${topGroups}. Highlights: ${sampleNames}${domLayers.length > 6 ? ', and more' : ''}.`);
+    const summary = scrub(`Brings ${domLayers.length} curated map layer${domLayers.length === 1 ? '' : 's'} to ${brandLabel}. Categories include ${topGroups}. Highlights: ${sampleNames}${domLayers.length > 6 ? ', and more' : ''}.`);
     const wikiEntries = domLayers.slice(0, 12).map((l) => {
       const firstPt = l.samples && l.samples[0];
       return {
@@ -508,6 +502,10 @@ function splitPr197Items(repo, info) {
         title: 'Open on ' + brandLabel + ' globe',
       }],
       source_url: GITHUB_BASE + '/commit/' + info.sha,
+      ...(lookupCuratedDigestCopy(dom, dateStr) ? {
+        digest_headline: lookupCuratedDigestCopy(dom, dateStr).headline,
+        digest_deck: lookupCuratedDigestCopy(dom, dateStr).deck,
+      } : {}),
       wiki_entries: wikiEntries,
     });
   }
@@ -533,7 +531,7 @@ function splitDomainBatchItems(repo, info, layerDelta) {
     const isQeBrand = APPS[dom]?.brand === 'quietearth' || dom === 'globalsims.app' || dom === 'quietearth.app';
     const sampleNames = [...new Set(list.map((l) => l.name))].slice(0, 8);
     const title = `Launch ${brandLabel} with ${list.length} dedicated map layer${list.length === 1 ? '' : 's'}`;
-    const summary = scrub(`Adds ${list.length} curated layer${list.length === 1 ? '' : 's'} to ${brandLabel} (${srcRef}): ${sampleNames.join(', ')}${list.length > 8 ? ', and more' : ''}.`);
+    const summary = scrub(`Adds ${list.length} curated layer${list.length === 1 ? '' : 's'} to ${brandLabel}: ${sampleNames.join(', ')}${list.length > 8 ? ', and more' : ''}.`);
     const g = lint(title + '\n' + summary, { brand: isQeBrand ? 'quietearth' : 'globalstatus', channel: 'newsletter', sourceText: info.subject });
     if (blocked(g)) continue;
     const layerKeys = [...new Set(list.map((l) => l.id).filter(Boolean))].slice(0, 4).map((id) => 'x:' + id);
@@ -551,7 +549,7 @@ function splitDomainBatchItems(repo, info, layerDelta) {
         entry_type: 'layer',
         body: pk
           ? formatPackLayerBody(pk, srcRef, dateStr, fn)
-          : `${l.name} is a dedicated layer on ${brandLabel} in the ${l.group || 'app layer'} group, added during the ${brandLabel} launch (${srcRef}, ${dateStr}).${fn ? '\n\n' + fn : ''}`,
+          : `${l.name} is a dedicated map layer on ${brandLabel} in the ${l.group || 'app layer'} group.`,
         lat: null,
         lon: null,
         z: null,
@@ -581,6 +579,10 @@ function splitDomainBatchItems(repo, info, layerDelta) {
         title: 'Open on ' + brandLabel + (dom === 'noglobe.app' ? ' (flat map)' : ' globe'),
       }],
       source_url: GITHUB_BASE + '/commit/' + info.sha,
+      ...(lookupCuratedDigestCopy(dom, dateStr) ? {
+        digest_headline: lookupCuratedDigestCopy(dom, dateStr).headline,
+        digest_deck: lookupCuratedDigestCopy(dom, dateStr).deck,
+      } : {}),
       wiki_entries: wikiEntries,
     });
   }
@@ -626,7 +628,8 @@ export function extractDigestItem(repo, sha) {
   const fullText = info.subject + '\n' + (info.body || '');
   if (!isDigestWorthy(info, files, layerDelta.added, regAdded, fullText)) return null;
 
-  const title = cleanTitle(info.subject, info.body);
+  const curatedEntry = lookupCuratedEntryCopy(info.sha);
+  const title = curatedEntry?.title || cleanHumanTitle(cleanTitle(info.subject, info.body));
   if (!title || title.length < 4) return null;
 
   const diffRaw = base
@@ -652,24 +655,23 @@ export function extractDigestItem(repo, sha) {
 
   const framingNote = framingNoteFor(title + ' ' + fullText);
   const summaryParts = [];
-  if (kind === 'new_layer' && layerDelta.added.length) {
-    const names = [...new Set(layerDelta.added.map((l) => l.name))].slice(0, 8);
-    summaryParts.push('Adds ' + layerDelta.added.length + ' layer' + (layerDelta.added.length === 1 ? '' : 's') + ': ' + names.join(', ') + (layerDelta.added.length > 8 ? ' (and more)' : '') + '.');
+  if (curatedEntry?.summary) {
+    summaryParts.push(curatedEntry.summary);
+  } else if (kind === 'new_layer' && layerDelta.added.length) {
+    const names = [...new Set(layerDelta.added.map((l) => l.name))].slice(0, 6);
+    summaryParts.push('Adds ' + layerDelta.added.length + ' new map layer' + (layerDelta.added.length === 1 ? '' : 's') + ': ' + names.join(', ') + (layerDelta.added.length > 6 ? ', and more' : '') + '.');
   } else if (kind === 'new_layer' && regAdded.length) {
-    summaryParts.push('Registers ' + regAdded.length + ' layer key' + (regAdded.length === 1 ? '' : 's') + ': ' + regAdded.slice(0, 6).map((r) => r.name).join(', ') + '.');
+    summaryParts.push('Adds ' + regAdded.length + ' shared catalog layer' + (regAdded.length === 1 ? '' : 's') + ' including ' + regAdded.slice(0, 5).map((r) => r.name).join(', ') + '.');
   } else {
-    const bodyLead = (info.body || '').split(/\r?\n/).map((l) => l.replace(/^[-*]\s+/, '').trim()).filter((l) => l && !/^signed-off-by|^co-authored-by|^\*/i.test(l)).slice(0, 2).join(' ');
-    if (bodyLead && bodyLead.length > 15 && !/merge pull request/i.test(bodyLead)) {
-      summaryParts.push(scrub(bodyLead.slice(0, 320)));
+    const rawLead = (info.body || '').split(/\r?\n/).map((l) => l.replace(/^[-*]\s+/, '').trim()).filter((l) => l && !/^signed-off-by|^co-authored-by|^\*|^merge pull request/i.test(l)).slice(0, 2).join(' ');
+    const cleanedLead = cleanHumanTitle(rawLead);
+    if (cleanedLead && cleanedLead.length > 22 && cleanedLead.toLowerCase() !== title.toLowerCase()) {
+      summaryParts.push(scrub(cleanedLead.endsWith('.') ? cleanedLead : (cleanedLead + '.')));
+    } else if (CONTESTED_RE.test(title + ' ' + fullText)) {
+      summaryParts.push('Updates how the app presents ' + title + '.');
     } else {
-      summaryParts.push('Updates the app display for: ' + title + '.');
+      summaryParts.push(title + '.');
     }
-  }
-  if (diffPins.length) {
-    summaryParts.push('Pin references spotted: ' + diffPins.slice(0, 5).map((p) => p.label).join(', ') + '.');
-  }
-  if (CONTESTED_RE.test(title + ' ' + fullText)) {
-    summaryParts.push('This summary reports what the app displays without declaring a doctrinal or settled scholarly stance.');
   }
   const summary = scrub(summaryParts.join(' '));
 
@@ -705,7 +707,7 @@ export function extractDigestItem(repo, sha) {
     const fn = framingNoteFor(l.name + ' ' + fullText);
     const richBody = pk
       ? formatPackLayerBody(pk, srcRefLabel, toCentralDate(info.committed_at), fn)
-      : `${l.name} is an interactive map layer in the ${l.group || 'app layer'} group on ${domainLabels.join(', ')}, added in ${srcRefLabel} (${toCentralDate(info.committed_at)}).${bodyLeadClean ? '\n\nContext: ' + bodyLeadClean.slice(0, 240) : ''}${fn ? '\n\n' + fn : ''}`;
+      : `${l.name} is an interactive map layer available on ${domainLabels.join(', ')}.`;
     addWiki({
       label: l.name,
       entry_type: 'layer',
@@ -719,7 +721,7 @@ export function extractDigestItem(repo, sha) {
     const fn = framingNoteFor(r.name + ' ' + fullText);
     const body = pk
       ? formatPackLayerBody(pk, srcRefLabel, toCentralDate(info.committed_at), fn)
-      : `${r.name} is a shared registry map layer added in ${srcRefLabel} (${toCentralDate(info.committed_at)}). Toggle key: ${r.id}.${fn ? '\n\n' + fn : ''}`;
+      : `${r.name} is a shared map layer available on ${domainLabels.join(', ')}.`;
     addWiki({
       label: r.name,
       entry_type: 'layer',
@@ -730,12 +732,15 @@ export function extractDigestItem(repo, sha) {
   }
   for (const p of diffPins) {
     const isParableOrConcept = /\b(parable|sower|soils|covenant|prophecy|timeline|comparison|word study)\b/i.test(p.label);
+    const pSlug = p.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const pType = isParableOrConcept ? 'event' : 'place';
+    const richBody = lookupAppWikiBody(repo, pSlug, p.label, pType, apps);
     addWiki({
       label: p.label,
-      entry_type: isParableOrConcept ? 'event' : 'place',
-      body: isParableOrConcept
-        ? `${p.label} is a mapped reference pin on ${domainLabels.join(', ')}, added or updated in "${title}" (${srcRefLabel}) near ${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°.${bodyLeadClean ? '\n\n' + bodyLeadClean.slice(0, 240) : ''}`
-        : `${p.label} is a mapped location pin on ${domainLabels.join(', ')}, located near ${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}° and added or updated in "${title}" (${srcRefLabel}).${bodyLeadClean ? '\n\n' + bodyLeadClean.slice(0, 220) : ''}`,
+      entry_type: pType,
+      body: richBody || (isParableOrConcept
+        ? `${p.label} is a mapped study pin on ${domainLabels.join(', ')}, positioned near ${Math.abs(p.lat).toFixed(2)}° ${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lon).toFixed(2)}° ${p.lon >= 0 ? 'E' : 'W'}.`
+        : `${p.label} is a mapped location on ${domainLabels.join(', ')}, positioned near ${Math.abs(p.lat).toFixed(2)}° ${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lon).toFixed(2)}° ${p.lon >= 0 ? 'E' : 'W'}.`),
       lat: p.lat,
       lon: p.lon,
       z: 350000,
@@ -751,7 +756,7 @@ export function extractDigestItem(repo, sha) {
       addWiki({
         label,
         entry_type: entryType,
-        body: buildRichEntityBody(label, entryType, title, bodyLeadClean, srcRefLabel, domainLabels, framingNoteFor(label + ' ' + scanText), pc),
+        body: lookupAppWikiBody(repo, label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), label, entryType, apps) || buildRichEntityBody(label, entryType, title, '', srcRefLabel, domainLabels, '', pc),
         lat: pc ? pc[0] : null,
         lon: pc ? pc[1] : null,
         z: pc ? pc[2] : null,
@@ -785,6 +790,10 @@ export function extractDigestItem(repo, sha) {
     z: firstCoords?.z ?? null,
     globe_links: globeLinks,
     source_url: GITHUB_BASE + '/commit/' + info.sha,
+    ...(apps.length === 1 && lookupCuratedDigestCopy(apps[0], toCentralDate(info.committed_at)) ? {
+      digest_headline: lookupCuratedDigestCopy(apps[0], toCentralDate(info.committed_at)).headline,
+      digest_deck: lookupCuratedDigestCopy(apps[0], toCentralDate(info.committed_at)).deck,
+    } : {}),
     wiki_entries: [...wikiMap.values()].slice(0, 20),
   };
 }

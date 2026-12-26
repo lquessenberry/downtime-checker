@@ -1,8 +1,8 @@
 <div class="gs-digest">
   <header class="gs-digest__header">
-    <p class="gs-digest__eyebrow">{{ 'Daily Digests · Staging Backlog (No Email Sent)'|t }}</p>
+    <p class="gs-digest__eyebrow">{{ 'Daily Updates · All 9 Apps'|t }}</p>
     <h1 class="gs-digest__title">{{ 'App News &amp;'|t }} <span class="accent">{{ 'Daily Digests'|t }}</span></h1>
-    <p class="gs-digest__lede">{{ 'One cohesive daily briefing per domain (America/Chicago calendar day), combining each day’s updates into fielded Drupal entities cross-linked to /wiki and verified map deep links.'|t }}</p>
+    <p class="gs-digest__lede">{{ 'Daily briefings summarizing new map layers, historical datasets, and interactive features across every app, with direct links to the live maps and reference wiki.'|t }}</p>
   </header>
 
   {% if show_switcher and tabs %}
@@ -26,7 +26,7 @@
           </div>
           <strong>{{ item.label }}</strong>
           <div class="gs-digest__meta">
-            <span>{{ item.count }} {{ item.count == 1 ? 'daily digest'|t : 'daily digests'|t }}</span>
+            <span>{{ item.count }} {{ item.count == 1 ? 'edition'|t : 'editions'|t }}</span>
           </div>
         </a>
       {% endfor %}
@@ -34,7 +34,7 @@
   </section>
 
   <section class="gs-digest__section">
-    <h2>{{ 'Recent Daily Digests'|t }}</h2>
+    <h2>{{ 'Recent Editions'|t }}</h2>
     {% if digests %}
       <div class="gs-digest__grid">
         {% for d in digests %}
@@ -42,7 +42,6 @@
             <div class="gs-digest__meta">
               <span class="gs-badge gs-badge--domain">{{ d.domain }}</span>
               <span>{{ d.date_label }}</span>
-              {% if d.locked %}<span class="gs-badge gs-badge--locked">{{ 'Locked'|t }}</span>{% endif %}
             </div>
             <strong>{{ d.title }}</strong>
             {% if d.deck_short %}<p class="gs-digest__card-deck">{{ d.deck_short }}</p>{% endif %}
@@ -53,7 +52,7 @@
         {% endfor %}
       </div>
     {% else %}
-      <div class="gs-digest__empty">{{ 'No daily digests have been ingested yet.'|t }}</div>
+      <div class="gs-digest__empty">{{ 'No daily digests have been published yet.'|t }}</div>
     {% endif %}
   </section>
 </div>
