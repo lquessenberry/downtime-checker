@@ -13,7 +13,7 @@
       <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
     </clipPath>
   </defs>
-  <!-- Outer shadow & shield -->
+  <!-- Outer shadow &amp; shield -->
   <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
   <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
   <g clip-path="url(#shieldClip)">
@@ -34,7 +34,7 @@
         <path d="M-46,-26 Q4,-34 52,-26" fill="none" stroke="#1b6ca8" stroke-width="7"/>
         <!-- Hull -->
         <path d="M-64,14 L64,14 C56,42 36,50 0,50 C-36,50 -56,42 -64,14 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2.5"/>
-        <!-- Prow & Stern -->
+        <!-- Prow &amp; Stern -->
         <path d="M-64,14 L-76,-4 L-56,14 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
         <path d="M64,14 L74,-2 L54,14 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
       </g>

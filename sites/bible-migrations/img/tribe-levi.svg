@@ -13,7 +13,7 @@
       <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
     </clipPath>
   </defs>
-  <!-- Outer shadow & shield -->
+  <!-- Outer shadow &amp; shield -->
   <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
   <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
   <g clip-path="url(#shieldClip)">

@@ -13,7 +13,7 @@
       <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
     </clipPath>
   </defs>
-  <!-- Outer shadow & shield -->
+  <!-- Outer shadow &amp; shield -->
   <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
   <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
   <g clip-path="url(#shieldClip)">
@@ -24,7 +24,7 @@
       <g transform="translate(120,134)" fill="#dce4f0" stroke="#2c384a" stroke-width="2.2" stroke-linejoin="round">
         <!-- Body -->
         <path d="M-42,6 C-22,-14 16,-14 38,-2 C48,8 44,26 26,30 L-30,28 C-46,24 -50,14 -42,6 Z"/>
-        <!-- Head, Snout & Pointed Ears -->
+        <!-- Head, Snout &amp; Pointed Ears -->
         <path d="M26,-6 L48,-30 L52,-48 L58,-28 L72,-18 L66,-8 L48,-4 L34,14 Z"/>
         <path d="M40,-24 L42,-44 L48,-24 Z"/>
         <!-- Bushy Tail -->
