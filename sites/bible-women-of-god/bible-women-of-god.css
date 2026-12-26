@@ -1,0 +1,55 @@
+/* globalbiblehistory.app only — Bruce Gore Women of God additions (GS-290): Women of God Who Shaped History (AD 326–1940) cards. Zero outbound links. */
+.bwg-card { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.4; container-type: inline-size; }
+.bwg-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bwg-step { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+.bwg-date { display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(243, 201, 105, 0.14); border: 1px solid rgba(243, 201, 105, 0.45); color: #fae19e; font-size: 11.5px; font-weight: 700; }
+.bwg-place { color: #cbd5e1; font-style: italic; }
+/* Normal-width pin popups read as one clean column; side-by-side only when the card is wide (full screen / wide panels). */
+.bwg-compare { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.bwg-box { border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; }
+.bwg-box-title { font-weight: 800; font-size: 12.5px; }
+.bwg-scripture { background: rgba(120, 83, 14, 0.28); border: 1px solid rgba(243, 201, 105, 0.6); border-left: 4px solid #f3c969; }
+.bwg-scripture .bwg-box-title { color: #fde68a; }
+.bwg-history { background: rgba(6, 78, 59, 0.32); border: 1px solid rgba(52, 211, 153, 0.55); border-left: 4px solid #34d399; }
+.bwg-history .bwg-box-title { color: #6ee7b7; }
+.bwg-ref, .bwg-hdate { font-weight: 700; color: #f8fafc; font-size: 11.5px; }
+.bwg-quote { color: #fef3c7; }
+.bwg-note { color: #e2e8f0; font-size: 11.5px; opacity: 0.9; }
+.bwg-htext { color: #ecfdf5; }
+.bwg-wit { color: #cbd5e1; font-size: 11px; }
+.bwg-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.bwg-nav-btn { min-width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.9); color: #e2e8f0; cursor: pointer; font-size: 11px; font-weight: 700; }
+.bwg-nav-btn.is-current { background: #f3c969; color: #111827; }
+.bwg-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #cbd5e1; }
+.bwg-legend i { display: inline-block; margin-right: 4px; vertical-align: middle; }
+.bwg-legend .bwg-swatch { width: 12px; height: 12px; border-radius: 3px; opacity: 0.85; }
+.bwg-legend .bwg-line { width: 18px; height: 4px; border-radius: 2px; }
+.bwg-credit { color: #94a3b8; font-size: 10.5px; }
+@container (min-width: 680px) {
+  .bwg-compare { grid-template-columns: 1fr 1fr; }
+}
+#selected.gsa-popup-fs .bwg-compare { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .bwg-compare { grid-template-columns: 1fr; }
+}
+#selected.bwg-pin-open { position: absolute; }
+#selected .bwg-pin-min {
+  position: absolute; top: 6px; right: 84px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#selected.bwg-pin-minimized .selected-body { display: none !important; }
+#selected.bwg-pin-minimized { max-height: 48px !important; min-height: 48px; }
+/* GS-290: the minimized bar keeps a usable width so its restore, full-screen and close buttons stay reachable. */
+#selected.bwg-pin-minimized { width: min(360px, calc(100vw - 24px)); min-width: min(280px, calc(100vw - 24px)); }
+
+/* GS-290: fill the pin card width beside the docked Layers panel. */
+.bwg-card { width: 100%; box-sizing: border-box; }
+
+/* GS-290: keep the card text clear of the corner buttons only in the title strip; let the body use the full card width. */
+/* GS-290: keep the title clear of the full-screen, minimize and close buttons; the body below uses the full width. */
+#selected.bwg-pin-open #selected-body { padding-right: 12px; }
+#selected.bwg-pin-open #selected-body > b,
+#selected.bwg-pin-open #selected-body > strong { display: block; padding-right: 118px; }
+#selected.bwg-pin-open #selected-body > strong { display: block; }
+
