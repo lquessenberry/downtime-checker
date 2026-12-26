@@ -162,6 +162,11 @@
     },
     {
       "group": "bible-era-4",
+      "name": "Tribe Migrations & Heraldry (740–722 BC Exile)",
+      "attrs": "data-xl-toggle=bm-era4-tribe-migrations data-xl-sub=Divided Kingdom & Exile"
+    },
+    {
+      "group": "bible-era-4",
       "name": "Territories: Divided Kingdom & Empires",
       "attrs": "data-xl-toggle=bt-terr-divided data-xl-sub=Divided Kingdom & Exile"
     },
@@ -419,6 +424,11 @@
       "group": "bible-study-tools",
       "name": "Weights, Measures, Coins & Hebrew Feasts",
       "attrs": "data-xl-toggle=btl-weights-feasts data-xl-sub=Study Tools & Timelines"
+    },
+    {
+      "group": "bible-migrations",
+      "name": "12 Tribes Migrations & Heraldry",
+      "attrs": "data-xl-toggle=bm-tribes-heraldry data-xl-sub=Migrations & Heraldry"
     },
     {
       "group": "bible-prophecy",
