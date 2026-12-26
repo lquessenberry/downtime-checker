@@ -168,6 +168,6 @@
 /* Larger side-by-side shields when popup is in Full Screen mode */
 .pin-card.is-fullscreen .bm-heraldry-img-wrap,
 .selected-card.is-fullscreen .bm-heraldry-img-wrap,
-#selected-card.is-fullscreen .bm-heraldry-img-wrap {
+#selected.is-fullscreen .bm-heraldry-img-wrap, #selected.popup-fs .bm-heraldry-img-wrap, #selected-card.is-fullscreen .bm-heraldry-img-wrap {
   height: 220px;
 }
