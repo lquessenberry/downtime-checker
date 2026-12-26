@@ -9,11 +9,30 @@
     // (the 24s v3 clip and its original text timings). "video-v4" is the 15s clip
     // with the classic (no-nuke) terminal lines, a LAYERS panel that switches on with the video,
     // and a ~1s end still before the site opens.
-    // Override with /?splash=classic, /?splash=video, /?splash=video-v3, or /?splash=video-v4.
+    // Override with /?splash=classic, /?splash=video, /?splash=video-v3, /?splash=video-v4, or /?splash=0.
+    // Direct map links carrying lat, lon, z, or on skip the splash automatically unless a splash mode is requested.
     (function () {
       var DEFAULT_SPLASH = "video-v4";
       var mode = DEFAULT_SPLASH;
-      try { var m = /[?&]splash=(classic|video-v3|video-v4|video)(?:&|$)/.exec(window.location.search); if (m) mode = m[1]; } catch (e) {}
+      var skip = false;
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var sv = sp.get("splash");
+        var hasVal = function (k) { var v = sp.get(k); return v !== null && v !== ""; };
+        if (sv === "0") {
+          skip = true;
+        } else if (sv === "classic" || sv === "video-v3" || sv === "video-v4" || sv === "video") {
+          mode = sv;
+        } else if (hasVal("lat") || hasVal("lon") || hasVal("z") || hasVal("on")) {
+          skip = true;
+        }
+      } catch (e) {}
+      if (skip) {
+        mode = "off";
+        window.__bootLogDone = true;
+        window.__bootSkipped = true;
+      }
+      window.SPLASH_SKIP = skip;
       window.SPLASH_MODE = mode;
       document.documentElement.setAttribute("data-splash", mode);
     })();
@@ -62,7 +81,8 @@
     })();
   </script>
   <style>
-    /* Splash: html[data-splash] is 'classic', 'video'/'video-v3', or 'video-v4'. See SPLASH_MODE. */
+    /* Splash: html[data-splash] is 'off', 'classic', 'video'/'video-v3', or 'video-v4'. See SPLASH_MODE. */
+    html[data-splash="off"] #boot-splash { display: none !important; }
     /* ---- video splash ---- */
     html[data-splash^="video"] #boot-splash { position: fixed; top: 0; left: 0; right: 0; z-index: 80; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh; max-height: 100dvh; box-sizing: border-box; background: #000; color: #fff; font-family: ui-monospace, "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace; text-align: left; }
     html[data-splash^="video"] #boot-splash .boot-visual { position: relative; display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 0; width: 100%; background: #000; }
@@ -1085,7 +1105,12 @@
       }
       window.setTimeout(step, 400);
     }
-    if (window.SPLASH_MODE === "classic") runClassic();
+    if (window.SPLASH_SKIP || window.SPLASH_MODE === "off") {
+      var skipNode = document.getElementById("boot-splash");
+      if (skipNode && skipNode.parentNode) skipNode.parentNode.removeChild(skipNode);
+      window.__bootLogDone = true;
+      window.__bootSkipped = true;
+    } else if (window.SPLASH_MODE === "classic") runClassic();
     else if (window.SPLASH_MODE === "video-v4") runVideoV4();
     else runVideo();
   </script>
