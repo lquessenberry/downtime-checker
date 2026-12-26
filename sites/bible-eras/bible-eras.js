@@ -1308,6 +1308,40 @@
     } catch (e) {}
   }
 
+  // GS-306: Will's original Batch 2 illustrations (copyright-free), via the shared Bible Scene Pictures helper.
+  var SCENE_PICS = {
+    "be-flood-babel|Plain of Shinar & Tower of Babel": { src: "babel-tower-scattering.jpg", title: "The Tower of Babel & the Scattering of the Nations",
+      ref: "Genesis 11:1\u20139",
+      caption: "The whole earth was of one language, and the people built a city and a tower whose top reached unto heaven. The LORD confounded their language and scattered them abroad upon the face of all the earth." },
+    "cp-exodus-route-traditional-sites|Red Sea Crossing": { src: "red-sea-crossing.jpg", title: "Israel Crosses the Red Sea on Dry Ground",
+      ref: "Exodus 14:21\u201329",
+      caption: "Moses stretched out his hand over the sea, and the LORD caused the sea to go back and made the sea dry land. The children of Israel went through the midst of the sea on dry ground, with the waters a wall unto them on their right hand and on their left." },
+    "cp-exodus-route-traditional-sites|Mount Sinai (Jabal Musa)": { src: "mount-sinai-ten-commandments.jpg", title: "Mount Sinai \u00b7 The LORD Descends in Fire & Gives the Law",
+      ref: "Exodus 19:16\u201320; 20:1\u201317",
+      caption: "Mount Sinai was altogether on a smoke, because the LORD descended upon it in fire, and the LORD spoke the Ten Commandments to Israel and made His covenant with them." },
+    "be-joshua|Jericho": { src: "jericho-walls-falling.jpg", title: "The Walls of Jericho Fall Flat",
+      ref: "Joshua 6:1\u201320",
+      caption: "On the seventh day the priests blew the trumpets, the people shouted with a great shout, and the wall of Jericho fell down flat, so that the people went up into the city." },
+    "be-exile|Babylon": { src: "daniel-lions-den-babylon.jpg", title: "Daniel in the Lions' Den in Babylon",
+      ref: "Daniel 6:16\u201323",
+      caption: "Daniel, carried to Babylon in the exile, was cast into the den of lions for praying to his God. \"My God hath sent his angel, and hath shut the lions' mouths, that they have not hurt me.\" (Dan 6:22)" },
+    "be-bible-books|Babylon & Kebar Canal (Ezekiel & Daniel)": { src: "daniel-lions-den-babylon.jpg", title: "Daniel in the Lions' Den in Babylon",
+      ref: "Daniel 6:16\u201323",
+      caption: "During the Babylonian exile Daniel served in the royal courts of Babylon and was kept safe by God's angel in the den of lions." },
+    "be-apostles|Jerusalem (Pentecost)": { src: "pentecost-upper-room.jpg", title: "The Day of Pentecost \u00b7 The Holy Spirit in the Upper Room",
+      ref: "Acts 2:1\u20134",
+      caption: "When the day of Pentecost was fully come, there came a sound from heaven as of a rushing mighty wind, and cloven tongues like as of fire sat upon each of them, and they were all filled with the Holy Ghost." },
+    "be-paul|Athens": { src: "paul-mars-hill-athens.jpg", title: "Paul on Mars Hill (the Areopagus), Athens",
+      ref: "Acts 17:16\u201334",
+      caption: "Paul stood in the midst of Mars' hill and declared to the Athenians the God \"whom therefore ye ignorantly worship\", the Lord of heaven and earth who \"giveth to all life, and breath, and all things.\"" }
+  };
+  function scenePicHtml(item) {
+    var one = root.GsaBibleScenePicHtml;
+    if (!one) return "";
+    var pic = SCENE_PICS[(item.beLayer || item.xlKey || "") + "|" + (item.name || "")];
+    return pic ? one(pic) : "";
+  }
+
   var loader = {
     add: function (Lr, s, api) {
       var def = byLayer[Lr.key];
@@ -1340,6 +1374,8 @@
           return '<span class="be-legend-item"><i style="background:' + esc(r.color) + '"></i>' + esc(r.name) + "</span>";
         }).join("") + "</span>");
       }
+      var pic = scenePicHtml(item);
+      if (pic) out.push(pic);
       if (def.credit) out.push('<span class="gsx-card-credit">' + esc(def.credit) + "</span>");
       return out.map(function (x) { return "<br>" + x; }).join("");
     }

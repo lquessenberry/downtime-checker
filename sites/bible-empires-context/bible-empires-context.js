@@ -367,6 +367,12 @@
     }
     if (p.place) out.push('<div class="bec-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    if (p.id === "babylon-city" && root.GsaBibleScenePicHtml) {
+      // GS-306: Will's original Batch 2 illustration (copyright-free).
+      out.push(root.GsaBibleScenePicHtml({ src: "daniel-lions-den-babylon.jpg", title: "Daniel in the Lions' Den in Babylon",
+        ref: "Daniel 6:16\u201323",
+        caption: "In Babylon, Daniel was cast into the den of lions for praying to his God, and God sent His angel to shut the lions' mouths so that they did not hurt him." }));
+    }
     if (!p.type) {
       out.push('<div class="bec-nav">' + list.map(function (q) {
         return '<button type="button" class="bec-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bec-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';

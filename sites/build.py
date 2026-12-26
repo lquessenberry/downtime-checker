@@ -326,6 +326,7 @@ def build_layers(site, layers):
         add_bible_life_of_david(site, dest)
         add_bible_silent_years(site, dest)
         add_bible_prophets(site, dest)
+        add_bible_job(site, dest)
         add_bible_timeline_nav(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
@@ -1202,6 +1203,24 @@ def add_bible_prophets(site, dest):
          '  <script src="/bible-prophets.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible prophets script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-prophets.css?v=%s" />\n</head>' % v, "bible prophets css"),
+    ])
+
+
+BIBLE_JOB_DIR = os.path.join(OUT, "bible-job")
+
+
+def add_bible_job(site, dest):
+    """Book of Job & Land of Uz (c. 2100-1900 BC) (GS-307), globalbiblehistory only: 10 dated Patriarchal-era pins
+    from Job's homeland in Uz to his restoration, with 4 regional arcs into Uz and Prev / Next study buttons,
+    under Patriarchs & Egypt (bible-era-1). Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-job.js", "bible-job.css"):
+        shutil.copyfile(os.path.join(BIBLE_JOB_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-job.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible job script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-job.css?v=%s" />\n</head>' % v, "bible job css"),
     ])
 
 

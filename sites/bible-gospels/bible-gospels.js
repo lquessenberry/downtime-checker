@@ -465,6 +465,18 @@
   function scenePicHtml(p) {
     var one = root.GsaBibleScenePicHtml;
     if (!one || !p) return "";
+    if (p.id === "tl-jordan-baptism") {
+      // GS-306: Will's original Batch 2 illustration (copyright-free).
+      return one({ src: "jesus-baptism-jordan.jpg", title: "The Baptism of Jesus at the Jordan River \u00b7 AD 27",
+        ref: "Matthew 3:13\u201317; Luke 3:21\u201322; Daniel 9:25",
+        caption: "John baptized Jesus in the Jordan, and the heavens were opened: the Spirit of God descended like a dove and the voice from heaven said, \"This is my beloved Son, in whom I am well pleased.\" This begins the 70th week of Daniel 9." });
+    }
+    if (p.id === "mount-beatitudes") {
+      // GS-306: Will's original Batch 2 illustration (copyright-free).
+      return one({ src: "sermon-on-the-mount-galilee.jpg", title: "The Sermon on the Mount Overlooking the Sea of Galilee",
+        ref: "Matthew 5\u20137; Luke 6:20\u201349",
+        caption: "Seeing the multitudes, Jesus went up into a mountain and taught His disciples the Beatitudes, the Lord's Prayer and the way of the Kingdom, ending with the wise man who built his house upon a rock." });
+    }
     if (p.id === "pw-golgotha") {
       return one({ src: "temple-veil-torn.jpg", title: "The Temple Veil Torn at the Crucifixion",
         ref: "Matthew 27:50\u201351; Hebrews 10:19\u201320",
