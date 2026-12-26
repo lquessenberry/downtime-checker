@@ -527,6 +527,49 @@
     else card.appendChild(b);
   }
 
+
+  // ------------------------------------------------------------------ GS-292: stop the scroll squash
+  // The shared full-screen-button script (fullscreen-popups.js) adds inline padding-right to any
+  // element inside #selected that passes under its button. Tall wrappers such as .fj-card always
+  // reach into that top strip, and each nested block that scrolls up into the strip gets its own
+  // extra padding, so the text narrowed step by step while scrolling. On globalbiblehistory.app the
+  // pin card body starts below the button row, so that clearance is not needed: ignore those
+  // inline padding-right writes inside #selected and keep the stylesheet padding.
+  (function guardSelectedPadding() {
+    var proto = root.CSSStyleDeclaration && root.CSSStyleDeclaration.prototype;
+    if (!proto || proto.__gbhPadGuard) return;
+    var origSet = proto.setProperty;
+    var origRemove = proto.removeProperty;
+    function inSelected(decl) {
+      var card = document.getElementById("selected");
+      if (!card) return false;
+      if (decl === card.style) return true;
+      var all = card.getElementsByTagName("*");
+      for (var i = 0; i < all.length; i++) if (all[i].style === decl) return true;
+      return false;
+    }
+    proto.setProperty = function (prop, value, priority) {
+      try {
+        if (String(prop).toLowerCase() === "padding-right" && inSelected(this)) {
+          origRemove.call(this, "padding-right");
+          return;
+        }
+      } catch (_) {}
+      return origSet.apply(this, arguments);
+    };
+    proto.__gbhPadGuard = true;
+  })();
+
+  function clearSelectedPadding() {
+    var card = document.getElementById("selected");
+    if (!card) return;
+    if (card.style.getPropertyPriority("padding-right") === "important") card.style.removeProperty("padding-right");
+    var all = card.querySelectorAll("[style*='padding-right']");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].style.getPropertyPriority("padding-right") === "important") all[i].style.removeProperty("padding-right");
+    }
+  }
+
   // ------------------------------------------------------------------ map layer
   var viewerRef = null;
   var entsByKey = {};
@@ -682,6 +725,40 @@
     });
   }
 
+
+  // GS-292: open Stage 1 of 15 (Rome - Great Fire & Nero's Persecution, July AD 64) when the layer turns on.
+  var firstPinTimer = null;
+  function openFirstPinSoon(key) {
+    if (firstPinTimer) clearTimeout(firstPinTimer);
+    firstPinTimer = setTimeout(function () {
+      firstPinTimer = null;
+      if (!activeKeys[key] || root.__gsaTimelineStepping) return;
+      var first = null;
+      for (var i = 0; i < PINS.length; i++) if (PINS[i].n === 1) { first = PINS[i]; break; }
+      if (!first) first = PINS[0];
+      if (!first) return;
+      openPin(first.id);
+      var body = document.getElementById("selected-body");
+      if (body) body.scrollTop = 0;
+      clearSelectedPadding();
+    }, 60);
+  }
+
+  function closeFjPopup() {
+    if (firstPinTimer) { clearTimeout(firstPinTimer); firstPinTimer = null; }
+    var card = document.getElementById("selected");
+    var body = document.getElementById("selected-body");
+    if (!card || !body || card.hidden) return;
+    if (!body.querySelector(".fj-card")) return;
+    var close = card.querySelector("#selected-close");
+    if (close) close.click();
+    if (!card.hidden) {
+      card.hidden = true;
+      card.classList.remove("is-open", "fj-pin-minimized", "gsa-popup-fs");
+      body.innerHTML = "";
+    }
+  }
+
   var loader = {
     add: function (Lr, s, api) {
       viewerRef = api && typeof api.viewer === "function" ? api.viewer() : root.viewer;
@@ -694,6 +771,8 @@
       s.count = PINS.length;
       setOlivetSource(Lr.key, true);
       flyOverview();
+      // GS-292: turning the layer on starts on Stage 1 of 15 with its popup text open.
+      if (!root.__gsaTimelineStepping) openFirstPinSoon(Lr.key);
       var v = viewer();
       if (v && v.scene.requestRender) v.scene.requestRender();
       return { fj: true, count: PINS.length };
@@ -702,6 +781,8 @@
       delete activeKeys[Lr.key];
       setOlivetSource(Lr.key, false);
       clearKey(Lr.key);
+      // GS-292: turning the layer off closes the Fall of Jerusalem popup it opened.
+      if (!Object.keys(activeKeys).length) closeFjPopup();
       if (api && api.removePins) { try { api.removePins(Lr); } catch (_) {} }
       var v = viewer();
       if (v && v.scene.requestRender) v.scene.requestRender();
