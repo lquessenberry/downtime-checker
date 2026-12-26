@@ -531,7 +531,7 @@ function splitDomainBatchItems(repo, info, layerDelta) {
     const isQeBrand = APPS[dom]?.brand === 'quietearth' || dom === 'globalsims.app' || dom === 'quietearth.app';
     const sampleNames = [...new Set(list.map((l) => l.name))].slice(0, 8);
     const title = `Launch ${brandLabel} with ${list.length} dedicated map layer${list.length === 1 ? '' : 's'}`;
-    const summary = scrub(`Adds ${list.length} curated layer${list.length === 1 ? '' : 's'} to ${brandLabel} (${srcRef}): ${sampleNames.join(', ')}${list.length > 8 ? ', and more' : ''}.`);
+    const summary = scrub(`Adds ${list.length} curated layer${list.length === 1 ? '' : 's'} to ${brandLabel}: ${sampleNames.join(', ')}${list.length > 8 ? ', and more' : ''}.`);
     const g = lint(title + '\n' + summary, { brand: isQeBrand ? 'quietearth' : 'globalstatus', channel: 'newsletter', sourceText: info.subject });
     if (blocked(g)) continue;
     const layerKeys = [...new Set(list.map((l) => l.id).filter(Boolean))].slice(0, 4).map((id) => 'x:' + id);
@@ -549,7 +549,7 @@ function splitDomainBatchItems(repo, info, layerDelta) {
         entry_type: 'layer',
         body: pk
           ? formatPackLayerBody(pk, srcRef, dateStr, fn)
-          : `${l.name} is a dedicated layer on ${brandLabel} in the ${l.group || 'app layer'} group, added during the ${brandLabel} launch (${srcRef}, ${dateStr}).${fn ? '\n\n' + fn : ''}`,
+          : `${l.name} is a dedicated map layer on ${brandLabel} in the ${l.group || 'app layer'} group.`,
         lat: null,
         lon: null,
         z: null,
