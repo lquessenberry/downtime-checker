@@ -39,8 +39,8 @@
   width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
   background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
 }
-#selected.bg-pin-open #selected-body { padding-right: 118px; box-sizing: border-box; }
-#selected.bg-pin-open #selected-body .bg-card { margin-right: -118px; width: calc(100% + 118px); }
+#selected.bg-pin-open #selected-body { padding-right: 0; box-sizing: border-box; width: 100%; }
+#selected.bg-pin-open #selected-body > strong { display: block; padding-right: 118px; box-sizing: border-box; }
 #selected.bg-pin-minimized .selected-body,
 #selected.bg-pin-minimized #selected-body .bg-card { display: none !important; }
 #selected.bg-pin-minimized { max-height: 48px !important; min-height: 48px; overflow: hidden; }
