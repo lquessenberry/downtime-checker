@@ -614,6 +614,11 @@
       "group": "bible-era-7",
       "name": "Women of God Who Shaped History (AD 326–1940)",
       "attrs": "data-xl-toggle=bwg-women-of-god data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-3",
+      "name": "The Life of David & United Kingdom (c. 1040–930 BC)",
+      "attrs": "data-xl-toggle=bld-life-of-david data-xl-sub=United Kingdom"
     }
   ],
   "globalbigfootsightings": [
