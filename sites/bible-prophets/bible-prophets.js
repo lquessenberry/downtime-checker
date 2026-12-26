@@ -244,6 +244,8 @@
     out.push('<div class="bwp-top"><span class="bwp-step">Pin ' + p.n + ' of ' + list.length + ' · Divided Kingdom Writing Prophets</span><span class="bwp-date">' + esc(p.date) + '</span></div>');
     if (p.place) out.push('<div class="bwp-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("bwp:" + (p.id)) : "");
     out.push('<div class="bwp-nav">' + list.map(function (q) {
       return '<button type="button" class="bwp-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bwp-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
     }).join("") + '</div>');

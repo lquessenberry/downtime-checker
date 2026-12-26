@@ -269,6 +269,8 @@
     }
     if (p.place) out.push('<div class="bgc-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("bgc:" + (p.id)) : "");
     if (!p.type) {
       out.push('<div class="bgc-nav">' + list.map(function (q) {
         return '<button type="button" class="bgc-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bgc-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';

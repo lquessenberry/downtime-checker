@@ -1338,8 +1338,12 @@
   function scenePicHtml(item) {
     var one = root.GsaBibleScenePicHtml;
     if (!one) return "";
-    var pic = SCENE_PICS[(item.beLayer || item.xlKey || "") + "|" + (item.name || "")];
-    return pic ? one(pic) : "";
+    var key = (item.beLayer || item.xlKey || "") + "|" + (item.name || "");
+    var pic = SCENE_PICS[key];
+    var html = pic ? one(pic) : "";
+    // GS-309: Batches 3-5 scene pictures.
+    if (root.GsaBibleScenesHtml) html += root.GsaBibleScenesHtml("era:" + key);
+    return html;
   }
 
   var loader = {

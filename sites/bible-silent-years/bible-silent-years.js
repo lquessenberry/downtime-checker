@@ -252,6 +252,8 @@
     out.push('<div class="bsy-top"><span class="bsy-step">Pin ' + p.n + ' of ' + list.length + ' · 400 Silent Years</span><span class="bsy-date">' + esc(p.date) + '</span></div>');
     if (p.place) out.push('<div class="bsy-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("bsy:" + (p.id)) : "");
     if (p.id === "hanukkah" && root.GsaBibleScenePicHtml) {
       // GS-302: Will's original illustration (copyright-free).
       out.push(root.GsaBibleScenePicHtml({ src: "maccabees-temple-hanukkah.jpg", title: "Rededication of the Temple \u00b7 The First Hanukkah, December 164 BC",
