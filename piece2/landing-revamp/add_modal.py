@@ -245,7 +245,7 @@ for dom in DOMS:
     assert len(gal_items) == 3, f"{dom}: expected 3 gallery items, got {len(gal_items)}"
 
     slides = [
-        {"src": hm.group(1), "alt": html.unescape(hm.group(2)), "title": dom, "caption": hcap, "href": "/app/?splash=0&welcome=0"}
+        {"src": hm.group(1), "alt": html.unescape(hm.group(2)), "title": dom, "caption": hcap, "href": "/app/"}
     ]
     for src_u, alt, title, cap, href in gal_items:
         slides.append({"src": src_u, "alt": alt, "title": title, "caption": cap, "href": href})
@@ -318,14 +318,14 @@ for dom in DOMS:
         '          </div>\n'
         '        </div>\n'
         '        <div class="demo-modal-actions">\n'
-        '          <a class="demo-modal-open" href="/app/?splash=0&amp;welcome=0">Open live app →</a>\n'
+        '          <a class="demo-modal-open" href="/app/">Open live app →</a>\n'
         '          <button id="demo-modal-close" class="demo-modal-close" type="button" data-demo-close aria-label="Close demo">×</button>\n'
         '        </div>\n'
         '      </div>\n'
         '      <div class="demo-modal-body">\n'
         '        <div id="demo-panel-video" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-video">\n'
         f'          <video id="demo-modal-video" class="demo-modal-video" src="{html.escape(vurl, quote=True)}" poster="landing-media/demo-poster.webp" width="960" height="540" controls muted loop playsinline preload="none" aria-label="{html.escape(vlabel, quote=True)}"></video>\n'
-        f'          <div class="demo-modal-cap"><span><strong>Recorded in the app:</strong> {vcap}</span><a class="demo-link-btn" href="/app/?splash=0&amp;welcome=0">Open live app →</a></div>\n'
+        f'          <div class="demo-modal-cap"><span><strong>Recorded in the app:</strong> {vcap}</span><a class="demo-link-btn" href="/app/">Open live app →</a></div>\n'
         '        </div>\n'
         '        <div id="demo-panel-slides" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-slides" hidden>\n'
         '          <div id="demo-stage" class="demo-stage">\n'
@@ -335,7 +335,7 @@ for dom in DOMS:
         '          </div>\n'
         '          <div class="demo-modal-cap">\n'
         '            <span><strong id="demo-slide-title"></strong> — <span id="demo-slide-caption"></span></span>\n'
-        '            <span style="display:flex;align-items:center;gap:.85rem"><span id="demo-slide-counter" class="demo-slide-counter">1 / 4</span><a id="demo-slide-link" class="demo-link-btn" href="/app/?splash=0&amp;welcome=0">Open view →</a></span>\n'
+        '            <span style="display:flex;align-items:center;gap:.85rem"><span id="demo-slide-counter" class="demo-slide-counter">1 / 4</span><a id="demo-slide-link" class="demo-link-btn" href="/app/">Open view →</a></span>\n'
         '          </div>\n'
         '          <div class="demo-thumbs" aria-label="Slide thumbnails">\n'
         + thumbs_html
